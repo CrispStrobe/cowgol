@@ -201,7 +201,15 @@ bw_print_text("bounded allocation");
         for name in ("arrayinitialisers", "recordinitialisers", "pointers", "nested-calls",
                      "divrem-32bit-s", "mul-32bit-u", "shifts-32bit", "malloc"):
             with self.subTest(name=name):
-                run = self.execute((ROOT / "tests" / f"{name}.test.cow").read_text())[0]
+                source = (ROOT / "tests" / f"{name}.test.cow").read_text()
+                if self.mcu == "atmega168p" and name in ("recordinitialisers", "pointers", "shifts-32bit"):
+                    # Their static arrays/diagnostic strings exceed this
+                    # MCU's 512-byte static budget. Assert the real refusal;
+                    # compact semantic cases are executed below.
+                    refused = self.compile(source, success=False)
+                    self.assertIn("data", refused.stderr)
+                    continue
+                run = self.execute(source)[0]
                 if self.mcu == "atmega168p" and name == "malloc":
                     # This upstream fixture needs simultaneous 100+150-byte
                     # allocations, beyond the deliberately smaller arena.
@@ -221,6 +229,25 @@ class ATmega168PTests(AVRTests):
     heap_size = 128
     static_end = 768
     allocation_size = 64
+
+    def test_compact_records_pointers_and_signed_shifts_execute(self):
+        source = '''include "cowgol.coh"; include "brickwright.coh";
+record Pair is
+    value: int32;
+    bytes: uint8[4];
+end record;
+var item: Pair := {21, {1, 2, 3, 4}};
+var pointer := &item;
+pointer.value := pointer.value + (pointer.bytes[2] as int32);
+bw_print_number(item.value);
+var signed: int32 := -2147483648;
+var shift: uint8 := 2;
+bw_print_number(signed >> shift);
+var unsigned: uint32 := 0x80000000;
+bw_print_number((unsigned >> shift) as int32);
+'''
+        for run in self.execute(source, runs=2):
+            self.assertEqual((run["status"], run["text"]), (0, "24\n-536870912\n536870912\n"))
 
     def test_small_chip_does_not_borrow_uno_memory_or_bootloader(self):
         # This workspace fits on the Uno but must fail at 1 KiB SRAM.

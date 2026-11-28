@@ -417,5 +417,7 @@ GPIO banks and output-latch behavior, real cycle-counted waits, stack usage,
 immutable flash, bounded allocation/reuse and explicit overflow/refusal.
 The upstream allocator fixture requiring simultaneous 100+150-byte blocks
 must report out of memory on the 128-byte profile; smaller allocations are
-verified separately. This is software execution qualification, without a
+verified separately. Larger upstream record/pointer/shift fixtures exceed the
+512-byte static budget and must fail at link time; compact cases execute
+those language operations inside the smaller budget. This is software execution qualification, without a
 physical-board claim.
