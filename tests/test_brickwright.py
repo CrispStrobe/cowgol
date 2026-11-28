@@ -63,6 +63,18 @@ class CompilerTests(unittest.TestCase):
         self.assertIn("cowgol_bw_canvas_present", result.stderr)
         self.assertFalse((self.work / "missing").exists())
 
+    def test_sb3_creator_generated_loop_and_active_low_fixture(self):
+        binary = self.work / "generated-bridge"
+        self.compile(ROOT / "tests/brickwright-generated.cow", "--with-brickwright",
+                     "--host-source", ROOT / "tests/brickwright-host.c", "-o", binary)
+        self.assertEqual(self.execute(binary),
+                         "mode 13 1\n"
+                         "write 13 0\ntoggle 13 1\nnumber 3\n"
+                         "write 13 0\ntoggle 13 1\nnumber 4\n"
+                         "write 13 0\ntoggle 13 1\nnumber 5\n"
+                         "clear 0\npen_colour 1223476\npen_down\ngoto 30 -20\n"
+                         "move 10\nturn -90\ndelay 25\n")
+
     def test_embedded_host_controls_entrypoint_and_ram(self):
         source = self.work / "embedded.cow"
         source.write_text('include "cowgol.coh"; include "brickwright.coh"; bw_digital_write(13, 1);\n')
@@ -100,6 +112,32 @@ class CompilerTests(unittest.TestCase):
         subprocess.run([sys.executable, str(DRIVER), "--bootstrap-only", "--build-dir", str(BUILD)],
                        check=True, capture_output=True)
         self.assertEqual(tool.stat().st_mtime_ns, before)
+
+    def test_portable_console_handles_signed_limits_and_text(self):
+        source = self.work / "console.cow"
+        source.write_text('include "cowgol.coh"; include "brickwright-console.coh";\n'
+                          'bw_print_number(-2147483648); bw_print_number(-1);\n'
+                          'bw_print_number(0); bw_print_number(2147483647);\n'
+                          'bw_print_text("Hello from the portable console");\n')
+        binary = self.work / "console"
+        self.compile(source, "-o", binary)
+        self.assertEqual(self.execute(binary),
+                         "-2147483648\n-1\n0\n2147483647\nHello from the portable console\n")
+
+    def test_local_include_takes_precedence_over_common_runtime(self):
+        source = self.work / "console.cow"
+        source.write_text('include "cowgol.coh"; include "brickwright.coh"; bw_print_number(42);\n')
+        # A source-local portable binding must override cgen's external ABI.
+        (self.work / "brickwright.coh").write_text('include "brickwright-console.coh";\n')
+        binary = self.work / "console"
+        self.compile(source, "-o", binary)
+        self.assertEqual(self.execute(binary), "42\n")
+
+    def test_portable_console_refuses_non_console_calls(self):
+        source = self.work / "console.cow"
+        source.write_text('include "cowgol.coh"; include "brickwright-console.coh"; bw_delay(1);\n')
+        result = self.compile(source, "-o", self.work / "console", success=False)
+        self.assertIn("bw_delay", result.stderr)
 
     def test_bad_ram_size_rejected_before_output(self):
         output = self.work / "bad.c"

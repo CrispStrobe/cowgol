@@ -1,0 +1,15 @@
+name: Brickwright C bridge
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  cgen-host:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and execute the Cowgol host bridge tests
+        run: python3 -m unittest discover -s tests -p test_brickwright.py -v

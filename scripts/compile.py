@@ -65,7 +65,9 @@ def generated_c(source, binaries, includes, verbose=False):
         temporary = Path(temporary)
         cob, coo, output = (temporary / f"program.{extension}" for extension in ("cob", "coo", "c"))
         directories = [source.parent] + includes + [ROOT / "rt/cgen", ROOT / "rt"]
-        flags = [f"-I{directory.resolve()}/" for directory in directories]
+        # cowfe prepends include paths: pass these backwards so local and user
+        # headers take precedence over target and common runtime headers.
+        flags = [f"-I{directory.resolve()}/" for directory in reversed(directories)]
         run([binaries["cowfe"]] + flags + [str(source), str(cob)], verbose)
         run([binaries["cowbe"], str(cob), str(coo)], verbose)
         run([binaries["cowlink"], "-o", str(output), str(coo)], verbose)

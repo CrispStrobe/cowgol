@@ -63,6 +63,14 @@ each callback it uses. Cowgol `bw_*` functions call C `cowgol_bw_*` functions of
 the same name. Missing implementations fail during linking; no callback is
 silently replaced by a no-op.
 
+CP/M 8080, CP/M Z80 and DOS also provide `brickwright.coh`, with only the two
+portable console calls `bw_print_text` and `bw_print_number`. They print one
+line per call using the existing native runtime; signed number printing covers
+the full int32 range, including -2147483648. A generated console-only algorithm
+therefore needs no C callbacks on those machines. Calls to canvas, GPIO or
+timing functions remain undefined and fail compilation. The shared
+implementation is [`rt/brickwright-console.coh`](../rt/brickwright-console.coh).
+
 All scalar arguments and results are `int32` (`int32_t` in C). String arguments
 are zero-terminated `[uint8]` pointers (`const char *` in C); a host that queues a
 string past the callback's return must copy it. Constants are accepted by
@@ -170,3 +178,8 @@ signed coordinates and return values, missing callbacks, custom entry point,
 small RAM, standalone C export, paths with spaces, bootstrap cache reuse,
 failed-build output preservation and upstream arithmetic/control-flow
 fixtures. They do not claim physical hardware or browser testing.
+
+The suite also compiles a fixture emitted by the `sb3-creator` Cowgol generator
+and checks its loop, active-low GPIO, output-latch toggling and turtle events.
+The lightweight `Brickwright C bridge` GitHub Actions workflow runs these tests
+independently of the original full cross-toolchain workflow.

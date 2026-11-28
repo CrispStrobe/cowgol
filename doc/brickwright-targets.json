@@ -8,7 +8,7 @@
   "notes": [
     "A backend is not a board port; runtime/OS requirements still apply.",
     "Native targets other than cgen are catalogued from source, not certified by this integration.",
-    "The Brickwright host ABI is cgen-only and requires host callbacks."
+    "The full Brickwright host ABI is cgen-only; CP/M 8080, CP/M Z80 and DOS provide only the portable print-number/text subset."
   ],
   "targets": [
     {
@@ -20,7 +20,8 @@
       "runtime": "rt/cgen",
       "extension": ".c",
       "brickwrightHostABI": true,
-      "integrationValidation": "compiled-and-executed-on-linux-host"
+      "integrationValidation": "compiled-and-executed-on-linux-host",
+      "brickwrightConsoleSubset": false
     },
     {
       "id": "ncpm",
@@ -31,7 +32,8 @@
       "runtime": "rt/cpm",
       "extension": ".com",
       "brickwrightHostABI": false,
-      "integrationValidation": "source-present-only"
+      "integrationValidation": "source-present-only",
+      "brickwrightConsoleSubset": true
     },
     {
       "id": "ncpmz",
@@ -42,7 +44,8 @@
       "runtime": "rt/cpmz",
       "extension": ".com",
       "brickwrightHostABI": false,
-      "integrationValidation": "source-present-only"
+      "integrationValidation": "source-present-only",
+      "brickwrightConsoleSubset": true
     },
     {
       "id": "bbct",
@@ -53,7 +56,8 @@
       "runtime": "rt/bbct",
       "extension": ".bin",
       "brickwrightHostABI": false,
-      "integrationValidation": "source-present-only"
+      "integrationValidation": "source-present-only",
+      "brickwrightConsoleSubset": false
     },
     {
       "id": "bbctiny",
@@ -64,7 +68,8 @@
       "runtime": "rt/bbct",
       "extension": ".bin",
       "brickwrightHostABI": false,
-      "integrationValidation": "source-present-only"
+      "integrationValidation": "source-present-only",
+      "brickwrightConsoleSubset": false
     },
     {
       "id": "bbct6502",
@@ -75,7 +80,8 @@
       "runtime": "rt/bbct",
       "extension": ".bin",
       "brickwrightHostABI": false,
-      "integrationValidation": "source-present-only"
+      "integrationValidation": "source-present-only",
+      "brickwrightConsoleSubset": false
     },
     {
       "id": "msdos",
@@ -86,7 +92,8 @@
       "runtime": "rt/msdos",
       "extension": ".exe",
       "brickwrightHostABI": false,
-      "integrationValidation": "source-present-only"
+      "integrationValidation": "source-present-only",
+      "brickwrightConsoleSubset": true
     },
     {
       "id": "fuzix6303",
@@ -97,7 +104,8 @@
       "runtime": "rt/fuzix6303",
       "extension": ".exe",
       "brickwrightHostABI": false,
-      "integrationValidation": "source-present-only"
+      "integrationValidation": "source-present-only",
+      "brickwrightConsoleSubset": false
     },
     {
       "id": "unixv7",
@@ -108,7 +116,8 @@
       "runtime": "rt/unixv7",
       "extension": ".exe",
       "brickwrightHostABI": false,
-      "integrationValidation": "source-present-only"
+      "integrationValidation": "source-present-only",
+      "brickwrightConsoleSubset": false
     },
     {
       "id": "bk10dx",
@@ -119,7 +128,8 @@
       "runtime": "rt/bk10dx",
       "extension": ".exe",
       "brickwrightHostABI": false,
-      "integrationValidation": "source-present-only"
+      "integrationValidation": "source-present-only",
+      "brickwrightConsoleSubset": false
     },
     {
       "id": "lx386",
@@ -130,7 +140,8 @@
       "runtime": "rt/lx386",
       "extension": ".exe",
       "brickwrightHostABI": false,
-      "integrationValidation": "source-present-only"
+      "integrationValidation": "source-present-only",
+      "brickwrightConsoleSubset": false
     },
     {
       "id": "lxthumb2",
@@ -141,7 +152,8 @@
       "runtime": "rt/lxthumb2",
       "extension": ".exe",
       "brickwrightHostABI": false,
-      "integrationValidation": "source-present-only"
+      "integrationValidation": "source-present-only",
+      "brickwrightConsoleSubset": false
     },
     {
       "id": "lxppc",
@@ -152,7 +164,8 @@
       "runtime": "rt/lxppc",
       "extension": ".exe",
       "brickwrightHostABI": false,
-      "integrationValidation": "source-present-only"
+      "integrationValidation": "source-present-only",
+      "brickwrightConsoleSubset": false
     },
     {
       "id": "lx68k",
@@ -163,7 +176,8 @@
       "runtime": "rt/lx68k",
       "extension": ".exe",
       "brickwrightHostABI": false,
-      "integrationValidation": "source-present-only"
+      "integrationValidation": "source-present-only",
+      "brickwrightConsoleSubset": false
     },
     {
       "id": "ataritos",
@@ -174,7 +188,8 @@
       "runtime": "rt/ataritos",
       "extension": ".tos",
       "brickwrightHostABI": false,
-      "integrationValidation": "source-present-only"
+      "integrationValidation": "source-present-only",
+      "brickwrightConsoleSubset": false
     },
     {
       "id": "amigacpm",
@@ -185,7 +200,8 @@
       "runtime": "rt/amigacpm",
       "extension": ".68k",
       "brickwrightHostABI": false,
-      "integrationValidation": "source-present-only"
+      "integrationValidation": "source-present-only",
+      "brickwrightConsoleSubset": false
     }
   ]
 }
