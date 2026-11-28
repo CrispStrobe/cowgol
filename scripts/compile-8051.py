@@ -40,9 +40,9 @@ def generated_target_c(text):
     # A specific __code pointer cast straight to an integer loses its memory
     # space. Going through void* first preserves SDCC's third, tag byte. The
     # reverse casts already pass through SDCC's 32-bit intptr_t.
-    text = text.replace("(i8)(intptr_t)", "(i8)(intptr_t)(void*)")
+    text = re.sub(r"\(i8\)\(intptr_t\)(?!\(void\*\))", "(i8)(intptr_t)(void*)", text)
     text = re.sub(r"\bstatic i8 workspace\b", "static __xdata i8 workspace", text)
-    text = re.sub(r"\bconst i1 (c\d+_s[0-9a-fA-F]+)\[\]", r"const __code i1 \1[]", text)
+    text = re.sub(r"\bconst i1 (c[0-9a-fA-F]+_s[0-9a-fA-F]+)\[\]", r"const __code i1 \1[]", text)
     text = re.sub(r"\bstatic data (\w+)\[\]", r"static __xdata data \1[]", text)
     # SDCC tokenizes .i1 as a typedef name in a designated initializer. Give
     # that field a distinct spelling while retaining the exact eight-byte ABI.
@@ -101,6 +101,8 @@ def read_memory_report(text):
             raise ValueError("invalid SDCC memory report for " + label) from error
         if maximum != limit or size > limit or size < 0:
             raise ValueError(label + " exceeds the fixed chip memory budget")
+        if size and (start > end or size > end - start + 1):
+            raise ValueError(label + " has inconsistent memory extent")
         if size and first is not None and (start < first or end >= first + limit):
             raise ValueError(label + " lies outside the fixed chip address range")
         return {"used": size, "limit": limit, "start": start, "end": end}
