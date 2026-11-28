@@ -1,0 +1,198 @@
+#!/usr/bin/env python3
+"""Compile Cowgol to native CP/M 8080, CP/M Z80 or 8086 DOS programs.
+
+Uses the existing native frontend, backend, linker and operating-system
+runtime. Both binary and assembly output are assembled and checked before
+publication; a failed command preserves any previous output.
+"""
+
+import argparse
+import os
+from pathlib import Path
+import re
+import struct
+import subprocess
+import sys
+import tempfile
+
+
+ROOT = Path(__file__).resolve().parents[1]
+FRONTEND = "bin/cowfe-for-16bit-with-nncgen"
+TARGETS = {
+    "cpm8080": {"backend": "8080", "linker": "ncpm", "runtime": "cpm", "extension": ".com"},
+    "cpmz80": {"backend": "z80", "linker": "ncpmz", "runtime": "cpmz", "extension": ".com"},
+    "msdos": {"backend": "8086", "linker": "msdos", "runtime": "msdos", "extension": ".exe"},
+}
+
+
+def run(command, verbose=False, cwd=None):
+    process = subprocess.run([str(part) for part in command], cwd=cwd,
+                             capture_output=True, text=True, errors="replace")
+    if verbose or process.returncode:
+        sys.stderr.write(process.stdout)
+        sys.stderr.write(process.stderr)
+    if process.returncode:
+        raise RuntimeError(f"{Path(command[0]).name} exited with status {process.returncode}")
+
+
+def build_targets(target):
+    profile = TARGETS[target]
+    return [FRONTEND,
+            f"bin/cowbe-for-{profile['backend']}-with-ncgen",
+            f"bin/cowlink-for-{profile['linker']}-with-ncgen",
+            f"rt/{profile['runtime']}/+cowgolcoo",
+            "bin/djlink" if target == "msdos" else "bin/zmac"]
+
+
+def validate_cpm(data, assembly, tpa_end=0xff00):
+    """Check the canonical COM layout, including uninitialised workspace.
+
+    COM has no file header. The compiler's initial LD/LXI SP and its emitted
+    workspace definition provide an independent check of the load address,
+    image length and 128-byte stack. CP/M's BDOS vector still determines the
+    runtime heap ceiling; --tpa-end is the minimum compatible machine's bound.
+    """
+    if not 0x200 <= tpa_end <= 0xff00:
+        raise ValueError("CP/M TPA end must be in 0x200..0xff00")
+    if not data or len(data) > tpa_end - 0x100:
+        raise ValueError("CP/M COM image is empty or exceeds the transient program area")
+    layout = re.findall(r"(?m)^ws equ TOP\+([0-9]+)\s*\nLOMEM equ ws\+([0-9]+)\s*$", assembly)
+    if len(layout) != 1 or int(layout[0][0]) != 128:
+        raise ValueError("CP/M linker did not emit the expected stack/workspace layout")
+    stack_top = 0x100 + len(data) + 128
+    if len(data) < 3 or data[0] != 0x31 or int.from_bytes(data[1:3], "little") != stack_top:
+        raise ValueError("CP/M startup stack does not match the image at 0x100")
+    workspace_end = stack_top + int(layout[0][1])
+    # Leave an aligned free-block header even when malloc.coh is included.
+    if workspace_end + 8 > tpa_end:
+        raise ValueError("CP/M code, stack and static workspace exceed the transient program area")
+    return {"loadAddress": 0x100, "entryAddress": 0x100, "stackBytes": 128,
+            "workspaceEnd": workspace_end, "tpaEnd": tpa_end}
+
+
+def validate_mz(data):
+    """Validate the DOS MZ loader fields, entry, stack and relocations."""
+    if len(data) < 28 or data[:2] != b"MZ":
+        raise ValueError("DOS output is not a complete MZ executable")
+    fields = struct.unpack_from("<14H", data)
+    _, remainder, pages, relocations, paragraphs, minimum, maximum, ss, sp, _, ip, cs, reloc_start, overlay = fields
+    if not pages or remainder >= 512:
+        raise ValueError("invalid DOS MZ page count")
+    declared_size = (pages - 1) * 512 + (remainder or 512)
+    header_size = paragraphs * 16
+    if declared_size != len(data) or not 28 <= header_size < len(data):
+        raise ValueError("DOS MZ image size or header length is inconsistent")
+    if overlay or minimum > maximum:
+        raise ValueError("unsupported DOS overlay or inconsistent memory allocation")
+    if reloc_start < 28 or reloc_start + 4 * relocations > header_size:
+        raise ValueError("DOS relocation table is outside the header")
+    image_size = len(data) - header_size
+    allocation = ((image_size + 15) // 16 + minimum) * 16
+    if cs * 16 + ip >= image_size:
+        raise ValueError("DOS entry address is outside the loaded image")
+    if sp != 128 or not image_size <= ss * 16 + sp <= allocation:
+        raise ValueError("DOS startup stack is outside its allocated memory")
+    for index in range(relocations):
+        offset, segment = struct.unpack_from("<HH", data, reloc_start + index * 4)
+        if segment * 16 + offset + 2 > image_size:
+            raise ValueError("DOS relocation references bytes outside the loaded image")
+    return {"headerBytes": header_size, "imageBytes": image_size,
+            "entrySegment": cs, "entryOffset": ip, "stackBytes": sp,
+            "relocations": relocations, "minimumAllocationBytes": allocation}
+
+
+def validate_dos_map(contents):
+    """The near-pointer backend requires separate 64 KiB code/data segments."""
+    segments = {}
+    for line in contents.splitlines():
+        match = re.match(r"^\s*([0-9A-F]+)H\s+([0-9A-F]+)H\s+([0-9A-F]+)H\s+(\S+)", line)
+        if match:
+            start, stop, length = [int(value, 16) for value in match.groups()[:3]]
+            name = match[4]
+            if name in segments:
+                raise ValueError("duplicate DOS map segment")
+            if length and stop != start + length - 1:
+                raise ValueError("inconsistent DOS map segment")
+            segments[name] = (start, length)
+    if set(segments) != {"code", "data", "bss", "stack"}:
+        raise ValueError("DOS linker did not emit the expected code/data/stack map")
+    if not 0 < segments["code"][1] <= 65536 or segments["stack"][1] != 128:
+        raise ValueError("DOS code or stack exceeds the native backend's segment limits")
+    data_start = min(segments[name][0] for name in ("data", "bss"))
+    data_end = max(sum(segments[name]) for name in ("data", "bss"))
+    if data_end - data_start + 8 > 65536:
+        raise ValueError("DOS data and static workspace exceed the 64 KiB near-data segment")
+    return segments
+
+
+def parse_args(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("source", nargs="?", type=Path)
+    parser.add_argument("--target", choices=TARGETS, required=True)
+    parser.add_argument("-o", "--output", type=Path)
+    parser.add_argument("--emit", choices=("binary", "asm"), default="binary")
+    parser.add_argument("-I", "--include", action="append", type=Path, default=[])
+    parser.add_argument("--tpa-end", type=lambda value: int(value, 0), default=0xff00,
+                        help="CP/M transient-area upper bound (default: 0xff00, as in cpmemu)")
+    parser.add_argument("--nasm", default=os.environ.get("NASM", "nasm"))
+    build = parser.add_mutually_exclusive_group()
+    build.add_argument("--build-only", action="store_true")
+    build.add_argument("--no-build", action="store_true", help="use previously built native compiler tools")
+    parser.add_argument("--verbose", action="store_true")
+    args = parser.parse_args(argv)
+    if not args.build_only and (args.source is None or args.output is None):
+        parser.error("source and --output are required unless --build-only is used")
+    if not 0x200 <= args.tpa_end <= 0xff00:
+        parser.error("--tpa-end must be in 0x200..0xff00")
+    if args.target == "msdos" and args.tpa_end != 0xff00:
+        parser.error("--tpa-end only applies to CP/M targets")
+    return args
+
+
+def main(argv=None):
+    args = parse_args(argv)
+    try:
+        profile = TARGETS[args.target]
+        targets = build_targets(args.target)
+        if not args.no_build:
+            run(["make", *targets], args.verbose, ROOT)
+        if args.build_only:
+            return 0
+        source, output = args.source.resolve(), args.output.resolve()
+        if source == output:
+            raise ValueError("output must not overwrite the Cowgol source")
+        output.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix="cowgol-retro-", dir=output.parent) as directory:
+            work = Path(directory)
+            cob, coo, assembly = [work / f"program.{extension}" for extension in ("cob", "coo", "asm")]
+            binary = work / ("program" + profile["extension"])
+            runtime_dir = ROOT / "rt" / profile["runtime"]
+            directories = [source.parent, *args.include, runtime_dir, ROOT / "rt"]
+            includes = [f"-I{directory.resolve()}/" for directory in reversed(directories)]
+            run([ROOT / targets[0], *includes, source, cob], args.verbose)
+            run([ROOT / targets[1], cob, coo], args.verbose)
+            runtime = ROOT / ".obj/rt" / profile["runtime"] / "+cowgolcoo/cowgol.coo"
+            run([ROOT / targets[2], "-o", assembly, coo, runtime], args.verbose)
+            if args.target == "msdos":
+                obj, mapfile = work / "program.obj", work / "program.map"
+                run([args.nasm, "-f", "obj", "-o", obj, assembly], args.verbose)
+                run([ROOT / "bin/djlink", "-o", binary, "-m", mapfile, obj], args.verbose)
+                validate_mz(binary.read_bytes())
+                validate_dos_map(mapfile.read_text())
+            else:
+                # zmac chooses its output format by suffix; .cim is the flat
+                # load image, with no leading 0x100 bytes or transport header.
+                image = work / "program.cim"
+                run([ROOT / "bin/zmac", "-j", "-m", "-z" if args.target == "cpmz80" else "-8",
+                     "-o", image, assembly], args.verbose)
+                validate_cpm(image.read_bytes(), assembly.read_text(), args.tpa_end)
+                image.replace(binary)
+            (assembly if args.emit == "asm" else binary).replace(output)
+        return 0
+    except (OSError, RuntimeError, ValueError) as error:
+        print(f"cowgol retro: {error}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
