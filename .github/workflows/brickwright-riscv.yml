@@ -12,6 +12,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: rv32-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   riscv32-console:
     runs-on: ubuntu-24.04

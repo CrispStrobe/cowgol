@@ -24,6 +24,7 @@ SECTIONS {
     __global_pointer$ = __data_start + 0x800;
     .bss (NOLOAD) : {
         __bss_start = .;
+        KEEP(*(.bss.cowgol_arena))
         *(.bss*) *(.sbss*) *(COMMON)
         . = ALIGN(8);
         __bss_end = .;

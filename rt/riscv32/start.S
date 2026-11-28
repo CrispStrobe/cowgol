@@ -12,7 +12,9 @@ _start:
     .option norelax
     la gp, __global_pointer$
     .option pop
-    la sp, __stack_top
+    /* Absolute load avoids a transient out-of-range SP during AUIPC. */
+    lui sp, %hi(__stack_top)
+    addi sp, sp, %lo(__stack_top)
     la t0, __bss_start
     la t1, __bss_end
 1:  bgeu t0, t1, 2f

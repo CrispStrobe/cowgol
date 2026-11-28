@@ -6,7 +6,8 @@
  */
 #include "runtime.h"
 
-static uint64_t arena[COWGOL_RAM_SIZE / 8];
+static uint64_t arena[COWGOL_RAM_SIZE / 8]
+    __attribute__((section(".bss.cowgol_arena"), aligned(8), used));
 uint64_t *__lomem = arena;
 uint64_t *__himem = arena + COWGOL_RAM_SIZE / 8;
 static uint64_t empty_argv[2];
