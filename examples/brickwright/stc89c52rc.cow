@@ -1,0 +1,21 @@
+# STC89C52RC, 11.0592 MHz crystal, ISP configured for 12T operation.
+# UART TX=P3.1, RX=P3.0, 9600 baud. Digital pin 0 means P1.0.
+include "cowgol.coh";
+include "brickwright.coh";
+
+bw_print_text("Cowgol on STC89C52RC");
+bw_pin_mode(0, 1);
+bw_digital_write(0, 0);
+bw_delay(2);
+bw_digital_toggle(0);
+bw_print_number(bw_digital_read(0));
+var values: uint8[] := {7, 11, 24};
+var next := &values[0];
+var total: uint16 := 0;
+var count: uint8 := 0;
+while count < 3 loop
+    total := total + [next] as uint16;
+    next := @next next;
+    count := count + 1;
+end loop;
+bw_print_number(total as int32);

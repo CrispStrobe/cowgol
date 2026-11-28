@@ -1,0 +1,13 @@
+# One reusable 32-byte block, with complete 64-bit length validation.
+sub RawAlloc(length: intptr): (block: [uint8]) is
+    @asm block, " = (i8)(intptr_t)cowgol_mcs51_alloc(", length, ");";
+end sub;
+sub Alloc(length: intptr): (block: [uint8]) is
+    block := RawAlloc(length);
+    if block == nil then
+        ExitWithError();
+    end if;
+end sub;
+sub Free(block: [uint8]) is
+    @asm "cowgol_mcs51_free((void*)(intptr_t)", block, ");";
+end sub;
