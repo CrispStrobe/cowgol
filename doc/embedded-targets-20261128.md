@@ -1,0 +1,73 @@
+# Embedded target integration, 2026-11-28
+
+## Existing work incorporated first
+
+The starting remote `main` and `master` both pointed to
+`9a81fd27cbdaa1fd596f49291ec4778d3adaf0e3`. Of the six PRs, #1–4 and #6
+were merged. PR #5 remained open at `fe00783e98cb9c13415bde8594c2cfd6eca4c0b1`.
+Its Mega, native-computer, and RP2040 branches were all ancestors of that head.
+
+All 55 remote branches were audited. Combining main with PR #5 covers all ten
+current `feat/` branches. The 14 other divergent branches exactly match the
+historical upstream experiments recorded in
+[the earlier branch audit](branch-integration-20261128.md); their original refs
+are preserved. All 44 previously recorded non-master branch SHAs still match.
+
+README.md was the only merge overlap. The integration keeps PR #6's complete
+guide and promotes PR #5's five target paths into its current inventory.
+The reconciled merge is saved remotely as
+`89cd6e17c8bf94f3600950382553752a2278e584`; its tree was compared with the local
+merge and matches exactly. The baseline passed all 19 host bridge tests and
+all five artifact build/interface tests.
+
+## Additional board scope
+
+| Public build path | Concrete target | Implementation |
+| --- | --- | --- |
+| `brickwright/microbit-v2` | BBC micro:bit v2, nRF52833 | C backend and pinned nRF5 Arduino SDK |
+| `brickwright/esp8266` | NodeMCU v2 / ESP-12E | C backend and pinned ESP8266 Arduino SDK |
+| `brickwright/stm32` | STM32F103C8T6 Blue Pill, 64 KiB | C backend and pinned STM32duino SDK |
+| `brickwright/pybadge` | Adafruit PyBadge, SAMD51J19A | C backend and pinned Adafruit SAMD SDK |
+| `brickwright/esp32` | ESP32 Dev Module | C backend and pinned ESP32 Arduino SDK |
+| `brickwright/esp32-c3` | ESP32-C3-DevKitM-1 | C backend and pinned ESP32 Arduino SDK |
+| `brickwright/esp32-s3` | ESP32-S3-DevKitC-1 N8 | C backend and pinned ESP32 Arduino SDK |
+| `brickwright/stc89c52rc` | STC89C52RC, 11.0592 MHz, 12T | C backend and SDCC MCS-51 runtime |
+
+The [embedded guide](brickwright-embedded.md) and
+[8051 guide](brickwright-8051.md) define the exact board, pin, memory, timing,
+console, upload, and unsupported-operation contracts. These are target runtime
+ports through the C backend. They do not add native Cowgol instruction selectors.
+
+The catalog now has 23 public paths. All three existing WebAssembly targets
+remain: `wasm32-wasi`, `wasm32-brickwright`, and `wasm-tools`. Their workflow
+still executes applications and the actual WebAssembly compiler-tool pipeline.
+
+## Incremental remote checkpoints
+
+The work is saved on `feat/embedded-targets-20261128`, with implementation
+checkpoints on `feat/embedded-sdk-20261128`, `feat/embedded-8051-20261128`, and
+`feat/embedded-ci-20261128`. GitHub's connected Git data API creates the commits
+because the shell has no authenticated push credentials. Every uploaded Git
+tree is checked against its local tree SHA; merge parents preserve feature
+ancestry. No original branch ref is force-updated or deleted.
+
+The combined review and final CI record are in
+[PR #7](https://github.com/CrispStrobe/cowgol/pull/7). Early draft checkpoints
+are not final qualification results. Implementation, independent review, real
+toolchain execution, and final artifact checks are recorded as they complete.
+
+## Validation boundaries
+
+The SDK workflow builds firmware with real pinned cross compilers for each
+board and tests the portable runtime on the host. This does not establish
+physical-board operation. The STC89 workflow executes actual SDCC Intel HEX
+with the `s51` simulator; STC-specific electrical timing and hardware upload
+still need physical qualification. Firmware packages include the board SDK's
+real flash images and upload offsets instead of treating an ESP32 application
+binary as a complete flash image.
+
+The first STC89 source probe compiled and executed on s51, printing text and
+integer output. The initial canonical example then printed
+`Cowgol on STC89C52RC`, `1`, and `42`, using 3,759 bytes of code and 190 bytes
+of XRAM within the profile's limits. These figures describe that checkpoint,
+not every later program or compiler version.

@@ -19,6 +19,7 @@ build standalone WASM applications, or run the Cowgol compiler itself in WASM.
 - [What this fork provides](#what-this-fork-provides)
 - [Build targets and artifacts](#build-targets-and-artifacts)
 - [CP/M, DOS, Mega, and RP2040](#cpm-dos-mega-and-rp2040)
+- [micro:bit, ESP, STM32, PyBadge, and 8051](#microbit-esp-stm32-pybadge-and-8051)
 - [Write and compile Cowgol](#write-and-compile-cowgol)
 - [Brickwright host interface](#brickwright-host-interface)
 - [AVR: Uno, Nano, and ATmega168P](#avr-uno-nano-and-atmega168p)
@@ -92,7 +93,7 @@ The repository has several related pieces:
 - **Two kinds of WebAssembly deliverable.** Application modules run Cowgol
   programs. A separate compiler bundle runs `cowfe`, `cowbe`, and `cowlink` in
   browser, worker, or Node environments and returns generated C.
-- **One target catalog and public build interface.** Fifteen named paths publish
+- **One target catalog and public build interface.** Twenty-three named paths publish
   consistent artifact directories and manifests, with execution and failure
   tests in GitHub Actions.
 - **The original native toolchains.** The upstream compiler build, target
@@ -136,6 +137,14 @@ Run `make brickwright/<target>` from the repository root:
 | `rp2040-sram` | Cortex-M0+ SRAM-loaded UART/GPIO/delay runtime | ELF, binary, C, image JSON, startup/linker files |
 | `eater6502` | Native W65C02 console ROM | `program.bin`, `program.asm`, `program.labels` |
 | `riscv32` | Freestanding RV32IMAC/ILP32 console machine | ELF, binary, generated C, image JSON, startup and linker files |
+| `microbit-v2` | BBC micro:bit v2 / nRF52833 | ELF, generated C, firmware/project ZIPs, board metadata |
+| `esp8266` | NodeMCU v2 / ESP-12E | ELF, generated C, firmware/project ZIPs, board metadata |
+| `stm32` | STM32F103C8T6 Blue Pill, 64 KiB flash | ELF, generated C, firmware/project ZIPs, board metadata |
+| `pybadge` | Adafruit PyBadge / SAMD51J19A | ELF, generated C, firmware/project ZIPs, board metadata |
+| `esp32` | ESP32 Dev Module | ELF, generated C, firmware/project ZIPs, board metadata |
+| `esp32-c3` | ESP32-C3-DevKitM-1 | ELF, generated C, firmware/project ZIPs, board metadata |
+| `esp32-s3` | ESP32-S3-DevKitC-1 N8 | ELF, generated C, firmware/project ZIPs, board metadata |
+| `stc89c52rc` | 8051 / STC89C52RC, 11.0592 MHz, 12T | Intel HEX, map, memory report, generated C, board metadata |
 | `wasm32-wasi` | WASI Preview 1 console application | `program.wasm` |
 | `wasm32-brickwright` | Application exercising all 28 typed host callbacks | `program.wasm` |
 | `wasm-tools` | WASM-hosted frontend, backend, and linker | Three `.mjs`/`.wasm` pairs, `cowgol.mjs`, `runtime.json` |
@@ -215,6 +224,55 @@ See the guides for [native CP/M and DOS](doc/brickwright-retro.md),
 [RP2040 SRAM](doc/brickwright-rp2040.md). RP2040 output requires the documented
 SRAM loader and is not a flash-boot or UF2 image. All five publish licenses,
 source revisions, and hashes with the program artifacts.
+
+## micro:bit, ESP, STM32, PyBadge, and 8051
+
+The seven 32-bit board profiles use Cowgol's C backend, a board runtime, and
+pinned PlatformIO Arduino toolchains. Each has its own board and architecture
+selection; `stm32` currently means the **STM32F103C8T6 Blue Pill with 64 KiB flash**.
+The ESP32, C3, and S3 builds are separate Xtensa/RISC-V firmware builds.
+
+```sh
+python3 -m venv .obj/pio-venv
+. .obj/pio-venv/bin/activate
+python3 -m pip install platformio==6.1.18
+
+make brickwright/microbit-v2 brickwright/esp8266 brickwright/stm32
+make brickwright/pybadge brickwright/esp32 brickwright/esp32-c3
+make brickwright/esp32-s3
+
+# Compile your own source, or export a project for subsequent local builds.
+python3 scripts/compile-embedded.py my-program.cow --board esp32-c3 -o .obj/my-c3
+python3 scripts/compile-embedded.py my-program.cow --board pybadge \
+  --emit project -o .obj/my-pybadge
+```
+
+The runtime supplies console, checked digital GPIO, delay, a millisecond clock,
+and bounded allocation. See the [embedded board guide](doc/brickwright-embedded.md)
+for allowed pins, serial connections, memory budgets, cooperative yielding, and
+upload commands. PyBadge's screen, micro:bit's display/audio, and ESP wireless
+functions need additional runtime bindings; unsupported callbacks fail the build.
+Firmware packages include the actual images and upload metadata, including
+ESP32 bootloader/partition/application offsets. `project.zip` contains a reusable
+source project for the selected pinned SDK.
+
+The 8051 path uses **SDCC** and a dedicated Harvard-memory runtime. Its initial
+board contract is **STC89C52RC, 8 KiB flash, 256-byte IRAM plus 256-byte XRAM,
+11.0592 MHz, 12T mode**. This is a specific STC89 profile, not a claim that every
+8051 derivative has the same memory map or timer configuration.
+
+```sh
+sudo apt-get install sdcc sdcc-ucsim
+make brickwright/stc89c52rc
+python3 scripts/compile-8051.py my-program.cow --profile stc89c52rc \
+  -o .obj/my-stc89
+```
+
+The [8051 guide](doc/brickwright-8051.md) describes its UART, GPIO, allocation,
+stack limits, and flashing contract. CI runs actual SDCC output in the `s51`
+simulator. The 32-bit board workflow runs real cross compilers for all seven
+profiles and executes the portable runtime tests on the host. Hardware testing
+is separate from these software checks.
 
 ## Write and compile Cowgol
 
@@ -862,7 +920,7 @@ firmware; a BBC Tube binary is not a generic 6502 ROM.
 [`src/toolchains.py`](src/toolchains.py),
 [`config.py`](config.py), and the
 [target catalog](doc/brickwright-targets.json) describe the available combinations.
-The fifteen public Brickwright artifact targets have the separate contracts and
+The twenty-three public Brickwright artifact targets have the separate contracts and
 execution coverage described above.
 
 ## Tests and GitHub Actions
@@ -938,7 +996,7 @@ execute the emitted C.
 
 ### Workflows and downloads
 
-All seven workflows run on pull requests, pushes to `main`/`master`, and manual
+All nine workflows run on pull requests, pushes to `main`/`master`, and manual
 dispatch. Per-workflow concurrency cancels superseded runs for the same PR/ref.
 
 | Workflow | Purpose | Uploaded artifact names |
@@ -949,11 +1007,13 @@ dispatch. Per-workflow concurrency cancels superseded runs for the same PR/ref.
 | [Brickwright CP-M and DOS](.github/workflows/brickwright-retro.yml) | Native OS execution, validation, and packaging | `cowgol-cpm8080`, `cowgol-cpmz80`, `cowgol-msdos` |
 | [Brickwright RP2040 SRAM](.github/workflows/brickwright-rp2040.yml) | Cortex-M0+ execution, image validation, and packaging | `cowgol-rp2040-sram` |
 | [Brickwright RV32 console](.github/workflows/brickwright-riscv.yml) | RV32 execution, image validation, and packaging | `cowgol-riscv32` |
+| [Brickwright embedded boards](.github/workflows/brickwright-embedded.yml) | Seven pinned SDK cross-builds, runtime tests, and firmware packaging | `cowgol-microbit-v2`, `cowgol-esp8266`, `cowgol-stm32`, `cowgol-pybadge`, `cowgol-esp32`, `cowgol-esp32-c3`, `cowgol-esp32-s3` |
+| [Brickwright 8051](.github/workflows/brickwright-8051.yml) | SDCC cross-builds, s51 execution, and Intel HEX packaging | `cowgol-stc89c52rc` |
 | [Brickwright WebAssembly](.github/workflows/brickwright-wasm.yml) | WASM application and compiler-tool execution/packaging | `cowgol-wasm32-targets`, `cowgol-wasm-compiler-tools` |
 
 Open a successful run in [GitHub Actions](https://github.com/CrispStrobe/cowgol/actions)
 and download its artifacts. The two application WASM directories share one
-archive, so fifteen target directories are published as **fourteen archives**.
+archive, so twenty-three target directories are published as **twenty-two archives**.
 Artifact builds invoke the same public make paths used locally.
 
 The [2026-11-28 validation record](doc/brickwright-validation-20261128.md)

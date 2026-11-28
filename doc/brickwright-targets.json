@@ -539,7 +539,7 @@
       "frontend": "src/cowfe/archcgen.coh",
       "backend": "src/cowbe/archcgen.cow.ng",
       "linker": "src/cowlink/archcgen.coh",
-      "runtime": "rt/8051",
+      "runtime": "rt/mcs51",
       "driver": "scripts/compile-8051.py",
       "driverProfile": "stc89c52rc",
       "brickwrightHostABI": false,
