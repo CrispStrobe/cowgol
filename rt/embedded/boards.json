@@ -28,7 +28,7 @@
         "audio"
       ],
       "name": "BBC micro:bit v2",
-      "platform": "nordicnrf52@10.8.0",
+      "platform": "nordicnrf52@10.9.0",
       "board": "bbcmicrobit_v2",
       "mcu": "nrf52833",
       "machine": 40,
@@ -64,7 +64,7 @@
         20
       ],
       "sources": [
-        "https://github.com/platformio/platform-nordicnrf52/blob/v10.8.0/boards/bbcmicrobit_v2.json"
+        "https://github.com/platformio/platform-nordicnrf52/blob/v10.9.0/boards/bbcmicrobit_v2.json"
       ]
     },
     "esp8266": {

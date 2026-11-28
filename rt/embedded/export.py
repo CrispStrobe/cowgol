@@ -34,6 +34,7 @@ def export_images(source, target, env):
         "uploadProtocol": env.subst("$UPLOAD_PROTOCOL"),
         "applicationLimit": board.get("upload.maximum_size"),
         "ramLimit": board.get("upload.maximum_ram_size"),
+        "toolPackages": env.PioPlatform().dump_used_packages(),
         "images": images,
     }
     (build / "cowgol-images.json").write_text(json.dumps(result, indent=2) + "\n")
