@@ -98,10 +98,13 @@ class WasmTests(unittest.TestCase):
         self.assertIn("LinkError", result.stderr)
 
     def test_allocator_rejects_wide_lengths_without_narrowing(self):
+        # The bootstrap has signed 32-bit literals. Construct 2**32 through
+        # actual intptr arithmetic so this tests narrowing, not literal wrap.
         source = self.source('include "malloc.coh";\n'
                              'var p := RawAlloc(32); if p == nil then ExitWithError(); end if;\n'
                              '[p] := 42; print_i8([p]); print_nl(); Free(p);\n'
-                             'p := RawAlloc(4294967296); if p != nil then ExitWithError(); end if;\n'
+                             'var wide: intptr := 65536; wide := wide * wide;\n'
+                             'p := RawAlloc(wide); if p != nil then ExitWithError(); end if;\n'
                              'p := RawAlloc(16777217); if p != nil then ExitWithError(); end if;\n'
                              'p := RawAlloc(32); if p == nil then ExitWithError(); end if;\n'
                              'if [p] != 0 then ExitWithError(); end if; Free(p);\n'
