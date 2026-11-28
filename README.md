@@ -18,7 +18,7 @@ build standalone WASM applications, or run the Cowgol compiler itself in WASM.
 - [Quick start](#quick-start)
 - [What this fork provides](#what-this-fork-provides)
 - [Build targets and artifacts](#build-targets-and-artifacts)
-- [Active target expansion](#active-target-expansion)
+- [CP/M, DOS, Mega, and RP2040](#cpm-dos-mega-and-rp2040)
 - [Write and compile Cowgol](#write-and-compile-cowgol)
 - [Brickwright host interface](#brickwright-host-interface)
 - [AVR: Uno, Nano, and ATmega168P](#avr-uno-nano-and-atmega168p)
@@ -92,7 +92,7 @@ The repository has several related pieces:
 - **Two kinds of WebAssembly deliverable.** Application modules run Cowgol
   programs. A separate compiler bundle runs `cowfe`, `cowbe`, and `cowlink` in
   browser, worker, or Node environments and returns generated C.
-- **One target catalog and public build interface.** Ten named paths publish
+- **One target catalog and public build interface.** Fifteen named paths publish
   consistent artifact directories and manifests, with execution and failure
   tests in GitHub Actions.
 - **The original native toolchains.** The upstream compiler build, target
@@ -129,6 +129,11 @@ Run `make brickwright/<target>` from the repository root:
 | `arduino-uno` | 16 MHz ATmega328P Uno; UART, digital GPIO, delay | `program.elf`, `program.hex`, `program.c` |
 | `arduino-nano` | Classic 16 MHz ATmega328P Nano, 2 KiB bootloader reservation | `program.elf`, `program.hex`, `program.c` |
 | `atmega168p` | Bare 16 MHz ATmega168P; console sample | `program.elf`, `program.hex`, `program.c` |
+| `arduino-mega` | 16 MHz ATmega2560 Mega; UART, GPIO 2..69, delay | `program.elf`, `program.hex`, `program.c` |
+| `cpm8080` | Native 8080-compatible CP/M 2.2 console | `program.com`, `program.asm` |
+| `cpmz80` | Native Z80 CP/M 2.2 console | `program.com`, `program.asm` |
+| `msdos` | Native 8086 DOS console | `program.exe`, `program.asm` |
+| `rp2040-sram` | Cortex-M0+ SRAM-loaded UART/GPIO/delay runtime | ELF, binary, C, image JSON, startup/linker files |
 | `eater6502` | Native W65C02 console ROM | `program.bin`, `program.asm`, `program.labels` |
 | `riscv32` | Freestanding RV32IMAC/ILP32 console machine | ELF, binary, generated C, image JSON, startup and linker files |
 | `wasm32-wasi` | WASI Preview 1 console application | `program.wasm` |
@@ -192,34 +197,24 @@ that can be GitHub's PR merge checkout. See the
 [build and artifact guide](doc/brickwright-builds.md) for the full schema and
 tool overrides.
 
-### Active target expansion
+### CP/M, DOS, Mega, and RP2040
 
-[PR #5](https://github.com/CrispStrobe/cowgol/pull/5) proposes five additional
-public paths. **These are pending additions, separate from the ten merged
-targets above.** At this README's 2026-11-28 update, that PR is open and unmerged.
-The following descriptions refer to its
-[source snapshot](https://github.com/CrispStrobe/cowgol/tree/fe00783e98cb9c13415bde8594c2cfd6eca4c0b1).
+The five paths from [PR #5](https://github.com/CrispStrobe/cowgol/pull/5) are
+integrated in this tree alongside the comprehensive README from PR #6.
+CP/M and DOS expose native backends; Mega adds a separate AVR memory/GPIO
+contract; RP2040 uses a Cortex-M0+ SRAM loader.
 
-| Proposed make path | Runtime intent | Main outputs |
-| --- | --- | --- |
-| `brickwright/cpm8080` | Native 8080-compatible CP/M 2.2 programs | `program.com`, `program.asm` |
-| `brickwright/cpmz80` | Native Z80 CP/M 2.2 programs | `program.com`, `program.asm` |
-| `brickwright/msdos` | Native 8086 DOS applications using the OS loader and services | `program.exe`, `program.asm` |
-| `brickwright/arduino-mega` | Classic 16 MHz ATmega2560 Mega profile through AVR GCC, with its own memory/GPIO contract | `program.elf`, `program.hex`, `program.c` |
-| `brickwright/rp2040-sram` | Cortex-M0+ SRAM-load runtime with UART0, digital GPIO, and blocking delays | ELF, binary, C, image JSON, `start.S`, `sram.ld` |
+```sh
+make brickwright/cpm8080 brickwright/cpmz80 brickwright/msdos
+make brickwright/arduino-mega
+make brickwright/rp2040-sram
+```
 
-The CP/M and DOS proposals expose existing native backends through new drivers
-and artifact paths. RP2040's proposal is an SRAM-loaded program, not a UF2 or
-flash-boot image. All five additions include licenses and source-revision/hash
-manifests. These candidate commands require the proposal's source; the merged
-catalog above remains the entry point for this README's main-branch examples.
-
-The pinned proposal guides explain the details:
-[native CP/M and DOS](https://github.com/CrispStrobe/cowgol/blob/fe00783e98cb9c13415bde8594c2cfd6eca4c0b1/doc/brickwright-retro.md),
-[Arduino Mega 2560](https://github.com/CrispStrobe/cowgol/blob/fe00783e98cb9c13415bde8594c2cfd6eca4c0b1/doc/brickwright-mega.md),
-and [RP2040 SRAM](https://github.com/CrispStrobe/cowgol/blob/fe00783e98cb9c13415bde8594c2cfd6eca4c0b1/doc/brickwright-rp2040.md).
-Their integration would expand the catalog to fifteen targets and CI to seven
-workflows; follow PR #5 for its qualification and merge status.
+See the guides for [native CP/M and DOS](doc/brickwright-retro.md),
+[Arduino Mega 2560](doc/brickwright-mega.md), and
+[RP2040 SRAM](doc/brickwright-rp2040.md). RP2040 output requires the documented
+SRAM loader and is not a flash-boot or UF2 image. All five publish licenses,
+source revisions, and hashes with the program artifacts.
 
 ## Write and compile Cowgol
 
@@ -867,7 +862,7 @@ firmware; a BBC Tube binary is not a generic 6502 ROM.
 [`src/toolchains.py`](src/toolchains.py),
 [`config.py`](config.py), and the
 [target catalog](doc/brickwright-targets.json) describe the available combinations.
-The ten public Brickwright artifact targets have the separate contracts and
+The fifteen public Brickwright artifact targets have the separate contracts and
 execution coverage described above.
 
 ## Tests and GitHub Actions
@@ -943,20 +938,22 @@ execute the emitted C.
 
 ### Workflows and downloads
 
-All five workflows run on pull requests, pushes to `main`/`master`, and manual
+All seven workflows run on pull requests, pushes to `main`/`master`, and manual
 dispatch. Per-workflow concurrency cancels superseded runs for the same PR/ref.
 
 | Workflow | Purpose | Uploaded artifact names |
 | --- | --- | --- |
 | [C/C++ CI](.github/workflows/ccpp.yml) | Full upstream compiler build and native regression paths | — |
 | [Brickwright C bridge](.github/workflows/brickwright.yml) | Host, artifact-interface, Eater, and AVR execution | — |
-| [Brickwright target artifacts](.github/workflows/brickwright-targets.yml) | Six host/AVR/Eater catalog builds | `cowgol-cgen-host`, `cowgol-cgen-console`, `cowgol-arduino-uno`, `cowgol-arduino-nano`, `cowgol-atmega168p`, `cowgol-eater6502` |
+| [Brickwright target artifacts](.github/workflows/brickwright-targets.yml) | Seven host/AVR/Eater catalog builds | `cowgol-cgen-host`, `cowgol-cgen-console`, `cowgol-arduino-uno`, `cowgol-arduino-nano`, `cowgol-atmega168p`, `cowgol-arduino-mega`, `cowgol-eater6502` |
+| [Brickwright CP-M and DOS](.github/workflows/brickwright-retro.yml) | Native OS execution, validation, and packaging | `cowgol-cpm8080`, `cowgol-cpmz80`, `cowgol-msdos` |
+| [Brickwright RP2040 SRAM](.github/workflows/brickwright-rp2040.yml) | Cortex-M0+ execution, image validation, and packaging | `cowgol-rp2040-sram` |
 | [Brickwright RV32 console](.github/workflows/brickwright-riscv.yml) | RV32 execution, image validation, and packaging | `cowgol-riscv32` |
 | [Brickwright WebAssembly](.github/workflows/brickwright-wasm.yml) | WASM application and compiler-tool execution/packaging | `cowgol-wasm32-targets`, `cowgol-wasm-compiler-tools` |
 
 Open a successful run in [GitHub Actions](https://github.com/CrispStrobe/cowgol/actions)
 and download its artifacts. The two application WASM directories share one
-archive, so ten target directories are published as **nine archives**.
+archive, so fifteen target directories are published as **fourteen archives**.
 Artifact builds invoke the same public make paths used locally.
 
 The [2026-11-28 validation record](doc/brickwright-validation-20261128.md)

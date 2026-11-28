@@ -30,8 +30,9 @@ class ArtifactTests(unittest.TestCase):
     def test_public_make_listing_works_without_legacy_build_graph(self):
         process = subprocess.run(["make", "brickwright/list"], cwd=ROOT,
                                  capture_output=True, text=True, check=True, timeout=10)
-        self.assertIn("arduino-nano", process.stdout.splitlines())
-        self.assertIn("eater6502", process.stdout.splitlines())
+        for target in ("arduino-nano", "arduino-mega", "eater6502", "cpm8080", "cpmz80",
+                       "msdos", "rp2040-sram", "wasm32-wasi", "wasm32-brickwright", "wasm-tools"):
+            self.assertIn(target, process.stdout.splitlines())
         self.assertNotIn("AB\n", process.stdout)
 
     def test_manifest_and_ci_matrix_resolve_real_paths(self):
@@ -39,6 +40,13 @@ class ArtifactTests(unittest.TestCase):
         entries = {entry["id"]: entry for entry in catalog["buildTargets"]}
         matrix = json.loads(self.invoke("--matrix").stdout)["include"]
         self.assertEqual({entry["target"] for entry in matrix}, set(entries))
+        planned = []
+        for workflow in {entry["ciWorkflow"] for entry in entries.values()}:
+            selected = json.loads(self.invoke("--matrix", "--workflow", Path(workflow).name).stdout)["include"]
+            expected = {entry["id"] for entry in entries.values() if entry["ciWorkflow"] == workflow}
+            self.assertEqual({item["target"] for item in selected}, expected)
+            planned.extend(item["target"] for item in selected)
+        self.assertCountEqual(planned, entries)
         for target in entries.values():
             for key in ("driver", "source", "ciWorkflow"):
                 self.assertTrue((ROOT / target[key]).is_file(), target[key])

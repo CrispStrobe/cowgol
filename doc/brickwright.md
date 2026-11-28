@@ -168,8 +168,10 @@ RV32 GCC/picolibc path. This repository additionally supplies an independent
 its own checked arena, ELF validation and ECALL startup. Both paths use the
 cgen backend; neither adds a native Cowgol RISC-V code generator.
 
-The fork now provides a [freestanding RV32 console driver](brickwright-riscv.md)
-and [WebAssembly application and hosted-compiler builds](brickwright-wasm.md).
+The fork now provides a [freestanding RV32 console driver](brickwright-riscv.md),
+an [RP2040 SRAM console driver](brickwright-rp2040.md),
+[native CP/M and DOS drivers](brickwright-retro.md), and
+[WebAssembly application and hosted-compiler builds](brickwright-wasm.md).
 Their [public build paths and CI artifacts](brickwright-builds.md) carry explicit
 memory, I/O and execution contracts. The WASM-hosted Cowgol tools emit C; a C
 toolchain remains necessary for the final executable. `cmain()` uses static workspace and is not
@@ -182,6 +184,16 @@ Big-endian C hosts remain unsupported and fail at compile time.
 separate 30,720-byte flash budget for the classic Nano's 2 KiB bootloader.
 UART, GPIO, heap and stack contracts match Uno. See
 [build paths and Nano qualification](brickwright-builds.md#classic-nano-profile).
+
+### Arduino Mega 2560 C profile
+
+`--profile arduino-mega` targets the 16 MHz ATmega2560 with USART0, Arduino
+digital pins 2..69, a 1 KiB allocation arena and a separate 1 KiB stack
+reservation. Its SRAM starts at `0x0200`; the 253,952-byte application flash
+budget leaves 8 KiB for the board bootloader. See the
+[Mega guide](brickwright-mega.md) for the extended GPIO and program-address
+execution contract. Build its ELF, HEX and generated C with
+`make brickwright/arduino-mega`.
 
 ### ATmega328P / Arduino Uno C profile
 
@@ -265,8 +277,11 @@ toolchain/backend/runtime combinations from `src/toolchains.py`, with their
 source locations. It deliberately distinguishes source availability from a
 tested hosted service or board runtime. `scripts/compile.py` provides `cgen`;
 `scripts/compile-eater6502.py` provides the Eater ROM target described below.
-Build other targets with the original build system or the separately packaged
-compiler service.
+The [native computer driver](brickwright-retro.md), `scripts/compile-retro.py`,
+builds CP/M 8080, CP/M Z80 and DOS through the original native backends. Their
+public paths are `make brickwright/cpm8080`, `make brickwright/cpmz80` and
+`make brickwright/msdos`. Build remaining upstream targets with the original
+build system or the separately packaged compiler service.
 
 CP/M output needs a CP/M environment (8080 or Z80 as appropriate). BBC output
 needs the Tube second-processor runtime, not any arbitrary 6502 machine. DOS

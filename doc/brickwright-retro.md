@@ -1,0 +1,156 @@
+# Native CP/M and DOS builds for Brickwright
+
+Cowgol's existing 8080, Z80 and 8086 backends now have standalone compiler
+commands, public artifact paths and execution-gated CI. These generate native
+machine code through the existing operating-system runtimes.
+
+| Public target | Native backend/runtime | Output | Execution qualification |
+|---|---|---|---|
+| `brickwright/cpm8080` | 8080 / CP/M 2.2 | `program.com`, `program.asm` | Bundled `cpmemu`/Z80Ex, plus the pinned Brickwright Z80 machine running real CP/M |
+| `brickwright/cpmz80` | Z80 / CP/M 2.2 | `program.com`, `program.asm` | Bundled `cpmemu`/Z80Ex, plus the pinned Brickwright Z80 machine running real CP/M |
+| `brickwright/msdos` | 8086 / DOS | `program.exe`, `program.asm` | Bundled `emu2` CPU and DOS implementation |
+
+Each public build also includes `COPYING` and the standard source-revision,
+size and SHA-256 `manifest.json`. Outputs live under
+`dist/brickwright/<target>/`. The example is
+`examples/brickwright/embedded-console.cow`; it prints signed 32-bit extrema,
+uses an initialized array and pointer, and checks empty command-line arguments.
+
+## Build and use
+
+On Ubuntu 24.04, install the native bootstrap and assembler dependencies:
+
+```sh
+sudo apt-get update
+sudo apt-get install -y build-essential ninja-build lua5.4 bison flex gpp \
+    moreutils libfl-dev libreadline-dev nasm
+make brickwright/cpm8080 brickwright/cpmz80 brickwright/msdos
+```
+
+The repository builds its own ZMAC assembler, DJLINK OMF linker and execution
+emulators. NASM is the external DOS assembler. The command builds only the
+selected native compiler chain, rather than requiring every upstream cross
+toolchain.
+
+For a custom source:
+
+```sh
+python3 scripts/compile-retro.py examples/helloworld.cow \
+    --target cpm8080 -o hello.com
+python3 scripts/compile-retro.py examples/helloworld.cow \
+    --target cpmz80 -o hello-z80.com
+python3 scripts/compile-retro.py examples/helloworld.cow \
+    --target msdos -o hello.exe
+```
+
+Use `--emit asm` to export the linked native assembly. Assembly output is also
+assembled and validated before publication, so an invalid image fails the
+command. Repeated `-I directory` options add Cowgol include directories; paths
+containing spaces are supported. `--build-only --target <target>` builds the
+compiler tools without an application, and `--no-build` reuses tools already
+built. `--nasm` or the `NASM` environment variable selects an alternate NASM
+executable. Compilation, assembly and image-validation failures leave an
+existing output file unchanged.
+
+To run the bundled execution checks:
+
+```sh
+make bin/cpmemu bin/emu2
+bin/cpmemu dist/brickwright/cpm8080/program.com
+bin/cpmemu dist/brickwright/cpmz80/program.com
+bin/emu2 dist/brickwright/msdos/program.exe
+```
+
+## CP/M memory and operating-system contract
+
+Both `.com` files load at address `0x0100` and start there. The native linker
+places a 128-byte machine stack immediately after the loaded image, followed
+by statically allocated Cowgol workspaces. The compiler driver checks the COM
+length, actual initial stack-pointer instruction, emitted workspace size and
+nonwrapping addresses together before publishing the image. It also leaves
+eight bytes for allocator bookkeeping.
+
+The default upper bound for that static layout is **`0xe400`**, the CCP load
+address of the pinned Brickwright CP/M system. For a smaller system, supply its
+corresponding bound, for example `--tpa-end 0xc400`. Values from `0x200` through
+`0xff00` are accepted, but using a larger bound requires a compatible CP/M
+memory map. The bound checks code, stack and static workspace; it does not
+introduce a separate heap arena. The inherited CP/M allocator obtains its
+upper address from the operating system's BDOS jump vector at address 6.
+
+The two backends differ in emitted instructions: `cpm8080` uses the native 8080
+backend and ZMAC's `-8` mode; `cpmz80` uses the native Z80 backend and `-z` mode.
+The execution oracles both use Z80 CPUs, so the 8080 profile is qualified as
+8080-compatible code on a Z80, not on a separate physical Intel 8080.
+
+Console output and input use CP/M BDOS calls. Newlines use CRLF. Command-line
+arguments come from the CP/M command tail, with the operating system's usual
+case and length rules; the driver does not provide host POSIX arguments.
+`Exit()` and `ExitWithError()` both warm-boot in the inherited CP/M runtime;
+there is no distinct portable nonzero process status. Programs should print a
+diagnostic before an error exit. The Z80 argument reader now handles an empty
+command tail consistently with the 8080 and DOS runtimes.
+
+The broad regression suite uses the repository's `cpmemu`, whose BDOS is a host
+implementation at `0xff00`. A separate integration test boots real CP/M 2.2 on
+the pinned Brickwright machine, lets the CCP read the compiled `.com` from its
+disk, checks the example's exact output through real BDOS, and requires a warm
+boot back to `A>`. This test uses the checked-in CP/M and BIOS ROMs from
+`CrispStrobe/bw-board` at
+[`d21d6d8b819263eb08231134b7556efa82289a90`](https://github.com/CrispStrobe/bw-board/tree/d21d6d8b819263eb08231134b7556efa82289a90).
+The machine contract is in
+[`src/cpm-system.js`](https://github.com/CrispStrobe/bw-board/blob/d21d6d8b819263eb08231134b7556efa82289a90/src/cpm-system.js),
+and the ROM provenance remains in that repository's `roms/cpm/PROVENANCE`.
+
+## DOS memory and operating-system contract
+
+`msdos` emits an **8086 real-mode MZ executable**, assembled as NASM OMF and
+linked with the repository's DJLINK. This is a DOS application, not a boot
+sector or freestanding firmware. It needs a DOS environment that provides the
+runtime's `INT 21h` services.
+
+The native backend uses 16-bit near data pointers, separate code/data segments
+and a 128-byte machine stack. The driver checks the MZ signature and declared
+file size, header length, entry address, minimum/maximum allocation, stack
+address and relocation table. Every relocation must refer to bytes in the
+loaded image. Oversized segments that cause NASM to emit 32-bit OMF records are
+rejected before DJLINK. The DJLINK map must contain the expected code/data/BSS/stack
+segments, code must fit one 64 KiB segment, and the near-data group plus eight
+bookkeeping bytes must fit 64 KiB. The stack in the MZ header must agree with
+the actual linker map. DOS overlays are not supported by this path.
+
+Console and command-tail handling use the inherited DOS runtime. Newlines use
+CRLF, `Exit()` returns DOS status 0, and `ExitWithError()` returns status 1.
+Regression tests observe these statuses in `emu2`. Allocation uses the existing
+16-bit runtime and its near-data segment; this port does not add protected
+memory or stack-overflow detection. The compiler's usual static workspace
+limits still apply.
+
+## Brickwright scope and CI
+
+The portable Brickwright API on these targets consists of `bw_print_text` and
+`bw_print_number`, through `brickwright-console.coh`. Canvas, circuit, motor,
+GPIO and delay callbacks are not supplied; unsupported calls fail compilation.
+These artifact paths do not change the Brickwright application, its compiler
+service, or its UI. CP/M is exercised on the pinned machine described above;
+DOS is exercised in the bundled emulator, not a full booted Brickwright DOS
+disk image. No physical hardware qualification is implied.
+
+`.github/workflows/brickwright-retro.yml` has one job per target. It compiles
+and executes console/signed-edge examples, argument iteration and input,
+upstream arithmetic, arrays, records, pointers, nested calls and allocation,
+plus error exit, include-path, corrupt-image and output-preservation checks.
+The CP/M jobs also run the real Brickwright CP/M boot/load/warm-boot test. Each
+job then builds and uploads the public `make brickwright/<target>` artifacts.
+
+For local qualification, check out the pinned `bw-board`, install Node 22,
+then run:
+
+```sh
+export BW_BOARD_ROOT=/absolute/path/to/bw-board
+python3 -m unittest discover -s tests/brickwright-retro -p test_retro.py -v
+```
+
+Set `RETRO_TARGET=cpm8080`, `cpmz80` or `msdos` to run one target. Missing native
+build dependencies or a missing CP/M machine checkout fail the corresponding
+test; they do not silently skip execution qualification.
