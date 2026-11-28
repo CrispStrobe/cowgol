@@ -1,0 +1,3 @@
+# The RV32 ECALL machine supplies console output only.
+# Other Brickwright operations intentionally remain undefined.
+include "brickwright-console.coh";
