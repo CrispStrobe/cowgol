@@ -233,7 +233,7 @@ AVR's 16-bit `size_t` can truncate the requested length. Allocation metadata
 also occupies the arena, so one 512-byte request correctly fails.
 
 Clocks, analog/PWM, graphics and file I/O have no binding. This profile
-does not qualify other AVR chips, board clocks or Arduino cores. The static
+does not qualify other board clocks or Arduino cores. The separate bare ATmega168P profile below has its own memory contract. The static
 stack reservation is finite and does not prove arbitrary pointer writes or
 call depth safe. The execution tests measure delay intervals from actual GPIO
 transitions, check the observed stack use and run
@@ -380,3 +380,42 @@ it checks vectors, reset, signed console limits, serial input, VIA direction
 and output-latch behavior, RAM/code bounds, output preservation on failure,
 and upstream initializer, pointer, nested-call, arithmetic and allocator
 fixtures. Every execution checks that the CPU never writes into ROM.
+
+
+### Bare ATmega168P C profile
+
+`--profile atmega168p` builds for the actual ATmega168P at **16 MHz**,
+using `-mmcu=atmega168p` and its avr-libc startup. This is a bare-chip
+profile: the complete **16 KiB flash** is available, and **no bootloader
+area** is assumed or reserved. Program through an appropriate existing
+programmer/loader; this profile does not install a bootloader or set fuses.
+
+| Resource | ATmega168P contract |
+| --- | --- |
+| Flash | $0000–$3FFF, executable reset/interrupt vectors at zero |
+| SRAM | $0100–$04FF, 1024 bytes |
+| Static storage | $0100–$02FF, 512 bytes maximum |
+| Allocation arena | Fixed 128 bytes inside static storage, including allocator metadata |
+| C stack | $0300–$04FF, upper 512 bytes reserved by the linker |
+| Clock and serial | Fixed 16 MHz; USART0 9600 baud, 8N1 |
+| Digital pins | 2–19, same D/B/C bank numbering; pins 0/1 reserved for serial |
+
+Use the same `bw_*` digital/console calls and blocking millisecond delays
+as Uno. Unsupported analog, timer, clock and graphics calls still fail to
+link. Requests exceeding the small arena fail explicitly; a program that
+allocates hundreds of bytes on Uno is not automatically portable.
+
+```sh
+python3 scripts/compile.py examples/brickwright/arduino-uno.cow \
+  --profile atmega168p --cc avr-gcc -o .obj/atmega168p.elf
+avr-objcopy -j .text -j .data -O ihex .obj/atmega168p.elf .obj/atmega168p.hex
+```
+
+The AVR suite compiles both MCU profiles and runs the resulting images with
+their own flash/SRAM sizes. It checks cold SRAM initialization, serial input,
+GPIO banks and output-latch behavior, real cycle-counted waits, stack usage,
+immutable flash, bounded allocation/reuse and explicit overflow/refusal.
+The upstream allocator fixture requiring simultaneous 100+150-byte blocks
+must report out of memory on the 128-byte profile; smaller allocations are
+verified separately. This is software execution qualification, without a
+physical-board claim.

@@ -1,4 +1,4 @@
-"""Real cgen -> avr-gcc -> ATmega328P UART/GPIO execution.
+"""Real cgen -> avr-gcc -> ATmega328P and ATmega168P UART/GPIO execution.
 
 Set AVR_GCC to avr-gcc (defaults to PATH) and AVR8JS_ROOT to the installed
 avr8js package. CI installs avr8js@0.21.1 as an independent execution oracle.
@@ -20,6 +20,15 @@ GCC = os.environ.get("AVR_GCC") or shutil.which("avr-gcc")
 @unittest.skipUnless(GCC and os.environ.get("AVR8JS_ROOT") and shutil.which("node"),
                      "requires AVR_GCC, AVR8JS_ROOT and Node")
 class AVRTests(unittest.TestCase):
+    profile = "arduino-uno"
+    mcu = "atmega328p"
+    flash_size = 32768
+    flash_limit = 32256
+    sram_size = 2048
+    heap_size = 512
+    static_end = 1792
+    allocation_size = 400
+
     def setUp(self):
         self.directory = tempfile.TemporaryDirectory(prefix="cowgol avr ")
         self.addCleanup(self.directory.cleanup)
@@ -29,7 +38,7 @@ class AVRTests(unittest.TestCase):
         source, output = self.work / "program.cow", self.work / "program.elf"
         source.write_text(code)
         process = subprocess.run([sys.executable, str(ROOT / "scripts/compile.py"), str(source),
-                                  "--profile", "arduino-uno", "--cc", GCC,
+                                  "--profile", self.profile, "--cc", GCC,
                                   "-I", str(ROOT), "-o", str(output)],
                                  capture_output=True, text=True, timeout=60)
         if not success:
@@ -46,10 +55,13 @@ class AVRTests(unittest.TestCase):
                   and all(char in "0123456789abcdefABCDEF" for char in fields[0])}
         layout = {"flash_end": values["__data_load_end"],
                   "halted_addr": values["cowgol_avr_halted"] - 0x800000,
-                  "status_addr": values["cowgol_avr_status"] - 0x800000}
-        self.assertLessEqual(layout["flash_end"], 32256)
-        self.assertLessEqual(values["__bss_end"] - 0x800000, 1792)
-        self.assertEqual(values["__stack"], 2303)
+                  "status_addr": values["cowgol_avr_status"] - 0x800000,
+                  "mcu": self.mcu, "flash_size": self.flash_size, "flash_limit": self.flash_limit,
+                  "ram_end": 256 + self.sram_size, "stack_start": self.static_end,
+                  "stack_reserve": 512, "heap_size": self.heap_size}
+        self.assertLessEqual(layout["flash_end"], self.flash_limit)
+        self.assertLessEqual(values["__bss_end"] - 0x800000, self.static_end)
+        self.assertEqual(values["__stack"], 255 + self.sram_size)
         layout_file = self.work / "layout.json"
         layout_file.write_text(json.dumps(layout))
         return hex_file, layout_file
@@ -63,8 +75,10 @@ class AVRTests(unittest.TestCase):
         runs = self.observe(*self.compile(code), **options)
         for run in runs:
             self.assertTrue(run["stopped"], run)
-            self.assertGreaterEqual(run["minSP"], 1792, "fixture exhausted the reserved C stack")
+            self.assertGreaterEqual(run["minSP"], self.static_end, "fixture exhausted the reserved C stack")
             self.assertTrue(run["flashUnchanged"])
+            self.assertEqual((run["mcu"], run["flashSize"], run["sramSize"]),
+                             (self.mcu, self.flash_size, self.sram_size))
             self.assertEqual(run["uart"], {"ubrr": 103, "ucsrb": 24, "ucsrc": 6})
         return runs
 
@@ -128,7 +142,7 @@ bw_delay(65536); bw_digital_write(13, 0);
         self.assertEqual(run["text"], "")
         self.assertEqual(run["registers"]["B"]["port"] & 32, 32)
         self.assertEqual(run["registers"]["B"]["ddr"] & 32, 32)
-        self.assertGreaterEqual(run["minSP"], 1792)
+        self.assertGreaterEqual(run["minSP"], self.static_end)
         self.assertTrue(run["flashUnchanged"])
 
     def test_negative_delays_stop_before_following_gpio(self):
@@ -153,6 +167,7 @@ if RawAlloc(65544) != nil then ExitWithError(); end if;
 if RawAlloc(512) != nil then ExitWithError(); end if;
 bw_print_text("bounded allocation");
 '''
+        code = code.replace("400", str(self.allocation_size)).replace("512", str(self.heap_size))
         run = self.execute(code)[0]
         self.assertEqual((run["status"], run["text"]), (0, "42\nbounded allocation\n"))
 
@@ -161,7 +176,7 @@ bw_print_text("bounded allocation");
             ('include "brickwright.coh"; bw_pin_mode(0, 1);', "reserved for serial"),
             ('include "brickwright.coh"; bw_digital_write(20, 1);', "pin 2..19"),
             ('include "brickwright.coh"; bw_pin_mode(2, 3);', "pin mode"),
-            ('include "malloc.coh"; var p := Alloc(513);', "Out of memory"),
+            (f'include "malloc.coh"; var p := Alloc({self.heap_size + 1});', "Out of memory"),
         ):
             with self.subTest(body=body):
                 run = self.execute('include "cowgol.coh"; ' + body)[0]
@@ -187,8 +202,32 @@ bw_print_text("bounded allocation");
                      "divrem-32bit-s", "mul-32bit-u", "shifts-32bit", "malloc"):
             with self.subTest(name=name):
                 run = self.execute((ROOT / "tests" / f"{name}.test.cow").read_text())[0]
-                self.assertEqual(run["status"], 0)
-                self.assertEqual(run["text"], (ROOT / "tests" / f"{name}.good").read_text())
+                if self.mcu == "atmega168p" and name == "malloc":
+                    # This upstream fixture needs simultaneous 100+150-byte
+                    # allocations, beyond the deliberately smaller arena.
+                    self.assertEqual(run["status"], 1)
+                    self.assertIn("Out of memory", run["text"])
+                else:
+                    self.assertEqual(run["status"], 0)
+                    self.assertEqual(run["text"], (ROOT / "tests" / f"{name}.good").read_text())
+
+
+class ATmega168PTests(AVRTests):
+    """Repeat the complete execution contract with the actual smaller MCU."""
+    profile = "atmega168p"
+    mcu = "atmega168p"
+    flash_size = flash_limit = 16384
+    sram_size = 1024
+    heap_size = 128
+    static_end = 768
+    allocation_size = 64
+
+    def test_small_chip_does_not_borrow_uno_memory_or_bootloader(self):
+        # This workspace fits on the Uno but must fail at 1 KiB SRAM.
+        process = self.compile('include "cowgol.coh"; var large: uint8[512]; '
+                               'MemSet(&large[0], 1, @bytesof large); print_i8(large[0]);',
+                               success=False)
+        self.assertIn("data", process.stderr)
 
 
 if __name__ == "__main__":

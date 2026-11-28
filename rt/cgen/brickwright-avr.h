@@ -1,17 +1,24 @@
-/* ATmega328P / Arduino Uno binding for Cowgol cgen. BSD-2-Clause.
+/* ATmega328P / Uno and bare ATmega168P bindings for Cowgol cgen. BSD-2-Clause.
  * Fixed 16 MHz, USART0 9600 baud 8N1, digital pins 2..19 and blocking delays.
  * Include after cowgol.h, brickwright.h and brickwright-console.h. */
 #ifndef COWGOL_BRICKWRIGHT_AVR_H
 #define COWGOL_BRICKWRIGHT_AVR_H
 
-#if !defined(__AVR_ATmega328P__)
-#error "The Cowgol Arduino Uno profile requires an ATmega328P."
+#if defined(__AVR_ATmega328P__)
+#define COWGOL_AVR_NAME "ATmega328P"
+#if COWGOL_RAM_SIZE != 512
+#error "The Cowgol ATmega328P profile reserves a 512-byte allocation arena."
+#endif
+#elif defined(__AVR_ATmega168P__)
+#define COWGOL_AVR_NAME "ATmega168P"
+#if COWGOL_RAM_SIZE != 128
+#error "The Cowgol ATmega168P profile reserves a 128-byte allocation arena."
+#endif
+#else
+#error "The Cowgol AVR binding requires an explicitly qualified ATmega328P or ATmega168P."
 #endif
 #if !defined(F_CPU) || F_CPU != 16000000UL
-#error "The Cowgol Arduino Uno profile requires a 16 MHz clock."
-#endif
-#if COWGOL_RAM_SIZE != 512
-#error "The Cowgol Arduino Uno profile reserves a 512-byte allocation arena."
+#error "The Cowgol AVR profiles require a 16 MHz clock."
 #endif
 
 #include <avr/io.h>
@@ -54,7 +61,7 @@ __attribute__((noreturn)) void cowgol_avr_exit(int status)
 
 static void cowgol_avr_bad_pin(void)
 {
-    cowgol_bw_print_text("ATmega328P GPIO requires pin 2..19; 0/1 are reserved for serial");
+    cowgol_bw_print_text(COWGOL_AVR_NAME " GPIO requires pin 2..19; 0/1 are reserved for serial");
     cowgol_avr_exit(1);
 }
 
@@ -84,7 +91,7 @@ void cowgol_bw_pin_mode(int32_t pin, int32_t mode)
     }
     else
     {
-        cowgol_bw_print_text("ATmega328P pin mode must be 0 (input), 1 (output), or 2 (pull-up)");
+        cowgol_bw_print_text(COWGOL_AVR_NAME " pin mode must be 0 (input), 1 (output), or 2 (pull-up)");
         cowgol_avr_exit(1);
     }
 }
@@ -114,7 +121,7 @@ void cowgol_bw_delay(int32_t milliseconds)
 {
     if (milliseconds < 0)
     {
-        cowgol_bw_print_text("ATmega328P delay requires nonnegative milliseconds");
+        cowgol_bw_print_text(COWGOL_AVR_NAME " delay requires nonnegative milliseconds");
         cowgol_avr_exit(1);
     }
     /* A constant cycle count avoids 16-bit AVR integer truncation and any

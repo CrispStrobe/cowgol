@@ -20,6 +20,12 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 C_FLAGS = ["-std=gnu99", "-O2", "-fno-strict-aliasing", "-fwrapv"]
 TOOLS = ("cowfe", "cowbe", "cowlink")
+AVR_PROFILES = {
+    "arduino-uno": {"mcu": "atmega328p", "heap": 512, "flash": 32256, "static": 1536},
+    # Bare chip: full 16 KiB flash, 1 KiB SRAM and no board bootloader.
+    # The upper 512 bytes of SRAM are reserved for the C stack.
+    "atmega168p": {"mcu": "atmega168p", "heap": 128, "flash": 16384, "static": 512},
+}
 
 
 def run(command, verbose=False):
@@ -87,9 +93,9 @@ def standalone_c(text, args):
     header = (ROOT / "rt/cgen/cowgol.h").read_text()
     if args.with_brickwright:
         header += "\n" + (ROOT / "rt/cgen/brickwright.h").read_text()
-    if args.profile in ("embedded-console", "arduino-uno"):
+    if args.profile == "embedded-console" or args.profile in AVR_PROFILES:
         header += "\n" + (ROOT / "rt/cgen/brickwright-console.h").read_text()
-    if args.profile == "arduino-uno":
+    if args.profile in AVR_PROFILES:
         header += "\n" + (ROOT / "rt/cgen/brickwright-avr.h").read_text()
     if not text.startswith('#include "cowgol.h"\n'):
         raise RuntimeError("unexpected cgen output: missing runtime include")
@@ -113,8 +119,8 @@ def parse_args(argv=None):
     parser.add_argument("--host-source", action="append", type=Path, default=[])
     parser.add_argument("--cflag", action="append", default=[], help="additional C option (use --cflag=-DNAME)")
     parser.add_argument("--with-brickwright", action="store_true", help="declare the canvas and circuit host callbacks")
-    parser.add_argument("--profile", choices=("host", "embedded-console", "arduino-uno"), default="host",
-                        help="embedded-console: portable print callbacks; arduino-uno: 16 MHz ATmega328P UART/GPIO/delays with a 512-byte arena")
+    parser.add_argument("--profile", choices=("host", "embedded-console", *AVR_PROFILES), default="host",
+                        help="embedded-console: portable print callbacks; arduino-uno / atmega168p: 16 MHz UART/GPIO/delays with fixed MCU memory contracts")
     parser.add_argument("--no-main", action="store_true", help="host calls cmain() itself")
     parser.add_argument("--no-posix", action="store_true", help="omit POSIX file API headers (file.coh is unavailable)")
     parser.add_argument("--no-args", action="store_true", help="main(void), with a safe empty argv and no argv allocation")
@@ -127,17 +133,18 @@ def parse_args(argv=None):
         args.no_args = True
         if args.ram_size is None:
             args.ram_size = 65536
-    if args.profile == "arduino-uno":
-        if args.ram_size not in (None, 512):
-            parser.error("arduino-uno uses a fixed 512-byte arena")
+    if args.profile in AVR_PROFILES:
+        profile = AVR_PROFILES[args.profile]
+        if args.ram_size not in (None, profile["heap"]):
+            parser.error(f"{args.profile} uses a fixed {profile['heap']}-byte arena")
         args.with_brickwright = args.no_posix = args.no_args = args.no_main = True
-        args.ram_size = 512
+        args.ram_size = profile["heap"]
         args.include.append(ROOT / "rt/cgen-avr")
         if args.emit == "native":
-            args.cflag += ["-mmcu=atmega328p", "-DF_CPU=16000000UL", "-Os",
+            args.cflag += [f"-mmcu={profile['mcu']}", "-DF_CPU=16000000UL", "-Os",
                            "-ffunction-sections", "-fdata-sections", "-Wl,--gc-sections",
-                           "-Wl,--defsym=__TEXT_REGION_LENGTH__=32256",
-                           "-Wl,--defsym=__DATA_REGION_LENGTH__=1536"]
+                           f"-Wl,--defsym=__TEXT_REGION_LENGTH__={profile['flash']}",
+                           f"-Wl,--defsym=__DATA_REGION_LENGTH__={profile['static']}"]
     if not args.bootstrap_only and (args.source is None or args.output is None):
         parser.error("source and --output are required unless --bootstrap-only is used")
     if args.ram_size is not None and (args.ram_size < 8 or args.ram_size % 8):
