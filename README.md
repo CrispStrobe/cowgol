@@ -18,6 +18,7 @@ build standalone WASM applications, or run the Cowgol compiler itself in WASM.
 - [Quick start](#quick-start)
 - [What this fork provides](#what-this-fork-provides)
 - [Build targets and artifacts](#build-targets-and-artifacts)
+- [Active target expansion](#active-target-expansion)
 - [Write and compile Cowgol](#write-and-compile-cowgol)
 - [Brickwright host interface](#brickwright-host-interface)
 - [AVR: Uno, Nano, and ATmega168P](#avr-uno-nano-and-atmega168p)
@@ -190,6 +191,35 @@ The source revision is the actual checkout commit. In a pull-request workflow,
 that can be GitHub's PR merge checkout. See the
 [build and artifact guide](doc/brickwright-builds.md) for the full schema and
 tool overrides.
+
+### Active target expansion
+
+[PR #5](https://github.com/CrispStrobe/cowgol/pull/5) proposes five additional
+public paths. **These are pending additions, separate from the ten merged
+targets above.** At this README's 2026-11-28 update, that PR is open and unmerged.
+The following descriptions refer to its
+[source snapshot](https://github.com/CrispStrobe/cowgol/tree/fe00783e98cb9c13415bde8594c2cfd6eca4c0b1).
+
+| Proposed make path | Runtime intent | Main outputs |
+| --- | --- | --- |
+| `brickwright/cpm8080` | Native 8080-compatible CP/M 2.2 programs | `program.com`, `program.asm` |
+| `brickwright/cpmz80` | Native Z80 CP/M 2.2 programs | `program.com`, `program.asm` |
+| `brickwright/msdos` | Native 8086 DOS applications using the OS loader and services | `program.exe`, `program.asm` |
+| `brickwright/arduino-mega` | Classic 16 MHz ATmega2560 Mega profile through AVR GCC, with its own memory/GPIO contract | `program.elf`, `program.hex`, `program.c` |
+| `brickwright/rp2040-sram` | Cortex-M0+ SRAM-load runtime with UART0, digital GPIO, and blocking delays | ELF, binary, C, image JSON, `start.S`, `sram.ld` |
+
+The CP/M and DOS proposals expose existing native backends through new drivers
+and artifact paths. RP2040's proposal is an SRAM-loaded program, not a UF2 or
+flash-boot image. All five additions include licenses and source-revision/hash
+manifests. These candidate commands require the proposal's source; the merged
+catalog above remains the entry point for this README's main-branch examples.
+
+The pinned proposal guides explain the details:
+[native CP/M and DOS](https://github.com/CrispStrobe/cowgol/blob/fe00783e98cb9c13415bde8594c2cfd6eca4c0b1/doc/brickwright-retro.md),
+[Arduino Mega 2560](https://github.com/CrispStrobe/cowgol/blob/fe00783e98cb9c13415bde8594c2cfd6eca4c0b1/doc/brickwright-mega.md),
+and [RP2040 SRAM](https://github.com/CrispStrobe/cowgol/blob/fe00783e98cb9c13415bde8594c2cfd6eca4c0b1/doc/brickwright-rp2040.md).
+Their integration would expand the catalog to fifteen targets and CI to seven
+workflows; follow PR #5 for its qualification and merge status.
 
 ## Write and compile Cowgol
 
@@ -572,7 +602,8 @@ export PATH="$(dirname "$COWGOL_NODE"):$PATH"
 ```
 
 This matches the [WASM workflow](.github/workflows/brickwright-wasm.yml).
-Activate the SDK in each new shell. `EMCC` or `--emcc` can select its compiler.
+In each new Bash shell, source `.deps/emsdk/emsdk_env.sh` again, then restore
+Node 22 on `PATH` as above. `EMCC` or `--emcc` can select the compiler.
 
 ### Build and run
 
@@ -777,7 +808,7 @@ Implementation and tests:
 
 The full build rebuilds Cowgol's current sources and enables target combinations
 according to available toolchains. It needs GNU Make 4+, Python 3, Ninja, a C/C++
-compiler, Lua, and the assemblers, linkers, emulators, and support libraries
+compiler, pkg-config, Lua, and the assemblers, linkers, emulators, and support libraries
 used by the chosen targets. This is a larger dependency set than the host
 convenience path.
 
@@ -875,7 +906,8 @@ intervals, stack use, allocation, and distinct Uno/Nano flash limits.
 
 ### Emulated Eater and RV32 machines
 
-Obtain the exact machine source pinned in CI. Those jobs use Node 20:
+Obtain the exact machine source pinned in CI. Eater CI uses Node 20;
+RV32 CI uses Node 22:
 
 ```sh
 mkdir -p .deps
