@@ -363,7 +363,7 @@ gen r32 := SUBREF():s
 
 gen r32 := CONSTANT():c
 {
-	var r := RegCacheFindConstant($c.value as uint32);
+	var r := FindFirst(RegCacheFindConstant($c.value as uint32));
 	if r != 0 then
 		if r == $$ then
 			return;
@@ -404,7 +404,7 @@ gen r32 := CONSTANT():c
 
 gen r32 := ADDRESS():a
 {
-	var r := RegCacheFindAddress(&$a.sym, $a.off);
+	var r := FindFirst(RegCacheFindAddress(&$a.sym, $a.off));
 	if r != 0 then
 		if r == $$ then
 			return;
@@ -559,7 +559,9 @@ gen STORE4(r32:lhs, DEREF4(ADD4(r32:ptr, LSHIFT4(r32:rhs, CONSTANT():c))))
 
 %{
 	sub LoadAddress(dest: RegId, insn: string, sym: [Symbol], off: Size) is
-		var r := RegCacheFindValue(sym, off);
+		# RegCacheFindValue returns a mask of every register known to hold
+		# this value; LoadAddress needs one concrete register.
+		var r := FindFirst(RegCacheFindValue(sym, off));
 		if r != 0 then
 			if r == dest then
 				return;
