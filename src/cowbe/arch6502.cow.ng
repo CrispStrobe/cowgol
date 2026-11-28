@@ -881,6 +881,19 @@ gen JUMP():j uses all
     sub DoParamDirect_ldy(operand: [MOperand], offset: uint8) is R_flush(REG_A); DoParamDirect(operand, OC_LDY, offset); end sub;
     sub DoParamDirect_sta(operand: [MOperand], offset: uint8) is                 DoParamDirect(operand, OC_STA, offset); end sub;
 
+    sub LoadXA(op: [MOperand]) is
+        if (op.mode == MODE_STACKI) or (op.mode == MODE_SYMBOLI) then
+            # LDX has no (zp),y addressing mode. Load the high byte through A,
+            # move it to X, then load the low byte through A.
+            DoParamDirect_lda(op, 1);
+            E_tax();
+            DoParamDirect_lda(op, 0);
+        else
+            DoParamDirect_lda(op, 0);
+            DoParamDirect(op, OC_LDX, 1);
+        end if;
+    end sub;
+
     sub ArchBeginComment() is
         E("\t; ");
     end sub;
@@ -1028,6 +1041,17 @@ gen STARTSUB() uses all
     RegCacheReset();
 
     EmitterOpenStream(current_subr);
+
+    if (current_subr.flags & SUB_IS_INTERFACE) != 0 then
+        # An interface used as a first-class function value is a valid
+        # pointer target even when it is only a null sentinel. Emit a
+        # callable stub so references from initialiser tables resolve.
+        E("\n\n\t; ");
+        E(current_subr.name);
+        E_nl();
+        E_b8(COO_ESCAPE_THISSUB);
+        E(":\n\trts\n");
+    end if;
 
     E("\n\n\t; ");
     E(current_subr.name);
@@ -1523,8 +1547,7 @@ gen a16 := FALLBACK(xa) cost -1000
 gen xa := FALLBACK(a16) uses y cost -1000
 {
     var op := PopOp();
-    DoParamDirect_lda(op, 0);
-    DoParamDirect(op, OC_LDX, 1);
+    LoadXA(op);
 }
 
 gen xa := DEREF2(ADDRESS():a)
@@ -1672,8 +1695,7 @@ gen xa := RSHIFTS2(xa, y) { E_callhelper("_rshifts2"); }
         E_nl();
 
         var rhs := PopOp();
-        DoParamDirect_lda(rhs, 0);
-        DoParamDirect(rhs, OC_LDX, 1);
+        LoadXA(rhs);
         E_callhelper(name);
     end sub;
 
