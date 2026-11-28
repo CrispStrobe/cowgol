@@ -111,8 +111,13 @@ sub ExprAdd(lhs: [Node], rhs: [Node]): (result: [Node]) is
 	var ltype := lhs.type;
 	var rtype := rhs.type;
 	if (IsPtr(ltype) != 0) then
-		if (IsPtr(rtype) != 0) or (rtype != intptr_type) then
+		if (IsPtr(rtype) != 0) or (IsNum(rtype) == 0) then
 			cant_add_that();
+		elseif rtype != intptr_type then
+			# Older Cowgol code indexes with uint8/uint16. Promote the
+			# index to the target's pointer width instead of rejecting it.
+			rhs := MidCCast(intptr_type.width as uint8, rhs, IsSNum(rtype));
+			rhs.type := intptr_type;
 		end if;
 	elseif IsPtr(rtype) != 0 then
 		cant_add_that();
@@ -133,8 +138,14 @@ sub ExprSub(lhs: [Node], rhs: [Node]): (result: [Node]) is
 
 	var ltype := lhs.type;
 	var rtype := rhs.type;
-	if (IsPtr(ltype) != 0) and (IsPtr(rtype) == 0) and (rtype != intptr_type) then
-		cant_sub_that();
+	if (IsPtr(ltype) != 0) and (IsPtr(rtype) == 0) then
+		if IsNum(rtype) == 0 then
+			cant_sub_that();
+		elseif rtype != intptr_type then
+			rhs := MidCCast(intptr_type.width as uint8, rhs, IsSNum(rtype));
+			rhs.type := intptr_type;
+			rtype := intptr_type;
+		end if;
 	elseif (IsNum(ltype) != 0) and (IsPtr(rtype) != 0) then
 		cant_sub_that();
 	elseif (IsNum(ltype) != 0) and (IsNum(rtype) != 0) and (ltype != rtype) then
