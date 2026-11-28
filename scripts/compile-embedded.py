@@ -217,12 +217,21 @@ def firmware_bundle(build, board, destination):
 def publish_tree(source, destination):
     # Compilation and validation have completed before touching previous output.
     # Publish each file atomically, retaining unrelated files in existing folders.
+    files = [item for item in sorted(source.rglob("*")) if item.is_file()]
+    # Validate the complete publication set before changing anything. In
+    # particular, an existing out/src symlink must not redirect program.c
+    # into a source tree outside the requested output folder.
+    for item in files:
+        target = destination
+        for part in item.relative_to(source).parts:
+            target = target / part
+            if target.is_symlink():
+                raise ValueError("output tree must not contain symlink destinations")
     destination.mkdir(parents=True, exist_ok=True)
-    for item in sorted(source.rglob("*")):
-        if item.is_file():
-            target = destination / item.relative_to(source)
-            target.parent.mkdir(parents=True, exist_ok=True)
-            item.replace(target)
+    for item in files:
+        target = destination / item.relative_to(source)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        item.replace(target)
 
 
 def main(argv=None):
