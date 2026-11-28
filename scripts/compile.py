@@ -22,6 +22,8 @@ C_FLAGS = ["-std=gnu99", "-O2", "-fno-strict-aliasing", "-fwrapv"]
 TOOLS = ("cowfe", "cowbe", "cowlink")
 AVR_PROFILES = {
     "arduino-uno": {"mcu": "atmega328p", "heap": 512, "flash": 32256, "static": 1536},
+    # Classic Nano with the 2 KiB serial bootloader, not the Uno Optiboot limit.
+    "arduino-nano": {"mcu": "atmega328p", "heap": 512, "flash": 30720, "static": 1536},
     # Bare chip: full 16 KiB flash, 1 KiB SRAM and no board bootloader.
     # The upper 512 bytes of SRAM are reserved for the C stack.
     "atmega168p": {"mcu": "atmega168p", "heap": 128, "flash": 16384, "static": 512},
@@ -120,7 +122,7 @@ def parse_args(argv=None):
     parser.add_argument("--cflag", action="append", default=[], help="additional C option (use --cflag=-DNAME)")
     parser.add_argument("--with-brickwright", action="store_true", help="declare the canvas and circuit host callbacks")
     parser.add_argument("--profile", choices=("host", "embedded-console", *AVR_PROFILES), default="host",
-                        help="embedded-console: portable print callbacks; arduino-uno / atmega168p: 16 MHz UART/GPIO/delays with fixed MCU memory contracts")
+                        help="embedded-console: portable print callbacks; arduino-uno / arduino-nano / atmega168p: 16 MHz UART/GPIO/delays with fixed MCU memory contracts")
     parser.add_argument("--no-main", action="store_true", help="host calls cmain() itself")
     parser.add_argument("--no-posix", action="store_true", help="omit POSIX file API headers (file.coh is unavailable)")
     parser.add_argument("--no-args", action="store_true", help="main(void), with a safe empty argv and no argv allocation")
