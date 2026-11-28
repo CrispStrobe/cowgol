@@ -1,5 +1,7 @@
 """Real cgen compiler/runtime integration tests; requires Python 3 and cc only."""
 from pathlib import Path
+import os
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -40,6 +42,42 @@ class CompilerTests(unittest.TestCase):
         binary = self.work / "hello program"
         self.compile(source, "-o", binary)
         self.assertEqual(self.execute(binary), "Hello, world!\n")
+
+    def test_avr_compiler_selection_honours_explicit_overrides(self):
+        # Observe the invoked command, including a wrapper with spaces. These
+        # probes deliberately fail before linking; they are not fake firmware.
+        tools = self.work / "compiler probes"
+        tools.mkdir()
+        automatic = tools / "avr-gcc"
+        automatic.write_text(f"#!{sys.executable}\n"
+                             "import sys\n"
+                             "sys.stderr.write('selected compiler: automatic\\n')\n"
+                             "raise SystemExit(29)\n")
+        automatic.chmod(0o755)
+        wrapper = tools / "selected compiler.py"
+        wrapper.write_text("import sys\n"
+                           "sys.stderr.write('selected compiler: ' + sys.argv[1] + '\\n')\n"
+                           "raise SystemExit(29)\n")
+        environment_cc = shlex.join([sys.executable, str(wrapper), "environment"])
+        explicit_cc = shlex.join([sys.executable, str(wrapper), "explicit"])
+        output = self.work / "retained.elf"
+        output.write_bytes(b"previous output")
+        for cc, flags, selected in ((None, [], "automatic"),
+                                    (environment_cc, [], "environment"),
+                                    (environment_cc, ["--cc", explicit_cc], "explicit")):
+            with self.subTest(selected=selected):
+                env = dict(os.environ, PATH=str(tools) + os.pathsep + os.environ.get("PATH", ""))
+                env.pop("CC", None)
+                if cc is not None:
+                    env["CC"] = cc
+                result = subprocess.run(
+                    [sys.executable, str(DRIVER), str(ROOT / "examples/helloworld.cow"),
+                     "--build-dir", str(BUILD), "--profile", "arduino-uno",
+                     "-o", str(output), *flags],
+                    env=env, capture_output=True, text=True, timeout=30)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("selected compiler: " + selected, result.stderr)
+                self.assertEqual(output.read_bytes(), b"previous output")
 
     def test_c_export_is_standalone(self):
         output = self.work / "program.c"

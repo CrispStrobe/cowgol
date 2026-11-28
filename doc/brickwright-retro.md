@@ -64,11 +64,15 @@ bin/emu2 dist/brickwright/msdos/program.exe
 ## CP/M memory and operating-system contract
 
 Both `.com` files load at address `0x0100` and start there. The native linker
-places a 128-byte machine stack immediately after the loaded image, followed
-by statically allocated Cowgol workspaces. The compiler driver checks the COM
-length, actual initial stack-pointer instruction, emitted workspace size and
-nonwrapping addresses together before publishing the image. It also leaves
-eight bytes for allocator bookkeeping.
+places a 128-byte machine stack at its `TOP` symbol, followed by statically
+allocated Cowgol workspaces. The compiler driver reads `TOP` from the actual
+zmac listing, requires the COM file to cover the live image through `TOP`, and
+checks that the initial stack-pointer instruction sets `SP` to `TOP + 128`.
+Zmac may emit unused bytes after `TOP`; those bytes do not move the stack.
+The full load image, emitted workspace size, and nonwrapping addresses are
+checked together before publication. Truncation before `TOP` is rejected even
+when the first three startup bytes survive. The layout also leaves eight
+bytes for allocator bookkeeping.
 
 The default upper bound for that static layout is **`0xe400`**, the CCP load
 address of the pinned Brickwright CP/M system. For a smaller system, supply its

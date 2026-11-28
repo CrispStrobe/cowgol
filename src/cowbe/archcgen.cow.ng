@@ -712,6 +712,7 @@ gen v8 := STRING():s
 
 	var initialiser_buffer: uint8[8];
 	var initialiser_buffer_fill_bytes: uint8 := 0;
+	var initialiser_any: uint8 := 0;
 
 	sub FlushInitialiserBuffer() is
 		if initialiser_buffer_fill_bytes != 0 then
@@ -731,6 +732,7 @@ gen v8 := STRING():s
 	end sub;
 
 	sub E_bytes(ptr: [uint8], width: uint8) is
+		initialiser_any := 1;
 		while width != 0 loop
 			initialiser_buffer[initialiser_buffer_fill_bytes] := [ptr];
 			ptr := ptr + 1;
@@ -762,6 +764,7 @@ gen STARTINIT():s
 	E("[] = {\n");
 
 	initialiser_buffer_fill_bytes := 0;
+	initialiser_any := 0;
 }
 	
 gen INIT1():c { E_bytes(&$c.value as [uint8], 1); }
@@ -771,6 +774,7 @@ gen INIT8():c { E_bytes(&$c.value as [uint8], 8); }
 
 gen INITSUBREF():a
 {
+	initialiser_any := 1;
 	CheckBufferAlignment();
 
 	E("\t{ .ptr = (void*)");
@@ -780,6 +784,7 @@ gen INITSUBREF():a
 
 gen INITADDRESS():a
 {
+	initialiser_any := 1;
 	CheckBufferAlignment();
 
 	E("\t{ .ptr = (void*)");
@@ -789,6 +794,7 @@ gen INITADDRESS():a
 
 gen INITSTRING():s
 {
+	initialiser_any := 1;
 	CheckBufferAlignment();
 
 	E("\t{ .ptr = (void*)");
@@ -801,6 +807,12 @@ gen INITSTRING():s
 gen ENDINIT()
 {
 	FlushInitialiserBuffer();
+	if initialiser_any == 0 then
+		# SDCC (and strict C) cannot size an empty initialiser list. A
+		# zero-length static object is unreachable; one brace-enclosed zero
+		# keeps the declaration valid for scalar, pointer and union arrays.
+		E("\t{ 0 }\n");
+	end if;
 	E("};\n");
 	EmitterCloseStream();
 }

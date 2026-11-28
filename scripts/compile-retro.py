@@ -11,6 +11,7 @@ import os
 from pathlib import Path
 import re
 import struct
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -44,7 +45,20 @@ def build_targets(target):
             "bin/djlink" if target == "msdos" else "bin/zmac"]
 
 
-def validate_cpm(data, assembly, tpa_end=0xe400):
+def parse_top(listing):
+    """Return the linker's TOP symbol from a zmac listing.
+
+    The .cim file can contain a short dead tail after TOP (zmac writes the
+    highest generated address, which is not always the live code end). The
+    startup SP is derived from TOP, so TOP is the authoritative bound.
+    """
+    matches = re.findall(r"(?mi)^top[ \t]+([0-9a-f]+)[ \t]*\r?$", listing)
+    if len(matches) != 1:
+        raise ValueError("cannot determine TOP from the zmac listing")
+    return int(matches[0], 16)
+
+
+def validate_cpm(data, assembly, tpa_end=0xe400, expected_top=None):
     """Check the canonical COM layout, including uninitialised workspace.
 
     COM has no file header. The compiler's initial LD/LXI SP and its emitted
@@ -59,8 +73,18 @@ def validate_cpm(data, assembly, tpa_end=0xe400):
     layout = re.findall(r"(?m)^ws equ TOP\+([0-9]+)\s*\nLOMEM equ ws\+([0-9]+)\s*$", assembly)
     if len(layout) != 1 or int(layout[0][0]) != 128:
         raise ValueError("CP/M linker did not emit the expected stack/workspace layout")
-    stack_top = 0x100 + len(data) + 128
-    if len(data) < 3 or data[0] != 0x31 or int.from_bytes(data[1:3], "little") != stack_top:
+    if len(data) < 3 or data[0] != 0x31:
+        raise ValueError("CP/M startup stack does not match the image at 0x100")
+    stack_top = int.from_bytes(data[1:3], "little")
+    if expected_top is None:
+        # Unit-test/backwards-compatible path: assume TOP is the file end.
+        expected_top = 0x100 + len(data)
+    # TOP describes the live code, not the bytes physically present in the
+    # file. A dead assembler tail is allowed, but every byte before TOP must
+    # exist; matching SP alone would also accept a three-byte truncated image.
+    if not isinstance(expected_top, int) or not 0x103 <= expected_top <= 0x100 + len(data):
+        raise ValueError("CP/M TOP is outside the complete loaded image")
+    if stack_top != expected_top + 128:
         raise ValueError("CP/M startup stack does not match the image at 0x100")
     workspace_end = stack_top + int(layout[0][1])
     # Leave an aligned free-block header even when malloc.coh is included.
@@ -172,7 +196,7 @@ def main(argv=None):
         profile = TARGETS[args.target]
         targets = build_targets(args.target)
         if not args.no_build:
-            run(["make", *targets], args.verbose, ROOT)
+            run([os.environ.get("MAKE") or ("gmake" if shutil.which("gmake") else "make"), *targets], args.verbose, ROOT)
         if args.build_only:
             return 0
         source, output = args.source.resolve(), args.output.resolve()
@@ -204,9 +228,18 @@ def main(argv=None):
                 # zmac chooses its output format by suffix; .cim is the flat
                 # load image, with no leading 0x100 bytes or transport header.
                 image = work / "program.cim"
-                run([ROOT / "bin/zmac", "-j", "-m", "-z" if args.target == "cpmz80" else "-8",
-                     "-o", image, assembly], args.verbose)
-                validate_cpm(image.read_bytes(), assembly.read_text(), args.tpa_end)
+                zmac = subprocess.run(
+                    [str(ROOT / "bin/zmac"), "-j", "-m", "-l",
+                     "-z" if args.target == "cpmz80" else "-8",
+                     "-o", str(image), str(assembly)],
+                    capture_output=True, text=True, errors="replace")
+                if zmac.returncode:
+                    if args.verbose:
+                        sys.stderr.write(zmac.stdout)
+                        sys.stderr.write(zmac.stderr)
+                    raise RuntimeError(f"zmac exited with status {zmac.returncode}")
+                validate_cpm(image.read_bytes(), assembly.read_text(), args.tpa_end,
+                             parse_top(zmac.stdout))
                 image.replace(binary)
             (assembly if args.emit == "asm" else binary).replace(output)
         return 0
