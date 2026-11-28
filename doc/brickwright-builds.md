@@ -115,6 +115,9 @@ These workflows run on pull requests, pushes to `main`/`master`, and manual
 dispatch. Per-workflow concurrency cancels superseded PR runs. Uploading a
 firmware image does not establish physical-board qualification.
 
+The [validation record](brickwright-validation-20261128.md) separates observed
+execution results, pinned source revisions, and the remaining workflow gates.
+
 ## Existing branch integration
 
 The [2026-11-28 branch audit](branch-integration-20261128.md) records the exact
