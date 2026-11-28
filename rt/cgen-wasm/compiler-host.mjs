@@ -71,6 +71,8 @@ export async function compileCowgol(source, options = {}) {
       writeFile(instance.FS, path, contents);
     }
     for (const [path, contents] of inputs) writeFile(instance.FS, path, contents);
+    instance.FS.mkdirTree('/work');
+    instance.FS.mkdirTree('/out');
     instance.FS.chdir('/work');
     const status = instance.callMain([...args]);
     allDiagnostics.push(...diagnostics.map(line => name + ': ' + line));
@@ -85,11 +87,11 @@ export async function compileCowgol(source, options = {}) {
   const sourceDirectory = filename.slice(0, filename.lastIndexOf('/') + 1);
   const cob = await tool('cowfe',
     ['-I/cowgol/rt/', '-I/cowgol/rt/cgen/', '-I/work/', '-I' + sourceDirectory,
-     filename, '/work/program.cob'],
-    [...project, [filename, source]], '/work/program.cob');
-  const coo = await tool('cowbe', ['/work/program.cob', '/work/program.coo'],
-    [['/work/program.cob', cob]], '/work/program.coo');
-  const generated = await tool('cowlink', ['-o', '/work/program.c', '/work/program.coo'],
-    [['/work/program.coo', coo]], '/work/program.c');
+     filename, '/out/program.cob'],
+    [...project, [filename, source]], '/out/program.cob');
+  const coo = await tool('cowbe', ['/out/program.cob', '/out/program.coo'],
+    [['/out/program.cob', cob]], '/out/program.coo');
+  const generated = await tool('cowlink', ['-o', '/out/program.c', '/out/program.coo'],
+    [['/out/program.coo', coo]], '/out/program.c');
   return { c: new TextDecoder().decode(generated), diagnostics: allDiagnostics };
 }
