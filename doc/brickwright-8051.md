@@ -48,7 +48,7 @@ C alone without an installed cross-compiler:
 python3 scripts/compile-8051.py myprogram.cow --emit c -o generated.c
 ```
 
-The repository's named artifact path is `make brickwright-stc89c52rc`, which
+The repository's named artifact path is `make brickwright/stc89c52rc`, which
 places the same firmware under `dist/brickwright/stc89c52rc/` and adds the shared
 artifact manifest and license. GitHub Actions runs that named build path and
 publishes its files.

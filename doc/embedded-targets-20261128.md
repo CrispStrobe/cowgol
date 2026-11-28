@@ -71,3 +71,28 @@ integer output. The initial canonical example then printed
 `Cowgol on STC89C52RC`, `1`, and `42`, using 3,759 bytes of code and 190 bytes
 of XRAM within the profile's limits. These figures describe that checkpoint,
 not every later program or compiler version.
+
+## Completed local software checks
+
+The integrated implementation was checked with the actual host bootstrap and
+Ubuntu 24.04 SDCC 4.2.0 plus `s51`. The following suites passed with missing
+8051 tools configured as errors, rather than skipped qualification:
+
+| Suite | Passed methods | What runs |
+| --- | ---: | --- |
+| Existing host bridge | 19 | Real Cowgol-generated native programs |
+| Public artifact interface | 5 | Host make paths, all 23 catalog routes, manifests and failure preservation |
+| Embedded SDK runtime and driver | 13 | Generated C plus the unchanged Arduino host adapter against an observable host boundary |
+| 8051 format/alias checks | 4 | HEX, memory report, reset vector, and source/output protections |
+| STC89 execution | 11 | Real SDCC images executed by s51, including UART, timers, P1 latch behavior, pointers and memory failures |
+
+The host boundary tests establish portable runtime behavior, not execution of
+the complete board SDK or physical hardware. Real per-board cross-builds remain
+separate required CI jobs. Initial draft runs without the complete test files
+were superseded and are not counted as successful qualification.
+
+The dependency audit found that a historical Nordic platform tag remained on
+GitHub after its package disappeared from the PlatformIO registry. The profile
+therefore selects available `nordicnrf52@10.9.0`. Framework dependencies are
+checked as well as platform versions, and generated firmware metadata records
+the resolved package versions used by the real build.

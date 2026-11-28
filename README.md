@@ -9,9 +9,10 @@ installation.
 
 This fork adds practical compilation paths, board runtimes, host interfaces,
 WebAssembly tools, and reproducible GitHub Actions artifacts for **Brickwright**.
-You can compile a normal Cowgol program on your computer, produce AVR firmware
-or an Eater 65C02 ROM, run an RV32 console program on Brickwright's machine,
-build standalone WASM applications, or run the Cowgol compiler itself in WASM.
+You can compile a normal Cowgol program on your computer, produce AVR, ARM,
+ESP, or 8051 firmware, build an Eater 65C02 ROM or native CP/M/DOS executable,
+run an RV32 console program on Brickwright's machine, build standalone WASM
+applications, or run the Cowgol compiler itself in WASM.
 
 ## Contents
 
@@ -87,9 +88,10 @@ The repository has several related pieces:
 - **A typed Brickwright interface.** Console, GPIO, analog I/O, time, canvas,
   and turtle operations have explicit signatures. Each target supplies its
   implemented subset; a full host supplies the remaining operations.
-- **Board and machine runtimes.** Classic Uno/Nano and bare ATmega168P through
-  AVR GCC; a native Eater 65C02 ROM backend; and a freestanding RV32IMAC console
-  runtime with validated ELF and raw-image output.
+- **Board and machine runtimes.** Uno/Nano/Mega and bare ATmega168P through
+  AVR GCC; micro:bit v2, STM32, PyBadge, and ESP boards through pinned Arduino
+  SDKs; STC89/8051 through SDCC; a native Eater 65C02 ROM backend; and RV32IMAC
+  and RP2040 SRAM runtimes with validated ELF and raw-image output.
 - **Two kinds of WebAssembly deliverable.** Application modules run Cowgol
   programs. A separate compiler bundle runs `cowfe`, `cowbe`, and `cowlink` in
   browser, worker, or Node environments and returns generated C.
@@ -104,11 +106,12 @@ The repository has several related pieces:
 
 | Route | Compiler and final toolchain | Result |
 | --- | --- | --- |
-| Host, AVR, RV32, WASM applications | C bootstrap tools produce target C; a host or cross C compiler finishes the build | Host executable, AVR ELF/HEX, RV32 ELF/binary, or WASM |
+| Host, AVR, SDK boards, 8051, RV32, RP2040, WASM applications | C bootstrap tools produce target C; a host or cross C compiler finishes the build | Executable, board firmware, machine image, or WASM |
 | Eater and other native targets | Rebuilt Cowgol frontend/backend/linker produce target assembly; the target assembler/linker finishes it | Board ROM or platform executable |
 | WASM-hosted compiler tools | Three C bootstrap programs compiled to WASM, driven through virtual filesystems | Generated C and diagnostics |
 
-AVR, RV32, and WASM application support are **C-backend runtime ports**. Eater
+AVR, SDK boards, 8051, RV32, RP2040, and WASM application support are
+**C-backend runtime ports**. Eater
 uses a native `65c02-rom` backend that keeps writable state out of ROM.
 
 Brickwright's Blocks/pseudocode translation, graphical application, and hosted
@@ -926,7 +929,8 @@ execution coverage described above.
 ## Tests and GitHub Actions
 
 Tests compile real Cowgol programs and execute the resulting host, AVR, Eater,
-RV32, or WASM output. They cover successful programs and failures: incorrect
+8051, RP2040, RV32, or WASM output. SDK board tests cross-compile real firmware
+and exercise the shared runtime on the host. They cover successful programs and failures: incorrect
 types, missing callbacks, invalid imports, large allocations, flash/static
 overflow, invalid ELF layouts, memory growth refusal, and preservation of older
 output after failed builds.
