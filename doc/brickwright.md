@@ -162,17 +162,26 @@ exercises those features and an empty argument list. POSIX files, host command
 line arguments, canvas, GPIO and timing are not supplied by this profile.
 `--no-main` may be combined with it when firmware calls `cmain()` itself.
 
-The companion compiler service uses this profile for Brickwright's RISC-V
-machine: Cowgol's cgen backend emits C, and the existing RV32 GCC/picolibc
-toolchain links it with the machine's ECALL console/startup. That is a compiled
-C host port, not a new native Cowgol RISC-V code generator. Its ELF memory
-layout and machine execution are validated in the companion repositories.
+The companion compiler service also uses this profile for its existing
+RV32 GCC/picolibc path. This repository additionally supplies an independent
+[freestanding RV32 driver](brickwright-riscv.md) using only GCC and libgcc, with
+its own checked arena, ELF validation and ECALL startup. Both paths use the
+cgen backend; neither adds a native Cowgol RISC-V code generator.
 
-These switches also permit adaptation to another firmware SDK or an Emscripten
-host. Each additional port still needs its own memory, I/O and execution
-validation; no bundled WebAssembly compiler is provided. `cmain()` uses static workspace and is not
+The fork now provides a [freestanding RV32 console driver](brickwright-riscv.md)
+and [WebAssembly application and hosted-compiler builds](brickwright-wasm.md).
+Their [public build paths and CI artifacts](brickwright-builds.md) carry explicit
+memory, I/O and execution contracts. The WASM-hosted Cowgol tools emit C; a C
+toolchain remains necessary for the final executable. `cmain()` uses static workspace and is not
 reentrant. Threading, scheduling, reset and interrupts belong to the host.
 Big-endian C hosts remain unsupported and fail at compile time.
+
+### Classic Arduino Nano C profile
+
+`--profile arduino-nano` uses the qualified 16 MHz ATmega328P runtime with a
+separate 30,720-byte flash budget for the classic Nano's 2 KiB bootloader.
+UART, GPIO, heap and stack contracts match Uno. See
+[build paths and Nano qualification](brickwright-builds.md#classic-nano-profile).
 
 ### ATmega328P / Arduino Uno C profile
 

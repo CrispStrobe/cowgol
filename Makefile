@@ -1,3 +1,11 @@
+# Brickwright artifact paths use only the dependencies of the selected target.
+# Invoke them separately from the legacy all/cross-compiler goals.
+ifneq ($(strip $(filter brickwright/%,$(MAKECMDGOALS))),)
+ifneq ($(words $(filter brickwright/%,$(MAKECMDGOALS))),$(words $(MAKECMDGOALS)))
+$(error Invoke brickwright/ targets separately from legacy build targets)
+endif
+include build/brickwright.mk
+else
 export OBJ = .obj
 export LUA = lua
 export CC = gcc
@@ -13,3 +21,4 @@ all: +all
 TARGETS = +all
 include build/ab.mk
 
+endif

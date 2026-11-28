@@ -1,0 +1,62 @@
+name: Brickwright target artifacts
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.matrix.outputs.value }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: matrix
+        run: echo "value=$(python3 scripts/build-brickwright.py --matrix --workflow brickwright-targets.yml)" >> "$GITHUB_OUTPUT"
+  build:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    name: artifact / ${{ matrix.target }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install AVR tools
+        if: matrix.group == 'avr'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-avr avr-libc binutils-avr
+      - name: Install Eater native compiler tools
+        if: matrix.group == 'eater6502'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential ninja-build lua5.4 bison flex gpp moreutils libfl-dev libreadline-dev 64tass
+      - name: Build the published target path
+        run: make brickwright/${{ matrix.target }}
+      - name: Execute host artifacts
+        if: matrix.group == 'host'
+        run: |
+          if [ "${{ matrix.target }}" = cgen-host ]; then
+            dist/brickwright/cgen-host/hello | tee actual.txt
+            printf 'Hello, world!\n' > expected.txt
+          else
+            dist/brickwright/cgen-console/console | tee actual.txt
+            printf 'Cowgol embedded console\n-2147483648\n2147483647\n21\nno arguments\n' > expected.txt
+          fi
+          diff -u expected.txt actual.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cowgol-${{ matrix.target }}
+          path: dist/brickwright/${{ matrix.target }}/
+          if-no-files-found: error

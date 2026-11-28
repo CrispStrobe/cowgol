@@ -1,0 +1,48 @@
+name: Brickwright RV32 console
+
+on:
+  push:
+    branches:
+      - master
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rv32-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  riscv32-console:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: CrispStrobe/bw-board
+          ref: d21d6d8b819263eb08231134b7556efa82289a90
+          path: test-deps/bw-board
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install the RV32 cross toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-riscv64-unknown-elf binutils-riscv64-unknown-elf
+          riscv64-unknown-elf-gcc --version
+          riscv64-unknown-elf-gcc -print-multi-lib
+      - name: Compile and execute actual RV32IMAC programs
+        env:
+          BW_BOARD_ROOT: test-deps/bw-board
+        run: python3 -m unittest discover -s tests/brickwright-riscv -p test_riscv.py -v
+      - name: Build the published RV32 target path
+        run: make brickwright/riscv32
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cowgol-riscv32
+          path: dist/brickwright/riscv32/
+          if-no-files-found: error

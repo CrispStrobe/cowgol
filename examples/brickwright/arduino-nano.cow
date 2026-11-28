@@ -1,0 +1,29 @@
+# Classic 16 MHz ATmega328P Nano (2 KiB bootloader): 9600-baud USART0 and digital pins 2..19.
+# D0/D1 are reserved for serial. GPIO 14..19 correspond to A0..A5.
+include "cowgol.coh";
+include "brickwright.coh";
+include "malloc.coh";
+
+bw_pin_mode(13, 1);
+bw_digital_write(13, 1);
+bw_print_text("Cowgol on Arduino Nano");
+
+var values: int32[] := {21, 30, -9};
+var pointer := &values[0];
+var total: int32 := 0;
+var index: uint8 := 0;
+while index < 3 loop
+    total := total + [pointer];
+    pointer := @next pointer;
+    index := index + 1;
+end loop;
+bw_print_number(total / 2);
+
+var block := Alloc(8);
+[block] := 42;
+bw_print_number([block] as int32);
+Free(block);
+bw_print_number(-2147483648);
+# A native, blocking wait at the fixed 16 MHz clock before switching D13 off.
+bw_delay(250);
+bw_digital_toggle(13);

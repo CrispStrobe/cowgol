@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 1,
-  "sourceOfTruth": "src/toolchains.py",
+  "schemaVersion": 2,
+  "sourceOfTruth": "src/toolchains.py (native backends), scripts/compile.py (C/AVR profiles), buildTargets below (artifact paths)",
   "driver": "scripts/compile.py",
   "driverTargets": [
     "cgen"
@@ -8,12 +8,15 @@
   "driverProfiles": {
     "host": "Default C host with POSIX headers and command-line arguments",
     "embedded-console": "Little-endian C host with putchar, no POSIX/argv, 64 KiB default arena; only portable print callbacks",
-    "arduino-uno": "ATmega328P through AVR GCC; fixed 16 MHz, 9600-baud UART, digital GPIO 2..19, blocking millisecond delays and 512-byte bounded arena"
+    "arduino-uno": "ATmega328P through AVR GCC; fixed 16 MHz, 9600-baud UART, digital GPIO 2..19, blocking millisecond delays and 512-byte bounded arena",
+    "arduino-nano": "Classic ATmega328P Nano at 16 MHz; same USART0/GPIO/delays as Uno, with a separate 30720-byte flash limit for its 2 KiB bootloader",
+    "atmega168p": "Bare ATmega168P at 16 MHz; 16384-byte flash, 1024-byte SRAM, 128-byte bounded arena and 512-byte stack reservation"
   },
   "notes": [
     "A backend is not a board port; runtime/OS requirements still apply.",
     "Other upstream native targets are catalogued from source; the Eater ROM target has machine-execution tests in this repository.",
-    "The full Brickwright host ABI is cgen-only; CP/M 8080, CP/M Z80 and DOS provide portable console calls. Eater and the ATmega328P C profile provide console and checked digital calls; only the ATmega328P board profile also provides blocking millisecond delays."
+    "The C host and wasm32-brickwright expose the complete typed host ABI. CP/M, DOS and RV32 provide the portable console subset. Eater and the AVR profiles provide checked digital calls; AVR profiles additionally provide blocking millisecond delays.",
+    "buildTargets defines make paths and CI artifact directories. Every artifact directory also contains manifest.json with source revision and SHA-256 hashes. Target qualification remains distinct from physical-board testing."
   ],
   "targets": [
     {
@@ -44,7 +47,46 @@
       "flashLimit": 32256,
       "staticSramLimit": 1536,
       "heapSize": 512,
-      "stackReservation": 512
+      "stackReservation": 512,
+      "driverProfile": "arduino-uno"
+    },
+    {
+      "id": "arduino-nano",
+      "environment": "Classic 16 MHz ATmega328P Nano via cgen and AVR GCC",
+      "frontend": "src/cowfe/archcgen.coh",
+      "backend": "src/cowbe/archcgen.cow.ng",
+      "linker": "src/cowlink/archcgen.coh",
+      "runtime": "rt/cgen/brickwright-avr.h",
+      "extension": ".hex",
+      "brickwrightHostABI": false,
+      "integrationValidation": "CI execution: tests/test_arduino_nano.py with avr8js 0.21.1",
+      "brickwrightConsoleSubset": true,
+      "brickwrightDigitalSubset": true,
+      "brickwrightBlockingDelay": true,
+      "flashLimit": 30720,
+      "staticSramLimit": 1536,
+      "heapSize": 512,
+      "stackReservation": 512,
+      "driverProfile": "arduino-nano"
+    },
+    {
+      "id": "atmega168p",
+      "environment": "Bare 16 MHz ATmega168P via cgen and AVR GCC",
+      "frontend": "src/cowfe/archcgen.coh",
+      "backend": "src/cowbe/archcgen.cow.ng",
+      "linker": "src/cowlink/archcgen.coh",
+      "runtime": "rt/cgen/brickwright-avr.h",
+      "extension": ".hex",
+      "brickwrightHostABI": false,
+      "integrationValidation": "compiled-and-executed-on-avr8js-0.21.1",
+      "brickwrightConsoleSubset": true,
+      "brickwrightDigitalSubset": true,
+      "brickwrightBlockingDelay": true,
+      "flashLimit": 16384,
+      "staticSramLimit": 512,
+      "heapSize": 128,
+      "stackReservation": 512,
+      "driverProfile": "atmega168p"
     },
     {
       "id": "ncpm",
@@ -240,9 +282,276 @@
       "brickwrightHostABI": false,
       "integrationValidation": "source-present-only",
       "brickwrightConsoleSubset": false
+    },
+    {
+      "id": "riscv32",
+      "environment": "Brickwright RV32IMAC / ILP32 ECALL console machine",
+      "frontend": "src/cowfe/archcgen.coh",
+      "backend": "src/cowbe/archcgen.cow.ng",
+      "linker": "src/cowlink/archcgen.coh",
+      "runtime": "rt/riscv32",
+      "extension": ".elf",
+      "brickwrightHostABI": false,
+      "integrationValidation": "execution-gated-by-tests/brickwright-riscv/test_riscv.py",
+      "brickwrightConsoleSubset": true,
+      "driver": "scripts/compile-riscv.py",
+      "codeOrigin": 4096,
+      "ramEnd": 4194304,
+      "staticEnd": 4161536,
+      "stackReservation": 32768,
+      "defaultHeapSize": 65536,
+      "outputFormats": [
+        "elf",
+        "bin",
+        "c"
+      ]
+    },
+    {
+      "id": "wasm32-wasi",
+      "environment": "WebAssembly wasm32 with WASI Preview 1 console",
+      "frontend": "src/cowfe/archcgen.coh",
+      "backend": "src/cowbe/archcgen.cow.ng",
+      "linker": "src/cowlink/archcgen.coh",
+      "runtime": "rt/cgen-wasm",
+      "extension": ".wasm",
+      "brickwrightHostABI": false,
+      "integrationValidation": "execution-gated-by-tests/brickwright-wasm/test_wasm.py",
+      "brickwrightConsoleSubset": true,
+      "driver": "scripts/compile-wasm.py",
+      "driverProfile": "wasi",
+      "defaultLinearMemory": 16777216,
+      "defaultStackSize": 65536,
+      "memoryGrowth": false
+    },
+    {
+      "id": "wasm32-brickwright",
+      "environment": "WebAssembly wasm32 with WASI Preview 1 and typed brickwright function imports",
+      "frontend": "src/cowfe/archcgen.coh",
+      "backend": "src/cowbe/archcgen.cow.ng",
+      "linker": "src/cowlink/archcgen.coh",
+      "runtime": "rt/cgen/brickwright-wasm.h",
+      "extension": ".wasm",
+      "brickwrightHostABI": true,
+      "integrationValidation": "execution-gated-by-tests/brickwright-wasm/test_wasm.py",
+      "brickwrightConsoleSubset": true,
+      "driver": "scripts/compile-wasm.py",
+      "driverProfile": "brickwright",
+      "defaultLinearMemory": 16777216,
+      "defaultStackSize": 65536,
+      "memoryGrowth": false
+    },
+    {
+      "id": "wasm-tools",
+      "environment": "Browser, Worker and Node Cowgol compiler tools in WebAssembly",
+      "driver": "scripts/build-wasm-tools.py",
+      "runtime": "rt/cgen-wasm/compiler-host.mjs",
+      "tools": [
+        "cowfe",
+        "cowbe",
+        "cowlink"
+      ],
+      "backend": "checked-in C bootstrap",
+      "outputLanguage": "C",
+      "defaultMemoryPerTool": 67108864,
+      "memoryGrowth": false,
+      "integrationValidation": "execution-gated-by-tests/brickwright-wasm/test_compiler_tools.mjs"
     }
   ],
   "boardDrivers": {
-    "eater6502": "scripts/compile-eater6502.py"
+    "eater6502": "scripts/compile-eater6502.py",
+    "riscv32": "scripts/compile-riscv.py"
+  },
+  "artifactDriver": "scripts/build-brickwright.py",
+  "buildTargets": [
+    {
+      "id": "cgen-host",
+      "kind": "cgen",
+      "profile": "host",
+      "source": "examples/helloworld.cow",
+      "driver": "scripts/compile.py",
+      "files": [
+        "hello",
+        "hello.c",
+        "COPYING"
+      ],
+      "buildPath": "brickwright/cgen-host",
+      "artifactDirectory": "dist/brickwright/cgen-host",
+      "ciGroup": "host",
+      "ciWorkflow": ".github/workflows/brickwright-targets.yml"
+    },
+    {
+      "id": "cgen-console",
+      "kind": "cgen",
+      "profile": "embedded-console",
+      "source": "examples/brickwright/embedded-console.cow",
+      "driver": "scripts/compile.py",
+      "files": [
+        "console",
+        "console.c",
+        "COPYING"
+      ],
+      "buildPath": "brickwright/cgen-console",
+      "artifactDirectory": "dist/brickwright/cgen-console",
+      "ciGroup": "host",
+      "ciWorkflow": ".github/workflows/brickwright-targets.yml"
+    },
+    {
+      "id": "arduino-uno",
+      "kind": "avr",
+      "profile": "arduino-uno",
+      "source": "examples/brickwright/arduino-uno.cow",
+      "driver": "scripts/compile.py",
+      "files": [
+        "program.elf",
+        "program.hex",
+        "program.c",
+        "COPYING"
+      ],
+      "buildPath": "brickwright/arduino-uno",
+      "artifactDirectory": "dist/brickwright/arduino-uno",
+      "ciGroup": "avr",
+      "ciWorkflow": ".github/workflows/brickwright-targets.yml"
+    },
+    {
+      "id": "arduino-nano",
+      "kind": "avr",
+      "profile": "arduino-nano",
+      "source": "examples/brickwright/arduino-nano.cow",
+      "driver": "scripts/compile.py",
+      "files": [
+        "program.elf",
+        "program.hex",
+        "program.c",
+        "COPYING"
+      ],
+      "buildPath": "brickwright/arduino-nano",
+      "artifactDirectory": "dist/brickwright/arduino-nano",
+      "ciGroup": "avr",
+      "ciWorkflow": ".github/workflows/brickwright-targets.yml"
+    },
+    {
+      "id": "atmega168p",
+      "kind": "avr",
+      "profile": "atmega168p",
+      "source": "examples/brickwright/embedded-console.cow",
+      "driver": "scripts/compile.py",
+      "files": [
+        "program.elf",
+        "program.hex",
+        "program.c",
+        "COPYING"
+      ],
+      "buildPath": "brickwright/atmega168p",
+      "artifactDirectory": "dist/brickwright/atmega168p",
+      "ciGroup": "avr",
+      "ciWorkflow": ".github/workflows/brickwright-targets.yml"
+    },
+    {
+      "id": "eater6502",
+      "kind": "eater6502",
+      "profile": null,
+      "source": "examples/brickwright/embedded-console.cow",
+      "driver": "scripts/compile-eater6502.py",
+      "files": [
+        "program.bin",
+        "program.asm",
+        "program.labels",
+        "COPYING"
+      ],
+      "buildPath": "brickwright/eater6502",
+      "artifactDirectory": "dist/brickwright/eater6502",
+      "ciGroup": "eater6502",
+      "ciWorkflow": ".github/workflows/brickwright-targets.yml"
+    },
+    {
+      "id": "riscv32",
+      "kind": "riscv32",
+      "profile": "console",
+      "source": "examples/brickwright/embedded-console.cow",
+      "driver": "scripts/compile-riscv.py",
+      "files": [
+        "program.elf",
+        "program.bin",
+        "program.c",
+        "program.image.json",
+        "start.S",
+        "console.ld",
+        "COPYING",
+        "LICENSE.startup"
+      ],
+      "ciGroup": "riscv32",
+      "ciWorkflow": ".github/workflows/brickwright-riscv.yml",
+      "copyFiles": {
+        "rt/riscv32/start.S": "start.S",
+        "rt/riscv32/console.ld": "console.ld",
+        "rt/riscv32/LICENSE.startup": "LICENSE.startup"
+      },
+      "buildPath": "brickwright/riscv32",
+      "artifactDirectory": "dist/brickwright/riscv32"
+    },
+    {
+      "id": "wasm32-wasi",
+      "kind": "wasm",
+      "profile": "wasi",
+      "source": "examples/brickwright/embedded-console.cow",
+      "driver": "scripts/compile-wasm.py",
+      "files": [
+        "program.wasm",
+        "COPYING"
+      ],
+      "ciGroup": "wasm",
+      "ciWorkflow": ".github/workflows/brickwright-wasm.yml",
+      "buildPath": "brickwright/wasm32-wasi",
+      "artifactDirectory": "dist/brickwright/wasm32-wasi"
+    },
+    {
+      "id": "wasm32-brickwright",
+      "kind": "wasm",
+      "profile": "brickwright",
+      "source": "examples/brickwright/canvas-circuit.cow",
+      "driver": "scripts/compile-wasm.py",
+      "files": [
+        "program.wasm",
+        "COPYING"
+      ],
+      "ciGroup": "wasm",
+      "ciWorkflow": ".github/workflows/brickwright-wasm.yml",
+      "buildPath": "brickwright/wasm32-brickwright",
+      "artifactDirectory": "dist/brickwright/wasm32-brickwright"
+    },
+    {
+      "id": "wasm-tools",
+      "kind": "wasm-tools",
+      "profile": "cgen-compiler",
+      "source": "bootstrap/cowfe-cgen.bootstrap.c",
+      "sources": [
+        "bootstrap/cowfe-cgen.bootstrap.c",
+        "bootstrap/cowbe-cgen.bootstrap.c",
+        "bootstrap/cowlink-cgen.bootstrap.c"
+      ],
+      "driver": "scripts/build-wasm-tools.py",
+      "files": [
+        "cowfe.mjs",
+        "cowfe.wasm",
+        "cowbe.mjs",
+        "cowbe.wasm",
+        "cowlink.mjs",
+        "cowlink.wasm",
+        "cowgol.mjs",
+        "runtime.json",
+        "COPYING"
+      ],
+      "ciGroup": "wasm-tools",
+      "ciWorkflow": ".github/workflows/brickwright-wasm.yml",
+      "buildPath": "brickwright/wasm-tools",
+      "artifactDirectory": "dist/brickwright/wasm-tools"
+    }
+  ],
+  "drivers": {
+    "cgen": "scripts/compile.py",
+    "eater6502": "scripts/compile-eater6502.py",
+    "riscv32": "scripts/compile-riscv.py",
+    "wasm32": "scripts/compile-wasm.py",
+    "wasmTools": "scripts/build-wasm-tools.py"
   }
 }
