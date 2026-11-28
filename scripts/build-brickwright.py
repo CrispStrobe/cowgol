@@ -71,6 +71,10 @@ def build(entry, output_root):
             binary = next(name for name in entry["files"] if name.endswith((".com", ".exe")))
             run(command + ["-o", work / binary])
             run(command + ["--no-build", "--emit", "asm", "-o", work / "program.asm"])
+        elif kind == "embedded":
+            run(command + ["--board", entry["profile"], "-o", work])
+        elif kind == "8051":
+            run(command + ["--profile", entry["profile"], "-o", work])
         elif kind == "wasm":
             run(command + ["--profile", entry["profile"], "-o", work / "program.wasm"])
         elif kind == "wasm-tools":
