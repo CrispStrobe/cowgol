@@ -5,6 +5,10 @@
   "driverTargets": [
     "cgen"
   ],
+  "driverProfiles": {
+    "host": "Default C host with POSIX headers and command-line arguments",
+    "embedded-console": "Little-endian C host with putchar, no POSIX/argv, 64 KiB default arena; only portable print callbacks"
+  },
   "notes": [
     "A backend is not a board port; runtime/OS requirements still apply.",
     "Native targets other than cgen are catalogued from source, not certified by this integration.",

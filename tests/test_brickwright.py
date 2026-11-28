@@ -146,6 +146,52 @@ class CompilerTests(unittest.TestCase):
         self.assertIn("positive multiple of eight", result.stderr)
         self.assertFalse(output.exists())
 
+    def test_embedded_console_profile_runs_native_arrays_pointers_and_division(self):
+        binary = self.work / "embedded-console"
+        self.compile(ROOT / "examples/brickwright/embedded-console.cow",
+                     "--profile", "embedded-console", "-o", binary)
+        # This profile deliberately ignores OS arguments. argv.coh must still
+        # see a properly terminated argv table, rather than dereference NULL+8.
+        result = subprocess.run([str(binary), "ignored"], capture_output=True,
+                                text=True, check=True, timeout=5)
+        self.assertEqual(result.stdout,
+                         "Cowgol embedded console\n-2147483648\n2147483647\n21\nno arguments\n")
+
+    def test_embedded_console_export_is_standalone_and_uses_selected_arena(self):
+        source = self.work / "arena.cow"
+        source.write_text('include "cowgol.coh"; include "brickwright.coh";\n'
+                          'bw_print_number((HIMEM - LOMEM) as int32);\n'
+                          'bw_print_number(-1); bw_print_number(0);\n'
+                          'bw_print_text("001");\n')
+        for size in (None, 128):
+            with self.subTest(size=size):
+                output = self.work / "console.c"
+                binary = self.work / "console"
+                flags = [] if size is None else ["--ram-size", str(size)]
+                self.compile(source, "--profile", "embedded-console", "--emit", "c",
+                             *flags, "-o", output)
+                subprocess.run(["cc", "-fno-strict-aliasing", "-fwrapv", str(output), "-o", str(binary)],
+                               cwd=self.work, check=True, capture_output=True)
+                self.assertEqual(self.execute(binary), f"{size or 65536}\n-1\n0\n001\n")
+
+    def test_embedded_console_keeps_missing_host_operations_as_link_errors(self):
+        source = self.work / "unavailable.cow"
+        source.write_text('include "cowgol.coh"; include "brickwright.coh"; bw_digital_write(1, 1);\n')
+        result = self.compile(source, "--profile", "embedded-console", "-o", self.work / "unavailable", success=False)
+        self.assertIn("cowgol_bw_digital_write", result.stderr)
+        self.assertFalse((self.work / "unavailable").exists())
+
+    def test_no_args_supports_host_entrypoint_without_allocator(self):
+        source = self.work / "no-args.cow"
+        source.write_text('include "cowgol.coh"; include "argv.coh";\n'
+                          'ArgvInit(); if ArgvNext() != nil then ExitWithError(); end if;\n')
+        host = self.work / "host.c"
+        host.write_text('extern void cmain(void); int main(void) { cmain(); return 0; }\n')
+        binary = self.work / "no-args"
+        self.compile(source, "--no-main", "--no-args", "--no-posix", "--ram-size", "128",
+                     "--host-source", host, "-o", binary)
+        self.assertEqual(self.execute(binary), "")
+
 
 if __name__ == "__main__":
     unittest.main()

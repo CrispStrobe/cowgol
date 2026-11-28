@@ -24,6 +24,10 @@ cc -fno-strict-aliasing -fwrapv .obj/hello.c -o .obj/hello
 
 # Populate the cache while building a service image, before handling requests.
 python3 scripts/compile.py --bootstrap-only --build-dir .obj/brickwright
+
+# Standalone C for a little-endian embedded console with a C library.
+python3 scripts/compile.py examples/brickwright/embedded-console.cow \
+  --profile embedded-console --emit c -o .obj/console.c
 ```
 
 `--bootstrap-cc` (default `HOSTCC` or `cc`) builds the tools that run on the
@@ -126,12 +130,13 @@ python3 scripts/compile.py examples/brickwright/canvas-circuit.cow \
 
 ## Embed in another C runtime
 
-The C runtime now exposes three opt-ins for application ports:
+The C runtime exposes these opt-ins for application ports:
 
 | Option | Generated macro | Effect |
 | --- | --- | --- |
 | `--no-main` | `COWGOL_NO_MAIN` | The host provides the entry point and calls `cmain()` once. |
 | `--no-posix` | `COWGOL_NO_POSIX` | Omit POSIX file headers; do not use `file.coh`/file I/O. Standard C headers are still required. |
+| `--no-args` | `COWGOL_NO_ARGS` | Use `main(void)` and a static, empty argument table; no `calloc`/`free` for startup. `argv.coh` safely reports no arguments. |
 | `--ram-size 1024` | `COWGOL_RAM_SIZE` | Choose a positive multiple of eight bytes for the arena, independently of generated static workspace. |
 
 The default arena remains 4 MiB so the compiler bootstrap behaves as before.
@@ -140,9 +145,32 @@ application that does not allocate dynamically can use a much smaller arena;
 tests exercise a host-driven program with 128 bytes. Programs that allocate
 must choose and validate a suitable size.
 
-These switches make it possible to adapt generated C to an existing firmware
-SDK or an Emscripten host. They do not constitute a tested board port or a
-bundled WebAssembly compiler. `cmain()` uses static workspace and is not
+`--profile embedded-console` combines `--no-posix`, `--no-args`, the Brickwright
+callback declarations, a default 64 KiB arena, and the portable C console
+implementation in [`rt/cgen/brickwright-console.h`](../rt/cgen/brickwright-console.h).
+An explicit `--ram-size` overrides that arena. The emitted C is standalone,
+including these two console callback implementations; no extra source file is
+needed. They write through the host's standard C `putchar`, handle the entire
+signed int32 range without signed negation overflow, and keep one newline per
+`bw_print_*` call. All other Brickwright callbacks still require a real host
+implementation and fail at link time when absent.
+
+The profile supports native Cowgol features beyond the Blocks conversion
+subset, such as arrays, pointers and integer division. The
+[`embedded-console.cow`](../examples/brickwright/embedded-console.cow) example
+exercises those features and an empty argument list. POSIX files, host command
+line arguments, canvas, GPIO and timing are not supplied by this profile.
+`--no-main` may be combined with it when firmware calls `cmain()` itself.
+
+The companion compiler service uses this profile for Brickwright's RISC-V
+machine: Cowgol's cgen backend emits C, and the existing RV32 GCC/picolibc
+toolchain links it with the machine's ECALL console/startup. That is a compiled
+C host port, not a new native Cowgol RISC-V code generator. Its ELF memory
+layout and machine execution are validated in the companion repositories.
+
+These switches also permit adaptation to another firmware SDK or an Emscripten
+host. Each additional port still needs its own memory, I/O and execution
+validation; no bundled WebAssembly compiler is provided. `cmain()` uses static workspace and is not
 reentrant. Threading, scheduling, reset and interrupts belong to the host.
 Big-endian C hosts remain unsupported and fail at compile time.
 
@@ -175,7 +203,8 @@ python3 -m unittest discover -s tests -p test_brickwright.py -v
 These tests run the real C bootstrap frontend, backend and linker, compile the
 resulting C, and execute host binaries. They cover every bridge callback,
 signed coordinates and return values, missing callbacks, custom entry point,
-small RAM, standalone C export, paths with spaces, bootstrap cache reuse,
+small RAM, standalone C export, the embedded console profile and safe empty
+arguments, native arrays/pointers/division, paths with spaces, bootstrap cache reuse,
 failed-build output preservation and upstream arithmetic/control-flow
 fixtures. They do not claim physical hardware or browser testing.
 

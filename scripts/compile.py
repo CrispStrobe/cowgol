@@ -80,11 +80,15 @@ def standalone_c(text, args):
         definitions.append("#define COWGOL_NO_MAIN 1")
     if args.no_posix:
         definitions.append("#define COWGOL_NO_POSIX 1")
+    if args.no_args:
+        definitions.append("#define COWGOL_NO_ARGS 1")
     if args.ram_size is not None:
         definitions.append(f"#define COWGOL_RAM_SIZE {args.ram_size}")
     header = (ROOT / "rt/cgen/cowgol.h").read_text()
     if args.with_brickwright:
         header += "\n" + (ROOT / "rt/cgen/brickwright.h").read_text()
+    if args.profile == "embedded-console":
+        header += "\n" + (ROOT / "rt/cgen/brickwright-console.h").read_text()
     if not text.startswith('#include "cowgol.h"\n'):
         raise RuntimeError("unexpected cgen output: missing runtime include")
     license_text = (ROOT / "COPYING").read_text().replace("*/", "* /")
@@ -107,11 +111,20 @@ def parse_args(argv=None):
     parser.add_argument("--host-source", action="append", type=Path, default=[])
     parser.add_argument("--cflag", action="append", default=[], help="additional C option (use --cflag=-DNAME)")
     parser.add_argument("--with-brickwright", action="store_true", help="declare the canvas and circuit host callbacks")
+    parser.add_argument("--profile", choices=("host", "embedded-console"), default="host",
+                        help="embedded-console: portable print callbacks, no POSIX/argv, 64 KiB default arena")
     parser.add_argument("--no-main", action="store_true", help="host calls cmain() itself")
     parser.add_argument("--no-posix", action="store_true", help="omit POSIX file API headers (file.coh is unavailable)")
+    parser.add_argument("--no-args", action="store_true", help="main(void), with a safe empty argv and no argv allocation")
     parser.add_argument("--ram-size", type=lambda value: int(value, 0), help="runtime arena bytes, multiple of eight")
     parser.add_argument("--verbose", action="store_true")
     args = parser.parse_args(argv)
+    if args.profile == "embedded-console":
+        args.with_brickwright = True
+        args.no_posix = True
+        args.no_args = True
+        if args.ram_size is None:
+            args.ram_size = 65536
     if not args.bootstrap_only and (args.source is None or args.output is None):
         parser.error("source and --output are required unless --bootstrap-only is used")
     if args.ram_size is not None and (args.ram_size < 8 or args.ram_size % 8):

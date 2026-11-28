@@ -66,10 +66,24 @@ static i8 ram[COWGOL_RAM_SIZE / 8];
 
 i8* __lomem = (i8*) ram;
 i8* __himem = (i8*) ((i1*)ram + sizeof(ram));
+#ifdef COWGOL_NO_ARGS
+/* argv.coh skips argv[0] before reading the first argument. Both slots
+ * must exist even on firmware whose startup code provides no argv at all. */
+static i8 empty_argv[2];
+i8* global_argv = empty_argv;
+#else
 i8* global_argv;
+#endif
 
 extern void cmain(void);
 #ifndef COWGOL_NO_MAIN
+#ifdef COWGOL_NO_ARGS
+int main(void)
+{
+    cmain();
+    return 0;
+}
+#else
 int main(int argc, const char* argv[])
 {
 	/* Remember that Cowgol is built for 64-bit systems, so we need
@@ -86,6 +100,7 @@ int main(int argc, const char* argv[])
     global_argv = NULL;
     return 0;
 }
+#endif
 #endif
 
 #endif /* COWGOL_CGEN_RUNTIME_H */
