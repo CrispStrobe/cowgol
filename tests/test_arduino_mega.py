@@ -57,9 +57,12 @@ bw_pin_mode(69, 2); bw_print_number(bw_digital_read(69));
 bw_digital_toggle(69); bw_pin_mode(69, 1); bw_print_number(bw_digital_read(69));
 bw_pin_mode(49, 1); bw_digital_write(49, 1); bw_print_number(bw_digital_read(49));
 '''
-        run = self.execute(code, pins={"6": True, "69": False})[0]
+        # avr8js's raw peripheral models externally driven input levels;
+        # inspect the pull-up latch separately from those measured PIN bits.
+        run = self.execute(code, pins={"6": True, "14": True, "69": False})[0]
         self.assertEqual((run["status"], run["text"]), (0, "1\n1\n0\n0\n1\n"))
         self.assertEqual(run["registers"]["H"]["ddr"] & 8, 0)
+        self.assertEqual(run["registers"]["J"]["ddr"] & 2, 0)
         self.assertEqual(run["registers"]["J"]["port"] & 2, 2)
         self.assertEqual((run["registers"]["K"]["ddr"], run["registers"]["K"]["port"]), (128, 0))
         self.assertEqual((run["registers"]["L"]["ddr"], run["registers"]["L"]["port"]), (1, 1))
