@@ -1,0 +1,53 @@
+# Canonical Brickwright EATER6502, 1 MHz W65C02 with W65C51 at $5000.
+# Requires archeater6502: ROM reset, real RAM workspace, vectors and ACIA init.
+
+var LOMEM: [uint8];
+@asm "lda #LOMEM & 255";
+@asm "sta ", LOMEM;
+@asm "lda #LOMEM / 256";
+@asm "sta ", LOMEM, "+1";
+var HIMEM: [uint8] := 0x4000 as [uint8];
+
+sub Exit() is
+    @asm "lda #0";
+    @asm "jmp eater_halt";
+end sub;
+
+sub ExitWithError() is
+    @asm "lda #1";
+    @asm "jmp eater_halt";
+end sub;
+
+sub AlignUp(in: intptr): (out: intptr) is
+    out := in;
+end sub;
+
+sub print_char(c: uint8) is
+    @asm "lda ", c;
+    @asm "sta $5000";
+    # WDC's TDRE can stay set while transmitting. Pace every byte for at
+    # least 600 cycles at the fixed 1 MHz profile (>10 bits at 19200 baud).
+    @asm "ldx #120";
+    @asm "eater_tx_wait:";
+    @asm "dex";
+    @asm "bne eater_tx_wait";
+end sub;
+
+sub get_char(): (c: uint8) is
+    @asm "eater_rx_wait:";
+    @asm "lda $5001";
+    @asm "and #$08";
+    @asm "beq eater_rx_wait";
+    @asm "lda $5000";
+    @asm "sta ", c;
+end sub;
+
+sub MemSet(buf: [uint8], byte: uint8, len: uint16) is
+    var bufend := buf + len;
+    while buf != bufend loop
+        [buf] := byte;
+        buf := buf + 1;
+    end loop;
+end sub;
+
+include "common.coh";

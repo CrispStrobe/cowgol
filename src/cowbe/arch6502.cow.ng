@@ -1259,9 +1259,17 @@ gen ENDSUB() uses all
         if IsSimpleSub(current_subr) != 0 then
             E_rts();
         else
-            E_labelref(current_subr.arch.rts_label);
-            E("=*+1\n");
-            E("\tjmp $ffff\n");
+            $ifdef ARCH_ROM
+                E("\tjmp (");
+                E_labelref(current_subr.arch.rts_label);
+                E(")\n.section eater_data\n");
+                E_labelref(current_subr.arch.rts_label);
+                E(": .word 0\n.send eater_data\n");
+            $else
+                E_labelref(current_subr.arch.rts_label);
+                E("=*+1\n");
+                E("\tjmp $ffff\n");
+            $endif
         end if;
 
         var p := 0 as [Constant];
@@ -2161,12 +2169,18 @@ gen xa := STRING():s
 gen STARTINIT():s
 {
     EmitterOpenStream(current_subr);
+    $ifdef ARCH_ROM
+        E(".section eater_data\n");
+    $endif
     E_symref(&$s.sym, 0);
     E(":\n");
 }
 
 gen ENDINIT()
 {
+    $ifdef ARCH_ROM
+        E(".send eater_data\n");
+    $endif
     EmitterCloseStream();
 }
 

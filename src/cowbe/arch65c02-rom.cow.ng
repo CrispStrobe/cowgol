@@ -1,0 +1,5 @@
+// EATER6502 executes code from ROM. Writable return addresses and static
+// initialisers are allocated to the linker-owned RAM data section.
+$define ARCH_65C02
+$define ARCH_ROM
+$include "arch6502.cow.ng"

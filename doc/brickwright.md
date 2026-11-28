@@ -189,9 +189,10 @@ agree; a later full bootstrap regeneration can replace those annotated checks.
 [`brickwright-targets.json`](brickwright-targets.json) describes the existing
 toolchain/backend/runtime combinations from `src/toolchains.py`, with their
 source locations. It deliberately distinguishes source availability from a
-tested hosted service or board runtime. Only `cgen` is provided by
-`scripts/compile.py`; build other targets with the original build system or
-the separately packaged compiler service.
+tested hosted service or board runtime. `scripts/compile.py` provides `cgen`;
+`scripts/compile-eater6502.py` provides the Eater ROM target described below.
+Build other targets with the original build system or the separately packaged
+compiler service.
 
 CP/M output needs a CP/M environment (8080 or Z80 as appropriate). BBC output
 needs the Tube second-processor runtime, not any arbitrary 6502 machine. DOS
@@ -204,10 +205,92 @@ For a new board, choose either a supported pseudocode-to-machine route, the
 C host adaptation described above, or a new native runtime with actual machine
 I/O tests. Do not infer a working machine port solely from a CPU name.
 
+## Native Eater 65C02 ROM
+
+The `eater6502` target is a board runtime for Brickwright's canonical 1 MHz
+`EATER6502` configuration: W65C02, RAM at `$0000..$3fff`, 32 KiB ROM at
+`$8000..$ffff`, W65C22 VIA at `$6000`, and W65C51 ACIA at `$5000`.
+It uses the real Cowgol `6502` frontend and a new `65c02-rom` backend variant,
+with the [`eater6502` linker](../src/cowlink/archeater6502.coh) and
+[`board runtime`](../rt/eater6502). This is a cross-compilation target; it has
+no filesystem on which to run the compiler itself.
+
+Install a C compiler, Make, Ninja, Python 3, Lua, Bison, Flex, gpp, moreutils
+(`chronic`) and 64tass. On Ubuntu the target's CI uses `build-essential`,
+`ninja-build`, `lua5.4`, `bison`, `flex`, `gpp`, `moreutils`, `libfl-dev`,
+`libreadline-dev` and `64tass`.
+
+```sh
+# Build the compiler tools once, without compiling an application.
+python3 scripts/compile-eater6502.py --build-only
+
+# Compile the original Cowgol source, including native arrays and division.
+python3 scripts/compile-eater6502.py examples/brickwright/embedded-console.cow \
+  --no-build --labels .obj/eater.labels -o .obj/eater.bin
+
+# Inspect assembly without assembling a ROM.
+python3 scripts/compile-eater6502.py examples/helloworld.cow \
+  --no-build --emit asm -o .obj/eater.asm
+```
+
+The driver emits exactly 32768 bytes, for loading at `$8000`. The reset vector
+is `$8000`; NMI and IRQ point to an `RTI` handler. Startup disables interrupts,
+clears application RAM, initializes the hardware stack and VIA/ACIA, then
+copies initialized data from ROM into RAM before running Cowgol. Normal return
+and `Exit()` stop the 65C02 with `STP` and A=0; `ExitWithError()` uses A=1.
+Reset runs the program again with its original initialized data.
+
+The separate ROM backend matters: the existing Tube backend patches return
+addresses into executable code and places writable initializers there too.
+`65c02-rom` instead stores return addresses and initialized arrays/records in
+a RAM data section. Tests reject any CPU write attempt into ROM, even though
+the machine would ignore it. Other 6502 backends keep their existing behavior.
+
+Zero-page workspace must fit 256 bytes. Ordinary static workspace starts at
+`$0200`; linked workspace plus initialized data must end by `$3ff8`, leaving
+eight bytes for the allocator's initial bookkeeping even at the memory limit.
+`LOMEM` marks the first heap byte and `HIMEM` is `$4000`; heap capacity is the
+remaining RAM, not a separate allocation. Code plus the ROM copy of data must
+finish before the vectors at `$fffa`. Linker/assembler errors reject oversized
+programs. The assembler label file exposes `eater_zp_end`,
+`eater_workspace_end`, `LOMEM`, `eater_data_load`, `eater_data_size`,
+`eater_code_end`, `eater_reset`, `eater_irq` and `eater_halt` for independent
+artifact checks. Ordinary Cowgol pointers and inline assembly can still access
+arbitrary machine addresses; this memory layout is not a memory-safety model.
+
+`cowgol.coh` provides serial `print_char`/`get_char`, common printing,
+`MemSet` and the memory bounds used by `malloc.coh`. The ACIA is configured
+for 19200 baud, 8N1, with interrupts disabled. Output is paced for at least
+600 cycles per byte at the fixed 1 MHz clock, avoiding reliance on the W65C51
+transmitter-ready bit. `argv.coh` reports no arguments; filesystem calls are
+not provided.
+
+`brickwright.coh` provides the two portable signed-int32/text console calls
+and these digital VIA operations:
+
+| Operation | Board contract |
+| --- | --- |
+| `bw_pin_mode(pin, mode)` | Pins 0..7 mean PA0..PA7; pins 8..15 mean PB0..PB7. Mode 0 is input, 1 is output. |
+| `bw_digital_write(pin, value)` | Zero drives low, any nonzero value drives high. |
+| `bw_digital_read(pin)` | Read the VIA port and return 0 or 1. Input pins read the external input level. |
+| `bw_digital_toggle(pin)` | Invert the saved output latch, including while the pin is configured as input. |
+
+Invalid pin numbers and unsupported mode values print an error and stop with
+A=1. The digital bindings own both VIA output latches; mixing direct writes
+to those latches with the bindings would invalidate their shadows. Pull-up
+mode, analog/PWM, clocks/delays, canvas and turtle callbacks have no native
+implementation and fail compilation. Programs requiring those operations can
+still use Brickwright's checked Blocks route when its backend supports them.
+Physical-board execution has not been validated by this integration.
+
 ## Verification
 
 ```sh
 python3 -m unittest discover -s tests -p test_brickwright.py -v
+
+# Also requires Node and a bw-board checkout at the CI-pinned revision.
+BW_BOARD_ROOT=/path/to/bw-board \
+  python3 -m unittest discover -s tests -p test_eater6502.py -v
 ```
 
 These tests run the real C bootstrap frontend, backend and linker, compile the
@@ -220,5 +303,10 @@ fixtures. They do not claim physical hardware or browser testing.
 
 The suite also compiles a fixture emitted by the `sb3-creator` Cowgol generator
 and checks its loop, active-low GPIO, output-latch toggling and turtle events.
-The lightweight `Brickwright C bridge` GitHub Actions workflow runs these tests
-independently of the original full cross-toolchain workflow.
+The `Brickwright C bridge` GitHub Actions workflow runs the host and Eater
+tests independently of the original full cross-toolchain workflow. The Eater
+job uses the pinned Brickwright machine emulator to execute complete ROMs;
+it checks vectors, reset, signed console limits, serial input, VIA direction
+and output-latch behavior, RAM/code bounds, output preservation on failure,
+and upstream initializer, pointer, nested-call, arithmetic and allocator
+fixtures. Every execution checks that the CPU never writes into ROM.

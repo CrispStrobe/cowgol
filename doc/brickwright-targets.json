@@ -11,8 +11,8 @@
   },
   "notes": [
     "A backend is not a board port; runtime/OS requirements still apply.",
-    "Native targets other than cgen are catalogued from source, not certified by this integration.",
-    "The full Brickwright host ABI is cgen-only; CP/M 8080, CP/M Z80 and DOS provide only the portable print-number/text subset."
+    "Other upstream native targets are catalogued from source; the Eater ROM target has machine-execution tests in this repository.",
+    "The full Brickwright host ABI is cgen-only; CP/M 8080, CP/M Z80 and DOS provide portable console calls. Eater provides console and checked digital VIA calls."
   ],
   "targets": [
     {
@@ -50,6 +50,21 @@
       "brickwrightHostABI": false,
       "integrationValidation": "source-present-only",
       "brickwrightConsoleSubset": true
+    },
+    {
+      "id": "eater6502",
+      "environment": "Brickwright EATER6502 1 MHz W65C02, 16 KiB RAM, 32 KiB ROM, VIA and ACIA",
+      "frontend": "src/cowfe/arch6502.coh",
+      "backend": "src/cowbe/arch65c02-rom.cow.ng",
+      "linker": "src/cowlink/archeater6502.coh",
+      "runtime": "rt/eater6502",
+      "extension": ".bin",
+      "brickwrightHostABI": false,
+      "integrationValidation": "compiled-and-executed-on-pinned-bw-board-eater6502",
+      "brickwrightConsoleSubset": true,
+      "brickwrightDigitalSubset": true,
+      "romOrigin": 32768,
+      "romSize": 32768
     },
     {
       "id": "bbct",
@@ -207,5 +222,8 @@
       "integrationValidation": "source-present-only",
       "brickwrightConsoleSubset": false
     }
-  ]
+  ],
+  "boardDrivers": {
+    "eater6502": "scripts/compile-eater6502.py"
+  }
 }

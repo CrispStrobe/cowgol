@@ -11,6 +11,7 @@ ARCHS = [
     "bk10",
     "bk10dx",
     "cgen",
+    "eater6502",
     "fuzix6303",
     "lx386",
     "lx68k",
