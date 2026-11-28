@@ -1,0 +1,30 @@
+# Bounded Arduino SDK arena. Check Cowgol's full 64-bit length before conversion.
+sub RawAlloc(length: intptr): (block: [uint8]) is
+    @asm block, " = (i8)(uintptr_t)cowgol_embedded_alloc(", length, ");";
+end sub;
+
+sub Alloc(length: intptr): (block: [uint8]) is
+    block := RawAlloc(length);
+    if block == nil then
+        print("Out of memory");
+        ExitWithError();
+    end if;
+end sub;
+
+sub Free(block: [uint8]) is
+    @asm "cowgol_embedded_free((void*)(uintptr_t)", block, ");";
+end sub;
+
+sub StrDup(text: [uint8]): (result: [uint8]) is
+    @asm result, " = (i8)(uintptr_t)cowgol_embedded_strdup((const char*)(uintptr_t)", text, ");";
+end sub;
+
+sub GetFreeMemory(): (result: intptr) is
+    @asm result, " = cowgol_embedded_free_bytes();";
+end sub;
+
+sub CheckMemoryChain() is
+end sub;
+
+sub DumpBlocks() is
+end sub;

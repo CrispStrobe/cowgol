@@ -1,0 +1,4 @@
+# Yield to the SDK scheduler/watchdog during long computations, especially ESP8266.
+sub embedded_yield() is
+    @asm "cowgol_embedded_yield();";
+end sub;
