@@ -1,6 +1,14 @@
 name: Brickwright C bridge
 
-on: [push, pull_request]
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -12,7 +20,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Compile and execute the Cowgol host bridge tests
-        run: python3 -m unittest discover -s tests -p test_brickwright.py -v
+        run: |
+          python3 -m unittest discover -s tests -p test_brickwright.py -v
+          python3 -m unittest discover -s tests -p test_brickwright_build.py -v
   eater6502-rom:
     runs-on: ubuntu-24.04
     timeout-minutes: 10

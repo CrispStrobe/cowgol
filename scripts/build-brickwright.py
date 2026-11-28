@@ -1,0 +1,128 @@
+#!/usr/bin/env python3
+"""Build named Brickwright artifacts using the same paths as GitHub Actions.
+
+Run --list for target IDs, --matrix for the CI matrix, or --target ID.
+Only a successful build publishes files; compiler failures preserve old artifacts.
+"""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import shlex
+import subprocess
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+CATALOG = ROOT / "doc/brickwright-targets.json"
+
+
+def targets():
+    entries = json.loads(CATALOG.read_text())["buildTargets"]
+    result = {}
+    for entry in entries:
+        name = entry["id"]
+        if name in result or not name or any(c not in "abcdefghijklmnopqrstuvwxyz0123456789-" for c in name):
+            raise ValueError(f"invalid or duplicate target ID: {name}")
+        for filename in entry["files"]:
+            if Path(filename).name != filename or filename in (".", "..", "manifest.json"):
+                raise ValueError(f"invalid artifact filename: {filename}")
+        result[name] = entry
+    return result
+
+
+def run(command):
+    command = [str(part) for part in command]
+    print("+ " + shlex.join(command), file=sys.stderr, flush=True)
+    subprocess.run(command, cwd=ROOT, check=True)
+
+
+def build(entry, output_root):
+    output_root.mkdir(parents=True, exist_ok=True)
+    destination = output_root / entry["id"]
+    with tempfile.TemporaryDirectory(prefix="." + entry["id"] + "-", dir=output_root) as directory:
+        work = Path(directory)
+        source = ROOT / entry["source"]
+        command = [sys.executable, ROOT / entry["driver"], source]
+        kind = entry["kind"]
+        if kind in ("cgen", "avr"):
+            command += ["--profile", entry["profile"]]
+            c_name = next(name for name in entry["files"] if name.endswith(".c"))
+            run(command + ["--emit", "c", "-o", work / c_name])
+            if kind == "avr":
+                run(command + ["--cc", os.environ.get("AVR_GCC", "avr-gcc"), "-o", work / "program.elf"])
+                run([os.environ.get("AVR_OBJCOPY", "avr-objcopy"), "-j", ".text", "-j", ".data",
+                     "-O", "ihex", work / "program.elf", work / "program.hex"])
+            else:
+                binary = next(name for name in entry["files"] if not name.endswith(".c"))
+                run(command + ["-o", work / binary])
+        elif kind == "eater6502":
+            run(command + ["-o", work / "program.bin", "--labels", work / "program.labels"])
+            run(command + ["--no-build", "--emit", "asm", "-o", work / "program.asm"])
+        elif kind == "riscv32":
+            run(command + ["-o", work / "program.elf", "--image-json", work / "program.image.json"])
+            run([os.environ.get("RISCV_OBJCOPY", "riscv64-unknown-elf-objcopy"), "-O", "binary",
+                 work / "program.elf", work / "program.bin"])
+        elif kind == "wasm":
+            run(command + ["--profile", entry["profile"], "-o", work / "program.wasm"])
+        else:
+            raise ValueError(f"unsupported build kind: {kind}")
+        revision = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True)
+        metadata = {
+            "schemaVersion": 1, "target": entry["id"], "buildPath": entry["buildPath"],
+            "source": entry["source"], "profile": entry["profile"],
+            "sourceCommit": revision.stdout.strip() if revision.returncode == 0 else None,
+            "files": [],
+        }
+        for name in entry["files"]:
+            path = work / name
+            if not path.is_file() or not path.stat().st_size:
+                raise ValueError(f"build did not create nonempty {name}")
+            data = path.read_bytes()
+            metadata["files"].append({"path": name, "size": len(data),
+                                      "sha256": hashlib.sha256(data).hexdigest()})
+        (work / "manifest.json").write_text(json.dumps(metadata, indent=2) + "\n")
+        destination.mkdir(parents=True, exist_ok=True)
+        # Compilation and all format checks finish before touching old outputs.
+        # The manifest is published last, so consumers can validate the whole set.
+        for name in entry["files"] + ["manifest.json"]:
+            (work / name).replace(destination / name)
+    print(destination)
+    return destination
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    select = parser.add_mutually_exclusive_group(required=True)
+    select.add_argument("--list", action="store_true")
+    select.add_argument("--matrix", action="store_true")
+    select.add_argument("--target")
+    select.add_argument("--all", action="store_true")
+    parser.add_argument("--workflow", help="filter --matrix by workflow filename")
+    parser.add_argument("--output-dir", type=Path, default=ROOT / "dist/brickwright")
+    args = parser.parse_args(argv)
+    try:
+        entries = targets()
+        if args.list:
+            print("\n".join(entries))
+        elif args.matrix:
+            selected = [entry for entry in entries.values()
+                        if args.workflow is None or Path(entry["ciWorkflow"]).name == args.workflow]
+            print(json.dumps({"include": [{"target": entry["id"], "group": entry["ciGroup"]}
+                                          for entry in selected]}, separators=(",", ":")))
+        elif args.all:
+            for entry in entries.values():
+                build(entry, args.output_dir.resolve())
+        elif args.target not in entries:
+            parser.error("unknown target " + args.target + "; use --list")
+        else:
+            build(entries[args.target], args.output_dir.resolve())
+        return 0
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        print(f"cowgol artifacts: {error}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
