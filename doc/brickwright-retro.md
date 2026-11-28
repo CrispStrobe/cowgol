@@ -113,7 +113,8 @@ The native backend uses 16-bit near data pointers, separate code/data segments
 and a 128-byte machine stack. The driver checks the MZ signature and declared
 file size, header length, entry address, minimum/maximum allocation, stack
 address and relocation table. Every relocation must refer to bytes in the
-loaded image. The DJLINK map must contain the expected code/data/BSS/stack
+loaded image. Oversized segments that cause NASM to emit 32-bit OMF records are
+rejected before DJLINK. The DJLINK map must contain the expected code/data/BSS/stack
 segments, code must fit one 64 KiB segment, and the near-data group plus eight
 bookkeeping bytes must fit 64 KiB. The stack in the MZ header must agree with
 the actual linker map. DOS overlays are not supported by this path.
