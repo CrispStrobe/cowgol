@@ -158,18 +158,37 @@ class RiscVTests(unittest.TestCase):
         elf = artifact.read_bytes()
         accepted = MODULE.read_elf(elf)
         self.assertGreater(len(accepted["segments"]), 1)
-        header = struct.unpack_from("<I", elf, 28)[0]
-        candidates = [b"", elf[:51], elf[:header + 31]]
-        for offset, value, fmt in ((18, 40, "<H"), (24, 0, "<I"),
-                                  (header + 20, 0x400000, "<I"),
-                                  (header + 4, len(elf), "<I"),
-                                  (header + 32 + 8, 0x1000, "<I"),
-                                  (36, 4, "<I")):
+        phoff = struct.unpack_from("<I", elf, 28)[0]
+        phsize, phnum = struct.unpack_from("<HH", elf, 42)
+        # GNU ld may put PT_RISCV_ATTRIBUTES before the load segments. Mutate
+        # actual PT_LOAD records, not a fixed position in the header table.
+        loads = [phoff + index * phsize for index in range(phnum)
+                 if struct.unpack_from("<I", elf, phoff + index * phsize)[0] == 1
+                 and struct.unpack_from("<I", elf, phoff + index * phsize + 20)[0]]
+        self.assertGreaterEqual(len(loads), 2)
+        first, second = loads[:2]
+        candidates = [("empty", b""), ("short ELF header", elf[:51]),
+                      ("short program headers", elf[:phoff + 31])]
+        mutations = [
+            ("wrong architecture", [(18, 40, "<H")]),
+            ("wrong entry", [(24, 0, "<I")]),
+            ("load exceeds static memory", [(first + 20, 0x400000, "<I")]),
+            ("load file bytes outside artifact", [(first + 4, len(elf), "<I")]),
+            ("wrong float ABI", [(36, 4, "<I")]),
+        ]
+        first_address = struct.unpack_from("<I", elf, first + 8)[0]
+        mutations.append(("overlapping load ranges", [
+            (second + 8, first_address, "<I"),   # p_vaddr
+            (second + 12, first_address, "<I"),  # matching p_paddr
+            (second + 28, 1, "<I"),             # valid alignment, so overlap is the defect
+        ]))
+        for name, changes in mutations:
             changed = bytearray(elf)
-            struct.pack_into(fmt, changed, offset, value)
-            candidates.append(changed)
-        for candidate in candidates:
-            with self.subTest(size=len(candidate)):
+            for offset, value, fmt in changes:
+                struct.pack_into(fmt, changed, offset, value)
+            candidates.append((name, changed))
+        for name, candidate in candidates:
+            with self.subTest(corruption=name):
                 with self.assertRaises(ValueError):
                     MODULE.read_elf(candidate)
         for segment in accepted["segments"]:
