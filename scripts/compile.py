@@ -27,6 +27,9 @@ AVR_PROFILES = {
     # Bare chip: full 16 KiB flash, 1 KiB SRAM and no board bootloader.
     # The upper 512 bytes of SRAM are reserved for the C stack.
     "atmega168p": {"mcu": "atmega168p", "heap": 128, "flash": 16384, "static": 512},
+    # Mega 2560 with the stock 8 KiB bootloader. SRAM starts at 0x200;
+    # reserve its upper 1 KiB for the C stack independently of the arena.
+    "arduino-mega": {"mcu": "atmega2560", "heap": 1024, "flash": 253952, "static": 7168},
 }
 
 
@@ -122,7 +125,7 @@ def parse_args(argv=None):
     parser.add_argument("--cflag", action="append", default=[], help="additional C option (use --cflag=-DNAME)")
     parser.add_argument("--with-brickwright", action="store_true", help="declare the canvas and circuit host callbacks")
     parser.add_argument("--profile", choices=("host", "embedded-console", *AVR_PROFILES), default="host",
-                        help="embedded-console: portable print callbacks; arduino-uno / arduino-nano / atmega168p: 16 MHz UART/GPIO/delays with fixed MCU memory contracts")
+                        help="embedded-console: portable print callbacks; AVR profiles: 16 MHz UART/GPIO/delays with fixed MCU memory contracts")
     parser.add_argument("--no-main", action="store_true", help="host calls cmain() itself")
     parser.add_argument("--no-posix", action="store_true", help="omit POSIX file API headers (file.coh is unavailable)")
     parser.add_argument("--no-args", action="store_true", help="main(void), with a safe empty argv and no argv allocation")

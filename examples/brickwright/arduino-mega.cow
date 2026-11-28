@@ -1,0 +1,13 @@
+# Mega 2560: built-in LED on digital 13, extended GPIO bank L on digital 49.
+include "cowgol.coh";
+include "brickwright.coh";
+
+bw_print_text("Cowgol Arduino Mega 2560");
+bw_pin_mode(13, 1);
+bw_pin_mode(49, 1);
+bw_digital_write(13, 1);
+bw_digital_write(49, 1);
+bw_delay(10);
+bw_digital_toggle(13);
+bw_digital_toggle(49);
+bw_print_text("Mega GPIO and delay complete");
