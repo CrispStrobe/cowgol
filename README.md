@@ -10,20 +10,23 @@ installation.
 This fork adds practical compilation paths, board runtimes, host interfaces,
 WebAssembly tools, and reproducible GitHub Actions artifacts for **Brickwright**.
 You can compile a normal Cowgol program on your computer, produce AVR firmware
-or an Eater 65C02 ROM, run an RV32 console program on Brickwright's machine,
-build standalone WASM applications, or run the Cowgol compiler itself in WASM.
+or an Eater 65C02 ROM, build native CP/M and DOS applications, run RV32 and
+RP2040 SRAM programs on Brickwright's machines, build standalone WASM
+applications, or run the Cowgol compiler itself in WASM.
 
 ## Contents
 
 - [Quick start](#quick-start)
 - [What this fork provides](#what-this-fork-provides)
 - [Build targets and artifacts](#build-targets-and-artifacts)
-- [Active target expansion](#active-target-expansion)
+- [Additional target guides](#additional-target-guides)
 - [Write and compile Cowgol](#write-and-compile-cowgol)
 - [Brickwright host interface](#brickwright-host-interface)
-- [AVR: Uno, Nano, and ATmega168P](#avr-uno-nano-and-atmega168p)
+- [AVR: Uno, Nano, Mega, and ATmega168P](#avr-uno-nano-mega-and-atmega168p)
+- [Native CP/M and DOS programs](#native-cpm-and-dos-programs)
 - [Eater 65C02 ROMs](#eater-65c02-roms)
 - [RV32 console programs](#rv32-console-programs)
+- [RP2040 SRAM programs](#rp2040-sram-programs)
 - [WebAssembly applications](#webassembly-applications)
 - [Run the Cowgol compiler in WebAssembly](#run-the-cowgol-compiler-in-webassembly)
 - [Native toolchains and upstream targets](#native-toolchains-and-upstream-targets)
@@ -86,13 +89,14 @@ The repository has several related pieces:
 - **A typed Brickwright interface.** Console, GPIO, analog I/O, time, canvas,
   and turtle operations have explicit signatures. Each target supplies its
   implemented subset; a full host supplies the remaining operations.
-- **Board and machine runtimes.** Classic Uno/Nano and bare ATmega168P through
-  AVR GCC; a native Eater 65C02 ROM backend; and a freestanding RV32IMAC console
-  runtime with validated ELF and raw-image output.
+- **Board and machine runtimes.** Classic Uno/Nano, Mega 2560, and bare
+  ATmega168P through AVR GCC; native Eater 65C02 ROM, CP/M, and DOS paths;
+  freestanding RV32IMAC console and Cortex-M0+ RP2040 SRAM runtimes with
+  validated ELF and raw-image output.
 - **Two kinds of WebAssembly deliverable.** Application modules run Cowgol
   programs. A separate compiler bundle runs `cowfe`, `cowbe`, and `cowlink` in
   browser, worker, or Node environments and returns generated C.
-- **One target catalog and public build interface.** Ten named paths publish
+- **One target catalog and public build interface.** Fifteen named paths publish
   consistent artifact directories and manifests, with execution and failure
   tests in GitHub Actions.
 - **The original native toolchains.** The upstream compiler build, target
@@ -103,11 +107,11 @@ The repository has several related pieces:
 
 | Route | Compiler and final toolchain | Result |
 | --- | --- | --- |
-| Host, AVR, RV32, WASM applications | C bootstrap tools produce target C; a host or cross C compiler finishes the build | Host executable, AVR ELF/HEX, RV32 ELF/binary, or WASM |
-| Eater and other native targets | Rebuilt Cowgol frontend/backend/linker produce target assembly; the target assembler/linker finishes it | Board ROM or platform executable |
+| Host, AVR, RV32, RP2040, WASM applications | C bootstrap tools produce target C; a host or cross C compiler finishes the build | Host executable, AVR ELF/HEX, RV32/RP2040 ELF/binary, or WASM |
+| Eater, CP/M, DOS, and other native targets | Rebuilt Cowgol frontend/backend/linker produce target assembly; the target assembler/linker finishes it | Board ROM or platform executable |
 | WASM-hosted compiler tools | Three C bootstrap programs compiled to WASM, driven through virtual filesystems | Generated C and diagnostics |
 
-AVR, RV32, and WASM application support are **C-backend runtime ports**. Eater
+AVR, RV32, RP2040, and WASM application support are **C-backend runtime ports**. Eater
 uses a native `65c02-rom` backend that keeps writable state out of ROM.
 
 Brickwright's Blocks/pseudocode translation, graphical application, and hosted
@@ -128,21 +132,29 @@ Run `make brickwright/<target>` from the repository root:
 | `cgen-console` | Arrays, pointers, signed arithmetic, empty arguments | `console`, `console.c` |
 | `arduino-uno` | 16 MHz ATmega328P Uno; UART, digital GPIO, delay | `program.elf`, `program.hex`, `program.c` |
 | `arduino-nano` | Classic 16 MHz ATmega328P Nano, 2 KiB bootloader reservation | `program.elf`, `program.hex`, `program.c` |
+| `arduino-mega` | Classic 16 MHz ATmega2560 Mega; UART, digital GPIO, delay | `program.elf`, `program.hex`, `program.c` |
 | `atmega168p` | Bare 16 MHz ATmega168P; console sample | `program.elf`, `program.hex`, `program.c` |
 | `eater6502` | Native W65C02 console ROM | `program.bin`, `program.asm`, `program.labels` |
+| `cpm8080` | Native 8080-compatible CP/M 2.2 console program | `program.com`, `program.asm` |
+| `cpmz80` | Native Z80 CP/M 2.2 console program | `program.com`, `program.asm` |
+| `msdos` | Native 8086 DOS MZ executable | `program.exe`, `program.asm` |
 | `riscv32` | Freestanding RV32IMAC/ILP32 console machine | ELF, binary, generated C, image JSON, startup and linker files |
+| `rp2040-sram` | Cortex-M0+ SRAM program; UART0, digital GPIO, delay | ELF, binary, generated C, image JSON, startup and linker files |
 | `wasm32-wasi` | WASI Preview 1 console application | `program.wasm` |
 | `wasm32-brickwright` | Application exercising all 28 typed host callbacks | `program.wasm` |
 | `wasm-tools` | WASM-hosted frontend, backend, and linker | Three `.mjs`/`.wasm` pairs, `cowgol.mjs`, `runtime.json` |
 
 Each directory is `dist/brickwright/<target>/` and also includes license notices
 and `manifest.json`. RV32 additionally ships `start.S`, `console.ld`, and
-`LICENSE.startup`.
+`LICENSE.startup`; RP2040 ships `start.S` and `sram.ld`.
 
 ```sh
 make brickwright/cgen-host brickwright/cgen-console
 make brickwright/arduino-nano
+make brickwright/arduino-mega
+make brickwright/cpm8080 brickwright/cpmz80 brickwright/msdos
 make brickwright/riscv32
+make brickwright/rp2040-sram
 make brickwright/wasm32-wasi brickwright/wasm32-brickwright
 make brickwright/wasm-tools
 
@@ -192,34 +204,23 @@ that can be GitHub's PR merge checkout. See the
 [build and artifact guide](doc/brickwright-builds.md) for the full schema and
 tool overrides.
 
-### Active target expansion
+### Additional target guides
 
-[PR #5](https://github.com/CrispStrobe/cowgol/pull/5) proposes five additional
-public paths. **These are pending additions, separate from the ten merged
-targets above.** At this README's 2026-11-28 update, that PR is open and unmerged.
-The following descriptions refer to its
-[source snapshot](https://github.com/CrispStrobe/cowgol/tree/fe00783e98cb9c13415bde8594c2cfd6eca4c0b1).
+The fifteen public paths above include the native CP/M/DOS, Mega 2560, and
+RP2040 additions. Their detailed guides cover the memory maps, loader and
+operating-system requirements, supported callbacks, and execution limits:
 
-| Proposed make path | Runtime intent | Main outputs |
-| --- | --- | --- |
-| `brickwright/cpm8080` | Native 8080-compatible CP/M 2.2 programs | `program.com`, `program.asm` |
-| `brickwright/cpmz80` | Native Z80 CP/M 2.2 programs | `program.com`, `program.asm` |
-| `brickwright/msdos` | Native 8086 DOS applications using the OS loader and services | `program.exe`, `program.asm` |
-| `brickwright/arduino-mega` | Classic 16 MHz ATmega2560 Mega profile through AVR GCC, with its own memory/GPIO contract | `program.elf`, `program.hex`, `program.c` |
-| `brickwright/rp2040-sram` | Cortex-M0+ SRAM-load runtime with UART0, digital GPIO, and blocking delays | ELF, binary, C, image JSON, `start.S`, `sram.ld` |
+- [Native CP/M and DOS](doc/brickwright-retro.md): COM and MZ applications,
+  native toolchains, command tails, allocation bounds, and OS execution.
+- [Arduino Mega 2560](doc/brickwright-mega.md): the larger AVR flash/SRAM map,
+  all digital header pins, and execution above 128 KiB.
+- [RP2040 SRAM](doc/brickwright-rp2040.md): single-core Cortex-M0+ startup,
+  the 12 MHz loader contract, UART0, GPIO, timer delays, and bounded allocation.
 
-The CP/M and DOS proposals expose existing native backends through new drivers
-and artifact paths. RP2040's proposal is an SRAM-loaded program, not a UF2 or
-flash-boot image. All five additions include licenses and source-revision/hash
-manifests. These candidate commands require the proposal's source; the merged
-catalog above remains the entry point for this README's main-branch examples.
-
-The pinned proposal guides explain the details:
-[native CP/M and DOS](https://github.com/CrispStrobe/cowgol/blob/fe00783e98cb9c13415bde8594c2cfd6eca4c0b1/doc/brickwright-retro.md),
-[Arduino Mega 2560](https://github.com/CrispStrobe/cowgol/blob/fe00783e98cb9c13415bde8594c2cfd6eca4c0b1/doc/brickwright-mega.md),
-and [RP2040 SRAM](https://github.com/CrispStrobe/cowgol/blob/fe00783e98cb9c13415bde8594c2cfd6eca4c0b1/doc/brickwright-rp2040.md).
-Their integration would expand the catalog to fifteen targets and CI to seven
-workflows; follow PR #5 for its qualification and merge status.
+The [continuation audit and validation record](doc/brickwright-expansion-20261128.md)
+records the branch reconciliation and observed qualification for these five
+additional paths. The build inventory describes this source tree; it does not
+include targets being developed on separate branches.
 
 ## Write and compile Cowgol
 
@@ -334,7 +335,7 @@ threading, interrupts, and scheduling.
 
 On generic host/embedded-console builds, `--ram-size` sets the declared
 `LOMEM`/`HIMEM` arena; `malloc.coh` still uses libc allocation. It is **not**
-a process-memory or libc-heap cap. AVR and RV32 have the bounded allocation
+a process-memory or libc-heap cap. AVR, RV32, and RP2040 have the bounded allocation
 contracts described in their sections.
 
 ## Brickwright host interface
@@ -396,7 +397,7 @@ Their canvas, GPIO, and time functions are not implemented.
 See the [complete callback and runtime guide](doc/brickwright.md) for signatures,
 return values, and per-target behavior.
 
-## AVR: Uno, Nano, and ATmega168P
+## AVR: Uno, Nano, Mega, and ATmega168P
 
 Install the AVR tools in addition to the host prerequisites:
 
@@ -405,24 +406,29 @@ sudo apt-get install -y gcc-avr avr-libc binutils-avr
 
 make brickwright/arduino-uno
 make brickwright/arduino-nano
+make brickwright/arduino-mega
 make brickwright/atmega168p
 ```
 
 These profiles compile real AVR firmware through Cowgol's C backend and AVR GCC.
 They use avr-libc startup, USART0 at **9600 baud, 8N1**, and a fixed **16 MHz**
-clock. Digital pins 2–19 are supported; D0/D1 are reserved for serial, and
-14–19 are A0–A5 used digitally.
+clock. Uno, Nano, and ATmega168P support digital pins 2–19, with 14–19 as
+A0–A5 used digitally. Mega supports digital pins 2–69, with 54–69 as
+A0–A15 used digitally. D0/D1 are reserved for serial on all four profiles.
 
 | Profile | MCU | Application flash | SRAM | Maximum static storage | Arena within static storage | Reserved C stack |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | `arduino-uno` | ATmega328P | 32,256 B | 2,048 B | 1,536 B | 512 B | 512 B |
 | `arduino-nano` | ATmega328P | 30,720 B | 2,048 B | 1,536 B | 512 B | 512 B |
+| `arduino-mega` | ATmega2560 | 253,952 B | 8,192 B | 7,168 B | 1,024 B | 1,024 B |
 | `atmega168p` | ATmega168P | 16,384 B | 1,024 B | 512 B | 128 B | 512 B |
 
 The Nano profile is the **classic Nano with a 2 KiB serial bootloader**.
 Uno reserves 512 bytes for its bootloader. The ATmega168P profile is a bare-chip
 profile using its full flash; it does not install a bootloader or configure
-fuses. Arena metadata consumes part of the listed allocation space.
+fuses. Mega reserves 8 KiB for its standard bootloader and uses SRAM beginning
+at `0x0200`. Its built-in LED on D13 is PB7; Uno/Nano use PB5. Arena metadata
+consumes part of the listed allocation space.
 
 Save this finite GPIO/serial example as `blink.cow`:
 
@@ -446,7 +452,7 @@ python3 scripts/compile.py blink.cow \
 avr-objcopy -j .text -j .data -O ihex .obj/blink.elf .obj/blink.hex
 ```
 
-Change the profile to `arduino-uno` or `atmega168p` for the corresponding
+Change the profile to `arduino-uno`, `arduino-mega`, or `atmega168p` for the corresponding
 memory contract. With an AVR profile, native output means an AVR ELF, not a
 program to execute on your PC. The HEX is suitable for the existing AVR loader.
 
@@ -456,11 +462,54 @@ PWM, USB, `bw_millis`, graphics, other board clocks, Nano Every, and Nano 33
 are outside these profiles. Flash/static-storage overflow and unsupported
 operations produce errors.
 
-The [AVR runtime guide](doc/brickwright.md#atmega328p--arduino-uno-c-profile)
-and [Nano build guide](doc/brickwright-builds.md#classic-nano-profile) document
+The [AVR runtime guide](doc/brickwright.md#atmega328p--arduino-uno-c-profile),
+the [Nano build guide](doc/brickwright-builds.md#classic-nano-profile), and the
+[Mega guide](doc/brickwright-mega.md) document
 startup, allocation, serial timing, and memory bounds. Qualification uses
 actual compiled programs executed by pinned avr8js; physical boards have not
 been tested by this integration.
+
+## Native CP/M and DOS programs
+
+The `cpm8080`, `cpmz80`, and `msdos` paths use Cowgol's existing native
+frontends, instruction selectors, linkers, and OS runtimes. They supply
+`bw_print_text` and `bw_print_number`, with console input and command-tail
+arguments through the operating system.
+
+```sh
+sudo apt-get install -y ninja-build lua5.4 bison flex gpp moreutils \
+  libfl-dev libreadline-dev nasm
+
+make brickwright/cpm8080 brickwright/cpmz80 brickwright/msdos
+
+python3 scripts/compile-retro.py examples/helloworld.cow \
+  --target cpm8080 -o .obj/hello.com
+python3 scripts/compile-retro.py examples/helloworld.cow \
+  --target cpmz80 -o .obj/hello-z80.com
+python3 scripts/compile-retro.py examples/helloworld.cow \
+  --target msdos -o .obj/hello.exe
+
+make bin/cpmemu bin/emu2
+bin/cpmemu .obj/hello.com
+bin/emu2 .obj/hello.exe
+```
+
+CP/M COM files load at `0x0100` and require BDOS. The default static layout
+bound is `0xe400`, covering code, the 128-byte machine stack, workspaces, and
+allocator bookkeeping; `--tpa-end` selects a compatible smaller system's
+bound. The inherited allocator obtains its heap ceiling from the BDOS vector.
+Both exit paths warm-boot, so CP/M does not expose DOS's distinct error status.
+
+DOS output is an 8086 real-mode MZ executable requiring a DOS loader and
+`INT 21h` services. The driver checks relocations, entry and stack addresses,
+and the native backend's separate 64 KiB code/near-data segment limits.
+Its machine stack is 128 bytes; normal/error exits return status 0/1.
+
+Both paths validate images before publishing output. `--emit asm` exports
+validated assembly, and `--no-build` reuses the already-built compiler tools.
+The [native CP/M and DOS guide](doc/brickwright-retro.md) explains memory,
+argument, newline, and execution boundaries, including actual Brickwright
+CP/M boot/load/warm-boot testing and DOS execution in the bundled `emu2`.
 
 ## Eater 65C02 ROMs
 
@@ -503,7 +552,7 @@ data start at `0x0200` and must leave allocator bookkeeping below `0x4000`;
 the heap uses remaining RAM. Code and the ROM copy of data must finish before
 the vectors at `0xfffa`. The linker/assembler reject programs that do not fit.
 
-After obtaining the [pinned test machine](#emulated-eater-and-rv32-machines):
+After obtaining the [pinned test machine](#emulated-eater-rv32-and-rp2040-machines):
 
 ```sh
 BW_BOARD_ROOT="$PWD/.deps/bw-board" \
@@ -550,7 +599,7 @@ the toolchain's **RV32IMAC/ILP32 multilib**. `RISCV_CC`/`--cc` and
 | Console and exit | ECALL 64 for output, ECALL 93 for exit |
 | Input and arguments | `get_char()` returns `0xff`; arguments are empty |
 
-After obtaining the [pinned test machine](#emulated-eater-and-rv32-machines):
+After obtaining the [pinned test machine](#emulated-eater-rv32-and-rp2040-machines):
 
 ```sh
 BW_BOARD_ROOT="$PWD/.deps/bw-board" \
@@ -573,6 +622,61 @@ This runtime supplies console output and allocation, with explicit size checks,
 zeroed reuse, and coalescing. GPIO, graphics, delays, filesystem operations,
 Linux, and physical RISC-V board support are separate porting work. See the
 [RV32 guide](doc/brickwright-riscv.md).
+
+## RP2040 SRAM programs
+
+This single-core **Cortex-M0+ / ARMv6-M** runtime loads into RP2040 SRAM and
+uses the Pico's **12 MHz crystal** directly. It provides UART0, digital GPIO,
+timer-based blocking delays, and bounded allocation without a Pico SDK or
+hosted C library.
+
+```sh
+sudo apt-get install -y --no-install-recommends \
+  gcc-arm-none-eabi binutils-arm-none-eabi
+
+make brickwright/rp2040-sram
+
+python3 scripts/compile-rp2040.py examples/helloworld.cow \
+  --image-json .obj/rp2040/hello.json -o .obj/rp2040/hello.elf
+python3 scripts/compile-rp2040.py examples/helloworld.cow \
+  --emit bin -o .obj/rp2040/hello.bin
+```
+
+| Resource | Contract |
+| --- | --- |
+| SRAM / vector table | 264 KiB beginning at `0x20000000` |
+| ELF Thumb entry | `0x200000c1` |
+| Code, initialized data, BSS, arena | Below `0x2003dff0` |
+| Completion mailbox | `0x2003dff0..0x2003dfff` |
+| C stack | Upper 16 KiB; initial SP `0x20042000` |
+| Allocation | Checked 16 KiB arena by default; `--ram-size` may change it |
+| Console | UART0 on GP0/GP1, 9600 baud, 8N1; empty arguments |
+| GPIO | GP2–GP22 and GP25–GP28; GP25 is the Pico LED |
+
+Load validated ELF segments at their stated SRAM addresses, or the raw binary
+at `0x20000000`. Start core 0 in Thumb privileged thread mode with core 1
+stopped. Guest startup restores MSP, installs VTOR, clears BSS, and configures
+the peripherals. Completion requires the guest's mailbox magic/status plus
+halted WFI execution. This target does not emit UF2 or a flash-boot image.
+
+`get_char()` is nonblocking and returns `255` for an empty receive FIFO.
+GPIO adds mode 3 for input pull-down; modes 0–2 retain input/output/pull-up
+meanings. Delays use elapsed microseconds, and invalid arguments fail explicitly.
+Analog/PWM, USB, graphics, multicore, and `bw_millis` have no binding.
+
+After obtaining the [pinned test machine](#emulated-eater-rv32-and-rp2040-machines):
+
+```sh
+BW_BOARD_ROOT="$PWD/.deps/bw-board" \
+  node tests/brickwright-rp2040/run.mjs .obj/rp2040/hello.elf
+```
+
+The runner selects the required execution and peripheral frequencies. A
+custom loader must set the adapter's `clockHz` **and** the emulator's
+`clkSys`/`clkPeri` properties to 12 MHz; the pinned engine does not derive
+those properties from clock-register writes. See the
+[RP2040 guide](doc/brickwright-rp2040.md) for the exact loader snippet, image
+validation, startup/stack tests, peripheral limits, and simulator boundaries.
 
 ## WebAssembly applications
 
@@ -867,13 +971,13 @@ firmware; a BBC Tube binary is not a generic 6502 ROM.
 [`src/toolchains.py`](src/toolchains.py),
 [`config.py`](config.py), and the
 [target catalog](doc/brickwright-targets.json) describe the available combinations.
-The ten public Brickwright artifact targets have the separate contracts and
+The fifteen public Brickwright artifact targets have the separate contracts and
 execution coverage described above.
 
 ## Tests and GitHub Actions
 
 Tests compile real Cowgol programs and execute the resulting host, AVR, Eater,
-RV32, or WASM output. They cover successful programs and failures: incorrect
+CP/M, DOS, RV32, RP2040, or WASM output. They cover successful programs and failures: incorrect
 types, missing callbacks, invalid imports, large allocations, flash/static
 overflow, invalid ELF layouts, memory growth refusal, and preservation of older
 output after failed builds.
@@ -898,16 +1002,20 @@ AVR8JS_ROOT="$PWD/node_modules/avr8js" \
   python3 -m unittest discover -s tests -p test_avr.py -v
 AVR8JS_ROOT="$PWD/node_modules/avr8js" \
   python3 -m unittest discover -s tests -p test_arduino_nano.py -v
+AVR8JS_ROOT="$PWD/node_modules/avr8js" \
+  python3 -m unittest discover -s tests -p test_arduino_mega.py -v
 ```
 
 The suites construct the ELF-derived layout metadata required by the AVR
 runner. They check cold SRAM startup, serial input/output, real GPIO delay
-intervals, stack use, allocation, and distinct Uno/Nano flash limits.
+intervals, stack use, allocation, and distinct Uno/Nano/Mega flash limits.
+Mega additionally checks all digital header pins, extended I/O and SRAM,
+and actual code execution above 128 KiB.
 
-### Emulated Eater and RV32 machines
+### Emulated Eater, RV32, and RP2040 machines
 
 Obtain the exact machine source pinned in CI. Eater CI uses Node 20;
-RV32 CI uses Node 22:
+RV32 and RP2040 CI use Node 22:
 
 ```sh
 mkdir -p .deps
@@ -919,10 +1027,29 @@ BW_BOARD_ROOT="$PWD/.deps/bw-board" \
   python3 -m unittest discover -s tests -p test_eater6502.py -v
 BW_BOARD_ROOT="$PWD/.deps/bw-board" \
   python3 -m unittest discover -s tests/brickwright-riscv -p test_riscv.py -v
+
+# RP2040 also needs the machine's lockfile-pinned npm dependencies.
+npm ci --prefix .deps/bw-board --ignore-scripts --no-audit --no-fund
+BW_BOARD_ROOT="$PWD/.deps/bw-board" \
+  python3 -m unittest discover -s tests/brickwright-rp2040 -p test_rp2040.py -v
 ```
 
 Install each target's compiler dependencies first. These execution paths import
 the pinned machine directly; they do not require building the Brickwright UI.
+
+### Native CP/M and DOS execution
+
+With the native compiler dependencies and the pinned machine checkout above:
+
+```sh
+BW_BOARD_ROOT="$PWD/.deps/bw-board" \
+  python3 -m unittest discover -s tests/brickwright-retro -p test_retro.py -v
+```
+
+The suite tests all three native targets by default. Set `RETRO_TARGET` to
+`cpm8080`, `cpmz80`, or `msdos` for one target. Both CP/M jobs additionally
+boot real CP/M in Brickwright, load the COM file through CCP, and require
+successful output followed by warm boot. DOS uses the bundled CPU/DOS emulator.
 
 ### WebAssembly applications and compiler tools
 
@@ -943,26 +1070,31 @@ execute the emitted C.
 
 ### Workflows and downloads
 
-All five workflows run on pull requests, pushes to `main`/`master`, and manual
+All seven workflows run on pull requests, pushes to `main`/`master`, and manual
 dispatch. Per-workflow concurrency cancels superseded runs for the same PR/ref.
 
 | Workflow | Purpose | Uploaded artifact names |
 | --- | --- | --- |
 | [C/C++ CI](.github/workflows/ccpp.yml) | Full upstream compiler build and native regression paths | — |
 | [Brickwright C bridge](.github/workflows/brickwright.yml) | Host, artifact-interface, Eater, and AVR execution | — |
-| [Brickwright target artifacts](.github/workflows/brickwright-targets.yml) | Six host/AVR/Eater catalog builds | `cowgol-cgen-host`, `cowgol-cgen-console`, `cowgol-arduino-uno`, `cowgol-arduino-nano`, `cowgol-atmega168p`, `cowgol-eater6502` |
+| [Brickwright target artifacts](.github/workflows/brickwright-targets.yml) | Seven host/AVR/Eater catalog builds | `cowgol-cgen-host`, `cowgol-cgen-console`, `cowgol-arduino-uno`, `cowgol-arduino-nano`, `cowgol-arduino-mega`, `cowgol-atmega168p`, `cowgol-eater6502` |
+| [Brickwright CP-M and DOS](.github/workflows/brickwright-retro.yml) | Native compilation, executable validation, OS execution, and packaging | `cowgol-cpm8080`, `cowgol-cpmz80`, `cowgol-msdos` |
 | [Brickwright RV32 console](.github/workflows/brickwright-riscv.yml) | RV32 execution, image validation, and packaging | `cowgol-riscv32` |
+| [Brickwright RP2040 SRAM](.github/workflows/brickwright-rp2040.yml) | Cortex-M0+ startup, UART/GPIO/timing, allocation, image validation, and packaging | `cowgol-rp2040-sram` |
 | [Brickwright WebAssembly](.github/workflows/brickwright-wasm.yml) | WASM application and compiler-tool execution/packaging | `cowgol-wasm32-targets`, `cowgol-wasm-compiler-tools` |
 
 Open a successful run in [GitHub Actions](https://github.com/CrispStrobe/cowgol/actions)
 and download its artifacts. The two application WASM directories share one
-archive, so ten target directories are published as **nine archives**.
+archive, so fifteen target directories are published as **fourteen archives**.
 Artifact builds invoke the same public make paths used locally.
 
 The [2026-11-28 validation record](doc/brickwright-validation-20261128.md)
 documents source/toolchain distinctions and issues found during implementation.
 [Integration PR #2](https://github.com/CrispStrobe/cowgol/pull/2) records the
 completed 14-check qualification and independent archive/manifest verification.
+The [five-target continuation record](doc/brickwright-expansion-20261128.md)
+and [PR #5](https://github.com/CrispStrobe/cowgol/pull/5) record the subsequent
+CP/M, DOS, Mega, and RP2040 qualification.
 These are dated results, not a promise that every later commit has passed.
 Board qualification uses emulators and the pinned Brickwright CPU; it does not
 establish physical-board testing or deployment of a changed application/service.
@@ -975,7 +1107,7 @@ establish physical-board testing or deployment of a changed application/service.
 | [`src/cowbe/`](src/cowbe) | Native and C code generators |
 | [`src/cowlink/`](src/cowlink) | Global analysis, workspace placement, target linkers |
 | [`bootstrap/`](bootstrap) | Checked-in C bootstrap tools |
-| [`rt/`](rt) | Common, native, C, AVR, RV32, and WASM runtime components |
+| [`rt/`](rt) | Common, native, C, AVR, RV32, RP2040, and WASM runtime components |
 | [`scripts/`](scripts) | Application drivers, artifact builder, WASM-tools builder |
 | [`examples/`](examples) | Language examples and [Brickwright samples](examples/brickwright) |
 | [`tests/`](tests) | Language fixtures, host integration, machine and WASM execution |
@@ -1015,6 +1147,10 @@ original 45 branch heads and their disposition. The existing CrispStrobe
 integration was already merged; the subsequent target work merged its audit,
 RV32, and WASM histories through PR #2 and synchronized `main` and `master`.
 
+The [continuation audit](doc/brickwright-expansion-20261128.md) reconciles the
+later 50-branch baseline and the Mega, native-computer, and RP2040 additions.
+The comprehensive README from PR #6 is retained alongside that target work.
+
 Fourteen divergent inherited upstream experiment branches were preserved
 unmerged, with their reasons documented. They are historical work, not an
 additional list of qualified Brickwright targets. Remote feature branches and
@@ -1028,12 +1164,14 @@ incremental commits preserve the development history.
 | Custom source is not used by a make target | Catalog builds use fixed examples. Pass your source to the appropriate `compile*.py` driver. |
 | AVR tools cannot run the compiler bootstrap | Keep a host C compiler for `--bootstrap-cc`; use `--cc avr-gcc` only for application output. |
 | RV32 toolchain reports missing libraries/ABI | It must provide RV32IMAC/ILP32 `libgcc`. A RISC-V Linux compiler is a different toolchain. |
+| A CP/M COM or DOS EXE will not run as a bare image | Use the corresponding CP/M or DOS loader and OS services; see the native target guide. |
+| RP2040 output will not flash as UF2 | `rp2040-sram` is an SRAM loader/debugger target. Follow its entry, stack, core, and 12 MHz clock contract. |
 | Undefined `cowgol_bw_*` symbols | Select a profile that implements those calls or supply a real host with `--host-source`. |
 | WASM instantiation reports missing imports | Provide WASI Preview 1 and the program's required `brickwright` callbacks. |
 | WASM memory will not grow | Fixed memory is intentional. Choose a sufficient build-time `--memory-size`. |
 | WASM compiler output cannot find `cowgol.h` | Its output is low-level C; compile with `-I rt/cgen` as in the Node example. |
 | Increasing `--ram-size` does not fix a large array/record | Compiler object and static-workspace bounds are separate from runtime allocation. |
-| An AVR or Eater image cannot use a certain API | Follow that board's supported subset and numbering; the full host ABI is not implemented on every board. |
+| An AVR, Eater, or RP2040 image cannot use a certain API | Follow that board's supported subset and numbering; the full host ABI is not implemented on every board. |
 
 Object sizes and static-workspace offsets retain the compiler's **16-bit
 bounds**: array lengths must fit 0..65535, and storage/stride, records, frames,
@@ -1054,7 +1192,10 @@ For deeper reference:
 [FAQ](doc/faq.md),
 [Brickwright runtime](doc/brickwright.md),
 [artifact builds](doc/brickwright-builds.md),
+[native CP/M and DOS](doc/brickwright-retro.md),
+[Mega](doc/brickwright-mega.md),
 [RV32](doc/brickwright-riscv.md),
+[RP2040](doc/brickwright-rp2040.md),
 [WASM](doc/brickwright-wasm.md).
 
 ## Credits and licenses

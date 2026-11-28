@@ -1,5 +1,5 @@
-/* ATmega328P / Uno and bare ATmega168P bindings for Cowgol cgen. BSD-2-Clause.
- * Fixed 16 MHz, USART0 9600 baud 8N1, digital pins 2..19 and blocking delays.
+/* ATmega328P, ATmega168P and Mega 2560 bindings for Cowgol cgen. BSD-2-Clause.
+ * Fixed 16 MHz, USART0 9600 baud 8N1, digital GPIO and blocking delays.
  * Include after cowgol.h, brickwright.h and brickwright-console.h. */
 #ifndef COWGOL_BRICKWRIGHT_AVR_H
 #define COWGOL_BRICKWRIGHT_AVR_H
@@ -14,8 +14,13 @@
 #if COWGOL_RAM_SIZE != 128
 #error "The Cowgol ATmega168P profile reserves a 128-byte allocation arena."
 #endif
+#elif defined(__AVR_ATmega2560__)
+#define COWGOL_AVR_NAME "ATmega2560"
+#if COWGOL_RAM_SIZE != 1024
+#error "The Cowgol ATmega2560 profile reserves a 1024-byte allocation arena."
+#endif
 #else
-#error "The Cowgol AVR binding requires an explicitly qualified ATmega328P or ATmega168P."
+#error "The Cowgol AVR binding requires a qualified ATmega328P, ATmega168P or ATmega2560."
 #endif
 #if !defined(F_CPU) || F_CPU != 16000000UL
 #error "The Cowgol AVR profiles require a 16 MHz clock."
@@ -61,21 +66,64 @@ __attribute__((noreturn)) void cowgol_avr_exit(int status)
 
 static void cowgol_avr_bad_pin(void)
 {
+#if defined(__AVR_ATmega2560__)
+    cowgol_bw_print_text(COWGOL_AVR_NAME " GPIO requires pin 2..69; 0/1 are reserved for serial");
+#else
     cowgol_bw_print_text(COWGOL_AVR_NAME " GPIO requires pin 2..19; 0/1 are reserved for serial");
+#endif
     cowgol_avr_exit(1);
 }
 
 static volatile uint8_t *cowgol_avr_port(int32_t pin)
 {
+#if defined(__AVR_ATmega2560__)
+    /* Arduino Mega header numbering; H/J/K/L live in extended I/O.
+     * Hardware mapping source: ArduinoCore-avr 1.8.6 variants/mega. */
+    if (pin < 2 || pin > 69) cowgol_avr_bad_pin();
+    if (pin >= 62) return &PORTK;
+    if (pin >= 54) return &PORTF;
+    if (pin >= 50) return &PORTB;
+    if (pin >= 42) return &PORTL;
+    if (pin >= 39) return &PORTG;
+    if (pin == 38) return &PORTD;
+    if (pin >= 30) return &PORTC;
+    if (pin >= 22) return &PORTA;
+    if (pin >= 18) return &PORTD;
+    if (pin >= 16) return &PORTH;
+    if (pin >= 14) return &PORTJ;
+    if (pin >= 10) return &PORTB;
+    if (pin >= 6) return &PORTH;
+    return pin == 4 ? &PORTG : &PORTE;
+#else
     if (pin < 2 || pin > 19) cowgol_avr_bad_pin();
     if (pin < 8) return &PORTD;
     if (pin < 14) return &PORTB;
     return &PORTC;
+#endif
 }
 
 static uint8_t cowgol_avr_mask(int32_t pin)
 {
+#if defined(__AVR_ATmega2560__)
+    uint8_t bit;
+    if (pin >= 62) bit = pin - 62;
+    else if (pin >= 54) bit = pin - 54;
+    else if (pin >= 50) bit = 53 - pin;
+    else if (pin >= 42) bit = 49 - pin;
+    else if (pin >= 39) bit = 41 - pin;
+    else if (pin == 38) bit = 7;
+    else if (pin >= 30) bit = 37 - pin;
+    else if (pin >= 22) bit = pin - 22;
+    else if (pin >= 18) bit = 21 - pin;
+    else if (pin >= 16) bit = 17 - pin;
+    else if (pin >= 14) bit = 15 - pin;
+    else if (pin >= 10) bit = pin - 6;
+    else if (pin >= 6) bit = pin - 3;
+    else bit = pin == 2 ? 4 : pin == 5 ? 3 : 5;
+    return (uint8_t)(1U << bit);
+#else
     return (uint8_t)(1U << (pin < 8 ? pin : pin < 14 ? pin - 8 : pin - 14));
+#endif
 }
 
 void cowgol_bw_pin_mode(int32_t pin, int32_t mode)
@@ -147,6 +195,10 @@ int main(void)
     cli();
     DDRB = DDRC = DDRD = 0;
     PORTB = PORTC = PORTD = 0;
+#if defined(__AVR_ATmega2560__)
+    DDRA = DDRE = DDRF = DDRG = DDRH = DDRJ = DDRK = DDRL = 0;
+    PORTA = PORTE = PORTF = PORTG = PORTH = PORTJ = PORTK = PORTL = 0;
+#endif
     UBRR0H = 0;
     UBRR0L = 103;
     UCSR0A = 0;
@@ -154,7 +206,7 @@ int main(void)
     UCSR0C = _BV(UCSZ01) | _BV(UCSZ00);
     stdin = stdout = stderr = &cowgol_avr_console;
     /* avr-libc's allocator stays in this static arena, never in the gap
-     * below SP. The linker independently reserves the top 512 bytes of RAM. */
+     * below SP. The linker independently reserves the profile's stack area. */
     __malloc_heap_start = (char *)ram;
     __malloc_heap_end = (char *)ram + sizeof(ram);
     cmain();

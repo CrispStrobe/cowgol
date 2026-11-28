@@ -62,10 +62,15 @@ def build(entry, output_root):
         elif kind == "eater6502":
             run(command + ["-o", work / "program.bin", "--labels", work / "program.labels"])
             run(command + ["--no-build", "--emit", "asm", "-o", work / "program.asm"])
-        elif kind == "riscv32":
+        elif kind in ("riscv32", "rp2040"):
             run(command + ["-o", work / "program.elf", "--image-json", work / "program.image.json"])
             run(command + ["--emit", "bin", "-o", work / "program.bin"])
             run(command + ["--emit", "c", "-o", work / "program.c"])
+        elif kind == "retro":
+            command += ["--target", entry["profile"]]
+            binary = next(name for name in entry["files"] if name.endswith((".com", ".exe")))
+            run(command + ["-o", work / binary])
+            run(command + ["--no-build", "--emit", "asm", "-o", work / "program.asm"])
         elif kind == "wasm":
             run(command + ["--profile", entry["profile"], "-o", work / "program.wasm"])
         elif kind == "wasm-tools":
