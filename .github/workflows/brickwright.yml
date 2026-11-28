@@ -46,7 +46,7 @@ jobs:
         run: python3 -m unittest discover -s tests -p test_eater6502.py -v
   avr-profiles:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -57,9 +57,10 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y gcc-avr avr-libc binutils-avr
           npm install --no-save --ignore-scripts --no-audit --no-fund avr8js@0.21.1
-      - name: Compile and execute actual Uno, Nano and ATmega168P programs
+      - name: Compile and execute actual Uno, Nano, Mega and ATmega168P programs
         env:
           AVR8JS_ROOT: ${{ github.workspace }}/node_modules/avr8js
         run: |
           python3 -m unittest discover -s tests -p test_avr.py -v
           python3 -m unittest discover -s tests -p test_arduino_nano.py -v
+          python3 -m unittest discover -s tests -p test_arduino_mega.py -v

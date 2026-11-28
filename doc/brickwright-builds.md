@@ -8,8 +8,13 @@ native Cowgol code generator.
 ```sh
 make brickwright/list
 make brickwright/arduino-nano
+make brickwright/arduino-mega
+make brickwright/cpm8080
+make brickwright/cpmz80
+make brickwright/msdos
 make brickwright/eater6502
 make brickwright/riscv32
+make brickwright/rp2040-sram
 make brickwright/wasm32-wasi
 make brickwright/wasm32-brickwright
 make brickwright/wasm-tools
@@ -36,9 +41,14 @@ array defines IDs, sources, drivers, make paths, output filenames and CI workflo
 | `brickwright/cgen-console` | `dist/brickwright/cgen-console/` | `console`, `console.c` | Python 3, C compiler |
 | `brickwright/arduino-uno` | `dist/brickwright/arduino-uno/` | `program.elf`, `program.hex`, `program.c` | AVR GCC, avr-libc, AVR binutils |
 | `brickwright/arduino-nano` | `dist/brickwright/arduino-nano/` | `program.elf`, `program.hex`, `program.c` | AVR GCC, avr-libc, AVR binutils |
+| `brickwright/arduino-mega` | `dist/brickwright/arduino-mega/` | `program.elf`, `program.hex`, `program.c` | AVR GCC, avr-libc, AVR binutils |
 | `brickwright/atmega168p` | `dist/brickwright/atmega168p/` | `program.elf`, `program.hex`, `program.c` | AVR GCC, avr-libc, AVR binutils |
 | `brickwright/eater6502` | `dist/brickwright/eater6502/` | `program.bin`, `program.asm`, `program.labels` | Native Cowgol build dependencies and 64tass |
+| `brickwright/cpm8080` | `dist/brickwright/cpm8080/` | `program.com`, `program.asm` | Native Cowgol build dependencies; bundled zmac |
+| `brickwright/cpmz80` | `dist/brickwright/cpmz80/` | `program.com`, `program.asm` | Native Cowgol build dependencies; bundled zmac |
+| `brickwright/msdos` | `dist/brickwright/msdos/` | `program.exe`, `program.asm` | Native Cowgol build dependencies, NASM; bundled djlink |
 | `brickwright/riscv32` | `dist/brickwright/riscv32/` | ELF, binary, generated C, load manifest, startup and linker script | Bare-metal RISC-V GCC and binutils |
+| `brickwright/rp2040-sram` | `dist/brickwright/rp2040-sram/` | ELF, binary, generated C, load manifest, startup and linker script | Bare-metal ARM GCC and binutils |
 | `brickwright/wasm32-wasi` | `dist/brickwright/wasm32-wasi/` | `program.wasm` for the console example | Emscripten 3.1.64 |
 | `brickwright/wasm32-brickwright` | `dist/brickwright/wasm32-brickwright/` | `program.wasm` exercising the complete typed host ABI | Emscripten 3.1.64 |
 | `brickwright/wasm-tools` | `dist/brickwright/wasm-tools/` | Three `.mjs`/`.wasm` compiler pairs, `cowgol.mjs`, `runtime.json` | Emscripten 3.1.64 |
@@ -53,8 +63,11 @@ On Ubuntu 24.04:
 sudo apt-get install build-essential python3 make
 sudo apt-get install gcc-avr avr-libc binutils-avr
 sudo apt-get install gcc-riscv64-unknown-elf binutils-riscv64-unknown-elf
-# Also needed for the Eater native backend:
+sudo apt-get install gcc-arm-none-eabi binutils-arm-none-eabi
+# Native backends (Eater, CP/M and DOS):
 sudo apt-get install ninja-build lua5.4 bison flex gpp moreutils libfl-dev libreadline-dev 64tass
+# DOS assembler and CP/M test oracle:
+sudo apt-get install nasm libz80ex-dev
 ```
 
 For WebAssembly, activate Emscripten 3.1.64 as described in the
@@ -62,7 +75,8 @@ For WebAssembly, activate Emscripten 3.1.64 as described in the
 separate deliverables: the tools run Cowgol compilation in browsers/workers/Node
 and emit C. They do not embed a C-to-WASM compiler.
 
-The artifact builder accepts `AVR_GCC`, `AVR_OBJCOPY` and `RISCV_OBJCOPY`
+The artifact builder accepts `AVR_GCC`, `AVR_OBJCOPY`, `RISCV_CC`,
+`RISCV_OBJCOPY`, `ARM_CC` and `ARM_OBJCOPY`
 overrides for tool locations. The target drivers expose their own compiler
 options and fuller source-level controls. See the
 [Brickwright runtime guide](brickwright.md) for ABI details.
@@ -111,6 +125,13 @@ WASI and typed-callback modules, and drives the actual WASM compiler pipeline
 before publishing the application and compiler-tool artifacts. All use the
 same `make brickwright/<target>` paths and artifact manifest format.
 
+The [native computer workflow](../.github/workflows/brickwright-retro.yml)
+qualifies the CP/M 8080, CP/M Z80 and DOS executable paths and publishes their
+individual artifacts. The [RP2040 workflow](../.github/workflows/brickwright-rp2040.yml)
+checks SRAM startup, console output and bounded memory on the pinned machine
+before publishing `cowgol-rp2040-sram`. The AVR execution suite additionally
+qualifies Mega's extended I/O, SRAM and program address space.
+
 These workflows run on pull requests, pushes to `main`/`master`, and manual
 dispatch. Per-workflow concurrency cancels superseded PR runs. Uploading a
 firmware image does not establish physical-board qualification.
@@ -124,3 +145,24 @@ The [2026-11-28 branch audit](branch-integration-20261128.md) records the exact
 45-branch baseline. PR #1 and all CrispStrobe-authored branch work were already
 merged before this extension. Inherited upstream experiments remain available
 on their original branches, including known-broken abandoned work.
+
+The [continuation audit and validation record](brickwright-expansion-20261128.md)
+reconciles the 50-branch state before the additional five target paths.
+
+## Additional target contracts
+
+[CP/M and DOS](brickwright-retro.md) use Cowgol's native backends. CP/M programs
+load at `0x0100` and require BDOS; DOS programs are MZ executables and require a
+DOS loader. These are separate from bare CPU binaries. Both expose the portable
+Brickwright text and signed-number console calls.
+
+[Arduino Mega 2560](brickwright-mega.md) has 8 KiB SRAM beginning at `0x0200`,
+digital pins 2..69, a 1 KiB allocation arena and a 1 KiB stack reservation.
+Its application flash limit is 253,952 bytes, leaving 8 KiB for the bootloader.
+Pins 0/1 are reserved for USART0; the onboard LED is pin 13 (PB7).
+
+[RP2040 SRAM](brickwright-rp2040.md) uses the C backend and a Cortex-M0+ ARM
+compiler, loads into SRAM at `0x20000000`, and reserves 16 KiB for the stack.
+The generated image metadata describes the load segments and startup contract.
+It is a single-core UART console runtime; this target does not produce a
+flashable UF2 or use the native Cowgol Thumb2 Linux backend.

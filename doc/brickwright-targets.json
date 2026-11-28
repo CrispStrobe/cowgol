@@ -10,7 +10,8 @@
     "embedded-console": "Little-endian C host with putchar, no POSIX/argv, 64 KiB default arena; only portable print callbacks",
     "arduino-uno": "ATmega328P through AVR GCC; fixed 16 MHz, 9600-baud UART, digital GPIO 2..19, blocking millisecond delays and 512-byte bounded arena",
     "arduino-nano": "Classic ATmega328P Nano at 16 MHz; same USART0/GPIO/delays as Uno, with a separate 30720-byte flash limit for its 2 KiB bootloader",
-    "atmega168p": "Bare ATmega168P at 16 MHz; 16384-byte flash, 1024-byte SRAM, 128-byte bounded arena and 512-byte stack reservation"
+    "atmega168p": "Bare ATmega168P at 16 MHz; 16384-byte flash, 1024-byte SRAM, 128-byte bounded arena and 512-byte stack reservation",
+    "arduino-mega": "Arduino Mega 2560 at 16 MHz; USART0, GPIO 2..69, 253952-byte flash limit, 1024-byte arena and 1024-byte stack reservation"
   },
   "notes": [
     "A backend is not a board port; runtime/OS requirements still apply.",
@@ -97,8 +98,10 @@
       "runtime": "rt/cpm",
       "extension": ".com",
       "brickwrightHostABI": false,
-      "integrationValidation": "source-present-only",
-      "brickwrightConsoleSubset": true
+      "integrationValidation": "execution-gated-by-tests/brickwright-retro/test_retro.py",
+      "brickwrightConsoleSubset": true,
+      "driver": "scripts/compile-retro.py",
+      "buildTarget": "cpm8080"
     },
     {
       "id": "ncpmz",
@@ -109,8 +112,10 @@
       "runtime": "rt/cpmz",
       "extension": ".com",
       "brickwrightHostABI": false,
-      "integrationValidation": "source-present-only",
-      "brickwrightConsoleSubset": true
+      "integrationValidation": "execution-gated-by-tests/brickwright-retro/test_retro.py",
+      "brickwrightConsoleSubset": true,
+      "driver": "scripts/compile-retro.py",
+      "buildTarget": "cpmz80"
     },
     {
       "id": "eater6502",
@@ -172,8 +177,10 @@
       "runtime": "rt/msdos",
       "extension": ".exe",
       "brickwrightHostABI": false,
-      "integrationValidation": "source-present-only",
-      "brickwrightConsoleSubset": true
+      "integrationValidation": "execution-gated-by-tests/brickwright-retro/test_retro.py",
+      "brickwrightConsoleSubset": true,
+      "driver": "scripts/compile-retro.py",
+      "buildTarget": "msdos"
     },
     {
       "id": "fuzix6303",
@@ -355,11 +362,55 @@
       "defaultMemoryPerTool": 67108864,
       "memoryGrowth": false,
       "integrationValidation": "execution-gated-by-tests/brickwright-wasm/test_compiler_tools.mjs"
+    },
+    {
+      "id": "arduino-mega",
+      "environment": "Classic 16 MHz ATmega2560 Arduino Mega via cgen and AVR GCC",
+      "frontend": "src/cowfe/archcgen.coh",
+      "backend": "src/cowbe/archcgen.cow.ng",
+      "linker": "src/cowlink/archcgen.coh",
+      "runtime": "rt/cgen/brickwright-avr.h",
+      "extension": ".hex",
+      "brickwrightHostABI": false,
+      "brickwrightConsoleSubset": true,
+      "brickwrightDigitalSubset": true,
+      "brickwrightBlockingDelay": true,
+      "integrationValidation": "execution-gated-by-tests/test_arduino_mega.py",
+      "flashLimit": 253952,
+      "sramOrigin": 512,
+      "sramSize": 8192,
+      "staticSramLimit": 7168,
+      "heapSize": 1024,
+      "stackReservation": 1024,
+      "driverProfile": "arduino-mega"
+    },
+    {
+      "id": "rp2040-sram",
+      "environment": "Brickwright RP2040 single-core Cortex-M0+ loaded into SRAM",
+      "frontend": "src/cowfe/archcgen.coh",
+      "backend": "src/cowbe/archcgen.cow.ng",
+      "linker": "src/cowlink/archcgen.coh",
+      "runtime": "rt/rp2040",
+      "extension": ".elf",
+      "brickwrightHostABI": false,
+      "brickwrightConsoleSubset": true,
+      "integrationValidation": "execution-gated-by-tests/brickwright-rp2040/test_rp2040.py",
+      "driver": "scripts/compile-rp2040.py",
+      "codeOrigin": 536870912,
+      "ramEnd": 537141248,
+      "stackReservation": 16384,
+      "outputFormats": [
+        "elf",
+        "bin",
+        "c"
+      ],
+      "flashBoot": false
     }
   ],
   "boardDrivers": {
     "eater6502": "scripts/compile-eater6502.py",
-    "riscv32": "scripts/compile-riscv.py"
+    "riscv32": "scripts/compile-riscv.py",
+    "rp2040-sram": "scripts/compile-rp2040.py"
   },
   "artifactDriver": "scripts/build-brickwright.py",
   "buildTargets": [
@@ -545,6 +596,95 @@
       "ciWorkflow": ".github/workflows/brickwright-wasm.yml",
       "buildPath": "brickwright/wasm-tools",
       "artifactDirectory": "dist/brickwright/wasm-tools"
+    },
+    {
+      "id": "arduino-mega",
+      "kind": "avr",
+      "profile": "arduino-mega",
+      "source": "examples/brickwright/arduino-mega.cow",
+      "driver": "scripts/compile.py",
+      "files": [
+        "program.elf",
+        "program.hex",
+        "program.c",
+        "COPYING"
+      ],
+      "ciGroup": "avr",
+      "ciWorkflow": ".github/workflows/brickwright-targets.yml",
+      "buildPath": "brickwright/arduino-mega",
+      "artifactDirectory": "dist/brickwright/arduino-mega"
+    },
+    {
+      "id": "cpm8080",
+      "kind": "retro",
+      "profile": "cpm8080",
+      "source": "examples/brickwright/embedded-console.cow",
+      "driver": "scripts/compile-retro.py",
+      "files": [
+        "program.com",
+        "program.asm",
+        "COPYING"
+      ],
+      "ciGroup": "retro",
+      "ciWorkflow": ".github/workflows/brickwright-retro.yml",
+      "buildPath": "brickwright/cpm8080",
+      "artifactDirectory": "dist/brickwright/cpm8080"
+    },
+    {
+      "id": "cpmz80",
+      "kind": "retro",
+      "profile": "cpmz80",
+      "source": "examples/brickwright/embedded-console.cow",
+      "driver": "scripts/compile-retro.py",
+      "files": [
+        "program.com",
+        "program.asm",
+        "COPYING"
+      ],
+      "ciGroup": "retro",
+      "ciWorkflow": ".github/workflows/brickwright-retro.yml",
+      "buildPath": "brickwright/cpmz80",
+      "artifactDirectory": "dist/brickwright/cpmz80"
+    },
+    {
+      "id": "msdos",
+      "kind": "retro",
+      "profile": "msdos",
+      "source": "examples/brickwright/embedded-console.cow",
+      "driver": "scripts/compile-retro.py",
+      "files": [
+        "program.exe",
+        "program.asm",
+        "COPYING"
+      ],
+      "ciGroup": "retro",
+      "ciWorkflow": ".github/workflows/brickwright-retro.yml",
+      "buildPath": "brickwright/msdos",
+      "artifactDirectory": "dist/brickwright/msdos"
+    },
+    {
+      "id": "rp2040-sram",
+      "kind": "rp2040",
+      "profile": "sram-console",
+      "source": "examples/brickwright/embedded-console.cow",
+      "driver": "scripts/compile-rp2040.py",
+      "files": [
+        "program.elf",
+        "program.bin",
+        "program.c",
+        "program.image.json",
+        "start.S",
+        "sram.ld",
+        "COPYING"
+      ],
+      "copyFiles": {
+        "rt/rp2040/start.S": "start.S",
+        "rt/rp2040/sram.ld": "sram.ld"
+      },
+      "ciGroup": "rp2040",
+      "ciWorkflow": ".github/workflows/brickwright-rp2040.yml",
+      "buildPath": "brickwright/rp2040-sram",
+      "artifactDirectory": "dist/brickwright/rp2040-sram"
     }
   ],
   "drivers": {
@@ -552,6 +692,8 @@
     "eater6502": "scripts/compile-eater6502.py",
     "riscv32": "scripts/compile-riscv.py",
     "wasm32": "scripts/compile-wasm.py",
-    "wasmTools": "scripts/build-wasm-tools.py"
+    "wasmTools": "scripts/build-wasm-tools.py",
+    "retro": "scripts/compile-retro.py",
+    "rp2040": "scripts/compile-rp2040.py"
   }
 }
