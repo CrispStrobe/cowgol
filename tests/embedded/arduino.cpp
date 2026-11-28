@@ -13,6 +13,12 @@ TestSerial::operator bool() const { return true; }
 int TestSerial::available() { return 0; }
 int TestSerial::read() { return -1; }
 void yield() { ++yields; }
+void vTaskDelay(uint32_t ticks)
+{
+    if (ticks == 0) abort();
+    fprintf(stderr, "rtos-ticks %u\n", ticks);
+    now += ticks * 10; /* Deliberately coarser than one millisecond. */
+}
 void delay(uint32_t count) { now += count; }
 uint32_t millis() { return now; }
 void pinMode(uint32_t pin, uint32_t mode) { fprintf(stderr, "mode %u %u\n", pin, mode); }

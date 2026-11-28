@@ -7,7 +7,7 @@ and bootloader components. Their licenses are not replaced by Cowgol's license.
 
 The exact PlatformIO platform version and board ID are recorded in board.json
 and platformio.ini. PlatformIO obtains framework/tool packages using that
-platform's package manifest. Inspect `pio pkg list --json-output` in the
+platform's package manifest. Inspect `pio pkg list` in the
 expanded project for the installed package versions.
 
 Primary framework sources and notices:

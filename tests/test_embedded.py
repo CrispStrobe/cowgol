@@ -32,7 +32,7 @@ class EmbeddedTests(unittest.TestCase):
         self.assertEqual(result.returncode == 0, success, result.stdout + result.stderr)
         return result
 
-    def execute(self, source, board="esp32", *args, status=0):
+    def execute(self, source, board="esp32", *args, status=0, esp32=False):
         if isinstance(source, str):
             filename = self.work / "input.cow"
             filename.write_text(source)
@@ -44,7 +44,8 @@ class EmbeddedTests(unittest.TestCase):
         subprocess.run(["cc", "-std=gnu99", *flags, "-Werror=implicit-function-declaration", "-c",
                         str(project / "src/program.c"), "-o", str(obj)], check=True, capture_output=True)
         binary = self.work / "program"
-        subprocess.run(["c++", "-std=c++11", *flags, "-I", str(ROOT / "tests/embedded"),
+        cpp_flags = ["-DARDUINO_ARCH_ESP32"] if esp32 else []
+        subprocess.run(["c++", "-std=c++11", *flags, *cpp_flags, "-I", str(ROOT / "tests/embedded"),
                         "-I", str(project / "include"), str(project / "src/host.cpp"),
                         str(ROOT / "tests/embedded/arduino.cpp"), str(obj), "-o", str(binary)],
                        check=True, capture_output=True)
@@ -104,6 +105,20 @@ embedded_yield();
             with self.subTest(board=board, operation=statement):
                 result = self.execute('include "cowgol.coh"; include "brickwright.coh"; ' + statement, board, status=1)
                 self.assertIn(message, result.stdout)
+
+    def test_esp32_yield_allows_idle_task_even_with_coarse_tick(self):
+        source = '''include "cowgol.coh";
+include "brickwright.coh";
+include "embedded.coh";
+embedded_yield();
+bw_delay(0);
+print_char('x');
+'''
+        result = self.execute(source, esp32=True)
+        # Explicit yield, zero delay, serial output, and completion loop all
+        # block for a real tick. No same-priority yield() substitute passes.
+        self.assertEqual(result.stderr.count("rtos-ticks 1"), 4)
+        self.assertIn("ticks 91 yields 0", result.stderr)
 
     def test_allocation_failure_and_invalid_free_are_errors(self):
         source = 'include "cowgol.coh"; include "malloc.coh"; var p := Alloc(200);'

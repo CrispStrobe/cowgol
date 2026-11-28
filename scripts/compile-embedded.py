@@ -283,6 +283,8 @@ def main(argv=None):
             (export / "program.c").write_text(text)
             images = firmware_bundle(build, board, export / "firmware.zip")
             board["flashImages"] = images["images"]
+            board["toolPackages"] = images["toolPackages"]
+            (project / "packages.json").write_text(json.dumps(images["toolPackages"], indent=2) + "\n")
             board["qualification"] = "cross-compiled; physical board execution is not implied"
             (export / "board.json").write_text(json.dumps(board, indent=2) + "\n")
             project_files = {str(path.relative_to(project)): path.read_bytes() for path in project.rglob("*")
