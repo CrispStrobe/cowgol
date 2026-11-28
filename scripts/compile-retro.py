@@ -45,7 +45,20 @@ def build_targets(target):
             "bin/djlink" if target == "msdos" else "bin/zmac"]
 
 
-def validate_cpm(data, assembly, tpa_end=0xe400):
+def parse_top(listing):
+    """Return the linker's TOP symbol from a zmac listing.
+
+    The .cim file can contain a short dead tail after TOP (zmac writes the
+    highest generated address, which is not always the live code end). The
+    startup SP is derived from TOP, so TOP is the authoritative bound.
+    """
+    matches = re.findall(r"(?mi)^top\s+([0-9a-f]+)\s*$", listing)
+    if len(matches) != 1:
+        raise ValueError("cannot determine TOP from the zmac listing")
+    return int(matches[0], 16)
+
+
+def validate_cpm(data, assembly, tpa_end=0xe400, expected_top=None):
     """Check the canonical COM layout, including uninitialised workspace.
 
     COM has no file header. The compiler's initial LD/LXI SP and its emitted
@@ -62,16 +75,13 @@ def validate_cpm(data, assembly, tpa_end=0xe400):
         raise ValueError("CP/M linker did not emit the expected stack/workspace layout")
     if len(data) < 3 or data[0] != 0x31:
         raise ValueError("CP/M startup stack does not match the image at 0x100")
-    # zmac can leave a small dead tail after the linker's TOP symbol (for
-    # example a stale helper body emitted at a higher pass-1 address). The
-    # stack top must still be at or above the loaded image, and it must not
-    # drift further than a plausible dead tail; the linker's own TOP+128 is
-    # authoritative for the live code.
-    actual_stack_top = int.from_bytes(data[1:3], "little")
-    image_end = 0x100 + len(data)
-    if actual_stack_top < image_end or actual_stack_top > image_end + 0x200:
+    stack_top = int.from_bytes(data[1:3], "little")
+    if expected_top is None:
+        # Unit-test/backwards-compatible path: assume TOP is the file end.
+        if stack_top != 0x100 + len(data) + 128:
+            raise ValueError("CP/M startup stack does not match the image at 0x100")
+    elif stack_top != expected_top + 128:
         raise ValueError("CP/M startup stack does not match the image at 0x100")
-    stack_top = actual_stack_top
     workspace_end = stack_top + int(layout[0][1])
     # Leave an aligned free-block header even when malloc.coh is included.
     if workspace_end + 8 > tpa_end:
@@ -214,9 +224,18 @@ def main(argv=None):
                 # zmac chooses its output format by suffix; .cim is the flat
                 # load image, with no leading 0x100 bytes or transport header.
                 image = work / "program.cim"
-                run([ROOT / "bin/zmac", "-j", "-m", "-z" if args.target == "cpmz80" else "-8",
-                     "-o", image, assembly], args.verbose)
-                validate_cpm(image.read_bytes(), assembly.read_text(), args.tpa_end)
+                zmac = subprocess.run(
+                    [str(ROOT / "bin/zmac"), "-j", "-m", "-l",
+                     "-z" if args.target == "cpmz80" else "-8",
+                     "-o", str(image), str(assembly)],
+                    capture_output=True, text=True, errors="replace")
+                if zmac.returncode:
+                    if args.verbose:
+                        sys.stderr.write(zmac.stdout)
+                        sys.stderr.write(zmac.stderr)
+                    raise RuntimeError(f"zmac exited with status {zmac.returncode}")
+                validate_cpm(image.read_bytes(), assembly.read_text(), args.tpa_end,
+                             parse_top(zmac.stdout))
                 image.replace(binary)
             (assembly if args.emit == "asm" else binary).replace(output)
         return 0
