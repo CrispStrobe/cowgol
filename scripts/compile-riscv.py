@@ -160,7 +160,7 @@ def main(argv=None):
                          args.verbose)
                 data = artifact.read_bytes()
                 expected_length = max(item["addr"] + len(base64.b64decode(item["bytes"]))
-                                      for item in image["segments"]) - ORIGIN
+                                      for item in image["segments"] if item["bytes"]) - ORIGIN
                 if len(data) != expected_length:
                     raise ValueError("RV32 binary length does not match the validated ELF load image")
                 for item in image["segments"]:
