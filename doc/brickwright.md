@@ -207,6 +207,24 @@ is externally held low. Unsupported pins and modes print a diagnostic and
 stop with failure status. `print_char`, `get_char` and the portable `bw_print_*`
 calls use the real USART. Exit waits for the final serial byte to complete.
 
+`bw_delay(milliseconds)` blocks for at least the requested nonnegative signed
+int32 number of milliseconds at the fixed 16 MHz clock. Each millisecond uses
+16000 actual CPU cycles plus a small loop overhead. Zero returns immediately;
+negative values print a diagnostic and stop with failure status. The 32-bit
+counter is not narrowed to AVR's 16-bit `int`. This is a synchronous wait:
+interrupts remain disabled, and there is no background scheduler or
+`bw_millis` clock. For example, this native program drives D13 high for at
+least 250 ms before switching it off:
+
+```cowgol
+include "cowgol.coh";
+include "brickwright.coh";
+bw_pin_mode(13, 1);
+bw_digital_write(13, 1);
+bw_delay(250);
+bw_digital_write(13, 0);
+```
+
 Startup initializes `.data` and `.bss`, configures the UART, binds the allocator
 to the arena, and calls `cmain`. Empty process arguments are supported. Native
 Cowgol arrays, records, pointers, nested calls and integer arithmetic are
@@ -214,10 +232,11 @@ exercised by the AVR execution tests. Allocation requests are checked before
 AVR's 16-bit `size_t` can truncate the requested length. Allocation metadata
 also occupies the arena, so one 512-byte request correctly fails.
 
-Waits/clocks, analog/PWM, graphics and file I/O have no binding. This profile
+Clocks, analog/PWM, graphics and file I/O have no binding. This profile
 does not qualify other AVR chips, board clocks or Arduino cores. The static
 stack reservation is finite and does not prove arbitrary pointer writes or
-call depth safe. The execution tests check the observed stack use and run
+call depth safe. The execution tests measure delay intervals from actual GPIO
+transitions, check the observed stack use and run
 from deliberately nonzero SRAM; physical boards remain unverified.
 
 The compiler's object sizes and static workspace offsets are still 16-bit,

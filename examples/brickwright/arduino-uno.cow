@@ -24,4 +24,6 @@ var block := Alloc(8);
 bw_print_number([block] as int32);
 Free(block);
 bw_print_number(-2147483648);
+# A native, blocking wait at the fixed 16 MHz clock before switching D13 off.
+bw_delay(250);
 bw_digital_toggle(13);

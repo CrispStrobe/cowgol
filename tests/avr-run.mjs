@@ -40,6 +40,13 @@ for (let runIndex = 0; runIndex < (options.runs || 1); runIndex++) {
         C: new avr.AVRIOPort(cpu, avr.portCConfig),
         D: new avr.AVRIOPort(cpu, avr.portDConfig)
     };
+    const gpio = [];
+    for (const [bank, config] of [['B', avr.portBConfig], ['C', avr.portCConfig], ['D', avr.portDConfig]]) {
+        ports[bank].addListener((value, previous) => {
+            gpio.push({bank, value, previous, cycle: cpu.cycles,
+                ddr: cpu.data[config.DDR], port: cpu.data[config.PORT]});
+        });
+    }
     for (const [pinText, value] of Object.entries(options.pins || {})) {
         const pin = Number(pinText);
         const bank = pin < 8 ? 'D' : pin < 14 ? 'B' : 'C';
@@ -67,7 +74,7 @@ for (let runIndex = 0; runIndex < (options.runs || 1); runIndex++) {
         registers[bank] = {ddr: cpu.data[config.DDR], port: cpu.data[config.PORT], pin: cpu.data[config.PIN]};
     }
     runs.push({stopped: cpu.data[layout.halted_addr] === 1, status: cpu.data[layout.status_addr],
-        text, cycles: cpu.cycles, minSP, output, registers,
+        text, cycles: cpu.cycles, minSP, output, gpio, registers,
         uart: {ubrr: cpu.data[0xc4] + cpu.data[0xc5] * 256,
             ucsrb: cpu.data[0xc1], ucsrc: cpu.data[0xc2]},
         flashUnchanged: Buffer.from(program.buffer).equals(Buffer.from(flash))});

@@ -8,12 +8,12 @@
   "driverProfiles": {
     "host": "Default C host with POSIX headers and command-line arguments",
     "embedded-console": "Little-endian C host with putchar, no POSIX/argv, 64 KiB default arena; only portable print callbacks",
-    "arduino-uno": "ATmega328P through AVR GCC; fixed 16 MHz, 9600-baud UART, digital GPIO 2..19 and 512-byte bounded arena"
+    "arduino-uno": "ATmega328P through AVR GCC; fixed 16 MHz, 9600-baud UART, digital GPIO 2..19, blocking millisecond delays and 512-byte bounded arena"
   },
   "notes": [
     "A backend is not a board port; runtime/OS requirements still apply.",
     "Other upstream native targets are catalogued from source; the Eater ROM target has machine-execution tests in this repository.",
-    "The full Brickwright host ABI is cgen-only; CP/M 8080, CP/M Z80 and DOS provide portable console calls. Eater and the ATmega328P C profile provide console and checked digital calls."
+    "The full Brickwright host ABI is cgen-only; CP/M 8080, CP/M Z80 and DOS provide portable console calls. Eater and the ATmega328P C profile provide console and checked digital calls; only the ATmega328P board profile also provides blocking millisecond delays."
   ],
   "targets": [
     {
@@ -40,6 +40,7 @@
       "integrationValidation": "compiled-and-executed-on-avr8js-0.21.1",
       "brickwrightConsoleSubset": true,
       "brickwrightDigitalSubset": true,
+      "brickwrightBlockingDelay": true,
       "flashLimit": 32256,
       "staticSramLimit": 1536,
       "heapSize": 512,

@@ -54,17 +54,19 @@ class AVRTests(unittest.TestCase):
         layout_file.write_text(json.dumps(layout))
         return hex_file, layout_file
 
-    def execute(self, code, **options):
-        hex_file, layout_file = self.compile(code)
+    def observe(self, hex_file, layout_file, **options):
         result = subprocess.run(["node", str(ROOT / "tests/avr-run.mjs"), str(hex_file), str(layout_file),
                                  json.dumps(options)], capture_output=True, text=True, timeout=20, check=True)
-        observed = json.loads(result.stdout)
-        for run in observed["runs"]:
+        return json.loads(result.stdout)["runs"]
+
+    def execute(self, code, **options):
+        runs = self.observe(*self.compile(code), **options)
+        for run in runs:
             self.assertTrue(run["stopped"], run)
             self.assertGreaterEqual(run["minSP"], 1792, "fixture exhausted the reserved C stack")
             self.assertTrue(run["flashUnchanged"])
             self.assertEqual(run["uart"], {"ubrr": 103, "ucsrb": 24, "ucsrc": 6})
-        return observed["runs"]
+        return runs
 
     def test_console_arrays_pointers_signed_limits_and_cold_reset(self):
         runs = self.execute((ROOT / "examples/brickwright/embedded-console.cow").read_text(), runs=2)
@@ -95,6 +97,49 @@ bw_digital_toggle(19); bw_pin_mode(19, 1); bw_print_number(bw_digital_read(19));
                            'ArgvInit(); if ArgvNext() != nil then ExitWithError(); end if;\n'
                            'print(">"); print_char(get_char()); print_nl();', input="Z")[0]
         self.assertEqual((run["status"], run["text"]), (0, ">Z\n"))
+
+    def test_blocking_delays_hold_gpio_for_real_cpu_cycles(self):
+        run = self.execute('''include "cowgol.coh"; include "brickwright.coh";
+bw_pin_mode(13, 1);
+bw_digital_write(13, 1); bw_delay(0);
+bw_digital_write(13, 0); bw_delay(1);
+bw_digital_write(13, 1); bw_delay(7);
+bw_digital_write(13, 0);
+bw_print_text("blink waits complete");
+''')[0]
+        self.assertEqual((run["status"], run["text"]), (0, "blink waits complete\n"))
+        edges = [event for event in run["gpio"] if event["bank"] == "B"
+                 and event["ddr"] & 32 and (event["value"] ^ event["previous"]) & 32]
+        self.assertEqual([event["value"] & 32 for event in edges], [32, 0, 32, 0])
+        for milliseconds, before, after in zip((0, 1, 7), edges, edges[1:]):
+            # At 16 MHz each requested millisecond must consume 16000
+            # actual guest CPU cycles. Bound loop/call overhead separately.
+            cycles = after["cycle"] - before["cycle"]
+            self.assertGreaterEqual(cycles, milliseconds * 16000)
+            self.assertLess(cycles, milliseconds * 16050 + 1000)
+
+    def test_large_delay_does_not_truncate_to_avr_16_bit_int(self):
+        image = self.compile('''include "cowgol.coh"; include "brickwright.coh";
+bw_pin_mode(13, 1); bw_digital_write(13, 1);
+bw_delay(65536); bw_digital_write(13, 0);
+''')
+        run = self.observe(*image, maxCycles=160000)[0]
+        self.assertFalse(run["stopped"])
+        self.assertEqual(run["text"], "")
+        self.assertEqual(run["registers"]["B"]["port"] & 32, 32)
+        self.assertEqual(run["registers"]["B"]["ddr"] & 32, 32)
+        self.assertGreaterEqual(run["minSP"], 1792)
+        self.assertTrue(run["flashUnchanged"])
+
+    def test_negative_delays_stop_before_following_gpio(self):
+        for milliseconds in (-1, -2147483648):
+            with self.subTest(milliseconds=milliseconds):
+                run = self.execute('include "cowgol.coh"; include "brickwright.coh";\n'
+                                   'bw_pin_mode(13, 1);\n'
+                                   f'bw_delay({milliseconds}); bw_digital_write(13, 1);')[0]
+                self.assertEqual(run["status"], 1)
+                self.assertIn("delay requires nonnegative milliseconds", run["text"])
+                self.assertEqual(run["registers"]["B"]["port"] & 32, 0)
 
     def test_allocator_is_bounded_and_reuses_freed_storage(self):
         code = '''include "cowgol.coh"; include "malloc.coh"; include "brickwright.coh";
@@ -127,7 +172,7 @@ bw_print_text("bounded allocation");
         output = self.work / "program.elf"
         output.write_bytes(b"earlier executable")
         for body, diagnostic in (
-            ('include "brickwright.coh"; bw_delay(1);', "cowgol_bw_delay"),
+            ('include "brickwright.coh"; bw_print_number(bw_millis());', "cowgol_bw_millis"),
             ('include "brickwright.coh"; var value := bw_analog_read(14); bw_print_number(value);', "cowgol_bw_analog_read"),
             ('include "brickwright.coh"; bw_canvas_clear(0);', "cowgol_bw_canvas_clear"),
             ('var large: uint8[1600]; MemSet(&large[0], 1, @bytesof large); print_i8(large[0]);', "data"),

@@ -1,5 +1,5 @@
 /* ATmega328P / Arduino Uno binding for Cowgol cgen. BSD-2-Clause.
- * Fixed 16 MHz, USART0 9600 baud 8N1, and digital pins 2..19.
+ * Fixed 16 MHz, USART0 9600 baud 8N1, digital pins 2..19 and blocking delays.
  * Include after cowgol.h, brickwright.h and brickwright-console.h. */
 #ifndef COWGOL_BRICKWRIGHT_AVR_H
 #define COWGOL_BRICKWRIGHT_AVR_H
@@ -108,6 +108,24 @@ void cowgol_bw_digital_toggle(int32_t pin)
     volatile uint8_t *port = cowgol_avr_port(pin);
     /* PORT is the output latch; PIN is the externally measured input. */
     *port ^= cowgol_avr_mask(pin);
+}
+
+void cowgol_bw_delay(int32_t milliseconds)
+{
+    if (milliseconds < 0)
+    {
+        cowgol_bw_print_text("ATmega328P delay requires nonnegative milliseconds");
+        cowgol_avr_exit(1);
+    }
+    /* A constant cycle count avoids 16-bit AVR integer truncation and any
+     * floating-point delay calculation. The loop adds a small overhead to
+     * each millisecond: this is a minimum wait, not a wall-clock API.
+     * The fixed profile keeps interrupts disabled and owns no scheduler. */
+    while (milliseconds > 0)
+    {
+        __builtin_avr_delay_cycles(16000UL);
+        --milliseconds;
+    }
 }
 
 static void *cowgol_avr_alloc(uint64_t length)

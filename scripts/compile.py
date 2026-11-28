@@ -114,7 +114,7 @@ def parse_args(argv=None):
     parser.add_argument("--cflag", action="append", default=[], help="additional C option (use --cflag=-DNAME)")
     parser.add_argument("--with-brickwright", action="store_true", help="declare the canvas and circuit host callbacks")
     parser.add_argument("--profile", choices=("host", "embedded-console", "arduino-uno"), default="host",
-                        help="embedded-console: portable print callbacks; arduino-uno: 16 MHz ATmega328P UART/GPIO with a 512-byte arena")
+                        help="embedded-console: portable print callbacks; arduino-uno: 16 MHz ATmega328P UART/GPIO/delays with a 512-byte arena")
     parser.add_argument("--no-main", action="store_true", help="host calls cmain() itself")
     parser.add_argument("--no-posix", action="store_true", help="omit POSIX file API headers (file.coh is unavailable)")
     parser.add_argument("--no-args", action="store_true", help="main(void), with a safe empty argv and no argv allocation")
