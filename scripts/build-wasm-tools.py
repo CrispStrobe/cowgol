@@ -67,7 +67,7 @@ def main(argv=None):
                     "-sEXPORTED_RUNTIME_METHODS=FS,callMain",
                     "-sALLOW_MEMORY_GROWTH=0", "-sABORTING_MALLOC=0",
                     f"-sINITIAL_MEMORY={args.memory_size}", f"-sTOTAL_STACK={args.stack_size}",
-                    f"-Wl,--max-memory={args.memory_size}", "-o", str(work / f"{tool}.mjs"),
+                    "-o", str(work / f"{tool}.mjs"),
                 ]
                 result = subprocess.run(command, capture_output=True, text=True, errors="replace")
                 if args.verbose or result.returncode:
