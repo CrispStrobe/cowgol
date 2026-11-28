@@ -1,0 +1,172 @@
+# Cowgol in Brickwright
+
+This fork supplies a real Cowgol-to-C compilation path and an explicit host
+interface for canvas, turtle, console and circuit operations. Brickwright's
+pseudocode adapter is a separate, restricted source translation path: it can
+reuse an existing machine runner when that runner supports the translated
+operations. Neither path means that arbitrary Cowgol programs run on every
+machine with the same CPU.
+
+## Compile with Python and a C compiler
+
+The convenience driver requires Python 3 and a GCC-compatible C compiler on a
+little-endian POSIX host. It builds the checked-in **C bootstrap** tools; it does
+not rebuild the latest Cowgol compiler sources. It needs no Lua, Ninja,
+`chronic`, assembler, emulator or other cross-compilation dependency.
+
+```sh
+python3 scripts/compile.py examples/helloworld.cow -o .obj/hello
+.obj/hello
+
+# Complete C source, including the runtime header and its license notice.
+python3 scripts/compile.py examples/helloworld.cow --emit c -o .obj/hello.c
+cc -fno-strict-aliasing -fwrapv .obj/hello.c -o .obj/hello
+
+# Populate the cache while building a service image, before handling requests.
+python3 scripts/compile.py --bootstrap-only --build-dir .obj/brickwright
+```
+
+`--bootstrap-cc` (default `HOSTCC` or `cc`) builds the tools that run on the
+host. `--cc` (default `CC` or `cc`) compiles the generated application.
+`--build-dir` selects the bootstrap cache. `-I DIR` adds a Cowgol include
+directory. `--host-source FILE` adds a C host implementation to a native
+application; repeat it for multiple files. `--cflag=-DNAME=value` adds a C
+compiler option. `--verbose` prints the compiler's progress.
+
+Cache signatures include the C bootstrap source, runtime header, compiler
+command and compiler flags. Compiler executables and final outputs are replaced
+atomically after success; a failed build leaves an existing output intact.
+File paths are passed as subprocess arguments, never interpolated into a shell.
+
+The compiler is still a compiler: Cowgol permits `@asm`, which the C backend
+emits as arbitrary C. A hosted compilation service must use its normal process,
+filesystem, resource and network isolation for untrusted source. The driver is
+not a sandbox and does not execute the produced program.
+
+## Canvas, circuits and turtle ABI
+
+```cowgol
+include "cowgol.coh";
+include "brickwright.coh";
+
+bw_pin_mode(13, 1);
+bw_digital_write(13, 1);
+bw_canvas_clear(0);
+bw_canvas_line(-20, 0, 20, 0, 0xff8800);
+bw_canvas_text(2, 3, "Hello from Cowgol", 0xffffff);
+bw_canvas_present();
+```
+
+Compile with `--with-brickwright` so the output declares the C callbacks in
+[`rt/cgen/brickwright.h`](../rt/cgen/brickwright.h). The application implements
+each callback it uses. Cowgol `bw_*` functions call C `cowgol_bw_*` functions of
+the same name. Missing implementations fail during linking; no callback is
+silently replaced by a no-op.
+
+All scalar arguments and results are `int32` (`int32_t` in C). String arguments
+are zero-terminated `[uint8]` pointers (`const char *` in C); a host that queues a
+string past the callback's return must copy it. Constants are accepted by
+Cowgol's normal contextual typing. Variables of other integer types need an
+explicit `as int32` cast. Floating-point values, objects and sprite identities
+are outside this ABI.
+
+| Cowgol function | Parameters | Result |
+| --- | --- | --- |
+| `bw_pin_mode` | pin, mode | — |
+| `bw_digital_write` | pin, value | — |
+| `bw_digital_toggle` | pin | — |
+| `bw_digital_read` | pin | integer |
+| `bw_analog_write` | pin, value | — |
+| `bw_analog_read` | pin | integer |
+| `bw_delay` | milliseconds | — |
+| `bw_millis` | — | integer |
+| `bw_canvas_clear` | colour | — |
+| `bw_canvas_pixel` | x, y, colour | — |
+| `bw_canvas_line` | x1, y1, x2, y2, colour | — |
+| `bw_canvas_rect` | x, y, width, height, colour, filled | — |
+| `bw_canvas_circle` | x, y, radius, colour, filled | — |
+| `bw_canvas_text` | x, y, text, colour | — |
+| `bw_canvas_present` | — | — |
+| `bw_go_to` | x, y | — |
+| `bw_pen_down`, `bw_pen_up` | — | — |
+| `bw_pen_colour` | colour | — |
+| `bw_pen_size` | size | — |
+| `bw_move` | steps | — |
+| `bw_turn`, `bw_point_direction` | degrees | — |
+| `bw_x`, `bw_y`, `bw_direction` | — | integer |
+| `bw_print_number` | value | — |
+| `bw_print_text` | text | — |
+
+Colours use RGB `0xRRGGBB`; `filled` uses zero for outline and nonzero for fill.
+Pin modes use 0=input, 1=output, 2=input with pull-up. The target host owns pin
+availability, ADC/PWM resolution, pin bounds, coordinate origin, turtle state,
+clipping and scheduling. It must reject operations that its machine cannot
+provide. The host must toggle its **output latch**, not invert a solved circuit
+input reading. The integer millisecond counter has the signed 32-bit range;
+hosts should document their overflow behavior rather than claim unlimited
+uptime.
+
+[`examples/brickwright/canvas-circuit.cow`](../examples/brickwright/canvas-circuit.cow)
+exercises every callback. The test host records a deterministic operation trace;
+it is not a graphical renderer or a GPIO driver:
+
+```sh
+python3 scripts/compile.py examples/brickwright/canvas-circuit.cow \
+  --with-brickwright --host-source tests/brickwright-host.c -o .obj/bridge
+.obj/bridge
+```
+
+## Embed in another C runtime
+
+The C runtime now exposes three opt-ins for application ports:
+
+| Option | Generated macro | Effect |
+| --- | --- | --- |
+| `--no-main` | `COWGOL_NO_MAIN` | The host provides the entry point and calls `cmain()` once. |
+| `--no-posix` | `COWGOL_NO_POSIX` | Omit POSIX file headers; do not use `file.coh`/file I/O. Standard C headers are still required. |
+| `--ram-size 1024` | `COWGOL_RAM_SIZE` | Choose a positive multiple of eight bytes for the arena, independently of generated static workspace. |
+
+The default arena remains 4 MiB so the compiler bootstrap behaves as before.
+The old header comment incorrectly called that allocation 256 KiB. A small
+application that does not allocate dynamically can use a much smaller arena;
+tests exercise a host-driven program with 128 bytes. Programs that allocate
+must choose and validate a suitable size.
+
+These switches make it possible to adapt generated C to an existing firmware
+SDK or an Emscripten host. They do not constitute a tested board port or a
+bundled WebAssembly compiler. `cmain()` uses static workspace and is not
+reentrant. Threading, scheduling, reset and interrupts belong to the host.
+Big-endian C hosts remain unsupported and fail at compile time.
+
+## Existing native targets
+
+[`brickwright-targets.json`](brickwright-targets.json) describes the existing
+toolchain/backend/runtime combinations from `src/toolchains.py`, with their
+source locations. It deliberately distinguishes source availability from a
+tested hosted service or board runtime. Only `cgen` is provided by
+`scripts/compile.py`; build other targets with the original build system or
+the separately packaged compiler service.
+
+CP/M output needs a CP/M environment (8080 or Z80 as appropriate). BBC output
+needs the Tube second-processor runtime, not any arbitrary 6502 machine. DOS
+output needs its DOS runtime; Thumb2 Linux output uses Linux system calls and
+is not a Cortex-M firmware binary. Atari TOS, Amiga CP/M-68k and the other
+runtime-specific backends have the same distinction. The upstream README
+already documents incomplete system calls on several targets.
+
+For a new board, choose either a supported pseudocode-to-machine route, the
+C host adaptation described above, or a new native runtime with actual machine
+I/O tests. Do not infer a working machine port solely from a CPU name.
+
+## Verification
+
+```sh
+python3 -m unittest discover -s tests -p test_brickwright.py -v
+```
+
+These tests run the real C bootstrap frontend, backend and linker, compile the
+resulting C, and execute host binaries. They cover every bridge callback,
+signed coordinates and return values, missing callbacks, custom entry point,
+small RAM, standalone C export, paths with spaces, bootstrap cache reuse,
+failed-build output preservation and upstream arithmetic/control-flow
+fixtures. They do not claim physical hardware or browser testing.

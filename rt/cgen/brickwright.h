@@ -22,6 +22,20 @@ void cowgol_bw_canvas_rect(int32_t x, int32_t y, int32_t width, int32_t height, 
 void cowgol_bw_canvas_circle(int32_t x, int32_t y, int32_t radius, int32_t colour, int32_t filled);
 void cowgol_bw_canvas_text(int32_t x, int32_t y, const char *text, int32_t colour);
 void cowgol_bw_canvas_present(void);
+void cowgol_bw_digital_toggle(int32_t pin);
+void cowgol_bw_go_to(int32_t x, int32_t y);
+void cowgol_bw_pen_down(void);
+void cowgol_bw_pen_up(void);
+void cowgol_bw_pen_colour(int32_t colour);
+void cowgol_bw_pen_size(int32_t size);
+void cowgol_bw_move(int32_t steps);
+void cowgol_bw_turn(int32_t degrees);
+void cowgol_bw_point_direction(int32_t degrees);
+int32_t cowgol_bw_x(void);
+int32_t cowgol_bw_y(void);
+int32_t cowgol_bw_direction(void);
+void cowgol_bw_print_number(int32_t value);
+void cowgol_bw_print_text(const char *text);
 
 #ifdef __cplusplus
 }

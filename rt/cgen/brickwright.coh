@@ -58,4 +58,59 @@ sub bw_canvas_present() is
     @asm "cowgol_bw_canvas_present();";
 end sub;
 
+# Turtle state and console operations are also provided by the host.
+sub bw_digital_toggle(pin: int32) is
+    @asm "cowgol_bw_digital_toggle((int32_t)", pin, ");";
+end sub;
 
+sub bw_go_to(x: int32, y: int32) is
+    @asm "cowgol_bw_go_to((int32_t)", x, ", (int32_t)", y, ");";
+end sub;
+
+sub bw_pen_down() is
+    @asm "cowgol_bw_pen_down();";
+end sub;
+
+sub bw_pen_up() is
+    @asm "cowgol_bw_pen_up();";
+end sub;
+
+sub bw_pen_colour(colour: int32) is
+    @asm "cowgol_bw_pen_colour((int32_t)", colour, ");";
+end sub;
+
+sub bw_pen_size(size: int32) is
+    @asm "cowgol_bw_pen_size((int32_t)", size, ");";
+end sub;
+
+sub bw_move(steps: int32) is
+    @asm "cowgol_bw_move((int32_t)", steps, ");";
+end sub;
+
+sub bw_turn(degrees: int32) is
+    @asm "cowgol_bw_turn((int32_t)", degrees, ");";
+end sub;
+
+sub bw_point_direction(degrees: int32) is
+    @asm "cowgol_bw_point_direction((int32_t)", degrees, ");";
+end sub;
+
+sub bw_x(): (value: int32) is
+    @asm value, " = cowgol_bw_x();";
+end sub;
+
+sub bw_y(): (value: int32) is
+    @asm value, " = cowgol_bw_y();";
+end sub;
+
+sub bw_direction(): (value: int32) is
+    @asm value, " = cowgol_bw_direction();";
+end sub;
+
+sub bw_print_number(value: int32) is
+    @asm "cowgol_bw_print_number((int32_t)", value, ");";
+end sub;
+
+sub bw_print_text(text: [uint8]) is
+    @asm "cowgol_bw_print_text((const char*)(intptr_t)", text, ");";
+end sub;

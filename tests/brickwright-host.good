@@ -1,0 +1,28 @@
+mode 13 1
+write 13 1
+toggle 13 0
+read 13
+number 1
+analog_read 0
+analog_write 3 321
+delay 20
+number 20
+clear 0
+pixel -2 3 16711680
+line 0 0 20 10 65280
+rect 1 2 30 40 255 1
+circle 10 20 5 16777215 0
+text 2 3 Cowgol canvas 16777215
+goto -10 20
+pen_colour 1193046
+pen_size 2
+pen_down
+move 5
+turn 90
+point_direction 180
+pen_up
+number -5
+number 20
+number 180
+say Cowgol ready
+present

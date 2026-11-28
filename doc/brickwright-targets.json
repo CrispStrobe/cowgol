@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "sourceOfTruth": "src/toolchains.py",
+  "driver": "scripts/compile.py",
+  "driverTargets": [
+    "cgen"
+  ],
+  "notes": [
+    "A backend is not a board port; runtime/OS requirements still apply.",
+    "Native targets other than cgen are catalogued from source, not certified by this integration.",
+    "The Brickwright host ABI is cgen-only and requires host callbacks."
+  ],
+  "targets": [
+    {
+      "id": "cgen",
+      "environment": "Little-endian C host",
+      "frontend": "src/cowfe/archcgen.coh",
+      "backend": "src/cowbe/archcgen.cow.ng",
+      "linker": "src/cowlink/archcgen.coh",
+      "runtime": "rt/cgen",
+      "extension": ".c",
+      "brickwrightHostABI": true,
+      "integrationValidation": "compiled-and-executed-on-linux-host"
+    },
+    {
+      "id": "ncpm",
+      "environment": "CP/M 8080",
+      "frontend": "src/cowfe/arch16bit.coh",
+      "backend": "src/cowbe/arch8080.cow.ng",
+      "linker": "src/cowlink/archncpm.coh",
+      "runtime": "rt/cpm",
+      "extension": ".com",
+      "brickwrightHostABI": false,
+      "integrationValidation": "source-present-only"
+    },
+    {
+      "id": "ncpmz",
+      "environment": "CP/M Z80",
+      "frontend": "src/cowfe/arch16bit.coh",
+      "backend": "src/cowbe/archz80.cow.ng",
+      "linker": "src/cowlink/archncpmz.coh",
+      "runtime": "rt/cpmz",
+      "extension": ".com",
+      "brickwrightHostABI": false,
+      "integrationValidation": "source-present-only"
+    },
+    {
+      "id": "bbct",
+      "environment": "BBC Micro with Tube 65C02 second processor",
+      "frontend": "src/cowfe/arch6502.coh",
+      "backend": "src/cowbe/arch65c02.cow.ng",
+      "linker": "src/cowlink/archbbct.coh",
+      "runtime": "rt/bbct",
+      "extension": ".bin",
+      "brickwrightHostABI": false,
+      "integrationValidation": "source-present-only"
+    },
+    {
+      "id": "bbctiny",
+      "environment": "BBC Micro with Tube 65C02 second processor (compact backend)",
+      "frontend": "src/cowfe/arch6502.coh",
+      "backend": "src/cowbe/arch65c02-tiny.cow.ng",
+      "linker": "src/cowlink/archbbct.coh",
+      "runtime": "rt/bbct",
+      "extension": ".bin",
+      "brickwrightHostABI": false,
+      "integrationValidation": "source-present-only"
+    },
+    {
+      "id": "bbct6502",
+      "environment": "BBC Micro with Tube 6502 second processor",
+      "frontend": "src/cowfe/arch6502.coh",
+      "backend": "src/cowbe/arch6502.cow.ng",
+      "linker": "src/cowlink/archbbct.coh",
+      "runtime": "rt/bbct",
+      "extension": ".bin",
+      "brickwrightHostABI": false,
+      "integrationValidation": "source-present-only"
+    },
+    {
+      "id": "msdos",
+      "environment": "8086 DOS small model",
+      "frontend": "src/cowfe/arch16bit.coh",
+      "backend": "src/cowbe/arch8086.cow.ng",
+      "linker": "src/cowlink/archmsdos.coh",
+      "runtime": "rt/msdos",
+      "extension": ".exe",
+      "brickwrightHostABI": false,
+      "integrationValidation": "source-present-only"
+    },
+    {
+      "id": "fuzix6303",
+      "environment": "6303 Fuzix",
+      "frontend": "src/cowfe/arch16bit.coh",
+      "backend": "src/cowbe/arch6303.cow.ng",
+      "linker": "src/cowlink/archfuzix6303.coh",
+      "runtime": "rt/fuzix6303",
+      "extension": ".exe",
+      "brickwrightHostABI": false,
+      "integrationValidation": "source-present-only"
+    },
+    {
+      "id": "unixv7",
+      "environment": "PDP-11 Unix V7",
+      "frontend": "src/cowfe/archpdp11.coh",
+      "backend": "src/cowbe/archpdp11.cow.ng",
+      "linker": "src/cowlink/archv7unix.coh",
+      "runtime": "rt/unixv7",
+      "extension": ".exe",
+      "brickwrightHostABI": false,
+      "integrationValidation": "source-present-only"
+    },
+    {
+      "id": "bk10dx",
+      "environment": "BK10DX runtime",
+      "frontend": "src/cowfe/archpdp11.coh",
+      "backend": "src/cowbe/archpdp11.cow.ng",
+      "linker": "src/cowlink/archbk10dx.coh",
+      "runtime": "rt/bk10dx",
+      "extension": ".exe",
+      "brickwrightHostABI": false,
+      "integrationValidation": "source-present-only"
+    },
+    {
+      "id": "lx386",
+      "environment": "80386 Linux",
+      "frontend": "src/cowfe/arch80386.coh",
+      "backend": "src/cowbe/arch80386.cow.ng",
+      "linker": "src/cowlink/archlx386.coh",
+      "runtime": "rt/lx386",
+      "extension": ".exe",
+      "brickwrightHostABI": false,
+      "integrationValidation": "source-present-only"
+    },
+    {
+      "id": "lxthumb2",
+      "environment": "ARM Thumb2 Linux",
+      "frontend": "src/cowfe/arch32bita.coh",
+      "backend": "src/cowbe/archthumb2.cow.ng",
+      "linker": "src/cowlink/archlxthumb2.coh",
+      "runtime": "rt/lxthumb2",
+      "extension": ".exe",
+      "brickwrightHostABI": false,
+      "integrationValidation": "source-present-only"
+    },
+    {
+      "id": "lxppc",
+      "environment": "PowerPC Linux",
+      "frontend": "src/cowfe/arch32bita.coh",
+      "backend": "src/cowbe/archpowerpc.cow.ng",
+      "linker": "src/cowlink/archlxppc.coh",
+      "runtime": "rt/lxppc",
+      "extension": ".exe",
+      "brickwrightHostABI": false,
+      "integrationValidation": "source-present-only"
+    },
+    {
+      "id": "lx68k",
+      "environment": "68000 Linux",
+      "frontend": "src/cowfe/arch32bita2.coh",
+      "backend": "src/cowbe/arch68000.cow.ng",
+      "linker": "src/cowlink/archlx68k.coh",
+      "runtime": "rt/lx68k",
+      "extension": ".exe",
+      "brickwrightHostABI": false,
+      "integrationValidation": "source-present-only"
+    },
+    {
+      "id": "ataritos",
+      "environment": "Atari ST TOS",
+      "frontend": "src/cowfe/arch32bita2.coh",
+      "backend": "src/cowbe/arch68000.cow.ng",
+      "linker": "src/cowlink/archataritos.coh",
+      "runtime": "rt/ataritos",
+      "extension": ".tos",
+      "brickwrightHostABI": false,
+      "integrationValidation": "source-present-only"
+    },
+    {
+      "id": "amigacpm",
+      "environment": "Amiga CP/M-68k",
+      "frontend": "src/cowfe/arch32bita2.coh",
+      "backend": "src/cowbe/arch68000.cow.ng",
+      "linker": "src/cowlink/archamigacpm.coh",
+      "runtime": "rt/amigacpm",
+      "extension": ".68k",
+      "brickwrightHostABI": false,
+      "integrationValidation": "source-present-only"
+    }
+  ]
+}
