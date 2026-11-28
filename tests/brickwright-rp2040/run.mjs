@@ -59,7 +59,9 @@ for (const segment of segments) rp2040.sram.set(segment.bytes, segment.address -
 assert.equal(rp2040.readUint32(origin), ramEnd);
 assert.equal(rp2040.readUint32(origin + 4), entry);
 core.PC = entry & ~1;
-core.SP = ramEnd;
+// A valid but deliberately wrong MSP proves startup restores its own stack
+// top. Do not include this pre-start seed in the C stack high-water mark.
+core.SP = stackBottom + 0x100;
 rp2040.onBreak = code => { throw new Error(`unexpected guest breakpoint ${code}`); };
 
 let output = '', gp2 = 0;
@@ -81,15 +83,18 @@ adapter.onSerial(byte => {
 });
 if (input) adapter.sendSerial(Buffer.from(input));
 
-let steps = 0, minStackPointer = ramEnd;
+let steps = 0, minStackPointer = ramEnd, restoredStack = false;
 for (; steps < 20_000_000; ++steps) {
     if (core.waiting) break;
     const cycles = core.executeInstruction();
     rp2040.clock.tick(cycles * (1e9 / 12_000_000));
     const sp = core.SP >>> 0;
     assert.ok(sp >= stackBottom && sp <= ramEnd, 'C stack escaped its reserved 16 KiB');
-    minStackPointer = Math.min(minStackPointer, sp);
+    if (sp === ramEnd) restoredStack = true;
+    if (restoredStack) minStackPointer = Math.min(minStackPointer, sp);
+    if (steps >= 8) assert.equal(restoredStack, true, 'startup must restore MSP before calling C');
 }
+assert.equal(restoredStack, true, 'startup must initialize MSP itself');
 assert.equal(core.waiting, true, 'guest must reach WFI within the instruction budget');
 assert.equal(rp2040.readUint32(mailbox), magic, 'WFI without guest completion is not success');
 const exitCode = rp2040.readUint32(mailbox + 4);

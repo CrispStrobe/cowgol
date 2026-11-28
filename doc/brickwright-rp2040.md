@@ -64,7 +64,8 @@ ARMv6-M CPU. There is no hosted C library or operating-system syscall layer.
 Load each ELF `PT_LOAD` segment's file bytes at its physical/virtual address,
 which must agree. For a raw binary, load byte zero at `0x20000000` and use the
 first two vector words for SP and reset entry. Enter in Thumb mode on core 0
-with core 1 stopped. Startup installs MSP and VTOR, clears BSS and the status
+with core 0 reset to privileged thread mode and core 1 stopped. Startup installs
+MSP and VTOR, clears BSS and the status
 mailbox, configures XOSC, clocks, UART0 and the microsecond timer, and calls
 `cmain`. Initialized data is loaded directly into its final SRAM address;
 there is no separate flash-to-RAM copy.
@@ -144,7 +145,8 @@ BW_BOARD_ROOT=/path/to/pinned/bw-board \
 
 The execution harness fills SRAM, including BSS, the arena, status and stack,
 with nonzero bytes before loading the program. Only guest startup establishes
-zero storage. It observes every stack pointer, requires the guest completion
+zero storage. It seeds a different valid stack pointer and requires startup
+to restore MSP before calling C. It observes every stack pointer, requires the guest completion
 mailbox plus WFI, and checks that vectors and executable code remain intact.
 Coverage includes ELF and binary execution, UART receive and empty FIFO,
 signed console limits and empty arguments, eleven upstream language/runtime
@@ -162,6 +164,15 @@ engine, so the tests establish byte correctness and configuration, not a
 cycle-accurate serial waveform. GPIO delay intervals use the engine's actual
 simulated clock and timer. Hardware oscillator startup, electrical signals
 and a physical board have not been measured.
+
+A loader using this adapter must make both clock selections explicit:
+
+```js
+const adapter = createRp2040jsAdapter({clockHz: 12_000_000});
+adapter.rp2040.clkSys = adapter.rp2040.clkPeri = 12_000_000;
+// Load the validated SRAM segments, set core.PC = image.entry & ~1,
+// core.SP = image.stackTop, and step the adapter. Do not call bootFromFlash.
+```
 
 The SRAM contract and registers follow the public RP2040 interface as modeled
 by that pinned adapter and its
