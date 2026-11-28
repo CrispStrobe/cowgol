@@ -1,0 +1,36 @@
+include "cowgol.coh";
+include "brickwright.coh";
+include "malloc.coh";
+
+# Tests select a 128-byte arena: eight bytes belong to block metadata.
+if GetFreeMemory() != 120 then ExitWithError(); end if;
+var all := RawAlloc(120);
+if all == nil then ExitWithError(); end if;
+if [all] != 0 then ExitWithError(); end if;
+MemSet(all, 0x5a, 120);
+if RawAlloc(1) != nil then ExitWithError(); end if;
+Free(all);
+if GetFreeMemory() != 120 then ExitWithError(); end if;
+
+var first := Alloc(16);
+var second := Alloc(24);
+if [first] != 0 then ExitWithError(); end if;
+Free(first);
+Free(second);
+if GetFreeMemory() != 120 then ExitWithError(); end if;
+Free(nil);
+
+# Neither an oversized request nor a 64-to-32-bit wrap may allocate.
+if RawAlloc(128) != nil then ExitWithError(); end if;
+var huge: intptr := 0xffffffff;
+huge := huge + 1;
+if RawAlloc(huge) != nil then ExitWithError(); end if;
+huge := ~0 as intptr;
+if RawAlloc(huge) != nil then ExitWithError(); end if;
+
+var text := StrDup("RV32");
+if text == nil then ExitWithError(); end if;
+if [text] != 'R' then ExitWithError(); end if;
+Free(text);
+if GetFreeMemory() != 120 then ExitWithError(); end if;
+bw_print_text("RV32 bounded allocator OK");

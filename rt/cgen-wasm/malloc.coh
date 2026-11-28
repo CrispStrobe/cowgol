@@ -1,0 +1,31 @@
+# wasm32 allocator: reject Cowgol's uint64 length before narrowing to size_t.
+# compile-wasm.py supplies cowgol_wasm_alloc and fixes the total memory bound.
+sub RawAlloc(length: intptr): (block: [uint8]) is
+    @asm block, "=(intptr_t)cowgol_wasm_alloc(", length, ");";
+end sub;
+
+sub Alloc(length: intptr): (block: [uint8]) is
+    block := RawAlloc(length);
+    if block == nil then
+        print("Out of memory");
+        ExitWithError();
+    end if;
+end sub;
+
+sub Free(block: [uint8]) is
+    @asm "free((void*)(intptr_t)", block, ");";
+end sub;
+
+sub StrDup(s: [uint8]): (sout: [uint8]) is
+    @asm sout, "=(intptr_t)strdup((const char*)(intptr_t)", s, ");";
+end sub;
+
+sub CheckMemoryChain() is
+end sub;
+
+sub DumpBlocks() is
+end sub;
+
+sub GetFreeMemory(): (i: intptr) is
+    i := 0;
+end sub;

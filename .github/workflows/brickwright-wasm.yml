@@ -1,0 +1,103 @@
+name: Brickwright WebAssembly
+
+on:
+  push:
+    paths:
+      - 'bootstrap/**'
+      - 'rt/cgen/**'
+      - 'rt/cgen-wasm/**'
+      - 'rt/*.coh'
+      - 'scripts/compile.py'
+      - 'scripts/compile-wasm.py'
+      - 'scripts/build-wasm-tools.py'
+      - 'tests/**'
+      - 'examples/**'
+      - '.github/workflows/brickwright-wasm.yml'
+  pull_request:
+    paths:
+      - 'bootstrap/**'
+      - 'rt/cgen/**'
+      - 'rt/cgen-wasm/**'
+      - 'rt/*.coh'
+      - 'scripts/compile.py'
+      - 'scripts/compile-wasm.py'
+      - 'scripts/build-wasm-tools.py'
+      - 'tests/**'
+      - 'examples/**'
+      - '.github/workflows/brickwright-wasm.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  wasm32:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: emscripten-core/emsdk
+          ref: 0b3bcbc3b005cbb811d48e497eabcc6846d43001 # 3.1.64
+          path: .deps/emsdk
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned Emscripten SDK
+        run: |
+          .deps/emsdk/emsdk install 3.1.64
+          .deps/emsdk/emsdk activate 3.1.64
+      - name: Compile and execute actual WASI and Brickwright modules
+        shell: bash
+        run: |
+          NODE22=$(command -v node)
+          source .deps/emsdk/emsdk_env.sh
+          export PATH="$(dirname "$NODE22"):$PATH"
+          python3 -m unittest discover -s tests/brickwright-wasm -p test_wasm.py -v
+      - name: Build distributable target paths
+        shell: bash
+        run: |
+          source .deps/emsdk/emsdk_env.sh
+          python3 scripts/compile-wasm.py examples/helloworld.cow --profile wasi -o dist/brickwright/wasm32-wasi/hello.wasm
+          python3 scripts/compile-wasm.py examples/brickwright/embedded-console.cow --profile wasi -o dist/brickwright/wasm32-wasi/embedded-console.wasm
+          python3 scripts/compile-wasm.py examples/brickwright/canvas-circuit.cow --profile brickwright -o dist/brickwright/wasm32-brickwright/canvas-circuit.wasm
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cowgol-wasm32-targets
+          path: |
+            dist/brickwright/wasm32-wasi/
+            dist/brickwright/wasm32-brickwright/
+          if-no-files-found: error
+
+  compiler-tools:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: emscripten-core/emsdk
+          ref: 0b3bcbc3b005cbb811d48e497eabcc6846d43001 # 3.1.64
+          path: .deps/emsdk
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned Emscripten SDK
+        run: |
+          .deps/emsdk/emsdk install 3.1.64
+          .deps/emsdk/emsdk activate 3.1.64
+      - name: Build browser and worker compiler modules
+        shell: bash
+        run: |
+          source .deps/emsdk/emsdk_env.sh
+          python3 scripts/build-wasm-tools.py -o dist/brickwright/wasm-tools
+      - name: Compile through WASM virtual filesystems and execute generated programs
+        run: |
+          node --no-warnings tests/brickwright-wasm/test_compiler_tools.mjs dist/brickwright/wasm-tools .obj/wasm-tools-test
+          python3 tests/brickwright-wasm/verify_compiler_outputs.py .obj/wasm-tools-test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cowgol-wasm-compiler-tools
+          path: dist/brickwright/wasm-tools/
+          if-no-files-found: error
