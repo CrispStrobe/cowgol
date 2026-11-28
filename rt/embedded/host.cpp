@@ -4,6 +4,10 @@
 #include <setjmp.h>
 #include "runtime.h"
 #include "profile.h"
+#if defined(ARDUINO_ARCH_ESP32)
+#include <freertos/FreeRTOS.h>
+#include <freertos/task.h>
+#endif
 
 volatile uint8_t cowgol_embedded_halted;
 volatile int32_t cowgol_embedded_status;
@@ -11,18 +15,27 @@ static jmp_buf completion;
 static uint8_t output_mode[64];
 static uint8_t output_latch[64];
 
-void cowgol_embedded_yield(void) { yield(); }
+void cowgol_embedded_yield(void)
+{
+#if defined(ARDUINO_ARCH_ESP32)
+    /* Arduino-ESP32's yield() only switches equal-priority tasks. Block for
+     * one tick so the idle task can run and service the watchdog, also on C3. */
+    vTaskDelay(1);
+#else
+    yield();
+#endif
+}
 
 int cowgol_embedded_putchar(int value)
 {
     Serial.write((uint8_t)value);
-    yield();
+    cowgol_embedded_yield();
     return (uint8_t)value;
 }
 
 int cowgol_embedded_getchar(void)
 {
-    yield();
+    cowgol_embedded_yield();
     return Serial.available() ? Serial.read() : -1;
 }
 
@@ -90,7 +103,7 @@ void cowgol_bw_delay(int32_t milliseconds)
 {
     if (milliseconds < 0) fail("Cowgol: delay must be nonnegative");
     delay((uint32_t)milliseconds);
-    yield();
+    cowgol_embedded_yield();
 }
 
 int32_t cowgol_bw_millis(void)
@@ -122,4 +135,5 @@ void loop(void)
 {
     /* The program runs once. Completion leaves the core/USB/watchdog alive. */
     delay(1);
+    cowgol_embedded_yield();
 }
