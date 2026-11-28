@@ -32,6 +32,7 @@ build standalone WASM applications, or run the Cowgol compiler itself in WASM.
 - [WebAssembly applications](#webassembly-applications)
 - [Run the Cowgol compiler in WebAssembly](#run-the-cowgol-compiler-in-webassembly)
 - [Native toolchains and upstream targets](#native-toolchains-and-upstream-targets)
+- [Compiler fixes from application testing](#compiler-fixes-from-application-testing)
 - [Tests and GitHub Actions](#tests-and-github-actions)
 - [Repository map and contributing](#repository-map-and-contributing)
 - [Limits and troubleshooting](#limits-and-troubleshooting)
@@ -464,8 +465,10 @@ Application compiler selection is `--cc`, then a nonempty `CC`, then
 otherwise `cc`. Explicit compiler commands may include a wrapper and flags.
 The bootstrap still uses the separate host compiler. Native Eater and CP/M/DOS
 drivers honour `MAKE` and otherwise prefer GNU `gmake` when available. The RV32
-driver detects either `riscv64-unknown-elf-*` or `riscv64-elf-*` tools; explicit
-compiler and objcopy options or environment settings take precedence.
+driver detects either `riscv64-unknown-elf-*` or `riscv64-elf-*` tools;
+`--cc` / `RISCV_CC` and `--objcopy` / `RISCV_OBJCOPY` override that detection.
+The selected toolchain must still provide the target's required architecture,
+ABI, and runtime libraries.
 
 `cmain()` uses static workspace and is not reentrant. The host owns lifecycle,
 threading, interrupts, and scheduling.
@@ -1065,6 +1068,9 @@ list, including the Atari MiNT package source. Then:
 make -j4
 ```
 
+Where the system `make` is not GNU Make 4+, use `gmake -j4`. Setting
+`MAKE=gmake` also selects it inside the native Eater and CP/M/DOS drivers.
+
 Current tools in `bin/` use names such as
 `cowfe-for-80386-with-nncgen`, `cowbe-for-80386-with-nncgen`, and
 `cowlink-for-lx386-with-nncgen`. Some older upstream documentation uses former
@@ -1115,6 +1121,26 @@ firmware; a BBC Tube binary is not a generic 6502 ROM.
 The twenty-three public Brickwright artifact targets have the separate
 runtime contracts and qualification boundaries described above.
 
+### Compiler fixes from application testing
+
+[PR #8](https://github.com/CrispStrobe/cowgol/pull/8) incorporates compiler and
+driver fixes found while compiling a broader corpus of Cowgol applications.
+The corresponding small, self-contained regressions are public in this repository:
+
+| Area | Corrected behavior | Regression suite |
+| --- | --- | --- |
+| C backend and SDCC | Empty workspaces and empty initialized byte arrays, pointer arrays, and records produce valid C storage while preserving Cowgol's zero-byte logical object size. | [8051 execution tests](tests/8051/test_8051_execution.py) |
+| Native 65C02 | Interface values used as sentinels in mutable function tables resolve, and multiplication, division, and remainder preserve both bytes of indirectly loaded 16-bit operands. | [Eater execution tests](tests/test_eater6502.py) |
+| CP/M image validation | The assembler's `TOP` defines the live code end. Unused trailing bytes are accepted; missing live bytes, a mismatched startup stack, and invalid workspace bounds are rejected before publication. | [CP/M and DOS tests](tests/brickwright-retro/test_retro.py) |
+| Compiler selection | An explicit `--cc` or nonempty `CC` takes precedence over automatic AVR compiler detection, including compiler wrappers and arguments. | [Host bridge tests](tests/test_brickwright.py) |
+
+The C backend uses an eight-byte backing cell when an otherwise empty workspace
+or initializer needs a valid C declaration. Target memory checks account for
+that storage; `@bytesof` on an empty Cowgol object remains zero.
+The C changes are included in the checked-in bootstrap used by the convenience
+driver and WASM compiler bundle. The native 65C02 changes require rebuilt native
+tools; `--no-build` deliberately reuses the binaries already present.
+
 ## Tests and GitHub Actions
 
 Tests compile real Cowgol programs and execute the resulting host, AVR, Eater,
@@ -1133,6 +1159,9 @@ With the quick-start dependencies:
 python3 -m unittest discover -s tests -p test_brickwright.py -v
 python3 -m unittest discover -s tests -p test_brickwright_build.py -v
 ```
+
+These suites include compiler-selection precedence, paths containing spaces,
+failure preservation, and the public artifact interface.
 
 ### AVR execution
 
@@ -1179,6 +1208,8 @@ BW_BOARD_ROOT="$PWD/.deps/bw-board" \
 
 Install each target's compiler dependencies first. These execution paths import
 the pinned machine directly; they do not require building the Brickwright UI.
+The Eater suite includes the interface-sentinel and indirect 16-bit arithmetic
+regressions described above.
 
 ### Native CP/M and DOS execution
 
@@ -1193,6 +1224,9 @@ The suite tests all three native targets by default. Set `RETRO_TARGET` to
 `cpm8080`, `cpmz80`, or `msdos` for one target. Both CP/M jobs additionally
 boot real CP/M in Brickwright, load the COM file through CCP, and require
 successful output followed by warm boot. DOS uses the bundled CPU/DOS emulator.
+The CP/M checks also use real zmac output and its `TOP` listing to distinguish
+unused trailing bytes from truncated live code, and verify that rejected
+binary or assembly builds preserve previously published output.
 
 ### WebAssembly applications and compiler tools
 
@@ -1234,7 +1268,8 @@ firmware bundle's images and hashes. Its host boundary is not an emulated CPU
 or physical board. The 8051 workflow requires both SDCC and `s51`, so missing
 tools fail instead of silently skipping execution. Its tests exercise UART
 input/output, tagged code/data and function pointers, GPIO latch behavior,
-timer delays, dirty-memory startup, bounded allocation, and overflow rejection.
+timer delays, dirty-memory startup, empty programs and initializers, bounded
+allocation, and overflow rejection.
 Run outcomes are reported by CI for the tested commit.
 
 ### Workflows and downloads
@@ -1275,7 +1310,10 @@ all 28 successful jobs across nine workflows and independent verification of
 22 archives containing 23 target manifests. The
 [completed qualification record](doc/embedded-targets-20261128.md#completed-hosted-qualification-and-merge)
 identifies the exact tested and merged source tree.
-These are dated results, not a promise that every later commit has passed.
+The compiler and driver changes in [PR #8](https://github.com/CrispStrobe/cowgol/pull/8)
+have their own checks. Assess that follow-up and subsequent merges using the
+workflow results for the exact revision being built; the PR #7 record does not
+describe those later revisions.
 Machine execution uses emulators and pinned Brickwright CPUs; SDK board
 qualification uses cross-compilation, package validation, and host boundary
 tests. Neither establishes physical-board testing or deployment of a changed
@@ -1315,6 +1353,10 @@ Compiler changes need attention to both the Cowgol sources and the checked-in
 C bootstrap. The convenience and WASM-tool paths use that bootstrap; changing
 only the current compiler sources does not update them. Keep any mirrored
 bounds checks consistent and validate through the full rebuild.
+With the full native build dependencies installed, run
+[update-bootstrap.sh](update-bootstrap.sh) to regenerate the checked-in C
+files from the current compiler sources. The script honours `MAKE`, prefers
+GNU `gmake` when available, and selects parallelism without requiring `nproc`.
 
 Use [this fork's issues](https://github.com/CrispStrobe/cowgol/issues) for
 Brickwright integration problems, including the target/profile, command,
@@ -1339,9 +1381,9 @@ along with subsequent branch reconciliation and integration checkpoints.
 
 [PR #8](https://github.com/CrispStrobe/cowgol/pull/8) builds on that reconciled
 baseline with corpus-discovered C-generator and 65C02 fixes, CP/M live-image
-validation, and portable compiler/build-tool selection. The regression suites
-exercise interface-valued 65C02 programs, indirect 16-bit operands, empty C
-objects on SDCC, and truncation checks using the real assembler listing.
+validation, and portable compiler/build-tool selection. The
+[public regression map](#compiler-fixes-from-application-testing) identifies
+the affected behavior and tests; the target inventory remains 23 public paths.
 
 Fourteen divergent inherited upstream experiment branches were preserved
 unmerged, with their reasons documented. They are historical work, not an
@@ -1375,6 +1417,11 @@ and combined static call workspaces must fit their 65535-byte limits, with
 alignment reducing usable space where applicable. Oversized declarations are
 rejected before those quantities wrap. A larger dynamic arena does not change
 these compiler limits.
+
+Board linker and driver checks constrain flash and static RAM separately from
+the runtime allocator's bounds. A valid Cowgol program can therefore exceed a
+particular board's capacity or require APIs that its runtime does not supply;
+use the target guide and emitted memory metadata to assess both requirements.
 
 Cowgol is experimental and its standard library is not a stable platform API.
 Strong typing does not make arbitrary pointers or inline assembly memory-safe.
