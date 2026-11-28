@@ -1,12 +1,23 @@
+#ifndef COWGOL_CGEN_RUNTIME_H
+#define COWGOL_CGEN_RUNTIME_H
+
 #include <stdlib.h>
 #include <stdio.h>
 #include <stdint.h>
 #include <string.h>
+#ifndef COWGOL_NO_POSIX
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <fcntl.h>
 #include <unistd.h>
 #include <errno.h>
+#endif
+
+#if defined(__BYTE_ORDER__) && defined(__ORDER_BIG_ENDIAN__)
+#if __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
+#error "Sorry, cowgol cgen doesn't work on big endian machines yet."
+#endif
+#else
 #if defined(__APPLE__)
 #include <machine/endian.h>
 #else
@@ -15,6 +26,7 @@
 
 #if BYTE_ORDER == BIG_ENDIAN
 #error "Sorry, cowgol cgen doesn't work on big endian machines yet."
+#endif
 #endif
 
 typedef uint8_t i1;
@@ -41,26 +53,40 @@ union data
 	void* ptr;
 };
 
-/* Really we should only have 64kB of RAM, but cgen intptr is 8 bytes which
- * quickly gobbles through it (cowlink can't load the entire compiler at
- * once). So, use 256kB. */
-static i8 ram[0x400000 / 8];
+/* cgen's 64-bit pointers need more room than the original 16-bit targets.
+ * Keep the existing 4 MiB compiler default; embedded applications can choose
+ * a smaller arena independently of the generated static workspace. */
+#ifndef COWGOL_RAM_SIZE
+#define COWGOL_RAM_SIZE 0x400000
+#endif
+#if COWGOL_RAM_SIZE < 8 || COWGOL_RAM_SIZE % 8 != 0
+#error "COWGOL_RAM_SIZE must be a positive multiple of eight bytes."
+#endif
+static i8 ram[COWGOL_RAM_SIZE / 8];
 
 i8* __lomem = (i8*) ram;
 i8* __himem = (i8*) ((i1*)ram + sizeof(ram));
 i8* global_argv;
 
 extern void cmain(void);
+#ifndef COWGOL_NO_MAIN
 int main(int argc, const char* argv[])
 {
 	/* Remember that Cowgol is built for 64-bit systems, so we need
 	 * to copy the argv array as we could be running on a 32-bit system. */
 
 	global_argv = calloc(argc+1, sizeof(i8));
+	if (!global_argv)
+		return 1;
 	for (int i=0; i<argc; i++)
 		global_argv[i] = (i8)(intptr_t)argv[i];
 
     cmain();
+    free(global_argv);
+    global_argv = NULL;
     return 0;
 }
+#endif
+
+#endif /* COWGOL_CGEN_RUNTIME_H */
 

@@ -1,0 +1,61 @@
+# cgen-only Brickwright canvas and circuit ABI. Include cowgol.coh first.
+# Scalar values use int32 so the pseudocode bridge has one numeric contract.
+# The host implements cowgol_bw_*; see brickwright.h and doc/brickwright.md.
+
+sub bw_pin_mode(pin: int32, mode: int32) is
+    @asm "cowgol_bw_pin_mode((int32_t)", pin, ", (int32_t)", mode, ");";
+end sub;
+
+sub bw_digital_write(pin: int32, value: int32) is
+    @asm "cowgol_bw_digital_write((int32_t)", pin, ", (int32_t)", value, ");";
+end sub;
+
+sub bw_digital_read(pin: int32): (value: int32) is
+    @asm value, " = cowgol_bw_digital_read((int32_t)", pin, ");";
+end sub;
+
+sub bw_analog_write(pin: int32, value: int32) is
+    @asm "cowgol_bw_analog_write((int32_t)", pin, ", (int32_t)", value, ");";
+end sub;
+
+sub bw_analog_read(pin: int32): (value: int32) is
+    @asm value, " = cowgol_bw_analog_read((int32_t)", pin, ");";
+end sub;
+
+sub bw_delay(milliseconds: int32) is
+    @asm "cowgol_bw_delay((int32_t)", milliseconds, ");";
+end sub;
+
+sub bw_millis(): (value: int32) is
+    @asm value, " = cowgol_bw_millis();";
+end sub;
+
+sub bw_canvas_clear(colour: int32) is
+    @asm "cowgol_bw_canvas_clear((int32_t)", colour, ");";
+end sub;
+
+sub bw_canvas_pixel(x: int32, y: int32, colour: int32) is
+    @asm "cowgol_bw_canvas_pixel((int32_t)", x, ", (int32_t)", y, ", (int32_t)", colour, ");";
+end sub;
+
+sub bw_canvas_line(x1: int32, y1: int32, x2: int32, y2: int32, colour: int32) is
+    @asm "cowgol_bw_canvas_line((int32_t)", x1, ", (int32_t)", y1, ", (int32_t)", x2, ", (int32_t)", y2, ", (int32_t)", colour, ");";
+end sub;
+
+sub bw_canvas_rect(x: int32, y: int32, width: int32, height: int32, colour: int32, filled: int32) is
+    @asm "cowgol_bw_canvas_rect((int32_t)", x, ", (int32_t)", y, ", (int32_t)", width, ", (int32_t)", height, ", (int32_t)", colour, ", (int32_t)", filled, ");";
+end sub;
+
+sub bw_canvas_circle(x: int32, y: int32, radius: int32, colour: int32, filled: int32) is
+    @asm "cowgol_bw_canvas_circle((int32_t)", x, ", (int32_t)", y, ", (int32_t)", radius, ", (int32_t)", colour, ", (int32_t)", filled, ");";
+end sub;
+
+sub bw_canvas_text(x: int32, y: int32, text: [uint8], colour: int32) is
+    @asm "cowgol_bw_canvas_text((int32_t)", x, ", (int32_t)", y, ", (const char*)(intptr_t)", text, ", (int32_t)", colour, ");";
+end sub;
+
+sub bw_canvas_present() is
+    @asm "cowgol_bw_canvas_present();";
+end sub;
+
+
