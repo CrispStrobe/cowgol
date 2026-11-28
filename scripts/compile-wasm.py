@@ -181,7 +181,6 @@ def main(argv=None):
                 "-std=gnu99", "-O2", "-fno-strict-aliasing", "-fwrapv",
                 "-sSTANDALONE_WASM=1", "-sALLOW_MEMORY_GROWTH=0", "-sABORTING_MALLOC=0",
                 f"-sINITIAL_MEMORY={args.memory_size}", f"-sTOTAL_STACK={args.stack_size}",
-                f"-Wl,--max-memory={args.memory_size}",
                 f"-DCOWGOL_WASM_MEMORY_SIZE={args.memory_size}UL",
                 "-include", str(ROOT / "rt/cgen/brickwright-wasm.h"),
             ]

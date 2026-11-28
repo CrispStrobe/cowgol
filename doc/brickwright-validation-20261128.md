@@ -1,6 +1,6 @@
 # Brickwright target validation — 2026-11-28
 
-This records observed checks for the extension in [PR #2](https://github.com/CrispStrobe/cowgol/pull/2). The final implementation checkpoint is [`4640fbec29c77a0b6b0e3eee129eb7f2bdbc7836`](https://github.com/CrispStrobe/cowgol/commit/4640fbec29c77a0b6b0e3eee129eb7f2bdbc7836). The later ELF-corruption test correction described below and documentation changes do not change the tested compiler or runtimes.
+This records observed checks for the extension in [PR #2](https://github.com/CrispStrobe/cowgol/pull/2). The independent implementation checks used checkpoint [`4640fbec29c77a0b6b0e3eee129eb7f2bdbc7836`](https://github.com/CrispStrobe/cowgol/commit/4640fbec29c77a0b6b0e3eee129eb7f2bdbc7836). Subsequent CI-driven corrections are recorded below. They fix malformed-ELF test vectors and redundant Emscripten linker flags; the generated-language runtime implementation is unchanged.
 
 ## Source and build-path checks
 
@@ -65,6 +65,14 @@ All three bootstrap compiler programs were also compiled to WebAssembly with fix
 This independent WASI experiment used a validation-only adapter mapping the bootstrap's numeric Linux open flags to WASI libc's constants. The shipped Emscripten/MEMFS target already uses Linux-compatible flags and does not include that adapter.
 
 These checks prove execution of the actual compiler cores in WebAssembly. Exact Emscripten 3.1.64 compilation, generated ES-module loading, MEMFS integration and browser/worker packaging require the separate pinned-SDK CI job; the Clang/WASI experiment does not qualify that packaging.
+
+### Pinned SDK linker correction
+
+The actual pinned-Emscripten application and compiler-tool jobs exposed a linker conflict: `ALLOW_MEMORY_GROWTH=0` already emits `--no-growable-memory`, which cannot be combined with an explicit `--max-memory`. [The application job log](https://github.com/CrispStrobe/cowgol/actions/runs/46172658463/job/141064312061) records the error.
+
+Commit `c07f8748efc95563ebb7790f5d3560be24a5df19` removes only the redundant maximum-memory argument from both drivers. Fixed memory remains controlled by `ALLOW_MEMORY_GROWTH=0` and `INITIAL_MEMORY`, and the application post-link validator still requires exact minimum and maximum bounds.
+
+The retained actual Hello object was relinked with LLD 19 using `--no-growable-memory --initial-memory=16777216` and no explicit maximum. The unchanged validator accepted its 16 MiB minimum and maximum; the checked-in Node runner executed its expected output and confirmed that `memory.grow(1)` throws. Exact pinned-Emscripten packaging is still a separate CI qualification.
 
 ## GitHub qualification and reproduction
 
