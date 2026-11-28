@@ -164,5 +164,8 @@ Pins 0/1 are reserved for USART0; the onboard LED is pin 13 (PB7).
 [RP2040 SRAM](brickwright-rp2040.md) uses the C backend and a Cortex-M0+ ARM
 compiler, loads into SRAM at `0x20000000`, and reserves 16 KiB for the stack.
 The generated image metadata describes the load segments and startup contract.
-It is a single-core UART console runtime; this target does not produce a
+The single-core runtime supplies UART0, checked GPIO and blocking delays at
+12 MHz, with a default 16 KiB allocation arena. The pinned simulator must
+select 12 MHz in both its adapter and core/peripheral clock properties; see
+the target guide for the exact loader setup. This target does not produce a
 flashable UF2 or use the native Cowgol Thumb2 Linux backend.

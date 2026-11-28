@@ -15,8 +15,8 @@
   },
   "notes": [
     "A backend is not a board port; runtime/OS requirements still apply.",
-    "Other upstream native targets are catalogued from source; the Eater ROM target has machine-execution tests in this repository.",
-    "The C host and wasm32-brickwright expose the complete typed host ABI. CP/M, DOS and RV32 provide the portable console subset. Eater and the AVR profiles provide checked digital calls; AVR profiles additionally provide blocking millisecond delays.",
+    "Other upstream native targets are catalogued from source; Eater ROM, CP/M and DOS have machine-execution tests and published paths in this repository.",
+    "The C host and wasm32-brickwright expose the complete typed host ABI. CP/M, DOS and RV32 provide the portable console subset. Eater, AVR and RP2040 provide checked digital calls; AVR and RP2040 additionally provide blocking millisecond delays.",
     "buildTargets defines make paths and CI artifact directories. Every artifact directory also contains manifest.json with source revision and SHA-256 hashes. Target qualification remains distinct from physical-board testing."
   ],
   "targets": [
@@ -404,7 +404,43 @@
         "bin",
         "c"
       ],
-      "flashBoot": false
+      "flashBoot": false,
+      "brickwrightDigitalSubset": true,
+      "brickwrightBlockingDelay": true,
+      "defaultHeapSize": 16384,
+      "clockHz": 12000000,
+      "uartBaud": 9600,
+      "entry": 536871105,
+      "staticEnd": 537124848,
+      "statusMailbox": 537124848,
+      "stackBottom": 537124864,
+      "gpioPins": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        25,
+        26,
+        27,
+        28
+      ]
     }
   ],
   "boardDrivers": {
