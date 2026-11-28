@@ -1,0 +1,11 @@
+include "cowgol.coh";
+include "brickwright.coh";
+
+bw_pin_mode(25, 1);
+bw_digital_write(25, 1);
+bw_delay(2);
+bw_digital_toggle(25);
+bw_delay(1);
+bw_digital_toggle(25);
+bw_pin_mode(28, 2);
+bw_print_text("Cowgol RP2040 SRAM UART/GPIO OK");
