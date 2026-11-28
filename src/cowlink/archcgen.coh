@@ -27,7 +27,7 @@ end sub;
 sub ArchEmitHeader(coo: [Coo]) is
 	E("#include \"cowgol.h\"\n");
 	# SDCC rejects zero-length arrays. An empty workspace is still a valid
-	# program (no globals); reserve one byte so the declaration stays legal.
+	# program (no globals); reserve one eight-byte element to keep legal C.
 	var workspace_bytes := (workspaceSize[0]+7) / 8;
 	if workspace_bytes == 0 then
 		workspace_bytes := 1;

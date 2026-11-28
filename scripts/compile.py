@@ -134,10 +134,12 @@ def parse_args(argv=None):
     parser.add_argument("--verbose", action="store_true")
     args = parser.parse_args(argv)
     if args.cc is None:
-        if args.profile in AVR_PROFILES and shutil.which("avr-gcc"):
+        if os.environ.get("CC"):
+            args.cc = os.environ["CC"]
+        elif args.profile in AVR_PROFILES and shutil.which("avr-gcc"):
             args.cc = "avr-gcc"
         else:
-            args.cc = os.environ.get("CC", "cc")
+            args.cc = "cc"
     if args.profile == "embedded-console":
         args.with_brickwright = True
         args.no_posix = True

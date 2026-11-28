@@ -125,3 +125,46 @@ against Intel HEX and checked vectors and stack; PyBadge inspection matched
 the application BIN against its allocated ELF sections and confirmed the
 16 KiB bootloader reservation. These software checks do not claim physical
 board execution. The final per-board CI results are recorded in PR #7.
+
+## Completed hosted qualification and merge
+
+The final PR #7 head was `5bdf2f97e3b838817a43ad9b0aa43d492accb55a`.
+All 28 jobs across the following nine workflows passed:
+
+| Workflow | Successful run |
+| --- | --- |
+| Full legacy compiler | [46187433729](https://github.com/CrispStrobe/cowgol/actions/runs/46187433729) |
+| Host, AVR, and Eater bridge | [46187433728](https://github.com/CrispStrobe/cowgol/actions/runs/46187433728) |
+| Generic target artifacts | [46187433710](https://github.com/CrispStrobe/cowgol/actions/runs/46187433710) |
+| CP/M and DOS | [46187433760](https://github.com/CrispStrobe/cowgol/actions/runs/46187433760) |
+| RV32 | [46187433700](https://github.com/CrispStrobe/cowgol/actions/runs/46187433700) |
+| RP2040 | [46187433726](https://github.com/CrispStrobe/cowgol/actions/runs/46187433726) |
+| Seven SDK boards | [46187433707](https://github.com/CrispStrobe/cowgol/actions/runs/46187433707) |
+| STC89/8051 | [46187433725](https://github.com/CrispStrobe/cowgol/actions/runs/46187433725) |
+| WebAssembly | [46187433738](https://github.com/CrispStrobe/cowgol/actions/runs/46187433738) |
+
+All 22 published archives were independently downloaded and checked against
+GitHub's archive digests. Their 23 manifests identify 111 payload files, whose
+sizes and SHA-256 hashes were verified. The seven SDK bundles also passed
+nested project/source and firmware checks, including all 16 actual flash
+images, architecture and memory limits, ARM vectors, the PyBadge bootloader
+reservation, ESP8266 checksums, and ESP32-family chip IDs, partition tables,
+image checksums/digests, and upload offsets.
+
+Every manifest records the tested PR merge checkout
+`a20e0e45d59bd82288e25482d994eb32b34499b3`. Its complete Git tree is
+`6e5478e1583421cc31286ba357e5cd8b11e7a1ad`, identical to the PR head and
+the final integrated source tree. PR #7 merged as
+[`918e54cd`](https://github.com/CrispStrobe/cowgol/commit/918e54cd22b344fc203861385178172076f2d677).
+The reviewed documentation checkpoint `9019811385f4ffc6ff2c610d80a3d28f31b1be4d`
+was then joined in
+[`d665810a`](https://github.com/CrispStrobe/cowgol/commit/d665810a5bf61097d290a67cdd36f29998dd03a6)
+without changing that tree. Both `main` and `master` reached this commit by
+checked, nonforced updates. All 16 feature heads were ancestors; all 43
+inherited upstream refs retained their original SHAs.
+
+A separate corpus-fix branch appeared during this final audit, bringing the
+inventory to 62 refs. [PR #8](https://github.com/CrispStrobe/cowgol/pull/8)
+extends the reconciled baseline with compiler and driver fixes. Its changes
+require their own qualification; the completed results above describe PR #7's
+exact source tree. Physical-board execution remains outside these results.

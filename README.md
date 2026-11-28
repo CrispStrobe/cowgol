@@ -459,6 +459,14 @@ Useful `scripts/compile.py` options:
 | `--cflag=-DNAME=value` | Pass an additional C compiler option |
 | `--verbose` | Show compiler progress and diagnostics |
 
+Application compiler selection is `--cc`, then a nonempty `CC`, then
+`avr-gcc` when an AVR profile is selected and that compiler is installed,
+otherwise `cc`. Explicit compiler commands may include a wrapper and flags.
+The bootstrap still uses the separate host compiler. Native Eater and CP/M/DOS
+drivers honour `MAKE` and otherwise prefer GNU `gmake` when available. The RV32
+driver detects either `riscv64-unknown-elf-*` or `riscv64-elf-*` tools; explicit
+compiler and objcopy options or environment settings take precedence.
+
 `cmain()` uses static workspace and is not reentrant. The host owns lifecycle,
 threading, interrupts, and scheduling.
 
@@ -629,6 +637,9 @@ bound is `0xe400`, covering code, the 128-byte machine stack, workspaces, and
 allocator bookkeeping; `--tpa-end` selects a compatible smaller system's
 bound. The inherited allocator obtains its heap ceiling from the BDOS vector.
 Both exit paths warm-boot, so CP/M does not expose DOS's distinct error status.
+The driver checks the assembler's `TOP` symbol against the actual image
+length and startup stack pointer. It accepts zmac's unused bytes after `TOP`
+while rejecting images truncated before the live code end.
 
 DOS output is an 8086 real-mode MZ executable requiring a DOS loader and
 `INT 21h` services. The driver checks relocations, entry and stack addresses,
@@ -1260,7 +1271,10 @@ CP/M, DOS, Mega, and RP2040 qualification. The
 [embedded integration audit](doc/embedded-targets-20261128.md) and
 [PR #7](https://github.com/CrispStrobe/cowgol/pull/7) record the eight new board
 profiles, merged branch ancestry, and their software qualification, including
-observed checks and outstanding gates.
+all 28 successful jobs across nine workflows and independent verification of
+22 archives containing 23 target manifests. The
+[completed qualification record](doc/embedded-targets-20261128.md#completed-hosted-qualification-and-merge)
+identifies the exact tested and merged source tree.
 These are dated results, not a promise that every later commit has passed.
 Machine execution uses emulators and pinned Brickwright CPUs; SDK board
 qualification uses cross-compilation, package validation, and host boundary
@@ -1322,6 +1336,12 @@ The [embedded integration audit](doc/embedded-targets-20261128.md) records the
 initial 55-branch baseline, incorporation of the finalized PR #5 ancestry, and
 the eight board profiles brought together in [PR #7](https://github.com/CrispStrobe/cowgol/pull/7),
 along with subsequent branch reconciliation and integration checkpoints.
+
+[PR #8](https://github.com/CrispStrobe/cowgol/pull/8) builds on that reconciled
+baseline with corpus-discovered C-generator and 65C02 fixes, CP/M live-image
+validation, and portable compiler/build-tool selection. The regression suites
+exercise interface-valued 65C02 programs, indirect 16-bit operands, empty C
+objects on SDCC, and truncation checks using the real assembler listing.
 
 Fourteen divergent inherited upstream experiment branches were preserved
 unmerged, with their reasons documented. They are historical work, not an

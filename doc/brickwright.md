@@ -31,7 +31,8 @@ python3 scripts/compile.py examples/brickwright/embedded-console.cow \
 ```
 
 `--bootstrap-cc` (default `HOSTCC` or `cc`) builds the tools that run on the
-host. `--cc` (default `CC` or `cc`) compiles the generated application.
+host. `--cc` compiles the generated application; a nonempty `CC` is the next
+choice, followed by an installed `avr-gcc` for AVR profiles, otherwise `cc`.
 `--build-dir` selects the bootstrap cache. `-I DIR` adds a Cowgol include
 directory. `--host-source FILE` adds a C host implementation to a native
 application; repeat it for multiple files. `--cflag=-DNAME=value` adds a C
