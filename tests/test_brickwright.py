@@ -192,6 +192,37 @@ class CompilerTests(unittest.TestCase):
                      "--host-source", host, "-o", binary)
         self.assertEqual(self.execute(binary), "")
 
+    def test_oversized_arrays_records_and_static_frames_are_refused(self):
+        cases = {
+            "negative extent": 'var a: uint8[-1];',
+            "truncated extent": 'var a: uint8[4160000];',
+            "wide elements": 'var a: uint32[20000];',
+            "nested array stride": 'var a: uint8[256][256];',
+            "combined frame": 'var a: uint8[40000]; var b: uint8[40000];',
+            "record storage": 'record Huge is a: uint8[40000]; b: uint8[40000]; end record;',
+            "inferred array": 'var a: uint64[] := {' + ','.join(['0'] * 8200) + '};',
+        }
+        for name, declaration in cases.items():
+            with self.subTest(name=name):
+                source = self.work / "too-large.cow"
+                source.write_text('include "cowgol.coh";\n' + declaration + '\n')
+                output = self.work / "too-large.c"
+                output.write_text("previous valid artifact\n")
+                result = self.compile(source, "--emit", "c", "-o", output, success=False)
+                self.assertIn("65535", result.stderr)
+                self.assertEqual(output.read_text(), "previous valid artifact\n")
+
+    def test_linker_refuses_combined_call_workspaces_before_they_wrap(self):
+        source = self.work / "nested-workspaces.cow"
+        source.write_text('include "cowgol.coh";\n'
+                          'var outer: uint8[40000];\n'
+                          'sub child() is var inner: uint8[40000];\n'
+                          'MemSet(&inner[0], 2, @bytesof inner); print_i8(inner[0]); end sub;\n'
+                          'MemSet(&outer[0], 1, @bytesof outer); child(); print_i8(outer[0]);\n')
+        result = self.compile(source, "--emit", "c", "-o", self.work / "too-large.c", success=False)
+        self.assertIn("combined static workspace exceeds", result.stderr)
+        self.assertFalse((self.work / "too-large.c").exists())
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -4,7 +4,18 @@ sub InitVariable(subr: [Subroutine], symbol: [Symbol], type: [Type]) is
 	symbol.vardata := InternalAlloc(@bytesof VarSymbol) as [VarSymbol];
 	symbol.vardata.type := type;
 	symbol.vardata.subr := subr;
+	var previous: Size[4];
+	var index: uint8 := 0;
+	while index < @sizeof previous loop
+		previous[index] := subr.workspace[index];
+		index := index + 1;
+	end loop;
 	ArchInitVariable(symbol);
+	var wid := symbol.vardata.wsid;
+	if (symbol.vardata.offset < previous[wid]) or
+		((symbol.vardata.offset as uint32) + (type.width as uint32) > 65535) then
+		SimpleError("static workspace exceeds the 65535-byte compiler limit");
+	end if;
 	#print("var ");
 	#print(symbol.name);
 	#print(" at ");
@@ -40,6 +51,9 @@ sub MakeArrayType(type: [Type], size: Size): (arraytype: [Type]) is
 	arraytype.kind := TYPE_ARRAY;
 	var w: Size := 0;
 	if size > 0 then
+		if (type.stride as uint32) * (size as uint32) > 65535 then
+			SimpleError("array storage exceeds the 65535-byte compiler limit");
+		end if;
 		w := type.stride * (size - 1) + type.width;
 	end if;
 	arraytype.width := w;

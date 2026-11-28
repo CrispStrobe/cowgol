@@ -1,4 +1,9 @@
 #include "cowgol.h"
+/* Narrow bootstrap mirrors of the size checks in src/cowfe/parser.y and
+ * symbols.coh. Keep these checks until this bootstrap is regenerated. */
+static void cowgol_bootstrap_size_error(const char *message) {
+    fputs(message, stderr); fputc('\n', stderr); exit(1);
+}
 static i8 workspace[0x01d5];
 #define ws ((i1*)workspace)
 
@@ -9683,6 +9688,7 @@ void f238_ArchAlignUp(void) {
 	i2 v5070 = *(i2*)(intptr_t)v5069;
 	i2 v5071 = ~v5070;
 	i2 v5072 = v5068&v5071;
+	if (v5072 < v5065) cowgol_bootstrap_size_error("alignment exceeds the 65535-byte compiler limit");
 	i8 v5073 = (i8)(intptr_t)(ws+3548);
 	*(i2*)(intptr_t)v5073 = v5072;
 
@@ -10085,6 +10091,7 @@ void f241_ArchInitVariable(void) {
 	i8 v5247 = *(i8*)(intptr_t)v5246;
 	i8 v5248 = v5247+(+48);
 	i2 v5249 = *(i2*)(intptr_t)v5248;
+	if ((uint32_t)v5243 + v5249 > 65535) cowgol_bootstrap_size_error("static workspace exceeds the 65535-byte compiler limit");
 	i2 v5250 = v5243+v5249;
 	i8 v5251 = (i8)(intptr_t)(ws+3528);
 	i8 v5252 = *(i8*)(intptr_t)v5251;
@@ -10136,6 +10143,7 @@ void f242_ArchInitMember(void) {
 	i8 v5279 = *(i8*)(intptr_t)v5278;
 	i8 v5280 = v5279+(+48);
 	i2 v5281 = *(i2*)(intptr_t)v5280;
+	if ((uint32_t)v5275 + v5281 > 65535) cowgol_bootstrap_size_error("record storage exceeds the 65535-byte compiler limit");
 	i2 v5282 = v5275+v5281;
 	i8 v5283 = (i8)(intptr_t)(ws+3408);
 	*(i2*)(intptr_t)v5283 = v5282;
@@ -11535,6 +11543,7 @@ c01_049e:;
 	i2 v5878 = *(i2*)(intptr_t)v5877;
 	i8 v5879 = (i8)(intptr_t)(ws+3400);
 	i2 v5880 = *(i2*)(intptr_t)v5879;
+	if ((uint32_t)v5878 * v5880 > 65535) cowgol_bootstrap_size_error("array storage exceeds the 65535-byte compiler limit");
 	i2 v5881 = v5880+(-1);
 	i2 v5882 = v5878*v5881;
 	i8 v5883 = (i8)(intptr_t)(ws+3392);
@@ -15016,6 +15025,7 @@ c01_05cc:;
 
 	i8 v7411 = (i8)(intptr_t)(ws+1560);
 	i2 v7412 = *(i2*)(intptr_t)v7411;
+	if (v7412 == 65535) cowgol_bootstrap_size_error("initialiser storage exceeds the 65535-byte compiler limit");
 	i2 v7413 = v7412+(+1);
 	i8 v7414 = (i8)(intptr_t)(ws+1560);
 	*(i2*)(intptr_t)v7414 = v7413;
@@ -23971,6 +23981,7 @@ void f377_reduce_65(void) {
 	*(i8*)(intptr_t)(ws+3392) = v9316;
 	i8 v9317 = (i8)(intptr_t)(ws+3312);
 	i4 v9318 = *(i4*)(intptr_t)v9317;
+	if ((s4)v9318 < 0 || v9318 > 65535) cowgol_bootstrap_size_error("array length must be between 0 and 65535");
 	i2 v9319 = (s2)(s4)v9318;
 	*(i2*)(intptr_t)(ws+3400) = v9319;
 	i8 v9320 = (i8)(intptr_t)(f261_MakeArrayType);
@@ -27698,6 +27709,7 @@ c01_0731:;
 	i2 v10937 = *(i2*)(intptr_t)v10936;
 	i8 v10938 = (i8)(intptr_t)(ws+3400);
 	i2 v10939 = *(i2*)(intptr_t)v10938;
+	if ((uint32_t)v10937 + v10939 > 65535) cowgol_bootstrap_size_error("initialiser storage exceeds the 65535-byte compiler limit");
 	i2 v10940 = v10937+v10939;
 	i8 v10941 = (i8)(intptr_t)(ws+1560);
 	*(i2*)(intptr_t)v10941 = v10940;
@@ -27706,6 +27718,7 @@ c01_0731:;
 	i2 v10943 = *(i2*)(intptr_t)v10942;
 	i8 v10944 = (i8)(intptr_t)(ws+3400);
 	i2 v10945 = *(i2*)(intptr_t)v10944;
+	if ((uint32_t)v10943 + v10945 > 65535) cowgol_bootstrap_size_error("initialiser storage exceeds the 65535-byte compiler limit");
 	i2 v10946 = v10943+v10945;
 	i8 v10947 = (i8)(intptr_t)(ws+1562);
 	*(i2*)(intptr_t)v10947 = v10946;
@@ -27728,6 +27741,7 @@ void f425_reduce_112(void) {
 	i8 v10952 = *(i8*)(intptr_t)v10951;
 	i8 v10953 = v10952+(+16);
 	i2 v10954 = *(i2*)(intptr_t)v10953;
+	if ((uint32_t)v10950 + v10954 > 65535) cowgol_bootstrap_size_error("initialiser storage exceeds the 65535-byte compiler limit");
 	i2 v10955 = v10950+v10954;
 	i8 v10956 = (i8)(intptr_t)(ws+1560);
 	*(i2*)(intptr_t)v10956 = v10955;

@@ -174,6 +174,16 @@ validation; no bundled WebAssembly compiler is provided. `cmain()` uses static w
 reentrant. Threading, scheduling, reset and interrupts belong to the host.
 Big-endian C hosts remain unsupported and fail at compile time.
 
+The compiler's object sizes and static workspace offsets are still 16-bit,
+even when cgen runs on a 64-bit host. Array lengths must fit 0..65535; array
+storage/stride, records, individual frames and combined call workspaces must
+fit 65535 bytes (alignment can reduce the usable bound). Oversized declarations
+and initialisers are now refused before those quantities wrap. The dynamic
+arena size is a separate setting and does not enlarge these compiler limits.
+The checked-in C bootstrap carries the same narrow bounds checks as the
+frontend/linker sources so the dependency-light driver and rebuilt compilers
+agree; a later full bootstrap regeneration can replace those annotated checks.
+
 ## Existing native targets
 
 [`brickwright-targets.json`](brickwright-targets.json) describes the existing
