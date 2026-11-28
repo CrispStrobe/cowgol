@@ -44,7 +44,7 @@ def build_targets(target):
             "bin/djlink" if target == "msdos" else "bin/zmac"]
 
 
-def validate_cpm(data, assembly, tpa_end=0xff00):
+def validate_cpm(data, assembly, tpa_end=0xe400):
     """Check the canonical COM layout, including uninitialised workspace.
 
     COM has no file header. The compiler's initial LD/LXI SP and its emitted
@@ -90,7 +90,7 @@ def validate_mz(data):
     allocation = ((image_size + 15) // 16 + minimum) * 16
     if cs * 16 + ip >= image_size:
         raise ValueError("DOS entry address is outside the loaded image")
-    if sp != 128 or not image_size <= ss * 16 + sp <= allocation:
+    if not ss or sp != 128 or ss * 16 + sp > allocation:
         raise ValueError("DOS startup stack is outside its allocated memory")
     for index in range(relocations):
         offset, segment = struct.unpack_from("<HH", data, reloc_start + index * 4)
@@ -132,8 +132,8 @@ def parse_args(argv=None):
     parser.add_argument("-o", "--output", type=Path)
     parser.add_argument("--emit", choices=("binary", "asm"), default="binary")
     parser.add_argument("-I", "--include", action="append", type=Path, default=[])
-    parser.add_argument("--tpa-end", type=lambda value: int(value, 0), default=0xff00,
-                        help="CP/M transient-area upper bound (default: 0xff00, as in cpmemu)")
+    parser.add_argument("--tpa-end", type=lambda value: int(value, 0), default=0xe400,
+                        help="CP/M static transient-area upper bound (default: 0xe400)")
     parser.add_argument("--nasm", default=os.environ.get("NASM", "nasm"))
     build = parser.add_mutually_exclusive_group()
     build.add_argument("--build-only", action="store_true")
@@ -144,7 +144,7 @@ def parse_args(argv=None):
         parser.error("source and --output are required unless --build-only is used")
     if not 0x200 <= args.tpa_end <= 0xff00:
         parser.error("--tpa-end must be in 0x200..0xff00")
-    if args.target == "msdos" and args.tpa_end != 0xff00:
+    if args.target == "msdos" and args.tpa_end != 0xe400:
         parser.error("--tpa-end only applies to CP/M targets")
     return args
 
@@ -177,8 +177,11 @@ def main(argv=None):
                 obj, mapfile = work / "program.obj", work / "program.map"
                 run([args.nasm, "-f", "obj", "-o", obj, assembly], args.verbose)
                 run([ROOT / "bin/djlink", "-o", binary, "-m", mapfile, obj], args.verbose)
-                validate_mz(binary.read_bytes())
-                validate_dos_map(mapfile.read_text())
+                image = binary.read_bytes()
+                validate_mz(image)
+                segments = validate_dos_map(mapfile.read_text())
+                if segments["stack"][0] != struct.unpack_from("<H", image, 14)[0] * 16:
+                    raise ValueError("DOS header stack does not match the linker map")
             else:
                 # zmac chooses its output format by suffix; .cim is the flat
                 # load image, with no leading 0x100 bytes or transport header.
