@@ -125,6 +125,23 @@ def validate_dos_map(contents):
     return segments
 
 
+def validate_omf(data):
+    """Reject NASM's 32-bit OMF extension when a native segment overflows."""
+    position = 0
+    while position < len(data):
+        if position + 3 > len(data):
+            raise ValueError("truncated DOS OMF record header")
+        kind, length = struct.unpack_from("<BH", data, position)
+        end = position + 3 + length
+        if not length or end > len(data):
+            raise ValueError("truncated DOS OMF record body")
+        if kind in (0x99, 0xa1, 0xa3):  # SEGDEF32, LEDATA32, LIDATA32
+            raise ValueError("DOS native segment exceeds the 64 KiB 16-bit OMF limit")
+        position = end
+    if not position:
+        raise ValueError("DOS assembler emitted an empty object")
+
+
 def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", nargs="?", type=Path)
@@ -176,6 +193,7 @@ def main(argv=None):
             if args.target == "msdos":
                 obj, mapfile = work / "program.obj", work / "program.map"
                 run([args.nasm, "-f", "obj", "-o", obj, assembly], args.verbose)
+                validate_omf(obj.read_bytes())
                 run([ROOT / "bin/djlink", "-o", binary, "-m", mapfile, obj], args.verbose)
                 image = binary.read_bytes()
                 validate_mz(image)

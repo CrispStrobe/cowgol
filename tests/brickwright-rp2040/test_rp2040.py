@@ -203,6 +203,19 @@ class RP2040Tests(unittest.TestCase):
                 self.assertEqual(output.read_bytes(), b"previous executable")
                 self.assertEqual(manifest.read_text(), "previous manifest\n")
 
+    def test_source_output_aliases_are_rejected_without_modifying_source(self):
+        text = 'include "cowgol.coh"; print("preserve me");\n'
+        source = self.source(text)
+        alias = self.work / "source alias.cow"
+        alias.symlink_to(source)
+        for destination in (source, alias):
+            for emit in ("elf", "bin", "c"):
+                with self.subTest(destination=destination, emit=emit):
+                    self.compile(source, "--emit", emit, output=destination, success=False)
+                    self.assertEqual(source.read_text(), text)
+            self.compile(source, "--image-json", destination, success=False)
+            self.assertEqual(source.read_text(), text)
+
     def test_exported_c_compiles_without_runtime_include_paths(self):
         source, _ = self.compile(ROOT / "examples/helloworld.cow", "--emit", "c")
         self.assertNotIn('#include "cowgol.h"', source.read_text())
