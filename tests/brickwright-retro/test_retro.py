@@ -6,6 +6,8 @@ Missing dependencies are errors, so CI cannot silently skip qualification.
 """
 
 import importlib.util
+from contextlib import redirect_stderr
+import io
 import json
 import os
 from pathlib import Path
@@ -14,6 +16,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -196,6 +199,79 @@ if ArgvNext() != nil then bw_print_text("unexpected argument"); end if;
                     self.assertIn("transient program area", process.stderr)
                 self.assertEqual(output.read_bytes(), original)
                 self.assertEqual(self.execute(target, output), "retained\n")
+
+    def test_cpm_authoritative_top_checks_live_bytes_with_real_dead_tail(self):
+        for target in (target for target in TARGETS if target != "msdos"):
+            with self.subTest(target=target):
+                z80 = target == "cpmz80"
+                # This valid forward conditional shrinks on later zmac
+                # passes. The actual assembler retains 15 stale tail bytes;
+                # do not fabricate or append bytes to the assembled image.
+                text = ("\torg 100h\n\t" + ("ld" if z80 else "lxi") + " sp, TOP+128\n"
+                        + "\t" + ("jp" if z80 else "jmp") + " done\n"
+                        + "\tif tail_flag\n\tnop\n\telse\n\tdefs 16, 0\n\tendif\n"
+                        + "tail_flag equ 1\ndone:\n\t" + ("ld" if z80 else "mvi") + " c, 2\n"
+                        + "\t" + ("ld" if z80 else "mvi") + " e, 84\n\tcall 5\n\trst 0\n"
+                        + "TOP:\nws equ TOP+128\nLOMEM equ ws+0\n\tend\n")
+                assembly = self.work / (target + ".asm")
+                image = self.work / (target + ".cim")
+                assembly.write_text(text)
+                result = subprocess.run([str(ROOT / "bin/zmac"), "-j", "-m", "-l",
+                                         "-z" if z80 else "-8", "-o", str(image), str(assembly)],
+                                        capture_output=True, text=True, check=True, timeout=15)
+                top = RETRO.parse_top(result.stdout)
+                data = image.read_bytes()
+                live_bytes = top - 0x100
+                self.assertGreater(live_bytes, 3)
+                self.assertGreater(len(data), live_bytes)
+                self.assertEqual(self.execute(target, image), "T")
+                for complete in (data, data[:-1], data[:live_bytes]):
+                    self.assertEqual(RETRO.validate_cpm(complete, text, expected_top=top)["entryAddress"], 0x100)
+                # Exercise the authoritative listing path used by the CLI,
+                # not only validate_cpm's older file-length fallback.
+                for truncated in (data[:3], data[:live_bytes - 1]):
+                    with self.assertRaisesRegex(ValueError, "TOP"):
+                        RETRO.validate_cpm(truncated, text, expected_top=top)
+                for invalid_top in (-1, 0x100, 0x102, 0x100 + len(data) + 1, 0xe400, 0x10000):
+                    with self.subTest(top=invalid_top), self.assertRaisesRegex(ValueError, "TOP"):
+                        RETRO.validate_cpm(data, text, expected_top=invalid_top)
+                with self.assertRaisesRegex(ValueError, "startup stack"):
+                    RETRO.validate_cpm(data, text, expected_top=top - 1)
+                with self.assertRaisesRegex(ValueError, "transient program area"):
+                    RETRO.validate_cpm(data, text.replace("LOMEM equ ws+0", "LOMEM equ ws+256"),
+                                       0x200, expected_top=top)
+
+    def test_cpm_top_listing_requires_one_complete_hex_symbol(self):
+        self.assertEqual(RETRO.parse_top("Symbol Table:\nTOP\t1cF4 \r\nws = 1d74\n"), 0x1cf4)
+        for listing in ("", "top invalid\n", "top -1\n", "top 0x123\n", "top\n123\n",
+                        "top 123 extra\n", "top 123\ntop 124\n"):
+            with self.subTest(listing=listing), self.assertRaisesRegex(ValueError, "TOP"):
+                RETRO.parse_top(listing)
+
+    def test_cpm_truncated_assembler_output_preserves_published_files(self):
+        actual_run = subprocess.run
+
+        def truncate_after_real_assembly(command, *args, **kwargs):
+            result = actual_run(command, *args, **kwargs)
+            if Path(command[0]).name == "zmac" and result.returncode == 0:
+                image = Path(command[command.index("-o") + 1])
+                image.write_bytes(image.read_bytes()[:3])
+            return result
+
+        for target in (target for target in TARGETS if target != "msdos"):
+            for emit in ("binary", "asm"):
+                with self.subTest(target=target, emit=emit):
+                    output, _ = self.compile(target, PREFIX + 'bw_print_text("retained");', "--emit", emit)
+                    original = output.read_bytes()
+                    errors = io.StringIO()
+                    # Run the actual compiler and assembler. Inject a short
+                    # write only after zmac has returned its genuine listing.
+                    with patch.object(RETRO.subprocess, "run", side_effect=truncate_after_real_assembly), redirect_stderr(errors):
+                        status = RETRO.main([str(self.work / "main.cow"), "--target", target,
+                                             "--no-build", "--emit", emit, "-o", str(output)])
+                    self.assertEqual(status, 1)
+                    self.assertIn("TOP", errors.getvalue())
+                    self.assertEqual(output.read_bytes(), original)
 
     def test_invalid_target_and_tpa_are_rejected(self):
         for options in (("--target", "../outside"), ("--target", "cpm8080", "--tpa-end", "0x10000"),

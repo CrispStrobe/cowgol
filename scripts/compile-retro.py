@@ -52,7 +52,7 @@ def parse_top(listing):
     highest generated address, which is not always the live code end). The
     startup SP is derived from TOP, so TOP is the authoritative bound.
     """
-    matches = re.findall(r"(?mi)^top\s+([0-9a-f]+)\s*$", listing)
+    matches = re.findall(r"(?mi)^top[ \t]+([0-9a-f]+)[ \t]*\r?$", listing)
     if len(matches) != 1:
         raise ValueError("cannot determine TOP from the zmac listing")
     return int(matches[0], 16)
@@ -78,9 +78,13 @@ def validate_cpm(data, assembly, tpa_end=0xe400, expected_top=None):
     stack_top = int.from_bytes(data[1:3], "little")
     if expected_top is None:
         # Unit-test/backwards-compatible path: assume TOP is the file end.
-        if stack_top != 0x100 + len(data) + 128:
-            raise ValueError("CP/M startup stack does not match the image at 0x100")
-    elif stack_top != expected_top + 128:
+        expected_top = 0x100 + len(data)
+    # TOP describes the live code, not the bytes physically present in the
+    # file. A dead assembler tail is allowed, but every byte before TOP must
+    # exist; matching SP alone would also accept a three-byte truncated image.
+    if not isinstance(expected_top, int) or not 0x103 <= expected_top <= 0x100 + len(data):
+        raise ValueError("CP/M TOP is outside the complete loaded image")
+    if stack_top != expected_top + 128:
         raise ValueError("CP/M startup stack does not match the image at 0x100")
     workspace_end = stack_top + int(layout[0][1])
     # Leave an aligned free-block header even when malloc.coh is included.
