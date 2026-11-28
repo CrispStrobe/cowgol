@@ -1,0 +1,123 @@
+# Cowgol WebAssembly targets
+
+The WebAssembly driver produces a standalone **wasm32 command module** from
+Cowgol's checked-in C bootstrap and Emscripten. There are two target profiles:
+
+| Target ID | Driver profile | Host contract | CI artifact path |
+| --- | --- | --- | --- |
+| `wasm32-wasi` | `wasi` | WASI Preview 1 console and exit; the two Brickwright print callbacks are implemented in C | `dist/brickwright/wasm32-wasi/` |
+| `wasm32-brickwright` | `brickwright` | WASI Preview 1 plus the program's used typed `brickwright.coh` host callbacks | `dist/brickwright/wasm32-brickwright/` |
+
+Both paths produce real `.wasm` binaries, without an Emscripten JavaScript
+loader. They execute through the WebAssembly engine in the dedicated GitHub
+Actions job. This is the C backend compiled to WebAssembly; it is not a new
+Cowgol-native instruction-selection backend or a browser UI integration.
+
+## Build
+
+Install a C compiler, Python 3, and Emscripten. CI pins the official emsdk to
+commit `0b3bcbc3b005cbb811d48e497eabcc6846d43001`, version `3.1.64`.
+The compiler executable can be selected through `--emcc` or `EMCC`, and the
+host bootstrap compiler through `--bootstrap-cc` or `HOSTCC`.
+
+```sh
+python3 scripts/compile-wasm.py examples/helloworld.cow \
+  --profile wasi -o dist/brickwright/wasm32-wasi/hello.wasm
+
+python3 scripts/compile-wasm.py examples/brickwright/embedded-console.cow \
+  --profile wasi -o dist/brickwright/wasm32-wasi/embedded-console.wasm
+
+python3 scripts/compile-wasm.py examples/brickwright/canvas-circuit.cow \
+  --profile brickwright \
+  -o dist/brickwright/wasm32-brickwright/canvas-circuit.wasm
+```
+
+Source-local headers and explicit `-I` directories retain the existing C
+driver's precedence. The driver adds `rt/cgen-wasm` before the generic runtime
+so allocation lengths are checked before conversion from Cowgol's 64-bit
+`intptr` to wasm32 `size_t`. A failed frontend, compiler, linker or module
+contract check leaves an existing output unchanged.
+
+## Module and memory contract
+
+The module exports `memory` and `_start`. Instantiate a new module instance
+for every program run, provide the imported functions, and invoke `_start`
+exactly once using a WASI command runner. There is no reactor or resumable
+scheduler API. Empty command-line arguments are intentional, as in the
+embedded-console profile.
+
+Linear memory defaults to **16 MiB**, with equal minimum and maximum. It cannot
+grow. `--memory-size` selects a multiple of 64 KiB between 256 KiB and 2 GiB.
+`--stack-size` defaults to 64 KiB and must be a multiple of 16 bytes. The linker
+refuses programs whose static storage and stack do not fit. The driver checks
+the emitted module's imports, memory limits and required exports before
+publishing it.
+
+`--ram-size` defaults to 64 KiB and controls the Cowgol `LOMEM`/`HIMEM` arena;
+it does **not** separately bound libc allocation. `malloc.coh` uses the C
+allocator within the fixed total linear-memory limit. Requests exceeding the
+configured module memory are rejected before integer narrowing, and allocation
+failure returns `nil` from `RawAlloc` or exits with error from `Alloc`.
+The linear-memory bound does not substitute for a program-specific stack
+analysis or an execution-time limit.
+
+## Brickwright host ABI
+
+Every callback is imported from the module namespace `brickwright`, using
+its existing C symbol as the import name, for example
+`brickwright.cowgol_bw_digital_write`. The complete signatures are in
+[rt/cgen/brickwright-wasm.h](../rt/cgen/brickwright-wasm.h), matching
+[rt/cgen/brickwright.h](../rt/cgen/brickwright.h).
+
+All numeric arguments and results are signed WebAssembly `i32`. Text parameters
+are wasm32 offsets into the exported `memory`, pointing to NUL-terminated
+UTF-8 bytes. Read the string during the callback and copy it if retaining it.
+Missing callbacks fail WebAssembly instantiation. Only callbacks reachable
+from the compiled program are imported.
+
+Canvas, circuit and turtle calls keep their existing meanings. In particular,
+the host owns pin numbering, analog values, clock and turtle state. `bw_delay`
+is a synchronous host callback: this target does not supply Asyncify,
+coroutines, or an asynchronous browser delay implementation.
+
+Standard Cowgol `print`, input, and program exit use
+`wasi_snapshot_preview1`. A browser embedding must provide the required WASI
+Preview 1 functions as well as its Brickwright callbacks; merely supplying the
+graphics callbacks is insufficient. The driver rejects unexpected namespaces
+or unresolved arbitrary C functions instead of accepting accidental host
+dependencies.
+
+For a concrete host implementation, the execution oracle
+[tests/brickwright-wasm/run.mjs](../tests/brickwright-wasm/run.mjs) uses Node's
+WASI runner, decodes guest strings with bounds checks, records all 28 typed
+callbacks, and verifies that memory growth is refused. It is a test host,
+not the Brickwright application adapter.
+
+## Validation and CI
+
+```sh
+python3 -m unittest discover -s tests/brickwright-wasm -p test_wasm.py -v
+```
+
+The dedicated `Brickwright WebAssembly` workflow runs on relevant pushes and
+pull requests and supports manual dispatch. It requires the tools instead of
+silently skipping tests. The suite compiles and executes:
+
+- Hello World and the embedded-console arrays/pointers/signed-arithmetic sample.
+- All canvas, circuit, turtle and print callbacks with exact argument/result
+  checks, including negative coordinates and guest text.
+- Allocation reuse, zeroed allocations, and oversized 64-bit allocation
+  requests that must not narrow to a small successful allocation.
+- A smaller fixed memory configuration, process failure status, missing
+  callbacks, and out-of-bounds guest memory traps.
+- The upstream casts, conditionals, signed division and 32-bit shift fixtures.
+
+It also checks invalid memory settings, source errors and unknown host imports.
+Successful CI uploads `cowgol-wasm32-targets` with the two target directories
+listed above. Existing C, AVR and native 65C02 CI remains independent.
+
+## Toolchain references
+
+- [Emscripten standalone WebAssembly](https://github.com/emscripten-core/emscripten/wiki/WebAssembly-Standalone)
+- [Emscripten compiler settings](https://emscripten.org/docs/tools_reference/settings_reference.html)
+- [Node WASI command interface](https://nodejs.org/api/wasi.html)
