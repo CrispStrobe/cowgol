@@ -9,6 +9,7 @@ doc/brickwright.md. A failed build leaves an existing output untouched.
 import argparse
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -53,7 +54,7 @@ def main(argv=None):
     args = parse_args(argv)
     try:
         if not args.no_build:
-            run(["make", *TARGETS], args.verbose, ROOT)
+            run([os.environ.get("MAKE") or ("gmake" if shutil.which("gmake") else "make"), *TARGETS], args.verbose, ROOT)
         if args.build_only:
             return 0
         source, output = args.source.resolve(), args.output.resolve()

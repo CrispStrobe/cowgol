@@ -11,11 +11,21 @@ import json
 import os
 from pathlib import Path
 import shlex
+import shutil
 import struct
 import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def _first_tool(*names, default):
+    for name in names:
+        if shutil.which(name):
+            return name
+    return default
+
+
 RUNTIME = ROOT / "rt/riscv32"
 ORIGIN = 0x1000
 RAM_END = 0x400000
@@ -99,8 +109,10 @@ def parse_args(argv=None):
     parser.add_argument("--build-dir", type=Path, default=ROOT / ".obj/brickwright")
     parser.add_argument("--bootstrap-only", action="store_true")
     parser.add_argument("--bootstrap-cc", default=os.environ.get("HOSTCC", "cc"))
-    parser.add_argument("--cc", default=os.environ.get("RISCV_CC", "riscv64-unknown-elf-gcc"))
-    parser.add_argument("--objcopy", default=os.environ.get("RISCV_OBJCOPY", "riscv64-unknown-elf-objcopy"))
+    parser.add_argument("--cc", default=os.environ.get("RISCV_CC") or _first_tool(
+        "riscv64-unknown-elf-gcc", "riscv64-elf-gcc", default="riscv64-unknown-elf-gcc"))
+    parser.add_argument("--objcopy", default=os.environ.get("RISCV_OBJCOPY") or _first_tool(
+        "riscv64-unknown-elf-objcopy", "riscv64-elf-objcopy", default="riscv64-unknown-elf-objcopy"))
     parser.add_argument("-I", "--include", type=Path, action="append", default=[])
     parser.add_argument("--ram-size", type=lambda value: int(value, 0), default=65536,
                         help="allocation arena bytes; default 65536")

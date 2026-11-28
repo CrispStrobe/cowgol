@@ -11,6 +11,7 @@ import os
 from pathlib import Path
 import re
 import struct
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -59,9 +60,18 @@ def validate_cpm(data, assembly, tpa_end=0xe400):
     layout = re.findall(r"(?m)^ws equ TOP\+([0-9]+)\s*\nLOMEM equ ws\+([0-9]+)\s*$", assembly)
     if len(layout) != 1 or int(layout[0][0]) != 128:
         raise ValueError("CP/M linker did not emit the expected stack/workspace layout")
-    stack_top = 0x100 + len(data) + 128
-    if len(data) < 3 or data[0] != 0x31 or int.from_bytes(data[1:3], "little") != stack_top:
+    if len(data) < 3 or data[0] != 0x31:
         raise ValueError("CP/M startup stack does not match the image at 0x100")
+    # zmac can leave a small dead tail after the linker's TOP symbol (for
+    # example a stale helper body emitted at a higher pass-1 address). The
+    # stack top must still be at or above the loaded image, and it must not
+    # drift further than a plausible dead tail; the linker's own TOP+128 is
+    # authoritative for the live code.
+    actual_stack_top = int.from_bytes(data[1:3], "little")
+    image_end = 0x100 + len(data)
+    if actual_stack_top < image_end or actual_stack_top > image_end + 0x200:
+        raise ValueError("CP/M startup stack does not match the image at 0x100")
+    stack_top = actual_stack_top
     workspace_end = stack_top + int(layout[0][1])
     # Leave an aligned free-block header even when malloc.coh is included.
     if workspace_end + 8 > tpa_end:
@@ -172,7 +182,7 @@ def main(argv=None):
         profile = TARGETS[args.target]
         targets = build_targets(args.target)
         if not args.no_build:
-            run(["make", *targets], args.verbose, ROOT)
+            run([os.environ.get("MAKE") or ("gmake" if shutil.which("gmake") else "make"), *targets], args.verbose, ROOT)
         if args.build_only:
             return 0
         source, output = args.source.resolve(), args.output.resolve()

@@ -12,6 +12,7 @@ import json
 import os
 from pathlib import Path
 import shlex
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -119,7 +120,7 @@ def parse_args(argv=None):
     parser.add_argument("--bootstrap-only", action="store_true", help="build/cache the three compiler tools")
     parser.add_argument("--build-dir", type=Path, default=ROOT / ".obj/brickwright")
     parser.add_argument("--bootstrap-cc", default=os.environ.get("HOSTCC", "cc"))
-    parser.add_argument("--cc", default=os.environ.get("CC", "cc"))
+    parser.add_argument("--cc", default=None, help="C compiler (AVR profiles default to avr-gcc when available)")
     parser.add_argument("-I", "--include", action="append", type=Path, default=[])
     parser.add_argument("--host-source", action="append", type=Path, default=[])
     parser.add_argument("--cflag", action="append", default=[], help="additional C option (use --cflag=-DNAME)")
@@ -132,6 +133,11 @@ def parse_args(argv=None):
     parser.add_argument("--ram-size", type=lambda value: int(value, 0), help="runtime arena bytes, multiple of eight")
     parser.add_argument("--verbose", action="store_true")
     args = parser.parse_args(argv)
+    if args.cc is None:
+        if args.profile in AVR_PROFILES and shutil.which("avr-gcc"):
+            args.cc = "avr-gcc"
+        else:
+            args.cc = os.environ.get("CC", "cc")
     if args.profile == "embedded-console":
         args.with_brickwright = True
         args.no_posix = True
