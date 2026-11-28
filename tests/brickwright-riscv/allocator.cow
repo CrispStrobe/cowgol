@@ -22,8 +22,11 @@ Free(nil);
 
 # Neither an oversized request nor a 64-to-32-bit wrap may allocate.
 if RawAlloc(128) != nil then ExitWithError(); end if;
-var huge: intptr := 0xffffffff;
-huge := huge + 1;
+# The bootstrap sign-extends its 32-bit literal 0xffffffff. Construct 2^32
+# from positive representable operands, and verify its high word explicitly.
+var huge: intptr := 65536;
+huge := huge * huge;
+if (huge >> 32) != 1 then ExitWithError(); end if;
 if RawAlloc(huge) != nil then ExitWithError(); end if;
 huge := ~0 as intptr;
 if RawAlloc(huge) != nil then ExitWithError(); end if;
