@@ -121,3 +121,53 @@ listed above. Existing C, AVR and native 65C02 CI remains independent.
 - [Emscripten standalone WebAssembly](https://github.com/emscripten-core/emscripten/wiki/WebAssembly-Standalone)
 - [Emscripten compiler settings](https://emscripten.org/docs/tools_reference/settings_reference.html)
 - [Node WASI command interface](https://nodejs.org/api/wasi.html)
+
+## Run the compiler itself in WebAssembly
+
+A separate `wasm-tools` target makes the compiler available to the browser,
+a web worker, or Node. It builds the three **cgen bootstrap tools** as modular
+ES modules with their own virtual filesystems:
+
+```sh
+python3 scripts/build-wasm-tools.py -o dist/brickwright/wasm-tools
+```
+
+The output contains `cowfe.mjs/.wasm`, `cowbe.mjs/.wasm`,
+`cowlink.mjs/.wasm`, the `cowgol.mjs` host adapter, `runtime.json`, and
+the runtime license. Each tool has a fixed 64 MiB linear-memory limit and a
+1 MiB stack by default; the build driver accepts explicit memory/stack limits.
+
+Browser usage with the adjacent assets served from the same directory:
+
+```js
+import { compileCowgol } from './wasm-tools/cowgol.mjs';
+
+const result = await compileCowgol(
+  'include "cowgol.coh"; print("Hello from the browser!\\n");'
+);
+console.log(result.c);
+```
+
+The adapter creates a fresh compiler instance for every stage and request,
+populates its MEMFS runtime headers and project files, runs
+`cowfe → cowbe → cowlink`, and returns generated C plus diagnostics.
+No native filesystem mount or compiler server is required for these stages.
+Run it inside a web worker if compilation must not block the browser UI.
+
+Optional `filename` and `files` parameters support source-local includes.
+Project paths must stay inside the virtual `/work` directory.
+The optional `runtime` and `loadWasm(name)` providers let Node or an existing
+asset manager provide already loaded runtime JSON and binary bytes instead
+of browser fetches. Compilation failures are `CowgolCompileError` objects
+containing `stage`, `status`, and `diagnostics`.
+
+These tools **produce C**. Converting their output to an application WASM
+module still requires Emscripten, or the existing Brickwright compiler
+service. They do not embed a complete C compiler.
+
+The `compiler-tools` CI job builds and uploads
+`dist/brickwright/wasm-tools/` as `cowgol-wasm-compiler-tools`.
+Its Node test runs the actual WASM compiler pipeline with virtual include
+files, then compiles the emitted C with the host C compiler and executes two
+programs with exact expected output. It also verifies frontend failure
+propagation, path validation, and successful compilation after a failure.
