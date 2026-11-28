@@ -34,6 +34,13 @@ integration and new main ancestry. The additional documentation branch points
 to the same finalized PR #5 head. All 44 original non-master SHA records
 still match the earlier audit; no historical ref was changed.
 
+A parallel documentation integration subsequently appeared on
+`feat/embedded-main-integration-20261128` at
+`2a9a5c150ad410e94c4e75c6e1b6949703e16e47`. Its expanded SDK and STC89
+instructions, troubleshooting, and license guidance are incorporated while
+retaining this qualification record. That merge also preserves its ancestry;
+all 16 feature heads in the resulting 61-branch inventory are included.
+
 ## Additional board scope
 
 | Public build path | Concrete target | Implementation |
@@ -112,7 +119,7 @@ checked as well as platform versions, and generated firmware metadata records
 the resolved package versions used by the real build.
 
 Real local SDK feature cross-tests and canonical public make paths have also
-passed for micro:bit v2, PyBadge, and ESP8266. Their exported packages passed
+passed for micro:bit v2, PyBadge, ESP8266, and STM32. Their exported packages passed
 manifest checks. Independent micro:bit inspection matched the ELF load bytes
 against Intel HEX and checked vectors and stack; PyBadge inspection matched
 the application BIN against its allocated ELF sections and confirmed the
