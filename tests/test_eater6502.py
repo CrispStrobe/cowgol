@@ -108,6 +108,23 @@ class Eater6502Tests(unittest.TestCase):
         self.assertEqual(result["runs"][0]["text"], ">Z\n")
         self.assertEqual(result["runs"][0]["status"], 0)
 
+    def test_parameter_transfer_boundaries(self):
+        def parameters(count):
+            return ', '.join(f'a{i}: int32' for i in range(count))
+        prefix = 'include "cowgol.coh"; include "brickwright.coh";\n'
+        code = prefix + 'sub many(' + parameters(32) + ') is\n'
+        code += 'bw_print_number(a0); bw_print_number(a31); end sub;\n'
+        code += 'many(' + ', '.join(str(i + 1) for i in range(32)) + ');\n'
+        output, _, _ = self.compile(code)
+        self.assertEqual(self.execute(output)["runs"][0]["text"], '1\n32\n')
+        original = output.read_bytes()
+        for signature in ('sub many(' + parameters(33) + ')',
+                          'sub many(): (' + parameters(33) + ')'):
+            with self.subTest(signature=signature):
+                output, _, result = self.compile(prefix + signature + ' is end sub;', success=False)
+                self.assertIn('arguments exceed 128 bytes', result.stderr)
+                self.assertEqual(output.read_bytes(), original)
+
     def test_invalid_gpio_is_an_explicit_runtime_failure(self):
         for call in ("bw_pin_mode(0, 2);", "bw_digital_write(16, 1);", "bw_digital_toggle(-1);"):
             with self.subTest(call=call):

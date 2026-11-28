@@ -257,6 +257,11 @@ programs. The assembler label file exposes `eater_zp_end`,
 `eater_code_end`, `eater_reset`, `eater_irq` and `eater_halt` for independent
 artifact checks. Ordinary Cowgol pointers and inline assembly can still access
 arbitrary machine addresses; this memory layout is not a memory-safety model.
+The ROM backend limits each subroutine's complete input list and output list
+to 128 bytes each. Larger lists are rejected because the inherited 6502 ABI's
+8-bit parameter-transfer loops cannot handle them reliably. The hardware
+stack is 256 bytes; this argument bound does not prove arbitrary call-depth or
+inline-assembly stack usage safe. Cowgol does not support recursion.
 
 `cowgol.coh` provides serial `print_char`/`get_char`, common printing,
 `MemSet` and the memory bounds used by `malloc.coh`. The ACIA is configured

@@ -993,6 +993,34 @@ $endif
 
 gen STARTSUB() uses all
 {
+    $ifdef ARCH_ROM
+        # The native 6502 ABI transfers parameters through the hardware
+        # stack with 8-bit index loops. In particular, a descending BPL
+        # loop cannot safely transfer an arbitrary 8-bit-sized group.
+        # Bound each complete argument/result list, also covering groups
+        # split across the zero-page and ordinary workspaces.
+        var parameter_bytes: uint16 := 0;
+        var parameter_index: uint8 := 0;
+        while parameter_index < current_subr.num_input_parameters loop
+            var parameter := GetInputParameter(current_subr, parameter_index);
+            parameter_bytes := parameter_bytes + (parameter.width as uint16);
+            parameter_index := parameter_index + 1;
+        end loop;
+        if parameter_bytes > 128 then
+            SimpleError("65C02 ROM input arguments exceed 128 bytes");
+        end if;
+        parameter_bytes := 0;
+        parameter_index := 0;
+        while parameter_index < current_subr.num_output_parameters loop
+            parameter := GetOutputParameter(current_subr, parameter_index);
+            parameter_bytes := parameter_bytes + (parameter.width as uint16);
+            parameter_index := parameter_index + 1;
+        end loop;
+        if parameter_bytes > 128 then
+            SimpleError("65C02 ROM output arguments exceed 128 bytes");
+        end if;
+    $endif
+
     current_subr.arch := InternalAlloc(@bytesof ArchSubroutine) as [ArchSubroutine];
     current_subr.arch.end_label := AllocPLabel();
     current_subr.arch.rts_label := AllocPLabel();
