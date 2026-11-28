@@ -108,6 +108,40 @@ class Eater6502Tests(unittest.TestCase):
         self.assertEqual(result["runs"][0]["text"], ">Z\n")
         self.assertEqual(result["runs"][0]["status"], 0)
 
+    def test_interface_sentinels_in_mutable_function_tables(self):
+        output, _, _ = self.compile('''include "cowgol.coh"; include "brickwright.coh";
+interface Operation(value: uint16): (result: uint16);
+sub Increment implements Operation is result := value + 7; end sub;
+var operations: Operation[] := {Operation, Increment, Operation};
+if operations[0] != Operation then ExitWithError(); end if;
+if operations[1] == Operation then ExitWithError(); end if;
+if operations[2] != Operation then ExitWithError(); end if;
+bw_print_number((operations[1])(505) as int32);
+operations[0] := Increment;
+bw_print_number((operations[0])(1017) as int32);
+''')
+        result = self.execute(output, runs=2)
+        self.assertEqual([run["text"] for run in result["runs"]], ["512\n1024\n"] * 2)
+        self.assertTrue(all(run["status"] == 0 for run in result["runs"]))
+
+    def test_indirect_16bit_multiply_divide_and_remainder(self):
+        # Exercise both a stored pointer and a pointer returned on the operand
+        # stack. High bytes must survive loads through A before the helper call.
+        output, _, _ = self.compile('''include "cowgol.coh"; include "brickwright.coh";
+var values: uint16[] := {0x1234, 0x0123};
+sub Pick(index: uint8): (ptr: [uint16]) is ptr := &values[index]; end sub;
+var ptr := &values[0];
+bw_print_number((7 * [ptr]) as int32);
+bw_print_number((32767 / [Pick(1)]) as int32);
+bw_print_number((32767 % [Pick(1)]) as int32);
+values[1] := 0x0101;
+bw_print_number((32767 / [Pick(1)]) as int32);
+bw_print_number((32767 % [Pick(1)]) as int32);
+''')
+        result = self.execute(output)
+        self.assertEqual(result["runs"][0]["text"], "32620\n112\n175\n127\n128\n")
+        self.assertEqual(result["runs"][0]["status"], 0)
+
     def test_parameter_transfer_boundaries(self):
         def parameters(count):
             return ', '.join(f'a{i}: int32' for i in range(count))

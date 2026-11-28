@@ -83,6 +83,33 @@ class STC89ExecutionTests(unittest.TestCase):
         self.assertEqual(self.board["numericABI"], "cgen-64")
         self.assertEqual(self.board["memory"]["stack"]["reserved"], 128)
 
+    def test_empty_program_has_a_linkable_workspace(self):
+        # No include or globals: the C backend must emit valid storage even
+        # when the Cowgol linker has no live workspace to allocate.
+        result = self.execute("")
+        self.assertEqual((result["status"], result["serial"]), (0, ""))
+
+    def test_empty_initializers_keep_zero_size_and_neighboring_data(self):
+        cases = (
+            "var empty: uint8[] := {};",
+            "var empty: [uint8][] := {};",
+            "record Empty is end record; var empty: Empty := {};",
+        )
+        for declaration in cases:
+            with self.subTest(declaration=declaration):
+                result = self.execute('''include "cowgol.coh";
+var leading: uint16[] := {0x1234};
+''' + declaration + '''
+var following: uint16[] := {0x0123, 0xabcd};
+if @bytesof empty != 0 then ExitWithError(); end if;
+if leading[0] != 0x1234 then ExitWithError(); end if;
+if following[0] != 0x0123 then ExitWithError(); end if;
+if following[1] != 0xabcd then ExitWithError(); end if;
+print("empty initializers"); print_nl();
+''')
+                self.assertEqual((result["status"], result["serial"]),
+                                 (0, "empty initializers\n"))
+
     def test_code_pointers_in_initialized_records_and_mutable_arrays(self):
         result = self.execute('''include "cowgol.coh"; include "brickwright.coh";
 record Message is
