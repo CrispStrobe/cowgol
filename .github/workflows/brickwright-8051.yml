@@ -17,6 +17,8 @@ jobs:
   stc89c52rc:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    env:
+      COWGOL_REQUIRE_8051: '1'
     steps:
       - uses: actions/checkout@v4
       - name: Install SDCC and the 8051 simulator
@@ -24,9 +26,9 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y sdcc sdcc-ucsim
       - name: Check driver and Intel HEX validation
-        run: python3 -m unittest discover -s tests -p test_8051.py -v
+        run: python3 tests/test_8051.py -v
       - name: Compile and execute real 8051 programs
-        run: python3 -m unittest discover -s tests/8051 -p test_8051_execution.py -v
+        run: python3 tests/8051/test_8051_execution.py -v
       - name: Build the published STC89 target path
         run: make brickwright/stc89c52rc
       - name: Verify artifact hashes

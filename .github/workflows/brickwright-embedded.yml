@@ -24,7 +24,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Execute portable runtime and driver tests
-        run: python3 -m unittest discover -s tests -p test_embedded.py -v
+        run: python3 tests/test_embedded.py -v
       - id: matrix
         run: echo "value=$(python3 scripts/build-brickwright.py --matrix --workflow brickwright-embedded.yml)" >> "$GITHUB_OUTPUT"
 
@@ -53,7 +53,7 @@ jobs:
       - name: Cross-compile regression programs for this board
         env:
           COWGOL_EMBEDDED_BOARD: ${{ matrix.target }}
-        run: python3 -m unittest discover -s tests -p test_embedded_cross.py -v
+        run: python3 tests/test_embedded_cross.py -v
       - name: Build the published target path
         run: make brickwright/${{ matrix.target }}
       - name: Verify artifact hashes
