@@ -44,8 +44,10 @@ def build(entry, output_root):
     with tempfile.TemporaryDirectory(prefix="." + entry["id"] + "-", dir=output_root) as directory:
         work = Path(directory)
         source = ROOT / entry["source"]
-        command = [sys.executable, ROOT / entry["driver"], source]
         kind = entry["kind"]
+        command = [sys.executable, ROOT / entry["driver"]]
+        if kind != "wasm-tools":
+            command.append(source)
         if kind in ("cgen", "avr"):
             command += ["--profile", entry["profile"]]
             c_name = next(name for name in entry["files"] if name.endswith(".c"))
@@ -62,12 +64,19 @@ def build(entry, output_root):
             run(command + ["--no-build", "--emit", "asm", "-o", work / "program.asm"])
         elif kind == "riscv32":
             run(command + ["-o", work / "program.elf", "--image-json", work / "program.image.json"])
-            run([os.environ.get("RISCV_OBJCOPY", "riscv64-unknown-elf-objcopy"), "-O", "binary",
-                 work / "program.elf", work / "program.bin"])
+            run(command + ["--emit", "bin", "-o", work / "program.bin"])
+            run(command + ["--emit", "c", "-o", work / "program.c"])
         elif kind == "wasm":
             run(command + ["--profile", entry["profile"], "-o", work / "program.wasm"])
+        elif kind == "wasm-tools":
+            run(command + ["--output-dir", work])
         else:
             raise ValueError(f"unsupported build kind: {kind}")
+        (work / "COPYING").write_bytes((ROOT / "COPYING").read_bytes())
+        for original, name in entry.get("copyFiles", {}).items():
+            if name not in entry["files"] or Path(name).name != name:
+                raise ValueError("copy destination is not a declared artifact")
+            (work / name).write_bytes((ROOT / original).read_bytes())
         revision = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True)
         metadata = {
             "schemaVersion": 1, "target": entry["id"], "buildPath": entry["buildPath"],

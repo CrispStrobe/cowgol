@@ -9,6 +9,10 @@ native Cowgol code generator.
 make brickwright/list
 make brickwright/arduino-nano
 make brickwright/eater6502
+make brickwright/riscv32
+make brickwright/wasm32-wasi
+make brickwright/wasm32-brickwright
+make brickwright/wasm-tools
 
 # Equivalent interface; safe to invoke outside the repository working directory.
 python3 scripts/build-brickwright.py --target cgen-console
@@ -34,6 +38,10 @@ array defines IDs, sources, drivers, make paths, output filenames and CI workflo
 | `brickwright/arduino-nano` | `dist/brickwright/arduino-nano/` | `program.elf`, `program.hex`, `program.c` | AVR GCC, avr-libc, AVR binutils |
 | `brickwright/atmega168p` | `dist/brickwright/atmega168p/` | `program.elf`, `program.hex`, `program.c` | AVR GCC, avr-libc, AVR binutils |
 | `brickwright/eater6502` | `dist/brickwright/eater6502/` | `program.bin`, `program.asm`, `program.labels` | Native Cowgol build dependencies and 64tass |
+| `brickwright/riscv32` | `dist/brickwright/riscv32/` | ELF, binary, generated C, load manifest, startup and linker script | Bare-metal RISC-V GCC and binutils |
+| `brickwright/wasm32-wasi` | `dist/brickwright/wasm32-wasi/` | `program.wasm` for the console example | Emscripten 3.1.64 |
+| `brickwright/wasm32-brickwright` | `dist/brickwright/wasm32-brickwright/` | `program.wasm` exercising the complete typed host ABI | Emscripten 3.1.64 |
+| `brickwright/wasm-tools` | `dist/brickwright/wasm-tools/` | Three `.mjs`/`.wasm` compiler pairs, `cowgol.mjs`, `runtime.json` | Emscripten 3.1.64 |
 
 The `brickwright/` goals bypass the legacy build graph, so a host C build does
 not require Ninja, Lua or cross assemblers. Invoke these goals separately from
@@ -44,9 +52,15 @@ On Ubuntu 24.04:
 ```sh
 sudo apt-get install build-essential python3 make
 sudo apt-get install gcc-avr avr-libc binutils-avr
+sudo apt-get install gcc-riscv64-unknown-elf binutils-riscv64-unknown-elf
 # Also needed for the Eater native backend:
 sudo apt-get install ninja-build lua5.4 bison flex gpp moreutils libfl-dev libreadline-dev 64tass
 ```
+
+For WebAssembly, activate Emscripten 3.1.64 as described in the
+[WASM guide](brickwright-wasm.md). Application modules and compiler tools are
+separate deliverables: the tools run Cowgol compilation in browsers/workers/Node
+and emit C. They do not embed a C-to-WASM compiler.
 
 The artifact builder accepts `AVR_GCC`, `AVR_OBJCOPY` and `RISCV_OBJCOPY`
 overrides for tool locations. The target drivers expose their own compiler
@@ -82,13 +96,20 @@ measured GPIO delays run in the pinned avr8js 0.21.1 oracle.
 ## GitHub Actions
 
 [Brickwright target artifacts](../.github/workflows/brickwright-targets.yml)
-builds each catalogued target path in its own matrix job and uploads
+builds the host, AVR and Eater paths in separate matrix jobs and uploads
 `cowgol-<target>` artifacts. Missing outputs fail the job. Host executables are
 also run and checked against expected output.
 [Brickwright C bridge](../.github/workflows/brickwright.yml) retains real host,
 Eater and AVR execution suites. The
 [legacy cross-build workflow](../.github/workflows/ccpp.yml) still runs the
 complete upstream build and native regression paths on Ubuntu 24.04.
+
+The [RV32 workflow](../.github/workflows/brickwright-riscv.yml) executes native
+RV32 programs on the pinned Brickwright CPU before publishing `cowgol-riscv32`.
+The [WebAssembly workflow](../.github/workflows/brickwright-wasm.yml) executes
+WASI and typed-callback modules, and drives the actual WASM compiler pipeline
+before publishing the application and compiler-tool artifacts. All use the
+same `make brickwright/<target>` paths and artifact manifest format.
 
 These workflows run on pull requests, pushes to `main`/`master`, and manual
 dispatch. Per-workflow concurrency cancels superseded PR runs. Uploading a

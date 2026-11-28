@@ -5,7 +5,6 @@ on:
     branches:
       - master
       - main
-      - 'feat/brickwright-*'
   pull_request:
   workflow_dispatch:
 
@@ -40,17 +39,10 @@ jobs:
         env:
           BW_BOARD_ROOT: test-deps/bw-board
         run: python3 -m unittest discover -s tests/brickwright-riscv -p test_riscv.py -v
-      - name: Build distributable RV32 examples
-        run: |
-          mkdir -p .obj/brickwright-targets/riscv32
-          python3 scripts/compile-riscv.py examples/brickwright/embedded-console.cow --image-json .obj/brickwright-targets/riscv32/embedded-console.json -o .obj/brickwright-targets/riscv32/embedded-console.elf
-          python3 scripts/compile-riscv.py examples/brickwright/embedded-console.cow --emit bin -o .obj/brickwright-targets/riscv32/embedded-console.bin
-          python3 scripts/compile-riscv.py examples/brickwright/embedded-console.cow --emit c -o .obj/brickwright-targets/riscv32/embedded-console.c
-          cp COPYING .obj/brickwright-targets/riscv32/COPYING
-          cp rt/riscv32/LICENSE.startup .obj/brickwright-targets/riscv32/LICENSE.startup
-          sha256sum .obj/brickwright-targets/riscv32/embedded-console.* > .obj/brickwright-targets/riscv32/SHA256SUMS
+      - name: Build the published RV32 target path
+        run: make brickwright/riscv32
       - uses: actions/upload-artifact@v4
         with:
-          name: cowgol-brickwright-riscv32
-          path: .obj/brickwright-targets/riscv32/
+          name: cowgol-riscv32
+          path: dist/brickwright/riscv32/
           if-no-files-found: error

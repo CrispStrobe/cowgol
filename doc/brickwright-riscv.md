@@ -129,9 +129,10 @@ allocation exhaustion, full-arena reuse, coalescing and 64-bit length refusal;
 stack overlap refusal; invalid ELF rejection; missing callbacks; output
 preservation; standalone C export; and bootstrap cache reuse.
 
-The artifact is **`cowgol-brickwright-riscv32`**, built from
-`.obj/brickwright-targets/riscv32/`. It contains the console example as ELF,
-raw binary and generated C, its load JSON, SHA-256 checksums and runtime notices.
+The artifact is **`cowgol-riscv32`**, built from
+`dist/brickwright/riscv32/`. It contains the console example as ELF,
+raw binary and generated C, its load JSON, startup and linker script,
+a manifest with SHA-256 hashes, and runtime notices.
 Successful machine execution is software qualification of this console target.
 It does not establish a physical RISC-V board port, a Linux platform, GPIO
 bindings, or an updated Brickwright application/hosted-service deployment.
@@ -145,3 +146,11 @@ which already provides the companion service's RV32 ECALL contract.
 `rt/riscv32/LICENSE.startup`. The new freestanding C runtime and allocator are
 BSD-2-Clause. This avoids depending on the service runtime's picolibc-specific
 stdio structure while preserving the machine's write and exit ABI.
+
+## Shared CI artifact path
+
+`make brickwright/riscv32` publishes `dist/brickwright/riscv32/` with
+`program.elf`, `program.bin`, `program.c`, `program.image.json`, `start.S`,
+`console.ld` and both runtime licenses. `manifest.json` records the source
+revision and hashes. The RV32 workflow builds this same path after execution
+tests and uploads it as `cowgol-riscv32`.

@@ -2,30 +2,13 @@ name: Brickwright WebAssembly
 
 on:
   push:
-    paths:
-      - 'bootstrap/**'
-      - 'rt/cgen/**'
-      - 'rt/cgen-wasm/**'
-      - 'rt/*.coh'
-      - 'scripts/compile.py'
-      - 'scripts/compile-wasm.py'
-      - 'scripts/build-wasm-tools.py'
-      - 'tests/**'
-      - 'examples/**'
-      - '.github/workflows/brickwright-wasm.yml'
+    branches: [main, master]
   pull_request:
-    paths:
-      - 'bootstrap/**'
-      - 'rt/cgen/**'
-      - 'rt/cgen-wasm/**'
-      - 'rt/*.coh'
-      - 'scripts/compile.py'
-      - 'scripts/compile-wasm.py'
-      - 'scripts/build-wasm-tools.py'
-      - 'tests/**'
-      - 'examples/**'
-      - '.github/workflows/brickwright-wasm.yml'
   workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -55,13 +38,11 @@ jobs:
           source .deps/emsdk/emsdk_env.sh
           export PATH="$(dirname "$NODE22"):$PATH"
           python3 -m unittest discover -s tests/brickwright-wasm -p test_wasm.py -v
-      - name: Build distributable target paths
+      - name: Build the published application target paths
         shell: bash
         run: |
           source .deps/emsdk/emsdk_env.sh
-          python3 scripts/compile-wasm.py examples/helloworld.cow --profile wasi -o dist/brickwright/wasm32-wasi/hello.wasm
-          python3 scripts/compile-wasm.py examples/brickwright/embedded-console.cow --profile wasi -o dist/brickwright/wasm32-wasi/embedded-console.wasm
-          python3 scripts/compile-wasm.py examples/brickwright/canvas-circuit.cow --profile brickwright -o dist/brickwright/wasm32-brickwright/canvas-circuit.wasm
+          make brickwright/wasm32-wasi brickwright/wasm32-brickwright
       - uses: actions/upload-artifact@v4
         with:
           name: cowgol-wasm32-targets
@@ -91,7 +72,7 @@ jobs:
         shell: bash
         run: |
           source .deps/emsdk/emsdk_env.sh
-          python3 scripts/build-wasm-tools.py -o dist/brickwright/wasm-tools
+          make brickwright/wasm-tools
       - name: Compile through WASM virtual filesystems and execute generated programs
         run: |
           node --no-warnings tests/brickwright-wasm/test_compiler_tools.mjs dist/brickwright/wasm-tools .obj/wasm-tools-test

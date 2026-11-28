@@ -171,3 +171,12 @@ Its Node test runs the actual WASM compiler pipeline with virtual include
 files, then compiles the emitted C with the host C compiler and executes two
 programs with exact expected output. It also verifies frontend failure
 propagation, path validation, and successful compilation after a failure.
+
+## Shared CI artifact paths
+
+The common artifact builder provides `make brickwright/wasm32-wasi`,
+`make brickwright/wasm32-brickwright` and `make brickwright/wasm-tools`.
+Application outputs are `dist/brickwright/<target>/program.wasm`; compiler
+tool outputs are under `dist/brickwright/wasm-tools/`. Every directory includes
+`manifest.json` with the source revision and hashes plus the Cowgol license.
+The WebAssembly workflow invokes these same paths after the relevant checks.

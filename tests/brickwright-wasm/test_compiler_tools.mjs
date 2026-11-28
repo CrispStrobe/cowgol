@@ -36,6 +36,11 @@ await assert.rejects(
   () => compileCowgol('include "cowgol.coh";', { ...options, filename: '../escape.cow' }),
   /relative paths without traversal/
 );
+// User-selected source paths must not collide with internal compiler outputs.
+const collision = await compileCowgol('include "cowgol.coh"; print("isolated\\n");', {
+  ...options, filename: 'program.cob', files: { 'program.coo/notes.txt': 'project file' },
+});
+assert(collision.c.includes('cmain'));
 // A failed compiler instance must not poison the next request.
 const recovered = await compileCowgol('include "cowgol.coh"; print("recovered\\n");', options);
 assert(recovered.c.includes('cmain'));

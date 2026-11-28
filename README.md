@@ -3,7 +3,11 @@ Cowgol 2.0
 
 This fork also provides a [Brickwright integration guide](doc/brickwright.md),
 a dependency-light Cowgol-to-C driver, a native Eater 65C02 ROM target,
+a bounded RV32IMAC console runtime, WebAssembly application and compiler-tool builds,
 and a typed canvas/circuit/turtle host ABI.
+[Build paths and CI artifacts](doc/brickwright-builds.md) are listed by
+`make brickwright/list`; for example, `make brickwright/arduino-nano`,
+`make brickwright/riscv32` or `make brickwright/wasm32-brickwright`.
 For a quick host build: `python3 scripts/compile.py examples/helloworld.cow -o .obj/hello`.
 
 
