@@ -174,6 +174,52 @@ validation; no bundled WebAssembly compiler is provided. `cmain()` uses static w
 reentrant. Threading, scheduling, reset and interrupts belong to the host.
 Big-endian C hosts remain unsupported and fail at compile time.
 
+### ATmega328P / Arduino Uno C profile
+
+`--profile arduino-uno` supplies an actual ATmega328P runtime through cgen and
+AVR GCC. It is fixed to a **16 MHz Uno**, with USART0 at **9600 baud, 8N1**.
+The profile builds a complete AVR ELF locally; convert its flash sections to
+Intel HEX for the existing Brickwright AVR loader:
+
+```sh
+python3 scripts/compile.py examples/brickwright/arduino-uno.cow \
+  --profile arduino-uno --cc avr-gcc -o .obj/uno.elf
+avr-objcopy -j .text -j .data -O ihex .obj/uno.elf .obj/uno.hex
+```
+
+`--emit c` exports the complete target source. For that exported source, the
+consumer must preserve the profile's AVR GCC flags and memory limits; the
+driver and companion service apply them automatically for native output.
+
+| Resource | Qualified contract |
+| --- | --- |
+| Flash | `$0000–$7DFF` (32256 bytes); upper 512 bytes remain available for the Uno bootloader |
+| SRAM | `$0100–$08FF`; linker limits all static storage to `$0100–$06FF` |
+| Heap | Fixed 512-byte static arena inside that static storage; avr-libc `calloc`/`free` cannot use the stack gap |
+| C stack | Upper 512 bytes, `$0700–$08FF`, reserved by the linker |
+| Serial | USART0, 9600 baud, 8N1; digital pins 0 and 1 are reserved |
+| GPIO | Pins 2–13 are D2–D13; pins 14–19 are A0–A5 used digitally |
+
+`bw_pin_mode` supports `0` input, `1` output and `2` input with pull-up.
+`bw_digital_write`, `bw_digital_read` and `bw_digital_toggle` use the three
+AVR GPIO banks. Toggle changes `PORT`, the output latch, even when an input
+is externally held low. Unsupported pins and modes print a diagnostic and
+stop with failure status. `print_char`, `get_char` and the portable `bw_print_*`
+calls use the real USART. Exit waits for the final serial byte to complete.
+
+Startup initializes `.data` and `.bss`, configures the UART, binds the allocator
+to the arena, and calls `cmain`. Empty process arguments are supported. Native
+Cowgol arrays, records, pointers, nested calls and integer arithmetic are
+exercised by the AVR execution tests. Allocation requests are checked before
+AVR's 16-bit `size_t` can truncate the requested length. Allocation metadata
+also occupies the arena, so one 512-byte request correctly fails.
+
+Waits/clocks, analog/PWM, graphics and file I/O have no binding. This profile
+does not qualify other AVR chips, board clocks or Arduino cores. The static
+stack reservation is finite and does not prove arbitrary pointer writes or
+call depth safe. The execution tests check the observed stack use and run
+from deliberately nonzero SRAM; physical boards remain unverified.
+
 The compiler's object sizes and static workspace offsets are still 16-bit,
 even when cgen runs on a 64-bit host. Array lengths must fit 0..65535; array
 storage/stride, records, individual frames and combined call workspaces must

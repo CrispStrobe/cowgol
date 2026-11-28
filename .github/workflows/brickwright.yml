@@ -34,3 +34,20 @@ jobs:
         env:
           BW_BOARD_ROOT: ${{ github.workspace }}/test-deps/bw-board
         run: python3 -m unittest discover -s tests -p test_eater6502.py -v
+  arduino-uno:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install AVR compiler and independent execution oracle
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-avr avr-libc binutils-avr
+          npm install --no-save --ignore-scripts --no-audit --no-fund avr8js@0.21.1
+      - name: Compile and execute actual ATmega328P programs
+        env:
+          AVR8JS_ROOT: ${{ github.workspace }}/node_modules/avr8js
+        run: python3 -m unittest discover -s tests -p test_avr.py -v
