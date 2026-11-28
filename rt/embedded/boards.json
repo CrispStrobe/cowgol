@@ -156,7 +156,7 @@
         "audio"
       ],
       "name": "STM32F103C8T6 Blue Pill (64 KiB)",
-      "platform": "ststm32@19.2.0",
+      "platform": "ststm32@19.5.0",
       "board": "bluepill_f103c8",
       "mcu": "stm32f103c8t6",
       "machine": 40,
@@ -220,7 +220,7 @@
         45
       ],
       "sources": [
-        "https://github.com/platformio/platform-ststm32/blob/v19.2.0/boards/bluepill_f103c8.json"
+        "https://github.com/platformio/platform-ststm32/blob/v19.5.0/boards/bluepill_f103c8.json"
       ]
     },
     "pybadge": {

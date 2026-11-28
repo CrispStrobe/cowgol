@@ -12,7 +12,7 @@ linker layout, interrupts, serial transport, and the hardware upload tools.
 | --- | --- | --- | --- |
 | `microbit-v2` | BBC micro:bit v2, nRF52833 | `nordicnrf52@10.9.0` | Intel HEX |
 | `esp8266` | NodeMCU 1.0 / ESP-12E, 4 MiB flash | `espressif8266@4.2.1` | ESP8266 BIN at flash offset zero |
-| `stm32` | STM32F103C8T6 Blue Pill, 64 KiB flash | `ststm32@19.2.0` | BIN at `0x08000000` |
+| `stm32` | STM32F103C8T6 Blue Pill, 64 KiB flash | `ststm32@19.5.0` | BIN at `0x08000000` |
 | `pybadge` | Adafruit PyBadge M4 Express, SAMD51J19A | `atmelsam@8.3.0` | BIN at `0x4000`, retaining its existing bootloader |
 | `esp32` | ESP32 Dev Module / WROOM-32, 4 MiB flash | `espressif32@6.12.0` | Application, bootloader, partition table, and boot-app images |
 | `esp32-c3` | ESP32-C3-DevKitM-1, 4 MiB flash | `espressif32@6.12.0` | Complete ESP32-C3 flash set |
@@ -274,8 +274,8 @@ waveforms, external GPIO, and watchdog behavior require board testing.
 
 - [Pinned Nordic micro:bit board manifest](https://github.com/platformio/platform-nordicnrf52/blob/v10.9.0/boards/bbcmicrobit_v2.json)
   and [nRF5 micro:bit v2 variant](https://github.com/sandeepmistry/arduino-nRF5/tree/master/variants/BBCmicrobitV2).
-- [Pinned STM32 board manifest](https://github.com/platformio/platform-ststm32/blob/v19.2.0/boards/bluepill_f103c8.json)
-  and [Core 2.10.1 Blue Pill variant](https://github.com/stm32duino/Arduino_Core_STM32/blob/2.10.1/variants/STM32F1xx/F103C8T_F103CB(T-U)/variant_PILL_F103Cx.h).
+- [Pinned STM32 board manifest](https://github.com/platformio/platform-ststm32/blob/v19.5.0/boards/bluepill_f103c8.json)
+  and [Core 2.12.0 Blue Pill variant](https://github.com/stm32duino/Arduino_Core_STM32/blob/2.12.0/variants/STM32F1xx/F103C8T_F103CB(T-U)/variant_PILL_F103Cx.h).
 - [Pinned PyBadge board manifest](https://github.com/platformio/platform-atmelsam/blob/v8.3.0/boards/adafruit_pybadge_m4.json)
   and [Adafruit PyBadge pin variant](https://github.com/adafruit/ArduinoCore-samd/tree/master/variants/pybadge_m4).
 - [Pinned ESP8266 board manifest](https://github.com/platformio/platform-espressif8266/blob/v4.2.1/boards/nodemcuv2.json).
