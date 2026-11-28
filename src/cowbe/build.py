@@ -7,6 +7,7 @@ ARCHS = [
     "6303",
     "6502",
     "65c02",
+    "65c02-rom",
     "65c02-tiny",
     "68000",
     "80386",
@@ -23,6 +24,7 @@ ARCHS = [
 
 extras = {
     "65c02": ["src/cowbe/arch6502.cow.ng"],
+    "65c02-rom": ["src/cowbe/arch6502.cow.ng"],
     "65c02-tiny": ["src/cowbe/arch6502.cow.ng"],
     "pdp11-rt11": ["src/cowbe/archpdp11.cow.ng"],
 }

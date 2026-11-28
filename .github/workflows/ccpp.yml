@@ -4,7 +4,9 @@ on: [push, pull_request]
 
 jobs:
   build-linux:
-    runs-on: ubuntu-latest
+    # The Atari MiNT PPA publishes binutils for Noble, not every new LTS.
+    # https://ppa.launchpadcontent.net/vriviere/ppa/ubuntu/dists/noble/
+    runs-on: ubuntu-24.04
     steps:
     - uses: actions/checkout@v1
     - name: apt update
@@ -12,7 +14,7 @@ jobs:
     - name: add-apt-repository
       run: sudo add-apt-repository ppa:vriviere/ppa -y
     - name: apt
-      run: sudo apt install moreutils lua5.1 libz80ex-dev flex libbsd-dev libreadline-dev bison binutils-arm-linux-gnueabihf binutils-i686-linux-gnu binutils-powerpc-linux-gnu binutils-m68k-atari-mint binutils-m68k-linux-gnu qemu-user gpp 64tass libfl-dev nasm
+      run: sudo apt install -y moreutils lua5.1 libz80ex-dev flex libbsd-dev libreadline-dev bison binutils-arm-linux-gnueabihf binutils-i686-linux-gnu binutils-powerpc-linux-gnu binutils-m68k-atari-mint binutils-m68k-linux-gnu qemu-user gpp 64tass libfl-dev nasm
     - name: make
       run: make -j$(nproc)
 

@@ -1,0 +1,116 @@
+# cgen-only Brickwright canvas and circuit ABI. Include cowgol.coh first.
+# Scalar values use int32 so the pseudocode bridge has one numeric contract.
+# The host implements cowgol_bw_*; see brickwright.h and doc/brickwright.md.
+
+sub bw_pin_mode(pin: int32, mode: int32) is
+    @asm "cowgol_bw_pin_mode((int32_t)", pin, ", (int32_t)", mode, ");";
+end sub;
+
+sub bw_digital_write(pin: int32, value: int32) is
+    @asm "cowgol_bw_digital_write((int32_t)", pin, ", (int32_t)", value, ");";
+end sub;
+
+sub bw_digital_read(pin: int32): (value: int32) is
+    @asm value, " = cowgol_bw_digital_read((int32_t)", pin, ");";
+end sub;
+
+sub bw_analog_write(pin: int32, value: int32) is
+    @asm "cowgol_bw_analog_write((int32_t)", pin, ", (int32_t)", value, ");";
+end sub;
+
+sub bw_analog_read(pin: int32): (value: int32) is
+    @asm value, " = cowgol_bw_analog_read((int32_t)", pin, ");";
+end sub;
+
+sub bw_delay(milliseconds: int32) is
+    @asm "cowgol_bw_delay((int32_t)", milliseconds, ");";
+end sub;
+
+sub bw_millis(): (value: int32) is
+    @asm value, " = cowgol_bw_millis();";
+end sub;
+
+sub bw_canvas_clear(colour: int32) is
+    @asm "cowgol_bw_canvas_clear((int32_t)", colour, ");";
+end sub;
+
+sub bw_canvas_pixel(x: int32, y: int32, colour: int32) is
+    @asm "cowgol_bw_canvas_pixel((int32_t)", x, ", (int32_t)", y, ", (int32_t)", colour, ");";
+end sub;
+
+sub bw_canvas_line(x1: int32, y1: int32, x2: int32, y2: int32, colour: int32) is
+    @asm "cowgol_bw_canvas_line((int32_t)", x1, ", (int32_t)", y1, ", (int32_t)", x2, ", (int32_t)", y2, ", (int32_t)", colour, ");";
+end sub;
+
+sub bw_canvas_rect(x: int32, y: int32, width: int32, height: int32, colour: int32, filled: int32) is
+    @asm "cowgol_bw_canvas_rect((int32_t)", x, ", (int32_t)", y, ", (int32_t)", width, ", (int32_t)", height, ", (int32_t)", colour, ", (int32_t)", filled, ");";
+end sub;
+
+sub bw_canvas_circle(x: int32, y: int32, radius: int32, colour: int32, filled: int32) is
+    @asm "cowgol_bw_canvas_circle((int32_t)", x, ", (int32_t)", y, ", (int32_t)", radius, ", (int32_t)", colour, ", (int32_t)", filled, ");";
+end sub;
+
+sub bw_canvas_text(x: int32, y: int32, text: [uint8], colour: int32) is
+    @asm "cowgol_bw_canvas_text((int32_t)", x, ", (int32_t)", y, ", (const char*)(intptr_t)", text, ", (int32_t)", colour, ");";
+end sub;
+
+sub bw_canvas_present() is
+    @asm "cowgol_bw_canvas_present();";
+end sub;
+
+# Turtle state and console operations are also provided by the host.
+sub bw_digital_toggle(pin: int32) is
+    @asm "cowgol_bw_digital_toggle((int32_t)", pin, ");";
+end sub;
+
+sub bw_go_to(x: int32, y: int32) is
+    @asm "cowgol_bw_go_to((int32_t)", x, ", (int32_t)", y, ");";
+end sub;
+
+sub bw_pen_down() is
+    @asm "cowgol_bw_pen_down();";
+end sub;
+
+sub bw_pen_up() is
+    @asm "cowgol_bw_pen_up();";
+end sub;
+
+sub bw_pen_colour(colour: int32) is
+    @asm "cowgol_bw_pen_colour((int32_t)", colour, ");";
+end sub;
+
+sub bw_pen_size(size: int32) is
+    @asm "cowgol_bw_pen_size((int32_t)", size, ");";
+end sub;
+
+sub bw_move(steps: int32) is
+    @asm "cowgol_bw_move((int32_t)", steps, ");";
+end sub;
+
+sub bw_turn(degrees: int32) is
+    @asm "cowgol_bw_turn((int32_t)", degrees, ");";
+end sub;
+
+sub bw_point_direction(degrees: int32) is
+    @asm "cowgol_bw_point_direction((int32_t)", degrees, ");";
+end sub;
+
+sub bw_x(): (value: int32) is
+    @asm value, " = cowgol_bw_x();";
+end sub;
+
+sub bw_y(): (value: int32) is
+    @asm value, " = cowgol_bw_y();";
+end sub;
+
+sub bw_direction(): (value: int32) is
+    @asm value, " = cowgol_bw_direction();";
+end sub;
+
+sub bw_print_number(value: int32) is
+    @asm "cowgol_bw_print_number((int32_t)", value, ");";
+end sub;
+
+sub bw_print_text(text: [uint8]) is
+    @asm "cowgol_bw_print_text((const char*)(intptr_t)", text, ");";
+end sub;

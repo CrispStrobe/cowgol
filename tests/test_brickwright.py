@@ -1,0 +1,228 @@
+"""Real cgen compiler/runtime integration tests; requires Python 3 and cc only."""
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+
+ROOT = Path(__file__).resolve().parents[1]
+DRIVER = ROOT / "scripts/compile.py"
+BUILD = ROOT / ".obj/brickwright-tests"
+
+
+class CompilerTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        subprocess.run([sys.executable, str(DRIVER), "--bootstrap-only", "--build-dir", str(BUILD)],
+                       check=True, capture_output=True, text=True)
+
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory(prefix="cowgol test ")
+        self.addCleanup(self.directory.cleanup)
+        self.work = Path(self.directory.name)
+
+    def compile(self, source, *args, success=True):
+        result = subprocess.run([sys.executable, str(DRIVER), str(source), "--build-dir", str(BUILD), *map(str, args)],
+                                capture_output=True, text=True, timeout=30)
+        if success:
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        else:
+            self.assertNotEqual(result.returncode, 0)
+        return result
+
+    def execute(self, path):
+        return subprocess.run([str(path)], capture_output=True, text=True, check=True, timeout=5).stdout
+
+    def test_native_hello_and_paths_with_spaces(self):
+        source = self.work / "hello world.cow"
+        source.write_text((ROOT / "examples/helloworld.cow").read_text())
+        binary = self.work / "hello program"
+        self.compile(source, "-o", binary)
+        self.assertEqual(self.execute(binary), "Hello, world!\n")
+
+    def test_c_export_is_standalone(self):
+        output = self.work / "program.c"
+        binary = self.work / "program"
+        self.compile(ROOT / "examples/helloworld.cow", "--emit", "c", "-o", output)
+        self.assertNotIn('#include "cowgol.h"', output.read_text())
+        subprocess.run(["cc", "-fno-strict-aliasing", "-fwrapv", str(output), "-o", str(binary)],
+                       cwd=self.work, check=True, capture_output=True)
+        self.assertEqual(self.execute(binary), "Hello, world!\n")
+
+    def test_every_canvas_circuit_turtle_and_console_callback(self):
+        binary = self.work / "bridge"
+        self.compile(ROOT / "examples/brickwright/canvas-circuit.cow", "--with-brickwright",
+                     "--host-source", ROOT / "tests/brickwright-host.c", "-o", binary)
+        self.assertEqual(self.execute(binary), (ROOT / "tests/brickwright-host.good").read_text())
+
+    def test_missing_host_callback_is_link_error(self):
+        source = self.work / "missing.cow"
+        source.write_text('include "cowgol.coh"; include "brickwright.coh"; bw_canvas_present();\n')
+        result = self.compile(source, "--with-brickwright", "-o", self.work / "missing", success=False)
+        self.assertIn("cowgol_bw_canvas_present", result.stderr)
+        self.assertFalse((self.work / "missing").exists())
+
+    def test_sb3_creator_generated_loop_and_active_low_fixture(self):
+        binary = self.work / "generated-bridge"
+        self.compile(ROOT / "tests/brickwright-generated.cow", "--with-brickwright",
+                     "--host-source", ROOT / "tests/brickwright-host.c", "-o", binary)
+        self.assertEqual(self.execute(binary),
+                         "mode 13 1\n"
+                         "write 13 0\ntoggle 13 1\nnumber 3\n"
+                         "write 13 0\ntoggle 13 1\nnumber 4\n"
+                         "write 13 0\ntoggle 13 1\nnumber 5\n"
+                         "clear 0\npen_colour 1223476\npen_down\ngoto 30 -20\n"
+                         "move 10\nturn -90\ndelay 25\n")
+
+    def test_embedded_host_controls_entrypoint_and_ram(self):
+        source = self.work / "embedded.cow"
+        source.write_text('include "cowgol.coh"; include "brickwright.coh"; bw_digital_write(13, 1);\n')
+        host = self.work / "host.c"
+        host.write_text('#include "brickwright.h"\n'
+                        'extern void cmain(void);\n'
+                        'static int seen;\n'
+                        'void cowgol_bw_digital_write(int32_t pin, int32_t value) { seen = pin == 13 && value == 1; }\n'
+                        'int main(void) { cmain(); return !seen; }\n')
+        binary = self.work / "embedded"
+        self.compile(source, "--with-brickwright", "--no-main", "--no-posix", "--ram-size", "128",
+                     "--host-source", host, "-o", binary)
+        self.assertEqual(self.execute(binary), "")
+
+    def test_compile_error_preserves_existing_output(self):
+        source = self.work / "broken.cow"
+        source.write_text('include "cowgol.coh"; this is not valid Cowgol;\n')
+        output = self.work / "program.c"
+        output.write_text("existing artifact\n")
+        self.compile(source, "--emit", "c", "-o", output, success=False)
+        self.assertEqual(output.read_text(), "existing artifact\n")
+
+    def test_runtime_integer_and_control_flow_regression(self):
+        # Original upstream fixtures catch accidental cgen arithmetic/ABI drift.
+        for name in ("casts", "conditionals", "shifts-32bit", "divrem-32bit-s"):
+            with self.subTest(name=name):
+                binary = self.work / name
+                self.compile(ROOT / f"tests/{name}.test.cow", "-I", ROOT, "-o", binary)
+                expected = ROOT / f"tests/{name}.good"
+                self.assertEqual(self.execute(binary), expected.read_text())
+
+    def test_cached_bootstrap_is_reused(self):
+        tool = BUILD / "bootstrap/cowfe"
+        before = tool.stat().st_mtime_ns
+        subprocess.run([sys.executable, str(DRIVER), "--bootstrap-only", "--build-dir", str(BUILD)],
+                       check=True, capture_output=True)
+        self.assertEqual(tool.stat().st_mtime_ns, before)
+
+    def test_portable_console_handles_signed_limits_and_text(self):
+        source = self.work / "console.cow"
+        source.write_text('include "cowgol.coh"; include "brickwright-console.coh";\n'
+                          'bw_print_number(-2147483648); bw_print_number(-1);\n'
+                          'bw_print_number(0); bw_print_number(2147483647);\n'
+                          'bw_print_text("Hello from the portable console");\n')
+        binary = self.work / "console"
+        self.compile(source, "-o", binary)
+        self.assertEqual(self.execute(binary),
+                         "-2147483648\n-1\n0\n2147483647\nHello from the portable console\n")
+
+    def test_local_include_takes_precedence_over_common_runtime(self):
+        source = self.work / "console.cow"
+        source.write_text('include "cowgol.coh"; include "brickwright.coh"; bw_print_number(42);\n')
+        # A source-local portable binding must override cgen's external ABI.
+        (self.work / "brickwright.coh").write_text('include "brickwright-console.coh";\n')
+        binary = self.work / "console"
+        self.compile(source, "-o", binary)
+        self.assertEqual(self.execute(binary), "42\n")
+
+    def test_portable_console_refuses_non_console_calls(self):
+        source = self.work / "console.cow"
+        source.write_text('include "cowgol.coh"; include "brickwright-console.coh"; bw_delay(1);\n')
+        result = self.compile(source, "-o", self.work / "console", success=False)
+        self.assertIn("bw_delay", result.stderr)
+
+    def test_bad_ram_size_rejected_before_output(self):
+        output = self.work / "bad.c"
+        result = self.compile(ROOT / "examples/helloworld.cow", "--emit", "c", "--ram-size", "7",
+                              "-o", output, success=False)
+        self.assertIn("positive multiple of eight", result.stderr)
+        self.assertFalse(output.exists())
+
+    def test_embedded_console_profile_runs_native_arrays_pointers_and_division(self):
+        binary = self.work / "embedded-console"
+        self.compile(ROOT / "examples/brickwright/embedded-console.cow",
+                     "--profile", "embedded-console", "-o", binary)
+        # This profile deliberately ignores OS arguments. argv.coh must still
+        # see a properly terminated argv table, rather than dereference NULL+8.
+        result = subprocess.run([str(binary), "ignored"], capture_output=True,
+                                text=True, check=True, timeout=5)
+        self.assertEqual(result.stdout,
+                         "Cowgol embedded console\n-2147483648\n2147483647\n21\nno arguments\n")
+
+    def test_embedded_console_export_is_standalone_and_uses_selected_arena(self):
+        source = self.work / "arena.cow"
+        source.write_text('include "cowgol.coh"; include "brickwright.coh";\n'
+                          'bw_print_number((HIMEM - LOMEM) as int32);\n'
+                          'bw_print_number(-1); bw_print_number(0);\n'
+                          'bw_print_text("001");\n')
+        for size in (None, 128):
+            with self.subTest(size=size):
+                output = self.work / "console.c"
+                binary = self.work / "console"
+                flags = [] if size is None else ["--ram-size", str(size)]
+                self.compile(source, "--profile", "embedded-console", "--emit", "c",
+                             *flags, "-o", output)
+                subprocess.run(["cc", "-fno-strict-aliasing", "-fwrapv", str(output), "-o", str(binary)],
+                               cwd=self.work, check=True, capture_output=True)
+                self.assertEqual(self.execute(binary), f"{size or 65536}\n-1\n0\n001\n")
+
+    def test_embedded_console_keeps_missing_host_operations_as_link_errors(self):
+        source = self.work / "unavailable.cow"
+        source.write_text('include "cowgol.coh"; include "brickwright.coh"; bw_digital_write(1, 1);\n')
+        result = self.compile(source, "--profile", "embedded-console", "-o", self.work / "unavailable", success=False)
+        self.assertIn("cowgol_bw_digital_write", result.stderr)
+        self.assertFalse((self.work / "unavailable").exists())
+
+    def test_no_args_supports_host_entrypoint_without_allocator(self):
+        source = self.work / "no-args.cow"
+        source.write_text('include "cowgol.coh"; include "argv.coh";\n'
+                          'ArgvInit(); if ArgvNext() != nil then ExitWithError(); end if;\n')
+        host = self.work / "host.c"
+        host.write_text('extern void cmain(void); int main(void) { cmain(); return 0; }\n')
+        binary = self.work / "no-args"
+        self.compile(source, "--no-main", "--no-args", "--no-posix", "--ram-size", "128",
+                     "--host-source", host, "-o", binary)
+        self.assertEqual(self.execute(binary), "")
+
+    def test_oversized_arrays_records_and_static_frames_are_refused(self):
+        cases = {
+            "negative extent": 'var a: uint8[-1];',
+            "truncated extent": 'var a: uint8[4160000];',
+            "wide elements": 'var a: uint32[20000];',
+            "nested array stride": 'var a: uint8[256][256];',
+            "combined frame": 'var a: uint8[40000]; var b: uint8[40000];',
+            "record storage": 'record Huge is a: uint8[40000]; b: uint8[40000]; end record;',
+            "inferred array": 'var a: uint64[] := {' + ','.join(['0'] * 8200) + '};',
+        }
+        for name, declaration in cases.items():
+            with self.subTest(name=name):
+                source = self.work / "too-large.cow"
+                source.write_text('include "cowgol.coh";\n' + declaration + '\n')
+                output = self.work / "too-large.c"
+                output.write_text("previous valid artifact\n")
+                result = self.compile(source, "--emit", "c", "-o", output, success=False)
+                self.assertIn("65535", result.stderr)
+                self.assertEqual(output.read_text(), "previous valid artifact\n")
+
+    def test_linker_refuses_combined_call_workspaces_before_they_wrap(self):
+        source = self.work / "nested-workspaces.cow"
+        source.write_text('include "cowgol.coh";\n'
+                          'var outer: uint8[40000];\n'
+                          'sub child() is var inner: uint8[40000];\n'
+                          'MemSet(&inner[0], 2, @bytesof inner); print_i8(inner[0]); end sub;\n'
+                          'MemSet(&outer[0], 1, @bytesof outer); child(); print_i8(outer[0]);\n')
+        result = self.compile(source, "--emit", "c", "-o", self.work / "too-large.c", success=False)
+        self.assertIn("combined static workspace exceeds", result.stderr)
+        self.assertFalse((self.work / "too-large.c").exists())
+
+
+if __name__ == "__main__":
+    unittest.main()

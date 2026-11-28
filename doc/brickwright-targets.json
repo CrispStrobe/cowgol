@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 1,
+  "sourceOfTruth": "src/toolchains.py",
+  "driver": "scripts/compile.py",
+  "driverTargets": [
+    "cgen"
+  ],
+  "driverProfiles": {
+    "host": "Default C host with POSIX headers and command-line arguments",
+    "embedded-console": "Little-endian C host with putchar, no POSIX/argv, 64 KiB default arena; only portable print callbacks",
+    "arduino-uno": "ATmega328P through AVR GCC; fixed 16 MHz, 9600-baud UART, digital GPIO 2..19, blocking millisecond delays and 512-byte bounded arena"
+  },
+  "notes": [
+    "A backend is not a board port; runtime/OS requirements still apply.",
+    "Other upstream native targets are catalogued from source; the Eater ROM target has machine-execution tests in this repository.",
+    "The full Brickwright host ABI is cgen-only; CP/M 8080, CP/M Z80 and DOS provide portable console calls. Eater and the ATmega328P C profile provide console and checked digital calls; only the ATmega328P board profile also provides blocking millisecond delays."
+  ],
+  "targets": [
+    {
+      "id": "cgen",
+      "environment": "Little-endian C host",
+      "frontend": "src/cowfe/archcgen.coh",
+      "backend": "src/cowbe/archcgen.cow.ng",
+      "linker": "src/cowlink/archcgen.coh",
+      "runtime": "rt/cgen",
+      "extension": ".c",
+      "brickwrightHostABI": true,
+      "integrationValidation": "compiled-and-executed-on-linux-host",
+      "brickwrightConsoleSubset": false
+    },
+    {
+      "id": "atmega328p",
+      "environment": "16 MHz ATmega328P / Arduino Uno via cgen and AVR GCC",
+      "frontend": "src/cowfe/archcgen.coh",
+      "backend": "src/cowbe/archcgen.cow.ng",
+      "linker": "src/cowlink/archcgen.coh",
+      "runtime": "rt/cgen/brickwright-avr.h",
+      "extension": ".hex",
+      "brickwrightHostABI": false,
+      "integrationValidation": "compiled-and-executed-on-avr8js-0.21.1",
+      "brickwrightConsoleSubset": true,
+      "brickwrightDigitalSubset": true,
+      "brickwrightBlockingDelay": true,
+      "flashLimit": 32256,
+      "staticSramLimit": 1536,
+      "heapSize": 512,
+      "stackReservation": 512
+    },
+    {
+      "id": "ncpm",
+      "environment": "CP/M 8080",
+      "frontend": "src/cowfe/arch16bit.coh",
+      "backend": "src/cowbe/arch8080.cow.ng",
+      "linker": "src/cowlink/archncpm.coh",
+      "runtime": "rt/cpm",
+      "extension": ".com",
+      "brickwrightHostABI": false,
+      "integrationValidation": "source-present-only",
+      "brickwrightConsoleSubset": true
+    },
+    {
+      "id": "ncpmz",
+      "environment": "CP/M Z80",
+      "frontend": "src/cowfe/arch16bit.coh",
+      "backend": "src/cowbe/archz80.cow.ng",
+      "linker": "src/cowlink/archncpmz.coh",
+      "runtime": "rt/cpmz",
+      "extension": ".com",
+      "brickwrightHostABI": false,
+      "integrationValidation": "source-present-only",
+      "brickwrightConsoleSubset": true
+    },
+    {
+      "id": "eater6502",
+      "environment": "Brickwright EATER6502 1 MHz W65C02, 16 KiB RAM, 32 KiB ROM, VIA and ACIA",
+      "frontend": "src/cowfe/arch6502.coh",
+      "backend": "src/cowbe/arch65c02-rom.cow.ng",
+      "linker": "src/cowlink/archeater6502.coh",
+      "runtime": "rt/eater6502",
+      "extension": ".bin",
+      "brickwrightHostABI": false,
+      "integrationValidation": "compiled-and-executed-on-pinned-bw-board-eater6502",
+      "brickwrightConsoleSubset": true,
+      "brickwrightDigitalSubset": true,
+      "romOrigin": 32768,
+      "romSize": 32768
+    },
+    {
+      "id": "bbct",
+      "environment": "BBC Micro with Tube 65C02 second processor",
+      "frontend": "src/cowfe/arch6502.coh",
+      "backend": "src/cowbe/arch65c02.cow.ng",
+      "linker": "src/cowlink/archbbct.coh",
+      "runtime": "rt/bbct",
+      "extension": ".bin",
+      "brickwrightHostABI": false,
+      "integrationValidation": "source-present-only",
+      "brickwrightConsoleSubset": false
+    },
+    {
+      "id": "bbctiny",
+      "environment": "BBC Micro with Tube 65C02 second processor (compact backend)",
+      "frontend": "src/cowfe/arch6502.coh",
+      "backend": "src/cowbe/arch65c02-tiny.cow.ng",
+      "linker": "src/cowlink/archbbct.coh",
+      "runtime": "rt/bbct",
+      "extension": ".bin",
+      "brickwrightHostABI": false,
+      "integrationValidation": "source-present-only",
+      "brickwrightConsoleSubset": false
+    },
+    {
+      "id": "bbct6502",
+      "environment": "BBC Micro with Tube 6502 second processor",
+      "frontend": "src/cowfe/arch6502.coh",
+      "backend": "src/cowbe/arch6502.cow.ng",
+      "linker": "src/cowlink/archbbct.coh",
+      "runtime": "rt/bbct",
+      "extension": ".bin",
+      "brickwrightHostABI": false,
+      "integrationValidation": "source-present-only",
+      "brickwrightConsoleSubset": false
+    },
+    {
+      "id": "msdos",
+      "environment": "8086 DOS small model",
+      "frontend": "src/cowfe/arch16bit.coh",
+      "backend": "src/cowbe/arch8086.cow.ng",
+      "linker": "src/cowlink/archmsdos.coh",
+      "runtime": "rt/msdos",
+      "extension": ".exe",
+      "brickwrightHostABI": false,
+      "integrationValidation": "source-present-only",
+      "brickwrightConsoleSubset": true
+    },
+    {
+      "id": "fuzix6303",
+      "environment": "6303 Fuzix",
+      "frontend": "src/cowfe/arch16bit.coh",
+      "backend": "src/cowbe/arch6303.cow.ng",
+      "linker": "src/cowlink/archfuzix6303.coh",
+      "runtime": "rt/fuzix6303",
+      "extension": ".exe",
+      "brickwrightHostABI": false,
+      "integrationValidation": "source-present-only",
+      "brickwrightConsoleSubset": false
+    },
+    {
+      "id": "unixv7",
+      "environment": "PDP-11 Unix V7",
+      "frontend": "src/cowfe/archpdp11.coh",
+      "backend": "src/cowbe/archpdp11.cow.ng",
+      "linker": "src/cowlink/archv7unix.coh",
+      "runtime": "rt/unixv7",
+      "extension": ".exe",
+      "brickwrightHostABI": false,
+      "integrationValidation": "source-present-only",
+      "brickwrightConsoleSubset": false
+    },
+    {
+      "id": "bk10dx",
+      "environment": "BK10DX runtime",
+      "frontend": "src/cowfe/archpdp11.coh",
+      "backend": "src/cowbe/archpdp11.cow.ng",
+      "linker": "src/cowlink/archbk10dx.coh",
+      "runtime": "rt/bk10dx",
+      "extension": ".exe",
+      "brickwrightHostABI": false,
+      "integrationValidation": "source-present-only",
+      "brickwrightConsoleSubset": false
+    },
+    {
+      "id": "lx386",
+      "environment": "80386 Linux",
+      "frontend": "src/cowfe/arch80386.coh",
+      "backend": "src/cowbe/arch80386.cow.ng",
+      "linker": "src/cowlink/archlx386.coh",
+      "runtime": "rt/lx386",
+      "extension": ".exe",
+      "brickwrightHostABI": false,
+      "integrationValidation": "source-present-only",
+      "brickwrightConsoleSubset": false
+    },
+    {
+      "id": "lxthumb2",
+      "environment": "ARM Thumb2 Linux",
+      "frontend": "src/cowfe/arch32bita.coh",
+      "backend": "src/cowbe/archthumb2.cow.ng",
+      "linker": "src/cowlink/archlxthumb2.coh",
+      "runtime": "rt/lxthumb2",
+      "extension": ".exe",
+      "brickwrightHostABI": false,
+      "integrationValidation": "source-present-only",
+      "brickwrightConsoleSubset": false
+    },
+    {
+      "id": "lxppc",
+      "environment": "PowerPC Linux",
+      "frontend": "src/cowfe/arch32bita.coh",
+      "backend": "src/cowbe/archpowerpc.cow.ng",
+      "linker": "src/cowlink/archlxppc.coh",
+      "runtime": "rt/lxppc",
+      "extension": ".exe",
+      "brickwrightHostABI": false,
+      "integrationValidation": "source-present-only",
+      "brickwrightConsoleSubset": false
+    },
+    {
+      "id": "lx68k",
+      "environment": "68000 Linux",
+      "frontend": "src/cowfe/arch32bita2.coh",
+      "backend": "src/cowbe/arch68000.cow.ng",
+      "linker": "src/cowlink/archlx68k.coh",
+      "runtime": "rt/lx68k",
+      "extension": ".exe",
+      "brickwrightHostABI": false,
+      "integrationValidation": "source-present-only",
+      "brickwrightConsoleSubset": false
+    },
+    {
+      "id": "ataritos",
+      "environment": "Atari ST TOS",
+      "frontend": "src/cowfe/arch32bita2.coh",
+      "backend": "src/cowbe/arch68000.cow.ng",
+      "linker": "src/cowlink/archataritos.coh",
+      "runtime": "rt/ataritos",
+      "extension": ".tos",
+      "brickwrightHostABI": false,
+      "integrationValidation": "source-present-only",
+      "brickwrightConsoleSubset": false
+    },
+    {
+      "id": "amigacpm",
+      "environment": "Amiga CP/M-68k",
+      "frontend": "src/cowfe/arch32bita2.coh",
+      "backend": "src/cowbe/arch68000.cow.ng",
+      "linker": "src/cowlink/archamigacpm.coh",
+      "runtime": "rt/amigacpm",
+      "extension": ".68k",
+      "brickwrightHostABI": false,
+      "integrationValidation": "source-present-only",
+      "brickwrightConsoleSubset": false
+    }
+  ],
+  "boardDrivers": {
+    "eater6502": "scripts/compile-eater6502.py"
+  }
+}

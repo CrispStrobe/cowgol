@@ -1,0 +1,53 @@
+name: Brickwright C bridge
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  cgen-host:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and execute the Cowgol host bridge tests
+        run: python3 -m unittest discover -s tests -p test_brickwright.py -v
+  eater6502-rom:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: CrispStrobe/bw-board
+          ref: d21d6d8b819263eb08231134b7556efa82289a90
+          path: test-deps/bw-board
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install the native 65C02 cross-compiler dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential ninja-build lua5.4 bison flex gpp moreutils libfl-dev libreadline-dev 64tass
+      - name: Compile and execute actual Eater ROMs
+        env:
+          BW_BOARD_ROOT: ${{ github.workspace }}/test-deps/bw-board
+        run: python3 -m unittest discover -s tests -p test_eater6502.py -v
+  avr-profiles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install AVR compiler and independent execution oracle
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-avr avr-libc binutils-avr
+          npm install --no-save --ignore-scripts --no-audit --no-fund avr8js@0.21.1
+      - name: Compile and execute actual ATmega328P and ATmega168P programs
+        env:
+          AVR8JS_ROOT: ${{ github.workspace }}/node_modules/avr8js
+        run: python3 -m unittest discover -s tests -p test_avr.py -v

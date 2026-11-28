@@ -30,6 +30,7 @@ export(
         "src/cowfe",
         "src/cowlink",
         "src/cowwrap",
+        "rt/eater6502+cowgolcoo",
         "tests",
         "third_party/djlink+djlink-programs",
     ]

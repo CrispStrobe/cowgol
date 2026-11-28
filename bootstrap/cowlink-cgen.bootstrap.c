@@ -1,4 +1,8 @@
 #include "cowgol.h"
+/* Mirrors src/cowlink/graph.coh until this bootstrap is regenerated. */
+static void cowgol_bootstrap_size_error(const char *message) {
+    fputs(message, stderr); fputc('\n', stderr); exit(1);
+}
 static i8 workspace[0x01a8];
 #define ws ((i1*)workspace)
 
@@ -2078,6 +2082,7 @@ void f74_ArchAlignUp(void) {
 	i2 v1108 = *(i2*)(intptr_t)v1107;
 	i2 v1109 = ~v1108;
 	i2 v1110 = v1106&v1109;
+	if (v1110 < v1103) cowgol_bootstrap_size_error("workspace alignment exceeds the 65535-byte compiler limit");
 	i8 v1111 = (i8)(intptr_t)(ws+3300);
 	*(i2*)(intptr_t)v1111 = v1110;
 
@@ -5231,6 +5236,7 @@ c01_0231:;
 	i8 v2468 = ((i8)v2466)<<v2467;
 	i8 v2469 = v2463+v2468;
 	i2 v2470 = *(i2*)(intptr_t)v2469;
+	if ((uint32_t)v2460 + v2470 > 65535) cowgol_bootstrap_size_error("combined static workspace exceeds the 65535-byte compiler limit");
 	i2 v2471 = v2460+v2470;
 	i8 v2472 = (i8)(intptr_t)(ws+3252);
 	*(i2*)(intptr_t)v2472 = v2471;

@@ -1,0 +1,118 @@
+# Brickwright's canonical EATER6502: RAM $0000-$3fff, ROM $8000-$ffff.
+# This is a bare-metal ROM linker, not the BBC Tube memory layout.
+
+const STACK_SIZE := 256;
+var workspaceSize: Size[NUM_WORKSPACES];
+
+sub E_nl() is
+    E_b8('\n');
+end sub;
+
+sub ArchAlignUp(value: Size, alignment: uint8): (newvalue: Size) is
+    newvalue := value;
+end sub;
+
+sub ArchEmitSubRef(subr: [Subroutine]) is
+    E_b8('f');
+    E_u16(subr.id);
+    E_b8('_');
+    E(subr.name);
+end sub;
+
+sub ArchEmitWSRef(wid: uint8, address: Size) is
+    E("ws");
+    E_b8(wid + '0');
+    E_i16(address as int16);
+end sub;
+
+sub ArchEmitHeader(coo: [Coo]) is
+    # Widen before addition so a 16-bit size cannot wrap past the checks.
+    if ((workspaceSize[1] as uint32) + (workspaceSize[3] as uint32)) > 0x100 then
+        SimpleError("EATER6502 zero page workspace exceeds 256 bytes");
+    end if;
+    if ((workspaceSize[0] as uint32) + (workspaceSize[2] as uint32)) > 0x3e00 then
+        SimpleError("EATER6502 static workspace exceeds RAM $0200-$3fff");
+    end if;
+    var subr := subroutines;
+    while subr != nil loop
+        if (subr.state & SUB_USED) != 0 then
+            var wid: uint8 := 0;
+            while wid < NUM_WORKSPACES loop
+                var last := (subr.workspaceAddress[wid] as uint32) + (subr.workspaceSize[wid] as uint32);
+                if last > (workspaceSize[wid] as uint32) then
+                    SimpleError("EATER6502 workspace address overflow");
+                end if;
+                wid := wid + 1;
+            end loop;
+        end if;
+        subr := subr.next;
+    end loop;
+
+    E(".cpu \"65c02\"\n* = $8000\n");
+    sub AliasMacro(srcname: string, destname: string) is
+        E(srcname);
+        E(" .macro\n\t");
+        E(destname);
+        E(" \\@\n\t.endm\n");
+    end sub;
+    AliasMacro("db", ".byte");
+    AliasMacro("dw", ".word");
+    AliasMacro("dl", ".dword");
+    AliasMacro("jra", "bra");
+    AliasMacro("jpl", "bpl");
+    AliasMacro("jmi", "bmi");
+    AliasMacro("jne", "bne");
+    AliasMacro("jeq", "beq");
+    AliasMacro("jcc", "bcc");
+    AliasMacro("jcs", "bcs");
+
+    E("ws1 = 0\nws3 = ws1 + "); E_u16(workspaceSize[1]); E_nl();
+    E("ws0 = $0200\nws2 = ws0 + "); E_u16(workspaceSize[0]); E_nl();
+    E("eater_workspace_end = ws2 + "); E_u16(workspaceSize[2]); E_nl();
+    E("eater_zp_end = ws3 + "); E_u16(workspaceSize[3]); E_nl();
+
+    E("eater_reset:\n\tsei\n\tcld\n\tldx #$ff\n\ttxs\n\tlda #0\n\ttax\n");
+    # Clear all application RAM, leaving the hardware stack alone. No
+    # ordinary workspace is backed by ROM. Cowgol initializes scalar
+    # variables in its main routine after this startup.
+    E("eater_clear:\n\tsta $0000,x\n");
+    var page: uint16 := 0x0200;
+    while page < 0x4000 loop
+        E("\tsta "); E_u16(page); E(",x\n");
+        page := page + 0x100;
+    end loop;
+    E("\tinx\n\tbne eater_clear\n");
+    # The ROM backend keeps writable initialised arrays and return-address
+    # slots in a relocated data section. Copy it before calling Cowgol main.
+    # ZP 0..3 are scratch only during startup, then restored to zero.
+    E("\tlda #<eater_data_load\n\tsta 0\n\tlda #>eater_data_load\n\tsta 1\n");
+    E("\tlda #<eater_workspace_end\n\tsta 2\n\tlda #>eater_workspace_end\n\tsta 3\n\tldy #0\n");
+    E("eater_copy_data:\n\tlda 2\n\tcmp #<LOMEM\n\tbne eater_copy_byte\n");
+    E("\tlda 3\n\tcmp #>LOMEM\n\tbeq eater_copy_done\n");
+    E("eater_copy_byte:\n\tlda (0),y\n\tsta (2),y\n\tinc 0\n\tbne eater_copy_src_ok\n\tinc 1\n");
+    E("eater_copy_src_ok:\n\tinc 2\n\tbne eater_copy_data\n\tinc 3\n\tbra eater_copy_data\n");
+    E("eater_copy_done:\n\tstz 0\n\tstz 1\n\tstz 2\n\tstz 3\n");
+    E("\tstz $6002\n\tstz $6003\n\tstz $6000\n\tstz $6001\n\tstz $600b\n\tstz $600c\n");
+    E("\tlda #$7f\n\tsta $600e\n");
+    # Canonical ACIA: 19200 baud, 8N1, receive/transmit enabled, IRQ disabled.
+    E("\tstz $5001\n\tlda #$0b\n\tsta $5002\n\tlda #$1f\n\tsta $5003\n");
+
+    while coo != nil loop
+        var main := coo.index.subroutines[0];
+        if main != nil then
+            E("\tjsr "); ArchEmitSubRef(main); E_nl();
+        end if;
+        coo := coo.next;
+    end loop;
+    E("\tlda #0\neater_halt:\n\t.byte $db\n\tjmp eater_halt\neater_irq:\n\trti\n");
+end sub;
+
+sub ArchEmitFooter(coo: [Coo]) is
+    E("eater_data_load = *\n.logical eater_workspace_end\n.dsection eater_data\nLOMEM = *\n.here\n");
+    E("eater_data_size = LOMEM - eater_workspace_end\n");
+    E(".cerror LOMEM > $3ff8, \"EATER6502 workspace and initialised data exceed RAM (8 bytes reserved for heap bookkeeping)\"\n");
+    E("eater_code_end = *\n");
+    E(".cerror * < $8000, \"EATER6502 code wrapped past hardware vectors\"\n");
+    E(".cerror * > $fffa, \"EATER6502 code overlaps hardware vectors\"\n");
+    E(".fill $fffa - *, $ea\n.word eater_irq, eater_reset, eater_irq\n.end\n");
+end sub;

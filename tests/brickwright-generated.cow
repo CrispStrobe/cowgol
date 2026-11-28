@@ -1,0 +1,30 @@
+# Cross-repository fixture emitted by sb3-creator generateCowgol().
+# Pseudocode: three integer increments, active-low LED on/toggle, then turtle.
+include "cowgol.coh";
+include "brickwright.coh";
+# @bw-declaration "DEVICE ARDUINO-UNO"
+# @bw-declaration "PIN led = D13 OUTPUT ACTIVE LOW"
+# @bw-target {"isStage":false,"name":"Cow","shape":null}
+# @bw-variable {"id":"bw_v0","name":"n","scope":"global"}
+var bw_v0: int32 := 0;
+bw_pin_mode(13, 1);
+bw_v0 := 2;
+var bw_repeat0: int32 := 3;
+while bw_repeat0 > 0 loop
+    bw_v0 := bw_v0 + 1;
+    if (bw_v0 > 2) then
+        bw_digital_write(13, 0);
+        bw_digital_toggle(13);
+        bw_print_number(bw_v0);
+    else
+        bw_print_text("none");
+    end if;
+    bw_repeat0 := bw_repeat0 - 1;
+end loop;
+bw_canvas_clear(0);
+bw_pen_colour(1223476);
+bw_pen_down();
+bw_go_to(30, -20);
+bw_move(10);
+bw_turn((0 - 90));
+bw_delay(25);

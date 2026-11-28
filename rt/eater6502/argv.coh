@@ -1,0 +1,7 @@
+# Bare-metal ROMs have no command line.
+sub ArgvInit() is
+end sub;
+
+sub ArgvNext(): (arg: [uint8]) is
+    arg := nil;
+end sub;

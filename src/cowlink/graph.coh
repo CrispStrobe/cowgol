@@ -81,8 +81,14 @@ sub PlaceSubroutines(subroutine: [Subroutine]) is
 		var watermark: Size[NUM_WORKSPACES];
 		i := 0;
 		while i != NUM_WORKSPACES loop
+			if (subroutine.workspaceAddress[i] as uint32) + (subroutine.workspaceSize[i] as uint32) > 65535 then
+				SimpleError("combined static workspace exceeds the 65535-byte compiler limit");
+			end if;
 			var w := subroutine.workspaceAddress[i] + subroutine.workspaceSize[i];
 			watermark[i] := ArchAlignUp(w, 8);
+			if watermark[i] < w then
+				SimpleError("workspace alignment exceeds the 65535-byte compiler limit");
+			end if;
 			if w > workspaceSize[i] then
 				workspaceSize[i] := w;
 			end if;

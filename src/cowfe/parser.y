@@ -686,6 +686,9 @@ typeref(S) ::= OPENSQ typeref(S1) CLOSESQ.
 
 typeref(S) ::= typeref(S1) OPENSQ cvalue(C) CLOSESQ.
 {
+	if (C < 0) or (C > 65535) then
+		SimpleError("array length must be between 0 and 65535");
+	end if;
 	S := MakeArrayType(S1, C as uint16);
 }
 
@@ -1196,6 +1199,9 @@ param(R) ::= ID(X) COLON typeref(T).
 statement ::= RECORD recordstart recordinherits IS recordmembers END RECORD.
 {
 	current_type.stride := ArchAlignUp(current_type.width, current_type.alignment);
+	if current_type.stride < current_type.width then
+		SimpleError("record stride exceeds the 65535-byte compiler limit");
+	end if;
 }
 
 recordstart ::= eitherid(S).
@@ -1250,6 +1256,10 @@ recordmember ::= memberid(S) recordat(A) COLON typeref(T) SEMICOLON.
 	S.vardata := InternalAlloc(@bytesof VarSymbol) as [VarSymbol];
 	S.vardata.type := T;
 	ArchInitMember(current_type, S, A);
+	if (S.vardata.offset < A) or
+		((S.vardata.offset as uint32) + (T.width as uint32) > 65535) then
+		SimpleError("record storage exceeds the 65535-byte compiler limit");
+	end if;
 }
 
 %type recordat {Size}
@@ -1331,7 +1341,13 @@ memberid(S) ::= ID(T).
 
 	sub AlignTo(alignment: uint8) is
 		var newoffset := ArchAlignUp(current_global_offset, alignment);
+		if newoffset < current_global_offset then
+			SimpleError("initialiser alignment exceeds the 65535-byte compiler limit");
+		end if;
 		while current_global_offset != newoffset loop
+			if current_offset == 65535 then
+				SimpleError("initialiser storage exceeds the 65535-byte compiler limit");
+			end if;
 			Generate(MidInit(1, 0));
 			current_offset := current_offset + 1;
 			current_global_offset := current_global_offset + 1;
@@ -1440,6 +1456,10 @@ initialiser ::= expression(E).
 	end case;
 	Discard(E);
 
+	if ((current_offset as uint32) + (w as uint32) > 65535) or
+		((current_global_offset as uint32) + (w as uint32) > 65535) then
+		SimpleError("initialiser storage exceeds the 65535-byte compiler limit");
+	end if;
 	current_offset := current_offset + w;
 	current_global_offset := current_global_offset + w;
 }
@@ -1448,6 +1468,9 @@ initialiser ::= startbracedinitialiser(R) initialisers CLOSEBR.
 {
 	CheckEndOfInitialiser();
 
+	if (current_offset as uint32) + (R.old_current_offset as uint32) > 65535 then
+		SimpleError("initialiser storage exceeds the 65535-byte compiler limit");
+	end if;
 	current_offset := current_offset + R.old_current_offset;
 	current_type := R.old_current_type;
 	current_member := R.old_current_member;

@@ -1,0 +1,75 @@
+# Console and digital VIA binding for the canonical EATER6502 configuration.
+# Pins 0..7 are PA0..PA7; 8..15 are PB0..PB7. Mode 0=input, 1=output.
+# Pullups, analog/PWM, canvas and timing have no binding and are not emulated.
+include "brickwright-console.coh";
+
+var bw_eater_latch_a: uint8 := 0;
+var bw_eater_latch_b: uint8 := 0;
+
+sub bw_eater_check_pin(pin: int32) is
+    if (pin < 0) or (pin > 15) then
+        bw_print_text("EATER6502 invalid digital pin");
+        ExitWithError();
+    end if;
+end sub;
+
+sub bw_pin_mode(pin: int32, mode: int32) is
+    bw_eater_check_pin(pin);
+    if (mode != 0) and (mode != 1) then
+        bw_print_text("EATER6502 supports input/output modes only");
+        ExitWithError();
+    end if;
+    var mask: uint8 := 1;
+    mask := mask << ((pin as uint8) & 7);
+    var ddr: [uint8] := 0x6003 as [uint8];
+    if pin >= 8 then ddr := 0x6002 as [uint8]; end if;
+    if mode == 1 then
+        [ddr] := [ddr] | mask;
+    else
+        [ddr] := [ddr] & ~mask;
+    end if;
+end sub;
+
+sub bw_digital_write(pin: int32, value: int32) is
+    bw_eater_check_pin(pin);
+    var mask: uint8 := 1;
+    mask := mask << ((pin as uint8) & 7);
+    if pin < 8 then
+        if value == 0 then
+            bw_eater_latch_a := bw_eater_latch_a & ~mask;
+        else
+            bw_eater_latch_a := bw_eater_latch_a | mask;
+        end if;
+        [0x6001 as [uint8]] := bw_eater_latch_a;
+    else
+        if value == 0 then
+            bw_eater_latch_b := bw_eater_latch_b & ~mask;
+        else
+            bw_eater_latch_b := bw_eater_latch_b | mask;
+        end if;
+        [0x6000 as [uint8]] := bw_eater_latch_b;
+    end if;
+end sub;
+
+sub bw_digital_toggle(pin: int32) is
+    bw_eater_check_pin(pin);
+    var mask: uint8 := 1;
+    mask := mask << ((pin as uint8) & 7);
+    if pin < 8 then
+        bw_eater_latch_a := bw_eater_latch_a ^ mask;
+        [0x6001 as [uint8]] := bw_eater_latch_a;
+    else
+        bw_eater_latch_b := bw_eater_latch_b ^ mask;
+        [0x6000 as [uint8]] := bw_eater_latch_b;
+    end if;
+end sub;
+
+sub bw_digital_read(pin: int32): (value: int32) is
+    bw_eater_check_pin(pin);
+    var mask: uint8 := 1;
+    mask := mask << ((pin as uint8) & 7);
+    var port: [uint8] := 0x6001 as [uint8];
+    if pin >= 8 then port := 0x6000 as [uint8]; end if;
+    value := 0;
+    if ([port] & mask) != 0 then value := 1; end if;
+end sub;

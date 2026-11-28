@@ -1,6 +1,11 @@
 Cowgol 2.0
 ==========
 
+This fork also provides a [Brickwright integration guide](doc/brickwright.md),
+a dependency-light Cowgol-to-C driver, a native Eater 65C02 ROM target,
+and a typed canvas/circuit/turtle host ABI.
+For a quick host build: `python3 scripts/compile.py examples/helloworld.cow -o .obj/hello`.
+
 
 What?
 -----

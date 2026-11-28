@@ -210,6 +210,10 @@ def toolchain(
 
 TOOLCHAINS = []
 
+# Compile-only board targets are kept out of TOOLCHAINS: the latter also
+# schedules self-hosted compiler builds, which require a filesystem.
+BOARD_TOOLCHAINS = []
+
 TOOLCHAINS.append(
     toolchain(
         name="ncgen",
@@ -470,5 +474,19 @@ if config.has_amigacpm:
             binext=".68k",
             assembler=buildgasamigacpm,
             tester=amigacpmtest,
+        )
+    )
+
+if config.has_tass64:
+    BOARD_TOOLCHAINS.append(
+        toolchain(
+            name="eater6502",
+            cowfe="src/cowfe+cowfe-for-6502-with-nncgen",
+            cowbe="src/cowbe+cowbe-for-65c02-rom-with-ncgen",
+            cowlink="src/cowlink+cowlink-for-eater6502-with-ncgen",
+            runtime="rt/eater6502",
+            asmext=".asm",
+            binext=".bin",
+            assembler=buildtass64,
         )
     )
