@@ -159,6 +159,7 @@ void main(void)
 {
     /* UART mode 1, 9600 baud: 11,059,200 / 12 / 32 / 3.
      * STC's reset state enables its internal MOVX RAM; do not select 6T. */
+    EA = 0;
     PCON &= 0x7f;
     TMOD = 0x21;
     TH1 = 0xfd;
