@@ -1,0 +1,52 @@
+name: Brickwright CP-M and DOS
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  native-retro:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [cpm8080, cpmz80, msdos]
+    name: retro / ${{ matrix.target }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        if: matrix.target != 'msdos'
+        with:
+          repository: CrispStrobe/bw-board
+          ref: d21d6d8b819263eb08231134b7556efa82289a90
+          path: test-deps/bw-board
+      - uses: actions/setup-node@v4
+        if: matrix.target != 'msdos'
+        with:
+          node-version: '22'
+      - name: Install native compiler and emulator dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential ninja-build lua5.4 bison flex gpp moreutils libfl-dev libreadline-dev nasm
+      - name: Compile and execute native programs with bundled CPU emulators
+        env:
+          RETRO_TARGET: ${{ matrix.target }}
+          BW_BOARD_ROOT: ${{ github.workspace }}/test-deps/bw-board
+        run: python3 -m unittest discover -s tests/brickwright-retro -p test_retro.py -v
+      - name: Build the published target path
+        run: make brickwright/${{ matrix.target }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cowgol-${{ matrix.target }}
+          path: dist/brickwright/${{ matrix.target }}/
+          if-no-files-found: error

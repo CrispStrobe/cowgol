@@ -25,21 +25,26 @@ class AVRTests(unittest.TestCase):
     flash_size = 32768
     flash_limit = 32256
     sram_size = 2048
+    sram_start = 256
+    stack_reserve = 512
     heap_size = 512
     static_end = 1792
     allocation_size = 400
+    max_pin = 19
+    led_mask = 32
+    overflow_size = 1600
 
     def setUp(self):
         self.directory = tempfile.TemporaryDirectory(prefix="cowgol avr ")
         self.addCleanup(self.directory.cleanup)
         self.work = Path(self.directory.name)
 
-    def compile(self, code, success=True):
+    def compile(self, code, success=True, extra=()):
         source, output = self.work / "program.cow", self.work / "program.elf"
         source.write_text(code)
         process = subprocess.run([sys.executable, str(ROOT / "scripts/compile.py"), str(source),
                                   "--profile", self.profile, "--cc", GCC,
-                                  "-I", str(ROOT), "-o", str(output)],
+                                  "-I", str(ROOT), "-o", str(output), *map(str, extra)],
                                  capture_output=True, text=True, timeout=60)
         if not success:
             self.assertNotEqual(process.returncode, 0)
@@ -57,11 +62,11 @@ class AVRTests(unittest.TestCase):
                   "halted_addr": values["cowgol_avr_halted"] - 0x800000,
                   "status_addr": values["cowgol_avr_status"] - 0x800000,
                   "mcu": self.mcu, "flash_size": self.flash_size, "flash_limit": self.flash_limit,
-                  "ram_end": 256 + self.sram_size, "stack_start": self.static_end,
-                  "stack_reserve": 512, "heap_size": self.heap_size}
+                  "ram_end": self.sram_start + self.sram_size, "stack_start": self.static_end,
+                  "stack_reserve": self.stack_reserve, "heap_size": self.heap_size}
         self.assertLessEqual(layout["flash_end"], self.flash_limit)
         self.assertLessEqual(values["__bss_end"] - 0x800000, self.static_end)
-        self.assertEqual(values["__stack"], 255 + self.sram_size)
+        self.assertEqual(values["__stack"], self.sram_start + self.sram_size - 1)
         layout_file = self.work / "layout.json"
         layout_file.write_text(json.dumps(layout))
         return hex_file, layout_file
@@ -123,8 +128,10 @@ bw_print_text("blink waits complete");
 ''')[0]
         self.assertEqual((run["status"], run["text"]), (0, "blink waits complete\n"))
         edges = [event for event in run["gpio"] if event["bank"] == "B"
-                 and event["ddr"] & 32 and (event["value"] ^ event["previous"]) & 32]
-        self.assertEqual([event["value"] & 32 for event in edges], [32, 0, 32, 0])
+                 and event["ddr"] & self.led_mask
+                 and (event["value"] ^ event["previous"]) & self.led_mask]
+        self.assertEqual([event["value"] & self.led_mask for event in edges],
+                         [self.led_mask, 0, self.led_mask, 0])
         for milliseconds, before, after in zip((0, 1, 7), edges, edges[1:]):
             # At 16 MHz each requested millisecond must consume 16000
             # actual guest CPU cycles. Bound loop/call overhead separately.
@@ -140,8 +147,8 @@ bw_delay(65536); bw_digital_write(13, 0);
         run = self.observe(*image, maxCycles=160000)[0]
         self.assertFalse(run["stopped"])
         self.assertEqual(run["text"], "")
-        self.assertEqual(run["registers"]["B"]["port"] & 32, 32)
-        self.assertEqual(run["registers"]["B"]["ddr"] & 32, 32)
+        self.assertEqual(run["registers"]["B"]["port"] & self.led_mask, self.led_mask)
+        self.assertEqual(run["registers"]["B"]["ddr"] & self.led_mask, self.led_mask)
         self.assertGreaterEqual(run["minSP"], self.static_end)
         self.assertTrue(run["flashUnchanged"])
 
@@ -153,7 +160,7 @@ bw_delay(65536); bw_digital_write(13, 0);
                                    f'bw_delay({milliseconds}); bw_digital_write(13, 1);')[0]
                 self.assertEqual(run["status"], 1)
                 self.assertIn("delay requires nonnegative milliseconds", run["text"])
-                self.assertEqual(run["registers"]["B"]["port"] & 32, 0)
+                self.assertEqual(run["registers"]["B"]["port"] & self.led_mask, 0)
 
     def test_allocator_is_bounded_and_reuses_freed_storage(self):
         code = '''include "cowgol.coh"; include "malloc.coh"; include "brickwright.coh";
@@ -174,7 +181,8 @@ bw_print_text("bounded allocation");
     def test_invalid_gpio_and_exhausted_heap_stop_explicitly(self):
         for body, diagnostic in (
             ('include "brickwright.coh"; bw_pin_mode(0, 1);', "reserved for serial"),
-            ('include "brickwright.coh"; bw_digital_write(20, 1);', "pin 2..19"),
+            (f'include "brickwright.coh"; bw_digital_write({self.max_pin + 1}, 1);',
+             f"pin 2..{self.max_pin}"),
             ('include "brickwright.coh"; bw_pin_mode(2, 3);', "pin mode"),
             (f'include "malloc.coh"; var p := Alloc({self.heap_size + 1});', "Out of memory"),
         ):
@@ -190,7 +198,8 @@ bw_print_text("bounded allocation");
             ('include "brickwright.coh"; bw_print_number(bw_millis());', "cowgol_bw_millis"),
             ('include "brickwright.coh"; var value := bw_analog_read(14); bw_print_number(value);', "cowgol_bw_analog_read"),
             ('include "brickwright.coh"; bw_canvas_clear(0);', "cowgol_bw_canvas_clear"),
-            ('var large: uint8[1600]; MemSet(&large[0], 1, @bytesof large); print_i8(large[0]);', "data"),
+            (f'var large: uint8[{self.overflow_size}]; '
+             'MemSet(&large[0], 1, @bytesof large); print_i8(large[0]);', "data"),
         ):
             with self.subTest(body=body):
                 process = self.compile('include "cowgol.coh"; ' + body, success=False)
