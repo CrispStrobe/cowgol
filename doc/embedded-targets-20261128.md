@@ -20,6 +20,20 @@ The reconciled merge is saved remotely as
 merge and matches exactly. The baseline passed all 19 host bridge tests and
 all five artifact build/interface tests.
 
+During qualification, PR #5 was finalized independently at
+`e061b47cdcc8c1fecba4eb77d0fa0746e2436a44` and merged into `main` and `master`
+as `0b0725adb9802e4a33de7fb8119eeb5bf51ca2b2`. Its additional change expands
+the README coverage of the five earlier targets; the implementation is the
+same PR #5 tree already included here. This integration also merges that new
+main ancestry, retaining the full CP/M, DOS, Mega, and RP2040 documentation
+alongside the eight new board profiles.
+
+The refreshed inventory contains 60 branches: 43 inherited upstream refs,
+15 feature refs, and `main`/`master`. All feature heads are covered by the
+integration and new main ancestry. The additional documentation branch points
+to the same finalized PR #5 head. All 44 original non-master SHA records
+still match the earlier audit; no historical ref was changed.
+
 ## Additional board scope
 
 | Public build path | Concrete target | Implementation |
@@ -96,3 +110,11 @@ GitHub after its package disappeared from the PlatformIO registry. The profile
 therefore selects available `nordicnrf52@10.9.0`. Framework dependencies are
 checked as well as platform versions, and generated firmware metadata records
 the resolved package versions used by the real build.
+
+Real local SDK feature cross-tests and canonical public make paths have also
+passed for micro:bit v2, PyBadge, and ESP8266. Their exported packages passed
+manifest checks. Independent micro:bit inspection matched the ELF load bytes
+against Intel HEX and checked vectors and stack; PyBadge inspection matched
+the application BIN against its allocated ELF sections and confirmed the
+16 KiB bootloader reservation. These software checks do not claim physical
+board execution. The final per-board CI results are recorded in PR #7.
