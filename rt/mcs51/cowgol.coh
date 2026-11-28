@@ -1,0 +1,34 @@
+# SDCC/MCS51: preserve the complete tagged generic pointer in intptr_t (32
+# bits in SDCC) before storing it in Cowgol's unchanged 64-bit pointer cell.
+var LOMEM: [uint8];
+@asm LOMEM, " = (i8)(intptr_t)(void*) __lomem;";
+var HIMEM: [uint8];
+@asm HIMEM, " = (i8)(intptr_t)(void*) __himem;";
+
+sub AlignUp(value: intptr): (result: intptr) is
+    result := (value + 7) & ~7;
+end sub;
+sub Exit() is
+    @asm "cowgol_mcs51_halt(0);";
+end sub;
+sub ExitWithError() is
+    @asm "cowgol_mcs51_halt(1);";
+end sub;
+sub MemSet(buffer: [uint8], byte: uint8, length: intptr) is
+    @asm "cowgol_mcs51_memset((void*)(intptr_t)", buffer, ", ", byte, ", ", length, ");";
+end sub;
+sub get_char(): (c: uint8) is
+    @asm c, " = cowgol_mcs51_getchar();";
+end sub;
+sub print_char(c: uint8) is
+    @asm "cowgol_mcs51_putchar(", c, ");";
+end sub;
+sub divmodu32(lhs: uint32, rhs: uint32): (quot: uint32, rem: uint32) is
+    @asm quot, " = ", lhs, " / ", rhs, ";";
+    @asm rem, " = ", lhs, " % ", rhs, ";";
+end sub;
+sub divmods32(lhs: int32, rhs: int32): (quot: int32, rem: int32) is
+    @asm quot, " = (s4)", lhs, " / (s4)", rhs, ";";
+    @asm rem, " = (s4)", lhs, " % (s4)", rhs, ";";
+end sub;
+include "common.coh";

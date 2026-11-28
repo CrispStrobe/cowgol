@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "sourceOfTruth": "src/toolchains.py (native backends), scripts/compile.py (C/AVR profiles), buildTargets below (artifact paths)",
+  "sourceOfTruth": "src/toolchains.py (native backends), scripts/compile.py (C/AVR profiles), buildTargets below (artifact paths), scripts/compile-embedded.py and scripts/compile-8051.py (board ports)",
   "driver": "scripts/compile.py",
   "driverTargets": [
     "cgen"
@@ -441,6 +441,110 @@
         27,
         28
       ]
+    },
+    {
+      "id": "microbit-v2",
+      "environment": "BBC micro:bit v2 / nRF52833 / Arduino nRF5",
+      "frontend": "src/cowfe/archcgen.coh",
+      "backend": "src/cowbe/archcgen.cow.ng",
+      "linker": "src/cowlink/archcgen.coh",
+      "runtime": "rt/embedded",
+      "driver": "scripts/compile-embedded.py",
+      "driverProfile": "microbit-v2",
+      "brickwrightHostABI": false,
+      "brickwrightConsoleSubset": true,
+      "integrationValidation": "real cross-builds in brickwright-embedded.yml; portable runtime execution in tests/test_embedded.py; physical hardware untested"
+    },
+    {
+      "id": "esp8266",
+      "environment": "NodeMCU v2 / ESP-12E / ESP8266 Arduino",
+      "frontend": "src/cowfe/archcgen.coh",
+      "backend": "src/cowbe/archcgen.cow.ng",
+      "linker": "src/cowlink/archcgen.coh",
+      "runtime": "rt/embedded",
+      "driver": "scripts/compile-embedded.py",
+      "driverProfile": "esp8266",
+      "brickwrightHostABI": false,
+      "brickwrightConsoleSubset": true,
+      "integrationValidation": "real cross-builds in brickwright-embedded.yml; portable runtime execution in tests/test_embedded.py; physical hardware untested"
+    },
+    {
+      "id": "stm32",
+      "environment": "STM32F103C8T6 Blue Pill / STM32duino",
+      "frontend": "src/cowfe/archcgen.coh",
+      "backend": "src/cowbe/archcgen.cow.ng",
+      "linker": "src/cowlink/archcgen.coh",
+      "runtime": "rt/embedded",
+      "driver": "scripts/compile-embedded.py",
+      "driverProfile": "stm32",
+      "brickwrightHostABI": false,
+      "brickwrightConsoleSubset": true,
+      "integrationValidation": "real cross-builds in brickwright-embedded.yml; portable runtime execution in tests/test_embedded.py; physical hardware untested"
+    },
+    {
+      "id": "pybadge",
+      "environment": "Adafruit PyBadge / ATSAMD51J19A / Adafruit SAMD Arduino",
+      "frontend": "src/cowfe/archcgen.coh",
+      "backend": "src/cowbe/archcgen.cow.ng",
+      "linker": "src/cowlink/archcgen.coh",
+      "runtime": "rt/embedded",
+      "driver": "scripts/compile-embedded.py",
+      "driverProfile": "pybadge",
+      "brickwrightHostABI": false,
+      "brickwrightConsoleSubset": true,
+      "integrationValidation": "real cross-builds in brickwright-embedded.yml; portable runtime execution in tests/test_embedded.py; physical hardware untested"
+    },
+    {
+      "id": "esp32",
+      "environment": "ESP32 Dev Module / Arduino ESP32",
+      "frontend": "src/cowfe/archcgen.coh",
+      "backend": "src/cowbe/archcgen.cow.ng",
+      "linker": "src/cowlink/archcgen.coh",
+      "runtime": "rt/embedded",
+      "driver": "scripts/compile-embedded.py",
+      "driverProfile": "esp32",
+      "brickwrightHostABI": false,
+      "brickwrightConsoleSubset": true,
+      "integrationValidation": "real cross-builds in brickwright-embedded.yml; portable runtime execution in tests/test_embedded.py; physical hardware untested"
+    },
+    {
+      "id": "esp32-c3",
+      "environment": "ESP32-C3-DevKitM-1 / Arduino ESP32",
+      "frontend": "src/cowfe/archcgen.coh",
+      "backend": "src/cowbe/archcgen.cow.ng",
+      "linker": "src/cowlink/archcgen.coh",
+      "runtime": "rt/embedded",
+      "driver": "scripts/compile-embedded.py",
+      "driverProfile": "esp32-c3",
+      "brickwrightHostABI": false,
+      "brickwrightConsoleSubset": true,
+      "integrationValidation": "real cross-builds in brickwright-embedded.yml; portable runtime execution in tests/test_embedded.py; physical hardware untested"
+    },
+    {
+      "id": "esp32-s3",
+      "environment": "ESP32-S3-DevKitC-1 N8 / Arduino ESP32",
+      "frontend": "src/cowfe/archcgen.coh",
+      "backend": "src/cowbe/archcgen.cow.ng",
+      "linker": "src/cowlink/archcgen.coh",
+      "runtime": "rt/embedded",
+      "driver": "scripts/compile-embedded.py",
+      "driverProfile": "esp32-s3",
+      "brickwrightHostABI": false,
+      "brickwrightConsoleSubset": true,
+      "integrationValidation": "real cross-builds in brickwright-embedded.yml; portable runtime execution in tests/test_embedded.py; physical hardware untested"
+    },
+    {
+      "id": "stc89c52rc",
+      "environment": "STC89C52RC / MCS-51 / 11.0592 MHz 12T",
+      "frontend": "src/cowfe/archcgen.coh",
+      "backend": "src/cowbe/archcgen.cow.ng",
+      "linker": "src/cowlink/archcgen.coh",
+      "runtime": "rt/mcs51",
+      "driver": "scripts/compile-8051.py",
+      "driverProfile": "stc89c52rc",
+      "brickwrightHostABI": false,
+      "brickwrightConsoleSubset": true,
+      "integrationValidation": "SDCC cross-build and s51 execution in brickwright-8051.yml; physical hardware untested"
     }
   ],
   "boardDrivers": {
@@ -721,6 +825,158 @@
       "ciWorkflow": ".github/workflows/brickwright-rp2040.yml",
       "buildPath": "brickwright/rp2040-sram",
       "artifactDirectory": "dist/brickwright/rp2040-sram"
+    },
+    {
+      "id": "microbit-v2",
+      "kind": "embedded",
+      "profile": "microbit-v2",
+      "source": "examples/brickwright/embedded-console.cow",
+      "driver": "scripts/compile-embedded.py",
+      "files": [
+        "program.elf",
+        "program.c",
+        "project.zip",
+        "firmware.zip",
+        "board.json",
+        "COPYING"
+      ],
+      "buildPath": "brickwright/microbit-v2",
+      "artifactDirectory": "dist/brickwright/microbit-v2",
+      "ciGroup": "embedded",
+      "ciWorkflow": ".github/workflows/brickwright-embedded.yml"
+    },
+    {
+      "id": "esp8266",
+      "kind": "embedded",
+      "profile": "esp8266",
+      "source": "examples/brickwright/embedded-console.cow",
+      "driver": "scripts/compile-embedded.py",
+      "files": [
+        "program.elf",
+        "program.c",
+        "project.zip",
+        "firmware.zip",
+        "board.json",
+        "COPYING"
+      ],
+      "buildPath": "brickwright/esp8266",
+      "artifactDirectory": "dist/brickwright/esp8266",
+      "ciGroup": "embedded",
+      "ciWorkflow": ".github/workflows/brickwright-embedded.yml"
+    },
+    {
+      "id": "stm32",
+      "kind": "embedded",
+      "profile": "stm32",
+      "source": "examples/brickwright/embedded-console.cow",
+      "driver": "scripts/compile-embedded.py",
+      "files": [
+        "program.elf",
+        "program.c",
+        "project.zip",
+        "firmware.zip",
+        "board.json",
+        "COPYING"
+      ],
+      "buildPath": "brickwright/stm32",
+      "artifactDirectory": "dist/brickwright/stm32",
+      "ciGroup": "embedded",
+      "ciWorkflow": ".github/workflows/brickwright-embedded.yml"
+    },
+    {
+      "id": "pybadge",
+      "kind": "embedded",
+      "profile": "pybadge",
+      "source": "examples/brickwright/embedded-console.cow",
+      "driver": "scripts/compile-embedded.py",
+      "files": [
+        "program.elf",
+        "program.c",
+        "project.zip",
+        "firmware.zip",
+        "board.json",
+        "COPYING"
+      ],
+      "buildPath": "brickwright/pybadge",
+      "artifactDirectory": "dist/brickwright/pybadge",
+      "ciGroup": "embedded",
+      "ciWorkflow": ".github/workflows/brickwright-embedded.yml"
+    },
+    {
+      "id": "esp32",
+      "kind": "embedded",
+      "profile": "esp32",
+      "source": "examples/brickwright/embedded-console.cow",
+      "driver": "scripts/compile-embedded.py",
+      "files": [
+        "program.elf",
+        "program.c",
+        "project.zip",
+        "firmware.zip",
+        "board.json",
+        "COPYING"
+      ],
+      "buildPath": "brickwright/esp32",
+      "artifactDirectory": "dist/brickwright/esp32",
+      "ciGroup": "embedded",
+      "ciWorkflow": ".github/workflows/brickwright-embedded.yml"
+    },
+    {
+      "id": "esp32-c3",
+      "kind": "embedded",
+      "profile": "esp32-c3",
+      "source": "examples/brickwright/embedded-console.cow",
+      "driver": "scripts/compile-embedded.py",
+      "files": [
+        "program.elf",
+        "program.c",
+        "project.zip",
+        "firmware.zip",
+        "board.json",
+        "COPYING"
+      ],
+      "buildPath": "brickwright/esp32-c3",
+      "artifactDirectory": "dist/brickwright/esp32-c3",
+      "ciGroup": "embedded",
+      "ciWorkflow": ".github/workflows/brickwright-embedded.yml"
+    },
+    {
+      "id": "esp32-s3",
+      "kind": "embedded",
+      "profile": "esp32-s3",
+      "source": "examples/brickwright/embedded-console.cow",
+      "driver": "scripts/compile-embedded.py",
+      "files": [
+        "program.elf",
+        "program.c",
+        "project.zip",
+        "firmware.zip",
+        "board.json",
+        "COPYING"
+      ],
+      "buildPath": "brickwright/esp32-s3",
+      "artifactDirectory": "dist/brickwright/esp32-s3",
+      "ciGroup": "embedded",
+      "ciWorkflow": ".github/workflows/brickwright-embedded.yml"
+    },
+    {
+      "id": "stc89c52rc",
+      "kind": "8051",
+      "profile": "stc89c52rc",
+      "source": "examples/brickwright/stc89c52rc.cow",
+      "driver": "scripts/compile-8051.py",
+      "files": [
+        "program.ihx",
+        "program.map",
+        "program.mem",
+        "program.c",
+        "board.json",
+        "COPYING"
+      ],
+      "buildPath": "brickwright/stc89c52rc",
+      "artifactDirectory": "dist/brickwright/stc89c52rc",
+      "ciGroup": "8051",
+      "ciWorkflow": ".github/workflows/brickwright-8051.yml"
     }
   ],
   "drivers": {
@@ -730,6 +986,8 @@
     "wasm32": "scripts/compile-wasm.py",
     "wasmTools": "scripts/build-wasm-tools.py",
     "retro": "scripts/compile-retro.py",
-    "rp2040": "scripts/compile-rp2040.py"
+    "rp2040": "scripts/compile-rp2040.py",
+    "embedded": "scripts/compile-embedded.py",
+    "8051": "scripts/compile-8051.py"
   }
 }

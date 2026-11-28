@@ -9,10 +9,10 @@ installation.
 
 This fork adds practical compilation paths, board runtimes, host interfaces,
 WebAssembly tools, and reproducible GitHub Actions artifacts for **Brickwright**.
-You can compile a normal Cowgol program on your computer, produce AVR firmware
-or an Eater 65C02 ROM, build native CP/M and DOS applications, run RV32 and
-RP2040 SRAM programs on Brickwright's machines, build standalone WASM
-applications, or run the Cowgol compiler itself in WASM.
+You can compile a normal Cowgol program on your computer, produce AVR, ARM,
+ESP, or STC89/8051 firmware, build an Eater 65C02 ROM or native CP/M and DOS
+applications, run RV32 and RP2040 SRAM programs on Brickwright's machines,
+build standalone WASM applications, or run the Cowgol compiler itself in WASM.
 
 ## Contents
 
@@ -20,6 +20,8 @@ applications, or run the Cowgol compiler itself in WASM.
 - [What this fork provides](#what-this-fork-provides)
 - [Build targets and artifacts](#build-targets-and-artifacts)
 - [Additional target guides](#additional-target-guides)
+- [micro:bit, ESP, STM32, and PyBadge firmware](#microbit-esp-stm32-and-pybadge-firmware)
+- [STC89C52RC and 8051 firmware](#stc89c52rc-and-8051-firmware)
 - [Write and compile Cowgol](#write-and-compile-cowgol)
 - [Brickwright host interface](#brickwright-host-interface)
 - [AVR: Uno, Nano, Mega, and ATmega168P](#avr-uno-nano-mega-and-atmega168p)
@@ -90,15 +92,16 @@ The repository has several related pieces:
   and turtle operations have explicit signatures. Each target supplies its
   implemented subset; a full host supplies the remaining operations.
 - **Board and machine runtimes.** Classic Uno/Nano, Mega 2560, and bare
-  ATmega168P through AVR GCC; native Eater 65C02 ROM, CP/M, and DOS paths;
-  freestanding RV32IMAC console and Cortex-M0+ RP2040 SRAM runtimes with
-  validated ELF and raw-image output.
+  ATmega168P through AVR GCC; seven micro:bit, STM32, PyBadge, and ESP board
+  profiles through pinned Arduino SDKs; STC89C52RC through SDCC; native Eater
+  65C02 ROM, CP/M, and DOS paths; freestanding RV32IMAC console and Cortex-M0+
+  RP2040 SRAM runtimes with validated ELF and raw-image output.
 - **Two kinds of WebAssembly deliverable.** Application modules run Cowgol
   programs. A separate compiler bundle runs `cowfe`, `cowbe`, and `cowlink` in
   browser, worker, or Node environments and returns generated C.
-- **One target catalog and public build interface.** Fifteen named paths publish
-  consistent artifact directories and manifests, with execution and failure
-  tests in GitHub Actions.
+- **One target catalog and public build interface.** Twenty-three named paths
+  define consistent artifact directories and manifests, with per-target
+  compilation, runtime, and failure checks in GitHub Actions.
 - **The original native toolchains.** The upstream compiler build, target
   runtimes, assemblers, emulators, examples, and regression paths remain part
   of the project.
@@ -107,12 +110,13 @@ The repository has several related pieces:
 
 | Route | Compiler and final toolchain | Result |
 | --- | --- | --- |
-| Host, AVR, RV32, RP2040, WASM applications | C bootstrap tools produce target C; a host or cross C compiler finishes the build | Host executable, AVR ELF/HEX, RV32/RP2040 ELF/binary, or WASM |
+| Host, AVR, SDK boards, STC89/8051, RV32, RP2040, WASM applications | C bootstrap tools produce target C; a host or cross C compiler finishes the build | Host executable, board firmware, machine ELF/binary, or WASM |
 | Eater, CP/M, DOS, and other native targets | Rebuilt Cowgol frontend/backend/linker produce target assembly; the target assembler/linker finishes it | Board ROM or platform executable |
 | WASM-hosted compiler tools | Three C bootstrap programs compiled to WASM, driven through virtual filesystems | Generated C and diagnostics |
 
-AVR, RV32, RP2040, and WASM application support are **C-backend runtime ports**. Eater
-uses a native `65c02-rom` backend that keeps writable state out of ROM.
+AVR, SDK boards, STC89/8051, RV32, RP2040, and WASM application support are
+**C-backend runtime ports**. Eater uses a native `65c02-rom` backend that keeps
+writable state out of ROM.
 
 Brickwright's Blocks/pseudocode translation, graphical application, and hosted
 compiler service are separate integrations. This repository supplies compilers,
@@ -140,6 +144,14 @@ Run `make brickwright/<target>` from the repository root:
 | `msdos` | Native 8086 DOS MZ executable | `program.exe`, `program.asm` |
 | `riscv32` | Freestanding RV32IMAC/ILP32 console machine | ELF, binary, generated C, image JSON, startup and linker files |
 | `rp2040-sram` | Cortex-M0+ SRAM program; UART0, digital GPIO, delay | ELF, binary, generated C, image JSON, startup and linker files |
+| `microbit-v2` | BBC micro:bit v2, nRF52833 | ELF, generated C, firmware/project ZIPs, board metadata |
+| `esp8266` | NodeMCU 1.0 / ESP-12E, 4 MiB flash | ELF, generated C, firmware/project ZIPs, board metadata |
+| `stm32` | STM32F103C8T6 Blue Pill, 64 KiB flash | ELF, generated C, firmware/project ZIPs, board metadata |
+| `pybadge` | Adafruit PyBadge M4 Express, SAMD51J19A | ELF, generated C, firmware/project ZIPs, board metadata |
+| `esp32` | ESP32 Dev Module / WROOM-32, 4 MiB flash | ELF, generated C, firmware/project ZIPs, board metadata |
+| `esp32-c3` | ESP32-C3-DevKitM-1, 4 MiB flash | ELF, generated C, firmware/project ZIPs, board metadata |
+| `esp32-s3` | ESP32-S3-DevKitC-1-N8, 8 MiB flash, no PSRAM | ELF, generated C, firmware/project ZIPs, board metadata |
+| `stc89c52rc` | STC89C52RC, 8 KiB flash, 11.0592 MHz, 12T | Intel HEX, map, memory report, generated C, board metadata |
 | `wasm32-wasi` | WASI Preview 1 console application | `program.wasm` |
 | `wasm32-brickwright` | Application exercising all 28 typed host callbacks | `program.wasm` |
 | `wasm-tools` | WASM-hosted frontend, backend, and linker | Three `.mjs`/`.wasm` pairs, `cowgol.mjs`, `runtime.json` |
@@ -155,6 +167,9 @@ make brickwright/arduino-mega
 make brickwright/cpm8080 brickwright/cpmz80 brickwright/msdos
 make brickwright/riscv32
 make brickwright/rp2040-sram
+make brickwright/microbit-v2 brickwright/esp8266 brickwright/stm32
+make brickwright/pybadge brickwright/esp32 brickwright/esp32-c3 brickwright/esp32-s3
+make brickwright/stc89c52rc
 make brickwright/wasm32-wasi brickwright/wasm32-brickwright
 make brickwright/wasm-tools
 
@@ -206,9 +221,10 @@ tool overrides.
 
 ### Additional target guides
 
-The fifteen public paths above include the native CP/M/DOS, Mega 2560, and
-RP2040 additions. Their detailed guides cover the memory maps, loader and
-operating-system requirements, supported callbacks, and execution limits:
+The twenty-three public paths above include native CP/M/DOS applications,
+Mega 2560 and RP2040 runtimes, and the SDK/8051 board additions. Their detailed
+guides cover memory maps, loader and operating-system requirements, supported
+callbacks, and qualification boundaries:
 
 - [Native CP/M and DOS](doc/brickwright-retro.md): COM and MZ applications,
   native toolchains, command tails, allocation bounds, and OS execution.
@@ -216,11 +232,124 @@ operating-system requirements, supported callbacks, and execution limits:
   all digital header pins, and execution above 128 KiB.
 - [RP2040 SRAM](doc/brickwright-rp2040.md): single-core Cortex-M0+ startup,
   the 12 MHz loader contract, UART0, GPIO, timer delays, and bounded allocation.
+- [Arduino SDK boards](doc/brickwright-embedded.md): exact micro:bit, ESP,
+  STM32, and PyBadge profiles, pinned toolchains, firmware packaging, and
+  cooperative scheduling.
+- [STC89C52RC / 8051](doc/brickwright-8051.md): SDCC, Harvard-memory pointers,
+  UART/P1/timer calls, the small allocation block, and 8052 simulator checks.
 
 The [continuation audit and validation record](doc/brickwright-expansion-20261128.md)
-records the branch reconciliation and observed qualification for these five
-additional paths. The build inventory describes this source tree; it does not
-include targets being developed on separate branches.
+records the branch reconciliation and observed qualification for the earlier five
+paths. The [embedded integration audit](doc/embedded-targets-20261128.md) and
+[PR #7](https://github.com/CrispStrobe/cowgol/pull/7) cover the eight new embedded
+profiles. The build inventory describes this source tree; it does not include
+targets being developed on separate branches.
+Use the workflow links below for the results and artifacts of a particular commit.
+
+## micro:bit, ESP, STM32, and PyBadge firmware
+
+Seven 32-bit board profiles compile Cowgol-generated C and a small C++ host
+adapter against the selected board's Arduino SDK. PlatformIO supplies the
+pinned cross toolchain, framework, startup, linker layout, and upload tooling.
+Each profile names a concrete board: `stm32` means the **STM32F103C8T6 Blue
+Pill with 64 KiB flash**, while classic ESP32, C3, and S3 are distinct firmware
+builds. The exact pins and SDK versions live in
+[`rt/embedded/boards.json`](rt/embedded/boards.json).
+
+```sh
+sudo apt-get install -y python3-venv
+python3 -m venv .obj/pio-venv
+. .obj/pio-venv/bin/activate
+python3 -m pip install platformio==6.1.18
+
+make brickwright/microbit-v2 brickwright/esp8266 brickwright/stm32
+make brickwright/pybadge brickwright/esp32 brickwright/esp32-c3
+make brickwright/esp32-s3
+
+# Compile a chosen source, or export a project without a cross-toolchain build.
+python3 scripts/compile-embedded.py examples/helloworld.cow \
+  --board esp32-c3 -o .obj/my-c3
+python3 scripts/compile-embedded.py examples/helloworld.cow \
+  --board pybadge --emit project -o .obj/my-pybadge
+```
+
+The first firmware build downloads the selected platform and SDK packages;
+later builds reuse PlatformIO's cache. A successful firmware result contains:
+
+| File | Purpose |
+| --- | --- |
+| `program.elf`, `program.c` | Real target executable and generated C with its Cowgol runtime |
+| `project.zip` | Rebuildable PlatformIO project, C++ host adapter, board settings, and license information |
+| `firmware.zip` | Actual HEX/BIN images and `flash.json` with upload offsets, sizes, and hashes |
+| `board.json` | Board, toolchain, memory, pin, console, and firmware-image metadata |
+
+The public make path adds `COPYING` and `manifest.json`. **ESP32 needs the
+complete image set**: its application BIN alone omits the bootloader,
+partition table, and boot-app image. Use the exact offsets in `flash.json` or
+the exported project's SDK uploader. PyBadge's BIN starts after its existing
+bootloader and is not itself a UF2 file. The driver compiles and packages;
+it does not detect a device or upload automatically.
+
+All seven runtimes provide a **115200-baud console**, checked digital GPIO,
+blocking delay, `bw_millis`, and a bounded allocation arena. The SDK calls
+Cowgol once from `setup()`; after completion, its loop keeps the SDK scheduler,
+USB, and watchdog servicing active. Input is nonblocking; no byte available
+returns `255`. Console wiring and GPIO numbering differ by board, including
+an external 3.3 V UART for the Blue Pill and USB CDC for PyBadge.
+
+Pure computation loops on ESP targets must periodically call
+`embedded_yield()` from `embedded.coh`; the port does not instrument arbitrary
+loops or disable watchdogs. ESP32/C3/S3 yield for a FreeRTOS tick. The arena is
+separate from SDK dynamic allocation, and static-memory headroom is not proof
+of maximum stack or SDK heap use. Analog/PWM, canvas/turtle, display, audio,
+Wi-Fi/Bluetooth, and other board features need additional bindings.
+
+The [embedded board guide](doc/brickwright-embedded.md) gives the GPIO
+allowlists, console connections, memory budgets, upload commands, and SDK
+license sources. Its qualification separates real cross-compilation and
+firmware-package checks from host tests of the Arduino boundary; these checks
+do not establish physical board boot or electrical timing.
+
+## STC89C52RC and 8051 firmware
+
+The SDCC port targets **STC89C52RC with an 11.0592 MHz crystal and 12T
+operation**: 8 KiB program flash, 256 bytes internal RAM, and 256 bytes on-chip
+auxiliary RAM accessed through `MOVX`. Other 8051 derivatives need their own
+memory and clock profile.
+
+```sh
+sudo apt-get install -y sdcc sdcc-ucsim
+make brickwright/stc89c52rc
+
+python3 scripts/compile-8051.py examples/brickwright/stc89c52rc.cow \
+  --profile stc89c52rc -o .obj/my-stc89
+```
+
+Outputs are `program.ihx`, `program.map`, `program.mem`, generated `program.c`,
+and `board.json`; the public make path also adds the shared manifest and
+license. The driver checks Intel HEX checksums, reset entry, flash bounds,
+and SDCC memory reports before publication. `--emit c` exports C without an
+installed cross compiler; use the target driver for the actual firmware link.
+
+The runtime supplies **9600-baud UART on P3.1 TX / P3.0 RX**, P1 digital I/O
+(public pins 0–7), and blocking Timer 0 delays. It owns the UART and timers and
+assumes 12T operation. GPIO modes are 0=input/release the quasi-bidirectional
+latch and 1=output. Console, GPIO, and error termination have real target
+implementations; analog/PWM, graphics, networking, `bw_millis`, POSIX files,
+and command-line arguments are unavailable.
+
+Cowgol's 64-bit values and pointer slots are preserved, including SDCC's
+address-space tags for flash strings. Only **248 auxiliary RAM bytes** are
+usable after reserving the null-pointer range; they contain mutable data,
+workspace, and **one reusable 32-byte allocation block**. The linker reserves
+128 bytes for the hardware C stack. Oversized programs fail instead of
+borrowing an external RAM region. The
+[8051 guide](doc/brickwright-8051.md) explains allocation/error status, stack
+limits, pointer conversion, and the STC serial ISP command.
+
+CI executes actual SDCC output with `s51 -t C52`; this checks an 8052
+instruction/peripheral model. STC-specific on-chip auxiliary RAM, ISP, and
+physical board timing remain separate hardware qualification.
 
 ## Write and compile Cowgol
 
@@ -335,8 +464,9 @@ threading, interrupts, and scheduling.
 
 On generic host/embedded-console builds, `--ram-size` sets the declared
 `LOMEM`/`HIMEM` arena; `malloc.coh` still uses libc allocation. It is **not**
-a process-memory or libc-heap cap. AVR, RV32, and RP2040 have the bounded allocation
-contracts described in their sections.
+a process-memory or libc-heap cap. AVR, SDK boards, RV32, and RP2040 have the
+bounded allocation contracts described in their sections. STC89 provides one
+fixed reusable allocation block within its much smaller auxiliary RAM budget.
 
 ## Brickwright host interface
 
@@ -971,16 +1101,18 @@ firmware; a BBC Tube binary is not a generic 6502 ROM.
 [`src/toolchains.py`](src/toolchains.py),
 [`config.py`](config.py), and the
 [target catalog](doc/brickwright-targets.json) describe the available combinations.
-The fifteen public Brickwright artifact targets have the separate contracts and
-execution coverage described above.
+The twenty-three public Brickwright artifact targets have the separate
+runtime contracts and qualification boundaries described above.
 
 ## Tests and GitHub Actions
 
 Tests compile real Cowgol programs and execute the resulting host, AVR, Eater,
-CP/M, DOS, RV32, RP2040, or WASM output. They cover successful programs and failures: incorrect
-types, missing callbacks, invalid imports, large allocations, flash/static
-overflow, invalid ELF layouts, memory growth refusal, and preservation of older
-output after failed builds.
+CP/M, DOS, STC89/8051, RV32, RP2040, or WASM output. SDK board tests use real
+cross compilers for firmware and host tests for their portable Arduino boundary.
+They cover successful programs and failures: incorrect types, missing
+callbacks, invalid imports, large allocations, flash/static overflow, invalid
+ELF layouts, memory growth refusal, and preservation of older output after
+failed builds.
 
 ### Host and artifact interface
 
@@ -1068,9 +1200,35 @@ The compiler-tools tests run the actual WASM frontend/backend/linker through
 MEMFS, exercise source-local includes and error recovery, and compile and
 execute the emitted C.
 
+### SDK boards and STC89/8051
+
+With the SDK or SDCC prerequisites from the target sections installed:
+
+```sh
+# Generated C and the real host adapter against an observable Arduino boundary.
+python3 tests/test_embedded.py -v
+
+# Actual cross compiler and SDK for one board; repeat for another catalog ID.
+COWGOL_EMBEDDED_BOARD=esp32-c3 python3 tests/test_embedded_cross.py -v
+make brickwright/esp32-c3
+
+# Firmware-format/driver checks, then actual SDCC output on the 8052 simulator.
+python3 tests/test_8051.py -v
+COWGOL_REQUIRE_8051=1 python3 tests/8051/test_8051_execution.py -v
+make brickwright/stc89c52rc
+```
+
+The SDK matrix schedules all seven board builds independently and checks each
+firmware bundle's images and hashes. Its host boundary is not an emulated CPU
+or physical board. The 8051 workflow requires both SDCC and `s51`, so missing
+tools fail instead of silently skipping execution. Its tests exercise UART
+input/output, tagged code/data and function pointers, GPIO latch behavior,
+timer delays, dirty-memory startup, bounded allocation, and overflow rejection.
+Run outcomes are reported by CI for the tested commit.
+
 ### Workflows and downloads
 
-All seven workflows run on pull requests, pushes to `main`/`master`, and manual
+All nine workflows run on pull requests, pushes to `main`/`master`, and manual
 dispatch. Per-workflow concurrency cancels superseded runs for the same PR/ref.
 
 | Workflow | Purpose | Uploaded artifact names |
@@ -1081,12 +1239,16 @@ dispatch. Per-workflow concurrency cancels superseded runs for the same PR/ref.
 | [Brickwright CP-M and DOS](.github/workflows/brickwright-retro.yml) | Native compilation, executable validation, OS execution, and packaging | `cowgol-cpm8080`, `cowgol-cpmz80`, `cowgol-msdos` |
 | [Brickwright RV32 console](.github/workflows/brickwright-riscv.yml) | RV32 execution, image validation, and packaging | `cowgol-riscv32` |
 | [Brickwright RP2040 SRAM](.github/workflows/brickwright-rp2040.yml) | Cortex-M0+ startup, UART/GPIO/timing, allocation, image validation, and packaging | `cowgol-rp2040-sram` |
+| [Brickwright embedded boards](.github/workflows/brickwright-embedded.yml) | Seven pinned SDK cross-builds, host runtime checks, and firmware packaging | `cowgol-microbit-v2`, `cowgol-esp8266`, `cowgol-stm32`, `cowgol-pybadge`, `cowgol-esp32`, `cowgol-esp32-c3`, `cowgol-esp32-s3` |
+| [Brickwright 8051](.github/workflows/brickwright-8051.yml) | SDCC cross-builds, `s51` execution, and Intel HEX packaging | `cowgol-stc89c52rc` |
 | [Brickwright WebAssembly](.github/workflows/brickwright-wasm.yml) | WASM application and compiler-tool execution/packaging | `cowgol-wasm32-targets`, `cowgol-wasm-compiler-tools` |
 
 Open a successful run in [GitHub Actions](https://github.com/CrispStrobe/cowgol/actions)
 and download its artifacts. The two application WASM directories share one
-archive, so fifteen target directories are published as **fourteen archives**.
-Artifact builds invoke the same public make paths used locally.
+archive, so the complete successful build set packages twenty-three target
+directories as **twenty-two archives**. A target's archive is available only
+after its job has passed. Artifact builds invoke the same public make paths
+used locally.
 
 The [2026-11-28 validation record](doc/brickwright-validation-20261128.md)
 documents source/toolchain distinctions and issues found during implementation.
@@ -1094,10 +1256,16 @@ documents source/toolchain distinctions and issues found during implementation.
 completed 14-check qualification and independent archive/manifest verification.
 The [five-target continuation record](doc/brickwright-expansion-20261128.md)
 and [PR #5](https://github.com/CrispStrobe/cowgol/pull/5) record the subsequent
-CP/M, DOS, Mega, and RP2040 qualification.
+CP/M, DOS, Mega, and RP2040 qualification. The
+[embedded integration audit](doc/embedded-targets-20261128.md) and
+[PR #7](https://github.com/CrispStrobe/cowgol/pull/7) record the eight new board
+profiles, merged branch ancestry, and their software qualification, including
+observed checks and outstanding gates.
 These are dated results, not a promise that every later commit has passed.
-Board qualification uses emulators and the pinned Brickwright CPU; it does not
-establish physical-board testing or deployment of a changed application/service.
+Machine execution uses emulators and pinned Brickwright CPUs; SDK board
+qualification uses cross-compilation, package validation, and host boundary
+tests. Neither establishes physical-board testing or deployment of a changed
+application/service.
 
 ## Repository map and contributing
 
@@ -1107,7 +1275,7 @@ establish physical-board testing or deployment of a changed application/service.
 | [`src/cowbe/`](src/cowbe) | Native and C code generators |
 | [`src/cowlink/`](src/cowlink) | Global analysis, workspace placement, target linkers |
 | [`bootstrap/`](bootstrap) | Checked-in C bootstrap tools |
-| [`rt/`](rt) | Common, native, C, AVR, RV32, RP2040, and WASM runtime components |
+| [`rt/`](rt) | Common, native, C, AVR, SDK-board, MCS-51, RV32, RP2040, and WASM runtime components |
 | [`scripts/`](scripts) | Application drivers, artifact builder, WASM-tools builder |
 | [`examples/`](examples) | Language examples and [Brickwright samples](examples/brickwright) |
 | [`tests/`](tests) | Language fixtures, host integration, machine and WASM execution |
@@ -1150,6 +1318,10 @@ RV32, and WASM histories through PR #2 and synchronized `main` and `master`.
 The [continuation audit](doc/brickwright-expansion-20261128.md) reconciles the
 later 50-branch baseline and the Mega, native-computer, and RP2040 additions.
 The comprehensive README from PR #6 is retained alongside that target work.
+The [embedded integration audit](doc/embedded-targets-20261128.md) records the
+initial 55-branch baseline, incorporation of the finalized PR #5 ancestry, and
+the eight board profiles brought together in [PR #7](https://github.com/CrispStrobe/cowgol/pull/7),
+along with subsequent branch reconciliation and integration checkpoints.
 
 Fourteen divergent inherited upstream experiment branches were preserved
 unmerged, with their reasons documented. They are historical work, not an
@@ -1166,12 +1338,16 @@ incremental commits preserve the development history.
 | RV32 toolchain reports missing libraries/ABI | It must provide RV32IMAC/ILP32 `libgcc`. A RISC-V Linux compiler is a different toolchain. |
 | A CP/M COM or DOS EXE will not run as a bare image | Use the corresponding CP/M or DOS loader and OS services; see the native target guide. |
 | RP2040 output will not flash as UF2 | `rp2040-sram` is an SRAM loader/debugger target. Follow its entry, stack, core, and 12 MHz clock contract. |
+| ESP32 application BIN does not boot by itself | Use every image and exact offset in `firmware.zip`/`flash.json`, or the exported PlatformIO project uploader. |
+| An ESP computation loop triggers a watchdog | Call `embedded_yield()` regularly; the port does not instrument arbitrary loops or disable SDK watchdogs. |
+| STM32 or PyBadge has no serial output | Blue Pill uses an external USART1 adapter; PyBadge uses native USB CDC. Follow the selected board's console wiring. |
+| STC89 UART or delay timing is wrong | Use the specified 11.0592 MHz crystal and 12T mode; the firmware is not calibrated for 6T. |
 | Undefined `cowgol_bw_*` symbols | Select a profile that implements those calls or supply a real host with `--host-source`. |
 | WASM instantiation reports missing imports | Provide WASI Preview 1 and the program's required `brickwright` callbacks. |
 | WASM memory will not grow | Fixed memory is intentional. Choose a sufficient build-time `--memory-size`. |
 | WASM compiler output cannot find `cowgol.h` | Its output is low-level C; compile with `-I rt/cgen` as in the Node example. |
 | Increasing `--ram-size` does not fix a large array/record | Compiler object and static-workspace bounds are separate from runtime allocation. |
-| An AVR, Eater, or RP2040 image cannot use a certain API | Follow that board's supported subset and numbering; the full host ABI is not implemented on every board. |
+| An AVR, Eater, RP2040, SDK-board, or STC89 image cannot use a certain API | Follow that board's supported subset and numbering; the full host ABI is not implemented on every board. |
 
 Object sizes and static-workspace offsets retain the compiler's **16-bit
 bounds**: array lengths must fit 0..65535, and storage/stride, records, frames,
@@ -1196,6 +1372,9 @@ For deeper reference:
 [Mega](doc/brickwright-mega.md),
 [RV32](doc/brickwright-riscv.md),
 [RP2040](doc/brickwright-rp2040.md),
+[SDK boards](doc/brickwright-embedded.md),
+[STC89/8051](doc/brickwright-8051.md),
+[embedded integration audit](doc/embedded-targets-20261128.md),
 [WASM](doc/brickwright-wasm.md).
 
 ## Credits and licenses
@@ -1210,6 +1389,11 @@ Retain its required notices when redistributing source or binaries. The RV32
 startup and linker layout retain their separate
 [MIT attribution](rt/riscv32/LICENSE.startup) from the companion
 [stc-compiler runtime](https://github.com/CrispStrobe/stc-compiler).
+
+SDK board firmware links additional framework and toolchain components under
+their own licenses. Exported projects and firmware bundles include SDK license
+information; [the SDK notice index](rt/embedded/THIRD_PARTY.md) links the
+component sources and redistribution guidance.
 
 The contents of `third_party/` have their own authors and license terms.
 They are not all covered by Cowgol's BSD license; some components contain

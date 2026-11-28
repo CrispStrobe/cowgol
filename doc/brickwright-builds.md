@@ -15,6 +15,14 @@ make brickwright/msdos
 make brickwright/eater6502
 make brickwright/riscv32
 make brickwright/rp2040-sram
+make brickwright/microbit-v2
+make brickwright/esp8266
+make brickwright/stm32
+make brickwright/pybadge
+make brickwright/esp32
+make brickwright/esp32-c3
+make brickwright/esp32-s3
+make brickwright/stc89c52rc
 make brickwright/wasm32-wasi
 make brickwright/wasm32-brickwright
 make brickwright/wasm-tools
@@ -49,6 +57,14 @@ array defines IDs, sources, drivers, make paths, output filenames and CI workflo
 | `brickwright/msdos` | `dist/brickwright/msdos/` | `program.exe`, `program.asm` | Native Cowgol build dependencies, NASM; bundled djlink |
 | `brickwright/riscv32` | `dist/brickwright/riscv32/` | ELF, binary, generated C, load manifest, startup and linker script | Bare-metal RISC-V GCC and binutils |
 | `brickwright/rp2040-sram` | `dist/brickwright/rp2040-sram/` | ELF, binary, generated C, load manifest, startup and linker script | Bare-metal ARM GCC and binutils |
+| `brickwright/microbit-v2` | `dist/brickwright/microbit-v2/` | ELF, C, firmware/project ZIPs, board metadata | PlatformIO 6.1.18; pinned board platform |
+| `brickwright/esp8266` | `dist/brickwright/esp8266/` | ELF, C, firmware/project ZIPs, board metadata | PlatformIO 6.1.18; pinned board platform |
+| `brickwright/stm32` | `dist/brickwright/stm32/` | ELF, C, firmware/project ZIPs, board metadata | PlatformIO 6.1.18; pinned board platform |
+| `brickwright/pybadge` | `dist/brickwright/pybadge/` | ELF, C, firmware/project ZIPs, board metadata | PlatformIO 6.1.18; pinned board platform |
+| `brickwright/esp32` | `dist/brickwright/esp32/` | ELF, C, firmware/project ZIPs, board metadata | PlatformIO 6.1.18; pinned board platform |
+| `brickwright/esp32-c3` | `dist/brickwright/esp32-c3/` | ELF, C, firmware/project ZIPs, board metadata | PlatformIO 6.1.18; pinned board platform |
+| `brickwright/esp32-s3` | `dist/brickwright/esp32-s3/` | ELF, C, firmware/project ZIPs, board metadata | PlatformIO 6.1.18; pinned board platform |
+| `brickwright/stc89c52rc` | `dist/brickwright/stc89c52rc/` | Intel HEX, map, memory report, C, board metadata | SDCC; s51 for execution tests |
 | `brickwright/wasm32-wasi` | `dist/brickwright/wasm32-wasi/` | `program.wasm` for the console example | Emscripten 3.1.64 |
 | `brickwright/wasm32-brickwright` | `dist/brickwright/wasm32-brickwright/` | `program.wasm` exercising the complete typed host ABI | Emscripten 3.1.64 |
 | `brickwright/wasm-tools` | `dist/brickwright/wasm-tools/` | Three `.mjs`/`.wasm` compiler pairs, `cowgol.mjs`, `runtime.json` | Emscripten 3.1.64 |
@@ -169,3 +185,28 @@ The single-core runtime supplies UART0, checked GPIO and blocking delays at
 select 12 MHz in both its adapter and core/peripheral clock properties; see
 the target guide for the exact loader setup. This target does not produce a
 flashable UF2 or use the native Cowgol Thumb2 Linux backend.
+
+## New SDK and 8051 boards
+
+The [embedded board guide](brickwright-embedded.md) covers micro:bit v2,
+NodeMCU ESP8266, STM32F103C8 Blue Pill, PyBadge, ESP32, ESP32-C3, and ESP32-S3.
+Their [dedicated CI matrix](../.github/workflows/brickwright-embedded.yml) is
+selected from the same catalog, cross-compiles each board's firmware, verifies
+artifact hashes, and uploads one `cowgol-<target>` archive per target.
+
+The [STC89/8051 guide](brickwright-8051.md) covers the separate SDCC runtime.
+The [8051 workflow](../.github/workflows/brickwright-8051.yml) executes real
+compiled Intel HEX in `s51` before publishing `cowgol-stc89c52rc`.
+
+The three existing WebAssembly paths remain explicit CI gates: both application
+profiles and the WASM-hosted compiler tools. Nothing in the board SDK build
+changes WASM's fixed memory or typed-import contracts.
+
+To independently verify downloaded and extracted artifacts:
+
+```sh
+python3 scripts/verify-brickwright-artifacts.py dist/brickwright/esp32-c3
+```
+
+The [current integration record](embedded-targets-20261128.md) records the
+branch audit, implementation checkpoints, and observed validation boundaries.

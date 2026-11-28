@@ -1,0 +1,20 @@
+# Supported Arduino SDK ABI subset. Unsupported APIs are absent deliberately.
+include "brickwright-console.coh";
+sub bw_pin_mode(pin: int32, mode: int32) is
+    @asm "cowgol_bw_pin_mode((int32_t)", pin, ", (int32_t)", mode, ");";
+end sub;
+sub bw_digital_write(pin: int32, value: int32) is
+    @asm "cowgol_bw_digital_write((int32_t)", pin, ", (int32_t)", value, ");";
+end sub;
+sub bw_digital_read(pin: int32): (value: int32) is
+    @asm value, " = cowgol_bw_digital_read((int32_t)", pin, ");";
+end sub;
+sub bw_digital_toggle(pin: int32) is
+    @asm "cowgol_bw_digital_toggle((int32_t)", pin, ");";
+end sub;
+sub bw_delay(milliseconds: int32) is
+    @asm "cowgol_bw_delay((int32_t)", milliseconds, ");";
+end sub;
+sub bw_millis(): (value: int32) is
+    @asm value, " = cowgol_bw_millis();";
+end sub;
