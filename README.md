@@ -1216,8 +1216,10 @@ COWGOL_REQUIRE_8051=1 python3 tests/8051/test_8051_execution.py -v
 The SDK matrix schedules all seven board builds independently and checks each
 firmware bundle's images and hashes. Its host boundary is not an emulated CPU
 or physical board. The 8051 workflow requires both SDCC and `s51`, so missing
-tools fail instead of silently skipping execution. Run outcomes are reported
-by CI for the tested commit.
+tools fail instead of silently skipping execution. Its actual Intel HEX
+execution covers UART input/output, tagged code/data and function pointers,
+GPIO latch behavior, timer delays, dirty-memory startup, bounded allocation,
+and overflow rejection. Run outcomes are reported by CI for the tested commit.
 
 ### Workflows and downloads
 
@@ -1310,8 +1312,10 @@ RV32, and WASM histories through PR #2 and synchronized `main` and `master`.
 The [continuation audit](doc/brickwright-expansion-20261128.md) reconciles the
 later 50-branch baseline and the Mega, native-computer, and RP2040 additions.
 The comprehensive README from PR #6 is retained alongside that target work.
-The [embedded integration audit](doc/embedded-targets-20261128.md) records
-the subsequent SDK/8051 feature branches and their integration checkpoints.
+The [embedded integration audit](doc/embedded-targets-20261128.md) records the
+later 55-branch baseline, the refreshed 60-branch inventory, incorporation of
+the finalized PR #5 main ancestry, and the eight board profiles brought
+together in [PR #7](https://github.com/CrispStrobe/cowgol/pull/7).
 
 Fourteen divergent inherited upstream experiment branches were preserved
 unmerged, with their reasons documented. They are historical work, not an
@@ -1337,7 +1341,7 @@ incremental commits preserve the development history.
 | WASM memory will not grow | Fixed memory is intentional. Choose a sufficient build-time `--memory-size`. |
 | WASM compiler output cannot find `cowgol.h` | Its output is low-level C; compile with `-I rt/cgen` as in the Node example. |
 | Increasing `--ram-size` does not fix a large array/record | Compiler object and static-workspace bounds are separate from runtime allocation. |
-| An AVR, Eater, or RP2040 image cannot use a certain API | Follow that board's supported subset and numbering; the full host ABI is not implemented on every board. |
+| An AVR, Eater, RP2040, SDK-board, or STC89 image cannot use a certain API | Follow that board's supported subset and numbering; the full host ABI is not implemented on every board. |
 
 Object sizes and static-workspace offsets retain the compiler's **16-bit
 bounds**: array lengths must fit 0..65535, and storage/stride, records, frames,
@@ -1364,6 +1368,7 @@ For deeper reference:
 [RP2040](doc/brickwright-rp2040.md),
 [SDK boards](doc/brickwright-embedded.md),
 [STC89/8051](doc/brickwright-8051.md),
+[embedded integration audit](doc/embedded-targets-20261128.md),
 [WASM](doc/brickwright-wasm.md).
 
 ## Credits and licenses
