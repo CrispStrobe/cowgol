@@ -21,6 +21,8 @@ constant folding, the checked-in C bootstrap, and native code generation.
 | Native 68000 | Unsigned byte remainder zero-extends its operands; unsigned word remainder uses `DIVU`. Signed word division/remainder handles divisor `-1` without hardware quotient overflow. |
 | Native PDP-11 | Byte zero-extension clears the high byte with a word operation. Unsigned word division handles high-bit divisors and division by one explicitly; signed word division handles `-1` explicitly. |
 | Native PowerPC | Signed 32-bit division/remainder avoids the architecture's undefined `DIVW` result for the signed minimum divided by `-1`. |
+| Native Thumb-2 | Remainder inputs exclude the quotient scratch register `r6`, so the multiply-subtract step retains the original divisor. Destination cache state is invalidated before emission. |
+| Native Z80 | Byte division/remainder helpers declare every non-result scratch register, including the `B` loop counter, so surrounding live values survive the helper call. |
 
 Division by zero retains each runtime's existing behavior. The fixes do not
 make a zero divisor a successful computation.
@@ -89,12 +91,21 @@ not establish physical-board testing.
 
 ## Source and output paths
 
-The host/AVR, RV32, WASM, and Eater drivers reject output paths that identify
-their source, including direct, symbolic-link, and hardlink aliases, before
-starting a build. Host callback source files are protected on the Cgen route.
-RV32 image metadata and Eater labels receive the applicable source protection,
-and Eater ROM/label destinations must be distinct. These checks prevent a
-successful output operation from destroying an input file.
+The host/AVR, RV32, RP2040, WASM, Eater, retro, SDK-board and 8051 drivers reject
+output paths that identify their source, including direct, symbolic-link and
+hardlink aliases, before starting a build. Host callback source files are
+protected on the Cgen route. Image metadata and Eater labels receive the
+applicable source protection, and multiple destinations must be distinct.
+The regression suite exercises 111 source-alias CLI cases across these drivers
+and their profiles.
+
+Publication of SDK bundles, 8051 outputs, RV32/RP2040 image metadata and Eater
+ROM/labels validates the complete destination set and stages every candidate
+before replacing any existing file. Predictable file/directory, ancestor and
+alias conflicts therefore preserve the old output set. Each replacement uses
+an atomic rename; the set of renames is not a single crash-atomic transaction.
+Concurrent filesystem changes and interruption between renames retain that
+limitation.
 
 All four checked-in C bootstrap programs are regenerated from the integrated
 compiler sources and checked by rebuilding them to a byte-identical fixed

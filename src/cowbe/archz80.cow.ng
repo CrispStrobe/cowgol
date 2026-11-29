@@ -1286,16 +1286,18 @@ gen a := EOR1(a, DEREF1(hl))
 gen a := EOR1(a, CONSTANT():c)
 		{ E_xori($c.value as uint8); }
 
-gen h := DIVU1(h, d) uses a
+// The helpers use B as a loop counter and return both quotient and remainder.
+// Keep every non-result clobber visible to allocation of surrounding values.
+gen h := DIVU1(h, d) uses a|b
 		{ E_callhelper("_dvrmu1"); }
 
-gen a := REMU1(h, d)
+gen a := REMU1(h, d) uses b|h
 		{ E_callhelper("_dvrmu1"); }
 
-gen h := DIVS1(h, d) uses a
+gen h := DIVS1(h, d) uses a|b|d
 		{ E_callhelper("_dvrms1"); }
 
-gen d := REMS1(h, d) // note, result not in A
+gen d := REMS1(h, d) uses a|b|h // note, result not in A
 		{ E_callhelper("_dvrms1"); }
 
 gen a := RSHIFTS1(a, b)
