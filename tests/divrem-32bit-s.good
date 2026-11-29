@@ -7,3 +7,18 @@
 7%-3=1: yes
 -7%-3=-1: yes
 vbig/16=0xabcd: yes
+-7/ONE=-7: yes
+-7/TWO=-3: yes
+-7/FOUR=-1: yes
+-7/EIGHT=0: yes
+-7/-TWO=3: yes
+7/TWO=3: yes
+MIN/TWO: yes
+MIN/minusone=MIN: yes
+MIN%minusone=0: yes
+MIN/-ONE=MIN: yes
+MIN%-ONE=0: yes
+-7/minusone=7: yes
+-7%minusone=0: yes
+folded MIN/-ONE=MIN: yes
+folded MIN%-ONE=0: yes

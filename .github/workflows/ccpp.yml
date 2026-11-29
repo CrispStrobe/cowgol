@@ -34,5 +34,8 @@ jobs:
     - name: Verify legacy console input
       env:
         COWGOL_REQUIRE_NATIVE_TESTS: '1'
-      run: python3 tests/test_console_input.py -v
+      run: |
+        python3 tests/test_console_input.py -v
+        python3 tests/test_powerpc_division.py -v
+        python3 tests/test_x86_division.py -v
 

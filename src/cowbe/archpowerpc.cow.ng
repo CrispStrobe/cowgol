@@ -745,6 +745,33 @@ gen r32 := DEREF4(ADD4(r32:ptr, CONSTANT(value is i16):c))             { R_flush
 		E_nl();
 	end sub;
 
+	sub SignedDivOrRem(dest: RegId, lhs: RegId, rhs: RegId, remainder: uint8) is
+		# PowerPC leaves the result of INT32_MIN / -1 undefined. Handle
+		# division by -1 with wrapping negation, and its remainder with zero.
+		var normal := AllocPLabel();
+		var done := AllocPLabel();
+		E_insn("cmpwi");
+		E_reg(rhs);
+		E(",-1\n");
+		E_jump("bne", normal);
+		if remainder != 0 then
+			R_flush(dest);
+			E_insn("li");
+			E_reg(dest);
+			E(",0\n");
+		else
+			Alu2("neg", dest, lhs);
+		end if;
+		E_b(done);
+		E_label(normal);
+		if remainder != 0 then
+			Rem("divw", dest, lhs, rhs);
+		else
+			Alu3("divw", 0 as string, dest, lhs, rhs, 0 as [Operand]);
+		end if;
+		E_label(done);
+	end sub;
+
 	sub Extend(dest: RegId, src: RegId, sext: uint8, width: uint8) is
 		R_flush(dest);
 		if sext == 0 then
@@ -790,7 +817,7 @@ gen r32 := DIVU4(r32:lhs, r32:rhs) {                                            
 
 gen r32 := DIVS1(r32:lhs, r32:rhs) { Extend($lhs, $lhs, 1, 1); Extend($rhs, $rhs, 1, 1); Alu3("divw", 0 as string, $$, $lhs, $rhs, 0 as [Operand]); }
 gen r32 := DIVS2(r32:lhs, r32:rhs) { Extend($lhs, $lhs, 1, 2); Extend($rhs, $rhs, 1, 2); Alu3("divw", 0 as string, $$, $lhs, $rhs, 0 as [Operand]); }
-gen r32 := DIVS4(r32:lhs, r32:rhs) {                                                     Alu3("divw", 0 as string, $$, $lhs, $rhs, 0 as [Operand]); }
+gen r32 := DIVS4(r32:lhs, r32:rhs) {                                                     SignedDivOrRem($$, $lhs, $rhs, 0); }
 
 gen r32 := REMU1(r32:lhs, r32:rhs) { Extend($lhs, $lhs, 0, 1); Extend($rhs, $rhs, 0, 1); Rem("divwu", $$, $lhs, $rhs); }
 gen r32 := REMU2(r32:lhs, r32:rhs) { Extend($lhs, $lhs, 0, 2); Extend($rhs, $rhs, 0, 2); Rem("divwu", $$, $lhs, $rhs); }
@@ -798,7 +825,7 @@ gen r32 := REMU4(r32:lhs, r32:rhs) {                                            
 
 gen r32 := REMS1(r32:lhs, r32:rhs) { Extend($lhs, $lhs, 1, 1); Extend($rhs, $rhs, 1, 1); Rem("divw", $$, $lhs, $rhs); }
 gen r32 := REMS2(r32:lhs, r32:rhs) { Extend($lhs, $lhs, 1, 2); Extend($rhs, $rhs, 1, 2); Rem("divw", $$, $lhs, $rhs); }
-gen r32 := REMS4(r32:lhs, r32:rhs) {                                                     Rem("divw", $$, $lhs, $rhs); }
+gen r32 := REMS4(r32:lhs, r32:rhs) {                                                     SignedDivOrRem($$, $lhs, $rhs, 1); }
 
 gen r32 := AND1(r32:lhs, r32|immu16:rhs) { Alu3("and", "andi.", $$, $lhs, $rhs, &$@rhs.operand); }
 gen r32 := AND2(r32:lhs, r32|immu16:rhs) { Alu3("and", "andi.", $$, $lhs, $rhs, &$@rhs.operand); }

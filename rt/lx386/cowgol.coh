@@ -48,11 +48,17 @@ sub divmodu32(lhs: uint32, rhs: uint32): (quot: uint32, rem: uint32) is
 end sub;
 
 sub divmods32(lhs: int32, rhs: int32): (quot: int32, rem: int32) is
-    @asm "mov ", lhs, ", %eax";
-    @asm "cdq";
-    @asm "idivl ", rhs;
-    @asm "movl %eax, ", quot;
-    @asm "movl %edx, ", rem;
+    # IDIV traps on the minimum signed value divided by -1. Cowgol wraps.
+    if rhs == -1 then
+        quot := -lhs;
+        rem := 0;
+    else
+        @asm "mov ", lhs, ", %eax";
+        @asm "cdq";
+        @asm "idivl ", rhs;
+        @asm "movl %eax, ", quot;
+        @asm "movl %edx, ", rem;
+    end if;
 end sub;
 
 sub MemSet(ptr: [uint8], data: uint8, length: intptr) is

@@ -153,6 +153,9 @@ def parse_args(argv=None):
         parser.error("runtime arena and stack must leave memory for program data and the C heap")
     if not shlex.split(args.emcc) or not shlex.split(args.bootstrap_cc):
         parser.error("--emcc and --bootstrap-cc must name compilers")
+    if args.output.resolve() == args.source.resolve() or (
+            args.output.exists() and args.source.exists() and args.output.samefile(args.source)):
+        parser.error("output must not overwrite the Cowgol source")
     return args
 
 

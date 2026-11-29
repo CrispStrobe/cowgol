@@ -47,6 +47,14 @@ def parse_args(argv=None):
         parser.error("source and --output are required unless --build-only is used")
     if args.labels and args.emit != "rom":
         parser.error("--labels requires --emit rom")
+    if args.source:
+        for destination in (args.output, args.labels):
+            if destination and (destination.resolve() == args.source.resolve() or
+                                (destination.exists() and args.source.exists() and destination.samefile(args.source))):
+                parser.error("output paths must not overwrite the Cowgol source")
+    if args.output and args.labels and (args.output.resolve() == args.labels.resolve() or
+            (args.output.exists() and args.labels.exists() and args.output.samefile(args.labels))):
+        parser.error("--output and --labels must be different paths")
     return args
 
 

@@ -681,7 +681,9 @@
 	end sub;
 
 	sub E_uxtb(reg: RegId) is
-		E_andi(0x00ff, reg);
+		# MOVB into a register sign-extends; clear the enclosing word's
+		# upper byte, even when the operand has an 8-bit register class.
+		E_andi(0x00ff, hireg(reg));
 	end sub;
 
 	sub E_shl(value: RegId, reg: RegId) is
@@ -912,6 +914,49 @@
 
 	sub E_div(rhs: RegId, lhs: RegId) is
 		E_alu2w("DIV", rhs, lhs);
+	end sub;
+
+	sub E_divu2(rhs: RegId) is
+		# DIV is signed. A high-bit unsigned divisor gives a quotient of
+		# zero or one; division by one can overflow its signed quotient.
+		var high := AllocPLabel();
+		var normal := AllocPLabel();
+		var done := AllocPLabel();
+		E_clr(REG_R0);
+		E_tst(rhs);
+		E_jump("BMI", high);
+		E_cmpi(1, rhs);
+		E_jump("BNE", normal);
+		E_move(REG_R1, REG_R0);
+		E_clr(REG_R1);
+		E_jmp(done);
+		E_label(high);
+		E_cmp(REG_R1, rhs);
+		E_jump("BLO", done);
+		E_sub(rhs, REG_R1);
+		E_inc(REG_R0);
+		E_jmp(done);
+		E_label(normal);
+		E_div(rhs, REG_R0);
+		E_label(done);
+	end sub;
+
+	sub E_divs2(rhs: RegId) is
+		# The signed minimum divided by -1 overflows DIV's 16-bit quotient.
+		# Negation has the required wrapping result, with remainder zero.
+		var normal := AllocPLabel();
+		var done := AllocPLabel();
+		E_cmpi(-1, rhs);
+		E_jump("BNE", normal);
+		E_move(REG_R1, REG_R0);
+		E_neg(REG_R0);
+		E_clr(REG_R1);
+		E_jmp(done);
+		E_label(normal);
+		E_tst(REG_R1);
+		E_sxt(REG_R0);
+		E_div(rhs, REG_R0);
+		E_label(done);
 	end sub;
 
 	sub E_loadconst(reg: RegId, value: Arith) is
@@ -1568,15 +1613,15 @@ gen r4r5 := MUL4(r2r3:lhs, r0r1:rhs)             { E_mul4($$, $lhs, $rhs); }
 
 gen r0b := DIVU1(r1b, r8n01:rhs)                 { E_uxtb($rhs); E_uxtb(REG_R1); E_clr(REG_R0); E_div($rhs, REG_R0); }
 gen r1b := REMU1(r1b, r8n01:rhs)                 { E_uxtb($rhs); E_uxtb(REG_R1); E_clr(REG_R0); E_div($rhs, REG_R0); }
-gen r0  := DIVU2(r1, r16n01:rhs)                 { E_clr(REG_R0); E_div($rhs, REG_R0); }
-gen r1  := REMU2(r1, r16n01:rhs)                 { E_clr(REG_R0); E_div($rhs, REG_R0); }
+gen r0  := DIVU2(r1, r16n01:rhs) uses r1         { E_divu2($rhs); }
+gen r1  := REMU2(r1, r16n01:rhs) uses r0         { E_divu2($rhs); }
 gen r2r3 := DIVU4(r2r3, r0r1) uses r4r5          { E_callhelper("_divremu4"); }
 gen r4r5 := REMU4(r2r3, r0r1)                    { E_callhelper("_divremu4"); }
 
 gen r0b := DIVS1(r1b, r8n01:rhs)                 { E_sxtb($rhs); E_sxtb(REG_R1B); E_sxt(REG_R0); E_div($rhs, REG_R0); }
 gen r1b := REMS1(r1b, r8n01:rhs)                 { E_sxtb($rhs); E_sxtb(REG_R1B); E_sxt(REG_R0); E_div($rhs, REG_R0); }
-gen r0  := DIVS2(r1, r16n01:rhs) uses r1         { E_tst(REG_R1); E_sxt(REG_R0); E_div($rhs, REG_R0); }
-gen r1  := REMS2(r1, r16n01:rhs)                 { E_tst(REG_R1); E_sxt(REG_R0); E_div($rhs, REG_R0); }
+gen r0  := DIVS2(r1, r16n01:rhs) uses r1         { E_divs2($rhs); }
+gen r1  := REMS2(r1, r16n01:rhs) uses r0         { E_divs2($rhs); }
 gen r2r3 := DIVS4(r2r3, r0r1) uses r4r5          { E_callhelper("_divrems4"); }
 gen r4r5 := REMS4(r2r3, r0r1)                    { E_callhelper("_divrems4"); }
 

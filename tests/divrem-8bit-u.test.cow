@@ -18,3 +18,22 @@ print("three%two==one"); if three%two==one then yes(); else no(); end if;
 print("two%two==zero");  if two%two==zero  then yes(); else no(); end if;
 print("one%two==one");   if one%two==one   then yes(); else no(); end if;
 print("zero%two==zero"); if zero%two==zero then yes(); else no(); end if;
+
+# Exercise unsigned values and divisors with the top bit set.
+var maximum: uint8 := 255;
+var midpoint: uint8 := 128;
+var highdivisor: uint8 := 129;
+print("max/two==127"); if maximum/two==127 then yes(); else no(); end if;
+print("max%two==1"); if maximum%two==1 then yes(); else no(); end if;
+print("max%three==0"); if maximum%three==0 then yes(); else no(); end if;
+print("mid%three==2"); if midpoint%three==2 then yes(); else no(); end if;
+print("max%high==126"); if maximum%highdivisor==126 then yes(); else no(); end if;
+print("mid%high==128"); if midpoint%highdivisor==128 then yes(); else no(); end if;
+print("one%max==1"); if one%maximum==1 then yes(); else no(); end if;
+print("max%max==0"); if maximum%maximum==0 then yes(); else no(); end if;
+print("max/high==1"); if maximum/highdivisor==1 then yes(); else no(); end if;
+print("mid/high==0"); if midpoint/highdivisor==0 then yes(); else no(); end if;
+print("one/max==0"); if one/maximum==0 then yes(); else no(); end if;
+print("max/max==1"); if maximum/maximum==1 then yes(); else no(); end if;
+print("max/one==255"); if maximum/one==255 then yes(); else no(); end if;
+print("mid/one==128"); if midpoint/one==128 then yes(); else no(); end if;

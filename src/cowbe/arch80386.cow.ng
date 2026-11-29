@@ -505,17 +505,34 @@
 	end sub;
 
 	sub E_idiv(src: RegId) is
+		var quotient: RegId;
+		var remainder: RegId;
 		if (src & REGCLASS_R8) != 0 then
-			R_flush(REG_AX);
+			quotient := REG_AL;
+			remainder := REG_AH;
 		elseif (src & REGCLASS_R16) != 0 then
-			R_flush(REG_DX|REG_AX);
+			quotient := REG_AX;
+			remainder := REG_DX;
 		else
-			R_flush(REG_EDX|REG_EAX);
+			quotient := REG_EAX;
+			remainder := REG_EDX;
 		end if;
-		R_flush(src);
+
+		# IDIV traps on MIN / -1, but Cowgol arithmetic wraps. Negation
+		# produces the wrapped quotient for every dividend and a zero remainder.
+		# Private labels cannot collide with labels supplied by the frontend.
+		var divide := -AllocLabel();
+		var done := -AllocLabel();
+		E_cmpi(-1, src);
+		E_jne(divide);
+		E_neg(quotient);
+		E_xor(remainder, remainder);
+		E_jmp(done);
+		E_label(divide);
 		E_insn("idiv", src);
 		E_reg(src);
 		E_nl();
+		E_label(done);
 	end sub;
 
 	sub E_ext(src: RegId, dest: RegId, sext: uint8) is
