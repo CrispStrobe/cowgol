@@ -80,9 +80,33 @@ def testsuite(self, name, toolchain: Target = None):
     )
 
 
+native_execution = simplerule(
+    name="native-execution",
+    ins=[
+        "./test_native_execution.py",
+        "src/toolchains.py",
+        "config.py",
+        "build/ab.py",
+        "build/ab.ninja",
+        "build/_sandbox.py",
+        "build/c.py",
+        "build/toolchain.py",
+        "build/utils.py",
+        "build/yacc.py",
+        "build/tass64.py",
+        "build/nasm.py",
+        "third_party/zmac/build.py",
+        "third_party/djlink/build.py",
+    ],
+    outs=["=stamp"],
+    commands=["$(PYTHON) $[ins[0]] -v", "touch $[outs]"],
+    label="TEST-NATIVE-EXECUTION",
+)
+
+
 export(
     name="tests",
-    deps=[
+    deps=[native_execution] + [
         testsuite(name="tests-" + toolchain.localname, toolchain=toolchain)
         for toolchain in TOOLCHAINS
     ],
