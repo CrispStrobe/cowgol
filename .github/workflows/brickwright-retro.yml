@@ -9,6 +9,10 @@ on:
 permissions:
   contents: read
 
+defaults:
+  run:
+    shell: bash
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
@@ -38,6 +42,80 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y build-essential ninja-build lua5.4 bison flex gpp moreutils libfl-dev libreadline-dev nasm
+      - name: Verify bundled assembler diagnostics and output cleanup
+        if: matrix.target == 'cpmz80'
+        run: |
+          make bin/zmac
+          python3 -m unittest discover -s tests -p test_zmac_diagnostics.py -v
+      - name: Record controlled assembler before and after comparisons
+        if: matrix.target == 'cpmz80'
+        run: |
+          mkdir -p .obj/zmac-evidence
+          baseline=604f5a546bc8715d2cc91cd7ecd08c5547a07da4
+          first_fix=31360587a4420b337b1da9712820861d6f2d7bf5
+          git fetch --no-tags --depth=1 origin "$baseline" "$first_fix"
+          git show "$baseline:third_party/zmac/zmac.y" > .obj/zmac-evidence/baseline.y
+          git show "$first_fix:third_party/zmac/zmac.y" > .obj/zmac-evidence/first_fix.y
+          cp third_party/zmac/zmac.y .obj/zmac-evidence/fixed.y
+          gcc -O1 -Ithird_party/zmac -c third_party/zmac/mio.c -o .obj/zmac-evidence/mio.o
+          g++ -O1 -Ithird_party/zmac -c third_party/zmac/zi80dis.cpp -o .obj/zmac-evidence/zi80dis.o
+          for variant in baseline first_fix fixed; do
+            bison --defines=".obj/zmac-evidence/$variant.h" \
+              --output=".obj/zmac-evidence/$variant.c" ".obj/zmac-evidence/$variant.y"
+            gcc -O1 -Ithird_party/zmac -c ".obj/zmac-evidence/$variant.c" \
+              -o ".obj/zmac-evidence/$variant.o"
+            g++ ".obj/zmac-evidence/$variant.o" .obj/zmac-evidence/mio.o \
+              .obj/zmac-evidence/zi80dis.o -o ".obj/zmac-evidence/zmac-$variant"
+          done
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          output = Path('.obj/zmac-evidence')
+          evidence = {'compiler_checkout': subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
+                      'compiler_tree': subprocess.check_output(['git', 'rev-parse', 'HEAD^{tree}'], text=True).strip(),
+                      'run_id': os.environ['GITHUB_RUN_ID'], 'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
+                      'workflow': '.github/workflows/brickwright-retro.yml',
+                      'variant_compile_flags': ['-O1', '-Ithird_party/zmac'],
+                      'versions': {tool: subprocess.check_output([tool, '--version'], text=True).splitlines()[0]
+                                   for tool in ('gcc', 'g++', 'bison')}}
+          (output / 'build-identity.json').write_text(json.dumps(evidence, indent=2) + '\n')
+          PY
+          python3 tests/record_zmac_diagnostics.py \
+            --variant baseline=.obj/zmac-evidence/zmac-baseline \
+            --variant first_fix=.obj/zmac-evidence/zmac-first_fix \
+            --variant fixed=.obj/zmac-evidence/zmac-fixed \
+            --source baseline=.obj/zmac-evidence/baseline.y \
+            --source first_fix=.obj/zmac-evidence/first_fix.y \
+            --source fixed=.obj/zmac-evidence/fixed.y \
+            --revision baseline="$baseline" --revision first_fix="$first_fix" \
+            --revision fixed="$(git rev-parse HEAD)" --output .obj/zmac-evidence/evidence.json
+      - name: Preserve assembler evidence in the job log
+        if: always() && matrix.target == 'cpmz80'
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import json
+          from pathlib import Path
+          for name in ('build-identity.json', 'evidence.json'):
+              path = Path('.obj/zmac-evidence') / name
+              if not path.is_file():
+                  continue
+              data = path.read_bytes()
+              print('ZMAC_EVIDENCE ' + json.dumps({'event': 'begin', 'file': name,
+                    'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest(),
+                    'ends_with_newline': data.endswith(b'\n')}), flush=True)
+              for line in data.decode('utf-8').splitlines():
+                  print('ZMAC_EVIDENCE_LINE ' + json.dumps({'file': name, 'line': line}), flush=True)
+              print('ZMAC_EVIDENCE ' + json.dumps({'event': 'end', 'file': name}), flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always() && matrix.target == 'cpmz80'
+        with:
+          name: zmac-diagnostic-evidence
+          path: .obj/zmac-evidence/
+          if-no-files-found: warn
       - name: Compile and execute native programs with bundled CPU emulators
         env:
           RETRO_TARGET: ${{ matrix.target }}
