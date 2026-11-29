@@ -1123,6 +1123,12 @@ runtime contracts and qualification boundaries described above.
 
 ### Compiler fixes from application testing
 
+The [bundled zmac correction](doc/zmac-diagnostics.md) makes failed-pass
+handling and diagnostic locations reliable, including when no listing is
+requested. Eleven real assembler tests cover invalid conditional assembly,
+output cleanup, valid Z80/8080 bytes and genuine phase/undefined-symbol errors.
+The CP/M Z80 workflow runs them and preserves controlled before/after evidence.
+
 [PR #8](https://github.com/CrispStrobe/cowgol/pull/8) incorporates compiler and
 driver fixes found while compiling a broader corpus of Cowgol applications.
 The corresponding small, self-contained regressions are public in this repository:
