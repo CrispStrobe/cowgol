@@ -206,11 +206,30 @@ bw_print_text("bounded allocation");
                 self.assertIn(diagnostic, process.stderr)
                 self.assertEqual(output.read_bytes(), b"earlier executable")
 
+    def upstream_fixture(self, name):
+        source = (ROOT / "tests" / f"{name}.test.cow").read_text()
+        expected = (ROOT / "tests" / f"{name}.good").read_text()
+        if self.mcu == "atmega168p" and name == "divrem-32bit-s":
+            # Keep every arithmetic expression and branch, but shorten its
+            # diagnostic label to fit the real 512-byte static budget. Match
+            # each original label exactly once so fixture changes cannot
+            # silently remove coverage or alter the expected output order.
+            compact = []
+            for index, line in enumerate(expected.splitlines(), 1):
+                self.assertTrue(line.endswith(": yes"), line)
+                label = line[:-len(": yes")]
+                literal = f'print("{label}")'
+                self.assertEqual(source.count(literal), 1, label)
+                source = source.replace(literal, f'print("{index}")', 1)
+                compact.append(f"{index}: yes\n")
+            expected = "".join(compact)
+        return source, expected
+
     def test_upstream_arithmetic_records_and_pointer_fixtures(self):
         for name in ("arrayinitialisers", "recordinitialisers", "pointers", "nested-calls",
                      "divrem-32bit-s", "mul-32bit-u", "shifts-32bit", "malloc"):
             with self.subTest(name=name):
-                source = (ROOT / "tests" / f"{name}.test.cow").read_text()
+                source, expected = self.upstream_fixture(name)
                 if self.mcu == "atmega168p" and name in ("recordinitialisers", "pointers", "shifts-32bit"):
                     # Their static arrays/diagnostic strings exceed this
                     # MCU's 512-byte static budget. Assert the real refusal;
@@ -226,7 +245,7 @@ bw_print_text("bounded allocation");
                     self.assertIn("Out of memory", run["text"])
                 else:
                     self.assertEqual(run["status"], 0)
-                    self.assertEqual(run["text"], (ROOT / "tests" / f"{name}.good").read_text())
+                    self.assertEqual(run["text"], expected)
 
 
 class ATmega168PTests(AVRTests):
