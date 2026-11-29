@@ -171,10 +171,9 @@ class ConsoleInputTests(unittest.TestCase):
         elif target == "ataritos":
             runner = emulator("ataritosemu")
             command = [runner, binary]
-        elif target == "lx68k" and emulator("lx68kemu"):
-            runner = emulator("lx68kemu")
-            command = [runner, binary]
         else:
+            # Match the Linux runners in src/toolchains.py. The bundled
+            # lx68kemu loader only accepts ELFs with a single program header.
             qemu = {"lx386": "qemu-i386", "lxthumb2": "qemu-arm",
                     "lx68k": "qemu-m68k", "lxppc": "qemu-ppc"}[target]
             runner = shutil.which(qemu)
