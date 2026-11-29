@@ -4,6 +4,7 @@ on:
   push:
     branches: [main, master]
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, labeled]
   workflow_dispatch:
 
 concurrency:
@@ -15,6 +16,7 @@ permissions:
 
 jobs:
   cgen-host:
+    if: ${{ github.event.action != 'labeled' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -24,6 +26,7 @@ jobs:
           python3 -m unittest discover -s tests -p test_brickwright.py -v
           python3 -m unittest discover -s tests -p test_brickwright_build.py -v
   eater6502-rom:
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:compiler')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:compiler')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -45,6 +48,7 @@ jobs:
           BW_BOARD_ROOT: ${{ github.workspace }}/test-deps/bw-board
         run: python3 -m unittest discover -s tests -p test_eater6502.py -v
   avr-profiles:
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:compiler')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:compiler')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
