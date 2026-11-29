@@ -39,3 +39,9 @@ print("MIN/-ONE=MIN"); if minimum/-1 == minimum then yes(); else no(); end if;
 print("MIN%-ONE=0"); if minimum%-1 == 0 then yes(); else no(); end if;
 print("-7/minusone=7"); if mseven/minusone == 7 then yes(); else no(); end if;
 print("-7%minusone=0"); if mseven%minusone == 0 then yes(); else no(); end if;
+
+# Literal operands and multiplication obey fixed-width rollover.
+print("7/ALL=-7"); if seven/65535 == -7 then yes(); else no(); end if;
+print("7%ALL=0"); if seven%65535 == 0 then yes(); else no(); end if;
+print("MIN/ALL=MIN"); if minimum/65535 == minimum then yes(); else no(); end if;
+print("MIN%ALL=0"); if minimum%65535 == 0 then yes(); else no(); end if;

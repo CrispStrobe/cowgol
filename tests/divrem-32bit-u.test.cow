@@ -33,3 +33,8 @@ print("big%mil==bigmodmil"); if big%mil==(0x12345678%1000000) then yes(); else n
 #(q, r) := divmodu32(0x29, 10);
 #print("divmod 41/10==4"); if q==4 then yes(); else no(); end if;
 #print("divmod 41%10==1"); if r==1 then yes(); else no(); end if;
+
+# Literal operands and multiplication obey fixed-width rollover.
+var high: uint32 := 0x80000000;
+print("high/HIGH=1"); if high / -2147483648 == 1 then yes(); else no(); end if;
+print("high%HIGH=0"); if high % -2147483648 == 0 then yes(); else no(); end if;

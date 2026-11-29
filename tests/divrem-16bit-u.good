@@ -24,3 +24,7 @@ one/max==0: yes
 max/max==1: yes
 max/one==65535: yes
 mid/one==32768: yes
+mid/-ONE==0: yes
+mid%-ONE==mid: yes
+max/-ONE==1: yes
+max%-ONE==0: yes

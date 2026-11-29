@@ -37,3 +37,9 @@ print("one/max==0"); if one/maximum==0 then yes(); else no(); end if;
 print("max/max==1"); if maximum/maximum==1 then yes(); else no(); end if;
 print("max/one==255"); if maximum/one==255 then yes(); else no(); end if;
 print("mid/one==128"); if midpoint/one==128 then yes(); else no(); end if;
+
+# Literal operands and multiplication obey fixed-width rollover.
+print("mid/-ONE==0"); if midpoint/-1 == 0 then yes(); else no(); end if;
+print("mid%-ONE==mid"); if midpoint%-1 == midpoint then yes(); else no(); end if;
+print("max/-ONE==1"); if maximum/-1 == 1 then yes(); else no(); end if;
+print("max%-ONE==0"); if maximum%-1 == 0 then yes(); else no(); end if;

@@ -10,3 +10,5 @@ one%two==one: yes
 zero%two==zero: yes
 big/mil==bigdivmil: yes
 big%mil==bigmodmil: yes
+high/HIGH=1: yes
+high%HIGH=0: yes
