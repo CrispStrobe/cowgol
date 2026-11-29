@@ -159,6 +159,26 @@ class ArtifactContractTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "regular file"):
             self.verify(directory)
 
+    def test_duplicate_json_members_are_rejected_at_every_level(self):
+        directory, manifest = self.bundle()
+        original = json.dumps(manifest)
+        replacements = (
+            ('"target":', '"target": "unadvertised-target", "target":'),
+            ('"target":', '"ta\\u0072get": "cgen-host", "target":'),
+            ('"files":', '"files": [], "files":'),
+            ('"size":', '"size": 0, "size":'),
+            ('"sha256":', '"sha256": "invalid", "sha256":'),
+        )
+        for key, replacement in replacements:
+            with self.subTest(replacement=replacement):
+                # The previous last-member-wins decoder accepted every case:
+                # all final member values still describe the valid bundle.
+                text = original.replace(key, replacement, 1)
+                self.assertEqual(json.loads(text), manifest)
+                (directory / "manifest.json").write_text(text)
+                with self.assertRaisesRegex(ValueError, "duplicate JSON member"):
+                    self.verify(directory)
+
     def test_malformed_entries_fail_cleanly(self):
         directory, original = self.bundle()
         mutations = (

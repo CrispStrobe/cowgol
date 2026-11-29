@@ -13,11 +13,20 @@ REVISION = re.compile(r"(?:[0-9a-f]{40}|[0-9a-f]{64})\Z")
 DIGEST = re.compile(r"[0-9a-f]{64}\Z")
 
 
+def unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate JSON member: {key}")
+        result[key] = value
+    return result
+
+
 def verify(directory, *, expected_target=None, expected_source_commit=None):
     manifest_path = directory / "manifest.json"
     if manifest_path.is_symlink() or not manifest_path.is_file():
         raise ValueError("manifest is missing or is not a regular file")
-    manifest = json.loads(manifest_path.read_text())
+    manifest = json.loads(manifest_path.read_text(), object_pairs_hook=unique_object)
     if not isinstance(manifest, dict):
         raise ValueError("manifest must be an object")
     if type(manifest.get("schemaVersion")) is not int or manifest["schemaVersion"] != 1:
@@ -28,7 +37,8 @@ def verify(directory, *, expected_target=None, expected_source_commit=None):
     if expected_source_commit is not None and revision != expected_source_commit:
         raise ValueError(f"source revision mismatch: expected {expected_source_commit}, got {revision}")
 
-    entries = {entry["id"]: entry for entry in json.loads(CATALOG.read_text())["buildTargets"]}
+    catalog = json.loads(CATALOG.read_text(), object_pairs_hook=unique_object)
+    entries = {entry["id"]: entry for entry in catalog["buildTargets"]}
     target = manifest.get("target")
     if not isinstance(target, str) or target not in entries:
         raise ValueError(f"unknown artifact target: {target!r}")

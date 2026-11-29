@@ -2,14 +2,34 @@
 """Keep advertised platform coverage tied to the real build configurations."""
 
 import ast
+import argparse
 import json
 from pathlib import Path
 import re
+import shlex
 import unittest
 
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = json.loads((ROOT / "doc/brickwright-targets.json").read_text())
+MATRIX_TARGET = "__MATRIX_TARGET__"
+
+
+def workflow_steps(body):
+    """Extract step blocks and job IDs without depending on a YAML package.
+
+    This only reads the indented job/step structure used by these workflows;
+    command arguments are parsed separately with shell quoting rules.
+    """
+    body = body.split("\njobs:", 1)[1]
+    jobs = list(re.finditer(r"(?m)^  ([a-zA-Z0-9_-]+):\s*$", body))
+    for step in re.finditer(r"(?m)^([ ]+)- (?:name|uses|id):", body):
+        job = next(match.group(1) for match in reversed(jobs) if match.start() < step.start())
+        indentation = len(step.group(1))
+        lines = body[step.start():].splitlines()
+        end = next((index for index, line in enumerate(lines[1:], 1)
+                    if line.strip() and len(line) - len(line.lstrip()) <= indentation), len(lines))
+        yield job, "\n".join(lines[:end])
 
 
 class PlatformCatalogTests(unittest.TestCase):
@@ -68,6 +88,53 @@ class PlatformCatalogTests(unittest.TestCase):
                         if re.search(r"\bmake\s+brickwright/", line):
                             actual.update(re.findall(r"brickwright/([a-z0-9-]+)", line))
                     self.assertEqual(actual, expected)
+
+    def test_every_artifact_upload_follows_identity_verification(self):
+        parser = argparse.ArgumentParser(add_help=False)
+        parser.add_argument("directory", nargs="+")
+        parser.add_argument("--target", required=True)
+        parser.add_argument("--source-commit", required=True)
+        entries = CATALOG["buildTargets"]
+        for workflow in {entry["ciWorkflow"] for entry in entries}:
+            with self.subTest(workflow=workflow):
+                body = (ROOT / workflow).read_text()
+                expected = {entry["id"] for entry in entries if entry["ciWorkflow"] == workflow}
+                # Resolve the explicit retro matrix or the catalog-driven
+                # matrices whose routing is checked by the build-command test.
+                explicit = re.search(r"target:\s*\[([^\]]+)\]", body)
+                matrix = ({name.strip().strip("\"'") for name in explicit.group(1).split(",")}
+                          if explicit else expected)
+                verified, uploaded = {}, set()
+                for job, step in workflow_steps(body):
+                    step = re.sub(r"\$\{\{\s*matrix\.target\s*\}\}", MATRIX_TARGET, step)
+                    step = re.sub(r"\\\n\s*", " ", step)
+                    for line in step.splitlines():
+                        if "scripts/verify-brickwright-artifacts.py" not in line:
+                            continue
+                        tokens = shlex.split(line)
+                        script = tokens.index("scripts/verify-brickwright-artifacts.py")
+                        self.assertEqual(tokens[script - 1], "python3")
+                        args = parser.parse_args(tokens[script + 1:])
+                        self.assertRegex(args.source_commit, r"^\$\(\s*git\s+rev-parse\s+HEAD\s*\)$")
+                        self.assertEqual(len(args.directory), 1)
+                        self.assertEqual(Path(args.directory[0]), Path("dist/brickwright") / args.target)
+                        # A conditional or tolerated verification failure would
+                        # permit an upload without a successful contract gate.
+                        self.assertNotRegex(step, r"(?m)^\s+if:")
+                        self.assertNotRegex(step, r"continue-on-error:\s*true")
+                        targets = matrix if args.target == MATRIX_TARGET else {args.target}
+                        verified.setdefault(job, set()).update(targets)
+                    if "uses: actions/upload-artifact@" in step:
+                        targets = set()
+                        for target in re.findall(r"dist/brickwright/([a-zA-Z0-9_-]+)", step):
+                            targets.update(matrix if target == MATRIX_TARGET else {target})
+                        if targets:
+                            self.assertIn("if-no-files-found: error", step)
+                            self.assertLessEqual(targets, verified.get(job, set()),
+                                                 f"{job} uploads unverified targets: {targets}")
+                            uploaded.update(targets)
+                self.assertEqual(set().union(*verified.values()), expected)
+                self.assertEqual(uploaded, expected)
 
 
 if __name__ == "__main__":

@@ -58,6 +58,10 @@ jobs:
             printf 'Cowgol embedded console\n-2147483648\n2147483647\n21\nno arguments\n' > expected.txt
           fi
           diff -u expected.txt actual.txt
+      - name: Verify published artifact contract
+        run: |
+          python3 scripts/verify-brickwright-artifacts.py dist/brickwright/${{ matrix.target }} \
+            --target ${{ matrix.target }} --source-commit "$(git rev-parse HEAD)"
       - uses: actions/upload-artifact@v4
         with:
           name: cowgol-${{ matrix.target }}

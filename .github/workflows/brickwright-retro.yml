@@ -125,6 +125,10 @@ jobs:
         run: python3 -m unittest discover -s tests/brickwright-retro -p test_retro.py -v
       - name: Build the published target path
         run: make brickwright/${{ matrix.target }}
+      - name: Verify published artifact contract
+        run: |
+          python3 scripts/verify-brickwright-artifacts.py dist/brickwright/${{ matrix.target }} \
+            --target ${{ matrix.target }} --source-commit "$(git rev-parse HEAD)"
       - uses: actions/upload-artifact@v4
         with:
           name: cowgol-${{ matrix.target }}

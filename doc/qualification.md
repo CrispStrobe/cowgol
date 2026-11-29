@@ -274,6 +274,10 @@ metadata, a full Git commit ID, every required payload and its recorded size
 and SHA-256 digest. Missing files remain failures even if their rows have also
 been removed from the manifest. Manifest entries outside the catalog contract,
 duplicate entries and symlinked payloads or manifests are rejected.
+Repeated JSON member names are rejected at every object level, including file
+entries, so different JSON readers cannot interpret conflicting package metadata.
+Every artifact-producing workflow runs this check with the expected target and
+checked-out commit before uploading any public target package.
 
 To bind a download to the target and source revision you requested, supply the
 expected identity from the producing workflow:

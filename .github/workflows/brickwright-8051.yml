@@ -33,8 +33,10 @@ jobs:
         run: python3 tests/8051/test_8051_execution.py -v
       - name: Build the published STC89 target path
         run: make brickwright/stc89c52rc
-      - name: Verify artifact hashes
-        run: python3 scripts/verify-brickwright-artifacts.py dist/brickwright/stc89c52rc
+      - name: Verify published artifact contract
+        run: |
+          python3 scripts/verify-brickwright-artifacts.py dist/brickwright/stc89c52rc \
+            --target stc89c52rc --source-commit "$(git rev-parse HEAD)"
       - uses: actions/upload-artifact@v4
         with:
           name: cowgol-stc89c52rc
