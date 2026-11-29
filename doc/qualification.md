@@ -42,6 +42,35 @@ The wider corpus is separate from this public compiler repository; the public, m
 
 The compiler's regression evidence is public without exposing source-archive content or assuming the archive's license permits publication. Rebuild native tools after native code-generator changes. Regenerated bootstrap tools must include applicable shared/C backend changes, or the convenient and WASM compiler routes will continue using old behavior.
 
+## Native platform coverage
+
+The native suite in [tests/build.py](../tests/build.py) currently schedules 45
+fixtures for each of 15 execution configurations when their required tools are
+installed. The [C/C++ workflow](../.github/workflows/ccpp.yml) installs those
+tools and runs the suite. These configurations are separate from the 23 public
+artifact paths: for example, the BBC Tube environments have native execution
+tests even though they have no `brickwright/<target>` artifact recipe.
+
+| Native configurations | Execution route |
+| --- | --- |
+| `nncgen` | Rebuilt C compiler output on the Linux host |
+| `ncpm`, `ncpmz` | Bundled CP/M emulator |
+| `unixv7` | Bundled PDP-11 Unix `apout` emulator |
+| `fuzix6303` | Bundled Fuzix 6303 emulator |
+| `lx386`, `lxthumb2`, `lx68k`, `lxppc` | QEMU user-mode executors for the matching Linux ABI |
+| `bbct`, `bbctiny`, `bbct6502` | Bundled BBC Tube emulator |
+| `msdos` | Bundled 8086/DOS emulator |
+| `ataritos`, `amigacpm` | Bundled Atari TOS and Amiga CP/M-68k emulators |
+| `bk10dx` | Binary builds only; no configured BK10DX execution emulator |
+
+Each corresponding [catalog](brickwright-targets.json) entry records its
+`nativeQualification` toolchain, workflow, scope and runner. This describes the
+configured gate; use the run for the relevant commit to establish a pass.
+`tests/test_platform_catalog.py` compares these records with the actual native
+toolchain declarations and checks that every advertised artifact path has a
+build command in its assigned workflow. It does not count missing local tools,
+skipped jobs or build-only targets as execution results.
+
 ## Local execution and workflow reference
 
 Tests compile real Cowgol programs and execute the resulting host, AVR, Eater,
@@ -59,6 +88,8 @@ With the quick-start dependencies:
 ```sh
 python3 -m unittest discover -s tests -p test_brickwright.py -v
 python3 -m unittest discover -s tests -p test_brickwright_build.py -v
+python3 tests/test_artifact_contract.py -v
+python3 tests/test_platform_catalog.py -v
 ```
 
 These suites include compiler-selection precedence, paths containing spaces,
@@ -238,6 +269,28 @@ From the repository root, extract a successful target archive into its catalog l
 python3 scripts/verify-brickwright-artifacts.py dist/brickwright/esp32-c3
 ```
 
-This checks the artifact contract, not device execution. Keep the manifest, notices and complete image set. Reproduce the actual test on the target if execution evidence is required.
+The verifier requires a known catalog target, matching source/profile/build
+metadata, a full Git commit ID, every required payload and its recorded size
+and SHA-256 digest. Missing files remain failures even if their rows have also
+been removed from the manifest. Manifest entries outside the catalog contract,
+duplicate entries and symlinked payloads or manifests are rejected.
+
+To bind a download to the target and source revision you requested, supply the
+expected identity from the producing workflow:
+
+```sh
+python3 scripts/verify-brickwright-artifacts.py dist/brickwright/esp32-c3 \
+  --target esp32-c3 --source-commit "$EXPECTED_COMMIT"
+```
+
+`EXPECTED_COMMIT` must contain the full commit ID. Without these options, the
+verifier checks the identity recorded in the manifest against this checkout's
+catalog; it cannot establish that you downloaded the intended workflow run.
+Use the catalog from the producing revision when verifying older packages.
+Hash validation detects package inconsistency and is not a signature of origin.
+Image-format and memory-layout checks run in the target build drivers; this
+standalone verifier does not rerun them or establish device execution. Keep the
+manifest, notices and complete image set, and run the target test when execution
+evidence is required.
 
 The [target catalog](brickwright-targets.json) and [build guide](brickwright-builds.md) define build IDs, expected outputs and workflow routing; the [documentation index](README.md) locates the per-target prerequisites. The workflow reference above was adapted from the previous extended README so that the full local test commands remain in the current documentation.
