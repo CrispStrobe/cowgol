@@ -7,6 +7,7 @@ All subprocesses use argument vectors, including paths containing spaces.
 """
 
 import argparse
+import contextlib
 import hashlib
 import json
 import os
@@ -32,6 +33,51 @@ AVR_PROFILES = {
     # reserve its upper 1 KiB for the C stack independently of the arena.
     "arduino-mega": {"mcu": "atmega2560", "heap": 1024, "flash": 253952, "static": 7168},
 }
+
+
+def same_path(first, second):
+    """Compare names, symlinks and existing hardlinks without creating files."""
+    return (first.resolve() == second.resolve() or
+            (first.exists() and second.exists() and first.samefile(second)))
+
+
+def validate_output_files(outputs):
+    """Reject predictable publication conflicts before changing any output."""
+    paths = [Path(path).resolve() for path in outputs]
+    for index, path in enumerate(paths):
+        if path.exists() and not path.is_file():
+            raise ValueError(f"output path must be a regular file: {path}")
+        for parent in path.parents:
+            if parent.exists() and not parent.is_dir():
+                raise ValueError(f"output parent must be a directory: {parent}")
+        for other in paths[:index]:
+            if same_path(path, other):
+                raise ValueError("output paths must be different files")
+            if path.is_relative_to(other) or other.is_relative_to(path):
+                raise ValueError("output files must not contain one another")
+    return paths
+
+
+def publish_outputs(pairs):
+    """Prepare every file before atomically replacing each destination.
+
+    Invalid destinations and failures copying any candidate leave all existing
+    outputs untouched. Final renames are individually atomic; the collection is
+    not a transaction against a crash or a concurrent filesystem mutation.
+    """
+    pairs = list(pairs)
+    destinations = validate_output_files(destination for _, destination in pairs)
+    with contextlib.ExitStack() as stack:
+        pending = []
+        for (source, _), destination in zip(pairs, destinations):
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            directory = stack.enter_context(tempfile.TemporaryDirectory(
+                prefix=".cowgol-publish-", dir=destination.parent))
+            candidate = Path(directory) / "artifact"
+            shutil.copy2(source, candidate)
+            pending.append((candidate, destination))
+        for candidate, destination in pending:
+            candidate.replace(destination)
 
 
 def run(command, verbose=False):

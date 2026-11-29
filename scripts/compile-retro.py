@@ -189,6 +189,9 @@ def parse_args(argv=None):
         parser.error("--tpa-end must be in 0x200..0xff00")
     if args.target == "msdos" and args.tpa_end != 0xe400:
         parser.error("--tpa-end only applies to CP/M targets")
+    if args.source and args.output and (args.source.resolve() == args.output.resolve() or
+            (args.source.exists() and args.output.exists() and args.source.samefile(args.output))):
+        parser.error("output must not overwrite the Cowgol source")
     return args
 
 
@@ -202,8 +205,6 @@ def main(argv=None):
         if args.build_only:
             return 0
         source, output = args.source.resolve(), args.output.resolve()
-        if source == output:
-            raise ValueError("output must not overwrite the Cowgol source")
         output.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(prefix="cowgol-retro-", dir=output.parent) as directory:
             work = Path(directory)
