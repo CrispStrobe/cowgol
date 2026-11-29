@@ -304,8 +304,12 @@ gen v8 := DEREF8(v8:addr) { LoadVV(8); }
 		E_u8(width);
 		E(" v");
 		E_u16(vid);
-		E(" = v");
+		# Narrow unsigned values otherwise promote to signed int in C.
+		# In particular, uint16 * uint16 can overflow a 32-bit signed int.
+		# Adding unsigned zero retains wider types and forces unsigned maths.
+		E(" = (0U+v");
 		E_u16(lhsid);
+		E(")");
 		E(op);
 		E("v");
 		E_u16(rhsid);
@@ -319,10 +323,15 @@ gen v8 := DEREF8(v8:addr) { LoadVV(8); }
 		E_u8(width);
 		E(" v");
 		E_u16(vid);
-		E(" = v");
+		E(" = (0U+v");
 		E_u16(lhsid);
+		E(")");
 		E(op);
-		E("(");
+		# A literal has the operand's width, including its wrapped bit pattern.
+		# Without the cast, uint8 / -1 performs signed division on C hosts.
+		E("(i");
+		E_u8(width);
+		E(")(");
 		E_i32(rhs);
 		E(");\n");
 	end sub;
@@ -364,6 +373,12 @@ gen v8 := DEREF8(v8:addr) { LoadVV(8); }
 	end sub;
 
 	sub Op2VCSigned(width: uint8, op: string, rhs: Arith) is
+		# Normalize before selecting the MIN/-1 guard: 255 as an int8
+		# divisor is -1 just as it is when loaded from a variable.
+		case width is
+			when 1: rhs := (rhs as int8) as Arith;
+			when 2: rhs := (rhs as int16) as Arith;
+		end case;
 		var lhsid := Pop();
 		var vid := Push();
 		E("\ti");

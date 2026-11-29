@@ -64,7 +64,7 @@ class CgenDivisionTests(unittest.TestCase):
             "#define cowgol_mcs51_halt exit\n" + generated)
         binary = self.work / "program"
         result = subprocess.run(
-            [*self.cc, "-std=gnu99", optimize, "-fno-strict-aliasing", "-fwrapv",
+            [*self.cc, "-std=gnu99", optimize, "-fno-strict-aliasing",
              "-fsanitize=undefined", "-fno-sanitize-recover=undefined",
              "-I", str(ROOT / "rt/cgen"), str(cfile), "-o", str(binary)],
             capture_output=True, text=True, timeout=30)
@@ -137,6 +137,96 @@ probe(-7, -1); probe(-7, 3); probe(7, -3);
         for runtime in ("cgen", "embedded", "mcs51"):
             with self.subTest(runtime=runtime):
                 self.run_rows(source, expected, runtime=runtime)
+
+    def test_literal_divisors_use_the_operand_width_and_signedness(self):
+        # A numeric literal takes the other operand's type. In particular,
+        # uint8 / -1 divides by 255, and int8 / 255 divides by -1. Compare
+        # literal and variable operands against Python's arbitrary integers.
+        for width in (8, 16, 32, 64):
+            mask = (1 << width) - 1
+            if width < 32:
+                half = 1 << (width - 1)
+                raw_divisors = (-mask - 2, -mask, -half - 1, -half,
+                                -half + 1, -2, -1, 1, 2, 3, half - 1,
+                                half, half + 1, mask - 1, mask,
+                                mask + 2, mask + half, 2 * mask + 1)
+            else:
+                raw_divisors = (-2147483648, -2147483647, -3, -2, -1,
+                                1, 2, 3, 2147483646, 2147483647)
+            raw_values = (list(range(256)) if width == 8 else
+                          [0, 1, 2, 3, 7, (1 << (width - 1)) - 1,
+                           1 << (width - 1), (1 << (width - 1)) + 1,
+                           mask - 2, mask - 1, mask])
+            for signed in (False, True):
+                typename = f"{'int' if signed else 'uint'}{width}"
+
+                def typed(value):
+                    value &= mask
+                    if signed and value >= 1 << (width - 1):
+                        value -= 1 << width
+                    return value
+
+                statements = [
+                    'include "cowgol.coh";',
+                    f"sub emit(q: {typename}, r: {typename}) is",
+                    emit_value(width, "q"), "print_char(':');",
+                    emit_value(width, "r"), "print_nl(); end sub;",
+                    f"sub variable(lhs: {typename}, rhs: {typename}) is",
+                    "emit(lhs / rhs, lhs % rhs); end sub;",
+                    f"sub exercise(lhs: {typename}) is",
+                ]
+                for rhs in raw_divisors:
+                    statements += [f"variable(lhs, {rhs});",
+                                   f"emit(lhs / ({rhs}), lhs % ({rhs}));"]
+                statements += ["end sub;"]
+                if width == 8:
+                    statements += ["var cursor: uint16 := 0; while cursor != 256 loop",
+                                   f"exercise(cursor as {typename});",
+                                   "cursor := cursor + 1; end loop;"]
+                else:
+                    # The compiler's literal representation is 32 bits; form
+                    # wider values using operations in the requested width.
+                    statements += [f"var half: {typename} := 1; half := half << {width - 1};",
+                                   "exercise(0); exercise(1); exercise(2); exercise(3); exercise(7);",
+                                   "exercise(half - 1); exercise(half); exercise(half + 1);",
+                                   "exercise(-3); exercise(-2); exercise(-1);"]
+                expected = [quotient_remainder(typed(lhs), typed(rhs), width)
+                            for lhs in raw_values for rhs in raw_divisors
+                            for _ in range(2)]
+                for optimize in ("-O0", "-O2"):
+                    with self.subTest(width=width, signed=signed, optimize=optimize):
+                        self.run_rows("\n".join(statements), expected, optimize=optimize)
+
+    def test_unsigned_multiplication_does_not_overflow_promoted_signed_int(self):
+        # On a 32-bit-int C host, uint16_t * uint16_t promotes both inputs
+        # to signed int. 65535 * 65535 then invokes undefined behavior even
+        # though the final Cowgol value (1) is well-defined.
+        for width in (8, 16, 32, 64):
+            typename = f"uint{width}"
+            mask = (1 << width) - 1
+            values = (0, 1, 3, (1 << (width - 1)) - 1,
+                      1 << (width - 1), mask - 1, mask)
+            statements = [
+                'include "cowgol.coh";',
+                f"sub emit(value: {typename}) is",
+                emit_value(width, "value"), "print_nl(); end sub;",
+                f"sub variable(lhs: {typename}, rhs: {typename}) is",
+                "emit(lhs * rhs); end sub;",
+                f"sub exercise(lhs: {typename}) is",
+                f"var half: {typename} := 1; half := half << {width - 1};",
+                "variable(lhs, 0); variable(lhs, 1); variable(lhs, 3);",
+                "variable(lhs, half - 1); variable(lhs, half);",
+                "variable(lhs, -2); variable(lhs, -1);",
+                "emit(lhs * -2); emit(lhs * -1); end sub;",
+                f"var half: {typename} := 1; half := half << {width - 1};",
+                "exercise(0); exercise(1); exercise(3); exercise(half - 1);",
+                "exercise(half); exercise(-2); exercise(-1);",
+            ]
+            expected = [f"{lhs * rhs & mask:0{width // 4}x}"
+                        for lhs in values for rhs in (*values, mask - 1, mask)]
+            for optimize in ("-O0", "-O2"):
+                with self.subTest(width=width, optimize=optimize):
+                    self.run_rows("\n".join(statements), expected, optimize=optimize)
 
     def test_zero_divisors_still_reach_the_runtime_operator(self):
         for width in (8, 16, 32, 64):
