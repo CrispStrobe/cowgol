@@ -813,7 +813,16 @@ gen STARTINIT():s
 gen INIT1():c { E_bytes(&$c.value as [uint8], 1); }
 gen INIT2():c { E_bytes(&$c.value as [uint8], 2); }
 gen INIT4():c { E_bytes(&$c.value as [uint8], 4); }
-gen INIT8():c { E_bytes(&$c.value as [uint8], 8); }
+gen INIT8():c
+{
+	# Arith stores four bytes. Emit the signed high word explicitly instead
+	# of reading the unrelated bytes that follow the constant value field.
+	E_bytes(&$c.value as [uint8], 4);
+	var high: Arith[1];
+	high[0] := 0;
+	if $c.value < 0 then high[0] := -1; end if;
+	E_bytes(&high[0] as [uint8], 4);
+}
 
 gen INITSUBREF():a
 {

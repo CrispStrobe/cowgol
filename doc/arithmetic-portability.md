@@ -12,7 +12,8 @@ constant folding, the checked-in C bootstrap, and native code generation.
 | Shared frontend | Signed division by a constant power of two remains division. An arithmetic shift would round a negative odd numerator down instead of toward zero. |
 | Constant folding | Fully constant signed minimum divided by `-1`, or its remainder, no longer performs an overflowing host division inside the compiler. |
 | Typed constant widths | Casts and folded operations on 8/16-bit integers narrow and sign-extend at each operation, matching runtime values. Constant divisors that narrow to zero produce a source diagnostic instead of a host divide. |
-| Wide expressions | 64-bit operations retain their execution width instead of folding through the compiler's 32-bit literal store. Wide additions and multiplications are not reassociated through that store; subtracting the minimum 32-bit literal is not rewritten to an unrepresentable positive literal. Unsigned 32-to-64-bit casts retain zero extension. |
+| Wide expressions | 64-bit operations fold or reassociate only when the exact result fits the compiler's 32-bit literal store. Other operations retain their execution width; subtracting the minimum 32-bit literal is not rewritten to an unrepresentable positive literal. Unsigned 32-to-64-bit casts retain zero extension. |
+| Wide static initializers | Eight-byte integer initializers emit an explicit signed high word, rather than reading adjacent bytes beyond the four-byte literal value field. Negative aggregate elements now match ordinary variable initialization. |
 | C backend | Variable and literal `-1` divisors use unsigned wrapping negation for the quotient and zero for the remainder at 8, 16, 32, and 64 bits. Other divisors retain the ordinary signed operation. |
 | C operand conversions | Unsigned arithmetic forces unsigned C promotion, avoiding signed-`int` overflow when multiplying narrow unsigned values. Literal operands are narrowed to their Cowgol width; unsigned `uint8 / -1` therefore divides by 255, and signed `int8 / 255` divides by -1. The signed overflow guard also recognizes these wrapped literal aliases. |
 | C runtime helpers | The Cgen, embedded, and MCS-51 `divmods32` wrappers use Cowgol arithmetic so they share the backend's rules. |
@@ -25,7 +26,8 @@ Division by zero retains each runtime's existing behavior. The fixes do not
 make a zero divisor a successful computation.
 
 The 45 shared native fixtures include 69 division boundary assertions and
-42 further literal-operand, multiplication, and constant-folding assertions.
+42 further literal-operand, multiplication, and constant-folding assertions,
+plus 12 focused Thumb2 remainder assertions.
 Existing target suites reuse the signed/unsigned fixture
 files, so the same cases reach the native, AVR, Eater, RV32, RP2040, embedded,
 and WebAssembly execution routes where those suites apply.
@@ -59,10 +61,20 @@ unary, and shift results, plus 130 results from wide constant expressions and
 literal rewrites. It checks both ordinary zero-divisor runtime failures and
 source diagnostics for constants that narrow to zero.
 
-The compiler's literal representation remains 32 bits. Typed 64-bit
-calculations are emitted as operations rather than folded into that narrower
-store; constant-only declarations and aggregate initializers still require a
-representable constant. Initialize wider calculated values at runtime. Because
+The constant-context oracle adds 12,056 output comparisons across `-O0` and
+`-O2`: each pass checks 2,752 representable expressions in both `const`
+declarations and aggregate initializers, plus 524 unrepresentable expressions
+that must retain their runtime operations. It includes signed/unsigned
+endpoints, shifts through 63 bits, and exact unsigned remainders such as
+`uint64(-1) % 7`, whose result differs from a 32-bit surrogate.
+
+The compiler's literal representation remains 32 bits. Representable typed
+64-bit results remain constants, including in constant-only declarations and
+aggregate initializers. Other calculations retain runtime operations. Addition
+and subtraction use signed-overflow checks before folding, multiplication
+checks its reverse division, and wide unsigned remainders use an exact two-word
+calculation. Shift folding checks the actual 64-bit result and avoids shifting
+the compiler's 32-bit storage by an invalid count. Because
 `as` binds before unary minus, write `(-2147483648) as int64` to cast the
 already-negative 32-bit value. Writing `-2147483648 as int64` first casts the
 positive token after its existing 32-bit literal rollover, then negates it at
