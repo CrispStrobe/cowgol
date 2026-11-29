@@ -833,6 +833,9 @@ gen ax|bx|dx|si|di := RSHIFTS2($$:lhs, cl:rhs) { R_flush($lhs); E_insn("sar"); E
 		E_comma();
 		E_op(rhs, rhsop, 2);
 		E_nl();
+		# Both words and their byte aliases no longer contain cached inputs.
+		# Flush after reading both operands, as E_op may use that cache.
+		R_flush(lhs);
 	end sub;
 %}
 
@@ -855,6 +858,7 @@ gen r32 := NEG4($$)
 	E_insn("sbb");
 	E_reg(hiwordreg($$));
 	E(", 0\n");
+	R_flush($$);
 }
 
 gen r32 := NOT4($$)
@@ -866,6 +870,7 @@ gen r32 := NOT4($$)
 	E_insn("not");
 	E_reg(hiwordreg($$));
 	E_nl();
+	R_flush($$);
 }
 
 gen dxax := MUL4(dxax, bxcx) uses all { E_callhelper("_mul4"); }

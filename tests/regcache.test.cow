@@ -52,3 +52,42 @@ sub cache2() is
 end sub;
 cache2();
 
+# A 32-bit operation also overwrites the word/byte registers making up its
+# result. Reusing the source must reload its original value, including after
+# unary operations which do not have a separate right-hand operand.
+sub cache4() is
+    var a: uint32 := 0x12345678;
+    var b: uint32 := 0x01020304;
+    var c: uint32;
+    var d: uint32;
+
+    c := a + b;
+    d := a;
+    print("regcache4 add"); if c == 0x1336597c and d == 0x12345678 then yes(); else no(); end if;
+
+    c := a - b;
+    d := a;
+    print("regcache4 sub"); if c == 0x11325374 and d == 0x12345678 then yes(); else no(); end if;
+
+    c := a | b;
+    d := a;
+    print("regcache4 or"); if c == 0x1336577c and d == 0x12345678 then yes(); else no(); end if;
+
+    c := a ^ b;
+    d := a;
+    print("regcache4 xor"); if c == 0x1336557c and d == 0x12345678 then yes(); else no(); end if;
+
+    c := a & b;
+    d := a;
+    print("regcache4 and"); if c == 0x00000200 and d == 0x12345678 then yes(); else no(); end if;
+
+    c := -a;
+    d := a;
+    print("regcache4 neg"); if c == 0xedcba988 and d == 0x12345678 then yes(); else no(); end if;
+
+    c := ~a;
+    d := a;
+    print("regcache4 not"); if c == 0xedcba987 and d == 0x12345678 then yes(); else no(); end if;
+end sub;
+cache4();
+

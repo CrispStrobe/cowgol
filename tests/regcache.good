@@ -6,3 +6,10 @@ regcache1 and: yes
 regcache1 shl: yes
 regcache1 shr: yes
 regcache2: yes
+regcache4 add: yes
+regcache4 sub: yes
+regcache4 or: yes
+regcache4 xor: yes
+regcache4 and: yes
+regcache4 neg: yes
+regcache4 not: yes
