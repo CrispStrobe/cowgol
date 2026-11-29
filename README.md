@@ -20,6 +20,8 @@ Cowgol's original design, language, self-hosted compiler and native architecture
 
 The original native compiler, runtimes, tools, examples and history remain part of the project. The new routes extend rather than replace them.
 
+For the complete manuals, start with the [documentation index](doc/README.md).
+
 ## Quick start
 
 Requirements: Python 3 and a GCC-compatible C compiler on a little-endian POSIX host. On Debian/Ubuntu:
@@ -284,7 +286,7 @@ python3 -m unittest discover -s tests -p test_brickwright.py -v
 python3 -m unittest discover -s tests -p test_brickwright_build.py -v
 ```
 
-Expanded target suites require the appropriate cross toolchains, simulators or SDKs. Follow the individual target guides and workflow recipes.
+Expanded target suites require the appropriate cross toolchains, simulators or SDKs. See [the qualification guide](doc/qualification.md) for the complete local execution commands, evidence policy and corpus regression workflow.
 
 ### Workflows and downloads
 

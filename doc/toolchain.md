@@ -4,6 +4,14 @@ About the Cowgol toolchain
 Cowgol is both a compiler toolchain, and a programming language. This page
 shortly describes the toolchain.
 
+The inherited lexer, parser, table-driven native/C backends and whole-program
+linker are also the foundation of the practical compilation routes developed
+in this repository. For choosing a host C, board, native or WASM build,
+see [portable compilation](portability.md). Compiler-source changes and
+C bootstrap regeneration are described in [building](building.md) and
+[qualification](qualification.md); a new C-runtime board port is not a new
+Cowgol-native instruction selector.
+
 ## Introduction
 
 Cowgol's a pretty vanilla compiler in the modern style, with the usual

@@ -148,9 +148,16 @@ checks SRAM startup, console output and bounded memory on the pinned machine
 before publishing `cowgol-rp2040-sram`. The AVR execution suite additionally
 qualifies Mega's extended I/O, SRAM and program address space.
 
-These workflows run on pull requests, pushes to `main`/`master`, and manual
-dispatch. Per-workflow concurrency cancels superseded PR runs. Uploading a
-firmware image does not establish physical-board qualification.
+The workflows are triggered by pull requests, pushes to `main`/`master`,
+and manual dispatch, but their job selectors distinguish baseline from
+expanded qualification. Ordinary pushes and unlabelled PRs run the native
+C/C++ build and C-bridge host/artifact checks. Expanded Eater/AVR execution
+and target-specific workflows run on applicable `ci:compiler` or `ci:full`
+PR labels or manual dispatch. An ordinary push with skipped expanded jobs
+does not publish the complete artifact set. Per-workflow concurrency cancels
+superseded runs. See [qualification and local execution](qualification.md)
+for test commands and selection scope. Uploading a firmware image does not
+establish physical-board qualification.
 
 The [validation record](brickwright-validation-20261128.md) separates observed
 execution results, pinned source revisions, and the remaining workflow gates.

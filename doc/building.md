@@ -1,6 +1,26 @@
 Building and using the compiler
 ===============================
 
+Choose the build path
+---------------------
+
+This guide retains the original full, self-hosted compiler build and native
+cross-development instructions. It is not required for every Cowgol program.
+
+For a simple native executable or generated C, use
+`python3 scripts/compile.py examples/helloworld.cow -o .obj/hello`
+with Python 3 and a host C compiler. It builds the checked-in C bootstrap.
+For named board, machine and WASM paths, see [portable compilation](portability.md)
+and [the artifact catalog](brickwright-builds.md). These paths do not require
+the Brickwright GUI.
+
+Use the full build below for compiler-source development, bootstrap
+regeneration, and native Cowgol code generators. Consult the current
+[native CI recipe](../.github/workflows/ccpp.yml) for the actual host package
+and toolchain requirements; the historical examples below may use earlier
+tool names or package availability. The [qualification guide](qualification.md)
+documents the execution checks.
+
 Building it
 -----------
 

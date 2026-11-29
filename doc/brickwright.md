@@ -1,7 +1,10 @@
-# Cowgol in Brickwright
+# Cowgol C driver, runtime and host interface
 
-This fork supplies a real Cowgol-to-C compilation path and an explicit host
-interface for canvas, turtle, console and circuit operations. Brickwright's
+This repository supplies a real Cowgol-to-C compilation path and an explicit
+host interface for canvas, turtle, console and circuit operations. The driver
+and runtime interface can be used independently of Brickwright; the historical
+names of the headers and this guide preserve consumer compatibility.
+For choosing a route, see [portable compilation](portability.md). Brickwright's
 pseudocode adapter is a separate, restricted source translation path: it can
 reuse an existing machine runner when that runner supports the translated
 operations. Neither path means that arbitrary Cowgol programs run on every
