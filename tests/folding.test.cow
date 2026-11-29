@@ -11,3 +11,38 @@ sub addsub() is
 end sub;
 addsub();
 
+
+# Typed constant operations must equal the same operations on variables.
+sub typed_constants() is
+    var u8: uint8 := 255;
+    var s8: int8 := -1;
+    var max8: int8 := 127;
+    var min8: int8 := -128;
+    var zero8: uint8 := 0;
+    var u16: uint16 := 65535;
+    var s16: int16 := -1;
+    var max16: int16 := 32767;
+    var min16: int16 := -32768;
+    var zero16: uint16 := 0;
+    print("cast8u-wrap"); if ((256 as uint8) as uint16) == ((u8 + 1) as uint16) then yes(); else no(); end if;
+    print("cast8s-extend"); if ((255 as int8) as uint16) == (s8 as uint16) then yes(); else no(); end if;
+    print("add8u-wrap"); if (((255 as uint8) + (1 as uint8)) as uint16) == ((u8 + 1) as uint16) then yes(); else no(); end if;
+    print("add8s-wrap"); if (((127 as int8) + (1 as int8)) as uint16) == ((max8 + 1) as uint16) then yes(); else no(); end if;
+    print("neg8s-wrap"); if ((-(-128 as int8)) as uint16) == ((-min8) as uint16) then yes(); else no(); end if;
+    print("not8u-width"); if ((~(0 as uint8)) as uint16) == ((~zero8) as uint16) then yes(); else no(); end if;
+    print("mul8u-wrap"); if (((255 as uint8) * (255 as uint8)) as uint16) == ((u8 * u8) as uint16) then yes(); else no(); end if;
+    print("div8u-width"); if (((255 as uint8) / (-1 as uint8)) as uint16) == ((u8 / u8) as uint16) then yes(); else no(); end if;
+    print("div8s-width"); if (((127 as int8) / (255 as int8)) as uint16) == ((max8 / s8) as uint16) then yes(); else no(); end if;
+    print("shift8s-width"); if (((128 as int8) >> 1) as uint16) == ((min8 >> 1) as uint16) then yes(); else no(); end if;
+    print("cast16u-wrap"); if ((65536 as uint16) as uint32) == ((u16 + 1) as uint32) then yes(); else no(); end if;
+    print("cast16s-extend"); if ((65535 as int16) as uint32) == (s16 as uint32) then yes(); else no(); end if;
+    print("add16u-wrap"); if (((65535 as uint16) + (1 as uint16)) as uint32) == ((u16 + 1) as uint32) then yes(); else no(); end if;
+    print("add16s-wrap"); if (((32767 as int16) + (1 as int16)) as uint32) == ((max16 + 1) as uint32) then yes(); else no(); end if;
+    print("neg16s-wrap"); if ((-(-32768 as int16)) as uint32) == ((-min16) as uint32) then yes(); else no(); end if;
+    print("not16u-width"); if ((~(0 as uint16)) as uint32) == ((~zero16) as uint32) then yes(); else no(); end if;
+    print("mul16u-wrap"); if (((65535 as uint16) * (65535 as uint16)) as uint32) == ((u16 * u16) as uint32) then yes(); else no(); end if;
+    print("div16u-width"); if (((65535 as uint16) / (-1 as uint16)) as uint32) == ((u16 / u16) as uint32) then yes(); else no(); end if;
+    print("div16s-width"); if (((32767 as int16) / (65535 as int16)) as uint32) == ((max16 / s16) as uint32) then yes(); else no(); end if;
+    print("shift16s-width"); if (((32768 as int16) >> 1) as uint32) == ((min16 >> 1) as uint32) then yes(); else no(); end if;
+end sub;
+typed_constants();

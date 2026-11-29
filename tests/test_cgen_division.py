@@ -334,6 +334,94 @@ probe(-7, -1); probe(-7, 3); probe(7, -3);
                     self.assertIn("division by zero in constant expression",
                                   result.stdout + result.stderr)
 
+    def test_wide_constant_expressions_preserve_bits_beyond_literal_storage(self):
+        expressions = [
+            ('(2147483647 as uint64) + (1 as uint64)', 2147483648),
+            ('(2147483647 as int64) + (1 as int64)', 2147483648),
+            ('((-2147483648) as int64) - (1 as int64)', -2147483649),
+            ('(65535 as uint64) * (65535 as uint64)', 65535 * 65535),
+            ('(-1 as uint32) as uint64', 4294967295),
+            ('(-2147483648 as uint32) as uint64', 2147483648),
+            ('(-1 as uint32) as int64', 4294967295),
+            ('(-1 as int32) as uint64', -1),
+            ('-((-2147483648) as int64)', 2147483648),
+            ('~(2147483647 as uint64)', ~2147483647),
+            ('(-1 as uint64) >> 32', 4294967295),
+            ('(-1 as uint64) << 32', 0xffffffff00000000),
+            ('(1 as uint64) << 63', 1 << 63),
+            ('((-2147483648) as int64) >> 32', -1),
+            ('(-1 as uint64) / (3 as uint64)', ((1 << 64) - 1) // 3),
+            ('(-1 as uint64) % (3 as uint64)', 0),
+            ('((-2147483648) as int64) / (-1 as int64)', 2147483648),
+        ]
+        source = ['include "cowgol.coh";',
+                  'sub emit(value: uint64) is', emit_value(64, "value"),
+                  'print_nl(); end sub;']
+        source += [f'emit(({expression}) as uint64);' for expression, _ in expressions]
+        expected = [f'{value & ((1 << 64) - 1):016x}' for _, value in expressions]
+        for optimize in ("-O0", "-O2"):
+            with self.subTest(optimize=optimize):
+                self.run_rows("\n".join(source), expected, optimize=optimize)
+
+    def test_representable_wide_results_remain_constants_and_initializers(self):
+        values = (-2147483648, -2147483647, -65536, -3, -1, 0, 1, 2,
+                  3, 65535, 65536, 2147483646, 2147483647)
+        mask = (1 << 64) - 1
+        for typename in ("uint64", "int64"):
+            cases = []
+            runtime_cases = []
+
+            def typed(value):
+                return value & mask if typename == "uint64" else value
+
+            def retain(expression, value):
+                bits = value & mask
+                if bits <= 0x7fffffff or bits >= 0xffffffff80000000:
+                    cases.append((expression, f"{bits:016x}"))
+                else:
+                    runtime_cases.append((expression, f"{bits:016x}"))
+
+            def literal(value):
+                # Form negative literals before the wide cast; the parser's
+                # existing literal store has 32-bit signed rollover.
+                return f"(({value}) as {typename})"
+
+            for lhs in values:
+                left = typed(lhs)
+                retain(f"-{literal(lhs)}", -left)
+                retain(f"~{literal(lhs)}", ~left)
+                for shift in (0, 1, 7, 15, 16, 30, 31, 32, 33, 48, 63):
+                    retain(f"{literal(lhs)} << {shift}", left << shift)
+                    retain(f"{literal(lhs)} >> {shift}", left >> shift)
+                for rhs in values:
+                    right = typed(rhs)
+                    operations = {"+": left + right, "-": left - right,
+                                  "*": left * right, "&": left & right,
+                                  "|": left | right, "^": left ^ right}
+                    if right:
+                        quotient = abs(left) // abs(right)
+                        if (left < 0) != (right < 0):
+                            quotient = -quotient
+                        operations.update({"/": quotient, "%": left - quotient * right})
+                    for operator, value in operations.items():
+                        retain(f"{literal(lhs)} {operator} {literal(rhs)}", value)
+            source = ['include "cowgol.coh";',
+                      'sub emit(value: uint64) is', emit_value(64, "value"),
+                      'print_nl(); end sub;']
+            source += [f"const constant{index} := {expression};"
+                       for index, (expression, _) in enumerate(cases)]
+            source += [f'var values: {typename}[] := {{' +
+                       ',\n'.join(expression for expression, _ in cases) + '};']
+            source += [f'emit(constant{index} as uint64);' for index in range(len(cases))]
+            source += ['var index: uint16 := 0;',
+                       f'while index != {len(cases)} loop',
+                       'emit(values[index] as uint64); index := index + 1; end loop;']
+            source += [f'emit(({expression}) as uint64);' for expression, _ in runtime_cases]
+            expected = [value for _, value in cases] * 2 + [value for _, value in runtime_cases]
+            for optimize in ("-O0", "-O2"):
+                with self.subTest(typename=typename, optimize=optimize):
+                    self.run_rows("\n".join(source), expected, optimize=optimize)
+
     def test_zero_divisors_still_reach_the_runtime_operator(self):
         for width in (8, 16, 32, 64):
             for operator in ("/", "%"):

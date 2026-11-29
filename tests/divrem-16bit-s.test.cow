@@ -1,6 +1,12 @@
 include "cowgol.coh";
 include "tests/_framework.coh";
 
+# Seed a preferred register before materializing the same literal divisor.
+var literal_left: int16 := -7;
+var literal_divisor: int16 := 3;
+print("literal%THREE"); if literal_left%3 == -1 then yes(); else no(); end if;
+print("literal divisor preserved"); if literal_divisor == 3 then yes(); else no(); end if;
+
 var seven: int16 := 7;
 var three: int16 := 3;
 var mseven: int16 := -7;
