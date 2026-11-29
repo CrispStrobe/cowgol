@@ -14,6 +14,8 @@ This continuation starts from compiler `7c2d493b968cb84006df270712671080257f9a29
 | Static initialization | Cgen writes an explicit high word for negative 64-bit aggregate elements instead of reading beyond the four-byte literal field. |
 | Thumb-2 remainder | Inputs cannot occupy the quotient scratch register, preserving the divisor through the final multiply-subtract. |
 | Z80 byte division/remainder | Helper declarations expose their complete scratch-register set, preserving live surrounding values. |
+| 68000 long division | The shared runtime compares partial remainders and divisors as unsigned values, correcting high-bit divisors on Linux/m68k, Atari TOS and Amiga CP/M. |
+| Small AVR fixtures | Compact diagnostic labels preserve every arithmetic assertion while fitting the ATmega168P's existing static-memory budget. Other profiles and actual memory limits retain their existing values. |
 | Driver publication | Source aliases fail before building. Multi-file publication validates and stages the complete destination set before replacing outputs. Individual renames are atomic; the whole set is not crash-atomic. |
 | Artifact contracts | Verification requires the catalog's complete payload set, exact target/source/profile/build-path identity, valid commit identity, regular files, sizes and hashes. Duplicate JSON keys and unrecognized targets fail. |
 | Platform coverage | Catalog tests match every configured native toolchain and all 23 artifact paths to their workflows. Every artifact-producing job requires target and producing-commit verification before upload. |
@@ -30,8 +32,9 @@ an independent oracle checks a further 2,524 constant/aggregate values and
 replays the original wide-expression failures and variable controls. All four
 checked-in bootstrap programs rebuild to a byte-identical fixed point.
 The shared 45-fixture suite has 54 new literal, width, multiplication and
-remainder assertions. Separate before/after native runs pass all 45 Thumb-2
-fixtures and all 45 CP/M-Z80 fixtures.
+remainder assertions. Separate before/after native runs pass all 45 Thumb-2,
+45 CP/M-Z80 and 45 Linux/m68k fixtures. The 68000 fix additionally passes 100
+quotient/remainder values from a frozen 50-pair boundary oracle.
 
 Artifact-contract tests exercise all 23 targets and reject omission of each of
 111 required payloads. Driver tests cover 111 direct, symlink and hardlink

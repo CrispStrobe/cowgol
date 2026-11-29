@@ -18,7 +18,7 @@ constant folding, the checked-in C bootstrap, and native code generation.
 | C operand conversions | Unsigned arithmetic forces unsigned C promotion, avoiding signed-`int` overflow when multiplying narrow unsigned values. Literal operands are narrowed to their Cowgol width; unsigned `uint8 / -1` therefore divides by 255, and signed `int8 / 255` divides by -1. The signed overflow guard also recognizes these wrapped literal aliases. |
 | C runtime helpers | The Cgen, embedded, and MCS-51 `divmods32` wrappers use Cowgol arithmetic so they share the backend's rules. |
 | Native x86 | 80386 and 8086 division avoid `IDIV` quotient overflow. The Linux/i386 inline `divmods32` helper follows the same rule. |
-| Native 68000 | Unsigned byte remainder zero-extends its operands; unsigned word remainder uses `DIVU`. Signed word division/remainder handles divisor `-1` without hardware quotient overflow. |
+| Native 68000 | Unsigned byte remainder zero-extends its operands; unsigned word remainder uses `DIVU`. Signed word division/remainder handles divisor `-1` without hardware quotient overflow. The shared 32-bit long-division helper compares partial remainders and divisors as unsigned values, including divisors with the high bit set. |
 | Native PDP-11 | Byte zero-extension clears the high byte with a word operation. Unsigned word division handles high-bit divisors and division by one explicitly; signed word division handles `-1` explicitly. |
 | Native PowerPC | Signed 32-bit division/remainder avoids the architecture's undefined `DIVW` result for the signed minimum divided by `-1`. |
 | Native Thumb-2 | Remainder inputs exclude the quotient scratch register `r6`, so the multiply-subtract step retains the original divisor. Destination cache state is invalidated before emission. |
@@ -33,6 +33,12 @@ plus 12 focused Thumb2 remainder assertions.
 Existing target suites reuse the signed/unsigned fixture
 files, so the same cases reach the native, AVR, Eater, RV32, RP2040, embedded,
 and WebAssembly execution routes where those suites apply.
+
+The smallest ATmega168P profile uses compact ordinal diagnostic labels for the
+signed 32-bit division fixture. All 26 assertions, their order and nonlabel
+source bytes remain unchanged. This saves 236 bytes of static SRAM and keeps
+the real heap and stack reservations intact; larger profiles retain the full
+diagnostic labels.
 
 ## Focused execution checks
 
@@ -68,7 +74,7 @@ The constant-context oracle adds 12,056 output comparisons across `-O0` and
 declarations and aggregate initializers, plus 524 unrepresentable expressions
 that must retain their runtime operations. It includes signed/unsigned
 endpoints, shifts through 63 bits, and exact unsigned remainders such as
-`uint64(-1) % 7`, whose result differs from a 32-bit surrogate.
+`(-1 as uint64) % 7`, whose result differs from a 32-bit surrogate.
 
 The compiler's literal representation remains 32 bits. Representable typed
 64-bit results remain constants, including in constant-only declarations and
