@@ -384,8 +384,7 @@ static void setup_syscall_exit(int r)
 {
 	cpu.a = r>>8;
 	cpu.b = r;
-	if (r == -1)
-		cpu.x = errno;
+	cpu.x = r == -1 ? errno : 0;
 }
 
 int main(int argc, char* const argv[])
@@ -483,14 +482,33 @@ end_of_opts:
 			switch (cpu.a)
 			{
 				case 0: /* _exit */
-					exit(readw(cpu.s+1));
+					if (cpu.b != 2)
+					{
+						fprintf(stderr, "_exit requires a two-byte argument area\n");
+						exit(1);
+					}
+					exit(readw(cpu.s+3));
 
+				case 7: /* read */
 				case 8: /* write */
 				{
-					uint16_t len = readw(cpu.s+1);
-					uint16_t addr = readw(cpu.s+3);
-					uint16_t fd = readw(cpu.s+5);
-					int r = write(fd, &ram[addr], len);
+					/* The six argument bytes follow the libc caller-PC slot. */
+					if (cpu.b != 6)
+					{
+						fprintf(stderr, "read/write requires a six-byte argument area\n");
+						exit(1);
+					}
+					uint16_t len = readw(cpu.s+3);
+					uint16_t addr = readw(cpu.s+5);
+					uint16_t fd = readw(cpu.s+7);
+					if ((uint32_t)addr + len > sizeof(ram))
+					{
+						errno = EFAULT;
+						setup_syscall_exit(-1);
+						break;
+					}
+					int r = cpu.a == 7 ? read(fd, &ram[addr], len)
+					                    : write(fd, &ram[addr], len);
 					setup_syscall_exit(r);
 					break;
 				}

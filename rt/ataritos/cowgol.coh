@@ -19,6 +19,17 @@ sub AlignUp(in: intptr): (out: intptr) is
 	out := in;
 end sub;
 
+sub get_char(): (c: uint8) is
+	c := 255; # EOF or a failed read
+	# Fread honours redirected standard input; console echo follows GEMDOS.
+	@asm "pea (", c, ")";
+	@asm "move.l #1, -(%sp)";
+	@asm "clr.w -(%sp)"; # standard input
+	@asm "move.w #0x3f, -(%sp)"; # Fread
+	@asm "trap #1";
+	@asm "add.l #12, %sp";
+end sub;
+
 sub print_char(c: uint8) is
 	if c == 10 then
 		@asm "move.b #13, %d0";

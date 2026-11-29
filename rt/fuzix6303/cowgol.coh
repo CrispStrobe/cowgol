@@ -8,24 +8,50 @@ var HIMEM: [uint8];
 @asm "std ", HIMEM;
 
 sub Exit() is
+	@asm "jmp exit";
 end sub;
 
 sub ExitWithError() is
+	@asm "ldx #1";
+	@asm "jmp exit_with_status";
 end sub;
 
 sub AlignUp(in: intptr): (out: intptr) is
 	out := in;
 end sub;
 
-sub print_char(c: uint8) is
-	@asm "ldx #1";
+sub get_char(): (c: uint8) is
+	c := 255; # EOF or a failed read
+	# FUZIX arguments are pushed left to right. The kernel expects the
+	# libc wrapper's return-address slot below the six argument bytes.
+	@asm "ldx #0"; # standard input
 	@asm "pshx";
 	@asm "ldx #", c;
 	@asm "pshx";
-	@asm "ldx #1";
+	@asm "ldx #1"; # count
 	@asm "pshx";
-	@asm "ldd #0x0803";
+	@asm "ldx #0"; # reserved caller return-address slot
+	@asm "pshx";
+	@asm "ldd #0x0706"; # read, six argument bytes
 	@asm "swi";
+	@asm "pulx";
+	@asm "pulx";
+	@asm "pulx";
+	@asm "pulx";
+end sub;
+
+sub print_char(c: uint8) is
+	@asm "ldx #1"; # standard output
+	@asm "pshx";
+	@asm "ldx #", c;
+	@asm "pshx";
+	@asm "ldx #1"; # count
+	@asm "pshx";
+	@asm "ldx #0"; # reserved caller return-address slot
+	@asm "pshx";
+	@asm "ldd #0x0806"; # write, six argument bytes
+	@asm "swi";
+	@asm "pulx";
 	@asm "pulx";
 	@asm "pulx";
 	@asm "pulx";

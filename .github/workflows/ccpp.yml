@@ -29,4 +29,8 @@ jobs:
       run: sudo apt install -y moreutils lua5.1 libz80ex-dev flex libbsd-dev libreadline-dev bison binutils-arm-linux-gnueabihf binutils-i686-linux-gnu binutils-powerpc-linux-gnu binutils-m68k-atari-mint binutils-m68k-linux-gnu qemu-user gpp 64tass libfl-dev nasm
     - name: make
       run: make -j$(nproc)
+    - name: Verify legacy console input
+      env:
+        COWGOL_REQUIRE_NATIVE_TESTS: '1'
+      run: python3 tests/test_console_input.py -v
 

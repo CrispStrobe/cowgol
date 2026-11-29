@@ -20,6 +20,16 @@ sub AlignUp(in: intptr): (out: intptr) is
 	out := in;
 end sub;
 
+sub get_char(): (c: uint8) is
+	c := 255; # EOF or a failed read
+	@asm "move.l #3, %d0"; # read
+	@asm "clr.l %d1"; # standard input
+	@asm "lea (", c, "), %a0";
+	@asm "move.l %a0, %d2";
+	@asm "move.l #1, %d3";
+	@asm "trap #0";
+end sub;
+
 sub print_char(c: uint8) is
 	@asm "move.l #4, %d0"; # write
 	@asm "move.l #1, %d1"; # file descriptor

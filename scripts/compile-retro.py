@@ -2,8 +2,9 @@
 """Compile Cowgol to native CP/M 8080, CP/M Z80 or 8086 DOS programs.
 
 Uses the existing native frontend, backend, linker and operating-system
-runtime. Both binary and assembly output are assembled and checked before
-publication; a failed command preserves any previous output.
+runtime. Binary and --emit asm output are assembled and checked before
+publication; --emit raw-asm stops after Cowgol linking for backend diagnostics.
+A failed command preserves any previous output.
 """
 
 import argparse
@@ -171,7 +172,8 @@ def parse_args(argv=None):
     parser.add_argument("source", nargs="?", type=Path)
     parser.add_argument("--target", choices=TARGETS, required=True)
     parser.add_argument("-o", "--output", type=Path)
-    parser.add_argument("--emit", choices=("binary", "asm"), default="binary")
+    parser.add_argument("--emit", choices=("binary", "asm", "raw-asm"), default="binary",
+                        help="binary/asm validate a complete image; raw-asm stops before the target assembler")
     parser.add_argument("-I", "--include", action="append", type=Path, default=[])
     parser.add_argument("--tpa-end", type=lambda value: int(value, 0), default=0xe400,
                         help="CP/M static transient-area upper bound (default: 0xe400)")
@@ -214,6 +216,11 @@ def main(argv=None):
             run([ROOT / targets[1], cob, coo], args.verbose)
             runtime = ROOT / ".obj/rt" / profile["runtime"] / "+cowgolcoo/cowgol.coo"
             run([ROOT / targets[2], "-o", assembly, coo, runtime], args.verbose)
+            if args.emit == "raw-asm":
+                if not assembly.is_file() or not assembly.stat().st_size:
+                    raise ValueError("Cowgol linker emitted no assembly")
+                assembly.replace(output)
+                return 0
             if args.target == "msdos":
                 obj, mapfile = work / "program.obj", work / "program.map"
                 run([args.nasm, "-f", "obj", "-o", obj, assembly], args.verbose)
@@ -236,7 +243,10 @@ def main(argv=None):
                 if zmac.returncode:
                     if args.verbose:
                         sys.stderr.write(zmac.stdout)
-                        sys.stderr.write(zmac.stderr)
+                    # Keep actionable error locations even without the verbose
+                    # assembly listing; callers must not infer a failure cause
+                    # from the assembler's exit status alone.
+                    sys.stderr.write(zmac.stderr)
                     raise RuntimeError(f"zmac exited with status {zmac.returncode}")
                 validate_cpm(image.read_bytes(), assembly.read_text(), args.tpa_end,
                              parse_top(zmac.stdout))
