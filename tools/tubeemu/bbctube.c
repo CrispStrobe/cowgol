@@ -158,6 +158,15 @@ static void osword(void)
 	}
 }
 
+static void osrdch(void)
+{
+	uint8_t c = 255;
+	if (read(STDIN_FILENO, &c, 1) != 1)
+		c = 255;
+	cpu->registers->a = c;
+	cpu->registers->p &= ~1; /* no MOS escape condition */
+}
+
 static void oswrch(void)
 {
 	char c = cpu->registers->a;
@@ -185,6 +194,7 @@ static int systemcall(M6502* cpu, uint16_t address, uint8_t data)
 	{
 		case 0xffda: osargs(); break;
 		case 0xffdd: osfile(); break;
+		case 0xffe0: osrdch(); break;
 		case 0xfff4: osbyte(); break;
 		case 0xfff1: osword(); break;
 		case 0xffe3: osasci(); break;
@@ -210,8 +220,10 @@ static int brk_insn(M6502* cpu, uint16_t address, uint8_t data)
 	printf("%s\n", buffer);
 	printf("%04x: ", address);
 	for (int i=0; i<16; i++)
-		printf("%02x ", ram[address+i]);
-	printf("brk '%s'\n", &ram[address]);
+		printf("%02x ", ram[(uint16_t)(address+i)]);
+	/* MOS error blocks contain BRK, an error number, then the message. */
+	uint16_t message = address + 2;
+	printf("brk '%.*s'\n", (int)(sizeof(ram) - message), (char*)&ram[message]);
 
 	for (int i=0; i<256; i+=16)
 	{
@@ -291,6 +303,8 @@ end_of_opts:
 	ram[0x01fe] = 0xFD; // lo
 	ram[0x01ff] = 0x01; // hi
 	cpu->callbacks->call[0x0000] = brk_insn;
+	/* Route BRK through the registered MOS error handler, not uninitialised RAM. */
+	M6502_setVector(cpu, IRQ, 0x0000);
 	ram[0x020e] = 0xee;
 	ram[0x020f] = 0xff;
 

@@ -115,8 +115,9 @@
 		EndError();
 	end sub;
 
-	sub E_symref_cache_read(sym: [Symbol], off: Size, dst: RegId) is
-		var cache := FindFirst(RegCacheFindValue(sym, off));
+	sub E_symref_cache_read(sym: [Symbol], off: Size, dst: RegId, compatible: RegId) is
+		# A byte cache entry does not describe the enclosing word.
+		var cache := FindFirst(RegCacheFindValue(sym, off) & compatible);
 		if cache != 0 then
 			E_reg(cache);
 			RegCacheCopy(cache, dst);
@@ -252,7 +253,7 @@
 
 		R_flush(reg);
 		E_mov(reg);
-		E_symref_cache_read(sym, off, reg);
+		E_symref_cache_read(sym, off, reg, FindCompatibleRegisters(reg));
 		E_comma();
 		E_reg(reg);
 		E_nl();
@@ -518,7 +519,7 @@
 	sub E_alu2s(insn: string, reg: RegId, sym: [Symbol], off: Size) is
 		R_flush(reg);
 		E_insn16(insn);
-		E_symref_cache_read(sym, off, 0);
+		E_symref_cache_read(sym, off, 0, REGCLASS_R16);
 		E_comma();
 		E_reg(reg);
 		E_nl();
@@ -654,7 +655,7 @@
 		else
 			E_insn("CMP", byte);
 		end if;
-		E_symref_cache_read(sym, off, 0);
+		E_symref_cache_read(sym, off, 0, byte);
 		if value != 0 then
 			E_comma();
 			E_imm(value);
@@ -973,6 +974,9 @@
 			end if;
 		elseif hireg(src) != dest then
 			E_move(src, loreg(dest));
+		else
+			# Narrowing can leave the old word's high byte in this register.
+			E_sxtb(dest);
 		end if;
 	end sub;
 
@@ -1317,8 +1321,8 @@ gen param := ARG4(param, r32:lhs) { E_push4($lhs); }
 gen param := ARG1(param, CONSTANT():v)  { E_pushc($v.value); }
 gen param := ARG2(param, CONSTANT():v)  { E_pushc($v.value); }
 
-gen param := ARG1(param, DEREF1(ADDRESS():a)) { E_insn16("movb"); E_symref_cache_read(&$a.sym, $a.off, 0); E(", -(SP)\n"); }
-gen param := ARG2(param, DEREF2(ADDRESS():a)) { E_insn16("mov");  E_symref_cache_read(&$a.sym, $a.off, 0); E(", -(SP)\n"); }
+gen param := ARG1(param, DEREF1(ADDRESS():a)) { E_insn16("movb"); E_symref_cache_read(&$a.sym, $a.off, 0, REGCLASS_R8); E(", -(SP)\n"); }
+gen param := ARG2(param, DEREF2(ADDRESS():a)) { E_insn16("mov");  E_symref_cache_read(&$a.sym, $a.off, 0, REGCLASS_R16); E(", -(SP)\n"); }
 
 gen r0b  := POPARG1(remaining==0);
 gen r0   := POPARG2(remaining==0);

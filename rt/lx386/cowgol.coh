@@ -21,6 +21,16 @@ sub AlignUp(in: intptr): (out: intptr) is
 	out := in;
 end sub;
 
+sub get_char(): (c: uint8) is
+	# Match cgen's uint8 getchar result on EOF or a failed read.
+	c := 255;
+	@asm "movl $3, %eax"; # read
+	@asm "xorl %ebx, %ebx"; # standard input
+	@asm "lea ", c, ", %ecx";
+	@asm "movl $1, %edx";
+	@asm "int $0x80";
+end sub;
+
 sub print_char(c: uint8) is
     @asm "movl $4, %eax";
     @asm "movl $1, %ebx";

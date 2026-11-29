@@ -20,6 +20,12 @@ sub AlignUp(in: intptr): (out: intptr) is
 	out := (in + 1) & ~1;
 end sub;
 
+sub get_char(): (c: uint8) is
+	@asm "iot";
+	@asm "dw 1"; # DX-DOS standard input, result in r0
+	@asm "movb r0, ", c;
+end sub;
+
 sub print_char(c: uint8) is
 	if API > 0 and c == '\n' then
 		@asm "mov #15o, r0";

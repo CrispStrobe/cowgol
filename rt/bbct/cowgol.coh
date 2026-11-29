@@ -52,6 +52,14 @@ sub _ReadArguments() is
 end sub;
 _ReadArguments();
 
+sub Exit() is
+	# Return to MOS using the hardware stack captured by the linker startup,
+	# even when called from inside nested Cowgol subroutines.
+	@asm "ldx sp";
+	@asm "txs";
+	@asm "rts";
+end sub;
+
 sub ExitWithError() is
 	@asm "brk";
 	@asm ".byte 0, 65, 66, 69, 78, 68, 0";
@@ -59,6 +67,11 @@ end sub;
 
 sub AlignUp(in: intptr): (out: intptr) is
 	out := in;
+end sub;
+
+sub get_char(): (c: uint8) is
+	@asm "jsr $ffe0"; # OSRDCH
+	@asm "sta ", c;
 end sub;
 
 sub print_char(c: uint8) is

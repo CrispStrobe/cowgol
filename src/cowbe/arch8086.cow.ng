@@ -171,8 +171,12 @@
 		end if;
 
 		sub memop(kind: string) is
-			var cache := FindFirst(RegCacheFindValue(op.mem.sym, op.mem.off + off));
-			if cache & (REGCLASS_R8|REGCLASS_R16) != 0 then
+			var compatible: RegId := REGCLASS_R16;
+			if reg == REG_MEM1 then
+				compatible := REGCLASS_R8;
+			end if;
+			var cache := FindFirst(RegCacheFindValue(op.mem.sym, op.mem.off + off) & compatible);
+			if cache != 0 then
 				E_reg(cache);
 				return;
 			end if;
@@ -666,7 +670,8 @@ gen r32 := FALLBACK(op4:lhs)
 
 	sub IndirectLoad(dest: RegId, base: RegId, baseop: [Operand], extra: RegId, disp: uint16, delta: uint16, size: string) is
 		if (base == REG_ADR and extra == 0) then
-			var cache := RegCacheFindValue(baseop.mem.sym, baseop.mem.off + delta + disp);
+			var cache := RegCacheFindValue(baseop.mem.sym, baseop.mem.off + delta + disp)
+				& FindCompatibleRegisters(dest);
 			if (cache & dest) != 0 then
 				return;
 			elseif (cache != 0) then
@@ -689,7 +694,7 @@ gen r32 := FALLBACK(op4:lhs)
 
 	sub IndirectLoad4(dest: RegId, base: RegId, baseop: [Operand], extra: RegId, disp: uint16) is
 		if (base == REG_ADR and extra == 0) then
-			var cache := RegCacheFindValue(baseop.mem.sym, baseop.mem.off);
+			var cache := RegCacheFindValue(baseop.mem.sym, baseop.mem.off + disp) & REGCLASS_R32;
 			if (cache & dest) != 0 then
 				return;
 			elseif (cache != 0) then
@@ -705,9 +710,9 @@ gen r32 := FALLBACK(op4:lhs)
 	end sub;
 
 	sub IndirectStore(src: RegId, srcop: [Operand], base: RegId, baseop: [Operand], extra: RegId, disp: uint16, delta: uint16, size: string) is
-		if (base == REG_ADR) then
-			RegCacheFlushValue(baseop.mem.sym, baseop.mem.off + disp + delta);
-		end if;
+		# An indirect/indexed write can alias any cached memory value. Even
+		# a known address may overlap a wider field in the same record.
+		RegCacheFlushValues();
 		E_insn("mov");
 		E(size);
 		E_space();
@@ -715,7 +720,7 @@ gen r32 := FALLBACK(op4:lhs)
 		E_comma();
 		E_op(src, srcop, delta as uint16);
 		E_nl();
-		if (base == REG_ADR and src & (REGCLASS_R8|REGCLASS_R16|REGCLASS_R32) != 0) then
+		if (base == REG_ADR and extra == 0 and src & (REGCLASS_R8|REGCLASS_R16) != 0) then
 			RegCacheLeavesValue(src, baseop.mem.sym, baseop.mem.off + disp + delta);
 		end if;
 	end sub;
@@ -723,6 +728,11 @@ gen r32 := FALLBACK(op4:lhs)
 	sub IndirectStore4(src: RegId, srcop: [Operand], base: RegId, baseop: [Operand], extra: RegId, disp: uint16) is
 		IndirectStore(src, srcop, base, baseop, extra, disp, 0, "word");
 		IndirectStore(src, srcop, base, baseop, extra, disp, 2, "word");
+		# The pair represents the complete value at its starting address,
+		# not either individual word or an unknown indexed destination.
+		if base == REG_ADR and extra == 0 then
+			RegCacheLeavesValue(src, baseop.mem.sym, baseop.mem.off + disp);
+		end if;
 	end sub;
 %}
 
@@ -827,12 +837,17 @@ gen ax|bx|dx|si|di := RSHIFTS2($$:lhs, cl:rhs) { R_flush($lhs); E_insn("sar"); E
 		E_comma();
 		E_op(rhs, rhsop, 0);
 		E_nl();
+		# The low word may also be a cached high word of an overlapping
+		# source. It has changed before the high-word operand is read.
+		R_flush(lowordreg(lhs));
 
 		E_insn(hiinsn);
 		E_reg(hiwordreg(lhs));
 		E_comma();
 		E_op(rhs, rhsop, 2);
 		E_nl();
+		# Invalidate the remaining high word and its byte alias, too.
+		R_flush(lhs);
 	end sub;
 %}
 
@@ -855,6 +870,7 @@ gen r32 := NEG4($$)
 	E_insn("sbb");
 	E_reg(hiwordreg($$));
 	E(", 0\n");
+	R_flush($$);
 }
 
 gen r32 := NOT4($$)
@@ -866,6 +882,7 @@ gen r32 := NOT4($$)
 	E_insn("not");
 	E_reg(hiwordreg($$));
 	E_nl();
+	R_flush($$);
 }
 
 gen dxax := MUL4(dxax, bxcx) uses all { E_callhelper("_mul4"); }
@@ -990,12 +1007,12 @@ gen al := CAST41(dxax);
 gen ax := CAST42(dxax);
 gen al := CAST21(ax);
 
-gen ax := CAST12(al, sext==0) { E("\txor ah, ah\n"); }
-gen ax := CAST12(al, sext!=0) { E("\tcbw\n"); }
-gen dxax := CAST14(al, sext==0) { E("\txor ah, ah\n\txor dx, dx\n"); }
-gen dxax := CAST14(al, sext!=0) { E("\tcbw\n\tcwd\n"); }
-gen dxax := CAST24(ax, sext==0) { E("\txor dx, dx\n"); }
-gen dxax := CAST24(ax, sext!=0) { E("\tcwd\n"); }
+gen ax := CAST12(al, sext==0) { R_flush(REG_AX); E("\txor ah, ah\n"); }
+gen ax := CAST12(al, sext!=0) { R_flush(REG_AX); E("\tcbw\n"); }
+gen dxax := CAST14(al, sext==0) { R_flush(REG_DXAX); E("\txor ah, ah\n\txor dx, dx\n"); }
+gen dxax := CAST14(al, sext!=0) { R_flush(REG_DXAX); E("\tcbw\n\tcwd\n"); }
+gen dxax := CAST24(ax, sext==0) { R_flush(REG_DXAX); E("\txor dx, dx\n"); }
+gen dxax := CAST24(ax, sext!=0) { R_flush(REG_DXAX); E("\tcwd\n"); }
 
 // --- Initialisers ---------------------------------------------------------
 

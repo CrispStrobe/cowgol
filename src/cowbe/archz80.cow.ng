@@ -269,6 +269,8 @@
 	end sub;
 
 	sub E_sta(sym: [Symbol], off: Size) is
+		# A byte field can overlap a cached word or 32-bit value.
+		RegCacheFlushValues();
 		E("\tld (");
 		E_symref(sym, off);
 		E("), a\n");
@@ -314,7 +316,8 @@
 	end sub;
 
 	sub E_load16(dest: RegId, sym: [Symbol], off: Size) is
-		var cache := RegCacheFindValue(sym, off);
+		# An earlier narrowing load may have cached only the low byte in A.
+		var cache := RegCacheFindValue(sym, off) & REGCLASS_R16;
 		if (cache & dest) != 0 then
 			# Value already in the right register.
 			return;

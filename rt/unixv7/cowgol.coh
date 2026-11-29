@@ -37,6 +37,14 @@ sub AlignUp(in: intptr): (out: intptr) is
 	out := (in + 1) & ~1;
 end sub;
 
+sub get_char(): (c: uint8) is
+	c := 255; # EOF or a failed read
+	@asm "clr r0"; # standard input
+	@asm "trap 3"; # read
+	@asm "dw ", c;
+	@asm "dw 1";
+end sub;
+
 sub print_char(c: uint8) is
 	@asm "mov #1, r0"; # param 1
 	@asm "trap 4";

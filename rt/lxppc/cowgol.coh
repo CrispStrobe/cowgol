@@ -29,6 +29,16 @@ sub ExitWithError() is
 	@asm "sc";
 end sub;
 
+sub get_char(): (c: uint8) is
+	c := 255; # EOF or a failed read
+	@asm "li 3,0"; # standard input
+	@asm "lis 4, ", c, "@h";
+	@asm "ori 4,4, ", c, "@l";
+	@asm "li 5,1";
+	@asm "li 0,3"; # read()
+	@asm "sc";
+end sub;
+
 sub print_char(c: uint8) is
 	@asm "li 3,1"; # file descriptor
 	@asm "lis 4, ", c, "@h";

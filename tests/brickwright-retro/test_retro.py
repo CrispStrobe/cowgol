@@ -115,7 +115,7 @@ if ArgvNext() != nil then bw_print_text("unexpected argument"); end if;
     def test_upstream_arithmetic_pointers_initialisers_and_allocator(self):
         for target in TARGETS:
             for fixture in ("arrayinitialisers", "recordinitialisers", "pointers", "nested-calls",
-                            "divrem-32bit-s", "mul-32bit-u", "shifts-32bit", "malloc"):
+                            "divrem-32bit-s", "mul-32bit-u", "shifts-32bit", "malloc", "regcache"):
                 with self.subTest(target=target, fixture=fixture):
                     output, _ = self.compile(target, (ROOT / "tests" / (fixture + ".test.cow")).read_text())
                     self.assertEqual(self.execute(target, output), (ROOT / "tests" / (fixture + ".good")).read_text())

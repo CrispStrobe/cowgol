@@ -37,3 +37,49 @@ sub IndexTest() is
 end sub;
 IndexTest();
 
+# A 16-byte stride needs a shift of four bits. Thumb2 can fold only shifts
+# of zero to three bits into a load/store address; larger strides must be
+# computed separately for both halfword and word accesses.
+record ScaledRecord is
+	word: uint32;
+	padding: uint8[12];
+end record;
+
+record ScaledHalfword is
+	halfword: uint16;
+	padding: uint8[14];
+end record;
+
+var scaled: ScaledRecord[4];
+var scaled_halfwords: ScaledHalfword[4];
+
+sub SetScaled(index: @indexof scaled, word: uint32, halfword: uint16) is
+	scaled[index].word := word;
+	scaled_halfwords[index].halfword := halfword;
+end sub;
+
+sub GetScaled(index: @indexof scaled): (word: uint32, halfword: uint16) is
+	word := scaled[index].word;
+	halfword := scaled_halfwords[index].halfword;
+end sub;
+
+var index: @indexof scaled := 0;
+while index < @sizeof scaled loop
+	SetScaled(index, 0x10203040 + index as uint32, 0x8090 + index as uint16);
+	index := index + 1;
+end loop;
+
+var words_ok: uint8 := 1;
+var halfwords_ok: uint8 := 1;
+index := 0;
+while index < @sizeof scaled loop
+	var word: uint32;
+	var halfword: uint16;
+	(word, halfword) := GetScaled(index);
+	if word != 0x10203040 + index as uint32 then words_ok := 0; end if;
+	if halfword != 0x8090 + index as uint16 then halfwords_ok := 0; end if;
+	index := index + 1;
+end loop;
+print("scaled word"); if words_ok != 0 then yes(); else no(); end if;
+print("scaled halfword"); if halfwords_ok != 0 then yes(); else no(); end if;
+

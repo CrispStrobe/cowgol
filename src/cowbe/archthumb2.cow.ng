@@ -121,6 +121,16 @@
 		end if;
 	end sub;
 
+	sub is_memory_shift(value: Arith): (result: uint8) is
+		# Thumb2 register-offset loads and stores encode a two-bit LSL
+		# amount. Larger shifts must use the ordinary shift/add rules.
+		if (value >= 0) and (value <= 3) then
+			result := 1;
+		else
+			result := 0;
+		end if;
+	end sub;
+
 	sub is_i8(value: Arith): (result: uint8) is
 		if (value >= -128) and (value <= 127) then
 			result := 1;
@@ -542,7 +552,7 @@ gen STORE2(r32:lhs, DEREF2(ADDRESS(&sym is short):a))
 gen STORE2(r32:lhs, DEREF2(ADD4(r32:ptr, r32:rhs)))
 	{ StoreReg($lhs, "strh", $ptr, $rhs, 0); }
 
-gen STORE2(r32:lhs, DEREF2(ADD4(r32:ptr, LSHIFT4(r32:rhs, CONSTANT():c))))
+gen STORE2(r32:lhs, DEREF2(ADD4(r32:ptr, LSHIFT4(r32:rhs, CONSTANT(value is memory_shift):c))))
 	{ StoreReg($lhs, "strh", $ptr, $rhs, $c.value as uint8); }
 
 gen STORE4(r32:lhs, DEREF4(r32:rhs))
@@ -554,7 +564,7 @@ gen STORE4(r32:lhs, DEREF4(ADDRESS(&sym is short):a))
 gen STORE4(r32:lhs, DEREF4(ADD4(r32:ptr, r32:rhs)))
 	{ StoreReg($lhs, "str", $ptr, $rhs, 0); }
 
-gen STORE4(r32:lhs, DEREF4(ADD4(r32:ptr, LSHIFT4(r32:rhs, CONSTANT():c))))
+gen STORE4(r32:lhs, DEREF4(ADD4(r32:ptr, LSHIFT4(r32:rhs, CONSTANT(value is memory_shift):c))))
 	{ StoreReg($lhs, "str", $ptr, $rhs, $c.value as uint8); }
 
 %{
@@ -637,7 +647,7 @@ gen r32 := DEREF2(ADD4(r32:ptr, r32:rhs))
 	E("]\n");
 }
 
-gen r32 := DEREF2(ADD4(r32:ptr, LSHIFT4(r32:rhs, CONSTANT():c)))
+gen r32 := DEREF2(ADD4(r32:ptr, LSHIFT4(r32:rhs, CONSTANT(value is memory_shift):c)))
 {
 	R_flush($$);
 	E_insn("ldrh");
@@ -678,7 +688,7 @@ gen r32 := DEREF4(ADD4(r32:ptr, r32:rhs))
 	E("]\n");
 }
 
-gen r32 := DEREF4(ADD4(r32:ptr, LSHIFT4(r32:rhs, CONSTANT():c)))
+gen r32 := DEREF4(ADD4(r32:ptr, LSHIFT4(r32:rhs, CONSTANT(value is memory_shift):c)))
 {
 	R_flush($$);
 	E_insn("ldr");
