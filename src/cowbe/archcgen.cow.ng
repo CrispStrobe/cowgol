@@ -335,7 +335,23 @@ gen v8 := DEREF8(v8:addr) { LoadVV(8); }
 		E_u8(width);
 		E(" v");
 		E_u16(vid);
-		E(" = (s");
+		# C's signed division and remainder overflow for MIN/-1. Cowgol
+		# wraps, so handle every -1 divisor with unsigned negation or zero.
+		# Keep the ordinary operator (including its zero-divisor behavior)
+		# for all other divisors. This also works on hosts with 16-bit int.
+		E(" = ((s");
+		E_u8(width);
+		E(")v");
+		E_u16(rhsid);
+		E(" == -1) ? ");
+		if [op] == '/' then
+			E("(0U-v");
+			E_u16(lhsid);
+			E(")");
+		else
+			E("0");
+		end if;
+		E(" : (s");
 		E_u8(width);
 		E(")v");
 		E_u16(lhsid);
@@ -354,14 +370,26 @@ gen v8 := DEREF8(v8:addr) { LoadVV(8); }
 		E_u8(width);
 		E(" v");
 		E_u16(vid);
-		E(" = (s");
-		E_u8(width);
-		E(")v");
-		E_u16(lhsid);
-		E(op);
-		E("(");
-		E_i32(rhs);
-		E(");\n");
+		E(" = ");
+		if rhs == -1 then
+			if [op] == '/' then
+				E("(0U-v");
+				E_u16(lhsid);
+				E(")");
+			else
+				E("0");
+			end if;
+		else
+			E("(s");
+			E_u8(width);
+			E(")v");
+			E_u16(lhsid);
+			E(op);
+			E("(");
+			E_i32(rhs);
+			E(")");
+		end if;
+		E(";\n");
 	end sub;
 %}
 

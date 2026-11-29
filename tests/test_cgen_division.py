@@ -1,0 +1,156 @@
+"""Execute signed C-backend arithmetic against an independent integer oracle.
+
+Requires a host GCC/Clang-compatible C compiler with undefined-behavior
+sanitization. Runtime-header checks execute their arithmetic on the host;
+the board-specific suites separately cross-compile and execute target images.
+"""
+
+import importlib.util
+import os
+from pathlib import Path
+import shlex
+import subprocess
+import tempfile
+import unittest
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SPEC = importlib.util.spec_from_file_location("division_cgen", ROOT / "scripts/compile.py")
+CGEN = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(CGEN)
+DIVISORS = (-3, -2, -1, 1, 2, 3)
+
+
+def quotient_remainder(lhs, rhs, width):
+    # Python // rounds down; Cowgol truncates toward zero. Compute the quotient
+    # from magnitudes, then apply its sign without using floating-point division.
+    quotient = abs(lhs) // abs(rhs)
+    if (lhs < 0) != (rhs < 0):
+        quotient = -quotient
+    remainder = lhs - quotient * rhs
+    mask = (1 << width) - 1
+    return f"{quotient & mask:0{width // 4}x}:{remainder & mask:0{width // 4}x}"
+
+
+def emit_value(width, name):
+    if width == 64:
+        return (f"print_hex_i32((({name} as uint64) >> 32) as uint32); "
+                f"print_hex_i32({name} as uint32);")
+    return f"print_hex_i{width}({name} as uint{width});"
+
+
+class CgenDivisionTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.cc = shlex.split(os.environ.get("HOSTCC", "cc"))
+        cls.tools = CGEN.build_bootstrap(ROOT / ".obj/cgen-division-tests", cls.cc)
+
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory(prefix="cowgol signed division ")
+        self.addCleanup(temporary.cleanup)
+        self.work = Path(temporary.name)
+
+    def build(self, text, *, runtime="cgen", optimize="-O0"):
+        source = self.work / "program.cow"
+        source.write_text(text)
+        generated = CGEN.generated_c(source, self.tools, [ROOT / "rt" / runtime])
+        # The arithmetic wrappers use the same fixed-width C types on every
+        # target. Map only their console/termination callbacks to host functions.
+        cfile = self.work / "program.c"
+        cfile.write_text(
+            "#define cowgol_embedded_putchar putchar\n"
+            "#define cowgol_embedded_exit exit\n"
+            "#define cowgol_mcs51_putchar putchar\n"
+            "#define cowgol_mcs51_halt exit\n" + generated)
+        binary = self.work / "program"
+        result = subprocess.run(
+            [*self.cc, "-std=gnu99", optimize, "-fno-strict-aliasing", "-fwrapv",
+             "-fsanitize=undefined", "-fno-sanitize-recover=undefined",
+             "-I", str(ROOT / "rt/cgen"), str(cfile), "-o", str(binary)],
+            capture_output=True, text=True, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        return binary
+
+    def run_rows(self, source, expected, **kwargs):
+        result = subprocess.run([str(self.build(source, **kwargs))],
+                                capture_output=True, text=True, timeout=15)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stderr, "")
+        actual = result.stdout.splitlines()
+        self.assertEqual(len(actual), len(expected))
+        for index, (observed, wanted) in enumerate(zip(actual, expected)):
+            self.assertEqual(observed, wanted, f"arithmetic result {index}")
+
+    def arithmetic_program(self, width):
+        signed = f"int{width}"
+        statements = [
+            'include "cowgol.coh";',
+            f"sub emit(quotient: {signed}, remainder: {signed}) is",
+            emit_value(width, "quotient"), "print_char(':');",
+            emit_value(width, "remainder"), "print_nl(); end sub;",
+            f"sub variable(lhs: {signed}, rhs: {signed}) is",
+            "emit(lhs / rhs, lhs % rhs); end sub;",
+            f"sub exercise(lhs: {signed}) is",
+            *(f"variable(lhs, {rhs});" for rhs in DIVISORS),
+            *(f"emit(lhs / ({rhs}), lhs % ({rhs}));" for rhs in DIVISORS),
+            "end sub;",
+        ]
+        if width == 8:
+            values = [value if value < 128 else value - 256 for value in range(256)]
+            statements += ["var cursor: uint16 := 0; while cursor != 256 loop",
+                           "exercise(cursor as int8); cursor := cursor + 1; end loop;"]
+        else:
+            minimum = -(1 << (width - 1))
+            values = [minimum, minimum + 1, minimum + 2, -7, -3, -1,
+                      0, 1, 3, 7, -minimum - 2, -minimum - 1]
+            statements += [f"var minimum: {signed} := 1; minimum := minimum << {width - 1};",
+                           "exercise(minimum); exercise(minimum + 1); exercise(minimum + 2);",
+                           *(f"exercise({value});" for value in values[3:-2]),
+                           "exercise(~minimum - 1); exercise(~minimum);"]
+        expected = [quotient_remainder(lhs, rhs, width)
+                    for lhs in values for rhs in (*DIVISORS, *DIVISORS)]
+        return "\n".join(statements), expected
+
+    def test_variable_and_literal_divisors_wrap_with_defined_remainders(self):
+        for width in (8, 16, 32, 64):
+            source, expected = self.arithmetic_program(width)
+            for optimize in ("-O0", "-O2"):
+                with self.subTest(width=width, optimize=optimize):
+                    self.run_rows(source, expected, optimize=optimize)
+
+    def test_divmods32_runtime_wrappers_share_backend_overflow_semantics(self):
+        source = '''include "cowgol.coh";
+sub probe(lhs: int32, rhs: int32) is
+    var quotient: int32;
+    var remainder: int32;
+    (quotient, remainder) := divmods32(lhs, rhs);
+    print_hex_i32(quotient as uint32); print_char(':');
+    print_hex_i32(remainder as uint32); print_nl();
+end sub;
+var minimum: int32 := -2147483648;
+probe(minimum, -1); probe(minimum, 1); probe(minimum, 3);
+probe(-7, -1); probe(-7, 3); probe(7, -3);
+'''
+        expected = [quotient_remainder(lhs, rhs, 32) for lhs, rhs in
+                    ((-2147483648, -1), (-2147483648, 1), (-2147483648, 3),
+                     (-7, -1), (-7, 3), (7, -3))]
+        for runtime in ("cgen", "embedded", "mcs51"):
+            with self.subTest(runtime=runtime):
+                self.run_rows(source, expected, runtime=runtime)
+
+    def test_zero_divisors_still_reach_the_runtime_operator(self):
+        for width in (8, 16, 32, 64):
+            for operator in ("/", "%"):
+                with self.subTest(width=width, operator=operator):
+                    source = ('include "cowgol.coh";\n'
+                              f'var lhs: int{width} := 7; var rhs: int{width} := 0;\n'
+                              f'var result := lhs {operator} rhs;\n' +
+                              emit_value(width, "result") + "\n")
+                    result = subprocess.run([str(self.build(source))],
+                                            capture_output=True, text=True, timeout=10)
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn("division by zero", result.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()

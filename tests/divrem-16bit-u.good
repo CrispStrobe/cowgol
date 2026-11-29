@@ -10,3 +10,17 @@ one%two==one: yes
 zero%two==zero: yes
 big/three==bigdivthree: yes
 big%three==bigmodthree: yes
+max/two==32767: yes
+max%two==1: yes
+max%three==0: yes
+mid%three==2: yes
+max%high==32766: yes
+mid%high==32768: yes
+one%max==1: yes
+max%max==0: yes
+max/high==1: yes
+mid/high==0: yes
+one/max==0: yes
+max/max==1: yes
+max/one==65535: yes
+mid/one==32768: yes

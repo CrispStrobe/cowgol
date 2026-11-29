@@ -17,3 +17,9 @@
 -7/-TWO=3: yes
 7/TWO=3: yes
 MIN/TWO: yes
+MIN/minusone=MIN: yes
+MIN%minusone=0: yes
+MIN/-ONE=MIN: yes
+MIN%-ONE=0: yes
+-7/minusone=7: yes
+-7%minusone=0: yes

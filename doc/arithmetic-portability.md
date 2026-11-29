@@ -1,0 +1,64 @@
+# Integer arithmetic and driver portability
+
+The integer model in [the language guide](language.md) defines two's-complement
+rollover. Signed division truncates toward zero; the signed minimum divided by
+`-1` wraps to that minimum, with remainder zero. These rules must agree between
+constant folding, the checked-in C bootstrap, and native code generation.
+
+## Corrected cases
+
+| Area | Corrected behavior |
+| --- | --- |
+| Shared frontend | Signed division by a constant power of two remains division. An arithmetic shift would round a negative odd numerator down instead of toward zero. |
+| Constant folding | Fully constant signed minimum divided by `-1`, or its remainder, no longer performs an overflowing host division inside the compiler. |
+| C backend | Variable and literal `-1` divisors use unsigned wrapping negation for the quotient and zero for the remainder at 8, 16, 32, and 64 bits. Other divisors retain the ordinary signed operation. |
+| C runtime helpers | The Cgen, embedded, and MCS-51 `divmods32` wrappers use Cowgol arithmetic so they share the backend's rules. |
+| Native x86 | 80386 and 8086 division avoid `IDIV` quotient overflow. The Linux/i386 inline `divmods32` helper follows the same rule. |
+| Native 68000 | Unsigned byte remainder zero-extends its operands; unsigned word remainder uses `DIVU`. Signed word division/remainder handles divisor `-1` without hardware quotient overflow. |
+| Native PDP-11 | Byte zero-extension clears the high byte with a word operation. Unsigned word division handles high-bit divisors and division by one explicitly; signed word division handles `-1` explicitly. |
+| Native PowerPC | Signed 32-bit division/remainder avoids the architecture's undefined `DIVW` result for the signed minimum divided by `-1`. |
+
+Division by zero retains each runtime's existing behavior. The fixes do not
+make a zero divisor a successful computation.
+
+The 45 shared native fixtures include 69 additional signed and unsigned
+boundary assertions. Existing target suites reuse the signed/unsigned fixture
+files, so the same cases reach the native, AVR, Eater, RV32, RP2040, embedded,
+and WebAssembly execution routes where those suites apply.
+
+## Focused execution checks
+
+| Test | Purpose |
+| --- | --- |
+| [`test_cgen_division.py`](../tests/test_cgen_division.py) | Checks independently calculated quotient/remainder values under UBSan at `-O0` and `-O2`, including exhaustive signed 8-bit dividends, wider boundaries, runtime wrappers, and zero-divisor diagnostics. |
+| [`test_x86_division.py`](../tests/test_x86_division.py) | Executes real i386 and DOS binaries, checking overflow, literal/variable divisors, retained operands, the inline runtime helper, and unchanged zero-divisor behavior. |
+| [`test_powerpc_division.py`](../tests/test_powerpc_division.py) | Replaces generated `DIVW` instructions with traps to prove the wrapping case avoids the undefined instruction. An ordinary-divisor control verifies the probe actually executes. |
+| [`test_brickwright.py`](../tests/test_brickwright.py) | Executes the shared arithmetic fixtures through the bootstrap driver and checks source/output alias rejection. |
+
+QEMU happens to return a wrapping value for PowerPC's overflowing division;
+that emulator result alone does not establish the architecture's guarantee.
+[IBM's instruction reference](https://www.ibm.com/docs/en/aix/7.3.0?topic=set-divw-divide-word-instruction)
+leaves the result undefined. Similarly, the bundled PDP-11 emulator does not
+faithfully model every overflowing hardware `DIV` register result. Explicit
+guards remove those dependencies.
+
+The C-bridge workflow runs the focused Cgen checks. The native C/C++ workflow
+requires the x86 and PowerPC checks after the complete native build; missing
+required tools fail those jobs. Full qualification additionally exercises the
+23 public artifact paths through their existing workflows. SDK firmware
+cross-compilation and emulator execution have their documented scope; they do
+not establish physical-board testing.
+
+## Source and output paths
+
+The host/AVR, RV32, WASM, and Eater drivers reject output paths that identify
+their source, including direct, symbolic-link, and hardlink aliases, before
+starting a build. Host callback source files are protected on the Cgen route.
+RV32 image metadata and Eater labels receive the applicable source protection,
+and Eater ROM/label destinations must be distinct. These checks prevent a
+successful output operation from destroying an input file.
+
+All four checked-in C bootstrap programs are regenerated from the integrated
+compiler sources and checked by rebuilding them to a byte-identical fixed
+point. Native backends still require a native rebuild; `--no-build` continues
+to reuse the binaries already present.

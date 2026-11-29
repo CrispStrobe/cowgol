@@ -8,3 +8,17 @@ three%two==one: yes
 two%two==zero: yes
 one%two==one: yes
 zero%two==zero: yes
+max/two==127: yes
+max%two==1: yes
+max%three==0: yes
+mid%three==2: yes
+max%high==126: yes
+mid%high==128: yes
+one%max==1: yes
+max%max==0: yes
+max/high==1: yes
+mid/high==0: yes
+one/max==0: yes
+max/max==1: yes
+max/one==255: yes
+mid/one==128: yes

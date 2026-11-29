@@ -216,7 +216,8 @@ class CompilerTests(unittest.TestCase):
     def test_runtime_integer_and_control_flow_regression(self):
         # Original upstream fixtures catch accidental cgen arithmetic/ABI drift.
         for name in ("casts", "conditionals", "shifts-32bit",
-                     "divrem-8bit-s", "divrem-16bit-s", "divrem-32bit-s"):
+                     "divrem-8bit-s", "divrem-16bit-s", "divrem-32bit-s",
+                     "divrem-8bit-u", "divrem-16bit-u"):
             with self.subTest(name=name):
                 binary = self.work / name
                 self.compile(ROOT / f"tests/{name}.test.cow", "-I", ROOT, "-o", binary)

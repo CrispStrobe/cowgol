@@ -28,7 +28,7 @@ sub divmodu32(lhs: uint32, rhs: uint32): (quot: uint32, rem: uint32) is
     @asm rem, " = ", lhs, " % ", rhs, ";";
 end sub;
 sub divmods32(lhs: int32, rhs: int32): (quot: int32, rem: int32) is
-    @asm quot, " = (s4)", lhs, " / (s4)", rhs, ";";
-    @asm rem, " = (s4)", lhs, " % (s4)", rhs, ";";
+    quot := lhs / rhs;
+    rem := lhs % rhs;
 end sub;
 include "common.coh";

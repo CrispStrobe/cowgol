@@ -35,3 +35,15 @@ print("-7/-TWO=3"); if mseven/-2 == 3 then yes(); else no(); end if;
 print("7/TWO=3"); if seven/2 == 3 then yes(); else no(); end if;
 var minimum: int32 := -2147483648;
 print("MIN/TWO"); if minimum/2 == -1073741824 then yes(); else no(); end if;
+
+# Signed division overflow wraps, with a zero remainder.
+var minusone: int32 := -1;
+print("MIN/minusone=MIN"); if minimum/minusone == minimum then yes(); else no(); end if;
+print("MIN%minusone=0"); if minimum%minusone == 0 then yes(); else no(); end if;
+print("MIN/-ONE=MIN"); if minimum/-1 == minimum then yes(); else no(); end if;
+print("MIN%-ONE=0"); if minimum%-1 == 0 then yes(); else no(); end if;
+print("-7/minusone=7"); if mseven/minusone == 7 then yes(); else no(); end if;
+print("-7%minusone=0"); if mseven%minusone == 0 then yes(); else no(); end if;
+
+print("folded MIN/-ONE=MIN"); if (-2147483648/-1) == minimum then yes(); else no(); end if;
+print("folded MIN%-ONE=0"); if (-2147483648%-1) == 0 then yes(); else no(); end if;

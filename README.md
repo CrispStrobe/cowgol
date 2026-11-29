@@ -1123,6 +1123,13 @@ runtime contracts and qualification boundaries described above.
 
 ### Compiler fixes from application testing
 
+The [arithmetic portability fixes](doc/arithmetic-portability.md) make signed
+division and remainder agree across constant folding, C output, and the native
+x86, 68000, PDP-11, and PowerPC backends. They also correct unsigned native
+boundary cases and protect source files from aliased output paths. Shared
+fixtures and dedicated Cgen/x86/PowerPC execution tests cover these cases;
+the integrated C bootstrap is regenerated with the same changes.
+
 The [bundled zmac correction](doc/zmac-diagnostics.md) makes failed-pass
 handling and diagnostic locations reliable, including when no listing is
 requested. Eleven real assembler tests cover invalid conditional assembly,

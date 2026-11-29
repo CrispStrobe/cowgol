@@ -110,9 +110,21 @@ sub FoldConstant2(op: uint8, lhsp: [Node], rhsp: [Node]): (result: Arith) is
 		when MIDCODE_SUB0:      result := lhs - rhs;
 		when MIDCODE_MUL0:      result := lhs * rhs;
 		when MIDCODE_DIVU0:     result := ((lhs as uint32) / (rhs as uint32)) as Arith;
-		when MIDCODE_DIVS0:     result := (lhs as int32) / (rhs as int32);
+		when MIDCODE_DIVS0:
+			# A hardware divide can trap on the signed minimum / -1.
+			# Fold with wrapping negation, matching the language's integers.
+			if rhs == -1 then
+				result := -lhs;
+			else
+				result := (lhs as int32) / (rhs as int32);
+			end if;
 		when MIDCODE_REMU0:     result := ((lhs as uint32) % (rhs as uint32)) as Arith;
-		when MIDCODE_REMS0:     result := (lhs as int32) % (rhs as int32);
+		when MIDCODE_REMS0:
+			if rhs == -1 then
+				result := 0;
+			else
+				result := (lhs as int32) % (rhs as int32);
+			end if;
 		when MIDCODE_AND0:      result := lhs & rhs;
 		when MIDCODE_OR0:       result := lhs | rhs;
 		when MIDCODE_EOR0:      result := lhs ^ rhs;

@@ -754,6 +754,34 @@ gen any := DEREF4(ADDRESS():a)
 
 		Alu3(insn, dest, rhs, rhsop);
 	end sub;
+
+	sub DivRemS2(dest: RegId, rhs: RegId, rhsop: [Operand]) is
+		# DIVS leaves the dividend unchanged on quotient overflow. Handle
+		# division by -1 explicitly and keep the packed remainder at zero.
+		Extend(dest, 1, 2, 4);
+		if rhs == REG_IMM then
+			if (rhsop.imm.value & 0xffff) == 0xffff then
+				Alu2("neg.w", dest);
+				Extend(dest, 0, 2, 4);
+			else
+				Alu3("divs.w", dest, rhs, rhsop);
+			end if;
+		else
+			var normal := AllocPLabel();
+			var done := AllocPLabel();
+			E_insn("cmp.w");
+			E("#-1,");
+			E_op(rhs, rhsop);
+			E_nl();
+			E_jump("bne", normal);
+			Alu2("neg.w", dest);
+			Extend(dest, 0, 2, 4);
+			E_jump("bra", done);
+			E_label(normal);
+			Alu3("divs.w", dest, rhs, rhsop);
+			E_label(done);
+		end if;
+	end sub;
 %}
 
 gen dreg := ADD1($$:lhs, op8:rhs)
@@ -783,8 +811,7 @@ gen dreg := DIVS1($$:lhs, dreg|imm:rhs)
 
 gen dreg := DIVS2($$:lhs, op16:rhs)
 {
-	Extend($$, 1, 2, 4);
-	Alu3("divs.w", $$, $rhs, &$@rhs.operand);
+	DivRemS2($$, $rhs, &$@rhs.operand);
 }
 
 gen d0 := DIVS4($$:lhs, d1:rhs) uses d2|d3
@@ -810,8 +837,7 @@ gen dreg := REMS1($$:lhs, dreg|imm:rhs)
 
 gen dreg := REMS2($$:lhs, op16:rhs)
 {
-	Extend($$, 1, 2, 4);
-	Alu3("divs.w", $$, $rhs, &$@rhs.operand);
+	DivRemS2($$, $rhs, &$@rhs.operand);
 	E_swap($$);
 }
 
@@ -820,14 +846,14 @@ gen d2 := REMS4(d0:lhs, d1:rhs) uses d3
 
 gen dreg := REMU1($$:lhs, dreg|imm:rhs)
 {
-	DivRem1("divu.w", 1, $$, $rhs, &$@rhs.operand);
+	DivRem1("divu.w", 0, $$, $rhs, &$@rhs.operand);
 	E_swap($$);
 }
 
 gen dreg := REMU2($$:lhs, op16:rhs)
 {
 	Extend($$, 0, 2, 4);
-	Alu3("divs.w", $$, $rhs, &$@rhs.operand);
+	Alu3("divu.w", $$, $rhs, &$@rhs.operand);
 	E_swap($$);
 }
 

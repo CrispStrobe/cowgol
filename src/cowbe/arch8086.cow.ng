@@ -788,6 +788,35 @@ gen r16 := NOT2($$) { R_flush($$); E_insn("not"); E_reg($$); E_nl(); }
 		E_nl();
 		R_flush(lhs);
 	end sub;
+
+	sub SignedDiv(rhs: RegId, rhsop: [Operand], width: uint8) is
+		var divide := AllocPLabel();
+		var done := AllocPLabel();
+
+		# Handle -1 without IDIV so MIN / -1 wraps instead of trapping.
+		# Test before sign extension, which may overwrite a cached divisor.
+		# The branch flushes that cache before the normal division path.
+		E_insn("cmp");
+		E_op0(rhs, rhsop);
+		E(", -1\n");
+		E_jne(divide);
+		if width == 1 then
+			E("\tneg al\n\txor ah, ah\n");
+		else
+			E("\tneg ax\n\txor dx, dx\n");
+		end if;
+		E_jmp(done);
+		E_label(divide);
+		if width == 1 then
+			E("\tcbw\n");
+		else
+			E("\tcwd\n");
+		end if;
+		E_insn("idiv");
+		E_op0(rhs, rhsop);
+		E_nl();
+		E_label(done);
+	end sub;
 %}
 
 gen r8  := ADD1($$, op1|r8:rhs)  { Alu2("add", $$, $rhs, &$@rhs.operand); }
@@ -811,13 +840,13 @@ gen ax  := MUL2($$, mem2|r16:rhs) { E_insn("imul"); E_op0($rhs, &$@rhs.operand);
 
 gen al := DIVU1(al, mem1|bl|cl|dl:rhs)         { E("\txor ah,ah\n"); E_insn("div"); E_op0($rhs, &$@rhs.operand); E_nl(); R_flush(REG_AX); }
 gen al := REMU1(al, mem1|bl|cl|dl:rhs)         { E("\txor ah,ah\n"); E_insn("div"); E_op0($rhs, &$@rhs.operand); E_nl(); R_flush(REG_AX); E("\tmov al, ah\n"); }
-gen al := DIVS1(al, mem1|bl|cl|dl:rhs)         { E("\tcbw\n"); E_insn("idiv"); E_op0($rhs, &$@rhs.operand); E_nl(); R_flush(REG_AX); }
-gen al := REMS1(al, mem1|bl|cl|dl:rhs)         { E("\tcbw\n"); E_insn("idiv"); E_op0($rhs, &$@rhs.operand); E_nl(); R_flush(REG_AX); E("\tmov al, ah\n"); }
+gen al := DIVS1(al, mem1|bl|cl|dl:rhs)         { SignedDiv($rhs, &$@rhs.operand, 1); }
+gen al := REMS1(al, mem1|bl|cl|dl:rhs)         { SignedDiv($rhs, &$@rhs.operand, 1); E("\tmov al, ah\n"); }
 
 gen ax := DIVU2(ax, mem2|bx|cx|di|si:rhs) uses dx    { E("\txor dx,dx\n"); E_insn("div"); E_op0($rhs, &$@rhs.operand); E_nl(); R_flush(REG_DXAX); }
 gen dx := REMU2(ax, mem2|bx|cx|di|si:rhs)            { E("\txor dx,dx\n"); E_insn("div"); E_op0($rhs, &$@rhs.operand); E_nl(); R_flush(REG_DXAX); }
-gen ax := DIVS2(ax, mem2|bx|cx|di|si:rhs) uses dx    { E("\tcwd\n"); E_insn("idiv"); E_op0($rhs, &$@rhs.operand); E_nl(); R_flush(REG_DXAX); }
-gen dx := REMS2(ax, mem2|bx|cx|di|si:rhs)            { E("\tcwd\n"); E_insn("idiv"); E_op0($rhs, &$@rhs.operand); E_nl(); R_flush(REG_DXAX); }
+gen ax := DIVS2(ax, mem2|bx|cx|di|si:rhs) uses dx    { SignedDiv($rhs, &$@rhs.operand, 2); }
+gen dx := REMS2(ax, mem2|bx|cx|di|si:rhs)            { SignedDiv($rhs, &$@rhs.operand, 2); }
 
 gen r8             := LSHIFT1($$:lhs, CONSTANT(value==1):c)  { R_flush($lhs); E_insn("shl"); E_reg($lhs); E(",1\n"); }
 gen al|bl|dl       := LSHIFT1($$:lhs, cl:rhs)  { R_flush($lhs); E_insn("shl"); E_reg($lhs); E(",cl\n"); }
