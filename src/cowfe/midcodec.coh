@@ -88,23 +88,52 @@ sub NodeWidth(node: [Node]): (width: uint8) is
 	end if;
 end sub;
 
+sub NarrowConstant(value: Arith, type: [Type]): (result: Arith) is
+	result := value;
+	if (type == nil) or (type.kind != TYPE_NUMBER) then
+		return;
+	end if;
+
+	# Typed constants obey the same narrow rollover and sign extension as
+	# values loaded from variables. Untyped literals retain Arith precision.
+	case type.width is
+		when 1:
+			if type.numbertype.is_signed != 0 then
+				result := (value as int8) as Arith;
+			else
+				result := (value as uint8) as Arith;
+			end if;
+		when 2:
+			if type.numbertype.is_signed != 0 then
+				result := (value as int16) as Arith;
+			else
+				result := (value as uint16) as Arith;
+			end if;
+	end case;
+end sub;
+
 sub midcodec_i_bad_fold() is
 	SimpleError("bad fold");
 end sub;
 
 sub FoldConstant1(op: uint8, lhsp: [Node]): (result: Arith) is
-	var lhs := lhsp.constant.value;
+	var lhs := NarrowConstant(lhsp.constant.value, lhsp.type);
 	case op is
 		when MIDCODE_NOT0: result := ~lhs;
 		when MIDCODE_NEG0: result := -lhs;
 		when else:
 			midcodec_i_bad_fold();
 	end case;
+	result := NarrowConstant(result, lhsp.type);
 end sub;
 
 sub FoldConstant2(op: uint8, lhsp: [Node], rhsp: [Node]): (result: Arith) is
-	var lhs := lhsp.constant.value;
-	var rhs := rhsp.constant.value;
+	var lhs := NarrowConstant(lhsp.constant.value, lhsp.type);
+	var rhs := NarrowConstant(rhsp.constant.value, rhsp.type);
+	if (rhs == 0) and ((op == MIDCODE_DIVU0) or (op == MIDCODE_DIVS0)
+			or (op == MIDCODE_REMU0) or (op == MIDCODE_REMS0)) then
+		SimpleError("division by zero in constant expression");
+	end if;
 	case op is
 		when MIDCODE_ADD0:      result := lhs + rhs;
 		when MIDCODE_SUB0:      result := lhs - rhs;
@@ -134,10 +163,13 @@ sub FoldConstant2(op: uint8, lhsp: [Node], rhsp: [Node]): (result: Arith) is
 		when else:
 			midcodec_i_bad_fold();
 	end case;
+	result := NarrowConstant(result, lhsp.type);
 end sub;
 
 sub MidC1Op(op: uint8, width: uint8, lhs: [Node]): (result: [Node]) is
-	if lhs.op == MIDCODE_CONSTANT then
+	# Arith cannot hold general 64-bit results. Retain wide operations as
+	# ordinary nodes so the backend evaluates them at their declared width.
+	if (lhs.op == MIDCODE_CONSTANT) and (width != 8) then
 		lhs.constant.value := FoldConstant1(op, lhs);
 		result := lhs;
 	else
@@ -157,10 +189,22 @@ sub GetPowerOfTwo(value: int32): (exp: uint8) is
 end sub;
 
 sub MidC2Op(op: uint8, width: uint8, lhs: [Node], rhs: [Node]): (result: [Node]) is
+	# Apply operand types before strength reduction or reassociation, so an
+	# unsigned byte divisor written as -128 is recognized as 128, not -128.
+	if lhs.op == MIDCODE_CONSTANT then
+		lhs.constant.value := NarrowConstant(lhs.constant.value, lhs.type);
+	end if;
+	if rhs.op == MIDCODE_CONSTANT then
+		rhs.constant.value := NarrowConstant(rhs.constant.value, rhs.type);
+	end if;
+
 	# Convert subtractions of negative constants into additions, before the
 	# rotation.
 
-	if (op == MIDCODE_SUB0) and (rhs.op == MIDCODE_CONSTANT) then
+	# Arith is 32 bits. Negating its minimum cannot represent the positive
+	# 64-bit constant needed by a wide subtraction; keep that subtraction.
+	if (op == MIDCODE_SUB0) and (rhs.op == MIDCODE_CONSTANT)
+			and ((width != 8) or (rhs.constant.value != -2147483648)) then
 		rhs.constant.value := -rhs.constant.value;
 		op := MIDCODE_ADD0;
 	end if;
@@ -180,6 +224,9 @@ sub MidC2Op(op: uint8, width: uint8, lhs: [Node], rhs: [Node]): (result: [Node])
 		if (rhs.op == MIDCODE_CONSTANT)
 				and (lhs.op >= op) and (lhs.op <= (op+4))
 				and (lhs.right.op == MIDCODE_CONSTANT)
+				# Do not fold wide arithmetic through the 32-bit literal store.
+				# Bitwise operations preserve sign extension and remain safe.
+				and ((width != 8) or ((op != MIDCODE_ADD0) and (op != MIDCODE_MUL0)))
 		then
 			t := MidConstant(
 				FoldConstant2(op, lhs.right, rhs));
@@ -252,7 +299,7 @@ sub MidC2Op(op: uint8, width: uint8, lhs: [Node], rhs: [Node]): (result: [Node])
 
 	# General constant folding.
 
-	if (lhs.op == MIDCODE_CONSTANT) and (rhs.op == MIDCODE_CONSTANT) then
+	if (lhs.op == MIDCODE_CONSTANT) and (rhs.op == MIDCODE_CONSTANT) and (width != 8) then
 		lhs.constant.value := FoldConstant2(op, lhs, rhs);
 		Discard(rhs);
 		result := lhs;
@@ -268,8 +315,17 @@ end sub;
 
 sub MidCCast(width: uint8, lhs: [Node], issigned: uint8): (result: [Node]) is
 	if lhs.op == MIDCODE_CONSTANT then
-		result := lhs;
-		return;
+		# An unsigned 32-bit constant with its high bit set cannot be held
+		# as a positive Arith. Keep the widening node to zero-extend its
+		# original 32-bit pattern instead of sign-extending the literal.
+		if (width != 8) or (issigned != 0) or (lhs.type == nil) then
+			result := lhs;
+			return;
+		end if;
+		if (lhs.type.width != 4) or (lhs.constant.value >= 0) then
+			result := lhs;
+			return;
+		end if;
 	end if;
 	var srcwidth := lhs.type.width as uint8;
 	if srcwidth == width then

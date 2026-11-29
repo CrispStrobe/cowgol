@@ -417,8 +417,8 @@ expression(E) ::= expression(E1) RSHIFT expression(E2).    { E := ExprShift(MIDC
 expression(E) ::= expression(E1) AS typeref(T).
 {
 	CheckNotPartialType(T);
-	if (E1.op != MIDCODE_CONSTANT) and (E1.type.width != T.width) then
-		if (IsPtr(E1.type) != 0) or (IsPtr(T) != 0) then
+	if (E1.type != nil) and (E1.type.width != T.width) then
+		if (E1.op != MIDCODE_CONSTANT) and ((IsPtr(E1.type) != 0) or (IsPtr(T) != 0)) then
 			SimpleError("cast between pointer and non-pointer of different size");
 		end if;
 
@@ -427,6 +427,9 @@ expression(E) ::= expression(E1) AS typeref(T).
 		E := E1;
 	end if;
 	E.type := T;
+	if E.op == MIDCODE_CONSTANT then
+		E.constant.value := NarrowConstant(E.constant.value, T);
+	end if;
 }
 
 expression(E) ::= AMPERSAND expression(E1).

@@ -191,7 +191,7 @@ sub ExprShift(sop: uint8, uop: uint8, lhs: [Node], rhs: [Node]): (result: [Node]
 		op := sop;
 	end if;
 
-	if lhs.op == MIDCODE_CONSTANT then
+	if (lhs.op == MIDCODE_CONSTANT) and (NodeWidth(lhs) != 8) then
 		expr_i_checkrhsconst(rhs);
 		lhs.constant.value := FoldConstant2(op, lhs, rhs);
 		result := lhs;
