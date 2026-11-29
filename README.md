@@ -1280,8 +1280,16 @@ Run outcomes are reported by CI for the tested commit.
 
 ### Workflows and downloads
 
-All nine workflows run on pull requests, pushes to `main`/`master`, and manual
-dispatch. Per-workflow concurrency cancels superseded runs for the same PR/ref.
+Pull requests and pushes to `main`/`master` run the native C/C++ compiler suite
+and the host C bridge plus artifact-interface checks by default. Expanded
+qualification runs when a pull request carries `ci:compiler` or `ci:full`, or
+when its workflow is started with **Run workflow** (manual dispatch). All nine
+workflows support manual dispatch. Per-workflow concurrency cancels superseded
+runs for the same PR/ref.
+
+The table lists each workflow's complete scope. Eater and AVR execution within
+the C bridge workflow, and the seven target-specific workflows, are part of
+expanded qualification.
 
 | Workflow | Purpose | Uploaded artifact names |
 | --- | --- | --- |
@@ -1295,8 +1303,10 @@ dispatch. Per-workflow concurrency cancels superseded runs for the same PR/ref.
 | [Brickwright 8051](.github/workflows/brickwright-8051.yml) | SDCC cross-builds, `s51` execution, and Intel HEX packaging | `cowgol-stc89c52rc` |
 | [Brickwright WebAssembly](.github/workflows/brickwright-wasm.yml) | WASM application and compiler-tool execution/packaging | `cowgol-wasm32-targets`, `cowgol-wasm-compiler-tools` |
 
-Open a successful run in [GitHub Actions](https://github.com/CrispStrobe/cowgol/actions)
-and download its artifacts. The two application WASM directories share one
+For target downloads, dispatch the corresponding expanded workflow or label the
+pull request, then open its successful run in
+[GitHub Actions](https://github.com/CrispStrobe/cowgol/actions) and download its
+artifacts. The two application WASM directories share one
 archive, so the complete successful build set packages twenty-three target
 directories as **twenty-two archives**. A target's archive is available only
 after its job has passed. Artifact builds invoke the same public make paths
