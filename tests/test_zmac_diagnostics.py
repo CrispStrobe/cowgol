@@ -134,6 +134,16 @@ class ZmacDiagnosticsTests(unittest.TestCase):
         errors = self.failure_diagnostics(text)
         self.assertTrue(any("Phase error" in message for _, message in errors))
 
+    def test_directive_error_without_listing_keeps_exact_line_at_eof(self):
+        text = "\torg 100h\n\tdb 0\n\tendif\n"
+        errors = self.failure_diagnostics(text, listing=False)
+        self.assertEqual(errors, [(3, "Balance error")])
+
+    def test_directive_error_without_listing_does_not_move_to_next_instruction(self):
+        text = "\torg 100h\n\tendif\n\tdb 0\n"
+        errors = self.failure_diagnostics(text, listing=False)
+        self.assertEqual(errors, [(2, "Balance error")])
+
     def test_quiet_mode_preserves_failure_count_and_cleanup(self):
         image, _, process = self.assemble("\torg 100h\n\tld ,\n", quiet=True)
         self.assertNotEqual(process.returncode, 0)

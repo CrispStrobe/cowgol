@@ -1674,8 +1674,9 @@ void list1()
 			if (copt)
 				fprintf(fout, "\t");
 			fprintf(fout, "\t\t%s", linebuf);
-			lsterr2(lst);
 		}
+		// Diagnostics must not depend on whether a listing file is open.
+		lsterr2(lst);
 		if (fbds)
 			fprintf(fbds, "%04x %04x s %s", dollarsign, emit_addr, linebuf);
 	}
