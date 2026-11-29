@@ -43,6 +43,10 @@ jobs:
         run: python3 -m unittest discover -s tests/brickwright-riscv -p test_riscv.py -v
       - name: Build the published RV32 target path
         run: make brickwright/riscv32
+      - name: Verify published artifact contract
+        run: |
+          python3 scripts/verify-brickwright-artifacts.py dist/brickwright/riscv32 \
+            --target riscv32 --source-commit "$(git rev-parse HEAD)"
       - uses: actions/upload-artifact@v4
         with:
           name: cowgol-riscv32

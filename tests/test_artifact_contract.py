@@ -1,0 +1,230 @@
+#!/usr/bin/env python3
+"""Reject incomplete or misidentified downloads across every catalog target.
+
+The schema matrix uses synthetic payload bytes to exercise package integrity;
+it does not claim firmware execution. A separate test verifies real host output.
+"""
+
+import contextlib
+import copy
+import hashlib
+import importlib.util
+import io
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+
+ROOT = Path(__file__).resolve().parents[1]
+VERIFIER = ROOT / "scripts/verify-brickwright-artifacts.py"
+SPEC = importlib.util.spec_from_file_location("artifact_verifier", VERIFIER)
+verifier = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(verifier)
+CATALOG = json.loads((ROOT / "doc/brickwright-targets.json").read_text())
+TARGETS = {entry["id"]: entry for entry in CATALOG["buildTargets"]}
+REVISION = "0123456789abcdef0123456789abcdef01234567"
+
+
+class ArtifactContractTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory(prefix="cowgol artifact contract ")
+        self.addCleanup(self.temporary.cleanup)
+        self.work = Path(self.temporary.name)
+
+    def bundle(self, target="cgen-host"):
+        entry = TARGETS[target]
+        directory = self.work / target
+        directory.mkdir(exist_ok=True)
+        manifest = {
+            "schemaVersion": 1, "target": target, "sourceCommit": REVISION,
+            **{key: entry[key] for key in ("buildPath", "source", "profile")},
+            "files": [],
+        }
+        for name in entry["files"]:
+            data = f"fixture payload for {target}/{name}\n".encode()
+            (directory / name).write_bytes(data)
+            manifest["files"].append({"path": name, "size": len(data),
+                                      "sha256": hashlib.sha256(data).hexdigest()})
+        self.save(directory, manifest)
+        return directory, manifest
+
+    @staticmethod
+    def save(directory, manifest):
+        (directory / "manifest.json").write_text(json.dumps(manifest))
+
+    def verify(self, directory, **kwargs):
+        with contextlib.redirect_stdout(io.StringIO()):
+            verifier.verify(directory, **kwargs)
+
+    def test_every_catalog_contract_is_accepted(self):
+        for target in TARGETS:
+            with self.subTest(target=target):
+                directory, _ = self.bundle(target)
+                self.verify(directory, expected_target=target, expected_source_commit=REVISION)
+
+    def test_every_required_payload_is_mandatory_even_if_removed_from_manifest(self):
+        for target in TARGETS:
+            directory, original = self.bundle(target)
+            for item in original["files"]:
+                with self.subTest(target=target, file=item["path"]):
+                    manifest = copy.deepcopy(original)
+                    manifest["files"].remove(item)
+                    path = directory / item["path"]
+                    data = path.read_bytes()
+                    path.unlink()
+                    self.save(directory, manifest)
+                    with self.assertRaisesRegex(ValueError, "file set|no files"):
+                        self.verify(directory)
+                    path.write_bytes(data)
+
+    def test_unknown_or_mismatched_identity_is_rejected(self):
+        directory, original = self.bundle()
+        changes = {
+            "target": "unadvertised-target", "buildPath": "brickwright/arduino-uno",
+            "source": "wrong.cow", "profile": "arduino-uno", "sourceCommit": "unknown",
+        }
+        for key, value in changes.items():
+            with self.subTest(key=key):
+                manifest = copy.deepcopy(original)
+                manifest[key] = value
+                self.save(directory, manifest)
+                with self.assertRaises(ValueError):
+                    self.verify(directory)
+
+    def test_metadata_fields_cannot_be_omitted(self):
+        # Eater's null profile must still be present: absent is not the same
+        # contract as an explicitly recorded no-profile native build.
+        directory, original = self.bundle("eater6502")
+        for key in ("schemaVersion", "target", "buildPath", "source", "profile", "sourceCommit"):
+            with self.subTest(key=key):
+                manifest = copy.deepcopy(original)
+                del manifest[key]
+                self.save(directory, manifest)
+                with self.assertRaises(ValueError):
+                    self.verify(directory)
+
+    def test_expected_target_and_revision_reject_otherwise_valid_bundles(self):
+        directory, _ = self.bundle()
+        with self.assertRaisesRegex(ValueError, "target mismatch"):
+            self.verify(directory, expected_target="cgen-console")
+        with self.assertRaisesRegex(ValueError, "revision mismatch"):
+            self.verify(directory, expected_source_commit="f" * 40)
+
+    def test_extra_and_duplicate_manifest_payloads_are_rejected(self):
+        directory, original = self.bundle()
+        for name in (original["files"][0]["path"], "undeclared.bin"):
+            with self.subTest(name=name):
+                manifest = copy.deepcopy(original)
+                item = copy.deepcopy(manifest["files"][0])
+                item["path"] = name
+                manifest["files"].append(item)
+                self.save(directory, manifest)
+                with self.assertRaisesRegex(ValueError, "duplicate|unexpected"):
+                    self.verify(directory)
+
+    def test_missing_modified_and_symlinked_payloads_are_rejected(self):
+        directory, original = self.bundle()
+        item = original["files"][0]
+        path = directory / item["path"]
+        data = path.read_bytes()
+        path.unlink()
+        with self.assertRaisesRegex(ValueError, "missing"):
+            self.verify(directory)
+        path.write_bytes(b"modified" + data)
+        with self.assertRaisesRegex(ValueError, "size/hash"):
+            self.verify(directory)
+        path.write_bytes(b"X" * len(data))
+        with self.assertRaisesRegex(ValueError, "size/hash"):
+            self.verify(directory)
+        external = self.work / "external"
+        external.write_bytes(data)
+        path.unlink()
+        path.symlink_to(external)
+        with self.assertRaisesRegex(ValueError, "regular file"):
+            self.verify(directory)
+
+    def test_manifest_must_be_a_regular_object(self):
+        directory, original = self.bundle()
+        self.save(directory, [])
+        with self.assertRaisesRegex(ValueError, "object"):
+            self.verify(directory)
+        self.save(directory, original)
+        path = directory / "manifest.json"
+        external = self.work / "external-manifest.json"
+        path.rename(external)
+        path.symlink_to(external)
+        with self.assertRaisesRegex(ValueError, "regular file"):
+            self.verify(directory)
+
+    def test_duplicate_json_members_are_rejected_at_every_level(self):
+        directory, manifest = self.bundle()
+        original = json.dumps(manifest)
+        replacements = (
+            ('"target":', '"target": "unadvertised-target", "target":'),
+            ('"target":', '"ta\\u0072get": "cgen-host", "target":'),
+            ('"files":', '"files": [], "files":'),
+            ('"size":', '"size": 0, "size":'),
+            ('"sha256":', '"sha256": "invalid", "sha256":'),
+        )
+        for key, replacement in replacements:
+            with self.subTest(replacement=replacement):
+                # The previous last-member-wins decoder accepted every case:
+                # all final member values still describe the valid bundle.
+                text = original.replace(key, replacement, 1)
+                self.assertEqual(json.loads(text), manifest)
+                (directory / "manifest.json").write_text(text)
+                with self.assertRaisesRegex(ValueError, "duplicate JSON member"):
+                    self.verify(directory)
+
+    def test_malformed_entries_fail_cleanly(self):
+        directory, original = self.bundle()
+        mutations = (
+            lambda m: m.update(schemaVersion=True),
+            lambda m: m.update(target=[]),
+            lambda m: m.update(files=[None]),
+            lambda m: m["files"][0].update(path="../outside"),
+            lambda m: m["files"][0].update(size=True),
+            lambda m: m["files"][0].update(size=-1),
+            lambda m: m["files"][0].update(sha256="invalid"),
+        )
+        for index, mutate in enumerate(mutations):
+            with self.subTest(index=index):
+                manifest = copy.deepcopy(original)
+                mutate(manifest)
+                self.save(directory, manifest)
+                process = subprocess.run([sys.executable, VERIFIER, directory],
+                                         capture_output=True, text=True, timeout=10)
+                self.assertEqual(process.returncode, 1)
+                self.assertIn("cowgol artifacts:", process.stderr)
+                self.assertNotIn("Traceback", process.stderr)
+
+    def test_cli_expected_identity_and_multiple_directories(self):
+        first, _ = self.bundle("cgen-host")
+        second, _ = self.bundle("wasm-tools")
+        for arguments, expected in (
+            ([first, second, "--source-commit", REVISION], 0),
+            ([first, "--target", "cgen-host", "--source-commit", REVISION], 0),
+            ([first, "--target", "cgen-console"], 1),
+            ([first, "--source-commit", "f" * 40], 1),
+            ([first, second, "--target", "cgen-host"], 2),
+            ([first, "--source-commit", "main"], 2),
+        ):
+            with self.subTest(arguments=arguments):
+                process = subprocess.run([sys.executable, VERIFIER, *map(str, arguments)],
+                                         capture_output=True, text=True, timeout=10)
+                self.assertEqual(process.returncode, expected, process.stdout + process.stderr)
+
+    def test_actual_host_build_passes_catalog_verification(self):
+        process = subprocess.run(
+            [sys.executable, ROOT / "scripts/build-brickwright.py", "--target", "cgen-host",
+             "--output-dir", self.work], cwd=ROOT, capture_output=True, text=True, timeout=120)
+        self.assertEqual(process.returncode, 0, process.stdout + process.stderr)
+        revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+        self.verify(self.work / "cgen-host", expected_target="cgen-host", expected_source_commit=revision)
+
+
+if __name__ == "__main__":
+    unittest.main()

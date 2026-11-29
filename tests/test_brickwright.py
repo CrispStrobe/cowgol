@@ -153,10 +153,19 @@ class CompilerTests(unittest.TestCase):
             ("compile.py", ["--emit", "c"], "-o"),
             ("compile.py", [], "-o"),
             ("compile.py", ["--profile", "arduino-uno", "--emit", "c"], "-o"),
+            *[("compile.py", ["--profile", profile, "--emit", "c"], "-o")
+              for profile in ("embedded-console", "arduino-nano", "arduino-mega", "atmega168p")],
             ("compile-riscv.py", ["--emit", "c"], "-o"),
             ("compile-riscv.py", ["--emit", "elf"], "-o"),
             ("compile-riscv.py", ["--emit", "bin"], "-o"),
             ("compile-riscv.py", [], "--image-json"),
+            *[("compile-rp2040.py", ["--emit", kind], "-o") for kind in ("c", "elf", "bin")],
+            ("compile-rp2040.py", [], "--image-json"),
+            *[("compile-retro.py", ["--target", target, "--emit", kind], "-o")
+              for target in ("cpm8080", "cpmz80", "msdos") for kind in ("binary", "asm", "raw-asm")],
+            *[("compile-embedded.py", ["--board", board, "--emit", "c"], "-o")
+              for board in ("microbit-v2", "esp8266", "stm32", "pybadge", "esp32", "esp32-c3", "esp32-s3")],
+            ("compile-8051.py", ["--emit", "c"], "-o"),
             ("compile-wasm.py", ["--profile", "wasi"], "-o"),
             ("compile-wasm.py", ["--profile", "brickwright"], "-o"),
             ("compile-eater6502.py", ["--emit", "asm"], "-o"),
@@ -173,7 +182,7 @@ class CompilerTests(unittest.TestCase):
                     result = subprocess.run(command, env=env, capture_output=True,
                                             text=True, timeout=10)
                     self.assertNotEqual(result.returncode, 0)
-                    self.assertIn("must not overwrite", result.stderr)
+                    self.assertRegex(result.stderr, "must not overwrite|aliases a source")
                     self.assertEqual(source.read_text(), text)
                     self.assertEqual(hardlink.read_text(), text)
                     self.assertTrue(symlink.is_symlink())

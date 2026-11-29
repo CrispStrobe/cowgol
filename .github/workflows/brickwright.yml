@@ -25,6 +25,9 @@ jobs:
         run: |
           python3 -m unittest discover -s tests -p test_brickwright.py -v
           python3 -m unittest discover -s tests -p test_brickwright_build.py -v
+          python3 tests/test_artifact_contract.py -v
+          python3 tests/test_platform_catalog.py -v
+          python3 tests/test_driver_outputs.py -v
           python3 tests/test_cgen_division.py -v
   eater6502-rom:
     if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:compiler')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:compiler')) }}

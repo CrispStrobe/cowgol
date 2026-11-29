@@ -124,13 +124,17 @@ def parse_args(argv=None):
         parser.error("--ram-size must be a multiple of eight between 32 and 4157440 bytes")
     if args.emit == "c" and args.image_json:
         parser.error("--image-json requires ELF or binary output")
-    if args.output and args.image_json and args.output.resolve() == args.image_json.resolve():
+    if args.output and args.image_json and CGEN.same_path(args.output, args.image_json):
         parser.error("--output and --image-json must be different paths")
     if args.source:
         for destination in (args.output, args.image_json):
             if destination and (destination.resolve() == args.source.resolve() or
                                 (destination.exists() and args.source.exists() and destination.samefile(args.source))):
                 parser.error("output paths must not overwrite the Cowgol source")
+    try:
+        CGEN.validate_output_files(path for path in (args.output, args.image_json) if path)
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
     return args
 
 
@@ -185,22 +189,12 @@ def main(argv=None):
                     loaded = base64.b64decode(item["bytes"])
                     if data[start:start + len(loaded)] != loaded:
                         raise ValueError("RV32 binary differs from the validated ELF")
-            # Prepare the optional manifest before replacing either requested path.
-            # Each output is atomically replaced; the pair is not a transaction.
-            manifest = None
+            publications = [(artifact, output)]
             if args.image_json:
-                destination = args.image_json.resolve()
-                destination.parent.mkdir(parents=True, exist_ok=True)
-                with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", prefix=".rv32-",
-                                                 dir=destination.parent, delete=False) as handle:
-                    manifest = Path(handle.name)
-                    json.dump(image, handle, indent=2)
-                    handle.write("\n")
-                try:
-                    manifest.replace(destination)
-                finally:
-                    manifest.unlink(missing_ok=True)
-            artifact.replace(output)
+                manifest = work / "image.json"
+                manifest.write_text(json.dumps(image, indent=2) + "\n")
+                publications.append((manifest, args.image_json))
+            CGEN.publish_outputs(publications)
         return 0
     except (OSError, RuntimeError, ValueError) as error:
         print(f"cowgol-riscv32: {error}", file=sys.stderr)

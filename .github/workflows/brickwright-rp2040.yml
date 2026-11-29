@@ -44,6 +44,10 @@ jobs:
         run: python3 -m unittest discover -s tests/brickwright-rp2040 -p test_rp2040.py -v
       - name: Build the public RP2040 SRAM target path
         run: make brickwright/rp2040-sram
+      - name: Verify published artifact contract
+        run: |
+          python3 scripts/verify-brickwright-artifacts.py dist/brickwright/rp2040-sram \
+            --target rp2040-sram --source-commit "$(git rev-parse HEAD)"
       - uses: actions/upload-artifact@v4
         with:
           name: cowgol-rp2040-sram

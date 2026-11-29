@@ -14,3 +14,7 @@ print("two*2==4");              if (two*2) == 4              then yes(); else no
 print("30*two==60");            if (30*two) == 60            then yes(); else no(); end if;
 print("mone*two=mtwo");         if (mone*two) == mtwo        then yes(); else no(); end if;
 
+
+# Literal operands and multiplication obey fixed-width rollover.
+print("mone*mone==one"); if mone*mone == one then yes(); else no(); end if;
+print("mtwo*mtwo==four"); if mtwo*mtwo == four then yes(); else no(); end if;

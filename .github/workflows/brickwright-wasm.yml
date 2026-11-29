@@ -45,6 +45,12 @@ jobs:
         run: |
           source .deps/emsdk/emsdk_env.sh
           make brickwright/wasm32-wasi brickwright/wasm32-brickwright
+      - name: Verify published artifact contracts
+        run: |
+          python3 scripts/verify-brickwright-artifacts.py dist/brickwright/wasm32-wasi \
+            --target wasm32-wasi --source-commit "$(git rev-parse HEAD)"
+          python3 scripts/verify-brickwright-artifacts.py dist/brickwright/wasm32-brickwright \
+            --target wasm32-brickwright --source-commit "$(git rev-parse HEAD)"
       - uses: actions/upload-artifact@v4
         with:
           name: cowgol-wasm32-targets
@@ -80,6 +86,10 @@ jobs:
         run: |
           node --no-warnings tests/brickwright-wasm/test_compiler_tools.mjs dist/brickwright/wasm-tools .obj/wasm-tools-test
           python3 tests/brickwright-wasm/verify_compiler_outputs.py .obj/wasm-tools-test
+      - name: Verify published artifact contract
+        run: |
+          python3 scripts/verify-brickwright-artifacts.py dist/brickwright/wasm-tools \
+            --target wasm-tools --source-commit "$(git rev-parse HEAD)"
       - uses: actions/upload-artifact@v4
         with:
           name: cowgol-wasm-compiler-tools

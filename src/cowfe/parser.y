@@ -427,6 +427,9 @@ expression(E) ::= expression(E1) AS typeref(T).
 		E := E1;
 	end if;
 	E.type := T;
+	if E.op == MIDCODE_CONSTANT then
+		E.constant.value := NarrowConstant(E.constant.value, T);
+	end if;
 }
 
 expression(E) ::= AMPERSAND expression(E1).

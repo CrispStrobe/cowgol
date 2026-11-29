@@ -30,7 +30,14 @@
       "extension": ".c",
       "brickwrightHostABI": true,
       "integrationValidation": "compiled-and-executed-on-linux-host",
-      "brickwrightConsoleSubset": false
+      "brickwrightConsoleSubset": false,
+      "nativeQualification": {
+        "toolchain": "nncgen",
+        "workflow": ".github/workflows/ccpp.yml",
+        "scope": "fixture-execution",
+        "suite": "tests/build.py",
+        "runner": "nativetest"
+      }
     },
     {
       "id": "atmega328p",
@@ -101,7 +108,14 @@
       "integrationValidation": "execution-gated-by-tests/brickwright-retro/test_retro.py",
       "brickwrightConsoleSubset": true,
       "driver": "scripts/compile-retro.py",
-      "buildTarget": "cpm8080"
+      "buildTarget": "cpm8080",
+      "nativeQualification": {
+        "toolchain": "ncpm",
+        "workflow": ".github/workflows/ccpp.yml",
+        "scope": "fixture-execution",
+        "suite": "tests/build.py",
+        "runner": "cpmtest"
+      }
     },
     {
       "id": "ncpmz",
@@ -115,7 +129,14 @@
       "integrationValidation": "execution-gated-by-tests/brickwright-retro/test_retro.py",
       "brickwrightConsoleSubset": true,
       "driver": "scripts/compile-retro.py",
-      "buildTarget": "cpmz80"
+      "buildTarget": "cpmz80",
+      "nativeQualification": {
+        "toolchain": "ncpmz",
+        "workflow": ".github/workflows/ccpp.yml",
+        "scope": "fixture-execution",
+        "suite": "tests/build.py",
+        "runner": "cpmtest"
+      }
     },
     {
       "id": "eater6502",
@@ -141,8 +162,15 @@
       "runtime": "rt/bbct",
       "extension": ".bin",
       "brickwrightHostABI": false,
-      "integrationValidation": "source-present-only",
-      "brickwrightConsoleSubset": false
+      "integrationValidation": "native fixture execution in .github/workflows/ccpp.yml via tubeemutest; physical hardware untested",
+      "brickwrightConsoleSubset": false,
+      "nativeQualification": {
+        "toolchain": "bbct",
+        "workflow": ".github/workflows/ccpp.yml",
+        "scope": "fixture-execution",
+        "suite": "tests/build.py",
+        "runner": "tubeemutest"
+      }
     },
     {
       "id": "bbctiny",
@@ -153,8 +181,15 @@
       "runtime": "rt/bbct",
       "extension": ".bin",
       "brickwrightHostABI": false,
-      "integrationValidation": "source-present-only",
-      "brickwrightConsoleSubset": false
+      "integrationValidation": "native fixture execution in .github/workflows/ccpp.yml via tubeemutest; physical hardware untested",
+      "brickwrightConsoleSubset": false,
+      "nativeQualification": {
+        "toolchain": "bbctiny",
+        "workflow": ".github/workflows/ccpp.yml",
+        "scope": "fixture-execution",
+        "suite": "tests/build.py",
+        "runner": "tubeemutest"
+      }
     },
     {
       "id": "bbct6502",
@@ -165,8 +200,15 @@
       "runtime": "rt/bbct",
       "extension": ".bin",
       "brickwrightHostABI": false,
-      "integrationValidation": "source-present-only",
-      "brickwrightConsoleSubset": false
+      "integrationValidation": "native fixture execution in .github/workflows/ccpp.yml via tubeemutest; physical hardware untested",
+      "brickwrightConsoleSubset": false,
+      "nativeQualification": {
+        "toolchain": "bbct6502",
+        "workflow": ".github/workflows/ccpp.yml",
+        "scope": "fixture-execution",
+        "suite": "tests/build.py",
+        "runner": "tubeemutest"
+      }
     },
     {
       "id": "msdos",
@@ -180,7 +222,14 @@
       "integrationValidation": "execution-gated-by-tests/brickwright-retro/test_retro.py",
       "brickwrightConsoleSubset": true,
       "driver": "scripts/compile-retro.py",
-      "buildTarget": "msdos"
+      "buildTarget": "msdos",
+      "nativeQualification": {
+        "toolchain": "msdos",
+        "workflow": ".github/workflows/ccpp.yml",
+        "scope": "fixture-execution",
+        "suite": "tests/build.py",
+        "runner": "msdostest"
+      }
     },
     {
       "id": "fuzix6303",
@@ -191,8 +240,15 @@
       "runtime": "rt/fuzix6303",
       "extension": ".exe",
       "brickwrightHostABI": false,
-      "integrationValidation": "source-present-only",
-      "brickwrightConsoleSubset": false
+      "integrationValidation": "native fixture execution in .github/workflows/ccpp.yml via fuzix6303test; physical hardware untested",
+      "brickwrightConsoleSubset": false,
+      "nativeQualification": {
+        "toolchain": "fuzix6303",
+        "workflow": ".github/workflows/ccpp.yml",
+        "scope": "fixture-execution",
+        "suite": "tests/build.py",
+        "runner": "fuzix6303test"
+      }
     },
     {
       "id": "unixv7",
@@ -203,8 +259,15 @@
       "runtime": "rt/unixv7",
       "extension": ".exe",
       "brickwrightHostABI": false,
-      "integrationValidation": "source-present-only",
-      "brickwrightConsoleSubset": false
+      "integrationValidation": "native fixture execution in .github/workflows/ccpp.yml via apouttest; physical hardware untested",
+      "brickwrightConsoleSubset": false,
+      "nativeQualification": {
+        "toolchain": "unixv7",
+        "workflow": ".github/workflows/ccpp.yml",
+        "scope": "fixture-execution",
+        "suite": "tests/build.py",
+        "runner": "apouttest"
+      }
     },
     {
       "id": "bk10dx",
@@ -215,8 +278,15 @@
       "runtime": "rt/bk10dx",
       "extension": ".exe",
       "brickwrightHostABI": false,
-      "integrationValidation": "source-present-only",
-      "brickwrightConsoleSubset": false
+      "integrationValidation": "native compiler and binary builds in .github/workflows/ccpp.yml; execution unavailable because no BK10DX emulator is configured",
+      "brickwrightConsoleSubset": false,
+      "nativeQualification": {
+        "toolchain": "bk10dx",
+        "workflow": ".github/workflows/ccpp.yml",
+        "scope": "build-only",
+        "suite": null,
+        "runner": null
+      }
     },
     {
       "id": "lx386",
@@ -227,8 +297,15 @@
       "runtime": "rt/lx386",
       "extension": ".exe",
       "brickwrightHostABI": false,
-      "integrationValidation": "source-present-only",
-      "brickwrightConsoleSubset": false
+      "integrationValidation": "native fixture execution in .github/workflows/ccpp.yml via qemu386test; physical hardware untested",
+      "brickwrightConsoleSubset": false,
+      "nativeQualification": {
+        "toolchain": "lx386",
+        "workflow": ".github/workflows/ccpp.yml",
+        "scope": "fixture-execution",
+        "suite": "tests/build.py",
+        "runner": "qemu386test"
+      }
     },
     {
       "id": "lxthumb2",
@@ -239,8 +316,15 @@
       "runtime": "rt/lxthumb2",
       "extension": ".exe",
       "brickwrightHostABI": false,
-      "integrationValidation": "source-present-only",
-      "brickwrightConsoleSubset": false
+      "integrationValidation": "native fixture execution in .github/workflows/ccpp.yml via qemuarmtest; physical hardware untested",
+      "brickwrightConsoleSubset": false,
+      "nativeQualification": {
+        "toolchain": "lxthumb2",
+        "workflow": ".github/workflows/ccpp.yml",
+        "scope": "fixture-execution",
+        "suite": "tests/build.py",
+        "runner": "qemuarmtest"
+      }
     },
     {
       "id": "lxppc",
@@ -251,8 +335,15 @@
       "runtime": "rt/lxppc",
       "extension": ".exe",
       "brickwrightHostABI": false,
-      "integrationValidation": "source-present-only",
-      "brickwrightConsoleSubset": false
+      "integrationValidation": "native fixture execution in .github/workflows/ccpp.yml via qemuppctest; physical hardware untested",
+      "brickwrightConsoleSubset": false,
+      "nativeQualification": {
+        "toolchain": "lxppc",
+        "workflow": ".github/workflows/ccpp.yml",
+        "scope": "fixture-execution",
+        "suite": "tests/build.py",
+        "runner": "qemuppctest"
+      }
     },
     {
       "id": "lx68k",
@@ -263,8 +354,15 @@
       "runtime": "rt/lx68k",
       "extension": ".exe",
       "brickwrightHostABI": false,
-      "integrationValidation": "source-present-only",
-      "brickwrightConsoleSubset": false
+      "integrationValidation": "native fixture execution in .github/workflows/ccpp.yml via qemu68ktest; physical hardware untested",
+      "brickwrightConsoleSubset": false,
+      "nativeQualification": {
+        "toolchain": "lx68k",
+        "workflow": ".github/workflows/ccpp.yml",
+        "scope": "fixture-execution",
+        "suite": "tests/build.py",
+        "runner": "qemu68ktest"
+      }
     },
     {
       "id": "ataritos",
@@ -275,8 +373,15 @@
       "runtime": "rt/ataritos",
       "extension": ".tos",
       "brickwrightHostABI": false,
-      "integrationValidation": "source-present-only",
-      "brickwrightConsoleSubset": false
+      "integrationValidation": "native fixture execution in .github/workflows/ccpp.yml via ataritostest; physical hardware untested",
+      "brickwrightConsoleSubset": false,
+      "nativeQualification": {
+        "toolchain": "ataritos",
+        "workflow": ".github/workflows/ccpp.yml",
+        "scope": "fixture-execution",
+        "suite": "tests/build.py",
+        "runner": "ataritostest"
+      }
     },
     {
       "id": "amigacpm",
@@ -287,8 +392,15 @@
       "runtime": "rt/amigacpm",
       "extension": ".68k",
       "brickwrightHostABI": false,
-      "integrationValidation": "source-present-only",
-      "brickwrightConsoleSubset": false
+      "integrationValidation": "native fixture execution in .github/workflows/ccpp.yml via amigacpmtest; physical hardware untested",
+      "brickwrightConsoleSubset": false,
+      "nativeQualification": {
+        "toolchain": "amigacpm",
+        "workflow": ".github/workflows/ccpp.yml",
+        "scope": "fixture-execution",
+        "suite": "tests/build.py",
+        "runner": "amigacpmtest"
+      }
     },
     {
       "id": "riscv32",

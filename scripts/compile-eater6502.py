@@ -7,6 +7,7 @@ doc/brickwright.md. A failed build leaves an existing output untouched.
 """
 
 import argparse
+import importlib.util
 import os
 from pathlib import Path
 import shutil
@@ -19,6 +20,9 @@ ROOT = Path(__file__).resolve().parents[1]
 TARGETS = ("bin/cowfe-for-6502-with-nncgen", "bin/cowbe-for-65c02-rom-with-ncgen",
            "bin/cowlink-for-eater6502-with-ncgen", "rt/eater6502/+cowgolcoo")
 RUNTIME = ROOT / ".obj/rt/eater6502/+cowgolcoo/cowgol.coo"
+SPEC = importlib.util.spec_from_file_location("cowgol_cgen_driver", ROOT / "scripts/compile.py")
+CGEN = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(CGEN)
 
 
 def run(command, verbose=False, cwd=None):
@@ -55,6 +59,10 @@ def parse_args(argv=None):
     if args.output and args.labels and (args.output.resolve() == args.labels.resolve() or
             (args.output.exists() and args.labels.exists() and args.output.samefile(args.labels))):
         parser.error("--output and --labels must be different paths")
+    try:
+        CGEN.validate_output_files(path for path in (args.output, args.labels) if path)
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
     return args
 
 
@@ -83,10 +91,10 @@ def main(argv=None):
             data = rom.read_bytes()
             if len(data) != 32768 or int.from_bytes(data[-4:-2], "little") != 0x8000:
                 raise ValueError("EATER6502 compiler did not produce a 32 KiB ROM with reset at $8000")
+            publications = [(rom, output)]
             if args.labels:
-                args.labels.parent.mkdir(parents=True, exist_ok=True)
-                args.labels.write_bytes(labels.read_bytes())
-            rom.replace(output)
+                publications.append((labels, args.labels))
+            CGEN.publish_outputs(publications)
         return 0
     except (OSError, RuntimeError, ValueError) as error:
         print(f"cowgol eater6502: {error}", file=sys.stderr)

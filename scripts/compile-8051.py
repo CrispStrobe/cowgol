@@ -140,6 +140,7 @@ def validate_outputs(source, output, emit):
                 raise ValueError("output aliases a source or runtime file")
     if emit != "c" and output.exists() and not output.is_dir():
         raise ValueError("firmware output must be a directory")
+    CGEN.validate_output_files(destinations)
 
 
 def build(args):
@@ -183,11 +184,9 @@ def build(args):
                 raise ValueError("empty compiler artifact: " + name)
             board["files"].append({"path": name, "size": len(data), "sha256": hashlib.sha256(data).hexdigest()})
         (work / "board.json").write_text(json.dumps(board, indent=2) + "\n")
-        output.mkdir(parents=True, exist_ok=True)
-        # All compilation and checks finish before replacing any old artifact.
+        # All candidates are staged before replacing any old artifact.
         # Publication is per-file atomic; board.json with hashes is last.
-        for name in ARTIFACTS:
-            (work / name).replace(output / name)
+        CGEN.publish_outputs((work / name, output / name) for name in ARTIFACTS)
 
 
 def parse_args(argv=None):

@@ -227,11 +227,7 @@ def publish_tree(source, destination):
             target = target / part
             if target.is_symlink():
                 raise ValueError("output tree must not contain symlink destinations")
-    destination.mkdir(parents=True, exist_ok=True)
-    for item in files:
-        target = destination / item.relative_to(source)
-        target.parent.mkdir(parents=True, exist_ok=True)
-        item.replace(target)
+    CGEN.publish_outputs((item, destination / item.relative_to(source)) for item in files)
 
 
 def main(argv=None):
@@ -248,7 +244,7 @@ def main(argv=None):
     parser.add_argument("--verbose", action="store_true")
     args = parser.parse_args(argv)
     source, output = args.source.resolve(), args.output.resolve()
-    if source == output or (args.emit != "c" and source.is_relative_to(output)):
+    if CGEN.same_path(source, output) or (args.emit != "c" and source.is_relative_to(output)):
         parser.error("output must not overwrite or contain the Cowgol source")
     board = dict(BOARDS[args.board])
     if args.ram_size is not None:

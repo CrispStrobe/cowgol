@@ -12,6 +12,7 @@ constant folding, the checked-in C bootstrap, and native code generation.
 | Shared frontend | Signed division by a constant power of two remains division. An arithmetic shift would round a negative odd numerator down instead of toward zero. |
 | Constant folding | Fully constant signed minimum divided by `-1`, or its remainder, no longer performs an overflowing host division inside the compiler. |
 | C backend | Variable and literal `-1` divisors use unsigned wrapping negation for the quotient and zero for the remainder at 8, 16, 32, and 64 bits. Other divisors retain the ordinary signed operation. |
+| C operand conversions | Unsigned arithmetic forces unsigned C promotion, avoiding signed-`int` overflow when multiplying narrow unsigned values. Literal operands are narrowed to their Cowgol width; unsigned `uint8 / -1` therefore divides by 255, and signed `int8 / 255` divides by -1. The signed overflow guard also recognizes these wrapped literal aliases. |
 | C runtime helpers | The Cgen, embedded, and MCS-51 `divmods32` wrappers use Cowgol arithmetic so they share the backend's rules. |
 | Native x86 | 80386 and 8086 division avoid `IDIV` quotient overflow. The Linux/i386 inline `divmods32` helper follows the same rule. |
 | Native 68000 | Unsigned byte remainder zero-extends its operands; unsigned word remainder uses `DIVU`. Signed word division/remainder handles divisor `-1` without hardware quotient overflow. |
@@ -21,8 +22,8 @@ constant folding, the checked-in C bootstrap, and native code generation.
 Division by zero retains each runtime's existing behavior. The fixes do not
 make a zero divisor a successful computation.
 
-The 45 shared native fixtures include 69 additional signed and unsigned
-boundary assertions. Existing target suites reuse the signed/unsigned fixture
+The 45 shared native fixtures include 69 division boundary assertions and
+22 further literal-operand and multiplication assertions. Existing target suites reuse the signed/unsigned fixture
 files, so the same cases reach the native, AVR, Eater, RV32, RP2040, embedded,
 and WebAssembly execution routes where those suites apply.
 
@@ -30,7 +31,7 @@ and WebAssembly execution routes where those suites apply.
 
 | Test | Purpose |
 | --- | --- |
-| [`test_cgen_division.py`](../tests/test_cgen_division.py) | Checks independently calculated quotient/remainder values under UBSan at `-O0` and `-O2`, including exhaustive signed 8-bit dividends, wider boundaries, runtime wrappers, and zero-divisor diagnostics. |
+| [`test_cgen_division.py`](../tests/test_cgen_division.py) | Checks independently calculated quotient/remainder and multiplication values under UBSan at `-O0` and `-O2`, without `-fwrapv`. Includes exhaustive signed and unsigned 8-bit dividends, wrapped literal divisor aliases, 16/32/64-bit boundaries, runtime wrappers, and zero-divisor diagnostics. |
 | [`test_x86_division.py`](../tests/test_x86_division.py) | Executes real i386 and DOS binaries, checking overflow, literal/variable divisors, retained operands, the inline runtime helper, and unchanged zero-divisor behavior. |
 | [`test_powerpc_division.py`](../tests/test_powerpc_division.py) | Replaces generated `DIVW` instructions with traps to prove the wrapping case avoids the undefined instruction. An ordinary-divisor control verifies the probe actually executes. |
 | [`test_brickwright.py`](../tests/test_brickwright.py) | Executes the shared arithmetic fixtures through the bootstrap driver and checks source/output alias rejection. |
@@ -41,6 +42,14 @@ that emulator result alone does not establish the architecture's guarantee.
 leaves the result undefined. Similarly, the bundled PDP-11 emulator does not
 faithfully model every overflowing hardware `DIV` register result. Explicit
 guards remove those dependencies.
+
+The Cgen checks compare 47,216 independently calculated quotient/remainder
+pairs, 18 runtime-wrapper pairs, and 504 multiplication values. The additional
+literal cases detect another C conversion hazard: on a host with 32-bit `int`
+and 64-bit `long`, the C spelling `-2147483648` has a wider signed type.
+Without a cast, dividing a `uint32` by that literal can become signed division.
+The explicit Cowgol-width conversion prevents both that promotion and the
+narrow signed/unsigned literal mismatches.
 
 The C-bridge workflow runs the focused Cgen checks. The native C/C++ workflow
 requires the x86 and PowerPC checks after the complete native build; missing

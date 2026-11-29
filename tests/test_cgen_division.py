@@ -1,4 +1,4 @@
-"""Execute signed C-backend arithmetic against an independent integer oracle.
+"""Execute fixed-width C-backend arithmetic against an independent integer oracle.
 
 Requires a host GCC/Clang-compatible C compiler with undefined-behavior
 sanitization. Runtime-header checks execute their arithmetic on the host;
@@ -46,7 +46,7 @@ class CgenDivisionTests(unittest.TestCase):
         cls.tools = CGEN.build_bootstrap(ROOT / ".obj/cgen-division-tests", cls.cc)
 
     def setUp(self):
-        temporary = tempfile.TemporaryDirectory(prefix="cowgol signed division ")
+        temporary = tempfile.TemporaryDirectory(prefix="cowgol arithmetic ")
         self.addCleanup(temporary.cleanup)
         self.work = Path(temporary.name)
 
@@ -227,6 +227,112 @@ probe(-7, -1); probe(-7, 3); probe(7, -3);
             for optimize in ("-O0", "-O2"):
                 with self.subTest(width=width, optimize=optimize):
                     self.run_rows("\n".join(statements), expected, optimize=optimize)
+
+    def test_typed_constant_folding_matches_variable_widths(self):
+        for width in (8, 16):
+            mask = (1 << width) - 1
+            half = 1 << (width - 1)
+            values = (0, 1, 3, half - 1, half, mask - 1,
+                      mask, mask + 1, -1, -half - 1)
+            divisors = (1, 3, -1, mask, half + 1)
+            for signed in (False, True):
+                typename = f"{'int' if signed else 'uint'}{width}"
+
+                def typed(value):
+                    value &= mask
+                    return value - (1 << width) if signed and value >= half else value
+
+                def result(lhs, rhs, operator):
+                    lhs, rhs = typed(lhs), typed(rhs)
+                    quotient = abs(lhs) // abs(rhs)
+                    if (lhs < 0) != (rhs < 0):
+                        quotient = -quotient
+                    value = {"+": lambda: lhs + rhs, "-": lambda: lhs - rhs,
+                             "*": lambda: lhs * rhs, "/": lambda: quotient,
+                             "%": lambda: lhs - quotient * rhs,
+                             "&": lambda: lhs & rhs, "|": lambda: lhs | rhs,
+                             "^": lambda: lhs ^ rhs}[operator]()
+                    return f"{typed(value) & 0xffffffff:08x}"
+
+                operators = ("+", "-", "*", "/", "%", "&", "|", "^")
+                statements = ['include "cowgol.coh";',
+                              'sub emit(value: uint32) is print_hex_i32(value); print_nl(); end sub;',
+                              f'sub variable(lhs: {typename}, rhs: {typename}) is',
+                              *(f'emit((lhs {op} rhs) as uint32);' for op in operators),
+                              'end sub;',
+                              f'sub unary(lhs: {typename}) is',
+                              'emit(lhs as uint32); emit((-lhs) as uint32); emit((~lhs) as uint32);',
+                              'end sub;',
+                              f'sub shift(lhs: {typename}, count: uint8) is',
+                              'emit((lhs << count) as uint32); emit((lhs >> count) as uint32);',
+                              'end sub;']
+                expected = []
+                for lhs in values:
+                    statements += [f'unary({lhs});',
+                                   f'emit(({lhs} as {typename}) as uint32);',
+                                   f'emit((-({lhs} as {typename})) as uint32);',
+                                   f'emit((~({lhs} as {typename})) as uint32);']
+                    unary = [f'{typed(value) & 0xffffffff:08x}'
+                             for value in (typed(lhs), -typed(lhs), ~typed(lhs))]
+                    expected += unary * 2
+                    for count in (0, 1, width - 1):
+                        statements += [f'shift({lhs}, {count});',
+                                       f'emit((({lhs} as {typename}) << ({count} as uint8)) as uint32);',
+                                       f'emit((({lhs} as {typename}) >> ({count} as uint8)) as uint32);']
+                        shifted = [f'{typed(value) & 0xffffffff:08x}' for value in
+                                   (typed(lhs) << count, typed(lhs) >> count)]
+                        expected += shifted * 2
+                    for rhs in divisors:
+                        statements.append(f'variable({lhs}, {rhs});')
+                        statements.extend(f'emit((({lhs} as {typename}) {op} '
+                                          f'({rhs} as {typename})) as uint32);'
+                                          for op in operators)
+                        expected.extend([result(lhs, rhs, op) for op in operators] * 2)
+                for optimize in ("-O0", "-O2"):
+                    with self.subTest(width=width, signed=signed, optimize=optimize):
+                        self.run_rows("\n".join(statements), expected, optimize=optimize)
+
+    def test_wide_literal_rewrites_keep_64bit_arithmetic(self):
+        for typename in ("uint64", "int64"):
+            statements = ['include "cowgol.coh";',
+                          f'sub emit(value: {typename}) is',
+                          emit_value(64, "value"), 'print_nl(); end sub;',
+                          f'sub probe(lhs: {typename}, low: {typename}, high: {typename}, factor: {typename}) is',
+                          'emit(lhs - (-2147483648)); emit(lhs - low);',
+                          'emit((lhs + 2147483647) + 1); emit((lhs + high) + 1);',
+                          'emit((lhs + (-2147483648)) + (-1)); emit((lhs + low) + (-1));',
+                          'emit((lhs * 65535) * 65535); emit((lhs * factor) * factor);',
+                          'end sub;',
+                          'probe(0, -2147483648, 2147483647, 65535);',
+                          'probe(1, -2147483648, 2147483647, 65535);',
+                          'probe(-1, -2147483648, 2147483647, 65535);']
+            expected = [f'{value & ((1 << 64) - 1):016x}'
+                        for lhs in (0, 1, -1)
+                        for value in (lhs + 2147483648, lhs + 2147483648,
+                                      lhs + 2147483648, lhs + 2147483648,
+                                      lhs - 2147483649, lhs - 2147483649,
+                                      lhs * 65535 * 65535, lhs * 65535 * 65535)]
+            for optimize in ("-O0", "-O2"):
+                with self.subTest(typename=typename, optimize=optimize):
+                    self.run_rows("\n".join(statements), expected, optimize=optimize)
+
+    def test_constant_zero_divisors_report_a_source_error(self):
+        for typename, raw_zero in (("uint8", 256), ("int8", 256),
+                                   ("uint16", 65536), ("int16", 65536)):
+            for operator in ("/", "%"):
+                with self.subTest(typename=typename, operator=operator):
+                    source = self.work / "zero.cow"
+                    source.write_text('include "cowgol.coh";\n'
+                                      f'var result := (1 as {typename}) {operator} '
+                                      f'({raw_zero} as {typename});\n')
+                    output = self.work / "zero.cob"
+                    result = subprocess.run(
+                        [self.tools["cowfe"], f"-I{ROOT / 'rt'}/",
+                         f"-I{ROOT / 'rt/cgen'}/", str(source), str(output)],
+                        capture_output=True, text=True, timeout=10)
+                    self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+                    self.assertIn("division by zero in constant expression",
+                                  result.stdout + result.stderr)
 
     def test_zero_divisors_still_reach_the_runtime_operator(self):
         for width in (8, 16, 32, 64):
