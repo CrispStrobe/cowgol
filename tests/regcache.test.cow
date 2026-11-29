@@ -91,3 +91,315 @@ sub cache4() is
 end sub;
 cache4();
 
+# Indexed stores must not cache their value at the array's starting address.
+sub cache_indexed8(index: uint8, value: uint8) is
+    var values: uint8[2] := {11, 22};
+    values[index] := value;
+    var first := values[0];
+    var second := values[1];
+    print("regcache indexed8");
+    if first == 11 and second == 77 then yes(); else no(); end if;
+end sub;
+cache_indexed8(1, 77);
+
+# Indexed stores must not cache their value at the array's starting address.
+sub cache_indexed16(index: uint8, value: uint16) is
+    var values: uint16[2] := {11, 22};
+    values[index] := value;
+    var first := values[0];
+    var second := values[1];
+    print("regcache indexed16");
+    if first == 11 and second == 77 then yes(); else no(); end if;
+end sub;
+cache_indexed16(1, 77);
+
+# Indexed stores must not cache their value at the array's starting address.
+sub cache_indexed32(index: uint8, value: uint32) is
+    var values: uint32[2] := {11, 22};
+    values[index] := value;
+    var first := values[0];
+    var second := values[1];
+    print("regcache indexed32");
+    if first == 11 and second == 77 then yes(); else no(); end if;
+end sub;
+cache_indexed32(1, 77);
+
+# Writes through a pointer invalidate values read through another alias.
+sub cache_pointer8(value: uint8) is
+    var values: uint8[1];
+    values[0] := value;
+    var pointer := &values[0];
+    var before := values[0];
+    [pointer] := 77;
+    var after := values[0];
+    print("regcache pointer8");
+    if before == 11 and after == 77 then yes(); else no(); end if;
+end sub;
+cache_pointer8(11);
+
+# Writes through a pointer invalidate values read through another alias.
+sub cache_pointer16(value: uint16) is
+    var values: uint16[1];
+    values[0] := value;
+    var pointer := &values[0];
+    var before := values[0];
+    [pointer] := 77;
+    var after := values[0];
+    print("regcache pointer16");
+    if before == 11 and after == 77 then yes(); else no(); end if;
+end sub;
+cache_pointer16(11);
+
+# Writes through a pointer invalidate values read through another alias.
+sub cache_pointer32(value: uint32) is
+    var values: uint32[1];
+    values[0] := value;
+    var pointer := &values[0];
+    var before := values[0];
+    [pointer] := 77;
+    var after := values[0];
+    print("regcache pointer32");
+    if before == 11 and after == 77 then yes(); else no(); end if;
+end sub;
+cache_pointer32(11);
+
+# Widening a truncated operand must not overwrite a cached original value.
+sub cache_cast_u8u16(value: uint16) is
+    var narrowed := value as uint8;
+    var widened := narrowed as uint16;
+    var original := value;
+    print("regcache cast u8u16");
+    if widened == 0xf8 and original == 0x12f8 then yes(); else no(); end if;
+end sub;
+cache_cast_u8u16(0x12f8);
+
+# Widening a truncated operand must not overwrite a cached original value.
+sub cache_cast_s8s16(value: uint16) is
+    var narrowed := value as int8;
+    var widened := narrowed as int16;
+    var original := value;
+    print("regcache cast s8s16");
+    if widened == -8 and original == 0x12f8 then yes(); else no(); end if;
+end sub;
+cache_cast_s8s16(0x12f8);
+
+# Widening a truncated operand must not overwrite a cached original value.
+sub cache_cast_u8u32(value: uint32) is
+    var narrowed := value as uint8;
+    var widened := narrowed as uint32;
+    var original := value;
+    print("regcache cast u8u32");
+    if widened == 0xf8 and original == 0x123456f8 then yes(); else no(); end if;
+end sub;
+cache_cast_u8u32(0x123456f8);
+
+# Widening a truncated operand must not overwrite a cached original value.
+sub cache_cast_s8s32(value: uint32) is
+    var narrowed := value as int8;
+    var widened := narrowed as int32;
+    var original := value;
+    print("regcache cast s8s32");
+    if widened == -8 and original == 0x123456f8 then yes(); else no(); end if;
+end sub;
+cache_cast_s8s32(0x123456f8);
+
+# Widening a truncated operand must not overwrite a cached original value.
+sub cache_cast_u16u32(value: uint32) is
+    var narrowed := value as uint16;
+    var widened := narrowed as uint32;
+    var original := value;
+    print("regcache cast u16u32");
+    if widened == 0xf678 and original == 0x1234f678 then yes(); else no(); end if;
+end sub;
+cache_cast_u16u32(0x1234f678);
+
+# Widening a truncated operand must not overwrite a cached original value.
+sub cache_cast_s16s32(value: uint32) is
+    var narrowed := value as int16;
+    var widened := narrowed as int32;
+    var original := value;
+    print("regcache cast s16s32");
+    if widened == -2440 and original == 0x1234f678 then yes(); else no(); end if;
+end sub;
+cache_cast_s16s32(0x1234f678);
+
+# Overlapping record fields can be read using different register widths.
+# Compare the narrow values after a call so this is independent of byte order.
+record CacheOverlay is
+    whole @at(0): uint32;
+    octet @at(0): uint8;
+    half @at(0): uint16;
+    middle @at(1): uint8;
+end record;
+
+sub cache_byte_to_pair() is
+    var value: CacheOverlay;
+    value.whole := 0x12345678;
+    print("");
+    var narrow := value.octet;
+    var whole := value.whole;
+    print("regcache byte to pair");
+    if whole == 0x12345678 and narrow == value.octet then yes(); else no(); end if;
+end sub;
+cache_byte_to_pair();
+
+sub cache_word_to_pair() is
+    var value: CacheOverlay;
+    value.whole := 0x12345678;
+    print("");
+    var narrow := value.half;
+    var whole := value.whole;
+    print("regcache word to pair");
+    if whole == 0x12345678 and narrow == value.half then yes(); else no(); end if;
+end sub;
+cache_word_to_pair();
+
+# A byte store inside a cached wider field invalidates that whole field.
+sub cache_overlapping_store() is
+    var value: CacheOverlay;
+    value.whole := 0x11111111;
+    value.middle := 0x22;
+    var whole := value.whole;
+    print("regcache overlapping store");
+    if whole == value.whole then yes(); else no(); end if;
+end sub;
+cache_overlapping_store();
+# A cached word cannot be substituted for a byte memory operand.
+sub cache_memory_width() is
+    var value: CacheOverlay;
+    value.whole := 0x11111111;
+    print("");
+    var result := (value.half as uint8) + value.octet;
+    print("regcache cached memory width");
+    if result == 0x22 then yes(); else no(); end if;
+end sub;
+cache_memory_width();
+
+# Partially overlapping operands can share cached word registers. A low-word
+# operation must invalidate its register before selecting the high operand.
+# Scalar snapshots provide an independent reference on either byte order.
+record CacheArithmeticOverlap is
+    a @at(2): uint32;
+    b @at(0): uint32;
+    low @at(0): uint16;
+    middle @at(2): uint16;
+    high @at(4): uint16;
+end record;
+
+sub cache_overlapping_add(low: uint16, middle: uint16, high: uint16) is
+    var value: CacheArithmeticOverlap;
+    value.a := 0;
+    value.b := 0;
+    value.low := low;
+    value.middle := middle;
+    value.high := high;
+    var a := value.a;
+    var b := value.b;
+    print("");
+    var result := value.a + value.b;
+    print("regcache overlapping add");
+    if result == (a + b) then yes(); else no(); end if;
+end sub;
+cache_overlapping_add(2, 1, 8);
+
+sub cache_overlapping_sub(low: uint16, middle: uint16, high: uint16) is
+    var value: CacheArithmeticOverlap;
+    value.a := 0;
+    value.b := 0;
+    value.low := low;
+    value.middle := middle;
+    value.high := high;
+    var a := value.a;
+    var b := value.b;
+    print("");
+    var result := value.a - value.b;
+    print("regcache overlapping sub");
+    if result == (a - b) then yes(); else no(); end if;
+end sub;
+cache_overlapping_sub(2, 1, 8);
+
+sub cache_overlapping_and(low: uint16, middle: uint16, high: uint16) is
+    var value: CacheArithmeticOverlap;
+    value.a := 0;
+    value.b := 0;
+    value.low := low;
+    value.middle := middle;
+    value.high := high;
+    var a := value.a;
+    var b := value.b;
+    print("");
+    var result := value.a & value.b;
+    print("regcache overlapping and");
+    if result == (a & b) then yes(); else no(); end if;
+end sub;
+cache_overlapping_and(3, 5, 7);
+
+sub cache_overlapping_or(low: uint16, middle: uint16, high: uint16) is
+    var value: CacheArithmeticOverlap;
+    value.a := 0;
+    value.b := 0;
+    value.low := low;
+    value.middle := middle;
+    value.high := high;
+    var a := value.a;
+    var b := value.b;
+    print("");
+    var result := value.a | value.b;
+    print("regcache overlapping or");
+    if result == (a | b) then yes(); else no(); end if;
+end sub;
+cache_overlapping_or(2, 1, 8);
+
+sub cache_overlapping_xor(low: uint16, middle: uint16, high: uint16) is
+    var value: CacheArithmeticOverlap;
+    value.a := 0;
+    value.b := 0;
+    value.low := low;
+    value.middle := middle;
+    value.high := high;
+    var a := value.a;
+    var b := value.b;
+    print("");
+    var result := value.a ^ value.b;
+    print("regcache overlapping xor");
+    if result == (a ^ b) then yes(); else no(); end if;
+end sub;
+cache_overlapping_xor(2, 1, 8);
+
+sub cache_overlapping_unsigned_comparison(low: uint16, middle: uint16, high: uint16) is
+    var value: CacheArithmeticOverlap;
+    value.a := 0;
+    value.b := 0;
+    value.low := low;
+    value.middle := middle;
+    value.high := high;
+    var a := value.a;
+    var b := value.b;
+    var expected: uint8 := 0;
+    if (a) < (b) then expected := 1; end if;
+    print("");
+    var result: uint8 := 0;
+    if (value.a) < (value.b) then result := 1; end if;
+    print("regcache overlapping unsigned comparison");
+    if result == expected then yes(); else no(); end if;
+end sub;
+cache_overlapping_unsigned_comparison(2, 1, 8);
+
+sub cache_overlapping_signed_comparison(low: uint16, middle: uint16, high: uint16) is
+    var value: CacheArithmeticOverlap;
+    value.a := 0;
+    value.b := 0;
+    value.low := low;
+    value.middle := middle;
+    value.high := high;
+    var a := value.a;
+    var b := value.b;
+    var expected: uint8 := 0;
+    if (a as int32) < (b as int32) then expected := 1; end if;
+    print("");
+    var result: uint8 := 0;
+    if (value.a as int32) < (value.b as int32) then result := 1; end if;
+    print("regcache overlapping signed comparison");
+    if result == expected then yes(); else no(); end if;
+end sub;
+cache_overlapping_signed_comparison(2, 1, 0);

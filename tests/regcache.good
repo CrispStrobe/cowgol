@@ -13,3 +13,26 @@ regcache4 xor: yes
 regcache4 and: yes
 regcache4 neg: yes
 regcache4 not: yes
+regcache indexed8: yes
+regcache indexed16: yes
+regcache indexed32: yes
+regcache pointer8: yes
+regcache pointer16: yes
+regcache pointer32: yes
+regcache cast u8u16: yes
+regcache cast s8s16: yes
+regcache cast u8u32: yes
+regcache cast s8s32: yes
+regcache cast u16u32: yes
+regcache cast s16s32: yes
+regcache byte to pair: yes
+regcache word to pair: yes
+regcache overlapping store: yes
+regcache cached memory width: yes
+regcache overlapping add: yes
+regcache overlapping sub: yes
+regcache overlapping and: yes
+regcache overlapping or: yes
+regcache overlapping xor: yes
+regcache overlapping unsigned comparison: yes
+regcache overlapping signed comparison: yes
