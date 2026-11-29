@@ -38,6 +38,11 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y build-essential ninja-build lua5.4 bison flex gpp moreutils libfl-dev libreadline-dev nasm
+      - name: Verify bundled assembler diagnostics and output cleanup
+        if: matrix.target == 'cpmz80'
+        run: |
+          make bin/zmac
+          python3 -m unittest discover -s tests -p test_zmac_diagnostics.py -v
       - name: Compile and execute native programs with bundled CPU emulators
         env:
           RETRO_TARGET: ${{ matrix.target }}
