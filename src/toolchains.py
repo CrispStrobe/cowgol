@@ -109,7 +109,9 @@ def testimpl(self, dep, command):
         ins=dep + [self.args["exe"], goodfile],
         outs=["=" + self.localname + ".bad"],
         commands=[
-            "timeout 5s " + command + " > $[outs]; true",
+            # ab joins commands with && (or set -e in long shell rules).
+            # Matching stdout must not hide a failed or timed-out execution.
+            "timeout 5s " + command + " > $[outs]",
             "diff -u -w $[outs[0]] $[ins[-1]]",
         ],
         label="TEST",
