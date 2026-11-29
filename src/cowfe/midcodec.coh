@@ -184,7 +184,9 @@ sub MidC2Op(op: uint8, width: uint8, lhs: [Node], rhs: [Node]): (result: [Node])
 	# Special-case folding.
 
 	if (lhs.op != MIDCODE_CONSTANT) and (rhs.op == MIDCODE_CONSTANT) then
-		if (op == MIDCODE_MUL0) or (op == MIDCODE_DIVS0) or (op == MIDCODE_DIVU0) then
+		# Signed division truncates towards zero, but an arithmetic shift
+		# rounds negative values down. Keep signed division as division.
+		if (op == MIDCODE_MUL0) or (op == MIDCODE_DIVU0) then
 			var value := rhs.constant.value;
 			var exp := GetPowerOfTwo(value);
 			if exp != 0 then
@@ -192,7 +194,6 @@ sub MidC2Op(op: uint8, width: uint8, lhs: [Node], rhs: [Node]): (result: [Node])
 				rhs := MidConstant((exp-1) as int32);
 				case op is
 					when MIDCODE_MUL0: op := MIDCODE_LSHIFT0;
-					when MIDCODE_DIVS0: op := MIDCODE_RSHIFTS0;
 					when MIDCODE_DIVU0: op := MIDCODE_RSHIFTU0;
 				end case;
 			end if;

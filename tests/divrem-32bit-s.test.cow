@@ -25,3 +25,13 @@ print("vbig/16=0xabcd"); if vbig/16 == 0xabcd then yes(); else no(); end if;
 #print("divmod -7/-3=2"); if q==2 then yes(); else no(); end if;
 #print("divmod -7%-3=-1"); if r==-1 then yes(); else no(); end if;
 
+
+# Constant power-of-two divisors must truncate negative results towards zero.
+print("-7/ONE=-7"); if mseven/1 == -7 then yes(); else no(); end if;
+print("-7/TWO=-3"); if mseven/2 == -3 then yes(); else no(); end if;
+print("-7/FOUR=-1"); if mseven/4 == -1 then yes(); else no(); end if;
+print("-7/EIGHT=0"); if mseven/8 == 0 then yes(); else no(); end if;
+print("-7/-TWO=3"); if mseven/-2 == 3 then yes(); else no(); end if;
+print("7/TWO=3"); if seven/2 == 3 then yes(); else no(); end if;
+var minimum: int32 := -2147483648;
+print("MIN/TWO"); if minimum/2 == -1073741824 then yes(); else no(); end if;

@@ -126,6 +126,11 @@ def parse_args(argv=None):
         parser.error("--image-json requires ELF or binary output")
     if args.output and args.image_json and args.output.resolve() == args.image_json.resolve():
         parser.error("--output and --image-json must be different paths")
+    if args.source:
+        for destination in (args.output, args.image_json):
+            if destination and (destination.resolve() == args.source.resolve() or
+                                (destination.exists() and args.source.exists() and destination.samefile(args.source))):
+                parser.error("output paths must not overwrite the Cowgol source")
     return args
 
 

@@ -135,9 +135,88 @@ class CompilerTests(unittest.TestCase):
         self.compile(source, "--emit", "c", "-o", output, success=False)
         self.assertEqual(output.read_text(), "existing artifact\n")
 
+    def test_target_drivers_reject_source_output_aliases_before_building(self):
+        source = self.work / "preserved source.cow"
+        text = 'include "cowgol.coh"; print("preserve me");\n'
+        source.write_text(text)
+        symlink = self.work / "source symlink"
+        symlink.symlink_to(source)
+        hardlink = self.work / "source hardlink"
+        hardlink.hardlink_to(source)
+        output = self.work / "previous output"
+        output.write_bytes(b"previous output")
+        # Invalid compilers prove rejection happens before any build. These
+        # are argument-validation checks, not substitutes for target builds.
+        env = dict(os.environ, HOSTCC="cowgol-test-do-not-build",
+                   MAKE="cowgol-test-do-not-build")
+        cases = [
+            ("compile.py", ["--emit", "c"], "-o"),
+            ("compile.py", [], "-o"),
+            ("compile.py", ["--profile", "arduino-uno", "--emit", "c"], "-o"),
+            ("compile-riscv.py", ["--emit", "c"], "-o"),
+            ("compile-riscv.py", ["--emit", "elf"], "-o"),
+            ("compile-riscv.py", ["--emit", "bin"], "-o"),
+            ("compile-riscv.py", [], "--image-json"),
+            ("compile-wasm.py", ["--profile", "wasi"], "-o"),
+            ("compile-wasm.py", ["--profile", "brickwright"], "-o"),
+            ("compile-eater6502.py", ["--emit", "asm"], "-o"),
+            ("compile-eater6502.py", ["--emit", "rom"], "-o"),
+            ("compile-eater6502.py", [], "--labels"),
+        ]
+        for driver, flags, option in cases:
+            for alias in (source, symlink, hardlink):
+                with self.subTest(driver=driver, flags=flags, option=option, alias=alias.name):
+                    command = [sys.executable, str(ROOT / "scripts" / driver),
+                               str(source), *flags, option, str(alias)]
+                    if option != "-o":
+                        command += ["-o", str(output)]
+                    result = subprocess.run(command, env=env, capture_output=True,
+                                            text=True, timeout=10)
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn("must not overwrite", result.stderr)
+                    self.assertEqual(source.read_text(), text)
+                    self.assertEqual(hardlink.read_text(), text)
+                    self.assertTrue(symlink.is_symlink())
+                    self.assertEqual(output.read_bytes(), b"previous output")
+
+    def test_cgen_output_must_not_replace_host_source(self):
+        source = self.work / "program.cow"
+        source.write_text('include "cowgol.coh"; print("hello");\n')
+        host = self.work / "host.c"
+        text = '/* This host source must survive invalid output selection. */\n'
+        host.write_text(text)
+        alias = self.work / "host symlink"
+        alias.symlink_to(host)
+        for destination in (host, alias):
+            with self.subTest(destination=destination.name):
+                result = self.compile(source, "--host-source", host, "-o", destination,
+                                      success=False)
+                self.assertIn("must not overwrite", result.stderr)
+                self.assertEqual(host.read_text(), text)
+
+    def test_eater_rom_and_labels_must_have_distinct_destinations(self):
+        output = self.work / "existing ROM"
+        output.write_bytes(b"previous ROM")
+        symlink = self.work / "ROM symlink"
+        symlink.symlink_to(output)
+        hardlink = self.work / "ROM hardlink"
+        hardlink.hardlink_to(output)
+        env = dict(os.environ, MAKE="cowgol-test-do-not-build")
+        for alias in (output, symlink, hardlink):
+            with self.subTest(alias=alias.name):
+                result = subprocess.run(
+                    [sys.executable, str(ROOT / "scripts/compile-eater6502.py"),
+                     str(ROOT / "examples/helloworld.cow"), "-o", str(output),
+                     "--labels", str(alias)], env=env,
+                    capture_output=True, text=True, timeout=10)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("must be different paths", result.stderr)
+                self.assertEqual(output.read_bytes(), b"previous ROM")
+
     def test_runtime_integer_and_control_flow_regression(self):
         # Original upstream fixtures catch accidental cgen arithmetic/ABI drift.
-        for name in ("casts", "conditionals", "shifts-32bit", "divrem-32bit-s"):
+        for name in ("casts", "conditionals", "shifts-32bit",
+                     "divrem-8bit-s", "divrem-16bit-s", "divrem-32bit-s"):
             with self.subTest(name=name):
                 binary = self.work / name
                 self.compile(ROOT / f"tests/{name}.test.cow", "-I", ROOT, "-o", binary)

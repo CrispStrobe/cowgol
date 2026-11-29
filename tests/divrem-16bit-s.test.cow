@@ -20,3 +20,13 @@ print("7%3=1");    if seven%three == 1    then yes(); else no(); end if;
 print("-7%3=-1");  if mseven%three == -1  then yes(); else no(); end if;
 print("7%-3=1");   if seven%mthree == 1   then yes(); else no(); end if;
 print("-7%-3=-1"); if mseven%mthree == -1 then yes(); else no(); end if;
+
+# Constant power-of-two divisors must truncate negative results towards zero.
+print("-7/ONE=-7"); if mseven/1 == -7 then yes(); else no(); end if;
+print("-7/TWO=-3"); if mseven/2 == -3 then yes(); else no(); end if;
+print("-7/FOUR=-1"); if mseven/4 == -1 then yes(); else no(); end if;
+print("-7/EIGHT=0"); if mseven/8 == 0 then yes(); else no(); end if;
+print("-7/-TWO=3"); if mseven/-2 == 3 then yes(); else no(); end if;
+print("7/TWO=3"); if seven/2 == 3 then yes(); else no(); end if;
+var minimum: int16 := -32768;
+print("MIN/TWO"); if minimum/2 == -16384 then yes(); else no(); end if;

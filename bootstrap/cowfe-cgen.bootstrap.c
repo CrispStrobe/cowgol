@@ -7904,14 +7904,8 @@ c01_031a:;
 	i8 v4127 = (i8)(intptr_t)(ws+3504);
 	i1 v4128 = *(i1*)(intptr_t)v4127;
 	i1 v4129 = (i1)+161;
-	if (v4128==v4129) goto c01_0324; else goto c01_0327;
-
-c01_0327:;
-
-	i8 v4130 = (i8)(intptr_t)(ws+3504);
-	i1 v4131 = *(i1*)(intptr_t)v4130;
-	i1 v4132 = (i1)+141;
-	if (v4131==v4132) goto c01_0324; else goto c01_0326;
+	/* Match MidC2Op: signed division cannot be replaced by a shift. */
+	if (v4128==v4129) goto c01_0324; else goto c01_0326;
 
 c01_0326:;
 
@@ -7988,16 +7982,6 @@ c01_032b:;
 	goto c01_032d;
 
 c01_032e:;
-
-	if (v4165 != +141) goto c01_032f;
-
-	i1 v4168 = (i1)+126;
-	i8 v4169 = (i8)(intptr_t)(ws+3504);
-	*(i1*)(intptr_t)v4169 = v4168;
-
-	goto c01_032d;
-
-c01_032f:;
 
 	if (v4165 != +136) goto c01_0330;
 

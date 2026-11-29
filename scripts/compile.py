@@ -160,6 +160,11 @@ def parse_args(argv=None):
                            f"-Wl,--defsym=__DATA_REGION_LENGTH__={profile['static']}"]
     if not args.bootstrap_only and (args.source is None or args.output is None):
         parser.error("source and --output are required unless --bootstrap-only is used")
+    if args.output:
+        for source in (args.source, *args.host_source):
+            if source and (args.output.resolve() == source.resolve() or
+                           (args.output.exists() and source.exists() and args.output.samefile(source))):
+                parser.error("output must not overwrite a source file")
     if args.ram_size is not None and (args.ram_size < 8 or args.ram_size % 8):
         parser.error("--ram-size must be a positive multiple of eight")
     if args.emit == "c" and args.host_source:
