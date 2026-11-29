@@ -555,7 +555,10 @@ gen immu16 := CONSTANT(value is u16):c cost 5
 		E_symref(sym, off);
 		E("@l(30)\n");
 
-		RegCacheLeavesValue(src, sym, off);
+		# The cache has no width tag; only full words can be reused safely.
+		if StrCmp(insn, "stw") == 0 then
+			RegCacheLeavesValue(src, sym, off);
+		end if;
 	end sub;
 
 	sub StoreShortAddress(src: RegId, insn: string, sym: [Symbol], off: Size) is
@@ -567,11 +570,17 @@ gen immu16 := CONSTANT(value is u16):c cost 5
 		E_u16(sym.off + off);
 		E("(31)\n");
 
-		RegCacheLeavesValue(src, sym, off);
+		# The cache has no width tag; only full words can be reused safely.
+		if StrCmp(insn, "stw") == 0 then
+			RegCacheLeavesValue(src, sym, off);
+		end if;
 	end sub;
 
 	sub LoadAddress(dest: RegId, insn: string, sym: [Symbol], off: Size) is
-		var r := RegCacheFindValue(sym, off);
+		var r: RegId := 0;
+		if StrCmp(insn, "lwz") == 0 then
+			r := RegCacheFindValue(sym, off);
+		end if;
 		if r != 0 then
 			if (r & dest) != 0 then
 				return;
@@ -596,11 +605,16 @@ gen immu16 := CONSTANT(value is u16):c cost 5
 		E_nl();
 
 		R_flush(dest);
-		RegCacheLeavesValue(dest, sym, off);
+		if StrCmp(insn, "lwz") == 0 then
+			RegCacheLeavesValue(dest, sym, off);
+		end if;
 	end sub;
 
 	sub LoadShortAddress(dest: RegId, insn: string, sym: [Symbol], off: Size) is
-		var r := RegCacheFindValue(sym, off);
+		var r: RegId := 0;
+		if StrCmp(insn, "lwz") == 0 then
+			r := RegCacheFindValue(sym, off);
+		end if;
 		if r != 0 then
 			if (r & dest) != 0 then
 				return;
@@ -622,7 +636,9 @@ gen immu16 := CONSTANT(value is u16):c cost 5
 		E_nl();
 
 		R_flush(dest);
-		RegCacheLeavesValue(dest, sym, off);
+		if StrCmp(insn, "lwz") == 0 then
+			RegCacheLeavesValue(dest, sym, off);
+		end if;
 	end sub;
 %}
 

@@ -1258,6 +1258,8 @@ gen i4 := RSHIFTS4(i4, b) { E_callhelper("_asr4"); }
 
 gen d := CAST12(b, sext==0)
 {
+    # Clearing A changes cached D values too.
+    R_flush($$);
     E_insn_simple("clra");
 }
 
