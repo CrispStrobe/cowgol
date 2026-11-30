@@ -62,7 +62,64 @@ the specific coordinated-replacement witness identified during independent
 review; it does not pretend the artifact's other self-declared hashes alone
 authenticate its contents.
 
-At this first checkpoint the inventory is reproduced and the package
-changes are ready for a clean published-revision rebuild. Qualification
-receipts will be appended after execution; no unrun rebuild or hosted CI
-result is claimed here.
+The completed [qualification receipt](qualification.json) distinguishes
+the two clean public revisions used:
+
+| Role | Public revision | Local equivalent tree |
+| --- | --- | --- |
+| Package/native-reference producer | `07280ffaf6c15254f56ff18186393b57f8ef2a2c` | `5d0fad36c27cccdd3daa31536d6cb1f8cc31e36f` (local commit `0ef8e04c`) |
+| Trusted-notice verifier and corruption tests | `b67cb6768fb92e4c9526ef59c7fdbc9ae645e83c` | `cf9e530c60b7f5bf002dc642ca84ae6450cb5706` (local commit `b6e9ff18`) |
+
+The latter changes only verification/tests/documentation, so it checks the
+first producer's package; no product builder, assembler or notice payload
+changed between them. This evidence commit adds receipts, not another
+compiler build. The working branch is [PR #27](https://github.com/CrispStrobe/cowgol/pull/27).
+
+| Executed check | Result and receipt |
+| --- | --- |
+| Clean original-source package build, Emscripten 3.1.64 | 27 payloads, `sourceDirty: false`; [manifest](package-manifest.json), [verification](package-verification.json) |
+| Independent standalone rebuild from 28 prepared files | All 26 reconstructed payloads byte-identical, including all new notices; [source-reconstruction.json](source-reconstruction.json) |
+| Historical package comparison | Both `zmac.mjs`/`zmac.wasm` and all six prepared assembler inputs are byte-identical to the original public package at `002bf23b`; [assembler-identity.json](assembler-identity.json) |
+| Native assembler diagnostics/status/cleanup | All 11 existing tests pass; [native-diagnostics.log](native-diagnostics.log) |
+| Package publication failure handling | All six tests pass; [publication-tests.log](publication-tests.log) |
+| Compiler host ownership/failure boundaries | All 24 Node tests pass; [compiler-host-tests.log](compiler-host-tests.log) |
+| Corruption of the real new package | All eight tests pass, with omission and coordinated replacement exercised separately for all four required notices; [notice-negative-tests.log](notice-negative-tests.log) |
+| Real Node 22.16 main-thread and worker compilation/machine execution | 19 + 19 executions, matching native COM bytes and independent output/files, cancellation after guest entry, responsive parent and fresh-worker recovery; [node22-linux.json](node22-linux.json) |
+
+The native references were freshly rebuilt at the public producer, with
+the same corrected board commit `7ae919fdd9c88901617d0379bb537152154868de`
+used by P01. Their exact closure and program identities are in
+[native-reference-manifest.json](native-reference-manifest.json); the
+16 reference COMs plus manifest are retained in
+[native-reference-programs.zip](native-reference-programs.zip).
+
+The independent reviewer first demonstrated that replacing all four notice
+texts in both locations, then updating all declared hashes, passed the
+original self-consistency verifier even with the expected commit supplied.
+[That before-fix receipt](review-rehashed-notices-before.json) is retained.
+The published repair compares all four notices against the trusted source
+checkout; the new tests verify the coordinated replacements now fail.
+
+The exact [prepared-source archive](prepared-sources.tar.gz) is retained,
+so the reconstruction receipt is reproducible without relying on the
+previously order-sensitive Cowgol generators. To reproduce its 26 files:
+
+```sh
+mkdir -p .obj/d01-replay
+tar -xzf reports/d01-zmac-20261130/prepared-sources.tar.gz -C .obj/d01-replay
+python3 .obj/d01-replay/cowgol-cpm-wasm-inputs/rebuild.py \
+  --emcc /path/to/emscripten-3.1.64/emcc \
+  --emxx /path/to/emscripten-3.1.64/em++ \
+  -o .obj/d01-replay/payload
+```
+
+Compare every output's size and SHA-256 with the package manifest's `files`
+records except `sources.tar.gz`. The standalone rebuilder intentionally
+does not recreate that input archive or the outer provenance manifest.
+Independent original-source reproducibility is P03's separate gate.
+
+This bounded notice repair does not require or claim a new browser/OS
+matrix. No hosted CI result is inferred from the Linux receipts. The
+qualification JSON also records corrected prequalification command/staging
+errors; none is silently counted as a passing producer run. Earlier-author
+authority and D03's object-level runtime closure remain unresolved.

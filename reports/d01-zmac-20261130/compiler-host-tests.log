@@ -1,0 +1,154 @@
+TAP version 13
+# Subtest: both native target pipelines return owned COM bytes and validated memory
+ok 1 - both native target pipelines return owned COM bytes and validated memory
+  ---
+  duration_ms: 6.090281
+  type: 'test'
+  ...
+# Subtest: source directory, ordered includes, root and runtime have deterministic precedence
+ok 2 - source directory, ordered includes, root and runtime have deterministic precedence
+  ---
+  duration_ms: 0.926601
+  type: 'test'
+  ...
+# Subtest: project names cannot collide with internal outputs, while local runtime shadows are allowed
+ok 3 - project names cannot collide with internal outputs, while local runtime shadows are allowed
+  ---
+  duration_ms: 1.598825
+  type: 'test'
+  ...
+# Subtest: all request inputs are snapshotted before an asynchronous loader can yield
+ok 4 - all request inputs are snapshotted before an asynchronous loader can yield
+  ---
+  duration_ms: 0.674828
+  type: 'test'
+  ...
+# Subtest: synchronous and asynchronous loader views are copied with their byte offsets
+ok 5 - synchronous and asynchronous loader views are copied with their byte offsets
+  ---
+  duration_ms: 1.141669
+  type: 'test'
+  ...
+# Subtest: runtime and intermediate buffers stay independent between tool instances
+ok 6 - runtime and intermediate buffers stay independent between tool instances
+  ---
+  duration_ms: 0.647187
+  type: 'test'
+  ...
+# Subtest: failed and successful concurrent calls share neither compiler state nor results
+ok 7 - failed and successful concurrent calls share neither compiler state nor results
+  ---
+  duration_ms: 1.758963
+  type: 'test'
+  ...
+# Subtest: every nonzero stage fails even when it leaves a plausible output behind
+ok 8 - every nonzero stage fails even when it leaves a plausible output behind
+  ---
+  duration_ms: 0.955754
+  type: 'test'
+  ...
+# Subtest: a missing or empty output is rejected by the producing stage
+ok 9 - a missing or empty output is rejected by the producing stage
+  ---
+  duration_ms: 1.564615
+  type: 'test'
+  ...
+# Subtest: invalid falsy and noninteger statuses cannot pass as successful tools
+ok 10 - invalid falsy and noninteger statuses cannot pass as successful tools
+  ---
+  duration_ms: 0.883216
+  type: 'test'
+  ...
+# Subtest: arbitrary exceptions with status properties remain failures with their original cause
+ok 11 - arbitrary exceptions with status properties remain failures with their original cause
+  ---
+  duration_ms: 0.78407
+  type: 'test'
+  ...
+# Subtest: loader errors propagate unchanged, and invalid loader results fail before instantiation
+ok 12 - loader errors propagate unchanged, and invalid loader results fail before instantiation
+  ---
+  duration_ms: 0.728318
+  type: 'test'
+  ...
+# Subtest: the combined diagnostic budget stops emission and does not poison the next compile
+ok 13 - the combined diagnostic budget stops emission and does not poison the next compile
+  ---
+  duration_ms: 0.556534
+  type: 'test'
+  ...
+# Subtest: diagnostic limits apply across stages and accept the exact byte boundary
+ok 14 - diagnostic limits apply across stages and accept the exact byte boundary
+  ---
+  duration_ms: 1.417598
+  type: 'test'
+  ...
+# Subtest: output-limit failures swallowed by a guest still reject at the host boundary
+ok 15 - output-limit failures swallowed by a guest still reject at the host boundary
+  ---
+  duration_ms: 0.248838
+  type: 'test'
+  ...
+# Subtest: libc buffering is flushed before the assembler listing is read
+ok 16 - libc buffering is flushed before the assembler listing is read
+  ---
+  duration_ms: 0.495693
+  type: 'test'
+  ...
+# Subtest: oversized intermediates are refused before their bytes are read
+ok 17 - oversized intermediates are refused before their bytes are read
+  ---
+  duration_ms: 0.293184
+  type: 'test'
+  ...
+# Subtest: malformed assembly encoding fails before the assembler is invoked
+ok 18 - malformed assembly encoding fails before the assembler is invoked
+  ---
+  duration_ms: 0.334836
+  type: 'test'
+  ...
+# Subtest: native layout permits a dead assembler tail and preserves the heap-header margin
+ok 19 - native layout permits a dead assembler tail and preserves the heap-header margin
+  ---
+  duration_ms: 0.822307
+  type: 'test'
+  ...
+# Subtest: TOP, startup SP, complete image, and unique workspace layout are cross-checked
+ok 20 - TOP, startup SP, complete image, and unique workspace layout are cross-checked
+  ---
+  duration_ms: 2.623422
+  type: 'test'
+  ...
+# Subtest: invalid API values and canonical-path conflicts reject before loading tools
+ok 21 - invalid API values and canonical-path conflicts reject before loading tools
+  ---
+  duration_ms: 5.052916
+  type: 'test'
+  ...
+# Subtest: runtime metadata, paths, encoded contents and the selected runtime object are validated
+ok 22 - runtime metadata, paths, encoded contents and the selected runtime object are validated
+  ---
+  duration_ms: 0.889476
+  type: 'test'
+  ...
+# Subtest: default runtime fetch starts only after project snapshots and checks HTTP failures
+ok 23 - default runtime fetch starts only after project snapshots and checks HTTP failures
+  ---
+  duration_ms: 5.168758
+  type: 'test'
+  ...
+# Subtest: malformed factory contracts and initialization errors remain identified stage failures
+ok 24 - malformed factory contracts and initialization errors remain identified stage failures
+  ---
+  duration_ms: 0.500191
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 108.904714
