@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import {readFile, writeFile} from 'node:fs/promises';
+import {mkdir, readFile, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {replayCpmCorpus, sha256} from './replay.mjs';
@@ -24,7 +24,11 @@ if (!bundleArgument || !manifestArgument || extra.length) {
     result.manifest = {bytes: manifestBytes.length, sha256: await sha256(manifestBytes)};
     result.environment = {runtime: 'Node', version: process.version, platform: process.platform, architecture: process.arch};
     const report = `${JSON.stringify(result, null, 2)}\n`;
-    if (reportArgument) await writeFile(path.resolve(reportArgument), report);
+    if (reportArgument) {
+      const reportPath = path.resolve(reportArgument);
+      await mkdir(path.dirname(reportPath), {recursive: true});
+      await writeFile(reportPath, report);
+    }
     console.log(JSON.stringify({
       executions: result.executions,
       positiveCasesPassed: result.positiveCasesPassed,

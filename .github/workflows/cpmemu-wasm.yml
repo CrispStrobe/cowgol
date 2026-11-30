@@ -1,0 +1,177 @@
+name: CP/M WebAssembly reference emulator
+
+on:
+  push:
+    branches: [main, master, 'work/wasm-cpm-replay-*']
+    paths:
+      - '.github/workflows/cpmemu-wasm.yml'
+      - '.gitignore'
+      - 'tools/cpmemu/**'
+      - 'third_party/z80ex/**'
+      - 'third_party/zmac/**'
+      - 'scripts/compile.py'
+      - 'scripts/build-cpmemu-wasm.py'
+      - 'tests/test_cpmemu*.py'
+      - 'tests/cpmemu-wasm/**'
+  pull_request:
+    paths:
+      - '.github/workflows/cpmemu-wasm.yml'
+      - '.gitignore'
+      - 'tools/cpmemu/**'
+      - 'third_party/z80ex/**'
+      - 'third_party/zmac/**'
+      - 'scripts/compile.py'
+      - 'scripts/build-cpmemu-wasm.py'
+      - 'tests/test_cpmemu*.py'
+      - 'tests/cpmemu-wasm/**'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Fresh SDK build and native comparison
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: emscripten-core/emsdk
+          ref: 0b3bcbc3b005cbb811d48e497eabcc6846d43001 # 3.1.64
+          path: .obj/emsdk
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install native tools and the pinned SDK
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential bison
+          .obj/emsdk/emsdk install 3.1.64
+          .obj/emsdk/emsdk activate 3.1.64
+      - name: Build the emulator and complete corresponding source package
+        shell: bash
+        run: |
+          source .obj/emsdk/emsdk_env.sh
+          python3 scripts/build-cpmemu-wasm.py --native-output .obj/cpmemu-native
+          python3 tests/cpmemu-wasm/verify-bundle.py dist/cpmemu-wasm --source-commit "$GITHUB_SHA"
+      - name: Verify native boundary behavior and output preservation
+        env:
+          CPMEMU: ${{ github.workspace }}/.obj/cpmemu-native
+        run: |
+          python3 tests/test_cpmemu_fileio.py -v
+          python3 tests/test_cpmemu_bdos_files.py -v
+          python3 tests/test_cpmemu_memory.py -v
+          python3 tests/test_cpmemu_wasm_build.py -v
+      - name: Generate exact public reference cases and replay through WASM
+        run: |
+          python3 tests/cpmemu-wasm/prepare-public.py --emulator .obj/cpmemu-native
+          node --test tests/cpmemu-wasm/test_host.mjs tests/cpmemu-wasm/test_replay.mjs
+          node tests/cpmemu-wasm/replay-node.mjs dist/cpmemu-wasm \
+            .obj/cpmemu-wasm-fixtures/manifest.json .obj/cpmemu-wasm-fresh.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cpmemu-wasm-bundle
+          path: dist/cpmemu-wasm/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cpmemu-wasm-public-fixtures
+          path: .obj/cpmemu-wasm-fixtures/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cpmemu-wasm-fresh-evidence
+          path: .obj/cpmemu-wasm-fresh.json
+          if-no-files-found: warn
+
+  node:
+    name: Node 22 / ${{ matrix.os }}
+    needs: build
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest, macos-15-intel]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: cpmemu-wasm-bundle
+          path: dist/cpmemu-wasm
+      - uses: actions/download-artifact@v4
+        with:
+          name: cpmemu-wasm-public-fixtures
+          path: .obj/cpmemu-wasm-fixtures
+      - name: Verify downloaded bytes and native reference replay
+        run: |
+          python tests/cpmemu-wasm/verify-bundle.py dist/cpmemu-wasm --source-commit "${{ github.sha }}"
+          node --test tests/cpmemu-wasm/test_host.mjs tests/cpmemu-wasm/test_replay.mjs
+          node tests/cpmemu-wasm/replay-node.mjs dist/cpmemu-wasm .obj/cpmemu-wasm-fixtures/manifest.json .obj/cpmemu-wasm-node.json
+      - name: Retain portable application host qualification
+        run: |
+          node --test tests/brickwright-wasm/test_application_host.mjs tests/brickwright-wasm/test_application_worker.mjs
+          node --no-warnings tests/brickwright-wasm/test_application_programs.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cpmemu-wasm-node-${{ matrix.os }}
+          path: .obj/cpmemu-wasm-node.json
+          if-no-files-found: warn
+
+  browser:
+    name: Page and worker / ${{ matrix.browser }}
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: cpmemu-wasm-bundle
+          path: dist/cpmemu-wasm
+      - uses: actions/download-artifact@v4
+        with:
+          name: cpmemu-wasm-public-fixtures
+          path: .obj/cpmemu-wasm-fixtures
+      - name: Verify the transferred package and install pinned browsers
+        run: |
+          python tests/cpmemu-wasm/verify-bundle.py dist/cpmemu-wasm --source-commit "$GITHUB_SHA"
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps ${{ matrix.browser }}
+      - name: Execute references, cancel an entered guest and recover
+        timeout-minutes: 2
+        run: >-
+          timeout --signal=TERM --kill-after=5s 90s
+          python tests/cpmemu-wasm/replay-browser.py
+          --bundle dist/cpmemu-wasm --manifest .obj/cpmemu-wasm-fixtures/manifest.json
+          --browser ${{ matrix.browser }} --output .obj/cpmemu-wasm-browser.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cpmemu-wasm-browser-${{ matrix.browser }}
+          path: .obj/cpmemu-wasm-browser.json
+          if-no-files-found: warn

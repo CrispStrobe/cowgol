@@ -23,6 +23,9 @@ import tempfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
+# Loading the shared publication helpers must not create an untracked source
+# cache before the provenance snapshot in a clean source checkout.
+sys.dont_write_bytecode = True
 RUNTIME_LICENSES = {
     "COPYING.emscripten": "LICENSE",
     "COPYING.musl": "system/lib/libc/musl/COPYRIGHT",
@@ -240,7 +243,13 @@ def main(argv=None):
             sources_archive(work, sources, source_root)
             end_revision = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT,
                                           capture_output=True, text=True)
-            end_status = subprocess.run(["git", "status", "--porcelain", "--untracked-files=all"],
+            status_command = ["git", "status", "--porcelain", "--untracked-files=all"]
+            if work.is_relative_to(ROOT):
+                # This exact temporary build tree did not exist when starting
+                # status was captured. Exclude only our own generated files;
+                # edits anywhere else in the checkout still mark the build.
+                status_command += ["--", ".", ":(exclude,literal)" + work.relative_to(ROOT).as_posix()]
+            end_status = subprocess.run(status_command,
                                         cwd=ROOT, capture_output=True, text=True)
             changed = (revision.stdout != end_revision.stdout or status.stdout != end_status.stdout)
             manifest = {
