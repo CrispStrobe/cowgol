@@ -62,7 +62,7 @@ def record(name, data):
 def source_names(root):
     names = subprocess.check_output(["git", "ls-files", "-z"], cwd=root).decode().split("\0")
     return sorted({name for name in names if name and (name.split("/")[0] in DIRECTORIES
-                   or name in ("COPYING", "Makefile", "build.py", "config.py"))} | EXTRA_SOURCES)
+                   or name in ("COPYING", "Makefile", "build.py", "config.py", "native_targets.py"))} | EXTRA_SOURCES)
 
 
 def prepared_components(name):
