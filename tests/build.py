@@ -96,8 +96,6 @@ native_execution = simplerule(
         "build/yacc.py",
         "build/tass64.py",
         "build/nasm.py",
-        "third_party/zmac/build.py",
-        "third_party/djlink/build.py",
     ],
     outs=["=stamp"],
     commands=["$(PYTHON) $[ins[0]] -v", "touch $[outs]"],
