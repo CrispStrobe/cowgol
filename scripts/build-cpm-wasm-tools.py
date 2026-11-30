@@ -30,6 +30,9 @@ sys.dont_write_bytecode = True
 SPEC = importlib.util.spec_from_file_location("cowgol_compile", ROOT / "scripts/compile.py")
 CGEN = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(CGEN)
+COMPONENT_SPEC = importlib.util.spec_from_file_location("cpm_components", ROOT / "scripts/cpm-wasm-components.py")
+COMPONENTS = importlib.util.module_from_spec(COMPONENT_SPEC)
+COMPONENT_SPEC.loader.exec_module(COMPONENTS)
 STAGES = {
     "cowfe-16bit": ("cowfe", "cowfe-for-16bit-with-nncgen"),
     "cowbe-z80": ("cowbe", "cowbe-for-z80-with-ncgen"),
@@ -53,6 +56,7 @@ FILES = tuple(f"{tool}.{ext}" for tool in TOOLS for ext in ("mjs", "wasm")) + (
 DIRECTORIES = {"bootstrap", "build", "dist", "examples", "include", "rt",
                "scripts", "src", "tests", "third_party", "tools"}
 EXTRA_SOURCES = ("scripts/build-cpm-wasm-tools.py", "scripts/rebuild-cpm-wasm-inputs.py",
+                 "scripts/cpm-wasm-components.py",
                  "rt/cpm-wasm/compiler-host.mjs", "rt/cpm-wasm/board-host.mjs",
                  "rt/cpm-wasm/COPYING.brickwright")
 
@@ -239,6 +243,8 @@ def main(argv=None):
                         "sourceDirty": dirty or changed, "sourceChangedDuringBuild": changed,
                         "sourceInputs": initial, "generatedInputs": generated_inputs,
                         "files": [record(payload / name, name) for name in FILES if name != "manifest.json"]}
+            manifest["componentManifest"] = COMPONENTS.inventory(
+                manifest, json.loads((payload / "runtime.json").read_text()))
             (payload / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
             CGEN.publish_outputs((payload / name, output / name) for name in FILES)
         print(output)

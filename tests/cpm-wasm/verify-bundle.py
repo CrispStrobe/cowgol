@@ -3,6 +3,7 @@
 import argparse
 import base64
 import hashlib
+import importlib.util
 import json
 from pathlib import Path, PurePosixPath
 import re
@@ -28,6 +29,10 @@ SOURCE_NOTICES = {
     "COPYING.bison": "third_party/zmac/COPYING.bison",
 }
 SOURCE_ROOT = Path(__file__).resolve().parents[2]
+COMPONENT_SPEC = importlib.util.spec_from_file_location(
+    "cpm_components", SOURCE_ROOT / "scripts/cpm-wasm-components.py")
+COMPONENTS = importlib.util.module_from_spec(COMPONENT_SPEC)
+COMPONENT_SPEC.loader.exec_module(COMPONENTS)
 
 
 def require(condition, message):
@@ -144,9 +149,16 @@ def verify(directory, expected_commit=None, allow_dirty=False):
     for name, source in SOURCE_NOTICES.items():
         require(prepared[name] == (SOURCE_ROOT / source).read_bytes(),
                 f"required notice differs from trusted source: {name}")
+    components = COMPONENTS.inventory(manifest, runtime)
+    require(manifest.get("componentManifest") == components,
+            "component manifest is missing or differs from the trusted payload contract")
+    COMPONENTS.verify_source_bindings(SOURCE_ROOT, prepared, components)
     return {"target": manifest["target"], "sourceCommit": commit,
             "sourceDirty": manifest["sourceDirty"], "payloads": len(FILES),
-            "compilerVersion": manifest["compilerVersion"]}
+            "compilerVersion": manifest["compilerVersion"],
+            "components": len(components["components"]),
+            "runtimeMembers": len(components["runtimeFiles"]),
+            "defaultPayloadPolicySatisfied": components["defaultPayloadPolicySatisfied"]}
 
 
 def main():
