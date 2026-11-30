@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "kind": "cpm-bios-concurrent-master-merge",
+  "base": "7984c6a42fc804de356027f5a4caa2cbb11b993f",
+  "candidate": "23eba2a2252d7ef0dc6c35ced0c22e7df38d9121",
+  "mergedMaster": "11b3007fc9dafdb2ad40292dce77b99a02130372",
+  "tree": "6a387fb4526052b8eda9bc2cd24f056dcd68771e",
+  "conflicts": [
+    "LANES.md"
+  ],
+  "resolution": "Exact new-master SvarDOS ownership prefix followed by the entire candidate LANES.md; own DONE section and all unrelated entries preserved byte-for-byte.",
+  "masterCumulativePaths": [
+    "LANES.md",
+    "docs/RF-MEISSNER-REFERENCE-2026-11-27.md",
+    "src/experimental/ata16.js",
+    "src/experimental/i80386-at-machine.js",
+    "src/i80386-adapter.js",
+    "src/radio.js",
+    "test/i80386-ata16.test.mjs",
+    "test/radio-meissner-reference.test.mjs"
+  ],
+  "resultDifferenceFromMaster": [
+    "LANES.md",
+    "roms/cpm/PROVENANCE",
+    "roms/cpm/bios-vdp.bin",
+    "roms/cpm/bios.asm",
+    "roms/cpm/bios.bin",
+    "test/cpm-bios-vectors.test.mjs"
+  ],
+  "ownedNonledgerPaths": [
+    "roms/cpm/PROVENANCE",
+    "roms/cpm/bios.asm",
+    "roms/cpm/bios.bin",
+    "roms/cpm/bios-vdp.bin",
+    "test/cpm-bios-vectors.test.mjs"
+  ],
+  "ownedPatchSha256": "0b129f8235e849d27ee63a74b0c50d69a46269bfa202b506d95e3d991d8cc5fb",
+  "ownedNonledgerPatchByteIdentical": true,
+  "newMasterPrefixSha256": "4379f80c523fe0a2e048998abeeeefe67fd9026fbd173d99857d51a7ead8a521",
+  "candidateLedgerSha256": "c6dfe40812738768d5f7e04e3ccb0e49d47e6330e67af77e5ef5bb54a04c5b52",
+  "mergedLedgerSha256": "ae7b2b98455364ed0ea1ed14b3fc0a6348a0915a241d6c3b00a7566b08f7f7ad",
+  "committed": false,
+  "actualClosure": {
+    "method": "NODE_V8_COVERAGE recorded repository file URLs from the single focused test invocation; committed package metadata and three loaded ROM files were checked separately.",
+    "loadedModules": 28,
+    "loadedSourceModules": 25,
+    "runtimeDataFiles": 4,
+    "intersectionWithConcurrentMasterPaths": [],
+    "files": [
+      {
+        "path": "package.json",
+        "kind": "runtime-data",
+        "bytes": 2969,
+        "sha256": "ff91e0e077c6e39cea49f5c1f07219637fee72f206a670649178a6a09d5e3e8c",
+        "unchangedFromQualifiedCandidate": true
+      },
+      {
+        "path": "roms/cpm/bios-vdp.bin",
+        "kind": "runtime-data",
+        "bytes": 1531,
+        "sha256": "1df1a087e92b82c960a9ff41f6f96da0058c80f27c9d712c55d4bbd9daddd072",
+        "unchangedFromQualifiedCandidate": true
+      },
+      {
+        "path": "roms/cpm/bios.bin",
+        "kind": "runtime-data",
+        "bytes": 527,
+        "sha256": "d12f911854cb093aaf396b90d53590043ccae7fde42db34472890e908cc6c2ec",
+        "unchangedFromQualifiedCandidate": true
+      },
+      {
+        "path": "roms/cpm/cpm22-64k.bin",
+        "kind": "runtime-data",
+        "bytes": 5683,
+        "sha256": "e4d9e61e14325e405456eaee5b84e9baa1243f5eb9f8c45341872eeb62cf486d",
+        "unchangedFromQualifiedCandidate": true
+      },
+      {
+        "path": "src/ay-3-8912.js",
+        "kind": "executed-module",
+        "bytes": 14640,
+        "sha256": "cf34ec93b1a16c292a971e721b6d2ceb791a3a9739140d8c73f0b2aa5cfe3be1",
+        "unchangedFromQualifiedCandidate": true
+      },
+      {
+        "path": "src/buffer244.js",
+        "kind": "executed-module",
+        "bytes": 1097,
+        "sha256": "cabd1579bf709c174dca5c03fd0470cab3ded9526310c57c3f4d18c16fb335f2",
+        "unchangedFromQualifiedCandidate": true
+      },
+      {
+        "path": "src/cpm-system.js",
+        "kind": "executed-module",
+        "bytes": 9619,
+        "sha256": "87021d9a40c4c76d55031ac847b58363ce4b8df54dd777dd2facf9e43e4b1b62",
+        "unchangedFromQualifiedCandidate": true
+      },
+      {
+        "path": "src/debug-input-admission.js",
+        "kind": "executed-module",
+        "bytes": 14017,
+        "sha256": "8f6bd739f6c675798e2163dd4049a0f4d162f18edba6b6f0fa2d0f26176b3db2",
+        "unchangedFromQualifiedCandidate": true
+      },
+      {
+        "path": "src/debug-replay-contract.js",
+        "kind": "executed-module",
+        "bytes": 17361,
+        "sha256": "2643f5f68cca1444afa8128f41a28f2e7fa2f303025cc7aa729f2e84304862ff",
+        "unchangedFromQualifiedCandidate": true
+      },
+      {
+        "path": "src/det-math.js",
+        "kind": "executed-module",
+        "bytes": 11576,
+        "sha256": "05a2a6b58cb3395d7b360a4f820a74f92ce284c14340f21e79ece21b6f501049",
+        "unchangedFromQualifiedCandidate": true
+      },
+      {
+        "path": "src/devices.js",
+        "kind": "executed-module",
+        "bytes": 11677,
+        "sha256": "57e2e7edec5f45cfaa52fd568e0bde5032d0ab0917ba1354a7a45f75dab56f73",
+        "unchangedFromQualifiedCandidate": true
+      },
+      {
+        "path": "src/instruction-debug-events.js",
+        "kind": "executed-module",
+        "bytes": 31969,
+        "sha256": "a9878350aac83b4392f1f77fc7cfa4030f4098e7ba021ee796d3b14a7421a206",
+        "unchangedFromQualifiedCandidate": true
+      },
+      {
+        "path": "src/latch374.js",
+        "kind": "executed-module",
+        "bytes": 1350,
+        "sha256": "78cab7db792dc201f5ae2451f7106d1e068e864d6e24bbd7e6b45fa160887772",
+        "unchangedFromQualifiedCandidate": true
+      },
+      {
+        "path": "src/machine-checkpoint.js",
+        "kind": "executed-module",
+        "bytes": 8280,
+        "sha256": "576a8420212a8eedaf89dc0dff27cb26e8a7e73c89162e242d65b8e1cc3f0139",
+        "unchangedFromQualifiedCandidate": true
+      },
+      {
+        "path": "src/mc6845.js",
+        "kind": "executed-module",
+        "bytes": 11618,
+        "sha256": "1619a819f53b152ccfe3eacf2b67b0768039ef609c82375007f6bbf373e570d8",
+        "unchangedFromQualifiedCandidate": true
+      },
+      {
+        "path": "src/mc6850.js",
+        "kind": "executed-module",
+        "bytes": 2854,
+        "sha256": "e987c5243a92a7b43533a99ff9bf2da29e0bd608a2417162c7b5dfeb1cb75889",
+        "unchangedFromQualifiedCandidate": true
+      },
+      {
+        "path": "src/ps2.js",
+        "kind": "executed-module",
+        "bytes": 10165,
+        "sha256": "6b6d8649319c0bb85673fa9d0f2cf6ab6cdbc57fecb7b732ce9c7ad08f6e8cc9",
+        "unchangedFromQualifiedCandidate": true
+      },
+      {
+        "path": "src/tms9918.js",
+        "kind": "executed-module",
+        "bytes": 15097,
+        "sha256": "afa16b1f3cec6d6b7b41b0855be7c8f4d36312e3a8abd8421360b1ef403828b3",
+        "unchangedFromQualifiedCandidate": true
+      },
+      {
+        "path": "src/z80-adapter.js",
+        "kind": "executed-module",
+        "bytes": 12368,
+        "sha256": "0c1e37a146796a7aa7dcd065f03282b151527609a42da3332b5925e5a80c0b60",
+        "unchangedFromQualifiedCandidate": true
+      },
+      {
+        "path": "src/z80-ctc.js",
+        "kind": "executed-module",
+        "bytes": 6314,
+        "sha256": "ca07b685630a646fb22eabc095b6e4013009268c6a85b7168418accb52990c7f",
+        "unchangedFromQualifiedCandidate": true
+      },
+      {
+        "path": "src/z80-debug.js",
+        "kind": "executed-module",
+        "bytes": 35708,
+        "sha256": "e4773efef4422e34248e85dffedab6e2ab49ca577645117e382159be8bf95adf",
+        "unchangedFromQualifiedCandidate": true
+      },
+      {
+        "path": "src/z80-disasm.js",
+        "kind": "executed-module",
+        "bytes": 7519,
+        "sha256": "c729d2860525835273d70248b7a74eaaca6e8ce88de53518da24f56c8a36fc39",
+        "unchangedFromQualifiedCandidate": true
+      },
+      {
+        "path": "src/z80-machine.js",
+        "kind": "executed-module",
+        "bytes": 34254,
+        "sha256": "1296db74640b24cd7f8c9e215a6d7eed9e40e00d407c1fbecaa00841860ee242",
+        "unchangedFromQualifiedCandidate": true
+      },
+      {
+        "path": "src/z80-target-factory.js",
+        "kind": "executed-module",
+        "bytes": 1817,
+        "sha256": "2800fcd14425aaa4583cdfdcaae1dad6618acd3552689cdff710970949b95097",
+        "unchangedFromQualifiedCandidate": true
+      },
+      {
+        "path": "src/z80.js",
+        "kind": "executed-module",
+        "bytes": 36616,
+        "sha256": "2a83493f98a5c227680bef50dbf38f388e0be4f560a2a015b03aa875458f9b01",
+        "unchangedFromQualifiedCandidate": true
+      },
+      {
+        "path": "src/zx-sna.js",
+        "kind": "executed-module",
+        "bytes": 6390,
+        "sha256": "7d8b158afc1df3a96be4d9df6cd30fe4892dfc1e8fc9be521d03f22f8e052e1d",
+        "unchangedFromQualifiedCandidate": true
+      },
+      {
+        "path": "src/zx-tape.js",
+        "kind": "executed-module",
+        "bytes": 3391,
+        "sha256": "1fed055d60467bc0bf44a004f586fb7f21d8350814492fba2d29a3cbac69cc63",
+        "unchangedFromQualifiedCandidate": true
+      },
+      {
+        "path": "src/zx-ula.js",
+        "kind": "executed-module",
+        "bytes": 15389,
+        "sha256": "8665185fb88b4db0fac0e998a312f1460f1a4d79300743aa4d21ba995264f1ba",
+        "unchangedFromQualifiedCandidate": true
+      },
+      {
+        "path": "src/zx-z80file.js",
+        "kind": "executed-module",
+        "bytes": 10896,
+        "sha256": "14136c9a093e3bbd05d543efdeceeccc1a546f097545c25cdf2aa09e889f4c2b",
+        "unchangedFromQualifiedCandidate": true
+      },
+      {
+        "path": "test/cpm-bios-vectors.test.mjs",
+        "kind": "executed-module",
+        "bytes": 4527,
+        "sha256": "bcbb51fc153f8693d5a7c5df5680b86b07ab1e0200acb8a29a322ee5a727357f",
+        "unchangedFromQualifiedCandidate": true
+      },
+      {
+        "path": "test/cpm-system.test.mjs",
+        "kind": "executed-module",
+        "bytes": 5594,
+        "sha256": "a9acaa845064bb6223d617814753d67c6ed5ff22dd2e74b5784dff45cf233058",
+        "unchangedFromQualifiedCandidate": true
+      },
+      {
+        "path": "test/cpm-vdp-console.test.mjs",
+        "kind": "executed-module",
+        "bytes": 2060,
+        "sha256": "24f721e02d64753ca526e904986c3031f08f50dc9e2434cc835c88c0406326fb",
+        "unchangedFromQualifiedCandidate": true
+      }
+    ]
+  },
+  "validation": {
+    "command": "node --test test/cpm-bios-vectors.test.mjs test/cpm-system.test.mjs test/cpm-vdp-console.test.mjs",
+    "invocations": 1,
+    "tests": 8,
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "node": "v24.22.3",
+    "logSha256": "161b6f9d3468d4a9d97c6e8f05cfb5e880dec25ea8f621a2eaea6cc09418a5ba"
+  },
+  "mergeHead": "11b3007fc9dafdb2ad40292dce77b99a02130372"
+}

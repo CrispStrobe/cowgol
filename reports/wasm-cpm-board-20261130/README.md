@@ -14,7 +14,7 @@ See the [complete report](../../doc/wasm-cpm-board-20261130.md) and
 | [bundle-manifest.json](bundle-manifest.json) | Shipped producer identity and all source/payload hashes |
 | [native-reference-programs.zip](native-reference-programs.zip) | Same-producer native COM reference programs and manifest; generated public fixtures only |
 | [native-reference-manifest.json](native-reference-manifest.json) | Native image hashes, source scenarios and 17 consumed board asset identities |
-| [hosted-final/](hosted-final/) | Corrected build qualification, exact artifact digests and independent reconstruction of all 23 non-archive payloads; platform results are recorded as observed |
+| [hosted-final/](hosted-final/) | Corrected build qualification, exact artifact digests and independent reconstruction of all 23 non-archive payloads; all six platform receipts and their full shared-execution comparison |
 | [corrected-bios/](corrected-bios/) | Supplemental final-package Node/Firefox qualification against corrected BW `23eba2a2`: 38 host tests, 19 main/worker and 20 page/worker runs |
 | [bios-vector-regression/](bios-vector-regression/) | Authored public BIOS witness, original before/after observations and controlled positive/negative regression evidence |
 
@@ -50,3 +50,5 @@ entered-guest cancellation and recovery in a new worker. The disk oracle
 independently checks expected file records; whole-disk hashes additionally
 support deterministic replay. Machine modules and CP/M/BIOS images remain
 explicit consumer inputs and are not included in the compiler ZIP.
+
+[Post-integration snapshot](postintegration-snapshot.json): automatic main/master and combined-board runs retain their observed pending statuses separately from completed qualification.

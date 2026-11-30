@@ -1,0 +1,366 @@
+{
+  "schema": 1,
+  "repository": "CrispStrobe/bw-board",
+  "pull_request": 814,
+  "head_sha": "23eba2a2252d7ef0dc6c35ced0c22e7df38d9121",
+  "observed_completion_at_utc": "2026-11-30 17:21:41 UTC",
+  "verified_at_utc": "2026-11-30 17:25:36 UTC",
+  "scope": "Automatic ordinary basic CI plus the PR CI tier gate",
+  "runs": [
+    {
+      "id": 46465438480,
+      "name": "CI",
+      "event": "push",
+      "head_sha": "23eba2a2252d7ef0dc6c35ced0c22e7df38d9121",
+      "head_branch": "fix/cpm-bios-vector-20261130",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-30T16:44:57Z",
+      "updated_at": "2026-11-30T17:21:26Z",
+      "url": "https://github.com/CrispStrobe/bw-board/actions/runs/46465438480",
+      "jobs": [
+        {
+          "id": 142012730260,
+          "name": "test",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T17:04:36Z",
+          "completed_at": "2026-11-30T17:21:26Z",
+          "url": "https://github.com/CrispStrobe/bw-board/actions/runs/46465438480/job/142012730260",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Fetch the commit that archived the WASM fastpath census receipt",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Fetch fixed compatible historical source context",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Fetch fixed retained units for consolidated source-only diagnostics",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Fetch exact pre-journal CPU for historical source-bound x86 tests",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Fetch exact compiled source of fixed PIC IMR profile",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Fetch fixed native dispatch baseline for source reconstruction controls",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Fetch exact source revision of dated FreeDOS evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Fetch exact source revision of Win16 I/O boundary oracle",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Fetch exact source revision of ES-cache output witness",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Fetch exact source revision of native cold-reset capture",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Fetch exact source revision of published JavaScript cold-reset oracle",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Fetch exact source revision of native RAM coherence test capture",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Fetch exact source revision of published JavaScript RAM coherence oracle",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Fetch exact source revision of published JavaScript REP PF PIT oracle",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Fetch exact source revision of native REP PF PIT test capture",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Fetch exact source revision of published JavaScript combined paging RAM oracle",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Fetch exact source revision of native combined paging RAM test capture",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Mark the emulator build as CommonJS",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Keep pinned firmware outside the qualified source checkout",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install nasm and ngspice (the differential oracles)",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build and admit literal-PULSE ngspice47 oracle",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "The oracle is actually present",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Admit and record seal-compatible GNU fixture toolchain",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload ordinary test diagnostics",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Which oracles are present",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142012731898,
+          "name": "vectors186",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-11-30T16:44:58Z",
+          "completed_at": "2026-11-30T16:44:58Z",
+          "url": "https://github.com/CrispStrobe/bw-board/actions/runs/46465438480/job/142012731898",
+          "steps": []
+        },
+        {
+          "id": 142012732852,
+          "name": "vectors-full",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-11-30T16:44:58Z",
+          "completed_at": "2026-11-30T16:44:58Z",
+          "url": "https://github.com/CrispStrobe/bw-board/actions/runs/46465438480/job/142012732852",
+          "steps": []
+        },
+        {
+          "id": 142012732939,
+          "name": "corpus",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-11-30T16:44:58Z",
+          "completed_at": "2026-11-30T16:44:58Z",
+          "url": "https://github.com/CrispStrobe/bw-board/actions/runs/46465438480/job/142012732939",
+          "steps": []
+        },
+        {
+          "id": 142012733208,
+          "name": "vectors",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-11-30T16:44:58Z",
+          "completed_at": "2026-11-30T16:44:58Z",
+          "url": "https://github.com/CrispStrobe/bw-board/actions/runs/46465438480/job/142012733208",
+          "steps": []
+        }
+      ]
+    },
+    {
+      "id": 46465448566,
+      "name": "CI tier gate",
+      "event": "pull_request",
+      "head_sha": "23eba2a2252d7ef0dc6c35ced0c22e7df38d9121",
+      "head_branch": "fix/cpm-bios-vector-20261130",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-30T16:45:01Z",
+      "updated_at": "2026-11-30T16:48:22Z",
+      "url": "https://github.com/CrispStrobe/bw-board/actions/runs/46465448566",
+      "jobs": [
+        {
+          "id": 142012765654,
+          "name": "full CI requested",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T16:48:19Z",
+          "completed_at": "2026-11-30T16:48:22Z",
+          "url": "https://github.com/CrispStrobe/bw-board/actions/runs/46465448566/job/142012765654",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Confirm the selected CI tier",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "test_results": {
+    "tests": 10571,
+    "suites": 1244,
+    "passed": 10263,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 307,
+    "todo": 1,
+    "duration_ms": 813978.89817,
+    "new_bios_vector_cases_passed": 4,
+    "existing_cpm_cases_passed": 4
+  },
+  "summary_lines": [
+    "# tests 10571",
+    "# suites 1244",
+    "# pass 10263",
+    "# fail 0",
+    "# cancelled 0",
+    "# skipped 307",
+    "# todo 1",
+    "# duration_ms 813978.89817"
+  ],
+  "new_bios_vector_cases": [
+    "ok 885 - bios.bin: cold and warm boot publish the WBOOT jump-table entry",
+    "ok 886 - bios.bin: a COM derives BIOS input/output from page zero across warm boots",
+    "ok 887 - bios-vdp.bin: cold and warm boot publish the WBOOT jump-table entry",
+    "ok 888 - bios-vdp.bin: a COM derives BIOS input/output from page zero across warm boots"
+  ],
+  "related_cpm_cases": [
+    "ok 885 - bios.bin: cold and warm boot publish the WBOOT jump-table entry",
+    "ok 886 - bios.bin: a COM derives BIOS input/output from page zero across warm boots",
+    "ok 887 - bios-vdp.bin: cold and warm boot publish the WBOOT jump-table entry",
+    "ok 888 - bios-vdp.bin: a COM derives BIOS input/output from page zero across warm boots",
+    "ok 889 - buildCpmDisk lays down a real directory entry for each file",
+    "ok 890 - a cold boot reaches A>, DIR lists the file, and running it prints its output",
+    "ok 891 - the z80 adapter cpmSystem path (the GUI route) boots to A> and runs a file",
+    "ok 892 - CP/M BIOS writes the prompt and disk listing to the guest-addressable VDP"
+  ],
+  "diagnostics_artifacts": [
+    {
+      "id": 15404680090,
+      "name": "bw-board-test-46465438480-1-23eba2a2252d7ef0dc6c35ced0c22e7df38d9121",
+      "size_in_bytes": 1732589,
+      "digest": "sha256:562059ec0da91f2c02a6ba1155ebc13eae6eace7fed9877d11b83f24f738aaaf",
+      "created_at": "2026-11-30T17:21:21Z",
+      "expires_at": "2027-02-28T16:44:57Z",
+      "url": "https://api.github.com/repos/CrispStrobe/bw-board/actions/artifacts/15404680090",
+      "archive_download_url": "https://api.github.com/repos/CrispStrobe/bw-board/actions/artifacts/15404680090/zip"
+    }
+  ],
+  "download_verification": {
+    "artifact_id": 15404680090,
+    "archive_size_bytes": 1732589,
+    "archive_sha256": "562059ec0da91f2c02a6ba1155ebc13eae6eace7fed9877d11b83f24f738aaaf",
+    "matches_github_digest": true,
+    "log_member": "bw-board-ci-test.log",
+    "log_size_bytes": 10639140,
+    "log_sha256": "3f4d2e6b74d0d852b1b18e174c61b25cde42049fbb570afe0b5156470f287d8a"
+  },
+  "notes": [
+    "The automatic basic job and PR tier gate passed. The four optional vector/corpus expansion jobs remained intentionally skipped.",
+    "The four new BIOS-vector regressions and four existing CP/M cases appear explicitly as successful tests in the CI diagnostics log.",
+    "Direct job-log retrieval returned Transport closed twice. The job's uploaded diagnostics archive was downloaded through the artifact endpoint and its SHA256 was checked against GitHub metadata before reading the test log.",
+    "Monitoring was read-only and no more frequent than once per minute. No dispatch, label change, rerun or manual cancellation was performed."
+  ]
+}

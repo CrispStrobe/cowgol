@@ -1,0 +1,16 @@
+✔ bios.bin: cold and warm boot publish the WBOOT jump-table entry (23.042343ms)
+✔ bios.bin: a COM derives BIOS input/output from page zero across warm boots (31.065498ms)
+✔ bios-vdp.bin: cold and warm boot publish the WBOOT jump-table entry (30.125325ms)
+✔ bios-vdp.bin: a COM derives BIOS input/output from page zero across warm boots (38.040349ms)
+✔ buildCpmDisk lays down a real directory entry for each file (1.511321ms)
+✔ a cold boot reaches A>, DIR lists the file, and running it prints its output (20.993645ms)
+✔ the z80 adapter cpmSystem path (the GUI route) boots to A> and runs a file (21.883715ms)
+✔ CP/M BIOS writes the prompt and disk listing to the guest-addressable VDP (436.590261ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 650.848899

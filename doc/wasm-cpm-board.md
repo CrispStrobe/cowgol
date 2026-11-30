@@ -175,6 +175,13 @@ must inspect output and files as appropriate. `CowgolCpmRunError` identifies
 step/output exhaustion, CPU halt, failed program entry or a machine-ABI
 mismatch, with the observed phase and output. Hardware execution is not claimed.
 
+The continuation also repairs the existing board BIOS's page-zero vector in
+[bw-board PR #814](https://github.com/CrispStrobe/bw-board/pull/814). Its fixed
+implementation is `23eba2a2`, integrated at `7deea79d`; the loaded CP/M modules
+and ROMs match between those identities. The [qualification report](wasm-cpm-board-20261130.md)
+distinguishes the six-platform baseline-machine matrix from the additional
+Node/Firefox and application checks against the corrected BIOS.
+
 ## Qualification and reconstruction
 
 The [workflow](../.github/workflows/wasm-cpm-board.yml) builds one package and

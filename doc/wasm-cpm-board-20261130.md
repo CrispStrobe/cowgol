@@ -168,15 +168,33 @@ with Pasmo 0.5.3. The same 33-byte public witness now echoes its input and
 returns through a genuine warm boot.
 
 The final hosted compiler package was additionally checked against the clean
-published board candidate: all 38 host tests, 19 main plus 19 worker Node runs,
+published corrected board implementation: all 38 host tests, 19 main plus 19 worker Node runs,
 and 20 page plus 20 worker Firefox runs passed. Native COM references were
 reused unchanged; only the copied manifest's board identity and actual 17-file
 input hashes changed. The [supplemental receipt](../reports/wasm-cpm-board-20261130/corrected-bios/receipt.json)
 records this explicitly, without claiming a fresh native compiler build or
 consumer pin adoption.
 
-The board's own hosted qualification is pending. This upstream repair remains
-separate from the compiler matrix's original `15cabf4d` machine identity.
+The board's ordinary CI and tier gate passed at `23eba2a2`: 10,571 tests in
+1,244 suites, comprising 10,263 passes, 307 explicit skips and one TODO, with
+zero failures. All eight relevant CP/M tests are individually recorded in the
+[board CI receipt](../reports/wasm-cpm-board-20261130/bios-vector-regression/hosted-ci.json).
+
+The repair is integrated through PR #814 at
+`7deea79d756af130ac8ec44c1a52b140a44eeb70`. Concurrent RF and ATA work had
+advanced master to `11b3007`; only the ownership-log prefix conflicted. The
+merged tree preserves both lanes. The five nonledger BIOS patches remain
+byte-identical to the qualified candidate, and all 28 actually loaded modules
+(25 source modules plus three tests), package metadata and three ROMs match
+that candidate. The combined tree passed all eight focused tests. The
+[merge proof](../reports/wasm-cpm-board-20261130/bios-vector-regression/merge-proof.json)
+retains its original prepublication state; the separate
+[landing record](../reports/wasm-cpm-board-20261130/bios-vector-regression/landing.json)
+binds it to the published merge. Full ordinary CI on the original candidate
+and automatic CI on the combined landing are distinct observations.
+
+This corrected-board qualification remains separate from the compiler
+matrix's original `15cabf4d` machine identity.
 Detailed historical-application replay is preserved in private corpus
 [PR #12](https://github.com/CrispStrobe/cowgol-corpus/pull/12), merged at
 `30431b85c139fba8c7c846ac973856f12194554b`. The complete remote-tree check
@@ -202,7 +220,33 @@ application COM outputs and execution receipts remain exact. This report does
 not claim cross-host byte-identical regeneration of the compiler tools from
 original Cowgol sources; prepared-source reconstruction and original-source
 regeneration are distinct checks. The comparison is recorded in the initial
-hosted evidence directory.
+hosted evidence directory. A bounded source investigation found unsorted Lua
+`pairs` traversal in the existing generators that emit constructors and assign
+reader/writer helper IDs. This is a supported mechanism for the observed
+ordering differences; historical seeds and complete semantic equivalence were
+not reconstructed. The
+[investigation note](../reports/wasm-cpm-board-20261130/hosted-initial/source-ordering-investigation.json)
+retains source links, hashes, official Lua references and those limits.
+
+## Integration and automatic follow-up CI
+
+The compiler implementation is merged through PR #19 at `1c3e04d9`; the
+qualified payload and evidence are carried by
+[PR #20](https://github.com/CrispStrobe/cowgol/pull/20). Both actual CI producer
+commits, `c26d4fd7` and `002bf23b`, are preserved as ancestors of the evidence
+branch, so the corresponding source identities remain available after PR refs
+change. All 772 source-input bytes still match the shipped producer, as
+recorded by the [final input verification](../reports/wasm-cpm-board-20261130/final-source-verification.json).
+The private replay is integrated through corpus PR #12, and the BIOS
+repair through board PR #814.
+
+The [post-integration snapshot](../reports/wasm-cpm-board-20261130/postintegration-snapshot.json)
+is from **30 November 2026, 18:33:23 CET**. Cowgol's automatic main/master
+follow-ups had four passed workflows, four queued workflows and fourteen
+scoped skips. The board's combined-tree CI and Harris native qualification
+were queued. These six queued workflows were left active. Their pending state
+is separate from the completed source qualification described above; no
+post-integration pass is inferred from a prior result.
 
 ## Scope and next work
 

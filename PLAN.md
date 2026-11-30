@@ -27,11 +27,14 @@ compiler/board portability matrix, native compiler build, reference-emulator
 matrix and C bridge are green. The shipped package preserves the exact
 hosted producer `002bf23b` and passed independent 23-payload reconstruction.
 
-W4 is completing the final evidence integration and upstream board repair.
+W4 is complete: the implementation and upstream BIOS repair are integrated,
+and the exact package and evidence are preserved in public PR #20.
 The [continuation report](doc/wasm-cpm-board-20261130.md) records every source
 identity and observed result. Existing-application replay discovered the
 board BIOS's incorrect page-zero vector; BW PR #814 has its own public
-regression and independent rebuild proof. Private replay evidence is merged
+regression, independent rebuild proof and passing ordinary CI. The landing
+preserves concurrent RF/ATA work with unchanged CP/M dependencies and eight
+focused combined-tree passes. Private replay evidence is merged
 through corpus PR #12 without changing historical fixtures or their oracles.
 
 The reference emulator in `tools/cpmemu` remains a separate optional GPL
@@ -45,6 +48,9 @@ repository's BSD license must not be presented as covering every dependency.
   lifecycle without changing its existing compiler-selection semantics.
 - Extend the same reusable native compiler approach to other existing machine
   consumers, starting with DOS when its assembler/linker packaging is qualified.
+- Stabilize the existing Lua generators' declaration and helper-ID ordering,
+  then qualify original-source byte reproducibility separately from the already
+  exact prepared-source reconstruction.
 - Close browser-only source-to-application-WASM compilation separately: the
   existing C-output compiler still needs a C-to-WASM toolchain for that route.
 - Continue corpus-driven compiler repairs and target coverage using contextual

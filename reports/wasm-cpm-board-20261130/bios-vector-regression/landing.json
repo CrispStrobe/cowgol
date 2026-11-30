@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "repository": "CrispStrobe/bw-board",
+  "pullRequest": 814,
+  "implementation": "23eba2a2252d7ef0dc6c35ced0c22e7df38d9121",
+  "landing": "7deea79d756af130ac8ec44c1a52b140a44eeb70",
+  "tree": "6a387fb4526052b8eda9bc2cd24f056dcd68771e",
+  "parents": [
+    "11b3007fc9dafdb2ad40292dce77b99a02130372",
+    "23eba2a2252d7ef0dc6c35ced0c22e7df38d9121"
+  ],
+  "pullRequestMerged": true,
+  "mergeProofSha256": "8f3bed2506c816b00634c247a4e298ea080d489276f4cdbddfd0324a9c1b1cda",
+  "qualification": "Ordinary CI passed at original candidate; combined tree passed 8 focused tests. The owned nonledger patch, 28 loaded modules, package metadata and 3 ROMs are unchanged from the qualified candidate. Automatic CI on the combined landing is separately recorded."
+}
