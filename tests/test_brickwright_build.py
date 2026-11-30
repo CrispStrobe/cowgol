@@ -88,6 +88,36 @@ class ArtifactTests(unittest.TestCase):
                     env=environment, success=False)
         self.assertEqual({path.name: path.read_bytes() for path in folder.iterdir()}, before)
 
+    def test_every_catalog_target_rejects_conflicting_outputs_before_building(self):
+        catalog = json.loads((ROOT / "doc/brickwright-targets.json").read_text())
+        for entry in catalog["buildTargets"]:
+            for conflict in ("payload-directory", "manifest-directory", "symlink", "hardlink"):
+                with self.subTest(target=entry["id"], conflict=conflict):
+                    output = self.work / conflict
+                    folder = output / entry["id"]
+                    folder.mkdir(parents=True)
+                    first = folder / entry["files"][0]
+                    first.write_bytes(b"previous first artifact")
+                    last = folder / entry["files"][-1]
+                    manifest = folder / "manifest.json"
+                    manifest.write_text("previous manifest")
+                    if conflict == "payload-directory":
+                        last.mkdir()
+                    elif conflict == "manifest-directory":
+                        manifest.unlink()
+                        manifest.mkdir()
+                    elif conflict == "symlink":
+                        last.symlink_to(first)
+                    else:
+                        last.hardlink_to(first)
+                    result = self.invoke("--target", entry["id"], "--output-dir", output,
+                                         success=False)
+                    self.assertIn("output", result.stderr)
+                    self.assertNotIn("+ ", result.stderr, "a compiler ran before output validation")
+                    self.assertEqual(first.read_bytes(), b"previous first artifact")
+                    if conflict != "manifest-directory":
+                        self.assertEqual(manifest.read_text(), "previous manifest")
+
     def test_unknown_target_does_not_create_output(self):
         output = self.work / "missing"
         result = self.invoke("--target", "../outside", "--output-dir", output, success=False)

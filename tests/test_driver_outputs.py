@@ -1,8 +1,11 @@
 """Filesystem publication regressions; no target cross toolchains are required."""
+import contextlib
 import importlib.util
+import io
 from pathlib import Path
 import tempfile
 import unittest
+from unittest import mock
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,6 +21,7 @@ def load_driver(name):
 CGEN = load_driver("compile.py")
 EMBEDDED = load_driver("compile-embedded.py")
 MCS51 = load_driver("compile-8051.py")
+WASM_TOOLS = load_driver("build-wasm-tools.py")
 
 
 class OutputPublicationTests(unittest.TestCase):
@@ -125,6 +129,62 @@ class OutputPublicationTests(unittest.TestCase):
         self.assertEqual(output.stat().st_mode & 0o777, 0o755)
         self.assertEqual(metadata.read_bytes(), sidecar.read_bytes())
         self.assertFalse(list(self.work.rglob(".cowgol-publish-*")))
+
+    def test_wasm_tool_outputs_are_validated_before_any_compilation(self):
+        for conflict in ("directory", "symlink", "hardlink"):
+            with self.subTest(conflict=conflict):
+                output = self.work / conflict
+                output.mkdir()
+                for name in WASM_TOOLS.FILES:
+                    (output / name).write_bytes(b"previous " + name.encode())
+                last = output / "runtime.json"
+                last.unlink()
+                if conflict == "directory":
+                    last.mkdir()
+                elif conflict == "symlink":
+                    last.symlink_to(output / "cowfe.mjs")
+                else:
+                    last.hardlink_to(output / "cowfe.mjs")
+                before = {path.name: path.read_bytes() for path in output.iterdir() if path.is_file()}
+                with mock.patch.object(WASM_TOOLS.subprocess, "run") as compile_tool:
+                    with contextlib.redirect_stderr(io.StringIO()) as diagnostics:
+                        result = WASM_TOOLS.main(["--output-dir", str(output)])
+                    self.assertEqual(result, 1)
+                    self.assertIn("output", diagnostics.getvalue())
+                    compile_tool.assert_not_called()
+                self.assertEqual({path.name: path.read_bytes() for path in output.iterdir()
+                                  if path.is_file()}, before)
+
+    def test_wasm_tool_publication_preserves_all_outputs_on_staging_failure(self):
+        output = self.work / "wasm tools"
+        output.mkdir()
+        for name in WASM_TOOLS.FILES:
+            (output / name).write_bytes(b"previous " + name.encode())
+        before = {path.name: path.read_bytes() for path in output.iterdir()}
+
+        def compile_fixture(command, **kwargs):
+            # Only publication is under test. These are deliberately minimal
+            # file fixtures, not executable compiler modules or WASM evidence.
+            module = Path(command[command.index("-o") + 1])
+            module.write_text("export default {};\n")
+            module.with_suffix(".wasm").write_bytes(b"\0asm\x01\0\0\0")
+            return mock.Mock(returncode=0, stdout="", stderr="")
+
+        copy_file = WASM_TOOLS.CGEN.shutil.copy2
+
+        def fail_last_copy(source, destination):
+            if source.name == "COPYING":
+                raise OSError("injected staging failure")
+            return copy_file(source, destination)
+
+        with mock.patch.object(WASM_TOOLS.subprocess, "run", side_effect=compile_fixture), \
+             mock.patch.object(WASM_TOOLS.CGEN.shutil, "copy2", side_effect=fail_last_copy), \
+             contextlib.redirect_stderr(io.StringIO()) as diagnostics:
+            result = WASM_TOOLS.main(["--output-dir", str(output)])
+        self.assertEqual(result, 1)
+        self.assertIn("injected staging failure", diagnostics.getvalue())
+        self.assertEqual({path.name: path.read_bytes() for path in output.iterdir()}, before)
+        self.assertFalse(list(output.glob(".cowgol-publish-*")))
 
 
 if __name__ == "__main__":
