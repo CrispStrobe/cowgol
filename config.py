@@ -1,6 +1,6 @@
 import os
 import shutil
-from build.native_targets import NATIVE_TARGETS
+from native_targets import NATIVE_TARGETS
 
 build_profile = os.environ.get("COWGOL_BUILD_PROFILE", "full")
 if build_profile not in ("core", "selected", "full"):

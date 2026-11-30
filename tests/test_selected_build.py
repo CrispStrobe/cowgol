@@ -98,7 +98,7 @@ class SelectedBuildTests(unittest.TestCase):
         # independent of which cross tools happen to be installed on this host.
         sys.path.insert(0, str(ROOT))
         try:
-            from build.native_targets import NATIVE_TARGETS
+            from native_targets import NATIVE_TARGETS
         finally:
             sys.path.pop(0)
         expected = {}

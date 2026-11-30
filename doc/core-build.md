@@ -56,7 +56,7 @@ executor. Merely having a reference directory or a cross assembler installed
 does not select it. Changing goals regenerates the graph, including when
 moving between build-only and execution requests in the same checkout.
 
-The [native input declarations](../build/native_targets.py) bind each
+The [native input declarations](../native_targets.py) bind each
 existing native toolchain to its runtime, production assembler/linker source
 and commands, and separate reference sources/commands. Missing selected
 inputs fail before graph construction; missing unselected inputs do not
