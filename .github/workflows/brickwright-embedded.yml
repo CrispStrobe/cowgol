@@ -55,6 +55,7 @@ jobs:
         run: python3 -m pip install platformio==6.1.18
       - name: Cross-compile regression programs for this board
         env:
+          COWGOL_REQUIRE_PLATFORM_TESTS: '1'
           COWGOL_EMBEDDED_BOARD: ${{ matrix.target }}
         run: python3 tests/test_embedded_cross.py -v
       - name: Build the published target path

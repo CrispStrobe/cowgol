@@ -15,9 +15,12 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 GCC = os.environ.get("AVR_GCC") or shutil.which("avr-gcc")
+AVAILABLE = GCC and shutil.which(GCC) and os.environ.get("AVR8JS_ROOT") and shutil.which("node")
+if os.environ.get("COWGOL_REQUIRE_PLATFORM_TESTS") == "1" and not AVAILABLE:
+    raise RuntimeError("AVR qualification requires AVR_GCC, AVR8JS_ROOT and Node")
 
 
-@unittest.skipUnless(GCC and os.environ.get("AVR8JS_ROOT") and shutil.which("node"),
+@unittest.skipUnless(AVAILABLE,
                      "requires AVR_GCC, AVR8JS_ROOT and Node")
 class AVRTests(unittest.TestCase):
     profile = "arduino-uno"

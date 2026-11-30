@@ -28,6 +28,7 @@ jobs:
           python3 tests/test_artifact_contract.py -v
           python3 tests/test_platform_catalog.py -v
           python3 tests/test_driver_outputs.py -v
+          python3 tests/test_qualification_requirements.py -v
           python3 tests/test_cgen_division.py -v
   eater6502-rom:
     if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:compiler')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:compiler')) }}
@@ -49,6 +50,7 @@ jobs:
           sudo apt-get install -y build-essential ninja-build lua5.4 bison flex gpp moreutils libfl-dev libreadline-dev 64tass
       - name: Compile and execute actual Eater ROMs
         env:
+          COWGOL_REQUIRE_PLATFORM_TESTS: '1'
           BW_BOARD_ROOT: ${{ github.workspace }}/test-deps/bw-board
         run: python3 -m unittest discover -s tests -p test_eater6502.py -v
   avr-profiles:
@@ -67,6 +69,7 @@ jobs:
           npm install --no-save --ignore-scripts --no-audit --no-fund avr8js@0.21.1
       - name: Compile and execute actual Uno, Nano, Mega and ATmega168P programs
         env:
+          COWGOL_REQUIRE_PLATFORM_TESTS: '1'
           AVR8JS_ROOT: ${{ github.workspace }}/node_modules/avr8js
         run: |
           python3 -m unittest discover -s tests -p test_avr.py -v

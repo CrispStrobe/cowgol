@@ -90,10 +90,18 @@ python3 -m unittest discover -s tests -p test_brickwright.py -v
 python3 -m unittest discover -s tests -p test_brickwright_build.py -v
 python3 tests/test_artifact_contract.py -v
 python3 tests/test_platform_catalog.py -v
+python3 tests/test_qualification_requirements.py -v
 ```
 
 These suites include compiler-selection precedence, paths containing spaces,
 failure preservation, and the public artifact interface.
+
+The AVR, Nano, Mega, Eater and SDK cross-build suites remain optional on a
+developer machine without their prerequisites. Their hosted qualification
+steps set `COWGOL_REQUIRE_PLATFORM_TESTS=1`: missing tools, emulator selection
+or SDK board selection then fail instead of producing a successful all-skipped
+suite. The prerequisite regression runs each suite without its dependencies
+and checks both required and optional behavior.
 
 ### AVR execution
 

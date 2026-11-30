@@ -15,9 +15,12 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 DRIVER = ROOT / "scripts/compile-eater6502.py"
+AVAILABLE = os.environ.get("BW_BOARD_ROOT") and shutil.which("64tass") and shutil.which("node")
+if os.environ.get("COWGOL_REQUIRE_PLATFORM_TESTS") == "1" and not AVAILABLE:
+    raise RuntimeError("Eater qualification requires 64tass, Node and BW_BOARD_ROOT")
 
 
-@unittest.skipUnless(os.environ.get("BW_BOARD_ROOT") and shutil.which("64tass") and shutil.which("node"),
+@unittest.skipUnless(AVAILABLE,
                      "requires 64tass, Node and BW_BOARD_ROOT")
 class Eater6502Tests(unittest.TestCase):
     @classmethod

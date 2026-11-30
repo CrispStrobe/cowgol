@@ -14,6 +14,8 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 BOARD = os.environ.get("COWGOL_EMBEDDED_BOARD")
+if os.environ.get("COWGOL_REQUIRE_PLATFORM_TESTS") == "1" and not BOARD:
+    raise RuntimeError("SDK qualification requires COWGOL_EMBEDDED_BOARD")
 
 
 @unittest.skipUnless(BOARD, "select a real SDK board with COWGOL_EMBEDDED_BOARD")
