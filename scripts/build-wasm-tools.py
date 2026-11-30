@@ -7,6 +7,7 @@ still required to turn that generated C into an executable.
 """
 
 import argparse
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -18,6 +19,11 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 TOOLS = ("cowfe", "cowbe", "cowlink")
+FILES = tuple(f"{tool}.{extension}" for tool in TOOLS for extension in ("mjs", "wasm")) + (
+    "runtime.json", "cowgol.mjs", "COPYING")
+SPEC = importlib.util.spec_from_file_location("cowgol_compile", ROOT / "scripts/compile.py")
+CGEN = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(CGEN)
 
 
 def parse_args(argv=None):
@@ -54,6 +60,10 @@ def main(argv=None):
     args = parse_args(argv)
     try:
         output = args.output_dir.resolve()
+        for name in FILES:
+            if (output / name).is_symlink():
+                raise ValueError(f"artifact output must not be a symlink: {output / name}")
+        CGEN.validate_output_files(output / name for name in FILES)
         output.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(prefix="cowgol-wasm-tools-", dir=output.parent) as temporary:
             work = Path(temporary)
@@ -81,9 +91,7 @@ def main(argv=None):
             (work / "cowgol.mjs").write_bytes((ROOT / "rt/cgen-wasm/compiler-host.mjs").read_bytes())
             (work / "COPYING").write_bytes((ROOT / "COPYING").read_bytes())
             # Finish every compilation before replacing any published artifact.
-            output.mkdir(parents=True, exist_ok=True)
-            for candidate in sorted(work.iterdir()):
-                candidate.replace(output / candidate.name)
+            CGEN.publish_outputs((work / name, output / name) for name in FILES)
         return 0
     except (OSError, RuntimeError, ValueError) as error:
         print(f"cowgol wasm tools: {error}", file=sys.stderr)

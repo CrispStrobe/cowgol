@@ -6,6 +6,7 @@ Only a successful build publishes files; compiler failures preserve old artifact
 """
 import argparse
 import hashlib
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -16,6 +17,9 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "doc/brickwright-targets.json"
+SPEC = importlib.util.spec_from_file_location("cowgol_compile", ROOT / "scripts/compile.py")
+CGEN = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(CGEN)
 
 
 def targets():
@@ -39,8 +43,14 @@ def run(command):
 
 
 def build(entry, output_root):
-    output_root.mkdir(parents=True, exist_ok=True)
     destination = output_root / entry["id"]
+    names = entry["files"] + ["manifest.json"]
+    outputs = [destination / name for name in names]
+    for path in outputs:
+        if path.is_symlink():
+            raise ValueError(f"artifact output must not be a symlink: {path}")
+    CGEN.validate_output_files(outputs)
+    output_root.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="." + entry["id"] + "-", dir=output_root) as directory:
         work = Path(directory)
         source = ROOT / entry["source"]
@@ -101,11 +111,9 @@ def build(entry, output_root):
             metadata["files"].append({"path": name, "size": len(data),
                                       "sha256": hashlib.sha256(data).hexdigest()})
         (work / "manifest.json").write_text(json.dumps(metadata, indent=2) + "\n")
-        destination.mkdir(parents=True, exist_ok=True)
         # Compilation and all format checks finish before touching old outputs.
         # The manifest is published last, so consumers can validate the whole set.
-        for name in entry["files"] + ["manifest.json"]:
-            (work / name).replace(destination / name)
+        CGEN.publish_outputs((work / name, destination / name) for name in names)
     print(destination)
     return destination
 
