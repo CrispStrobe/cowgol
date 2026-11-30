@@ -203,7 +203,7 @@ static int get_drive_fd(cpm_filename_t* filename)
 
 static void reopen(struct file* f, int flags)
 {
-	if ((f->fd == -1) || ((f->flags == O_RDONLY) && (flags == O_RDWR)))
+	if ((f->fd == -1) || ((f->flags == O_RDONLY) && ((flags & O_ACCMODE) == O_RDWR)))
 	{
 		char unixfilename[13];
 		cpm_filename_to_unix(&f->filename, unixfilename);
@@ -212,6 +212,7 @@ static void reopen(struct file* f, int flags)
 		{
 			logf("[reopening actual file '%s' on %d with different flags]\n", unixfilename, f->fd);
 			close(f->fd);
+			f->fd = -1;
 		}
 
 		int drivefd = get_drive_fd(&f->filename);
@@ -224,6 +225,23 @@ static void reopen(struct file* f, int flags)
 		logf("[opened actual file '%s' to fd %d: %s]\n", unixfilename, f->fd, strerror(errno));
 	}
 
+}
+
+/* Cached descriptors belong to a pathname, not to an unlinked/replaced inode.
+ * Invalidate only after the corresponding filesystem mutation succeeds. */
+static void invalidate_file(cpm_filename_t* filename)
+{
+	for (int i=0; i<NUM_FILES; i++)
+	{
+		struct file* f = &files[i];
+		if (memcmp(filename, &f->filename, sizeof(cpm_filename_t)) == 0)
+		{
+			if (f->fd != -1)
+				close(f->fd);
+			f->fd = -1;
+			f->flags = 0;
+		}
+	}
 }
 
 static struct file* find_file(cpm_filename_t* filename)
@@ -414,8 +432,11 @@ int file_delete(cpm_filename_t* pattern)
 			if (match_filenames(pattern, &candidate))
 			{
 				logf("[positive match, deleting]\n");
-				unlinkat(drivefd, de->d_name, 0);
-				result = 0;
+				if (unlinkat(drivefd, de->d_name, 0) == 0)
+				{
+					invalidate_file(&candidate);
+					result = 0;
+				}
 			}
 		}
 	}
@@ -436,5 +457,14 @@ int file_rename(cpm_filename_t* src, cpm_filename_t* dest)
 	cpm_filename_to_unix(dest, destunixfilename);
 
 	int drivefd = get_drive_fd(src);
-	return renameat(drivefd, srcunixfilename, drivefd, destunixfilename);
+	int result = renameat(drivefd, srcunixfilename, drivefd, destunixfilename);
+	if (result == 0)
+	{
+		invalidate_file(src);
+		/* Both paths in this API's rename are on the source drive. */
+		cpm_filename_t target = *dest;
+		target.drive = src->drive;
+		invalidate_file(&target);
+	}
+	return result;
 }
