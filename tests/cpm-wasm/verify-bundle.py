@@ -149,7 +149,8 @@ def verify(directory, expected_commit=None, allow_dirty=False):
     for name, source in SOURCE_NOTICES.items():
         require(prepared[name] == (SOURCE_ROOT / source).read_bytes(),
                 f"required notice differs from trusted source: {name}")
-    components = COMPONENTS.inventory(manifest, runtime)
+    components = COMPONENTS.inventory(manifest, runtime, source_root=SOURCE_ROOT,
+                                      expected_sources=COMPONENTS.source_names(SOURCE_ROOT))
     require(manifest.get("componentManifest") == components,
             "component manifest is missing or differs from the trusted payload contract")
     COMPONENTS.verify_source_bindings(SOURCE_ROOT, prepared, components)
