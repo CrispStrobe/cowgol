@@ -1,9 +1,13 @@
 # zmac provenance and replacement decision
 
-Status: planning evidence, reviewed 30 November 2026. This document corrects
-an assessment based too narrowly on the vendored 1999 notice. It does not
-change the assembler, license third-party work, or certify every contributor's
-rights. Implementation tasks are in the [portability roadmap](wasm-portability-roadmap.md).
+Status: D01 provenance and distribution inventory, reviewed 30 November 2026.
+The [exact inventory and qualification record](../reports/d01-zmac-20261130/README.md)
+restores missing evidence and maps the current source, generated parser and
+WASM package. This is a notice-only component change: the assembler source
+and its diagnostic fixes are unchanged. Earlier-author authority remains
+unresolved; this is not clearance of every contributor's rights. Wider
+payload closure and replacement tasks remain in the
+[portability roadmap](wasm-portability-roadmap.md).
 
 ## Decision
 
@@ -80,19 +84,132 @@ The CC0 footer remains present in upstream
 The public page, the 2019 source footer and this later source are distinct
 evidence; do not describe the 2019 import as the 2022 release.
 
-## Remaining provenance work
+## Exact source and output map
 
-Task [D01](wasm-portability-roadmap.md#d01) must map the exact imported and
-generated files, local patches, compiled payloads and prepared-source
-archives to the applicable notices and any unresolved disposition. It must
-restore the missing CC0 evidence without replacing historical notices or
-attributing all prior work solely to George Phillips.
+The machine-readable [inventory](../reports/d01-zmac-20261130/inventory.json)
+records sizes, SHA-256 values, Git blob identities, upstream relationships
+and local history for all 13 files under `third_party/zmac` at PR #21's
+`5b250ab9897d8f7a64826d6c5238e4e8afc2e3e7`. All 13 match the source-input
+hashes of the already published package built at
+`002bf23bf479f71b4546cbb45c25908937eb5a21`. It separately maps all 25 prepared
+files and 24 payload files in that package, avoiding a claim that the
+original source files themselves are all included in the prepared archive.
 
-The current CP/M prepared parser also contains the Bison parser-skeleton
-exception. Classify that generated output and its exception separately from
-the GPL Bison executable. A scan that rejects every occurrence of the text
-GPL would misclassify it. This observation is not blanket clearance of
-other generated or runtime code.
+| Source file(s) | Shipped/build role | Observed notice and disposition |
+| --- | --- | --- |
+| `zmac.y` | Bison input; grammar/actions become `parser.c` and `parser.h`, then `zmac.wasm` | Original author/revision comments, 1999 notice and same-release CC0; earlier-contributor authority unresolved |
+| `mio.c`, `mio.h` | Exact copied prepared sources; compile into the assembler | Colin Kelley's 18 January 1987 credit; normalized match to upstream; historical public-domain assertions and CC0 evidence do not independently establish his grant |
+| `zi80dis.cpp`, `zi80dis.h` | Exact copied disassembly/cycle-counting source and header; compile into the assembler | Normalized match to the same release; no separate grant in these file headers; contributor boundaries/authority unresolved |
+| `doc.txt` | Repository documentation; hash recorded in source-input manifest, not included as a prepared file | Exact upstream blob; original documentation authors retained; same-release dedication and historical uncertainty recorded |
+| `readme`, `zmac.1`, `news`, `changelog`, `maxam` | Legacy repository documentation, not compiled or shipped as prepared inputs | Preserved from Cowgol's 2019 import; absent from the pinned upstream Git import; no fabricated upstream match or contributor clearance |
+| `COPYING.publicdomain` | Exact copy shipped as `COPYING.zmac` and inside the prepared archive | Unchanged 1999 caution, own-contribution relinquishments and historical assertions |
+| `build.py` | Cowgol build rules, not compiled into the assembler | Cowgol's BSD-2-Clause project notice; separate history from imported zmac code |
+
+The [import comparison](../reports/d01-zmac-20261130/import-integration.patch)
+shows the `dolopt` extraction needed by the local grammar integration and
+the disabled documentation handler. The
+[later comparison](../reports/d01-zmac-20261130/later-diagnostics.patch)
+contains the fatal-location fix in `142585e936f8574a8941e96d09b5b8ff4e748fda`,
+failed-pass/error-status fixes in `31360587a4420b337b1da9712820861d6f2d7bf5`,
+and listing-independent directive diagnostics in
+`10c17f785bcb6dc634316386ebad3d993ffbda92`. These patches normalize line
+endings only for review; the actual vendored CRLF bytes are untouched.
+Build-rule changes are listed separately in the inventory's file history.
+
+### Generated parser and runtime notices
+
+The reference `parser.c` has SHA-256
+`e7f728593034bae78a18b641ea5d09683d17edc92e9080b9057ca2374b46207f`;
+`parser.h` has
+`5aec91db57484cc944f974a0a6704c6e7c08a00ae2f9305ab9eb99fd501c3b52`.
+Both identify GNU Bison 3.8.2 and preserve the explicit special exception.
+The [Bison notice](../third_party/zmac/COPYING.bison) now also accompanies
+binary and prepared-source packages. It contains the original generated
+notice, exception and complete GPL version 3 text from the pinned release.
+The generated assembler parser is the larger work described by the
+exception; it is not itself a parser generator using the skeleton as its
+parser skeleton. This addresses Bison's contribution and leaves the grammar
+authors' terms as the separate unresolved question. The GPL Bison
+executable is a build prerequisite, not a packaged executable. The
+[GNU manual](https://www.gnu.org/software/bison/manual/html_node/Conditions.html)
+also distinguishes generated parsers from Bison itself.
+
+`zmac.mjs` and `zmac.wasm` come from the prepared parser, `mio.c` and
+`zi80dis.cpp` plus the Emscripten SDK. The original public pair is exactly:
+
+| File | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `zmac.mjs` | 66,681 | `d73bb84578f4d2e79f80e6898ef9ec02af68961faa4576c5cbb0eb58bb6a287e` |
+| `zmac.wasm` | 161,016 | `20ce76255ce66c67ccd62412443caa34e348761751d6fd639c63836359236e62` |
+
+The existing package retains the following actual SDK notice files. Each
+was compared byte-for-byte with Emscripten
+[`a1fe3902bf73a3802eae0357d273d0e37ea79898`](https://github.com/emscripten-core/emscripten/tree/a1fe3902bf73a3802eae0357d273d0e37ea79898)
+(3.1.64); full source paths/hashes are in
+[evidence-sources.json](../reports/d01-zmac-20261130/evidence-sources.json).
+
+| Packaged notice | SDK contribution/terms recorded by that notice |
+| --- | --- |
+| `COPYING.emscripten` | Emscripten glue/runtime, MIT or NCSA; includes the MIT notice for Node-derived path code |
+| `COPYING.musl` | C library, overall MIT notice plus named third-party portions and header/CRT permissions |
+| `COPYING.compiler-rt` | LLVM compiler runtime, Apache-2.0 with LLVM exceptions and legacy notices |
+| `COPYING.libcxx` | C++ library, Apache-2.0 with LLVM exceptions and legacy notices |
+| `COPYING.libcxxabi` | C++ ABI library, Apache-2.0 with LLVM exceptions and legacy notices |
+
+This maps the exact assembler files to component notices. It does not
+claim every object in a linked SDK runtime has been independently traced
+to its individual source notice. That remaining wider closure is D03.
+The Cowgol compiler stages, adapters and CP/M runtime inputs retain
+`COPYING` and applicable `COPYING.brickwright`; their package records are
+explicitly distinguished from assembler implementation. Assembled user
+programs contain the program/runtime inputs, not the zmac implementation;
+their own source and runtime provenance still applies.
+
+## Distribution disposition and package repair
+
+The original public ZIP is retained unchanged at
+[`reports/wasm-cpm-board-20261130/cowgol-cpm-wasm-tools.zip`](../reports/wasm-cpm-board-20261130/cowgol-cpm-wasm-tools.zip),
+SHA-256 `40814bd7bcc7506ab975dbefda1569e2d84c50fb2fb02b0a5f558e9eb95abb67`.
+It includes the 1999 notice and generated parser exception, but omits the
+same-release CC0 evidence and a standalone Bison notice. It does **not**
+establish satisfaction of the user's requirement for known permissive
+terms throughout the default payload. Neither that finding nor the notice
+repair declares its historical distribution unlawful.
+
+New packages add these three required, hash-manifested files to both the
+binary directory and prepared-source archive:
+
+- `NOTICE.zmac`: original credits, exact 2019 CC0 footer, source identities,
+  observed grants and unresolved earlier-author authority.
+- `COPYING.zmac-CC0`: the complete unmodified legal code, copied from the
+  Creative Commons repository at an immutable revision.
+- `COPYING.bison`: the generated-parser notice/exception and complete GPL
+  version 3 text, distinct from the assembler grammar's disposition.
+
+The source checkout calls the CC0 file
+[`COPYING.cc0`](../third_party/zmac/COPYING.cc0). The
+[component notice](../third_party/zmac/NOTICE.zmac) identifies both names.
+The package schema stays at version 1. Its revision-specific required file
+set grows by three files; the standalone rebuilder copies them exactly and
+the verifier rejects omitted or mismatched copies, even if an attacker
+updates the outer hashes/manifests. Verify a historical artifact with its
+producing revision's contract; a missing-notice historical package is
+intentionally rejected by the new contract.
+
+The production route remains available during the transition. Adding
+notices is not a new approval for a default permissive-only payload:
+earlier-author authority remains unresolved, including the specifically
+credited `mio` code and historical grammar/documentation. The preferred
+route remains A01/A02 for an owned 8080 assembler and A03 for an independent
+or adequately licensed Z80 route, preserving syntax, diagnostics, symbol
+layout validation and machine qualification before removing zmac.
+
+A retained-zmac alternative would require an explicit policy decision,
+documented applicable permissions/authority for the uncertain parts,
+preserved original notices and exception, D03 runtime closure, and the same
+native/WASM/browser/reference/negative-test qualification gates. The CC0
+record makes that alternative meaningful, but this inventory does not
+choose it or mark the replacement work obsolete.
 
 No rights holders were contacted for this review. A follow-up agent can
 review and document public evidence without contacting anyone; sending

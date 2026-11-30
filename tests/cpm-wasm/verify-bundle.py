@@ -11,11 +11,12 @@ import tarfile
 TOOLS = ("cowfe-16bit", "cowbe-z80", "cowbe-8080", "cowlink-ncpmz", "cowlink-ncpm", "zmac")
 FILES = {f"{tool}.{suffix}" for tool in TOOLS for suffix in ("mjs", "wasm")} | {
     "cowgol-cpm.mjs", "board-host.mjs", "runtime.json", "COPYING", "COPYING.brickwright",
-    "COPYING.zmac", "COPYING.emscripten", "COPYING.musl", "COPYING.compiler-rt",
+    "COPYING.zmac", "NOTICE.zmac", "COPYING.zmac-CC0", "COPYING.bison",
+    "COPYING.emscripten", "COPYING.musl", "COPYING.compiler-rt",
     "COPYING.libcxx", "COPYING.libcxxabi", "sources.tar.gz",
 }
 COPIED = {name for name in FILES if name.startswith("COPYING")} | {
-    "cowgol-cpm.mjs", "board-host.mjs", "runtime.json"}
+    "NOTICE.zmac", "cowgol-cpm.mjs", "board-host.mjs", "runtime.json"}
 GENERATED = COPIED | {f"{tool}.c" for tool in TOOLS if tool != "zmac"} | {
     "cowgol.h", "mio.c", "mio.h", "parser.c", "parser.h", "zi80dis.cpp", "zi80dis.h",
     "rebuild.py", "build.json",
