@@ -140,6 +140,19 @@ status is still a completed command and must be checked by the caller.
 | `args` | Array of strings without NUL; default empty. No executable name is synthesized. |
 | `env` | Object of string values; names are nonempty and contain neither `=` nor NUL. Default empty. |
 | `brickwright` | Object of synchronous callbacks using short names, such as `digital_write` and `canvas_text`. Every callback imported by the program is required. |
+| `maxOutputBytes` | Combined stdout/stderr bytes plus UTF-8 bytes delivered to text callbacks. Default 1,048,576 (1 MiB); zero permits only empty writes/text. |
+| `maxCallbackCalls` | Total typed Brickwright calls, including numeric/drawing calls. Default 100,000. Zero permits no callback calls. |
+
+Both resource limits accept finite integer values from 0 to 4,294,967,295.
+Exceeding a limit throws `CowgolResourceLimitError` with code
+`COWGOL_RESOURCE_LIMIT` and `resource`, `limit`, `used`, and `requested`
+fields. The offending write/callback is not published. Console buffers from
+an unsuccessful command are not returned; earlier synchronous callback side
+effects belong to the embedding application's worker-local state. The quota
+counts bytes, including invalid UTF-8 console bytes, rather than characters.
+Text callbacks count their original guest UTF-8 bytes before decoding. Tiny
+console writes are coalesced, and validated iovec tables use bounded typed
+storage instead of allocating one JavaScript object per entry.
 
 The existing application build driver deliberately uses `--no-args`; providing
 `args` to the runner does not change that compiled program contract. The host
@@ -169,12 +182,80 @@ complete function types, or internal start sections, so the runner does not
 replace that binary validation. Imports called during instantiation are
 rejected; a pure internal start section cannot be detected through reflection.
 
-Execution is synchronous after module loading, including `delay`. The runner
-has no execution deadline or output quota. Put long-running commands and
-compilation in dedicated workers when the UI must stay responsive. Terminate
-the worker to cancel an unbounded run; a timer on the same executing thread
-cannot interrupt it. Worker callbacks run inside the worker; asynchronous RPC
-to a page is not supplied by this ABI.
+Execution is synchronous after module loading, including `delay`. The direct
+runner bounds output and callback count, but an internal loop can still run
+forever. Put such commands in dedicated workers when the UI must stay
+responsive: a timer on the executing thread cannot interrupt a synchronous
+guest or delay callback. Worker callbacks run inside the worker; asynchronous
+RPC to a page is not supplied by this ABI.
+
+### Owned worker execution
+
+Both application bundles also ship `application-worker.mjs`. It exports
+`createCowgolWorkerRunner` for the parent and `createCowgolWorkerHandler` for
+a worker entry point. The module uses the same protocol in browsers and Node;
+the application supplies the platform's Worker constructor/transport.
+
+A minimal browser `command-worker.mjs` is:
+
+```js
+import { createCowgolWorkerHandler } from './wasm32-wasi/application-worker.mjs';
+const handle = createCowgolWorkerHandler({ postMessage: value => self.postMessage(value) });
+self.onmessage = event => handle(event.data);
+```
+
+The parent creates an owner and can reuse it for independent commands:
+
+```js
+import { createCowgolWorkerRunner } from './wasm32-wasi/application-worker.mjs';
+const runner = createCowgolWorkerRunner({
+  createWorker: () => new Worker(new URL('./command-worker.mjs', import.meta.url), { type: 'module' }),
+  timeoutMs: 10000,
+});
+const abort = new AbortController();
+const result = await runner.run(wasmBytes, {
+  stdin: 'buffered input\n', maxOutputBytes: 65536, signal: abort.signal,
+});
+// For an active run, use abort.abort() or runner.cancel().
+// On unmount/disposal, runner.dispose() also prevents future requests.
+```
+
+For Node, the entry point binds the same handler to `parentPort`:
+
+```js
+import { parentPort } from 'node:worker_threads';
+import { createCowgolWorkerHandler } from './wasm32-wasi/application-worker.mjs';
+const handle = createCowgolWorkerHandler({ postMessage: value => parentPort.postMessage(value) });
+parentPort.on('message', handle);
+```
+
+The Node parent supplies `createWorker: () => new Worker(workerURL)` using
+`Worker` from `node:worker_threads`. Source bytes/views, compiled modules,
+stdin, args, environment and limits use the direct runner's contract. Shared
+source/stdin views are copied by the parent before asynchronous worker
+startup. The worker handler accepts one request only, and the runner creates
+a fresh worker for every run. When selecting a runtime with a dynamic import,
+install the worker's message listener before awaiting it and queue messages
+through the import promise, so early requests are retained.
+
+Typed callbacks are created inside each worker by a synchronous
+`createCallbacks(context)` factory passed to its handler. A run's optional
+`context` supplies structured-cloneable callback configuration; callback
+functions cannot be passed from the parent. Shared buffers inside custom
+context remain shared by the caller's choice. Keep UI messages and callback
+state tied to the active request if adding an application-specific channel.
+The supplied protocol returns a completed result/error and does not stream
+partial output or implement callback RPC.
+
+The parent-side deadline defaults to 10 seconds, covers startup and execution,
+and can be overridden per request with `timeoutMs` (1…2,147,483,647 ms).
+Cancellation rejects with `AbortError`/`COWGOL_CANCELLED`; a deadline rejects
+with `TimeoutError`/`COWGOL_TIMEOUT`. Both terminate the worker. Starting a new
+run cancels the previous one; disposing cancels it and rejects future runs.
+Cancellation still suppresses results while Node's asynchronous termination
+is completing. A pre-aborted signal creates no worker. Traps retain their
+WebAssembly error class, resource failures retain their metadata, and nonzero
+guest exit statuses remain completed command results for the caller to check.
 
 ### Host qualification without an SDK
 

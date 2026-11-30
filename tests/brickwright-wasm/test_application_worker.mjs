@@ -4,14 +4,21 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { Worker } from 'node:worker_threads';
 import { EventEmitter } from 'node:events';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { consoleOutput, expectedEvents } from './application-scenarios.mjs';
-import { createCowgolWorkerRunner } from '../../rt/cgen-wasm/application-worker.mjs';
 import { qualifyManagedWorkers } from './application-managed-scenarios.mjs';
 import { command, textCommand, wasi, i32, words, equal32, emit } from './application-fixtures.mjs';
 
+const runtimeUrl = process.env.COWGOL_APPLICATION_RUNTIME_ROOT
+  ? pathToFileURL(resolve(process.env.COWGOL_APPLICATION_RUNTIME_ROOT, 'application-worker.mjs')).href
+  : new URL('../../rt/cgen-wasm/application-worker.mjs', import.meta.url).href;
+const { createCowgolWorkerRunner } = await import(runtimeUrl);
+const managedWorker = () => new Worker(new URL('./application-managed-node-worker.mjs', import.meta.url), { workerData: { runtimeUrl } });
+
 test('owned workers bound output, deadlines and cancellation with fresh recovery', { timeout: 20000 }, async () => {
   const receipt = await qualifyManagedWorkers(createCowgolWorkerRunner, onEntered => {
-    const worker = new Worker(new URL('./application-managed-node-worker.mjs', import.meta.url));
+    const worker = managedWorker();
     worker.on('message', data => { if (data.entered) onEntered(); });
     return worker;
   });
@@ -23,7 +30,7 @@ test('worker transport failures and traps reject without leaking state', async (
   let workers = 0;
   const runner = createCowgolWorkerRunner({ createWorker() {
     workers++;
-    return new Worker(new URL('./application-managed-node-worker.mjs', import.meta.url));
+    return managedWorker();
   } });
   try {
     for (const timeoutMs of [0, -1, 1.5, Infinity, 2147483648]) {
@@ -77,8 +84,7 @@ test('managed workers snapshot shared source and stdin before asynchronous start
   ], { segments: [[32, words(256, 3)]] });
   const source = new Uint8Array(new SharedArrayBuffer(bytes.length)); source.set(bytes);
   const input = new Uint8Array(new SharedArrayBuffer(3)); input.set([111, 108, 100]);
-  const runner = createCowgolWorkerRunner({ createWorker: () =>
-    new Worker(new URL('./application-managed-node-worker.mjs', import.meta.url)) });
+  const runner = createCowgolWorkerRunner({ createWorker: managedWorker });
   try {
     const pending = runner.run(source, { stdin: input });
     source.fill(0); input.fill(0);

@@ -1,7 +1,6 @@
-import { parentPort } from 'node:worker_threads';
-import { createCowgolWorkerHandler } from '../../rt/cgen-wasm/application-worker.mjs';
+import { parentPort, workerData } from 'node:worker_threads';
 
-const handle = createCowgolWorkerHandler({
+const handler = import(workerData?.runtimeUrl || '../../rt/cgen-wasm/application-worker.mjs').then(({ createCowgolWorkerHandler }) => createCowgolWorkerHandler({
   postMessage: message => parentPort.postMessage(message),
   createCallbacks(context) {
     let pins = 0;
@@ -12,5 +11,5 @@ const handle = createCowgolWorkerHandler({
       print_text(text) { if (text !== context?.expectedText) throw new Error('unexpected worker text'); },
     };
   },
-});
-parentPort.on('message', handle);
+}));
+parentPort.on('message', data => handler.then(handle => handle(data)));

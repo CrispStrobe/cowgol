@@ -1,6 +1,7 @@
 const runtime = new URL(self.location.href).searchParams.get('runtime');
-const { createCowgolWorkerHandler } = await import(runtime || '../../rt/cgen-wasm/application-worker.mjs');
-const handle = createCowgolWorkerHandler({
+// Install the listener synchronously: top-level await before onmessage loses
+// requests delivered while a dynamically selected packaged runtime is loading.
+const handler = import(runtime || '../../rt/cgen-wasm/application-worker.mjs').then(({ createCowgolWorkerHandler }) => createCowgolWorkerHandler({
   postMessage: message => self.postMessage(message),
   createCallbacks(context) {
     let pins = 0;
@@ -11,5 +12,5 @@ const handle = createCowgolWorkerHandler({
       print_text(text) { if (text !== context?.expectedText) throw new Error('unexpected worker text'); },
     };
   },
-});
-self.onmessage = event => handle(event.data);
+}));
+self.onmessage = event => handler.then(handle => handle(event.data));
