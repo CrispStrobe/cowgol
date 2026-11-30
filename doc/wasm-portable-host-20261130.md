@@ -76,24 +76,42 @@ browser binary was available. Remote CI supplies those missing environments.
 ## Remote qualification
 
 The fresh-application job in
-[run 46423177168](https://github.com/CrispStrobe/cowgol/actions/runs/46423177168)
-passed at code revision `030216158d81875bbec83454c6f6cf4864e8219d`.
+[run 46424332871](https://github.com/CrispStrobe/cowgol/actions/runs/46424332871)
+passed at code revision `48487ef705702433997d0d231bf1ed0fa9fbc4b7`.
 It built both applications with pinned Emscripten 3.1.64, verified all three
 declared files in each target, and passed six portable executions plus two
 independent Node WASI runs using the packaged host.
 
 The resulting [application bundles](../reports/wasm-portable-host-20261130/application-bundles.zip)
-are retained in Git. The original 15,277-byte Actions archive has SHA-256
-`aa78e3371dba939e4040fc6d8459d299d0013ea095e5fc92f6b736f31e183895`.
+are retained in Git. The original 15,278-byte Actions archive has SHA-256
+`6567eb67bc44b2cf4da22bbd848030381991c8cfcd94a9952fa217ab5898ff3a`.
 After downloading it, all eight archive members and both target manifests
 were checked, both packaged hosts matched the source, and the six-plus-two
 execution comparison passed again locally. The
 [verification receipt](../reports/wasm-portable-host-20261130/verification.json)
 records each member's hash and size, producer identity, and local results.
 
-WebKit 26.5 also passed both applications in a page and a worker, with six
-runs in each context, responsive parent execution, infinite-worker termination,
-and successful fresh-worker recovery.
+The [CI receipt](../reports/wasm-portable-host-20261130/ci.json) records the
+observed jobs and artifact identities. Results at this checkpoint are:
+
+| Remote job | Result |
+| --- | --- |
+| Pinned Emscripten application bundles | Passed |
+| Node 22 on Ubuntu 24.04 | 49 tests passed; six portable and two independent WASI runs passed |
+| Node 22 on Windows | 49 tests passed; six portable and two independent WASI runs passed |
+| Node 22 on macOS | Queued, awaiting a runner |
+| Chromium 151.0.7922.34 on Linux | Page, worker, cancellation, and recovery passed |
+| Firefox 153.0 on Linux | Page, worker, cancellation, and recovery passed |
+| WebKit 26.5 on Linux | Page, worker, cancellation, and recovery passed |
+
+Each browser executes both real applications six times in a page and six
+times in a dedicated worker. Exact output and all 32 callback events agree,
+the parent stays responsive while another guest loops, worker termination
+succeeds, and a fresh worker passes. Individual receipts are retained for
+[Chromium](../reports/wasm-portable-host-20261130/chromium.json),
+[Firefox](../reports/wasm-portable-host-20261130/firefox.json), and
+[WebKit](../reports/wasm-portable-host-20261130/webkit.json). These are Linux
+browser-engine results, not mobile-device or Safari-on-macOS qualification.
 
 The initial Windows job passed all 49 runtime/worker tests, then exposed a
 checkout preservation issue: `core.autocrlf` changed the archived 1,301-byte
@@ -102,8 +120,8 @@ The new `.gitattributes` rules disable text conversion for archived fixtures
 and evidence. A local `checkout-index` probe with `core.autocrlf=true`
 reproduced the failure before the rule and retained the exact original bytes
 afterward. The [regression receipt](../reports/wasm-portable-host-20261130/windows-checkout-regression.json)
-records the failing job and both sizes. The corrected full matrix is being
-rerun; remaining remote results are pending at this checkpoint.
+records the failing job, both sizes, and the successful corrected Windows
+job `141867297702`. No manifest oracle was relaxed.
 
 ## Reproduction
 
@@ -132,6 +150,12 @@ recovery. A passing configuration is reported only after execution is observed.
   executable ABI tests, original application fixtures, and artifact catalog.
 - `21730fc3f2a97d7a68d3a6805f466056e34e7854`: reviewed host, full local
   qualification, worker/browser harnesses, documentation, and platform matrix.
+- `27feebfa43397c63841d7f33b47c07b896cb70e6`: fresh application-build CI.
+- `030216158d81875bbec83454c6f6cf4864e8219d`: build-input trigger coverage.
+- `2096c4fe3af55d451fd64304820f3f1e5e400b12`: first fresh bundle and verified
+  execution evidence preserved in Git.
+- `48487ef705702433997d0d231bf1ed0fa9fbc4b7`: exact-byte Windows checkout fix
+  and recorded regression; runtime and test code are unchanged.
 
 Later commits retain the review corrections, broader qualification, and
 observed CI results. All checkpoints extend the work branch without rebasing

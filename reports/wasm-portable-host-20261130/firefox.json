@@ -1,0 +1,13 @@
+{
+  "browser": "firefox",
+  "version": "153.0",
+  "artifactRoot": "tests/brickwright-wasm/fixtures/cowgol-applications",
+  "host": "rt/cgen-wasm/application-host.mjs",
+  "programs": 2,
+  "pageRuns": 6,
+  "workerRuns": 6,
+  "callbackEvents": 32,
+  "mainThreadResponsive": true,
+  "infiniteWorkerTerminated": true,
+  "freshWorkerPassed": true
+}

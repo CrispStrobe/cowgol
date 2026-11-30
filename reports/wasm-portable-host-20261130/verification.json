@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "qualifiedCommit": "030216158d81875bbec83454c6f6cf4864e8219d",
+  "qualifiedCommit": "48487ef705702433997d0d231bf1ed0fa9fbc4b7",
   "workflowRun": {
-    "id": 46423177168,
-    "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46423177168"
+    "id": 46424332871,
+    "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46424332871"
   },
   "artifact": {
-    "id": 15379433092,
+    "id": 15381510147,
     "name": "cowgol-wasm-applications-with-host",
-    "file": "application-bundles.zip",
-    "size": 15277,
-    "sha256": "aa78e3371dba939e4040fc6d8459d299d0013ea095e5fc92f6b736f31e183895",
-    "sourceCommit": "030216158d81875bbec83454c6f6cf4864e8219d"
+    "size": 15278,
+    "sha256": "6567eb67bc44b2cf4da22bbd848030381991c8cfcd94a9952fa217ab5898ff3a",
+    "sourceCommit": "48487ef705702433997d0d231bf1ed0fa9fbc4b7",
+    "file": "application-bundles.zip"
   },
   "manifests": {
     "wasm32-wasi": {
@@ -20,7 +20,7 @@
       "buildPath": "brickwright/wasm32-wasi",
       "source": "examples/brickwright/embedded-console.cow",
       "profile": "wasi",
-      "sourceCommit": "030216158d81875bbec83454c6f6cf4864e8219d",
+      "sourceCommit": "48487ef705702433997d0d231bf1ed0fa9fbc4b7",
       "files": [
         {
           "path": "program.wasm",
@@ -45,7 +45,7 @@
       "buildPath": "brickwright/wasm32-brickwright",
       "source": "examples/brickwright/canvas-circuit.cow",
       "profile": "brickwright",
-      "sourceCommit": "030216158d81875bbec83454c6f6cf4864e8219d",
+      "sourceCommit": "48487ef705702433997d0d231bf1ed0fa9fbc4b7",
       "files": [
         {
           "path": "program.wasm",
@@ -79,7 +79,7 @@
     {
       "path": "wasm32-brickwright/manifest.json",
       "size": 712,
-      "sha256": "c78610ba0744cf4ff72980502afc82bd53092f3eecca6934d64a42b287f86617"
+      "sha256": "227f831e28186a07b87c391298ee016e7cb50cd21b945149cfb16a6c9211293d"
     },
     {
       "path": "wasm32-brickwright/program.wasm",
@@ -99,7 +99,7 @@
     {
       "path": "wasm32-wasi/manifest.json",
       "size": 693,
-      "sha256": "0c873eca8373e98676f0526f0216e3358f197f43a28aea204c1e46b1e2f92e71"
+      "sha256": "85aec4bd9572e46f95e9efa53dc8fa2a96b430ce7afbcba78f0436130d0b2c62"
     },
     {
       "path": "wasm32-wasi/program.wasm",
@@ -124,7 +124,8 @@
     "brickwrightEvents": 32,
     "brickwrightDistinctCallbacks": 28,
     "memorySize": 16777216,
-    "freshPackagedHostsEqualSource": true
+    "freshPackagedHostsEqualSource": true,
+    "freshImagesEqualOriginalFixtures": true
   },
   "scope": {
     "compiler": "checked-in-cgen-bootstrap followed by pinned Emscripten 3.1.64",
@@ -132,5 +133,46 @@
     "applicationAbi": "synchronous WASI Preview 1 console plus explicit Brickwright callbacks",
     "arbitraryModuleBinaryValidator": false,
     "executionAndOutputQuotas": false
+  },
+  "browserReceipts": {
+    "chromium": {
+      "browser": "chromium",
+      "version": "151.0.7922.34",
+      "artifactRoot": "tests/brickwright-wasm/fixtures/cowgol-applications",
+      "host": "rt/cgen-wasm/application-host.mjs",
+      "programs": 2,
+      "pageRuns": 6,
+      "workerRuns": 6,
+      "callbackEvents": 32,
+      "mainThreadResponsive": true,
+      "infiniteWorkerTerminated": true,
+      "freshWorkerPassed": true
+    },
+    "firefox": {
+      "browser": "firefox",
+      "version": "153.0",
+      "artifactRoot": "tests/brickwright-wasm/fixtures/cowgol-applications",
+      "host": "rt/cgen-wasm/application-host.mjs",
+      "programs": 2,
+      "pageRuns": 6,
+      "workerRuns": 6,
+      "callbackEvents": 32,
+      "mainThreadResponsive": true,
+      "infiniteWorkerTerminated": true,
+      "freshWorkerPassed": true
+    },
+    "webkit": {
+      "browser": "webkit",
+      "version": "26.5",
+      "artifactRoot": "tests/brickwright-wasm/fixtures/cowgol-applications",
+      "host": "rt/cgen-wasm/application-host.mjs",
+      "programs": 2,
+      "pageRuns": 6,
+      "workerRuns": 6,
+      "callbackEvents": 32,
+      "mainThreadResponsive": true,
+      "infiniteWorkerTerminated": true,
+      "freshWorkerPassed": true
+    }
   }
 }
