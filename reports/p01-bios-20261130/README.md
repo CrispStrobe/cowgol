@@ -64,6 +64,7 @@ worktree using Emscripten 3.1.64, SDK commit
 | Package corruption controls | 4 passed, zero skipped |
 | Upstream serial/VDP vector tests | 4 passed, zero skipped |
 | Node 24.22.3, Linux x64 | 19 main + 19 worker compiler executions; receipts equal |
+| Node 22.16.0, Linux x64 | 19 main + 19 worker compiler executions; receipts equal |
 | Chromium 151.0.7922.34, Linux | 20 page + 20 worker compiler executions; receipts equal |
 | Firefox 153.0, Linux | 20 page + 20 worker compiler executions; receipts equal |
 | WebKit 26.5, Linux | 20 page + 20 worker compiler executions; receipts equal |
@@ -78,7 +79,7 @@ Machine-readable evidence:
 [summary and initial failed attempts](local-summary.json),
 [package manifest](package-manifest.json), [native references](native-manifest.json),
 [reconstruction](source-rebuild.json), [boundary log](host-boundaries.log),
-[Node](local-node.json), [Chromium](local-chromium.json),
+[Node 24](local-node.json), [Node 22](local-node22.json), [Chromium](local-chromium.json),
 [Firefox](local-firefox.json), [WebKit](local-webkit.json).
 
 Local WebKit needed the existing workspace `libGLESv2` directory on
@@ -89,8 +90,9 @@ The exact environment and unsuccessful initial attempts remain in the summary.
 
 ## Remaining qualification
 
-These are local Linux results. Node 24 does not establish the hosted Node 22
-contract, and Linux WebKit does not establish Safari/macOS execution. The
+These are local Linux results, including the selected Node 22 major version.
+They do not establish Windows/macOS execution, and Linux WebKit does not
+establish Safari/macOS execution. The
 seven-job hosted workflow must pass against the repaired pin, including
 Windows and macOS Node 22, before P01 is marked fully complete. At the local
 evidence checkpoint those hosted jobs were still queued; queued results are
