@@ -24,6 +24,8 @@ node tests/cpmemu-wasm/replay-node.mjs /path/to/bundle /path/to/fixtures/manifes
 
 | Files | Meaning |
 |---|---|
+| `ci-integration.json` | Final merged-head PR snapshot: at 16:27:30 CET, 13 passed, 21 queued, one running; no failures |
+| `fresh-build-ci.json` | Fresh CP/M build at final merged source `f9fa79e4`, clean provenance and all 55 replays |
 | `ci-public-cpm.json` | Complete seven-job public CP/M matrix, including job and step conclusions |
 | `ci-application-host.json` | Complete seven-job existing application-host matrix |
 | `prior-application-host-completed.json` | Original seven-job portable-host run after its queued macOS job completed |
@@ -34,6 +36,8 @@ node tests/cpmemu-wasm/replay-node.mjs /path/to/bundle /path/to/fixtures/manifes
 | `application-host-*.json` | Previous portable host's genuine Cowgol page/worker executions and cancellation |
 | `avr-uart-budget-regression.json` | Same-image Uno/Nano/Mega budget reproductions, exact completion and 47 full-suite passes |
 | `compiler-6502-regression.json` | Three pre-fix reproductions, six exact focused runs and 138 full BBC suite passes |
+| `compiler-ci.json` | Successful 8,698-task full compiler build at final implementation `398728f0` |
+| `eater6502-ci-before-avr-budget.json` | Eleven successful actual Eater ROM tests at compiler-equivalent `003d46a4` |
 | `compiler-ci-before-avr-budget.json` | Successful 8,698-task full compiler build at `003d46a4`, including bootstrap and native regressions |
 | `darwin-cache-ci.json` | Native clang file-cache tests and portable replays on macOS Intel at `003d46a4` |
 | `source-reproducibility.json` | Reconstruction from the shipped archive; all nine payloads byte-identical |
@@ -55,3 +59,15 @@ controls whose independent oracles intentionally reject their results.
 
 The report records the separate full-compiler integration gate; successful
 runtime receipts do not conceal or replace a compiler-build failure.
+
+## Final integration state
+
+PR #18 merged at `f9fa79e4b0d581cf876506866c76deddf251a880`, whose tree equals
+reviewed head `398728f0fcac6ee530a2bba4db8e3116cd10d397`. The final snapshot
+records 11 PR workflows and 35 created jobs at **30 November 2026, 16:27:30 CET**
+(15:27:30 UTC): 13 passed, 21 queued, one running, none failed/canceled/skipped.
+The embedded-board planner was queued, so its later matrix children are not
+included in the count. The AVR rerun and latest macOS native-cache job remained
+queued. Prior-head and local qualifications retain their own source/tool
+identities. All workflow runs were left active. Post-merge push workflows are
+outside this PR snapshot. This evidence publication changes reports only.

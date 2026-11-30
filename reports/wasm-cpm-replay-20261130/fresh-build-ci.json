@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 1,
+  "kind": "cowgol-cpmemu-fresh-build-ci",
+  "observedAt": "2026-11-30 15:27:30 UTC",
+  "repository": "CrispStrobe/cowgol",
+  "pullRequest": 18,
+  "runId": 46445411828,
+  "headSha": "398728f0fcac6ee530a2bba4db8e3116cd10d397",
+  "mergedCommit": "f9fa79e4b0d581cf876506866c76deddf251a880",
+  "sourceIdentities": [
+    {
+      "sha": "398728f0fcac6ee530a2bba4db8e3116cd10d397",
+      "tree": "79dad70e0e7c5ad07883776d35e982a94462cdb1",
+      "parents": [
+        "003d46a411ceb84c413999a129083337cb60ba0c"
+      ]
+    },
+    {
+      "sha": "f9fa79e4b0d581cf876506866c76deddf251a880",
+      "tree": "79dad70e0e7c5ad07883776d35e982a94462cdb1",
+      "parents": [
+        "a132731ca1d34c9daea3b0a2484f00f75cdf0cae",
+        "398728f0fcac6ee530a2bba4db8e3116cd10d397"
+      ]
+    }
+  ],
+  "sourceTreeIdentical": true,
+  "job": {
+    "id": 141941396357,
+    "name": "Fresh SDK build and native comparison",
+    "status": "completed",
+    "conclusion": "success",
+    "createdAt": "2026-11-30T15:01:08Z",
+    "startedAt": "2026-11-30T15:11:34Z",
+    "completedAt": "2026-11-30T15:12:58Z",
+    "runnerName": "GitHub Actions 1000525726",
+    "runnerGroupName": "GitHub Actions",
+    "labels": [
+      "ubuntu-24.04"
+    ],
+    "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46445411828/job/141941396357",
+    "steps": [
+      {
+        "number": 1,
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T15:11:35Z",
+        "completedAt": "2026-11-30T15:11:36Z"
+      },
+      {
+        "number": 2,
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T15:11:36Z",
+        "completedAt": "2026-11-30T15:11:40Z"
+      },
+      {
+        "number": 3,
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T15:11:40Z",
+        "completedAt": "2026-11-30T15:11:41Z"
+      },
+      {
+        "number": 4,
+        "name": "Run actions/setup-node@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T15:11:41Z",
+        "completedAt": "2026-11-30T15:11:44Z"
+      },
+      {
+        "number": 5,
+        "name": "Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T15:11:44Z",
+        "completedAt": "2026-11-30T15:11:44Z"
+      },
+      {
+        "number": 6,
+        "name": "Install native tools and the pinned SDK",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T15:11:44Z",
+        "completedAt": "2026-11-30T15:12:23Z"
+      },
+      {
+        "number": 7,
+        "name": "Build the emulator and complete corresponding source package",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T15:12:23Z",
+        "completedAt": "2026-11-30T15:12:49Z"
+      },
+      {
+        "number": 8,
+        "name": "Verify native boundary behavior and output preservation",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T15:12:49Z",
+        "completedAt": "2026-11-30T15:12:51Z"
+      },
+      {
+        "number": 9,
+        "name": "Generate exact public reference cases and replay through WASM",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T15:12:51Z",
+        "completedAt": "2026-11-30T15:12:52Z"
+      },
+      {
+        "number": 10,
+        "name": "Run actions/upload-artifact@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T15:12:52Z",
+        "completedAt": "2026-11-30T15:12:54Z"
+      },
+      {
+        "number": 11,
+        "name": "Run actions/upload-artifact@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T15:12:54Z",
+        "completedAt": "2026-11-30T15:12:55Z"
+      },
+      {
+        "number": 12,
+        "name": "Run actions/upload-artifact@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T15:12:55Z",
+        "completedAt": "2026-11-30T15:12:56Z"
+      },
+      {
+        "number": 21,
+        "name": "Post Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T15:12:56Z",
+        "completedAt": "2026-11-30T15:12:56Z"
+      },
+      {
+        "number": 22,
+        "name": "Post Run actions/setup-node@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T15:12:56Z",
+        "completedAt": "2026-11-30T15:12:56Z"
+      },
+      {
+        "number": 23,
+        "name": "Post Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T15:12:56Z",
+        "completedAt": "2026-11-30T15:12:56Z"
+      },
+      {
+        "number": 24,
+        "name": "Post Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T15:12:56Z",
+        "completedAt": "2026-11-30T15:12:57Z"
+      },
+      {
+        "number": 25,
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T15:12:57Z",
+        "completedAt": "2026-11-30T15:12:57Z"
+      }
+    ]
+  },
+  "bundleVerification": {
+    "sourceCommit": "f9fa79e4b0d581cf876506866c76deddf251a880",
+    "sourceDirty": false,
+    "sourceChangedDuringBuild": false,
+    "filesVerified": 9,
+    "sourceFilesVerified": 58,
+    "archiveMembersVerified": 62,
+    "sourceCheckoutVerified": false,
+    "compilerVersion": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.64 (a1fe3902bf73a3802eae0357d273d0e37ea79898)"
+  },
+  "nativeTests": {
+    "fileCache": {
+      "tests": 12,
+      "passed": 12,
+      "failed": 0
+    },
+    "bdosFiles": {
+      "tests": 29,
+      "passed": 29,
+      "failed": 0
+    },
+    "memoryAndLoaderBoundaries": {
+      "tests": 29,
+      "passed": 29,
+      "failed": 0
+    },
+    "buildAndOutputPreservation": {
+      "tests": 5,
+      "passed": 5,
+      "failed": 0
+    }
+  },
+  "nodeTests": {
+    "runtimeAndReplayHarness": {
+      "tests": 23,
+      "passed": 23,
+      "failed": 0
+    }
+  },
+  "publicReferenceReplay": {
+    "executions": 55,
+    "positiveCasesPassed": 55,
+    "negativeControlsDetected": 0,
+    "verifiedAssets": {
+      "count": 100,
+      "bytes": 53578
+    },
+    "allNativeReferencesMatch": true,
+    "report": "/home/runner/work/cowgol/cowgol/.obj/cpmemu-wasm-fresh.json"
+  },
+  "scope": "Completed fresh Emscripten build and native comparison job. Downstream platform and browser jobs are recorded separately in the final CI snapshot.",
+  "payloadIdentityComparison": {
+    "status": "not-assessed-across-revisions",
+    "reason": "This job log reports verification counts but does not print its nine payload hashes. The separately distributed 8a2941e4 bundle retains its original manifest and byte-rebuild evidence."
+  }
+}

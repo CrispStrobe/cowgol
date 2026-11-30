@@ -6,6 +6,13 @@ the private 33-case application replay both passed their seven-job portability
 matrices. The previous Cowgol application host also passed all seven jobs,
 including its originally queued macOS ARM64 job and a new macOS Intel run.
 
+PR #17 and follow-up PR #18 have both been merged. The implementation merge
+`f9fa79e4b0d581cf876506866c76deddf251a880` is on both `main` and `master`, with
+the same tree as reviewed head `398728f0fcac6ee530a2bba4db8e3116cd10d397`.
+The shipped runtime matrices are complete. The follow-up full compiler build
+also passed; several jobs in the broader repeated platform matrix are still
+queued. The final CI section below preserves that distinction.
+
 The preserved emulator bundle was built from
 `8a2941e497b6dd80efd124d08fef47e92a1842ae`; the API documentation checkpoint is
 `810e58a58dad4364d3a217a553fc98236843e0e9`. The private fixture checkpoint is
@@ -194,7 +201,7 @@ Its [fresh bundles](../reports/wasm-cpm-replay-20261130/application-bundles.zip)
 and browser receipts are preserved here. The original completion and ARM64
 job receipt are retained separately in this evidence directory.
 
-## Integration status
+## Integration and remaining CI
 
 The broad C/C++ build at documentation checkpoint `810e58a5` reached 8,686 of
 8,698 scheduled tasks and failed on three folding builds: `tests/folding.test.cow`
@@ -249,9 +256,30 @@ and Node 22; the remote rerun is pending. The expanded fixture retains its
 expected static-RAM refusal on ATmega168P, whose separate compact shift fixture
 executes successfully. See the [AVR budget receipt](../reports/wasm-cpm-replay-20261130/avr-uart-budget-regression.json).
 
-The Eater6502 gate also passed actual ROM compilation and execution at
-`003d46a4`, independently exercising the shared 6502 backend. Remaining platform
-checks and the AVR rerun are pending at this evidence checkpoint.
+The Eater6502 gate also passed all 11 actual ROM compilation/execution tests at
+`003d46a4`, independently exercising the shared 6502 backend. At final reviewed
+head `398728f0`, the full compiler build passed all 8,698 tasks and all 138 BBC
+fixtures again, followed by the bootstrap, console and division regressions.
+See [the final-head compiler receipt](../reports/wasm-cpm-replay-20261130/compiler-ci.json).
+
+PR #18 was merged at `f9fa79e4b0d581cf876506866c76deddf251a880` on 30 November
+2026. Its tree is exactly `79dad70e0e7c5ad07883776d35e982a94462cdb1`, identical
+to reviewed head `398728f0`. Both main and master pointed to this merge before
+the later evidence-only publication. That publication changes documentation
+and receipts only; it does not change any compiler, emulator, fixture or test.
+
+The [final CI snapshot](../reports/wasm-cpm-replay-20261130/ci-integration.json)
+records all 11 PR workflows, their jobs and steps at **30 November 2026,
+16:27:30 CET** (15:27:30 UTC). Of 35 created jobs, 13 had passed, 21 were queued
+and RP2040 was running; none had failed, been canceled or been skipped. The
+queued embedded-board planner had not created its downstream matrix, so those
+future jobs are outside the count. The snapshot includes successful final-head compiler, fresh CP/M build, Windows replay,
+C bridge and other completed gates. The remote AVR rerun and latest macOS
+cache replay were still waiting for runners at the snapshot; the already
+completed local 47-test AVR qualification and previous-head native Darwin
+qualification remain explicitly identified above. Other queued platform jobs
+are preserved as queued, not reported as passed. The workflow runs were left
+active. Separate post-merge push workflows are outside the recorded PR matrix.
 
 Private PR #11 completed **all 17 selected jobs** and was merged at
 `7f902145c5d15041a249ad2961fa31a20350c920`. Evidence-only main checkpoint

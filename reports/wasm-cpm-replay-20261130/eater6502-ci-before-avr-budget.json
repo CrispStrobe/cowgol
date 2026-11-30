@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "kind": "cowgol-eater6502-rom-ci",
+  "observedAt": "2026-11-30 14:59:55 UTC",
+  "repository": "CrispStrobe/cowgol",
+  "pullRequest": 18,
+  "runId": 46440158004,
+  "headSha": "003d46a411ceb84c413999a129083337cb60ba0c",
+  "sourceIdentities": [
+    {
+      "sha": "003d46a411ceb84c413999a129083337cb60ba0c",
+      "tree": "38a4bced64549aa76a33f22466ee1bb657c122b5",
+      "parents": [
+        "bd08ce202b70e3e84bbe5ba88247441d8af9f81a"
+      ]
+    },
+    {
+      "sha": "faadf510f428d8b7748b5e7d780d6054adb91c62",
+      "tree": "38a4bced64549aa76a33f22466ee1bb657c122b5",
+      "parents": [
+        "a132731ca1d34c9daea3b0a2484f00f75cdf0cae",
+        "003d46a411ceb84c413999a129083337cb60ba0c"
+      ]
+    }
+  ],
+  "job": {
+    "id": 141922709022,
+    "name": "eater6502-rom",
+    "status": "completed",
+    "conclusion": "success",
+    "createdAt": "2026-11-30T14:32:50Z",
+    "startedAt": "2026-11-30T14:56:30Z",
+    "completedAt": "2026-11-30T14:57:51Z",
+    "runnerName": "GitHub Actions 1000525626",
+    "labels": [
+      "ubuntu-24.04"
+    ],
+    "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46440158004/job/141922709022",
+    "steps": [
+      {
+        "number": 1,
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T14:56:31Z",
+        "completedAt": "2026-11-30T14:56:32Z"
+      },
+      {
+        "number": 2,
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T14:56:32Z",
+        "completedAt": "2026-11-30T14:56:36Z"
+      },
+      {
+        "number": 3,
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T14:56:36Z",
+        "completedAt": "2026-11-30T14:56:39Z"
+      },
+      {
+        "number": 4,
+        "name": "Run actions/setup-node@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T14:56:39Z",
+        "completedAt": "2026-11-30T14:56:43Z"
+      },
+      {
+        "number": 5,
+        "name": "Install the native 65C02 cross-compiler dependencies",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T14:56:43Z",
+        "completedAt": "2026-11-30T14:57:37Z"
+      },
+      {
+        "number": 6,
+        "name": "Compile and execute actual Eater ROMs",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T14:57:37Z",
+        "completedAt": "2026-11-30T14:57:48Z"
+      },
+      {
+        "number": 10,
+        "name": "Post Run actions/setup-node@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T14:57:48Z",
+        "completedAt": "2026-11-30T14:57:48Z"
+      },
+      {
+        "number": 11,
+        "name": "Post Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T14:57:48Z",
+        "completedAt": "2026-11-30T14:57:48Z"
+      },
+      {
+        "number": 12,
+        "name": "Post Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T14:57:48Z",
+        "completedAt": "2026-11-30T14:57:48Z"
+      },
+      {
+        "number": 13,
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T14:57:48Z",
+        "completedAt": "2026-11-30T14:57:48Z"
+      }
+    ]
+  },
+  "outcome": {
+    "tests": 11,
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "elapsedSecondsFromLog": 10.365,
+    "cases": [
+      "test_indirect_16bit_multiply_divide_and_remainder",
+      "test_interface_sentinels_in_mutable_function_tables",
+      "test_invalid_gpio_is_an_explicit_runtime_failure",
+      "test_mutable_initialised_arrays_nested_calls_and_reset_copy",
+      "test_parameter_transfer_boundaries",
+      "test_reset_vectors_serial_console_and_signed_limits",
+      "test_serial_input_and_empty_argv",
+      "test_unsupported_host_call_and_compile_error_preserve_output",
+      "test_upstream_initialisers_pointers_arithmetic_and_allocator",
+      "test_via_digital_coordinates_and_shadow_latch_toggle",
+      "test_workspace_and_initialised_data_overflow_are_refused"
+    ],
+    "upstreamFixtureIncludes": "shifts-32bit (verified from tests/test_eater6502.py at the qualified head)"
+  },
+  "logFile": "pr18-eater6502-job-141922709022-success.log"
+}
