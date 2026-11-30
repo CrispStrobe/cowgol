@@ -17,26 +17,24 @@
 static const char* fail_unlink;
 static int fail_rename;
 
-int __real_unlinkat(int dirfd, const char* pathname, int flags);
-int __wrap_unlinkat(int dirfd, const char* pathname, int flags)
+int cpmtest_unlinkat(int dirfd, const char* pathname, int flags)
 {
     if (fail_unlink && strcmp(pathname, fail_unlink) == 0)
     {
         errno = EACCES;
         return -1;
     }
-    return __real_unlinkat(dirfd, pathname, flags);
+    return unlinkat(dirfd, pathname, flags);
 }
 
-int __real_renameat(int olddirfd, const char* oldpath, int newdirfd, const char* newpath);
-int __wrap_renameat(int olddirfd, const char* oldpath, int newdirfd, const char* newpath)
+int cpmtest_renameat(int olddirfd, const char* oldpath, int newdirfd, const char* newpath)
 {
     if (fail_rename)
     {
         errno = EACCES;
         return -1;
     }
-    return __real_renameat(olddirfd, oldpath, newdirfd, newpath);
+    return renameat(olddirfd, oldpath, newdirfd, newpath);
 }
 
 void fatal(const char* format, ...)

@@ -3,7 +3,7 @@
 
 CPMEMU_FILEIO_SOURCE can select a previous fileio.c for controlled before/after
 evidence. No CPU emulator, assembler, installed z80ex library or root privileges
-are required. Linker wrappers inject only unlink/rename EACCES failures; normal
+are required. Test wrappers inject only unlink/rename EACCES failures; normal
 reads, writes, creates, deletes and renames use real temporary host files.
 """
 
@@ -30,14 +30,21 @@ class CpmemuFileCacheTests(unittest.TestCase):
         # needed by fileio.c, so provide that include layout without a library.
         shutil.copytree(ROOT / "third_party/z80ex/include", directory / "include/z80ex")
         cls.binary = directory / "fileio-probe"
-        command = shlex.split(os.environ.get("CC", "cc")) + [
+        cc = shlex.split(os.environ.get("CC", "cc")) + [
             "-std=c99", "-O2", "-I", str(directory / "include"),
-            "-I", str(ROOT / "tools/cpmemu"), str(SOURCE),
-            str(ROOT / "tests/cpmemu_fileio_probe.c"),
-            "-Wl,--wrap=unlinkat", "-Wl,--wrap=renameat", "-o", str(cls.binary)]
-        process = subprocess.run(command, capture_output=True, text=True, timeout=30)
-        if process.returncode:
-            raise RuntimeError("file API probe compilation failed:\n" + process.stdout + process.stderr)
+            "-I", str(ROOT / "tools/cpmemu")]
+        fileio = directory / "fileio.o"
+        # Redirect calls in fileio.c alone. The probe can still delegate to libc
+        # for real filesystem operations, including on Darwin's system linker.
+        commands = [
+            cc + ["-Dunlinkat=cpmtest_unlinkat", "-Drenameat=cpmtest_renameat",
+                  "-c", str(SOURCE), "-o", str(fileio)],
+            cc + [str(fileio), str(ROOT / "tests/cpmemu_fileio_probe.c"), "-o", str(cls.binary)],
+        ]
+        for command in commands:
+            process = subprocess.run(command, capture_output=True, text=True, timeout=30)
+            if process.returncode:
+                raise RuntimeError("file API probe compilation failed:\n" + process.stdout + process.stderr)
 
     def check_case(self, name):
         with tempfile.TemporaryDirectory(prefix="cpmemu file API case ") as temporary:
