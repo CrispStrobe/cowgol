@@ -1334,7 +1334,8 @@ sub CheckSetConvergence() is
     end loop;
 end sub;
 
-sub CheckForUndefinedSymbols() is
+sub CheckForUndefinedSymbols(requireResolved: uint8) is
+    var previousLine := lineno;
     lineno := 0;
     var error: uint8 := 0;
     var psymbol := &symbolTable[0];
@@ -1342,7 +1343,8 @@ sub CheckForUndefinedSymbols() is
         var symbol := [psymbol];
         while symbol != nil loop
             if (symbol.referencePass == pass) and (symbol.definitionPass != 255)
-                and ((symbol.definitionPass != pass) or (symbol.unresolved != 0)) then
+                and ((symbol.definitionPass != pass)
+                    or ((requireResolved != 0) and (symbol.unresolved != 0))) then
                 lineno := symbol.referenceLine;
                 StartError();
                 print("undefined symbol: ");
@@ -1358,6 +1360,7 @@ sub CheckForUndefinedSymbols() is
     if error != 0 then
         SimpleError("undefined symbols");
     end if;
+    lineno := previousLine;
 end sub;
 
 # With -m, named layout symbols describe addresses (or the exclusive end).
@@ -1461,9 +1464,15 @@ loop
     Pass();
     CheckSetConvergence();
     if (pass >= 2) and (labelsChanged == 0) then break; end if;
-    if pass >= 32 then SimpleError("assembly did not converge after 32 passes"); end if;
+    if pass >= 32 then
+        # Unknown layout expressions request another pass. A missing symbol
+        # is still an undefined use, whereas defined but cyclic expressions
+        # must retain the separate nonconvergence diagnostic.
+        CheckForUndefinedSymbols(0);
+        SimpleError("assembly did not converge after 32 passes");
+    end if;
 end loop;
-CheckForUndefinedSymbols();
+CheckForUndefinedSymbols(1);
 ValidateMetadataSymbols();
 if FCBOpenOut(&outputFile, outputFilename) != 0 then SimpleError("cannot open output"); end if;
 if listingFilename != nil then
@@ -1473,7 +1482,7 @@ pass := pass + 1;
 emitting := 1;
 Pass();
 CheckSetConvergence();
-CheckForUndefinedSymbols();
+CheckForUndefinedSymbols(1);
 if labelsChanged != 0 then SimpleError("assembly changed during output pass"); end if;
 ValidateMetadataSymbols();
 

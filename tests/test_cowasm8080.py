@@ -153,6 +153,26 @@ class Cowasm8080Tests(unittest.TestCase):
     def test_undefined_symbols_report_the_use_location(self):
         self.fails("nop\njmp missing\nnop", "undefined symbol: MISSING", line=3)
 
+    def test_undefined_layout_symbols_report_the_use_location(self):
+        for text, line in (("ds missing", 2),
+                           ("org missing", 2),
+                           ("if missing\ndb 42\nendif", 2),
+                           ("ds size\nsize equ missing", 3)):
+            with self.subTest(text=text):
+                self.fails(text, "undefined symbol: MISSING", line=line)
+
+    def test_forward_layout_symbols_remain_valid(self):
+        self.succeeds("ds size\ndb 42\nsize equ 3", "0000002a")
+        self.succeeds("org destination\ndb 42\ndestination equ 103h", "0000002a")
+        self.succeeds("if enabled\ndb 42\nendif\nenabled equ 1", "2a")
+
+    def test_defined_cyclic_layout_remains_a_convergence_error(self):
+        for text, line in (("size equ size+1\nds size", 4),
+                           ("destination equ destination+1\norg destination", 4),
+                           ("if enabled\ndb 42\nendif\nenabled equ enabled+1", 6)):
+            with self.subTest(text=text):
+                self.fails(text, "assembly did not converge after 32 passes", line=line)
+
     def test_nonconverging_equates_fail(self):
         self.fails("alpha equ beta+1\nbeta equ alpha+1\ndw alpha", "did not converge", line=5)
 
