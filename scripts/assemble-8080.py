@@ -82,14 +82,15 @@ def main(argv=None):
                 raise ValueError("outputs must not overwrite the source or any source alias")
         original = source.read_bytes()
         source_digest = hashlib.sha256(original).digest()
-        assembler = args.assembler
-        if assembler is None:
-            assembler = ROOT / ".obj/cowasm8080-native"
-            subprocess.run([sys.executable, ROOT / "scripts/compile.py",
-                            ROOT / "src/cowasm/arch8080.cow", "-o", assembler],
-                           check=True, timeout=120)
         with tempfile.TemporaryDirectory(prefix="cowasm8080-") as temporary:
             temporary = Path(temporary)
+            assembler = args.assembler
+            if assembler is None:
+                assembler = temporary / "assembler"
+                subprocess.run([sys.executable, ROOT / "scripts/compile.py",
+                                ROOT / "src/cowasm/arch8080.cow", "-o", assembler,
+                                "--build-dir", temporary / "compiler-cache"],
+                               check=True, timeout=120)
             staged_source = temporary / "program.asm"
             staged_source.write_bytes(original)
             binary, listing, metadata = (temporary / name for name in ("program.bin", "program.lst", "layout.json"))

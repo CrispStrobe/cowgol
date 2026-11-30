@@ -134,6 +134,17 @@ class Cowasm8080Tests(unittest.TestCase):
         self.succeeds("alpha equ beta+1\nbeta equ gamma+1\ndw alpha\ngamma equ 40", "2a00")
         self.succeeds("dw 42/divisor\ndivisor equ 2", "1500")
 
+    def test_forward_set_chains_and_reassignment_converge(self):
+        self.succeeds("alpha set beta+1\nbeta set gamma+1\ndw alpha\ngamma set 40", "2a00")
+        self.succeeds("counter set 0\ncounter set counter+1\ndb counter\ncounter set counter+1\ndb counter", "0102")
+        self.fails("counter set counter+1\ndb counter", "did not converge", line=4)
+
+    def test_labeled_end_terminates_and_checks_operands(self):
+        self.succeeds("db 1\nfinish: end\ndb 2", "01")
+        self.succeeds("dw finish\nfinish end\ndb 2", "0201")
+        self.fails("finish: end 42", "syntax error")
+        self.fails("if 1\nfinish: end", "unterminated IF", line=3)
+
     def test_duplicate_definitions_fail_even_at_equal_addresses_or_values(self):
         for text in ("foo:\nfoo:", "foo equ 1\nfoo equ 1", "a equ 7", "sp equ 6"):
             with self.subTest(text=text):
@@ -185,6 +196,14 @@ class Cowasm8080Tests(unittest.TestCase):
         self.fails("else", "ELSE without IF")
         self.fails("if 1\ndb 1", "unterminated IF", line=4)
         self.fails("if 1\ndb 1\nelse\ndb 2\nelse\ndb 3\nendif", "duplicate ELSE", line=6)
+
+    def test_skipped_operands_are_not_conditional_directives(self):
+        self.succeeds("if 0\ndb IF,ENDIF,ELSE\ninvalid equ ENDIF\nelse\ndb 42\nendif", "2a")
+        self.succeeds("if 0\nlabel: if 1\ndb 1\nendif\nelse\ndb 42\nendif", "2a")
+
+    def test_line_numbers_remain_located_after_65535_lines(self):
+        self.fails("; comment\n" * 65536 + "mvi a,256", "byte value out of range", line=65538)
+        self.fails("; comment\n" * 65536 + "jmp missing", "undefined symbol: MISSING", line=65538)
 
     def test_final_line_without_newline_and_comments_terminate(self):
         for text, expected in (("org 100h\ndb 42", "2a"),

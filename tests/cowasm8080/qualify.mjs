@@ -9,9 +9,10 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {loadEnvironment, sha256} from '../cpm-wasm/qualification.mjs';
 
-const [assembler, bundle, board, manifest, output] = process.argv.slice(2);
+const [assembler, bundle, board, manifest, output, cpm8080Assembler, cpmz80Assembler] = process.argv.slice(2);
 assert(assembler && bundle && board && manifest && output,
-  'usage: qualify.mjs ASSEMBLER BUNDLE BW_BOARD NATIVE_MANIFEST OUTPUT_JSON');
+  'usage: qualify.mjs ASSEMBLER BUNDLE BW_BOARD NATIVE_MANIFEST OUTPUT_JSON [CPM8080_ASSEMBLER CPMZ80_ASSEMBLER]');
+assert.equal(!!cpm8080Assembler, !!cpmz80Assembler, 'provide both CP/M-hosted assemblers or neither');
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const read = async url => new Uint8Array(await readFile(new URL(url)));
 const environment = await loadEnvironment({
@@ -30,7 +31,7 @@ function command(program, args, options = {}) {
 }
 
 // Independent small-file oracle for the public single-record CP/M fixtures.
-function fileRecord(disk, name) {
+function fileRecord(disk, name, records = 1) {
   assert.equal(disk.length, 77 * 26 * 128);
   const directory = 2 * 26 * 128;
   const matches = [];
@@ -44,11 +45,59 @@ function fileRecord(disk, name) {
   const offset = matches[0];
   assert.equal(disk[offset + 12], 0);
   assert.equal(disk[offset + 14], 0);
-  assert.equal(disk[offset + 15], 1);
+  assert.equal(disk[offset + 15], records);
   const block = disk[offset + 16];
   assert(block >= 2 && directory + (block + 1) * 1024 <= disk.length);
   assert(disk.slice(offset + 17, offset + 32).every(value => value === 0));
-  return disk.slice(directory + block * 1024, directory + block * 1024 + 128);
+  assert(records <= 8);
+  return disk.slice(directory + block * 1024, directory + block * 1024 + 128 * records);
+}
+
+async function qualifyCpmHosted(path, host) {
+  const tool = new Uint8Array(await readFile(resolve(path)));
+  const source = 'org 100h\nlxi sp,TOP+128\nmvi a,42\nrst 0\nTOP:\nws equ TOP+128\nLOMEM equ ws+8\nend\n';
+  const execute = files => environment.run(tool, {...environment.boardOptions,
+    argv: ['INPUT.ASM', '-o', 'OUTPUT.COM', '-m', 'LAYOUT.JSN'], files});
+  const completed = result => {
+    assert.equal(result.completed, true);
+    assert.equal(result.reason, 'warm-boot');
+    assert(result.guestStarted && result.warmBooted && result.guestSteps > 0);
+  };
+  const valid = execute({'INPUT.ASM': source});
+  completed(valid);
+  assert.match(decoder.decode(valid.programStdout), /Finished with/);
+  assert.doesNotMatch(decoder.decode(valid.programStdout), /error/);
+  const output = fileRecord(valid.disk, 'OUTPUT.COM');
+  assert.deepEqual(output.slice(0, 6), Uint8Array.from([0x31, 0x86, 0x01, 0x3e, 0x2a, 0xc7]));
+  assert(output.slice(6).every(value => value === 0));
+  const layoutBytes = fileRecord(valid.disk, 'LAYOUT.JSN', 2);
+  const layout = JSON.parse(decoder.decode(layoutBytes).replace(/\0+$/, ''));
+  assert.equal(layout.imageSize, 6);
+  assert.equal(layout.symbols.TOP, 262);
+  assert.equal(layout.initialSP, 390);
+  assert.equal(layout.symbols.LOMEM, 398);
+  assert.equal(layout.stackBytes, 128);
+  assert.equal(layout.workspaceBytes, 8);
+  const previous = encoder.encode('previous COM');
+  const invalid = execute({'INPUT.ASM': 'org 100h\nmvi a,256\nend\n', 'OUTPUT.COM': previous});
+  completed(invalid);
+  const diagnostic = decoder.decode(invalid.programStdout);
+  assert.match(diagnostic, /INPUT\.ASM:2: error at line 2: byte value out of range/);
+  assert.doesNotMatch(diagnostic, /Finished with/);
+  assert.deepEqual(fileRecord(invalid.disk, 'OUTPUT.COM').slice(0, previous.length), previous);
+  // Fill all data blocks while retaining free directory entries. The write
+  // must fail through actual guest BDOS, and sticky runtime errors must escape.
+  const fillerBlocks = 243 - 2 - Math.ceil(tool.length / 1024) - Math.ceil(encoder.encode(source).length / 1024);
+  const full = execute({'INPUT.ASM': source, 'FILLER.BIN': new Uint8Array(fillerBlocks * 1024)});
+  completed(full);
+  assert.match(decoder.decode(full.programStdout), /output write failed/);
+  assert.doesNotMatch(decoder.decode(full.programStdout), /Finished with/);
+  return {host, toolBytes: tool.length, toolSha256: await sha256(tool),
+    assembledBytes: [...output.slice(0, 6)], metadata: layout,
+    expectedInvalidOperandRejected: true, previousOutputPreserved: true,
+    fullDiskWriteRejected: true, validGuestSteps: valid.guestSteps,
+    invalidGuestSteps: invalid.guestSteps, fullDiskGuestSteps: full.guestSteps,
+    allCompletedThroughCpmWarmBoot: true};
 }
 
 const temporary = await mkdtemp(resolve(tmpdir(), 'cowasm8080-qualification-'));
@@ -110,6 +159,10 @@ try {
       diskSha256: await sha256(run.disk)});
   }
   assert(results.length >= 7, 'the seven finite baseline cases must remain present');
+  const nativeAssemblerHosts = cpm8080Assembler ? [
+    await qualifyCpmHosted(cpm8080Assembler, 'cpm8080'),
+    await qualifyCpmHosted(cpmz80Assembler, 'cpmz80'),
+  ] : [];
   const receipt = {schemaVersion: 1, scope: 'native cowasm8080 pilot; existing compiler package still uses zmac',
     sourceCommit: command('git', ['rev-parse', 'HEAD'], {cwd: root}),
     sourceTree: command('git', ['rev-parse', 'HEAD^{tree}'], {cwd: root}),
@@ -118,11 +171,12 @@ try {
     compilerPackage: environment.bundleIdentity, boardCommit: environment.manifest.board.commit,
     referenceManifest: environment.manifestIdentity,
     environment: {node: process.version, platform: process.platform, architecture: process.arch},
-    cases: results.length, results};
+    cases: results.length, results, nativeAssemblerHosts};
   await mkdir(dirname(resolve(output)), {recursive: true});
   await writeFile(resolve(output), JSON.stringify(receipt, null, 2) + '\n');
   console.log(JSON.stringify({cases: results.length, exactBytes: true, independentOutputAndFiles: true,
-    realCpmWarmBoot: true, metadataValidated: true, output: resolve(output)}));
+    realCpmWarmBoot: true, metadataValidated: true, nativeAssemblerHosts: nativeAssemblerHosts.length,
+    output: resolve(output)}));
 } finally {
   await rm(temporary, {recursive: true, force: true});
 }
