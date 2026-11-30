@@ -85,6 +85,22 @@ async function qualifyCpmHosted(path, host) {
   assert.match(diagnostic, /INPUT\.ASM:2: error at line 2: byte value out of range/);
   assert.doesNotMatch(diagnostic, /Finished with/);
   assert.deepEqual(fileRecord(invalid.disk, 'OUTPUT.COM').slice(0, previous.length), previous);
+  const layoutDiagnostics = [];
+  for (const [id, source, expected] of [
+    ['undefined-ds', 'org 100h\nds missing\nend\n', 'INPUT.ASM:2: error at line 2: undefined symbol: MISSING'],
+    ['undefined-org', 'org 100h\norg missing\nend\n', 'INPUT.ASM:2: error at line 2: undefined symbol: MISSING'],
+    ['undefined-if', 'org 100h\nif missing\ndb 42\nendif\nend\n', 'INPUT.ASM:2: error at line 2: undefined symbol: MISSING'],
+    ['cyclic-layout', 'org 100h\nsize equ size+1\nds size\nend\n', 'INPUT.ASM:4: error at line 4: assembly did not converge after 32 passes'],
+  ]) {
+    const result = execute({'INPUT.ASM': source, 'OUTPUT.COM': previous});
+    completed(result);
+    const actual = decoder.decode(result.programStdout);
+    assert(actual.includes(expected), `${host}/${id}: missing located diagnostic: ${actual}`);
+    assert.doesNotMatch(actual, /Finished with/);
+    assert.deepEqual(fileRecord(result.disk, 'OUTPUT.COM').slice(0, previous.length), previous);
+    layoutDiagnostics.push({id, expectedDiagnostic: expected, previousOutputPreserved: true,
+      completedThroughCpmWarmBoot: true, guestSteps: result.guestSteps});
+  }
   // Fill all data blocks while retaining free directory entries. The write
   // must fail through actual guest BDOS, and sticky runtime errors must escape.
   const fillerBlocks = 243 - 2 - Math.ceil(tool.length / 1024) - Math.ceil(encoder.encode(source).length / 1024);
@@ -95,6 +111,7 @@ async function qualifyCpmHosted(path, host) {
   return {host, toolBytes: tool.length, toolSha256: await sha256(tool),
     assembledBytes: [...output.slice(0, 6)], metadata: layout,
     expectedInvalidOperandRejected: true, previousOutputPreserved: true,
+    layoutDiagnostics,
     fullDiskWriteRejected: true, validGuestSteps: valid.guestSteps,
     invalidGuestSteps: invalid.guestSteps, fullDiskGuestSteps: full.guestSteps,
     allCompletedThroughCpmWarmBoot: true};
