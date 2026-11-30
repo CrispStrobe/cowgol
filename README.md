@@ -326,7 +326,7 @@ Expanded target suites require the appropriate cross toolchains, simulators or S
 
 ### Workflows and downloads
 
-By default, pull requests and pushes to `main`/`master` run the full native C/C++ compiler suite and host C bridge/artifact-interface checks. Expanded qualification runs through the applicable `ci:compiler` or `ci:full` PR labels or manual workflow dispatch. All nine workflows support manual dispatch.
+By default, pull requests and pushes to `main`/`master` run the full native C/C++ compiler suite and host C bridge/artifact-interface checks. Expanded target qualification runs through the applicable `ci:compiler` or `ci:full` PR labels or manual workflow dispatch. The portable WASM host, CP/M reference executor and CP/M compiler/machine workflows also select relevant changes by path. All workflows support manual dispatch.
 
 | Workflow | Scope |
 | --- | --- |
@@ -339,6 +339,8 @@ By default, pull requests and pushes to `main`/`master` run the full native C/C+
 | [SDK boards](.github/workflows/brickwright-embedded.yml) | Seven pinned board cross-builds and runtime checks |
 | [8051](.github/workflows/brickwright-8051.yml) | SDCC, 8052 execution and HEX packaging |
 | [WebAssembly](.github/workflows/brickwright-wasm.yml) | Application and compiler-tool execution and packaging |
+| [Portable WASM application host](.github/workflows/wasm-application-host.yml) | Fresh application bundles, Node portability, browser pages/workers and cancellation |
+| [CP/M WASM reference emulator](.github/workflows/cpmemu-wasm.yml) | Separate GPL reference package, native comparison and exact portable replay |
 | [WASM CP/M compiler and existing Z80 machine](.github/workflows/wasm-cpm-board.yml) | Native COM compilation and real CP/M execution in Node, browser pages and workers |
 
 Download artifacts from a successful run in [GitHub Actions](https://github.com/CrispStrobe/cowgol/actions). A complete successful expanded build set packages 23 target directories as 22 archives (the two application WASM outputs share an archive).

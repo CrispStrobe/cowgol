@@ -38,6 +38,7 @@ The `brickwright/` make namespace and many guide filenames retain their historic
 - [Development plan](../PLAN.md): reusable WASM compilation, existing machine integration and subsequent increments.
 - [Integer arithmetic portability](arithmetic-portability.md): shared semantics, boundary cases and backend-specific corrections.
 - [Current platform continuation](platform-continuation-20261130.md): fixes, exact qualification revisions and artifact receipts.
+- [Portable native CP/M WASM continuation](wasm-cpm-board-20261130.md): reused Brickwright pipeline/Z80 machine, source-to-COM qualification and reproducible package.
 - [zmac diagnostics](zmac-diagnostics.md): controlled assembler regressions.
 - [Initial target validation](brickwright-validation-20261128.md), [five-target expansion](brickwright-expansion-20261128.md), [embedded integration](embedded-targets-20261128.md): historical evidence and exact revision scope.
 - [Branch integration record](branch-integration-20261128.md): original and extended compiler histories.

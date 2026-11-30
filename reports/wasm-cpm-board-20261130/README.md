@@ -16,7 +16,7 @@ See the [complete report](../../doc/wasm-cpm-board-20261130.md) and
 | `host-unit-tests.log` | 24 compiler boundaries + 14 real-machine boundaries |
 | `builder-tests.log` | Six publication/failed-build checks |
 | `package-corruption-tests.log` | Four source/package provenance corruption regressions |
-| `prior-ci-initial.json`, `prior-ci-followup.json` | Observed snapshots closing earlier gates, separate from this package's qualification |
+| `prior-ci-initial.json`, `prior-ci-followup.json`, `prior-ci-complete.json` | Earlier snapshots and the final 42/42-job closure, separate from this package's qualification |
 
 Both local execution receipts include entered-guest cancellation, parent
 responsiveness and successful recovery in a fresh worker. The disk oracle

@@ -100,10 +100,13 @@ Chromium/Firefox/WebKit pages and workers. Its initial status is queued;
 the local results above do not stand in for those hosted checks. Final hosted
 receipts will be added here once observed.
 
-The earlier CP/M-emulator/application-host qualification has advanced: the
-latest macOS cache check, all 47 AVR tests, all 11 Eater ROM tests and all
-eight target-artifact jobs passed remotely. Remaining old embedded jobs are
-recorded separately in the retained CI snapshots.
+The previous implementation (`398728f0`) has now completed **all 42 jobs
+across all 11 follow-up workflows**. This includes the latest macOS cache
+check, all 47 AVR tests, all 11 Eater ROM tests and all eight target-artifact
+jobs. The last ESP32-C3 job completed on 30 November 2026 at 17:26:00 CET.
+The [complete public CI receipt](../reports/wasm-cpm-board-20261130/prior-ci-complete.json)
+closes the earlier pending snapshot; those results do not qualify the new
+compiler package.
 
 ## Scope and next work
 

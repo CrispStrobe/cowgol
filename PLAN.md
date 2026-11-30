@@ -20,6 +20,14 @@ Reuse those implementations and preserve their provenance and notices.
 | W3 | Connect to the existing `bw-board` machine | Run newly compiled 8080-compatible and Z80 COM files through the real CP/M loader on the existing Z80 core; verify console output, return to the command processor, worker responsiveness and cancellation. Machine/OS assets are explicit inputs. |
 | W4 | Preserve integration and qualification | Save incremental commits remotely; retain exact toolchain/machine identities and observed results; integrate only the qualified changes while distinguishing queued checks from passed checks. |
 
+W1–W3 are implemented at `c3596135d1101702d0e84d66d3a17be516199343`.
+Clean local Node/Firefox execution, native byte comparisons, boundary checks
+and exact prepared-source reconstruction are complete. W4 is in progress:
+[PR #19](https://github.com/CrispStrobe/cowgol/pull/19) carries the implementation;
+the [continuation report](doc/wasm-cpm-board-20261130.md) identifies the shipped
+package and observed qualification. Hosted jobs remain separate from the
+completed local evidence until their actual results are recorded.
+
 The reference emulator in `tools/cpmemu` remains a separate optional GPL
 comparison package. It is not the application simulator. The compiler package
 must retain zmac's historical notice and the toolchain runtime notices; the
@@ -43,5 +51,7 @@ Public `main` and `master`: `8c3ed56281715b31a2623ff9b67124c88010c80c`.
 Private corpus `main`: `50c6f063a6e193aeff806122e2990f0565525ef7`.
 All recent continuation branches and PRs were already integrated at inspection.
 Both existing WASM portability matrices and the latest macOS file-cache check
-have now passed. Some unrelated expanded board checks remain queued; their
-status must be refreshed in the final qualification record.
+have passed. The previous implementation
+`398728f0fcac6ee530a2bba4db8e3116cd10d397` has now completed all 42 jobs across
+its 11 follow-up workflows. That closure is separate from the new package
+qualification in W4.
