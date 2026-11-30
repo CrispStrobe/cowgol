@@ -1,0 +1,74 @@
+# P03 local compiler-generation qualification
+
+Tested public source:
+[`edef51ad8f4179263441899aa70df4537696c251`](https://github.com/CrispStrobe/cowgol/commit/edef51ad8f4179263441899aa70df4537696c251),
+tree `995f4b706b952c9ffbd2abe87dca24909573216a`.
+The final package builds and executions used that clean checkout. This
+evidence-only follow-up does not alter the tested generator implementation.
+
+The full machine-readable receipt is
+[local-qualification.json](local-qualification.json). It records tools, host,
+source identities, checks, the earlier environmental failure and remaining
+unqualified environments.
+
+## Observed results
+
+| Check | Result and evidence |
+| --- | --- |
+| Lua traversal perturbations | Four tests pass independently with Lua 5.1.5, 5.3.6 and 5.4.7. Forward/reverse and fresh native table traversals produce identical real-table output. The original source has seven failed comparisons in [lua-before.log](lua-before.log). |
+| Instruction rule priority | Both tests pass with libc `qsort` and a deliberately unstable valid sort. The baseline reverses same-cost rules; the repair preserves declaration priority, including same-line and included rules. [Negative control](newgen-negative-control.json). |
+| Bootstrap fixed point | Exact generated C matches between `ncgen` and `nncgen` for frontend, backend, linker and wrapper. [Four hashes](bootstrap-fixed-point.json). |
+| Two clean original-source package builds | 777 original inputs, all 25 prepared inputs, both runtime objects and all 25 package files including archive and manifest match byte for byte. [Comparison](same-host-comparison.json). |
+| Build-comparison rejection checks | Four tests pass, including individually valid packages with different source records or generated C and a rejected same-directory comparison. |
+| Native fixtures | All 46 fixtures execute successfully on each of `nncgen`, `ncpm`, `ncpmz`, `unixv7`, and `fuzix6303`: 230 total. [Final published-source log](native-published.log). |
+| Node 22.16.0, Linux x86-64 | 19 executions in the main host and 19 in a dedicated worker; matched receipts, parent responsiveness, entered-loop cancellation, fresh recovery and host exit-status preservation. [Receipt](node22.json). |
+| Chromium 151.0.7922.34, Linux | 20 executions each in a page and dedicated worker; entered-loop cancellation, responsiveness and fresh recovery pass. [Receipt](chromium.json). |
+| Firefox 153.0, Linux | Same page/worker execution and lifecycle gates pass. [Receipt](firefox.json). |
+| WebKit 26.5, Linux | Same page/worker execution and lifecycle gates pass with explicitly supplied local shared libraries. [Receipt](webkit.json). |
+
+The portable executions consume the same newly built package. Each surface
+includes the 14 ordinary source/target combinations, independent expected
+console/file/completion results, native COM-byte comparison, compiler-error
+recovery and repeated/concurrent request cases. Browser suites additionally
+exercise default fetch loading. Node uses explicit filesystem byte loading.
+The machine source is `CrispStrobe/bw-board` commit
+`7ae919fdd9c88901617d0379bb537152154868de`, containing the repaired CP/M BIOS.
+
+## Earlier failure retained
+
+The [initial native log](native-initial.log) records a local CP/M emulator
+link failure: extracted `readline` development files had a dangling shared
+library link, causing the linker to select its static archive without its
+terminal-library dependencies. Correcting only those local dependency links
+to the existing runtime libraries allowed the unchanged compiler source to
+complete all remaining checks in the
+[recovery log](native-after-local-dependency-repair.log). All 230 fixtures were
+then executed again at the published revision; that final successful run is
+recorded separately.
+
+## Scope and pending gates
+
+These are observed Linux results. They do not establish original-source
+reproducibility between Linux and macOS, Node execution on Windows or macOS,
+the other ten native execution configurations, Safari on an Apple device, or
+physical hardware behavior.
+
+At this receipt snapshot, the new
+[original-source workflow](https://github.com/CrispStrobe/cowgol/actions/runs/46510278856)
+is queued. It independently builds twice on Linux and twice on macOS, using
+Emscripten 3.1.64 from the pinned SDK commit, records native tool versions and
+compares complete packages across those hosts. The existing
+[CP/M portability matrix](https://github.com/CrispStrobe/cowgol/actions/runs/46510278467)
+and [full native workflow](https://github.com/CrispStrobe/cowgol/actions/runs/46510278443)
+are pending/queued. Their eventual results must be recorded before treating
+those environments as qualified or marking P03 fully done.
+
+Linux WebKit used supplemental shared libraries through `LD_LIBRARY_PATH`
+and skipped Playwright's system-package preflight using
+`PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=1`. The unmodified browser and
+worker qualification itself ran and passed; this local dependency setup is
+explicitly distinct from hosted browser installation and macOS/Safari.
+
+See [the reproducibility guide](../../doc/source-reproducibility.md) for the
+ordering contracts and repeatable commands. Prepared-source reconstruction
+remains separate from these original-source regeneration checks.

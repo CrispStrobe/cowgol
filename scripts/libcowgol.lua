@@ -8,6 +8,27 @@ function split(s)
     return ss
 end
 
+-- Lua's hash traversal order is unspecified (and varies between processes).
+-- Only use pairs to collect keys, never to assign IDs or emit declarations.
+function sortedpairs(t)
+    local keys = {}
+    for key in pairs(t) do keys[#keys+1] = key end
+    table.sort(keys)
+    local index = 0
+    return function()
+        index = index + 1
+        local key = keys[index]
+        if key ~= nil then return key, t[key] end
+    end
+end
+
+-- Opcode IDs are the source-file order and form the on-disk COB contract.
+function midcodesbyid(midcodes)
+    local result = {}
+    for _, md in pairs(midcodes) do result[md.id] = md end
+    return result
+end
+
 function parsearglist(argspec)
     local args = {}
     argspec = (argspec or ""):gsub("^%(", ""):gsub("%)$", "")

@@ -1,0 +1,168 @@
+name: Original-source compiler reproducibility
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - '.github/workflows/source-reproducibility.yml'
+      - 'Makefile'
+      - 'build.py'
+      - 'config.py'
+      - 'bootstrap/**'
+      - 'build/**'
+      - 'src/**'
+      - 'include/**'
+      - 'rt/**'
+      - 'tools/newgen/**'
+      - 'third_party/lemon/**'
+      - 'third_party/zmac/**'
+      - 'scripts/**'
+      - 'tests/test_generator_ordering.py'
+      - 'tests/test_newgen_ordering.py'
+      - 'tests/verify_bootstrap_fixed_point.py'
+      - 'tests/cpm-wasm/**'
+  pull_request:
+    paths:
+      - '.github/workflows/source-reproducibility.yml'
+      - 'Makefile'
+      - 'build.py'
+      - 'config.py'
+      - 'bootstrap/**'
+      - 'build/**'
+      - 'src/**'
+      - 'include/**'
+      - 'rt/**'
+      - 'tools/newgen/**'
+      - 'third_party/lemon/**'
+      - 'third_party/zmac/**'
+      - 'scripts/**'
+      - 'tests/test_generator_ordering.py'
+      - 'tests/test_newgen_ordering.py'
+      - 'tests/verify_bootstrap_fixed_point.py'
+      - 'tests/cpm-wasm/**'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Two original-source builds / ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: emscripten-core/emsdk
+          ref: 0b3bcbc3b005cbb811d48e497eabcc6846d43001 # Emscripten 3.1.64
+          path: .obj/emsdk
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Linux generator prerequisites
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential bison flex gpp lua5.4 ninja-build moreutils
+      - name: Install macOS generator prerequisites
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          brew install bison flex gpp lua ninja moreutils make
+          echo "$(brew --prefix bison)/bin" >> "$GITHUB_PATH"
+          echo "$(brew --prefix flex)/bin" >> "$GITHUB_PATH"
+          echo 'MAKE=gmake' >> "$GITHUB_ENV"
+      - name: Install the identical Emscripten release on both hosts
+        shell: bash
+        run: |
+          .obj/emsdk/emsdk install 3.1.64
+          .obj/emsdk/emsdk activate 3.1.64
+      - name: Perturb generator ordering and verify compiler fixed point
+        shell: bash
+        run: |
+          python3 tests/test_generator_ordering.py -v
+          python3 tests/test_newgen_ordering.py -v
+          python3 tests/verify_bootstrap_fixed_point.py --output .obj/bootstrap-fixed-point.json
+          "${MAKE:-make}" tests/+tests-nncgen
+      - name: Independently regenerate and build two complete packages
+        shell: bash
+        run: |
+          source .obj/emsdk/emsdk_env.sh
+          python3 scripts/build-cpm-wasm-tools.py -o .obj/original-source-a
+          python3 scripts/build-cpm-wasm-tools.py -o .obj/original-source-b
+          python3 tests/cpm-wasm/compare-builds.py .obj/original-source-a .obj/original-source-b \
+            --source-commit "$GITHUB_SHA" --output .obj/same-host-comparison.json
+          COWGOL_CPM_BUNDLE="$PWD/.obj/original-source-a" \
+            python3 tests/cpm-wasm/test_build_comparison.py -v
+      - name: Record actual native tools and host identity
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, platform, subprocess
+          from pathlib import Path
+          commands = {'cc': ['cc', '--version'], 'lua': ['lua', '-v'],
+                      'bison': ['bison', '--version'], 'flex': ['flex', '--version'],
+                      'gpp': ['gpp', '--version'], 'ninja': ['ninja', '--version'],
+                      'emcc': ['.obj/emsdk/upstream/emscripten/emcc', '--version']}
+          versions = {}
+          for name, command in commands.items():
+              result = subprocess.run(command, capture_output=True, text=True, check=True)
+              versions[name] = (result.stdout + result.stderr).splitlines()[0]
+          record = {'system': platform.system(), 'release': platform.release(),
+                    'architecture': platform.machine(), 'tools': versions}
+          Path('.obj/build-host.json').write_text(json.dumps(record, indent=2) + '\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: original-source-package-${{ matrix.os }}
+          path: .obj/original-source-a/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: original-source-receipts-${{ matrix.os }}
+          path: |
+            .obj/same-host-comparison.json
+            .obj/bootstrap-fixed-point.json
+            .obj/build-host.json
+          if-no-files-found: warn
+
+  compare-hosts:
+    name: Compare original-source Linux and macOS packages
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: original-source-package-ubuntu-24.04
+          path: .obj/linux
+      - uses: actions/download-artifact@v4
+        with:
+          name: original-source-package-macos-15-intel
+          path: .obj/macos
+      - name: Require exact sources, runtime objects, payloads and archives
+        run: |
+          python3 tests/cpm-wasm/compare-builds.py .obj/linux .obj/macos \
+            --source-commit "$GITHUB_SHA" --output .obj/cross-host-comparison.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: original-source-cross-host-comparison
+          path: .obj/cross-host-comparison.json
+          if-no-files-found: error
