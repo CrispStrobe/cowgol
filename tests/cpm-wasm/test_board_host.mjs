@@ -7,6 +7,7 @@ import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {runCowgolCpm, CowgolCpmRunError, MAX_COWGOL_CPM_BYTES}
     from '../../rt/cpm-wasm/board-host.mjs';
+import {qualifyBiosVector} from './qualification.mjs';
 
 if (!process.env.BW_BOARD_ROOT) throw new Error('Set BW_BOARD_ROOT to the pinned bw-board checkout');
 const board = resolve(process.env.BW_BOARD_ROOT);
@@ -28,6 +29,13 @@ function printCom(message, loop = false) {
 }
 const HELLO = printCom('Cowgol board host\r\n');
 const RETURN = Uint8Array.of(0xc3, 0, 0);
+
+test('page-zero-derived BIOS console calls pass and the reverted vector fails', async () => {
+    const receipt = await qualifyBiosVector(runCowgolCpm, defaults);
+    assert.equal(receipt.runs.length, 2);
+    assert.equal(receipt.negativeControl.guestStarted, true);
+    assert.equal(receipt.freshMachinePassed, true);
+});
 
 test('actual COM loading, guest output and completed warm boot use the existing machine', () => {
     const observed = [];

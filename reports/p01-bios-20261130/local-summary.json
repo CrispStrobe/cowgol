@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-11-30T20:46:31.924299+00:00",
+  "sourceCommit": "a1ffaa86d60ef1fa36aa7530e316d9e812d6d0b7",
+  "implementationTree": "7fe1035704b16b8a33e2c9675877e53539bb9b7e",
+  "sourceDirty": false,
+  "sourceChangedDuringBuild": false,
+  "boardCommit": "7ae919fdd9c88901617d0379bb537152154868de",
+  "emsdkCommit": "0b3bcbc3b005cbb811d48e497eabcc6846d43001",
+  "compilerVersion": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.64 (a1fe3902bf73a3802eae0357d273d0e37ea79898)",
+  "python": "3.12.14",
+  "host": {
+    "os": "Linux",
+    "architecture": "x86_64",
+    "node": "v24.22.3"
+  },
+  "tests": {
+    "hostBoundaries": {
+      "passed": 39,
+      "skipped": 0
+    },
+    "publicationPreservation": {
+      "passed": 6,
+      "skipped": 0
+    },
+    "bundleCorruption": {
+      "passed": 4,
+      "skipped": 0
+    },
+    "upstreamSerialVdpBios": {
+      "passed": 4,
+      "skipped": 0
+    },
+    "preparedSourceRebuild": {
+      "byteIdenticalPayloads": 23
+    }
+  },
+  "attempts": [
+    {
+      "stage": "witness-assertion",
+      "outcome": "initial failure",
+      "detail": "Initial expected step-limit was too weak/inaccurate: the historical operand makes guest code corrupt BIOS first. The exact negative oracle was corrected to bios-modified, no output, no warm boot; all positive assertions remain."
+    },
+    {
+      "stage": "bundle-verifier",
+      "outcome": "initial setup failure",
+      "detail": "Verifier was started before the first package finished and correctly failed for missing manifest. Rerun after package creation passed all four corruption tests."
+    },
+    {
+      "stage": "local-webkit",
+      "outcome": "initial host-preflight failure",
+      "detail": "libGLESv2 was available only in the existing workspace dependency directory. Actual page and worker execution passed with LD_LIBRARY_PATH set there and Playwright system preflight bypassed; no test assertion was skipped."
+    }
+  ],
+  "localWebkitEnvironment": {
+    "LD_LIBRARY_PATH": "/workspace/scratch/372870ef0d26/tools/browser-native/usr/lib/x86_64-linux-gnu",
+    "PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS": "1"
+  },
+  "hostedQualification": "pending; use the PR22 exact-head workflow runs, not these local results, for Node22 Windows/macOS and hosted matrix status"
+}
