@@ -162,11 +162,17 @@ def main(argv=None):
                 raise ValueError(f"artifact output must not be a symlink: {path}")
         CGEN.validate_output_files(outputs)
         sources = source_files()
-        sdk = sdk_root(args)
-        protected = sources + [sdk / name for name in RUNTIME_LICENSES.values()]
         for destination in outputs:
-            if any(CGEN.same_path(destination, path) for path in protected):
+            if any(CGEN.same_path(destination, path) for path in sources):
                 raise ValueError(f"artifact output aliases a build source: {destination}")
+        if output.is_dir():
+            extra = sorted(path.name for path in output.iterdir() if path.name not in FILES)
+            if extra:
+                raise ValueError(f"artifact directory contains unmanifested files: {extra}")
+        sdk = sdk_root(args)
+        for destination in outputs:
+            if any(CGEN.same_path(destination, sdk / name) for name in RUNTIME_LICENSES.values()):
+                raise ValueError(f"artifact output aliases a runtime license source: {destination}")
         initial = [record(path, path.relative_to(ROOT).as_posix()) for path in sources]
         revision = run(["git", "rev-parse", "HEAD"]).strip()
         dirty = bool(run(["git", "status", "--porcelain", "--untracked-files=all"]).strip())

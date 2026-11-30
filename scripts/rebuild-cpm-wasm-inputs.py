@@ -29,6 +29,8 @@ def main():
     if config.get("schemaVersion") != 1:
         parser.error("unsupported prepared compiler inputs")
     output = args.output_dir.resolve()
+    if output.exists() and (not output.is_dir() or any(output.iterdir())):
+        parser.error("--output-dir must be a new or empty directory")
     output.mkdir(parents=True, exist_ok=True)
     flags = ["-O2", "-fno-strict-aliasing", "-fwrapv", f"-ffile-prefix-map={root}=.",
              "-sMODULARIZE=1", "-sEXPORT_ES6=1", "-sENVIRONMENT=web,worker,node",

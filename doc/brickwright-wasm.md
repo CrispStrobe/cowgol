@@ -246,6 +246,11 @@ listed above. Existing C, AVR and native 65C02 CI remains independent.
 
 ## Run the compiler itself in WebAssembly
 
+For a complete native CP/M executable instead of C output, use the additional
+[`compileCowgolCpm` package](wasm-cpm-board.md). It rebuilds the native 16-bit
+frontend, Z80/8080 code generators, linkers and assembler as WASM and can feed
+the resulting COM directly to the existing `bw-board` CP/M machine.
+
 A separate `wasm-tools` target makes the compiler available to the browser,
 a web worker, or Node. It builds the three **cgen bootstrap tools** as modular
 ES modules with their own virtual filesystems:
