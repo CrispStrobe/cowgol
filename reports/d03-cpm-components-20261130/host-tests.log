@@ -1,0 +1,244 @@
+TAP version 13
+# Subtest: page-zero-derived BIOS console calls pass and the reverted vector fails
+ok 1 - page-zero-derived BIOS console calls pass and the reverted vector fails
+  ---
+  duration_ms: 51.549034
+  type: 'test'
+  ...
+# Subtest: actual COM loading, guest output and completed warm boot use the existing machine
+ok 2 - actual COM loading, guest output and completed warm boot use the existing machine
+  ---
+  duration_ms: 7.28516
+  type: 'test'
+  ...
+# Subtest: a guest that prints a fake A> and loops never becomes a successful return
+ok 3 - a guest that prints a fake A> and loops never becomes a successful return
+  ---
+  duration_ms: 14.439004
+  type: 'test'
+  ...
+# Subtest: patching WBOOT to RET then calling CONIN cannot impersonate a completed warm boot
+ok 4 - patching WBOOT to RET then calling CONIN cannot impersonate a completed warm boot
+  ---
+  duration_ms: 5.948724
+  type: 'test'
+  ...
+# Subtest: CONIN after an ineffective supplied WBOOT still requires actual CCP reentry
+ok 5 - CONIN after an ineffective supplied WBOOT still requires actual CCP reentry
+  ---
+  duration_ms: 6.055372
+  type: 'test'
+  ...
+# Subtest: a warm boot which reloads altered system tracks is not reported as completed
+ok 6 - a warm boot which reloads altered system tracks is not reported as completed
+  ---
+  duration_ms: 3.826306
+  type: 'test'
+  ...
+# Subtest: CPU halt, cold-boot budget and complete-output budget are explicit failures
+ok 7 - CPU halt, cold-boot budget and complete-output budget are explicit failures
+  ---
+  duration_ms: 12.614187
+  type: 'test'
+  ...
+# Subtest: a failed real CCP lookup is not reported as a completed guest
+ok 8 - a failed real CCP lookup is not reported as a completed guest
+  ---
+  duration_ms: 5.426452
+  type: 'test'
+  ...
+# Subtest: stdin reaches the real guest only, and leftovers do not become CCP commands
+ok 9 - stdin reaches the real guest only, and leftovers do not become CCP commands
+  ---
+  duration_ms: 9.021356
+  type: 'test'
+  ...
+# Subtest: the genuine CCP prepares argv and its uppercase command tail
+ok 10 - the genuine CCP prepares argv and its uppercase command tail
+  ---
+  duration_ms: 21.586881
+  type: 'test'
+  ...
+# Subtest: real BDOS file creation and write change the complete disk snapshot
+ok 11 - real BDOS file creation and write change the complete disk snapshot
+  ---
+  duration_ms: 8.181219
+  type: 'test'
+  ...
+# Subtest: caller bytes are snapshotted before output observers and every run has a fresh disk
+ok 12 - caller bytes are snapshotted before output observers and every run has a fresh disk
+  ---
+  duration_ms: 8.197819
+  type: 'test'
+  ...
+# Subtest: observer exceptions propagate unchanged; asynchronous observers are refused
+ok 13 - observer exceptions propagate unchanged; asynchronous observers are refused
+  ---
+  duration_ms: 3.201083
+  type: 'test'
+  ...
+# Subtest: invalid names, duplicate files, built-in command names and long commands fail before the machine
+ok 14 - invalid names, duplicate files, built-in command names and long commands fail before the machine
+  ---
+  duration_ms: 0.491416
+  type: 'test'
+  ...
+# Subtest: disk capacity, image size, ROM shape and resource bounds fail before allocation by bw-board
+ok 15 - disk capacity, image size, ROM shape and resource bounds fail before allocation by bw-board
+  ---
+  duration_ms: 1.192393
+  type: 'test'
+  ...
+# Subtest: both native target pipelines return owned COM bytes and validated memory
+ok 16 - both native target pipelines return owned COM bytes and validated memory
+  ---
+  duration_ms: 9.518972
+  type: 'test'
+  ...
+# Subtest: source directory, ordered includes, root and runtime have deterministic precedence
+ok 17 - source directory, ordered includes, root and runtime have deterministic precedence
+  ---
+  duration_ms: 1.145953
+  type: 'test'
+  ...
+# Subtest: project names cannot collide with internal outputs, while local runtime shadows are allowed
+ok 18 - project names cannot collide with internal outputs, while local runtime shadows are allowed
+  ---
+  duration_ms: 1.393901
+  type: 'test'
+  ...
+# Subtest: all request inputs are snapshotted before an asynchronous loader can yield
+ok 19 - all request inputs are snapshotted before an asynchronous loader can yield
+  ---
+  duration_ms: 0.675678
+  type: 'test'
+  ...
+# Subtest: synchronous and asynchronous loader views are copied with their byte offsets
+ok 20 - synchronous and asynchronous loader views are copied with their byte offsets
+  ---
+  duration_ms: 5.793554
+  type: 'test'
+  ...
+# Subtest: runtime and intermediate buffers stay independent between tool instances
+ok 21 - runtime and intermediate buffers stay independent between tool instances
+  ---
+  duration_ms: 0.509323
+  type: 'test'
+  ...
+# Subtest: failed and successful concurrent calls share neither compiler state nor results
+ok 22 - failed and successful concurrent calls share neither compiler state nor results
+  ---
+  duration_ms: 6.445308
+  type: 'test'
+  ...
+# Subtest: every nonzero stage fails even when it leaves a plausible output behind
+ok 23 - every nonzero stage fails even when it leaves a plausible output behind
+  ---
+  duration_ms: 1.202408
+  type: 'test'
+  ...
+# Subtest: a missing or empty output is rejected by the producing stage
+ok 24 - a missing or empty output is rejected by the producing stage
+  ---
+  duration_ms: 1.591042
+  type: 'test'
+  ...
+# Subtest: invalid falsy and noninteger statuses cannot pass as successful tools
+ok 25 - invalid falsy and noninteger statuses cannot pass as successful tools
+  ---
+  duration_ms: 1.009742
+  type: 'test'
+  ...
+# Subtest: arbitrary exceptions with status properties remain failures with their original cause
+ok 26 - arbitrary exceptions with status properties remain failures with their original cause
+  ---
+  duration_ms: 0.80531
+  type: 'test'
+  ...
+# Subtest: loader errors propagate unchanged, and invalid loader results fail before instantiation
+ok 27 - loader errors propagate unchanged, and invalid loader results fail before instantiation
+  ---
+  duration_ms: 0.69646
+  type: 'test'
+  ...
+# Subtest: the combined diagnostic budget stops emission and does not poison the next compile
+ok 28 - the combined diagnostic budget stops emission and does not poison the next compile
+  ---
+  duration_ms: 0.564094
+  type: 'test'
+  ...
+# Subtest: diagnostic limits apply across stages and accept the exact byte boundary
+ok 29 - diagnostic limits apply across stages and accept the exact byte boundary
+  ---
+  duration_ms: 4.796651
+  type: 'test'
+  ...
+# Subtest: output-limit failures swallowed by a guest still reject at the host boundary
+ok 30 - output-limit failures swallowed by a guest still reject at the host boundary
+  ---
+  duration_ms: 0.471356
+  type: 'test'
+  ...
+# Subtest: libc buffering is flushed before the assembler listing is read
+ok 31 - libc buffering is flushed before the assembler listing is read
+  ---
+  duration_ms: 3.405044
+  type: 'test'
+  ...
+# Subtest: oversized intermediates are refused before their bytes are read
+ok 32 - oversized intermediates are refused before their bytes are read
+  ---
+  duration_ms: 0.418919
+  type: 'test'
+  ...
+# Subtest: malformed assembly encoding fails before the assembler is invoked
+ok 33 - malformed assembly encoding fails before the assembler is invoked
+  ---
+  duration_ms: 0.463836
+  type: 'test'
+  ...
+# Subtest: native layout permits a dead assembler tail and preserves the heap-header margin
+ok 34 - native layout permits a dead assembler tail and preserves the heap-header margin
+  ---
+  duration_ms: 1.122009
+  type: 'test'
+  ...
+# Subtest: TOP, startup SP, complete image, and unique workspace layout are cross-checked
+ok 35 - TOP, startup SP, complete image, and unique workspace layout are cross-checked
+  ---
+  duration_ms: 4.74938
+  type: 'test'
+  ...
+# Subtest: invalid API values and canonical-path conflicts reject before loading tools
+ok 36 - invalid API values and canonical-path conflicts reject before loading tools
+  ---
+  duration_ms: 19.012666
+  type: 'test'
+  ...
+# Subtest: runtime metadata, paths, encoded contents and the selected runtime object are validated
+ok 37 - runtime metadata, paths, encoded contents and the selected runtime object are validated
+  ---
+  duration_ms: 1.247504
+  type: 'test'
+  ...
+# Subtest: default runtime fetch starts only after project snapshots and checks HTTP failures
+ok 38 - default runtime fetch starts only after project snapshots and checks HTTP failures
+  ---
+  duration_ms: 0.844728
+  type: 'test'
+  ...
+# Subtest: malformed factory contracts and initialization errors remain identified stage failures
+ok 39 - malformed factory contracts and initialization errors remain identified stage failures
+  ---
+  duration_ms: 3.50404
+  type: 'test'
+  ...
+1..39
+# tests 39
+# suites 0
+# pass 39
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 227.913786
