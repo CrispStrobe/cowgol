@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "kind": "cowgol-full-compiler-ci",
+  "observedAt": "2026-11-30 14:52:43 UTC",
+  "repository": "CrispStrobe/cowgol",
+  "pullRequest": 18,
+  "runId": 46440158320,
+  "headSha": "003d46a411ceb84c413999a129083337cb60ba0c",
+  "sourceIdentities": [
+    {
+      "sha": "003d46a411ceb84c413999a129083337cb60ba0c",
+      "tree": "38a4bced64549aa76a33f22466ee1bb657c122b5",
+      "parents": [
+        "bd08ce202b70e3e84bbe5ba88247441d8af9f81a"
+      ]
+    },
+    {
+      "sha": "faadf510f428d8b7748b5e7d780d6054adb91c62",
+      "tree": "38a4bced64549aa76a33f22466ee1bb657c122b5",
+      "parents": [
+        "a132731ca1d34c9daea3b0a2484f00f75cdf0cae",
+        "003d46a411ceb84c413999a129083337cb60ba0c"
+      ]
+    }
+  ],
+  "job": {
+    "id": 141922698963,
+    "name": "build-linux",
+    "status": "completed",
+    "conclusion": "success",
+    "createdAt": "2026-11-30T14:32:49Z",
+    "startedAt": "2026-11-30T14:41:46Z",
+    "completedAt": "2026-11-30T14:50:51Z",
+    "runnerName": "GitHub Actions 1000525552",
+    "labels": [
+      "ubuntu-24.04"
+    ],
+    "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46440158320/job/141922698963",
+    "steps": [
+      {
+        "number": 1,
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T14:41:47Z",
+        "completedAt": "2026-11-30T14:41:48Z"
+      },
+      {
+        "number": 2,
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T14:41:48Z",
+        "completedAt": "2026-11-30T14:41:49Z"
+      },
+      {
+        "number": 3,
+        "name": "apt update",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T14:41:49Z",
+        "completedAt": "2026-11-30T14:41:56Z"
+      },
+      {
+        "number": 4,
+        "name": "add-apt-repository",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T14:41:56Z",
+        "completedAt": "2026-11-30T14:42:10Z"
+      },
+      {
+        "number": 5,
+        "name": "apt",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T14:42:10Z",
+        "completedAt": "2026-11-30T14:42:18Z"
+      },
+      {
+        "number": 6,
+        "name": "make",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T14:42:18Z",
+        "completedAt": "2026-11-30T14:50:40Z"
+      },
+      {
+        "number": 7,
+        "name": "Verify bootstrap publication",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T14:50:40Z",
+        "completedAt": "2026-11-30T14:50:40Z"
+      },
+      {
+        "number": 8,
+        "name": "Verify legacy console input",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T14:50:40Z",
+        "completedAt": "2026-11-30T14:50:50Z"
+      },
+      {
+        "number": 16,
+        "name": "Post Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T14:50:50Z",
+        "completedAt": "2026-11-30T14:50:50Z"
+      },
+      {
+        "number": 17,
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T14:50:50Z",
+        "completedAt": "2026-11-30T14:50:50Z"
+      }
+    ]
+  },
+  "outcomes": {
+    "ninjaTasksCompleted": 8698,
+    "ninjaTasksTotal": 8698,
+    "bbcExecutionFixtures": [
+      {
+        "target": "bbct",
+        "tests": 46
+      },
+      {
+        "target": "bbctiny",
+        "tests": 46
+      },
+      {
+        "target": "bbct6502",
+        "tests": 46
+      }
+    ],
+    "nativeExecutionHarness": {
+      "tests": 7,
+      "passed": 7,
+      "failed": 0
+    },
+    "bootstrapPublication": {
+      "tests": 6,
+      "passed": 6,
+      "failed": 0
+    },
+    "legacyConsoleInput": {
+      "tests": 26,
+      "passed": 25,
+      "skipped": 1,
+      "failed": 0,
+      "skippedReason": "BK10DX has no emulator in this repository"
+    },
+    "powerpcDivision": {
+      "tests": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    "x86Division": {
+      "tests": 3,
+      "passed": 3,
+      "failed": 0
+    }
+  },
+  "logFile": "pr18-full-compiler-job-141922698963-success.log"
+}

@@ -32,6 +32,10 @@ node tests/cpmemu-wasm/replay-node.mjs /path/to/bundle /path/to/fixtures/manifes
 | `node-*.json` | Public replay results for Linux, Windows and macOS Intel |
 | `browser-*.json` | Three engines: 55 page runs, 55 worker runs, parent responsiveness, guest-entered cancellation and recovery |
 | `application-host-*.json` | Previous portable host's genuine Cowgol page/worker executions and cancellation |
+| `avr-uart-budget-regression.json` | Same-image Uno/Nano/Mega budget reproductions, exact completion and 47 full-suite passes |
+| `compiler-6502-regression.json` | Three pre-fix reproductions, six exact focused runs and 138 full BBC suite passes |
+| `compiler-ci-before-avr-budget.json` | Successful 8,698-task full compiler build at `003d46a4`, including bootstrap and native regressions |
+| `darwin-cache-ci.json` | Native clang file-cache tests and portable replays on macOS Intel at `003d46a4` |
 | `source-reproducibility.json` | Reconstruction from the shipped archive; all nine payloads byte-identical |
 | `transferred-bundle-replay.json` | Local replay using the actual downloaded CI bundle |
 | `downloaded-artifacts.json` | Artifact IDs, run identities, verified ZIP digests and member hashes |

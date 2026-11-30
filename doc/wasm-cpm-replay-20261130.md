@@ -196,8 +196,8 @@ job receipt are retained separately in this evidence directory.
 
 ## Integration status
 
-The broad C/C++ build at documentation checkpoint `810e58a5` completed 8,686 of
-8,698 scheduled tasks before reporting three failures: `tests/folding.test.cow`
+The broad C/C++ build at documentation checkpoint `810e58a5` reached 8,686 of
+8,698 scheduled tasks and failed on three folding builds: `tests/folding.test.cow`
 for `bbct`, `bbctiny` and `bbct6502`. The shared 6502 backend lacked constant
 materialization in the virtual register required by a runtime 32-bit shift.
 A narrow constant-to-v32 rule now copies all four literal bytes into one
@@ -215,10 +215,50 @@ did the expanded shift test on the native C backend. See the retained
 PR #17 was merged at `342b7c0a22e2018b2335d591b24a61713843f84e` while these
 checks ran. Main then advanced to `a132731ca1d34c9daea3b0a2484f00f75cdf0cae`
 with a Darwin file-cache test linker fix. Both changes are preserved as the
-base of the follow-up compiler repair. Remote full-build requalification is
-pending at this evidence checkpoint. The corpus's contextual fresh-build and
-older compiler/native gates are also running.
-Successful runtime matrices above do not replace those integration gates.
+base of the follow-up compiler repair in
+[PR #18](https://github.com/CrispStrobe/cowgol/pull/18).
+
+At follow-up head `003d46a411ceb84c413999a129083337cb60ba0c`, the full compiler
+CI completed all **8,698 of 8,698 build tasks**, including all 138 BBC fixture
+executions. Its seven execution-harness tests, six bootstrap-publication tests,
+two PowerPC division tests and three x86 division tests passed. The legacy
+console suite ran 26 tests: 25 passed and one expected BK10DX case was skipped.
+The [compiler receipt](../reports/wasm-cpm-replay-20261130/compiler-ci-before-avr-budget.json)
+connects the reviewed head to the identical tree checked out by the PR merge.
+
+The new macOS Intel job also passed the existing 12 native file-cache tests
+using clang, directly qualifying the concurrent Darwin linker fix. It passed
+23 CP/M host/harness tests, 55 exact replays and 49 application-host tests.
+See [the Darwin receipt](../reports/wasm-cpm-replay-20261130/darwin-cache-ci.json).
+
+The expanded AVR gate exposed a test-budget issue: the new 1,057-byte golden
+shift output could not finish transmitting under the existing 16-million-cycle
+allowance at 9,600 baud. Every emitted comparison was correct, but the harness
+correctly rejected the unfinished run. The narrow test-only repair derives a
+finite allowance from expected output bytes at 16,640 cycles per UART frame,
+plus 1.6 million cycles of CPU margin. The expanded fixture receives 19,188,480
+cycles; the other upstream fixtures retain 16 million. Stop, exact output,
+stack, flash and UART checks remain in place.
+
+The same compiled image on each of Uno, Nano and Mega reproduced the old
+failure at 961 of 1,057 output bytes, then completed with exact output under
+the new bound. Uno/Nano stopped at 17,607,768 cycles and Mega at 17,611,783.
+All 47 tests across the three affected suites passed using exact AVR8JS 0.21.1
+with local AVR GCC 14.2 and Node 24. The original failing CI used AVR GCC 7.3
+and Node 22; the remote rerun is pending. The expanded fixture retains its
+expected static-RAM refusal on ATmega168P, whose separate compact shift fixture
+executes successfully. See the [AVR budget receipt](../reports/wasm-cpm-replay-20261130/avr-uart-budget-regression.json).
+
+The Eater6502 gate also passed actual ROM compilation and execution at
+`003d46a4`, independently exercising the shared 6502 backend. Remaining platform
+checks and the AVR rerun are pending at this evidence checkpoint.
+
+Private PR #11 completed **all 17 selected jobs** and was merged at
+`7f902145c5d15041a249ad2961fa31a20350c920`. Evidence-only main checkpoint
+`50c6f063a6e193aeff806122e2990f0565525ef7` preserves the final receipts; all
+2,079 remote file entries were verified by path, mode and blob hash. The
+contextual fresh build, harness/cgen and seven historical native target gates
+are separate qualifications from the retained COM replay, and all passed.
 
 ## Scope and license boundary
 

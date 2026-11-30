@@ -240,7 +240,14 @@ bw_print_text("bounded allocation");
                     refused = self.compile(source, success=False)
                     self.assertIn("data", refused.stderr)
                     continue
-                run = self.execute(source)[0]
+                # UART0 uses normal-speed UBRR=103 and 8N1: each byte needs
+                # 16 * (103 + 1) * 10 CPU cycles on every qualified AVR.
+                # Allow 100 ms at 16 MHz for computation/startup as well;
+                # shorter fixtures retain the ordinary 16-million-cycle limit.
+                max_cycles = max(16_000_000,
+                                 len(expected.encode("utf-8")) * 16 * (103 + 1) * 10
+                                 + 1_600_000)
+                run = self.execute(source, maxCycles=max_cycles)[0]
                 if self.mcu == "atmega168p" and name == "malloc":
                     # This upstream fixture needs simultaneous 100+150-byte
                     # allocations, beyond the deliberately smaller arena.
