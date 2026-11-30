@@ -1,0 +1,1149 @@
+{
+  "schemaVersion": 1,
+  "scope": "D01 exact zmac source/output/notice inventory; not blanket license clearance",
+  "cowgolBaseline": "5b250ab9897d8f7a64826d6c5238e4e8afc2e3e7",
+  "cowgolImport": "4d6f9ed60efb79944ffc803c2fd24040b19905f2",
+  "upstream": {
+    "repository": "https://github.com/gp48k/zmac",
+    "commit": "a7fd921c7a3d97afe83741b9a216e45af55d87d7",
+    "commitDate": "2019-07-05",
+    "reportedVersion": "5jan2019",
+    "commitSourceClaim": "Initial revision (as received from 48k.ca/zmac.zip)",
+    "omittedDocC": {
+      "path": "src/doc.c",
+      "size": 6588,
+      "sha256": "77cce7d99af8a5e8f42ebbc32282eb2b085e98f8662333f0891c7f4aeeaf3f62",
+      "gitBlob": "d012038c2f141d8c81da5504bcb9444b5835bf3c",
+      "retainedSnapshot": "upstream-20190705-doc.c"
+    }
+  },
+  "originalPublicPackage": {
+    "path": "reports/wasm-cpm-board-20261130/cowgol-cpm-wasm-tools.zip",
+    "size": 860589,
+    "sha256": "40814bd7bcc7506ab975dbefda1569e2d84c50fb2fb02b0a5f558e9eb95abb67",
+    "gitBlob": "0a5180ee29b55795b2dde1f33112b6a185db30fd",
+    "sourceCommit": "002bf23bf479f71b4546cbb45c25908937eb5a21",
+    "sourceDirty": false,
+    "manifest": {
+      "size": 130739,
+      "sha256": "88bdf9f756c7e052c181054339ea36f536c7d4f70ede577c2b994925819b0435",
+      "gitBlob": "77708bc5c9b741778596742f2f70f5fc0702bab1"
+    },
+    "compilerVersion": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.64 (a1fe3902bf73a3802eae0357d273d0e37ea79898)"
+  },
+  "vendorFiles": [
+    {
+      "path": "third_party/zmac/COPYING.publicdomain",
+      "size": 3474,
+      "sha256": "cca74d13baef37e94533c23dbd973f41f5ca52e6b422fc1f7ede7a7012d098ad",
+      "gitBlob": "53d222b52751a2bd632d07bab06c5e8f0c9a98af",
+      "history": [
+        {
+          "commit": "4d6f9ed60efb79944ffc803c2fd24040b19905f2",
+          "date": "2019-12-20T16:40:25Z",
+          "author": "David Given",
+          "subject": "Raw import of zmac."
+        }
+      ],
+      "listedInOriginalPackageSourceInputs": true,
+      "shippedInPreparedArchive": true,
+      "preparedPath": "COPYING.zmac",
+      "buildRole": "historical notice copied as COPYING.zmac",
+      "noticeFiles": [
+        "COPYING.zmac",
+        "NOTICE.zmac",
+        "COPYING.zmac-CC0"
+      ],
+      "disposition": "historical-notice-preserved",
+      "matchesOriginalPackageSourceInput": true,
+      "upstream": {
+        "relation": "absent-from-this-upstream-import; Cowgol-Git-history-is-the-pinned-record"
+      }
+    },
+    {
+      "path": "third_party/zmac/build.py",
+      "size": 765,
+      "sha256": "33dad62b4f4ef5e40c5a3b5b24fde786b7f47f29d72bbc7a8f945c680b06f45d",
+      "gitBlob": "a0449d5d6cb9521cbf990c21fdad52b01125cf86",
+      "history": [
+        {
+          "commit": "bff258be1b9e9618a3b95a9c6a937a8e03b2f233",
+          "date": "2026-03-07T15:19:43Z",
+          "author": "David Given",
+          "subject": "Update ab. Fix lots of build system bugs."
+        },
+        {
+          "commit": "a3d5ca83be57b7f4a31b4b40f4ccc1be22a9cef8",
+          "date": "2024-04-02T21:25:33+02:00",
+          "author": "David Given",
+          "subject": "Reformat."
+        },
+        {
+          "commit": "58cef27bee7c27d1fd689e1496cc18085f4d2847",
+          "date": "2024-03-29T19:06:23+01:00",
+          "author": "David Given",
+          "subject": "Switch build system to ab."
+        },
+        {
+          "commit": "45afd0cd012659bcde6585c1f38883d7659673cb",
+          "date": "2023-03-05T18:46:48Z",
+          "author": "dg",
+          "subject": "Rework types. Built the bbct distribution."
+        },
+        {
+          "commit": "409897e6dea18e0194a108dbf42dca70c74c1b7c",
+          "date": "2023-03-05T18:46:43Z",
+          "author": "dg",
+          "subject": "Rename outleaves -> outs."
+        },
+        {
+          "commit": "a10f9c62fc965e7341197434b0b0bcc79849c842",
+          "date": "2023-03-05T18:46:43Z",
+          "author": "dg",
+          "subject": "Finally build our first programs!"
+        },
+        {
+          "commit": "d4b88df4a731f53a4aa15e24bffa1fd8771f0b0f",
+          "date": "2023-03-05T18:46:40Z",
+          "author": "dg",
+          "subject": "Replace proxies with replacement."
+        },
+        {
+          "commit": "f33b2697cde0d31950a51a9b4b0f575089a7e044",
+          "date": "2023-03-05T18:46:40Z",
+          "author": "dg",
+          "subject": "Build even more things. Better proxies, don't write to stdout."
+        },
+        {
+          "commit": "9fce893af2003d7f1bb938402ff178ad9597ba96",
+          "date": "2023-03-05T18:46:40Z",
+          "author": "dg",
+          "subject": "Build more things."
+        }
+      ],
+      "listedInOriginalPackageSourceInputs": true,
+      "shippedInPreparedArchive": false,
+      "preparedPath": null,
+      "buildRole": "Cowgol build rule",
+      "noticeFiles": [
+        "COPYING"
+      ],
+      "disposition": "Cowgol-build-code",
+      "matchesOriginalPackageSourceInput": true,
+      "upstream": {
+        "relation": "absent-from-this-upstream-import; Cowgol-Git-history-is-the-pinned-record"
+      }
+    },
+    {
+      "path": "third_party/zmac/changelog",
+      "size": 9919,
+      "sha256": "4118deffcfdbe635828ab56197279a1c8d2bb1c12fab14a6422ccb9a62ec19a5",
+      "gitBlob": "727e865d16affa1289b3be3a5410c3ecdc28c4c6",
+      "history": [
+        {
+          "commit": "4d6f9ed60efb79944ffc803c2fd24040b19905f2",
+          "date": "2019-12-20T16:40:25Z",
+          "author": "David Given",
+          "subject": "Raw import of zmac."
+        }
+      ],
+      "listedInOriginalPackageSourceInputs": true,
+      "shippedInPreparedArchive": false,
+      "preparedPath": null,
+      "buildRole": "repository documentation only; not included in the prepared archive",
+      "noticeFiles": [
+        "COPYING.zmac",
+        "NOTICE.zmac",
+        "COPYING.zmac-CC0"
+      ],
+      "disposition": "earlier-contributor-authority-unresolved",
+      "matchesOriginalPackageSourceInput": true,
+      "upstream": {
+        "relation": "absent-from-this-upstream-import; Cowgol-Git-history-is-the-pinned-record"
+      }
+    },
+    {
+      "path": "third_party/zmac/doc.txt",
+      "size": 32100,
+      "sha256": "0238c846640cc374dcf73a7e70e31e2307787e95d72da8b299617173f5652561",
+      "gitBlob": "b9747d825e5718b396184cdafa90158405145438",
+      "history": [
+        {
+          "commit": "4d6f9ed60efb79944ffc803c2fd24040b19905f2",
+          "date": "2019-12-20T16:40:25Z",
+          "author": "David Given",
+          "subject": "Raw import of zmac."
+        }
+      ],
+      "listedInOriginalPackageSourceInputs": true,
+      "shippedInPreparedArchive": false,
+      "preparedPath": null,
+      "buildRole": "repository documentation only; not included in the prepared archive",
+      "noticeFiles": [
+        "COPYING.zmac",
+        "NOTICE.zmac",
+        "COPYING.zmac-CC0"
+      ],
+      "disposition": "earlier-contributor-authority-unresolved",
+      "matchesOriginalPackageSourceInput": true,
+      "upstream": {
+        "commit": "a7fd921c7a3d97afe83741b9a216e45af55d87d7",
+        "path": "src/doc.txt",
+        "size": 32100,
+        "sha256": "0238c846640cc374dcf73a7e70e31e2307787e95d72da8b299617173f5652561",
+        "gitBlob": "b9747d825e5718b396184cdafa90158405145438",
+        "relation": "byte-identical"
+      }
+    },
+    {
+      "path": "third_party/zmac/maxam",
+      "size": 1355,
+      "sha256": "86976763eda98267692ca7cbb99fc8410023ee6110e48a2485ccf240ab8b286b",
+      "gitBlob": "ce9424ff19022f84fddcb96f261c987ce2b2a864",
+      "history": [
+        {
+          "commit": "4d6f9ed60efb79944ffc803c2fd24040b19905f2",
+          "date": "2019-12-20T16:40:25Z",
+          "author": "David Given",
+          "subject": "Raw import of zmac."
+        }
+      ],
+      "listedInOriginalPackageSourceInputs": true,
+      "shippedInPreparedArchive": false,
+      "preparedPath": null,
+      "buildRole": "repository documentation only; not included in the prepared archive",
+      "noticeFiles": [
+        "COPYING.zmac",
+        "NOTICE.zmac",
+        "COPYING.zmac-CC0"
+      ],
+      "disposition": "earlier-contributor-authority-unresolved",
+      "matchesOriginalPackageSourceInput": true,
+      "upstream": {
+        "relation": "absent-from-this-upstream-import; Cowgol-Git-history-is-the-pinned-record"
+      }
+    },
+    {
+      "path": "third_party/zmac/mio.c",
+      "size": 2548,
+      "sha256": "840e20a18572b33e1c7f16ac208b710ce4bed28f45119c75da3a7933f153fd0e",
+      "gitBlob": "ac56a325a3faf90f7a11300421d5abab65270140",
+      "history": [
+        {
+          "commit": "4d6f9ed60efb79944ffc803c2fd24040b19905f2",
+          "date": "2019-12-20T16:40:25Z",
+          "author": "David Given",
+          "subject": "Raw import of zmac."
+        }
+      ],
+      "listedInOriginalPackageSourceInputs": true,
+      "shippedInPreparedArchive": true,
+      "preparedPath": "mio.c",
+      "buildRole": "compiled source/header",
+      "noticeFiles": [
+        "COPYING.zmac",
+        "NOTICE.zmac",
+        "COPYING.zmac-CC0"
+      ],
+      "disposition": "earlier-contributor-authority-unresolved",
+      "matchesOriginalPackageSourceInput": true,
+      "upstream": {
+        "commit": "a7fd921c7a3d97afe83741b9a216e45af55d87d7",
+        "path": "src/mio.c",
+        "size": 2412,
+        "sha256": "5565b80154336f3b6728916778a5afddb13e51dcd92c86103a705d2154efbaba",
+        "gitBlob": "05240bc39ad97fec7735d1618800af84400519b5",
+        "relation": "CRLF-to-LF-identical"
+      }
+    },
+    {
+      "path": "third_party/zmac/mio.h",
+      "size": 448,
+      "sha256": "fcb4bdad21fa21c61dd2d24466c740676448885308d923a3b317c8919b353319",
+      "gitBlob": "aabbc5b5452e9ef195c9f2dc341935bb6b1564c2",
+      "history": [
+        {
+          "commit": "4d6f9ed60efb79944ffc803c2fd24040b19905f2",
+          "date": "2019-12-20T16:40:25Z",
+          "author": "David Given",
+          "subject": "Raw import of zmac."
+        }
+      ],
+      "listedInOriginalPackageSourceInputs": true,
+      "shippedInPreparedArchive": true,
+      "preparedPath": "mio.h",
+      "buildRole": "compiled source/header",
+      "noticeFiles": [
+        "COPYING.zmac",
+        "NOTICE.zmac",
+        "COPYING.zmac-CC0"
+      ],
+      "disposition": "earlier-contributor-authority-unresolved",
+      "matchesOriginalPackageSourceInput": true,
+      "upstream": {
+        "commit": "a7fd921c7a3d97afe83741b9a216e45af55d87d7",
+        "path": "src/mio.h",
+        "size": 428,
+        "sha256": "c78b3509d6266b7409f226457af67d3b79182ff8614230dc2b88c64de518bb18",
+        "gitBlob": "e100212c073c5aff6d0c54f74cc5e29a65090de0",
+        "relation": "CRLF-to-LF-identical"
+      }
+    },
+    {
+      "path": "third_party/zmac/news",
+      "size": 1960,
+      "sha256": "ab926b21f65ec07df23ad7bdbb548e547c4027da8f5b22442fc6fa7575f113a3",
+      "gitBlob": "ae8266504bc7cd017b0692eef73448c82e54cc17",
+      "history": [
+        {
+          "commit": "4d6f9ed60efb79944ffc803c2fd24040b19905f2",
+          "date": "2019-12-20T16:40:25Z",
+          "author": "David Given",
+          "subject": "Raw import of zmac."
+        }
+      ],
+      "listedInOriginalPackageSourceInputs": true,
+      "shippedInPreparedArchive": false,
+      "preparedPath": null,
+      "buildRole": "repository documentation only; not included in the prepared archive",
+      "noticeFiles": [
+        "COPYING.zmac",
+        "NOTICE.zmac",
+        "COPYING.zmac-CC0"
+      ],
+      "disposition": "earlier-contributor-authority-unresolved",
+      "matchesOriginalPackageSourceInput": true,
+      "upstream": {
+        "relation": "absent-from-this-upstream-import; Cowgol-Git-history-is-the-pinned-record"
+      }
+    },
+    {
+      "path": "third_party/zmac/readme",
+      "size": 4801,
+      "sha256": "79f3cae3ecc26e864ee44820c26d3a4b7be479da5b20cd22bc4f979477cd0724",
+      "gitBlob": "0b4bb27470c089b00ba1f7adb0412a212ff3f4e3",
+      "history": [
+        {
+          "commit": "4d6f9ed60efb79944ffc803c2fd24040b19905f2",
+          "date": "2019-12-20T16:40:25Z",
+          "author": "David Given",
+          "subject": "Raw import of zmac."
+        }
+      ],
+      "listedInOriginalPackageSourceInputs": true,
+      "shippedInPreparedArchive": false,
+      "preparedPath": null,
+      "buildRole": "repository documentation only; not included in the prepared archive",
+      "noticeFiles": [
+        "COPYING.zmac",
+        "NOTICE.zmac",
+        "COPYING.zmac-CC0"
+      ],
+      "disposition": "earlier-contributor-authority-unresolved",
+      "matchesOriginalPackageSourceInput": true,
+      "upstream": {
+        "relation": "absent-from-this-upstream-import; Cowgol-Git-history-is-the-pinned-record"
+      }
+    },
+    {
+      "path": "third_party/zmac/zi80dis.cpp",
+      "size": 55022,
+      "sha256": "f873b9e29759b894c89f9f9247598ad24b2b728eb62d0b809ef62b51a1a5eb6b",
+      "gitBlob": "52fb01d67e2ac66e8fe8fd16cbe3ba17d8501e8a",
+      "history": [
+        {
+          "commit": "4d6f9ed60efb79944ffc803c2fd24040b19905f2",
+          "date": "2019-12-20T16:40:25Z",
+          "author": "David Given",
+          "subject": "Raw import of zmac."
+        }
+      ],
+      "listedInOriginalPackageSourceInputs": true,
+      "shippedInPreparedArchive": true,
+      "preparedPath": "zi80dis.cpp",
+      "buildRole": "compiled source/header",
+      "noticeFiles": [
+        "COPYING.zmac",
+        "NOTICE.zmac",
+        "COPYING.zmac-CC0"
+      ],
+      "disposition": "earlier-contributor-authority-unresolved",
+      "matchesOriginalPackageSourceInput": true,
+      "upstream": {
+        "commit": "a7fd921c7a3d97afe83741b9a216e45af55d87d7",
+        "path": "src/zi80dis.cpp",
+        "size": 53430,
+        "sha256": "56c1c986dd78f8aa93261a3e744756cd63a9f634d4d67cfc0a5bf54359bb209d",
+        "gitBlob": "847a627574264be6bc9282c48211eccac658a17d",
+        "relation": "CRLF-to-LF-identical"
+      }
+    },
+    {
+      "path": "third_party/zmac/zi80dis.h",
+      "size": 3116,
+      "sha256": "0bae061591d7834ffe73d38d553e7b80283f0761f9323ec46be8436d50e96578",
+      "gitBlob": "e7313781826580814b2a416d222fd3c8202b684f",
+      "history": [
+        {
+          "commit": "4d6f9ed60efb79944ffc803c2fd24040b19905f2",
+          "date": "2019-12-20T16:40:25Z",
+          "author": "David Given",
+          "subject": "Raw import of zmac."
+        }
+      ],
+      "listedInOriginalPackageSourceInputs": true,
+      "shippedInPreparedArchive": true,
+      "preparedPath": "zi80dis.h",
+      "buildRole": "compiled source/header",
+      "noticeFiles": [
+        "COPYING.zmac",
+        "NOTICE.zmac",
+        "COPYING.zmac-CC0"
+      ],
+      "disposition": "earlier-contributor-authority-unresolved",
+      "matchesOriginalPackageSourceInput": true,
+      "upstream": {
+        "commit": "a7fd921c7a3d97afe83741b9a216e45af55d87d7",
+        "path": "src/zi80dis.h",
+        "size": 3022,
+        "sha256": "8051debac3d1b8f5c23256ab824eb715dcbc2fe39807a680cc9f2eb453af5543",
+        "gitBlob": "579f8f1f26099a7d0053b62c8ad49cfdeec9d89b",
+        "relation": "CRLF-to-LF-identical"
+      }
+    },
+    {
+      "path": "third_party/zmac/zmac.1",
+      "size": 12354,
+      "sha256": "7e758d50eab423b74d3d17bd41ff15393306a498c4bcf360fad28f32c1f6a972",
+      "gitBlob": "1aad03c6e9617fed84698bcdeb79038142391e05",
+      "history": [
+        {
+          "commit": "4d6f9ed60efb79944ffc803c2fd24040b19905f2",
+          "date": "2019-12-20T16:40:25Z",
+          "author": "David Given",
+          "subject": "Raw import of zmac."
+        }
+      ],
+      "listedInOriginalPackageSourceInputs": true,
+      "shippedInPreparedArchive": false,
+      "preparedPath": null,
+      "buildRole": "repository documentation only; not included in the prepared archive",
+      "noticeFiles": [
+        "COPYING.zmac",
+        "NOTICE.zmac",
+        "COPYING.zmac-CC0"
+      ],
+      "disposition": "earlier-contributor-authority-unresolved",
+      "matchesOriginalPackageSourceInput": true,
+      "upstream": {
+        "relation": "absent-from-this-upstream-import; Cowgol-Git-history-is-the-pinned-record"
+      }
+    },
+    {
+      "path": "third_party/zmac/zmac.y",
+      "size": 202191,
+      "sha256": "92886808c28c65b5cc216968eb09c6e73d760af723d633cabbd8fa2e48195cd1",
+      "gitBlob": "86de49dcf912a8a1c1ccd1237af93e15284c45e5",
+      "history": [
+        {
+          "commit": "10c17f785bcb6dc634316386ebad3d993ffbda92",
+          "date": "2026-11-29T12:29:57+01:00",
+          "author": "CrispStrobe",
+          "subject": "Keep directive error locations correct without an assembler listing"
+        },
+        {
+          "commit": "31360587a4420b337b1da9712820861d6f2d7bf5",
+          "date": "2026-11-29T12:24:09+01:00",
+          "author": "CrispStrobe",
+          "subject": "Fix zmac failed-pass diagnostics and reject later-pass syntax errors"
+        },
+        {
+          "commit": "142585e936f8574a8941e96d09b5b8ff4e748fda",
+          "date": "2020-04-21T00:29:32+02:00",
+          "author": "David Given",
+          "subject": "Print position information on fatal errors."
+        },
+        {
+          "commit": "4d6f9ed60efb79944ffc803c2fd24040b19905f2",
+          "date": "2019-12-20T16:40:25Z",
+          "author": "David Given",
+          "subject": "Raw import of zmac."
+        }
+      ],
+      "listedInOriginalPackageSourceInputs": true,
+      "shippedInPreparedArchive": false,
+      "preparedPath": null,
+      "buildRole": "grammar",
+      "noticeFiles": [
+        "COPYING.zmac",
+        "NOTICE.zmac",
+        "COPYING.zmac-CC0"
+      ],
+      "disposition": "earlier-contributor-authority-unresolved",
+      "matchesOriginalPackageSourceInput": true,
+      "upstream": {
+        "commit": "a7fd921c7a3d97afe83741b9a216e45af55d87d7",
+        "path": "src/zmac.y",
+        "size": 192503,
+        "sha256": "aade4e10e4a149d4b42f7cc549c010f99c8c8febaef0bc9f7a1f8c76c9dd3d3b",
+        "gitBlob": "c4a02088f37727fa5edb8c7b7184ed5c9af92080",
+        "relation": "locally-modified"
+      }
+    }
+  ],
+  "localGrammarDiffs": [
+    {
+      "path": "import-integration.patch",
+      "size": 2811,
+      "sha256": "0777d8608b7fc02f320cde150f3e9140dc1abce510e790a49147ad33a896a1d6",
+      "gitBlob": "8507168fad3ff31f81d6eaf8e79affcf5f27f262",
+      "lineEndings": "normalized-to-LF"
+    },
+    {
+      "path": "later-diagnostics.patch",
+      "size": 2821,
+      "sha256": "fae6f62a37f9dee73fdce1c173232e6a6cd9c52fe6e0f406c583be1ffe6f5b2e",
+      "gitBlob": "fdd65966f5bc3a41f7b9bae36786f04af0bef559",
+      "lineEndings": "normalized-to-LF"
+    }
+  ],
+  "preparedFiles": [
+    {
+      "path": "COPYING",
+      "size": 1301,
+      "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4",
+      "role": "notice copied without changing original terms",
+      "disposition": "notice-evidence"
+    },
+    {
+      "path": "COPYING.brickwright",
+      "size": 1698,
+      "sha256": "35f59742bfd31757a93484a451a1a6594f33b5bbd159024710023ed80e75c77e",
+      "role": "notice copied without changing original terms",
+      "disposition": "notice-evidence"
+    },
+    {
+      "path": "COPYING.compiler-rt",
+      "size": 16708,
+      "sha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d",
+      "role": "notice copied without changing original terms",
+      "disposition": "notice-evidence"
+    },
+    {
+      "path": "COPYING.emscripten",
+      "size": 5093,
+      "sha256": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86",
+      "role": "notice copied without changing original terms",
+      "disposition": "notice-evidence"
+    },
+    {
+      "path": "COPYING.libcxx",
+      "size": 16703,
+      "sha256": "539dd7aed86e8a4f12cbdd0e6c50c189c7d74847e4fecc64ce2c6ee3a01da38b",
+      "role": "notice copied without changing original terms",
+      "disposition": "notice-evidence"
+    },
+    {
+      "path": "COPYING.libcxxabi",
+      "size": 16706,
+      "sha256": "e2b35be49f7284a45b7baca8fc7b3ab7440e7902392b2528a457816b5bb2a15c",
+      "role": "notice copied without changing original terms",
+      "disposition": "notice-evidence"
+    },
+    {
+      "path": "COPYING.musl",
+      "size": 6204,
+      "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af",
+      "role": "notice copied without changing original terms",
+      "disposition": "notice-evidence"
+    },
+    {
+      "path": "COPYING.zmac",
+      "size": 3474,
+      "sha256": "cca74d13baef37e94533c23dbd973f41f5ca52e6b422fc1f7ede7a7012d098ad",
+      "role": "notice copied without changing original terms",
+      "disposition": "notice-evidence"
+    },
+    {
+      "path": "board-host.mjs",
+      "size": 14925,
+      "sha256": "370bd1f712225e9746e1b637a3510e0af5196bd46b4489430c4fce51e1eb5b12",
+      "role": "Cowgol host adapter",
+      "noticeFiles": [
+        "COPYING",
+        "COPYING.brickwright"
+      ],
+      "disposition": "existing-Cowgol/Brickwright-notices; not-zmac-code"
+    },
+    {
+      "path": "build.json",
+      "size": 495,
+      "sha256": "9ee7286916b9b93c89d672c50812a1fc0bd150db1678bbcebd5b37104b43ab6e",
+      "role": "generated build configuration",
+      "builtFrom": [
+        "scripts/build-cpm-wasm-tools.py"
+      ],
+      "noticeFiles": [
+        "COPYING"
+      ],
+      "disposition": "Cowgol-build-metadata"
+    },
+    {
+      "path": "cowbe-8080.c",
+      "size": 526985,
+      "sha256": "b62e134d94343f6d2c2ef987a209fbd2ae44262d4386180191d7eb9d4d14eaf0",
+      "role": "Cowgol compiler stage or C runtime header; outside assembler implementation",
+      "noticeFiles": [
+        "COPYING"
+      ],
+      "disposition": "existing-Cowgol/toolchain-notices; wider-D03-closure-separate"
+    },
+    {
+      "path": "cowbe-z80.c",
+      "size": 627003,
+      "sha256": "f01996634a00c15238ea8b10e2fb0c2c3ce15f974ac280945e94a51e38d73852",
+      "role": "Cowgol compiler stage or C runtime header; outside assembler implementation",
+      "noticeFiles": [
+        "COPYING"
+      ],
+      "disposition": "existing-Cowgol/toolchain-notices; wider-D03-closure-separate"
+    },
+    {
+      "path": "cowfe-16bit.c",
+      "size": 754868,
+      "sha256": "ebb516d7f55b8551bce8ed10c1956b692371046e117d9bb524770ba3c46437d5",
+      "role": "Cowgol compiler stage or C runtime header; outside assembler implementation",
+      "noticeFiles": [
+        "COPYING"
+      ],
+      "disposition": "existing-Cowgol/toolchain-notices; wider-D03-closure-separate"
+    },
+    {
+      "path": "cowgol-cpm.mjs",
+      "size": 17746,
+      "sha256": "3c3784b4efa1b180d8addaf6a559cf2634c0018a2f2d3213f876021d2e19e856",
+      "role": "Cowgol host adapter",
+      "noticeFiles": [
+        "COPYING",
+        "COPYING.brickwright"
+      ],
+      "disposition": "existing-Cowgol/Brickwright-notices; not-zmac-code"
+    },
+    {
+      "path": "cowgol.h",
+      "size": 2337,
+      "sha256": "eabb40181fdccbb3bb66218671b64dd5c64c3de8105005cca1143e0398e3423b",
+      "role": "Cowgol compiler stage or C runtime header; outside assembler implementation",
+      "noticeFiles": [
+        "COPYING"
+      ],
+      "disposition": "existing-Cowgol/toolchain-notices; wider-D03-closure-separate"
+    },
+    {
+      "path": "cowlink-ncpm.c",
+      "size": 166621,
+      "sha256": "d1cfb04435d0a932127f773892e1c38b1eee5564d98a85b6921a53b7e0ccbecb",
+      "role": "Cowgol compiler stage or C runtime header; outside assembler implementation",
+      "noticeFiles": [
+        "COPYING"
+      ],
+      "disposition": "existing-Cowgol/toolchain-notices; wider-D03-closure-separate"
+    },
+    {
+      "path": "cowlink-ncpmz.c",
+      "size": 166616,
+      "sha256": "b2f8be2d5375145e570d4fd727334d999429dbaf50a958dc13218aa4747fc99b",
+      "role": "Cowgol compiler stage or C runtime header; outside assembler implementation",
+      "noticeFiles": [
+        "COPYING"
+      ],
+      "disposition": "existing-Cowgol/toolchain-notices; wider-D03-closure-separate"
+    },
+    {
+      "path": "mio.c",
+      "size": 2548,
+      "sha256": "840e20a18572b33e1c7f16ac208b710ce4bed28f45119c75da3a7933f153fd0e",
+      "role": "copied assembler source",
+      "builtFrom": [
+        "third_party/zmac/mio.c"
+      ],
+      "noticeFiles": [
+        "COPYING.zmac",
+        "NOTICE.zmac",
+        "COPYING.zmac-CC0"
+      ],
+      "disposition": "earlier-contributor-authority-unresolved"
+    },
+    {
+      "path": "mio.h",
+      "size": 448,
+      "sha256": "fcb4bdad21fa21c61dd2d24466c740676448885308d923a3b317c8919b353319",
+      "role": "copied assembler source",
+      "builtFrom": [
+        "third_party/zmac/mio.h"
+      ],
+      "noticeFiles": [
+        "COPYING.zmac",
+        "NOTICE.zmac",
+        "COPYING.zmac-CC0"
+      ],
+      "disposition": "earlier-contributor-authority-unresolved"
+    },
+    {
+      "path": "parser.c",
+      "size": 402297,
+      "sha256": "e7f728593034bae78a18b641ea5d09683d17edc92e9080b9057ca2374b46207f",
+      "role": "Bison 3.8.2 generated assembler parser",
+      "builtFrom": [
+        "third_party/zmac/zmac.y",
+        "Bison 3.8.2 yacc.c/c.m4/bison.m4 skeleton"
+      ],
+      "noticeFiles": [
+        "COPYING.zmac",
+        "NOTICE.zmac",
+        "COPYING.zmac-CC0",
+        "COPYING.bison"
+      ],
+      "disposition": "Bison-exception-present; grammar-authority-unresolved"
+    },
+    {
+      "path": "parser.h",
+      "size": 10108,
+      "sha256": "5aec91db57484cc944f974a0a6704c6e7c08a00ae2f9305ab9eb99fd501c3b52",
+      "role": "Bison 3.8.2 generated assembler parser",
+      "builtFrom": [
+        "third_party/zmac/zmac.y",
+        "Bison 3.8.2 yacc.c/c.m4/bison.m4 skeleton"
+      ],
+      "noticeFiles": [
+        "COPYING.zmac",
+        "NOTICE.zmac",
+        "COPYING.zmac-CC0",
+        "COPYING.bison"
+      ],
+      "disposition": "Bison-exception-present; grammar-authority-unresolved"
+    },
+    {
+      "path": "rebuild.py",
+      "size": 3866,
+      "sha256": "8a7653f48335e825b2690eac59038154d19c8e846758148202de2f8611cf5dd8",
+      "role": "standalone prepared-source rebuilding driver",
+      "builtFrom": [
+        "scripts/rebuild-cpm-wasm-inputs.py"
+      ],
+      "noticeFiles": [
+        "COPYING"
+      ],
+      "disposition": "Cowgol-build-code"
+    },
+    {
+      "path": "runtime.json",
+      "size": 68578,
+      "sha256": "ff052bfe1fcae94dad3093fad0433dc22995db46de61448cda9ef8d0785bad81",
+      "role": "Cowgol CP/M include/object input to user programs; not assembler implementation",
+      "builtFrom": [
+        "rt/*.coh",
+        "rt/cpm/",
+        "rt/cpmz/"
+      ],
+      "noticeFiles": [
+        "COPYING"
+      ],
+      "disposition": "Cowgol-runtime; wider-D03-payload-inventory-separate"
+    },
+    {
+      "path": "zi80dis.cpp",
+      "size": 55022,
+      "sha256": "f873b9e29759b894c89f9f9247598ad24b2b728eb62d0b809ef62b51a1a5eb6b",
+      "role": "copied assembler source",
+      "builtFrom": [
+        "third_party/zmac/zi80dis.cpp"
+      ],
+      "noticeFiles": [
+        "COPYING.zmac",
+        "NOTICE.zmac",
+        "COPYING.zmac-CC0"
+      ],
+      "disposition": "earlier-contributor-authority-unresolved"
+    },
+    {
+      "path": "zi80dis.h",
+      "size": 3116,
+      "sha256": "0bae061591d7834ffe73d38d553e7b80283f0761f9323ec46be8436d50e96578",
+      "role": "copied assembler source",
+      "builtFrom": [
+        "third_party/zmac/zi80dis.h"
+      ],
+      "noticeFiles": [
+        "COPYING.zmac",
+        "NOTICE.zmac",
+        "COPYING.zmac-CC0"
+      ],
+      "disposition": "earlier-contributor-authority-unresolved"
+    }
+  ],
+  "payloadFiles": [
+    {
+      "path": "cowfe-16bit.mjs",
+      "size": 60917,
+      "sha256": "dddd863b54538849d8a3451106e325a8afaed0d6042621fa5780fc586949dc40",
+      "role": "Cowgol compiler stage or C runtime header; outside assembler implementation",
+      "noticeFiles": [
+        "COPYING",
+        "COPYING.emscripten",
+        "COPYING.musl",
+        "COPYING.compiler-rt",
+        "COPYING.libcxx",
+        "COPYING.libcxxabi"
+      ],
+      "disposition": "existing-Cowgol/toolchain-notices; wider-D03-closure-separate"
+    },
+    {
+      "path": "cowfe-16bit.wasm",
+      "size": 130645,
+      "sha256": "08f82cee39eba48ffcdd6d8aed7e1da4148674274a8205322398598acf910f20",
+      "role": "Cowgol compiler stage or C runtime header; outside assembler implementation",
+      "noticeFiles": [
+        "COPYING",
+        "COPYING.emscripten",
+        "COPYING.musl",
+        "COPYING.compiler-rt",
+        "COPYING.libcxx",
+        "COPYING.libcxxabi"
+      ],
+      "disposition": "existing-Cowgol/toolchain-notices; wider-D03-closure-separate"
+    },
+    {
+      "path": "cowbe-z80.mjs",
+      "size": 60913,
+      "sha256": "043d1e2354dc688e8d85ab5182dcb5ff645b103b08911c1149a4791b2733da51",
+      "role": "Cowgol compiler stage or C runtime header; outside assembler implementation",
+      "noticeFiles": [
+        "COPYING",
+        "COPYING.emscripten",
+        "COPYING.musl",
+        "COPYING.compiler-rt",
+        "COPYING.libcxx",
+        "COPYING.libcxxabi"
+      ],
+      "disposition": "existing-Cowgol/toolchain-notices; wider-D03-closure-separate"
+    },
+    {
+      "path": "cowbe-z80.wasm",
+      "size": 119894,
+      "sha256": "50ad3125222f9962603011fe1a0915761bb6ec41f137c736c942391343c26e77",
+      "role": "Cowgol compiler stage or C runtime header; outside assembler implementation",
+      "noticeFiles": [
+        "COPYING",
+        "COPYING.emscripten",
+        "COPYING.musl",
+        "COPYING.compiler-rt",
+        "COPYING.libcxx",
+        "COPYING.libcxxabi"
+      ],
+      "disposition": "existing-Cowgol/toolchain-notices; wider-D03-closure-separate"
+    },
+    {
+      "path": "cowbe-8080.mjs",
+      "size": 60915,
+      "sha256": "cc9242effb89d6402cd2fcefab9ecba8773c54762f0acb4ae602c37fe09f777a",
+      "role": "Cowgol compiler stage or C runtime header; outside assembler implementation",
+      "noticeFiles": [
+        "COPYING",
+        "COPYING.emscripten",
+        "COPYING.musl",
+        "COPYING.compiler-rt",
+        "COPYING.libcxx",
+        "COPYING.libcxxabi"
+      ],
+      "disposition": "existing-Cowgol/toolchain-notices; wider-D03-closure-separate"
+    },
+    {
+      "path": "cowbe-8080.wasm",
+      "size": 103482,
+      "sha256": "efd52970e3663394e738587aec507703ab4eb8504697d138481f6256015f98f8",
+      "role": "Cowgol compiler stage or C runtime header; outside assembler implementation",
+      "noticeFiles": [
+        "COPYING",
+        "COPYING.emscripten",
+        "COPYING.musl",
+        "COPYING.compiler-rt",
+        "COPYING.libcxx",
+        "COPYING.libcxxabi"
+      ],
+      "disposition": "existing-Cowgol/toolchain-notices; wider-D03-closure-separate"
+    },
+    {
+      "path": "cowlink-ncpmz.mjs",
+      "size": 60921,
+      "sha256": "15736af92abf4c530f8a76a8118ff8cec3d4ac1df2fa18ed68920e04071cd0d7",
+      "role": "Cowgol compiler stage or C runtime header; outside assembler implementation",
+      "noticeFiles": [
+        "COPYING",
+        "COPYING.emscripten",
+        "COPYING.musl",
+        "COPYING.compiler-rt",
+        "COPYING.libcxx",
+        "COPYING.libcxxabi"
+      ],
+      "disposition": "existing-Cowgol/toolchain-notices; wider-D03-closure-separate"
+    },
+    {
+      "path": "cowlink-ncpmz.wasm",
+      "size": 32963,
+      "sha256": "35c6bbdccdc6ec3ec2a42b0b885d71e60aa65d9bd604077053d711ddd58985d5",
+      "role": "Cowgol compiler stage or C runtime header; outside assembler implementation",
+      "noticeFiles": [
+        "COPYING",
+        "COPYING.emscripten",
+        "COPYING.musl",
+        "COPYING.compiler-rt",
+        "COPYING.libcxx",
+        "COPYING.libcxxabi"
+      ],
+      "disposition": "existing-Cowgol/toolchain-notices; wider-D03-closure-separate"
+    },
+    {
+      "path": "cowlink-ncpm.mjs",
+      "size": 60919,
+      "sha256": "952b69257ddc7775efbb6fdf2c0e29c5c59d7bf6e7c3edf2e5be9fd349414a7b",
+      "role": "Cowgol compiler stage or C runtime header; outside assembler implementation",
+      "noticeFiles": [
+        "COPYING",
+        "COPYING.emscripten",
+        "COPYING.musl",
+        "COPYING.compiler-rt",
+        "COPYING.libcxx",
+        "COPYING.libcxxabi"
+      ],
+      "disposition": "existing-Cowgol/toolchain-notices; wider-D03-closure-separate"
+    },
+    {
+      "path": "cowlink-ncpm.wasm",
+      "size": 32963,
+      "sha256": "598ec06af3ad01925c09277ff821d2b4d48fb0e85e85140448b18ff0ca138e79",
+      "role": "Cowgol compiler stage or C runtime header; outside assembler implementation",
+      "noticeFiles": [
+        "COPYING",
+        "COPYING.emscripten",
+        "COPYING.musl",
+        "COPYING.compiler-rt",
+        "COPYING.libcxx",
+        "COPYING.libcxxabi"
+      ],
+      "disposition": "existing-Cowgol/toolchain-notices; wider-D03-closure-separate"
+    },
+    {
+      "path": "zmac.mjs",
+      "size": 66681,
+      "sha256": "d73bb84578f4d2e79f80e6898ef9ec02af68961faa4576c5cbb0eb58bb6a287e",
+      "role": "compiled assembler and Emscripten glue/runtime",
+      "builtFrom": [
+        "parser.c",
+        "parser.h",
+        "mio.c",
+        "mio.h",
+        "zi80dis.cpp",
+        "zi80dis.h",
+        "rebuild.py",
+        "build.json",
+        "Emscripten 3.1.64 SDK"
+      ],
+      "noticeFiles": [
+        "COPYING.zmac",
+        "NOTICE.zmac",
+        "COPYING.zmac-CC0",
+        "COPYING.bison",
+        "COPYING.emscripten",
+        "COPYING.musl",
+        "COPYING.compiler-rt",
+        "COPYING.libcxx",
+        "COPYING.libcxxabi"
+      ],
+      "disposition": "transitional; earlier-contributor-authority-unresolved; D03-runtime-closure-open"
+    },
+    {
+      "path": "zmac.wasm",
+      "size": 161016,
+      "sha256": "20ce76255ce66c67ccd62412443caa34e348761751d6fd639c63836359236e62",
+      "role": "compiled assembler and Emscripten glue/runtime",
+      "builtFrom": [
+        "parser.c",
+        "parser.h",
+        "mio.c",
+        "mio.h",
+        "zi80dis.cpp",
+        "zi80dis.h",
+        "rebuild.py",
+        "build.json",
+        "Emscripten 3.1.64 SDK"
+      ],
+      "noticeFiles": [
+        "COPYING.zmac",
+        "NOTICE.zmac",
+        "COPYING.zmac-CC0",
+        "COPYING.bison",
+        "COPYING.emscripten",
+        "COPYING.musl",
+        "COPYING.compiler-rt",
+        "COPYING.libcxx",
+        "COPYING.libcxxabi"
+      ],
+      "disposition": "transitional; earlier-contributor-authority-unresolved; D03-runtime-closure-open"
+    },
+    {
+      "path": "cowgol-cpm.mjs",
+      "size": 17746,
+      "sha256": "3c3784b4efa1b180d8addaf6a559cf2634c0018a2f2d3213f876021d2e19e856",
+      "role": "Cowgol host adapter",
+      "noticeFiles": [
+        "COPYING",
+        "COPYING.brickwright"
+      ],
+      "disposition": "existing-Cowgol/Brickwright-notices; not-zmac-code"
+    },
+    {
+      "path": "board-host.mjs",
+      "size": 14925,
+      "sha256": "370bd1f712225e9746e1b637a3510e0af5196bd46b4489430c4fce51e1eb5b12",
+      "role": "Cowgol host adapter",
+      "noticeFiles": [
+        "COPYING",
+        "COPYING.brickwright"
+      ],
+      "disposition": "existing-Cowgol/Brickwright-notices; not-zmac-code"
+    },
+    {
+      "path": "runtime.json",
+      "size": 68578,
+      "sha256": "ff052bfe1fcae94dad3093fad0433dc22995db46de61448cda9ef8d0785bad81",
+      "role": "Cowgol CP/M include/object input to user programs; not assembler implementation",
+      "builtFrom": [
+        "rt/*.coh",
+        "rt/cpm/",
+        "rt/cpmz/"
+      ],
+      "noticeFiles": [
+        "COPYING"
+      ],
+      "disposition": "Cowgol-runtime; wider-D03-payload-inventory-separate"
+    },
+    {
+      "path": "COPYING",
+      "size": 1301,
+      "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4",
+      "role": "notice copied without changing original terms",
+      "disposition": "notice-evidence"
+    },
+    {
+      "path": "COPYING.brickwright",
+      "size": 1698,
+      "sha256": "35f59742bfd31757a93484a451a1a6594f33b5bbd159024710023ed80e75c77e",
+      "role": "notice copied without changing original terms",
+      "disposition": "notice-evidence"
+    },
+    {
+      "path": "COPYING.zmac",
+      "size": 3474,
+      "sha256": "cca74d13baef37e94533c23dbd973f41f5ca52e6b422fc1f7ede7a7012d098ad",
+      "role": "notice copied without changing original terms",
+      "disposition": "notice-evidence"
+    },
+    {
+      "path": "COPYING.emscripten",
+      "size": 5093,
+      "sha256": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86",
+      "role": "notice copied without changing original terms",
+      "disposition": "notice-evidence"
+    },
+    {
+      "path": "COPYING.musl",
+      "size": 6204,
+      "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af",
+      "role": "notice copied without changing original terms",
+      "disposition": "notice-evidence"
+    },
+    {
+      "path": "COPYING.compiler-rt",
+      "size": 16708,
+      "sha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d",
+      "role": "notice copied without changing original terms",
+      "disposition": "notice-evidence"
+    },
+    {
+      "path": "COPYING.libcxx",
+      "size": 16703,
+      "sha256": "539dd7aed86e8a4f12cbdd0e6c50c189c7d74847e4fecc64ce2c6ee3a01da38b",
+      "role": "notice copied without changing original terms",
+      "disposition": "notice-evidence"
+    },
+    {
+      "path": "COPYING.libcxxabi",
+      "size": 16706,
+      "sha256": "e2b35be49f7284a45b7baca8fc7b3ab7440e7902392b2528a457816b5bb2a15c",
+      "role": "notice copied without changing original terms",
+      "disposition": "notice-evidence"
+    },
+    {
+      "path": "sources.tar.gz",
+      "size": 504666,
+      "sha256": "3da3f091aff30713bb12acb6ba4ba68745dd528c001e97c1ea1b09ca859f6888",
+      "role": "prepared source archive",
+      "noticeFiles": [
+        "COPYING.zmac",
+        "NOTICE.zmac",
+        "COPYING.zmac-CC0",
+        "COPYING.bison",
+        "COPYING.emscripten",
+        "COPYING.musl",
+        "COPYING.compiler-rt",
+        "COPYING.libcxx",
+        "COPYING.libcxxabi"
+      ],
+      "disposition": "contains-the-generated-inputs-listed-here; same-unresolved-components"
+    }
+  ],
+  "noticeCoverage": {
+    "presentInOriginalPackage": [
+      "COPYING",
+      "COPYING.brickwright",
+      "COPYING.compiler-rt",
+      "COPYING.emscripten",
+      "COPYING.libcxx",
+      "COPYING.libcxxabi",
+      "COPYING.musl",
+      "COPYING.zmac"
+    ],
+    "missingFromOriginalPackage": [
+      "NOTICE.zmac",
+      "COPYING.zmac-CC0",
+      "COPYING.bison"
+    ],
+    "newRequiredCopies": {
+      "NOTICE.zmac": "third_party/zmac/NOTICE.zmac",
+      "COPYING.zmac-CC0": "third_party/zmac/COPYING.cc0",
+      "COPYING.bison": "third_party/zmac/COPYING.bison"
+    },
+    "originalParserExceptionPresent": true,
+    "historicalNoticeUnchanged": true
+  },
+  "primaryEvidence": "evidence-sources.json",
+  "distributionDisposition": {
+    "defaultPayloadPolicySatisfied": false,
+    "status": "working-production-route-retained-for-transition; no-new-blanket-approval",
+    "unresolved": [
+      "authority over earlier zmac contributions, including Colin Kelley mio sources",
+      "contributor boundaries/authority in zi80dis and legacy grammar/documentation",
+      "object-by-object SDK/runtime closure remains D03, despite exact component notices"
+    ],
+    "observedGrants": [
+      "same-release George Phillips CC0 dedication within affirmer's rights",
+      "Russell Marks and Mark RISON statements for their own changes in 1999 notice",
+      "Bison generated parser carries GPL-3.0-or-later with Bison exception",
+      "actual SDK notices preserved byte-for-byte; see primaryEvidence"
+    ],
+    "preferredRoute": "qualify owned 8080 assembler A01/A02 and independent Z80 A03 before production removal",
+    "retentionAlternative": "explicit policy decision plus established applicable grants/authority and retained source/build/runtime qualification",
+    "contactedRightsHolders": false
+  }
+}

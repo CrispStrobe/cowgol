@@ -1,0 +1,109 @@
+--- 4d6f9ed60efb79944ffc803c2fd24040b19905f2/third_party/zmac/zmac.y
++++ 5b250ab9897d8f7a64826d6c5238e4e8afc2e3e7/third_party/zmac/zmac.y
+@@ -1585,10 +1585,10 @@
+ 	int i;
+ 	for (i = 0; i <= mflag; i++)
+ 		if (err[i]) {
+-			if (topt)
+-				errorprt(i);
++			// Report the final pass only, so diagnostics match keeperr.
+ 			passfail = 1;
+ 			err[i] = 0;
++			errdetail[i][0] = '\0';
+ 		}
+ }
+ 
+@@ -1617,7 +1617,7 @@
+ 			}
+ 			err[i] = 0;
+ 			keeperr[i]++;
+-			if (i > mflag && topt)
++			if (topt)
+ 				errorprt(i);
+ 		}
+ 
+@@ -1674,8 +1674,9 @@
+ 			if (copt)
+ 				fprintf(fout, "\t");
+ 			fprintf(fout, "\t\t%s", linebuf);
+-			lsterr2(lst);
+-		}
++		}
++		// Diagnostics must not depend on whether a listing file is open.
++		lsterr2(lst);
+ 		if (fbds)
+ 			fprintf(fbds, "%04x %04x s %s", dollarsign, emit_addr, linebuf);
+ 	}
+@@ -1904,7 +1905,7 @@
+ 			(sym->i_value != val->e_value ||
+ 			 ((sym->i_scope ^ val->e_scope) & SCOPE_SEGMASK)))
+ 		{
+-			if (outpass) {
++			if (outpass && !passfail) {
+ 				if (sym->i_value != val->e_value)
+ 					sprintf(detail, "%s error - %s went from $%04x to $%04x",
+ 						errname[pflag], sym->i_string, sym->i_value, val->e_value);
+@@ -1913,7 +1914,7 @@
+ 						errname[pflag], sym->i_string);
+ 				errwarn(pflag, detail);
+ 			}
+-			else
++			else if (!outpass)
+ 				passretry = 1;
+ 		}
+ 
+@@ -6232,6 +6233,7 @@
+ 	fputs("DEBUG-pass 1\n", stderr) ;
+ #endif
+ 	clear();
++	passfail = 0;
+ 	setvars();
+ 	npass = 1;
+ 	outpass = 0;
+@@ -6317,7 +6319,8 @@
+ 
+ 		yyparse();
+ 
+-		if (outpass || passfail)
++		// An error on a resolving pass still needs a final diagnostic pass.
++		if (outpass)
+ 			break;
+ 
+ 		if (!passretry)
+@@ -6541,10 +6544,14 @@
+ 	if (countwarn() > 0)
+ 		fprintf(stderr, "%d warnings (see listing if no diagnostics appeared here)\n", countwarn());
+ 
++	// A forward conditional can hide an earlier syntax error on the final
++	// pass. Keep the failure, without inventing a final location or count.
++	if (passfail && counterr() == 0)
++		fprintf(stderr, "Assembly failed in an earlier pass; no final-pass diagnostics are available\n");
+ 	clean_outf_temp();
+-	if (counterr() > 0)
++	if (counterr() > 0 || passfail)
+ 		clean_outf();
+-	exit(counterr() > 0);
++	exit(counterr() > 0 || passfail);
+ }
+ 
+ int getoptarg(int argc, char *argv[], int i)
+@@ -6668,7 +6675,9 @@
+ 	tstates = 0;
+ 	ocf = 0;
+ 	llseq = 0;
+-	passfail = 0;
++	// Keep passfail latched: a failed pass forces a listing pass before
++	// forward references have converged. Do not diagnose their changed
++	// bytes as phase errors merely because this pass produces output.
+ 	passretry = 0;
+ 	njrpromo = 0;
+ 	jopt = default_jopt;
+@@ -6756,7 +6765,7 @@
+ 		fprintf(fout, "%s\n", linebuf);
+ 		fflush(fout);
+ 	}
+-	fprintf(stderr, "%s\n", as) ;
++	fprintf(stderr, "%s(%d) : %s", src_name[now_in], linein[now_in], as);
+ 	clean_outf();
+ 	exit(1);
+ }

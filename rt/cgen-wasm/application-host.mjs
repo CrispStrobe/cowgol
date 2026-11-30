@@ -3,6 +3,8 @@
 
 const ERRNO = { SUCCESS: 0, BADF: 8, FAULT: 21, INVAL: 28, OVERFLOW: 61, SPIPE: 70 };
 const U32_MAX = 0xffffffff;
+export const DEFAULT_MAX_OUTPUT_BYTES = 1024 * 1024;
+export const DEFAULT_MAX_CALLBACK_CALLS = 100000;
 const encoder = new TextEncoder();
 // A guest C string is a value, not a UTF-8 file: preserve a leading U+FEFF.
 const decoder = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true });
@@ -45,12 +47,44 @@ function strings(values, label) {
   return { bytes, size };
 }
 
-function concatenate(chunks) {
-  const output = new Uint8Array(chunks.reduce((size, chunk) => size + chunk.length, 0));
+export class CowgolResourceLimitError extends RangeError {
+  constructor(resource, limit, used, requested) {
+    super('Cowgol ' + resource + ' limit exceeded (' + limit + ')');
+    this.name = 'CowgolResourceLimitError';
+    this.code = 'COWGOL_RESOURCE_LIMIT';
+    Object.assign(this, { resource, limit, used, requested });
+  }
+}
+
+function limit(value, fallback, name) {
+  if (value === undefined) return fallback;
+  if (!Number.isInteger(value) || value < 0 || value > U32_MAX) {
+    throw new RangeError(name + ' must be an integer from 0 to 4294967295');
+  }
+  return value;
+}
+
+function append(output, bytes) {
+  // Coalesce tiny writes. A one-byte write loop must not retain one JS object
+  // per byte; storage overhead stays bounded by the byte quota plus two blocks.
   let offset = 0;
-  for (const chunk of chunks) {
-    output.set(chunk, offset);
-    offset += chunk.length;
+  while (offset < bytes.length) {
+    const position = output.size % 16384;
+    if (position === 0) output.chunks.push(new Uint8Array(16384));
+    const amount = Math.min(16384 - position, bytes.length - offset);
+    output.chunks.at(-1).set(bytes.subarray(offset, offset + amount), position);
+    output.size += amount;
+    offset += amount;
+  }
+}
+
+function concatenate(captured) {
+  const output = new Uint8Array(captured.size);
+  let offset = 0;
+  for (const chunk of captured.chunks) {
+    const amount = Math.min(chunk.length, captured.size - offset);
+    output.set(chunk.subarray(0, amount), offset);
+    offset += amount;
   }
   return output;
 }
@@ -66,6 +100,11 @@ function concatenate(chunks) {
  *   print_text(text) or canvas_text(x, y, text, colour). Only imports used by
  *   this module are required. Text is copied and decoded as strict UTF-8;
  *   numeric arguments and value callback results must be signed i32 values.
+ * options.maxOutputBytes: combined stdout/stderr and UTF-8 bytes delivered to
+ *   text callbacks; default 1 MiB. Zero permits no nonempty output.
+ * options.maxCallbackCalls: total Brickwright callback calls, default 100000.
+ *   Both limits are finite unsigned 32-bit integers. Exceeding one throws
+ *   CowgolResourceLimitError before the offending write/callback is published.
  *
  * Returns { status, stdout: Uint8Array, stderr: Uint8Array, memorySize }.
  * A normal return has status 0; proc_exit preserves its unsigned 32-bit code.
@@ -80,8 +119,9 @@ function concatenate(chunks) {
  * existing --no-args Cowgol builds intentionally do not read command arguments.
  *
  * _start runs synchronously after asynchronous module loading. This function
- * does not impose a time or output limit. Run it in a dedicated worker and
- * terminate that worker when cancellation or an execution deadline is needed.
+ * does not impose a time limit. Use application-worker.mjs to own a dedicated
+ * worker with a parent-side deadline and cancellation. A timer on the executing
+ * thread cannot interrupt a synchronous guest loop or delay callback.
  * The command ABI requires imports to run from _start, not a WASM start section.
  * Use modules produced by compile-wasm.py. JavaScript module reflection cannot
  * verify memory maximums, exact import/result types, or pure internal start
@@ -92,6 +132,8 @@ export async function runCowgolWasm(source, options = {}) {
   if (options === null || typeof options !== 'object' || Array.isArray(options)) {
     throw new TypeError('options must be an object');
   }
+  const maxOutputBytes = limit(options.maxOutputBytes, DEFAULT_MAX_OUTPUT_BYTES, 'maxOutputBytes');
+  const maxCallbackCalls = limit(options.maxCallbackCalls, DEFAULT_MAX_CALLBACK_CALLS, 'maxCallbackCalls');
   const input = options.stdin === undefined ? new Uint8Array() : options.stdin;
   if (typeof input !== 'string' && !(input instanceof Uint8Array)) {
     throw new TypeError('stdin must be a string or Uint8Array');
@@ -137,9 +179,18 @@ export async function runCowgolWasm(source, options = {}) {
   let instance;
   let inputOffset = 0;
   const open = [true, true, true];
-  const output = [null, [], []];
+  const output = [null, { chunks: [], size: 0 }, { chunks: [], size: 0 }];
+  let outputBytes = 0;
+  let callbackCalls = 0;
   let exitStatus = 0;
   const exitSignal = {};
+
+  function chargeOutput(size) {
+    if (size > maxOutputBytes - outputBytes) {
+      throw new CowgolResourceLimitError('output bytes', maxOutputBytes, outputBytes, size);
+    }
+    outputBytes += size;
+  }
 
   function memory() {
     if (!instance) throw new TypeError('command imports cannot run during WebAssembly instantiation');
@@ -183,7 +234,9 @@ export async function runCowgolWasm(source, options = {}) {
   function iovecs(pointer, count, resultPointer) {
     const table = u32(pointer), length = u32(count), result = u32(resultPointer);
     if (!fits(table, length * 8) || !fits(result, 4)) return { error: ERRNO.FAULT };
-    const data = view(), entries = [];
+    // At most the validated table's byte length is retained. An empty-iovec
+    // attack must not amplify each eight-byte entry into a separate JS array.
+    const data = view(), entries = new Uint32Array(length * 2);
     let size = 0;
     // Snapshot every entry before copying bytes: guest buffers and result
     // pointers may alias the iovec table. Failures must not consume stdin or
@@ -194,7 +247,8 @@ export async function runCowgolWasm(source, options = {}) {
       if (!fits(start, sizeHere)) return { error: ERRNO.FAULT };
       size += sizeHere;
       if (size > U32_MAX) return { error: ERRNO.OVERFLOW };
-      entries.push([start, sizeHere]);
+      entries[index * 2] = start;
+      entries[index * 2 + 1] = sizeHere;
     }
     return { entries, size, result };
   }
@@ -230,7 +284,8 @@ export async function runCowgolWasm(source, options = {}) {
       if (vectors.error) return vectors.error;
       const bytes = new Uint8Array(memory());
       let read = 0;
-      for (const [start, length] of vectors.entries) {
+      for (let index = 0; index < vectors.entries.length; index += 2) {
+        const start = vectors.entries[index], length = vectors.entries[index + 1];
         const amount = Math.min(length, stdin.length - inputOffset);
         bytes.set(stdin.subarray(inputOffset, inputOffset + amount), start);
         inputOffset += amount;
@@ -244,14 +299,16 @@ export async function runCowgolWasm(source, options = {}) {
       if (fd !== 1 && fd !== 2) return ERRNO.BADF;
       const vectors = iovecs(table, count, pointer);
       if (vectors.error) return vectors.error;
+      chargeOutput(vectors.size);
       const captured = new Uint8Array(vectors.size), bytes = new Uint8Array(memory());
       let offset = 0;
-      for (const [start, length] of vectors.entries) {
+      for (let index = 0; index < vectors.entries.length; index += 2) {
+        const start = vectors.entries[index], length = vectors.entries[index + 1];
         captured.set(bytes.subarray(start, start + length), offset);
         offset += length;
       }
       view().setUint32(vectors.result, vectors.size, true);
-      if (captured.length) output[fd].push(captured);
+      append(output[fd], captured);
       return ERRNO.SUCCESS;
     },
     fd_seek(fd, offset, whence, pointer) {
@@ -274,6 +331,7 @@ export async function runCowgolWasm(source, options = {}) {
     if (start >= bytes.length) throw new RangeError('Brickwright string pointer outside guest memory');
     const end = bytes.indexOf(0, start);
     if (end === -1) throw new RangeError('unterminated Brickwright string in guest memory');
+    chargeOutput(end - start);
     return decoder.decode(bytes.subarray(start, end));
   }
 
@@ -296,6 +354,10 @@ export async function runCowgolWasm(source, options = {}) {
         if (values.length !== count || !values.every(i32)) {
           throw new TypeError('Brickwright import has an invalid i32 signature: ' + name);
         }
+        if (callbackCalls === maxCallbackCalls) {
+          throw new CowgolResourceLimitError('callback calls', maxCallbackCalls, callbackCalls, 1);
+        }
+        callbackCalls++;
         if (textIndex !== undefined) values[textIndex] = guestString(values[textIndex]);
         const result = callback(...values);
         if (result !== null && result !== undefined && typeof result.then === 'function') {

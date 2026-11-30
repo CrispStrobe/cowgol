@@ -1,7 +1,14 @@
 import os
 
+build_profile = os.environ.get("COWGOL_BUILD_PROFILE", "full")
+if build_profile not in ("core", "full"):
+    raise ValueError("COWGOL_BUILD_PROFILE must be core or full")
+core_build = build_profile == "core"
+
 
 def enable_if(command):
+    if core_build:
+        return False
     return os.system(f"command -v {command} > /dev/null") == 0
 
 

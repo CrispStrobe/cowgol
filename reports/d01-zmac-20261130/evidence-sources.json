@@ -1,0 +1,94 @@
+{
+  "reviewDate": "2026-11-30",
+  "cc0LegalCode": {
+    "repository": "https://github.com/creativecommons/cc-legal-tools-data",
+    "commit": "f4166d601de085b7ad62eb7f8251a3808ffaba73",
+    "path": "docs/publicdomain/zero/1.0/legalcode.txt",
+    "url": "https://raw.githubusercontent.com/creativecommons/cc-legal-tools-data/f4166d601de085b7ad62eb7f8251a3808ffaba73/docs/publicdomain/zero/1.0/legalcode.txt",
+    "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "size": 7048
+  },
+  "officialPage": {
+    "url": "https://48k.ca/zmac.html",
+    "pageDate": "2022-10-18",
+    "retrieved": "2026-11-30",
+    "fullResponse": {
+      "size": 70076,
+      "sha256": "a4081572e154785385f5bd6b88fd34bd1385d510a4fcd6254d7e448ab096f2e0"
+    },
+    "retainedExcerpt": {
+      "path": "official-20221018-credits-footer.html",
+      "size": 1672,
+      "sha256": "4301572c9e3df3540409ffc90c848f40f7f55b1f410d38a196f90a83aeb254e9"
+    },
+    "meaning": "Later official-page evidence, not the 5jan2019 source release."
+  },
+  "bison": {
+    "repository": "https://github.com/akimd/bison",
+    "tag": "v3.8.2",
+    "commit": "9beba1919cad5dd08b0cac277c27896808719e4b",
+    "copyrightFile": {
+      "path": "COPYING",
+      "size": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    "skeleton": {
+      "path": "data/skeletons/yacc.c",
+      "size": 74996,
+      "sha256": "998d3a462761d5e6b9c408b6744b8741dc5b59eb7df47e9057055de45ee799df"
+    },
+    "skeletonMatchesInstalled": true
+  },
+  "emscriptenNotices": [
+    {
+      "repository": "https://github.com/emscripten-core/emscripten",
+      "commit": "a1fe3902bf73a3802eae0357d273d0e37ea79898",
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/emscripten-core/emscripten/a1fe3902bf73a3802eae0357d273d0e37ea79898/LICENSE",
+      "size": 5093,
+      "sha256": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86",
+      "packagePath": "COPYING.emscripten",
+      "matchesOriginalPublicPackage": true
+    },
+    {
+      "repository": "https://github.com/emscripten-core/emscripten",
+      "commit": "a1fe3902bf73a3802eae0357d273d0e37ea79898",
+      "path": "system/lib/libc/musl/COPYRIGHT",
+      "url": "https://raw.githubusercontent.com/emscripten-core/emscripten/a1fe3902bf73a3802eae0357d273d0e37ea79898/system/lib/libc/musl/COPYRIGHT",
+      "size": 6204,
+      "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af",
+      "packagePath": "COPYING.musl",
+      "matchesOriginalPublicPackage": true
+    },
+    {
+      "repository": "https://github.com/emscripten-core/emscripten",
+      "commit": "a1fe3902bf73a3802eae0357d273d0e37ea79898",
+      "path": "system/lib/compiler-rt/LICENSE.TXT",
+      "url": "https://raw.githubusercontent.com/emscripten-core/emscripten/a1fe3902bf73a3802eae0357d273d0e37ea79898/system/lib/compiler-rt/LICENSE.TXT",
+      "size": 16708,
+      "sha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d",
+      "packagePath": "COPYING.compiler-rt",
+      "matchesOriginalPublicPackage": true
+    },
+    {
+      "repository": "https://github.com/emscripten-core/emscripten",
+      "commit": "a1fe3902bf73a3802eae0357d273d0e37ea79898",
+      "path": "system/lib/libcxx/LICENSE.TXT",
+      "url": "https://raw.githubusercontent.com/emscripten-core/emscripten/a1fe3902bf73a3802eae0357d273d0e37ea79898/system/lib/libcxx/LICENSE.TXT",
+      "size": 16703,
+      "sha256": "539dd7aed86e8a4f12cbdd0e6c50c189c7d74847e4fecc64ce2c6ee3a01da38b",
+      "packagePath": "COPYING.libcxx",
+      "matchesOriginalPublicPackage": true
+    },
+    {
+      "repository": "https://github.com/emscripten-core/emscripten",
+      "commit": "a1fe3902bf73a3802eae0357d273d0e37ea79898",
+      "path": "system/lib/libcxxabi/LICENSE.TXT",
+      "url": "https://raw.githubusercontent.com/emscripten-core/emscripten/a1fe3902bf73a3802eae0357d273d0e37ea79898/system/lib/libcxxabi/LICENSE.TXT",
+      "size": 16706,
+      "sha256": "e2b35be49f7284a45b7baca8fc7b3ab7440e7902392b2528a457816b5bb2a15c",
+      "packagePath": "COPYING.libcxxabi",
+      "matchesOriginalPublicPackage": true
+    }
+  ]
+}

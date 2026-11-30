@@ -11,15 +11,23 @@ import tarfile
 TOOLS = ("cowfe-16bit", "cowbe-z80", "cowbe-8080", "cowlink-ncpmz", "cowlink-ncpm", "zmac")
 FILES = {f"{tool}.{suffix}" for tool in TOOLS for suffix in ("mjs", "wasm")} | {
     "cowgol-cpm.mjs", "board-host.mjs", "runtime.json", "COPYING", "COPYING.brickwright",
-    "COPYING.zmac", "COPYING.emscripten", "COPYING.musl", "COPYING.compiler-rt",
+    "COPYING.zmac", "NOTICE.zmac", "COPYING.zmac-CC0", "COPYING.bison",
+    "COPYING.emscripten", "COPYING.musl", "COPYING.compiler-rt",
     "COPYING.libcxx", "COPYING.libcxxabi", "sources.tar.gz",
 }
 COPIED = {name for name in FILES if name.startswith("COPYING")} | {
-    "cowgol-cpm.mjs", "board-host.mjs", "runtime.json"}
+    "NOTICE.zmac", "cowgol-cpm.mjs", "board-host.mjs", "runtime.json"}
 GENERATED = COPIED | {f"{tool}.c" for tool in TOOLS if tool != "zmac"} | {
     "cowgol.h", "mio.c", "mio.h", "parser.c", "parser.h", "zi80dis.cpp", "zi80dis.h",
     "rebuild.py", "build.json",
 }
+SOURCE_NOTICES = {
+    "COPYING.zmac": "third_party/zmac/COPYING.publicdomain",
+    "NOTICE.zmac": "third_party/zmac/NOTICE.zmac",
+    "COPYING.zmac-CC0": "third_party/zmac/COPYING.cc0",
+    "COPYING.bison": "third_party/zmac/COPYING.bison",
+}
+SOURCE_ROOT = Path(__file__).resolve().parents[2]
 
 
 def require(condition, message):
@@ -130,6 +138,12 @@ def verify(directory, expected_commit=None, allow_dirty=False):
     for name in COPIED:
         require(name in prepared and prepared[name] == (directory / name).read_bytes(),
                 f"prepared source differs from packaged payload: {name}")
+    # Hashes declared by the artifact itself cannot establish notice content.
+    # Anchor this bounded component check in the trusted verifier checkout,
+    # so replacing both copies and rehashing both tables cannot erase grants.
+    for name, source in SOURCE_NOTICES.items():
+        require(prepared[name] == (SOURCE_ROOT / source).read_bytes(),
+                f"required notice differs from trusted source: {name}")
     return {"target": manifest["target"], "sourceCommit": commit,
             "sourceDirty": manifest["sourceDirty"], "payloads": len(FILES),
             "compilerVersion": manifest["compilerVersion"]}

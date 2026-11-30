@@ -47,7 +47,8 @@ RUNTIME_LICENSES = {
 }
 FILES = tuple(f"{tool}.{ext}" for tool in TOOLS for ext in ("mjs", "wasm")) + (
     "cowgol-cpm.mjs", "board-host.mjs", "runtime.json", "COPYING",
-    "COPYING.brickwright", "COPYING.zmac", *RUNTIME_LICENSES,
+    "COPYING.brickwright", "COPYING.zmac", "NOTICE.zmac", "COPYING.zmac-CC0",
+    "COPYING.bison", *RUNTIME_LICENSES,
     "sources.tar.gz", "manifest.json")
 DIRECTORIES = {"bootstrap", "build", "dist", "examples", "include", "rt",
                "scripts", "src", "tests", "third_party", "tools"}
@@ -211,6 +212,9 @@ def main(argv=None):
                                    ("rt/cpm-wasm/COPYING.brickwright", "COPYING.brickwright"),
                                    ("COPYING", "COPYING"),
                                    ("third_party/zmac/COPYING.publicdomain", "COPYING.zmac"),
+                                   ("third_party/zmac/NOTICE.zmac", "NOTICE.zmac"),
+                                   ("third_party/zmac/COPYING.cc0", "COPYING.zmac-CC0"),
+                                   ("third_party/zmac/COPYING.bison", "COPYING.bison"),
                                    ("scripts/rebuild-cpm-wasm-inputs.py", "rebuild.py")):
                 shutil.copy2(source / original, inputs / name)
             for name, relative in RUNTIME_LICENSES.items():

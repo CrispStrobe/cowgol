@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-11-30T20:59:54.177445+00:00",
+  "testedLocalCommit": "f6a7678954c02b90a7187c02e9037539be0da241",
+  "equivalentPublishedCommit": "ba39f5056592f5f514b2ac81b5a07562ba7a8ca9",
+  "identicalTree": "83846f70a5d8fdeb96759fbac8317b54ac2d62de",
+  "host": {
+    "os": "Linux",
+    "architecture": "x86_64",
+    "python": "3.12.14"
+  },
+  "results": {
+    "isolatedIntegrationTests": 2,
+    "hostFixtureExecutions": 46,
+    "nativeStatusTests": 7,
+    "bootstrapFixedPointStages": 4,
+    "bootstrapPublicationTests": 6,
+    "platformCatalogTests": 3
+  },
+  "nativeProductionComparisons": [
+    {
+      "target": "cpm8080",
+      "source": "examples/brickwright/embedded-console.cow",
+      "bytes": 1059,
+      "sha256": "3ca112402dd509045579c47069b08c175401798b2e34de5fcf661f8056420e1a",
+      "referenceCompiler": "a1ffaa86d60ef1fa36aa7530e316d9e812d6d0b7",
+      "byteIdentical": true
+    },
+    {
+      "target": "cpmz80",
+      "source": "examples/brickwright/embedded-console.cow",
+      "bytes": 905,
+      "sha256": "62e2682d3b3d9225585eecda7370b21593d2dfcaea037a702ccc2c37d702309b",
+      "referenceCompiler": "a1ffaa86d60ef1fa36aa7530e316d9e812d6d0b7",
+      "byteIdentical": true
+    }
+  ],
+  "initialAttempts": [
+    {
+      "outcome": "setup error",
+      "description": "The first command did not source native-env after an unrelated missing-path read; prerequisite detection correctly failed for missing ninja."
+    },
+    {
+      "outcome": "test-only failures",
+      "description": "The first harness used embedded callback source without selecting embedded-console and counted an incorrect Ninja label. Corrected to a standalone42 program and actual executed-test labels; unmodified build implementation then passed both integration tests."
+    }
+  ],
+  "remainingD02": [
+    "Selected-target graph profiles",
+    "Pinned optional reference acquisition and packaging",
+    "Production assembler/linker removal only after A02/A03 and X01/X02"
+  ],
+  "hostedStatus": "queued at checkpoint; requires exact-head isolated-core and ordinary full compiler/bridge workflows"
+}

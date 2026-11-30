@@ -1,0 +1,47 @@
+✔ page-zero-derived BIOS console calls pass and the reverted vector fails (48.299278ms)
+✔ actual COM loading, guest output and completed warm boot use the existing machine (4.619052ms)
+✔ a guest that prints a fake A> and loops never becomes a successful return (4.28712ms)
+✔ patching WBOOT to RET then calling CONIN cannot impersonate a completed warm boot (1.908943ms)
+✔ CONIN after an ineffective supplied WBOOT still requires actual CCP reentry (1.685422ms)
+✔ a warm boot which reloads altered system tracks is not reported as completed (3.229486ms)
+✔ CPU halt, cold-boot budget and complete-output budget are explicit failures (10.514454ms)
+✔ a failed real CCP lookup is not reported as a completed guest (2.545355ms)
+✔ stdin reaches the real guest only, and leftovers do not become CCP commands (10.771659ms)
+✔ the genuine CCP prepares argv and its uppercase command tail (5.988996ms)
+✔ real BDOS file creation and write change the complete disk snapshot (2.405037ms)
+✔ caller bytes are snapshotted before output observers and every run has a fresh disk (5.194852ms)
+✔ observer exceptions propagate unchanged; asynchronous observers are refused (3.204089ms)
+✔ invalid names, duplicate files, built-in command names and long commands fail before the machine (0.548631ms)
+✔ disk capacity, image size, ROM shape and resource bounds fail before allocation by bw-board (0.849707ms)
+✔ both native target pipelines return owned COM bytes and validated memory (10.966289ms)
+✔ source directory, ordered includes, root and runtime have deterministic precedence (1.949703ms)
+✔ project names cannot collide with internal outputs, while local runtime shadows are allowed (1.397216ms)
+✔ all request inputs are snapshotted before an asynchronous loader can yield (1.537304ms)
+✔ synchronous and asynchronous loader views are copied with their byte offsets (2.566976ms)
+✔ runtime and intermediate buffers stay independent between tool instances (2.38676ms)
+✔ failed and successful concurrent calls share neither compiler state nor results (1.58206ms)
+✔ every nonzero stage fails even when it leaves a plausible output behind (1.878217ms)
+✔ a missing or empty output is rejected by the producing stage (2.227404ms)
+✔ invalid falsy and noninteger statuses cannot pass as successful tools (2.228586ms)
+✔ arbitrary exceptions with status properties remain failures with their original cause (3.946676ms)
+✔ loader errors propagate unchanged, and invalid loader results fail before instantiation (1.076512ms)
+✔ the combined diagnostic budget stops emission and does not poison the next compile (0.690341ms)
+✔ diagnostic limits apply across stages and accept the exact byte boundary (0.949013ms)
+✔ output-limit failures swallowed by a guest still reject at the host boundary (0.408244ms)
+✔ libc buffering is flushed before the assembler listing is read (0.599767ms)
+✔ oversized intermediates are refused before their bytes are read (0.416376ms)
+✔ malformed assembly encoding fails before the assembler is invoked (0.530965ms)
+✔ native layout permits a dead assembler tail and preserves the heap-header margin (1.005577ms)
+✔ TOP, startup SP, complete image, and unique workspace layout are cross-checked (5.542226ms)
+✔ invalid API values and canonical-path conflicts reject before loading tools (6.911081ms)
+✔ runtime metadata, paths, encoded contents and the selected runtime object are validated (3.119143ms)
+✔ default runtime fetch starts only after project snapshots and checks HTTP failures (1.496633ms)
+✔ malformed factory contracts and initialization errors remain identified stage failures (0.924117ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 236.788482

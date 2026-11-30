@@ -150,9 +150,94 @@ async function execute(environment, scenario, target, compiled, label = scenario
     completed: true, reason: result.reason, files};
 }
 
-/** Compile and execute every case; no native binary is submitted to the runner. */
+/** Execute the public page-zero BIOS contract and its reverted-image control.
+ *
+ * The hand-encoded COM witness is adapted from bw-board's MIT-licensed
+ * test/cpm-bios-vectors.test.mjs at 7ae919fdd9c88901617d0379bb537152154868de.
+ * Copyright (c) 2026 CrispStrobe; permission notice: COPYING.bw-board here.
+ * It knows no BIOS address: LHLD 1; add 6/9 to derive CONIN/CONOUT, patch two
+ * jump stubs, read and echo a byte, then JMP 0. No assembler is its oracle.
+ */
+export async function qualifyBiosVector(run, boardOptions) {
+  const com = Uint8Array.of(
+    0x2a, 0x01, 0x00, 0x11, 0x06, 0x00, 0x19, 0x22, 0x1c, 0x01,
+    0x11, 0x03, 0x00, 0x19, 0x22, 0x1f, 0x01, 0xcd, 0x1b, 0x01,
+    0x4f, 0xcd, 0x1e, 0x01, 0xc3, 0x00, 0x00,
+    0xc3, 0x00, 0x00, 0xc3, 0x00, 0x00);
+  const word = (bytes, offset) => bytes[offset] | (bytes[offset + 1] << 8);
+  const runs = [];
+  for (const [input, expected] of [[0x51, 0x51], [0xd2, 0x52]]) {
+    let system;
+    let coldVector;
+    const result = run(com, {...boardOptions, stdin: Uint8Array.of(input),
+      maxSteps: 1_000_000,
+      createCpmSystem(options) {
+        system = boardOptions.createCpmSystem(options);
+        return system;
+      },
+      onOutput() {
+        // The first console output occurs after GOCPM sets the cold vector.
+        if (coldVector === undefined) coldVector = word(system.machine.mem, 1);
+      },
+    });
+    check(coldVector === 0xfa03 && word(system.machine.mem, 1) === 0xfa03,
+      'cold and warm boot must publish the WBOOT jump-table slot at page zero');
+    check(result.completed === true && result.reason === 'warm-boot' &&
+      result.guestStarted === true && result.warmBooted === true,
+      'derived BIOS console calls did not complete through CP/M warm boot');
+    check(result.programStdout.length === 1 && result.programStdout[0] === expected,
+      'page-zero-derived CONIN/CONOUT did not echo the exact seven-bit input');
+    check(result.inputConsumed === 1 && result.inputRemaining === 0 && result.guestSteps > 0,
+      'BIOS vector witness did not consume its guest input');
+    runs.push({input, output: expected, coldVector, warmVector: word(system.machine.mem, 1),
+      completed: result.completed, reason: result.reason, steps: result.steps,
+      guestSteps: result.guestSteps});
+  }
+  // Recreate the historical one-byte defect in a copy of the input BIOS.
+  // Locate the exact LD HL,FA03h; LD (0001h),HL sequence instead of depending
+  // on a private implementation offset, and refuse an ambiguous mutation.
+  const brokenBios = new Uint8Array(boardOptions.bios);
+  const sequence = [0x21, 0x03, 0xfa, 0x22, 0x01, 0x00];
+  const matches = [];
+  for (let offset = 0; offset <= brokenBios.length - sequence.length; ++offset) {
+    if (sequence.every((byte, index) => brokenBios[offset + index] === byte)) matches.push(offset);
+  }
+  check(matches.length === 1, 'expected exactly one BIOS page-zero initialization');
+  const operand = matches[0] + 1;
+  const implementation = word(brokenBios, 4);
+  check(implementation !== 0xfa03 && (implementation >> 8) === 0xfa,
+    'negative control requires the reviewed BIOS WBOOT implementation');
+  brokenBios[operand] = implementation & 0xff;
+  let failure;
+  try {
+    run(com, {...boardOptions, bios: brokenBios, stdin: Uint8Array.of(0x51),
+      maxSteps: 1_000_000});
+  } catch (error) {
+    check(error.name === 'CowgolCpmRunError' && error.guestStarted === true,
+      'reverted BIOS must fail during actual guest execution');
+    check(error.reason === 'bios-modified' && error.warmBooted === false &&
+      error.programStdout.length === 0,
+      'reverted BIOS did not reproduce the missing-output/noncompletion defect');
+    failure = {reason: error.reason, guestStarted: error.guestStarted,
+      warmBooted: error.warmBooted, steps: error.steps,
+      programStdout: Array.from(error.programStdout)};
+  }
+  check(failure, 'reverted page-zero BIOS unexpectedly completed the witness');
+  // A failure on the supplied negative image must not taint the next machine.
+  const recovered = run(com, {...boardOptions, stdin: Uint8Array.of(0x51), maxSteps: 1_000_000});
+  check(recovered.completed && recovered.programStdout.length === 1 &&
+    recovered.programStdout[0] === 0x51, 'fresh BIOS witness failed after the negative control');
+  return {comBytes: com.length, comSha256: await sha256(com),
+    biosSha256: await sha256(boardOptions.bios),
+    ccpBdosSha256: await sha256(boardOptions.ccpBdos), runs,
+    negativeControl: {operandOffset: operand, original: 0xfa03, reverted: implementation,
+      biosSha256: await sha256(brokenBios), ...failure}, freshMachinePassed: true};
+}
+
+/** Compile every Cowgol case; its native reference binary is never executed. */
 export async function qualify(environment) {
   const {manifest, compile} = environment;
+  const biosVector = await qualifyBiosVector(environment.run, environment.boardOptions);
   const results = [];
   for (const target of manifest.targets) {
     for (const scenario of manifest.cases) {
@@ -220,7 +305,8 @@ export async function qualify(environment) {
     targets: manifest.targets, executions: results.length,
     ordinaryCases: manifest.cases.length * manifest.targets.length,
     expectedFrontendFailures: manifest.targets.length, concurrentRequests: 2,
-    inputSnapshotPassed: true, defaultLoadingPassed: environment.defaultLoadingAvailable, results};
+    inputSnapshotPassed: true, defaultLoadingPassed: environment.defaultLoadingAvailable,
+    biosVector, results};
 }
 
 /** Enter the loop in a freshly compiled guest; the parent owns termination. */

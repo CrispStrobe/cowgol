@@ -6,6 +6,16 @@ $(error Invoke brickwright/ targets separately from legacy build targets)
 endif
 include build/brickwright.mk
 else
+core-goals := $(filter core bootstrap-candidates,$(MAKECMDGOALS))
+ifneq ($(strip $(core-goals)),)
+ifneq ($(words $(core-goals)),$(words $(MAKECMDGOALS)))
+$(error Invoke core/bootstrap-candidates separately from full or selected-target goals)
+endif
+override export COWGOL_BUILD_PROFILE := core
+else
+override export COWGOL_BUILD_PROFILE := full
+endif
+
 export OBJ = .obj
 export LUA = lua
 export CC = gcc
@@ -15,8 +25,11 @@ export CFLAGS = -g -O0
 export LDFLAGS = -g
 export NINJAFLAGS =
 
-.PHONY: all
+.PHONY: all full core bootstrap-candidates
 all: +all
+full: +all
+core: +core
+bootstrap-candidates: +bootstrap-candidates
 
 TARGETS = +all
 include build/ab.mk

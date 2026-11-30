@@ -5,6 +5,18 @@
 set -e
 cd "$(dirname "$0")"
 
+# Core compiler generation needs no target emulator or production retro
+# assembler. Keep an explicit compatibility route through the complete build.
+if [ "$#" -gt 1 ]; then
+    echo "usage: $0 [--full]" >&2
+    exit 2
+fi
+case "${1-}" in
+    "") build_goal=bootstrap-candidates ;;
+    --full) build_goal=full ;;
+    *) echo "usage: $0 [--full]" >&2; exit 2 ;;
+esac
+
 if [ -n "$MAKE" ]; then
     make_command="$MAKE"
 elif command -v gmake >/dev/null 2>&1; then
@@ -21,6 +33,6 @@ else
     jobs=4
 fi
 
-"$make_command" -j"$jobs"
+"$make_command" -j"$jobs" "$build_goal"
 
 "${PYTHON:-python3}" scripts/update-bootstrap.py
