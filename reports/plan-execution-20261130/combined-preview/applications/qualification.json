@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "b8c8958b4b0c03e521b7d6ec17a22402afaaf59f",
+  "sourceTree": "214583ac38a056c698c906c4a14d360ed732dd84",
+  "sourceDirty": false,
+  "nodeVersion": "22.16.0",
+  "emscripten": "3.1.64",
+  "nodeTests": 58,
+  "artifactTests": 13,
+  "catalogTests": 3,
+  "browsers": {
+    "chromium": {
+      "browser": "chromium",
+      "version": "151.0.7922.34",
+      "artifactRoot": "dist/brickwright",
+      "host": "dist/brickwright/wasm32-wasi/application-host.mjs",
+      "programs": 2,
+      "pageRuns": 6,
+      "workerRuns": 6,
+      "callbackEvents": 32,
+      "mainThreadResponsive": true,
+      "infiniteWorkerTerminated": true,
+      "freshWorkerPassed": true,
+      "resourceLimits": {
+        "combinedByteBoundary": true,
+        "zeroBudget": true,
+        "runawayOutputStopped": true,
+        "utf8CallbackBudget": true,
+        "callbackCountBounded": true,
+        "tinyWrites": 32769,
+        "invalidLimitsRejected": 14,
+        "recovery": true
+      },
+      "managedWorkers": {
+        "workers": 13,
+        "typedCallbacks": true,
+        "parentHeartbeats": 8,
+        "cancelledAfterEntry": true,
+        "deadlineAfterEntry": true,
+        "outputBound": true,
+        "supersededAfterEntry": true,
+        "freshRecovery": true,
+        "preAbortedDoesNotStart": true,
+        "disposedAfterEntry": true
+      }
+    },
+    "firefox": {
+      "browser": "firefox",
+      "version": "153.0",
+      "artifactRoot": "dist/brickwright",
+      "host": "dist/brickwright/wasm32-wasi/application-host.mjs",
+      "programs": 2,
+      "pageRuns": 6,
+      "workerRuns": 6,
+      "callbackEvents": 32,
+      "mainThreadResponsive": true,
+      "infiniteWorkerTerminated": true,
+      "freshWorkerPassed": true,
+      "resourceLimits": {
+        "combinedByteBoundary": true,
+        "zeroBudget": true,
+        "runawayOutputStopped": true,
+        "utf8CallbackBudget": true,
+        "callbackCountBounded": true,
+        "tinyWrites": 32769,
+        "invalidLimitsRejected": 14,
+        "recovery": true
+      },
+      "managedWorkers": {
+        "workers": 13,
+        "typedCallbacks": true,
+        "parentHeartbeats": 7,
+        "cancelledAfterEntry": true,
+        "deadlineAfterEntry": true,
+        "outputBound": true,
+        "supersededAfterEntry": true,
+        "freshRecovery": true,
+        "preAbortedDoesNotStart": true,
+        "disposedAfterEntry": true
+      }
+    },
+    "webkit": {
+      "browser": "webkit",
+      "version": "26.5",
+      "artifactRoot": "dist/brickwright",
+      "host": "dist/brickwright/wasm32-wasi/application-host.mjs",
+      "programs": 2,
+      "pageRuns": 6,
+      "workerRuns": 6,
+      "callbackEvents": 32,
+      "mainThreadResponsive": true,
+      "infiniteWorkerTerminated": true,
+      "freshWorkerPassed": true,
+      "resourceLimits": {
+        "combinedByteBoundary": true,
+        "zeroBudget": true,
+        "runawayOutputStopped": true,
+        "utf8CallbackBudget": true,
+        "callbackCountBounded": true,
+        "tinyWrites": 32769,
+        "invalidLimitsRejected": 14,
+        "recovery": true
+      },
+      "managedWorkers": {
+        "workers": 13,
+        "typedCallbacks": true,
+        "parentHeartbeats": 7,
+        "cancelledAfterEntry": true,
+        "deadlineAfterEntry": true,
+        "outputBound": true,
+        "supersededAfterEntry": true,
+        "freshRecovery": true,
+        "preAbortedDoesNotStart": true,
+        "disposedAfterEntry": true
+      }
+    }
+  },
+  "payloads": {
+    "wasm32-wasi": {
+      "manifest": {
+        "schemaVersion": 1,
+        "target": "wasm32-wasi",
+        "buildPath": "brickwright/wasm32-wasi",
+        "source": "examples/brickwright/embedded-console.cow",
+        "profile": "wasi",
+        "sourceCommit": "b8c8958b4b0c03e521b7d6ec17a22402afaaf59f",
+        "files": [
+          {
+            "path": "program.wasm",
+            "size": 2145,
+            "sha256": "ed68613602eae554cf6ab15aa77402a04683e23c60e1c181ccdeae11180f46cb"
+          },
+          {
+            "path": "application-host.mjs",
+            "size": 18019,
+            "sha256": "c7f07eee7034874f02e9b2facb1a7f3ed8241045da5dda3514e0ab57d4e7178f"
+          },
+          {
+            "path": "application-worker.mjs",
+            "size": 9442,
+            "sha256": "d4f5cb52f064fdad8f2d8a3efdbbeb7ed9771e9cc9a3ad7972847fcd2153caa4"
+          },
+          {
+            "path": "COPYING",
+            "size": 1301,
+            "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+          }
+        ]
+      },
+      "matchesPriorP04Wasm": true
+    },
+    "wasm32-brickwright": {
+      "manifest": {
+        "schemaVersion": 1,
+        "target": "wasm32-brickwright",
+        "buildPath": "brickwright/wasm32-brickwright",
+        "source": "examples/brickwright/canvas-circuit.cow",
+        "profile": "brickwright",
+        "sourceCommit": "b8c8958b4b0c03e521b7d6ec17a22402afaaf59f",
+        "files": [
+          {
+            "path": "program.wasm",
+            "size": 1952,
+            "sha256": "995c56e3c1d17e3e540f2ee0fcbd6e2723e20a972c2e7d61a2f55e77d332a894"
+          },
+          {
+            "path": "application-host.mjs",
+            "size": 18019,
+            "sha256": "c7f07eee7034874f02e9b2facb1a7f3ed8241045da5dda3514e0ab57d4e7178f"
+          },
+          {
+            "path": "application-worker.mjs",
+            "size": 9442,
+            "sha256": "d4f5cb52f064fdad8f2d8a3efdbbeb7ed9771e9cc9a3ad7972847fcd2153caa4"
+          },
+          {
+            "path": "COPYING",
+            "size": 1301,
+            "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+          }
+        ]
+      },
+      "matchesPriorP04Wasm": true
+    }
+  },
+  "invocationCorrection": "Initial catalog command referenced nonexistent test_target_catalog.py; corrected to existing test_platform_catalog.py, all 3 tests pass. No code change."
+}

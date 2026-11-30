@@ -143,6 +143,10 @@ the shipped payload's license closure.
 
 ### D01
 
+**Execution status (30 November 2026): IN PROGRESS.** [PR #27](https://github.com/CrispStrobe/cowgol/pull/27) implements the pinned inventory and additive required-notice repair, with standalone reconstruction and adversarial notice controls. Earlier-author authority remains unresolved; integration/hosted gates remain separate.
+See the [shared execution record](../reports/plan-execution-20261130/README.md)
+for exact public producers, retained evidence and remaining gates.
+
 **Complete zmac provenance and record the exact distribution disposition.**
 Owner: Cowgol documentation/package metadata. Dependencies: none.
 
@@ -173,6 +177,10 @@ DoD:
   notice-only. Contacting people requires explicit user authorization.
 
 ### D02
+
+**Execution status (30 November 2026): IN PROGRESS.** [PR #26](https://github.com/CrispStrobe/cowgol/pull/26) implements the first core/bootstrap isolation increment. Selected-target graph boundaries and optional-reference acquisition/distribution remain OPEN.
+See the [shared execution record](../reports/plan-execution-20261130/README.md)
+for exact public producers, retained evidence and remaining gates.
 
 **Separate core build rules from optional reference executors.**
 Owner: Cowgol build/CI. Dependencies: none for inventory; A02/A03 and X01/X02
@@ -231,6 +239,10 @@ DoD:
 
 ### P01
 
+**Execution status (30 November 2026): IN PROGRESS.** [PR #22](https://github.com/CrispStrobe/cowgol/pull/22) implements the routine repaired-BIOS pin; all seven hosted CP/M jobs pass. Final native/C-bridge attempts and integration remain gates.
+See the [shared execution record](../reports/plan-execution-20261130/README.md)
+for exact public producers, retained evidence and remaining gates.
+
 **Qualify the corrected CP/M BIOS pin routinely.**
 Owner: Cowgol CI; preserve upstream bw-board work. Dependencies: completed
 W1-W4, no assembler rewrite.
@@ -281,6 +293,10 @@ DoD:
 
 ### P03
 
+**Execution status (30 November 2026): IN PROGRESS.** [PR #23](https://github.com/CrispStrobe/cowgol/pull/23) implements deterministic source generation and the observed Lua 5.5 repair. Local two-build/fixed-point evidence passes; repaired hosted cross-host qualification remains a gate.
+See the [shared execution record](../reports/plan-execution-20261130/README.md)
+for exact public producers, retained evidence and remaining gates.
+
 **Make original-source compiler generation reproducible.**
 Owner: Cowgol generators/build. Dependencies: none.
 
@@ -302,6 +318,10 @@ DoD:
   proof and record any unavoidable toolchain-specific byte differences.
 
 ### P04
+
+**Execution status (30 November 2026): IN PROGRESS.** [PR #25](https://github.com/CrispStrobe/cowgol/pull/25) implements output/callback bounds and the managed-worker lifecycle. Fresh local packages pass Node 22 and three browser engines; current hosted acceptance remains a gate.
+See the [shared execution record](../reports/plan-execution-20261130/README.md)
+for exact public producers, retained evidence and remaining gates.
 
 **Bound application-WASM execution and own its worker lifecycle.**
 Owner: Cowgol reusable host/consumer contract. Dependencies: none.
@@ -327,6 +347,10 @@ DoD:
 ## Assembler replacement tasks
 
 ### A01
+
+**Execution status (30 November 2026): IN PROGRESS.** [PR #24](https://github.com/CrispStrobe/cowgol/pull/24) implements the native assembler pilot, checked metadata and file-failure preservation. Local native/portable and combined-preview checks pass. It depends on P01/P03 integration and current hosted gates.
+See the [shared execution record](../reports/plan-execution-20261130/README.md)
+for exact public producers, retained evidence and remaining gates.
 
 **Harden the existing native 8080 assembler.**
 Owner: Cowgol. Dependencies: none; D01 does not block implementation.

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "b8c8958b4b0c03e521b7d6ec17a22402afaaf59f",
+  "sourceTree": "214583ac38a056c698c906c4a14d360ed732dd84",
+  "sourceDirty": false,
+  "independentBuilds": 2,
+  "nativeGeneratorLuaVersions": [
+    "5.5.1",
+    "5.4.7"
+  ],
+  "sourceInputRecordsCompared": 791,
+  "preparedFilesCompared": 28,
+  "runtimeObjectsCompared": 2,
+  "packageFilesComparedIncludingManifestAndArchive": 28,
+  "allComparedBytesIdentical": true,
+  "comparisonNegativeTestsPassed": 4,
+  "requiredNoticesVerifiedAgainstTrustedCheckout": true,
+  "standalonePayloadsReconstructedIdentically": 26,
+  "archive": {
+    "path": "combined-cpm-wasm-tools.zip",
+    "bytes": 896923,
+    "sha256": "3fd70f83b4586ad54c3e536fe7c98fcbe6ee4d79c33137ae1889bb484f15fbf0",
+    "files": 28
+  },
+  "sourceStillClean": true,
+  "consumerQualification": "A01 and P01 agents consume this exact first package; their executions are reported separately.",
+  "remainingScope": "These are combined-source Linux checks, not a Linux/macOS cross-host build result."
+}

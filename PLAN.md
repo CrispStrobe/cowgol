@@ -54,12 +54,12 @@ audit, public source identities, acceptance gates and integration order.
 
 | Task | Saved work | Status and remaining gate |
 | --- | --- | --- |
-| P01 | [PR #22](https://github.com/CrispStrobe/cowgol/pull/22): corrected routine BIOS pin and regression | IN PROGRESS; local Node and three-engine package qualification passed; hosted compiler/board portability matrix pending |
-| P03 | [PR #23](https://github.com/CrispStrobe/cowgol/pull/23): stable generators and original-source comparison | IN PROGRESS; local fixed point and two clean packages match; hosted Linux passed, macOS exposed a Lua 5.5 compatibility defect under repair |
-| A01 | [PR #24](https://github.com/CrispStrobe/cowgol/pull/24): assembler operands, expressions, metadata and failure preservation | IN PROGRESS; 27 focused controls and 230 selected native executions pass; fresh public package and hosted gates pending; temporarily stacked on P03 |
+| P01 | [PR #22](https://github.com/CrispStrobe/cowgol/pull/22): corrected routine BIOS pin and regression | IN PROGRESS; local qualification and all seven hosted compiler/board jobs passed; newer ready-event native/C-bridge attempts pending |
+| P03 | [PR #23](https://github.com/CrispStrobe/cowgol/pull/23): stable generators and original-source comparison | IN PROGRESS; deterministic generation and Lua 5.5 repair are locally qualified; repaired hosted cross-host comparison pending |
+| A01 | [PR #24](https://github.com/CrispStrobe/cowgol/pull/24): assembler operands, expressions, metadata and failure preservation | IN PROGRESS; 27 focused controls, 230 selected native executions and fresh portable package pass; hosted gates pending; temporarily stacked on P03 |
 | P04 | [PR #25](https://github.com/CrispStrobe/cowgol/pull/25): bounded output and managed worker lifecycle | IN PROGRESS; fresh packaged payload passes Node 22 and three browser engines; hosted operating-system matrix pending |
 | D02 | [PR #26](https://github.com/CrispStrobe/cowgol/pull/26): isolated core/bootstrap first increment | IN PROGRESS; isolated-core and full native hosted checks passed; selected-target/reference-package boundaries remain separate open increments |
-| D01 | [PR #27](https://github.com/CrispStrobe/cowgol/pull/27): exact provenance inventory and required notices | IN PROGRESS; historical inventory reproduced and additive repair saved; clean package reconstruction and review underway |
+| D01 | [PR #27](https://github.com/CrispStrobe/cowgol/pull/27): exact provenance inventory and required notices | IN PROGRESS; inventory, required notices and complete reconstruction locally qualified; checkout-byte portability repair and hosted gates pending |
 
 These statuses describe saved review branches. They do not claim that the
 implementations are already integrated on main, that queued/skipped jobs

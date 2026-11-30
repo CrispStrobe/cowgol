@@ -1,0 +1,6 @@
+python3 scripts/build-brickwright.py --target "wasm32-wasi" --output-dir "dist/brickwright"
++ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 /workspace/scratch/a9b8b06fdc45/cowgol-combined-p04/scripts/compile-wasm.py /workspace/scratch/a9b8b06fdc45/cowgol-combined-p04/examples/brickwright/embedded-console.cow --profile wasi -o /workspace/scratch/a9b8b06fdc45/cowgol-combined-p04/dist/brickwright/.wasm32-wasi-ym2rocxb/program.wasm
+/workspace/scratch/a9b8b06fdc45/cowgol-combined-p04/dist/brickwright/wasm32-wasi
+python3 scripts/build-brickwright.py --target "wasm32-brickwright" --output-dir "dist/brickwright"
++ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 /workspace/scratch/a9b8b06fdc45/cowgol-combined-p04/scripts/compile-wasm.py /workspace/scratch/a9b8b06fdc45/cowgol-combined-p04/examples/brickwright/canvas-circuit.cow --profile brickwright -o /workspace/scratch/a9b8b06fdc45/cowgol-combined-p04/dist/brickwright/.wasm32-brickwright-3cul43d4/program.wasm
+/workspace/scratch/a9b8b06fdc45/cowgol-combined-p04/dist/brickwright/wasm32-brickwright

@@ -1,0 +1,9 @@
+test_different_original_source_record_cannot_compare (__main__.BuildComparisonTests.test_different_original_source_record_cannot_compare) ... ok
+test_identical_copies_compare_with_explicit_runtime_object_hashes (__main__.BuildComparisonTests.test_identical_copies_compare_with_explicit_runtime_object_hashes) ... ok
+test_same_directory_is_not_an_independent_build (__main__.BuildComparisonTests.test_same_directory_is_not_an_independent_build) ... ok
+test_valid_different_generated_c_cannot_compare (__main__.BuildComparisonTests.test_valid_different_generated_c_cannot_compare) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.503s
+
+OK

@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "scope": "A01 combined preview integration checks",
+  "sourceCommit": "b8c8958b4b0c03e521b7d6ec17a22402afaaf59f",
+  "sourceTree": "214583ac38a056c698c906c4a14d360ed732dd84",
+  "sourceDirty": false,
+  "boardCommit": "7ae919fdd9c88901617d0379bb537152154868de",
+  "compilerPackage": {
+    "bytes": 134857,
+    "sha256": "b67f75e68f9d73ef163863f4c72e4c8d5d63bb5f1cb3b38fa3947ec72089f130",
+    "sourceCommit": "b8c8958b4b0c03e521b7d6ec17a22402afaaf59f",
+    "sourceDirty": false
+  },
+  "node": "v22.16.0",
+  "lua": "5.5.1",
+  "checks": {
+    "bootstrapStages": 4,
+    "bootstrapMatchesCheckedIn": true,
+    "bootstrapMatchesPriorA01": true,
+    "freshNativeReferences": 16,
+    "focusedBootstrapTests": 27,
+    "focusedFreshNativeTests": 27,
+    "skippedTests": 0,
+    "finiteSourceCases": 7,
+    "finiteNativeAndPackagedAssemblerByteEquality": true,
+    "finiteIndependentConsoleFilesAndWarmBoot": true,
+    "layoutMetadata": true,
+    "cpmHostedAssemblerHosts": 2,
+    "cpmHostedControlsPerHost": 3
+  },
+  "evidence": [
+    {
+      "path": "bootstrap-fixed-point.json",
+      "bytes": 803,
+      "sha256": "4f3b6a61740b3e096d18357467e98edb19420f5ba737f2a35e042c5bb82d8575"
+    },
+    {
+      "path": "assembler-bootstrap-tests.log",
+      "bytes": 3585,
+      "sha256": "25ce1c1971904130f4a48b319bede2135cc7169314de29203da4d9a1b7596c3c"
+    },
+    {
+      "path": "assembler-native-tests.log",
+      "bytes": 3585,
+      "sha256": "08c5c58e2c00a55fc42078ea3b4b0454c532084a2a8fb772d938a72db4b79bd6"
+    },
+    {
+      "path": "cowasm8080-qualification.json",
+      "bytes": 10027,
+      "sha256": "dad11fcd944203e59e9d4e0c6c2a5a981fd16f48b1a75d566d362934161af45b"
+    },
+    {
+      "path": "native-reference-build.log",
+      "bytes": 244,
+      "sha256": "8e54c45ae444d52e60a2a1fc684eaf56f6ebf414f5fdc170928a29cc8f7e7618"
+    }
+  ]
+}

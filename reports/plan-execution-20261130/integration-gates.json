@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "repository": "CrispStrobe/cowgol",
+  "baselineMain": "5b250ab9897d8f7a64826d6c5238e4e8afc2e3e7",
+  "baselineMaster": "afec6f7bf131691471fc5cc7523dd03a577d62b3",
+  "policy": [
+    "Refresh actual refs, reviews, rules and jobs before every action; these heads and counts are checkpoints, not leases.",
+    "Use workflow path plus actual job name, not duplicate names across workflows.",
+    "Require latest applicable complete selected attempt at the actual head and tested prospective merge tree; substantive jobs must complete success.",
+    "Missing, queued, in-progress, skipped, neutral, failed, timed-out, cancelled and stale jobs are not passed gates.",
+    "Cancelled label-event duplicates are superseded by later ready/synchronize full selections; do not treat them as required successes.",
+    "Plan jobs must materialize every catalog child, with each child actually successful.",
+    "Include additional applicable workflows introduced by newer source/base changes; the listed sets are minimum initial scopes.",
+    "Inspect relevant job steps and artifact receipts, not only workflow aggregate status.",
+    "PR24 must target main after P01/PR22 and P03/PR23 integrate; never merge it into its temporary work branch.",
+    "Reconcile changed main into each candidate and qualify the resulting exact tree without dropping concurrent work.",
+    "Use normal merge commits with freshly verified expected_head_sha; never force-update main or change repository gates/settings."
+  ],
+  "requiredWorkflowJobs": {
+    ".github/workflows/core-build.yml": [
+      "isolated-core"
+    ],
+    ".github/workflows/ccpp.yml": [
+      "build-linux"
+    ],
+    ".github/workflows/brickwright.yml": [
+      "cgen-host"
+    ],
+    ".github/workflows/brickwright-wasm.yml": [
+      "wasm32",
+      "compiler-tools"
+    ],
+    ".github/workflows/brickwright-embedded.yml": [
+      "plan",
+      "firmware / microbit-v2",
+      "firmware / esp8266",
+      "firmware / stm32",
+      "firmware / pybadge",
+      "firmware / esp32",
+      "firmware / esp32-c3",
+      "firmware / esp32-s3"
+    ],
+    ".github/workflows/brickwright-rp2040.yml": [
+      "rp2040-sram"
+    ],
+    ".github/workflows/brickwright-8051.yml": [
+      "stc89c52rc"
+    ],
+    ".github/workflows/brickwright-retro.yml": [
+      "retro / cpm8080",
+      "retro / cpmz80",
+      "retro / msdos"
+    ],
+    ".github/workflows/brickwright-riscv.yml": [
+      "riscv32-console"
+    ],
+    ".github/workflows/brickwright-targets.yml": [
+      "plan",
+      "artifact / cgen-host",
+      "artifact / cgen-console",
+      "artifact / arduino-uno",
+      "artifact / arduino-nano",
+      "artifact / atmega168p",
+      "artifact / eater6502",
+      "artifact / arduino-mega"
+    ],
+    ".github/workflows/wasm-application-host.yml": [
+      "Fresh application bundles with pinned Emscripten",
+      "Node 22 on ubuntu-24.04",
+      "Node 22 on windows-latest",
+      "Node 22 on macos-15-intel",
+      "Browser and worker on chromium",
+      "Browser and worker on firefox",
+      "Browser and worker on webkit"
+    ],
+    ".github/workflows/wasm-cpm-board.yml": [
+      "Fresh compiler build and native COM comparison",
+      "Node 22 / ubuntu-24.04",
+      "Node 22 / windows-latest",
+      "Node 22 / macos-15-intel",
+      "Browser page and worker / chromium",
+      "Browser page and worker / firefox",
+      "Browser page and worker / webkit"
+    ],
+    ".github/workflows/cpmemu-wasm.yml": [
+      "Fresh SDK build and native comparison",
+      "Node 22 / ubuntu-24.04",
+      "Node 22 / windows-latest",
+      "Node 22 / macos-15-intel",
+      "Page and worker / chromium",
+      "Page and worker / firefox",
+      "Page and worker / webkit"
+    ],
+    ".github/workflows/source-reproducibility.yml": [
+      "Two original-source builds / ubuntu-24.04",
+      "Two original-source builds / macos-15-intel",
+      "Compare original-source Linux and macOS packages"
+    ]
+  },
+  "pullRequests": [
+    {
+      "number": 22,
+      "observedHead": "9406e0ad198dbc585798a8fdeb09decac880dcf5",
+      "requiredWorkflows": [
+        ".github/workflows/ccpp.yml",
+        ".github/workflows/brickwright.yml",
+        ".github/workflows/wasm-cpm-board.yml"
+      ],
+      "minimumJobs": 9,
+      "fullTierRequired": false,
+      "dependencies": []
+    },
+    {
+      "number": 23,
+      "observedHead": "d97048a3cc585390cb03043f128124bc9bb6f297",
+      "requiredWorkflows": [
+        ".github/workflows/ccpp.yml",
+        ".github/workflows/brickwright.yml",
+        ".github/workflows/brickwright-wasm.yml",
+        ".github/workflows/brickwright-embedded.yml",
+        ".github/workflows/brickwright-rp2040.yml",
+        ".github/workflows/brickwright-8051.yml",
+        ".github/workflows/brickwright-retro.yml",
+        ".github/workflows/brickwright-riscv.yml",
+        ".github/workflows/brickwright-targets.yml",
+        ".github/workflows/wasm-cpm-board.yml",
+        ".github/workflows/source-reproducibility.yml"
+      ],
+      "minimumJobs": 38,
+      "fullTierRequired": true,
+      "dependencies": []
+    },
+    {
+      "number": 24,
+      "observedHead": "7b9b7b716fa50939afa3cfad1a07161eaaaca7d0",
+      "requiredWorkflows": [
+        ".github/workflows/ccpp.yml",
+        ".github/workflows/brickwright.yml",
+        ".github/workflows/brickwright-wasm.yml",
+        ".github/workflows/brickwright-embedded.yml",
+        ".github/workflows/brickwright-rp2040.yml",
+        ".github/workflows/brickwright-8051.yml",
+        ".github/workflows/brickwright-retro.yml",
+        ".github/workflows/brickwright-riscv.yml",
+        ".github/workflows/brickwright-targets.yml",
+        ".github/workflows/wasm-application-host.yml",
+        ".github/workflows/wasm-cpm-board.yml",
+        ".github/workflows/source-reproducibility.yml"
+      ],
+      "minimumJobs": 45,
+      "fullTierRequired": true,
+      "dependencies": [
+        22,
+        23
+      ]
+    },
+    {
+      "number": 25,
+      "observedHead": "31ab78bbc6e2c86c1cba5d9620a2a527de0b77c7",
+      "requiredWorkflows": [
+        ".github/workflows/ccpp.yml",
+        ".github/workflows/brickwright.yml",
+        ".github/workflows/brickwright-wasm.yml",
+        ".github/workflows/brickwright-embedded.yml",
+        ".github/workflows/brickwright-rp2040.yml",
+        ".github/workflows/brickwright-8051.yml",
+        ".github/workflows/brickwright-retro.yml",
+        ".github/workflows/brickwright-riscv.yml",
+        ".github/workflows/brickwright-targets.yml",
+        ".github/workflows/wasm-application-host.yml",
+        ".github/workflows/wasm-cpm-board.yml"
+      ],
+      "minimumJobs": 42,
+      "fullTierRequired": true,
+      "dependencies": []
+    },
+    {
+      "number": 26,
+      "observedHead": "4dfcda1a9ca6c55f0df73126dd1214f5cc635dea",
+      "requiredWorkflows": [
+        ".github/workflows/core-build.yml",
+        ".github/workflows/ccpp.yml",
+        ".github/workflows/brickwright.yml",
+        ".github/workflows/brickwright-wasm.yml",
+        ".github/workflows/brickwright-embedded.yml",
+        ".github/workflows/brickwright-rp2040.yml",
+        ".github/workflows/brickwright-8051.yml",
+        ".github/workflows/brickwright-retro.yml",
+        ".github/workflows/brickwright-riscv.yml",
+        ".github/workflows/brickwright-targets.yml",
+        ".github/workflows/wasm-application-host.yml",
+        ".github/workflows/wasm-cpm-board.yml"
+      ],
+      "minimumJobs": 43,
+      "fullTierRequired": true,
+      "dependencies": []
+    },
+    {
+      "number": 27,
+      "observedHead": "35d149d94330c54f482ef4ed02e76b2420088c2a",
+      "requiredWorkflows": [
+        ".github/workflows/ccpp.yml",
+        ".github/workflows/brickwright.yml",
+        ".github/workflows/wasm-cpm-board.yml",
+        ".github/workflows/cpmemu-wasm.yml"
+      ],
+      "minimumJobs": 16,
+      "fullTierRequired": false,
+      "dependencies": []
+    }
+  ],
+  "specificSteps": {
+    "source-reproducibility.yml": [
+      "Perturb generator ordering and verify compiler fixed point",
+      "Independently regenerate and build two complete packages",
+      "Require exact sources, runtime objects, payloads and archives"
+    ],
+    "wasm-cpm-board.yml": "Require actual fresh build, prepared reconstruction, native references, strong BIOS positive/reverted-byte controls, entered-guest cancellation and recovery in every claimed host.",
+    "wasm-application-host.yml": "Require freshly packaged host and worker helper copies, resource limits and actual worker lifecycle plus both genuine applications/independent Node WASI.",
+    "core-build.yml": "Require building/executing with the optional source directories physically absent and bootstrap publication failure controls."
+  }
+}

@@ -1,0 +1,297 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "sourceCommit": "b8c8958b4b0c03e521b7d6ec17a22402afaaf59f",
+  "sourceTree": "214583ac38a056c698c906c4a14d360ed732dd84",
+  "sourceDirty": false,
+  "productSourceEdits": false,
+  "producer": {
+    "packagePath": "/workspace/scratch/a9b8b06fdc45/cowgol-combined-p03/.obj/combined-lua55",
+    "sourceCommit": "b8c8958b4b0c03e521b7d6ec17a22402afaaf59f",
+    "sourceDirty": false,
+    "lua": "5.5.1",
+    "emscripten": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.64 (a1fe3902bf73a3802eae0357d273d0e37ea79898)",
+    "payloads": 27,
+    "preparedInputs": 28,
+    "originalSourceInputs": 791,
+    "manifest": {
+      "size": 134857,
+      "sha256": "b67f75e68f9d73ef163863f4c72e4c8d5d63bb5f1cb3b38fa3947ec72089f130"
+    },
+    "allPayloadHashesRecheckedAfterConsumers": true
+  },
+  "nativeReferences": {
+    "sourceCommit": "b8c8958b4b0c03e521b7d6ec17a22402afaaf59f",
+    "sourceDirty": false,
+    "lua": "5.4.7",
+    "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+    "programs": 16,
+    "manifest": {
+      "size": 14325,
+      "sha256": "fea6cd9120962cac9aad18a95892bb791abdbf85e33b5e1e12d340d2ac42c258"
+    }
+  },
+  "board": {
+    "commit": "7ae919fdd9c88901617d0379bb537152154868de",
+    "files": {
+      "package.json": {
+        "bytes": 2969,
+        "sha256": "ff91e0e077c6e39cea49f5c1f07219637fee72f206a670649178a6a09d5e3e8c"
+      },
+      "roms/cpm/bios.bin": {
+        "bytes": 527,
+        "sha256": "d12f911854cb093aaf396b90d53590043ccae7fde42db34472890e908cc6c2ec"
+      },
+      "roms/cpm/cpm22-64k.bin": {
+        "bytes": 5683,
+        "sha256": "e4d9e61e14325e405456eaee5b84e9baa1243f5eb9f8c45341872eeb62cf486d"
+      },
+      "src/ay-3-8912.js": {
+        "bytes": 14640,
+        "sha256": "cf34ec93b1a16c292a971e721b6d2ceb791a3a9739140d8c73f0b2aa5cfe3be1"
+      },
+      "src/buffer244.js": {
+        "bytes": 1097,
+        "sha256": "cabd1579bf709c174dca5c03fd0470cab3ded9526310c57c3f4d18c16fb335f2"
+      },
+      "src/cpm-system.js": {
+        "bytes": 9619,
+        "sha256": "87021d9a40c4c76d55031ac847b58363ce4b8df54dd777dd2facf9e43e4b1b62"
+      },
+      "src/instruction-debug-events.js": {
+        "bytes": 31969,
+        "sha256": "a9878350aac83b4392f1f77fc7cfa4030f4098e7ba021ee796d3b14a7421a206"
+      },
+      "src/latch374.js": {
+        "bytes": 1350,
+        "sha256": "78cab7db792dc201f5ae2451f7106d1e068e864d6e24bbd7e6b45fa160887772"
+      },
+      "src/machine-checkpoint.js": {
+        "bytes": 8280,
+        "sha256": "576a8420212a8eedaf89dc0dff27cb26e8a7e73c89162e242d65b8e1cc3f0139"
+      },
+      "src/mc6845.js": {
+        "bytes": 11618,
+        "sha256": "1619a819f53b152ccfe3eacf2b67b0768039ef609c82375007f6bbf373e570d8"
+      },
+      "src/mc6850.js": {
+        "bytes": 2854,
+        "sha256": "e987c5243a92a7b43533a99ff9bf2da29e0bd608a2417162c7b5dfeb1cb75889"
+      },
+      "src/tms9918.js": {
+        "bytes": 15097,
+        "sha256": "afa16b1f3cec6d6b7b41b0855be7c8f4d36312e3a8abd8421360b1ef403828b3"
+      },
+      "src/z80-ctc.js": {
+        "bytes": 6314,
+        "sha256": "ca07b685630a646fb22eabc095b6e4013009268c6a85b7168418accb52990c7f"
+      },
+      "src/z80-machine.js": {
+        "bytes": 34254,
+        "sha256": "1296db74640b24cd7f8c9e215a6d7eed9e40e00d407c1fbecaa00841860ee242"
+      },
+      "src/z80.js": {
+        "bytes": 36616,
+        "sha256": "2a83493f98a5c227680bef50dbf38f388e0be4f560a2a015b03aa875458f9b01"
+      },
+      "src/zx-tape.js": {
+        "bytes": 3391,
+        "sha256": "1fed055d60467bc0bf44a004f586fb7f21d8350814492fba2d29a3cbac69cc63"
+      },
+      "src/zx-ula.js": {
+        "bytes": 15389,
+        "sha256": "8665185fb88b4db0fac0e998a312f1460f1a4d79300743aa4d21ba995264f1ba"
+      }
+    }
+  },
+  "host": {
+    "platform": "Linux x86_64",
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "playwright": "1.62.0",
+    "webkitEnvironment": {
+      "LD_LIBRARY_PATH": "/workspace/scratch/372870ef0d26/tools/browser-native/usr/lib/x86_64-linux-gnu",
+      "PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS": "1"
+    },
+    "webkitNote": "Same verified local libGLESv2 setup as P01; only Playwright system preflight bypassed. All real page/worker assertions executed."
+  },
+  "realPackageCorruptionTests": 8,
+  "noticeControls": "Omissions, archive-only removal, one-sided replacement and both-copy replacement with updated hashes; four mapped notices anchored to trusted checkout.",
+  "results": {
+    "node22": {
+      "schemaVersion": 1,
+      "environment": "node",
+      "version": "v22.16.0",
+      "platform": "linux",
+      "architecture": "x64",
+      "mainRuns": 19,
+      "workerRuns": 19,
+      "mainWorkerReceiptsEqual": true,
+      "parentResponsive": true,
+      "heartbeatTicks": 11,
+      "guestEnteredLoop": true,
+      "workerTerminated": true,
+      "freshWorkerPassed": true,
+      "hostExitCodePreserved": true
+    },
+    "chromium": {
+      "schemaVersion": 1,
+      "environment": "browser",
+      "browser": "chromium",
+      "version": "151.0.7922.34",
+      "pageRuns": 20,
+      "workerRuns": 20,
+      "pageWorkerReceiptsEqual": true,
+      "parentResponsive": true,
+      "heartbeatTicks": 12,
+      "guestEnteredLoop": true,
+      "workerTerminated": true,
+      "freshWorkerPassed": true
+    },
+    "firefox": {
+      "schemaVersion": 1,
+      "environment": "browser",
+      "browser": "firefox",
+      "version": "153.0",
+      "pageRuns": 20,
+      "workerRuns": 20,
+      "pageWorkerReceiptsEqual": true,
+      "parentResponsive": true,
+      "heartbeatTicks": 11,
+      "guestEnteredLoop": true,
+      "workerTerminated": true,
+      "freshWorkerPassed": true
+    },
+    "webkit": {
+      "schemaVersion": 1,
+      "environment": "browser",
+      "browser": "webkit",
+      "version": "26.5",
+      "pageRuns": 20,
+      "workerRuns": 20,
+      "pageWorkerReceiptsEqual": true,
+      "parentResponsive": true,
+      "heartbeatTicks": 10,
+      "guestEnteredLoop": true,
+      "workerTerminated": true,
+      "freshWorkerPassed": true
+    }
+  },
+  "contexts": [
+    {
+      "environment": "node22",
+      "context": "main",
+      "executions": 19,
+      "biosWitnessPassed": true,
+      "revertedBiosRejected": true,
+      "freshMachinePassed": true
+    },
+    {
+      "environment": "node22",
+      "context": "worker",
+      "executions": 19,
+      "biosWitnessPassed": true,
+      "revertedBiosRejected": true,
+      "freshMachinePassed": true
+    },
+    {
+      "environment": "chromium",
+      "context": "page",
+      "executions": 20,
+      "biosWitnessPassed": true,
+      "revertedBiosRejected": true,
+      "freshMachinePassed": true
+    },
+    {
+      "environment": "chromium",
+      "context": "worker",
+      "executions": 20,
+      "biosWitnessPassed": true,
+      "revertedBiosRejected": true,
+      "freshMachinePassed": true
+    },
+    {
+      "environment": "firefox",
+      "context": "page",
+      "executions": 20,
+      "biosWitnessPassed": true,
+      "revertedBiosRejected": true,
+      "freshMachinePassed": true
+    },
+    {
+      "environment": "firefox",
+      "context": "worker",
+      "executions": 20,
+      "biosWitnessPassed": true,
+      "revertedBiosRejected": true,
+      "freshMachinePassed": true
+    },
+    {
+      "environment": "webkit",
+      "context": "page",
+      "executions": 20,
+      "biosWitnessPassed": true,
+      "revertedBiosRejected": true,
+      "freshMachinePassed": true
+    },
+    {
+      "environment": "webkit",
+      "context": "worker",
+      "executions": 20,
+      "biosWitnessPassed": true,
+      "revertedBiosRejected": true,
+      "freshMachinePassed": true
+    }
+  ],
+  "limitations": [
+    "Local Linux qualification only; hosted Windows/macOS/other jobs are separate gates.",
+    "Consumes the exact single verified producer package unchanged; independent second production/reconstruction owned by P03.",
+    "D01 earlier-author authority and D03 wider runtime provenance remain unresolved."
+  ],
+  "artifacts": [
+    {
+      "path": "node22.json",
+      "size": 37567,
+      "sha256": "95fb494efcc30fd10be59add57fd8455c59f71ea64492b32aea571a6999848aa"
+    },
+    {
+      "path": "chromium.json",
+      "size": 39283,
+      "sha256": "f1a24c63104c9031501da8f4154ba3f495272902db5367a3a8ad952f1f342187"
+    },
+    {
+      "path": "firefox.json",
+      "size": 39274,
+      "sha256": "d29f6178977f93caa4a02d6b44b5760aec517f5872e1c2601f2c0c62861fa04d"
+    },
+    {
+      "path": "webkit.json",
+      "size": 39272,
+      "sha256": "a75cc70a67c09d017a7e485132a04c49bcd8ea0dfdb78c3d1a3727785414c110"
+    },
+    {
+      "path": "package-manifest.json",
+      "size": 134857,
+      "sha256": "b67f75e68f9d73ef163863f4c72e4c8d5d63bb5f1cb3b38fa3947ec72089f130"
+    },
+    {
+      "path": "native-reference-manifest.json",
+      "size": 14325,
+      "sha256": "fea6cd9120962cac9aad18a95892bb791abdbf85e33b5e1e12d340d2ac42c258"
+    },
+    {
+      "path": "package-verification.json",
+      "size": 289,
+      "sha256": "acd5e998b6e89eb50f059fff1248ec8a8876cd995890241b383aa9432ed60da1"
+    },
+    {
+      "path": "notice-negative-tests.log",
+      "size": 1478,
+      "sha256": "22a980db228717876083320bf8e7d039c32d773fa2aac86700d4616d902cd87a"
+    },
+    {
+      "path": "native-reference-programs.zip",
+      "size": 12849,
+      "sha256": "b285da6d06762e27c20a818eed58cd2364108b9b6262c1c42787e5dd5161417e"
+    }
+  ]
+}

@@ -36,11 +36,11 @@ incremental remote commits with verified exact Git trees.
 | Task | PR / branch | Public checkpoint at this report revision |
 | --- | --- | --- |
 | P01 | [#22](https://github.com/CrispStrobe/cowgol/pull/22), `work/p01-bios-qualification-20261130` | `9406e0ad198dbc585798a8fdeb09decac880dcf5` |
-| P03 | [#23](https://github.com/CrispStrobe/cowgol/pull/23), `work/p03-source-generation-20261130` | `10f8f79d444aa69a4bfc0cbc25562ad957a2a5ae` |
-| A01 | [#24](https://github.com/CrispStrobe/cowgol/pull/24), `work/cowasm8080-hardening-20261130` | `2da50d5e2a3b376c3d99ad300cb8d2199c591a5f` |
+| P03 | [#23](https://github.com/CrispStrobe/cowgol/pull/23), `work/p03-source-generation-20261130` | `d97048a3cc585390cb03043f128124bc9bb6f297` |
+| A01 | [#24](https://github.com/CrispStrobe/cowgol/pull/24), `work/cowasm8080-hardening-20261130` | `7b9b7b716fa50939afa3cfad1a07161eaaaca7d0` |
 | P04 | [#25](https://github.com/CrispStrobe/cowgol/pull/25), `work/p04-wasm-resource-limits-20261130` | `31ab78bbc6e2c86c1cba5d9620a2a527de0b77c7` |
 | D02 | [#26](https://github.com/CrispStrobe/cowgol/pull/26), `work/d02-core-isolation-20261130` | `4dfcda1a9ca6c55f0df73126dd1214f5cc635dea` |
-| D01 | [#27](https://github.com/CrispStrobe/cowgol/pull/27), `work/d01-zmac-provenance-20261130` | `07280ffaf6c15254f56ff18186393b57f8ef2a2c` |
+| D01 | [#27](https://github.com/CrispStrobe/cowgol/pull/27), `work/d01-zmac-provenance-20261130` | `35d149d94330c54f482ef4ed02e76b2420088c2a` |
 
 Refresh remote refs and PR bodies before continuing. These are checkpoints,
 not an instruction to overwrite later work. Evidence-only descendants name
@@ -64,9 +64,16 @@ Linux WebKit 26.5 each ran 20 page and 20 worker compiler cases, plus
 separate BIOS, cancellation and recovery controls.
 
 [P01 receipts](https://github.com/CrispStrobe/cowgol/tree/9406e0ad198dbc585798a8fdeb09decac880dcf5/reports/p01-bios-20261130)
-retain source/machine identities. Hosted native and C bridge checks passed;
-the seven-job hosted compiler/board matrix is still pending here. Local
-Linux observations do not qualify Windows/macOS or Safari on a Mac.
+retain source/machine identities. All seven actual hosted compiler/board jobs passed in
+[run 46511291751](https://github.com/CrispStrobe/cowgol/actions/runs/46511291751):
+fresh producer, Node on Linux/Windows/macOS and three browser engines. The
+[downloaded hosted receipts](hosted-p01/qualification.json) verify all nine
+artifact ZIP digests, clean producer/native identities, the same package in
+every consumer, strong BIOS controls, cancellation and recovery. Producer
+`0c85910d` has exactly the PR head tree `62afbbea`. All 23 reconstructed
+payloads match. Later ready-event native/C-bridge attempts are still pending
+here; their earlier same-head passes remain distinct. Linux WebKit does not
+claim Safari/macOS device qualification.
 
 ### P03: original-source reproducibility
 
@@ -90,8 +97,13 @@ Hosted Linux original-source generation passed in
 [run 46511662244](https://github.com/CrispStrobe/cowgol/actions/runs/46511662244).
 The macOS job found a real Lua 5.5.1 compatibility parse error: the inherited
 generator reassigns `_`, a for-loop variable now treated as constant.
-That defect is being repaired; the dependent cross-host comparison was
-skipped and is not qualified. The complete native matrix remains a gate.
+The repair is saved at `5ca21946b4cb32a55f7c1f5e5dceb4c5ca704c42`, with
+evidence at `d97048a3`. Four ordering tests pass on each of Lua 5.1.5, 5.3.6,
+5.4.7 and 5.5.1; all six real generated outputs are byte-identical across
+versions and to the preceding implementation. All four bootstrap hashes
+remain equal, and 46 nncgen fixtures pass with Lua 5.5. The failed run
+retains both original parse errors; its skipped dependent comparison is not
+qualified. Repaired hosted cross-host and full target jobs remain gates.
 
 ### A01: owned 8080 assembler
 
@@ -114,7 +126,14 @@ All 27 focused controls pass with bootstrap and fresh-native assemblers;
 230 selected native executions pass on the combined source. The public
 `2da50d5e` merge preserves P03 `10f8f79d` as a parent and refreshes all four
 bootstrap C files to a deterministic fixed point. Fresh package/reference
-qualification is running from that exact clean public producer.
+qualification passed from that exact clean public producer. The final
+P03 Lua 5.5 merge at `3821a7cf` preserves all 23 payloads, 16 native COM
+references, both CP/M-hosted assembler binaries and four bootstrap outputs;
+focused, finite, CP/M-hosted and Node 22 checks reran successfully. Its
+evidence-only child is `7b9b7b71`. Native ELF differences are confined to
+debug information and the build-ID note; generated C and every other section
+match. [A01 receipts](https://github.com/CrispStrobe/cowgol/tree/7b9b7b716fa50939afa3cfad1a07161eaaaca7d0/reports/cowasm8080-20261130)
+retain each actual producer identity.
 
 PR #24 temporarily targets P03's branch. After P03 integrates, retarget
 #24 to main and verify the resulting merge tree. **Do not merge #24 into
@@ -176,10 +195,36 @@ SDK notices are mapped separately.
 Three additional notices are required in both payload and prepared archive;
 schema version 1 and assembler implementation bytes are retained. The
 [D01 record](https://github.com/CrispStrobe/cowgol/tree/07280ffaf6c15254f56ff18186393b57f8ef2a2c/reports/d01-zmac-20261130)
-includes reproduction code and pinned evidence. Clean package reconstruction
-and independent verifier review are underway. This is a documented
+includes reproduction code and pinned evidence. Clean public producer `07280ffa` and verifier `b67cb676` passed complete
+26-payload reconstruction, 11 native diagnostics, six publication controls,
+24 host controls and eight real-package corruption tests. Both zmac outputs
+and all six prepared assembler inputs match original public `002bf23b`.
+Independent review found and repaired coordinated notice replacement: the
+verifier now anchors all four notices in trusted checkout bytes. Node 22
+main/worker runs pass, with source-specific receipts at `35d149d9`. An
+additional ordinary-Windows-checkout byte-preservation check is in progress.
+This is a documented
 transitional disposition, not blanket permission for every earlier author
 or closure of the general D03 payload-manifest task.
+
+## Combined preview and hosted acceptance
+
+The six branches were also merged conflict-free into a separate public
+preview, `b8c8958b4b0c03e521b7d6ec17a22402afaaf59f`, tree
+`214583ac38a056c698c906c4a14d360ed732dd84`. Its [combined qualification](combined-preview/README.md)
+passes the complete original-source/prepared reconstruction, shared-package
+Node/browser/BIOS/notice gates, native assembler controls and freshly built
+WASM application host/worker gates. The exact combined compiler package,
+application bundles, manifests and raw receipts are retained there. This
+preview is not a main merge or an extra all-task PR.
+
+[integration-gates.json](integration-gates.json) enumerates the initial
+required workflow/job sets: P01 9, P03 38, A01 45, P04 42, D02 43, D01 16.
+These are scoped execution gates, not a claim about repository branch
+protection. Include any further applicable jobs introduced by changed
+source or base. The 21:23 and 21:35 UTC snapshots are historical observations;
+refresh actual heads and jobs before integration. Successful dynamic plan
+jobs alone never substitute for their 14 required artifact/firmware children.
 
 ## Integration and next dependencies
 
