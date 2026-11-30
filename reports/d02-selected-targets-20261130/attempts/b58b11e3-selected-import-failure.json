@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "b58b11e3669027750ea32bf7efca06b7f78e80c2",
+  "sourceTree": "015a0c3fd3f883a55142fd735dc3ce5d0d50cfa3",
+  "sourceDirty": false,
+  "checks": {
+    "cpm": {
+      "passed": true,
+      "initiallyOmittedDirectories": [
+        "third_party/amigacpm",
+        "third_party/apout",
+        "third_party/djlink",
+        "third_party/emu2",
+        "third_party/lib6502",
+        "third_party/musashi",
+        "third_party/rc2014emu",
+        "third_party/z80ex",
+        "tools/amigacpmemu",
+        "tools/ataritosemu",
+        "tools/cpmemu",
+        "tools/fuzix6303emu",
+        "tools/lx68kemu",
+        "tools/obpemu",
+        "tools/tubeemu"
+      ],
+      "artifactSha256": {
+        "ncpm": {
+          "argv": "47952a26796587fbb33ce1708e956d8d1ba5786e64ace4345e10d9c93c41255a",
+          "file": "15146a0df35c7b73e8ab5d7a76f202f12d8500d6693467ead958658c8ad6d292",
+          "filetester": "50bf1ac1237fcfa76aa2fb45289c01964ed881380e891c46359fe57827855416",
+          "helloworld": "db7578c8865e5ceb0a04fe7bd6f6f8c67151e121b7220ef1fe810551c7aae7fb",
+          "icando": "54463c87b63331d0fb6844f3213364884f9404d89fa3152f2e1ca15baf2b8fa4",
+          "mandel": "8a4bd9dad12778b9f10f050ba8798409f4f6ae3ec6359a854316d5ce27abeb7b"
+        },
+        "ncpmz": {
+          "argv": "53d1d9a7c1b1feeb9afc848b3ff7efae5d5c4bfa83bd74588eb3d08a7d2453bb",
+          "file": "ed6cd1574f02a05341ea161a082b6b300a8cdc8701b1325008570b82aa266fda",
+          "filetester": "1711ad765f8bea0636fda373ed088dfb1bbc377877206a593bb535765d48dfd2",
+          "helloworld": "1350115d2f9837f2c52290ab16778e044b575733b70716e28e30ebfd3675da34",
+          "icando": "dbd02ba9a40abba7f1cc79e4e20cb32bd357048e6b6729544ed56c9dcbc3823d",
+          "mandel": "a5340d496dc3ec2a7c99eace50ccd2bb081898ef2b30f09543be9b6be92afdbc"
+        }
+      },
+      "referenceFixtureExecutions": {
+        "ncpm": 46,
+        "ncpmz": 46
+      },
+      "mixedRequestUnixFixtureExecutions": 46,
+      "missingAssemblerAndExecutorRejected": true,
+      "previousArtifactsPreserved": true
+    },
+    "dos": {
+      "passed": true,
+      "initiallyOmittedDirectories": [
+        "third_party/amigacpm",
+        "third_party/apout",
+        "third_party/emu2",
+        "third_party/lib6502",
+        "third_party/musashi",
+        "third_party/rc2014emu",
+        "third_party/z80ex",
+        "third_party/zmac",
+        "tools/amigacpmemu",
+        "tools/ataritosemu",
+        "tools/cpmemu",
+        "tools/fuzix6303emu",
+        "tools/lx68kemu",
+        "tools/obpemu",
+        "tools/tubeemu"
+      ],
+      "artifactSha256": {
+        "argv": "64843ba6d5c19f6372fe0288523f7a15f1dfa38c65249c8fcff7cbaf323b479a",
+        "file": "86952fb1f6a336215f5fab478ea8457c5ddc5759409eca8f156fd2f1b4d041ef",
+        "filetester": "cfad6758a70b67c6ad2ee70df0738ef378e4ce119224df522fc9653738f4968d",
+        "helloworld": "f9d3d77f5965dde196f96e8bd18c568dbbfd75ecd01611323b01a20bfaa5dd41",
+        "icando": "48f23f6a9e61cdd93775ef515e5f5cdba6b2fbd143959a571c47472c412432f4",
+        "mandel": "5282e650547cc469e530a6b60cafd0c4896a7c74e9a1bafb77eac6b1c35b940e"
+      },
+      "referenceFixtureExecutions": {
+        "msdos": 46
+      },
+      "missingLinkerAndExecutorRejected": true,
+      "previousArtifactsPreserved": true
+    },
+    "pdp11": {
+      "passed": true,
+      "omittedDirectories": [
+        "third_party/amigacpm",
+        "third_party/djlink",
+        "third_party/emu2",
+        "third_party/lib6502",
+        "third_party/musashi",
+        "third_party/rc2014emu",
+        "third_party/z80ex",
+        "third_party/zmac",
+        "tools/amigacpmemu",
+        "tools/ataritosemu",
+        "tools/cpmemu",
+        "tools/fuzix6303emu",
+        "tools/lx68kemu",
+        "tools/obpemu",
+        "tools/tubeemu"
+      ],
+      "artifactSha256": {
+        "unixv7": {
+          "argv": "7c499ac2661ac35dccc5141d52036c9b6e23533482cd6a644c0e7f4c097793ae",
+          "file": "04171b55c85eecdde00dfa50b301606e92edc04eb6cfd18b8474804ec0499831",
+          "filetester": "26cac48fe7da3697fb632302efe354f1ca0c2a118a72464e7fe0b61e80268c45",
+          "helloworld": "9e0206fdee77966b38b7b0d6a1fdce80d0d175d2257170ad2891705a8dfd2ac0",
+          "icando": "c5494d804dc9d811652988d6f168075bc3c398c43ad21e71a2141c5c86a405c5",
+          "mandel": "1bb9189bcac9e3a7a85a176c02d88b8aa49063f834c8c2be303863551243c461"
+        },
+        "bk10dx": {
+          "argv": "a5a03091e3981060283f71226e73dd9c88c093eae27df69c61120964e6f67f1d",
+          "file": "9dd7aaf14ada82c94c0d3e117f20eff6afd9acafb1060c631002337aff26b617",
+          "filetester": "b52fa5742c9a919828ec661e6052a8a76fde05c679ec15f4694ae01278ab5cca",
+          "helloworld": "e0542820f4389fd618d988cfeb9990205cabc8bcc79ce74b79577e46e15108a2",
+          "icando": "0ef3f86a264333371613e682cd268d7f547794e90f7189338842dd7cd43d7f19",
+          "mandel": "71d2e3a51f9d1dbb56a6f5b590f6f23eb47f59dec87127be490743536f0ddab8"
+        }
+      },
+      "referenceFixtureExecutions": {
+        "unixv7": 46
+      },
+      "bk10dxScope": "build-only",
+      "unknownMixedAndMissingFullProfilesRejected": true,
+      "previousArtifactsPreserved": true
+    }
+  }
+}

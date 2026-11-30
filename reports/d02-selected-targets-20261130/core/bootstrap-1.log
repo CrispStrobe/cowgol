@@ -1,0 +1,89 @@
+Environment changed --- regenerating
+AB
+loading build.py
+loading config.py
+loading native_targets.py
+loading src/cowfe/build.py
+loading src/build.py
+loading build/utils.py
+loading src/toolchains.py
+loading build/c.py
+loading build/toolchain.py
+loading build/tass64.py
+loading build/nasm.py
+loading third_party/lemon/build.py
+loading bootstrap/build.py
+loading rt/cgen/build.py
+loading src/cowbe/build.py
+loading tools/newgen/build.py
+loading build/yacc.py
+loading build/gpp.py
+loading src/cowlink/build.py
+loading src/cowwrap/build.py
+loading src/cowasm/build.py
+loading tests/build.py
+[1/65] MKMIDCODESFE src/+midcodesfecoh
+[2/65] FLEX tools/newgen/+lexer
+[3/65] RULE src/cowbe/+src/cowbe/+gen-cgen/preprocessed
+[4/65] MKCOBOUT src/+coboutcoh
+[5/65] MKIBURGCODES src/+iburgcodes
+[6/65] COPY src/cowfe/+arch-cgen
+[7/65] MKMIDCODESBE src/+midcodesbecoh
+[8/65] MKCOBIN src/+cobincoh
+[9/65] COPY src/cowlink/+arch-cgen
+[10/65] CC third_party/lemon/+lemon-cowgol/third_party/lemon/lemon-cowgol.c
+[11/65] CC bootstrap/+cowwrap/bootstrap/cowwrap.bootstrap.c
+[12/65] CC bootstrap/+cowlink/bootstrap/cowlink-cgen.bootstrap.c
+[13/65] CLINK third_party/lemon/+lemon-cowgol
+[14/65] CLINK bootstrap/+cowwrap
+[15/65] CLINK bootstrap/+cowlink
+[16/65] LEMON-COWGOL src/cowfe/+parser
+[17/65] COWWRAP-NCGEN rt/cgen/+cowgolcoo
+[18/65] CC third_party/lemon/+lemon/third_party/lemon/lemon.c
+[19/65] CLINK third_party/lemon/+lemon
+[20/65] CC bootstrap/+cowbe/bootstrap/cowbe-cgen.bootstrap.c
+[21/65] LEMON tools/newgen/+parser
+[22/65] CLINK bootstrap/+cowbe
+[23/65] CC tools/newgen/+newgen/tools/newgen/main.c
+[24/65] CC tools/newgen/+newgen/tools/newgen/utils.c
+[25/65] CC tools/newgen/+newgen/tools/newgen/+parser/parser.c
+[26/65] CC tools/newgen/+newgen/tools/newgen/+lexer/lexer.yy.c
+[27/65] CLINK tools/newgen/+newgen
+[28/65] NEWGEN src/cowbe/+gen-cgen
+[29/65] CC bootstrap/+cowfe/bootstrap/cowfe-cgen.bootstrap.c
+[30/65] CLINK bootstrap/+cowfe
+[31/65] COWFE-NCGEN src/cowlink/+src/cowlink/+src/cowlink/+cowlink-for-cgen-with-ncgen/main/cowfe
+[32/65] COWFE-NCGEN src/cowbe/+src/cowbe/+src/cowbe/+cowbe-for-cgen-with-ncgen/main/cowfe
+[33/65] COWFE-NCGEN src/cowfe/+src/cowfe/+src/cowfe/+cowfe-for-cgen-with-ncgen/main/cowfe
+[34/65] COWBE-NCGEN src/cowlink/+src/cowlink/+cowlink-for-cgen-with-ncgen/main
+[35/65] COWBE-NCGEN src/cowbe/+src/cowbe/+cowbe-for-cgen-with-ncgen/main
+[36/65] COWLINK-NCGEN src/cowlink/+src/cowlink/+cowlink-for-cgen-with-ncgen/cowlink
+[37/65] COWBE-NCGEN src/cowfe/+src/cowfe/+cowfe-for-cgen-with-ncgen/main
+[38/65] COWLINK-NCGEN src/cowbe/+src/cowbe/+cowbe-for-cgen-with-ncgen/cowlink
+[39/65] CC src/cowlink/+cowlink-for-cgen-with-ncgen/src/cowlink/+src/cowlink/+cowlink-for-cgen-with-ncgen/cowlink/cowlink-for-cgen-with-ncgen.c
+[40/65] COWLINK-NCGEN src/cowfe/+src/cowfe/+cowfe-for-cgen-with-ncgen/cowlink
+[41/65] CLINK src/cowlink/+cowlink-for-cgen-with-ncgen
+[42/65] CC src/cowbe/+cowbe-for-cgen-with-ncgen/src/cowbe/+src/cowbe/+cowbe-for-cgen-with-ncgen/cowlink/cowbe-for-cgen-with-ncgen.c
+[43/65] CLINK src/cowbe/+cowbe-for-cgen-with-ncgen
+[44/65] CC src/cowfe/+cowfe-for-cgen-with-ncgen/src/cowfe/+src/cowfe/+cowfe-for-cgen-with-ncgen/cowlink/cowfe-for-cgen-with-ncgen.c
+[45/65] CLINK src/cowfe/+cowfe-for-cgen-with-ncgen
+[46/65] COWFE-NNCGEN src/cowwrap/+src/cowwrap/+src/cowwrap/+cowwrap-with-nncgen/main/cowfe
+[47/65] COWFE-NNCGEN src/cowlink/+src/cowlink/+src/cowlink/+cowlink-for-cgen-with-nncgen/main/cowfe
+[48/65] COWFE-NNCGEN src/cowbe/+src/cowbe/+src/cowbe/+cowbe-for-cgen-with-nncgen/main/cowfe
+[49/65] COWFE-NNCGEN src/cowfe/+src/cowfe/+src/cowfe/+cowfe-for-cgen-with-nncgen/main/cowfe
+[50/65] COWBE-NNCGEN src/cowwrap/+src/cowwrap/+cowwrap-with-nncgen/main
+[51/65] COWBE-NNCGEN src/cowlink/+src/cowlink/+cowlink-for-cgen-with-nncgen/main
+[52/65] COWLINK-NNCGEN src/cowwrap/+src/cowwrap/+cowwrap-with-nncgen/cowlink
+[53/65] COWBE-NNCGEN src/cowbe/+src/cowbe/+cowbe-for-cgen-with-nncgen/main
+[54/65] COWLINK-NNCGEN src/cowlink/+src/cowlink/+cowlink-for-cgen-with-nncgen/cowlink
+[55/65] COWBE-NNCGEN src/cowfe/+src/cowfe/+cowfe-for-cgen-with-nncgen/main
+[56/65] COWLINK-NNCGEN src/cowbe/+src/cowbe/+cowbe-for-cgen-with-nncgen/cowlink
+[57/65] CC src/cowwrap/+cowwrap-with-nncgen/src/cowwrap/+src/cowwrap/+cowwrap-with-nncgen/cowlink/cowwrap-with-nncgen.c
+[58/65] COWLINK-NNCGEN src/cowfe/+src/cowfe/+cowfe-for-cgen-with-nncgen/cowlink
+[59/65] CC src/cowlink/+cowlink-for-cgen-with-nncgen/src/cowlink/+src/cowlink/+cowlink-for-cgen-with-nncgen/cowlink/cowlink-for-cgen-with-nncgen.c
+[60/65] CLINK src/cowwrap/+cowwrap-with-nncgen
+[61/65] CLINK src/cowlink/+cowlink-for-cgen-with-nncgen
+[62/65] CC src/cowbe/+cowbe-for-cgen-with-nncgen/src/cowbe/+src/cowbe/+cowbe-for-cgen-with-nncgen/cowlink/cowbe-for-cgen-with-nncgen.c
+[63/65] CLINK src/cowbe/+cowbe-for-cgen-with-nncgen
+[64/65] CC src/cowfe/+cowfe-for-cgen-with-nncgen/src/cowfe/+src/cowfe/+cowfe-for-cgen-with-nncgen/cowlink/cowfe-for-cgen-with-nncgen.c
+[65/65] CLINK src/cowfe/+cowfe-for-cgen-with-nncgen

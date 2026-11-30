@@ -1,0 +1,91 @@
+{
+  "observedAt": "2026-11-30T22:28:03.738712+00:00",
+  "host": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "architecture": "x86_64",
+  "tools": {
+    "python": {
+      "command": [
+        "python3",
+        "--version"
+      ],
+      "exitCode": 0,
+      "version": "Python 3.12.14"
+    },
+    "gcc": {
+      "command": [
+        "gcc",
+        "--version"
+      ],
+      "exitCode": 0,
+      "version": "gcc (Debian 14.2.0-19) 14.2.0"
+    },
+    "g++": {
+      "command": [
+        "g++",
+        "--version"
+      ],
+      "exitCode": 0,
+      "version": "g++ (Debian 14.2.0-19) 14.2.0"
+    },
+    "make": {
+      "command": [
+        "make",
+        "--version"
+      ],
+      "exitCode": 0,
+      "version": "GNU Make 4.4.1"
+    },
+    "ninja": {
+      "command": [
+        "ninja",
+        "--version"
+      ],
+      "exitCode": 0,
+      "version": "1.12.1"
+    },
+    "lua": {
+      "command": [
+        "lua",
+        "-v"
+      ],
+      "exitCode": 0,
+      "version": "Lua 5.4.7  Copyright (C) 1994-2024 Lua.org, PUC-Rio"
+    },
+    "bison": {
+      "command": [
+        "bison",
+        "--version"
+      ],
+      "exitCode": 0,
+      "version": "bison (GNU Bison) 3.8.2"
+    },
+    "flex": {
+      "command": [
+        "flex",
+        "--version"
+      ],
+      "exitCode": 0,
+      "version": "flex 2.6.4"
+    },
+    "gpp": {
+      "command": [
+        "gpp",
+        "--version"
+      ],
+      "exitCode": 0,
+      "version": "GPP 2.28"
+    },
+    "nasm": {
+      "command": [
+        "nasm",
+        "-v"
+      ],
+      "exitCode": 0,
+      "version": "NASM version 2.16.03"
+    }
+  },
+  "nasmPackage": {
+    "url": "https://deb.debian.org/debian/pool/main/n/nasm/nasm_2.16.03-1_amd64.deb",
+    "sha256": "e5096e91356d643f54d46f3ede1d8d44e45c81a3995fb057c28ec51e3791818f"
+  }
+}

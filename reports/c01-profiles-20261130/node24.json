@@ -1,0 +1,21 @@
+{
+  "node": "v24.22.3",
+  "platform": "linux",
+  "architecture": "x64",
+  "main": {
+    "profileCases": 9,
+    "rejectedConfigurations": 17,
+    "snapshottedInputs": 7,
+    "includeFailureAndRecovery": true,
+    "compileFailureAndRecovery": true,
+    "legacyCompatible": true
+  },
+  "worker": {
+    "profileCases": 9,
+    "rejectedConfigurations": 17,
+    "snapshottedInputs": 7,
+    "includeFailureAndRecovery": true,
+    "compileFailureAndRecovery": true,
+    "legacyCompatible": true
+  }
+}

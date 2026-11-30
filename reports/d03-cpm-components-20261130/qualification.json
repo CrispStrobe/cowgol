@@ -1,0 +1,43 @@
+{
+  "sourceCommit": "30bad5b222092e6d46afe4a2ccf96f220be59e6b",
+  "sourceTree": "e60f5e4fdb3bbf97b353d9ca472aef96fdc3e65c",
+  "sourceDirty": false,
+  "boardCommit": "7ae919fdd9c88901617d0379bb537152154868de",
+  "payloadFiles": 27,
+  "preparedInputs": 28,
+  "originalInputs": 778,
+  "components": 9,
+  "runtimeMembers": 16,
+  "reconstructedByteIdenticalPayloads": 26,
+  "corruptionTests": 16,
+  "publicationTests": 6,
+  "hostBoundaryTests": 39,
+  "nativeReferences": 16,
+  "nodeMainRuns": 19,
+  "nodeWorkerRuns": 19,
+  "browserPageRunsPerEngine": 20,
+  "browserWorkerRunsPerEngine": 20,
+  "browserEngines": [
+    "chromium",
+    "firefox",
+    "webkit"
+  ],
+  "archives": [
+    {
+      "path": "cowgol-cpm-components.zip",
+      "size": 900724,
+      "sha256": "3433f84260f222b7487cfb11bbaa12a7c99f275fbca2092d77d46c003c33fab8"
+    },
+    {
+      "path": "native-reference-programs.zip",
+      "size": 12752,
+      "sha256": "974a9d9276c69027af4915aec4159d40bcd505e0bcf00eab28ffc4b7ff1fdc08"
+    }
+  ],
+  "qualificationScope": "Linux x64; hosted Windows/macOS and final integration remain gates",
+  "unresolved": [
+    "earlier zmac contributor authority",
+    "individual linked SDK object source attribution",
+    "other package families and downstream adoption"
+  ]
+}

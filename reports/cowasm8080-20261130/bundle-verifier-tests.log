@@ -1,0 +1,9 @@
+test_build_identity_mismatch_rejects_after_both_hash_tables_are_resigned (__main__.PackageSourceTests.test_build_identity_mismatch_rejects_after_both_hash_tables_are_resigned) ... ok
+test_changed_generated_c_rejects_even_with_resigned_archive (__main__.PackageSourceTests.test_changed_generated_c_rejects_even_with_resigned_archive) ... ok
+test_packaged_host_must_match_its_archived_source_even_after_resigning (__main__.PackageSourceTests.test_packaged_host_must_match_its_archived_source_even_after_resigning) ... ok
+test_shortened_archive_and_manifest_cannot_omit_a_compiler_source (__main__.PackageSourceTests.test_shortened_archive_and_manifest_cannot_omit_a_compiler_source) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.831s
+
+OK

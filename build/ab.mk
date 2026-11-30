@@ -78,8 +78,10 @@ $(call check_for_command,cmp)
 $(call check_for_command,$(PYTHON))
 
 pkg-config-hash = $(shell ($(PKG_CONFIG) --list-all && $(HOST_PKG_CONFIG) --list-all) | md5sum)
-build-files = $(shell find . -name .obj -prune -o \( -name 'build.py' -a -type f \) -print) $(wildcard build/*.py) $(wildcard config.py)
-build-file-timestamps = $(shell ls -l $(build-files) | md5sum)
+build-files = $(shell find . -name .obj -prune -o \( -name 'build.py' -a -type f \) -print) $(wildcard build/*.py) $(wildcard config.py native_targets.py)
+# A metadata/source edit can preserve both size and timestamp. Fingerprint
+# content so selected-target dependencies never reuse such a stale graph.
+build-file-timestamps = $(shell sha256sum $(build-files) | sha256sum)
 
 # Wipe the build file (forcing a regeneration) if the make environment is different.
 # (Conveniently, this includes the pkg-config hash calculated above.)
@@ -113,7 +115,7 @@ compile_commands.json: $(OBJ)/build.ninja
 export PYTHONHASHSEED = 1
 $(OBJ)/build.ninja $(OBJ)/build.targets &:
 	@echo "AB"
-	$(hide) $(PYTHON) -X pycache_prefix=$(OBJ)/__pycache__ build/ab.py \
+	$(hide) $(PYTHON) -X pycache_prefix=$(OBJ)/__pycache__/$(firstword $(build-file-timestamps)) build/ab.py \
 		-o $(OBJ) build.py \
 		-v $(OBJ)/vars.txt \
 		|| (rm -f $@ && false)

@@ -1,0 +1,34 @@
+{
+  "sourceCommit": "b177e3f33e7a3f8d7ee46b8bdc1cfcc579e73a97",
+  "sourceTree": "f76b04cf7b36bd6c6b93b81fe0eb04aa4f7c8bd9",
+  "sourceClean": true,
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "cc": "cc (Debian 14.2.0-19) 14.2.0",
+  "emsdkCommit": "0b3bcbc3b005cbb811d48e497eabcc6846d43001",
+  "emcc": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.64 (a1fe3902bf73a3802eae0357d273d0e37ea79898)",
+  "artifacts": [
+    {
+      "path": "cowgol-cgen-profiles.zip",
+      "size": 127688,
+      "sha256": "fefbb55091a26d4e0026982e1be7e316587d4d2a8d4be0aa280b9b610b151d3b"
+    },
+    {
+      "path": "generated-c.zip",
+      "size": 31226,
+      "sha256": "6dd68090a307df3d24a0147d0f0db9ee3089fe0fee0371ce4006c4d9c78e0865"
+    }
+  ],
+  "webkitLocalEnvironment": {
+    "initialFailure": "Playwright ldconfig-only dlopen precheck did not find libGLESv2.so.2 outside system paths",
+    "library": "/workspace/scratch/372870ef0d26/tools/browser-native/usr/lib/x86_64-linux-gnu/libGLESv2.so.2.1.0",
+    "librarySha256": "a705c66de30ca4e883120c70acae0f1011d7c3f97605eef331e03493beae3812",
+    "dynamicLoadVerified": "ctypes.CDLL succeeded with the library directory supplied",
+    "environment": {
+      "LD_LIBRARY_PATH": "/tmp/c01-browser-lib",
+      "PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS": "1"
+    },
+    "scope": "Only the environment precheck was bypassed; the actual WebKit page and worker ran every case. The workflow installs normal system dependencies and sets no skip variable."
+  }
+}

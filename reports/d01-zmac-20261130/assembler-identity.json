@@ -1,0 +1,58 @@
+{
+  "sourceCommit": "07280ffaf6c15254f56ff18186393b57f8ef2a2c",
+  "sourceDirty": false,
+  "originalSourceCommit": "002bf23bf479f71b4546cbb45c25908937eb5a21",
+  "originalArchiveSha256": "40814bd7bcc7506ab975dbefda1569e2d84c50fb2fb02b0a5f558e9eb95abb67",
+  "preparedAssemblerInputs": [
+    {
+      "path": "parser.c",
+      "unchanged": true,
+      "sha256": "e7f728593034bae78a18b641ea5d09683d17edc92e9080b9057ca2374b46207f",
+      "size": 402297
+    },
+    {
+      "path": "parser.h",
+      "unchanged": true,
+      "sha256": "5aec91db57484cc944f974a0a6704c6e7c08a00ae2f9305ab9eb99fd501c3b52",
+      "size": 10108
+    },
+    {
+      "path": "mio.c",
+      "unchanged": true,
+      "sha256": "840e20a18572b33e1c7f16ac208b710ce4bed28f45119c75da3a7933f153fd0e",
+      "size": 2548
+    },
+    {
+      "path": "mio.h",
+      "unchanged": true,
+      "sha256": "fcb4bdad21fa21c61dd2d24466c740676448885308d923a3b317c8919b353319",
+      "size": 448
+    },
+    {
+      "path": "zi80dis.cpp",
+      "unchanged": true,
+      "sha256": "f873b9e29759b894c89f9f9247598ad24b2b728eb62d0b809ef62b51a1a5eb6b",
+      "size": 55022
+    },
+    {
+      "path": "zi80dis.h",
+      "unchanged": true,
+      "sha256": "0bae061591d7834ffe73d38d553e7b80283f0761f9323ec46be8436d50e96578",
+      "size": 3116
+    }
+  ],
+  "assemblerOutputs": [
+    {
+      "path": "zmac.mjs",
+      "unchanged": true,
+      "sha256": "d73bb84578f4d2e79f80e6898ef9ec02af68961faa4576c5cbb0eb58bb6a287e",
+      "size": 66681
+    },
+    {
+      "path": "zmac.wasm",
+      "unchanged": true,
+      "sha256": "20ce76255ce66c67ccd62412443caa34e348761751d6fd639c63836359236e62",
+      "size": 161016
+    }
+  ]
+}

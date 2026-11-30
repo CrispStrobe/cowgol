@@ -9,11 +9,9 @@ from build.ab import (
 )
 from build.c import cprogram
 from os.path import *
-from third_party.zmac.build import zmac
 from types import SimpleNamespace
 from build.tass64 import tass64
 from build.nasm import nasm
-from third_party.djlink.build import djlink
 import config
 
 
@@ -97,7 +95,16 @@ def buildcowasm6303(self, name, srcs: Targets = None):
 
 
 @Rule
+def buildzmac(self, name, srcs: Targets = None):
+    # Production CP/M still requires zmac. Defer its graph until a profile
+    # actually selects that target, so the C core does not import it.
+    from third_party.zmac.build import zmac
+    zmac(replaces=self, srcs=srcs)
+
+
+@Rule
 def buildnasm(self, name, srcs: Targets = None):
+    from third_party.djlink.build import djlink
     o = nasm(name=name + "/obj", srcs=srcs)
     djlink(replaces=self, srcs=[o])
 
@@ -198,6 +205,12 @@ def toolchain(
     for k, v in self.args.items():
         setattr(self, k, v)
 
+    if config.selected_build:
+        if id in config.NATIVE_TARGETS and runtime != config.NATIVE_TARGETS[id]["runtime"]:
+            raise ValueError(f"native input declaration differs from {id} runtime {runtime}")
+        if id not in config.checked_targets:
+            self.tester = None
+
     items = {}
     if cowfe:
         items["bin/cowfe-" + id] = cowfe
@@ -246,79 +259,84 @@ TOOLCHAINS.append(
     )
 )
 
-TOOLCHAINS.append(
-    toolchain(
-        name="ncpm",
-        cowfe="src/cowfe+cowfe-for-16bit-with-nncgen",
-        cowbe="src/cowbe+cowbe-for-8080-with-ncgen",
-        cowlink="src/cowlink+cowlink-for-ncpm-with-ncgen",
-        cowwrap="src/cowwrap+cowwrap-with-ncgen",
-        runtime="rt/cpm",
-        asmext=".asm",
-        binext=".com",
-        assembler=zmac,
-        tester=cpmtest,
+if config.include_toolchain("ncpm"):
+    TOOLCHAINS.append(
+        toolchain(
+            name="ncpm",
+            cowfe="src/cowfe+cowfe-for-16bit-with-nncgen",
+            cowbe="src/cowbe+cowbe-for-8080-with-ncgen",
+            cowlink="src/cowlink+cowlink-for-ncpm-with-ncgen",
+            cowwrap="src/cowwrap+cowwrap-with-ncgen",
+            runtime="rt/cpm",
+            asmext=".asm",
+            binext=".com",
+            assembler=buildzmac,
+            tester=cpmtest,
+        )
     )
-)
 
-TOOLCHAINS.append(
-    toolchain(
-        name="ncpmz",
-        cowfe="src/cowfe+cowfe-for-16bit-with-nncgen",
-        cowbe="src/cowbe+cowbe-for-z80-with-ncgen",
-        cowlink="src/cowlink+cowlink-for-ncpmz-with-ncgen",
-        cowwrap="src/cowwrap+cowwrap-with-ncgen",
-        runtime="rt/cpmz",
-        asmext=".z80",
-        binext=".com",
-        assembler=zmac,
-        tester=cpmtest,
+if config.include_toolchain("ncpmz"):
+    TOOLCHAINS.append(
+        toolchain(
+            name="ncpmz",
+            cowfe="src/cowfe+cowfe-for-16bit-with-nncgen",
+            cowbe="src/cowbe+cowbe-for-z80-with-ncgen",
+            cowlink="src/cowlink+cowlink-for-ncpmz-with-ncgen",
+            cowwrap="src/cowwrap+cowwrap-with-ncgen",
+            runtime="rt/cpmz",
+            asmext=".z80",
+            binext=".com",
+            assembler=buildzmac,
+            tester=cpmtest,
+        )
     )
-)
 
-TOOLCHAINS.append(
-    toolchain(
-        name="unixv7",
-        cowfe="src/cowfe+cowfe-for-pdp11-with-nncgen",
-        cowbe="src/cowbe+cowbe-for-pdp11-with-ncgen",
-        cowlink="src/cowlink+cowlink-for-v7unix-with-ncgen",
-        cowwrap="src/cowwrap+cowwrap-with-ncgen",
-        runtime="rt/unixv7",
-        asmext=".asm",
-        binext=".exe",
-        assembler=buildcowasmpdp11,
-        tester=apouttest,
+if config.include_toolchain("unixv7"):
+    TOOLCHAINS.append(
+        toolchain(
+            name="unixv7",
+            cowfe="src/cowfe+cowfe-for-pdp11-with-nncgen",
+            cowbe="src/cowbe+cowbe-for-pdp11-with-ncgen",
+            cowlink="src/cowlink+cowlink-for-v7unix-with-ncgen",
+            cowwrap="src/cowwrap+cowwrap-with-ncgen",
+            runtime="rt/unixv7",
+            asmext=".asm",
+            binext=".exe",
+            assembler=buildcowasmpdp11,
+            tester=apouttest,
+        )
     )
-)
 
-TOOLCHAINS.append(
-    toolchain(
-        name="bk10dx",
-        cowfe="src/cowfe+cowfe-for-pdp11-with-nncgen",
-        cowbe="src/cowbe+cowbe-for-pdp11-with-ncgen",
-        cowlink="src/cowlink+cowlink-for-bk10dx-with-ncgen",
-        cowwrap="src/cowwrap+cowwrap-with-ncgen",
-        runtime="rt/bk10dx",
-        asmext=".asm",
-        binext=".exe",
-        assembler=buildcowasmpdp11,
+if config.include_toolchain("bk10dx"):
+    TOOLCHAINS.append(
+        toolchain(
+            name="bk10dx",
+            cowfe="src/cowfe+cowfe-for-pdp11-with-nncgen",
+            cowbe="src/cowbe+cowbe-for-pdp11-with-ncgen",
+            cowlink="src/cowlink+cowlink-for-bk10dx-with-ncgen",
+            cowwrap="src/cowwrap+cowwrap-with-ncgen",
+            runtime="rt/bk10dx",
+            asmext=".asm",
+            binext=".exe",
+            assembler=buildcowasmpdp11,
+        )
     )
-)
 
-TOOLCHAINS.append(
-    toolchain(
-        name="fuzix6303",
-        cowfe="src/cowfe+cowfe-for-16bit-with-nncgen",
-        cowbe="src/cowbe+cowbe-for-6303-with-ncgen",
-        cowlink="src/cowlink+cowlink-for-fuzix6303-with-ncgen",
-        cowwrap="src/cowwrap+cowwrap-with-ncgen",
-        runtime="rt/fuzix6303",
-        asmext=".asm",
-        binext=".exe",
-        assembler=buildcowasm6303,
-        tester=fuzix6303test,
+if config.include_toolchain("fuzix6303"):
+    TOOLCHAINS.append(
+        toolchain(
+            name="fuzix6303",
+            cowfe="src/cowfe+cowfe-for-16bit-with-nncgen",
+            cowbe="src/cowbe+cowbe-for-6303-with-ncgen",
+            cowlink="src/cowlink+cowlink-for-fuzix6303-with-ncgen",
+            cowwrap="src/cowwrap+cowwrap-with-ncgen",
+            runtime="rt/fuzix6303",
+            asmext=".asm",
+            binext=".exe",
+            assembler=buildcowasm6303,
+            tester=fuzix6303test,
+        )
     )
-)
 
 if config.has_lxthumb2:
     TOOLCHAINS.append(
@@ -480,7 +498,7 @@ if config.has_amigacpm:
         )
     )
 
-if config.has_tass64:
+if config.has_tass64 and not config.selected_build:
     BOARD_TOOLCHAINS.append(
         toolchain(
             name="eater6502",

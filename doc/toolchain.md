@@ -173,6 +173,10 @@ that there's no way to reason about which registers are available --- indeed,
 because rule matching happens in reverse, the consumer is seen before the
 producer, so the code generator doesn't know what registers are in use.
 
+When complexities are equal, newgen preserves declaration order in the
+preprocessed source. This explicit tie break makes rule priority the same on
+hosts with different C library sorting implementations.
+
 For example, consider these two rules:
 
 ```
