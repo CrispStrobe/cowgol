@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "task": "A01",
+  "scope": "native owned 8080 assembler; production CP/M still uses zmac",
+  "baseline": {
+    "sourceCommit": "5b250ab9897d8f7a64826d6c5238e4e8afc2e3e7",
+    "pullRequest": 21
+  },
+  "testedSource": {
+    "commit": "2da50d5e2a3b376c3d99ad300cb8d2199c591a5f",
+    "tree": "8ce4595a30ac1c0525d8329ac38074f5433a6104",
+    "dirty": false,
+    "dependencyCommit": "10f8f79d444aa69a4bfc0cbc25562ad957a2a5ae"
+  },
+  "boardCommit": "7ae919fdd9c88901617d0379bb537152154868de",
+  "checks": {
+    "focusedBootstrapRoute": {
+      "tests": 27,
+      "failures": 0,
+      "skipped": 0
+    },
+    "focusedFreshNativeRoute": {
+      "tests": 27,
+      "failures": 0,
+      "skipped": 0
+    },
+    "finiteCompilerCases": {
+      "cases": 7,
+      "bytesEqualToNativeAndPackagedAssembler": true,
+      "independentConsoleAndFileChecks": true,
+      "realCpmWarmBoot": true,
+      "layoutChecks": true
+    },
+    "nativeCpmAssemblerHosts": {
+      "hosts": [
+        "cpm8080",
+        "cpmz80"
+      ],
+      "casesPerHost": 3,
+      "checks": [
+        "exact bytes and layout",
+        "located invalid operand and preservation",
+        "actual BDOS disk-full write failure"
+      ]
+    },
+    "nativeFixtures": {
+      "nncgen": 46,
+      "ncpm": 46,
+      "ncpmz": 46,
+      "unixv7": 46,
+      "fuzix6303": 46
+    },
+    "bootstrapStages": {
+      "tools": 4,
+      "ncgenEqualsNncgen": true,
+      "checkedInFilesMatch": true
+    },
+    "preparedSourceRebuild": {
+      "byteIdenticalPayloads": 23
+    },
+    "bootstrapPublicationTests": 6,
+    "zmacDiagnosticTests": 11,
+    "packagePublicationTests": 6,
+    "bundleVerifierTests": 4,
+    "hostBoundaryTests": 38,
+    "portableExecution": {
+      "node22": {
+        "version": "22.16.0",
+        "mainRuns": 19,
+        "workerRuns": 19
+      },
+      "node24": {
+        "version": "24.22.3",
+        "mainRuns": 19,
+        "workerRuns": 19
+      },
+      "chromium": {
+        "version": "151.0.7922.34",
+        "pageRuns": 20,
+        "workerRuns": 20
+      },
+      "firefox": {
+        "version": "153.0",
+        "pageRuns": 20,
+        "workerRuns": 20
+      },
+      "webkit": {
+        "version": "26.5",
+        "pageRuns": 20,
+        "workerRuns": 20
+      }
+    }
+  },
+  "environmentalFailure": {
+    "file": "host-boundary-initial-env.log",
+    "cause": "Initial host-boundary invocation omitted required BW_BOARD_ROOT. With the pinned board environment set, all 38 tests passed without source edits."
+  },
+  "limitations": [
+    "Linux x86_64 local qualification; full 15-configuration native hosted CI and non-Linux hosts remain separate gates.",
+    "Browser runs used supplemental shared libraries and disabled Playwright distribution-package preflight; actual page/worker tests ran unchanged.",
+    "A01 remains a native pilot. No WASM assembler module or production consumer switch is included.",
+    "P03 follow-up for Lua 5.5 compatibility was discovered in hosted macOS CI after this clean producer. This receipt does not claim that later revision was already tested."
+  ],
+  "evidence": [
+    {
+      "path": "assembler-bootstrap-tests.log",
+      "bytes": 3585,
+      "sha256": "3ec3645b71320749ba2c1c1c57086a10321d63a8f6ea1632046a0cdb0c2349b0"
+    },
+    {
+      "path": "assembler-native-tests.log",
+      "bytes": 3585,
+      "sha256": "c2b274a23e99e2daa4fad28459c92b5cc9600a860b42f5c9a1dfb42127570692"
+    },
+    {
+      "path": "bootstrap-fixed-point.json",
+      "bytes": 803,
+      "sha256": "771d8f2ccad4881b1d1c47aeea745b9cc22f9c7b53397e7fc1edd8a8e72a9a44"
+    },
+    {
+      "path": "bootstrap-publication.log",
+      "bytes": 1066,
+      "sha256": "5875c9e1cbd857c8adc04417b7ea8408a67aa1da588913e7de593e8947b0a61f"
+    },
+    {
+      "path": "bundle-verifier-tests.log",
+      "bytes": 786,
+      "sha256": "9dbfb980925785aebe013a6836612ea96dff3ef4645d2881d55aa6660da66d32"
+    },
+    {
+      "path": "chromium.json",
+      "bytes": 36845,
+      "sha256": "11e28a5aff03c486efa6306544e32810550f012438fe12422da1ec76d7cb3e02"
+    },
+    {
+      "path": "compiler-package-manifest.json",
+      "bytes": 132222,
+      "sha256": "5e557a051de6516611c25a6aed9864303741dfb9cea927add9e8e382a2036e56"
+    },
+    {
+      "path": "cowasm8080-qualification.json",
+      "bytes": 10027,
+      "sha256": "432a5afc5b90cae21a663beb11a50a0d159dd866d9d96f185f2df9664242ec25"
+    },
+    {
+      "path": "firefox.json",
+      "bytes": 36836,
+      "sha256": "bc98284fab76d83df1c6062b73a247b0759a4c2831832115ba4ce87f77ee7a4e"
+    },
+    {
+      "path": "host-boundary-initial-env.log",
+      "bytes": 3190,
+      "sha256": "a86c3bb2a7f3de3096e24da2ba148e44412ca759cd5ac56f9e746302b1a7e57e"
+    },
+    {
+      "path": "host-boundary.log",
+      "bytes": 8639,
+      "sha256": "f479544e39d98b851b1d6116467344d8c66447e0027f2f658dc42ef2fdff7377"
+    },
+    {
+      "path": "independent-repair-review.json",
+      "bytes": 828,
+      "sha256": "d2a94d9da373ef256602a31913dd6a90b2d90b1cb0a512e11476a7f9b2b377b5"
+    },
+    {
+      "path": "native-fixtures.log",
+      "bytes": 96063,
+      "sha256": "888098982413e933c8f13ba0b57745351ed8da13c116b4a4ea6eefb82acabd15"
+    },
+    {
+      "path": "native-reference-manifest.json",
+      "bytes": 14325,
+      "sha256": "785faae452f6b086cfd5f264e96a3e52dd08689c1d0557ffac8149cc9d45ce4e"
+    },
+    {
+      "path": "node22.json",
+      "bytes": 35129,
+      "sha256": "aa9497bef4ce631ddecaa1505bd7807af9255bcf8602325107862cd81a860a42"
+    },
+    {
+      "path": "node24.json",
+      "bytes": 35129,
+      "sha256": "48816918ee0055bb8375810d5d6c81e2118456e3fbbfef59f391e428625f40d7"
+    },
+    {
+      "path": "package-publication.log",
+      "bytes": 974,
+      "sha256": "0a72dc281fcf77c4d1f16638de83612d684bdd04217aef8524f4690c7dccac09"
+    },
+    {
+      "path": "source-rebuild.json",
+      "bytes": 3715,
+      "sha256": "0205b0f76ca140dbcce4ad39381bcdea9b0f8ff0e50eb6d9d9797e817d6c27f1"
+    },
+    {
+      "path": "tool-versions.json",
+      "bytes": 501,
+      "sha256": "5f5fa301b2ef0633a3cd48197a96dffa83bf7e2e74864644c5aab5679bd707b1"
+    },
+    {
+      "path": "webkit.json",
+      "bytes": 36834,
+      "sha256": "1a47ee4f0f41885f202286057c82c6abbfed20f4adb00d32eb34349a147519c7"
+    },
+    {
+      "path": "zmac-diagnostics.log",
+      "bytes": 1914,
+      "sha256": "95df5b87084560df8471c0cb0b526f2df8166cd9eb861c46e4423734ab725e44"
+    }
+  ]
+}

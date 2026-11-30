@@ -164,3 +164,7 @@ source/tree, executable hash, package identity, board pin and actual host.
 The routine C/C++ and CP/M WASM workflows run the corresponding gates.
 This guide does not claim that `cowasm8080` is already shipped in the WASM
 compiler package or selected by the native CP/M driver.
+
+The [A01 qualification report](../reports/cowasm8080-20261130/README.md)
+records the tested public source, exact compiler/board identities, focused
+and native results, portable runtime checks, and remaining hosted gates.
