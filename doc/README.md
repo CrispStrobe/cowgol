@@ -35,7 +35,9 @@ The `brickwright/` make namespace and many guide filenames retain their historic
 ## Compatibility and qualification
 
 - [Qualification and regression workflow](qualification.md): what a passing check establishes, local execution commands, CI selection, corpus-driven fixes and artifact verification.
-- [Development plan](../PLAN.md): reusable WASM compilation, existing machine integration and subsequent increments.
+- [Development plan](../PLAN.md): prioritized task index and completed portable-compiler foundation.
+- [WASM, target and dependency roadmap](wasm-portability-roadmap.md): scoped implementation tasks, code entry points, dependencies and definitions of done for all target families.
+- [zmac provenance and replacement decision](zmac-provenance-20261130.md): same-release CC0 evidence, remaining rights questions and the staged assembler transition.
 - [Integer arithmetic portability](arithmetic-portability.md): shared semantics, boundary cases and backend-specific corrections.
 - [Current platform continuation](platform-continuation-20261130.md): fixes, exact qualification revisions and artifact receipts.
 - [Portable native CP/M WASM continuation](wasm-cpm-board-20261130.md): reused Brickwright pipeline/Z80 machine, source-to-COM qualification and reproducible package.
