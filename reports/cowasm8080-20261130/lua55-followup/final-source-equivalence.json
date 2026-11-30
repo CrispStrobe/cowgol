@@ -1,0 +1,307 @@
+{
+  "schemaVersion": 1,
+  "scope": "exact artifact comparison across P03 Lua 5.5 compatibility merge",
+  "beforeSourceCommit": "2da50d5e2a3b376c3d99ad300cb8d2199c591a5f",
+  "afterSourceCommit": "3821a7cfcc7347440648b5fe74b4013dd805ba05",
+  "afterSourceTree": "1abb0e69fa593116bcee00bcfdd01fa9b7ef0d1f",
+  "sourceDirty": false,
+  "beforeLua": "5.4.7",
+  "afterLua": "Lua 5.5.1  Copyright (C) 1994-2026 Lua.org, PUC-Rio",
+  "sourceInputsChanged": [
+    "scripts/libcowgol.lua",
+    "tests/test_generator_ordering.py"
+  ],
+  "preparedInputsChanged": [
+    "build.json"
+  ],
+  "preparedInputExplanation": "Only build.json sourceCommit changes; all other 24 prepared input files match exactly. Source archive and outer manifest retain their different source identities and are not claimed byte-identical.",
+  "byteIdenticalPortablePayloads": 23,
+  "portablePayloads": [
+    {
+      "path": "COPYING",
+      "bytes": 1301,
+      "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+    },
+    {
+      "path": "COPYING.brickwright",
+      "bytes": 1698,
+      "sha256": "35f59742bfd31757a93484a451a1a6594f33b5bbd159024710023ed80e75c77e"
+    },
+    {
+      "path": "COPYING.compiler-rt",
+      "bytes": 16708,
+      "sha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d"
+    },
+    {
+      "path": "COPYING.emscripten",
+      "bytes": 5093,
+      "sha256": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86"
+    },
+    {
+      "path": "COPYING.libcxx",
+      "bytes": 16703,
+      "sha256": "539dd7aed86e8a4f12cbdd0e6c50c189c7d74847e4fecc64ce2c6ee3a01da38b"
+    },
+    {
+      "path": "COPYING.libcxxabi",
+      "bytes": 16706,
+      "sha256": "e2b35be49f7284a45b7baca8fc7b3ab7440e7902392b2528a457816b5bb2a15c"
+    },
+    {
+      "path": "COPYING.musl",
+      "bytes": 6204,
+      "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af"
+    },
+    {
+      "path": "COPYING.zmac",
+      "bytes": 3474,
+      "sha256": "cca74d13baef37e94533c23dbd973f41f5ca52e6b422fc1f7ede7a7012d098ad"
+    },
+    {
+      "path": "board-host.mjs",
+      "bytes": 14925,
+      "sha256": "370bd1f712225e9746e1b637a3510e0af5196bd46b4489430c4fce51e1eb5b12"
+    },
+    {
+      "path": "cowbe-8080.mjs",
+      "bytes": 60915,
+      "sha256": "cc9242effb89d6402cd2fcefab9ecba8773c54762f0acb4ae602c37fe09f777a"
+    },
+    {
+      "path": "cowbe-8080.wasm",
+      "bytes": 103409,
+      "sha256": "a3302d243013bfab28fba88397ebafa15e3b394c68a1adf024d804e1dca81a10"
+    },
+    {
+      "path": "cowbe-z80.mjs",
+      "bytes": 60913,
+      "sha256": "043d1e2354dc688e8d85ab5182dcb5ff645b103b08911c1149a4791b2733da51"
+    },
+    {
+      "path": "cowbe-z80.wasm",
+      "bytes": 119818,
+      "sha256": "4b274df0d1fb103cd443c2c469bf9fa6894dd9d6189de6c96d86b3d6b52ebe57"
+    },
+    {
+      "path": "cowfe-16bit.mjs",
+      "bytes": 60917,
+      "sha256": "dddd863b54538849d8a3451106e325a8afaed0d6042621fa5780fc586949dc40"
+    },
+    {
+      "path": "cowfe-16bit.wasm",
+      "bytes": 130568,
+      "sha256": "e34a4600425060516276a3e7cabf449159606fb560f242f96611a2f8ff6ccd99"
+    },
+    {
+      "path": "cowgol-cpm.mjs",
+      "bytes": 17746,
+      "sha256": "3c3784b4efa1b180d8addaf6a559cf2634c0018a2f2d3213f876021d2e19e856"
+    },
+    {
+      "path": "cowlink-ncpm.mjs",
+      "bytes": 60919,
+      "sha256": "952b69257ddc7775efbb6fdf2c0e29c5c59d7bf6e7c3edf2e5be9fd349414a7b"
+    },
+    {
+      "path": "cowlink-ncpm.wasm",
+      "bytes": 32969,
+      "sha256": "6180def5f823904de82af160bbf1979a2b13f9470700f9fdf3db3cbfb41477ec"
+    },
+    {
+      "path": "cowlink-ncpmz.mjs",
+      "bytes": 60921,
+      "sha256": "15736af92abf4c530f8a76a8118ff8cec3d4ac1df2fa18ed68920e04071cd0d7"
+    },
+    {
+      "path": "cowlink-ncpmz.wasm",
+      "bytes": 32969,
+      "sha256": "ba57ce2a79f251dfdf7c9629b1492c9b7f85626cf131fdbd67434d41afa1e83d"
+    },
+    {
+      "path": "runtime.json",
+      "bytes": 69910,
+      "sha256": "a343025cb23019ba30c9809e86d983ed4c018ee9549b0baf316ada0774e59032"
+    },
+    {
+      "path": "zmac.mjs",
+      "bytes": 66681,
+      "sha256": "d73bb84578f4d2e79f80e6898ef9ec02af68961faa4576c5cbb0eb58bb6a287e"
+    },
+    {
+      "path": "zmac.wasm",
+      "bytes": 161016,
+      "sha256": "20ce76255ce66c67ccd62412443caa34e348761751d6fd639c63836359236e62"
+    }
+  ],
+  "bootstrap": {
+    "checkedInFilesIdentical": true,
+    "ncgenEqualsNncgen": true,
+    "tools": [
+      {
+        "tool": "cowfe",
+        "bytes": 758264,
+        "sha256": "99dd7afc0f5d17b8348c7598ad845f8e4ade05574cc9ea8281e2b9d416b02f7a"
+      },
+      {
+        "tool": "cowbe",
+        "bytes": 465550,
+        "sha256": "bfce5371a07cdcc4a3f712191347dc4ae6a40fa11a91e94393b106cb0466c9c4"
+      },
+      {
+        "tool": "cowlink",
+        "bytes": 167183,
+        "sha256": "799e2b0c9858e64f6f41b43bd0e9d02b523b909ff494407f7172bd45f0d8fe93"
+      },
+      {
+        "tool": "cowwrap",
+        "bytes": 101351,
+        "sha256": "5d35186109fc66bc3ac9b86f48433b40179e611cad8f1e175b405637dcfea581"
+      }
+    ]
+  },
+  "nativeProgramsIdentical": 16,
+  "nativePrograms": [
+    {
+      "path": "cpm8080-arguments-and-input.com",
+      "bytes": 287,
+      "sha256": "6ce4358a9c3b0c37618de99779c73d564ce2f45a24f7c098999780fed64bf971"
+    },
+    {
+      "path": "cpm8080-case-boundaries.com",
+      "bytes": 1072,
+      "sha256": "b44b184e43ac13caeec0b6f137d0a24b4e1b625c855353404354e4bb65edc6b7"
+    },
+    {
+      "path": "cpm8080-disk-roundtrip.com",
+      "bytes": 1219,
+      "sha256": "0be0ab54c4e8fe1eac7ccd6857d3191d199fd0f0f453c4dd89a06e09787b0496"
+    },
+    {
+      "path": "cpm8080-embedded-console.com",
+      "bytes": 1059,
+      "sha256": "3ca112402dd509045579c47069b08c175401798b2e34de5fcf661f8056420e1a"
+    },
+    {
+      "path": "cpm8080-entered-loop.com",
+      "bytes": 123,
+      "sha256": "6275d8a3e26e66c2d317028ec4886f806e7447303a5414878ee1eb745ed6da67"
+    },
+    {
+      "path": "cpm8080-ordered-includes.com",
+      "bytes": 515,
+      "sha256": "6d3f32d75eba7d7d847efced737f3eb6aff599341dc1983eed14ce8b9df46137"
+    },
+    {
+      "path": "cpm8080-prompt-is-program-text.com",
+      "bytes": 105,
+      "sha256": "89023e7dad8805b555638151a5ed9e37c3e07dcf46569097dbf889644a1311e1"
+    },
+    {
+      "path": "cpm8080-source-local-includes.com",
+      "bytes": 515,
+      "sha256": "12d2aa0048aaa16aa4a9de0e0698f416195991685630933edf3447492efeed96"
+    },
+    {
+      "path": "cpmz80-arguments-and-input.com",
+      "bytes": 277,
+      "sha256": "1470909bd2c95e477df38952e338840dda3e320feeae4e312dd1eaf353569a1a"
+    },
+    {
+      "path": "cpmz80-case-boundaries.com",
+      "bytes": 1077,
+      "sha256": "4de24af324d9abf8f6427f5f625c90ad62f79e3893ee76be89be123ab1bc7ea3"
+    },
+    {
+      "path": "cpmz80-disk-roundtrip.com",
+      "bytes": 1178,
+      "sha256": "c7d13397df04e9b07d596572161169993304c1a57ada0ce0296a9ecc076a4ce9"
+    },
+    {
+      "path": "cpmz80-embedded-console.com",
+      "bytes": 905,
+      "sha256": "62e2682d3b3d9225585eecda7370b21593d2dfcaea037a702ccc2c37d702309b"
+    },
+    {
+      "path": "cpmz80-entered-loop.com",
+      "bytes": 118,
+      "sha256": "c607a016d04d079f15dc377c32792d7298f01dcc568346774c170c8f7d6f5601"
+    },
+    {
+      "path": "cpmz80-ordered-includes.com",
+      "bytes": 391,
+      "sha256": "c65aa9185b6498e8448c2557fced405c563f42e144b448072ef67eb9e10ced31"
+    },
+    {
+      "path": "cpmz80-prompt-is-program-text.com",
+      "bytes": 102,
+      "sha256": "07b1f5b7017ebf7a4907774d1a001ca92504416a669b5861c147790e515aef87"
+    },
+    {
+      "path": "cpmz80-source-local-includes.com",
+      "bytes": 391,
+      "sha256": "7653ec32712606d548a75a6c7b59c97aeb8697978ba632c2efd0a59df13e4ef1"
+    }
+  ],
+  "assemblerExecutables": [
+    {
+      "host": "nncgen",
+      "byteIdentical": false,
+      "previous": {
+        "bytes": 268088,
+        "sha256": "d1f34401607c1760b083ee6b030e754b5c19cf968f77f0dd721bec0a5715d4ec"
+      },
+      "current": {
+        "bytes": 268088,
+        "sha256": "edac19fd3316eff5009ed3f428d460acf3b7512b7fe4dd70e9aeb3db8729043d"
+      },
+      "explanation": "Unmodified native ELF files differ only in debug information (including checkout paths) and the build-id note. Generated C and all other ELF sections match exactly; no normalized executable substitutes for the tested binaries.",
+      "differingElfSections": [
+        ".debug_info",
+        ".debug_line",
+        ".debug_line_str",
+        ".note.gnu.build-id"
+      ],
+      "generatedCEqual": true,
+      "generatedCSha256": "feda2c622b90d29184289b2592dd604500e3aa26cf59757ba6831525a00332ed",
+      "matchingExecutableSections": [
+        {
+          "section": ".text",
+          "sha256": "ea90a38a1e34c2889066c08ca02fca3e81fb194f23cb4752397d75d38fb2e20e"
+        },
+        {
+          "section": ".rodata",
+          "sha256": "4861b8dbc26fa3902a57e75c761a484fafa199a14392fe1227ddbb6f59c1fd31"
+        },
+        {
+          "section": ".data",
+          "sha256": "c368f6e090739b9ac07cbb5297df5fc2dcdc9427d40fc5cdf995a7a8a7249bae"
+        }
+      ]
+    },
+    {
+      "host": "ncpm",
+      "byteIdentical": true,
+      "previous": {
+        "bytes": 16931,
+        "sha256": "ad4eccf43a606a9bad46b0072ff450a8fbd91dd4d7c1e3c2a70a9c5e6268a549"
+      },
+      "current": {
+        "bytes": 16931,
+        "sha256": "ad4eccf43a606a9bad46b0072ff450a8fbd91dd4d7c1e3c2a70a9c5e6268a549"
+      }
+    },
+    {
+      "host": "ncpmz",
+      "byteIdentical": true,
+      "previous": {
+        "bytes": 16940,
+        "sha256": "13e342cf7c091d1dca02e860a821da806dbb373de27ad33179ef8b65eb048cdd"
+      },
+      "current": {
+        "bytes": 16940,
+        "sha256": "13e342cf7c091d1dca02e860a821da806dbb373de27ad33179ef8b65eb048cdd"
+      }
+    }
+  ],
+  "boardCommit": "7ae919fdd9c88901617d0379bb537152154868de"
+}

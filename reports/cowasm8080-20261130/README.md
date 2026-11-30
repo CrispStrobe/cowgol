@@ -1,6 +1,12 @@
 # A01 native 8080 assembler qualification
 
-Tested public source:
+Final dependency-qualified source is
+[`3821a7cfcc7347440648b5fe74b4013dd805ba05`](https://github.com/CrispStrobe/cowgol/commit/3821a7cfcc7347440648b5fe74b4013dd805ba05),
+tree `1abb0e69fa593116bcee00bcfdd01fa9b7ef0d1f`. The
+[Lua 5.5 follow-up](#lua-55-dependency-follow-up) below records fresh builds,
+direct artifact comparisons and rerun execution gates for that clean source.
+
+The original complete Linux qualification tested public source
 [`2da50d5e2a3b376c3d99ad300cb8d2199c591a5f`](https://github.com/CrispStrobe/cowgol/commit/2da50d5e2a3b376c3d99ad300cb8d2199c591a5f),
 tree `8ce4595a30ac1c0525d8329ac38074f5433a6104`, with clean tracked files.
 The starting point was main after [PR #21](https://github.com/CrispStrobe/cowgol/pull/21),
@@ -113,10 +119,49 @@ separate gates. The local five-configuration native result does not replace
 those gates or establish physical-device behavior.
 
 Hosted P03 qualification subsequently found a Lua 5.5 compatibility error in a
-generator helper. A follow-up P03 change is required before that dependency can
-finish its macOS gate. This receipt identifies the exact producer it tested;
-it does not claim that a later merged dependency has already been qualified.
+generator helper. The local repair and its integration are qualified below;
+the hosted macOS result remains a separate gate.
 
 Production CP/M builds still select zmac. No WASM assembler module or A02
 consumer adoption is claimed here. The runtime changes and diagnostic tests
 preserve the existing build routes while that later adoption remains separate.
+
+## Lua 5.5 dependency follow-up
+
+The exact P03 repair `5ca21946b4cb32a55f7c1f5e5dceb4c5ca704c42` was merged,
+preserving both histories, into public A01 source
+`3821a7cfcc7347440648b5fe74b4013dd805ba05`. A fresh clean checkout used
+Lua **5.5.1** for original-source package generation and all native generators.
+The original qualification above used Lua 5.4.7. Both use the same pinned
+Emscripten 3.1.64 and repaired CP/M machine.
+
+The [direct comparison](lua55-followup/final-source-equivalence.json) records:
+
+- All **23 portable payload files** match exactly, with no normalization.
+- All **16 independent native COM references** and both CP/M-hosted assembler
+  binaries match exactly.
+- All four generated C bootstrap stages still reach the same fixed point and
+  match the unchanged checked-in bootstrap files.
+- Of 25 prepared inputs, only `build.json` changes because it records the new
+  source commit. The outer manifest and source archive retain their distinct
+  provenance; full packages are not claimed byte-identical across revisions.
+- The two changed original input files are the Lua helper and its regression
+  fixture. Native host assembler generated C is identical. Its unmodified ELF
+  binaries differ in debug metadata containing checkout paths and the build-id
+  note; all other ELF sections, including code and data, match exactly.
+
+Both assembler build routes again pass all 27 focused tests. The seven finite
+compiler cases and six real CP/M-hosted controls pass with the newly rebuilt
+package and native references. Node 22.16.0 again passes nineteen main-host and
+nineteen worker executions, including lifecycle and recovery. The Lua and
+instruction-generator suites pass four and two tests respectively. See the
+[final assembler receipt](lua55-followup/cowasm8080-qualification.json),
+[Node receipt](lua55-followup/node22.json),
+[fixed-point hashes](lua55-followup/bootstrap-fixed-point.json), and
+[package manifest](lua55-followup/compiler-package-manifest.json).
+
+The earlier browser and five-configuration native receipts remain attached to
+their exact original source. Identical payloads and references are a recorded
+equivalence result, not a relabeling of those executions. Combined-branch and
+full hosted integration gates are still recorded separately by the roadmap
+tracker.

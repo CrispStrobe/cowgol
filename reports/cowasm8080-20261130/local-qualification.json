@@ -99,7 +99,7 @@
     "Linux x86_64 local qualification; full 15-configuration native hosted CI and non-Linux hosts remain separate gates.",
     "Browser runs used supplemental shared libraries and disabled Playwright distribution-package preflight; actual page/worker tests ran unchanged.",
     "A01 remains a native pilot. No WASM assembler module or production consumer switch is included.",
-    "P03 follow-up for Lua 5.5 compatibility was discovered in hosted macOS CI after this clean producer. This receipt does not claim that later revision was already tested."
+    "P03 Lua 5.5 compatibility repair is merged and locally qualified; hosted macOS and combined integration gates remain separate."
   ],
   "evidence": [
     {
@@ -206,6 +206,78 @@
       "path": "zmac-diagnostics.log",
       "bytes": 1914,
       "sha256": "95df5b87084560df8471c0cb0b526f2df8166cd9eb861c46e4423734ab725e44"
+    },
+    {
+      "path": "lua55-followup/assembler-bootstrap-tests.log",
+      "bytes": 3585,
+      "sha256": "2cdfc5ae2acecefadb8d80e71ac29a3290a6c7b18850b394ce5ae3041e611246"
+    },
+    {
+      "path": "lua55-followup/assembler-native-tests.log",
+      "bytes": 3585,
+      "sha256": "ee2b5247a72a89bffba8b6db8c1dd1e084b1802e00766a4c280114e6f625f780"
+    },
+    {
+      "path": "lua55-followup/bootstrap-fixed-point.json",
+      "bytes": 803,
+      "sha256": "bc91f5112d89aaaecd86f72d23d94e332e59e35071188e46afda2d32653051cd"
+    },
+    {
+      "path": "lua55-followup/compiler-package-manifest.json",
+      "bytes": 132222,
+      "sha256": "f27c4106f64e1af65c9094374f86b5c0e4b2acb565e84451f4160d93ebd3a366"
+    },
+    {
+      "path": "lua55-followup/cowasm8080-qualification.json",
+      "bytes": 10027,
+      "sha256": "b044e68e736a20d5e737285d17fd6b142ed7970cee5b91affa32f33d506e7503"
+    },
+    {
+      "path": "lua55-followup/final-source-equivalence.json",
+      "bytes": 9805,
+      "sha256": "58b11038da56aa829d0eab7b182d4c915a42d1f5b5c201f151b2442c2bedb989"
+    },
+    {
+      "path": "lua55-followup/lua55-ordering.log",
+      "bytes": 734,
+      "sha256": "5d12a254550c78b65e1faa760e2db3844a302b22acbc892300490f3af04dd81e"
+    },
+    {
+      "path": "lua55-followup/native-reference-manifest.json",
+      "bytes": 14325,
+      "sha256": "08e86852fdea7b4249230ac64bfadbd98d32bf1aae45c3ea78de4effa2da29b3"
+    },
+    {
+      "path": "lua55-followup/newgen-ordering.log",
+      "bytes": 438,
+      "sha256": "ad45f3ce38f54c22e89ece9065b12bf7039f40f3d238c0df7af7432b7360c094"
+    },
+    {
+      "path": "lua55-followup/node22.json",
+      "bytes": 35129,
+      "sha256": "1b2502ccacdcf309a40c351c3d68defe480ea5b824e910a021a34301ce83acac"
     }
-  ]
+  ],
+  "finalDependencyFollowup": {
+    "sourceCommit": "3821a7cfcc7347440648b5fe74b4013dd805ba05",
+    "sourceTree": "1abb0e69fa593116bcee00bcfdd01fa9b7ef0d1f",
+    "dependencyCommit": "5ca21946b4cb32a55f7c1f5e5dceb4c5ca704c42",
+    "sourceDirty": false,
+    "luaVersion": "5.5.1",
+    "checks": {
+      "luaOrderingTests": 4,
+      "instructionRuleOrderingTests": 2,
+      "bootstrapStagesIdentical": 4,
+      "checkedInBootstrapFilesIdentical": 4,
+      "portablePayloadsIdentical": 23,
+      "nativeReferenceProgramsIdentical": 16,
+      "nativeCpmAssemblerToolsIdentical": 2,
+      "focusedTestsPerAssemblerRoute": 27,
+      "finiteCasesPassed": 7,
+      "realCpmHostedAssemblerControlsPassed": 6,
+      "node22MainRuns": 19,
+      "node22WorkerRuns": 19
+    },
+    "scope": "Final package and native references were freshly rebuilt under Lua 5.5.1. Node22 and all A01 focused/finite/native-host controls were rerun. Earlier browser and five-configuration native results retain their exact 2da50d5e identity; all portable payloads, native references and CP/M-hosted assembler binaries are unchanged."
+  }
 }
