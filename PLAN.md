@@ -59,7 +59,7 @@ audit, public source identities, acceptance gates and integration order.
 | A01 | [PR #24](https://github.com/CrispStrobe/cowgol/pull/24): assembler operands, expressions, metadata and failure preservation | IN PROGRESS; 27 focused controls, 230 selected native executions and fresh portable package pass; hosted gates pending; temporarily stacked on P03 |
 | P04 | [PR #25](https://github.com/CrispStrobe/cowgol/pull/25): bounded output and managed worker lifecycle | IN PROGRESS; fresh packaged payload passes Node 22 and three browser engines; hosted operating-system matrix pending |
 | D02 | [PR #26](https://github.com/CrispStrobe/cowgol/pull/26): isolated core/bootstrap first increment | IN PROGRESS; isolated-core and full native hosted checks passed; selected-target/reference-package boundaries remain separate open increments |
-| D01 | [PR #27](https://github.com/CrispStrobe/cowgol/pull/27): exact provenance inventory and required notices | IN PROGRESS; inventory, required notices and complete reconstruction locally qualified; checkout-byte portability repair and hosted gates pending |
+| D01 | [PR #27](https://github.com/CrispStrobe/cowgol/pull/27): exact provenance inventory and required notices | IN PROGRESS; inventory, required notices and complete reconstruction locally qualified; ordinary-checkout byte preservation also verified; hosted gates and integration pending |
 
 These statuses describe saved review branches. They do not claim that the
 implementations are already integrated on main, that queued/skipped jobs

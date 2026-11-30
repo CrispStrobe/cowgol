@@ -40,7 +40,7 @@ incremental remote commits with verified exact Git trees.
 | A01 | [#24](https://github.com/CrispStrobe/cowgol/pull/24), `work/cowasm8080-hardening-20261130` | `7b9b7b716fa50939afa3cfad1a07161eaaaca7d0` |
 | P04 | [#25](https://github.com/CrispStrobe/cowgol/pull/25), `work/p04-wasm-resource-limits-20261130` | `31ab78bbc6e2c86c1cba5d9620a2a527de0b77c7` |
 | D02 | [#26](https://github.com/CrispStrobe/cowgol/pull/26), `work/d02-core-isolation-20261130` | `4dfcda1a9ca6c55f0df73126dd1214f5cc635dea` |
-| D01 | [#27](https://github.com/CrispStrobe/cowgol/pull/27), `work/d01-zmac-provenance-20261130` | `35d149d94330c54f482ef4ed02e76b2420088c2a` |
+| D01 | [#27](https://github.com/CrispStrobe/cowgol/pull/27), `work/d01-zmac-provenance-20261130` | `004d0e54a5463bebeb7d529e77b3f674f6c2a3c7` |
 
 Refresh remote refs and PR bodies before continuing. These are checkpoints,
 not an instruction to overwrite later work. Evidence-only descendants name
@@ -201,8 +201,12 @@ includes reproduction code and pinned evidence. Clean public producer `07280ffa`
 and all six prepared assembler inputs match original public `002bf23b`.
 Independent review found and repaired coordinated notice replacement: the
 verifier now anchors all four notices in trusted checkout bytes. Node 22
-main/worker runs pass, with source-specific receipts at `35d149d9`. An
-additional ordinary-Windows-checkout byte-preservation check is in progress.
+main/worker runs pass, with source-specific receipts at `35d149d9`. The final `004d0e54` repair adds exactly four `-text` rules. Real clean Git
+clones with `core.autocrlf=true` reproduced CRLF conversion and valid-package
+rejection before the fix, then retained every original notice blob and
+verified all 27 payloads afterward. This is checkout behavior tested on
+Linux, not another Windows runtime claim. Notice/verifier/product bytes are
+unchanged; existing-checkout stat-cache details are recorded with the proof.
 This is a documented
 transitional disposition, not blanket permission for every earlier author
 or closure of the general D03 payload-manifest task.
@@ -219,7 +223,8 @@ application bundles, manifests and raw receipts are retained there. This
 preview is not a main merge or an extra all-task PR.
 
 [integration-gates.json](integration-gates.json) enumerates the initial
-required workflow/job sets: P01 9, P03 38, A01 45, P04 42, D02 43, D01 16.
+required workflow/job sets: P01 9, P03 38, A01 45, P04 42, D02 43, D01 23. The final D01 attributes
+change additionally selects all seven application-host jobs.
 These are scoped execution gates, not a claim about repository branch
 protection. Include any further applicable jobs introduced by changed
 source or base. The 21:23 and 21:35 UTC snapshots are historical observations;

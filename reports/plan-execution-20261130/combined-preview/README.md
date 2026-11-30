@@ -65,3 +65,11 @@ libGLESv2 loader path. It is not a Safari/macOS claim.
 These are local Linux x86-64 combined-source observations. They complement
 the individual PR receipts and do not replace their still-required hosted
 jobs, final prospective-merge-tree checks, or any physical-device gate.
+
+## Later notice checkout refinement
+
+D01 subsequently added four exact notice `-text` attributes at `004d0e54`,
+with its [real checkout before/after proof](../d01-autocrlf-checkout.json).
+The four notice blobs, verifier and executable source are unchanged. This
+preview receipt continues to name `b8c8958b`; it is not relabeled as the
+later attributes revision or a final main merge.

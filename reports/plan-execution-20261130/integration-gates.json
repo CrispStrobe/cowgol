@@ -197,14 +197,15 @@
     },
     {
       "number": 27,
-      "observedHead": "35d149d94330c54f482ef4ed02e76b2420088c2a",
+      "observedHead": "004d0e54a5463bebeb7d529e77b3f674f6c2a3c7",
       "requiredWorkflows": [
         ".github/workflows/ccpp.yml",
         ".github/workflows/brickwright.yml",
         ".github/workflows/wasm-cpm-board.yml",
-        ".github/workflows/cpmemu-wasm.yml"
+        ".github/workflows/cpmemu-wasm.yml",
+        ".github/workflows/wasm-application-host.yml"
       ],
-      "minimumJobs": 16,
+      "minimumJobs": 23,
       "fullTierRequired": false,
       "dependencies": []
     }
