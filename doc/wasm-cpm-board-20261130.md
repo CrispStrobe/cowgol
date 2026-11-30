@@ -1,6 +1,7 @@
 # Native CP/M WASM compiler and existing Z80 machine — 30 November 2026
 
-Implementation: [`c3596135`](https://github.com/CrispStrobe/cowgol/commit/c3596135d1101702d0e84d66d3a17be516199343),
+Runtime/compiler implementation: [`c3596135`](https://github.com/CrispStrobe/cowgol/commit/c3596135d1101702d0e84d66d3a17be516199343);
+platform harness fixes: [`86bf43a2`](https://github.com/CrispStrobe/cowgol/commit/86bf43a2efd06e97a4079f026a7efcdb86d918bd),
 [PR #19](https://github.com/CrispStrobe/cowgol/pull/19).
 The ready-to-run compiler package and detailed receipts are in
 [`reports/wasm-cpm-board-20261130/`](../reports/wasm-cpm-board-20261130/).
@@ -94,11 +95,20 @@ terminated, and a new worker compiled and executed a program successfully.
 
 ## Hosted qualification
 
-The new [workflow run](https://github.com/CrispStrobe/cowgol/actions/runs/46459602858)
-qualifies the exact built package on Node 22 Linux/Windows/Intel macOS and
-Chromium/Firefox/WebKit pages and workers. Its initial status is queued;
-the local results above do not stand in for those hosted checks. Final hosted
-receipts will be added here once observed.
+The [initial hosted workflow](https://github.com/CrispStrobe/cowgol/actions/runs/46459602858)
+built PR merge producer `c26d4fd767586cda3ce4aac03a6206adecb6c848`.
+Its complete Git tree equals the reviewed `c3596135` tree. The fresh build,
+Ubuntu Node and all three browsers passed; each browser completed 20 page and
+20 worker runs. Windows failed at checkout on long board-repository paths.
+Intel macOS passed 37 of 38 host tests, then failed a test comparing `/var`
+with Node's canonical `/private/var` module path, before portable compilation.
+
+The narrow `86bf43a2` repair enables Git long paths on Windows and canonicalizes
+the test fixture path. It changes no compiler or runtime implementation.
+[Corrected hosted workflow](https://github.com/CrispStrobe/cowgol/actions/runs/46464496945)
+results remain pending. Actual initial successes, failures and downloaded
+execution receipts are retained in
+[`hosted-initial/`](../reports/wasm-cpm-board-20261130/hosted-initial/).
 
 The previous implementation (`398728f0`) has now completed **all 42 jobs
 across all 11 follow-up workflows**. This includes the latest macOS cache
@@ -107,6 +117,41 @@ jobs. The last ESP32-C3 job completed on 30 November 2026 at 17:26:00 CET.
 The [complete public CI receipt](../reports/wasm-cpm-board-20261130/prior-ci-complete.json)
 closes the earlier pending snapshot; those results do not qualify the new
 compiler package.
+
+## Existing-board BIOS repair
+
+A small authored COM exposed a separate issue in the existing board BIOS:
+page zero pointed to the WBOOT implementation, while CP/M specifies its
+jump-table slot. A program deriving CONIN and CONOUT from that vector jumped
+into unrelated WBOOT instructions. The original CP/M 2.2 Operating System
+Manual defines this contract in
+[sections 6.6 and 6.9](https://www.cpm.z80.de/manuals/archive/cpm22htm/ch6.htm).
+
+[Board PR #814](https://github.com/CrispStrobe/bw-board/pull/814), at
+`23eba2a2252d7ef0dc6c35ced0c22e7df38d9121`, corrects the published vector after
+claim PR #813. Serial and VDP ROMs each change one operand byte. Four authored
+regressions and four existing CP/M/VDP checks pass, with zero skips; restoring
+the original operands makes all four new tests fail at the intended assertions.
+Independent review repeated those checks and rebuilt both ROMs byte for byte
+with Pasmo 0.5.3. The same 33-byte public witness now echoes its input and
+returns through a genuine warm boot.
+
+The board's own hosted qualification is pending. This upstream repair is
+separate from the compiler matrix's original `15cabf4d` machine identity.
+Detailed historical-application replay remains in the private corpus.
+
+## Reproducibility boundary
+
+Each package's prepared-source archive reconstructs its own 23 non-archive
+payloads byte for byte with the pinned SDK. Independent original-source builds
+on the local and hosted machines used the same 772 source-input hashes, but
+emitted different function ordering in three generated C files. Consequently,
+three compiler WASM binaries differ between those packages. The matching
+application COM outputs and execution receipts remain exact. This report does
+not claim cross-host byte-identical regeneration of the compiler tools from
+original Cowgol sources; prepared-source reconstruction and original-source
+regeneration are distinct checks. The comparison is recorded in the initial
+hosted evidence directory.
 
 ## Scope and next work
 
