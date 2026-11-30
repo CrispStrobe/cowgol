@@ -21,3 +21,19 @@ mbig>>0 == 0x80000000: yes
 mbig>>1 == 0xc0000000: yes
 mbig>>2 == 0xe0000000: yes
 lshiftsub: yes
+literal32-left-pattern/0: yes
+literal32-unsigned-pattern/0: yes
+literal32-signed-pattern/0: yes
+literal32-combined/0: yes
+literal32-left-pattern/1: yes
+literal32-unsigned-pattern/1: yes
+literal32-signed-pattern/1: yes
+literal32-combined/1: yes
+literal32-left-pattern/8: yes
+literal32-unsigned-pattern/8: yes
+literal32-signed-pattern/8: yes
+literal32-combined/8: yes
+literal32-left-pattern/31: yes
+literal32-unsigned-pattern/31: yes
+literal32-signed-pattern/31: yes
+literal32-combined/31: yes
