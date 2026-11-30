@@ -40,8 +40,9 @@ local arguments = {}
 for i = 3, #arg do arguments[#arguments+1] = arg[i] end
 assert(loadfile(arg[2]))((table.unpack or unpack)(arguments))
 '''
-FIXTURE = '''- 0 0 ZETA(value: uint8)
-- 0 0 ALPHA(value: uint16)
+FIXTURE = '''# Both name:type and type name forms must retain the same fields.
+- 0 0 ZETA(value: uint8)
+- 0 0 ALPHA(uint16 value)
 y 0 0 BETA(value: uint8)
 - 0 0 EMPTY()
 '''
