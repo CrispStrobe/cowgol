@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "failedRun": "https://github.com/CrispStrobe/cowgol/actions/runs/46423177168",
+  "failedJobId": 141863315531,
+  "runtimeTestsPassed": 49,
+  "runtimeTestsFailed": 0,
+  "failure": "Git core.autocrlf expanded archived COPYING LF bytes to CRLF before manifest verification",
+  "expectedSize": 1301,
+  "observedSize": 1325,
+  "fix": ".gitattributes disables text conversion for archived fixtures and evidence",
+  "localCheckoutProbe": {
+    "core.autocrlf": true,
+    "beforeSize": 1325,
+    "afterSize": 1301,
+    "afterSha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4",
+    "afterMatchesOriginal": true
+  },
+  "remoteVerification": {
+    "runId": 46424332871,
+    "jobId": 141867297702,
+    "sourceCommit": "48487ef705702433997d0d231bf1ed0fa9fbc4b7",
+    "conclusion": "success",
+    "runtimeTestsPassed": 49,
+    "runtimeTestsFailed": 0,
+    "portableProgramRuns": 6,
+    "independentNodeWasiRuns": 2
+  }
+}

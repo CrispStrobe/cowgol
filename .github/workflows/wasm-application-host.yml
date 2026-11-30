@@ -1,0 +1,141 @@
+name: WASM application host
+
+on:
+  push:
+    branches: [main, master, 'work/wasm-portable-host-*', 'work/wasm-cpm-replay-*']
+    paths:
+      - '.gitattributes'
+      - '.github/workflows/wasm-application-host.yml'
+      - 'doc/brickwright-targets.json'
+      - 'build/brickwright.mk'
+      - 'Makefile'
+      - 'bootstrap/*-cgen.bootstrap.c'
+      - 'rt/*.coh'
+      - 'rt/cgen/**'
+      - 'rt/cgen-wasm/**'
+      - 'examples/brickwright/embedded-console.cow'
+      - 'examples/brickwright/canvas-circuit.cow'
+      - 'tests/brickwright-wasm/**'
+      - 'scripts/build-brickwright.py'
+      - 'scripts/verify-brickwright-artifacts.py'
+      - 'scripts/compile.py'
+      - 'scripts/compile-wasm.py'
+  pull_request:
+    paths:
+      - '.gitattributes'
+      - '.github/workflows/wasm-application-host.yml'
+      - 'doc/brickwright-targets.json'
+      - 'build/brickwright.mk'
+      - 'Makefile'
+      - 'bootstrap/*-cgen.bootstrap.c'
+      - 'rt/*.coh'
+      - 'rt/cgen/**'
+      - 'rt/cgen-wasm/**'
+      - 'examples/brickwright/embedded-console.cow'
+      - 'examples/brickwright/canvas-circuit.cow'
+      - 'tests/brickwright-wasm/**'
+      - 'scripts/build-brickwright.py'
+      - 'scripts/verify-brickwright-artifacts.py'
+      - 'scripts/compile.py'
+      - 'scripts/compile-wasm.py'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  fresh-applications:
+    name: Fresh application bundles with pinned Emscripten
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: emscripten-core/emsdk
+          ref: 0b3bcbc3b005cbb811d48e497eabcc6846d43001 # 3.1.64
+          path: .deps/emsdk
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned Emscripten SDK
+        run: |
+          .deps/emsdk/emsdk install 3.1.64
+          .deps/emsdk/emsdk activate 3.1.64
+      - name: Build, verify and execute the application bundles
+        shell: bash
+        run: |
+          NODE22=$(command -v node)
+          source .deps/emsdk/emsdk_env.sh
+          export PATH="$(dirname "$NODE22"):$PATH"
+          make brickwright/wasm32-wasi brickwright/wasm32-brickwright
+          python3 scripts/verify-brickwright-artifacts.py dist/brickwright/wasm32-wasi \
+            --target wasm32-wasi --source-commit "$(git rev-parse HEAD)"
+          python3 scripts/verify-brickwright-artifacts.py dist/brickwright/wasm32-brickwright \
+            --target wasm32-brickwright --source-commit "$(git rev-parse HEAD)"
+          node tests/brickwright-wasm/test_application_programs.mjs dist/brickwright
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cowgol-wasm-applications-with-host
+          path: |
+            dist/brickwright/wasm32-wasi/
+            dist/brickwright/wasm32-brickwright/
+          if-no-files-found: error
+
+  node:
+    name: Node 22 on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest, macos-15-intel]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify the console ABI, isolation and worker cancellation
+        run: node --test tests/brickwright-wasm/test_application_host.mjs tests/brickwright-wasm/test_application_worker.mjs
+      - name: Compare genuine Cowgol modules with independent Node WASI
+        run: node --no-warnings tests/brickwright-wasm/test_application_programs.mjs
+
+  browser:
+    name: Browser and worker on ${{ matrix.browser }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify pinned fixture hashes and independent execution
+        run: node --no-warnings tests/brickwright-wasm/test_application_programs.mjs
+      - name: Install the pinned browser qualification harness
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps ${{ matrix.browser }}
+      - name: Execute genuine Cowgol modules in a page and worker
+        timeout-minutes: 2
+        run: >-
+          timeout --signal=TERM --kill-after=5s 90s
+          python tests/brickwright-wasm/test_application_browser.py
+          --browser ${{ matrix.browser }}
+          --output .obj/wasm-application-host-${{ matrix.browser }}.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cowgol-wasm-application-host-${{ matrix.browser }}
+          path: .obj/wasm-application-host-${{ matrix.browser }}.json
+          if-no-files-found: warn

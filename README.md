@@ -205,7 +205,7 @@ python3 scripts/compile-wasm.py examples/helloworld.cow --profile wasi -o .obj/h
 make brickwright/wasm32-wasi brickwright/wasm32-brickwright
 ```
 
-The WASI profile supplies a console and exit contract. The application-host profile also imports the program's used typed host callbacks. Modules export `memory` and `_start` and use fixed linear memory. Instantiate fresh memory for each run. See [the WASM application guide](doc/brickwright-wasm.md) for imports, memory and runner requirements.
+The WASI profile supplies a console and exit contract. The application-host profile also imports the program's used typed host callbacks. Modules export `memory` and `_start` and use fixed linear memory. Each application bundle includes `application-host.mjs`: its `runCowgolWasm` API supplies buffered console I/O and a fresh instance in Node, browsers, or workers, with explicit Brickwright callbacks. See [the WASM application guide](doc/brickwright-wasm.md#portable-application-runner) for usage, memory, and worker cancellation requirements.
 
 ## Run the Cowgol compiler in WebAssembly
 
@@ -229,6 +229,16 @@ console.log(c, diagnostics);
 The adapter runs each stage in a fresh instance with isolated virtual filesystems. It supports additional project files, diagnostics and custom WASM loaders for Node. Each stage has a fixed memory budget.
 
 **The compiler API returns C, not a final WASM application.** Use a suitable C toolchain and the target runtime for the next build stage. Its low-level C output includes `cowgol.h` (in `rt/cgen`). The adapter does not create a worker automatically. See [the WASM compiler guide](doc/brickwright-wasm.md), [implementation](rt/cgen-wasm/compiler-host.mjs) and [tests](tests/brickwright-wasm/test_compiler_tools.mjs).
+
+## Replay native CP/M programs in WebAssembly
+
+The separate CP/M reference emulator runs native COM instructions through Z80Ex and Cowgol's host BIOS/BDOS services in Node, browser pages, or dedicated workers. Its `runCpmWasm` API supplies fresh in-memory drives A–P, buffered byte input/output, returned file contents, a CPU-step budget, and an output limit. Workers provide responsive execution and cancellation. This is a COM execution tool with a BDOS shim; it does not boot a complete CP/M operating system or disk image.
+
+```sh
+python3 scripts/build-cpmemu-wasm.py --output-dir dist/cpmemu-wasm
+```
+
+**The emulator package links GPL v2 Z80Ex**, and includes its notices, SDK runtime notices, and corresponding source archive. It is separate from the BSD WASM application runner and the 23 catalog build targets. See the [CP/M WASM guide](doc/cpmemu-wasm.md) for Node/browser usage, the execution contract, reproducible builds, and exact corpus replay.
 
 ## Application and physical-computing interfaces
 

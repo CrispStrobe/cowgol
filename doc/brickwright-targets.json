@@ -800,8 +800,12 @@
       "driver": "scripts/compile-wasm.py",
       "files": [
         "program.wasm",
+        "application-host.mjs",
         "COPYING"
       ],
+      "copyFiles": {
+        "rt/cgen-wasm/application-host.mjs": "application-host.mjs"
+      },
       "ciGroup": "wasm",
       "ciWorkflow": ".github/workflows/brickwright-wasm.yml",
       "buildPath": "brickwright/wasm32-wasi",
@@ -815,8 +819,12 @@
       "driver": "scripts/compile-wasm.py",
       "files": [
         "program.wasm",
+        "application-host.mjs",
         "COPYING"
       ],
+      "copyFiles": {
+        "rt/cgen-wasm/application-host.mjs": "application-host.mjs"
+      },
       "ciGroup": "wasm",
       "ciWorkflow": ".github/workflows/brickwright-wasm.yml",
       "buildPath": "brickwright/wasm32-brickwright",

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "target": "wasm32-brickwright",
+  "buildPath": "brickwright/wasm32-brickwright",
+  "source": "examples/brickwright/canvas-circuit.cow",
+  "profile": "brickwright",
+  "sourceCommit": "74e23b8007408139f27a2411482c4a539862f32f",
+  "files": [
+    {
+      "path": "program.wasm",
+      "size": 1952,
+      "sha256": "995c56e3c1d17e3e540f2ee0fcbd6e2723e20a972c2e7d61a2f55e77d332a894"
+    },
+    {
+      "path": "COPYING",
+      "size": 1301,
+      "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+    }
+  ]
+}

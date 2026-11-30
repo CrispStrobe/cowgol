@@ -12,6 +12,11 @@
 #include <errno.h>
 #include "globals.h"
 
+#ifdef CPMEMU_WASM
+extern int cpmemu_input_ready(void);
+extern int cpmemu_read_input(void);
+#endif
+
 #define FBASE 0xff00
 #define COLDSTART (FBASE + 4) /* see bdos.asm */
 #define CBASE (FBASE - (7*1024))
@@ -115,7 +120,29 @@ static void bios_warmboot(void)
         int fd = open(user_command_line[0], O_RDONLY);
         if (fd == -1)
                 fatal("couldn't open program: %s", strerror(errno));
-        read(fd, &ram[0x0100], 0xFE00);
+        /* Do not truncate a malformed image or overwrite the return stack and
+         * exit trampoline immediately below FBASE. Check before copying any
+         * application bytes into RAM. */
+        struct stat st;
+        if (fstat(fd, &st) != 0 || !S_ISREG(st.st_mode) ||
+            st.st_size < 1 || st.st_size > FBASE - 4 - 0x0100)
+        {
+            close(fd);
+            fatal("program must be a regular COM file of 1 to 65020 bytes");
+        }
+        size_t copied = 0;
+        while (copied < (size_t) st.st_size)
+        {
+            ssize_t count = read(fd, &ram[0x0100 + copied], st.st_size - copied);
+            if (count < 0 && errno == EINTR)
+                continue;
+            if (count <= 0)
+            {
+                close(fd);
+                fatal("could not read complete COM program");
+            }
+            copied += count;
+        }
         close(fd);
 
 		int offset = 1;
@@ -123,6 +150,8 @@ static void bios_warmboot(void)
 		{
 			if (word > 1)
 			{
+				if (offset > 125)
+					fatal("user command line too long");
 				ram[0x0080 + offset] = ' ';
 				offset++;
 			}
@@ -132,7 +161,7 @@ static void bios_warmboot(void)
 			{
 				if (offset > 125)
 					fatal("user command line too long");
-				ram[0x0080 + offset] = toupper(*pin++);
+				ram[0x0080 + offset] = toupper((unsigned char) *pin++);
 				offset++;
 			}
 		}
@@ -149,15 +178,25 @@ static void bios_warmboot(void)
 
 static void bios_const(void)
 {
+#ifdef CPMEMU_WASM
+	set_a(cpmemu_input_ready() ? 0xff : 0);
+#else
 	struct pollfd pollfd = { 0, POLLIN, 0 };
 	poll(&pollfd, 1, 0);
 	set_a((pollfd.revents & POLLIN) ? 0xff : 0);
+#endif
 }
 
 static void bios_getchar(void)
 {
 	char c = 0;
+#ifdef CPMEMU_WASM
+	int value = cpmemu_read_input();
+	if (value >= 0)
+		c = (unsigned char) value;
+#else
 	(void) read(0, &c, 1);
+#endif
 	if (c == '\n')
 		c = '\r';
 	set_a(c);
@@ -214,13 +253,25 @@ static void bdos_consoleio(void)
 static void bdos_printstring(void)
 {
 	uint16_t de = get_de();
-	for (;;)
+	uint32_t length = 0;
+	while (length < sizeof(ram) && ram[(uint16_t) (de + length)] != '$')
+		length++;
+	if (length == sizeof(ram))
+		fatal("unterminated BDOS console string");
+	while (length--)
 	{
 		uint8_t c = ram[de++];
-		if (c == '$')
-			break;
 		(void) write(1, &c, 1);
 	}
+}
+
+/* CPU accesses wrap at 64 KiB; a C pointer does not. Validate complete host
+ * transfer spans before touching buffers or changing guest/file state. */
+static uint8_t* guest_buffer(uint32_t address, size_t length, const char* kind)
+{
+	if (address > sizeof(ram) || length > sizeof(ram) - address)
+		fatal("%s buffer crosses end of CP/M memory", kind);
+	return &ram[address];
 }
 
 static void bdos_consolestatus(void)
@@ -234,17 +285,21 @@ void bdos_readline(void)
 	fflush(stdout);
 
 	uint16_t de = z80ex_get_reg(z80, regDE);
-	uint8_t maxcount = ram[de+0];
-	int count = read(0, &ram[de+2], maxcount);
+	uint8_t* buffer = guest_buffer(de, 2, "console input");
+	uint8_t maxcount = buffer[0];
+	guest_buffer(de, (size_t) maxcount + 2, "console input");
+	int count = read(0, buffer+2, maxcount);
+	if (count < 0)
+		fatal("console input read failed: %s", strerror(errno));
 	if ((count > 0) && (ram[de+2+count-1] == '\n'))
 		count--;
 	ram[de+1] = count;
 	set_result(count);
 }
 
-static struct fcb* fcb_at(uint16_t address)
+static struct fcb* fcb_at(uint32_t address)
 {
-	struct fcb* fcb = (struct fcb*) &ram[address];
+	struct fcb* fcb = (struct fcb*) guest_buffer(address, sizeof(struct fcb), "FCB");
 
 	/* Autoselect the current drive. */
 	if (fcb->filename.drive == 0)
@@ -322,6 +377,11 @@ static void bdos_closefile(void)
 {
 	struct fcb* fcb = find_fcb();
 	struct file* f = file_open(&fcb->filename);
+	if (!f)
+	{
+		set_result(0xff);
+		return;
+	}
 	if (file_getrecordcount(f) < 128)
 		file_setrecordcount(f, fcb->recordcount);
 	int result = file_close(&fcb->filename);
@@ -330,15 +390,23 @@ static void bdos_closefile(void)
 
 static void bdos_renamefile(void)
 {
-	struct fcb* srcfcb = fcb_at(z80ex_get_reg(z80, regDE));
-	struct fcb* destfcb = fcb_at(z80ex_get_reg(z80, regDE)+16);
-	int result = file_rename(&srcfcb->filename, &destfcb->filename);
+	uint32_t address = z80ex_get_reg(z80, regDE);
+	/* Rename has two 12-byte names, separated by four bytes. It does not
+	 * require a second complete 36-byte FCB at the destination name. */
+	uint8_t* buffer = guest_buffer(address, 16 + sizeof(cpm_filename_t), "rename FCB");
+	cpm_filename_t* source = (cpm_filename_t*) buffer;
+	cpm_filename_t* destination = (cpm_filename_t*) (buffer + 16);
+	if (source->drive == 0)
+		source->drive = ram[4] + 1;
+	if (destination->drive == 0)
+		destination->drive = ram[4] + 1;
+	int result = file_rename(source, destination);
 	set_result(result ? 0xff : 0);
 }
 
 static void bdos_findnext(void)
 {
-	struct fcb* fcb = (struct fcb*) &ram[dma];
+	struct fcb* fcb = (struct fcb*) guest_buffer(dma, sizeof(struct fcb), "directory DMA");
 	memset(fcb, 0, sizeof(struct fcb));
 	int i = file_findnext(&fcb->filename);
 	set_result(i ? 0xff : 0);
@@ -346,6 +414,7 @@ static void bdos_findnext(void)
 
 static void bdos_findfirst(void)
 {
+	guest_buffer(dma, sizeof(struct fcb), "directory DMA");
 	struct fcb* fcb = find_fcb();
 	int i = file_findfirst(&fcb->filename);
 	if (i == 0)
@@ -365,11 +434,17 @@ typedef int readwrite_cb(struct file* f, uint8_t* ptr, uint16_t record);
 
 static void bdos_readwritesequential(readwrite_cb* readwrite)
 {
+	uint8_t* buffer = guest_buffer(dma, 128, "record DMA");
 	struct fcb* fcb = find_fcb();
 
 	struct file* f = file_open(&fcb->filename);
+	if (!f)
+	{
+		set_result(0xff);
+		return;
+	}
 	int here = get_current_record(fcb);
-	int i = readwrite(f, &ram[dma], here);
+	int i = readwrite(f, buffer, here);
 	set_current_record(fcb, here+1, file_getrecordcount(f));
 	if (i == -1)
 		set_result(0xff);
@@ -381,11 +456,17 @@ static void bdos_readwritesequential(readwrite_cb* readwrite)
 
 static void bdos_readwriterandom(readwrite_cb* readwrite)
 {
+	uint8_t* buffer = guest_buffer(dma, 128, "record DMA");
 	struct fcb* fcb = find_fcb();
 
 	uint16_t record = fcb->r[0] + (fcb->r[1]<<8);
 	struct file* f = file_open(&fcb->filename);
-	int i = readwrite(f, &ram[dma], record);
+	if (!f)
+	{
+		set_result(0xff);
+		return;
+	}
+	int i = readwrite(f, buffer, record);
 	set_current_record(fcb, record, file_getrecordcount(f));
 	if (i == -1)
 		set_result(0xff);
@@ -399,6 +480,11 @@ static void bdos_filelength(void)
 {
 	struct fcb* fcb = find_fcb();
 	struct file* f = file_open(&fcb->filename);
+	if (!f)
+	{
+		set_result(0xff);
+		return;
+	}
 
 	int length = file_getrecordcount(f);
 	fcb->r[0] = length;

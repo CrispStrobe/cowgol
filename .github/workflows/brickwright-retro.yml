@@ -49,6 +49,11 @@ jobs:
         run: |
           make bin/zmac
           python3 -m unittest discover -s tests -p test_zmac_diagnostics.py -v
+      - name: Verify CP/M BDOS file errors and cache lifecycle
+        if: matrix.target == 'cpmz80'
+        run: |
+          make bin/cpmemu
+          python3 tests/test_cpmemu_bdos_files.py -v
       - name: Record controlled assembler before and after comparisons
         if: matrix.target == 'cpmz80'
         run: |

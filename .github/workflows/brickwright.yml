@@ -31,6 +31,7 @@ jobs:
           python3 tests/test_image_validation.py -v
           python3 tests/test_qualification_requirements.py -v
           python3 tests/test_cgen_division.py -v
+          python3 tests/test_cpmemu_fileio.py -v
           python3 tests/test_frontend_boundaries.py -v
   eater6502-rom:
     if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:compiler')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:compiler')) }}

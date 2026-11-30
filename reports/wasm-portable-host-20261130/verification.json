@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "qualifiedCommit": "48487ef705702433997d0d231bf1ed0fa9fbc4b7",
+  "workflowRun": {
+    "id": 46424332871,
+    "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46424332871"
+  },
+  "artifact": {
+    "id": 15381510147,
+    "name": "cowgol-wasm-applications-with-host",
+    "size": 15278,
+    "sha256": "6567eb67bc44b2cf4da22bbd848030381991c8cfcd94a9952fa217ab5898ff3a",
+    "sourceCommit": "48487ef705702433997d0d231bf1ed0fa9fbc4b7",
+    "file": "application-bundles.zip"
+  },
+  "manifests": {
+    "wasm32-wasi": {
+      "schemaVersion": 1,
+      "target": "wasm32-wasi",
+      "buildPath": "brickwright/wasm32-wasi",
+      "source": "examples/brickwright/embedded-console.cow",
+      "profile": "wasi",
+      "sourceCommit": "48487ef705702433997d0d231bf1ed0fa9fbc4b7",
+      "files": [
+        {
+          "path": "program.wasm",
+          "size": 2145,
+          "sha256": "ed68613602eae554cf6ab15aa77402a04683e23c60e1c181ccdeae11180f46cb"
+        },
+        {
+          "path": "application-host.mjs",
+          "size": 15108,
+          "sha256": "97a5dcc6285cf10625c77e740fd09108299e12a2269c141de6ddcc00acb2ec96"
+        },
+        {
+          "path": "COPYING",
+          "size": 1301,
+          "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+        }
+      ]
+    },
+    "wasm32-brickwright": {
+      "schemaVersion": 1,
+      "target": "wasm32-brickwright",
+      "buildPath": "brickwright/wasm32-brickwright",
+      "source": "examples/brickwright/canvas-circuit.cow",
+      "profile": "brickwright",
+      "sourceCommit": "48487ef705702433997d0d231bf1ed0fa9fbc4b7",
+      "files": [
+        {
+          "path": "program.wasm",
+          "size": 1952,
+          "sha256": "995c56e3c1d17e3e540f2ee0fcbd6e2723e20a972c2e7d61a2f55e77d332a894"
+        },
+        {
+          "path": "application-host.mjs",
+          "size": 15108,
+          "sha256": "97a5dcc6285cf10625c77e740fd09108299e12a2269c141de6ddcc00acb2ec96"
+        },
+        {
+          "path": "COPYING",
+          "size": 1301,
+          "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+        }
+      ]
+    }
+  },
+  "archiveMembers": [
+    {
+      "path": "wasm32-brickwright/COPYING",
+      "size": 1301,
+      "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+    },
+    {
+      "path": "wasm32-brickwright/application-host.mjs",
+      "size": 15108,
+      "sha256": "97a5dcc6285cf10625c77e740fd09108299e12a2269c141de6ddcc00acb2ec96"
+    },
+    {
+      "path": "wasm32-brickwright/manifest.json",
+      "size": 712,
+      "sha256": "227f831e28186a07b87c391298ee016e7cb50cd21b945149cfb16a6c9211293d"
+    },
+    {
+      "path": "wasm32-brickwright/program.wasm",
+      "size": 1952,
+      "sha256": "995c56e3c1d17e3e540f2ee0fcbd6e2723e20a972c2e7d61a2f55e77d332a894"
+    },
+    {
+      "path": "wasm32-wasi/COPYING",
+      "size": 1301,
+      "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+    },
+    {
+      "path": "wasm32-wasi/application-host.mjs",
+      "size": 15108,
+      "sha256": "97a5dcc6285cf10625c77e740fd09108299e12a2269c141de6ddcc00acb2ec96"
+    },
+    {
+      "path": "wasm32-wasi/manifest.json",
+      "size": 693,
+      "sha256": "85aec4bd9572e46f95e9efa53dc8fa2a96b430ce7afbcba78f0436130d0b2c62"
+    },
+    {
+      "path": "wasm32-wasi/program.wasm",
+      "size": 2145,
+      "sha256": "ed68613602eae554cf6ab15aa77402a04683e23c60e1c181ccdeae11180f46cb"
+    }
+  ],
+  "localQualification": {
+    "node": "v24.22.3",
+    "platform": "linux",
+    "arch": "x64",
+    "hostAndWorkerTestsPassed": 49,
+    "hostAndWorkerTestsFailed": 0,
+    "hostAndWorkerTestsSkipped": 0,
+    "artifactVerifierTestsPassed": 12,
+    "artifactBuildTestsPassed": 6,
+    "freshBundlePortableRuns": 6,
+    "freshBundleIndependentNodeWasiRuns": 2,
+    "originalFixturePortableRuns": 6,
+    "originalFixtureIndependentNodeWasiRuns": 2,
+    "consoleStdout": "Cowgol embedded console\n-2147483648\n2147483647\n21\nno arguments\n",
+    "brickwrightEvents": 32,
+    "brickwrightDistinctCallbacks": 28,
+    "memorySize": 16777216,
+    "freshPackagedHostsEqualSource": true,
+    "freshImagesEqualOriginalFixtures": true
+  },
+  "scope": {
+    "compiler": "checked-in-cgen-bootstrap followed by pinned Emscripten 3.1.64",
+    "compilerToolsOutput": "C",
+    "applicationAbi": "synchronous WASI Preview 1 console plus explicit Brickwright callbacks",
+    "arbitraryModuleBinaryValidator": false,
+    "executionAndOutputQuotas": false
+  },
+  "browserReceipts": {
+    "chromium": {
+      "browser": "chromium",
+      "version": "151.0.7922.34",
+      "artifactRoot": "tests/brickwright-wasm/fixtures/cowgol-applications",
+      "host": "rt/cgen-wasm/application-host.mjs",
+      "programs": 2,
+      "pageRuns": 6,
+      "workerRuns": 6,
+      "callbackEvents": 32,
+      "mainThreadResponsive": true,
+      "infiniteWorkerTerminated": true,
+      "freshWorkerPassed": true
+    },
+    "firefox": {
+      "browser": "firefox",
+      "version": "153.0",
+      "artifactRoot": "tests/brickwright-wasm/fixtures/cowgol-applications",
+      "host": "rt/cgen-wasm/application-host.mjs",
+      "programs": 2,
+      "pageRuns": 6,
+      "workerRuns": 6,
+      "callbackEvents": 32,
+      "mainThreadResponsive": true,
+      "infiniteWorkerTerminated": true,
+      "freshWorkerPassed": true
+    },
+    "webkit": {
+      "browser": "webkit",
+      "version": "26.5",
+      "artifactRoot": "tests/brickwright-wasm/fixtures/cowgol-applications",
+      "host": "rt/cgen-wasm/application-host.mjs",
+      "programs": 2,
+      "pageRuns": 6,
+      "workerRuns": 6,
+      "callbackEvents": 32,
+      "mainThreadResponsive": true,
+      "infiniteWorkerTerminated": true,
+      "freshWorkerPassed": true
+    }
+  }
+}
