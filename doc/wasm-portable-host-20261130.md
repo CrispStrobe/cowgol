@@ -68,11 +68,30 @@ match the continuation baseline exactly. Their hashes, original manifests,
 licenses, and source comparisons are retained with the
 [fixtures](../tests/brickwright-wasm/fixtures/cowgol-applications/README.md).
 
-These compatibility runs do not claim a fresh Emscripten build. The local
-volume had about 40 MiB free, insufficient for the SDK. The installed Chromium
-launcher also pointed to an absent executable, and no Playwright browser
-binary was available. Additional OS/browser qualification and the fresh SDK
-build remain pending remote CI at this checkpoint.
+These compatibility runs are separate from the fresh Emscripten build. The
+local volume had about 40 MiB free, insufficient for the SDK. The installed
+Chromium launcher also pointed to an absent executable, and no Playwright
+browser binary was available. Remote CI supplies those missing environments.
+
+## Remote qualification
+
+The fresh-application job in
+[run 46423177168](https://github.com/CrispStrobe/cowgol/actions/runs/46423177168)
+passed at code revision `030216158d81875bbec83454c6f6cf4864e8219d`.
+It built both applications with pinned Emscripten 3.1.64, verified all three
+declared files in each target, and passed six portable executions plus two
+independent Node WASI runs using the packaged host.
+
+The resulting [application bundles](../reports/wasm-portable-host-20261130/application-bundles.zip)
+are retained in Git. The original 15,277-byte Actions archive has SHA-256
+`aa78e3371dba939e4040fc6d8459d299d0013ea095e5fc92f6b736f31e183895`.
+After downloading it, all eight archive members and both target manifests
+were checked, both packaged hosts matched the source, and the six-plus-two
+execution comparison passed again locally. The
+[verification receipt](../reports/wasm-portable-host-20261130/verification.json)
+records each member's hash and size, producer identity, and local results.
+
+The remaining OS and browser jobs are still running at this checkpoint.
 
 ## Reproduction
 

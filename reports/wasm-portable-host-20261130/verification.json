@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "qualifiedCommit": "030216158d81875bbec83454c6f6cf4864e8219d",
+  "workflowRun": {
+    "id": 46423177168,
+    "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46423177168"
+  },
+  "artifact": {
+    "id": 15379433092,
+    "name": "cowgol-wasm-applications-with-host",
+    "file": "application-bundles.zip",
+    "size": 15277,
+    "sha256": "aa78e3371dba939e4040fc6d8459d299d0013ea095e5fc92f6b736f31e183895",
+    "sourceCommit": "030216158d81875bbec83454c6f6cf4864e8219d"
+  },
+  "manifests": {
+    "wasm32-wasi": {
+      "schemaVersion": 1,
+      "target": "wasm32-wasi",
+      "buildPath": "brickwright/wasm32-wasi",
+      "source": "examples/brickwright/embedded-console.cow",
+      "profile": "wasi",
+      "sourceCommit": "030216158d81875bbec83454c6f6cf4864e8219d",
+      "files": [
+        {
+          "path": "program.wasm",
+          "size": 2145,
+          "sha256": "ed68613602eae554cf6ab15aa77402a04683e23c60e1c181ccdeae11180f46cb"
+        },
+        {
+          "path": "application-host.mjs",
+          "size": 15108,
+          "sha256": "97a5dcc6285cf10625c77e740fd09108299e12a2269c141de6ddcc00acb2ec96"
+        },
+        {
+          "path": "COPYING",
+          "size": 1301,
+          "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+        }
+      ]
+    },
+    "wasm32-brickwright": {
+      "schemaVersion": 1,
+      "target": "wasm32-brickwright",
+      "buildPath": "brickwright/wasm32-brickwright",
+      "source": "examples/brickwright/canvas-circuit.cow",
+      "profile": "brickwright",
+      "sourceCommit": "030216158d81875bbec83454c6f6cf4864e8219d",
+      "files": [
+        {
+          "path": "program.wasm",
+          "size": 1952,
+          "sha256": "995c56e3c1d17e3e540f2ee0fcbd6e2723e20a972c2e7d61a2f55e77d332a894"
+        },
+        {
+          "path": "application-host.mjs",
+          "size": 15108,
+          "sha256": "97a5dcc6285cf10625c77e740fd09108299e12a2269c141de6ddcc00acb2ec96"
+        },
+        {
+          "path": "COPYING",
+          "size": 1301,
+          "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+        }
+      ]
+    }
+  },
+  "archiveMembers": [
+    {
+      "path": "wasm32-brickwright/COPYING",
+      "size": 1301,
+      "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+    },
+    {
+      "path": "wasm32-brickwright/application-host.mjs",
+      "size": 15108,
+      "sha256": "97a5dcc6285cf10625c77e740fd09108299e12a2269c141de6ddcc00acb2ec96"
+    },
+    {
+      "path": "wasm32-brickwright/manifest.json",
+      "size": 712,
+      "sha256": "c78610ba0744cf4ff72980502afc82bd53092f3eecca6934d64a42b287f86617"
+    },
+    {
+      "path": "wasm32-brickwright/program.wasm",
+      "size": 1952,
+      "sha256": "995c56e3c1d17e3e540f2ee0fcbd6e2723e20a972c2e7d61a2f55e77d332a894"
+    },
+    {
+      "path": "wasm32-wasi/COPYING",
+      "size": 1301,
+      "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+    },
+    {
+      "path": "wasm32-wasi/application-host.mjs",
+      "size": 15108,
+      "sha256": "97a5dcc6285cf10625c77e740fd09108299e12a2269c141de6ddcc00acb2ec96"
+    },
+    {
+      "path": "wasm32-wasi/manifest.json",
+      "size": 693,
+      "sha256": "0c873eca8373e98676f0526f0216e3358f197f43a28aea204c1e46b1e2f92e71"
+    },
+    {
+      "path": "wasm32-wasi/program.wasm",
+      "size": 2145,
+      "sha256": "ed68613602eae554cf6ab15aa77402a04683e23c60e1c181ccdeae11180f46cb"
+    }
+  ],
+  "localQualification": {
+    "node": "v24.22.3",
+    "platform": "linux",
+    "arch": "x64",
+    "hostAndWorkerTestsPassed": 49,
+    "hostAndWorkerTestsFailed": 0,
+    "hostAndWorkerTestsSkipped": 0,
+    "artifactVerifierTestsPassed": 12,
+    "artifactBuildTestsPassed": 6,
+    "freshBundlePortableRuns": 6,
+    "freshBundleIndependentNodeWasiRuns": 2,
+    "originalFixturePortableRuns": 6,
+    "originalFixtureIndependentNodeWasiRuns": 2,
+    "consoleStdout": "Cowgol embedded console\n-2147483648\n2147483647\n21\nno arguments\n",
+    "brickwrightEvents": 32,
+    "brickwrightDistinctCallbacks": 28,
+    "memorySize": 16777216,
+    "freshPackagedHostsEqualSource": true
+  },
+  "scope": {
+    "compiler": "checked-in-cgen-bootstrap followed by pinned Emscripten 3.1.64",
+    "compilerToolsOutput": "C",
+    "applicationAbi": "synchronous WASI Preview 1 console plus explicit Brickwright callbacks",
+    "arbitraryModuleBinaryValidator": false,
+    "executionAndOutputQuotas": false
+  }
+}
