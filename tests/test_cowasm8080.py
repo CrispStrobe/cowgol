@@ -6,6 +6,7 @@ Missing tools are failures, never successful skips.
 """
 
 import os
+import json
 from pathlib import Path
 import subprocess
 import sys
@@ -34,11 +35,12 @@ class Cowasm8080Tests(unittest.TestCase):
         self.source = self.work / "program.asm"
         self.image = self.work / "program.com"
         self.listing = self.work / "program.lst"
+        self.metadata = self.work / "program.json"
 
     def assemble(self, text, *, origin="100h", output=None):
         self.source.write_text(f"\torg {origin}\n{text}\n\tend\n")
         return subprocess.run([str(self.assembler), str(self.source),
-                               "-o", str(output or self.image), "-l", str(self.listing)],
+                               "-o", str(output or self.image), "-l", str(self.listing), "-m", str(self.metadata)],
                               capture_output=True, text=True, timeout=10)
 
     def succeeds(self, text, expected, **kwargs):
@@ -50,12 +52,14 @@ class Cowasm8080Tests(unittest.TestCase):
         # A failed dry run must preserve both older published outputs.
         self.image.write_bytes(b"previous COM")
         self.listing.write_bytes(b"previous listing")
+        self.metadata.write_bytes(b"previous metadata")
         process = self.assemble(text, **kwargs)
         self.assertNotEqual(process.returncode, 0, process.stdout + process.stderr)
         self.assertIn(diagnostic, process.stdout + process.stderr)
         self.assertIn(f"{self.source}:{line}:", process.stdout + process.stderr)
         self.assertEqual(self.image.read_bytes(), b"previous COM")
         self.assertEqual(self.listing.read_bytes(), b"previous listing")
+        self.assertEqual(self.metadata.read_bytes(), b"previous metadata")
 
     def test_audit_witnesses_are_rejected(self):
         for text, diagnostic in [("mvi a,256", "byte value out of range"),
@@ -154,6 +158,82 @@ class Cowasm8080Tests(unittest.TestCase):
         for text in ("nop 1", "mvi a", "mov a", "lxi h", "db", "dw", "rst"):
             with self.subTest(text=text):
                 self.fails(text, "error")
+
+    def test_metadata_reports_observed_image_and_memory_symbols(self):
+        self.succeeds("lxi sp,TOP+128\ndb 42\nTOP:\nws equ TOP+128\nLOMEM equ ws+8",
+                      "318401 2a")
+        self.assertEqual(json.loads(self.metadata.read_text()), {
+            "schemaVersion": 1, "architecture": "i8080", "origin": 256,
+            "imageEnd": 260, "imageSize": 4, "initialSP": 388,
+            "symbols": {"TOP": 260, "WS": 388, "LOMEM": 396},
+            "stackBytes": 128, "workspaceBytes": 8})
+        self.succeeds("db 42", "2a")
+        metadata = json.loads(self.metadata.read_text())
+        self.assertIsNone(metadata["initialSP"])
+        self.assertEqual(metadata["symbols"], {"TOP": None, "WS": None, "LOMEM": None})
+        self.assertIsNone(metadata["stackBytes"])
+        self.assertIsNone(metadata["workspaceBytes"])
+        self.succeeds("db 42", "2a", origin="0ffffh")
+        self.assertEqual(json.loads(self.metadata.read_text())["imageEnd"], 65536)
+
+    def test_nested_conditionals_and_later_pass_errors(self):
+        self.succeeds("if 0\nif 1\ndb 1\nendif\nelse\ndb 2\nendif", "02")
+        self.succeeds("if 1\nif 0\ndb 1\nelse\ndb 3\nendif\nelse\ndb 2\nendif", "03")
+        self.succeeds("if enabled\ndb 42\nendif\nenabled equ 1", "2a")
+        self.fails("if enabled\nmvi a,256\nendif\nenabled equ 1", "byte value out of range", line=3)
+        self.fails("endif", "ENDIF without IF")
+        self.fails("else", "ELSE without IF")
+        self.fails("if 1\ndb 1", "unterminated IF", line=4)
+        self.fails("if 1\ndb 1\nelse\ndb 2\nelse\ndb 3\nendif", "duplicate ELSE", line=6)
+
+    def test_final_line_without_newline_and_comments_terminate(self):
+        for text, expected in (("org 100h\ndb 42", "2a"),
+                               ("org 100h\ndb 42 ; final comment", "2a"),
+                               ("org 100h\ndb 42\nlabel", "2a"),
+                               ("; no newline", "")):
+            with self.subTest(text=text):
+                self.source.write_text(text)
+                process = subprocess.run([str(self.assembler), str(self.source), "-o", str(self.image)],
+                                         capture_output=True, text=True, timeout=5)
+                self.assertEqual(process.returncode, 0, process.stdout + process.stderr)
+                self.assertEqual(self.image.read_bytes(), bytes.fromhex(expected))
+
+    def driver(self, source, *args):
+        return subprocess.run([sys.executable, str(ROOT / "scripts/assemble-8080.py"), str(source),
+                               "--assembler", str(self.assembler), *map(str, args)],
+                              capture_output=True, text=True, timeout=10)
+
+    def test_staged_driver_protects_source_aliases_and_prior_outputs(self):
+        self.source.write_text("org 100h\ndb 42\nend\n")
+        original = self.source.read_bytes()
+        for output in (self.source, self.work / "./program.asm"):
+            result = self.driver(self.source, "-o", output)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(self.source.read_bytes(), original)
+        alias = self.work / "hardlink.asm"
+        os.link(self.source, alias)
+        result = self.driver(self.source, "-o", alias)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(self.source.read_bytes(), original)
+        self.image.write_bytes(b"previous COM")
+        self.listing.mkdir()
+        result = self.driver(self.source, "-o", self.image, "-l", self.listing)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(self.image.read_bytes(), b"previous COM")
+        self.listing.rmdir()
+        self.source.write_text("org 100h\nmvi a,256\nend\n")
+        result = self.driver(self.source, "-o", self.image)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(self.image.read_bytes(), b"previous COM")
+        self.assertIn(f"{self.source}:2:", result.stdout + result.stderr)
+
+    def test_staged_driver_publishes_all_requested_artifacts(self):
+        self.source.write_text("org 100h\ndb 42\nend\n")
+        result = self.driver(self.source, "-o", self.image, "-l", self.listing, "-m", self.metadata)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(self.image.read_bytes(), b"*")
+        self.assertEqual(json.loads(self.metadata.read_text())["imageSize"], 1)
+        self.assertIn("db 42", self.listing.read_text())
 
     @unittest.skipUnless(sys.platform.startswith("linux"), "/dev/full is a Linux write-error witness")
     def test_buffered_output_failure_has_nonzero_status(self):

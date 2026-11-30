@@ -34,6 +34,8 @@ var programCounterSet: uint8;
 var currentInsn: [Symbol];
 var currentLabel: [Symbol];
 var pass: uint8;
+var conditionalDepth: uint8;
+var conditionalElse: uint8[32];
 
 const X_LINENO := 0;
 const X_LINENO_END := X_LINENO + 5;
@@ -276,7 +278,7 @@ sub ReadToken(): (token: Token) is
 	if c == ';' then
 		loop
 			c := GetC();
-			if (c == '!') or (c == '\n') or (c == 26) then
+			if (c == '!') or (c == '\n') or (c == 26) or (c == 0) then
 				break;
 			end if;
 		end loop;
@@ -429,7 +431,8 @@ sub SyntaxError() is
 end sub;
 
 sub Expect(token: Token) is
-    if ReadToken() != token then
+    var actual := ReadToken();
+    if (actual != token) and not ((token == TOKEN_NL) and (actual == TOKEN_EOF)) then
         SyntaxError();
     end if;
 end sub;
@@ -725,7 +728,8 @@ sub ReadExpression(): (token: Token) is
 end sub;
 
 sub ExpectExpression() is
-    if ReadExpression() != TOKEN_NL then
+    var token := ReadExpression();
+    if (token != TOKEN_NL) and (token != TOKEN_EOF) then
         SimpleError("expected a single expression");
     end if;
 end sub;
@@ -788,44 +792,62 @@ sub SetCb implements SymbolCallback is
 end sub;
 
 sub EndIfCb implements SymbolCallback is
+    if conditionalDepth == 0 then SimpleError("ENDIF without IF"); end if;
+    conditionalDepth := conditionalDepth - 1;
     Expect(TOKEN_NL);
 end sub;
 
-sub ElseCb implements SymbolCallback is
-    # If this pseudoop actually gets executed, then we've been executing the
-    # true branch of the if...endif. Skip to the end.
+
+# Scan inactive code without evaluating its operands, but honor nesting.
+sub SkipConditional(allowElse: uint8): (atElse: uint8) is
+    var nesting: uint8 := 0;
     loop
-        var t := ReadToken();
-        if t == TOKEN_EOF then
-            SimpleError("unexpected end of file");
-        elseif t == TOKEN_IDENTIFIER then
-            if tokenSymbol.callback == EndIfCb then
-                break;
+        var token := ReadToken();
+        if token == TOKEN_EOF then SimpleError("unterminated IF"); end if;
+        if token == TOKEN_IDENTIFIER then
+            var cb := tokenSymbol.callback;
+            if StrCmp(tokenSymbol.name, "IF") == 0 then
+                if nesting == 31 then SimpleError("conditional nesting too deep"); end if;
+                nesting := nesting + 1;
+            elseif cb == EndIfCb then
+                if nesting == 0 then
+                    Expect(TOKEN_NL);
+                    atElse := 0;
+                    return;
+                end if;
+                nesting := nesting - 1;
+            elseif (StrCmp(tokenSymbol.name, "ELSE") == 0) and (nesting == 0) then
+                if allowElse == 0 then SimpleError("duplicate ELSE"); end if;
+                Expect(TOKEN_NL);
+                atElse := 1;
+                return;
             end if;
         end if;
     end loop;
+end sub;
+
+sub ElseCb implements SymbolCallback is
+    if conditionalDepth == 0 then SimpleError("ELSE without IF"); end if;
+    if conditionalElse[conditionalDepth-1] != 0 then SimpleError("duplicate ELSE"); end if;
     Expect(TOKEN_NL);
+    var ignored := SkipConditional(0);
+    conditionalDepth := conditionalDepth - 1;
 end sub;
 
 sub IfCb implements SymbolCallback is
     ExpectExpression();
-    if tokenNumber != 0 then
-        # do nothing --- true case
-    else
-        pass := pass + 10; # Suppress listing file
-        loop
-            var t := ReadToken();
-            if t == TOKEN_EOF then
-                SimpleError("unexpected end of file");
-            elseif t == TOKEN_IDENTIFIER then
-                if (tokenSymbol.callback == EndIfCb) or (tokenSymbol.callback == ElseCb) then
-                    break;
-                end if;
-            end if;
-        end loop;
-        Expect(TOKEN_NL);
-        pass := pass - 10; # Enable listing file again
-   end if;
+    if conditionalDepth == @sizeof conditionalElse then SimpleError("conditional nesting too deep"); end if;
+    conditionalElse[conditionalDepth] := 0;
+    conditionalDepth := conditionalDepth + 1;
+    if expressionUnknown != 0 then labelsChanged := 1; end if;
+    if tokenNumber == 0 then
+        var atElse := SkipConditional(1);
+        if atElse != 0 then
+            conditionalElse[conditionalDepth-1] := 1;
+        else
+            conditionalDepth := conditionalDepth - 1;
+        end if;
+    end if;
 end sub;
 
 sub CheckByte() is
@@ -900,7 +922,7 @@ sub DbCb implements SymbolCallback is
             break;
         end if;
     end loop;
-    if t != TOKEN_NL then
+    if (t != TOKEN_NL) and (t != TOKEN_EOF) then
         BadSeparator();
     end if;
     dbStringConstantHack := 0;
@@ -925,7 +947,7 @@ sub DwCb implements SymbolCallback is
             break;
         end if;
     end loop;
-    if t != TOKEN_NL then
+    if (t != TOKEN_NL) and (t != TOKEN_EOF) then
         BadSeparator();
     end if;
 end sub;
@@ -1167,6 +1189,7 @@ sub Pass() is
     labelsChanged := 0;
     pushedc := 0;
     doListing := 0;
+    conditionalDepth := 0;
     MemZero(&initialBytes[0], @bytesof initialBytes);
     FCBSeek(&inputFile, 0);
     if FCBError(&inputFile) != 0 then SimpleError("input seek failed"); end if;
@@ -1196,7 +1219,9 @@ sub Pass() is
 
             MemSet(&listingBuffer[0], ' ', X_TEXT);
             listingBuffer[X_TEXT] := 0;
-            var p := UIToA(lineno as uint32, 10, &listingBuffer[X_LINENO]);
+            var listingLineno := lineno;
+            if eol != 0 then listingLineno := listingLineno + 1; end if;
+            var p := UIToA(listingLineno as uint32, 10, &listingBuffer[X_LINENO]);
             [p] := ':';
             Hex16(programCounter as uint16, &listingBuffer[X_PROGRAMCOUNTER]);
             listingBuffer[X_PROGRAMCOUNTER_END] := ':';
@@ -1204,6 +1229,7 @@ sub Pass() is
 
         var t := ReadToken();
         if t == TOKEN_EOF then
+            if conditionalDepth != 0 then SimpleError("unterminated IF"); end if;
             return;
         end if;
         if t == TOKEN_NL then
@@ -1213,6 +1239,8 @@ sub Pass() is
             SimpleError("expected an identifier");
         end if;
         if tokenSymbol.callback == EndCb then
+            if conditionalDepth != 0 then SimpleError("unterminated IF"); end if;
+            Expect(TOKEN_NL);
             return;
         end if;
 
@@ -1227,7 +1255,7 @@ sub Pass() is
             end if;
         end if;
 
-        if t != TOKEN_NL then
+        if (t != TOKEN_NL) and (t != TOKEN_EOF) then
             if t != TOKEN_IDENTIFIER then
                 SimpleError("expected an identifier");
             end if;
@@ -1282,7 +1310,7 @@ end sub;
 sub ParseArguments() is
 	sub SyntaxError() is
 		StartError();
-		print("syntax: cowasm <inputfilename> [-o <outputfilename>] [-l <listingfilename>\n");
+		print("syntax: cowasm <inputfilename> [-o <outputfilename>] [-l <listingfilename>] [-m <metadata.json>]\n");
 		EndError();
 	end sub;
 
@@ -1300,6 +1328,11 @@ sub ParseArguments() is
 
 				when 'L':
 					listingFilename := ArgvNext();
+                    if listingFilename == nil then SyntaxError(); end if;
+
+                when 'M':
+                    metadataFilename := ArgvNext();
+                    if metadataFilename == nil then SyntaxError(); end if;
 
 				when else:
 					SyntaxError();
@@ -1326,6 +1359,14 @@ sub ParseArguments() is
 	end sub;
 
 	CheckFCBOpen(FCBOpenIn(&inputFile, inputFilename), inputFilename);
+    if metadataFilename != nil then
+        if (StrCmp(inputFilename, metadataFilename) == 0) or (StrCmp(outputFilename, metadataFilename) == 0) then
+            SimpleError("input and output paths must be different");
+        end if;
+        if listingFilename != nil then
+            if StrCmp(listingFilename, metadataFilename) == 0 then SimpleError("output paths must be different"); end if;
+        end if;
+    end if;
     if StrCmp(inputFilename, outputFilename) == 0 then SimpleError("output must not overwrite input"); end if;
     if listingFilename != nil then
         if (StrCmp(inputFilename, listingFilename) == 0) or (StrCmp(outputFilename, listingFilename) == 0) then
@@ -1375,6 +1416,58 @@ if listingFilename != 0 as string then
     FCBPutChar(&listingFile, 26);
     SafeFCBClose(&listingFile, "listing");
 end if;
+
+# Metadata records observed image bounds and symbols without inventing CP/M
+# validity. The A02 consumer must validate these against its TPA contract.
+sub WriteMetadata() is
+    if metadataFilename == nil then return; end if;
+    if FCBOpenOut(&metadataFile, metadataFilename) != 0 then SimpleError("cannot open metadata"); end if;
+
+    sub Text(text: string) is
+        FCBPutString(&metadataFile, text);
+        if FCBError(&metadataFile) != 0 then SimpleError("metadata write failed"); end if;
+    end sub;
+
+    sub Number(value: int32) is
+        var buffer: uint8[16];
+        var endp := IToA(value, 10, &buffer[0]);
+        [endp] := 0;
+        Text(&buffer[0]);
+    end sub;
+
+    sub Lookup(name: string): (symbol: [Symbol]) is
+        symbol := [FindSymbol(name)];
+        if symbol != nil then
+            if (symbol.definitionPass != pass) or (symbol.unresolved != 0) then symbol := nil; end if;
+        end if;
+    end sub;
+
+    sub SymbolValue(symbol: [Symbol]) is
+        if symbol == nil then Text("null"); else Number(symbol.value); end if;
+    end sub;
+
+    var top := Lookup("TOP");
+    var ws := Lookup("WS");
+    var lomem := Lookup("LOMEM");
+    Text("{\n  \"schemaVersion\": 1,\n  \"architecture\": \"i8080\",\n  \"origin\": ");
+    Number(imageOrigin as int32);
+    Text(",\n  \"imageEnd\": "); Number(programCounter as int32);
+    Text(",\n  \"imageSize\": "); Number(imageSize as int32);
+    Text(",\n  \"initialSP\": ");
+    if (imageSize >= 3) and (initialBytes[0] == 0x31) then
+        Number(((initialBytes[1] as uint16) | ((initialBytes[2] as uint16) << 8)) as int32);
+    else Text("null"); end if;
+    Text(",\n  \"symbols\": {\"TOP\": "); SymbolValue(top);
+    Text(", \"WS\": "); SymbolValue(ws);
+    Text(", \"LOMEM\": "); SymbolValue(lomem);
+    Text("},\n  \"stackBytes\": ");
+    if (top != nil) and (ws != nil) then Number(ws.value-top.value); else Text("null"); end if;
+    Text(",\n  \"workspaceBytes\": ");
+    if (ws != nil) and (lomem != nil) then Number(lomem.value-ws.value); else Text("null"); end if;
+    Text("\n}\n");
+    SafeFCBClose(&metadataFile, "metadata");
+end sub;
+WriteMetadata();
 
 print("Finished with ");
 print_i32(((HIMEM - LOMEM) / 1024) as uint32);

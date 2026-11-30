@@ -9,7 +9,8 @@ Build and exercise the actual source with a host C compiler:
 
 ```sh
 python3 scripts/compile.py src/cowasm/arch8080.cow -o .obj/cowasm8080
-.obj/cowasm8080 program.asm -o program.com -l program.lst
+.obj/cowasm8080 program.asm -o program.com -l program.lst -m layout.json
+python3 scripts/assemble-8080.py program.asm -o program.com -m layout.json
 python3 tests/test_cowasm8080.py -v
 ```
 
@@ -61,12 +62,57 @@ equal. Undefined symbols report a use location. Forward equates are
 resolved with bounded fixed-point passes; a nonconverging assembly fails
 after 32 passes.
 
+Nested `IF`/`ELSE`/`ENDIF` blocks are balanced explicitly. Forward conditions
+participate in fixed-point assembly, and a source error first exposed by a
+later pass still fails. Final lines and comments do not require a newline.
+
 The assembler completes dry-run validation before opening its binary and
 listing outputs, preserving previous outputs when source validation fails.
 It checks buffered writes and final flushes, so an output failure such as
-Linux `/dev/full` produces a nonzero result. Direct output publication is
-not a multi-file filesystem transaction; A02's production driver must
-publish staged artifacts atomically and protect aliased paths.
+Linux `/dev/full` produces a nonzero result.
+
+Use `scripts/assemble-8080.py` for protected native publication. It snapshots
+source bytes, rejects direct/symlink/hardlink input/output aliases, assembles
+in a temporary directory, validates the binary against its metadata, and
+prepares all requested outputs before replacing existing artifacts. Parser,
+tool and preparation failures preserve the previous outputs. Each final
+rename is atomic; the set of binary/listing/metadata replacements is not a
+crash-atomic transaction. The low-level assembler alone does not provide
+that filesystem publication contract.
+
+## Explicit layout interface
+
+`-m layout.json` emits schema version 1 after successful assembly. An
+example compiler-shaped image is:
+
+```json
+{
+  "schemaVersion": 1,
+  "architecture": "i8080",
+  "origin": 256,
+  "imageEnd": 260,
+  "imageSize": 4,
+  "initialSP": 388,
+  "symbols": {"TOP": 260, "WS": 388, "LOMEM": 396},
+  "stackBytes": 128,
+  "workspaceBytes": 8
+}
+```
+
+`imageEnd` is the exclusive end, so `imageEnd - origin == imageSize`.
+`initialSP` is decoded from the first instruction only when it is a complete
+`LXI SP,word`; otherwise it is `null`. Symbol values are taken from the
+final resolved symbol table. Missing symbols and their derived size fields
+are explicitly `null`, never fabricated zeroes. `stackBytes` is `WS-TOP`;
+`workspaceBytes` is `LOMEM-WS`.
+
+These are observed assembler facts, not a CP/M validity certificate. The
+A02 consumer must require the expected load address, complete live bytes
+through `TOP`, matching startup SP, the 128-byte stack, valid workspace and
+allocator headroom beneath its TPA limit. An image without these symbols
+can be a valid raw 8080 image and still be invalid for that Cowgol CP/M
+contract. The native staging driver checks raw-image/metadata consistency
+without silently removing the existing production CP/M checks.
 
 ## Qualification scope
 
