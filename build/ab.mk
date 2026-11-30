@@ -115,7 +115,7 @@ compile_commands.json: $(OBJ)/build.ninja
 export PYTHONHASHSEED = 1
 $(OBJ)/build.ninja $(OBJ)/build.targets &:
 	@echo "AB"
-	$(hide) $(PYTHON) -X pycache_prefix=$(OBJ)/__pycache__ build/ab.py \
+	$(hide) $(PYTHON) -X pycache_prefix=$(OBJ)/__pycache__/$(firstword $(build-file-timestamps)) build/ab.py \
 		-o $(OBJ) build.py \
 		-v $(OBJ)/vars.txt \
 		|| (rm -f $@ && false)
