@@ -16,6 +16,8 @@ on:
       - 'include/**'
       - 'tools/newgen/**'
       - 'third_party/lemon/**'
+      - 'third_party/**'
+      - 'examples/**'
       - 'scripts/**'
       - 'tests/**'
   pull_request:
@@ -32,6 +34,8 @@ on:
       - 'include/**'
       - 'tools/newgen/**'
       - 'third_party/lemon/**'
+      - 'third_party/**'
+      - 'examples/**'
       - 'scripts/**'
       - 'tests/**'
   workflow_dispatch:
@@ -67,4 +71,29 @@ jobs:
           path: |
             .obj/core-build-test/*.log
             .obj/core-build-test/receipt.json
+          if-no-files-found: warn
+
+  selected-targets:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install selected CP/M, PDP-11 and DOS prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential bison flex gpp lua5.4 ninja-build moreutils nasm libreadline-dev
+      - name: Build selected images and explicitly execute their references
+        run: python3 tests/test_selected_build.py -v
+      - name: Keep every native catalog toolchain declared
+        run: python3 tests/test_platform_catalog.py -v
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cowgol-selected-target-evidence
+          path: |
+            .obj/selected-build-test/*.log
+            .obj/selected-build-test/receipt.json
           if-no-files-found: warn

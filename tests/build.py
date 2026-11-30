@@ -96,6 +96,7 @@ native_execution = simplerule(
         "build/yacc.py",
         "build/tass64.py",
         "build/nasm.py",
+        "build/native_targets.py",
     ],
     outs=["=stamp"],
     commands=["$(PYTHON) $[ins[0]] -v", "touch $[outs]"],
