@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "10f8f79d444aa69a4bfc0cbc25562ad957a2a5ae",
+  "workflowRun": 46511662244,
+  "workflowUrl": "https://github.com/CrispStrobe/cowgol/actions/runs/46511662244",
+  "failingJob": {
+    "id": 142176322965,
+    "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46511662244/job/142176322965"
+  },
+  "jobs": [
+    {
+      "id": 142176322458,
+      "name": "Two original-source builds / ubuntu-24.04",
+      "status": "completed",
+      "conclusion": "success",
+      "failedSteps": []
+    },
+    {
+      "id": 142176322965,
+      "name": "Two original-source builds / macos-15-intel",
+      "status": "completed",
+      "conclusion": "failure",
+      "failedSteps": [
+        "Perturb generator ordering and verify compiler fixed point"
+      ]
+    },
+    {
+      "id": 142184751345,
+      "name": "Compare original-source Linux and macOS packages",
+      "status": "completed",
+      "conclusion": "skipped",
+      "failedSteps": []
+    }
+  ],
+  "logExcerpt": [
+    "2026-11-30T21:06:02.3047490Z \u001b[34m==>\u001b[0m \u001b[1mPouring lua--5.5.1.sonoma.bottle.tar.gz\u001b[0m",
+    "2026-11-30T21:06:02.5890080Z 🍺  /usr/local/Cellar/lua/5.5.1: 30 files, 867KB",
+    "2026-11-30T21:07:02.8943770Z \t.///scripts/libcowgol.lua:36: attempt to assign to const variable '_'",
+    "2026-11-30T21:07:02.8975900Z \t.///scripts/libcowgol.lua:36: attempt to assign to const variable '_'",
+    "2026-11-30T21:07:02.9005050Z \t.///scripts/libcowgol.lua:36: attempt to assign to const variable '_'",
+    "2026-11-30T21:07:02.9034780Z \t.///scripts/libcowgol.lua:36: attempt to assign to const variable '_'",
+    "2026-11-30T21:07:02.9088550Z \t.///scripts/libcowgol.lua:36: attempt to assign to const variable '_'",
+    "2026-11-30T21:07:02.9123340Z \t.///scripts/libcowgol.lua:36: attempt to assign to const variable '_'",
+    "2026-11-30T21:07:02.9161410Z \t.///scripts/libcowgol.lua:36: attempt to assign to const variable '_'",
+    "2026-11-30T21:07:02.9192530Z \t.///scripts/libcowgol.lua:36: attempt to assign to const variable '_'",
+    "2026-11-30T21:07:02.9202360Z FAILED (failures=8)",
+    "2026-11-30T21:07:02.9227340Z ##[error]Process completed with exit code 1."
+  ],
+  "scope": "The Linux same-host original-source job passed. The macOS Lua 5.5.1 parser failure prevented the cross-host comparison; this run supplies no passing cross-host receipt."
+}
