@@ -61,7 +61,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: CrispStrobe/bw-board
-          ref: 15cabf4d54bc55e0aaa4fa58eaf7e4d15d0063dc
+          ref: 7ae919fdd9c88901617d0379bb537152154868de # Includes the page-zero WBOOT-vector repair.
           path: .obj/bw-board
       - uses: actions/checkout@v4
         with:
@@ -118,6 +118,7 @@ jobs:
           python3 tests/test_cpm_wasm_tools_build.py -v
           python3 tests/cpm-wasm/test_bundle_verifier.py -v
           node --test tests/cpm-wasm/test_compiler_host.mjs tests/cpm-wasm/test_board_host.mjs
+          node --test .obj/bw-board/test/cpm-bios-vectors.test.mjs
       - name: Build independent native references and execute freshly compiled COMs
         run: |
           python3 tests/cpm-wasm/prepare-native.py --board .obj/bw-board
@@ -169,7 +170,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: CrispStrobe/bw-board
-          ref: 15cabf4d54bc55e0aaa4fa58eaf7e4d15d0063dc
+          ref: 7ae919fdd9c88901617d0379bb537152154868de # Includes the page-zero WBOOT-vector repair.
           path: .obj/bw-board
       - uses: actions/setup-node@v4
         with:
@@ -213,7 +214,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: CrispStrobe/bw-board
-          ref: 15cabf4d54bc55e0aaa4fa58eaf7e4d15d0063dc
+          ref: 7ae919fdd9c88901617d0379bb537152154868de # Includes the page-zero WBOOT-vector repair.
           path: .obj/bw-board
       - uses: actions/setup-python@v5
         with:

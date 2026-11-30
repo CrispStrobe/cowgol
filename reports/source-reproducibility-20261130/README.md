@@ -76,6 +76,36 @@ for the native build, all four bootstrap stages still reach the same exact
 fixed point, and all 46 `nncgen` fixtures pass. These local checks do not
 replace the pending repaired macOS build and actual cross-host comparison.
 
+### Hosted macOS native-test prerequisite
+
+The next [hosted run](https://github.com/CrispStrobe/cowgol/actions/runs/46516131013),
+associated with PR head `d97048a3cc585390cb03043f128124bc9bb6f297`, confirms
+the Lua repair on macOS: all four Lua ordering tests, both `newgen` tests
+and all four bootstrap fixed-point comparisons passed with Lua 5.5.1.
+The bootstrap receipt identifies the actual PR merge checkout
+`0cce6df7784f3542bf8684b3808e3e43049eed41`; its four generated-C hashes match
+the earlier local hashes.
+
+The subsequent native fixture command failed because `timeout` was absent
+from the macOS PATH. The shell returned 127 and the combined workflow step
+ended with status 2. Thus the overall step failed despite its earlier
+generator checks succeeding; native fixture execution and the downstream
+macOS package builds remain unqualified. The Linux job passed its full
+ordering/native and independent two-package checks. The final cross-host
+comparison was skipped. The
+[actual job receipt and failure excerpt](hosted-macos-timeout-failure.json)
+preserve these distinctions.
+
+The [workflow-only repair](https://github.com/CrispStrobe/cowgol/commit/dfe3482e1d6302cf96e38c2ac55b8899b709b6e9)
+installs Homebrew `coreutils` and exposes its `libexec/gnubin` directory,
+then explicitly checks the resolved command, GNU version and existing
+`--kill-after=1s` syntax before the build. Successful host receipts also
+record the actual timeout version. YAML parsing, shell syntax and the
+GNU timeout smoke command passed locally. No product or generator source
+changed, and no native test or deadline was skipped or weakened. The
+repaired hosted macOS and cross-host gates still need their own passing
+results.
+
 ### Initial receipt snapshot
 
 These are observed Linux results. They do not establish original-source
