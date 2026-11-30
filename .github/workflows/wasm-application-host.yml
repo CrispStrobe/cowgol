@@ -4,6 +4,7 @@ on:
   push:
     branches: [main, master, 'work/wasm-portable-host-*']
     paths:
+      - '.gitattributes'
       - '.github/workflows/wasm-application-host.yml'
       - 'doc/brickwright-targets.json'
       - 'build/brickwright.mk'
@@ -21,6 +22,7 @@ on:
       - 'scripts/compile-wasm.py'
   pull_request:
     paths:
+      - '.gitattributes'
       - '.github/workflows/wasm-application-host.yml'
       - 'doc/brickwright-targets.json'
       - 'build/brickwright.mk'

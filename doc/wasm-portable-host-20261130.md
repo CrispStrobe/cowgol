@@ -91,7 +91,19 @@ execution comparison passed again locally. The
 [verification receipt](../reports/wasm-portable-host-20261130/verification.json)
 records each member's hash and size, producer identity, and local results.
 
-The remaining OS and browser jobs are still running at this checkpoint.
+WebKit 26.5 also passed both applications in a page and a worker, with six
+runs in each context, responsive parent execution, infinite-worker termination,
+and successful fresh-worker recovery.
+
+The initial Windows job passed all 49 runtime/worker tests, then exposed a
+checkout preservation issue: `core.autocrlf` changed the archived 1,301-byte
+`COPYING` file to 1,325 bytes, so the exact manifest check correctly failed.
+The new `.gitattributes` rules disable text conversion for archived fixtures
+and evidence. A local `checkout-index` probe with `core.autocrlf=true`
+reproduced the failure before the rule and retained the exact original bytes
+afterward. The [regression receipt](../reports/wasm-portable-host-20261130/windows-checkout-regression.json)
+records the failing job and both sizes. The corrected full matrix is being
+rerun; remaining remote results are pending at this checkpoint.
 
 ## Reproduction
 
