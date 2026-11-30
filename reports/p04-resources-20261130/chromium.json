@@ -1,0 +1,35 @@
+{
+  "browser": "chromium",
+  "version": "151.0.7922.34",
+  "artifactRoot": "dist/brickwright",
+  "host": "dist/brickwright/wasm32-wasi/application-host.mjs",
+  "programs": 2,
+  "pageRuns": 6,
+  "workerRuns": 6,
+  "callbackEvents": 32,
+  "mainThreadResponsive": true,
+  "infiniteWorkerTerminated": true,
+  "freshWorkerPassed": true,
+  "resourceLimits": {
+    "combinedByteBoundary": true,
+    "zeroBudget": true,
+    "runawayOutputStopped": true,
+    "utf8CallbackBudget": true,
+    "callbackCountBounded": true,
+    "tinyWrites": 32769,
+    "invalidLimitsRejected": 14,
+    "recovery": true
+  },
+  "managedWorkers": {
+    "workers": 13,
+    "typedCallbacks": true,
+    "parentHeartbeats": 8,
+    "cancelledAfterEntry": true,
+    "deadlineAfterEntry": true,
+    "outputBound": true,
+    "supersededAfterEntry": true,
+    "freshRecovery": true,
+    "preAbortedDoesNotStart": true,
+    "disposedAfterEntry": true
+  }
+}
