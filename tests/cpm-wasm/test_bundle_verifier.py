@@ -116,6 +116,21 @@ class PackageSourceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "prepared source differs from packaged payload: NOTICE.zmac"):
             VERIFY.verify(self.bundle, allow_dirty=True)
 
+    def test_notice_cannot_be_replaced_in_both_copies_after_resigning_all_hashes(self):
+        for notice in ("COPYING.zmac", "NOTICE.zmac", "COPYING.zmac-CC0", "COPYING.bison"):
+            with self.subTest(notice=notice):
+                self.manifest = json.loads((self.original / "manifest.json").read_text())
+                altered = b"Replacement notice that erases the original grant and evidence.\n"
+                (self.bundle / notice).write_bytes(altered)
+                self.update_record(self.manifest["files"], notice, altered)
+                self.update_record(self.manifest["generatedInputs"], notice, altered)
+                shutil.copyfile(self.original / "sources.tar.gz", self.bundle / "sources.tar.gz")
+                self.edit_archive(lambda entries: entries.__setitem__(
+                    "cowgol-cpm-wasm-inputs/" + notice, altered))
+                with self.assertRaisesRegex(ValueError, "required notice differs from trusted source: " + notice):
+                    VERIFY.verify(self.bundle, expected_commit=self.manifest["sourceCommit"], allow_dirty=True)
+                shutil.copyfile(self.original / notice, self.bundle / notice)
+
 
 if __name__ == "__main__":
     unittest.main()

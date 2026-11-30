@@ -55,7 +55,12 @@ the binary payload and prepared archive; it preserves `COPYING.zmac` and
 all five SDK notices. The schema remains version 1. Existing compiler and
 assembler implementation files are unchanged. New required-file negative
 tests cover notice removal with both manifests shortened, a notice missing
-only from the source archive, and a binary notice changed after rehashing.
+only from the source archive, a binary notice changed after rehashing, and
+both copies replaced with every hash updated. All four zmac/Bison notices
+must match the originals in the trusted verifier checkout. This addresses
+the specific coordinated-replacement witness identified during independent
+review; it does not pretend the artifact's other self-declared hashes alone
+authenticate its contents.
 
 At this first checkpoint the inventory is reproduced and the package
 changes are ready for a clean published-revision rebuild. Qualification

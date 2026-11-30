@@ -192,7 +192,11 @@ The source checkout calls the CC0 file
 The package schema stays at version 1. Its revision-specific required file
 set grows by three files; the standalone rebuilder copies them exactly and
 the verifier rejects omitted or mismatched copies, even if an attacker
-updates the outer hashes/manifests. Verify a historical artifact with its
+updates the outer hashes/manifests. It compares all four zmac/Bison notice
+texts with the originals in the trusted verifier checkout, so replacing
+both copies and rehashing them cannot erase the recorded grants. This
+bounded check does not authenticate every other self-declared artifact
+hash or replace a trusted source revision. Verify a historical artifact with its
 producing revision's contract; a missing-notice historical package is
 intentionally rejected by the new contract.
 
