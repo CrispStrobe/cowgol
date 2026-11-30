@@ -24,6 +24,44 @@ permissions:
   contents: read
 
 jobs:
+  fresh-applications:
+    name: Fresh application bundles with pinned Emscripten
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: emscripten-core/emsdk
+          ref: 0b3bcbc3b005cbb811d48e497eabcc6846d43001 # 3.1.64
+          path: .deps/emsdk
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned Emscripten SDK
+        run: |
+          .deps/emsdk/emsdk install 3.1.64
+          .deps/emsdk/emsdk activate 3.1.64
+      - name: Build, verify and execute the application bundles
+        shell: bash
+        run: |
+          NODE22=$(command -v node)
+          source .deps/emsdk/emsdk_env.sh
+          export PATH="$(dirname "$NODE22"):$PATH"
+          make brickwright/wasm32-wasi brickwright/wasm32-brickwright
+          python3 scripts/verify-brickwright-artifacts.py dist/brickwright/wasm32-wasi \
+            --target wasm32-wasi --source-commit "$(git rev-parse HEAD)"
+          python3 scripts/verify-brickwright-artifacts.py dist/brickwright/wasm32-brickwright \
+            --target wasm32-brickwright --source-commit "$(git rev-parse HEAD)"
+          node tests/brickwright-wasm/test_application_programs.mjs dist/brickwright
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cowgol-wasm-applications-with-host
+          path: |
+            dist/brickwright/wasm32-wasi/
+            dist/brickwright/wasm32-brickwright/
+          if-no-files-found: error
+
   node:
     name: Node 22 on ${{ matrix.os }}
     runs-on: ${{ matrix.os }}

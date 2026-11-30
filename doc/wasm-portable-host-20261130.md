@@ -32,9 +32,12 @@ The full Emscripten workflow compares freshly built applications using the
 packaged host against the independent Node WASI runner.
 
 The separate `WASM application host` workflow qualifies the portable host
-without requiring an SDK: Node 22 on Linux, Windows, and macOS, plus pages
-and dedicated workers in Chromium, Firefox, and WebKit. Browser runs have
-an external process deadline, since same-thread timers cannot stop WASM.
+with Node 22 on Linux, Windows, and macOS, plus pages and dedicated workers
+in Chromium, Firefox, and WebKit. These runtime jobs use the preserved
+fixtures without an SDK. A separate job installs the pinned Emscripten SDK,
+builds both application bundles, verifies their manifests, and executes the
+packaged host against the independent Node WASI oracle. Browser runs have an
+external process deadline, since same-thread timers cannot stop WASM.
 
 ## Observed local qualification
 
@@ -96,6 +99,8 @@ recovery. A passing configuration is reported only after execution is observed.
 - `38d7a769aa028435f7c4c71804cd5b1e23fb91f3`: recovery baseline and scope.
 - `6675f80060b085f02ac29a0262a9b019c80f5d2f`: first host implementation,
   executable ABI tests, original application fixtures, and artifact catalog.
+- `21730fc3f2a97d7a68d3a6805f466056e34e7854`: reviewed host, full local
+  qualification, worker/browser harnesses, documentation, and platform matrix.
 
 Later commits retain the review corrections, broader qualification, and
 observed CI results. All checkpoints extend the work branch without rebasing
