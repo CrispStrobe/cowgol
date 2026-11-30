@@ -3,8 +3,9 @@
 Tested public source:
 [`edef51ad8f4179263441899aa70df4537696c251`](https://github.com/CrispStrobe/cowgol/commit/edef51ad8f4179263441899aa70df4537696c251),
 tree `995f4b706b952c9ffbd2abe87dca24909573216a`.
-The final package builds and executions used that clean checkout. This
-evidence-only follow-up does not alter the tested generator implementation.
+The original package builds and executions used that clean checkout. The
+initial evidence-only follow-up did not alter the tested implementation.
+The later Lua 5.5 compatibility repair is recorded separately below.
 
 The full machine-readable receipt is
 [local-qualification.json](local-qualification.json). It records tools, host,
@@ -47,6 +48,35 @@ then executed again at the published revision; that final successful run is
 recorded separately.
 
 ## Scope and pending gates
+
+### Hosted Lua 5.5 failure and portable repair
+
+The subsequent [hosted run](https://github.com/CrispStrobe/cowgol/actions/runs/46511662244)
+at `10f8f79d444aa69a4bfc0cbc25562ad957a2a5ae` passed its Linux original-source
+job. macOS installed Lua 5.5.1 and failed while parsing `libcowgol.lua` because
+the discarded `string.find` positions were assigned to the loop's read-only
+control variable `_`. The cross-host comparison was skipped, not passed.
+[The compact job receipt](hosted-lua55-failure.json) retains those outcomes
+and the original failure excerpt.
+
+The repair at
+[`5ca21946b4cb32a55f7c1f5e5dceb4c5ca704c42`](https://github.com/CrispStrobe/cowgol/commit/5ca21946b4cb32a55f7c1f5e5dceb4c5ca704c42)
+captures argument fields directly into local variables and strips comments
+into a separate local line. Fixing only the first assignment exposes the
+second read-only control-variable error, which is also retained as a
+negative control. The change follows
+[Lua 5.5's documented loop-variable rule](https://www.lua.org/manual/5.5/manual.html#8.1);
+it does not disable a gate or restrict the workflow to an older Lua release.
+
+The [repair receipt](lua55-repair.json) records the exact local/public tree
+mapping and an upstream Lua 5.5.1 build. All four ordering tests pass with
+Lua 5.1.5, 5.3.6, 5.4.7 and 5.5.1. All six real generated outputs match each
+other and the pre-repair Lua 5.4 output byte for byte. With Lua 5.5.1 selected
+for the native build, all four bootstrap stages still reach the same exact
+fixed point, and all 46 `nncgen` fixtures pass. These local checks do not
+replace the pending repaired macOS build and actual cross-host comparison.
+
+### Initial receipt snapshot
 
 These are observed Linux results. They do not establish original-source
 reproducibility between Linux and macOS, Node execution on Windows or macOS,
