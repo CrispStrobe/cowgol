@@ -5,14 +5,36 @@ on:
     branches: [main, master, 'work/wasm-portable-host-*']
     paths:
       - '.github/workflows/wasm-application-host.yml'
-      - 'rt/cgen-wasm/application-host.mjs'
+      - 'doc/brickwright-targets.json'
+      - 'build/brickwright.mk'
+      - 'Makefile'
+      - 'bootstrap/*-cgen.bootstrap.c'
+      - 'rt/*.coh'
+      - 'rt/cgen/**'
+      - 'rt/cgen-wasm/**'
+      - 'examples/brickwright/embedded-console.cow'
+      - 'examples/brickwright/canvas-circuit.cow'
       - 'tests/brickwright-wasm/**'
+      - 'scripts/build-brickwright.py'
+      - 'scripts/verify-brickwright-artifacts.py'
+      - 'scripts/compile.py'
       - 'scripts/compile-wasm.py'
   pull_request:
     paths:
       - '.github/workflows/wasm-application-host.yml'
-      - 'rt/cgen-wasm/application-host.mjs'
+      - 'doc/brickwright-targets.json'
+      - 'build/brickwright.mk'
+      - 'Makefile'
+      - 'bootstrap/*-cgen.bootstrap.c'
+      - 'rt/*.coh'
+      - 'rt/cgen/**'
+      - 'rt/cgen-wasm/**'
+      - 'examples/brickwright/embedded-console.cow'
+      - 'examples/brickwright/canvas-circuit.cow'
       - 'tests/brickwright-wasm/**'
+      - 'scripts/build-brickwright.py'
+      - 'scripts/verify-brickwright-artifacts.py'
+      - 'scripts/compile.py'
       - 'scripts/compile-wasm.py'
   workflow_dispatch:
 

@@ -130,7 +130,7 @@ process.exitCode = result.status;
 
 The result contains `status`, independent `Uint8Array` values for `stdout`
 and `stderr`, and `memorySize` in bytes. A normal return is status zero;
-`proc_exit` supplies an unsigned 32-bit guest status. Traps, malformed imports,
+`proc_exit` supplies an unsigned 32-bit guest status. Traps, unsupported imports,
 missing callbacks, and host exceptions reject the promise. A nonzero guest
 status is still a completed command and must be checked by the caller.
 
