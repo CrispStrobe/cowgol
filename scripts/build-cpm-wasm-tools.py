@@ -105,7 +105,7 @@ def source_files():
     # files are needed even though only the eight selected targets execute.
     names = run(["git", "ls-files", "-z"]).split("\0")
     selected = {name for name in names if name and (name.split("/")[0] in DIRECTORIES
-                or name in ("COPYING", "Makefile", "build.py", "config.py"))}
+                or name in ("COPYING", "Makefile", "build.py", "config.py", "native_targets.py"))}
     selected.update(EXTRA_SOURCES)
     return [ROOT / name for name in sorted(selected)]
 
