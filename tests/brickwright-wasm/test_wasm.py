@@ -149,7 +149,7 @@ class WasmTests(unittest.TestCase):
         self.assertIn("memory access out of bounds", result.stderr)
 
     def test_upstream_arithmetic_regressions_on_wasm(self):
-        for name in ("casts", "conditionals", "shifts-32bit", "divrem-32bit-s"):
+        for name in ("case-boundaries", "casts", "conditionals", "shifts-32bit", "divrem-32bit-s"):
             with self.subTest(name=name):
                 output, _ = self.compile(ROOT / f"tests/{name}.test.cow", "wasi", "-I", ROOT)
                 stdout, _ = self.execute(output)

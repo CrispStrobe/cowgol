@@ -26,14 +26,28 @@ that candidate, not for later changes.
 | --- | --- |
 | Required platform suites | AVR, Nano, Mega, Eater and SDK cross-build tests could report success with all tests skipped when a prerequisite or board selection was missing. Hosted qualification now requires those prerequisites and fails when they are absent; optional local runs keep explicit skips. |
 | Catalog artifact publication | All 23 public build paths and the direct WASM compiler-tools builder could replace an earlier output before discovering a directory at a later destination. They now preflight the whole output set and stage every candidate before replacing files, including alias checks. |
+| Cgen case matching | A matching `when -2147483648` could miss a 32-bit selector on an LP64 C host because the C literal had a wider signed type. Labels are now converted to the selector's storage width; all four bootstrap programs were regenerated and rebuilt to a fixed point. |
+| Native test termination | A native program or emulator ignoring the five-second termination signal could block other platforms indefinitely. A one-second forced-kill grace now bounds it, while unsuccessful execution still fails the fixture. |
 
 The prerequisite regression launches all five test entry points with missing
 dependencies in both required and optional modes. Publication regressions
 check 92 output conflicts across all 23 targets, real host builds/execution,
 and an injected WASM staging failure that must preserve every old file.
 
-Further compiler and native execution fixes are being validated independently;
-the final integrated qualification will be recorded here when complete.
+The focused Cgen suite passes 11 methods, including 252 new case comparisons
+under UBSan at `-O0` and `-O2`. The compact shared fixture checks 36 signed and
+unsigned 8/16/32-bit selectors using one short success message; it is wired into
+the applicable host, native, AVR, Eater, RV32, RP2040, WASM, 8051 and SDK routes.
+All 46 fixtures pass locally on the self-hosted C backend, CP/M-8080 and
+CP/M-Z80. The native execution-rule suite passes seven methods covering 28
+real generated-shell scenarios, including a child that ignores termination.
+
+Full qualification of the integrated candidate is now required: nine compiler
+workflows, 28 logical jobs, 690 native fixture executions across 15
+configurations, and all 23 public artifact paths. The companion corpus
+workflows must explicitly pin the new compiler; merely rerunning their old
+jobs would retest the earlier candidate. Final exact revisions and measured
+results will be recorded after those runs complete.
 
 ## Evidence boundaries
 

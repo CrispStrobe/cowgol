@@ -16,6 +16,7 @@ constant folding, the checked-in C bootstrap, and native code generation.
 | Wide static initializers | Eight-byte integer initializers emit an explicit signed high word, rather than reading adjacent bytes beyond the four-byte literal value field. Negative aggregate elements now match ordinary variable initialization. |
 | C backend | Variable and literal `-1` divisors use unsigned wrapping negation for the quotient and zero for the remainder at 8, 16, 32, and 64 bits. Other divisors retain the ordinary signed operation. |
 | C operand conversions | Unsigned arithmetic forces unsigned C promotion, avoiding signed-`int` overflow when multiplying narrow unsigned values. Literal operands are narrowed to their Cowgol width; unsigned `uint8 / -1` therefore divides by 255, and signed `int8 / 255` divides by -1. The signed overflow guard also recognizes these wrapped literal aliases. |
+| C case labels | Labels are explicitly converted to the selector's storage width before comparison. In particular, signed and unsigned 32-bit selectors now match the high-bit label `-2147483648` on LP64 C hosts. |
 | C runtime helpers | The Cgen, embedded, and MCS-51 `divmods32` wrappers use Cowgol arithmetic so they share the backend's rules. |
 | Native x86 | 80386 and 8086 division avoid `IDIV` quotient overflow. The Linux/i386 inline `divmods32` helper follows the same rule. |
 | Native 68000 | Unsigned byte remainder zero-extends its operands; unsigned word remainder uses `DIVU`. Signed word division/remainder handles divisor `-1` without hardware quotient overflow. The shared 32-bit long-division helper compares partial remainders and divisors as unsigned values, including divisors with the high bit set. |
@@ -27,12 +28,21 @@ constant folding, the checked-in C bootstrap, and native code generation.
 Division by zero retains each runtime's existing behavior. The fixes do not
 make a zero divisor a successful computation.
 
-The 45 shared native fixtures include 69 division boundary assertions and
+The 46 shared native fixtures include 69 division boundary assertions and
 42 further literal-operand, multiplication, and constant-folding assertions,
 plus 12 focused Thumb2 remainder assertions.
 Existing target suites reuse the signed/unsigned fixture
 files, so the same cases reach the native, AVR, Eater, RV32, RP2040, embedded,
 and WebAssembly execution routes where those suites apply.
+
+The compact `case-boundaries` fixture checks 36 signed/unsigned 8-, 16- and
+32-bit selectors, including initialized aggregate elements and `when else`
+controls. Its short success message fits the smallest AVR and 8051 profiles.
+It runs through all native configurations and the host, AVR, Eater, RV32,
+RP2040, WASM and 8051 suites; SDK firmware builds and embedded-host tests
+also include it. Focused Cgen tests add 252 case comparisons across `-O0` and
+`-O2` under UBSan, including 64-bit high-word controls. All four bootstrap
+programs were regenerated and rebuilt to a byte-identical fixed point.
 
 The smallest ATmega168P profile uses compact ordinal diagnostic labels for the
 signed 32-bit division fixture. All 26 assertions, their order and nonlabel
@@ -112,6 +122,12 @@ alias conflicts therefore preserve the old output set. Each replacement uses
 an atomic rename; the set of renames is not a single crash-atomic transaction.
 Concurrent filesystem changes and interruption between renames retain that
 limitation.
+
+The catalog builder applies the same preflight and staging to all 23 public
+artifact paths, and the direct WASM compiler-tools builder protects its whole
+nine-file output set. A late destination directory, output alias or staging
+failure therefore preserves earlier published files. The catalog manifest is
+published last.
 
 All four checked-in C bootstrap programs are regenerated from the integrated
 compiler sources and checked by rebuilding them to a byte-identical fixed

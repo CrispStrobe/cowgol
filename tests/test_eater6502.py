@@ -95,7 +95,7 @@ class Eater6502Tests(unittest.TestCase):
     def test_upstream_initialisers_pointers_arithmetic_and_allocator(self):
         # The ROM backend changes static data and return addresses: compare
         # established upstream fixtures, including pointer-bearing initialisers.
-        for name in ("arrayinitialisers", "recordinitialisers", "pointers", "nested-calls",
+        for name in ("case-boundaries", "arrayinitialisers", "recordinitialisers", "pointers", "nested-calls",
                      "divrem-32bit-s", "mul-32bit-u", "shifts-32bit", "malloc"):
             with self.subTest(name=name):
                 output, _, _ = self.compile((ROOT / "tests" / f"{name}.test.cow").read_text())

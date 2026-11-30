@@ -9,6 +9,7 @@ TESTS = [
     "atoi",
     "arrayinitialisers",
     "case",
+    "case-boundaries",
     "casts",
     "conditionals",
     "divrem-16bit-s",

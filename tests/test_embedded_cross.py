@@ -47,7 +47,7 @@ wide := wide * wide;
 if RawAlloc(wide) != nil then ExitWithError(); end if;
 bw_delay(1);
 embedded_yield();
-''')
+''' + (ROOT / "tests/case-boundaries.test.cow").read_text().removeprefix('include "cowgol.coh";\n'))
             output = work / "artifacts"
             result = subprocess.run([sys.executable, str(ROOT / "scripts/compile-embedded.py"),
                                      str(source), "--board", BOARD, "-o", str(output), "--verbose"],

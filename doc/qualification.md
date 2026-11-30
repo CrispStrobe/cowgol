@@ -44,7 +44,7 @@ The compiler's regression evidence is public without exposing source-archive con
 
 ## Native platform coverage
 
-The native suite in [tests/build.py](../tests/build.py) currently schedules 45
+The native suite in [tests/build.py](../tests/build.py) currently schedules 46
 fixtures for each of 15 execution configurations when their required tools are
 installed. The [C/C++ workflow](../.github/workflows/ccpp.yml) installs those
 tools and runs the suite. These configurations are separate from the 23 public

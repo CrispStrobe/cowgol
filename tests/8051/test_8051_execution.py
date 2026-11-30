@@ -146,6 +146,11 @@ bw_print_text("bounded 64-bit allocation");
 ''', before="fill iram 0 255 0xa5\nfill xram 0 255 0x5a")
         self.assertEqual((result["status"], result["serial"]), (0, "bounded 64-bit allocation\n"))
 
+    def test_case_boundary_labels_and_static_selectors(self):
+        result = self.execute((ROOT / "tests/case-boundaries.test.cow").read_text())
+        self.assertEqual((result["status"], result["serial"]),
+                         (0, (ROOT / "tests/case-boundaries.good").read_text()))
+
     def test_signed_32bit_console_extremes(self):
         result = self.execute('''include "cowgol.coh"; include "brickwright.coh";
 bw_print_number(-2147483648); bw_print_number(2147483647);

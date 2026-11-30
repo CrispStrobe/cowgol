@@ -229,7 +229,7 @@ bw_print_text("bounded allocation");
         return source, expected
 
     def test_upstream_arithmetic_records_and_pointer_fixtures(self):
-        for name in ("arrayinitialisers", "recordinitialisers", "pointers", "nested-calls",
+        for name in ("case-boundaries", "arrayinitialisers", "recordinitialisers", "pointers", "nested-calls",
                      "divrem-32bit-s", "mul-32bit-u", "shifts-32bit", "malloc"):
             with self.subTest(name=name):
                 source, expected = self.upstream_fixture(name)
