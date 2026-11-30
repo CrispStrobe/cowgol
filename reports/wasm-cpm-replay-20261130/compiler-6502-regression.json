@@ -1,0 +1,430 @@
+{
+  "schemaVersion": 1,
+  "kind": "cowgol-6502-constant-materialization-regression",
+  "baselineSourceCommit": "810e58a58dad4364d3a217a553fc98236843e0e9",
+  "originalCI": {
+    "workflow": ".github/workflows/ccpp.yml",
+    "runId": 46435001417,
+    "jobId": 141904517166,
+    "job": "build-linux",
+    "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46435001417/job/141904517166",
+    "result": "failure",
+    "log": {
+      "bytes": 986295,
+      "sha256": "442f7671d3fe020ec95b2126704fb73f0ffc1de5e2695bdfb80853a6a2fa5353"
+    }
+  },
+  "fix": "A direct CONSTANT-to-v32 rule copies a local constant MOperand into one four-byte fake-stack destination using DoCopy4. The source descriptor is not pushed, escapes no call, and does not alter fake-stack depth. Existing shift helpers are unchanged.",
+  "qualifiedSourceFiles": [
+    {
+      "path": "src/cowbe/arch6502.cow.ng",
+      "bytes": 72279,
+      "sha256": "95b69fefdbe22496f5fd043a5503ceecce1bd39d5c70db67a60014e7aa771476",
+      "gitBlob": "05e6d41a07810a9f937c9bc32214debdf7f77b10"
+    },
+    {
+      "path": "tests/shifts-32bit.test.cow",
+      "bytes": 3711,
+      "sha256": "ed10e1c8cada6a5432a28a9430d2cb9a99dd9f95b26b51f0bea686687de15aff",
+      "gitBlob": "f09c5a2b270a68571ce7421ab0184d2a3e573907"
+    },
+    {
+      "path": "tests/shifts-32bit.good",
+      "bytes": 1057,
+      "sha256": "83f60955a6b2fa029b7845477296b4a81c5b5c0f7051dae59b5e187633b49358",
+      "gitBlob": "4463d47072b51da9940e59210c10fe11b7d1419c"
+    }
+  ],
+  "preFixReproductions": [
+    {
+      "target": "bbct",
+      "result": "reproduced-failure",
+      "fixture": "tests/folding.test.cow",
+      "requestedRegister": "v32 (mask 0x80)",
+      "missingProducer": "CONSTANT consumed by LSHIFT4",
+      "backendExecutable": {
+        "bytes": 652632,
+        "sha256": "5738fc34caa12782d4ba9e453806e4c1a232cd89b2145287a05bbe5bc2837ae8"
+      }
+    },
+    {
+      "target": "bbctiny",
+      "result": "reproduced-failure",
+      "fixture": "tests/folding.test.cow",
+      "requestedRegister": "v32 (mask 0x80)",
+      "missingProducer": "CONSTANT consumed by LSHIFT4",
+      "backendExecutable": {
+        "bytes": 577424,
+        "sha256": "2892c6ad0207414dd41600c06cea84b74bec7c0399698978067baf003d989f1f"
+      }
+    },
+    {
+      "target": "bbct6502",
+      "result": "reproduced-failure",
+      "fixture": "tests/folding.test.cow",
+      "requestedRegister": "v32 (mask 0x80)",
+      "missingProducer": "CONSTANT consumed by LSHIFT4",
+      "backendExecutable": {
+        "bytes": 643456,
+        "sha256": "12eedfcd2fea46488f8a9e645d77364af419c61de445f5e8ac404c6da1ed224e"
+      }
+    }
+  ],
+  "focusedExecutions": [
+    {
+      "target": "bbct",
+      "fixture": "tests/folding.test.cow",
+      "executionStatus": 0,
+      "exactOutputMatch": true,
+      "output": {
+        "bytes": 595,
+        "sha256": "27692607ea755a8dd2975c95a64e4d6412ad33f55728d8c7dfbe55f75a536e47"
+      },
+      "image": {
+        "bytes": 2563,
+        "sha256": "0982ae96c3ed1a019175814b03edc101b486f1f7b4b3b66ee02d3980a3e2f511"
+      }
+    },
+    {
+      "target": "bbct",
+      "fixture": "tests/shifts-32bit.test.cow",
+      "executionStatus": 0,
+      "exactOutputMatch": true,
+      "output": {
+        "bytes": 1057,
+        "sha256": "83f60955a6b2fa029b7845477296b4a81c5b5c0f7051dae59b5e187633b49358"
+      },
+      "image": {
+        "bytes": 2929,
+        "sha256": "0160c5692bfdd1cd632b9c37fb1b42c2ceb1ec014bac037f9e1e75bf63bf7da3"
+      }
+    },
+    {
+      "target": "bbctiny",
+      "fixture": "tests/folding.test.cow",
+      "executionStatus": 0,
+      "exactOutputMatch": true,
+      "output": {
+        "bytes": 595,
+        "sha256": "27692607ea755a8dd2975c95a64e4d6412ad33f55728d8c7dfbe55f75a536e47"
+      },
+      "image": {
+        "bytes": 2639,
+        "sha256": "27d32b9ebd03c023f1154f879d8e354e984448fc3d1d782a67c657db44145b01"
+      }
+    },
+    {
+      "target": "bbctiny",
+      "fixture": "tests/shifts-32bit.test.cow",
+      "executionStatus": 0,
+      "exactOutputMatch": true,
+      "output": {
+        "bytes": 1057,
+        "sha256": "83f60955a6b2fa029b7845477296b4a81c5b5c0f7051dae59b5e187633b49358"
+      },
+      "image": {
+        "bytes": 3032,
+        "sha256": "c6ce8f46d19b6063e855063d2b532e7340305889010ae888f8ee6b317c3f146a"
+      }
+    },
+    {
+      "target": "bbct6502",
+      "fixture": "tests/folding.test.cow",
+      "executionStatus": 0,
+      "exactOutputMatch": true,
+      "output": {
+        "bytes": 595,
+        "sha256": "27692607ea755a8dd2975c95a64e4d6412ad33f55728d8c7dfbe55f75a536e47"
+      },
+      "image": {
+        "bytes": 2639,
+        "sha256": "4f4ea7fcce7d4f693674c26e8de1e477ba8267562489edf027a0f9c1595239eb"
+      }
+    },
+    {
+      "target": "bbct6502",
+      "fixture": "tests/shifts-32bit.test.cow",
+      "executionStatus": 0,
+      "exactOutputMatch": true,
+      "output": {
+        "bytes": 1057,
+        "sha256": "83f60955a6b2fa029b7845477296b4a81c5b5c0f7051dae59b5e187633b49358"
+      },
+      "image": {
+        "bytes": 2983,
+        "sha256": "c877a4e2c4de0e9c903b10d72aff029de8b956f5698e566a9c08f3118017c4c0"
+      }
+    }
+  ],
+  "addedIndependentNumericCases": [
+    {
+      "case": "literal32-left-pattern/0",
+      "count": 0,
+      "type": "uint32",
+      "expectedDecimal": 305419897,
+      "expectedHex32": "12345679"
+    },
+    {
+      "case": "literal32-unsigned-pattern/0",
+      "count": 0,
+      "type": "uint32",
+      "expectedDecimal": 2452903544,
+      "expectedHex32": "92345678"
+    },
+    {
+      "case": "literal32-signed-pattern/0",
+      "count": 0,
+      "type": "int32",
+      "expectedDecimal": -1842063752,
+      "expectedHex32": "92345678"
+    },
+    {
+      "case": "literal32-combined/0",
+      "count": 0,
+      "type": "uint32",
+      "expectedDecimal": 2147483649,
+      "expectedHex32": "80000001"
+    },
+    {
+      "case": "literal32-left-pattern/1",
+      "count": 1,
+      "type": "uint32",
+      "expectedDecimal": 610839794,
+      "expectedHex32": "2468acf2"
+    },
+    {
+      "case": "literal32-unsigned-pattern/1",
+      "count": 1,
+      "type": "uint32",
+      "expectedDecimal": 1226451772,
+      "expectedHex32": "491a2b3c"
+    },
+    {
+      "case": "literal32-signed-pattern/1",
+      "count": 1,
+      "type": "int32",
+      "expectedDecimal": -921031876,
+      "expectedHex32": "c91a2b3c"
+    },
+    {
+      "case": "literal32-combined/1",
+      "count": 1,
+      "type": "uint32",
+      "expectedDecimal": 1836222414,
+      "expectedHex32": "6d7287ce"
+    },
+    {
+      "case": "literal32-left-pattern/8",
+      "count": 8,
+      "type": "uint32",
+      "expectedDecimal": 878082304,
+      "expectedHex32": "34567900"
+    },
+    {
+      "case": "literal32-unsigned-pattern/8",
+      "count": 8,
+      "type": "uint32",
+      "expectedDecimal": 9581654,
+      "expectedHex32": "00923456"
+    },
+    {
+      "case": "literal32-signed-pattern/8",
+      "count": 8,
+      "type": "int32",
+      "expectedDecimal": -7195562,
+      "expectedHex32": "ff923456"
+    },
+    {
+      "case": "literal32-combined/8",
+      "count": 8,
+      "type": "uint32",
+      "expectedDecimal": 885280086,
+      "expectedHex32": "34c44d56"
+    },
+    {
+      "case": "literal32-left-pattern/31",
+      "count": 31,
+      "type": "uint32",
+      "expectedDecimal": 2147483648,
+      "expectedHex32": "80000000"
+    },
+    {
+      "case": "literal32-unsigned-pattern/31",
+      "count": 31,
+      "type": "uint32",
+      "expectedDecimal": 1,
+      "expectedHex32": "00000001"
+    },
+    {
+      "case": "literal32-signed-pattern/31",
+      "count": 31,
+      "type": "int32",
+      "expectedDecimal": -1,
+      "expectedHex32": "ffffffff"
+    },
+    {
+      "case": "literal32-combined/31",
+      "count": 31,
+      "type": "uint32",
+      "expectedDecimal": 2147483649,
+      "expectedHex32": "80000001"
+    }
+  ],
+  "independentReview": {
+    "result": "passed",
+    "checks": [
+      "DoCopy4 reads local constant mode/value synchronously; no source pointer escapes",
+      "uses a|x|y preserves the existing copy clobber contract",
+      "Generated NMOS6502 assembly reloads shift count after the constant copy",
+      "Combined expression uses separate lhs ws2+0 and rhs ws2+4 slots",
+      "All sixteen numeric expectations independently recalculated"
+    ]
+  },
+  "fullSuites": [
+    {
+      "target": "bbct",
+      "fixtures": 46,
+      "passed": 46,
+      "failed": 0,
+      "executionExitStatus": 0,
+      "byteExactOutputMatches": 45,
+      "outputInventorySha256": "6a907922089692638748e71ea450eeb7cc0a80283fdd868ad2ceabf0eb035ad1",
+      "oracle": "Existing testsuite checks emulator exit status then diff -u -w against each .good file.",
+      "lineEndingOnlyDifference": [
+        "nested-calls: .good uses CRLF; actual output uses LF"
+      ]
+    },
+    {
+      "target": "bbctiny",
+      "fixtures": 46,
+      "passed": 46,
+      "failed": 0,
+      "executionExitStatus": 0,
+      "byteExactOutputMatches": 45,
+      "outputInventorySha256": "6a907922089692638748e71ea450eeb7cc0a80283fdd868ad2ceabf0eb035ad1",
+      "oracle": "Existing testsuite checks emulator exit status then diff -u -w against each .good file.",
+      "lineEndingOnlyDifference": [
+        "nested-calls: .good uses CRLF; actual output uses LF"
+      ]
+    },
+    {
+      "target": "bbct6502",
+      "fixtures": 46,
+      "passed": 46,
+      "failed": 0,
+      "executionExitStatus": 0,
+      "byteExactOutputMatches": 45,
+      "outputInventorySha256": "6a907922089692638748e71ea450eeb7cc0a80283fdd868ad2ceabf0eb035ad1",
+      "oracle": "Existing testsuite checks emulator exit status then diff -u -w against each .good file.",
+      "lineEndingOnlyDifference": [
+        "nested-calls: .good uses CRLF; actual output uses LF"
+      ]
+    }
+  ],
+  "independentCgenExecution": {
+    "target": "nncgen",
+    "fixture": "tests/shifts-32bit.test.cow",
+    "executionStatus": 0,
+    "exactOutputMatch": true,
+    "output": {
+      "bytes": 1057,
+      "sha256": "83f60955a6b2fa029b7845477296b4a81c5b5c0f7051dae59b5e187633b49358"
+    }
+  },
+  "summary": {
+    "preFixFailuresReproduced": 3,
+    "focusedExecutionsPassed": 6,
+    "newCasesPerTarget": 16,
+    "completeBbcSuitesPassed": 3,
+    "completeBbcFixtureExecutionsPassed": 138,
+    "cgenShiftFixtureExecutionsPassed": 1
+  },
+  "commands": {
+    "before": [
+      "ninja",
+      "-f",
+      ".obj/build.ninja",
+      "-j",
+      "4",
+      "-k",
+      "0",
+      "tests/+tests/+tests-bbct/folding",
+      "tests/+tests/+tests-bbctiny/folding",
+      "tests/+tests/+tests-bbct6502/folding"
+    ],
+    "focused": [
+      "ninja",
+      "-f",
+      ".obj/build.ninja",
+      "-j",
+      "4",
+      "-k",
+      "0",
+      "tests/+tests/+tests-bbct/folding",
+      "tests/+tests/+tests-bbct/shifts-32bit",
+      "tests/+tests/+tests-bbctiny/folding",
+      "tests/+tests/+tests-bbctiny/shifts-32bit",
+      "tests/+tests/+tests-bbct6502/folding",
+      "tests/+tests/+tests-bbct6502/shifts-32bit"
+    ],
+    "fullSuites": [
+      "ninja",
+      "-f",
+      ".obj/build.ninja",
+      "-j",
+      "4",
+      "-k",
+      "0",
+      "tests/+tests-bbct",
+      "tests/+tests-bbctiny",
+      "tests/+tests-bbct6502",
+      "tests/+tests/+tests-nncgen/shifts-32bit"
+    ]
+  },
+  "toolVersions": {
+    "cc": "cc (Debian 14.2.0-19) 14.2.0",
+    "cxx": "c++ (Debian 14.2.0-19) 14.2.0",
+    "bison": "bison (GNU Bison) 3.8.2",
+    "ninja": "1.12.1",
+    "64tass": "64tass Turbo Assembler Macro V1.59.3120",
+    "lua": "Lua 5.4.7  Copyright (C) 1994-2024 Lua.org, PUC-Rio"
+  },
+  "tools": {
+    "nativeFrontend6502": {
+      "bytes": 687040,
+      "sha256": "cc3f71346b9edab3e79f771b2eb44c4233015b638de4934a3f4c5b841d8ad2b2"
+    },
+    "tubeemu": {
+      "bytes": 170320,
+      "sha256": "8521708a53f8dda3e789e5c7fb575edb09b5d3b622814d3112519e37ef00cbe6"
+    },
+    "backends": {
+      "bbct": {
+        "bytes": 653248,
+        "sha256": "6be0744d108db35f760e48e6d7570c4972dd4ffb14302f34d08d9f6d558abfa1"
+      },
+      "bbctiny": {
+        "bytes": 578024,
+        "sha256": "4e484ef8c1506ba52b93b64776c7ae8cb606a9b916ed8ed8d392d06df62aface"
+      },
+      "bbct6502": {
+        "bytes": 644072,
+        "sha256": "40fefb33cf0df4e3fabfed57b14ed2ea0427f62646cd505ce1415192cd479d01"
+      }
+    }
+  },
+  "logs": {
+    "before": {
+      "bytes": 6964,
+      "sha256": "3b0aeebb35891141985e242e1288cc2eaa0bb19330d3954862fe584840460985"
+    },
+    "focused": {
+      "bytes": 3452,
+      "sha256": "26a41bac849756b2091b2bee9c7fcca3167d27092e1c2c41a5430aff7b822b6f"
+    },
+    "completeSuites": {
+      "bytes": 48573,
+      "sha256": "b3943a1e3e30581dd593670c8266e3a96983a61f5400caacca22add0cf7f767f"
+    }
+  }
+}

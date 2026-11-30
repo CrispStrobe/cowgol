@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "kind": "cowgol-cpmemu-corresponding-source-rebuild",
+  "result": "passed",
+  "qualifiedSourceCommit": "8a2941e497b6dd80efd124d08fef47e92a1842ae",
+  "qualifiedSourceDirty": false,
+  "qualifiedSourceChangedDuringBuild": false,
+  "rebuildSource": "Extracted sources.tar.gz from downloaded CI bundle; no repository checkout or prebuilt zmac reused. Native zmac rebuilt with Bison/M4/CC/CXX.",
+  "sourceManifest": {
+    "files": 58,
+    "recordsIdentical": true,
+    "recordsSha256": "f4bedde4c1e1a98927139ca8947ec8267fecf2d7476045afd35677b58809f13e"
+  },
+  "originalManifest": {
+    "size": 11594,
+    "sha256": "3e6b129e61ea4e933fb1b268c5a83e60c69491b6069a1a32d4886a7adf35273f"
+  },
+  "rebuiltManifest": {
+    "size": 11554,
+    "sha256": "99fe550d2c15f956de46aeea4a6707980eafade4ae54eebefd5f56baede2e8cd",
+    "sourceCommit": null,
+    "sourceDirty": null,
+    "note": "Rebuild manifest is intentionally different because extracted corresponding sources have no Git repository; all nine payloads are identical."
+  },
+  "toolVersions": {
+    "bison": "bison (GNU Bison) 3.8.2",
+    "m4": "m4 (GNU M4) 1.4.19",
+    "cc": "cc (Debian 14.2.0-19) 14.2.0",
+    "cxx": "c++ (Debian 14.2.0-19) 14.2.0",
+    "emcc": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.64 (a1fe3902bf73a3802eae0357d273d0e37ea79898)",
+    "python": "Python 3.12.14",
+    "node": "v24.22.3"
+  },
+  "bios": {
+    "size": 134,
+    "sha256": "0c59c707ebb397541ce5037b9611bc905e281a9ff52ddbf2f0589a776f0d06a7"
+  },
+  "payloads": [
+    {
+      "path": "cpmemu.mjs",
+      "size": 66869,
+      "originalSha256": "0e0a29b2eb77e071e4804aa72dfcb2b0516f7edf99ffff58126a25a20a66e770",
+      "rebuiltSha256": "0e0a29b2eb77e071e4804aa72dfcb2b0516f7edf99ffff58126a25a20a66e770",
+      "byteIdentical": true
+    },
+    {
+      "path": "cpmemu.wasm",
+      "size": 726471,
+      "originalSha256": "4eb8ed7aab90503196313ae8ea6466f85280dae1d4dc88f28f85f82d5f8aa961",
+      "rebuiltSha256": "4eb8ed7aab90503196313ae8ea6466f85280dae1d4dc88f28f85f82d5f8aa961",
+      "byteIdentical": true
+    },
+    {
+      "path": "cpm-host.mjs",
+      "size": 8584,
+      "originalSha256": "24f7ab2bcfdc1b23b0b8cf28310b525b005c3c51beb1826e85a8d937621bda7d",
+      "rebuiltSha256": "24f7ab2bcfdc1b23b0b8cf28310b525b005c3c51beb1826e85a8d937621bda7d",
+      "byteIdentical": true
+    },
+    {
+      "path": "COPYING",
+      "size": 1301,
+      "originalSha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4",
+      "rebuiltSha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4",
+      "byteIdentical": true
+    },
+    {
+      "path": "COPYING.z80ex",
+      "size": 17992,
+      "originalSha256": "32b1062f7da84967e7019d01ab805935caa7ab7321a7ced0e30ebe75e5df1670",
+      "rebuiltSha256": "32b1062f7da84967e7019d01ab805935caa7ab7321a7ced0e30ebe75e5df1670",
+      "byteIdentical": true
+    },
+    {
+      "path": "COPYING.emscripten",
+      "size": 5093,
+      "originalSha256": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86",
+      "rebuiltSha256": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86",
+      "byteIdentical": true
+    },
+    {
+      "path": "COPYING.musl",
+      "size": 6204,
+      "originalSha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af",
+      "rebuiltSha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af",
+      "byteIdentical": true
+    },
+    {
+      "path": "COPYING.compiler-rt",
+      "size": 16708,
+      "originalSha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d",
+      "rebuiltSha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d",
+      "byteIdentical": true
+    },
+    {
+      "path": "sources.tar.gz",
+      "size": 184750,
+      "originalSha256": "063add2b75e2e61656c00ceffb5ed04ab523a4cf7ed25172c9433d0ff02b7dc1",
+      "rebuiltSha256": "063add2b75e2e61656c00ceffb5ed04ab523a4cf7ed25172c9433d0ff02b7dc1",
+      "byteIdentical": true
+    }
+  ],
+  "publicTransferredBundleReplay": {
+    "executions": 55,
+    "positiveCasesPassed": 55,
+    "negativeControlsDetected": 0,
+    "allNativeReferencesMatch": true,
+    "verifiedAssets": {
+      "count": 100,
+      "bytes": 53578
+    },
+    "environment": {
+      "runtime": "Node",
+      "version": "v24.22.3",
+      "platform": "linux",
+      "architecture": "x64"
+    },
+    "fixtureManifest": {
+      "bytes": 229762,
+      "sha256": "d5fa2cbef2ba1d1826bd8c61550161e16d9a96e7480cd79f3b15b37452fcf68f"
+    },
+    "receiptSize": 39909,
+    "receiptSha256": "b4896fd6908242ae1835a732fff6fd574d4ce4a7c23327d8de2ca289aa54003e"
+  }
+}

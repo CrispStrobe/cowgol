@@ -176,3 +176,17 @@ The current command ABI is synchronous. Worker termination, rather than a
 timer on the executing thread, is required to interrupt an unbounded run.
 Compatibility with JS/WASM environments does not claim WASM execution on
 retro hardware or direct hardware I/O without host adapters.
+
+## Later completion of the queued macOS gate
+
+The original run `46424332871` later completed successfully at implementation
+`48487ef705702433997d0d231bf1ed0fa9fbc4b7`: all seven jobs passed. Its previously
+queued macOS job used the observed `macos-26-arm64` image, macOS 26.7.2 and an
+ARM64 Node 22.23.5 installation. All 49 tests and the exact genuine Cowgol
+application comparison passed. The queued observation above remains the
+historical state when this report was first written.
+
+The [CP/M WASM continuation report](wasm-cpm-replay-20261130.md) preserves the
+[original completed-run receipt](../reports/wasm-cpm-replay-20261130/prior-application-host-completed.json)
+and [direct macOS job evidence](../reports/wasm-cpm-replay-20261130/prior-application-host-macos.json),
+as well as a separate successful macOS Intel matrix at the continuation revision.

@@ -1,0 +1,370 @@
+{
+  "schemaVersion": 1,
+  "kind": "cowgol-avr-upstream-fixture-uart-budget-regression",
+  "baselineSourceCommit": "003d46a411ceb84c413999a129083337cb60ba0c",
+  "originalCI": {
+    "repository": "CrispStrobe/cowgol",
+    "pullRequest": 18,
+    "workflow": ".github/workflows/brickwright.yml",
+    "job": "avr-profiles",
+    "jobId": 141922708645,
+    "result": "failure",
+    "test": "AVRTests.test_upstream_arithmetic_records_and_pointer_fixtures",
+    "fixture": "shifts-32bit",
+    "defaultMaxCycles": 16000000,
+    "cycles": 16000001,
+    "stopped": false,
+    "status": 0,
+    "outputBytes": 961,
+    "outputSha256": "d30ef216b7cc9c9918c300c9a07e6896e59a8036e97d028e4602c7dc2159b288",
+    "expectedBytes": 1057,
+    "allEmittedOutputMatchesExpectedPrefix": true,
+    "failedAssertion": "stopped must be true",
+    "compilerPackage": "gcc-avr 1:7.3.0+Atmel3.7.0-1",
+    "nodeVersion": "v22.23.5",
+    "oraclePackage": "avr8js@0.21.1",
+    "log": {
+      "bytes": 58701,
+      "sha256": "eb02c1042280ec0702745767205e895fd48cfb2d5cd9845f5776148f251b296f"
+    }
+  },
+  "fix": {
+    "path": "tests/test_avr.py",
+    "scope": "Only the upstream-fixture execution call receives an output-dependent finite cycle budget. Emulator default, compiler, runtime, fixture source and expected output remain unchanged.",
+    "formula": "max(16000000, len(expected.encode(\"utf-8\")) * 16 * (103 + 1) * 10 + 1600000)",
+    "cpuHz": 16000000,
+    "uart": {
+      "mode": "normal speed, 8 data bits, no parity, 1 stop bit",
+      "ubrr": 103,
+      "cyclesPerByte": 16640
+    },
+    "computationAndStartupMarginCycles": 1600000,
+    "ordinaryDefaultMaxCycles": 16000000,
+    "shiftFixtureMaxCycles": 19188480,
+    "onlyCurrentFixtureAboveOrdinaryDefault": "shifts-32bit",
+    "retainedAssertions": [
+      "guest halted",
+      "exact expected output",
+      "expected status",
+      "reserved stack boundary",
+      "unchanged flash",
+      "MCU, flash and SRAM identities",
+      "UART register configuration",
+      "Mega three-byte return addresses"
+    ]
+  },
+  "qualifiedSourceFiles": [
+    {
+      "path": "tests/test_avr.py",
+      "bytes": 15422,
+      "sha256": "10d91f9f563135520c332129c14f236e2924cecfd423cad0cb0156b17e532245",
+      "gitBlob": "d4fc8373b19489d9bf86858d141a357835434a88"
+    },
+    {
+      "path": "tests/avr-run.mjs",
+      "bytes": 7046,
+      "sha256": "449dba404fa35077607e0a50d6ba73f8ddd4cca18c82f9bd9389d9998c54bf23",
+      "gitBlob": "1df6709857a9c05ce437f12aa493c5a26dc418ba"
+    },
+    {
+      "path": "tests/test_arduino_nano.py",
+      "bytes": 2255,
+      "sha256": "998a9b683d2a8e321220c74dc96dafee70ce23bd5873e86ebaea1d34df7400c2",
+      "gitBlob": "44818329366f5757ea3ca2f353d1fbe97cd68678"
+    },
+    {
+      "path": "tests/test_arduino_mega.py",
+      "bytes": 5823,
+      "sha256": "34c5bf9657de1663f933999ab0455f0f10a9f43e781ab934ca8eb11c05642b4d",
+      "gitBlob": "8cca7447f44796cc90a8b092b547b0ee28a784d7"
+    },
+    {
+      "path": "tests/shifts-32bit.test.cow",
+      "bytes": 3711,
+      "sha256": "ed10e1c8cada6a5432a28a9430d2cb9a99dd9f95b26b51f0bea686687de15aff",
+      "gitBlob": "f09c5a2b270a68571ce7421ab0184d2a3e573907"
+    },
+    {
+      "path": "tests/shifts-32bit.good",
+      "bytes": 1057,
+      "sha256": "83f60955a6b2fa029b7845477296b4a81c5b5c0f7051dae59b5e187633b49358",
+      "gitBlob": "4463d47072b51da9940e59210c10fe11b7d1419c"
+    }
+  ],
+  "toolVersions": {
+    "avrGcc": "avr-gcc (GCC) 14.2.0",
+    "avrObjcopy": "GNU objcopy (GNU Binutils) 2.43.90.20250122",
+    "node": "v24.22.3",
+    "python": "Python 3.12.14",
+    "avr8js": "0.21.1"
+  },
+  "toolIdentities": {
+    "avrGcc": {
+      "bytes": 2107456,
+      "sha256": "311363766aebdb0a08fbdbf098381df7d01aaafd174ccfa852ba4b0f4dbe2efa"
+    },
+    "avr8jsTarball": {
+      "package": "avr8js@0.21.1",
+      "bytes": 48439,
+      "sha256": "febfe96e73a840cdb6cc6e583433af2badb8c85421f38545cf5d802802ed35e8",
+      "sha1": "26995bcd13d85cf54fa348297c258e7555165617"
+    }
+  },
+  "sameImageBeforeAndAfterExecutions": [
+    {
+      "profile": "arduino-uno",
+      "fixture": "shifts-32bit",
+      "expectedBytes": 1057,
+      "maxCycles": 19188480,
+      "sameImageBeforeAndAfter": true,
+      "image": {
+        "bytes": 15878,
+        "sha256": "f2af6db9a6cd5c6ec1d0bc11c800b58231437c4c10723aae4dbc6e988b44c3cb"
+      },
+      "elf": {
+        "bytes": 20888,
+        "sha256": "f9d670e9120f63392e6a9628b8d1470598373f217257d9600f818200b1e71985"
+      },
+      "before": {
+        "stopped": false,
+        "status": 0,
+        "cycles": 16000000,
+        "minSP": 2239,
+        "mcu": "atmega328p",
+        "flashSize": 32768,
+        "sramSize": 2048,
+        "uart": {
+          "ubrr": 103,
+          "ucsrb": 24,
+          "ucsrc": 6
+        },
+        "flashUnchanged": true,
+        "pc22Bits": false,
+        "outputBytes": 961,
+        "outputSha256": "d30ef216b7cc9c9918c300c9a07e6896e59a8036e97d028e4602c7dc2159b288",
+        "firstOutputCycle": 9768,
+        "lastOutputCycle": 15992803
+      },
+      "after": {
+        "stopped": true,
+        "status": 0,
+        "cycles": 17607768,
+        "minSP": 2239,
+        "mcu": "atmega328p",
+        "flashSize": 32768,
+        "sramSize": 2048,
+        "uart": {
+          "ubrr": 103,
+          "ucsrb": 24,
+          "ucsrc": 6
+        },
+        "flashUnchanged": true,
+        "pc22Bits": false,
+        "outputBytes": 1057,
+        "outputSha256": "83f60955a6b2fa029b7845477296b4a81c5b5c0f7051dae59b5e187633b49358",
+        "firstOutputCycle": 9768,
+        "lastOutputCycle": 17591114
+      },
+      "exactExpectedOutput": true
+    },
+    {
+      "profile": "arduino-nano",
+      "fixture": "shifts-32bit",
+      "expectedBytes": 1057,
+      "maxCycles": 19188480,
+      "sameImageBeforeAndAfter": true,
+      "image": {
+        "bytes": 15878,
+        "sha256": "f2af6db9a6cd5c6ec1d0bc11c800b58231437c4c10723aae4dbc6e988b44c3cb"
+      },
+      "elf": {
+        "bytes": 20888,
+        "sha256": "7aceea7368960c5e108882a7ba9c7618eed5bd03bbe459de69ffeac80c689dfa"
+      },
+      "before": {
+        "stopped": false,
+        "status": 0,
+        "cycles": 16000000,
+        "minSP": 2239,
+        "mcu": "atmega328p",
+        "flashSize": 32768,
+        "sramSize": 2048,
+        "uart": {
+          "ubrr": 103,
+          "ucsrb": 24,
+          "ucsrc": 6
+        },
+        "flashUnchanged": true,
+        "pc22Bits": false,
+        "outputBytes": 961,
+        "outputSha256": "d30ef216b7cc9c9918c300c9a07e6896e59a8036e97d028e4602c7dc2159b288",
+        "firstOutputCycle": 9768,
+        "lastOutputCycle": 15992803
+      },
+      "after": {
+        "stopped": true,
+        "status": 0,
+        "cycles": 17607768,
+        "minSP": 2239,
+        "mcu": "atmega328p",
+        "flashSize": 32768,
+        "sramSize": 2048,
+        "uart": {
+          "ubrr": 103,
+          "ucsrb": 24,
+          "ucsrc": 6
+        },
+        "flashUnchanged": true,
+        "pc22Bits": false,
+        "outputBytes": 1057,
+        "outputSha256": "83f60955a6b2fa029b7845477296b4a81c5b5c0f7051dae59b5e187633b49358",
+        "firstOutputCycle": 9768,
+        "lastOutputCycle": 17591114
+      },
+      "exactExpectedOutput": true
+    },
+    {
+      "profile": "arduino-mega",
+      "fixture": "shifts-32bit",
+      "expectedBytes": 1057,
+      "maxCycles": 19188480,
+      "sameImageBeforeAndAfter": true,
+      "image": {
+        "bytes": 16410,
+        "sha256": "3690c6e75ec78b403d07f6344af1a51f4c372deb6d161c78e21f970bfb2eaa68"
+      },
+      "elf": {
+        "bytes": 27460,
+        "sha256": "b34f85a0f8200eb8ffad4be164ec4cb2e9e494b14b856ea616a65a08ca955c76"
+      },
+      "before": {
+        "stopped": false,
+        "status": 0,
+        "cycles": 16000000,
+        "minSP": 8633,
+        "mcu": "atmega2560",
+        "flashSize": 262144,
+        "sramSize": 8192,
+        "uart": {
+          "ubrr": 103,
+          "ucsrb": 24,
+          "ucsrc": 6
+        },
+        "flashUnchanged": true,
+        "pc22Bits": true,
+        "outputBytes": 961,
+        "outputSha256": "d30ef216b7cc9c9918c300c9a07e6896e59a8036e97d028e4602c7dc2159b288",
+        "firstOutputCycle": 12874,
+        "lastOutputCycle": 15996740
+      },
+      "after": {
+        "stopped": true,
+        "status": 0,
+        "cycles": 17611783,
+        "minSP": 8633,
+        "mcu": "atmega2560",
+        "flashSize": 262144,
+        "sramSize": 8192,
+        "uart": {
+          "ubrr": 103,
+          "ucsrb": 24,
+          "ucsrc": 6
+        },
+        "flashUnchanged": true,
+        "pc22Bits": true,
+        "outputBytes": 1057,
+        "outputSha256": "83f60955a6b2fa029b7845477296b4a81c5b5c0f7051dae59b5e187633b49358",
+        "firstOutputCycle": 12874,
+        "lastOutputCycle": 17595133
+      },
+      "exactExpectedOutput": true
+    }
+  ],
+  "fullSuites": [
+    {
+      "testFile": "tests/test_avr.py",
+      "profiles": [
+        "arduino-uno",
+        "atmega168p"
+      ],
+      "tests": 22,
+      "passed": 22,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 10.77,
+      "processExitStatus": 0,
+      "log": {
+        "bytes": 3156,
+        "sha256": "274f75ce33ab851278a89fca6f6930caa242dfb08d0c5579b2951091ba754c07"
+      }
+    },
+    {
+      "testFile": "tests/test_arduino_nano.py",
+      "profiles": [
+        "arduino-nano"
+      ],
+      "tests": 11,
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 6.688,
+      "processExitStatus": 0,
+      "log": {
+        "bytes": 1795,
+        "sha256": "1d0e9ad44d43dd5d1206c871fbff22fd82564d3ceefc229a2841aa84a361b49c"
+      }
+    },
+    {
+      "testFile": "tests/test_arduino_mega.py",
+      "profiles": [
+        "arduino-mega"
+      ],
+      "tests": 14,
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 7.498,
+      "processExitStatus": 0,
+      "log": {
+        "bytes": 2239,
+        "sha256": "d3401e38e13dce4d82c56eea6d4ad909fa847e30f6b5407c335cb872f046c907"
+      }
+    }
+  ],
+  "atmega168pScope": "The expanded shifts fixture retains its expected compile-time static-RAM refusal on the 1 KiB MCU. Its separate compact record/pointer/signed-shift fixture executes and passes within the complete ATmega168P suite; no expanded-fixture execution on this MCU is claimed.",
+  "independentReview": {
+    "result": "passed",
+    "checks": [
+      "Recalculated UART term and finite margin from expected bytes.",
+      "Only shifts-32bit changes budget among the nine current upstream fixtures.",
+      "Checked actual one-file diff and preservation of assertions.",
+      "Inspected all three same-image before/after receipts and exact output hashes."
+    ]
+  },
+  "summary": {
+    "preFixBudgetExhaustionsReproduced": 3,
+    "fixedShiftExecutionsPassed": 3,
+    "fullSuiteTestsPassed": 47,
+    "fullSuiteTestsFailed": 0,
+    "fullSuiteTestsSkipped": 0,
+    "remoteRequalification": "Pending publication of this test-only budget change; local results do not claim the failed CI job passed."
+  },
+  "commands": {
+    "oracle": "npm pack --ignore-scripts --pack-destination /tmp/cowgol-avr-tools avr8js@0.21.1",
+    "environment": {
+      "AVR_GCC": "/workspace/scratch/d8e610d5a8a1/.tools/avr/root/usr/bin/avr-gcc",
+      "AVR8JS_ROOT": "/tmp/cowgol-avr-tools/package",
+      "COWGOL_REQUIRE_PLATFORM_TESTS": "1"
+    },
+    "focused": "python3 /tmp/cowgol-avr-tools/qualify-budget.py",
+    "fullSuites": [
+      "python3 -m unittest discover -s tests -p test_avr.py -v",
+      "python3 -m unittest discover -s tests -p test_arduino_nano.py -v",
+      "python3 -m unittest discover -s tests -p test_arduino_mega.py -v"
+    ]
+  },
+  "focusedDriver": {
+    "bytes": 2623,
+    "sha256": "82352e1665c70ef3d93ba30cde88a534ebcf179ebe86f4768ce4afc2b07d38ab"
+  }
+}

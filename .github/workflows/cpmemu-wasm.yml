@@ -111,6 +111,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Verify native file cache with the Darwin linker
+        if: ${{ runner.os == 'macOS' }}
+        env:
+          CC: clang
+        run: python tests/test_cpmemu_fileio.py -v
       - uses: actions/download-artifact@v4
         with:
           name: cpmemu-wasm-bundle

@@ -1737,6 +1737,18 @@ gen xa := REMS2(xa, in2s) uses y { Rem2("_divs2r"); }
     end sub;
 %}
 
+gen v32 := CONSTANT():c uses a|x|y
+{
+    # Shifts and other v32-only consumers need a real four-byte stack value.
+    # Keep the source descriptor local: only the destination belongs on the
+    # operand stack, and DoCopy4 does not retain the source pointer.
+    var value: MOperand;
+    value.mode := MODE_CONST;
+    value.val := $c.value;
+    var dest := PushV32();
+    DoCopy4(dest, &value);
+}
+
 gen STORE4(in4s, DEREF4(ptrs)) uses a|x|y
 {
     var dest := PopAndDerefOp();

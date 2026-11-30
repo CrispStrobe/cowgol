@@ -1,0 +1,252 @@
+{
+  "schemaVersion": 1,
+  "kind": "cowgol-cpmemu-darwin-native-cache-ci",
+  "observedAt": "2026-11-30 14:43:23 UTC",
+  "repository": "CrispStrobe/cowgol",
+  "pullRequest": 18,
+  "runId": 46440112575,
+  "headSha": "003d46a411ceb84c413999a129083337cb60ba0c",
+  "sourceIdentities": [
+    {
+      "sha": "003d46a411ceb84c413999a129083337cb60ba0c",
+      "tree": "38a4bced64549aa76a33f22466ee1bb657c122b5",
+      "parents": [
+        "bd08ce202b70e3e84bbe5ba88247441d8af9f81a"
+      ]
+    },
+    {
+      "sha": "faadf510f428d8b7748b5e7d780d6054adb91c62",
+      "tree": "38a4bced64549aa76a33f22466ee1bb657c122b5",
+      "parents": [
+        "a132731ca1d34c9daea3b0a2484f00f75cdf0cae",
+        "003d46a411ceb84c413999a129083337cb60ba0c"
+      ]
+    }
+  ],
+  "job": {
+    "id": 141924429209,
+    "name": "Node 22 / macos-15-intel",
+    "status": "completed",
+    "conclusion": "success",
+    "createdAt": "2026-11-30T14:35:28Z",
+    "startedAt": "2026-11-30T14:40:57Z",
+    "completedAt": "2026-11-30T14:41:20Z",
+    "runnerName": "GitHub Actions 1000525545",
+    "labels": [
+      "macos-15-intel"
+    ],
+    "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46440112575/job/141924429209",
+    "steps": [
+      {
+        "number": 1,
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T14:39:28Z",
+        "completedAt": "2026-11-30T14:39:31Z"
+      },
+      {
+        "number": 2,
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T14:39:31Z",
+        "completedAt": "2026-11-30T14:39:34Z"
+      },
+      {
+        "number": 3,
+        "name": "Run actions/setup-node@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T14:39:34Z",
+        "completedAt": "2026-11-30T14:39:36Z"
+      },
+      {
+        "number": 4,
+        "name": "Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T14:39:36Z",
+        "completedAt": "2026-11-30T14:39:37Z"
+      },
+      {
+        "number": 5,
+        "name": "Verify native file cache with the Darwin linker",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T14:39:37Z",
+        "completedAt": "2026-11-30T14:39:42Z"
+      },
+      {
+        "number": 6,
+        "name": "Run actions/download-artifact@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T14:39:42Z",
+        "completedAt": "2026-11-30T14:39:43Z"
+      },
+      {
+        "number": 7,
+        "name": "Run actions/download-artifact@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T14:39:43Z",
+        "completedAt": "2026-11-30T14:39:43Z"
+      },
+      {
+        "number": 8,
+        "name": "Verify downloaded bytes and native reference replay",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T14:39:43Z",
+        "completedAt": "2026-11-30T14:39:45Z"
+      },
+      {
+        "number": 9,
+        "name": "Retain portable application host qualification",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T14:39:45Z",
+        "completedAt": "2026-11-30T14:39:46Z"
+      },
+      {
+        "number": 10,
+        "name": "Run actions/upload-artifact@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T14:39:46Z",
+        "completedAt": "2026-11-30T14:39:47Z"
+      },
+      {
+        "number": 18,
+        "name": "Post Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T14:39:47Z",
+        "completedAt": "2026-11-30T14:39:47Z"
+      },
+      {
+        "number": 19,
+        "name": "Post Run actions/setup-node@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T14:39:47Z",
+        "completedAt": "2026-11-30T14:39:47Z"
+      },
+      {
+        "number": 20,
+        "name": "Post Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T14:39:47Z",
+        "completedAt": "2026-11-30T14:39:48Z"
+      },
+      {
+        "number": 21,
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T14:39:48Z",
+        "completedAt": "2026-11-30T14:39:48Z"
+      }
+    ]
+  },
+  "environment": {
+    "operatingSystem": "macOS",
+    "version": "15.7.9",
+    "build": "24G830",
+    "runnerImage": "macos-15",
+    "runnerImageVersion": "20260824.0482.1",
+    "nodeVersion": "v22.23.2",
+    "nodeCachePath": "/Users/runner/hostedtoolcache/node/22.23.2/x64",
+    "pythonVersion": "3.12.10",
+    "compilerCommand": "clang",
+    "source": "Actual completed job setup and tool setup log"
+  },
+  "nativeCacheTests": {
+    "command": "python tests/test_cpmemu_fileio.py -v",
+    "environment": {
+      "CC": "clang"
+    },
+    "tests": 12,
+    "passed": 12,
+    "failed": 0,
+    "elapsedSecondsFromLog": 4.634,
+    "cases": [
+      "test_absent_delete_and_undefined_drive_keep_unrelated_cache",
+      "test_absent_rename_preserves_cached_destination",
+      "test_create_keeps_existing_contents_without_truncation",
+      "test_create_upgrades_cached_readonly_with_create_flags",
+      "test_failed_rename_preserves_both_cached_descriptors",
+      "test_failed_unlink_reports_failure_and_keeps_cached_descriptor",
+      "test_partial_wildcard_delete_preserves_failed_name",
+      "test_readonly_delete_recreate_writes_new_path",
+      "test_rename_invalidates_actual_destination_on_source_drive",
+      "test_rename_invalidates_source_and_replaced_destination",
+      "test_wildcard_invalidates_only_deleted_names_on_selected_drive",
+      "test_writable_delete_recreate_writes_new_path"
+    ]
+  },
+  "bundleVerification": {
+    "sourceCommit": "faadf510f428d8b7748b5e7d780d6054adb91c62",
+    "sourceDirty": false,
+    "sourceChangedDuringBuild": false,
+    "filesVerified": 9,
+    "sourceFilesVerified": 58,
+    "archiveMembersVerified": 62,
+    "sourceCheckoutVerified": false,
+    "compilerVersion": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.64 (a1fe3902bf73a3802eae0357d273d0e37ea79898)"
+  },
+  "nodeTests": {
+    "cpmRuntimeAndReplay": {
+      "tests": 23,
+      "passed": 23,
+      "failed": 0
+    },
+    "portableApplicationHost": {
+      "tests": 49,
+      "passed": 49,
+      "failed": 0
+    }
+  },
+  "nativeReferenceReplay": {
+    "executions": 55,
+    "positiveCasesPassed": 55,
+    "negativeControlsDetected": 0,
+    "verifiedAssets": {
+      "count": 100,
+      "bytes": 53578
+    },
+    "allNativeReferencesMatch": true,
+    "report": "/Users/runner/work/cowgol/cowgol/.obj/cpmemu-wasm-node.json"
+  },
+  "applicationComparison": {
+    "artifactRoot": "/Users/runner/work/cowgol/cowgol/tests/brickwright-wasm/fixtures/cowgol-applications/",
+    "sourceCommits": [
+      "74e23b8007408139f27a2411482c4a539862f32f",
+      "74e23b8007408139f27a2411482c4a539862f32f"
+    ],
+    "programs": 2,
+    "portableRuns": 6,
+    "independentNodeWasiRuns": 2,
+    "results": [
+      {
+        "target": "wasm32-wasi",
+        "status": 0,
+        "stdout": "Cowgol embedded console\n-2147483648\n2147483647\n21\nno arguments\n",
+        "stderrBytes": 0,
+        "memorySize": 16777216,
+        "callbackEvents": 0
+      },
+      {
+        "target": "wasm32-brickwright",
+        "status": 0,
+        "stdout": "",
+        "stderrBytes": 0,
+        "memorySize": 16777216,
+        "callbackEvents": 32
+      }
+    ]
+  },
+  "timestampNote": "Job start/completion metadata are from the GitHub API. Step/log timestamps are preserved as returned; this runner's log clock precedes the API job clock by approximately 89 seconds."
+}

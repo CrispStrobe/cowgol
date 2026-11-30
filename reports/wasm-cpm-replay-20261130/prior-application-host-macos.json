@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-11-30 14:19:58 UTC",
+  "repository": "CrispStrobe/cowgol",
+  "run": {
+    "id": 46424332871,
+    "name": "WASM application host",
+    "headBranch": "work/wasm-portable-host-20261130",
+    "headSha": "48487ef705702433997d0d231bf1ed0fa9fbc4b7",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "createdAt": "2026-11-30T13:02:06Z",
+    "startedAt": "2026-11-30T13:02:06Z",
+    "updatedAt": "2026-11-30T13:31:34Z",
+    "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46424332871"
+  },
+  "job": {
+    "id": 141867297686,
+    "name": "Node 22 on macos-latest",
+    "status": "completed",
+    "conclusion": "success",
+    "createdAt": "2026-11-30T13:02:07Z",
+    "startedAt": "2026-11-30T13:31:23Z",
+    "completedAt": "2026-11-30T13:31:33Z",
+    "queueSeconds": 1756,
+    "labels": [
+      "macos-latest"
+    ],
+    "runnerName": "GitHub Actions 1000525158",
+    "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46424332871/job/141867297686",
+    "steps": [
+      {
+        "number": 1,
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T13:31:23Z",
+        "completedAt": "2026-11-30T13:31:24Z"
+      },
+      {
+        "number": 2,
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T13:31:24Z",
+        "completedAt": "2026-11-30T13:31:27Z"
+      },
+      {
+        "number": 3,
+        "name": "Run actions/setup-node@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T13:31:27Z",
+        "completedAt": "2026-11-30T13:31:28Z"
+      },
+      {
+        "number": 4,
+        "name": "Verify the console ABI, isolation and worker cancellation",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T13:31:28Z",
+        "completedAt": "2026-11-30T13:31:28Z"
+      },
+      {
+        "number": 5,
+        "name": "Compare genuine Cowgol modules with independent Node WASI",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T13:31:28Z",
+        "completedAt": "2026-11-30T13:31:29Z"
+      },
+      {
+        "number": 9,
+        "name": "Post Run actions/setup-node@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T13:31:29Z",
+        "completedAt": "2026-11-30T13:31:29Z"
+      },
+      {
+        "number": 10,
+        "name": "Post Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T13:31:29Z",
+        "completedAt": "2026-11-30T13:31:29Z"
+      },
+      {
+        "number": 11,
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-11-30T13:31:29Z",
+        "completedAt": "2026-11-30T13:31:29Z"
+      }
+    ]
+  },
+  "environment": {
+    "operatingSystem": "macOS",
+    "operatingSystemVersion": "26.7.2",
+    "operatingSystemBuild": "25G332",
+    "runnerImage": "macos-26-arm64",
+    "runnerImageVersion": "20261123.0526.1",
+    "nodeVersion": "v22.23.5",
+    "nodeCachePath": "/Users/runner/hostedtoolcache/node/22.23.5/arm64",
+    "npmVersion": "10.9.9",
+    "architectureEvidence": "The actual runner image and the selected Node cache path both identify arm64. The workflow did not print process.arch.",
+    "source": "GitHub Actions job setup and setup-node log"
+  },
+  "runtimeTests": {
+    "tests": 49,
+    "passed": 49,
+    "failed": 0,
+    "source": "node --test tests/brickwright-wasm/test_application_host.mjs tests/brickwright-wasm/test_application_worker.mjs TAP summary"
+  },
+  "applicationComparison": {
+    "artifactRoot": "/Users/runner/work/cowgol/cowgol/tests/brickwright-wasm/fixtures/cowgol-applications/",
+    "sourceCommits": [
+      "74e23b8007408139f27a2411482c4a539862f32f",
+      "74e23b8007408139f27a2411482c4a539862f32f"
+    ],
+    "programs": 2,
+    "portableRuns": 6,
+    "independentNodeWasiRuns": 2,
+    "results": [
+      {
+        "target": "wasm32-wasi",
+        "status": 0,
+        "stdout": "Cowgol embedded console\n-2147483648\n2147483647\n21\nno arguments\n",
+        "stderrBytes": 0,
+        "memorySize": 16777216,
+        "callbackEvents": 0
+      },
+      {
+        "target": "wasm32-brickwright",
+        "status": 0,
+        "stdout": "",
+        "stderrBytes": 0,
+        "memorySize": 16777216,
+        "callbackEvents": 32
+      }
+    ]
+  },
+  "logEvidence": [
+    "macOS",
+    "26.7.2",
+    "25G332",
+    "Image: macos-26-arm64",
+    "Version: 20261123.0526.1",
+    "Found in cache @ /Users/runner/hostedtoolcache/node/22.23.5/arm64",
+    "node: v22.23.5",
+    "npm: 10.9.9",
+    "# tests 49",
+    "# pass 49",
+    "# fail 0"
+  ]
+}

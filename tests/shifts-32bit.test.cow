@@ -58,3 +58,21 @@ sub lshiftsub() is
 end sub;
 lshiftsub();
 
+# A typed literal must materialize all four bytes before a variable-count
+# shift. Distinct byte patterns cover copy order, unsigned/signed right
+# shifts, and fake-stack lifetimes when two literal shifts share a tree.
+sub literal_shifts(count: uint8, left: uint32, right: uint32, signedright: int32) is
+    print("literal32-left-pattern/"); print_i8(count);
+    if ((0x12345679 as uint32) << count) == left then yes(); else no(); end if;
+    print("literal32-unsigned-pattern/"); print_i8(count);
+    if ((0x92345678 as uint32) >> count) == right then yes(); else no(); end if;
+    print("literal32-signed-pattern/"); print_i8(count);
+    if ((0x92345678 as int32) >> count) == signedright then yes(); else no(); end if;
+    print("literal32-combined/"); print_i8(count);
+    if (((0x12345679 as uint32) << count) ^ ((0x92345678 as uint32) >> count)) == (left ^ right) then yes(); else no(); end if;
+end sub;
+literal_shifts(0, 0x12345679, 0x92345678, -1842063752);
+literal_shifts(1, 0x2468acf2, 0x491a2b3c, -921031876);
+literal_shifts(8, 0x34567900, 0x00923456, -7195562);
+literal_shifts(31, 0x80000000, 1, -1);
+
