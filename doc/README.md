@@ -34,6 +34,7 @@ The `brickwright/` make namespace and many guide filenames retain their historic
 
 - [Qualification and regression workflow](qualification.md): what a passing check establishes, local execution commands, CI selection, corpus-driven fixes and artifact verification.
 - [Integer arithmetic portability](arithmetic-portability.md): shared semantics, boundary cases and backend-specific corrections.
+- [Current platform continuation](platform-continuation-20261130.md): fixes, exact qualification revisions and artifact receipts.
 - [zmac diagnostics](zmac-diagnostics.md): controlled assembler regressions.
 - [Initial target validation](brickwright-validation-20261128.md), [five-target expansion](brickwright-expansion-20261128.md), [embedded integration](embedded-targets-20261128.md): historical evidence and exact revision scope.
 - [Branch integration record](branch-integration-20261128.md): original and extended compiler histories.

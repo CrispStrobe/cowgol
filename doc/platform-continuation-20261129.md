@@ -48,11 +48,18 @@ counts and remaining language limits.
 
 ## Complete qualification
 
-Full qualification of the integrated candidate is pending at this checkpoint.
-It requires all nine compiler workflows and 28 logical jobs, including 675
-native fixture executions across 15 configurations and all 23 public artifact
-paths. The 22 target archives package those 23 directories; the Z80 diagnostic
-archive is additional evidence. A skipped job supplies no target evidence.
+The full run of `b2943bb18a62d10df226626a991aa4b7e81cb9bd` completed successfully:
+all nine compiler workflows and 28 logical jobs passed on their first attempt,
+including 675 native fixture executions across 15 configurations and all 23
+public artifact paths. The tested PR merge was
+`11da9c95cd158fdc7c9bea3fb5adb84ca1bef81f`; its source tree is identical to the
+candidate. On 30 November, all 22 target archives were downloaded independently:
+their archive hashes, 23 manifests and 111 required payloads verified against
+that producing revision. The Z80 diagnostic archive is additional evidence.
+The [machine-readable receipt](qualification-b2943bb1.json) retains run/job IDs,
+archive and payload hashes, and native execution counts. A skipped job supplies
+no target evidence. See the [30 November continuation](platform-continuation-20261130.md)
+for subsequent changes; this receipt describes the earlier candidate only.
 
 Native fixture execution, firmware cross-builds, artifact validation and
 physical-board tests remain distinct evidence categories. This work does not
