@@ -111,7 +111,8 @@ def testimpl(self, dep, command):
         commands=[
             # ab joins commands with && (or set -e in long shell rules).
             # Matching stdout must not hide a failed or timed-out execution.
-            "timeout 5s " + command + " > $[outs]",
+            # A stuck emulator may ignore TERM; bound the grace period too.
+            "timeout --kill-after=1s 5s " + command + " > $[outs]",
             "diff -u -w $[outs[0]] $[ins[-1]]",
         ],
         label="TEST",

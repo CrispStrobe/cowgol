@@ -114,6 +114,16 @@ class NativeExecutionTests(unittest.TestCase):
         self.check_modes(
             'import time; print("expected", flush=True); time.sleep(60)', succeeds=False)
 
+    def test_timeout_kills_programs_that_ignore_termination(self):
+        # A finite sleep also lets the broken rule finish during regression
+        # testing, so it cannot leave an ignored-TERM child running forever.
+        # The five-second limit plus one-second kill grace must prevent the
+        # final line even when the program deliberately ignores SIGTERM.
+        self.check_modes(
+            'import signal, time; signal.signal(signal.SIGTERM, signal.SIG_IGN); '
+            'print("expected", flush=True); time.sleep(8); '
+            'print("survived timeout", flush=True)', succeeds=False)
+
 
 if __name__ == "__main__":
     unittest.main()
