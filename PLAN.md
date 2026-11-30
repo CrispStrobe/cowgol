@@ -55,7 +55,7 @@ audit, public source identities, acceptance gates and integration order.
 | Task | Saved work | Status and remaining gate |
 | --- | --- | --- |
 | P01 | [PR #22](https://github.com/CrispStrobe/cowgol/pull/22): corrected routine BIOS pin and regression | IN PROGRESS; local qualification and all seven hosted compiler/board jobs passed; newer ready-event native/C-bridge attempts pending |
-| P03 | [PR #23](https://github.com/CrispStrobe/cowgol/pull/23): stable generators and original-source comparison | IN PROGRESS; deterministic generation and Lua 5.5 repair are locally qualified; repaired hosted cross-host comparison pending |
+| P03 | [PR #23](https://github.com/CrispStrobe/cowgol/pull/23): stable generators and original-source comparison | IN PROGRESS; deterministic generation/Lua repair qualified locally; macOS GNU timeout prerequisite repaired; full hosted comparison pending |
 | A01 | [PR #24](https://github.com/CrispStrobe/cowgol/pull/24): assembler operands, expressions, metadata and failure preservation | IN PROGRESS; 27 focused controls, 230 selected native executions and fresh portable package pass; hosted gates pending; temporarily stacked on P03 |
 | P04 | [PR #25](https://github.com/CrispStrobe/cowgol/pull/25): bounded output and managed worker lifecycle | IN PROGRESS; fresh packaged payload passes Node 22 and three browser engines; hosted operating-system matrix pending |
 | D02 | [PR #26](https://github.com/CrispStrobe/cowgol/pull/26): isolated core/bootstrap first increment | IN PROGRESS; isolated-core and full native hosted checks passed; selected-target/reference-package boundaries remain separate open increments |

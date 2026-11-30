@@ -36,8 +36,8 @@ incremental remote commits with verified exact Git trees.
 | Task | PR / branch | Public checkpoint at this report revision |
 | --- | --- | --- |
 | P01 | [#22](https://github.com/CrispStrobe/cowgol/pull/22), `work/p01-bios-qualification-20261130` | `9406e0ad198dbc585798a8fdeb09decac880dcf5` |
-| P03 | [#23](https://github.com/CrispStrobe/cowgol/pull/23), `work/p03-source-generation-20261130` | `d97048a3cc585390cb03043f128124bc9bb6f297` |
-| A01 | [#24](https://github.com/CrispStrobe/cowgol/pull/24), `work/cowasm8080-hardening-20261130` | `7b9b7b716fa50939afa3cfad1a07161eaaaca7d0` |
+| P03 | [#23](https://github.com/CrispStrobe/cowgol/pull/23), `work/p03-source-generation-20261130` | `c79fcb5647ae11839751eb0a32cb8ed75abaa8a3` |
+| A01 | [#24](https://github.com/CrispStrobe/cowgol/pull/24), `work/cowasm8080-hardening-20261130` | `cdea442d39d116407a2dd718b2522d9734de1fd8` |
 | P04 | [#25](https://github.com/CrispStrobe/cowgol/pull/25), `work/p04-wasm-resource-limits-20261130` | `31ab78bbc6e2c86c1cba5d9620a2a527de0b77c7` |
 | D02 | [#26](https://github.com/CrispStrobe/cowgol/pull/26), `work/d02-core-isolation-20261130` | `4dfcda1a9ca6c55f0df73126dd1214f5cc635dea` |
 | D01 | [#27](https://github.com/CrispStrobe/cowgol/pull/27), `work/d01-zmac-provenance-20261130` | `004d0e54a5463bebeb7d529e77b3f674f6c2a3c7` |
@@ -103,7 +103,18 @@ evidence at `d97048a3`. Four ordering tests pass on each of Lua 5.1.5, 5.3.6,
 versions and to the preceding implementation. All four bootstrap hashes
 remain equal, and 46 nncgen fixtures pass with Lua 5.5. The failed run
 retains both original parse errors; its skipped dependent comparison is not
-qualified. Repaired hosted cross-host and full target jobs remain gates.
+qualified. A later actual macOS run passed all four Lua ordering tests, both newgen
+tests and all four bootstrap stages with matching generated-C hashes, then
+failed native execution because GNU `timeout` was absent (shell 127). The
+Linux job again passed its complete source/native/two-package checks; the
+cross-host job was skipped. Workflow repair `dfe3482e` installs Homebrew
+coreutils, exposes its gnubin path, verifies the unchanged timeout command
+and records its version. Final P03 evidence is `c79fcb56`; A01 preserves the
+workflow repair as a second parent at `cdea442d`. No executable inputs
+changed and no unchanged payloads were rebuilt for that workflow fix. The
+[actual hosted failure/success receipt](p03-macos-timeout-failure.json) retains
+these distinct outcomes. Repaired hosted cross-host and full target jobs
+remain gates.
 
 ### A01: owned 8080 assembler
 

@@ -112,7 +112,7 @@
     },
     {
       "number": 23,
-      "observedHead": "d97048a3cc585390cb03043f128124bc9bb6f297",
+      "observedHead": "c79fcb5647ae11839751eb0a32cb8ed75abaa8a3",
       "requiredWorkflows": [
         ".github/workflows/ccpp.yml",
         ".github/workflows/brickwright.yml",
@@ -132,7 +132,7 @@
     },
     {
       "number": 24,
-      "observedHead": "7b9b7b716fa50939afa3cfad1a07161eaaaca7d0",
+      "observedHead": "cdea442d39d116407a2dd718b2522d9734de1fd8",
       "requiredWorkflows": [
         ".github/workflows/ccpp.yml",
         ".github/workflows/brickwright.yml",
@@ -212,6 +212,7 @@
   ],
   "specificSteps": {
     "source-reproducibility.yml": [
+      "Verify GNU timeout for native execution tests",
       "Perturb generator ordering and verify compiler fixed point",
       "Independently regenerate and build two complete packages",
       "Require exact sources, runtime objects, payloads and archives"
