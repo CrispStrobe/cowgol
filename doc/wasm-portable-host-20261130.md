@@ -104,8 +104,8 @@ observed jobs and artifact identities. Results at this checkpoint are:
 | Firefox 153.0 on Linux | Page, worker, cancellation, and recovery passed |
 | WebKit 26.5 on Linux | Page, worker, cancellation, and recovery passed |
 
-Each browser executes both real applications six times in a page and six
-times in a dedicated worker. Exact output and all 32 callback events agree,
+Each browser performs six application runs in a page and six in a dedicated
+worker: three runs per program in each context. Exact output and all 32 callback events agree,
 the parent stays responsive while another guest loops, worker termination
 succeeds, and a fresh worker passes. Individual receipts are retained for
 [Chromium](../reports/wasm-portable-host-20261130/chromium.json),
@@ -122,6 +122,13 @@ reproduced the failure before the rule and retained the exact original bytes
 afterward. The [regression receipt](../reports/wasm-portable-host-20261130/windows-checkout-regression.json)
 records the failing job, both sizes, and the successful corrected Windows
 job `141867297702`. No manifest oracle was relaxed.
+
+The macOS job remained queued without an assigned runner for about twenty
+minutes after the corrected run was created. It is an outstanding remote
+verification gate, not a passing result. All runtime, test, packaging, and
+workflow files at later evidence checkpoints remain identical to code
+revision `48487ef705702433997d0d231bf1ed0fa9fbc4b7`; those checkpoints add
+or update the report and preserved receipts only.
 
 ## Reproduction
 
