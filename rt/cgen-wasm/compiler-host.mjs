@@ -87,6 +87,7 @@ export function cowgolProfile(profile = 'host', configuration = {}) {
       entry: flags.noMain ? 'host-calls-cmain-once' : flags.noArgs ? 'main(void)' : 'main(argc,argv)',
       arguments: flags.noArgs ? 'empty' : flags.noMain ? 'host-supplied-global_argv' : 'host-command-line',
       files: flags.noPosix ? 'unavailable' : 'posix',
+      allocator: 'C calloc/free; ramSize bounds the LOMEM/HIMEM arena, not the C heap',
       callbacks: !flags.withBrickwright ? 'none' : embedded ? 'console-provided-other-used-callbacks-host' : 'used-callbacks-host',
     },
     nextStage: 'compile-and-link-with-a-compatible-C-toolchain',
@@ -130,7 +131,9 @@ function standaloneC(text, runtime, contract) {
  * The legacy compileCowgol API below continues returning its raw C include.
  */
 export async function compileCowgolProfile(source, options = {}) {
+  if (typeof source !== 'string') throw new TypeError('source must be a string');
   const contract = cowgolProfile(options.profile ?? 'host', options.configuration);
+  const explicitArena = options.configuration?.ramSize !== undefined;
   const includes = options.includePaths ?? [];
   if (!Array.isArray(includes)) throw new TypeError('includePaths must be an array');
   const filename = projectPath(options.filename ?? 'program.cow');
@@ -138,8 +141,7 @@ export async function compileCowgolProfile(source, options = {}) {
   const directories = [sourceDirectory, ...includes.map(includeDirectory), '/cowgol/rt/cgen/', '/cowgol/rt/'];
   const runtime = await loadRuntime(options);
   const result = await compileSource(source, { ...options, runtime }, directories);
-  const c = standaloneC(result.c, runtime, { ...contract,
-    explicitArena: options.configuration?.ramSize !== undefined });
+  const c = standaloneC(result.c, runtime, { ...contract, explicitArena });
   return { c, diagnostics: result.diagnostics, contract, includeOrder: directories };
 }
 
@@ -183,7 +185,10 @@ async function compileSource(source, options, includeDirectories) {
     for (const [path, contents] of inputs) writeFile(instance.FS, path, contents);
     instance.FS.mkdirTree('/work');
     instance.FS.mkdirTree('/out');
-    instance.FS.chdir('/work');
+    // cowfe prepends the current directory after parsing all -I flags. For
+    // the explicit API bind it to the source directory so an undeclared
+    // project-root file cannot override source-local or selected headers.
+    instance.FS.chdir(name === 'cowfe' && includeDirectories ? filename.slice(0, filename.lastIndexOf('/')) : '/work');
     const status = instance.callMain([...args]);
     allDiagnostics.push(...diagnostics.map(line => name + ': ' + line));
     if (status !== 0) throw new CowgolCompileError(name, status, diagnostics);
@@ -197,7 +202,7 @@ async function compileSource(source, options, includeDirectories) {
   const sourceDirectory = filename.slice(0, filename.lastIndexOf('/') + 1);
   const directories = includeDirectories ?? [sourceDirectory, '/work/', '/cowgol/rt/cgen/', '/cowgol/rt/'];
   const cob = await tool('cowfe',
-    [...directories.toReversed().map(path => '-I' + path), filename, '/out/program.cob'],
+    [...[...directories].reverse().map(path => '-I' + path), filename, '/out/program.cob'],
     [...project, [filename, source]], '/out/program.cob');
   const coo = await tool('cowbe', ['/out/program.cob', '/out/program.coo'],
     [['/out/program.cob', cob]], '/out/program.coo');
