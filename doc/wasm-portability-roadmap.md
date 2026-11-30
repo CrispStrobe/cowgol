@@ -239,7 +239,7 @@ DoD:
 
 ### P01
 
-**Execution status (30 November 2026): IN PROGRESS.** [PR #22](https://github.com/CrispStrobe/cowgol/pull/22) implements the routine repaired-BIOS pin; all seven hosted CP/M jobs pass. Final native/C-bridge attempts and integration remain gates.
+**Execution status (30 November 2026): COMPLETE.** [PR #22](https://github.com/CrispStrobe/cowgol/pull/22) is merged on main at `f80ef483`. All nine required current-head native/C-bridge/portable jobs passed before merge; the resulting tree exactly matches the tested tree. Post-merge repeats are recorded separately.
 See the [shared execution record](../reports/plan-execution-20261130/README.md)
 for exact public producers, retained evidence and remaining gates.
 

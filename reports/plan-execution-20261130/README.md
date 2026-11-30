@@ -36,11 +36,11 @@ incremental remote commits with verified exact Git trees.
 | Task | PR / branch | Public checkpoint at this report revision |
 | --- | --- | --- |
 | P01 | [#22](https://github.com/CrispStrobe/cowgol/pull/22), `work/p01-bios-qualification-20261130` | `9406e0ad198dbc585798a8fdeb09decac880dcf5` |
-| P03 | [#23](https://github.com/CrispStrobe/cowgol/pull/23), `work/p03-source-generation-20261130` | `c79fcb5647ae11839751eb0a32cb8ed75abaa8a3` |
-| A01 | [#24](https://github.com/CrispStrobe/cowgol/pull/24), `work/cowasm8080-hardening-20261130` | `cdea442d39d116407a2dd718b2522d9734de1fd8` |
-| P04 | [#25](https://github.com/CrispStrobe/cowgol/pull/25), `work/p04-wasm-resource-limits-20261130` | `31ab78bbc6e2c86c1cba5d9620a2a527de0b77c7` |
-| D02 | [#26](https://github.com/CrispStrobe/cowgol/pull/26), `work/d02-core-isolation-20261130` | `4dfcda1a9ca6c55f0df73126dd1214f5cc635dea` |
-| D01 | [#27](https://github.com/CrispStrobe/cowgol/pull/27), `work/d01-zmac-provenance-20261130` | `004d0e54a5463bebeb7d529e77b3f674f6c2a3c7` |
+| P03 | [#23](https://github.com/CrispStrobe/cowgol/pull/23), `work/p03-source-generation-20261130` | `b4e0c3c885ac46d4e12a70df90f2d211368d35b1` |
+| A01 | [#24](https://github.com/CrispStrobe/cowgol/pull/24), `work/cowasm8080-hardening-20261130` | `edd5eeb23aaaee9d6eea5b8dd9d48788cd95cc94` |
+| P04 | [#25](https://github.com/CrispStrobe/cowgol/pull/25), `work/p04-wasm-resource-limits-20261130` | `5d272ffd8928e173bde3b95904bcabf4bb590721` |
+| D02 | [#26](https://github.com/CrispStrobe/cowgol/pull/26), `work/d02-core-isolation-20261130` | `909eaa5c853b21ffc8bff6073f6fa898f26b8cd9` |
+| D01 | [#27](https://github.com/CrispStrobe/cowgol/pull/27), `work/d01-zmac-provenance-20261130` | `18c4e6f4b8bd52cbcc24ad65e0e3496cb980a426` |
 
 Refresh remote refs and PR bodies before continuing. These are checkpoints,
 not an instruction to overwrite later work. Evidence-only descendants name
@@ -71,8 +71,12 @@ fresh producer, Node on Linux/Windows/macOS and three browser engines. The
 artifact ZIP digests, clean producer/native identities, the same package in
 every consumer, strong BIOS controls, cancellation and recovery. Producer
 `0c85910d` has exactly the PR head tree `62afbbea`. All 23 reconstructed
-payloads match. Later ready-event native/C-bridge attempts are still pending
-here; their earlier same-head passes remain distinct. Linux WebKit does not
+payloads match. The later ready-event native/C-bridge attempts also passed, bringing
+the required set to nine actual successful jobs. PR #22 then merged normally
+at `f80ef483210a4f40050042e96f00b7048c9fc2f5`; its tree equals the exact
+tested head/producer tree. [Merge and current-job proof](p01-merged.json)
+retains the successful jobs, parents and verified main ref. Earlier queue
+snapshots remain historical. Post-merge repeats are separate observations. Linux WebKit does not
 claim Safari/macOS device qualification.
 
 ### P03: original-source reproducibility
@@ -241,6 +245,19 @@ protection. Include any further applicable jobs introduced by changed
 source or base. The 21:23 and 21:35 UTC snapshots are historical observations;
 refresh actual heads and jobs before integration. Successful dynamic plan
 jobs alone never substitute for their 14 required artifact/firmware children.
+
+## Integrated P01 and reconciled remaining branches
+
+P01 is complete and merged into main at `f80ef483`, after all nine actual
+required jobs passed. The normal merge preserves both parents and exactly
+the qualified `62afbbea` tree. Existing default `master` is unchanged.
+
+P03, P04, D02, D01 and this tracker have merged that qualified main revision
+without conflicts. A01 merged the updated public P03 branch, preserving
+both P03 and P01 ancestry and the repaired routine board pin. The table
+above identifies the new review heads. Their source/CI reconciliation is
+saved; current-head hosted reruns still have to pass. The separate combined
+preview remains an exact earlier qualification, not a relabeled new head.
 
 ## Integration and next dependencies
 
