@@ -154,6 +154,7 @@ async function execute(environment, scenario, target, compiled, label = scenario
  *
  * The hand-encoded COM witness is adapted from bw-board's MIT-licensed
  * test/cpm-bios-vectors.test.mjs at 7ae919fdd9c88901617d0379bb537152154868de.
+ * Copyright (c) 2026 CrispStrobe; permission notice: COPYING.bw-board here.
  * It knows no BIOS address: LHLD 1; add 6/9 to derive CONIN/CONOUT, patch two
  * jump stubs, read and echo a byte, then JMP 0. No assembler is its oracle.
  */
@@ -233,7 +234,7 @@ export async function qualifyBiosVector(run, boardOptions) {
       biosSha256: await sha256(brokenBios), ...failure}, freshMachinePassed: true};
 }
 
-/** Compile and execute every case; no native binary is submitted to the runner. */
+/** Compile every Cowgol case; its native reference binary is never executed. */
 export async function qualify(environment) {
   const {manifest, compile} = environment;
   const biosVector = await qualifyBiosVector(environment.run, environment.boardOptions);
