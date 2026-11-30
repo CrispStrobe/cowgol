@@ -12,6 +12,7 @@ Cowgol is a small-system language and compiler toolchain spanning historical com
 | Build compiler tools from the self-hosted sources | [Building the compiler](building.md), [compiler internals](toolchain.md), [object file format](coofile.md) |
 | Discover target IDs, prerequisites and output formats | [Build and artifact catalog](brickwright-builds.md), [machine-readable catalog](brickwright-targets.json) |
 | Compile or run the compiler in a browser | [WebAssembly applications and compiler tools](brickwright-wasm.md) |
+| Compile native CP/M entirely in a browser and execute on the existing Z80 machine | [Portable CP/M compiler and bw-board](wasm-cpm-board.md) |
 | Replay native COM programs in Node, a browser, or a worker | [CP/M WASM reference emulator](cpmemu-wasm.md) — separate GPL v2 tool with exact file/console replay |
 
 ## Target guides
@@ -34,6 +35,7 @@ The `brickwright/` make namespace and many guide filenames retain their historic
 ## Compatibility and qualification
 
 - [Qualification and regression workflow](qualification.md): what a passing check establishes, local execution commands, CI selection, corpus-driven fixes and artifact verification.
+- [Development plan](../PLAN.md): reusable WASM compilation, existing machine integration and subsequent increments.
 - [Integer arithmetic portability](arithmetic-portability.md): shared semantics, boundary cases and backend-specific corrections.
 - [Current platform continuation](platform-continuation-20261130.md): fixes, exact qualification revisions and artifact receipts.
 - [zmac diagnostics](zmac-diagnostics.md): controlled assembler regressions.

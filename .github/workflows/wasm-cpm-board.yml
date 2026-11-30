@@ -1,0 +1,232 @@
+name: Cowgol CP/M WASM and bw-board
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - '.github/workflows/wasm-cpm-board.yml'
+      - 'Makefile'
+      - 'build.py'
+      - 'config.py'
+      - 'COPYING'
+      - 'bootstrap/**'
+      - 'build/**'
+      - 'src/**'
+      - 'include/**'
+      - 'rt/**'
+      - 'third_party/zmac/**'
+      - 'third_party/lemon/**'
+      - 'tools/newgen/**'
+      - 'scripts/**'
+      - 'tests/test_cpm_wasm_tools_build.py'
+      - 'tests/cpm-wasm/**'
+  pull_request:
+    paths:
+      - '.github/workflows/wasm-cpm-board.yml'
+      - 'Makefile'
+      - 'build.py'
+      - 'config.py'
+      - 'COPYING'
+      - 'bootstrap/**'
+      - 'build/**'
+      - 'src/**'
+      - 'include/**'
+      - 'rt/**'
+      - 'third_party/zmac/**'
+      - 'third_party/lemon/**'
+      - 'tools/newgen/**'
+      - 'scripts/**'
+      - 'tests/test_cpm_wasm_tools_build.py'
+      - 'tests/cpm-wasm/**'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Fresh compiler build and native COM comparison
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: CrispStrobe/bw-board
+          ref: 15cabf4d54bc55e0aaa4fa58eaf7e4d15d0063dc
+          path: .obj/bw-board
+      - uses: actions/checkout@v4
+        with:
+          repository: emscripten-core/emsdk
+          ref: 0b3bcbc3b005cbb811d48e497eabcc6846d43001 # 3.1.64
+          path: .obj/emsdk
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install native tools and pinned Emscripten
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential bison flex gpp lua5.4 ninja-build moreutils
+          .obj/emsdk/emsdk install 3.1.64
+          .obj/emsdk/emsdk activate 3.1.64
+      - name: Build the native compiler stages and portable package
+        shell: bash
+        run: |
+          source .obj/emsdk/emsdk_env.sh
+          python3 scripts/build-cpm-wasm-tools.py
+          python3 tests/cpm-wasm/verify-bundle.py dist/cpm-wasm-tools --source-commit "$GITHUB_SHA"
+      - name: Independently reconstruct every payload from the prepared sources
+        shell: bash
+        run: |
+          source .obj/emsdk/emsdk_env.sh
+          mkdir -p .obj/cpm-rebuild
+          tar -xzf dist/cpm-wasm-tools/sources.tar.gz -C .obj/cpm-rebuild
+          python3 .obj/cpm-rebuild/cowgol-cpm-wasm-inputs/rebuild.py -o .obj/cpm-rebuild/payload
+          python3 - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          original = Path('dist/cpm-wasm-tools')
+          rebuilt = Path('.obj/cpm-rebuild/payload')
+          manifest = json.loads((original / 'manifest.json').read_text())
+          expected = {item['path'] for item in manifest['files']} - {'sources.tar.gz'}
+          assert {item.name for item in rebuilt.iterdir()} == expected
+          records = []
+          for name in sorted(expected):
+              before, after = (original / name).read_bytes(), (rebuilt / name).read_bytes()
+              assert before == after, name
+              records.append({'path': name, 'size': len(after), 'sha256': hashlib.sha256(after).hexdigest()})
+          receipt = {'sourceCommit': manifest['sourceCommit'], 'compilerVersion': manifest['compilerVersion'],
+                     'byteIdenticalPayloads': len(records), 'files': records}
+          Path('.obj/cpm-wasm-source-rebuild.json').write_text(json.dumps(receipt, indent=2) + '\n')
+          print(json.dumps({'byteIdenticalPayloads': len(records)}))
+          PY
+      - name: Check host boundaries and publication failure preservation
+        env:
+          BW_BOARD_ROOT: ${{ github.workspace }}/.obj/bw-board
+        run: |
+          python3 tests/test_cpm_wasm_tools_build.py -v
+          python3 tests/cpm-wasm/test_bundle_verifier.py -v
+          node --test tests/cpm-wasm/test_compiler_host.mjs tests/cpm-wasm/test_board_host.mjs
+      - name: Build independent native references and execute freshly compiled COMs
+        run: |
+          python3 tests/cpm-wasm/prepare-native.py --board .obj/bw-board
+          node tests/cpm-wasm/qualify-node.mjs dist/cpm-wasm-tools .obj/bw-board \
+            .obj/cpm-wasm-native/manifest.json .obj/cpm-wasm-fresh-node.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cowgol-cpm-wasm-tools
+          path: dist/cpm-wasm-tools/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cowgol-cpm-native-references
+          path: .obj/cpm-wasm-native/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cowgol-cpm-fresh-node-receipt
+          path: |
+            .obj/cpm-wasm-fresh-node.json
+            .obj/cpm-wasm-source-rebuild.json
+          if-no-files-found: warn
+
+  node:
+    name: Node 22 / ${{ matrix.os }}
+    needs: build
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Preserve source bytes when verifying cross-platform hashes
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: CrispStrobe/bw-board
+          ref: 15cabf4d54bc55e0aaa4fa58eaf7e4d15d0063dc
+          path: .obj/bw-board
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: cowgol-cpm-wasm-tools
+          path: dist/cpm-wasm-tools
+      - uses: actions/download-artifact@v4
+        with:
+          name: cowgol-cpm-native-references
+          path: .obj/cpm-wasm-native
+      - name: Verify payloads and run actual portable compilation and boot
+        env:
+          BW_BOARD_ROOT: ${{ github.workspace }}/.obj/bw-board
+        run: |
+          python tests/cpm-wasm/verify-bundle.py dist/cpm-wasm-tools --source-commit "${{ github.sha }}"
+          node --test tests/cpm-wasm/test_compiler_host.mjs tests/cpm-wasm/test_board_host.mjs
+          node tests/cpm-wasm/qualify-node.mjs dist/cpm-wasm-tools .obj/bw-board .obj/cpm-wasm-native/manifest.json .obj/cpm-wasm-node.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cowgol-cpm-node-${{ matrix.os }}
+          path: .obj/cpm-wasm-node.json
+          if-no-files-found: warn
+
+  browser:
+    name: Browser page and worker / ${{ matrix.browser }}
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: CrispStrobe/bw-board
+          ref: 15cabf4d54bc55e0aaa4fa58eaf7e4d15d0063dc
+          path: .obj/bw-board
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: cowgol-cpm-wasm-tools
+          path: dist/cpm-wasm-tools
+      - uses: actions/download-artifact@v4
+        with:
+          name: cowgol-cpm-native-references
+          path: .obj/cpm-wasm-native
+      - name: Verify package and install pinned browsers
+        run: |
+          python tests/cpm-wasm/verify-bundle.py dist/cpm-wasm-tools --source-commit "$GITHUB_SHA"
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps ${{ matrix.browser }}
+      - name: Compile and boot in pages and workers, cancel entered loop, recover
+        timeout-minutes: 3
+        run: >-
+          timeout --signal=TERM --kill-after=5s 150s
+          python tests/cpm-wasm/qualify-browser.py
+          --bundle dist/cpm-wasm-tools --board .obj/bw-board
+          --manifest .obj/cpm-wasm-native/manifest.json
+          --browser ${{ matrix.browser }} --output .obj/cpm-wasm-browser.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cowgol-cpm-browser-${{ matrix.browser }}
+          path: .obj/cpm-wasm-browser.json
+          if-no-files-found: warn

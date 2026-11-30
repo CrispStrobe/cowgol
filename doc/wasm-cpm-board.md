@@ -1,0 +1,225 @@
+# Portable CP/M compilation and the existing Brickwright Z80 machine
+
+`compileCowgolCpm` compiles Cowgol source to a complete native CP/M COM image
+inside Node, a browser page, or a dedicated worker. The same package provides
+`runCowgolCpm`, which loads that COM through `bw-board`'s existing bootable
+CP/M system. No compiler service is involved in either operation.
+
+The frontend, target backend, linker and assembler run as WebAssembly. The
+resulting COM contains Z80 or 8080 instructions and executes on the existing
+JavaScript Z80 core. A COM image is not an application WASM module.
+
+This promotes the native CP/M stage selection already implemented by
+Brickwright's offline compiler into a reusable package owned by Cowgol. It
+rebuilds the current source compiler instead of reusing Brickwright's older
+compiler payload. The source attribution is retained in
+[`COPYING.brickwright`](../rt/cpm-wasm/COPYING.brickwright).
+
+## Build the package
+
+Requirements: Python 3, GNU Make, Ninja, C/C++, Lua, Flex, Bison, gpp, moreutils
+(`chronic`) and Emscripten. CI pins **Emscripten 3.1.64**.
+
+```sh
+python3 scripts/build-cpm-wasm-tools.py --output-dir dist/cpm-wasm-tools
+python3 tests/cpm-wasm/verify-bundle.py dist/cpm-wasm-tools
+```
+
+`--emcc`, `--emxx`, `--emscripten-root`, `--make`, and `--jobs` select build
+tools. `--memory-size` and `--stack-size` select fixed per-tool linear memory
+and stack sizes; defaults are **64 MiB** and **1 MiB**. The compiled program
+still has the CP/M machine's 64 KiB address space and native stack/workspace
+contract.
+
+The builder copies its source inputs, regenerates native tools in that
+snapshot, compiles the generated C and zmac sources to WASM, and finishes all
+payloads before replacing existing files. A failed build preserves the previous
+package. Destination preflight rejects directory conflicts and aliases of
+source or notice files. Individual replacements are atomic; the complete
+directory is not a crash-atomic transaction.
+
+The package contains six ES-module/WASM pairs (`cowfe-16bit`, `cowbe-z80`,
+`cowbe-8080`, `cowlink-ncpmz`, `cowlink-ncpm`, `zmac`), `cowgol-cpm.mjs`,
+`board-host.mjs`, runtime headers/objects in `runtime.json`, component notices,
+a prepared-input source archive, and a manifest. Its manifest records the
+source revision, dirty/change flags, original-input hashes, generated-input
+hashes, and every payload's size and SHA-256.
+
+The machine modules and CP/M/BIOS images are explicit caller inputs. The
+repository's existing 23 catalog targets remain unchanged; this package has
+its own builder and workflow.
+
+## Compile in a browser or worker
+
+Serve the package files together:
+
+```js
+import { compileCowgolCpm } from './cpm-wasm-tools/cowgol-cpm.mjs';
+
+const compiled = await compileCowgolCpm(
+  'include "cowgol.coh"; print("Hello from Cowgol!\\n");',
+  { target: 'cpmz80' }
+);
+console.log(compiled.com, compiled.memory);
+```
+
+Tool modules load their adjacent WASM files; the adapter fetches adjacent
+`runtime.json`. An asset manager can supply `runtime` and `loadWasm(name)`.
+Loading is asynchronous; tool execution is synchronous. Use a dedicated worker
+for responsive UI, and terminate that worker for cancellation. A timer on the
+executing thread cannot interrupt the compiler or CPU loop. Start a fresh
+worker for the next request.
+
+### Compiler options and result
+
+| Option | Contract |
+| --- | --- |
+| `target` | `cpmz80` (default) or `cpm8080`. The latter produces 8080-compatible code; qualification uses the existing Z80 CPU. |
+| `filename` | Canonical relative project path, default `program.cow`. |
+| `files` | Extra project paths mapped to strings or `Uint8Array` bytes. The main filename cannot also appear here. |
+| `includeDirs` | Relative project directories, searched in caller order after the main source directory. |
+| `runtime` | Parsed package `runtime.json`; fetched beside the adapter when omitted. |
+| `loadWasm(name)` | Optional synchronous/asynchronous provider of tool bytes; names match the six tool basenames. |
+| `tpaEnd` | Exclusive transient-area ceiling, default `0xe400`, range `0x200..0xff00`. It must fit the consuming machine. |
+| `maxOutputBytes` | Combined diagnostic stdout/stderr limit across compilation; default 16 MiB. |
+| `maxArtifactBytes` | Maximum size of each intermediate file; default 16 MiB. |
+
+Include precedence is main source directory, explicit include directories,
+project root, target runtime, common runtime. Source-local headers can override
+bundled headers. Normal local compiler features, including inline target
+assembly, remain available; the hosted service's header whitelist is not
+imposed on this local API.
+
+Supplied options, project bytes and runtime files are copied before the first
+asynchronous wait. Loader bytes are copied on receipt. Each stage has fresh
+memory and MEMFS, with `/work` inputs and `/out` intermediates. Only named
+outputs cross stage boundaries. No native filesystem is mounted.
+
+The result contains `com`, `assembly`, `listing`, `target`, `memory`, and
+per-stage `diagnostics` records (`stage`, `status`, `stdout`, `stderr`).
+`CowgolCpmCompileError` identifies the producing stage on failure; the output
+limit uses `CowgolCpmOutputLimitError`. Loader failures propagate to the caller.
+A nonzero tool status or missing/empty intermediate cannot return a successful
+artifact. Guest compiler failures do not change Node's process exit code.
+
+The adapter validates complete loaded COM size, startup SP, zmac's unique
+`TOP`, the native linker's 128-byte stack/workspace layout, and eight bytes for
+the allocator header below the TPA ceiling. Like `compile-retro.py`, it accepts
+unused assembler bytes after `TOP` while rejecting truncated live code.
+
+## Compile and execute in Node
+
+This example assumes a `bw-board` checkout beside the script:
+
+```js
+import { readFile, writeFile } from 'node:fs/promises';
+import { compileCowgolCpm } from './dist/cpm-wasm-tools/cowgol-cpm.mjs';
+import { runCowgolCpm } from './dist/cpm-wasm-tools/board-host.mjs';
+import { Z80Machine, CPM64K } from './bw-board/src/z80-machine.js';
+import { createCpmSystem } from './bw-board/src/cpm-system.js';
+
+const bundle = new URL('./dist/cpm-wasm-tools/', import.meta.url);
+const runtime = JSON.parse(await readFile(new URL('runtime.json', bundle), 'utf8'));
+const compiled = await compileCowgolCpm(
+  'include "cowgol.coh"; print("Hello, CP/M!\\n");',
+  {
+    target: 'cpm8080', runtime,
+    loadWasm: name => readFile(new URL(name + '.wasm', bundle)),
+  }
+);
+await writeFile('program.com', compiled.com);
+
+const result = runCowgolCpm(compiled.com, {
+  createCpmSystem, Z80Machine, CPM64K,
+  ccpBdos: await readFile(new URL('./bw-board/roms/cpm/cpm22-64k.bin', import.meta.url)),
+  bios: await readFile(new URL('./bw-board/roms/cpm/bios.bin', import.meta.url)),
+  stdin: '', argv: [], files: {},
+});
+process.stdout.write(result.programStdout);
+console.log('Completed CP/M warm boot:', result.completed);
+```
+
+### Existing-machine options and result
+
+`runCowgolCpm(com, options)` constructs a fresh machine/disk. The caller supplies
+`createCpmSystem`, `Z80Machine`, `CPM64K`, `ccpBdos`, and `bios`. Other options:
+
+| Option | Contract |
+| --- | --- |
+| `programName` | ASCII 8.3 COM filename, default `COWGOL.COM`; cannot shadow a CCP builtin. |
+| `argv` | Printable ASCII command arguments. The complete command, including the program name, must fit the CCP's 127-byte input buffer. |
+| `stdin` | Buffered string or bytes, queued only after the loader enters the guest; maximum 1 MiB. |
+| `files` | Object or `Map` of drive-A filenames to strings or bytes. Duplicate canonical names and disk/directory overflow are rejected. |
+| `maxSteps` | Shared cold-boot/loading/guest/warm-boot budget; default 100 million CPU steps. |
+| `maxOutputBytes` | Complete console transcript limit; default 16 MiB. |
+| `onOutput(byte)` | Synchronous observer of each unsigned console byte; exceptions propagate and thenables are rejected. |
+
+Completion requires guest entry at `0x0100`, a subsequent BIOS warm boot, then
+idle BIOS console input. The adapter decodes the supplied BIOS jump table;
+printing `A>` cannot fake completion. Unused guest input is drained at warm
+boot so it cannot become a second shell command.
+
+The result reports `completed`, `reason`, `guestStarted`, `warmBooted`, total
+and guest step counts, input consumption, the actual command tail, full raw
+`stdout`, guest-only `programStdout`, and an independent complete `disk`
+snapshot. `programStdout` includes guest-requested input echo. Disk padding,
+extents and empty-file representation retain the existing `bw-board`/CP/M
+behavior; original file lengths before 128-byte record padding are not inferred.
+The supplied BIOS's console-input routine uses CP/M's seven-bit character
+behavior; high input bits are not preserved as a transparent binary stream.
+
+CP/M warm boot supplies no numeric application exit code. Application checks
+must inspect output and files as appropriate. `CowgolCpmRunError` identifies
+step/output exhaustion, CPU halt, failed program entry or a machine-ABI
+mismatch, with the observed phase and output. Hardware execution is not claimed.
+
+## Qualification and reconstruction
+
+The [workflow](../.github/workflows/wasm-cpm-board.yml) builds one package and
+tests that payload with Node on Linux, Windows and macOS and with Chromium,
+Firefox and WebKit pages/workers. Native references compile the same sources
+with `compile-retro.py`; each portable COM must match byte for byte before
+executing. Machine and source identities are preserved in JSON receipts.
+
+The fixtures cover arithmetic, arrays/pointers, source/explicit include
+precedence, command input and real BDOS disk writes. Additional checks cover
+failed-build recovery, concurrency, mutation during asset loading, output
+bounds, fake-prompt loops, entered-guest cancellation, parent responsiveness
+and fresh-worker recovery. The disk oracle independently reads directory
+extents and records from the resulting disk.
+
+```sh
+BW_BOARD_ROOT=/path/to/bw-board node --test \
+  tests/cpm-wasm/test_compiler_host.mjs tests/cpm-wasm/test_board_host.mjs
+python3 tests/test_cpm_wasm_tools_build.py -v
+python3 tests/cpm-wasm/prepare-native.py --board /path/to/bw-board
+node tests/cpm-wasm/qualify-node.mjs dist/cpm-wasm-tools /path/to/bw-board \
+  .obj/cpm-wasm-native/manifest.json .obj/cpm-wasm-node.json
+python3 tests/cpm-wasm/qualify-browser.py --bundle dist/cpm-wasm-tools \
+  --board /path/to/bw-board --manifest .obj/cpm-wasm-native/manifest.json \
+  --browser chromium --output .obj/cpm-wasm-chromium.json
+```
+
+Extract `sources.tar.gz` in a fresh directory, enter `cowgol-cpm-wasm-inputs`,
+and run `python3 rebuild.py --emcc /path/to/emcc --emxx /path/to/em++ -o ../payload`.
+The standalone rebuilder requires a new or empty output directory. Failed
+reconstruction can leave partial files in that directory; the main package
+builder provides the staged replacement of an existing package.
+The archive contains exact prepared C/C++ inputs, not the full original
+Cowgol repository. Native source regeneration uses the pinned checkout and the
+main builder. Original build-source hashes and prepared-input hashes are
+separate manifest fields. Observed results belong to the exact producer in
+their receipts; workflow configuration alone is not evidence of a pass.
+
+## Component boundaries and following work
+
+Cowgol sources retain BSD-2-Clause; the adapted Brickwright pipeline retains
+BSD-3-Clause. zmac's historical notice is included unchanged and must not be
+relabeled as an unqualified BSD/MIT grant. Emscripten runtime components and
+the existing machine/OS assets retain their own notices.
+
+The GPL Z80Ex package remains an optional reference executor. This route uses
+the existing `bw-board` Z80 machine and real CP/M loader. Browser-only Cowgol
+source to an application WASM module still needs a C-to-WASM compiler.
+Updating Brickwright's currently pinned offline payload remains a consumer
+integration increment after publishing and qualifying this reusable package.

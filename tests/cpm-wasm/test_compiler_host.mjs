@@ -1,0 +1,431 @@
+// Boundary tests use instrumented tool factories; real compilation/execution
+// qualification lives alongside this file and exercises the built WASM tools.
+import assert from 'node:assert/strict';
+import { after, beforeEach, test } from 'node:test';
+import { copyFile, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const tools = ['cowfe-16bit', 'cowbe-z80', 'cowbe-8080', 'cowlink-ncpmz', 'cowlink-ncpm', 'zmac'];
+const temporary = await mkdtemp(path.join(tmpdir(), 'cowgol-cpm-host-test-'));
+after(() => rm(temporary, { recursive: true, force: true }));
+await copyFile(new URL('../../rt/cpm-wasm/compiler-host.mjs', import.meta.url), path.join(temporary, 'compiler-host.mjs'));
+// Each real static import is replaced in a temporary copy, not in the source
+// module or its public API. The factories expose fresh, deliberately borrowing
+// MEMFS-like objects so ownership and stage-error boundaries are observable.
+await writeFile(path.join(temporary, 'fake.mjs'), `
+const encoder = new TextEncoder();
+const decoder = new TextDecoder();
+export const state = {};
+export function reset() { Object.assign(state, {instances: [], onInit: null, onRun: null, onFlush: null}); }
+reset();
+class MemoryFS {
+  constructor(settings) {
+    this.files = new Map(); this.directories = new Set(['/']); this.cwd = '/'; this.reads = [];
+    this.streams = new Map([1, 2].map(fd => [fd, {stream_ops: {write(_s, buffer, offset, length) {
+      for (let i = 0; i < length; i++) settings[fd === 1 ? 'stdout' : 'stderr'](buffer[offset + i]);
+      return length;
+    }}}]));
+  }
+  mkdirTree(directory) {
+    const parts = directory.split('/').filter(Boolean); let parent = '';
+    for (const part of parts) { parent += '/' + part; if (this.files.has(parent)) throw new Error('not a directory'); this.directories.add(parent); }
+  }
+  writeFile(name, bytes) { if (this.directories.has(name)) throw new Error('is a directory'); this.files.set(name, typeof bytes === 'string' ? encoder.encode(bytes) : bytes); }
+  readFile(name) { this.reads.push(name); if (!this.files.has(name)) throw new Error('missing ' + name); return this.files.get(name); }
+  stat(name) { if (!this.files.has(name)) throw new Error('missing ' + name); return {mode: 0o100666, size: this.files.get(name).length}; }
+  isFile(mode) { return (mode & 0o170000) === 0o100000; }
+  getStream(fd) { return this.streams.get(fd); }
+  chdir(directory) { if (!this.directories.has(directory)) throw new Error('missing cwd'); this.cwd = directory; }
+}
+export async function factory(name, settings) {
+  const FS = new MemoryFS(settings);
+  const tool = {name, settings, FS, args: null, flushes: 0};
+  tool.emit = (stream, contents) => {
+    const bytes = typeof contents === 'string' ? encoder.encode(contents) : contents;
+    const target = FS.getStream(stream === 'stdout' ? 1 : 2);
+    return target.stream_ops.write(target, bytes, 0, bytes.length);
+  };
+  tool.defaultRun = () => {
+    if (name === 'cowfe-16bit') FS.writeFile('/out/program.cob', FS.readFile(tool.args.at(-2)).slice());
+    else if (name.startsWith('cowbe-')) FS.writeFile('/out/program.coo', FS.readFile('/out/program.cob').slice());
+    else if (name.startsWith('cowlink-')) {
+      const source = Buffer.from(FS.readFile('/out/program.coo')).toString('base64');
+      FS.writeFile('/out/program.asm', 'TOP:\\nws equ TOP+128\\nLOMEM equ ws+8\\n# source:' + source + '\\n');
+    } else {
+      const assembly = decoder.decode(FS.readFile('/out/program.asm'));
+      const source = Buffer.from(/# source:(.*)/.exec(assembly)?.[1] || '', 'base64');
+      FS.writeFile('/out/program.cim', Uint8Array.of(0x31, 0x84, 1, source[0] || 0));
+      tool.emit('stdout', 'TOP 0104\\r\\n');
+      return 0;
+    }
+    tool.emit('stdout', name + '\\n');
+    return 0;
+  };
+  const module = {FS, callMain(args) { tool.args = args; return state.onRun ? state.onRun(tool) : tool.defaultRun(); },
+    _fflush() { tool.flushes++; return state.onFlush ? state.onFlush(tool) : 0; }};
+  tool.module = module;
+  state.instances.push(tool);
+  if (state.onInit) await state.onInit(tool);
+  return module;
+}
+`);
+for (const name of tools) {
+  await writeFile(path.join(temporary, name + '.mjs'),
+    `import {factory} from './fake.mjs'; export default settings => factory('${name}', settings);\n`);
+}
+const { state, reset } = await import(pathToFileURL(path.join(temporary, 'fake.mjs')));
+const { compileCowgolCpm, CowgolCpmCompileError, CowgolCpmOutputLimitError } =
+  await import(pathToFileURL(path.join(temporary, 'compiler-host.mjs')));
+beforeEach(reset);
+const encoder = new TextEncoder();
+const decode = bytes => new TextDecoder().decode(bytes);
+const base64 = value => ({ encoding: 'base64', content: Buffer.from(value).toString('base64') });
+function runtime() {
+  return { schemaVersion: 1, backend: 'cowgol-native-cpm', files: {
+    '/cowgol/rt/cpm/cowgol.coo': base64('runtime-8080'),
+    '/cowgol/rt/cpmz/cowgol.coo': base64('runtime-z80'),
+    '/cowgol/rt/common.coh': base64('common'),
+  } };
+}
+const compile = (source = 'A', options = {}) => compileCowgolCpm(source, { runtime: runtime(), ...options });
+const expectedStages = ['cowfe-16bit', 'cowbe-z80', 'cowlink-ncpmz', 'zmac'];
+const deferred = () => { let resolve, reject; const promise = new Promise((yes, no) => { resolve = yes; reject = no; }); return { promise, resolve, reject }; };
+
+test('both native target pipelines return owned COM bytes and validated memory', async () => {
+  for (const target of ['cpmz80', 'cpm8080']) {
+    reset();
+    const previous = process.exitCode;
+    const result = await compile('A', { target });
+    assert.equal(process.exitCode, previous);
+    assert.deepEqual(result.com, Uint8Array.of(0x31, 0x84, 1, 65));
+    assert.deepEqual(result.memory, { loadAddress: 0x100, entryAddress: 0x100, stackBytes: 128,
+      workspaceEnd: 0x18c, tpaEnd: 0xe400 });
+    assert.equal(result.target, target);
+    assert.equal(result.listing, 'TOP 0104\r\n');
+    assert.equal(result.diagnostics.length, 4);
+    assert(result.diagnostics.every(item => item.status === 0 && item.stderr === ''));
+    assert.equal(state.instances.at(-1).args[3], target === 'cpmz80' ? '-z' : '-8');
+    assert(state.instances.every(instance => instance.settings.noInitialRun === true && instance.flushes === 1));
+    const stored = state.instances.at(-1).FS.files.get('/out/program.cim');
+    result.com.fill(0);
+    assert.equal(stored[0], 0x31, 'returned output must not borrow a module buffer');
+  }
+});
+
+test('source directory, ordered includes, root and runtime have deterministic precedence', async () => {
+  await compile('A', { filename: 'src/main.cow', includeDirs: ['inc/first', 'inc/second'],
+    files: { 'src/value.coh': 'source', 'value.coh': 'root', 'inc/first/value.coh': 'first' } });
+  const first = state.instances[0];
+  assert.equal(first.FS.cwd, '/work/src');
+  assert.deepEqual(first.args, ['-I/cowgol/rt/', '-I/cowgol/rt/cpmz/', '-I/work/',
+    '-I/work/inc/second/', '-I/work/inc/first/', '-I/work/src/', '/work/src/main.cow', '/out/program.cob']);
+  assert.equal(decode(first.FS.files.get('/work/src/value.coh')), 'source');
+});
+
+test('project names cannot collide with internal outputs, while local runtime shadows are allowed', async () => {
+  await compile('A', { filename: 'program.cob', files: { 'program.coo/notes.txt': 'notes', 'cowgol.coh': 'local header' } });
+  assert(state.instances[0].FS.files.has('/work/program.cob'));
+  assert(state.instances[0].FS.files.has('/out/program.cob'));
+  assert.equal(decode(state.instances[0].FS.files.get('/work/cowgol.coh')), 'local header');
+});
+
+test('all request inputs are snapshotted before an asynchronous loader can yield', async () => {
+  const gate = deferred();
+  const file = Uint8Array.of(1, 2, 3);
+  const rt = runtime();
+  const loaded = [];
+  const options = { target: 'cpmz80', filename: 'src/main.cow', files: { 'inc/value.coh': file },
+    includeDirs: ['inc'], runtime: rt, tpaEnd: 0xe400,
+    loadWasm: name => { loaded.push(name); return loaded.length === 1 ? gate.promise : Uint8Array.of(0); } };
+  const pending = compileCowgolCpm('A', options);
+  file.fill(9);
+  options.files['new.coh'] = 'new';
+  options.filename = 'other.cow'; options.target = 'cpm8080'; options.includeDirs[0] = 'elsewhere';
+  options.tpaEnd = 0x200; options.loadWasm = () => { throw new Error('mutated loader'); };
+  rt.files['/cowgol/rt/cpmz/cowgol.coo'].content = base64('mutated').content;
+  gate.resolve(Uint8Array.of(0));
+  const result = await pending;
+  assert.equal(result.target, 'cpmz80');
+  assert.equal(result.memory.tpaEnd, 0xe400);
+  assert.deepEqual(loaded, expectedStages);
+  const first = state.instances[0];
+  assert.deepEqual(first.FS.files.get('/work/inc/value.coh'), Uint8Array.of(1, 2, 3));
+  assert(!first.FS.files.has('/work/new.coh'));
+  assert(first.args.includes('-I/work/inc/'));
+  assert.equal(decode(first.FS.files.get('/cowgol/rt/cpmz/cowgol.coo')), 'runtime-z80');
+});
+
+test('synchronous and asynchronous loader views are copied with their byte offsets', async () => {
+  const buffer = Uint8Array.of(90, 1, 2, 3, 90);
+  const view = new DataView(buffer.buffer, 1, 3);
+  const pending = compile('A', { loadWasm: name => name === 'cowfe-16bit' ? view : Uint8Array.of(0) });
+  buffer.fill(8);
+  await pending;
+  assert.deepEqual(state.instances[0].settings.wasmBinary, Uint8Array.of(1, 2, 3));
+  reset();
+  const entered = deferred(), gate = deferred();
+  state.onInit = async tool => { if (tool.name === 'cowfe-16bit') { entered.resolve(); await gate.promise; } };
+  const bytes = Uint8Array.of(4, 5, 6);
+  const later = compile('A', { loadWasm: async () => bytes });
+  await entered.promise;
+  bytes.fill(7);
+  gate.resolve();
+  await later;
+  assert.deepEqual(state.instances[0].settings.wasmBinary, Uint8Array.of(4, 5, 6));
+});
+
+test('runtime and intermediate buffers stay independent between tool instances', async () => {
+  state.onRun = tool => {
+    assert.equal(decode(tool.FS.files.get('/cowgol/rt/cpmz/cowgol.coo')), 'runtime-z80');
+    const status = tool.defaultRun();
+    tool.FS.files.get('/cowgol/rt/cpmz/cowgol.coo').fill(0);
+    return status;
+  };
+  await compile('A', { files: { 'private.coh': 'project' } });
+  assert(state.instances[0].FS.files.has('/work/private.coh'));
+  for (const later of state.instances.slice(1)) assert(!later.FS.files.has('/work/private.coh'));
+  assert(!state.instances[2].FS.files.has('/out/program.cob'));
+  assert(!state.instances[3].FS.files.has('/out/program.coo'));
+});
+
+test('failed and successful concurrent calls share neither compiler state nor results', async () => {
+  state.onRun = tool => {
+    const status = tool.defaultRun();
+    return tool.name === 'cowfe-16bit' && decode(tool.FS.files.get(tool.args.at(-2))) === 'B' ? 17 : status;
+  };
+  const results = await Promise.allSettled([compile('A'), compile('B'), compile('C')]);
+  assert.deepEqual(results.map(result => result.status), ['fulfilled', 'rejected', 'fulfilled']);
+  assert.equal(results[0].value.com[3], 65);
+  assert.equal(results[1].reason.status, 17);
+  assert.equal(results[2].value.com[3], 67);
+  assert.equal((await compile('D')).com[3], 68);
+  assert.equal(new Set(state.instances.map(instance => instance.FS)).size, state.instances.length);
+});
+
+test('every nonzero stage fails even when it leaves a plausible output behind', async () => {
+  for (const stage of expectedStages) {
+    reset();
+    state.onRun = tool => { const status = tool.defaultRun(); return tool.name === stage ? 23 : status; };
+    await assert.rejects(compile(), error => error instanceof CowgolCpmCompileError &&
+      error.stage === stage && error.status === 23 && error.diagnostics.at(-1).stage === stage);
+    assert.equal(state.instances.length, expectedStages.indexOf(stage) + 1);
+  }
+});
+
+test('a missing or empty output is rejected by the producing stage', async () => {
+  const outputs = ['/out/program.cob', '/out/program.coo', '/out/program.asm', '/out/program.cim'];
+  for (const empty of [false, true]) for (const [index, stage] of expectedStages.entries()) {
+    reset();
+    state.onRun = tool => {
+      const status = tool.defaultRun();
+      if (tool.name === stage) {
+        if (empty) tool.FS.files.set(outputs[index], new Uint8Array());
+        else tool.FS.files.delete(outputs[index]);
+      }
+      return status;
+    };
+    await assert.rejects(compile(), error => error.stage === stage && error.status === 0 && /invalid output/.test(error.message));
+    assert.equal(state.instances.length, index + 1);
+  }
+});
+
+test('invalid falsy and noninteger statuses cannot pass as successful tools', async () => {
+  for (const status of [undefined, NaN, false, '0', -1, 0.1, 0x100000000]) {
+    reset();
+    state.onRun = tool => { tool.defaultRun(); return status; };
+    await assert.rejects(compile(), error => error.stage === 'cowfe-16bit' && /valid exit status/.test(error.message));
+    assert.equal(state.instances.length, 1);
+  }
+});
+
+test('arbitrary exceptions with status properties remain failures with their original cause', async () => {
+  for (const cause of [null, undefined, 'unwind', { status: 0 }, Object.assign(new Error('host'), { status: 0 })]) {
+    state.onRun = () => { throw cause; };
+    await assert.rejects(compile(), error => error instanceof CowgolCpmCompileError && error.stage === 'cowfe-16bit' &&
+      error.status === null && Object.hasOwn(error, 'cause') && error.cause === cause);
+  }
+  state.onRun = null;
+  assert.equal((await compile()).com[0], 0x31);
+});
+
+test('loader errors propagate unchanged, and invalid loader results fail before instantiation', async () => {
+  for (const failure of [null, undefined, 'unwind', { status: 0 }, new Error('load failure')]) {
+    let caught = false;
+    try { await compile('A', { loadWasm: async () => { throw failure; } }); }
+    catch (error) { caught = true; assert.equal(error, failure); }
+    assert(caught);
+  }
+  for (const value of [undefined, null, 'bytes', [0, 1]]) {
+    await assert.rejects(compile('A', { loadWasm: () => value }), /ArrayBuffer or byte view/);
+  }
+  assert.equal(state.instances.length, 0);
+});
+
+test('the combined diagnostic budget stops emission and does not poison the next compile', async () => {
+  let reached = false;
+  state.onRun = tool => {
+    tool.emit('stdout', new Uint8Array(10));
+    tool.emit('stderr', new Uint8Array(11));
+    reached = true;
+    return tool.defaultRun();
+  };
+  await assert.rejects(compile('A', { maxOutputBytes: 20 }), error => error instanceof CowgolCpmOutputLimitError &&
+    error.stage === 'cowfe-16bit' && error.limit === 20 && error.diagnostics[0].stdout.length === 10);
+  assert.equal(reached, false);
+  state.onRun = null;
+  assert.equal((await compile()).com[0], 0x31);
+});
+
+test('diagnostic limits apply across stages and accept the exact byte boundary', async () => {
+  const baseline = await compile();
+  const length = baseline.diagnostics.reduce((sum, item) => sum + encoder.encode(item.stdout + item.stderr).length, 0);
+  assert.equal((await compile('A', { maxOutputBytes: length })).com[0], 0x31);
+  await assert.rejects(compile('A', { maxOutputBytes: length - 1 }), error => error instanceof CowgolCpmOutputLimitError && error.stage === 'zmac');
+});
+
+test('output-limit failures swallowed by a guest still reject at the host boundary', async () => {
+  state.onRun = tool => {
+    try { tool.emit('stdout', new Uint8Array(21)); } catch { /* emulate a guest EIO handler */ }
+    return 0;
+  };
+  await assert.rejects(compile('A', { maxOutputBytes: 20 }), CowgolCpmOutputLimitError);
+});
+
+test('libc buffering is flushed before the assembler listing is read', async () => {
+  state.onRun = tool => {
+    if (tool.name !== 'zmac') return tool.defaultRun();
+    tool.FS.writeFile('/out/program.cim', Uint8Array.of(0x31, 0x84, 1, 65));
+    return 0;
+  };
+  state.onFlush = tool => { if (tool.name === 'zmac') tool.emit('stdout', 'TOP 0104\n'); return 0; };
+  assert.equal((await compile()).listing, 'TOP 0104\n');
+  state.onFlush = () => 1;
+  await assert.rejects(compile(), error => error.stage === 'cowfe-16bit' && /flush/.test(error.cause.message));
+});
+
+test('oversized intermediates are refused before their bytes are read', async () => {
+  state.onRun = tool => {
+    if (tool.name === 'cowfe-16bit') { tool.FS.writeFile('/out/program.cob', new Uint8Array(33)); return 0; }
+    return tool.defaultRun();
+  };
+  await assert.rejects(compile('A', { maxArtifactBytes: 32 }), error => error.stage === 'cowfe-16bit' && /maxArtifactBytes/.test(error.message));
+  assert(!state.instances[0].FS.reads.includes('/out/program.cob'));
+});
+
+test('malformed assembly encoding fails before the assembler is invoked', async () => {
+  state.onRun = tool => {
+    const status = tool.defaultRun();
+    if (tool.name === 'cowlink-ncpmz') tool.FS.writeFile('/out/program.asm', Uint8Array.of(0xff));
+    return status;
+  };
+  await assert.rejects(compile(), error => error.stage === 'cowlink-ncpmz' && /UTF-8/.test(error.message));
+  assert.equal(state.instances.length, 3);
+});
+
+function layoutOverrides({ assembly, com, listing } = {}) {
+  state.onRun = tool => {
+    if (tool.name === 'zmac') {
+      tool.FS.writeFile('/out/program.cim', com || Uint8Array.of(0x31, 0x84, 1, 65));
+      tool.emit('stdout', listing === undefined ? 'TOP 0104\n' : listing);
+      return 0;
+    }
+    const status = tool.defaultRun();
+    if (tool.name === 'cowlink-ncpmz' && assembly !== undefined) tool.FS.writeFile('/out/program.asm', assembly);
+    return status;
+  };
+}
+
+test('native layout permits a dead assembler tail and preserves the heap-header margin', async () => {
+  layoutOverrides({ com: Uint8Array.of(0x31, 0x84, 1, 65, 0xaa, 0xbb) });
+  assert.equal((await compile()).memory.workspaceEnd, 0x18c);
+  layoutOverrides({ assembly: 'ws equ TOP+128\nLOMEM equ ws+116\n' });
+  assert.equal((await compile('A', { tpaEnd: 0x200 })).memory.workspaceEnd, 0x1f8);
+  layoutOverrides({ assembly: 'ws equ TOP+128\nLOMEM equ ws+117\n' });
+  await assert.rejects(compile('A', { tpaEnd: 0x200 }), error => error.stage === 'validate-cpm' && /workspace/.test(error.message));
+});
+
+test('TOP, startup SP, complete image, and unique workspace layout are cross-checked', async () => {
+  const invalid = [
+    { listing: '' }, { listing: 'TOP 0104\nTOP 0104\n' },
+    { listing: 'TOP 0105\n' }, { listing: 'TOP 0102\n' },
+    { com: Uint8Array.of(0x31, 0x84, 1) },
+    { com: Uint8Array.of(0, 0x84, 1, 65) },
+    { com: Uint8Array.of(0x31, 0x85, 1, 65) },
+    { assembly: 'ws equ TOP+127\nLOMEM equ ws+8\n' },
+    { assembly: 'ws equ TOP+128\nLOMEM equ ws+8\nws equ TOP+128\nLOMEM equ ws+8\n' },
+    { assembly: 'ws equ TOP+128\nLOMEM equ ws+999999999999999999999\n' },
+  ];
+  for (const fixture of invalid) {
+    layoutOverrides(fixture);
+    await assert.rejects(compile(), error => error.stage === 'validate-cpm' && error.status === 0);
+  }
+});
+
+test('invalid API values and canonical-path conflicts reject before loading tools', async () => {
+  for (const options of [null, [], 1, 'options']) await assert.rejects(compileCowgolCpm('A', options), TypeError);
+  for (const source of [null, undefined, 1, Uint8Array.of(1), 'a\0b']) {
+    await assert.rejects(compileCowgolCpm(source, { runtime: runtime() }), TypeError);
+  }
+  for (const target of ['__proto__', 'constructor', 'toString', '', 'z80-cpm', null]) {
+    await assert.rejects(compile('A', { target }), /unsupported/);
+  }
+  for (const filename of ['', '/root.cow', '../x', 'a/../x', 'a/./x', 'a//x', 'a\\x', 'a\0x']) {
+    await assert.rejects(compile('A', { filename }), /canonical relative/);
+    await assert.rejects(compile('A', { files: { [filename]: 'a' } }), /canonical relative/);
+    await assert.rejects(compile('A', { includeDirs: [filename] }), /canonical relative/);
+  }
+  for (const files of [null, [], { 'x.coh': 1 }, { 'x.coh': new ArrayBuffer(1) },
+    { 'program.cow': 'duplicate' }, { a: '', 'a-b': '', 'a/x': '' }]) await assert.rejects(compile('A', { files }), TypeError);
+  await assert.rejects(compile('A', { files: { inc: 'file' }, includeDirs: ['inc/nested'] }), /include directory/);
+  await assert.rejects(compile('A', { includeDirs: 'inc' }), /array/);
+  await assert.rejects(compile('A', { loadWasm: 1 }), /function/);
+  for (const value of [0, -1, 1.5, NaN, Infinity, '12', Number.MAX_SAFE_INTEGER + 1]) {
+    await assert.rejects(compile('A', { maxOutputBytes: value }), RangeError);
+    await assert.rejects(compile('A', { maxArtifactBytes: value }), RangeError);
+  }
+  for (const value of [0x1ff, 0xff01, NaN, '58368']) await assert.rejects(compile('A', { tpaEnd: value }), RangeError);
+  assert.equal(state.instances.length, 0);
+});
+
+test('runtime metadata, paths, encoded contents and the selected runtime object are validated', async () => {
+  const invalid = [null, {}, { ...runtime(), schemaVersion: 2 }, { ...runtime(), backend: 'other' },
+    { ...runtime(), files: [] }, { ...runtime(), files: {} }];
+  for (const path of ['/elsewhere/x', '/cowgol/rt/../x', '/cowgol/rt//x', '/cowgol/rt/x\\y', '/cowgol/rt/x\0y']) {
+    invalid.push({ ...runtime(), files: { [path]: base64('x') } });
+  }
+  for (const entry of [null, 'text', { encoding: 'utf8', content: 'text' },
+    { encoding: 'base64', content: '?' }, { encoding: 'base64', content: 'AB==' }]) {
+    invalid.push({ ...runtime(), files: { '/cowgol/rt/x': entry } });
+  }
+  invalid.push({ ...runtime(), files: { '/cowgol/rt/a': base64('x'), '/cowgol/rt/a-b': base64('x'), '/cowgol/rt/a/x': base64('x') } });
+  for (const rt of invalid) await assert.rejects(compile('A', { runtime: rt }), TypeError);
+  assert.equal(state.instances.length, 0);
+});
+
+test('default runtime fetch starts only after project snapshots and checks HTTP failures', async () => {
+  const savedFetch = globalThis.fetch;
+  const gate = deferred();
+  let url;
+  try {
+    globalThis.fetch = value => { url = value; return gate.promise; };
+    const bytes = Uint8Array.of(7);
+    const pending = compileCowgolCpm('A', { files: { 'value.coh': bytes } });
+    bytes[0] = 8;
+    gate.resolve({ ok: true, json: async () => runtime() });
+    await pending;
+    assert.equal(fileURLToPath(url), path.join(temporary, 'runtime.json'));
+    assert.deepEqual(state.instances[0].FS.files.get('/work/value.coh'), Uint8Array.of(7));
+    globalThis.fetch = async () => ({ ok: false, status: 404 });
+    await assert.rejects(compileCowgolCpm('A'), /HTTP 404/);
+  } finally { globalThis.fetch = savedFetch; }
+});
+
+test('malformed factory contracts and initialization errors remain identified stage failures', async () => {
+  const cause = { status: 0 };
+  state.onInit = () => { throw cause; };
+  await assert.rejects(compile(), error => error.stage === 'cowfe-16bit' && error.status === null && error.cause === cause);
+  state.onInit = tool => { delete tool.module._fflush; };
+  await assert.rejects(compile(), error => error.stage === 'cowfe-16bit' && /_fflush/.test(error.cause.message));
+});

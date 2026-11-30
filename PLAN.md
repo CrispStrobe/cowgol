@@ -1,0 +1,47 @@
+# Cowgol development plan
+
+This plan records the next independently reviewable increments after the
+30 November 2026 WASM application-host and CP/M reference-emulator work.
+The existing target contracts remain in `doc/brickwright-targets.json` and
+the evidence policy remains in `doc/qualification.md`.
+
+## Immediate priority: portable compilation and existing machines
+
+Brickwright already compiles Cowgol to CP/M COM images in a browser worker.
+Its `scripts/build-cowgol-cpm-wasm.sh` and Cowgol WASM runtime are the starting
+point for the reusable compiler package here. `CrispStrobe/bw-board` already
+provides the Z80 CPU, bootable CP/M machine, serial console, and disk system.
+Reuse those implementations and preserve their provenance and notices.
+
+| Step | Scope | Definition of done |
+| --- | --- | --- |
+| W1 | Publish the native CP/M compiler pipeline from Cowgol | Rebuild the 16-bit frontend, Z80/8080 backends, native linkers and assembler from this checkout; package their WASM modules, runtime files, adapter and notices with source and output hashes. |
+| W2 | Expose a portable source-to-COM API | Node, browser pages and workers compile real Cowgol source without a compiler service; includes, diagnostics, failed-run recovery, fresh state and complete COM layout checks are covered. |
+| W3 | Connect to the existing `bw-board` machine | Run newly compiled 8080-compatible and Z80 COM files through the real CP/M loader on the existing Z80 core; verify console output, return to the command processor, worker responsiveness and cancellation. Machine/OS assets are explicit inputs. |
+| W4 | Preserve integration and qualification | Save incremental commits remotely; retain exact toolchain/machine identities and observed results; integrate only the qualified changes while distinguishing queued checks from passed checks. |
+
+The reference emulator in `tools/cpmemu` remains a separate optional GPL
+comparison package. It is not the application simulator. The compiler package
+must retain zmac's historical notice and the toolchain runtime notices; the
+repository's BSD license must not be presented as covering every dependency.
+
+## Following increments
+
+- Connect the shared compiler package back to Brickwright's asset and worker
+  lifecycle without changing its existing compiler-selection semantics.
+- Extend the same reusable native compiler approach to other existing machine
+  consumers, starting with DOS when its assembler/linker packaging is qualified.
+- Close browser-only source-to-application-WASM compilation separately: the
+  existing C-output compiler still needs a C-to-WASM toolchain for that route.
+- Continue corpus-driven compiler repairs and target coverage using contextual
+  build units, complete application execution, independent expected results,
+  and explicit distinctions between emulator and physical-board qualification.
+
+## Starting state
+
+Public `main` and `master`: `8c3ed56281715b31a2623ff9b67124c88010c80c`.
+Private corpus `main`: `50c6f063a6e193aeff806122e2990f0565525ef7`.
+All recent continuation branches and PRs were already integrated at inspection.
+Both existing WASM portability matrices and the latest macOS file-cache check
+have now passed. Some unrelated expanded board checks remain queued; their
+status must be refreshed in the final qualification record.
