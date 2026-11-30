@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "target": "wasm-tools",
+  "buildPath": "brickwright/wasm-tools",
+  "source": "bootstrap/cowfe-cgen.bootstrap.c",
+  "profile": "cgen-compiler",
+  "sourceCommit": "56efb2c4df4c6e33ae743f43dc359fad13f0df93",
+  "files": [
+    {
+      "path": "cowfe.mjs",
+      "size": 60806,
+      "sha256": "804c60e78e28350963bce666b7e065db01089d3d99f5f58441745e71df01dc06"
+    },
+    {
+      "path": "cowfe.wasm",
+      "size": 131498,
+      "sha256": "264281a2e046088b0740929e7ff5b0f7184c4c354547ac8b6a05c2e586e7d2b0"
+    },
+    {
+      "path": "cowbe.mjs",
+      "size": 60806,
+      "sha256": "dde3e633dd518fd1d8632709c23e29ee76bcfacb344c211583cc608c3631d115"
+    },
+    {
+      "path": "cowbe.wasm",
+      "size": 97793,
+      "sha256": "57054adbb6a26b1a8a79f03a279ca961210edb2605d8fb8c87c2e010895f7966"
+    },
+    {
+      "path": "cowlink.mjs",
+      "size": 60810,
+      "sha256": "f82155cadd05c0f3cc4d21783b1cf138e20ce97bbafa18ab8918696480a32fc1"
+    },
+    {
+      "path": "cowlink.wasm",
+      "size": 32551,
+      "sha256": "91acf7126a9df802d6e45cb5ce413c55009f6827ff03f5b2c4498e90f4c62766"
+    },
+    {
+      "path": "cowgol.mjs",
+      "size": 11954,
+      "sha256": "a5de1da6ea76c069b8eb716c8caa58c4ee8a2d0000eb39f4265ec8205933fdc4"
+    },
+    {
+      "path": "runtime.json",
+      "size": 30644,
+      "sha256": "5e9ccf952914452f972fcdb16a6da1a93298ad7533b5ed105d3b671ca31ceab4"
+    },
+    {
+      "path": "COPYING",
+      "size": 1301,
+      "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+    }
+  ]
+}

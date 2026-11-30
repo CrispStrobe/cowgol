@@ -1,0 +1,35 @@
+test_audit_witnesses_are_rejected (__main__.Cowasm8080Tests.test_audit_witnesses_are_rejected) ... ok
+test_buffered_output_failure_has_nonzero_status (__main__.Cowasm8080Tests.test_buffered_output_failure_has_nonzero_status) ... ok
+test_byte_edges_and_expressions (__main__.Cowasm8080Tests.test_byte_edges_and_expressions) ... ok
+test_defined_cyclic_layout_remains_a_convergence_error (__main__.Cowasm8080Tests.test_defined_cyclic_layout_remains_a_convergence_error) ... ok
+test_division_and_shift_errors_are_located (__main__.Cowasm8080Tests.test_division_and_shift_errors_are_located) ... ok
+test_duplicate_definitions_fail_even_at_equal_addresses_or_values (__main__.Cowasm8080Tests.test_duplicate_definitions_fail_even_at_equal_addresses_or_values) ... ok
+test_final_line_without_newline_and_comments_terminate (__main__.Cowasm8080Tests.test_final_line_without_newline_and_comments_terminate) ... ok
+test_forward_labels_and_equates_converge (__main__.Cowasm8080Tests.test_forward_labels_and_equates_converge) ... ok
+test_forward_layout_symbols_remain_valid (__main__.Cowasm8080Tests.test_forward_layout_symbols_remain_valid) ... ok
+test_forward_set_chains_and_reassignment_converge (__main__.Cowasm8080Tests.test_forward_set_chains_and_reassignment_converge) ... ok
+test_hex_digits_and_all_number_bases (__main__.Cowasm8080Tests.test_hex_digits_and_all_number_bases) ... ok
+test_labeled_end_terminates_and_checks_operands (__main__.Cowasm8080Tests.test_labeled_end_terminates_and_checks_operands) ... ok
+test_line_numbers_remain_located_after_65535_lines (__main__.Cowasm8080Tests.test_line_numbers_remain_located_after_65535_lines) ... ok
+test_metadata_rejects_non_address_symbols_before_opening_outputs (__main__.Cowasm8080Tests.test_metadata_rejects_non_address_symbols_before_opening_outputs) ... ok
+test_metadata_reports_observed_image_and_memory_symbols (__main__.Cowasm8080Tests.test_metadata_reports_observed_image_and_memory_symbols) ... ok
+test_missing_and_trailing_operands_fail (__main__.Cowasm8080Tests.test_missing_and_trailing_operands_fail) ... ok
+test_nested_conditionals_and_later_pass_errors (__main__.Cowasm8080Tests.test_nested_conditionals_and_later_pass_errors) ... ok
+test_nonconverging_equates_fail (__main__.Cowasm8080Tests.test_nonconverging_equates_fail) ... ok
+test_operator_precedence_unary_chains_and_parentheses (__main__.Cowasm8080Tests.test_operator_precedence_unary_chains_and_parentheses) ... ok
+test_origins_sizes_and_address_space_end (__main__.Cowasm8080Tests.test_origins_sizes_and_address_space_end) ... ok
+test_register_classes_and_exact_opcodes (__main__.Cowasm8080Tests.test_register_classes_and_exact_opcodes) ... ok
+test_rst_is_an_index_not_a_vector_address (__main__.Cowasm8080Tests.test_rst_is_an_index_not_a_vector_address) ... ok
+test_short_writes_fail_and_preserve_every_published_artifact (__main__.Cowasm8080Tests.test_short_writes_fail_and_preserve_every_published_artifact) ... ok
+test_skipped_operands_are_not_conditional_directives (__main__.Cowasm8080Tests.test_skipped_operands_are_not_conditional_directives) ... ok
+test_staged_driver_protects_source_aliases_and_prior_outputs (__main__.Cowasm8080Tests.test_staged_driver_protects_source_aliases_and_prior_outputs) ... ok
+test_staged_driver_publishes_all_requested_artifacts (__main__.Cowasm8080Tests.test_staged_driver_publishes_all_requested_artifacts) ... ok
+test_string_bytes_keep_case_dollars_and_escaped_quotes (__main__.Cowasm8080Tests.test_string_bytes_keep_case_dollars_and_escaped_quotes) ... ok
+test_undefined_layout_symbols_report_the_use_location (__main__.Cowasm8080Tests.test_undefined_layout_symbols_report_the_use_location) ... ok
+test_undefined_symbols_report_the_use_location (__main__.Cowasm8080Tests.test_undefined_symbols_report_the_use_location) ... ok
+test_word_edges_do_not_truncate (__main__.Cowasm8080Tests.test_word_edges_do_not_truncate) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.556s
+
+OK

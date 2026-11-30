@@ -1,0 +1,174 @@
+{
+  "sourceCommit": "56efb2c4df4c6e33ae743f43dc359fad13f0df93",
+  "sourceTree": "7fdd118badf3c9b03b5b7365b72f5abcc6e832f8",
+  "sourceDirty": false,
+  "originalInputs": 801,
+  "payloads": 27,
+  "preparedInputs": 28,
+  "reconstructedPayloads": 26,
+  "corruptionTests": 16,
+  "publicationTests": 7,
+  "assemblerTests": 30,
+  "finiteAssemblerCases": 7,
+  "nativeAssemblerHosts": [
+    {
+      "host": "cpm8080",
+      "toolBytes": 16973,
+      "toolSha256": "acbb96d2387128598ac6f22df973f6a4ea9d6e2566dfa19fc420d0437dc785d0",
+      "assembledBytes": [
+        49,
+        134,
+        1,
+        62,
+        42,
+        199
+      ],
+      "metadata": {
+        "schemaVersion": 1,
+        "architecture": "i8080",
+        "origin": 256,
+        "imageEnd": 262,
+        "imageSize": 6,
+        "initialSP": 390,
+        "symbols": {
+          "TOP": 262,
+          "WS": 390,
+          "LOMEM": 398
+        },
+        "stackBytes": 128,
+        "workspaceBytes": 8
+      },
+      "expectedInvalidOperandRejected": true,
+      "previousOutputPreserved": true,
+      "layoutDiagnostics": [
+        {
+          "id": "undefined-ds",
+          "expectedDiagnostic": "INPUT.ASM:2: error at line 2: undefined symbol: MISSING",
+          "previousOutputPreserved": true,
+          "completedThroughCpmWarmBoot": true,
+          "guestSteps": 1347583
+        },
+        {
+          "id": "undefined-org",
+          "expectedDiagnostic": "INPUT.ASM:2: error at line 2: undefined symbol: MISSING",
+          "previousOutputPreserved": true,
+          "completedThroughCpmWarmBoot": true,
+          "guestSteps": 1355487
+        },
+        {
+          "id": "undefined-if",
+          "expectedDiagnostic": "INPUT.ASM:2: error at line 2: undefined symbol: MISSING",
+          "previousOutputPreserved": true,
+          "completedThroughCpmWarmBoot": true,
+          "guestSteps": 1676959
+        },
+        {
+          "id": "cyclic-layout",
+          "expectedDiagnostic": "INPUT.ASM:4: error at line 4: assembly did not converge after 32 passes",
+          "previousOutputPreserved": true,
+          "completedThroughCpmWarmBoot": true,
+          "guestSteps": 1565253
+        }
+      ],
+      "fullDiskWriteRejected": true,
+      "validGuestSteps": 493111,
+      "invalidGuestSteps": 95128,
+      "fullDiskGuestSteps": 366264,
+      "allCompletedThroughCpmWarmBoot": true
+    },
+    {
+      "host": "cpmz80",
+      "toolBytes": 16989,
+      "toolSha256": "666c75235b1684eaa2eea775d5b96d35b44f02754105d0802f36f018fafc3220",
+      "assembledBytes": [
+        49,
+        134,
+        1,
+        62,
+        42,
+        199
+      ],
+      "metadata": {
+        "schemaVersion": 1,
+        "architecture": "i8080",
+        "origin": 256,
+        "imageEnd": 262,
+        "imageSize": 6,
+        "initialSP": 390,
+        "symbols": {
+          "TOP": 262,
+          "WS": 390,
+          "LOMEM": 398
+        },
+        "stackBytes": 128,
+        "workspaceBytes": 8
+      },
+      "expectedInvalidOperandRejected": true,
+      "previousOutputPreserved": true,
+      "layoutDiagnostics": [
+        {
+          "id": "undefined-ds",
+          "expectedDiagnostic": "INPUT.ASM:2: error at line 2: undefined symbol: MISSING",
+          "previousOutputPreserved": true,
+          "completedThroughCpmWarmBoot": true,
+          "guestSteps": 752134
+        },
+        {
+          "id": "undefined-org",
+          "expectedDiagnostic": "INPUT.ASM:2: error at line 2: undefined symbol: MISSING",
+          "previousOutputPreserved": true,
+          "completedThroughCpmWarmBoot": true,
+          "guestSteps": 760230
+        },
+        {
+          "id": "undefined-if",
+          "expectedDiagnostic": "INPUT.ASM:2: error at line 2: undefined symbol: MISSING",
+          "previousOutputPreserved": true,
+          "completedThroughCpmWarmBoot": true,
+          "guestSteps": 920518
+        },
+        {
+          "id": "cyclic-layout",
+          "expectedDiagnostic": "INPUT.ASM:4: error at line 4: assembly did not converge after 32 passes",
+          "previousOutputPreserved": true,
+          "completedThroughCpmWarmBoot": true,
+          "guestSteps": 883936
+        }
+      ],
+      "fullDiskWriteRejected": true,
+      "validGuestSteps": 253871,
+      "invalidGuestSteps": 57127,
+      "fullDiskGuestSteps": 220266,
+      "allCompletedThroughCpmWarmBoot": true
+    }
+  ],
+  "node": {
+    "schemaVersion": 1,
+    "environment": "node",
+    "version": "v22.16.0",
+    "platform": "linux",
+    "architecture": "x64",
+    "mainRuns": 19,
+    "workerRuns": 19,
+    "mainWorkerReceiptsEqual": true,
+    "parentResponsive": true,
+    "heartbeatTicks": 11,
+    "guestEnteredLoop": true,
+    "workerTerminated": true,
+    "freshWorkerPassed": true,
+    "hostExitCodePreserved": true
+  },
+  "archives": [
+    {
+      "path": "combined-cpm-package.zip",
+      "size": 902380,
+      "sha256": "e1e395f68b605dc061a527e09494806e3483ca8fd60f77ba5af141f1e429ad18"
+    },
+    {
+      "path": "native-references.zip",
+      "size": 12849,
+      "sha256": "d65d5cda833de76c676402edac6fece09dd230ee5d38580920cb6c241b105383"
+    }
+  ],
+  "scope": "Supplementary combined-source Linux Node/native qualification. No current-preview browser or Windows/macOS result is claimed; scoped hosted gates remain required."
+}

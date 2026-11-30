@@ -19,7 +19,8 @@
     "Combined previews work/roadmap-integration-20261130 and work/plan-combined-qualification-20261130 are supplementary evidence only; never merge either as a substitute for scoped PR qualification.",
     "Apply fullTierAdditionalWorkflowJobs only when fullTierRequired is true. Do not treat scoped-tier skipped AVR/Eater jobs as required scoped successes.",
     "Re-evaluate workflow applicability after each base update: newly present source-reproducibility, core/selected and C-profile workflows may add gates beyond these checkpoint minimums.",
-    "A report-only descendant preserves its explicitly identified producer evidence, but hosted acceptance must still match the current head/prospective merge tree."
+    "A report-only descendant preserves its explicitly identified producer evidence, but hosted acceptance must still match the current head/prospective merge tree.",
+    "If actions/runs omits an expected workflow, cross-check commit check-runs and direct run/job endpoints before declaring it absent; PR30 demonstrated a listing inconsistency. Direct queued jobs still do not pass gates."
   ],
   "requiredWorkflowJobs": {
     ".github/workflows/core-build.yml": [
@@ -264,7 +265,7 @@
     },
     {
       "number": 28,
-      "observedHead": "aa4763c7c13ab39938da8433cd0d3f26cbf13c24",
+      "observedHead": "84f577dfa421f7c1c0489e043769fc949b77134a",
       "requiredWorkflows": [
         ".github/workflows/ccpp.yml",
         ".github/workflows/brickwright.yml"
@@ -272,7 +273,7 @@
       "minimumJobs": 2,
       "fullTierRequired": false,
       "dependencies": [],
-      "scope": "Tracker documentation; refresh recorded statuses before integration; head will change with this evidence update"
+      "scope": "Tracker documentation; this is the pre-receipt checkpoint, so refresh its actual head and statuses before integration."
     }
   ],
   "specificSteps": {
@@ -301,6 +302,7 @@
     "sourceCommit": "56efb2c4df4c6e33ae743f43dc359fad13f0df93",
     "sourceTree": "7fdd118badf3c9b03b5b7365b72f5abcc6e832f8",
     "mergeIntoMain": false,
-    "scope": "Supplementary interaction qualification only; scoped hosted jobs and exact future merge trees remain gates"
+    "scope": "Supplementary interaction qualification only; scoped hosted jobs and exact future merge trees remain gates",
+    "localInteractionStatus": "passed; see reports/plan-continuation-20261130/combined-preview/*/qualification.json"
   }
 }

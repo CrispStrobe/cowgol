@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "scope": "ncgen versus nncgen generated C fixed point",
+  "sourceCommit": "56efb2c4df4c6e33ae743f43dc359fad13f0df93",
+  "host": {
+    "system": "Linux",
+    "architecture": "x86_64"
+  },
+  "tools": [
+    {
+      "tool": "cowfe",
+      "bytes": 758264,
+      "sha256": "99dd7afc0f5d17b8348c7598ad845f8e4ade05574cc9ea8281e2b9d416b02f7a",
+      "checkedInBootstrapSha256": "99dd7afc0f5d17b8348c7598ad845f8e4ade05574cc9ea8281e2b9d416b02f7a",
+      "matchesCheckedInBootstrap": true
+    },
+    {
+      "tool": "cowbe",
+      "bytes": 465550,
+      "sha256": "bfce5371a07cdcc4a3f712191347dc4ae6a40fa11a91e94393b106cb0466c9c4",
+      "checkedInBootstrapSha256": "bfce5371a07cdcc4a3f712191347dc4ae6a40fa11a91e94393b106cb0466c9c4",
+      "matchesCheckedInBootstrap": true
+    },
+    {
+      "tool": "cowlink",
+      "bytes": 167183,
+      "sha256": "799e2b0c9858e64f6f41b43bd0e9d02b523b909ff494407f7172bd45f0d8fe93",
+      "checkedInBootstrapSha256": "799e2b0c9858e64f6f41b43bd0e9d02b523b909ff494407f7172bd45f0d8fe93",
+      "matchesCheckedInBootstrap": true
+    },
+    {
+      "tool": "cowwrap",
+      "bytes": 101351,
+      "sha256": "5d35186109fc66bc3ac9b86f48433b40179e611cad8f1e175b405637dcfea581",
+      "checkedInBootstrapSha256": "5d35186109fc66bc3ac9b86f48433b40179e611cad8f1e175b405637dcfea581",
+      "matchesCheckedInBootstrap": true
+    }
+  ]
+}

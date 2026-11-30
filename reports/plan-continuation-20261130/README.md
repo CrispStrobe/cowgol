@@ -99,6 +99,44 @@ inventory/source-verification increment only: linked SDK attribution, other
 package families, adoption and unresolved earlier zmac contributor authority
 remain open. The default-payload policy result deliberately remains false.
 
+## Combined-source interaction qualification
+
+The fresh public combined producer `56efb2c4` passed the bounded interaction
+checks below with source tree `7fdd118b`, clean before and after the builds.
+These results supplement the scoped PR reports; they do not replace the
+current-head hosted matrix or authorize merging the combined preview.
+
+| Interaction | Observed result |
+| --- | --- |
+| D02 selected graph + P03 generators + A01 runtime/bootstrap | Five selected-target tests passed; 36 example images, 230 native reference fixture executions, missing-input/output preservation and same-size/mtime cache controls |
+| P03 original generation + updated bootstrap | Four Lua ordering and two newgen controls passed; all four bootstrap C stages reach a fixed point and match the checked-in bytes |
+| D02 source selection + D03 trusted inventory | All 801 original inputs verified, including `native_targets.py`; 27 payloads and 28 prepared members verified |
+| CP/M prepared-source reconstruction | All 26 reconstructed payloads byte-identical |
+| CP/M malformed artifacts/publication | All 16 real-package corruption tests and seven source/publication preservation tests passed |
+| Fresh CP/M compiler and actual board, Linux Node 22 | 19 main and 19 worker runs; exact receipt equality, guest entry, parent response, termination and fresh recovery |
+| A01 with the combined compiler/runtime | Thirty focused assembler tests, seven unchanged finite cases and the existing CP/M-hosted assembler controls passed |
+| C01 with the updated bootstrap/runtime/catalog | Fresh nine-payload package; Node 22 main/worker each passes nine profiles, 17 bad-configuration and seven mutation controls; nine native-driver C byte matches, eight exact executions and expected missing-callback linkage failure; legacy API executions pass |
+
+Raw logs, exact command/source identities and hash inventories are retained
+under [combined-preview/d02-p03](combined-preview/d02-p03/qualification.json),
+[combined-preview/cpm](combined-preview/cpm/qualification.json) and
+[combined-preview/c01](combined-preview/c01/qualification.json).
+The source counts differ from the standalone D03 branch because this preview
+includes the additional scoped implementation/test inputs; the original
+778-input D03 receipt has not been relabeled.
+
+| Retained combined artifact | Bytes | SHA-256 |
+| --- | ---: | --- |
+| [CP/M compiler package](combined-preview/cpm/combined-cpm-package.zip) | 902380 | `e1e395f68b605dc061a527e09494806e3483ca8fd60f77ba5af141f1e429ad18` |
+| [Native CP/M references](combined-preview/cpm/native-references.zip) | 12849 | `d65d5cda833de76c676402edac6fece09dd230ee5d38580920cb6c241b105383` |
+| [Portable C compiler package](combined-preview/c01/combined-cgen-profiles.zip) | 127593 | `ca0f28ed7f25effd61cfe4d6b973cb31b7a93bb16f946e25805f1b6dfaf4b7e1` |
+| [Generated C fixtures](combined-preview/c01/generated-c-fixtures.zip) | 33883 | `be09328672e36f5d8595988fa8c0c87d0adf6a657e360b13b944218177388ab7` |
+
+The combined preview was qualified locally on Linux Node/native routes.
+Its browsers and Windows/macOS matrix were not rerun here. The standalone
+C01 and D03 reports retain their actual three-browser passes on their own
+producers; future hosted acceptance must match the final integrated source.
+
 ## Current-head and integration gates
 
 The public [combined preview](https://github.com/CrispStrobe/cowgol/tree/56efb2c4df4c6e33ae743f43dc359fad13f0df93)
@@ -130,3 +168,49 @@ combined-tree results retain their own source identities.
 These scoped implementations remain **IN PROGRESS** until their own
 integration and acceptance contracts are fulfilled. P01 and the earlier
 W1–W4 foundations retain their completed status.
+
+## Hosted checkpoint and finishing handoff
+
+The independent hosted snapshot at **2026-11-30 22:45:17 UTC**
+(23:45:17 Europe/Berlin) is preserved in
+[hosted-gates-224517z.json](hosted-gates-224517z.json). No applicable job or
+step was failing in that snapshot. Required work was still incomplete:
+
+| PR | Observed head | Successful | Queued | Not yet materialized | Jobs in absent workflows | Required minimum |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 23 | `0b5a593d` | 0 | 17 | 21 | 0 | 38 |
+| 24 | `90ec50b5` | 0 | 24 | 21 | 0 | 45 |
+| 25 | `5d272ffd` | 16 | 26 | 0 | 0 | 42 |
+| 26 | `2d40b2a2` | 0 | 24 | 20 | 0 | 44 |
+| 27 | `18c4e6f4` | 11 | 12 | 0 | 0 | 23 |
+| 29 | `2af24ece` | 0 | 11 | 12 | 0 | 23 |
+| 30 | `b6c62183` | 0 | 3 | 6 | 0 | 9 |
+
+Tracker PR28's earlier `aa4763c7` head had both native/C-bridge jobs pass on
+merge checkout `a29c46a2`. The continuation changes supersede that tracker
+head, so those checks do not qualify this later documentation revision.
+No implementation PR met all current gates, and no new implementation was
+merged into main in this continuation.
+
+PR30's row includes a subsequent correction to the repository-wide run
+listing. That listing omitted the native and CP/M workflows, but the commit's
+check-runs endpoint exposed both, and direct run/job retrieval confirmed they
+already existed at the exact `b6c62183` head and were queued:
+`ccpp` run `46528929844` / job `142237340631`, and CP/M run `46528930381` /
+job `142237342599`. The direct evidence is retained in
+[pr30-ci-listing-diagnosis.json](pr30-ci-listing-diagnosis.json). No dispatch,
+no-op commit or PR state change was needed. Six dependent jobs had not yet
+materialized. The original snapshot retains the initial listing observation;
+it is not evidence that the actual workflows were absent.
+
+Cross-check commit check-runs and direct run/job records if a repository run
+listing omits expected workflows. Refresh actual states before integration;
+these observations are not permanent status reports or ref-update leases.
+
+The existing finishing automation has been updated for this same expanded
+bounded batch, without changing its schedule or repository permissions.
+It must finish the saved scoped PRs, preserve their dependency order and
+all exact-source gates, update the tracker, then stop after verified delivery.
+New roadmap feature work is outside that finishing task. Read the actual
+remote branches and current gate map before acting; all task reports and
+this interaction evidence are saved remotely.

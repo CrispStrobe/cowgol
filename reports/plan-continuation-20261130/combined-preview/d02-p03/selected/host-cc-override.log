@@ -1,0 +1,113 @@
+Environment changed --- regenerating
+AB
+loading build.py
+loading config.py
+loading native_targets.py
+loading src/toolchains.py
+loading build/c.py
+loading build/utils.py
+loading build/toolchain.py
+loading build/tass64.py
+loading build/nasm.py
+loading src/cowfe/build.py
+loading src/build.py
+loading third_party/lemon/build.py
+loading bootstrap/build.py
+loading rt/cgen/build.py
+loading src/cowbe/build.py
+loading tools/newgen/build.py
+loading build/yacc.py
+loading build/gpp.py
+loading src/cowlink/build.py
+loading src/cowwrap/build.py
+loading examples/build.py
+[1/90] CC third_party/lemon/+lemon/third_party/lemon/lemon.c
+[2/90] CC third_party/lemon/+lemon-cowgol/third_party/lemon/lemon-cowgol.c
+[3/90] FLEX tools/newgen/+lexer
+[4/90] CLINK third_party/lemon/+lemon
+[5/90] MKIBURGCODES src/+iburgcodes
+[6/90] LEMON tools/newgen/+parser
+[7/90] CLINK third_party/lemon/+lemon-cowgol
+[8/90] CC tools/newgen/+newgen/tools/newgen/main.c
+[9/90] CC tools/newgen/+newgen/tools/newgen/utils.c
+[10/90] CC tools/newgen/+newgen/tools/newgen/+parser/parser.c
+[11/90] CC tools/newgen/+newgen/tools/newgen/+lexer/lexer.yy.c
+[12/90] COPY src/cowfe/+arch-cgen
+[13/90] LEMON-COWGOL src/cowfe/+parser
+[14/90] MKCOBOUT src/+coboutcoh
+[15/90] MKMIDCODESFE src/+midcodesfecoh
+[16/90] CC bootstrap/+cowfe/bootstrap/cowfe-cgen.bootstrap.c
+[17/90] CLINK bootstrap/+cowfe
+[18/90] CC bootstrap/+cowwrap/bootstrap/cowwrap.bootstrap.c
+[19/90] CLINK tools/newgen/+newgen
+[20/90] RULE src/cowbe/+src/cowbe/+gen-cgen/preprocessed
+[21/90] CC bootstrap/+cowbe/bootstrap/cowbe-cgen.bootstrap.c
+[22/90] CLINK bootstrap/+cowbe
+[23/90] CLINK bootstrap/+cowwrap
+[24/90] CC bootstrap/+cowlink/bootstrap/cowlink-cgen.bootstrap.c
+[25/90] NEWGEN src/cowbe/+gen-cgen
+[26/90] MKMIDCODESBE src/+midcodesbecoh
+[27/90] COWFE-NCGEN src/cowfe/+src/cowfe/+src/cowfe/+cowfe-for-cgen-with-ncgen/main/cowfe
+[28/90] MKCOBIN src/+cobincoh
+[29/90] CLINK bootstrap/+cowlink
+[30/90] COWWRAP-NCGEN rt/cgen/+cowgolcoo
+[31/90] COWBE-NCGEN src/cowfe/+src/cowfe/+cowfe-for-cgen-with-ncgen/main
+[32/90] COWFE-NCGEN src/cowbe/+src/cowbe/+src/cowbe/+cowbe-for-cgen-with-ncgen/main/cowfe
+[33/90] COPY src/cowlink/+arch-cgen
+[34/90] COWLINK-NCGEN src/cowfe/+src/cowfe/+cowfe-for-cgen-with-ncgen/cowlink
+[35/90] COWBE-NCGEN src/cowbe/+src/cowbe/+cowbe-for-cgen-with-ncgen/main
+[36/90] COWFE-NCGEN src/cowlink/+src/cowlink/+src/cowlink/+cowlink-for-cgen-with-ncgen/main/cowfe
+[37/90] COWLINK-NCGEN src/cowbe/+src/cowbe/+cowbe-for-cgen-with-ncgen/cowlink
+[38/90] COWBE-NCGEN src/cowlink/+src/cowlink/+cowlink-for-cgen-with-ncgen/main
+[39/90] CC src/cowfe/+cowfe-for-cgen-with-ncgen/src/cowfe/+src/cowfe/+cowfe-for-cgen-with-ncgen/cowlink/cowfe-for-cgen-with-ncgen.c
+[40/90] CC src/cowbe/+cowbe-for-cgen-with-ncgen/src/cowbe/+src/cowbe/+cowbe-for-cgen-with-ncgen/cowlink/cowbe-for-cgen-with-ncgen.c
+[41/90] CLINK src/cowfe/+cowfe-for-cgen-with-ncgen
+[42/90] CLINK src/cowbe/+cowbe-for-cgen-with-ncgen
+[43/90] COWLINK-NCGEN src/cowlink/+src/cowlink/+cowlink-for-cgen-with-ncgen/cowlink
+[44/90] COWFE-NCGEN src/cowwrap/+src/cowwrap/+src/cowwrap/+cowwrap-with-ncgen/main/cowfe
+[45/90] COWFE-NNCGEN examples/+examples/+examples/+argv-for-nncgen/main/cowfe
+[46/90] CC src/cowlink/+cowlink-for-cgen-with-ncgen/src/cowlink/+src/cowlink/+cowlink-for-cgen-with-ncgen/cowlink/cowlink-for-cgen-with-ncgen.c
+[47/90] COWFE-NNCGEN examples/+examples/+examples/+file-for-nncgen/main/cowfe
+[48/90] COWFE-NNCGEN examples/+examples/+examples/+filetester-for-nncgen/main/cowfe
+[49/90] COWFE-NNCGEN examples/+examples/+examples/+helloworld-for-nncgen/main/cowfe
+[50/90] COWFE-NNCGEN examples/+examples/+examples/+icando-for-nncgen/main/cowfe
+[51/90] COWFE-NNCGEN examples/+examples/+examples/+mandel-for-nncgen/main/cowfe
+[52/90] CLINK src/cowlink/+cowlink-for-cgen-with-ncgen
+[53/90] COWBE-NCGEN src/cowwrap/+src/cowwrap/+cowwrap-with-ncgen/main
+[54/90] COWBE-NNCGEN examples/+examples/+argv-for-nncgen/main
+[55/90] COWBE-NNCGEN examples/+examples/+file-for-nncgen/main
+[56/90] COWBE-NNCGEN examples/+examples/+filetester-for-nncgen/main
+[57/90] COWBE-NNCGEN examples/+examples/+helloworld-for-nncgen/main
+[58/90] COWBE-NNCGEN examples/+examples/+icando-for-nncgen/main
+[59/90] COWBE-NNCGEN examples/+examples/+mandel-for-nncgen/main
+[60/90] COWLINK-NCGEN src/cowwrap/+src/cowwrap/+cowwrap-with-ncgen/cowlink
+[61/90] COWLINK-NNCGEN examples/+examples/+argv-for-nncgen/cowlink
+[62/90] COWLINK-NNCGEN examples/+examples/+file-for-nncgen/cowlink
+[63/90] COWLINK-NNCGEN examples/+examples/+filetester-for-nncgen/cowlink
+[64/90] COWLINK-NNCGEN examples/+examples/+helloworld-for-nncgen/cowlink
+[65/90] COWLINK-NNCGEN examples/+examples/+icando-for-nncgen/cowlink
+[66/90] COWLINK-NNCGEN examples/+examples/+mandel-for-nncgen/cowlink
+[67/90] CC src/cowwrap/+cowwrap-with-ncgen/src/cowwrap/+src/cowwrap/+cowwrap-with-ncgen/cowlink/cowwrap-with-ncgen.c
+[68/90] CC examples/+argv-for-nncgen/examples/+examples/+argv-for-nncgen/cowlink/argv-for-nncgen.c
+[69/90] CC examples/+file-for-nncgen/examples/+examples/+file-for-nncgen/cowlink/file-for-nncgen.c
+[70/90] CC examples/+filetester-for-nncgen/examples/+examples/+filetester-for-nncgen/cowlink/filetester-for-nncgen.c
+[71/90] CC examples/+helloworld-for-nncgen/examples/+examples/+helloworld-for-nncgen/cowlink/helloworld-for-nncgen.c
+[72/90] CC examples/+icando-for-nncgen/examples/+examples/+icando-for-nncgen/cowlink/icando-for-nncgen.c
+[73/90] CC examples/+mandel-for-nncgen/examples/+examples/+mandel-for-nncgen/cowlink/mandel-for-nncgen.c
+[74/90] CLINK src/cowwrap/+cowwrap-with-ncgen
+[75/90] CLINK examples/+argv-for-nncgen
+[76/90] CLINK examples/+file-for-nncgen
+[77/90] CLINK examples/+filetester-for-nncgen
+[78/90] CLINK examples/+helloworld-for-nncgen
+[79/90] CLINK examples/+icando-for-nncgen
+[80/90] CLINK examples/+mandel-for-nncgen
+[81/90] EXPORT src/+nncgen/bin/cowfe-nncgen
+[82/90] EXPORT src/+nncgen/bin/cowbe-nncgen
+[83/90] EXPORT src/+nncgen/bin/cowlink-nncgen
+[84/90] EXPORT src/+nncgen/bin/cowwrap-nncgen
+[85/90] EXPORT +target-nncgen/bin/targets/nncgen/argv.exe
+[86/90] EXPORT +target-nncgen/bin/targets/nncgen/file.exe
+[87/90] EXPORT +target-nncgen/bin/targets/nncgen/filetester.exe
+[88/90] EXPORT +target-nncgen/bin/targets/nncgen/helloworld.exe
+[89/90] EXPORT +target-nncgen/bin/targets/nncgen/icando.exe
+[90/90] EXPORT +target-nncgen/bin/targets/nncgen/mandel.exe

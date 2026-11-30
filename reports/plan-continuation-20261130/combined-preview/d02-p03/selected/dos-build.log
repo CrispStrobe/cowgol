@@ -1,0 +1,147 @@
+Environment changed --- regenerating
+AB
+loading build.py
+loading config.py
+loading native_targets.py
+loading src/toolchains.py
+loading build/c.py
+loading build/utils.py
+loading build/toolchain.py
+loading build/tass64.py
+loading build/nasm.py
+loading src/cowfe/build.py
+loading src/build.py
+loading third_party/lemon/build.py
+loading bootstrap/build.py
+loading rt/cgen/build.py
+loading src/cowbe/build.py
+loading tools/newgen/build.py
+loading build/yacc.py
+loading build/gpp.py
+loading src/cowlink/build.py
+loading src/cowwrap/build.py
+loading rt/msdos/build.py
+loading third_party/djlink/build.py
+loading examples/build.py
+[1/122] CC third_party/lemon/+lemon-cowgol/third_party/lemon/lemon-cowgol.c
+[2/122] CC third_party/lemon/+lemon/third_party/lemon/lemon.c
+[3/122] FLEX tools/newgen/+lexer
+[4/122] CLINK third_party/lemon/+lemon
+[5/122] MKIBURGCODES src/+iburgcodes
+[6/122] LEMON tools/newgen/+parser
+[7/122] CLINK third_party/lemon/+lemon-cowgol
+[8/122] CC tools/newgen/+newgen/tools/newgen/main.c
+[9/122] CC tools/newgen/+newgen/tools/newgen/utils.c
+[10/122] CC tools/newgen/+newgen/tools/newgen/+parser/parser.c
+[11/122] CC tools/newgen/+newgen/tools/newgen/+lexer/lexer.yy.c
+[12/122] LEMON-COWGOL src/cowfe/+parser
+[13/122] MKCOBOUT src/+coboutcoh
+[14/122] MKMIDCODESFE src/+midcodesfecoh
+[15/122] COPY src/cowfe/+arch-cgen
+[16/122] CC bootstrap/+cowfe/bootstrap/cowfe-cgen.bootstrap.c
+[17/122] CLINK bootstrap/+cowfe
+[18/122] CC bootstrap/+cowwrap/bootstrap/cowwrap.bootstrap.c
+[19/122] CLINK tools/newgen/+newgen
+[20/122] RULE src/cowbe/+src/cowbe/+gen-cgen/preprocessed
+[21/122] CC bootstrap/+cowbe/bootstrap/cowbe-cgen.bootstrap.c
+[22/122] CLINK bootstrap/+cowbe
+[23/122] CLINK bootstrap/+cowwrap
+[24/122] CC bootstrap/+cowlink/bootstrap/cowlink-cgen.bootstrap.c
+[25/122] NEWGEN src/cowbe/+gen-cgen
+[26/122] COWFE-NCGEN src/cowfe/+src/cowfe/+src/cowfe/+cowfe-for-cgen-with-ncgen/main/cowfe
+[27/122] MKMIDCODESBE src/+midcodesbecoh
+[28/122] MKCOBIN src/+cobincoh
+[29/122] CLINK bootstrap/+cowlink
+[30/122] COWWRAP-NCGEN rt/cgen/+cowgolcoo
+[31/122] COWBE-NCGEN src/cowfe/+src/cowfe/+cowfe-for-cgen-with-ncgen/main
+[32/122] COWFE-NCGEN src/cowbe/+src/cowbe/+src/cowbe/+cowbe-for-cgen-with-ncgen/main/cowfe
+[33/122] COPY src/cowlink/+arch-cgen
+[34/122] COWLINK-NCGEN src/cowfe/+src/cowfe/+cowfe-for-cgen-with-ncgen/cowlink
+[35/122] COWBE-NCGEN src/cowbe/+src/cowbe/+cowbe-for-cgen-with-ncgen/main
+[36/122] COWFE-NCGEN src/cowlink/+src/cowlink/+src/cowlink/+cowlink-for-cgen-with-ncgen/main/cowfe
+[37/122] COWLINK-NCGEN src/cowbe/+src/cowbe/+cowbe-for-cgen-with-ncgen/cowlink
+[38/122] COWBE-NCGEN src/cowlink/+src/cowlink/+cowlink-for-cgen-with-ncgen/main
+[39/122] COPY src/cowfe/+arch-16bit
+[40/122] CC src/cowfe/+cowfe-for-cgen-with-ncgen/src/cowfe/+src/cowfe/+cowfe-for-cgen-with-ncgen/cowlink/cowfe-for-cgen-with-ncgen.c
+[41/122] CC src/cowbe/+cowbe-for-cgen-with-ncgen/src/cowbe/+src/cowbe/+cowbe-for-cgen-with-ncgen/cowlink/cowbe-for-cgen-with-ncgen.c
+[42/122] CLINK src/cowfe/+cowfe-for-cgen-with-ncgen
+[43/122] COWLINK-NCGEN src/cowlink/+src/cowlink/+cowlink-for-cgen-with-ncgen/cowlink
+[44/122] RULE src/cowbe/+src/cowbe/+gen-8086/preprocessed
+[45/122] CLINK src/cowbe/+cowbe-for-cgen-with-ncgen
+[46/122] CC src/cowlink/+cowlink-for-cgen-with-ncgen/src/cowlink/+src/cowlink/+cowlink-for-cgen-with-ncgen/cowlink/cowlink-for-cgen-with-ncgen.c
+[47/122] COWFE-NNCGEN src/cowfe/+src/cowfe/+src/cowfe/+cowfe-for-16bit-with-nncgen/main/cowfe
+[48/122] NEWGEN src/cowbe/+gen-8086
+[49/122] CLINK src/cowlink/+cowlink-for-cgen-with-ncgen
+[50/122] COWFE-NCGEN src/cowbe/+src/cowbe/+src/cowbe/+cowbe-for-8086-with-ncgen/main/cowfe
+[51/122] COPY src/cowlink/+arch-msdos
+[52/122] COWBE-NNCGEN src/cowfe/+src/cowfe/+cowfe-for-16bit-with-nncgen/main
+[53/122] COWLINK-NNCGEN src/cowfe/+src/cowfe/+cowfe-for-16bit-with-nncgen/cowlink
+[54/122] COWBE-NCGEN src/cowbe/+src/cowbe/+cowbe-for-8086-with-ncgen/main
+[55/122] COWFE-NCGEN src/cowlink/+src/cowlink/+src/cowlink/+cowlink-for-msdos-with-ncgen/main/cowfe
+[56/122] COWLINK-NCGEN src/cowbe/+src/cowbe/+cowbe-for-8086-with-ncgen/cowlink
+[57/122] COWBE-NCGEN src/cowlink/+src/cowlink/+cowlink-for-msdos-with-ncgen/main
+[58/122] CC src/cowfe/+cowfe-for-16bit-with-nncgen/src/cowfe/+src/cowfe/+cowfe-for-16bit-with-nncgen/cowlink/cowfe-for-16bit-with-nncgen.c
+[59/122] CLINK src/cowfe/+cowfe-for-16bit-with-nncgen
+[60/122] COWLINK-NCGEN src/cowlink/+src/cowlink/+cowlink-for-msdos-with-ncgen/cowlink
+[61/122] CC src/cowbe/+cowbe-for-8086-with-ncgen/src/cowbe/+src/cowbe/+cowbe-for-8086-with-ncgen/cowlink/cowbe-for-8086-with-ncgen.c
+[62/122] COWFE-NCGEN src/cowwrap/+src/cowwrap/+src/cowwrap/+cowwrap-with-ncgen/main/cowfe
+[63/122] CLINK src/cowbe/+cowbe-for-8086-with-ncgen
+[64/122] COWFE-MSDOS examples/+examples/+examples/+argv-for-msdos/main/cowfe
+[65/122] COWFE-MSDOS examples/+examples/+examples/+file-for-msdos/main/cowfe
+[66/122] CC src/cowlink/+cowlink-for-msdos-with-ncgen/src/cowlink/+src/cowlink/+cowlink-for-msdos-with-ncgen/cowlink/cowlink-for-msdos-with-ncgen.c
+[67/122] COWFE-MSDOS examples/+examples/+examples/+filetester-for-msdos/main/cowfe
+[68/122] COWFE-MSDOS examples/+examples/+examples/+helloworld-for-msdos/main/cowfe
+[69/122] COWFE-MSDOS examples/+examples/+examples/+icando-for-msdos/main/cowfe
+[70/122] COWFE-MSDOS examples/+examples/+examples/+mandel-for-msdos/main/cowfe
+[71/122] COWBE-NCGEN src/cowwrap/+src/cowwrap/+cowwrap-with-ncgen/main
+[72/122] CLINK src/cowlink/+cowlink-for-msdos-with-ncgen
+[73/122] COWWRAP-NCGEN rt/msdos/+cowgolcoo
+[74/122] COWBE-MSDOS examples/+examples/+argv-for-msdos/main
+[75/122] COWBE-MSDOS examples/+examples/+file-for-msdos/main
+[76/122] COWBE-MSDOS examples/+examples/+filetester-for-msdos/main
+[77/122] COWBE-MSDOS examples/+examples/+helloworld-for-msdos/main
+[78/122] COWBE-MSDOS examples/+examples/+icando-for-msdos/main
+[79/122] COWBE-MSDOS examples/+examples/+mandel-for-msdos/main
+[80/122] COWLINK-NCGEN src/cowwrap/+src/cowwrap/+cowwrap-with-ncgen/cowlink
+[81/122] CXX third_party/djlink/+djlink/third_party/djlink/djlink.cc
+[82/122] CXX third_party/djlink/+djlink/third_party/djlink/fixups.cc
+[83/122] CXX third_party/djlink/+djlink/third_party/djlink/libs.cc
+[84/122] CXX third_party/djlink/+djlink/third_party/djlink/list.cc
+[85/122] CXX third_party/djlink/+djlink/third_party/djlink/map.cc
+[86/122] CXX third_party/djlink/+djlink/third_party/djlink/objs.cc
+[87/122] CXX third_party/djlink/+djlink/third_party/djlink/out.cc
+[88/122] CXX third_party/djlink/+djlink/third_party/djlink/quark.cc
+[89/122] CXX third_party/djlink/+djlink/third_party/djlink/segments.cc
+[90/122] CXX third_party/djlink/+djlink/third_party/djlink/stricmp.cc
+[91/122] CXX third_party/djlink/+djlink/third_party/djlink/symbols.cc
+[92/122] COWLINK-MSDOS examples/+examples/+argv-for-msdos/cowlink
+[93/122] COWLINK-MSDOS examples/+examples/+file-for-msdos/cowlink
+[94/122] COWLINK-MSDOS examples/+examples/+filetester-for-msdos/cowlink
+[95/122] COWLINK-MSDOS examples/+examples/+helloworld-for-msdos/cowlink
+[96/122] COWLINK-MSDOS examples/+examples/+mandel-for-msdos/cowlink
+[97/122] COWLINK-MSDOS examples/+examples/+icando-for-msdos/cowlink
+[98/122] CXXLINK third_party/djlink/+djlink
+[99/122] NASM examples/+examples/+argv-for-msdos/obj
+[100/122] CC src/cowwrap/+cowwrap-with-ncgen/src/cowwrap/+src/cowwrap/+cowwrap-with-ncgen/cowlink/cowwrap-with-ncgen.c
+[101/122] NASM examples/+examples/+file-for-msdos/obj
+[102/122] NASM examples/+examples/+filetester-for-msdos/obj
+[103/122] NASM examples/+examples/+helloworld-for-msdos/obj
+[104/122] NASM examples/+examples/+icando-for-msdos/obj
+[105/122] NASM examples/+examples/+mandel-for-msdos/obj
+[106/122] CLINK src/cowwrap/+cowwrap-with-ncgen
+[107/122] DJLINK examples/+argv-for-msdos
+[108/122] DJLINK examples/+file-for-msdos
+[109/122] DJLINK examples/+filetester-for-msdos
+[110/122] DJLINK examples/+helloworld-for-msdos
+[111/122] DJLINK examples/+icando-for-msdos
+[112/122] DJLINK examples/+mandel-for-msdos
+[113/122] EXPORT src/+msdos/bin/cowfe-msdos
+[114/122] EXPORT src/+msdos/bin/cowbe-msdos
+[115/122] EXPORT src/+msdos/bin/cowlink-msdos
+[116/122] EXPORT src/+msdos/bin/cowwrap-msdos
+[117/122] EXPORT +target-msdos/bin/targets/msdos/argv.exe
+[118/122] EXPORT +target-msdos/bin/targets/msdos/file.exe
+[119/122] EXPORT +target-msdos/bin/targets/msdos/filetester.exe
+[120/122] EXPORT +target-msdos/bin/targets/msdos/helloworld.exe
+[121/122] EXPORT +target-msdos/bin/targets/msdos/icando.exe
+[122/122] EXPORT +target-msdos/bin/targets/msdos/mandel.exe
