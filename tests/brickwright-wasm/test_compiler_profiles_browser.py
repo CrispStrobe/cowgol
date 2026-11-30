@@ -46,7 +46,8 @@ def main():
                 result = page.evaluate("""async apiPath => {
                     const apiUrl = new URL(apiPath, location.origin).href;
                     const {qualifyCompilerProfiles, profileCases} = await import('/tests/brickwright-wasm/compiler-profile-scenarios.mjs');
-                    const main = await qualifyCompilerProfiles(await import(apiUrl));
+                    const runtime = await fetch(new URL('./runtime.json', apiUrl)).then(response => response.json());
+                    const main = await qualifyCompilerProfiles(await import(apiUrl), {}, runtime);
                     const worker = await new Promise((resolve, reject) => {
                         const worker = new Worker('/tests/brickwright-wasm/compiler-profile-worker.mjs', {type: 'module'});
                         const timer = setTimeout(() => {worker.terminate(); reject(new Error('compiler worker deadline'));}, 60000);

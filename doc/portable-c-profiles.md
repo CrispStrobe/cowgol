@@ -39,6 +39,11 @@ function returning each tool's bytes, as for `compileCowgol`. No worker is
 created automatically. Each compiler stage receives a fresh instance and
 filesystem, including after a failed compilation. Put potentially slow
 compilation in an owned worker and enforce its lifetime from the parent.
+Filename, configuration, include directories, project bytes and loader are
+snapshotted when the request starts. Supplied runtime files are also copied
+before the first asynchronous yield; fetched runtime files are copied when
+the response arrives. Editing these objects later cannot change the pending
+request or its returned contract.
 
 ## Profile and configuration contract
 
@@ -138,6 +143,10 @@ The verifier requires exact bytes against native-driver C for all nine
 fixtures, then executes eight with independent output/status expectations and
 requires the ninth to fail linking its absent callback. Browser tests compile
 the same scenarios in both a page and a dedicated worker and compare exact C.
+The final-stage verifier rejects incomplete or modified artifact fixture
+definitions against the checked-in scenarios before compiling anything.
+Seven mutation controls check text/binary files, filename, configuration,
+loader, runtime and include-directory snapshots while a request is pending.
 
 The [portable profile workflow](../.github/workflows/wasm-cgen-profiles.yml)
 builds one package with pinned Emscripten 3.1.64, verifies it on Node 22

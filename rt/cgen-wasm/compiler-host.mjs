@@ -30,6 +30,17 @@ function writeFile(FS, path, content) {
   FS.writeFile(path, content);
 }
 
+function snapshotFiles(files) {
+  if (!files || typeof files !== 'object' || Array.isArray(files)) {
+    throw new TypeError('files must be a filename-to-content object');
+  }
+  return Object.fromEntries(Object.entries(files).map(([name, content]) => {
+    if (typeof content === 'string') return [name, content];
+    if (content instanceof Uint8Array) return [name, Uint8Array.from(content)];
+    throw new TypeError('file contents must be strings or Uint8Array bytes: ' + name);
+  }));
+}
+
 async function loadRuntime(options) {
   const runtime = options.runtime ?? await fetch(new URL('./runtime.json', import.meta.url)).then(response => {
     if (!response.ok) throw new Error('could not load Cowgol runtime: ' + response.status);
@@ -39,7 +50,9 @@ async function loadRuntime(options) {
       !runtime.files || typeof runtime.files !== 'object') {
     throw new TypeError('unsupported Cowgol runtime bundle');
   }
-  return runtime;
+  // Supplied objects can be shared with a live editor. Snapshot before this
+  // async function yields, or immediately after the fetch has resolved.
+  return { ...runtime, files: snapshotFiles(runtime.files) };
 }
 
 function includeDirectory(name) {
@@ -136,11 +149,14 @@ export async function compileCowgolProfile(source, options = {}) {
   const explicitArena = options.configuration?.ramSize !== undefined;
   const includes = options.includePaths === undefined ? [] : options.includePaths;
   if (!Array.isArray(includes)) throw new TypeError('includePaths must be an array');
-  const filename = projectPath(options.filename ?? 'program.cow');
+  const relativeFilename = options.filename ?? 'program.cow';
+  const filename = projectPath(relativeFilename);
   const sourceDirectory = filename.slice(0, filename.lastIndexOf('/') + 1);
   const directories = [sourceDirectory, ...includes.map(includeDirectory), '/cowgol/rt/cgen/', '/cowgol/rt/'];
-  const runtime = await loadRuntime(options);
-  const result = await compileSource(source, { ...options, runtime }, directories);
+  const request = {filename: relativeFilename, files: snapshotFiles(options.files ?? {}),
+    loadWasm: options.loadWasm, runtime: options.runtime};
+  const runtime = await loadRuntime(request);
+  const result = await compileSource(source, { ...request, runtime }, directories);
   const c = standaloneC(result.c, runtime, { ...contract, explicitArena });
   return { c, diagnostics: result.diagnostics, contract, includeOrder: directories };
 }
@@ -163,8 +179,10 @@ export async function compileCowgol(source, options = {}) {
 async function compileSource(source, options, includeDirectories) {
   if (typeof source !== 'string') throw new TypeError('source must be a string');
   const filename = projectPath(options.filename ?? 'program.cow');
+  const project = Object.entries(snapshotFiles(options.files ?? {})).map(([name, contents]) => [projectPath(name), contents]);
+  const loadWasm = options.loadWasm;
+  if (loadWasm !== undefined && typeof loadWasm !== 'function') throw new TypeError('loadWasm must be a function');
   const runtime = await loadRuntime(options);
-  const project = Object.entries(options.files ?? {}).map(([name, contents]) => [projectPath(name), contents]);
   const allDiagnostics = [];
 
   async function tool(name, args, inputs, resultName) {
@@ -172,7 +190,11 @@ async function compileSource(source, options, includeDirectories) {
     const settings = { noInitialRun: true, print: text => diagnostics.push(String(text)),
                        printErr: text => diagnostics.push(String(text)),
                        quit: (status, error) => { throw error; } };
-    if (options.loadWasm) settings.wasmBinary = await options.loadWasm(name);
+    if (loadWasm) {
+      const bytes = await loadWasm(name);
+      if (!(bytes instanceof Uint8Array)) throw new TypeError('loadWasm must return Uint8Array bytes');
+      settings.wasmBinary = Uint8Array.from(bytes);
+    }
     // The compiler's globals are single-shot. Fresh instances also isolate
     // failed compilations and independent concurrent callers.
     const instance = await factories[name](settings);

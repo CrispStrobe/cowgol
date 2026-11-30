@@ -61,7 +61,7 @@ export const profileCases = [
 
 function check(condition, message) { if (!condition) throw new Error(message); }
 
-export async function qualifyCompilerProfiles(api, options = {}) {
+export async function qualifyCompilerProfiles(api, options = {}, runtimeForSnapshot = options.runtime) {
   const {compileCowgol, compileCowgolProfile, cowgolProfile, CowgolCompileError} = api;
   const results = [];
   for (const fixture of profileCases) {
@@ -109,6 +109,41 @@ export async function qualifyCompilerProfiles(api, options = {}) {
   check(recovered.c === results[0].c, 'failed request contaminated fresh instance');
   const legacy = await compileCowgol('include "cowgol.coh"; include "answer.coh";', {...options, ...rootInclude});
   check(legacy.c.startsWith('#include "cowgol.h"\n') && legacy.contract === undefined, 'legacy return contract changed');
+
+  // A caller can keep editing while module/runtime bytes are loading. All
+  // inputs below must describe the request at entry, not its later mutations.
+  const snapshotSource = 'include "cowgol.coh"; include "answer.coh"; print_i8(answer); print_nl();';
+  const base = {filename: 'src/main.cow', configuration: {ramSize: 128},
+    files: {'src/answer.coh': 'const answer := 11;', 'other/answer.coh': 'const answer := 22;'}};
+  const initial = await compileCowgolProfile(snapshotSource, {...options, ...base});
+  let snapshots = 0;
+  for (const kind of ['text-file', 'binary-file', 'filename', 'configuration', 'loader', 'runtime']) {
+    const request = {...options, ...base, configuration: {...base.configuration}, files: {...base.files}};
+    if (kind === 'binary-file') request.files['src/answer.coh'] = new TextEncoder().encode('const answer := 11;');
+    if (kind === 'runtime') {
+      check(runtimeForSnapshot, 'snapshot runtime fixture missing');
+      request.runtime = {...runtimeForSnapshot, files: {...runtimeForSnapshot.files}};
+    }
+    const pending = compileCowgolProfile(snapshotSource, request);
+    if (kind === 'text-file') request.files['src/answer.coh'] = 'const answer := 22;';
+    if (kind === 'binary-file') request.files['src/answer.coh'].set(new TextEncoder().encode('const answer := 22;'));
+    if (kind === 'filename') request.filename = 'other/main.cow';
+    if (kind === 'configuration') request.configuration.ramSize = 256;
+    if (kind === 'loader') request.loadWasm = () => { throw new Error('mutated loader must not run'); };
+    if (kind === 'runtime') request.runtime.files['/cowgol/rt/cgen/cowgol.h'] += '\n/* mutated runtime must not appear */\n';
+    const captured = await pending;
+    check(captured.c === initial.c && JSON.stringify(captured.contract) === JSON.stringify(initial.contract) &&
+      JSON.stringify(captured.includeOrder) === JSON.stringify(initial.includeOrder), kind + ' changed an in-flight request');
+    snapshots++;
+  }
+  const paths = ['first'];
+  const includeRequest = {...options, filename: 'src/main.cow', includePaths: paths,
+    files: {'first/answer.coh': 'const answer := 11;', 'second/answer.coh': 'const answer := 22;'}};
+  const includeInitial = await compileCowgolProfile(snapshotSource, includeRequest);
+  const pendingInclude = compileCowgolProfile(snapshotSource, includeRequest);
+  paths[0] = 'second';
+  check((await pendingInclude).c === includeInitial.c, 'include-path mutation changed an in-flight request');
+  snapshots++;
   return {results, summary: {profileCases: results.length, rejectedConfigurations: rejected,
-    includeFailureAndRecovery: true, compileFailureAndRecovery: true, legacyCompatible: true}};
+    snapshottedInputs: snapshots, includeFailureAndRecovery: true, compileFailureAndRecovery: true, legacyCompatible: true}};
 }

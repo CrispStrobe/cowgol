@@ -66,6 +66,7 @@ jobs:
           python3 scripts/verify-brickwright-artifacts.py dist/brickwright/wasm-tools --target wasm-tools --source-commit "$GITHUB_SHA"
       - name: Compile through fresh instances, execute C and compare native-driver bytes
         run: |
+          python3 tests/brickwright-wasm/test_compiler_profile_verifier.py -v
           node tests/brickwright-wasm/test_compiler_tools.mjs dist/brickwright/wasm-tools .obj/legacy-compiler
           python3 tests/brickwright-wasm/verify_compiler_outputs.py .obj/legacy-compiler
           node tests/brickwright-wasm/test_compiler_profiles.mjs dist/brickwright/wasm-tools dist/cgen-profile-reference
@@ -131,6 +132,9 @@ jobs:
         browser: [chromium, firefox, webkit]
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

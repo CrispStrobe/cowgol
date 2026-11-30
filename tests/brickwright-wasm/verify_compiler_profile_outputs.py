@@ -2,7 +2,7 @@
 """Execute profile C, compare native-driver bytes and reject missing callbacks.
 
 Input must be the results of test_compiler_profiles.mjs or the browser harness.
-Only a native C compiler and Python are needed after portable C generation.
+Node reads the checked-in fixture definitions; a native C compiler executes C.
 """
 import argparse
 import json
@@ -22,6 +22,14 @@ def main():
     args = parser.parse_args()
     directory = args.directory.resolve()
     cases = json.loads((directory / "cases.json").read_text())
+    source = (Path(__file__).with_name("compiler-profile-scenarios.mjs").resolve()).as_uri()
+    script = f"import {{profileCases}} from {json.dumps(source)}; process.stdout.write(JSON.stringify(profileCases));"
+    canonical = json.loads(subprocess.run(["node", "--input-type=module", "-e", script],
+        check=True, capture_output=True, text=True, timeout=10).stdout)
+    if cases != canonical:
+        raise AssertionError("artifact cases do not match the checked-in profile fixtures and oracles")
+    if {path.name for path in directory.glob("*.c")} != {case["name"] + ".c" for case in canonical}:
+        raise AssertionError("artifact C files do not match the complete checked-in profile case set")
     passed, rejected = [], []
     for case in cases:
         with tempfile.TemporaryDirectory(prefix="cowgol C profile ") as temporary:
