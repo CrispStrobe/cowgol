@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "target": "wasm32-wasi",
+  "buildPath": "brickwright/wasm32-wasi",
+  "source": "examples/brickwright/embedded-console.cow",
+  "profile": "wasi",
+  "sourceCommit": "74e23b8007408139f27a2411482c4a539862f32f",
+  "files": [
+    {
+      "path": "program.wasm",
+      "size": 2145,
+      "sha256": "ed68613602eae554cf6ab15aa77402a04683e23c60e1c181ccdeae11180f46cb"
+    },
+    {
+      "path": "COPYING",
+      "size": 1301,
+      "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+    }
+  ]
+}

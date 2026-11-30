@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "repository": "CrispStrobe/cowgol",
+  "runId": 46358017476,
+  "runUrl": "https://github.com/CrispStrobe/cowgol/actions/runs/46358017476",
+  "headCommit": "0d23e1f05f2ab36b567740df6db9a780c99928a7",
+  "sourceCommit": "74e23b8007408139f27a2411482c4a539862f32f",
+  "sourceTree": "ee25d5622e2ddb8c25aceb50e65578cd5ce049db",
+  "artifactId": 15348912494,
+  "archive": "cowgol-wasm32-targets-15348912494.zip",
+  "archiveBytes": 5050,
+  "archiveSha256": "052b7a09ca392b4c3841aec9086e75eac11e1d31e92542488a5ab8ba2f56b68e",
+  "targets": [
+    {
+      "schemaVersion": 1,
+      "target": "wasm32-brickwright",
+      "buildPath": "brickwright/wasm32-brickwright",
+      "source": "examples/brickwright/canvas-circuit.cow",
+      "profile": "brickwright",
+      "sourceCommit": "74e23b8007408139f27a2411482c4a539862f32f",
+      "files": [
+        {
+          "path": "program.wasm",
+          "size": 1952,
+          "sha256": "995c56e3c1d17e3e540f2ee0fcbd6e2723e20a972c2e7d61a2f55e77d332a894"
+        },
+        {
+          "path": "COPYING",
+          "size": 1301,
+          "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "target": "wasm32-wasi",
+      "buildPath": "brickwright/wasm32-wasi",
+      "source": "examples/brickwright/embedded-console.cow",
+      "profile": "wasi",
+      "sourceCommit": "74e23b8007408139f27a2411482c4a539862f32f",
+      "files": [
+        {
+          "path": "program.wasm",
+          "size": 2145,
+          "sha256": "ed68613602eae554cf6ab15aa77402a04683e23c60e1c181ccdeae11180f46cb"
+        },
+        {
+          "path": "COPYING",
+          "size": 1301,
+          "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+        }
+      ]
+    }
+  ],
+  "comparisonBaseline": "25f9fd95bcd1e49713ccf5a148022382415b6fc7",
+  "sourceComparison": [
+    {
+      "path": "bootstrap/cowbe-cgen.bootstrap.c",
+      "producerBlob": "68a4f8e5b17743ef667dcfa09251f2e229b0fa77",
+      "baselineBlob": "68a4f8e5b17743ef667dcfa09251f2e229b0fa77",
+      "equal": true
+    },
+    {
+      "path": "bootstrap/cowfe-cgen.bootstrap.c",
+      "producerBlob": "66172dc98c98055d92eb4f7a45ccadf5b1adb0e7",
+      "baselineBlob": "66172dc98c98055d92eb4f7a45ccadf5b1adb0e7",
+      "equal": true
+    },
+    {
+      "path": "bootstrap/cowlink-cgen.bootstrap.c",
+      "producerBlob": "366d149db8db296dd3fbcd6443defdf03c8818c4",
+      "baselineBlob": "366d149db8db296dd3fbcd6443defdf03c8818c4",
+      "equal": true
+    },
+    {
+      "path": "examples/brickwright/canvas-circuit.cow",
+      "producerBlob": "9ebbcb8f66e8d01c584d4c4bc091453f63e61635",
+      "baselineBlob": "9ebbcb8f66e8d01c584d4c4bc091453f63e61635",
+      "equal": true
+    },
+    {
+      "path": "examples/brickwright/embedded-console.cow",
+      "producerBlob": "9eac87af38bfe42f31769687ce46252631bdcd74",
+      "baselineBlob": "9eac87af38bfe42f31769687ce46252631bdcd74",
+      "equal": true
+    },
+    {
+      "path": "rt/brickwright-console.coh",
+      "producerBlob": "8b1eac6b758dd518ce5ce4a9727b3dd4582259ae",
+      "baselineBlob": "8b1eac6b758dd518ce5ce4a9727b3dd4582259ae",
+      "equal": true
+    },
+    {
+      "path": "rt/cgen-wasm/compiler-host.mjs",
+      "producerBlob": "cea93e775d082613ac353300011c2425195885c8",
+      "baselineBlob": "cea93e775d082613ac353300011c2425195885c8",
+      "equal": true
+    },
+    {
+      "path": "rt/cgen-wasm/malloc.coh",
+      "producerBlob": "423e7a865ef49e89b1b67a57a2684c959a0f003f",
+      "baselineBlob": "423e7a865ef49e89b1b67a57a2684c959a0f003f",
+      "equal": true
+    },
+    {
+      "path": "rt/cgen/argv.coh",
+      "producerBlob": "bef97e724b1706cd5f4865700866e7db5c1441d1",
+      "baselineBlob": "bef97e724b1706cd5f4865700866e7db5c1441d1",
+      "equal": true
+    },
+    {
+      "path": "rt/cgen/brickwright-avr.h",
+      "producerBlob": "c859704ccabf0364428691ff513c32bd75970689",
+      "baselineBlob": "c859704ccabf0364428691ff513c32bd75970689",
+      "equal": true
+    },
+    {
+      "path": "rt/cgen/brickwright-console.h",
+      "producerBlob": "824f05bdfb69a0d3eaba247884e4fecc6f1d5680",
+      "baselineBlob": "824f05bdfb69a0d3eaba247884e4fecc6f1d5680",
+      "equal": true
+    },
+    {
+      "path": "rt/cgen/brickwright-wasm.h",
+      "producerBlob": "2360b06a408176b25755a65584b2efcb8fb33813",
+      "baselineBlob": "2360b06a408176b25755a65584b2efcb8fb33813",
+      "equal": true
+    },
+    {
+      "path": "rt/cgen/brickwright.coh",
+      "producerBlob": "2d6c6883e630ceaf712b47de40fe46f2a192500d",
+      "baselineBlob": "2d6c6883e630ceaf712b47de40fe46f2a192500d",
+      "equal": true
+    },
+    {
+      "path": "rt/cgen/brickwright.h",
+      "producerBlob": "02a1a87f5dfe172986f1023c78aec245c39dcc51",
+      "baselineBlob": "02a1a87f5dfe172986f1023c78aec245c39dcc51",
+      "equal": true
+    },
+    {
+      "path": "rt/cgen/build.py",
+      "producerBlob": "b7594b3b918fc6ed2a86d793285b363fb0fbdb66",
+      "baselineBlob": "b7594b3b918fc6ed2a86d793285b363fb0fbdb66",
+      "equal": true
+    },
+    {
+      "path": "rt/cgen/cowgol.coh",
+      "producerBlob": "cba59d932780e4de97991b68350f62b0a1af1045",
+      "baselineBlob": "cba59d932780e4de97991b68350f62b0a1af1045",
+      "equal": true
+    },
+    {
+      "path": "rt/cgen/cowgol.cos",
+      "producerBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "baselineBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "equal": true
+    },
+    {
+      "path": "rt/cgen/cowgol.h",
+      "producerBlob": "09494e7044224e397d7e3a2c16025c58818a32a9",
+      "baselineBlob": "09494e7044224e397d7e3a2c16025c58818a32a9",
+      "equal": true
+    },
+    {
+      "path": "rt/cgen/file.coh",
+      "producerBlob": "011c73f1775eecaf8a9ad8deeb11ece0dee1cd7f",
+      "baselineBlob": "011c73f1775eecaf8a9ad8deeb11ece0dee1cd7f",
+      "equal": true
+    },
+    {
+      "path": "rt/cgen/malloc.coh",
+      "producerBlob": "aa36d852f6b5807ef774f95ebb771d405d213415",
+      "baselineBlob": "aa36d852f6b5807ef774f95ebb771d405d213415",
+      "equal": true
+    },
+    {
+      "path": "rt/common-file.coh",
+      "producerBlob": "1293f59818a541b56e5eda7818e1e3ac7865e51d",
+      "baselineBlob": "1293f59818a541b56e5eda7818e1e3ac7865e51d",
+      "equal": true
+    },
+    {
+      "path": "rt/common.coh",
+      "producerBlob": "24f1a144e585a1cbf1cf95bc4eff6ef22003216d",
+      "baselineBlob": "24f1a144e585a1cbf1cf95bc4eff6ef22003216d",
+      "equal": true
+    },
+    {
+      "path": "rt/fileio.coh",
+      "producerBlob": "cf299d2cc038afdd2e38abef9e398e6c6146bf50",
+      "baselineBlob": "cf299d2cc038afdd2e38abef9e398e6c6146bf50",
+      "equal": true
+    },
+    {
+      "path": "rt/malloc.coh",
+      "producerBlob": "5d748114320b5994030c604ab926a5a22536a33f",
+      "baselineBlob": "5d748114320b5994030c604ab926a5a22536a33f",
+      "equal": true
+    },
+    {
+      "path": "rt/strings.coh",
+      "producerBlob": "c6fbd22ed2cfcaf444f986fb56e3a6021d1530c0",
+      "baselineBlob": "c6fbd22ed2cfcaf444f986fb56e3a6021d1530c0",
+      "equal": true
+    },
+    {
+      "path": "scripts/compile-wasm.py",
+      "producerBlob": "35d7eac7d71a4869751cddd95992b228e7500433",
+      "baselineBlob": "35d7eac7d71a4869751cddd95992b228e7500433",
+      "equal": true
+    },
+    {
+      "path": "scripts/compile.py",
+      "producerBlob": "40c09d1befe00b2e3aedd6c33c86424c5967dafa",
+      "baselineBlob": "40c09d1befe00b2e3aedd6c33c86424c5967dafa",
+      "equal": true
+    }
+  ]
+}
