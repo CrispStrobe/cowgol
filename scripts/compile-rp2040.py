@@ -50,9 +50,11 @@ def read_elf(blob):
             "<8I", blob, phoff + index * phsize)
         if ptype != 1:
             continue
+        if filesz > memsz or offset + filesz > len(blob):
+            raise ValueError("RP2040 load segment has invalid file bounds")
         if not memsz:
             continue
-        if (physical != address or filesz > memsz or offset + filesz > len(blob)
+        if (physical != address
                 or address < ORIGIN or address + memsz > STATIC_END
                 or permissions & ~7 or not permissions & 4):
             raise ValueError("RP2040 load segment exceeds the code/static area or has invalid file bounds")

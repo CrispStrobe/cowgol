@@ -23,7 +23,4 @@ fi
 
 "$make_command" -j"$jobs"
 
-cp .obj/src/cowfe/+src/cowfe/+cowfe-for-cgen-with-nncgen/cowlink/cowfe-for-cgen-with-nncgen.c bootstrap/cowfe-cgen.bootstrap.c
-cp .obj/src/cowbe/+src/cowbe/+cowbe-for-cgen-with-nncgen/cowlink/cowbe-for-cgen-with-nncgen.c bootstrap/cowbe-cgen.bootstrap.c
-cp .obj/src/cowlink/+src/cowlink/+cowlink-for-cgen-with-nncgen/cowlink/cowlink-for-cgen-with-nncgen.c bootstrap/cowlink-cgen.bootstrap.c
-cp .obj/src/cowwrap/+src/cowwrap/+cowwrap-with-nncgen/cowlink/cowwrap-with-nncgen.c bootstrap/cowwrap.bootstrap.c
+"${PYTHON:-python3}" scripts/update-bootstrap.py

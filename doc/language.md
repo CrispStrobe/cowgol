@@ -157,6 +157,19 @@ j := j + 1;             # as a special exception, numeric constants work anywher
 
 In addition, there are the `<<` and `>>` operators. These are special; the
 RHS must always be a `uint8`. (And you'll get an error if it's not.)
+A typed literal can use a variable shift count, for example
+`(1 as uint32) << count`. An untyped literal needs a constant count because
+its storage width is not yet known.
+
+Numeric tokens can use decimal digits or the `0b`, `0o`, `0d` and `0x`
+prefixes, with underscores between digits for readability. A prefix must
+be followed by at least one digit. The compiler stores numeric tokens as
+32-bit bit patterns: magnitudes from zero through `4294967295` are accepted,
+and larger tokens are rejected instead of silently losing their high bits.
+The upper half of that range represents negative values in the compiler's
+signed literal store. Where a backend provides 64-bit types, construct wider
+values using typed operations, such as `(1 as uint64) << 40`. To preserve an
+unsigned 32-bit pattern when widening, use `(0xffffffff as uint32) as uint64`.
 
 Unlike C, arithmetic always happens at the specified size. Always try to use
 the smallest type possible to solve the problem, for efficiency.

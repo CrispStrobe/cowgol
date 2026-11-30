@@ -425,6 +425,9 @@ sub LexerReadToken(): (token: uint8) is
 	sub lexer_i_read_number() is
 		token_value := 0;
 		var base: int32 := 10;
+		var has_digit: uint8 := 0;
+		var limit: uint32 := 429496729;
+		var last_digit: uint8 := 5;
 
 		var type: uint8;
 		var token: uint8;
@@ -432,11 +435,12 @@ sub LexerReadToken(): (token: uint8) is
 		if c == '0' then
 			c := lexer_i_getchar();
 			case c is
-				when 'b': base := 2;
-				when 'o': base := 8;
+				when 'b': base := 2; limit := 2147483647; last_digit := 1;
+				when 'o': base := 8; limit := 536870911; last_digit := 7;
 				when 'd': base := 10;
-				when 'x': base := 16;
+				when 'x': base := 16; limit := 268435455; last_digit := 15;
 				when else:
+					has_digit := 1; # The leading zero is a decimal digit.
 					pushed_char := c;
 					(type, token) := lexer_i_ctype(c);
 					if (type & CTYPE_IDCONT) == 0 then
@@ -448,6 +452,10 @@ sub LexerReadToken(): (token: uint8) is
 			pushed_char := c;
 		end if;
 
+		# Arith stores a 32-bit bit pattern. Check the unsigned magnitude
+		# before each multiply/add so a wider token cannot silently wrap.
+		# The per-base limits above are UINT32_MAX / base and its remainder;
+		# keeping them explicit avoids a division for every numeric token.
 		loop
 			c := ToLower(lexer_i_getchar());
 			if c == '_' then
@@ -470,8 +478,16 @@ sub LexerReadToken(): (token: uint8) is
 				EndError();
 			end if;
 
+			if ((token_value as uint32) > limit)
+					or (((token_value as uint32) == limit) and (c > last_digit)) then
+				SimpleError("number exceeds the 32-bit literal range");
+			end if;
 			token_value := token_value*base + (c as int32);
+			has_digit := 1;
 		end loop;
+		if has_digit == 0 then
+			SimpleError("number requires at least one digit");
+		end if;
 	end sub;
 
 	sub lexer_i_malformed(s: string) is

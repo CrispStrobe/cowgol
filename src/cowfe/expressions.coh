@@ -174,7 +174,7 @@ end sub;
 
 sub expr_i_checkrhsconst(rhs: [Node]) is
 	if rhs.op != MIDCODE_CONSTANT then
-		SimpleError("LHS of shift can only be constant if the RHS is also constant");
+		SimpleError("untyped LHS of shift requires a constant RHS");
 	end if;
 end sub;
 
@@ -186,13 +186,20 @@ sub expr_i_checkshift(lhs: [Node], rhs: [Node]) is
 end sub;
 
 sub ExprShift(sop: uint8, uop: uint8, lhs: [Node], rhs: [Node]): (result: [Node]) is
+	# Folding must not bypass the same operand checks used for runtime
+	# shifts. A typed constant has a known width and can use a variable
+	# count; only an untyped LHS needs an entirely constant expression.
+	expr_i_checkshift(lhs, rhs);
+	if lhs.type == nil then
+		expr_i_checkrhsconst(rhs);
+	end if;
+
 	var op := uop;
 	if IsSNum(lhs.type) != 0 then
 		op := sop;
 	end if;
 
-	if lhs.op == MIDCODE_CONSTANT then
-		expr_i_checkrhsconst(rhs);
+	if (lhs.op == MIDCODE_CONSTANT) and (rhs.op == MIDCODE_CONSTANT) then
 		if CanFoldConstant2(op, NodeWidth(lhs), lhs, rhs) != 0 then
 			lhs.constant.value := FoldConstant2(op, lhs, rhs);
 			result := lhs;
@@ -200,8 +207,6 @@ sub ExprShift(sop: uint8, uop: uint8, lhs: [Node], rhs: [Node]): (result: [Node]
 			return;
 		end if;
 	end if;
-	expr_i_checkshift(lhs, rhs);
-
 	var ltype := lhs.type;
 	result := MidC2Op(op, NodeWidth(lhs), lhs, rhs);
 	result.type := ltype;

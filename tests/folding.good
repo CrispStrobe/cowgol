@@ -22,3 +22,13 @@ mul16u-wrap: yes
 div16u-width: yes
 div16s-width: yes
 shift16s-width: yes
+literal8-left: yes
+literal8-right: yes
+literal16-left: yes
+literal16-right: yes
+literal32-left: yes
+literal32-right: yes
+constant-lt: yes
+constant-le: yes
+constant-gt: yes
+constant-ge: yes

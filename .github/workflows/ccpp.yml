@@ -33,6 +33,8 @@ jobs:
       # Finish independent targets so a failure still reports every platform.
       # Ninja retains a failing exit status when any target fails.
       run: make -j$(nproc) NINJA='ninja -k 0'
+    - name: Verify bootstrap publication
+      run: python3 tests/test_bootstrap_publication.py -v
     - name: Verify legacy console input
       env:
         COWGOL_REQUIRE_NATIVE_TESTS: '1'
