@@ -182,6 +182,17 @@ and ROMs match between those identities. The [qualification report](wasm-cpm-boa
 distinguishes the six-platform baseline-machine matrix from the additional
 Node/Firefox and application checks against the corrected BIOS.
 
+Routine package qualification now pins
+`7ae919fdd9c88901617d0379bb537152154868de` in all three board checkouts.
+Its 17 imported modules, configuration and ROM files match BIOS merge
+`7deea79d756af130ac8ec44c1a52b140a44eeb70` byte for byte; the later controller
+display changes do not enter this dependency closure. Compared with the old
+routine pin, only `bios.bin` changes in that closure: byte 137 becomes `03h`
+instead of `46h`, publishing the WBOOT jump-table slot rather than the
+implementation address. The
+[P01 closure receipt](../reports/p01-bios-20261130/board-closure.json) records
+every input hash. These identity checks do not replace execution receipts.
+
 ## Qualification and reconstruction
 
 The [workflow](../.github/workflows/wasm-cpm-board.yml) builds one package and
@@ -196,6 +207,18 @@ failed-build recovery, concurrency, mutation during asset loading, output
 bounds, fake-prompt loops, entered-guest cancellation, parent responsiveness
 and fresh-worker recovery. The disk oracle independently reads directory
 extents and records from the resulting disk.
+
+Every Node process, browser page and dedicated-worker qualification also
+runs the same hand-encoded BIOS witness independently of the compiler. It
+derives CONIN/CONOUT from page zero, checks exact seven-bit echo and actual
+warm boot, and checks both cold and warm vectors. A negative control changes
+the single repaired BIOS operand back to its historical value: the witness
+must enter the guest, produce no program output, and fail the BIOS-integrity
+check instead of completing. A subsequent fresh machine must still pass.
+The JSON `biosVector` receipt binds those observations to COM, CCP/BDOS and
+corrected/reverted BIOS hashes. The build job additionally runs the upstream
+four-test serial/VDP BIOS-vector suite; only the serial BIOS is used by this
+portable compiler package matrix.
 
 ```sh
 BW_BOARD_ROOT=/path/to/bw-board node --test \
