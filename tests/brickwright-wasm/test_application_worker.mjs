@@ -3,7 +3,88 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { Worker } from 'node:worker_threads';
+import { EventEmitter } from 'node:events';
 import { consoleOutput, expectedEvents } from './application-scenarios.mjs';
+import { createCowgolWorkerRunner } from '../../rt/cgen-wasm/application-worker.mjs';
+import { qualifyManagedWorkers } from './application-managed-scenarios.mjs';
+import { command, textCommand, wasi, i32, words, equal32, emit } from './application-fixtures.mjs';
+
+test('owned workers bound output, deadlines and cancellation with fresh recovery', { timeout: 20000 }, async () => {
+  const receipt = await qualifyManagedWorkers(createCowgolWorkerRunner, onEntered => {
+    const worker = new Worker(new URL('./application-managed-node-worker.mjs', import.meta.url));
+    worker.on('message', data => { if (data.entered) onEntered(); });
+    return worker;
+  });
+  assert.equal(receipt.cancelledAfterEntry, true);
+  assert.equal(receipt.disposedAfterEntry, true);
+});
+
+test('worker transport failures and traps reject without leaking state', async () => {
+  let workers = 0;
+  const runner = createCowgolWorkerRunner({ createWorker() {
+    workers++;
+    return new Worker(new URL('./application-managed-node-worker.mjs', import.meta.url));
+  } });
+  try {
+    for (const timeoutMs of [0, -1, 1.5, Infinity, 2147483648]) {
+      await assert.rejects(runner.run(textCommand('no'), { timeoutMs }), RangeError);
+    }
+    await assert.rejects(runner.run(textCommand('no'), { brickwright: {} }), /inside the worker/);
+    assert.equal(workers, 0);
+    await assert.rejects(runner.run(command([], [0x00])), WebAssembly.RuntimeError);
+    await assert.rejects(runner.run(new Uint8Array([0])), WebAssembly.CompileError);
+    await assert.rejects(runner.run(textCommand('no'), { context: () => {} }), /clone/i);
+    const after = await runner.run(textCommand('fresh after errors'));
+    assert.equal(new TextDecoder().decode(after.stdout), 'fresh after errors');
+  } finally { runner.dispose(); }
+});
+
+test('cancellation and replacement suppress results while Node termination is pending', async t => {
+  class DeferredWorker extends EventEmitter {
+    postMessage(request) { this.request = request; }
+    terminate() { return new Promise(resolve => { this.release = resolve; }); }
+    result(text) {
+      this.emit('message', { channel: this.request.channel, id: this.request.id, type: 'result',
+        result: { status: 0, stdout: new TextEncoder().encode(text), stderr: new Uint8Array(), memorySize: 65536 } });
+    }
+  }
+  for (const action of ['cancel', 'abort', 'dispose', 'replace']) await t.test(action, async () => {
+    const workers = [];
+    const runner = createCowgolWorkerRunner({ createWorker() {
+      const worker = new DeferredWorker(); workers.push(worker); return worker;
+    } });
+    const abort = new AbortController();
+    const old = runner.run(textCommand('old'), { signal: abort.signal });
+    const refused = assert.rejects(old, { name: 'AbortError', code: 'COWGOL_CANCELLED' });
+    workers[0].result('old'); // The command finished; transport teardown has not.
+    let fresh;
+    if (action === 'replace') fresh = runner.run(textCommand('new'));
+    else if (action === 'abort') abort.abort();
+    else runner[action]();
+    workers[0].release();
+    await refused;
+    if (fresh) {
+      workers[1].result('new'); workers[1].release();
+      assert.equal(new TextDecoder().decode((await fresh).stdout), 'new');
+    }
+    runner.dispose();
+  });
+});
+
+test('managed workers snapshot shared source and stdin before asynchronous startup', async () => {
+  const bytes = command([wasi('fd_read'), wasi('fd_write')], call => [
+    equal32(call('fd_read', i32(0), i32(32), i32(1), i32(8)), 0), emit(call, 256, 3),
+  ], { segments: [[32, words(256, 3)]] });
+  const source = new Uint8Array(new SharedArrayBuffer(bytes.length)); source.set(bytes);
+  const input = new Uint8Array(new SharedArrayBuffer(3)); input.set([111, 108, 100]);
+  const runner = createCowgolWorkerRunner({ createWorker: () =>
+    new Worker(new URL('./application-managed-node-worker.mjs', import.meta.url)) });
+  try {
+    const pending = runner.run(source, { stdin: input });
+    source.fill(0); input.fill(0);
+    assert.equal(new TextDecoder().decode((await pending).stdout), 'old');
+  } finally { runner.dispose(); }
+});
 
 function workerRequest(t, kind) {
   const worker = new Worker(new URL('./application-node-worker.mjs', import.meta.url));
