@@ -205,6 +205,12 @@ def toolchain(
     for k, v in self.args.items():
         setattr(self, k, v)
 
+    if config.selected_build:
+        if id in config.NATIVE_TARGETS and runtime != config.NATIVE_TARGETS[id]["runtime"]:
+            raise ValueError(f"native input declaration differs from {id} runtime {runtime}")
+        if id not in config.checked_targets:
+            self.tester = None
+
     items = {}
     if cowfe:
         items["bin/cowfe-" + id] = cowfe
@@ -253,7 +259,7 @@ TOOLCHAINS.append(
     )
 )
 
-if not config.core_build:
+if config.include_toolchain("ncpm"):
     TOOLCHAINS.append(
         toolchain(
             name="ncpm",
@@ -269,6 +275,7 @@ if not config.core_build:
         )
     )
 
+if config.include_toolchain("ncpmz"):
     TOOLCHAINS.append(
         toolchain(
             name="ncpmz",
@@ -284,6 +291,7 @@ if not config.core_build:
         )
     )
 
+if config.include_toolchain("unixv7"):
     TOOLCHAINS.append(
         toolchain(
             name="unixv7",
@@ -299,6 +307,7 @@ if not config.core_build:
         )
     )
 
+if config.include_toolchain("bk10dx"):
     TOOLCHAINS.append(
         toolchain(
             name="bk10dx",
@@ -313,6 +322,7 @@ if not config.core_build:
         )
     )
 
+if config.include_toolchain("fuzix6303"):
     TOOLCHAINS.append(
         toolchain(
             name="fuzix6303",
@@ -488,7 +498,7 @@ if config.has_amigacpm:
         )
     )
 
-if config.has_tass64:
+if config.has_tass64 and not config.selected_build:
     BOARD_TOOLCHAINS.append(
         toolchain(
             name="eater6502",

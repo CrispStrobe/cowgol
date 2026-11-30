@@ -17,6 +17,23 @@ if config.core_build:
               "src/cowlink+cowlink-for-cgen-with-nncgen",
               "src/cowwrap+cowwrap-with-nncgen"],
     )
+elif config.selected_build:
+    from src.toolchains import TOOLCHAINS
+
+    for toolchain in TOOLCHAINS:
+        if toolchain.localname not in config.selected_targets:
+            continue
+        toolchain.materialise()
+        name = toolchain.localname
+        built = export(
+            name="target-" + name,
+            deps=[toolchain, toolchain.runtime + "+cowgolcoo"],
+            items={f"bin/targets/{name}/{program}{toolchain.binext}":
+                   f"examples+{program}-for-{name}"
+                   for program in ("argv", "file", "filetester", "helloworld", "icando", "mandel")},
+        )
+        if name in config.checked_targets:
+            export(name="check-" + name, deps=[built, "tests+tests-" + name])
 else:
     export(
         name="all",

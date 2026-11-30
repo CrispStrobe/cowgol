@@ -1,15 +1,53 @@
 import os
+import shutil
+from build.native_targets import NATIVE_TARGETS
 
 build_profile = os.environ.get("COWGOL_BUILD_PROFILE", "full")
-if build_profile not in ("core", "full"):
-    raise ValueError("COWGOL_BUILD_PROFILE must be core or full")
+if build_profile not in ("core", "selected", "full"):
+    raise ValueError("COWGOL_BUILD_PROFILE must be core, selected or full")
 core_build = build_profile == "core"
+selected_build = build_profile == "selected"
+selected_targets = set(os.environ.get("COWGOL_BUILD_TARGETS", "").split()) if selected_build else set()
+checked_targets = set(os.environ.get("COWGOL_CHECK_TARGETS", "").split()) if selected_build else set()
+
+
+def include_toolchain(name, available=True):
+    if selected_build:
+        return name in selected_targets
+    return not core_build and available
+
+
+if selected_build:
+    if not selected_targets:
+        raise ValueError("selected profile requires at least one target/<name> or check/<name>")
+    unknown = selected_targets - NATIVE_TARGETS.keys()
+    if unknown:
+        raise ValueError("unknown native target(s): " + ", ".join(sorted(unknown)))
+    if not checked_targets <= selected_targets:
+        raise ValueError("checked targets must also be selected")
+    for name in sorted(selected_targets):
+        declaration = NATIVE_TARGETS[name]
+        groups = [declaration["assembler"]]
+        if name in checked_targets:
+            if declaration["executor"] is None:
+                raise ValueError(f"check/{name} has no qualified reference executor; use target/{name} for build-only output")
+            groups += [declaration["executor"], {"name": "fixture comparison", "sources": (), "commands": ("timeout", "diff")}]
+        for directory in (declaration["runtime"],):
+            if not os.path.isdir(directory):
+                raise ValueError(f"target/{name} requires runtime source {directory}")
+        for group in groups:
+            for directory in group["sources"]:
+                if not os.path.isdir(directory):
+                    raise ValueError(f"{'check' if group is declaration['executor'] else 'target'}/{name} requires {group['name']} source {directory}")
+            for command in group["commands"]:
+                if not shutil.which(command):
+                    raise ValueError(f"target {name} requires {group['name']} command {command}")
 
 
 def enable_if(command):
     if core_build:
         return False
-    return os.system(f"command -v {command} > /dev/null") == 0
+    return shutil.which(command) is not None
 
 
 has_gccataritos = enable_if("m68k-atari-mint-as")
@@ -24,13 +62,13 @@ has_qemu386 = enable_if("qemu-i386")
 has_qemuppc = enable_if("qemu-ppc")
 has_qemu68k = enable_if("qemu-m68k")
 
-has_ataritos = has_gccataritos
-has_amigacpm = has_gccataritos
-has_msdos = has_nasm
-has_lx386 = has_gcc386
-has_lxthumb2 = has_gccthumb2
-has_lx68k = has_gcc68k
-has_lxppc = has_gccpowerpc
-has_bbct = has_tass64
-has_bbctiny = has_tass64
-has_bbct6502 = has_tass64
+has_ataritos = include_toolchain("ataritos", has_gccataritos)
+has_amigacpm = include_toolchain("amigacpm", has_gccataritos)
+has_msdos = include_toolchain("msdos", has_nasm)
+has_lx386 = include_toolchain("lx386", has_gcc386)
+has_lxthumb2 = include_toolchain("lxthumb2", has_gccthumb2)
+has_lx68k = include_toolchain("lx68k", has_gcc68k)
+has_lxppc = include_toolchain("lxppc", has_gccpowerpc)
+has_bbct = include_toolchain("bbct", has_tass64)
+has_bbctiny = include_toolchain("bbctiny", has_tass64)
+has_bbct6502 = include_toolchain("bbct6502", has_tass64)
