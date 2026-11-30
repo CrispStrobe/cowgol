@@ -32,6 +32,13 @@ if (!isMainThread) {
     });
   });
   assert.deepEqual(worker, main, 'Node main/worker generated output differs');
+  if (process.argv[4]) {
+    const reference = resolve(process.argv[4]);
+    for (const result of main.results) {
+      assert.equal(result.c, await readFile(reference + '/' + result.name + '.c', 'utf8'),
+        result.name + ': generated C differs from producer reference');
+    }
+  }
   for (const result of main.results) await writeFile(output + '/' + result.name + '.c', result.c);
   await writeFile(output + '/cases.json', JSON.stringify(profileCases, null, 2) + '\n');
   await writeFile(output + '/results.json', JSON.stringify(main.results.map(({c, ...result}) => result), null, 2) + '\n');

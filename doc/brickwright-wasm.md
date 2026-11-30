@@ -1,5 +1,9 @@
 # Cowgol WebAssembly targets
 
+For the WASM-hosted compiler's explicit host and embedded-console C output
+profiles, see [portable C profiles](portable-c-profiles.md). These generate
+standalone C and retain the existing raw `compileCowgol` API.
+
 The WebAssembly driver produces a standalone **wasm32 command module** from
 Cowgol's checked-in C bootstrap and Emscripten. There are two target profiles:
 

@@ -1,0 +1,154 @@
+name: Portable C compiler profiles
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - '.github/workflows/wasm-cgen-profiles.yml'
+      - '.gitattributes'
+      - 'bootstrap/*-cgen.bootstrap.c'
+      - 'rt/*.coh'
+      - 'rt/cgen/**'
+      - 'rt/cgen-wasm/compiler-host.mjs'
+      - 'scripts/compile.py'
+      - 'scripts/build-wasm-tools.py'
+      - 'scripts/build-brickwright.py'
+      - 'scripts/verify-brickwright-artifacts.py'
+      - 'doc/brickwright-targets.json'
+      - 'tests/brickwright-wasm/*compiler*'
+  pull_request:
+    paths:
+      - '.github/workflows/wasm-cgen-profiles.yml'
+      - '.gitattributes'
+      - 'bootstrap/*-cgen.bootstrap.c'
+      - 'rt/*.coh'
+      - 'rt/cgen/**'
+      - 'rt/cgen-wasm/compiler-host.mjs'
+      - 'scripts/compile.py'
+      - 'scripts/build-wasm-tools.py'
+      - 'scripts/build-brickwright.py'
+      - 'scripts/verify-brickwright-artifacts.py'
+      - 'doc/brickwright-targets.json'
+      - 'tests/brickwright-wasm/*compiler*'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Fresh C compiler profiles and native parity
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: emscripten-core/emsdk
+          ref: 0b3bcbc3b005cbb811d48e497eabcc6846d43001 # 3.1.64
+          path: .deps/emsdk
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned Emscripten SDK
+        run: |
+          .deps/emsdk/emsdk install 3.1.64
+          .deps/emsdk/emsdk activate 3.1.64
+      - name: Build and verify the actual compiler package
+        shell: bash
+        run: |
+          source .deps/emsdk/emsdk_env.sh
+          make brickwright/wasm-tools
+          python3 scripts/verify-brickwright-artifacts.py dist/brickwright/wasm-tools --target wasm-tools --source-commit "$GITHUB_SHA"
+      - name: Compile through fresh instances, execute C and compare native-driver bytes
+        run: |
+          node tests/brickwright-wasm/test_compiler_tools.mjs dist/brickwright/wasm-tools .obj/legacy-compiler
+          python3 tests/brickwright-wasm/verify_compiler_outputs.py .obj/legacy-compiler
+          node tests/brickwright-wasm/test_compiler_profiles.mjs dist/brickwright/wasm-tools dist/cgen-profile-reference
+          python3 tests/brickwright-wasm/verify_compiler_profile_outputs.py dist/cgen-profile-reference
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cowgol-cgen-profile-tools
+          path: dist/brickwright/wasm-tools/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cowgol-cgen-profile-reference
+          path: dist/cgen-profile-reference/
+          if-no-files-found: error
+
+  node:
+    name: C profiles Node 22 / ${{ matrix.os }}
+    needs: build
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: cowgol-cgen-profile-tools
+          path: dist/brickwright/wasm-tools
+      - uses: actions/download-artifact@v4
+        with:
+          name: cowgol-cgen-profile-reference
+          path: dist/cgen-profile-reference
+      - name: Verify the same payload and require exact portable C on this host
+        run: |
+          python3 scripts/verify-brickwright-artifacts.py dist/brickwright/wasm-tools --target wasm-tools --source-commit "${{ github.sha }}"
+          node tests/brickwright-wasm/test_compiler_profiles.mjs dist/brickwright/wasm-tools dist/cgen-profile-result dist/cgen-profile-reference
+      - name: Compile and execute POSIX host C and portable console C
+        if: runner.os != 'Windows'
+        run: python3 tests/brickwright-wasm/verify_compiler_profile_outputs.py dist/cgen-profile-result
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cowgol-cgen-profile-node-${{ matrix.os }}
+          path: dist/cgen-profile-result/
+          if-no-files-found: error
+
+  browser:
+    name: C profiles page and worker / ${{ matrix.browser }}
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: cowgol-cgen-profile-tools
+          path: dist/brickwright/wasm-tools
+      - name: Install the pinned browser toolchain
+        run: |
+          python3 -m pip install playwright==1.62.0
+          python3 -m playwright install --with-deps ${{ matrix.browser }}
+      - name: Compile in the actual page and worker and execute the generated C
+        run: |
+          python3 scripts/verify-brickwright-artifacts.py dist/brickwright/wasm-tools --target wasm-tools --source-commit "$GITHUB_SHA"
+          python3 tests/brickwright-wasm/test_compiler_profiles_browser.py dist/brickwright/wasm-tools --browser ${{ matrix.browser }} --output dist/cgen-profile-result
+          python3 tests/brickwright-wasm/verify_compiler_profile_outputs.py dist/cgen-profile-result
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cowgol-cgen-profile-browser-${{ matrix.browser }}
+          path: dist/cgen-profile-result/
+          if-no-files-found: error
