@@ -75,7 +75,7 @@ export function cowgolProfile(profile = 'host', configuration = {}) {
     }
     flags[name] = required || (value ?? false);
   }
-  const ramSize = configuration.ramSize ?? (embedded ? 65536 : 4194304);
+  const ramSize = configuration.ramSize === undefined ? (embedded ? 65536 : 4194304) : configuration.ramSize;
   if (!Number.isSafeInteger(ramSize) || ramSize < 8 || ramSize % 8) {
     throw new TypeError('ramSize must be a positive safe integer multiple of eight bytes');
   }
@@ -134,7 +134,7 @@ export async function compileCowgolProfile(source, options = {}) {
   if (typeof source !== 'string') throw new TypeError('source must be a string');
   const contract = cowgolProfile(options.profile ?? 'host', options.configuration);
   const explicitArena = options.configuration?.ramSize !== undefined;
-  const includes = options.includePaths ?? [];
+  const includes = options.includePaths === undefined ? [] : options.includePaths;
   if (!Array.isArray(includes)) throw new TypeError('includePaths must be an array');
   const filename = projectPath(options.filename ?? 'program.cow');
   const sourceDirectory = filename.slice(0, filename.lastIndexOf('/') + 1);

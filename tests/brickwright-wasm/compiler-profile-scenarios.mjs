@@ -77,11 +77,12 @@ export async function qualifyCompilerProfiles(api, options = {}) {
     {profile: 'arduino-uno'}, {configuration: {model: 'cgen32-le'}},
     {configuration: {ramSize: 7}}, {configuration: {ramSize: 15}},
     {configuration: {ramSize: Infinity}}, {configuration: {noMain: 1}},
+    {configuration: {ramSize: null}}, {configuration: []},
     {configuration: {pointerBits: 32}}, {configuration: {endianness: 'big'}},
     {profile: 'embedded-console', configuration: {noArgs: false}},
     {profile: 'embedded-console', configuration: {noPosix: false}},
     {profile: 'embedded-console', configuration: {withBrickwright: false}},
-    {includePaths: ['../escape']}, {includePaths: ['/absolute']}, {includePaths: 'lib'},
+    {includePaths: ['../escape']}, {includePaths: ['/absolute']}, {includePaths: 'lib'}, {includePaths: null},
   ];
   for (const bad of badOptions) {
     try { await compileCowgolProfile('include "cowgol.coh";', {...options, ...bad}); }
