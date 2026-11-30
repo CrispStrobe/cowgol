@@ -230,6 +230,16 @@ The adapter runs each stage in a fresh instance with isolated virtual filesystem
 
 **The compiler API returns C, not a final WASM application.** Use a suitable C toolchain and the target runtime for the next build stage. Its low-level C output includes `cowgol.h` (in `rt/cgen`). The adapter does not create a worker automatically. See [the WASM compiler guide](doc/brickwright-wasm.md), [implementation](rt/cgen-wasm/compiler-host.mjs) and [tests](tests/brickwright-wasm/test_compiler_tools.mjs).
 
+## Replay native CP/M programs in WebAssembly
+
+The separate CP/M reference emulator runs native COM instructions through Z80Ex and Cowgol's host BIOS/BDOS services in Node, browser pages, or dedicated workers. Its `runCpmWasm` API supplies fresh in-memory drives A–P, buffered byte input/output, returned file contents, a CPU-step budget, and an output limit. Workers provide responsive execution and cancellation. This is a COM execution tool with a BDOS shim; it does not boot a complete CP/M operating system or disk image.
+
+```sh
+python3 scripts/build-cpmemu-wasm.py --output-dir dist/cpmemu-wasm
+```
+
+**The emulator package links GPL v2 Z80Ex**, and includes its notices, SDK runtime notices, and corresponding source archive. It is separate from the BSD WASM application runner and the 23 catalog build targets. See the [CP/M WASM guide](doc/cpmemu-wasm.md) for Node/browser usage, the execution contract, reproducible builds, and exact corpus replay.
+
 ## Application and physical-computing interfaces
 
 The [typed host ABI](rt/cgen/brickwright.coh), originally developed for Brickwright, allows compiled Cowgol to call console, GPIO, analog I/O, time, canvas and turtle operations. The C declarations are in [brickwright.h](rt/cgen/brickwright.h). A full native C host or the WASM application-host route can expose all 28 callbacks; concrete boards and native retro runtimes supply only their implemented subsets.

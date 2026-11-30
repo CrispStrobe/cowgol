@@ -12,6 +12,7 @@ Cowgol is a small-system language and compiler toolchain spanning historical com
 | Build compiler tools from the self-hosted sources | [Building the compiler](building.md), [compiler internals](toolchain.md), [object file format](coofile.md) |
 | Discover target IDs, prerequisites and output formats | [Build and artifact catalog](brickwright-builds.md), [machine-readable catalog](brickwright-targets.json) |
 | Compile or run the compiler in a browser | [WebAssembly applications and compiler tools](brickwright-wasm.md) |
+| Replay native COM programs in Node, a browser, or a worker | [CP/M WASM reference emulator](cpmemu-wasm.md) — separate GPL v2 tool with exact file/console replay |
 
 ## Target guides
 
