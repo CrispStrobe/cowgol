@@ -33,15 +33,15 @@ function parsearglist(argspec)
     local args = {}
     argspec = (argspec or ""):gsub("^%(", ""):gsub("%)$", "")
     for _, word in ipairs(split(argspec or "")) do
-		_, _, name, type = word:find("^([^:]+): *(.*)$")
-		if not name then
-			_, _, type, name = word:find("^(.*) +(%w+)$")
-			if not type then
-				error("unparseable argument: '"..word.."'")
-			end
+        local name, argtype = word:match("^([^:]+): *(.*)$")
+        if not name then
+            argtype, name = word:match("^(.*) +(%w+)$")
+            if not argtype then
+                error("unparseable argument: '"..word.."'")
+            end
         end
 
-        args[#args+1] = { name = name, type = type }
+        args[#args+1] = { name = name, type = argtype }
     end
     return args
 end
@@ -50,9 +50,9 @@ function loadmidcodes(filename)
     local infp = io.open(filename, "r")
     local midcodes = {}
 	id = 1
-    for line in infp:lines() do
+    for rawline in infp:lines() do
         local tokens = {}
-        line = line:gsub(" *#.*$", "")
+        local line = rawline:gsub(" *#.*$", "")
         if (line ~= "") then
             local _, _, hassizes, ins, outs, name, args, emitter = line:find("^%s*(%S+)%s+(%S+)%s+(%S+)%s+(%w+)(%b())%s*=%s*(%b())%s*$")
             if not name then
