@@ -73,9 +73,10 @@ sub case_uint32(i: uint32): (out: uint8) is
 		when 1: out := 1;
 		when 2: out := 2;
 		when 3: out := 3;
-		when 0xf000000: out := 5;
-		when 0xf000001: out := 6;
-		when 0xf000002: out := 7;
+		when 0xf0000000: out := 5;
+		when 0xf0000001: out := 6;
+		when 0xf0000002: out := 7;
+		when 0x80000000: out := 8;
 		when else: out := 4;
 	end case;
 end sub;
@@ -218,6 +219,7 @@ sub test_case_longs() is
 	print("uint32 of 2 == 2"); if case_uint32(2) == 2 then yes(); else no(); end if;
 	print("uint32 of 9 == 4"); if case_uint32(9) == 4 then yes(); else no(); end if;
 	print("uint32 of 0xf0000000 == 5"); if case_uint32(0xf0000000) == 5 then yes(); else no(); end if;
+	print("uint32 of 0x80000000 == 8"); if case_uint32(0x80000000) == 8 then yes(); else no(); end if;
 
 	print("int32 of -2 == -2"); if case_int32(-2) == -2 then yes(); else no(); end if;
 	print("int32 of 9 == 4"); if case_int32(9) == 4 then yes(); else no(); end if;

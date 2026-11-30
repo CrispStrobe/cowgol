@@ -435,6 +435,47 @@ probe(-7, -1); probe(-7, 3); probe(7, -3);
                     self.assertNotEqual(result.returncode, 0)
                     self.assertIn("division by zero", result.stderr)
 
+    def test_case_labels_match_selector_width_including_signed_minimum(self):
+        # C spells INT32_MIN as a negated positive literal, which has type
+        # long on LP64 hosts. A bare comparison against Cowgol's uint32
+        # storage then compares +2147483648 to -2147483648 and misses.
+        statements = ['include "cowgol.coh";']
+        calls = []
+        expected = []
+        for width in (8, 16, 32, 64):
+            half = 1 << (min(width, 32) - 1)
+            labels = (-half, -half + 1, -2, -1, 0, 1, half - 1)
+            for signed in (False, True):
+                typename = f"{'int' if signed else 'uint'}{width}"
+                name = f"case_{typename}"
+                statements += [f'sub {name}(value: {typename}) is',
+                               'case value is']
+                statements += [f'when {label}: print_i8({index});'
+                               for index, label in enumerate(labels, 1)]
+                statements += ['when else: print_i8(0);',
+                               'end case; print_nl(); end sub;']
+                calls += [f'{name}({label});' for label in labels]
+                expected += [str(index) for index in range(1, len(labels) + 1)]
+                # Static initialization must preserve each label's complete
+                # bit pattern, including the high word of negative int64s.
+                statements += [f'var values_{typename}: {typename}[] := {{' +
+                               ', '.join(str(label) for label in labels) + '};']
+                calls += [f'{name}(values_{typename}[{index}]);'
+                          for index in range(len(labels))]
+                expected += [str(index) for index in range(1, len(labels) + 1)]
+                calls += [f'{name}(7);']
+                expected += ['0']
+                if width == 64:
+                    # Equal low words must not make distinct high words match.
+                    calls += [f'{name}((1 as {typename}) << 31);',
+                              f'{name}((1 as {typename}) << 63);',
+                              f'{name}((-1 as uint32) as {typename});']
+                    expected += ['0', '0', '0']
+        source = '\n'.join(statements + calls)
+        for optimize in ("-O0", "-O2"):
+            with self.subTest(optimize=optimize):
+                self.run_rows(source, expected, optimize=optimize)
+
 
 if __name__ == "__main__":
     unittest.main()

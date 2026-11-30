@@ -627,13 +627,18 @@ gen BLTS8(v8:lhs, v8:rhs):b { BranchSigned(self.n[0], 8, "<"); }
 // --- Case -----------------------------------------------------------------
 
 %{
-	sub Whencase(value: Arith, falselabel: LabelRef) is
+	sub Whencase(width: uint8, value: Arith, falselabel: LabelRef) is
 		var vid := varstack[varsp-1];
 		E("\tif (v");
 		E_u16(vid);
-		E(" != ");
+		# Case selectors use unsigned storage. Convert labels to that width
+		# before comparison; on LP64 C hosts, -2147483648 is signed long and
+		# would otherwise make the uint32 selector compare as signed long.
+		E(" != (i");
+		E_u8(width);
+		E(")(");
 		E_i32(value);
-		E(") goto ");
+		E(")) goto ");
 		E_labelref(falselabel);
 		E(";\n");
 	end sub;
@@ -644,10 +649,10 @@ gen STARTCASE2(v2);
 gen STARTCASE4(v4);
 gen STARTCASE8(v8);
 
-gen WHENCASE1():c { Whencase($c.value & 0xff, $c.falselabel); }
-gen WHENCASE2():c { Whencase($c.value & 0xffff, $c.falselabel); }
-gen WHENCASE4():c { Whencase($c.value & 0xffffffff, $c.falselabel); }
-gen WHENCASE8():c { Whencase($c.value, $c.falselabel); }
+gen WHENCASE1():c { Whencase(1, $c.value, $c.falselabel); }
+gen WHENCASE2():c { Whencase(2, $c.value, $c.falselabel); }
+gen WHENCASE4():c { Whencase(4, $c.value, $c.falselabel); }
+gen WHENCASE8():c { Whencase(8, $c.value, $c.falselabel); }
 
 gen ENDCASE1() { varsp := varsp - 1; }
 gen ENDCASE2() { varsp := varsp - 1; }
