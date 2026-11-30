@@ -2,13 +2,14 @@
 // qualification lives alongside this file and exercises the built WASM tools.
 import assert from 'node:assert/strict';
 import { after, beforeEach, test } from 'node:test';
-import { copyFile, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdtemp, realpath, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const tools = ['cowfe-16bit', 'cowbe-z80', 'cowbe-8080', 'cowlink-ncpmz', 'cowlink-ncpm', 'zmac'];
-const temporary = await mkdtemp(path.join(tmpdir(), 'cowgol-cpm-host-test-'));
+// Node resolves module symlinks; expected fixture URLs must use the same path.
+const temporary = await realpath(await mkdtemp(path.join(tmpdir(), 'cowgol-cpm-host-test-')));
 after(() => rm(temporary, { recursive: true, force: true }));
 await copyFile(new URL('../../rt/cpm-wasm/compiler-host.mjs', import.meta.url), path.join(temporary, 'compiler-host.mjs'));
 // Each real static import is replaced in a temporary copy, not in the source

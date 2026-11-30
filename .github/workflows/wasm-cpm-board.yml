@@ -150,6 +150,9 @@ jobs:
     steps:
       - name: Preserve source bytes when verifying cross-platform hashes
         run: git config --global core.autocrlf false
+      - name: Allow long source paths on Windows
+        if: runner.os == 'Windows'
+        run: git config --global core.longpaths true
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with:
