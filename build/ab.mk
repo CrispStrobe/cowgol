@@ -79,7 +79,9 @@ $(call check_for_command,$(PYTHON))
 
 pkg-config-hash = $(shell ($(PKG_CONFIG) --list-all && $(HOST_PKG_CONFIG) --list-all) | md5sum)
 build-files = $(shell find . -name .obj -prune -o \( -name 'build.py' -a -type f \) -print) $(wildcard build/*.py) $(wildcard config.py native_targets.py)
-build-file-timestamps = $(shell ls -l $(build-files) | md5sum)
+# A metadata/source edit can preserve both size and timestamp. Fingerprint
+# content so selected-target dependencies never reuse such a stale graph.
+build-file-timestamps = $(shell sha256sum $(build-files) | sha256sum)
 
 # Wipe the build file (forcing a regeneration) if the make environment is different.
 # (Conveniently, this includes the pkg-config hash calculated above.)

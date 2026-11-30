@@ -62,9 +62,9 @@ class SelectedBuildTests(unittest.TestCase):
             self.assertFalse((source / path).exists(), path)
         return source, omitted
 
-    def run_make(self, source, label, *goals, failure=None):
+    def run_make(self, source, label, *goals, failure=None, environment=None):
         command = ["make", *goals, "NINJA=ninja -j2"]
-        result = subprocess.run(command, cwd=source, env=self.environment,
+        result = subprocess.run(command, cwd=source, env=environment or self.environment,
                                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                                 text=True, timeout=360)
         (self.work / (label + ".log")).write_text(result.stdout)
@@ -128,6 +128,22 @@ class SelectedBuildTests(unittest.TestCase):
         self.run_make(source, "cpm-build", "target/ncpm", "target/ncpmz")
         first = {name: self.artifacts(source, name, ".com") for name in ("ncpm", "ncpmz")}
         self.assert_graph_excludes(source, *omitted)
+        # Preserve the exact timestamp and byte length: the inherited ls -l
+        # fingerprint accepted this changed runtime with a stale graph.
+        metadata = source / "native_targets.py"
+        saved = metadata.read_bytes()
+        stamp = metadata.stat()
+        changed = saved.replace(b'"ncpm": target("rt/cpm"', b'"ncpm": target("rt/cpn"')
+        self.assertNotEqual(changed, saved)
+        self.assertEqual(len(changed), len(saved))
+        metadata.write_bytes(changed)
+        os.utime(metadata, ns=(stamp.st_atime_ns, stamp.st_mtime_ns))
+        self.run_make(source, "cpm-stale-metadata-rejected", "target/ncpm", "target/ncpmz",
+                      failure="requires runtime source rt/cpn")
+        self.assertEqual(self.artifacts(source, "ncpm", ".com"), first["ncpm"])
+        metadata.write_bytes(saved)
+        os.utime(metadata, ns=(stamp.st_atime_ns, stamp.st_mtime_ns))
+        self.run_make(source, "cpm-restored-metadata", "target/ncpm", "target/ncpmz")
         self.run_make(source, "cpm-missing-reference", "check/ncpm", failure="requires cpmemu source tools/cpmemu")
         self.assertEqual(self.artifacts(source, "ncpm", ".com"), first["ncpm"])
 
@@ -155,6 +171,34 @@ class SelectedBuildTests(unittest.TestCase):
             "artifactSha256": first, "referenceFixtureExecutions": {"ncpm": 46, "ncpmz": 46},
             "mixedRequestUnixFixtureExecutions": 46,
             "missingAssemblerAndExecutorRejected": True, "previousArtifactsPreserved": True,
+            "sameSizeTimestampPreservedMetadataEditRejected": True,
+        }
+
+    def test_selected_c_host_honors_cc_with_no_gcc_command(self):
+        source, omitted = self.prepare("host")
+        commands = self.work / "host-commands"
+        commands.mkdir()
+        for directory in self.environment["PATH"].split(os.pathsep):
+            if not directory or not Path(directory).is_dir():
+                continue
+            for command in Path(directory).iterdir():
+                destination = commands / command.name
+                if (command.name != "gcc" and command.is_file() and os.access(command, os.X_OK)
+                        and not destination.exists()):
+                    destination.symlink_to(command.resolve())
+        self.assertFalse((commands / "gcc").exists())
+        self.assertTrue((commands / "cc").exists())
+        environment = dict(self.environment, PATH=str(commands))
+        self.run_make(source, "host-cc-override", "CC=cc", "target/nncgen", environment=environment)
+        images = self.artifacts(source, "nncgen", ".exe")
+        self.assert_graph_excludes(source, *omitted)
+        result = subprocess.run([source / "bin/targets/nncgen/helloworld.exe"],
+                                stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=10)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout, b"Hello, world!\n")
+        self.summary["checks"]["hostCompilerOverride"] = {
+            "passed": True, "omittedDirectories": list(omitted), "artifactSha256": images,
+            "CC": "cc", "gccAvailableOnPath": False, "expectedOutput": result.stdout.decode(),
         }
 
     def test_pdp11_build_and_check_without_production_retro_tools(self):

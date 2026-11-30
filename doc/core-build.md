@@ -55,6 +55,9 @@ request such as `make target/ncpm check/unixv7` adds only Unix V7's apout
 executor. Merely having a reference directory or a cross assembler installed
 does not select it. Changing goals regenerates the graph, including when
 moving between build-only and execution requests in the same checkout.
+Build-description content is hashed, so an input declaration edit also
+invalidates the graph when it preserves the file size and timestamp. The
+native C selector honors the existing `CC` command override.
 
 The [native input declarations](../native_targets.py) bind each
 existing native toolchain to its runtime, production assembler/linker source

@@ -6,8 +6,9 @@ This inventory describes dependencies; it is not a license or execution claim.
 """
 
 
-def inputs(name, sources=(), commands=()):
-    return {"name": name, "sources": sources, "commands": commands}
+def inputs(name, sources=(), commands=(), command_variables=None):
+    return {"name": name, "sources": sources, "commands": commands,
+            "commandVariables": command_variables or {}}
 
 
 ZMAC = inputs("zmac", ("third_party/zmac",), ("bison",))
@@ -21,7 +22,7 @@ def target(runtime, assembler, executor=None):
 
 
 NATIVE_TARGETS = {
-    "nncgen": target("rt/cgen", inputs("C compiler", commands=("gcc",)),
+    "nncgen": target("rt/cgen", inputs("C compiler", command_variables={"CC": "gcc"}),
                       inputs("native host")),
     "ncpm": target("rt/cpm", ZMAC, CPM),
     "ncpmz": target("rt/cpmz", ZMAC, CPM),

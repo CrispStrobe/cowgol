@@ -1,4 +1,5 @@
 import os
+import shlex
 import shutil
 from native_targets import NATIVE_TARGETS
 
@@ -39,7 +40,13 @@ if selected_build:
             for directory in group["sources"]:
                 if not os.path.isdir(directory):
                     raise ValueError(f"{'check' if group is declaration['executor'] else 'target'}/{name} requires {group['name']} source {directory}")
-            for command in group["commands"]:
+            commands = list(group["commands"])
+            for variable, default in group.get("commandVariables", {}).items():
+                words = shlex.split(os.environ.get(variable, default))
+                if not words:
+                    raise ValueError(f"target {name} requires a nonempty {variable} command")
+                commands.append(words[0])
+            for command in commands:
                 if not shutil.which(command):
                     raise ValueError(f"target {name} requires {group['name']} command {command}")
 
