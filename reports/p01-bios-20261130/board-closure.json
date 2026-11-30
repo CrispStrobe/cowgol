@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "baselineCowgolCommit": "5b250ab9897d8f7a64826d6c5238e4e8afc2e3e7",
+  "boardCommit": "7ae919fdd9c88901617d0379bb537152154868de",
+  "previousRoutineBoardCommit": "15cabf4d54bc55e0aaa4fa58eaf7e4d15d0063dc",
+  "biosMergeCommit": "7deea79d756af130ac8ec44c1a52b140a44eeb70",
+  "files": [
+    {
+      "path": "package.json",
+      "bytes": 2969,
+      "sha256": "ff91e0e077c6e39cea49f5c1f07219637fee72f206a670649178a6a09d5e3e8c",
+      "sameAsBiosMerge": true,
+      "sameAsOldRoutinePin": true,
+      "oldRoutineSha256": "ff91e0e077c6e39cea49f5c1f07219637fee72f206a670649178a6a09d5e3e8c"
+    },
+    {
+      "path": "roms/cpm/bios.bin",
+      "bytes": 527,
+      "sha256": "d12f911854cb093aaf396b90d53590043ccae7fde42db34472890e908cc6c2ec",
+      "sameAsBiosMerge": true,
+      "sameAsOldRoutinePin": false,
+      "oldRoutineSha256": "44bfc5d4425c6715e4d47f147b88e50ecd1cc1d6156e89fc5d92d1cc8e7841d5"
+    },
+    {
+      "path": "roms/cpm/cpm22-64k.bin",
+      "bytes": 5683,
+      "sha256": "e4d9e61e14325e405456eaee5b84e9baa1243f5eb9f8c45341872eeb62cf486d",
+      "sameAsBiosMerge": true,
+      "sameAsOldRoutinePin": true,
+      "oldRoutineSha256": "e4d9e61e14325e405456eaee5b84e9baa1243f5eb9f8c45341872eeb62cf486d"
+    },
+    {
+      "path": "src/ay-3-8912.js",
+      "bytes": 14640,
+      "sha256": "cf34ec93b1a16c292a971e721b6d2ceb791a3a9739140d8c73f0b2aa5cfe3be1",
+      "sameAsBiosMerge": true,
+      "sameAsOldRoutinePin": true,
+      "oldRoutineSha256": "cf34ec93b1a16c292a971e721b6d2ceb791a3a9739140d8c73f0b2aa5cfe3be1"
+    },
+    {
+      "path": "src/buffer244.js",
+      "bytes": 1097,
+      "sha256": "cabd1579bf709c174dca5c03fd0470cab3ded9526310c57c3f4d18c16fb335f2",
+      "sameAsBiosMerge": true,
+      "sameAsOldRoutinePin": true,
+      "oldRoutineSha256": "cabd1579bf709c174dca5c03fd0470cab3ded9526310c57c3f4d18c16fb335f2"
+    },
+    {
+      "path": "src/cpm-system.js",
+      "bytes": 9619,
+      "sha256": "87021d9a40c4c76d55031ac847b58363ce4b8df54dd777dd2facf9e43e4b1b62",
+      "sameAsBiosMerge": true,
+      "sameAsOldRoutinePin": true,
+      "oldRoutineSha256": "87021d9a40c4c76d55031ac847b58363ce4b8df54dd777dd2facf9e43e4b1b62"
+    },
+    {
+      "path": "src/instruction-debug-events.js",
+      "bytes": 31969,
+      "sha256": "a9878350aac83b4392f1f77fc7cfa4030f4098e7ba021ee796d3b14a7421a206",
+      "sameAsBiosMerge": true,
+      "sameAsOldRoutinePin": true,
+      "oldRoutineSha256": "a9878350aac83b4392f1f77fc7cfa4030f4098e7ba021ee796d3b14a7421a206"
+    },
+    {
+      "path": "src/latch374.js",
+      "bytes": 1350,
+      "sha256": "78cab7db792dc201f5ae2451f7106d1e068e864d6e24bbd7e6b45fa160887772",
+      "sameAsBiosMerge": true,
+      "sameAsOldRoutinePin": true,
+      "oldRoutineSha256": "78cab7db792dc201f5ae2451f7106d1e068e864d6e24bbd7e6b45fa160887772"
+    },
+    {
+      "path": "src/machine-checkpoint.js",
+      "bytes": 8280,
+      "sha256": "576a8420212a8eedaf89dc0dff27cb26e8a7e73c89162e242d65b8e1cc3f0139",
+      "sameAsBiosMerge": true,
+      "sameAsOldRoutinePin": true,
+      "oldRoutineSha256": "576a8420212a8eedaf89dc0dff27cb26e8a7e73c89162e242d65b8e1cc3f0139"
+    },
+    {
+      "path": "src/mc6845.js",
+      "bytes": 11618,
+      "sha256": "1619a819f53b152ccfe3eacf2b67b0768039ef609c82375007f6bbf373e570d8",
+      "sameAsBiosMerge": true,
+      "sameAsOldRoutinePin": true,
+      "oldRoutineSha256": "1619a819f53b152ccfe3eacf2b67b0768039ef609c82375007f6bbf373e570d8"
+    },
+    {
+      "path": "src/mc6850.js",
+      "bytes": 2854,
+      "sha256": "e987c5243a92a7b43533a99ff9bf2da29e0bd608a2417162c7b5dfeb1cb75889",
+      "sameAsBiosMerge": true,
+      "sameAsOldRoutinePin": true,
+      "oldRoutineSha256": "e987c5243a92a7b43533a99ff9bf2da29e0bd608a2417162c7b5dfeb1cb75889"
+    },
+    {
+      "path": "src/tms9918.js",
+      "bytes": 15097,
+      "sha256": "afa16b1f3cec6d6b7b41b0855be7c8f4d36312e3a8abd8421360b1ef403828b3",
+      "sameAsBiosMerge": true,
+      "sameAsOldRoutinePin": true,
+      "oldRoutineSha256": "afa16b1f3cec6d6b7b41b0855be7c8f4d36312e3a8abd8421360b1ef403828b3"
+    },
+    {
+      "path": "src/z80-ctc.js",
+      "bytes": 6314,
+      "sha256": "ca07b685630a646fb22eabc095b6e4013009268c6a85b7168418accb52990c7f",
+      "sameAsBiosMerge": true,
+      "sameAsOldRoutinePin": true,
+      "oldRoutineSha256": "ca07b685630a646fb22eabc095b6e4013009268c6a85b7168418accb52990c7f"
+    },
+    {
+      "path": "src/z80-machine.js",
+      "bytes": 34254,
+      "sha256": "1296db74640b24cd7f8c9e215a6d7eed9e40e00d407c1fbecaa00841860ee242",
+      "sameAsBiosMerge": true,
+      "sameAsOldRoutinePin": true,
+      "oldRoutineSha256": "1296db74640b24cd7f8c9e215a6d7eed9e40e00d407c1fbecaa00841860ee242"
+    },
+    {
+      "path": "src/z80.js",
+      "bytes": 36616,
+      "sha256": "2a83493f98a5c227680bef50dbf38f388e0be4f560a2a015b03aa875458f9b01",
+      "sameAsBiosMerge": true,
+      "sameAsOldRoutinePin": true,
+      "oldRoutineSha256": "2a83493f98a5c227680bef50dbf38f388e0be4f560a2a015b03aa875458f9b01"
+    },
+    {
+      "path": "src/zx-tape.js",
+      "bytes": 3391,
+      "sha256": "1fed055d60467bc0bf44a004f586fb7f21d8350814492fba2d29a3cbac69cc63",
+      "sameAsBiosMerge": true,
+      "sameAsOldRoutinePin": true,
+      "oldRoutineSha256": "1fed055d60467bc0bf44a004f586fb7f21d8350814492fba2d29a3cbac69cc63"
+    },
+    {
+      "path": "src/zx-ula.js",
+      "bytes": 15389,
+      "sha256": "8665185fb88b4db0fac0e998a312f1460f1a4d79300743aa4d21ba995264f1ba",
+      "sameAsBiosMerge": true,
+      "sameAsOldRoutinePin": true,
+      "oldRoutineSha256": "8665185fb88b4db0fac0e998a312f1460f1a4d79300743aa4d21ba995264f1ba"
+    }
+  ],
+  "serialBiosByteChanges": [
+    {
+      "offset": 137,
+      "before": 70,
+      "after": 3
+    }
+  ]
+}
