@@ -1,0 +1,1541 @@
+{
+  "schemaVersion": 1,
+  "repository": "CrispStrobe/cowgol",
+  "pullRequest": 16,
+  "headCommit": "0d23e1f05f2ab36b567740df6db9a780c99928a7",
+  "testedMergeCommit": "74e23b8007408139f27a2411482c4a539862f32f",
+  "testedTree": "ee25d5622e2ddb8c25aceb50e65578cd5ce049db",
+  "verifiedOn": "2026-11-30",
+  "workflows": [
+    {
+      "name": "Brickwright RP2040 SRAM",
+      "runId": 46358017462,
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46358017462",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 141646550339,
+          "name": "rp2040-sram",
+          "conclusion": "success",
+          "testSummaries": [
+            "Ran 18 tests in 13.223s",
+            "OK"
+          ]
+        }
+      ],
+      "archives": [
+        {
+          "id": 15348927440,
+          "name": "cowgol-rp2040-sram",
+          "sha256": "bce2b4b2f168f3b5af919926224339037c05d017c25670369f0ab9105217ff71",
+          "bytes": 15674
+        }
+      ]
+    },
+    {
+      "name": "Brickwright C bridge",
+      "runId": 46358017513,
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46358017513",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 141646550709,
+          "name": "cgen-host",
+          "conclusion": "success",
+          "testSummaries": [
+            "Ran 23 tests in 12.000s",
+            "OK",
+            "Ran 6 tests in 6.247s",
+            "OK",
+            "Ran 12 tests in 0.564s",
+            "OK",
+            "Ran 3 tests in 0.006s",
+            "OK",
+            "Ran 8 tests in 0.019s",
+            "OK",
+            "Ran 2 tests in 0.631s",
+            "OK",
+            "Ran 11 tests in 10.586s",
+            "OK"
+          ]
+        },
+        {
+          "id": 141646550922,
+          "name": "eater6502-rom",
+          "conclusion": "success",
+          "testSummaries": [
+            "Ran 11 tests in 12.986s",
+            "OK"
+          ]
+        },
+        {
+          "id": 141646550932,
+          "name": "avr-profiles",
+          "conclusion": "success",
+          "testSummaries": [
+            "Ran 22 tests in 12.371s",
+            "OK",
+            "Ran 11 tests in 4.655s",
+            "OK",
+            "Ran 14 tests in 4.957s",
+            "OK"
+          ]
+        }
+      ],
+      "archives": []
+    },
+    {
+      "name": "Brickwright 8051",
+      "runId": 46358017478,
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46358017478",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 141646550395,
+          "name": "stc89c52rc",
+          "conclusion": "success",
+          "testSummaries": [
+            "Ran 4 tests in 0.002s",
+            "OK",
+            "Ran 14 tests in 8.365s",
+            "OK"
+          ]
+        }
+      ],
+      "archives": [
+        {
+          "id": 15349131947,
+          "name": "cowgol-stc89c52rc",
+          "sha256": "e65ebcba64ce5da842ab983ba90e6c3bf5b74d897eba8c8d4ec3ce0d172d7592",
+          "bytes": 11951
+        }
+      ]
+    },
+    {
+      "name": "Brickwright WebAssembly",
+      "runId": 46358017476,
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46358017476",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 141646550170,
+          "name": "compiler-tools",
+          "conclusion": "success",
+          "testSummaries": []
+        },
+        {
+          "id": 141646550485,
+          "name": "wasm32",
+          "conclusion": "success",
+          "testSummaries": [
+            "Ran 10 tests in 8.304s",
+            "OK"
+          ]
+        }
+      ],
+      "archives": [
+        {
+          "id": 15348912494,
+          "name": "cowgol-wasm32-targets",
+          "sha256": "052b7a09ca392b4c3841aec9086e75eac11e1d31e92542488a5ab8ba2f56b68e",
+          "bytes": 5050
+        },
+        {
+          "id": 15348783796,
+          "name": "cowgol-wasm-compiler-tools",
+          "sha256": "76195e1b293d2717bdf1f01eb8cf3a9645b889ce56b9f1bba41fdb51371bf9f1",
+          "bytes": 125713
+        }
+      ]
+    },
+    {
+      "name": "Brickwright target artifacts",
+      "runId": 46358017543,
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46358017543",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 141646550679,
+          "name": "plan",
+          "conclusion": "success",
+          "testSummaries": []
+        },
+        {
+          "id": 141646595063,
+          "name": "artifact / eater6502",
+          "conclusion": "success",
+          "testSummaries": []
+        },
+        {
+          "id": 141646595066,
+          "name": "artifact / arduino-nano",
+          "conclusion": "success",
+          "testSummaries": []
+        },
+        {
+          "id": 141646595088,
+          "name": "artifact / atmega168p",
+          "conclusion": "success",
+          "testSummaries": []
+        },
+        {
+          "id": 141646595090,
+          "name": "artifact / arduino-uno",
+          "conclusion": "success",
+          "testSummaries": []
+        },
+        {
+          "id": 141646595104,
+          "name": "artifact / cgen-host",
+          "conclusion": "success",
+          "testSummaries": []
+        },
+        {
+          "id": 141646595132,
+          "name": "artifact / arduino-mega",
+          "conclusion": "success",
+          "testSummaries": []
+        },
+        {
+          "id": 141646595141,
+          "name": "artifact / cgen-console",
+          "conclusion": "success",
+          "testSummaries": []
+        }
+      ],
+      "archives": [
+        {
+          "id": 15349915089,
+          "name": "cowgol-arduino-uno",
+          "sha256": "421ff65481bc2cce3614e7cb5cd721cdb97231c0c3a4a3c1a0b48b9d7c481d15",
+          "bytes": 17542
+        },
+        {
+          "id": 15349755541,
+          "name": "cowgol-arduino-mega",
+          "sha256": "b587e98f5c67a0d426370713fe48442d290226a4fc25d0c2cbe2e5b6cce07ca6",
+          "bytes": 14535
+        },
+        {
+          "id": 15349695736,
+          "name": "cowgol-arduino-nano",
+          "sha256": "615a1bd91f2326255e1428a5e7f54ab4afb3b837967b8f57e9827382c4434124",
+          "bytes": 17548
+        },
+        {
+          "id": 15349346299,
+          "name": "cowgol-cgen-host",
+          "sha256": "821f9272a3e652c60348e47a7514a2ec88d115d725fdaea2a789e1f9284ff16c",
+          "bytes": 6640
+        },
+        {
+          "id": 15348744175,
+          "name": "cowgol-cgen-console",
+          "sha256": "6204a860080c2dd124fbbb2436e0dcbe449b1495267357ba14ec3f03218b0166",
+          "bytes": 8784
+        },
+        {
+          "id": 15348729181,
+          "name": "cowgol-eater6502",
+          "sha256": "0e19e5a17eae6659915785facfd28011085477dc6ab077dd5a1858694b49e219",
+          "bytes": 6333
+        },
+        {
+          "id": 15348459526,
+          "name": "cowgol-atmega168p",
+          "sha256": "3c03765024ac53ff25cc156e4086e55e148f45336167108d3e4e1c4895fac279",
+          "bytes": 13780
+        }
+      ]
+    },
+    {
+      "name": "Brickwright RV32 console",
+      "runId": 46358017469,
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46358017469",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 141646550033,
+          "name": "riscv32-console",
+          "conclusion": "success",
+          "testSummaries": [
+            "Ran 12 tests in 7.148s",
+            "OK"
+          ]
+        }
+      ],
+      "archives": [
+        {
+          "id": 15349376278,
+          "name": "cowgol-riscv32",
+          "sha256": "a2f69b36843112e1b2e00379338502bcf365ea6b3d8fc6f3d004659ae8c94998",
+          "bytes": 12819
+        }
+      ]
+    },
+    {
+      "name": "Brickwright CP-M and DOS",
+      "runId": 46358017565,
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46358017565",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 141646550660,
+          "name": "retro / msdos",
+          "conclusion": "success",
+          "testSummaries": [
+            "Ran 12 tests in 16.232s",
+            "OK"
+          ]
+        },
+        {
+          "id": 141646550959,
+          "name": "retro / cpm8080",
+          "conclusion": "success",
+          "testSummaries": [
+            "Ran 12 tests in 20.955s",
+            "OK"
+          ]
+        },
+        {
+          "id": 141646551007,
+          "name": "retro / cpmz80",
+          "conclusion": "success",
+          "testSummaries": [
+            "Ran 11 tests in 0.042s",
+            "OK",
+            "Ran 12 tests in 24.494s",
+            "OK"
+          ]
+        }
+      ],
+      "archives": [
+        {
+          "id": 15349725543,
+          "name": "zmac-diagnostic-evidence",
+          "sha256": "1b3b06c77447e588319ceaaefb13f77114c64859436a1c2518c365702792c38c",
+          "bytes": 899126
+        },
+        {
+          "id": 15349545790,
+          "name": "cowgol-cpmz80",
+          "sha256": "8dbe79b566fad8468f15aec83ae5f85fe0d14faa77a69308157dd8ed3bf0a8d3",
+          "bytes": 4210
+        },
+        {
+          "id": 15348997158,
+          "name": "cowgol-msdos",
+          "sha256": "02d40257c3a5fd8897cd44f36978609d8a38f7a5dbfdd97df704333d531a477f",
+          "bytes": 4380
+        },
+        {
+          "id": 15348837902,
+          "name": "cowgol-cpm8080",
+          "sha256": "d1f31765fbf88fb1ad9fee5b830cdbe3dcee3d6d1865c3c6b209238333d5ff6d",
+          "bytes": 4647
+        }
+      ]
+    },
+    {
+      "name": "Brickwright embedded boards",
+      "runId": 46358017553,
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46358017553",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 141646572562,
+          "name": "plan",
+          "conclusion": "success",
+          "testSummaries": [
+            "Ran 13 tests in 8.025s",
+            "OK"
+          ]
+        },
+        {
+          "id": 141646667636,
+          "name": "firmware / microbit-v2",
+          "conclusion": "success",
+          "testSummaries": [
+            "Ran 1 test in 6.647s",
+            "OK"
+          ]
+        },
+        {
+          "id": 141646667641,
+          "name": "firmware / pybadge",
+          "conclusion": "success",
+          "testSummaries": [
+            "Ran 1 test in 4.645s",
+            "OK"
+          ]
+        },
+        {
+          "id": 141646667678,
+          "name": "firmware / esp32-s3",
+          "conclusion": "success",
+          "testSummaries": [
+            "Ran 1 test in 11.329s",
+            "OK"
+          ]
+        },
+        {
+          "id": 141646667685,
+          "name": "firmware / esp32",
+          "conclusion": "success",
+          "testSummaries": [
+            "Ran 1 test in 12.135s",
+            "OK"
+          ]
+        },
+        {
+          "id": 141646667686,
+          "name": "firmware / esp32-c3",
+          "conclusion": "success",
+          "testSummaries": [
+            "Ran 1 test in 10.382s",
+            "OK"
+          ]
+        },
+        {
+          "id": 141646667697,
+          "name": "firmware / esp8266",
+          "conclusion": "success",
+          "testSummaries": [
+            "Ran 1 test in 12.179s",
+            "OK"
+          ]
+        },
+        {
+          "id": 141646668057,
+          "name": "firmware / stm32",
+          "conclusion": "success",
+          "testSummaries": [
+            "Ran 1 test in 11.497s",
+            "OK"
+          ]
+        }
+      ],
+      "archives": [
+        {
+          "id": 15349930021,
+          "name": "cowgol-microbit-v2",
+          "sha256": "49f3e4ad0fd04d3d6491042444a532a211463494937a95d317be4f84a3487582",
+          "bytes": 31110
+        },
+        {
+          "id": 15349815459,
+          "name": "cowgol-pybadge",
+          "sha256": "c4c5930382bf9c09fe0bf3ca478b6ec8455b9caedf800289f8d18869f8c55cef",
+          "bytes": 46402
+        },
+        {
+          "id": 15349730459,
+          "name": "cowgol-esp8266",
+          "sha256": "2cad2e0cbd836d10fbe801d5f9011998f7686a1132cbeb6ec373adacc08a5ac4",
+          "bytes": 721873
+        },
+        {
+          "id": 15349410859,
+          "name": "cowgol-esp32-c3",
+          "sha256": "b99202c38cf28d4701a9c4a7878b7082146d32466a2de4c7b6afdfaa58269e97",
+          "bytes": 2347794
+        },
+        {
+          "id": 15349320992,
+          "name": "cowgol-esp32",
+          "sha256": "f4ff9999b18bbbabc04d67c31537c55cb2b470e5f62e4635013988d855001b8d",
+          "bytes": 2402827
+        },
+        {
+          "id": 15349146438,
+          "name": "cowgol-esp32-s3",
+          "sha256": "e4b6bfb9f0ea10d2e8076edf7af4e2bcc9e28840d27df15f3883d4dcf2e5a0b6",
+          "bytes": 2572197
+        },
+        {
+          "id": 15348334871,
+          "name": "cowgol-stm32",
+          "sha256": "febfd22d5d99f629501042a5532314ab8d7ed6d20749c4da7eef6f983206aeaa",
+          "bytes": 50416
+        }
+      ]
+    },
+    {
+      "name": "C/C++ CI",
+      "runId": 46358017473,
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46358017473",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 141646639024,
+          "name": "build-linux",
+          "conclusion": "success",
+          "testSummaries": [
+            "Ran 7 tests in 46.686s",
+            "OK",
+            "test_input_bk10dx (__main__.ConsoleInputTests.test_input_bk10dx) ... skipped 'no BK10DX emulator in this repository'",
+            "Ran 26 tests in 0.181s",
+            "OK (skipped=1)",
+            "Ran 2 tests in 0.300s",
+            "OK",
+            "Ran 3 tests in 6.990s",
+            "OK"
+          ]
+        }
+      ],
+      "archives": []
+    }
+  ],
+  "artifactVerification": [
+    {
+      "archive": "cowgol-arduino-mega",
+      "target": "arduino-mega",
+      "sourceCommit": "74e23b8007408139f27a2411482c4a539862f32f",
+      "files": [
+        {
+          "path": "program.elf",
+          "size": 14408,
+          "sha256": "d6296e3d6647fa99bbe2e095315e9471e833e9a08817547e806a57563ab8e421"
+        },
+        {
+          "path": "program.hex",
+          "size": 6367,
+          "sha256": "30f36d9eb8e58f4accf70a7ecbd510771e98d18ca7a935e6339e1beddbacb0d8"
+        },
+        {
+          "path": "program.c",
+          "size": 16561,
+          "sha256": "173337eb4419fab58534fcb590650662fbf459e6a4dc7920de2daada5829ff88"
+        },
+        {
+          "path": "COPYING",
+          "size": 1301,
+          "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+        }
+      ]
+    },
+    {
+      "archive": "cowgol-arduino-nano",
+      "target": "arduino-nano",
+      "sourceCommit": "74e23b8007408139f27a2411482c4a539862f32f",
+      "files": [
+        {
+          "path": "program.elf",
+          "size": 12328,
+          "sha256": "ad931f1002926fd7c65350183cd865c8482664e8ecf4cb309df0591dc2ae3d8e"
+        },
+        {
+          "path": "program.hex",
+          "size": 10192,
+          "sha256": "da2f6cec2ea41d4f75cd84f7b31916039c4fa34f0434e26843900a63c191c1a5"
+        },
+        {
+          "path": "program.c",
+          "size": 20687,
+          "sha256": "76d545fefda32a370fd9d3eb57fd340c1e59b89fee02136df3905fac3b91d2d9"
+        },
+        {
+          "path": "COPYING",
+          "size": 1301,
+          "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+        }
+      ]
+    },
+    {
+      "archive": "cowgol-arduino-uno",
+      "target": "arduino-uno",
+      "sourceCommit": "74e23b8007408139f27a2411482c4a539862f32f",
+      "files": [
+        {
+          "path": "program.elf",
+          "size": 12328,
+          "sha256": "c5e7db5f8d4bbab27fd3adf6bb336ab784c37e0a7fb23bc181d70832b2d75777"
+        },
+        {
+          "path": "program.hex",
+          "size": 10192,
+          "sha256": "9cd413b5b63aa87e572df1de182d8a0aadb0a3e237a43d472077b58ff7eb3990"
+        },
+        {
+          "path": "program.c",
+          "size": 20682,
+          "sha256": "94f6df9a20098a0c9c712fa6475db720317ae0a609d3c438dda3beb1f319de9d"
+        },
+        {
+          "path": "COPYING",
+          "size": 1301,
+          "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+        }
+      ]
+    },
+    {
+      "archive": "cowgol-atmega168p",
+      "target": "atmega168p",
+      "sourceCommit": "74e23b8007408139f27a2411482c4a539862f32f",
+      "files": [
+        {
+          "path": "program.elf",
+          "size": 9972,
+          "sha256": "529236fba49c1429710feb9fa107147b32e9050a65dcf656d74100df2ce7994e"
+        },
+        {
+          "path": "program.hex",
+          "size": 5274,
+          "sha256": "9a10462ba8eef7b08013a6a3be421001a06f4d7b391a3355b371d1700b437a9d"
+        },
+        {
+          "path": "program.c",
+          "size": 18314,
+          "sha256": "c68f55013f4e6dd72efeb58bd2c72ba1b262c9d12330ffd5356e3b5ba015501b"
+        },
+        {
+          "path": "COPYING",
+          "size": 1301,
+          "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+        }
+      ]
+    },
+    {
+      "archive": "cowgol-cgen-console",
+      "target": "cgen-console",
+      "sourceCommit": "74e23b8007408139f27a2411482c4a539862f32f",
+      "files": [
+        {
+          "path": "console",
+          "size": 16792,
+          "sha256": "48f34ffd22dfb8c42f39e83413da0b18bdee423681d570e3bddab98b103b9b45"
+        },
+        {
+          "path": "console.c",
+          "size": 11657,
+          "sha256": "ec799cb665dd510ac618b94d42c45e5f20da8d7cac5346c15f11d3612fbd5897"
+        },
+        {
+          "path": "COPYING",
+          "size": 1301,
+          "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+        }
+      ]
+    },
+    {
+      "archive": "cowgol-cgen-host",
+      "target": "cgen-host",
+      "sourceCommit": "74e23b8007408139f27a2411482c4a539862f32f",
+      "files": [
+        {
+          "path": "hello",
+          "size": 16432,
+          "sha256": "1c626b7aad9aa2515b8a329681570b8ef10149984113f0c487dd3e5bc0dad28e"
+        },
+        {
+          "path": "hello.c",
+          "size": 5193,
+          "sha256": "d393575afb2284da17a888ba3a9ea1b2af1ea3e5121522fe6e3bdd7d1d138a51"
+        },
+        {
+          "path": "COPYING",
+          "size": 1301,
+          "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+        }
+      ]
+    },
+    {
+      "archive": "cowgol-cpm8080",
+      "target": "cpm8080",
+      "sourceCommit": "74e23b8007408139f27a2411482c4a539862f32f",
+      "files": [
+        {
+          "path": "program.com",
+          "size": 1059,
+          "sha256": "3ca112402dd509045579c47069b08c175401798b2e34de5fcf661f8056420e1a"
+        },
+        {
+          "path": "program.asm",
+          "size": 9612,
+          "sha256": "edf613c4081e983737e0c6ca6ecaa7d262c7cf2d4fcd53d9c787c960ff5c5592"
+        },
+        {
+          "path": "COPYING",
+          "size": 1301,
+          "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+        }
+      ]
+    },
+    {
+      "archive": "cowgol-cpmz80",
+      "target": "cpmz80",
+      "sourceCommit": "74e23b8007408139f27a2411482c4a539862f32f",
+      "files": [
+        {
+          "path": "program.com",
+          "size": 905,
+          "sha256": "62e2682d3b3d9225585eecda7370b21593d2dfcaea037a702ccc2c37d702309b"
+        },
+        {
+          "path": "program.asm",
+          "size": 7825,
+          "sha256": "76291a43df1e6c9f8d0f6534ef8d78e9d7a4554c67e6979ae8595986b11410e4"
+        },
+        {
+          "path": "COPYING",
+          "size": 1301,
+          "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+        }
+      ]
+    },
+    {
+      "archive": "cowgol-eater6502",
+      "target": "eater6502",
+      "sourceCommit": "74e23b8007408139f27a2411482c4a539862f32f",
+      "files": [
+        {
+          "path": "program.bin",
+          "size": 32768,
+          "sha256": "77c115f2841884f6d1c83291f560f4e86687e25542eaa6a2136946320f5646a2"
+        },
+        {
+          "path": "program.asm",
+          "size": 9782,
+          "sha256": "5404aecae547076b6d15e8102e16a51a09915844b0c2edbd9f2858ec2e9b47f3"
+        },
+        {
+          "path": "program.labels",
+          "size": 2010,
+          "sha256": "9fdfef6555b9ba27a26d66d64cad023d631b26ce55a9603558994b3a5187b4cf"
+        },
+        {
+          "path": "COPYING",
+          "size": 1301,
+          "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+        }
+      ]
+    },
+    {
+      "archive": "cowgol-esp32-c3",
+      "target": "esp32-c3",
+      "sourceCommit": "74e23b8007408139f27a2411482c4a539862f32f",
+      "files": [
+        {
+          "path": "program.elf",
+          "size": 6079688,
+          "sha256": "808c5c761f53acc8d30a82c8e9601f491307a98901eceaa698841525b7651089"
+        },
+        {
+          "path": "program.c",
+          "size": 18780,
+          "sha256": "a51243c7a1d473683329e8656ffcf10c66dcf7bedb06a8d23b2cc7705a7981d0"
+        },
+        {
+          "path": "project.zip",
+          "size": 12060,
+          "sha256": "7257937d8287a6202782c22a93874a474350812639aebb5d7bd5f43346128dd7"
+        },
+        {
+          "path": "firmware.zip",
+          "size": 163581,
+          "sha256": "6b07be9626207ae723097e6ef5847dffc4f6a1bf238951ff93055f3786dfb776"
+        },
+        {
+          "path": "board.json",
+          "size": 2193,
+          "sha256": "ebe804aeabe240e58a2195f92efce701f6169f36fb12343001b3921a55888ece"
+        },
+        {
+          "path": "COPYING",
+          "size": 1301,
+          "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+        }
+      ]
+    },
+    {
+      "archive": "cowgol-esp32-s3",
+      "target": "esp32-s3",
+      "sourceCommit": "74e23b8007408139f27a2411482c4a539862f32f",
+      "files": [
+        {
+          "path": "program.elf",
+          "size": 6605864,
+          "sha256": "7de482ed8ccf36d22df38167a492d92f5b9336f7fdf74ba17718a8dfbc3382db"
+        },
+        {
+          "path": "program.c",
+          "size": 18780,
+          "sha256": "a51243c7a1d473683329e8656ffcf10c66dcf7bedb06a8d23b2cc7705a7981d0"
+        },
+        {
+          "path": "project.zip",
+          "size": 12264,
+          "sha256": "39aa87ec5fd836e188f4500494f097ea26a7e5b175f85adf0541ca2075174d44"
+        },
+        {
+          "path": "firmware.zip",
+          "size": 161783,
+          "sha256": "64636f85bfcabaaebe13db1a72b432ddd4a382ee09ab6bc1608f0acd1594407c"
+        },
+        {
+          "path": "board.json",
+          "size": 2585,
+          "sha256": "64660f21b3475971f9851d038c7206f4176aaf9d0f7cbf1381ac20ef382e6f18"
+        },
+        {
+          "path": "COPYING",
+          "size": 1301,
+          "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+        }
+      ]
+    },
+    {
+      "archive": "cowgol-esp32",
+      "target": "esp32",
+      "sourceCommit": "74e23b8007408139f27a2411482c4a539862f32f",
+      "files": [
+        {
+          "path": "program.elf",
+          "size": 6052748,
+          "sha256": "b3fca677b1480c65f39891d6986100dc02e21c1e3eddb45b395b3b6662e63502"
+        },
+        {
+          "path": "program.c",
+          "size": 18780,
+          "sha256": "a51243c7a1d473683329e8656ffcf10c66dcf7bedb06a8d23b2cc7705a7981d0"
+        },
+        {
+          "path": "project.zip",
+          "size": 12192,
+          "sha256": "764616b12686f9b5dc24c55b3ca4d3876f060a0889c1016c71779b0628bdf1ce"
+        },
+        {
+          "path": "firmware.zip",
+          "size": 164776,
+          "sha256": "b7d55dc7b69ac0e4d863e0737baa05be74dee15dff36d2859ef774f46108dc23"
+        },
+        {
+          "path": "board.json",
+          "size": 2419,
+          "sha256": "64d3661fd6acd7994f405d456dccfedab8f1e2e3fd35580eea0653990fddfe56"
+        },
+        {
+          "path": "COPYING",
+          "size": 1301,
+          "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+        }
+      ]
+    },
+    {
+      "archive": "cowgol-esp8266",
+      "target": "esp8266",
+      "sourceCommit": "74e23b8007408139f27a2411482c4a539862f32f",
+      "files": [
+        {
+          "path": "program.elf",
+          "size": 1133280,
+          "sha256": "b43e46e5c5c8503edf5eb735470a3e1089cbf225c96e10f93d007a14542eb0bc"
+        },
+        {
+          "path": "program.c",
+          "size": 18779,
+          "sha256": "5e58f75f1714c9628dfaaa4c3db65583050020d2912ce11c70192f3ea7ee3b98"
+        },
+        {
+          "path": "project.zip",
+          "size": 11963,
+          "sha256": "dffbdff9c84a12c3ad822f15fca75b5e7bb3eb50e3132ac0c6cfc6c409a053a0"
+        },
+        {
+          "path": "firmware.zip",
+          "size": 201447,
+          "sha256": "723deecea7f1b0a032eaa2fcad3238446e077458039235eb469e7fecbdfd18a3"
+        },
+        {
+          "path": "board.json",
+          "size": 1600,
+          "sha256": "e10fa1faaa38e9fa2dde714a94bdad6b4e14ec9546a2a8a2f4987bb3bf2d306f"
+        },
+        {
+          "path": "COPYING",
+          "size": 1301,
+          "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+        }
+      ]
+    },
+    {
+      "archive": "cowgol-microbit-v2",
+      "target": "microbit-v2",
+      "sourceCommit": "74e23b8007408139f27a2411482c4a539862f32f",
+      "files": [
+        {
+          "path": "program.elf",
+          "size": 156564,
+          "sha256": "7ae4ac5ed711e16d51e3399dee556522c02a1f779ab70e9d06e2a85bba958c62"
+        },
+        {
+          "path": "program.c",
+          "size": 18779,
+          "sha256": "98d49cd7349c83b5bebc953a2275cc2c5baa73817c8f303c0fd611431e2fa7a8"
+        },
+        {
+          "path": "project.zip",
+          "size": 11940,
+          "sha256": "af7b0d212b2414946164cdb577a81614edfdfd58390f9f4bdc50d83151787115"
+        },
+        {
+          "path": "firmware.zip",
+          "size": 5815,
+          "sha256": "23cc7caafa24a362c946bc8de44eaf7297e473e1bec16b298684270b81bc626d"
+        },
+        {
+          "path": "board.json",
+          "size": 1548,
+          "sha256": "cdd7d48437edf6d4fef85a97c99961e5ed9f7be8b2e75d49250683c2d64f9fbc"
+        },
+        {
+          "path": "COPYING",
+          "size": 1301,
+          "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+        }
+      ]
+    },
+    {
+      "archive": "cowgol-msdos",
+      "target": "msdos",
+      "sourceCommit": "74e23b8007408139f27a2411482c4a539862f32f",
+      "files": [
+        {
+          "path": "program.exe",
+          "size": 1569,
+          "sha256": "1fbf90ad9deb2e4e50b5a86e613c7b7326e24c2efec1831a0d68995968ef2f68"
+        },
+        {
+          "path": "program.asm",
+          "size": 8603,
+          "sha256": "02ef2cfc53672261c188ead46fe77124094c5391ca2e149e6fde4b646b60017f"
+        },
+        {
+          "path": "COPYING",
+          "size": 1301,
+          "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+        }
+      ]
+    },
+    {
+      "archive": "cowgol-pybadge",
+      "target": "pybadge",
+      "sourceCommit": "74e23b8007408139f27a2411482c4a539862f32f",
+      "files": [
+        {
+          "path": "program.elf",
+          "size": 87492,
+          "sha256": "465f6fddec2a0e6607d65473b7fcefd6469f6a537dd527df71c07f937689ac3c"
+        },
+        {
+          "path": "program.c",
+          "size": 18779,
+          "sha256": "98d49cd7349c83b5bebc953a2275cc2c5baa73817c8f303c0fd611431e2fa7a8"
+        },
+        {
+          "path": "project.zip",
+          "size": 12123,
+          "sha256": "8b09381dd496c859deec845cd655fd80cb1be8c28781210a60a27a22ef8e2cbe"
+        },
+        {
+          "path": "firmware.zip",
+          "size": 10603,
+          "sha256": "7fdab1a2837ef469a5b2c0ab174390e711fe3883999e2eab0f4bc68ed67fa870"
+        },
+        {
+          "path": "board.json",
+          "size": 1841,
+          "sha256": "a14e86c46278e318b3aff46a983c0a697027a0d970849187f55aa90e508aeb1b"
+        },
+        {
+          "path": "COPYING",
+          "size": 1301,
+          "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+        }
+      ]
+    },
+    {
+      "archive": "cowgol-riscv32",
+      "target": "riscv32",
+      "sourceCommit": "74e23b8007408139f27a2411482c4a539862f32f",
+      "files": [
+        {
+          "path": "program.elf",
+          "size": 6608,
+          "sha256": "d1519b5ae730f42c1cc50b64f28ad7431662ab16f8dbd4675364142a535156f3"
+        },
+        {
+          "path": "program.bin",
+          "size": 864,
+          "sha256": "c45a1c69cbe82a341b95d0e3e2920f4b54ec0fb15400f36820fab4219aaf8197"
+        },
+        {
+          "path": "program.c",
+          "size": 19196,
+          "sha256": "00ae3e52fc2ffa25a65ebfd95d569134ca8f8b065d87907b7e7c4ff6fdd4e616"
+        },
+        {
+          "path": "program.image.json",
+          "size": 1556,
+          "sha256": "740ae1db8ecc92902c4044ff708430fc1bf8a97c1f160eb0da1b6e9014f55132"
+        },
+        {
+          "path": "start.S",
+          "size": 801,
+          "sha256": "93b83d029c6b892e382278ca66f14f8c69f48e971d8d45621cecb354bb1fa82d"
+        },
+        {
+          "path": "console.ld",
+          "size": 1160,
+          "sha256": "f6bf853336ee0d919ac5ed5462dd2fa9566fb0a341c0c2a1cf86a9ae2b9e5a81"
+        },
+        {
+          "path": "COPYING",
+          "size": 1301,
+          "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+        },
+        {
+          "path": "LICENSE.startup",
+          "size": 1068,
+          "sha256": "e53c4e17a0971ca6cac5010a19876b77a896e3ce172b1f61d934dfd14c595d6d"
+        }
+      ]
+    },
+    {
+      "archive": "cowgol-rp2040-sram",
+      "target": "rp2040-sram",
+      "sourceCommit": "74e23b8007408139f27a2411482c4a539862f32f",
+      "files": [
+        {
+          "path": "program.elf",
+          "size": 9548,
+          "sha256": "acdb5d0dff6ee1924536008385def08d7b842a9921554a3ff5b0d8435338f40f"
+        },
+        {
+          "path": "program.bin",
+          "size": 1720,
+          "sha256": "e9fa05568165ae51b84081c2c41ddfae556a4228e8f4589ef09471208f8521ba"
+        },
+        {
+          "path": "program.c",
+          "size": 23684,
+          "sha256": "053dfd4ee291f0a9fc4af3f113a67b3b5fa5454dbbebac14c113a10501e67da2"
+        },
+        {
+          "path": "program.image.json",
+          "size": 2907,
+          "sha256": "b21c1440dbf0312478ed511469f7490b01516a732d277216c73c6eb2c56fc055"
+        },
+        {
+          "path": "start.S",
+          "size": 1181,
+          "sha256": "47a202cc2d23178bf0681fbaa950339a030227f416471c06a4fd5e5f1b408d2b"
+        },
+        {
+          "path": "sram.ld",
+          "size": 1101,
+          "sha256": "51e04b22905d15f900eef58fe4775751c903d7188a1832d100332559653d8c3b"
+        },
+        {
+          "path": "COPYING",
+          "size": 1301,
+          "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+        }
+      ]
+    },
+    {
+      "archive": "cowgol-stc89c52rc",
+      "target": "stc89c52rc",
+      "sourceCommit": "74e23b8007408139f27a2411482c4a539862f32f",
+      "files": [
+        {
+          "path": "program.ihx",
+          "size": 9034,
+          "sha256": "c3865315df90cec9a4d1ec96b00428ad9f5936084b5b17370f0c877294e7b3bd"
+        },
+        {
+          "path": "program.map",
+          "size": 25088,
+          "sha256": "5fc9279e6ae9fad2e923b028b696af698d5e5f671bfebd71484363bd6ef765db"
+        },
+        {
+          "path": "program.mem",
+          "size": 1206,
+          "sha256": "a8c1108c696e10e565658623ceee65677f26dd96de4d30bc2df155539bce7327"
+        },
+        {
+          "path": "program.c",
+          "size": 10719,
+          "sha256": "f5060915ed71c7b535e4b40da3e61a8ef21a9ef2d842ad9e26ff38671ffcef11"
+        },
+        {
+          "path": "board.json",
+          "size": 1423,
+          "sha256": "ec7c8729944f89e4600d799a9ae4e846710b55592fb97838a7938230fb21db35"
+        },
+        {
+          "path": "COPYING",
+          "size": 1301,
+          "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+        }
+      ]
+    },
+    {
+      "archive": "cowgol-stm32",
+      "target": "stm32",
+      "sourceCommit": "74e23b8007408139f27a2411482c4a539862f32f",
+      "files": [
+        {
+          "path": "program.elf",
+          "size": 39960,
+          "sha256": "ddc6ba813bd7a5b427a8adcc1ba2581714bdf2ecdfbe37fe77072e0ec1e94a2f"
+        },
+        {
+          "path": "program.c",
+          "size": 18779,
+          "sha256": "fa59bdd7e7b5199b57279747a180807e592d8c397d9d313eaf44e7360645c32e"
+        },
+        {
+          "path": "project.zip",
+          "size": 12139,
+          "sha256": "effd5106ed0ecd73ea9b097fe560be4905372a456c91e3077f8c2fcd263d2ca7"
+        },
+        {
+          "path": "firmware.zip",
+          "size": 12798,
+          "sha256": "2a71777da26d07d6f795671c18485ce7b80392011b4c3d7d7e6caef1eb6fa70d"
+        },
+        {
+          "path": "board.json",
+          "size": 1870,
+          "sha256": "95536063199a18ecfb2c6ad1670d960eedab89ec0b498cbbe75831e41fbc9892"
+        },
+        {
+          "path": "COPYING",
+          "size": 1301,
+          "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+        }
+      ]
+    },
+    {
+      "archive": "cowgol-wasm-compiler-tools",
+      "target": "wasm-tools",
+      "sourceCommit": "74e23b8007408139f27a2411482c4a539862f32f",
+      "files": [
+        {
+          "path": "cowfe.mjs",
+          "size": 60806,
+          "sha256": "804c60e78e28350963bce666b7e065db01089d3d99f5f58441745e71df01dc06"
+        },
+        {
+          "path": "cowfe.wasm",
+          "size": 130584,
+          "sha256": "ec767616a2a30de4b03e3d95354c67d21e8167b25c3d77359050b5d1d074f9da"
+        },
+        {
+          "path": "cowbe.mjs",
+          "size": 60806,
+          "sha256": "dde3e633dd518fd1d8632709c23e29ee76bcfacb344c211583cc608c3631d115"
+        },
+        {
+          "path": "cowbe.wasm",
+          "size": 97787,
+          "sha256": "324479b093fd12960e70188f323b0a0d7b79a41198db3eb82143cfbaf315c88c"
+        },
+        {
+          "path": "cowlink.mjs",
+          "size": 60810,
+          "sha256": "f82155cadd05c0f3cc4d21783b1cf138e20ce97bbafa18ab8918696480a32fc1"
+        },
+        {
+          "path": "cowlink.wasm",
+          "size": 32545,
+          "sha256": "711ac6371b7d4689961eb9ec74b4da8df4ad46aa51b48db9afe9c8f7dedfa272"
+        },
+        {
+          "path": "cowgol.mjs",
+          "size": 4584,
+          "sha256": "adda41804c97f3c9b7c59e1ce10356010a9c70da78b952c7f29d1f2b515c73a6"
+        },
+        {
+          "path": "runtime.json",
+          "size": 30632,
+          "sha256": "9559e0481096aec0d3d50d8552ba2a0cb38632ae1f577aefd00f99396b245f3a"
+        },
+        {
+          "path": "COPYING",
+          "size": 1301,
+          "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+        }
+      ]
+    },
+    {
+      "archive": "cowgol-wasm32-targets",
+      "target": "wasm32-brickwright",
+      "sourceCommit": "74e23b8007408139f27a2411482c4a539862f32f",
+      "files": [
+        {
+          "path": "program.wasm",
+          "size": 1952,
+          "sha256": "995c56e3c1d17e3e540f2ee0fcbd6e2723e20a972c2e7d61a2f55e77d332a894"
+        },
+        {
+          "path": "COPYING",
+          "size": 1301,
+          "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+        }
+      ]
+    },
+    {
+      "archive": "cowgol-wasm32-targets",
+      "target": "wasm32-wasi",
+      "sourceCommit": "74e23b8007408139f27a2411482c4a539862f32f",
+      "files": [
+        {
+          "path": "program.wasm",
+          "size": 2145,
+          "sha256": "ed68613602eae554cf6ab15aa77402a04683e23c60e1c181ccdeae11180f46cb"
+        },
+        {
+          "path": "COPYING",
+          "size": 1301,
+          "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+        }
+      ]
+    }
+  ],
+  "nativeExecution": {
+    "repository": "CrispStrobe/cowgol",
+    "head_commit": "0d23e1f05f2ab36b567740df6db9a780c99928a7",
+    "tested_pr_merge_commit": "74e23b8007408139f27a2411482c4a539862f32f",
+    "tested_source_tree": "ee25d5622e2ddb8c25aceb50e65578cd5ce049db",
+    "head_and_tested_tree_identical": true,
+    "base_commit": "7c2d493b968cb84006df270712671080257f9a29",
+    "workflow": "C/C++ CI",
+    "workflow_run_id": 46358017473,
+    "job_id": 141646639024,
+    "run_attempt": 1,
+    "event": "pull_request",
+    "conclusion": "success",
+    "run_url": "https://github.com/CrispStrobe/cowgol/actions/runs/46358017473",
+    "run_started_at": "2026-11-30T05:12:23Z",
+    "run_updated_at": "2026-11-30T05:18:46Z",
+    "decoded_log_sha256": "248c1e78d08b6b88d22bb779ec36f1d1ce2efab8100bb64faeac0e6f8954c5a6",
+    "decoded_log_utf8_bytes": 983824,
+    "expected_fixture_names": [
+      "addsub-16bit",
+      "addsub-32bit",
+      "addsub-8bit",
+      "atoi",
+      "arrayinitialisers",
+      "case",
+      "case-boundaries",
+      "casts",
+      "conditionals",
+      "divrem-16bit-s",
+      "divrem-16bit-u",
+      "divrem-32bit-s",
+      "divrem-32bit-u",
+      "divrem-8bit-s",
+      "divrem-8bit-u",
+      "fileio",
+      "folding",
+      "forwards",
+      "inputparams",
+      "interfaces",
+      "itoa",
+      "logic-16bit",
+      "logic-32bit",
+      "logic-8bit",
+      "loops",
+      "lvalues",
+      "malloc",
+      "mul-16bit-s",
+      "mul-16bit-u",
+      "mul-32bit-s",
+      "mul-32bit-u",
+      "mul-8bit-s",
+      "mul-8bit-u",
+      "nested-calls",
+      "null",
+      "outputparams",
+      "pointers",
+      "rangetypes",
+      "recordinitialisers",
+      "records",
+      "regalloc",
+      "regcache",
+      "shifts-16bit",
+      "shifts-32bit",
+      "shifts-8bit",
+      "unions"
+    ],
+    "fixture_execution_counts": {
+      "nncgen": 46,
+      "ncpm": 46,
+      "ncpmz": 46,
+      "unixv7": 46,
+      "fuzix6303": 46,
+      "lxthumb2": 46,
+      "lx386": 46,
+      "lx68k": 46,
+      "lxppc": 46,
+      "bbct": 46,
+      "bbctiny": 46,
+      "bbct6502": 46,
+      "msdos": 46,
+      "ataritos": 46,
+      "amigacpm": 46
+    },
+    "total_fixture_executions": 690,
+    "unique_target_fixture_pairs": 690,
+    "missing_fixtures": [],
+    "unexpected_fixtures": [],
+    "duplicate_target_fixture_pairs": 0,
+    "case_boundaries": {
+      "assertions_per_fixture": 36,
+      "executed_on_all_15_targets": true,
+      "targets": [
+        "nncgen",
+        "ncpm",
+        "ncpmz",
+        "unixv7",
+        "fuzix6303",
+        "lxthumb2",
+        "lx386",
+        "lx68k",
+        "lxppc",
+        "bbct",
+        "bbctiny",
+        "bbct6502",
+        "msdos",
+        "ataritos",
+        "amigacpm"
+      ]
+    },
+    "method_checks": {
+      "native_execution": {
+        "passed": 7,
+        "skipped": 0,
+        "tests": [
+          {
+            "name": "test_matching_output_cannot_hide_nonzero_exit",
+            "result": "ok"
+          },
+          {
+            "name": "test_matching_output_cannot_hide_signal",
+            "result": "ok"
+          },
+          {
+            "name": "test_matching_output_cannot_hide_timeout",
+            "result": "ok"
+          },
+          {
+            "name": "test_mismatch_keeps_diff_diagnostics",
+            "result": "ok"
+          },
+          {
+            "name": "test_successful_execution",
+            "result": "ok"
+          },
+          {
+            "name": "test_timeout_kills_programs_that_ignore_termination",
+            "result": "ok"
+          },
+          {
+            "name": "test_whitespace_comparison_is_preserved",
+            "result": "ok"
+          }
+        ]
+      },
+      "console": {
+        "passed": 25,
+        "skipped": 1,
+        "tests": [
+          {
+            "name": "test_codegen_ataritos",
+            "result": "ok"
+          },
+          {
+            "name": "test_codegen_bbct",
+            "result": "ok"
+          },
+          {
+            "name": "test_codegen_bbct6502",
+            "result": "ok"
+          },
+          {
+            "name": "test_codegen_bbctiny",
+            "result": "ok"
+          },
+          {
+            "name": "test_codegen_bk10dx",
+            "result": "ok"
+          },
+          {
+            "name": "test_codegen_fuzix6303",
+            "result": "ok"
+          },
+          {
+            "name": "test_codegen_lx386",
+            "result": "ok"
+          },
+          {
+            "name": "test_codegen_lx68k",
+            "result": "ok"
+          },
+          {
+            "name": "test_codegen_lxppc",
+            "result": "ok"
+          },
+          {
+            "name": "test_codegen_lxthumb2",
+            "result": "ok"
+          },
+          {
+            "name": "test_codegen_unixv7",
+            "result": "ok"
+          },
+          {
+            "name": "test_exit_bbct",
+            "result": "ok"
+          },
+          {
+            "name": "test_exit_bbct6502",
+            "result": "ok"
+          },
+          {
+            "name": "test_exit_bbctiny",
+            "result": "ok"
+          },
+          {
+            "name": "test_fuzix_exit_codes",
+            "result": "ok"
+          },
+          {
+            "name": "test_input_ataritos",
+            "result": "ok"
+          },
+          {
+            "name": "test_input_bbct",
+            "result": "ok"
+          },
+          {
+            "name": "test_input_bbct6502",
+            "result": "ok"
+          },
+          {
+            "name": "test_input_bbctiny",
+            "result": "ok"
+          },
+          {
+            "name": "test_input_bk10dx",
+            "result": "skipped 'no BK10DX emulator in this repository'"
+          },
+          {
+            "name": "test_input_fuzix6303",
+            "result": "ok"
+          },
+          {
+            "name": "test_input_lx386",
+            "result": "ok"
+          },
+          {
+            "name": "test_input_lx68k",
+            "result": "ok"
+          },
+          {
+            "name": "test_input_lxppc",
+            "result": "ok"
+          },
+          {
+            "name": "test_input_lxthumb2",
+            "result": "ok"
+          },
+          {
+            "name": "test_input_unixv7",
+            "result": "ok"
+          }
+        ]
+      },
+      "powerpc": {
+        "passed": 2,
+        "skipped": 0,
+        "tests": [
+          {
+            "name": "test_ordinary_division_executes_the_probe",
+            "result": "ok"
+          },
+          {
+            "name": "test_wrapping_division_and_remainder_bypass_native_divide",
+            "result": "ok"
+          }
+        ]
+      },
+      "x86": {
+        "passed": 3,
+        "skipped": 0,
+        "tests": [
+          {
+            "name": "test_hardware_divide_by_zero_does_not_take_the_minus_one_shortcut",
+            "result": "ok"
+          },
+          {
+            "name": "test_i386_divmods32_runtime_helper",
+            "result": "ok"
+          },
+          {
+            "name": "test_signed_boundaries_constants_and_reused_operands",
+            "result": "ok"
+          }
+        ]
+      }
+    },
+    "documented_limits": [
+      "BK10DX code generation passed; console input execution skipped because the repository has no BK10DX emulator.",
+      "Emulator execution does not establish physical-device testing."
+    ]
+  },
+  "bootstrapFixedPointSha256": {
+    "cowfe-cgen.bootstrap.c": "ff94ec1734bade11d80997d3662ed32d2b91011b3f4ad2f6b1c47e6acaeb0018",
+    "cowbe-cgen.bootstrap.c": "855deedeb6ca7fa6fc1156cd37f4a740df2b3d5804f336aaf4aa61a654da36df",
+    "cowlink-cgen.bootstrap.c": "b966b919dc530707347ff5fe85dec59f3540fc3ae504fb0b6876283930ec0622",
+    "cowwrap.bootstrap.c": "9b0f30ec7bc3ac647dcd6bbfeca9209bc72fa32d5acdbd706a22811939c641fe"
+  },
+  "counts": {
+    "workflows": 9,
+    "jobs": 28,
+    "nativeExecutionConfigurations": 15,
+    "nativeFixturesPerConfiguration": 46,
+    "nativeFixtureExecutions": 690,
+    "publicArtifactPaths": 23,
+    "targetArchives": 22,
+    "requiredPayloads": 111,
+    "additionalDiagnosticArchives": 1
+  },
+  "scope": {
+    "physicalBoardExecution": false,
+    "bk10dx": "build and code generation; no console emulator",
+    "sdkBoards": "real SDK cross-builds, artifact validation and host boundary tests",
+    "artifactPublication": "individual atomic renames; the complete set is not crash-atomic"
+  },
+  "recordingNote": "Qualification belongs to the exact candidate and merge/tree above. This receipt is added by a later documentation-only commit."
+}
