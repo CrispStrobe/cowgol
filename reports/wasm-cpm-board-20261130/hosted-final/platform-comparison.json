@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "002bf23bf479f71b4546cbb45c25908937eb5a21",
+  "boardCommit": "15cabf4d54bc55e0aaa4fa58eaf7e4d15d0063dc",
+  "scope": "Compare all19 shared full execution receipts across six actual consumers; browser-only adjacent-loading case is separately present in each browser receipt",
+  "platforms": [
+    {
+      "environment": "node-ubuntu-24.04",
+      "version": "v22.23.5",
+      "mainOrPageRuns": 19,
+      "workerRuns": 19,
+      "sharedExactReceipts": 19,
+      "allLifecycleWitnessesPassed": true,
+      "receipt": "node-ubuntu-24.04.json",
+      "receiptSha256": "c56a60ef11cb16021f850d118af7aec628dc80ac126dfeebc4a9c16fa8f803fd"
+    },
+    {
+      "environment": "node-windows-latest",
+      "version": "v22.23.5",
+      "mainOrPageRuns": 19,
+      "workerRuns": 19,
+      "sharedExactReceipts": 19,
+      "allLifecycleWitnessesPassed": true,
+      "receipt": "node-windows-latest.json",
+      "receiptSha256": "0eb6909d681a296deb52e05e91540d06cc74c490a056a61a932a05a4e95c3bb4"
+    },
+    {
+      "environment": "node-macos-15-intel",
+      "version": "v22.23.2",
+      "mainOrPageRuns": 19,
+      "workerRuns": 19,
+      "sharedExactReceipts": 19,
+      "allLifecycleWitnessesPassed": true,
+      "receipt": "node-macos-15-intel.json",
+      "receiptSha256": "12887f2d93c6890eb86b5d2e1a81b38706a24ae3aee253298d941e0e3897f1eb"
+    },
+    {
+      "environment": "browser-chromium",
+      "version": "151.0.7922.34",
+      "mainOrPageRuns": 20,
+      "workerRuns": 20,
+      "sharedExactReceipts": 19,
+      "allLifecycleWitnessesPassed": true,
+      "receipt": "browser-chromium.json",
+      "receiptSha256": "33129f0ee81d074212547676c9fcb17880760826de6ee84ba33d5b2d5038253e"
+    },
+    {
+      "environment": "browser-firefox",
+      "version": "153.0",
+      "mainOrPageRuns": 20,
+      "workerRuns": 20,
+      "sharedExactReceipts": 19,
+      "allLifecycleWitnessesPassed": true,
+      "receipt": "browser-firefox.json",
+      "receiptSha256": "f0d04c208ed5ca5c50577a0afabfaf28f8153c871763dbf279510744af697ec2"
+    },
+    {
+      "environment": "browser-webkit",
+      "version": "26.5",
+      "mainOrPageRuns": 20,
+      "workerRuns": 20,
+      "sharedExactReceipts": 19,
+      "allLifecycleWitnessesPassed": true,
+      "receipt": "browser-webkit.json",
+      "receiptSha256": "e6d24003d671c1324c80e5f31f38a0e3281518222217ddd3956a332cb1f30b2c"
+    }
+  ]
+}

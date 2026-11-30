@@ -1,0 +1,16 @@
+{
+  "command": [
+    "node",
+    "tests/cpm-wasm/qualify-node.mjs",
+    "/tmp/cowgol-fixed-hosted-artifacts-9524347e1126/cowgol-cpm-wasm-tools",
+    "/tmp/bw-board-cpm-vector-9524347e1126",
+    "/tmp/cowgol-bw-vector-final-supplemental-9524347e1126/native-references/manifest.json",
+    "/tmp/cowgol-bw-vector-final-supplemental-9524347e1126/node.json"
+  ],
+  "cwd": "/tmp/cowgol-bw-vector-final-supplemental-9524347e1126/source",
+  "environment": {},
+  "startedAt": "2026-11-30T16:55:27.764592+00:00",
+  "completedAt": "2026-11-30T16:55:42.892143+00:00",
+  "exitCode": 0,
+  "log": "node.log"
+}

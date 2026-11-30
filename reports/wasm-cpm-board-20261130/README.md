@@ -1,28 +1,52 @@
 # CP/M WASM compiler and bw-board qualification artifacts
 
-Producer: `c3596135d1101702d0e84d66d3a17be516199343`, clean source snapshot.
+The primary compiler ZIP is the exact downloaded GitHub build artifact for
+producer `002bf23bf479f71b4546cbb45c25908937eb5a21`. Its complete source tree
+matches reviewed implementation `86bf43a2efd06e97a4079f026a7efcdb86d918bd`.
 See the [complete report](../../doc/wasm-cpm-board-20261130.md) and
 [API/build guide](../../doc/wasm-cpm-board.md).
 
+## Primary package and reference data
+
 | File | Purpose |
 | --- | --- |
-| `cowgol-cpm-wasm-tools.zip` | Ready-to-run flat compiler package: six JS/WASM pairs, compiler/machine adapters, runtime, notices, prepared source archive and manifest |
-| `bundle-manifest.json` | Original producer identity and hashes, copied from the ZIP |
-| `native-reference-programs.zip` | Same-revision native COM reference programs and their manifest; generated public fixtures only |
-| `native-reference-manifest.json` | Source scenarios, native image hashes and all 17 imported bw-board asset identities |
-| `node-linux.json` | Actual Node 24.22.3 main/worker compilation and real CP/M execution |
-| `firefox-linux.json` | Actual Firefox 153.0 page/worker compilation and real CP/M execution |
-| `source-reconstruction.json` | Independent byte-identical reconstruction of all 23 non-archive payloads |
-| `host-unit-tests.log` | 24 compiler boundaries + 14 real-machine boundaries |
-| `builder-tests.log` | Six publication/failed-build checks |
-| `package-corruption-tests.log` | Four source/package provenance corruption regressions |
-| `prior-ci-initial.json`, `prior-ci-followup.json`, `prior-ci-complete.json` | Earlier snapshots and the final 42/42-job closure, separate from this package's qualification |
+| [cowgol-cpm-wasm-tools.zip](cowgol-cpm-wasm-tools.zip) | Exact 860,589-byte hosted compiler artifact: six JS/WASM pairs, adapters, runtime, notices, prepared source and manifest |
+| [bundle-manifest.json](bundle-manifest.json) | Shipped producer identity and all source/payload hashes |
+| [native-reference-programs.zip](native-reference-programs.zip) | Same-producer native COM reference programs and manifest; generated public fixtures only |
+| [native-reference-manifest.json](native-reference-manifest.json) | Native image hashes, source scenarios and 17 consumed board asset identities |
+| [hosted-final/](hosted-final/) | Corrected build qualification, exact artifact digests and independent reconstruction of all 23 non-archive payloads; platform results are recorded as observed |
+| [corrected-bios/](corrected-bios/) | Supplemental final-package Node/Firefox qualification against corrected BW `23eba2a2`: 38 host tests, 19 main/worker and 20 page/worker runs |
+| [bios-vector-regression/](bios-vector-regression/) | Authored public BIOS witness, original before/after observations and controlled positive/negative regression evidence |
 
-Both local execution receipts include entered-guest cancellation, parent
-responsiveness and successful recovery in a fresh worker. The disk oracle
-independently checks the expected file records; whole-disk hashes additionally
-support deterministic replay across environments.
+The package ZIP's SHA-256 is
+`40814bd7bcc7506ab975dbefda1569e2d84c50fb2fb02b0a5f558e9eb95abb67`.
+Native COM references are ordinary test inputs, not a substitute for browser
+compilation. Every qualification compiles the source in that actual runtime
+and compares its COM bytes before executing through real CP/M.
 
-The machine and CP/M/BIOS images are intentionally supplied by the consumer.
-The qualified machine is `CrispStrobe/bw-board` at
-`15cabf4d54bc55e0aaa4fa58eaf7e4d15d0063dc`.
+## Preserved earlier evidence
+
+| File or directory | Scope |
+| --- | --- |
+| [local-package/](local-package/) | Original clean `c3596135` local package, native references and both manifests |
+| [node-linux.json](node-linux.json) | Original Node 24.22.3 main/worker qualification at `c3596135` |
+| [firefox-linux.json](firefox-linux.json) | Original Firefox 153.0 page/worker qualification at `c3596135` |
+| [source-reconstruction.json](source-reconstruction.json) | Original local package's 23-payload prepared-source reconstruction |
+| [host-unit-tests.log](host-unit-tests.log) | Original 24 compiler boundaries plus 14 actual-machine boundaries |
+| [builder-tests.log](builder-tests.log) | Six publication/failed-build checks |
+| [package-corruption-tests.log](package-corruption-tests.log) | Four package/source corruption regressions |
+| [hosted-initial/](hosted-initial/) | Original hosted producer `c26d4fd7`, Linux/browser successes, Windows/macOS harness failures and their diagnosis |
+| [prior-ci-complete.json](prior-ci-complete.json) | Complete 42/42-job closure of the previous implementation's 11 workflows |
+| [prior-ci-initial.json](prior-ci-initial.json), [prior-ci-followup.json](prior-ci-followup.json) | Earlier snapshots retained with their original times and scopes |
+
+Receipts retain their actual producer and machine identities. The default
+portable matrix uses BW `15cabf4d`; the corrected-BIOS directory separately
+uses `23eba2a2` with unchanged compiler payloads and reused native COMs. It
+changes only the copied native manifest's board identity and hashes, and does
+not claim a fresh native build or consumer-pin adoption.
+
+Both Node and browser execution receipts check parent responsiveness,
+entered-guest cancellation and recovery in a new worker. The disk oracle
+independently checks expected file records; whole-disk hashes additionally
+support deterministic replay. Machine modules and CP/M/BIOS images remain
+explicit consumer inputs and are not included in the compiler ZIP.

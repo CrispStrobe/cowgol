@@ -1,0 +1,22 @@
+{
+  "kind": "authored-cpm-bios-vector-witness",
+  "boardRoot": "/tmp/cowgol-reference-9524347e1126/bw-board",
+  "comSha256": "eceda63ce35c8e6ba02949d144bda61b3d6477434f1d48022bdeab7f0495fcce",
+  "biosSha256": "44bfc5d4425c6715e4d47f147b88e50ecd1cc1d6156e89fc5d92d1cc8e7841d5",
+  "expectedProgramStdout": [
+    81
+  ],
+  "completed": false,
+  "reason": "bios-modified",
+  "phase": "guest",
+  "stdout": [],
+  "steps": 20973,
+  "start": {
+    "pageZeroVector": 64070,
+    "biosWbootTable": 64003,
+    "actualWbootImplementation": 64070,
+    "derivedConin": 64076,
+    "derivedConout": 64079
+  },
+  "finalPc": 64070
+}
