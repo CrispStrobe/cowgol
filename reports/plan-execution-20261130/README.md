@@ -6,6 +6,12 @@ retains its own implementation, failed attempts, source identities and
 qualification receipts. This report does not replace those receipts or
 declare the complete roadmap finished.
 
+**Continuation:** [the resumed execution record](../plan-continuation-20261130/README.md)
+starts with a fresh 92-branch/PR audit and records the later A01 diagnostics,
+D02 selected-native boundary, C01 profile API and D03 CP/M component work.
+This report's original 84-branch audit and earlier producer/CI receipts remain
+historical observations; use the continuation for the current checkpoints.
+
 ## Reconcile before editing
 
 The initial authoritative `main` was

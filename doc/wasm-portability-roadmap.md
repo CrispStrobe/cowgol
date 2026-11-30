@@ -7,16 +7,19 @@ presence here does not claim that its feature works. Existing completed
 W1-W4 CP/M work remains recorded in PLAN.md.
 
 The [30 November execution checkpoint](../PLAN.md#execution-checkpoint-30-november-2026)
-tracks the scoped P01/P03/A01/P04/D02/D01 review branches and their precise
+tracks the scoped P01/P03/A01/P04/D02/D01/C01/D03 review branches and their precise
 remaining gates. Their implementations are in progress; the task cards
 below retain the complete acceptance contracts. See the
-[execution report](../reports/plan-execution-20261130/README.md) before
-starting overlapping work.
+[initial execution report](../reports/plan-execution-20261130/README.md) and
+[continuation report](../reports/plan-continuation-20261130/README.md) before
+starting overlapping work. The initial 84-branch audit remains historical;
+the continuation began by reconciling all 92 then-current branches and PRs.
 
 ## Start here
 
-Choose one ready task from the PLAN index. P01 and A01 are the first
-implementation tasks; D01, D02 and P03 can proceed independently.
+Choose one ready task from the PLAN index. P01 is complete; A01, D01, D02,
+P03, P04, C01 and the bounded D03 CP/M increment already have saved work.
+Read their current acceptance state before implementing overlapping changes.
 Do not combine every task into one PR.
 
 1. Read PLAN.md, this task card, the linked owning code and
@@ -178,9 +181,10 @@ DoD:
 
 ### D02
 
-**Execution status (30 November 2026): IN PROGRESS.** [PR #26](https://github.com/CrispStrobe/cowgol/pull/26) implements the first core/bootstrap isolation increment. Selected-target graph boundaries and optional-reference acquisition/distribution remain OPEN.
-See the [shared execution record](../reports/plan-execution-20261130/README.md)
-for exact public producers, retained evidence and remaining gates.
+**Execution status (30 November 2026): IN PROGRESS.** [PR #26](https://github.com/CrispStrobe/cowgol/pull/26) now includes the core/bootstrap boundary and the selected-native graph increment. Public code `a2d4fed2`, with evidence at `2d40b2a2`, declares all 16 non-bootstrap native toolchains, separates `target/<toolchain>` builds from `check/<toolchain>` reference execution, and repairs stale metadata/bytecode handling. Local isolated-source, example-build, native-execution and preservation checks pass. Exact current-head hosted acceptance and integration remain gates; pinned optional-reference acquisition/distribution remains OPEN.
+See the [continuation record](../reports/plan-continuation-20261130/README.md)
+for the current source/evidence checkpoints; earlier core-only passes do not
+qualify the later selected-target tree.
 
 **Separate core build rules from optional reference executors.**
 Owner: Cowgol build/CI. Dependencies: none for inventory; A02/A03 and X01/X02
@@ -210,6 +214,11 @@ DoD:
   paths migrate. Retain historical evidence and original license identities.
 
 ### D03
+
+**Execution status (30 November 2026): IN PROGRESS.** [PR #30](https://github.com/CrispStrobe/cowgol/pull/30), evidence head `b6c62183`, implements the bounded CP/M component/source-verification increment from clean producer `30bad5b2`. All 778 original inputs are checked against the trusted source, with complete prepared/runtime inventories, required SDK notices and parser exceptions; 26 payloads reconstruct byte-identically. Local Node/browser and adversarial controls pass. Its temporary base is D01: integrate D01 first, retarget this PR to main and qualify the resulting exact tree. Other package families, linked SDK attribution and unresolved earlier zmac contributor authority remain open; the recorded default-payload policy result remains false.
+See the [continuation record](../reports/plan-continuation-20261130/README.md)
+and its exact producer/evidence links. This increment does not complete P02
+consumer adoption or clear all default application payloads.
 
 **Bind notices and source reconstruction to each actual payload.**
 Owner: Cowgol package builders/verifiers. Dependencies: D01 disposition;
@@ -293,7 +302,7 @@ DoD:
 
 ### P03
 
-**Execution status (30 November 2026): IN PROGRESS.** [PR #23](https://github.com/CrispStrobe/cowgol/pull/23) implements deterministic source generation and the observed Lua 5.5 repair. Local two-build/fixed-point evidence passes; repaired hosted cross-host qualification remains a gate.
+**Execution status (30 November 2026): IN PROGRESS.** [PR #23](https://github.com/CrispStrobe/cowgol/pull/23), latest head `0b5a593d`, implements deterministic source generation and the observed Lua 5.5 repair. Its final continuation adds `native_targets.py` to the existing push/PR workflow filters without changing jobs or generator code. Local two-build/fixed-point evidence passes; actual latest-head cross-host qualification remains a gate and earlier CI remains historical.
 See the [shared execution record](../reports/plan-execution-20261130/README.md)
 for exact public producers, retained evidence and remaining gates.
 
@@ -348,9 +357,10 @@ DoD:
 
 ### A01
 
-**Execution status (30 November 2026): IN PROGRESS.** [PR #24](https://github.com/CrispStrobe/cowgol/pull/24) implements the native assembler pilot, checked metadata and file-failure preservation. Local native/portable and combined-preview checks pass. It depends on P01/P03 integration and current hosted gates.
-See the [shared execution record](../reports/plan-execution-20261130/README.md)
-for exact public producers, retained evidence and remaining gates.
+**Execution status (30 November 2026): IN PROGRESS.** [PR #24](https://github.com/CrispStrobe/cowgol/pull/24), updated head `90ec50b5`, adds located undefined `DS`/`ORG`/`IF` diagnostics to the native pilot, checked metadata and file-failure preservation. Defined cyclic layouts retain their distinct nonconvergence error. Thirty focused tests pass through both compiler routes; seven unchanged finite cases and 14 actual CP/M-hosted assembler executions pass. P01 is integrated; P03 integration, retargeting to main and exact current-head hosted gates remain. Production CP/M still selects zmac.
+See the [initial execution record](../reports/plan-execution-20261130/README.md)
+and [continuation record](../reports/plan-continuation-20261130/README.md)
+for the separately identified producers and retained evidence.
 
 **Harden the existing native 8080 assembler.**
 Owner: Cowgol. Dependencies: none; D01 does not block implementation.
@@ -487,6 +497,10 @@ DoD:
 ## C-output and application-WASM tasks
 
 ### C01
+
+**Execution status (30 November 2026): IN PROGRESS.** [PR #29](https://github.com/CrispStrobe/cowgol/pull/29), evidence head `2af24ece`, implements `compileCowgolProfile`/`cowgolProfile` for host and embedded-console C while retaining the legacy raw-C API. Clean public producer `b177e3f3` passes all nine native-driver C byte comparisons, eight exact executions, absent-callback rejection, 17 invalid-configuration and seven in-flight snapshot controls, plus Node 22/24 and three Linux browser page/worker suites. Current-head hosted operating-system gates, final integration and D03's broader package contract remain separate requirements. No board profile or final application compiler is enabled by this increment.
+See the [continuation record](../reports/plan-continuation-20261130/README.md)
+for its source-bound package, API guide, raw receipts and host-scope limits.
 
 **Make portable C generation explicitly target/profile aware.**
 Owner: Cowgol portable compiler API. Dependencies: none for the API;
