@@ -1,0 +1,894 @@
+# Cowgol WASM, target and dependency roadmap
+
+This is the executable handoff behind [PLAN.md](../PLAN.md), created
+30 November 2026. All task cards below are OPEN unless their own status is
+explicitly changed with implementation and qualification evidence. A task's
+presence here does not claim that its feature works. Existing completed
+W1-W4 CP/M work remains recorded in PLAN.md.
+
+## Start here
+
+Choose one ready task from the PLAN index. P01 and A01 are the first
+implementation tasks; D01, D02 and P03 can proceed independently.
+Do not combine every task into one PR.
+
+1. Read PLAN.md, this task card, the linked owning code and
+   [qualification policy](qualification.md). Inspect applicable repository
+   instructions in each repository before edits.
+2. Read current remote main/master, open PRs and active task branches.
+   Reconcile newer work before implementing. The snapshot below is a
+   starting point, not permission to overwrite later commits.
+3. Use a task-specific branch. Record selected source/toolchain/machine
+   commits and the actual previous successes being preserved.
+4. Implement the bounded deliverable, save incremental commits remotely,
+   and run the relevant gates. Keep failed attempts and scope distinctions.
+5. Update the task status, source links, exact evidence, remaining limits and
+   next ready task. Integrate the exact qualified tree; preserve concurrent
+   changes and original history. Do not mark pending/skipped tests as green.
+
+New paths, APIs or target IDs proposed below must be documented as new until
+implemented. Existing paths are entry points, not proof of package support.
+Use public minimized fixtures; private corpus files stay in their repository.
+
+## Starting facts and invariants
+
+- Cowgol main/master at audit:
+  afec6f7bf131691471fc5cc7523dd03a577d62b3; no open PRs.
+- The six recent WASM/integration branches were already ancestors of that
+  head. Reusing an old branch does not recover an unmerged feature.
+- bw-board BIOS repair baseline:
+  7deea79d756af130ac8ec44c1a52b140a44eeb70. At roadmap preparation, master
+  advanced to 7ae919fdd9c88901617d0379bb537152154868de; the comparison changes
+  controller binding and its display test only, not the loaded CP/M closure.
+- Routine Cowgol CP/M qualification still pins
+  15cabf4d54bc55e0aaa4fa58eaf7e4d15d0063dc before that BIOS repair.
+- There are 23 public catalog build paths. General WASM compiler tools
+  return C; only the additional CP/M package currently completes native
+  8080/Z80 binary compilation inside the browser.
+- Application-WASM execution is implemented. Building that final WASM still
+  invokes an external C-to-WASM toolchain.
+- RP2040 is currently SRAM-only. SDK cross-builds and host-boundary tests
+  do not establish silicon or emulated CPU cold boot.
+
+Preserve all intended target IDs, runtime contracts and recorded successes.
+Keep five stages distinct: compiler host, generated source/object, final
+image packaging, guest-machine/OS execution, and physical-device validation.
+Compiler execution in WASM is different from generating a WASM application.
+An original JavaScript CPU already usable in a browser need not be rewritten
+as WASM for architectural consistency.
+
+## Product and reference-tool policy
+
+Default in-app payloads use the user's MIT/BSD/Apache/similarly permissive
+policy. GPL tools may be explicit separate optional downloads with their
+applicable notices/source obligations; never silently pull them into the
+default bundle. An optional tool route can provide a complete browser build
+only when that dependency and acquisition step are visible in its capability
+record. A service build must not be reported as browser-only compilation.
+
+Classify actual source, generated code, runtime libraries, ROMs and nested
+archives per deliverable. A top-level repository license or text-only GPL
+string scan is insufficient; parser-skeleton/runtime exceptions must be
+recorded accurately. Keep third-party credits and historical notices.
+
+The [zmac provenance correction](zmac-provenance-20261130.md) is part of this
+policy. Same-release CC0 evidence exists. Planned replacement is an
+engineering/policy direction, not a finding of infringement or an NC ban.
+
+## Shared definition of done
+
+Every implementation card inherits these requirements as applicable:
+
+- Record exact source, toolchain, machine/OS input identities and hashes.
+  Bind release payloads and notices to those identities; no moving URLs as
+  the sole reconstruction input.
+- Test actual unchanged source through all claimed stages. Require correct
+  output/state and successful completion, plus relevant negative controls.
+  Differential agreement supplements independently expected results.
+- Preserve error propagation, input files and previous published artifacts
+  after failed builds. Test missing inputs, overflow and corrupt artifacts.
+- For a new portable package, test the same payload in Node Linux/Windows/
+  macOS and Chromium/Firefox/WebKit pages and dedicated workers, or leave
+  the absent environment explicitly unqualified. Identify actual host
+  architecture; Linux WebKit is not a Safari/macOS device qualification.
+- Test parent responsiveness, cancellation after guest/tool entry, absence
+  of stale output, and a fresh successful request after failure/cancellation.
+  Same-thread timers cannot interrupt synchronous compiler/CPU loops.
+- Preserve applicable native regressions and previous corpus successes.
+  Missing required tools fail the selected gate. Scoped skips are visible
+  exclusions, never evidence of a pass.
+- Migrate all affected consumers: native CLI/build graph, portable API,
+  source reconstruction/verifiers, CI, corpus harness and application assets.
+  A new unused API does not complete an integration task.
+- Publish scoped evidence with the exact tested tree. Later evidence-only
+  commits must identify their relationship to that tree. Physical hardware
+  claims require observed physical-device results.
+
+For docs-only changes, check task dependencies, paths/links, factual sources
+and preservation of existing decisions. Do not describe documentation
+validation as a new compiler or hardware qualification.
+
+## Dependency and package tasks
+
+### Component disposition
+
+This inventory covers the eleven components raised in the audit. Scope and
+exact license interpretation must follow the actual imported files, not a
+directory name or the repository's BSD notice.
+
+| Component | Actual role | Planned disposition / task |
+| --- | --- | --- |
+| [amigacpm](../third_party/amigacpm/) | CP/M-68k linker layout, not a CPU emulator | Preserve target; resolve grant or independently replace the small script, L04. |
+| [lib6502](../third_party/lib6502/) | CPU behind the BBC Tube test host, not the current Eater machine | MIT; optional owned-core adoption L01, retain reference if useful. |
+| [zmac](../third_party/zmac/) | Production 8080/Z80 assembly, including portable compiler and reference BIOS builds | Correct provenance D01; staged replacement A01-A03; never delete before consumers migrate. |
+| [Lemon](../third_party/lemon/) | Generates compiler/newgen parsers during builds | Public-domain tool; keep. Generated parser is distinct from running Lemon in the app. |
+| [apout](../third_party/apout/) | PDP-11 Unix a.out loader, CPU and syscall test environment | Permissive; keep, optional packaging D02/L05-V7. No owned equivalent identified. |
+| [rc2014emu](../third_party/rc2014emu/) | GPL3 6800/6303 core used by the Fuzix host | Optional reference D02; new permitted CPU/host route L02, not a Z80 swap. |
+| [emu2](../third_party/emu2/) | GPL DOS executable test environment | Optional independent oracle D02; use existing bw-board CPU/DOS host via X02. |
+| [djlink](../third_party/djlink/) | Production OMF-to-MZ linking and map output for DOS | GPL plus additional grants are not blanket BSD; direct owned/permitted MZ route X01. |
+| [Musashi](../third_party/musashi/) | MIT 68k CPU for Amiga/TOS and optional lx68k tool | Keep; isolate its nested FPU dependency through L03. |
+| [SoftFloat 2b](../third_party/musashi/softfloat/) | Musashi floating-point support with distinct legacy terms | Trace/remove unnecessary FPU closure or qualify a permitted replacement/disposition, L03. |
+| [z80ex](../third_party/z80ex/) | GPL CPU in the separate CP/M reference emulator | Optional reference D02/D03; current app machine uses original bw-board Z80. |
+
+Also audit non-vendored final-stage tools, SDKs and ROMs through D03. Deleting
+third_party alone would neither complete a browser toolchain nor establish
+the shipped payload's license closure.
+
+### D01
+
+**Complete zmac provenance and record the exact distribution disposition.**
+Owner: Cowgol documentation/package metadata. Dependencies: none.
+
+Read [the evidence note](zmac-provenance-20261130.md),
+../third_party/zmac/, ../scripts/build-cpm-wasm-tools.py, the prepared parser
+in the shipped source archive, and the pinned upstream records in the note.
+
+Scope: restore missing applicable CC0 evidence, map imported/generated files
+and local fixes, and record how the exact current package satisfies or still
+fails the user's payload policy. This task does not replace the assembler.
+
+DoD:
+
+- Preserve original authors, 1999 caution, same-release 2019 CC0 footer and
+  2022 page evidence with exact identities; separate observed grants from
+  unverified authority over earlier contributions.
+- Map every shipped assembler input/output and generated file to a notice,
+  exception or explicitly unresolved disposition. Include Bison's skeleton
+  exception and toolchain runtime notices.
+- Update component documentation, README notice links and package metadata
+  without silently relicensing earlier authors or calling the caution NC.
+- Record preferred default replacement through A01-A03; if evidence and
+  policy justify retaining zmac instead, document that alternative and its
+  qualification requirements explicitly. Do not delete the working route
+  while the replacement remains incomplete.
+- If updating upstream code, preserve local diagnostic/exit-status fixes
+  and run the affected native/WASM tests; a notice-only change is labeled
+  notice-only. Contacting people requires explicit user authorization.
+
+### D02
+
+**Separate core build rules from optional reference executors.**
+Owner: Cowgol build/CI. Dependencies: none for inventory; A02/A03 and X01/X02
+before removing their production assembler/linker requirements.
+
+Read ../build.py, ../config.py, ../src/toolchains.py,
+../update-bootstrap.sh, ../third_party/, ../tools/ and the native workflows.
+Top-level all currently exports many emulators unconditionally, and zmac/
+djlink modules are imported while the graph is constructed.
+
+Scope: create explicit core/selected-target/reference build boundaries.
+Keep opt-in full qualification and a documented compatibility path.
+
+DoD:
+
+- A minimal core/bootstrap build constructs and runs without unrelated
+  emulator directories, system packages or network fetches.
+- Each selected target declares its actual assembler/linker/runtime inputs;
+  no missing import breaks graph construction for an unrelated target.
+- The explicit full/reference build retains every existing required
+  regression and exposes missing dependencies as failed/unqualified gates.
+- Isolate Z80Ex, emu2 and GPL3 6303 references through pinned optional
+  acquisition/builds or a separately identified tool bundle.
+- Verify update-bootstrap still regenerates correct compiler sources and
+  fixed-point bootstrap output; do not make a smaller build hide regressions.
+- Remove vendored material only after all live consumers/source-rebuild
+  paths migrate. Retain historical evidence and original license identities.
+
+### D03
+
+**Bind notices and source reconstruction to each actual payload.**
+Owner: Cowgol package builders/verifiers. Dependencies: D01 disposition;
+coordinate with D02 without requiring every optionalization to finish.
+
+Read ../scripts/build-cpm-wasm-tools.py, ../scripts/build-cpmemu-wasm.py,
+../scripts/build-wasm-tools.py, ../scripts/build-brickwright.py,
+../scripts/verify-brickwright-artifacts.py and ../rt/embedded/THIRD_PARTY.md.
+
+DoD:
+
+- Each release has a component/source/license manifest tied to payload
+  hashes, including generated parsers, SDK/runtime code and nested archives.
+- Default compiler/runtime payloads exclude prohibited optional tools,
+  private fixtures and unrelated bw-board LGPL test HEX files. Its external
+  NC ehBASIC reference remains outside shipped payloads.
+- Preserve Cowgol/BSD, adapted Brickwright/BSD, bw-board/MIT, applicable CC0,
+  toolchain exceptions/notices and CP/M's distinct DRDOS grant plus MIT BIOS.
+- Reconstruct each shipped package from its declared source closure and
+  pinned prerequisites. Corruption/missing-notice/input tests demonstrate
+  verifier failure; successful execution alone cannot validate provenance.
+- Keep reference-emulator package licensing explicit. Original-source
+  regeneration and exact prepared-source reconstruction remain separately
+  described guarantees; use P03 for cross-host reproducibility.
+
+## Immediate integration and portability tasks
+
+### P01
+
+**Qualify the corrected CP/M BIOS pin routinely.**
+Owner: Cowgol CI; preserve upstream bw-board work. Dependencies: completed
+W1-W4, no assembler rewrite.
+
+Read ../.github/workflows/wasm-cpm-board.yml (three board pins),
+../tests/cpm-wasm/, [machine guide](wasm-cpm-board.md) and
+bw-board test/cpm-bios-vectors.test.mjs plus roms/cpm/PROVENANCE.
+
+DoD:
+
+- Select an immutable reviewed board commit containing the page-zero
+  WBOOT-vector correction; verify the imported dependency closure and OS/
+  BIOS hashes, including any later unrelated board changes.
+- Update all three pins consistently. Build one compiler package, prepare
+  native references, and pass host/board boundary and reconstruction tests.
+- Pass the existing seven-job Node/browser package matrix against that pin,
+  with exact output/files/completion oracles and cancellation/recovery.
+- Include the BIOS vector witness and reverted-vector negative control;
+  the test must distinguish the broken BIOS from the corrected one.
+- Publish the new exact receipts separately from old baseline/supplemental
+  results. Keep historical queued snapshots as historical observations.
+
+### P02
+
+**Adopt the shared CP/M package in the actual Brickwright consumer.**
+Owner: Cowgol package + CrispStrobe/brickwright consumer.
+Dependencies: P01 and the selected package's D01/D03 distribution disposition.
+
+Locate the current consumer before edits. Starting paths are Brickwright
+scripts/build-cowgol-cpm-wasm.sh and
+overlay/scratch-gui/src/lib/cowgol-wasm/. Cowgol supplies
+../rt/cpm-wasm/compiler-host.mjs and ../rt/cpm-wasm/board-host.mjs.
+
+DoD:
+
+- Replace the old pinned compiler assets with one verified Cowgol package,
+  retaining original compiler-selection semantics and required notices.
+- The production application worker compiles fresh 8080/Z80 source, loads
+  the COM through the existing machine/CPM loader and passes expected
+  console/file/completion checks.
+- Verify offline cached startup, repeated builds, errors, project changes,
+  unmount/disposal, cancellation and absence of stale output.
+- No duplicate CPU/BDOS implementation or GPL reference executor enters
+  the default consumer assets.
+- Package hashes, consumer tests and actual browser build are qualified at
+  the combined consumer tree. Later A02/A03 assembler-package updates use
+  this same adoption contract; publishing only a producer ZIP is insufficient.
+
+### P03
+
+**Make original-source compiler generation reproducible.**
+Owner: Cowgol generators/build. Dependencies: none.
+
+Read ../tools/newgen/, ../scripts/ Lua generators,
+../scripts/build-cpm-wasm-tools.py, ../scripts/rebuild-cpm-wasm-inputs.py and
+../reports/wasm-cpm-board-20261130/hosted-initial/source-ordering-investigation.json.
+
+DoD:
+
+- Replace the identified unordered declaration/helper-ID traversals with
+  stable semantic ordering. Do not normalize output text to conceal a
+  generator defect.
+- Regenerate in two clean directories/processes and compare compiler C,
+  runtime objects and final payloads. Repeat on two build hosts with the
+  same pinned toolchain; distinguish same-host and cross-host results.
+- Exercise perturbed insertion order/hash seeds where supported.
+- Native regressions, bootstrap fixed point and portable executions remain
+  correct. Preserve the existing separate prepared-source reconstruction
+  proof and record any unavoidable toolchain-specific byte differences.
+
+### P04
+
+**Bound application-WASM execution and own its worker lifecycle.**
+Owner: Cowgol reusable host/consumer contract. Dependencies: none.
+
+Read ../rt/cgen-wasm/application-host.mjs,
+../tests/brickwright-wasm/test_application_host.mjs,
+../tests/brickwright-wasm/test_application_worker.mjs and the browser harness.
+
+DoD:
+
+- Define output bounds and worker-level deadline/cancellation ownership
+  without claiming that timers interrupt a synchronous same-thread call.
+- Infinite-loop and runaway-output guests cannot freeze the parent;
+  cancellation occurs after entry, no stale output escapes, and the next
+  request succeeds with fresh memory/IO.
+- Preserve raw console bytes, exit/trap distinction, fixed-memory checks
+  and used typed-callback argument/result semantics.
+- Keep synchronous delay behavior explicit. Async callbacks/RPC, if added,
+  require a separately documented ABI/lifecycle contract.
+- Pass affected Node/page/worker tests and document the callable API,
+  resource limits and consumer responsibilities.
+
+## Assembler replacement tasks
+
+### A01
+
+**Harden the existing native 8080 assembler.**
+Owner: Cowgol. Dependencies: none; D01 does not block implementation.
+
+Read ../src/cowasm/arch8080.cow, ../src/cowasm/build.py,
+../src/cowasm/cowasm.coh, ../src/cowasm/stdsyms.coh,
+../src/cowbe/arch8080.cow.ng and ../src/cowlink/archncpm.coh.
+Use the [audit witnesses and recipe](zmac-provenance-20261130.md#reproducible-starting-point-for-the-owned-assembler).
+
+DoD:
+
+- Repair the parser actually used by arch8080.cow. Define register classes,
+  immediate/word ranges and accepted RST notation; preserve intentional
+  documented dialect choices rather than blindly copying an oracle.
+- Invalid mvi a,256; mvi sp,1; and lxi a,0 must fail with located diagnostics.
+  Add edge-neighbor controls, expressions, forward/duplicate/undefined
+  symbols, division/shift errors, origin wrap and output-write failure.
+- Preserve all current compiler-emitted syntax and qualified outputs.
+  Reproduce the seven finite package cases with exact bytes and independent
+  expected execution; include the existing diagnostic regressions.
+- Expose reliable TOP/stack/workspace/LOMEM/image-size metadata for A02.
+  Do not remove CP/M memory checks to accommodate a different listing.
+- Add minimal public tests, regenerate bootstrap only where the changed
+  source requires it, and keep affected native target regressions green.
+
+### A02
+
+**Ship and adopt cowasm8080 in the portable CP/M pipeline.**
+Owner: Cowgol native/portable package and consumers.
+Dependencies: A01; D03 package contract; P02 for application adoption.
+
+Read ../src/toolchains.py, ../scripts/compile-retro.py,
+../scripts/build-cpm-wasm-tools.py, ../scripts/rebuild-cpm-wasm-inputs.py,
+../rt/cpm-wasm/compiler-host.mjs and ../tests/cpm-wasm/.
+
+DoD:
+
+- Build the assembler as a WASM tool from the same pinned source as the
+  frontend/backend/linker; retain source reconstruction and notices.
+- Select it for cpm8080 in native and portable compilation. Preserve
+  diagnostics, fresh instances, quotas, nonzero exits and failed-run recovery.
+- Validate loaded COM size, startup SP, TOP, 128-byte stack, workspace and
+  allocator headroom against the TPA limit using the new explicit interface.
+- Match existing native references and independent console/file/completion
+  oracles in the complete Node/browser/page/worker matrix.
+- Update verifiers, archives, corpus execution and consumer assets.
+  Keep zmac an explicit comparison choice during transition; cpmz80
+  continues working until A03 supplies its replacement.
+
+### A03
+
+**Implement and adopt the required Z80 assembler route.**
+Owner: Cowgol; reuse suitably licensed existing infrastructure where valid.
+Dependencies: A01 error/layout contract; A02 portable integration pattern.
+
+There is no standalone Z80 assembler in the audited bw-board runtime.
+Survey ../src/cowbe/archz80.cow.ng, ../src/cowlink/archncpmz.coh,
+../rt/cpmz/ and ../tools/cpmemu/biosbdos.z80 before implementation.
+Record required emitted syntax and the public inline-assembly contract.
+
+DoD:
+
+- Implement the required Z80 instructions, prefixes, indexed/displacement
+  forms, branches, expressions, forward symbols, directives and strings
+  using documented ISA facts and retained permitted source provenance.
+- Validate operand/range errors and unsupported forms explicitly. Preserve
+  previously accepted public inline-assembly examples or record a
+  deliberate compatibility mode; do not silently narrow accepted programs.
+- Compare compiler fixtures and reference BIOS bytes with the retained
+  assembler oracle, then verify actual CP/M output/files/completion.
+- Package native and WASM routes with the same layout/diagnostic contracts,
+  source reconstruction, worker behavior and portability gates as A02.
+- Migrate every zmac invocation, including native build, reference BIOS,
+  ../scripts/build-cpmemu-wasm.py, corpus and consumer packaging. Only then
+  remove it from mandatory/default payloads. Retain a documented optional
+  oracle according to D01; do not claim every historical zmac dialect.
+
+## DOS tasks
+
+### X01
+
+**Produce DOS MZ images with owned/permissive assembly and linking.**
+Owner: Cowgol emitter/driver + bw-board assembler.
+Dependencies: none for prototype; D03 before product packaging.
+
+Read ../src/cowlink/archmsdos.coh, ../src/cowbe/arch8086.cow.ng,
+../scripts/compile-retro.py, ../build/nasm.py and bw-board src/i8086-asm.js.
+Current Cowgol emits segmented NASM/OMF syntax that this assembler rejects,
+including segment code align=16 and group dgroup data bss.
+
+DoD:
+
+- Choose and document emitter adaptation or explicit assembler support;
+  real Cowgol programs produce MZ without djlink on the new route.
+- Preserve near-code/near-data semantics, DS/DGROUP, BSS/workspace,
+  128-byte stack, SS:SP/CS:IP, relocation entries, allocation fields,
+  alignment and segment bounds.
+- Replace djlink-map validation with equally strong independent structural
+  checks; test malformed relocations, oversized segments and unresolved
+  symbols. Preserve previous outputs after failure.
+- Compare behavior with NASM+djlink on actual console/input/argv/arithmetic/
+  file fixtures. Require identical bytes only where layout is intentionally
+  unchanged; otherwise validate the declared equivalent format/semantics.
+- Qualify the current 8086 instruction/output contract first. Keep the
+  original route available as an explicit reference until parity holds.
+
+### X02
+
+**Package complete DOS compilation and execution for browsers/workers.**
+Owner: Cowgol package/API + bw-board/Brickwright consumers.
+Dependencies: X01 and D03; P04 lifecycle contract where reused.
+
+Reuse bw-board src/i8086.js, src/i8086-dos.js and src/i8086-machine.js.
+Read ../rt/msdos/, ../tests/brickwright-retro/test_retro.py and
+../scripts/compile-retro.py. Define a portable compiler and runner API
+analogous to the CP/M APIs; these are new deliverables.
+
+DoD:
+
+- Frontend, 8086 backend, Cowgol linker and final assembler/image stage all
+  run in the browser worker, producing a validated MZ without service fallback.
+- Load actual MZ bytes and verify PSP/command tail, relocations, console/
+  input/files, termination status and independent run state. Check
+  truncated-output and unsupported-service indicators, not stdout alone.
+- Specify unattended versus blocking input and bounded execution/output.
+  Pass cancellation, responsiveness and fresh-worker recovery.
+- Qualify 8086, then the same compatible binary on intended 80186 and
+  80286 real-mode machines as separately reported sub-gates. Do not invent
+  separate optimizing backends or imply 386/DPMI/x87 support.
+- Publish/reconstruct one package and pass the shared host/browser matrix.
+  Adopt it in corpus and application consumers. Distinguish the DOS syscall
+  host from actual DOS boot; keep independent optional emu2 comparisons.
+
+## C-output and application-WASM tasks
+
+### C01
+
+**Make portable C generation explicitly target/profile aware.**
+Owner: Cowgol portable compiler API. Dependencies: none for the API;
+D03 before publishing a changed package.
+
+Read ../scripts/compile.py, ../scripts/build-wasm-tools.py,
+../tests/brickwright-wasm/test_compiler_tools.mjs and
+[the target catalog](brickwright-targets.json). The current general WASM
+compiler package emits C; that does not supply every target's driver options.
+
+DoD:
+
+- Define an explicit profile/configuration interface covering include order,
+  runtime selection, pointer/integer model, endianness, arena, arguments and
+  host callbacks. Match the native driver's semantics for each enabled profile.
+- First qualify host and embedded-console C output. Enable later profiles
+  only with their B-series target task; reject unsupported combinations.
+- Compile the emitted C with the appropriate native compiler and run
+  independent arithmetic, allocator, includes, arguments and I/O checks.
+- Document C output as an intermediate artifact. A browser-generated host
+  C file is not a Linux, Windows or macOS executable, nor a firmware image.
+- Keep the existing API compatible or provide a versioned migration, with
+  page/worker state, diagnostics and failure-recovery tests.
+
+### C02
+
+**Complete browser-only source-to-application-WASM compilation.**
+Owner: Cowgol portable compiler/toolchain package.
+Dependencies: C01 profile interface, D03 and P04 execution contract.
+
+Read ../scripts/compile-wasm.py, ../rt/cgen/brickwright-wasm.h,
+../rt/cgen-wasm/ and ../tests/brickwright-wasm/.
+The missing stage is a browser-hosted C compiler/linker plus its sysroot and
+runtime libraries. Evaluate a pinned permissively distributable toolchain;
+do not assume that native emcc is already browser-hosted.
+
+DoD:
+
+- Deliver a WASI-command pilot first, then a separate typed-host increment.
+  Both compile original Cowgol source to a real application WASM entirely
+  in a worker, with no server/native subprocess in the advertised route.
+- Preserve fixed memory/stack/arena bounds, exports and allowed imports
+  from compile-wasm.py. Validate module structure and instantiate it;
+  reject unknown imports, truncated modules and invalid memory contracts.
+- Run expected console/input/exit, allocation and arithmetic fixtures.
+  The typed-host increment checks all 28 callback signatures and observable
+  dispatch; synchronous delay remains documented unless a new ABI is designed.
+- Compare with native-built applications using independent results, not
+  necessarily identical compiler bytes. Publish source/notices, toolchain
+  identity, package size and selected optional-tool acquisition semantics.
+- Pass the shared host/browser matrix, cancellation and fresh recovery;
+  connect the new stage to the actual consumer. Keep each profile's status
+  separate until both are qualified.
+
+## Embedded browser-build tasks
+
+Each B task delivers a complete browser source-to-image package for the named
+target. It inherits D03 and the shared portable-package DoD. C-output targets
+also depend on C01. A CPU present in bw-board does not supply its compiler,
+assembler, SDK or board startup code. Record these as separate dependencies.
+
+### B01
+
+**Package the native Eater W65C02 ROM compilation route.**
+Owner: Cowgol native compiler/package + existing bw-board machine consumer.
+Dependencies: D03; no dependency on C01's C backend.
+
+Entry points: ../scripts/compile-eater6502.py, ../rt/eater6502/,
+../tests/test_eater6502.py and ../tests/eater6502-run.mjs.
+
+DoD:
+
+- Package the 6502 frontend, ROM backend/linker and final assembler in the
+  worker. Qualify an appropriate licensed assembler; do not assume bw-board
+  contains one or silently bundle a GPL tool under the default policy.
+- Preserve ROM size/load addresses, reset/interrupt vectors, RAM/workspace
+  bounds and write protection. Reject overlaps, overflow and bad vectors.
+- Boot the emitted ROM on the existing W65C02 machine and check UART/GPIO,
+  arithmetic and allocation against the native route and expected results.
+- Preserve the distinct NMOS/CMOS instruction and BBC Tube contracts;
+  passing this board task does not complete L01 or the BBC compiler packages.
+
+### B02
+
+**Package AVR builds, one MCU/profile at a time.**
+Owner: Cowgol C profiles/toolchain package + bw-board AVR consumer.
+Dependencies: C01 and D03. Each row is an OPEN, independently owned task;
+complete B02-U before taking the remaining rows.
+
+Read ../rt/cgen/brickwright-avr.h, ../scripts/compile.py,
+../tests/avr-run.mjs and the profile-specific test below.
+
+| Task | Profile | Entry test | Additional acceptance |
+| --- | --- | --- | --- |
+| B02-U | arduino-uno / ATmega328P | ../tests/test_avr.py | Establish compiler/sysroot/startup and ELF/HEX pilot; execute UART, GPIO and timers. |
+| B02-N | arduino-nano / ATmega328P | ../tests/test_arduino_nano.py | Preserve Nano board/pin/clock/bootloader profile distinctions. |
+| B02-M | arduino-mega / ATmega2560 | ../tests/test_arduino_mega.py | Preserve larger address/flash model, board pins and UART behavior. |
+| B02-168 | atmega168p | ../tests/test_avr.py | Enforce smaller flash/SRAM budgets; keep expected rejection of oversized programs. |
+
+Per-row DoD: original Cowgol compiles to validated ELF/HEX in a worker;
+startup, flash/boot reservation, SRAM/stack and ABI match that MCU; actual
+AVR execution passes independent I/O/arithmetic/allocation checks and the
+native profile's regressions. Publish toolchain/runtime notices and source;
+a GPL compiler must be an explicit separate optional tool. Do not mark the
+three remaining rows complete because Uno passes.
+
+### B03
+
+**Package freestanding RV32IMAC compilation.**
+Owner: Cowgol toolchain package + bw-board RISC-V consumer.
+Dependencies: C01 and D03.
+
+Read ../scripts/compile-riscv.py, ../rt/riscv32/ and
+../tests/brickwright-riscv/.
+
+DoD: deliver real ELF/raw-image compilation in a worker with the exact ISA,
+ABI, linker map, startup and runtime; validate entry, loadable regions,
+stack/arena and overflow. Execute the current ECALL console/exit, EOF,
+arithmetic, cold-BSS and allocator cases with independent results and native
+parity. Preserve explicit rejection of GPIO/delay/canvas calls; these are
+not implemented by this target. Reject unsupported ISA/ABI inputs and
+include the existing startup license.
+Do not substitute ESP32-C3 SDK firmware for this freestanding target.
+
+### B04
+
+**Package the existing RP2040 SRAM compilation route.**
+Owner: Cowgol toolchain package + bw-board RP2040 consumer.
+Dependencies: C01 and D03.
+
+Read ../scripts/compile-rp2040.py, ../rt/rp2040/sram.ld,
+../rt/rp2040/start.S and ../tests/brickwright-rp2040/.
+
+DoD: compile and validate actual ELF/BIN inside a worker; preserve Cortex-M0+
+ABI, entry, SRAM/vector placement, stack/arena, clocks and UART/GPIO/timing.
+Execute the emitted image through the documented SRAM loader and pass
+native positive/negative cases. Package the complete metadata and source.
+Keep the SRAM target ID and explicitly separate the flash task F01.
+
+### F01
+
+**Add RP2040 flash boot and UF2 as a separate target.**
+Owner: Cowgol RP2040 startup/image driver + machine consumer.
+Dependencies: D03; qualify native image/startup first, then use B04's portable
+toolchain to qualify browser production in a separate increment.
+
+Start from the B04 paths and the actual bw-board RP2040 flash/boot loader.
+Choose a new catalog ID; this roadmap does not declare one implemented.
+
+DoD:
+
+- Define startup/boot2, XIP/flash placement, vector and data-copy contracts;
+  do not relabel an SRAM BIN as flash firmware.
+- Generate and independently validate ELF/BIN/UF2, family ID, addresses,
+  block counts, bounds, overlaps and complete payload coverage.
+- Cold boot/reset from the delivered flash image and check expected
+  UART/GPIO, timing and allocation. State emulator versus physical evidence.
+- Preserve rp2040-sram and its tests; publish native and browser gates
+  separately and retain notices for any reused startup/SDK code.
+
+### B05
+
+**Package the STC89C52RC/MCS-51 firmware route.**
+Owner: Cowgol 8051 driver/toolchain package + machine consumer.
+Dependencies: C01 and D03.
+
+Read ../scripts/compile-8051.py, ../rt/mcs51/, ../tests/test_8051.py and
+../tests/8051/test_8051_execution.py.
+
+DoD: compile actual Intel HEX in the browser with the intended 8051 memory
+model, tagged code/data/function pointers and startup. Preserve UART, GPIO,
+timer, dirty-memory, allocator and overflow cases from the s51 execution
+suite. Supply a compatible browser execution route or explicitly keep that
+execution sub-gate open. Distribute SDCC-class GPL tooling only through the
+visible optional path, unless a qualified permissive alternative replaces it.
+Do not infer a complete STC board model from a generic 8052 CPU result.
+
+### B06
+
+**Package each SDK board independently.**
+Owner: Cowgol embedded driver/runtime + each board's toolchain package.
+Dependencies: C01 and D03. Take B06-S as the initial bounded pilot; every
+remaining row is an OPEN child task with its own implementation/evidence PR.
+
+Shared entry points: ../scripts/compile-embedded.py,
+../rt/embedded/boards.json, ../rt/embedded/runtime.c,
+../rt/embedded/host.cpp, ../rt/embedded/THIRD_PARTY.md,
+../tests/test_embedded.py and ../tests/test_embedded_cross.py.
+
+| Task | Catalog target | Hardware/toolchain distinction |
+| --- | --- | --- |
+| B06-S | stm32 | STM32F103 Cortex-M3 startup and SDK. |
+| B06-M | microbit-v2 | nRF52833 board startup and SDK. |
+| B06-P | pybadge | SAMD51 Cortex-M4 startup, board and SDK. |
+| B06-8266 | esp8266 | Xtensa variant and ESP8266 SDK. |
+| B06-32 | esp32 | ESP32 Xtensa startup and SDK. |
+| B06-C3 | esp32-c3 | ESP32-C3 RISC-V startup and SDK. |
+| B06-S3 | esp32-s3 | ESP32-S3 Xtensa startup and SDK. |
+
+Per-row DoD:
+
+- Run the complete selected cross compiler/linker in a worker, with pinned
+  startup, headers, libraries and SDK inputs. A cached native-built image or
+  a remote build is not completion. Do not assume one LLVM target supports
+  every architecture or the required SDK's ABI.
+- Produce the full validated flash image set, bootloader/partition files
+  where required, offsets and hashes. Match native format/layout contracts;
+  test memory overflow, missing images and wrong-board input rejection.
+- Pass the existing observable host boundary and native cross-build suite;
+  execute firmware on a compatible machine where one exists. Keep a distinct
+  OPEN boot/execution sub-gate where only host/cross-build evidence exists.
+- Publish each compiler/SDK/runtime/ROM license closure under D03; support
+  explicit optional downloads when necessary. Record actual browser worker
+  memory/time/size costs and failure recovery before consumer adoption.
+- Name implemented peripheral callbacks and remaining gaps. Board identity
+  does not imply display, audio, radio or physical-device qualification.
+
+## Legacy dependency and native-target tasks
+
+### L01
+
+**Reuse the owned 6502 core for the BBC Tube execution contract.**
+Owner: Cowgol Tube adapter + bw-board CPU module.
+Dependencies: none for adapter; D03 for a distributed replacement package.
+
+Read ../tools/tubeemu/bbctube.c, ../third_party/lib6502/,
+../rt/bbct/ and the bbct/bbctiny/bbct6502 entries in ../src/toolchains.py.
+lib6502 is MIT; there is no license-driven urgency to remove it.
+
+DoD: reproduce the loader at 0x400, currently implemented Tube/MOS calls,
+console, empty-command-line behavior, unsupported-call failures, termination
+and required NMOS/65C02 behavior using the existing owned core. Run all three
+target regressions and already-qualified bootstrap cases with independent
+results plus lib6502 comparisons. Preserve timing/interrupt semantics
+actually used. The existing OSFILE handler rejects every operation; this
+task must not claim filesystem or on-target compiler execution from a CPU
+swap. A fuller MOS filesystem/self-hosting contract requires separate scoped
+work. Migrate consumers only after parity; keeping the small MIT reference
+as an optional oracle remains acceptable. B01's Eater ROM boot does not
+test this OS contract.
+
+### L02
+
+**Provide a permissive 6303/Fuzix execution option.**
+Owner: Cowgol Fuzix host + selected CPU implementation.
+Dependencies: D02 optionalizes the existing reference; D03 for packaging.
+
+Read ../third_party/rc2014emu/, ../tools/fuzix6303emu/,
+../rt/fuzix6303/ and ../src/cowasm/arch6303.cow. The reused code is GPL3
+6800/6303 emulation, despite its RC2014 directory name. No audited bw-board
+6303 core is available; its Z80 core is not a replacement.
+
+DoD: identify or independently implement a permitted 6303 core and the
+existing Fuzix syscall/loader/memory contract; validate instruction flags,
+interrupts, traps and exit status using ISA-derived expectations and the
+separate oracle. Run compiler/runtime regressions and filesystem cases;
+qualify native and portable executor packages separately. Until that work
+passes, preserve the native target and explicit optional GPL reference.
+Repair the reference's malformed/misleading license-file links under D03.
+
+### L03
+
+**Separate 68000 CPU support from the legacy SoftFloat/FPU closure.**
+Owner: Cowgol Musashi build and 68k host adapters.
+Dependencies: none for dependency analysis; D03 for changed packages.
+
+Read ../third_party/musashi/build.py, ../third_party/musashi/m68kcpu.c,
+../third_party/musashi/softfloat/README.txt and ../tools/amigacpmemu/,
+../tools/ataritosemu/, ../tools/lx68kemu/. Musashi's CPU is MIT; the bundled
+SoftFloat is older release 2b with its own terms. Do not substitute modern
+SoftFloat's license for these files or call those terms an NC license.
+
+DoD:
+
+- Trace both compile-time includes and final linked code. A disabled FPU
+  macro alone is not proof that SoftFloat leaves sources or shipped archives.
+- Qualify an FPU-free build for the actual 68000-only consumers if feasible,
+  preserving CPU instruction, exception, loader and OS-call behavior.
+- For a retained FPU consumer, either document an accepted current license
+  disposition or qualify a permitted replacement with bit/rounding/exception
+  tests. Do not break the existing 68040-configured lx68k tool silently.
+- Preserve native TOS/Amiga regressions and the lx68k QEMU test route. Report
+  optional Musashi-based lx68k behavior separately from ordinary QEMU tests.
+- Keep Musashi; no equivalent original bw-board 68k core was found.
+
+### L04
+
+**Resolve the small Amiga CP/M linker-script provenance.**
+Owner: Cowgol image format/linker support. Dependencies: D03 manifest update.
+
+Read ../third_party/amigacpm/amigacpm.ld,
+../src/cowlink/archamigacpm.coh, ../src/toolchains.py and
+../tools/amigacpmemu/. The local directory has no explicit license grant;
+absence of a grant is not evidence that the platform itself must be removed.
+
+DoD: either document an applicable permission for this exact script or
+replace it with an independently authored layout implementation derived
+from documented format requirements. Preserve load address 0x500, 0x601A
+magic, byte order, section/BSS sizes, NOLOAD behavior and padding contract.
+Independently parse the output header/regions, test malformed/overflow
+images, then run real compiler-generated programs through the existing host.
+Changing syntax around copied expressions is not evidence of independence.
+Retain credits/history; do not contact upstream without authorization.
+
+### L05
+
+**Package remaining native backends for portable compilation.**
+Owner: one target/ABI maintainer per child task.
+Dependencies: D03; prerequisite in each row. Each row is OPEN and must be
+taken as a bounded task rather than one all-architecture rewrite.
+
+For every row read its ../src/toolchains.py entry, ../src/cowbe/ backend,
+../src/cowlink/ layout, runtime directory and current assembler/tester.
+
+| Task | Native toolchain IDs | Starting runtime | Prerequisite/constraint |
+| --- | --- | --- | --- |
+| L05-V7 | unixv7 | ../rt/unixv7/ | Existing owned PDP-11 assembler and permissive apout; preserve Unix a.out/syscalls. |
+| L05-BK | bk10dx | ../rt/bk10dx/ | Same ISA does not supply the BK loader/OS; no existing tester is declared. |
+| L05-63 | fuzix6303 | ../rt/fuzix6303/ | Owned 6303 assembler; L02 for a default permissive executor. |
+| L05-TOS | ataritos | ../rt/ataritos/ | L03 and a distributable assembler/linker stage; retain TOS executable semantics. |
+| L05-ACP | amigacpm | ../rt/amigacpm/ | L03/L04; distinct CP/M-68k image and OS contract. |
+| L05-386 | lx386 | ../rt/lx386/ | Linux i386 ELF/syscalls; do not confuse with DOS real mode. |
+| L05-TH | lxthumb2 | ../rt/lxthumb2/ | Linux ARM ABI/syscalls, distinct from bare-metal Cortex-M. |
+| L05-68 | lx68k | ../rt/lx68k/ | Linux m68k ABI; native reference uses QEMU. |
+| L05-PPC | lxppc | ../rt/lxppc/ | Linux PowerPC endianness/ABI and existing division regressions. |
+| L05-BBC | bbct, bbctiny, bbct6502 | ../rt/bbct/ | Three separately reported variants; L01 is executor adoption, not compiler packaging. |
+
+Per-row DoD: build the real frontend/backend/linker and final assembler/
+image stage for browser/worker use; preserve exact native ABI, image and
+memory checks; compare independently expected program behavior and native
+reference results; publish sources/notices and pass the shared package
+matrix. Keep GNU/QEMU/GPL references outside default app payloads. If a
+compatible browser OS/CPU host is missing, publish only the proven compiler
+stage and leave execution OPEN with a named next task; never remove a native
+target to make this table green. Retain permissive apout and Lemon; neither
+needs replacement just to make the compiler run under WASM.
+
+## Coverage and regression tasks
+
+### T01
+
+**Qualify host environments and keep target stages explicit.**
+Owner: Cowgol CI/catalog + consuming application matrix.
+Dependencies: none for matrix; each target task supplies its own evidence.
+
+Read [the catalog](brickwright-targets.json), ../scripts/build-brickwright.py,
+../scripts/verify-brickwright-artifacts.py, ../tests/test_platform_catalog.py,
+../tests/test_qualification_requirements.py and the workflow matrices.
+
+DoD:
+
+- Account for all 23 existing public build paths and the inherited native
+  toolchains. Maintain a machine-readable stage matrix for compiler host,
+  generated output, final image, guest execution and physical evidence.
+  Distinguish the CP/M package from the catalog's general wasm-tools entry.
+- Keep exact native OS/architecture evidence for C host outputs and driver
+  prerequisites. Record Linux/Windows/macOS and x86-64/ARM64 separately;
+  portable C source alone is not a qualified executable for each platform.
+- Existing CP/M portability proves Node on Linux/Windows/Intel macOS and
+  Linux Chromium/Firefox/WebKit pages/workers. Add Apple Silicon and actual
+  Safari/macOS tests as separately scoped jobs; mobile browsers need their
+  own observed evidence before any mobile qualification claim.
+- Each required target gate fails on a missing tool. Report optional skips,
+  build-only tests and old results accurately. Update catalog/docs/consumer
+  capability display together; unimplemented IDs remain planned.
+- Link exact implementation/payload/toolchain/machine identities and
+  receipts. A task row becomes complete only for its claimed stage.
+
+### T02
+
+**Continue corpus-driven compiler repairs without losing build context.**
+Owner: Cowgol compiler + private corpus harness.
+Dependencies: none; integrate each target's changed package when ready.
+
+Read [qualification policy](qualification.md),
+[the continuation](wasm-cpm-board-20261130.md),
+../tests/test_frontend_boundaries.py and current corpus instructions.
+
+DoD: reproduce failures as contextual build units with their required
+includes, entry point and target profile. Preserve historical fixtures and
+independent expected results. Minimize each compiler defect into a public
+regression, repair the original source, regenerate required bootstrap code
+and verify native/portable behavior plus prior successes. Keep compiler,
+host-adapter, OS/BIOS and unsupported-peripheral failures separate. Save
+exact corpus/compiler/package/machine revisions and integrate only tested
+combined trees; a successful compile alone is not application execution.
+
+## Target-to-task coverage index
+
+This maps existing support to future work, not future completion claims.
+
+| Current catalog paths | Next portable-build / integration task |
+| --- | --- |
+| cgen-host, cgen-console, wasm-tools | C01; host qualification T01 |
+| wasm32-wasi, wasm32-brickwright | C02; execution lifecycle P04 |
+| cpm8080, cpmz80 | P01/P02; assembler A01-A03 |
+| msdos | X01/X02 |
+| eater6502 | B01 |
+| arduino-uno, arduino-nano, arduino-mega, atmega168p | B02 child tasks |
+| riscv32 | B03 |
+| rp2040-sram | B04; new flash route F01 |
+| stc89c52rc | B05 |
+| microbit-v2, esp8266, stm32, pybadge, esp32, esp32-c3, esp32-s3 | B06 child tasks |
+| Inherited native IDs outside these catalog paths | L01-L05; retain all existing build routes |
+
+## Verification entry points for the next agent
+
+Run from a full checkout, with the prerequisites in the linked guide. The
+commands below are existing entry points; new package tests required by a
+task must be added by that task rather than assumed to exist already.
+
+For the current native 8080 assembler and the invalid-operand witnesses,
+use [the provenance note's recipe](zmac-provenance-20261130.md#reproducible-starting-point-for-the-owned-assembler).
+For zmac diagnostics and native retro behavior:
+
+~~~sh
+python3 tests/test_zmac_diagnostics.py -v
+BW_BOARD_ROOT="$PWD/.deps/bw-board" \
+  python3 -m unittest discover -s tests/brickwright-retro -p test_retro.py -v
+~~~
+
+For P01, reproduce the exact commands and prerequisites from
+../.github/workflows/wasm-cpm-board.yml and
+[the portable CP/M guide](wasm-cpm-board.md). Its prepare-native.py,
+test_compiler_host.mjs, test_board_host.mjs, qualify-node.mjs,
+qualify-browser.py and verify-bundle.py have distinct inputs; do not run a
+subset and call it the seven-job matrix. Include the build and prepared-
+source reconstruction scripts and the new BIOS witness.
+
+For current application-WASM and general compiler-tool tests, use
+[the qualification commands](qualification.md#webassembly-applications-and-compiler-tools).
+For target-native gates, use each test path above and
+[the target guides](README.md#target-guides); enforce their required-tool
+environment settings. Full native/bootstrap changes also run the existing
+native CI build and fixed-point gate. A docs-only roadmap update does not
+require a compiler rebuild and must not claim one was performed.

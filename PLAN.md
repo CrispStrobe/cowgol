@@ -1,11 +1,90 @@
 # Cowgol development plan
 
-This plan records the next independently reviewable increments after the
-30 November 2026 WASM application-host and CP/M reference-emulator work.
-The existing target contracts remain in `doc/brickwright-targets.json` and
-the evidence policy remains in `doc/qualification.md`.
+This is the task index for independently reviewable work after the
+30 November 2026 WASM application-host and portable CP/M integration.
+The [implementation roadmap](doc/wasm-portability-roadmap.md) supplies each
+task's owner/scope, prerequisites, exact code entry points and definition of
+done. Read its shared handoff and qualification requirements before starting.
 
-## Immediate priority: portable compilation and existing machines
+Current planning baseline: Cowgol `main` and `master` were both
+`afec6f7bf131691471fc5cc7523dd03a577d62b3`. Recheck remote heads and open PRs
+before edits; preserve later changes. Target contracts remain in
+[the catalog](doc/brickwright-targets.json), with the evidence policy in
+[qualification.md](doc/qualification.md).
+
+## Decisions and first tasks
+
+Preserve all intended platforms. Separate the compiler running under WASM
+from an application compiled to WASM, and distinguish generated source,
+complete images, guest execution and physical hardware results.
+
+The default app payload follows the user's permissive-license policy;
+GPL tools may remain explicit separate optional downloads/references.
+Classify actual payloads, generated-code exceptions, runtime libraries and
+OS/ROM assets individually. Keep the small permissive Lemon, apout and
+Musashi CPU dependencies unless a concrete technical need justifies change.
+
+The [zmac provenance note](doc/zmac-provenance-20261130.md) corrects the
+earlier overreliance on a 1999 caution: the same 5jan2019 release family
+already carried George Phillips' CC0 footer. That is meaningful evidence,
+but it cannot by itself establish rights retained by every earlier author.
+The caution is not an NC license. Preferred direction: harden the owned
+8080 assembler, qualify it in WASM, then implement/adopt the required Z80
+route. Preserve zmac until both targets and every production consumer have
+qualified replacements; a documented retention decision remains possible.
+
+Start implementation with **P01** (corrected BIOS in routine CI) and **A01**
+(owned 8080 assembler correctness). **D01**, **D02** inventory and **P03**
+can proceed independently. Every task below is **OPEN** until its own
+implementation and exact evidence are recorded. W1-W4 below are historical
+completed work, not new open tasks.
+
+## Task index
+
+The linked card is the acceptance contract; a row's existence is not a
+support claim. Take one bounded task/child task at a time, save incremental
+commits remotely, and integrate the exact tested tree. New code paths or
+target IDs proposed in a card do not exist until implemented.
+
+| ID | Scoped deliverable | Prerequisite / sequence |
+| --- | --- | --- |
+| [D01](doc/wasm-portability-roadmap.md#d01) | Complete exact zmac provenance and distribution disposition | Ready; public evidence review, no rights-holder messages authorized |
+| [D02](doc/wasm-portability-roadmap.md#d02) | Core/target builds independent of optional emulator bundles | Inventory ready; retain production dependencies until replacement gates |
+| [D03](doc/wasm-portability-roadmap.md#d03) | Per-payload license/source manifests and reconstruction | D01 disposition; coordinate D02 |
+| [P01](doc/wasm-portability-roadmap.md#p01) | Qualify the repaired CP/M BIOS in routine package CI | Ready; W1-W4 complete |
+| [P02](doc/wasm-portability-roadmap.md#p02) | Adopt the shared CP/M package in actual Brickwright workers/assets | P01; D01/D03 package disposition |
+| [P03](doc/wasm-portability-roadmap.md#p03) | Stable original-source compiler generation across clean hosts | Ready; retain separate prepared-source proof |
+| [P04](doc/wasm-portability-roadmap.md#p04) | Application-WASM output bounds, worker cancellation/recovery | Ready |
+| [A01](doc/wasm-portability-roadmap.md#a01) | Repair cowasm8080 operands/ranges and layout interface | Ready; native pilot |
+| [A02](doc/wasm-portability-roadmap.md#a02) | Adopt cowasm8080 in native and WASM CP/M consumers | A01, D03; P02 consumer integration |
+| [A03](doc/wasm-portability-roadmap.md#a03) | Implement/adopt required Z80 assembly and retire mandatory zmac | A01/A02; migrate every invocation first |
+| [X01](doc/wasm-portability-roadmap.md#x01) | Produce validated DOS MZ using owned/permissive assembly/linking | Prototype ready; D03 for product package |
+| [X02](doc/wasm-portability-roadmap.md#x02) | Complete browser DOS compiler and existing CPU/DOS execution | X01, D03; P04 lifecycle contract |
+| [C01](doc/wasm-portability-roadmap.md#c01) | Explicit target/profile-aware portable C generation | API ready; D03 for package |
+| [C02](doc/wasm-portability-roadmap.md#c02) | Complete browser source-to-application-WASM pipeline | C01, D03, P04; WASI pilot then typed host |
+| [B01](doc/wasm-portability-roadmap.md#b01) | Browser Eater W65C02 source-to-ROM pipeline | D03; qualify final assembler |
+| [B02-U/N/M/168](doc/wasm-portability-roadmap.md#b02) | Four separate AVR source-to-ELF/HEX packages | C01, D03; Uno pilot then Nano, Mega and 168P |
+| [B03](doc/wasm-portability-roadmap.md#b03) | Browser freestanding RV32IMAC image pipeline | C01, D03 |
+| [B04](doc/wasm-portability-roadmap.md#b04) | Browser RP2040 SRAM image pipeline | C01, D03 |
+| [F01](doc/wasm-portability-roadmap.md#f01) | Separate RP2040 flash startup and UF2 target | Native first; B04 for browser production |
+| [B05](doc/wasm-portability-roadmap.md#b05) | Browser STC89C52RC/MCS-51 firmware pipeline | C01, D03; explicit toolchain licensing |
+| [B06 child tasks](doc/wasm-portability-roadmap.md#b06) | Seven separate SDK-board compiler packages | C01, D03; STM32 pilot then one board per task |
+| [L01](doc/wasm-portability-roadmap.md#l01) | Owned 6502 core with complete BBC Tube host contract | Ready; optional MIT lib6502 retention acceptable |
+| [L02](doc/wasm-portability-roadmap.md#l02) | Permissive 6303/Fuzix executor | D02 reference isolation; D03 package |
+| [L03](doc/wasm-portability-roadmap.md#l03) | Separate 68000 CPU from legacy SoftFloat/FPU closure | Analysis ready; preserve all 68k routes |
+| [L04](doc/wasm-portability-roadmap.md#l04) | Resolve/replace Amiga CP/M linker-script provenance | D03 manifest; preserve image contract |
+| [L05 child tasks](doc/wasm-portability-roadmap.md#l05) | Portable packages for each remaining native ABI | Per-row prerequisites; keep native support |
+| [T01](doc/wasm-portability-roadmap.md#t01) | Exact host/target/stage matrix and required CI gates | Inventory ready; evidence from each target task |
+| [T02](doc/wasm-portability-roadmap.md#t02) | Contextual corpus regressions and compiler repairs | Ready; one minimized defect per increment |
+
+The roadmap includes a
+[target-to-task coverage index](doc/wasm-portability-roadmap.md#target-to-task-coverage-index)
+for all 23 existing catalog paths plus inherited native targets, and
+[verification entry points](doc/wasm-portability-roadmap.md#verification-entry-points-for-the-next-agent).
+Do not delete a target, silently skip a required tool, or mark C output as
+finished firmware to close an item.
+
+## Completed foundation: W1-W4
 
 Brickwright already compiles Cowgol to CP/M COM images in a browser worker.
 Its `scripts/build-cowgol-cpm-wasm.sh` and Cowgol WASM runtime are the starting
@@ -39,25 +118,11 @@ through corpus PR #12 without changing historical fixtures or their oracles.
 
 The reference emulator in `tools/cpmemu` remains a separate optional GPL
 comparison package. It is not the application simulator. The compiler package
-must retain zmac's historical notice and the toolchain runtime notices; the
-repository's BSD license must not be presented as covering every dependency.
+must retain zmac's historical notice, the applicable CC0 evidence and the
+toolchain runtime notices; the repository's BSD license must not be
+presented as covering every dependency. D01 completes the file-level record.
 
-## Following increments
-
-- Connect the shared compiler package back to Brickwright's asset and worker
-  lifecycle without changing its existing compiler-selection semantics.
-- Extend the same reusable native compiler approach to other existing machine
-  consumers, starting with DOS when its assembler/linker packaging is qualified.
-- Stabilize the existing Lua generators' declaration and helper-ID ordering,
-  then qualify original-source byte reproducibility separately from the already
-  exact prepared-source reconstruction.
-- Close browser-only source-to-application-WASM compilation separately: the
-  existing C-output compiler still needs a C-to-WASM toolchain for that route.
-- Continue corpus-driven compiler repairs and target coverage using contextual
-  build units, complete application execution, independent expected results,
-  and explicit distinctions between emulator and physical-board qualification.
-
-## Starting state
+## Historical W1-W4 starting state
 
 Public `main` and `master`: `8c3ed56281715b31a2623ff9b67124c88010c80c`.
 Private corpus `main`: `50c6f063a6e193aeff806122e2990f0565525ef7`.
