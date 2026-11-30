@@ -1,0 +1,120 @@
+include "cowgol.coh";
+
+# Keep this fixture small enough for the ATmega168P and STC89C52RC.
+# A success line is printed only after every selector matched its label.
+
+sub check_int8(value: int8, expected: uint8) is
+	var selected: uint8;
+	case value is
+		when -128: selected := 1;
+		when -1: selected := 2;
+		when 0: selected := 3;
+		when 127: selected := 4;
+		when else: selected := 0;
+	end case;
+	if selected != expected then ExitWithError(); end if;
+end sub;
+var initialised_int8: int8[] := {-128};
+
+sub check_uint8(value: uint8, expected: uint8) is
+	var selected: uint8;
+	case value is
+		when -128: selected := 1;
+		when -1: selected := 2;
+		when 0: selected := 3;
+		when 127: selected := 4;
+		when else: selected := 0;
+	end case;
+	if selected != expected then ExitWithError(); end if;
+end sub;
+var initialised_uint8: uint8[] := {-128};
+
+sub check_int16(value: int16, expected: uint8) is
+	var selected: uint8;
+	case value is
+		when -32768: selected := 1;
+		when -1: selected := 2;
+		when 0: selected := 3;
+		when 32767: selected := 4;
+		when else: selected := 0;
+	end case;
+	if selected != expected then ExitWithError(); end if;
+end sub;
+var initialised_int16: int16[] := {-32768};
+
+sub check_uint16(value: uint16, expected: uint8) is
+	var selected: uint8;
+	case value is
+		when -32768: selected := 1;
+		when -1: selected := 2;
+		when 0: selected := 3;
+		when 32767: selected := 4;
+		when else: selected := 0;
+	end case;
+	if selected != expected then ExitWithError(); end if;
+end sub;
+var initialised_uint16: uint16[] := {-32768};
+
+sub check_int32(value: int32, expected: uint8) is
+	var selected: uint8;
+	case value is
+		when -2147483648: selected := 1;
+		when -1: selected := 2;
+		when 0: selected := 3;
+		when 2147483647: selected := 4;
+		when else: selected := 0;
+	end case;
+	if selected != expected then ExitWithError(); end if;
+end sub;
+var initialised_int32: int32[] := {-2147483648};
+
+sub check_uint32(value: uint32, expected: uint8) is
+	var selected: uint8;
+	case value is
+		when -2147483648: selected := 1;
+		when -1: selected := 2;
+		when 0: selected := 3;
+		when 2147483647: selected := 4;
+		when else: selected := 0;
+	end case;
+	if selected != expected then ExitWithError(); end if;
+end sub;
+var initialised_uint32: uint32[] := {-2147483648};
+
+check_int8(-128, 1);
+check_int8(-1, 2);
+check_int8(0, 3);
+check_int8(127, 4);
+check_int8(7, 0);
+check_int8(initialised_int8[0], 1);
+check_uint8(-128, 1);
+check_uint8(-1, 2);
+check_uint8(0, 3);
+check_uint8(127, 4);
+check_uint8(7, 0);
+check_uint8(initialised_uint8[0], 1);
+check_int16(-32768, 1);
+check_int16(-1, 2);
+check_int16(0, 3);
+check_int16(32767, 4);
+check_int16(7, 0);
+check_int16(initialised_int16[0], 1);
+check_uint16(-32768, 1);
+check_uint16(-1, 2);
+check_uint16(0, 3);
+check_uint16(32767, 4);
+check_uint16(7, 0);
+check_uint16(initialised_uint16[0], 1);
+check_int32(-2147483648, 1);
+check_int32(-1, 2);
+check_int32(0, 3);
+check_int32(2147483647, 4);
+check_int32(7, 0);
+check_int32(initialised_int32[0], 1);
+check_uint32(-2147483648, 1);
+check_uint32(-1, 2);
+check_uint32(0, 3);
+check_uint32(2147483647, 4);
+check_uint32(7, 0);
+check_uint32(initialised_uint32[0], 1);
+print("case boundaries OK\n");

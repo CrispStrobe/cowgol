@@ -67,7 +67,7 @@ class EmbeddedTests(unittest.TestCase):
         self.assertIn("bounded allocator OK", result.stdout)
 
     def test_integer_and_pointer_regressions(self):
-        for name in ("arrayinitialisers", "recordinitialisers", "pointers", "nested-calls", "divrem-32bit-s", "shifts-32bit"):
+        for name in ("case-boundaries", "arrayinitialisers", "recordinitialisers", "pointers", "nested-calls", "divrem-32bit-s", "shifts-32bit"):
             with self.subTest(fixture=name):
                 result = self.execute(ROOT / f"tests/{name}.test.cow")
                 self.assertEqual(result.stdout, (ROOT / f"tests/{name}.good").read_text())

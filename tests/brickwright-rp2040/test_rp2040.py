@@ -155,7 +155,7 @@ class RP2040Tests(unittest.TestCase):
         self.assertEqual(self.execute(artifact, status=1), "")
 
     def test_upstream_language_and_runtime_regressions(self):
-        for name in ("casts", "conditionals", "shifts-32bit", "divrem-32bit-s",
+        for name in ("case-boundaries", "casts", "conditionals", "shifts-32bit", "divrem-32bit-s",
                      "divrem-32bit-u", "arrayinitialisers", "recordinitialisers",
                      "records", "pointers", "nested-calls", "malloc"):
             with self.subTest(name=name):
