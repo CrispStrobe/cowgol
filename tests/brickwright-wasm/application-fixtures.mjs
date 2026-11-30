@@ -70,7 +70,7 @@ export function brickwright(importName, parameterCount, returnsValue = false) {
 }
 
 /**
- * Build a WASM command with fixed one-page memory and an exported _start.
+ * Build a WASM command with fixed memory (default one page) and exported _start.
  * imports are descriptors from wasi()/brickwright(), or equivalent literals.
  * body(call) returns nested opcode arrays; call(name, ...expressions) invokes
  * an imported function. segments are [guest address, Uint8Array] pairs.
@@ -88,6 +88,8 @@ export function command(imports, body, options = {}) {
   };
   const instructions = (typeof body === 'function' ? body(call) : body).flat(Infinity);
   const code = [0, ...instructions, 0x0b];
+  const startType = { parameters: options.startParameters ?? [], results: options.startResults ?? [] };
+  const memoryLimits = [1, ...unsigned(options.memoryPages ?? 1), ...unsigned(options.memoryPages ?? 1)];
   const exports = [];
   if (options.exportMemory !== false) exports.push([...name('memory'), 2, 0]);
   if (options.exportStart !== false) exports.push([...name('_start'), 0, ...unsigned(imports.length)]);
@@ -96,14 +98,15 @@ export function command(imports, body, options = {}) {
     0, 0x61, 0x73, 0x6d, 1, 0, 0, 0,
     ...section(1, [
       ...unsigned(imports.length + 1),
-      ...imports.flatMap(functionType), ...functionType({ parameters: [], results: [] }),
+      ...imports.flatMap(functionType), ...functionType(startType),
     ]),
-    ...(imports.length ? section(2, [
-      ...unsigned(imports.length),
+    ...(imports.length || options.importMemory ? section(2, [
+      ...unsigned(imports.length + (options.importMemory ? 1 : 0)),
       ...imports.flatMap((item, index) => [...name(item.module), ...name(item.name), 0, ...unsigned(index)]),
+      ...(options.importMemory ? [...name('env'), ...name('memory'), 2, ...memoryLimits] : []),
     ]) : []),
     ...section(3, [1, ...unsigned(imports.length)]),
-    ...section(5, [1, 1, 1, 1]), // one memory, explicit minimum=maximum=1 page
+    ...(options.importMemory ? [] : section(5, [1, ...memoryLimits])),
     ...section(7, [...unsigned(exports.length), ...exports.flat()]),
     ...(options.startSection ? section(8, unsigned(imports.length)) : []),
     ...section(10, [1, ...unsigned(code.length), ...code]),

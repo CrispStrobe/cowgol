@@ -93,6 +93,128 @@ WASI runner, decodes guest strings with bounds checks, records all 28 typed
 callbacks, and verifies that memory growth is refused. It is a test host,
 not the Brickwright application adapter.
 
+## Portable application runner
+
+The application bundles also ship
+[`application-host.mjs`](../rt/cgen-wasm/application-host.mjs). This ES module
+has no Node, DOM, filesystem, or network dependency. `runCowgolWasm` accepts
+WASM bytes or a reusable `WebAssembly.Module`, creates a fresh instance for
+each call, and runs its `_start` command once.
+
+In a browser module or dedicated module worker, load the adjacent assets:
+
+```js
+import { runCowgolWasm } from './wasm32-wasi/application-host.mjs';
+
+const response = await fetch(new URL('./wasm32-wasi/program.wasm', import.meta.url));
+if (!response.ok) throw new Error(`WASM download failed: ${response.status}`);
+const result = await runCowgolWasm(await response.arrayBuffer(), {
+  stdin: 'buffered input\n',
+});
+console.log(new TextDecoder().decode(result.stdout));
+console.log('exit status:', result.status);
+```
+
+In Node, the same API accepts the bytes from `readFile`:
+
+```js
+import { readFile } from 'node:fs/promises';
+import { runCowgolWasm } from './wasm32-wasi/application-host.mjs';
+
+const bytes = await readFile(new URL('./wasm32-wasi/program.wasm', import.meta.url));
+const result = await runCowgolWasm(bytes);
+process.stdout.write(result.stdout);
+process.stderr.write(result.stderr);
+process.exitCode = result.status;
+```
+
+The result contains `status`, independent `Uint8Array` values for `stdout`
+and `stderr`, and `memorySize` in bytes. A normal return is status zero;
+`proc_exit` supplies an unsigned 32-bit guest status. Traps, malformed imports,
+missing callbacks, and host exceptions reject the promise. A nonzero guest
+status is still a completed command and must be checked by the caller.
+
+| Option | Contract |
+| --- | --- |
+| `stdin` | String encoded as UTF-8, or copied `Uint8Array`; default empty. Reading past the supplied bytes yields EOF. |
+| `args` | Array of strings without NUL; default empty. No executable name is synthesized. |
+| `env` | Object of string values; names are nonempty and contain neither `=` nor NUL. Default empty. |
+| `brickwright` | Object of synchronous callbacks using short names, such as `digital_write` and `canvas_text`. Every callback imported by the program is required. |
+
+The existing application build driver deliberately uses `--no-args`; providing
+`args` to the runner does not change that compiled program contract. The host
+implements argument/environment calls for guests that use those imports.
+
+Brickwright callbacks receive signed i32 numeric arguments. `print_text` and
+`canvas_text` receive copied JavaScript strings instead of guest offsets;
+invalid pointers, missing NUL terminators, and invalid UTF-8 are errors. Leading
+U+FEFF is preserved as text. `digital_read`, `analog_read`, `millis`, `x`, `y`,
+and `direction` must return signed i32 integers. Promise/thenable results are
+rejected, including from void callbacks. Applications own the actual drawing,
+pin simulation or hardware adapter, clock, and turtle state.
+
+The restricted WASI interface implements exactly the eleven imports allowed by
+`compile-wasm.py`. Descriptors 0, 1, and 2 are unseekable character streams;
+only stdin can be read, and only stdout/stderr can be written. Closing a
+descriptor is effective for that run. Invalid addresses return `FAULT`, closed
+or wrong-direction descriptors return `BADF`, and valid console seeks return
+`SPIPE`. Entire iovec tables, payload ranges, and result pointers are validated
+before input is consumed or output is appended. No filesystem, preopens,
+sockets, clocks, or implicit host environment are exposed.
+
+This adapter expects modules produced by `compile-wasm.py`. The build driver
+checks fixed memory limits and the published module contract. JavaScript's
+portable `WebAssembly.Module` reflection does not expose memory maximums,
+complete function types, or internal start sections, so the runner does not
+replace that binary validation. Imports called during instantiation are
+rejected; a pure internal start section cannot be detected through reflection.
+
+Execution is synchronous after module loading, including `delay`. The runner
+has no execution deadline or output quota. Put long-running commands and
+compilation in dedicated workers when the UI must stay responsive. Terminate
+the worker to cancel an unbounded run; a timer on the same executing thread
+cannot interrupt it. Worker callbacks run inside the worker; asynchronous RPC
+to a page is not supplied by this ABI.
+
+### Host qualification without an SDK
+
+```sh
+node --test tests/brickwright-wasm/test_application_host.mjs
+node --test tests/brickwright-wasm/test_application_worker.mjs
+node tests/brickwright-wasm/test_application_programs.mjs
+```
+
+The first suite uses real, purpose-built WASM modules to check valid and invalid
+ABI behavior. The second exercises worker execution and cancellation. The third
+verifies the preserved producer manifests and compares two genuine compiled
+Cowgol applications against Node's independent WASI runner: exact console
+output and all 32 events across 28 Brickwright callbacks. Their
+[provenance](../tests/brickwright-wasm/fixtures/cowgol-applications/README.md)
+identifies the earlier successful CI build; these are preserved compatibility
+fixtures, not newly compiled binaries from this continuation.
+
+Browser and module-worker qualification uses Playwright:
+
+```sh
+python3 -m pip install playwright==1.62.0
+python3 -m playwright install chromium
+timeout --signal=TERM --kill-after=5s 90s \
+  python3 tests/brickwright-wasm/test_application_browser.py --browser chromium
+```
+
+The external timeout bounds a page blocked in synchronous WASM. The same test
+accepts `--browser firefox` or `--browser webkit` after installing that engine.
+The dedicated `WASM application host` workflow checks Node on Linux, Windows,
+and macOS, and browser pages/workers in Chromium, Firefox, and WebKit. Test
+configuration does not itself establish a passing result; observed qualification
+is recorded in the [continuation report](wasm-portable-host-20261130.md).
+
+After a fresh application build, pass `dist/brickwright` to
+`test_application_programs.mjs` to verify and execute the **packaged** host with
+the freshly compiled images. The existing Emscripten workflow runs this gate
+after its artifact contract checks. Browser tests can select the same directory
+with `--artifact-root dist/brickwright`.
+
 ## Validation and CI
 
 ```sh

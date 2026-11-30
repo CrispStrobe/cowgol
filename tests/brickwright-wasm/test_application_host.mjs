@@ -81,6 +81,17 @@ test('string input uses UTF-8, and omitted input immediately returns EOF', async
   bytesEqual((await runCowgolWasm(bytes)).stdout, []);
 });
 
+test('source bytes and stdin are copied before asynchronous compilation', async () => {
+  const bytes = command([wasi('fd_read'), wasi('fd_write')], call => [
+    equal32(call('fd_read', i32(0), i32(32), i32(1), i32(8)), 0), emit(call, 200, 3),
+  ], { segments: [[32, words(200, 3)]] });
+  const stdin = utf8('old');
+  const pending = runCowgolWasm(bytes, { stdin });
+  bytes.fill(0);
+  stdin.fill(0);
+  assert.equal(decode((await pending).stdout), 'old');
+});
+
 test('invalid write vectors and result pointers publish no partial output', async t => {
   const cases = [
     ['second payload crosses memory end', 32, 2, 8, words(200, 2, 65535, 2)],
@@ -126,6 +137,38 @@ test('zero-length iovecs and zero-count lists allow a one-past-end address', asy
     equal32(call('fd_write', i32(1), i32(65536), i32(0), i32(8)), 0),
   ], { segments: [[32, words(65536, 0)]] });
   bytesEqual((await runCowgolWasm(bytes, { stdin: 'unused' })).stdout, []);
+});
+
+test('reads snapshot iovecs before overlapping destination buffers overwrite the table', async () => {
+  const bytes = command([wasi('fd_read'), wasi('fd_write')], call => [
+    equal32(call('fd_read', i32(0), i32(32), i32(2), i32(8)), 0), memory32(8, 12),
+    emit(call, 40, 8), emit(call, 200, 4),
+  ], { segments: [[32, words(40, 8, 200, 4)]] });
+  assert.equal(decode((await runCowgolWasm(bytes, { stdin: 'abcdefghWXYZ' })).stdout), 'abcdefghWXYZ');
+});
+
+test('writes capture bytes before an overlapping result pointer changes the payload', async () => {
+  const bytes = command([wasi('fd_write')], call => [
+    equal32(call('fd_write', i32(1), i32(32), i32(1), i32(200)), 0), memory32(200, 4),
+  ], { segments: [[32, words(200, 4)], [200, utf8('ABCD')]] });
+  assert.equal(decode((await runCowgolWasm(bytes)).stdout), 'ABCD');
+});
+
+test('a vector total exceeding u32 fails before allocation, output or input consumption', async () => {
+  // 8192 individually valid 512-KiB ranges sum to 2**32. The guest itself
+  // occupies only 512 KiB, and the host must never allocate that claimed total.
+  const vectorCount = 8192, memorySize = 8 * 65536;
+  const vectors = new Uint8Array(vectorCount * 8);
+  const view = new DataView(vectors.buffer);
+  for (let index = 0; index < vectorCount; index++) view.setUint32(index * 8 + 4, memorySize, true);
+  const bytes = command([wasi('fd_write'), wasi('fd_read')], call => [
+    equal32(call('fd_write', i32(1), i32(0), i32(vectorCount), i32(100000)), 61),
+    equal32(call('fd_read', i32(0), i32(0), i32(vectorCount), i32(100000)), 61),
+    memory32(100000, 0x12345678),
+    equal32(call('fd_read', i32(0), i32(65536), i32(1), i32(100000)), 0),
+    memory32(100000, 2), emit(call, 70000, 2),
+  ], { memoryPages: 8, segments: [[0, vectors], [65536, words(70000, 2)], [100000, words(0x12345678)]] });
+  assert.equal(decode((await runCowgolWasm(bytes, { stdin: 'OK' })).stdout), 'OK');
 });
 
 test('console descriptors enforce direction, closure and no filesystem', async () => {
@@ -235,9 +278,9 @@ test('WASM traps propagate and a later run remains usable', async () => {
   assert.equal(decode((await runCowgolWasm(textCommand('recovered'))).stdout), 'recovered');
 });
 
-test('Brickwright receives signed numeric arguments and copied UTF-8 strings', async () => {
+test('Brickwright receives signed arguments and copied UTF-8 strings, preserving a leading BOM', async () => {
   const events = [];
-  const text = 'héllo 🌍';
+  const text = '\ufeffhéllo 🌍';
   const bytes = command([brickwright('canvas_text', 4), brickwright('print_text', 1),
     brickwright('digital_write', 2)], call => [
     call('canvas_text', i32(-2147483648), i32(2147483647), i32(256), i32(0xabcdef)),
@@ -310,6 +353,10 @@ test('asynchronous callbacks fail explicitly, including void callbacks', async (
         /synchronous|promise|async|thenable/i);
     }
   }
+  const bytes = command([brickwright('canvas_present', 0)], call => call('canvas_present'));
+  await assert.rejects(runCowgolWasm(bytes, { brickwright: {
+    async canvas_present() { throw new Error('rejected async callback'); },
+  } }), /synchronous|promise|async|thenable/i);
 });
 
 test('value callbacks reject implicit JS coercion and out-of-range integers', async () => {
@@ -330,13 +377,26 @@ test('unsupported namespaces, WASI calls and Brickwright calls are rejected', as
 test('commands must export memory and _start, and invalid WASM stays an error', async () => {
   await assert.rejects(runCowgolWasm(command([], [], { exportMemory: false })), /memory|export/i);
   await assert.rejects(runCowgolWasm(command([], [], { exportStart: false })), /_start|export/i);
+  await assert.rejects(runCowgolWasm(command([], [], { importMemory: true })), /function import/i);
+  await assert.rejects(runCowgolWasm(command([], [], { startParameters: ['i32'] })), /_start.*argument/i);
+  await assert.rejects(runCowgolWasm(command([], i32(7), { startResults: ['i32'] })), /_start.*result/i);
   await assert.rejects(runCowgolWasm(Uint8Array.of(0, 1, 2, 3)), WebAssembly.CompileError);
+});
+
+test('import callbacks cannot run from an automatic WASM start section', async () => {
+  let invoked = false;
+  const bytes = command([brickwright('canvas_present', 0)], call => call('canvas_present'), { startSection: true });
+  await assert.rejects(runCowgolWasm(bytes, { brickwright: {
+    canvas_present() { invoked = true; },
+  } }), /instantiation|start section/i);
+  assert.equal(invoked, false);
 });
 
 test('invalid host arguments cannot be encoded as accidental guest input', async () => {
   const bytes = command([], []);
   const cases = [
-    { stdin: 42 }, { args: 'argument' }, { args: [42] }, { args: ['bad\0argument'] },
+    { stdin: 42 }, { stdin: null }, { args: null }, { env: null }, { brickwright: null },
+    { args: 'argument' }, { args: [42] }, { args: Array(1) }, { args: ['bad\0argument'] },
     { env: { VALUE: 42 } }, { env: { 'BAD=NAME': 'x' } }, { env: { NAME: 'bad\0value' } },
     { env: { 'BAD\0NAME': 'x' } },
   ];

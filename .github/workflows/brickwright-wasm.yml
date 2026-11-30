@@ -51,6 +51,8 @@ jobs:
             --target wasm32-wasi --source-commit "$(git rev-parse HEAD)"
           python3 scripts/verify-brickwright-artifacts.py dist/brickwright/wasm32-brickwright \
             --target wasm32-brickwright --source-commit "$(git rev-parse HEAD)"
+      - name: Run freshly compiled applications with the packaged portable host
+        run: node tests/brickwright-wasm/test_application_programs.mjs dist/brickwright
       - uses: actions/upload-artifact@v4
         with:
           name: cowgol-wasm32-targets

@@ -205,7 +205,7 @@ python3 scripts/compile-wasm.py examples/helloworld.cow --profile wasi -o .obj/h
 make brickwright/wasm32-wasi brickwright/wasm32-brickwright
 ```
 
-The WASI profile supplies a console and exit contract. The application-host profile also imports the program's used typed host callbacks. Modules export `memory` and `_start` and use fixed linear memory. Instantiate fresh memory for each run. See [the WASM application guide](doc/brickwright-wasm.md) for imports, memory and runner requirements.
+The WASI profile supplies a console and exit contract. The application-host profile also imports the program's used typed host callbacks. Modules export `memory` and `_start` and use fixed linear memory. Each application bundle includes `application-host.mjs`: its `runCowgolWasm` API supplies buffered console I/O and a fresh instance in Node, browsers, or workers, with explicit Brickwright callbacks. See [the WASM application guide](doc/brickwright-wasm.md#portable-application-runner) for usage, memory, and worker cancellation requirements.
 
 ## Run the Cowgol compiler in WebAssembly
 

@@ -4,7 +4,8 @@
 const ERRNO = { SUCCESS: 0, BADF: 8, FAULT: 21, INVAL: 28, OVERFLOW: 61, SPIPE: 70 };
 const U32_MAX = 0xffffffff;
 const encoder = new TextEncoder();
-const decoder = new TextDecoder('utf-8', { fatal: true });
+// A guest C string is a value, not a UTF-8 file: preserve a leading U+FEFF.
+const decoder = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true });
 
 // [argument count, returns i32, optional text argument index]. These names
 // and signatures match rt/cgen/brickwright-wasm.h; text is copied before a
@@ -31,7 +32,7 @@ function u32(value) {
 
 function strings(values, label) {
   let size = 0;
-  const bytes = values.map(value => {
+  const bytes = Array.from(values, value => {
     if (typeof value !== 'string' || value.includes('\0')) {
       throw new TypeError(label + ' must contain strings without NUL bytes');
     }
@@ -82,21 +83,25 @@ function concatenate(chunks) {
  * does not impose a time or output limit. Run it in a dedicated worker and
  * terminate that worker when cancellation or an execution deadline is needed.
  * The command ABI requires imports to run from _start, not a WASM start section.
+ * Use modules produced by compile-wasm.py. JavaScript module reflection cannot
+ * verify memory maximums, exact import/result types, or pure internal start
+ * sections. This adapter is not a replacement for the build driver's binary
+ * contract checks or a validator for arbitrary WebAssembly modules.
  */
 export async function runCowgolWasm(source, options = {}) {
   if (options === null || typeof options !== 'object' || Array.isArray(options)) {
     throw new TypeError('options must be an object');
   }
-  const input = options.stdin ?? new Uint8Array();
+  const input = options.stdin === undefined ? new Uint8Array() : options.stdin;
   if (typeof input !== 'string' && !(input instanceof Uint8Array)) {
     throw new TypeError('stdin must be a string or Uint8Array');
   }
   const stdin = typeof input === 'string' ? encoder.encode(input) : new Uint8Array(input);
-  const argumentValues = options.args ?? [];
+  const argumentValues = options.args === undefined ? [] : options.args;
   if (!Array.isArray(argumentValues)) throw new TypeError('args must be an array of strings');
   const args = strings(argumentValues, 'args');
-  const environment = options.env ?? {};
-  if (typeof environment !== 'object' || Array.isArray(environment)) {
+  const environment = options.env === undefined ? {} : options.env;
+  if (environment === null || typeof environment !== 'object' || Array.isArray(environment)) {
     throw new TypeError('env must be an object of strings');
   }
   const env = strings(Object.entries(environment).map(([name, value]) => {
@@ -105,8 +110,8 @@ export async function runCowgolWasm(source, options = {}) {
     }
     return name + '=' + value;
   }), 'env');
-  const callbacks = options.brickwright ?? {};
-  if (typeof callbacks !== 'object' || Array.isArray(callbacks)) {
+  const callbacks = options.brickwright === undefined ? {} : options.brickwright;
+  if (callbacks === null || typeof callbacks !== 'object' || Array.isArray(callbacks)) {
     throw new TypeError('brickwright must be an object of callbacks');
   }
 

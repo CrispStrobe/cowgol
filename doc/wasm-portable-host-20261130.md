@@ -15,18 +15,91 @@ console input/output and explicit typed Brickwright callbacks. Each run uses
 a new instance. Unsupported imports, invalid guest memory, and missing
 callbacks must not become silent successes.
 
-## Planned implementation and qualification
+## Implemented
 
-- Add `rt/cgen-wasm/application-host.mjs`, independent of Node APIs.
-- Exercise its restricted WASI Preview 1 contract using real WASM fixtures.
-- Compare actual Cowgol applications against the existing independent Node
-  WASI oracle, and execute the portable host in a browser and worker.
-- Include the host in application artifact manifests and CI qualification.
-- Record observed results, commands, and remaining limits here.
+`rt/cgen-wasm/application-host.mjs` supplies a reusable `runCowgolWasm` API
+without Node or DOM dependencies. It provides buffered byte I/O, isolated
+instances, all eleven allowed WASI console imports, and the complete typed
+Brickwright callback surface. Bad guest ranges are checked before stream
+state changes; traps and callback failures remain distinct from guest exits.
+The [application guide](brickwright-wasm.md#portable-application-runner)
+describes the complete API and its limits.
 
-At this first checkpoint implementation and qualification are pending.
-Subsequent commits update this record as each stage is completed. Save each
-meaningful increment to the remote work branch and verify the remote head.
+Both application artifact contracts now include the host next to
+`program.wasm`, and the existing generic `copyFiles` path includes its size
+and SHA-256 in each manifest. No change to the generic builder was needed.
+The full Emscripten workflow compares freshly built applications using the
+packaged host against the independent Node WASI runner.
+
+The separate `WASM application host` workflow qualifies the portable host
+without requiring an SDK: Node 22 on Linux, Windows, and macOS, plus pages
+and dedicated workers in Chromium, Firefox, and WebKit. Browser runs have
+an external process deadline, since same-thread timers cannot stop WASM.
+
+## Observed local qualification
+
+| Gate | Observed result |
+| --- | --- |
+| Host ABI and Node worker tests | 49 passed; zero failures or skips |
+| Genuine application comparison | Six portable runs and two independent Node WASI runs passed |
+| Embedded-console program | Exact console text, status zero, empty stderr, 16 MiB memory |
+| Brickwright program | All 32 ordered events across 28 callbacks, status zero, empty console streams, 16 MiB memory |
+| Worker execution | Both genuine applications pass the same six-run scenario inside a worker |
+| Worker cancellation | Guest `_start` signals before entering an infinite loop; parent heartbeat continues, termination succeeds, and a distinct fresh worker passes |
+| Artifact verifier regressions | 12 passed |
+| Artifact build-path regressions | Six passed, including existing-output preservation |
+
+The 49-test gate covers binary and UTF-8 I/O; retained leading U+FEFF;
+descriptor closure, rights, and seek errors; argument/environment encoding;
+bad addresses and sizes; overlapping iovecs and result buffers; 32-bit total
+length overflow; source/input snapshots; fresh and concurrent instances;
+exit/trap/exception distinctions; all six numeric callback results; required
+callbacks; malformed strings; thenable rejection; unsupported imports; and
+malformed command entry points.
+
+The two real program binaries were recovered from successful GitHub Actions
+[run 46358017476](https://github.com/CrispStrobe/cowgol/actions/runs/46358017476),
+artifact `15348912494`. Their untouched producer manifests identify checkout
+`74e23b8007408139f27a2411482c4a539862f32f`. All 27 compared build-input blobs
+match the continuation baseline exactly. Their hashes, original manifests,
+licenses, and source comparisons are retained with the
+[fixtures](../tests/brickwright-wasm/fixtures/cowgol-applications/README.md).
+
+These compatibility runs do not claim a fresh Emscripten build. The local
+volume had about 40 MiB free, insufficient for the SDK. The installed Chromium
+launcher also pointed to an absent executable, and no Playwright browser
+binary was available. Additional OS/browser qualification and the fresh SDK
+build remain pending remote CI at this checkpoint.
+
+## Reproduction
+
+```sh
+node --test tests/brickwright-wasm/test_application_host.mjs \
+  tests/brickwright-wasm/test_application_worker.mjs
+node tests/brickwright-wasm/test_application_programs.mjs
+python3 -m unittest discover -s tests -p test_artifact_contract.py -v
+```
+
+For a fresh compiler build with the existing pinned Emscripten SDK:
+
+```sh
+make brickwright/wasm32-wasi brickwright/wasm32-brickwright
+node tests/brickwright-wasm/test_application_programs.mjs dist/brickwright
+```
+
+Browser setup and commands are in the application guide. The browser harness
+compares page and worker results and verifies cancellation plus fresh-worker
+recovery. A passing configuration is reported only after execution is observed.
+
+## Remote checkpoints
+
+- `38d7a769aa028435f7c4c71804cd5b1e23fb91f3`: recovery baseline and scope.
+- `6675f80060b085f02ac29a0262a9b019c80f5d2f`: first host implementation,
+  executable ABI tests, original application fixtures, and artifact catalog.
+
+Later commits retain the review corrections, broader qualification, and
+observed CI results. All checkpoints extend the work branch without rebasing
+or overwriting the earlier branches.
 
 ## Scope
 
