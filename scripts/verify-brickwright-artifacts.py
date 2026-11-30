@@ -72,6 +72,13 @@ def verify(directory, *, expected_target=None, expected_source_commit=None):
         missing, extra = sorted(required - seen), sorted(seen - required)
         raise ValueError(f"artifact file set does not match {target}: missing={missing}, unexpected={extra}")
 
+    # Uploading the directory also includes files absent from the manifest.
+    # A complete hash-verified set must never conceal stale or extra payloads.
+    extra = sorted(path.name for path in directory.iterdir()
+                   if path.name not in required | {"manifest.json"})
+    if extra:
+        raise ValueError(f"unmanifested artifact directory members: {extra}")
+
     for entry in files:
         name = entry["path"]
         path = directory / name

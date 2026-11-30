@@ -6,6 +6,7 @@ rebuildable PlatformIO source project; --emit c emits target C needing host.cpp.
 No command in this driver uploads to hardware.
 """
 import argparse
+from bisect import bisect_left
 import hashlib
 import importlib.util
 import json
@@ -142,6 +143,7 @@ def validate_ihex(data, board):
     base = 0
     ended = False
     used = False
+    ranges = []
     for line in data.decode("ascii").splitlines():
         if not line.startswith(":") or ended:
             raise ValueError("invalid SDK Intel HEX record")
@@ -153,6 +155,12 @@ def validate_ihex(data, board):
             address = base + addr
             if address < board["flashOrigin"] or address + size > board["flashOrigin"] + board["applicationFlash"]:
                 raise ValueError("SDK HEX exceeds application flash")
+            if size:
+                position = bisect_left(ranges, (address, address + size))
+                if ((position and ranges[position - 1][1] > address)
+                        or (position < len(ranges) and ranges[position][0] < address + size)):
+                    raise ValueError("SDK HEX contains overlapping data")
+                ranges.insert(position, (address, address + size))
             used |= size > 0
         elif kind == 1:
             if size != 0 or addr != 0:
@@ -163,7 +171,7 @@ def validate_ihex(data, board):
                 raise ValueError("invalid HEX linear address record")
             base = int.from_bytes(row[4:6], "big") << 16
         elif kind in (3, 5):
-            if size != 4:
+            if size != 4 or addr != 0:
                 raise ValueError("invalid HEX entry record")
         else:
             raise ValueError("unsupported HEX record")
@@ -175,23 +183,32 @@ def firmware_bundle(build, board, destination):
     metadata = json.loads((build / "cowgol-images.json").read_text())
     if metadata["board"] != board["id"] or metadata["mcu"] != board["mcu"]:
         raise ValueError("SDK image metadata does not match board")
+    esp32 = board["id"].startswith("esp32")
+    required = {"firmware." + ext for ext in board["formats"]}
+    if esp32:
+        required |= {"bootloader.bin", "partitions.bin", "boot_app0.bin"}
     images, files, ranges = [], {}, []
     for image in metadata["images"]:
         source = Path(image["source"])
         filename = source.name
-        if filename in files or filename not in ("firmware.bin", "firmware.hex", "bootloader.bin", "partitions.bin", "boot_app0.bin"):
+        if filename in files or filename not in required:
             raise ValueError("SDK returned an unexpected or duplicate image")
         data = source.read_bytes()
         offset = image["offset"]
-        if not data or not isinstance(offset, int) or offset < 0:
+        if not data or type(offset) is not int or offset < 0:
             raise ValueError("SDK returned empty firmware or an invalid offset")
+        # Espressif32 supplies its complete flash map through the SDK. The
+        # other profiles have one fixed application origin, including the
+        # reserved bootloader region on PyBadge and STM32's mapped flash.
+        if not esp32 and offset != board["flashOrigin"]:
+            raise ValueError("SDK image offset does not match the board application origin")
         if filename.endswith(".hex"):
             validate_ihex(data, board)
         else:
             limit = board["flash"] if board["id"].startswith("esp") else board["flashOrigin"] + board["applicationFlash"]
             if offset + len(data) > limit:
                 raise ValueError("SDK binary exceeds board flash")
-            if board["id"].startswith("esp32"):
+            if esp32:
                 if any(offset < stop and start < offset + len(data) for start, stop in ranges):
                     raise ValueError("SDK flash images overlap")
                 ranges.append((offset, offset + len(data)))
@@ -199,10 +216,7 @@ def firmware_bundle(build, board, destination):
             raise ValueError("SDK application exceeds profile flash limit")
         files[filename] = data
         images.append({"path": filename, "offset": offset, "size": len(data), "sha256": hashlib.sha256(data).hexdigest()})
-    required = {"firmware." + ext for ext in board["formats"]}
-    if board["id"].startswith("esp32"):
-        required |= {"bootloader.bin", "partitions.bin", "boot_app0.bin"}
-    if not required.issubset(files):
+    if required != files.keys():
         raise ValueError("SDK did not produce the complete board flash set")
     metadata["images"] = images
     metadata["console"] = board["console"]

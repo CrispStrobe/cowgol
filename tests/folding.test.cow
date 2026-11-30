@@ -46,3 +46,19 @@ sub typed_constants() is
     print("shift16s-width"); if (((32768 as int16) >> 1) as uint32) == ((min16 >> 1) as uint32) then yes(); else no(); end if;
 end sub;
 typed_constants();
+
+# Typed literals carry a width even when the shift count is not constant.
+sub typed_shifts(count: uint8) is
+    print("literal8-left"); if ((1 as uint8) << count) == 2 then yes(); else no(); end if;
+    print("literal8-right"); if ((-128 as int8) >> count) == -64 then yes(); else no(); end if;
+    print("literal16-left"); if ((1 as uint16) << count) == 2 then yes(); else no(); end if;
+    print("literal16-right"); if ((-32768 as int16) >> count) == -16384 then yes(); else no(); end if;
+    print("literal32-left"); if ((1 as uint32) << count) == 2 then yes(); else no(); end if;
+    print("literal32-right"); if ((-2147483648 as int32) >> count) == -1073741824 then yes(); else no(); end if;
+end sub;
+typed_shifts(1);
+
+print("constant-lt"); if -1 < 0 then yes(); else no(); end if;
+print("constant-le"); if 1 <= 1 then yes(); else no(); end if;
+print("constant-gt"); if 1 > 0 then yes(); else no(); end if;
+print("constant-ge"); if 0 >= -1 then yes(); else no(); end if;

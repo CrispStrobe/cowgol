@@ -354,7 +354,18 @@ conditional(R) ::= conditional(C1) OR conditional(C2).
 		var falselabel := AllocLabel();
 		var w := NodeWidth(lhs);
 
-		if IsSNum(lhs.type) != 0 then
+		if lhs.type == nil then
+			# Untyped constant comparisons have no machine width. Evaluate
+			# them in Arith, then use the constant equality form supported
+			# by every backend instead of emitting an unsupported BLTS0.
+			if lhs.constant.value < rhs.constant.value then
+				lhs.constant.value := 1;
+			else
+				lhs.constant.value := 0;
+			end if;
+			rhs.constant.value := 1;
+			result := MidBeq(0, lhs, rhs, truelabel, falselabel, 0, negated);
+		elseif IsSNum(lhs.type) != 0 then
 			result := MidBlts(w, lhs, rhs, truelabel, falselabel, 0, negated);
 		else
 			result := MidBltu(w, lhs, rhs, truelabel, falselabel, 0, negated);
@@ -1273,6 +1284,9 @@ recordat(A) ::= .
 
 recordat(A) ::= AT OPENPAREN cvalue(C) CLOSEPAREN.
 {
+	if (C < 0) or (C > 65535) then
+		SimpleError("record offset must be between 0 and 65535");
+	end if;
 	A := C as Size;
 }
 

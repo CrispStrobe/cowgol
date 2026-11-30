@@ -125,6 +125,31 @@ class ArtifactContractTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "duplicate|unexpected"):
                     self.verify(directory)
 
+    def test_unmanifested_directory_members_are_rejected_for_every_target(self):
+        # An upload archives the directory, not only the names in manifest.json.
+        # Extra payloads must not pass an otherwise complete hash verification.
+        for target in TARGETS:
+            directory, _ = self.bundle(target)
+            extra = directory / "unverified.bin"
+            for kind in ("file", "directory", "symlink"):
+                with self.subTest(target=target, kind=kind):
+                    if kind == "file":
+                        extra.write_bytes(b"unverified payload")
+                    elif kind == "directory":
+                        extra.mkdir()
+                        (extra / "hidden.bin").write_bytes(b"unverified payload")
+                    else:
+                        extra.symlink_to(directory / TARGETS[target]["files"][0])
+                    try:
+                        with self.assertRaisesRegex(ValueError, "unmanifested|unexpected"):
+                            self.verify(directory)
+                    finally:
+                        if kind == "directory":
+                            (extra / "hidden.bin").unlink()
+                            extra.rmdir()
+                        else:
+                            extra.unlink()
+
     def test_missing_modified_and_symlinked_payloads_are_rejected(self):
         directory, original = self.bundle()
         item = original["files"][0]
