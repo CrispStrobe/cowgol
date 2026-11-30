@@ -201,6 +201,11 @@ Detailed historical-application replay is preserved in private corpus
 preserved all 2,079 previous entries except the intended report-index update;
 eight private report files were added.
 
+The private local Node replay covers 12 retained-COM scenarios: nine exact
+outcomes (six positives and three correctly rejected controls), one
+representation mismatch and two input-tape gaps under real CP/M input
+handling. It does not establish full 33-scenario or browser qualification.
+
 ## Reproducibility boundary
 
 The shipped ZIP is the exact 860,589-byte GitHub artifact 15402070473, with
@@ -235,7 +240,7 @@ qualified payload and evidence are carried by
 [PR #20](https://github.com/CrispStrobe/cowgol/pull/20). Both actual CI producer
 commits, `c26d4fd7` and `002bf23b`, are preserved as ancestors of the evidence
 branch, so the corresponding source identities remain available after PR refs
-change. All 772 source-input bytes still match the shipped producer, as
+change. All 772 source-input files still match the shipped producer byte for byte, as
 recorded by the [final input verification](../reports/wasm-cpm-board-20261130/final-source-verification.json).
 The private replay is integrated through corpus PR #12, and the BIOS
 repair through board PR #814.
