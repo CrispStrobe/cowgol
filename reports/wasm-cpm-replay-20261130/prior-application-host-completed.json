@@ -1,0 +1,688 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-11-30 14:18:55 UTC",
+  "repository": "CrispStrobe/cowgol",
+  "run": {
+    "id": 46424332871,
+    "name": "WASM application host",
+    "headSha": "48487ef705702433997d0d231bf1ed0fa9fbc4b7",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46424332871"
+  },
+  "jobs": [
+    {
+      "id": 141867297303,
+      "name": "Browser and worker on firefox",
+      "status": "completed",
+      "conclusion": "success",
+      "createdAt": "2026-11-30T13:02:07Z",
+      "startedAt": "2026-11-30T13:06:11Z",
+      "completedAt": "2026-11-30T13:07:30Z",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46424332871/job/141867297303",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:06:12Z",
+          "completedAt": "2026-11-30T13:06:15Z"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:06:15Z",
+          "completedAt": "2026-11-30T13:06:21Z"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:06:21Z",
+          "completedAt": "2026-11-30T13:06:26Z"
+        },
+        {
+          "number": 4,
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:06:26Z",
+          "completedAt": "2026-11-30T13:06:27Z"
+        },
+        {
+          "number": 5,
+          "name": "Verify pinned fixture hashes and independent execution",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:06:27Z",
+          "completedAt": "2026-11-30T13:06:27Z"
+        },
+        {
+          "number": 6,
+          "name": "Install the pinned browser qualification harness",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:06:27Z",
+          "completedAt": "2026-11-30T13:07:22Z"
+        },
+        {
+          "number": 7,
+          "name": "Execute genuine Cowgol modules in a page and worker",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:07:22Z",
+          "completedAt": "2026-11-30T13:07:26Z"
+        },
+        {
+          "number": 8,
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:07:26Z",
+          "completedAt": "2026-11-30T13:07:27Z"
+        },
+        {
+          "number": 14,
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:07:27Z",
+          "completedAt": "2026-11-30T13:07:27Z"
+        },
+        {
+          "number": 15,
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:07:27Z",
+          "completedAt": "2026-11-30T13:07:27Z"
+        },
+        {
+          "number": 16,
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:07:27Z",
+          "completedAt": "2026-11-30T13:07:27Z"
+        },
+        {
+          "number": 17,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:07:27Z",
+          "completedAt": "2026-11-30T13:07:27Z"
+        }
+      ]
+    },
+    {
+      "id": 141867297587,
+      "name": "Fresh application bundles with pinned Emscripten",
+      "status": "completed",
+      "conclusion": "success",
+      "createdAt": "2026-11-30T13:02:07Z",
+      "startedAt": "2026-11-30T13:06:28Z",
+      "completedAt": "2026-11-30T13:07:10Z",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46424332871/job/141867297587",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:06:30Z",
+          "completedAt": "2026-11-30T13:06:32Z"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:06:32Z",
+          "completedAt": "2026-11-30T13:06:36Z"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:06:36Z",
+          "completedAt": "2026-11-30T13:06:37Z"
+        },
+        {
+          "number": 4,
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:06:37Z",
+          "completedAt": "2026-11-30T13:06:42Z"
+        },
+        {
+          "number": 5,
+          "name": "Install pinned Emscripten SDK",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:06:42Z",
+          "completedAt": "2026-11-30T13:07:01Z"
+        },
+        {
+          "number": 6,
+          "name": "Build, verify and execute the application bundles",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:07:01Z",
+          "completedAt": "2026-11-30T13:07:07Z"
+        },
+        {
+          "number": 7,
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:07:07Z",
+          "completedAt": "2026-11-30T13:07:08Z"
+        },
+        {
+          "number": 12,
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:07:08Z",
+          "completedAt": "2026-11-30T13:07:08Z"
+        },
+        {
+          "number": 13,
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:07:08Z",
+          "completedAt": "2026-11-30T13:07:08Z"
+        },
+        {
+          "number": 14,
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:07:08Z",
+          "completedAt": "2026-11-30T13:07:08Z"
+        },
+        {
+          "number": 15,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:07:08Z",
+          "completedAt": "2026-11-30T13:07:08Z"
+        }
+      ]
+    },
+    {
+      "id": 141867297616,
+      "name": "Node 22 on ubuntu-24.04",
+      "status": "completed",
+      "conclusion": "success",
+      "createdAt": "2026-11-30T13:02:07Z",
+      "startedAt": "2026-11-30T13:08:25Z",
+      "completedAt": "2026-11-30T13:08:32Z",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46424332871/job/141867297616",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:08:26Z",
+          "completedAt": "2026-11-30T13:08:27Z"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:08:27Z",
+          "completedAt": "2026-11-30T13:08:28Z"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:08:28Z",
+          "completedAt": "2026-11-30T13:08:29Z"
+        },
+        {
+          "number": 4,
+          "name": "Verify the console ABI, isolation and worker cancellation",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:08:29Z",
+          "completedAt": "2026-11-30T13:08:30Z"
+        },
+        {
+          "number": 5,
+          "name": "Compare genuine Cowgol modules with independent Node WASI",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:08:30Z",
+          "completedAt": "2026-11-30T13:08:30Z"
+        },
+        {
+          "number": 9,
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:08:30Z",
+          "completedAt": "2026-11-30T13:08:30Z"
+        },
+        {
+          "number": 10,
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:08:30Z",
+          "completedAt": "2026-11-30T13:08:30Z"
+        },
+        {
+          "number": 11,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:08:30Z",
+          "completedAt": "2026-11-30T13:08:30Z"
+        }
+      ]
+    },
+    {
+      "id": 141867297686,
+      "name": "Node 22 on macos-latest",
+      "status": "completed",
+      "conclusion": "success",
+      "createdAt": "2026-11-30T13:02:07Z",
+      "startedAt": "2026-11-30T13:31:23Z",
+      "completedAt": "2026-11-30T13:31:33Z",
+      "labels": [
+        "macos-latest"
+      ],
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46424332871/job/141867297686",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:31:23Z",
+          "completedAt": "2026-11-30T13:31:24Z"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:31:24Z",
+          "completedAt": "2026-11-30T13:31:27Z"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:31:27Z",
+          "completedAt": "2026-11-30T13:31:28Z"
+        },
+        {
+          "number": 4,
+          "name": "Verify the console ABI, isolation and worker cancellation",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:31:28Z",
+          "completedAt": "2026-11-30T13:31:28Z"
+        },
+        {
+          "number": 5,
+          "name": "Compare genuine Cowgol modules with independent Node WASI",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:31:28Z",
+          "completedAt": "2026-11-30T13:31:29Z"
+        },
+        {
+          "number": 9,
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:31:29Z",
+          "completedAt": "2026-11-30T13:31:29Z"
+        },
+        {
+          "number": 10,
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:31:29Z",
+          "completedAt": "2026-11-30T13:31:29Z"
+        },
+        {
+          "number": 11,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:31:29Z",
+          "completedAt": "2026-11-30T13:31:29Z"
+        }
+      ]
+    },
+    {
+      "id": 141867297702,
+      "name": "Node 22 on windows-latest",
+      "status": "completed",
+      "conclusion": "success",
+      "createdAt": "2026-11-30T13:02:07Z",
+      "startedAt": "2026-11-30T13:12:09Z",
+      "completedAt": "2026-11-30T13:12:27Z",
+      "labels": [
+        "windows-latest"
+      ],
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46424332871/job/141867297702",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:12:09Z",
+          "completedAt": "2026-11-30T13:12:10Z"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:12:10Z",
+          "completedAt": "2026-11-30T13:12:16Z"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:12:16Z",
+          "completedAt": "2026-11-30T13:12:22Z"
+        },
+        {
+          "number": 4,
+          "name": "Verify the console ABI, isolation and worker cancellation",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:12:22Z",
+          "completedAt": "2026-11-30T13:12:23Z"
+        },
+        {
+          "number": 5,
+          "name": "Compare genuine Cowgol modules with independent Node WASI",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:12:23Z",
+          "completedAt": "2026-11-30T13:12:23Z"
+        },
+        {
+          "number": 9,
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:12:23Z",
+          "completedAt": "2026-11-30T13:12:23Z"
+        },
+        {
+          "number": 10,
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:12:23Z",
+          "completedAt": "2026-11-30T13:12:25Z"
+        },
+        {
+          "number": 11,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:12:25Z",
+          "completedAt": "2026-11-30T13:12:25Z"
+        }
+      ]
+    },
+    {
+      "id": 141867297769,
+      "name": "Browser and worker on chromium",
+      "status": "completed",
+      "conclusion": "success",
+      "createdAt": "2026-11-30T13:02:07Z",
+      "startedAt": "2026-11-30T13:12:55Z",
+      "completedAt": "2026-11-30T13:13:36Z",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46424332871/job/141867297769",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:12:56Z",
+          "completedAt": "2026-11-30T13:12:57Z"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:12:57Z",
+          "completedAt": "2026-11-30T13:12:58Z"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:12:58Z",
+          "completedAt": "2026-11-30T13:13:01Z"
+        },
+        {
+          "number": 4,
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:13:01Z",
+          "completedAt": "2026-11-30T13:13:01Z"
+        },
+        {
+          "number": 5,
+          "name": "Verify pinned fixture hashes and independent execution",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:13:01Z",
+          "completedAt": "2026-11-30T13:13:01Z"
+        },
+        {
+          "number": 6,
+          "name": "Install the pinned browser qualification harness",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:13:01Z",
+          "completedAt": "2026-11-30T13:13:31Z"
+        },
+        {
+          "number": 7,
+          "name": "Execute genuine Cowgol modules in a page and worker",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:13:31Z",
+          "completedAt": "2026-11-30T13:13:32Z"
+        },
+        {
+          "number": 8,
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:13:32Z",
+          "completedAt": "2026-11-30T13:13:34Z"
+        },
+        {
+          "number": 14,
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:13:34Z",
+          "completedAt": "2026-11-30T13:13:34Z"
+        },
+        {
+          "number": 15,
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:13:34Z",
+          "completedAt": "2026-11-30T13:13:34Z"
+        },
+        {
+          "number": 16,
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:13:34Z",
+          "completedAt": "2026-11-30T13:13:34Z"
+        },
+        {
+          "number": 17,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:13:34Z",
+          "completedAt": "2026-11-30T13:13:34Z"
+        }
+      ]
+    },
+    {
+      "id": 141867297909,
+      "name": "Browser and worker on webkit",
+      "status": "completed",
+      "conclusion": "success",
+      "createdAt": "2026-11-30T13:02:07Z",
+      "startedAt": "2026-11-30T13:12:44Z",
+      "completedAt": "2026-11-30T13:14:22Z",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46424332871/job/141867297909",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:12:44Z",
+          "completedAt": "2026-11-30T13:12:47Z"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:12:47Z",
+          "completedAt": "2026-11-30T13:12:52Z"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:12:52Z",
+          "completedAt": "2026-11-30T13:12:55Z"
+        },
+        {
+          "number": 4,
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:12:55Z",
+          "completedAt": "2026-11-30T13:12:55Z"
+        },
+        {
+          "number": 5,
+          "name": "Verify pinned fixture hashes and independent execution",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:12:55Z",
+          "completedAt": "2026-11-30T13:12:56Z"
+        },
+        {
+          "number": 6,
+          "name": "Install the pinned browser qualification harness",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:12:56Z",
+          "completedAt": "2026-11-30T13:14:10Z"
+        },
+        {
+          "number": 7,
+          "name": "Execute genuine Cowgol modules in a page and worker",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:14:10Z",
+          "completedAt": "2026-11-30T13:14:17Z"
+        },
+        {
+          "number": 8,
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:14:17Z",
+          "completedAt": "2026-11-30T13:14:18Z"
+        },
+        {
+          "number": 14,
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:14:18Z",
+          "completedAt": "2026-11-30T13:14:18Z"
+        },
+        {
+          "number": 15,
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:14:18Z",
+          "completedAt": "2026-11-30T13:14:19Z"
+        },
+        {
+          "number": 16,
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:14:19Z",
+          "completedAt": "2026-11-30T13:14:19Z"
+        },
+        {
+          "number": 17,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-11-30T13:14:19Z",
+          "completedAt": "2026-11-30T13:14:19Z"
+        }
+      ]
+    }
+  ]
+}

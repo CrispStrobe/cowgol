@@ -1,46 +1,240 @@
-# CP/M WebAssembly replay continuation
+# CP/M WebAssembly replay continuation — 30 November 2026
 
-The continuation branch `work/wasm-cpm-replay-20261130` preserves the portable
-application host at `2202c30c` and merges the newer frontend/bootstrap fixes
-from `main` at `79fae512`. The first remote integration checkpoint is
-`ba370c379eb3fefaad4f59f89b619f8478c98a3c`.
+The fixed CP/M emulator now runs as a packaged WebAssembly module in Node,
+browser pages and dedicated workers. The public 55-case regression suite and
+the private 33-case application replay both passed their seven-job portability
+matrices. The previous Cowgol application host also passed all seven jobs,
+including its originally queued macOS ARM64 job and a new macOS Intel run.
 
-## Scope
+The preserved emulator bundle was built from
+`8a2941e497b6dd80efd124d08fef47e92a1842ae`; the API documentation checkpoint is
+`810e58a58dad4364d3a217a553fc98236843e0e9`. The private fixture checkpoint is
+`fedacf4214b8c20c8deb049303271200f2f6165b`, which pins that exact emulator
+producer. Subsequent integration fixes and final merge evidence are recorded
+separately, without relabeling this already qualified package.
 
-Build the existing fixed CP/M emulator as a separate WebAssembly reference
-tool; execute its COM images in fresh Node, browser and worker instances;
-preserve exact bytes, files and application verdicts. This emulator links
-GPL version 2 Z80Ex. Its package carries component notices and corresponding
-local sources. It is separate from the BSD Cowgol WASM application host and
-does not provide a permissive-only embedding library.
+## Start here
 
-Historical application images and data remain in the private
-`CrispStrobe/cowgol-corpus` repository under their existing license audit.
-The public runner and qualification harness do not include those fixtures.
+- [Runtime and build guide](cpmemu-wasm.md)
+- [Ready-to-run emulator bundle](../reports/wasm-cpm-replay-20261130/cpmemu-wasm-bundle.zip)
+- [Public regression fixtures](../reports/wasm-cpm-replay-20261130/public-fixtures.zip)
+- [Preserved receipts and artifact inventory](../reports/wasm-cpm-replay-20261130/README.md)
+- [Public integration PR](https://github.com/CrispStrobe/cowgol/pull/17)
+- [Private corpus integration PR](https://github.com/CrispStrobe/cowgol-corpus/pull/11)
 
-## Implementation checkpoint
+The continuation preserves the portable application host at `2202c30c` and
+merges the newer frontend/bootstrap fixes from `main` at `79fae512`. Its first
+integration checkpoint is `ba370c379eb3fefaad4f59f89b619f8478c98a3c`.
 
-- `scripts/build-cpmemu-wasm.py` builds the BIOS, CPU and existing file/BDOS
-  implementation, an optional native comparison executable, the ES module
-  host, source archive, license notices and hash manifest. Inputs are
-  snapshotted; all compilation completes before output publication.
-- `tools/cpmemu/cpm-host.mjs` supplies `runCpmWasm`, raw byte console I/O,
-  isolated A–P memory drives, input snapshots, bounded output, CPU-step limits
-  and explicit host-error propagation through Emscripten's control handlers.
-- The shared native loader rejects empty, oversized and incomplete images and
-  overlong command tails. BDOS transfer buffers are checked against the end
-  of 64 KiB RAM; unterminated console strings fail rather than looping in C.
-- `tests/cpmemu-wasm/replay.mjs` verifies all external fixture hashes and
-  compares complete execution results both to native references and to the
-  independent application oracles. Negative controls retain their failures.
+## Runtime contract
 
-The first local 33-case WASM replay matched all native stdout, stderr, status
-and final files: 25 positive cases passed and eight controls were correctly
-rejected. Native headless execution passed the existing 29 BDOS file tests.
-Focused host review found and corrected signed byte callbacks and Emscripten
-exception swallowing. Worker/browser and final build qualification are still
-in progress at this implementation checkpoint; no remote pass is claimed here.
+`runCpmWasm(program, options)` starts a fresh Emscripten module, CPU, memory,
+input cursor and in-memory filesystem for each run. It loads a COM image and
+uses the existing BIOS, BDOS and file implementation. Drives A through P are
+isolated memory directories. No host filesystem is mounted.
 
-The prior portable-host run `46424332871` still had its macOS job queued at
-recovery. Its six completed jobs remained green. That queued result is not
-counted as passed.
+The caller supplies buffered console input, CP/M command arguments and named
+8.3 files. The result contains copied stdout and stderr bytes, guest status,
+the complete final file set, consumed input count and CPU step count. Input
+views are copied before asynchronous module initialization, so a caller cannot
+change a pending run by mutating its input buffers.
+
+The default execution limit is 100 million calls to `z80ex_step`; this includes
+prefix steps and is not a count of complete Z80 instructions. Exhaustion
+returns status 124 with a diagnostic. The default combined output limit is
+16 MiB. A synchronous output observer receives stream names and unsigned bytes.
+Output-limit failures and host callback exceptions propagate as host errors,
+including unusual thrown values such as `null`, `undefined` or `"unwind"`.
+Asynchronous observers are rejected.
+
+Execution becomes synchronous after module initialization. Worker termination
+is the cancellation boundary for a nonterminating guest. Tests wait for a byte
+emitted by the actual guest immediately before its infinite loop, check that
+the parent remains responsive, terminate that worker, then execute successfully
+in a separate fresh worker.
+
+## Native and WASM repairs
+
+The native reference and WASM build share the loader and BDOS code. This
+continuation added checks for cases that native execution could otherwise
+leave to undefined C memory access:
+
+- COM files must contain 1 through 65,020 bytes and be read completely. The
+  maximum preserves the exit trampoline at `0xfefc`.
+- The complete command tail, including separators, must fit its CP/M field.
+- FCBs, 128-byte record transfers, directory DMA records and buffered console
+  spans must fit inside guest RAM before use.
+- Rename checks its actual 28-byte pair of names; a valid structure ending
+  exactly at the end of RAM remains legal.
+- Dollar-terminated output retains legitimate 16-bit address wrapping but
+  fails after scanning all 65,536 bytes without a terminator.
+- Buffered WASM input reports availability through explicit host hooks;
+  native input retains its existing polling path.
+
+Host review also caught two Emscripten-specific issues. Signed `HEAP8` output
+is normalized to bytes before callbacks. Stream writes and exception handling
+preserve callback failures that Emscripten's generic device and control-flow
+handlers could otherwise consume.
+
+## Public regression qualification
+
+The generated fixture package has 55 cases and 100 verified assets totaling
+53,578 bytes: 29 BDOS file probes and 26 guest-memory boundary probes.
+**34 cases expect status 0 and 21 expect status 1.** All 55 passed their
+expected-output oracle and matched the native reference exactly; this is not
+a claim that every guest exits successfully.
+
+| Focused test group | Passed |
+|---|---:|
+| Native file-cache regressions | 12 |
+| Native BDOS file tests | 29 |
+| Native memory, loader and command-tail tests | 29 |
+| Build publication and provenance tests | 5 |
+| WASM host and worker tests | 14 |
+| Generic replay tests using synthetic fixtures | 9 |
+
+[Public run 46433342351](https://github.com/CrispStrobe/cowgol/actions/runs/46433342351)
+and [its normalized receipt](../reports/wasm-cpm-replay-20261130/ci-public-cpm.json)
+preserve all seven successful jobs.
+
+| Environment or gate | Observed result |
+|---|---|
+| Fresh Ubuntu build, Emscripten 3.1.64 | Passed; clean source, exact manifest, native differential baseline |
+| Node 22, Ubuntu 24.04 x64 | Passed; 23 tests and 55 exact replays |
+| Node 22, Windows x64 | Passed; 23 tests and 55 exact replays |
+| Node 22, macOS 15 Intel | Passed; 23 tests and 55 exact replays |
+| Chromium 151.0.7922.34, Linux | Passed; 55 page and 55 worker runs, cancellation and recovery |
+| Firefox 153.0, Linux | Passed; 55 page and 55 worker runs, cancellation and recovery |
+| WebKit 26.5, Linux | Passed; 55 page and 55 worker runs, cancellation and recovery |
+
+Each browser's page and worker receipts agree exactly. Status, raw console
+bytes and the complete resulting filesystem are compared; unchanged inputs
+and unexpected extra files are part of the comparison.
+
+## Historical application replay
+
+The private corpus retains its original licensing classification and bytes.
+Its deterministic fixture generator reconstructs 18 recipe identifiers and
+12 unique COM images from the pinned application-evidence archive. The final
+manifest is 233,519 bytes and references 72 assets totaling 269,201 bytes.
+
+| Application family | Positive cases | Negative controls |
+|---|---:|---:|
+| Depili Adventure | 7 | 3 |
+| Knight | 3 | 1 |
+| Tetris | 3 | 1 |
+| Cowfix | 6 | 3 |
+| BE editor | 6 | 0 |
+| **Total** | **25** | **8** |
+
+All 33 WASM executions matched their native status, stdout, stderr and complete
+final files. The 25 positives passed independent expected oracles; the eight
+controls retained wrong output or files and were correctly rejected. All eight
+controls exit with status zero, so exit status alone cannot decide application
+success. The original BE save case that exposed the earlier emulator bug is
+now a positive regression.
+
+[Private PR run 46434199927](https://github.com/CrispStrobe/cowgol-corpus/actions/runs/46434199927)
+and [private push run 46433695378](https://github.com/CrispStrobe/cowgol-corpus/actions/runs/46433695378)
+both completed all seven jobs successfully: a fresh build/native baseline,
+Node on Ubuntu/Windows/macOS Intel and all three Linux browser engines. Each
+browser performs 33 page runs and 33 worker runs, with entered-guest
+cancellation and fresh-worker recovery checks. No historical application code,
+input data or transcript is added to this public repository.
+
+The recovered local corpus contained 1,279 entries. Every path, mode and blob
+matched the remote baseline; publication retained its 706 additional remote
+entries and added 82 paths, yielding 2,067 entries at `fedacf42`. Older evidence
+and application work were preserved while adding the WASM fixtures.
+
+## Rebuilding the shipped bytes
+
+The ready-to-run ZIP was downloaded from successful public CI and checked
+against GitHub's artifact SHA-256:
+
+```text
+ZIP bytes: 264076
+ZIP SHA-256: 0c71a5829dd823041140511db0816378c4d80027fc5e9c9c5932e47cdbc46b5e
+WASM bytes: 726471
+WASM SHA-256: 4eb8ed7aab90503196313ae8ea6466f85280dae1d4dc88f28f85f82d5f8aa961
+```
+
+The manifest records clean, unchanged producer source and covers all nine
+payloads. The source archive includes 58 input records and 62 total members,
+including build instructions and runtime notices. Paths, sizes and hashes are
+verified before replay.
+
+For independent reconstruction, the archive was extracted into a directory
+without the repository or prebuilt assembler. Native zmac was rebuilt there,
+then Emscripten 3.1.64 rebuilt the package. **All nine payloads matched byte for
+byte**, including JavaScript, WASM, source archive and five license files.
+The rebuilt manifest properly differs because extracted sources have no Git
+commit; payloads and source records are identical. The transferred CI bundle
+also passed all 55 public replays locally. See
+[source-reproducibility.json](../reports/wasm-cpm-replay-20261130/source-reproducibility.json).
+
+## Previous portable application host: macOS gate closed
+
+The original pending [run 46424332871](https://github.com/CrispStrobe/cowgol/actions/runs/46424332871)
+at `48487ef705702433997d0d231bf1ed0fa9fbc4b7` completed successfully, all seven
+jobs. Its macOS job used the observed `macos-26-arm64` runner image, macOS
+26.7.2, and an ARM64 Node 22.23.5 tool-cache installation. All 49 tests passed.
+The two genuine Cowgol programs passed six portable and two independent Node
+WASI executions, including the exact 32-event Brickwright callback sequence.
+The job started after 29 minutes 16 seconds in the queue. This closes the
+specific pending gate in the previous report; the original queued observation
+is retained as history.
+
+The new [run 46433342107](https://github.com/CrispStrobe/cowgol/actions/runs/46433342107)
+at `8a2941e4` also passed all seven jobs, including 49 tests on Node 22 for
+Linux, Windows and macOS Intel; exact genuine application execution; fresh
+pinned-SDK bundles; and page/worker cancellation and recovery in three engines.
+Its [fresh bundles](../reports/wasm-cpm-replay-20261130/application-bundles.zip),
+[normalized receipt](../reports/wasm-cpm-replay-20261130/ci-application-host.json)
+and browser receipts are preserved here. The original completion and ARM64
+job receipt are retained separately in this evidence directory.
+
+## Integration status
+
+The broad C/C++ build at documentation checkpoint `810e58a5` completed 8,686 of
+8,698 scheduled tasks before reporting three failures: `tests/folding.test.cow`
+for `bbct`, `bbctiny` and `bbct6502`. The shared 6502 backend lacked constant
+materialization in the virtual register required by a runtime 32-bit shift.
+A narrow constant-to-v32 rule now copies all four literal bytes into one
+fake-stack slot before a consumer uses them. The three original failures were
+reproduced locally; after the repair, folding and expanded 32-bit shift tests
+compiled, assembled and ran with exact expected output on all three targets
+(six focused executions). Sixteen added cases cover signed and unsigned
+patterns, counts 0/1/8/31 and two simultaneous literal-shift operands. An
+independent review checked temporary-operand lifetime, clobbers and stack slots.
+
+All 46 fixtures on each affected BBC target also passed (138 executions), as
+did the expanded shift test on the native C backend. See the retained
+[6502 regression receipt](../reports/wasm-cpm-replay-20261130/compiler-6502-regression.json).
+
+PR #17 was merged at `342b7c0a22e2018b2335d591b24a61713843f84e` while these
+checks ran. Main then advanced to `a132731ca1d34c9daea3b0a2484f00f75cdf0cae`
+with a Darwin file-cache test linker fix. Both changes are preserved as the
+base of the follow-up compiler repair. Remote full-build requalification is
+pending at this evidence checkpoint. The corpus's contextual fresh-build and
+older compiler/native gates are also running.
+Successful runtime matrices above do not replace those integration gates.
+
+## Scope and license boundary
+
+This is a separate reference/test emulator using **GPL version 2 Z80Ex**. The
+bundle carries component notices and corresponding local sources. It is not
+a permissive-only CPU embedding library. The existing BSD Cowgol application
+host remains a separate package.
+
+This increment runs COM applications through the implemented BIOS and BDOS
+environment; it is not a complete bootable CP/M operating system. Console input
+is a buffered tape. Dedicated workers provide cancellation; the CPU does not
+yield cooperatively to the page. The browser matrix qualifies Linux engines.
+The new CP/M macOS job qualifies Intel hardware; the earlier portable-host
+ARM64 result does not extend that claim to the CP/M emulator. Mobile browsers
+and Safari on macOS remain separate qualification scope.
+
+The WASM-hosted Cowgol compiler still emits C. Browser-only compilation from
+Cowgol source all the way to a final application WASM binary remains a separate
+increment.

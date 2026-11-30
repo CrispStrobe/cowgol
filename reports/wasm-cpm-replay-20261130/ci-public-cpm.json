@@ -1,0 +1,865 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-11-30 14:16:10 UTC",
+  "repository": "CrispStrobe/cowgol",
+  "runs": [
+    {
+      "id": 46433342351,
+      "name": "CP/M WebAssembly reference emulator",
+      "repository": "CrispStrobe/cowgol",
+      "headBranch": "work/wasm-cpm-replay-20261130",
+      "headSha": "8a2941e497b6dd80efd124d08fef47e92a1842ae",
+      "event": "push",
+      "workflowPath": ".github/workflows/cpmemu-wasm.yml",
+      "runNumber": 1,
+      "runAttempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "createdAt": "2026-11-30T13:55:23Z",
+      "startedAt": "2026-11-30T13:55:23Z",
+      "updatedAt": "2026-11-30T14:14:49Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46433342351",
+      "pullRequests": [
+        {
+          "number": 17,
+          "headSha": "810e58a58dad4364d3a217a553fc98236843e0e9",
+          "baseSha": "79fae512b5c81133bad9243e3e72d100e1135bbf"
+        }
+      ],
+      "reportedJobCount": 7,
+      "jobs": [
+        {
+          "id": 141898627104,
+          "name": "Fresh SDK build and native comparison",
+          "status": "completed",
+          "conclusion": "success",
+          "createdAt": "2026-11-30T13:55:24Z",
+          "startedAt": "2026-11-30T13:58:29Z",
+          "completedAt": "2026-11-30T13:59:46Z",
+          "runnerName": "GitHub Actions 1000525307",
+          "runnerGroupName": "GitHub Actions",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46433342351/job/141898627104",
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T13:58:30Z",
+              "completedAt": "2026-11-30T13:58:31Z"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "number": 2,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T13:58:31Z",
+              "completedAt": "2026-11-30T13:58:35Z"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "number": 3,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T13:58:35Z",
+              "completedAt": "2026-11-30T13:58:35Z"
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "number": 4,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T13:58:35Z",
+              "completedAt": "2026-11-30T13:58:39Z"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "number": 5,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T13:58:39Z",
+              "completedAt": "2026-11-30T13:58:40Z"
+            },
+            {
+              "name": "Install native tools and the pinned SDK",
+              "number": 6,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T13:58:40Z",
+              "completedAt": "2026-11-30T13:59:20Z"
+            },
+            {
+              "name": "Build the emulator and complete corresponding source package",
+              "number": 7,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T13:59:20Z",
+              "completedAt": "2026-11-30T13:59:39Z"
+            },
+            {
+              "name": "Verify native boundary behavior and output preservation",
+              "number": 8,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T13:59:39Z",
+              "completedAt": "2026-11-30T13:59:40Z"
+            },
+            {
+              "name": "Generate exact public reference cases and replay through WASM",
+              "number": 9,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T13:59:40Z",
+              "completedAt": "2026-11-30T13:59:41Z"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "number": 10,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T13:59:41Z",
+              "completedAt": "2026-11-30T13:59:42Z"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "number": 11,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T13:59:42Z",
+              "completedAt": "2026-11-30T13:59:43Z"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "number": 12,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T13:59:43Z",
+              "completedAt": "2026-11-30T13:59:44Z"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "number": 21,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T13:59:44Z",
+              "completedAt": "2026-11-30T13:59:44Z"
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "number": 22,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T13:59:44Z",
+              "completedAt": "2026-11-30T13:59:44Z"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "number": 23,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T13:59:44Z",
+              "completedAt": "2026-11-30T13:59:44Z"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "number": 24,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T13:59:44Z",
+              "completedAt": "2026-11-30T13:59:45Z"
+            },
+            {
+              "name": "Complete job",
+              "number": 25,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T13:59:45Z",
+              "completedAt": "2026-11-30T13:59:45Z"
+            }
+          ]
+        },
+        {
+          "id": 141901294156,
+          "name": "Page and worker / webkit",
+          "status": "completed",
+          "conclusion": "success",
+          "createdAt": "2026-11-30T13:59:46Z",
+          "startedAt": "2026-11-30T13:59:52Z",
+          "completedAt": "2026-11-30T14:00:47Z",
+          "runnerName": "GitHub Actions 1000525312",
+          "runnerGroupName": "GitHub Actions",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46433342351/job/141901294156",
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T13:59:53Z",
+              "completedAt": "2026-11-30T13:59:54Z"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "number": 2,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T13:59:54Z",
+              "completedAt": "2026-11-30T13:59:56Z"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "number": 3,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T13:59:56Z",
+              "completedAt": "2026-11-30T13:59:56Z"
+            },
+            {
+              "name": "Run actions/download-artifact@v4",
+              "number": 4,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T13:59:56Z",
+              "completedAt": "2026-11-30T13:59:57Z"
+            },
+            {
+              "name": "Run actions/download-artifact@v4",
+              "number": 5,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T13:59:57Z",
+              "completedAt": "2026-11-30T13:59:58Z"
+            },
+            {
+              "name": "Verify the transferred package and install pinned browsers",
+              "number": 6,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T13:59:58Z",
+              "completedAt": "2026-11-30T14:00:39Z"
+            },
+            {
+              "name": "Execute references, cancel an entered guest and recover",
+              "number": 7,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:00:39Z",
+              "completedAt": "2026-11-30T14:00:43Z"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "number": 8,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:00:43Z",
+              "completedAt": "2026-11-30T14:00:44Z"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "number": 15,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:00:44Z",
+              "completedAt": "2026-11-30T14:00:44Z"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "number": 16,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:00:44Z",
+              "completedAt": "2026-11-30T14:00:44Z"
+            },
+            {
+              "name": "Complete job",
+              "number": 17,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:00:44Z",
+              "completedAt": "2026-11-30T14:00:44Z"
+            }
+          ]
+        },
+        {
+          "id": 141901294261,
+          "name": "Node 22 / windows-latest",
+          "status": "completed",
+          "conclusion": "success",
+          "createdAt": "2026-11-30T13:59:46Z",
+          "startedAt": "2026-11-30T14:01:15Z",
+          "completedAt": "2026-11-30T14:01:35Z",
+          "runnerName": "GitHub Actions 1000525320",
+          "runnerGroupName": "GitHub Actions",
+          "labels": [
+            "windows-latest"
+          ],
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46433342351/job/141901294261",
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:01:16Z",
+              "completedAt": "2026-11-30T14:01:17Z"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "number": 2,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:01:17Z",
+              "completedAt": "2026-11-30T14:01:22Z"
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "number": 3,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:01:22Z",
+              "completedAt": "2026-11-30T14:01:26Z"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "number": 4,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:01:26Z",
+              "completedAt": "2026-11-30T14:01:26Z"
+            },
+            {
+              "name": "Run actions/download-artifact@v4",
+              "number": 5,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:01:26Z",
+              "completedAt": "2026-11-30T14:01:27Z"
+            },
+            {
+              "name": "Run actions/download-artifact@v4",
+              "number": 6,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:01:27Z",
+              "completedAt": "2026-11-30T14:01:28Z"
+            },
+            {
+              "name": "Verify downloaded bytes and native reference replay",
+              "number": 7,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:01:28Z",
+              "completedAt": "2026-11-30T14:01:31Z"
+            },
+            {
+              "name": "Retain portable application host qualification",
+              "number": 8,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:01:31Z",
+              "completedAt": "2026-11-30T14:01:31Z"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "number": 9,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:01:31Z",
+              "completedAt": "2026-11-30T14:01:32Z"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "number": 16,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:01:32Z",
+              "completedAt": "2026-11-30T14:01:32Z"
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "number": 17,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:01:32Z",
+              "completedAt": "2026-11-30T14:01:32Z"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "number": 18,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:01:32Z",
+              "completedAt": "2026-11-30T14:01:34Z"
+            },
+            {
+              "name": "Complete job",
+              "number": 19,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:01:34Z",
+              "completedAt": "2026-11-30T14:01:34Z"
+            }
+          ]
+        },
+        {
+          "id": 141901294268,
+          "name": "Page and worker / chromium",
+          "status": "completed",
+          "conclusion": "success",
+          "createdAt": "2026-11-30T13:59:46Z",
+          "startedAt": "2026-11-30T14:14:12Z",
+          "completedAt": "2026-11-30T14:14:48Z",
+          "runnerName": "GitHub Actions 1000525390",
+          "runnerGroupName": "GitHub Actions",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46433342351/job/141901294268",
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:14:13Z",
+              "completedAt": "2026-11-30T14:14:15Z"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "number": 2,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:14:15Z",
+              "completedAt": "2026-11-30T14:14:16Z"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "number": 3,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:14:16Z",
+              "completedAt": "2026-11-30T14:14:16Z"
+            },
+            {
+              "name": "Run actions/download-artifact@v4",
+              "number": 4,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:14:16Z",
+              "completedAt": "2026-11-30T14:14:17Z"
+            },
+            {
+              "name": "Run actions/download-artifact@v4",
+              "number": 5,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:14:17Z",
+              "completedAt": "2026-11-30T14:14:18Z"
+            },
+            {
+              "name": "Verify the transferred package and install pinned browsers",
+              "number": 6,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:14:18Z",
+              "completedAt": "2026-11-30T14:14:42Z"
+            },
+            {
+              "name": "Execute references, cancel an entered guest and recover",
+              "number": 7,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:14:42Z",
+              "completedAt": "2026-11-30T14:14:44Z"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "number": 8,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:14:44Z",
+              "completedAt": "2026-11-30T14:14:46Z"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "number": 15,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:14:46Z",
+              "completedAt": "2026-11-30T14:14:46Z"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "number": 16,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:14:46Z",
+              "completedAt": "2026-11-30T14:14:46Z"
+            },
+            {
+              "name": "Complete job",
+              "number": 17,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:14:46Z",
+              "completedAt": "2026-11-30T14:14:46Z"
+            }
+          ]
+        },
+        {
+          "id": 141901294275,
+          "name": "Node 22 / ubuntu-24.04",
+          "status": "completed",
+          "conclusion": "success",
+          "createdAt": "2026-11-30T13:59:46Z",
+          "startedAt": "2026-11-30T14:01:40Z",
+          "completedAt": "2026-11-30T14:01:53Z",
+          "runnerName": "GitHub Actions 1000525325",
+          "runnerGroupName": "GitHub Actions",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46433342351/job/141901294275",
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:01:41Z",
+              "completedAt": "2026-11-30T14:01:43Z"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "number": 2,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:01:43Z",
+              "completedAt": "2026-11-30T14:01:45Z"
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "number": 3,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:01:45Z",
+              "completedAt": "2026-11-30T14:01:46Z"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "number": 4,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:01:46Z",
+              "completedAt": "2026-11-30T14:01:46Z"
+            },
+            {
+              "name": "Run actions/download-artifact@v4",
+              "number": 5,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:01:46Z",
+              "completedAt": "2026-11-30T14:01:47Z"
+            },
+            {
+              "name": "Run actions/download-artifact@v4",
+              "number": 6,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:01:47Z",
+              "completedAt": "2026-11-30T14:01:48Z"
+            },
+            {
+              "name": "Verify downloaded bytes and native reference replay",
+              "number": 7,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:01:48Z",
+              "completedAt": "2026-11-30T14:01:49Z"
+            },
+            {
+              "name": "Retain portable application host qualification",
+              "number": 8,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:01:49Z",
+              "completedAt": "2026-11-30T14:01:49Z"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "number": 9,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:01:49Z",
+              "completedAt": "2026-11-30T14:01:50Z"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "number": 16,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:01:50Z",
+              "completedAt": "2026-11-30T14:01:50Z"
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "number": 17,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:01:50Z",
+              "completedAt": "2026-11-30T14:01:51Z"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "number": 18,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:01:51Z",
+              "completedAt": "2026-11-30T14:01:51Z"
+            },
+            {
+              "name": "Complete job",
+              "number": 19,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:01:51Z",
+              "completedAt": "2026-11-30T14:01:51Z"
+            }
+          ]
+        },
+        {
+          "id": 141901294286,
+          "name": "Page and worker / firefox",
+          "status": "completed",
+          "conclusion": "success",
+          "createdAt": "2026-11-30T13:59:46Z",
+          "startedAt": "2026-11-30T14:00:19Z",
+          "completedAt": "2026-11-30T14:01:23Z",
+          "runnerName": "GitHub Actions 1000525313",
+          "runnerGroupName": "GitHub Actions",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46433342351/job/141901294286",
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:00:20Z",
+              "completedAt": "2026-11-30T14:00:22Z"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "number": 2,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:00:22Z",
+              "completedAt": "2026-11-30T14:00:27Z"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "number": 3,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:00:27Z",
+              "completedAt": "2026-11-30T14:00:27Z"
+            },
+            {
+              "name": "Run actions/download-artifact@v4",
+              "number": 4,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:00:27Z",
+              "completedAt": "2026-11-30T14:00:28Z"
+            },
+            {
+              "name": "Run actions/download-artifact@v4",
+              "number": 5,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:00:28Z",
+              "completedAt": "2026-11-30T14:00:28Z"
+            },
+            {
+              "name": "Verify the transferred package and install pinned browsers",
+              "number": 6,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:00:28Z",
+              "completedAt": "2026-11-30T14:01:15Z"
+            },
+            {
+              "name": "Execute references, cancel an entered guest and recover",
+              "number": 7,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:01:15Z",
+              "completedAt": "2026-11-30T14:01:21Z"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "number": 8,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:01:21Z",
+              "completedAt": "2026-11-30T14:01:22Z"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "number": 15,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:01:22Z",
+              "completedAt": "2026-11-30T14:01:22Z"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "number": 16,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:01:22Z",
+              "completedAt": "2026-11-30T14:01:22Z"
+            },
+            {
+              "name": "Complete job",
+              "number": 17,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:01:22Z",
+              "completedAt": "2026-11-30T14:01:22Z"
+            }
+          ]
+        },
+        {
+          "id": 141901294439,
+          "name": "Node 22 / macos-15-intel",
+          "status": "completed",
+          "conclusion": "success",
+          "createdAt": "2026-11-30T13:59:46Z",
+          "startedAt": "2026-11-30T14:02:10Z",
+          "completedAt": "2026-11-30T14:02:41Z",
+          "runnerName": "GitHub Actions 1000525331",
+          "runnerGroupName": "GitHub Actions",
+          "labels": [
+            "macos-15-intel"
+          ],
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46433342351/job/141901294439",
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:02:12Z",
+              "completedAt": "2026-11-30T14:02:15Z"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "number": 2,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:02:16Z",
+              "completedAt": "2026-11-30T14:02:22Z"
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "number": 3,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:02:22Z",
+              "completedAt": "2026-11-30T14:02:27Z"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "number": 4,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:02:27Z",
+              "completedAt": "2026-11-30T14:02:28Z"
+            },
+            {
+              "name": "Run actions/download-artifact@v4",
+              "number": 5,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:02:28Z",
+              "completedAt": "2026-11-30T14:02:29Z"
+            },
+            {
+              "name": "Run actions/download-artifact@v4",
+              "number": 6,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:02:29Z",
+              "completedAt": "2026-11-30T14:02:30Z"
+            },
+            {
+              "name": "Verify downloaded bytes and native reference replay",
+              "number": 7,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:02:30Z",
+              "completedAt": "2026-11-30T14:02:34Z"
+            },
+            {
+              "name": "Retain portable application host qualification",
+              "number": 8,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:02:34Z",
+              "completedAt": "2026-11-30T14:02:36Z"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "number": 9,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:02:36Z",
+              "completedAt": "2026-11-30T14:02:38Z"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "number": 16,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:02:38Z",
+              "completedAt": "2026-11-30T14:02:38Z"
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "number": 17,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:02:38Z",
+              "completedAt": "2026-11-30T14:02:38Z"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "number": 18,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:02:38Z",
+              "completedAt": "2026-11-30T14:02:39Z"
+            },
+            {
+              "name": "Complete job",
+              "number": 19,
+              "status": "completed",
+              "conclusion": "success",
+              "startedAt": "2026-11-30T14:02:39Z",
+              "completedAt": "2026-11-30T14:02:40Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1269 @@
+{
+  "schemaVersion": 1,
+  "kind": "cowgol-cpm-corpus-replay-result",
+  "verifiedAssets": {
+    "count": 100,
+    "bytes": 53578
+  },
+  "programs": 55,
+  "uniqueImages": 55,
+  "executions": 55,
+  "positiveCasesPassed": 55,
+  "negativeControlsDetected": 0,
+  "allNativeReferencesMatch": true,
+  "maxSteps": 100000000,
+  "wasm": {
+    "bytes": 726471,
+    "sha256": "4eb8ed7aab90503196313ae8ea6466f85280dae1d4dc88f28f85f82d5f8aa961"
+  },
+  "cases": [
+    {
+      "id": "bdos-files/missing_close",
+      "kind": "positive-regression",
+      "programSha256": "6e01833a11a003f0ba259598e011ff927d67ba7ed5d9fd3004af447539f1332b",
+      "status": 0,
+      "steps": 623,
+      "stdout": {
+        "bytes": 20,
+        "sha256": "0016e9364d8287bd793b518e1947c88a0612b483942aaef08e57807be1bcd4fd"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "files": [],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "bdos-files/deleted_close",
+      "kind": "positive-regression",
+      "programSha256": "f9b3a80a7708e881c4542be78eb564ce90b3ec5289deefb84ac151554c8ee486",
+      "status": 0,
+      "steps": 653,
+      "stdout": {
+        "bytes": 20,
+        "sha256": "714145f2fc393aaa9e3b08ef49653dd0bd7f32f1376f12764646da05cde18f1c"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "files": [],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "bdos-files/renamed_close",
+      "kind": "positive-regression",
+      "programSha256": "e3902634616410b029ed22cbe9fdb00a806cdd4f28a60d564490c65482376381",
+      "status": 0,
+      "steps": 653,
+      "stdout": {
+        "bytes": 20,
+        "sha256": "6638a62a0a649b7d9c2a4d84e6e3907c15792b502cd30f692e8379ac0ba578b0"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "files": [
+        {
+          "name": "A:RENAMED.BIN",
+          "bytes": 128,
+          "sha256": "471fb943aa23c511f6f72f8d1652d9c880cfa392ad80503120547703e56a2be5"
+        }
+      ],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "bdos-files/existing_close",
+      "kind": "positive-regression",
+      "programSha256": "8e0da4cd883d50276b28259a87fd83c14748a38f9e8eeafab1a302e344482ccf",
+      "status": 0,
+      "steps": 563,
+      "stdout": {
+        "bytes": 21,
+        "sha256": "8ba0bb3b932acd541ae8e5551ca332841a31c1bab4b447c38b4dc0c3773b5d86"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "files": [
+        {
+          "name": "A:DATA.BIN",
+          "bytes": 128,
+          "sha256": "471fb943aa23c511f6f72f8d1652d9c880cfa392ad80503120547703e56a2be5"
+        }
+      ],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "bdos-files/missing_read_sequential",
+      "kind": "positive-regression",
+      "programSha256": "1d4ffc61ce96026eba5ce802f60c35405c0c5fa6f6c4ea14e5a0aee0266fd50b",
+      "status": 0,
+      "steps": 623,
+      "stdout": {
+        "bytes": 30,
+        "sha256": "9e1368a6e2cb89009e0d121e5c8385b0b103f8e03a018f262886a49bb143d885"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "files": [],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "bdos-files/deleted_read_sequential",
+      "kind": "positive-regression",
+      "programSha256": "32f9b905c7cd36e7e5c83a0c64757183ea320443a506c47b723c3b2a5cc557bc",
+      "status": 0,
+      "steps": 653,
+      "stdout": {
+        "bytes": 30,
+        "sha256": "a9eb84d07e557f95175922e221da6d9fbd8ee17dcb62f0b058dd9cf9016aae32"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "files": [],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "bdos-files/renamed_read_sequential",
+      "kind": "positive-regression",
+      "programSha256": "6d12a4f9cf7cc2dcde9099e46cb36307e26a4ef88fcd59556d173b9183bba29d",
+      "status": 0,
+      "steps": 653,
+      "stdout": {
+        "bytes": 30,
+        "sha256": "c76dbd24171236f1536e19b8bc3e8cffdbfe3d27a5c39a41adf54e1b771f36ba"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "files": [
+        {
+          "name": "A:RENAMED.BIN",
+          "bytes": 128,
+          "sha256": "471fb943aa23c511f6f72f8d1652d9c880cfa392ad80503120547703e56a2be5"
+        }
+      ],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "bdos-files/existing_read_sequential",
+      "kind": "positive-regression",
+      "programSha256": "1b786568c76f73437eb95bfabae14c264a298a3b103638e3fad3be5f80fe6ba3",
+      "status": 0,
+      "steps": 563,
+      "stdout": {
+        "bytes": 31,
+        "sha256": "dfd42aec70c49a94e08fe4ea65e5fbcecfa6043922fe30c6581083c33819e4c2"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "files": [
+        {
+          "name": "A:DATA.BIN",
+          "bytes": 128,
+          "sha256": "471fb943aa23c511f6f72f8d1652d9c880cfa392ad80503120547703e56a2be5"
+        }
+      ],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "bdos-files/missing_write_sequential",
+      "kind": "positive-regression",
+      "programSha256": "6a8da35ea67f36180f575309d149d90c77cf2814c3a42e9deb5ad44ea78a1227",
+      "status": 0,
+      "steps": 623,
+      "stdout": {
+        "bytes": 31,
+        "sha256": "49266aa63d422651b50686913d482f1302b1c80f5e22a6f5b4510624bc11e4e5"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "files": [],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "bdos-files/deleted_write_sequential",
+      "kind": "positive-regression",
+      "programSha256": "cdfade27425f51e1fb52c2b17f4d14c1e120c02f3db0ed7fa21aed3cd67d4143",
+      "status": 0,
+      "steps": 653,
+      "stdout": {
+        "bytes": 31,
+        "sha256": "e094b3e2e682a6171bf5a945bbe095944659897d84996ba977a8eb884b85627b"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "files": [],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "bdos-files/renamed_write_sequential",
+      "kind": "positive-regression",
+      "programSha256": "75da03f23fe71ff8293e0eb73bb1e79b6c9689d531396928649efcc209aa0277",
+      "status": 0,
+      "steps": 653,
+      "stdout": {
+        "bytes": 31,
+        "sha256": "543b33d89f8766343b55380e2d8586aa6d5b3556d015e22603eaa0b4e7713016"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "files": [
+        {
+          "name": "A:RENAMED.BIN",
+          "bytes": 128,
+          "sha256": "471fb943aa23c511f6f72f8d1652d9c880cfa392ad80503120547703e56a2be5"
+        }
+      ],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "bdos-files/existing_write_sequential",
+      "kind": "positive-regression",
+      "programSha256": "ab9dcc522713fa9221714011db370e9cad8116a2764187e8bf4d2130acbd899d",
+      "status": 0,
+      "steps": 563,
+      "stdout": {
+        "bytes": 32,
+        "sha256": "b9029b6751833de63ef84320532890ace8eeb4cd467ee7696dc58333959f77a0"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "files": [
+        {
+          "name": "A:DATA.BIN",
+          "bytes": 128,
+          "sha256": "075242a86f8db5a3bdc71282672aeddfdbec6175d576ca5e8249428fde0fc9ef"
+        }
+      ],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "bdos-files/missing_read_random",
+      "kind": "positive-regression",
+      "programSha256": "ecdeffb1a7b2460deeff952c305a662705199afc76fb2a5ff5c38dfcb20049f0",
+      "status": 0,
+      "steps": 623,
+      "stdout": {
+        "bytes": 26,
+        "sha256": "c791cf116195966eb000e8356168ddc48d726b530078e80fb633d45d1a2f734e"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "files": [],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "bdos-files/deleted_read_random",
+      "kind": "positive-regression",
+      "programSha256": "32ac553c15cf94a24cf68dc50320b04adca91ef8af831d84a397bceb35c674a3",
+      "status": 0,
+      "steps": 653,
+      "stdout": {
+        "bytes": 26,
+        "sha256": "c2c41442d2f7fceaaec781fcafbd433482e40f126dcefbbc8125455c3225b71c"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "files": [],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "bdos-files/renamed_read_random",
+      "kind": "positive-regression",
+      "programSha256": "f11eef165428840f3c0c743ccd1ff7b807818e4e8a6df04c1f9dcf745f1c643b",
+      "status": 0,
+      "steps": 653,
+      "stdout": {
+        "bytes": 26,
+        "sha256": "94df5edc24c53415ded4f9f3f74de287a5454a0d8546357a3bc969a344e47c48"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "files": [
+        {
+          "name": "A:RENAMED.BIN",
+          "bytes": 128,
+          "sha256": "471fb943aa23c511f6f72f8d1652d9c880cfa392ad80503120547703e56a2be5"
+        }
+      ],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "bdos-files/existing_read_random",
+      "kind": "positive-regression",
+      "programSha256": "adec56cde3497cdab68b901a92668050effb9538f0544aa5434b340e06987731",
+      "status": 0,
+      "steps": 563,
+      "stdout": {
+        "bytes": 27,
+        "sha256": "ed81f334fa1ca914c6b097aa2d52ad01f0e95336551d3efa465c7d6aa3765a9e"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "files": [
+        {
+          "name": "A:DATA.BIN",
+          "bytes": 128,
+          "sha256": "471fb943aa23c511f6f72f8d1652d9c880cfa392ad80503120547703e56a2be5"
+        }
+      ],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "bdos-files/missing_write_random",
+      "kind": "positive-regression",
+      "programSha256": "01944d3d0d17379b3dd1dace8e1b47895428c5c8c61fcc811eb702dffadedf0f",
+      "status": 0,
+      "steps": 623,
+      "stdout": {
+        "bytes": 27,
+        "sha256": "7c53275dcdab20a1c691555d0d76b97cee2d006974c81d31ac2487f68bbb74fa"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "files": [],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "bdos-files/deleted_write_random",
+      "kind": "positive-regression",
+      "programSha256": "660642dfc6a234f7c41e6ce2aec63232e34af775a11e944bbb843142b6178e2d",
+      "status": 0,
+      "steps": 653,
+      "stdout": {
+        "bytes": 27,
+        "sha256": "58b277bac0ba8492baac2e2ef9d84e42d11ee9af584325ffc992e07d080580ac"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "files": [],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "bdos-files/renamed_write_random",
+      "kind": "positive-regression",
+      "programSha256": "6c9b67f78166feacea382a053194cdb7877213ea8ab8ff72b5beb7fb027998e8",
+      "status": 0,
+      "steps": 653,
+      "stdout": {
+        "bytes": 27,
+        "sha256": "0f6c5acabdc3d829782642e459422e06f05524f1f79a72b69a6a54cee87a91d9"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "files": [
+        {
+          "name": "A:RENAMED.BIN",
+          "bytes": 128,
+          "sha256": "471fb943aa23c511f6f72f8d1652d9c880cfa392ad80503120547703e56a2be5"
+        }
+      ],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "bdos-files/existing_write_random",
+      "kind": "positive-regression",
+      "programSha256": "8076f0edde90121ccc3a5bfa1c473d7f25f947fb67e25cc6551e8440e27ed10b",
+      "status": 0,
+      "steps": 563,
+      "stdout": {
+        "bytes": 28,
+        "sha256": "2cba419e00140f1a1521856ff0ad55a201e077bd705bf86cbb52b48e0d342ad4"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "files": [
+        {
+          "name": "A:DATA.BIN",
+          "bytes": 256,
+          "sha256": "b53bd68ea85fbb9684ec8ac4be96303bbfe9100d229090a548751a9098b72454"
+        }
+      ],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "bdos-files/missing_length",
+      "kind": "positive-regression",
+      "programSha256": "b188987b93ec452e1f4b0876b1895babf9c7385998315da1dae30f8e6bb0faf1",
+      "status": 0,
+      "steps": 623,
+      "stdout": {
+        "bytes": 21,
+        "sha256": "eb0e91ff9a99ad86ffb828290f5762d92ee70be1027a71f1bbf758d4232f2891"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "files": [],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "bdos-files/deleted_length",
+      "kind": "positive-regression",
+      "programSha256": "e60f0df2217b02c88921e9dda35c22d5d2acc5106877920ed0be923367f7b03e",
+      "status": 0,
+      "steps": 653,
+      "stdout": {
+        "bytes": 21,
+        "sha256": "b6ebf299d644ff19cc1ad131f14d1ef8b3abb015088f7828e614530b8c76bfd4"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "files": [],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "bdos-files/renamed_length",
+      "kind": "positive-regression",
+      "programSha256": "b50d6f9ef2f4bf959a78dbf3fee6f02bbf02c7d04137bf1cf9c8f9d7e3ae46d0",
+      "status": 0,
+      "steps": 653,
+      "stdout": {
+        "bytes": 21,
+        "sha256": "b4e3fbfa6b3c9e901c3f34c53ef3a653397b3dd90d2df68321beefa16c3cc777"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "files": [
+        {
+          "name": "A:RENAMED.BIN",
+          "bytes": 128,
+          "sha256": "471fb943aa23c511f6f72f8d1652d9c880cfa392ad80503120547703e56a2be5"
+        }
+      ],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "bdos-files/existing_length",
+      "kind": "positive-regression",
+      "programSha256": "67527c6b4d5d6415507fe3cd785ef32c838fe463f6c88333a5fc8c693b728e8d",
+      "status": 0,
+      "steps": 555,
+      "stdout": {
+        "bytes": 22,
+        "sha256": "d2917c42a232b3d9be069ee3d18676a91ea31487d5b9d51e621578894e42fc2e"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "files": [
+        {
+          "name": "A:DATA.BIN",
+          "bytes": 128,
+          "sha256": "471fb943aa23c511f6f72f8d1652d9c880cfa392ad80503120547703e56a2be5"
+        }
+      ],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "bdos-files/missing_write_random_zero",
+      "kind": "positive-regression",
+      "programSha256": "5e66ad294e329d3f8f85e4bb6872487c2ae5f498890d9a778f638c46d06575fd",
+      "status": 0,
+      "steps": 623,
+      "stdout": {
+        "bytes": 32,
+        "sha256": "7118c7abc300b3612f9aff931c9da006e6ae9f7e9934f4404bb3b178ad6198d8"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "files": [],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "bdos-files/deleted_write_random_zero",
+      "kind": "positive-regression",
+      "programSha256": "9b09174ea9720b29d003fd693bfde8f90fae7ef9391feedc4cd4dcba8d7abf56",
+      "status": 0,
+      "steps": 653,
+      "stdout": {
+        "bytes": 32,
+        "sha256": "2d3841297c1b5a3650b209c2620946541c74cf9ac25821047d15414504ed5428"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "files": [],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "bdos-files/renamed_write_random_zero",
+      "kind": "positive-regression",
+      "programSha256": "1b7f281c9c7d0b6efcc8a32bf001cbaa32a8d3229f89b4058365808027a4b520",
+      "status": 0,
+      "steps": 653,
+      "stdout": {
+        "bytes": 32,
+        "sha256": "5caad3123e78540b88a19ead234c3e627ede003d23a35cb6061016be33ed4c33"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "files": [
+        {
+          "name": "A:RENAMED.BIN",
+          "bytes": 128,
+          "sha256": "471fb943aa23c511f6f72f8d1652d9c880cfa392ad80503120547703e56a2be5"
+        }
+      ],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "bdos-files/existing_write_random_zero",
+      "kind": "positive-regression",
+      "programSha256": "dc388ccf77c4bf532fb5e70726afd59c3659f6b0211bd44150574311687b0a25",
+      "status": 0,
+      "steps": 563,
+      "stdout": {
+        "bytes": 33,
+        "sha256": "55f26dfadc4d6b6476e5340062291e80b302f3f439a858e1eb341c141b161f1d"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "files": [
+        {
+          "name": "A:DATA.BIN",
+          "bytes": 256,
+          "sha256": "b53bd68ea85fbb9684ec8ac4be96303bbfe9100d229090a548751a9098b72454"
+        }
+      ],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "bdos-files/create_write_close",
+      "kind": "positive-regression",
+      "programSha256": "f6d6aaa476cf498487a8baf636d2c5196b4027edff7c167f1ca2cca0892035ce",
+      "status": 0,
+      "steps": 194,
+      "stdout": {
+        "bytes": 25,
+        "sha256": "419340306cd345de728a70fb19eea0d743b1c05b7b03a72235405ddfe78710db"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "files": [
+        {
+          "name": "A:DATA.BIN",
+          "bytes": 128,
+          "sha256": "075242a86f8db5a3bdc71282672aeddfdbec6175d576ca5e8249428fde0fc9ef"
+        }
+      ],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "memory/fcb_end_15",
+      "kind": "expected-error-regression",
+      "programSha256": "cfa7fd70adf22601e261ca947cf58fa8cf7dc465282f03c80105671249310090",
+      "status": 1,
+      "steps": 19,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 45,
+        "sha256": "ef4c2e9da31118fd924114d4f5aac49ebb97c5ccdc21691b82185be3d6b65642"
+      },
+      "files": [],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "memory/fcb_end_16",
+      "kind": "expected-error-regression",
+      "programSha256": "72cd10ba0eb281a915ce31dbdbabc5ccb6357cd185860aea35265797fd56556a",
+      "status": 1,
+      "steps": 19,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 45,
+        "sha256": "ef4c2e9da31118fd924114d4f5aac49ebb97c5ccdc21691b82185be3d6b65642"
+      },
+      "files": [],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "memory/fcb_end_19",
+      "kind": "expected-error-regression",
+      "programSha256": "509f2819f1ebd8d3d49b306addb643d288683f9c830ddcbe0833567c97b16cf9",
+      "status": 1,
+      "steps": 19,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 45,
+        "sha256": "ef4c2e9da31118fd924114d4f5aac49ebb97c5ccdc21691b82185be3d6b65642"
+      },
+      "files": [],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "memory/fcb_end_20",
+      "kind": "expected-error-regression",
+      "programSha256": "42b82f62f55d2db952f4dc1e71374fbccd750ba3de0a31de9fad856dcb1b16f9",
+      "status": 1,
+      "steps": 19,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 45,
+        "sha256": "ef4c2e9da31118fd924114d4f5aac49ebb97c5ccdc21691b82185be3d6b65642"
+      },
+      "files": [],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "memory/fcb_end_21",
+      "kind": "expected-error-regression",
+      "programSha256": "6736e0758f3c15966271e9876fb73c2d55abe158b4123c0a18c8a81bf4954dd7",
+      "status": 1,
+      "steps": 19,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 45,
+        "sha256": "ef4c2e9da31118fd924114d4f5aac49ebb97c5ccdc21691b82185be3d6b65642"
+      },
+      "files": [],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "memory/fcb_end_22",
+      "kind": "expected-error-regression",
+      "programSha256": "1673db4971a99dac442b509b07cb8d05e3e5ac2b9d42d6799875b621f23e1939",
+      "status": 1,
+      "steps": 19,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 45,
+        "sha256": "ef4c2e9da31118fd924114d4f5aac49ebb97c5ccdc21691b82185be3d6b65642"
+      },
+      "files": [],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "memory/fcb_end_33",
+      "kind": "expected-error-regression",
+      "programSha256": "a6129211d167663284dea3ae22eac4c9bb8b2f1dfb8dd43e68279b46a4941f49",
+      "status": 1,
+      "steps": 19,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 45,
+        "sha256": "ef4c2e9da31118fd924114d4f5aac49ebb97c5ccdc21691b82185be3d6b65642"
+      },
+      "files": [],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "memory/fcb_end_34",
+      "kind": "expected-error-regression",
+      "programSha256": "02c7ca721e3bf9a87312491cc918a82d2395e69d2c0b1f2319dd107a76b7f898",
+      "status": 1,
+      "steps": 19,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 45,
+        "sha256": "ef4c2e9da31118fd924114d4f5aac49ebb97c5ccdc21691b82185be3d6b65642"
+      },
+      "files": [],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "memory/fcb_end_35",
+      "kind": "expected-error-regression",
+      "programSha256": "5f6be5811f67daaa3df8783be9b8aa468dc77fa5def0afac239a64fbef089822",
+      "status": 1,
+      "steps": 19,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 45,
+        "sha256": "ef4c2e9da31118fd924114d4f5aac49ebb97c5ccdc21691b82185be3d6b65642"
+      },
+      "files": [],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "memory/fcb_end_40",
+      "kind": "expected-error-regression",
+      "programSha256": "65f549931e09b1ce544827036074015dc58981ad737c6e18bd4650c1c9d28d8a",
+      "status": 1,
+      "steps": 19,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 45,
+        "sha256": "ef4c2e9da31118fd924114d4f5aac49ebb97c5ccdc21691b82185be3d6b65642"
+      },
+      "files": [],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "memory/rename_end",
+      "kind": "expected-error-regression",
+      "programSha256": "5e3460682aab72d00bc6294b6539ee76841f93f445541422d7e937f3be89d4e1",
+      "status": 1,
+      "steps": 19,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 52,
+        "sha256": "4150fde44d979672a89cc763a6372aacfe6f4c61c8184bbd9a3c92bc31fd2f68"
+      },
+      "files": [],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "memory/rename_does_not_wrap",
+      "kind": "expected-error-regression",
+      "programSha256": "271ee126c3fd2b595a250acd122a236cfbdb0d70b398ade0ae441d86494b164f",
+      "status": 1,
+      "steps": 19,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 52,
+        "sha256": "4150fde44d979672a89cc763a6372aacfe6f4c61c8184bbd9a3c92bc31fd2f68"
+      },
+      "files": [],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "memory/console_header_end",
+      "kind": "expected-error-regression",
+      "programSha256": "4f59a7c7f421d9d5f615f6d49f8640976d4f6a5457a19cce4c89a745bca41651",
+      "status": 1,
+      "steps": 19,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 55,
+        "sha256": "9ae113b00bb7a09c5807783244f1f17f16532c73c2345a6daeb2816b7faddabc"
+      },
+      "files": [],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "memory/console_payload_end",
+      "kind": "expected-error-regression",
+      "programSha256": "f81641fd8978f7a86f719fc95f5d66c2eae467548358d72e2e818700bf7d9c06",
+      "status": 1,
+      "steps": 21,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 55,
+        "sha256": "9ae113b00bb7a09c5807783244f1f17f16532c73c2345a6daeb2816b7faddabc"
+      },
+      "files": [],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "memory/record_dma_end_20",
+      "kind": "expected-error-regression",
+      "programSha256": "7838dbf6a360d042f15855cea48167b1c68d6eec721dc550dcdccead400c3253",
+      "status": 1,
+      "steps": 26,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 52,
+        "sha256": "9f8d377148a354bb1e9fcdef0454333679d6632e4855bb340addb28f1ecd1de3"
+      },
+      "files": [
+        {
+          "name": "A:DATA.BIN",
+          "bytes": 128,
+          "sha256": "471fb943aa23c511f6f72f8d1652d9c880cfa392ad80503120547703e56a2be5"
+        }
+      ],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "memory/record_dma_end_21",
+      "kind": "expected-error-regression",
+      "programSha256": "c716f9b23f5fa5e1b88df278abaa0b6345349adcf33f831860f3bb9a743d6438",
+      "status": 1,
+      "steps": 26,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 52,
+        "sha256": "9f8d377148a354bb1e9fcdef0454333679d6632e4855bb340addb28f1ecd1de3"
+      },
+      "files": [
+        {
+          "name": "A:DATA.BIN",
+          "bytes": 128,
+          "sha256": "471fb943aa23c511f6f72f8d1652d9c880cfa392ad80503120547703e56a2be5"
+        }
+      ],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "memory/record_dma_end_33",
+      "kind": "expected-error-regression",
+      "programSha256": "5926d00f1534ce9caa018be567f9eaddda3e10a266e811f0d070632c4766dd82",
+      "status": 1,
+      "steps": 26,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 52,
+        "sha256": "9f8d377148a354bb1e9fcdef0454333679d6632e4855bb340addb28f1ecd1de3"
+      },
+      "files": [
+        {
+          "name": "A:DATA.BIN",
+          "bytes": 128,
+          "sha256": "471fb943aa23c511f6f72f8d1652d9c880cfa392ad80503120547703e56a2be5"
+        }
+      ],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "memory/record_dma_end_34",
+      "kind": "expected-error-regression",
+      "programSha256": "5b98f1822bc0639970a1a6de6df61eacfbe136afb4808bb417ebd85fbac1af92",
+      "status": 1,
+      "steps": 26,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 52,
+        "sha256": "9f8d377148a354bb1e9fcdef0454333679d6632e4855bb340addb28f1ecd1de3"
+      },
+      "files": [
+        {
+          "name": "A:DATA.BIN",
+          "bytes": 128,
+          "sha256": "471fb943aa23c511f6f72f8d1652d9c880cfa392ad80503120547703e56a2be5"
+        }
+      ],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "memory/record_dma_end_40",
+      "kind": "expected-error-regression",
+      "programSha256": "69627de531e3d6d664990ac0637b51a93dbcb123787b813032cea56c1b2f9f2d",
+      "status": 1,
+      "steps": 26,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 52,
+        "sha256": "9f8d377148a354bb1e9fcdef0454333679d6632e4855bb340addb28f1ecd1de3"
+      },
+      "files": [
+        {
+          "name": "A:DATA.BIN",
+          "bytes": 128,
+          "sha256": "471fb943aa23c511f6f72f8d1652d9c880cfa392ad80503120547703e56a2be5"
+        }
+      ],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "memory/directory_dma_end",
+      "kind": "expected-error-regression",
+      "programSha256": "4d02cadc82e7f22be173135a30e6cfbd604e058f8ecf30551f160a8d8edd0587",
+      "status": 1,
+      "steps": 26,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 55,
+        "sha256": "e6da99eccf5d9f535183cef729ab97e5270d4af154a8bf9c652378a17cdebfc9"
+      },
+      "files": [],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "memory/unterminated_string",
+      "kind": "expected-error-regression",
+      "programSha256": "70d291500d54f5b7bb0f5412601f7a8f00e77fd79e5675716c191577dbd50fdd",
+      "status": 1,
+      "steps": 19,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 40,
+        "sha256": "e601849ea102878e4963460e88b9e28c04bdd0c636e08d2f953ad569598711eb"
+      },
+      "files": [],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "memory/wrapped_terminated_string",
+      "kind": "positive-regression",
+      "programSha256": "0d3c7e6d015f80aeed89f4621d95288a7d055aff0139f7542015bec8c9aaa1d7",
+      "status": 0,
+      "steps": 26,
+      "stdout": {
+        "bytes": 1,
+        "sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "files": [],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "memory/fcb_exact_end",
+      "kind": "positive-regression",
+      "programSha256": "09666b498d5eafd8e5ad3a514ce6befa40e297b2e33a260fca63291d8bd21e17",
+      "status": 0,
+      "steps": 118,
+      "stdout": {
+        "bytes": 20,
+        "sha256": "d8986b0f7d6f662e644e54b75afab85a99d89f56135f5e38f1f405207e05bdd1"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "files": [
+        {
+          "name": "A:DATA.BIN",
+          "bytes": 128,
+          "sha256": "471fb943aa23c511f6f72f8d1652d9c880cfa392ad80503120547703e56a2be5"
+        }
+      ],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "memory/record_dma_exact_end",
+      "kind": "positive-regression",
+      "programSha256": "296e7d8ed2e5a9350b47c272d3da5eec5c2ed42a98b6cbdb85f60d3381d06e74",
+      "status": 0,
+      "steps": 455,
+      "stdout": {
+        "bytes": 27,
+        "sha256": "19060bfb9e5527135f31f47d2372d0ef2681933dcafd100fc8321201c2e99f02"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "files": [
+        {
+          "name": "A:DATA.BIN",
+          "bytes": 128,
+          "sha256": "471fb943aa23c511f6f72f8d1652d9c880cfa392ad80503120547703e56a2be5"
+        }
+      ],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "memory/console_exact_end",
+      "kind": "positive-regression",
+      "programSha256": "2c06c2d4313fc9ee7bdf23f3643e21110fa1e2868fdeb7d749ab1ea8a28834e4",
+      "status": 0,
+      "steps": 52,
+      "stdout": {
+        "bytes": 24,
+        "sha256": "14ed7043fa6d1b08c537b526c271894a32b0c5193de50dd1b1b8996e56305c74"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "files": [],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    },
+    {
+      "id": "memory/rename_exact_end",
+      "kind": "positive-regression",
+      "programSha256": "96a5514ae06db216a3ef687a691768df1237df882e81f95e12f4873cbd1c2628",
+      "status": 0,
+      "steps": 102,
+      "stdout": {
+        "bytes": 23,
+        "sha256": "f847b8845a3938d864a3ea8f4c6eebf5caab311375350e8929266097e6540848"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "files": [
+        {
+          "name": "A:RENAMED.BIN",
+          "bytes": 128,
+          "sha256": "471fb943aa23c511f6f72f8d1652d9c880cfa392ad80503120547703e56a2be5"
+        }
+      ],
+      "oraclePassed": true,
+      "oracleMismatches": [],
+      "nativeReferenceMatches": true,
+      "expectedVerdictMatches": true
+    }
+  ],
+  "manifest": {
+    "bytes": 229762,
+    "sha256": "a7a993ff08bc31da6e9d0f96d4dac0840d818c6fafe40616680e6ed5b88b46cd"
+  },
+  "environment": {
+    "runtime": "Node",
+    "version": "v22.23.5",
+    "platform": "win32",
+    "architecture": "x64"
+  }
+}
