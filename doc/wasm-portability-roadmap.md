@@ -6,6 +6,13 @@ explicitly changed with implementation and qualification evidence. A task's
 presence here does not claim that its feature works. Existing completed
 W1-W4 CP/M work remains recorded in PLAN.md.
 
+The [30 November execution checkpoint](../PLAN.md#execution-checkpoint-30-november-2026)
+tracks the scoped P01/P03/A01/P04/D02/D01 review branches and their precise
+remaining gates. Their implementations are in progress; the task cards
+below retain the complete acceptance contracts. See the
+[execution report](../reports/plan-execution-20261130/README.md) before
+starting overlapping work.
+
 ## Start here
 
 Choose one ready task from the PLAN index. P01 and A01 are the first

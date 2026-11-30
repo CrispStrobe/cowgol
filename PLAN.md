@@ -6,9 +6,12 @@ The [implementation roadmap](doc/wasm-portability-roadmap.md) supplies each
 task's owner/scope, prerequisites, exact code entry points and definition of
 done. Read its shared handoff and qualification requirements before starting.
 
-Current planning baseline: Cowgol `main` and `master` were both
-`afec6f7bf131691471fc5cc7523dd03a577d62b3`. Recheck remote heads and open PRs
-before edits; preserve later changes. Target contracts remain in
+The planning baseline had Cowgol `main` and `master` at
+`afec6f7bf131691471fc5cc7523dd03a577d62b3`. Execution began from `main`
+`5b250ab9897d8f7a64826d6c5238e4e8afc2e3e7`, including merged PR #21;
+the existing default branch `master` still pointed to the earlier baseline.
+Recheck remote heads and open PRs before edits; preserve later changes.
+Target contracts remain in
 [the catalog](doc/brickwright-targets.json), with the evidence policy in
 [qualification.md](doc/qualification.md).
 
@@ -35,9 +38,34 @@ qualified replacements; a documented retention decision remains possible.
 
 Start implementation with **P01** (corrected BIOS in routine CI) and **A01**
 (owned 8080 assembler correctness). **D01**, **D02** inventory and **P03**
-can proceed independently. Every task below is **OPEN** until its own
-implementation and exact evidence are recorded. W1-W4 below are historical
-completed work, not new open tasks.
+can proceed independently. Every task below remains **OPEN** or **IN
+PROGRESS** until its own implementation, integration and exact acceptance
+evidence are recorded. W1-W4 below are historical completed work, not new
+open tasks.
+
+## Execution checkpoint: 30 November 2026
+
+Recent PRs and all 84 remote branches were reconciled before editing. The
+three recent non-ancestor checkpoint branches were already superseded by
+reviewed changes on main; the 14 other non-ancestor branches are historical
+experiments retained without importing them indiscriminately. The
+[execution report](reports/plan-execution-20261130/README.md) records the
+audit, public source identities, acceptance gates and integration order.
+
+| Task | Saved work | Status and remaining gate |
+| --- | --- | --- |
+| P01 | [PR #22](https://github.com/CrispStrobe/cowgol/pull/22): corrected routine BIOS pin and regression | IN PROGRESS; local Node and three-engine package qualification passed; hosted compiler/board portability matrix pending |
+| P03 | [PR #23](https://github.com/CrispStrobe/cowgol/pull/23): stable generators and original-source comparison | IN PROGRESS; local fixed point and two clean packages match; hosted Linux passed, macOS exposed a Lua 5.5 compatibility defect under repair |
+| A01 | [PR #24](https://github.com/CrispStrobe/cowgol/pull/24): assembler operands, expressions, metadata and failure preservation | IN PROGRESS; 27 focused controls and 230 selected native executions pass; fresh public package and hosted gates pending; temporarily stacked on P03 |
+| P04 | [PR #25](https://github.com/CrispStrobe/cowgol/pull/25): bounded output and managed worker lifecycle | IN PROGRESS; fresh packaged payload passes Node 22 and three browser engines; hosted operating-system matrix pending |
+| D02 | [PR #26](https://github.com/CrispStrobe/cowgol/pull/26): isolated core/bootstrap first increment | IN PROGRESS; isolated-core and full native hosted checks passed; selected-target/reference-package boundaries remain separate open increments |
+| D01 | [PR #27](https://github.com/CrispStrobe/cowgol/pull/27): exact provenance inventory and required notices | IN PROGRESS; historical inventory reproduced and additive repair saved; clean package reconstruction and review underway |
+
+These statuses describe saved review branches. They do not claim that the
+implementations are already integrated on main, that queued/skipped jobs
+passed, or that the remaining roadmap is complete. Keep A02/A03 and P02
+behind their stated package/consumer prerequisites; D03 consumes the exact
+D01 disposition instead of inferring permission from the repository license.
 
 ## Task index
 
