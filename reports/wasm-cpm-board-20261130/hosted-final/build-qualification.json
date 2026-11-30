@@ -1,0 +1,238 @@
+{
+  "schema": 1,
+  "repository": "CrispStrobe/cowgol",
+  "pull_request": 19,
+  "run_id": 46464496945,
+  "run_url": "https://github.com/CrispStrobe/cowgol/actions/runs/46464496945",
+  "observed_at_utc": "2026-11-30 16:53:38 UTC",
+  "reviewed_head": "86bf43a2efd06e97a4079f026a7efcdb86d918bd",
+  "built_checkout": "002bf23bf479f71b4546cbb45c25908937eb5a21",
+  "reviewed_tree": "4f788099470507f72baf33abd1bc538480e3b395",
+  "built_tree": "4f788099470507f72baf33abd1bc538480e3b395",
+  "trees_identical": true,
+  "built_checkout_parents": [
+    "8c3ed56281715b31a2623ff9b67124c88010c80c",
+    "86bf43a2efd06e97a4079f026a7efcdb86d918bd"
+  ],
+  "pinned_board_commit": "15cabf4d54bc55e0aaa4fa58eaf7e4d15d0063dc",
+  "fresh_build_job": {
+    "id": 142009356952,
+    "name": "Fresh compiler build and native COM comparison",
+    "status": "completed",
+    "conclusion": "success",
+    "started_at": "2026-11-30T16:50:53Z",
+    "completed_at": "2026-11-30T16:53:09Z",
+    "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46464496945/job/142009356952",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/setup-node@v4",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Install native tools and pinned Emscripten",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Build the native compiler stages and portable package",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Independently reconstruct every payload from the prepared sources",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Check host boundaries and publication failure preservation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Build independent native references and execute freshly compiled COMs",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/upload-artifact@v4",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/upload-artifact@v4",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/upload-artifact@v4",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Post Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Post Run actions/setup-node@v4",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "qualification": {
+    "byte_identical_reconstructed_payloads": 23,
+    "python_test_groups": [
+      6,
+      4
+    ],
+    "host_boundary_tests_passed": 38,
+    "native_reference_programs": 16,
+    "node_main_runs": 19,
+    "node_worker_runs": 19,
+    "main_worker_receipts_equal": true,
+    "parent_responsive": true,
+    "guest_entered_loop": true,
+    "worker_terminated": true,
+    "fresh_worker_passed": true,
+    "host_exit_code_preserved": true
+  },
+  "log_excerpts": [
+    "2026-11-30T16:52:17.3687978Z   \"sourceCommit\": \"002bf23bf479f71b4546cbb45c25908937eb5a21\",",
+    "2026-11-30T16:52:29.8940273Z {\"byteIdenticalPayloads\": 23}",
+    "2026-11-30T16:52:36.9733376Z Ran 6 tests in 6.962s",
+    "2026-11-30T16:52:37.8212384Z Ran 4 tests in 0.782s",
+    "2026-11-30T16:52:38.1778784Z # tests 38",
+    "2026-11-30T16:52:38.1779139Z # pass 38",
+    "2026-11-30T16:52:38.1779313Z # fail 0",
+    "2026-11-30T16:52:54.8487679Z {\"manifest\": \"/home/runner/work/cowgol/cowgol/.obj/cpm-wasm-native/manifest.json\", \"nativePrograms\": 16, \"sourceCommit\": \"002bf23bf479f71b4546cbb45c25908937eb5a21\", \"boardCommit\": \"15cabf4d54bc55e0aaa4fa58eaf7e4d15d0063dc\"}",
+    "2026-11-30T16:52:59.9943769Z   \"mainRuns\": 19,",
+    "2026-11-30T16:52:59.9944169Z   \"workerRuns\": 19,",
+    "2026-11-30T16:52:59.9944642Z   \"mainWorkerReceiptsEqual\": true,",
+    "2026-11-30T16:52:59.9945183Z   \"parentResponsive\": true,",
+    "2026-11-30T16:52:59.9946080Z   \"guestEnteredLoop\": true,",
+    "2026-11-30T16:52:59.9946539Z   \"workerTerminated\": true,",
+    "2026-11-30T16:52:59.9947031Z   \"freshWorkerPassed\": true,",
+    "2026-11-30T16:52:59.9947504Z   \"hostExitCodePreserved\": true"
+  ],
+  "artifacts": [
+    {
+      "id": 15402070473,
+      "name": "cowgol-cpm-wasm-tools",
+      "size_in_bytes": 860589,
+      "digest": "sha256:40814bd7bcc7506ab975dbefda1569e2d84c50fb2fb02b0a5f558e9eb95abb67",
+      "expired": false,
+      "created_at": "2026-11-30T16:53:01Z",
+      "expires_at": "2027-02-28T16:39:57Z",
+      "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15402070473",
+      "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15402070473/zip"
+    },
+    {
+      "id": 15400429690,
+      "name": "cowgol-cpm-fresh-node-receipt",
+      "size_in_bytes": 4903,
+      "digest": "sha256:c9cb80ab8c4c4b7eb86fa6f44ca9fcaef7649d94fe22536772ff961d4f6bf9de",
+      "expired": false,
+      "created_at": "2026-11-30T16:53:04Z",
+      "expires_at": "2027-02-28T16:39:57Z",
+      "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15400429690",
+      "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15400429690/zip"
+    },
+    {
+      "id": 15399749945,
+      "name": "cowgol-cpm-native-references",
+      "size_in_bytes": 13129,
+      "digest": "sha256:8d5aa279741fd40dd74479922d4efe6cf97f2e49c3f610350375a4e75229386a",
+      "expired": false,
+      "created_at": "2026-11-30T16:53:03Z",
+      "expires_at": "2027-02-28T16:39:57Z",
+      "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15399749945",
+      "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15399749945/zip"
+    }
+  ],
+  "notes": [
+    "The CI runner checked out GitHub's synthetic PR merge commit. The Git trees of the reviewed source head and actual CI checkout are identical.",
+    "The fresh-build job includes actual Linux Node main/worker execution; the six downstream consumers have separate job statuses.",
+    "Artifact digests are reported by GitHub. This audit has not downloaded and locally rehashed those archives."
+  ],
+  "harness_changes_since_initial": {
+    "base": "c3596135d1101702d0e84d66d3a17be516199343",
+    "head": "86bf43a2efd06e97a4079f026a7efcdb86d918bd",
+    "status": "ahead",
+    "ahead_by": 1,
+    "files": [
+      {
+        "filename": ".github/workflows/wasm-cpm-board.yml",
+        "status": "modified",
+        "additions": 3,
+        "deletions": 0,
+        "patch": "@@ -150,6 +150,9 @@ jobs:\n     steps:\n       - name: Preserve source bytes when verifying cross-platform hashes\n         run: git config --global core.autocrlf false\n+      - name: Allow long source paths on Windows\n+        if: runner.os == 'Windows'\n+        run: git config --global core.longpaths true\n       - uses: actions/checkout@v4\n       - uses: actions/checkout@v4\n         with:"
+      },
+      {
+        "filename": "tests/cpm-wasm/test_compiler_host.mjs",
+        "status": "modified",
+        "additions": 3,
+        "deletions": 2,
+        "patch": "@@ -2,13 +2,14 @@\n // qualification lives alongside this file and exercises the built WASM tools.\n import assert from 'node:assert/strict';\n import { after, beforeEach, test } from 'node:test';\n-import { copyFile, mkdtemp, rm, writeFile } from 'node:fs/promises';\n+import { copyFile, mkdtemp, realpath, rm, writeFile } from 'node:fs/promises';\n import { tmpdir } from 'node:os';\n import path from 'node:path';\n import { fileURLToPath, pathToFileURL } from 'node:url';\n \n const tools = ['cowfe-16bit', 'cowbe-z80', 'cowbe-8080', 'cowlink-ncpmz', 'cowlink-ncpm', 'zmac'];\n-const temporary = await mkdtemp(path.join(tmpdir(), 'cowgol-cpm-host-test-'));\n+// Node resolves module symlinks; expected fixture URLs must use the same path.\n+const temporary = await realpath(await mkdtemp(path.join(tmpdir(), 'cowgol-cpm-host-test-')));\n after(() => rm(temporary, { recursive: true, force: true }));\n await copyFile(new URL('../../rt/cpm-wasm/compiler-host.mjs', import.meta.url), path.join(temporary, 'compiler-host.mjs'));\n // Each real static import is replaced in a temporary copy, not in the source"
+      }
+    ]
+  },
+  "full_native_build": {
+    "job_id": 142009356442,
+    "tasks_completed": 8698,
+    "log_excerpts": [
+      "2026-11-30T16:50:37.8449574Z [8698/8698] TEST-NATIVE-EXECUTION tests/+native-execution",
+      "2026-11-30T16:50:37.8455747Z Ran 7 tests in 46.822s",
+      "2026-11-30T16:50:38.1115827Z Ran 6 tests in 0.221s",
+      "2026-11-30T16:50:38.3657029Z Ran 26 tests in 0.200s",
+      "2026-11-30T16:50:38.6869547Z Ran 2 tests in 0.280s",
+      "2026-11-30T16:50:45.7569266Z Ran 3 tests in 7.025s"
+    ]
+  }
+}

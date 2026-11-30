@@ -1,0 +1,24 @@
+{
+  "kind": "authored-cpm-bios-vector-witness",
+  "boardRoot": "/tmp/bw-board-cpm-vector-9524347e1126",
+  "comSha256": "eceda63ce35c8e6ba02949d144bda61b3d6477434f1d48022bdeab7f0495fcce",
+  "biosSha256": "d12f911854cb093aaf396b90d53590043ccae7fde42db34472890e908cc6c2ec",
+  "expectedProgramStdout": [
+    81
+  ],
+  "completed": true,
+  "reason": "warm-boot",
+  "stdout": [
+    81
+  ],
+  "steps": 38201,
+  "inputConsumed": 1,
+  "start": {
+    "pageZeroVector": 64003,
+    "biosWbootTable": 64003,
+    "actualWbootImplementation": 64070,
+    "derivedConin": 64009,
+    "derivedConout": 64012
+  },
+  "finalPc": 64009
+}

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "kind": "cpm-bios-vector-repair",
+  "baseCommit": "7984c6a42fc804de356027f5a4caa2cbb11b993f",
+  "assembler": "Pasmo0.5.3",
+  "authoredFixtureSha256": "eceda63ce35c8e6ba02949d144bda61b3d6477434f1d48022bdeab7f0495fcce",
+  "regressionSha256": "bcbb51fc153f8693d5a7c5df5680b86b07ab1e0200acb8a29a322ee5a727357f",
+  "roms": [
+    {
+      "path": "bios.bin",
+      "bytes": 527,
+      "originalSha256": "44bfc5d4425c6715e4d47f147b88e50ecd1cc1d6156e89fc5d92d1cc8e7841d5",
+      "candidateSha256": "d12f911854cb093aaf396b90d53590043ccae7fde42db34472890e908cc6c2ec",
+      "changes": [
+        {
+          "offset": 137,
+          "old": 70,
+          "new": 3
+        }
+      ]
+    },
+    {
+      "path": "bios-vdp.bin",
+      "bytes": 1531,
+      "originalSha256": "e4f433764e5ce62615c16994c584c5c3a24cd8ddac7eaa830e9265973fab9b61",
+      "candidateSha256": "1df1a087e92b82c960a9ff41f6f96da0058c80f27c9d712c55d4bbd9daddd072",
+      "changes": [
+        {
+          "offset": 140,
+          "old": 73,
+          "new": 3
+        }
+      ]
+    }
+  ],
+  "negative": {
+    "mutation": "Restore original page-zero LD HL operand independently in both candidate BIOS variants",
+    "tests": 4,
+    "failed": 4,
+    "expectedFailure": true,
+    "exitCode": 1
+  },
+  "positive": {
+    "tests": 8,
+    "passed": 8,
+    "skipped": 0,
+    "command": "node --test test/cpm-bios-vectors.test.mjs test/cpm-system.test.mjs test/cpm-vdp-console.test.mjs"
+  }
+}

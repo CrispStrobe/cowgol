@@ -1,0 +1,16 @@
+{
+  "command": [
+    "node",
+    "--test",
+    "tests/cpm-wasm/test_compiler_host.mjs",
+    "tests/cpm-wasm/test_board_host.mjs"
+  ],
+  "cwd": "/tmp/cowgol-bw-vector-final-supplemental-9524347e1126/source",
+  "environment": {
+    "BW_BOARD_ROOT": "/tmp/bw-board-cpm-vector-9524347e1126"
+  },
+  "startedAt": "2026-11-30T16:55:27.807047+00:00",
+  "completedAt": "2026-11-30T16:55:28.926664+00:00",
+  "exitCode": 0,
+  "log": "unit.log"
+}

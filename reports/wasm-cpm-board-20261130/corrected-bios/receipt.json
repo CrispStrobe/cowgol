@@ -1,0 +1,282 @@
+{
+  "schemaVersion": 1,
+  "kind": "supplemental-bw-bios-final-package-integration",
+  "qualificationScope": "Unchanged final hosted Cowgol compiler package with published BW BIOS candidate; no consumer pin adoption.",
+  "sourceCommit": "002bf23bf479f71b4546cbb45c25908937eb5a21",
+  "sourceTree": "4f788099470507f72baf33abd1bc538480e3b395",
+  "sameTreeAsRevision": "86bf43a2",
+  "bundlePath": "/tmp/cowgol-fixed-hosted-artifacts-9524347e1126/cowgol-cpm-wasm-tools",
+  "bundleManifest": {
+    "bytes": 130739,
+    "sha256": "88bdf9f756c7e052c181054339ea36f536c7d4f70ede577c2b994925819b0435"
+  },
+  "originalNativeReferencePath": "/tmp/cowgol-fixed-hosted-artifacts-9524347e1126/cowgol-cpm-native-references",
+  "nativeReferencesReused": true,
+  "nativeReferencesFreshlyCompiled": false,
+  "manifestChanges": [
+    "board.commit",
+    "board.files"
+  ],
+  "originalBoardCommit": "15cabf4d54bc55e0aaa4fa58eaf7e4d15d0063dc",
+  "candidateBoardCommit": "23eba2a2252d7ef0dc6c35ced0c22e7df38d9121",
+  "boardTrackedFilesClean": true,
+  "sourceHelper": {
+    "path": "tests/cpm-wasm/prepare-native.py",
+    "bytes": 4951,
+    "sha256": "39bbd976bc2c4b7b097d68d504b97fe67daae9e8d4dece9c9051993a9b404f51"
+  },
+  "boardClosureFiles": 17,
+  "originalManifest": {
+    "bytes": 14325,
+    "sha256": "8fb267ebeeb7f572ac12408781f24fc38837709e45474515d01e1a82ab4921fb"
+  },
+  "updatedManifest": {
+    "bytes": 14325,
+    "sha256": "e9fddab6de99e1fa0cd2ed0c4203553f0f531f11771a17af2f54d0162484315b"
+  },
+  "unchangedComImages": 16,
+  "comImages": [
+    {
+      "path": "cpm8080-arguments-and-input.com",
+      "bytes": 287,
+      "sha256": "6ce4358a9c3b0c37618de99779c73d564ce2f45a24f7c098999780fed64bf971"
+    },
+    {
+      "path": "cpm8080-case-boundaries.com",
+      "bytes": 1072,
+      "sha256": "b44b184e43ac13caeec0b6f137d0a24b4e1b625c855353404354e4bb65edc6b7"
+    },
+    {
+      "path": "cpm8080-disk-roundtrip.com",
+      "bytes": 1139,
+      "sha256": "156114807e8cb82a3365f1dbfb6a9aa4eab0187ee6ee5305a79407568ca3e46d"
+    },
+    {
+      "path": "cpm8080-embedded-console.com",
+      "bytes": 1059,
+      "sha256": "3ca112402dd509045579c47069b08c175401798b2e34de5fcf661f8056420e1a"
+    },
+    {
+      "path": "cpm8080-entered-loop.com",
+      "bytes": 123,
+      "sha256": "6275d8a3e26e66c2d317028ec4886f806e7447303a5414878ee1eb745ed6da67"
+    },
+    {
+      "path": "cpm8080-ordered-includes.com",
+      "bytes": 515,
+      "sha256": "6d3f32d75eba7d7d847efced737f3eb6aff599341dc1983eed14ce8b9df46137"
+    },
+    {
+      "path": "cpm8080-prompt-is-program-text.com",
+      "bytes": 105,
+      "sha256": "89023e7dad8805b555638151a5ed9e37c3e07dcf46569097dbf889644a1311e1"
+    },
+    {
+      "path": "cpm8080-source-local-includes.com",
+      "bytes": 515,
+      "sha256": "12d2aa0048aaa16aa4a9de0e0698f416195991685630933edf3447492efeed96"
+    },
+    {
+      "path": "cpmz80-arguments-and-input.com",
+      "bytes": 277,
+      "sha256": "1470909bd2c95e477df38952e338840dda3e320feeae4e312dd1eaf353569a1a"
+    },
+    {
+      "path": "cpmz80-case-boundaries.com",
+      "bytes": 1077,
+      "sha256": "4de24af324d9abf8f6427f5f625c90ad62f79e3893ee76be89be123ab1bc7ea3"
+    },
+    {
+      "path": "cpmz80-disk-roundtrip.com",
+      "bytes": 1103,
+      "sha256": "fd5a0fc5f7f8b73d16e4bc141acc97c62600520d0fdffe3ab192352e614f3b3e"
+    },
+    {
+      "path": "cpmz80-embedded-console.com",
+      "bytes": 905,
+      "sha256": "62e2682d3b3d9225585eecda7370b21593d2dfcaea037a702ccc2c37d702309b"
+    },
+    {
+      "path": "cpmz80-entered-loop.com",
+      "bytes": 118,
+      "sha256": "c607a016d04d079f15dc377c32792d7298f01dcc568346774c170c8f7d6f5601"
+    },
+    {
+      "path": "cpmz80-ordered-includes.com",
+      "bytes": 391,
+      "sha256": "c65aa9185b6498e8448c2557fced405c563f42e144b448072ef67eb9e10ced31"
+    },
+    {
+      "path": "cpmz80-prompt-is-program-text.com",
+      "bytes": 102,
+      "sha256": "07b1f5b7017ebf7a4907774d1a001ca92504416a669b5861c147790e515aef87"
+    },
+    {
+      "path": "cpmz80-source-local-includes.com",
+      "bytes": 391,
+      "sha256": "7653ec32712606d548a75a6c7b59c97aeb8697978ba632c2efd0a59df13e4ef1"
+    }
+  ],
+  "completedAt": "2026-11-30T16:56:44.260626+00:00",
+  "consumerPinAdopted": false,
+  "candidateQualification": true,
+  "earlierSupplementalEvidencePreserved": "/tmp/cowgol-bw-vector-supplemental-9524347e1126",
+  "unchangedPayloadsVerifiedAfterRuns": 24,
+  "sourceCheckoutCleanAfterRuns": true,
+  "boardCheckoutCleanAfterRuns": true,
+  "unit": {
+    "tests": 38,
+    "pass": 38,
+    "fail": 0,
+    "skipped": 0
+  },
+  "node": {
+    "schemaVersion": 1,
+    "environment": "node",
+    "version": "v24.22.3",
+    "platform": "linux",
+    "architecture": "x64",
+    "mainRuns": 19,
+    "workerRuns": 19,
+    "mainWorkerReceiptsEqual": true,
+    "parentResponsive": true,
+    "heartbeatTicks": 9,
+    "guestEnteredLoop": true,
+    "workerTerminated": true,
+    "freshWorkerPassed": true,
+    "hostExitCodePreserved": true
+  },
+  "firefox": {
+    "schemaVersion": 1,
+    "environment": "browser",
+    "browser": "firefox",
+    "version": "153.0",
+    "pageRuns": 20,
+    "workerRuns": 20,
+    "pageWorkerReceiptsEqual": true,
+    "parentResponsive": true,
+    "heartbeatTicks": 10,
+    "guestEnteredLoop": true,
+    "workerTerminated": true,
+    "freshWorkerPassed": true
+  },
+  "commands": [
+    {
+      "command": [
+        "node",
+        "--test",
+        "tests/cpm-wasm/test_compiler_host.mjs",
+        "tests/cpm-wasm/test_board_host.mjs"
+      ],
+      "cwd": "/tmp/cowgol-bw-vector-final-supplemental-9524347e1126/source",
+      "environment": {
+        "BW_BOARD_ROOT": "/tmp/bw-board-cpm-vector-9524347e1126"
+      },
+      "startedAt": "2026-11-30T16:55:27.807047+00:00",
+      "completedAt": "2026-11-30T16:55:28.926664+00:00",
+      "exitCode": 0,
+      "log": "unit.log"
+    },
+    {
+      "command": [
+        "node",
+        "tests/cpm-wasm/qualify-node.mjs",
+        "/tmp/cowgol-fixed-hosted-artifacts-9524347e1126/cowgol-cpm-wasm-tools",
+        "/tmp/bw-board-cpm-vector-9524347e1126",
+        "/tmp/cowgol-bw-vector-final-supplemental-9524347e1126/native-references/manifest.json",
+        "/tmp/cowgol-bw-vector-final-supplemental-9524347e1126/node.json"
+      ],
+      "cwd": "/tmp/cowgol-bw-vector-final-supplemental-9524347e1126/source",
+      "environment": {},
+      "startedAt": "2026-11-30T16:55:27.764592+00:00",
+      "completedAt": "2026-11-30T16:55:42.892143+00:00",
+      "exitCode": 0,
+      "log": "node.log"
+    },
+    {
+      "command": [
+        "timeout",
+        "300s",
+        "python3",
+        "tests/cpm-wasm/qualify-browser.py",
+        "--bundle",
+        "/tmp/cowgol-fixed-hosted-artifacts-9524347e1126/cowgol-cpm-wasm-tools",
+        "--board",
+        "/tmp/bw-board-cpm-vector-9524347e1126",
+        "--manifest",
+        "/tmp/cowgol-bw-vector-final-supplemental-9524347e1126/native-references/manifest.json",
+        "--browser",
+        "firefox",
+        "--output",
+        "/tmp/cowgol-bw-vector-final-supplemental-9524347e1126/firefox.json"
+      ],
+      "cwd": "/tmp/cowgol-bw-vector-final-supplemental-9524347e1126/source",
+      "environment": {
+        "PLAYWRIGHT_BROWSERS_PATH": "/tmp/cowgol-playwright-9524347e1126"
+      },
+      "startedAt": "2026-11-30T16:55:27.817013+00:00",
+      "completedAt": "2026-11-30T16:55:54.292022+00:00",
+      "exitCode": 0,
+      "log": "firefox.log"
+    }
+  ],
+  "bundleVerificationCommand": [
+    "python3",
+    "tests/cpm-wasm/verify-bundle.py",
+    "/tmp/cowgol-fixed-hosted-artifacts-9524347e1126/cowgol-cpm-wasm-tools",
+    "--source-commit",
+    "002bf23bf479f71b4546cbb45c25908937eb5a21"
+  ],
+  "evidence": [
+    {
+      "path": "preparation.json",
+      "bytes": 4136,
+      "sha256": "f76c3dcaa267c2225443175d61e449685af60196da161010da7bb9e44b4a6d53"
+    },
+    {
+      "path": "bundle-verification.json",
+      "bytes": 289,
+      "sha256": "af7bd7745f23cc6f95fe7399411ddf17410cab535da3f6fee74f52b86e6bdc52"
+    },
+    {
+      "path": "native-manifest.before.json",
+      "bytes": 14325,
+      "sha256": "8fb267ebeeb7f572ac12408781f24fc38837709e45474515d01e1a82ab4921fb"
+    },
+    {
+      "path": "native-manifest.after.json",
+      "bytes": 14325,
+      "sha256": "e9fddab6de99e1fa0cd2ed0c4203553f0f531f11771a17af2f54d0162484315b"
+    },
+    {
+      "path": "unit.log",
+      "bytes": 3709,
+      "sha256": "8026fa21fb8f8e0f367340fe8251ffdc2bfd7c447f831829cee7a6f1727e1f4d"
+    },
+    {
+      "path": "node.json",
+      "bytes": 35128,
+      "sha256": "09242e50cd1336437666d437a124d8872a0b10d1cfab436d1e05b3bf613f0a33"
+    },
+    {
+      "path": "firefox.json",
+      "bytes": 36836,
+      "sha256": "954f73f9fcc5a9031c09ef6614b69aa4ba9906f60bfb03da522f9ab8901356c2"
+    },
+    {
+      "path": "unit-command.json",
+      "bytes": 435,
+      "sha256": "ee49613d04ebc396706a9f3e44af0d5a34d86a9a493d5b87b07ef88417706e4d"
+    },
+    {
+      "path": "node-command.json",
+      "bytes": 595,
+      "sha256": "f3ce637243d3c207427139964f0b92748a2ae444b7df551097c43ed8306e7fa3"
+    },
+    {
+      "path": "firefox-command.json",
+      "bytes": 803,
+      "sha256": "547dce98d278568629d1559462baa8e219c58b7c24d263b43e661ba9aab68c05"
+    }
+  ]
+}

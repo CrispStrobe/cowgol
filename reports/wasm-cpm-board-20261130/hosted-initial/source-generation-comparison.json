@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "localProducer": "c3596135d1101702d0e84d66d3a17be516199343",
+  "hostedProducer": "c26d4fd767586cda3ce4aac03a6206adecb6c848",
+  "originalSourceInputsEqual": true,
+  "originalSourceInputCount": 772,
+  "differingPreparedInputs": [
+    "build.json",
+    "cowbe-8080.c",
+    "cowbe-z80.c",
+    "cowfe-16bit.c"
+  ],
+  "note": "Fresh original-source regeneration emits different C function ordering. The prepared-source archive separately reproduces its own 23 payloads byte for byte; cross-host original-source-to-identical-tool-byte reproducibility is not claimed."
+}

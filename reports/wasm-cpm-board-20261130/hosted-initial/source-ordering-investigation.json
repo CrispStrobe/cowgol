@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "scope": "Read-only investigation of initial local/hosted original-source generation difference; no source changes, compiler rebuilds, or execution tests performed.",
+  "localProducer": "c3596135d1101702d0e84d66d3a17be516199343",
+  "initialHostedProducer": "c26d4fd767586cda3ce4aac03a6206adecb6c848",
+  "originalSourceInputsEqual": true,
+  "originalSourceInputCount": 772,
+  "preparedC": [
+    {
+      "path": "cowfe-16bit.c",
+      "local": {
+        "bytes": 754868,
+        "lines": 32862,
+        "sha256": "c1a4401aa3d019031eb6d3caeab61e8fd34e12b32adbeb24cd750e897d0e4695"
+      },
+      "initialHosted": {
+        "bytes": 754868,
+        "lines": 32862,
+        "sha256": "87c0a1031181bdbd1c06248c3d197823284b33955184f77ad69dd507216f5cbe"
+      }
+    },
+    {
+      "path": "cowbe-z80.c",
+      "local": {
+        "bytes": 627003,
+        "lines": 28183,
+        "sha256": "88cb5831bf8a7d483fa99a0eaa64895432efa59926566eb3c0389a26787157e2"
+      },
+      "initialHosted": {
+        "bytes": 627003,
+        "lines": 28183,
+        "sha256": "6a25a37c63e2fa957bdbcf0b1ff0dd74771c9735c2dfbce57ae67f0c4245e329"
+      }
+    },
+    {
+      "path": "cowbe-8080.c",
+      "local": {
+        "bytes": 526985,
+        "lines": 24029,
+        "sha256": "2fc4bf7d89087148f42179a8c551648b8e5215d01eac8131965bdf077759d5f7"
+      },
+      "initialHosted": {
+        "bytes": 526985,
+        "lines": 24029,
+        "sha256": "4a1cbbb9276385258a1c247714b40abb7e8d072ecbbcb66fdf72f442da43bfb8"
+      }
+    }
+  ],
+  "observations": [
+    "The local frontend C first defines f106_MidEndsub, f107_MidInit, f108_MidInitsubref; the initial hosted C first defines f105_MidArg, f106_MidBlts, f110_MidLabel in that generated-constructor group.",
+    "In both backend C files, local ReadMid0 calls I_b32, while initial hosted ReadMid0 calls I_b8. Reader helper numbering and generated definitions differ; comparing function names alone does not establish semantic equality.",
+    "Each of the three C files has the same line count across the two archives, but different bytes and SHA-256."
+  ],
+  "supportedCause": {
+    "summary": "Code-generation order and numeric helper IDs depend on unsorted Lua pairs traversal over string-keyed tables. This is a concrete source-level ordering instability directly corresponding to the changed Mid*, ReadMid* and WriteMid* groups.",
+    "evidence": [
+      {
+        "source": "https://github.com/CrispStrobe/cowgol/blob/c3596135d1101702d0e84d66d3a17be516199343/scripts/libcowgol.lua#L28-L73",
+        "detail": "loadmidcodes returns a string-keyed table; opcode IDs themselves are assigned while reading input lines."
+      },
+      {
+        "source": "https://github.com/CrispStrobe/cowgol/blob/c3596135d1101702d0e84d66d3a17be516199343/scripts/mkmidcodescoh.lua#L137-L139",
+        "detail": "Mid constructor declarations are emitted in pairs(midcodes) order."
+      },
+      {
+        "source": "https://github.com/CrispStrobe/cowgol/blob/c3596135d1101702d0e84d66d3a17be516199343/scripts/mkcobin.lua#L29-L65",
+        "detail": "Signature IDs are assigned and ReadMid helpers emitted using pairs(signatures)."
+      },
+      {
+        "source": "https://github.com/CrispStrobe/cowgol/blob/c3596135d1101702d0e84d66d3a17be516199343/scripts/mkcobin.lua#L67-L80",
+        "detail": "Reader dispatch and opcode-signature tables are generated from those same assigned IDs."
+      },
+      {
+        "source": "https://github.com/CrispStrobe/cowgol/blob/c3596135d1101702d0e84d66d3a17be516199343/scripts/mkcobout.lua#L29-L76",
+        "detail": "WriteMid IDs, declarations and dispatch/signature tables follow the analogous pattern."
+      },
+      {
+        "source": "https://github.com/CrispStrobe/cowgol/blob/c3596135d1101702d0e84d66d3a17be516199343/src/build.py#L94-L152",
+        "detail": "The build invokes these Lua generators to create headers consumed by the frontend/backends."
+      },
+      {
+        "source": "https://www.lua.org/manual/5.4/manual.html#pdf-next",
+        "detail": "Lua does not specify table traversal order; pairs normally delegates to next."
+      },
+      {
+        "source": "https://www.lua.org/source/5.4/lstate.c.html",
+        "detail": "Current official Lua5.4 source initializes a seed to randomize string hashes, using time/address inputs. This illustrates why an unsorted table traversal is not a reproducible ordering contract; it is not evidence of the exact historical interpreter seed."
+      }
+    ]
+  },
+  "limits": [
+    "The exact Lua interpreter builds and hash seeds used in the two historical original-source builds were not recovered in this investigation.",
+    "No controlled generator rerun or normalization proof was performed. The source-level mechanism strongly supports the cause of the observed ordering/numbering differences; it does not formally establish equivalence of every generated C instruction or every compiler behavior.",
+    "Existing native COM byte comparisons and execution qualifications establish the recorded public scenarios only; prepared-source reconstruction establishes each archived input set reproduces its own payloads."
+  ],
+  "possibleFollowup": "A separate future change could emit generators in a documented stable order and assign signature IDs from sorted keys, then requalify the resulting compiler. Pinning Lua alone would not remove reliance on unspecified traversal order."
+}

@@ -1,0 +1,174 @@
+diff --git a/roms/cpm/PROVENANCE b/roms/cpm/PROVENANCE
+index 72ae8b2..cd50eac 100644
+--- a/roms/cpm/PROVENANCE
++++ b/roms/cpm/PROVENANCE
+@@ -22,6 +22,28 @@ Written for the bw-board project.  MIT license.  No Digital Research code.
+ Console: MC6850 ACIA at ports $80/$81.
+ Disk: host-side RAM-disk controller via ports $10–$15.
+ 
++Page-zero WBOOT vector correction (2026-11-30)
++---------------------------------------------
++
++Cold and warm boot now write the address of the BIOS WBOOT jump-table slot
++(FA03h) to locations 0001h-0002h, rather than the address of the WBOOT
++implementation. This is the page-zero contract specified in the original
++CP/M 2.2 Operating System Manual, sections 6.6 and 6.9:
++https://www.cpm.z80.de/manuals/archive/cpm22htm/ch6.htm
++
++Both BIOS variants were rebuilt with Pasmo 0.5.3. The only binary change in
++each is the low byte of the LD HL operand used to initialize that vector;
++the jump-table and routine locations are unchanged. No CCP/BDOS bytes or
++third-party source were modified. Rebuild the serial BIOS with
++`pasmo bios.asm bios.bin` from roms/cpm, and the VDP variant using the command
++at the end of this file.
++
++test/cpm-bios-vectors.test.mjs contains an original hand-encoded COM witness
++that derives CONIN/CONOUT from page zero, echoes input, and warm-boots through
++the genuine CP/M loader on both variants. It also verifies seven-bit console
++input and the vector after cold and warm boot. Its four regressions fail
++against the previous BIOS binaries and pass against the rebuilt binaries.
++
+ 
+ License — 2022 clarification by Bryan Sparks (DRDOS, Inc.)
+ ==========================================================
+diff --git a/roms/cpm/bios-vdp.bin b/roms/cpm/bios-vdp.bin
+index e8f9c7370255fd1551a35cac7c009b5925eb944c..f5c1f6cbf259a95c9d6a590ccf7a1476ff69eda3 100644
+GIT binary patch
+delta 12
+Tcmey({hND24<qx&-aJ+SBrgQs
+
+delta 12
+Tcmey({hND252NSC-aJ+SC5;6n
+
+diff --git a/roms/cpm/bios.asm b/roms/cpm/bios.asm
+index 11d8d16..00e974b 100644
+--- a/roms/cpm/bios.asm
++++ b/roms/cpm/bios.asm
+@@ -25,6 +25,7 @@ DSKCMD  EQU     15h                     ; OUT 0=read, 1=write; IN=result
+ 
+ ; === BIOS jump table (17 entries) ===
+         JP      CBOOT
++WBOOT_ENTRY:
+         JP      WBOOT
+         JP      BCONST
+         JP      BCONIN
+@@ -103,8 +104,8 @@ WBSK:   DJNZ    WBLP
+ ; === Set up page zero and enter CCP ===
+ GOCPM:  LD      A,0C3h                  ; JP opcode
+         LD      (0),A
+-        LD      HL,WBOOT
+-        LD      (1),HL                  ; 0000: JP WBOOT
++        LD      HL,WBOOT_ENTRY
++        LD      (1),HL                  ; 0000: JP BIOS+3 (public WBOOT vector)
+         LD      (5),A
+         LD      HL,BDOSE
+         LD      (6),HL                  ; 0005: JP BDOS
+diff --git a/roms/cpm/bios.bin b/roms/cpm/bios.bin
+index c7b225339465db30a2c3cb8ec133f218b11b437e..39199218647fd40b22e83c0c163575118de65a1f 100644
+GIT binary patch
+delta 12
+TcmeBY>1UbH$;iC1tCbM|8fOFr
+
+delta 12
+TcmeBY>1UbH$>_GRtCbM|8@2>U
+
+diff --git a/test/cpm-bios-vectors.test.mjs b/test/cpm-bios-vectors.test.mjs
+new file mode 100644
+index 0000000..6079904
+--- /dev/null
++++ b/test/cpm-bios-vectors.test.mjs
+@@ -0,0 +1,94 @@
++// CP/M 2.2 Operating System Manual, sections 6.6 and 6.9: page zero must
++// jump to the WBOOT entry in the BIOS jump table, not its implementation.
++// https://www.cpm.z80.de/manuals/archive/cpm22htm/ch6.htm
++import assert from 'node:assert/strict';
++import {readFileSync} from 'node:fs';
++import {test} from 'node:test';
++import {createCpmSystem} from '../src/cpm-system.js';
++import {Z80Machine, CPM64K} from '../src/z80-machine.js';
++
++const rom = name => new Uint8Array(readFileSync(new URL(`../roms/cpm/${name}`, import.meta.url)));
++const BIOS = 0xfa00;
++const CCP = 0xe400;
++const word = (memory, at) => memory[at] | (memory[at + 1] << 8);
++
++// Original hand-encoded COM fixture. It knows no BIOS address: derive CONIN
++// and CONOUT from the WBOOT address at 0001h, read/echo a byte, then JP 0000h.
++const VECTOR_COM = Uint8Array.from([
++    0x2a, 0x01, 0x00,       // ld hl,(1)
++    0x11, 0x06, 0x00,       // ld de,6
++    0x19,                   // add hl,de -> CONIN entry
++    0x22, 0x1c, 0x01,       // ld (input+1),hl
++    0x11, 0x03, 0x00,       // ld de,3
++    0x19,                   // add hl,de -> CONOUT entry
++    0x22, 0x1f, 0x01,       // ld (output+1),hl
++    0xcd, 0x1b, 0x01,       // call input
++    0x4f,                   // ld c,a
++    0xcd, 0x1e, 0x01,       // call output
++    0xc3, 0x00, 0x00,       // jp 0
++    0xc3, 0x00, 0x00,       // input: jp patched
++    0xc3, 0x00, 0x00        // output: jp patched
++]);
++
++function until(sys, predicate, message) {
++    for (let step = 0; step < 1_000_000; step++) {
++        if (predicate()) return;
++        sys.step();
++    }
++    assert.fail(`${message}; PC=${sys.cpu.pc.toString(16)}`);
++}
++
++function boot(name) {
++    const bios = rom(name);
++    const config = name === 'bios-vdp.bin'
++        ? {...CPM64K, ports: [...CPM64K.ports, {kind: 'vdp', name: 'vdp1', at: 0x98}]}
++        : CPM64K;
++    const output = [];
++    const sys = createCpmSystem({ccpBdos: rom('cpm22-64k.bin'), bios,
++        files: {'VECTORS.COM': VECTOR_COM}, Z80Machine, CPM64K: config,
++        onSerial: byte => output.push(byte)});
++    const input = word(bios, 10);
++    const idle = () => sys.cpu.pc === input && sys.consoleIdle();
++    until(sys, idle, 'cold boot did not reach the console');
++    return {sys, bios, output, idle};
++}
++
++for (const name of ['bios.bin', 'bios-vdp.bin']) {
++    test(`${name}: cold and warm boot publish the WBOOT jump-table entry`, () => {
++        const {sys, bios, idle} = boot(name);
++        assert.equal(sys.machine.mem[0], 0xc3);
++        assert.equal(word(sys.machine.mem, 1), BIOS + 3,
++            'page-zero WBOOT must identify the BIOS jump table');
++        assert.notEqual(word(sys.machine.mem, 1), word(bios, 4),
++            'the implementation address is not the public jump-table address');
++        // Run a genuine transient that returns through page zero. Reading a
++        // key through derived BIOS calls also makes the vector executable.
++        sys.sendText('VECTORS\r');
++        until(sys, () => sys.cpu.pc === 0x100, 'CCP did not load VECTORS.COM');
++        sys.sendKey(0x51);
++        until(sys, () => sys.cpu.pc === BIOS + 3, 'guest did not return through WBOOT');
++        until(sys, () => sys.cpu.pc === CCP, 'WBOOT did not restore and enter CCP');
++        until(sys, idle, 'warm boot did not return to the console');
++        assert.equal(word(sys.machine.mem, 1), BIOS + 3,
++            'warm boot must preserve the public jump-table address');
++    });
++
++    test(`${name}: a COM derives BIOS input/output from page zero across warm boots`, () => {
++        const {sys, bios, output, idle} = boot(name);
++        for (const [input, expected] of [[0x51, 0x51], [0xd2, 0x52]]) {
++            sys.sendText('VECTORS\r');
++            until(sys, () => sys.cpu.pc === 0x100, 'CCP did not load VECTORS.COM');
++            assert.deepEqual(sys.machine.mem.slice(0x100, 0x100 + VECTOR_COM.length), VECTOR_COM,
++                'the CCP must load the original authored fixture');
++            const start = output.length;
++            sys.sendKey(input);
++            const warmBoot = word(bios, 4);
++            until(sys, () => sys.cpu.pc === BIOS + 3 || sys.cpu.pc === warmBoot,
++                'derived BIOS calls did not return to warm boot');
++            assert.deepEqual(output.slice(start), [expected],
++                'derived CONIN and CONOUT must echo exactly the seven-bit input byte');
++            until(sys, () => sys.cpu.pc === CCP, 'WBOOT did not restore and enter CCP');
++            until(sys, idle, 'warm boot did not return to the console');
++        }
++    });
++}

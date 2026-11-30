@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "observedAtUtc": "2026-11-30T17:33:23Z",
+  "observedAtBerlin": "2026-11-30 18:33:23 CET",
+  "cowgol": {
+    "repository": "CrispStrobe/cowgol",
+    "head": "1c3e04d98b6f1d41bd0fc5ada40daa7e084e8e28",
+    "runs": [
+      {
+        "id": 46470214684,
+        "name": "Brickwright 8051",
+        "branch": "main",
+        "status": "completed",
+        "conclusion": "skipped",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46470214684",
+        "createdAt": "2026-11-30T17:10:04Z",
+        "updatedAt": "2026-11-30T17:10:05Z"
+      },
+      {
+        "id": 46470215010,
+        "name": "Brickwright RV32 console",
+        "branch": "main",
+        "status": "completed",
+        "conclusion": "skipped",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46470215010",
+        "createdAt": "2026-11-30T17:10:04Z",
+        "updatedAt": "2026-11-30T17:10:05Z"
+      },
+      {
+        "id": 46470215137,
+        "name": "Brickwright CP-M and DOS",
+        "branch": "main",
+        "status": "completed",
+        "conclusion": "skipped",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46470215137",
+        "createdAt": "2026-11-30T17:10:04Z",
+        "updatedAt": "2026-11-30T17:10:05Z"
+      },
+      {
+        "id": 46470215110,
+        "name": "Brickwright target artifacts",
+        "branch": "main",
+        "status": "completed",
+        "conclusion": "skipped",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46470215110",
+        "createdAt": "2026-11-30T17:10:04Z",
+        "updatedAt": "2026-11-30T17:10:06Z"
+      },
+      {
+        "id": 46470214826,
+        "name": "Brickwright RP2040 SRAM",
+        "branch": "main",
+        "status": "completed",
+        "conclusion": "skipped",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46470214826",
+        "createdAt": "2026-11-30T17:10:04Z",
+        "updatedAt": "2026-11-30T17:10:05Z"
+      },
+      {
+        "id": 46470214998,
+        "name": "Brickwright embedded boards",
+        "branch": "main",
+        "status": "completed",
+        "conclusion": "skipped",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46470214998",
+        "createdAt": "2026-11-30T17:10:04Z",
+        "updatedAt": "2026-11-30T17:10:05Z"
+      },
+      {
+        "id": 46470214921,
+        "name": "Brickwright WebAssembly",
+        "branch": "main",
+        "status": "completed",
+        "conclusion": "skipped",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46470214921",
+        "createdAt": "2026-11-30T17:10:04Z",
+        "updatedAt": "2026-11-30T17:10:06Z"
+      },
+      {
+        "id": 46470215001,
+        "name": "Brickwright C bridge",
+        "branch": "main",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46470215001",
+        "createdAt": "2026-11-30T17:10:04Z",
+        "updatedAt": "2026-11-30T17:22:54Z"
+      },
+      {
+        "id": 46470214789,
+        "name": "Cowgol CP/M WASM and bw-board",
+        "branch": "main",
+        "status": "queued",
+        "conclusion": null,
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46470214789",
+        "createdAt": "2026-11-30T17:10:04Z",
+        "updatedAt": "2026-11-30T17:24:26Z"
+      },
+      {
+        "id": 46470215006,
+        "name": "CP/M WebAssembly reference emulator",
+        "branch": "main",
+        "status": "queued",
+        "conclusion": null,
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46470215006",
+        "createdAt": "2026-11-30T17:10:04Z",
+        "updatedAt": "2026-11-30T17:28:21Z"
+      },
+      {
+        "id": 46470214788,
+        "name": "C/C++ CI",
+        "branch": "main",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46470214788",
+        "createdAt": "2026-11-30T17:10:04Z",
+        "updatedAt": "2026-11-30T17:30:16Z"
+      },
+      {
+        "id": 46470210071,
+        "name": "Brickwright 8051",
+        "branch": "master",
+        "status": "completed",
+        "conclusion": "skipped",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46470210071",
+        "createdAt": "2026-11-30T17:10:02Z",
+        "updatedAt": "2026-11-30T17:10:03Z"
+      },
+      {
+        "id": 46470210233,
+        "name": "Brickwright CP-M and DOS",
+        "branch": "master",
+        "status": "completed",
+        "conclusion": "skipped",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46470210233",
+        "createdAt": "2026-11-30T17:10:02Z",
+        "updatedAt": "2026-11-30T17:10:03Z"
+      },
+      {
+        "id": 46470209949,
+        "name": "Brickwright RV32 console",
+        "branch": "master",
+        "status": "completed",
+        "conclusion": "skipped",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46470209949",
+        "createdAt": "2026-11-30T17:10:02Z",
+        "updatedAt": "2026-11-30T17:10:03Z"
+      },
+      {
+        "id": 46470209930,
+        "name": "Brickwright target artifacts",
+        "branch": "master",
+        "status": "completed",
+        "conclusion": "skipped",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46470209930",
+        "createdAt": "2026-11-30T17:10:02Z",
+        "updatedAt": "2026-11-30T17:10:03Z"
+      },
+      {
+        "id": 46470210105,
+        "name": "Brickwright WebAssembly",
+        "branch": "master",
+        "status": "completed",
+        "conclusion": "skipped",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46470210105",
+        "createdAt": "2026-11-30T17:10:02Z",
+        "updatedAt": "2026-11-30T17:10:03Z"
+      },
+      {
+        "id": 46470209941,
+        "name": "Brickwright RP2040 SRAM",
+        "branch": "master",
+        "status": "completed",
+        "conclusion": "skipped",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46470209941",
+        "createdAt": "2026-11-30T17:10:02Z",
+        "updatedAt": "2026-11-30T17:10:03Z"
+      },
+      {
+        "id": 46470209958,
+        "name": "Brickwright embedded boards",
+        "branch": "master",
+        "status": "completed",
+        "conclusion": "skipped",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46470209958",
+        "createdAt": "2026-11-30T17:10:02Z",
+        "updatedAt": "2026-11-30T17:10:11Z"
+      },
+      {
+        "id": 46470210103,
+        "name": "CP/M WebAssembly reference emulator",
+        "branch": "master",
+        "status": "queued",
+        "conclusion": null,
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46470210103",
+        "createdAt": "2026-11-30T17:10:02Z",
+        "updatedAt": "2026-11-30T17:21:44Z"
+      },
+      {
+        "id": 46470209986,
+        "name": "Brickwright C bridge",
+        "branch": "master",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46470209986",
+        "createdAt": "2026-11-30T17:10:02Z",
+        "updatedAt": "2026-11-30T17:22:06Z"
+      },
+      {
+        "id": 46470209964,
+        "name": "C/C++ CI",
+        "branch": "master",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46470209964",
+        "createdAt": "2026-11-30T17:10:02Z",
+        "updatedAt": "2026-11-30T17:27:00Z"
+      },
+      {
+        "id": 46470210245,
+        "name": "Cowgol CP/M WASM and bw-board",
+        "branch": "master",
+        "status": "queued",
+        "conclusion": null,
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46470210245",
+        "createdAt": "2026-11-30T17:10:02Z",
+        "updatedAt": "2026-11-30T17:28:26Z"
+      }
+    ]
+  },
+  "board": {
+    "repository": "CrispStrobe/bw-board",
+    "head": "7deea79d756af130ac8ec44c1a52b140a44eeb70",
+    "runs": [
+      {
+        "id": 46474168736,
+        "name": "Harris native qualification",
+        "branch": "master",
+        "status": "queued",
+        "conclusion": null,
+        "url": "https://github.com/CrispStrobe/bw-board/actions/runs/46474168736",
+        "createdAt": "2026-11-30T17:30:55Z",
+        "updatedAt": "2026-11-30T17:30:55Z"
+      },
+      {
+        "id": 46474168686,
+        "name": "CI",
+        "branch": "master",
+        "status": "queued",
+        "conclusion": null,
+        "url": "https://github.com/CrispStrobe/bw-board/actions/runs/46474168686",
+        "createdAt": "2026-11-30T17:30:55Z",
+        "updatedAt": "2026-11-30T17:31:31Z"
+      }
+    ]
+  },
+  "note": "Automatic post-integration observations are separate from completed PR/source qualification. Runs remain active; no manual reruns, cancellations or dispatches."
+}

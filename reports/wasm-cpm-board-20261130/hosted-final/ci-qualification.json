@@ -1,0 +1,1779 @@
+{
+  "schema": 1,
+  "repository": "CrispStrobe/cowgol",
+  "pull_request": 19,
+  "head_sha": "86bf43a2efd06e97a4079f026a7efcdb86d918bd",
+  "built_checkout": "002bf23bf479f71b4546cbb45c25908937eb5a21",
+  "identical_git_tree": "4f788099470507f72baf33abd1bc538480e3b395",
+  "observed_at_utc": "2026-11-30 17:08:33 UTC",
+  "workflow_counts": {
+    "skipped": 7,
+    "success": 4
+  },
+  "job_counts": {
+    "success": 16,
+    "skipped": 2
+  },
+  "runs": [
+    {
+      "id": 46464497005,
+      "name": "Brickwright WebAssembly",
+      "status": "completed",
+      "conclusion": "skipped",
+      "head_sha": "86bf43a2efd06e97a4079f026a7efcdb86d918bd",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46464497005",
+      "created_at": "2026-11-30T16:39:57Z",
+      "updated_at": "2026-11-30T16:39:59Z",
+      "jobs": []
+    },
+    {
+      "id": 46464497137,
+      "name": "Brickwright CP-M and DOS",
+      "status": "completed",
+      "conclusion": "skipped",
+      "head_sha": "86bf43a2efd06e97a4079f026a7efcdb86d918bd",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46464497137",
+      "created_at": "2026-11-30T16:39:57Z",
+      "updated_at": "2026-11-30T16:39:58Z",
+      "jobs": []
+    },
+    {
+      "id": 46464497274,
+      "name": "Brickwright target artifacts",
+      "status": "completed",
+      "conclusion": "skipped",
+      "head_sha": "86bf43a2efd06e97a4079f026a7efcdb86d918bd",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46464497274",
+      "created_at": "2026-11-30T16:39:57Z",
+      "updated_at": "2026-11-30T16:39:58Z",
+      "jobs": []
+    },
+    {
+      "id": 46464496970,
+      "name": "Brickwright RP2040 SRAM",
+      "status": "completed",
+      "conclusion": "skipped",
+      "head_sha": "86bf43a2efd06e97a4079f026a7efcdb86d918bd",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46464496970",
+      "created_at": "2026-11-30T16:39:57Z",
+      "updated_at": "2026-11-30T16:39:58Z",
+      "jobs": []
+    },
+    {
+      "id": 46464496947,
+      "name": "Brickwright 8051",
+      "status": "completed",
+      "conclusion": "skipped",
+      "head_sha": "86bf43a2efd06e97a4079f026a7efcdb86d918bd",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46464496947",
+      "created_at": "2026-11-30T16:39:57Z",
+      "updated_at": "2026-11-30T16:39:58Z",
+      "jobs": []
+    },
+    {
+      "id": 46464497310,
+      "name": "Brickwright RV32 console",
+      "status": "completed",
+      "conclusion": "skipped",
+      "head_sha": "86bf43a2efd06e97a4079f026a7efcdb86d918bd",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46464497310",
+      "created_at": "2026-11-30T16:39:57Z",
+      "updated_at": "2026-11-30T16:40:04Z",
+      "jobs": []
+    },
+    {
+      "id": 46464497115,
+      "name": "Brickwright C bridge",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "86bf43a2efd06e97a4079f026a7efcdb86d918bd",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46464497115",
+      "created_at": "2026-11-30T16:39:57Z",
+      "updated_at": "2026-11-30T16:47:58Z",
+      "jobs": [
+        {
+          "id": 142009359686,
+          "name": "cgen-host",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T16:47:15Z",
+          "completed_at": "2026-11-30T16:47:57Z",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46464497115/job/142009359686",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Compile and execute the Cowgol host bridge tests",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142009362590,
+          "name": "eater6502-rom",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-11-30T16:39:58Z",
+          "completed_at": "2026-11-30T16:39:57Z",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46464497115/job/142009362590",
+          "steps": []
+        },
+        {
+          "id": 142009362762,
+          "name": "avr-profiles",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-11-30T16:39:58Z",
+          "completed_at": "2026-11-30T16:39:57Z",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46464497115/job/142009362762",
+          "steps": []
+        }
+      ]
+    },
+    {
+      "id": 46464497166,
+      "name": "Brickwright embedded boards",
+      "status": "completed",
+      "conclusion": "skipped",
+      "head_sha": "86bf43a2efd06e97a4079f026a7efcdb86d918bd",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46464497166",
+      "created_at": "2026-11-30T16:39:57Z",
+      "updated_at": "2026-11-30T16:39:58Z",
+      "jobs": []
+    },
+    {
+      "id": 46464497049,
+      "name": "C/C++ CI",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "86bf43a2efd06e97a4079f026a7efcdb86d918bd",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46464497049",
+      "created_at": "2026-11-30T16:39:57Z",
+      "updated_at": "2026-11-30T16:50:49Z",
+      "jobs": [
+        {
+          "id": 142009356442,
+          "name": "build-linux",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T16:44:14Z",
+          "completed_at": "2026-11-30T16:50:48Z",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46464497049/job/142009356442",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "apt update",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "add-apt-repository",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "apt",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "make",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify bootstrap publication",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify legacy console input",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 46464497081,
+      "name": "CP/M WebAssembly reference emulator",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "86bf43a2efd06e97a4079f026a7efcdb86d918bd",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46464497081",
+      "created_at": "2026-11-30T16:39:57Z",
+      "updated_at": "2026-11-30T17:00:49Z",
+      "jobs": [
+        {
+          "id": 142009357009,
+          "name": "Fresh SDK build and native comparison",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T16:50:56Z",
+          "completed_at": "2026-11-30T16:52:11Z",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46464497081/job/142009357009",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install native tools and the pinned SDK",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build the emulator and complete corresponding source package",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify native boundary behavior and output preservation",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Generate exact public reference cases and replay through WASM",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142017637973,
+          "name": "Node 22 / windows-latest",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T16:52:46Z",
+          "completed_at": "2026-11-30T16:53:16Z",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46464497081/job/142017637973",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify native file cache with the Darwin linker",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Run actions/download-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/download-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify downloaded bytes and native reference replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Retain portable application host qualification",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142017638008,
+          "name": "Node 22 / macos-15-intel",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T16:56:31Z",
+          "completed_at": "2026-11-30T16:57:13Z",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46464497081/job/142017638008",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify native file cache with the Darwin linker",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/download-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/download-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify downloaded bytes and native reference replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Retain portable application host qualification",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142017638093,
+          "name": "Page and worker / webkit",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T16:59:51Z",
+          "completed_at": "2026-11-30T17:00:48Z",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46464497081/job/142017638093",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/download-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/download-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify the transferred package and install pinned browsers",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Execute references, cancel an entered guest and recover",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142017638159,
+          "name": "Page and worker / chromium",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T16:59:46Z",
+          "completed_at": "2026-11-30T17:00:21Z",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46464497081/job/142017638159",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/download-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/download-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify the transferred package and install pinned browsers",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Execute references, cancel an entered guest and recover",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142017638186,
+          "name": "Node 22 / ubuntu-24.04",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T16:58:18Z",
+          "completed_at": "2026-11-30T16:58:28Z",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46464497081/job/142017638186",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify native file cache with the Darwin linker",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Run actions/download-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/download-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify downloaded bytes and native reference replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Retain portable application host qualification",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142017638210,
+          "name": "Page and worker / firefox",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T16:59:56Z",
+          "completed_at": "2026-11-30T17:00:35Z",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46464497081/job/142017638210",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/download-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/download-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify the transferred package and install pinned browsers",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Execute references, cancel an entered guest and recover",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 46464496945,
+      "name": "Cowgol CP/M WASM and bw-board",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "86bf43a2efd06e97a4079f026a7efcdb86d918bd",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46464496945",
+      "created_at": "2026-11-30T16:39:57Z",
+      "updated_at": "2026-11-30T17:07:44Z",
+      "jobs": [
+        {
+          "id": 142009356952,
+          "name": "Fresh compiler build and native COM comparison",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T16:50:53Z",
+          "completed_at": "2026-11-30T16:53:09Z",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46464496945/job/142009356952",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install native tools and pinned Emscripten",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build the native compiler stages and portable package",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Independently reconstruct every payload from the prepared sources",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Check host boundaries and publication failure preservation",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build independent native references and execute freshly compiled COMs",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142018293752,
+          "name": "Node 22 / windows-latest",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T17:06:11Z",
+          "completed_at": "2026-11-30T17:06:51Z",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46464496945/job/142018293752",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Preserve source bytes when verifying cross-platform hashes",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Allow long source paths on Windows",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/download-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/download-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify payloads and run actual portable compilation and boot",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142018293858,
+          "name": "Browser page and worker / chromium",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T17:05:00Z",
+          "completed_at": "2026-11-30T17:06:09Z",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46464496945/job/142018293858",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/download-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/download-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify package and install pinned browsers",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Compile and boot in pages and workers, cancel entered loop, recover",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142018293871,
+          "name": "Browser page and worker / webkit",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T17:05:32Z",
+          "completed_at": "2026-11-30T17:06:31Z",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46464496945/job/142018293871",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/download-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/download-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify package and install pinned browsers",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Compile and boot in pages and workers, cancel entered loop, recover",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142018293923,
+          "name": "Node 22 / ubuntu-24.04",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T17:04:03Z",
+          "completed_at": "2026-11-30T17:04:25Z",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46464496945/job/142018293923",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Preserve source bytes when verifying cross-platform hashes",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Allow long source paths on Windows",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/download-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/download-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify payloads and run actual portable compilation and boot",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142018293930,
+          "name": "Node 22 / macos-15-intel",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T17:01:29Z",
+          "completed_at": "2026-11-30T17:02:28Z",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46464496945/job/142018293930",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Preserve source bytes when verifying cross-platform hashes",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Allow long source paths on Windows",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/download-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/download-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify payloads and run actual portable compilation and boot",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142018293946,
+          "name": "Browser page and worker / firefox",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T17:06:34Z",
+          "completed_at": "2026-11-30T17:07:44Z",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46464496945/job/142018293946",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/download-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/download-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify package and install pinned browsers",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Compile and boot in pages and workers, cancel entered loop, recover",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "feature": {
+    "run_id": 46464496945,
+    "build": {
+      "byte_identical_reconstructed_payloads": 23,
+      "python_test_groups": [
+        6,
+        4
+      ],
+      "host_boundary_tests_passed": 38,
+      "native_reference_programs": 16,
+      "node_main_runs": 19,
+      "node_worker_runs": 19,
+      "main_worker_receipts_equal": true,
+      "parent_responsive": true,
+      "guest_entered_loop": true,
+      "worker_terminated": true,
+      "fresh_worker_passed": true,
+      "host_exit_code_preserved": true
+    },
+    "build_log_excerpts": [
+      "2026-11-30T16:52:17.3687978Z   \"sourceCommit\": \"002bf23bf479f71b4546cbb45c25908937eb5a21\",",
+      "2026-11-30T16:52:29.8940273Z {\"byteIdenticalPayloads\": 23}",
+      "2026-11-30T16:52:36.9733376Z Ran 6 tests in 6.962s",
+      "2026-11-30T16:52:37.8212384Z Ran 4 tests in 0.782s",
+      "2026-11-30T16:52:38.1778784Z # tests 38",
+      "2026-11-30T16:52:38.1779139Z # pass 38",
+      "2026-11-30T16:52:38.1779313Z # fail 0",
+      "2026-11-30T16:52:54.8487679Z {\"manifest\": \"/home/runner/work/cowgol/cowgol/.obj/cpm-wasm-native/manifest.json\", \"nativePrograms\": 16, \"sourceCommit\": \"002bf23bf479f71b4546cbb45c25908937eb5a21\", \"boardCommit\": \"15cabf4d54bc55e0aaa4fa58eaf7e4d15d0063dc\"}",
+      "2026-11-30T16:52:59.9943769Z   \"mainRuns\": 19,",
+      "2026-11-30T16:52:59.9944169Z   \"workerRuns\": 19,",
+      "2026-11-30T16:52:59.9944642Z   \"mainWorkerReceiptsEqual\": true,",
+      "2026-11-30T16:52:59.9945183Z   \"parentResponsive\": true,",
+      "2026-11-30T16:52:59.9946080Z   \"guestEnteredLoop\": true,",
+      "2026-11-30T16:52:59.9946539Z   \"workerTerminated\": true,",
+      "2026-11-30T16:52:59.9947031Z   \"freshWorkerPassed\": true,",
+      "2026-11-30T16:52:59.9947504Z   \"hostExitCodePreserved\": true"
+    ],
+    "consumers": [
+      {
+        "job_id": 142018293923,
+        "environment": "Node / Ubuntu 24.04",
+        "version": "v22.23.5",
+        "platform": "linux",
+        "architecture": "x64",
+        "host_tests_passed": 38,
+        "main_runs": 19,
+        "worker_runs": 19,
+        "host_exit_code_preserved": true,
+        "receipt_equality": true,
+        "parent_responsive": true,
+        "guest_entered_loop": true,
+        "worker_terminated": true,
+        "fresh_worker_passed": true,
+        "log_excerpts": [
+          "2026-11-30T17:04:16.2846425Z # tests 38",
+          "2026-11-30T17:04:16.2846862Z # pass 38",
+          "2026-11-30T17:04:16.2847052Z # fail 0",
+          "2026-11-30T17:04:21.3081369Z   \"version\": \"v22.23.5\",",
+          "2026-11-30T17:04:21.3081619Z   \"platform\": \"linux\",",
+          "2026-11-30T17:04:21.3081860Z   \"architecture\": \"x64\",",
+          "2026-11-30T17:04:21.3082100Z   \"mainRuns\": 19,",
+          "2026-11-30T17:04:21.3082320Z   \"workerRuns\": 19,",
+          "2026-11-30T17:04:21.3082599Z   \"mainWorkerReceiptsEqual\": true,",
+          "2026-11-30T17:04:21.3082901Z   \"parentResponsive\": true,",
+          "2026-11-30T17:04:21.3083439Z   \"guestEnteredLoop\": true,",
+          "2026-11-30T17:04:21.3083873Z   \"workerTerminated\": true,",
+          "2026-11-30T17:04:21.3084177Z   \"freshWorkerPassed\": true,",
+          "2026-11-30T17:04:21.3084466Z   \"hostExitCodePreserved\": true"
+        ]
+      },
+      {
+        "job_id": 142018293752,
+        "environment": "Node / Windows",
+        "version": "v22.23.5",
+        "platform": "win32",
+        "architecture": "x64",
+        "host_tests_passed": 38,
+        "main_runs": 19,
+        "worker_runs": 19,
+        "host_exit_code_preserved": true,
+        "receipt_equality": true,
+        "parent_responsive": true,
+        "guest_entered_loop": true,
+        "worker_terminated": true,
+        "fresh_worker_passed": true,
+        "log_excerpts": [
+          "2026-11-30T17:06:37.5536045Z # tests 38",
+          "2026-11-30T17:06:37.5536345Z # pass 38",
+          "2026-11-30T17:06:37.5536501Z # fail 0",
+          "2026-11-30T17:06:44.6166760Z   \"version\": \"v22.23.5\",",
+          "2026-11-30T17:06:44.6166969Z   \"platform\": \"win32\",",
+          "2026-11-30T17:06:44.6167164Z   \"architecture\": \"x64\",",
+          "2026-11-30T17:06:44.6167323Z   \"mainRuns\": 19,",
+          "2026-11-30T17:06:44.6167452Z   \"workerRuns\": 19,",
+          "2026-11-30T17:06:44.6167609Z   \"mainWorkerReceiptsEqual\": true,",
+          "2026-11-30T17:06:44.6167776Z   \"parentResponsive\": true,",
+          "2026-11-30T17:06:44.6168338Z   \"guestEnteredLoop\": true,",
+          "2026-11-30T17:06:44.6168482Z   \"workerTerminated\": true,",
+          "2026-11-30T17:06:44.6168631Z   \"freshWorkerPassed\": true,",
+          "2026-11-30T17:06:44.6168796Z   \"hostExitCodePreserved\": true"
+        ]
+      },
+      {
+        "job_id": 142018293930,
+        "environment": "Node / Intel macOS",
+        "version": "v22.23.2",
+        "platform": "darwin",
+        "architecture": "x64",
+        "host_tests_passed": 38,
+        "main_runs": 19,
+        "worker_runs": 19,
+        "host_exit_code_preserved": true,
+        "receipt_equality": true,
+        "parent_responsive": true,
+        "guest_entered_loop": true,
+        "worker_terminated": true,
+        "fresh_worker_passed": true,
+        "log_excerpts": [
+          "2026-11-30T17:01:59.1926330Z # tests 38",
+          "2026-11-30T17:01:59.1929120Z # pass 38",
+          "2026-11-30T17:01:59.1929690Z # fail 0",
+          "2026-11-30T17:02:18.3732430Z   \"version\": \"v22.23.2\",",
+          "2026-11-30T17:02:18.3734150Z   \"platform\": \"darwin\",",
+          "2026-11-30T17:02:18.3735740Z   \"architecture\": \"x64\",",
+          "2026-11-30T17:02:18.3737090Z   \"mainRuns\": 19,",
+          "2026-11-30T17:02:18.3738430Z   \"workerRuns\": 19,",
+          "2026-11-30T17:02:18.3739930Z   \"mainWorkerReceiptsEqual\": true,",
+          "2026-11-30T17:02:18.3741790Z   \"parentResponsive\": true,",
+          "2026-11-30T17:02:18.3744470Z   \"guestEnteredLoop\": true,",
+          "2026-11-30T17:02:18.3746020Z   \"workerTerminated\": true,",
+          "2026-11-30T17:02:18.3747710Z   \"freshWorkerPassed\": true,",
+          "2026-11-30T17:02:18.3749470Z   \"hostExitCodePreserved\": true"
+        ]
+      },
+      {
+        "job_id": 142018293858,
+        "environment": "Chromium page and worker",
+        "version": "151.0.7922.34",
+        "page_runs": 20,
+        "worker_runs": 20,
+        "receipt_equality": true,
+        "parent_responsive": true,
+        "guest_entered_loop": true,
+        "worker_terminated": true,
+        "fresh_worker_passed": true,
+        "log_excerpts": [
+          "2026-11-30T17:06:06.2874624Z   \"browser\": \"chromium\",",
+          "2026-11-30T17:06:06.2875033Z   \"version\": \"151.0.7922.34\",",
+          "2026-11-30T17:06:06.2875449Z   \"pageRuns\": 20,",
+          "2026-11-30T17:06:06.2875818Z   \"workerRuns\": 20,",
+          "2026-11-30T17:06:06.2876214Z   \"pageWorkerReceiptsEqual\": true,",
+          "2026-11-30T17:06:06.2876944Z   \"parentResponsive\": true,",
+          "2026-11-30T17:06:06.2878191Z   \"guestEnteredLoop\": true,",
+          "2026-11-30T17:06:06.2878651Z   \"workerTerminated\": true,",
+          "2026-11-30T17:06:06.2879098Z   \"freshWorkerPassed\": true"
+        ]
+      },
+      {
+        "job_id": 142018293946,
+        "environment": "Firefox page and worker",
+        "version": "153.0",
+        "page_runs": 20,
+        "worker_runs": 20,
+        "receipt_equality": true,
+        "parent_responsive": true,
+        "guest_entered_loop": true,
+        "worker_terminated": true,
+        "fresh_worker_passed": true,
+        "log_excerpts": [
+          "2026-11-30T17:07:38.5691227Z   \"browser\": \"firefox\",",
+          "2026-11-30T17:07:38.5691389Z   \"version\": \"153.0\",",
+          "2026-11-30T17:07:38.5691557Z   \"pageRuns\": 20,",
+          "2026-11-30T17:07:38.5691712Z   \"workerRuns\": 20,",
+          "2026-11-30T17:07:38.5691895Z   \"pageWorkerReceiptsEqual\": true,",
+          "2026-11-30T17:07:38.5692105Z   \"parentResponsive\": true,",
+          "2026-11-30T17:07:38.5692473Z   \"guestEnteredLoop\": true,",
+          "2026-11-30T17:07:38.5692658Z   \"workerTerminated\": true,",
+          "2026-11-30T17:07:38.5692842Z   \"freshWorkerPassed\": true"
+        ]
+      },
+      {
+        "job_id": 142018293871,
+        "environment": "WebKit page and worker",
+        "version": "26.5",
+        "page_runs": 20,
+        "worker_runs": 20,
+        "receipt_equality": true,
+        "parent_responsive": true,
+        "guest_entered_loop": true,
+        "worker_terminated": true,
+        "fresh_worker_passed": true,
+        "log_excerpts": [
+          "2026-11-30T17:06:26.7247468Z   \"browser\": \"webkit\",",
+          "2026-11-30T17:06:26.7247823Z   \"version\": \"26.5\",",
+          "2026-11-30T17:06:26.7248373Z   \"pageRuns\": 20,",
+          "2026-11-30T17:06:26.7248726Z   \"workerRuns\": 20,",
+          "2026-11-30T17:06:26.7249102Z   \"pageWorkerReceiptsEqual\": true,",
+          "2026-11-30T17:06:26.7249563Z   \"parentResponsive\": true,",
+          "2026-11-30T17:06:26.7250324Z   \"guestEnteredLoop\": true,",
+          "2026-11-30T17:06:26.7250724Z   \"workerTerminated\": true,",
+          "2026-11-30T17:06:26.7251122Z   \"freshWorkerPassed\": true"
+        ]
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 15402596422,
+        "name": "cowgol-cpm-node-ubuntu-24.04",
+        "size_in_bytes": 3362,
+        "digest": "sha256:2a13e005e67d7121ff44025b8cc1cf5d828c36fc6a953e4126b50c1b8177b24d",
+        "expired": false,
+        "created_at": "2026-11-30T17:04:22Z",
+        "expires_at": "2027-02-28T16:39:57Z",
+        "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15402596422",
+        "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15402596422/zip"
+      },
+      {
+        "id": 15402467280,
+        "name": "cowgol-cpm-browser-firefox",
+        "size_in_bytes": 3378,
+        "digest": "sha256:628466cf82ad4aeb23a6ba64fba3d653d30dba887e7aab627fcd33146bc2b0f6",
+        "expired": false,
+        "created_at": "2026-11-30T17:07:39Z",
+        "expires_at": "2027-02-28T16:39:57Z",
+        "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15402467280",
+        "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15402467280/zip"
+      },
+      {
+        "id": 15402070473,
+        "name": "cowgol-cpm-wasm-tools",
+        "size_in_bytes": 860589,
+        "digest": "sha256:40814bd7bcc7506ab975dbefda1569e2d84c50fb2fb02b0a5f558e9eb95abb67",
+        "expired": false,
+        "created_at": "2026-11-30T16:53:01Z",
+        "expires_at": "2027-02-28T16:39:57Z",
+        "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15402070473",
+        "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15402070473/zip"
+      },
+      {
+        "id": 15401852009,
+        "name": "cowgol-cpm-node-macos-15-intel",
+        "size_in_bytes": 3362,
+        "digest": "sha256:0f8a2cf6424a89463263a272b2ec2c758301f10450ed507ad5cb965b4f75bfcf",
+        "expired": false,
+        "created_at": "2026-11-30T17:02:20Z",
+        "expires_at": "2027-02-28T16:39:57Z",
+        "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15401852009",
+        "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15401852009/zip"
+      },
+      {
+        "id": 15401473381,
+        "name": "cowgol-cpm-node-windows-latest",
+        "size_in_bytes": 3361,
+        "digest": "sha256:34702102e379f1d7e0b71c41c4f6295259a9c6252259374b3f6ba72478bb5f31",
+        "expired": false,
+        "created_at": "2026-11-30T17:06:45Z",
+        "expires_at": "2027-02-28T16:39:57Z",
+        "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15401473381",
+        "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15401473381/zip"
+      },
+      {
+        "id": 15401458450,
+        "name": "cowgol-cpm-browser-webkit",
+        "size_in_bytes": 3377,
+        "digest": "sha256:b1cc4a961b8f7d1b7b6fd7a690f535eb34b790af7dcffc21b3082c0ef1e1b55b",
+        "expired": false,
+        "created_at": "2026-11-30T17:06:27Z",
+        "expires_at": "2027-02-28T16:39:57Z",
+        "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15401458450",
+        "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15401458450/zip"
+      },
+      {
+        "id": 15401363636,
+        "name": "cowgol-cpm-browser-chromium",
+        "size_in_bytes": 3386,
+        "digest": "sha256:7b658a9d19e1f6656b4ef8951c9f5b280d79b1570895c9c84fe83f507dbfd854",
+        "expired": false,
+        "created_at": "2026-11-30T17:06:07Z",
+        "expires_at": "2027-02-28T16:39:57Z",
+        "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15401363636",
+        "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15401363636/zip"
+      },
+      {
+        "id": 15400429690,
+        "name": "cowgol-cpm-fresh-node-receipt",
+        "size_in_bytes": 4903,
+        "digest": "sha256:c9cb80ab8c4c4b7eb86fa6f44ca9fcaef7649d94fe22536772ff961d4f6bf9de",
+        "expired": false,
+        "created_at": "2026-11-30T16:53:04Z",
+        "expires_at": "2027-02-28T16:39:57Z",
+        "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15400429690",
+        "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15400429690/zip"
+      },
+      {
+        "id": 15399749945,
+        "name": "cowgol-cpm-native-references",
+        "size_in_bytes": 13129,
+        "digest": "sha256:8d5aa279741fd40dd74479922d4efe6cf97f2e49c3f610350375a4e75229386a",
+        "expired": false,
+        "created_at": "2026-11-30T16:53:03Z",
+        "expires_at": "2027-02-28T16:39:57Z",
+        "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15399749945",
+        "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15399749945/zip"
+      }
+    ]
+  },
+  "full_native": {
+    "run_id": 46464497049,
+    "job_id": 142009356442,
+    "build_tasks_completed": 8698,
+    "log_excerpts": [
+      "2026-11-30T16:50:37.8449574Z [8698/8698] TEST-NATIVE-EXECUTION tests/+native-execution",
+      "2026-11-30T16:50:37.8455747Z Ran 7 tests in 46.822s",
+      "2026-11-30T16:50:38.1115827Z Ran 6 tests in 0.221s",
+      "2026-11-30T16:50:38.3657029Z Ran 26 tests in 0.200s",
+      "2026-11-30T16:50:38.6869547Z Ran 2 tests in 0.280s",
+      "2026-11-30T16:50:45.7569266Z Ran 3 tests in 7.025s"
+    ]
+  },
+  "harness_changes": {
+    "base": "c3596135d1101702d0e84d66d3a17be516199343",
+    "head": "86bf43a2efd06e97a4079f026a7efcdb86d918bd",
+    "status": "ahead",
+    "ahead_by": 1,
+    "files": [
+      {
+        "filename": ".github/workflows/wasm-cpm-board.yml",
+        "status": "modified",
+        "additions": 3,
+        "deletions": 0,
+        "patch": "@@ -150,6 +150,9 @@ jobs:\n     steps:\n       - name: Preserve source bytes when verifying cross-platform hashes\n         run: git config --global core.autocrlf false\n+      - name: Allow long source paths on Windows\n+        if: runner.os == 'Windows'\n+        run: git config --global core.longpaths true\n       - uses: actions/checkout@v4\n       - uses: actions/checkout@v4\n         with:"
+      },
+      {
+        "filename": "tests/cpm-wasm/test_compiler_host.mjs",
+        "status": "modified",
+        "additions": 3,
+        "deletions": 2,
+        "patch": "@@ -2,13 +2,14 @@\n // qualification lives alongside this file and exercises the built WASM tools.\n import assert from 'node:assert/strict';\n import { after, beforeEach, test } from 'node:test';\n-import { copyFile, mkdtemp, rm, writeFile } from 'node:fs/promises';\n+import { copyFile, mkdtemp, realpath, rm, writeFile } from 'node:fs/promises';\n import { tmpdir } from 'node:os';\n import path from 'node:path';\n import { fileURLToPath, pathToFileURL } from 'node:url';\n \n const tools = ['cowfe-16bit', 'cowbe-z80', 'cowbe-8080', 'cowlink-ncpmz', 'cowlink-ncpm', 'zmac'];\n-const temporary = await mkdtemp(path.join(tmpdir(), 'cowgol-cpm-host-test-'));\n+// Node resolves module symlinks; expected fixture URLs must use the same path.\n+const temporary = await realpath(await mkdtemp(path.join(tmpdir(), 'cowgol-cpm-host-test-')));\n after(() => rm(temporary, { recursive: true, force: true }));\n await copyFile(new URL('../../rt/cpm-wasm/compiler-host.mjs', import.meta.url), path.join(temporary, 'compiler-host.mjs'));\n // Each real static import is replaced in a temporary copy, not in the source"
+      }
+    ]
+  },
+  "initial_failures_and_resolution": [
+    {
+      "original_head_sha": "c3596135d1101702d0e84d66d3a17be516199343",
+      "original_failed_job_id": 142005390247,
+      "original_failed_job_url": "https://github.com/CrispStrobe/cowgol/actions/runs/46459602858/job/142005390247",
+      "diagnosis": "Git for Windows rejected deeply nested historical receipt paths with Filename too long; no compiler or runtime tests executed.",
+      "correction": "Enable git core.longpaths before the bw-board checkout on Windows.",
+      "corrected_job_id": 142018293752,
+      "corrected_result": "success"
+    },
+    {
+      "original_head_sha": "c3596135d1101702d0e84d66d3a17be516199343",
+      "original_failed_job_id": 142005390480,
+      "original_failed_job_url": "https://github.com/CrispStrobe/cowgol/actions/runs/46459602858/job/142005390480",
+      "diagnosis": "The default runtime URL test compared the symlink spelling /var/folders against the imported module's canonical /private/var/folders path. Actual compile/boot qualification did not execute after the failing unit command.",
+      "correction": "Canonicalize the expected temporary directory with filesystem realpath before comparing the fileURLToPath result.",
+      "corrected_job_id": 142018293930,
+      "corrected_result": "success"
+    }
+  ],
+  "notes": [
+    "All 16 non-skipped jobs on the corrected source passed. Two C bridge matrix jobs and seven scoped workflows were intentionally skipped, separately counted.",
+    "The CI synthetic merge checkout and reviewed source head have identical Git trees. Bundle and independent native-reference manifests identify the actual CI checkout.",
+    "Browser scenarios include the adjacent HTTP loader case, hence 20 page and worker runs; Node qualification has 19 main and worker runs.",
+    "Initial Windows checkout and macOS unit-fixture failures are preserved separately; the corrected source passed both platforms' real qualification.",
+    "Artifact digests are GitHub-provided metadata. This audit did not download and locally rehash these archives; separate reconstruction and download receipts establish those checks.",
+    "Audit actions were read-only; no jobs were manually rerun or cancelled and no labels or dispatches were added."
+  ]
+}

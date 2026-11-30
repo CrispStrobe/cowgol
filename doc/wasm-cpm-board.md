@@ -156,8 +156,10 @@ console.log('Completed CP/M warm boot:', result.completed);
 
 Completion requires guest entry at `0x0100`, a subsequent BIOS warm boot, then
 idle BIOS console input. The adapter decodes the supplied BIOS jump table;
-printing `A>` cannot fake completion. Unused guest input is drained at warm
-boot so it cannot become a second shell command.
+it verifies the relevant BIOS executable code, observes pristine CCP/BDOS
+reentry and checks that the final console call returns to the OS. Printing
+`A>` or patching WBOOT to return to guest code cannot fake completion. Unused
+guest input is drained at warm boot so it cannot become a second shell command.
 
 The result reports `completed`, `reason`, `guestStarted`, `warmBooted`, total
 and guest step counts, input consumption, the actual command tail, full raw
@@ -172,6 +174,13 @@ CP/M warm boot supplies no numeric application exit code. Application checks
 must inspect output and files as appropriate. `CowgolCpmRunError` identifies
 step/output exhaustion, CPU halt, failed program entry or a machine-ABI
 mismatch, with the observed phase and output. Hardware execution is not claimed.
+
+The continuation also repairs the existing board BIOS's page-zero vector in
+[bw-board PR #814](https://github.com/CrispStrobe/bw-board/pull/814). Its fixed
+implementation is `23eba2a2`, integrated at `7deea79d`; the loaded CP/M modules
+and ROMs match between those identities. The [qualification report](wasm-cpm-board-20261130.md)
+distinguishes the six-platform baseline-machine matrix from the additional
+Node/Firefox and application checks against the corrected BIOS.
 
 ## Qualification and reconstruction
 
@@ -195,6 +204,8 @@ python3 tests/test_cpm_wasm_tools_build.py -v
 python3 tests/cpm-wasm/prepare-native.py --board /path/to/bw-board
 node tests/cpm-wasm/qualify-node.mjs dist/cpm-wasm-tools /path/to/bw-board \
   .obj/cpm-wasm-native/manifest.json .obj/cpm-wasm-node.json
+python3 -m pip install playwright==1.62.0
+python3 -m playwright install --with-deps chromium
 python3 tests/cpm-wasm/qualify-browser.py --bundle dist/cpm-wasm-tools \
   --board /path/to/bw-board --manifest .obj/cpm-wasm-native/manifest.json \
   --browser chromium --output .obj/cpm-wasm-chromium.json
