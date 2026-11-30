@@ -123,3 +123,44 @@ matrix. No hosted CI result is inferred from the Linux receipts. The
 qualification JSON also records corrected prequalification command/staging
 errors; none is silently counted as a passing producer run. Earlier-author
 authority and D03's object-level runtime closure remain unresolved.
+
+## Trusted notice bytes with automatic CRLF checkout
+
+The trusted-checkout comparison introduces a specific portability
+requirement: Git must materialize the four original notice files without
+changing their bytes. The hosted CP/M workflow already sets
+`core.autocrlf=false`, so it did not expose a consumer checkout configured
+with `core.autocrlf=true`.
+
+[autocrlf-checkout.json](autocrlf-checkout.json) records real temporary Git
+clones/indexes using that setting on Linux. Before the fix, a clean checkout
+of public `35d149d94330c54f482ef4ed02e76b2420088c2a` converted all four LF
+notice blobs to CRLF. The unchanged valid Linux-produced package from
+`07280ffaf6c15254f56ff18186393b57f8ef2a2c` then failed verification with
+`required notice differs from trusted source: COPYING.zmac`.
+
+| Original source path | Git blob bytes | Converted working-copy bytes | Bytes after the rule |
+| --- | ---: | ---: | ---: |
+| `third_party/zmac/COPYING.publicdomain` | 3,474 | 3,550 | 3,474 |
+| `third_party/zmac/NOTICE.zmac` | 4,926 | 5,013 | 4,926 |
+| `third_party/zmac/COPYING.cc0` | 7,048 | 7,169 | 7,048 |
+| `third_party/zmac/COPYING.bison` | 38,166 | 38,902 | 38,166 |
+
+The fix adds `-text` for exactly these four paths in `.gitattributes`.
+It preserves their committed bytes; it changes no notice content, verifier
+code, assembler output, or broader line-ending policy. A second fresh Git
+checkout with `core.autocrlf=true` reports `i/lf w/lf attr/-text` for all
+four files, matches every original blob SHA-256, remains Git-clean and
+successfully verifies the same 27-payload package. The receipt identifies
+the tested attributes blob and an explicitly temporary, unpublished local
+test revision; it does not present that test revision as a public commit.
+
+An existing working tree may retain already-converted CRLF copies in Git's
+stat cache when only the attributes change. That behavior was also
+observed here. A fresh checkout avoids it. In the temporary existing
+checkout, re-materializing exactly the four converted files from the index
+and refreshing their index metadata restored the original bytes and
+successful verification, with all four Git blobs unchanged. The receipt
+retains the ineffective cached refresh attempts as well as that successful
+result. This is checkout-byte evidence, not a new Windows execution claim
+or a replacement for the hosted OS matrix.
