@@ -56,7 +56,7 @@ def validate_metadata(data, metadata):
     if not isinstance(symbols, dict) or set(symbols) != {"TOP", "WS", "LOMEM"}:
         raise ValueError("metadata must describe TOP, WS and LOMEM explicitly")
     for value in symbols.values():
-        if value is not None and (type(value) is not int or not -2147483647 <= value <= 2147483647):
+        if value is not None and (type(value) is not int or not 0 <= value <= 65536):
             raise ValueError("invalid layout symbol")
     for name, first, last in (("stackBytes", "TOP", "WS"), ("workspaceBytes", "WS", "LOMEM")):
         expected = symbols[last] - symbols[first] if symbols[first] is not None and symbols[last] is not None else None

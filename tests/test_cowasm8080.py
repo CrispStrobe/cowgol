@@ -187,6 +187,17 @@ class Cowasm8080Tests(unittest.TestCase):
         self.succeeds("db 42", "2a", origin="0ffffh")
         self.assertEqual(json.loads(self.metadata.read_text())["imageEnd"], 65536)
 
+    def test_metadata_rejects_non_address_symbols_before_opening_outputs(self):
+        self.fails("db 1\nTOP equ -2147483647\nWS equ 2147483647\nLOMEM equ -2147483647",
+                   "layout symbol outside address space", line=3)
+        self.fails("db 1\nTOP equ 65537", "layout symbol outside address space", line=3)
+        # Inverted but representable addresses remain observed facts, not a
+        # silently invented valid CP/M stack; A02 must reject the layout.
+        self.succeeds("db 1\nTOP equ 65536\nWS equ 0\nLOMEM equ 65536", "01")
+        metadata = json.loads(self.metadata.read_text())
+        self.assertEqual(metadata["stackBytes"], -65536)
+        self.assertEqual(metadata["workspaceBytes"], 65536)
+
     def test_nested_conditionals_and_later_pass_errors(self):
         self.succeeds("if 0\nif 1\ndb 1\nendif\nelse\ndb 2\nendif", "02")
         self.succeeds("if 1\nif 0\ndb 1\nelse\ndb 3\nendif\nelse\ndb 2\nendif", "03")
@@ -200,6 +211,8 @@ class Cowasm8080Tests(unittest.TestCase):
     def test_skipped_operands_are_not_conditional_directives(self):
         self.succeeds("if 0\ndb IF,ENDIF,ELSE\ninvalid equ ENDIF\nelse\ndb 42\nendif", "2a")
         self.succeeds("if 0\nlabel: if 1\ndb 1\nendif\nelse\ndb 42\nendif", "2a")
+        self.fails("if 0\nif 1\ndb 1\nelse\ndb 2\nelse\ndb 3\nendif\nelse\ndb 4\nendif",
+                   "duplicate ELSE", line=7)
 
     def test_line_numbers_remain_located_after_65535_lines(self):
         self.fails("; comment\n" * 65536 + "mvi a,256", "byte value out of range", line=65538)
@@ -217,10 +230,10 @@ class Cowasm8080Tests(unittest.TestCase):
                 self.assertEqual(process.returncode, 0, process.stdout + process.stderr)
                 self.assertEqual(self.image.read_bytes(), bytes.fromhex(expected))
 
-    def driver(self, source, *args):
+    def driver(self, source, *args, env=None):
         return subprocess.run([sys.executable, str(ROOT / "scripts/assemble-8080.py"), str(source),
                                "--assembler", str(self.assembler), *map(str, args)],
-                              capture_output=True, text=True, timeout=10)
+                              capture_output=True, text=True, timeout=10, env=env)
 
     def test_staged_driver_protects_source_aliases_and_prior_outputs(self):
         self.source.write_text("org 100h\ndb 42\nend\n")
@@ -253,6 +266,33 @@ class Cowasm8080Tests(unittest.TestCase):
         self.assertEqual(self.image.read_bytes(), b"*")
         self.assertEqual(json.loads(self.metadata.read_text())["imageSize"], 1)
         self.assertIn("db 42", self.listing.read_text())
+
+    @unittest.skipUnless(sys.platform.startswith("linux"), "POSIX pwrite fault injection uses Linux /proc")
+    def test_short_writes_fail_and_preserve_every_published_artifact(self):
+        # LD_PRELOAD separates paths on whitespace even when the caller uses
+        # an argument vector; keep the library path separate from spaced inputs.
+        shim_directory = tempfile.TemporaryDirectory(prefix="cowasm-shortwrite-")
+        self.addCleanup(shim_directory.cleanup)
+        shim = Path(shim_directory.name) / "short-write.so"
+        subprocess.run(["cc", "-shared", "-fPIC", str(ROOT / "tests/cowasm8080/short-write.c"),
+                        "-o", str(shim), "-ldl"], check=True, capture_output=True, timeout=30)
+        self.source.write_text("org 100h\n" + "db 42\n" * 1024 + "end\n")
+        source_bytes = self.source.read_bytes()
+        for suffix in (".bin", ".lst", ".json"):
+            with self.subTest(suffix=suffix):
+                previous = {self.image: b"previous COM", self.listing: b"previous listing",
+                            self.metadata: b"previous metadata"}
+                for path, data in previous.items():
+                    path.write_bytes(data)
+                environment = dict(os.environ, LD_PRELOAD=str(shim), COWASM_TEST_SHORT_WRITE_SUFFIX=suffix)
+                result = self.driver(self.source, "-o", self.image, "-l", self.listing,
+                                     "-m", self.metadata, env=environment)
+                self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+                diagnostic = "listing write failed" if suffix == ".lst" else "output write failed"
+                self.assertIn(diagnostic, result.stdout + result.stderr)
+                self.assertEqual(self.source.read_bytes(), source_bytes)
+                for path, data in previous.items():
+                    self.assertEqual(path.read_bytes(), data)
 
     @unittest.skipUnless(sys.platform.startswith("linux"), "/dev/full is a Linux write-error witness")
     def test_buffered_output_failure_has_nonzero_status(self):

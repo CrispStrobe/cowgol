@@ -87,6 +87,7 @@ record Symbol is
     unresolved: uint8;
     previousValue: int32;
     previousUnresolved: uint8;
+    definitionLine: uint32;
 end record;
 
 var symbolTable: [Symbol][32];
@@ -237,6 +238,7 @@ sub AddSymbol(psymbol: [[Symbol]], name: string) is
     tokenSymbol.unresolved := 1;
     tokenSymbol.previousValue := 0;
     tokenSymbol.previousUnresolved := 1;
+    tokenSymbol.definitionLine := 0;
 	tokenSymbol.callback := UndefinedLabelCb;
 	tokenSymbol.next := [psymbol];
 	tokenSymbol.name := name;
@@ -754,6 +756,7 @@ sub DefineLabel(value: int32, unresolved: uint8) is
     currentLabel.unresolved := unresolved;
     currentLabel.callback := EquLabelCb;
     currentLabel.definitionPass := pass;
+    currentLabel.definitionLine := lineno;
 end sub;
 
 sub SetImplicitLabel() is
@@ -793,6 +796,7 @@ sub SetCb implements SymbolCallback is
     currentLabel.callback := SetLabelCb;
     currentLabel.unresolved := expressionUnknown;
     currentLabel.definitionPass := pass;
+    currentLabel.definitionLine := lineno;
 end sub;
 
 sub EndIfCb implements SymbolCallback is
@@ -805,6 +809,8 @@ end sub;
 # Scan inactive code without evaluating its operands, but honor nesting.
 sub SkipConditional(allowElse: uint8): (atElse: uint8) is
     var nesting: uint8 := 0;
+    var seenElse: uint8[32];
+    MemZero(&seenElse[0], @bytesof seenElse);
     var statementStart: uint8 := 1;
     loop
         var token := ReadToken();
@@ -825,6 +831,7 @@ sub SkipConditional(allowElse: uint8): (atElse: uint8) is
                 elseif token == TOKEN_IDENTIFIER then
                     if StrCmp(tokenSymbol.name, "IF") == 0 then
                         if nesting == 31 then SimpleError("conditional nesting too deep"); end if;
+                        seenElse[nesting] := 0;
                         nesting := nesting + 1;
                     elseif tokenSymbol.callback == EndIfCb then
                         if nesting == 0 then
@@ -833,11 +840,17 @@ sub SkipConditional(allowElse: uint8): (atElse: uint8) is
                             return;
                         end if;
                         nesting := nesting - 1;
-                    elseif (StrCmp(tokenSymbol.name, "ELSE") == 0) and (nesting == 0) then
-                        if allowElse == 0 then SimpleError("duplicate ELSE"); end if;
-                        Expect(TOKEN_NL);
-                        atElse := 1;
-                        return;
+                    elseif StrCmp(tokenSymbol.name, "ELSE") == 0 then
+                        if nesting == 0 then
+                            if allowElse == 0 then SimpleError("duplicate ELSE"); end if;
+                            Expect(TOKEN_NL);
+                            atElse := 1;
+                            return;
+                        elseif seenElse[nesting-1] != 0 then
+                            SimpleError("duplicate ELSE");
+                        else
+                            seenElse[nesting-1] := 1;
+                        end if;
                     end if;
                 end if;
             end if;
@@ -1074,112 +1087,112 @@ end sub;
 sub InitialiseSymbolTable() is
 	var s: Symbol;
 	var symbols: Symbol[] := {
-		{ "AND",   OP_AND, OperatorCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "A",     7,      EquLabelCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "ANA",   0xa0,   AluSrcCb,   &s, 255, 0, 0, 0, 0, 1 },
-		{ "ADD",   0x80,   AluSrcCb,   &s, 255, 0, 0, 0, 0, 1 },
-		{ "ADC",   0x88,   AluSrcCb,   &s, 255, 0, 0, 0, 0, 1 },
-		{ "ANI",   0xe6,   Simple2BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "ADI",   0xc6,   Simple2BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "ACI",   0xce,   Simple2BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "B",     0,      EquLabelCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "C",     1,      EquLabelCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "CALL",  0xcd,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "CMP",   0xb8,   AluSrcCb,   &s, 255, 0, 0, 0, 0, 1 },
-		{ "CPI",   0xfe,   Simple2BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "CNZ",   0xc4,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "CZ",    0xcc,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "CNC",   0xd4,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "CC",    0xdc,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "CPO",   0xe4,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "CPE",   0xec,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "CP",    0xf4,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "CM",    0xfc,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "CMA",   0x2f,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "CMC",   0x3f,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "DB",    0,      DbCb,       &s, 255, 0, 0, 0, 0, 1 },
-		{ "DS",    0,      DsCb,       &s, 255, 0, 0, 0, 0, 1 },
-		{ "DW",    0,      DwCb,       &s, 255, 0, 0, 0, 0, 1 },
-		{ "D",     2,      EquLabelCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "DCX",   0x0b,   RpCb,       &s, 255, 0, 0, 0, 0, 1 },
-		{ "DAD",   0x09,   RpCb,       &s, 255, 0, 0, 0, 0, 1 },
-		{ "DCR",   0x05,   AluDstCb,   &s, 255, 0, 0, 0, 0, 1 },
-		{ "DAA",   0x27,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "DI",    0xf3,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "EQU",   0,      EquCb,      &s, 255, 0, 0, 0, 0, 1 },
-		{ "ELSE",  0,      ElseCb,     &s, 255, 0, 0, 0, 0, 1 },
-		{ "ENDIF", 0,      EndIfCb,    &s, 255, 0, 0, 0, 0, 1 },
-		{ "E",     3,      EquLabelCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "END",   0,      EndCb,      &s, 255, 0, 0, 0, 0, 1 },
-		{ "EI",    0xfb,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "H",     4,      EquLabelCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "HLT",   0x76,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "IF",    0,      IfCb,       &s, 255, 0, 0, 0, 0, 1 },
-		{ "INX",   0x03,   RpCb,       &s, 255, 0, 0, 0, 0, 1 },
-		{ "INR",   0x04,   AluDstCb,   &s, 255, 0, 0, 0, 0, 1 },
-		{ "IN",    0xdb,   Simple2BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "JMP",   0xc3,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "JNZ",   0xc2,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "JZ",    0xca,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "JNC",   0xd2,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "JC",    0xda,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "JPO",   0xe2,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "JPE",   0xea,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "JP",    0xf2,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "JM",    0xfa,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "L",     5,      EquLabelCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "LDAX",  0x0a,   RpCb,       &s, 255, 0, 0, 0, 0, 1 },
-		{ "LDA",   0x3a,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "LXI",   0,      LxiCb,      &s, 255, 0, 0, 0, 0, 1 },
-		{ "LHLD",  0x2a,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "MOD",   OP_MOD, OperatorCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "M",     6,      EquLabelCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "MOV",   0,      MovCb,      &s, 255, 0, 0, 0, 0, 1 },
-		{ "MVI",   0,      MviCb,      &s, 255, 0, 0, 0, 0, 1 },
-		{ "NOT",   OP_NOT, OperatorCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "NOP",   0x00,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "OR",    OP_OR,  OperatorCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "ORG",   0,      OrgCb,      &s, 255, 0, 0, 0, 0, 1 },
-		{ "ORA",   0xb0,   AluSrcCb,   &s, 255, 0, 0, 0, 0, 1 },
-		{ "ORI",   0xf6,   Simple2BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "OUT",   0xd3,   Simple2BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "PSW",   6,      EquLabelCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "PUSH",  0xc5,   RpCb,       &s, 255, 0, 0, 0, 0, 1 },
-		{ "POP",   0xc1,   RpCb,       &s, 255, 0, 0, 0, 0, 1 },
-		{ "PCHL",  0xe9,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "RET",   0xc9,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "RNZ",   0xc0,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "RZ",    0xc8,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "RNC",   0xd0,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "RC",    0xd8,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "RPO",   0xe0,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "RPE",   0xe8,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "RP",    0xf0,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "RM",    0xf8,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "RST",   0xc7,   RstCb,      &s, 255, 0, 0, 0, 0, 1 },
-		{ "RAL",   0x17,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "RAR",   0x1f,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "RLC",   0x07,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "RRC",   0x0f,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "SHL",   OP_SHL, OperatorCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "SHR",   OP_SHR, OperatorCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "SET",   0,      SetCb,      &s, 255, 0, 0, 0, 0, 1 },
-		{ "SP",    6,      EquLabelCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "STAX",  0x02,   RpCb,       &s, 255, 0, 0, 0, 0, 1 },
-		{ "STA",   0x32,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "SUB",   0x90,   AluSrcCb,   &s, 255, 0, 0, 0, 0, 1 },
-		{ "SBB",   0x98,   AluSrcCb,   &s, 255, 0, 0, 0, 0, 1 },
-		{ "SBI",   0xde,   Simple2BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "SUI",   0xd6,   Simple2BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "SHLD",  0x22,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "SPHL",  0xf9,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "STC",   0x37,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "TITLE", 0,      TitleCb,    &s, 255, 0, 0, 0, 0, 1 },
-		{ "XOR",   OP_XOR, OperatorCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "XRA",   0xa8,   AluSrcCb,   &s, 255, 0, 0, 0, 0, 1 },
-		{ "XRI",   0xee,   Simple2BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "XCHG",  0xeb,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1 },
-		{ "XTHL",  0xe3,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1 },
+		{ "AND",   OP_AND, OperatorCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "A",     7,      EquLabelCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "ANA",   0xa0,   AluSrcCb,   &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "ADD",   0x80,   AluSrcCb,   &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "ADC",   0x88,   AluSrcCb,   &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "ANI",   0xe6,   Simple2BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "ADI",   0xc6,   Simple2BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "ACI",   0xce,   Simple2BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "B",     0,      EquLabelCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "C",     1,      EquLabelCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "CALL",  0xcd,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "CMP",   0xb8,   AluSrcCb,   &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "CPI",   0xfe,   Simple2BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "CNZ",   0xc4,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "CZ",    0xcc,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "CNC",   0xd4,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "CC",    0xdc,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "CPO",   0xe4,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "CPE",   0xec,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "CP",    0xf4,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "CM",    0xfc,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "CMA",   0x2f,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "CMC",   0x3f,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "DB",    0,      DbCb,       &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "DS",    0,      DsCb,       &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "DW",    0,      DwCb,       &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "D",     2,      EquLabelCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "DCX",   0x0b,   RpCb,       &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "DAD",   0x09,   RpCb,       &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "DCR",   0x05,   AluDstCb,   &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "DAA",   0x27,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "DI",    0xf3,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "EQU",   0,      EquCb,      &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "ELSE",  0,      ElseCb,     &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "ENDIF", 0,      EndIfCb,    &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "E",     3,      EquLabelCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "END",   0,      EndCb,      &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "EI",    0xfb,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "H",     4,      EquLabelCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "HLT",   0x76,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "IF",    0,      IfCb,       &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "INX",   0x03,   RpCb,       &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "INR",   0x04,   AluDstCb,   &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "IN",    0xdb,   Simple2BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "JMP",   0xc3,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "JNZ",   0xc2,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "JZ",    0xca,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "JNC",   0xd2,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "JC",    0xda,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "JPO",   0xe2,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "JPE",   0xea,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "JP",    0xf2,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "JM",    0xfa,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "L",     5,      EquLabelCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "LDAX",  0x0a,   RpCb,       &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "LDA",   0x3a,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "LXI",   0,      LxiCb,      &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "LHLD",  0x2a,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "MOD",   OP_MOD, OperatorCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "M",     6,      EquLabelCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "MOV",   0,      MovCb,      &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "MVI",   0,      MviCb,      &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "NOT",   OP_NOT, OperatorCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "NOP",   0x00,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "OR",    OP_OR,  OperatorCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "ORG",   0,      OrgCb,      &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "ORA",   0xb0,   AluSrcCb,   &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "ORI",   0xf6,   Simple2BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "OUT",   0xd3,   Simple2BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "PSW",   6,      EquLabelCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "PUSH",  0xc5,   RpCb,       &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "POP",   0xc1,   RpCb,       &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "PCHL",  0xe9,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "RET",   0xc9,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "RNZ",   0xc0,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "RZ",    0xc8,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "RNC",   0xd0,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "RC",    0xd8,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "RPO",   0xe0,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "RPE",   0xe8,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "RP",    0xf0,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "RM",    0xf8,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "RST",   0xc7,   RstCb,      &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "RAL",   0x17,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "RAR",   0x1f,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "RLC",   0x07,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "RRC",   0x0f,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "SHL",   OP_SHL, OperatorCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "SHR",   OP_SHR, OperatorCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "SET",   0,      SetCb,      &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "SP",    6,      EquLabelCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "STAX",  0x02,   RpCb,       &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "STA",   0x32,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "SUB",   0x90,   AluSrcCb,   &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "SBB",   0x98,   AluSrcCb,   &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "SBI",   0xde,   Simple2BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "SUI",   0xd6,   Simple2BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "SHLD",  0x22,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "SPHL",  0xf9,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "STC",   0x37,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "TITLE", 0,      TitleCb,    &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "XOR",   OP_XOR, OperatorCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "XRA",   0xa8,   AluSrcCb,   &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "XRI",   0xee,   Simple2BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "XCHG",  0xeb,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "XTHL",  0xe3,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
 	};
 
 	var p := &symbols[0];
@@ -1347,6 +1360,26 @@ sub CheckForUndefinedSymbols() is
     end if;
 end sub;
 
+# With -m, named layout symbols describe addresses (or the exclusive end).
+# Validate their domain before opening outputs so derived sizes cannot wrap.
+sub ValidateMetadataSymbols() is
+    if metadataFilename == nil then return; end if;
+    var names: string[] := { "TOP", "WS", "LOMEM" };
+    var index: uint8 := 0;
+    while index != @sizeof names loop
+        var symbol := [FindSymbol(names[index])];
+        if symbol != nil then
+            if (symbol.definitionPass == pass) and (symbol.unresolved == 0) then
+                if (symbol.value < 0) or (symbol.value > 65536) then
+                    lineno := symbol.definitionLine;
+                    SimpleError("layout symbol outside address space (0..65536)");
+                end if;
+            end if;
+        end if;
+        index := index + 1;
+    end loop;
+end sub;
+
 sub ParseArguments() is
 	sub SyntaxError() is
 		StartError();
@@ -1431,6 +1464,7 @@ loop
     if pass >= 32 then SimpleError("assembly did not converge after 32 passes"); end if;
 end loop;
 CheckForUndefinedSymbols();
+ValidateMetadataSymbols();
 if FCBOpenOut(&outputFile, outputFilename) != 0 then SimpleError("cannot open output"); end if;
 if listingFilename != nil then
     if FCBOpenOut(&listingFile, listingFilename) != 0 then SimpleError("cannot open listing"); end if;
@@ -1441,6 +1475,7 @@ Pass();
 CheckSetConvergence();
 CheckForUndefinedSymbols();
 if labelsChanged != 0 then SimpleError("assembly changed during output pass"); end if;
+ValidateMetadataSymbols();
 
 sub SafeFCBClose(fcb: [FCB], name: string) is
     FCBFlush(fcb);
