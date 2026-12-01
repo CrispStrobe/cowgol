@@ -72,6 +72,43 @@ byte-for-byte with the same local `cc -O0` compiler. The
 These observations preserve the tested full-profile behavior; they are not
 an exhaustive 68040 floating-point conformance qualification.
 
+## Preserved raw evidence
+
+The complete clean run, actual source copies, generated opcode sources,
+executables, static libraries, build graphs, command output and receipts
+are retained in three raw-byte archive parts. The archive also preserves
+the before/after full-core comparison and the investigation that found no
+historical public Amiga/TOS compiler images available for an additional
+local replay. That investigation supplies no new guest execution result.
+
+[Archive identity and part hashes](archive-summary.json): **9,615,073
+bytes**, SHA-256
+`2f0bd168a34d3ba74233465f417afdd4ffd4bd6ed8af059bda386c4c6d3640fb`.
+The independent [archive verifier](independent-verification.json) reopened
+all 503 regular members and checked all **502 indexed files** by size,
+SHA-256 and mode. It checked **203 original Git source bindings**, three
+full-core object comparisons and 174 safe dereferenced internal symlinks.
+Only 15 Python bytecode/cache files were omitted. The earlier full-review
+after-copy is tied to identical production inputs at `d835a547`; it is not
+misrepresented as having that complete later repository tree.
+
+Reassemble and verify from this directory:
+
+```sh
+python3 reassemble-evidence.py --output /tmp/l03-local-evidence.tar.gz
+python3 verify_evidence.py /tmp/l03-local-evidence.tar.gz --repo ../..
+```
+
+The reassembly helper was actually executed and its
+[verification receipt](reassembly-verification.json) is retained. The
+[per-file manifest](manifest.json) and
+[source verification](source-verification.json) identify every input.
+The full research archive deliberately includes the retained 68040/
+SoftFloat positive control and ancillary historical example sources. The
+dependency exclusion applies to the selected 68000 production build inputs
+and linked code; it is not a claim about every file in this evidence archive
+or a future product source package.
+
 ## Hosted and integration gates
 
 [Required gates](required-hosted-gates.json) bind six actual jobs and five
