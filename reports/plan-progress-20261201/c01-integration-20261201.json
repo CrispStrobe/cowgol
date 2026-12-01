@@ -1,0 +1,249 @@
+{
+  "scope": "C01 host/embedded-console C profile API only",
+  "head": "ae9401a21bda877fad596f366e6e402a76841028",
+  "base": "bb5f2d5f00b25f2220fc6164ecb7a9cfd3646cd1",
+  "testedMergeCheckout": "8c911e3606d39772cc25239730aa07202fa36aa5",
+  "qualifiedTree": "89c718b911dd749ace5bd9b54cd00672979b726f",
+  "mergeCommit": "034700f7a772b030cf3cbc8b92a83458e01565cd",
+  "mergedAt": "2026-12-01T06:08:58Z",
+  "lastRequiredJobCompletedAt": "2026-12-01T05:01:46Z",
+  "requiredJobs": 28,
+  "successfulJobs": 28,
+  "workflows": [
+    {
+      "path": ".github/workflows/ccpp.yml",
+      "runId": 46577890736,
+      "attempt": 1,
+      "event": "pull_request",
+      "jobs": [
+        {
+          "id": 142404868191,
+          "name": "build-linux",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/brickwright.yml",
+      "runId": 46577890602,
+      "attempt": 1,
+      "event": "pull_request",
+      "jobs": [
+        {
+          "id": 142404867947,
+          "name": "cgen-host",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/wasm-cpm-board.yml",
+      "runId": 46577890660,
+      "attempt": 1,
+      "event": "pull_request",
+      "jobs": [
+        {
+          "id": 142404868001,
+          "name": "Fresh compiler build and native COM comparison",
+          "conclusion": "success"
+        },
+        {
+          "id": 142410191784,
+          "name": "Node 22 / ubuntu-24.04",
+          "conclusion": "success"
+        },
+        {
+          "id": 142410191791,
+          "name": "Node 22 / windows-latest",
+          "conclusion": "success"
+        },
+        {
+          "id": 142410191763,
+          "name": "Node 22 / macos-15-intel",
+          "conclusion": "success"
+        },
+        {
+          "id": 142410191747,
+          "name": "Browser page and worker / chromium",
+          "conclusion": "success"
+        },
+        {
+          "id": 142410192002,
+          "name": "Browser page and worker / firefox",
+          "conclusion": "success"
+        },
+        {
+          "id": 142410192447,
+          "name": "Browser page and worker / webkit",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/wasm-application-host.yml",
+      "runId": 46577890572,
+      "attempt": 1,
+      "event": "pull_request",
+      "jobs": [
+        {
+          "id": 142404867656,
+          "name": "Fresh application bundles with pinned Emscripten",
+          "conclusion": "success"
+        },
+        {
+          "id": 142405863482,
+          "name": "Node 22 on ubuntu-24.04",
+          "conclusion": "success"
+        },
+        {
+          "id": 142405863523,
+          "name": "Node 22 on windows-latest",
+          "conclusion": "success"
+        },
+        {
+          "id": 142405863589,
+          "name": "Node 22 on macos-15-intel",
+          "conclusion": "success"
+        },
+        {
+          "id": 142405863553,
+          "name": "Browser and worker on chromium",
+          "conclusion": "success"
+        },
+        {
+          "id": 142405863666,
+          "name": "Browser and worker on firefox",
+          "conclusion": "success"
+        },
+        {
+          "id": 142405863574,
+          "name": "Browser and worker on webkit",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/wasm-cgen-profiles.yml",
+      "runId": 46577890593,
+      "attempt": 1,
+      "event": "pull_request",
+      "jobs": [
+        {
+          "id": 142404867772,
+          "name": "Fresh C compiler profiles and native parity",
+          "conclusion": "success"
+        },
+        {
+          "id": 142409668427,
+          "name": "C profiles Node 22 / ubuntu-24.04",
+          "conclusion": "success"
+        },
+        {
+          "id": 142409668382,
+          "name": "C profiles Node 22 / windows-latest",
+          "conclusion": "success"
+        },
+        {
+          "id": 142409668457,
+          "name": "C profiles Node 22 / macos-15-intel",
+          "conclusion": "success"
+        },
+        {
+          "id": 142409668345,
+          "name": "C profiles page and worker / chromium",
+          "conclusion": "success"
+        },
+        {
+          "id": 142409668386,
+          "name": "C profiles page and worker / firefox",
+          "conclusion": "success"
+        },
+        {
+          "id": 142409668339,
+          "name": "C profiles page and worker / webkit",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/source-reproducibility.yml",
+      "runId": 46577890694,
+      "attempt": 1,
+      "event": "pull_request",
+      "jobs": [
+        {
+          "id": 142404868190,
+          "name": "Two original-source builds / ubuntu-24.04",
+          "conclusion": "success"
+        },
+        {
+          "id": 142404868527,
+          "name": "Two original-source builds / macos-15-intel",
+          "conclusion": "success"
+        },
+        {
+          "id": 142408091549,
+          "name": "Compare original-source Linux and macOS packages",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/core-build.yml",
+      "runId": 46577890715,
+      "attempt": 1,
+      "event": "pull_request",
+      "jobs": [
+        {
+          "id": 142404868206,
+          "name": "isolated-core",
+          "conclusion": "success"
+        },
+        {
+          "id": 142404868670,
+          "name": "selected-targets",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "keyArtifacts": [
+    {
+      "id": 15454246594,
+      "name": "cowgol-cgen-profile-tools",
+      "digest": "sha256:6530b552b2080620cb9235dce1e9957a93ea518c5ec423377bc6bf3432877d55"
+    },
+    {
+      "id": 15454151927,
+      "name": "cowgol-cgen-profile-reference",
+      "digest": "sha256:a45552c00eeb0f29e1cd2d690683e06d637545791ff19d31833b1bf78c5ad79f"
+    },
+    {
+      "id": 15454325716,
+      "name": "cowgol-cpm-wasm-tools",
+      "digest": "sha256:8235676283b9bf444859ec25ebc24bb4dbde497bc3bded190aa1b2b9d1c22b18"
+    },
+    {
+      "id": 15454835027,
+      "name": "original-source-cross-host-comparison",
+      "digest": "sha256:afad8195cadfb9a7c737c985a120de9300bccb84af5a9128df99c9ccde7c5af0"
+    },
+    {
+      "id": 15454115616,
+      "name": "cowgol-wasm-applications-with-host",
+      "digest": "sha256:14ff56327e4848052e5bc8664cf978e9a48bf4ddc5098e8fc22815b04a055d41"
+    },
+    {
+      "id": 15454305832,
+      "name": "cowgol-selected-target-evidence",
+      "digest": "sha256:59054332d0e9979c73d2d88c7924518cce70dc74fe9fbf250ede09e8709c7467"
+    }
+  ],
+  "boardCommit": "7ae919fdd9c88901617d0379bb537152154868de",
+  "emscripten": "3.1.64",
+  "notes": [
+    "Verified actual required job steps, exact producer checkout, same-package consumer digest checks, and hosted artifact metadata; no independent local ZIP extraction in this run.",
+    "Windows verifies emitted C byte parity; native POSIX C execution is not claimed on Windows.",
+    "No broader package license clearance, board profiles or final application compiler claimed."
+  ]
+}

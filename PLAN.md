@@ -7,7 +7,7 @@ task's owner/scope, prerequisites, exact code entry points and definition of
 done. Read its shared handoff and qualification requirements before starting.
 
 The planning baseline was `afec6f7b`; execution began after PR #21.
-Current qualified `main` is `bb5f2d5f00b25f2220fc6164ecb7a9cfd3646cd1`; default `master` remains at the qualified D03 ancestor `f765aee981d6387f9e6e79b0149f9354ba87bd84`. P01, P03, A01 and P04 remain
+Current qualified implementation `main` is `034700f7a772b030cf3cbc8b92a83458e01565cd`; default `master` remains at the qualified D03 ancestor `f765aee981d6387f9e6e79b0149f9354ba87bd84`. P01, P03, A01 and P04 remain
 integrated; D01's provenance/disposition and D03's CP/M component/source
 increment have now integrated after 26 and 12 mandatory hosted jobs passed.
 The [current reconciliation and repair report](reports/plan-progress-20261201/README.md)
@@ -71,10 +71,10 @@ retain their original producing revisions.
 | P04 | [PR #25](https://github.com/CrispStrobe/cowgol/pull/25): bounded output and managed worker lifecycle | COMPLETE; 45 actual required jobs passed, merged at `0dcbb389` with exact qualified tree; Windows checkout-byte repair qualified |
 | D02 | [PR #26](https://github.com/CrispStrobe/cowgol/pull/26): core/bootstrap and selected-native isolation | INTEGRATED at `bb5f2d5f` after 47 actual required hosted jobs passed; optional-reference distribution remains open |
 | D01 | [PR #27](https://github.com/CrispStrobe/cowgol/pull/27): exact provenance inventory and required notices | INTEGRATED at `0c898bcb` after all 26 required hosted jobs passed; earlier-author authority and default payload limits remain explicit |
-| C01 | [PR #29](https://github.com/CrispStrobe/cowgol/pull/29): portable host/embedded-console C profiles | IN PROGRESS; reconciled with qualified D02 at `ae9401a2`; 28 fresh required jobs including both core-build jobs |
+| C01 | [PR #29](https://github.com/CrispStrobe/cowgol/pull/29): portable host/embedded-console C profiles | INTEGRATED at `034700f7` after all 28 required hosted jobs passed; host/embedded-console API scope complete |
 | D03 | [PR #30](https://github.com/CrispStrobe/cowgol/pull/30): CP/M component inventory and trusted-source verification | CP/M INCREMENT INTEGRATED at `f765aee9`, after all 12 required hosted jobs passed and retarget/prospective-tree identity was verified; broader package/SDK attribution remains open |
 
-P01, P03, A01, P04, D01 and the D03 CP/M increment are now integrated on both main and master at `f765aee981d6387f9e6e79b0149f9354ba87bd84`. D02 has since integrated at `bb5f2d5f`; C01 incorporates that main at `ae9401a2` and requires fresh exact-tree hosted gates. See the [latest integration receipt](reports/plan-progress-20261201/latest-main-integration.json). Queued/skipped
+P01, P03, A01, P04, D01 and the D03 CP/M increment are now integrated on both main and master at `f765aee981d6387f9e6e79b0149f9354ba87bd84`. D02 has since integrated at `bb5f2d5f`; C01 subsequently integrated at `034700f7` after 28 exact-tree hosted gates passed; tracker and final post-merge qualification remain. See the [latest integration receipt](reports/plan-progress-20261201/latest-main-integration.json). Queued/skipped
 jobs are not passed checks, and the remaining roadmap is not complete. Keep A02/A03 and P02
 behind their stated package/consumer prerequisites; D03 consumes the exact
 D01 disposition instead of inferring permission from the repository license.
@@ -139,7 +139,7 @@ target IDs proposed in a card do not exist until implemented.
 | [A03](doc/wasm-portability-roadmap.md#a03) | Implement/adopt required Z80 assembly and retire mandatory zmac | A01/A02; migrate every invocation first |
 | [X01](doc/wasm-portability-roadmap.md#x01) | Produce validated DOS MZ using owned/permissive assembly/linking | Prototype ready; D03 for product package |
 | [X02](doc/wasm-portability-roadmap.md#x02) | Complete browser DOS compiler and existing CPU/DOS execution | X01, D03; P04 lifecycle contract |
-| [C01](doc/wasm-portability-roadmap.md#c01) | Explicit target/profile-aware portable C generation | Host/embedded-console API in PR #29; hosted gates and integration remain; D03 for package |
+| [C01](doc/wasm-portability-roadmap.md#c01) | Explicit target/profile-aware portable C generation | Host/embedded-console API integrated through PR #29; later profiles and D03 package disposition remain |
 | [C02](doc/wasm-portability-roadmap.md#c02) | Complete browser source-to-application-WASM pipeline | C01, D03, P04; WASI pilot then typed host |
 | [B01](doc/wasm-portability-roadmap.md#b01) | Browser Eater W65C02 source-to-ROM pipeline | D03; qualify final assembler |
 | [B02-U/N/M/168](doc/wasm-portability-roadmap.md#b02) | Four separate AVR source-to-ELF/HEX packages | C01, D03; Uno pilot then Nano, Mega and 168P |
@@ -215,4 +215,8 @@ qualification in W4.
 
 ## D02 integration checkpoint (1 December 2026)
 
-D02 core/bootstrap and selected-native scope integrated at `bb5f2d5f00b25f2220fc6164ecb7a9cfd3646cd1` with the exact qualified tree after all 47 actual jobs passed. [Integration receipt](reports/plan-progress-20261201/d02-integration-20261201.json). C01 now reconciles D02 at `ae9401a21bda877fad596f366e6e402a76841028` and requires 28 fresh jobs, including the two new core-build gates. Optional-reference acquisition/distribution and other unfinished roadmap scopes remain open. No A02 feature integration is part of this bounded batch.
+D02 core/bootstrap and selected-native scope integrated at `bb5f2d5f00b25f2220fc6164ecb7a9cfd3646cd1` with the exact qualified tree after all 47 actual jobs passed. [Integration receipt](reports/plan-progress-20261201/d02-integration-20261201.json). C01 reconciled D02 at `ae9401a21bda877fad596f366e6e402a76841028` and subsequently passed all 28 fresh gates, including the two core-build jobs. Optional-reference acquisition/distribution and other unfinished roadmap scopes remain open. No A02 feature integration is part of this bounded batch.
+
+## C01 integration checkpoint (1 December 2026)
+
+PR #29 merged at `034700f7a772b030cf3cbc8b92a83458e01565cd` on exact tree `89c718b911dd749ace5bd9b54cd00672979b726f` after all 28 required hosted jobs passed. All seven scoped implementation PRs are integrated. [C01 integration receipt](reports/plan-progress-20261201/c01-integration-20261201.json) records source, job, artifact and merge identities. Tracker integration and final applicable post-merge checks remain separate. D02/D03 remaining increments, P02/A02/A03/C02, B-series and other roadmap work remain open. No broader licensing clearance is claimed.

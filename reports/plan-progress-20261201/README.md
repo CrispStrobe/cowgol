@@ -264,3 +264,7 @@ remaining target packages retain their own task contracts.
 ## D02 integration and C01 reconciliation
 
 PR #26 merged normally at `bb5f2d5f00b25f2220fc6164ecb7a9cfd3646cd1` after all 47 actual mandatory jobs passed on exact tree `e1defe68d78f3492bb602d6fec4a05a2de9e3ce1`. The [receipt](d02-integration-20261201.json) records jobs, artifact identities and verified merge chronology. Both core/selected gates passed, and all 14 dynamic matrix children ran. C01 was reconciled without conflict at `ae9401a21bda877fad596f366e6e402a76841028`; all 1,178 resulting file entries were compared against the expected three-way inventory. C01 must now pass 28 fresh jobs, including both core-build jobs. D02 optional-reference acquisition/distribution remains open. Main is advanced; master is unchanged. Earlier receipts retain historical identities.
+
+## C01 integration (1 December 2026)
+
+All 28 required jobs passed at `ae9401a21bda877fad596f366e6e402a76841028`, tested prospective merge `8c911e3606d39772cc25239730aa07202fa36aa5`, tree `89c718b911dd749ace5bd9b54cd00672979b726f`. PR #29 merged normally at `034700f7a772b030cf3cbc8b92a83458e01565cd`; main and the merge tree were verified. [Exact hosted job and key artifact receipt](c01-integration-20261201.json). All seven scoped implementation PRs are integrated; tracker and final applicable post-merge checks are still required. Windows C-byte parity does not imply Windows POSIX execution. The later A02 PR #31 is outside this batch.

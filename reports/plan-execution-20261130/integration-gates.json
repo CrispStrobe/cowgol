@@ -288,7 +288,14 @@
       },
       "reconciledWithMain": "bb5f2d5f00b25f2220fc6164ecb7a9cfd3646cd1",
       "localReconciliationReceipt": "reports/plan-progress-20261201/c01/reconciled-main.json",
-      "currentHostedStatus": "Fresh 28-job exact-tree qualification required, including both newly applicable core-build jobs."
+      "currentHostedStatus": "All 28 actual required hosted jobs passed before normal merge; exact qualified tree verified.",
+      "integrated": true,
+      "merged": true,
+      "mergeCommit": "034700f7a772b030cf3cbc8b92a83458e01565cd",
+      "qualifiedTree": "89c718b911dd749ace5bd9b54cd00672979b726f",
+      "testedMergeCheckout": "8c911e3606d39772cc25239730aa07202fa36aa5",
+      "successfulRequiredJobs": 28,
+      "integrationReceipt": "reports/plan-progress-20261201/c01-integration-20261201.json"
     },
     {
       "number": 30,
@@ -325,7 +332,7 @@
     },
     {
       "number": 28,
-      "observedHead": "e552ae1e53440609c55d9ebad04a326e097e1998",
+      "observedHead": "5ffa5307d71b9a86cea5cac8b97d94d6154d975f",
       "requiredWorkflows": [
         ".github/workflows/ccpp.yml",
         ".github/workflows/brickwright.yml"
@@ -334,8 +341,8 @@
       "fullTierRequired": false,
       "dependencies": [],
       "scope": "Tracker documentation and raw evidence; refresh actual head and statuses before integration.",
-      "reconciledMain": "bb5f2d5f00b25f2220fc6164ecb7a9cfd3646cd1",
-      "observedHeadNote": "Published checkpoint before this final documentation clarification; refresh the actual PR ref before integration."
+      "reconciledMain": "034700f7a772b030cf3cbc8b92a83458e01565cd",
+      "observedHeadNote": "Parent checkpoint before C01 integration receipt; refresh actual tracker ref, current checks and prospective tree."
     },
     {
       "number": 31,
@@ -390,7 +397,7 @@
     "core-build.yml": "Require isolated-core builds/executions with optional sources physically absent and selected-targets builds/checks with missing selected prerequisites, mixed executor selection, equal-size/preserved-timestamp metadata/bytecode invalidation and CC override controls. Require publication/output preservation.",
     "wasm-cgen-profiles.yml": "Require one fresh source-bound package, nine exact native-driver C matches, independent execution or missing-callback linkage oracle, configuration and in-flight mutation controls, same-package Node Linux/Windows/macOS and all three browser page/worker jobs. Windows C-byte parity is distinct from native POSIX C execution."
   },
-  "qualifiedMain": "bb5f2d5f00b25f2220fc6164ecb7a9cfd3646cd1",
+  "qualifiedMain": "034700f7a772b030cf3cbc8b92a83458e01565cd",
   "continuationBaselineMain": "f80ef483210a4f40050042e96f00b7048c9fc2f5",
   "observedMaster": "f765aee981d6387f9e6e79b0149f9354ba87bd84",
   "fullTierAdditionalWorkflowJobs": {

@@ -500,9 +500,9 @@ DoD:
 
 ### C01
 
-Status: host/embedded-console profile implementation is reconciled with D02 at `ae9401a2`; fresh 28-job exact-tree acceptance remains pending.
+Status (1 December 2026): **host/embedded-console API increment integrated** at `034700f7` after all 28 exact-tree required hosted jobs passed. See the [integration receipt](../reports/plan-progress-20261201/c01-integration-20261201.json). Later profiles and D03 package disposition remain open.
 
-**Execution status (30 November 2026): IN PROGRESS.** [PR #29](https://github.com/CrispStrobe/cowgol/pull/29), evidence head `2af24ece`, implements `compileCowgolProfile`/`cowgolProfile` for host and embedded-console C while retaining the legacy raw-C API. Clean public producer `b177e3f3` passes all nine native-driver C byte comparisons, eight exact executions, absent-callback rejection, 17 invalid-configuration and seven in-flight snapshot controls, plus Node 22/24 and three Linux browser page/worker suites. Current-head hosted operating-system gates, final integration and D03's broader package contract remain separate requirements. No board profile or final application compiler is enabled by this increment.
+**Historical implementation checkpoint (30 November 2026).** [PR #29](https://github.com/CrispStrobe/cowgol/pull/29), evidence head `2af24ece`, implements `compileCowgolProfile`/`cowgolProfile` for host and embedded-console C while retaining the legacy raw-C API. Clean public producer `b177e3f3` passes all nine native-driver C byte comparisons, eight exact executions, absent-callback rejection, 17 invalid-configuration and seven in-flight snapshot controls, plus Node 22/24 and three Linux browser page/worker suites. The later hosted OS gates and integration passed as noted above; D03's broader package contract remains separate. No board profile or final application compiler is enabled by this increment.
 See the [continuation record](../reports/plan-continuation-20261130/README.md)
 for its source-bound package, API guide, raw receipts and host-scope limits.
 
