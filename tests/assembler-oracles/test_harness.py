@@ -124,6 +124,34 @@ class OracleHarnessTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     Q.check_package(package)
 
+    def test_payload_under_aliased_root_is_accepted(self):
+        # macOS temp roots commonly traverse /var -> /private/var. Exercise
+        # the same filesystem relationship on every native test host.
+        actual = self.root / "actual"
+        actual.mkdir()
+        alias = self.root / "alias"
+        alias.symlink_to(actual, target_is_directory=True)
+        payload = actual / "program.bin"
+        payload.write_bytes(b"\0")
+        self.assertEqual(Q.checked_child(alias, "program.bin").read_bytes(), b"\0")
+
+    def test_aliased_root_still_rejects_linked_or_escaping_payloads(self):
+        actual = self.root / "actual"
+        actual.mkdir()
+        alias = self.root / "alias"
+        alias.symlink_to(actual, target_is_directory=True)
+        outside = self.root / "outside"
+        outside.mkdir()
+        (outside / "program.bin").write_bytes(b"\0")
+        (actual / "program.bin").write_bytes(b"\0")
+        (actual / "linked.bin").symlink_to(actual / "program.bin")
+        (actual / "outside.bin").symlink_to(outside / "program.bin")
+        (actual / "escape").symlink_to(outside, target_is_directory=True)
+        for name in ("linked.bin", "outside.bin", "escape/program.bin",
+                     "../outside/program.bin", str(outside / "program.bin")):
+            with self.subTest(path=name), self.assertRaises(ValueError):
+                Q.checked_child(alias, name)
+
     def test_incomplete_or_duplicate_inventory_cannot_be_qualified(self):
         package, manifest = self.package()
         Q.check_package(package)

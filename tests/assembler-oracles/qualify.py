@@ -65,6 +65,9 @@ def checked_child(root: Path, relative: str) -> Path:
     path = Path(relative)
     if path.is_absolute() or any(p in (".", "..") for p in path.parts):
         raise ValueError(f"unsafe payload path: {relative}")
+    # Resolve the selected root as well as the child: macOS temporary paths
+    # may traverse /var -> /private/var. Payload links remain checked below.
+    root = root.resolve(strict=True)
     result = root / path
     if result.is_symlink() or not result.is_file() or root not in result.resolve().parents:
         raise ValueError(f"missing or unsafe payload: {relative}")
