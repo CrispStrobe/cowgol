@@ -163,3 +163,10 @@ Its completion status means the requested observations were recorded, not
 that the reference is a production provider. Compiler-generated evidence
 and a raw private-corpus survey must retain their own input, producer and
 execution scopes rather than borrowing the reviewed fixture results.
+
+The selected Linux/macOS oracle jobs also run this complete public inventory
+with Node 22 and the retained package already in this repository. Their
+always-run artifact step retains complete or staged inventory results, logs,
+both owned executables and the native reference package. Hosted execution
+and artifact verification must finish before those jobs supply qualification;
+adding the workflow step itself is not a pass.

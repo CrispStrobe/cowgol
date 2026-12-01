@@ -8,10 +8,14 @@ on:
       - 'scripts/build-sjasmplus-oracle.py'
       - 'scripts/build-uz80as-oracle.py'
       - 'scripts/compile.py'
+      - 'scripts/assemble-8080.py'
       - 'bootstrap/**'
       - 'src/cowasm/**'
       - 'rt/**'
-      - 'tests/assembler-oracles/**'
+      - 'tests/**'
+      - 'examples/**'
+      - 'tools/cpmemu/biosbdos.z80'
+      - 'reports/a03-z80-adoption-20261201/cowgol-cpm-wasm-tools.zip'
   workflow_dispatch:
 
 permissions:
@@ -107,6 +111,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - name: Acquire the explicit external native oracle source
         uses: actions/checkout@v4
         with:
@@ -152,6 +159,18 @@ jobs:
             --owned-z80 .obj/a04b-cowasmz80 \
             --output-dir .obj/uz80as-oracle-results \
             2>&1 | tee .obj/uz80as-qualification.log
+      - name: Inventory the retained public compiler emissions and BIOS
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 tests/assembler-oracles/inventory_uz80as.py \
+            --package reports/a03-z80-adoption-20261201/cowgol-cpm-wasm-tools.zip \
+            --owned-8080 .obj/a04b-cowasm8080 \
+            --owned-z80 .obj/a04b-cowasmz80 \
+            --uz80as-package .obj/uz80as-oracle \
+            --extract-dir .obj/uz80as-retained-package \
+            --output-dir .obj/uz80as-public-inventory \
+            2>&1 | tee .obj/uz80as-public-inventory.log
       - name: Preserve source-bound package, inputs and all actual results
         if: always()
         uses: actions/upload-artifact@v4
@@ -161,6 +180,9 @@ jobs:
           path: |
             .obj/uz80as-oracle/**
             .obj/uz80as-oracle-results/**
+            .obj/uz80as-public-inventory/**
+            .obj/.uz80as-public-inventory-staging-*/**
+            .obj/uz80as-public-inventory.log
             .obj/.uz80as-oracle-results-staging-*/**
             .obj/a04b-cowasm8080
             .obj/a04b-cowasmz80
