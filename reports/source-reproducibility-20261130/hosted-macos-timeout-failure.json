@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "pullRequestHead": "d97048a3cc585390cb03043f128124bc9bb6f297",
+  "workflowRun": 46516131013,
+  "workflowUrl": "https://github.com/CrispStrobe/cowgol/actions/runs/46516131013",
+  "macosJob": {
+    "id": 142192116073,
+    "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46516131013/job/142192116073",
+    "conclusion": "failure",
+    "completedChecks": {
+      "luaVersion": "5.5.1",
+      "luaOrderingTestsPassed": 4,
+      "newgenOrderingTestsPassed": 2,
+      "bootstrapFixedPoint": {
+        "schemaVersion": 1,
+        "scope": "ncgen versus nncgen generated C fixed point",
+        "sourceCommit": "0cce6df7784f3542bf8684b3808e3e43049eed41",
+        "host": {
+          "system": "Darwin",
+          "architecture": "x86_64"
+        },
+        "tools": [
+          {
+            "tool": "cowfe",
+            "bytes": 758189,
+            "sha256": "1732d3f6f2406734e5a3b7579c48e46b8ccd2b035ebc0c712c2b49587eecfce1"
+          },
+          {
+            "tool": "cowbe",
+            "bytes": 465479,
+            "sha256": "8418c66b6b606b0c01a5cfc9a2e78460c527cc299564fb889a1bbb93961d57ae"
+          },
+          {
+            "tool": "cowlink",
+            "bytes": 167112,
+            "sha256": "b966b919dc530707347ff5fe85dec59f3540fc3ae504fb0b6876283930ec0622"
+          },
+          {
+            "tool": "cowwrap",
+            "bytes": 101280,
+            "sha256": "9b0f30ec7bc3ac647dcd6bbfeca9209bc72fa32d5acdbd706a22811939c641fe"
+          }
+        ]
+      }
+    },
+    "nativeExecution": {
+      "qualified": false,
+      "missingCommand": "timeout",
+      "shellFailureStatus": 127,
+      "outerStepExitCode": 2
+    },
+    "logExcerpt": [
+      "2026-11-30T21:34:46.8675520Z 🍺  /usr/local/Cellar/lua/5.5.1: 30 files, 867KB",
+      "2026-11-30T21:35:58.7992940Z test_opcode_ids_and_constructors_follow_source_order (__main__.GeneratorOrderingTests.test_opcode_ids_and_constructors_follow_source_order) ... ok",
+      "2026-11-30T21:35:59.0109000Z test_real_midcode_declarations_are_stable_in_all_modes (__main__.GeneratorOrderingTests.test_real_midcode_declarations_are_stable_in_all_modes) ... ok",
+      "2026-11-30T21:35:59.2295840Z test_real_readers_writers_and_newgen_terminal_table_are_stable (__main__.GeneratorOrderingTests.test_real_readers_writers_and_newgen_terminal_table_are_stable) ... ok",
+      "2026-11-30T21:35:59.4412650Z test_shared_signatures_use_first_opcode_and_stable_signature_ids (__main__.GeneratorOrderingTests.test_shared_signatures_use_first_opcode_and_stable_signature_ids) ... ok",
+      "2026-11-30T21:35:59.4435300Z Ran 4 tests in 0.703s",
+      "2026-11-30T21:35:59.4625680Z OK",
+      "2026-11-30T21:36:24.3485830Z test_equal_cost_rules_keep_declaration_priority_including_same_line (__main__.NewgenOrderingTests.test_equal_cost_rules_keep_declaration_priority_including_same_line) ... ok",
+      "2026-11-30T21:36:24.4444920Z test_include_order_keeps_priority_when_file_line_numbers_repeat (__main__.NewgenOrderingTests.test_include_order_keeps_priority_when_file_line_numbers_repeat) ... ok",
+      "2026-11-30T21:36:24.4454840Z Ran 2 tests in 24.220s",
+      "2026-11-30T21:36:24.4456140Z OK",
+      "2026-11-30T21:37:25.8231080Z gmake: *** [build/ab.mk:126: tests/+tests-nncgen] Error 127",
+      "2026-11-30T21:37:25.8431540Z /bin/sh: timeout: command not found",
+      "2026-11-30T21:37:25.8457970Z /bin/sh: timeout: command not found",
+      "2026-11-30T21:37:25.8486240Z /bin/sh: timeout: command not found",
+      "2026-11-30T21:37:25.8554960Z ##[error]Process completed with exit code 2."
+    ]
+  },
+  "jobs": [
+    {
+      "id": 142192116073,
+      "name": "Two original-source builds / macos-15-intel",
+      "status": "completed",
+      "conclusion": "failure",
+      "steps": [
+        {
+          "name": "Perturb generator ordering and verify compiler fixed point",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "name": "Independently regenerate and build two complete packages",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Record actual native tools and host identity",
+          "status": "completed",
+          "conclusion": "skipped"
+        }
+      ]
+    },
+    {
+      "id": 142192116748,
+      "name": "Two original-source builds / ubuntu-24.04",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Perturb generator ordering and verify compiler fixed point",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Independently regenerate and build two complete packages",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Record actual native tools and host identity",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 142201704984,
+      "name": "Compare original-source Linux and macOS packages",
+      "status": "completed",
+      "conclusion": "skipped",
+      "steps": []
+    }
+  ],
+  "repair": {
+    "publicCommit": "dfe3482e1d6302cf96e38c2ac55b8899b709b6e9",
+    "tree": "eed40e6933856cd31e5119a162a3c46fb00f9ae7",
+    "localEquivalentCommit": "ce7391b87dc6de0f4ad06d8b200a2496257340b5",
+    "scope": "workflow prerequisites only; no product/compiler/generator source changed",
+    "changes": [
+      "Install Homebrew coreutils on macOS",
+      "Expose $(brew --prefix coreutils)/libexec/gnubin through GITHUB_PATH",
+      "Check command -v timeout, timeout --version and timeout --kill-after=1s 2s true before building",
+      "Record the actual timeout version in the host identity receipt"
+    ],
+    "localValidation": {
+      "workflowYamlParsed": true,
+      "smokeScriptBashSyntaxPassed": true,
+      "gnuTimeoutSmokePassed": true,
+      "host": "Linux x86_64",
+      "timeout": "GNU coreutils 9.7"
+    },
+    "remainingScope": "The repaired hosted macOS native fixtures, both macOS packages and final Linux/macOS exact comparison still must complete. No skip, relaxed timeout or substitute test was introduced."
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "e6970a55c7ffd73415a76b1eb3147d177f29be59",
+  "sourceTree": "d06f9519be870276290b6fb8aae352e093a3a6bb",
+  "worktreeCleanAtBuild": true,
+  "host": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "node": "v22.16.0",
+    "emscripten": "3.1.64"
+  },
+  "observed": {
+    "nodeTests": 58,
+    "artifactContractTests": 13,
+    "catalogTests": 3,
+    "freshPrograms": 2,
+    "portableApplicationRuns": 6,
+    "independentNodeWasiRuns": 2,
+    "browserEngines": [
+      "chromium",
+      "firefox",
+      "webkit"
+    ],
+    "managedWorkersPerBrowser": 13
+  },
+  "initialAttempts": [
+    {
+      "scope": "Chromium managed test worker startup",
+      "result": "failed",
+      "cause": "test adapter installed onmessage only after awaited dynamic import; the first request could be lost",
+      "fix": "install listener synchronously and queue through runtime import promise",
+      "final": "all three packaged browser/worker runs passed"
+    }
+  ],
+  "reviewRepairs": [
+    "cancellation/disposal/replacement while Node termination is pending suppresses stale results",
+    "shared source/stdin views snapshot in parent before worker startup",
+    "iovec snapshot allocation proportional to validated guest table"
+  ],
+  "hostedQualification": "pending; no Windows/macOS result claimed",
+  "webkitEnvironment": {
+    "LD_LIBRARY_PATH": "/workspace/scratch/372870ef0d26/tools/browser-native/usr/lib/x86_64-linux-gnu",
+    "PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS": "1",
+    "reason": "local libGLESv2 available through loader path, system package preflight cannot see it; actual browser ran"
+  },
+  "payloads": {
+    "wasm32-wasi": {
+      "schemaVersion": 1,
+      "target": "wasm32-wasi",
+      "buildPath": "brickwright/wasm32-wasi",
+      "source": "examples/brickwright/embedded-console.cow",
+      "profile": "wasi",
+      "sourceCommit": "e6970a55c7ffd73415a76b1eb3147d177f29be59",
+      "files": [
+        {
+          "path": "program.wasm",
+          "size": 2145,
+          "sha256": "ed68613602eae554cf6ab15aa77402a04683e23c60e1c181ccdeae11180f46cb"
+        },
+        {
+          "path": "application-host.mjs",
+          "size": 18019,
+          "sha256": "c7f07eee7034874f02e9b2facb1a7f3ed8241045da5dda3514e0ab57d4e7178f"
+        },
+        {
+          "path": "application-worker.mjs",
+          "size": 9442,
+          "sha256": "d4f5cb52f064fdad8f2d8a3efdbbeb7ed9771e9cc9a3ad7972847fcd2153caa4"
+        },
+        {
+          "path": "COPYING",
+          "size": 1301,
+          "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+        }
+      ],
+      "matchesHistoricalApplicationBytes": true
+    },
+    "wasm32-brickwright": {
+      "schemaVersion": 1,
+      "target": "wasm32-brickwright",
+      "buildPath": "brickwright/wasm32-brickwright",
+      "source": "examples/brickwright/canvas-circuit.cow",
+      "profile": "brickwright",
+      "sourceCommit": "e6970a55c7ffd73415a76b1eb3147d177f29be59",
+      "files": [
+        {
+          "path": "program.wasm",
+          "size": 1952,
+          "sha256": "995c56e3c1d17e3e540f2ee0fcbd6e2723e20a972c2e7d61a2f55e77d332a894"
+        },
+        {
+          "path": "application-host.mjs",
+          "size": 18019,
+          "sha256": "c7f07eee7034874f02e9b2facb1a7f3ed8241045da5dda3514e0ab57d4e7178f"
+        },
+        {
+          "path": "application-worker.mjs",
+          "size": 9442,
+          "sha256": "d4f5cb52f064fdad8f2d8a3efdbbeb7ed9771e9cc9a3ad7972847fcd2153caa4"
+        },
+        {
+          "path": "COPYING",
+          "size": 1301,
+          "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+        }
+      ],
+      "matchesHistoricalApplicationBytes": true
+    }
+  },
+  "files": [
+    {
+      "path": "application-bundles.zip",
+      "size": 23653,
+      "sha256": "d4471da40e6a3b70a3d6aaa6476359375fda131817062104d9164f0b2fbddd09"
+    },
+    {
+      "path": "artifact-contract.log",
+      "size": 1973,
+      "sha256": "0b7cf4ee9bb6567b5d2b7d81980f89602dd5ab7735b918a54ad08eb1108173ca"
+    },
+    {
+      "path": "catalog.log",
+      "size": 573,
+      "sha256": "2b6d70fe0fc5ebe855425c6edcb6bf8c167c4171e587385a7fb5430c12bc7192"
+    },
+    {
+      "path": "chromium.json",
+      "size": 916,
+      "sha256": "905260908980ee429bf2186864627d9dda129f513cba7290b1cbdf4e9580d052"
+    },
+    {
+      "path": "firefox.json",
+      "size": 907,
+      "sha256": "1e4ff266df690c520000c060743b1af7a3bb1a04eb1ccc302fadf13782fa3010"
+    },
+    {
+      "path": "node22.log",
+      "size": 11004,
+      "sha256": "a3128986ddbda6e33b55ade202caa8958d1e96595751832b9ddbb9d0f6f7a5b8"
+    },
+    {
+      "path": "programs.json",
+      "size": 706,
+      "sha256": "22fca26c48fc36a2b30bc6ecd706ec4458dfd28dc6c2e52a688b65dfa8dd48ff"
+    },
+    {
+      "path": "webkit.json",
+      "size": 905,
+      "sha256": "36192b8347d495e7348b4d975229f96df2cae7d8e0a58a9296e19fa97ea295ac"
+    }
+  ]
+}

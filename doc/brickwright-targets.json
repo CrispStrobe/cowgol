@@ -801,10 +801,12 @@
       "files": [
         "program.wasm",
         "application-host.mjs",
+        "application-worker.mjs",
         "COPYING"
       ],
       "copyFiles": {
-        "rt/cgen-wasm/application-host.mjs": "application-host.mjs"
+        "rt/cgen-wasm/application-host.mjs": "application-host.mjs",
+        "rt/cgen-wasm/application-worker.mjs": "application-worker.mjs"
       },
       "ciGroup": "wasm",
       "ciWorkflow": ".github/workflows/brickwright-wasm.yml",
@@ -820,10 +822,12 @@
       "files": [
         "program.wasm",
         "application-host.mjs",
+        "application-worker.mjs",
         "COPYING"
       ],
       "copyFiles": {
-        "rt/cgen-wasm/application-host.mjs": "application-host.mjs"
+        "rt/cgen-wasm/application-host.mjs": "application-host.mjs",
+        "rt/cgen-wasm/application-worker.mjs": "application-worker.mjs"
       },
       "ciGroup": "wasm",
       "ciWorkflow": ".github/workflows/brickwright-wasm.yml",
