@@ -273,12 +273,24 @@ export async function qualifyZ80Assembler({z80Assembler}) {
       expected: Uint8Array.from([...hex('c38301 c38801'), ...new Uint8Array(130), 0xc9])},
     {id: 'provisional-division', origin: 0, source: 'db 42/(finish-start)\nstart:\n' +
       'if enabled\ndb 1\nendif\nfinish:\nenabled equ 1', expected: Uint8Array.of(42, 1)},
+    {id: 'intel-aliases-assertions', source: 'assert __end-__start == 8\n' +
+      'assert __start+8 <= __end\nassert __start\nassert -1 <= 4294967295\n' +
+      'assert 4294967295 == 4294967295\n__start:\nmvi a,42\nsta __value\n' +
+      'mvi m,255\n__value: db 0\n__end: ret', expected: hex('3e2a 320701 36ff 00 c9')},
+    {id: 'quoted-defm', source: `defm "Ab$'c""D",0\ndefm 'E"f''G',255`,
+      expected: hex('4162242763224400 4522662747ff')},
   ];
   const failures = [
     {id: 'byte-range', source: 'ld a,256', diagnostic: 'out of range'},
     {id: 'indexed-range', source: 'ld a,(ix+128)', diagnostic: 'out of range'},
     {id: 'far-djnz', source: 'djnz far\nds 128\nfar: ret', diagnostic: 'out of range'},
     {id: 'unsigned-overflow', source: 'dword 4294967295+1', diagnostic: 'overflow'},
+    {id: 'mvi-byte-range', source: 'mvi a,256', diagnostic: 'out of range'},
+    {id: 'sta-address-range', source: 'sta 65536', diagnostic: 'out of range'},
+    {id: 'false-assert-equality', source: 'assert __value == -1\n__value equ 4294967295',
+      diagnostic: 'assertion failed'},
+    {id: 'false-assert-ordering', source: 'assert __value <= -1\n__value equ 4294967295',
+      diagnostic: 'assertion failed'},
   ];
   const previous = encoder.encode('previous artifact bytes');
   const paths = ['/output.bin', '/output.lst', '/layout.json'];

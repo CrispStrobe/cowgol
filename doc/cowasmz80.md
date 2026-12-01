@@ -134,9 +134,17 @@ operators, parentheses, `$`, forward labels and converging equates are supported
 Case-insensitive identifiers may begin with a letter or underscore and continue
 with letters, digits or underscores, including compiler-generated local labels.
 
-Directives are `ORG`, `EQU`, `SET`, `DB`/`DEFB`, `DW`/`DEFW`, `DWORD`,
-`DS`/`DEFS`, `IF`/`ELSE`/`ENDIF`, `TITLE` and `END`. Character/string data
-retain case, dollar signs and doubled-apostrophe escapes. CP/M byte 0x1a
+Directives are `ORG`, `EQU`, `SET`, `DB`/`DEFB`/`DEFM`, `DW`/`DEFW`, `DWORD`,
+`DS`/`DEFS`, `IF`/`ELSE`/`ENDIF`, `ASSERT`, `TITLE` and `END`. `ASSERT expression`
+requires a nonzero value; `ASSERT lhs == rhs` and `ASSERT lhs <= rhs` compare
+the full signed/unsigned expression domain. These forms emit no bytes and are
+checked after layout convergence, before output files are opened. Forward
+references are allowed; false assertions and undefined symbols fail. The
+comparison forms are specific to `ASSERT`, not general expression operators.
+Character/string data may use apostrophes or double quotes. They retain case,
+dollar signs and the other quote character; doubling the delimiter emits one
+literal delimiter. The byte-data aliases share the same range and comma-separated
+data rules. CP/M byte 0x1a
 terminates the stream even within its final physical line. Missing symbols,
 duplicate immutable definitions, malformed conditionals and late-pass errors
 remain failures. The 16-bit image bounds cannot wrap silently.

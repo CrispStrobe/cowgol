@@ -90,6 +90,14 @@
       ],
       "sourceFile": "tests/cowasmz80/fixtures/indexed-long.cow",
       "stdout": "37 91\r\nindexed long branch complete\r\n"
+    },
+    {
+      "id": "z80-intel-aliases",
+      "targets": [
+        "cpmz80"
+      ],
+      "sourceFile": "tests/cowasmz80/fixtures/intel-aliases.cow",
+      "stdout": "42 77 91\r\n"
     }
   ],
   "loop": {

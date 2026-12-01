@@ -406,13 +406,14 @@ sub ReadToken(): (token: Token) is
 			tokenSymbol := [psymbol];
 		end if;
 		token := TOKEN_IDENTIFIER;
-	elseif (c == '\'') then
+	elseif (c == '\'') or (c == '"') then
         # Character data is case-sensitive and does not elide '$'.
+        var delimiter := c;
         loop
             c := GetC();
-            if c == '\'' then
+            if c == delimiter then
                 c := GetC();
-                if c != '\'' then
+                if c != delimiter then
                     UngetC(c);
                     break;
                 end if;
@@ -1112,6 +1113,34 @@ sub StaCb implements SymbolCallback is
     Emit8(0x32); EmitWord(tokenNumber as uint16);
 end sub;
 
+# Assertions constrain the final layout, not provisional forward values.
+# Keep the supported comparisons local to ASSERT rather than broadening the
+# arithmetic expression grammar. The wide bit distinguishes -1 from 0xffffffff.
+sub AssertCb implements SymbolCallback is
+    var separator := ReadExpression();
+    var lhs := tokenNumber;
+    var lhsWide := tokenWide;
+    var lhsUnknown := expressionUnknown;
+    if (separator != '=') and (separator != '<') then
+        RequireEnd(separator);
+        if (validating != 0) and (lhsUnknown == 0) and (lhs == 0) then
+            SimpleError("assertion failed");
+        end if;
+        return;
+    end if;
+    Expect('=');
+    ExpectExpression();
+    if (validating != 0) and (lhsUnknown == 0) and (expressionUnknown == 0) then
+        var accepted: uint8 := 0;
+        if lhsWide == tokenWide then
+            if ((separator == '=') and (lhs == tokenNumber))
+                or ((separator == '<') and (lhs <= tokenNumber)) then accepted := 1; end if;
+        elseif (separator == '<') and (lhsWide < tokenWide) then accepted := 1;
+        end if;
+        if accepted == 0 then SimpleError("assertion failed"); end if;
+    end if;
+end sub;
+
 sub LdCb implements SymbolCallback is
     var dest: Operand; var src: Operand;
     var value: uint16; var address: uint16;
@@ -1475,6 +1504,7 @@ sub InitialiseSymbolTable() is
         { "SHR", OP_SHR, OperatorCb, &s, 255, 0, 0, 0, 0, 1, 0, 0, 0 },
         { "DB", 0, DbCb, &s, 255, 0, 0, 0, 0, 1, 0, 0, 0 },
         { "DEFB", 0, DbCb, &s, 255, 0, 0, 0, 0, 1, 0, 0, 0 },
+        { "DEFM", 0, DbCb, &s, 255, 0, 0, 0, 0, 1, 0, 0, 0 },
         { "DW", 0, DwCb, &s, 255, 0, 0, 0, 0, 1, 0, 0, 0 },
         { "DEFW", 0, DwCb, &s, 255, 0, 0, 0, 0, 1, 0, 0, 0 },
         { "DWORD", 0, DwordCb, &s, 255, 0, 0, 0, 0, 1, 0, 0, 0 },
@@ -1488,6 +1518,7 @@ sub InitialiseSymbolTable() is
         { "ELSE", 0, ElseCb, &s, 255, 0, 0, 0, 0, 1, 0, 0, 0 },
         { "ENDIF", 0, EndIfCb, &s, 255, 0, 0, 0, 0, 1, 0, 0, 0 },
         { "TITLE", 0, TitleCb, &s, 255, 0, 0, 0, 0, 1, 0, 0, 0 },
+        { "ASSERT", 0, AssertCb, &s, 255, 0, 0, 0, 0, 1, 0, 0, 0 },
         { "LD", 0, LdCb, &s, 255, 0, 0, 0, 0, 1, 0, 0, 0 },
         { "MVI", 0, MviCb, &s, 255, 0, 0, 0, 0, 1, 0, 0, 0 },
         { "STA", 0, StaCb, &s, 255, 0, 0, 0, 0, 1, 0, 0, 0 },
