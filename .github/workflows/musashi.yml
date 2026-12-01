@@ -1,0 +1,67 @@
+name: Musashi 68000 dependency isolation
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - 'third_party/musashi/**'
+      - 'tools/amigacpmemu/**'
+      - 'tools/ataritosemu/**'
+      - 'tools/lx68kemu/**'
+      - 'build/**'
+      - 'tests/test_musashi.py'
+      - 'tests/musashi_cpu.c'
+      - '.github/workflows/musashi.yml'
+  pull_request:
+    paths:
+      - 'third_party/musashi/**'
+      - 'tools/amigacpmemu/**'
+      - 'tools/ataritosemu/**'
+      - 'tools/lx68kemu/**'
+      - 'build/**'
+      - 'tests/test_musashi.py'
+      - 'tests/musashi_cpu.c'
+      - '.github/workflows/musashi.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  native:
+    name: 68000 hosts and retained 68040 / ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install native build scheduler
+        run: python -m pip install ninja==1.11.1.1
+      - name: Qualify source closure and actual execution
+        run: python tests/test_musashi.py -v
+      - name: Preserve source-bound qualification receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: musashi-68000-${{ matrix.os }}
+          path: |
+            .obj/musashi-test/receipt.json
+            .obj/musashi-test/*.stdout
+            .obj/musashi-test/*.stderr
+            .obj/musashi-test/*.prg
+            .obj/musashi-test/68000-source/.obj/build.ninja
+            .obj/musashi-test/68000-source/.obj/compile_commands.json
+            .obj/musashi-test/full-source/.obj/build.ninja
+            .obj/musashi-test/full-source/.obj/compile_commands.json
+          include-hidden-files: true
+          if-no-files-found: error
