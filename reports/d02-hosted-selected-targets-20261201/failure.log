@@ -1,0 +1,41 @@
+test_cpm_build_does_not_require_the_reference_executor (__main__.SelectedBuildTests.test_cpm_build_does_not_require_the_reference_executor) ... FAIL
+2026-12-01T00:13:42.3245028Z test_dos_production_linker_is_separate_from_reference_executor (__main__.SelectedBuildTests.test_dos_production_linker_is_separate_from_reference_executor) ... FAIL
+2026-12-01T00:13:42.3563194Z test_every_existing_native_profile_has_inputs_and_missing_tools_fail (__main__.SelectedBuildTests.test_every_existing_native_profile_has_inputs_and_missing_tools_fail) ... ok
+2026-12-01T00:14:06.4488440Z test_pdp11_build_and_check_without_production_retro_tools (__main__.SelectedBuildTests.test_pdp11_build_and_check_without_production_retro_tools) ... FAIL
+2026-12-01T00:14:13.9849192Z test_selected_c_host_honors_cc_with_no_gcc_command (__main__.SelectedBuildTests.test_selected_c_host_honors_cc_with_no_gcc_command) ... ok
+2026-12-01T00:14:13.9850256Z 
+2026-12-01T00:14:13.9850500Z ======================================================================
+2026-12-01T00:14:13.9851612Z FAIL: test_cpm_build_does_not_require_the_reference_executor (__main__.SelectedBuildTests.test_cpm_build_does_not_require_the_reference_executor)
+2026-12-01T00:14:13.9852733Z ----------------------------------------------------------------------
+2026-12-01T00:14:13.9853289Z Traceback (most recent call last):
+2026-12-01T00:14:13.9860015Z   File "/home/runner/work/cowgol/cowgol/tests/test_selected_build.py", line 147, in test_cpm_build_does_not_require_the_reference_executor
+2026-12-01T00:14:13.9860998Z     self.run_make(source, "cpm-missing-reference", "check/ncpm", failure="requires cpmemu source tools/cpmemu")
+2026-12-01T00:14:13.9861738Z   File "/home/runner/work/cowgol/cowgol/tests/test_selected_build.py", line 75, in run_make
+2026-12-01T00:14:13.9862215Z     self.assertIn(failure, result.stdout)
+2026-12-01T00:14:13.9862988Z AssertionError: 'requires cpmemu source tools/cpmemu' not found in "Environment changed --- regenerating\nmake: *** No rule to make target '+check-ncpm', needed by 'check/ncpm'.  Stop.\n"
+2026-12-01T00:14:13.9863651Z 
+2026-12-01T00:14:13.9863783Z ======================================================================
+2026-12-01T00:14:13.9864867Z FAIL: test_dos_production_linker_is_separate_from_reference_executor (__main__.SelectedBuildTests.test_dos_production_linker_is_separate_from_reference_executor)
+2026-12-01T00:14:13.9865604Z ----------------------------------------------------------------------
+2026-12-01T00:14:13.9866454Z Traceback (most recent call last):
+2026-12-01T00:14:13.9867149Z   File "/home/runner/work/cowgol/cowgol/tests/test_selected_build.py", line 226, in test_dos_production_linker_is_separate_from_reference_executor
+2026-12-01T00:14:13.9868015Z     self.run_make(source, "dos-missing-reference", "check/msdos", failure="requires emu2 source third_party/emu2")
+2026-12-01T00:14:13.9868719Z   File "/home/runner/work/cowgol/cowgol/tests/test_selected_build.py", line 75, in run_make
+2026-12-01T00:14:13.9869175Z     self.assertIn(failure, result.stdout)
+2026-12-01T00:14:13.9870154Z AssertionError: 'requires emu2 source third_party/emu2' not found in "Environment changed --- regenerating\nmake: *** No rule to make target '+check-msdos', needed by 'check/msdos'.  Stop.\n"
+2026-12-01T00:14:13.9870840Z 
+2026-12-01T00:14:13.9870963Z ======================================================================
+2026-12-01T00:14:13.9871633Z FAIL: test_pdp11_build_and_check_without_production_retro_tools (__main__.SelectedBuildTests.test_pdp11_build_and_check_without_production_retro_tools)
+2026-12-01T00:14:13.9872327Z ----------------------------------------------------------------------
+2026-12-01T00:14:13.9872655Z Traceback (most recent call last):
+2026-12-01T00:14:13.9873291Z   File "/home/runner/work/cowgol/cowgol/tests/test_selected_build.py", line 210, in test_pdp11_build_and_check_without_production_retro_tools
+2026-12-01T00:14:13.9874379Z     self.run_make(source, "bk10dx-no-reference", "check/bk10dx", failure="has no qualified reference executor")
+2026-12-01T00:14:13.9875116Z   File "/home/runner/work/cowgol/cowgol/tests/test_selected_build.py", line 75, in run_make
+2026-12-01T00:14:13.9875574Z     self.assertIn(failure, result.stdout)
+2026-12-01T00:14:13.9876338Z AssertionError: 'has no qualified reference executor' not found in "Environment changed --- regenerating\nmake: *** No rule to make target '+check-bk10dx', needed by 'check/bk10dx'.  Stop.\n"
+2026-12-01T00:14:13.9877010Z 
+2026-12-01T00:14:13.9877161Z ----------------------------------------------------------------------
+2026-12-01T00:14:13.9877495Z Ran 5 tests in 56.742s
+2026-12-01T00:14:13.9877632Z 
+2026-12-01T00:14:13.9877714Z FAILED (failures=3)
+2026-12-01T00:14:13.9970794Z ##[error]Process completed with exit code 1.

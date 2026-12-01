@@ -1,0 +1,57 @@
+"""Inputs of the existing native toolchains, distinct from artifact targets.
+
+The selected build profile validates only the requested production closure.
+Reference executors enter that closure only through an explicit check/<name>.
+This inventory describes dependencies; it is not a license or execution claim.
+"""
+
+
+def inputs(name, sources=(), commands=(), command_variables=None):
+    return {"name": name, "sources": sources, "commands": commands,
+            "commandVariables": command_variables or {}}
+
+
+ZMAC = inputs("zmac", ("third_party/zmac",), ("bison",))
+CPM = inputs("cpmemu", ("tools/cpmemu", "third_party/z80ex"))
+TASS = inputs("64tass", commands=("64tass",))
+TUBE = inputs("tubeemu", ("tools/tubeemu", "third_party/lib6502"))
+
+
+def target(runtime, assembler, executor=None):
+    return {"runtime": runtime, "assembler": assembler, "executor": executor}
+
+
+NATIVE_TARGETS = {
+    "nncgen": target("rt/cgen", inputs("C compiler", command_variables={"CC": "gcc"}),
+                      inputs("native host")),
+    "ncpm": target("rt/cpm", ZMAC, CPM),
+    "ncpmz": target("rt/cpmz", ZMAC, CPM),
+    "unixv7": target("rt/unixv7", inputs("cowasm-pdp11", ("src/cowasm",)),
+                      inputs("apout", ("third_party/apout",))),
+    "bk10dx": target("rt/bk10dx", inputs("cowasm-pdp11", ("src/cowasm",))),
+    "fuzix6303": target("rt/fuzix6303", inputs("cowasm-6303", ("src/cowasm",)),
+                         inputs("fuzix6303emu", ("tools/fuzix6303emu", "third_party/rc2014emu"))),
+    "lxthumb2": target("rt/lxthumb2", inputs("GNU ARM assembler/linker",
+                          commands=("arm-linux-gnueabihf-as", "arm-linux-gnueabihf-ld")),
+                        inputs("qemu-arm", commands=("qemu-arm",))),
+    "lx386": target("rt/lx386", inputs("GNU i386 assembler/linker",
+                       commands=("i686-linux-gnu-as", "i686-linux-gnu-ld")),
+                     inputs("qemu-i386", commands=("qemu-i386",))),
+    "lx68k": target("rt/lx68k", inputs("GNU m68k assembler/linker",
+                       commands=("m68k-linux-gnu-as", "m68k-linux-gnu-ld")),
+                     inputs("qemu-m68k", commands=("qemu-m68k",))),
+    "lxppc": target("rt/lxppc", inputs("GNU PowerPC assembler/linker",
+                       commands=("powerpc-linux-gnu-as", "powerpc-linux-gnu-ld")),
+                     inputs("qemu-ppc", commands=("qemu-ppc",))),
+    "bbct": target("rt/bbct", TASS, TUBE),
+    "bbctiny": target("rt/bbct", TASS, TUBE),
+    "bbct6502": target("rt/bbct", TASS, TUBE),
+    "msdos": target("rt/msdos", inputs("NASM + djlink", ("third_party/djlink",), ("nasm",)),
+                     inputs("emu2", ("third_party/emu2",))),
+    "ataritos": target("rt/ataritos", inputs("GNU MiNT assembler/linker",
+                          commands=("m68k-atari-mint-as", "m68k-atari-mint-ld")),
+                        inputs("ataritosemu", ("tools/ataritosemu", "third_party/musashi"))),
+    "amigacpm": target("rt/amigacpm", inputs("GNU MiNT assembler/linker",
+                          ("third_party/amigacpm",), ("m68k-atari-mint-as", "m68k-atari-mint-ld")),
+                        inputs("amigacpmemu", ("tools/amigacpmemu", "third_party/musashi"))),
+}
