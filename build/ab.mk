@@ -83,7 +83,9 @@ build-files = $(shell find . -name .obj -prune -o \( -name 'build.py' -a -type f
 # content so selected-target dependencies never reuse such a stale graph.
 build-file-timestamps = $(shell sha256sum $(build-files) | sha256sum)
 
-# Wipe the build file (forcing a regeneration) if the make environment is different.
+# Invalidate the graph AND its included target index on an environment change.
+# GNU Make 4.3 can otherwise retain the old include and reject a new goal
+# before attempting to rebuild the missing grouped Ninja output.
 # (Conveniently, this includes the pkg-config hash calculated above.)
 
 ignored-variables = MAKE_RESTARTS .VARIABLES MAKECMDGOALS MAKEFLAGS MFLAGS PAGER _ \
@@ -94,7 +96,7 @@ $(shell mkdir -p $(OBJ))
 $(file >$(OBJ)/newvars.txt,$(foreach v,$(filter-out $(ignored-variables),$(.VARIABLES)),$(v)=$($(v))$(newline)))
 $(shell touch $(OBJ)/vars.txt)
 #$(shell diff -u $(OBJ)/vars.txt $(OBJ)/newvars.txt >&2)
-$(shell cmp -s $(OBJ)/newvars.txt $(OBJ)/vars.txt || (rm -f $(OBJ)/build.ninja && echo "Environment changed --- regenerating" >&2))
+$(shell cmp -s $(OBJ)/newvars.txt $(OBJ)/vars.txt || (rm -f $(OBJ)/build.ninja $(OBJ)/build.targets && echo "Environment changed --- regenerating" >&2))
 $(shell mv $(OBJ)/newvars.txt $(OBJ)/vars.txt)
 
 .PHONY: update-ab
@@ -118,7 +120,7 @@ $(OBJ)/build.ninja $(OBJ)/build.targets &:
 	$(hide) $(PYTHON) -X pycache_prefix=$(OBJ)/__pycache__/$(firstword $(build-file-timestamps)) build/ab.py \
 		-o $(OBJ) build.py \
 		-v $(OBJ)/vars.txt \
-		|| (rm -f $@ && false)
+		|| (rm -f $(OBJ)/build.ninja $(OBJ)/build.targets && false)
 	$(hide) cp $(OBJ)/compile_commands.json compile_commands.json
 
 include $(OBJ)/build.targets
