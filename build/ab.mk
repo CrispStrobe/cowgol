@@ -78,9 +78,10 @@ $(call check_for_command,cmp)
 $(call check_for_command,$(PYTHON))
 
 pkg-config-hash = $(shell ($(PKG_CONFIG) --list-all && $(HOST_PKG_CONFIG) --list-all) | md5sum)
-build-files = $(shell find . -name .obj -prune -o \( -name 'build.py' -a -type f \) -print) $(wildcard build/*.py) $(wildcard config.py native_targets.py)
+build-files = $(shell find . -name .obj -prune -o \( -name 'build.py' -a -type f \) -print) $(wildcard build/*.py) $(wildcard config.py native_targets.py src/toolchains.py)
 # A metadata/source edit can preserve both size and timestamp. Fingerprint
 # content so selected-target dependencies never reuse such a stale graph.
+# Include graph modules whose names are not build.py, notably toolchains.py.
 build-file-timestamps = $(shell sha256sum $(build-files) | sha256sum)
 
 # Invalidate the graph AND its included target index on an environment change.

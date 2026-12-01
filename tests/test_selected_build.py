@@ -196,9 +196,33 @@ class SelectedBuildTests(unittest.TestCase):
                                 stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=10)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(result.stdout, b"Hello, world!\n")
+        # The toolchain module is a graph input even though it is not named
+        # build.py. Preserve size and timestamp so neither a cached graph nor
+        # Python bytecode can conceal a changed runtime declaration.
+        toolchains = source / "src/toolchains.py"
+        saved = toolchains.read_bytes()
+        stamp = toolchains.stat()
+        offset = saved.index(b'runtime="rt/cgen",', saved.index(b'name="nncgen",'))
+        changed = saved[:offset] + saved[offset:].replace(
+            b'runtime="rt/cgen",', b'runtime="rt/zgen",', 1)
+        self.assertNotEqual(changed, saved)
+        self.assertEqual(len(changed), len(saved))
+        toolchains.write_bytes(changed)
+        os.utime(toolchains, ns=(stamp.st_atime_ns, stamp.st_mtime_ns))
+        self.run_make(source, "host-stale-toolchain-rejected", "CC=cc", "target/nncgen",
+                      failure="native input declaration differs from nncgen runtime rt/zgen",
+                      environment=environment)
+        self.assertEqual(self.artifacts(source, "nncgen", ".exe"), images)
+        toolchains.write_bytes(saved)
+        os.utime(toolchains, ns=(stamp.st_atime_ns, stamp.st_mtime_ns))
+        self.run_make(source, "host-restored-toolchain", "CC=cc", "target/nncgen",
+                      environment=environment)
+        self.assertEqual(self.artifacts(source, "nncgen", ".exe"), images)
         self.summary["checks"]["hostCompilerOverride"] = {
             "passed": True, "omittedDirectories": list(omitted), "artifactSha256": images,
             "CC": "cc", "gccAvailableOnPath": False, "expectedOutput": result.stdout.decode(),
+            "sameSizeTimestampPreservedToolchainEditRejected": True,
+            "previousArtifactsPreserved": True, "restoredSourceRecovered": True,
         }
 
     def test_pdp11_build_and_check_without_production_retro_tools(self):
