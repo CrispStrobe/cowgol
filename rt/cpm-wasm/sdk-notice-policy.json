@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "repository": "https://github.com/emscripten-core/emscripten",
+  "noticeSourceCommit": "a1fe3902bf73a3802eae0357d273d0e37ea79898",
+  "scope": "Reviewed notice bytes only; this does not authenticate the complete SDK or identify every linked archive member.",
+  "notices": [
+    {
+      "path": "LICENSE",
+      "size": 5093,
+      "sha256": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86",
+      "packagePath": "COPYING.emscripten"
+    },
+    {
+      "path": "system/lib/libc/musl/COPYRIGHT",
+      "size": 6204,
+      "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af",
+      "packagePath": "COPYING.musl"
+    },
+    {
+      "path": "system/lib/compiler-rt/LICENSE.TXT",
+      "size": 16708,
+      "sha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d",
+      "packagePath": "COPYING.compiler-rt"
+    },
+    {
+      "path": "system/lib/libcxx/LICENSE.TXT",
+      "size": 16703,
+      "sha256": "539dd7aed86e8a4f12cbdd0e6c50c189c7d74847e4fecc64ce2c6ee3a01da38b",
+      "packagePath": "COPYING.libcxx"
+    },
+    {
+      "path": "system/lib/libcxxabi/LICENSE.TXT",
+      "size": 16706,
+      "sha256": "e2b35be49f7284a45b7baca8fc7b3ab7440e7902392b2528a457816b5bb2a15c",
+      "packagePath": "COPYING.libcxxabi"
+    }
+  ]
+}

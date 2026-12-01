@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check that individually valid but different compiler builds cannot pass."""
+"""Check trusted source verification and independently generated build equality."""
 
 import importlib.util
 from pathlib import Path
@@ -19,6 +19,7 @@ class BuildComparisonTests(unittest.TestCase):
     update_record = FIXTURES.PackageSourceTests.update_record
     save_manifest = FIXTURES.PackageSourceTests.save_manifest
     edit_archive = FIXTURES.PackageSourceTests.edit_archive
+    resign_component_records = FIXTURES.PackageSourceTests.resign_component_records
 
     def test_identical_copies_compare_with_explicit_runtime_object_hashes(self):
         report = COMPARE.compare([self.original, self.bundle], allow_dirty=True)
@@ -30,11 +31,14 @@ class BuildComparisonTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "distinct build directories"):
             COMPARE.compare([self.original, self.original], allow_dirty=True)
 
-    def test_different_original_source_record_cannot_compare(self):
-        self.manifest["sourceInputs"][0]["sha256"] = "0" * 64
-        self.save_manifest()
-        COMPARE.VERIFY.verify(self.bundle, allow_dirty=True)
-        with self.assertRaisesRegex(ValueError, "differ in sourceInputs"):
+    def test_forged_original_source_record_is_rejected_before_comparison(self):
+        self.update_record(self.manifest["sourceInputs"], "src/cowfe/main.cow",
+                           b"unreviewed replacement compiler source")
+        self.resign_component_records()
+        # D03 binds original inputs to this trusted checkout. Rewriting all
+        # artifact-side claims cannot make this a valid comparison input.
+        with self.assertRaisesRegex(ValueError,
+                                    "original source differs from trusted checkout: src/cowfe/main.cow"):
             COMPARE.compare([self.original, self.bundle], allow_dirty=True)
 
     def test_valid_different_generated_c_cannot_compare(self):
@@ -43,6 +47,10 @@ class BuildComparisonTests(unittest.TestCase):
             entries[name] += b"\n/* Different original-source generation. */\n"
             self.update_record(self.manifest["generatedInputs"], "cowbe-z80.c", entries[name])
         self.edit_archive(edit)
+        # Generated C is checked by reconstruction/comparison, rather than a
+        # direct original-source hash. Keep the complete D03 inventory valid
+        # so this still exercises P03's unequal-generation rejection.
+        self.resign_component_records()
         COMPARE.VERIFY.verify(self.bundle, allow_dirty=True)
         with self.assertRaisesRegex(ValueError, "differ in generatedInputs"):
             COMPARE.compare([self.original, self.bundle], allow_dirty=True)

@@ -1,0 +1,56 @@
+{
+  "original": {
+    "target": "cowgol-cpm-wasm-tools",
+    "sourceCommit": "b27ee8523b7bf94413c958c0a358d50df32c85ef",
+    "sourceDirty": false,
+    "payloads": 27,
+    "compilerVersion": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.64 (a1fe3902bf73a3802eae0357d273d0e37ea79898)",
+    "components": 9,
+    "runtimeMembers": 16,
+    "defaultPayloadPolicySatisfied": false
+  },
+  "cases": [
+    {
+      "case": "missing-runtime-source",
+      "accepted": true,
+      "result": {
+        "target": "cowgol-cpm-wasm-tools",
+        "sourceCommit": "b27ee8523b7bf94413c958c0a358d50df32c85ef",
+        "sourceDirty": false,
+        "payloads": 27,
+        "compilerVersion": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.64 (a1fe3902bf73a3802eae0357d273d0e37ea79898)",
+        "components": 9,
+        "runtimeMembers": 15,
+        "defaultPayloadPolicySatisfied": false
+      }
+    },
+    {
+      "case": "missing-compiler-source-record",
+      "accepted": true,
+      "result": {
+        "target": "cowgol-cpm-wasm-tools",
+        "sourceCommit": "b27ee8523b7bf94413c958c0a358d50df32c85ef",
+        "sourceDirty": false,
+        "payloads": 27,
+        "compilerVersion": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.64 (a1fe3902bf73a3802eae0357d273d0e37ea79898)",
+        "components": 9,
+        "runtimeMembers": 16,
+        "defaultPayloadPolicySatisfied": false
+      }
+    },
+    {
+      "case": "forged-sdk-notice",
+      "accepted": true,
+      "result": {
+        "target": "cowgol-cpm-wasm-tools",
+        "sourceCommit": "b27ee8523b7bf94413c958c0a358d50df32c85ef",
+        "sourceDirty": false,
+        "payloads": 27,
+        "compilerVersion": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.64 (a1fe3902bf73a3802eae0357d273d0e37ea79898)",
+        "components": 9,
+        "runtimeMembers": 16,
+        "defaultPayloadPolicySatisfied": false
+      }
+    }
+  ]
+}

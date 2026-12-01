@@ -67,7 +67,7 @@ def main():
             if (output / f"{tool}.wasm").read_bytes()[:8] != b"\0asm\x01\0\0\0":
                 raise ValueError(f"{tool} did not produce a WebAssembly module")
         for path in root.iterdir():
-            if path.name.startswith("COPYING") or path.name in ("runtime.json", "cowgol-cpm.mjs", "board-host.mjs"):
+            if path.name.startswith("COPYING") or path.name in ("NOTICE.zmac", "runtime.json", "cowgol-cpm.mjs", "board-host.mjs"):
                 shutil.copy2(path, output / path.name)
         return 0
     except (OSError, RuntimeError, ValueError) as error:
