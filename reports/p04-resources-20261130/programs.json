@@ -1,0 +1,28 @@
+{
+  "artifactRoot": "/workspace/scratch/a9b8b06fdc45/cowgol-p04-qualified/dist/brickwright",
+  "sourceCommits": [
+    "e6970a55c7ffd73415a76b1eb3147d177f29be59",
+    "e6970a55c7ffd73415a76b1eb3147d177f29be59"
+  ],
+  "programs": 2,
+  "portableRuns": 6,
+  "independentNodeWasiRuns": 2,
+  "results": [
+    {
+      "target": "wasm32-wasi",
+      "status": 0,
+      "stdout": "Cowgol embedded console\n-2147483648\n2147483647\n21\nno arguments\n",
+      "stderrBytes": 0,
+      "memorySize": 16777216,
+      "callbackEvents": 0
+    },
+    {
+      "target": "wasm32-brickwright",
+      "status": 0,
+      "stdout": "",
+      "stderrBytes": 0,
+      "memorySize": 16777216,
+      "callbackEvents": 32
+    }
+  ]
+}
