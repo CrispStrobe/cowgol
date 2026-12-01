@@ -461,6 +461,98 @@ DoD:
   remove it from mandatory/default payloads. Retain a documented optional
   oracle according to D01; do not claim every historical zmac dialect.
 
+### A04
+
+**Execution status (1 December 2026): assessment recorded; oracle integration
+and production alternatives OPEN.** The
+[candidate assessment](assembler-oracles-20261201.md) identifies pinned
+SjASMPlus and uz80as sources and concrete compatibility gaps. Neither is
+currently a Cowgol provider. The maintained pipelines continue to default
+to the qualified owned assemblers; A03's next consumer migration is unchanged.
+
+**Qualify complementary independent assembler oracles, then consider explicit
+alternative providers.** Owner: Cowgol assembler/build/qualification code.
+Dependencies: integrated A01/A03 instruction and error contracts for the
+native comparisons; D01/D02/D03 before any new dependency distribution;
+A02/A03 and P04 portable contracts before WASM provider adoption. The native
+oracle work does not depend on completing A03's remaining consumers.
+
+Read ../src/cowasm/arch8080.cow, ../src/cowasm/archz80.cow,
+../src/cowbe/arch8080.cow.ng, ../src/cowbe/archz80.cow.ng,
+../src/cowlink/archncpm.coh, ../src/cowlink/archncpmz.coh,
+[the owned Z80 contract](cowasmz80.md), ../scripts/compile-retro.py,
+../scripts/assemble-8080.py, ../tools/cpmemu/biosbdos.z80 and
+../tests/cpm-wasm/. Keep ../scripts/build-cpm.sh's historical `.rel`/ld80
+route separately scoped; raw COM support does not qualify that format.
+
+Take one bounded child increment per PR:
+
+| Increment | Proposed scope | Required evidence before promotion |
+| --- | --- | --- |
+| A04a | Pinned external SjASMPlus, Lua disabled, native Z80 encoding oracle | Legal base/CB/ED/DD/FD/indexed-CB instructions, reviewed dialect subset, fixed-point/branch boundary witnesses and source-addressed mismatch receipts |
+| A04b | Pinned external uz80as, native Intel 8080 oracle; then overlapping Z80 encodings | Explicit `-t i8080` / `-t z80`, reviewed directive/expression translation, independent byte expectations and documented unsupported/error semantics |
+| A04c | An explicitly selected native alternative, only if a candidate's coverage justifies it | Complete claimed emitted/inline syntax, JR relaxation and layout contract, original-source diagnostics, failed-output preservation, native regression and CP/M execution gates |
+| A04d | Optional WASM alternative, only after A04c and a measured product need | Exact dependency/source inventory and reconstruction, all six Node/browser consumers, fresh state, quotas, cancellation/recovery and truthful capability/payload records |
+
+DoD for A04a/A04b:
+
+- Pin full upstream revisions and source hashes; record build options,
+  toolchain, executable identity and selected CPU/dialect in every receipt.
+  Begin with explicitly acquired external tools and opt-in native jobs.
+  Missing tools in a requested oracle job fail that job; ordinary core
+  builds do not acquire a new mandatory dependency.
+- Separate legal-instruction encoding, expression/layout behavior and invalid
+  input diagnostics. An oracle that truncates an invalid operand can still
+  cross-check documented legal encodings, but cannot supply that rejection
+  expectation. Mismatches require a minimized witness and independent ISA,
+  range, layout or execution evidence; agreement or majority vote is not
+  proof. Preserve the existing hand-encoded and actual CP/M oracles.
+- Inventory actual generated source, public inline assembly and BIOS syntax.
+  Cover Intel/Zilog mnemonic ambiguity (including `JP`), register aliases,
+  label columns/case, EOF, strings, `DWORD`, unsigned bounds, `EQU`/`SET`,
+  expression precedence, shifts, `$`, conditionals, fill and trailing `DS`.
+  Record unchanged input and any narrowly translated derivative, hashes,
+  translation rules and original line mapping. Do not silently rewrite
+  arbitrary user assembly or call unsupported cases passed comparisons.
+- Neither candidate supplies the current automatic JR-to-JP promotion.
+  Exercise -128/+127 edges, growth cascades and non-promotable DJNZ using
+  independently derived expectations. A deliberately expanded comparison
+  source needs separate evidence for its addresses and semantics; translating
+  every JR to JP changes layout and is not an exact-byte comparison. Do not
+  derive the reference expectation solely from the owned assembler's result.
+- Run native comparisons in isolated temporary output directories with
+  deterministic options/environment. Disable SjASMPlus fake instructions
+  and Lua, clear `SJASMPLUSOPTS`, and account separately for its remaining
+  shell/file directives. Begin with reviewed public fixtures; a no-Lua build
+  alone is not an isolation boundary for untrusted inline assembly.
+- Retain stdout/stderr, status, bytes and symbols, including failed attempts.
+  Verify output-write failure independently of exit status. Never publish
+  partial files or overwrite earlier successful artifacts during a comparison.
+  A04 is initially test tooling; there is no automatic production fallback
+  when the selected owned assembler rejects input.
+
+Additional DoD for A04c/A04d:
+
+- Preserve raw image origin/span, byte order, startup SP, TOP, WS, LOMEM,
+  stack/workspace and TPA checks through a validated metadata adapter.
+  Check COM origin `0x100` and the reference BIOS origin `0xff00` separately;
+  output suffixes, listings and symbol dumps are not interchangeable formats.
+- Pass every existing success and negative control in the claimed provider
+  scope, including output-write errors and multi-file publication, or retain
+  explicit limited-oracle status. Re-run actual CP/M console/file/completion
+  controls. Preserve original diagnostics and the public inline-assembly
+  contract rather than weakening checks to match an external tool.
+- Make provider selection and acquisition explicit in native CLI, portable
+  API, verifiers and consumer receipts. Package a candidate only after its
+  exact compiled/source closure is inventoried: uz80as runtime MIT is distinct
+  from its GPL build macro with output exception; SjASMPlus's BSD project
+  license does not replace retained zlib or optional MIT component notices.
+  Do not import an entire upstream test/ROM tree under a blanket license.
+- Keep native, Emscripten build, Node smoke, complete portable qualification
+  and product adoption as separate claims. Vendoring or adding these oracles
+  does not resolve zmac provenance, remove zmac payloads, replace djlink, or
+  complete any downstream consumer migration.
+
 ## DOS tasks
 
 ### X01
@@ -921,7 +1013,7 @@ This maps existing support to future work, not future completion claims.
 | --- | --- |
 | cgen-host, cgen-console, wasm-tools | C01; host qualification T01 |
 | wasm32-wasi, wasm32-brickwright | C02; execution lifecycle P04 |
-| cpm8080, cpmz80 | P01/P02; assembler A01-A03 |
+| cpm8080, cpmz80 | P01/P02; assembler A01-A03; optional independent oracles A04 |
 | msdos | X01/X02 |
 | eater6502 | B01 |
 | arduino-uno, arduino-nano, arduino-mega, atmega168p | B02 child tasks |

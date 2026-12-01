@@ -199,6 +199,24 @@ preserving earlier successes and recording incompatible inline assembly.
 P02's actual application workers/assets and optional-reference distribution
 retain their own acceptance gates.
 
+### Independent assembler assessment (1 December 2026)
+
+Add **both SjASMPlus and uz80as as candidates for optional independent
+oracles** under [A04](doc/wasm-portability-roadmap.md#a04). Start with a pinned,
+no-Lua SjASMPlus native Z80 comparison, and a separate pinned uz80as Intel
+8080 comparison; use uz80as for additional Z80 encodings where its dialect
+matches. The [assessment](doc/assembler-oracles-20261201.md) records the
+source pins, compatibility findings and distribution boundaries.
+
+The maintained native and reusable WASM pipelines already default to
+`cowasm8080` / `cowasmz80`. Keep that direction. Neither candidate is a
+drop-in provider: current emitted syntax, JR relaxation, layout metadata,
+range diagnostics and safe output publication need explicit qualification.
+Production alternatives, vendoring and WASM inclusion are later A04 gates,
+not features delivered by this assessment. A04 can proceed independently
+of the next bounded A03 consumer migration; it does not close D01-D03 or
+authorize removing the retained zmac compatibility route.
+
 The linked card is the acceptance contract; a row's existence is not a
 support claim. Take one bounded task/child task at a time, save incremental
 commits remotely, and integrate the exact tested tree. New code paths or
@@ -216,6 +234,7 @@ target IDs proposed in a card do not exist until implemented.
 | [A01](doc/wasm-portability-roadmap.md#a01) | Repair cowasm8080 operands/ranges and layout interface | COMPLETE scoped A01 through PR #24; production adoption remains A02/A03 |
 | [A02](doc/wasm-portability-roadmap.md#a02) | Adopt cowasm8080 in native and WASM CP/M consumers | Native/portable increment integrated through PR #31 after 40 hosted gates; private corpus migration and P02 application adoption are separate |
 | [A03](doc/wasm-portability-roadmap.md#a03) | Implement/adopt required Z80 assembly and retire mandatory zmac | Native/portable/BIOS increment integrated through PR #35; downstream consumers and distribution remain |
+| [A04](doc/wasm-portability-roadmap.md#a04) | Qualify SjASMPlus / uz80as as optional independent assembler oracles; assess explicit alternatives later | Assessment recorded; native oracle increments ready alongside A03; production/WASM and D03 package gates remain open |
 | [X01](doc/wasm-portability-roadmap.md#x01) | Produce validated DOS MZ using owned/permissive assembly/linking | Prototype ready; D03 for product package |
 | [X02](doc/wasm-portability-roadmap.md#x02) | Complete browser DOS compiler and existing CPU/DOS execution | X01, D03; P04 lifecycle contract |
 | [C01](doc/wasm-portability-roadmap.md#c01) | Explicit target/profile-aware portable C generation | Host/embedded-console API integrated through PR #29; later profiles and D03 package disposition remain |
