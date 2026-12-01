@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-01T11:32:28.907Z",
+  "capturedAt": "2026-12-01T11:55:53.162Z",
   "repository": "CrispStrobe/cowgol",
   "pullRequest": 35,
   "head": "945ca3a813690eb2691bcf0518f4e43b4533a120",
@@ -14,46 +14,6 @@
   ],
   "scope": "Current PR35 diff excludes paths for the two omitted seven-job workflows; their inherited shared-runtime repair passed on PR33. Expanded ci:compiler gates selected. No missing or cancelled routine jobs observed.",
   "workflows": [
-    {
-      "id": 46632977528,
-      "name": "Brickwright embedded boards",
-      "workflowId": 434026667,
-      "runNumber": 206,
-      "status": "queued",
-      "conclusion": null,
-      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46632977528",
-      "expectedActualJobs": 8,
-      "jobs": [
-        {
-          "id": 142592069607,
-          "name": "plan",
-          "status": "queued",
-          "conclusion": null,
-          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46632977528/job/142592069607",
-          "failedSteps": []
-        }
-      ]
-    },
-    {
-      "id": 46632977177,
-      "name": "Brickwright RV32 console",
-      "workflowId": 433934443,
-      "runNumber": 238,
-      "status": "queued",
-      "conclusion": null,
-      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46632977177",
-      "expectedActualJobs": 1,
-      "jobs": [
-        {
-          "id": 142592065863,
-          "name": "riscv32-console",
-          "status": "queued",
-          "conclusion": null,
-          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46632977177/job/142592065863",
-          "failedSteps": []
-        }
-      ]
-    },
     {
       "id": 46632977183,
       "name": "Brickwright RP2040 SRAM",
@@ -103,160 +63,6 @@
       ]
     },
     {
-      "id": 46632977253,
-      "name": "C/C++ CI",
-      "workflowId": 433514585,
-      "runNumber": 271,
-      "status": "in_progress",
-      "conclusion": null,
-      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46632977253",
-      "expectedActualJobs": 1,
-      "jobs": [
-        {
-          "id": 142592069927,
-          "name": "build-linux",
-          "status": "in_progress",
-          "conclusion": null,
-          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46632977253/job/142592069927",
-          "activeStep": "make",
-          "failedSteps": []
-        }
-      ]
-    },
-    {
-      "id": 46632977238,
-      "name": "Brickwright 8051",
-      "workflowId": 434026668,
-      "runNumber": 206,
-      "status": "completed",
-      "conclusion": "success",
-      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46632977238",
-      "expectedActualJobs": 1,
-      "jobs": [
-        {
-          "id": 142592065378,
-          "name": "stc89c52rc",
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46632977238/job/142592065378",
-          "failedSteps": []
-        }
-      ]
-    },
-    {
-      "id": 46632977150,
-      "name": "Brickwright target artifacts",
-      "workflowId": 433934375,
-      "runNumber": 228,
-      "status": "queued",
-      "conclusion": null,
-      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46632977150",
-      "expectedActualJobs": 8,
-      "jobs": [
-        {
-          "id": 142592068206,
-          "name": "plan",
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46632977150/job/142592068206",
-          "failedSteps": []
-        },
-        {
-          "id": 142606803305,
-          "name": "artifact / cgen-console",
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46632977150/job/142606803305",
-          "failedSteps": []
-        },
-        {
-          "id": 142606803346,
-          "name": "artifact / arduino-uno",
-          "status": "queued",
-          "conclusion": null,
-          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46632977150/job/142606803346",
-          "failedSteps": []
-        },
-        {
-          "id": 142606803399,
-          "name": "artifact / atmega168p",
-          "status": "queued",
-          "conclusion": null,
-          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46632977150/job/142606803399",
-          "failedSteps": []
-        },
-        {
-          "id": 142606803443,
-          "name": "artifact / arduino-mega",
-          "status": "queued",
-          "conclusion": null,
-          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46632977150/job/142606803443",
-          "failedSteps": []
-        },
-        {
-          "id": 142606803449,
-          "name": "artifact / eater6502",
-          "status": "queued",
-          "conclusion": null,
-          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46632977150/job/142606803449",
-          "failedSteps": []
-        },
-        {
-          "id": 142606803452,
-          "name": "artifact / cgen-host",
-          "status": "queued",
-          "conclusion": null,
-          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46632977150/job/142606803452",
-          "failedSteps": []
-        },
-        {
-          "id": 142606803453,
-          "name": "artifact / arduino-nano",
-          "status": "queued",
-          "conclusion": null,
-          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46632977150/job/142606803453",
-          "failedSteps": []
-        }
-      ]
-    },
-    {
-      "id": 46632977619,
-      "name": "Brickwright C bridge",
-      "workflowId": 433514584,
-      "runNumber": 271,
-      "status": "in_progress",
-      "conclusion": null,
-      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46632977619",
-      "expectedActualJobs": 3,
-      "jobs": [
-        {
-          "id": 142592070045,
-          "name": "eater6502-rom",
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46632977619/job/142592070045",
-          "failedSteps": []
-        },
-        {
-          "id": 142592070424,
-          "name": "cgen-host",
-          "status": "completed",
-          "conclusion": "success",
-          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46632977619/job/142592070424",
-          "failedSteps": []
-        },
-        {
-          "id": 142592070643,
-          "name": "avr-profiles",
-          "status": "in_progress",
-          "conclusion": null,
-          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46632977619/job/142592070643",
-          "activeStep": "Compile and execute actual Uno, Nano, Mega and ATmega168P programs",
-          "failedSteps": []
-        }
-      ]
-    },
-    {
       "id": 46632977216,
       "name": "Brickwright CP-M and DOS",
       "workflowId": 434006953,
@@ -293,69 +99,249 @@
       ]
     },
     {
-      "id": 46631685604,
-      "name": "Cowgol CP/M WASM and bw-board",
-      "workflowId": 435894698,
-      "runNumber": 82,
-      "status": "queued",
-      "conclusion": null,
-      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46631685604",
-      "expectedActualJobs": 7,
+      "id": 46632977619,
+      "name": "Brickwright C bridge",
+      "workflowId": 433514584,
+      "runNumber": 271,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46632977619",
+      "expectedActualJobs": 3,
       "jobs": [
         {
-          "id": 142587588529,
-          "name": "Fresh compiler build and native COM comparison",
+          "id": 142592070045,
+          "name": "eater6502-rom",
           "status": "completed",
           "conclusion": "success",
-          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46631685604/job/142587588529",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46632977619/job/142592070045",
           "failedSteps": []
         },
         {
-          "id": 142599999291,
-          "name": "Browser page and worker / chromium",
-          "status": "queued",
-          "conclusion": null,
-          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46631685604/job/142599999291",
-          "failedSteps": []
-        },
-        {
-          "id": 142599999419,
-          "name": "Node 22 / ubuntu-24.04",
+          "id": 142592070424,
+          "name": "cgen-host",
           "status": "completed",
           "conclusion": "success",
-          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46631685604/job/142599999419",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46632977619/job/142592070424",
           "failedSteps": []
         },
         {
-          "id": 142599999436,
-          "name": "Browser page and worker / firefox",
+          "id": 142592070643,
+          "name": "avr-profiles",
           "status": "completed",
           "conclusion": "success",
-          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46631685604/job/142599999436",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46632977619/job/142592070643",
           "failedSteps": []
-        },
+        }
+      ]
+    },
+    {
+      "id": 46632977253,
+      "name": "C/C++ CI",
+      "workflowId": 433514585,
+      "runNumber": 271,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46632977253",
+      "expectedActualJobs": 1,
+      "jobs": [
         {
-          "id": 142599999437,
-          "name": "Browser page and worker / webkit",
-          "status": "queued",
-          "conclusion": null,
-          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46631685604/job/142599999437",
-          "failedSteps": []
-        },
-        {
-          "id": 142599999463,
-          "name": "Node 22 / windows-latest",
+          "id": 142592069927,
+          "name": "build-linux",
           "status": "completed",
           "conclusion": "success",
-          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46631685604/job/142599999463",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46632977253/job/142592069927",
+          "failedSteps": []
+        }
+      ]
+    },
+    {
+      "id": 46632977528,
+      "name": "Brickwright embedded boards",
+      "workflowId": 434026667,
+      "runNumber": 206,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46632977528",
+      "expectedActualJobs": 8,
+      "jobs": [
+        {
+          "id": 142592069607,
+          "name": "plan",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46632977528/job/142592069607",
           "failedSteps": []
         },
         {
-          "id": 142599999577,
-          "name": "Node 22 / macos-15-intel",
+          "id": 142608846929,
+          "name": "firmware / microbit-v2",
           "status": "completed",
           "conclusion": "success",
-          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46631685604/job/142599999577",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46632977528/job/142608846929",
+          "failedSteps": []
+        },
+        {
+          "id": 142608847000,
+          "name": "firmware / esp32-s3",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46632977528/job/142608847000",
+          "failedSteps": []
+        },
+        {
+          "id": 142608847001,
+          "name": "firmware / esp32-c3",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46632977528/job/142608847001",
+          "failedSteps": []
+        },
+        {
+          "id": 142608847004,
+          "name": "firmware / esp8266",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46632977528/job/142608847004",
+          "failedSteps": []
+        },
+        {
+          "id": 142608847038,
+          "name": "firmware / pybadge",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46632977528/job/142608847038",
+          "failedSteps": []
+        },
+        {
+          "id": 142608847088,
+          "name": "firmware / stm32",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46632977528/job/142608847088",
+          "failedSteps": []
+        },
+        {
+          "id": 142608847115,
+          "name": "firmware / esp32",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46632977528/job/142608847115",
+          "failedSteps": []
+        }
+      ]
+    },
+    {
+      "id": 46632977238,
+      "name": "Brickwright 8051",
+      "workflowId": 434026668,
+      "runNumber": 206,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46632977238",
+      "expectedActualJobs": 1,
+      "jobs": [
+        {
+          "id": 142592065378,
+          "name": "stc89c52rc",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46632977238/job/142592065378",
+          "failedSteps": []
+        }
+      ]
+    },
+    {
+      "id": 46632977177,
+      "name": "Brickwright RV32 console",
+      "workflowId": 433934443,
+      "runNumber": 238,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46632977177",
+      "expectedActualJobs": 1,
+      "jobs": [
+        {
+          "id": 142592065863,
+          "name": "riscv32-console",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46632977177/job/142592065863",
+          "failedSteps": []
+        }
+      ]
+    },
+    {
+      "id": 46632977150,
+      "name": "Brickwright target artifacts",
+      "workflowId": 433934375,
+      "runNumber": 228,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46632977150",
+      "expectedActualJobs": 8,
+      "jobs": [
+        {
+          "id": 142592068206,
+          "name": "plan",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46632977150/job/142592068206",
+          "failedSteps": []
+        },
+        {
+          "id": 142606803305,
+          "name": "artifact / cgen-console",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46632977150/job/142606803305",
+          "failedSteps": []
+        },
+        {
+          "id": 142606803346,
+          "name": "artifact / arduino-uno",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46632977150/job/142606803346",
+          "failedSteps": []
+        },
+        {
+          "id": 142606803399,
+          "name": "artifact / atmega168p",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46632977150/job/142606803399",
+          "failedSteps": []
+        },
+        {
+          "id": 142606803443,
+          "name": "artifact / arduino-mega",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46632977150/job/142606803443",
+          "failedSteps": []
+        },
+        {
+          "id": 142606803449,
+          "name": "artifact / eater6502",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46632977150/job/142606803449",
+          "failedSteps": []
+        },
+        {
+          "id": 142606803452,
+          "name": "artifact / cgen-host",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46632977150/job/142606803452",
+          "failedSteps": []
+        },
+        {
+          "id": 142606803453,
+          "name": "artifact / arduino-nano",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46632977150/job/142606803453",
           "failedSteps": []
         }
       ]
@@ -519,15 +505,81 @@
           "failedSteps": []
         }
       ]
+    },
+    {
+      "id": 46631685604,
+      "name": "Cowgol CP/M WASM and bw-board",
+      "workflowId": 435894698,
+      "runNumber": 82,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46631685604",
+      "expectedActualJobs": 7,
+      "jobs": [
+        {
+          "id": 142587588529,
+          "name": "Fresh compiler build and native COM comparison",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46631685604/job/142587588529",
+          "failedSteps": []
+        },
+        {
+          "id": 142599999291,
+          "name": "Browser page and worker / chromium",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46631685604/job/142599999291",
+          "failedSteps": []
+        },
+        {
+          "id": 142599999419,
+          "name": "Node 22 / ubuntu-24.04",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46631685604/job/142599999419",
+          "failedSteps": []
+        },
+        {
+          "id": 142599999436,
+          "name": "Browser page and worker / firefox",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46631685604/job/142599999436",
+          "failedSteps": []
+        },
+        {
+          "id": 142599999437,
+          "name": "Browser page and worker / webkit",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46631685604/job/142599999437",
+          "failedSteps": []
+        },
+        {
+          "id": 142599999463,
+          "name": "Node 22 / windows-latest",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46631685604/job/142599999463",
+          "failedSteps": []
+        },
+        {
+          "id": 142599999577,
+          "name": "Node 22 / macos-15-intel",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46631685604/job/142599999577",
+          "failedSteps": []
+        }
+      ]
     }
   ],
   "observedCounts": {
-    "queued": 10,
-    "success": 30,
-    "in_progress": 2
+    "success": 49
   },
   "fetchErrors": [],
-  "workflowStatusCapturedAt": "2026-12-01T11:32:28.907Z",
+  "workflowStatusCapturedAt": "2026-12-01T11:52:27.293Z",
   "selection": "Newest run per workflow ID at the exact head; ready_for_review superseded nine runs without changing source. Superseded jobs excluded from current required gates and retained separately.",
   "supersededWorkflows": [
     {
@@ -862,5 +914,13 @@
         }
       ]
     }
-  ]
+  ],
+  "finalFullRefresh": {
+    "allSelectedWorkflowsFetched": true,
+    "actualJobCount": 49,
+    "selectedWorkflowCount": 14,
+    "allSelectedJobsPassed": true,
+    "allSelectedWorkflowsPassed": true,
+    "mismatches": []
+  }
 }

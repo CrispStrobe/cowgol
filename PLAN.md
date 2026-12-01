@@ -7,11 +7,14 @@ task's owner/scope, prerequisites, exact code entry points and definition of
 done. Read its shared handoff and qualification requirements before starting.
 
 The planning baseline was `afec6f7b`; execution began after PR #21.
-Current qualified `main` is `f140190f84062ab074ce036d55dd4f0ba8db9996`,
-including the A03 native pilot and its evidence. Default `master` remains at
-the qualified D03 ancestor `f765aee981d6387f9e6e79b0149f9354ba87bd84`.
-The production-adoption continuation is saved in PRs #35/#36 and awaits its
-remaining hosted gates. P01, P03, A01 and P04 remain
+The A03 native/portable production-adoption increment integrated into `main`
+through [PR #35](https://github.com/CrispStrobe/cowgol/pull/35) at
+`9e7011a197c28b325f52752279728c9ea70d2a4f` after all **49 selected actual
+hosted jobs** passed. Its exact qualified implementation tree is
+`232a2df4a49204527548df9740b7ad9d425e8b30`; the accompanying evidence is
+preserved through [PR #36](https://github.com/CrispStrobe/cowgol/pull/36).
+These are immutable qualification checkpoints; re-read live `main` and
+`master` before further work. P01, P03, A01 and P04 remain
 integrated; D01's provenance/disposition and D03's CP/M component/source
 increment have now integrated after 26 and 12 mandatory hosted jobs passed.
 The [latest continuation report](reports/a03-z80-adoption-20261201/README.md)
@@ -156,22 +159,27 @@ default; the separately qualified adoption change is described below.
 The [pilot report](reports/a03-z80-native-20261201/README.md)
 in [PR #34](https://github.com/CrispStrobe/cowgol/pull/34) preserves exact source
 identities, failed attempts, receipts and scope.
-Full A03, portable-package migration and P02 consumer adoption remain open
-until their own gates pass.
+That pilot left production and portable adoption to the separate continuation
+below. Full A03 and P02 consumer adoption remain open.
 
 ## Task index
 
 ### A03 production adoption continuation (1 December 2026)
 
-The next bounded increment is [PR #35](https://github.com/CrispStrobe/cowgol/pull/35).
+The bounded increment in [PR #35](https://github.com/CrispStrobe/cowgol/pull/35)
+is integrated at `9e7011a1` after all 49 actual jobs in its 14 selected
+workflows passed. Its merged tree exactly matches the qualified implementation.
 It preserves native-pilot PR #33 and evidence PR #34, now integrated at
 `25a0c9d1` and `f140190f` with their exact qualified trees, and adopts the
 owned Z80 assembler in the maintained native graph/CLI,
 reference BIOS and reusable CP/M WASM compiler. Both CP/M targets retain an
 explicit zmac reference/legacy-dialect choice. The [continuation report](reports/a03-z80-adoption-20261201/README.md)
 records the 102-branch reconciliation, incremental source checkpoints and
-qualification state. Its actual receipts, rather than configured workflows,
-determine which package/host combinations have passed.
+qualification state. All six compiler consumers and all six optional-emulator
+consumers passed, with separate producer receipts and original-source builds
+on Linux/macOS. The report retains 23 independently verified hosted archives
+and the exact integration receipt; later evidence commits do not relabel a
+package producer or create execution evidence.
 
 The consumer audit also found a private-corpus command/identity mismatch when
 the compiler default changes. Its separate compatibility repair explicitly
@@ -183,6 +191,13 @@ Full A03 remains open until private corpus and actual application assets
 migrate, the historical relocatable-object route has a separate disposition,
 and the retained zmac payload can become an optional distribution. The
 package's policy result remains false; SDK source attribution is still D03.
+
+The next bounded A03 task is private-corpus Z80 adoption: add the explicit
+owned-Z80 consumer selection, qualify its diagnostics and execution controls,
+and rerun the complete existing cohort on this integrated compiler while
+preserving earlier successes and recording incompatible inline assembly.
+P02's actual application workers/assets and optional-reference distribution
+retain their own acceptance gates.
 
 The linked card is the acceptance contract; a row's existence is not a
 support claim. Take one bounded task/child task at a time, save incremental
@@ -200,7 +215,7 @@ target IDs proposed in a card do not exist until implemented.
 | [P04](doc/wasm-portability-roadmap.md#p04) | Application-WASM output bounds, worker cancellation/recovery | COMPLETE through PR #25; preserve resource and lifecycle gates |
 | [A01](doc/wasm-portability-roadmap.md#a01) | Repair cowasm8080 operands/ranges and layout interface | COMPLETE scoped A01 through PR #24; production adoption remains A02/A03 |
 | [A02](doc/wasm-portability-roadmap.md#a02) | Adopt cowasm8080 in native and WASM CP/M consumers | Native/portable increment integrated through PR #31 after 40 hosted gates; private corpus migration and P02 application adoption are separate |
-| [A03](doc/wasm-portability-roadmap.md#a03) | Implement/adopt required Z80 assembly and retire mandatory zmac | A01/A02; migrate every invocation first |
+| [A03](doc/wasm-portability-roadmap.md#a03) | Implement/adopt required Z80 assembly and retire mandatory zmac | Native/portable/BIOS increment integrated through PR #35; downstream consumers and distribution remain |
 | [X01](doc/wasm-portability-roadmap.md#x01) | Produce validated DOS MZ using owned/permissive assembly/linking | Prototype ready; D03 for product package |
 | [X02](doc/wasm-portability-roadmap.md#x02) | Complete browser DOS compiler and existing CPU/DOS execution | X01, D03; P04 lifecycle contract |
 | [C01](doc/wasm-portability-roadmap.md#c01) | Explicit target/profile-aware portable C generation | Host/embedded-console API integrated through PR #29; later profiles and D03 package disposition remain |

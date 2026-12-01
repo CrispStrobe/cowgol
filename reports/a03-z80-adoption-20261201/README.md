@@ -3,10 +3,12 @@
 The maintained native and reusable WASM CP/M compiler routes now select the
 owned Z80 assembler by default. The native reference BIOS and separate
 optional CP/M emulator package also build their BIOS with that assembler.
-The implementation is saved in [PR #35](https://github.com/CrispStrobe/cowgol/pull/35).
-Local qualification and complete source reconstruction pass. Expanded
-hosted qualification remains pending in this checkpoint; the final hosted
-receipt will distinguish passed, queued, failed and skipped jobs.
+The implementation integrated through [PR #35](https://github.com/CrispStrobe/cowgol/pull/35)
+at `9e7011a197c28b325f52752279728c9ea70d2a4f` after all **49 selected actual
+hosted jobs** passed. Local qualification, the complete portable consumer
+matrices and source reconstruction pass. The [integration receipt](integration.json)
+binds the actual merge to its exact qualified tree; superseded and skipped
+runs remain distinguishable from the selected passes.
 
 ## Reconciliation and source identities
 
@@ -33,6 +35,7 @@ receipts retain their original producing revisions.
 | Native/portable selection and metadata implementation | `12d3f16f727d3e4f458effae73661a9e45b71667` |
 | Complete tests, optional-reference builder and clean package producer | `a56c9ee3f8900d46adbe5abdb56e2fb603242384` |
 | Reconciled PR35 implementation head | `945ca3a813690eb2691bcf0518f4e43b4533a120` |
+| Integrated implementation through PR35 | `9e7011a197c28b325f52752279728c9ea70d2a4f` |
 | Exact tree shared by clean producer and reconciled head | `232a2df4a49204527548df9740b7ad9d425e8b30` |
 | Pinned Emscripten | 3.1.64, source `a1fe3902bf73a3802eae0357d273d0e37ea79898` |
 | Pinned SDK manager | `0b3bcbc3b005cbb811d48e497eabcc6846d43001` |
@@ -170,7 +173,8 @@ the clean local package. An initial verification attempt incorrectly expected
 the workflow head rather than the package's prospective-merge revision and
 was correctly rejected; the retained binding records that rejection and
 the subsequent exact-tree verification. These producer and consumer receipts
-are specific passes, not a claim that the full hosted matrix is complete.
+retain their original producing revisions. The completed full consumer audit
+and repository-wide preservation gate are recorded below.
 
 The subsequent [hosted consumer audit](hosted-consumer-audit.json) binds all
 23 downloaded archives to their GitHub digests and verifies each extracted
@@ -204,14 +208,19 @@ The artifact audit does not replace the full 49-job preservation gate.
 
 PR35 carries `ci:compiler`, added before the final synchronize update to
 `945ca3a8`, so the routine jobs were not replaced by a label-only skipped run.
-The current changed paths select 14 workflows with an expected 49 actual
+The changed paths selected 14 workflows with 49 actual
 jobs: native C/C++, C bridge, isolated core/selected builds, Z80 native tests,
 original-source reproducibility, CP/M compiler portability, optional emulator
 portability, target artifacts, CP/M/DOS, RV32, RP2040, SDK boards, 8051 and
-general WASM. The concrete job snapshot is authoritative; configuration alone
-is not a pass. [hosted-checkpoint.json](hosted-checkpoint.json) preserves the
-observed current and superseded runs at its stated capture time; a pending
-job is not a successful check.
+general WASM. All 49 jobs passed at `945ca3a8`; the final full refresh found
+no queued, running, failed, skipped or cancelled job in that selected set.
+[hosted-checkpoint.json](hosted-checkpoint.json) preserves every selected job
+and nine superseded runs, which are excluded from the count. The publisher
+independently fetched all 49 job results, checked unchanged base/head and
+prospective merge, then verified the actual merge and main ref. The actual
+merged tree is exactly the qualified `232a2df4` tree. Later documentation
+checks and post-merge repeats are separate status streams and are not added
+to the implementation's pass count.
 
 The [local browser attempt](browser-attempt/browser-attempt.json) did not
 qualify any browser scenario. The official Playwright download first returned
@@ -219,7 +228,8 @@ qualify any browser scenario. The official Playwright download first returned
 the unchanged harness's supported executable override, but the environment
 denied its process-singleton socket before page creation. The receipt and
 exact compressed logs preserve that failure: zero pages, scenarios or workers
-executed. Hosted Chromium, Firefox and WebKit remain the browser gates.
+executed. The hosted Chromium, Firefox and WebKit gates subsequently passed;
+this local failure remains historical evidence and is not relabelled.
 
 Full A03 remains open for actual Brickwright application assets and private
 corpus adoption, separate disposition of `scripts/build-cpm.sh`'s historical

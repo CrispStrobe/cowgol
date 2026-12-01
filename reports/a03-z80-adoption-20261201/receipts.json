@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "observedAt": "2026-12-01T11:44:54.158101+00:00",
+  "observedAt": "2026-12-01T11:58:13.629330+00:00",
   "sourceProducer": "a56c9ee3f8900d46adbe5abdb56e2fb603242384",
   "implementationHead": "945ca3a813690eb2691bcf0518f4e43b4533a120",
   "identicalImplementationTree": "232a2df4a49204527548df9740b7ad9d425e8b30",
@@ -426,11 +426,6 @@
   "hostedSourceCommit": "ae95b0c702827d3e8763db27376296a03691f096",
   "checkpointEvidence": [
     {
-      "path": "hosted-checkpoint.json",
-      "bytes": 28944,
-      "sha256": "ca5e398285a65dbde0cfb4ce6da49063878105016e0cecbca05eb796ba5a7021"
-    },
-    {
       "path": "browser-attempt/browser-attempt.json",
       "bytes": 3507,
       "sha256": "0f37789ff435bd4435698fac5f7bfd8b77129c8ea231da0d6936b9c8b48a1179"
@@ -464,6 +459,17 @@
       "path": "hosted-consumer-audit.json",
       "bytes": 40318,
       "sha256": "664e14fe1b6fa160b7ae2951287f7f9ba5b74da32b44c46291990278388a5301"
+    },
+    {
+      "path": "hosted-checkpoint.json",
+      "bytes": 31138,
+      "sha256": "c550cdb7c5c2e4dcbe35f7a5fadd7ae81835120ceb2aacff133f38d48eca9e38"
+    },
+    {
+      "path": "integration.json",
+      "bytes": 15815,
+      "sha256": "7b7206f4c6e7e36620368868e527a3b6594d2f91e45625c4037de28baf85c9e1"
     }
-  ]
+  ],
+  "integratedImplementation": "9e7011a197c28b325f52752279728c9ea70d2a4f"
 }
