@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "observedAtUtc": "2026-12-01T11:23:48.038805+00:00",
+  "repository": "CrispStrobe/cowgol",
+  "readOnly": true,
+  "refs": {
+    "main": "f140190f84062ab074ce036d55dd4f0ba8db9996",
+    "master": "f765aee981d6387f9e6e79b0149f9354ba87bd84",
+    "default/master": "f4d4d25a857997de5ba25933c67fd215f5584361"
+  },
+  "masterIsAncestorOfMain": true,
+  "mainCommitsNotInMaster": 71,
+  "masterCommitsNotInMain": 0,
+  "mergeBase": "f765aee981d6387f9e6e79b0149f9354ba87bd84",
+  "mainFirstParentIntegrationsSinceMaster": [
+    "#26 D02",
+    "#29 C01",
+    "#28 tracker",
+    "#31 A02",
+    "#32 A02 evidence",
+    "#33 A03 native pilot",
+    "#34 A03 native pilot evidence"
+  ],
+  "pullRequests": [
+    {
+      "number": 35,
+      "state": "open",
+      "base": "main",
+      "baseSha": "f140190f84062ab074ce036d55dd4f0ba8db9996",
+      "headSha": "945ca3a813690eb2691bcf0518f4e43b4533a120",
+      "headTree": "232a2df4a49204527548df9740b7ad9d425e8b30",
+      "mergeable": true
+    },
+    {
+      "number": 36,
+      "state": "open",
+      "base": "work/a03-z80-adoption-20261201",
+      "baseSha": "945ca3a813690eb2691bcf0518f4e43b4533a120",
+      "headSha": "15569be813ec6985b131740aec9949c4f6ed0978",
+      "headTree": "5fe0922b45cc2c758c24e996b752e876e94724f2",
+      "mergeable": true,
+      "diffScope": "documentation and reports only"
+    }
+  ],
+  "recommendation": [
+    "Re-read current refs and PR heads; this observation is not a permanent update lease.",
+    "After all actual applicable hosted jobs pass for the exact #35 tree, merge #35 into main using its expected head SHA; verify the resulting main tree is the qualified implementation tree.",
+    "Retarget #36 to main after #35 integrates. Verify its remaining diff is documentation/evidence only, preserve its original producing source identities, and require applicable current-head checks before merging.",
+    "After #36 integration and required final checks, read main and master again. Verify current master is still an ancestor of the fully integrated main, with no unique master commits.",
+    "Fast-forward master non-forcibly to the latest qualified main with an expected-old-SHA lease. If either head changes, re-audit instead of overwriting.",
+    "Verify remote main and master resolve to the same final commit/tree. Retain the unrelated historical default/master branch."
+  ],
+  "ciStatusNotReauditedHere": "This read-only history check makes no assertion that #35 or #36 gates have completed."
+}

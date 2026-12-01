@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "observedAt": "2026-12-01T10:59:30.424802+00:00",
+  "observedAt": "2026-12-01T11:24:50.215059+00:00",
   "sourceProducer": "a56c9ee3f8900d46adbe5abdb56e2fb603242384",
   "implementationHead": "945ca3a813690eb2691bcf0518f4e43b4533a120",
   "identicalImplementationTree": "232a2df4a49204527548df9740b7ad9d425e8b30",
@@ -192,7 +192,115 @@
       "decodedSha256": "481e44d04999e68fa8290ecd29d1f4b46318c8231a354980de36325f9ab24ef5",
       "bytes": 238,
       "sha256": "69602e4ed2c6f3d02c8635eadcd261ffb61ae820a4635e4f3af3cdb0fab617d3"
+    },
+    {
+      "path": "receipts/emulator-hosted-bindings.json.gz",
+      "decodedBytes": 43968,
+      "decodedSha256": "9080702728b9e18c1b399c65d471a2032b6445c1e887376849a55fb5ffb4e286",
+      "bytes": 6189,
+      "sha256": "a7a8fc9588823e22abadc80dad8da37d553ec90281234de81e8a86dc837c24a0"
+    },
+    {
+      "path": "receipts/emulator-trusted-verification.json.gz",
+      "decodedBytes": 454,
+      "decodedSha256": "de5a6edb255734fe1663fe6592720eefbe541132bc421ba5567a40674d47f852",
+      "bytes": 298,
+      "sha256": "5d2b6ca3b82c435339649272f7cd8dbc7669c91cb09051cd0237b2b76c36defd"
+    },
+    {
+      "path": "receipts/compiler-trusted-verification.json.gz",
+      "decodedBytes": 749,
+      "decodedSha256": "44b5577dec9b2d74cd8ba1ef6d1780d19a0227712aa9bd463a610d37a8edf55c",
+      "bytes": 390,
+      "sha256": "9cc6fa829f064e7e687bbc1b6809cd33a0f7dac53c3d080f451737a0d9ba722e"
+    },
+    {
+      "path": "receipts/compiler-hosted-payload-bindings.json.gz",
+      "decodedBytes": 6429,
+      "decodedSha256": "d1c3a37776831281fd6da51206e5a90857232f6f8c14ef4eb95bf801804001bf",
+      "bytes": 2033,
+      "sha256": "6f7e6c012454a369573d8284231cd998432e6f859975a47c8d7cf2c221a9c192"
     }
   ],
-  "note": "Historical development receipts keep their dirty or changed states. Explicit byte bindings connect tested emulator runtime and native implementation bytes to published clean sources; they do not relabel old runs."
+  "note": "Historical development receipts keep their dirty or changed states. Explicit byte bindings connect tested emulator runtime and native implementation bytes to published clean sources; they do not relabel old runs.",
+  "hostedArtifacts": [
+    {
+      "path": "hosted-artifacts/cpmemu-bundle-945ca3a8.zip",
+      "artifactId": 15480260559,
+      "workflowRunId": 46631684832,
+      "bytes": 419522,
+      "sha256": "af1c701f37f12ff6408c537653d6d88a28c32e721a89b7ecaa220dcff64d1f2b",
+      "digestMatchesGitHub": true
+    },
+    {
+      "path": "hosted-artifacts/cpmemu-macos-945ca3a8.zip",
+      "artifactId": 15481136357,
+      "workflowRunId": 46631684832,
+      "bytes": 5467,
+      "sha256": "7e083419dca75509c552059e5b2047d1c0771073ebee238c86bcc3bea18a9eac",
+      "digestMatchesGitHub": true
+    },
+    {
+      "path": "hosted-artifacts/cowgol-cpm-wasm-tools-945ca3a8.zip",
+      "artifactId": 15479713782,
+      "workflowRunId": 46631685604,
+      "bytes": 1083373,
+      "sha256": "31ec1113859c05c8ea263b25d7072de7cf193fbbd29524f2a7a5e4287a1c849f",
+      "digestMatchesGitHub": true
+    },
+    {
+      "path": "hosted-artifacts/cowgol-cpm-native-references-945ca3a8.zip",
+      "artifactId": 15480188241,
+      "workflowRunId": 46631685604,
+      "bytes": 15139,
+      "sha256": "4cb1a43e79a83a39b817a9ee1d6b37e8f741b99369841a17432495a1716ecc37",
+      "digestMatchesGitHub": true
+    },
+    {
+      "path": "hosted-artifacts/cowgol-cpm-fresh-node-receipt-945ca3a8.zip",
+      "artifactId": 15479703831,
+      "workflowRunId": 46631685604,
+      "bytes": 14906,
+      "sha256": "f406ade49f69c77e8c8cb865d4aca07664a0abf7ccdf00abb5dc431e264562ee",
+      "digestMatchesGitHub": true
+    }
+  ],
+  "hostedSourceCommit": "ae95b0c702827d3e8763db27376296a03691f096",
+  "checkpointEvidence": [
+    {
+      "path": "hosted-checkpoint.json",
+      "bytes": 26449,
+      "sha256": "e3a7dc19709c8b900dee5238b02db57e1f66b21727811619aeb66227ab1ff6a4"
+    },
+    {
+      "path": "browser-attempt/browser-attempt.json",
+      "bytes": 3507,
+      "sha256": "0f37789ff435bd4435698fac5f7bfd8b77129c8ea231da0d6936b9c8b48a1179"
+    },
+    {
+      "path": "browser-attempt/main-master-audit.json",
+      "bytes": 2494,
+      "sha256": "6539e43ee325c7829abb72ab7135b4e4eaf9f9e263574da9e55ac7fa0b18380b"
+    },
+    {
+      "path": "browser-attempt/manifest.json",
+      "bytes": 2051,
+      "sha256": "5b55abfe03ed07d971c62ce402d877727421da899e258c26afa2d3ca2cb5b64e"
+    },
+    {
+      "path": "browser-attempt/receipts/playwright-official-download-403.log.gz",
+      "bytes": 606,
+      "sha256": "cb49468dca93025808b0d7912e8d42426931825bf0e53d762a17d55d56e1c4ea"
+    },
+    {
+      "path": "browser-attempt/receipts/chromium-startup.log.gz",
+      "bytes": 1691,
+      "sha256": "5f7bf0318540151a700fb852f76dbc45bbc6f20c91fecdaee93448f54792deb0"
+    },
+    {
+      "path": "browser-attempt/receipts/debian-package-download.log.gz",
+      "bytes": 251,
+      "sha256": "d052ab28a0bf510a34f6f78bdc294befc39550358366565a8e4c8a0f942dbf2f"
+    }
+  ]
 }

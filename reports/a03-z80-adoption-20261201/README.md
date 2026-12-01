@@ -148,6 +148,30 @@ the existing Linux/macOS reproducibility workflow. See
 
 ## Hosted gates and remaining work
 
+The hosted Linux compiler producer has passed at workflow head `945ca3a8`.
+Its actual package-producing revision is GitHub's prospective merge
+`ae95b0c702827d3e8763db27376296a03691f096`, whose tree is exactly
+`232a2df4a49204527548df9740b7ad9d425e8b30`, shared with the clean local producer.
+The downloaded compiler, native-reference and producer-receipt ZIPs match
+their GitHub SHA-256 digests and are retained under `hosted-artifacts/`.
+The trusted verifier accepts all 31 package files and the original/prepared
+source bindings. All 30 runtime/document payloads match the local clean
+package byte for byte; the source archive differs only in its `build.json`
+producer commit. Hosted prepared-source reconstruction reproduced all 30
+payloads, and Node v22.23.5 on Linux x64 passed 26 main plus 26 worker runs,
+exact receipt equality and the fresh-worker recovery controls.
+
+The separate optional-emulator producer and macOS Node consumer have also
+passed. The two downloaded archives match their GitHub digests; trusted
+verification accepts all nine payloads, 68 source files and 72 archive
+members. Node v22.23.2 on macOS x64 passed all 55 native-reference replays and
+verified all 100 assets. Its three runtime payloads are byte-identical to
+the clean local package. An initial verification attempt incorrectly expected
+the workflow head rather than the package's prospective-merge revision and
+was correctly rejected; the retained binding records that rejection and
+the subsequent exact-tree verification. These producer and consumer receipts
+are specific passes, not a claim that the full hosted matrix is complete.
+
 PR35 carries `ci:compiler`, added before the final synchronize update to
 `945ca3a8`, so the routine jobs were not replaced by a label-only skipped run.
 The current changed paths select 14 workflows with an expected 49 actual
@@ -155,8 +179,17 @@ jobs: native C/C++, C bridge, isolated core/selected builds, Z80 native tests,
 original-source reproducibility, CP/M compiler portability, optional emulator
 portability, target artifacts, CP/M/DOS, RV32, RP2040, SDK boards, 8051 and
 general WASM. The concrete job snapshot is authoritative; configuration alone
-is not a pass. Browser binaries were unavailable locally, so local Node
-results do not claim Chromium, Firefox, WebKit, Windows or macOS execution.
+is not a pass. [hosted-checkpoint.json](hosted-checkpoint.json) preserves the
+observed current and superseded runs at its stated capture time; a pending
+job is not a successful check.
+
+The [local browser attempt](browser-attempt/browser-attempt.json) did not
+qualify any browser scenario. The official Playwright download first returned
+403. A distro Chromium 156.0.8078.108 was then obtained and launched through
+the unchanged harness's supported executable override, but the environment
+denied its process-singleton socket before page creation. The receipt and
+exact compressed logs preserve that failure: zero pages, scenarios or workers
+executed. Hosted Chromium, Firefox and WebKit remain the browser gates.
 
 Full A03 remains open for actual Brickwright application assets and private
 corpus adoption, separate disposition of `scripts/build-cpm.sh`'s historical

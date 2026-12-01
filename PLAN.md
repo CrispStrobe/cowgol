@@ -7,12 +7,17 @@ task's owner/scope, prerequisites, exact code entry points and definition of
 done. Read its shared handoff and qualification requirements before starting.
 
 The planning baseline was `afec6f7b`; execution began after PR #21.
-Current qualified implementation `main` is `34603dff8887640e08660158749fcf05d1fc3e71`; default `master` remains at the qualified D03 ancestor `f765aee981d6387f9e6e79b0149f9354ba87bd84`. P01, P03, A01 and P04 remain
+Current qualified `main` is `f140190f84062ab074ce036d55dd4f0ba8db9996`,
+including the A03 native pilot and its evidence. Default `master` remains at
+the qualified D03 ancestor `f765aee981d6387f9e6e79b0149f9354ba87bd84`.
+The production-adoption continuation is saved in PRs #35/#36 and awaits its
+remaining hosted gates. P01, P03, A01 and P04 remain
 integrated; D01's provenance/disposition and D03's CP/M component/source
 increment have now integrated after 26 and 12 mandatory hosted jobs passed.
-The [current reconciliation and repair report](reports/plan-progress-20261201/README.md)
-records all 97 inspected branches, current source identities and new D02/D03
-integration fixes. Recheck remote heads and open PRs before edits; preserve
+The [latest continuation report](reports/a03-z80-adoption-20261201/README.md)
+records all 102 inspected branches, current source identities and the A03
+qualification state. The earlier [reconciliation and repair report](reports/plan-progress-20261201/README.md)
+preserves the D02/D03 integration fixes. Recheck remote heads and open PRs before edits; preserve
 later changes. These are checkpoints, not permanent ref-update leases.
 Target contracts remain in
 [the catalog](doc/brickwright-targets.json), with the evidence policy in
@@ -140,11 +145,15 @@ plus six finite CP/M-hosted assembler cases and all 33 existing 8080 regressions
 Actual macOS CI on the preceding `49f6d606` exposed Linux-specific numeric
 file-open flags in the shared C runtime; `ecdcadd9` uses named host flags,
 regenerates all four bootstrap files at a byte-identical fixed point and
-adds a direct long/short/empty overwrite regression. The repaired native Linux/macOS workflow passes; broader repository checks
-remain pending before integration. All 44 CP/M-Z80-hosted compiler
+adds a direct long/short/empty overwrite regression. All 30 selected actual
+hosted jobs passed at `ecdcadd9`; PR #33 integrated at `25a0c9d1` with its
+exact qualified tree. The two routine evidence jobs also passed, and PR #34
+integrated at `f140190f`. Twelve skipped opt-in placeholders are not passes.
+All 44 CP/M-Z80-hosted compiler
 images have validated capacity/reference parity, with four extrema matching
-the owned assembler. Production Z80 assembly remains on zmac while hosted CI
-and integration complete. The [pilot report](reports/a03-z80-native-20261201/README.md)
+the owned assembler. That bounded pilot retained zmac as the production
+default; the separately qualified adoption change is described below.
+The [pilot report](reports/a03-z80-native-20261201/README.md)
 in [PR #34](https://github.com/CrispStrobe/cowgol/pull/34) preserves exact source
 identities, failed attempts, receipts and scope.
 Full A03, portable-package migration and P02 consumer adoption remain open
