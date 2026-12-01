@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "packages": [
+    {
+      "archive": "cowgol-cpm-wasm-tools.zip",
+      "sha256": "25c8e0a26cb10b2b0b33d34337251bc88b9028c71c19108fc847b403a2af4ba4",
+      "entries": 32,
+      "manifestPayloadsVerified": 31,
+      "sourceCommit": "a56c9ee3f8900d46adbe5abdb56e2fb603242384",
+      "allHashesMatch": true
+    },
+    {
+      "archive": "cpmemu-wasm-reference.zip",
+      "sha256": "691c2792ead26a73f38e7fc69dda89b3d5ecc2277553972b07372c3d9a65da3c",
+      "entries": 10,
+      "manifestPayloadsVerified": 9,
+      "sourceCommit": "a56c9ee3f8900d46adbe5abdb56e2fb603242384",
+      "allHashesMatch": true
+    }
+  ]
+}
