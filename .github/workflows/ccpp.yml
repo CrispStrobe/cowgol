@@ -39,6 +39,22 @@ jobs:
       run: |
         python3 tests/test_cowasm8080.py -v
         COWASM8080="$PWD/bin/cowasm-for-8080-with-nncgen" python3 tests/test_cowasm8080.py -v
+    - name: Verify explicit owned native Z80 pilot
+      run: |
+        python3 tests/test_cowasmz80.py -v
+        COWASMZ80="$PWD/bin/cowasm-for-z80-with-nncgen" python3 tests/test_cowasmz80.py -v
+        python3 tests/cowasmz80/qualify.py --no-build \
+          --assembler bin/cowasm-for-z80-with-nncgen --output .obj/cowasmz80-qualification
+        python3 tests/cowasmz80/qualify-hosted.py --no-build \
+          --assembler bin/cowasm-for-z80-with-nncgen --output .obj/cowasmz80-hosted
+    - uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: cowasm-z80-native-qualification
+        path: |
+          .obj/cowasmz80-qualification/
+          .obj/cowasmz80-hosted/
+        if-no-files-found: warn
     - name: Verify legacy console input
       env:
         COWGOL_REQUIRE_NATIVE_TESTS: '1'

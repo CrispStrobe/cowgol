@@ -39,6 +39,7 @@ The `brickwright/` make namespace and many guide filenames retain their historic
 - [Development plan](../PLAN.md): prioritized task index and completed portable-compiler foundation.
 - [WASM, target and dependency roadmap](wasm-portability-roadmap.md): scoped implementation tasks, code entry points, dependencies and definitions of done for all target families.
 - [zmac provenance and replacement decision](zmac-provenance-20261130.md): same-release CC0 evidence, remaining rights questions and the staged assembler transition.
+- [Owned native Z80 assembler pilot](cowasmz80.md): explicit native usage, checked operands/expressions, branch relaxation, layout/publication contract and qualification boundaries.
 - [Integer arithmetic portability](arithmetic-portability.md): shared semantics, boundary cases and backend-specific corrections.
 - [Current platform continuation](platform-continuation-20261130.md): fixes, exact qualification revisions and artifact receipts.
 - [Portable native CP/M WASM continuation](wasm-cpm-board-20261130.md): reused Brickwright pipeline/Z80 machine, source-to-COM qualification and reproducible package.

@@ -34,14 +34,16 @@ def unique_members(pairs):
     return result
 
 
-def validate_metadata(data, metadata):
+def validate_metadata(data, metadata, architecture="i8080"):
     """Check the raw-image interface, without claiming a valid CP/M layout."""
+    if architecture not in ("i8080", "z80"):
+        raise ValueError("unsupported expected assembler architecture")
     required = {"schemaVersion", "architecture", "origin", "imageEnd", "imageSize",
                 "initialSP", "symbols", "stackBytes", "workspaceBytes"}
     if not isinstance(metadata, dict) or set(metadata) != required:
         raise ValueError("incomplete or unexpected assembler metadata")
     if (type(metadata["schemaVersion"]) is not int or metadata["schemaVersion"] != 1 or
-            metadata["architecture"] != "i8080"):
+            metadata["architecture"] != architecture):
         raise ValueError("unsupported assembler metadata")
     for name in ("origin", "imageEnd", "imageSize"):
         value = metadata.get(name)
@@ -67,9 +69,9 @@ def validate_metadata(data, metadata):
     return metadata
 
 
-def validate_cpm_metadata(data, metadata, assembly, tpa_end=0xe400):
+def validate_cpm_metadata(data, metadata, assembly, tpa_end=0xe400, architecture="i8080"):
     """Bind the owned assembler's raw facts to the complete Cowgol CP/M ABI."""
-    validate_metadata(data, metadata)
+    validate_metadata(data, metadata, architecture)
     if type(tpa_end) is not int or not 0x200 <= tpa_end <= 0xff00:
         raise ValueError("CP/M TPA end must be in 0x200..0xff00")
     if metadata["origin"] != 0x100:
@@ -96,13 +98,17 @@ def validate_cpm_metadata(data, metadata, assembly, tpa_end=0xe400):
             "workspaceEnd": lomem, "tpaEnd": tpa_end}
 
 
-def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(argv=None, *, architecture="i8080", description=None):
+    if architecture not in ("i8080", "z80"):
+        raise ValueError("unsupported expected assembler architecture")
+    source_arch = "8080" if architecture == "i8080" else "z80"
+    tool_name = "cowasm" + source_arch
+    parser = argparse.ArgumentParser(description=description or __doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("-o", "--output", type=Path, default=Path("output.bin"))
     parser.add_argument("-l", "--listing", type=Path)
     parser.add_argument("-m", "--metadata", type=Path)
-    parser.add_argument("--assembler", type=Path, help="use an existing native cowasm8080 executable")
+    parser.add_argument("--assembler", type=Path, help=f"use an existing native {tool_name} executable")
     parser.add_argument("--cpm-tpa-end", type=lambda value: int(value, 0),
                         help="require the Cowgol CP/M layout below this transient-area upper bound")
     args = parser.parse_args(argv)
@@ -117,13 +123,13 @@ def main(argv=None):
                 raise ValueError("outputs must not overwrite the source or any source alias")
         original = source.read_bytes()
         source_digest = hashlib.sha256(original).digest()
-        with tempfile.TemporaryDirectory(prefix="cowasm8080-") as temporary:
+        with tempfile.TemporaryDirectory(prefix=tool_name + "-") as temporary:
             temporary = Path(temporary)
             assembler = args.assembler
             if assembler is None:
                 assembler = temporary / "assembler"
                 subprocess.run([sys.executable, ROOT / "scripts/compile.py",
-                                ROOT / "src/cowasm/arch8080.cow", "-o", assembler,
+                                ROOT / f"src/cowasm/arch{source_arch}.cow", "-o", assembler,
                                 "--build-dir", temporary / "compiler-cache"],
                                check=True, timeout=120)
             staged_source = temporary / "program.asm"
@@ -140,9 +146,10 @@ def main(argv=None):
             image = binary.read_bytes()
             layout = json.loads(metadata.read_text(), object_pairs_hook=unique_members)
             if args.cpm_tpa_end is None:
-                validate_metadata(image, layout)
+                validate_metadata(image, layout, architecture)
             else:
-                validate_cpm_metadata(image, layout, original.decode("utf-8"), args.cpm_tpa_end)
+                validate_cpm_metadata(image, layout, original.decode("utf-8"),
+                                      args.cpm_tpa_end, architecture)
             if hashlib.sha256(source.read_bytes()).digest() != source_digest:
                 raise ValueError("source changed during assembly; artifacts were not published")
             pairs = [(binary, args.output)]
@@ -153,7 +160,7 @@ def main(argv=None):
             COMPILER.publish_outputs(pairs)
         return 0
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
-        print(f"cowasm8080: {error}", file=sys.stderr)
+        print(f"{tool_name}: {error}", file=sys.stderr)
         return 1
 
 
