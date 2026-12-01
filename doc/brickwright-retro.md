@@ -27,8 +27,8 @@ sudo apt-get install -y build-essential ninja-build lua5.4 bison flex gpp \
 make brickwright/cpm8080 brickwright/cpmz80 brickwright/msdos
 ```
 
-The repository builds the owned `cowasm8080` assembler for 8080 CP/M, zmac
-for Z80 CP/M, DJLINK for DOS, and the explicitly requested execution
+The repository builds the owned `cowasm8080` and `cowasmz80` assemblers for
+8080 and Z80 CP/M, DJLINK for DOS, and the explicitly requested execution
 emulators. NASM is the external DOS assembler. The command builds only the
 selected native compiler chain.
 
@@ -48,9 +48,11 @@ assembled and validated before publication, so an invalid image fails the
 command. Repeated `-I directory` options add Cowgol include directories; paths
 containing spaces are supported. `--build-only --target <target>` builds the
 compiler tools without an application, and `--no-build` reuses tools already
-built. `--assembler zmac` explicitly selects the previous 8080 assembler for
-comparison or legacy inline assembly. `--assembler cowasm8080` is valid only
-for `cpm8080`; neither assembler option applies to DOS. No failed assembly
+built. `--assembler zmac` explicitly selects the previous assembler for
+comparison or legacy inline assembly on either CP/M target.
+`--assembler cowasm8080` is valid only for `cpm8080`, and
+`--assembler cowasmz80` only for `cpmz80`; assembler options do not apply to
+DOS. No failed assembly
 is silently retried through another assembler. `--nasm` or the `NASM`
 environment variable selects an alternate NASM executable. Compilation, assembly and image-validation failures leave an
 existing output file unchanged.
@@ -68,7 +70,7 @@ bin/emu2 dist/brickwright/msdos/program.exe
 
 Both `.com` files load at address `0x0100` and start there. The native linker
 places a 128-byte machine stack at its `TOP` symbol, followed by statically
-allocated Cowgol workspaces. For owned 8080 assembly, the compiler driver
+allocated Cowgol workspaces. For either owned assembler, the compiler driver
 validates the explicit JSON layout against the actual COM bytes and linked
 assembly. For zmac it reads the unique `TOP` from the actual listing. Both
 routes require the COM file to cover the live image through `TOP`, and check
@@ -89,7 +91,8 @@ upper address from the operating system's BDOS jump vector at address 6.
 
 The two backends differ in emitted instructions: `cpm8080` uses the native
 8080 backend and owned assembler by default (or explicit zmac `-8` mode);
-`cpmz80` uses the native Z80 backend and zmac `-z` mode.
+`cpmz80` uses the native Z80 backend and owned Z80 assembler (or explicit
+zmac `-z` mode).
 The execution oracles both use Z80 CPUs, so the 8080 profile is qualified as
 8080-compatible code on a Z80, not on a separate physical Intel 8080.
 

@@ -3,7 +3,8 @@
 `src/cowasm/arch8080.cow` contains the parser used by `cowasm8080`. It does
 not include the other architectures' `cowasm.coh` parser. A01 established
 the parser and raw-layout contract. The A02 implementation now selects it
-for native and portable 8080 CP/M compilation; Z80 continues through zmac.
+for native and portable 8080 CP/M compilation. The corresponding Z80 route
+uses [cowasmz80](cowasmz80.md); both retain explicit zmac comparisons.
 The [adoption scope](a02-adoption.md) separates this package work from later
 application-consumer migration and Z80 replacement.
 

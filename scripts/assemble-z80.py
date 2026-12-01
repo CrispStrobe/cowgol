@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Assemble Z80 text with the explicit owned native pilot.
+"""Assemble Z80 text with the owned assembler and protected publication.
 
 This uses the same protected publication and independently checked layout
-contract as the owned 8080 route. Z80 production consumers continue to select
-zmac until their separate adoption gates pass. The native pilot accepts the
-documented instruction forms described in doc/cowasmz80.md.
+contract as the owned 8080 route. Maintained native and portable CP/M consumers
+select the owned assembler by default and retain explicit zmac compatibility.
+The accepted instruction forms are described in doc/cowasmz80.md.
 """
 
 import importlib.util

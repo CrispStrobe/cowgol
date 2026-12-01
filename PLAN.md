@@ -152,6 +152,21 @@ until their own gates pass.
 
 ## Task index
 
+### A03 production adoption continuation (1 December 2026)
+
+The next bounded increment preserves native-pilot PR #33 and evidence PR #34
+and adopts the owned Z80 assembler in the maintained native graph/CLI,
+reference BIOS and reusable CP/M WASM compiler. Both CP/M targets retain an
+explicit zmac reference/legacy-dialect choice. The [continuation report](reports/a03-z80-adoption-20261201/README.md)
+records the 102-branch reconciliation, incremental source checkpoints and
+qualification state. Its actual receipts, rather than configured workflows,
+determine which package/host combinations have passed.
+
+Full A03 remains open until private corpus and actual application assets
+migrate, the historical relocatable-object route has a separate disposition,
+and the retained zmac payload can become an optional distribution. The
+package's policy result remains false; SDK source attribution is still D03.
+
 The linked card is the acceptance contract; a row's existence is not a
 support claim. Take one bounded task/child task at a time, save incremental
 commits remotely, and integrate the exact tested tree. New code paths or

@@ -1,16 +1,20 @@
-# Owned native Z80 assembler pilot
+# Owned Z80 assembler
 
-`src/cowasm/archz80.cow` is an explicitly selected native assembler derived
+`src/cowasm/archz80.cow` is the owned Z80 assembler derived
 from the hardened owned 8080 assembler. It retains the Cowgol BSD-2-Clause
 provenance and David Given credit in [COPYING](../COPYING). New instruction
 encodings follow Zilog's [Z80 CPU User Manual, UM008011-0816](https://www.zilog.com/docs/z80/um0080.pdf).
 The retained zmac executable is a separate black-box comparison oracle.
 
-This is the bounded native pilot within [A03](wasm-portability-roadmap.md#a03).
-Z80 production builds, the portable compiler package and application assets
-continue to use their existing qualified assembler. This pilot does not
-complete the remaining native/portable consumer migrations or change the
-package's `defaultPayloadPolicySatisfied` result.
+The [A03 adoption continuation](../reports/a03-z80-adoption-20261201/README.md)
+makes it the default for the native `ncpmz` graph, `compile-retro.py` and the
+portable `compileCowgolCpm` API. Native and WASM routes enforce the same
+architecture-specific layout contract. Explicit `--assembler zmac` (native)
+or `{assembler: 'zmac'}` (portable) preserves the comparison and historical
+inline-assembly dialect. There is no automatic fallback after an error.
+Downstream application assets and corpus consumers still need their own
+migration evidence. This increment does not remove zmac from the portable
+payload or change `defaultPayloadPolicySatisfied`.
 
 ## Build and use
 
@@ -56,7 +60,7 @@ bootstrap is regenerated with the same correction.
 
 ## Accepted instruction surface
 
-The pilot implements the documented Z80 register, accumulator, pair, indirect
+The assembler implements the documented Z80 register, accumulator, pair, indirect
 and indexed forms used by Cowgol, with explicit operand classification. This
 includes base opcodes, CB/ED groups, DD/FD indexing and indexed CB operations.
 
@@ -185,5 +189,6 @@ on macOS, where the normal opcode, overwrite and publication cases still run.
 Workflow configuration is not a passing result: the
 [pilot report](../reports/a03-z80-native-20261201/README.md) records the exact
 tested revisions, actual hosts, observed outcomes and remaining exclusions.
-Windows, a packaged WASM Z80 assembler, actual application-worker adoption
-and physical hardware remain separate qualifications.
+The [adoption report](../reports/a03-z80-adoption-20261201/README.md) records
+the later production/WASM package results separately. Actual application
+asset adoption and physical hardware remain separate qualifications.

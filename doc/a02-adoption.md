@@ -1,5 +1,12 @@
 # A02: owned 8080 assembly in native and portable compilation
 
+This document records the A02 integration contract at PR #31. The later
+[A03 adoption](cowasmz80.md) also selects the owned Z80 assembler for native
+and portable CP/M compilation and the reference BIOS. Statements below about
+mandatory Z80/BIOS zmac dependencies describe that earlier A02 checkpoint;
+the [current continuation report](../reports/a03-z80-adoption-20261201/README.md)
+records their replacements and qualification.
+
 This increment selects Cowgol's owned 8080 assembler in the native `ncpm`
 build graph, the `compile-retro.py --target cpm8080` driver, and the reusable
 `compileCowgolCpm(..., {target: 'cpm8080'})` API. It builds the portable

@@ -3,7 +3,7 @@
 const encoder = new TextEncoder();
 const decoder = new TextDecoder('utf-8', {fatal: true});
 export const TOOL_NAMES = Object.freeze([
-  'cowfe-16bit', 'cowbe-z80', 'cowbe-8080', 'cowlink-ncpmz', 'cowlink-ncpm', 'cowasm-8080', 'zmac',
+  'cowfe-16bit', 'cowbe-z80', 'cowbe-8080', 'cowlink-ncpmz', 'cowlink-ncpm', 'cowasm-8080', 'cowasm-z80', 'zmac',
 ]);
 
 export function check(condition, message) {
@@ -54,7 +54,7 @@ export async function loadEnvironment(config, readBytes = fetchBytes) {
   for (const [name, expected] of Object.entries(manifest.board.files)) {
     await checkBytes(await readBytes(at(name, config.boardUrl)), expected, `bw-board ${name}`);
   }
-  const [compiler, runner, machine, system, runtimeBytes, ccpBdos, bios] = await Promise.all([
+  const [compiler, runner, machine, system, runtimeBytes, ccpBdos, bios, z80Assembler] = await Promise.all([
     import(at('cowgol-cpm.mjs', config.bundleUrl)),
     import(at('board-host.mjs', config.bundleUrl)),
     import(at('src/z80-machine.js', config.boardUrl)),
@@ -62,6 +62,7 @@ export async function loadEnvironment(config, readBytes = fetchBytes) {
     readPayload('runtime.json'),
     readBytes(at('roms/cpm/cpm22-64k.bin', config.boardUrl)),
     readBytes(at('roms/cpm/bios.bin', config.boardUrl)),
+    import(at('cowasm-z80.mjs', config.bundleUrl)),
   ]);
   const binaries = Object.fromEntries(await Promise.all(TOOL_NAMES.map(async name =>
     [name, await readPayload(`${name}.wasm`)])));
@@ -75,6 +76,7 @@ export async function loadEnvironment(config, readBytes = fetchBytes) {
     run: runner.runCowgolCpm,
     defaultLoadingAvailable: readBytes === fetchBytes,
     options: {runtime, loadWasm: name => binaries[name]},
+    z80Assembler: {factory: z80Assembler.default, binary: binaries['cowasm-z80']},
     boardOptions: {createCpmSystem: system.createCpmSystem,
       Z80Machine: machine.Z80Machine, CPM64K: machine.CPM64K, ccpBdos, bios},
     readReference: path => readBytes(at(path, config.manifestUrl)),
@@ -109,7 +111,7 @@ function requestOptions(environment, scenario, target) {
 }
 
 async function checkCompilation(environment, scenario, target, result,
-  assembler = target === 'cpm8080' ? 'cowasm8080' : 'zmac') {
+  assembler = target === 'cpm8080' ? 'cowasm8080' : 'cowasmz80') {
   const expected = scenario.native[target];
   check(expected.assembler === 'zmac', 'native COM oracle must use the explicit zmac reference');
   const native = await environment.readReference(expected.path);
@@ -123,12 +125,12 @@ async function checkCompilation(environment, scenario, target, result,
     result.memory.workspaceEnd + 8 <= result.memory.tpaEnd, 'wrong COM layout metadata');
   check(result.diagnostics.length === 4 && result.diagnostics.every(item => item.status === 0),
     'all four compiler/assembler stages must succeed');
-  check(result.diagnostics.at(-1).stage === (assembler === 'cowasm8080' ? 'cowasm-8080' : 'zmac'),
+  check(result.diagnostics.at(-1).stage === ({cowasm8080: 'cowasm-8080', cowasmz80: 'cowasm-z80', zmac: 'zmac'}[assembler]),
     'reported assembler does not match the actual successful stage');
-  if (assembler === 'cowasm8080') {
+  if (assembler !== 'zmac') {
     const layout = result.layout;
     const initialSP = result.com[1] + 256 * result.com[2];
-    check(layout?.schemaVersion === 1 && layout.architecture === 'i8080' &&
+    check(layout?.schemaVersion === 1 && layout.architecture === (target === 'cpm8080' ? 'i8080' : 'z80') &&
       layout.origin === 0x100 && layout.imageSize === result.com.length &&
       layout.imageEnd === 0x100 + result.com.length && layout.initialSP === initialSP &&
       layout.symbols.WS === initialSP && layout.symbols.TOP === initialSP - 128 &&
@@ -139,7 +141,7 @@ async function checkCompilation(environment, scenario, target, result,
 }
 
 async function execute(environment, scenario, target, compiled, label = scenario.id,
-  assembler = target === 'cpm8080' ? 'cowasm8080' : 'zmac') {
+  assembler = target === 'cpm8080' ? 'cowasm8080' : 'cowasmz80') {
   await checkCompilation(environment, scenario, target, compiled, assembler);
   const result = await environment.run(compiled.com, {...environment.boardOptions,
     argv: [...(scenario.argv || [])], stdin: scenario.stdin || '',
@@ -255,17 +257,93 @@ export async function qualifyBiosVector(run, boardOptions) {
       biosSha256: await sha256(brokenBios), ...failure}, freshMachinePassed: true};
 }
 
+/** Independent ISA and layout oracles run against the actual packaged module.
+ * These expected bytes follow the Zilog manual and the independent native
+ * tests/test_cowasmz80.py cases; no zmac result or assembler table supplies them.
+ */
+export async function qualifyZ80Assembler({z80Assembler}) {
+  const hex = source => Uint8Array.from(source.replace(/\s/g, '').match(/../g), value => parseInt(value, 16));
+  const successes = [
+    {id: 'indexed-prefixes', source: 'ld ix,1234h\nld iy,5678h\nld h,(ix-128)\nld (iy+127),l\n' +
+      'bit 7,(ix-1)\nres 0,(iy+1)\nadc hl,de\nldir',
+      expected: hex('dd213412 fd217856 dd6680 fd757f ddcbff7e fdcb0186 ed5a edb0')},
+    {id: 'unsigned-dword', source: 'dword 2147483648,4294967295,4294967295/3',
+      expected: hex('00000080 ffffffff 55555555')},
+    {id: 'cascading-promotions', source: 'jr first\njr second\nds 125\nfirst: nop\nds 4\nsecond: ret',
+      expected: Uint8Array.from([...hex('c38301 c38801'), ...new Uint8Array(130), 0xc9])},
+    {id: 'provisional-division', origin: 0, source: 'db 42/(finish-start)\nstart:\n' +
+      'if enabled\ndb 1\nendif\nfinish:\nenabled equ 1', expected: Uint8Array.of(42, 1)},
+  ];
+  const failures = [
+    {id: 'byte-range', source: 'ld a,256', diagnostic: 'out of range'},
+    {id: 'indexed-range', source: 'ld a,(ix+128)', diagnostic: 'out of range'},
+    {id: 'far-djnz', source: 'djnz far\nds 128\nfar: ret', diagnostic: 'out of range'},
+    {id: 'unsigned-overflow', source: 'dword 4294967295+1', diagnostic: 'overflow'},
+  ];
+  const previous = encoder.encode('previous artifact bytes');
+  const paths = ['/output.bin', '/output.lst', '/layout.json'];
+  const records = [];
+  async function assemble(fixture) {
+    const output = [];
+    const settings = {noInitialRun: true, thisProgram: 'cowasm-z80',
+      wasmBinary: z80Assembler.binary.slice(), stdin: () => null,
+      stdout: byte => {if (byte !== null) output.push(byte & 255);},
+      stderr: byte => {if (byte !== null) output.push(byte & 255);},
+      print: text => output.push(...encoder.encode(text + '\n')),
+      printErr: text => output.push(...encoder.encode(text + '\n')),
+      quit: (_status, error) => {throw error;}};
+    const module = await z80Assembler.factory(settings);
+    const origin = fixture.origin ?? 0x100;
+    const source = `org ${origin}\n${fixture.source}\nend\n`;
+    module.FS.writeFile('/input.asm', encoder.encode(source));
+    for (const path of paths) module.FS.writeFile(path, previous.slice());
+    const status = module.callMain(['/input.asm', '-o', paths[0], '-l', paths[1], '-m', paths[2]]);
+    check(module._fflush(0) === 0, `${fixture.id}: assembler flush failed`);
+    check(Number.isInteger(status), `${fixture.id}: assembler returned no status`);
+    const diagnostic = decoder.decode(Uint8Array.from(output));
+    if (fixture.diagnostic) {
+      check(status !== 0 && diagnostic.includes(fixture.diagnostic) && /input\.asm:2: error/.test(diagnostic),
+        `${fixture.id}: missing located failing diagnostic: ${diagnostic}`);
+      for (const path of paths) {
+        const bytes = module.FS.readFile(path);
+        check(bytes.length === previous.length && bytes.every((byte, index) => byte === previous[index]),
+          `${fixture.id}: invalid assembly overwrote ${path}`);
+      }
+      records.push({id: fixture.id, sourceSha256: await sha256(encoder.encode(source)),
+        status, diagnostic, previousOutputsPreserved: true});
+    } else {
+      check(status === 0, `${fixture.id}: assembly failed: ${diagnostic}`);
+      const bytes = module.FS.readFile(paths[0]);
+      check(bytes.length === fixture.expected.length && bytes.every((byte, index) => byte === fixture.expected[index]),
+        `${fixture.id}: independent opcode/layout bytes differ`);
+      const layout = JSON.parse(decoder.decode(module.FS.readFile(paths[2])));
+      check(layout.schemaVersion === 1 && layout.architecture === 'z80' && layout.origin === origin &&
+        layout.imageSize === bytes.length && layout.imageEnd === origin + bytes.length,
+        `${fixture.id}: incorrect raw Z80 metadata`);
+      records.push({id: fixture.id, sourceSha256: await sha256(encoder.encode(source)), status,
+        bytes: bytes.length, sha256: await sha256(bytes), expectedBytesEqual: true, layout});
+    }
+  }
+  for (const fixture of successes) await assemble(fixture);
+  for (const fixture of failures) await assemble(fixture);
+  await assemble({id: 'fresh-after-rejection', source: 'db 42', expected: Uint8Array.of(42)});
+  return {successfulCases: successes.length + 1, rejectedCases: failures.length,
+    freshAfterFailurePassed: true, records};
+}
+
 /** Compile every Cowgol case; its native reference binary is never executed. */
 export async function qualify(environment) {
   const {manifest, compile} = environment;
   const biosVector = await qualifyBiosVector(environment.run, environment.boardOptions);
+  const z80Assembly = await qualifyZ80Assembler(environment);
   const results = [];
   for (const target of manifest.targets) {
     for (const scenario of manifest.cases) {
+      if (!scenario.targets.includes(target)) continue;
       check(await sha256(encoder.encode(scenario.source)) === scenario.sourceSha256, 'source digest mismatch');
       const compiled = await compile(scenario.source, requestOptions(environment, scenario, target));
       results.push(await execute(environment, scenario, target, compiled));
-      if (target === 'cpm8080' && scenario.id === 'disk-roundtrip') {
+      if (scenario.id === 'disk-roundtrip') {
         const reference = await compile(scenario.source,
           {...requestOptions(environment, scenario, target), assembler: 'zmac'});
         check(reference.com.length === compiled.com.length &&
@@ -288,24 +366,34 @@ export async function qualify(environment) {
     const recovered = await compile(scenario.source, requestOptions(environment, scenario, target));
     results.push(await execute(environment, scenario, target, recovered, 'after-frontend-failure'));
   }
-  let assemblerFailed = false;
-  try {
-    await compile('include "cowgol.coh"; @asm "mvi a,256";', {...environment.options, target: 'cpm8080'});
-  } catch (error) {
-    check(error.name === 'CowgolCpmCompileError' && error.stage === 'cowasm-8080' &&
-      Number.isInteger(error.status) && error.status !== 0 &&
-      error.diagnostics.some(item => /byte value out of range/.test(item.stdout + item.stderr)),
-    `owned assembler failure lost its located diagnostic/stage: ${error.stack || error}`);
-    assemblerFailed = true;
-  }
-  check(assemblerFailed, 'owned assembler accepted an out-of-range byte operand');
   const assemblerRecovery = manifest.cases.find(item => item.id === 'source-local-includes');
-  results.push(await execute(environment, assemblerRecovery, 'cpm8080',
-    await compile(assemblerRecovery.source, requestOptions(environment, assemblerRecovery, 'cpm8080')),
-    'after-owned-assembler-failure'));
-  for (const assembler of ['cowasm8080', 'unavailable-assembler']) {
+  const invalidAssembly = [
+    ['cpm8080', 'cowasm-8080', 'mvi a,256'],
+    ['cpmz80', 'cowasm-z80', 'ld a,256'],
+    ['cpmz80', 'cowasm-z80', 'ld a,(ix+128)'],
+  ];
+  for (const [target, stage, instruction] of invalidAssembly) {
+    let failed = false;
+    try {
+      await compile('include "cowgol.coh"; @asm "' + instruction + '";', {...environment.options, target});
+    } catch (error) {
+      check(error.name === 'CowgolCpmCompileError' && error.stage === stage &&
+        Number.isInteger(error.status) && error.status !== 0 &&
+        error.diagnostics.some(item => /program\.asm:[0-9]+: error/.test(item.stdout + item.stderr) &&
+          /out of range/.test(item.stdout + item.stderr)),
+      `owned assembler failure lost its located diagnostic/stage: ${error.stack || error}`);
+      failed = true;
+    }
+    check(failed, 'owned assembler accepted an out-of-range operand: ' + instruction);
+    results.push(await execute(environment, assemblerRecovery, target,
+      await compile(assemblerRecovery.source, requestOptions(environment, assemblerRecovery, target)),
+      'after-owned-assembler-failure-' + instruction));
+  }
+  const invalidChoices = [['cpmz80', 'cowasm8080'], ['cpm8080', 'cowasmz80'],
+    ['cpmz80', 'unavailable-assembler'], ['cpm8080', 'unavailable-assembler']];
+  for (const [target, assembler] of invalidChoices) {
     let rejected = false;
-    try { await compile('include "cowgol.coh";', {...environment.options, target: 'cpmz80', assembler}); }
+    try { await compile('include "cowgol.coh";', {...environment.options, target, assembler}); }
     catch (error) { check(error instanceof TypeError, 'unsupported assembler must fail as an API error'); rejected = true; }
     check(rejected, 'unsupported target/assembler combination was accepted');
   }
@@ -325,7 +413,7 @@ export async function qualify(environment) {
   const waiting = new Promise(resolve => { entered = resolve; });
   const gate = new Promise(resolve => { release = resolve; });
   const options = requestOptions(environment, scenario, 'cpmz80');
-  options.assembler = 'zmac';
+  options.assembler = 'cowasmz80';
   options.files['src/value.coh'] = encoder.encode(options.files['src/value.coh']);
   options.runtime = JSON.parse(JSON.stringify(options.runtime));
   let first = true;
@@ -357,11 +445,12 @@ export async function qualify(environment) {
     sourceDirty: manifest.sourceDirty, boardCommit: manifest.board.commit,
     manifest: environment.manifestIdentity, bundle: environment.bundleIdentity,
     targets: manifest.targets, executions: results.length,
-    ordinaryCases: manifest.cases.length * manifest.targets.length,
+    ordinaryCases: manifest.cases.reduce((count, item) => count + item.targets.length, 0),
     expectedFrontendFailures: manifest.targets.length, concurrentRequests: 2,
-    expectedOwnedAssemblerFailures: 1, explicitZmacReferenceCases: 1, rejectedAssemblerChoices: 2,
+    expectedOwnedAssemblerFailures: invalidAssembly.length, explicitZmacReferenceCases: manifest.targets.length,
+    rejectedAssemblerChoices: invalidChoices.length,
     inputSnapshotPassed: true, defaultLoadingPassed: environment.defaultLoadingAvailable,
-    biosVector, results};
+    biosVector, z80Assembly, results};
 }
 
 /** Enter the loop in a freshly compiled guest; the parent owns termination. */

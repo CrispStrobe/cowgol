@@ -2,7 +2,9 @@
 """Check trusted source verification and independently generated build equality."""
 
 import importlib.util
+import json
 from pathlib import Path
+import shutil
 import unittest
 
 import test_bundle_verifier as FIXTURES
@@ -42,18 +44,23 @@ class BuildComparisonTests(unittest.TestCase):
             COMPARE.compare([self.original, self.bundle], allow_dirty=True)
 
     def test_valid_different_generated_c_cannot_compare(self):
-        def edit(entries):
-            name = "cowgol-cpm-wasm-inputs/cowbe-z80.c"
-            entries[name] += b"\n/* Different original-source generation. */\n"
-            self.update_record(self.manifest["generatedInputs"], "cowbe-z80.c", entries[name])
-        self.edit_archive(edit)
-        # Generated C is checked by reconstruction/comparison, rather than a
-        # direct original-source hash. Keep the complete D03 inventory valid
-        # so this still exercises P03's unequal-generation rejection.
-        self.resign_component_records()
-        COMPARE.VERIFY.verify(self.bundle, allow_dirty=True)
-        with self.assertRaisesRegex(ValueError, "differ in generatedInputs"):
-            COMPARE.compare([self.original, self.bundle], allow_dirty=True)
+        for source in ("cowbe-z80.c", "cowasm-z80.c"):
+            with self.subTest(source=source):
+                self.manifest = json.loads((self.original / "manifest.json").read_text())
+                shutil.copyfile(self.original / "sources.tar.gz", self.bundle / "sources.tar.gz")
+
+                def edit(entries):
+                    name = "cowgol-cpm-wasm-inputs/" + source
+                    entries[name] += b"\n/* Different original-source generation. */\n"
+                    self.update_record(self.manifest["generatedInputs"], source, entries[name])
+                self.edit_archive(edit)
+                # Generated C is checked by reconstruction/comparison, rather
+                # than a direct original-source hash. Keep the D03 inventory
+                # valid so this exercises unequal-generation rejection.
+                self.resign_component_records()
+                COMPARE.VERIFY.verify(self.bundle, allow_dirty=True)
+                with self.assertRaisesRegex(ValueError, "differ in generatedInputs"):
+                    COMPARE.compare([self.original, self.bundle], allow_dirty=True)
 
 
 if __name__ == "__main__":

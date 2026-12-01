@@ -69,14 +69,19 @@ def main():
         case.setdefault("filename", "program.cow")
         case["sourceSha256"] = hashlib.sha256(case["source"].encode()).hexdigest()
         case["native"] = {}
+        case.setdefault("targets", list(TARGETS))
+        if not case["targets"] or not set(case["targets"]).issubset(TARGETS):
+            raise ValueError(f"invalid scenario targets: {case['id']}")
         cases.append(case)
     for target in TARGETS:
         if not args.no_build:
             # Keep the retained native assembler as an explicit differential
-            # reference for the owned 8080 compiler path in the package.
+            # reference for both owned assembler paths in the package.
             run([sys.executable, ROOT / "scripts/compile-retro.py", "--target", target,
                  "--assembler", "zmac", "--build-only"], cwd=ROOT)
         for case in cases:
+            if target not in case["targets"]:
+                continue
             with tempfile.TemporaryDirectory(prefix="cpm-reference-", dir=output) as temporary:
                 work = Path(temporary)
                 for name, text in case.get("files", {}).items():
@@ -106,7 +111,7 @@ def main():
                 "targets": list(TARGETS), "cases": cases[:-1], "loop": cases[-1]}
     path = output / "manifest.json"
     path.write_text(json.dumps(manifest, indent=2) + "\n")
-    print(json.dumps({"manifest": str(path), "nativePrograms": len(cases) * len(TARGETS),
+    print(json.dumps({"manifest": str(path), "nativePrograms": sum(len(case["native"]) for case in cases),
                       "sourceCommit": manifest["sourceCommit"], "boardCommit": manifest["board"]["commit"]}))
 
 

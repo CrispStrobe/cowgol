@@ -103,20 +103,40 @@ class PackageSourceTests(unittest.TestCase):
             VERIFY.verify(self.bundle, allow_dirty=True)
 
     def test_owned_assembler_source_cannot_be_removed_from_prepared_inputs(self):
-        self.manifest["generatedInputs"] = [item for item in self.manifest["generatedInputs"]
-                                             if item["path"] != "cowasm-8080.c"]
-        self.edit_archive(lambda entries: entries.pop("cowgol-cpm-wasm-inputs/cowasm-8080.c"))
-        self.resign_component_records()
-        with self.assertRaisesRegex(ValueError, "prepared source set is incomplete"):
-            VERIFY.verify(self.bundle, allow_dirty=True)
+        for source in ("cowasm-8080.c", "cowasm-z80.c"):
+            with self.subTest(source=source):
+                self.manifest = json.loads((self.original / "manifest.json").read_text())
+                shutil.copyfile(self.original / "sources.tar.gz", self.bundle / "sources.tar.gz")
+                self.manifest["generatedInputs"] = [item for item in self.manifest["generatedInputs"]
+                                                     if item["path"] != source]
+                self.edit_archive(lambda entries: entries.pop("cowgol-cpm-wasm-inputs/" + source))
+                self.resign_component_records()
+                with self.assertRaisesRegex(ValueError, "prepared source set is incomplete"):
+                    VERIFY.verify(self.bundle, allow_dirty=True)
+
+    def test_owned_z80_payload_cannot_be_omitted_from_all_declared_records(self):
+        for name in ("cowasm-z80.mjs", "cowasm-z80.wasm"):
+            with self.subTest(name=name):
+                self.manifest = json.loads((self.original / "manifest.json").read_text())
+                self.manifest["files"] = [item for item in self.manifest["files"] if item["path"] != name]
+                self.manifest["componentManifest"]["payloads"] = [
+                    item for item in self.manifest["componentManifest"]["payloads"] if item["path"] != name]
+                (self.bundle / name).unlink()
+                self.save_manifest()
+                with self.assertRaisesRegex(ValueError, "incomplete or unexpected payload file set"):
+                    VERIFY.verify(self.bundle, allow_dirty=True)
+                shutil.copyfile(self.original / name, self.bundle / name)
 
     def test_assembler_selection_cannot_be_reassigned_by_package_metadata(self):
-        self.manifest["assemblerSelection"]["cpm8080"]["default"] = "zmac"
-        self.manifest["assemblerSelection"]["cpm8080"]["defaultTool"] = "zmac"
-        self.manifest["componentManifest"]["assemblerSelection"] = self.manifest["assemblerSelection"]
-        self.save_manifest()
-        with self.assertRaisesRegex(ValueError, "wrong target assembler selection"):
-            VERIFY.verify(self.bundle, allow_dirty=True)
+        for target in ("cpm8080", "cpmz80"):
+            with self.subTest(target=target):
+                self.manifest = json.loads((self.original / "manifest.json").read_text())
+                self.manifest["assemblerSelection"][target]["default"] = "zmac"
+                self.manifest["assemblerSelection"][target]["defaultTool"] = "zmac"
+                self.manifest["componentManifest"]["assemblerSelection"] = self.manifest["assemblerSelection"]
+                self.save_manifest()
+                with self.assertRaisesRegex(ValueError, "wrong target assembler selection"):
+                    VERIFY.verify(self.bundle, allow_dirty=True)
 
     def test_packaged_host_must_match_its_archived_source_even_after_resigning(self):
         path = self.bundle / "cowgol-cpm.mjs"

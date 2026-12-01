@@ -2,6 +2,7 @@
 """CP/M WASM artifact preservation at the real builder CLI boundary."""
 
 import importlib.util
+import hashlib
 import json
 from pathlib import Path
 import shlex
@@ -105,13 +106,64 @@ class CpmemuWasmBuildTests(unittest.TestCase):
         self.assertEqual({path.name for path in bundle.iterdir()}, set(BUILDER.FILES))
         self.assertFalse(list(self.work.glob("cowgol-cpmemu-wasm-*")))
 
+    def test_owned_bios_rebuilds_from_source_snapshot_without_zmac(self):
+        source = self.work / "source"
+        for original in BUILDER.source_files():
+            destination = source / original.relative_to(ROOT)
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(original, destination)
+        self.assertFalse((source / "third_party/zmac").exists())
+        work = self.work / "owned-bios"
+        work.mkdir()
+        args = BUILDER.arguments(["--bison", "nonexistent-bios-bison",
+                                  "--cxx", "nonexistent-bios-cxx"])
+        self.assertEqual(args.assembler, "cowasmz80")
+        binary = BUILDER.prepare_bios(work, args, source)
+        # Qualified canonical BIOS bytes, independently compared with zmac by
+        # the native Z80 qualification gate; origin and metadata are checked
+        # by prepare_bios, not inferred from this digest.
+        self.assertEqual(len(binary), 134)
+        self.assertEqual(hashlib.sha256(binary).hexdigest(),
+                         "0c59c707ebb397541ce5037b9611bc905e281a9ff52ddbf2f0589a776f0d06a7")
+        self.assertTrue((work / "biosbdos.cim.h").is_file())
+
+    def test_owned_bios_rejects_wrong_origin_before_compiling(self):
+        sdk = self.work / "sdk"
+        for relative in BUILDER.RUNTIME_LICENSES.values():
+            path = sdk / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("test runtime license fixture\n")
+        assembler = self.work / "wrong-origin.py"
+        assembler.write_text(
+            "from pathlib import Path\nimport json,sys\n"
+            "Path(sys.argv[sys.argv.index('-o') + 1]).write_bytes(b'\\xc9')\n"
+            "metadata={'schemaVersion':1,'architecture':'z80','origin':256,'imageEnd':257,"
+            "'imageSize':1,'initialSP':None,'symbols':{'TOP':None,'WS':None,'LOMEM':None},"
+            "'stackBytes':None,'workspaceBytes':None}\n"
+            "Path(sys.argv[sys.argv.index('-m') + 1]).write_text(json.dumps(metadata))\n")
+        output = self.work / "bundle"
+        result = self.invoke("-o", output, "--cowasm",
+                             shlex.join([sys.executable, str(assembler)]),
+                             "--emcc", "nonexistent-bios-emcc", "--emscripten-root", sdk)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("must load in the 256-byte page at 0xff00", result.stderr)
+        self.assertFalse(output.exists())
+
+    def test_conflicting_bios_assembler_selection_is_rejected(self):
+        for options in (("--assembler", "cowasmz80", "--zmac", "zmac"),
+                        ("--assembler", "zmac", "--cowasm", "cowasmz80"),
+                        ("--cowasm", ""), ("--zmac", "")):
+            with self.subTest(options=options):
+                result = self.invoke(*options)
+                self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+
     def test_provenance_excludes_only_current_generated_build_directory(self):
         for concurrent_edit in (False, True):
             with self.subTest(concurrent_edit=concurrent_edit):
                 directory = self.work / ("edited" if concurrent_edit else "clean")
                 directory.mkdir()
                 checkout = directory / "checkout"
-                for source in BUILDER.source_files():
+                for source in BUILDER.source_files("zmac"):
                     target = checkout / source.relative_to(ROOT)
                     target.parent.mkdir(parents=True, exist_ok=True)
                     shutil.copy2(source, target)

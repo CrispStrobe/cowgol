@@ -1,7 +1,7 @@
-# Native Z80 pilot, derived from the hardened Cowgol 8080 assembler.
+# Owned Z80 assembler, derived from the hardened Cowgol 8080 assembler.
 # Retains David Given's Cowgol BSD-2-Clause provenance; see COPYING.
 # Instruction encodings follow Zilog Z80 CPU User Manual UM008011-0816.
-# The production zmac selection is unchanged while this pilot is qualified.
+# Native and WASM adoption/compatibility contracts are in doc/cowasmz80.md.
 
 include "cowgol.coh";
 include "argv.coh";

@@ -121,6 +121,7 @@ const temporary = await mkdtemp(resolve(tmpdir(), 'cowasm8080-qualification-'));
 const results = [];
 try {
   for (const scenario of environment.manifest.cases) {
+    if (scenario.targets && !scenario.targets.includes('cpm8080')) continue;
     assert.equal(await sha256(encoder.encode(scenario.source)), scenario.sourceSha256);
     const compiled = await environment.compile(scenario.source, {...environment.options,
       target: 'cpm8080', assembler: 'zmac', filename: scenario.filename, files: {...scenario.files},

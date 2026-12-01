@@ -20,7 +20,9 @@
         "extras/value.coh": "const VALUE := 83;\n",
         "value.coh": "const VALUE := 99;\n"
       },
-      "includeDirs": ["extras"],
+      "includeDirs": [
+        "extras"
+      ],
       "stdout": "42\r\n"
     },
     {
@@ -31,27 +33,63 @@
         "extra headers/value.coh": "const VALUE := 31;\n",
         "fallback/value.coh": "const VALUE := 83;\n"
       },
-      "includeDirs": ["extra headers", "fallback"],
+      "includeDirs": [
+        "extra headers",
+        "fallback"
+      ],
       "stdout": "31\r\n"
     },
     {
       "id": "arguments-and-input",
       "source": "include \"cowgol.coh\"; include \"argv.coh\"; ArgvInit(); loop var argument := ArgvNext(); if argument == nil then break; end if; print(argument); print_nl(); end loop; print_char(get_char()); print_nl();\n",
-      "argv": ["ALPHA", "BETA"],
+      "argv": [
+        "ALPHA",
+        "BETA"
+      ],
       "stdin": "q",
       "stdout": "ALPHA\r\nBETA\r\nqq\r\n"
     },
     {
       "id": "disk-roundtrip",
       "source": "include \"cowgol.coh\"; include \"file.coh\"; var input: FCB; var output: FCB; var error: uint8; (error) := FCBOpenIn(&input, \"INPUT.TXT\"); if error != 0 then print(\"input open failed\\n\"); ExitWithError(); end if; (error) := FCBOpenOut(&output, \"RESULT.BIN\"); if error != 0 then print(\"output open failed\\n\"); ExitWithError(); end if; var count: uint8 := 0; while count < 3 loop var value := FCBGetChar(&input); FCBPutChar(&output, value + 1); count := count + 1; end loop; FCBPutChar(&output, 26); (error) := FCBClose(&input); (error) := FCBClose(&output); if error != 0 then print(\"close failed\\n\"); ExitWithError(); end if; (error) := FCBOpenIn(&input, \"RESULT.BIN\"); if error != 0 then print(\"reopen failed\\n\"); ExitWithError(); end if; count := 0; while count < 3 loop print_char(FCBGetChar(&input)); count := count + 1; end loop; (error) := FCBClose(&input); print_nl();\n",
-      "diskFiles": {"INPUT.TXT": "abc"},
-      "expectedFiles": {"INPUT.TXT": [97, 98, 99], "RESULT.BIN": [98, 99, 100, 26]},
+      "diskFiles": {
+        "INPUT.TXT": "abc"
+      },
+      "expectedFiles": {
+        "INPUT.TXT": [
+          97,
+          98,
+          99
+        ],
+        "RESULT.BIN": [
+          98,
+          99,
+          100,
+          26
+        ]
+      },
       "stdout": "bcd\r\n"
     },
     {
       "id": "prompt-is-program-text",
       "source": "include \"cowgol.coh\"; print(\"A>\\nprogram continued\\n\");\n",
       "stdout": "A>\r\nprogram continued\r\n"
+    },
+    {
+      "id": "z80-unsigned-dword",
+      "targets": [
+        "cpmz80"
+      ],
+      "sourceFile": "tests/cowasmz80/fixtures/unsigned-dword.cow",
+      "stdout": "00000000\r\n80000000\r\nffffffff\r\n"
+    },
+    {
+      "id": "z80-indexed-long",
+      "targets": [
+        "cpmz80"
+      ],
+      "sourceFile": "tests/cowasmz80/fixtures/indexed-long.cow",
+      "stdout": "37 91\r\nindexed long branch complete\r\n"
     }
   ],
   "loop": {
