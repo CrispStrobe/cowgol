@@ -203,7 +203,7 @@ retain their own acceptance gates.
 
 ### A03 private-corpus adoption continuation (1 December 2026)
 
-**IN PROGRESS; complete local qualification passed.** Private
+**IN PROGRESS; historical public hosted qualification verified, combined-tree gates pending.** Private
 [corpus PR #17](https://github.com/CrispStrobe/cowgol-corpus/pull/17) follows a
 reconciliation of all 106 public and 23 private branch heads. The A04 roadmap
 PR #37 integrated at `d371255e` after both actual routine jobs passed;
@@ -217,7 +217,7 @@ layout before removing reference-assembler residue after TOP. Address
 remapping, all DS/DEFS and unsupported syntax retain complete validated raw
 output. Independent public regressions preserve every discovered counterexample.
 
-Its current head `d9ef558b` (tree `940e407d`) corrects only the portable test
+Its historical hosted head `d9ef558b` (tree `940e407d`) corrects only the portable test
 summary's reference counter: all three cases already executed, but the field
 reported two targets. Corrected Node main/worker receipts differ only in that
 field; the original receipts and an explicit erratum are retained. The private
@@ -241,16 +241,21 @@ Fresh portable reconstruction matches all 30 payloads. Node main/worker each
 have 29 passing program entries and Firefox page/worker each have 31, including
 the complete batch-relaxation application through both assemblers. All 89
 boundary tests pass. The earlier `da89a1ff` tree's 23 hosted passes and 28
-verified archives remain separate historical evidence. The final candidate's
-49 selected public hosted jobs at `d9ef558b`, 12 private consumer jobs at the
-saved evidence head `848ca2b0`, routine evidence-PR
-checks, retained evidence and exact-tree integration remain required; queued,
-cancelled and skipped checks do not qualify it.
-The saved hosted snapshots at 19:02/18:59 CET show no assigned runner or
-executed step on either current source head. Superseded same-PR runs have
-already completed, so no actionable obsolete cancellation remains. Raw queue
-metadata and prepared verification tools are saved separately from the source
-heads; the continuation record gives the exact remaining integration order.
+verified archives remain separate historical evidence. All 49 actual public
+hosted jobs at `d9ef558b` have now passed; the [completed audit](reports/a03-corpus-adoption-20261201/hosted-d9ef558b/README.md)
+independently verifies all 51 archives, 1,695 artifact files, actual producer
+`f5cdca4c` and all 23 catalog targets. The former 19:02/18:59 CET queue snapshots
+remain unchanged historical evidence. Private `848ca2b0` has all 12 actual jobs
+successful in the fresh metadata audit; final private archive verification
+and integration retain their own gates.
+
+Current public head `47075613`, tree `469eebc7`, preserves the A03 changes and
+reconciles repaired A04b `ca61f98f`. Its 53 selected actual jobs across 15
+workflows, including all four native oracle jobs, and new artifact verification
+must qualify that combined tree. This tracker remains evidence-only, based on
+main; neither earlier hosted results nor documentation commits qualify the
+new implementation. Routine evidence checks and exact-tree integration remain
+required; queued, cancelled and skipped checks are not passes.
 See the [continuation record](reports/a03-corpus-adoption-20261201/README.md).
 This increment does not close full A03, P02 or optional-reference distribution.
 

@@ -6,5 +6,20 @@
   "verified_archive_members": 1695,
   "actual_successful_jobs": 49,
   "downloaded_artifacts": 51,
-  "catalog_targets": 23
+  "catalog_targets": 23,
+  "parts": [
+    {
+      "path": "hosted-d9ef558b-complete.tar.gz.part01",
+      "bytes": 7500000,
+      "sha256": "5c54970b42ecb3f85809c42ffb4c4e020d51dc240aac1ecb4884b87e0293e624",
+      "git_blob": "d10fea4764d12d9ed94d29616d72a3cc1da445ce"
+    },
+    {
+      "path": "hosted-d9ef558b-complete.tar.gz.part02",
+      "bytes": 7785135,
+      "sha256": "aa7a8360a3dc95b4fa070237f3bde66b0c3dee6b1ca4534999dc13b7dd48c69e",
+      "git_blob": "b9328e5b85a7faf1dc2436fab88ac7f67efc66dd"
+    }
+  ],
+  "storage_note": "Two consecutive raw-byte parts avoid the connector request-body limit; concatenation reconstructs the exact independently verified original archive."
 }

@@ -1,11 +1,20 @@
 # A03: owned Z80 corpus adoption
 
-Current public head `d9ef558b` adds only a qualification-summary counter fix to
-functional producer `34220949`. Public producer `34220949` and private consumer
-`8637d0c5` pass the complete local native, portable, file and contextual gates
-below; private evidence is now saved at `848ca2b0`. Hosted qualification of the
-current heads and exact-tree integration remain required. Earlier checkpoints
-and failed attempts keep their own source identities.
+Historical public head `d9ef558b` is now fully hosted-qualified: all 49 actual
+jobs passed and all 51 downloaded public archives passed independent transport,
+source, execution-receipt and catalog verification. The [completed hosted
+record](hosted-d9ef558b/README.md) preserves its actual producer `f5cdca4c` and
+exact tree `940e407d`, alongside the unchanged local results below.
+
+Current PR #39 head `47075613` reconciles A03 with repaired A04b `ca61f98f` on
+combined tree `469eebc7`. Its fresh 53 selected jobs across 15 workflows and
+artifact verification remain separate gates; the historical passes do not
+qualify that different tree. This evidence branch remains based on main and
+does not incorporate the implementation branch. The private compiler pin
+remains `34220949`; private evidence and integration retain their own gates.
+The [source-preservation receipt](combined-47075613/publication-verification.json)
+and [exact selected-job inventory](combined-47075613/required-workflows-and-jobs.json)
+record the combined publication and its acceptance gates without claiming passes.
 
 ## Scope and reconciliation
 
@@ -316,7 +325,7 @@ compiler pin stays at its qualified functional producer `34220949`; fresh
 public hosted results must bind their own producer to the `d9ef558b` head or
 its exact-tree synthetic merge. The superseded `34220949` queue is not counted.
 
-## Saved hosted queue checkpoint
+## Historical hosted queue checkpoint
 
 The [public pending checkpoint](hosted-pending/hosted-d9ef558b-pending.README.md)
 records the 1 December 2026, 19:02 CET snapshot: 14 workflows are queued or
@@ -325,7 +334,9 @@ and 27 dependent jobs have not yet been created. None of the 49 required
 actual jobs has succeeded. Its verified 33-file archive preserves raw API
 responses, exact head/merge/tree identities, required job and artifact names,
 the concurrency investigation, and four prepared verification helpers.
-Those helpers have not qualified any final-head hosted artifact.
+At that snapshot, those helpers had not qualified any final-head hosted
+artifact. Their unchanged sources have now passed the completed historical
+verification linked at the top of this report.
 
 The [private aggregate](hosted-pending/private-848ca2b0-summary.json) records
 the 18:59 CET snapshot: all 12 jobs are queued, with no assigned runner,
@@ -336,7 +347,7 @@ All superseded same-PR runs investigated in both repositories are already
 completed. No actionable obsolete run remains to cancel, and the available
 metadata does not establish the queue's cause.
 
-When current hosted results become available, retain their full job logs,
+The continuation instructions saved with that checkpoint were to retain full job logs,
 API records and verified artifact bytes with their actual producer identities.
 Integrate PR #39 and private PR #17 only after their own required jobs pass.
 Then bring the integrated compiler into this progress branch, qualify its
@@ -346,14 +357,15 @@ private source integration as a documentation-only change.
 
 ## Remaining gates and task scope
 
-This report is still an in-progress checkpoint. Complete local native, portable,
-file and contextual gates pass on the saved candidate. Complete retained
-evidence, all 49 selected public compiler jobs at `d9ef558b`, the 12 required
-private consumer jobs at `848ca2b0`, and routine evidence-PR checks remain
-required before integration. Expanded compiler CI includes the native
-CP/M/DOS producer gate. Queued, cancelled and skipped jobs do not
-establish qualification. Public main/master and private main have not moved
-to the new implementation.
+This report remains an integration checkpoint. Historical public `d9ef558b`
+has all 49 jobs and its complete 51-archive audit verified. Private `848ca2b0`
+has 12 actual successful jobs in the fresh metadata audit; its final private
+artifact verification and integration are separate. Current combined public
+head `47075613` requires 53 actual jobs, including the four optional native
+oracle jobs, plus its own artifact verification. Routine evidence-PR checks
+and exact-tree integration remain required. Queued, cancelled and skipped
+jobs do not establish qualification. This publication changes no main/master
+or private repository ref and contains no private fixture source.
 
 Full A03 retains separate application-worker/assets adoption, historical
 relocatable-object disposition and optional-reference distribution gates.

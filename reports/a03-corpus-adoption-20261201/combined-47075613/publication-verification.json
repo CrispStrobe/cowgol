@@ -1,0 +1,29 @@
+{
+  "observedAt": "2026-12-01T21:14:23.078081+00:00",
+  "head": "470756139bd1f3fad17e35b04a77de06d9316695",
+  "headTree": "469eebc7ae467ce8dae448e7ba2f9a05da3855c2",
+  "headParent": "24dab10527e145cfba11e53359b31e17f2cc7f38",
+  "mergeCommit": "24dab10527e145cfba11e53359b31e17f2cc7f38",
+  "mergeParents": [
+    "d9ef558b9abb77557f994a3faf4fefb52564ff0f",
+    "ca61f98fcfdfa96dd5ba9fea7e81f57c88462b31"
+  ],
+  "syntheticMergeCommit": "f2b32b32aabaf8c381e7f300156dfe9b7cac2322",
+  "syntheticMergeTree": "469eebc7ae467ce8dae448e7ba2f9a05da3855c2",
+  "syntheticMergeParents": [
+    "ca61f98fcfdfa96dd5ba9fea7e81f57c88462b31",
+    "470756139bd1f3fad17e35b04a77de06d9316695"
+  ],
+  "mergeAndCiCheckpointTreesIdentical": true,
+  "mainAndMasterUntouched": true,
+  "remoteHeads": {
+    "refs/heads/main": "fac19bb8b3764a73710ee8bad70bc99a98dc995c",
+    "refs/heads/master": "fac19bb8b3764a73710ee8bad70bc99a98dc995c",
+    "refs/heads/work/a03-z80-corpus-compat-20261201": "470756139bd1f3fad17e35b04a77de06d9316695",
+    "refs/heads/work/a04b-uz80as-oracle-20261201": "ca61f98fcfdfa96dd5ba9fea7e81f57c88462b31"
+  },
+  "preservation": "Exactly 16 differences from A04b parent; each resulting blob equals historical A03 parent. All other paths equal A04b parent. No source edits were made by either published commit.",
+  "worktreeClean": true,
+  "requiredWorkflowCount": 15,
+  "requiredActualJobCount": 53
+}
