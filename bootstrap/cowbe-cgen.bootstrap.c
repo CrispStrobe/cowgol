@@ -1917,9 +1917,11 @@ errno = 0;
 *(i4*)(intptr_t)(ws+4056) 
  = open((char*)(intptr_t) 
 *(i8*)(intptr_t)(ws+4040) 
-,  
+, ( 
 *(i4*)(intptr_t)(ws+4048) 
-,  
+ == 0 ? O_RDONLY : ( 
+*(i4*)(intptr_t)(ws+4048) 
+ == 1 ? O_RDWR : (O_RDWR | O_CREAT | O_TRUNC))),  
 (+438)
 ); 
 
@@ -1994,7 +1996,7 @@ void f55_FCBOpenOut(void) {
 	i8 v1356 = (i8)(intptr_t)(ws+4016);
 	i8 v1357 = *(i8*)(intptr_t)v1356;
 	*(i8*)(intptr_t)(ws+4040) = v1357;
-	i4 v1358 = (i4)+578;
+	i4 v1358 = (i4)+2;
 	*(i4*)(intptr_t)(ws+4048) = v1358;
 	i8 v1359 = (i8)(intptr_t)(f52_fcb_i_open);
 

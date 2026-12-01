@@ -31,6 +31,7 @@ test_missing_and_trailing_operands_fail (__main__.CowasmZ80Tests.test_missing_an
 test_nested_conditionals_and_late_errors_preserve_old_outputs (__main__.CowasmZ80Tests.test_nested_conditionals_and_late_errors_preserve_old_outputs) ... ok
 test_promoted_branch_identity_survives_forward_conditional_layout (__main__.CowasmZ80Tests.test_promoted_branch_identity_survives_forward_conditional_layout) ... ok
 test_ranges_use_converged_layout_after_forward_conditional_shrinks (__main__.CowasmZ80Tests.test_ranges_use_converged_layout_after_forward_conditional_shrinks) ... ok
+test_raw_reassembly_truncates_image_listing_and_metadata (__main__.CowasmZ80Tests.test_raw_reassembly_truncates_image_listing_and_metadata) ... ok
 test_register_moves_and_indexed_memory_preserve_real_h_l (__main__.CowasmZ80Tests.test_register_moves_and_indexed_memory_preserve_real_h_l) ... ok
 test_rotate_shift_and_indexed_cb_byte_order (__main__.CowasmZ80Tests.test_rotate_shift_and_indexed_cb_byte_order) ... ok
 test_short_relative_branches_use_instruction_end_and_keep_flags (__main__.CowasmZ80Tests.test_short_relative_branches_use_instruction_end_and_keep_flags) ... ok
@@ -45,6 +46,6 @@ test_wide_arithmetic_keeps_sign_and_magnitude_separate (__main__.CowasmZ80Tests.
 test_wide_expressions_and_forward_data_retain_the_high_bit (__main__.CowasmZ80Tests.test_wide_expressions_and_forward_data_retain_the_high_bit) ... ok
 
 ----------------------------------------------------------------------
-Ran 45 tests in 1.756s
+Ran 46 tests in 5.469s
 
 OK

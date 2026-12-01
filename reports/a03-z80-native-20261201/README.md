@@ -31,12 +31,22 @@ Later hosted-gate and evidence changes retain that exact assembler source.
 The receipts identify their own producing revisions and dirty state; a later
 documentation checkpoint does not rewrite a historical producer identity.
 
-Final implementation commit `49f6d6063ebf8a6a734c99c449d272893ea89633`, tree
-`4eab8a2ee4fbba4c3ee3d725928601c796812cfb`, passed fresh native and strict
-hosted-gate runs from a clean checkout: all 49 cases/96 program executions
-and all six finite guest-host cases pass. Both final receipts identify this
-exact commit and clean starting state. This companion change adds evidence
-and plan status to that producer without changing executable source or tests.
+Earlier implementation commit `49f6d6063ebf8a6a734c99c449d272893ea89633`,
+tree `4eab8a2ee4fbba4c3ee3d725928601c796812cfb`, passed the local Linux
+native and finite CP/M guest-host gates from a clean checkout. Its later
+macOS CI failure exposed an inherited C-runtime output-truncation defect;
+those passing local receipts and the failed hosted evidence remain intact.
+
+Final implementation commit `ecdcadd904520ecba9b27a83e265b814f5ee9bc1`, tree
+`43ea5dfe048a56f711537aba3cf7d491603e543a`, repairs that runtime boundary and
+regenerates all four checked-in bootstrap C files. Fresh Linux native and
+strict CP/M guest-host runs on this clean producer pass all 49 cases/96
+program executions and all six finite guest-host cases. Both final receipts
+record this exact commit with clean, unchanged starting and ending states.
+The assembler source hash is unchanged. The repaired runtime SHA-256 is
+`f435dddf802330571e8ce39a32523470928d630596951313b126eae2bfa71a58`.
+Hosted Linux/macOS qualification for the repaired head remains pending in
+the CI snapshot described below.
 
 ## Implemented behavior
 
@@ -57,33 +67,41 @@ and plan status to that producer without changing executable source or tests.
 - Native C-host build exports and routine opcode, fixture, BIOS and finite
   CP/M guest-host CI gates. Production Z80 selection is retained during the
   pilot; existing native platforms and the portable 8080 route are preserved.
+- Private read/update/create runtime modes translated to the host's named
+  `O_RDONLY`, `O_RDWR` and `O_RDWR | O_CREAT | O_TRUNC` flags. Reassembling
+  into reused image, listing and metadata paths must truncate old contents.
 
 ## Observed local results
 
 | Gate | Actual result | Scope |
 | --- | --- | --- |
-| Independent Z80 tests, bootstrap compiler | 45 passed | Opcode bytes, operand/range errors, expressions, layout, staging and write failures |
-| Independent Z80 tests, freshly rebuilt native compiler | 45 passed | Same independent oracles on the current source compiler |
+| Independent Z80 tests, bootstrap compiler | 46 passed | Opcode bytes, operand/range errors, expressions, layout, staging, write failures and raw output truncation |
+| Independent Z80 tests, freshly rebuilt native compiler | 46 passed | Same independent oracles on the repaired source compiler |
 | Existing owned-8080 regressions | 33 passed | Architecture-parameterized helper retains the existing default behavior |
+| Direct C-runtime open-mode probes | 7/7 passed on Linux | Read/update/create behavior, missing-file rejection and shorter/empty output truncation |
+| Regenerated bootstrap fixed point | 4/4 C files byte-identical | Precommit regeneration receipt, with exact byte bindings to committed `ecdcadd9` |
 | Unchanged native Z80 fixtures | 46/46 matched bytes and execution | Both assemblers receive identical current compiler output |
 | New defined-data contexts | 2/2 matched bytes and execution | Unsigned DWORD initialization and forced long JR with IX/IY boundary accesses |
 | Reference BIOS | 134 bytes matched at origin `0xff00` | Separate independent entry/layout contract |
 | Native program executions | 96/96 passed | 48 programs through each assembler, exact `.good` output after CRLF normalization and successful status |
-| CP/M-Z80-hosted compiler-family images | 44/44 built and validated | 8 frontends, 16 backends, 19 linkers and one wrapper; explicit zmac reassembly parity |
-| Compiler-family extrema | 4/4 owned/reference comparisons passed | Largest image and tightest workspace representative in each family |
+| CP/M-Z80-hosted compiler-family images | 44/44 built and validated on earlier `d6ab9bdf` producer | 8 frontends, 16 backends, 19 linkers and one wrapper; explicit zmac reassembly parity |
+| Compiler-family extrema | 4/4 owned/reference comparisons passed on earlier producer | Largest image and tightest workspace representative in each family |
 | Finite CP/M-hosted assembler cases | 6/6 passed on the final clean producer | Three independent cases on each of 8080 and Z80, with exact record lengths and strict JSON metadata types |
 | Hosted-gate adversarial controls | 18/18 passed | Extra records, nonzero padding and substituted metadata types/values are rejected |
 
-The main 49-case receipt records zero failed or skipped cases, clean source
-state, and successful source-input, ref and executable preservation checks.
-The separate family audit preserved all 318 snapshotted inputs and its tool
-hashes; its later worktree included nonproduction documentation/evidence work,
-which is identified in that receipt. It makes no guest-execution claim for
-the compiler-family images.
+The final `ecdcadd9` 49-case receipt records zero failed or skipped cases,
+clean source state, and successful source-input, ref and executable
+preservation checks. The separate historical family audit belongs to the
+`d6ab9bdf` producer and was not repeated after the shared C-runtime repair.
+It preserved all 318 snapshotted inputs and its tool hashes; its later
+worktree included nonproduction documentation/evidence work, which is
+identified in that receipt. It makes no guest-execution claim for the
+compiler-family images.
 
 ### Compiler-family memory extrema
 
-The largest image and tightest workspace margin coincide in each family.
+On the earlier `d6ab9bdf` family producer, the largest image and tightest
+workspace margin coincide in each family.
 The remaining bytes below `0xe400` in this table exclude the required
 eight-byte allocator header as well as the code, 128-byte stack and workspace.
 
@@ -128,15 +146,47 @@ preserved. The owned assembler retains deterministic DS zero-fill, which is
 also checked independently through promotions. This is a documented dialect
 distinction; arbitrary historical zmac source equivalence is not claimed.
 
+### macOS runtime truncation failure
+
+The earlier `49f6d606` GitHub macOS job failed despite the Linux qualification
+passing. The inherited `rt/cgen/file.coh` passed Linux numeric open flags to
+the host C library. On macOS, creating an output did not reliably request
+truncation, so bytes from a previous larger file remained. The captured CI
+state and failing job log are preserved in
+[the earlier CI snapshot](history/ci-49f6d606.json) and
+[the macOS failure log](history/macos-open-flags-failure.log).
+
+The repair keeps Cowgol's three private file modes separate from host flag
+values and selects named C flags at the boundary. A permanent independent
+regression assembles long, short and empty images into the same raw output,
+listing and metadata paths, then compares them to fresh outputs. This
+exercises the runtime truncation behavior directly; staged publication alone
+uses fresh paths and would not establish that property.
+
+The direct Linux runtime probe also verifies existing read/update behavior,
+rejects missing read/update files, creates a new file, and truncates both a
+shorter replacement and an empty replacement. Its seven byte/existence
+oracles, source and logs are in [runtime-open](runtime-open/).
+The four bootstrap C files reach a byte fixed point. That original receipt
+was produced on the dirty `49f6d606` precommit worktree and retains that
+identity. [Committed-source bindings](runtime-open/bindings.json) separately
+verify the recorded runtime and bootstrap hashes against `ecdcadd9`; they
+do not relabel the old run or claim a macOS execution of the Linux probe.
+
 ## Evidence and reproduction
 
-`receipts.json` indexes the compressed full native receipts, their source
+`receipts.json` indexes the compressed full native and CP/M guest-host receipts, their source
 identities and hashes. Decode one with standard gzip to inspect every command,
 tool/runtime/input hash, per-case expected result, image identity, execution
 status and preservation check. Both failed attempts remain available.
 Readable focused-test, build and native-qualification logs are adjacent.
 Additional compiler-family and finite hosted-gate receipts are saved with
 their corresponding scripts and source inventories.
+The final local receipts are `native-ecdcadd9.json.gz` and
+`hosted-ecdcadd9.json.gz`. The latter records local CP/M guest-host execution;
+GitHub hosted CI is recorded separately in `hosted-ci.json`. Earlier `49f6d606`
+and provisional receipts remain available, and replaced local logs are
+preserved under `history/pre-open-fix-*`.
 The family `.py.txt` files preserve the original ignored evidence recipes;
 their original `.obj/a03-family` paths and exact make command are recorded
 in the family receipt. They are historical producer scripts, not new public
@@ -153,9 +203,14 @@ python3 tests/cowasmz80/qualify-hosted.py --build \
   --output .obj/z80-hosted-new-attempt
 ```
 
-The CI workflows upload the same gate evidence. Pending/queued jobs are not
-passed checks. The final hosted snapshot is recorded separately from local
-qualification and from any later integration receipt.
+The CI workflows upload the same gate evidence. The
+[hosted CI snapshot](hosted-ci.json), captured at 2026-12-01T10:33:01.542Z
+for `ecdcadd9`, records the new native Linux job as passed and the macOS
+job as queued (run `46626524621`). Other required workflows still have
+queued or running jobs. Pending/queued jobs are not passed checks, and this
+snapshot is separate from local qualification and any later integration
+receipt. Two Linux-only fault-injection tests are explicitly excluded on
+macOS; those exclusions must be reported as skips, never passes.
 
 ## Remaining A03 work
 

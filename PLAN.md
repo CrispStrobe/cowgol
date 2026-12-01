@@ -134,13 +134,19 @@ D02 reference distribution and D03 attribution remain open. The package's
 The next bounded increment starts from integrated main `bb18e623` after
 reconciling PRs #31/#32 and all 100 remote branches. An explicitly selected
 owned native Z80 assembler is implemented in [PR #33](https://github.com/CrispStrobe/cowgol/pull/33).
-Its clean implementation `49f6d606` passes 45 focused tests on each native
+Its clean implementation `ecdcadd9` passes 46 focused tests on each native
 compiler route, all 49 native fixture/context/BIOS cases and 96 executions,
-plus six finite CP/M-hosted assembler cases. All 44 CP/M-Z80-hosted compiler
+plus six finite CP/M-hosted assembler cases and all 33 existing 8080 regressions.
+Actual macOS CI on the preceding `49f6d606` exposed Linux-specific numeric
+file-open flags in the shared C runtime; `ecdcadd9` uses named host flags,
+regenerates all four bootstrap files at a byte-identical fixed point and
+adds a direct long/short/empty overwrite regression. Fresh hosted results
+must qualify that correction before integration. All 44 CP/M-Z80-hosted compiler
 images have validated capacity/reference parity, with four extrema matching
 the owned assembler. Production Z80 assembly remains on zmac while hosted CI
 and integration complete. The [pilot report](reports/a03-z80-native-20261201/README.md)
-preserves exact source identities, failed attempts, receipts and scope.
+in [PR #34](https://github.com/CrispStrobe/cowgol/pull/34) preserves exact source
+identities, failed attempts, receipts and scope.
 Full A03, portable-package migration and P02 consumer adoption remain open
 until their own gates pass.
 

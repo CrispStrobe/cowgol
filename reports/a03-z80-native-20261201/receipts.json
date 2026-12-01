@@ -269,6 +269,51 @@
         "casesPassed": 6
       },
       "passed": true
+    },
+    {
+      "name": "native-ecdcadd9",
+      "file": "native-ecdcadd9.json.gz",
+      "uncompressedSha256": "1c04be1983f81cf0caf9b3f9bf9e00eab062db8269e24190b230c6121da933ec",
+      "compressedSha256": "9b39d7af6b8758e7bb57f261009e08f04c8ada68e247d3300bb489751c4f738d",
+      "source": {
+        "commit": "ecdcadd904520ecba9b27a83e265b814f5ee9bc1",
+        "tree": "43ea5dfe048a56f711537aba3cf7d491603e543a",
+        "dirty": false,
+        "status": [],
+        "referenceAssemblerTree": "f1f8cfdfb2e0b3e498a778b88c028c63e4f292f4",
+        "referenceEmulatorTree": "abd8c1081f827e51a1ef10855ebda9d0f8fb7d2e",
+        "referenceCpuTree": "ef4daa12b4fd83ffbb9b09e0a65f62fbb6960d36"
+      },
+      "summary": {
+        "nativeFixtures": 46,
+        "contexts": 2,
+        "biosCases": 1,
+        "extraAssemblies": 0,
+        "passed": 49,
+        "failed": 0,
+        "skipped": 0,
+        "executions": 96
+      },
+      "passed": true
+    },
+    {
+      "name": "hosted-ecdcadd9",
+      "file": "hosted-ecdcadd9.json.gz",
+      "uncompressedSha256": "fa38436e42a2d2563606bcdc2909a1096096de949e6e8911dd6e18a9b2bf7790",
+      "compressedSha256": "0b6fa276391da0ac7a7c557dee707de4ac91472df100528a400e9d3438fee137",
+      "source": {
+        "commit": "ecdcadd904520ecba9b27a83e265b814f5ee9bc1",
+        "tree": "43ea5dfe048a56f711537aba3cf7d491603e543a",
+        "dirty": false,
+        "status": [],
+        "referenceAssemblerTree": "f1f8cfdfb2e0b3e498a778b88c028c63e4f292f4",
+        "referenceEmulatorTree": "abd8c1081f827e51a1ef10855ebda9d0f8fb7d2e",
+        "referenceCpuTree": "ef4daa12b4fd83ffbb9b09e0a65f62fbb6960d36"
+      },
+      "summary": {
+        "casesPassed": 6
+      },
+      "passed": true
     }
   ]
 }

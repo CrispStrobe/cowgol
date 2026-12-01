@@ -1,0 +1,52 @@
+include "cowgol.coh";
+include "file.coh";
+
+var file: FCB;
+
+sub CloseChecked() is
+    FCBFlush(&file);
+    if FCBError(&file) != 0 then
+        print("FAIL flush\n"); ExitWithError();
+    end if;
+    if FCBClose(&file) != 0 then
+        print("FAIL close\n"); ExitWithError();
+    end if;
+end sub;
+
+if FCBOpenIn(&file, "read.bin") != 0 then
+    print("FAIL read open\n"); ExitWithError();
+end if;
+if FCBGetChar(&file) != 'a' then
+    print("FAIL read byte\n"); ExitWithError();
+end if;
+CloseChecked();
+if FCBOpenIn(&file, "no-read.bin") == 0 then
+    print("FAIL read created missing file\n"); ExitWithError();
+end if;
+print("PASS read existing and reject missing\n");
+
+if FCBOpenUp(&file, "update.bin") != 0 then
+    print("FAIL update open\n"); ExitWithError();
+end if;
+FCBPutChar(&file, 'Z');
+CloseChecked();
+if FCBOpenUp(&file, "no-up.bin") == 0 then
+    print("FAIL update created missing file\n"); ExitWithError();
+end if;
+print("PASS update existing and reject missing\n");
+
+if FCBOpenOut(&file, "new.bin") != 0 then
+    print("FAIL create missing\n"); ExitWithError();
+end if;
+FCBPutChar(&file, 'q');
+CloseChecked();
+if FCBOpenOut(&file, "short.bin") != 0 then
+    print("FAIL truncate existing\n"); ExitWithError();
+end if;
+FCBPutChar(&file, 42);
+CloseChecked();
+if FCBOpenOut(&file, "empty.bin") != 0 then
+    print("FAIL truncate empty\n"); ExitWithError();
+end if;
+CloseChecked();
+print("PASS create, truncate shorter and truncate empty\n");

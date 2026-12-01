@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "implementationCommit": "49f6d6063ebf8a6a734c99c449d272893ea89633",
-  "implementationTree": "4eab8a2ee4fbba4c3ee3d725928601c796812cfb",
+  "implementationCommit": "ecdcadd904520ecba9b27a83e265b814f5ee9bc1",
+  "implementationTree": "43ea5dfe048a56f711537aba3cf7d491603e543a",
   "assemblerSourceSha256": "abdd7d1cab7a06dc8f99682e36e78de661d3b2c2795a23689ad64b5f9a87b564",
   "focusedTests": {
-    "bootstrap": 45,
-    "freshNative": 45,
+    "bootstrap": 46,
+    "freshNative": 46,
     "existing8080": 33
   },
   "nativeQualification": {
@@ -27,5 +27,33 @@
   "productionAdoption": "open",
   "portableZ80Package": "open",
   "applicationConsumerAdoption": "open",
-  "physicalHardware": "not tested"
+  "physicalHardware": "not tested",
+  "runtimeOpenModes": {
+    "host": "Linux x86_64",
+    "casesPassed": 7,
+    "runtimeSha256": "f435dddf802330571e8ce39a32523470928d630596951313b126eae2bfa71a58",
+    "receipt": "runtime-open/modes-qualification.json"
+  },
+  "bootstrapFixedPoint": {
+    "files": 4,
+    "passed": true,
+    "receipt": "runtime-open/fixed-point.json",
+    "committedSourceBindings": "runtime-open/bindings.json",
+    "originalProducerDirty": true
+  },
+  "familySourceProducer": "d6ab9bdfc61c12b825a333a31bbc1ed9f3fa60b5",
+  "hostedCi": {
+    "status": "pending",
+    "sourceCommit": "ecdcadd904520ecba9b27a83e265b814f5ee9bc1",
+    "knownRunId": 46626524621,
+    "note": "The repaired-head native Linux job passes; the native macOS job is queued. Other gates remain pending. No integration is claimed. Linux-only fault injection controls are exclusions on macOS, never passes.",
+    "capturedAt": "2026-12-01T10:33:01.542Z",
+    "snapshot": "hosted-ci.json",
+    "jobCounts": {
+      "success": 9,
+      "queued": 17,
+      "in_progress": 3,
+      "skipped": 2
+    }
+  }
 }
