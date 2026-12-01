@@ -126,7 +126,7 @@ jobs:
           python3 tests/cpm-wasm/prepare-native.py --board .obj/bw-board
           node tests/cpm-wasm/qualify-node.mjs dist/cpm-wasm-tools .obj/bw-board \
             .obj/cpm-wasm-native/manifest.json .obj/cpm-wasm-fresh-node.json
-      - name: Qualify owned native 8080 assembler against unchanged compiler output
+      - name: Qualify owned assembler layout and independent zmac parity
         run: |
           make -j2 bin/cowasm-for-8080-with-nncgen bin/cowasm-for-8080-with-ncpm bin/cowasm-for-8080-with-ncpmz
           COWASM8080="$PWD/bin/cowasm-for-8080-with-nncgen" python3 tests/test_cowasm8080.py -v
