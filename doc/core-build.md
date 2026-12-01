@@ -1,0 +1,118 @@
+# Core compiler and bootstrap builds
+
+`make core` builds the native C-hosted compiler from its current Cowgol source
+and executes all 46 C-host fixtures plus the native fixture exit-status
+regressions. It also builds the owned assemblers as C-hosted tools. It needs
+the C/C++ toolchain, Python 3, GNU make, Ninja, Lua, Flex, GPP and `chronic`
+(moreutils). Lemon remains the small public-domain parser generator.
+
+This profile does not construct reference executors, target images or
+self-hosted retro compilers. It runs with the optional component directories
+physically absent. The isolated-core workflow and
+[integration test](../tests/test_core_build.py) verify that claim by building
+a copied tree without zmac, djlink, emulator sources or their dependencies.
+It does not delete those sources from this repository.
+
+## Explicit entry points
+
+| Command | Scope |
+| --- | --- |
+| `make core` | Current C-hosted compiler, owned assemblers and host fixtures |
+| `make bootstrap-candidates` | Four current C bootstrap candidates through the second compiler generation |
+| `make target/<native-toolchain>` | Selected compiler tools, runtime object and six real example images; no reference executor |
+| `make check/<native-toolchain>` | The same selected build plus all 46 native fixtures on its explicitly selected executor |
+| `./update-bootstrap.sh` | Build and publish those four bootstrap candidates without optional target tools |
+| `make`, `make all`, `make full` | Existing complete graph, reference executors and applicable target regressions |
+| `./update-bootstrap.sh --full` | Existing complete build before bootstrap publication |
+| `make brickwright/<target>` | Existing independent catalog driver; unchanged |
+
+Core and full/selected target goals must be invoked separately. The Makefile
+selects the profile before Python registers toolchains; adding a smaller
+top-level target alone would not isolate dependencies because the inherited
+graph builder materialises every registered rule. zmac and djlink imports
+are now deferred until their production assembler/linker rules are actually
+selected. A CP/M or DOS build still requires them.
+
+The normal/full graph retains its former default and every previous target.
+Missing inputs in an explicitly full build are still errors. Core does not
+turn missing target tests into passes, and it does not supply cross-target
+qualification. Native fixture exit-status regressions also remain in core:
+they now depend on their actual build-rule source without irrelevant zmac or
+djlink module files.
+
+## Selected native targets
+
+For example, `make target/ncpm target/ncpmz` builds both CP/M compiler
+toolchains and six COM applications for each, without importing cpmemu,
+Z80Ex, djlink or any unrelated emulator. It still requires the production
+zmac source and Bison. The examples appear under `bin/targets/ncpm/` and
+`bin/targets/ncpmz/`; the usual `bin/cowfe-*`, `bin/cowbe-*`,
+`bin/cowlink-*` and `bin/cowwrap-*` tool aliases are exported too.
+
+Use `make check/ncpm check/ncpmz` to explicitly add the CP/M reference
+executor and run the existing 46-fixture suite on each target. A mixed
+request such as `make target/ncpm check/unixv7` adds only Unix V7's apout
+executor. Merely having a reference directory or a cross assembler installed
+does not select it. Changing goals regenerates the graph, including when
+moving between build-only and execution requests in the same checkout.
+Build-description content is hashed, so an input declaration edit also
+invalidates the graph when it preserves the file size and timestamp. This
+includes `src/toolchains.py`, whose name differs from the other build-rule
+modules, and invalidates Python's bytecode cache as well. The native C
+selector honors the existing `CC` command override.
+
+The [native input declarations](../native_targets.py) bind each
+existing native toolchain to its runtime, production assembler/linker source
+and commands, and separate reference sources/commands. Missing selected
+inputs fail before graph construction; missing unselected inputs do not
+prevent it. The source directories are still kept in the repository. System
+libraries needed by a selected executor, such as readline for cpmemu and
+fuzix6303emu, remain real build prerequisites and failures are not suppressed.
+
+| Native toolchain names | Production stage | Explicit execution route |
+| --- | --- | --- |
+| `nncgen` | Host C compiler | Native host |
+| `ncpm`, `ncpmz` | zmac | cpmemu + Z80Ex |
+| `unixv7` | Owned PDP-11 assembler | apout |
+| `bk10dx` | Owned PDP-11 assembler | None; `check/bk10dx` rejects the request |
+| `fuzix6303` | Owned 6303 assembler | Fuzix host + rc2014emu |
+| `lx386`, `lxthumb2`, `lx68k`, `lxppc` | Matching GNU assembler/linker | Matching QEMU user-mode executor |
+| `bbct`, `bbctiny`, `bbct6502` | 64tass | BBC Tube host + lib6502 |
+| `msdos` | NASM + djlink | emu2 |
+| `ataritos`, `amigacpm` | MiNT assembler/linker; Amiga linker script | Existing TOS/CP-M host + Musashi |
+
+These are the existing native toolchain names, not new catalog target IDs.
+Board/SDK artifacts still use `make brickwright/<target>` and their existing
+drivers. The native example images are not a distributable product package,
+and selecting a target does not establish a new host, browser or hardware
+qualification.
+
+The [selected-build integration test](../tests/test_selected_build.py)
+physically omits optional source directories. It builds 8080/Z80 CP/M,
+PDP-11 Unix V7/BK10DX and DOS images, then explicitly supplies only the chosen
+reference closure and checks the established independent fixture outputs.
+It also verifies that adding executor selection does not change the image
+bytes, and that absent selected assembler/linker/executor inputs preserve
+previous outputs. Its logs and receipt live under `.obj/selected-build-test`.
+
+## Bootstrap validation
+
+The isolated-source integration test invokes `update-bootstrap.sh` twice,
+compares the four resulting C files byte for byte, and compiles/runs an
+independent program through the published bootstrap. It changes no tracked
+bootstrap in the original checkout; its copied tree, logs and receipt live
+under `.obj/core-build-test`. The existing publication suite still verifies
+that missing/empty/conflicting candidates preserve every earlier output.
+
+This proves a fixed point in that actual build environment. Cross-host
+original-source reproducibility is P03 and has its own separately qualified
+generator work and receipts.
+
+## D02 scope still open
+
+Core/bootstrap and selected-native graph boundaries are implemented with an
+explicit complete-build compatibility route. Pinned optional-reference
+acquisition/distribution and reference-only bundles remain later increments.
+Production zmac/djlink removal still depends on the
+separate assembler/linker replacement tasks. No target, reference oracle,
+vendored notice or historical evidence is removed by this change.

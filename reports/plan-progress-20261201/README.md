@@ -259,3 +259,8 @@ D01's earlier-contributor authority, linked SDK attribution and the broader
 D03 payload closure remain explicit limits. D02's optional reference acquisition
 and distribution, P02 consumer adoption, A02/A03 assembler adoption, and the
 remaining target packages retain their own task contracts.
+
+
+## D02 integration and C01 reconciliation
+
+PR #26 merged normally at `bb5f2d5f00b25f2220fc6164ecb7a9cfd3646cd1` after all 47 actual mandatory jobs passed on exact tree `e1defe68d78f3492bb602d6fec4a05a2de9e3ce1`. The [receipt](d02-integration-20261201.json) records jobs, artifact identities and verified merge chronology. Both core/selected gates passed, and all 14 dynamic matrix children ran. C01 was reconciled without conflict at `ae9401a21bda877fad596f366e6e402a76841028`; all 1,178 resulting file entries were compared against the expected three-way inventory. C01 must now pass 28 fresh jobs, including both core-build jobs. D02 optional-reference acquisition/distribution remains open. Main is advanced; master is unchanged. Earlier receipts retain historical identities.

@@ -235,7 +235,12 @@
       },
       "reconciledWithMain": "f765aee981d6387f9e6e79b0149f9354ba87bd84",
       "localReconciliationReceipt": "reports/plan-progress-20261201/d02/reconciled-main/qualification.json",
-      "currentHostedStatus": "Fresh exact-head qualification required after actual main reconciliation."
+      "currentHostedStatus": "All 47 exact-tree required hosted jobs passed before merge; core/selected increments integrated; optional-reference acquisition/distribution remains open.",
+      "merged": true,
+      "mergeCommit": "bb5f2d5f00b25f2220fc6164ecb7a9cfd3646cd1",
+      "mergedTree": "e1defe68d78f3492bb602d6fec4a05a2de9e3ce1",
+      "passedJobs": 47,
+      "integrationReceipt": "reports/plan-progress-20261201/d02-integration-20261201.json"
     },
     {
       "number": 27,
@@ -261,28 +266,29 @@
     },
     {
       "number": 29,
-      "observedHead": "c38c23ed51a01b3cd2d5a435de225b1223bd9fc8",
+      "observedHead": "ae9401a21bda877fad596f366e6e402a76841028",
       "requiredWorkflows": [
         ".github/workflows/ccpp.yml",
         ".github/workflows/brickwright.yml",
         ".github/workflows/wasm-cpm-board.yml",
         ".github/workflows/wasm-application-host.yml",
         ".github/workflows/wasm-cgen-profiles.yml",
-        ".github/workflows/source-reproducibility.yml"
+        ".github/workflows/source-reproducibility.yml",
+        ".github/workflows/core-build.yml"
       ],
-      "minimumJobs": 26,
+      "minimumJobs": 28,
       "fullTierRequired": false,
       "dependencies": [],
       "scope": "C01 host/embedded-console API increment; broader D03 disposition remains open",
-      "reconciledTree": "61b66aaac6644570b13d9feb5ba067cfc467357f",
+      "reconciledTree": "89c718b911dd749ace5bd9b54cd00672979b726f",
       "previousLocalQualification": {
         "producer": "2b7f4efbcf1d689995dfc87375efb69feb3bbed8",
         "tree": "d5b4286b8a7427c261ba1bb453d52f6cac931977",
         "note": "Historical exact-tree result, not a qualification of the newly reconciled head."
       },
-      "reconciledWithMain": "f765aee981d6387f9e6e79b0149f9354ba87bd84",
+      "reconciledWithMain": "bb5f2d5f00b25f2220fc6164ecb7a9cfd3646cd1",
       "localReconciliationReceipt": "reports/plan-progress-20261201/c01/reconciled-main.json",
-      "currentHostedStatus": "Fresh exact-head qualification required after actual main reconciliation."
+      "currentHostedStatus": "Fresh 28-job exact-tree qualification required, including both newly applicable core-build jobs."
     },
     {
       "number": 30,
@@ -328,7 +334,7 @@
       "fullTierRequired": false,
       "dependencies": [],
       "scope": "Tracker documentation and raw evidence; refresh actual head and statuses before integration.",
-      "reconciledMain": "f765aee981d6387f9e6e79b0149f9354ba87bd84",
+      "reconciledMain": "bb5f2d5f00b25f2220fc6164ecb7a9cfd3646cd1",
       "observedHeadNote": "Published checkpoint before this final documentation clarification; refresh the actual PR ref before integration."
     },
     {
@@ -384,7 +390,7 @@
     "core-build.yml": "Require isolated-core builds/executions with optional sources physically absent and selected-targets builds/checks with missing selected prerequisites, mixed executor selection, equal-size/preserved-timestamp metadata/bytecode invalidation and CC override controls. Require publication/output preservation.",
     "wasm-cgen-profiles.yml": "Require one fresh source-bound package, nine exact native-driver C matches, independent execution or missing-callback linkage oracle, configuration and in-flight mutation controls, same-package Node Linux/Windows/macOS and all three browser page/worker jobs. Windows C-byte parity is distinct from native POSIX C execution."
   },
-  "qualifiedMain": "f765aee981d6387f9e6e79b0149f9354ba87bd84",
+  "qualifiedMain": "bb5f2d5f00b25f2220fc6164ecb7a9cfd3646cd1",
   "continuationBaselineMain": "f80ef483210a4f40050042e96f00b7048c9fc2f5",
   "observedMaster": "f765aee981d6387f9e6e79b0149f9354ba87bd84",
   "fullTierAdditionalWorkflowJobs": {

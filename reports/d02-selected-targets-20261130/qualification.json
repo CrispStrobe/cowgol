@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-11-30T22:38:23.116257+00:00",
+  "producerCommit": "a2d4fed2771115d01621e8d6fa7a3f41a16b629d",
+  "producerTree": "861e78a474d66a3d6d430cf9f09a6df987c4282d",
+  "sourceDirty": false,
+  "baselinePr26": "909eaa5c853b21ffc8bff6073f6fa898f26b8cd9",
+  "tests": {
+    "selected-suite.log": {
+      "passed": true,
+      "tests": 5,
+      "seconds": 101.062
+    },
+    "core-suite.log": {
+      "passed": true,
+      "tests": 2,
+      "seconds": 127.975
+    },
+    "catalog.log": {
+      "passed": true,
+      "tests": 3,
+      "seconds": 0.007
+    },
+    "bootstrap-publication.log": {
+      "passed": true,
+      "tests": 6,
+      "seconds": 0.279
+    },
+    "cpm-publication.log": {
+      "passed": true,
+      "tests": 7,
+      "seconds": 4.122
+    }
+  },
+  "exampleImageCount": 36,
+  "nativeReferenceFixtureExecutions": 230,
+  "nativeReferenceDistinctProfiles": [
+    "ncpm",
+    "ncpmz",
+    "unixv7",
+    "msdos"
+  ],
+  "repeatedUnixMixedRequestFixtures": 46,
+  "coreHostFixtureExecutions": 46,
+  "nativeExitStatusTests": 7,
+  "hostedAcceptance": "not asserted for this selected-target producer; exact current-head CI and combined integration remain gates",
+  "remainingD02": [
+    "Pinned optional-reference acquisition/distribution",
+    "Separate reference bundles"
+  ],
+  "files": {
+    "README.md": {
+      "size": 8365,
+      "sha256": "b1465d1b0b86f950185fb32c56702f723d3d25223fcc0889d9d8278723a75185"
+    },
+    "attempts/51a36c80-stale-bytecode-build.log": {
+      "size": 688,
+      "sha256": "7fd80815398df92457a0c67c3ceb7a2fb19ed733f3ae9764b8368d0365667db0"
+    },
+    "attempts/51a36c80-stale-bytecode-failure.json": {
+      "size": 4912,
+      "sha256": "a74c5953325c7256b69260ecc1f457647d7d2312d6bf9a38ab1895779e7f6c9a"
+    },
+    "attempts/51a36c80-stale-bytecode-failure.log": {
+      "size": 1670,
+      "sha256": "42bb8d4ae4b4929ee3ea37633b714d93e17be791ef30c457984f35eb2e93b99a"
+    },
+    "attempts/b58b11e3-core-passed.json": {
+      "size": 1172,
+      "sha256": "f2a8ed40c38d0a6e873d72d275aac44a3c87915b1680a3938263bd461bd1eeb7"
+    },
+    "attempts/b58b11e3-core-passed.log": {
+      "size": 402,
+      "sha256": "9909cf4cda71faf1a4347a7e50ed56c52223a749e777c5c2a8f900d332bb31b2"
+    },
+    "attempts/b58b11e3-selected-import-failure.json": {
+      "size": 5187,
+      "sha256": "0fdd57071e789007acadc957fa831d9c8d1bcdd98fa5e376daa8b9488cc5ac74"
+    },
+    "attempts/b58b11e3-selected-import-failure.log": {
+      "size": 1483,
+      "sha256": "f551a5c69b32bb02b6667df0e76a80c662e2ffcdad209c1d65bcd9ffd8099dec"
+    },
+    "bootstrap-publication.log": {
+      "size": 1066,
+      "sha256": "db3074ddcda7e1b12ff66393690115b029719bd14f1cc95c756823eff02938d0"
+    },
+    "catalog.log": {
+      "size": 573,
+      "sha256": "a6abb67a3f015ea00526356f80aee14e27c16ca7a6a67c80b0995d7f548ba7a9"
+    },
+    "core/bootstrap-1.log": {
+      "size": 4982,
+      "sha256": "f70dd75ac8bae48add458bcd63bc291f4408c7cb3a2c4cf43d3dc152faeae57f"
+    },
+    "core/bootstrap-2.log": {
+      "size": 3460,
+      "sha256": "08826335a0e0d6cbe6e6e81fe4c4bf3d8b77e34912bed88880aa48e6e8bfa6e8"
+    },
+    "core/core-build.log": {
+      "size": 79448,
+      "sha256": "188d8408b86270d5dfa075e790bbc391f50c3ac7120863d23c61899ca956497f"
+    },
+    "core/full-missing-input.log": {
+      "size": 6206,
+      "sha256": "e50eddcc1627d06e6b85a8737f2a6ffc9eb3ddccc685bb655e8da7f46bd65918"
+    },
+    "core/published-bootstrap-execution.log": {
+      "size": 3,
+      "sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0"
+    },
+    "core/published-bootstrap-runtime.log": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "core/receipt.json": {
+      "size": 1172,
+      "sha256": "71a7ba602ea18b001da6abab09bbe183f0935cc311412d62eb4d090d88f3bcd7"
+    },
+    "core-suite.log": {
+      "size": 402,
+      "sha256": "34450d7584a76d68159eeff1b86e5614306e24aca8599c0fb227321c28447860"
+    },
+    "cpm-publication.log": {
+      "size": 1139,
+      "sha256": "33a3b7928d0c541c331adbc67c3a00033df47cddd586dad990e3648c10d7a98b"
+    },
+    "selected/bk10dx-no-reference.log": {
+      "size": 1556,
+      "sha256": "1986e5eb6084962af64fafe034484cbfd60a45f0709c96cc1452e03580990452"
+    },
+    "selected/cpm-build-unix-check.log": {
+      "size": 22499,
+      "sha256": "4aea189eb051d0a6d22858e77e7267a7d50f5682be5398c6997eefc097511eb2"
+    },
+    "selected/cpm-build.log": {
+      "size": 10628,
+      "sha256": "5b2101d78cf3d27da2af70f62e1b4e38ca28c1460435e572bd9af108b61717e6"
+    },
+    "selected/cpm-check.log": {
+      "size": 33582,
+      "sha256": "d90b6ec629c3798c51392c49064c716fada9233f5f60676757d42aa6959881aa"
+    },
+    "selected/cpm-missing-assembler.log": {
+      "size": 1527,
+      "sha256": "2849f95613a6cac8f072b1072cf427ed7814a17af0635c594f60f36f6d70a97a"
+    },
+    "selected/cpm-missing-reference.log": {
+      "size": 1524,
+      "sha256": "4e0647b7e9c46297cb56c76a6dbb4bf0e5b19a288ffcdfc3406c95f19d0a133d"
+    },
+    "selected/cpm-restored-metadata.log": {
+      "size": 688,
+      "sha256": "7fd80815398df92457a0c67c3ceb7a2fb19ed733f3ae9764b8368d0365667db0"
+    },
+    "selected/cpm-stale-metadata-rejected.log": {
+      "size": 1459,
+      "sha256": "b98b60f015002f44cb936d18fb9daa5f91777ac29b4c687bdf7223b32459b5d7"
+    },
+    "selected/dos-build.log": {
+      "size": 8498,
+      "sha256": "f309db6ab0826210e487273cd8d12484b470be168b20befdce8e8b70b4a45319"
+    },
+    "selected/dos-check.log": {
+      "size": 21083,
+      "sha256": "4ce1ebebe3e99f0f74566ac59997cc67d7dff5276949b4ae0c3786403fc95b62"
+    },
+    "selected/dos-missing-linker.log": {
+      "size": 1539,
+      "sha256": "7c98465ab9a83b819a626e2c71cd39dbe26e9acee8b7342c773e555cef433dca"
+    },
+    "selected/dos-missing-reference.log": {
+      "size": 1527,
+      "sha256": "abdd1fd5e466c9574d99cea42514c9e528d10e0de97c210bd8882dd1307be129"
+    },
+    "selected/full-missing-input.log": {
+      "size": 6371,
+      "sha256": "072ab0b6a29fc58cd8c506d048f2111994c3e871c3a805ce6bd165176ff14b3f"
+    },
+    "selected/host-cc-override.log": {
+      "size": 6341,
+      "sha256": "ab5c46b7e6ac4402a0a360791ec16f562eb87a8e3c1afee91667ef810e3cb66e"
+    },
+    "selected/missing-selected-command.log": {
+      "size": 283,
+      "sha256": "235058ee97f21fa763ff924eced4979fea1594422cb5d02aa7e666068f01d946"
+    },
+    "selected/mixed-profiles.log": {
+      "size": 104,
+      "sha256": "bedf95694995fb8320f4c278bf23733a7e21f8ae2da77619bdcb2ed1e2854c36"
+    },
+    "selected/pdp11-check.log": {
+      "size": 28227,
+      "sha256": "f42d66267988531edb18df257852dd24ed1ec2d2fbb69005d9c871c121f5a7bf"
+    },
+    "selected/receipt.json": {
+      "size": 6874,
+      "sha256": "40b2fb37a028a82169877b4c8e6b9061534b66c3708095869dc5c23f5698128a"
+    },
+    "selected/unknown-target.log": {
+      "size": 1530,
+      "sha256": "b446228723b59176472d2c13582988ccc01e2bf24072332422a25f7174e3a261"
+    },
+    "selected-suite.log": {
+      "size": 877,
+      "sha256": "fb88600199d8ad266e8f13b8d294f059e06dc1430e8e37653bc2caebf43ad3b2"
+    },
+    "tools.json": {
+      "size": 1791,
+      "sha256": "50268fec006bd4d72b4d6efed876d7288fe267cc6f59dde6536cdfd15d3f6732"
+    }
+  }
+}

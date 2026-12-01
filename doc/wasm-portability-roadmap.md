@@ -181,6 +181,8 @@ DoD:
 
 ### D02
 
+Status: core/bootstrap and selected-native increments integrated through PR #26 (47 actual hosted jobs); optional-reference acquisition/distribution remains OPEN.
+
 **Execution status (30 November 2026): IN PROGRESS.** [PR #26](https://github.com/CrispStrobe/cowgol/pull/26) now includes the core/bootstrap boundary and the selected-native graph increment. Public code `a2d4fed2`, with evidence at `2d40b2a2`, declares all 16 non-bootstrap native toolchains, separates `target/<toolchain>` builds from `check/<toolchain>` reference execution, and repairs stale metadata/bytecode handling. Local isolated-source, example-build, native-execution and preservation checks pass. Exact current-head hosted acceptance and integration remain gates; pinned optional-reference acquisition/distribution remains OPEN.
 See the [continuation record](../reports/plan-continuation-20261130/README.md)
 for the current source/evidence checkpoints; earlier core-only passes do not
@@ -497,6 +499,8 @@ DoD:
 ## C-output and application-WASM tasks
 
 ### C01
+
+Status: host/embedded-console profile implementation is reconciled with D02 at `ae9401a2`; fresh 28-job exact-tree acceptance remains pending.
 
 **Execution status (30 November 2026): IN PROGRESS.** [PR #29](https://github.com/CrispStrobe/cowgol/pull/29), evidence head `2af24ece`, implements `compileCowgolProfile`/`cowgolProfile` for host and embedded-console C while retaining the legacy raw-C API. Clean public producer `b177e3f3` passes all nine native-driver C byte comparisons, eight exact executions, absent-callback rejection, 17 invalid-configuration and seven in-flight snapshot controls, plus Node 22/24 and three Linux browser page/worker suites. Current-head hosted operating-system gates, final integration and D03's broader package contract remain separate requirements. No board profile or final application compiler is enabled by this increment.
 See the [continuation record](../reports/plan-continuation-20261130/README.md)

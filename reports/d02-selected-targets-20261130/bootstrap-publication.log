@@ -1,0 +1,11 @@
+test_aliased_outputs_are_rejected_before_any_replacement (__main__.BootstrapPublicationTests.test_aliased_outputs_are_rejected_before_any_replacement) ... ok
+test_complete_regeneration_publishes_all_four_candidates (__main__.BootstrapPublicationTests.test_complete_regeneration_publishes_all_four_candidates) ... ok
+test_empty_last_candidate_is_rejected_before_publication (__main__.BootstrapPublicationTests.test_empty_last_candidate_is_rejected_before_publication) ... ok
+test_late_directory_conflict_preserves_every_previous_bootstrap (__main__.BootstrapPublicationTests.test_late_directory_conflict_preserves_every_previous_bootstrap) ... ok
+test_missing_last_candidate_preserves_every_previous_bootstrap (__main__.BootstrapPublicationTests.test_missing_last_candidate_preserves_every_previous_bootstrap) ... ok
+test_symlink_output_cannot_overwrite_an_external_file (__main__.BootstrapPublicationTests.test_symlink_output_cannot_overwrite_an_external_file) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.279s
+
+OK
