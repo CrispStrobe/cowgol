@@ -1,0 +1,344 @@
+{
+  "date": "2026-12-01",
+  "p04": {
+    "pr": 25,
+    "head": "100a34ae4671e55d277fa5eb532e63fcc714b6ec",
+    "priorMain": "551ce940c72c2dfbe8e75b69270ab99a4e536449",
+    "testedMergeCheckout": "ea593b5522dce1016b1762049779af14c38fb817",
+    "tree": "2ed938e7732627cd89aa0d13a6c5a5f6daaf8721",
+    "mergeCommit": "0dcbb389a15ec14146e4f5c5c7c6e23d85f651ae",
+    "merged": true,
+    "requiredJobs": 45,
+    "actualSuccessfulJobs": 45,
+    "runs": [
+      {
+        "path": ".github/workflows/wasm-application-host.yml",
+        "id": 46558456903,
+        "event": "pull_request",
+        "attempt": 1,
+        "jobs": [
+          {
+            "id": 142339420434,
+            "conclusion": "success"
+          },
+          {
+            "id": 142339734244,
+            "conclusion": "success"
+          },
+          {
+            "id": 142339734276,
+            "conclusion": "success"
+          },
+          {
+            "id": 142339734296,
+            "conclusion": "success"
+          },
+          {
+            "id": 142339734307,
+            "conclusion": "success"
+          },
+          {
+            "id": 142339734329,
+            "conclusion": "success"
+          },
+          {
+            "id": 142339734429,
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "path": ".github/workflows/brickwright-riscv.yml",
+        "id": 46558456667,
+        "event": "pull_request",
+        "attempt": 1,
+        "jobs": [
+          {
+            "id": 142339419738,
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "path": ".github/workflows/brickwright-retro.yml",
+        "id": 46558456680,
+        "event": "pull_request",
+        "attempt": 1,
+        "jobs": [
+          {
+            "id": 142339419673,
+            "conclusion": "success"
+          },
+          {
+            "id": 142339419871,
+            "conclusion": "success"
+          },
+          {
+            "id": 142339420055,
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "path": ".github/workflows/brickwright-wasm.yml",
+        "id": 46558456843,
+        "event": "pull_request",
+        "attempt": 1,
+        "jobs": [
+          {
+            "id": 142339420021,
+            "conclusion": "success"
+          },
+          {
+            "id": 142339420662,
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "path": ".github/workflows/brickwright-rp2040.yml",
+        "id": 46558456714,
+        "event": "pull_request",
+        "attempt": 1,
+        "jobs": [
+          {
+            "id": 142339420124,
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "path": ".github/workflows/brickwright.yml",
+        "id": 46558456658,
+        "event": "pull_request",
+        "attempt": 1,
+        "jobs": [
+          {
+            "id": 142339419808,
+            "conclusion": "success"
+          },
+          {
+            "id": 142339419865,
+            "conclusion": "success"
+          },
+          {
+            "id": 142339419892,
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "path": ".github/workflows/brickwright-8051.yml",
+        "id": 46558456944,
+        "event": "pull_request",
+        "attempt": 1,
+        "jobs": [
+          {
+            "id": 142339421039,
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "path": ".github/workflows/brickwright-targets.yml",
+        "id": 46558456728,
+        "event": "pull_request",
+        "attempt": 1,
+        "jobs": [
+          {
+            "id": 142339419457,
+            "conclusion": "success"
+          },
+          {
+            "id": 142339478552,
+            "conclusion": "success"
+          },
+          {
+            "id": 142339478563,
+            "conclusion": "success"
+          },
+          {
+            "id": 142339478575,
+            "conclusion": "success"
+          },
+          {
+            "id": 142339478599,
+            "conclusion": "success"
+          },
+          {
+            "id": 142339478607,
+            "conclusion": "success"
+          },
+          {
+            "id": 142339478669,
+            "conclusion": "success"
+          },
+          {
+            "id": 142339478752,
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "path": ".github/workflows/source-reproducibility.yml",
+        "id": 46558456678,
+        "event": "pull_request",
+        "attempt": 1,
+        "jobs": [
+          {
+            "id": 142339419469,
+            "conclusion": "success"
+          },
+          {
+            "id": 142339419846,
+            "conclusion": "success"
+          },
+          {
+            "id": 142340786529,
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "path": ".github/workflows/brickwright-embedded.yml",
+        "id": 46558456757,
+        "event": "pull_request",
+        "attempt": 1,
+        "jobs": [
+          {
+            "id": 142339419946,
+            "conclusion": "success"
+          },
+          {
+            "id": 142339881944,
+            "conclusion": "success"
+          },
+          {
+            "id": 142339882015,
+            "conclusion": "success"
+          },
+          {
+            "id": 142339882042,
+            "conclusion": "success"
+          },
+          {
+            "id": 142339882071,
+            "conclusion": "success"
+          },
+          {
+            "id": 142339882078,
+            "conclusion": "success"
+          },
+          {
+            "id": 142339882096,
+            "conclusion": "success"
+          },
+          {
+            "id": 142339882109,
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "path": ".github/workflows/wasm-cpm-board.yml",
+        "id": 46558456719,
+        "event": "pull_request",
+        "attempt": 1,
+        "jobs": [
+          {
+            "id": 142339419910,
+            "conclusion": "success"
+          },
+          {
+            "id": 142340310282,
+            "conclusion": "success"
+          },
+          {
+            "id": 142340310287,
+            "conclusion": "success"
+          },
+          {
+            "id": 142340310297,
+            "conclusion": "success"
+          },
+          {
+            "id": 142340310299,
+            "conclusion": "success"
+          },
+          {
+            "id": 142340310303,
+            "conclusion": "success"
+          },
+          {
+            "id": 142340310483,
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "path": ".github/workflows/ccpp.yml",
+        "id": 46558456773,
+        "event": "pull_request",
+        "attempt": 1,
+        "jobs": [
+          {
+            "id": 142339419867,
+            "conclusion": "success"
+          }
+        ]
+      }
+    ],
+    "application": {
+      "nodeTestsPerOS": 58,
+      "OS": [
+        "ubuntu-24.04",
+        "windows-latest",
+        "macos-15-intel"
+      ],
+      "browser": [
+        "chromium",
+        "firefox",
+        "webkit"
+      ],
+      "artifactId": 15445035408,
+      "artifactDigest": "d2ff21faf6bed63b1869e7c50485ba7721a6d07251ceb05b90de797cba9f69df",
+      "sameArtifactDownloadedByAllConsumers": true
+    },
+    "cpm": {
+      "boardCommit": "7ae919fdd9c88901617d0379bb537152154868de",
+      "emscripten": "3.1.64",
+      "reconstructedPayloads": 23,
+      "nativePrograms": 16,
+      "hostTestsPerOS": 39,
+      "packageArtifactId": 15445405098,
+      "packageDigest": "fce5ace0f6a99beda4b86d360129f1db30da965392a97e2da3e06c3eebc280f3",
+      "nativeReferenceArtifactId": 15444099106,
+      "nativeReferenceDigest": "0a1677712fd81d5eb1efddf82d814a98143be6337ce0cbc12eee6235ff21dfc9",
+      "browserGuestEntryAndFreshWorker": true
+    },
+    "sourceRepro": {
+      "crossHostArtifactId": 15445500254,
+      "crossHostDigest": "2782b232d04e6302869b22ff23f5ced2d15f275e42b9e3f27ca491518e548e84",
+      "linuxPackageId": 15444223781,
+      "linuxPackageDigest": "81524e2149e7cbfdf1a599a3c08ad1488230dab508f5c8a7b5f04cb542ac156b",
+      "macosPackageId": 15445510213,
+      "macosPackageDigest": "dd78e14140b9245f25633e89ff30566fa28d9213edd3f6ce4fd201cedd28d1ae",
+      "independentBuilds": 4,
+      "byteIdenticalInnerPackages": true
+    },
+    "evidenceScope": "Actual job/step API results and hosted logs, including producer and consumer digests and source identities; not independent local ZIP extraction. Post-merge repeats remain separate."
+  },
+  "d02": {
+    "pr": 26,
+    "head": "e46a3aae46271d3fa1dd9c87ec3bd307ba0c6aa6",
+    "tree": "dd21a28edd5c39080edd04dfa41be2c0cde18cfc",
+    "parents": [
+      "c9522ed426c6bf4076085fa5c8b392934d926906",
+      "0dcbb389a15ec14146e4f5c5c7c6e23d85f651ae"
+    ],
+    "entries": 1105,
+    "changedEntriesFromOldHead": 83,
+    "overlapResolution": "CP/M workflow: retain A01 job and all original filters, add native_targets.py to both push and PR filters. No other overlapping edits.",
+    "qualification": "47 actual required jobs; fresh runs queued or in progress at checkpoint."
+  }
+}

@@ -219,3 +219,7 @@ this interaction evidence are saved remotely.
 ## 1 December integration checkpoint
 
 P03/PR23 and A01/PR24 have integrated normally with 38 and 45 actual successful jobs respectively. Main is `551ce940c72c2dfbe8e75b69270ab99a4e536449`, tree `5631669acf499d13501b76306c0ced8ed5560a4f`; master remains at the qualified P01 ancestor. [Exact run/job, artifact and merge identities](integration-20261201.json) retain the checked producer/consumer receipts and distinguish post-merge repeats. P04/PR25 now incorporates both qualified main changes at `100a34ae`; its new 45-job matrix is required. Do not merge the older successful D02/D01/C01/D03 heads without reconciling and qualifying the actual prospective trees. Production still uses zmac; all uncompleted adoption and licensing tasks remain open.
+
+## P04 integration and D02 reconciliation (1 December 2026)
+
+P04 merged at `0dcbb389a15ec14146e4f5c5c7c6e23d85f651ae` after 45 actual successful jobs on the exact prospective tree. D02 now includes that main at `e46a3aae`; its prior repair is retained and a fresh 47-job gate is pending. See [P04 integration receipts](p04-integration-20261201.json). The remaining D01/C01/D03 branches still require reconciliation. Post-merge checks are separate from pre-merge qualification.

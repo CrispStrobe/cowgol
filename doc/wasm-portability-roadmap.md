@@ -302,7 +302,7 @@ DoD:
 
 ### P03
 
-**Execution status (30 November 2026): IN PROGRESS.** [PR #23](https://github.com/CrispStrobe/cowgol/pull/23), latest head `0b5a593d`, implements deterministic source generation and the observed Lua 5.5 repair. Its final continuation adds `native_targets.py` to the existing push/PR workflow filters without changing jobs or generator code. Local two-build/fixed-point evidence passes; actual latest-head cross-host qualification remains a gate and earlier CI remains historical.
+**Execution status (1 December 2026): COMPLETE.** [PR #23](https://github.com/CrispStrobe/cowgol/pull/23) passed 38 required jobs and merged at `2457b554` with exact qualified tree; four original-source builds on Linux/macOS and cross-host comparison pass.
 See the [shared execution record](../reports/plan-execution-20261130/README.md)
 for exact public producers, retained evidence and remaining gates.
 
@@ -328,7 +328,7 @@ DoD:
 
 ### P04
 
-**Execution status (30 November 2026): IN PROGRESS.** [PR #25](https://github.com/CrispStrobe/cowgol/pull/25) implements output/callback bounds and the managed-worker lifecycle. Fresh local packages pass Node 22 and three browser engines; current hosted acceptance remains a gate.
+**Execution status (1 December 2026): COMPLETE.** [PR #25](https://github.com/CrispStrobe/cowgol/pull/25) passed all 45 required jobs on the reconciled tree and merged at `0dcbb389`. Fresh packages pass all three Node operating systems and three browser engines, including Windows byte-preserving checkout, lifecycle and resource bounds.
 See the [shared execution record](../reports/plan-execution-20261130/README.md)
 for exact public producers, retained evidence and remaining gates.
 
@@ -357,7 +357,7 @@ DoD:
 
 ### A01
 
-**Execution status (30 November 2026): IN PROGRESS.** [PR #24](https://github.com/CrispStrobe/cowgol/pull/24), updated head `90ec50b5`, adds located undefined `DS`/`ORG`/`IF` diagnostics to the native pilot, checked metadata and file-failure preservation. Defined cyclic layouts retain their distinct nonconvergence error. Thirty focused tests pass through both compiler routes; seven unchanged finite cases and 14 actual CP/M-hosted assembler executions pass. P01 is integrated; P03 integration, retargeting to main and exact current-head hosted gates remain. Production CP/M still selects zmac.
+**Execution status (1 December 2026): COMPLETE for scoped A01.** [PR #24](https://github.com/CrispStrobe/cowgol/pull/24) passed 45 required jobs and merged at `551ce940` with exact qualified tree. The 30 focused tests, seven finite cases and 14 hosted assembler executions are retained. Production still selects zmac; adoption remains A02/A03.
 See the [initial execution record](../reports/plan-execution-20261130/README.md)
 and [continuation record](../reports/plan-continuation-20261130/README.md)
 for the separately identified producers and retained evidence.

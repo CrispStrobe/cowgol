@@ -199,11 +199,15 @@
       ],
       "minimumJobs": 45,
       "fullTierRequired": true,
-      "dependencies": []
+      "dependencies": [],
+      "integrated": true,
+      "mergeCommit": "0dcbb389a15ec14146e4f5c5c7c6e23d85f651ae",
+      "qualifiedTree": "2ed938e7732627cd89aa0d13a6c5a5f6daaf8721",
+      "testedMergeCheckout": "ea593b5522dce1016b1762049779af14c38fb817"
     },
     {
       "number": 26,
-      "observedHead": "c9522ed426c6bf4076085fa5c8b392934d926906",
+      "observedHead": "e46a3aae46271d3fa1dd9c87ec3bd307ba0c6aa6",
       "requiredWorkflows": [
         ".github/workflows/core-build.yml",
         ".github/workflows/ccpp.yml",
@@ -222,7 +226,8 @@
       "minimumJobs": 47,
       "fullTierRequired": true,
       "dependencies": [],
-      "qualifiedLocalProducer": "a2d4fed2771115d01621e8d6fa7a3f41a16b629d"
+      "qualifiedLocalProducer": "a2d4fed2771115d01621e8d6fa7a3f41a16b629d",
+      "reconciledTree": "dd21a28edd5c39080edd04dfa41be2c0cde18cfc"
     },
     {
       "number": 27,
@@ -297,7 +302,7 @@
     "core-build.yml": "Require isolated-core builds/executions with optional sources physically absent and selected-targets builds/checks with missing selected prerequisites, mixed executor selection, equal-size/preserved-timestamp metadata/bytecode invalidation and CC override controls. Require publication/output preservation.",
     "wasm-cgen-profiles.yml": "Require one fresh source-bound package, nine exact native-driver C matches, independent execution or missing-callback linkage oracle, configuration and in-flight mutation controls, same-package Node Linux/Windows/macOS and all three browser page/worker jobs. Windows C-byte parity is distinct from native POSIX C execution."
   },
-  "qualifiedMain": "551ce940c72c2dfbe8e75b69270ab99a4e536449",
+  "qualifiedMain": "0dcbb389a15ec14146e4f5c5c7c6e23d85f651ae",
   "continuationBaselineMain": "f80ef483210a4f40050042e96f00b7048c9fc2f5",
   "observedMaster": "f80ef483210a4f40050042e96f00b7048c9fc2f5",
   "fullTierAdditionalWorkflowJobs": {
