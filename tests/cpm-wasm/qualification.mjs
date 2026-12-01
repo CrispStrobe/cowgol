@@ -477,7 +477,8 @@ export async function qualify(environment) {
     targets: manifest.targets, executions: results.length,
     ordinaryCases: manifest.cases.reduce((count, item) => count + item.targets.length, 0),
     expectedFrontendFailures: manifest.targets.length, concurrentRequests: 2,
-    expectedOwnedAssemblerFailures: invalidAssembly.length, explicitZmacReferenceCases: manifest.targets.length,
+    expectedOwnedAssemblerFailures: invalidAssembly.length,
+    explicitZmacReferenceCases: results.filter(result => result.assembler === 'zmac').length,
     rejectedAssemblerChoices: invalidChoices.length,
     inputSnapshotPassed: true, defaultLoadingPassed: environment.defaultLoadingAvailable,
     biosVector, z80Assembly, results};
