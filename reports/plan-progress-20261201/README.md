@@ -8,12 +8,28 @@ on `main` at `0dcbb389a15ec14146e4f5c5c7c6e23d85f651ae`; the default
 supplementary preview branches were retained without treating them as new
 implementation or integration candidates.
 
-## Current qualified default branch
+## Current integration outcome
 
-After independently verifying all 45 P04 jobs and 21 substantive main repeats,
-`master` was fast-forwarded with an expected-head lease to qualified `main`
-`0dcbb389`. [The synchronization receipt](master-synchronization.json) records
-the exact tree and remote readback. The newer task PRs retain their own gates.
+**Main and default master now both point to `f765aee981d6387f9e6e79b0149f9354ba87bd84`.**
+D01 #27 merged normally at `0c898bcb` after all 26 mandatory hosted jobs
+passed and their source/artifact receipts were inspected. D03 #30 was then
+retargeted to main and merged at `f765aee9` after all 12 mandatory jobs passed.
+The old stacked base and actual new main had the same tree; an independent
+actual-main merge-tree calculation and both completed merge objects preserve
+the exact qualified trees. Default master was fast-forwarded with a checked
+expected head. [The integration receipt](latest-main-integration.json) records
+all source, parent, tree and gate identities. The earlier P04 synchronization
+receipt remains historical evidence of the preceding qualified checkpoint.
+
+D02 and C01 have now been normally reconciled with this new main and saved
+as `711f16b6` and `c38c23ed`. D02's sole source-inventory conflict preserves
+the complete D03 helper, including `native_targets.py`; all seven affected
+publication/source-snapshot controls pass on its exact tree. C01 merges with
+no overlapping changed paths or manual source edits. Their fresh 47-job and
+26-job hosted sets are required; earlier source-tree passes are historical.
+A02 remains saved and locally qualified at `cc456c92` in #31; its temporary
+prerequisite tree is byte-identical to current reconciled D02, but its final
+main retarget must still follow D02's qualified integration.
 
 ## Saved implementation checkpoints
 
@@ -199,11 +215,11 @@ hosts at 19 main + 19 worker executions each, and three browser engines at
 digests and lifecycle recovery. That is 234 consumer executions plus six
 fresh-worker recoveries, separate from the producer's own execution checks.
 
-D01 remains the integration dependency. A [local merge-tree preflight](hosted-checkpoints/d03-main-preflight.json)
+Before integration, D01 was the dependency. A [local merge-tree preflight](hosted-checkpoints/d03-main-preflight.json)
 confirms that placing current D03 after D01's tested prospective main merge
-would retain exactly the qualified D03 tree. This is not a completed
-integration: refresh real heads, finish D01, retarget D03 to main and verify
-the actual prospective tree before the normal expected-head merge.
+would retain exactly the qualified D03 tree. The later
+[integration receipt](latest-main-integration.json) records the completed
+D01 integration, D03 main retarget, actual-tree recheck and normal merge.
 
 ## Integration requirements
 

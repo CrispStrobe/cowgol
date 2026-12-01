@@ -1,8 +1,9 @@
-> Continuation update, 1 December: read the [current progress report](../plan-progress-20261201/README.md)
-> and current `PLAN.md` before using the historical checkpoint below. Main and
-> default master have been synchronized at qualified `0dcbb389`; D02/D03 repairs
-> and A02 PR #31 have newer public heads and exact local evidence. Refresh live
-> hosted gates and preserve temporary-base integration restrictions.
+> Current continuation: read the [progress report](../plan-progress-20261201/README.md)
+> and current `PLAN.md`. D01 and D03 are integrated on main/master `f765aee9`.
+> D02 `711f16b6` and C01 `c38c23ed` now incorporate that main and need fresh
+> hosted qualification. A02 #31 is saved at `cc456c92` with complete local
+> evidence; its temporary base must not be used as an integration destination.
+> Refresh live refs and gates before applying the historical checkpoint below.
 
 # Finishing task handoff
 

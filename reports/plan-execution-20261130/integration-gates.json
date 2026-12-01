@@ -208,7 +208,7 @@
     },
     {
       "number": 26,
-      "observedHead": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7",
+      "observedHead": "711f16b6a43f434663cd81fc0ce56214491ca1e1",
       "requiredWorkflows": [
         ".github/workflows/core-build.yml",
         ".github/workflows/ccpp.yml",
@@ -227,9 +227,15 @@
       "minimumJobs": 47,
       "fullTierRequired": true,
       "dependencies": [],
-      "qualifiedLocalProducer": "4c403eaee390126a11cc01304dc3cb5de534e6eb",
-      "reconciledTree": "24ba193d95bb4ca1193e7f12a5dbc3f203dd7c1e",
-      "qualifiedTree": "24ba193d95bb4ca1193e7f12a5dbc3f203dd7c1e"
+      "reconciledTree": "e1defe68d78f3492bb602d6fec4a05a2de9e3ce1",
+      "previousLocalQualification": {
+        "producer": "4c403eaee390126a11cc01304dc3cb5de534e6eb",
+        "tree": "24ba193d95bb4ca1193e7f12a5dbc3f203dd7c1e",
+        "note": "Historical exact-tree result, not a qualification of the newly reconciled head."
+      },
+      "reconciledWithMain": "f765aee981d6387f9e6e79b0149f9354ba87bd84",
+      "localReconciliationReceipt": "reports/plan-progress-20261201/d02/reconciled-main/qualification.json",
+      "currentHostedStatus": "Fresh exact-head qualification required after actual main reconciliation."
     },
     {
       "number": 27,
@@ -245,11 +251,17 @@
       "minimumJobs": 26,
       "fullTierRequired": false,
       "dependencies": [],
-      "reconciledTree": "0b59ed48ca659ea01d331d3174fedb767d4a3aa2"
+      "reconciledTree": "0b59ed48ca659ea01d331d3174fedb767d4a3aa2",
+      "integrated": true,
+      "mergeCommit": "0c898bcbbaa690eaba7e1d5b9ac1cbce64ffd89d",
+      "qualifiedTree": "0b59ed48ca659ea01d331d3174fedb767d4a3aa2",
+      "testedMergeCheckout": "a5db58cd0c2cf80cf403088258ec65905d632595",
+      "successfulRequiredJobs": 26,
+      "integrationReceipt": "reports/plan-progress-20261201/latest-main-integration.json"
     },
     {
       "number": 29,
-      "observedHead": "2b7f4efbcf1d689995dfc87375efb69feb3bbed8",
+      "observedHead": "c38c23ed51a01b3cd2d5a435de225b1223bd9fc8",
       "requiredWorkflows": [
         ".github/workflows/ccpp.yml",
         ".github/workflows/brickwright.yml",
@@ -261,9 +273,16 @@
       "minimumJobs": 26,
       "fullTierRequired": false,
       "dependencies": [],
-      "qualifiedLocalProducer": "2b7f4efbcf1d689995dfc87375efb69feb3bbed8",
       "scope": "C01 host/embedded-console API increment; broader D03 disposition remains open",
-      "reconciledTree": "d5b4286b8a7427c261ba1bb453d52f6cac931977"
+      "reconciledTree": "61b66aaac6644570b13d9feb5ba067cfc467357f",
+      "previousLocalQualification": {
+        "producer": "2b7f4efbcf1d689995dfc87375efb69feb3bbed8",
+        "tree": "d5b4286b8a7427c261ba1bb453d52f6cac931977",
+        "note": "Historical exact-tree result, not a qualification of the newly reconciled head."
+      },
+      "reconciledWithMain": "f765aee981d6387f9e6e79b0149f9354ba87bd84",
+      "localReconciliationReceipt": "reports/plan-progress-20261201/c01/reconciled-main.json",
+      "currentHostedStatus": "Fresh exact-head qualification required after actual main reconciliation."
     },
     {
       "number": 30,
@@ -289,11 +308,18 @@
       "hostedQualifiedTree": "2d05a047ea0aa4ad55f7cce1324867ea07a3704b",
       "hostedSuccessfulRequiredJobs": 12,
       "hostedReceipt": "reports/plan-progress-20261201/hosted-checkpoints/d03-hosted-final/qualification.json",
-      "integrationBlockedBy": "D01 dependency; actual main retarget/prospective-tree verification remains"
+      "integrated": true,
+      "mergeCommit": "f765aee981d6387f9e6e79b0149f9354ba87bd84",
+      "qualifiedTree": "2d05a047ea0aa4ad55f7cce1324867ea07a3704b",
+      "testedMergeCheckout": "7262913370cd188e810c440fb03e4b13c85a0696",
+      "successfulRequiredJobs": 12,
+      "integrationReceipt": "reports/plan-progress-20261201/latest-main-integration.json",
+      "finalBase": "main",
+      "temporaryBaseWasRetargeted": true
     },
     {
       "number": 28,
-      "observedHead": "d1431f077a368f057a38a3f31b0dc47d4746be3f",
+      "observedHead": "37adf257631a153134bf5aa1961834693f37630f",
       "requiredWorkflows": [
         ".github/workflows/ccpp.yml",
         ".github/workflows/brickwright.yml"
@@ -302,7 +328,7 @@
       "fullTierRequired": false,
       "dependencies": [],
       "scope": "Tracker documentation and raw evidence; refresh actual head and statuses before integration.",
-      "reconciledMain": "0dcbb389a15ec14146e4f5c5c7c6e23d85f651ae"
+      "reconciledMain": "f765aee981d6387f9e6e79b0149f9354ba87bd84"
     },
     {
       "number": 31,
@@ -350,9 +376,9 @@
     "core-build.yml": "Require isolated-core builds/executions with optional sources physically absent and selected-targets builds/checks with missing selected prerequisites, mixed executor selection, equal-size/preserved-timestamp metadata/bytecode invalidation and CC override controls. Require publication/output preservation.",
     "wasm-cgen-profiles.yml": "Require one fresh source-bound package, nine exact native-driver C matches, independent execution or missing-callback linkage oracle, configuration and in-flight mutation controls, same-package Node Linux/Windows/macOS and all three browser page/worker jobs. Windows C-byte parity is distinct from native POSIX C execution."
   },
-  "qualifiedMain": "0dcbb389a15ec14146e4f5c5c7c6e23d85f651ae",
+  "qualifiedMain": "f765aee981d6387f9e6e79b0149f9354ba87bd84",
   "continuationBaselineMain": "f80ef483210a4f40050042e96f00b7048c9fc2f5",
-  "observedMaster": "0dcbb389a15ec14146e4f5c5c7c6e23d85f651ae",
+  "observedMaster": "f765aee981d6387f9e6e79b0149f9354ba87bd84",
   "fullTierAdditionalWorkflowJobs": {
     ".github/workflows/brickwright.yml": [
       "avr-profiles",

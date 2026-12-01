@@ -7,10 +7,11 @@ task's owner/scope, prerequisites, exact code entry points and definition of
 done. Read its shared handoff and qualification requirements before starting.
 
 The planning baseline was `afec6f7b`; execution began after PR #21.
-At the 1 December continuation, P01, P03, A01 and P04 are integrated on
-`main` at `0dcbb389a15ec14146e4f5c5c7c6e23d85f651ae`. Default `master`
-has now been fast-forwarded to that same qualified revision after all 45 P04
-jobs and 21 substantive main repeats passed. The
+Current qualified `main` and default `master` both point to
+`f765aee981d6387f9e6e79b0149f9354ba87bd84`. P01, P03, A01 and P04 remain
+integrated; D01's provenance/disposition and D03's CP/M component/source
+increment have now integrated after 26 and 12 mandatory hosted jobs passed.
+The
 [current reconciliation and repair report](reports/plan-progress-20261201/README.md)
 records all 97 inspected branches, current source identities and new D02/D03
 integration fixes. Recheck remote heads and open PRs before edits; preserve
@@ -70,17 +71,17 @@ retain their original producing revisions.
 | P03 | [PR #23](https://github.com/CrispStrobe/cowgol/pull/23): stable generators and original-source comparison | COMPLETE; 38 required jobs passed, merged at `2457b554` with exact qualified tree |
 | A01 | [PR #24](https://github.com/CrispStrobe/cowgol/pull/24): assembler hardening and located layout diagnostics | COMPLETE for scoped A01; 45 required jobs passed, merged at `551ce940` with exact qualified tree; production adoption remains A02/A03 |
 | P04 | [PR #25](https://github.com/CrispStrobe/cowgol/pull/25): bounded output and managed worker lifecycle | COMPLETE; 45 actual required jobs passed, merged at `0dcbb389` with exact qualified tree; Windows checkout-byte repair qualified |
-| D02 | [PR #26](https://github.com/CrispStrobe/cowgol/pull/26): core/bootstrap isolation plus selected native build/check boundaries | IN PROGRESS; stale Make index repair passed on prior head `c9522ed4`; reconciled with P04 main at `e46a3aae`, new 47-job gate; optional-reference acquisition/distribution remains open |
-| D01 | [PR #27](https://github.com/CrispStrobe/cowgol/pull/27): exact provenance inventory and required notices | IN PROGRESS; inventory, required notices and complete reconstruction locally qualified; ordinary-checkout byte preservation also verified; hosted gates and integration pending |
-| C01 | [PR #29](https://github.com/CrispStrobe/cowgol/pull/29): explicit portable host/embedded-console C profiles | IN PROGRESS; evidence head `2af24ece`, clean producer `b177e3f3`; nine native-C byte matches, eight executions, missing-callback rejection, Node 22/24 and three browser engines qualified locally; hosted OS gates and integration remain |
-| D03 | [PR #30](https://github.com/CrispStrobe/cowgol/pull/30): CP/M component inventory and trusted-source verification | IN PROGRESS; evidence head `b6c62183`, clean producer `30bad5b2`; full source/notice and 26-payload reconstruction controls pass locally; temporarily based on D01; broader package closure and linked SDK attribution remain open |
+| D02 | [PR #26](https://github.com/CrispStrobe/cowgol/pull/26): core/bootstrap and selected-native isolation | IN PROGRESS; new stale toolchain/bytecode repair saved; current `711f16b6` reconciles integrated D01/D03 main, with 47 fresh hosted gates; optional-reference distribution remains open |
+| D01 | [PR #27](https://github.com/CrispStrobe/cowgol/pull/27): exact provenance inventory and required notices | INTEGRATED at `0c898bcb` after all 26 required hosted jobs passed; earlier-author authority and default payload limits remain explicit |
+| C01 | [PR #29](https://github.com/CrispStrobe/cowgol/pull/29): portable host/embedded-console C profiles | IN PROGRESS; prior exact-source local qualification retained; current `c38c23ed` normally reconciles integrated D01/D03 main and requires its fresh 26-job hosted set |
+| D03 | [PR #30](https://github.com/CrispStrobe/cowgol/pull/30): CP/M component inventory and trusted-source verification | CP/M INCREMENT INTEGRATED at `f765aee9`, after all 12 required hosted jobs passed and retarget/prospective-tree identity was verified; broader package/SDK attribution remains open |
 
-P01, P03, A01 and P04 are integrated on main at `0dcbb389a15ec14146e4f5c5c7c6e23d85f651ae`; master is now synchronized to the same qualified revision. The remaining branches require reconciliation and exact current-head hosted gates. See the [1 December integration checkpoint](reports/plan-continuation-20261130/integration-20261201.json). Queued/skipped
+P01, P03, A01, P04, D01 and the D03 CP/M increment are now integrated on both main and master at `f765aee981d6387f9e6e79b0149f9354ba87bd84`. The remaining branches require reconciliation and exact current-head hosted gates. See the [1 December integration checkpoint](reports/plan-continuation-20261130/integration-20261201.json). Queued/skipped
 jobs are not passed checks, and the remaining roadmap is not complete. Keep A02/A03 and P02
 behind their stated package/consumer prerequisites; D03 consumes the exact
 D01 disposition instead of inferring permission from the repository license.
-PR #24 is already integrated after P03. PR #30 must target main only after
-D01 integrates; never merge it into the temporary D01 task base. C01 produces C, and D03's current default-payload policy result
+PR #24 is already integrated after P03. PR #30 was retargeted to main after D01 integrated and merged with the exact
+qualified tree; its temporary D01 task base was never an integration destination. C01 produces C, and D03's current default-payload policy result
 remains false; neither increment completes the downstream browser target or
 consumer-adoption tasks.
 
@@ -114,8 +115,8 @@ Fresh source-bound local qualification passed: two identical original-source
 packages, 28 reconstructed payloads, full native/core/selected checks and
 180 actual portable executions. Hosted current-tree gates are still running.
 The PR is ready for review; its temporary prerequisite branch is not an
-integration destination: integrate
-#26/#27/#30 first, retarget to current main, reconcile and qualify. P02 actual
+integration destination: #27/#30 have integrated; finish #26, retarget to
+current main, reconcile and qualify. P02 actual
 worker/assets adoption and the remaining broader A02 corpus gates stay open.
 
 ## Task index
@@ -127,9 +128,9 @@ target IDs proposed in a card do not exist until implemented.
 
 | ID | Scoped deliverable | Prerequisite / sequence |
 | --- | --- | --- |
-| [D01](doc/wasm-portability-roadmap.md#d01) | Complete exact zmac provenance and distribution disposition | Inventory/notices in PR #27; hosted gates and integration remain; no rights-holder messages authorized |
+| [D01](doc/wasm-portability-roadmap.md#d01) | Complete exact zmac provenance and distribution disposition | Scoped provenance/disposition integrated through PR #27; unresolved authority remains recorded; no rights-holder messages authorized |
 | [D02](doc/wasm-portability-roadmap.md#d02) | Core/target builds independent of optional emulator bundles | Core/selected-target increments in PR #26; current-head gates and optional-reference distribution remain |
-| [D03](doc/wasm-portability-roadmap.md#d03) | Per-payload license/source manifests and reconstruction | CP/M increment in PR #30 depends on D01 integration; other package closures remain |
+| [D03](doc/wasm-portability-roadmap.md#d03) | Per-payload license/source manifests and reconstruction | CP/M source/component increment integrated through PR #30; other packages and linked SDK attribution remain |
 | [P01](doc/wasm-portability-roadmap.md#p01) | Qualify the repaired CP/M BIOS in routine package CI | COMPLETE through PR #22; preserve the qualified pin and regressions |
 | [P02](doc/wasm-portability-roadmap.md#p02) | Adopt the shared CP/M package in actual Brickwright workers/assets | P01; D01/D03 package disposition |
 | [P03](doc/wasm-portability-roadmap.md#p03) | Stable original-source compiler generation across clean hosts | COMPLETE through PR #23; preserve original-source comparison and separate prepared-source proof |
