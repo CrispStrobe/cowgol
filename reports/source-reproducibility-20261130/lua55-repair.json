@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "scope": "Lua 5.5 parser compatibility without generated-output or bootstrap changes",
+  "baselineCommit": "10f8f79d444aa69a4bfc0cbc25562ad957a2a5ae",
+  "testedLocalCommit": "f13c0ad0335d4e60b3763b291da86c607af80867",
+  "equivalentPublicCommit": "5ca21946b4cb32a55f7c1f5e5dceb4c5ca704c42",
+  "implementationTree": "23e4104a80c80756eaf12aca5f0e1a630caefbb6",
+  "host": {
+    "system": "Linux",
+    "architecture": "x86_64"
+  },
+  "upstreamLua55": {
+    "repository": "https://github.com/lua/lua",
+    "tag": "v5.5.1",
+    "commit": "7579fc9d7ed90240487251dfb69168f8e64e9294"
+  },
+  "negativeControls": {
+    "originalReturncode": 1,
+    "originalError": "/workspace/scratch/a9b8b06fdc45/tools/lua-5.5.1/lua: (command line):1: ...ratch/a9b8b06fdc45/p03-lua55-review/libcowgol-before.lua:36: attempt to assign to const variable '_'\nstack traceback:\n\t[C]: in global 'assert'\n\t(command line):1: in main chunk\n\t[C]: in ?\n",
+    "loopIndexOnlyFixReturncode": 1,
+    "loopIndexOnlyFixError": "/workspace/scratch/a9b8b06fdc45/tools/lua-5.5.1/lua: (command line):1: ...b06fdc45/p03-lua55-review/libcowgol-loop-only-before.lua:55: attempt to assign to const variable 'line'\nstack traceback:\n\t[C]: in global 'assert'\n\t(command line):1: in main chunk\n\t[C]: in ?\n"
+  },
+  "versions": [
+    {
+      "version": "Lua 5.1.5  Copyright (C) 1994-2012 Lua.org, PUC-Rio",
+      "orderingTestsPassed": 4,
+      "byteIdenticalRealGeneratorOutputs": 6
+    },
+    {
+      "version": "Lua 5.3.6  Copyright (C) 1994-2020 Lua.org, PUC-Rio",
+      "orderingTestsPassed": 4,
+      "byteIdenticalRealGeneratorOutputs": 6
+    },
+    {
+      "version": "Lua 5.4.7  Copyright (C) 1994-2024 Lua.org, PUC-Rio",
+      "orderingTestsPassed": 4,
+      "byteIdenticalRealGeneratorOutputs": 6
+    },
+    {
+      "version": "Lua 5.5.1  Copyright (C) 1994-2026 Lua.org, PUC-Rio",
+      "orderingTestsPassed": 4,
+      "byteIdenticalRealGeneratorOutputs": 6
+    }
+  ],
+  "realOutputs": [
+    {
+      "script": "mkmidcodescoh.lua",
+      "mode": "fe",
+      "bytes": 20285,
+      "sha256": "e73abadefa2b86a5a8e6641fba6f37bc236722c111c764f4eaedc02776846d4e",
+      "identicalToBefore": true
+    },
+    {
+      "script": "mkmidcodescoh.lua",
+      "mode": "be",
+      "bytes": 10508,
+      "sha256": "9ea4b9c89d89f226a0a060529f8879d6bf19d9401ce2e5f3d7bcb3cc08bc7f3c",
+      "identicalToBefore": true
+    },
+    {
+      "script": "mkmidcodescoh.lua",
+      "mode": "combined",
+      "bytes": 20380,
+      "sha256": "7dea0f21eb342e3fae8df9cceb01c1427426f94e33c16c376f08c61f1c5860c8",
+      "identicalToBefore": true
+    },
+    {
+      "script": "mkcobin.lua",
+      "mode": null,
+      "bytes": 6593,
+      "sha256": "92f3804566c017f0624f8effebf6fcbde52ae2ebbf7c8cc4f3443e7fa1a24ea9",
+      "identicalToBefore": true
+    },
+    {
+      "script": "mkcobout.lua",
+      "mode": null,
+      "bytes": 4275,
+      "sha256": "eb3110ba74264482f505f555bdc84767e4f7204def19529bae878031110f5567",
+      "identicalToBefore": true
+    },
+    {
+      "script": "mkiburgcodes.lua",
+      "mode": null,
+      "bytes": 3841,
+      "sha256": "c67b4b816d01d4f2b63952bb231b69bb208355d1e42d361dd6ec29693e875ea2",
+      "identicalToBefore": true
+    }
+  ],
+  "bootstrap": {
+    "generatorLua": "5.5.1",
+    "fixedPoint": {
+      "schemaVersion": 1,
+      "scope": "ncgen versus nncgen generated C fixed point",
+      "sourceCommit": "f13c0ad0335d4e60b3763b291da86c607af80867",
+      "host": {
+        "system": "Linux",
+        "architecture": "x86_64"
+      },
+      "tools": [
+        {
+          "tool": "cowfe",
+          "bytes": 758189,
+          "sha256": "1732d3f6f2406734e5a3b7579c48e46b8ccd2b035ebc0c712c2b49587eecfce1"
+        },
+        {
+          "tool": "cowbe",
+          "bytes": 465479,
+          "sha256": "8418c66b6b606b0c01a5cfc9a2e78460c527cc299564fb889a1bbb93961d57ae"
+        },
+        {
+          "tool": "cowlink",
+          "bytes": 167112,
+          "sha256": "b966b919dc530707347ff5fe85dec59f3540fc3ae504fb0b6876283930ec0622"
+        },
+        {
+          "tool": "cowwrap",
+          "bytes": 101280,
+          "sha256": "9b0f30ec7bc3ac647dcd6bbfeca9209bc72fa32d5acdbd706a22811939c641fe"
+        }
+      ]
+    },
+    "unchangedFromInitialQualification": true
+  },
+  "native": {
+    "configuration": "nncgen",
+    "generatorLua": "5.5.1",
+    "command": "make NINJAFLAGS=-j2 tests/+tests-nncgen",
+    "passed": 46,
+    "exitCode": 0,
+    "logSha256": "323ddd1909d2eda82eb90dea33f03c11e274cecb5142224520b0f19714f69926",
+    "finalLogLines": [
+      "[271/277] TEST tests/+tests/+tests-nncgen/shifts-8bit",
+      "[272/277] TEST tests/+tests/+tests-nncgen/shifts-32bit",
+      "[273/277] TEST tests/+tests/+tests-nncgen/regalloc",
+      "[274/277] TEST tests/+tests/+tests-nncgen/rangetypes",
+      "[275/277] TEST tests/+tests/+tests-nncgen/shifts-16bit",
+      "[276/277] TEST tests/+tests/+tests-nncgen/unions",
+      "[277/277] TESTSUITE tests/+tests-nncgen"
+    ]
+  },
+  "remainingScope": "These local Linux Lua5.5 checks do not replace the required hosted macOS build or Linux/macOS exact package comparison."
+}

@@ -5,6 +5,7 @@ local infilename = args[2]
 local outfilename = args[3]
 
 local midcodes = loadmidcodes(infilename)
+local bynumber = midcodesbyid(midcodes)
 
 local hfp = io.open(outfilename, "w")
 
@@ -15,26 +16,25 @@ end
 -- Compute signatures.
 
 local signatures = {}
-for m, md in pairs(midcodes) do
+for _, md in ipairs(bynumber) do
 	local t = {}
 	for _, a in ipairs(md.args) do
 		t[#t+1] = a.name
 		t[#t+1] = a.type
 	end
 	local sig = table.concat(t, ":")
-	signatures[sig] = {md = md}
+	-- The first source opcode is the deterministic union-field representative.
+	signatures[sig] = signatures[sig] or {md = md}
 	md.signature = sig
 end
 
 local sigid = 1
-local signaturesbynumber = {}
-for sig, sigd in pairs(signatures) do
+for sig, sigd in sortedpairs(signatures) do
 	sigd.id = sigid
 	sigid = sigid + 1
-	signaturesbynumber[sigd.id] = sigd
 end
 
-for sig, sigd in pairs(signatures) do
+for sig, sigd in sortedpairs(signatures) do
 	hfp:write("# ", sig, "\n")
 	hfp:write("sub ReadMid", (sigd.id-1), " implements MidReader is\n")
 	for _, a in ipairs(sigd.md.args) do
@@ -70,10 +70,6 @@ for i = 1, sigid-1 do
 end
 hfp:write("};\n")
 
-local bynumber = {}
-for m, md in pairs(midcodes) do
-	bynumber[md.id] = md
-end
 hfp:write("var signatures: uint8[] := {\n")
 for _, md in ipairs(bynumber) do
 	hfp:write("\t", signatures[md.signature].id-1, ", # ", md.name, "\n")
