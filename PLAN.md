@@ -129,6 +129,15 @@ P02 actual application-worker/assets adoption, A03 Z80 replacement, remaining
 D02 reference distribution and D03 attribution remain open. The package's
 `defaultPayloadPolicySatisfied` remains false.
 
+### A03 native pilot checkpoint
+
+The next bounded increment starts from integrated main `bb18e623` after
+reconciling PRs #31/#32 and all 100 remote branches. An explicitly selected
+owned native Z80 assembler is in progress; production Z80 assembly remains
+on zmac. The [pilot report](reports/a03-z80-native-20261201/README.md) records
+the scope and qualification. Full A03, portable-package migration and P02
+consumer adoption remain open until their own gates pass.
+
 ## Task index
 
 The linked card is the acceptance contract; a row's existence is not a
