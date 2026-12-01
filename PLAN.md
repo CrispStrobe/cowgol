@@ -217,16 +217,20 @@ not features delivered by this assessment. A04 can proceed independently
 of the next bounded A03 consumer migration; it does not close D01-D03 or
 authorize removing the retained zmac compatibility route.
 
-The first A04a implementation is saved in
-[PR #40](https://github.com/CrispStrobe/cowgol/pull/40), on an independent
+The scoped A04a implementation is integrated through
+[PR #40](https://github.com/CrispStrobe/cowgol/pull/40) at `b9fa553c`, after
+all **16 actual selected hosted jobs** passed with exact qualified tree
+`a6225c12778a1322bfb8bb2fc6bacb43a61278cf`. It began on an independent
 branch from `d371255e` after inspecting all 108 remote heads and preserving
 the active A03 drafts #38/#39. The [native oracle guide](doc/sjasmplus-oracle.md)
 defines the pinned external no-Lua build and reviewed 67-case cohort, with
 independent expected encodings, explicit derivatives and separate rejection/
 semantic characterizations. The [continuation report](reports/a04a-sjasmplus-20261201/README.md)
-records actual local and hosted evidence. Hosted qualification and exact-tree
-integration remain gates until that report records them; a configured or
-queued job is not a pass. A04b, A04c and A04d remain separate work.
+records actual local and hosted evidence, independently verified Linux/Intel
+macOS oracle archives and the implementation integration receipt. Evidence
+and tracker PR #41 integrated at `fac19bb8` after both actual routine jobs
+passed, with exact tested tree `44c07e3ee9a6be8a55806283d1661bee517da727`.
+It does not become the package producer. A04b, A04c and A04d remain separate work.
 
 The linked card is the acceptance contract; a row's existence is not a
 support claim. Take one bounded task/child task at a time, save incremental
@@ -245,7 +249,7 @@ target IDs proposed in a card do not exist until implemented.
 | [A01](doc/wasm-portability-roadmap.md#a01) | Repair cowasm8080 operands/ranges and layout interface | COMPLETE scoped A01 through PR #24; production adoption remains A02/A03 |
 | [A02](doc/wasm-portability-roadmap.md#a02) | Adopt cowasm8080 in native and WASM CP/M consumers | Native/portable increment integrated through PR #31 after 40 hosted gates; private corpus migration and P02 application adoption are separate |
 | [A03](doc/wasm-portability-roadmap.md#a03) | Implement/adopt required Z80 assembly and retire mandatory zmac | Native/portable/BIOS increment integrated through PR #35; downstream consumers and distribution remain |
-| [A04](doc/wasm-portability-roadmap.md#a04) | Qualify SjASMPlus / uz80as as optional independent assembler oracles; assess explicit alternatives later | A04a implementation in PR #40; exact native gates tracked in its report; A04b and production/WASM/D03 package gates remain open |
+| [A04](doc/wasm-portability-roadmap.md#a04) | Qualify SjASMPlus / uz80as as optional independent assembler oracles; assess explicit alternatives later | Scoped A04a native oracle integrated through PR #40 at `b9fa553c` after 16 actual hosted gates; A04b and production/WASM/D03 package gates remain open |
 | [X01](doc/wasm-portability-roadmap.md#x01) | Produce validated DOS MZ using owned/permissive assembly/linking | Prototype ready; D03 for product package |
 | [X02](doc/wasm-portability-roadmap.md#x02) | Complete browser DOS compiler and existing CPU/DOS execution | X01, D03; P04 lifecycle contract |
 | [C01](doc/wasm-portability-roadmap.md#c01) | Explicit target/profile-aware portable C generation | Host/embedded-console API integrated through PR #29; later profiles and D03 package disposition remain |
@@ -335,14 +339,17 @@ PR #29 merged at `034700f7a772b030cf3cbc8b92a83458e01565cd` on exact tree `89c71
 
 A04a implementation PR #40 is integrated at `b9fa553c`, after its 16 actual
 selected jobs passed and its exact tree was verified. Its separately updated
-hosted evidence/tracker PR #41 remains ready, awaiting its two routine jobs.
+hosted evidence/tracker PR #41 integrated at `fac19bb8` after its two actual
+routine jobs passed. Main/master were verified at that commit before this
+continuation; live refs must still be re-read before integration.
 Active A03 #38/#39 retain their independent corpus/compiler work.
 
 [A04b implementation #42](https://github.com/CrispStrobe/cowgol/pull/42) is
-saved at `e7819c75`: an explicitly acquired, pinned uz80as 2.02 native oracle
-for Intel 8080 and overlapping Z80 encodings. The clean recovered local run
-passes 10 builder controls, 26 runner controls, 14 inventory controls, the
-existing 33/46 owned regressions and all 87 reviewed expectations (61 strict
+saved at `d397e9a5`, preserving integrated main and the earlier `e7819c75`
+implementation. Continuation review repaired hidden owned stdout errors and
+out-of-source/unmapped diagnostics in the public inventory. The clean saved
+revision passes 10 builder controls, 26 runner controls, 19 inventory controls
+and all 87 reviewed expectations (61 strict
 comparisons, 13 shared rejections, 12 characterizations, one unsupported
 witness). The separate 97-input public inventory records 69 whole-image
 matches after explicit directive/EOF/export adaptation and 28 diagnosed
@@ -350,10 +357,13 @@ rejections; all 96 owned program images match the retained compiler package.
 No new compiler-package build, guest execution or provider adoption is claimed.
 
 [Evidence #43](https://github.com/CrispStrobe/cowgol/pull/43) saves the complete
-4,103-file recovered archive and independent verification. Its
+historical 4,103-file recovered archive unchanged, plus a separate verified
+3,899-file continuation archive, pre-fix negative controls and scoped A03/A04
+compatibility evidence. Its
 [report](reports/a04b-uz80as-20261201/README.md) records source identities,
-limits, environment interruption, recovery and continuation gates. The final
-selected hosted jobs remain queued/pending; #42/#43 stay unmerged. A04b is
+limits, environment interruption, recovery and continuation gates. The earlier
+33/46 owned regression passes remain bound to `e7819c75`; they are not relabeled.
+The 18 selected actual hosted jobs for `d397e9a5` remain gates; #42/#43 stay unmerged. A04b is
 implemented and locally qualified, with hosted qualification still open.
 Companion private research repositories now have immutable-input survey
 baselines and private evidence; those observations are separate from A03

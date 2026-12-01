@@ -1,0 +1,460 @@
+{
+  "build": {
+    "builder": {
+      "path": "scripts/build-sjasmplus-oracle.py",
+      "sha256": "9618a24d9c8d2fac25bb58b81a8ad642a44633ff5215bcdff22a0e19465f0755"
+    },
+    "command": [
+      "/usr/bin/make",
+      "-j2",
+      "--no-print-directory",
+      "USE_LUA=0",
+      "USE_BUNDLED_LUA=0",
+      "KEEP_SYMBOLS=1",
+      "CXX=./.cowgol-toolchain/c++"
+    ],
+    "environment": {
+      "GIT_NO_REPLACE_OBJECTS": "1",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+      "SOURCE_DATE_EPOCH": "0",
+      "TZ": "UTC"
+    },
+    "host": {
+      "architecture": "x86_64",
+      "release": "6.18.64",
+      "system": "Linux"
+    },
+    "options": {
+      "KEEP_SYMBOLS": 1,
+      "USE_BUNDLED_LUA": 0,
+      "USE_LUA": 0
+    },
+    "toolBindings": {
+      ".cowgol-toolchain/c++": "/usr/bin/c++"
+    },
+    "toolchain": {
+      "cxx": {
+        "path": "/usr/bin/c++",
+        "realPath": "/usr/bin/x86_64-linux-gnu-g++-14",
+        "sha256": "6b3696e4dcb85e1c949c732a02befa50e3983ecf94ce7e8e58d9d503b954b79d",
+        "version": "c++ (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+      },
+      "make": {
+        "path": "/usr/bin/make",
+        "realPath": "/usr/bin/make",
+        "sha256": "8a229baf64671988cfb5af43ba3070c6ce7214cf32bcf96155115559d1466fa7",
+        "version": "GNU Make 4.4.1\nBuilt for x86_64-pc-linux-gnu\nCopyright (C) 1988-2023 Free Software Foundation, Inc.\nLicense GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law."
+      }
+    }
+  },
+  "executable": {
+    "path": "sjasmplus",
+    "sha256": "697892997e2c17a62f5b214820d8d2d5ccfb4282fdd9e62ac89a67a0188a9032",
+    "size": 462456,
+    "version": "1.24.1"
+  },
+  "kind": "cowgol-sjasmplus-native-oracle",
+  "noLuaProbe": {
+    "command": [
+      "/tmp/sjasmplus-oracle-build-uxxn5wbd/source/sjasmplus",
+      "--nologo",
+      "--color=off",
+      "--syntax=aFw",
+      "--raw=no-lua.bin",
+      "no-lua.asm"
+    ],
+    "expectedDiagnostic": "Unrecognized instruction: lua",
+    "status": 1
+  },
+  "payloads": [
+    {
+      "path": "LICENSE.md",
+      "sha256": "d8d8f9f81e4e5dc3712f97c5ae7636003253a574f3d978efc3efd365a2628e5a",
+      "size": 1476
+    },
+    {
+      "path": "NOTICE.txt",
+      "sha256": "25bb291856760b8fe83e93b3f8381280f2067ee8bd6bb830f50777e8e2d6d5b3",
+      "size": 578
+    },
+    {
+      "path": "build.stderr",
+      "sha256": "02c6efcdc4bee77944fe5dfdf3a0eccf52775c10dd471fa8274263792c4b741f",
+      "size": 737
+    },
+    {
+      "path": "build.stdout",
+      "sha256": "8128a6f5f03eacb4aaf4098471cc24d95fe19c1842c1a33971ddb3b49acb1205",
+      "size": 3317
+    },
+    {
+      "path": "no-lua.asm",
+      "sha256": "86f473136e4657a8e49cb756330c738cf6005d3ccabb91836637a62c18f36edd",
+      "size": 20
+    },
+    {
+      "path": "no-lua.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "no-lua.stderr",
+      "sha256": "44bdeb280084c2f4dadc687a2f95c69371f2792ab3106489bf86a6edae7571fe",
+      "size": 245
+    },
+    {
+      "path": "no-lua.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "sjasmplus",
+      "sha256": "697892997e2c17a62f5b214820d8d2d5ccfb4282fdd9e62ac89a67a0188a9032",
+      "size": 462456
+    },
+    {
+      "path": "sources.tar.gz",
+      "sha256": "62ac8346c58fada0170c706f49eddab72449e953440cad2c8c1120de3b6d73db",
+      "size": 181938
+    },
+    {
+      "path": "version.stderr",
+      "sha256": "6cf1af66b4136eb686b1cb8f306977cf4c4105497a114b5f197f5980ac57f4fc",
+      "size": 7
+    },
+    {
+      "path": "version.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "optional-native-z80-oracle",
+  "source": {
+    "commit": "ccc7c1747cead633fe82ae9a0922254683e5bc90",
+    "files": [
+      {
+        "gitBlob": "c94976b8f8f3401a54fbe4ffaadd4a4224d379ce",
+        "mode": "100644",
+        "path": "INSTALL.md",
+        "sha256": "c0c31db6e6120eed65994e0c4a7f4d86c6da054b52cee6036d95fc8b9ab69408",
+        "size": 7573
+      },
+      {
+        "gitBlob": "2658af00623aa8cf1170ab015d3472a778339b3d",
+        "mode": "100644",
+        "path": "LICENSE.md",
+        "sha256": "d8d8f9f81e4e5dc3712f97c5ae7636003253a574f3d978efc3efd365a2628e5a",
+        "size": 1476
+      },
+      {
+        "gitBlob": "516f7406d74a010d04136b81b4b5fd1ece57acf3",
+        "mode": "100644",
+        "path": "Makefile",
+        "sha256": "5bc0ab92123d847c71e0c5beb1b4ae8605fea42867c8abc9e8444f85c3ec08c8",
+        "size": 12331
+      },
+      {
+        "gitBlob": "4b1b4b2e0295ee6237c4dd4bd573a1791d27e013",
+        "mode": "100644",
+        "path": "crc32c/README.txt",
+        "sha256": "ed899b5ffaeda30fcc7cfd559b04824d2ce0cd945c615e7658eec9e48d24ecae",
+        "size": 353
+      },
+      {
+        "gitBlob": "2a86701b4d180dcd417eb5023fb05a6b29278ff6",
+        "mode": "100644",
+        "path": "crc32c/crc32c.cpp",
+        "sha256": "a618aede22bb51df90ea0116a5b58c40f1e1463e36a3df33d6bcb431c98051b7",
+        "size": 3022
+      },
+      {
+        "gitBlob": "2e44137dbe7c41e65723705c1277b37a06b88fa2",
+        "mode": "100644",
+        "path": "crc32c/crc32c.h",
+        "sha256": "bd9d77ae1bb43e3a10580d0965580711927f1ac9091f8f9f0939aed7ded45ece",
+        "size": 700
+      },
+      {
+        "gitBlob": "ff261e1a5649dde5f561932d9a8fb85e0faaaf56",
+        "mode": "100644",
+        "path": "sjasm/devices.cpp",
+        "sha256": "075d34eb5a4d8d1953e0ab05850d423fa36d7e17cbf9a05a0856356f879055a9",
+        "size": 22169
+      },
+      {
+        "gitBlob": "2656a89872613a688c68dee98ed00db7bf750920",
+        "mode": "100644",
+        "path": "sjasm/devices.h",
+        "sha256": "9521e6c811968dffd01e3d84a5060a251c2d8e969045dd8e35d4ee47e4093f68",
+        "size": 4017
+      },
+      {
+        "gitBlob": "ab063bf39c0412b2f6a9ac10202a5df625604a02",
+        "mode": "100644",
+        "path": "sjasm/directives.cpp",
+        "sha256": "d48fae333ca9716929fc13bf671d96ce6d1930b67e10f5fda68f10b2397bc4f0",
+        "size": 75391
+      },
+      {
+        "gitBlob": "1e4178f89e50b92a30a4bfb0ce9ada611835df1d",
+        "mode": "100644",
+        "path": "sjasm/directives.h",
+        "sha256": "cc3dc2a593a1bb38bd7e6c2f239d26932ef0830baa0159b978a21780e68e5912",
+        "size": 1178
+      },
+      {
+        "gitBlob": "d57120de45c6a092555509465f1a336a521d4ede",
+        "mode": "100644",
+        "path": "sjasm/io_cpc.cpp",
+        "sha256": "eb3b09da4c96b937de38206f73411c5f52f9970108c21554d2757571da435c59",
+        "size": 28857
+      },
+      {
+        "gitBlob": "15f9844663b5bec6a72e735c9979a381ad71c061",
+        "mode": "100644",
+        "path": "sjasm/io_cpc.h",
+        "sha256": "fc7b7d5150f3b60078348284c55c928c2fcc6faef9fcca9d22e5a79d0839d43b",
+        "size": 1093
+      },
+      {
+        "gitBlob": "6a27d3fc73a4a1e578e2993cdbac32dde092d336",
+        "mode": "100644",
+        "path": "sjasm/io_cpc_ldrs.h",
+        "sha256": "b56f81f3c3c370efb326232f5a28a44982d5dd218a91de12ed86d2f9dac0066c",
+        "size": 2470
+      },
+      {
+        "gitBlob": "87c4c482a5ca139481b9c7f048d812e0f451f22e",
+        "mode": "100644",
+        "path": "sjasm/io_err.cpp",
+        "sha256": "d770a44557084686a2571fd7930aaedfbffb8c472354a0316d56ba3ca285f725",
+        "size": 17903
+      },
+      {
+        "gitBlob": "cc618a0f689e6a15a5971e3ab2cfc7dda65ec7db",
+        "mode": "100644",
+        "path": "sjasm/io_err.h",
+        "sha256": "9b600bea5270bb7b8ec411a0bee83335627d60e24d4570f6763fb59e7290794c",
+        "size": 3411
+      },
+      {
+        "gitBlob": "33e3e1a608e17c1ed5695dc8ad73cb8cc367fc04",
+        "mode": "100644",
+        "path": "sjasm/io_nex.cpp",
+        "sha256": "e42e0f7aaedfcf0419d7db27cdd0afabc5eb718e6932056e490eb34125fecf14",
+        "size": 41934
+      },
+      {
+        "gitBlob": "4bbfd3fa6602dca9e60599f176bcc3403a22bb9d",
+        "mode": "100644",
+        "path": "sjasm/io_nex.h",
+        "sha256": "ec6b7da7b7e7b0f0f2ba80f74efb0fe2b97bcebbfa3b1537dc894d3788abe264",
+        "size": 1083
+      },
+      {
+        "gitBlob": "122903cee321d2680ae17b2d8277a57ee072c35b",
+        "mode": "100644",
+        "path": "sjasm/io_snapshots.cpp",
+        "sha256": "225f67dc6ac162c8649ff3e8bbd7d544a84792668dc4dec93dd641297bf53b09",
+        "size": 5177
+      },
+      {
+        "gitBlob": "8260c59665199b0cb0cb5fc4528e6fcb296bd321",
+        "mode": "100644",
+        "path": "sjasm/io_snapshots.h",
+        "sha256": "8846e2a2cde803b17da19c7cdfde099a295e6de4fb5e475d31fcbeb3a6b2e301",
+        "size": 1144
+      },
+      {
+        "gitBlob": "5ca66f26f3a668af27f0b0a3bb9ae882136ebe68",
+        "mode": "100644",
+        "path": "sjasm/io_tape.cpp",
+        "sha256": "bba5d0afe9799e1f74da79ddc2484a810fe9c6f4c912a6faf0f961278ebb0ca7",
+        "size": 13233
+      },
+      {
+        "gitBlob": "2d4c7d41efa81ed2f5c30c56940367b5fd5815dd",
+        "mode": "100644",
+        "path": "sjasm/io_tape.h",
+        "sha256": "82e3a9c8bb2af46dd95fd0f3ef222e83087ac5513d84afce973dca8feb894976",
+        "size": 1382
+      },
+      {
+        "gitBlob": "8a748c0dd254afde85a2801a7e2523819727e15e",
+        "mode": "100644",
+        "path": "sjasm/io_tape_ldrs.h",
+        "sha256": "0e46573ea7c9a5c467fb60a1b6eab980ac93780c3f91f68fecad91b689c53372",
+        "size": 18886
+      },
+      {
+        "gitBlob": "21f91db014269b195ecf76f3eb6dc03dd5d1028f",
+        "mode": "100644",
+        "path": "sjasm/io_trd.cpp",
+        "sha256": "c0d729ebfd4f02bb3c6eeb72b4a084852816d1eb89226e7fb2fefd9ae48820bf",
+        "size": 21408
+      },
+      {
+        "gitBlob": "2ee9cd59a8a68d880b5f9c40f8c6c512bd841f0b",
+        "mode": "100644",
+        "path": "sjasm/io_trd.h",
+        "sha256": "d97c2a84e0045e178e227ae9ce325db2c2a20e8f9c861a3bab4c582d9124c364",
+        "size": 2078
+      },
+      {
+        "gitBlob": "02e1ce36e6aa6778b955b19164c54cf972ebfb67",
+        "mode": "100644",
+        "path": "sjasm/io_tzx.cpp",
+        "sha256": "6b34f98c36199718ae2994bc3eed84371b3af7e537eb45b3ecc5bd07285f360a",
+        "size": 4006
+      },
+      {
+        "gitBlob": "61a4085631a9030017956d1c8a6623c6ececa498",
+        "mode": "100644",
+        "path": "sjasm/io_tzx.h",
+        "sha256": "fa524090266b646f47f6b56cc5b0f173cd31c5138da908d1b92b3a6f494191c4",
+        "size": 1641
+      },
+      {
+        "gitBlob": "f598e5c9feb171065da57a06a01b89eee52ff84b",
+        "mode": "100644",
+        "path": "sjasm/lua_sjasm.cpp",
+        "sha256": "ed340cbaf62e8b2dd21cd50d496200227dda97eb401564ad84513701dde97fc1",
+        "size": 23269
+      },
+      {
+        "gitBlob": "f971347088bf2cdbee42258890c7d1e47d9a0b26",
+        "mode": "100644",
+        "path": "sjasm/lua_sjasm.h",
+        "sha256": "f0d2bb1a5df134bf022753a793f37181e7ce36e3b43c56b407ea2e5d4b182228",
+        "size": 1176
+      },
+      {
+        "gitBlob": "cf3bc29cf9322def58feb267bb2ba190992d6713",
+        "mode": "100644",
+        "path": "sjasm/parser.cpp",
+        "sha256": "925becd3bf7556f14fbc645c4ad43a55ab704bdd54d40c4e63b3d61749dc4d6e",
+        "size": 44241
+      },
+      {
+        "gitBlob": "5bb8f1dfdc7af6a40df638a1d9335b304a366a0d",
+        "mode": "100644",
+        "path": "sjasm/parser.h",
+        "sha256": "4bfa40186cc9b19807edae217244d0b5305bf8ef007fbaa6faad98bad1bb9838",
+        "size": 2753
+      },
+      {
+        "gitBlob": "4c5c2f20eadd48e431dc9a4c51ac88e9a4f3faed",
+        "mode": "100644",
+        "path": "sjasm/reader.cpp",
+        "sha256": "2a40c27379e22539ec677732953e0af3e58b3ed7477f66cf3f189493fdfdfd37",
+        "size": 33345
+      },
+      {
+        "gitBlob": "099b8b35ab72b9e06a842f3d552320898bbaab2e",
+        "mode": "100644",
+        "path": "sjasm/reader.h",
+        "sha256": "9bac6ed1b7a56e7db3c2c5754bbbc5a2f2d28fe122fb6ee9f77671426d6afeab",
+        "size": 3966
+      },
+      {
+        "gitBlob": "b9da414a6fbe334767ff7f2d2bf71485e1686997",
+        "mode": "100644",
+        "path": "sjasm/relocate.cpp",
+        "sha256": "262e10e99632f23c425b19330cb2518b6b34ee751a731d5c1aabaaf98cf73db9",
+        "size": 6810
+      },
+      {
+        "gitBlob": "08bdd793a233e862676beb334445f243bb532d1f",
+        "mode": "100644",
+        "path": "sjasm/relocate.h",
+        "sha256": "d7ee7168d535ce6454bdff18d0c50c6bb1bbe8672ba9de2669a211e86bc95aba",
+        "size": 2238
+      },
+      {
+        "gitBlob": "d995ca19b01bebbb0131159d6388c23ba8bc8b67",
+        "mode": "100644",
+        "path": "sjasm/sjasm.cpp",
+        "sha256": "68123ffa0d9f16893e54c2b6aadc382541b81af1bd24222972396b06fe6b6d75",
+        "size": 34980
+      },
+      {
+        "gitBlob": "b47789b8fc47ff01bfb9a38a1a5a380f87a77448",
+        "mode": "100644",
+        "path": "sjasm/sjasm.h",
+        "sha256": "264837f6577ea6c707f3ead79485785bbaaeb38023e611f77fb81584d408734a",
+        "size": 7481
+      },
+      {
+        "gitBlob": "d28ff89bb1ee3629fe400c2dd69f8f699bb568d6",
+        "mode": "100644",
+        "path": "sjasm/sjdefs.h",
+        "sha256": "701af2de47741b9aad26355c5e839c13fba8a4f34d1c105f4073e547f41b67c6",
+        "size": 2911
+      },
+      {
+        "gitBlob": "71e6e25bf66d3c565dddfc3546c36af7b521ed86",
+        "mode": "100644",
+        "path": "sjasm/sjio.cpp",
+        "sha256": "dd83fb0da515f34cac172a109386bd3c03092b5efe8a4b13413f320565cd6359",
+        "size": 66835
+      },
+      {
+        "gitBlob": "eefc35d4c714a40e0250071dae721d3d154a83b7",
+        "mode": "100644",
+        "path": "sjasm/sjio.h",
+        "sha256": "edd721ce9d4b72d08339fe181a9f216251ea61e530ba61555cc8fb39515c9b77",
+        "size": 6683
+      },
+      {
+        "gitBlob": "9161f5cb7b35b45bde0308394802385177fb88b3",
+        "mode": "100644",
+        "path": "sjasm/support.cpp",
+        "sha256": "0cc3c9a7b24bb8b22bb606177e0ee0e86a5a07685292f771a02281a54af8dde0",
+        "size": 7183
+      },
+      {
+        "gitBlob": "89ed16de614645108307475768d281316112fc5e",
+        "mode": "100644",
+        "path": "sjasm/support.h",
+        "sha256": "2a8866718eaaac6c1cc5a115acd52b2dc68adfbab97b6a1c9b45781e51fefa30",
+        "size": 3470
+      },
+      {
+        "gitBlob": "043f93d32ec6847095b1fc3cad9624a7cccdc2d7",
+        "mode": "100644",
+        "path": "sjasm/tables.cpp",
+        "sha256": "fe8c8c346144a14a4d606dbf161b6677419ca25a2dc4c0576c6427c9b99fea11",
+        "size": 56294
+      },
+      {
+        "gitBlob": "dcae6c418a89f26c4c6a3b01825e62d4a1ec7a7f",
+        "mode": "100644",
+        "path": "sjasm/tables.h",
+        "sha256": "6e44e2b2ba4effc5fd626ef220c3ad815a417b19f377f6140a840bc3954703b5",
+        "size": 12220
+      },
+      {
+        "gitBlob": "3a5d4e92d38054d7f9a9e64d0dd24f1d04fae39c",
+        "mode": "100644",
+        "path": "sjasm/z80.cpp",
+        "sha256": "d5ed59f98fd1bb480e8582e1e7f806f09a3c09c0e2f07aefc258d523ddd577b6",
+        "size": 77180
+      },
+      {
+        "gitBlob": "4955a4f18fea14440ab09a4870b200c349a1edf2",
+        "mode": "100644",
+        "path": "sjasm/z80.h",
+        "sha256": "e3ee64014f5192b00027ab7a90cddf5f0f51fff435ca0cce5378cf8f35ca2828",
+        "size": 1112
+      }
+    ],
+    "manifestHashFormat": "sha256 of UTF-8 compact sorted-key JSON files array; no newline",
+    "manifestSha256": "449d84c2f9a9e4dbd0aef7f1c4fbc93d1be8e3a9ea0a107d939e970c79904884",
+    "repository": "https://github.com/z00m128/sjasmplus",
+    "scope": "verified Makefile, sjasm, crc32c and project build/license documentation",
+    "tree": "8ba3343ee82974d158825d06d0a6f36ee8fa3e31"
+  }
+}

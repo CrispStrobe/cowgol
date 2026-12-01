@@ -132,22 +132,43 @@ def assemble(source, binary, kind, cpu, directory, *, origin, cpm=False, mapping
     stdout = (directory / "stdout.log").read_text(errors="replace")
     stderr = (directory / "stderr.log").read_text(errors="replace")
     logs = stdout + stderr
+    source_line_count = len(source.splitlines())
+    original_line_count = len(original.splitlines()) if original is not None else None
+
+    def original_line(number):
+        if not 1 <= number <= source_line_count:
+            return None
+        if mapping is None:
+            return number
+        if number > len(mapping):
+            return None
+        mapped = mapping[number - 1]
+        if (type(mapped) is not int or mapped < 1
+                or original_line_count is not None and mapped > original_line_count):
+            return None
+        return mapped
+
     located = [{"line": int(line), "message": message,
-                "originalLine": (mapping[int(line) - 1] if mapping and 1 <= int(line) <= len(mapping) else
-                                 int(line) if not mapping else None)}
+                "originalLine": original_line(int(line))}
                for line, message in re.findall(r"program\.asm:(\d+):\s+([^\n]+)", logs)]
     errors = [entry for entry in located if not entry["message"].lower().startswith("warning:")]
     if kind == "owned":
         errors = [entry for entry in errors if entry["message"].lower().startswith("error")]
+    source_errors = [entry for entry in errors if entry["originalLine"] is not None]
+    progress = (r"Pass [12] completed\." if kind == "reference" else
+                r"(?:CP/M Assembler \(C\) 2020 David Given; \d+kB free|"
+                r"Cowgol Z80 Assembler, derived from \(C\) 2020 David Given; \d+kB free|"
+                r"Pass \d+|Finished with \d+kB free)")
     result = {"process": process, "source": {"size": len(source), "sha256": Q.sha256(source)},
               "locatedDiagnostics": located, "layoutValid": False}
     code = process["returncode"]
     if process["termination"] or code < 0:
         result["status"] = "infrastructure-failure"
     elif code != 0:
-        result["status"] = "rejected" if code == 1 and errors else "unexpected-tool-failure"
-    elif stderr.strip() or errors or (kind == "reference" and any(
-            not re.fullmatch(r"Pass [12] completed\.", line) for line in stdout.splitlines() if line)):
+        result["status"] = ("rejected" if code == 1 and source_errors
+                            and len(source_errors) == len(errors) else "unexpected-tool-failure")
+    elif stderr.strip() or errors or any(
+            not re.fullmatch(progress, line) for line in stdout.splitlines() if line):
         result["status"] = "unexpected-diagnostic-with-zero-exit"
     else:
         try:

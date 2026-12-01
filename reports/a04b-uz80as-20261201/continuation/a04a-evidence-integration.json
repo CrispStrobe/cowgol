@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-01T20:10:24.703255+00:00",
+  "pr": 41,
+  "source": {
+    "head": "d639240da41fd30d2809440645780901a7b2c123",
+    "testedCheckout": "1ca76783fd0478c1685cbb1c329de04a3f1bc4df",
+    "merged": "fac19bb8b3764a73710ee8bad70bc99a98dc995c"
+  },
+  "trees": {
+    "head": "44c07e3ee9a6be8a55806283d1661bee517da727",
+    "testedCheckout": "44c07e3ee9a6be8a55806283d1661bee517da727",
+    "merged": "44c07e3ee9a6be8a55806283d1661bee517da727"
+  },
+  "identicalTestedAndMergedTree": true,
+  "actualSuccessfulJobs": [
+    {
+      "run": 46717363293,
+      "job": 142893045873,
+      "name": "build-linux"
+    },
+    {
+      "run": 46717363337,
+      "job": 142893056413,
+      "name": "cgen-host"
+    }
+  ],
+  "mergeUsedExpectedHead": "d639240da41fd30d2809440645780901a7b2c123",
+  "masterUpdate": {
+    "previous": "b9fa553cca271897ae490cf933adf677ad5ad939",
+    "new": "fac19bb8b3764a73710ee8bad70bc99a98dc995c",
+    "freshAncestryChecked": true,
+    "force": false,
+    "expectedPreviousShaChecked": true
+  },
+  "verifiedFetchedRefs": {
+    "main": "fac19bb8b3764a73710ee8bad70bc99a98dc995c",
+    "master": "fac19bb8b3764a73710ee8bad70bc99a98dc995c"
+  },
+  "producerRelabelled": false
+}

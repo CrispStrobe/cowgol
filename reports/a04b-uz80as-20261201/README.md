@@ -1,10 +1,16 @@
 # A04b: optional native uz80as oracle and public source inventory
 
-**Local qualification passed from the clean published `e7819c75` revision.
+**Local qualification passed from the clean published repair `d397e9a5`.
 Hosted qualification remains pending; A04b is not merged or a production
 provider.** [Implementation PR #42](https://github.com/CrispStrobe/cowgol/pull/42)
 and [evidence PR #43](https://github.com/CrispStrobe/cowgol/pull/43) keep their
 separate source and evidence identities.
+
+The [continuation report](continuation/README.md) records the integrated
+A04a evidence, 112-branch reconciliation, two reproduced inventory defects,
+five new controls, clean repair qualification and scoped A03/A04 comparisons.
+Its 3,899-file repair archive is separate from the unchanged 4,103-file
+`e7819c75` archive documented below. Earlier receipts are not relabeled.
 
 ## Reconciliation before this increment
 
@@ -17,8 +23,9 @@ verified. [PR #40](https://github.com/CrispStrobe/cowgol/pull/40) then merged
 at `b9fa553cca271897ae490cf933adf677ad5ad939`, whose tree is the exact
 qualified `a6225c12778a1322bfb8bb2fc6bacb43a61278cf`. Master was advanced to
 the same commit. Its evidence is saved in
-[PR #41](https://github.com/CrispStrobe/cowgol/pull/41) at `d639240d`; that
-ready PR still awaits its own two routine jobs.
+[PR #41](https://github.com/CrispStrobe/cowgol/pull/41) at `d639240d`. That
+evidence subsequently integrated at `fac19bb8` after its two actual routine
+jobs passed on the exact resulting tree; the continuation preserves that proof.
 
 Active [A03 #38](https://github.com/CrispStrobe/cowgol/pull/38) and
 [compatibility #39](https://github.com/CrispStrobe/cowgol/pull/39) retain
@@ -30,7 +37,7 @@ scope. Historical branches were retained. This catalog is not a claim that
 every historical branch was semantically requalified; the earlier local
 ancestry/path audit was not restored after the execution environment reset.
 
-## Implementation saved in six checkpoints
+## Implementation checkpoints
 
 | Checkpoint | Saved change |
 | --- | --- |
@@ -40,6 +47,7 @@ ancestry/path audit was not restored after the execution environment reset.
 | `5e91371f` | Separate unchanged/derived public compiler-output inventory and 14 controls |
 | `54b69a0f` | Reviewed diagnostic locations, complete raw metadata validation and stdout-error rejection |
 | `e7819c75` | Full public inventory and raw artifact retention in both selected hosted jobs |
+| `d397e9a5` | Reconcile integrated A04a evidence; reject hidden owned stdout errors and all invalid original-line mappings; five additional inventory controls |
 
 The [usage guide](../../doc/uz80as-oracle.md) gives the build and comparison
 commands. uz80as 2.02 is acquired explicitly at
@@ -190,7 +198,7 @@ source and test logs. Earlier observed outcomes are only historical context;
 this archive does not claim to reconstruct or independently verify their raw
 logs. No source edit from the published checkpoints was lost.
 
-## Hosted state and continuation gates
+## Historical hosted snapshot and current continuation gates
 
 [The selected Linux/macOS oracle run](https://github.com/CrispStrobe/cowgol/actions/runs/46723023353)
 now runs both pinned native oracles and, in each uz80as job, the full public
@@ -199,17 +207,20 @@ inventory/qualification results, logs, the native reference package and both
 owned executables. Static review verified the wiring and retained package
 path; hosted execution is separate.
 
-The [saved status snapshot](hosted-status.json) records six selected workflows,
+The historical [saved status snapshot](hosted-status.json) records six selected workflows,
 11 created actual jobs still queued, zero completed successes, and 12 skipped
 placeholders. More dependent jobs can be created later. This is not a claim
 that 11 is the eventual full qualification job count, and skips are not passes.
+The current repaired source is `d397e9a5`; its complete selected contract is
+18 actual jobs across six workflows. See the [current continuation](continuation/README.md).
 
-1. Obtain every selected result for `e7819c75`, inspect failures and verify
+1. Obtain every selected result for `d397e9a5`, inspect failures and verify
    actual hosted archives and producer/merge-tree identities.
 2. Reconcile any subsequent main changes, especially A03 #39; changes to owned
    assembler source require fresh combined-tree evidence.
 3. Integrate #42 only after its complete gates pass. Retarget #43 to main and
-   apply its own checks, reconciling the separate A04a tracker update in #41.
+   apply its own checks. The separate A04a tracker update in #41 is already
+   integrated and preserved by the current implementation/evidence branches.
    Keep main/master synchronized after qualified integration.
 4. Continue research with explicit dialect/build-context cohorts in the
    companion private repositories. Those sources, diagnostics and archives

@@ -37,6 +37,16 @@ class InventoryTests(unittest.TestCase):
                 "Path('program.exp').write_bytes(b'')\n"
                 f"sys.stderr.write({stderr!r})\n")
 
+    def owned_positive(self, cpu):
+        metadata = {"schemaVersion": 1, "architecture": cpu, "origin": 256,
+                    "imageEnd": 257, "imageSize": 1, "initialSP": None,
+                    "symbols": {"TOP": None, "WS": None, "LOMEM": None},
+                    "stackBytes": None, "workspaceBytes": None}
+        return ("from pathlib import Path\n"
+                "Path('program.bin').write_bytes(b'\\0')\n"
+                "Path('program.lst').write_text('2: 0100: 00 nop\\n')\n"
+                f"Path('program.json').write_text({json.dumps(metadata)!r})\n")
+
     def test_cohort_keeps_z80_inline_inputs_out_of_the_8080_cohort(self):
         cohort = V.public_cohort()
         self.assertEqual(len(cohort), len({row["id"] for row in cohort}))
@@ -88,6 +98,41 @@ class InventoryTests(unittest.TestCase):
         self.assertEqual(result["status"], "rejected")
         self.assertEqual(result["locatedDiagnostics"][0]["originalLine"], 7)
 
+    def test_out_of_source_diagnostics_are_not_diagnosed_rejections(self):
+        source = b"\t.org 100h\n\tnop\n\t.end\n"
+        for kind in ("owned", "reference"):
+            for number in (0, 4, 9999):
+                for mapped in (False, True):
+                    with self.subTest(kind=kind, line=number, mapped=mapped):
+                        body = f"print('program.asm:{number}: error: invalid operand')\nraise SystemExit(1)\n"
+                        result = V.assemble(source, self.executable(body), kind, "i8080",
+                            self.root / f"{kind}-{number}-{mapped}", origin=0x100,
+                            mapping=[1, 2, 3] if mapped else None, original=source)
+                        self.assertEqual(result["status"], "unexpected-tool-failure")
+                        self.assertIsNone(result["locatedDiagnostics"][0]["originalLine"])
+
+    def test_unmapped_or_invalid_original_lines_are_not_source_rejections(self):
+        source = b"\t.org 100h\n\tnop\n\t.end\n"
+        body = "print('program.asm:2: syntax error')\nraise SystemExit(1)\n"
+        for index, mapping in enumerate(([], [1], [1, None, 3], [1, True, 3],
+                                        [1, 0, 3], [1, -1, 3], [1, 4, 3])):
+            with self.subTest(mapping=mapping):
+                result = V.assemble(source, self.executable(body), "reference", "i8080",
+                    self.root / f"map-{index}", origin=0x100, mapping=mapping, original=source)
+                self.assertEqual(result["status"], "unexpected-tool-failure")
+                self.assertIsNone(result["locatedDiagnostics"][0]["originalLine"])
+
+    def test_valid_source_error_does_not_hide_an_out_of_source_error(self):
+        source = b"\t.org 100h\n\tnop\n\t.end\n"
+        body = ("print('program.asm:2: error: invalid operand')\n"
+                "print('program.asm:9999: error: output failed')\nraise SystemExit(1)\n")
+        for kind in ("owned", "reference"):
+            with self.subTest(kind=kind):
+                result = V.assemble(source, self.executable(body), kind, "i8080",
+                    self.root / kind, origin=0x100, mapping=[1, 2, 3], original=source)
+                self.assertEqual(result["status"], "unexpected-tool-failure")
+                self.assertEqual([entry["originalLine"] for entry in result["locatedDiagnostics"]], [2, None])
+
     def test_zero_exit_with_missing_output_is_not_assembled(self):
         result = self.attempt("pass\n")
         self.assertEqual(result["status"], "missing-or-unsafe-output")
@@ -102,6 +147,27 @@ class InventoryTests(unittest.TestCase):
         result = self.attempt(self.positive(stderr="uz80as: error closing output\n"))
         self.assertEqual(result["status"], "unexpected-diagnostic-with-zero-exit")
         self.assertFalse(result["layoutValid"])
+
+    def test_owned_stdout_errors_fail_despite_complete_valid_outputs(self):
+        for cpu in ("i8080", "z80"):
+            with self.subTest(cpu=cpu):
+                body = self.owned_positive(cpu) + "print('error: output flush failed')\n"
+                result = V.assemble(b"\torg 100h\n\tnop\n\tend\n", self.executable(body),
+                    "owned", cpu, self.root / cpu, origin=0x100)
+                self.assertEqual(result["status"], "unexpected-diagnostic-with-zero-exit")
+                self.assertFalse(result["layoutValid"])
+
+    def test_owned_progress_is_retained_and_complete_outputs_still_validate(self):
+        for cpu, banner in (("i8080", "CP/M Assembler (C) 2020 David Given; 100kB free"),
+                ("z80", "Cowgol Z80 Assembler, derived from (C) 2020 David Given; 100kB free")):
+            with self.subTest(cpu=cpu):
+                progress = banner + "\nPass 1\nPass 2\nFinished with 99kB free\n"
+                body = self.owned_positive(cpu) + f"print({progress!r}, end='')\n"
+                result = V.assemble(b"\torg 100h\n\tnop\n\tend\n", self.executable(body),
+                    "owned", cpu, self.root / cpu, origin=0x100)
+                self.assertEqual(result["status"], "assembled")
+                self.assertTrue(result["layoutValid"])
+                self.assertEqual((self.root / cpu / "stdout.log").read_text(), progress)
 
     def test_reference_pass_progress_is_retained_as_information(self):
         result = self.attempt(self.positive() + "print('Pass 1 completed.\\nPass 2 completed.')\n")

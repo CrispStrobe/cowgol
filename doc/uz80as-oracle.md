@@ -159,6 +159,11 @@ Every process has a finite deadline, and prior result paths are refused.
 
 The inventory records successful byte comparisons, diagnosed source
 rejections, byte/layout disagreements and infrastructure failures separately.
+Only declared assembler progress is accepted on stdout after a zero exit;
+unexpected output fails even when complete bytes and layout are present.
+A diagnosed source rejection requires every nonwarning error to address an
+actual input line with a valid original-line mapping. Out-of-range or unmapped
+errors remain tool failures, including when mixed with a valid source error.
 Its completion status means the requested observations were recorded, not
 that the reference is a production provider. Compiler-generated evidence
 and a raw private-corpus survey must retain their own input, producer and

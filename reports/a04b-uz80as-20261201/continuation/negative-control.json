@@ -1,0 +1,62 @@
+{
+  "checkout": {
+    "commit": "e7819c75222d32002da795350b43319e6ff92612",
+    "dirty": true,
+    "modifiedFiles": [
+      "tests/assembler-oracles/test_uz80as_inventory.py"
+    ],
+    "path": "/tmp/cowgol-a04b-negative-control-0dcc555f/checkout",
+    "statusPorcelain": " M tests/assembler-oracles/test_uz80as_inventory.py\n",
+    "tree": "8a9076d5a2835a3c74fa44488a27e8fc6f87b387"
+  },
+  "currentTestSource": {
+    "commit": "d397e9a55eb55f413cf50b084900da8ae9d78c2a",
+    "tree": "789299f706740a1125c55f90a3d628e4dc8d1b9e"
+  },
+  "execution": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "tests/assembler-oracles/test_uz80as_inventory.py",
+      "-v"
+    ],
+    "cwd": "/tmp/cowgol-a04b-negative-control-0dcc555f/checkout",
+    "expectedFailedTests": [
+      "test_out_of_source_diagnostics_are_not_diagnosed_rejections",
+      "test_owned_stdout_errors_fail_despite_complete_valid_outputs",
+      "test_unmapped_or_invalid_original_lines_are_not_source_rejections",
+      "test_valid_source_error_does_not_hide_an_out_of_source_error"
+    ],
+    "failedTests": [
+      "test_out_of_source_diagnostics_are_not_diagnosed_rejections",
+      "test_owned_stdout_errors_fail_despite_complete_valid_outputs",
+      "test_unmapped_or_invalid_original_lines_are_not_source_rejections",
+      "test_valid_source_error_does_not_hide_an_out_of_source_error"
+    ],
+    "failureCount": 23,
+    "log": {
+      "path": "test.log",
+      "sha256": "c192cc072b3ed724227ff1c62fe94094827186b82c52b009181de754ef2a5860",
+      "size": 23843
+    },
+    "returncode": 1,
+    "testsRun": 19
+  },
+  "kind": "a04b-inventory-pre-fix-negative-control",
+  "negativeControlPassed": true,
+  "observedAt": "2026-12-01T20:05:53.571604+00:00",
+  "schemaVersion": 1,
+  "source": {
+    "gitBlob": "cfccd4b554601ea10fa43782c1a9b8a210c068f1",
+    "path": "tests/assembler-oracles/inventory_uz80as.py",
+    "sha256": "9a11c8590ad7c668c489bf3ac74ca25dc3428605ec6a5f8e641ae53f5e194bf6",
+    "size": 20781,
+    "unchangedFromBaseline": true
+  },
+  "test": {
+    "gitBlob": "b719fdb93ac3d32d9a84703bd4b7dfc767c7aece",
+    "matchesCurrentPublishedTest": true,
+    "path": "tests/assembler-oracles/test_uz80as_inventory.py",
+    "sha256": "5090041b10c6deb6672cf904f051767c3bf8e1ff98f7b3f4bdfafcbac27ce6bc",
+    "size": 11890
+  }
+}

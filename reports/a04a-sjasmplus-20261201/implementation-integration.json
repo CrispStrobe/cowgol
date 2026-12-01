@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-01 18:35:53 UTC",
+  "repository": "CrispStrobe/cowgol",
+  "scope": "A04a optional native SjASMPlus oracle implementation; evidence/tracker integration separate",
+  "pullRequest": 40,
+  "head": "c82bb3edb4f0501a738ad34c23b6eaf1b3e5534d",
+  "qualifiedTree": "a6225c12778a1322bfb8bb2fc6bacb43a61278cf",
+  "localProducer": "c82bb3edb4f0501a738ad34c23b6eaf1b3e5534d",
+  "hostedProducer": "f32f8e98cf628d0a05a4991b1ab8522ceb742224",
+  "merge": {
+    "sha": "b9fa553cca271897ae490cf933adf677ad5ad939",
+    "tree": "a6225c12778a1322bfb8bb2fc6bacb43a61278cf",
+    "parents": [
+      "d371255e5611e4ab4b0c34a2023e4f4f9d296740",
+      "c82bb3edb4f0501a738ad34c23b6eaf1b3e5534d"
+    ],
+    "mergedAt": "2026-12-01T18:34:18Z",
+    "merged": true
+  },
+  "treeExactlyPreserved": true,
+  "refs": {
+    "main": "b9fa553cca271897ae490cf933adf677ad5ad939",
+    "master": "b9fa553cca271897ae490cf933adf677ad5ad939"
+  },
+  "gates": {
+    "workflows": 6,
+    "actualSuccessfulJobs": 16,
+    "skippedPlaceholdersNotPasses": 12,
+    "snapshot": "hosted-gates.json",
+    "artifactVerification": "hosted-artifact-verification.json"
+  },
+  "evidencePR": {
+    "number": 41,
+    "headAtRetarget": "9df7ab8f9d8599dbee9e5706e47602915921be00",
+    "base": "main",
+    "integration": "pending applicable routine checks for the evidence/tracker changes"
+  },
+  "exclusions": [
+    "A04b uz80as oracle",
+    "alternative production providers",
+    "WASM oracle qualification",
+    "private corpus or application adoption",
+    "zmac removal and D01-D03 distribution closure"
+  ]
+}
