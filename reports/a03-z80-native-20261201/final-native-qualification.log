@@ -1,0 +1,63 @@
+PASS addsub-16bit
+PASS addsub-32bit
+PASS addsub-8bit
+PASS atoi
+PASS arrayinitialisers
+PASS case
+PASS case-boundaries
+PASS casts
+PASS conditionals
+PASS divrem-16bit-s
+PASS divrem-16bit-u
+PASS divrem-32bit-s
+PASS divrem-32bit-u
+PASS divrem-8bit-s
+PASS divrem-8bit-u
+PASS fileio
+PASS folding
+PASS forwards
+PASS inputparams
+PASS interfaces
+PASS itoa
+PASS logic-16bit
+PASS logic-32bit
+PASS logic-8bit
+PASS loops
+PASS lvalues
+PASS malloc
+PASS mul-16bit-s
+PASS mul-16bit-u
+PASS mul-32bit-s
+PASS mul-32bit-u
+PASS mul-8bit-s
+PASS mul-8bit-u
+PASS nested-calls
+PASS null
+PASS outputparams
+PASS pointers
+PASS rangetypes
+PASS recordinitialisers
+PASS records
+PASS regalloc
+PASS regcache
+PASS shifts-16bit
+PASS shifts-32bit
+PASS shifts-8bit
+PASS unions
+PASS unsigned-dword
+PASS indexed-long
+PASS bios
+{
+  "receipt": "/workspace/scratch/a043d7997e64/cowgol/.obj/cowasmz80-qualification-ecdcadd9/receipt.json",
+  "passed": true,
+  "summary": {
+    "nativeFixtures": 46,
+    "contexts": 2,
+    "biosCases": 1,
+    "extraAssemblies": 0,
+    "passed": 49,
+    "failed": 0,
+    "skipped": 0,
+    "executions": 96
+  }
+}

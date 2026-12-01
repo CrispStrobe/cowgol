@@ -1,0 +1,67 @@
+{
+  "scope": "real cgen FCB read/update/create mode behavior on Linux",
+  "commands": [
+    {
+      "label": "compile",
+      "args": [
+        "python3",
+        "/workspace/scratch/a043d7997e64/cowgol/scripts/compile.py",
+        "/workspace/scratch/a043d7997e64/cowgol/.obj/a03-portable-open/modes.cow",
+        "-o",
+        "/workspace/scratch/a043d7997e64/cowgol/.obj/a03-portable-open/modes"
+      ],
+      "cwd": "/workspace/scratch/a043d7997e64/cowgol",
+      "returncode": 0
+    },
+    {
+      "label": "run",
+      "args": [
+        "/workspace/scratch/a043d7997e64/cowgol/.obj/a03-portable-open/modes"
+      ],
+      "cwd": "/workspace/scratch/a043d7997e64/cowgol/.obj/a03-portable-open/modes-data",
+      "returncode": 0
+    }
+  ],
+  "sourceSha256": "280b3c6d57d66bbab282c788eb4cb757d34e8e50deb54f780305af11b528a8c9",
+  "runtimeSha256": "f435dddf802330571e8ce39a32523470928d630596951313b126eae2bfa71a58",
+  "binarySha256": "cab90bd71444a7b0371318d1e9d452ac37f1ae9b64266db7ec99578f03ada948",
+  "results": {
+    "read.bin": {
+      "actualHex": "616263646566",
+      "expectedHex": "616263646566",
+      "pass": true
+    },
+    "update.bin": {
+      "actualHex": "5a6263646566",
+      "expectedHex": "5a6263646566",
+      "pass": true
+    },
+    "new.bin": {
+      "actualHex": "71",
+      "expectedHex": "71",
+      "pass": true
+    },
+    "short.bin": {
+      "actualHex": "2a",
+      "expectedHex": "2a",
+      "pass": true
+    },
+    "empty.bin": {
+      "actualHex": "",
+      "expectedHex": "",
+      "pass": true
+    },
+    "no-read.bin": {
+      "exists": false,
+      "expectedExists": false,
+      "pass": true
+    },
+    "no-up.bin": {
+      "exists": false,
+      "expectedExists": false,
+      "pass": true
+    }
+  },
+  "stdout": "PASS read existing and reject missing\nPASS update existing and reject missing\nPASS create, truncate shorter and truncate empty\n",
+  "passed": true
+}

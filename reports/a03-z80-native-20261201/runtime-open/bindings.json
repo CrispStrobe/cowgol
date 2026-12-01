@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "publishedImplementationCommit": "ecdcadd904520ecba9b27a83e265b814f5ee9bc1",
+  "publishedImplementationTree": "43ea5dfe048a56f711537aba3cf7d491603e543a",
+  "runtimeSha256": "f435dddf802330571e8ce39a32523470928d630596951313b126eae2bfa71a58",
+  "fixedPointOriginalProducer": {
+    "sourceCommit": "49f6d6063ebf8a6a734c99c449d272893ea89633",
+    "sourceTree": "4eab8a2ee4fbba4c3ee3d725928601c796812cfb",
+    "sourceDirty": true
+  },
+  "bootstrapRows": [
+    {
+      "published": "bootstrap/cowfe-cgen.bootstrap.c",
+      "sha256": "910df1196d40718113575d05a71cc4f3627d0d4f9b078935220960f05a757da8",
+      "equalsRecordedFixedPointCandidate": true
+    },
+    {
+      "published": "bootstrap/cowbe-cgen.bootstrap.c",
+      "sha256": "4050d9164284019ebd3c427fa38905bb6fd900e67914e16eb364a7ef5850672e",
+      "equalsRecordedFixedPointCandidate": true
+    },
+    {
+      "published": "bootstrap/cowlink-cgen.bootstrap.c",
+      "sha256": "24b474794a26aaa2605b6426bb9661c68d5ebdc928462a8f15900770327a0332",
+      "equalsRecordedFixedPointCandidate": true
+    },
+    {
+      "published": "bootstrap/cowwrap.bootstrap.c",
+      "sha256": "e4cc7fffb8ba9df68511a821c1a6ad9ae72b58b04d38993649122aa0df9d1aff",
+      "equalsRecordedFixedPointCandidate": true
+    }
+  ],
+  "runtimeModeCases": 7,
+  "runtimeModesHost": "Linux x86_64",
+  "note": "Original receipts retain their precommit producer state. These bindings verify the recorded repaired runtime and four regenerated bootstrap bytes against the later committed ecdcadd9 source; they do not relabel the original runs or claim macOS runtime-mode execution.",
+  "files": {
+    "before.json": {
+      "size": 516,
+      "sha256": "7465a5bf9e4ced106c1d1f7b26933383a32d3512ec6810556f5d8756d0fa1fdb"
+    },
+    "first-candidates.log": {
+      "size": 3702,
+      "sha256": "74c877e004c51768a25c10e3eaa69cfe62b04f6808f64702c555b70230902958"
+    },
+    "fixed-point-candidates.log": {
+      "size": 4118,
+      "sha256": "e84249f5e2fad43cfda7f98d21d43265921e9213c58d4b99d7fe3a574a37f005"
+    },
+    "fixed-point.json": {
+      "size": 1576,
+      "sha256": "dbb36fcc9406c985bdd1203fe31350f97d40ca4954a1035ce1c5ff25588aaeba"
+    },
+    "modes-compile.stderr": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "modes-compile.stdout": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "modes-data/empty.bin": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "modes-data/new.bin": {
+      "size": 1,
+      "sha256": "8e35c2cd3bf6641bdb0e2050b76932cbb2e6034a0ddacc1d9bea82a6ba57f7cf"
+    },
+    "modes-data/read.bin": {
+      "size": 6,
+      "sha256": "bef57ec7f53a6d40beb640a780a639c83bc29ac8a9816f1fc6c5c6dcd93c4721"
+    },
+    "modes-data/short.bin": {
+      "size": 1,
+      "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+    },
+    "modes-data/update.bin": {
+      "size": 6,
+      "sha256": "7d78014622b580e92670da2d0698c6f8d025c75a0821957e6cff46887e9a5359"
+    },
+    "modes-qualification.json": {
+      "size": 1907,
+      "sha256": "9080bcb260b53f128ae2b2ea4c922a2bf8194c5d7d557dd55ea84165d6f1e964"
+    },
+    "modes-run.stderr": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "modes-run.stdout": {
+      "size": 127,
+      "sha256": "879f976726f6181aea749e742f2cd3ff0fa425d305e547eac54f92ac5056a599"
+    },
+    "modes.cow": {
+      "size": 1453,
+      "sha256": "280b3c6d57d66bbab282c788eb4cb757d34e8e50deb54f780305af11b528a8c9"
+    },
+    "native-rebuild.log": {
+      "size": 2579,
+      "sha256": "4093ec48dc5226bde70820b180c9867b2566980badd7c2ad536e7c0dab39f969"
+    }
+  }
+}

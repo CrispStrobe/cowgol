@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "implementationCommit": "ecdcadd904520ecba9b27a83e265b814f5ee9bc1",
+  "implementationTree": "43ea5dfe048a56f711537aba3cf7d491603e543a",
+  "assemblerSourceSha256": "abdd7d1cab7a06dc8f99682e36e78de661d3b2c2795a23689ad64b5f9a87b564",
+  "focusedTests": {
+    "bootstrap": 46,
+    "freshNative": 46,
+    "existing8080": 33
+  },
+  "nativeQualification": {
+    "nativeFixtures": 46,
+    "contexts": 2,
+    "biosCases": 1,
+    "extraAssemblies": 0,
+    "passed": 49,
+    "failed": 0,
+    "skipped": 0,
+    "executions": 96
+  },
+  "guestHostedCases": 6,
+  "guestHostedStatus": "passed",
+  "oracleAdversarialControls": 18,
+  "familyImages": 44,
+  "familyOwnedComparisons": 4,
+  "familyMinimumRemainingBytesAfterAllocatorHeader": 14259,
+  "productionAdoption": "open",
+  "portableZ80Package": "open",
+  "applicationConsumerAdoption": "open",
+  "physicalHardware": "not tested",
+  "runtimeOpenModes": {
+    "host": "Linux x86_64",
+    "casesPassed": 7,
+    "runtimeSha256": "f435dddf802330571e8ce39a32523470928d630596951313b126eae2bfa71a58",
+    "receipt": "runtime-open/modes-qualification.json"
+  },
+  "bootstrapFixedPoint": {
+    "files": 4,
+    "passed": true,
+    "receipt": "runtime-open/fixed-point.json",
+    "committedSourceBindings": "runtime-open/bindings.json",
+    "originalProducerDirty": true
+  },
+  "familySourceProducer": "d6ab9bdfc61c12b825a333a31bbc1ed9f3fa60b5",
+  "hostedCi": {
+    "status": "pending",
+    "sourceCommit": "ecdcadd904520ecba9b27a83e265b814f5ee9bc1",
+    "knownRunId": 46626524621,
+    "note": "The repaired-head native Linux and macOS jobs pass. Each macOS suite explicitly skips two Linux-only fault injection tests. Other required workflows remain pending; no integration is claimed.",
+    "capturedAt": "2026-12-01T10:37:11.384Z",
+    "snapshot": "hosted-ci.json",
+    "jobCounts": {
+      "success": 13,
+      "queued": 15,
+      "skipped": 2,
+      "in_progress": 1
+    },
+    "nativeWorkflow": "passed on Linux and macOS",
+    "nativeSummary": "native-ci-summary.json"
+  }
+}

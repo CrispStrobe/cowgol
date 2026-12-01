@@ -1,0 +1,10 @@
+import json,pathlib,subprocess,time
+out=pathlib.Path(__file__).resolve().parent
+r=json.loads((out/'qualification.json').read_text())
+start=time.monotonic()
+with (out/'build.log').open('wb') as log:
+ result=subprocess.run(r['makeCommand'],cwd=out.parents[1],stdout=log,stderr=subprocess.STDOUT)
+r['buildResult']={'returnCode':result.returncode,'seconds':round(time.monotonic()-start,3),'requestedImages':len(r['targets'])}
+(out/'qualification.json').write_text(json.dumps(r,indent=2)+'\n')
+print(json.dumps(r['buildResult']))
+raise SystemExit(result.returncode)

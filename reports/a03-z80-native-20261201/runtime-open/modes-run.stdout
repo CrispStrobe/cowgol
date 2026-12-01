@@ -1,0 +1,3 @@
+PASS read existing and reject missing
+PASS update existing and reject missing
+PASS create, truncate shorter and truncate empty

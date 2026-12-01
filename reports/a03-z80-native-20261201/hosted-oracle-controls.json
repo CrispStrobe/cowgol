@@ -1,0 +1,112 @@
+{
+  "status": "passed",
+  "controls": [
+    {
+      "case": "binary-exact-record",
+      "passed": true,
+      "rejected": false
+    },
+    {
+      "case": "binary-extra-zero-record",
+      "passed": true,
+      "rejected": true,
+      "diagnostic": "guest file has an unexpected CP/M record count"
+    },
+    {
+      "case": "binary-truncated-record",
+      "passed": true,
+      "rejected": true,
+      "diagnostic": "guest file has an unexpected CP/M record count"
+    },
+    {
+      "case": "binary-missing-padding",
+      "passed": true,
+      "rejected": true,
+      "diagnostic": "guest file has an unexpected CP/M record count"
+    },
+    {
+      "case": "binary-nonzero-padding",
+      "passed": true,
+      "rejected": true,
+      "diagnostic": "unexpected nonzero bytes after guest image"
+    },
+    {
+      "case": "binary-content-corruption",
+      "passed": true,
+      "rejected": true,
+      "diagnostic": "guest output does not match independently expected bytes"
+    },
+    {
+      "case": "metadata-real-cpm-padding",
+      "passed": true,
+      "rejected": false
+    },
+    {
+      "case": "metadata-extra-zero-record",
+      "passed": true,
+      "rejected": true,
+      "diagnostic": "guest file has an unexpected CP/M record count"
+    },
+    {
+      "case": "metadata-truncated-record",
+      "passed": true,
+      "rejected": true,
+      "diagnostic": "guest file has an unexpected CP/M record count"
+    },
+    {
+      "case": "metadata-text-eof-marker",
+      "passed": true,
+      "rejected": true,
+      "diagnostic": "Extra data: line 12 column 1 (char 221)"
+    },
+    {
+      "case": "metadata-schema-boolean",
+      "passed": true,
+      "rejected": true,
+      "diagnostic": "guest metadata differs from independent layout oracle"
+    },
+    {
+      "case": "metadata-size-float",
+      "passed": true,
+      "rejected": true,
+      "diagnostic": "guest metadata differs from independent layout oracle"
+    },
+    {
+      "case": "metadata-stack-float",
+      "passed": true,
+      "rejected": true,
+      "diagnostic": "guest metadata differs from independent layout oracle"
+    },
+    {
+      "case": "metadata-symbol-float",
+      "passed": true,
+      "rejected": true,
+      "diagnostic": "guest metadata differs from independent layout oracle"
+    },
+    {
+      "case": "metadata-nonfinite",
+      "passed": true,
+      "rejected": true,
+      "diagnostic": "Out of range float values are not JSON compliant: nan"
+    },
+    {
+      "case": "metadata-wrong-value",
+      "passed": true,
+      "rejected": true,
+      "diagnostic": "guest metadata differs from independent layout oracle"
+    },
+    {
+      "case": "metadata-duplicate-member",
+      "passed": true,
+      "rejected": true,
+      "diagnostic": "duplicate metadata member: schemaVersion"
+    },
+    {
+      "case": "metadata-canonical-integers",
+      "passed": true,
+      "rejected": false
+    }
+  ],
+  "count": 18,
+  "scriptSha256": "d3492309c525b4bea924e19a6c1455595d5a133ef636681e8b8d5a4aea19feb3"
+}

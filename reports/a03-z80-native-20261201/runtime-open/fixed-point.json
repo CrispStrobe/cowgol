@@ -1,0 +1,37 @@
+{
+  "scope": "updated portable C open modes and regenerated four-file bootstrap fixed point",
+  "sourceCommit": "49f6d6063ebf8a6a734c99c449d272893ea89633",
+  "sourceTree": "4eab8a2ee4fbba4c3ee3d725928601c796812cfb",
+  "sourceDirty": true,
+  "runtimeSha256": "f435dddf802330571e8ce39a32523470928d630596951313b126eae2bfa71a58",
+  "rows": [
+    {
+      "tool": "cowfe",
+      "candidate": ".obj/src/cowfe/+src/cowfe/+cowfe-for-cgen-with-nncgen/cowlink/cowfe-for-cgen-with-nncgen.c",
+      "published": "bootstrap/cowfe-cgen.bootstrap.c",
+      "equal": true,
+      "sha256": "910df1196d40718113575d05a71cc4f3627d0d4f9b078935220960f05a757da8"
+    },
+    {
+      "tool": "cowbe",
+      "candidate": ".obj/src/cowbe/+src/cowbe/+cowbe-for-cgen-with-nncgen/cowlink/cowbe-for-cgen-with-nncgen.c",
+      "published": "bootstrap/cowbe-cgen.bootstrap.c",
+      "equal": true,
+      "sha256": "4050d9164284019ebd3c427fa38905bb6fd900e67914e16eb364a7ef5850672e"
+    },
+    {
+      "tool": "cowlink",
+      "candidate": ".obj/src/cowlink/+src/cowlink/+cowlink-for-cgen-with-nncgen/cowlink/cowlink-for-cgen-with-nncgen.c",
+      "published": "bootstrap/cowlink-cgen.bootstrap.c",
+      "equal": true,
+      "sha256": "24b474794a26aaa2605b6426bb9661c68d5ebdc928462a8f15900770327a0332"
+    },
+    {
+      "tool": "cowwrap",
+      "candidate": ".obj/src/cowwrap/+src/cowwrap/+cowwrap-with-nncgen/cowlink/cowwrap-with-nncgen.c",
+      "published": "bootstrap/cowwrap.bootstrap.c",
+      "equal": true,
+      "sha256": "e4cc7fffb8ba9df68511a821c1a6ad9ae72b58b04d38993649122aa0df9d1aff"
+    }
+  ]
+}

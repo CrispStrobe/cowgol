@@ -1,0 +1,319 @@
+{
+  "schemaVersion": 1,
+  "receipts": [
+    {
+      "name": "provisional-1",
+      "file": "provisional-1.json.gz",
+      "uncompressedSha256": "3c09d6d9fe112e6e3bc4d6b59b3e659f5f19eb28692b851442cc33d299e0d343",
+      "compressedSha256": "8ea81ad1d1cb8a77f4510bad05d1400565ac18dc1f0fd83b47252cfb9c8cca48",
+      "source": {
+        "commit": "48474616dc32d0a9b24798a386f4d11ef52743be",
+        "tree": "378ad9d6ed32b19dc2d075afa03c7146893af07e",
+        "status": [
+          "M .github/workflows/ccpp.yml",
+          " M tests/test_cowasmz80.py",
+          "?? .github/workflows/cowasm-z80.yml",
+          "?? tests/cowasmz80/fixtures/indexed-long.cow",
+          "?? tests/cowasmz80/fixtures/indexed-long.good",
+          "?? tests/cowasmz80/fixtures/unsigned-dword.cow",
+          "?? tests/cowasmz80/fixtures/unsigned-dword.good",
+          "?? tests/cowasmz80/qualify.py"
+        ],
+        "referenceAssemblerTree": "f1f8cfdfb2e0b3e498a778b88c028c63e4f292f4"
+      },
+      "summary": {
+        "nativeFixtures": 46,
+        "contexts": 2,
+        "biosCases": 1,
+        "extraAssemblies": 0,
+        "passed": 35,
+        "failed": 14,
+        "skipped": 0,
+        "executions": 82
+      },
+      "passed": false,
+      "errors": [],
+      "failedCases": [
+        {
+          "name": "atoi",
+          "errors": [
+            "owned assembly failed"
+          ],
+          "bytesEqual": false,
+          "firstDifferentOffset": null
+        },
+        {
+          "name": "case-boundaries",
+          "errors": [
+            "owned assembly failed"
+          ],
+          "bytesEqual": false,
+          "firstDifferentOffset": null
+        },
+        {
+          "name": "conditionals",
+          "errors": [
+            "owned assembly failed"
+          ],
+          "bytesEqual": false,
+          "firstDifferentOffset": null
+        },
+        {
+          "name": "fileio",
+          "errors": [
+            "owned assembly failed"
+          ],
+          "bytesEqual": false,
+          "firstDifferentOffset": null
+        },
+        {
+          "name": "folding",
+          "errors": [
+            "owned assembly failed"
+          ],
+          "bytesEqual": false,
+          "firstDifferentOffset": null
+        },
+        {
+          "name": "forwards",
+          "errors": [
+            "owned assembly failed"
+          ],
+          "bytesEqual": false,
+          "firstDifferentOffset": null
+        },
+        {
+          "name": "inputparams",
+          "errors": [
+            "owned assembly failed"
+          ],
+          "bytesEqual": false,
+          "firstDifferentOffset": null
+        },
+        {
+          "name": "itoa",
+          "errors": [
+            "owned assembly failed"
+          ],
+          "bytesEqual": false,
+          "firstDifferentOffset": null
+        },
+        {
+          "name": "malloc",
+          "errors": [
+            "owned assembly failed"
+          ],
+          "bytesEqual": false,
+          "firstDifferentOffset": null
+        },
+        {
+          "name": "nested-calls",
+          "errors": [
+            "owned assembly failed"
+          ],
+          "bytesEqual": false,
+          "firstDifferentOffset": null
+        },
+        {
+          "name": "pointers",
+          "errors": [
+            "owned assembly failed"
+          ],
+          "bytesEqual": false,
+          "firstDifferentOffset": null
+        },
+        {
+          "name": "regcache",
+          "errors": [
+            "owned assembly failed"
+          ],
+          "bytesEqual": false,
+          "firstDifferentOffset": null
+        },
+        {
+          "name": "shifts-32bit",
+          "errors": [
+            "owned assembly failed"
+          ],
+          "bytesEqual": false,
+          "firstDifferentOffset": null
+        },
+        {
+          "name": "indexed-long",
+          "errors": [
+            "owned assembly failed"
+          ],
+          "bytesEqual": false,
+          "firstDifferentOffset": null
+        }
+      ]
+    },
+    {
+      "name": "provisional-2",
+      "file": "provisional-2.json.gz",
+      "uncompressedSha256": "e9912e75d4e8f9aa6c25337ffcf6a1bdde86a3b521ac9978abc54307ee5a35eb",
+      "compressedSha256": "3534e78a0e02f9b23f48dd2e9cde32161e9bfe5c8e4186ef8d41a85607ab34aa",
+      "source": {
+        "commit": "48474616dc32d0a9b24798a386f4d11ef52743be",
+        "tree": "378ad9d6ed32b19dc2d075afa03c7146893af07e",
+        "dirty": true,
+        "status": [
+          "M .github/workflows/ccpp.yml",
+          " M doc/README.md",
+          " M src/cowasm/archz80.cow",
+          " M tests/test_cowasmz80.py",
+          "?? .github/workflows/cowasm-z80.yml",
+          "?? doc/cowasmz80.md",
+          "?? tests/cowasmz80/fixtures/indexed-long.cow",
+          "?? tests/cowasmz80/fixtures/indexed-long.good",
+          "?? tests/cowasmz80/fixtures/unsigned-dword.cow",
+          "?? tests/cowasmz80/fixtures/unsigned-dword.good",
+          "?? tests/cowasmz80/qualify.py"
+        ],
+        "referenceAssemblerTree": "f1f8cfdfb2e0b3e498a778b88c028c63e4f292f4",
+        "referenceEmulatorTree": "abd8c1081f827e51a1ef10855ebda9d0f8fb7d2e",
+        "referenceCpuTree": "ef4daa12b4fd83ffbb9b09e0a65f62fbb6960d36"
+      },
+      "summary": {
+        "nativeFixtures": 46,
+        "contexts": 2,
+        "biosCases": 1,
+        "extraAssemblies": 0,
+        "passed": 48,
+        "failed": 1,
+        "skipped": 0,
+        "executions": 96
+      },
+      "passed": false,
+      "errors": [],
+      "failedCases": [
+        {
+          "name": "indexed-long",
+          "errors": [
+            "owned/reference image bytes differ"
+          ],
+          "bytesEqual": false,
+          "firstDifferentOffset": 628
+        }
+      ]
+    },
+    {
+      "name": "native-d6ab9bdf",
+      "file": "native-d6ab9bdf.json.gz",
+      "uncompressedSha256": "aa59b449596bff32a9ee8b2f76b50e731d9d9a2689c8cfd77d5c84ef1a081f8d",
+      "compressedSha256": "00f0e7fe447d8d07f5a13615ce9ed574ac8c2a3cf2e26acf731f5d3454eb881a",
+      "source": {
+        "commit": "d6ab9bdfc61c12b825a333a31bbc1ed9f3fa60b5",
+        "tree": "06c94cd45d8c23c4d44d95205561686c3719cb95",
+        "dirty": false,
+        "status": [],
+        "referenceAssemblerTree": "f1f8cfdfb2e0b3e498a778b88c028c63e4f292f4",
+        "referenceEmulatorTree": "abd8c1081f827e51a1ef10855ebda9d0f8fb7d2e",
+        "referenceCpuTree": "ef4daa12b4fd83ffbb9b09e0a65f62fbb6960d36"
+      },
+      "summary": {
+        "nativeFixtures": 46,
+        "contexts": 2,
+        "biosCases": 1,
+        "extraAssemblies": 0,
+        "passed": 49,
+        "failed": 0,
+        "skipped": 0,
+        "executions": 96
+      },
+      "passed": true,
+      "errors": [],
+      "failedCases": []
+    },
+    {
+      "name": "native-49f6d606",
+      "file": "native-49f6d606.json.gz",
+      "uncompressedSha256": "d77c8bc25508f043e23e4053d507bcef23c3a118676ca64dd0221a77053e6790",
+      "compressedSha256": "f57f4f99147d1c46d2f70688a02b149121b69a76c1a4fdae94989f202231cacc",
+      "source": {
+        "commit": "49f6d6063ebf8a6a734c99c449d272893ea89633",
+        "tree": "4eab8a2ee4fbba4c3ee3d725928601c796812cfb",
+        "dirty": false,
+        "status": [],
+        "referenceAssemblerTree": "f1f8cfdfb2e0b3e498a778b88c028c63e4f292f4",
+        "referenceEmulatorTree": "abd8c1081f827e51a1ef10855ebda9d0f8fb7d2e",
+        "referenceCpuTree": "ef4daa12b4fd83ffbb9b09e0a65f62fbb6960d36"
+      },
+      "summary": {
+        "nativeFixtures": 46,
+        "contexts": 2,
+        "biosCases": 1,
+        "extraAssemblies": 0,
+        "passed": 49,
+        "failed": 0,
+        "skipped": 0,
+        "executions": 96
+      },
+      "passed": true
+    },
+    {
+      "name": "hosted-49f6d606",
+      "file": "hosted-49f6d606.json.gz",
+      "uncompressedSha256": "6fe2e2ae8296eaf4827ce158212545fc02116089d35f62e1d17dc2a05635c7c1",
+      "compressedSha256": "6f459d6036394032560cb8e7a2ef5cbbcafdf5793bede0b2018800293a6e7c9b",
+      "source": {
+        "commit": "49f6d6063ebf8a6a734c99c449d272893ea89633",
+        "tree": "4eab8a2ee4fbba4c3ee3d725928601c796812cfb",
+        "dirty": false,
+        "status": [],
+        "referenceAssemblerTree": "f1f8cfdfb2e0b3e498a778b88c028c63e4f292f4",
+        "referenceEmulatorTree": "abd8c1081f827e51a1ef10855ebda9d0f8fb7d2e",
+        "referenceCpuTree": "ef4daa12b4fd83ffbb9b09e0a65f62fbb6960d36"
+      },
+      "summary": {
+        "casesPassed": 6
+      },
+      "passed": true
+    },
+    {
+      "name": "native-ecdcadd9",
+      "file": "native-ecdcadd9.json.gz",
+      "uncompressedSha256": "1c04be1983f81cf0caf9b3f9bf9e00eab062db8269e24190b230c6121da933ec",
+      "compressedSha256": "9b39d7af6b8758e7bb57f261009e08f04c8ada68e247d3300bb489751c4f738d",
+      "source": {
+        "commit": "ecdcadd904520ecba9b27a83e265b814f5ee9bc1",
+        "tree": "43ea5dfe048a56f711537aba3cf7d491603e543a",
+        "dirty": false,
+        "status": [],
+        "referenceAssemblerTree": "f1f8cfdfb2e0b3e498a778b88c028c63e4f292f4",
+        "referenceEmulatorTree": "abd8c1081f827e51a1ef10855ebda9d0f8fb7d2e",
+        "referenceCpuTree": "ef4daa12b4fd83ffbb9b09e0a65f62fbb6960d36"
+      },
+      "summary": {
+        "nativeFixtures": 46,
+        "contexts": 2,
+        "biosCases": 1,
+        "extraAssemblies": 0,
+        "passed": 49,
+        "failed": 0,
+        "skipped": 0,
+        "executions": 96
+      },
+      "passed": true
+    },
+    {
+      "name": "hosted-ecdcadd9",
+      "file": "hosted-ecdcadd9.json.gz",
+      "uncompressedSha256": "fa38436e42a2d2563606bcdc2909a1096096de949e6e8911dd6e18a9b2bf7790",
+      "compressedSha256": "0b6fa276391da0ac7a7c557dee707de4ac91472df100528a400e9d3438fee137",
+      "source": {
+        "commit": "ecdcadd904520ecba9b27a83e265b814f5ee9bc1",
+        "tree": "43ea5dfe048a56f711537aba3cf7d491603e543a",
+        "dirty": false,
+        "status": [],
+        "referenceAssemblerTree": "f1f8cfdfb2e0b3e498a778b88c028c63e4f292f4",
+        "referenceEmulatorTree": "abd8c1081f827e51a1ef10855ebda9d0f8fb7d2e",
+        "referenceCpuTree": "ef4daa12b4fd83ffbb9b09e0a65f62fbb6960d36"
+      },
+      "summary": {
+        "casesPassed": 6
+      },
+      "passed": true
+    }
+  ]
+}

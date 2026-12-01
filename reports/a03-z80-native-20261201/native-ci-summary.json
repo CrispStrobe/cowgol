@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-01T10:37:11.384Z",
+  "headCommit": "ecdcadd904520ecba9b27a83e265b814f5ee9bc1",
+  "mergeCommit": "b8e2480ce560eddba5ef94cc402d901504942fe2",
+  "qualifiedTree": "43ea5dfe048a56f711537aba3cf7d491603e543a",
+  "workflowRunId": 46626524621,
+  "workflowUrl": "https://github.com/CrispStrobe/cowgol/actions/runs/46626524621",
+  "status": "passed",
+  "hosts": [
+    {
+      "os": "ubuntu-24.04",
+      "jobId": 142569593676,
+      "jobUrl": "https://github.com/CrispStrobe/cowgol/actions/runs/46626524621/job/142569593676",
+      "status": "passed",
+      "z80": {
+        "total": 46,
+        "passed": 46,
+        "skipped": 0
+      },
+      "i8080": {
+        "total": 33,
+        "passed": 33,
+        "skipped": 0
+      },
+      "skipReasons": [],
+      "log": "ci-native-linux.log",
+      "logSha256": "fad74bf7da127a60cdfbb1ab0837c2dbb89e20dbaa61522898e688c70743e595"
+    },
+    {
+      "os": "macos-15-intel",
+      "jobId": 142569593965,
+      "jobUrl": "https://github.com/CrispStrobe/cowgol/actions/runs/46626524621/job/142569593965",
+      "status": "passed",
+      "z80": {
+        "total": 46,
+        "passed": 44,
+        "skipped": 2
+      },
+      "i8080": {
+        "total": 33,
+        "passed": 31,
+        "skipped": 2
+      },
+      "skipReasons": [
+        "/dev/full is a Linux write-error witness",
+        "POSIX pwrite fault injection uses Linux /proc"
+      ],
+      "log": "ci-native-macos.log",
+      "logSha256": "9206337df9441a652cb9c5d31309cb23604bf55445e24bb99065ae687cdc930d"
+    }
+  ]
+}

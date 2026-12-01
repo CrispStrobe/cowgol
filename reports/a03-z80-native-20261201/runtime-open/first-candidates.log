@@ -1,0 +1,60 @@
+Environment changed --- regenerating
+AB
+loading build.py
+loading config.py
+loading native_targets.py
+loading src/cowfe/build.py
+loading src/build.py
+loading build/utils.py
+loading src/toolchains.py
+loading build/c.py
+loading build/toolchain.py
+loading build/tass64.py
+loading build/nasm.py
+loading third_party/lemon/build.py
+loading bootstrap/build.py
+loading rt/cgen/build.py
+loading src/cowbe/build.py
+loading tools/newgen/build.py
+loading build/yacc.py
+loading build/gpp.py
+loading src/cowlink/build.py
+loading src/cowwrap/build.py
+loading src/cowasm/build.py
+loading tests/build.py
+ninja: Jobserver mode detected:  -j4 --jobserver-auth=fifo:/tmp/GMfifo7
+[1/35] COWFE-NCGEN src/cowlink/+src/cowlink/+src/cowlink/+cowlink-for-cgen-with-ncgen/main/cowfe
+[2/35] COWFE-NCGEN src/cowbe/+src/cowbe/+src/cowbe/+cowbe-for-cgen-with-ncgen/main/cowfe
+[3/35] COWFE-NCGEN src/cowfe/+src/cowfe/+src/cowfe/+cowfe-for-cgen-with-ncgen/main/cowfe
+[4/35] COWBE-NCGEN src/cowlink/+src/cowlink/+cowlink-for-cgen-with-ncgen/main
+[5/35] COWLINK-NCGEN src/cowlink/+src/cowlink/+cowlink-for-cgen-with-ncgen/cowlink
+[6/35] COWBE-NCGEN src/cowbe/+src/cowbe/+cowbe-for-cgen-with-ncgen/main
+[7/35] COWBE-NCGEN src/cowfe/+src/cowfe/+cowfe-for-cgen-with-ncgen/main
+[8/35] COWLINK-NCGEN src/cowbe/+src/cowbe/+cowbe-for-cgen-with-ncgen/cowlink
+[9/35] COWLINK-NCGEN src/cowfe/+src/cowfe/+cowfe-for-cgen-with-ncgen/cowlink
+[10/35] CC src/cowlink/+cowlink-for-cgen-with-ncgen/src/cowlink/+src/cowlink/+cowlink-for-cgen-with-ncgen/cowlink/cowlink-for-cgen-with-ncgen.c
+[11/35] CLINK src/cowlink/+cowlink-for-cgen-with-ncgen
+[12/35] CC src/cowbe/+cowbe-for-cgen-with-ncgen/src/cowbe/+src/cowbe/+cowbe-for-cgen-with-ncgen/cowlink/cowbe-for-cgen-with-ncgen.c
+[13/35] CLINK src/cowbe/+cowbe-for-cgen-with-ncgen
+[14/35] CC src/cowfe/+cowfe-for-cgen-with-ncgen/src/cowfe/+src/cowfe/+cowfe-for-cgen-with-ncgen/cowlink/cowfe-for-cgen-with-ncgen.c
+[15/35] CLINK src/cowfe/+cowfe-for-cgen-with-ncgen
+[16/35] COWFE-NNCGEN src/cowlink/+src/cowlink/+src/cowlink/+cowlink-for-cgen-with-nncgen/main/cowfe
+[17/35] COWFE-NNCGEN src/cowwrap/+src/cowwrap/+src/cowwrap/+cowwrap-with-nncgen/main/cowfe
+[18/35] COWFE-NNCGEN src/cowfe/+src/cowfe/+src/cowfe/+cowfe-for-cgen-with-nncgen/main/cowfe
+[19/35] COWFE-NNCGEN src/cowbe/+src/cowbe/+src/cowbe/+cowbe-for-cgen-with-nncgen/main/cowfe
+[20/35] COWBE-NNCGEN src/cowwrap/+src/cowwrap/+cowwrap-with-nncgen/main
+[21/35] COWBE-NNCGEN src/cowlink/+src/cowlink/+cowlink-for-cgen-with-nncgen/main
+[22/35] COWBE-NNCGEN src/cowbe/+src/cowbe/+cowbe-for-cgen-with-nncgen/main
+[23/35] COWLINK-NNCGEN src/cowwrap/+src/cowwrap/+cowwrap-with-nncgen/cowlink
+[24/35] COWLINK-NNCGEN src/cowlink/+src/cowlink/+cowlink-for-cgen-with-nncgen/cowlink
+[25/35] COWBE-NNCGEN src/cowfe/+src/cowfe/+cowfe-for-cgen-with-nncgen/main
+[26/35] COWLINK-NNCGEN src/cowbe/+src/cowbe/+cowbe-for-cgen-with-nncgen/cowlink
+[27/35] CC src/cowwrap/+cowwrap-with-nncgen/src/cowwrap/+src/cowwrap/+cowwrap-with-nncgen/cowlink/cowwrap-with-nncgen.c
+[28/35] COWLINK-NNCGEN src/cowfe/+src/cowfe/+cowfe-for-cgen-with-nncgen/cowlink
+[29/35] CC src/cowlink/+cowlink-for-cgen-with-nncgen/src/cowlink/+src/cowlink/+cowlink-for-cgen-with-nncgen/cowlink/cowlink-for-cgen-with-nncgen.c
+[30/35] CLINK src/cowwrap/+cowwrap-with-nncgen
+[31/35] CLINK src/cowlink/+cowlink-for-cgen-with-nncgen
+[32/35] CC src/cowbe/+cowbe-for-cgen-with-nncgen/src/cowbe/+src/cowbe/+cowbe-for-cgen-with-nncgen/cowlink/cowbe-for-cgen-with-nncgen.c
+[33/35] CLINK src/cowbe/+cowbe-for-cgen-with-nncgen
+[34/35] CC src/cowfe/+cowfe-for-cgen-with-nncgen/src/cowfe/+src/cowfe/+cowfe-for-cgen-with-nncgen/cowlink/cowfe-for-cgen-with-nncgen.c
+[35/35] CLINK src/cowfe/+cowfe-for-cgen-with-nncgen
