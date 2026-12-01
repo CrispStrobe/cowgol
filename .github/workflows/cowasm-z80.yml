@@ -7,21 +7,25 @@ on:
       - '.github/workflows/cowasm-z80.yml'
       - 'bootstrap/**'
       - 'src/cowasm/archz80.cow'
+      - 'src/cowasm/arch8080.cow'
       - 'rt/**'
       - 'scripts/compile.py'
       - 'scripts/assemble-8080.py'
       - 'scripts/assemble-z80.py'
       - 'tests/test_cowasmz80.py'
+      - 'tests/test_cowasm8080.py'
   pull_request:
     paths:
       - '.github/workflows/cowasm-z80.yml'
       - 'bootstrap/**'
       - 'src/cowasm/archz80.cow'
+      - 'src/cowasm/arch8080.cow'
       - 'rt/**'
       - 'scripts/compile.py'
       - 'scripts/assemble-8080.py'
       - 'scripts/assemble-z80.py'
       - 'tests/test_cowasmz80.py'
+      - 'tests/test_cowasm8080.py'
   workflow_dispatch:
 
 permissions:
@@ -51,6 +55,11 @@ jobs:
           set -o pipefail
           mkdir -p .obj
           python3 tests/test_cowasmz80.py -v 2>&1 | tee .obj/cowasm-z80-tests.log
+      - name: Verify the shared C runtime with existing 8080 regressions
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 tests/test_cowasm8080.py -v 2>&1 | tee .obj/cowasm-8080-tests.log
       - name: Record actual host and compiler
         if: always()
         shell: bash
@@ -75,5 +84,6 @@ jobs:
           name: cowasm-z80-native-${{ matrix.os }}
           path: |
             .obj/cowasm-z80-tests.log
+            .obj/cowasm-8080-tests.log
             .obj/cowasm-z80-host.json
           if-no-files-found: error

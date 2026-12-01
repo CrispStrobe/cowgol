@@ -48,6 +48,12 @@ older artifacts. Each final rename is atomic; the set of renames is not a
 transaction against a process or machine crash. Direct low-level assembler
 invocation does not provide the wrapper's filesystem publication guarantees.
 
+Successful direct assembly truncates previous image, listing and metadata
+files to their new lengths, including an empty image. The shared C runtime
+uses the host's named `O_RDONLY`, `O_RDWR`, `O_CREAT` and `O_TRUNC` constants;
+Linux numeric flag values are not portable to macOS. The checked-in C
+bootstrap is regenerated with the same correction.
+
 ## Accepted instruction surface
 
 The pilot implements the documented Z80 register, accumulator, pair, indirect
@@ -173,6 +179,9 @@ python3 tests/cowasmz80/qualify-hosted.py --build \
 
 The C/C++ workflow runs these gates and publishes their evidence. The focused
 native workflow also exercises Linux and macOS bootstrap-built assemblers.
+It also runs the existing 8080 suite on both hosts because the C file runtime
+is shared. Linux-specific write-failure controls remain explicit exclusions
+on macOS, where the normal opcode, overwrite and publication cases still run.
 Workflow configuration is not a passing result: the
 [pilot report](../reports/a03-z80-native-20261201/README.md) records the exact
 tested revisions, actual hosts, observed outcomes and remaining exclusions.

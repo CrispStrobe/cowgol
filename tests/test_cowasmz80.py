@@ -433,6 +433,38 @@ class CowasmZ80Tests(unittest.TestCase):
         self.fails("; comment\n" * 65536 + "ld a,256", "out of range", line=65538)
         self.fails("; comment\n" * 65536 + "jp missing", "undefined symbol: MISSING", line=65538)
 
+    def test_raw_reassembly_truncates_image_listing_and_metadata(self):
+        # Reuse actual output files so the low-level runtime must truncate
+        # them. The staged wrapper deliberately publishes fresh files and
+        # therefore cannot witness a host-specific missing O_TRUNC flag.
+        cases = (
+            ("long", "org 8000h\nld sp,TOP+128\n" + "db 1\n" * 1024
+             + "TOP:\nws equ TOP+128\nLOMEM equ ws+8\nend\n",
+             bytes.fromhex("318384") + b"\x01" * 1024),
+            ("short", "org 0\ndb 42\nend\n", b"*"),
+            ("empty", "org 0\nend\n", b""),
+        )
+        for phase, source, expected in cases:
+            with self.subTest(phase=phase):
+                self.source.write_text(source)
+                result = self.invoke()
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                fresh_image = self.work / f"fresh-{phase}.bin"
+                fresh_listing = self.work / f"fresh-{phase}.lst"
+                fresh_metadata = self.work / f"fresh-{phase}.json"
+                result = subprocess.run(
+                    [str(self.assembler), str(self.source), "-o", str(fresh_image),
+                     "-l", str(fresh_listing), "-m", str(fresh_metadata)],
+                    capture_output=True, text=True, timeout=15)
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertEqual(fresh_image.read_bytes(), expected)
+                for reused, fresh in ((self.image, fresh_image),
+                                      (self.listing, fresh_listing),
+                                      (self.metadata, fresh_metadata)):
+                    with self.subTest(artifact=reused.suffix):
+                        self.assertEqual(reused.read_bytes(), fresh.read_bytes())
+                self.assertEqual(json.loads(fresh_metadata.read_text())["imageSize"], len(expected))
+
     def driver(self, source, *args, env=None):
         return subprocess.run([sys.executable, str(ROOT / "scripts/assemble-z80.py"), str(source),
                                "--assembler", str(self.assembler), *map(str, args)],
