@@ -1,0 +1,21 @@
+test_build_identity_mismatch_rejects_after_both_hash_tables_are_resigned (__main__.PackageSourceTests.test_build_identity_mismatch_rejects_after_both_hash_tables_are_resigned) ... ok
+test_changed_generated_c_rejects_even_with_resigned_archive (__main__.PackageSourceTests.test_changed_generated_c_rejects_even_with_resigned_archive) ... ok
+test_component_inventory_cannot_omit_a_payload_or_archive_member (__main__.PackageSourceTests.test_component_inventory_cannot_omit_a_payload_or_archive_member) ... ok
+test_generated_parser_cannot_drop_its_exception_after_resigning (__main__.PackageSourceTests.test_generated_parser_cannot_drop_its_exception_after_resigning) ... ok
+test_inventory_cannot_claim_unreviewed_default_payload_clearance (__main__.PackageSourceTests.test_inventory_cannot_claim_unreviewed_default_payload_clearance) ... ok
+test_notice_cannot_be_omitted_even_after_shortening_both_manifests (__main__.PackageSourceTests.test_notice_cannot_be_omitted_even_after_shortening_both_manifests) ... ok
+test_notice_cannot_be_replaced_in_both_copies_after_resigning_all_hashes (__main__.PackageSourceTests.test_notice_cannot_be_replaced_in_both_copies_after_resigning_all_hashes) ... ok
+test_notice_must_match_its_prepared_copy_after_resigning_payload (__main__.PackageSourceTests.test_notice_must_match_its_prepared_copy_after_resigning_payload) ... ok
+test_original_compiler_source_cannot_be_omitted (__main__.PackageSourceTests.test_original_compiler_source_cannot_be_omitted) ... ok
+test_original_source_hash_cannot_be_forged (__main__.PackageSourceTests.test_original_source_hash_cannot_be_forged) ... ok
+test_packaged_host_must_match_its_archived_source_even_after_resigning (__main__.PackageSourceTests.test_packaged_host_must_match_its_archived_source_even_after_resigning) ... ok
+test_prepared_notice_is_required_even_when_binary_package_keeps_it (__main__.PackageSourceTests.test_prepared_notice_is_required_even_when_binary_package_keeps_it) ... ok
+test_runtime_header_cannot_be_removed_from_all_declared_records (__main__.PackageSourceTests.test_runtime_header_cannot_be_removed_from_all_declared_records) ... ok
+test_sdk_notice_cannot_be_forged_after_all_hashes_are_rewritten (__main__.PackageSourceTests.test_sdk_notice_cannot_be_forged_after_all_hashes_are_rewritten) ... ok
+test_shortened_archive_and_manifest_cannot_omit_a_compiler_source (__main__.PackageSourceTests.test_shortened_archive_and_manifest_cannot_omit_a_compiler_source) ... ok
+test_unexpected_runtime_member_rejects_after_all_hashes_are_rewritten (__main__.PackageSourceTests.test_unexpected_runtime_member_rejects_after_all_hashes_are_rewritten) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 7.054s
+
+OK

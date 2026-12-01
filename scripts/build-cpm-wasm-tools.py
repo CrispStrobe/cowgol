@@ -30,6 +30,9 @@ sys.dont_write_bytecode = True
 SPEC = importlib.util.spec_from_file_location("cowgol_compile", ROOT / "scripts/compile.py")
 CGEN = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(CGEN)
+COMPONENT_SPEC = importlib.util.spec_from_file_location("cpm_components", ROOT / "scripts/cpm-wasm-components.py")
+COMPONENTS = importlib.util.module_from_spec(COMPONENT_SPEC)
+COMPONENT_SPEC.loader.exec_module(COMPONENTS)
 STAGES = {
     "cowfe-16bit": ("cowfe", "cowfe-for-16bit-with-nncgen"),
     "cowbe-z80": ("cowbe", "cowbe-for-z80-with-ncgen"),
@@ -47,13 +50,9 @@ RUNTIME_LICENSES = {
 }
 FILES = tuple(f"{tool}.{ext}" for tool in TOOLS for ext in ("mjs", "wasm")) + (
     "cowgol-cpm.mjs", "board-host.mjs", "runtime.json", "COPYING",
-    "COPYING.brickwright", "COPYING.zmac", *RUNTIME_LICENSES,
+    "COPYING.brickwright", "COPYING.zmac", "NOTICE.zmac", "COPYING.zmac-CC0",
+    "COPYING.bison", *RUNTIME_LICENSES,
     "sources.tar.gz", "manifest.json")
-DIRECTORIES = {"bootstrap", "build", "dist", "examples", "include", "rt",
-               "scripts", "src", "tests", "third_party", "tools"}
-EXTRA_SOURCES = ("scripts/build-cpm-wasm-tools.py", "scripts/rebuild-cpm-wasm-inputs.py",
-                 "rt/cpm-wasm/compiler-host.mjs", "rt/cpm-wasm/board-host.mjs",
-                 "rt/cpm-wasm/COPYING.brickwright")
 
 
 def arguments(argv=None):
@@ -103,11 +102,7 @@ def record(path, name):
 def source_files():
     # The legacy build evaluates its complete rule graph. Its original source
     # files are needed even though only the eight selected targets execute.
-    names = run(["git", "ls-files", "-z"]).split("\0")
-    selected = {name for name in names if name and (name.split("/")[0] in DIRECTORIES
-                or name in ("COPYING", "Makefile", "build.py", "config.py"))}
-    selected.update(EXTRA_SOURCES)
-    return [ROOT / name for name in sorted(selected)]
+    return [ROOT / name for name in COMPONENTS.source_names(ROOT)]
 
 
 def sdk_root(args):
@@ -211,6 +206,9 @@ def main(argv=None):
                                    ("rt/cpm-wasm/COPYING.brickwright", "COPYING.brickwright"),
                                    ("COPYING", "COPYING"),
                                    ("third_party/zmac/COPYING.publicdomain", "COPYING.zmac"),
+                                   ("third_party/zmac/NOTICE.zmac", "NOTICE.zmac"),
+                                   ("third_party/zmac/COPYING.cc0", "COPYING.zmac-CC0"),
+                                   ("third_party/zmac/COPYING.bison", "COPYING.bison"),
                                    ("scripts/rebuild-cpm-wasm-inputs.py", "rebuild.py")):
                 shutil.copy2(source / original, inputs / name)
             for name, relative in RUNTIME_LICENSES.items():
@@ -235,6 +233,12 @@ def main(argv=None):
                         "sourceDirty": dirty or changed, "sourceChangedDuringBuild": changed,
                         "sourceInputs": initial, "generatedInputs": generated_inputs,
                         "files": [record(payload / name, name) for name in FILES if name != "manifest.json"]}
+            manifest["componentManifest"] = COMPONENTS.inventory(
+                manifest, json.loads((payload / "runtime.json").read_text()),
+                source_root=source, expected_sources=[item["path"] for item in initial])
+            COMPONENTS.verify_source_bindings(source,
+                {path.name: path.read_bytes() for path in inputs.iterdir() if path.is_file()},
+                manifest["componentManifest"])
             (payload / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
             CGEN.publish_outputs((payload / name, output / name) for name in FILES)
         print(output)
