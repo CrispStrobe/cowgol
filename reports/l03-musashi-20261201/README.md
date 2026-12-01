@@ -103,6 +103,11 @@ The reassembly helper was actually executed and its
 [verification receipt](reassembly-verification.json) is retained. The
 [per-file manifest](manifest.json) and
 [source verification](source-verification.json) identify every input.
+All three published parts were then independently downloaded from GitHub at
+`2a06a992`, checked against their sizes and hashes, and reassembled into the
+same complete archive. The [remote readback receipt](remote-readback-verification.json)
+records that actual verification; publishing the archive alone was not
+treated as proof of the fetched-back bytes.
 The full research archive deliberately includes the retained 68040/
 SoftFloat positive control and ancillary historical example sources. The
 dependency exclusion applies to the selected 68000 production build inputs
