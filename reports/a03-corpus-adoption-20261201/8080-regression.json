@@ -1,0 +1,95 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "make",
+        "NINJA=ninja -j2",
+        "bin/cowasm-for-8080-with-nncgen"
+      ],
+      "exit": 0,
+      "log": {
+        "bytes": 1956,
+        "path": ".obj/a03-intel-aliases/formal-da89a1ff/8080-native-build.log",
+        "sha256": "5416d2f99f304a87fd122e522e8db29fe6bbf2111900c82be8bf8cea2114196b"
+      },
+      "name": "8080-native-build",
+      "passed": true,
+      "seconds": 2.482
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tests/test_cowasm8080.py",
+        "-v"
+      ],
+      "assemblerSelection": "bootstrap build",
+      "exit": 0,
+      "log": {
+        "bytes": 4487,
+        "path": ".obj/a03-intel-aliases/formal-da89a1ff/8080-bootstrap-tests.log",
+        "sha256": "7d3aa5b48a2faa79e90fe76ffffd45156785854bcaba05568a9a8d78a7aa90fb"
+      },
+      "name": "8080-bootstrap-tests",
+      "passed": true,
+      "seconds": 1.799,
+      "testCount": 33
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tests/test_cowasm8080.py",
+        "-v"
+      ],
+      "assemblerSelection": "/workspace/scratch/cdee15ec733b/cowgol-z80-fix/bin/cowasm-for-8080-with-nncgen",
+      "exit": 0,
+      "log": {
+        "bytes": 4487,
+        "path": ".obj/a03-intel-aliases/formal-da89a1ff/8080-native-tests.log",
+        "sha256": "31e34cf994bd2f75f19ee9ebe1f3b01da852ead769ccc995736109136f15c11d"
+      },
+      "name": "8080-native-tests",
+      "passed": true,
+      "seconds": 1.156,
+      "testCount": 33
+    }
+  ],
+  "finishedAt": "2026-12-01T15:20:42.173328+00:00",
+  "ownedAssembler": {
+    "bytes": 268528,
+    "path": "bin/cowasm-for-8080-with-nncgen",
+    "sha256": "690a3f54f903891fa5ef8cfd7d9428d8946aefa4e646a7df3fb444ce03c23a54"
+  },
+  "passed": true,
+  "sourceEnd": {
+    "commit": "da89a1ff0acc18b89453bd0eef01ba7aef63ed4b",
+    "source": {
+      "bytes": 49779,
+      "path": "src/cowasm/arch8080.cow",
+      "sha256": "0c39e535007f64b71c193af100b391bc23bf4b63fe9ef92352f1de09dda34219"
+    },
+    "status": "",
+    "tests": {
+      "bytes": 23474,
+      "path": "tests/test_cowasm8080.py",
+      "sha256": "be97c7b6440f04e56214bfcf7cdd7cf96ace38b53eef2a1fa0092c9e786059c5"
+    },
+    "tree": "b6473befdcbb9713ed54d0700822428b8b53815e"
+  },
+  "sourceStable": true,
+  "sourceStart": {
+    "commit": "da89a1ff0acc18b89453bd0eef01ba7aef63ed4b",
+    "source": {
+      "bytes": 49779,
+      "path": "src/cowasm/arch8080.cow",
+      "sha256": "0c39e535007f64b71c193af100b391bc23bf4b63fe9ef92352f1de09dda34219"
+    },
+    "status": "",
+    "tests": {
+      "bytes": 23474,
+      "path": "tests/test_cowasm8080.py",
+      "sha256": "be97c7b6440f04e56214bfcf7cdd7cf96ace38b53eef2a1fa0092c9e786059c5"
+    },
+    "tree": "b6473befdcbb9713ed54d0700822428b8b53815e"
+  },
+  "startedAt": "2026-12-01T15:20:37.875847+00:00"
+}

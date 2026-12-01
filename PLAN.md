@@ -203,18 +203,27 @@ retain their own acceptance gates.
 
 **IN PROGRESS.** The next consumer increment is saved in private
 [corpus PR #17](https://github.com/CrispStrobe/cowgol-corpus/pull/17), after
-reconciling all 106 public and 23 private branch heads. The existing A04
-roadmap PR #37 is integrated at `d371255e` with both actual routine jobs passed
-and its exact reviewed tree preserved; main/master were aligned without force.
+reconciling all 106 public and 23 private branch heads. The A04 roadmap PR #37
+integrated at `d371255e` after both actual routine jobs passed; main/master
+were aligned without force and historical branch experiments were preserved.
 
-The initial corpus implementation selects owned Z80 assembly, protects layout
-and publication evidence, and binds the actual assembler into diagnostics and
-resume identity. The fresh integrated compiler passes all six new actual Z80
-integration tests; the local harness passes 242 methods with one explicit MiNT
-tool exclusion. Hosted complete file cohorts and current contextual execution
-remain acceptance gates, together with explicit preservation of the historical
-zmac reproduction paths. See the [continuation record](reports/a03-corpus-adoption-20261201/README.md).
-This checkpoint does not close full A03, P02 or optional-reference distribution.
+Complete corpus replay exposed real compatibility gaps. Public
+[PR #39](https://github.com/CrispStrobe/cowgol/pull/39), final producer `da89a1ff`,
+adds strict Intel aliases, underscore symbols, evaluated workspace assertions
+and quoted DEFM data. Its clean-source native qualification passes 55 bootstrap
+and 55 native Z80 tests, 33 tests in each 8080 route, 50 strict compiler/BIOS
+byte cases, 98 program executions and 12 CP/M guest assembler cases. Fresh
+portable reconstruction matches all 30 payloads; local Node and Firefox
+execution pass. Remaining browser and hosted checks are separate gates.
+
+The private gate covers all nine current contextual manifests and preserves
+historical reproduction with explicit zmac under its original pins. Two
+three-byte reserved-storage differences reproduce the documented zmac DS
+behavior; independent save/load/control execution passes and their exact
+source/image-bound disposition is being recorded. Full repaired cohorts,
+actual resume, final retained receipts and applicable hosted checks remain
+integration requirements. See the [continuation record](reports/a03-corpus-adoption-20261201/README.md).
+This increment does not close full A03, P02 or optional-reference distribution.
 
 ### Independent assembler assessment (1 December 2026)
 

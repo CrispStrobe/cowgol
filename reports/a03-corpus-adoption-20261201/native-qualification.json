@@ -1,0 +1,230 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tests/test_cowasmz80.py",
+        "-v"
+      ],
+      "assemblerSelection": "bootstrap build",
+      "exit": 0,
+      "log": {
+        "bytes": 7926,
+        "path": ".obj/a03-intel-aliases/formal-da89a1ff/bootstrap-tests.log",
+        "sha256": "fef428bc0396df0eb97b5a3a82141fbd46b12e2c7779c9887ab80575edf60af1"
+      },
+      "name": "bootstrap-tests",
+      "passed": true,
+      "seconds": 2.597,
+      "testCount": 55
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tests/test_cowasmz80.py",
+        "-v"
+      ],
+      "assemblerSelection": "/workspace/scratch/cdee15ec733b/cowgol-z80-fix/bin/cowasm-for-z80-with-nncgen",
+      "exit": 0,
+      "log": {
+        "bytes": 7926,
+        "path": ".obj/a03-intel-aliases/formal-da89a1ff/native-tests.log",
+        "sha256": "7a24c0ce2b4998638011a3ec66a54a7d019f233aec6e9d4ed420b12f08769155"
+      },
+      "name": "native-tests",
+      "passed": true,
+      "seconds": 1.58,
+      "testCount": 55
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tests/cowasmz80/qualify.py",
+        "--no-build",
+        "--assembler",
+        "bin/cowasm-for-z80-with-nncgen",
+        "--output",
+        "/workspace/scratch/cdee15ec733b/cowgol-z80-fix/.obj/a03-intel-aliases/formal-da89a1ff/native-qualification"
+      ],
+      "assemblerSelection": "bootstrap build",
+      "exit": 0,
+      "log": {
+        "bytes": 1147,
+        "path": ".obj/a03-intel-aliases/formal-da89a1ff/native-qualification.log",
+        "sha256": "94095caa8cef26c6acc143b66436c930bb6555d6aca0708a58492f8e5389fbfa"
+      },
+      "name": "native-qualification",
+      "passed": true,
+      "receipt": {
+        "bytes": 764962,
+        "path": ".obj/a03-intel-aliases/formal-da89a1ff/native-qualification/receipt.json",
+        "sha256": "76468f6ba2b17dc78eee16d1ae46b43070c91139f8d88154ec2f9a8d0d134d65"
+      },
+      "seconds": 5.348,
+      "summary": {
+        "biosCases": 1,
+        "contexts": 3,
+        "executions": 98,
+        "extraAssemblies": 0,
+        "failed": 0,
+        "nativeFixtures": 46,
+        "passed": 50,
+        "skipped": 0
+      }
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tests/cowasmz80/qualify-hosted.py",
+        "--no-build",
+        "--assembler",
+        "bin/cowasm-for-z80-with-nncgen",
+        "--output",
+        "/workspace/scratch/cdee15ec733b/cowgol-z80-fix/.obj/a03-intel-aliases/formal-da89a1ff/guest-host-qualification"
+      ],
+      "assemblerSelection": "bootstrap build",
+      "exit": 0,
+      "log": {
+        "bytes": 180,
+        "path": ".obj/a03-intel-aliases/formal-da89a1ff/guest-host-qualification.log",
+        "sha256": "6b1f5bf23afd748ad0e070005312425eec9cab26f5f2a6fd25b6f1222fde64a0"
+      },
+      "name": "guest-host-qualification",
+      "passed": true,
+      "receipt": {
+        "bytes": 77094,
+        "path": ".obj/a03-intel-aliases/formal-da89a1ff/guest-host-qualification/qualification.json",
+        "sha256": "f90a13a6416d17789b698c30db9a5883c0a568b4252130c980c550dac6bb2871"
+      },
+      "seconds": 2.776,
+      "summary": {
+        "cases": 12,
+        "hosts": 2,
+        "status": "passed"
+      }
+    }
+  ],
+  "finishedAt": "2026-12-01T15:16:55.779162+00:00",
+  "nativeBuild": {
+    "bytes": 4873,
+    "path": ".obj/a03-intel-aliases/formal-da89a1ff/native-build-receipt.json",
+    "sha256": "117c99c5ea52475d07f3cc641b087da312c3b89498a28527be80d7758e81924b"
+  },
+  "passed": true,
+  "sourceEnd": {
+    "assembler": {
+      "bytes": 389704,
+      "path": "bin/cowasm-for-z80-with-nncgen",
+      "sha256": "ab83463cc5e89301f7551981eb3c1c1d85c2367378cdcdbd8f046d6ce838fe61"
+    },
+    "commit": "da89a1ff0acc18b89453bd0eef01ba7aef63ed4b",
+    "files": {
+      "doc/cowasmz80.md": {
+        "bytes": 11559,
+        "path": "doc/cowasmz80.md",
+        "sha256": "e99acf5dad8771da281e84ef2f3408e7ebbbd2cfc2b3ed8370412b3363882719"
+      },
+      "src/cowasm/archz80.cow": {
+        "bytes": 72974,
+        "path": "src/cowasm/archz80.cow",
+        "sha256": "5e71c1c7603d4c760840653eea4bf7f28eebc137ee5b48f52b3bc511b527077b"
+      },
+      "tests/cowasmz80/fixtures/intel-aliases.cow": {
+        "bytes": 710,
+        "path": "tests/cowasmz80/fixtures/intel-aliases.cow",
+        "sha256": "7395bc110913d0566ffe6b8911518a1a01da6e43bdde9185190c2172e440dc50"
+      },
+      "tests/cowasmz80/fixtures/intel-aliases.good": {
+        "bytes": 9,
+        "path": "tests/cowasmz80/fixtures/intel-aliases.good",
+        "sha256": "a14c440b8e7e3ff5ce4c19f303639d83306fe6e17d67707983146747c6fbcb39"
+      },
+      "tests/cowasmz80/qualify-hosted.py": {
+        "bytes": 24771,
+        "path": "tests/cowasmz80/qualify-hosted.py",
+        "sha256": "915ef57d05cbd71477d466e032b9be517d13ccee906b0e7dd90a703e12fbe12e"
+      },
+      "tests/cowasmz80/qualify.py": {
+        "bytes": 22956,
+        "path": "tests/cowasmz80/qualify.py",
+        "sha256": "facd5502304152dcb388f02b691af1e8b9ff25fa8260d533535a9bed5b153c7d"
+      },
+      "tests/cpm-wasm/cases.json": {
+        "bytes": 3898,
+        "path": "tests/cpm-wasm/cases.json",
+        "sha256": "7e06878ed43c96966b47c4bf8f2b6968b4875ceeb5e76aba905864f8a2ee4ec7"
+      },
+      "tests/cpm-wasm/qualification.mjs": {
+        "bytes": 28683,
+        "path": "tests/cpm-wasm/qualification.mjs",
+        "sha256": "851777f106d277d0439886544e2fef5198b74072cc0c5e8687e4876189e07c9e"
+      },
+      "tests/test_cowasmz80.py": {
+        "bytes": 39368,
+        "path": "tests/test_cowasmz80.py",
+        "sha256": "9581871465ea1f54447e821d42fe742aa743a1e0f7657c8586bbf9fc7d18ea58"
+      }
+    },
+    "status": "",
+    "tree": "b6473befdcbb9713ed54d0700822428b8b53815e"
+  },
+  "sourceStable": true,
+  "sourceStart": {
+    "assembler": {
+      "bytes": 389704,
+      "path": "bin/cowasm-for-z80-with-nncgen",
+      "sha256": "ab83463cc5e89301f7551981eb3c1c1d85c2367378cdcdbd8f046d6ce838fe61"
+    },
+    "commit": "da89a1ff0acc18b89453bd0eef01ba7aef63ed4b",
+    "files": {
+      "doc/cowasmz80.md": {
+        "bytes": 11559,
+        "path": "doc/cowasmz80.md",
+        "sha256": "e99acf5dad8771da281e84ef2f3408e7ebbbd2cfc2b3ed8370412b3363882719"
+      },
+      "src/cowasm/archz80.cow": {
+        "bytes": 72974,
+        "path": "src/cowasm/archz80.cow",
+        "sha256": "5e71c1c7603d4c760840653eea4bf7f28eebc137ee5b48f52b3bc511b527077b"
+      },
+      "tests/cowasmz80/fixtures/intel-aliases.cow": {
+        "bytes": 710,
+        "path": "tests/cowasmz80/fixtures/intel-aliases.cow",
+        "sha256": "7395bc110913d0566ffe6b8911518a1a01da6e43bdde9185190c2172e440dc50"
+      },
+      "tests/cowasmz80/fixtures/intel-aliases.good": {
+        "bytes": 9,
+        "path": "tests/cowasmz80/fixtures/intel-aliases.good",
+        "sha256": "a14c440b8e7e3ff5ce4c19f303639d83306fe6e17d67707983146747c6fbcb39"
+      },
+      "tests/cowasmz80/qualify-hosted.py": {
+        "bytes": 24771,
+        "path": "tests/cowasmz80/qualify-hosted.py",
+        "sha256": "915ef57d05cbd71477d466e032b9be517d13ccee906b0e7dd90a703e12fbe12e"
+      },
+      "tests/cowasmz80/qualify.py": {
+        "bytes": 22956,
+        "path": "tests/cowasmz80/qualify.py",
+        "sha256": "facd5502304152dcb388f02b691af1e8b9ff25fa8260d533535a9bed5b153c7d"
+      },
+      "tests/cpm-wasm/cases.json": {
+        "bytes": 3898,
+        "path": "tests/cpm-wasm/cases.json",
+        "sha256": "7e06878ed43c96966b47c4bf8f2b6968b4875ceeb5e76aba905864f8a2ee4ec7"
+      },
+      "tests/cpm-wasm/qualification.mjs": {
+        "bytes": 28683,
+        "path": "tests/cpm-wasm/qualification.mjs",
+        "sha256": "851777f106d277d0439886544e2fef5198b74072cc0c5e8687e4876189e07c9e"
+      },
+      "tests/test_cowasmz80.py": {
+        "bytes": 39368,
+        "path": "tests/test_cowasmz80.py",
+        "sha256": "9581871465ea1f54447e821d42fe742aa743a1e0f7657c8586bbf9fc7d18ea58"
+      }
+    },
+    "status": "",
+    "tree": "b6473befdcbb9713ed54d0700822428b8b53815e"
+  },
+  "startedAt": "2026-12-01T15:16:48.832468+00:00"
+}

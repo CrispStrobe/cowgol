@@ -23,40 +23,113 @@ Master was aligned with a non-forced fast-forward after checking its expected
 old head. Twelve skipped opt-in jobs were excluded from the pass count.
 The A04 oracle assessment and its qualification limits are preserved.
 
-## Implementation checkpoint
+## Corpus implementation and discovered failures
 
 Private [corpus PR #17](https://github.com/CrispStrobe/cowgol-corpus/pull/17)
-saves implementation `77378c3751558da5dba4768a6063bf4c25844541`, exact tree
-`31489bbe67ab440162d5d13127b26df3904cd134`. It adopts the owned Z80 assembler
-for current file probes and contextual units, binds the selected executable
-into resume identity, validates protected publication and Z80 layout evidence,
-and preserves an explicit zmac reference choice. Cross-architecture selection
-and contradictory assembler/diagnostic evidence are rejected.
+saves implementation `77378c3751558da5dba4768a6063bf4c25844541` and the
+next qualification/evidence checkpoint `dd2894a97b3767038cdcc77fcba6fcc196010eda`.
+Current file probes and contextual units select owned Z80 assembly, bind the
+selected executable into resume identity, validate protected publication and
+Z80 layout evidence, and retain an explicit zmac reference choice. Wrong
+architectures and contradictory assembler/diagnostic evidence are rejected.
 
-A fresh native compiler was built from clean integrated public source
-`d371255e`. Six actual Z80 integration tests pass: multi-module execution and
-byte agreement, branch/indexed/unsigned-DWORD cases, corrupt evidence,
-missing-tool refusal, previous-artifact preservation, and same-size executable
-changes invalidating resume. The full local corpus harness reports 243 methods:
-242 pass and one MiNT-dependent test is excluded because its tools are absent.
-These are local results; queued hosted work is not counted as passed.
+The first complete four-cohort run on clean integrated compiler `d371255e`
+found a real lost success: Z80 owned 197/201 versus reference 198/201.
+8080 owned/reference remained 198/201 with exact artifacts. All four complete
+reports resumed without rebuilding or changing receipt bytes. Contextual
+exploration covered all 66 units per assembler after six missing provider
+inputs were restored with exact hash checks. Its failures exposed Intel
+MVI/STA aliases, leading-underscore symbols, workspace ASSERT guards, and
+DEFM with both quote styles. The sources and provider guards were preserved.
+The private report retains the original failures and development probes.
 
-Both complete 201-input CP/M file cohorts are now selected in routine hosted
-qualification. Current Z80 contextual/provider replay and frozen historical
-reproduction compatibility are the next checkpoint. Historical compiler pins,
-recipes, source files, baselines and measured results retain their identities.
-All 850 indexed archive files were locally checked against their recorded
-source hashes. Private inputs and raw corpus receipts remain in that repository.
+The historical reproduction helpers now explicitly select zmac under their
+original compiler pins. Fresh reproduction at original `38ae080c` and fixed
+emulator `25f9fd95` preserves the scenarios, independent oracles, negative
+controls and documented original-BE-save improvement. All 850 indexed archive
+files remain unchanged. The new current-context gate covers all nine manifests
+through three production runners, both selected assemblers and actual durable
+resume. Historical recipes, baseline bytes and measured results are retained.
 
-## Remaining gates
+## Public compatibility repair
 
-This report is an in-progress checkpoint. Before integration, require the
-complete owned/reference file cohorts, current provider/application execution,
-retained negative controls, unchanged recipe/source identities, durable resume,
-and the applicable hosted checks on the final implementation tree.
+Public [PR #39](https://github.com/CrispStrobe/cowgol/pull/39) saves final producer
+`da89a1ff0acc18b89453bd0eef01ba7aef63ed4b`, exact tree
+`b6473befdcbb9713ed54d0700822428b8b53815e`. The implementation adds:
 
-Full A03 also retains separate application-worker/assets adoption, historical
+- Intel MVI/STA operand forms with strict register/immediate/address checks.
+- Leading-underscore symbols and references.
+- ASSERT truth, equality and bounds checks evaluated after layout convergence,
+  with forward references and full signed/unsigned expression identity.
+- DEFM and both quoted-string delimiters, preserving case, dollar signs,
+  opposite quote characters and doubled-delimiter escapes.
+
+False assertions, invalid operands and malformed strings preserve previously
+published output. Independently authored public fixtures exercise these forms
+in native, packaged WASM and both CP/M guest-host paths. Private source is not
+included. Deterministic DS zero-fill remains the documented assembler contract.
+
+History is incremental: `7f97cc1` captured an ASSERT test draft before its
+implementation and is retained as an unqualified intermediate snapshot;
+`6666a456` restores the verified alias/identifier checkpoint; `da89a1ff`
+contains the complete source and test changes. No history was rewritten.
+
+## Exact-producer local qualification
+
+The clean `da89a1ff` compiler has passed:
+
+| Gate | Actual result |
+| --- | --- |
+| Z80 bootstrap and freshly rebuilt native suites | 55/55 in each route |
+| 8080 bootstrap and freshly rebuilt native regressions | 33/33 in each route |
+| Unchanged native compiler fixtures, public contexts and BIOS | 50/50 exact byte/layout cases |
+| Native programs under both assembler selections | 98 exact-output executions |
+| Owned assembler on 8080 and Z80 CP/M guest hosts | 12/12 finite byte/error/publication cases |
+| Fresh portable package and independent prepared-source rebuild | All 30 payloads byte-identical |
+| Portable Node main/worker | 27 executions in each context |
+| Portable Firefox page/worker | 29 executions in each context |
+
+Node and Firefox each exercise the new complete application, independent raw
+byte controls, seven successful raw assembler cases including recovery and
+eight expected failures. Local Node is 24.22.3; hosted Node 22 and other host
+operating systems remain separate gates. Browser dependency failures and fresh
+retries retain their own receipts. More final results will be recorded after
+the remaining checks complete.
+
+The [native evidence archive](a03-intel-aliases-public-evidence.tar.xz) retains
+all public development failures and the complete formal native/guest artifacts,
+with an embedded member inventory. Its [digest manifest](native-evidence.json),
+[native summary](native-qualification.json), [8080 regression](8080-regression.json)
+and [prepared-source comparison](prepared-source-comparison.json) are adjacent.
+The original receipt label clarification is retained alongside the exact
+commands and executable hashes; no result was relabeled by an evidence commit.
+
+## Explicit reserved-storage disposition
+
+The real provider comparison found two three-byte differences in unfilled
+DEFS storage: owned output is zero, while zmac reproducibly retains prior-pass
+text bytes. Listings agree on the DMA/counter span and every other image byte
+is identical. The provider initializes both fields before reading them.
+The existing public DS-zero contract is preserved; no private source was
+rewritten to conceal the difference.
+
+All 20 bounded full-application save/load/quit and truncated/corrupt-control
+executions pass on the two actual image pairs. Raw output and saved-file bytes
+match across assembler selections. A new private disposition is being bounded
+to the exact contexts, source hashes, image hashes and storage spans; fresh
+execution remains mandatory. These two images must be reported as documented
+reserved-storage differences, never as whole-image byte identity. Every other
+comparison stays strict, and unexpected differences fail.
+
+## Remaining gates and task scope
+
+This report is still an in-progress checkpoint. Before integration, require the
+complete repaired file and contextual cohorts on saved clean source, all
+negative/recovery/resume controls, retained raw evidence, and every applicable
+hosted check. Queued and skipped jobs do not establish qualification. Public
+main/master and private main have not moved to the new implementation.
+
+Full A03 retains separate application-worker/assets adoption, historical
 relocatable-object disposition and optional-reference distribution gates.
 D03 SDK/runtime attribution and the recorded false default-payload policy
-result remain unchanged. No new browser or physical-hardware qualification
-is claimed by this corpus increment.
+result remain open. No physical-hardware qualification is claimed.
