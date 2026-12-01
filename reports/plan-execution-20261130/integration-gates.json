@@ -20,7 +20,8 @@
     "Apply fullTierAdditionalWorkflowJobs only when fullTierRequired is true. Do not treat scoped-tier skipped AVR/Eater jobs as required scoped successes.",
     "Re-evaluate workflow applicability after each base update: newly present source-reproducibility, core/selected and C-profile workflows may add gates beyond these checkpoint minimums.",
     "A report-only descendant preserves its explicitly identified producer evidence, but hosted acceptance must still match the current head/prospective merge tree.",
-    "If actions/runs omits an expected workflow, cross-check commit check-runs and direct run/job endpoints before declaring it absent; PR30 demonstrated a listing inconsistency. Direct queued jobs still do not pass gates."
+    "If actions/runs omits an expected workflow, cross-check commit check-runs and direct run/job endpoints before declaring it absent; PR30 demonstrated a listing inconsistency. Direct queued jobs still do not pass gates.",
+    "PR31 is temporarily based on work/a02-prerequisites-20261201 to keep its A02 diff scoped. Never merge into that temporary branch or substitute the combined prerequisite branch for PR26/27/30. Retarget main only after scoped prerequisites integrate, reconcile actual main, and qualify the exact resulting tree."
   ],
   "requiredWorkflowJobs": {
     ".github/workflows/core-build.yml": [
@@ -207,7 +208,7 @@
     },
     {
       "number": 26,
-      "observedHead": "4c403eaee390126a11cc01304dc3cb5de534e6eb",
+      "observedHead": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7",
       "requiredWorkflows": [
         ".github/workflows/core-build.yml",
         ".github/workflows/ccpp.yml",
@@ -226,8 +227,9 @@
       "minimumJobs": 47,
       "fullTierRequired": true,
       "dependencies": [],
-      "qualifiedLocalProducer": "a2d4fed2771115d01621e8d6fa7a3f41a16b629d",
-      "reconciledTree": "24ba193d95bb4ca1193e7f12a5dbc3f203dd7c1e"
+      "qualifiedLocalProducer": "4c403eaee390126a11cc01304dc3cb5de534e6eb",
+      "reconciledTree": "24ba193d95bb4ca1193e7f12a5dbc3f203dd7c1e",
+      "qualifiedTree": "24ba193d95bb4ca1193e7f12a5dbc3f203dd7c1e"
     },
     {
       "number": 27,
@@ -285,7 +287,7 @@
     },
     {
       "number": 28,
-      "observedHead": "84f577dfa421f7c1c0489e043769fc949b77134a",
+      "observedHead": "9868b61e2eaa4ce7d631b20980d1991630bd9688",
       "requiredWorkflows": [
         ".github/workflows/ccpp.yml",
         ".github/workflows/brickwright.yml"
@@ -293,7 +295,38 @@
       "minimumJobs": 2,
       "fullTierRequired": false,
       "dependencies": [],
-      "scope": "Tracker documentation; this is the pre-receipt checkpoint, so refresh its actual head and statuses before integration."
+      "scope": "Tracker documentation and raw evidence; refresh actual head and statuses before integration."
+    },
+    {
+      "number": 31,
+      "observedHead": "cc456c928877844dd250482ab9077f41b03e1698",
+      "requiredWorkflows": [
+        ".github/workflows/core-build.yml",
+        ".github/workflows/ccpp.yml",
+        ".github/workflows/brickwright.yml",
+        ".github/workflows/brickwright-wasm.yml",
+        ".github/workflows/brickwright-embedded.yml",
+        ".github/workflows/brickwright-rp2040.yml",
+        ".github/workflows/brickwright-8051.yml",
+        ".github/workflows/brickwright-retro.yml",
+        ".github/workflows/brickwright-riscv.yml",
+        ".github/workflows/brickwright-targets.yml",
+        ".github/workflows/wasm-application-host.yml",
+        ".github/workflows/wasm-cpm-board.yml",
+        ".github/workflows/source-reproducibility.yml"
+      ],
+      "minimumJobs": 47,
+      "fullTierRequired": true,
+      "dependencies": [
+        26,
+        27,
+        30
+      ],
+      "temporaryBase": "work/a02-prerequisites-20261201",
+      "requiredFinalBase": "main",
+      "scope": "A02 native driver and reusable portable 8080 assembler adoption; actual P02 application/assets and broader corpus gates remain separate",
+      "reconciledTree": "5c0e5e0649e94d3c5444955d82c4d639eb6112b0",
+      "draft": true
     }
   ],
   "specificSteps": {

@@ -1,0 +1,16 @@
+test_selected_c_host_honors_cc_with_no_gcc_command (__main__.SelectedBuildTests.test_selected_c_host_honors_cc_with_no_gcc_command) ... FAIL
+
+======================================================================
+FAIL: test_selected_c_host_honors_cc_with_no_gcc_command (__main__.SelectedBuildTests.test_selected_c_host_honors_cc_with_no_gcc_command)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a92682616808/d02-review/tests/test_selected_build.py", line 210, in test_selected_c_host_honors_cc_with_no_gcc_command
+    self.run_make(source, "host-stale-toolchain-rejected", "CC=cc", "target/nncgen",
+  File "/workspace/scratch/a92682616808/d02-review/tests/test_selected_build.py", line 74, in run_make
+    self.assertNotEqual(result.returncode, 0, "missing selected input was accepted")
+AssertionError: 0 == 0 : missing selected input was accepted
+
+----------------------------------------------------------------------
+Ran 1 test in 9.398s
+
+FAILED (failures=1)

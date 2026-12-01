@@ -84,6 +84,64 @@ generation, not a completed browser firmware or native Windows executable
 claim. Local Chromium extraction and WebKit library prerequisites were repaired
 without changing assertions; original failed-launch logs are retained.
 
+### D02
+
+The [source and test receipt](d02/qualification.json) binds the repaired
+build-graph fingerprint to tree `24ba193d`. Two core tests pass, including
+46 host fixtures and two identical bootstrap generations with an independent
+bootstrap execution. All five selected-build tests pass across the initial
+successful cases and the prerequisite-corrected CP/M rerun: 36 real example
+images and 230 fixture executions. The first CP/M attempt's missing readline
+header is preserved, alongside the successful rerun on identical clean source.
+Catalog, bootstrap publication and CP/M publication controls also pass.
+
+Current remote head `6362f95e` has exactly the tested repair tree. A proposed
+workflow-filter addition was already present in D02, so the duplicate was
+removed by a normal follow-up commit. This does not claim a new workflow fix.
+The [independent review correction](d03/independent-review/README.md) records
+the mistaken initial finding and its resolution.
+
+### D03
+
+The [current receipt](d03/qualification.json) qualifies clean public source
+`524f042d` with two independently generated packages: all 28 files, including
+the provenance manifest, match exactly. The trusted inventory covers 792
+original inputs, 28 prepared inputs, two runtime objects and 16 runtime
+members. Prepared-input reconstruction reproduces all 26 payloads. Four
+comparison controls and all sixteen adversarial package controls pass.
+
+Sixteen native references were freshly rebuilt. Node 24 executes 19 cases
+on both main thread and worker; Chromium, Firefox and WebKit execute 20 cases
+each on pages and workers. Every host retains the repaired BIOS witness,
+real CP/M boot/completion, entered-loop cancellation, responsive parent and
+fresh-worker recovery. Raw receipts, logs, the exact compiler ZIP and native
+reference ZIP are saved with the report. Earlier host/publication controls
+remain explicitly bound to their preceding tree rather than relabeled.
+
+## A02 native and portable adoption checkpoint
+
+[PR #31](https://github.com/CrispStrobe/cowgol/pull/31) saves the next bounded
+implementation on public `cc456c92`, tree `5c0e5e06`. It defaults native
+`ncpm` and the reusable portable `cpm8080` API to Cowgol's owned assembler,
+validates the explicit layout against real COM bytes and linker workspace,
+and keeps explicit zmac comparisons and the current Z80 route. Package
+source reconstruction, component membership and target selection now cover
+the additional owned WASM stage. Native reference manifests explicitly use
+zmac, preserving an independent differential oracle.
+
+The native production route builds with zmac physically absent; selecting
+the reference executor still requires its zmac-built BIOS. All targets and
+notices remain. Development tests pass; the clean checkpoint is now being
+used for fresh package production, native integration and real portable-host
+qualification. Those results are not yet claimed by this checkpoint.
+
+The PR uses a temporary prerequisite base combining the repaired D02/D03
+branches. Do not merge it into that branch. Integrate the scoped prerequisite
+PRs, retarget A02 to main, reconcile the actual main and qualify the exact
+combined tree. P02 application-worker/assets adoption, broader contextual
+corpus work, A03 Z80 replacement and unresolved payload attribution remain
+separate gates. The package's default payload policy is still false.
+
 ## Integration requirements
 
 Current-head hosted jobs and exact prospective trees remain authoritative.

@@ -1,0 +1,80 @@
++ make NINJAFLAGS=-j2 bin/cowfe-for-16bit-with-nncgen bin/cowbe-for-z80-with-ncgen bin/cowbe-for-8080-with-ncgen bin/cowlink-for-ncpmz-with-ncgen bin/cowlink-for-ncpm-with-ncgen rt/cpm/+cowgolcoo rt/cpmz/+cowgolcoo bin/zmac
+AB
+loading build.py
+loading config.py
+loading tools/amigacpmemu/build.py
+loading build/c.py
+loading build/utils.py
+loading build/toolchain.py
+loading third_party/musashi/build.py
+loading third_party/apout/build.py
+loading tools/ataritosemu/build.py
+loading src/misc/build.py
+loading src/build.py
+loading src/toolchains.py
+loading third_party/zmac/build.py
+loading build/yacc.py
+loading build/tass64.py
+loading build/nasm.py
+loading third_party/djlink/build.py
+loading src/cowfe/build.py
+loading third_party/lemon/build.py
+loading bootstrap/build.py
+loading rt/cgen/build.py
+loading src/cowbe/build.py
+loading tools/newgen/build.py
+loading build/gpp.py
+loading src/cowlink/build.py
+loading src/cowwrap/build.py
+loading src/cowbdmp/build.py
+loading src/cowdis/build.py
+loading tools/cpmemu/build.py
+loading third_party/z80ex/build.py
+loading third_party/emu2/build.py
+loading tools/fuzix6303emu/build.py
+loading third_party/rc2014emu/build.py
+loading tools/lx68kemu/build.py
+loading tools/build.py
+loading tools/obpemu/build.py
+loading tools/tubeemu/build.py
+loading third_party/lib6502/build.py
+loading dist/cpm/build.py
+loading rt/cpm/build.py
+loading dist/cpmz/build.py
+loading rt/cpmz/build.py
+loading examples/build.py
+loading rt/unixv7/build.py
+loading src/cowasm/build.py
+loading rt/bk10dx/build.py
+loading rt/fuzix6303/build.py
+loading rt/eater6502/build.py
+loading tests/build.py
+[1/52] FLEX tools/newgen/+lexer
+[2/52] MKCOBOUT src/+coboutcoh
+[3/52] RULE src/cowbe/+src/cowbe/+gen-cgen/preprocessed
+[4/52] COPY src/cowfe/+arch-cgen
+[5/52] MKIBURGCODES src/+iburgcodes
+[6/52] MKMIDCODESFE src/+midcodesfecoh
+[7/52] MKMIDCODESBE src/+midcodesbecoh
+[8/52] COPY src/cowlink/+arch-cgen
+[9/52] MKCOBIN src/+cobincoh
+[10/52] COPY src/cowfe/+arch-16bit
+[11/52] CC bootstrap/+cowwrap/bootstrap/cowwrap.bootstrap.c
+[12/52] CC third_party/lemon/+lemon-cowgol/third_party/lemon/lemon-cowgol.c
+[13/52] CC bootstrap/+cowlink/bootstrap/cowlink-cgen.bootstrap.c
+[14/52] CLINK bootstrap/+cowwrap
+[15/52] CC third_party/lemon/+lemon/third_party/lemon/lemon.c
+[16/52] COWWRAP-NCGEN rt/cgen/+cowgolcoo
+FAILED: .obj/rt/cgen/+cowgolcoo/cowgol.coo 
+rm -rf .obj/rt/cgen/+cowgolcoo/sandbox&&python3 build/_sandbox.py --link -s .obj/rt/cgen/+cowgolcoo/sandbox .obj/bootstrap/+cowwrap/cowwrap rt/cgen/cowgol.cos&&(cd .obj/rt/cgen/+cowgolcoo/sandbox && mkdir -p .obj/rt/cgen/+cowgolcoo )&&(cd .obj/rt/cgen/+cowgolcoo/sandbox && chronic .obj/bootstrap/+cowwrap/cowwrap rt/cgen/cowgol.cos .obj/rt/cgen/+cowgolcoo/cowgol.coo )&&python3 build/_sandbox.py --export -s .obj/rt/cgen/+cowgolcoo/sandbox .obj/rt/cgen/+cowgolcoo/cowgol.coo
+Can't locate IPC/Run.pm in @INC (you may need to install the IPC::Run module) (@INC entries checked: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/x86_64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /workspace/scratch/a92682616808/toolchain/root/usr/bin/chronic line 57.
+BEGIN failed--compilation aborted at /workspace/scratch/a92682616808/toolchain/root/usr/bin/chronic line 57.
+[17/52] CC bootstrap/+cowbe/bootstrap/cowbe-cgen.bootstrap.c
+[18/52] CLINK third_party/lemon/+lemon-cowgol
+[19/52] CLINK third_party/lemon/+lemon
+[20/52] CLINK bootstrap/+cowlink
+[21/52] CC bootstrap/+cowfe/bootstrap/cowfe-cgen.bootstrap.c
+ninja: build stopped: subcommand failed.
+Environment changed --- regenerating
+make: *** [build/ab.mk:126: bin/cowfe-for-16bit-with-nncgen] Error 1
+cowgol CP/M WASM tools: make exited with status 2

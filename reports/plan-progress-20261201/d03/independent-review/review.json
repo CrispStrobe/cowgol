@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "reviewedCommit": "524f042d3cb3af4f3f2fb81db9370954a6316488",
+  "tree": "2d05a047ea0aa4ad55f7cce1324867ea07a3704b",
+  "productionComparatorChangedByRepair": false,
+  "productionVerifierChangedByRepair": false,
+  "comparisonTestsPassed": 4,
+  "adversarialVerifierTestsPassed": 16,
+  "sourceInputs": 792,
+  "preparedInputs": 28,
+  "payloads": 27,
+  "runtimeMembers": 16,
+  "components": 9,
+  "defaultPayloadPolicySatisfied": false,
+  "d02Integration": {
+    "reference": "1884747a",
+    "conflictingFile": "scripts/build-cpm-wasm-tools.py",
+    "resolution": "preserve D03 COMPONENTS.source_names(ROOT); that helper already includes native_targets.py among selected tracked root files",
+    "futureGateGap": "wasm-cpm-board.yml push/pull_request paths omit native_targets.py; original-source workflow already includes it; current PRs select matrix through other changed paths"
+  }
+}

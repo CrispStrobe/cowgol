@@ -88,7 +88,8 @@ consumer-adoption tasks.
 The existing D01 and C01 branches now preserve main through P04 at published
 `2aaa4857` and `2b7f4efb`. D03 reconciles that D01 at `5b3b9583`, then repairs
 P03 comparison controls for the stronger trusted-source checks at `524f042d`.
-D02 `4c403eae` fixes a reproduced missing `src/toolchains.py` content dependency:
+D02 repair `4c403eae` (current head `6362f95e` has the same tree) fixes a
+reproduced missing `src/toolchains.py` content dependency:
 an invalid same-size/timestamp-preserved edit previously returned a stale
 successful build, even after graph deletion because Python bytecode was stale.
 The real regression now requires rejection, output preservation and recovery.
@@ -100,6 +101,18 @@ oracles. D01's combined byte-preservation and host controls also pass. See the
 The new implementation heads require their own current hosted gates; earlier
 green jobs remain historical. None of these reconciliation checkpoints alone
 closes D02/D03's later distribution increments or downstream package adoption.
+
+### A02 implementation checkpoint
+
+[PR #31](https://github.com/CrispStrobe/cowgol/pull/31) now saves the native
+and reusable-package 8080 adoption increment at `cc456c92`. The owned assembler
+is the 8080 default, explicit zmac comparison remains available, and Z80 keeps
+its working assembler. Strict COM/layout validation, staged publication,
+package reconstruction and independent native references are retained.
+Fresh source-bound local and hosted qualification is running. The draft's
+temporary prerequisite branch is not an integration destination: integrate
+#26/#27/#30 first, retarget to current main, reconcile and qualify. P02 actual
+worker/assets adoption and the remaining broader A02 corpus gates stay open.
 
 ## Task index
 
@@ -118,7 +131,7 @@ target IDs proposed in a card do not exist until implemented.
 | [P03](doc/wasm-portability-roadmap.md#p03) | Stable original-source compiler generation across clean hosts | COMPLETE through PR #23; preserve original-source comparison and separate prepared-source proof |
 | [P04](doc/wasm-portability-roadmap.md#p04) | Application-WASM output bounds, worker cancellation/recovery | COMPLETE through PR #25; preserve resource and lifecycle gates |
 | [A01](doc/wasm-portability-roadmap.md#a01) | Repair cowasm8080 operands/ranges and layout interface | COMPLETE scoped A01 through PR #24; production adoption remains A02/A03 |
-| [A02](doc/wasm-portability-roadmap.md#a02) | Adopt cowasm8080 in native and WASM CP/M consumers | A01, D03; P02 consumer integration |
+| [A02](doc/wasm-portability-roadmap.md#a02) | Adopt cowasm8080 in native and WASM CP/M consumers | Native/portable increment in PR #31; prerequisite integration and exact-source gates remain; P02 application adoption is separate |
 | [A03](doc/wasm-portability-roadmap.md#a03) | Implement/adopt required Z80 assembly and retire mandatory zmac | A01/A02; migrate every invocation first |
 | [X01](doc/wasm-portability-roadmap.md#x01) | Produce validated DOS MZ using owned/permissive assembly/linking | Prototype ready; D03 for product package |
 | [X02](doc/wasm-portability-roadmap.md#x02) | Complete browser DOS compiler and existing CPU/DOS execution | X01, D03; P04 lifecycle contract |
