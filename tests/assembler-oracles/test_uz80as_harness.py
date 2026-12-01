@@ -88,7 +88,13 @@ class HarnessTests(unittest.TestCase):
 
     def test_consistent_source_package_is_accepted(self):
         root, _ = self.package()
-        self.assertEqual(U.check_package(root)[0], root / "uz80as")
+        self.assertEqual(U.check_package(root)[0], root.resolve() / "uz80as")
+
+    def test_source_package_under_aliased_root_is_accepted(self):
+        root, _ = self.package()
+        alias = self.root / "package alias"
+        alias.symlink_to(root, target_is_directory=True)
+        self.assertEqual(U.check_package(alias)[0], root.resolve() / "uz80as")
 
     def test_mutated_executable_and_missing_notice_are_rejected(self):
         root, manifest = self.package()
@@ -210,6 +216,18 @@ class HarnessTests(unittest.TestCase):
         self.assertEqual(args[:4], ["-t", "i8080", "-f", "00"])
         self.assertNotIn("-u", args)
         self.assertNotIn("-x", args)
+
+    def test_owned_and_reference_outputs_under_aliased_root_are_accepted(self):
+        actual = self.root / "actual"
+        actual.mkdir()
+        alias = self.root / "workspace alias"
+        alias.symlink_to(actual, target_is_directory=True)
+        for kind in ("owned", "reference"):
+            with self.subTest(kind=kind):
+                binary = self.fake_owned_positive() if kind == "owned" else self.fake_positive()
+                result = U.assemble_case(self.case(), kind, binary, alias / kind, 2)
+                self.assertTrue(result["passed"], result["problems"])
+                self.assertIsNone(result["byteMismatch"])
 
     def test_crash_and_silent_rejection_cannot_count_as_expected_error(self):
         case = self.case()
