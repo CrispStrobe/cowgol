@@ -10,12 +10,12 @@ import re
 import tarfile
 
 TOOLS = ("cowfe-16bit", "cowbe-z80", "cowbe-8080", "cowlink-ncpmz", "cowlink-ncpm",
-         "cowasm-8080", "zmac")
+         "cowasm-8080", "cowasm-z80", "zmac")
 ASSEMBLER_SELECTION = {
     "cpm8080": {"default": "cowasm8080", "alternatives": ["zmac"],
                 "defaultTool": "cowasm-8080", "layout": "cowasm-layout-v1"},
-    "cpmz80": {"default": "zmac", "alternatives": [],
-               "defaultTool": "zmac", "layout": "zmac-top-listing"},
+    "cpmz80": {"default": "cowasmz80", "alternatives": ["zmac"],
+               "defaultTool": "cowasm-z80", "layout": "cowasm-layout-v1"},
 }
 FILES = {f"{tool}.{suffix}" for tool in TOOLS for suffix in ("mjs", "wasm")} | {
     "cowgol-cpm.mjs", "board-host.mjs", "runtime.json", "COPYING", "COPYING.brickwright",

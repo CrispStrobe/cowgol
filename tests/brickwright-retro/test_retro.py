@@ -268,7 +268,7 @@ if ArgvNext() != nil then bw_print_text("unexpected argument"); end if;
 
         def truncate_after_real_assembly(command, *args, **kwargs):
             result = actual_run(command, *args, **kwargs)
-            if Path(command[0]).name in ("zmac", Path(RETRO.OWNED_8080).name) and result.returncode == 0:
+            if Path(command[0]).name in ("zmac", Path(RETRO.OWNED_8080).name, Path(RETRO.OWNED_Z80).name) and result.returncode == 0:
                 image = Path(command[command.index("-o") + 1])
                 image.write_bytes(image.read_bytes()[:3])
             return result
@@ -294,6 +294,8 @@ if ArgvNext() != nil then bw_print_text("unexpected argument"); end if;
                         ("--target", "msdos", "--assembler", "zmac"),
                         ("--target", "msdos", "--assembler", "cowasm8080"),
                         ("--target", "cpmz80", "--assembler", "cowasm8080"),
+                        ("--target", "cpm8080", "--assembler", "cowasmz80"),
+                        ("--target", "msdos", "--assembler", "cowasmz80"),
                         ("--target", "cpm8080", "--assembler", "unknown")):
             with self.subTest(options=options):
                 process = subprocess.run([sys.executable, str(DRIVER), *options, "--build-only"],

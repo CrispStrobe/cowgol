@@ -1,8 +1,15 @@
 from build.c import cprogram
 from build.utils import objectify
-from third_party.zmac.build import zmac
+from build.ab import simplerule
 
-zmac(name="biosbdos", srcs=["./biosbdos.z80"])
+simplerule(
+    name="biosbdos",
+    ins=["src/cowasm+cowasm-for-z80-with-nncgen", "./biosbdos.z80",
+         "scripts/assemble-z80.py", "scripts/assemble-8080.py", "scripts/compile.py"],
+    outs=["=biosbdos.cim"],
+    commands=["$(PYTHON) $[ins[2]] $[ins[1]] --assembler $[ins[0]] -o $[outs[0]]"],
+    label="COWASM-Z80-BIOS",
+)
 
 objectify(name="biosbdosdata", src=".+biosbdos", symbol="biosbdosdata")
 

@@ -9,17 +9,21 @@ import create8080Backend from './cowbe-8080.mjs';
 import createZ80Linker from './cowlink-ncpmz.mjs';
 import create8080Linker from './cowlink-ncpm.mjs';
 import create8080Assembler from './cowasm-8080.mjs';
+import createZ80Assembler from './cowasm-z80.mjs';
 import createZmacAssembler from './zmac.mjs';
 
 const factories = new Map([
   ['cowfe-16bit', createFrontend], ['cowbe-z80', createZ80Backend],
   ['cowbe-8080', create8080Backend], ['cowlink-ncpmz', createZ80Linker],
   ['cowlink-ncpm', create8080Linker], ['cowasm-8080', create8080Assembler],
+  ['cowasm-z80', createZ80Assembler],
   ['zmac', createZmacAssembler],
 ]);
 const targets = new Map([
-  ['cpmz80', { backend: 'cowbe-z80', linker: 'cowlink-ncpmz', runtime: 'cpmz', cpu: '-z' }],
-  ['cpm8080', { backend: 'cowbe-8080', linker: 'cowlink-ncpm', runtime: 'cpm', cpu: '-8' }],
+  ['cpmz80', { backend: 'cowbe-z80', linker: 'cowlink-ncpmz', runtime: 'cpmz', cpu: '-z',
+    assembler: 'cowasmz80', assemblerTool: 'cowasm-z80', architecture: 'z80' }],
+  ['cpm8080', { backend: 'cowbe-8080', linker: 'cowlink-ncpm', runtime: 'cpm', cpu: '-8',
+    assembler: 'cowasm8080', assemblerTool: 'cowasm-8080', architecture: 'i8080' }],
 ]);
 const encoder = new TextEncoder();
 const text = new TextDecoder('utf-8', { ignoreBOM: true });
@@ -180,14 +184,14 @@ function parseAssemblerMetadata(bytes) {
   return metadata;
 }
 
-function validateAssemblerMetadata(com, metadata) {
+function validateAssemblerMetadata(com, metadata, architecture) {
   const exactKeys = (object, keys) => object !== null && typeof object === 'object' &&
     !Array.isArray(object) && Object.keys(object).length === keys.length && keys.every(key => Object.hasOwn(object, key));
   if (!exactKeys(metadata, ['schemaVersion', 'architecture', 'origin', 'imageEnd', 'imageSize',
     'initialSP', 'symbols', 'stackBytes', 'workspaceBytes'])) {
     throw new Error('incomplete or unexpected assembler metadata');
   }
-  if (metadata.schemaVersion !== 1 || metadata.architecture !== 'i8080') {
+  if (metadata.schemaVersion !== 1 || metadata.architecture !== architecture) {
     throw new Error('unsupported assembler metadata');
   }
   for (const key of ['origin', 'imageEnd', 'imageSize']) {
@@ -241,8 +245,8 @@ function validateCpm(com, assembly, top, tpaEnd) {
   return { loadAddress: 0x100, entryAddress: 0x100, stackBytes: 128, workspaceEnd, tpaEnd };
 }
 
-function validateOwnedCpm(com, assembly, metadata, tpaEnd) {
-  validateAssemblerMetadata(com, metadata);
+function validateOwnedCpm(com, assembly, metadata, tpaEnd, architecture) {
+  validateAssemblerMetadata(com, metadata, architecture);
   if (metadata.origin !== 0x100) throw new Error('CP/M COM origin must be 0x100');
   const memory = validateCpm(com, assembly, metadata.symbols.TOP, tpaEnd);
   if (metadata.initialSP !== metadata.symbols.WS || metadata.stackBytes !== 128 ||
@@ -256,8 +260,9 @@ function validateOwnedCpm(com, assembly, metadata, tpaEnd) {
  * Compile Cowgol source to a native CP/M COM using four isolated WASM stages.
  *
  * target: cpmz80 (default) or cpm8080. filename defaults to program.cow.
- * assembler: cowasm8080 (cpm8080 default) or zmac (cpmz80 default and the
- * explicit cpm8080 comparison choice). cowasm8080 cannot assemble cpmz80.
+ * assembler: cowasm8080 (cpm8080 default), cowasmz80 (cpmz80 default), or
+ * zmac (explicit compatibility/reference choice for either target). Owned
+ * assemblers are target-specific; selecting the other architecture fails.
  * files: extra project files, keyed by canonical relative path; values are
  * strings or Uint8Arrays. The main filename must not also appear in files.
  * includeDirs: canonical relative project directories, searched in order.
@@ -296,8 +301,8 @@ export async function compileCowgolCpm(source, options = {}) {
   const target = targetOption === undefined ? 'cpmz80' : targetOption;
   if (typeof target !== 'string' || !targets.has(target)) throw new TypeError('unsupported CP/M target');
   const profile = targets.get(target);
-  const assembler = assemblerOption === undefined ? (target === 'cpm8080' ? 'cowasm8080' : 'zmac') : assemblerOption;
-  if (assembler !== 'zmac' && (assembler !== 'cowasm8080' || target !== 'cpm8080')) {
+  const assembler = assemblerOption === undefined ? profile.assembler : assemblerOption;
+  if (assembler !== 'zmac' && assembler !== profile.assembler) {
     throw new TypeError('unsupported assembler for CP/M target ' + target);
   }
   const filename = '/work/' + relativePath(filenameOption === undefined ? 'program.cow' : filenameOption, 'filename');
@@ -450,8 +455,8 @@ export async function compileCowgolCpm(source, options = {}) {
   catch (error) {
     throw new CowgolCpmCompileError(profile.linker, 0, 'assembly is not valid UTF-8', allDiagnostics.slice(), error);
   }
-  if (assembler === 'cowasm8080') {
-    result = await tool('cowasm-8080', ['/out/program.asm', '-o', '/out/program.cim',
+  if (assembler !== 'zmac') {
+    result = await tool(profile.assemblerTool, ['/out/program.asm', '-o', '/out/program.cim',
       '-m', '/out/layout.json', '-l', '/out/program.lst'], result.files,
     ['/out/program.cim', '/out/layout.json', '/out/program.lst']);
   } else {
@@ -461,9 +466,9 @@ export async function compileCowgolCpm(source, options = {}) {
   const com = result.files.get('/out/program.cim');
   let memory, listing, layout = null;
   try {
-    if (assembler === 'cowasm8080') {
+    if (assembler !== 'zmac') {
       layout = parseAssemblerMetadata(result.files.get('/out/layout.json'));
-      memory = validateOwnedCpm(com, assembly, layout, tpaEnd);
+      memory = validateOwnedCpm(com, assembly, layout, tpaEnd, profile.architecture);
       listing = strictText.decode(result.files.get('/out/program.lst'));
     } else {
       listing = result.stdout;
