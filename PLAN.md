@@ -8,8 +8,9 @@ done. Read its shared handoff and qualification requirements before starting.
 
 The planning baseline was `afec6f7b`; execution began after PR #21.
 At the 1 December continuation, P01, P03, A01 and P04 are integrated on
-`main` at `0dcbb389a15ec14146e4f5c5c7c6e23d85f651ae`; default `master`
-remains at qualified P01 `f80ef483`. The
+`main` at `0dcbb389a15ec14146e4f5c5c7c6e23d85f651ae`. Default `master`
+has now been fast-forwarded to that same qualified revision after all 45 P04
+jobs and 21 substantive main repeats passed. The
 [current reconciliation and repair report](reports/plan-progress-20261201/README.md)
 records all 97 inspected branches, current source identities and new D02/D03
 integration fixes. Recheck remote heads and open PRs before edits; preserve
@@ -74,7 +75,7 @@ retain their original producing revisions.
 | C01 | [PR #29](https://github.com/CrispStrobe/cowgol/pull/29): explicit portable host/embedded-console C profiles | IN PROGRESS; evidence head `2af24ece`, clean producer `b177e3f3`; nine native-C byte matches, eight executions, missing-callback rejection, Node 22/24 and three browser engines qualified locally; hosted OS gates and integration remain |
 | D03 | [PR #30](https://github.com/CrispStrobe/cowgol/pull/30): CP/M component inventory and trusted-source verification | IN PROGRESS; evidence head `b6c62183`, clean producer `30bad5b2`; full source/notice and 26-payload reconstruction controls pass locally; temporarily based on D01; broader package closure and linked SDK attribution remain open |
 
-P01, P03, A01 and P04 are integrated on main at `0dcbb389a15ec14146e4f5c5c7c6e23d85f651ae`; master remains at qualified P01 `f80ef483210a4f40050042e96f00b7048c9fc2f5`. The remaining branches require reconciliation and exact current-head hosted gates. See the [1 December integration checkpoint](reports/plan-continuation-20261130/integration-20261201.json). Queued/skipped
+P01, P03, A01 and P04 are integrated on main at `0dcbb389a15ec14146e4f5c5c7c6e23d85f651ae`; master is now synchronized to the same qualified revision. The remaining branches require reconciliation and exact current-head hosted gates. See the [1 December integration checkpoint](reports/plan-continuation-20261130/integration-20261201.json). Queued/skipped
 jobs are not passed checks, and the remaining roadmap is not complete. Keep A02/A03 and P02
 behind their stated package/consumer prerequisites; D03 consumes the exact
 D01 disposition instead of inferring permission from the repository license.
@@ -109,8 +110,11 @@ and reusable-package 8080 adoption increment at `cc456c92`. The owned assembler
 is the 8080 default, explicit zmac comparison remains available, and Z80 keeps
 its working assembler. Strict COM/layout validation, staged publication,
 package reconstruction and independent native references are retained.
-Fresh source-bound local and hosted qualification is running. The draft's
-temporary prerequisite branch is not an integration destination: integrate
+Fresh source-bound local qualification passed: two identical original-source
+packages, 28 reconstructed payloads, full native/core/selected checks and
+180 actual portable executions. Hosted current-tree gates are still running.
+The PR is ready for review; its temporary prerequisite branch is not an
+integration destination: integrate
 #26/#27/#30 first, retarget to current main, reconcile and qualify. P02 actual
 worker/assets adoption and the remaining broader A02 corpus gates stay open.
 

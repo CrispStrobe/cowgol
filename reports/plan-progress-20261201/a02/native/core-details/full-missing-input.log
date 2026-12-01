@@ -1,0 +1,97 @@
+Environment changed --- regenerating
+AB
+loading build.py
+loading config.py
+loading native_targets.py
+loading src/misc/build.py
+loading src/build.py
+loading build/utils.py
+loading src/toolchains.py
+loading build/c.py
+loading build/toolchain.py
+loading build/tass64.py
+loading build/nasm.py
+loading src/cowfe/build.py
+loading third_party/lemon/build.py
+loading bootstrap/build.py
+loading rt/cgen/build.py
+loading src/cowbe/build.py
+loading tools/newgen/build.py
+loading build/yacc.py
+loading build/gpp.py
+loading src/cowlink/build.py
+loading src/cowwrap/build.py
+loading src/cowbdmp/build.py
+loading src/cowdis/build.py
+loading tools/build.py
+loading dist/cpm/build.py
+loading rt/cpm/build.py
+loading src/cowasm/build.py
+loading dist/cpmz/build.py
+loading rt/cpmz/build.py
+Error materialising Target('src/cowfe/+cowfe-for-16bit-with-ncpmz'): <function buildzmac at 0x7f7393a042c0>
+Arguments: {'self': Target('src/cowfe/+cowfe-for-16bit-with-ncpmz'), 'name': 'src/cowfe/+cowfe-for-16bit-with-ncpmz', 'srcs': [Target('src/cowfe/+src/cowfe/+cowfe-for-16bit-with-ncpmz/cowlink')], 'deps': [Target('src/cowfe/+src/cowfe/+cowfe-for-16bit-with-ncpmz/main'), Target('rt/cpmz/+cowgolcoo')], 'toolchain': Target('src/+ncpmz'), 'dir': '.obj/src/cowfe/+cowfe-for-16bit-with-ncpmz'}
+Error materialising Target('src/cowfe/+cowfe-for-16bit-with-ncpmz'): <function buildzmac at 0x7f7393a042c0>
+Arguments: {'self': Target('src/cowfe/+cowfe-for-16bit-with-ncpmz'), 'name': 'src/cowfe/+cowfe-for-16bit-with-ncpmz', 'srcs': [Target('src/cowfe/+src/cowfe/+cowfe-for-16bit-with-ncpmz/cowlink')], 'deps': [Target('src/cowfe/+src/cowfe/+cowfe-for-16bit-with-ncpmz/main'), Target('rt/cpmz/+cowgolcoo')], 'toolchain': Target('src/+ncpmz'), 'dir': '.obj/src/cowfe/+cowfe-for-16bit-with-ncpmz'}
+Error materialising Target('src/cowfe/+cowfe-for-16bit-with-ncpmz'): <function buildzmac at 0x7f7393a042c0>
+Arguments: {'self': Target('src/cowfe/+cowfe-for-16bit-with-ncpmz'), 'name': 'src/cowfe/+cowfe-for-16bit-with-ncpmz', 'srcs': [Target('src/cowfe/+src/cowfe/+cowfe-for-16bit-with-ncpmz/cowlink')], 'deps': [Target('src/cowfe/+src/cowfe/+cowfe-for-16bit-with-ncpmz/main'), Target('rt/cpmz/+cowgolcoo')], 'toolchain': Target('src/+ncpmz'), 'dir': '.obj/src/cowfe/+cowfe-for-16bit-with-ncpmz'}
+Error materialising Target('dist/cpmz/+cpmz'): <function export at 0x7f739391ccc0>
+Arguments: {'self': Target('dist/cpmz/+cpmz'), 'name': '+cpmz'}
+Error materialising Target('+all'): <function export at 0x7f739391ccc0>
+Arguments: {'self': Target('+all'), 'name': '+all', 'items': {'bin/amigacpmemu': Target('tools/amigacpmemu'), 'bin/apout': Target('third_party/apout'), 'bin/ataritosemu': Target('tools/ataritosemu'), 'bin/basicify': Target('src/misc/+basicify-with-nncgen'), 'bin/cowbdmp': Target('src/cowbdmp/+cowbdmp-with-nncgen'), 'bin/cowdis-tlcs90': Target('src/cowdis/+cowdis-for-tlcs90-with-nncgen'), 'bin/cpmemu': Target('tools/cpmemu'), 'bin/emu2': Target('third_party/emu2'), 'bin/fuzix6303emu': Target('tools/fuzix6303emu'), 'bin/lx68kemu': Target('tools/lx68kemu'), 'bin/mkadfs': Target('tools/+mkadfs'), 'bin/mkdfs': Target('tools/+mkdfs'), 'bin/obpemu': Target('tools/obpemu'), 'bin/tubeemu': Target('tools/tubeemu'), 'bin/zmac': Target('third_party/zmac')}}
+Traceback (most recent call last):
+  File "/workspace/scratch/a92682616808/a02/.obj/core-build-test/source/build/ab.py", line 768, in <module>
+    main()
+  File "/workspace/scratch/a92682616808/a02/.obj/core-build-test/source/build/ab.py", line 758, in main
+    t.materialise()
+  File "/workspace/scratch/a92682616808/a02/.obj/core-build-test/source/build/ab.py", line 359, in materialise
+    raise e
+  File "/workspace/scratch/a92682616808/a02/.obj/core-build-test/source/build/ab.py", line 323, in materialise
+    v = t.convert(v, self)
+        ^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a92682616808/a02/.obj/core-build-test/source/build/ab.py", line 460, in convert
+    return [target.targetof(x) for x in flatten(value)]
+            ^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a92682616808/a02/.obj/core-build-test/source/build/ab.py", line 378, in targetof
+    return targetof(value, self.cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a92682616808/a02/.obj/core-build-test/source/build/ab.py", line 451, in targetof
+    t.materialise()
+  File "/workspace/scratch/a92682616808/a02/.obj/core-build-test/source/build/ab.py", line 359, in materialise
+    raise e
+  File "/workspace/scratch/a92682616808/a02/.obj/core-build-test/source/build/ab.py", line 323, in materialise
+    v = t.convert(v, self)
+        ^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a92682616808/a02/.obj/core-build-test/source/build/ab.py", line 467, in convert
+    output = {k: target.targetof(v) for k, v in value.items()}
+                 ^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a92682616808/a02/.obj/core-build-test/source/build/ab.py", line 378, in targetof
+    return targetof(value, self.cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a92682616808/a02/.obj/core-build-test/source/build/ab.py", line 451, in targetof
+    t.materialise()
+  File "/workspace/scratch/a92682616808/a02/.obj/core-build-test/source/build/ab.py", line 359, in materialise
+    raise e
+  File "/workspace/scratch/a92682616808/a02/.obj/core-build-test/source/build/ab.py", line 354, in materialise
+    self.callback(**cbargs)
+  File "src/build.py", line 75, in cowgol
+    cowlink(
+  File "/workspace/scratch/a92682616808/a02/.obj/core-build-test/source/build/ab.py", line 243, in wrapper
+    t.materialise(replacing=True)
+  File "/workspace/scratch/a92682616808/a02/.obj/core-build-test/source/build/ab.py", line 359, in materialise
+    raise e
+  File "/workspace/scratch/a92682616808/a02/.obj/core-build-test/source/build/ab.py", line 354, in materialise
+    self.callback(**cbargs)
+  File "src/build.py", line 62, in cowlink
+    toolchain.assembler(replaces=self, srcs=[asm])
+  File "/workspace/scratch/a92682616808/a02/.obj/core-build-test/source/build/ab.py", line 243, in wrapper
+    t.materialise(replacing=True)
+  File "/workspace/scratch/a92682616808/a02/.obj/core-build-test/source/build/ab.py", line 359, in materialise
+    raise e
+  File "/workspace/scratch/a92682616808/a02/.obj/core-build-test/source/build/ab.py", line 354, in materialise
+    self.callback(**cbargs)
+  File "src/toolchains.py", line 116, in buildzmac
+    from third_party.zmac.build import zmac
+ModuleNotFoundError: No module named 'third_party.zmac'
+build/ab.mk:127: .obj/build.targets: No such file or directory
+make: *** [build/ab.mk:121: .obj/build.targets] Error 1

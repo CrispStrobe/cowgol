@@ -1,0 +1,18 @@
+test_argument_iteration_and_console_input (__main__.NativeRetroTests.test_argument_iteration_and_console_input) ... ok
+test_assembly_output_and_image_validation (__main__.NativeRetroTests.test_assembly_output_and_image_validation) ... ok
+test_brickwright_real_cpm_boot_load_and_warm_boot (__main__.NativeRetroTests.test_brickwright_real_cpm_boot_load_and_warm_boot) ... ok
+test_cpm_authoritative_top_checks_live_bytes_with_real_dead_tail (__main__.NativeRetroTests.test_cpm_authoritative_top_checks_live_bytes_with_real_dead_tail) ... ok
+test_cpm_top_listing_requires_one_complete_hex_symbol (__main__.NativeRetroTests.test_cpm_top_listing_requires_one_complete_hex_symbol) ... ok
+test_cpm_truncated_assembler_output_preserves_published_files (__main__.NativeRetroTests.test_cpm_truncated_assembler_output_preserves_published_files) ... ok
+test_default_cpm_assembler_matches_explicit_zmac_reference (__main__.NativeRetroTests.test_default_cpm_assembler_matches_explicit_zmac_reference) ... ok
+test_errors_preserve_previously_published_output (__main__.NativeRetroTests.test_errors_preserve_previously_published_output) ... ok
+test_invalid_target_and_tpa_are_rejected (__main__.NativeRetroTests.test_invalid_target_and_tpa_are_rejected) ... ok
+test_os_exit_semantics (__main__.NativeRetroTests.test_os_exit_semantics) ... ok
+test_published_example_signed_limits_and_empty_arguments (__main__.NativeRetroTests.test_published_example_signed_limits_and_empty_arguments) ... ok
+test_source_local_and_explicit_includes_with_spaces (__main__.NativeRetroTests.test_source_local_and_explicit_includes_with_spaces) ... ok
+test_upstream_arithmetic_pointers_initialisers_and_allocator (__main__.NativeRetroTests.test_upstream_arithmetic_pointers_initialisers_and_allocator) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 15.258s
+
+OK

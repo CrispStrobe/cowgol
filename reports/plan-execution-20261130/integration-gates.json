@@ -287,7 +287,7 @@
     },
     {
       "number": 28,
-      "observedHead": "9868b61e2eaa4ce7d631b20980d1991630bd9688",
+      "observedHead": "ca2f22bfe4c0941eba1d307bdc46ee3c6eeca351",
       "requiredWorkflows": [
         ".github/workflows/ccpp.yml",
         ".github/workflows/brickwright.yml"
@@ -311,11 +311,10 @@
         ".github/workflows/brickwright-retro.yml",
         ".github/workflows/brickwright-riscv.yml",
         ".github/workflows/brickwright-targets.yml",
-        ".github/workflows/wasm-application-host.yml",
         ".github/workflows/wasm-cpm-board.yml",
         ".github/workflows/source-reproducibility.yml"
       ],
-      "minimumJobs": 47,
+      "minimumJobs": 40,
       "fullTierRequired": true,
       "dependencies": [
         26,
@@ -326,7 +325,9 @@
       "requiredFinalBase": "main",
       "scope": "A02 native driver and reusable portable 8080 assembler adoption; actual P02 application/assets and broader corpus gates remain separate",
       "reconciledTree": "5c0e5e0649e94d3c5444955d82c4d639eb6112b0",
-      "draft": true
+      "draft": false,
+      "localQualification": "reports/plan-progress-20261201/a02/qualification.json",
+      "gateScopeNote": "Re-evaluated actual A02 diff: application-WASM paths and its checked-in bootstrap/runtime inputs are unchanged, so its seven-job workflow is path-inapplicable here. Retain all40 applicable full-tier jobs and reconsider the set after current-main integration. Label-event cancellation is not a pass; ready-for-review event restores full native/C-bridge selections."
     }
   ],
   "specificSteps": {
@@ -343,7 +344,7 @@
   },
   "qualifiedMain": "0dcbb389a15ec14146e4f5c5c7c6e23d85f651ae",
   "continuationBaselineMain": "f80ef483210a4f40050042e96f00b7048c9fc2f5",
-  "observedMaster": "f80ef483210a4f40050042e96f00b7048c9fc2f5",
+  "observedMaster": "0dcbb389a15ec14146e4f5c5c7c6e23d85f651ae",
   "fullTierAdditionalWorkflowJobs": {
     ".github/workflows/brickwright.yml": [
       "avr-profiles",

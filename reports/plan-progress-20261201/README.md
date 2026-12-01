@@ -8,6 +8,13 @@ on `main` at `0dcbb389a15ec14146e4f5c5c7c6e23d85f651ae`; the default
 supplementary preview branches were retained without treating them as new
 implementation or integration candidates.
 
+## Current qualified default branch
+
+After independently verifying all 45 P04 jobs and 21 substantive main repeats,
+`master` was fast-forwarded with an expected-head lease to qualified `main`
+`0dcbb389`. [The synchronization receipt](master-synchronization.json) records
+the exact tree and remote readback. The newer task PRs retain their own gates.
+
 ## Saved implementation checkpoints
 
 | Work | Published revision | Result and current scope |
@@ -131,9 +138,12 @@ zmac, preserving an independent differential oracle.
 
 The native production route builds with zmac physically absent; selecting
 the reference executor still requires its zmac-built BIOS. All targets and
-notices remain. Development tests pass; the clean checkpoint is now being
-used for fresh package production, native integration and real portable-host
-qualification. Those results are not yet claimed by this checkpoint.
+notices remain. The clean checkpoint now passes complete local qualification. The
+[A02 report and raw evidence](a02/README.md) include two byte-identical fresh
+packages, all 28 reconstructed payloads, strict adversarial controls, core and
+selected-native execution, all retro targets, and 180 real Node/browser
+main/page/worker executions with cross-host equality and recovery. Hosted
+current-tree checks remain pending; PR #31 is now ready for review.
 
 The PR uses a temporary prerequisite base combining the repaired D02/D03
 branches. Do not merge it into that branch. Integrate the scoped prerequisite

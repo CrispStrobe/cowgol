@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "scope": "A02 native and reusable portable 8080 adoption increment",
+  "sourceCommit": "cc456c928877844dd250482ab9077f41b03e1698",
+  "sourceTree": "5c0e5e0649e94d3c5444955d82c4d639eb6112b0",
+  "sourceDirty": false,
+  "sourceChangedDuringBuild": false,
+  "compilerVersion": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.64 (a1fe3902bf73a3802eae0357d273d0e37ea79898)",
+  "boardCommit": "7ae919fdd9c88901617d0379bb537152154868de",
+  "package": {
+    "tools": [
+      "cowfe-16bit",
+      "cowbe-z80",
+      "cowbe-8080",
+      "cowlink-ncpmz",
+      "cowlink-ncpm",
+      "cowasm-8080",
+      "zmac"
+    ],
+    "assemblerSelection": {
+      "cpm8080": {
+        "default": "cowasm8080",
+        "alternatives": [
+          "zmac"
+        ],
+        "defaultTool": "cowasm-8080",
+        "layout": "cowasm-layout-v1"
+      },
+      "cpmz80": {
+        "default": "zmac",
+        "alternatives": [],
+        "defaultTool": "zmac",
+        "layout": "zmac-top-listing"
+      }
+    },
+    "sourceInputs": 795,
+    "preparedInputs": 29,
+    "payloadFiles": 29,
+    "runtimeMembers": 16,
+    "defaultPayloadPolicySatisfied": false
+  },
+  "checks": {
+    "originalSourceComparison": {
+      "passed": true,
+      "independentBuilds": 2,
+      "byteIdenticalFilesIncludingManifest": 30,
+      "runtimeObjects": 2,
+      "receipt": "original-source-comparison.json"
+    },
+    "preparedSourceReconstruction": {
+      "passed": true,
+      "byteIdenticalPayloads": 28,
+      "receipt": "prepared-reconstruction.json"
+    },
+    "bundle-verifier-controls": {
+      "passed": 18,
+      "log": "bundle-verifier-controls.log"
+    },
+    "comparison-controls": {
+      "passed": 4,
+      "log": "comparison-controls.log"
+    },
+    "publication-controls": {
+      "passed": 7,
+      "log": "publication-controls.log"
+    },
+    "host-controls": {
+      "passed": 45,
+      "log": "host-controls.log"
+    },
+    "bios-controls": {
+      "passed": 4,
+      "log": "bios-controls.log"
+    },
+    "native": {
+      "passed": true,
+      "receipt": "native/qualification.json",
+      "details": {
+        "ownedAssembler": {
+          "passed": true,
+          "tests": 33,
+          "command": [
+            "python3",
+            "tests/test_cowasm8080.py",
+            "-v"
+          ],
+          "log": "assembler.log"
+        },
+        "coreIsolation": {
+          "passed": true,
+          "tests": 2,
+          "hostFixtureExecutions": 46,
+          "bootstrapFixedPoint": true,
+          "publishedBootstrapOutput": "42\n",
+          "command": [
+            "python3",
+            "tests/test_core_build.py",
+            "-v"
+          ],
+          "receipt": "core-receipt.json"
+        },
+        "selectedIsolation": {
+          "passed": true,
+          "tests": 5,
+          "fixtureExecutions": 230,
+          "exampleImages": 36,
+          "ownedCpmWithoutZmac": true,
+          "referenceBiosZmacRequired": true,
+          "command": [
+            "python3",
+            "tests/test_selected_build.py",
+            "-v"
+          ],
+          "receipt": "selected-receipt.json"
+        },
+        "nativeRetro": {
+          "passed": true,
+          "tests": 13,
+          "targets": [
+            "cpm8080",
+            "cpmz80",
+            "msdos"
+          ],
+          "command": [
+            "python3",
+            "tests/brickwright-retro/test_retro.py",
+            "-v"
+          ],
+          "log": "retro-all.log"
+        },
+        "nativeDifferentialAndCpmHosted": {
+          "passed": true,
+          "cases": 7,
+          "cpmHosts": [
+            "cpm8080",
+            "cpmz80"
+          ],
+          "independentReferenceAssembler": "zmac",
+          "receipt": "assembler-qualification.json",
+          "log": "assembler-qualification.log"
+        }
+      }
+    },
+    "portableHosts": {
+      "passed": true,
+      "receipt": "hosts/summary.json",
+      "compilationExecutions": 180,
+      "freshWorkerRecoveries": 4,
+      "commonExecutionReceiptsEqualAcrossHosts": true
+    }
+  },
+  "archives": {
+    "cowgol-cpm-wasm-tools.zip": {
+      "size": 982884,
+      "sha256": "92d929c6b1673b27c1b118dfa538be88311e76e075db4e9b494bc2fb2181833d"
+    },
+    "native-reference-programs.zip": {
+      "size": 12892,
+      "sha256": "d250dcb38331d22369f811a703a7ae3990645ecf82ca8683610f540fbfed3ee0"
+    }
+  },
+  "qualificationInvocationCorrections": [
+    {
+      "log": "verify-invocation-error.log",
+      "reason": "Local wrapper supplied an unsupported output flag; reran the actual verifier using its existing stdout interface."
+    },
+    {
+      "log": "prepared-rebuild-missing-emxx.log",
+      "reason": "Local wrapper passed emcc but omitted explicit em++ path; corrected invocation using the same pinned SDK."
+    },
+    {
+      "log": "prepared-rebuild-nonempty-attempt.log",
+      "reason": "The prepared rebuilder correctly refused a partially populated earlier attempt; preserved it and rebuilt into a fresh output directory."
+    }
+  ],
+  "scopeLimits": [
+    "Local runtime observations are Linux; current-source hosted Node Windows/macOS and browser gates remain separate.",
+    "PR31 must not merge into temporary prerequisite branch; final current-main integration tree requires applicable hosted qualification.",
+    "P02 application-worker/assets adoption, broader contextual corpus scope, A03 Z80 and remaining default payload attribution are not completed."
+  ]
+}
