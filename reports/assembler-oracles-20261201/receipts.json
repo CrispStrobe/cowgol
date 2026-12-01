@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "assessmentDate": "2026-12-01",
+  "scope": "Documentation and exploratory source/assembly probes only. No new Cowgol provider, vendoring or shipped dependency.",
+  "cowgolBaseline": "921ac3f1879ff0f04817b1be0efbb1ea54a14310",
+  "cowgolBaselineTree": "4d3834f8a8d1248e9a094c7be4ebd58eab3bf7c0",
+  "firstRemoteDocumentationCheckpoint": {
+    "commit": "4f2d1611f02409f91782a2f28ab68386084e32fb",
+    "tree": "a4f267ca60d46ac5c0f4fbfb471c21ff0d6f97fd"
+  },
+  "cowgolEmissionProducers": {
+    "sjasmplusWasmPackage": "ae95b0c702827d3e8763db27376296a03691f096",
+    "uz80asNativeCheckout": "a56c9ee3f8900d46adbe5abdb56e2fb603242384",
+    "commonImplementationTree": "232a2df4a49204527548df9740b7ad9d425e8b30",
+    "sourceDiffToBaseline": {
+      "paths": [
+        "src",
+        "scripts",
+        "rt",
+        "tests/cpm-wasm",
+        "tools/cpmemu"
+      ],
+      "empty": true
+    }
+  },
+  "sjasmplus": {
+    "source": "ccc7c1747cead633fe82ae9a0922254683e5bc90",
+    "sourceTree": "8ba3343ee82974d158825d06d0a6f36ee8fa3e31",
+    "version": "1.24.1",
+    "buildOptions": {
+      "USE_LUA": 0
+    },
+    "binary": {
+      "bytes": 388720,
+      "sha256": "8c1b770518e34ef29dc3c25b81373c74e65895982429fdcc916faae5e10a9d32"
+    },
+    "nativeProbeRecords": 15,
+    "globallyDisabledFakesInExploratoryProbes": false,
+    "plannedOracleDisablesFakes": true,
+    "wasmAttempted": false
+  },
+  "uz80as": {
+    "source": "e7a0567634d11ce5eb119eb3962f74429393ab80",
+    "sourceTree": "280da2f5fd7923ddd0bfcb72d2b15baca9a29a71",
+    "nativeCompiler": "cc (Debian 14.2.0-19) 14.2.0",
+    "nativeBinary": {
+      "bytes": 198168,
+      "sha256": "4bb1586ff96a03d7197eed00bea8da6deb33863bdf4fe0b16d280079f409a64d"
+    },
+    "initialNativeProbeRecords": 38,
+    "additionalNormalizedLongBranchProbe": "rejected JR +256",
+    "ownedByteComparisons": 3,
+    "wasmBuildReceipt": "wasm-build.json inside archive",
+    "wasmBuildExitCode": 0,
+    "nodeFreshModuleComparisons": 3
+  },
+  "independentDocumentationReview": {
+    "reviewedCommit": "4f2d1611f02409f91782a2f28ab68386084e32fb",
+    "blockingFindings": 0,
+    "lowSeverityFindings": [
+      "Explicitly inventory RST index/vector notation",
+      "Distinguish future --nofakes profile from actual exploratory commands"
+    ],
+    "disposition": "Both incorporated in this follow-up"
+  },
+  "qualificationLimits": {
+    "newCpmGuestExecution": false,
+    "fullNativeProviderQualification": false,
+    "browserPageWorkerQualification": false,
+    "crossHostPortableQualification": false,
+    "sourceSdkDistributionQualification": false,
+    "productionProviderAdded": false,
+    "defaultAssemblerChanged": false
+  },
+  "archives": [
+    {
+      "path": "sjasmplus-probe-evidence.tar.gz",
+      "bytes": 9982,
+      "sha256": "830f6c38a83034c41c67c2d578d060582c2654488729718b69a5c65ed89dca45",
+      "fileCount": 25
+    },
+    {
+      "path": "uz80as-probe-evidence.tar.gz",
+      "bytes": 51009,
+      "sha256": "9034b7becdb93cc92af862848c691c0873b8020b9023791d06a8367569d61419",
+      "fileCount": 272
+    }
+  ],
+  "receiptFiles": [
+    {
+      "path": "reconciliation.json",
+      "bytes": 12941,
+      "sha256": "26246c2303d45796462dd6468b5e1041df2e8d27ae89a31cb7ab2fa1fdf1365b"
+    },
+    {
+      "path": "sjasmplus-evidence-manifest.json",
+      "bytes": 4331,
+      "sha256": "df5c73a0ff737c9d9ce31a0f05de47119b934731f246bcc8641ea1154f839381"
+    },
+    {
+      "path": "sjasmplus-probes.json",
+      "bytes": 22230,
+      "sha256": "1076e0b67415018438c237e9b60a7d957e34938e17afdb8bcbbc1672bfc224d1"
+    },
+    {
+      "path": "uz80as-node-smoke.json",
+      "bytes": 1203,
+      "sha256": "d89d4231865c040cb183e4a932433382077f6526c1b54488fefd9d88de09e654"
+    },
+    {
+      "path": "uz80as-parity.json",
+      "bytes": 2939,
+      "sha256": "42551a896424176d7af4d0c7a6ffdd867f245344048b3de2d49e135704c54ff0"
+    },
+    {
+      "path": "uz80as-provenance.json",
+      "bytes": 1105,
+      "sha256": "848cc09135259f4a0ed4688fb67327515eb4723ed3c7a0758f79a01ff7336b3b"
+    }
+  ],
+  "nextTasks": [
+    "A04a optional pinned native Z80 oracle",
+    "A04b optional pinned Intel 8080 oracle",
+    "A03 next private-corpus Z80 adoption remains unchanged"
+  ]
+}

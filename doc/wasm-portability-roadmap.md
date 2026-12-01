@@ -359,7 +359,7 @@ DoD:
 
 ### A01
 
-**Execution status (1 December 2026): COMPLETE for scoped A01.** [PR #24](https://github.com/CrispStrobe/cowgol/pull/24) passed 45 required jobs and merged at `551ce940` with exact qualified tree. The 30 focused tests, seven finite cases and 14 hosted assembler executions are retained. Production still selects zmac; adoption remains A02/A03.
+**Execution status (1 December 2026): COMPLETE for scoped A01.** [PR #24](https://github.com/CrispStrobe/cowgol/pull/24) passed 45 required jobs and merged at `551ce940` with exact qualified tree. The 30 focused tests, seven finite cases and 14 hosted assembler executions are retained. Production adoption was separate and has since advanced through A02/A03; see their current scope in PLAN.md.
 See the [initial execution record](../reports/plan-execution-20261130/README.md)
 and [continuation record](../reports/plan-continuation-20261130/README.md)
 for the separately identified producers and retained evidence.
@@ -508,8 +508,9 @@ DoD for A04a/A04b:
   range, layout or execution evidence; agreement or majority vote is not
   proof. Preserve the existing hand-encoded and actual CP/M oracles.
 - Inventory actual generated source, public inline assembly and BIOS syntax.
-  Cover Intel/Zilog mnemonic ambiguity (including `JP`), register aliases,
-  label columns/case, EOF, strings, `DWORD`, unsigned bounds, `EQU`/`SET`,
+  Cover Intel/Zilog mnemonic ambiguity (including `JP`), RST index/vector
+  notation, register aliases, label columns/case, EOF, strings, `DWORD`,
+  unsigned bounds, `EQU`/`SET`,
   expression precedence, shifts, `$`, conditionals, fill and trailing `DS`.
   Record unchanged input and any narrowly translated derivative, hashes,
   translation rules and original line mapping. Do not silently rewrite

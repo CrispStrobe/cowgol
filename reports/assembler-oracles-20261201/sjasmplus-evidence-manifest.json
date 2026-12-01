@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "scope": "Compact public research inputs and receipts; excludes upstream source checkout, compiled assembler binary and generated listings. No Cowgol edits or publication.",
+  "sourceCommit": "ccc7c1747cead633fe82ae9a0922254683e5bc90",
+  "sourceTree": "8ba3343ee82974d158825d06d0a6f36ee8fa3e31",
+  "assemblerBinary": {
+    "bytes": 388720,
+    "sha256": "8c1b770518e34ef29dc3c25b81373c74e65895982429fdcc916faae5e10a9d32"
+  },
+  "files": [
+    {
+      "path": "probes/probe-results.json",
+      "bytes": 22230,
+      "sha256": "1076e0b67415018438c237e9b60a7d957e34938e17afdb8bcbbc1672bfc224d1"
+    },
+    {
+      "path": "probes/cowgol-emission.json",
+      "bytes": 3688,
+      "sha256": "89b7b570959ae7a4fa3151bde7811acb470199a1603e652391fd92ae2ac0a8f2"
+    },
+    {
+      "path": "probes/normalization.json",
+      "bytes": 667,
+      "sha256": "822c25f8670973ae5ce4d1876bac9f1c0c3247fd50d06a906e7928c6a4ad86cf"
+    },
+    {
+      "path": "probes/arithmetic-wrap.asm",
+      "bytes": 40,
+      "sha256": "a9c9dc43b47adf895c291da6f98c6ed2e17ce580b69351274499d5dab64a0dc3"
+    },
+    {
+      "path": "probes/byte-overflow-default.asm",
+      "bytes": 39,
+      "sha256": "4090421d1ddcbb1bfaa1f275caf41ae019b708927e759fe8bb95c99a888fba43"
+    },
+    {
+      "path": "probes/byte-overflow-strict.asm",
+      "bytes": 39,
+      "sha256": "4090421d1ddcbb1bfaa1f275caf41ae019b708927e759fe8bb95c99a888fba43"
+    },
+    {
+      "path": "probes/cowgol-hello-8080.asm",
+      "bytes": 761,
+      "sha256": "37e40c316b9b748bd63cea29ec0ee0a81ec27a090b8ecb03a80d901f3bd59ed4"
+    },
+    {
+      "path": "probes/cowgol-hello-z80.asm",
+      "bytes": 809,
+      "sha256": "7a6c4f466d0d5bbd7e37924cb3b52dd82c611025f28ac3836d27139be965120c"
+    },
+    {
+      "path": "probes/cowgol-indexed-labels-registers-normalized.asm",
+      "bytes": 4550,
+      "sha256": "a265831a54be6ba6d5c8dd99bc272cae729620f2b62a87866dff61d7432f1015"
+    },
+    {
+      "path": "probes/cowgol-indexed-long.asm",
+      "bytes": 4554,
+      "sha256": "2fbb93ba41ff0b56bc5b38c4fe22f9de1d95cc1c0ec725c501585f427567a25a"
+    },
+    {
+      "path": "probes/far-jr.asm",
+      "bytes": 44,
+      "sha256": "3d64da99b65c55c07187ef85977697ca333b61271f6d760a31fbe3d8c3fb75fe"
+    },
+    {
+      "path": "probes/hello-8080.asm",
+      "bytes": 761,
+      "sha256": "37e40c316b9b748bd63cea29ec0ee0a81ec27a090b8ecb03a80d901f3bd59ed4"
+    },
+    {
+      "path": "probes/hello-z80.asm",
+      "bytes": 809,
+      "sha256": "7a6c4f466d0d5bbd7e37924cb3b52dd82c611025f28ac3836d27139be965120c"
+    },
+    {
+      "path": "probes/i8080-intel.asm",
+      "bytes": 45,
+      "sha256": "22c4e55b111264c8e99cd77d607deecd48cc00ece819fde0b9cd988e5442f3cb"
+    },
+    {
+      "path": "probes/i8080-jr-rejected.asm",
+      "bytes": 16,
+      "sha256": "b31b3630511875d4b14abdbbfc4109ddb1e22b48bc7c9737b3c3944ef52ce515"
+    },
+    {
+      "path": "probes/i8080-zilog.asm",
+      "bytes": 57,
+      "sha256": "d575582469df02637307bda94d186d65475924e9662114c230dc7138abda143f"
+    },
+    {
+      "path": "probes/index-range-preservation.asm",
+      "bytes": 25,
+      "sha256": "d9ac56fae67c9496a71e0176ecdf0eabd50722feafa07fd3abadd57d830a9ddc"
+    },
+    {
+      "path": "probes/indexed-long.asm",
+      "bytes": 4554,
+      "sha256": "2fbb93ba41ff0b56bc5b38c4fe22f9de1d95cc1c0ec725c501585f427567a25a"
+    },
+    {
+      "path": "probes/literal-overflow.asm",
+      "bytes": 25,
+      "sha256": "2375a71ce7e23c1a3e552636cfc0b4dae3bf85e41f1e3bad9072381969e154ce"
+    },
+    {
+      "path": "probes/little-endian-and-near-jp.asm",
+      "bytes": 116,
+      "sha256": "7b4da9717c2c06ab47646c211e71f688432b327b9b85a5cdb018a914a15774b5"
+    },
+    {
+      "path": "probes/negative-range-strict.asm",
+      "bytes": 42,
+      "sha256": "80100d68c9d7077b1f964e443fa1a22ba9850e9675e5947718fec0cc8caf3618"
+    },
+    {
+      "path": "probes/hello-8080.com",
+      "bytes": 90,
+      "sha256": "0301b1a3f08b1a80007dc425f7c4d52e17cb891c29b58a7a8769ea7e1550bdda"
+    },
+    {
+      "path": "probes/hello-z80.com",
+      "bytes": 87,
+      "sha256": "d83c6452a7b010a2477362d60eb3d29f5db2236c972c434eafb9c37d1c91d8db"
+    },
+    {
+      "path": "probes/indexed-long.com",
+      "bytes": 734,
+      "sha256": "f0b3637f3ae14bebbd30a3f183dd7598fc0996f673c8042db8d398c72559ec2b"
+    }
+  ]
+}

@@ -1,0 +1,482 @@
+{
+  "upstream": "https://github.com/z00m128/sjasmplus",
+  "release": "v1.24.1",
+  "sourceCommit": "ccc7c1747cead633fe82ae9a0922254683e5bc90",
+  "version": "1.24.1",
+  "buildOptions": {
+    "USE_LUA": 0
+  },
+  "binary": {
+    "bytes": 388720,
+    "sha256": "8c1b770518e34ef29dc3c25b81373c74e65895982429fdcc916faae5e10a9d32"
+  },
+  "records": [
+    {
+      "id": "i8080-zilog",
+      "flags": [
+        "--i8080"
+      ],
+      "status": 0,
+      "stderr": "Pass 1 complete (0 errors)\nPass 2 complete (0 errors)\nPass 3 complete\nErrors: 0, warnings: 0, compiled: 6 lines, work time: 0.002 seconds\n",
+      "outputs": {
+        "raw": {
+          "bytes": 11,
+          "sha256": "07a3cbe835cd8e4f4aaccd691091eb70f3b0e115c206319c2c13f663f75f59f1",
+          "previousContentPreserved": false,
+          "hex": "3134123e2a320020f20001"
+        },
+        "lst": {
+          "bytes": 250,
+          "sha256": "6d5f2817536d3632b4298b447c9dabbd6de8c76da3161f39d7840e81eec1d491",
+          "previousContentPreserved": false
+        },
+        "sym": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "previousContentPreserved": false,
+          "text": ""
+        }
+      },
+      "input": {
+        "path": "probes/i8080-zilog.asm",
+        "bytes": 57,
+        "sha256": "d575582469df02637307bda94d186d65475924e9662114c230dc7138abda143f"
+      }
+    },
+    {
+      "id": "i8080-intel",
+      "flags": [
+        "--i8080"
+      ],
+      "status": 1,
+      "stderr": "Pass 1 complete (0 errors)\nPass 2 complete (0 errors)\ni8080-intel.asm(2): error: Unrecognized instruction: lxi sp,1234h\ni8080-intel.asm(3): error: Unrecognized instruction: mvi a,42\ni8080-intel.asm(4): error: Unrecognized instruction: sta 2000h\nPass 3 complete\nErrors: 3, warnings: 0, compiled: 5 lines, work time: 0.001 seconds\n",
+      "outputs": {
+        "raw": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "previousContentPreserved": false,
+          "hex": ""
+        },
+        "lst": {
+          "bytes": 405,
+          "sha256": "e0f00f4e116f29e1550c7a8e34cfbc089287f5962351c6cd1370acc1b7b89c55",
+          "previousContentPreserved": false
+        },
+        "sym": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "previousContentPreserved": false,
+          "text": ""
+        }
+      },
+      "input": {
+        "path": "probes/i8080-intel.asm",
+        "bytes": 45,
+        "sha256": "22c4e55b111264c8e99cd77d607deecd48cc00ece819fde0b9cd988e5442f3cb"
+      }
+    },
+    {
+      "id": "i8080-jr-rejected",
+      "flags": [
+        "--i8080"
+      ],
+      "status": 1,
+      "stderr": "Pass 1 complete (0 errors)\nPass 2 complete (0 errors)\ni8080-jr-rejected.asm(2): error: Unrecognized instruction: jr $\nPass 3 complete\nErrors: 1, warnings: 0, compiled: 3 lines, work time: 0.001 seconds\n",
+      "outputs": {
+        "raw": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "previousContentPreserved": false,
+          "hex": ""
+        },
+        "lst": {
+          "bytes": 213,
+          "sha256": "57dd29d6ba7d4be0259fab244561f8ddf9d96644dd9d1c54d20b0693d0ecb683",
+          "previousContentPreserved": false
+        },
+        "sym": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "previousContentPreserved": false,
+          "text": ""
+        }
+      },
+      "input": {
+        "path": "probes/i8080-jr-rejected.asm",
+        "bytes": 16,
+        "sha256": "b31b3630511875d4b14abdbbfc4109ddb1e22b48bc7c9737b3c3944ef52ce515"
+      }
+    },
+    {
+      "id": "little-endian-and-near-jp",
+      "flags": [],
+      "status": 0,
+      "stderr": "Pass 1 complete (0 errors)\nPass 2 complete (0 errors)\nPass 3 complete\nErrors: 0, warnings: 0, compiled: 10 lines, work time: 0.000 seconds\n",
+      "outputs": {
+        "raw": {
+          "bytes": 18,
+          "sha256": "4da7e6d3198be0a674ea595b5a2cb9e5a70d4d1c45b3ffdc0a8d1c51611f2e90",
+          "previousContentPreserved": false,
+          "hex": "34127856341200000080ffffffffc3110100"
+        },
+        "lst": {
+          "bytes": 479,
+          "sha256": "6893bb638fd4ff39b13cd9e2defa355d7c2c131687d24d991be699ab3539eedc",
+          "previousContentPreserved": false
+        },
+        "sym": {
+          "bytes": 84,
+          "sha256": "8bb4f1d9861865baecad3ca4c223507279315212bfbaf001f534d9845c06590f",
+          "previousContentPreserved": false,
+          "text": "LOMEM: EQU 0x0000019A\nTOP: EQU 0x00000112\ntarget: EQU 0x00000111\nws: EQU 0x00000192\n"
+        }
+      },
+      "input": {
+        "path": "probes/little-endian-and-near-jp.asm",
+        "bytes": 116,
+        "sha256": "7b4da9717c2c06ab47646c211e71f688432b327b9b85a5cdb018a914a15774b5"
+      }
+    },
+    {
+      "id": "far-jr",
+      "flags": [],
+      "status": 1,
+      "stderr": "Pass 1 complete (0 errors)\nPass 2 complete (0 errors)\nfar-jr.asm(2): error: [JR] Target out of range (+128)\nPass 3 complete\nErrors: 1, warnings: 0, compiled: 6 lines, work time: 0.001 seconds\n",
+      "outputs": {
+        "raw": {
+          "bytes": 131,
+          "sha256": "f6131612942fc0216312f27753e50d8145e963b51f174c882e2a2c0ea58a0aa5",
+          "previousContentPreserved": false
+        },
+        "lst": {
+          "bytes": 281,
+          "sha256": "09f9f55ac4d45022fabb47df500250104eed40415758bc5875799f6e111a51ce",
+          "previousContentPreserved": false
+        },
+        "sym": {
+          "bytes": 23,
+          "sha256": "8d95a16ba4c67c99b405fd587ba8f586428ade88572c78ac819e3fcc92a68e42",
+          "previousContentPreserved": false,
+          "text": "target: EQU 0x00000182\n"
+        }
+      },
+      "input": {
+        "path": "probes/far-jr.asm",
+        "bytes": 44,
+        "sha256": "3d64da99b65c55c07187ef85977697ca333b61271f6d760a31fbe3d8c3fb75fe"
+      }
+    },
+    {
+      "id": "byte-overflow-default",
+      "flags": [],
+      "status": 0,
+      "stderr": "Pass 1 complete (0 errors)\nPass 2 complete (0 errors)\nbyte-overflow-default.asm(2): warning: value 0x100 is truncated to 8bit value: 0x00\nbyte-overflow-default.asm(4): warning: value 0x10000 is truncated to 16bit value: 0x0000\nPass 3 complete\nErrors: 0, warnings: 2, compiled: 5 lines, work time: 0.001 seconds\n",
+      "outputs": {
+        "raw": {
+          "bytes": 5,
+          "sha256": "12823a0e2ca02693af3bf22b467b41cbd25d4c89e3ecf58d3639bc712b724b5c",
+          "previousContentPreserved": false,
+          "hex": "3e007f0000"
+        },
+        "lst": {
+          "bytes": 401,
+          "sha256": "eaf2eb3e07eccac74f62d01952adec9ae7d1a037c289cfbf104e5edb74708021",
+          "previousContentPreserved": false
+        },
+        "sym": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "previousContentPreserved": false,
+          "text": ""
+        }
+      },
+      "input": {
+        "path": "probes/byte-overflow-default.asm",
+        "bytes": 39,
+        "sha256": "4090421d1ddcbb1bfaa1f275caf41ae019b708927e759fe8bb95c99a888fba43"
+      }
+    },
+    {
+      "id": "byte-overflow-strict",
+      "flags": [
+        "--syntax=w",
+        "--cleanonerror"
+      ],
+      "status": 1,
+      "stderr": "Pass 1 complete (0 errors)\nPass 2 complete (0 errors)\nbyte-overflow-strict.asm(2): error: value 0x100 is truncated to 8bit value: 0x00\nbyte-overflow-strict.asm(4): error: value 0x10000 is truncated to 16bit value: 0x0000\nPass 3 complete\nDeleting files on error (--cleanonerror):\n - /workspace/scratch/b4ee90a2f5c3/sjasmplus-research/probes/byte-overflow-strict.bin\nErrors: 2, warnings: 0, compiled: 5 lines, work time: 0.000 seconds\n",
+      "outputs": {
+        "raw": {
+          "exists": false
+        },
+        "lst": {
+          "bytes": 393,
+          "sha256": "629376ddb50f10a87db21dce3eea4abb80647be511f826e625b16edb41a3ebf0",
+          "previousContentPreserved": false
+        },
+        "sym": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "previousContentPreserved": false,
+          "text": ""
+        }
+      },
+      "input": {
+        "path": "probes/byte-overflow-strict.asm",
+        "bytes": 39,
+        "sha256": "4090421d1ddcbb1bfaa1f275caf41ae019b708927e759fe8bb95c99a888fba43"
+      }
+    },
+    {
+      "id": "index-range-preservation",
+      "flags": [
+        "--cleanonerror"
+      ],
+      "status": 1,
+      "stderr": "Pass 1 complete (0 errors)\nPass 2 complete (0 errors)\nindex-range-preservation.asm(2): error: Offset out of range (+128)\nPass 3 complete\nDeleting files on error (--cleanonerror):\n - /workspace/scratch/b4ee90a2f5c3/sjasmplus-research/probes/index-range-preservation.bin\nErrors: 1, warnings: 0, compiled: 3 lines, work time: 0.001 seconds\n",
+      "outputs": {
+        "raw": {
+          "exists": false
+        },
+        "lst": {
+          "bytes": 239,
+          "sha256": "917c69bf1925fa8fddbb272f5a9b86cd899dade9676faced39b87f4fad5786b1",
+          "previousContentPreserved": false
+        },
+        "sym": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "previousContentPreserved": false,
+          "text": ""
+        }
+      },
+      "input": {
+        "path": "probes/index-range-preservation.asm",
+        "bytes": 25,
+        "sha256": "d9ac56fae67c9496a71e0176ecdf0eabd50722feafa07fd3abadd57d830a9ddc"
+      },
+      "preexistingOutputs": "Before invoking assembler, .bin, .lst and .sym were each set to ASCII PREEXISTING-SENTINEL."
+    },
+    {
+      "id": "arithmetic-wrap",
+      "flags": [
+        "--syntax=w"
+      ],
+      "status": 0,
+      "stderr": "Pass 1 complete (0 errors)\nPass 2 complete (0 errors)\nPass 3 complete\nErrors: 0, warnings: 0, compiled: 3 lines, work time: 0.001 seconds\n",
+      "outputs": {
+        "raw": {
+          "bytes": 8,
+          "sha256": "e6ad6c9a3a3b7658c35bacf6553fcb8ffe34387534a648fe18f875b8f7a86ddb",
+          "previousContentPreserved": false,
+          "hex": "0000000000000080"
+        },
+        "lst": {
+          "bytes": 192,
+          "sha256": "885c05f1c9a1a30190240c15c84dc25a5a5958f8854711fb504df604378a4229",
+          "previousContentPreserved": false
+        },
+        "sym": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "previousContentPreserved": false,
+          "text": ""
+        }
+      },
+      "input": {
+        "path": "probes/arithmetic-wrap.asm",
+        "bytes": 40,
+        "sha256": "a9c9dc43b47adf895c291da6f98c6ed2e17ce580b69351274499d5dab64a0dc3"
+      }
+    },
+    {
+      "id": "literal-overflow",
+      "flags": [
+        "--syntax=w",
+        "--cleanonerror"
+      ],
+      "status": 1,
+      "stderr": "Pass 1 complete (0 errors)\nPass 2 complete (0 errors)\nliteral-overflow.asm(2): error: Overflow: 4294967296\nPass 3 complete\nDeleting files on error (--cleanonerror):\n - /workspace/scratch/b4ee90a2f5c3/sjasmplus-research/probes/literal-overflow.bin\nErrors: 1, warnings: 0, compiled: 3 lines, work time: 0.000 seconds\n",
+      "outputs": {
+        "raw": {
+          "exists": false
+        },
+        "lst": {
+          "bytes": 209,
+          "sha256": "f2ae3500ee553622ec1e849b2068beb20f39f2772de08adae172b772f3d77511",
+          "previousContentPreserved": false
+        },
+        "sym": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "previousContentPreserved": false,
+          "text": ""
+        }
+      },
+      "input": {
+        "path": "probes/literal-overflow.asm",
+        "bytes": 25,
+        "sha256": "2375a71ce7e23c1a3e552636cfc0b4dae3bf85e41f1e3bad9072381969e154ce"
+      }
+    },
+    {
+      "id": "cowgol-hello-z80",
+      "flags": [],
+      "status": 0,
+      "stderr": "Pass 1 complete (0 errors)\nPass 2 complete (0 errors)\nPass 3 complete\nErrors: 0, warnings: 0, compiled: 65 lines, work time: 0.001 seconds\n",
+      "outputs": {
+        "raw": {
+          "bytes": 87,
+          "sha256": "d83c6452a7b010a2477362d60eb3d29f5db2236c972c434eafb9c37d1c91d8db",
+          "previousContentPreserved": false
+        },
+        "lst": {
+          "bytes": 2365,
+          "sha256": "61821727a10fd7dcd32a019f94782023438105e11828c068ee6f0823fb7f54bb",
+          "previousContentPreserved": false
+        },
+        "sym": {
+          "bytes": 458,
+          "sha256": "227d27b2bb2f9f347cfab464b59d5caab86266cd0aaff4d8f77958a3396fdb65",
+          "previousContentPreserved": false,
+          "text": "LOMEM: EQU 0x000001DF\nTOP: EQU 0x00000157\nc01_0001: EQU 0x00000115\nc01_0004: EQU 0x0000010E\nc01_0005: EQU 0x00000115\nc01_000d: EQU 0x00000122\nc01_000e: EQU 0x0000013C\nc01_000f: EQU 0x0000012D\nc01_0012: EQU 0x0000012C\nc01_0013: EQU 0x0000012D\nc01_c0: EQU 0x0000013D\nend_f2___main: EQU 0x00000156\nend_f7_print_char: EQU 0x0000011E\nend_f9_print: EQU 0x0000013C\nf2___main: EQU 0x00000144\nf7_print_char: EQU 0x00000107\nf9_print: EQU 0x0000011F\nws: EQU 0x000001D7\n"
+        }
+      },
+      "equalsCowgolOwnedCom": true,
+      "input": {
+        "path": "probes/cowgol-hello-z80.asm",
+        "bytes": 809,
+        "sha256": "7a6c4f466d0d5bbd7e37924cb3b52dd82c611025f28ac3836d27139be965120c"
+      }
+    },
+    {
+      "id": "cowgol-hello-8080",
+      "flags": [
+        "--i8080"
+      ],
+      "status": 1,
+      "stderr": "Pass 1 complete (0 errors)\nPass 2 complete (0 errors)\ncowgol-hello-8080.asm(2): error: Unrecognized instruction: lxi sp, TOP+128\ncowgol-hello-8080.asm(9): error: Unrecognized instruction: sta ws+7\ncowgol-hello-8080.asm(10): error: Unrecognized instruction: cpi 10\ncowgol-hello-8080.asm(11): error: Unrecognized instruction: jnz c01_0005\ncowgol-hello-8080.asm(13): error: Unrecognized instruction: mvi e, 13\ncowgol-hello-8080.asm(14): error: Unrecognized instruction: mvi c, 2\ncowgol-hello-8080.asm(18): error: Unrecognized instruction: lda ws+7\ncowgol-hello-8080.asm(19): error: Unrecognized instruction: mov e, a\ncowgol-hello-8080.asm(20): error: Unrecognized instruction: mvi c, 2\ncowgol-hello-8080.asm(28): error: Unrecognized instruction: shld ws+4\ncowgol-hello-8080.asm(30): error: Unrecognized instruction: lhld ws+4\ncowgol-hello-8080.asm(31): error: Unrecognized instruction: mov a,m\ncowgol-hello-8080.asm(32): error: Unrecognized instruction: sta ws+6\ncowgol-hello-8080.asm(33): error: Unrecognized instruction: ora a\ncowgol-hello-8080.asm(34): error: Unrecognized instruction: jnz c01_0013\ncowgol-hello-8080.asm(39): error: Unrecognized instruction: lda ws+6\ncowgol-hello-8080.asm(41): error: Unrecognized instruction: lhld ws+4\ncowgol-hello-8080.asm(42): error: Unrecognized instruction: inx h\ncowgol-hello-8080.asm(43): error: Unrecognized instruction: shld ws+4\ncowgol-hello-8080.asm(44): error: Unrecognized instruction: jmp c01_000d\ncowgol-hello-8080.asm(54): error: Unrecognized instruction: lxi h, LOMEM\ncowgol-hello-8080.asm(55): error: Unrecognized instruction: shld ws+0\ncowgol-hello-8080.asm(56): error: Unrecognized instruction: lhld 6\ncowgol-hello-8080.asm(57): error: Unrecognized instruction: shld ws+2\ncowgol-hello-8080.asm(58): error: Unrecognized instruction: lxi h,c01_c0\nPass 3 complete\nErrors: 25, warnings: 0, compiled: 65 lines, work time: 0.001 seconds\n",
+      "outputs": {
+        "raw": {
+          "bytes": 27,
+          "sha256": "468310943165243cd01c5a8239aa96791c7ee5f56e04843005225d82afdc7886",
+          "previousContentPreserved": false,
+          "hex": "cd1701c7cd0500cd0500c9c9cd0401c948656c6c6f0a00cd0b01c9"
+        },
+        "lst": {
+          "bytes": 4065,
+          "sha256": "e9b66f940262a40a2e535c3d41319783693323bb269bda5f1a44f74645200ab9",
+          "previousContentPreserved": false
+        },
+        "sym": {
+          "bytes": 460,
+          "sha256": "d7a87dfed1052cc8d79ebe1328b52f8a27c62d5c29a83378d29dd016e0b90bd0",
+          "previousContentPreserved": false,
+          "text": "LOMEM: EQU 0x000001A3\nTOP: EQU 0x0000011B\nc01_0001: EQU 0x00000107\nc01_0004: EQU 0x00000104\nc01_0005: EQU 0x00000107\nc01_000d: EQU 0x0000010B\nc01_000e: EQU 0x0000010F\nc01_000f: EQU 0x0000010C\nc01_0012: EQU 0x0000010B\nc01_0013: EQU 0x0000010C\nc01_c0: EQU 0x00000110\nend_f12_print: EQU 0x0000010F\nend_f2___main: EQU 0x0000011A\nend_f7_print_char: EQU 0x0000010A\nf12_print: EQU 0x0000010B\nf2___main: EQU 0x00000117\nf7_print_char: EQU 0x00000104\nws: EQU 0x0000019B\n"
+        }
+      },
+      "equalsCowgolOwnedCom": false,
+      "input": {
+        "path": "probes/cowgol-hello-8080.asm",
+        "bytes": 761,
+        "sha256": "37e40c316b9b748bd63cea29ec0ee0a81ec27a090b8ecb03a80d901f3bd59ed4"
+      }
+    },
+    {
+      "id": "cowgol-indexed-long",
+      "flags": [],
+      "status": 1,
+      "stderr": "Pass 1 complete (0 errors)\nPass 2 complete (0 errors)\ncowgol-indexed-long.asm(188): error: Illegal instruction: \tpush h\ncowgol-indexed-long.asm(224): error: Label not found: z80pilot_after_data\ncowgol-indexed-long.asm(224): error: [JR] Target out of range (-627)\ncowgol-indexed-long.asm(225): error: Unrecognized instruction: z80pilot_data\ncowgol-indexed-long.asm(242): error: Unrecognized instruction: z80pilot_after_data\ncowgol-indexed-long.asm(243): error: Label not found: z80pilot_data\ncowgol-indexed-long.asm(244): error: Label not found: z80pilot_data\nPass 3 complete\nErrors: 7, warnings: 0, compiled: 306 lines, work time: 0.002 seconds\n",
+      "outputs": {
+        "raw": {
+          "bytes": 732,
+          "sha256": "970ec8a388b551daccc2add2934d4feb4bded109ba849d45821e0d2744f93979",
+          "previousContentPreserved": false
+        },
+        "lst": {
+          "bytes": 13459,
+          "sha256": "79524b9ac8cd7c220bd14d5c6fe7cdd57b21b6bcb80e19dd31e5567e5441506f",
+          "previousContentPreserved": false
+        },
+        "sym": {
+          "bytes": 1173,
+          "sha256": "96daa332f915f5951f5830e9f059825ae6cabe3291bab8caa7ec13ab73ca4921",
+          "previousContentPreserved": false,
+          "text": "LOMEM: EQU 0x00000486\nTOP: EQU 0x000003DC\nc01_0001: EQU 0x00000115\nc01_0004: EQU 0x0000010E\nc01_0005: EQU 0x00000115\nc01_000d: EQU 0x00000122\nc01_000e: EQU 0x0000013C\nc01_000f: EQU 0x0000012D\nc01_0012: EQU 0x0000012C\nc01_0013: EQU 0x0000012D\nc01_0014: EQU 0x0000015A\nc01_0015: EQU 0x000001CC\nc01_0016: EQU 0x000001B1\nc01_0019: EQU 0x0000019D\nc01_001a: EQU 0x000001A8\nc01_001b: EQU 0x000001CA\nc01_001e: EQU 0x000001C8\nc01_001f: EQU 0x000001CA\nc01_0020: EQU 0x000001D9\nc01_0024: EQU 0x000001E5\nc01_0025: EQU 0x0000020B\nc01_c0: EQU 0x00000243\nend_f10_print_nl: EQU 0x00000142\nend_f11_UIToA: EQU 0x000002"
+        }
+      },
+      "equalsCowgolOwnedCom": false,
+      "input": {
+        "path": "probes/cowgol-indexed-long.asm",
+        "bytes": 4554,
+        "sha256": "2fbb93ba41ff0b56bc5b38c4fe22f9de1d95cc1c0ec725c501585f427567a25a"
+      }
+    },
+    {
+      "id": "negative-range-strict",
+      "flags": [
+        "--syntax=w"
+      ],
+      "status": 0,
+      "stderr": "Pass 1 complete (0 errors)\nPass 2 complete (0 errors)\nPass 3 complete\nErrors: 0, warnings: 0, compiled: 4 lines, work time: 0.001 seconds\n",
+      "outputs": {
+        "raw": {
+          "bytes": 6,
+          "sha256": "b2fb8083791a0d6a7d73947c23724585bebb75b794233581fac056524ea0ed9e",
+          "hex": "7f00ff7f0000"
+        }
+      },
+      "input": {
+        "path": "probes/negative-range-strict.asm",
+        "bytes": 42,
+        "sha256": "80100d68c9d7077b1f964e443fa1a22ba9850e9675e5947718fec0cc8caf3618"
+      }
+    },
+    {
+      "id": "cowgol-indexed-labels-registers-normalized",
+      "flags": [
+        "--syntax=w"
+      ],
+      "status": 1,
+      "stderr": "Pass 1 complete (0 errors)\nPass 2 complete (0 errors)\ncowgol-indexed-labels-registers-normalized.asm(224): error: [JR] Target out of range (+256)\nPass 3 complete\nErrors: 1, warnings: 0, compiled: 303 lines, work time: 0.002 seconds\n",
+      "outputs": {
+        "raw": {
+          "bytes": 733,
+          "sha256": "5d06e61723432d67eb0fa4ec070fa8e930443a995b87c4e6e7aace3dab332063"
+        }
+      },
+      "sourceAdaptations": "Only moved indented label definitions to column zero and converted PUSH H to PUSH HL; retained JR instructions and all data.",
+      "input": {
+        "path": "probes/cowgol-indexed-labels-registers-normalized.asm",
+        "bytes": 4550,
+        "sha256": "a265831a54be6ba6d5c8dd99bc272cae729620f2b62a87866dff61d7432f1015"
+      }
+    }
+  ],
+  "probeScope": "15 small native assembly probes and three actual Cowgol emissions; no Cowgol source changes, no complete integration, no WASM or browser qualification.",
+  "sourceTree": "8ba3343ee82974d158825d06d0a6f36ee8fa3e31",
+  "releaseTagObject": "2bc27d138e3103f322209809d9dd1390df6fd637",
+  "upstreamReleaseArchive": {
+    "name": "sjasmplus-1.24.1-src.tar.xz",
+    "bytes": 1348992,
+    "sha256": "d7788d5cfc53170813c0639c68951cba73348209d36ca993e3a6f38be61d356d",
+    "digestSource": "GitHub release API metadata; source for this experiment was the pinned git checkout, not the archive"
+  },
+  "build": {
+    "command": "make -j2 USE_LUA=0",
+    "workingDirectory": "upstream",
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "node": "v24.22.3",
+    "freshGitCloneWithoutSubmodules": true,
+    "environmentOverride": "SJASMPLUSOPTS removed for probes"
+  },
+  "invocationTemplate": "upstream/sjasmplus --nologo --color=off --raw=probes/ID.bin --lst=probes/ID.lst --sym=probes/ID.sym [record.flags] probes/ID.asm",
+  "cowgolProducer": {
+    "sourceCommit": "ae95b0c702827d3e8763db27376296a03691f096",
+    "compilerPackageManifestSha256": "e8ae07c72909b4f7de3a0363f032009d6eb9e9ba08cc0548843b85318a11ca75",
+    "api": "compileCowgolCpm(source, {target, runtime: parsed runtime.json, loadWasm: toolName => package/toolName.wasm bytes})",
+    "defaultAssemblers": {
+      "cpmz80": "cowasmz80",
+      "cpm8080": "cowasm8080"
+    }
+  }
+}

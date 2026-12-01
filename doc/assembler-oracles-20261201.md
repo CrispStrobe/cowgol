@@ -104,6 +104,40 @@ for this decision. SjASMPlus's `--raw`, `--lst` and `--sym` provide useful
 outputs, but their meaning still needs an adapter to the Cowgol layout
 contract. uz80as likewise has separate raw, listing and export outputs.
 
+## Measured compatibility and oracle limits
+
+The [probe report and retained inputs](../reports/assembler-oracles-20261201/README.md)
+record exploratory results against the immutable pins above. These are
+bounded assembly/byte comparisons, not complete candidate qualifications.
+The Cowgol emissions came from the already qualified A03 implementation
+tree; their exact native and WASM producer commits are preserved separately.
+
+| Witness | SjASMPlus | uz80as |
+| --- | --- | --- |
+| Current Z80 hello assembly | Unchanged input assembles to the same 87 bytes as the owned assembler | Five directive aliases plus EOF removal assemble to the same 87 bytes |
+| Current Intel 8080 hello assembly | `--i8080` still rejects the emitted Intel mnemonics | The same limited directive/EOF adaptation yields the same 90 bytes |
+| Current Z80 indexed/long-branch fixture | After only label-column and `PUSH H` normalization, JR +256 still fails | After directive/EOF, label and register normalization plus `-x`, JR +256 still fails |
+| Current Z80 unsigned DWORD fixture | Separate DD witnesses accept the required high 32-bit patterns; the full generated DWORD fixture was not qualified | Missing DWORD and rejected unsigned decimal constants prevent assembly |
+| Out-of-range immediate/displacement | Positive width warnings can become errors; negative byte/word truncation and arithmetic wrap still succeed under `--syntax=w` | `LD A,256` and `LD A,(IX+128)` both succeed with truncated bytes |
+| Failed output handling | `--cleanonerror` deletes the previous raw file and replaces listing/symbol outputs | A second-pass failure replaces the listing; `/dev/full` reports a write/close error but exits zero |
+
+Both tools have useful independent positive encodings, but neither should
+define our invalid-input acceptance or safe-publication policy. Independently
+known instruction/range/layout outcomes and actual CP/M execution remain
+necessary. The small successful byte comparisons above did not include new
+CP/M guest execution.
+
+uz80as also built unchanged with Emscripten 3.1.64. Three fresh Node 24
+module runs (canonical Z80, canonical 8080 and the normalized Z80 hello)
+matched native bytes. This establishes a limited WASM feasibility result,
+not browser/worker, lifecycle, cross-host or product qualification. SjASMPlus
+was built natively without Lua; no SjASMPlus WASM build was attempted here.
+
+The proposed A04 SjASMPlus profile disables fake instructions. The exploratory
+commands did not globally pass `--nofakes`; their exact flags are preserved,
+and `--i8080` disables fakes for those particular probes. Keep observed
+configuration distinct from the stricter future oracle configuration.
+
 ## License and package boundaries
 
 The top-level labels are useful starting facts, not a complete dependency
