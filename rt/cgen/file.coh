@@ -25,7 +25,7 @@ end sub;
 	var dma := &fcb.buffer[0];
 	var i: int32;
 	@asm i, "=pwrite(", fd, ", (void*)(intptr_t)", dma, ", ", len, ", ", pos, ");";
-	if i == -1 then
+	if i != (len as int32) then
 		fcb.flags := fcb.flags | FCB_FLAG_ERROR;
 	end if;
 end sub;
