@@ -107,3 +107,8 @@ prospective tree is unchanged, and require its separate 53-job qualification.
 Reconcile evidence #38/#43 after those implementation integrations.
 A04c/A04d production alternatives, application adoption and dependency
 distribution remain separate tasks.
+
+All archived bytes were independently downloaded back from GitHub after
+publication and match the original size and SHA-256. The
+[remote readback receipt](remote-readback-verification.json) records that
+verification without changing any producer or qualification status.
