@@ -1,9 +1,11 @@
 # CP/M compiler payload provenance
 
 New CP/M compiler packages include a versioned `componentManifest` inside
-`manifest.json`. It covers the 27 shipped files, all 28 prepared archive
-members, nine component notice groups, and the 16 decoded Cowgol runtime
-members. Counts describe the current package contract, not all Cowgol targets.
+`manifest.json`. It covers every shipped file and prepared archive member,
+nine component notice groups, and all decoded Cowgol runtime members. The
+verifier reports current counts from its required file and runtime contracts.
+The owned Z80 module and its generated C are bound to `src/cowasm/archz80.cow`,
+alongside the existing owned 8080 source binding.
 
 The inventory records each file's size and SHA-256, its component notice
 records, direct copied-source identities, prepared compiler/link inputs,
@@ -44,7 +46,7 @@ artifact-declared hashes does not bypass these source/notice checks.
 After verification, extract `sources.tar.gz` and run its `rebuild.py` with
 the recorded compatible SDK. Compare every regenerated file with the
 original payload, excluding the outer source archive and manifest. CI
-requires equality for all 26 regenerated payloads. Original Cowgol source
+requires equality for every regenerated payload. Original Cowgol source
 regeneration remains a separate P03 qualification.
 
 Self-declared hashes are integrity records. They cannot prove that arbitrary
@@ -70,4 +72,6 @@ default distribution nor changes its existing transitional production use.
 This is the CP/M inventory and trusted-source-check increment of D03.
 General compiler, application, reference-emulator and board packages, full
 linked-runtime attribution, and application consumer adoption remain
-separate work. A02/A03 still own replacing the production assemblers.
+separate work. A02/A03 now select owned assemblers for both reusable CP/M
+compiler routes; removing the retained zmac payload requires the remaining
+consumer migrations and a separate distribution change.

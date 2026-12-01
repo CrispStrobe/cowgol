@@ -124,17 +124,22 @@ class CompilerPublicationTests(unittest.TestCase):
                         + "for name in ('parser.c','parser.h'):\n"
                         + " p=Path('.obj/third_party/zmac/+parser')/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_text('/* fixture parser */')\n")
         emcc = self.work / "emcc.py"
-        emcc.write_text("from pathlib import Path\nimport sys\n"
-                         + "if '--version' in sys.argv: print('failure-fixture emcc');sys.exit(0)\n"
-                         + "p=Path(sys.argv[sys.argv.index('-o')+1]);p.write_text('partial glue');p.with_suffix('.wasm').write_bytes(b'\\0asm\\x01\\0\\0\\0')\n"
-                         + "print('intentional partial compiler failure',file=sys.stderr);sys.exit(23)\n")
-        result = self.invoke("-o", bundle, "--make", shlex.join([sys.executable, str(make)]),
-                             "--emcc", shlex.join([sys.executable, str(emcc)]),
-                             "--emscripten-root", sdk)
-        self.assertEqual(result.returncode, 1, result.stderr)
-        self.assertIn("intentional partial compiler failure", result.stderr)
-        for name in BUILDER.FILES:
-            self.assertEqual((bundle / name).read_bytes(), ("previous " + name).encode())
+        for failing_tool in ("cowfe-16bit", "cowasm-z80"):
+            with self.subTest(failing_tool=failing_tool):
+                # The Z80 case fails only after the preceding six tools have
+                # produced staged files, covering late package publication.
+                emcc.write_text("from pathlib import Path\nimport sys\n"
+                    + "if '--version' in sys.argv: print('failure-fixture emcc');sys.exit(0)\n"
+                    + "p=Path(sys.argv[sys.argv.index('-o')+1]);p.write_text('partial glue');p.with_suffix('.wasm').write_bytes(b'\\0asm\\x01\\0\\0\\0')\n"
+                    + f"if p.stem == {failing_tool!r}:\n"
+                    + " print('intentional partial compiler failure',file=sys.stderr);sys.exit(23)\n")
+                result = self.invoke("-o", bundle, "--make", shlex.join([sys.executable, str(make)]),
+                                     "--emcc", shlex.join([sys.executable, str(emcc)]),
+                                     "--emscripten-root", sdk)
+                self.assertEqual(result.returncode, 1, result.stderr)
+                self.assertIn("intentional partial compiler failure", result.stderr)
+                for name in BUILDER.FILES:
+                    self.assertEqual((bundle / name).read_bytes(), ("previous " + name).encode())
 
 
 if __name__ == "__main__":

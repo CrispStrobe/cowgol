@@ -36,6 +36,10 @@ FILES = ("cpmemu.mjs", "cpmemu.wasm", "cpm-host.mjs", "COPYING",
 SPEC = importlib.util.spec_from_file_location("cowgol_compile", ROOT / "scripts/compile.py")
 CGEN = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(CGEN)
+ASSEMBLER_SPEC = importlib.util.spec_from_file_location(
+    "cowgol_assemble_8080", ROOT / "scripts/assemble-8080.py")
+ASSEMBLER = importlib.util.module_from_spec(ASSEMBLER_SPEC)
+ASSEMBLER_SPEC.loader.exec_module(ASSEMBLER)
 DEFINITIONS = ("-DZ80EX_VERSION_STR=1.1.21", "-DZ80EX_VERSION_MAJOR=1",
                "-DZ80EX_VERSION_MINOR=1", "-DZ80EX_API_REVISION=21")
 
@@ -49,7 +53,11 @@ def arguments(argv=None):
     parser.add_argument("--cc", default=os.environ.get("HOSTCC", "cc"))
     parser.add_argument("--cxx", default=os.environ.get("HOSTCXX", "c++"))
     parser.add_argument("--bison", default=os.environ.get("BISON", "bison"))
-    parser.add_argument("--zmac", help="use an existing native zmac instead of building it")
+    parser.add_argument("--assembler", choices=("cowasmz80", "zmac"),
+                        help="BIOS assembler (default: cowasmz80; --zmac selects the explicit reference)")
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--cowasm", help="use an existing native cowasmz80 instead of building it")
+    selection.add_argument("--zmac", help="use an existing native zmac instead of building it")
     parser.add_argument("--native-output", type=Path,
                         help="also publish a headless native comparison runner")
     parser.add_argument("--memory-size", type=int, default=16 * 1024 * 1024)
@@ -59,8 +67,14 @@ def arguments(argv=None):
     for name in ("emcc", "cc", "cxx", "bison"):
         if not shlex.split(getattr(args, name)):
             parser.error(f"--{name} must name a command")
-    if args.zmac is not None and not shlex.split(args.zmac):
-        parser.error("--zmac must name a command")
+    for name in ("cowasm", "zmac"):
+        if getattr(args, name) is not None and not shlex.split(getattr(args, name)):
+            parser.error(f"--{name} must name a command")
+    if args.assembler is None:
+        args.assembler = "zmac" if args.zmac else "cowasmz80"
+    if ((args.zmac and args.assembler != "zmac") or
+            (args.cowasm and args.assembler != "cowasmz80")):
+        parser.error("assembler command does not match --assembler selection")
     if args.memory_size < 8 * 1024 * 1024 or args.memory_size > 2**31 or args.memory_size % 65536:
         parser.error("--memory-size must be a multiple of 65536 from 8 MiB to 2 GiB")
     if args.stack_size < 65536 or args.stack_size % 16 or args.stack_size + 4 * 1024 * 1024 >= args.memory_size:
@@ -97,10 +111,30 @@ def native_zmac(work, args, source_root=ROOT):
     return [str(work / "zmac")]
 
 
+def native_cowasm(work, args, source_root=ROOT):
+    if args.cowasm:
+        return shlex.split(args.cowasm)
+    executable = work / "cowasmz80"
+    run([sys.executable, source_root / "scripts/compile.py",
+         source_root / "src/cowasm/archz80.cow", "--build-dir", work / "bootstrap-build",
+         "--bootstrap-cc", args.cc, "--cc", args.cc, "-o", executable], args.verbose)
+    return [str(executable)]
+
+
 def prepare_bios(work, args, source_root=ROOT):
-    run(native_zmac(work, args, source_root) + ["-j", "-m", "-z", "-o", work / "biosbdos.cim",
-        source_root / "tools/cpmemu/biosbdos.z80"], args.verbose)
-    binary = (work / "biosbdos.cim").read_bytes()
+    image = work / "biosbdos.cim"
+    if args.assembler == "zmac":
+        run(native_zmac(work, args, source_root) + ["-j", "-m", "-z", "-o", image,
+            source_root / "tools/cpmemu/biosbdos.z80"], args.verbose)
+    else:
+        metadata = work / "bios-layout.json"
+        run(native_cowasm(work, args, source_root) +
+            [source_root / "tools/cpmemu/biosbdos.z80", "-o", image, "-m", metadata], args.verbose)
+        layout = ASSEMBLER.validate_metadata(image.read_bytes(),
+            json.loads(metadata.read_text(), object_pairs_hook=ASSEMBLER.unique_members), "z80")
+        if layout["origin"] != 0xff00 or layout["imageEnd"] > 65536:
+            raise ValueError("assembled BIOS must load in the 256-byte page at 0xff00")
+    binary = image.read_bytes()
     if not binary or len(binary) > 256:
         raise ValueError("assembled BIOS must fit the 256-byte page at 0xff00")
     header = ("static const uint8_t biosbdosdata[] = {\n    "
@@ -116,9 +150,21 @@ def prepare_bios(work, args, source_root=ROOT):
     return binary
 
 
-def source_files():
-    paths = {ROOT / "COPYING", ROOT / "scripts/compile.py", Path(__file__).resolve()}
-    for directory in ("tools/cpmemu", "third_party/z80ex", "third_party/zmac"):
+def source_files(assembler="cowasmz80"):
+    paths = {ROOT / "COPYING", ROOT / "scripts/compile.py",
+             ROOT / "scripts/assemble-8080.py", Path(__file__).resolve()}
+    directories = ["tools/cpmemu", "third_party/z80ex"]
+    if assembler == "zmac":
+        directories.append("third_party/zmac")
+    else:
+        # Complete bootstrap source closure: the archive rebuilds the BIOS
+        # assembler from its reviewed Cowgol source with only a C compiler.
+        paths.add(ROOT / "src/cowasm/archz80.cow")
+        paths.update(ROOT / "bootstrap" / f"{tool}-cgen.bootstrap.c"
+                     for tool in ("cowfe", "cowbe", "cowlink"))
+        paths.update((ROOT / "rt").glob("*.coh"))
+        directories.append("rt/cgen")
+    for directory in directories:
         paths.update(path for path in (ROOT / directory).rglob("*")
                      if path.is_file() and "__pycache__" not in path.parts)
     return sorted(paths)
@@ -129,7 +175,7 @@ def file_record(path, name):
     return {"path": name, "size": len(data), "sha256": hashlib.sha256(data).hexdigest()}
 
 
-def sources_archive(work, sources, source_root):
+def sources_archive(work, sources, source_root, assembler):
     # Stable timestamps/ownership make the same source archive byte-reproducible.
     with (work / "sources.tar.gz").open("wb") as output:
         with gzip.GzipFile(fileobj=output, filename="", mode="wb", mtime=0) as compressed:
@@ -140,9 +186,10 @@ def sources_archive(work, sources, source_root):
                     entry.size = len(data)
                     entry.mode = 0o644
                     archive.addfile(entry, io.BytesIO(data))
-                data = ("Build requirements: Python 3.10+, C/C++ compiler, Bison, Emscripten.\n"
-                        "Qualified SDK: Emscripten 3.1.64.\n"
-                        "From this directory: python3 scripts/build-cpmemu-wasm.py -o dist/cpmemu-wasm\n"
+                data = ("Build requirements: Python 3.10+, C compiler, Emscripten.\n"
+                        + ("Explicit zmac reference additionally needs C++ and Bison.\n" if assembler == "zmac" else "")
+                        + "Qualified SDK: Emscripten 3.1.64.\n"
+                        f"From this directory: python3 scripts/build-cpmemu-wasm.py --assembler {assembler} -o dist/cpmemu-wasm\n"
                         "The package is separate from the BSD-only Cowgol application runner.\n"
                         "The linked Z80Ex CPU contains FUSE code and is GPL version 2.\n"
                         "See third_party/z80ex/COPYING and the source-file notices.\n").encode()
@@ -185,7 +232,7 @@ def main(argv=None):
             if path.is_symlink():
                 raise ValueError(f"artifact output must not be a symlink: {path}")
         CGEN.validate_output_files(outputs)
-        sources = source_files()
+        sources = source_files(args.assembler)
         # A caller may deliberately select a path inside the checkout; do not
         # let a successful build replace any of its own source inputs (including
         # aliases through a symlink or hardlink).
@@ -240,7 +287,7 @@ def main(argv=None):
             shutil.copy2(source_root / "third_party/z80ex/COPYING", work / "COPYING.z80ex")
             for name, source in runtime_licenses.items():
                 shutil.copy2(source, work / name)
-            sources_archive(work, sources, source_root)
+            sources_archive(work, sources, source_root, args.assembler)
             end_revision = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT,
                                           capture_output=True, text=True)
             status_command = ["git", "status", "--porcelain", "--untracked-files=all"]
@@ -263,7 +310,9 @@ def main(argv=None):
                 "stackBytes": args.stack_size, "defaultMaxSteps": 100000000,
                 "stepUnit": "z80ex_step calls, including separate opcode prefixes",
                 "maximumComBytes": 65020, "nativeDebugger": False,
-                "bios": {"size": len(binary), "sha256": hashlib.sha256(binary).hexdigest()},
+                "bios": {"size": len(binary), "sha256": hashlib.sha256(binary).hexdigest(),
+                         "assembler": args.assembler,
+                         "externalAssembler": bool(args.cowasm or args.zmac)},
                 "sources": [file_record(path, path.relative_to(source_root).as_posix()) for path in sources],
                 "files": [file_record(work / name, name) for name in FILES if name != "manifest.json"],
             }

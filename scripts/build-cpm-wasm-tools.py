@@ -40,13 +40,14 @@ STAGES = {
     "cowlink-ncpmz": ("cowlink", "cowlink-for-ncpmz-with-ncgen"),
     "cowlink-ncpm": ("cowlink", "cowlink-for-ncpm-with-ncgen"),
     "cowasm-8080": ("cowasm", "cowasm-for-8080-with-nncgen"),
+    "cowasm-z80": ("cowasm", "cowasm-for-z80-with-nncgen"),
 }
 TOOLS = (*STAGES, "zmac")
 ASSEMBLER_SELECTION = {
     "cpm8080": {"default": "cowasm8080", "alternatives": ["zmac"],
                 "defaultTool": "cowasm-8080", "layout": "cowasm-layout-v1"},
-    "cpmz80": {"default": "zmac", "alternatives": [],
-               "defaultTool": "zmac", "layout": "zmac-top-listing"},
+    "cpmz80": {"default": "cowasmz80", "alternatives": ["zmac"],
+               "defaultTool": "cowasm-z80", "layout": "cowasm-layout-v1"},
 }
 RUNTIME_LICENSES = {
     "COPYING.emscripten": "LICENSE",

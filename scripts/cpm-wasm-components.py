@@ -11,7 +11,7 @@ import subprocess
 
 
 TOOLS = ("cowfe-16bit", "cowbe-z80", "cowbe-8080", "cowlink-ncpmz", "cowlink-ncpm",
-         "cowasm-8080", "zmac")
+         "cowasm-8080", "cowasm-z80", "zmac")
 DIRECTORIES = {"bootstrap", "build", "dist", "examples", "include", "rt",
                "scripts", "src", "tests", "third_party", "tools"}
 EXTRA_SOURCES = {"scripts/build-cpm-wasm-tools.py", "scripts/rebuild-cpm-wasm-inputs.py",
@@ -114,8 +114,9 @@ def inventory(manifest, runtime, *, source_root, expected_sources):
         if name in ("parser.c", "parser.h"):
             item["generatedFrom"] = source["third_party/zmac/zmac.y"]
             item["generator"] = "Bison; exact prepared parser and exception are retained"
-        if name == "cowasm-8080.c":
-            item["generatedFrom"] = source["src/cowasm/arch8080.cow"]
+        if name in ("cowasm-8080.c", "cowasm-z80.c"):
+            architecture = "8080" if name == "cowasm-8080.c" else "z80"
+            item["generatedFrom"] = source[f"src/cowasm/arch{architecture}.cow"]
             item["generator"] = "Cowgol native C-hosted compiler; exact generated C and source closure retained"
         prepared.append(item)
     payloads = []

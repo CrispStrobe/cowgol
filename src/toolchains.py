@@ -110,9 +110,24 @@ def buildcowasm8080(self, name, srcs: Targets = None):
 
 
 @Rule
+def buildcowasmz80(self, name, srcs: Targets = None):
+    if len(srcs) != 1:
+        raise ValueError("owned CP/M assembly requires exactly one source")
+    simplerule(
+        replaces=self,
+        ins=["src/cowasm+cowasm-for-z80-with-nncgen", srcs[0],
+             "scripts/assemble-z80.py", "scripts/assemble-8080.py", "scripts/compile.py"],
+        outs=["=" + self.localname + ".com"],
+        commands=["$(PYTHON) $[ins[2]] $[ins[1]] --assembler $[ins[0]] "
+                  "--cpm-tpa-end 0xe400 -o $[outs[0]]"],
+        label="COWASM-Z80",
+    )
+
+
+@Rule
 def buildzmac(self, name, srcs: Targets = None):
-    # Z80 production and the separate reference BIOS still require zmac.
-    # Defer its graph so C core and owned 8080 production do not import it.
+    # Retain the explicitly selected historical/reference assembler.
+    # Production CP/M targets do not import its graph.
     from third_party.zmac.build import zmac
     zmac(replaces=self, srcs=srcs)
 
@@ -301,7 +316,7 @@ if config.include_toolchain("ncpmz"):
             runtime="rt/cpmz",
             asmext=".z80",
             binext=".com",
-            assembler=buildzmac,
+            assembler=buildcowasmz80,
             tester=cpmtest,
         )
     )

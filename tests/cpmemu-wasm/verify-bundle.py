@@ -16,7 +16,17 @@ REQUIRED_SOURCES = {"COPYING", "scripts/build-cpmemu-wasm.py", "scripts/compile.
                     "tools/cpmemu/wasm-main.c", "tools/cpmemu/wasm-library.js",
                     "tools/cpmemu/cpm-host.mjs", "tools/cpmemu/biosbdos.c",
                     "tools/cpmemu/biosbdos.z80", "tools/cpmemu/fileio.c", "tools/cpmemu/globals.h",
-                    "third_party/z80ex/z80ex.c", "third_party/z80ex/COPYING"}
+                    "third_party/z80ex/z80ex.c", "third_party/z80ex/COPYING",
+                    "scripts/assemble-8080.py"}
+ASSEMBLER_SOURCES = {
+    "cowasmz80": {"src/cowasm/archz80.cow", "rt/cgen/cowgol.h",
+                  "rt/cgen/cowgol.coh", "rt/cgen/file.coh", "rt/cgen/argv.coh",
+                  "rt/common.coh", "rt/common-file.coh", "rt/fileio.coh", "rt/strings.coh",
+                  *(f"bootstrap/{tool}-cgen.bootstrap.c" for tool in ("cowfe", "cowbe", "cowlink"))},
+    "zmac": {"third_party/zmac/zmac.y", "third_party/zmac/mio.c",
+             "third_party/zmac/zi80dis.cpp", "third_party/zmac/COPYING.publicdomain",
+             "third_party/zmac/NOTICE.zmac", "third_party/zmac/COPYING.cc0"},
+}
 ARCHIVE_ROOT = "cowgol-cpmemu-sources/"
 
 
@@ -90,8 +100,15 @@ def verify(bundle, source_commit, allow_dirty=False, source_root=None):
         raise ValueError("package does not contain a WebAssembly 1 module")
 
     sources = records(manifest.get("sources"), "package sources")
-    if not REQUIRED_SOURCES.issubset(sources):
-        raise ValueError("source manifest omits required emulator/build inputs")
+    bios = manifest.get("bios")
+    if (not isinstance(bios, dict) or bios.get("assembler") not in ASSEMBLER_SOURCES or
+            type(bios.get("externalAssembler")) is not bool):
+        raise ValueError("BIOS assembler selection is missing or invalid")
+    required = REQUIRED_SOURCES | ASSEMBLER_SOURCES[bios["assembler"]]
+    if not required.issubset(sources):
+        raise ValueError("source manifest omits required emulator/build/assembler inputs")
+    if bios["assembler"] == "cowasmz80" and any(name.startswith("third_party/zmac/") for name in sources):
+        raise ValueError("owned BIOS source package unexpectedly includes zmac")
     extras = {"BUILD.txt", *("toolchain-licenses/" + name for name in RUNTIME_LICENSES)}
     expected_members = {ARCHIVE_ROOT + name for name in set(sources) | extras}
     seen = set()
@@ -128,7 +145,8 @@ def verify(bundle, source_commit, allow_dirty=False, source_root=None):
             "sourceChangedDuringBuild": manifest.get("sourceChangedDuringBuild"),
             "filesVerified": len(payloads), "sourceFilesVerified": len(sources),
             "archiveMembersVerified": len(seen), "sourceCheckoutVerified": source_root is not None,
-            "compilerVersion": manifest["compilerVersion"]}
+            "compilerVersion": manifest["compilerVersion"], "biosAssembler": bios["assembler"],
+            "externalBiosAssembler": bios["externalAssembler"]}
 
 
 def main(argv=None):

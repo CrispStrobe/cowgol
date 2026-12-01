@@ -79,7 +79,7 @@ Select `--bootstrap-cc` (or `HOSTCC`) for tools that run on the host, and `--cc`
 | Host, AVR, SDK boards, STC89/8051, RV32, RP2040, WASM applications | Checked-in C bootstrap runs Cowgol's C backend; an appropriate host/cross C compiler finishes the build | C, native executable, board firmware, ELF/raw image or WASM |
 | Native targets including Eater, CP/M and DOS | Rebuilt Cowgol frontend, native backend and linker generate target assembly; target assembler/linker produces the image | Native ROM or operating-system executable |
 | WASM-hosted compiler tools | C bootstrap tools built to WASM and driven through isolated virtual filesystems | Generated C and compiler diagnostics |
-| WASM-hosted native CP/M compiler | Rebuilt 16-bit frontend, Z80/8080 backend, native linker and selected assembler run in WASM (owned 8080; zmac for Z80) | Complete COM, assembly, memory layout and diagnostics |
+| WASM-hosted native CP/M compiler | Rebuilt 16-bit frontend, Z80/8080 backend, native linker and selected assembler run in WASM (owned 8080 and Z80; explicit zmac reference choice) | Complete COM, assembly, memory layout and diagnostics |
 
 The convenience driver builds the checked-in C bootstrap, not the current Cowgol source compiler from scratch. To develop compiler internals or use native code generators, follow [the full native build](doc/building.md) and [toolchain guide](doc/toolchain.md).
 

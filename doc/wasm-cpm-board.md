@@ -38,13 +38,14 @@ package. Destination preflight rejects directory conflicts and aliases of
 source or notice files. Individual replacements are atomic; the complete
 directory is not a crash-atomic transaction.
 
-The package contains seven ES-module/WASM pairs (`cowfe-16bit`, `cowbe-z80`,
-`cowbe-8080`, `cowlink-ncpmz`, `cowlink-ncpm`, `cowasm-8080`, `zmac`), `cowgol-cpm.mjs`,
+The package contains eight ES-module/WASM pairs (`cowfe-16bit`, `cowbe-z80`,
+`cowbe-8080`, `cowlink-ncpmz`, `cowlink-ncpm`, `cowasm-8080`, `cowasm-z80`,
+`zmac`), `cowgol-cpm.mjs`,
 `board-host.mjs`, runtime headers/objects in `runtime.json`, component notices,
 a prepared-input source archive, and a manifest. Its manifest records the
 source revision, dirty/change flags, original-input hashes, generated-input
 hashes, every payload's size and SHA-256, and the assembler selection for
-each target. The owned 8080 assembler is generated from the same source
+each target. Both owned assemblers are generated from the same source
 snapshot as the other Cowgol stages. The verifier checks this selection in
 both the public manifest and the prepared-source build configuration.
 
@@ -78,12 +79,12 @@ worker for the next request.
 | Option | Contract |
 | --- | --- |
 | `target` | `cpmz80` (default) or `cpm8080`. The latter produces 8080-compatible code; qualification uses the existing Z80 CPU. |
-| `assembler` | `cowasm8080` (default for `cpm8080`) or `zmac` (default and only choice for `cpmz80`). Select `zmac` explicitly for an 8080 comparison or its legacy inline-assembly dialect. |
+| `assembler` | `cowasm8080` (default for `cpm8080`), `cowasmz80` (default for `cpmz80`), or explicit `zmac` for either target's reference comparison or legacy inline-assembly dialect. Selecting an owned assembler for the other architecture is rejected. |
 | `filename` | Canonical relative project path, default `program.cow`. |
 | `files` | Extra project paths mapped to strings or `Uint8Array` bytes. The main filename cannot also appear here. |
 | `includeDirs` | Relative project directories, searched in caller order after the main source directory. |
 | `runtime` | Parsed package `runtime.json`; fetched beside the adapter when omitted. |
-| `loadWasm(name)` | Optional synchronous/asynchronous provider of tool bytes; names match the seven tool basenames; the owned assembler requests `cowasm-8080`. |
+| `loadWasm(name)` | Optional synchronous/asynchronous provider of tool bytes; names match the eight tool basenames; the owned assemblers request `cowasm-8080` or `cowasm-z80`. |
 | `tpaEnd` | Exclusive transient-area ceiling, default `0xe400`, range `0x200..0xff00`. It must fit the consuming machine. |
 | `maxOutputBytes` | Combined diagnostic stdout/stderr limit across compilation; default 16 MiB. |
 | `maxArtifactBytes` | Maximum size of each intermediate file; default 16 MiB. |
@@ -106,7 +107,8 @@ limit uses `CowgolCpmOutputLimitError`. Loader failures propagate to the caller.
 A nonzero tool status or missing/empty intermediate cannot return a successful
 artifact. Guest compiler failures do not change Node's process exit code.
 `layout` is the validated `cowasm-layout-v1` JSON object for owned assembly
-and `null` for zmac. The owned stage is named `cowasm-8080` in diagnostics.
+and `null` for zmac. The owned stage is named `cowasm-8080` or `cowasm-z80`
+in diagnostics, matching the target. An architecture mismatch is rejected.
 
 Both routes validate complete loaded COM size, startup SP, `TOP`, the native
 linker's 128-byte stack/workspace layout, and eight bytes for the allocator
@@ -265,8 +267,8 @@ the existing machine/OS assets retain their own notices.
 The GPL Z80Ex package remains an optional reference executor. This route uses
 the existing `bw-board` Z80 machine and real CP/M loader. Browser-only Cowgol
 source to an application WASM module still needs a C-to-WASM compiler.
-The owned assembler now serves the reusable package's 8080 route; Z80 and
-the explicit 8080 reference choice still need zmac. This does not resolve its
+The owned assemblers now serve both reusable CP/M routes by default. The
+explicit reference/legacy-dialect choice still uses the packaged zmac. This does not resolve its
 earlier-author authority or the complete linked SDK notice closure.
 Updating Brickwright's currently pinned offline payload remains the separate
 P02 consumer integration increment. See the [A02 scope](a02-adoption.md).

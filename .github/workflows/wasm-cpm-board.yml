@@ -23,6 +23,8 @@ on:
       - 'tests/cpm-wasm/**'
       - 'tests/cowasm8080/**'
       - 'tests/test_cowasm8080.py'
+      - 'tests/cowasmz80/**'
+      - 'tests/test_cowasmz80.py'
   pull_request:
     paths:
       - '.github/workflows/wasm-cpm-board.yml'
@@ -44,6 +46,8 @@ on:
       - 'tests/cpm-wasm/**'
       - 'tests/cowasm8080/**'
       - 'tests/test_cowasm8080.py'
+      - 'tests/cowasmz80/**'
+      - 'tests/test_cowasmz80.py'
   workflow_dispatch:
 
 concurrency:
@@ -128,8 +132,9 @@ jobs:
             .obj/cpm-wasm-native/manifest.json .obj/cpm-wasm-fresh-node.json
       - name: Qualify owned assembler layout and independent zmac parity
         run: |
-          make -j2 bin/cowasm-for-8080-with-nncgen bin/cowasm-for-8080-with-ncpm bin/cowasm-for-8080-with-ncpmz
+          make -j2 bin/cowasm-for-8080-with-nncgen bin/cowasm-for-8080-with-ncpm bin/cowasm-for-8080-with-ncpmz bin/cowasm-for-z80-with-nncgen
           COWASM8080="$PWD/bin/cowasm-for-8080-with-nncgen" python3 tests/test_cowasm8080.py -v
+          COWASMZ80="$PWD/bin/cowasm-for-z80-with-nncgen" python3 tests/test_cowasmz80.py -v
           node tests/cowasm8080/qualify.mjs bin/cowasm-for-8080-with-nncgen \
             dist/cpm-wasm-tools .obj/bw-board .obj/cpm-wasm-native/manifest.json \
             .obj/cowasm8080-native-receipt.json bin/cowasm-for-8080-with-ncpm bin/cowasm-for-8080-with-ncpmz

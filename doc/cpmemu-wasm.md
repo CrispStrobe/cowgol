@@ -34,7 +34,8 @@ python3 tests/cpmemu-wasm/verify-bundle.py dist/cpmemu-wasm \
   --source-commit "$(git rev-parse HEAD)" --source-root .
 ```
 
-The builder assembles the BIOS shim with the bundled `zmac`, then builds the
+The builder assembles the BIOS shim with the owned `cowasmz80`, validates its
+Z80 metadata and `0xff00` origin, then builds the
 headless emulator from the Z80Ex CPU and shared CP/M file/BDOS implementation.
 The native comparison executable is optional; omit `--native-output` for the
 web package alone. No readline debugger is linked into this headless runner.
@@ -45,8 +46,10 @@ web package alone. No readline debugger is linked into this headless runner.
 | `--native-output` | Also build a native executable using the same CPU and BDOS sources |
 | `--emcc` | Emscripten command; defaults to `EMCC`, then `emcc` |
 | `--emscripten-root` | Emscripten source directory for runtime notices when the command location cannot identify it, for example with a wrapper |
-| `--cc`, `--cxx`, `--bison` | Host tool commands; defaults use `HOSTCC`, `HOSTCXX`, `BISON`, then ordinary tool names |
-| `--zmac` | Use an existing native assembler instead of building the bundled one |
+| `--cc`, `--cxx`, `--bison` | Host tool commands; defaults use `HOSTCC`, `HOSTCXX`, `BISON`, then ordinary tool names. C++ and Bison are needed only for a locally built zmac reference. |
+| `--assembler` | `cowasmz80` by default, or explicit `zmac` for a reference build |
+| `--cowasm` | Use an existing native owned Z80 assembler instead of rebuilding it from the included bootstrap/source closure |
+| `--zmac` | Use an existing native zmac and select that explicit reference route |
 | `--memory-size` | Fixed WASM linear memory in bytes; default 16 MiB |
 | `--stack-size` | C stack in bytes; default 1 MiB |
 | `--verbose` | Print build commands and their output |
@@ -349,7 +352,10 @@ code and is licensed under [GPL v2](../third_party/z80ex/COPYING).
 The package preserves that license alongside Cowgol's
 [BSD-2-Clause notice](../COPYING) and the runtime notices from the selected
 SDK. `sources.tar.gz` contains the emulator/adapter sources, BIOS assembly,
-Z80Ex sources, the bundled assembler, and the build/publication helpers.
+Z80Ex sources and the selected assembler's complete source closure: Cowgol/C
+bootstrap inputs and runtime for the default owned route, or zmac sources
+for an explicitly selected reference build. Build/publication helpers are
+included for both choices.
 Emscripten and the host build tools remain external prerequisites.
 
 This package is suitable for replaying the existing reference emulator's

@@ -124,7 +124,7 @@ class SelectedBuildTests(unittest.TestCase):
         }
 
     def test_cpm_build_does_not_require_the_reference_executor(self):
-        source, omitted = self.prepare("cpm", ("third_party/zmac",))
+        source, omitted = self.prepare("cpm")
         self.run_make(source, "cpm-build", "target/ncpm", "target/ncpmz")
         first = {name: self.artifacts(source, name, ".com") for name in ("ncpm", "ncpmz")}
         self.assert_graph_excludes(source, *omitted)
@@ -163,22 +163,32 @@ class SelectedBuildTests(unittest.TestCase):
             self.assertEqual(checked.count(f"] TEST tests/+tests/+tests-{name}/"), 46)
             self.assertEqual(self.artifacts(source, name, ".com"), first[name])
         self.assert_graph_excludes(source, "third_party/apout", "third_party/djlink", "third_party/emu2")
-        shutil.rmtree(source / "third_party/zmac")
-        self.run_make(source, "cpm-missing-assembler", "target/ncpmz", failure="requires zmac source third_party/zmac")
-        self.assertEqual(self.artifacts(source, "ncpm", ".com"), first["ncpm"])
-        self.run_make(source, "cpm-owned-without-zmac", "target/ncpm")
+        # Both production targets and the reference BIOS must work while
+        # zmac is entirely absent. A missing owned assembler still fails
+        # explicitly before it can replace any previous output.
+        self.assertFalse((source / "third_party/zmac").exists())
+        self.assert_graph_excludes(source, "third_party/zmac")
+        held_assembler = self.work / "held-cowasm"
+        (source / "src/cowasm").rename(held_assembler)
+        try:
+            self.run_make(source, "cpm-missing-owned-assembler", "target/ncpmz",
+                          failure="requires cowasmz80 source src/cowasm")
+            for name in ("ncpm", "ncpmz"):
+                self.assertEqual(self.artifacts(source, name, ".com"), first[name])
+        finally:
+            held_assembler.rename(source / "src/cowasm")
+        self.run_make(source, "cpm-owned-without-zmac", "target/ncpm", "target/ncpmz")
         self.assert_graph_excludes(source, "third_party/zmac", "tools/cpmemu", "third_party/z80ex")
-        self.assertEqual(self.artifacts(source, "ncpm", ".com"), first["ncpm"])
-        self.run_make(source, "cpm-reference-missing-bios-assembler", "check/ncpm",
-                      failure="requires cpmemu source third_party/zmac")
-        self.assertEqual(self.artifacts(source, "ncpm", ".com"), first["ncpm"])
+        for name in ("ncpm", "ncpmz"):
+            self.assertEqual(self.artifacts(source, name, ".com"), first[name])
         self.summary["checks"]["cpm"] = {
             "passed": True, "initiallyOmittedDirectories": list(omitted),
             "artifactSha256": first, "referenceFixtureExecutions": {"ncpm": 46, "ncpmz": 46},
             "mixedRequestUnixFixtureExecutions": 46,
             "missingAssemblerAndExecutorRejected": True, "previousArtifactsPreserved": True,
             "sameSizeTimestampPreservedMetadataEditRejected": True,
-            "owned8080BuildWithoutZmac": True, "referenceBiosStillRequiresZmac": True,
+            "owned8080BuildWithoutZmac": True, "ownedZ80BuildWithoutZmac": True,
+            "referenceBiosWithoutZmac": True,
         }
 
     def test_selected_c_host_honors_cc_with_no_gcc_command(self):
@@ -241,7 +251,7 @@ class SelectedBuildTests(unittest.TestCase):
         self.run_make(source, "bk10dx-no-reference", "check/bk10dx", failure="has no qualified reference executor")
         self.run_make(source, "unknown-target", "target/imaginary", failure="unknown native target(s): imaginary")
         self.run_make(source, "mixed-profiles", "core", "target/unixv7", failure="Invoke core/bootstrap-candidates separately")
-        self.run_make(source, "full-missing-input", "full", failure="third_party.zmac")
+        self.run_make(source, "full-missing-input", "full", failure="third_party")
         self.assertEqual(self.artifacts(source, "unixv7", ".exe"), images["unixv7"])
         self.summary["checks"]["pdp11"] = {
             "passed": True, "omittedDirectories": list(omitted), "artifactSha256": images,
