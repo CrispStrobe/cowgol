@@ -1,0 +1,2262 @@
+{
+  "actual_successful_jobs": 49,
+  "artifacts": [
+    {
+      "bytes": 11949,
+      "id": 15526370988,
+      "job_id": 142856666642,
+      "name": "cowgol-stc89c52rc",
+      "run_id": 46707248219,
+      "sha256": "0faa9f22d73babffb6937802f3d103d8eacc17cd2adf3903499a3bf679a89166",
+      "verified_members": 7
+    },
+    {
+      "bytes": 31110,
+      "id": 15533372151,
+      "job_id": 142898141788,
+      "name": "cowgol-microbit-v2",
+      "run_id": 46707247952,
+      "sha256": "74551dc1bc5ae5d94e237f947f28c657bc2e8d1124fa887e3e840a5fd518c511",
+      "verified_members": 7
+    },
+    {
+      "bytes": 721873,
+      "id": 15535662528,
+      "job_id": 142898141776,
+      "name": "cowgol-esp8266",
+      "run_id": 46707247952,
+      "sha256": "8cca8c1b6c6e17fbd69582d6e946d9401f064b30f6e7802bc5ecff9abed3ca0d",
+      "verified_members": 7
+    },
+    {
+      "bytes": 50415,
+      "id": 15532654107,
+      "job_id": 142898141811,
+      "name": "cowgol-stm32",
+      "run_id": 46707247952,
+      "sha256": "dbbbd52ba3ac220d3b387790cbddb28934ab30862fafc87d33de2c2560b57f72",
+      "verified_members": 7
+    },
+    {
+      "bytes": 46402,
+      "id": 15533963271,
+      "job_id": 142898142094,
+      "name": "cowgol-pybadge",
+      "run_id": 46707247952,
+      "sha256": "4e03ffc8a2f983df06f9fe6752e9e331f50edfa6206cf2625d4ea7c3728e982b",
+      "verified_members": 7
+    },
+    {
+      "bytes": 2402726,
+      "id": 15530149160,
+      "job_id": 142898141727,
+      "name": "cowgol-esp32",
+      "run_id": 46707247952,
+      "sha256": "3e0b77a01af54d77588e8c15bd1cfcff31ffc574b9a3e8563c4251f6c8eae909",
+      "verified_members": 7
+    },
+    {
+      "bytes": 2348322,
+      "id": 15530809000,
+      "job_id": 142898141830,
+      "name": "cowgol-esp32-c3",
+      "run_id": 46707247952,
+      "sha256": "2301ae6cd635533527cbad50bb4c2deda73afcc796409be03d8eef836154291b",
+      "verified_members": 7
+    },
+    {
+      "bytes": 2572152,
+      "id": 15535446336,
+      "job_id": 142898141893,
+      "name": "cowgol-esp32-s3",
+      "run_id": 46707247952,
+      "sha256": "432b63bcbc1ad685f9e1bf56a27e3d3584a94d2478cf32e467294a7c19410fbe",
+      "verified_members": 7
+    },
+    {
+      "bytes": 4647,
+      "id": 15525677043,
+      "job_id": 142856670430,
+      "name": "cowgol-cpm8080",
+      "run_id": 46707248390,
+      "sha256": "b03e52084ef272c0474daea430b1d98ca5e812c649d0a4bb4d2795bf4f2619a1",
+      "verified_members": 4
+    },
+    {
+      "bytes": 899125,
+      "id": 15524188685,
+      "job_id": 142856669761,
+      "name": "zmac-diagnostic-evidence",
+      "run_id": 46707248390,
+      "sha256": "36f86fcf1b99b176120d841f7d2ea43c533f72b72c59b00622c7402615f59377",
+      "verified_members": 85
+    },
+    {
+      "bytes": 4210,
+      "id": 15524508586,
+      "job_id": 142856669761,
+      "name": "cowgol-cpmz80",
+      "run_id": 46707248390,
+      "sha256": "fc16928f0a594fdaf9e2867252c51fb91aae43d35fd184ed6f99074176ad1bb8",
+      "verified_members": 4
+    },
+    {
+      "bytes": 4380,
+      "id": 15526532132,
+      "job_id": 142856670318,
+      "name": "cowgol-msdos",
+      "run_id": 46707248390,
+      "sha256": "6730a56680245d4981dc210374993f38fdc60c4b7a46b3d39410373688582532",
+      "verified_members": 4
+    },
+    {
+      "bytes": 12815,
+      "id": 15523253797,
+      "job_id": 142856657483,
+      "name": "cowgol-riscv32",
+      "run_id": 46707248003,
+      "sha256": "fb010439c389801935e129b8a39468c548fdb4ded548e1130f40505ae787c4f1",
+      "verified_members": 9
+    },
+    {
+      "bytes": 15669,
+      "id": 15524885135,
+      "job_id": 142856665060,
+      "name": "cowgol-rp2040-sram",
+      "run_id": 46707247936,
+      "sha256": "d41f8f0f650faf2afc9c9fc4b20c0504fd5b923d73a22b74e04ee435a15f688b",
+      "verified_members": 8
+    },
+    {
+      "bytes": 6639,
+      "id": 15531833945,
+      "job_id": 142889725524,
+      "name": "cowgol-cgen-host",
+      "run_id": 46707248000,
+      "sha256": "b2f756fb4f0442513b9080f8f593fddb2eff0bb7397257cc6305930fc90f0899",
+      "verified_members": 4
+    },
+    {
+      "bytes": 8781,
+      "id": 15531150244,
+      "job_id": 142889725448,
+      "name": "cowgol-cgen-console",
+      "run_id": 46707248000,
+      "sha256": "44e024be4294bb13f972c367e043d4a02f9cbc609acde8b3ebf27f4b4af96a46",
+      "verified_members": 4
+    },
+    {
+      "bytes": 17543,
+      "id": 15535952109,
+      "job_id": 142889725639,
+      "name": "cowgol-arduino-uno",
+      "run_id": 46707248000,
+      "sha256": "94321e7f6bf3f423e71442d539f82f1c975d5e4df7be6cd12715686a88370362",
+      "verified_members": 5
+    },
+    {
+      "bytes": 17548,
+      "id": 15530349245,
+      "job_id": 142889725433,
+      "name": "cowgol-arduino-nano",
+      "run_id": 46707248000,
+      "sha256": "e5775f3bc8fb39e84dc37388ccfce6f03f268f6e6ffe842204809e71b65c5109",
+      "verified_members": 5
+    },
+    {
+      "bytes": 13779,
+      "id": 15530774392,
+      "job_id": 142889725515,
+      "name": "cowgol-atmega168p",
+      "run_id": 46707248000,
+      "sha256": "b2a21d85b6bf96ce0f0612e5dc3610f7e5a8db124b681ee1b08b865f67954380",
+      "verified_members": 5
+    },
+    {
+      "bytes": 6332,
+      "id": 15533574828,
+      "job_id": 142889725594,
+      "name": "cowgol-eater6502",
+      "run_id": 46707248000,
+      "sha256": "43fc47c8896896ae83b7f29dfd5c47d85b94c7caff5a7019057bcbb51fb9770b",
+      "verified_members": 5
+    },
+    {
+      "bytes": 14536,
+      "id": 15536157741,
+      "job_id": 142889725800,
+      "name": "cowgol-arduino-mega",
+      "run_id": 46707248000,
+      "sha256": "89713a37784023068abbe3ff1e7b32d03c8b2c34049cdd341944e997d93a3b64",
+      "verified_members": 5
+    },
+    {
+      "bytes": 23812,
+      "id": 15526586120,
+      "job_id": 142856667027,
+      "name": "cowgol-wasm32-targets",
+      "run_id": 46707248036,
+      "sha256": "389e29b169bb00e315e9b0801b5d249bd16d9ef432110810ede1bd0bc613244d",
+      "verified_members": 10
+    },
+    {
+      "bytes": 128308,
+      "id": 15522599664,
+      "job_id": 142856667269,
+      "name": "cowgol-wasm-compiler-tools",
+      "run_id": 46707248036,
+      "sha256": "e39c06fb1cbc2b171ac975ef2f940b48e21b6c0071fffac5727795c1ac9d0dac",
+      "verified_members": 10
+    },
+    {
+      "bytes": 1716201,
+      "id": 15524771583,
+      "job_id": 142856666539,
+      "name": "cowasm-z80-native-qualification",
+      "run_id": 46707248280,
+      "sha256": "09e355a70ea1a0859399df504edc25e9f7e0ef9808020458b01e65fbeba849e8",
+      "verified_members": 1186
+    },
+    {
+      "bytes": 13069,
+      "id": 15524947329,
+      "job_id": 142856669319,
+      "name": "cowgol-isolated-core-evidence",
+      "run_id": 46707248304,
+      "sha256": "063f21136c61593eec4d54da8873d5c18c006399098235a046a410add1c28c18",
+      "verified_members": 7
+    },
+    {
+      "bytes": 31703,
+      "id": 15525157303,
+      "job_id": 142856668672,
+      "name": "cowgol-selected-target-evidence",
+      "run_id": 46707248304,
+      "sha256": "ba1acf68c23aa800e88377cb2ab2a63e66408f1926b55f2cd15c65b3f3b9a243",
+      "verified_members": 22
+    },
+    {
+      "bytes": 3225,
+      "id": 15526125463,
+      "job_id": 142856665725,
+      "name": "cowasm-z80-native-ubuntu-24.04",
+      "run_id": 46707248072,
+      "sha256": "3fb77aec3371f447eb712d30299cc3132607baa3e92673c6cdbb12bca3733a2f",
+      "verified_members": 3
+    },
+    {
+      "bytes": 3396,
+      "id": 15522559818,
+      "job_id": 142856666240,
+      "name": "cowasm-z80-native-macos-15-intel",
+      "run_id": 46707248072,
+      "sha256": "2a413eda588a9cf99f2fe64f54604d135f532eb3a04a0121e51cf049523af9bf",
+      "verified_members": 3
+    },
+    {
+      "bytes": 420597,
+      "id": 15523569325,
+      "job_id": 142856665701,
+      "name": "cpmemu-wasm-bundle",
+      "run_id": 46707248170,
+      "sha256": "ea616a6a2dda8c240b698b47cea582c9ed9568b98bc1e4e6a18d11eebea8ce28",
+      "verified_members": 10
+    },
+    {
+      "bytes": 61463,
+      "id": 15523054626,
+      "job_id": 142856665701,
+      "name": "cpmemu-wasm-public-fixtures",
+      "run_id": 46707248170,
+      "sha256": "88ff4515efd69efbca3530ab2b3bb77f9041485008819a516652835f442d3934",
+      "verified_members": 101
+    },
+    {
+      "bytes": 5469,
+      "id": 15521289955,
+      "job_id": 142856665701,
+      "name": "cpmemu-wasm-fresh-evidence",
+      "run_id": 46707248170,
+      "sha256": "837ddb7cfbecc0fc0c505109130d36ac0a2b70c4a92ece878c654b3d1c105844",
+      "verified_members": 1
+    },
+    {
+      "bytes": 5467,
+      "id": 15529976743,
+      "job_id": 142885160952,
+      "name": "cpmemu-wasm-node-ubuntu-24.04",
+      "run_id": 46707248170,
+      "sha256": "06e493a698e5f6dfabcc1c5f32bb7a671fee35d59d1c558f3e606c79469b890c",
+      "verified_members": 1
+    },
+    {
+      "bytes": 5467,
+      "id": 15528080943,
+      "job_id": 142885160965,
+      "name": "cpmemu-wasm-node-windows-latest",
+      "run_id": 46707248170,
+      "sha256": "42fe8cac43070689ac96a65fe7473b44d6d91e22eb6b85254546c51e12dbfaef",
+      "verified_members": 1
+    },
+    {
+      "bytes": 5467,
+      "id": 15529442356,
+      "job_id": 142885161069,
+      "name": "cpmemu-wasm-node-macos-15-intel",
+      "run_id": 46707248170,
+      "sha256": "5f18f84e55239ba57206306292aefa2215bfc944cca42da2bd73594924f93c20",
+      "verified_members": 1
+    },
+    {
+      "bytes": 10470,
+      "id": 15530670582,
+      "job_id": 142885160985,
+      "name": "cpmemu-wasm-browser-chromium",
+      "run_id": 46707248170,
+      "sha256": "3d5bfa16327a167b2ae9feac0ea5a70d4fd119e350c7c0a5e543a94894eac26c",
+      "verified_members": 1
+    },
+    {
+      "bytes": 10462,
+      "id": 15528552493,
+      "job_id": 142885161004,
+      "name": "cpmemu-wasm-browser-firefox",
+      "run_id": 46707248170,
+      "sha256": "616f2f10486a6dfa53278047ccc9abd80d6ab44e43f0ed1f9ea96ac133ee353b",
+      "verified_members": 1
+    },
+    {
+      "bytes": 10459,
+      "id": 15530285171,
+      "job_id": 142885160927,
+      "name": "cpmemu-wasm-browser-webkit",
+      "run_id": 46707248170,
+      "sha256": "d7493a17df529e1f8b7350be05d6827ae0088832f31703fee5bd5c4dce531fd6",
+      "verified_members": 1
+    },
+    {
+      "bytes": 1088946,
+      "id": 15526011326,
+      "job_id": 142856964954,
+      "name": "original-source-package-ubuntu-24.04",
+      "run_id": 46707248117,
+      "sha256": "47558e45b95013a63708ee36e491ea9060180301d4920d523a0331a13f1b9549",
+      "verified_members": 32
+    },
+    {
+      "bytes": 3963,
+      "id": 15526526642,
+      "job_id": 142856964954,
+      "name": "original-source-receipts-ubuntu-24.04",
+      "run_id": 46707248117,
+      "sha256": "43b0090421b05a5b8ee59fa445b56b55c129f1675e97385b68d0e5713c55332d",
+      "verified_members": 3
+    },
+    {
+      "bytes": 1088946,
+      "id": 15525385789,
+      "job_id": 142856964135,
+      "name": "original-source-package-macos-15-intel",
+      "run_id": 46707248117,
+      "sha256": "f6c933bfbee0b18007b2c324aae0599178fa0092394daa03666e95dd32b3f2b1",
+      "verified_members": 32
+    },
+    {
+      "bytes": 3962,
+      "id": 15524089371,
+      "job_id": 142856964135,
+      "name": "original-source-receipts-macos-15-intel",
+      "run_id": 46707248117,
+      "sha256": "6aa287a02f2c97fa49ad137bcfda0db9d207d6f66b052796399fa35ef71f1007",
+      "verified_members": 3
+    },
+    {
+      "bytes": 2949,
+      "id": 15529357516,
+      "job_id": 142895950526,
+      "name": "original-source-cross-host-comparison",
+      "run_id": 46707248117,
+      "sha256": "2b8cea479cae80498eec7411d71dfda5cade8fa5ace38504c3bc68c963ec02eb",
+      "verified_members": 1
+    },
+    {
+      "bytes": 1088946,
+      "id": 15524751462,
+      "job_id": 142856853260,
+      "name": "cowgol-cpm-wasm-tools",
+      "run_id": 46707248312,
+      "sha256": "90cc610e00ce75effc7d8e64bab4bb78f4e5b5c26bb851c6e99ea5b919429cb8",
+      "verified_members": 32
+    },
+    {
+      "bytes": 16685,
+      "id": 15526486206,
+      "job_id": 142856853260,
+      "name": "cowgol-cpm-native-references",
+      "run_id": 46707248312,
+      "sha256": "f5313f801d988b3adcabbe4cbf92b730e305811a8886384c7d31f5b218267d2a",
+      "verified_members": 21
+    },
+    {
+      "bytes": 17457,
+      "id": 15526135794,
+      "job_id": 142856853260,
+      "name": "cowgol-cpm-fresh-node-receipt",
+      "run_id": 46707248312,
+      "sha256": "129fa055dae3b569f28efe454314e3d1e4740cbe9ca55dc1f429906587d97180",
+      "verified_members": 3
+    },
+    {
+      "bytes": 12488,
+      "id": 15530996328,
+      "job_id": 142893294645,
+      "name": "cowgol-cpm-node-ubuntu-24.04",
+      "run_id": 46707248312,
+      "sha256": "3c5fcaf10cde0442a4f699ce429e8a30b05df8f3c5e8ab6f28420cf67cc2fefa",
+      "verified_members": 1
+    },
+    {
+      "bytes": 12487,
+      "id": 15529744538,
+      "job_id": 142893294678,
+      "name": "cowgol-cpm-node-windows-latest",
+      "run_id": 46707248312,
+      "sha256": "fafaae9bbcc06ba08cc5ea44f561fd741fc1de8c10b354194bbebb91c68d9665",
+      "verified_members": 1
+    },
+    {
+      "bytes": 12488,
+      "id": 15533120466,
+      "job_id": 142893294706,
+      "name": "cowgol-cpm-node-macos-15-intel",
+      "run_id": 46707248312,
+      "sha256": "7962bd0aaecfde44ee774d487fcd377e7714ac40cb22062632ea230a968da0bd",
+      "verified_members": 1
+    },
+    {
+      "bytes": 12984,
+      "id": 15530352816,
+      "job_id": 142893294508,
+      "name": "cowgol-cpm-browser-chromium",
+      "run_id": 46707248312,
+      "sha256": "40e9846c9cbf5552c3c2d67ed1be7341e4da0881451c8be76e1b9dcdc3f5317a",
+      "verified_members": 1
+    },
+    {
+      "bytes": 12977,
+      "id": 15532242126,
+      "job_id": 142893294523,
+      "name": "cowgol-cpm-browser-firefox",
+      "run_id": 46707248312,
+      "sha256": "964a188214e5c5e1789198770c2d2ff33806e7c50ef20ce5ee9848af797679da",
+      "verified_members": 1
+    },
+    {
+      "bytes": 12979,
+      "id": 15530917345,
+      "job_id": 142893294625,
+      "name": "cowgol-cpm-browser-webkit",
+      "run_id": 46707248312,
+      "sha256": "a1b30066ad97fa956811bffb8d9327878a8cfb5e9929d185519f612e3c2513b1",
+      "verified_members": 1
+    }
+  ],
+  "checkout_commit": "f5cdca4c00daa9028aafd9261351d784ab1aba06",
+  "counting_note": "Only actual completed successful jobs and required command steps qualify. Plan jobs are included as jobs, not execution tests. Skips/cancellations/failures are historical evidence only.",
+  "head_commit": "d9ef558b9abb77557f994a3faf4fefb52564ff0f",
+  "jobs": [
+    {
+      "completed_at": "2026-12-01T18:42:34Z",
+      "job": "stc89c52rc",
+      "job_id": 142856666642,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "log": {
+        "bytes": 28005,
+        "path": "job-142856666642.log",
+        "sha256": "012d7e440ef1cce96c3678ac62e3659e320667f33ebb6b3a31bbad6ab94705af"
+      },
+      "named_command_steps": [
+        {
+          "conclusion": "success",
+          "name": "Install SDCC and the 8051 simulator"
+        },
+        {
+          "conclusion": "success",
+          "name": "Check driver and Intel HEX validation"
+        },
+        {
+          "conclusion": "success",
+          "name": "Compile and execute real 8051 programs"
+        },
+        {
+          "conclusion": "success",
+          "name": "Build the published STC89 target path"
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify published artifact contract"
+        }
+      ],
+      "run_attempt": 1,
+      "run_id": 46707248219,
+      "runner_name": "GitHub Actions 1000533896",
+      "started_at": "2026-12-01T18:40:24Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46707248219/job/142856666642",
+      "workflow": ".github/workflows/brickwright-8051.yml"
+    },
+    {
+      "completed_at": "2026-12-01T18:47:13Z",
+      "job": "plan",
+      "job_id": 142856689432,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "log": {
+        "bytes": 16309,
+        "path": "job-142856689432.log",
+        "sha256": "1fa448505583f9ade2c1caab56588097b7b96da93d110ed181e762be032e42fb"
+      },
+      "named_command_steps": [
+        {
+          "conclusion": "success",
+          "name": "Execute portable runtime and driver tests"
+        }
+      ],
+      "run_attempt": 1,
+      "run_id": 46707247952,
+      "runner_name": "GitHub Actions 1000533936",
+      "started_at": "2026-12-01T18:46:45Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46707247952/job/142856689432",
+      "workflow": ".github/workflows/brickwright-embedded.yml"
+    },
+    {
+      "completed_at": "2026-12-01T19:41:52Z",
+      "job": "firmware / microbit-v2",
+      "job_id": 142898141788,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "log": {
+        "bytes": 30955,
+        "path": "job-142898141788.log",
+        "sha256": "bcb335d17e17e885011737b1937f7e3e86cb18e86dfb0331198a267fea1899de"
+      },
+      "named_command_steps": [
+        {
+          "conclusion": "success",
+          "name": "Install pinned PlatformIO"
+        },
+        {
+          "conclusion": "success",
+          "name": "Cross-compile regression programs for this board"
+        },
+        {
+          "conclusion": "success",
+          "name": "Build the published target path"
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify published artifact contract"
+        }
+      ],
+      "run_attempt": 1,
+      "run_id": 46707247952,
+      "runner_name": "GitHub Actions 1000534251",
+      "started_at": "2026-12-01T19:41:15Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46707247952/job/142898141788",
+      "workflow": ".github/workflows/brickwright-embedded.yml"
+    },
+    {
+      "completed_at": "2026-12-01T20:21:03Z",
+      "job": "firmware / esp8266",
+      "job_id": 142898141776,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "log": {
+        "bytes": 30559,
+        "path": "job-142898141776.log",
+        "sha256": "37e5eade1e0ccd90e72c70780c94f1e243565180ace63f2e61f4d7531b6d966b"
+      },
+      "named_command_steps": [
+        {
+          "conclusion": "success",
+          "name": "Install pinned PlatformIO"
+        },
+        {
+          "conclusion": "success",
+          "name": "Cross-compile regression programs for this board"
+        },
+        {
+          "conclusion": "success",
+          "name": "Build the published target path"
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify published artifact contract"
+        }
+      ],
+      "run_attempt": 1,
+      "run_id": 46707247952,
+      "runner_name": "GitHub Actions 1000534471",
+      "started_at": "2026-12-01T20:20:27Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46707247952/job/142898141776",
+      "workflow": ".github/workflows/brickwright-embedded.yml"
+    },
+    {
+      "completed_at": "2026-12-01T19:58:40Z",
+      "job": "firmware / stm32",
+      "job_id": 142898141811,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "log": {
+        "bytes": 30601,
+        "path": "job-142898141811.log",
+        "sha256": "bf5bcb742a3820791068a60968b3f713aa1c1ef4286636cd2b34622a5a516554"
+      },
+      "named_command_steps": [
+        {
+          "conclusion": "success",
+          "name": "Install pinned PlatformIO"
+        },
+        {
+          "conclusion": "success",
+          "name": "Cross-compile regression programs for this board"
+        },
+        {
+          "conclusion": "success",
+          "name": "Build the published target path"
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify published artifact contract"
+        }
+      ],
+      "run_attempt": 1,
+      "run_id": 46707247952,
+      "runner_name": "GitHub Actions 1000534351",
+      "started_at": "2026-12-01T19:57:56Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46707247952/job/142898141811",
+      "workflow": ".github/workflows/brickwright-embedded.yml"
+    },
+    {
+      "completed_at": "2026-12-01T20:13:55Z",
+      "job": "firmware / pybadge",
+      "job_id": 142898142094,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "log": {
+        "bytes": 30642,
+        "path": "job-142898142094.log",
+        "sha256": "9fe13a04584fc05eeb6e3fdfdc223cd3661730390009884405aaa0f1e4e883ce"
+      },
+      "named_command_steps": [
+        {
+          "conclusion": "success",
+          "name": "Install pinned PlatformIO"
+        },
+        {
+          "conclusion": "success",
+          "name": "Cross-compile regression programs for this board"
+        },
+        {
+          "conclusion": "success",
+          "name": "Build the published target path"
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify published artifact contract"
+        }
+      ],
+      "run_attempt": 1,
+      "run_id": 46707247952,
+      "runner_name": "GitHub Actions 1000534419",
+      "started_at": "2026-12-01T20:13:32Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46707247952/job/142898142094",
+      "workflow": ".github/workflows/brickwright-embedded.yml"
+    },
+    {
+      "completed_at": "2026-12-01T19:41:56Z",
+      "job": "firmware / esp32",
+      "job_id": 142898141727,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "log": {
+        "bytes": 30772,
+        "path": "job-142898141727.log",
+        "sha256": "a976e91c6f452114c14774740f50117a4b0a728fde43eb33b37b8af95bfe87c3"
+      },
+      "named_command_steps": [
+        {
+          "conclusion": "success",
+          "name": "Install pinned PlatformIO"
+        },
+        {
+          "conclusion": "success",
+          "name": "Cross-compile regression programs for this board"
+        },
+        {
+          "conclusion": "success",
+          "name": "Build the published target path"
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify published artifact contract"
+        }
+      ],
+      "run_attempt": 1,
+      "run_id": 46707247952,
+      "runner_name": "GitHub Actions 1000534250",
+      "started_at": "2026-12-01T19:41:13Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46707247952/job/142898141727",
+      "workflow": ".github/workflows/brickwright-embedded.yml"
+    },
+    {
+      "completed_at": "2026-12-01T19:42:31Z",
+      "job": "firmware / esp32-c3",
+      "job_id": 142898141830,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "log": {
+        "bytes": 30832,
+        "path": "job-142898141830.log",
+        "sha256": "d401040b29c68997d855a0c73b2eb71d02da7881bf17c30dc55d268881522812"
+      },
+      "named_command_steps": [
+        {
+          "conclusion": "success",
+          "name": "Install pinned PlatformIO"
+        },
+        {
+          "conclusion": "success",
+          "name": "Cross-compile regression programs for this board"
+        },
+        {
+          "conclusion": "success",
+          "name": "Build the published target path"
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify published artifact contract"
+        }
+      ],
+      "run_attempt": 1,
+      "run_id": 46707247952,
+      "runner_name": "GitHub Actions 1000534256",
+      "started_at": "2026-12-01T19:41:51Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46707247952/job/142898141830",
+      "workflow": ".github/workflows/brickwright-embedded.yml"
+    },
+    {
+      "completed_at": "2026-12-01T20:13:30Z",
+      "job": "firmware / esp32-s3",
+      "job_id": 142898141893,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "log": {
+        "bytes": 30833,
+        "path": "job-142898141893.log",
+        "sha256": "0de805172d0244f0c9c56c547d28b2845fae7dbbcdc9a1cfbde4b0f6e4a01af3"
+      },
+      "named_command_steps": [
+        {
+          "conclusion": "success",
+          "name": "Install pinned PlatformIO"
+        },
+        {
+          "conclusion": "success",
+          "name": "Cross-compile regression programs for this board"
+        },
+        {
+          "conclusion": "success",
+          "name": "Build the published target path"
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify published artifact contract"
+        }
+      ],
+      "run_attempt": 1,
+      "run_id": 46707247952,
+      "runner_name": "GitHub Actions 1000534415",
+      "started_at": "2026-12-01T20:12:48Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46707247952/job/142898141893",
+      "workflow": ".github/workflows/brickwright-embedded.yml"
+    },
+    {
+      "completed_at": "2026-12-01T18:47:34Z",
+      "job": "retro / cpm8080",
+      "job_id": 142856670430,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "log": {
+        "bytes": 40004,
+        "path": "job-142856670430.log",
+        "sha256": "e560d1a2e963813665d9c526b410f53bde41506311334097e1b4ef9659cfb093"
+      },
+      "named_command_steps": [
+        {
+          "conclusion": "success",
+          "name": "Install native compiler and emulator dependencies"
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Verify bundled assembler diagnostics and output cleanup"
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Verify CP/M BDOS file errors and cache lifecycle"
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Record controlled assembler before and after comparisons"
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Preserve assembler evidence in the job log"
+        },
+        {
+          "conclusion": "success",
+          "name": "Compile and execute native programs with bundled CPU emulators"
+        },
+        {
+          "conclusion": "success",
+          "name": "Build the published target path"
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify published artifact contract"
+        }
+      ],
+      "run_attempt": 1,
+      "run_id": 46707248390,
+      "runner_name": "GitHub Actions 1000533932",
+      "started_at": "2026-12-01T18:45:31Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46707248390/job/142856670430",
+      "workflow": ".github/workflows/brickwright-retro.yml"
+    },
+    {
+      "completed_at": "2026-12-01T18:39:55Z",
+      "job": "retro / cpmz80",
+      "job_id": 142856669761,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "log": {
+        "bytes": 281614,
+        "path": "job-142856669761.log",
+        "sha256": "37ce1e0de72c9bd15fcd63b5342eb92f1114f49ff72cdc491cfbf9cdca83fcf0"
+      },
+      "named_command_steps": [
+        {
+          "conclusion": "success",
+          "name": "Install native compiler and emulator dependencies"
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify bundled assembler diagnostics and output cleanup"
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify CP/M BDOS file errors and cache lifecycle"
+        },
+        {
+          "conclusion": "success",
+          "name": "Record controlled assembler before and after comparisons"
+        },
+        {
+          "conclusion": "success",
+          "name": "Preserve assembler evidence in the job log"
+        },
+        {
+          "conclusion": "success",
+          "name": "Compile and execute native programs with bundled CPU emulators"
+        },
+        {
+          "conclusion": "success",
+          "name": "Build the published target path"
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify published artifact contract"
+        }
+      ],
+      "run_attempt": 1,
+      "run_id": 46707248390,
+      "runner_name": "GitHub Actions 1000533888",
+      "started_at": "2026-12-01T18:38:56Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46707248390/job/142856669761",
+      "workflow": ".github/workflows/brickwright-retro.yml"
+    },
+    {
+      "completed_at": "2026-12-01T18:47:10Z",
+      "job": "retro / msdos",
+      "job_id": 142856670318,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "log": {
+        "bytes": 30387,
+        "path": "job-142856670318.log",
+        "sha256": "a17cb55e3a4a2d76261e3fe1404584644259d5cf381fd1bb590c447971d4e09a"
+      },
+      "named_command_steps": [
+        {
+          "conclusion": "success",
+          "name": "Install native compiler and emulator dependencies"
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Verify bundled assembler diagnostics and output cleanup"
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Verify CP/M BDOS file errors and cache lifecycle"
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Record controlled assembler before and after comparisons"
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Preserve assembler evidence in the job log"
+        },
+        {
+          "conclusion": "success",
+          "name": "Compile and execute native programs with bundled CPU emulators"
+        },
+        {
+          "conclusion": "success",
+          "name": "Build the published target path"
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify published artifact contract"
+        }
+      ],
+      "run_attempt": 1,
+      "run_id": 46707248390,
+      "runner_name": "GitHub Actions 1000533927",
+      "started_at": "2026-12-01T18:45:13Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46707248390/job/142856670318",
+      "workflow": ".github/workflows/brickwright-retro.yml"
+    },
+    {
+      "completed_at": "2026-12-01T18:25:25Z",
+      "job": "riscv32-console",
+      "job_id": 142856657483,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "log": {
+        "bytes": 37462,
+        "path": "job-142856657483.log",
+        "sha256": "8be772fe62eb46a52b23adb6e29d7c28dbf1d04465da298b7cc76d500e6feacf"
+      },
+      "named_command_steps": [
+        {
+          "conclusion": "success",
+          "name": "Install the RV32 cross toolchain"
+        },
+        {
+          "conclusion": "success",
+          "name": "Compile and execute actual RV32IMAC programs"
+        },
+        {
+          "conclusion": "success",
+          "name": "Build the published RV32 target path"
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify published artifact contract"
+        }
+      ],
+      "run_attempt": 1,
+      "run_id": 46707248003,
+      "runner_name": "GitHub Actions 1000533817",
+      "started_at": "2026-12-01T18:24:48Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46707248003/job/142856657483",
+      "workflow": ".github/workflows/brickwright-riscv.yml"
+    },
+    {
+      "completed_at": "2026-12-01T18:31:55Z",
+      "job": "rp2040-sram",
+      "job_id": 142856665060,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "log": {
+        "bytes": 36567,
+        "path": "job-142856665060.log",
+        "sha256": "3993d44d0a7852402895262e4867a5b8d75ea0a1f4bf1f89c420e0cfd85b4cbf"
+      },
+      "named_command_steps": [
+        {
+          "conclusion": "success",
+          "name": "Install the Cortex-M0+ compiler and pinned execution engine"
+        },
+        {
+          "conclusion": "success",
+          "name": "Compile and execute actual Cortex-M0+ SRAM programs"
+        },
+        {
+          "conclusion": "success",
+          "name": "Build the public RP2040 SRAM target path"
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify published artifact contract"
+        }
+      ],
+      "run_attempt": 1,
+      "run_id": 46707247936,
+      "runner_name": "GitHub Actions 1000533844",
+      "started_at": "2026-12-01T18:30:40Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46707247936/job/142856665060",
+      "workflow": ".github/workflows/brickwright-rp2040.yml"
+    },
+    {
+      "completed_at": "2026-12-01T18:35:04Z",
+      "job": "plan",
+      "job_id": 142856665862,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "log": {
+        "bytes": 11254,
+        "path": "job-142856665862.log",
+        "sha256": "3cfb065d365d4614ffc30998c898df8ac0e85e41a5302f4e9a2cf7c9f4424533"
+      },
+      "named_command_steps": [],
+      "run_attempt": 1,
+      "run_id": 46707248000,
+      "runner_name": "GitHub Actions 1000533868",
+      "started_at": "2026-12-01T18:34:50Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46707248000/job/142856665862",
+      "workflow": ".github/workflows/brickwright-targets.yml"
+    },
+    {
+      "completed_at": "2026-12-01T19:56:55Z",
+      "job": "artifact / cgen-host",
+      "job_id": 142889725524,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "log": {
+        "bytes": 15240,
+        "path": "job-142889725524.log",
+        "sha256": "545fa8e44df2145a2e9bfb5cb84da2a04460b8bd885b5c12fd213bf2003a67f4"
+      },
+      "named_command_steps": [
+        {
+          "conclusion": "skipped",
+          "name": "Install AVR tools"
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Install Eater native compiler tools"
+        },
+        {
+          "conclusion": "success",
+          "name": "Build the published target path"
+        },
+        {
+          "conclusion": "success",
+          "name": "Execute host artifacts"
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify published artifact contract"
+        }
+      ],
+      "run_attempt": 1,
+      "run_id": 46707248000,
+      "runner_name": "GitHub Actions 1000534348",
+      "started_at": "2026-12-01T19:56:41Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46707248000/job/142889725524",
+      "workflow": ".github/workflows/brickwright-targets.yml"
+    },
+    {
+      "completed_at": "2026-12-01T19:23:05Z",
+      "job": "artifact / cgen-console",
+      "job_id": 142889725448,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "log": {
+        "bytes": 15521,
+        "path": "job-142889725448.log",
+        "sha256": "3a3505741903699fe8ec2b8c3712b06a196e76a549f728bb23798aba016145d9"
+      },
+      "named_command_steps": [
+        {
+          "conclusion": "skipped",
+          "name": "Install AVR tools"
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Install Eater native compiler tools"
+        },
+        {
+          "conclusion": "success",
+          "name": "Build the published target path"
+        },
+        {
+          "conclusion": "success",
+          "name": "Execute host artifacts"
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify published artifact contract"
+        }
+      ],
+      "run_attempt": 1,
+      "run_id": 46707248000,
+      "runner_name": "GitHub Actions 1000534130",
+      "started_at": "2026-12-01T19:22:50Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46707248000/job/142889725448",
+      "workflow": ".github/workflows/brickwright-targets.yml"
+    },
+    {
+      "completed_at": "2026-12-01T20:19:08Z",
+      "job": "artifact / arduino-uno",
+      "job_id": 142889725639,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "log": {
+        "bytes": 21757,
+        "path": "job-142889725639.log",
+        "sha256": "80e25fc76b1dece7277b9cb5215679f213d5478b2e90d538e7de5c63a66ea166"
+      },
+      "named_command_steps": [
+        {
+          "conclusion": "success",
+          "name": "Install AVR tools"
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Install Eater native compiler tools"
+        },
+        {
+          "conclusion": "success",
+          "name": "Build the published target path"
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Execute host artifacts"
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify published artifact contract"
+        }
+      ],
+      "run_attempt": 1,
+      "run_id": 46707248000,
+      "runner_name": "GitHub Actions 1000534464",
+      "started_at": "2026-12-01T20:18:43Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46707248000/job/142889725639",
+      "workflow": ".github/workflows/brickwright-targets.yml"
+    },
+    {
+      "completed_at": "2026-12-01T19:43:33Z",
+      "job": "artifact / arduino-nano",
+      "job_id": 142889725433,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "log": {
+        "bytes": 21777,
+        "path": "job-142889725433.log",
+        "sha256": "ca9cedec94ea939c99f351cf291994d8c8ac51215067742a70b4764ef7f2441b"
+      },
+      "named_command_steps": [
+        {
+          "conclusion": "success",
+          "name": "Install AVR tools"
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Install Eater native compiler tools"
+        },
+        {
+          "conclusion": "success",
+          "name": "Build the published target path"
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Execute host artifacts"
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify published artifact contract"
+        }
+      ],
+      "run_attempt": 1,
+      "run_id": 46707248000,
+      "runner_name": "GitHub Actions 1000534272",
+      "started_at": "2026-12-01T19:43:10Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46707248000/job/142889725433",
+      "workflow": ".github/workflows/brickwright-targets.yml"
+    },
+    {
+      "completed_at": "2026-12-01T19:43:57Z",
+      "job": "artifact / atmega168p",
+      "job_id": 142889725515,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "log": {
+        "bytes": 21755,
+        "path": "job-142889725515.log",
+        "sha256": "b4c135ea4e53e3e48cad83ad092f12f4d642c6f7bbd95cb409c7e3b618f03e72"
+      },
+      "named_command_steps": [
+        {
+          "conclusion": "success",
+          "name": "Install AVR tools"
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Install Eater native compiler tools"
+        },
+        {
+          "conclusion": "success",
+          "name": "Build the published target path"
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Execute host artifacts"
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify published artifact contract"
+        }
+      ],
+      "run_attempt": 1,
+      "run_id": 46707248000,
+      "runner_name": "GitHub Actions 1000534275",
+      "started_at": "2026-12-01T19:43:35Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46707248000/job/142889725515",
+      "workflow": ".github/workflows/brickwright-targets.yml"
+    },
+    {
+      "completed_at": "2026-12-01T20:17:42Z",
+      "job": "artifact / eater6502",
+      "job_id": 142889725594,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "log": {
+        "bytes": 26262,
+        "path": "job-142889725594.log",
+        "sha256": "30ec04b365a5dc37ec44cb255e5eae31ed72507ef8ed3bcd24d95a85a0f68411"
+      },
+      "named_command_steps": [
+        {
+          "conclusion": "skipped",
+          "name": "Install AVR tools"
+        },
+        {
+          "conclusion": "success",
+          "name": "Install Eater native compiler tools"
+        },
+        {
+          "conclusion": "success",
+          "name": "Build the published target path"
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Execute host artifacts"
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify published artifact contract"
+        }
+      ],
+      "run_attempt": 1,
+      "run_id": 46707248000,
+      "runner_name": "GitHub Actions 1000534449",
+      "started_at": "2026-12-01T20:17:04Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46707248000/job/142889725594",
+      "workflow": ".github/workflows/brickwright-targets.yml"
+    },
+    {
+      "completed_at": "2026-12-01T20:22:42Z",
+      "job": "artifact / arduino-mega",
+      "job_id": 142889725800,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "log": {
+        "bytes": 21943,
+        "path": "job-142889725800.log",
+        "sha256": "8d610aeb02ee76b986146173eb4cfc7071cc6224d1594814aac4b615c4ac9196"
+      },
+      "named_command_steps": [
+        {
+          "conclusion": "success",
+          "name": "Install AVR tools"
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Install Eater native compiler tools"
+        },
+        {
+          "conclusion": "success",
+          "name": "Build the published target path"
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Execute host artifacts"
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify published artifact contract"
+        }
+      ],
+      "run_attempt": 1,
+      "run_id": 46707248000,
+      "runner_name": "GitHub Actions 1000534428",
+      "started_at": "2026-12-01T20:14:26Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46707248000/job/142889725800",
+      "workflow": ".github/workflows/brickwright-targets.yml"
+    },
+    {
+      "completed_at": "2026-12-01T18:44:40Z",
+      "job": "wasm32",
+      "job_id": 142856667027,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "log": {
+        "bytes": 34962,
+        "path": "job-142856667027.log",
+        "sha256": "c15abad8a60a03b243245e09c442de8e52db5b891ac46d60433c0dbb66d89514"
+      },
+      "named_command_steps": [
+        {
+          "conclusion": "success",
+          "name": "Install pinned Emscripten SDK"
+        },
+        {
+          "conclusion": "success",
+          "name": "Compile and execute actual WASI and Brickwright modules"
+        },
+        {
+          "conclusion": "success",
+          "name": "Build the published application target paths"
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify published artifact contracts"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run freshly compiled applications with the packaged portable host"
+        }
+      ],
+      "run_attempt": 1,
+      "run_id": 46707248036,
+      "runner_name": "GitHub Actions 1000533917",
+      "started_at": "2026-12-01T18:43:54Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46707248036/job/142856667027",
+      "workflow": ".github/workflows/brickwright-wasm.yml"
+    },
+    {
+      "completed_at": "2026-12-01T18:32:17Z",
+      "job": "compiler-tools",
+      "job_id": 142856667269,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "log": {
+        "bytes": 29263,
+        "path": "job-142856667269.log",
+        "sha256": "1f71b7eaaab5fae78dc44170f3567fd9665c5e720e0a8de63b7f0e8992b0949a"
+      },
+      "named_command_steps": [
+        {
+          "conclusion": "success",
+          "name": "Install pinned Emscripten SDK"
+        },
+        {
+          "conclusion": "success",
+          "name": "Build browser and worker compiler modules"
+        },
+        {
+          "conclusion": "success",
+          "name": "Compile through WASM virtual filesystems and execute generated programs"
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify published artifact contract"
+        }
+      ],
+      "run_attempt": 1,
+      "run_id": 46707248036,
+      "runner_name": "GitHub Actions 1000533850",
+      "started_at": "2026-12-01T18:31:33Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46707248036/job/142856667269",
+      "workflow": ".github/workflows/brickwright-wasm.yml"
+    },
+    {
+      "completed_at": "2026-12-01T18:46:15Z",
+      "job": "cgen-host",
+      "job_id": 142856664878,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "log": {
+        "bytes": 30742,
+        "path": "job-142856664878.log",
+        "sha256": "5ce25fa0c6ae403f637b570a677f3f3a15382ee76a6bce32d3a41788a2bcd4fb"
+      },
+      "named_command_steps": [
+        {
+          "conclusion": "success",
+          "name": "Compile and execute the Cowgol host bridge tests"
+        }
+      ],
+      "run_attempt": 1,
+      "run_id": 46707248183,
+      "runner_name": "GitHub Actions 1000533933",
+      "started_at": "2026-12-01T18:45:33Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46707248183/job/142856664878",
+      "workflow": ".github/workflows/brickwright.yml"
+    },
+    {
+      "completed_at": "2026-12-01T18:48:07Z",
+      "job": "eater6502-rom",
+      "job_id": 142856665395,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "log": {
+        "bytes": 36516,
+        "path": "job-142856665395.log",
+        "sha256": "c50f4dc4978f8ef089e68add0adcc7e6ddbe76371f45409d2eb9d7a6728d003d"
+      },
+      "named_command_steps": [
+        {
+          "conclusion": "success",
+          "name": "Install the native 65C02 cross-compiler dependencies"
+        },
+        {
+          "conclusion": "success",
+          "name": "Compile and execute actual Eater ROMs"
+        }
+      ],
+      "run_attempt": 1,
+      "run_id": 46707248183,
+      "runner_name": "GitHub Actions 1000533948",
+      "started_at": "2026-12-01T18:47:32Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46707248183/job/142856665395",
+      "workflow": ".github/workflows/brickwright.yml"
+    },
+    {
+      "completed_at": "2026-12-01T18:40:35Z",
+      "job": "avr-profiles",
+      "job_id": 142856665282,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "log": {
+        "bytes": 29189,
+        "path": "job-142856665282.log",
+        "sha256": "6e25e19ea8fbc6c5858ec327fd9f5e7e107bc3e8be7c76433c9500d4485bf1ed"
+      },
+      "named_command_steps": [
+        {
+          "conclusion": "success",
+          "name": "Install AVR compiler and independent execution oracle"
+        },
+        {
+          "conclusion": "success",
+          "name": "Compile and execute actual Uno, Nano, Mega and ATmega168P programs"
+        }
+      ],
+      "run_attempt": 1,
+      "run_id": 46707248183,
+      "runner_name": "GitHub Actions 1000533858",
+      "started_at": "2026-12-01T18:33:07Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46707248183/job/142856665282",
+      "workflow": ".github/workflows/brickwright.yml"
+    },
+    {
+      "completed_at": "2026-12-01T18:41:18Z",
+      "job": "build-linux",
+      "job_id": 142856666539,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "log": {
+        "bytes": 1092311,
+        "path": "job-142856666539.log",
+        "sha256": "b124316b1b247d4d375e7f56290f264555d7725261180588cf033288f673e0a5"
+      },
+      "named_command_steps": [
+        {
+          "conclusion": "success",
+          "name": "apt update"
+        },
+        {
+          "conclusion": "success",
+          "name": "add-apt-repository"
+        },
+        {
+          "conclusion": "success",
+          "name": "apt"
+        },
+        {
+          "conclusion": "success",
+          "name": "make"
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify bootstrap publication"
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify owned 8080 assembler"
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify explicit owned native Z80 pilot"
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify legacy console input"
+        }
+      ],
+      "run_attempt": 1,
+      "run_id": 46707248280,
+      "runner_name": "GitHub Actions 1000533855",
+      "started_at": "2026-12-01T18:32:00Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46707248280/job/142856666539",
+      "workflow": ".github/workflows/ccpp.yml"
+    },
+    {
+      "completed_at": "2026-12-01T18:47:08Z",
+      "job": "isolated-core",
+      "job_id": 142856669319,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "log": {
+        "bytes": 29027,
+        "path": "job-142856669319.log",
+        "sha256": "6742571a22ef8deadb75b4ee93b6cc1e880a72425d16b037c2cee03458237c05"
+      },
+      "named_command_steps": [
+        {
+          "conclusion": "success",
+          "name": "Install only core compiler prerequisites"
+        },
+        {
+          "conclusion": "success",
+          "name": "Build and execute with optional source directories absent"
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify bootstrap publication failure preservation"
+        }
+      ],
+      "run_attempt": 1,
+      "run_id": 46707248304,
+      "runner_name": "GitHub Actions 1000533921",
+      "started_at": "2026-12-01T18:44:14Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46707248304/job/142856669319",
+      "workflow": ".github/workflows/core-build.yml"
+    },
+    {
+      "completed_at": "2026-12-01T18:46:55Z",
+      "job": "selected-targets",
+      "job_id": 142856668672,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "log": {
+        "bytes": 30778,
+        "path": "job-142856668672.log",
+        "sha256": "e225ab3fcba68a8793f98a441d4c1dd7bad58b67b3a96723a01a79cbb7163fa6"
+      },
+      "named_command_steps": [
+        {
+          "conclusion": "success",
+          "name": "Install selected CP/M, PDP-11 and DOS prerequisites"
+        },
+        {
+          "conclusion": "success",
+          "name": "Build selected images and explicitly execute their references"
+        },
+        {
+          "conclusion": "success",
+          "name": "Keep every native catalog toolchain declared"
+        }
+      ],
+      "run_attempt": 1,
+      "run_id": 46707248304,
+      "runner_name": "GitHub Actions 1000533920",
+      "started_at": "2026-12-01T18:44:14Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46707248304/job/142856668672",
+      "workflow": ".github/workflows/core-build.yml"
+    },
+    {
+      "completed_at": "2026-12-01T18:37:52Z",
+      "job": "Native opcode and failure oracles / ubuntu-24.04",
+      "job_id": 142856665725,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "log": {
+        "bytes": 34811,
+        "path": "job-142856665725.log",
+        "sha256": "d923ccb4bbacf45086c0ae2e4766d2fb92b149e3dfaf5e8335e8e7f9356d8e97"
+      },
+      "named_command_steps": [
+        {
+          "conclusion": "success",
+          "name": "Run independent native assembler checks"
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify the shared C runtime with existing 8080 regressions"
+        },
+        {
+          "conclusion": "success",
+          "name": "Record actual host and compiler"
+        }
+      ],
+      "run_attempt": 1,
+      "run_id": 46707248072,
+      "runner_name": "GitHub Actions 1000533880",
+      "started_at": "2026-12-01T18:37:36Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46707248072/job/142856665725",
+      "workflow": ".github/workflows/cowasm-z80.yml"
+    },
+    {
+      "completed_at": "2026-12-01T18:33:13Z",
+      "job": "Native opcode and failure oracles / macos-15-intel",
+      "job_id": 142856666240,
+      "labels": [
+        "macos-15-intel"
+      ],
+      "log": {
+        "bytes": 36374,
+        "path": "job-142856666240.log",
+        "sha256": "8ac143cee6487274729e97e6573430186b1ff8e753a6cc296ac72ba2893fbd11"
+      },
+      "named_command_steps": [
+        {
+          "conclusion": "success",
+          "name": "Run independent native assembler checks"
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify the shared C runtime with existing 8080 regressions"
+        },
+        {
+          "conclusion": "success",
+          "name": "Record actual host and compiler"
+        }
+      ],
+      "run_attempt": 1,
+      "run_id": 46707248072,
+      "runner_name": "GitHub Actions 1000533856",
+      "started_at": "2026-12-01T18:32:21Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46707248072/job/142856666240",
+      "workflow": ".github/workflows/cowasm-z80.yml"
+    },
+    {
+      "completed_at": "2026-12-01T18:28:37Z",
+      "job": "Fresh SDK build and native comparison",
+      "job_id": 142856665701,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "log": {
+        "bytes": 66039,
+        "path": "job-142856665701.log",
+        "sha256": "220223e0a778c98be73b3de262c08b0ce0c43c721e0400be3230c1ce18c92177"
+      },
+      "named_command_steps": [
+        {
+          "conclusion": "success",
+          "name": "Install native tools and the pinned SDK"
+        },
+        {
+          "conclusion": "success",
+          "name": "Build the emulator and complete corresponding source package"
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify native boundary behavior and output preservation"
+        },
+        {
+          "conclusion": "success",
+          "name": "Generate exact public reference cases and replay through WASM"
+        }
+      ],
+      "run_attempt": 1,
+      "run_id": 46707248170,
+      "runner_name": "GitHub Actions 1000533832",
+      "started_at": "2026-12-01T18:26:47Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46707248170/job/142856665701",
+      "workflow": ".github/workflows/cpmemu-wasm.yml"
+    },
+    {
+      "completed_at": "2026-12-01T19:26:43Z",
+      "job": "Node 22 / ubuntu-24.04",
+      "job_id": 142885160952,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "log": {
+        "bytes": 57439,
+        "path": "job-142885160952.log",
+        "sha256": "437fe481ed504f1934dba2c5adb968a43d9471747d5847a389ace62c76b5b3f6"
+      },
+      "named_command_steps": [
+        {
+          "conclusion": "skipped",
+          "name": "Verify native file cache with the Darwin linker"
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify downloaded bytes and native reference replay"
+        },
+        {
+          "conclusion": "success",
+          "name": "Retain portable application host qualification"
+        }
+      ],
+      "run_attempt": 1,
+      "run_id": 46707248170,
+      "runner_name": "GitHub Actions 1000534163",
+      "started_at": "2026-12-01T19:26:21Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46707248170/job/142885160952",
+      "workflow": ".github/workflows/cpmemu-wasm.yml"
+    },
+    {
+      "completed_at": "2026-12-01T19:11:58Z",
+      "job": "Node 22 / windows-latest",
+      "job_id": 142885160965,
+      "labels": [
+        "windows-latest"
+      ],
+      "log": {
+        "bytes": 56624,
+        "path": "job-142885160965.log",
+        "sha256": "c9521834edc07f8cab6a8a84c5d08cc66b144e5b98974e859e3e4ca28bc0aa6e"
+      },
+      "named_command_steps": [
+        {
+          "conclusion": "skipped",
+          "name": "Verify native file cache with the Darwin linker"
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify downloaded bytes and native reference replay"
+        },
+        {
+          "conclusion": "success",
+          "name": "Retain portable application host qualification"
+        }
+      ],
+      "run_attempt": 1,
+      "run_id": 46707248170,
+      "runner_name": "GitHub Actions 1000534068",
+      "started_at": "2026-12-01T19:11:30Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46707248170/job/142885160965",
+      "workflow": ".github/workflows/cpmemu-wasm.yml"
+    },
+    {
+      "completed_at": "2026-12-01T19:18:22Z",
+      "job": "Node 22 / macos-15-intel",
+      "job_id": 142885161069,
+      "labels": [
+        "macos-15-intel"
+      ],
+      "log": {
+        "bytes": 59765,
+        "path": "job-142885161069.log",
+        "sha256": "bb5a9f58669d8c130ba993ba254ddf2c98efe336f4dd760df0c5ef423c2b863f"
+      },
+      "named_command_steps": [
+        {
+          "conclusion": "success",
+          "name": "Verify native file cache with the Darwin linker"
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify downloaded bytes and native reference replay"
+        },
+        {
+          "conclusion": "success",
+          "name": "Retain portable application host qualification"
+        }
+      ],
+      "run_attempt": 1,
+      "run_id": 46707248170,
+      "runner_name": "GitHub Actions 1000534097",
+      "started_at": "2026-12-01T19:17:55Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46707248170/job/142885161069",
+      "workflow": ".github/workflows/cpmemu-wasm.yml"
+    },
+    {
+      "completed_at": "2026-12-01T19:25:16Z",
+      "job": "Page and worker / chromium",
+      "job_id": 142885160985,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "log": {
+        "bytes": 49860,
+        "path": "job-142885160985.log",
+        "sha256": "83739f4071b95210d2e62e5bd32b665f56b06462d94d4e3da38fadacf6b07c31"
+      },
+      "named_command_steps": [
+        {
+          "conclusion": "success",
+          "name": "Verify the transferred package and install pinned browsers"
+        },
+        {
+          "conclusion": "success",
+          "name": "Execute references, cancel an entered guest and recover"
+        }
+      ],
+      "run_attempt": 1,
+      "run_id": 46707248170,
+      "runner_name": "GitHub Actions 1000534149",
+      "started_at": "2026-12-01T19:24:04Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46707248170/job/142885160985",
+      "workflow": ".github/workflows/cpmemu-wasm.yml"
+    },
+    {
+      "completed_at": "2026-12-01T19:24:09Z",
+      "job": "Page and worker / firefox",
+      "job_id": 142885161004,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "log": {
+        "bytes": 63815,
+        "path": "job-142885161004.log",
+        "sha256": "a00b40b476f6649230c1d91a7c32687379c6c489b07d9a78b3dca7d08a5c2a44"
+      },
+      "named_command_steps": [
+        {
+          "conclusion": "success",
+          "name": "Verify the transferred package and install pinned browsers"
+        },
+        {
+          "conclusion": "success",
+          "name": "Execute references, cancel an entered guest and recover"
+        }
+      ],
+      "run_attempt": 1,
+      "run_id": 46707248170,
+      "runner_name": "GitHub Actions 1000534141",
+      "started_at": "2026-12-01T19:23:28Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46707248170/job/142885161004",
+      "workflow": ".github/workflows/cpmemu-wasm.yml"
+    },
+    {
+      "completed_at": "2026-12-01T19:18:08Z",
+      "job": "Page and worker / webkit",
+      "job_id": 142885160927,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "log": {
+        "bytes": 143434,
+        "path": "job-142885160927.log",
+        "sha256": "a0789dd9197fedfef7b05f561cab9d47ee82e94f71cf5b9a9af395e64341ab38"
+      },
+      "named_command_steps": [
+        {
+          "conclusion": "success",
+          "name": "Verify the transferred package and install pinned browsers"
+        },
+        {
+          "conclusion": "success",
+          "name": "Execute references, cancel an entered guest and recover"
+        }
+      ],
+      "run_attempt": 1,
+      "run_id": 46707248170,
+      "runner_name": "GitHub Actions 1000534096",
+      "started_at": "2026-12-01T19:16:52Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46707248170/job/142885160927",
+      "workflow": ".github/workflows/cpmemu-wasm.yml"
+    },
+    {
+      "completed_at": "2026-12-01T18:44:01Z",
+      "job": "Two original-source builds / ubuntu-24.04",
+      "job_id": 142856964954,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "log": {
+        "bytes": 119149,
+        "path": "job-142856964954.log",
+        "sha256": "b5ee41bf3b1efae3ae4e33a5e92362dbd0b710e33deb279f3d0bb62611bf8aaa"
+      },
+      "named_command_steps": [
+        {
+          "conclusion": "success",
+          "name": "Install Linux generator prerequisites"
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Install macOS generator prerequisites"
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify GNU timeout for native execution tests"
+        },
+        {
+          "conclusion": "success",
+          "name": "Install the identical Emscripten release on both hosts"
+        },
+        {
+          "conclusion": "success",
+          "name": "Perturb generator ordering and verify compiler fixed point"
+        },
+        {
+          "conclusion": "success",
+          "name": "Independently regenerate and build two complete packages"
+        },
+        {
+          "conclusion": "success",
+          "name": "Record actual native tools and host identity"
+        }
+      ],
+      "run_attempt": 1,
+      "run_id": 46707248117,
+      "runner_name": "GitHub Actions 1000533905",
+      "started_at": "2026-12-01T18:41:46Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46707248117/job/142856964954",
+      "workflow": ".github/workflows/source-reproducibility.yml"
+    },
+    {
+      "completed_at": "2026-12-01T18:38:46Z",
+      "job": "Two original-source builds / macos-15-intel",
+      "job_id": 142856964135,
+      "labels": [
+        "macos-15-intel"
+      ],
+      "log": {
+        "bytes": 123980,
+        "path": "job-142856964135.log",
+        "sha256": "23f41eae52f25b219f9f0c6452304f5e9729bdd885a4788ffc8d88dea1d6c899"
+      },
+      "named_command_steps": [
+        {
+          "conclusion": "skipped",
+          "name": "Install Linux generator prerequisites"
+        },
+        {
+          "conclusion": "success",
+          "name": "Install macOS generator prerequisites"
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify GNU timeout for native execution tests"
+        },
+        {
+          "conclusion": "success",
+          "name": "Install the identical Emscripten release on both hosts"
+        },
+        {
+          "conclusion": "success",
+          "name": "Perturb generator ordering and verify compiler fixed point"
+        },
+        {
+          "conclusion": "success",
+          "name": "Independently regenerate and build two complete packages"
+        },
+        {
+          "conclusion": "success",
+          "name": "Record actual native tools and host identity"
+        }
+      ],
+      "run_attempt": 1,
+      "run_id": 46707248117,
+      "runner_name": "GitHub Actions 1000533863",
+      "started_at": "2026-12-01T18:33:50Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46707248117/job/142856964135",
+      "workflow": ".github/workflows/source-reproducibility.yml"
+    },
+    {
+      "completed_at": "2026-12-01T19:27:20Z",
+      "job": "Compare original-source Linux and macOS packages",
+      "job_id": 142895950526,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "log": {
+        "bytes": 40782,
+        "path": "job-142895950526.log",
+        "sha256": "62dd6419610d065d133a10e6fdf453359a98ff9843b651fe810b065a7d97f8a5"
+      },
+      "named_command_steps": [
+        {
+          "conclusion": "success",
+          "name": "Require exact sources, runtime objects, payloads and archives"
+        }
+      ],
+      "run_attempt": 1,
+      "run_id": 46707248117,
+      "runner_name": "GitHub Actions 1000534172",
+      "started_at": "2026-12-01T19:27:10Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46707248117/job/142895950526",
+      "workflow": ".github/workflows/source-reproducibility.yml"
+    },
+    {
+      "completed_at": "2026-12-01T18:40:12Z",
+      "job": "Fresh compiler build and native COM comparison",
+      "job_id": 142856853260,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "log": {
+        "bytes": 117659,
+        "path": "job-142856853260.log",
+        "sha256": "03889788682af4bee712000c7db6210f7640c927976e4a8a531e3afb98d33a2e"
+      },
+      "named_command_steps": [
+        {
+          "conclusion": "success",
+          "name": "Install native tools and pinned Emscripten"
+        },
+        {
+          "conclusion": "success",
+          "name": "Build the native compiler stages and portable package"
+        },
+        {
+          "conclusion": "success",
+          "name": "Independently reconstruct every payload from the prepared sources"
+        },
+        {
+          "conclusion": "success",
+          "name": "Check host boundaries and publication failure preservation"
+        },
+        {
+          "conclusion": "success",
+          "name": "Build independent native references and execute freshly compiled COMs"
+        },
+        {
+          "conclusion": "success",
+          "name": "Qualify owned assembler layout and independent zmac parity"
+        }
+      ],
+      "run_attempt": 1,
+      "run_id": 46707248312,
+      "runner_name": "GitHub Actions 1000533885",
+      "started_at": "2026-12-01T18:38:16Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46707248312/job/142856853260",
+      "workflow": ".github/workflows/wasm-cpm-board.yml"
+    },
+    {
+      "completed_at": "2026-12-01T19:29:28Z",
+      "job": "Node 22 / ubuntu-24.04",
+      "job_id": 142893294645,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "log": {
+        "bytes": 56439,
+        "path": "job-142893294645.log",
+        "sha256": "6289dba0158634078dac4b9d8d685478c70bd7d369881145e2f728c1b65c9e9d"
+      },
+      "named_command_steps": [
+        {
+          "conclusion": "success",
+          "name": "Preserve source bytes when verifying cross-platform hashes"
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Allow long source paths on Windows"
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify payloads and run actual portable compilation and boot"
+        }
+      ],
+      "run_attempt": 1,
+      "run_id": 46707248312,
+      "runner_name": "GitHub Actions 1000534180",
+      "started_at": "2026-12-01T19:28:50Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46707248312/job/142893294645",
+      "workflow": ".github/workflows/wasm-cpm-board.yml"
+    },
+    {
+      "completed_at": "2026-12-01T19:29:21Z",
+      "job": "Node 22 / windows-latest",
+      "job_id": 142893294678,
+      "labels": [
+        "windows-latest"
+      ],
+      "log": {
+        "bytes": 61100,
+        "path": "job-142893294678.log",
+        "sha256": "b309091a3d14ea132a924eaa3e2ca9e0b76f4f0c15f40a8b089a63428fa150d6"
+      },
+      "named_command_steps": [
+        {
+          "conclusion": "success",
+          "name": "Preserve source bytes when verifying cross-platform hashes"
+        },
+        {
+          "conclusion": "success",
+          "name": "Allow long source paths on Windows"
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify payloads and run actual portable compilation and boot"
+        }
+      ],
+      "run_attempt": 1,
+      "run_id": 46707248312,
+      "runner_name": "GitHub Actions 1000534179",
+      "started_at": "2026-12-01T19:28:40Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46707248312/job/142893294678",
+      "workflow": ".github/workflows/wasm-cpm-board.yml"
+    },
+    {
+      "completed_at": "2026-12-01T19:34:52Z",
+      "job": "Node 22 / macos-15-intel",
+      "job_id": 142893294706,
+      "labels": [
+        "macos-15-intel"
+      ],
+      "log": {
+        "bytes": 60708,
+        "path": "job-142893294706.log",
+        "sha256": "59cd8149cf7f9460ca0a8ea9467fa2cd4c4461070bb2699ad6dcb6e3126b266f"
+      },
+      "named_command_steps": [
+        {
+          "conclusion": "success",
+          "name": "Preserve source bytes when verifying cross-platform hashes"
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Allow long source paths on Windows"
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify payloads and run actual portable compilation and boot"
+        }
+      ],
+      "run_attempt": 1,
+      "run_id": 46707248312,
+      "runner_name": "GitHub Actions 1000534219",
+      "started_at": "2026-12-01T19:33:59Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46707248312/job/142893294706",
+      "workflow": ".github/workflows/wasm-cpm-board.yml"
+    },
+    {
+      "completed_at": "2026-12-01T19:34:18Z",
+      "job": "Browser page and worker / chromium",
+      "job_id": 142893294508,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "log": {
+        "bytes": 59324,
+        "path": "job-142893294508.log",
+        "sha256": "db827323185d58d159f17def4b143cf89eb97beaeb5850f1df825d928af8356a"
+      },
+      "named_command_steps": [
+        {
+          "conclusion": "success",
+          "name": "Verify package and install pinned browsers"
+        },
+        {
+          "conclusion": "success",
+          "name": "Compile and boot in pages and workers, cancel entered loop, recover"
+        }
+      ],
+      "run_attempt": 1,
+      "run_id": 46707248312,
+      "runner_name": "GitHub Actions 1000534214",
+      "started_at": "2026-12-01T19:33:28Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46707248312/job/142893294508",
+      "workflow": ".github/workflows/wasm-cpm-board.yml"
+    },
+    {
+      "completed_at": "2026-12-01T19:44:51Z",
+      "job": "Browser page and worker / firefox",
+      "job_id": 142893294523,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "log": {
+        "bytes": 73284,
+        "path": "job-142893294523.log",
+        "sha256": "cb81689e1790557255c8b0d1ca50f400307867e4083ad7152b00b36c07ad96b0"
+      },
+      "named_command_steps": [
+        {
+          "conclusion": "success",
+          "name": "Verify package and install pinned browsers"
+        },
+        {
+          "conclusion": "success",
+          "name": "Compile and boot in pages and workers, cancel entered loop, recover"
+        }
+      ],
+      "run_attempt": 1,
+      "run_id": 46707248312,
+      "runner_name": "GitHub Actions 1000534226",
+      "started_at": "2026-12-01T19:34:54Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46707248312/job/142893294523",
+      "workflow": ".github/workflows/wasm-cpm-board.yml"
+    },
+    {
+      "completed_at": "2026-12-01T19:33:15Z",
+      "job": "Browser page and worker / webkit",
+      "job_id": 142893294625,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "log": {
+        "bytes": 153842,
+        "path": "job-142893294625.log",
+        "sha256": "5c31d97896cd766455751d79b4bea5244a680f77805fcc05ee3fedc692d09624"
+      },
+      "named_command_steps": [
+        {
+          "conclusion": "success",
+          "name": "Verify package and install pinned browsers"
+        },
+        {
+          "conclusion": "success",
+          "name": "Compile and boot in pages and workers, cancel entered loop, recover"
+        }
+      ],
+      "run_attempt": 1,
+      "run_id": 46707248312,
+      "runner_name": "GitHub Actions 1000534201",
+      "started_at": "2026-12-01T19:32:03Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46707248312/job/142893294625",
+      "workflow": ".github/workflows/wasm-cpm-board.yml"
+    }
+  ],
+  "older_same_head_workflow_history": [],
+  "passed": true,
+  "schema_version": 1,
+  "source_tree": "940e407d40e32866ef30b3b7cca74f06232c91a4",
+  "verified_artifact_zips": 51
+}
