@@ -463,9 +463,10 @@ DoD:
 
 ### A04
 
-**Execution status (1 December 2026): A04a implemented in
-[PR #40](https://github.com/CrispStrobe/cowgol/pull/40); its exact native
-qualification/integration gates are tracked in the
+**Execution status (1 December 2026): scoped A04a native oracle integrated
+through [PR #40](https://github.com/CrispStrobe/cowgol/pull/40) at `b9fa553c`,
+after all 16 actual selected hosted jobs passed. The Linux/Intel macOS
+archives, exact source trees and implementation integration are recorded in the
 [continuation report](../reports/a04a-sjasmplus-20261201/README.md).
 A04b and production/portable alternatives remain OPEN.** The
 [candidate assessment](assembler-oracles-20261201.md) identifies pinned
