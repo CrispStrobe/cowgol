@@ -1,0 +1,274 @@
+{
+  "sourceCommit": "c82bb3edb4f0501a738ad34c23b6eaf1b3e5534d",
+  "sourceTree": "a6225c12778a1322bfb8bb2fc6bacb43a61278cf",
+  "observedAt": "2026-12-01 16:45:00 UTC",
+  "runs": [
+    {
+      "id": 46694294595,
+      "name": "C/C++ CI",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 291,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46694294595/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46694294595/logs",
+      "workflow_id": 433514585
+    },
+    {
+      "id": 46694294566,
+      "name": "Cowgol CP/M WASM and bw-board",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 90,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46694294566/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46694294566/logs",
+      "workflow_id": 435894698
+    },
+    {
+      "id": 46694294781,
+      "name": "Brickwright target artifacts",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 248,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46694294781/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46694294781/logs",
+      "workflow_id": 433934375
+    },
+    {
+      "id": 46694294783,
+      "name": "Original-source compiler reproducibility",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 59,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46694294783/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46694294783/logs",
+      "workflow_id": 436178548
+    },
+    {
+      "id": 46694294516,
+      "name": "Cowgol isolated core and bootstrap",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 34,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46694294516/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46694294516/logs",
+      "workflow_id": 436185721
+    },
+    {
+      "id": 46694294514,
+      "name": "Brickwright C bridge",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 291,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46694294514/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46694294514/logs",
+      "workflow_id": 433514584
+    },
+    {
+      "id": 46694294515,
+      "name": "Optional native assembler oracles",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 5,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46694294515/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46694294515/logs",
+      "workflow_id": 437234991
+    },
+    {
+      "id": 46694294565,
+      "name": "Brickwright RP2040 SRAM",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 234,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46694294565/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46694294565/logs",
+      "workflow_id": 434008352
+    },
+    {
+      "id": 46694294846,
+      "name": "Brickwright 8051",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 226,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46694294846/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46694294846/logs",
+      "workflow_id": 434026668
+    },
+    {
+      "id": 46694294963,
+      "name": "Brickwright CP-M and DOS",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 235,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46694294963/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46694294963/logs",
+      "workflow_id": 434006953
+    },
+    {
+      "id": 46694294497,
+      "name": "Brickwright WebAssembly",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 259,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46694294497/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46694294497/logs",
+      "workflow_id": 433933453
+    },
+    {
+      "id": 46694294603,
+      "name": "Brickwright embedded boards",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 226,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46694294603/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46694294603/logs",
+      "workflow_id": 434026667
+    },
+    {
+      "id": 46694294844,
+      "name": "Brickwright RV32 console",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 258,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46694294844/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46694294844/logs",
+      "workflow_id": 433934443
+    }
+  ],
+  "details": [
+    {
+      "runId": 46694294595,
+      "jobs": [
+        {
+          "id": 142809892343,
+          "name": "build-linux",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 46694294595,
+          "logs_url": null,
+          "steps": null
+        }
+      ],
+      "error": false
+    },
+    {
+      "runId": 46694294566,
+      "jobs": [
+        {
+          "id": 142809893800,
+          "name": "Fresh compiler build and native COM comparison",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 46694294566,
+          "logs_url": null,
+          "steps": null
+        }
+      ],
+      "error": false
+    },
+    {
+      "runId": 46694294783,
+      "jobs": [
+        {
+          "id": 142809911265,
+          "name": "Two original-source builds / macos-15-intel",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 46694294783,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 142809911751,
+          "name": "Two original-source builds / ubuntu-24.04",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 46694294783,
+          "logs_url": null,
+          "steps": null
+        }
+      ],
+      "error": false
+    },
+    {
+      "runId": 46694294516,
+      "jobs": [
+        {
+          "id": 142809895539,
+          "name": "selected-targets",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 46694294516,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 142809896489,
+          "name": "isolated-core",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 46694294516,
+          "logs_url": null,
+          "steps": null
+        }
+      ],
+      "error": false
+    },
+    {
+      "runId": 46694294514,
+      "jobs": [
+        {
+          "id": 142809891478,
+          "name": "cgen-host",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 46694294514,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 142809893781,
+          "name": "eater6502-rom",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_id": 46694294514,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 142809894895,
+          "name": "avr-profiles",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_id": 46694294514,
+          "logs_url": null,
+          "steps": null
+        }
+      ],
+      "error": false
+    },
+    {
+      "runId": 46694294515,
+      "jobs": [
+        {
+          "id": 142809894402,
+          "name": "SjASMPlus native Z80 oracle / ubuntu-24.04",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 46694294515,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 142809895025,
+          "name": "SjASMPlus native Z80 oracle / macos-15-intel",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 46694294515,
+          "logs_url": null,
+          "steps": null
+        }
+      ],
+      "error": false
+    }
+  ]
+}

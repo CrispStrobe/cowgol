@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-01T16:43:53.573361+00:00",
+  "source": {
+    "assemblerSourceSha256": "d3babb36f942734dd52f09725b4031c64fed6b7e8f3a494a4bdf30c619cc0102",
+    "commit": "c82bb3edb4f0501a738ad34c23b6eaf1b3e5534d",
+    "fixtureSha256": "7207870d9fc4beaf8d4b23b0aadfc06d6c618e0338b257e4924db46a9f45af28",
+    "runnerSha256": "36d42d191b25c4be7d9601ea8615ddab6a19106c57ff7732e995c3c6c41132fe",
+    "trackedChanges": "",
+    "tree": "a6225c12778a1322bfb8bb2fc6bacb43a61278cf"
+  },
+  "host": {
+    "architecture": "x86_64",
+    "python": "3.12.14",
+    "system": "Linux"
+  },
+  "sourceCommit": "c82bb3edb4f0501a738ad34c23b6eaf1b3e5534d",
+  "sourceTree": "a6225c12778a1322bfb8bb2fc6bacb43a61278cf",
+  "localPassed": true,
+  "tests": {
+    "builder": {
+      "tests": 10,
+      "passed": true,
+      "logSha256": "fb04fb83c4d246ab40e00cbbf9f728627faae1b9e29f3ffc97d5e198e8e3e23a"
+    },
+    "harness": {
+      "tests": 22,
+      "passed": true,
+      "logSha256": "b38329e033d1a2d48765f390503aeabae902a4130b1c77db69c9c144d74a5461"
+    },
+    "owned": {
+      "tests": 46,
+      "passed": true,
+      "logSha256": "8d02131e4c0e4f25cf3611e5998d0b2daaebf5bd0909a77aa6d6b613cd5ddeeb"
+    }
+  },
+  "oracle": {
+    "cases": 67,
+    "characterizations": 4,
+    "passed": 67,
+    "strictByteComparisons": 52
+  },
+  "originalSourceRejectionProbes": 11,
+  "outputWriteControlPassed": true,
+  "ownedExecutable": {
+    "path": "/tmp/cowgol-a04a-04cbe8840a34/.obj/a04a-final-cowasmz80",
+    "sha256": "b1d6f14e3f94d1cab909d81621f2e3ecc464bc45322fe238cba33bc5780df373",
+    "size": 95200
+  },
+  "sjasmplus": {
+    "commit": "ccc7c1747cead633fe82ae9a0922254683e5bc90",
+    "tree": "8ba3343ee82974d158825d06d0a6f36ee8fa3e31",
+    "sourceFiles": 45,
+    "sourceInventorySha256": "449d84c2f9a9e4dbd0aef7f1c4fbc93d1be8e3a9ea0a107d939e970c79904884",
+    "executable": {
+      "path": "sjasmplus",
+      "sha256": "697892997e2c17a62f5b214820d8d2d5ccfb4282fdd9e62ac89a67a0188a9032",
+      "size": 462456,
+      "version": "1.24.1"
+    },
+    "packagePayloads": 12,
+    "luaDisabledProbe": {
+      "command": [
+        "/tmp/sjasmplus-oracle-build-uxxn5wbd/source/sjasmplus",
+        "--nologo",
+        "--color=off",
+        "--syntax=aFw",
+        "--raw=no-lua.bin",
+        "no-lua.asm"
+      ],
+      "expectedDiagnostic": "Unrecognized instruction: lua",
+      "status": 1
+    }
+  },
+  "inventory": {
+    "caseStatuses": {
+      "bytes-equal": 35,
+      "reference-rejected": 15
+    },
+    "cpmEofMarkers": 49,
+    "directives": {
+      "db": 958,
+      "dw": 22,
+      "dword": 15,
+      "end": 49,
+      "equ": 98,
+      "org": 50
+    },
+    "generatedCowgolInputs": 49,
+    "lexicallyUnclassifiedLines": 0,
+    "mnemonics": {
+      "adc": 63,
+      "add": 572,
+      "and": 332,
+      "bit": 5,
+      "call": 3351,
+      "cp": 391,
+      "cpl": 19,
+      "dec": 62,
+      "djnz": 6,
+      "ex": 215,
+      "exx": 2484,
+      "inc": 294,
+      "jp": 47,
+      "jr": 2283,
+      "ld": 8628,
+      "or": 728,
+      "out": 15,
+      "pop": 258,
+      "push": 418,
+      "ret": 613,
+      "rl": 45,
+      "rla": 3,
+      "rr": 25,
+      "rst": 51,
+      "sbc": 289,
+      "sla": 17,
+      "sra": 14,
+      "srl": 10,
+      "sub": 76,
+      "xor": 171
+    },
+    "ownedMatchesPackaged": 49
+  },
+  "inventoryCompilerProducer": "a56c9ee3f8900d46adbe5abdb56e2fb603242384",
+  "inventoryCompilerArchive": {
+    "path": "/tmp/cowgol-a04a-04cbe8840a34/reports/a03-z80-adoption-20261201/cowgol-cpm-wasm-tools.zip",
+    "sha256": "25c8e0a26cb10b2b0b33d34337251bc88b9028c71c19108fc847b403a2af4ba4",
+    "size": 1083721
+  },
+  "archive": {
+    "path": "local-evidence.tar.gz",
+    "size": 1603131,
+    "sha256": "e5727e4c1295e13c4d91fc81d7667b4efcb1ef3a222104bf3092305cb02577f9"
+  },
+  "archiveFiles": 1915,
+  "notClaimed": [
+    "hosted Linux/macOS jobs passing before observed success",
+    "new complete native compiler generator rebuild",
+    "new CP/M guest execution",
+    "production provider",
+    "WASM oracle",
+    "A03 downstream adoption",
+    "default payload policy closure"
+  ]
+}
