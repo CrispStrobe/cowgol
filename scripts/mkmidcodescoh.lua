@@ -10,6 +10,7 @@ if mode == nil then
 end
 
 local midcodes = loadmidcodes(infilename)
+local bynumber = midcodesbyid(midcodes)
 
 local hfp = io.open(outfilename, "w")
 
@@ -19,20 +20,23 @@ end
 
 -- Midcode names.
 
-local first = true
-for m, t in pairs(midcodes) do
-	hfp:write(string.format("const MIDCODE_%s := %d;\n", m, t.id))
+for _, md in ipairs(bynumber) do
+	hfp:write(string.format("const MIDCODE_%s := %d;\n", md.name, md.id))
 end
 
 -- Midcode subrecords.
 
 local basemidcodes = {}
-for m, md in pairs(midcodes) do
-	basemidcodes[md.base] = md
+local seenbases = {}
+for _, md in ipairs(bynumber) do
+	if not seenbases[md.base] then
+		basemidcodes[#basemidcodes+1] = md
+		seenbases[md.base] = true
+	end
 end
-for m, md in pairs(basemidcodes) do
+for _, md in ipairs(basemidcodes) do
     if (#md.args > 0) then
-        hfp:write("record Midcode", title(m), " is\n")
+        hfp:write("record Midcode", title(md.base), " is\n")
         for _, a in ipairs(md.args) do
 			if mode == "be" then
 				local name = a.name
@@ -54,9 +58,9 @@ end
 -- Midcode structure itself.
 
 hfp:write("record Node is\n");
-for m, md in pairs(basemidcodes) do
+for _, md in ipairs(basemidcodes) do
     if (#md.args > 0) then
-        hfp:write("\t", m:lower(), " @at(0): Midcode", title(md.base), ";\n")
+        hfp:write("\t", md.base:lower(), " @at(0): Midcode", title(md.base), ";\n")
     end
 end
 if mode ~= "be" then
@@ -134,17 +138,12 @@ if mode ~= "be" then
 		hfp:write("end sub;\n")
 	end
 
-	for m, t in pairs(midcodes) do
-		write_midcode_constructor(m, t)
+	for _, md in ipairs(bynumber) do
+		write_midcode_constructor(md.name, md)
 	end
 end
 
 -- Midcode labels.
-
-local bynumber = {}
-for m, md in pairs(midcodes) do
-	bynumber[md.id] = md
-end
 
 hfp:write("sub MidcodeName(op: uint8): (name: string) is\n")
 hfp:write("\tvar labels: string[] := {\n")

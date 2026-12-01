@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-11-30T20:55:40.556971+00:00",
+  "sourceCommit": "edef51ad8f4179263441899aa70df4537696c251",
+  "sourceTree": "995f4b706b952c9ffbd2abe87dca24909573216a",
+  "sourceDirtyDuringFinalTests": false,
+  "baseline": "5b250ab9897d8f7a64826d6c5238e4e8afc2e3e7",
+  "boardCommit": "7ae919fdd9c88901617d0379bb537152154868de",
+  "host": {
+    "system": "Linux",
+    "release": "6.18.57",
+    "architecture": "x86_64",
+    "python": "3.12.14"
+  },
+  "tools": {
+    "cc": "cc (Debian 14.2.0-19) 14.2.0",
+    "lua51": "Lua 5.1.5  Copyright (C) 1994-2012 Lua.org, PUC-Rio",
+    "lua53": "Lua 5.3.6  Copyright (C) 1994-2020 Lua.org, PUC-Rio",
+    "lua54": "Lua 5.4.7  Copyright (C) 1994-2024 Lua.org, PUC-Rio",
+    "bison": "bison (GNU Bison) 3.8.2",
+    "flex": "flex 2.6.4",
+    "gpp": "GPP 2.28",
+    "ninja": "1.12.1",
+    "node": "v22.16.0",
+    "emcc": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.64 (a1fe3902bf73a3802eae0357d273d0e37ea79898)"
+  },
+  "checks": {
+    "luaGeneratorTests": {
+      "testsPerInterpreter": 4,
+      "interpreters": [
+        "5.1.5",
+        "5.3.6",
+        "5.4.7"
+      ],
+      "baselineFailures": 7,
+      "baselineLog": "lua-before.log",
+      "passed": true
+    },
+    "newgenOrdering": {
+      "tests": 2,
+      "sortingImplementations": [
+        "host libc qsort",
+        "valid unstable selection sort"
+      ],
+      "baselineReordersEqualRules": true,
+      "fixedPreservesDeclarationOrder": true
+    },
+    "bootstrapFixedPoint": {
+      "tools": 4,
+      "byteIdentical": true
+    },
+    "originalSourcePackages": {
+      "freshBuilds": 2,
+      "sourceInputCount": 777,
+      "preparedInputCount": 25,
+      "packageFilesIncludingManifest": 25,
+      "runtimeObjects": 2,
+      "byteIdentical": true
+    },
+    "packageComparisonNegativeControls": {
+      "tests": 4,
+      "passed": true
+    },
+    "native": {
+      "fixturesPerConfiguration": 46,
+      "configurations": [
+        "nncgen",
+        "ncpm",
+        "ncpmz",
+        "unixv7",
+        "fuzix6303"
+      ],
+      "fixtureExecutions": 230,
+      "passed": true,
+      "finalLog": "native-published.log"
+    },
+    "portableExecution": {
+      "node22": {
+        "mainExecutions": 19,
+        "workerExecutions": 19
+      },
+      "chromium": {
+        "pageExecutions": 20,
+        "workerExecutions": 20
+      },
+      "firefox": {
+        "pageExecutions": 20,
+        "workerExecutions": 20
+      },
+      "webkit": {
+        "pageExecutions": 20,
+        "workerExecutions": 20
+      },
+      "allCancellationAndFreshRecoveryChecksPassed": true
+    }
+  },
+  "environmentNotes": [
+    "Initial local native CP/M linking chose extracted static readline because its shared-library link was dangling. Correcting only the local extracted development-library links to available system runtime libraries allowed the unchanged source build to finish. Initial failure and recovery logs are preserved.",
+    "Linux WebKit used installed supplemental shared libraries via LD_LIBRARY_PATH and PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=1. The actual unmodified page and dedicated-worker gates ran and passed; this is not Safari/macOS validation.",
+    "Node qualification supplies filesystem byte loading explicitly; default fetch loading is exercised by the browser suites."
+  ],
+  "unqualified": [
+    "cross-host Linux/macOS original-source comparison (workflow queued at this snapshot)",
+    "Windows and macOS Node execution of this new package (hosted matrix pending)",
+    "remaining ten native configurations (ordinary full native CI pending)",
+    "physical hardware"
+  ],
+  "evidenceFiles": [
+    {
+      "path": "bootstrap-fixed-point.json",
+      "size": 803,
+      "sha256": "14d4296f44e8d437051d9a4c7601af9cb5f3ce53c3fc0739b0de893d92003f00"
+    },
+    {
+      "path": "chromium.json",
+      "size": 36845,
+      "sha256": "3f80e7596bcccdd43e1996e508c727077536c5478e67e57386aa8b4de47b00a1"
+    },
+    {
+      "path": "firefox.json",
+      "size": 36836,
+      "sha256": "fc51d26efd3fcaf7ecc3a3e7507b74482a87f2cbf5060b7d6f3f5fbe8351d99b"
+    },
+    {
+      "path": "lua-before.log",
+      "size": 8525,
+      "sha256": "9bb51f1b541d6aa63b15fa53516fe5634d9ebb58940d92c8b55eeebd871ec8cd"
+    },
+    {
+      "path": "native-after-local-dependency-repair.log",
+      "size": 63836,
+      "sha256": "d90cc53fab76f3e3cfae1632acaac4e15d7eac084157eda4ff59819604bb8052"
+    },
+    {
+      "path": "native-initial.log",
+      "size": 46398,
+      "sha256": "8beeb0bffa5345f16684aecff4469bdeeedadd831d8813becac18bbe9611d86d"
+    },
+    {
+      "path": "native-published.log",
+      "size": 13309,
+      "sha256": "293a9a21482c2417607b92f0fa6243a3026f012bdcd39846e81c944456429423"
+    },
+    {
+      "path": "newgen-negative-control.json",
+      "size": 200,
+      "sha256": "1e08eeff6ae3ae0f8418d1ae9b0980abd39db1bdf821a4a20284c6eb5808c01f"
+    },
+    {
+      "path": "node22.json",
+      "size": 35129,
+      "sha256": "4fe064e54e9e4d2cef2f1aead8b720c6aa06e8e9d21db2eb4926f0237775b5dc"
+    },
+    {
+      "path": "same-host-comparison.json",
+      "size": 8130,
+      "sha256": "9405273d0ffe17595cf108843772ea30e8b53d3c23f421cbc079c047b8e7c05d"
+    },
+    {
+      "path": "webkit.json",
+      "size": 36834,
+      "sha256": "cb3b15b2248190239506028d44e2721bfd8fa3a9fa2cae375dee766a96f3eff0"
+    }
+  ]
+}

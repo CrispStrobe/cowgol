@@ -1,0 +1,16 @@
+{
+  "system": "Linux",
+  "release": "6.18.57",
+  "architecture": "x86_64",
+  "tools": {
+    "cc": "cc (Debian 14.2.0-19) 14.2.0",
+    "lua": "Lua 5.4.7  Copyright (C) 1994-2024 Lua.org, PUC-Rio",
+    "bison": "bison (GNU Bison) 3.8.2",
+    "flex": "flex 2.6.4",
+    "gpp": "GPP 2.28",
+    "ninja": "1.12.1",
+    "node22": "v22.16.0",
+    "node24": "v24.22.3",
+    "emcc": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.64 (a1fe3902bf73a3802eae0357d273d0e37ea79898)"
+  }
+}

@@ -9,26 +9,36 @@ typedef Token is uint8;
 var inputFilename := 0 as string;
 var outputFilename := "output.bin";
 var listingFilename := 0 as string;
+var metadataFilename := 0 as string;
 
 var inputFile: FCB;
 var outputFile: FCB;
 var listingFile: FCB;
+var metadataFile: FCB;
 
 var eol: uint8;
-var lineno: uint16 := 0;
+var lineno: uint32 := 0;
 var tokenLength: uint8;
 var tokenBuffer: uint8[64];
-var tokenNumber: uint16;
+var tokenNumber: int32;
+var expressionUnknown: uint8;
 var tokenSymbol: [Symbol];
 
-var programCounter: uint16;
+var programCounter: uint32;
+var imageOrigin: uint32;
+var imageSize: uint32;
+var labelsChanged: uint8;
+var emitting: uint8 := 0;
+var initialBytes: uint8[3];
 var programCounterSet: uint8;
 var currentInsn: [Symbol];
 var currentLabel: [Symbol];
 var pass: uint8;
+var conditionalDepth: uint8;
+var conditionalElse: uint8[32];
 
 const X_LINENO := 0;
-const X_LINENO_END := X_LINENO + 5;
+const X_LINENO_END := X_LINENO + 10;
 const X_PROGRAMCOUNTER := X_LINENO_END + 2;
 const X_PROGRAMCOUNTER_END := X_PROGRAMCOUNTER + 4;
 const X_BYTES := X_PROGRAMCOUNTER_END + 2;
@@ -68,9 +78,16 @@ interface SymbolCallback();
 
 record Symbol is
 	name: string;
-	value: uint16;
+	value: int32;
 	callback: SymbolCallback;
 	next: [Symbol];
+    definitionPass: uint8;
+    referencePass: uint8;
+    referenceLine: uint32;
+    unresolved: uint8;
+    previousValue: int32;
+    previousUnresolved: uint8;
+    definitionLine: uint32;
 end record;
 
 var symbolTable: [Symbol][32];
@@ -78,8 +95,11 @@ MemZero(&symbolTable[0] as [uint8], @bytesof symbolTable);
 
 sub StartError() is
 	if lineno != 0 then
-		print("error at line ");
-		print_i16(lineno);
+		print(inputFilename);
+        print(":");
+        print_i32(lineno);
+        print(": error at line ");
+		print_i32(lineno);
 		print(": ");
 	else
 		print("error: ");
@@ -141,8 +161,22 @@ sub Hex16(w: uint16, buffer: string) is
 end sub;
 
 sub Emit8(b: uint8) is
-    if pass == 2 then
+    if programCounter >= 65536 then
+        SimpleError("program counter exceeds 16-bit address space");
+    end if;
+    if programCounterSet == 0 then
+        programCounterSet := 1;
+        imageOrigin := programCounter;
+    end if;
+    if imageSize < 3 then
+        initialBytes[imageSize as uint8] := b;
+    end if;
+    imageSize := imageSize + 1;
+    if emitting != 0 then
         FCBPutChar(&outputFile, b);
+        if FCBError(&outputFile) != 0 then
+            SimpleError("output write failed");
+        end if;
 
         if (doListing != 0) and (listingByteX != X_TEXT) then
             Hex8(b, &listingBuffer[listingByteX]);
@@ -187,6 +221,7 @@ end sub;
 sub HeapifyToken(): (sout: string) is
 	sout := LOMEM;
 	LOMEM := AlignUp((LOMEM as intptr) + (tokenLength as intptr) + 1) as [uint8];
+    if LOMEM >= HIMEM then SimpleError("out of memory"); end if;
 
 	CopyString(&tokenBuffer[0], sout);
 end sub;
@@ -194,8 +229,16 @@ end sub;
 sub AddSymbol(psymbol: [[Symbol]], name: string) is
 	tokenSymbol := LOMEM as [Symbol];
 	LOMEM := AlignUp((LOMEM as intptr) + @bytesof Symbol) as [uint8];
+    if LOMEM >= HIMEM then SimpleError("out of memory"); end if;
 
 	tokenSymbol.value := 0;
+    tokenSymbol.definitionPass := 0;
+    tokenSymbol.referencePass := 0;
+    tokenSymbol.referenceLine := 0;
+    tokenSymbol.unresolved := 1;
+    tokenSymbol.previousValue := 0;
+    tokenSymbol.previousUnresolved := 1;
+    tokenSymbol.definitionLine := 0;
 	tokenSymbol.callback := UndefinedLabelCb;
 	tokenSymbol.next := [psymbol];
 	tokenSymbol.name := name;
@@ -207,6 +250,7 @@ sub ReadToken(): (token: Token) is
 	sub GetC(): (c: uint8) is
 		if pushedc == 0 then
 			c := FCBGetChar(&inputFile);
+            if FCBError(&inputFile) != 0 then SimpleError("input read failed"); end if;
 		else
 			c := pushedc;
 			pushedc := 0;
@@ -240,14 +284,14 @@ sub ReadToken(): (token: Token) is
 	if c == ';' then
 		loop
 			c := GetC();
-			if (c == '!') or (c == '\n') or (c == 26) then
+			if (c == '!') or (c == '\n') or (c == 26) or (c == 0) then
 				break;
 			end if;
 		end loop;
 	end if;
 
 	sub CheckTokenBufferSize() is
-		if tokenLength == @sizeof tokenBuffer then
+		if tokenLength >= (@sizeof tokenBuffer)-1 then
 			SimpleError("token too long");
 		end if;
 	end sub;
@@ -313,14 +357,17 @@ sub ReadToken(): (token: Token) is
 			end if;
 
 			if c >= 'A' then
-				c := c - ('A' + 10);
+				c := c - ('A' - 10);
 			else
 				c := c - '0';
 			end if;
 			if c >= base then
 				SimpleError("invalid number");
 			end if;
-			tokenNumber := tokenNumber*(base as uint16) + (c as uint16);
+            if tokenNumber > ((2147483647 - (c as int32)) / (base as int32)) then
+                SimpleError("numeric literal out of range");
+            end if;
+            tokenNumber := tokenNumber*(base as int32) + (c as int32);
 		end loop;
 		token := TOKEN_NUMBER;
 	elseif (c >= 'A') and (c <= 'Z') then
@@ -343,18 +390,24 @@ sub ReadToken(): (token: Token) is
 		end if;
 		token := TOKEN_IDENTIFIER;
 	elseif (c == '\'') then
-		c := GetC();
-		loop
-			AccumulateTokenByte();
-			if c < 32 then
-				SimpleError("unterminated string constant");
-			end if;
-			if c == '\'' then
-				break;
-			end if;
-		end loop;
-		tokenBuffer[tokenLength] := 0;
-		token := TOKEN_STRING;
+        # Character data is case-sensitive and does not elide '$'.
+        loop
+            c := GetC();
+            if c == '\'' then
+                c := GetC();
+                if c != '\'' then
+                    UngetC(c);
+                    break;
+                end if;
+            elseif c < 32 then
+                SimpleError("unterminated string constant");
+            end if;
+            CheckTokenBufferSize();
+            tokenBuffer[tokenLength] := c;
+            tokenLength := tokenLength + 1;
+        end loop;
+        tokenBuffer[tokenLength] := 0;
+        token := TOKEN_STRING;
 	elseif (c == '\n') then
 		eol := 1;
         token := TOKEN_NL;
@@ -384,13 +437,14 @@ sub SyntaxError() is
 end sub;
 
 sub Expect(token: Token) is
-    if ReadToken() != token then
+    var actual := ReadToken();
+    if (actual != token) and not ((token == TOKEN_NL) and (actual == TOKEN_EOF)) then
         SyntaxError();
     end if;
 end sub;
 
 sub ReadExpression(): (token: Token) is
-    interface OperatorCallback(left: uint16, right: uint16): (result: uint16);
+    interface OperatorCallback(left: int32, right: int32): (result: int32);
 
     record Operator is
         callback: OperatorCallback;
@@ -398,19 +452,73 @@ sub ReadExpression(): (token: Token) is
         binary: uint8;
     end record;
 
-    sub AddCb implements OperatorCallback is result := left + right; end sub;
-    sub AndCb implements OperatorCallback is result := left & right; end sub;
-    sub DivCb implements OperatorCallback is result := left / right; end sub;
-    sub ModCb implements OperatorCallback is result := left % right; end sub;
-    sub MulCb implements OperatorCallback is result := left * right; end sub;
-    sub NegCb implements OperatorCallback is result := -left;        end sub;
-    sub NotCb implements OperatorCallback is result := ~left;        end sub;
-    sub OrCb  implements OperatorCallback is result := left | right; end sub;
-    sub ShlCb implements OperatorCallback is result := left << (right as uint8); end sub;
-    sub ShrCb implements OperatorCallback is result := left >> (right as uint8); end sub;
-    sub SubCb implements OperatorCallback is result := left - right; end sub;
-    sub XorCb implements OperatorCallback is result := left ^ right; end sub;
-        
+    # Keep a checked signed expression domain instead of truncating to 16 bits.
+    # Bitwise operations explicitly retain the historical 16-bit word semantics.
+    sub AddCb implements OperatorCallback is
+        if ((right > 0) and (left > 2147483647-right))
+            or ((right < 0) and (left < -2147483647-right)) then
+            if expressionUnknown == 0 then SimpleError("expression overflow"); end if;
+            result := 0;
+        else
+            result := left + right;
+        end if;
+    end sub;
+    sub SubCb implements OperatorCallback is
+        if ((right < 0) and (left > 2147483647+right))
+            or ((right > 0) and (left < -2147483647+right)) then
+            if expressionUnknown == 0 then SimpleError("expression overflow"); end if;
+            result := 0;
+        else
+            result := left - right;
+        end if;
+    end sub;
+    sub MulCb implements OperatorCallback is
+        var a := left;
+        var b := right;
+        if a < 0 then a := -a; end if;
+        if b < 0 then b := -b; end if;
+        if (b != 0) and (a > 2147483647/b) then
+            if expressionUnknown == 0 then SimpleError("expression overflow"); end if;
+            result := 0;
+        else
+            result := left * right;
+        end if;
+    end sub;
+    sub DivCb implements OperatorCallback is
+        result := 0;
+        if right == 0 then
+            if expressionUnknown == 0 then SimpleError("division by zero"); end if;
+        else
+            result := left / right;
+        end if;
+    end sub;
+    sub ModCb implements OperatorCallback is
+        result := 0;
+        if right == 0 then
+            if expressionUnknown == 0 then SimpleError("division by zero"); end if;
+        else
+            result := left % right;
+        end if;
+    end sub;
+    sub AndCb implements OperatorCallback is result := ((left as uint16) & (right as uint16)) as int32; end sub;
+    sub OrCb implements OperatorCallback is result := ((left as uint16) | (right as uint16)) as int32; end sub;
+    sub XorCb implements OperatorCallback is result := ((left as uint16) ^ (right as uint16)) as int32; end sub;
+    sub NegCb implements OperatorCallback is result := -left; end sub;
+    sub NotCb implements OperatorCallback is result := (~(left as uint16)) as int32; end sub;
+    sub CheckShift(n: int32) is
+        if (n < 0) or (n > 15) then
+            if expressionUnknown == 0 then SimpleError("shift count must be between 0 and 15"); end if;
+        end if;
+    end sub;
+    sub ShlCb implements OperatorCallback is
+        CheckShift(right);
+        result := ((left as uint16) << ((right as uint8) & 15)) as int32;
+    end sub;
+    sub ShrCb implements OperatorCallback is
+        CheckShift(right);
+        result := ((left as uint16) >> ((right as uint8) & 15)) as int32;
+    end sub;
+
     var operatorTable: Operator[] := {
         { AddCb, 2, 1 },
         { AndCb, 4, 1 },
@@ -428,13 +536,14 @@ sub ReadExpression(): (token: Token) is
     };
 
     const STACK_DEPTH := 32;
-    var values: uint16[STACK_DEPTH];
+    var values: int32[STACK_DEPTH];
+    expressionUnknown := 0;
     var operators: [Operator][STACK_DEPTH];
     var valueSp: @indexof values := 0;
     var operatorSp: @indexof operators := 0;
     var seenValue: uint8 := 0;
 
-    sub PushValue(value: uint16) is
+    sub PushValue(value: int32) is
         if valueSp == STACK_DEPTH then
             SimpleError("expression stack overflow");
         end if;
@@ -442,7 +551,7 @@ sub ReadExpression(): (token: Token) is
         valueSp := valueSp + 1;
     end sub;
 
-    sub PopValue(): (value: uint16) is
+    sub PopValue(): (value: int32) is
         if valueSp == 0 then
             SimpleError("expression stack underflow");
         end if;
@@ -451,6 +560,7 @@ sub ReadExpression(): (token: Token) is
     end sub;
 
     sub ApplyOperator(op: [Operator]) is
+        if op == &operatorTable[OP_PAR] then SimpleError("unbalanced parentheses"); end if;
         var cb := op.callback;
 
         var rhs := PopValue();
@@ -474,7 +584,7 @@ sub ReadExpression(): (token: Token) is
         var op := &operatorTable[opid as @indexof operatorTable];
         while operatorSp != 0 loop
             var topop := operators[operatorSp-1];
-            if topop.precedence <= op.precedence then
+            if (op.binary != 0) and (topop.precedence <= op.precedence) then
                 ApplyOperator(topop);
                 operatorSp := operatorSp - 1;
             else
@@ -504,7 +614,7 @@ sub ReadExpression(): (token: Token) is
             case token is
                 when '$':
                     WantValue();
-                    PushValue(programCounter);
+                    PushValue(programCounter as int32);
                     seenValue := 1;
                 
                 when TOKEN_NUMBER:
@@ -520,9 +630,9 @@ sub ReadExpression(): (token: Token) is
                         return;
                     end if;
 
-                    var v: uint16 := tokenBuffer[0] as uint16;
+                    var v: int32 := tokenBuffer[0] as int32;
                     if tokenLength == 2 then
-                        v := (v<<8) | (tokenBuffer[1] as uint16);
+                        v := (v<<8) | (tokenBuffer[1] as int32);
                     end if;
                     if (tokenLength != 1) and (tokenLength != 2) then
                         SimpleError("invalid character constant");
@@ -585,6 +695,14 @@ sub ReadExpression(): (token: Token) is
                         seenValue := 0;
                     elseif IsLabel() != 0 then
                         WantValue();
+                        if tokenSymbol.referencePass != pass then
+                            tokenSymbol.referencePass := pass;
+                            tokenSymbol.referenceLine := lineno;
+                        end if;
+                        if (tokenSymbol.callback == UndefinedLabelCb)
+                            or (tokenSymbol.unresolved != 0) then
+                            expressionUnknown := 1;
+                        end if;
                         PushValue(tokenSymbol.value);
                         seenValue := 1;
                     else
@@ -608,14 +726,16 @@ sub ReadExpression(): (token: Token) is
         ApplyOperator(op);
     end loop;
 
-    if valueSp != 1 then
+    if token == TOKEN_STRINGHACK then return; end if;
+    if (valueSp != 1) or (seenValue == 0) then
         SimpleError("missing expression");
     end if;
     tokenNumber := values[0];
 end sub;
 
 sub ExpectExpression() is
-    if ReadExpression() != TOKEN_NL then
+    var token := ReadExpression();
+    if (token != TOKEN_NL) and (token != TOKEN_EOF) then
         SimpleError("expected a single expression");
     end if;
 end sub;
@@ -624,27 +744,25 @@ sub BadSeparator() is
     SimpleError("bad separator");
 end sub;
 
-sub SetImplicitLabel() is
-    if currentLabel == 0 as [Symbol] then
-        return;
+sub DefineLabel(value: int32, unresolved: uint8) is
+    if currentLabel == nil then return; end if;
+    if (currentLabel.definitionPass == pass) or (currentLabel.definitionPass == 255) then
+        SimpleError("label already defined");
     end if;
-
-    if (currentLabel.value != programCounter)
-        and (currentLabel.callback != UndefinedLabelCb)
-    then
-        StartError();
-        print("label already defined (");
-        print_hex_i16(currentLabel.value);
-        print("h vs ");
-        print_hex_i16(programCounter);
-        print("h)");
-        EndError();
+    if (currentLabel.value != value) or (currentLabel.unresolved != unresolved) then
+        labelsChanged := 1;
     end if;
-
-    currentLabel.value := programCounter;
+    currentLabel.value := value;
+    currentLabel.unresolved := unresolved;
     currentLabel.callback := EquLabelCb;
+    currentLabel.definitionPass := pass;
+    currentLabel.definitionLine := lineno;
 end sub;
-    
+
+sub SetImplicitLabel() is
+    DefineLabel(programCounter as int32, 0);
+end sub;
+
 sub TitleCb implements SymbolCallback is
     Expect(TOKEN_STRING);
     if pass == 1 then
@@ -661,12 +779,7 @@ sub EquCb implements SymbolCallback is
     end if;
 
     ExpectExpression();
-    if (currentLabel.value != tokenNumber) and (currentLabel.callback != UndefinedLabelCb) then
-        SimpleError("label already defined");
-    end if;
-
-    currentLabel.value := tokenNumber;
-    currentLabel.callback := EquLabelCb;
+    DefineLabel(tokenNumber, expressionUnknown);
 end sub;
 
 sub SetCb implements SymbolCallback is
@@ -675,53 +788,149 @@ sub SetCb implements SymbolCallback is
     end if;
 
     ExpectExpression();
-    if currentLabel.callback == EquLabelCb then
+    if (currentLabel.callback == EquLabelCb) or (currentLabel.definitionPass == 255) then
         SimpleError("label already defined");
     end if;
 
     currentLabel.value := tokenNumber;
     currentLabel.callback := SetLabelCb;
+    currentLabel.unresolved := expressionUnknown;
+    currentLabel.definitionPass := pass;
+    currentLabel.definitionLine := lineno;
 end sub;
 
 sub EndIfCb implements SymbolCallback is
+    if conditionalDepth == 0 then SimpleError("ENDIF without IF"); end if;
+    conditionalDepth := conditionalDepth - 1;
     Expect(TOKEN_NL);
 end sub;
 
-sub ElseCb implements SymbolCallback is
-    # If this pseudoop actually gets executed, then we've been executing the
-    # true branch of the if...endif. Skip to the end.
+
+# Scan inactive code without evaluating its operands, but honor nesting.
+sub SkipConditional(allowElse: uint8): (atElse: uint8) is
+    var nesting: uint8 := 0;
+    var seenElse: uint8[32];
+    MemZero(&seenElse[0], @bytesof seenElse);
+    var statementStart: uint8 := 1;
     loop
-        var t := ReadToken();
-        if t == TOKEN_EOF then
-            SimpleError("unexpected end of file");
-        elseif t == TOKEN_IDENTIFIER then
-            if tokenSymbol.callback == EndIfCb then
-                break;
+        var token := ReadToken();
+        if token == TOKEN_EOF then SimpleError("unterminated IF"); end if;
+        if token == TOKEN_NL then
+            statementStart := 1;
+        elseif statementStart != 0 then
+            statementStart := 0;
+            if token == TOKEN_IDENTIFIER then
+                # The ordinary parser permits an optional label and colon.
+                # IF/ELSE/ENDIF inside an operand are not control directives.
+                if IsLabel() != 0 then
+                    token := ReadToken();
+                    if token == ':' then token := ReadToken(); end if;
+                end if;
+                if token == TOKEN_NL then
+                    statementStart := 1;
+                elseif token == TOKEN_IDENTIFIER then
+                    if StrCmp(tokenSymbol.name, "IF") == 0 then
+                        if nesting == 31 then SimpleError("conditional nesting too deep"); end if;
+                        seenElse[nesting] := 0;
+                        nesting := nesting + 1;
+                    elseif tokenSymbol.callback == EndIfCb then
+                        if nesting == 0 then
+                            Expect(TOKEN_NL);
+                            atElse := 0;
+                            return;
+                        end if;
+                        nesting := nesting - 1;
+                    elseif StrCmp(tokenSymbol.name, "ELSE") == 0 then
+                        if nesting == 0 then
+                            if allowElse == 0 then SimpleError("duplicate ELSE"); end if;
+                            Expect(TOKEN_NL);
+                            atElse := 1;
+                            return;
+                        elseif seenElse[nesting-1] != 0 then
+                            SimpleError("duplicate ELSE");
+                        else
+                            seenElse[nesting-1] := 1;
+                        end if;
+                    end if;
+                end if;
             end if;
         end if;
     end loop;
+end sub;
+
+sub ElseCb implements SymbolCallback is
+    if conditionalDepth == 0 then SimpleError("ELSE without IF"); end if;
+    if conditionalElse[conditionalDepth-1] != 0 then SimpleError("duplicate ELSE"); end if;
     Expect(TOKEN_NL);
+    var ignored := SkipConditional(0);
+    conditionalDepth := conditionalDepth - 1;
 end sub;
 
 sub IfCb implements SymbolCallback is
     ExpectExpression();
-    if tokenNumber != 0 then
-        # do nothing --- true case
+    if conditionalDepth == @sizeof conditionalElse then SimpleError("conditional nesting too deep"); end if;
+    conditionalElse[conditionalDepth] := 0;
+    conditionalDepth := conditionalDepth + 1;
+    if expressionUnknown != 0 then labelsChanged := 1; end if;
+    if tokenNumber == 0 then
+        var atElse := SkipConditional(1);
+        if atElse != 0 then
+            conditionalElse[conditionalDepth-1] := 1;
+        else
+            conditionalDepth := conditionalDepth - 1;
+        end if;
+    end if;
+end sub;
+
+sub CheckByte() is
+    if (expressionUnknown == 0) and ((tokenNumber < -128) or (tokenNumber > 255)) then
+        SimpleError("byte value out of range (-128..255)");
+    end if;
+end sub;
+
+sub CheckWord() is
+    if (expressionUnknown == 0) and ((tokenNumber < -32768) or (tokenNumber > 65535)) then
+        SimpleError("word value out of range (-32768..65535)");
+    end if;
+end sub;
+
+sub CheckAddress() is
+    if (expressionUnknown == 0) and ((tokenNumber < 0) or (tokenNumber > 65535)) then
+        SimpleError("address or size out of range (0..65535)");
+    end if;
+end sub;
+
+# Register tokens are names, not unchecked integer expressions or opcode masks.
+sub ReadRegister(): (reg: uint8) is
+    if ReadToken() != TOKEN_IDENTIFIER then SimpleError("expected a register"); end if;
+    var name := tokenSymbol.name;
+    if StrCmp(name, "SP") == 0 then reg := 8;
+    elseif StrCmp(name, "PSW") == 0 then reg := 9;
+    elseif ([name+1] == 0) and (([name] == 'A') or ([name] == 'B')
+        or ([name] == 'C') or ([name] == 'D') or ([name] == 'E')
+        or ([name] == 'H') or ([name] == 'L') or ([name] == 'M')) then
+        reg := tokenSymbol.value as uint8;
     else
-        pass := pass + 10; # Suppress listing file
-        loop
-            var t := ReadToken();
-            if t == TOKEN_EOF then
-                SimpleError("unexpected end of file");
-            elseif t == TOKEN_IDENTIFIER then
-                if (tokenSymbol.callback == EndIfCb) or (tokenSymbol.callback == ElseCb) then
-                    break;
-                end if;
-            end if;
-        end loop;
-        Expect(TOKEN_NL);
-        pass := pass - 10; # Enable listing file again
-   end if;
+        SimpleError("expected a register");
+    end if;
+end sub;
+
+sub ReadByteRegister(): (reg: uint8) is
+    reg := ReadRegister();
+    if reg > 7 then SimpleError("expected an 8-bit register (A/B/C/D/E/H/L/M)"); end if;
+end sub;
+
+sub ReadPair(kind: uint8): (reg: uint8) is
+    reg := ReadRegister();
+    if (reg == 0) or (reg == 2) then return; end if;
+    if kind != 2 then
+        if reg == 4 then return; end if;
+        if ((kind == 0) and (reg == 8)) or ((kind == 1) and (reg == 9)) then
+            reg := 6;
+            return;
+        end if;
+    end if;
+    SimpleError("invalid register pair");
 end sub;
 
 sub DbCb implements SymbolCallback is
@@ -738,13 +947,14 @@ sub DbCb implements SymbolCallback is
                 t := ReadToken();
 
             when else:
+                CheckByte();
                 Emit8(tokenNumber as uint8);
         end case;
         if t != ',' then
             break;
         end if;
     end loop;
-    if t != TOKEN_NL then
+    if (t != TOKEN_NL) and (t != TOKEN_EOF) then
         BadSeparator();
     end if;
     dbStringConstantHack := 0;
@@ -752,6 +962,8 @@ end sub;
 
 sub DsCb implements SymbolCallback is
     ExpectExpression();
+    CheckAddress();
+    if expressionUnknown != 0 then labelsChanged := 1; return; end if;
     while tokenNumber != 0 loop
         Emit8(0);
         tokenNumber := tokenNumber - 1;
@@ -761,48 +973,66 @@ end sub;
 sub DwCb implements SymbolCallback is
     loop
         var t := ReadExpression();
-        EmitWord(tokenNumber);
+        CheckWord();
+        EmitWord(tokenNumber as uint16);
         if t != ',' then
             break;
         end if;
     end loop;
-    if t != TOKEN_NL then
+    if (t != TOKEN_NL) and (t != TOKEN_EOF) then
         BadSeparator();
     end if;
 end sub;
 
 sub RpCb implements SymbolCallback is
-    ExpectExpression();
-    Emit8((currentInsn.value as uint8) | (((tokenNumber as uint8) & 6) << 3));
+    var kind: uint8 := 0;
+    if (currentInsn.value == 0xc5) or (currentInsn.value == 0xc1) then kind := 1;
+    elseif (currentInsn.value == 0x0a) or (currentInsn.value == 0x02) then kind := 2;
+    end if;
+    var reg := ReadPair(kind);
+    Expect(TOKEN_NL);
+    Emit8((currentInsn.value as uint8) | (reg << 3));
 end sub;
 
 sub OrgCb implements SymbolCallback is
     ExpectExpression();
-    if tokenNumber < programCounter then
+    CheckAddress();
+    if expressionUnknown != 0 then labelsChanged := 1; return; end if;
+    if (tokenNumber as uint32) < programCounter then
         SimpleError("program counter moved backwards");
     end if;
 
     if programCounterSet == 0 then
         programCounterSet := 1;
+        imageOrigin := tokenNumber as uint32;
     else
-        var delta := tokenNumber - programCounter;
+        var delta := (tokenNumber as uint32) - programCounter;
         while delta != 0 loop
             Emit8(0);
             delta := delta - 1;
         end loop;
     end if;
-
-    programCounter := tokenNumber;
+    programCounter := tokenNumber as uint32;
 end sub;
 
 sub AluSrcCb implements SymbolCallback is
-    ExpectExpression();
-    Emit8((currentInsn.value as uint8) | (tokenNumber as uint8));
+    var reg := ReadByteRegister();
+    Expect(TOKEN_NL);
+    Emit8((currentInsn.value as uint8) | reg);
 end sub;
 
 sub AluDstCb implements SymbolCallback is
+    var reg := ReadByteRegister();
+    Expect(TOKEN_NL);
+    Emit8((currentInsn.value as uint8) | (reg << 3));
+end sub;
+
+sub RstCb implements SymbolCallback is
     ExpectExpression();
-    Emit8((currentInsn.value as uint8) | ((tokenNumber as uint8) << 3));
+    if (expressionUnknown == 0) and ((tokenNumber < 0) or (tokenNumber > 7)) then
+        SimpleError("RST requires a vector index (0..7), not a vector address");
+    end if;
+    Emit8(0xc7 | ((tokenNumber as uint8) << 3));
 end sub;
 
 sub Simple1BCb implements SymbolCallback is
@@ -812,44 +1042,42 @@ end sub;
 
 sub Simple2BCb implements SymbolCallback is
     ExpectExpression();
+    CheckByte();
     Emit8(currentInsn.value as uint8);
     Emit8(tokenNumber as uint8);
 end sub;
 
 sub Simple3BCb implements SymbolCallback is
     ExpectExpression();
+    CheckWord();
     Emit8(currentInsn.value as uint8);
-    EmitWord(tokenNumber);
+    EmitWord(tokenNumber as uint16);
 end sub;
 
 sub LxiCb implements SymbolCallback is
-    if ReadExpression() != ',' then
-        BadSeparator();
-    end if;
-    Emit8(0x01 | ((tokenNumber as uint8 & 6) << 3));
-
+    var reg := ReadPair(0);
+    Expect(',');
     ExpectExpression();
-    EmitWord(tokenNumber);
+    CheckWord();
+    Emit8(0x01 | (reg << 3));
+    EmitWord(tokenNumber as uint16);
 end sub;
 
 sub MviCb implements SymbolCallback is
-    if ReadExpression() != ',' then
-        BadSeparator();
-    end if;
-    Emit8(0x06 | ((tokenNumber as uint8) << 3));
-
+    var reg := ReadByteRegister();
+    Expect(',');
     ExpectExpression();
+    CheckByte();
+    Emit8(0x06 | (reg << 3));
     Emit8(tokenNumber as uint8);
 end sub;
 
 sub MovCb implements SymbolCallback is
-    if ReadExpression() != ',' then
-        BadSeparator();
-    end if;
-    var dest := tokenNumber as uint8;
-    ExpectExpression();
-    var src := tokenNumber as uint8;
-
+    var dest := ReadByteRegister();
+    Expect(',');
+    var src := ReadByteRegister();
+    Expect(TOKEN_NL);
+    if (dest == 6) and (src == 6) then SimpleError("MOV M,M encodes HLT; use HLT explicitly"); end if;
     Emit8(0x40 | (dest<<3) | src);
 end sub;
 
@@ -859,112 +1087,112 @@ end sub;
 sub InitialiseSymbolTable() is
 	var s: Symbol;
 	var symbols: Symbol[] := {
-		{ "AND",   OP_AND, OperatorCb, &s },
-		{ "A",     7,      EquLabelCb, &s },
-		{ "ANA",   0xa0,   AluSrcCb,   &s },
-		{ "ADD",   0x80,   AluSrcCb,   &s },
-		{ "ADC",   0x88,   AluSrcCb,   &s },
-		{ "ANI",   0xe6,   Simple2BCb, &s },
-		{ "ADI",   0xc6,   Simple2BCb, &s },
-		{ "ACI",   0xce,   Simple2BCb, &s },
-		{ "B",     0,      EquLabelCb, &s },
-		{ "C",     1,      EquLabelCb, &s },
-		{ "CALL",  0xcd,   Simple3BCb, &s },
-		{ "CMP",   0xb8,   AluSrcCb,   &s },
-		{ "CPI",   0xfe,   Simple2BCb, &s },
-		{ "CNZ",   0xc4,   Simple3BCb, &s },
-		{ "CZ",    0xcc,   Simple3BCb, &s },
-		{ "CNC",   0xd4,   Simple3BCb, &s },
-		{ "CC",    0xdc,   Simple3BCb, &s },
-		{ "CPO",   0xe4,   Simple3BCb, &s },
-		{ "CPE",   0xec,   Simple3BCb, &s },
-		{ "CP",    0xf4,   Simple3BCb, &s },
-		{ "CM",    0xfc,   Simple3BCb, &s },
-		{ "CMA",   0x2f,   Simple1BCb, &s },
-		{ "CMC",   0x3f,   Simple1BCb, &s },
-		{ "DB",    0,      DbCb,       &s },
-		{ "DS",    0,      DsCb,       &s },
-		{ "DW",    0,      DwCb,       &s },
-		{ "D",     2,      EquLabelCb, &s },
-		{ "DCX",   0x0b,   RpCb,       &s },
-		{ "DAD",   0x09,   RpCb,       &s },
-		{ "DCR",   0x05,   AluDstCb,   &s },
-		{ "DAA",   0x27,   Simple1BCb, &s },
-		{ "DI",    0xf3,   Simple1BCb, &s },
-		{ "EQU",   0,      EquCb,      &s },
-		{ "ELSE",  0,      ElseCb,     &s },
-		{ "ENDIF", 0,      EndIfCb,    &s },
-		{ "E",     3,      EquLabelCb, &s },
-		{ "END",   0,      EndCb,      &s },
-		{ "EI",    0xfb,   Simple1BCb, &s },
-		{ "H",     4,      EquLabelCb, &s },
-		{ "HLT",   0x76,   Simple1BCb, &s },
-		{ "IF",    0,      IfCb,       &s },
-		{ "INX",   0x03,   RpCb,       &s },
-		{ "INR",   0x04,   AluDstCb,   &s },
-		{ "IN",    0xdb,   Simple2BCb, &s },
-		{ "JMP",   0xc3,   Simple3BCb, &s },
-		{ "JNZ",   0xc2,   Simple3BCb, &s },
-		{ "JZ",    0xca,   Simple3BCb, &s },
-		{ "JNC",   0xd2,   Simple3BCb, &s },
-		{ "JC",    0xda,   Simple3BCb, &s },
-		{ "JPO",   0xe2,   Simple3BCb, &s },
-		{ "JPE",   0xea,   Simple3BCb, &s },
-		{ "JP",    0xf2,   Simple3BCb, &s },
-		{ "JM",    0xfa,   Simple3BCb, &s },
-		{ "L",     5,      EquLabelCb, &s },
-		{ "LDAX",  0x0a,   RpCb,       &s },
-		{ "LDA",   0x3a,   Simple3BCb, &s },
-		{ "LXI",   0,      LxiCb,      &s },
-		{ "LHLD",  0x2a,   Simple3BCb, &s },
-		{ "MOD",   OP_MOD, OperatorCb, &s },
-		{ "M",     6,      EquLabelCb, &s },
-		{ "MOV",   0,      MovCb,      &s },
-		{ "MVI",   0,      MviCb,      &s },
-		{ "NOT",   OP_NOT, OperatorCb, &s },
-		{ "NOP",   0x00,   Simple1BCb, &s },
-		{ "OR",    OP_OR,  OperatorCb, &s },
-		{ "ORG",   0,      OrgCb,      &s },
-		{ "ORA",   0xb0,   AluSrcCb,   &s },
-		{ "ORI",   0xf6,   Simple2BCb, &s },
-		{ "OUT",   0xd3,   Simple2BCb, &s },
-		{ "PSW",   6,      EquLabelCb, &s },
-		{ "PUSH",  0xc5,   RpCb,       &s },
-		{ "POP",   0xc1,   RpCb,       &s },
-		{ "PCHL",  0xe9,   Simple1BCb, &s },
-		{ "RET",   0xc9,   Simple1BCb, &s },
-		{ "RNZ",   0xc0,   Simple1BCb, &s },
-		{ "RZ",    0xc8,   Simple1BCb, &s },
-		{ "RNC",   0xd0,   Simple1BCb, &s },
-		{ "RC",    0xd8,   Simple1BCb, &s },
-		{ "RPO",   0xe0,   Simple1BCb, &s },
-		{ "RPE",   0xe8,   Simple1BCb, &s },
-		{ "RP",    0xf0,   Simple1BCb, &s },
-		{ "RM",    0xf8,   Simple1BCb, &s },
-		{ "RST",   0xc7,   AluDstCb,   &s },
-		{ "RAL",   0x17,   Simple1BCb, &s },
-		{ "RAR",   0x1f,   Simple1BCb, &s },
-		{ "RLC",   0x07,   Simple1BCb, &s },
-		{ "RRC",   0x0f,   Simple1BCb, &s },
-		{ "SHL",   OP_SHL, OperatorCb, &s },
-		{ "SHR",   OP_SHR, OperatorCb, &s },
-		{ "SET",   0,      SetCb,      &s },
-		{ "SP",    6,      EquLabelCb, &s },
-		{ "STAX",  0x02,   RpCb,       &s },
-		{ "STA",   0x32,   Simple3BCb, &s },
-		{ "SUB",   0x90,   AluSrcCb,   &s },
-		{ "SBB",   0x98,   AluSrcCb,   &s },
-		{ "SBI",   0xde,   Simple2BCb, &s },
-		{ "SUI",   0xd6,   Simple2BCb, &s },
-		{ "SHLD",  0x22,   Simple3BCb, &s },
-		{ "SPHL",  0xf9,   Simple1BCb, &s },
-		{ "STC",   0x37,   Simple1BCb, &s },
-		{ "TITLE", 0,      TitleCb,    &s },
-		{ "XOR",   OP_XOR, OperatorCb, &s },
-		{ "XRA",   0xa8,   AluSrcCb,   &s },
-		{ "XRI",   0xee,   Simple2BCb, &s },
-		{ "XCHG",  0xeb,   Simple1BCb, &s },
-		{ "XTHL",  0xe3,   Simple1BCb, &s },
+		{ "AND",   OP_AND, OperatorCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "A",     7,      EquLabelCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "ANA",   0xa0,   AluSrcCb,   &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "ADD",   0x80,   AluSrcCb,   &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "ADC",   0x88,   AluSrcCb,   &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "ANI",   0xe6,   Simple2BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "ADI",   0xc6,   Simple2BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "ACI",   0xce,   Simple2BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "B",     0,      EquLabelCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "C",     1,      EquLabelCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "CALL",  0xcd,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "CMP",   0xb8,   AluSrcCb,   &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "CPI",   0xfe,   Simple2BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "CNZ",   0xc4,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "CZ",    0xcc,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "CNC",   0xd4,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "CC",    0xdc,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "CPO",   0xe4,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "CPE",   0xec,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "CP",    0xf4,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "CM",    0xfc,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "CMA",   0x2f,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "CMC",   0x3f,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "DB",    0,      DbCb,       &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "DS",    0,      DsCb,       &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "DW",    0,      DwCb,       &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "D",     2,      EquLabelCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "DCX",   0x0b,   RpCb,       &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "DAD",   0x09,   RpCb,       &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "DCR",   0x05,   AluDstCb,   &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "DAA",   0x27,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "DI",    0xf3,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "EQU",   0,      EquCb,      &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "ELSE",  0,      ElseCb,     &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "ENDIF", 0,      EndIfCb,    &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "E",     3,      EquLabelCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "END",   0,      EndCb,      &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "EI",    0xfb,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "H",     4,      EquLabelCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "HLT",   0x76,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "IF",    0,      IfCb,       &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "INX",   0x03,   RpCb,       &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "INR",   0x04,   AluDstCb,   &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "IN",    0xdb,   Simple2BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "JMP",   0xc3,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "JNZ",   0xc2,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "JZ",    0xca,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "JNC",   0xd2,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "JC",    0xda,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "JPO",   0xe2,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "JPE",   0xea,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "JP",    0xf2,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "JM",    0xfa,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "L",     5,      EquLabelCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "LDAX",  0x0a,   RpCb,       &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "LDA",   0x3a,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "LXI",   0,      LxiCb,      &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "LHLD",  0x2a,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "MOD",   OP_MOD, OperatorCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "M",     6,      EquLabelCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "MOV",   0,      MovCb,      &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "MVI",   0,      MviCb,      &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "NOT",   OP_NOT, OperatorCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "NOP",   0x00,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "OR",    OP_OR,  OperatorCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "ORG",   0,      OrgCb,      &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "ORA",   0xb0,   AluSrcCb,   &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "ORI",   0xf6,   Simple2BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "OUT",   0xd3,   Simple2BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "PSW",   6,      EquLabelCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "PUSH",  0xc5,   RpCb,       &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "POP",   0xc1,   RpCb,       &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "PCHL",  0xe9,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "RET",   0xc9,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "RNZ",   0xc0,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "RZ",    0xc8,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "RNC",   0xd0,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "RC",    0xd8,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "RPO",   0xe0,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "RPE",   0xe8,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "RP",    0xf0,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "RM",    0xf8,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "RST",   0xc7,   RstCb,      &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "RAL",   0x17,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "RAR",   0x1f,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "RLC",   0x07,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "RRC",   0x0f,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "SHL",   OP_SHL, OperatorCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "SHR",   OP_SHR, OperatorCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "SET",   0,      SetCb,      &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "SP",    6,      EquLabelCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "STAX",  0x02,   RpCb,       &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "STA",   0x32,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "SUB",   0x90,   AluSrcCb,   &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "SBB",   0x98,   AluSrcCb,   &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "SBI",   0xde,   Simple2BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "SUI",   0xd6,   Simple2BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "SHLD",  0x22,   Simple3BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "SPHL",  0xf9,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "STC",   0x37,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "TITLE", 0,      TitleCb,    &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "XOR",   OP_XOR, OperatorCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "XRA",   0xa8,   AluSrcCb,   &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "XRI",   0xee,   Simple2BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "XCHG",  0xeb,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
+		{ "XTHL",  0xe3,   Simple1BCb, &s, 255, 0, 0, 0, 0, 1, 0 },
 	};
 
 	var p := &symbols[0];
@@ -988,8 +1216,17 @@ sub Pass() is
     lineno := 0;
     programCounter := 0;
     programCounterSet := 0;
-    
-    if (listingFilename != 0 as string) and (pass == 2) then
+    imageOrigin := 0;
+    imageSize := 0;
+    labelsChanged := 0;
+    pushedc := 0;
+    doListing := 0;
+    conditionalDepth := 0;
+    MemZero(&initialBytes[0], @bytesof initialBytes);
+    FCBSeek(&inputFile, 0);
+    if FCBError(&inputFile) != 0 then SimpleError("input seek failed"); end if;
+
+    if (listingFilename != 0 as string) and (emitting != 0) then
         doListing := 1;
     end if;
 
@@ -1008,20 +1245,23 @@ sub Pass() is
     # ...are all valid.
 
     loop
-        if (listingFilename != 0 as string) and (pass == 2) then
+        if (listingFilename != 0 as string) and (emitting != 0) then
             listingByteX := X_BYTES;
             listingCharX := X_TEXT;
 
             MemSet(&listingBuffer[0], ' ', X_TEXT);
             listingBuffer[X_TEXT] := 0;
-            var p := UIToA(lineno as uint32, 10, &listingBuffer[X_LINENO]);
+            var listingLineno := lineno;
+            if eol != 0 then listingLineno := listingLineno + 1; end if;
+            var p := UIToA(listingLineno as uint32, 10, &listingBuffer[X_LINENO]);
             [p] := ':';
-            Hex16(programCounter, &listingBuffer[X_PROGRAMCOUNTER]);
+            Hex16(programCounter as uint16, &listingBuffer[X_PROGRAMCOUNTER]);
             listingBuffer[X_PROGRAMCOUNTER_END] := ':';
         end if;
 
         var t := ReadToken();
         if t == TOKEN_EOF then
+            if conditionalDepth != 0 then SimpleError("unterminated IF"); end if;
             return;
         end if;
         if t == TOKEN_NL then
@@ -1029,9 +1269,6 @@ sub Pass() is
         end if;
         if t != TOKEN_IDENTIFIER then
             SimpleError("expected an identifier");
-        end if;
-        if tokenSymbol.callback == EndCb then
-            return;
         end if;
 
         currentLabel := 0 as [Symbol];
@@ -1045,7 +1282,7 @@ sub Pass() is
             end if;
         end if;
 
-        if t != TOKEN_NL then
+        if (t != TOKEN_NL) and (t != TOKEN_EOF) then
             if t != TOKEN_IDENTIFIER then
                 SimpleError("expected an identifier");
             end if;
@@ -1057,6 +1294,11 @@ sub Pass() is
             if (cb != SetCb) and (cb != EquCb) then
                 SetImplicitLabel();
             end if;
+            if cb == EndCb then
+                if conditionalDepth != 0 then SimpleError("unterminated IF"); end if;
+                Expect(TOKEN_NL);
+                return;
+            end if;
             cb();
         else
             SetImplicitLabel();
@@ -1066,18 +1308,45 @@ sub Pass() is
             listingBuffer[listingCharX] := 0;
             FCBPutString(&listingFile, &listingBuffer[0]);
             FCBPutChar(&listingFile, 10);
+            if FCBError(&listingFile) != 0 then SimpleError("listing write failed"); end if;
         end if;
     end loop;
 end sub;
 
-sub CheckForUndefinedSymbols() is
+# SET permits repeated assignments. Compare each symbol's final state, not
+# every intermediate assignment, to resolve forward chains without making
+# counter SET 0 / counter SET counter+1 an artificial phase loop.
+sub CheckSetConvergence() is
+    var psymbol := &symbolTable[0];
+    while psymbol != &symbolTable[@sizeof symbolTable] loop
+        var symbol := [psymbol];
+        while symbol != nil loop
+            if (symbol.callback == SetLabelCb) and (symbol.definitionPass == pass) then
+                if (symbol.value != symbol.previousValue) or (symbol.unresolved != symbol.previousUnresolved) then
+                    labelsChanged := 1;
+                end if;
+                symbol.previousValue := symbol.value;
+                symbol.previousUnresolved := symbol.unresolved;
+            end if;
+            symbol := symbol.next;
+        end loop;
+        psymbol := @next psymbol;
+    end loop;
+end sub;
+
+sub CheckForUndefinedSymbols(requireResolved: uint8) is
+    var previousLine := lineno;
     lineno := 0;
     var error: uint8 := 0;
     var psymbol := &symbolTable[0];
     while psymbol != &symbolTable[@sizeof symbolTable] loop
         var symbol := [psymbol];
         while symbol != nil loop
-            if symbol.callback == UndefinedLabelCb then
+            if (symbol.referencePass == pass) and (symbol.definitionPass != 255)
+                and ((symbol.definitionPass != pass)
+                    or ((requireResolved != 0) and (symbol.unresolved != 0))) then
+                lineno := symbol.referenceLine;
+                StartError();
                 print("undefined symbol: ");
                 print(symbol.name);
                 print_nl();
@@ -1091,12 +1360,33 @@ sub CheckForUndefinedSymbols() is
     if error != 0 then
         SimpleError("undefined symbols");
     end if;
+    lineno := previousLine;
+end sub;
+
+# With -m, named layout symbols describe addresses (or the exclusive end).
+# Validate their domain before opening outputs so derived sizes cannot wrap.
+sub ValidateMetadataSymbols() is
+    if metadataFilename == nil then return; end if;
+    var names: string[] := { "TOP", "WS", "LOMEM" };
+    var index: uint8 := 0;
+    while index != @sizeof names loop
+        var symbol := [FindSymbol(names[index])];
+        if symbol != nil then
+            if (symbol.definitionPass == pass) and (symbol.unresolved == 0) then
+                if (symbol.value < 0) or (symbol.value > 65536) then
+                    lineno := symbol.definitionLine;
+                    SimpleError("layout symbol outside address space (0..65536)");
+                end if;
+            end if;
+        end if;
+        index := index + 1;
+    end loop;
 end sub;
 
 sub ParseArguments() is
 	sub SyntaxError() is
 		StartError();
-		print("syntax: cowasm <inputfilename> [-o <outputfilename>] [-l <listingfilename>\n");
+		print("syntax: cowasm <inputfilename> [-o <outputfilename>] [-l <listingfilename>] [-m <metadata.json>]\n");
 		EndError();
 	end sub;
 
@@ -1114,6 +1404,11 @@ sub ParseArguments() is
 
 				when 'L':
 					listingFilename := ArgvNext();
+                    if listingFilename == nil then SyntaxError(); end if;
+
+                when 'M':
+                    metadataFilename := ArgvNext();
+                    if metadataFilename == nil then SyntaxError(); end if;
 
 				when else:
 					SyntaxError();
@@ -1140,10 +1435,20 @@ sub ParseArguments() is
 	end sub;
 
 	CheckFCBOpen(FCBOpenIn(&inputFile, inputFilename), inputFilename);
-	CheckFCBOpen(FCBOpenOut(&outputFile, outputFilename), outputFilename);
-	if listingFilename != (0 as string) then
-		CheckFCBOpen(FCBOpenOut(&listingFile, listingFilename), listingFilename);
-	end if;
+    if metadataFilename != nil then
+        if (StrCmp(inputFilename, metadataFilename) == 0) or (StrCmp(outputFilename, metadataFilename) == 0) then
+            SimpleError("input and output paths must be different");
+        end if;
+        if listingFilename != nil then
+            if StrCmp(listingFilename, metadataFilename) == 0 then SimpleError("output paths must be different"); end if;
+        end if;
+    end if;
+    if StrCmp(inputFilename, outputFilename) == 0 then SimpleError("output must not overwrite input"); end if;
+    if listingFilename != nil then
+        if (StrCmp(inputFilename, listingFilename) == 0) or (StrCmp(outputFilename, listingFilename) == 0) then
+            SimpleError("input and output paths must be different");
+        end if;
+    end if;
 end sub;
 
 print("CP/M Assembler (C) 2020 David Given; ");
@@ -1153,14 +1458,37 @@ print("kB free\n");
 ParseArguments();
 InitialiseSymbolTable();
 
-pass := 1;
+pass := 0;
+loop
+    pass := pass + 1;
+    Pass();
+    CheckSetConvergence();
+    if (pass >= 2) and (labelsChanged == 0) then break; end if;
+    if pass >= 32 then
+        # Unknown layout expressions request another pass. A missing symbol
+        # is still an undefined use, whereas defined but cyclic expressions
+        # must retain the separate nonconvergence diagnostic.
+        CheckForUndefinedSymbols(0);
+        SimpleError("assembly did not converge after 32 passes");
+    end if;
+end loop;
+CheckForUndefinedSymbols(1);
+ValidateMetadataSymbols();
+if FCBOpenOut(&outputFile, outputFilename) != 0 then SimpleError("cannot open output"); end if;
+if listingFilename != nil then
+    if FCBOpenOut(&listingFile, listingFilename) != 0 then SimpleError("cannot open listing"); end if;
+end if;
+pass := pass + 1;
+emitting := 1;
 Pass();
-CheckForUndefinedSymbols();
-FCBSeek(&inputFile, 0);
-pass := 2;
-Pass();
+CheckSetConvergence();
+CheckForUndefinedSymbols(1);
+if labelsChanged != 0 then SimpleError("assembly changed during output pass"); end if;
+ValidateMetadataSymbols();
 
 sub SafeFCBClose(fcb: [FCB], name: string) is
+    FCBFlush(fcb);
+    if FCBError(fcb) != 0 then SimpleError("output write failed"); end if;
     if FCBClose(fcb) != 0 then
         StartError();
         print("failed to close ");
@@ -1174,6 +1502,58 @@ if listingFilename != 0 as string then
     FCBPutChar(&listingFile, 26);
     SafeFCBClose(&listingFile, "listing");
 end if;
+
+# Metadata records observed image bounds and symbols without inventing CP/M
+# validity. The A02 consumer must validate these against its TPA contract.
+sub WriteMetadata() is
+    if metadataFilename == nil then return; end if;
+    if FCBOpenOut(&metadataFile, metadataFilename) != 0 then SimpleError("cannot open metadata"); end if;
+
+    sub Text(text: string) is
+        FCBPutString(&metadataFile, text);
+        if FCBError(&metadataFile) != 0 then SimpleError("metadata write failed"); end if;
+    end sub;
+
+    sub Number(value: int32) is
+        var buffer: uint8[16];
+        var endp := IToA(value, 10, &buffer[0]);
+        [endp] := 0;
+        Text(&buffer[0]);
+    end sub;
+
+    sub Lookup(name: string): (symbol: [Symbol]) is
+        symbol := [FindSymbol(name)];
+        if symbol != nil then
+            if (symbol.definitionPass != pass) or (symbol.unresolved != 0) then symbol := nil; end if;
+        end if;
+    end sub;
+
+    sub SymbolValue(symbol: [Symbol]) is
+        if symbol == nil then Text("null"); else Number(symbol.value); end if;
+    end sub;
+
+    var top := Lookup("TOP");
+    var ws := Lookup("WS");
+    var lomem := Lookup("LOMEM");
+    Text("{\n  \"schemaVersion\": 1,\n  \"architecture\": \"i8080\",\n  \"origin\": ");
+    Number(imageOrigin as int32);
+    Text(",\n  \"imageEnd\": "); Number(programCounter as int32);
+    Text(",\n  \"imageSize\": "); Number(imageSize as int32);
+    Text(",\n  \"initialSP\": ");
+    if (imageSize >= 3) and (initialBytes[0] == 0x31) then
+        Number(((initialBytes[1] as uint16) | ((initialBytes[2] as uint16) << 8)) as int32);
+    else Text("null"); end if;
+    Text(",\n  \"symbols\": {\"TOP\": "); SymbolValue(top);
+    Text(", \"WS\": "); SymbolValue(ws);
+    Text(", \"LOMEM\": "); SymbolValue(lomem);
+    Text("},\n  \"stackBytes\": ");
+    if (top != nil) and (ws != nil) then Number(ws.value-top.value); else Text("null"); end if;
+    Text(",\n  \"workspaceBytes\": ");
+    if (ws != nil) and (lomem != nil) then Number(lomem.value-ws.value); else Text("null"); end if;
+    Text("\n}\n");
+    SafeFCBClose(&metadataFile, "metadata");
+end sub;
+WriteMetadata();
 
 print("Finished with ");
 print_i32(((HIMEM - LOMEM) / 1024) as uint32);

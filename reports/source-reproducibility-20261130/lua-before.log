@@ -1,0 +1,86 @@
+test_opcode_ids_and_constructors_follow_source_order (__main__.GeneratorOrderingTests.test_opcode_ids_and_constructors_follow_source_order) ... FAIL
+test_real_midcode_declarations_are_stable_in_all_modes (__main__.GeneratorOrderingTests.test_real_midcode_declarations_are_stable_in_all_modes) ... 
+  test_real_midcode_declarations_are_stable_in_all_modes (__main__.GeneratorOrderingTests.test_real_midcode_declarations_are_stable_in_all_modes) (mode='fe') ... FAIL
+  test_real_midcode_declarations_are_stable_in_all_modes (__main__.GeneratorOrderingTests.test_real_midcode_declarations_are_stable_in_all_modes) (mode='be') ... FAIL
+  test_real_midcode_declarations_are_stable_in_all_modes (__main__.GeneratorOrderingTests.test_real_midcode_declarations_are_stable_in_all_modes) (mode='combined') ... FAIL
+test_real_readers_writers_and_newgen_terminal_table_are_stable (__main__.GeneratorOrderingTests.test_real_readers_writers_and_newgen_terminal_table_are_stable) ... 
+  test_real_readers_writers_and_newgen_terminal_table_are_stable (__main__.GeneratorOrderingTests.test_real_readers_writers_and_newgen_terminal_table_are_stable) (script='mkcobin.lua') ... FAIL
+  test_real_readers_writers_and_newgen_terminal_table_are_stable (__main__.GeneratorOrderingTests.test_real_readers_writers_and_newgen_terminal_table_are_stable) (script='mkcobout.lua') ... FAIL
+test_shared_signatures_use_first_opcode_and_stable_signature_ids (__main__.GeneratorOrderingTests.test_shared_signatures_use_first_opcode_and_stable_signature_ids) ... FAIL
+
+======================================================================
+FAIL: test_opcode_ids_and_constructors_follow_source_order (__main__.GeneratorOrderingTests.test_opcode_ids_and_constructors_follow_source_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a9b8b06fdc45/cowgol-p03/tests/test_generator_ordering.py", line 92, in test_opcode_ids_and_constructors_follow_source_order
+    generated = self.stable("mkmidcodescoh.lua", self.fixture, "fe")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a9b8b06fdc45/cowgol-p03/tests/test_generator_ordering.py", line 77, in stable
+    self.assertEqual(self.generate(script, source, mode, *extra), expected,
+AssertionError: b'const MIDCODE_ZETA := 1;\nconst MIDCODE_EMPTY := 8;\nco[1206 chars]b;\n' != b'const MIDCODE_ALPHA := 2;\nconst MIDCODE_BETA0 := 3;\nc[1206 chars]b;\n' : mkmidcodescoh.lua output changes with reverse traversal
+
+======================================================================
+FAIL: test_real_midcode_declarations_are_stable_in_all_modes (__main__.GeneratorOrderingTests.test_real_midcode_declarations_are_stable_in_all_modes) (mode='fe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a9b8b06fdc45/cowgol-p03/tests/test_generator_ordering.py", line 84, in test_real_midcode_declarations_are_stable_in_all_modes
+    self.stable("mkmidcodescoh.lua", ROOT / "src/midcodes.coh.tab", mode)
+  File "/workspace/scratch/a9b8b06fdc45/cowgol-p03/tests/test_generator_ordering.py", line 77, in stable
+    self.assertEqual(self.generate(script, source, mode, *extra), expected,
+AssertionError: b'const MIDCODE_WHENCASE8 := 80;\nconst MIDCODE_WHENCASE4[21638 chars]b;\n' != b'const MIDCODE_ADD0 := 156;\nconst MIDCODE_ADD1 := 157;\[21638 chars]b;\n' : mkmidcodescoh.lua output changes with reverse traversal
+
+======================================================================
+FAIL: test_real_midcode_declarations_are_stable_in_all_modes (__main__.GeneratorOrderingTests.test_real_midcode_declarations_are_stable_in_all_modes) (mode='be')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a9b8b06fdc45/cowgol-p03/tests/test_generator_ordering.py", line 84, in test_real_midcode_declarations_are_stable_in_all_modes
+    self.stable("mkmidcodescoh.lua", ROOT / "src/midcodes.coh.tab", mode)
+  File "/workspace/scratch/a9b8b06fdc45/cowgol-p03/tests/test_generator_ordering.py", line 77, in stable
+    self.assertEqual(self.generate(script, source, mode, *extra), expected,
+AssertionError: b'const MIDCODE_WHENCASE8 := 80;\nconst MIDCODE_WHENCASE4[11421 chars]b;\n' != b'const MIDCODE_ADD0 := 156;\nconst MIDCODE_ADD1 := 157;\[11421 chars]b;\n' : mkmidcodescoh.lua output changes with reverse traversal
+
+======================================================================
+FAIL: test_real_midcode_declarations_are_stable_in_all_modes (__main__.GeneratorOrderingTests.test_real_midcode_declarations_are_stable_in_all_modes) (mode='combined')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a9b8b06fdc45/cowgol-p03/tests/test_generator_ordering.py", line 84, in test_real_midcode_declarations_are_stable_in_all_modes
+    self.stable("mkmidcodescoh.lua", ROOT / "src/midcodes.coh.tab", mode)
+  File "/workspace/scratch/a9b8b06fdc45/cowgol-p03/tests/test_generator_ordering.py", line 77, in stable
+    self.assertEqual(self.generate(script, source, mode, *extra), expected,
+AssertionError: b'const MIDCODE_WHENCASE8 := 80;\nconst MIDCODE_WHENCASE4[21741 chars]b;\n' != b'const MIDCODE_ADD0 := 156;\nconst MIDCODE_ADD1 := 157;\[21741 chars]b;\n' : mkmidcodescoh.lua output changes with reverse traversal
+
+======================================================================
+FAIL: test_real_readers_writers_and_newgen_terminal_table_are_stable (__main__.GeneratorOrderingTests.test_real_readers_writers_and_newgen_terminal_table_are_stable) (script='mkcobin.lua')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a9b8b06fdc45/cowgol-p03/tests/test_generator_ordering.py", line 89, in test_real_readers_writers_and_newgen_terminal_table_are_stable
+    self.stable(script, ROOT / "src/midcodes.coh.tab")
+  File "/workspace/scratch/a9b8b06fdc45/cowgol-p03/tests/test_generator_ordering.py", line 77, in stable
+    self.assertEqual(self.generate(script, source, mode, *extra), expected,
+AssertionError: b'# value:int32:falselabel:uint16\nsub ReadMi[7461 chars]};\n' != b'# \nsub ReadMid0 implements MidReader is\ne[7387 chars]};\n' : mkcobin.lua output changes with reverse traversal
+
+======================================================================
+FAIL: test_real_readers_writers_and_newgen_terminal_table_are_stable (__main__.GeneratorOrderingTests.test_real_readers_writers_and_newgen_terminal_table_are_stable) (script='mkcobout.lua')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a9b8b06fdc45/cowgol-p03/tests/test_generator_ordering.py", line 89, in test_real_readers_writers_and_newgen_terminal_table_are_stable
+    self.stable(script, ROOT / "src/midcodes.coh.tab")
+  File "/workspace/scratch/a9b8b06fdc45/cowgol-p03/tests/test_generator_ordering.py", line 77, in stable
+    self.assertEqual(self.generate(script, source, mode, *extra), expected,
+AssertionError: b'# value:int32:falselabel:uint16\nsub WriteM[4781 chars]};\n' != b'# \nsub WriteMid1 implements MidWriter is\n[4707 chars]};\n' : mkcobout.lua output changes with reverse traversal
+
+======================================================================
+FAIL: test_shared_signatures_use_first_opcode_and_stable_signature_ids (__main__.GeneratorOrderingTests.test_shared_signatures_use_first_opcode_and_stable_signature_ids)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a9b8b06fdc45/cowgol-p03/tests/test_generator_ordering.py", line 101, in test_shared_signatures_use_first_opcode_and_stable_signature_ids
+    reader = self.stable("mkcobin.lua", self.fixture)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a9b8b06fdc45/cowgol-p03/tests/test_generator_ordering.py", line 77, in stable
+    self.assertEqual(self.generate(script, source, mode, *extra), expected,
+AssertionError: b'# value:uint8\nsub ReadMid0 implements MidR[567 chars]};\n' != b'# \nsub ReadMid0 implements MidReader is\ne[567 chars]};\n' : mkcobin.lua output changes with reverse traversal
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.209s
+
+FAILED (failures=7)
