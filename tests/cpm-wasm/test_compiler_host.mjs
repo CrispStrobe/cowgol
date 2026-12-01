@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const tools = ['cowfe-16bit', 'cowbe-z80', 'cowbe-8080', 'cowlink-ncpmz', 'cowlink-ncpm', 'zmac'];
+const tools = ['cowfe-16bit', 'cowbe-z80', 'cowbe-8080', 'cowlink-ncpmz', 'cowlink-ncpm', 'cowasm-8080', 'zmac'];
 // Node resolves module symlinks; expected fixture URLs must use the same path.
 const temporary = await realpath(await mkdtemp(path.join(tmpdir(), 'cowgol-cpm-host-test-')));
 after(() => rm(temporary, { recursive: true, force: true }));
@@ -58,7 +58,13 @@ export async function factory(name, settings) {
       const assembly = decoder.decode(FS.readFile('/out/program.asm'));
       const source = Buffer.from(/# source:(.*)/.exec(assembly)?.[1] || '', 'base64');
       FS.writeFile('/out/program.cim', Uint8Array.of(0x31, 0x84, 1, source[0] || 0));
-      tool.emit('stdout', 'TOP 0104\\r\\n');
+      if (name === 'cowasm-8080') {
+        FS.writeFile('/out/layout.json', JSON.stringify({schemaVersion: 1, architecture: 'i8080',
+          origin: 256, imageEnd: 260, imageSize: 4, initialSP: 388,
+          symbols: {TOP: 260, WS: 388, LOMEM: 396}, stackBytes: 128, workspaceBytes: 8}));
+        FS.writeFile('/out/program.lst', 'owned listing\\n');
+        tool.emit('stdout', 'Finished with 4 bytes\\n');
+      } else tool.emit('stdout', 'TOP 0104\\r\\n');
       return 0;
     }
     tool.emit('stdout', name + '\\n');
@@ -92,10 +98,15 @@ function runtime() {
 }
 const compile = (source = 'A', options = {}) => compileCowgolCpm(source, { runtime: runtime(), ...options });
 const expectedStages = ['cowfe-16bit', 'cowbe-z80', 'cowlink-ncpmz', 'zmac'];
+const expected8080Stages = ['cowfe-16bit', 'cowbe-8080', 'cowlink-ncpm', 'cowasm-8080'];
+const pipelines = [['cpmz80', expectedStages], ['cpm8080', expected8080Stages]];
+const metadata = () => ({schemaVersion: 1, architecture: 'i8080', origin: 256,
+  imageEnd: 260, imageSize: 4, initialSP: 388,
+  symbols: {TOP: 260, WS: 388, LOMEM: 396}, stackBytes: 128, workspaceBytes: 8});
 const deferred = () => { let resolve, reject; const promise = new Promise((yes, no) => { resolve = yes; reject = no; }); return { promise, resolve, reject }; };
 
 test('both native target pipelines return owned COM bytes and validated memory', async () => {
-  for (const target of ['cpmz80', 'cpm8080']) {
+  for (const [target, stages] of pipelines) {
     reset();
     const previous = process.exitCode;
     const result = await compile('A', { target });
@@ -104,15 +115,44 @@ test('both native target pipelines return owned COM bytes and validated memory',
     assert.deepEqual(result.memory, { loadAddress: 0x100, entryAddress: 0x100, stackBytes: 128,
       workspaceEnd: 0x18c, tpaEnd: 0xe400 });
     assert.equal(result.target, target);
-    assert.equal(result.listing, 'TOP 0104\r\n');
+    assert.equal(result.assembler, target === 'cpm8080' ? 'cowasm8080' : 'zmac');
+    assert.equal(result.listing, target === 'cpm8080' ? 'owned listing\n' : 'TOP 0104\r\n');
+    assert.deepEqual(result.layout, target === 'cpm8080' ? metadata() : null);
+    assert.deepEqual(state.instances.map(instance => instance.name), stages);
     assert.equal(result.diagnostics.length, 4);
     assert(result.diagnostics.every(item => item.status === 0 && item.stderr === ''));
-    assert.equal(state.instances.at(-1).args[3], target === 'cpmz80' ? '-z' : '-8');
+    assert.deepEqual(state.instances.at(-1).args, target === 'cpm8080' ?
+      ['/out/program.asm', '-o', '/out/program.cim', '-m', '/out/layout.json', '-l', '/out/program.lst'] :
+      ['-j', '-m', '-l', '-z', '-o', '/out/program.cim', '/out/program.asm']);
     assert(state.instances.every(instance => instance.settings.noInitialRun === true && instance.flushes === 1));
     const stored = state.instances.at(-1).FS.files.get('/out/program.cim');
     result.com.fill(0);
     assert.equal(stored[0], 0x31, 'returned output must not borrow a module buffer');
   }
+});
+
+test('8080 retains an explicit zmac reference choice without loading the owned assembler', async () => {
+  const result = await compile('A', {target: 'cpm8080', assembler: 'zmac'});
+  assert.equal(result.assembler, 'zmac');
+  assert.equal(result.layout, null);
+  assert.deepEqual(state.instances.map(instance => instance.name),
+    ['cowfe-16bit', 'cowbe-8080', 'cowlink-ncpm', 'zmac']);
+  assert.equal(state.instances.at(-1).args[3], '-8');
+  assert.deepEqual(result.com, Uint8Array.of(0x31, 0x84, 1, 65));
+});
+
+test('8080 assembler selection is captured before a loader yields', async () => {
+  const gate = deferred(), loaded = [];
+  const options = {target: 'cpm8080', assembler: 'cowasm8080', runtime: runtime(),
+    loadWasm: name => {loaded.push(name); return loaded.length === 1 ? gate.promise : Uint8Array.of(0);}};
+  const pending = compileCowgolCpm('A', options);
+  options.target = 'cpmz80';
+  options.assembler = 'zmac';
+  gate.resolve(Uint8Array.of(0));
+  const result = await pending;
+  assert.equal(result.target, 'cpm8080');
+  assert.equal(result.assembler, 'cowasm8080');
+  assert.deepEqual(loaded, expected8080Stages);
 });
 
 test('source directory, ordered includes, root and runtime have deterministic precedence', async () => {
@@ -206,29 +246,32 @@ test('failed and successful concurrent calls share neither compiler state nor re
 });
 
 test('every nonzero stage fails even when it leaves a plausible output behind', async () => {
-  for (const stage of expectedStages) {
+  for (const [target, stages] of pipelines) for (const stage of stages) {
     reset();
     state.onRun = tool => { const status = tool.defaultRun(); return tool.name === stage ? 23 : status; };
-    await assert.rejects(compile(), error => error instanceof CowgolCpmCompileError &&
+    await assert.rejects(compile('A', {target}), error => error instanceof CowgolCpmCompileError &&
       error.stage === stage && error.status === 23 && error.diagnostics.at(-1).stage === stage);
-    assert.equal(state.instances.length, expectedStages.indexOf(stage) + 1);
+    assert.equal(state.instances.length, stages.indexOf(stage) + 1);
   }
 });
 
 test('a missing or empty output is rejected by the producing stage', async () => {
-  const outputs = ['/out/program.cob', '/out/program.coo', '/out/program.asm', '/out/program.cim'];
-  for (const empty of [false, true]) for (const [index, stage] of expectedStages.entries()) {
-    reset();
-    state.onRun = tool => {
-      const status = tool.defaultRun();
-      if (tool.name === stage) {
-        if (empty) tool.FS.files.set(outputs[index], new Uint8Array());
-        else tool.FS.files.delete(outputs[index]);
-      }
-      return status;
-    };
-    await assert.rejects(compile(), error => error.stage === stage && error.status === 0 && /invalid output/.test(error.message));
-    assert.equal(state.instances.length, index + 1);
+  for (const [target, stages] of pipelines) {
+    const outputs = [['/out/program.cob'], ['/out/program.coo'], ['/out/program.asm'],
+      target === 'cpm8080' ? ['/out/program.cim', '/out/layout.json', '/out/program.lst'] : ['/out/program.cim']];
+    for (const empty of [false, true]) for (const [index, stage] of stages.entries()) for (const output of outputs[index]) {
+      reset();
+      state.onRun = tool => {
+        const status = tool.defaultRun();
+        if (tool.name === stage) {
+          if (empty) tool.FS.files.set(output, new Uint8Array());
+          else tool.FS.files.delete(output);
+        }
+        return status;
+      };
+      await assert.rejects(compile('A', {target}), error => error.stage === stage && error.status === 0 && /invalid output/.test(error.message));
+      assert.equal(state.instances.length, index + 1);
+    }
   }
 });
 
@@ -280,10 +323,13 @@ test('the combined diagnostic budget stops emission and does not poison the next
 });
 
 test('diagnostic limits apply across stages and accept the exact byte boundary', async () => {
-  const baseline = await compile();
-  const length = baseline.diagnostics.reduce((sum, item) => sum + encoder.encode(item.stdout + item.stderr).length, 0);
-  assert.equal((await compile('A', { maxOutputBytes: length })).com[0], 0x31);
-  await assert.rejects(compile('A', { maxOutputBytes: length - 1 }), error => error instanceof CowgolCpmOutputLimitError && error.stage === 'zmac');
+  for (const [target, stages] of pipelines) {
+    const baseline = await compile('A', {target});
+    const length = baseline.diagnostics.reduce((sum, item) => sum + encoder.encode(item.stdout + item.stderr).length, 0);
+    assert.equal((await compile('A', {target, maxOutputBytes: length})).com[0], 0x31);
+    await assert.rejects(compile('A', {target, maxOutputBytes: length - 1}),
+      error => error instanceof CowgolCpmOutputLimitError && error.stage === stages.at(-1));
+  }
 });
 
 test('output-limit failures swallowed by a guest still reject at the host boundary', async () => {
@@ -364,6 +410,103 @@ test('TOP, startup SP, complete image, and unique workspace layout are cross-che
   }
 });
 
+function ownedLayoutOverrides({assembly, com, layout = metadata(), listing} = {}) {
+  state.onRun = tool => {
+    const status = tool.defaultRun();
+    if (tool.name === 'cowlink-ncpm' && assembly !== undefined) tool.FS.writeFile('/out/program.asm', assembly);
+    if (tool.name === 'cowasm-8080') {
+      if (com !== undefined) tool.FS.writeFile('/out/program.cim', com);
+      tool.FS.writeFile('/out/layout.json', typeof layout === 'string' || layout instanceof Uint8Array ? layout : JSON.stringify(layout));
+      if (listing !== undefined) tool.FS.writeFile('/out/program.lst', listing);
+    }
+    return status;
+  };
+}
+
+test('owned metadata rejects malformed JSON, duplicate escaped keys, wrong schema and image facts', async () => {
+  const changed = (key, value) => ({...metadata(), [key]: value});
+  const missing = metadata(); delete missing.imageEnd;
+  const invalid = [null, [], true, '"metadata"', missing, {...metadata(), extra: 1},
+    changed('schemaVersion', true), changed('schemaVersion', 2), changed('architecture', 'z80'),
+    changed('origin', -1), changed('origin', 65536), changed('imageEnd', 259),
+    changed('imageEnd', 65537), changed('imageSize', 3), changed('imageSize', true),
+    changed('initialSP', null), changed('initialSP', 389), changed('initialSP', '388'),
+    changed('symbols', {TOP: 260, WS: 388}), changed('symbols', {...metadata().symbols, OTHER: 0}),
+    changed('symbols', {...metadata().symbols, TOP: null}),
+    changed('symbols', {...metadata().symbols, WS: null}),
+    changed('symbols', {...metadata().symbols, LOMEM: null}),
+    changed('symbols', {...metadata().symbols, TOP: true}),
+    changed('stackBytes', 127), changed('stackBytes', null), changed('stackBytes', true),
+    changed('workspaceBytes', 7), changed('workspaceBytes', '8'),
+    JSON.stringify(metadata()).replace('"origin":256', '"origin":256,"origin":256'),
+    JSON.stringify(metadata()).replace('"origin":256', '"origin":256,"\\u006frigin":256'),
+    JSON.stringify(metadata()).replace('"TOP":260', '"TOP":260,"\\u0054OP":260'),
+    JSON.stringify(metadata()).replace('"imageSize":4', '"imageSize":4.0'),
+    JSON.stringify(metadata()).replace('"imageSize":4', '"imageSize":4e0'),
+    JSON.stringify(metadata()) + ' trailing bytes', Uint8Array.of(0xff),
+  ];
+  for (const layout of invalid) {
+    ownedLayoutOverrides({layout});
+    await assert.rejects(compile('A', {target: 'cpm8080'}),
+      error => error.stage === 'validate-cpm' && error.status === 0);
+  }
+  state.onRun = null;
+  assert.equal((await compile('A', {target: 'cpm8080'})).assembler, 'cowasm8080');
+});
+
+test('owned metadata cross-checks the linker layout after raw image validation', async () => {
+  const shaped = (top, stack = 128, workspace = 8) => ({...metadata(), initialSP: top + stack,
+    symbols: {TOP: top, WS: top + stack, LOMEM: top + stack + workspace},
+    stackBytes: stack, workspaceBytes: workspace});
+  const invalid = [
+    {layout: {...metadata(), origin: 257, imageEnd: 261}},
+    {layout: shaped(258), com: Uint8Array.of(0x31, 0x82, 1, 65)},
+    {layout: shaped(261), com: Uint8Array.of(0x31, 0x85, 1, 65)},
+    {layout: shaped(260, 127), com: Uint8Array.of(0x31, 0x83, 1, 65)},
+    {layout: shaped(260, 128, 7)},
+    {assembly: 'ws equ TOP+127\nLOMEM equ ws+8\n'},
+    {assembly: 'ws equ TOP+128\nLOMEM equ ws+8\nws equ TOP+128\nLOMEM equ ws+8\n'},
+    {assembly: 'ws equ TOP+128\nLOMEM equ ws+999999999999999999999\n'},
+    {listing: Uint8Array.of(0xff)},
+  ];
+  for (const fixture of invalid) {
+    ownedLayoutOverrides(fixture);
+    await assert.rejects(compile('A', {target: 'cpm8080'}),
+      error => error.stage === 'validate-cpm' && error.status === 0);
+  }
+});
+
+test('owned images preserve dead-tail acceptance, the full load bound and exact allocator headroom', async () => {
+  ownedLayoutOverrides({com: Uint8Array.of(0x31, 0x84, 1, 65, 0xaa, 0xbb),
+    layout: {...metadata(), imageEnd: 262, imageSize: 6}});
+  assert.equal((await compile('A', {target: 'cpm8080'})).memory.workspaceEnd, 0x18c);
+  for (const workspace of [116, 117]) {
+    ownedLayoutOverrides({assembly: 'ws equ TOP+128\nLOMEM equ ws+' + workspace + '\n',
+      layout: {...metadata(), symbols: {...metadata().symbols, LOMEM: 388 + workspace}, workspaceBytes: workspace}});
+    if (workspace === 116) assert.equal((await compile('A', {target: 'cpm8080', tpaEnd: 0x200})).memory.workspaceEnd, 0x1f8);
+    else await assert.rejects(compile('A', {target: 'cpm8080', tpaEnd: 0x200}), /workspace/);
+  }
+  const com = new Uint8Array(257); com.set([0x31, 0x84, 1, 65]);
+  ownedLayoutOverrides({com, layout: {...metadata(), imageEnd: 513, imageSize: 257}});
+  await assert.rejects(compile('A', {target: 'cpm8080', tpaEnd: 0x200}), /transient program area/);
+});
+
+test('owned metadata and listing obey artifact quotas before oversized bytes are read', async () => {
+  for (const output of ['/out/layout.json', '/out/program.lst']) {
+    reset();
+    state.onRun = tool => {
+      const status = tool.defaultRun();
+      if (tool.name === 'cowasm-8080') tool.FS.writeFile(output, new Uint8Array(1025));
+      return status;
+    };
+    await assert.rejects(compile('A', {target: 'cpm8080', maxArtifactBytes: 1024}),
+      error => error.stage === 'cowasm-8080' && /maxArtifactBytes/.test(error.message));
+    assert(!state.instances.at(-1).FS.reads.includes(output));
+  }
+  reset();
+  assert.equal((await compile('A', {target: 'cpm8080'})).layout.imageSize, 4);
+});
+
 test('invalid API values and canonical-path conflicts reject before loading tools', async () => {
   for (const options of [null, [], 1, 'options']) await assert.rejects(compileCowgolCpm('A', options), TypeError);
   for (const source of [null, undefined, 1, Uint8Array.of(1), 'a\0b']) {
@@ -372,6 +515,10 @@ test('invalid API values and canonical-path conflicts reject before loading tool
   for (const target of ['__proto__', 'constructor', 'toString', '', 'z80-cpm', null]) {
     await assert.rejects(compile('A', { target }), /unsupported/);
   }
+  for (const assembler of [null, '', 'cowasm-8080', '__proto__', 1, false, {}]) {
+    await assert.rejects(compile('A', {target: 'cpm8080', assembler}), /unsupported assembler/);
+  }
+  await assert.rejects(compile('A', {target: 'cpmz80', assembler: 'cowasm8080'}), /unsupported assembler/);
   for (const filename of ['', '/root.cow', '../x', 'a/../x', 'a/./x', 'a//x', 'a\\x', 'a\0x']) {
     await assert.rejects(compile('A', { filename }), /canonical relative/);
     await assert.rejects(compile('A', { files: { [filename]: 'a' } }), /canonical relative/);

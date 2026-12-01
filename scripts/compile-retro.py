@@ -8,6 +8,8 @@ A failed command preserves any previous output.
 """
 
 import argparse
+import importlib.util
+import json
 import os
 from pathlib import Path
 import re
@@ -19,7 +21,11 @@ import tempfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
+ASSEMBLER_SPEC = importlib.util.spec_from_file_location("cowgol_assemble_8080", ROOT / "scripts/assemble-8080.py")
+OWNED_ASSEMBLER = importlib.util.module_from_spec(ASSEMBLER_SPEC)
+ASSEMBLER_SPEC.loader.exec_module(OWNED_ASSEMBLER)
 FRONTEND = "bin/cowfe-for-16bit-with-nncgen"
+OWNED_8080 = "bin/cowasm-for-8080-with-nncgen"
 TARGETS = {
     "cpm8080": {"backend": "8080", "linker": "ncpm", "runtime": "cpm", "extension": ".com"},
     "cpmz80": {"backend": "z80", "linker": "ncpmz", "runtime": "cpmz", "extension": ".com"},
@@ -37,13 +43,28 @@ def run(command, verbose=False, cwd=None):
         raise RuntimeError(f"{Path(command[0]).name} exited with status {process.returncode}")
 
 
-def build_targets(target):
+def select_assembler(target, assembler=None):
+    if target == "msdos":
+        if assembler is not None:
+            raise ValueError("--assembler only applies to CP/M targets")
+        return None
+    selected = assembler if assembler is not None else ("cowasm8080" if target == "cpm8080" else "zmac")
+    if selected not in ("cowasm8080", "zmac"):
+        raise ValueError("assembler must be cowasm8080 or zmac")
+    if selected == "cowasm8080" and target != "cpm8080":
+        raise ValueError("cowasm8080 only supports the cpm8080 target")
+    return selected
+
+
+def build_targets(target, assembler=None):
     profile = TARGETS[target]
+    assembler = select_assembler(target, assembler)
     return [FRONTEND,
             f"bin/cowbe-for-{profile['backend']}-with-ncgen",
             f"bin/cowlink-for-{profile['linker']}-with-ncgen",
             f"rt/{profile['runtime']}/+cowgolcoo",
-            "bin/djlink" if target == "msdos" else "bin/zmac"]
+            "bin/djlink" if target == "msdos" else
+            OWNED_8080 if assembler == "cowasm8080" else "bin/zmac"]
 
 
 def parse_top(listing):
@@ -178,11 +199,17 @@ def parse_args(argv=None):
     parser.add_argument("--tpa-end", type=lambda value: int(value, 0), default=0xe400,
                         help="CP/M static transient-area upper bound (default: 0xe400)")
     parser.add_argument("--nasm", default=os.environ.get("NASM", "nasm"))
+    parser.add_argument("--assembler", choices=("cowasm8080", "zmac"),
+                        help="CP/M assembler (default: cowasm8080 for cpm8080, zmac for cpmz80)")
     build = parser.add_mutually_exclusive_group()
     build.add_argument("--build-only", action="store_true")
     build.add_argument("--no-build", action="store_true", help="use previously built native compiler tools")
     parser.add_argument("--verbose", action="store_true")
     args = parser.parse_args(argv)
+    try:
+        args.assembler = select_assembler(args.target, args.assembler)
+    except ValueError as error:
+        parser.error(str(error))
     if not args.build_only and (args.source is None or args.output is None):
         parser.error("source and --output are required unless --build-only is used")
     if not 0x200 <= args.tpa_end <= 0xff00:
@@ -199,7 +226,7 @@ def main(argv=None):
     args = parse_args(argv)
     try:
         profile = TARGETS[args.target]
-        targets = build_targets(args.target)
+        targets = build_targets(args.target, args.assembler)
         if not args.no_build:
             run([os.environ.get("MAKE") or ("gmake" if shutil.which("gmake") else "make"), *targets], args.verbose, ROOT)
         if args.build_only:
@@ -232,6 +259,13 @@ def main(argv=None):
                 segments = validate_dos_map(mapfile.read_text())
                 if segments["stack"][0] != struct.unpack_from("<H", image, 14)[0] * 16:
                     raise ValueError("DOS header stack does not match the linker map")
+            elif args.assembler == "cowasm8080":
+                metadata = work / "layout.json"
+                run([ROOT / OWNED_8080, assembly, "-o", binary, "-m", metadata], args.verbose)
+                OWNED_ASSEMBLER.validate_cpm_metadata(
+                    binary.read_bytes(),
+                    json.loads(metadata.read_text(), object_pairs_hook=OWNED_ASSEMBLER.unique_members),
+                    assembly.read_text(), args.tpa_end)
             else:
                 # zmac chooses its output format by suffix; .cim is the flat
                 # load image, with no leading 0x100 bytes or transport header.

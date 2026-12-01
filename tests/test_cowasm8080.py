@@ -5,6 +5,8 @@ bootstrap. Set COWASM8080 to exercise a freshly rebuilt native tool instead.
 Missing tools are failures, never successful skips.
 """
 
+import copy
+import importlib.util
 import os
 import json
 from pathlib import Path
@@ -15,6 +17,9 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[1]
+SPEC = importlib.util.spec_from_file_location("assemble_owned_8080", ROOT / "scripts/assemble-8080.py")
+ASSEMBLE = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(ASSEMBLE)
 
 
 class Cowasm8080Tests(unittest.TestCase):
@@ -206,6 +211,78 @@ class Cowasm8080Tests(unittest.TestCase):
         self.assertIsNone(metadata["workspaceBytes"])
         self.succeeds("db 42", "2a", origin="0ffffh")
         self.assertEqual(json.loads(self.metadata.read_text())["imageEnd"], 65536)
+
+    def test_cpm_metadata_binds_real_bytes_symbols_and_heap_headroom(self):
+        source = "lxi sp,WS\njmp 0\nTOP:\nws equ TOP+128\nLOMEM equ ws+128"
+        self.succeeds(source, "318601 c30000")
+        data, metadata = self.image.read_bytes(), json.loads(self.metadata.read_text())
+        self.assertEqual(metadata["symbols"], {"TOP": 0x106, "WS": 0x186, "LOMEM": 0x206})
+        self.assertEqual(ASSEMBLE.validate_cpm_metadata(data, metadata, source, 0x20e), {
+            "loadAddress": 0x100, "entryAddress": 0x100, "stackBytes": 128,
+            "workspaceEnd": 0x206, "tpaEnd": 0x20e})
+        with self.assertRaisesRegex(ValueError, "transient program area"):
+            ASSEMBLE.validate_cpm_metadata(data, metadata, source, 0x20d)
+        for bound in (True, 511, 65536, 0xe400 + 0.5):
+            with self.subTest(bound=bound), self.assertRaises(ValueError):
+                ASSEMBLE.validate_cpm_metadata(data, metadata, source, bound)
+        # TOP remains the live-code boundary when the file contains a dead tail.
+        tailed = data + bytes((0x12, 0x34))
+        tail_metadata = dict(metadata, imageEnd=0x108, imageSize=8)
+        self.assertEqual(ASSEMBLE.validate_cpm_metadata(tailed, tail_metadata, source)["workspaceEnd"], 0x206)
+        truncated = dict(metadata, imageEnd=0x103, imageSize=3)
+        with self.assertRaisesRegex(ValueError, "TOP"):
+            ASSEMBLE.validate_cpm_metadata(data[:3], truncated, source)
+
+    def test_cpm_metadata_rejects_malformed_and_coordinated_layout_changes(self):
+        source = "lxi sp,WS\njmp 0\nTOP:\nws equ TOP+128\nLOMEM equ ws+8"
+        self.succeeds(source, "318601 c30000")
+        data, metadata = self.image.read_bytes(), json.loads(self.metadata.read_text())
+        for key, value in (("schemaVersion", True), ("architecture", "z80"),
+                           ("origin", 0), ("origin", True), ("imageEnd", 0x105),
+                           ("imageSize", 3), ("initialSP", None), ("initialSP", True),
+                           ("symbols", {}), ("stackBytes", 127), ("workspaceBytes", True)):
+            with self.subTest(key=key, value=value), self.assertRaises(ValueError):
+                ASSEMBLE.validate_cpm_metadata(data, dict(metadata, **{key: value}), source)
+        for symbol in ("TOP", "WS", "LOMEM"):
+            changed = copy.deepcopy(metadata)
+            changed["symbols"][symbol] = None
+            with self.subTest(symbol=symbol), self.assertRaises(ValueError):
+                ASSEMBLE.validate_cpm_metadata(data, changed, source)
+        changed = copy.deepcopy(metadata)
+        changed["symbols"]["LOMEM"] += 1
+        changed["workspaceBytes"] += 1
+        with self.assertRaisesRegex(ValueError, "linker layout"):
+            ASSEMBLE.validate_cpm_metadata(data, changed, source)
+        changed = dict(metadata, origin=0, imageEnd=len(data))
+        with self.assertRaisesRegex(ValueError, "load at 0x100"):
+            ASSEMBLE.validate_cpm_metadata(data, changed, source)
+        for assembly in (source.replace("LOMEM equ ws+8", "LOMEM equ ws+9"),
+                         source.replace("ws equ TOP+128", "ws equ TOP+127"),
+                         source + "\nws equ TOP+128\nLOMEM equ ws+8\n", ""):
+            with self.subTest(assembly=assembly), self.assertRaises(ValueError):
+                ASSEMBLE.validate_cpm_metadata(data, metadata, assembly)
+        for encoded in ('{"schemaVersion":1,"schemaVersion":1}',
+                        '{"symbols":{"TOP":262,"TOP":262}}'):
+            with self.subTest(encoded=encoded), self.assertRaisesRegex(ValueError, "duplicate metadata"):
+                json.loads(encoded, object_pairs_hook=ASSEMBLE.unique_members)
+
+    def test_staged_cpm_assembly_preserves_previous_files_after_invalid_layout(self):
+        command = [sys.executable, ROOT / "scripts/assemble-8080.py", self.source,
+                   "--assembler", self.assembler, "--cpm-tpa-end", "0xe400",
+                   "-o", self.image, "-l", self.listing, "-m", self.metadata]
+        self.source.write_text("\torg 100h\nlxi sp,WS\njmp 0\nTOP:\nws equ TOP+128\nLOMEM equ ws+8\n")
+        result = subprocess.run(command, capture_output=True, text=True, timeout=15)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(self.image.read_bytes(), bytes.fromhex("318601 c30000"))
+        before = {path: path.read_bytes() for path in (self.image, self.listing, self.metadata)}
+        for source in ("\torg 100h\nnop\n", "\torg 100h\nlxi sp,TOP+127\njmp 0\nTOP:\nws equ TOP+127\nLOMEM equ ws+8\n",
+                       "\torg 100h\nlxi sp,WS\njmp 0\nTOP:\nws equ TOP+128\nLOMEM equ ws+60000\n"):
+            self.source.write_text(source)
+            result = subprocess.run(command, capture_output=True, text=True, timeout=15)
+            self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertIn("CP/M", result.stderr)
+            self.assertEqual({path: path.read_bytes() for path in before}, before)
+            self.assertEqual(self.source.read_text(), source)
 
     def test_metadata_rejects_non_address_symbols_before_opening_outputs(self):
         self.fails("db 1\nTOP equ -2147483647\nWS equ 2147483647\nLOMEM equ -2147483647",

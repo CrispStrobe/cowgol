@@ -1,9 +1,11 @@
 # Owned 8080 assembler
 
 `src/cowasm/arch8080.cow` contains the parser used by `cowasm8080`. It does
-not include the other architectures' `cowasm.coh` parser. This native pilot
-implements roadmap task A01; production CP/M builds still use zmac until
-the separate A02/A03 adoption and qualification tasks complete.
+not include the other architectures' `cowasm.coh` parser. A01 established
+the parser and raw-layout contract. The A02 implementation now selects it
+for native and portable 8080 CP/M compilation; Z80 continues through zmac.
+The [adoption scope](a02-adoption.md) separates this package work from later
+application-consumer migration and Z80 replacement.
 
 Build and exercise the actual source with a host C compiler:
 
@@ -115,13 +117,14 @@ signed equates cannot wrap the derived sizes. Missing symbols and their
 derived size fields are explicitly `null`, never fabricated zeroes. `stackBytes` is `WS-TOP`;
 `workspaceBytes` is `LOMEM-WS`.
 
-These are observed assembler facts, not a CP/M validity certificate. The
-A02 consumer must require the expected load address, complete live bytes
-through `TOP`, matching startup SP, the 128-byte stack, valid workspace and
-allocator headroom beneath its TPA limit. An image without these symbols
-can be a valid raw 8080 image and still be invalid for that Cowgol CP/M
-contract. The native staging driver checks raw-image/metadata consistency
-without silently removing the existing production CP/M checks.
+These are observed assembler facts; CP/M consumers additionally require
+the expected load address, complete live bytes through `TOP`, matching
+startup SP, the 128-byte stack, valid workspace and allocator headroom
+beneath the TPA limit. An image without these symbols can be a valid raw
+8080 image and still be invalid for the Cowgol CP/M contract.
+`assemble-8080.py --cpm-tpa-end 0xe400` activates this stricter validation
+before publication. The native CP/M driver and portable host enforce the
+same layout contract; the native build graph uses this protected wrapper.
 
 ## Native host compatibility
 
@@ -162,8 +165,10 @@ layout, and executes the result through real CP/M with independent
 console/file/completion expectations. The receipt records the assembler
 source/tree, executable hash, package identity, board pin and actual host.
 The routine C/C++ and CP/M WASM workflows run the corresponding gates.
-This guide does not claim that `cowasm8080` is already shipped in the WASM
-compiler package or selected by the native CP/M driver.
+The independent comparison explicitly selects packaged `zmac`, even though
+the public 8080 API now defaults to `cowasm8080`. The portable package gates
+separately exercise that default against native zmac references, including
+real page/worker execution and failed-run recovery.
 
 The [A01 qualification report](../reports/cowasm8080-20261130/README.md)
 records the tested public source, exact compiler/board identities, focused

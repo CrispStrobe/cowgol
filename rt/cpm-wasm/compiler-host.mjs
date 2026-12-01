@@ -8,12 +8,14 @@ import createZ80Backend from './cowbe-z80.mjs';
 import create8080Backend from './cowbe-8080.mjs';
 import createZ80Linker from './cowlink-ncpmz.mjs';
 import create8080Linker from './cowlink-ncpm.mjs';
-import createAssembler from './zmac.mjs';
+import create8080Assembler from './cowasm-8080.mjs';
+import createZmacAssembler from './zmac.mjs';
 
 const factories = new Map([
   ['cowfe-16bit', createFrontend], ['cowbe-z80', createZ80Backend],
   ['cowbe-8080', create8080Backend], ['cowlink-ncpmz', createZ80Linker],
-  ['cowlink-ncpm', create8080Linker], ['zmac', createAssembler],
+  ['cowlink-ncpm', create8080Linker], ['cowasm-8080', create8080Assembler],
+  ['zmac', createZmacAssembler],
 ]);
 const targets = new Map([
   ['cpmz80', { backend: 'cowbe-z80', linker: 'cowlink-ncpmz', runtime: 'cpmz', cpu: '-z' }],
@@ -123,7 +125,101 @@ function joinBytes(chunks, size) {
   return joined;
 }
 
-function validateCpm(com, assembly, listing, tpaEnd) {
+function parseAssemblerMetadata(bytes) {
+  const source = strictText.decode(bytes);
+  let position = 0;
+  const whitespace = () => { while (/[ \t\r\n]/.test(source[position] ?? '\0')) position++; };
+  function string() {
+    const start = position++;
+    while (position < source.length) {
+      const character = source[position++];
+      if (character === '"') return JSON.parse(source.slice(start, position));
+      if (character === '\\') position++;
+    }
+    throw new Error('unterminated assembler metadata string');
+  }
+  function value(depth) {
+    whitespace();
+    if (source[position] === '"') return string();
+    if (source[position] === '{') {
+      // The versioned interface has a root object and one symbols object.
+      // A bounded parser also rejects duplicate escaped keys before they can
+      // be discarded by JSON.parse, without accepting arrays or deep input.
+      if (depth > 1) throw new Error('unexpected nested assembler metadata');
+      position++;
+      const entries = [], keys = new Set();
+      whitespace();
+      if (source[position] !== '}') while (true) {
+        whitespace();
+        if (source[position] !== '"') throw new Error('invalid assembler metadata member');
+        const key = string();
+        if (keys.has(key)) throw new Error('duplicate assembler metadata member: ' + key);
+        keys.add(key);
+        whitespace();
+        if (source[position++] !== ':') throw new Error('invalid assembler metadata separator');
+        entries.push([key, value(depth + 1)]);
+        whitespace();
+        if (source[position] !== ',') break;
+        position++;
+      }
+      if (source[position++] !== '}') throw new Error('invalid assembler metadata object');
+      return Object.fromEntries(entries);
+    }
+    const token = /^(?:null|true|false|-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)/.exec(source.slice(position));
+    if (!token) throw new Error('invalid assembler metadata value');
+    position += token[0].length;
+    // Python's native validator requires JSON integers, not numeric floats.
+    if (/[.eE]/.test(token[0]) && !/^(?:true|false)$/.test(token[0])) {
+      throw new Error('assembler metadata numbers must be integer JSON tokens');
+    }
+    return JSON.parse(token[0]);
+  }
+  const metadata = value(0);
+  whitespace();
+  if (position !== source.length) throw new Error('trailing assembler metadata bytes');
+  return metadata;
+}
+
+function validateAssemblerMetadata(com, metadata) {
+  const exactKeys = (object, keys) => object !== null && typeof object === 'object' &&
+    !Array.isArray(object) && Object.keys(object).length === keys.length && keys.every(key => Object.hasOwn(object, key));
+  if (!exactKeys(metadata, ['schemaVersion', 'architecture', 'origin', 'imageEnd', 'imageSize',
+    'initialSP', 'symbols', 'stackBytes', 'workspaceBytes'])) {
+    throw new Error('incomplete or unexpected assembler metadata');
+  }
+  if (metadata.schemaVersion !== 1 || metadata.architecture !== 'i8080') {
+    throw new Error('unsupported assembler metadata');
+  }
+  for (const key of ['origin', 'imageEnd', 'imageSize']) {
+    integer(metadata[key], 'assembler metadata ' + key, 0, 65536);
+  }
+  if (metadata.imageSize !== com.length || metadata.origin > 65535 ||
+      metadata.imageEnd !== metadata.origin + com.length) {
+    throw new Error('image bytes do not match assembler bounds');
+  }
+  const initialSP = com.length >= 3 && com[0] === 0x31 ? com[1] + 256 * com[2] : null;
+  if (metadata.initialSP !== initialSP) throw new Error('metadata startup SP does not match image bytes');
+  if (!exactKeys(metadata.symbols, ['TOP', 'WS', 'LOMEM'])) {
+    throw new Error('metadata must describe TOP, WS and LOMEM explicitly');
+  }
+  for (const symbol of Object.values(metadata.symbols)) {
+    if (symbol !== null) integer(symbol, 'assembler layout symbol', 0, 65536);
+  }
+  for (const [key, first, last] of [['stackBytes', 'TOP', 'WS'], ['workspaceBytes', 'WS', 'LOMEM']]) {
+    const expected = metadata.symbols[first] === null || metadata.symbols[last] === null ? null :
+      metadata.symbols[last] - metadata.symbols[first];
+    if (metadata[key] !== expected) throw new Error('inconsistent assembler metadata ' + key);
+  }
+  return metadata;
+}
+
+function zmacTop(listing) {
+  const topMatches = [...listing.matchAll(/^top[ \t]+([0-9a-f]+)[ \t]*\r?$/gim)];
+  if (topMatches.length !== 1) throw new Error('cannot determine TOP from the zmac listing');
+  return Number.parseInt(topMatches[0][1], 16);
+}
+
+function validateCpm(com, assembly, top, tpaEnd) {
   if (!com.length || com.length > tpaEnd - 0x100) {
     throw new Error('CP/M COM image is empty or exceeds the transient program area');
   }
@@ -131,9 +227,6 @@ function validateCpm(com, assembly, listing, tpaEnd) {
   if (layout.length !== 1 || Number(layout[0][1]) !== 128) {
     throw new Error('CP/M linker did not emit the expected stack/workspace layout');
   }
-  const topMatches = [...listing.matchAll(/^top[ \t]+([0-9a-f]+)[ \t]*\r?$/gim)];
-  if (topMatches.length !== 1) throw new Error('cannot determine TOP from the zmac listing');
-  const top = Number.parseInt(topMatches[0][1], 16);
   if (!Number.isSafeInteger(top) || top < 0x103 || top > 0x100 + com.length) {
     throw new Error('CP/M TOP is outside the complete loaded image');
   }
@@ -148,10 +241,23 @@ function validateCpm(com, assembly, listing, tpaEnd) {
   return { loadAddress: 0x100, entryAddress: 0x100, stackBytes: 128, workspaceEnd, tpaEnd };
 }
 
+function validateOwnedCpm(com, assembly, metadata, tpaEnd) {
+  validateAssemblerMetadata(com, metadata);
+  if (metadata.origin !== 0x100) throw new Error('CP/M COM origin must be 0x100');
+  const memory = validateCpm(com, assembly, metadata.symbols.TOP, tpaEnd);
+  if (metadata.initialSP !== metadata.symbols.WS || metadata.stackBytes !== 128 ||
+      metadata.symbols.LOMEM !== memory.workspaceEnd) {
+    throw new Error('CP/M assembler metadata does not match linker stack/workspace layout');
+  }
+  return memory;
+}
+
 /**
  * Compile Cowgol source to a native CP/M COM using four isolated WASM stages.
  *
  * target: cpmz80 (default) or cpm8080. filename defaults to program.cow.
+ * assembler: cowasm8080 (cpm8080 default) or zmac (cpmz80 default and the
+ * explicit cpm8080 comparison choice). cowasm8080 cannot assemble cpmz80.
  * files: extra project files, keyed by canonical relative path; values are
  * strings or Uint8Arrays. The main filename must not also appear in files.
  * includeDirs: canonical relative project directories, searched in order.
@@ -167,7 +273,9 @@ function validateCpm(com, assembly, listing, tpaEnd) {
  *
  * All supplied inputs are snapshotted before asynchronous loading; loader
  * bytes are copied immediately on receipt. Each stage has fresh memory/MEMFS.
- * Returns {com: Uint8Array, assembly, listing, diagnostics, target, memory}.
+ * Returns {com: Uint8Array, assembly, listing, diagnostics, target, assembler,
+ * memory, layout}. layout is the validated owned-assembler metadata or null
+ * for zmac. listing is the owned listing file or zmac's listing stdout.
  * diagnostics holds {stage, status, stdout, stderr} records, including zmac's
  * listing stdout. Loader exceptions propagate; compiler failures carry stage,
  * status and bounded diagnostics. No Node process state is changed.
@@ -182,12 +290,16 @@ export async function compileCowgolCpm(source, options = {}) {
   }
   record(options, 'options');
   // Read and validate every caller-owned value before the first await.
-  const { target: targetOption, filename: filenameOption, files: filesOption,
+  const { target: targetOption, assembler: assemblerOption, filename: filenameOption, files: filesOption,
     includeDirs: includeDirsOption, tpaEnd: tpaEndOption, maxOutputBytes: outputLimitOption,
     maxArtifactBytes: artifactLimitOption, loadWasm, runtime: suppliedRuntime } = options;
   const target = targetOption === undefined ? 'cpmz80' : targetOption;
   if (typeof target !== 'string' || !targets.has(target)) throw new TypeError('unsupported CP/M target');
   const profile = targets.get(target);
+  const assembler = assemblerOption === undefined ? (target === 'cpm8080' ? 'cowasm8080' : 'zmac') : assemblerOption;
+  if (assembler !== 'zmac' && (assembler !== 'cowasm8080' || target !== 'cpm8080')) {
+    throw new TypeError('unsupported assembler for CP/M target ' + target);
+  }
   const filename = '/work/' + relativePath(filenameOption === undefined ? 'program.cow' : filenameOption, 'filename');
   const directory = filename.slice(0, filename.lastIndexOf('/'));
   const inputFiles = filesOption === undefined ? {} : record(filesOption, 'files');
@@ -338,14 +450,28 @@ export async function compileCowgolCpm(source, options = {}) {
   catch (error) {
     throw new CowgolCpmCompileError(profile.linker, 0, 'assembly is not valid UTF-8', allDiagnostics.slice(), error);
   }
-  result = await tool('zmac', ['-j', '-m', '-l', profile.cpu, '-o', '/out/program.cim', '/out/program.asm'],
-    result.files, ['/out/program.cim']);
+  if (assembler === 'cowasm8080') {
+    result = await tool('cowasm-8080', ['/out/program.asm', '-o', '/out/program.cim',
+      '-m', '/out/layout.json', '-l', '/out/program.lst'], result.files,
+    ['/out/program.cim', '/out/layout.json', '/out/program.lst']);
+  } else {
+    result = await tool('zmac', ['-j', '-m', '-l', profile.cpu, '-o', '/out/program.cim', '/out/program.asm'],
+      result.files, ['/out/program.cim']);
+  }
   const com = result.files.get('/out/program.cim');
-  const listing = result.stdout;
-  let memory;
-  try { memory = validateCpm(com, assembly, listing, tpaEnd); }
+  let memory, listing, layout = null;
+  try {
+    if (assembler === 'cowasm8080') {
+      layout = parseAssemblerMetadata(result.files.get('/out/layout.json'));
+      memory = validateOwnedCpm(com, assembly, layout, tpaEnd);
+      listing = strictText.decode(result.files.get('/out/program.lst'));
+    } else {
+      listing = result.stdout;
+      memory = validateCpm(com, assembly, zmacTop(listing), tpaEnd);
+    }
+  }
   catch (error) {
     throw new CowgolCpmCompileError('validate-cpm', 0, error.message, allDiagnostics.slice(), error);
   }
-  return { com, assembly, listing, diagnostics: allDiagnostics, target, memory };
+  return { com, assembly, listing, diagnostics: allDiagnostics, target, assembler, memory, layout };
 }

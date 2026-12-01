@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Native A01 pilot: the existing packaged compiler produces unchanged assembly;
-// the owned native assembler must reproduce its bytes and independent OS oracles.
+// Native owned assembler differential: the packaged compiler explicitly uses
+// retained zmac; native cowasm8080 must reproduce its bytes and independent OS oracles.
 import assert from 'node:assert/strict';
 import {readFile, writeFile, mkdir, mkdtemp, rm} from 'node:fs/promises';
 import {resolve, dirname, sep} from 'node:path';
@@ -123,8 +123,9 @@ try {
   for (const scenario of environment.manifest.cases) {
     assert.equal(await sha256(encoder.encode(scenario.source)), scenario.sourceSha256);
     const compiled = await environment.compile(scenario.source, {...environment.options,
-      target: 'cpm8080', filename: scenario.filename, files: {...scenario.files},
+      target: 'cpm8080', assembler: 'zmac', filename: scenario.filename, files: {...scenario.files},
       includeDirs: [...(scenario.includeDirs || [])]});
+    assert.equal(compiled.assembler, 'zmac');
     const source = resolve(temporary, `${scenario.id}.asm`);
     const image = resolve(temporary, `${scenario.id}.com`);
     const metadata = resolve(temporary, `${scenario.id}.json`);
@@ -180,7 +181,7 @@ try {
     await qualifyCpmHosted(cpm8080Assembler, 'cpm8080'),
     await qualifyCpmHosted(cpmz80Assembler, 'cpmz80'),
   ] : [];
-  const receipt = {schemaVersion: 1, scope: 'native cowasm8080 pilot; existing compiler package still uses zmac',
+  const receipt = {schemaVersion: 1, scope: 'native cowasm8080 differential against explicit packaged zmac reference',
     sourceCommit: command('git', ['rev-parse', 'HEAD'], {cwd: root}),
     sourceTree: command('git', ['rev-parse', 'HEAD^{tree}'], {cwd: root}),
     sourceDirty: !!command('git', ['status', '--porcelain', '--untracked-files=no'], {cwd: root}),

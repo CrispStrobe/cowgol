@@ -10,7 +10,8 @@ import json
 import subprocess
 
 
-TOOLS = ("cowfe-16bit", "cowbe-z80", "cowbe-8080", "cowlink-ncpmz", "cowlink-ncpm", "zmac")
+TOOLS = ("cowfe-16bit", "cowbe-z80", "cowbe-8080", "cowlink-ncpmz", "cowlink-ncpm",
+         "cowasm-8080", "zmac")
 DIRECTORIES = {"bootstrap", "build", "dist", "examples", "include", "rt",
                "scripts", "src", "tests", "third_party", "tools"}
 EXTRA_SOURCES = {"scripts/build-cpm-wasm-tools.py", "scripts/rebuild-cpm-wasm-inputs.py",
@@ -113,6 +114,9 @@ def inventory(manifest, runtime, *, source_root, expected_sources):
         if name in ("parser.c", "parser.h"):
             item["generatedFrom"] = source["third_party/zmac/zmac.y"]
             item["generator"] = "Bison; exact prepared parser and exception are retained"
+        if name == "cowasm-8080.c":
+            item["generatedFrom"] = source["src/cowasm/arch8080.cow"]
+            item["generator"] = "Cowgol native C-hosted compiler; exact generated C and source closure retained"
         prepared.append(item)
     payloads = []
     for name in sorted(payload):
@@ -157,6 +161,7 @@ def inventory(manifest, runtime, *, source_root, expected_sources):
         "sourceCommit": manifest["sourceCommit"],
         "sourceRepository": manifest["sourceRepository"],
         "compilerVersion": manifest["compilerVersion"],
+        "assemblerSelection": manifest["assemblerSelection"],
         "sdkNoticeReference": sdk_policy,
         "scope": "CP/M compiler payload, prepared sources and nested Cowgol runtime",
         "defaultPayloadPolicySatisfied": False,

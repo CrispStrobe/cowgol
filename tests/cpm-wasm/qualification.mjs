@@ -3,7 +3,7 @@
 const encoder = new TextEncoder();
 const decoder = new TextDecoder('utf-8', {fatal: true});
 export const TOOL_NAMES = Object.freeze([
-  'cowfe-16bit', 'cowbe-z80', 'cowbe-8080', 'cowlink-ncpmz', 'cowlink-ncpm', 'zmac',
+  'cowfe-16bit', 'cowbe-z80', 'cowbe-8080', 'cowlink-ncpmz', 'cowlink-ncpm', 'cowasm-8080', 'zmac',
 ]);
 
 export function check(condition, message) {
@@ -36,6 +36,9 @@ export async function loadEnvironment(config, readBytes = fetchBytes) {
   const bundleManifestBytes = await readBytes(at('manifest.json', config.bundleUrl));
   const bundle = JSON.parse(decoder.decode(bundleManifestBytes));
   check(bundle.schemaVersion === 1 && bundle.target === 'cowgol-cpm-wasm-tools', 'wrong compiler package');
+  check(JSON.stringify(bundle.tools) === JSON.stringify(TOOL_NAMES), 'wrong compiler/assembler tool set');
+  check(manifest.nativeAssemblerSelection?.cpm8080 === 'zmac' &&
+    manifest.nativeAssemblerSelection?.cpmz80 === 'zmac', 'native references must use the retained zmac assembler');
   check(bundle.sourceCommit === manifest.sourceCommit,
     'native reference and WASM package source commits differ');
   const payloads = Object.fromEntries(bundle.files.map(entry => [entry.path, entry]));
@@ -105,22 +108,39 @@ function requestOptions(environment, scenario, target) {
     files: {...scenario.files}, includeDirs: [...(scenario.includeDirs || [])]};
 }
 
-async function checkCompilation(environment, scenario, target, result) {
+async function checkCompilation(environment, scenario, target, result,
+  assembler = target === 'cpm8080' ? 'cowasm8080' : 'zmac') {
   const expected = scenario.native[target];
+  check(expected.assembler === 'zmac', 'native COM oracle must use the explicit zmac reference');
   const native = await environment.readReference(expected.path);
   await checkBytes(native, expected, `${target}/${scenario.id} native reference`);
   await checkBytes(result.com, expected, `${target}/${scenario.id} WASM compilation`);
   check(result.com.every((byte, index) => byte === native[index]), 'native/WASM COM bytes differ');
   check(result.target === target, 'compiler returned a different target');
+  check(result.assembler === assembler, 'compiler selected a different assembler');
   check(result.memory.loadAddress === 0x100 && result.memory.entryAddress === 0x100 &&
     result.memory.stackBytes === 128 && result.memory.tpaEnd === 0xe400 &&
     result.memory.workspaceEnd + 8 <= result.memory.tpaEnd, 'wrong COM layout metadata');
   check(result.diagnostics.length === 4 && result.diagnostics.every(item => item.status === 0),
     'all four compiler/assembler stages must succeed');
+  check(result.diagnostics.at(-1).stage === (assembler === 'cowasm8080' ? 'cowasm-8080' : 'zmac'),
+    'reported assembler does not match the actual successful stage');
+  if (assembler === 'cowasm8080') {
+    const layout = result.layout;
+    const initialSP = result.com[1] + 256 * result.com[2];
+    check(layout?.schemaVersion === 1 && layout.architecture === 'i8080' &&
+      layout.origin === 0x100 && layout.imageSize === result.com.length &&
+      layout.imageEnd === 0x100 + result.com.length && layout.initialSP === initialSP &&
+      layout.symbols.WS === initialSP && layout.symbols.TOP === initialSP - 128 &&
+      layout.symbols.LOMEM === result.memory.workspaceEnd && layout.stackBytes === 128 &&
+      layout.workspaceBytes === layout.symbols.LOMEM - layout.symbols.WS,
+    'owned assembler did not return byte-consistent explicit layout metadata');
+  } else check(result.layout === null, 'zmac must not manufacture owned-assembler metadata');
 }
 
-async function execute(environment, scenario, target, compiled, label = scenario.id) {
-  await checkCompilation(environment, scenario, target, compiled);
+async function execute(environment, scenario, target, compiled, label = scenario.id,
+  assembler = target === 'cpm8080' ? 'cowasm8080' : 'zmac') {
+  await checkCompilation(environment, scenario, target, compiled, assembler);
   const result = await environment.run(compiled.com, {...environment.boardOptions,
     argv: [...(scenario.argv || [])], stdin: scenario.stdin || '',
     files: Object.fromEntries(Object.entries(scenario.diskFiles || {}).map(([name, text]) =>
@@ -142,7 +162,8 @@ async function execute(environment, scenario, target, compiled, label = scenario
   }
   check(Number.isSafeInteger(result.steps) && result.steps > 0 && result.guestSteps > 0,
     `${target}/${label}: missing CPU execution evidence`);
-  return {id: label, target, nativeBytesEqual: true, comBytes: compiled.com.length,
+  return {id: label, target, assembler: compiled.assembler, layout: compiled.layout,
+    nativeBytesEqual: true, comBytes: compiled.com.length,
     comSha256: await sha256(compiled.com), memory: compiled.memory,
     stdout, stdoutSha256: await sha256(result.programStdout), diskSha256: await sha256(result.disk),
     steps: result.steps, guestSteps: result.guestSteps,
@@ -244,6 +265,14 @@ export async function qualify(environment) {
       check(await sha256(encoder.encode(scenario.source)) === scenario.sourceSha256, 'source digest mismatch');
       const compiled = await compile(scenario.source, requestOptions(environment, scenario, target));
       results.push(await execute(environment, scenario, target, compiled));
+      if (target === 'cpm8080' && scenario.id === 'disk-roundtrip') {
+        const reference = await compile(scenario.source,
+          {...requestOptions(environment, scenario, target), assembler: 'zmac'});
+        check(reference.com.length === compiled.com.length &&
+          reference.com.every((byte, index) => byte === compiled.com[index]),
+        'owned and explicit packaged zmac COM bytes differ');
+        results.push(await execute(environment, scenario, target, reference, 'explicit-zmac-reference', 'zmac'));
+      }
     }
     let failed = false;
     try {
@@ -258,6 +287,27 @@ export async function qualify(environment) {
     const scenario = manifest.cases.find(item => item.id === 'source-local-includes');
     const recovered = await compile(scenario.source, requestOptions(environment, scenario, target));
     results.push(await execute(environment, scenario, target, recovered, 'after-frontend-failure'));
+  }
+  let assemblerFailed = false;
+  try {
+    await compile('include "cowgol.coh"; @asm "mvi a,256";', {...environment.options, target: 'cpm8080'});
+  } catch (error) {
+    check(error.name === 'CowgolCpmCompileError' && error.stage === 'cowasm-8080' &&
+      Number.isInteger(error.status) && error.status !== 0 &&
+      error.diagnostics.some(item => /byte value out of range/.test(item.stdout + item.stderr)),
+    `owned assembler failure lost its located diagnostic/stage: ${error.stack || error}`);
+    assemblerFailed = true;
+  }
+  check(assemblerFailed, 'owned assembler accepted an out-of-range byte operand');
+  const assemblerRecovery = manifest.cases.find(item => item.id === 'source-local-includes');
+  results.push(await execute(environment, assemblerRecovery, 'cpm8080',
+    await compile(assemblerRecovery.source, requestOptions(environment, assemblerRecovery, 'cpm8080')),
+    'after-owned-assembler-failure'));
+  for (const assembler of ['cowasm8080', 'unavailable-assembler']) {
+    let rejected = false;
+    try { await compile('include "cowgol.coh";', {...environment.options, target: 'cpmz80', assembler}); }
+    catch (error) { check(error instanceof TypeError, 'unsupported assembler must fail as an API error'); rejected = true; }
+    check(rejected, 'unsupported target/assembler combination was accepted');
   }
   // Two independent requests use the same virtual filename, with distinct files.
   const pair = ['source-local-includes', 'ordered-includes'].map((id, index) =>
@@ -275,6 +325,7 @@ export async function qualify(environment) {
   const waiting = new Promise(resolve => { entered = resolve; });
   const gate = new Promise(resolve => { release = resolve; });
   const options = requestOptions(environment, scenario, 'cpmz80');
+  options.assembler = 'zmac';
   options.files['src/value.coh'] = encoder.encode(options.files['src/value.coh']);
   options.runtime = JSON.parse(JSON.stringify(options.runtime));
   let first = true;
@@ -288,6 +339,7 @@ export async function qualify(environment) {
   options.files['extras/value.coh'] = 'const VALUE := 17;\n';
   options.includeDirs.push('nonexistent');
   options.target = 'cpm8080';
+  options.assembler = 'cowasm8080';
   options.filename = '../invalid.cow';
   options.runtime.files = {};
   release();
@@ -296,8 +348,10 @@ export async function qualify(environment) {
     // Exercise the documented adjacent-asset fetch path in actual browsers.
     // Node intentionally supplies bytes because fetch(file:) is not supported.
     const ordinary = manifest.cases.find(item => item.id === 'embedded-console');
-    const compiled = await compile(ordinary.source, {target: 'cpmz80'});
-    results.push(await execute(environment, ordinary, 'cpmz80', compiled, 'default-browser-loading'));
+    for (const target of manifest.targets) {
+      const compiled = await compile(ordinary.source, {target});
+      results.push(await execute(environment, ordinary, target, compiled, 'default-browser-loading'));
+    }
   }
   return {schemaVersion: 1, sourceCommit: manifest.sourceCommit,
     sourceDirty: manifest.sourceDirty, boardCommit: manifest.board.commit,
@@ -305,6 +359,7 @@ export async function qualify(environment) {
     targets: manifest.targets, executions: results.length,
     ordinaryCases: manifest.cases.length * manifest.targets.length,
     expectedFrontendFailures: manifest.targets.length, concurrentRequests: 2,
+    expectedOwnedAssemblerFailures: 1, explicitZmacReferenceCases: 1, rejectedAssemblerChoices: 2,
     inputSnapshotPassed: true, defaultLoadingPassed: environment.defaultLoadingAvailable,
     biosVector, results};
 }

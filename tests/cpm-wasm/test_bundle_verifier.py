@@ -102,6 +102,22 @@ class PackageSourceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "prepared source set is incomplete"):
             VERIFY.verify(self.bundle, allow_dirty=True)
 
+    def test_owned_assembler_source_cannot_be_removed_from_prepared_inputs(self):
+        self.manifest["generatedInputs"] = [item for item in self.manifest["generatedInputs"]
+                                             if item["path"] != "cowasm-8080.c"]
+        self.edit_archive(lambda entries: entries.pop("cowgol-cpm-wasm-inputs/cowasm-8080.c"))
+        self.resign_component_records()
+        with self.assertRaisesRegex(ValueError, "prepared source set is incomplete"):
+            VERIFY.verify(self.bundle, allow_dirty=True)
+
+    def test_assembler_selection_cannot_be_reassigned_by_package_metadata(self):
+        self.manifest["assemblerSelection"]["cpm8080"]["default"] = "zmac"
+        self.manifest["assemblerSelection"]["cpm8080"]["defaultTool"] = "zmac"
+        self.manifest["componentManifest"]["assemblerSelection"] = self.manifest["assemblerSelection"]
+        self.save_manifest()
+        with self.assertRaisesRegex(ValueError, "wrong target assembler selection"):
+            VERIFY.verify(self.bundle, allow_dirty=True)
+
     def test_packaged_host_must_match_its_archived_source_even_after_resigning(self):
         path = self.bundle / "cowgol-cpm.mjs"
         path.write_bytes(path.read_bytes() + b"\n// Changed after source preparation.\n")
