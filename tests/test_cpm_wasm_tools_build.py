@@ -2,8 +2,10 @@
 """Exercise publication failures through the real CP/M compiler builder CLI."""
 import importlib.util
 import json
+import os
 from pathlib import Path
 import shlex
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -26,6 +28,32 @@ class CompilerPublicationTests(unittest.TestCase):
     def invoke(self, *args):
         return subprocess.run([sys.executable, SCRIPT, *map(str, args)], cwd=ROOT,
                               capture_output=True, text=True, timeout=40)
+
+    def test_source_snapshot_retains_the_build_profile_input_closure(self):
+        source = self.work / "sources"
+        for path in BUILDER.source_files():
+            target = source / path.relative_to(ROOT)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(path, target)
+        environment = dict(os.environ)
+        for name in ("COWGOL_BUILD_PROFILE", "COWGOL_BUILD_TARGETS", "COWGOL_CHECK_TARGETS"):
+            environment.pop(name, None)
+
+        def inspect():
+            return subprocess.run([sys.executable, "-c", "import config; assert config.build_profile == 'full'; print(len(config.NATIVE_TARGETS))"],
+                                  cwd=source, env=environment, capture_output=True, text=True, timeout=10)
+
+        result = inspect()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout, "16\n")
+        metadata = source / "native_targets.py"
+        previous = metadata.read_bytes()
+        metadata.unlink()
+        result = inspect()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("native_targets", result.stderr)
+        metadata.write_bytes(previous)
+        self.assertEqual(inspect().returncode, 0)
 
     def test_invalid_memory_bounds_reject_before_publication(self):
         for option, value in (("--memory-size", "65536"), ("--memory-size", "8388609"),

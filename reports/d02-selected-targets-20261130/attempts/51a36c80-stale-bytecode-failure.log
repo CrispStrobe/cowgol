@@ -1,0 +1,20 @@
+test_cpm_build_does_not_require_the_reference_executor (__main__.SelectedBuildTests.test_cpm_build_does_not_require_the_reference_executor) ... FAIL
+test_dos_production_linker_is_separate_from_reference_executor (__main__.SelectedBuildTests.test_dos_production_linker_is_separate_from_reference_executor) ... ok
+test_every_existing_native_profile_has_inputs_and_missing_tools_fail (__main__.SelectedBuildTests.test_every_existing_native_profile_has_inputs_and_missing_tools_fail) ... ok
+test_pdp11_build_and_check_without_production_retro_tools (__main__.SelectedBuildTests.test_pdp11_build_and_check_without_production_retro_tools) ... ok
+test_selected_c_host_honors_cc_with_no_gcc_command (__main__.SelectedBuildTests.test_selected_c_host_honors_cc_with_no_gcc_command) ... ok
+
+======================================================================
+FAIL: test_cpm_build_does_not_require_the_reference_executor (__main__.SelectedBuildTests.test_cpm_build_does_not_require_the_reference_executor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cowgol-d02-selected/tests/test_selected_build.py", line 141, in test_cpm_build_does_not_require_the_reference_executor
+    self.run_make(source, "cpm-stale-metadata-rejected", "target/ncpm", "target/ncpmz",
+  File "/tmp/cowgol-d02-selected/tests/test_selected_build.py", line 74, in run_make
+    self.assertNotEqual(result.returncode, 0, "missing selected input was accepted")
+AssertionError: 0 == 0 : missing selected input was accepted
+
+----------------------------------------------------------------------
+Ran 5 tests in 60.605s
+
+FAILED (failures=1)
