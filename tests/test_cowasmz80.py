@@ -335,12 +335,45 @@ class CowasmZ80Tests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual(self.image.read_bytes(), first)
 
+    def test_batch_promotions_do_not_mistake_stale_forward_labels_for_far_targets(self):
+        # 130 earlier JP promotions move this pass's PC by more than a signed
+        # displacement. The next forward label must still be one byte away.
+        padding = ("db " + ",".join(["0"] * 16) + "\n") * 16
+        for count in (129, 130, 200):
+            with self.subTest(far_branches=count):
+                target = 0x100 + 3 * count + 3 + 256
+                expected = (b"\xc3" + target.to_bytes(2, "little")) * count
+                expected += bytes.fromhex("200100") + bytes(256) + b"\xc9"
+                self.succeeds("jr far\n" * count + "jr nz,near\nnop\nnear:\n"
+                              + padding + "far: ret", expected)
+
+    def test_relaxation_preserves_mixed_current_forward_and_backward_expressions(self):
+        count = 130
+        padding = ("db " + ",".join(["0"] * 16) + "\n") * 16
+        prefix = "backward:\n" + "jr far\n" * count
+        # Forward/backward terms cancel, leaving $+3. Substituting only an
+        # earlier PC while keeping the expression's current $ would be wrong.
+        self.succeeds(prefix + "jr forward+($-backward)-(forward-backward)+3\n"
+                      + "nop\nforward:\n" + padding + "far: ret",
+                      bytes.fromhex("c38903") * count + bytes.fromhex("180100")
+                      + bytes(256) + b"\xc9")
+        # Here prefix growth really makes the expression's displacement far;
+        # the final JP targets 780 while the repeated branches target 906.
+        self.succeeds(prefix + "jr $+forward-backward-260\nnop\nforward:\n"
+                      + padding + "far: ret",
+                      bytes.fromhex("c38a03") * count + bytes.fromhex("c30c0300")
+                      + bytes(256) + b"\xc9")
+
     def test_promoted_branch_identity_survives_forward_conditional_layout(self):
-        # The equate chain enables NOP only after a pass where the far JR is
-        # already known to need promotion. A promotion must stay attached to
-        # that source instruction, not migrate onto the preceding short JR.
+        # Forward equates can change active source before branch widths settle.
         self.succeeds("if enabled\nnop\nendif\njr near\nnear: jr far\nds 128\n"
                       "far: ret\nenabled equ gate\ngate equ 1",
+                      bytes.fromhex("00 1800 c38601") + bytes(128) + b"\xc9")
+        # Here the committed far-JR promotion itself enables a preceding NOP.
+        # Its cache entry must remain on that source instruction, not migrate
+        # onto the short JR as conditional assembly changes its address.
+        self.succeeds("if far-start-132\nnop\nendif\nstart:\njr near\n"
+                      "near: jr far\nds 128\nfar: ret",
                       bytes.fromhex("00 1800 c38601") + bytes(128) + b"\xc9")
 
     def test_ranges_use_converged_layout_after_forward_conditional_shrinks(self):

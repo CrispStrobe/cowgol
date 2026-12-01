@@ -263,6 +263,15 @@ export async function qualifyBiosVector(run, boardOptions) {
  */
 export async function qualifyZ80Assembler({z80Assembler}) {
   const hex = source => Uint8Array.from(source.replace(/\s/g, '').match(/../g), value => parseInt(value, 16));
+  // These addresses follow from 129/130 three-byte JP instructions, a short
+  // JR over one NOP, and 256 explicitly initialized bytes. No oracle supplies
+  // them. Mixed-generation PC/forward-label values must not grow the near JR.
+  const growthCases = [
+    {id: 'forward-pc-growth-129', count: 129, far: 0x386},
+    {id: 'forward-pc-growth-130', count: 130, far: 0x389},
+    {id: 'mixed-forward-current-pc', count: 130, far: 0x389, mixed: true},
+  ];
+  const initializedPadding = Array(16).fill('db ' + Array(16).fill('0').join(',')).join('\n');
   const successes = [
     {id: 'indexed-prefixes', source: 'ld ix,1234h\nld iy,5678h\nld h,(ix-128)\nld (iy+127),l\n' +
       'bit 7,(ix-1)\nres 0,(iy+1)\nadc hl,de\nldir',
@@ -279,6 +288,15 @@ export async function qualifyZ80Assembler({z80Assembler}) {
       'mvi m,255\n__value: db 0\n__end: ret', expected: hex('3e2a 320701 36ff 00 c9')},
     {id: 'quoted-defm', source: `defm "Ab$'c""D",0\ndefm 'E"f''G',255`,
       expected: hex('4162242763224400 4522662747ff')},
+    ...growthCases.map(({id, count, far, mixed}) => ({id,
+      source: 'back_anchor:\n' + 'jr far_target\n'.repeat(count) +
+        'jr ' + (mixed ? '$+3+near_target-back_anchor-(near_target-back_anchor)' : 'near_target') +
+        '\nnop\nnear_target:\n' + initializedPadding + '\nfar_target: ret',
+      expected: Uint8Array.from([
+        ...Array.from({length: count}, () => [0xc3, far & 255, far >>> 8]).flat(),
+        0x18, 1, 0, ...new Uint8Array(256), 0xc9,
+      ]),
+    })),
   ];
   const failures = [
     {id: 'byte-range', source: 'ld a,256', diagnostic: 'out of range'},

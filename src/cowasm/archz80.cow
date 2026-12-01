@@ -40,6 +40,9 @@ var emitting: uint8 := 0;
 # Operand values may reference previous-pass labels until layout converges.
 # A separate dry validation pass checks their final ranges before any output.
 var validating: uint8 := 0;
+# Discover branch promotions only against an unchanged layout. New records
+# take effect in the following pass, so a scan never mixes address generations.
+var discoveringPromotions: uint8 := 0;
 var initialBytes: uint8[3];
 var programCounterSet: uint8;
 var currentInsn: [Symbol];
@@ -1341,7 +1344,11 @@ sub JumpCb implements SymbolCallback is
             if validating != 0 then
                 SimpleError("DJNZ displacement out of range (-128..127); far expansion is not supported");
             end if;
-        elseif promoted == 0 then Promote(); promoted := 1;
+        elseif promoted == 0 then
+            if discoveringPromotions != 0 then Promote();
+            elseif validating != 0 then
+                SimpleError("JR displacement changed after relaxation");
+            end if;
         end if;
     end if;
     if (instruction != 0x10) and (promoted != 0) then
@@ -1863,7 +1870,12 @@ loop
     pass := pass + 1;
     Pass();
     CheckSetConvergence();
-    if (pass >= 2) and (labelsChanged == 0) then break; end if;
+    if discoveringPromotions != 0 then
+        discoveringPromotions := 0;
+        if labelsChanged == 0 then break; end if;
+    elseif (pass >= 2) and (labelsChanged == 0) then
+        discoveringPromotions := 1;
+    end if;
     if pass >= 32 then
         # Unknown layout expressions request another pass. A missing symbol
         # is still an undefined use, whereas defined but cyclic expressions

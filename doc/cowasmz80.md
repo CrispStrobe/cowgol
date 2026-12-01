@@ -91,8 +91,13 @@ JR starts short and promotes to the equivalent JP when its signed displacement
 from the instruction end cannot fit. A promotion is retained by source
 position, independent of changing addresses or conditional-assembly choices.
 Forward and cascading promotions participate in the bounded fixed-point
-passes. Successful assembly must converge before any binary/listing output is
-opened; nonconvergent source fails after 32 passes.
+passes. Ordinary passes emit only previously committed branch widths. Once
+that layout is unchanged, a separate scan discovers new promotions while still
+emitting the same widths; those promotions take effect in the following pass.
+This keeps forward targets, current addresses and expression terms in one
+consistent layout, including large batches of earlier branch promotions.
+Successful assembly must converge before any binary/listing output is opened;
+nonconvergent source fails after 32 passes, including promotion scans.
 
 A separate dry validation pass checks final operand ranges after convergence.
 Provisional forward values cannot prematurely reject an otherwise valid

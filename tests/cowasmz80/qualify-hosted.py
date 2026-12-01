@@ -2,7 +2,7 @@
 """Measure and execute the owned Z80 assembler on both native CP/M hosts.
 
 This gate builds the same archz80.cow source for 8080 and Z80 guests, checks
-its actual static image/workspace capacity, and executes six independently
+its actual static image/workspace capacity, and executes seven independently
 specified finite assembler cases on each guest. The optional native cpmemu
 loads a COM directly and emulates BDOS against host files; this is explicitly
 not a real CCP/OS disk-boot or physical-hardware qualification.
@@ -128,9 +128,16 @@ FALSE_ASSERTIONS = {
     "false-assert-equality": "org 100h\nassert __value == -1\n__value equ 4294967295\nend\n",
     "false-assert-ordering": "org 100h\nassert __value <= -1\n__value equ 4294967295\nend\n",
 }
+BATCH_PROMOTION_SOURCE = ("org 100h\n" + "jr far\n" * 130
+                          + "jr nz,near\nnop\nnear:\n"
+                          + ("db " + ",".join(["0"] * 16) + "\n") * 16
+                          + "far: ret\nend\n")
+# 130 JP instructions target 0389h. The following conditional JR stays short
+# with displacement +1, followed by NOP, 256 initialized bytes and RET.
+BATCH_PROMOTION_BYTES = bytes.fromhex("c38903") * 130 + bytes.fromhex("200100") + bytes(256) + b"\xc9"
 LIMITATIONS = [
     "Execution uses optional native cpmemu with direct COM loading and host-backed BDOS, not real CCP/OS disk boot.",
-    "Only the six finite assembler inputs per guest host are executed; unrestricted self-assembly or corpus-sized inputs are not qualified.",
+    "Only the seven finite assembler inputs per guest host are executed; unrestricted self-assembly or corpus-sized inputs are not qualified.",
     "Measured guest images are qualification artifacts, not new default build exports.",
 ]
 
@@ -462,6 +469,20 @@ def qualify_host(gate, tools, owned, host, runtime, backend, linker, retro):
 
         for name, source in FALSE_ASSERTIONS.items():
             gate.case(row, name, work, source, false_assertion_case)
+
+        def batch_promotion_case(case_dir, record):
+            completed(execute(case_dir, "batch-forward-relaxation"))
+            emitted = expected_file(case_dir / "output.bin", BATCH_PROMOTION_BYTES)
+            metadata = metadata_file(case_dir / "layout.jsn", {
+                "schemaVersion": 1, "architecture": "z80", "origin": 256,
+                "imageEnd": 906, "imageSize": 650, "initialSP": None,
+                "symbols": {"TOP": None, "WS": None, "LOMEM": None},
+                "stackBytes": None, "workspaceBytes": None,
+            })
+            record.update({"completed": True, "expectedImageHex": BATCH_PROMOTION_BYTES.hex(),
+                           "fileBytes": len(emitted), "metadata": metadata})
+
+        gate.case(row, "batch-forward-relaxation", work, BATCH_PROMOTION_SOURCE, batch_promotion_case)
         row["status"] = "passed"
     except Exception as error:
         row["status"] = "failed"
