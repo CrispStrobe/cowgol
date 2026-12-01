@@ -1,0 +1,21 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+{
+  "browser": "webkit",
+  "version": "26.5",
+  "page": {
+    "profileCases": 9,
+    "rejectedConfigurations": 17,
+    "snapshottedInputs": 7,
+    "includeFailureAndRecovery": true,
+    "compileFailureAndRecovery": true,
+    "legacyCompatible": true
+  },
+  "worker": {
+    "profileCases": 9,
+    "rejectedConfigurations": 17,
+    "snapshottedInputs": 7,
+    "includeFailureAndRecovery": true,
+    "compileFailureAndRecovery": true,
+    "legacyCompatible": true
+  }
+}

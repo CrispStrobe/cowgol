@@ -6,14 +6,14 @@ The [implementation roadmap](doc/wasm-portability-roadmap.md) supplies each
 task's owner/scope, prerequisites, exact code entry points and definition of
 done. Read its shared handoff and qualification requirements before starting.
 
-The planning baseline had Cowgol `main` and `master` at
-`afec6f7bf131691471fc5cc7523dd03a577d62b3`. Execution began from `main`
-`5b250ab9897d8f7a64826d6c5238e4e8afc2e3e7`, including merged PR #21;
-the existing default branch `master` still pointed to the earlier baseline.
-During the continuation, `master` was fast-forwarded to the qualified P01
-revision; both `main` and `master` now point to
-`f80ef483210a4f40050042e96f00b7048c9fc2f5` at the recorded checkpoint.
-Recheck remote heads and open PRs before edits; preserve later changes.
+The planning baseline was `afec6f7b`; execution began after PR #21.
+At the 1 December continuation, P01, P03, A01 and P04 are integrated on
+`main` at `0dcbb389a15ec14146e4f5c5c7c6e23d85f651ae`; default `master`
+remains at qualified P01 `f80ef483`. The
+[current reconciliation and repair report](reports/plan-progress-20261201/README.md)
+records all 97 inspected branches, current source identities and new D02/D03
+integration fixes. Recheck remote heads and open PRs before edits; preserve
+later changes. These are checkpoints, not permanent ref-update leases.
 Target contracts remain in
 [the catalog](doc/brickwright-targets.json), with the evidence policy in
 [qualification.md](doc/qualification.md).
@@ -41,9 +41,10 @@ qualified replacements; a documented retention decision remains possible.
 
 The first implementation sequence was **P01** (corrected BIOS in routine CI)
 and **A01** (owned 8080 assembler correctness), with **D01**, **D02** inventory
-and **P03** proceeding independently. P01 is complete; use the current
-checkpoint below before starting further work. Every other task remains **OPEN** or **IN
-PROGRESS** until its own implementation, integration and exact acceptance
+and **P03** proceeding independently. P01, P03, A01 and P04 are complete for
+their scoped contracts; use the current checkpoint before starting further
+work. Other tasks remain **OPEN** or **IN PROGRESS** until their own
+implementation, integration and exact acceptance
 evidence are recorded. W1-W4 below are historical completed work, not new
 open tasks.
 
@@ -77,11 +78,28 @@ P01, P03, A01 and P04 are integrated on main at `0dcbb389a15ec14146e4f5c5c7c6e23
 jobs are not passed checks, and the remaining roadmap is not complete. Keep A02/A03 and P02
 behind their stated package/consumer prerequisites; D03 consumes the exact
 D01 disposition instead of inferring permission from the repository license.
-PR #24 must target main only after P03 integrates; PR #30 must target main
-only after D01 integrates. Neither stacked PR may be merged into its temporary
-task base. C01 produces C, and D03's current default-payload policy result
+PR #24 is already integrated after P03. PR #30 must target main only after
+D01 integrates; never merge it into the temporary D01 task base. C01 produces C, and D03's current default-payload policy result
 remains false; neither increment completes the downstream browser target or
 consumer-adoption tasks.
+
+## 1 December follow-up repair checkpoint
+
+The existing D01 and C01 branches now preserve main through P04 at published
+`2aaa4857` and `2b7f4efb`. D03 reconciles that D01 at `5b3b9583`, then repairs
+P03 comparison controls for the stronger trusted-source checks at `524f042d`.
+D02 `4c403eae` fixes a reproduced missing `src/toolchains.py` content dependency:
+an invalid same-size/timestamp-preserved edit previously returned a stale
+successful build, even after graph deletion because Python bytecode was stale.
+The real regression now requires rejection, output preservation and recovery.
+
+Fresh C01 package qualification passes Node 24 and all three Linux browser
+page/worker engines, native C byte equality and independent execution/link
+oracles. D01's combined byte-preservation and host controls also pass. See the
+[full report and raw evidence](reports/plan-progress-20261201/README.md).
+The new implementation heads require their own current hosted gates; earlier
+green jobs remain historical. None of these reconciliation checkpoints alone
+closes D02/D03's later distribution increments or downstream package adoption.
 
 ## Task index
 
@@ -97,9 +115,9 @@ target IDs proposed in a card do not exist until implemented.
 | [D03](doc/wasm-portability-roadmap.md#d03) | Per-payload license/source manifests and reconstruction | CP/M increment in PR #30 depends on D01 integration; other package closures remain |
 | [P01](doc/wasm-portability-roadmap.md#p01) | Qualify the repaired CP/M BIOS in routine package CI | COMPLETE through PR #22; preserve the qualified pin and regressions |
 | [P02](doc/wasm-portability-roadmap.md#p02) | Adopt the shared CP/M package in actual Brickwright workers/assets | P01; D01/D03 package disposition |
-| [P03](doc/wasm-portability-roadmap.md#p03) | Stable original-source compiler generation across clean hosts | Implementation in PR #23; current-head comparison gate; retain separate prepared-source proof |
-| [P04](doc/wasm-portability-roadmap.md#p04) | Application-WASM output bounds, worker cancellation/recovery | Implementation in PR #25; current-head portability gates and integration remain |
-| [A01](doc/wasm-portability-roadmap.md#a01) | Repair cowasm8080 operands/ranges and layout interface | Native pilot and diagnostic repair in PR #24; P03 integration and current-head gates remain |
+| [P03](doc/wasm-portability-roadmap.md#p03) | Stable original-source compiler generation across clean hosts | COMPLETE through PR #23; preserve original-source comparison and separate prepared-source proof |
+| [P04](doc/wasm-portability-roadmap.md#p04) | Application-WASM output bounds, worker cancellation/recovery | COMPLETE through PR #25; preserve resource and lifecycle gates |
+| [A01](doc/wasm-portability-roadmap.md#a01) | Repair cowasm8080 operands/ranges and layout interface | COMPLETE scoped A01 through PR #24; production adoption remains A02/A03 |
 | [A02](doc/wasm-portability-roadmap.md#a02) | Adopt cowasm8080 in native and WASM CP/M consumers | A01, D03; P02 consumer integration |
 | [A03](doc/wasm-portability-roadmap.md#a03) | Implement/adopt required Z80 assembly and retire mandatory zmac | A01/A02; migrate every invocation first |
 | [X01](doc/wasm-portability-roadmap.md#x01) | Produce validated DOS MZ using owned/permissive assembly/linking | Prototype ready; D03 for product package |

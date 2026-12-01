@@ -207,7 +207,7 @@
     },
     {
       "number": 26,
-      "observedHead": "e46a3aae46271d3fa1dd9c87ec3bd307ba0c6aa6",
+      "observedHead": "4c403eaee390126a11cc01304dc3cb5de534e6eb",
       "requiredWorkflows": [
         ".github/workflows/core-build.yml",
         ".github/workflows/ccpp.yml",
@@ -227,47 +227,52 @@
       "fullTierRequired": true,
       "dependencies": [],
       "qualifiedLocalProducer": "a2d4fed2771115d01621e8d6fa7a3f41a16b629d",
-      "reconciledTree": "dd21a28edd5c39080edd04dfa41be2c0cde18cfc"
+      "reconciledTree": "24ba193d95bb4ca1193e7f12a5dbc3f203dd7c1e"
     },
     {
       "number": 27,
-      "observedHead": "18c4e6f4b8bd52cbcc24ad65e0e3496cb980a426",
+      "observedHead": "2aaa48573fb76552bf27cb76322318939264f6f7",
       "requiredWorkflows": [
         ".github/workflows/ccpp.yml",
         ".github/workflows/brickwright.yml",
         ".github/workflows/wasm-cpm-board.yml",
         ".github/workflows/cpmemu-wasm.yml",
-        ".github/workflows/wasm-application-host.yml"
+        ".github/workflows/wasm-application-host.yml",
+        ".github/workflows/source-reproducibility.yml"
       ],
-      "minimumJobs": 23,
+      "minimumJobs": 26,
       "fullTierRequired": false,
-      "dependencies": []
+      "dependencies": [],
+      "reconciledTree": "0b59ed48ca659ea01d331d3174fedb767d4a3aa2"
     },
     {
       "number": 29,
-      "observedHead": "2af24ecea192dc5bc05b613f3845e29aa72d25c7",
+      "observedHead": "2b7f4efbcf1d689995dfc87375efb69feb3bbed8",
       "requiredWorkflows": [
         ".github/workflows/ccpp.yml",
         ".github/workflows/brickwright.yml",
         ".github/workflows/wasm-cpm-board.yml",
         ".github/workflows/wasm-application-host.yml",
-        ".github/workflows/wasm-cgen-profiles.yml"
+        ".github/workflows/wasm-cgen-profiles.yml",
+        ".github/workflows/source-reproducibility.yml"
       ],
-      "minimumJobs": 23,
+      "minimumJobs": 26,
       "fullTierRequired": false,
       "dependencies": [],
       "qualifiedLocalProducer": "b177e3f33e7a3f8d7ee46b8bdc1cfcc579e73a97",
-      "scope": "C01 host/embedded-console API increment; broader D03 disposition remains open"
+      "scope": "C01 host/embedded-console API increment; broader D03 disposition remains open",
+      "reconciledTree": "d5b4286b8a7427c261ba1bb453d52f6cac931977"
     },
     {
       "number": 30,
-      "observedHead": "b6c621836b4a5f9c8696dd45f9109ef59027af61",
+      "observedHead": "524f042d3cb3af4f3f2fb81db9370954a6316488",
       "requiredWorkflows": [
         ".github/workflows/ccpp.yml",
         ".github/workflows/brickwright.yml",
-        ".github/workflows/wasm-cpm-board.yml"
+        ".github/workflows/wasm-cpm-board.yml",
+        ".github/workflows/source-reproducibility.yml"
       ],
-      "minimumJobs": 9,
+      "minimumJobs": 12,
       "fullTierRequired": false,
       "dependencies": [
         27
@@ -275,7 +280,8 @@
       "temporaryBase": "work/d01-zmac-provenance-20261130",
       "requiredFinalBase": "main",
       "qualifiedLocalProducer": "30bad5b222092e6d46afe4a2ccf96f220be59e6b",
-      "scope": "D03 CP/M component/source verification increment; does not clear default payload licensing"
+      "scope": "D03 CP/M component/source verification increment; does not clear default payload licensing",
+      "reconciledTree": "2d05a047ea0aa4ad55f7cce1324867ea07a3704b"
     },
     {
       "number": 28,

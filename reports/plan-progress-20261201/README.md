@@ -1,0 +1,105 @@
+# Roadmap reconciliation and repairs, 1 December 2026
+
+This continues the existing scoped PRs after reading `PLAN.md`, the task
+cards and their qualification requirements. The [branch inventory](remote-start.json)
+records all 97 remote branches. P01, P03, A01 and P04 were already integrated
+on `main` at `0dcbb389a15ec14146e4f5c5c7c6e23d85f651ae`; the default
+`master` still pointed to qualified P01 `f80ef483`. Historical experiment and
+supplementary preview branches were retained without treating them as new
+implementation or integration candidates.
+
+## Saved implementation checkpoints
+
+| Work | Published revision | Result and current scope |
+| --- | --- | --- |
+| D01 / PR #27 | `2aaa48573fb76552bf27cb76322318939264f6f7` | Normal merge with qualified P03/A01/P04 main. The sole conflict retains both the four trusted-notice byte rules and the two application-helper byte rules. |
+| C01 / PR #29 | `2b7f4efbcf1d689995dfc87375efb69feb3bbed8` | Normal main reconciliation. The original C-profile implementation needed no further production repair. Fresh native/Node/three-browser qualification is recorded below. |
+| D03 / PR #30 | `5b3b9583cbb39923c9dff350da3ee1af6925cfa6`, then `524f042d3cb3af4f3f2fb81db9370954a6316488` | Reconciles D01 and main, then repairs two original-source comparison controls to respect the stronger trusted-source verifier. Still stacked on D01 until its qualified integration. |
+| D02 / PR #26 | `4c403eaee390126a11cc01304dc3cb5de534e6eb` | Repairs a newly reproduced stale graph and bytecode defect for `src/toolchains.py`; extends real selected-build rejection, artifact-preservation and recovery coverage. |
+
+All original branch histories are preserved. Remote publication used the Git
+data API with expected-head, non-forced ref updates. Locally created commits
+and their API-published equivalents have identical trees and ordered parents;
+the API supplies different commit metadata. Receipts identify which identity
+was actually used by each build.
+
+### D02: native toolchain source must invalidate both caches
+
+The build graph fingerprint included `build.py`, the `build/` modules,
+`config.py` and `native_targets.py`, but omitted `src/toolchains.py`.
+A real `target/nncgen` witness built six images, changed its runtime from
+`rt/cgen` to invalid `rt/zgen` while preserving file size and timestamp, and
+incorrectly returned success with “no work to do.” Removing the Ninja graph
+and target index still reused the stale Python bytecode and returned success.
+
+The repair adds that imported module to the content fingerprint. The actual
+selected-build test now requires the changed declaration to fail, requires
+every existing image to retain its digest, restores the original source and
+requires successful recovery. The focused witness fails before and passes
+after the repair. Current-head complete selected/core and hosted qualification
+remain required; the older successful jobs do not qualify the new source.
+
+### D03: preserve rejection at the correct verification boundary
+
+The fresh merged CP/M package passed all sixteen D03 corruption controls,
+but two inherited P03 comparison controls failed during setup. They assumed
+that a forged original-source record remained individually valid, and that
+changing generated C required only outer digest updates. D03 correctly rejects
+the former against trusted source and the latter against its complete component
+inventory before P03 reaches a comparison.
+
+The repaired controls retain both guarantees. A fully rehashed forged source
+must fail with the trusted-source mismatch. A generated-C mutation updates all
+component records, must pass individual package validation, and must still fail
+the independent-build comparison. No package verifier, source requirement,
+byte-equality assertion or production exception was weakened.
+
+## Local reconciliation evidence
+
+### D01
+
+[Source identities and exact results](d01/qualification.json) retain six
+publication-failure tests, 39 compiler/real-board host tests, four BIOS tests,
+58 application host/worker tests and eight package corruption controls.
+The package corruption controls used the genuine archived D03 producer,
+not a newly produced D01 package. The fresh `core.autocrlf=true` clone preserves
+all six protected files exactly; this was a Linux Git behavior check, not a
+Windows runtime claim. The first missing-board-input attempt is retained
+separately from the successful pinned run.
+
+### C01
+
+The [C01 report](c01/README.md) and [receipt](c01/qualification.json) bind a
+fresh Emscripten 3.1.64 package to public producer `2b7f4efb` and its clean tree.
+Fifty-one supporting host, artifact, catalog and evidence regressions pass.
+Node 24.22.3 and Chromium 151, Firefox 153 and WebKit 26.5 on Linux each pass
+the same page/main-thread and worker scenarios: nine profiles, seventeen
+configuration rejection controls, seven input-mutation controls and fresh
+recovery. Every browser's C output equals Node's byte for byte.
+
+All nine C outputs match the native driver; eight execute against independent
+oracles and the missing-callback link is rejected. Legacy raw-C compilation
+and both legacy program executions remain successful. This is portable C
+generation, not a completed browser firmware or native Windows executable
+claim. Local Chromium extraction and WebKit library prerequisites were repaired
+without changing assertions; original failed-launch logs are retained.
+
+## Integration requirements
+
+Current-head hosted jobs and exact prospective trees remain authoritative.
+The source-reproducibility workflow is now applicable to the reconciled D01,
+C01 and D03 work as well as D02. Keep D02's complete target gates and its two
+isolation jobs. Keep C01's seven-job same-package matrix and both CP/M and
+application host matrices when their paths are selected.
+
+Integrate only after the actual current gates pass. D03 must target `main`
+after D01 lands; never merge it into the temporary D01 branch. Reconcile any
+newer main normally and qualify the resulting exact tree. Complete main/master
+synchronization with a checked fast-forward. Record completed integrations and
+remaining gates here and in `PLAN.md`; queued or skipped jobs are not passed
+qualification.
+
+D01's earlier-contributor authority, linked SDK attribution and the broader
+D03 payload closure remain explicit limits. D02's optional reference acquisition
+and distribution, P02 consumer adoption, A02/A03 assembler adoption, and the
+remaining target packages retain their own task contracts.

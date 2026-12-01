@@ -223,3 +223,12 @@ P03/PR23 and A01/PR24 have integrated normally with 38 and 45 actual successful 
 ## P04 integration and D02 reconciliation (1 December 2026)
 
 P04 merged at `0dcbb389a15ec14146e4f5c5c7c6e23d85f651ae` after 45 actual successful jobs on the exact prospective tree. D02 now includes that main at `e46a3aae`; its prior repair is retained and a fresh 47-job gate is pending. See [P04 integration receipts](p04-integration-20261201.json). The remaining D01/C01/D03 branches still require reconciliation. Post-merge checks are separate from pre-merge qualification.
+
+## Further reconciliation and repaired integration controls (1 December 2026)
+
+The [new progress report](../plan-progress-20261201/README.md) records normal
+D01/C01/D03 branch reconciliations, the newly reproduced D02 toolchain-source
+cache defect and its repair, and D03/P03 comparison-test reconciliation.
+Fresh local C01 native/Node/three-browser evidence is source-bound; new
+current-head hosted checks remain mandatory. Older snapshots above retain
+their historical status rather than being relabeled as current results.

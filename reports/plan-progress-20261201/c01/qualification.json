@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 1,
+  "repository": "CrispStrobe/cowgol",
+  "sourceCommit": "2b7f4efbcf1d689995dfc87375efb69feb3bbed8",
+  "sourceTree": "d5b4286b8a7427c261ba1bb453d52f6cac931977",
+  "sourceClean": true,
+  "platform": {
+    "os": "Linux",
+    "architecture": "x86_64",
+    "node": "v24.22.3",
+    "cc": "cc (Debian 14.2.0-19) 14.2.0",
+    "emcc": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.64 (a1fe3902bf73a3802eae0357d273d0e37ea79898)"
+  },
+  "nativeSupportingTests": [
+    {
+      "command": "python3 tests/brickwright-wasm/test_compiler_profile_verifier.py -v",
+      "passed": 4
+    },
+    {
+      "command": "python3 tests/test_artifact_contract.py -v",
+      "passed": 13
+    },
+    {
+      "command": "python3 tests/test_platform_catalog.py -v",
+      "passed": 3
+    },
+    {
+      "command": "python3 -m unittest discover -s tests -p test_brickwright.py -v",
+      "passed": 23
+    },
+    {
+      "command": "python3 -m unittest discover -s tests -p test_brickwright_build.py -v",
+      "passed": 6
+    },
+    {
+      "command": "python3 tests/test_qualification_requirements.py -v",
+      "passed": 2
+    }
+  ],
+  "freshPackage": {
+    "producer": "2b7f4efbcf1d689995dfc87375efb69feb3bbed8",
+    "manifestSha256": "c335d08614233dd1725b986ee86477c44f6a43bc25d202488afe3d3fc21effb3"
+  },
+  "node24": {
+    "node": "v24.22.3",
+    "platform": "linux",
+    "architecture": "x64",
+    "main": {
+      "profileCases": 9,
+      "rejectedConfigurations": 17,
+      "snapshottedInputs": 7,
+      "includeFailureAndRecovery": true,
+      "compileFailureAndRecovery": true,
+      "legacyCompatible": true
+    },
+    "worker": {
+      "profileCases": 9,
+      "rejectedConfigurations": 17,
+      "snapshottedInputs": 7,
+      "includeFailureAndRecovery": true,
+      "compileFailureAndRecovery": true,
+      "legacyCompatible": true
+    }
+  },
+  "nativeParity": {
+    "nativeParity": 9,
+    "executed": [
+      "host-arithmetic",
+      "host-allocator",
+      "host-args-input",
+      "source-include-first",
+      "user-include-order",
+      "console",
+      "host-callbacks",
+      "host-entry"
+    ],
+    "rejectedLink": [
+      "missing-callback"
+    ]
+  },
+  "browsers": {
+    "chromium": {
+      "browser": "chromium",
+      "version": "151.0.7922.34",
+      "page": {
+        "profileCases": 9,
+        "rejectedConfigurations": 17,
+        "snapshottedInputs": 7,
+        "includeFailureAndRecovery": true,
+        "compileFailureAndRecovery": true,
+        "legacyCompatible": true
+      },
+      "worker": {
+        "profileCases": 9,
+        "rejectedConfigurations": 17,
+        "snapshottedInputs": 7,
+        "includeFailureAndRecovery": true,
+        "compileFailureAndRecovery": true,
+        "legacyCompatible": true
+      }
+    },
+    "firefox": {
+      "browser": "firefox",
+      "version": "153.0",
+      "page": {
+        "profileCases": 9,
+        "rejectedConfigurations": 17,
+        "snapshottedInputs": 7,
+        "includeFailureAndRecovery": true,
+        "compileFailureAndRecovery": true,
+        "legacyCompatible": true
+      },
+      "worker": {
+        "profileCases": 9,
+        "rejectedConfigurations": 17,
+        "snapshottedInputs": 7,
+        "includeFailureAndRecovery": true,
+        "compileFailureAndRecovery": true,
+        "legacyCompatible": true
+      }
+    },
+    "webkit": {
+      "browser": "webkit",
+      "version": "26.5",
+      "page": {
+        "profileCases": 9,
+        "rejectedConfigurations": 17,
+        "snapshottedInputs": 7,
+        "includeFailureAndRecovery": true,
+        "compileFailureAndRecovery": true,
+        "legacyCompatible": true
+      },
+      "worker": {
+        "profileCases": 9,
+        "rejectedConfigurations": 17,
+        "snapshottedInputs": 7,
+        "includeFailureAndRecovery": true,
+        "compileFailureAndRecovery": true,
+        "legacyCompatible": true
+      }
+    }
+  },
+  "browserNativeParity": {
+    "chromium": {
+      "nativeParity": 9,
+      "executed": [
+        "host-arithmetic",
+        "host-allocator",
+        "host-args-input",
+        "source-include-first",
+        "user-include-order",
+        "console",
+        "host-callbacks",
+        "host-entry"
+      ],
+      "rejectedLink": [
+        "missing-callback"
+      ]
+    },
+    "firefox": {
+      "nativeParity": 9,
+      "executed": [
+        "host-arithmetic",
+        "host-allocator",
+        "host-args-input",
+        "source-include-first",
+        "user-include-order",
+        "console",
+        "host-callbacks",
+        "host-entry"
+      ],
+      "rejectedLink": [
+        "missing-callback"
+      ]
+    },
+    "webkit": {
+      "nativeParity": 9,
+      "executed": [
+        "host-arithmetic",
+        "host-allocator",
+        "host-args-input",
+        "source-include-first",
+        "user-include-order",
+        "console",
+        "host-callbacks",
+        "host-entry"
+      ],
+      "rejectedLink": [
+        "missing-callback"
+      ]
+    }
+  },
+  "initialEnvironmentFailures": [
+    {
+      "engine": "chromium",
+      "reason": "Playwright download was still extracting its executable; initial launch EACCES, recovered after executable fully available",
+      "receipt": "chromium-install-incomplete.log"
+    },
+    {
+      "engine": "webkit",
+      "reason": "required shared libraries absent from system search; actual dlopen and execution passed after using extracted official Debian libraries",
+      "receipt": "webkit-missing-deps.log"
+    }
+  ],
+  "webkitEnvironment": {
+    "PLAYWRIGHT_BROWSERS_PATH": "/workspace/scratch/cd2c9258c073/toolchain/browsers",
+    "LD_LIBRARY_PATH": "/workspace/scratch/a92682616808/toolchain/c01-browser-libs/root/usr/lib/x86_64-linux-gnu:/workspace/scratch/cd2c9258c073/toolchain/root/usr/lib/x86_64-linux-gnu",
+    "PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS": "1",
+    "reason": "Playwright host dependency precheck uses system ldconfig; all six warned libraries independently dlopen successfully via LD_LIBRARY_PATH before actual unchanged page/worker tests",
+    "individuallyLoadedLibraries": [
+      "libgtk-4.so.1",
+      "libgraphene-1.0.so.0",
+      "libharfbuzz-icu.so.0",
+      "libmanette-0.2.so.0",
+      "libhyphen.so.0",
+      "libGLESv2.so.2"
+    ]
+  },
+  "archives": [
+    {
+      "path": "cowgol-cgen-profiles.zip",
+      "size": 127594,
+      "sha256": "fe6950358da40774c921fc8301ed7b4cad9a3b80bee747cfc495d6a2c3a486a2"
+    },
+    {
+      "path": "generated-c.zip",
+      "size": 31226,
+      "sha256": "d552c7e045c996e7dafc06c8a07846b2c172f0928d6f51400668294129bbbb4e"
+    }
+  ],
+  "nativeSupportingTestsIdentity": {
+    "localCommit": "34cc4ddca7f80078955570225622befc4d6be4c1",
+    "publishedEquivalent": "2b7f4efbcf1d689995dfc87375efb69feb3bbed8",
+    "identicalTree": "d5b4286b8a7427c261ba1bb453d52f6cac931977"
+  }
+}
