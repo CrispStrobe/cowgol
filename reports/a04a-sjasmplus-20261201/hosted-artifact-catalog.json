@@ -1,0 +1,152 @@
+{
+  "oracle": {
+    "total_count": 2,
+    "artifacts": [
+      {
+        "id": 15516315894,
+        "node_id": "MDg6QXJ0aWZhY3QxNTUxNjMxNTg5NA==",
+        "name": "cowgol-sjasmplus-oracle-macos-15-intel",
+        "size_in_bytes": 873662,
+        "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15516315894",
+        "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15516315894/zip",
+        "expired": false,
+        "digest": "sha256:517fdcc8b1996917ef0b49b4abb973a40940d0b54d8acc6fce025d9667535796",
+        "created_at": "2026-12-01T17:13:20Z",
+        "updated_at": "2026-12-01T17:13:20Z",
+        "expires_at": "2027-03-01T16:41:45Z",
+        "workflow_run": {
+          "id": 46694294515,
+          "repository_id": 1475321133,
+          "head_repository_id": 1475321133,
+          "head_branch": "work/a04a-sjasmplus-oracle-20261201",
+          "head_sha": "c82bb3edb4f0501a738ad34c23b6eaf1b3e5534d"
+        }
+      },
+      {
+        "id": 15515851364,
+        "node_id": "MDg6QXJ0aWZhY3QxNTUxNTg1MTM2NA==",
+        "name": "cowgol-sjasmplus-oracle-ubuntu-24.04",
+        "size_in_bytes": 900643,
+        "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15515851364",
+        "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15515851364/zip",
+        "expired": false,
+        "digest": "sha256:5dcf964fb7431ee1d4d8af2f910079eb1396bfac1050d9dae4cef208c360e295",
+        "created_at": "2026-12-01T17:12:44Z",
+        "updated_at": "2026-12-01T17:12:44Z",
+        "expires_at": "2027-03-01T16:41:45Z",
+        "workflow_run": {
+          "id": 46694294515,
+          "repository_id": 1475321133,
+          "head_repository_id": 1475321133,
+          "head_branch": "work/a04a-sjasmplus-oracle-20261201",
+          "head_sha": "c82bb3edb4f0501a738ad34c23b6eaf1b3e5534d"
+        }
+      }
+    ]
+  },
+  "originalSource": {
+    "total_count": 5,
+    "artifacts": [
+      {
+        "id": 15520580256,
+        "node_id": "MDg6QXJ0aWZhY3QxNTUyMDU4MDI1Ng==",
+        "name": "original-source-cross-host-comparison",
+        "size_in_bytes": 2954,
+        "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15520580256",
+        "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15520580256/zip",
+        "expired": false,
+        "digest": "sha256:1ae870a6cb439241f1667f4ebded6a74abc7369d1caf967e2cd50e3687675592",
+        "created_at": "2026-12-01T17:48:25Z",
+        "updated_at": "2026-12-01T17:48:25Z",
+        "expires_at": "2027-03-01T16:41:45Z",
+        "workflow_run": {
+          "id": 46694294783,
+          "repository_id": 1475321133,
+          "head_repository_id": 1475321133,
+          "head_branch": "work/a04a-sjasmplus-oracle-20261201",
+          "head_sha": "c82bb3edb4f0501a738ad34c23b6eaf1b3e5534d"
+        }
+      },
+      {
+        "id": 15516411692,
+        "node_id": "MDg6QXJ0aWZhY3QxNTUxNjQxMTY5Mg==",
+        "name": "original-source-receipts-macos-15-intel",
+        "size_in_bytes": 3967,
+        "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15516411692",
+        "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15516411692/zip",
+        "expired": false,
+        "digest": "sha256:8796cfda15277da5bda083254a0eba5f1c03865caee57c23e738c4d5cb307e35",
+        "created_at": "2026-12-01T17:17:13Z",
+        "updated_at": "2026-12-01T17:17:13Z",
+        "expires_at": "2027-03-01T16:41:45Z",
+        "workflow_run": {
+          "id": 46694294783,
+          "repository_id": 1475321133,
+          "head_repository_id": 1475321133,
+          "head_branch": "work/a04a-sjasmplus-oracle-20261201",
+          "head_sha": "c82bb3edb4f0501a738ad34c23b6eaf1b3e5534d"
+        }
+      },
+      {
+        "id": 15516226710,
+        "node_id": "MDg6QXJ0aWZhY3QxNTUxNjIyNjcxMA==",
+        "name": "original-source-package-macos-15-intel",
+        "size_in_bytes": 1083742,
+        "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15516226710",
+        "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15516226710/zip",
+        "expired": false,
+        "digest": "sha256:3ec8e9b6da475f3375bd920109dc80fbb24feccfea649a70c5a5b8d1f677edb3",
+        "created_at": "2026-12-01T17:17:11Z",
+        "updated_at": "2026-12-01T17:17:11Z",
+        "expires_at": "2027-03-01T16:41:45Z",
+        "workflow_run": {
+          "id": 46694294783,
+          "repository_id": 1475321133,
+          "head_repository_id": 1475321133,
+          "head_branch": "work/a04a-sjasmplus-oracle-20261201",
+          "head_sha": "c82bb3edb4f0501a738ad34c23b6eaf1b3e5534d"
+        }
+      },
+      {
+        "id": 15516082074,
+        "node_id": "MDg6QXJ0aWZhY3QxNTUxNjA4MjA3NA==",
+        "name": "original-source-receipts-ubuntu-24.04",
+        "size_in_bytes": 3968,
+        "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15516082074",
+        "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15516082074/zip",
+        "expired": false,
+        "digest": "sha256:2b3356f69f4e5569af635069777645bfc9000bf5d9da61ea17cd48a2da35cf54",
+        "created_at": "2026-12-01T17:20:19Z",
+        "updated_at": "2026-12-01T17:20:19Z",
+        "expires_at": "2027-03-01T16:41:45Z",
+        "workflow_run": {
+          "id": 46694294783,
+          "repository_id": 1475321133,
+          "head_repository_id": 1475321133,
+          "head_branch": "work/a04a-sjasmplus-oracle-20261201",
+          "head_sha": "c82bb3edb4f0501a738ad34c23b6eaf1b3e5534d"
+        }
+      },
+      {
+        "id": 15515527871,
+        "node_id": "MDg6QXJ0aWZhY3QxNTUxNTUyNzg3MQ==",
+        "name": "original-source-package-ubuntu-24.04",
+        "size_in_bytes": 1083742,
+        "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15515527871",
+        "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15515527871/zip",
+        "expired": false,
+        "digest": "sha256:8b6c02fc6974454fef62e4c0e03d6723d1ee1b98afce6f68cd0fb722aa6d069c",
+        "created_at": "2026-12-01T17:20:18Z",
+        "updated_at": "2026-12-01T17:20:18Z",
+        "expires_at": "2027-03-01T16:41:45Z",
+        "workflow_run": {
+          "id": 46694294783,
+          "repository_id": 1475321133,
+          "head_repository_id": 1475321133,
+          "head_branch": "work/a04a-sjasmplus-oracle-20261201",
+          "head_sha": "c82bb3edb4f0501a738ad34c23b6eaf1b3e5534d"
+        }
+      }
+    ]
+  }
+}

@@ -2,23 +2,79 @@
 
 ## Result and integration state
 
-The optional native oracle and public compatibility inventory are implemented
-in [PR #40](https://github.com/CrispStrobe/cowgol/pull/40).
+The optional native oracle and public compatibility inventory are integrated
+through [PR #40](https://github.com/CrispStrobe/cowgol/pull/40) at
+`b9fa553cca271897ae490cf933adf677ad5ad939` after all **16 actual selected
+hosted jobs** passed. Main and master both contain that merge. Its tree is
+exactly `a6225c12778a1322bfb8bb2fc6bacb43a61278cf`, the qualified implementation
+tree; see [the integration receipt](implementation-integration.json).
 The exact locally qualified implementation is
 `c82bb3edb4f0501a738ad34c23b6eaf1b3e5534d`, tree
 `a6225c12778a1322bfb8bb2fc6bacb43a61278cf`. Both final local runs recorded
-a clean checkout of that revision. This evidence branch changes only this
-report and its receipts; it does not relabel an evidence commit as a producer.
+a clean checkout of that revision. Actual hosted oracle receipts identify
+GitHub's tested PR merge `f32f8e98cf628d0a05a4991b1ab8522ceb742224` with the
+same tree. Neither the final integration merge nor this evidence commit is
+substituted for those historical producers. This branch adds evidence and
+updates the scoped A04a status in the plan, roadmap and guide.
 
-**Local qualification passed. Hosted qualification and integration remain
-OPEN.** At the recorded **1 December 2026, 17:45 CET** snapshot, six workflows
+**A04a's scoped Linux/Intel macOS native oracle qualification and implementation
+integration are complete.** The evidence/tracker PR
+[#41](https://github.com/CrispStrobe/cowgol/pull/41) is separately retargeted to
+main and requires its own applicable routine checks before integration.
+A04b, production alternatives and portable alternatives retain their own gates.
+
+## Historical queued snapshot
+
+At the earlier **1 December 2026, 17:45 CET** snapshot, six workflows
 had nine created jobs queued, including the selected Ubuntu/macOS oracle
 pair; two additional created opt-in placeholders were skipped. Seven other
 workflow runs were skipped. No hosted job in this snapshot had passed or
 failed. Dependent jobs not yet created are not included in that count.
 See [the exact CI snapshot](ci-snapshot.json) and
 [the selected oracle workflow](https://github.com/CrispStrobe/cowgol/actions/runs/46694294515).
-Do not merge or claim macOS qualification from a queued job.
+That snapshot remains unchanged as historical evidence. The completed jobs
+and downloaded artifacts below supersede its pending integration state.
+
+## Hosted qualification and verified artifacts
+
+All six selected workflows for implementation head `c82bb3ed` completed
+successfully. Their **16 actual successful jobs** are distinct from the
+**12 skipped opt-in placeholders**; the latter are not passes. The last
+selected workflow completed at **1 December 2026, 18:53:53 CET**.
+The [source-bound job snapshot](hosted-gates.json) retains workflow/job IDs,
+timestamps, individual step results and the pre-integration ref/tree checks.
+
+| Selected workflow | Actual successful jobs |
+| --- | ---: |
+| Optional native assembler oracles, Linux and Intel macOS | 2 |
+| Original-source compiler reproducibility, both hosts and cross-host comparison | 3 |
+| CP/M WASM and bw-board, producer and six Node/browser consumers | 7 |
+| Isolated core and bootstrap | 2 |
+| C/C++ CI | 1 |
+| C bridge host | 1 |
+
+Both native oracle archives were downloaded independently and checked against
+GitHub's SHA-256 digests. Each contains **1,019 files**, including the exact
+external tool and its 12 declared payloads. Verification checked every
+payload, all **45 pinned source inputs**, **848 raw child-file records**, all
+67 case outcomes, the 11 additional original-input rejections, and the real
+blocked-output control. Each host's logs record **10/10 builder tests** and
+**22/22 harness tests** passing; its reviewed cohort is **67/67**, including
+52 strict byte comparisons and four separate semantic characterizations.
+
+| Retained hosted archive | SHA-256 |
+| --- | --- |
+| [Linux x86_64](hosted-artifacts/a04a-ubuntu-24.04.zip) | `5dcf964fb7431ee1d4d8af2f910079eb1396bfac1050d9dae4cef208c360e295` |
+| [Intel macOS](hosted-artifacts/a04a-macos-15-intel.zip) | `517fdcc8b1996917ef0b49b4abb973a40940d0b54d8acc6fce025d9667535796` |
+
+The [artifact verification record](hosted-artifact-verification.json) records
+the actual producer, tree, host, executable hashes and verified counts. The
+[artifact catalog](hosted-artifact-catalog.json) preserves GitHub artifact IDs
+and digests, including the separately successful original-source workflow's
+catalog. Only the two native oracle archives are downloaded and independently
+reverified here; the catalog alone is not a claim that the other archives
+were downloaded. The earlier local emitted-source inventory keeps its
+original package producer and does not become a new hosted inventory run.
 
 ## Reconciliation and preserved ownership
 
@@ -34,7 +90,7 @@ Draft [PR #38](https://github.com/CrispStrobe/cowgol/pull/38) owns A03 corpus
 evidence and draft [PR #39](https://github.com/CrispStrobe/cowgol/pull/39) owns
 the corpus-discovered Z80 compatibility repairs. This increment leaves their
 compiler, existing fixture, portable qualification and evidence paths alone.
-The final remote recheck still found main/master at `d371255e` and the
+The original local session's final remote recheck found main/master at `d371255e` and the
 implementation branch at `c82bb3ed`.
 
 The five source checkpoints were saved remotely in order:
@@ -161,7 +217,6 @@ their separate acceptance gates.
 
 ## Concrete continuation
 
-1. Observe all selected exact-head hosted jobs at `c82bb3ed`, inspect any failures, and retain source-bound Linux/macOS artifacts. Queued and skipped jobs are not passed gates.
-2. Re-read main/master and active A03 heads; reconcile any newer changes without overwriting their ownership.
-3. Integrate implementation PR #40 only after its required scoped gates pass. This evidence branch is a review dependency, never an integration destination. Retarget its evidence PR to main after #40 integrates.
-4. Keep A04b as the next independent assembler-oracle increment; A03 remains with its existing drafts.
+1. Complete PR #41's applicable routine evidence/tracker checks and integrate its exact qualified tree. The implementation is already integrated through #40; do not relabel this later evidence revision as the native oracle producer.
+2. Re-read main/master and active A03 heads before further changes; preserve newer ownership and qualification.
+3. Keep A04b as the next independent assembler-oracle increment; A03 remains with its existing drafts. The private assembler research corpora have separate source/provenance and comparison evidence; no private fixture is imported here.
