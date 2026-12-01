@@ -1,0 +1,18 @@
+{
+  "wide-metadata": {
+    "returncode": 1,
+    "stdout": "CP/M Assembler (C) 2020 David Given; 4096kB free\nPass 1\nPass 2\n/workspace/scratch/a9b8b06fdc45/a01-review/final-wide-metadata.asm:3: error at line 3: layout symbol outside address space (0..65536)\n",
+    "priorOutputsPreserved": true
+  },
+  "nested-else": {
+    "returncode": 1,
+    "stdout": "CP/M Assembler (C) 2020 David Given; 4096kB free\nPass 1\n/workspace/scratch/a9b8b06fdc45/a01-review/final-nested-else.asm:7: error at line 7: duplicate ELSE\n",
+    "priorOutputsPreserved": true
+  },
+  "short-listing-write": {
+    "returncode": 1,
+    "stdout": "CP/M Assembler (C) 2020 David Given; 4096kB free\nPass 1\nPass 2\nPass 3\nerror: output write failed\n",
+    "stderr": "cowasm8080: assembler exited with status 1\n",
+    "priorOutputsPreserved": true
+  }
+}

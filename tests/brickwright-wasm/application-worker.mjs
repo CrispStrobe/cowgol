@@ -1,11 +1,14 @@
 // Test-only dedicated-worker entry point. No parent-thread callback RPC.
 import { qualifyApplications } from './application-scenarios.mjs';
 import { textCommand, command, brickwright } from './application-fixtures.mjs';
+import { qualifyResourceLimits } from './application-resource-scenarios.mjs';
 
 self.onmessage = async ({ data }) => {
   try {
     const { runCowgolWasm } = await import(data.hostUrl);
-    if (data.kind === 'loop') {
+    if (data.kind === 'resources') {
+      self.postMessage({ result: await qualifyResourceLimits(runCowgolWasm) });
+    } else if (data.kind === 'loop') {
       // Signal from inside the guest entry point immediately before its loop.
       const loop = command([brickwright('canvas_present', 0)], call => [
         call('canvas_present'), 0x03, 0x40, 0x0c, 0, 0x0b,

@@ -8,8 +8,8 @@ on:
       - 'Makefile'
       - 'build.py'
       - 'config.py'
-      - 'native_targets.py'
       - 'COPYING'
+      - 'native_targets.py'
       - 'bootstrap/**'
       - 'build/**'
       - 'src/**'
@@ -21,14 +21,16 @@ on:
       - 'scripts/**'
       - 'tests/test_cpm_wasm_tools_build.py'
       - 'tests/cpm-wasm/**'
+      - 'tests/cowasm8080/**'
+      - 'tests/test_cowasm8080.py'
   pull_request:
     paths:
       - '.github/workflows/wasm-cpm-board.yml'
       - 'Makefile'
       - 'build.py'
       - 'config.py'
-      - 'native_targets.py'
       - 'COPYING'
+      - 'native_targets.py'
       - 'bootstrap/**'
       - 'build/**'
       - 'src/**'
@@ -40,6 +42,8 @@ on:
       - 'scripts/**'
       - 'tests/test_cpm_wasm_tools_build.py'
       - 'tests/cpm-wasm/**'
+      - 'tests/cowasm8080/**'
+      - 'tests/test_cowasm8080.py'
   workflow_dispatch:
 
 concurrency:
@@ -122,6 +126,13 @@ jobs:
           python3 tests/cpm-wasm/prepare-native.py --board .obj/bw-board
           node tests/cpm-wasm/qualify-node.mjs dist/cpm-wasm-tools .obj/bw-board \
             .obj/cpm-wasm-native/manifest.json .obj/cpm-wasm-fresh-node.json
+      - name: Qualify owned native 8080 assembler against unchanged compiler output
+        run: |
+          make -j2 bin/cowasm-for-8080-with-nncgen bin/cowasm-for-8080-with-ncpm bin/cowasm-for-8080-with-ncpmz
+          COWASM8080="$PWD/bin/cowasm-for-8080-with-nncgen" python3 tests/test_cowasm8080.py -v
+          node tests/cowasm8080/qualify.mjs bin/cowasm-for-8080-with-nncgen \
+            dist/cpm-wasm-tools .obj/bw-board .obj/cpm-wasm-native/manifest.json \
+            .obj/cowasm8080-native-receipt.json bin/cowasm-for-8080-with-ncpm bin/cowasm-for-8080-with-ncpmz
       - uses: actions/upload-artifact@v4
         with:
           name: cowgol-cpm-wasm-tools
@@ -139,6 +150,7 @@ jobs:
           path: |
             .obj/cpm-wasm-fresh-node.json
             .obj/cpm-wasm-source-rebuild.json
+            .obj/cowasm8080-native-receipt.json
           if-no-files-found: warn
 
   node:
