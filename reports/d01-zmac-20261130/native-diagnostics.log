@@ -1,0 +1,16 @@
+test_directive_error_without_listing_does_not_move_to_next_instruction (__main__.ZmacDiagnosticsTests.test_directive_error_without_listing_does_not_move_to_next_instruction) ... ok
+test_directive_error_without_listing_keeps_exact_line_at_eof (__main__.ZmacDiagnosticsTests.test_directive_error_without_listing_keeps_exact_line_at_eof) ... ok
+test_error_hidden_by_final_conditional_still_fails_without_invented_evidence (__main__.ZmacDiagnosticsTests.test_error_hidden_by_final_conditional_still_fails_without_invented_evidence) ... ok
+test_foreign_c_payloads_have_complete_diagnostics_without_startup_phase_error (__main__.ZmacDiagnosticsTests.test_foreign_c_payloads_have_complete_diagnostics_without_startup_phase_error) ... ok
+test_foreign_x86_payloads_have_complete_diagnostics (__main__.ZmacDiagnosticsTests.test_foreign_x86_payloads_have_complete_diagnostics) ... ok
+test_nonconverging_forward_equates_still_report_real_phase_errors (__main__.ZmacDiagnosticsTests.test_nonconverging_forward_equates_still_report_real_phase_errors) ... ok
+test_prior_syntax_errors_do_not_turn_forward_equates_into_phase_errors (__main__.ZmacDiagnosticsTests.test_prior_syntax_errors_do_not_turn_forward_equates_into_phase_errors) ... ok
+test_quiet_mode_preserves_failure_count_and_cleanup (__main__.ZmacDiagnosticsTests.test_quiet_mode_preserves_failure_count_and_cleanup) ... ok
+test_syntax_error_first_exposed_on_a_later_pass_still_fails (__main__.ZmacDiagnosticsTests.test_syntax_error_first_exposed_on_a_later_pass_still_fails) ... ok
+test_undeclared_symbol_remains_a_failure (__main__.ZmacDiagnosticsTests.test_undeclared_symbol_remains_a_failure) ... ok
+test_valid_forward_references_emit_identical_z80_and_8080_bytes (__main__.ZmacDiagnosticsTests.test_valid_forward_references_emit_identical_z80_and_8080_bytes) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.051s
+
+OK

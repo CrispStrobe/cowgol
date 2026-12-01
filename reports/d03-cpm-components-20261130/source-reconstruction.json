@@ -1,0 +1,137 @@
+{
+  "sourceCommit": "30bad5b222092e6d46afe4a2ccf96f220be59e6b",
+  "compilerVersion": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.64 (a1fe3902bf73a3802eae0357d273d0e37ea79898)",
+  "byteIdenticalPayloads": 26,
+  "files": [
+    {
+      "path": "COPYING",
+      "size": 1301,
+      "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+    },
+    {
+      "path": "COPYING.bison",
+      "size": 38166,
+      "sha256": "d9d0d1270a8c018dab0c2f5085a57727d70442805519bf57cb738c1559e47746"
+    },
+    {
+      "path": "COPYING.brickwright",
+      "size": 1698,
+      "sha256": "35f59742bfd31757a93484a451a1a6594f33b5bbd159024710023ed80e75c77e"
+    },
+    {
+      "path": "COPYING.compiler-rt",
+      "size": 16708,
+      "sha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d"
+    },
+    {
+      "path": "COPYING.emscripten",
+      "size": 5093,
+      "sha256": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86"
+    },
+    {
+      "path": "COPYING.libcxx",
+      "size": 16703,
+      "sha256": "539dd7aed86e8a4f12cbdd0e6c50c189c7d74847e4fecc64ce2c6ee3a01da38b"
+    },
+    {
+      "path": "COPYING.libcxxabi",
+      "size": 16706,
+      "sha256": "e2b35be49f7284a45b7baca8fc7b3ab7440e7902392b2528a457816b5bb2a15c"
+    },
+    {
+      "path": "COPYING.musl",
+      "size": 6204,
+      "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af"
+    },
+    {
+      "path": "COPYING.zmac",
+      "size": 3474,
+      "sha256": "cca74d13baef37e94533c23dbd973f41f5ca52e6b422fc1f7ede7a7012d098ad"
+    },
+    {
+      "path": "COPYING.zmac-CC0",
+      "size": 7048,
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "path": "NOTICE.zmac",
+      "size": 4926,
+      "sha256": "fe80135ae50786dfc0ede9f98588e7d4c70ac294dac3fa4c90712c7933ed0e71"
+    },
+    {
+      "path": "board-host.mjs",
+      "size": 14925,
+      "sha256": "370bd1f712225e9746e1b637a3510e0af5196bd46b4489430c4fce51e1eb5b12"
+    },
+    {
+      "path": "cowbe-8080.mjs",
+      "size": 60915,
+      "sha256": "cc9242effb89d6402cd2fcefab9ecba8773c54762f0acb4ae602c37fe09f777a"
+    },
+    {
+      "path": "cowbe-8080.wasm",
+      "size": 103479,
+      "sha256": "c418bea860684553db8aaa402da94d674e2cbb69228ff8486d6c632d8f21b460"
+    },
+    {
+      "path": "cowbe-z80.mjs",
+      "size": 60913,
+      "sha256": "043d1e2354dc688e8d85ab5182dcb5ff645b103b08911c1149a4791b2733da51"
+    },
+    {
+      "path": "cowbe-z80.wasm",
+      "size": 119891,
+      "sha256": "b02acbbff483c0649f23c5e73ce8966258f16c756b0b65433f244f146f9e8c82"
+    },
+    {
+      "path": "cowfe-16bit.mjs",
+      "size": 60917,
+      "sha256": "dddd863b54538849d8a3451106e325a8afaed0d6042621fa5780fc586949dc40"
+    },
+    {
+      "path": "cowfe-16bit.wasm",
+      "size": 130645,
+      "sha256": "15d501034c38e177e2843173e17133fcd391e1da3a6ece3b9e64fc71fd84163e"
+    },
+    {
+      "path": "cowgol-cpm.mjs",
+      "size": 17746,
+      "sha256": "3c3784b4efa1b180d8addaf6a559cf2634c0018a2f2d3213f876021d2e19e856"
+    },
+    {
+      "path": "cowlink-ncpm.mjs",
+      "size": 60919,
+      "sha256": "952b69257ddc7775efbb6fdf2c0e29c5c59d7bf6e7c3edf2e5be9fd349414a7b"
+    },
+    {
+      "path": "cowlink-ncpm.wasm",
+      "size": 32963,
+      "sha256": "598ec06af3ad01925c09277ff821d2b4d48fb0e85e85140448b18ff0ca138e79"
+    },
+    {
+      "path": "cowlink-ncpmz.mjs",
+      "size": 60921,
+      "sha256": "15736af92abf4c530f8a76a8118ff8cec3d4ac1df2fa18ed68920e04071cd0d7"
+    },
+    {
+      "path": "cowlink-ncpmz.wasm",
+      "size": 32963,
+      "sha256": "35c6bbdccdc6ec3ec2a42b0b885d71e60aa65d9bd604077053d711ddd58985d5"
+    },
+    {
+      "path": "runtime.json",
+      "size": 68578,
+      "sha256": "ff052bfe1fcae94dad3093fad0433dc22995db46de61448cda9ef8d0785bad81"
+    },
+    {
+      "path": "zmac.mjs",
+      "size": 66681,
+      "sha256": "d73bb84578f4d2e79f80e6898ef9ec02af68961faa4576c5cbb0eb58bb6a287e"
+    },
+    {
+      "path": "zmac.wasm",
+      "size": 161016,
+      "sha256": "20ce76255ce66c67ccd62412443caa34e348761751d6fd639c63836359236e62"
+    }
+  ]
+}
