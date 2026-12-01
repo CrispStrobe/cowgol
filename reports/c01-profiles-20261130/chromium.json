@@ -1,0 +1,20 @@
+{
+  "browser": "chromium",
+  "version": "151.0.7922.34",
+  "page": {
+    "profileCases": 9,
+    "rejectedConfigurations": 17,
+    "snapshottedInputs": 7,
+    "includeFailureAndRecovery": true,
+    "compileFailureAndRecovery": true,
+    "legacyCompatible": true
+  },
+  "worker": {
+    "profileCases": 9,
+    "rejectedConfigurations": 17,
+    "snapshottedInputs": 7,
+    "includeFailureAndRecovery": true,
+    "compileFailureAndRecovery": true,
+    "legacyCompatible": true
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "nativeParity": 9,
+  "executed": [
+    "host-arithmetic",
+    "host-allocator",
+    "host-args-input",
+    "source-include-first",
+    "user-include-order",
+    "console",
+    "host-callbacks",
+    "host-entry"
+  ],
+  "rejectedLink": [
+    "missing-callback"
+  ]
+}
