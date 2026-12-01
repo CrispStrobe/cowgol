@@ -1,0 +1,368 @@
+"""Independent byte, layout and failure oracles for the native Z80 pilot.
+
+Opcode facts are from Zilog's Z80 CPU User Manual, UM008011-0816,
+Tables 6-16 and the individual instruction descriptions:
+https://www.zilog.com/docs/z80/um0080.pdf
+The expected bytes below are not generated from the assembler's tables or
+from zmac. Native zmac comparisons and guest execution are separate gates.
+
+By default this compiles the actual archz80.cow through the checked-in C
+bootstrap. COWASMZ80 selects a freshly rebuilt native executable. Required
+tools are errors, never successful skips. Linux-only write-error controls
+are explicitly excluded on other hosts.
+"""
+
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class CowasmZ80Tests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.assembler = Path(os.environ.get("COWASMZ80", ROOT / ".obj/test-cowasmz80")).resolve()
+        if "COWASMZ80" not in os.environ:
+            subprocess.run([sys.executable, ROOT / "scripts/compile.py",
+                            ROOT / "src/cowasm/archz80.cow", "-o", cls.assembler],
+                           check=True, timeout=180)
+        if not cls.assembler.is_file():
+            raise RuntimeError(f"missing assembler: {cls.assembler}")
+
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory(prefix="cowasm z80 ")
+        self.addCleanup(self.temporary.cleanup)
+        self.work = Path(self.temporary.name)
+        self.source = self.work / "program.asm"
+        self.image = self.work / "program.bin"
+        self.listing = self.work / "program.lst"
+        self.metadata = self.work / "program.json"
+
+    def invoke(self, *, output=None, env=None):
+        return subprocess.run([str(self.assembler), str(self.source),
+                               "-o", str(output or self.image),
+                               "-l", str(self.listing), "-m", str(self.metadata)],
+                              capture_output=True, text=True, timeout=15, env=env)
+
+    def assemble(self, text, *, origin="100h", **kwargs):
+        self.source.write_text(f"\torg {origin}\n{text}\n\tend\n")
+        return self.invoke(**kwargs)
+
+    def succeeds(self, text, expected, **kwargs):
+        result = self.assemble(text, **kwargs)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        wanted = bytes.fromhex(expected) if isinstance(expected, str) else expected
+        self.assertEqual(self.image.read_bytes(), wanted)
+        return json.loads(self.metadata.read_text())
+
+    def fails(self, text, diagnostic="error", *, line=2, **kwargs):
+        previous = {self.image: b"previous image", self.listing: b"previous listing",
+                    self.metadata: b"previous metadata"}
+        for path, data in previous.items():
+            path.write_bytes(data)
+        result = self.assemble(text, **kwargs)
+        self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn(diagnostic, result.stdout + result.stderr)
+        self.assertIn(f"{self.source}:{line}:", result.stdout + result.stderr)
+        for path, data in previous.items():
+            self.assertEqual(path.read_bytes(), data, str(path))
+
+    def test_register_moves_and_indexed_memory_preserve_real_h_l(self):
+        self.succeeds(
+            "ld b,c\nld c,b\nld d,e\nld e,d\nld h,l\nld l,h\n"
+            "ld a,(hl)\nld (hl),a\nld h,(ix-128)\nld l,(iy+127)\n"
+            "ld (ix+0),h\nld (iy-1),l\nld b,-128\nld (hl),255\n"
+            "ld (ix+1),42\nld (iy-2),-1",
+            "41 48 53 5a 65 6c 7e 77 dd6680 fd6e7f dd7400 fd75ff "
+            "0680 36ff dd36012a fd36feff")
+
+    def test_absolute_indirect_and_special_register_loads(self):
+        self.succeeds(
+            "ld a,(bc)\nld a,(de)\nld (bc),a\nld (de),a\n"
+            "ld a,(1234h)\nld (1234h),a\n"
+            "ld i,a\nld r,a\nld a,i\nld a,r",
+            "0a 1a 02 12 3a3412 323412 ed47 ed4f ed57 ed5f")
+
+    def test_16_bit_immediate_and_memory_loads(self):
+        self.succeeds(
+            "ld bc,1234h\nld de,1234h\nld hl,1234h\nld sp,1234h\n"
+            "ld ix,1234h\nld iy,1234h\n"
+            "ld hl,(1234h)\nld bc,(1234h)\nld de,(1234h)\nld sp,(1234h)\n"
+            "ld ix,(1234h)\nld iy,(1234h)\n"
+            "ld (1234h),hl\nld (1234h),bc\nld (1234h),de\nld (1234h),sp\n"
+            "ld (1234h),ix\nld (1234h),iy\nld sp,hl\nld sp,ix\nld sp,iy",
+            "013412 113412 213412 313412 dd213412 fd213412 "
+            "2a3412 ed4b3412 ed5b3412 ed7b3412 dd2a3412 fd2a3412 "
+            "223412 ed433412 ed533412 ed733412 dd223412 fd223412 f9 ddf9 fdf9")
+
+    def test_stack_and_exchange(self):
+        self.succeeds(
+            "push bc\npush de\npush hl\npush af\npush ix\npush iy\n"
+            "pop bc\npop de\npop hl\npop af\npop ix\npop iy\n"
+            "ex de,hl\nex af,af'\nex (sp),hl\nex (sp),ix\nex (sp),iy\nexx",
+            "c5 d5 e5 f5 dde5 fde5 c1 d1 e1 f1 dde1 fde1 eb 08 e3 dde3 fde3 d9")
+
+    def test_8_bit_arithmetic_and_emitted_accumulator_aliases(self):
+        self.succeeds(
+            "add a,b\nadd a,(hl)\nadd a,17\nadd a,(ix-128)\n"
+            "adc a,c\nadc 1\nsub d\nsub a,(hl)\n"
+            "sbc a,e\nsbc a,(iy+127)\nand h\nand a,(hl)\n"
+            "xor l\nxor a,(hl)\nor a\nor a,(hl)\ncp (hl)\ncp 255",
+            "80 86 c611 dd8680 89 ce01 92 96 9b fd9e7f a4 a6 ad ae b7 b6 be feff")
+
+    def test_16_bit_arithmetic(self):
+        self.succeeds(
+            "add hl,bc\nadd hl,de\nadd hl,hl\nadd hl,sp\n"
+            "add ix,bc\nadd ix,de\nadd ix,ix\nadd ix,sp\n"
+            "add iy,bc\nadd iy,de\nadd iy,iy\nadd iy,sp\n"
+            "adc hl,bc\nadc hl,de\nadc hl,hl\nadc hl,sp\n"
+            "sbc hl,bc\nsbc hl,de\nsbc hl,hl\nsbc hl,sp",
+            "09 19 29 39 dd09 dd19 dd29 dd39 fd09 fd19 fd29 fd39 "
+            "ed4a ed5a ed6a ed7a ed42 ed52 ed62 ed72")
+
+    def test_increments_decrements_and_index_prefixes(self):
+        self.succeeds(
+            "inc b\ndec c\ninc (hl)\ndec (hl)\ninc (ix-128)\ndec (iy+127)\n"
+            "inc bc\ndec de\ninc hl\ndec sp\ninc ix\ndec iy",
+            "04 0d 34 35 dd3480 fd357f 03 1b 23 3b dd23 fd2b")
+
+    def test_rotate_shift_and_indexed_cb_byte_order(self):
+        self.succeeds(
+            "rlca\nrrca\nrla\nrra\nrlc b\nrrc c\nrl d\nrr e\n"
+            "sla h\nsra l\nsrl a\nrl (hl)\n"
+            "rr (ix-128)\nsla (iy+127)\nrrd\nrld",
+            "07 0f 17 1f cb00 cb09 cb12 cb1b cb24 cb2d cb3f cb16 "
+            "ddcb801e fdcb7f26 ed67 ed6f")
+
+    def test_bit_operations_and_set_assignment_are_distinct(self):
+        self.succeeds(
+            "counter set 2\nbit 0,b\nbit 7,a\nbit counter,(hl)\n"
+            "set 0,(ix-128)\nres 7,(iy+127)\nset 7,a\nres 0,(hl)\n"
+            "counter set counter+1\ndb counter",
+            "cb40 cb7f cb56 ddcb80c6 fdcb7fbe cbff cb86 03")
+
+    def test_conditions_jumps_calls_returns_and_restart_dialect(self):
+        self.succeeds(
+            "jp 1234h\njp nz,1234h\njp z,1234h\njp nc,1234h\njp c,1234h\n"
+            "jp po,1234h\njp pe,1234h\njp p,1234h\njp m,1234h\n"
+            "jp (hl)\njp (ix)\njp (iy)\ncall 1234h\ncall c,1234h\n"
+            "ret\nret nz\nret z\nret nc\nret c\nret po\nret pe\nret p\nret m\n"
+            "reti\nretn\nrst 0\nrst 1\nrst 8\nrst 7\nrst 56",
+            "c33412 c23412 ca3412 d23412 da3412 e23412 ea3412 f23412 fa3412 "
+            "e9 dde9 fde9 cd3412 dc3412 c9 c0 c8 d0 d8 e0 e8 f0 f8 ed4d ed45 c7 cf cf ff ff")
+
+    def test_io_cpu_control_and_block_instructions(self):
+        self.succeeds(
+            "in a,(255)\nout (1),a\nin b,(c)\nin a,(c)\nout (c),b\nout (c),a\n"
+            "im 0\nim 1\nim 2\nneg\ncpl\ndaa\nscf\nccf\nnop\nhalt\ndi\nei\n"
+            "ldi\nldir\nldd\nlddr\ncpi\ncpir\ncpd\ncpdr\n"
+            "ini\ninir\nind\nindr\nouti\notir\noutd\notdr",
+            "dbff d301 ed40 ed78 ed41 ed79 ed46 ed56 ed5e ed44 2f 27 37 3f 00 76 f3 fb "
+            "eda0 edb0 eda8 edb8 eda1 edb1 eda9 edb9 eda2 edb2 edaa edba eda3 edb3 edab edbb")
+
+    def test_signed_bytes_words_and_hexadecimal_prefixes(self):
+        self.succeeds(
+            "ld a,-128\nld a,-1\nld a,255\nld bc,-32768\nld de,-1\nld hl,65535\n"
+            "db 0xAb,0Xcd,0efH,10101010b,377o,377q,255d",
+            "3e80 3eff 3eff 010080 11ffff 21ffff ab cd ef aa ff ff ff")
+        for value in ("-129", "256", "65535", "65536", "2147483648", "4294967295"):
+            with self.subTest(value=value):
+                self.fails("ld a," + value, "out of range")
+        for value in ("-32769", "65536", "2147483648", "4294967295"):
+            with self.subTest(value=value):
+                self.fails("ld hl," + value, "out of range")
+
+    def test_index_displacements_are_signed_and_do_not_wrap(self):
+        self.succeeds("ld a,(ix-128)\nld a,(ix+127)\nld a,(iy-128)\nld a,(iy+127)",
+                      "dd7e80 dd7e7f fd7e80 fd7e7f")
+        for operand in ("(ix-129)", "(ix+128)", "(iy+255)", "(iy-32768)", "(ix+4294967295)"):
+            with self.subTest(operand=operand):
+                self.fails("ld a," + operand, "out of range")
+
+    def test_invalid_operand_classes_fail_instead_of_emitting_another_instruction(self):
+        for text in (
+            "ld (hl),(hl)", "ld (ix+1),(iy+2)", "ld (ix+1),(hl)",
+            "ld (hl),(iy+1)", "ld b,(bc)", "ld (de),b", "ld i,b", "ld r,c",
+            "ld bc,de", "ld ix,iy", "ld sp,bc", "ld af,42", "ld (1234h),42",
+            "push sp", "pop a", "inc af", "dec af", "add bc,de", "add hl,ix",
+            "add ix,iy", "add iy,ix", "adc ix,bc", "sbc iy,de", "adc hl,ix",
+            "ex de,ix", "ex bc,de", "ex (sp),bc", "jp (ix+1)", "jp (bc)",
+            "jr po,100h", "jr pe,100h", "call (hl)", "ret a", "rst 9", "rst 57",
+            "in b,(42)", "out (42),b", "out (c),ix", "in a,(bc)", "im 3",
+            "rl bc", "sla ix", "bit 8,a", "bit -1,a", "set 8,(hl)", "res -1,b",
+            "ld ixh,1", "sll a",  # undocumented ISA stays outside this pilot
+        ):
+            with self.subTest(text=text):
+                self.fails(text)
+
+    def test_missing_and_trailing_operands_fail(self):
+        for text in ("nop 1", "ld a", "ld a,", "jp", "call", "jr", "djnz", "rst",
+                     "add a,b,c", "ex af,af',a", "bit 1", "set", "out (1)", "db", "dw", "dword"):
+            with self.subTest(text=text):
+                self.fails(text)
+
+    def test_short_relative_branches_use_instruction_end_and_keep_flags(self):
+        self.succeeds("jr $+2\njr nz,$+3\njr z,$+2\njr nc,$+3\njr c,$+2\ndjnz $",
+                      "1800 2001 2800 3001 3800 10fe")
+        for opcode, mnemonic in ((0x18, "jr"), (0x10, "djnz")):
+            with self.subTest(mnemonic=mnemonic, direction="forward"):
+                self.succeeds(f"{mnemonic} edge\nds 127\nedge: ret",
+                              bytes([opcode, 0x7f]) + bytes(127) + b"\xc9")
+            with self.subTest(mnemonic=mnemonic, direction="backward"):
+                self.succeeds(f"edge: ds 126\n{mnemonic} edge",
+                              bytes(126) + bytes([opcode, 0x80]))
+
+    def test_jr_promotes_all_supported_conditions(self):
+        for mnemonic, opcode in (("jr", 0xc3), ("jr nz,", 0xc2), ("jr z,", 0xca),
+                                 ("jr nc,", 0xd2), ("jr c,", 0xda)):
+            with self.subTest(mnemonic=mnemonic):
+                self.succeeds(f"{mnemonic} far\nds 128\nfar: ret",
+                              bytes([opcode, 0x83, 0x01]) + bytes(128) + b"\xc9")
+        self.succeeds("back: ds 127\njr back", bytes(127) + bytes.fromhex("c30001"))
+
+    def test_cascading_forward_promotions_reach_a_stable_layout(self):
+        # Initially branch A has displacement 127. Branch B must grow by one
+        # byte, which makes A's final displacement 128 and promotes A too.
+        self.succeeds("jr first\njr second\nds 125\nfirst: nop\nds 4\nsecond: ret",
+                      bytes.fromhex("c38301 c38801") + bytes(125) + b"\x00" + bytes(4) + b"\xc9")
+        first = self.image.read_bytes()
+        result = self.invoke()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(self.image.read_bytes(), first)
+
+    def test_far_djnz_rejects_instead_of_changing_flags(self):
+        self.fails("djnz far\nds 128\nfar: ret", "out of range")
+        self.fails("back: ds 127\ndjnz back", "out of range", line=3)
+
+    def test_dword_accepts_unsigned_range_without_truncating_operands(self):
+        self.succeeds("dword 0,2147483647,2147483648,4294967295,-1,-2147483648",
+                      "00000000 ffffff7f 00000080 ffffffff ffffffff 00000080")
+        self.succeeds("high equ 4294967295\ndword high,0x80000000,0xffffffff,0FFFFFFFFh",
+                      "ffffffff 00000080 ffffffff ffffffff")
+        for text in ("dword 4294967296", "dword 100000000h", "dword -2147483649",
+                     "db 4294967295", "dw 4294967295", "ld a,4294967295",
+                     "ld hl,4294967295", "jp 4294967295", "ds 4294967295"):
+            with self.subTest(text=text):
+                self.fails(text, "out of range")
+
+    def test_wide_expressions_and_forward_data_retain_the_high_bit(self):
+        self.succeeds("dword high,2147483647+1,4294967295-1,0x80000000+1\nhigh equ 4294967295",
+                      "ffffffff 00000080 feffffff 01000080")
+        self.succeeds("value equ 2147483648\ndword value\ndw value-2147483648",
+                      "00000080 0000")
+        self.fails("ld a,high\nhigh equ 4294967295", "out of range")
+        self.fails("dword 4294967295+1", "overflow")
+
+    def test_strings_comments_case_and_cpm_eof(self):
+        self.succeeds("db 'Ab$c','it''s','',33\ndw 'aZ'", "41622463 69742773 21 5a61")
+        self.fails("db 'unterminated", "unterminated string")
+        for text, expected in (("org 100h\ndb 42", b"*"),
+                               ("org 100h\ndb 42 ; final comment", b"*"),
+                               ("org 100h\ndb 42\x1ald a,999", b"*"),
+                               ("; no newline", b"")):
+            with self.subTest(text=text):
+                self.source.write_text(text)
+                result = self.invoke()
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertEqual(self.image.read_bytes(), expected)
+
+    def test_expression_precedence_and_instruction_operator_context(self):
+        self.succeeds("dw (1+2)*3,1+2*3,--1,5+-2,16/2/2\n"
+                      "db not 0 and 255,1 shl 7,255 xor 15,0 or 42\n"
+                      "and a\nor a\nxor a",
+                      "0900 0700 0100 0300 0400 ff 80 f0 2a a7 b7 af")
+        for text in ("dw (1+2", "dw 1+2)", "dw 1+", "dw 1 2"):
+            with self.subTest(text=text):
+                self.fails(text)
+        for text, diagnostic in (("dw 1/0", "division by zero"),
+                                 ("dw 1 mod 0", "division by zero"),
+                                 ("dw 1 shl -1", "shift count"),
+                                 ("dw 1 shl 256", "shift count")):
+            with self.subTest(text=text):
+                self.fails(text, diagnostic)
+
+    def test_forward_symbols_duplicate_definitions_and_undefined_use(self):
+        self.succeeds("stack equ top+128\nld sp,stack\njp done\ndb 0\ndone: ret\ntop:",
+                      "318801 c30701 00 c9")
+        self.succeeds("alpha equ beta+1\nbeta equ gamma+1\ndw alpha\ngamma equ 40", "2a00")
+        self.succeeds("dw 42/divisor\ndivisor equ 2", "1500")
+        self.fails("foo:\nfoo:", "label already defined", line=3)
+        self.fails("foo equ 1\nfoo equ 1", "label already defined", line=3)
+        self.fails("a equ 7", "label already defined")
+        self.fails("nop\njp missing\nnop", "undefined symbol: MISSING", line=3)
+
+    def test_forward_layout_and_set_symbols_converge(self):
+        self.succeeds("ds size\ndb 42\nsize equ 3", "0000002a")
+        self.succeeds("org destination\ndb 42\ndestination equ 103h", "0000002a")
+        self.succeeds("alpha set beta+1\nbeta set gamma+1\ndw alpha\ngamma set 40", "2a00")
+        self.succeeds("counter set 0\ncounter set counter+1\ndb counter\ncounter set counter+1\ndb counter", "0102")
+        self.fails("counter set counter+1\ndb counter", "did not converge", line=4)
+        self.fails("alpha equ beta+1\nbeta equ alpha+1\ndw alpha", "did not converge", line=5)
+        self.fails("ds missing", "undefined symbol: MISSING")
+        self.fails("org missing", "undefined symbol: MISSING")
+
+    def test_nested_conditionals_and_late_errors_preserve_old_outputs(self):
+        self.succeeds("if 0\nif 1\ndb 1\nendif\nelse\ndb 2\nendif", "02")
+        self.succeeds("if 1\nif 0\ndb 1\nelse\ndb 3\nendif\nelse\ndb 2\nendif", "03")
+        self.succeeds("if enabled\ndb 42\nendif\nenabled equ 1", "2a")
+        self.succeeds("if 0\ndb IF,ENDIF,ELSE\ninvalid equ ENDIF\nelse\ndb 42\nendif", "2a")
+        self.fails("if enabled\nld a,256\nendif\nenabled equ 1", "out of range", line=3)
+        self.fails("endif", "ENDIF without IF")
+        self.fails("else", "ELSE without IF")
+        self.fails("if 1\ndb 1", "unterminated IF", line=4)
+        self.fails("if 1\ndb 1\nelse\ndb 2\nelse\ndb 3\nendif", "duplicate ELSE", line=6)
+
+    def test_end_and_address_space_bounds(self):
+        self.succeeds("db 1\nfinish: end\ndb 2", "01")
+        self.fails("finish: end 42", "syntax error")
+        self.succeeds("db 1", "01", origin="0ffffh")
+        self.succeeds("db 1\norg 103h\ndb 2", "01000002")
+        self.fails("db 1,2", "16-bit address space", origin="0ffffh")
+        self.fails("org 0ffh", "moved backwards")
+        self.fails("org 65536", "out of range")
+        self.fails("ds -1", "out of range")
+        self.fails("ds 65536", "out of range")
+
+    def test_metadata_reports_observed_image_and_memory_symbols(self):
+        metadata = self.succeeds("ld sp,TOP+128\ndb 42\nTOP:\nws equ TOP+128\nLOMEM equ ws+8",
+                                 "318401 2a")
+        self.assertEqual(metadata, {
+            "schemaVersion": 1, "architecture": "z80", "origin": 256,
+            "imageEnd": 260, "imageSize": 4, "initialSP": 388,
+            "symbols": {"TOP": 260, "WS": 388, "LOMEM": 396},
+            "stackBytes": 128, "workspaceBytes": 8})
+        metadata = self.succeeds("out (255),a\nret", "d3ff c9", origin="0xff00")
+        self.assertEqual(metadata["origin"], 0xff00)
+        self.assertEqual(metadata["imageEnd"], 0xff03)
+        self.assertIsNone(metadata["initialSP"])
+        self.assertEqual(metadata["symbols"], {"TOP": None, "WS": None, "LOMEM": None})
+        self.assertIsNone(metadata["stackBytes"])
+        self.assertIsNone(metadata["workspaceBytes"])
+        metadata = self.succeeds("db 42", "2a", origin="0xffff")
+        self.assertEqual(metadata["imageEnd"], 65536)
+
+    def test_invalid_layout_symbols_fail_before_opening_outputs(self):
+        for value in ("-1", "65537", "2147483648", "4294967295"):
+            with self.subTest(value=value):
+                self.fails("db 1\nTOP equ " + value, "layout symbol outside address space", line=3)
+
+    def test_line_numbers_remain_located_after_65535_lines(self):
+        self.fails("; comment\n" * 65536 + "ld a,256", "out of range", line=65538)
+        self.fails("; comment\n" * 65536 + "jp missing", "undefined symbol: MISSING", line=65538)
+
+    @unittest.skipUnless(sys.platform.startswith("linux"), "/dev/full is a Linux write-error witness")
+    def test_buffered_output_failure_has_nonzero_status(self):
+        self.assertTrue(Path("/dev/full").is_char_device())
+        result = self.assemble("db 1", output=Path("/dev/full"))
+        self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("output write failed", result.stdout + result.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()
