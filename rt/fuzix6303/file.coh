@@ -19,6 +19,14 @@ sub FCBClose(fcb: [FCB]): (errno: uint8) is
 	errno := 1;
 end sub;
 
+# This runtime has no filesystem implementation; keep the failure explicit.
+sub FCBFlush(fcb: [FCB]) is
+end sub;
+
+sub FCBError(fcb: [FCB]): (errno: uint8) is
+    errno := 1;
+end sub;
+
 sub FCBSeek(fcb: [FCB], pos: uint32) is
 end sub;
 

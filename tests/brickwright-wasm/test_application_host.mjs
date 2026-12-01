@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { runCowgolWasm } from '../../rt/cgen-wasm/application-host.mjs';
+import { qualifyResourceLimits } from './application-resource-scenarios.mjs';
 import {
   brickwright, command, drop, emit, equal32, equal64, i32, i64, load32,
   memory8, memory32, store32, textCommand, utf8, wasi, words,
@@ -11,6 +12,12 @@ import {
 const BADF = 8, FAULT = 21, INVAL = 28, SPIPE = 70;
 const decode = bytes => new TextDecoder('utf-8', { fatal: true }).decode(bytes);
 const bytesEqual = (actual, expected) => assert.deepEqual(actual, Uint8Array.from(expected));
+
+test('resource limits bound combined console/callback output and permit fresh recovery', async () => {
+  const receipt = await qualifyResourceLimits(runCowgolWasm);
+  assert.equal(receipt.invalidLimitsRejected, 14);
+  assert.equal(receipt.tinyWrites, 32769);
+});
 
 test('normal return captures empty output with fixed memory', async () => {
   const result = await runCowgolWasm(command([], []));
