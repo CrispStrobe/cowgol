@@ -345,7 +345,7 @@ continuation; live refs must still be re-read before integration.
 Active A03 #38/#39 retain their independent corpus/compiler work.
 
 [A04b implementation #42](https://github.com/CrispStrobe/cowgol/pull/42) is
-saved at `ca61f98f`, preserving integrated main and the earlier `e7819c75`
+now saved at `b63d07e8`, preserving the path repair `ca61f98f`, integrated main and the earlier `e7819c75`
 and `d397e9a5` implementations. Continuation review repaired hidden owned stdout errors and
 out-of-source/unmapped diagnostics in the public inventory. That preceding
 `d397e9a5` revision passed 10 builder controls, 26 runner controls, 19 inventory controls
@@ -370,12 +370,26 @@ controls pass through an aliased temporary root; real pinned SjASMPlus 67/67,
 uz80as 87/87, both blocked-output controls and the complete 97-input inventory
 also pass through aliased output paths. The [path-repair report](reports/a04b-uz80as-20261201/macos-paths/README.md)
 preserves the actual failed job, pre-fix reproductions, exact sources and a
-separate 4,913-file archive. The 18 actual hosted jobs for `ca61f98f` remain
-gates; #42/#43 stay unmerged pending fresh results and artifact verification.
+separate 4,913-file archive. The frozen partial hosted audit for `ca61f98f`
+retains its original six successful jobs and eight verified archives.
 
-A03 #39 is reconciled with this repaired #42 at `47075613` (tree `469eebc7`),
-temporarily based on the #42 branch. Its 53 selected jobs across 15 workflows
-must qualify that combined tree. The earlier A03 `d9ef558b` has 49 verified
+A later actual macOS job on A03 `47075613` failed the shared harness when
+process-group signalling raised EPERM; its native oracle comparison was
+skipped. The [process-race repair report](reports/a04b-uz80as-20261201/macos-process-race/README.md)
+preserves the full failure link, pre-fix regression, superseded experiment,
+exact source proof and 92 passing local controls. `b63d07e8` accepts the race
+only after confirming direct-child exit and process-group absence; live or
+inaccessible groups remain failures. Its exact tree is `e8b1e729`.
+All 18 actual hosted jobs require fresh results and artifact verification.
+
+A03 #39 is reconciled with this repair at `ae3deba4` (tree `2de1d5fe`),
+preserving both `47075613` and `b63d07e8` as parents and temporarily based on
+the #42 branch. Its 53 selected jobs across 15 workflows must qualify that
+combined tree. At the saved 1 December 23:19:30 CET snapshot, #42 had 11
+queued actual jobs and seven not yet created; #39 had 26 queued and 27 not
+yet created. Neither new tree had a pass or failure at that cutoff.
+#42/#43 and #39 remain unmerged; earlier successes do not qualify new source.
+The earlier A03 `d9ef558b` has 49 verified
 public hosted jobs and 51 verified artifact archives; these remain historical
 evidence in #38 and do not qualify the combined candidate.
 Companion private research repositories now have immutable-input survey

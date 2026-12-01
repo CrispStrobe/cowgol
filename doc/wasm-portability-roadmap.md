@@ -501,7 +501,7 @@ Take one bounded child increment per PR:
 
 **A04b continuation (1 December 2026): implemented and locally qualified;
 hosted gates OPEN.** [PR #42](https://github.com/CrispStrobe/cowgol/pull/42)
-contains pinned native uz80as tooling at `ca61f98f`, reconciled with integrated
+contains pinned native uz80as tooling at `b63d07e8`, reconciled with integrated
 main `fac19bb8`. The continuation repairs hidden stdout errors and invalid
 source-line attribution in the inventory. The preceding `d397e9a5` run passed 87 reviewed
 expectations and the 10/26/19 focused control suites. The earlier `e7819c75`
@@ -519,9 +519,15 @@ temporary directories. `ca61f98f` repairs it without weakening payload-link
 or escape checks; 91 controls, both real oracle cohorts and the complete
 public inventory pass locally through filesystem aliases. The
 [path-repair report](../reports/a04b-uz80as-20261201/macos-paths/README.md)
-preserves the failed hosted job and complete fresh evidence. Its 18 hosted
-jobs remain open; the separately reconciled A03 candidate `47075613` requires
-53 actual jobs on combined tree `469eebc7`.
+preserves the failed hosted job and complete fresh evidence. A subsequent
+macOS shared-harness failure at A03 `47075613` exposed a process-group signal
+race. `b63d07e8` requires confirmed child exit and group absence before
+accepting that signal error; 92 focused local methods pass. The
+[process-repair report](../reports/a04b-uz80as-20261201/macos-process-race/README.md)
+preserves the original failure, regression and source proof. Its 18 fresh
+hosted jobs remain open; the reconciled A03 candidate `ae3deba4` requires
+53 actual jobs on combined tree `2de1d5fe`. Earlier results retain their
+original sources and do not qualify either new tree.
 A04c/A04d production and portable alternatives remain separate.
 
 DoD for A04a/A04b:

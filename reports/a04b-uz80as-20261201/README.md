@@ -1,12 +1,20 @@
 # A04b: optional native uz80as oracle and public source inventory
 
-**Local qualification passed from the published path repair `ca61f98f`.
-Hosted qualification remains pending; A04b is not merged or a production
-provider.** [Implementation PR #42](https://github.com/CrispStrobe/cowgol/pull/42)
+**The published process-boundary repair `b63d07e8` passes all 92 focused
+local controls. Fresh hosted qualification remains pending; A04b is not
+merged or a production provider.** [Implementation PR #42](https://github.com/CrispStrobe/cowgol/pull/42)
 and [evidence PR #43](https://github.com/CrispStrobe/cowgol/pull/43) keep their
 separate source and evidence identities.
 
-The latest [macOS path-repair report](macos-paths/README.md) records an actual
+The latest [macOS process-race report](macos-process-race/README.md) preserves
+the actual failed shared-harness job on A03 `47075613`, the bounded repair,
+pre-fix regression, independent real-child controls and source identities.
+#42 is saved at `b63d07e8`; #39 incorporates it at `ae3deba4`. Their fresh
+18/53-job gates remain open at the saved 23:19:30 CET snapshot. The final
+guard requires both direct-child exit and process-group absence before
+accepting the signal race; existing or inaccessible groups remain failures.
+
+The earlier [macOS path-repair report](macos-paths/README.md) records an actual
 hosted failure at `d397e9a5`, the portable reproduction and saved repair,
 91 passing controls, both real native oracle cohorts, and the complete
 97-input inventory through aliased output paths. Its separate 4,913-file
@@ -18,7 +26,7 @@ five new controls, clean repair qualification and scoped A03/A04 comparisons.
 Its 3,899-file repair archive is separate from the unchanged 4,103-file
 `e7819c75` archive documented below. Earlier receipts are not relabeled.
 
-The [current-head hosted continuation](hosted-ca61f98f/README.md) preserves
+The [historical path-repair hosted continuation](hosted-ca61f98f/README.md) preserves
 **6/18 completed actual jobs** at its 1 December 21:59:36 UTC snapshot,
 eight independently verified archives containing 2,254 files, and six full
 job logs. Twelve required outcomes remain open; the saved partial results
@@ -61,6 +69,8 @@ ancestry/path audit was not restored after the execution environment reset.
 | `54b69a0f` | Reviewed diagnostic locations, complete raw metadata validation and stdout-error rejection |
 | `e7819c75` | Full public inventory and raw artifact retention in both selected hosted jobs |
 | `d397e9a5` | Reconcile integrated A04a evidence; reject hidden owned stdout errors and all invalid original-line mappings; five additional inventory controls |
+| `ca61f98f` | Accept canonical temporary-directory aliases while preserving payload-link and escape rejection |
+| `b63d07e8` | Recover from the macOS group-signal exit race only after child exit and group absence; preserve four deterministic regression subcases |
 
 The [usage guide](../../doc/uz80as-oracle.md) gives the build and comparison
 commands. uz80as 2.02 is acquired explicitly at
@@ -224,10 +234,13 @@ The historical [saved status snapshot](hosted-status.json) records six selected 
 11 created actual jobs still queued, zero completed successes, and 12 skipped
 placeholders. More dependent jobs can be created later. This is not a claim
 that 11 is the eventual full qualification job count, and skips are not passes.
-The current repaired source is `ca61f98f`; its complete selected contract is
-18 actual jobs across six workflows. See the [current continuation](macos-paths/README.md).
+The current repaired source is `b63d07e8`; its complete selected contract is
+18 actual jobs across six workflows. A03 incorporates the same repair at
+`ae3deba4` and requires 53 actual jobs across 15 workflows. See the
+[current continuation](macos-process-race/README.md); the prior `ca61f98f`
+partial audit remains frozen at its original source and cutoff.
 
-1. Obtain every selected result for `ca61f98f`, inspect failures and verify
+1. Obtain every selected result for `b63d07e8`, inspect failures and verify
    actual hosted archives and producer/merge-tree identities.
 2. Reconcile any subsequent main changes, especially A03 #39; changes to owned
    assembler source require fresh combined-tree evidence.
