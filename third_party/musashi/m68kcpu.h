@@ -39,6 +39,21 @@ extern "C" {
 
 #include "m68k.h"
 
+/* Cowgol's explicit 68000-only hosts do not require the FPU/PMMU sources.
+ * Leave the original complete core as the default for other consumers.
+ * The build profile and the configured CPU capabilities must agree.
+ */
+#ifndef M68K_68000_ONLY
+#define M68K_68000_ONLY 0
+#endif
+#if M68K_68000_ONLY != 0 && M68K_68000_ONLY != 1
+#error M68K_68000_ONLY must be 0 or 1
+#endif
+#if M68K_68000_ONLY && (M68K_EMULATE_010 || M68K_EMULATE_EC020 || \
+    M68K_EMULATE_020 || M68K_EMULATE_030 || M68K_EMULATE_040 || M68K_EMULATE_PMMU)
+#error M68K_68000_ONLY requires later CPU variants and PMMU to be disabled
+#endif
+
 #include <limits.h>
 
 #include <setjmp.h>
@@ -95,8 +110,10 @@ typedef uint32 uint64;
 #define S64(val) val
 #endif
 
+#if !M68K_68000_ONLY
 #include "softfloat/milieu.h"
 #include "softfloat/softfloat.h"
+#endif
 
 
 /* Allow for architectures that don't have 8-bit sizes */
@@ -344,10 +361,12 @@ typedef uint32 uint64;
 #define REG_CAAR         m68ki_cpu.caar
 #define REG_IR           m68ki_cpu.ir
 
+#if !M68K_68000_ONLY
 #define REG_FP           m68ki_cpu.fpr
 #define REG_FPCR         m68ki_cpu.fpcr
 #define REG_FPSR         m68ki_cpu.fpsr
 #define REG_FPIAR        m68ki_cpu.fpiar
+#endif
 
 #define FLAG_T1          m68ki_cpu.t1_flag
 #define FLAG_T0          m68ki_cpu.t0_flag
@@ -937,10 +956,12 @@ typedef struct
 	uint cacr;         /* Cache Control Register (m68020, unemulated) */
 	uint caar;         /* Cache Address Register (m68020, unemulated) */
 	uint ir;           /* Instruction Register */
+#if !M68K_68000_ONLY
 	floatx80 fpr[8];     /* FPU Data Register (m68030/040) */
 	uint fpiar;        /* FPU Instruction Address Register (m68040) */
 	uint fpsr;         /* FPU Status Register (m68040) */
 	uint fpcr;         /* FPU Control Register (m68040) */
+#endif
 	uint t1_flag;      /* Trace 1 */
 	uint t0_flag;      /* Trace 0 */
 	uint s_flag;       /* Supervisor */
