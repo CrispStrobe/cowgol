@@ -176,7 +176,8 @@ determine which package/host combinations have passed.
 The consumer audit also found a private-corpus command/identity mismatch when
 the compiler default changes. Its separate compatibility repair explicitly
 selects the already-recorded assembler and retains zmac for corpus Z80. That
-repair has its own hosted gates and is not full owned-Z80 corpus adoption.
+repair has integrated after all ten selected hosted jobs passed. It is not
+full owned-Z80 corpus adoption.
 
 Full A03 remains open until private corpus and actual application assets
 migrate, the historical relocatable-object route has a separate disposition,

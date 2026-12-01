@@ -172,6 +172,36 @@ was correctly rejected; the retained binding records that rejection and
 the subsequent exact-tree verification. These producer and consumer receipts
 are specific passes, not a claim that the full hosted matrix is complete.
 
+The subsequent [hosted consumer audit](hosted-consumer-audit.json) binds all
+23 downloaded archives to their GitHub digests and verifies each extracted
+file against its ZIP member. Its independently checked results are:
+
+| Hosted evidence included in the audit | Observed result |
+| --- | --- |
+| Compiler Node on Linux, Windows and macOS, plus the producer | 26 main + 26 worker executions per receipt; actual records equal; guest-entry cancellation and fresh recovery passed |
+| Compiler Chromium 151.0.7922.34, Firefox 153.0 and WebKit 26.5 | 28 page + 28 worker executions per browser; actual records equal; loading and lifecycle controls passed |
+| Optional emulator Node on all three operating systems, plus producer | 55 native-oracle cases per receipt |
+| Optional emulator Chromium 151.0.7922.34, Firefox 153.0 and WebKit 26.5 | 55 page + 55 worker cases per browser; exact context equality and lifecycle/recovery controls passed |
+| Compiler original-source builds on Linux and macOS | Two independent builds per host, hosted bootstrap fixed-point receipts, same-host and cross-host comparisons |
+| Independently downloaded original-source packages | All 32 files, including manifest and source archive, identical across Linux, macOS and the compiler producer |
+
+Compiler receipts match the actual package and native-reference manifest
+hashes; all 18 native COM images and 17 pinned board files were independently
+hashed. Emulator receipts match the actual WASM and fixture-manifest hashes;
+all 100 assets (53,578 bytes) and exact output/status/file oracles were checked.
+The 21 expected nonzero guest statuses per emulator context are successful
+regression oracles. These public fixtures contain zero negative application
+controls. The original-source comparison receipts bind 32 actual package
+files, 30 prepared inputs and two runtime objects. Second-build and bootstrap
+fixed-point claims remain identified as hosted receipt claims, separately
+from this independent inspection of the downloaded packages.
+
+The six compiler consumers account for 324 execution records and the separate
+producer for 52. The six emulator consumers account for 495 and their producer
+for 55. These counts repeat the same scenarios across environments; raw
+assembler probes and fresh-worker recoveries remain separately recorded.
+The artifact audit does not replace the full 49-job preservation gate.
+
 PR35 carries `ci:compiler`, added before the final synchronize update to
 `945ca3a8`, so the routine jobs were not replaced by a label-only skipped run.
 The current changed paths select 14 workflows with an expected 49 actual
@@ -203,7 +233,11 @@ to close a task, and no physical-device qualification is claimed.
 The private-corpus audit exposed a compatibility defect: the generic runner
 recorded zmac for Z80 but omitted the CLI selection flag. The separately saved
 repair explicitly selects the recorded assembler in compilation and diagnostic
-reproduction, retaining the existing corpus defaults. Its own qualification
-is tracked in the private repository; this public evidence contains no private
+reproduction, retaining the existing corpus defaults. It has integrated after
+all ten selected hosted jobs passed on its exact qualified tree. The hosted
+full harness ran 235 tests: 225 passed and ten were skipped for unavailable
+dependencies. The owned-CP/M job ran the same suite with 234 passes and one
+skip. Its exact source and qualification
+are tracked in the private repository; this public evidence contains no private
 fixtures or implementation source. That repair does not close owned-Z80
 corpus adoption.

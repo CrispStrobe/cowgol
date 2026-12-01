@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "observedAt": "2026-12-01T11:33:06.419249+00:00",
+  "observedAt": "2026-12-01T11:44:54.158101+00:00",
   "sourceProducer": "a56c9ee3f8900d46adbe5abdb56e2fb603242384",
   "implementationHead": "945ca3a813690eb2691bcf0518f4e43b4533a120",
   "identicalImplementationTree": "232a2df4a49204527548df9740b7ad9d425e8b30",
@@ -220,6 +220,20 @@
       "decodedSha256": "d1c3a37776831281fd6da51206e5a90857232f6f8c14ef4eb95bf801804001bf",
       "bytes": 2033,
       "sha256": "6f7e6c012454a369573d8284231cd998432e6f859975a47c8d7cf2c221a9c192"
+    },
+    {
+      "path": "receipts/compiler-macos-original-trusted-verification.json.gz",
+      "decodedBytes": 749,
+      "decodedSha256": "44b5577dec9b2d74cd8ba1ef6d1780d19a0227712aa9bd463a610d37a8edf55c",
+      "bytes": 390,
+      "sha256": "9cc6fa829f064e7e687bbc1b6809cd33a0f7dac53c3d080f451737a0d9ba722e"
+    },
+    {
+      "path": "receipts/compiler-linux-original-trusted-verification.json.gz",
+      "decodedBytes": 749,
+      "decodedSha256": "44b5577dec9b2d74cd8ba1ef6d1780d19a0227712aa9bd463a610d37a8edf55c",
+      "bytes": 390,
+      "sha256": "9cc6fa829f064e7e687bbc1b6809cd33a0f7dac53c3d080f451737a0d9ba722e"
     }
   ],
   "note": "Historical development receipts keep their dirty or changed states. Explicit byte bindings connect tested emulator runtime and native implementation bytes to published clean sources; they do not relabel old runs.",
@@ -391,6 +405,22 @@
       "bytes": 3967,
       "sha256": "50274bec89d671a1c708ff4b6a0e567fc8fd53842a9fd81284a3beaefb32e5be",
       "digestMatchesGitHub": true
+    },
+    {
+      "path": "hosted-artifacts/cowgol-cpm-browser-webkit-945ca3a8.zip",
+      "artifactId": 15483975352,
+      "workflowRunId": 46631685604,
+      "bytes": 9835,
+      "sha256": "9ad827992e8b76dbb346d24b0c8752d687bf73cf5a9b77ccc83002dd3a335ba3",
+      "digestMatchesGitHub": true
+    },
+    {
+      "path": "hosted-artifacts/cowgol-cpm-browser-chromium-945ca3a8.zip",
+      "artifactId": 15482981779,
+      "workflowRunId": 46631685604,
+      "bytes": 9843,
+      "sha256": "52a59611c37a25c13c019c18cceeaa6b97a8eb839dde9cecefce6baee44162b3",
+      "digestMatchesGitHub": true
     }
   ],
   "hostedSourceCommit": "ae95b0c702827d3e8763db27376296a03691f096",
@@ -429,6 +459,11 @@
       "path": "browser-attempt/receipts/debian-package-download.log.gz",
       "bytes": 251,
       "sha256": "d052ab28a0bf510a34f6f78bdc294befc39550358366565a8e4c8a0f942dbf2f"
+    },
+    {
+      "path": "hosted-consumer-audit.json",
+      "bytes": 40318,
+      "sha256": "664e14fe1b6fa160b7ae2951287f7f9ba5b74da32b44c46291990278388a5301"
     }
   ]
 }

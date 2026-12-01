@@ -119,5 +119,5 @@
     }
   ],
   "laterDocumentationCorrection": "The current-guide drift noted at a56c9ee3 was corrected in the separate evidence branch at a4c08f9d; the audit remains bound to its original source.",
-  "laterPrivateCompatibilityRepair": "A separate private checkpoint now explicitly passes the recorded assembler for generic compilation and diagnostic reproduction. It retains existing corpus defaults and has its own hosted gates; the original audit and full owned-Z80 adoption boundary remain unchanged."
+  "laterPrivateCompatibilityRepair": "The separate private compatibility repair has integrated on its exact tested tree after all ten selected hosted jobs passed. Generic compilation and diagnostic reproduction explicitly select the recorded assembler, retaining existing corpus defaults. The original audit and full owned-Z80 adoption boundary remain unchanged."
 }
