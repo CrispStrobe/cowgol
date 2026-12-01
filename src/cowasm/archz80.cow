@@ -29,6 +29,7 @@ var tokenNumber: int32;
 # Positive values above INT32_MAX retain their unsigned identity.
 var tokenWide: uint8 := 0;
 var expressionUnknown: uint8;
+var expressionProvisional: uint8;
 var tokenSymbol: [Symbol];
 
 var programCounter: uint32;
@@ -36,6 +37,9 @@ var imageOrigin: uint32;
 var imageSize: uint32;
 var labelsChanged: uint8;
 var emitting: uint8 := 0;
+# Operand values may reference previous-pass labels until layout converges.
+# A separate dry validation pass checks their final ranges before any output.
+var validating: uint8 := 0;
 var initialBytes: uint8[3];
 var programCounterSet: uint8;
 var currentInsn: [Symbol];
@@ -472,6 +476,7 @@ sub ReadExpression(): (token: Token) is
     var operatorSp: uint8 := 0;
     var seenValue: uint8 := 0;
     expressionUnknown := 0;
+    expressionProvisional := 0;
 
     sub PushValue(value: uint32, sign: uint8) is
         if valueSp == STACK_DEPTH then SimpleError("expression stack overflow"); end if;
@@ -495,7 +500,9 @@ sub ReadExpression(): (token: Token) is
     end sub;
 
     sub Overflow() is
-        if expressionUnknown == 0 then SimpleError("expression overflow"); end if;
+        if (expressionUnknown == 0) and ((expressionProvisional == 0) or (validating != 0)) then
+            SimpleError("expression overflow");
+        end if;
     end sub;
 
     sub ApplyOperator(op: uint8) is
@@ -542,7 +549,9 @@ sub ReadExpression(): (token: Token) is
                 end if;
             when OP_DIV:
                 if rhs == 0 then
-                    if expressionUnknown == 0 then SimpleError("division by zero"); end if;
+                    if (expressionUnknown == 0) and ((expressionProvisional == 0) or (validating != 0)) then
+                        SimpleError("division by zero");
+                    end if;
                 elseif op == OP_DIV then
                     result := lhs/rhs;
                     sign := ln ^ rn;
@@ -563,7 +572,9 @@ sub ReadExpression(): (token: Token) is
                 result := Word(lhs, ln) ^ Word(rhs, rn);
             when OP_SHL:
                 if (rn != 0) or (rhs > 31) then
-                    if expressionUnknown == 0 then SimpleError("shift count must be between 0 and 31"); end if;
+                    if (expressionUnknown == 0) and ((expressionProvisional == 0) or (validating != 0)) then
+                        SimpleError("shift count must be between 0 and 31");
+                    end if;
                 elseif op == OP_SHL then
                     result := Word(lhs, ln) << (rhs as uint8);
                 else
@@ -663,6 +674,9 @@ sub ReadExpression(): (token: Token) is
                         if (tokenSymbol.callback == UndefinedLabelCb) or (tokenSymbol.unresolved != 0) then
                             expressionUnknown := 1;
                         end if;
+                        if (tokenSymbol.definitionPass != pass) and (tokenSymbol.definitionPass != 255) then
+                            expressionProvisional := 1;
+                        end if;
                         PushSigned(tokenSymbol.value, tokenSymbol.wide); seenValue := 1;
                     else
                         SimpleError("register or instruction is not an expression value");
@@ -735,23 +749,6 @@ sub EquCb implements SymbolCallback is
 
     ExpectExpression();
     DefineLabel(tokenNumber, expressionUnknown, tokenWide);
-end sub;
-
-@decl sub BitOperation(opcode: uint8);
-sub SetCb implements SymbolCallback is
-    if currentLabel == nil then BitOperation(0xc0); return; end if;
-
-    ExpectExpression();
-    if (currentLabel.callback == EquLabelCb) or (currentLabel.definitionPass == 255) then
-        SimpleError("label already defined");
-    end if;
-
-    currentLabel.value := tokenNumber;
-    currentLabel.wide := tokenWide;
-    currentLabel.callback := SetLabelCb;
-    currentLabel.unresolved := expressionUnknown;
-    currentLabel.definitionPass := pass;
-    currentLabel.definitionLine := lineno;
 end sub;
 
 sub EndIfCb implements SymbolCallback is
@@ -838,13 +835,13 @@ sub IfCb implements SymbolCallback is
 end sub;
 
 sub CheckByte() is
-    if (expressionUnknown == 0) and ((tokenWide != 0) or (tokenNumber < -128) or (tokenNumber > 255)) then
+    if (validating != 0) and (expressionUnknown == 0) and ((tokenWide != 0) or (tokenNumber < -128) or (tokenNumber > 255)) then
         SimpleError("byte value out of range (-128..255)");
     end if;
 end sub;
 
 sub CheckWord() is
-    if (expressionUnknown == 0) and ((tokenWide != 0) or (tokenNumber < -32768) or (tokenNumber > 65535)) then
+    if (validating != 0) and (expressionUnknown == 0) and ((tokenWide != 0) or (tokenNumber < -32768) or (tokenNumber > 65535)) then
         SimpleError("word value out of range (-32768..65535)");
     end if;
 end sub;
@@ -1015,7 +1012,7 @@ sub ReadOperand(operand: [Operand]): (separator: Token) is
                     if token != ')' then SimpleError("expected closing parenthesis"); end if;
                     SaveValue(operand);
                 end if;
-                if (operand.unknown == 0) and ((operand.wide != 0) or (operand.value < -128) or (operand.value > 127)) then
+                if (validating != 0) and (operand.unknown == 0) and ((operand.wide != 0) or (operand.value < -128) or (operand.value > 127)) then
                     SimpleError("index displacement out of range (-128..127)");
                 end if;
             elseif (operand.kind == OPERAND_PAIR) and (operand.reg <= 3) then
@@ -1070,7 +1067,9 @@ sub Word(operand: [Operand]): (value: uint16) is
     LoadValue(operand); CheckWord(); value := operand.value as uint16;
 end sub;
 sub Address(operand: [Operand]): (value: uint16) is
-    LoadValue(operand); CheckAddress(); value := operand.value as uint16;
+    LoadValue(operand);
+    if validating != 0 then CheckAddress(); end if;
+    value := operand.value as uint16;
 end sub;
 sub Prefix(operand: [Operand]) is
     if operand.prefix != 0 then Emit8(operand.prefix); end if;
@@ -1202,6 +1201,12 @@ end sub;
 sub StackCb implements SymbolCallback is
     var op: Operand;
     RequireEnd(ReadOperand(&op));
+    # The owned backend's E_stackref uses B/D/H for BC/DE/HL when the
+    # live Cowgol value is one byte. These are explicit compiler aliases.
+    if (op.kind == OPERAND_BYTE) and ((op.reg == 0) or (op.reg == 2) or (op.reg == 4)) then
+        op.kind := OPERAND_PAIR;
+        op.reg := op.reg >> 1;
+    end if;
     if (op.kind != OPERAND_PAIR) or (op.reg == 3) then BadOperand(); end if;
     var pair := op.reg;
     if pair == 4 then pair := 3; elseif pair >= 5 then pair := 2; end if;
@@ -1284,9 +1289,11 @@ sub JumpCb implements SymbolCallback is
     var promoted := IsPromoted();
     if (target.unknown == 0) and ((displacement < -128) or (displacement > 127)) then
         if instruction == 0x10 then
-            SimpleError("DJNZ displacement out of range (-128..127); far expansion is not supported");
+            if validating != 0 then
+                SimpleError("DJNZ displacement out of range (-128..127); far expansion is not supported");
+            end if;
+        elseif promoted == 0 then Promote(); promoted := 1;
         end if;
-        if promoted == 0 then Promote(); promoted := 1; end if;
     end if;
     if (instruction != 0x10) and (promoted != 0) then
         var opcode: uint8 := 0xc3;
@@ -1309,7 +1316,7 @@ end sub;
 
 sub RstCb implements SymbolCallback is
     ExpectExpression();
-    if expressionUnknown == 0 then
+    if (validating != 0) and (expressionUnknown == 0) then
         if (tokenWide != 0) or (tokenNumber < 0) or (tokenNumber > 56)
             or ((tokenNumber > 7) and ((tokenNumber & 7) != 0)) then
             SimpleError("RST requires index 0..7 or vector address 0,8,..,56");
@@ -1328,18 +1335,47 @@ sub RotateCb implements SymbolCallback is
     Emit8((currentInsn.value as uint8) | reg);
 end sub;
 
-@impl sub BitOperation is
-    var bit: Operand; var op: Operand;
-    ReadTwo(&bit, &op);
+sub EmitBit(bit: [Operand], op: [Operand], opcode: uint8) is
     if bit.kind != OPERAND_VALUE then BadOperand(); end if;
-    if (bit.unknown == 0) and ((bit.wide != 0) or (bit.value < 0) or (bit.value > 7)) then
+    if (validating != 0) and (bit.unknown == 0) and ((bit.wide != 0) or (bit.value < 0) or (bit.value > 7)) then
         SimpleError("bit number out of range (0..7)");
     end if;
-    var reg := ByteCode(&op);
-    Prefix(&op); Emit8(0xcb); Displacement(&op);
+    var reg := ByteCode(op);
+    Prefix(op); Emit8(0xcb); Displacement(op);
     Emit8(opcode | ((bit.value as uint8)<<3) | reg);
 end sub;
+sub BitOperation(opcode: uint8) is
+    var bit: Operand; var op: Operand;
+    ReadTwo(&bit, &op);
+    EmitBit(&bit, &op, opcode);
+end sub;
 sub BitCb implements SymbolCallback is BitOperation(currentInsn.value as uint8); end sub;
+
+# SET is both a mutable equate and a bit instruction. The comma, rather than
+# the presence of a label or colon, distinguishes the two complete grammars.
+sub SetCb implements SymbolCallback is
+    var separator := ReadExpression();
+    if separator == ',' then
+        var bit: Operand; var op: Operand;
+        bit.kind := OPERAND_VALUE;
+        SaveValue(&bit);
+        RequireEnd(ReadOperand(&op));
+        SetImplicitLabel();
+        EmitBit(&bit, &op, 0xc0);
+        return;
+    end if;
+    RequireEnd(separator);
+    if currentLabel == nil then SimpleError("set assignment requires a label"); end if;
+    if (currentLabel.callback == EquLabelCb) or (currentLabel.definitionPass == 255) then
+        SimpleError("label already defined");
+    end if;
+    currentLabel.value := tokenNumber;
+    currentLabel.wide := tokenWide;
+    currentLabel.callback := SetLabelCb;
+    currentLabel.unresolved := expressionUnknown;
+    currentLabel.definitionPass := pass;
+    currentLabel.definitionLine := lineno;
+end sub;
 
 sub IoCb implements SymbolCallback is
     var dest: Operand; var src: Operand;
@@ -1351,7 +1387,7 @@ sub IoCb implements SymbolCallback is
     if port.kind == OPERAND_ADDRESS then
         if reg.reg != 7 then BadOperand(); end if;
         LoadValue(port); CheckByte();
-        if (port.unknown == 0) and (port.value < 0) then SimpleError("port number out of range (0..255)"); end if;
+        if (validating != 0) and (port.unknown == 0) and (port.value < 0) then SimpleError("port number out of range (0..255)"); end if;
         if input != 0 then Emit8(0xdb); else Emit8(0xd3); end if;
         Emit8(port.value as uint8);
     elseif (port.kind == OPERAND_INDIRECT) and (port.reg == 7) then
@@ -1362,7 +1398,7 @@ end sub;
 
 sub ImCb implements SymbolCallback is
     ExpectExpression();
-    if (expressionUnknown == 0) and ((tokenWide != 0) or (tokenNumber < 0) or (tokenNumber > 2)) then
+    if (validating != 0) and (expressionUnknown == 0) and ((tokenWide != 0) or (tokenNumber < 0) or (tokenNumber > 2)) then
         SimpleError("interrupt mode out of range (0..2)");
     end if;
     Emit8(0xed);
@@ -1784,6 +1820,14 @@ loop
     end if;
 end loop;
 CheckForUndefinedSymbols(1);
+# Revisit the now-stable source before opening any output. Earlier passes can
+# legally see oversized stale forward targets while conditionals shrink.
+pass := pass + 1;
+validating := 1;
+Pass();
+CheckSetConvergence();
+CheckForUndefinedSymbols(1);
+if labelsChanged != 0 then SimpleError("assembly changed during validation pass"); end if;
 ValidateMetadataSymbols();
 if FCBOpenOut(&outputFile, outputFilename) != 0 then SimpleError("cannot open output"); end if;
 if listingFilename != nil then

@@ -1,0 +1,79 @@
+name: Owned native Z80 assembler
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - '.github/workflows/cowasm-z80.yml'
+      - 'bootstrap/**'
+      - 'src/cowasm/archz80.cow'
+      - 'rt/**'
+      - 'scripts/compile.py'
+      - 'scripts/assemble-8080.py'
+      - 'scripts/assemble-z80.py'
+      - 'tests/test_cowasmz80.py'
+  pull_request:
+    paths:
+      - '.github/workflows/cowasm-z80.yml'
+      - 'bootstrap/**'
+      - 'src/cowasm/archz80.cow'
+      - 'rt/**'
+      - 'scripts/compile.py'
+      - 'scripts/assemble-8080.py'
+      - 'scripts/assemble-z80.py'
+      - 'tests/test_cowasmz80.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  native-opcodes:
+    name: Native opcode and failure oracles / ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run independent native assembler checks
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p .obj
+          python3 tests/test_cowasmz80.py -v 2>&1 | tee .obj/cowasm-z80-tests.log
+      - name: Record actual host and compiler
+        if: always()
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, platform, subprocess
+          from pathlib import Path
+          Path('.obj').mkdir(exist_ok=True)
+          record = {
+              'sourceCommit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
+              'sourceTree': subprocess.check_output(['git', 'rev-parse', 'HEAD^{tree}'], text=True).strip(),
+              'system': platform.system(), 'architecture': platform.machine(),
+              'cc': subprocess.check_output(['cc', '--version'], text=True).splitlines()[0],
+              'scope': 'native bootstrap-built assembler opcode/error/publication checks',
+              'excluded': ['Windows', 'WASM', 'CP/M-hosted assembler execution'],
+          }
+          Path('.obj/cowasm-z80-host.json').write_text(json.dumps(record, indent=2) + '\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cowasm-z80-native-${{ matrix.os }}
+          path: |
+            .obj/cowasm-z80-tests.log
+            .obj/cowasm-z80-host.json
+          if-no-files-found: error

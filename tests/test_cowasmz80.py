@@ -114,6 +114,12 @@ class CowasmZ80Tests(unittest.TestCase):
             "ex de,hl\nex af,af'\nex (sp),hl\nex (sp),ix\nex (sp),iy\nexx",
             "c5 d5 e5 f5 dde5 fde5 c1 d1 e1 f1 dde1 fde1 eb 08 e3 dde3 fde3 d9")
 
+    def test_existing_backend_stack_aliases_mean_16_bit_pairs(self):
+        # E_stackref's B/D/H spellings are retained emitter compatibility;
+        # these encode BC/DE/HL stack operations, never byte-sized pushes.
+        self.succeeds("push b\npush d\npush h\npop b\npop d\npop h",
+                      "c5 d5 e5 c1 d1 e1")
+
     def test_8_bit_arithmetic_and_emitted_accumulator_aliases(self):
         self.succeeds(
             "add a,b\nadd a,(hl)\nadd a,17\nadd a,(ix-128)\n"
@@ -152,6 +158,13 @@ class CowasmZ80Tests(unittest.TestCase):
             "set 0,(ix-128)\nres 7,(iy+127)\nset 7,a\nres 0,(hl)\n"
             "counter set counter+1\ndb counter",
             "cb40 cb7f cb56 ddcb80c6 fdcb7fbe cbff cb86 03")
+
+    def test_labeled_set_bit_is_an_instruction_not_a_symbol_assignment(self):
+        for label in ("start:", "start"):
+            with self.subTest(label=label):
+                self.succeeds(f"{label} set 0,a\njp start", "cbc7 c30001")
+        self.succeeds("value set 1\nstart: set value,a\nvalue set value+1\n"
+                      "db value\njp start", "cbcf 02 c30001")
 
     def test_conditions_jumps_calls_returns_and_restart_dialect(self):
         self.succeeds(
@@ -249,6 +262,29 @@ class CowasmZ80Tests(unittest.TestCase):
         self.succeeds("if enabled\nnop\nendif\njr near\nnear: jr far\nds 128\n"
                       "far: ret\nenabled equ gate\ngate equ 1",
                       bytes.fromhex("00 1800 c38601") + bytes(128) + b"\xc9")
+
+    def test_ranges_use_converged_layout_after_forward_conditional_shrinks(self):
+        # A previous pass places FINISH out of range; the resolved condition
+        # removes that padding. Neither stale DJNZ nor stale byte-immediate
+        # values may turn this valid final layout into an early failure.
+        self.succeeds("djnz finish\nif 1-enabled\nds 128\nendif\nfinish: ret\n"
+                      "enabled equ gate\ngate equ 1", "1000 c9")
+        self.succeeds("ld a,finish\nif 1-enabled\nds 256\nendif\nfinish: ret\n"
+                      "enabled equ gate\ngate equ 1", "3e02 c9", origin="0")
+
+    def test_expression_errors_wait_for_resolved_forward_layout(self):
+        # FINISH-START is provisionally zero, then one after ENABLED resolves.
+        # Only the final dry pass can decide these semantic expression errors.
+        suffix = "\nstart:\nif enabled\ndb 1\nendif\nfinish:\nenabled equ 1"
+        for expression, expected in (
+            ("db 42/(finish-start)", "2a01"),
+            ("dword 4294967295+(1-(finish-start))", "ffffffff01"),
+            ("dword 1 shl (32-(finish-start))", "0000008001"),
+        ):
+            with self.subTest(expression=expression):
+                self.succeeds(expression + suffix, expected, origin="0")
+        self.fails("db 42/(finish-start)" + suffix.replace("enabled equ 1", "enabled equ 0"),
+                   "division by zero", origin="0")
 
     def test_far_djnz_rejects_instead_of_changing_flags(self):
         self.fails("djnz far\nds 128\nfar: ret", "out of range")

@@ -1,0 +1,11 @@
+include "cowgol.coh";
+
+# These are actual uint32 initializers, not assembler-only probes. Their
+# generated DWORD values cross both the signed-32 boundary and UINT32_MAX.
+var values: uint32[] := {0, 2147483648, 4294967295};
+var index: @indexof values := 0;
+while index < @sizeof values loop
+    print_hex_i32(values[index]);
+    print_nl();
+    index := index + 1;
+end loop;
