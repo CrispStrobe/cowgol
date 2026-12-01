@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "scope": "A01 undefined layout diagnostics; native assembler only",
+  "sourceCommit": "2aac9b611197f78fdf11c95c6cea7bfd29aa7d21",
+  "sourceTree": "1fd1e11d50e5b51710918a32d135492ac50dcb28",
+  "sourceDirty": false,
+  "remoteEquivalentCommit": "95bbc4c2dec0da4b958b2617a5f91cbdafea3300",
+  "remoteEquivalentTree": "1fd1e11d50e5b51710918a32d135492ac50dcb28",
+  "parentRemoteCommit": "edd5eeb23aaaee9d6eea5b8dd9d48788cd95cc94",
+  "checks": {
+    "bootstrapAssemblerTests": 30,
+    "freshNativeAssemblerTests": 30,
+    "finiteCompilerCasesWithExactBytesAndGuestOracles": 7,
+    "cpmHostedAssemblerControls": 14,
+    "beforeAfterMissingLayoutNegativeControls": 3,
+    "bootstrapRegenerationRequired": false
+  },
+  "environment": {
+    "node": "v24.22.3",
+    "cc": "cc (Debian 14.2.0-19) 14.2.0"
+  },
+  "evidence": {
+    "assembler-qualification.json": {
+      "bytes": 12261,
+      "sha256": "bef344c60c1807e0875ef2cf68f37d6a4d58afeb09fc5237a2bcef61061a79e4"
+    },
+    "bootstrap-tests.log": {
+      "bytes": 3987,
+      "sha256": "3be7664ac161fedcfb5150d92188683e3097134d273f3a81231d3ff8ec474467"
+    },
+    "native-tests.log": {
+      "bytes": 3987,
+      "sha256": "11c419a972112a63e3438d53882ac0b4c8b662b7c83d21389538477536e5930d"
+    },
+    "negative-control.json": {
+      "bytes": 5740,
+      "sha256": "724cdfa21a755051f89dcbb54cdf77d3e7c37356c059287d4a51f900ebea1594"
+    }
+  },
+  "remainingGates": [
+    "Hosted PR checks for the updated A01 head and integration tree.",
+    "Production A02/A03 assembler adoption remains separate; zmac is still selected."
+  ],
+  "scopeNotes": [
+    "The original compiler package and native-reference manifest remain pinned to 3821a7cfcc7347440648b5fe74b4013dd805ba05. They provide unchanged assembly/reference COM inputs; the native and CP/M-hosted assemblers were freshly built from the repaired source tree.",
+    "The local Git commit and remote GitHub API commit have different identities but the same complete Git tree. Raw receipts retain the locally observed commit identity."
+  ]
+}

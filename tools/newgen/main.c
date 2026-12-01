@@ -160,6 +160,7 @@ Rule* genrule(int lineno, Node* pattern, reg_t result)
 
 	Rule* r = calloc(sizeof(Rule), 1);
 	r->lineno = lineno;
+	r->source_order = rulescount;
 	r->pattern = pattern;
 	r->result_reg = result;
 
@@ -209,7 +210,10 @@ static int sort_rule_cb(const void* left, const void* right)
 		return -1;
 	if ((*r1)->cost < (*r2)->cost)
 		return 1;
-	return 0;
+	/* Matching selects the first rule. Preserve declaration priority when
+	 * complexities tie; C qsort does not promise a stable ordering. */
+	return ((*r1)->source_order > (*r2)->source_order)
+		- ((*r1)->source_order < (*r2)->source_order);
 }
 
 static void calculate_pattern_size(Node* node)

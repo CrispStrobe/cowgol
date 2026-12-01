@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "scope": "Undefined DS/ORG/IF witnesses fail with the original assembler and report their use location after repair",
+  "parentRemoteCommit": "edd5eeb23aaaee9d6eea5b8dd9d48788cd95cc94",
+  "parentAssemblerSourceSha256": "9019c2ea78a1eb0127678274b1d21688901de594e720ab55b5428edea42445e2",
+  "sourceCommit": "2aac9b611197f78fdf11c95c6cea7bfd29aa7d21",
+  "sourceTree": "1fd1e11d50e5b51710918a32d135492ac50dcb28",
+  "sourceDirty": false,
+  "unchangedBootstrapAndCgenInputs": {
+    "bootstrap/cowbe-cgen.bootstrap.c": "bfce5371a07cdcc4a3f712191347dc4ae6a40fa11a91e94393b106cb0466c9c4",
+    "bootstrap/cowfe-cgen.bootstrap.c": "99dd7afc0f5d17b8348c7598ad845f8e4ade05574cc9ea8281e2b9d416b02f7a",
+    "bootstrap/cowlink-cgen.bootstrap.c": "799e2b0c9858e64f6f41b43bd0e9d02b523b909ff494407f7172bd45f0d8fe93",
+    "bootstrap/cowwrap.bootstrap.c": "5d35186109fc66bc3ac9b86f48433b40179e611cad8f1e175b405637dcfea581",
+    "rt/cgen/argv.coh": "c795603408bc65da8ae0dfe6acab6760a86e02ca3fb674e02bdf7a859d4c8db4",
+    "rt/cgen/brickwright-avr.h": "28f048c2a6d0cae27dbf46aea2c232c10e2a3195ffc1c0bf59bdf85b660e70b0",
+    "rt/cgen/brickwright-console.h": "1f4bab5ea244564ef0f9b57cd74c4e2002e643b2051dc55a5fd0241e37040593",
+    "rt/cgen/brickwright-wasm.h": "350c75835af684520bd5439454e6221a8c2dd432a8a46cafd337447cc32f9dc4",
+    "rt/cgen/brickwright.coh": "02f35f6a5b8d9968eefd835a79ad03dc8c0db58aa0b035822449db18aad1dd95",
+    "rt/cgen/brickwright.h": "13d50114b8576e6d9b30efc8e8faa58039f2b164577ca87eb93e27c230284726",
+    "rt/cgen/build.py": "e23fd6f863e171525431792ae29154c77bafffed35eafaf7d004ed42a54b6800",
+    "rt/cgen/cowgol.coh": "b0eb53c0129a8b212ee0314c0fb098e8f80f29120ad3661257d00570c40c9425",
+    "rt/cgen/cowgol.cos": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "rt/cgen/cowgol.h": "eabb40181fdccbb3bb66218671b64dd5c64c3de8105005cca1143e0398e3423b",
+    "rt/cgen/file.coh": "91e834e3ad880ef91aa1b031512de1ce34e009008cc1494f261312fa456ee956",
+    "rt/cgen/malloc.coh": "839a58db88124105b1f7a4bdf10c404ca6f0d8bdc9350d72b064ac2161ec508e"
+  },
+  "binarySha256": {
+    "before": "2d716eac65052e010061c5c1ec3248411c52286b22c172869de4d7578a8307e4",
+    "after": "5aa74994c32bb3c38eb60e7684c1e41afafd13d8ea0c629f86195a6e71fef860"
+  },
+  "cases": [
+    {
+      "directive": "ds",
+      "source": "org 100h\nds missing\nend\n",
+      "before": {
+        "exitCode": 1,
+        "output": "CP/M Assembler (C) 2020 David Given; 4096kB free\nPass 1\nPass 2\nPass 3\nPass 4\nPass 5\nPass 6\nPass 7\nPass 8\nPass 9\nPass 10\nPass 11\nPass 12\nPass 13\nPass 14\nPass 15\nPass 16\nPass 17\nPass 18\nPass 19\nPass 20\nPass 21\nPass 22\nPass 23\nPass 24\nPass 25\nPass 26\nPass 27\nPass 28\nPass 29\nPass 30\nPass 31\nPass 32\ninput.asm:3: error at line 3: assembly did not converge after 32 passes\n",
+        "previousOutputPreserved": true
+      },
+      "after": {
+        "exitCode": 1,
+        "output": "CP/M Assembler (C) 2020 David Given; 4096kB free\nPass 1\nPass 2\nPass 3\nPass 4\nPass 5\nPass 6\nPass 7\nPass 8\nPass 9\nPass 10\nPass 11\nPass 12\nPass 13\nPass 14\nPass 15\nPass 16\nPass 17\nPass 18\nPass 19\nPass 20\nPass 21\nPass 22\nPass 23\nPass 24\nPass 25\nPass 26\nPass 27\nPass 28\nPass 29\nPass 30\nPass 31\nPass 32\ninput.asm:2: error at line 2: undefined symbol: MISSING\ninput.asm:2: error at line 2: undefined symbols\n",
+        "previousOutputPreserved": true
+      }
+    },
+    {
+      "directive": "org",
+      "source": "org 100h\norg missing\nend\n",
+      "before": {
+        "exitCode": 1,
+        "output": "CP/M Assembler (C) 2020 David Given; 4096kB free\nPass 1\nPass 2\nPass 3\nPass 4\nPass 5\nPass 6\nPass 7\nPass 8\nPass 9\nPass 10\nPass 11\nPass 12\nPass 13\nPass 14\nPass 15\nPass 16\nPass 17\nPass 18\nPass 19\nPass 20\nPass 21\nPass 22\nPass 23\nPass 24\nPass 25\nPass 26\nPass 27\nPass 28\nPass 29\nPass 30\nPass 31\nPass 32\ninput.asm:3: error at line 3: assembly did not converge after 32 passes\n",
+        "previousOutputPreserved": true
+      },
+      "after": {
+        "exitCode": 1,
+        "output": "CP/M Assembler (C) 2020 David Given; 4096kB free\nPass 1\nPass 2\nPass 3\nPass 4\nPass 5\nPass 6\nPass 7\nPass 8\nPass 9\nPass 10\nPass 11\nPass 12\nPass 13\nPass 14\nPass 15\nPass 16\nPass 17\nPass 18\nPass 19\nPass 20\nPass 21\nPass 22\nPass 23\nPass 24\nPass 25\nPass 26\nPass 27\nPass 28\nPass 29\nPass 30\nPass 31\nPass 32\ninput.asm:2: error at line 2: undefined symbol: MISSING\ninput.asm:2: error at line 2: undefined symbols\n",
+        "previousOutputPreserved": true
+      }
+    },
+    {
+      "directive": "if",
+      "source": "org 100h\nif missing\ndb 42\nendif\nend\n",
+      "before": {
+        "exitCode": 1,
+        "output": "CP/M Assembler (C) 2020 David Given; 4096kB free\nPass 1\nPass 2\nPass 3\nPass 4\nPass 5\nPass 6\nPass 7\nPass 8\nPass 9\nPass 10\nPass 11\nPass 12\nPass 13\nPass 14\nPass 15\nPass 16\nPass 17\nPass 18\nPass 19\nPass 20\nPass 21\nPass 22\nPass 23\nPass 24\nPass 25\nPass 26\nPass 27\nPass 28\nPass 29\nPass 30\nPass 31\nPass 32\ninput.asm:5: error at line 5: assembly did not converge after 32 passes\n",
+        "previousOutputPreserved": true
+      },
+      "after": {
+        "exitCode": 1,
+        "output": "CP/M Assembler (C) 2020 David Given; 4096kB free\nPass 1\nPass 2\nPass 3\nPass 4\nPass 5\nPass 6\nPass 7\nPass 8\nPass 9\nPass 10\nPass 11\nPass 12\nPass 13\nPass 14\nPass 15\nPass 16\nPass 17\nPass 18\nPass 19\nPass 20\nPass 21\nPass 22\nPass 23\nPass 24\nPass 25\nPass 26\nPass 27\nPass 28\nPass 29\nPass 30\nPass 31\nPass 32\ninput.asm:2: error at line 2: undefined symbol: MISSING\ninput.asm:2: error at line 2: undefined symbols\n",
+        "previousOutputPreserved": true
+      }
+    }
+  ]
+}
