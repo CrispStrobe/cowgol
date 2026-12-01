@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-01T10:59:30.424802+00:00",
+  "sourceProducer": "a56c9ee3f8900d46adbe5abdb56e2fb603242384",
+  "implementationHead": "945ca3a813690eb2691bcf0518f4e43b4533a120",
+  "identicalImplementationTree": "232a2df4a49204527548df9740b7ad9d425e8b30",
+  "packages": [
+    {
+      "path": "cowgol-cpm-wasm-tools.zip",
+      "size": 1083721,
+      "sha256": "25c8e0a26cb10b2b0b33d34337251bc88b9028c71c19108fc847b403a2af4ba4",
+      "sourceCommit": "a56c9ee3f8900d46adbe5abdb56e2fb603242384",
+      "sourceDirty": false,
+      "sourceChangedDuringBuild": false,
+      "files": 31
+    },
+    {
+      "path": "cpmemu-wasm-reference.zip",
+      "size": 418252,
+      "sha256": "691c2792ead26a73f38e7fc69dda89b3d5ecc2277553972b07372c3d9a65da3c",
+      "sourceCommit": "a56c9ee3f8900d46adbe5abdb56e2fb603242384",
+      "sourceDirty": false,
+      "sourceChangedDuringBuild": false,
+      "files": 9
+    }
+  ],
+  "receipts": [
+    {
+      "path": "receipts/native-summary.json.gz",
+      "decodedBytes": 3093,
+      "decodedSha256": "969541fab0a346f8573ee2683c61bc5ca3f9bb2b4c82dddafeb5c20bd4766d32",
+      "bytes": 1179,
+      "sha256": "59a623b67b5685cf03fb7b4dfec344241a54f83f5f5b5b89f62c1af5f99b6137"
+    },
+    {
+      "path": "receipts/native-source-bindings.json.gz",
+      "decodedBytes": 1420,
+      "decodedSha256": "72e2f449679f36fbbff467eb44cf04c9d3584984dd2f48d5d4d17fa97a305730",
+      "bytes": 615,
+      "sha256": "ac86a701e69d16ff4315d26ca427ddad103f385db788a4e7e6798b97f2168061"
+    },
+    {
+      "path": "receipts/native-retro-z80.log.gz",
+      "decodedBytes": 1868,
+      "decodedSha256": "475559b4291764a8226760c201037f7831baa941261f49749e855efc4b22dcb2",
+      "bytes": 497,
+      "sha256": "c2a25f9d4cd71c8fa315eade93193ea89ca901f932393bb4951684191b65645b"
+    },
+    {
+      "path": "receipts/native-retro-8080.log.gz",
+      "decodedBytes": 1868,
+      "decodedSha256": "879b634fb9162bd5c7e4c8bc6df22e63a22da2b49c2abf7149ebc281105b01fa",
+      "bytes": 497,
+      "sha256": "a53132ae4239e6b97dea89c461fa3cc7a47cc45ac1f7604884a1e0d3a642d36e"
+    },
+    {
+      "path": "receipts/selected-cpm.log.gz",
+      "decodedBytes": 245,
+      "decodedSha256": "5c81364996f6ef2e1e41812c5f7b6cae748ec345bb986f4d860068a3faa8e7b2",
+      "bytes": 137,
+      "sha256": "c4ee3a92a67ccd00f8e2d8500fb6f6bccf069a7aa15807cb16161696c5d2e21b"
+    },
+    {
+      "path": "receipts/selected-source-receipt.json.gz",
+      "decodedBytes": 2299,
+      "decodedSha256": "929301ff385a9b4457d5daeb548199a7fb2399531703b80cffaf2ede6dd26517",
+      "bytes": 1040,
+      "sha256": "5fdead5f125c7e08c5ff74d4cd473d728038b117550f005d1be4a369f919e166"
+    },
+    {
+      "path": "receipts/emulator-builder-tests.log.gz",
+      "decodedBytes": 1272,
+      "decodedSha256": "e299c0be1c5d025bb214c64b0480ec71169154af4efad10767f9b52f961f6ec6",
+      "bytes": 344,
+      "sha256": "79dc1f3b5776d4beed95e391e68dcfe7933b7741c61cd4282420f42e9ef2d5ef"
+    },
+    {
+      "path": "receipts/emulator-host-tests.log.gz",
+      "decodedBytes": 2100,
+      "decodedSha256": "f287382462e05b3669505e647664204c2f98498b7298f6edefcc5b041b6aa996",
+      "bytes": 1072,
+      "sha256": "2f95122cc1d870506a89ba5d70ca3f8d32116b7655d20dc97cc39a7620aa39d2"
+    },
+    {
+      "path": "receipts/emulator-native-probes.json.gz",
+      "decodedBytes": 156,
+      "decodedSha256": "463a9cfe628fb6ede737a2421216b718c0c796570422e0401e6f114c104a590f",
+      "bytes": 121,
+      "sha256": "aed1f514359be84add8d788efd6b3f4aabee4e41e5fb5e2e561610e43d5cbe6b"
+    },
+    {
+      "path": "receipts/emulator-wasm-replay.json.gz",
+      "decodedBytes": 39909,
+      "decodedSha256": "b4896fd6908242ae1835a732fff6fd574d4ce4a7c23327d8de2ca289aa54003e",
+      "bytes": 5450,
+      "sha256": "4eb2aa81b4992709e5d1f7829615534c4bf8c081ea9d9c8fe6d88fde989ba3f3"
+    },
+    {
+      "path": "receipts/emulator-clean-verification.json.gz",
+      "decodedBytes": 454,
+      "decodedSha256": "8c4436d9a21ef28e93ee19dbdec689e3e40ff42b456cd6928c5cb5bce717d0f6",
+      "bytes": 299,
+      "sha256": "0145ac6539fb5fb6869e4347a5242dac25aebec8aa990f17d6e1c593a29bd62d"
+    },
+    {
+      "path": "receipts/emulator-byte-bindings.json.gz",
+      "decodedBytes": 806,
+      "decodedSha256": "149a079dd394970f4e4190dd538ead9c09df7a8b316ea7d833c5990e7f6a8084",
+      "bytes": 426,
+      "sha256": "5663a0ee4688231a6b36d20c8b344ce5b14410a17987bb34f2b1e6ef6733d979"
+    },
+    {
+      "path": "receipts/emulator-reconstruction.json.gz",
+      "decodedBytes": 1791,
+      "decodedSha256": "3480c3d37c4b5e44d71ce953ca2bfee6abdb57c3e48b8fcaa76d171f9a305349",
+      "bytes": 705,
+      "sha256": "ab5f28a405375601ca01bb020aef8b5e984247b51c6aadc21bb11fcc77bec874"
+    },
+    {
+      "path": "receipts/compiler-qualification-summary.json.gz",
+      "decodedBytes": 2470,
+      "decodedSha256": "fa26326ae6d2cb2c91136f838414dbdfdb5a1f55b9f2a8285865f0d3f139812f",
+      "bytes": 1152,
+      "sha256": "628b4a9b2b2e5d5738673af101f56373b9c3ebd0a707c4f27061c6a7b599d67b"
+    },
+    {
+      "path": "receipts/compiler-node.json.gz",
+      "decodedBytes": 81528,
+      "decodedSha256": "c9aa5be72284ae1f3f16441b322ebbee7c08610c742f1404499013445bb423e3",
+      "bytes": 9709,
+      "sha256": "a0b5760e831fb0161dd128f8f2afe45df8e7d3e5c891cd0fb9331d3ff3909394"
+    },
+    {
+      "path": "receipts/compiler-native-references.json.gz",
+      "decodedBytes": 18761,
+      "decodedSha256": "20552e654d2a4d201e80a30428f2ff59d891546d0e250138b560c940f04a570a",
+      "bytes": 5099,
+      "sha256": "13898c5e0edd97fd135e577355d0b0705caca5e0a1e7e16f1aefc45870838e90"
+    },
+    {
+      "path": "receipts/compiler-prepared-reconstruction.json.gz",
+      "decodedBytes": 5653,
+      "decodedSha256": "478d985e8a19e8772361fff2ca619f952bd4bd6355d54cc2b01fdab666a612f1",
+      "bytes": 1905,
+      "sha256": "44fedafb1d5c64728b7de750f1813f50e6338ab2a1563afcb4c945bdcf52ab96"
+    },
+    {
+      "path": "receipts/compiler-verifier-tests.log.gz",
+      "decodedBytes": 3252,
+      "decodedSha256": "d5d3ccf40f4bfdc1ccfd808857fabc644f8a18e2c9f81b4f598c5a292d5d19bd",
+      "bytes": 661,
+      "sha256": "30080ec90cf3a40b34c2a45b8a122b0cbb426234faf088b60e31516e56a8b692"
+    },
+    {
+      "path": "receipts/compiler-comparison-tests.log.gz",
+      "decodedBytes": 708,
+      "decodedSha256": "4dcf0e34f288426843bf1bf74dceabcd9d21263baa647cb7f3477eeb33183def",
+      "bytes": 246,
+      "sha256": "478828b5e211714a26d66beb56a05a263fc54d51f7d03e4c4427aea36ae53f75"
+    },
+    {
+      "path": "receipts/compiler-node.log.gz",
+      "decodedBytes": 365,
+      "decodedSha256": "fe5e70f1d89e330f26d2a769101d8b579bf7279f09a36a3b2ea2acbb7baef7e5",
+      "bytes": 229,
+      "sha256": "f1676c1658942b7a611379f7bdc58b2dc5bbdc54813fc9b29bc7a1a364fbadce"
+    },
+    {
+      "path": "receipts/compiler-host-boundary-tests.log.gz",
+      "decodedBytes": 3625,
+      "decodedSha256": "0d0544ad1997fb110404ce21794efb13dbad1cb6f9c45c1f89dca911ee9a6763",
+      "bytes": 1529,
+      "sha256": "29c742873e79750336672b4c91972ffea5855e5bb35de1647835b7601f7fdd6f"
+    },
+    {
+      "path": "receipts/compiler-publication-tests.log.gz",
+      "decodedBytes": 1139,
+      "decodedSha256": "276a3b5eabde1dd47dcb3fa54c86d9f7be442ec5826a06580d61b387abf18453",
+      "bytes": 318,
+      "sha256": "7b102d84f178d4b177500241e13927c9bcc05e6242df0a8e80366614e74b53e0"
+    },
+    {
+      "path": "receipts/pilot-hosted-checks.json.gz",
+      "decodedBytes": 26094,
+      "decodedSha256": "d35a29423f055d791fdf78346676c42713e0d87df3e6502bb6b855ef561796d3",
+      "bytes": 2320,
+      "sha256": "3991a8ba9027012c5a27bd0fd9a2c6838d25dd327837a9e4ebaea81299df81a7"
+    },
+    {
+      "path": "receipts/initial-missing-nasm.txt.gz",
+      "decodedBytes": 320,
+      "decodedSha256": "481e44d04999e68fa8290ecd29d1f4b46318c8231a354980de36325f9ab24ef5",
+      "bytes": 238,
+      "sha256": "69602e4ed2c6f3d02c8635eadcd261ffb61ae820a4635e4f3af3cdb0fab617d3"
+    }
+  ],
+  "note": "Historical development receipts keep their dirty or changed states. Explicit byte bindings connect tested emulator runtime and native implementation bytes to published clean sources; they do not relabel old runs."
+}

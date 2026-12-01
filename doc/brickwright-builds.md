@@ -52,8 +52,8 @@ array defines IDs, sources, drivers, make paths, output filenames and CI workflo
 | `brickwright/arduino-mega` | `dist/brickwright/arduino-mega/` | `program.elf`, `program.hex`, `program.c` | AVR GCC, avr-libc, AVR binutils |
 | `brickwright/atmega168p` | `dist/brickwright/atmega168p/` | `program.elf`, `program.hex`, `program.c` | AVR GCC, avr-libc, AVR binutils |
 | `brickwright/eater6502` | `dist/brickwright/eater6502/` | `program.bin`, `program.asm`, `program.labels` | Native Cowgol build dependencies and 64tass |
-| `brickwright/cpm8080` | `dist/brickwright/cpm8080/` | `program.com`, `program.asm` | Native Cowgol build dependencies; bundled zmac |
-| `brickwright/cpmz80` | `dist/brickwright/cpmz80/` | `program.com`, `program.asm` | Native Cowgol build dependencies; bundled zmac |
+| `brickwright/cpm8080` | `dist/brickwright/cpm8080/` | `program.com`, `program.asm` | Native Cowgol build dependencies; owned 8080 assembler |
+| `brickwright/cpmz80` | `dist/brickwright/cpmz80/` | `program.com`, `program.asm` | Native Cowgol build dependencies; owned Z80 assembler |
 | `brickwright/msdos` | `dist/brickwright/msdos/` | `program.exe`, `program.asm` | Native Cowgol build dependencies, NASM; bundled djlink |
 | `brickwright/riscv32` | `dist/brickwright/riscv32/` | ELF, binary, generated C, load manifest, startup and linker script | Bare-metal RISC-V GCC and binutils |
 | `brickwright/rp2040-sram` | `dist/brickwright/rp2040-sram/` | ELF, binary, generated C, load manifest, startup and linker script | Bare-metal ARM GCC and binutils |

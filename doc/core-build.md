@@ -31,8 +31,8 @@ selects the profile before Python registers toolchains; adding a smaller
 top-level target alone would not isolate dependencies because the inherited
 graph builder materialises every registered rule. zmac and djlink imports
 are now deferred until their production assembler/linker rules are actually
-selected. Z80 CP/M still needs zmac; DOS still needs djlink. The 8080 CP/M
-production route uses the owned assembler.
+selected. Both CP/M production routes now use their owned assemblers; DOS
+still needs djlink. The full graph keeps the explicit zmac reference export.
 
 The normal/full graph retains its former default and every previous target.
 Missing inputs in an explicitly full build are still errors. Core does not
@@ -45,16 +45,15 @@ djlink module files.
 
 For example, `make target/ncpm target/ncpmz` builds both CP/M compiler
 toolchains and six COM applications for each, without importing cpmemu,
-Z80Ex, djlink or any unrelated emulator. The Z80 selection requires the
-zmac source and Bison. `make target/ncpm` alone builds with zmac physically
-absent. The examples appear under `bin/targets/ncpm/` and
+Z80Ex, djlink or any unrelated emulator. Both targets build with zmac
+physically absent. The examples appear under `bin/targets/ncpm/` and
 `bin/targets/ncpmz/`; the usual `bin/cowfe-*`, `bin/cowbe-*`,
 `bin/cowlink-*` and `bin/cowwrap-*` tool aliases are exported too.
 
 Use `make check/ncpm check/ncpmz` to explicitly add the CP/M reference
 executor and run the existing 46-fixture suite on each target. That executor
-still assembles its own BIOS with zmac, so its reference closure explicitly
-includes zmac and Bison for either target. A mixed
+assembles its own BIOS with the owned Z80 assembler, so its reference closure
+requires that assembler's source, cpmemu and Z80Ex, without zmac or Bison. A mixed
 request such as `make target/ncpm check/unixv7` adds only Unix V7's apout
 executor. Merely having a reference directory or a cross assembler installed
 does not select it. Changing goals regenerates the graph, including when
@@ -76,8 +75,8 @@ fuzix6303emu, remain real build prerequisites and failures are not suppressed.
 | Native toolchain names | Production stage | Explicit execution route |
 | --- | --- | --- |
 | `nncgen` | Host C compiler | Native host |
-| `ncpm` | Owned 8080 assembler with validated CP/M layout | cpmemu + Z80Ex; zmac builds the reference BIOS |
-| `ncpmz` | zmac | cpmemu + Z80Ex; zmac builds the reference BIOS |
+| `ncpm` | Owned 8080 assembler with validated CP/M layout | cpmemu + Z80Ex; owned Z80 assembler builds the reference BIOS |
+| `ncpmz` | Owned Z80 assembler with validated CP/M layout | cpmemu + Z80Ex; owned Z80 assembler builds the reference BIOS |
 | `unixv7` | Owned PDP-11 assembler | apout |
 | `bk10dx` | Owned PDP-11 assembler | None; `check/bk10dx` rejects the request |
 | `fuzix6303` | Owned 6303 assembler | Fuzix host + rc2014emu |

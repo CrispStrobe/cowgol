@@ -154,8 +154,10 @@ until their own gates pass.
 
 ### A03 production adoption continuation (1 December 2026)
 
-The next bounded increment preserves native-pilot PR #33 and evidence PR #34
-and adopts the owned Z80 assembler in the maintained native graph/CLI,
+The next bounded increment is [PR #35](https://github.com/CrispStrobe/cowgol/pull/35).
+It preserves native-pilot PR #33 and evidence PR #34, now integrated at
+`25a0c9d1` and `f140190f` with their exact qualified trees, and adopts the
+owned Z80 assembler in the maintained native graph/CLI,
 reference BIOS and reusable CP/M WASM compiler. Both CP/M targets retain an
 explicit zmac reference/legacy-dialect choice. The [continuation report](reports/a03-z80-adoption-20261201/README.md)
 records the 102-branch reconciliation, incremental source checkpoints and
