@@ -147,6 +147,19 @@
       "compilationExecutions": 180,
       "freshWorkerRecoveries": 4,
       "commonExecutionReceiptsEqualAcrossHosts": true
+    },
+    "nativeSelfhost": {
+      "passed": true,
+      "compiledImages": 44,
+      "frontends": 8,
+      "backends": 16,
+      "linkers": 19,
+      "wrappers": 1,
+      "minimumBytesBelowTpaAfterStackWorkspaceAndHeapHeader": 15915,
+      "independentlyReassembledFamilyExtrema": 4,
+      "explicitZmacBytesEqual": true,
+      "receipt": "native-selfhost/qualification.json",
+      "scope": "All44 images built and layout-validated; four extrema additionally match graph and explicit zmac output. Runtime execution of every compiler variant is not claimed."
     }
   },
   "archives": {

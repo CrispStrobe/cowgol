@@ -56,6 +56,18 @@ receipts by digest:
 - Both real CP/M-hosted assembler binaries, including invalid-input output
   preservation, located errors and a full-disk write-failure control.
 
+### CP/M self-hosted compiler compatibility
+
+The new graph rule also validates existing CP/M-hosted compiler binaries.
+A [separate bounded check](native-selfhost/qualification.json) built all
+44 declared executables: eight frontends, sixteen backends, nineteen linkers
+and the wrapper. Every image passed the new `0xe400` memory contract. The
+smallest remaining margin after code, stack, static workspace and allocator
+header is 15,915 bytes. The largest image in each family was independently
+reassembled with retained metadata; all four match both the graph output and
+explicit zmac bytes exactly. This establishes build/layout compatibility and
+representative byte equality, not runtime execution of all 44 variants.
+
 ## Actual portable hosts
 
 All contexts used the identical package and explicit native-zmac references.

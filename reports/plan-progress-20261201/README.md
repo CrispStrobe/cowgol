@@ -152,6 +152,43 @@ combined tree. P02 application-worker/assets adoption, broader contextual
 corpus work, A03 Z80 replacement and unresolved payload attribution remain
 separate gates. The package's default payload policy is still false.
 
+## Hosted checkpoint and next integration actions
+
+The saved observations below cover 03:19–03:27 UTC on 1 December. They are
+source-bound checkpoints, not permanent readiness claims. No required job
+was failed at these observations. Refresh actual heads, jobs and prospective
+trees before acting.
+
+| PR | Observed successful required jobs | Outstanding |
+| --- | ---: | --- |
+| D01 #27 | 23 / 26 | Three CP/M consumers |
+| C01 #29 | 22 / 26 | Four CP/M consumers |
+| D02 #26 | 30 / 47 | Sixteen queued and one running |
+| D03 #30 | 9 / 12 | Three CP/M browsers |
+| A02 #31 | 4 / 40 | Twenty-one queued and fifteen awaiting prerequisite/matrix creation |
+
+[D01/C01's reviewed source, steps and artifact digests](hosted-checkpoints/d01-c01-review/report.md)
+and [the exact D02/D03/A02 gate list](hosted-checkpoints/final-related-status.json)
+are retained. A [final D01/C01 status refresh](hosted-checkpoints/d01-c01-final-status.json)
+records three additional successful jobs; their new consumer logs still require
+inspection before integration. A02's ready event selected fresh native and C-bridge jobs;
+superseded label-event cancellations and skips receive no credit. Its current
+scoped diff does not touch application-WASM inputs, so that separate seven-job
+matrix is path-inapplicable. All forty applicable full-tier gates remain.
+
+The tracker itself has been normally reconciled with qualified main `0dcbb389`.
+Its difference from main contains only the plan, roadmap documentation and
+reports; all production paths equal that qualified main. The new implementation
+continues in the scoped PRs, and every local worktree's tracked edits are saved.
+
+Once each actual gate is green, use a normal expected-head merge and verify
+the resulting tree. D03 must follow D01 and target main; A02 must follow its
+D02/D03 prerequisites and target main. A changed prospective tree needs
+reconciliation and qualification. Keep C01's full same-package profile
+matrix and re-evaluate applicable workflows after each integration. Maintain
+default master as a checked fast-forward of qualified main. The existing
+tracker and task branches preserve all histories and source-specific receipts.
+
 ## Integration requirements
 
 Current-head hosted jobs and exact prospective trees remain authoritative.

@@ -1,3 +1,9 @@
+> Continuation update, 1 December: read the [current progress report](../plan-progress-20261201/README.md)
+> and current `PLAN.md` before using the historical checkpoint below. Main and
+> default master have been synchronized at qualified `0dcbb389`; D02/D03 repairs
+> and A02 PR #31 have newer public heads and exact local evidence. Refresh live
+> hosted gates and preserve temporary-base integration restrictions.
+
 # Finishing task handoff
 
 Finish the user's authorized current Cowgol roadmap implementation batch in CrispStrobe/cowgol. Continue the existing work without asking the same authorization again. The user asked to execute PLAN.md from main/PR21, first reconcile recent PRs/branches, save meaningful checkpoints incrementally to remote GitHub, and complete proper integration. Do not send PR comments, email, or other person-directed messages.

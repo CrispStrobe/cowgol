@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "observedAtUtc": "2026-12-01T03:26:58Z",
+  "scope": "One final status-only refresh following the separately saved detailed log/digest review",
+  "baseMain": "0dcbb389a15ec14146e4f5c5c7c6e23d85f651ae",
+  "pullRequests": [
+    {
+      "number": 27,
+      "head": "2aaa48573fb76552bf27cb76322318939264f6f7",
+      "requiredJobs": 26,
+      "successfulJobsByStatus": 23,
+      "failedJobs": 0,
+      "pendingJobs": [
+        142362391806,
+        142362391857,
+        142362391903
+      ],
+      "runId": 46562848979,
+      "newSuccessStatusNotYetLogReviewed": [
+        142362391770
+      ],
+      "integrationReady": false
+    },
+    {
+      "number": 29,
+      "head": "2b7f4efbcf1d689995dfc87375efb69feb3bbed8",
+      "requiredJobs": 26,
+      "successfulJobsByStatus": 22,
+      "failedJobs": 0,
+      "pendingJobs": [
+        142365679648,
+        142365679663,
+        142365679683,
+        142365679699
+      ],
+      "runId": 46562793737,
+      "newSuccessStatusNotYetLogReviewed": [
+        142365679657,
+        142361087059
+      ],
+      "integrationReady": false
+    }
+  ],
+  "instruction": "Refresh all heads/required jobs and inspect remaining consumer source/digest receipts before an expected-head normal merge; a status-only snapshot is not the final integration receipt."
+}

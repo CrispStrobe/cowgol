@@ -261,7 +261,7 @@
       "minimumJobs": 26,
       "fullTierRequired": false,
       "dependencies": [],
-      "qualifiedLocalProducer": "b177e3f33e7a3f8d7ee46b8bdc1cfcc579e73a97",
+      "qualifiedLocalProducer": "2b7f4efbcf1d689995dfc87375efb69feb3bbed8",
       "scope": "C01 host/embedded-console API increment; broader D03 disposition remains open",
       "reconciledTree": "d5b4286b8a7427c261ba1bb453d52f6cac931977"
     },
@@ -281,13 +281,13 @@
       ],
       "temporaryBase": "work/d01-zmac-provenance-20261130",
       "requiredFinalBase": "main",
-      "qualifiedLocalProducer": "30bad5b222092e6d46afe4a2ccf96f220be59e6b",
+      "qualifiedLocalProducer": "524f042d3cb3af4f3f2fb81db9370954a6316488",
       "scope": "D03 CP/M component/source verification increment; does not clear default payload licensing",
       "reconciledTree": "2d05a047ea0aa4ad55f7cce1324867ea07a3704b"
     },
     {
       "number": 28,
-      "observedHead": "ca2f22bfe4c0941eba1d307bdc46ee3c6eeca351",
+      "observedHead": "d1431f077a368f057a38a3f31b0dc47d4746be3f",
       "requiredWorkflows": [
         ".github/workflows/ccpp.yml",
         ".github/workflows/brickwright.yml"
@@ -295,7 +295,8 @@
       "minimumJobs": 2,
       "fullTierRequired": false,
       "dependencies": [],
-      "scope": "Tracker documentation and raw evidence; refresh actual head and statuses before integration."
+      "scope": "Tracker documentation and raw evidence; refresh actual head and statuses before integration.",
+      "reconciledMain": "0dcbb389a15ec14146e4f5c5c7c6e23d85f651ae"
     },
     {
       "number": 31,
@@ -327,7 +328,8 @@
       "reconciledTree": "5c0e5e0649e94d3c5444955d82c4d639eb6112b0",
       "draft": false,
       "localQualification": "reports/plan-progress-20261201/a02/qualification.json",
-      "gateScopeNote": "Re-evaluated actual A02 diff: application-WASM paths and its checked-in bootstrap/runtime inputs are unchanged, so its seven-job workflow is path-inapplicable here. Retain all40 applicable full-tier jobs and reconsider the set after current-main integration. Label-event cancellation is not a pass; ready-for-review event restores full native/C-bridge selections."
+      "gateScopeNote": "Re-evaluated actual A02 diff: application-WASM paths and its checked-in bootstrap/runtime inputs are unchanged, so its seven-job workflow is path-inapplicable here. Retain all40 applicable full-tier jobs and reconsider the set after current-main integration. Label-event cancellation is not a pass; ready-for-review event restores full native/C-bridge selections.",
+      "qualifiedLocalProducer": "cc456c928877844dd250482ab9077f41b03e1698"
     }
   ],
   "specificSteps": {
