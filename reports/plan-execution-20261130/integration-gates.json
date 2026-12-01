@@ -15,7 +15,7 @@
     "PR24 must target main after P01/PR22 and P03/PR23 integrate; never merge it into its temporary work branch.",
     "Reconcile changed main into each candidate and qualify the resulting exact tree without dropping concurrent work.",
     "Use normal merge commits with freshly verified expected_head_sha; never force-update main or change repository gates/settings.",
-    "PR30 is temporarily based on D01/PR27: integrate PR27 first, then retarget PR30 to main; never merge PR30 into its temporary work branch.",
+    "PR30 used a temporary D01/PR27 base. PR27 integrated first; PR30 then retargeted to main and integrated with its exact qualified tree. The temporary work branch was never an integration destination.",
     "Combined previews work/roadmap-integration-20261130 and work/plan-combined-qualification-20261130 are supplementary evidence only; never merge either as a substitute for scoped PR qualification.",
     "Apply fullTierAdditionalWorkflowJobs only when fullTierRequired is true. Do not treat scoped-tier skipped AVR/Eater jobs as required scoped successes.",
     "Re-evaluate workflow applicability after each base update: newly present source-reproducibility, core/selected and C-profile workflows may add gates beyond these checkpoint minimums.",
@@ -319,7 +319,7 @@
     },
     {
       "number": 28,
-      "observedHead": "37adf257631a153134bf5aa1961834693f37630f",
+      "observedHead": "e552ae1e53440609c55d9ebad04a326e097e1998",
       "requiredWorkflows": [
         ".github/workflows/ccpp.yml",
         ".github/workflows/brickwright.yml"
@@ -328,7 +328,8 @@
       "fullTierRequired": false,
       "dependencies": [],
       "scope": "Tracker documentation and raw evidence; refresh actual head and statuses before integration.",
-      "reconciledMain": "f765aee981d6387f9e6e79b0149f9354ba87bd84"
+      "reconciledMain": "f765aee981d6387f9e6e79b0149f9354ba87bd84",
+      "observedHeadNote": "Published checkpoint before this final documentation clarification; refresh the actual PR ref before integration."
     },
     {
       "number": 31,
@@ -361,7 +362,14 @@
       "draft": false,
       "localQualification": "reports/plan-progress-20261201/a02/qualification.json",
       "gateScopeNote": "Re-evaluated actual A02 diff: application-WASM paths and its checked-in bootstrap/runtime inputs are unchanged, so its seven-job workflow is path-inapplicable here. Retain all40 applicable full-tier jobs and reconsider the set after current-main integration. Label-event cancellation is not a pass; ready-for-review event restores full native/C-bridge selections.",
-      "qualifiedLocalProducer": "cc456c928877844dd250482ab9077f41b03e1698"
+      "qualifiedLocalProducer": "cc456c928877844dd250482ab9077f41b03e1698",
+      "integratedPrerequisites": [
+        27,
+        30
+      ],
+      "remainingPrerequisites": [
+        26
+      ]
     }
   ],
   "specificSteps": {
@@ -392,5 +400,7 @@
     "mergeIntoMain": false,
     "scope": "Supplementary interaction qualification only; scoped hosted jobs and exact future merge trees remain gates",
     "localInteractionStatus": "passed; see reports/plan-continuation-20261130/combined-preview/*/qualification.json"
-  }
+  },
+  "latestHostedSnapshot": "reports/plan-progress-20261201/hosted-checkpoints/final-current-heads/summary.json",
+  "latestHostedSnapshotObservedAtUtc": "2026-12-01T03:54:02Z"
 }

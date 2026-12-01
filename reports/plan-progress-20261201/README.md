@@ -31,13 +31,32 @@ A02 remains saved and locally qualified at `cc456c92` in #31; its temporary
 prerequisite tree is byte-identical to current reconciled D02, but its final
 main retarget must still follow D02's qualified integration.
 
-## Saved implementation checkpoints
+## Latest recorded hosted snapshot
+
+At **03:53:32–03:54:02 UTC on 1 December**, the current-head audit found:
+
+| PR / exact head | Successful required jobs | Outstanding |
+| --- | ---: | --- |
+| A02 #31 / `cc456c92` | 28 / 40 | Twelve queued: Chromium/Firefox CP/M consumers, three embedded-board jobs, seven artifact-matrix jobs |
+| C01 #29 / `c38c23ed` | 0 / 26 | Seven prerequisite jobs queued; nineteen downstream jobs not yet created |
+| D02 #26 / `711f16b6` | 0 / 47 | Nineteen queued, one running; twenty-seven downstream jobs not yet created |
+
+No actionable current failure or cancellation was observed. The [dated source-bound
+snapshot](hosted-checkpoints/final-current-heads/summary.json), complete selected
+job/step lists, workflow selections and head checks are saved together. Skipped
+inapplicable jobs, superseded label-event cancellations and older-head successes
+are excluded. These observations are a checkpoint, not a future merge lease.
+
+## Earlier saved implementation checkpoints
+
+These record the reconciliation and repair history before the integrations
+and newer D02/C01 heads in the current outcome above.
 
 | Work | Published revision | Result and current scope |
 | --- | --- | --- |
 | D01 / PR #27 | `2aaa48573fb76552bf27cb76322318939264f6f7` | Normal merge with qualified P03/A01/P04 main. The sole conflict retains both the four trusted-notice byte rules and the two application-helper byte rules. |
 | C01 / PR #29 | `2b7f4efbcf1d689995dfc87375efb69feb3bbed8` | Normal main reconciliation. The original C-profile implementation needed no further production repair. Fresh native/Node/three-browser qualification is recorded below. |
-| D03 / PR #30 | `5b3b9583cbb39923c9dff350da3ee1af6925cfa6`, then `524f042d3cb3af4f3f2fb81db9370954a6316488` | Reconciles D01 and main, then repairs two original-source comparison controls to respect the stronger trusted-source verifier. Still stacked on D01 until its qualified integration. |
+| D03 / PR #30 | `5b3b9583cbb39923c9dff350da3ee1af6925cfa6`, then `524f042d3cb3af4f3f2fb81db9370954a6316488` | Reconciles D01 and main, then repairs two original-source comparison controls to respect the stronger trusted-source verifier. It was stacked on D01 at this checkpoint and was subsequently retargeted and integrated as recorded above. |
 | D02 / PR #26 | `4c403eaee390126a11cc01304dc3cb5de534e6eb` | Repairs a newly reproduced stale graph and bytecode defect for `src/toolchains.py`; extends real selected-build rejection, artifact-preservation and recovery coverage. |
 
 All original branch histories are preserved. Remote publication used the Git
@@ -118,7 +137,7 @@ images and 230 fixture executions. The first CP/M attempt's missing readline
 header is preserved, alongside the successful rerun on identical clean source.
 Catalog, bootstrap publication and CP/M publication controls also pass.
 
-Current remote head `6362f95e` has exactly the tested repair tree. A proposed
+The then-current remote head `6362f95e` has exactly the tested repair tree. A proposed
 workflow-filter addition was already present in D02, so the duplicate was
 removed by a normal follow-up commit. This does not claim a new workflow fix.
 The [independent review correction](d03/independent-review/README.md) records

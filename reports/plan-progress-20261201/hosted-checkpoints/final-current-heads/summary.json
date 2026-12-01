@@ -1,0 +1,428 @@
+{
+  "schemaVersion": 1,
+  "repository": "CrispStrobe/cowgol",
+  "observationWindow": {
+    "startedAt": "2026-12-01 03:53:32 UTC",
+    "finishedAt": "2026-12-01 03:54:02 UTC"
+  },
+  "dataSource": "Cached GitHub PR metadata, current-head workflow run/check lists, and selected-run job APIs from the recorded observation window. No API requests were made while persisting this snapshot.",
+  "selectionPolicy": "Select the latest current-head run per workflow path; exclude superseded runs and inapplicable skipped jobs. Required downstream jobs not yet materialized remain outstanding, never passed.",
+  "a02ApplicationWasmExclusion": {
+    "pr": 31,
+    "headSha": "cc456c928877844dd250482ab9077f41b03e1698",
+    "excludedJobs": 7,
+    "reason": "The actual A02 diff does not match the application-WASM workflow paths and does not change its checked-in bootstrap C or application runtime inputs, as verified in the prior read-only audit."
+  },
+  "noActionableCurrentFailuresOrCancellations": true,
+  "prs": [
+    {
+      "pr": 31,
+      "url": "https://github.com/CrispStrobe/cowgol/pull/31",
+      "headSha": "cc456c928877844dd250482ab9077f41b03e1698",
+      "headTree": "5c0e5e0649e94d3c5444955d82c4d639eb6112b0",
+      "headRef": "work/a02-8080-adoption-20261201",
+      "baseRef": "work/a02-prerequisites-20261201",
+      "baseSha": "7df46b752aa7d076a6f50c019358a459b57c63fd",
+      "proposedMergeCommit": "58520dad9f6f4b082e41022c8fe82331f96b872e",
+      "draft": false,
+      "state": "open",
+      "requiredSubstantiveJobs": 40,
+      "successfulSubstantiveJobs": 28,
+      "queuedSubstantiveJobs": 12,
+      "runningSubstantiveJobs": 0,
+      "notYetMaterializedSubstantiveJobs": 0,
+      "failedSubstantiveJobs": 0,
+      "cancelledSubstantiveJobs": 0,
+      "ready": false,
+      "selectedWorkflowRuns": 12,
+      "supersededWorkflowRuns": 18,
+      "inapplicableLatestSkippedWorkflowRuns": 0,
+      "rawHeadCheckCounts": {
+        "queued": 12,
+        "success": 29,
+        "cancelled": 15,
+        "skipped": 14
+      },
+      "currentPendingJobs": [
+        {
+          "name": "firmware / esp8266",
+          "jobId": 142373408877,
+          "runId": 46566894995,
+          "workflow": ".github/workflows/brickwright-embedded.yml",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46566894995/job/142373408877"
+        },
+        {
+          "name": "firmware / esp32-c3",
+          "jobId": 142373408993,
+          "runId": 46566894995,
+          "workflow": ".github/workflows/brickwright-embedded.yml",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46566894995/job/142373408993"
+        },
+        {
+          "name": "firmware / microbit-v2",
+          "jobId": 142373409122,
+          "runId": 46566894995,
+          "workflow": ".github/workflows/brickwright-embedded.yml",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46566894995/job/142373409122"
+        },
+        {
+          "name": "artifact / arduino-nano",
+          "jobId": 142376212274,
+          "runId": 46566894970,
+          "workflow": ".github/workflows/brickwright-targets.yml",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46566894970/job/142376212274"
+        },
+        {
+          "name": "artifact / arduino-mega",
+          "jobId": 142376212277,
+          "runId": 46566894970,
+          "workflow": ".github/workflows/brickwright-targets.yml",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46566894970/job/142376212277"
+        },
+        {
+          "name": "artifact / arduino-uno",
+          "jobId": 142376212293,
+          "runId": 46566894970,
+          "workflow": ".github/workflows/brickwright-targets.yml",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46566894970/job/142376212293"
+        },
+        {
+          "name": "artifact / cgen-console",
+          "jobId": 142376212298,
+          "runId": 46566894970,
+          "workflow": ".github/workflows/brickwright-targets.yml",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46566894970/job/142376212298"
+        },
+        {
+          "name": "artifact / eater6502",
+          "jobId": 142376212321,
+          "runId": 46566894970,
+          "workflow": ".github/workflows/brickwright-targets.yml",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46566894970/job/142376212321"
+        },
+        {
+          "name": "artifact / atmega168p",
+          "jobId": 142376212340,
+          "runId": 46566894970,
+          "workflow": ".github/workflows/brickwright-targets.yml",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46566894970/job/142376212340"
+        },
+        {
+          "name": "artifact / cgen-host",
+          "jobId": 142376212424,
+          "runId": 46566894970,
+          "workflow": ".github/workflows/brickwright-targets.yml",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46566894970/job/142376212424"
+        },
+        {
+          "name": "Browser page and worker / chromium",
+          "jobId": 142370966192,
+          "runId": 46565727312,
+          "workflow": ".github/workflows/wasm-cpm-board.yml",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46565727312/job/142370966192"
+        },
+        {
+          "name": "Browser page and worker / firefox",
+          "jobId": 142370966257,
+          "runId": 46565727312,
+          "workflow": ".github/workflows/wasm-cpm-board.yml",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46565727312/job/142370966257"
+        }
+      ]
+    },
+    {
+      "pr": 29,
+      "url": "https://github.com/CrispStrobe/cowgol/pull/29",
+      "headSha": "c38c23ed51a01b3cd2d5a435de225b1223bd9fc8",
+      "headTree": "61b66aaac6644570b13d9feb5ba067cfc467357f",
+      "headRef": "work/c01-profiles-20261130",
+      "baseRef": "main",
+      "baseSha": "f765aee981d6387f9e6e79b0149f9354ba87bd84",
+      "proposedMergeCommit": "4c22360002d5dc795a5b282134f167989169e114",
+      "draft": false,
+      "state": "open",
+      "requiredSubstantiveJobs": 26,
+      "successfulSubstantiveJobs": 0,
+      "queuedSubstantiveJobs": 7,
+      "runningSubstantiveJobs": 0,
+      "notYetMaterializedSubstantiveJobs": 19,
+      "failedSubstantiveJobs": 0,
+      "cancelledSubstantiveJobs": 0,
+      "ready": false,
+      "selectedWorkflowRuns": 6,
+      "supersededWorkflowRuns": 0,
+      "inapplicableLatestSkippedWorkflowRuns": 7,
+      "rawHeadCheckCounts": {
+        "skipped": 12,
+        "queued": 7
+      },
+      "currentPendingJobs": [
+        {
+          "name": "Fresh compiler build and native COM comparison",
+          "jobId": 142381230164,
+          "runId": 46570818171,
+          "workflow": ".github/workflows/wasm-cpm-board.yml",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46570818171/job/142381230164"
+        },
+        {
+          "name": "build-linux",
+          "jobId": 142381224988,
+          "runId": 46570818204,
+          "workflow": ".github/workflows/ccpp.yml",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46570818204/job/142381224988"
+        },
+        {
+          "name": "Fresh application bundles with pinned Emscripten",
+          "jobId": 142381226220,
+          "runId": 46570818443,
+          "workflow": ".github/workflows/wasm-application-host.yml",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46570818443/job/142381226220"
+        },
+        {
+          "name": "Two original-source builds / ubuntu-24.04",
+          "jobId": 142381224692,
+          "runId": 46570818183,
+          "workflow": ".github/workflows/source-reproducibility.yml",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46570818183/job/142381224692"
+        },
+        {
+          "name": "Two original-source builds / macos-15-intel",
+          "jobId": 142381224967,
+          "runId": 46570818183,
+          "workflow": ".github/workflows/source-reproducibility.yml",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46570818183/job/142381224967"
+        },
+        {
+          "name": "Fresh C compiler profiles and native parity",
+          "jobId": 142381225112,
+          "runId": 46570818288,
+          "workflow": ".github/workflows/wasm-cgen-profiles.yml",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46570818288/job/142381225112"
+        },
+        {
+          "name": "cgen-host",
+          "jobId": 142381225077,
+          "runId": 46570818227,
+          "workflow": ".github/workflows/brickwright.yml",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46570818227/job/142381225077"
+        }
+      ]
+    },
+    {
+      "pr": 26,
+      "url": "https://github.com/CrispStrobe/cowgol/pull/26",
+      "headSha": "711f16b6a43f434663cd81fc0ce56214491ca1e1",
+      "headTree": "e1defe68d78f3492bb602d6fec4a05a2de9e3ce1",
+      "headRef": "work/d02-core-isolation-20261130",
+      "baseRef": "main",
+      "baseSha": "f765aee981d6387f9e6e79b0149f9354ba87bd84",
+      "proposedMergeCommit": "7ba644b508947a58439cd980ebd02fa4968605fa",
+      "draft": false,
+      "state": "open",
+      "requiredSubstantiveJobs": 47,
+      "successfulSubstantiveJobs": 0,
+      "queuedSubstantiveJobs": 19,
+      "runningSubstantiveJobs": 1,
+      "notYetMaterializedSubstantiveJobs": 27,
+      "failedSubstantiveJobs": 0,
+      "cancelledSubstantiveJobs": 0,
+      "ready": false,
+      "selectedWorkflowRuns": 13,
+      "supersededWorkflowRuns": 0,
+      "inapplicableLatestSkippedWorkflowRuns": 0,
+      "rawHeadCheckCounts": {
+        "queued": 19,
+        "in_progress": 1
+      },
+      "currentPendingJobs": [
+        {
+          "name": "Fresh application bundles with pinned Emscripten",
+          "jobId": 142381439082,
+          "runId": 46570883018,
+          "workflow": ".github/workflows/wasm-application-host.yml",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46570883018/job/142381439082"
+        },
+        {
+          "name": "stc89c52rc",
+          "jobId": 142381438510,
+          "runId": 46570882780,
+          "workflow": ".github/workflows/brickwright-8051.yml",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46570882780/job/142381438510"
+        },
+        {
+          "name": "eater6502-rom",
+          "jobId": 142381438660,
+          "runId": 46570883083,
+          "workflow": ".github/workflows/brickwright.yml",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46570883083/job/142381438660"
+        },
+        {
+          "name": "cgen-host",
+          "jobId": 142381438991,
+          "runId": 46570883083,
+          "workflow": ".github/workflows/brickwright.yml",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46570883083/job/142381438991"
+        },
+        {
+          "name": "avr-profiles",
+          "jobId": 142381439162,
+          "runId": 46570883083,
+          "workflow": ".github/workflows/brickwright.yml",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46570883083/job/142381439162"
+        },
+        {
+          "name": "wasm32",
+          "jobId": 142381438626,
+          "runId": 46570882764,
+          "workflow": ".github/workflows/brickwright-wasm.yml",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46570882764/job/142381438626"
+        },
+        {
+          "name": "compiler-tools",
+          "jobId": 142381438814,
+          "runId": 46570882764,
+          "workflow": ".github/workflows/brickwright-wasm.yml",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46570882764/job/142381438814"
+        },
+        {
+          "name": "Fresh compiler build and native COM comparison",
+          "jobId": 142381438652,
+          "runId": 46570882887,
+          "workflow": ".github/workflows/wasm-cpm-board.yml",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46570882887/job/142381438652"
+        },
+        {
+          "name": "riscv32-console",
+          "jobId": 142381439056,
+          "runId": 46570883085,
+          "workflow": ".github/workflows/brickwright-riscv.yml",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46570883085/job/142381439056"
+        },
+        {
+          "name": "plan",
+          "jobId": 142381445242,
+          "runId": 46570883014,
+          "workflow": ".github/workflows/brickwright-targets.yml",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46570883014/job/142381445242"
+        },
+        {
+          "name": "build-linux",
+          "jobId": 142381438233,
+          "runId": 46570882769,
+          "workflow": ".github/workflows/ccpp.yml",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46570882769/job/142381438233"
+        },
+        {
+          "name": "rp2040-sram",
+          "jobId": 142381438417,
+          "runId": 46570882787,
+          "workflow": ".github/workflows/brickwright-rp2040.yml",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46570882787/job/142381438417"
+        },
+        {
+          "name": "retro / cpm8080",
+          "jobId": 142381438207,
+          "runId": 46570882768,
+          "workflow": ".github/workflows/brickwright-retro.yml",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46570882768/job/142381438207"
+        },
+        {
+          "name": "retro / msdos",
+          "jobId": 142381438720,
+          "runId": 46570882768,
+          "workflow": ".github/workflows/brickwright-retro.yml",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46570882768/job/142381438720"
+        },
+        {
+          "name": "retro / cpmz80",
+          "jobId": 142381438760,
+          "runId": 46570882768,
+          "workflow": ".github/workflows/brickwright-retro.yml",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46570882768/job/142381438760"
+        },
+        {
+          "name": "isolated-core",
+          "jobId": 142381438440,
+          "runId": 46570882820,
+          "workflow": ".github/workflows/core-build.yml",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46570882820/job/142381438440"
+        },
+        {
+          "name": "selected-targets",
+          "jobId": 142381438714,
+          "runId": 46570882820,
+          "workflow": ".github/workflows/core-build.yml",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46570882820/job/142381438714"
+        },
+        {
+          "name": "Two original-source builds / ubuntu-24.04",
+          "jobId": 142381437889,
+          "runId": 46570882759,
+          "workflow": ".github/workflows/source-reproducibility.yml",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46570882759/job/142381437889"
+        },
+        {
+          "name": "Two original-source builds / macos-15-intel",
+          "jobId": 142381438203,
+          "runId": 46570882759,
+          "workflow": ".github/workflows/source-reproducibility.yml",
+          "status": "in_progress",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46570882759/job/142381438203"
+        },
+        {
+          "name": "plan",
+          "jobId": 142381437995,
+          "runId": 46570882756,
+          "workflow": ".github/workflows/brickwright-embedded.yml",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46570882756/job/142381437995"
+        }
+      ]
+    }
+  ],
+  "files": {
+    "currentJobInventories": "current-jobs.json",
+    "workflowSelection": "workflow-selection.json",
+    "allHeadChecks": "current-head-checks.json"
+  },
+  "readOnlyGitHub": true,
+  "trackedSourceEdits": false
+}
+

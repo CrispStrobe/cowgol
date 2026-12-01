@@ -1,4 +1,9 @@
-# Related hosted CI audit
+# Related hosted CI audit: historical snapshot
+
+The snapshot below predates the completed D01/D03 integrations and the new
+D02/C01 reconciliation heads. Read the [current integration receipt](../latest-main-integration.json)
+and [progress report](../README.md) for the later outcome. Original job and
+artifact identities below remain evidence for their explicitly named trees.
 
 Read-only snapshot: **2026-12-01 03:12:07 UTC**.
 

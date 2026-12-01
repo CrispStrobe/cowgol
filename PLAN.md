@@ -11,8 +11,7 @@ Current qualified `main` and default `master` both point to
 `f765aee981d6387f9e6e79b0149f9354ba87bd84`. P01, P03, A01 and P04 remain
 integrated; D01's provenance/disposition and D03's CP/M component/source
 increment have now integrated after 26 and 12 mandatory hosted jobs passed.
-The
-[current reconciliation and repair report](reports/plan-progress-20261201/README.md)
+The [current reconciliation and repair report](reports/plan-progress-20261201/README.md)
 records all 97 inspected branches, current source identities and new D02/D03
 integration fixes. Recheck remote heads and open PRs before edits; preserve
 later changes. These are checkpoints, not permanent ref-update leases.
@@ -76,7 +75,7 @@ retain their original producing revisions.
 | C01 | [PR #29](https://github.com/CrispStrobe/cowgol/pull/29): portable host/embedded-console C profiles | IN PROGRESS; prior exact-source local qualification retained; current `c38c23ed` normally reconciles integrated D01/D03 main and requires its fresh 26-job hosted set |
 | D03 | [PR #30](https://github.com/CrispStrobe/cowgol/pull/30): CP/M component inventory and trusted-source verification | CP/M INCREMENT INTEGRATED at `f765aee9`, after all 12 required hosted jobs passed and retarget/prospective-tree identity was verified; broader package/SDK attribution remains open |
 
-P01, P03, A01, P04, D01 and the D03 CP/M increment are now integrated on both main and master at `f765aee981d6387f9e6e79b0149f9354ba87bd84`. The remaining branches require reconciliation and exact current-head hosted gates. See the [1 December integration checkpoint](reports/plan-continuation-20261130/integration-20261201.json). Queued/skipped
+P01, P03, A01, P04, D01 and the D03 CP/M increment are now integrated on both main and master at `f765aee981d6387f9e6e79b0149f9354ba87bd84`. D02 and C01 already incorporate this main and require exact current-head hosted gates. See the [latest integration receipt](reports/plan-progress-20261201/latest-main-integration.json). Queued/skipped
 jobs are not passed checks, and the remaining roadmap is not complete. Keep A02/A03 and P02
 behind their stated package/consumer prerequisites; D03 consumes the exact
 D01 disposition instead of inferring permission from the repository license.
@@ -85,12 +84,13 @@ qualified tree; its temporary D01 task base was never an integration destination
 remains false; neither increment completes the downstream browser target or
 consumer-adoption tasks.
 
-## 1 December follow-up repair checkpoint
+## 1 December follow-up repair history
 
-The existing D01 and C01 branches now preserve main through P04 at published
+Before the D01/D03 integrations recorded above, D01 and C01 incorporated
+main through P04 at published
 `2aaa4857` and `2b7f4efb`. D03 reconciles that D01 at `5b3b9583`, then repairs
 P03 comparison controls for the stronger trusted-source checks at `524f042d`.
-D02 repair `4c403eae` (current head `6362f95e` has the same tree) fixes a
+D02 repair `4c403eae` (the subsequent `6362f95e` has the same tree) fixes a
 reproduced missing `src/toolchains.py` content dependency:
 an invalid same-size/timestamp-preserved edit previously returned a stale
 successful build, even after graph deletion because Python bytecode was stale.
@@ -100,8 +100,8 @@ Fresh C01 package qualification passes Node 24 and all three Linux browser
 page/worker engines, native C byte equality and independent execution/link
 oracles. D01's combined byte-preservation and host controls also pass. See the
 [full report and raw evidence](reports/plan-progress-20261201/README.md).
-The new implementation heads require their own current hosted gates; earlier
-green jobs remain historical. None of these reconciliation checkpoints alone
+The current D02/C01 heads and required gates are recorded in the table above;
+earlier green jobs remain historical. None of these reconciliation checkpoints alone
 closes D02/D03's later distribution increments or downstream package adoption.
 
 ### A02 implementation checkpoint
