@@ -1,0 +1,28 @@
+include "cowgol.coh";
+
+# Exercise signed indexed boundaries and the public inline-assembly route
+# inside a complete compiler-generated CP/M application. The JR must grow
+# across the 256-byte data area; only the two written bytes are observed.
+var low: uint8;
+var high: uint8;
+@asm "push ix";
+@asm "push iy";
+@asm "jr z80pilot_after_data";
+@asm "z80pilot_data:";
+@asm "ds 256";
+@asm "z80pilot_after_data:";
+@asm "ld ix,z80pilot_data+128";
+@asm "ld iy,z80pilot_data+128";
+@asm "ld (ix-128),37";
+@asm "ld (iy+127),91";
+@asm "ld a,(ix-128)";
+@asm "ld (", low, "),a";
+@asm "ld a,(iy+127)";
+@asm "ld (", high, "),a";
+@asm "pop iy";
+@asm "pop ix";
+print_i8(low);
+print_char(' ');
+print_i8(high);
+print_nl();
+print("indexed long branch complete\n");

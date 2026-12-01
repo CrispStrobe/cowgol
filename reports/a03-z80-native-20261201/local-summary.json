@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "implementationCommit": "49f6d6063ebf8a6a734c99c449d272893ea89633",
+  "implementationTree": "4eab8a2ee4fbba4c3ee3d725928601c796812cfb",
+  "assemblerSourceSha256": "abdd7d1cab7a06dc8f99682e36e78de661d3b2c2795a23689ad64b5f9a87b564",
+  "focusedTests": {
+    "bootstrap": 45,
+    "freshNative": 45,
+    "existing8080": 33
+  },
+  "nativeQualification": {
+    "nativeFixtures": 46,
+    "contexts": 2,
+    "biosCases": 1,
+    "extraAssemblies": 0,
+    "passed": 49,
+    "failed": 0,
+    "skipped": 0,
+    "executions": 96
+  },
+  "guestHostedCases": 6,
+  "guestHostedStatus": "passed",
+  "oracleAdversarialControls": 18,
+  "familyImages": 44,
+  "familyOwnedComparisons": 4,
+  "familyMinimumRemainingBytesAfterAllocatorHeader": 14259,
+  "productionAdoption": "open",
+  "portableZ80Package": "open",
+  "applicationConsumerAdoption": "open",
+  "physicalHardware": "not tested"
+}

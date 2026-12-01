@@ -1,0 +1,13 @@
+{
+  "system": "Linux",
+  "architecture": "x86_64",
+  "tools": {
+    "cc": "cc (Debian 14.2.0-19) 14.2.0",
+    "make": "GNU Make 4.4.1",
+    "python": "Python 3.12.14"
+  },
+  "implementationCommit": "49f6d6063ebf8a6a734c99c449d272893ea89633",
+  "implementationTree": "4eab8a2ee4fbba4c3ee3d725928601c796812cfb",
+  "nativeSourceProducer": "d6ab9bdfc61c12b825a333a31bbc1ed9f3fa60b5",
+  "compilerCommands": "See native-build.log and full native receipts; tests used bootstrap and freshly rebuilt native compiler routes."
+}

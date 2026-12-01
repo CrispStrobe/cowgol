@@ -1,0 +1,180 @@
+#!/usr/bin/env python3
+"""Preserved A03 family qualification recipe; no guest execution is claimed."""
+import datetime
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import subprocess
+import time
+
+OUT = Path(__file__).resolve().parent
+ROOT = OUT.parents[1]
+SPEC = importlib.util.spec_from_file_location("qualify_z80", ROOT / "tests/cowasmz80/qualify.py")
+Q = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(Q)
+RECEIPT = OUT / "qualification.json"
+R = json.loads(RECEIPT.read_text())
+OWNED = ROOT / "bin/cowasm-for-z80-with-nncgen"
+REFERENCE = ROOT / ".obj/third_party/zmac/+zmac/zmac"
+PRODUCTION = ["src", "bootstrap", "include", "rt", "scripts", "build", "Makefile", "build.py", "config.py", "native_targets.py"]
+
+
+def now():
+    return datetime.datetime.now(datetime.timezone.utc).isoformat()
+
+
+def save():
+    temporary = OUT / "qualification.json.tmp"
+    temporary.write_text(json.dumps(R, indent=2) + "\n")
+    temporary.replace(RECEIPT)
+
+
+def command(label, argv, directory):
+    argv = [str(x) for x in argv]
+    directory.mkdir(parents=True, exist_ok=True)
+    row = {"label": label, "argv": argv, "cwd": str(ROOT), "startedAt": now()}
+    start = time.monotonic()
+    try:
+        p = subprocess.run(argv, cwd=ROOT, stdin=subprocess.DEVNULL, capture_output=True, timeout=120)
+        stdout, stderr = p.stdout, p.stderr
+        row["returnCode"] = p.returncode
+    except subprocess.TimeoutExpired as e:
+        stdout, stderr = e.stdout or b"", e.stderr or b""
+        row.update(returnCode=None, timedOut=True)
+    row["seconds"] = round(time.monotonic() - start, 6)
+    for kind, data in (("stdout", stdout), ("stderr", stderr)):
+        path = directory / (label + "." + kind)
+        path.write_bytes(data)
+        row[kind] = Q.identity(path)
+    R["commands"].append(row)
+    save()
+    if row["returnCode"] != 0:
+        raise ValueError(f"{label} failed; see {directory}")
+    return stdout.decode("utf-8", errors="replace")
+
+
+def main():
+    if R["buildResult"]["returnCode"] != 0:
+        raise ValueError("required 44-image build did not pass")
+    if R["rows"]:
+        raise ValueError("preserve the existing analysis attempt rather than overwrite its rows")
+    R.update(tpaEnd=0xe400, commands=[], representatives=[], guestExecution=False,
+             sourceInventory=Q.identity(OUT / "source-inventory.json"),
+             recipe=Q.identity(Path(__file__)), helper=Q.identity(ROOT / "tests/cowasmz80/qualify.py"),
+             tools={"owned": Q.identity(OWNED), "reference": Q.identity(REFERENCE)},
+             assemblerSource=Q.identity(ROOT / "src/cowasm/archz80.cow"),
+             referenceAssemblerTree=Q.git("rev-parse", R["sourceCommit"] + ":third_party/zmac"))
+    for target in R["targets"]:
+        name = Path(target).name
+        family = name.split("-")[0]
+        directory = OUT / "reference" / name
+        assembly = ROOT / f".obj/src/{family}/+src/{family}/+{name}/cowlink/{name}.z80"
+        image = ROOT / target
+        row = {"target": target, "family": family, "passed": False, "errors": []}
+        R["rows"].append(row)
+        try:
+            row.update(assembly=Q.identity(assembly), graphImage=Q.identity(image))
+            reference = directory / "explicit-reference.cim"
+            listing = command("reference-assemble", [REFERENCE, "-j", "-m", "-l", "-z", "-o", reference, assembly], directory)
+            row["referenceImage"] = Q.identity(reference)
+            row["explicitReferenceMatchesGraph"] = reference.read_bytes() == image.read_bytes()
+            if not row["explicitReferenceMatchesGraph"]:
+                raise ValueError("explicit zmac image differs from the native graph image")
+            metadata = Q.independent_layout(reference.read_bytes(), assembly.read_text())
+            for symbol in ("TOP", "WS", "LOMEM"):
+                # The reference symbol table prints equates with an optional '='.
+                import re
+                matches = re.findall(r"(?mi)^" + symbol + r"[ \t]+=?[ \t]*([0-9a-f]+)[ \t]*\r?$", listing)
+                if len(matches) != 1 or int(matches[0], 16) != metadata["symbols"][symbol]:
+                    raise ValueError(f"reference {symbol} disagrees with independent bytes/linker layout")
+            row.update(layout=metadata, imageBytes=metadata["imageSize"], top=metadata["symbols"]["TOP"],
+                       stackTop=metadata["initialSP"], workspaceStart=metadata["symbols"]["WS"],
+                       workspaceBytes=metadata["workspaceBytes"], lomem=metadata["symbols"]["LOMEM"],
+                       remainingBytesAfterAllocatorHeader=0xe400 - metadata["symbols"]["LOMEM"] - 8,
+                       graphAssemblyPreserved=Q.identity(assembly) == row["assembly"], passed=True)
+            if not row["graphAssemblyPreserved"]:
+                raise ValueError("graph assembly changed")
+        except (OSError, ValueError) as error:
+            row["passed"] = False
+            row["errors"].append(str(error))
+        save()
+        print(("PASS " if row["passed"] else "FAIL ") + target, flush=True)
+    if not all(row["passed"] for row in R["rows"]):
+        raise ValueError("at least one required family image failed reference/layout validation")
+    R["families"] = {}
+    selected = {}
+    for family, count in {"cowfe": 8, "cowbe": 16, "cowlink": 19, "cowwrap": 1}.items():
+        rows = [row for row in R["rows"] if row["family"] == family]
+        if len(rows) != count:
+            raise ValueError(f"expected {count} {family} images, observed {len(rows)}")
+        largest = sorted(rows, key=lambda row: (-row["imageBytes"], row["target"]))[0]
+        tightest = sorted(rows, key=lambda row: (row["remainingBytesAfterAllocatorHeader"], row["target"]))[0]
+        R["families"][family] = {"images": count, "largestImage": largest["target"],
+                                 "largestImageBytes": largest["imageBytes"], "tightestWorkspace": tightest["target"],
+                                 "minimumRemainingBytesAfterAllocatorHeader": tightest["remainingBytesAfterAllocatorHeader"]}
+        for row in (largest, tightest):
+            selected[row["target"]] = row
+    save()
+    for target, baseline in selected.items():
+        name = Path(target).name
+        directory = OUT / "representatives" / name
+        directory.mkdir(parents=True)
+        assembly = ROOT / baseline["assembly"]["path"]
+        binary, metadata_path = directory / "owned.com", directory / "owned-layout.json"
+        row = {"family": baseline["family"], "target": target, "passed": False, "errors": []}
+        R["representatives"].append(row)
+        try:
+            command("owned-assemble", [OWNED, assembly, "-o", binary, "-m", metadata_path], directory)
+            metadata = json.loads(metadata_path.read_text(), object_pairs_hook=Q.unique_members)
+            expected = Q.independent_layout(binary.read_bytes(), assembly.read_text())
+            row.update(binary=Q.identity(binary), metadataFile=Q.identity(metadata_path), metadata=metadata,
+                       ownedGraphImageEqual=binary.read_bytes() == (ROOT / target).read_bytes(),
+                       explicitZmacImageEqual=binary.read_bytes() == (ROOT / baseline["referenceImage"]["path"]).read_bytes(),
+                       metadataEqualsIndependentLayout=json.dumps(metadata, sort_keys=True) == json.dumps(expected, sort_keys=True),
+                       metadataEqualsReferenceLayout=json.dumps(metadata, sort_keys=True) == json.dumps(baseline["layout"], sort_keys=True),
+                       remainingBytesAfterAllocatorHeader=0xe400 - expected["symbols"]["LOMEM"] - 8,
+                       graphAssemblyPreserved=Q.identity(assembly) == baseline["assembly"])
+            for key in ("ownedGraphImageEqual", "explicitZmacImageEqual", "metadataEqualsIndependentLayout", "metadataEqualsReferenceLayout", "graphAssemblyPreserved"):
+                if not row[key]:
+                    row["errors"].append(key + " failed")
+            row["passed"] = not row["errors"]
+        except (OSError, ValueError) as error:
+            row["errors"].append(str(error))
+        save()
+        print(("PASS owned " if row["passed"] else "FAIL owned ") + target, flush=True)
+    inventory = json.loads((OUT / "source-inventory.json").read_text())
+    mismatches = []
+    for item in inventory["files"]:
+        try:
+            if Q.identity(ROOT / item["path"]) != item:
+                mismatches.append(item["path"])
+        except OSError:
+            mismatches.append(item["path"])
+    R["sourceInputsPreserved"] = not mismatches
+    R["changedInputs"] = mismatches
+    R["sourceAfter"] = Q.source_identity()
+    R["productionChangesFromProducer"] = Q.git("diff", "--name-only", R["sourceCommit"], "--", *PRODUCTION).splitlines()
+    R["toolsPreserved"] = Q.identity(OWNED) == R["tools"]["owned"] and Q.identity(REFERENCE) == R["tools"]["reference"]
+    R["builtImages"] = len(R["rows"])
+    R["familyCounts"] = {family: data["images"] for family, data in R["families"].items()}
+    R["minimumRemainingBytesAfterAllocatorHeader"] = min(row["remainingBytesAfterAllocatorHeader"] for row in R["rows"])
+    R["allImageBoundsAndWorkspaceWithinTpa"] = all(row["passed"] for row in R["rows"])
+    R["passed"] = (all(row["passed"] for row in R["representatives"]) and R["sourceInputsPreserved"]
+                   and not R["productionChangesFromProducer"] and R["toolsPreserved"])
+    R.update(complete=True, finishedAt=now())
+    save()
+    print(json.dumps({"passed": R["passed"], "families": R["families"], "representatives": len(R["representatives"]),
+                      "sourceInputsPreserved": R["sourceInputsPreserved"], "toolsPreserved": R["toolsPreserved"]}, indent=2))
+    return 0 if R["passed"] else 1
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except (OSError, ValueError, subprocess.SubprocessError) as error:
+        R["errors"].append(str(error))
+        R.update(passed=False, finishedAt=now())
+        save()
+        print(error, flush=True)
+        raise SystemExit(1)
