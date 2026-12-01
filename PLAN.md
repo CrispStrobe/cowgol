@@ -329,3 +329,32 @@ D02 core/bootstrap and selected-native scope integrated at `bb5f2d5f00b25f2220fc
 ## C01 integration checkpoint (1 December 2026)
 
 PR #29 merged at `034700f7a772b030cf3cbc8b92a83458e01565cd` on exact tree `89c718b911dd749ace5bd9b54cd00672979b726f` after all 28 required hosted jobs passed. All seven scoped implementation PRs are integrated. [C01 integration receipt](reports/plan-progress-20261201/c01-integration-20261201.json) records source, job, artifact and merge identities. Tracker integration and final applicable post-merge checks remain separate. D02/D03 remaining increments, P02/A02/A03/C02, B-series and other roadmap work remain open. No broader licensing clearance is claimed.
+
+
+### A04b optional native oracle continuation (1 December 2026)
+
+A04a implementation PR #40 is integrated at `b9fa553c`, after its 16 actual
+selected jobs passed and its exact tree was verified. Its separately updated
+hosted evidence/tracker PR #41 remains ready, awaiting its two routine jobs.
+Active A03 #38/#39 retain their independent corpus/compiler work.
+
+[A04b implementation #42](https://github.com/CrispStrobe/cowgol/pull/42) is
+saved at `e7819c75`: an explicitly acquired, pinned uz80as 2.02 native oracle
+for Intel 8080 and overlapping Z80 encodings. The clean recovered local run
+passes 10 builder controls, 26 runner controls, 14 inventory controls, the
+existing 33/46 owned regressions and all 87 reviewed expectations (61 strict
+comparisons, 13 shared rejections, 12 characterizations, one unsupported
+witness). The separate 97-input public inventory records 69 whole-image
+matches after explicit directive/EOF/export adaptation and 28 diagnosed
+rejections; all 96 owned program images match the retained compiler package.
+No new compiler-package build, guest execution or provider adoption is claimed.
+
+[Evidence #43](https://github.com/CrispStrobe/cowgol/pull/43) saves the complete
+4,103-file recovered archive and independent verification. Its
+[report](reports/a04b-uz80as-20261201/README.md) records source identities,
+limits, environment interruption, recovery and continuation gates. The final
+selected hosted jobs remain queued/pending; #42/#43 stay unmerged. A04b is
+implemented and locally qualified, with hosted qualification still open.
+Companion private research repositories now have immutable-input survey
+baselines and private evidence; those observations are separate from A03
+consumer adoption and from independent instruction-byte conformance.

@@ -498,6 +498,19 @@ Take one bounded child increment per PR:
 | A04c | An explicitly selected native alternative, only if a candidate's coverage justifies it | Complete claimed emitted/inline syntax, JR relaxation and layout contract, original-source diagnostics, failed-output preservation, native regression and CP/M execution gates |
 | A04d | Optional WASM alternative, only after A04c and a measured product need | Exact dependency/source inventory and reconstruction, all six Node/browser consumers, fresh state, quotas, cancellation/recovery and truthful capability/payload records |
 
+**A04b continuation (1 December 2026): implemented and locally qualified;
+hosted gates OPEN.** [PR #42](https://github.com/CrispStrobe/cowgol/pull/42)
+contains pinned native uz80as tooling at `e7819c75`. The recovered clean run
+passes 87 reviewed expectations and the 10/26/14 focused control suites;
+existing owned 8080/Z80 regressions also pass. Its public emitted-source
+inventory preserves 97 originals and explicit derivatives, with 69 derivative
+whole-image matches and 28 diagnosed rejections. All 96 owned program images
+match the retained `a56c9ee3` package; this is not a new compiler build or guest
+execution. [The evidence report](../reports/a04b-uz80as-20261201/README.md)
+and [PR #43](https://github.com/CrispStrobe/cowgol/pull/43) retain the fresh raw
+archive, independent verification, source identities and remaining gates.
+A04c/A04d production and portable alternatives remain separate.
+
 DoD for A04a/A04b:
 
 - Pin full upstream revisions and source hashes; record build options,
