@@ -901,8 +901,8 @@ pre-change builds on the qualified local C compiler. See the
 The focused Intel macOS hosted job also passes on the exact source tree;
 its five methods, 28 expected-status commands and source-bound artifacts are
 [verified and preserved](../reports/l03-musashi-20261201/hosted-macos-d835a547/README.md).
-Five remaining actual hosted jobs, their artifacts and exact-tree integration
-remain required. Preserve the active A04b/A03 integration order
+Remaining hosted jobs, artifact/content verification and exact-tree
+integration remain required. Preserve the active A04b/A03 integration order
 before changing main. The complete FPU disposition and wider D03 source/
 distribution packages remain separate; this increment is not full L03.
 

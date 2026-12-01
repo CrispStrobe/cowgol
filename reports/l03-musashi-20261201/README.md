@@ -12,7 +12,7 @@ floating-point execution.
 The clean published implementation passes the scoped local gates. The
 [focused Intel macOS hosted job](hosted-macos-d835a547/README.md) also passes
 on that exact tree, with all five methods and 28 expected-status commands
-independently verified. Five other actual hosted gates and exact-tree
+independently verified. Remaining hosted/artifact gates and exact-tree
 integration remain open. This report is
 evidence/tracker work; it does not become the implementation producer.
 
@@ -149,6 +149,13 @@ job: the complete artifact ZIP, full log, 117 source-input hashes, both test
 sources and workflow identity were verified. Its 68000 and 68040 witness
 outputs match the preserved local outputs byte for byte. The original ZIP
 and full job log are retained in a self-contained raw evidence archive.
+
+The [final metadata handoff](final-hosted-handoff.json), captured at
+**23:25:44 CET (22:25:44 UTC)**, records two of six jobs successful and
+four queued. The newly successful `cgen-host` job still needs its separate
+artifact/content review; only the focused macOS gate has completed hosted
+evidence verification here. Repaired #42/#39 still had no completed jobs
+at that cutoff.
 
 1. Both dedicated Linux/Intel macOS jobs must pass the complete source-
    isolation/execution gate and publish their source-bound receipts.

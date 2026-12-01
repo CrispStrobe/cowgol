@@ -1,0 +1,295 @@
+{
+  "observedAt": "2026-12-01 22:25:44 UTC",
+  "source": {
+    "39": {
+      "head": "ae3deba4648814b73a88e5cf06e1be4ff23711f7",
+      "tree": "2de1d5fe278dcfb4fd41b7463dce557d263bad5d"
+    },
+    "42": {
+      "head": "b63d07e854d23d0114c4dcfaa9c353384c00f96d",
+      "tree": "e8b1e729c555fe6340587957afe4b22f52e0ed7a"
+    },
+    "44": {
+      "head": "d835a5478a81dd07cfb157f1e59058170dfd0c93",
+      "tree": "b43f954011af775b7b25dd62d490eeb2c108ba5b"
+    }
+  },
+  "counts": {
+    "39": {
+      "expected": 53,
+      "created": 26,
+      "passed": 0,
+      "queued": 26,
+      "running": 0,
+      "other": [],
+      "notCreated": 27,
+      "successfulJobs": []
+    },
+    "42": {
+      "expected": 18,
+      "created": 11,
+      "passed": 0,
+      "queued": 11,
+      "running": 0,
+      "other": [],
+      "notCreated": 7,
+      "successfulJobs": []
+    },
+    "44": {
+      "expected": 6,
+      "created": 6,
+      "passed": 2,
+      "queued": 4,
+      "running": 0,
+      "other": [],
+      "notCreated": 0,
+      "successfulJobs": [
+        {
+          "id": 143021425628,
+          "name": "68000 hosts and retained 68040 / macos-15-intel",
+          "run_id": 46753148967
+        },
+        {
+          "id": 143021426026,
+          "name": "cgen-host",
+          "run_id": 46753149020
+        }
+      ]
+    }
+  },
+  "l03RawJobRecords": [
+    {
+      "pr": 44,
+      "run": {
+        "id": 46753149009,
+        "name": "C/C++ CI",
+        "status": "queued",
+        "conclusion": null,
+        "run_number": 329,
+        "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46753149009/jobs",
+        "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46753149009/logs",
+        "workflow_id": 433514585
+      },
+      "jobs": {
+        "jobs": [
+          {
+            "id": 143021425886,
+            "name": "build-linux",
+            "status": "queued",
+            "conclusion": null,
+            "run_id": 46753149009,
+            "logs_url": null,
+            "steps": null
+          }
+        ]
+      }
+    },
+    {
+      "pr": 44,
+      "run": {
+        "id": 46753148967,
+        "name": "Musashi 68000 dependency isolation",
+        "status": "queued",
+        "conclusion": null,
+        "run_number": 1,
+        "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46753148967/jobs",
+        "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46753148967/logs",
+        "workflow_id": 437569444
+      },
+      "jobs": {
+        "jobs": [
+          {
+            "id": 143021425628,
+            "name": "68000 hosts and retained 68040 / macos-15-intel",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 46753148967,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Install native build scheduler",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Qualify source closure and actual execution",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Preserve source-bound qualification receipt",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Post Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 11
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 12
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 13
+              }
+            ]
+          },
+          {
+            "id": 143021426129,
+            "name": "68000 hosts and retained 68040 / ubuntu-24.04",
+            "status": "queued",
+            "conclusion": null,
+            "run_id": 46753148967,
+            "logs_url": null,
+            "steps": null
+          }
+        ]
+      }
+    },
+    {
+      "pr": 44,
+      "run": {
+        "id": 46753148978,
+        "name": "Cowgol isolated core and bootstrap",
+        "status": "queued",
+        "conclusion": null,
+        "run_number": 49,
+        "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46753148978/jobs",
+        "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46753148978/logs",
+        "workflow_id": 436185721
+      },
+      "jobs": {
+        "jobs": [
+          {
+            "id": 143021426033,
+            "name": "selected-targets",
+            "status": "queued",
+            "conclusion": null,
+            "run_id": 46753148978,
+            "logs_url": null,
+            "steps": null
+          },
+          {
+            "id": 143021426554,
+            "name": "isolated-core",
+            "status": "queued",
+            "conclusion": null,
+            "run_id": 46753148978,
+            "logs_url": null,
+            "steps": null
+          }
+        ]
+      }
+    },
+    {
+      "pr": 44,
+      "run": {
+        "id": 46753149020,
+        "name": "Brickwright C bridge",
+        "status": "queued",
+        "conclusion": null,
+        "run_number": 329,
+        "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46753149020/jobs",
+        "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46753149020/logs",
+        "workflow_id": 433514584
+      },
+      "jobs": {
+        "jobs": [
+          {
+            "id": 143021426026,
+            "name": "cgen-host",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 46753149020,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Compile and execute the Cowgol host bridge tests",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              }
+            ]
+          },
+          {
+            "id": 143021429111,
+            "name": "eater6502-rom",
+            "status": "completed",
+            "conclusion": "skipped",
+            "run_id": 46753149020,
+            "logs_url": null,
+            "steps": null
+          },
+          {
+            "id": 143021429123,
+            "name": "avr-profiles",
+            "status": "completed",
+            "conclusion": "skipped",
+            "run_id": 46753149020,
+            "logs_url": null,
+            "steps": null
+          }
+        ]
+      }
+    }
+  ],
+  "l03VerifiedHostedJobs": [
+    143021425628
+  ],
+  "l03SuccessfulJobsAwaitingArtifactVerification": [
+    143021426026
+  ],
+  "integration": "Pending all selected jobs, artifact validation, reconciliation and exact-tree gates; no integration claim."
+}
