@@ -78,6 +78,7 @@ class CowasmZ80Tests(unittest.TestCase):
         self.assertIn(f"{self.source}:{line}:", result.stdout + result.stderr)
         for path, data in previous.items():
             self.assertEqual(path.read_bytes(), data, str(path))
+        return result
 
     def test_register_moves_and_indexed_memory_preserve_real_h_l(self):
         self.succeeds(
@@ -402,6 +403,11 @@ class CowasmZ80Tests(unittest.TestCase):
     def test_far_djnz_rejects_instead_of_changing_flags(self):
         self.fails("djnz far\nds 128\nfar: ret", "out of range")
         self.fails("back: ds 127\ndjnz back", "out of range", line=3)
+        # DJNZ starts at displacement 127. The intervening JR then grows and
+        # makes its final displacement 128; validation must still fail before
+        # any of the previously published files are replaced.
+        self.fails("djnz finish\njr far\nds 125\nfinish: nop\nds 4\nfar: ret",
+                   "out of range")
 
     def test_dword_accepts_unsigned_range_without_truncating_operands(self):
         self.succeeds("dword 0,2147483647,2147483648,4294967295,-1,-2147483648",
@@ -496,6 +502,21 @@ class CowasmZ80Tests(unittest.TestCase):
         self.fails("alpha equ beta+1\nbeta equ alpha+1\ndw alpha", "did not converge", line=5)
         self.fails("ds missing", "undefined symbol: MISSING")
         self.fails("org missing", "undefined symbol: MISSING")
+        # A 29-link forward EQU chain leaves exactly the 32nd bounded pass for
+        # promotion discovery, followed by dry validation and final emission.
+        def chain(count):
+            return ("db alpha0\n" + "".join(f"alpha{i} equ alpha{i+1}\n" for i in range(count))
+                    + f"alpha{count} equ 1")
+        result = self.assemble(chain(29))
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(self.image.read_bytes(), b"\x01")
+        self.assertEqual([int(line[5:]) for line in result.stdout.splitlines() if line.startswith("Pass ")],
+                         list(range(1, 35)))
+        # One more link needs a 33rd layout/discovery pass and is rejected at
+        # the unchanged limit, retaining image, listing and metadata sentinels.
+        result = self.fails(chain(30), "did not converge", line=34)
+        self.assertEqual([int(line[5:]) for line in result.stdout.splitlines() if line.startswith("Pass ")],
+                         list(range(1, 33)))
 
     def test_nested_conditionals_and_late_errors_preserve_old_outputs(self):
         self.succeeds("if 0\nif 1\ndb 1\nendif\nelse\ndb 2\nendif", "02")

@@ -373,7 +373,7 @@ export async function qualify(environment) {
       check(await sha256(encoder.encode(scenario.source)) === scenario.sourceSha256, 'source digest mismatch');
       const compiled = await compile(scenario.source, requestOptions(environment, scenario, target));
       results.push(await execute(environment, scenario, target, compiled));
-      if (scenario.id === 'disk-roundtrip') {
+      if (scenario.id === 'disk-roundtrip' || scenario.id === 'z80-batch-relaxation') {
         const reference = await compile(scenario.source,
           {...requestOptions(environment, scenario, target), assembler: 'zmac'});
         check(reference.com.length === compiled.com.length &&

@@ -98,6 +98,14 @@
       ],
       "sourceFile": "tests/cowasmz80/fixtures/intel-aliases.cow",
       "stdout": "42 77 91\r\n"
+    },
+    {
+      "id": "z80-batch-relaxation",
+      "targets": [
+        "cpmz80"
+      ],
+      "sourceFile": "tests/cowasmz80/fixtures/batch-relaxation.cow",
+      "stdout": "batch relaxation complete\r\n"
     }
   ],
   "loop": {
