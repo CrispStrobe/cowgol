@@ -316,6 +316,34 @@ compiler pin stays at its qualified functional producer `34220949`; fresh
 public hosted results must bind their own producer to the `d9ef558b` head or
 its exact-tree synthetic merge. The superseded `34220949` queue is not counted.
 
+## Saved hosted queue checkpoint
+
+The [public pending checkpoint](hosted-pending/hosted-d9ef558b-pending.README.md)
+records the 1 December 2026, 19:02 CET snapshot: 14 workflows are queued or
+pending, all 22 instantiated jobs have no assigned runner or executed step,
+and 27 dependent jobs have not yet been created. None of the 49 required
+actual jobs has succeeded. Its verified 33-file archive preserves raw API
+responses, exact head/merge/tree identities, required job and artifact names,
+the concurrency investigation, and four prepared verification helpers.
+Those helpers have not qualified any final-head hosted artifact.
+
+The [private aggregate](hosted-pending/private-848ca2b0-summary.json) records
+the 18:59 CET snapshot: all 12 jobs are queued, with no assigned runner,
+executed step or downloadable artifact. Complete private queue evidence is
+saved separately at [commit c68730ac](https://github.com/CrispStrobe/cowgol-corpus/tree/c68730ace6a96ba9901bde02248c4320f4310893/reports/a03-owned-z80-20261201/hosted-pending-848ca2b0)
+on `work/a03-hosted-evidence-20261201`; PR #17 stays at `848ca2b0`.
+All superseded same-PR runs investigated in both repositories are already
+completed. No actionable obsolete run remains to cancel, and the available
+metadata does not establish the queue's cause.
+
+When current hosted results become available, retain their full job logs,
+API records and verified artifact bytes with their actual producer identities.
+Integrate PR #39 and private PR #17 only after their own required jobs pass.
+Then bring the integrated compiler into this progress branch, qualify its
+routine checks, and integrate PR #38 while keeping public main/master aligned
+without force. The separate private pending-evidence commit can follow the
+private source integration as a documentation-only change.
+
 ## Remaining gates and task scope
 
 This report is still an in-progress checkpoint. Complete local native, portable,

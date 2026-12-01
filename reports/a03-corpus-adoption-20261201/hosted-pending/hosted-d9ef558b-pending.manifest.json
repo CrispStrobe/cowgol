@@ -1,0 +1,190 @@
+{
+  "api_repository_scope": [
+    "CrispStrobe/cowgol"
+  ],
+  "archive": {
+    "bytes": 39400,
+    "path": "hosted-d9ef558b-pending.tar.xz",
+    "sha256": "df3ed7391c6a13ba5272af70b4b019a31a743cee0be1ba1de191e791cd3a1e92"
+  },
+  "checkout_commit": "f5cdca4c00daa9028aafd9261351d784ab1aba06",
+  "complete_readback_verified": true,
+  "files": [
+    {
+      "bytes": 5336,
+      "path": "README.md",
+      "sha256": "4c5a3c88c4e18d8ff8d858c714fd36a070e4e6ab89ea215fd223f231bbcbf53c"
+    },
+    {
+      "bytes": 110513,
+      "path": "api/check-runs.json",
+      "sha256": "8f701466ab3826796c20f16993d68817b5fe2e7311b0e65514b89e7d37485761"
+    },
+    {
+      "bytes": 1805,
+      "path": "api/head-commit.json",
+      "sha256": "c27dce9aef11f4ded9c6e55ed98d5a8bcf3408e29690faa2b080355304a39441"
+    },
+    {
+      "bytes": 1102,
+      "path": "api/jobs-46707247936.json",
+      "sha256": "e0d90ed2ed0c072d04cf39ce84c49f713d273f5b51252bc292072be446480f41"
+    },
+    {
+      "bytes": 1099,
+      "path": "api/jobs-46707247952.json",
+      "sha256": "acea25b309b736ec2bc2b2546df8d1a96f35cd19672097f7c150bb7f657a954c"
+    },
+    {
+      "bytes": 1100,
+      "path": "api/jobs-46707248000.json",
+      "sha256": "898fb8d4a1fc82e6894c3760c14a88015d6facab74138d85ed09ec474dc0d26f"
+    },
+    {
+      "bytes": 1107,
+      "path": "api/jobs-46707248003.json",
+      "sha256": "6f9ca497e3f24f3643cadc03af8cf87cc9152c520cd0bbf0fbcd7381905dd5b2"
+    },
+    {
+      "bytes": 2163,
+      "path": "api/jobs-46707248036.json",
+      "sha256": "3ce25164e3203a8fa5fa6766c831802ddb19499ce95760930cc97ca12ed28a46"
+    },
+    {
+      "bytes": 2249,
+      "path": "api/jobs-46707248072.json",
+      "sha256": "3cb22409c4a2a368e9a58371865b7931a9049040a580e12683800acfc8ba8fe4"
+    },
+    {
+      "bytes": 2263,
+      "path": "api/jobs-46707248117.json",
+      "sha256": "04c33118c73f3bd4b24185380d420e7492986a30538cb46ee813a15f986047b0"
+    },
+    {
+      "bytes": 1140,
+      "path": "api/jobs-46707248170.json",
+      "sha256": "b7a8e6ce5aaadf423b27b36d96e9082a568f888387e748de6c41d85ae58ab0ed"
+    },
+    {
+      "bytes": 3220,
+      "path": "api/jobs-46707248183.json",
+      "sha256": "1999a8c5cdea3b73b60cd7bbd2cdcdfc5a046bc342ab47e41051a0d311be551e"
+    },
+    {
+      "bytes": 1094,
+      "path": "api/jobs-46707248219.json",
+      "sha256": "b44a77ff4d6fa3e40af9fd35be1b26133b71cae69e3299b781ce3be26362e6a3"
+    },
+    {
+      "bytes": 1087,
+      "path": "api/jobs-46707248280.json",
+      "sha256": "3da9c7271c3e4a258dd782c309d81dc1db297884465aa4c9e4b7c04275d8431a"
+    },
+    {
+      "bytes": 2194,
+      "path": "api/jobs-46707248304.json",
+      "sha256": "910343535a9d153bf6250a8191cafcb53c61eaa45c735e8479c89524b2491fd9"
+    },
+    {
+      "bytes": 1143,
+      "path": "api/jobs-46707248312.json",
+      "sha256": "069b0f82e70f9cba0f09f9021f9d96d19b73f3f5617671ee6d1b22cfe49bbda9"
+    },
+    {
+      "bytes": 3240,
+      "path": "api/jobs-46707248390.json",
+      "sha256": "d0176e1129ce45ce87b6860fa6de6da589a85a69e19bf5b27e3ee766d767eec6"
+    },
+    {
+      "bytes": 2866,
+      "path": "api/merge-commit.json",
+      "sha256": "fc3d19b47749e439588f8c60eeee1c8440dfbfe517d3fa49dad9c848acfbde13"
+    },
+    {
+      "bytes": 21313,
+      "path": "api/pull-39-initial.json",
+      "sha256": "06134b56187ceb431c4cc049189161d620feb324c8951d18fd670cbc61c51508"
+    },
+    {
+      "bytes": 22801,
+      "path": "api/pull-39.json",
+      "sha256": "7856224c4061f3ee84f478546d0b682b072d14a87c6df3a301aea988bba33c30"
+    },
+    {
+      "bytes": 220579,
+      "path": "api/workflow-runs.json",
+      "sha256": "8cfe0cfcb758f8de706379d90fd1f995a9894aa1b5273eb26ab267ed28a7ab8d"
+    },
+    {
+      "bytes": 3052,
+      "path": "api-queries.json",
+      "sha256": "cd67eb908449a23a6435550ebdb622aeefc2bfa57c834deb5619fbf4bd289e6a"
+    },
+    {
+      "bytes": 4469,
+      "path": "helpers/download_artifact.py",
+      "sha256": "c3f9870f87f4d90b70a3e19b65a752db9dd27c2fd343fb41abf98d1515f070c6"
+    },
+    {
+      "bytes": 871,
+      "path": "helpers/preparation.json",
+      "sha256": "0db7c6dc11981459f1ab3d4ac31d560842113c55a8f4f2483b11b5e788f21751"
+    },
+    {
+      "bytes": 2565,
+      "path": "helpers/verify-expanded-development.json",
+      "sha256": "7ba278f65efd6ec6ff4b78ef62659b07e871ab5af3a5ec130cab3b9b2db7e517"
+    },
+    {
+      "bytes": 25231,
+      "path": "helpers/verify_default_receipts.py",
+      "sha256": "9cc66dd4522f6655c32ae72755688a10c4ec54432a3ac45085231dcfcd446251"
+    },
+    {
+      "bytes": 31127,
+      "path": "helpers/verify_expanded_receipts.py",
+      "sha256": "a5344541d115bee60598039dd76c201bb3aa2ef60423b98f55afd707020ffb65"
+    },
+    {
+      "bytes": 9967,
+      "path": "helpers/verify_job_coverage.py",
+      "sha256": "64c89bfdb253d5962700f6d72bdbe2a4056bad9123b76d16d13b1e2543d201c9"
+    },
+    {
+      "bytes": 796430,
+      "path": "history/concurrency-audit-20261201-1757.json",
+      "sha256": "de035c6326367ec880c811a592b445d27f45414c0aea1242ed74aaf931e101a7"
+    },
+    {
+      "bytes": 473,
+      "path": "local-source-identity.json",
+      "sha256": "26e3f502043a8d3fc21ddc1498f639f40449cd61e3e5df20d6d5f44b97de9cee"
+    },
+    {
+      "bytes": 33914,
+      "path": "required-workflows-and-jobs.json",
+      "sha256": "c1d23fc2770990a3c343aaa08683b8f7ee7794b4ee7f2982549256cac952d3dc"
+    },
+    {
+      "bytes": 942,
+      "path": "source-delta-from-34220949.patch",
+      "sha256": "7e53b54d01c41983f77b998907ac9276f5b3f5cbbb555d6519d207fa6a32d928"
+    },
+    {
+      "bytes": 1185,
+      "path": "status.json",
+      "sha256": "e998825704c4fa5834f16cc74fce4c7d4bde1ebd329c02ea30dab0a087bbc6a9"
+    }
+  ],
+  "head_commit": "d9ef558b9abb77557f994a3faf4fefb52564ff0f",
+  "private_metadata_included": false,
+  "qualification_pass_claimed": false,
+  "regular_files": 33,
+  "schema_version": 1,
+  "scope": "pending public hosted qualification checkpoint only",
+  "signed_download_urls_included": false,
+  "snapshot_time_utc": "2026-12-01 18:02:14 UTC",
+  "source_files_unchanged_during_packaging": true,
+  "source_tree": "940e407d40e32866ef30b3b7cca74f06232c91a4",
+  "total_member_bytes": 1319640
+}

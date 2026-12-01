@@ -246,6 +246,11 @@ verified archives remain separate historical evidence. The final candidate's
 saved evidence head `848ca2b0`, routine evidence-PR
 checks, retained evidence and exact-tree integration remain required; queued,
 cancelled and skipped checks do not qualify it.
+The saved hosted snapshots at 19:02/18:59 CET show no assigned runner or
+executed step on either current source head. Superseded same-PR runs have
+already completed, so no actionable obsolete cancellation remains. Raw queue
+metadata and prepared verification tools are saved separately from the source
+heads; the continuation record gives the exact remaining integration order.
 See the [continuation record](reports/a03-corpus-adoption-20261201/README.md).
 This increment does not close full A03, P02 or optional-reference distribution.
 
