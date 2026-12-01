@@ -45,8 +45,8 @@ program executions and all six finite guest-host cases. Both final receipts
 record this exact commit with clean, unchanged starting and ending states.
 The assembler source hash is unchanged. The repaired runtime SHA-256 is
 `f435dddf802330571e8ce39a32523470928d630596951313b126eae2bfa71a58`.
-Hosted Linux/macOS qualification for the repaired head remains pending in
-the CI snapshot described below.
+The repaired head passes the native Linux and macOS workflow; broader
+repository CI remains pending in the snapshot described below.
 
 ## Implemented behavior
 
@@ -203,14 +203,21 @@ python3 tests/cowasmz80/qualify-hosted.py --build \
   --output .obj/z80-hosted-new-attempt
 ```
 
-The CI workflows upload the same gate evidence. The
-[hosted CI snapshot](hosted-ci.json), captured at 2026-12-01T10:33:01.542Z
-for `ecdcadd9`, records the new native Linux job as passed and the macOS
-job as queued (run `46626524621`). Other required workflows still have
-queued or running jobs. Pending/queued jobs are not passed checks, and this
-snapshot is separate from local qualification and any later integration
-receipt. Two Linux-only fault-injection tests are explicitly excluded on
-macOS; those exclusions must be reported as skips, never passes.
+The [native Linux/macOS workflow](https://github.com/CrispStrobe/cowgol/actions/runs/46626524621)
+passes at the repaired head. Both jobs checked out prospective merge
+`b8e2480ce560eddba5ef94cc402d901504942fe2`, whose tree was independently
+verified as the exact implementation tree `43ea5dfe048a56f711537aba3cf7d491603e543a`.
+[Native CI summary](native-ci-summary.json) binds the saved full logs to their
+job identities and SHA-256 values. Linux passes all 46 Z80 and 33 8080 tests.
+macOS passes 44 Z80 and 31 8080 tests, explicitly skipping the two Linux-only
+fault-injection controls in each suite. Those four skipped executions are
+exclusions, never passes. The previously failing macOS truncation cases and
+new direct-overwrite regression now pass.
+
+The [broader hosted CI snapshot](hosted-ci.json), captured at 2026-12-01T10:37:11.384Z
+for `ecdcadd9`, still contains pending jobs. These are not passed checks.
+The snapshot is separate from local qualification and any later integration
+receipt; this report does not claim that PR #33 or #34 has merged.
 
 ## Remaining A03 work
 

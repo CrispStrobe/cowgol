@@ -140,8 +140,8 @@ plus six finite CP/M-hosted assembler cases and all 33 existing 8080 regressions
 Actual macOS CI on the preceding `49f6d606` exposed Linux-specific numeric
 file-open flags in the shared C runtime; `ecdcadd9` uses named host flags,
 regenerates all four bootstrap files at a byte-identical fixed point and
-adds a direct long/short/empty overwrite regression. Fresh hosted results
-must qualify that correction before integration. All 44 CP/M-Z80-hosted compiler
+adds a direct long/short/empty overwrite regression. The repaired native Linux/macOS workflow passes; broader repository checks
+remain pending before integration. All 44 CP/M-Z80-hosted compiler
 images have validated capacity/reference parity, with four extrema matching
 the owned assembler. Production Z80 assembly remains on zmac while hosted CI
 and integration complete. The [pilot report](reports/a03-z80-native-20261201/README.md)

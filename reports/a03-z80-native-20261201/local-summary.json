@@ -46,14 +46,16 @@
     "status": "pending",
     "sourceCommit": "ecdcadd904520ecba9b27a83e265b814f5ee9bc1",
     "knownRunId": 46626524621,
-    "note": "The repaired-head native Linux job passes; the native macOS job is queued. Other gates remain pending. No integration is claimed. Linux-only fault injection controls are exclusions on macOS, never passes.",
-    "capturedAt": "2026-12-01T10:33:01.542Z",
+    "note": "The repaired-head native Linux and macOS jobs pass. Each macOS suite explicitly skips two Linux-only fault injection tests. Other required workflows remain pending; no integration is claimed.",
+    "capturedAt": "2026-12-01T10:37:11.384Z",
     "snapshot": "hosted-ci.json",
     "jobCounts": {
-      "success": 9,
-      "queued": 17,
-      "in_progress": 3,
-      "skipped": 2
-    }
+      "success": 13,
+      "queued": 15,
+      "skipped": 2,
+      "in_progress": 1
+    },
+    "nativeWorkflow": "passed on Linux and macOS",
+    "nativeSummary": "native-ci-summary.json"
   }
 }

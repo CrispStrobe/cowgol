@@ -1,0 +1,309 @@
+﻿2026-12-01T10:35:32.2018600Z Current runner version: '2.338.2'
+2026-12-01T10:35:32.2069120Z ##[group]Runner Image Provisioner
+2026-12-01T10:35:32.2071190Z Hosted Compute Agent
+2026-12-01T10:35:32.2072490Z Version: 20260819.586
+2026-12-01T10:35:32.2073690Z Commit: 3cc4a88dfa507ef76119ad1bb3eccc6378bb2b76
+2026-12-01T10:35:32.2075190Z Build Date: 2026-08-18T23:20:18Z
+2026-12-01T10:35:32.2076330Z Worker ID: {ae8dd7c0-f2b8-411c-89ca-4f06389b4747}
+2026-12-01T10:35:32.2077660Z Azure Region: westus
+2026-12-01T10:35:32.2078810Z ##[endgroup]
+2026-12-01T10:35:32.2082720Z ##[group]Operating System
+2026-12-01T10:35:32.2083830Z macOS
+2026-12-01T10:35:32.2084880Z 15.7.9
+2026-12-01T10:35:32.2086260Z 24G830
+2026-12-01T10:35:32.2087170Z ##[endgroup]
+2026-12-01T10:35:32.2088370Z ##[group]Runner Image
+2026-12-01T10:35:32.2089420Z Image: macos-15
+2026-12-01T10:35:32.2090810Z Version: 20260824.0482.1
+2026-12-01T10:35:32.2093180Z Included Software: https://github.com/actions/runner-images/blob/macos-15/20260824.0482/images/macos/macos-15-Readme.md
+2026-12-01T10:35:32.2096170Z Image Release: https://github.com/actions/runner-images/releases/tag/macos-15%2F20260824.0482
+2026-12-01T10:35:32.2098020Z ##[endgroup]
+2026-12-01T10:35:32.2100040Z ##[group]GITHUB_TOKEN Permissions
+2026-12-01T10:35:32.2104090Z Contents: read
+2026-12-01T10:35:32.2105280Z Metadata: read
+2026-12-01T10:35:32.2106360Z ##[endgroup]
+2026-12-01T10:35:32.2112990Z Secret source: Actions
+2026-12-01T10:35:32.2115620Z Cache mode: write
+2026-12-01T10:35:32.2116890Z Prepare workflow directory
+2026-12-01T10:35:32.2809800Z Prepare all required actions
+2026-12-01T10:35:32.2914640Z Getting action download info
+2026-12-01T10:35:32.6536780Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-01T10:35:33.1669340Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-01T10:35:33.5150450Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-01T10:35:34.0220370Z Complete job name: Native opcode and failure oracles / macos-15-intel
+2026-12-01T10:35:34.1876290Z ##[group]Run actions/checkout@v4
+2026-12-01T10:35:34.1879650Z with:
+2026-12-01T10:35:34.1881570Z   repository: CrispStrobe/cowgol
+2026-12-01T10:35:34.1910260Z   token: ***
+2026-12-01T10:35:34.1912240Z   ssh-strict: true
+2026-12-01T10:35:34.1914180Z   ssh-user: git
+2026-12-01T10:35:34.1916160Z   persist-credentials: true
+2026-12-01T10:35:34.1918380Z   clean: true
+2026-12-01T10:35:34.1920370Z   sparse-checkout-cone-mode: true
+2026-12-01T10:35:34.1922760Z   fetch-depth: 1
+2026-12-01T10:35:34.1924740Z   fetch-tags: false
+2026-12-01T10:35:34.1926810Z   show-progress: true
+2026-12-01T10:35:34.1928850Z   lfs: false
+2026-12-01T10:35:34.1930700Z   submodules: false
+2026-12-01T10:35:34.1932740Z   set-safe-directory: true
+2026-12-01T10:35:34.1935070Z   allow-unsafe-pr-checkout: false
+2026-12-01T10:35:34.1938090Z ##[endgroup]
+2026-12-01T10:35:34.9674390Z Syncing repository: CrispStrobe/cowgol
+2026-12-01T10:35:34.9681360Z ##[group]Getting Git version info
+2026-12-01T10:35:34.9684670Z Working directory is '/Users/runner/work/cowgol/cowgol'
+2026-12-01T10:35:34.9689190Z [command]/usr/local/bin/git version
+2026-12-01T10:35:35.0151120Z git version 2.55.0
+2026-12-01T10:35:35.0206690Z ##[endgroup]
+2026-12-01T10:35:35.0223090Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/780c14c5-89ef-46ba-8fd3-b4821d9ec45d/.gitconfig'
+2026-12-01T10:35:35.0237220Z Temporarily overriding HOME='/Users/runner/work/_temp/780c14c5-89ef-46ba-8fd3-b4821d9ec45d' before making global git config changes
+2026-12-01T10:35:35.0244890Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T10:35:35.0250660Z [command]/usr/local/bin/git config --global --add safe.directory /Users/runner/work/cowgol/cowgol
+2026-12-01T10:35:35.0427610Z Deleting the contents of '/Users/runner/work/cowgol/cowgol'
+2026-12-01T10:35:35.0437010Z ##[group]Initializing the repository
+2026-12-01T10:35:35.0444850Z [command]/usr/local/bin/git init /Users/runner/work/cowgol/cowgol
+2026-12-01T10:35:35.0965080Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-01T10:35:35.0970560Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-01T10:35:35.0976510Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-01T10:35:35.0980600Z hint: call:
+2026-12-01T10:35:35.0982610Z hint:
+2026-12-01T10:35:35.0985270Z hint: 	git config --global init.defaultBranch <name>
+2026-12-01T10:35:35.0988570Z hint:
+2026-12-01T10:35:35.0991510Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-01T10:35:35.0996640Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-01T10:35:35.1000730Z hint:
+2026-12-01T10:35:35.1002810Z hint: 	git branch -m <name>
+2026-12-01T10:35:35.1005120Z hint:
+2026-12-01T10:35:35.1008790Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-01T10:35:35.1014130Z Initialized empty Git repository in /Users/runner/work/cowgol/cowgol/.git/
+2026-12-01T10:35:35.1022770Z [command]/usr/local/bin/git remote add origin https://github.com/CrispStrobe/cowgol
+2026-12-01T10:35:35.1158610Z ##[endgroup]
+2026-12-01T10:35:35.1162320Z ##[group]Disabling automatic garbage collection
+2026-12-01T10:35:35.1165670Z [command]/usr/local/bin/git config --local gc.auto 0
+2026-12-01T10:35:35.1318530Z ##[endgroup]
+2026-12-01T10:35:35.1322570Z ##[group]Setting up auth
+2026-12-01T10:35:35.1328530Z [command]/usr/local/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T10:35:35.1473040Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T10:35:35.5246910Z [command]/usr/local/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T10:35:35.5374750Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T10:35:35.7917340Z [command]/usr/local/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-01T10:35:35.7931660Z [command]/usr/local/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-01T10:35:36.1092790Z [command]/usr/local/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-01T10:35:36.1288700Z ##[endgroup]
+2026-12-01T10:35:36.1293740Z ##[group]Fetching the repository
+2026-12-01T10:35:36.1309220Z [command]/usr/local/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +b8e2480ce560eddba5ef94cc402d901504942fe2:refs/remotes/pull/33/merge
+2026-12-01T10:35:38.4550800Z From https://github.com/CrispStrobe/cowgol
+2026-12-01T10:35:38.4559940Z  * [new ref]         b8e2480ce560eddba5ef94cc402d901504942fe2 -> pull/33/merge
+2026-12-01T10:35:38.4563000Z ##[endgroup]
+2026-12-01T10:35:38.4564200Z ##[group]Determining the checkout info
+2026-12-01T10:35:38.4565720Z ##[endgroup]
+2026-12-01T10:35:38.4572680Z [command]/usr/local/bin/git sparse-checkout disable
+2026-12-01T10:35:38.4768840Z [command]/usr/local/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-01T10:35:38.4909630Z ##[group]Checking out the ref
+2026-12-01T10:35:38.4918110Z [command]/usr/local/bin/git checkout --progress --force refs/remotes/pull/33/merge
+2026-12-01T10:35:39.4229890Z HEAD is now at b8e2480 Merge ecdcadd904520ecba9b27a83e265b814f5ee9bc1 into bb18e62388b65c4dbbc91f655d10e1e7d4197615
+2026-12-01T10:35:39.4270400Z ##[endgroup]
+2026-12-01T10:35:39.4481000Z [command]/usr/local/bin/git log -1 --format=%H
+2026-12-01T10:35:39.4646510Z b8e2480ce560eddba5ef94cc402d901504942fe2
+2026-12-01T10:35:39.5228060Z ##[group]Run actions/setup-python@v5
+2026-12-01T10:35:39.5229470Z with:
+2026-12-01T10:35:39.5230010Z   python-version: 3.12
+2026-12-01T10:35:39.5230630Z   check-latest: false
+2026-12-01T10:35:39.5237490Z   token: ***
+2026-12-01T10:35:39.5238030Z   update-environment: true
+2026-12-01T10:35:39.5238710Z   allow-prereleases: false
+2026-12-01T10:35:39.5239330Z   freethreaded: false
+2026-12-01T10:35:39.5239870Z ##[endgroup]
+2026-12-01T10:35:39.8657470Z (node:22356) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-01T10:35:39.8947950Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-01T10:35:39.8950740Z ##[group]Installed versions
+2026-12-01T10:35:39.9406030Z Successfully set up CPython (3.12.10)
+2026-12-01T10:35:39.9410390Z ##[endgroup]
+2026-12-01T10:35:39.9604150Z ##[group]Run set -o pipefail
+2026-12-01T10:35:39.9605050Z [36;1mset -o pipefail[0m
+2026-12-01T10:35:39.9605740Z [36;1mmkdir -p .obj[0m
+2026-12-01T10:35:39.9607150Z [36;1mpython3 tests/test_cowasmz80.py -v 2>&1 | tee .obj/cowasm-z80-tests.log[0m
+2026-12-01T10:35:39.9749670Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T10:35:39.9750630Z env:
+2026-12-01T10:35:39.9751490Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/x64
+2026-12-01T10:35:39.9752890Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/x64/lib/pkgconfig
+2026-12-01T10:35:39.9754600Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/x64
+2026-12-01T10:35:39.9755880Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/x64
+2026-12-01T10:35:39.9757170Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/x64
+2026-12-01T10:35:39.9758290Z ##[endgroup]
+2026-12-01T10:35:54.3070980Z test_16_bit_arithmetic (__main__.CowasmZ80Tests.test_16_bit_arithmetic) ... ok
+2026-12-01T10:35:54.3328930Z test_16_bit_immediate_and_memory_loads (__main__.CowasmZ80Tests.test_16_bit_immediate_and_memory_loads) ... ok
+2026-12-01T10:35:54.3818200Z test_8_bit_arithmetic_and_emitted_accumulator_aliases (__main__.CowasmZ80Tests.test_8_bit_arithmetic_and_emitted_accumulator_aliases) ... ok
+2026-12-01T10:35:54.3837240Z test_absolute_indirect_and_special_register_loads (__main__.CowasmZ80Tests.test_absolute_indirect_and_special_register_loads) ... ok
+2026-12-01T10:35:54.4119140Z test_bit_operations_and_set_assignment_are_distinct (__main__.CowasmZ80Tests.test_bit_operations_and_set_assignment_are_distinct) ... ok
+2026-12-01T10:35:54.9730640Z test_bitwise_expressions_use_32_bits_and_checked_shift_counts (__main__.CowasmZ80Tests.test_bitwise_expressions_use_32_bits_and_checked_shift_counts) ... ok
+2026-12-01T10:35:55.0453270Z test_buffered_output_failure_has_nonzero_status (__main__.CowasmZ80Tests.test_buffered_output_failure_has_nonzero_status) ... skipped '/dev/full is a Linux write-error witness'
+2026-12-01T10:35:55.1433250Z test_cascading_forward_promotions_reach_a_stable_layout (__main__.CowasmZ80Tests.test_cascading_forward_promotions_reach_a_stable_layout) ... ok
+2026-12-01T10:35:55.2912500Z test_conditions_jumps_calls_returns_and_restart_dialect (__main__.CowasmZ80Tests.test_conditions_jumps_calls_returns_and_restart_dialect) ... ok
+2026-12-01T10:35:55.4461970Z test_cpm_metadata_binds_real_bytes_symbols_and_heap_headroom (__main__.CowasmZ80Tests.test_cpm_metadata_binds_real_bytes_symbols_and_heap_headroom) ... ok
+2026-12-01T10:35:55.5003600Z test_cpm_metadata_rejects_malformed_and_coordinated_layout_changes (__main__.CowasmZ80Tests.test_cpm_metadata_rejects_malformed_and_coordinated_layout_changes) ... ok
+2026-12-01T10:35:55.9978290Z test_dword_accepts_unsigned_range_without_truncating_operands (__main__.CowasmZ80Tests.test_dword_accepts_unsigned_range_without_truncating_operands) ... ok
+2026-12-01T10:35:56.0858600Z test_end_and_address_space_bounds (__main__.CowasmZ80Tests.test_end_and_address_space_bounds) ... ok
+2026-12-01T10:35:56.0955730Z test_existing_backend_stack_aliases_mean_16_bit_pairs (__main__.CowasmZ80Tests.test_existing_backend_stack_aliases_mean_16_bit_pairs) ... ok
+2026-12-01T10:35:56.1279780Z test_expression_errors_wait_for_resolved_forward_layout (__main__.CowasmZ80Tests.test_expression_errors_wait_for_resolved_forward_layout) ... ok
+2026-12-01T10:35:56.3938530Z test_expression_precedence_and_instruction_operator_context (__main__.CowasmZ80Tests.test_expression_precedence_and_instruction_operator_context) ... ok
+2026-12-01T10:35:56.4229200Z test_far_djnz_rejects_instead_of_changing_flags (__main__.CowasmZ80Tests.test_far_djnz_rejects_instead_of_changing_flags) ... ok
+2026-12-01T10:35:56.5129030Z test_forward_layout_and_set_symbols_converge (__main__.CowasmZ80Tests.test_forward_layout_and_set_symbols_converge) ... ok
+2026-12-01T10:35:56.5935230Z test_forward_symbols_duplicate_definitions_and_undefined_use (__main__.CowasmZ80Tests.test_forward_symbols_duplicate_definitions_and_undefined_use) ... ok
+2026-12-01T10:35:56.6052220Z test_increments_decrements_and_index_prefixes (__main__.CowasmZ80Tests.test_increments_decrements_and_index_prefixes) ... ok
+2026-12-01T10:35:56.6812340Z test_index_displacements_are_signed_and_do_not_wrap (__main__.CowasmZ80Tests.test_index_displacements_are_signed_and_do_not_wrap) ... ok
+2026-12-01T10:35:56.7288250Z test_invalid_layout_symbols_fail_before_opening_outputs (__main__.CowasmZ80Tests.test_invalid_layout_symbols_fail_before_opening_outputs) ... ok
+2026-12-01T10:35:57.2530540Z test_invalid_operand_classes_fail_instead_of_emitting_another_instruction (__main__.CowasmZ80Tests.test_invalid_operand_classes_fail_instead_of_emitting_another_instruction) ... ok
+2026-12-01T10:35:57.2643800Z test_io_cpu_control_and_block_instructions (__main__.CowasmZ80Tests.test_io_cpu_control_and_block_instructions) ... ok
+2026-12-01T10:35:57.3236560Z test_jr_promotes_all_supported_conditions (__main__.CowasmZ80Tests.test_jr_promotes_all_supported_conditions) ... ok
+2026-12-01T10:35:57.3538840Z test_labeled_set_bit_is_an_instruction_not_a_symbol_assignment (__main__.CowasmZ80Tests.test_labeled_set_bit_is_an_instruction_not_a_symbol_assignment) ... ok
+2026-12-01T10:35:57.3980660Z test_line_numbers_remain_located_after_65535_lines (__main__.CowasmZ80Tests.test_line_numbers_remain_located_after_65535_lines) ... ok
+2026-12-01T10:35:57.4480680Z test_malformed_numeric_literals_fail_before_publication (__main__.CowasmZ80Tests.test_malformed_numeric_literals_fail_before_publication) ... ok
+2026-12-01T10:35:57.4802150Z test_metadata_reports_observed_image_and_memory_symbols (__main__.CowasmZ80Tests.test_metadata_reports_observed_image_and_memory_symbols) ... ok
+2026-12-01T10:35:57.6054270Z test_missing_and_trailing_operands_fail (__main__.CowasmZ80Tests.test_missing_and_trailing_operands_fail) ... ok
+2026-12-01T10:35:57.7077520Z test_nested_conditionals_and_late_errors_preserve_old_outputs (__main__.CowasmZ80Tests.test_nested_conditionals_and_late_errors_preserve_old_outputs) ... ok
+2026-12-01T10:35:57.7179100Z test_promoted_branch_identity_survives_forward_conditional_layout (__main__.CowasmZ80Tests.test_promoted_branch_identity_survives_forward_conditional_layout) ... ok
+2026-12-01T10:35:57.8189500Z test_ranges_use_converged_layout_after_forward_conditional_shrinks (__main__.CowasmZ80Tests.test_ranges_use_converged_layout_after_forward_conditional_shrinks) ... ok
+2026-12-01T10:35:57.9195300Z test_raw_reassembly_truncates_image_listing_and_metadata (__main__.CowasmZ80Tests.test_raw_reassembly_truncates_image_listing_and_metadata) ... ok
+2026-12-01T10:35:58.0197220Z test_register_moves_and_indexed_memory_preserve_real_h_l (__main__.CowasmZ80Tests.test_register_moves_and_indexed_memory_preserve_real_h_l) ... ok
+2026-12-01T10:35:58.0229700Z test_rotate_shift_and_indexed_cb_byte_order (__main__.CowasmZ80Tests.test_rotate_shift_and_indexed_cb_byte_order) ... ok
+2026-12-01T10:35:58.0321460Z test_short_relative_branches_use_instruction_end_and_keep_flags (__main__.CowasmZ80Tests.test_short_relative_branches_use_instruction_end_and_keep_flags) ... ok
+2026-12-01T10:35:58.0338430Z test_short_writes_fail_and_preserve_every_published_artifact (__main__.CowasmZ80Tests.test_short_writes_fail_and_preserve_every_published_artifact) ... skipped 'POSIX pwrite fault injection uses Linux /proc'
+2026-12-01T10:35:58.0342520Z test_signed_bytes_words_and_hexadecimal_prefixes (__main__.CowasmZ80Tests.test_signed_bytes_words_and_hexadecimal_prefixes) ... ok
+2026-12-01T10:35:58.0347100Z test_stack_and_exchange (__main__.CowasmZ80Tests.test_stack_and_exchange) ... ok
+2026-12-01T10:35:58.6082720Z test_staged_cpm_assembly_preserves_previous_files_after_invalid_layout (__main__.CowasmZ80Tests.test_staged_cpm_assembly_preserves_previous_files_after_invalid_layout) ... ok
+2026-12-01T10:35:59.6195610Z test_staged_driver_protects_source_aliases_and_prior_outputs (__main__.CowasmZ80Tests.test_staged_driver_protects_source_aliases_and_prior_outputs) ... ok
+2026-12-01T10:35:59.7571200Z test_staged_driver_publishes_all_requested_artifacts (__main__.CowasmZ80Tests.test_staged_driver_publishes_all_requested_artifacts) ... ok
+2026-12-01T10:35:59.8075050Z test_strings_comments_case_and_cpm_eof (__main__.CowasmZ80Tests.test_strings_comments_case_and_cpm_eof) ... ok
+2026-12-01T10:35:59.8694040Z test_wide_arithmetic_keeps_sign_and_magnitude_separate (__main__.CowasmZ80Tests.test_wide_arithmetic_keeps_sign_and_magnitude_separate) ... ok
+2026-12-01T10:35:59.9010790Z test_wide_expressions_and_forward_data_retain_the_high_bit (__main__.CowasmZ80Tests.test_wide_expressions_and_forward_data_retain_the_high_bit) ... ok
+2026-12-01T10:35:59.9014890Z 
+2026-12-01T10:35:59.9016920Z ----------------------------------------------------------------------
+2026-12-01T10:35:59.9018980Z Ran 46 tests in 18.709s
+2026-12-01T10:35:59.9020990Z 
+2026-12-01T10:35:59.9022810Z OK (skipped=2)
+2026-12-01T10:35:59.9504360Z ##[group]Run set -o pipefail
+2026-12-01T10:35:59.9505290Z [36;1mset -o pipefail[0m
+2026-12-01T10:35:59.9506330Z [36;1mpython3 tests/test_cowasm8080.py -v 2>&1 | tee .obj/cowasm-8080-tests.log[0m
+2026-12-01T10:35:59.9597300Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T10:35:59.9598140Z env:
+2026-12-01T10:35:59.9598870Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/x64
+2026-12-01T10:35:59.9600170Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/x64/lib/pkgconfig
+2026-12-01T10:35:59.9601470Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/x64
+2026-12-01T10:35:59.9602670Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/x64
+2026-12-01T10:35:59.9603880Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/x64
+2026-12-01T10:35:59.9604830Z ##[endgroup]
+2026-12-01T10:36:02.3634880Z test_audit_witnesses_are_rejected (__main__.Cowasm8080Tests.test_audit_witnesses_are_rejected) ... ok
+2026-12-01T10:36:02.4642260Z test_buffered_output_failure_has_nonzero_status (__main__.Cowasm8080Tests.test_buffered_output_failure_has_nonzero_status) ... skipped '/dev/full is a Linux write-error witness'
+2026-12-01T10:36:02.4710700Z test_byte_edges_and_expressions (__main__.Cowasm8080Tests.test_byte_edges_and_expressions) ... ok
+2026-12-01T10:36:02.4813970Z test_cpm_metadata_binds_real_bytes_symbols_and_heap_headroom (__main__.Cowasm8080Tests.test_cpm_metadata_binds_real_bytes_symbols_and_heap_headroom) ... ok
+2026-12-01T10:36:02.5053610Z test_cpm_metadata_rejects_malformed_and_coordinated_layout_changes (__main__.Cowasm8080Tests.test_cpm_metadata_rejects_malformed_and_coordinated_layout_changes) ... ok
+2026-12-01T10:36:02.5466160Z test_defined_cyclic_layout_remains_a_convergence_error (__main__.Cowasm8080Tests.test_defined_cyclic_layout_remains_a_convergence_error) ... ok
+2026-12-01T10:36:02.6323140Z test_division_and_shift_errors_are_located (__main__.Cowasm8080Tests.test_division_and_shift_errors_are_located) ... ok
+2026-12-01T10:36:02.6841180Z test_duplicate_definitions_fail_even_at_equal_addresses_or_values (__main__.Cowasm8080Tests.test_duplicate_definitions_fail_even_at_equal_addresses_or_values) ... ok
+2026-12-01T10:36:02.7323060Z test_final_line_without_newline_and_comments_terminate (__main__.Cowasm8080Tests.test_final_line_without_newline_and_comments_terminate) ... ok
+2026-12-01T10:36:02.8124370Z test_forward_labels_and_equates_converge (__main__.Cowasm8080Tests.test_forward_labels_and_equates_converge) ... ok
+2026-12-01T10:36:02.8271660Z test_forward_layout_symbols_remain_valid (__main__.Cowasm8080Tests.test_forward_layout_symbols_remain_valid) ... ok
+2026-12-01T10:36:02.8547340Z test_forward_set_chains_and_reassignment_converge (__main__.Cowasm8080Tests.test_forward_set_chains_and_reassignment_converge) ... ok
+2026-12-01T10:36:02.9720010Z test_hex_digits_and_all_number_bases (__main__.Cowasm8080Tests.test_hex_digits_and_all_number_bases) ... ok
+2026-12-01T10:36:03.0090370Z test_labeled_end_terminates_and_checks_operands (__main__.Cowasm8080Tests.test_labeled_end_terminates_and_checks_operands) ... ok
+2026-12-01T10:36:03.0499370Z test_line_numbers_remain_located_after_65535_lines (__main__.Cowasm8080Tests.test_line_numbers_remain_located_after_65535_lines) ... ok
+2026-12-01T10:36:03.0790030Z test_metadata_rejects_non_address_symbols_before_opening_outputs (__main__.Cowasm8080Tests.test_metadata_rejects_non_address_symbols_before_opening_outputs) ... ok
+2026-12-01T10:36:03.1053500Z test_metadata_reports_observed_image_and_memory_symbols (__main__.Cowasm8080Tests.test_metadata_reports_observed_image_and_memory_symbols) ... ok
+2026-12-01T10:36:03.1630330Z test_missing_and_trailing_operands_fail (__main__.Cowasm8080Tests.test_missing_and_trailing_operands_fail) ... ok
+2026-12-01T10:36:03.2236750Z test_nested_conditionals_and_later_pass_errors (__main__.Cowasm8080Tests.test_nested_conditionals_and_later_pass_errors) ... ok
+2026-12-01T10:36:03.2325150Z test_nonconverging_equates_fail (__main__.Cowasm8080Tests.test_nonconverging_equates_fail) ... ok
+2026-12-01T10:36:03.2717510Z test_operator_precedence_unary_chains_and_parentheses (__main__.Cowasm8080Tests.test_operator_precedence_unary_chains_and_parentheses) ... ok
+2026-12-01T10:36:03.3290520Z test_origins_sizes_and_address_space_end (__main__.Cowasm8080Tests.test_origins_sizes_and_address_space_end) ... ok
+2026-12-01T10:36:03.4764900Z test_register_classes_and_exact_opcodes (__main__.Cowasm8080Tests.test_register_classes_and_exact_opcodes) ... ok
+2026-12-01T10:36:03.5322530Z test_rst_is_an_index_not_a_vector_address (__main__.Cowasm8080Tests.test_rst_is_an_index_not_a_vector_address) ... ok
+2026-12-01T10:36:03.5326910Z test_short_writes_fail_and_preserve_every_published_artifact (__main__.Cowasm8080Tests.test_short_writes_fail_and_preserve_every_published_artifact) ... skipped 'POSIX pwrite fault injection uses Linux /proc'
+2026-12-01T10:36:03.5779470Z test_skipped_operands_are_not_conditional_directives (__main__.Cowasm8080Tests.test_skipped_operands_are_not_conditional_directives) ... ok
+2026-12-01T10:36:04.4150450Z test_staged_cpm_assembly_preserves_previous_files_after_invalid_layout (__main__.Cowasm8080Tests.test_staged_cpm_assembly_preserves_previous_files_after_invalid_layout) ... ok
+2026-12-01T10:36:04.9545930Z test_staged_driver_protects_source_aliases_and_prior_outputs (__main__.Cowasm8080Tests.test_staged_driver_protects_source_aliases_and_prior_outputs) ... ok
+2026-12-01T10:36:05.0774540Z test_staged_driver_publishes_all_requested_artifacts (__main__.Cowasm8080Tests.test_staged_driver_publishes_all_requested_artifacts) ... ok
+2026-12-01T10:36:05.0972410Z test_string_bytes_keep_case_dollars_and_escaped_quotes (__main__.Cowasm8080Tests.test_string_bytes_keep_case_dollars_and_escaped_quotes) ... ok
+2026-12-01T10:36:05.1313480Z test_undefined_layout_symbols_report_the_use_location (__main__.Cowasm8080Tests.test_undefined_layout_symbols_report_the_use_location) ... ok
+2026-12-01T10:36:05.1403490Z test_undefined_symbols_report_the_use_location (__main__.Cowasm8080Tests.test_undefined_symbols_report_the_use_location) ... ok
+2026-12-01T10:36:05.1931050Z test_word_edges_do_not_truncate (__main__.Cowasm8080Tests.test_word_edges_do_not_truncate) ... ok
+2026-12-01T10:36:05.2933360Z 
+2026-12-01T10:36:05.3024400Z ----------------------------------------------------------------------
+2026-12-01T10:36:05.3027470Z Ran 33 tests in 5.006s
+2026-12-01T10:36:05.3030370Z 
+2026-12-01T10:36:05.3032730Z OK (skipped=2)
+2026-12-01T10:36:05.3149020Z ##[group]Run python3 - <<'PY'
+2026-12-01T10:36:05.3150000Z [36;1mpython3 - <<'PY'[0m
+2026-12-01T10:36:05.3150730Z [36;1mimport json, platform, subprocess[0m
+2026-12-01T10:36:05.3151560Z [36;1mfrom pathlib import Path[0m
+2026-12-01T10:36:05.3152290Z [36;1mPath('.obj').mkdir(exist_ok=True)[0m
+2026-12-01T10:36:05.3153010Z [36;1mrecord = {[0m
+2026-12-01T10:36:05.3154080Z [36;1m    'sourceCommit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),[0m
+2026-12-01T10:36:05.3156260Z [36;1m    'sourceTree': subprocess.check_output(['git', 'rev-parse', 'HEAD^{tree}'], text=True).strip(),[0m
+2026-12-01T10:36:05.3158260Z [36;1m    'system': platform.system(), 'architecture': platform.machine(),[0m
+2026-12-01T10:36:05.3159690Z [36;1m    'cc': subprocess.check_output(['cc', '--version'], text=True).splitlines()[0],[0m
+2026-12-01T10:36:05.3161170Z [36;1m    'scope': 'native bootstrap-built assembler opcode/error/publication checks',[0m
+2026-12-01T10:36:05.3163450Z [36;1m    'excluded': ['Windows', 'WASM', 'CP/M-hosted assembler execution'],[0m
+2026-12-01T10:36:05.3164570Z [36;1m}[0m
+2026-12-01T10:36:05.3165490Z [36;1mPath('.obj/cowasm-z80-host.json').write_text(json.dumps(record, indent=2) + '\n')[0m
+2026-12-01T10:36:05.3166640Z [36;1mPY[0m
+2026-12-01T10:36:05.3248200Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T10:36:05.3249040Z env:
+2026-12-01T10:36:05.3249790Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/x64
+2026-12-01T10:36:05.3251090Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/x64/lib/pkgconfig
+2026-12-01T10:36:05.3252380Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/x64
+2026-12-01T10:36:05.3253550Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/x64
+2026-12-01T10:36:05.3254680Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/x64
+2026-12-01T10:36:05.3255610Z ##[endgroup]
+2026-12-01T10:36:05.5591980Z ##[group]Run actions/upload-artifact@v4
+2026-12-01T10:36:05.5592790Z with:
+2026-12-01T10:36:05.5593340Z   name: cowasm-z80-native-macos-15-intel
+2026-12-01T10:36:05.5594490Z   path: .obj/cowasm-z80-tests.log
+.obj/cowasm-8080-tests.log
+.obj/cowasm-z80-host.json
+
+2026-12-01T10:36:05.5595640Z   if-no-files-found: error
+2026-12-01T10:36:05.5596260Z   compression-level: 6
+2026-12-01T10:36:05.5596840Z   overwrite: false
+2026-12-01T10:36:05.5597410Z   include-hidden-files: false
+2026-12-01T10:36:05.5598030Z env:
+2026-12-01T10:36:05.5598760Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/x64
+2026-12-01T10:36:05.5600050Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/x64/lib/pkgconfig
+2026-12-01T10:36:05.5601390Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/x64
+2026-12-01T10:36:05.5602580Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/x64
+2026-12-01T10:36:05.5603860Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/x64
+2026-12-01T10:36:05.5604890Z ##[endgroup]
+2026-12-01T10:36:05.8693180Z (node:23213) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-01T10:36:05.8695510Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-01T10:36:05.8796430Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-01T10:36:05.8803550Z The least common ancestor is /Users/runner/work/cowgol/cowgol/.obj. This will be the root directory of the artifact
+2026-12-01T10:36:05.8806880Z With the provided path, there will be 3 files uploaded
+2026-12-01T10:36:05.8809080Z Artifact name is valid!
+2026-12-01T10:36:05.8810160Z Root directory input is valid!
+2026-12-01T10:36:06.2418220Z (node:23213) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-01T10:36:06.3081500Z Beginning upload of artifact content to blob storage
+2026-12-01T10:36:06.3226610Z Uploaded bytes 3122
+2026-12-01T10:36:06.3252030Z Finished uploading artifact content to blob storage!
+2026-12-01T10:36:06.3256540Z SHA256 digest of uploaded artifact zip is 9cfcf260e9a3493c0404fa017eb93c81a307b72f7fe425db421f37efb0aca6db
+2026-12-01T10:36:06.3284460Z Finalizing artifact upload
+2026-12-01T10:36:06.6709580Z Artifact cowasm-z80-native-macos-15-intel.zip successfully finalized. Artifact ID 15479610083
+2026-12-01T10:36:06.6711640Z Artifact cowasm-z80-native-macos-15-intel has been successfully uploaded! Final size is 3122 bytes. Artifact ID is 15479610083
+2026-12-01T10:36:06.6725480Z Artifact download URL: https://github.com/CrispStrobe/cowgol/actions/runs/46626524621/artifacts/15479610083
+2026-12-01T10:36:06.7010430Z Post job cleanup.
+2026-12-01T10:36:06.9555370Z (node:23223) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-01T10:36:06.9560850Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-01T10:36:06.9836000Z Post job cleanup.
+2026-12-01T10:36:07.2609320Z [command]/usr/local/bin/git version
+2026-12-01T10:36:07.2624250Z git version 2.55.0
+2026-12-01T10:36:07.2844460Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/09822bec-9cae-4db5-9bd4-f954f2a5cbbe/.gitconfig'
+2026-12-01T10:36:07.2857530Z Temporarily overriding HOME='/Users/runner/work/_temp/09822bec-9cae-4db5-9bd4-f954f2a5cbbe' before making global git config changes
+2026-12-01T10:36:07.2909900Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T10:36:07.2962680Z [command]/usr/local/bin/git config --global --add safe.directory /Users/runner/work/cowgol/cowgol
+2026-12-01T10:36:07.3004790Z [command]/usr/local/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T10:36:07.3114040Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T10:36:07.4986180Z [command]/usr/local/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T10:36:07.5031470Z http.https://github.com/.extraheader
+2026-12-01T10:36:07.5233130Z [command]/usr/local/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-01T10:36:07.5327490Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T10:36:07.7596840Z [command]/usr/local/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-01T10:36:07.7829320Z [command]/usr/local/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-01T10:36:08.1203090Z Cleaning up orphan processes
+2026-12-01T10:36:08.4340720Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
