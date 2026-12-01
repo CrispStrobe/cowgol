@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "scope": "A02 native and reusable CP/M package main reconciliation",
+  "sourceCommit": "9c21122efbbd1eefd72754122386c40f21121d90",
+  "sourceTree": "8c414a5426a0617c46b7fb57a1e4281c5241a4f7",
+  "sourceDirty": false,
+  "sourceChangedDuringBuild": false,
+  "baseMain": "15ccd57b58f3b4e3ba11a8f97cee9efea8f1483d",
+  "originalA02Head": "cc456c928877844dd250482ab9077f41b03e1698",
+  "boardCommit": "7ae919fdd9c88901617d0379bb537152154868de",
+  "compilerVersion": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.64 (a1fe3902bf73a3802eae0357d273d0e37ea79898)",
+  "originalSourceInputs": 801,
+  "preparedInputs": 29,
+  "checks": {
+    "originalSourceBuilds": 2,
+    "byteIdenticalFilesIncludingManifest": 30,
+    "preparedReconstructedPayloads": 28,
+    "packageCorruptionControls": 18,
+    "originalSourceComparisonControls": 4,
+    "publicationFailureControls": 7,
+    "compilerAndBoardHostControls": 45,
+    "biosVectorControls": 4,
+    "assemblerTests": 33,
+    "nativeRetroMethods": 13,
+    "nativeReferenceImages": 16,
+    "portableExecutions": 180,
+    "freshWorkerRecoveries": 4,
+    "commonExecutionReceiptsIdentical": 21
+  },
+  "hosts": {
+    "node": {
+      "version": "v24.22.3",
+      "mainOrPageExecutions": 21,
+      "workerExecutions": 21,
+      "freshWorkerRecovery": true,
+      "receipt": "node.json",
+      "size": 51072,
+      "sha256": "f21eb7a1d05756a7da55c9cd01def3140e74d86cf931b66bdfb130fea096327f"
+    },
+    "chromium": {
+      "version": "151.0.7922.34",
+      "mainOrPageExecutions": 23,
+      "workerExecutions": 23,
+      "freshWorkerRecovery": true,
+      "receipt": "chromium.json",
+      "size": 55494,
+      "sha256": "c64c43feb33dec4e9430719adda68627d615dc6c5d90fca91e96de71624e5656"
+    },
+    "firefox": {
+      "version": "153.0",
+      "mainOrPageExecutions": 23,
+      "workerExecutions": 23,
+      "freshWorkerRecovery": true,
+      "receipt": "firefox.json",
+      "size": 55485,
+      "sha256": "a1992796202397ca058ec10ad5baccecd57e972f4457fab646220839f9e393b8"
+    },
+    "webkit": {
+      "version": "26.5",
+      "mainOrPageExecutions": 23,
+      "workerExecutions": 23,
+      "freshWorkerRecovery": true,
+      "receipt": "webkit.json",
+      "size": 55483,
+      "sha256": "f10f8dc6322f1a1e070152972e4616a300b9fd968b299dfed5dcf1b82a247440"
+    }
+  },
+  "archives": {
+    "cowgol-cpm-wasm-tools.zip": {
+      "size": 983089,
+      "sha256": "293471939f55ad30b17ba9ec4bac1962718984cea44649c70bb24a2ae573644e"
+    },
+    "local-receipts.zip": {
+      "size": 35682,
+      "sha256": "a5123fdb3c86e4a580373cc9c25bff6829099e9b52af60808facd957ecff5f6e"
+    },
+    "original-hosted-receipts.zip": {
+      "size": 14890,
+      "sha256": "ba8f52e7abde6792da8d2ae3ef8beca773bec8059e617f0f15f7d5893bfcf90e"
+    },
+    "native-reference-programs.zip": {
+      "size": 12890,
+      "sha256": "02fcfac45a00591042fd253190189b753507355738ffe2807dca5f787fdde0b1"
+    }
+  },
+  "localEnvironmentCorrection": {
+    "initialFailure": "Bison could not find its m4 subprocess in relocated toolchain",
+    "correction": "Explicit M4 path; same source rebuilt successfully",
+    "retainedLog": "build-package-missing-m4.log",
+    "browserLibraries": "Supplied through private LD_LIBRARY_PATH; preflight cache check bypassed, all real browser scenarios ran without skips"
+  },
+  "scopeLimits": [
+    "Local runtime hosts are Linux; current-source hosted gates are recorded separately.",
+    "Private corpus harness migration and its evidence remain separate from this public-source record.",
+    "P02 actual application worker/assets, A03 Z80 replacement and remaining D03 attribution remain open.",
+    "defaultPayloadPolicySatisfied remains false."
+  ]
+}

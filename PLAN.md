@@ -7,7 +7,7 @@ task's owner/scope, prerequisites, exact code entry points and definition of
 done. Read its shared handoff and qualification requirements before starting.
 
 The planning baseline was `afec6f7b`; execution began after PR #21.
-Current qualified implementation `main` is `034700f7a772b030cf3cbc8b92a83458e01565cd`; default `master` remains at the qualified D03 ancestor `f765aee981d6387f9e6e79b0149f9354ba87bd84`. P01, P03, A01 and P04 remain
+Current qualified implementation `main` is `34603dff8887640e08660158749fcf05d1fc3e71`; default `master` remains at the qualified D03 ancestor `f765aee981d6387f9e6e79b0149f9354ba87bd84`. P01, P03, A01 and P04 remain
 integrated; D01's provenance/disposition and D03's CP/M component/source
 increment have now integrated after 26 and 12 mandatory hosted jobs passed.
 The [current reconciliation and repair report](reports/plan-progress-20261201/README.md)
@@ -103,20 +103,31 @@ The current D02/C01 heads and required gates are recorded in the table above;
 earlier green jobs remain historical. None of these reconciliation checkpoints alone
 closes D02/D03's later distribution increments or downstream package adoption.
 
-### A02 implementation checkpoint
+### A02 integration checkpoint
 
-[PR #31](https://github.com/CrispStrobe/cowgol/pull/31) now saves the native
-and reusable-package 8080 adoption increment at `cc456c92`. The owned assembler
-is the 8080 default, explicit zmac comparison remains available, and Z80 keeps
-its working assembler. Strict COM/layout validation, staged publication,
-package reconstruction and independent native references are retained.
-Fresh source-bound local qualification passed: two identical original-source
-packages, 28 reconstructed payloads, full native/core/selected checks and
-180 actual portable executions. Hosted current-tree gates are still running.
-The PR is ready for review; its temporary prerequisite branch is not an
-integration destination: #27/#30 have integrated;  #26 is now integrated; retarget to
-current main, reconcile and qualify. P02 actual
-worker/assets adoption and the remaining broader A02 corpus gates stay open.
+[PR #31](https://github.com/CrispStrobe/cowgol/pull/31) is merged into main
+at `34603dff8887640e08660158749fcf05d1fc3e71`, on exact qualified tree
+`8c414a5426a0617c46b7fb57a1e4281c5241a4f7`. It was reconciled with integrated
+D02/C01/tracker main at published head `9c21122e`, retargeted from its temporary
+prerequisite branch to main, and integrated after all **40 required hosted
+jobs** passed. Its temporary branch was never an integration destination.
+
+The native graph, CLI and reusable portable package select the owned assembler
+for 8080 by default. Explicit zmac comparisons and the working Z80 route remain.
+Strict COM/layout validation, staged publication, source reconstruction and
+independent execution oracles are retained. The [continuation report](reports/a02-continuation-20261201/README.md)
+preserves the 99-branch audit, clean original-source builds, 28 reconstructed
+payloads, 180 local portable executions, current hosted source/artifact proof,
+and exact integration receipt. All 17 independently downloaded hosted archives
+passed their GitHub digests; six consumers passed 264 executions plus the
+producer's separate 42, with seven additional fresh-worker recoveries.
+
+A separate private corpus increment migrates contextual 8080 builds and
+selected-assembler identity/diagnostics. Its saved work and qualification are
+tracked in the corpus repository, without exposing private fixtures here.
+P02 actual application-worker/assets adoption, A03 Z80 replacement, remaining
+D02 reference distribution and D03 attribution remain open. The package's
+`defaultPayloadPolicySatisfied` remains false.
 
 ## Task index
 
@@ -135,7 +146,7 @@ target IDs proposed in a card do not exist until implemented.
 | [P03](doc/wasm-portability-roadmap.md#p03) | Stable original-source compiler generation across clean hosts | COMPLETE through PR #23; preserve original-source comparison and separate prepared-source proof |
 | [P04](doc/wasm-portability-roadmap.md#p04) | Application-WASM output bounds, worker cancellation/recovery | COMPLETE through PR #25; preserve resource and lifecycle gates |
 | [A01](doc/wasm-portability-roadmap.md#a01) | Repair cowasm8080 operands/ranges and layout interface | COMPLETE scoped A01 through PR #24; production adoption remains A02/A03 |
-| [A02](doc/wasm-portability-roadmap.md#a02) | Adopt cowasm8080 in native and WASM CP/M consumers | Native/portable increment in PR #31; prerequisite integration and exact-source gates remain; P02 application adoption is separate |
+| [A02](doc/wasm-portability-roadmap.md#a02) | Adopt cowasm8080 in native and WASM CP/M consumers | Native/portable increment integrated through PR #31 after 40 hosted gates; private corpus migration and P02 application adoption are separate |
 | [A03](doc/wasm-portability-roadmap.md#a03) | Implement/adopt required Z80 assembly and retire mandatory zmac | A01/A02; migrate every invocation first |
 | [X01](doc/wasm-portability-roadmap.md#x01) | Produce validated DOS MZ using owned/permissive assembly/linking | Prototype ready; D03 for product package |
 | [X02](doc/wasm-portability-roadmap.md#x02) | Complete browser DOS compiler and existing CPU/DOS execution | X01, D03; P04 lifecycle contract |
