@@ -225,14 +225,14 @@ def inventory(args):
             destination.parent.mkdir(parents=True, exist_ok=True)
             destination.write_bytes((ROOT / relative).read_bytes())
             inputs.append({"path": relative, **Q.file_record(destination)})
-        git = lambda *values: subprocess.check_output(["git", "-C", str(ROOT), *values], text=True).strip()
+        git = lambda *values: subprocess.check_output(["git", "-C", str(ROOT), *values], text=True, timeout=15).strip()
         receipt = {"schemaVersion": 1, "kind": "cowgol-a04b-public-source-inventory",
             "scope": "unchanged emitted 8080/Z80 and BIOS source plus explicit limited directive/EOF derivatives",
             "compilerPackage": package_identity, "inventoryCheckout": {"commit": git("rev-parse", "HEAD"),
                 "tree": git("rev-parse", "HEAD^{tree}"), "dirty": bool(git("status", "--porcelain"))},
             "host": {"system": platform.system(), "architecture": platform.machine(), "python": platform.python_version()},
             "node": {"path": node, **Q.file_record(Path(node)),
-                "version": subprocess.check_output([node, "--version"], text=True).strip()},
+                "version": subprocess.check_output([node, "--version"], text=True, timeout=15).strip()},
             "ownedAssemblers": {cpu: {"path": str(path), **Q.file_record(path)} for cpu, path in owned.items()},
             "referencePackage": reference_manifest, "referenceFlags": {cpu: ["-t", cpu, "-f", "00"] for cpu in owned},
             "inputs": inputs, "scripts": [{"path": str(path.relative_to(ROOT)), **Q.file_record(path)} for path in

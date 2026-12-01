@@ -42,6 +42,18 @@ class HarnessTests(unittest.TestCase):
             "Path('program.exp').write_bytes(b'')\n"
             f"sys.stderr.write({stderr!r})\n" + extra)
 
+    def fake_owned_positive(self, *, metadata=None, extra=""):
+        if metadata is None:
+            metadata = {"schemaVersion": 1, "architecture": "i8080", "origin": 256,
+                        "imageEnd": 257, "imageSize": 1, "initialSP": None,
+                        "symbols": {"TOP": None, "WS": None, "LOMEM": None},
+                        "stackBytes": None, "workspaceBytes": None}
+        encoded = metadata if isinstance(metadata, str) else json.dumps(metadata)
+        return self.executable("from pathlib import Path\n"
+            "Path('program.bin').write_bytes(b'\\0')\n"
+            "Path('program.lst').write_text('2: 0100: 00 nop\\n')\n"
+            f"Path('program.json').write_text({encoded!r})\n" + extra)
+
     def package(self):
         root = self.root / "package"
         root.mkdir()
@@ -151,6 +163,36 @@ class HarnessTests(unittest.TestCase):
         self.assertFalse(result["passed"])
         self.assertIn("unexpected reference diagnostic despite zero exit", result["problems"])
 
+    def test_reference_error_on_stdout_with_valid_bytes_cannot_pass(self):
+        fake = self.fake_positive(extra="print('program.asm:2: error: output failed')\n")
+        result = U.assemble_case(self.case(), "reference", fake, self.root / "run", 2)
+        self.assertFalse(result["passed"])
+        self.assertIn("unexpected stdout diagnostic despite zero exit", result["problems"])
+
+    def test_owned_error_on_stdout_with_complete_valid_layout_cannot_pass(self):
+        good = U.assemble_case(self.case(), "owned", self.fake_owned_positive(), self.root / "good", 2)
+        self.assertTrue(good["passed"], good["problems"])
+        fake = self.fake_owned_positive(extra="print('program.asm:2: error at line 2: output failed')\n")
+        result = U.assemble_case(self.case(), "owned", fake, self.root / "bad", 2)
+        self.assertFalse(result["passed"])
+        self.assertIn("unexpected stdout diagnostic despite zero exit", result["problems"])
+
+    def test_owned_boolean_missing_duplicate_or_inconsistent_layout_cannot_pass(self):
+        valid = {"schemaVersion": 1, "architecture": "i8080", "origin": 256,
+                 "imageEnd": 257, "imageSize": 1, "initialSP": None,
+                 "symbols": {"TOP": None, "WS": None, "LOMEM": None},
+                 "stackBytes": None, "workspaceBytes": None}
+        missing = dict(valid)
+        del missing["initialSP"]
+        for n, metadata in enumerate((dict(valid, imageSize=True), missing,
+                dict(valid, initialSP=123), dict(valid, stackBytes=128),
+                json.dumps(valid)[:-1] + ', "imageSize": 1}')):
+            with self.subTest(metadata=metadata):
+                result = U.assemble_case(self.case(), "owned", self.fake_owned_positive(metadata=metadata),
+                                         self.root / f"run{n}", 2)
+                self.assertFalse(result["passed"])
+                self.assertTrue(any("layout/symbol" in problem for problem in result["problems"]))
+
     def test_declared_warning_must_match_exactly(self):
         case = self.case()
         warning = "uz80as: warning: no .END statement in the source\n"
@@ -183,6 +225,40 @@ class HarnessTests(unittest.TestCase):
             result = U.assemble_case(case, "reference", fake, self.root / f"run{n}", 2)
             self.assertFalse(result["passed"])
             self.assertIn("expected located diagnostic not observed", result["problems"])
+
+    def test_matching_rejection_on_wrong_line_fails_for_both_tools(self):
+        case = next(c for c in U.C.cases() if c["id"] == "i8080-reject-register")
+        for kind in ("owned", "reference"):
+            for line in (1, 2, 99):
+                with self.subTest(kind=kind, line=line):
+                    message = ("error at line 2: " if kind == "owned" else "") + case[kind + "_diagnostic"]
+                    fake = self.executable(f"print('program.asm:{line}: {message}')\nraise SystemExit(1)\n")
+                    result = U.assemble_case(case, kind, fake, self.root / f"{kind}{line}", 2)
+                    self.assertEqual(result["passed"], line == 2, result["problems"])
+                    if line != 2:
+                        self.assertIn("expected located diagnostic not observed", result["problems"])
+
+    def test_rejection_receipt_maps_reference_error_to_original_line(self):
+        case = next(c for c in U.C.cases() if c["id"] == "i8080-reject-register")
+        case["owned_source"] = "\torg 100h\n; retained original line\n\tmvi sp,1\n\tend\n"
+        case["line_map"] = [1, 3, 4]
+        fake = self.executable("print('program.asm:2: syntax error')\nraise SystemExit(1)\n")
+        result = U.assemble_case(case, "reference", fake, self.root / "run", 2)
+        self.assertTrue(result["passed"], result["problems"])
+        self.assertEqual(result["locatedDiagnostics"][0]["originalLine"], 3)
+
+    def test_rejection_requires_specific_message_and_valid_declared_lines(self):
+        original = next(c for c in U.C.cases() if c["id"] == "i8080-reject-register")
+        for kind in ("owned", "reference"):
+            for lines in (None, [], [0], [99], [True], [2, 2]):
+                case = copy.deepcopy(original)
+                case[kind + "_diagnostic_lines"] = lines
+                with self.subTest(kind=kind, lines=lines), self.assertRaises(ValueError):
+                    U.validate_case(case)
+            case = copy.deepcopy(original)
+            case[kind + "_diagnostic"] = "error"
+            with self.assertRaises(ValueError):
+                U.validate_case(case)
 
     def test_destructive_write_failure_records_lost_artifacts(self):
         fake = self.executable("from pathlib import Path\nimport sys\n"

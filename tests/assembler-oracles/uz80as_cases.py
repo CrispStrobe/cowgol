@@ -220,9 +220,44 @@ def cases():
         "z80-reject-undefined-label": "undefined label (missing)",
         "z80-expression-forward-equates-original-chain": "undefined label (beta)",
     }
+    owned_diagnostics = {
+        "i8080-reject-register": "expected an 8-bit register",
+        "i8080-reject-pair": "invalid register pair",
+        "i8080-reject-stack": "invalid register pair",
+        "i8080-reject-memory-move": "MOV M,M encodes HLT",
+        "i8080-reject-rst-index": "RST requires a vector index (0..7)",
+        "i8080-reject-undefined": "undefined symbol: MISSING",
+        "i8080-reject-incomplete": "missing expression",
+        "i8080-reject-division-zero": "division by zero",
+        "i8080-characterize-byte-positive": "byte value out of range (-128..255)",
+        "i8080-characterize-byte-negative": "byte value out of range (-128..255)",
+        "i8080-characterize-word-positive": "word value out of range (-32768..65535)",
+        "i8080-characterize-word-negative": "word value out of range (-32768..65535)",
+        "z80-reject-djnz-forward-positive-128": "DJNZ displacement out of range (-128..127)",
+        "z80-reject-djnz-backward-negative-129": "DJNZ displacement out of range (-128..127)",
+        "z80-reject-invalid-load-pair": "invalid Z80 operand or operand combination",
+        "z80-reject-fake-pair-copy": "invalid Z80 operand or operand combination",
+        "z80-reject-undefined-label": "undefined symbol: MISSING",
+        "z80-characterize-byte-overflow": "byte value out of range (-128..255)",
+        "z80-characterize-indexed-overflow": "index displacement out of range (-128..127)",
+    }
+    # Locations follow the authored source lines, not whichever line a tool
+    # happens to reject. The short cascade rejects only its second JR: its
+    # first displacement is still +127 before the owned relaxation grows it.
+    reference_lines = {
+        "z80-expression-forward-equates-original-chain": [3],
+        "z80-jr-forward-promotion-all-conditions-unrelaxed-reference": [2, 5, 8, 11, 14],
+        "z80-jr-backward-promotion-unrelaxed-reference": [3],
+        "z80-jr-cascading-fixed-point-unrelaxed-reference": [3],
+        "z80-reject-djnz-backward-negative-129": [3],
+    }
     for case in result:
         if case["reference_status"] == "reject":
             case["reference_diagnostic"] = ("range of relative branch exceeded"
                 if "unrelaxed-reference" in case["id"] or "reject-djnz" in case["id"]
                 else diagnostics.get(case["id"], "syntax error"))
+            case["reference_diagnostic_lines"] = reference_lines.get(case["id"], [2])
+        if case["owned_status"] == "reject":
+            case["owned_diagnostic"] = owned_diagnostics[case["id"]]
+            case["owned_diagnostic_lines"] = [3] if case["id"] == "z80-reject-djnz-backward-negative-129" else [2]
     return result

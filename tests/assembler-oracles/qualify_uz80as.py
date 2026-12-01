@@ -27,6 +27,7 @@ Q = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(Q)
 B = Q.module(ROOT / "scripts/build-uz80as-oracle.py", "uz80as_package_builder")
 C = Q.module(HERE / "uz80as_cases.py", "uz80as_reviewed_cases")
+A = Q.module(ROOT / "scripts/assemble-8080.py", "uz80as_owned_metadata_contract")
 PIN = B.PIN
 SOURCE_TREE = "280da2f5fd7923ddd0bfcb72d2b15baca9a29a71"
 SOURCE_INVENTORY_SHA256 = "07610ae4406bf7028a2cb865ae79efbcca3a40911d06f959ef429fdc0c769246"
@@ -113,8 +114,16 @@ def validate_case(case):
     Q.validate_case(case)
     if case.get("cpu") not in ("i8080", "z80"):
         raise ValueError("unreviewed or missing explicit CPU selection")
-    if case["reference_status"] == "reject" and case.get("reference_diagnostic") in (None, "", "error"):
-        raise ValueError("reference rejection requires the intended specific diagnostic")
+    for kind in ("owned", "reference"):
+        if case[kind + "_status"] != "reject":
+            continue
+        if case.get(kind + "_diagnostic") in (None, "", "error"):
+            raise ValueError(f"{kind} rejection requires the intended specific diagnostic")
+        lines = case.get(kind + "_diagnostic_lines")
+        if (not isinstance(lines, list) or not lines or len(set(lines)) != len(lines)
+                or any(type(line) is not int or not 1 <= line <= len(case[kind + "_source"].splitlines())
+                       for line in lines)):
+            raise ValueError(f"{kind} rejection requires valid reviewed diagnostic lines")
 
 
 def assemble_case(case, kind, binary, work, timeout):
@@ -135,10 +144,30 @@ def assemble_case(case, kind, binary, work, timeout):
         problems.append(result["termination"])
     if (work / "program.asm").read_bytes() != source.encode():
         problems.append("source input changed")
-    logs = (work / "stdout.log").read_text(errors="replace") + (work / "stderr.log").read_text(errors="replace")
+    stdout = (work / "stdout.log").read_text(errors="replace")
+    stderr = (work / "stderr.log").read_text(errors="replace")
+    logs = stdout + stderr
+    located = [{"line": int(line), "message": message,
+                "originalLine": (case["line_map"][int(line) - 1]
+                    if kind == "reference" and 1 <= int(line) <= len(case["line_map"])
+                    else int(line) if kind == "owned" and 1 <= int(line) <= len(source.splitlines()) else None)}
+               for line, message in re.findall(r"program\.asm:(\d+):\s+([^\n]+)", logs, re.I)]
+    errors = [entry for entry in located if not entry["message"].lower().startswith("warning:")]
+    if kind == "owned":
+        errors = [entry for entry in errors if entry["message"].lower().startswith("error")]
+    result["locatedDiagnostics"] = located
     if status == "success":
         if result["returncode"] != 0:
             problems.append("unexpected nonzero exit")
+        progress = (r"Pass [12] completed\." if kind == "reference" else
+                    r"(?:CP/M Assembler \(C\) 2020 David Given; \d+kB free|"
+                    r"Cowgol Z80 Assembler, derived from \(C\) 2020 David Given; \d+kB free|"
+                    r"Pass \d+|Finished with \d+kB free)")
+        if errors or any(not re.fullmatch(progress, line) for line in stdout.splitlines() if line):
+            problems.append("unexpected stdout diagnostic despite zero exit")
+        expected_stderr = case.get("expected_reference_stderr", "") if kind == "reference" else ""
+        if stderr != expected_stderr:
+            problems.append(f"unexpected {kind} diagnostic despite zero exit")
         try:
             image = Q.checked_child(work, "program.bin")
             expected = bytes.fromhex(case.get("reference_hex", case["expected_hex"])
@@ -150,26 +179,16 @@ def assemble_case(case, kind, binary, work, timeout):
             problems.append(f"missing or unsafe output image: {error}")
         try:
             if kind == "owned":
-                metadata = json.loads(Q.checked_child(work, "program.json").read_text())
-                architecture = case["cpu"]
-                if (type(metadata.get("schemaVersion")) is not int or metadata["schemaVersion"] != 1
-                        or metadata.get("architecture") != architecture):
-                    problems.append("invalid owned metadata architecture/schema")
+                metadata = json.loads(Q.checked_child(work, "program.json").read_text(),
+                                      object_pairs_hook=A.unique_members)
+                A.validate_metadata(Q.checked_child(work, "program.bin").read_bytes(), metadata, case["cpu"])
+                Q.checked_child(work, "program.lst")
                 if metadata.get("origin") != case.get("expected_origin", 0x100):
                     problems.append("owned origin disagrees with independent expectation")
-                size = (work / "program.bin").stat().st_size
-                if metadata.get("imageSize") != size or metadata.get("imageEnd", 0) - metadata.get("origin", 0) != size:
-                    problems.append("owned metadata extent disagrees with actual image")
                 symbols = Q.symbol_values(work, kind, source)
                 result["layout"] = metadata
             else:
                 symbols = reference_evidence(work, source, case.get("expected_origin", 0x100))
-                stderr = (work / "stderr.log").read_text(errors="replace")
-                # Only exact fixture-declared warnings are permitted.
-                # Other I/O/parser diagnostics invalidate success,
-                # including uz80as's observed write errors with exit zero.
-                if stderr != case.get("expected_reference_stderr", ""):
-                    problems.append("unexpected reference diagnostic despite zero exit")
             result["observedSymbols"] = symbols
             for name, expected in case.get("expected_symbols", {}).items():
                 if symbols.get(name.upper()) != expected:
@@ -180,13 +199,13 @@ def assemble_case(case, kind, binary, work, timeout):
         if result["returncode"] != 1:
             problems.append("expected diagnosed exit 1, not success or crash")
         diagnostic = case.get(kind + "_diagnostic")
-        messages = re.findall(r"program\.asm:\d+:\s+([^\n]+)", logs, re.I)
-        errors = [message for message in messages if not message.lower().startswith("warning:")]
-        if kind == "owned":
-            errors = [message for message in errors if message.lower().startswith("error")]
         if not errors:
             problems.append("rejection lacks an error located in the original input")
-        if diagnostic and not any(diagnostic.lower() in message.lower() for message in errors):
+        expected_lines = case.get(kind + "_diagnostic_lines", [])
+        if not diagnostic or not expected_lines or any(not any(
+                entry["line"] == line and entry["originalLine"] is not None
+                and diagnostic.lower() in entry["message"].lower() for entry in errors)
+                for line in expected_lines):
             problems.append("expected located diagnostic not observed")
         if kind == "owned":
             preserved = all((work / name).is_file() and (work / name).read_bytes() == previous
@@ -242,6 +261,7 @@ def qualify(package, owned_8080, owned_z80, output, timeout=10):
         identity["fixtureSha256"] = Q.sha256((HERE / "uz80as_cases.py").read_bytes())
         identity["sharedRunnerSha256"] = Q.sha256((HERE / "qualify.py").read_bytes())
         identity["sharedZ80FixtureSha256"] = Q.sha256((HERE / "z80_cases.py").read_bytes())
+        identity["layoutValidatorSha256"] = Q.sha256((ROOT / "scripts/assemble-8080.py").read_bytes())
         identity["assemblerSourceSha256"] = {cpu: Q.sha256((ROOT / f"src/cowasm/arch{arch}.cow").read_bytes())
                                              for cpu, arch in (("i8080", "8080"), ("z80", "z80"))}
         receipt = {"schemaVersion": 1, "scope": "A04b optional native reviewed-fixture Intel 8080/Z80 oracle",

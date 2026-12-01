@@ -56,6 +56,12 @@ runner retains original and derivative assembly, line maps, expected bytes,
 diagnostics, actual outputs, symbols, exit status, finite deadline and exact
 tool identities. It checks bytes against independently specified ISA/layout
 facts, raw image origin against the listing, and selected layout symbols.
+Owned output must also satisfy the complete raw metadata schema, including
+integer types, startup SP, TOP/WS/LOMEM and consistent stack/workspace sizes.
+Only the tools' declared progress lines and fixture-specific warnings are
+allowed on successful attempts. Expected rejection messages must occur on
+the authored instruction/expression lines; their reference-to-original line
+mapping is retained in each diagnostic receipt.
 
 The reviewed cohort currently contains 87 expectations:
 
