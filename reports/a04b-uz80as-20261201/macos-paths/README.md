@@ -115,22 +115,36 @@ Older A04a/A04b archives remain unchanged. The separate historical A03 audit
 has verified all 49 actual jobs and 51 downloaded public archives from
 `d9ef558b`/tree `940e407d`; its evidence is retained in #38, not relabeled here.
 
+[Independent review](independent-review.json) verifies the complete archive,
+all source bindings, both pinned package closures/notices, raw oracle and
+inventory results, failure controls and retained dirty-state distinction.
+[Remote verification](remote-publication-verification.json) fetched back
+evidence checkpoint `4e3eb57e`, matched its entire Git tree and archive bytes,
+and confirmed the three historical A04b archives are unchanged.
+The [current hosted snapshot](hosted-current.json) records zero new passes:
+11 actual jobs are created and queued, with seven dependent jobs not yet
+created. Skipped placeholders are excluded from the required total of 18.
+
 ## Integration order and remaining gates
 
 1. Finish #42's **18 actual jobs across six workflows** on `ca61f98f` or its
    exact-tree synthetic merge. Independently verify the hosted native
    archives, actual checkout identities and resulting tree.
-2. Integrate #42 only after those gates pass. Retarget #43 to main and run
-   its own routine evidence checks; check the prospective tree before merging.
+2. Integrate #42 only after those gates pass. Retarget #39 from its temporary
+   #42 base to main and verify that the prospective tree still equals its
+   qualified combined tree. Integrate implementations before the evidence
+   updates so documentation merges do not invalidate that running candidate.
 3. #39 now preserves A03 `d9ef558b` and repaired A04b `ca61f98f` in the
    two-parent merge `24dab105`. Source-identical checkpoint `47075613` starts
    fresh qualification after both CI labels and its temporary #42 base were
    set. The combined tree is `469eebc7ae467ce8dae448e7ba2f9a05da3855c2`.
    Its **53 actual jobs across 15 workflows** require fresh results and
    artifact verification; historical passes do not qualify that combined tree.
-4. After the implementation integrations, reconcile #38/#43 and any newer
-   main changes without replacing historical producer identities. Private
-   corpus fixtures and their independent checks remain in their repository.
+4. After the implementation integrations, reconcile #38/#43 with current
+   main and each other, retarget #43 to main, and require their own routine
+   evidence checks and prospective-tree verification. Preserve historical
+   producer identities. Private corpus fixtures and their independent checks
+   remain in their repository.
 
 A04c/A04d production/portable alternatives, actual downstream application
 adoption and unfinished dependency-distribution tasks remain separate.

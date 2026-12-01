@@ -1,0 +1,213 @@
+{
+  "capturedAt": "2026-12-01T21:17:56.844Z",
+  "commit": "ca61f98fcfdfa96dd5ba9fea7e81f57c88462b31",
+  "expectedActualJobs": 18,
+  "createdActualJobs": 11,
+  "passedActualJobs": 0,
+  "pendingCreatedJobs": 11,
+  "dependentJobsNotYetCreated": 7,
+  "skippedJobPlaceholdersExcluded": 2,
+  "workflows": [
+    {
+      "run": {
+        "id": 46745587017,
+        "name": "Cowgol CP/M WASM and bw-board",
+        "status": "pending",
+        "conclusion": null,
+        "run_number": 102,
+        "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46745587017/jobs",
+        "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46745587017/logs",
+        "workflow_id": 435894698
+      },
+      "jobs": [
+        {
+          "id": 142994294878,
+          "name": "Fresh compiler build and native COM comparison",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 46745587017,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    },
+    {
+      "run": {
+        "id": 46745587319,
+        "name": "Original-source compiler reproducibility",
+        "status": "queued",
+        "conclusion": null,
+        "run_number": 71,
+        "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46745587319/jobs",
+        "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46745587319/logs",
+        "workflow_id": 436178548
+      },
+      "jobs": [
+        {
+          "id": 142994290648,
+          "name": "Two original-source builds / macos-15-intel",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 46745587319,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 142994290943,
+          "name": "Two original-source builds / ubuntu-24.04",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 46745587319,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    },
+    {
+      "run": {
+        "id": 46745587318,
+        "name": "Brickwright C bridge",
+        "status": "queued",
+        "conclusion": null,
+        "run_number": 319,
+        "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46745587318/jobs",
+        "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46745587318/logs",
+        "workflow_id": 433514584
+      },
+      "jobs": [
+        {
+          "id": 142994279484,
+          "name": "cgen-host",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 46745587318,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 142994282439,
+          "name": "avr-profiles",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_id": 46745587318,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 142994283446,
+          "name": "eater6502-rom",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_id": 46745587318,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    },
+    {
+      "run": {
+        "id": 46745587111,
+        "name": "Optional native assembler oracles",
+        "status": "queued",
+        "conclusion": null,
+        "run_number": 13,
+        "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46745587111/jobs",
+        "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46745587111/logs",
+        "workflow_id": 437234991
+      },
+      "jobs": [
+        {
+          "id": 142994279140,
+          "name": "SjASMPlus native Z80 oracle / ubuntu-24.04",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 46745587111,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 142994279591,
+          "name": "SjASMPlus native Z80 oracle / macos-15-intel",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 46745587111,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 142994279642,
+          "name": "uz80as native 8080 and Z80 oracle / ubuntu-24.04",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 46745587111,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 142994279730,
+          "name": "uz80as native 8080 and Z80 oracle / macos-15-intel",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 46745587111,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    },
+    {
+      "run": {
+        "id": 46745587492,
+        "name": "C/C++ CI",
+        "status": "queued",
+        "conclusion": null,
+        "run_number": 319,
+        "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46745587492/jobs",
+        "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46745587492/logs",
+        "workflow_id": 433514585
+      },
+      "jobs": [
+        {
+          "id": 142994279927,
+          "name": "build-linux",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 46745587492,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    },
+    {
+      "run": {
+        "id": 46745587095,
+        "name": "Cowgol isolated core and bootstrap",
+        "status": "queued",
+        "conclusion": null,
+        "run_number": 46,
+        "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46745587095/jobs",
+        "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46745587095/logs",
+        "workflow_id": 436185721
+      },
+      "jobs": [
+        {
+          "id": 142994278221,
+          "name": "selected-targets",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 46745587095,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 142994278630,
+          "name": "isolated-core",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 46745587095,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "evidenceCommit": "4e3eb57ea008fdd57124ae25e19c2ddcf5143eef",
+  "evidenceTree": "54517bd2ec9b0736d97a5ba5badaf94604a6bb51",
+  "remoteFetched": true,
+  "archiveBytesAndSha256Match": true,
+  "archiveSha256": "381e823bbf218defe99e653b7fbab430bbbc70699ce011add90a503609035a4c",
+  "historicalArchivesUnchanged": true,
+  "changedPaths": [
+    "PLAN.md",
+    "doc/wasm-portability-roadmap.md",
+    "reports/a04b-uz80as-20261201/README.md",
+    "reports/a04b-uz80as-20261201/macos-paths/README.md",
+    "reports/a04b-uz80as-20261201/macos-paths/archive-identity.json",
+    "reports/a04b-uz80as-20261201/macos-paths/branch-reconciliation.json",
+    "reports/a04b-uz80as-20261201/macos-paths/hosted-start.json",
+    "reports/a04b-uz80as-20261201/macos-paths/local-evidence.tar.gz",
+    "reports/a04b-uz80as-20261201/macos-paths/local-summary.json",
+    "tests/assembler-oracles/qualify.py",
+    "tests/assembler-oracles/test_harness.py",
+    "tests/assembler-oracles/test_uz80as_harness.py"
+  ],
+  "implementationCommit": "ca61f98fcfdfa96dd5ba9fea7e81f57c88462b31",
+  "implementationTree": "86e7f9576de010641a24f98804ac97843423b76e"
+}
