@@ -93,8 +93,22 @@ Node and Firefox each exercise the new complete application, independent raw
 byte controls, seven successful raw assembler cases including recovery and
 eight expected failures. Local Node is 24.22.3; hosted Node 22 and other host
 operating systems remain separate gates. Browser dependency failures and fresh
-retries retain their own receipts. More final results will be recorded after
-the remaining checks complete.
+retries retain their own receipts. Local Chromium and WebKit have no page or
+worker execution result: Chromium downloads returned 403 and the cached
+binary hit a prohibited socket operation; WebKit launch validation still
+reported a missing library after local dependency extraction. Hosted browser,
+other-OS and cross-host reconstruction gates remain required.
+
+The [portable archive parts](portable-evidence-da89a1ff.parts.json) retain all 217
+verified members: source snapshot, package, notices, prepared sources,
+independently rebuilt payloads, native references, complete commands/receipts
+and failed/aborted attempts. Its [manifest](portable-evidence-da89a1ff.xz.manifest.json),
+[summary](portable-summary-da89a1ff.json) and [count audit](public-count-audit.json)
+record the exact scope. Run `python3 reassemble-portable-evidence.py` in this
+report directory to verify and join the three lossless parts before extraction.
+All 85 boundary tests pass with no skips. The 112
+Node/Firefox result entries exclude two separately recorded recovery runs,
+entered loops and BIOS controls; all 812 producer-source hashes are preserved.
 
 The [native evidence archive](a03-intel-aliases-public-evidence.tar.xz) retains
 all public development failures and the complete formal native/guest artifacts,
@@ -115,11 +129,30 @@ rewritten to conceal the difference.
 
 All 20 bounded full-application save/load/quit and truncated/corrupt-control
 executions pass on the two actual image pairs. Raw output and saved-file bytes
-match across assembler selections. A new private disposition is being bounded
+match across assembler selections. The private disposition is bounded
 to the exact contexts, source hashes, image hashes and storage spans; fresh
 execution remains mandatory. These two images must be reported as documented
 reserved-storage differences, never as whole-image byte identity. Every other
 comparison stays strict, and unexpected differences fail.
+
+## Complete consumer replay at 9d08ab6e
+
+Private consumer `9d08ab6e6de4d40c0e490f9631701c2a6205db24`, tree
+`674a4e5c25d7771e8af7b470f57147cec5f09377`, passes the full contextual gate:
+66 units per selector, 45 positive rows and 21 retained failures, no blocked
+or inapplicable rows, 57 byte-identical COM pairs, two documented storage
+pairs, 62 execution-case pairs and 21 file-oracle pairs, plus the 20 fresh
+full-application continuations. All 132 resumed rows rebuild zero results;
+183 input snapshots and nine baseline archives remain unchanged. The full
+harness passes 258 of 259 methods with one unavailable MiNT-tool exclusion.
+
+All four file selections produce 198/201 binaries, and all four 201-row
+resumes preserve report/manifest bytes. 8080 historical and exact-reference
+gates pass. Z80's strict final gates still fail: an aggregate undefined-symbol
+block is not yet classified by the first-error-only harness, and the complete
+disassembler input exposes pre-existing JR over-promotion from stale forward
+addresses, already present in `d371255e`. The raw failed run is retained;
+these findings are being repaired and are not waived.
 
 ## Remaining gates and task scope
 

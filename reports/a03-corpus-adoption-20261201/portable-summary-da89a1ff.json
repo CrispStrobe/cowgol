@@ -1,0 +1,231 @@
+{
+  "schemaVersion": 1,
+  "scope": "Local Linux A03 compatibility-repair portable qualification",
+  "status": "partial; browser and other-host gates remain unqualified",
+  "source": {
+    "commit": "da89a1ff0acc18b89453bd0eef01ba7aef63ed4b",
+    "tree": "b6473befdcbb9713ed54d0700822428b8b53815e",
+    "status": ""
+  },
+  "recordedAt": "2026-12-01T15:32:56.465456+00:00",
+  "sourceRepository": "https://github.com/CrispStrobe/cowgol",
+  "sourceCommit": "da89a1ff0acc18b89453bd0eef01ba7aef63ed4b",
+  "sourceTree": "b6473befdcbb9713ed54d0700822428b8b53815e",
+  "sourceInputsChecked": 812,
+  "sourceAndPackageFingerprintsStillExact": true,
+  "build": {
+    "freshOriginalSourcePackagePassed": true,
+    "bundleVerificationPassed": true,
+    "producerSourceDirty": false,
+    "sourceChangedDuringBuild": false,
+    "compilerVersion": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.64 (a1fe3902bf73a3802eae0357d273d0e37ea79898)",
+    "independentPreparedSourcePayloadsByteIdentical": 30,
+    "bundleManifest": "attempt01/bundle/manifest.json",
+    "preparedRebuildReceipt": "attempt01/receipts/prepared-source-comparison.json"
+  },
+  "dependencies": {
+    "emsdkCommit": "0b3bcbc3b005cbb811d48e497eabcc6846d43001",
+    "boardCommit": "7ae919fdd9c88901617d0379bb537152154868de",
+    "playwrightVersion": "1.62.0",
+    "pythonVersion": "3.12.14"
+  },
+  "passedExecutionScopes": {
+    "node": {
+      "version": "v24.22.3",
+      "contexts": {
+        "main": {
+          "programExecutions": 27,
+          "ordinaryCases": 17,
+          "rawSuccessfulCases": 7,
+          "rawExpectedFailures": 8,
+          "newApplicationPassed": true
+        },
+        "worker": {
+          "programExecutions": 27,
+          "ordinaryCases": 17,
+          "rawSuccessfulCases": 7,
+          "rawExpectedFailures": 8,
+          "newApplicationPassed": true
+        }
+      },
+      "equalContextReceipts": true,
+      "enteredLoop": true,
+      "workerTerminated": true,
+      "parentResponsive": true,
+      "freshWorkerPassed": true,
+      "receipt": "attempt01/receipts/node.json"
+    },
+    "firefox": {
+      "version": "153.0",
+      "contexts": {
+        "page": {
+          "programExecutions": 29,
+          "ordinaryCases": 17,
+          "rawSuccessfulCases": 7,
+          "rawExpectedFailures": 8,
+          "newApplicationPassed": true
+        },
+        "worker": {
+          "programExecutions": 29,
+          "ordinaryCases": 17,
+          "rawSuccessfulCases": 7,
+          "rawExpectedFailures": 8,
+          "newApplicationPassed": true
+        }
+      },
+      "equalContextReceipts": true,
+      "enteredLoop": true,
+      "workerTerminated": true,
+      "parentResponsive": true,
+      "freshWorkerPassed": true,
+      "receipt": "attempt01/receipts/firefox.json"
+    }
+  },
+  "boundarySuites": [
+    {
+      "id": "publication-boundaries",
+      "passed": 7,
+      "status": "passed",
+      "stdout": "attempt01/commands/12-publication-boundaries.stdout",
+      "stderr": "attempt01/commands/12-publication-boundaries.stderr"
+    },
+    {
+      "id": "bundle-verifier-controls",
+      "passed": 19,
+      "status": "passed",
+      "stdout": "attempt01/commands/13-bundle-verifier-controls.stdout",
+      "stderr": "attempt01/commands/13-bundle-verifier-controls.stderr"
+    },
+    {
+      "id": "comparison-controls",
+      "passed": 4,
+      "status": "passed",
+      "stdout": "attempt01/commands/14-comparison-controls.stdout",
+      "stderr": "attempt01/commands/14-comparison-controls.stderr"
+    },
+    {
+      "id": "compiler-and-board-host-boundaries",
+      "passed": 51,
+      "status": "passed",
+      "stdout": "attempt01/commands/15-compiler-and-board-host-boundaries.stdout",
+      "stderr": "attempt01/commands/15-compiler-and-board-host-boundaries.stderr"
+    },
+    {
+      "id": "bios-vector-controls",
+      "passed": 4,
+      "status": "passed",
+      "stdout": "attempt01/commands/16-bios-vector-controls.stdout",
+      "stderr": "attempt01/commands/16-bios-vector-controls.stderr"
+    }
+  ],
+  "boundaryTestsPassed": 85,
+  "unqualifiedScopes": [
+    {
+      "scope": "pinned Linux Chromium",
+      "reason": "Standard full-browser and headless-only downloads returned HTTP403; required browser executable absent. No page or worker executions.",
+      "receipts": [
+        "browser-install.json",
+        "browser-install-chromium-shell.json"
+      ]
+    },
+    {
+      "scope": "cached distribution Chromium156.0.8078.108",
+      "reason": "Ordinary unchanged harness launch denied process_singleton socket operation; browser aborted before page creation. No page or worker executions.",
+      "receipt": "browser-chromium-distribution02/qualification.json",
+      "inputFingerprints": "browser-chromium-distribution02/input-fingerprints.json"
+    },
+    {
+      "scope": "Linux WebKit26.5",
+      "reason": "Official browser downloaded. Standard system dependency installer could not switch users;9 exact snapshot runtime packages extracted into user prefix. Final unchanged harness still rejected missing libGLESv2.so.2 before launch. No page or worker executions.",
+      "receipt": "browser-webkit-local-libs02/qualification.json",
+      "inputFingerprints": "browser-webkit-local-libs02/input-fingerprints.json"
+    },
+    {
+      "scope": "hosted Node22 Linux/macOS/Windows and hosted Chromium/Firefox/WebKit",
+      "reason": "Not executed by this local receipt; GitHub workflow gates remain separate."
+    },
+    {
+      "scope": "cross-host original-source reproducibility",
+      "reason": "Not executed here; this receipt has one original-source build and one independent prepared-input payload reconstruction."
+    }
+  ],
+  "abortedAttempt": {
+    "receipt": "browser-chromium-distribution01/qualification.json",
+    "commandsExecuted": 0,
+    "limitation": "Clean-source assertion returned nonempty Git status between initial snapshot and first command, but original helper did not retain the exact entry. Cause unassigned. This attempt supplies no qualification evidence. Later complete browser attempts retain full pre/post status and all producer-source/payload/board/harness fingerprints."
+  },
+  "webkitLocalRuntimePackages": [
+    {
+      "file": "libgles2_1.7.0-1+b2_amd64.deb",
+      "size": 17256,
+      "sha256": "e12c18aa77939d122ee1dea520ba0440b97dc19200b7396e03dff03a3ece74c1",
+      "metadata": "Package: libgles2\nVersion: 1.7.0-1+b2\nArchitecture: amd64\n"
+    },
+    {
+      "file": "libgraphene-1.0-0_1.10.8-5_amd64.deb",
+      "size": 42352,
+      "sha256": "ddcf98f17f6c0a7c76974d7238be1468e59c186034c1b806638d32d9f446ea6e",
+      "metadata": "Package: libgraphene-1.0-0\nVersion: 1.10.8-5\nArchitecture: amd64\n"
+    },
+    {
+      "file": "libgtk-4-1_4.18.6+ds-2_amd64.deb",
+      "size": 3166640,
+      "sha256": "51ab1114a57702e703cce745c24caf5bd31ec1d2a900c72fd15fe47c6c030e68",
+      "metadata": "Package: libgtk-4-1\nVersion: 4.18.6+ds-2\nArchitecture: amd64\n"
+    },
+    {
+      "file": "libharfbuzz-icu0_10.2.0-1+deb13u1_amd64.deb",
+      "size": 15452,
+      "sha256": "0b45d951629e98673c0da73b2bcd0886a467d833bb3b7499892a168f247165d2",
+      "metadata": "Package: libharfbuzz-icu0\nVersion: 10.2.0-1+deb13u1\nArchitecture: amd64\n"
+    },
+    {
+      "file": "libhyphen0_2.8.8-7+b2_amd64.deb",
+      "size": 30664,
+      "sha256": "fa9dca7b8cf1381fd52800c44a385c5725a78a88bd705f7c39b1046a5293435e",
+      "metadata": "Package: libhyphen0\nVersion: 2.8.8-7+b2\nArchitecture: amd64\n"
+    },
+    {
+      "file": "libmanette-0.2-0_0.2.12-1_amd64.deb",
+      "size": 43752,
+      "sha256": "98841a467692c46fd1870275113235691ebbfe71a3524f6b2a0fa7e9c33c6e56",
+      "metadata": "Package: libmanette-0.2-0\nVersion: 0.2.12-1\nArchitecture: amd64\n"
+    },
+    {
+      "file": "libcairo-script-interpreter2_1.18.4-1+b1_amd64.deb",
+      "size": 59256,
+      "sha256": "52b45eb6e49c53c0a35ef45555a9457b094482eafef27d27cd777b916a2f06de",
+      "metadata": "Package: libcairo-script-interpreter2\nVersion: 1.18.4-1+b1\nArchitecture: amd64\n"
+    },
+    {
+      "file": "libhidapi-hidraw0_0.14.0-1+b2_amd64.deb",
+      "size": 12664,
+      "sha256": "89c546cb55be403ce63fe668baff2515979100a30fa07e2b97de186b9c07f01e",
+      "metadata": "Package: libhidapi-hidraw0\nVersion: 0.14.0-1+b2\nArchitecture: amd64\n"
+    },
+    {
+      "file": "liblzo2-2_2.10-3+b1_amd64.deb",
+      "size": 55100,
+      "sha256": "f3032201fe2928a87e13f05ce256ff3ac2a7860c7e594dc51ae6d7348a4466ce",
+      "metadata": "Package: liblzo2-2\nVersion: 2.10-3+b1\nArchitecture: amd64\n"
+    }
+  ],
+  "archivePolicy": {
+    "include": [
+      "source snapshot",
+      "bundle and all notices",
+      "prepared inputs and rebuilt payloads",
+      "native references",
+      "drivers",
+      "raw command logs",
+      "successful receipts",
+      "failed and aborted attempts",
+      "dependency versions/hashes/download logs"
+    ],
+    "exclude": [
+      "installed browser binaries",
+      "extracted runtime-package binaries",
+      "downloaded runtime .deb binaries"
+    ]
+  }
+}

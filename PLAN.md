@@ -214,15 +214,19 @@ and quoted DEFM data. Its clean-source native qualification passes 55 bootstrap
 and 55 native Z80 tests, 33 tests in each 8080 route, 50 strict compiler/BIOS
 byte cases, 98 program executions and 12 CP/M guest assembler cases. Fresh
 portable reconstruction matches all 30 payloads; local Node and Firefox
-execution pass. Remaining browser and hosted checks are separate gates.
+execution pass. Local Chromium/WebKit are environment-blocked; hosted checks remain required.
 
 The private gate covers all nine current contextual manifests and preserves
 historical reproduction with explicit zmac under its original pins. Two
 three-byte reserved-storage differences reproduce the documented zmac DS
 behavior; independent save/load/control execution passes and their exact
-source/image-bound disposition is being recorded. Full repaired cohorts,
-actual resume, final retained receipts and applicable hosted checks remain
-integration requirements. See the [continuation record](reports/a03-corpus-adoption-20261201/README.md).
+source/image-bound disposition is being recorded. The complete contextual gate passes at private `9d08ab6e`
+(66 units per selector, 57 identical images, two documented differences and
+all 132 zero-build resumes). Complete file replay recovers 198/201 binaries
+for both targets but exposes aggregate-diagnostic classification and a
+pre-existing forward-JR over-promotion difference; their repair and full
+strict file comparison remain required. Final retained receipts and applicable
+hosted checks remain integration requirements. See the [continuation record](reports/a03-corpus-adoption-20261201/README.md).
 This increment does not close full A03, P02 or optional-reference distribution.
 
 ### Independent assembler assessment (1 December 2026)
