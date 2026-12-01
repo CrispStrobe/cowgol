@@ -1,0 +1,308 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-01T21:59:40.493417+00:00",
+  "sourceSnapshot": "snapshot-final.json",
+  "head": "ca61f98fcfdfa96dd5ba9fea7e81f57c88462b31",
+  "actualCheckout": "0c24fd95a3177aac13833c94726669ba3d831ecd",
+  "complete": false,
+  "expectedActualJobs": 18,
+  "successfulActualJobs": 6,
+  "notCreated": 1,
+  "pendingCreatedJobs": 11,
+  "skippedPlaceholdersExcluded": 2,
+  "successfulCommandStepsChecked": 28,
+  "ExpectedConditionalCommandStepSkipsChecked": 1,
+  "workflowSourceHashes": {
+    ".github/workflows/ccpp.yml": "89d1c5bd424a819609762f13c9423a4d96d4c50564cc868502bedca9e12f0dc7",
+    ".github/workflows/brickwright.yml": "eb1dd3ce309a800f0a697b1daf55d231f5ad2e9bfd1850b4b0b8e4c4c4dcc01e",
+    ".github/workflows/core-build.yml": "bf588015dda984afe5691702ae111d89478676dc68b1b7d6ccfe40ff06689609",
+    ".github/workflows/source-reproducibility.yml": "6549f671984e842f476f1b91f7fd0739a90d8fbd314a429f590874e3611362e8",
+    ".github/workflows/assembler-oracles.yml": "b5cfefa7c8f9bbb03a7c9ec60013d37e69d64ef9b83303d6b5ccc5886ac2270b",
+    ".github/workflows/wasm-cpm-board.yml": "be45bb2c909d496beaf24e4bb71c3e90724fe8af03098f3e73a7a64e1c4c5624"
+  },
+  "jobs": [
+    {
+      "job": "build-linux",
+      "workflow": ".github/workflows/ccpp.yml",
+      "jobKey": "build-linux",
+      "expectedCommandSteps": 8,
+      "state": "success",
+      "id": 142994279927,
+      "checkedCommandSteps": [
+        {
+          "name": "apt update",
+          "conclusion": "success"
+        },
+        {
+          "name": "add-apt-repository",
+          "conclusion": "success"
+        },
+        {
+          "name": "apt",
+          "conclusion": "success"
+        },
+        {
+          "name": "make",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify bootstrap publication",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify owned 8080 assembler",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify explicit owned native Z80 pilot",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify legacy console input",
+          "conclusion": "success"
+        }
+      ],
+      "actualCheckout": "0c24fd95a3177aac13833c94726669ba3d831ecd",
+      "logSha256": "a7762c4af27906cac58767b52ad768fb033df42e5f830bef49255f7fd9c05b57"
+    },
+    {
+      "job": "cgen-host",
+      "workflow": ".github/workflows/brickwright.yml",
+      "jobKey": "cgen-host",
+      "expectedCommandSteps": 1,
+      "state": "success",
+      "id": 142994279484,
+      "checkedCommandSteps": [
+        {
+          "name": "Compile and execute the Cowgol host bridge tests",
+          "conclusion": "success"
+        }
+      ],
+      "actualCheckout": "0c24fd95a3177aac13833c94726669ba3d831ecd",
+      "logSha256": "fb72651fed0d9219cc3d97608680c5382a67bfb1812abb96da880e8091b46ff2"
+    },
+    {
+      "job": "selected-targets",
+      "workflow": ".github/workflows/core-build.yml",
+      "jobKey": "selected-targets",
+      "expectedCommandSteps": 3,
+      "state": "success",
+      "id": 142994278221,
+      "checkedCommandSteps": [
+        {
+          "name": "Install selected CP/M, PDP-11 and DOS prerequisites",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build selected images and explicitly execute their references",
+          "conclusion": "success"
+        },
+        {
+          "name": "Keep every native catalog toolchain declared",
+          "conclusion": "success"
+        }
+      ],
+      "actualCheckout": "0c24fd95a3177aac13833c94726669ba3d831ecd",
+      "logSha256": "9de4d78ebb44baaea1cf708233e42d2286203001bcb699f3998b97182bf65c0d"
+    },
+    {
+      "job": "isolated-core",
+      "workflow": ".github/workflows/core-build.yml",
+      "jobKey": "isolated-core",
+      "expectedCommandSteps": 3,
+      "state": "queued",
+      "id": 142994278630
+    },
+    {
+      "job": "Two original-source builds / ubuntu-24.04",
+      "workflow": ".github/workflows/source-reproducibility.yml",
+      "jobKey": "build",
+      "expectedCommandSteps": 7,
+      "state": "success",
+      "id": 142994290943,
+      "checkedCommandSteps": [
+        {
+          "name": "Install Linux generator prerequisites",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install macOS generator prerequisites",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Verify GNU timeout for native execution tests",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install the identical Emscripten release on both hosts",
+          "conclusion": "success"
+        },
+        {
+          "name": "Perturb generator ordering and verify compiler fixed point",
+          "conclusion": "success"
+        },
+        {
+          "name": "Independently regenerate and build two complete packages",
+          "conclusion": "success"
+        },
+        {
+          "name": "Record actual native tools and host identity",
+          "conclusion": "success"
+        }
+      ],
+      "actualCheckout": "0c24fd95a3177aac13833c94726669ba3d831ecd",
+      "logSha256": "ddc42f811cab6c0d36676a063b4c8ec5f1e0621fb2b18d68c9b3478db81578cb"
+    },
+    {
+      "job": "SjASMPlus native Z80 oracle / ubuntu-24.04",
+      "workflow": ".github/workflows/assembler-oracles.yml",
+      "jobKey": "sjasmplus",
+      "expectedCommandSteps": 4,
+      "state": "success",
+      "id": 142994279140,
+      "checkedCommandSteps": [
+        {
+          "name": "Build verified external inputs without Lua",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build the unchanged owned assembler",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify the harness failure and publication controls",
+          "conclusion": "success"
+        },
+        {
+          "name": "Compare reviewed legal encodings and explicit dialect limits",
+          "conclusion": "success"
+        }
+      ],
+      "actualCheckout": "0c24fd95a3177aac13833c94726669ba3d831ecd",
+      "logSha256": "391ec01ad1879b960e92a08c74559c9b96253b7bf787eeacacf5d62c189875cc"
+    },
+    {
+      "job": "uz80as native 8080 and Z80 oracle / ubuntu-24.04",
+      "workflow": ".github/workflows/assembler-oracles.yml",
+      "jobKey": "uz80as",
+      "expectedCommandSteps": 5,
+      "state": "queued",
+      "id": 142994279642
+    },
+    {
+      "job": "Two original-source builds / macos-15-intel",
+      "workflow": ".github/workflows/source-reproducibility.yml",
+      "jobKey": "build",
+      "expectedCommandSteps": 7,
+      "state": "in_progress",
+      "id": 142994290648
+    },
+    {
+      "job": "SjASMPlus native Z80 oracle / macos-15-intel",
+      "workflow": ".github/workflows/assembler-oracles.yml",
+      "jobKey": "sjasmplus",
+      "expectedCommandSteps": 4,
+      "state": "queued",
+      "id": 142994279591
+    },
+    {
+      "job": "uz80as native 8080 and Z80 oracle / macos-15-intel",
+      "workflow": ".github/workflows/assembler-oracles.yml",
+      "jobKey": "uz80as",
+      "expectedCommandSteps": 5,
+      "state": "queued",
+      "id": 142994279730
+    },
+    {
+      "job": "Compare original-source Linux and macOS packages",
+      "workflow": ".github/workflows/source-reproducibility.yml",
+      "jobKey": "compare-hosts",
+      "expectedCommandSteps": 1,
+      "state": "not-created"
+    },
+    {
+      "job": "Fresh compiler build and native COM comparison",
+      "workflow": ".github/workflows/wasm-cpm-board.yml",
+      "jobKey": "build",
+      "expectedCommandSteps": 6,
+      "state": "success",
+      "id": 142994294878,
+      "checkedCommandSteps": [
+        {
+          "name": "Install native tools and pinned Emscripten",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build the native compiler stages and portable package",
+          "conclusion": "success"
+        },
+        {
+          "name": "Independently reconstruct every payload from the prepared sources",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check host boundaries and publication failure preservation",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build independent native references and execute freshly compiled COMs",
+          "conclusion": "success"
+        },
+        {
+          "name": "Qualify owned assembler layout and independent zmac parity",
+          "conclusion": "success"
+        }
+      ],
+      "actualCheckout": "0c24fd95a3177aac13833c94726669ba3d831ecd",
+      "logSha256": "010acd9490101a610fbc80ed3006b1160dca20efa8658c70c7d27ccb71f500fd"
+    },
+    {
+      "job": "Node 22 / ubuntu-24.04",
+      "workflow": ".github/workflows/wasm-cpm-board.yml",
+      "jobKey": "node",
+      "expectedCommandSteps": 3,
+      "state": "queued",
+      "id": 143011824545
+    },
+    {
+      "job": "Node 22 / macos-15-intel",
+      "workflow": ".github/workflows/wasm-cpm-board.yml",
+      "jobKey": "node",
+      "expectedCommandSteps": 3,
+      "state": "queued",
+      "id": 143011824473
+    },
+    {
+      "job": "Node 22 / windows-latest",
+      "workflow": ".github/workflows/wasm-cpm-board.yml",
+      "jobKey": "node",
+      "expectedCommandSteps": 3,
+      "state": "queued",
+      "id": 143011824574
+    },
+    {
+      "job": "Browser page and worker / chromium",
+      "workflow": ".github/workflows/wasm-cpm-board.yml",
+      "jobKey": "browser",
+      "expectedCommandSteps": 2,
+      "state": "queued",
+      "id": 143011824557
+    },
+    {
+      "job": "Browser page and worker / firefox",
+      "workflow": ".github/workflows/wasm-cpm-board.yml",
+      "jobKey": "browser",
+      "expectedCommandSteps": 2,
+      "state": "queued",
+      "id": 143011824528
+    },
+    {
+      "job": "Browser page and worker / webkit",
+      "workflow": ".github/workflows/wasm-cpm-board.yml",
+      "jobKey": "browser",
+      "expectedCommandSteps": 2,
+      "state": "queued",
+      "id": 143011824659
+    }
+  ]
+}

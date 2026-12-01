@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-01T21:59:46.655645+00:00",
+  "passed": true,
+  "scope": "Independent downloaded-byte, source binding and recorded behavior audit; no new compiler or guest executions",
+  "head": "ca61f98fcfdfa96dd5ba9fea7e81f57c88462b31",
+  "producer": "0c24fd95a3177aac13833c94726669ba3d831ecd",
+  "tree": "86e7f9576de010641a24f98804ac97843423b76e",
+  "artifactArchives": 8,
+  "artifactFiles": 2254,
+  "packageOriginalSourceInputs": 825,
+  "reconstructedPayloads": 30,
+  "nativeZ80": {
+    "sourceInputs": 264,
+    "rawRecordChecks": 1112,
+    "cases": 49,
+    "executions": 96
+  },
+  "cpmHostedAssembler": {
+    "sourceInputs": 171,
+    "finiteCases": 6
+  },
+  "freshProducer": {
+    "nodeMainExecutions": 26,
+    "nodeWorkerExecutions": 26,
+    "freshRecoveryExecutions": 1,
+    "native8080Executions": 7,
+    "cpm8080HostControls": 2
+  },
+  "selectedTargetChecks": [
+    "cpm",
+    "dos",
+    "declarations",
+    "pdp11",
+    "hostCompilerOverride"
+  ],
+  "defaultPayloadPolicySatisfied": false,
+  "limitations": [
+    "Only already available artifacts are covered. Remaining required jobs must pass; this is not merge authorization.",
+    "Native oracle jobs are still pending."
+  ]
+}

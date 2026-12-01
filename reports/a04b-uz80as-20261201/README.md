@@ -18,6 +18,13 @@ five new controls, clean repair qualification and scoped A03/A04 comparisons.
 Its 3,899-file repair archive is separate from the unchanged 4,103-file
 `e7819c75` archive documented below. Earlier receipts are not relabeled.
 
+The [current-head hosted continuation](hosted-ca61f98f/README.md) preserves
+**6/18 completed actual jobs** at its 1 December 21:59:36 UTC snapshot,
+eight independently verified archives containing 2,254 files, and six full
+job logs. Twelve required outcomes remain open; the saved partial results
+do not qualify integration. All earlier evidence below keeps its original
+source identity.
+
 ## Reconciliation before this increment
 
 PLAN.md, the implementation roadmap and qualification policy were read
