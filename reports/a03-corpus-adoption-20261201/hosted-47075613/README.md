@@ -138,3 +138,8 @@ branch, PR, label, workflow, or CI run.
 - SHA-256: `3d369f0dab556ba46480ff8ef879fe9bf0d00679bd03a58bd3d86f8760a5b8d4`.
 - Contents: 267 regular files; each path, size, mode, and SHA-256 is
   recorded in `hosted-47075613-partial.manifest.json` and was checked by reopening the archive.
+
+The published archive was independently downloaded back from GitHub and
+matched the original size and SHA-256. The
+[remote readback receipt](remote-readback-verification.json) records this
+actual verification; all producer identities and pending gates are unchanged.
