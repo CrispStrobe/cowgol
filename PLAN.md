@@ -256,6 +256,11 @@ must qualify that combined tree. This tracker remains evidence-only, based on
 main; neither earlier hosted results nor documentation commits qualify the
 new implementation. Routine evidence checks and exact-tree integration remain
 required; queued, cancelled and skipped checks are not passes.
+Complete implementation #42's 18 selected jobs and stacked #39's 53 selected
+jobs and their artifacts first. Integrate #42, retarget #39 to main and verify
+the same prospective tree, then integrate qualified #39. Reconcile and merge
+evidence #38/#43 afterward with their own routine checks, preserving the
+implementation candidate's current qualification while it runs.
 See the [continuation record](reports/a03-corpus-adoption-20261201/README.md).
 This increment does not close full A03, P02 or optional-reference distribution.
 

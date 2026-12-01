@@ -41,6 +41,9 @@ The helper verifies each part and the complete archive against the
 [manifest](archive-manifest.json) before publishing it. The original verified
 archive is **15,285,135 bytes**, SHA-256
 `2b9affbb1e0427587116858d32330f3f1ea0ed1fc396db4a14832db374908d89`.
+Both published parts were independently downloaded back from GitHub and
+matched their part hashes and complete reconstructed archive hash; the
+[remote readback receipt](remote-readback-verification.json) records that check.
 
 The archive's exact 247 members include all 51 original ZIPs, 49 full job logs,
 fresh raw API responses, per-file verification records, four unchanged audit
@@ -64,7 +67,10 @@ and [53-job inventory](../combined-47075613/required-workflows-and-jobs.json)
 preserve the exact new source and required gate names separately.
 
 This evidence publication does not incorporate the implementation branch or
-move main/master. Reconcile this evidence branch with the eventual qualified
-implementation before final integration, preserve later work, and qualify the
-resulting evidence tree's routine checks. Wider A03 application/distribution
-and D03 attribution tasks remain open.
+move main/master. Complete #42's 18 selected jobs and the stacked #39's 53
+selected jobs and their artifact checks. Integrate qualified #42 first, then
+retarget #39 to main and verify that its prospective tree is unchanged before
+integrating it. Reconcile and integrate evidence PRs #38 and #43 afterward,
+with their own routine checks, so evidence-only main updates do not invalidate
+the already-running combined candidate. Preserve concurrent changes throughout.
+Wider A03 application/distribution and D03 attribution tasks remain open.
