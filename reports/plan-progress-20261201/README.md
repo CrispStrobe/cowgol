@@ -164,7 +164,7 @@ trees before acting.
 | D01 #27 | 23 / 26 | Three CP/M consumers |
 | C01 #29 | 22 / 26 | Four CP/M consumers |
 | D02 #26 | 30 / 47 | Sixteen queued and one running |
-| D03 #30 | 9 / 12 | Three CP/M browsers |
+| D03 #30 | 12 / 12 | D01 dependency and actual-main retarget/tree verification |
 | A02 #31 | 4 / 40 | Twenty-one queued and fifteen awaiting prerequisite/matrix creation |
 
 [D01/C01's reviewed source, steps and artifact digests](hosted-checkpoints/d01-c01-review/report.md)
@@ -188,6 +188,22 @@ reconciliation and qualification. Keep C01's full same-package profile
 matrix and re-evaluate applicable workflows after each integration. Maintain
 default master as a checked fast-forward of qualified main. The existing
 tracker and task branches preserve all histories and source-specific receipts.
+
+### D03 hosted qualification complete
+
+The [final D03 receipt](hosted-checkpoints/d03-hosted-final/README.md) now
+records all twelve substantive hosted jobs successful on the exact current
+stacked tree `2d05a047`. All six same-package consumers passed: three Node
+hosts at 19 main + 19 worker executions each, and three browser engines at
+20 page + 20 worker executions each, with exact producer/reference download
+digests and lifecycle recovery. That is 234 consumer executions plus six
+fresh-worker recoveries, separate from the producer's own execution checks.
+
+D01 remains the integration dependency. A [local merge-tree preflight](hosted-checkpoints/d03-main-preflight.json)
+confirms that placing current D03 after D01's tested prospective main merge
+would retain exactly the qualified D03 tree. This is not a completed
+integration: refresh real heads, finish D01, retarget D03 to main and verify
+the actual prospective tree before the normal expected-head merge.
 
 ## Integration requirements
 

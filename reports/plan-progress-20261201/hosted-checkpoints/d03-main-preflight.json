@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "observedAtUtc": "2026-12-01T03:34:19.999119+00:00",
+  "status": "preflight only; no integration performed",
+  "d01CurrentHead": "2aaa48573fb76552bf27cb76322318939264f6f7",
+  "d01TestedProspectiveMainMerge": "a5db58cd0c2cf80cf403088258ec65905d632595",
+  "d01TestedTree": "0b59ed48ca659ea01d331d3174fedb767d4a3aa2",
+  "d01CurrentMain": "0dcbb389a15ec14146e4f5c5c7c6e23d85f651ae",
+  "d03Head": "524f042d3cb3af4f3f2fb81db9370954a6316488",
+  "d03QualifiedTree": "2d05a047ea0aa4ad55f7cce1324867ea07a3704b",
+  "prospectiveD03TreeAfterD01": "2d05a047ea0aa4ad55f7cce1324867ea07a3704b",
+  "requiredBeforeMerge": [
+    "Complete D01 all26 mandatory jobs and review source/artifact receipts.",
+    "Refresh actual main, PR heads, reviews/rules and exact prospective trees.",
+    "Merge D01 normally, retarget D03 to main, then independently verify actual prospective tree still equals its fully qualified tree.",
+    "Never merge D03 into temporary D01 branch."
+  ]
+}

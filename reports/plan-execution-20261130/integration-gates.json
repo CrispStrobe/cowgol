@@ -283,7 +283,13 @@
       "requiredFinalBase": "main",
       "qualifiedLocalProducer": "524f042d3cb3af4f3f2fb81db9370954a6316488",
       "scope": "D03 CP/M component/source verification increment; does not clear default payload licensing",
-      "reconciledTree": "2d05a047ea0aa4ad55f7cce1324867ea07a3704b"
+      "reconciledTree": "2d05a047ea0aa4ad55f7cce1324867ea07a3704b",
+      "hostedQualified": true,
+      "hostedQualifiedHead": "524f042d3cb3af4f3f2fb81db9370954a6316488",
+      "hostedQualifiedTree": "2d05a047ea0aa4ad55f7cce1324867ea07a3704b",
+      "hostedSuccessfulRequiredJobs": 12,
+      "hostedReceipt": "reports/plan-progress-20261201/hosted-checkpoints/d03-hosted-final/qualification.json",
+      "integrationBlockedBy": "D01 dependency; actual main retarget/prospective-tree verification remains"
     },
     {
       "number": 28,
