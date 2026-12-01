@@ -21,7 +21,9 @@ class SourceBoundaryTests(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory(prefix="oracle-source-test-")
         self.addCleanup(self.temporary.cleanup)
-        self.source = Path(self.temporary.name) / "upstream"
+        # Match build()'s canonical root, including macOS /var -> /private/var.
+        # Symlinks *inside* the source tree remain explicit rejection controls.
+        self.source = Path(self.temporary.name).resolve() / "upstream"
         self.source.mkdir()
         self.env = BUILDER.clean_environment()
         self.git("init", "-q")
