@@ -2,3 +2,6 @@
 tests/brickwright-wasm/fixtures/cowgol-applications/** -text
 reports/wasm-portable-host-20261130/** -text
 reports/wasm-cpm-replay-20261130/** -text
+# Fresh application bundles compare these helpers byte-for-byte to the checkout.
+rt/cgen-wasm/application-host.mjs -text
+rt/cgen-wasm/application-worker.mjs -text

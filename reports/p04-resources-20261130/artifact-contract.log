@@ -1,0 +1,18 @@
+test_actual_host_build_passes_catalog_verification (__main__.ArtifactContractTests.test_actual_host_build_passes_catalog_verification) ... ok
+test_cli_expected_identity_and_multiple_directories (__main__.ArtifactContractTests.test_cli_expected_identity_and_multiple_directories) ... ok
+test_duplicate_json_members_are_rejected_at_every_level (__main__.ArtifactContractTests.test_duplicate_json_members_are_rejected_at_every_level) ... ok
+test_every_catalog_contract_is_accepted (__main__.ArtifactContractTests.test_every_catalog_contract_is_accepted) ... ok
+test_every_required_payload_is_mandatory_even_if_removed_from_manifest (__main__.ArtifactContractTests.test_every_required_payload_is_mandatory_even_if_removed_from_manifest) ... ok
+test_expected_target_and_revision_reject_otherwise_valid_bundles (__main__.ArtifactContractTests.test_expected_target_and_revision_reject_otherwise_valid_bundles) ... ok
+test_extra_and_duplicate_manifest_payloads_are_rejected (__main__.ArtifactContractTests.test_extra_and_duplicate_manifest_payloads_are_rejected) ... ok
+test_malformed_entries_fail_cleanly (__main__.ArtifactContractTests.test_malformed_entries_fail_cleanly) ... ok
+test_manifest_must_be_a_regular_object (__main__.ArtifactContractTests.test_manifest_must_be_a_regular_object) ... ok
+test_metadata_fields_cannot_be_omitted (__main__.ArtifactContractTests.test_metadata_fields_cannot_be_omitted) ... ok
+test_missing_modified_and_symlinked_payloads_are_rejected (__main__.ArtifactContractTests.test_missing_modified_and_symlinked_payloads_are_rejected) ... ok
+test_unknown_or_mismatched_identity_is_rejected (__main__.ArtifactContractTests.test_unknown_or_mismatched_identity_is_rejected) ... ok
+test_unmanifested_directory_members_are_rejected_for_every_target (__main__.ArtifactContractTests.test_unmanifested_directory_members_are_rejected_for_every_target) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 3.725s
+
+OK

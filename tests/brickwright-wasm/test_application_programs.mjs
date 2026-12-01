@@ -18,7 +18,9 @@ for (const target of targets) {
   assert.equal(manifest.target, target);
   assert.match(manifest.sourceCommit, /^[a-f0-9]{40}$/);
   assert(manifest.files.some(item => item.path === 'program.wasm'));
-  if (process.argv[2]) assert(manifest.files.some(item => item.path === 'application-host.mjs'), 'fresh bundle must include its host');
+  if (process.argv[2]) for (const host of ['application-host.mjs', 'application-worker.mjs']) {
+    assert(manifest.files.some(item => item.path === host), 'fresh bundle must include ' + host);
+  }
   const seen = new Set();
   for (const entry of manifest.files) {
     assert.equal(basename(entry.path), entry.path);
@@ -36,6 +38,9 @@ if (process.argv[2]) {
   const hosts = await Promise.all(targets.map(target => readFile(resolve(artifacts, target, 'application-host.mjs'))));
   assert.deepEqual(hosts[0], hosts[1], 'application bundles must ship the same host');
   assert.deepEqual(hosts[0], await readFile(new URL('../../rt/cgen-wasm/application-host.mjs', import.meta.url)));
+  const workers = await Promise.all(targets.map(target => readFile(resolve(artifacts, target, 'application-worker.mjs'))));
+  assert.deepEqual(workers[0], workers[1], 'application bundles must ship the same worker owner');
+  assert.deepEqual(workers[0], await readFile(new URL('../../rt/cgen-wasm/application-worker.mjs', import.meta.url)));
   ({ runCowgolWasm: run } = await import(pathToFileURL(resolve(artifacts, targets[0], 'application-host.mjs'))));
 }
 const results = await qualifyApplications(run, target => readFile(resolve(artifacts, target, 'program.wasm')));

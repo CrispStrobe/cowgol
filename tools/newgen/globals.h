@@ -112,6 +112,7 @@ typedef struct rule Rule;
 struct rule
 {
 	int lineno;
+	int source_order;
 	Node* pattern;
 	reg_t result_reg;
 	reg_t compatible_regs;

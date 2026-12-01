@@ -1,0 +1,613 @@
+Environment changed --- regenerating
+AB
+loading build.py
+loading config.py
+loading tools/amigacpmemu/build.py
+loading build/c.py
+loading build/utils.py
+loading build/toolchain.py
+loading third_party/musashi/build.py
+loading third_party/apout/build.py
+loading tools/ataritosemu/build.py
+loading src/misc/build.py
+loading src/build.py
+loading src/toolchains.py
+loading third_party/zmac/build.py
+loading build/yacc.py
+loading build/tass64.py
+loading build/nasm.py
+loading third_party/djlink/build.py
+loading src/cowfe/build.py
+loading third_party/lemon/build.py
+loading bootstrap/build.py
+loading rt/cgen/build.py
+loading src/cowbe/build.py
+loading tools/newgen/build.py
+loading build/gpp.py
+loading src/cowlink/build.py
+loading src/cowwrap/build.py
+loading src/cowbdmp/build.py
+loading src/cowdis/build.py
+loading tools/cpmemu/build.py
+loading third_party/z80ex/build.py
+loading third_party/emu2/build.py
+loading tools/fuzix6303emu/build.py
+loading third_party/rc2014emu/build.py
+loading tools/lx68kemu/build.py
+loading tools/build.py
+loading tools/obpemu/build.py
+loading tools/tubeemu/build.py
+loading third_party/lib6502/build.py
+loading dist/cpm/build.py
+loading rt/cpm/build.py
+loading dist/cpmz/build.py
+loading rt/cpmz/build.py
+loading examples/build.py
+loading rt/unixv7/build.py
+loading src/cowasm/build.py
+loading rt/bk10dx/build.py
+loading rt/fuzix6303/build.py
+loading rt/eater6502/build.py
+loading tests/build.py
+[1/312] MKCOBOUT src/+coboutcoh
+[2/312] MKMIDCODESFE src/+midcodesfecoh
+[3/312] MKMIDCODESBE src/+midcodesbecoh
+[4/312] MKCOBIN src/+cobincoh
+[5/312] COPY src/cowfe/+arch-cgen
+[6/312] RULE src/cowbe/+src/cowbe/+gen-cgen/preprocessed
+[7/312] COPY src/cowlink/+arch-cgen
+[8/312] NEWGEN src/cowbe/+gen-cgen
+[9/312] CC bootstrap/+cowwrap/bootstrap/cowwrap.bootstrap.c
+[10/312] CLINK bootstrap/+cowwrap
+[11/312] CC bootstrap/+cowlink/bootstrap/cowlink-cgen.bootstrap.c
+[12/312] COWWRAP-NCGEN rt/cgen/+cowgolcoo
+[13/312] CLINK bootstrap/+cowlink
+[14/312] CC third_party/lemon/+lemon-cowgol/third_party/lemon/lemon-cowgol.c
+[15/312] CLINK third_party/lemon/+lemon-cowgol
+[16/312] LEMON-COWGOL src/cowfe/+parser
+[17/312] CC bootstrap/+cowbe/bootstrap/cowbe-cgen.bootstrap.c
+[18/312] CLINK bootstrap/+cowbe
+[19/312] CC bootstrap/+cowfe/bootstrap/cowfe-cgen.bootstrap.c
+[20/312] CLINK bootstrap/+cowfe
+[21/312] COWFE-NCGEN src/cowlink/+src/cowlink/+src/cowlink/+cowlink-for-cgen-with-ncgen/main/cowfe
+[22/312] COWFE-NCGEN src/cowbe/+src/cowbe/+src/cowbe/+cowbe-for-cgen-with-ncgen/main/cowfe
+[23/312] COWFE-NCGEN src/cowfe/+src/cowfe/+src/cowfe/+cowfe-for-cgen-with-ncgen/main/cowfe
+[24/312] COWBE-NCGEN src/cowlink/+src/cowlink/+cowlink-for-cgen-with-ncgen/main
+[25/312] COWLINK-NCGEN src/cowlink/+src/cowlink/+cowlink-for-cgen-with-ncgen/cowlink
+[26/312] COWBE-NCGEN src/cowbe/+src/cowbe/+cowbe-for-cgen-with-ncgen/main
+[27/312] COWBE-NCGEN src/cowfe/+src/cowfe/+cowfe-for-cgen-with-ncgen/main
+[28/312] COWLINK-NCGEN src/cowbe/+src/cowbe/+cowbe-for-cgen-with-ncgen/cowlink
+[29/312] CC src/cowlink/+cowlink-for-cgen-with-ncgen/src/cowlink/+src/cowlink/+cowlink-for-cgen-with-ncgen/cowlink/cowlink-for-cgen-with-ncgen.c
+[30/312] CLINK src/cowlink/+cowlink-for-cgen-with-ncgen
+[31/312] COWLINK-NCGEN src/cowfe/+src/cowfe/+cowfe-for-cgen-with-ncgen/cowlink
+[32/312] CC src/cowbe/+cowbe-for-cgen-with-ncgen/src/cowbe/+src/cowbe/+cowbe-for-cgen-with-ncgen/cowlink/cowbe-for-cgen-with-ncgen.c
+[33/312] CLINK src/cowbe/+cowbe-for-cgen-with-ncgen
+[34/312] CC src/cowfe/+cowfe-for-cgen-with-ncgen/src/cowfe/+src/cowfe/+cowfe-for-cgen-with-ncgen/cowlink/cowfe-for-cgen-with-ncgen.c
+[35/312] CLINK src/cowfe/+cowfe-for-cgen-with-ncgen
+[36/312] COWFE-NNCGEN tests/+tests/+tests/+tests/+tests-nncgen/divrem-16bit-s/bin/main/cowfe
+[37/312] COWFE-NNCGEN tests/+tests/+tests/+tests/+tests-nncgen/addsub-8bit/bin/main/cowfe
+[38/312] COWFE-NNCGEN tests/+tests/+tests/+tests/+tests-nncgen/atoi/bin/main/cowfe
+[39/312] COWFE-NNCGEN tests/+tests/+tests/+tests/+tests-nncgen/casts/bin/main/cowfe
+[40/312] COWFE-NNCGEN tests/+tests/+tests/+tests/+tests-nncgen/divrem-16bit-u/bin/main/cowfe
+[41/312] COWFE-NNCGEN tests/+tests/+tests/+tests/+tests-nncgen/addsub-32bit/bin/main/cowfe
+[42/312] COWFE-NNCGEN tests/+tests/+tests/+tests/+tests-nncgen/arrayinitialisers/bin/main/cowfe
+[43/312] COWFE-NNCGEN tests/+tests/+tests/+tests/+tests-nncgen/conditionals/bin/main/cowfe
+[44/312] COWFE-NNCGEN tests/+tests/+tests/+tests/+tests-nncgen/case-boundaries/bin/main/cowfe
+[45/312] COWFE-NNCGEN tests/+tests/+tests/+tests/+tests-nncgen/addsub-16bit/bin/main/cowfe
+[46/312] COWFE-NNCGEN tests/+tests/+tests/+tests/+tests-nncgen/case/bin/main/cowfe
+[47/312] COWFE-NNCGEN tests/+tests/+tests/+tests/+tests-nncgen/divrem-32bit-s/bin/main/cowfe
+[48/312] COWFE-NNCGEN tests/+tests/+tests/+tests/+tests-nncgen/divrem-8bit-s/bin/main/cowfe
+[49/312] COWFE-NNCGEN tests/+tests/+tests/+tests/+tests-nncgen/divrem-8bit-u/bin/main/cowfe
+[50/312] COWFE-NNCGEN tests/+tests/+tests/+tests/+tests-nncgen/divrem-32bit-u/bin/main/cowfe
+[51/312] COWFE-NNCGEN tests/+tests/+tests/+tests/+tests-nncgen/logic-16bit/bin/main/cowfe
+[52/312] COWFE-NNCGEN tests/+tests/+tests/+tests/+tests-nncgen/folding/bin/main/cowfe
+[53/312] COWFE-NNCGEN tests/+tests/+tests/+tests/+tests-nncgen/fileio/bin/main/cowfe
+[54/312] COWFE-NNCGEN tests/+tests/+tests/+tests/+tests-nncgen/forwards/bin/main/cowfe
+[55/312] COWFE-NNCGEN tests/+tests/+tests/+tests/+tests-nncgen/interfaces/bin/main/cowfe
+[56/312] COWFE-NNCGEN tests/+tests/+tests/+tests/+tests-nncgen/loops/bin/main/cowfe
+[57/312] COWFE-NNCGEN tests/+tests/+tests/+tests/+tests-nncgen/inputparams/bin/main/cowfe
+[58/312] COWFE-NNCGEN tests/+tests/+tests/+tests/+tests-nncgen/itoa/bin/main/cowfe
+[59/312] COWFE-NNCGEN tests/+tests/+tests/+tests/+tests-nncgen/logic-8bit/bin/main/cowfe
+[60/312] COWFE-NNCGEN tests/+tests/+tests/+tests/+tests-nncgen/logic-32bit/bin/main/cowfe
+[61/312] COWFE-NNCGEN tests/+tests/+tests/+tests/+tests-nncgen/lvalues/bin/main/cowfe
+[62/312] COWFE-NNCGEN tests/+tests/+tests/+tests/+tests-nncgen/malloc/bin/main/cowfe
+[63/312] COWFE-NNCGEN tests/+tests/+tests/+tests/+tests-nncgen/mul-16bit-s/bin/main/cowfe
+[64/312] COWFE-NNCGEN tests/+tests/+tests/+tests/+tests-nncgen/mul-32bit-u/bin/main/cowfe
+[65/312] COWFE-NNCGEN tests/+tests/+tests/+tests/+tests-nncgen/mul-16bit-u/bin/main/cowfe
+[66/312] COWFE-NNCGEN tests/+tests/+tests/+tests/+tests-nncgen/mul-8bit-s/bin/main/cowfe
+[67/312] COWFE-NNCGEN tests/+tests/+tests/+tests/+tests-nncgen/mul-8bit-u/bin/main/cowfe
+[68/312] COWFE-NNCGEN tests/+tests/+tests/+tests/+tests-nncgen/nested-calls/bin/main/cowfe
+[69/312] COWFE-NNCGEN tests/+tests/+tests/+tests/+tests-nncgen/mul-32bit-s/bin/main/cowfe
+[70/312] COWFE-NNCGEN tests/+tests/+tests/+tests/+tests-nncgen/outputparams/bin/main/cowfe
+[71/312] COWFE-NNCGEN tests/+tests/+tests/+tests/+tests-nncgen/null/bin/main/cowfe
+[72/312] COWFE-NNCGEN tests/+tests/+tests/+tests/+tests-nncgen/recordinitialisers/bin/main/cowfe
+[73/312] COWFE-NNCGEN tests/+tests/+tests/+tests/+tests-nncgen/pointers/bin/main/cowfe
+[74/312] COWFE-NNCGEN tests/+tests/+tests/+tests/+tests-nncgen/rangetypes/bin/main/cowfe
+[75/312] COWFE-NNCGEN tests/+tests/+tests/+tests/+tests-nncgen/shifts-16bit/bin/main/cowfe
+[76/312] COWFE-NNCGEN tests/+tests/+tests/+tests/+tests-nncgen/regalloc/bin/main/cowfe
+[77/312] COWFE-NNCGEN tests/+tests/+tests/+tests/+tests-nncgen/shifts-32bit/bin/main/cowfe
+[78/312] COWBE-NNCGEN tests/+tests/+tests/+tests-nncgen/addsub-32bit/bin/main
+[79/312] COWFE-NNCGEN tests/+tests/+tests/+tests/+tests-nncgen/shifts-8bit/bin/main/cowfe
+[80/312] COWBE-NNCGEN tests/+tests/+tests/+tests-nncgen/addsub-8bit/bin/main
+[81/312] COWFE-NNCGEN tests/+tests/+tests/+tests/+tests-nncgen/records/bin/main/cowfe
+[82/312] COWFE-NNCGEN tests/+tests/+tests/+tests/+tests-nncgen/regcache/bin/main/cowfe
+[83/312] COWFE-NNCGEN tests/+tests/+tests/+tests/+tests-nncgen/unions/bin/main/cowfe
+[84/312] COWBE-NNCGEN tests/+tests/+tests/+tests-nncgen/addsub-16bit/bin/main
+[85/312] COWBE-NNCGEN tests/+tests/+tests/+tests-nncgen/atoi/bin/main
+[86/312] COWBE-NNCGEN tests/+tests/+tests/+tests-nncgen/case/bin/main
+[87/312] COWBE-NNCGEN tests/+tests/+tests/+tests-nncgen/arrayinitialisers/bin/main
+[88/312] COWBE-NNCGEN tests/+tests/+tests/+tests-nncgen/divrem-16bit-s/bin/main
+[89/312] COWBE-NNCGEN tests/+tests/+tests/+tests-nncgen/case-boundaries/bin/main
+[90/312] COWBE-NNCGEN tests/+tests/+tests/+tests-nncgen/divrem-32bit-s/bin/main
+[91/312] COWBE-NNCGEN tests/+tests/+tests/+tests-nncgen/divrem-16bit-u/bin/main
+[92/312] COWBE-NNCGEN tests/+tests/+tests/+tests-nncgen/divrem-32bit-u/bin/main
+[93/312] COWBE-NNCGEN tests/+tests/+tests/+tests-nncgen/casts/bin/main
+[94/312] COWBE-NNCGEN tests/+tests/+tests/+tests-nncgen/divrem-8bit-u/bin/main
+[95/312] COWBE-NNCGEN tests/+tests/+tests/+tests-nncgen/divrem-8bit-s/bin/main
+[96/312] COWBE-NNCGEN tests/+tests/+tests/+tests-nncgen/conditionals/bin/main
+[97/312] COWBE-NNCGEN tests/+tests/+tests/+tests-nncgen/fileio/bin/main
+[98/312] COWBE-NNCGEN tests/+tests/+tests/+tests-nncgen/logic-16bit/bin/main
+[99/312] COWBE-NNCGEN tests/+tests/+tests/+tests-nncgen/interfaces/bin/main
+[100/312] COWBE-NNCGEN tests/+tests/+tests/+tests-nncgen/folding/bin/main
+[101/312] COWBE-NNCGEN tests/+tests/+tests/+tests-nncgen/loops/bin/main
+[102/312] COWBE-NNCGEN tests/+tests/+tests/+tests-nncgen/itoa/bin/main
+[103/312] COWBE-NNCGEN tests/+tests/+tests/+tests-nncgen/inputparams/bin/main
+[104/312] COWBE-NNCGEN tests/+tests/+tests/+tests-nncgen/forwards/bin/main
+[105/312] COWBE-NNCGEN tests/+tests/+tests/+tests-nncgen/logic-32bit/bin/main
+[106/312] COWBE-NNCGEN tests/+tests/+tests/+tests-nncgen/lvalues/bin/main
+[107/312] COWBE-NNCGEN tests/+tests/+tests/+tests-nncgen/logic-8bit/bin/main
+[108/312] COWBE-NNCGEN tests/+tests/+tests/+tests-nncgen/malloc/bin/main
+[109/312] COWBE-NNCGEN tests/+tests/+tests/+tests-nncgen/mul-16bit-u/bin/main
+[110/312] COWBE-NNCGEN tests/+tests/+tests/+tests-nncgen/mul-32bit-u/bin/main
+[111/312] COWBE-NNCGEN tests/+tests/+tests/+tests-nncgen/nested-calls/bin/main
+[112/312] COWBE-NNCGEN tests/+tests/+tests/+tests-nncgen/mul-16bit-s/bin/main
+[113/312] COWBE-NNCGEN tests/+tests/+tests/+tests-nncgen/mul-8bit-s/bin/main
+[114/312] COWBE-NNCGEN tests/+tests/+tests/+tests-nncgen/mul-8bit-u/bin/main
+[115/312] COWBE-NNCGEN tests/+tests/+tests/+tests-nncgen/null/bin/main
+[116/312] COWBE-NNCGEN tests/+tests/+tests/+tests-nncgen/mul-32bit-s/bin/main
+[117/312] COWBE-NNCGEN tests/+tests/+tests/+tests-nncgen/pointers/bin/main
+[118/312] COWBE-NNCGEN tests/+tests/+tests/+tests-nncgen/outputparams/bin/main
+[119/312] COWBE-NNCGEN tests/+tests/+tests/+tests-nncgen/rangetypes/bin/main
+[120/312] COWBE-NNCGEN tests/+tests/+tests/+tests-nncgen/shifts-16bit/bin/main
+[121/312] COWBE-NNCGEN tests/+tests/+tests/+tests-nncgen/recordinitialisers/bin/main
+[122/312] COWBE-NNCGEN tests/+tests/+tests/+tests-nncgen/regcache/bin/main
+[123/312] COWBE-NNCGEN tests/+tests/+tests/+tests-nncgen/unions/bin/main
+[124/312] COWBE-NNCGEN tests/+tests/+tests/+tests-nncgen/shifts-8bit/bin/main
+[125/312] COWBE-NNCGEN tests/+tests/+tests/+tests-nncgen/regalloc/bin/main
+[126/312] COWBE-NNCGEN tests/+tests/+tests/+tests-nncgen/shifts-32bit/bin/main
+[127/312] COWLINK-NNCGEN tests/+tests/+tests/+tests-nncgen/addsub-16bit/bin/cowlink
+[128/312] COWLINK-NNCGEN tests/+tests/+tests/+tests-nncgen/addsub-32bit/bin/cowlink
+[129/312] COWBE-NNCGEN tests/+tests/+tests/+tests-nncgen/records/bin/main
+[130/312] COWLINK-NNCGEN tests/+tests/+tests/+tests-nncgen/atoi/bin/cowlink
+[131/312] COWLINK-NNCGEN tests/+tests/+tests/+tests-nncgen/divrem-16bit-s/bin/cowlink
+[132/312] COWLINK-NNCGEN tests/+tests/+tests/+tests-nncgen/arrayinitialisers/bin/cowlink
+[133/312] COWLINK-NNCGEN tests/+tests/+tests/+tests-nncgen/case/bin/cowlink
+[134/312] COWLINK-NNCGEN tests/+tests/+tests/+tests-nncgen/conditionals/bin/cowlink
+[135/312] COWLINK-NNCGEN tests/+tests/+tests/+tests-nncgen/addsub-8bit/bin/cowlink
+[136/312] COWLINK-NNCGEN tests/+tests/+tests/+tests-nncgen/divrem-16bit-u/bin/cowlink
+[137/312] COWLINK-NNCGEN tests/+tests/+tests/+tests-nncgen/casts/bin/cowlink
+[138/312] COWLINK-NNCGEN tests/+tests/+tests/+tests-nncgen/divrem-32bit-s/bin/cowlink
+[139/312] COWLINK-NNCGEN tests/+tests/+tests/+tests-nncgen/case-boundaries/bin/cowlink
+[140/312] COWLINK-NNCGEN tests/+tests/+tests/+tests-nncgen/divrem-8bit-u/bin/cowlink
+[141/312] COWLINK-NNCGEN tests/+tests/+tests/+tests-nncgen/divrem-32bit-u/bin/cowlink
+[142/312] COWLINK-NNCGEN tests/+tests/+tests/+tests-nncgen/interfaces/bin/cowlink
+[143/312] COWLINK-NNCGEN tests/+tests/+tests/+tests-nncgen/divrem-8bit-s/bin/cowlink
+[144/312] COWLINK-NNCGEN tests/+tests/+tests/+tests-nncgen/folding/bin/cowlink
+[145/312] COWLINK-NNCGEN tests/+tests/+tests/+tests-nncgen/forwards/bin/cowlink
+[146/312] COWLINK-NNCGEN tests/+tests/+tests/+tests-nncgen/fileio/bin/cowlink
+[147/312] COWLINK-NNCGEN tests/+tests/+tests/+tests-nncgen/itoa/bin/cowlink
+[148/312] COWLINK-NNCGEN tests/+tests/+tests/+tests-nncgen/logic-16bit/bin/cowlink
+[149/312] COWLINK-NNCGEN tests/+tests/+tests/+tests-nncgen/logic-8bit/bin/cowlink
+[150/312] COWLINK-NNCGEN tests/+tests/+tests/+tests-nncgen/inputparams/bin/cowlink
+[151/312] COWLINK-NNCGEN tests/+tests/+tests/+tests-nncgen/logic-32bit/bin/cowlink
+[152/312] COWLINK-NNCGEN tests/+tests/+tests/+tests-nncgen/mul-16bit-s/bin/cowlink
+[153/312] COWLINK-NNCGEN tests/+tests/+tests/+tests-nncgen/loops/bin/cowlink
+[154/312] COWLINK-NNCGEN tests/+tests/+tests/+tests-nncgen/lvalues/bin/cowlink
+[155/312] COWLINK-NNCGEN tests/+tests/+tests/+tests-nncgen/mul-32bit-s/bin/cowlink
+[156/312] COWLINK-NNCGEN tests/+tests/+tests/+tests-nncgen/malloc/bin/cowlink
+[157/312] COWLINK-NNCGEN tests/+tests/+tests/+tests-nncgen/mul-16bit-u/bin/cowlink
+[158/312] COWLINK-NNCGEN tests/+tests/+tests/+tests-nncgen/mul-32bit-u/bin/cowlink
+[159/312] COWLINK-NNCGEN tests/+tests/+tests/+tests-nncgen/null/bin/cowlink
+[160/312] COWLINK-NNCGEN tests/+tests/+tests/+tests-nncgen/nested-calls/bin/cowlink
+[161/312] COWLINK-NNCGEN tests/+tests/+tests/+tests-nncgen/outputparams/bin/cowlink
+[162/312] COWLINK-NNCGEN tests/+tests/+tests/+tests-nncgen/mul-8bit-u/bin/cowlink
+[163/312] COWLINK-NNCGEN tests/+tests/+tests/+tests-nncgen/mul-8bit-s/bin/cowlink
+[164/312] COWLINK-NNCGEN tests/+tests/+tests/+tests-nncgen/recordinitialisers/bin/cowlink
+[165/312] COWLINK-NNCGEN tests/+tests/+tests/+tests-nncgen/pointers/bin/cowlink
+[166/312] COWLINK-NNCGEN tests/+tests/+tests/+tests-nncgen/rangetypes/bin/cowlink
+[167/312] COWLINK-NNCGEN tests/+tests/+tests/+tests-nncgen/records/bin/cowlink
+[168/312] COWLINK-NNCGEN tests/+tests/+tests/+tests-nncgen/regalloc/bin/cowlink
+[169/312] COWLINK-NNCGEN tests/+tests/+tests/+tests-nncgen/regcache/bin/cowlink
+[170/312] COWLINK-NNCGEN tests/+tests/+tests/+tests-nncgen/shifts-16bit/bin/cowlink
+[171/312] COWLINK-NNCGEN tests/+tests/+tests/+tests-nncgen/unions/bin/cowlink
+[172/312] CC tests/+tests-nncgen/addsub-32bit/bin/tests/+tests/+tests/+tests-nncgen/addsub-32bit/bin/cowlink/tests-nncgen/addsub-32bit/bin.c
+[173/312] CC tests/+tests-nncgen/addsub-8bit/bin/tests/+tests/+tests/+tests-nncgen/addsub-8bit/bin/cowlink/tests-nncgen/addsub-8bit/bin.c
+[174/312] CC tests/+tests-nncgen/arrayinitialisers/bin/tests/+tests/+tests/+tests-nncgen/arrayinitialisers/bin/cowlink/tests-nncgen/arrayinitialisers/bin.c
+[175/312] COWLINK-NNCGEN tests/+tests/+tests/+tests-nncgen/shifts-32bit/bin/cowlink
+[176/312] COWLINK-NNCGEN tests/+tests/+tests/+tests-nncgen/shifts-8bit/bin/cowlink
+[177/312] CC tests/+tests-nncgen/atoi/bin/tests/+tests/+tests/+tests-nncgen/atoi/bin/cowlink/tests-nncgen/atoi/bin.c
+[178/312] CC tests/+tests-nncgen/addsub-16bit/bin/tests/+tests/+tests/+tests-nncgen/addsub-16bit/bin/cowlink/tests-nncgen/addsub-16bit/bin.c
+[179/312] CC tests/+tests-nncgen/casts/bin/tests/+tests/+tests/+tests-nncgen/casts/bin/cowlink/tests-nncgen/casts/bin.c
+[180/312] CC tests/+tests-nncgen/conditionals/bin/tests/+tests/+tests/+tests-nncgen/conditionals/bin/cowlink/tests-nncgen/conditionals/bin.c
+[181/312] CC tests/+tests-nncgen/case-boundaries/bin/tests/+tests/+tests/+tests-nncgen/case-boundaries/bin/cowlink/tests-nncgen/case-boundaries/bin.c
+[182/312] CC tests/+tests-nncgen/case/bin/tests/+tests/+tests/+tests-nncgen/case/bin/cowlink/tests-nncgen/case/bin.c
+[183/312] CC tests/+tests-nncgen/divrem-16bit-s/bin/tests/+tests/+tests/+tests-nncgen/divrem-16bit-s/bin/cowlink/tests-nncgen/divrem-16bit-s/bin.c
+[184/312] CC tests/+tests-nncgen/divrem-32bit-s/bin/tests/+tests/+tests/+tests-nncgen/divrem-32bit-s/bin/cowlink/tests-nncgen/divrem-32bit-s/bin.c
+[185/312] CC tests/+tests-nncgen/divrem-16bit-u/bin/tests/+tests/+tests/+tests-nncgen/divrem-16bit-u/bin/cowlink/tests-nncgen/divrem-16bit-u/bin.c
+[186/312] CC tests/+tests-nncgen/divrem-32bit-u/bin/tests/+tests/+tests/+tests-nncgen/divrem-32bit-u/bin/cowlink/tests-nncgen/divrem-32bit-u/bin.c
+[187/312] CC tests/+tests-nncgen/divrem-8bit-s/bin/tests/+tests/+tests/+tests-nncgen/divrem-8bit-s/bin/cowlink/tests-nncgen/divrem-8bit-s/bin.c
+[188/312] CC tests/+tests-nncgen/fileio/bin/tests/+tests/+tests/+tests-nncgen/fileio/bin/cowlink/tests-nncgen/fileio/bin.c
+[189/312] CC tests/+tests-nncgen/divrem-8bit-u/bin/tests/+tests/+tests/+tests-nncgen/divrem-8bit-u/bin/cowlink/tests-nncgen/divrem-8bit-u/bin.c
+[190/312] CC tests/+tests-nncgen/forwards/bin/tests/+tests/+tests/+tests-nncgen/forwards/bin/cowlink/tests-nncgen/forwards/bin.c
+[191/312] CC tests/+tests-nncgen/logic-16bit/bin/tests/+tests/+tests/+tests-nncgen/logic-16bit/bin/cowlink/tests-nncgen/logic-16bit/bin.c
+[192/312] CC tests/+tests-nncgen/inputparams/bin/tests/+tests/+tests/+tests-nncgen/inputparams/bin/cowlink/tests-nncgen/inputparams/bin.c
+[193/312] CC tests/+tests-nncgen/interfaces/bin/tests/+tests/+tests/+tests-nncgen/interfaces/bin/cowlink/tests-nncgen/interfaces/bin.c
+[194/312] CC tests/+tests-nncgen/logic-8bit/bin/tests/+tests/+tests/+tests-nncgen/logic-8bit/bin/cowlink/tests-nncgen/logic-8bit/bin.c
+[195/312] CC tests/+tests-nncgen/folding/bin/tests/+tests/+tests/+tests-nncgen/folding/bin/cowlink/tests-nncgen/folding/bin.c
+[196/312] CC tests/+tests-nncgen/logic-32bit/bin/tests/+tests/+tests/+tests-nncgen/logic-32bit/bin/cowlink/tests-nncgen/logic-32bit/bin.c
+[197/312] CC tests/+tests-nncgen/loops/bin/tests/+tests/+tests/+tests-nncgen/loops/bin/cowlink/tests-nncgen/loops/bin.c
+[198/312] CC tests/+tests-nncgen/itoa/bin/tests/+tests/+tests/+tests-nncgen/itoa/bin/cowlink/tests-nncgen/itoa/bin.c
+[199/312] CC tests/+tests-nncgen/lvalues/bin/tests/+tests/+tests/+tests-nncgen/lvalues/bin/cowlink/tests-nncgen/lvalues/bin.c
+[200/312] CC tests/+tests-nncgen/mul-16bit-s/bin/tests/+tests/+tests/+tests-nncgen/mul-16bit-s/bin/cowlink/tests-nncgen/mul-16bit-s/bin.c
+[201/312] CC tests/+tests-nncgen/malloc/bin/tests/+tests/+tests/+tests-nncgen/malloc/bin/cowlink/tests-nncgen/malloc/bin.c
+[202/312] CC tests/+tests-nncgen/mul-16bit-u/bin/tests/+tests/+tests/+tests-nncgen/mul-16bit-u/bin/cowlink/tests-nncgen/mul-16bit-u/bin.c
+[203/312] CC tests/+tests-nncgen/mul-32bit-s/bin/tests/+tests/+tests/+tests-nncgen/mul-32bit-s/bin/cowlink/tests-nncgen/mul-32bit-s/bin.c
+[204/312] CC tests/+tests-nncgen/mul-8bit-s/bin/tests/+tests/+tests/+tests-nncgen/mul-8bit-s/bin/cowlink/tests-nncgen/mul-8bit-s/bin.c
+[205/312] CC tests/+tests-nncgen/null/bin/tests/+tests/+tests/+tests-nncgen/null/bin/cowlink/tests-nncgen/null/bin.c
+[206/312] CC tests/+tests-nncgen/mul-8bit-u/bin/tests/+tests/+tests/+tests-nncgen/mul-8bit-u/bin/cowlink/tests-nncgen/mul-8bit-u/bin.c
+[207/312] CC tests/+tests-nncgen/mul-32bit-u/bin/tests/+tests/+tests/+tests-nncgen/mul-32bit-u/bin/cowlink/tests-nncgen/mul-32bit-u/bin.c
+[208/312] CC tests/+tests-nncgen/nested-calls/bin/tests/+tests/+tests/+tests-nncgen/nested-calls/bin/cowlink/tests-nncgen/nested-calls/bin.c
+[209/312] CC tests/+tests-nncgen/outputparams/bin/tests/+tests/+tests/+tests-nncgen/outputparams/bin/cowlink/tests-nncgen/outputparams/bin.c
+[210/312] CC tests/+tests-nncgen/pointers/bin/tests/+tests/+tests/+tests-nncgen/pointers/bin/cowlink/tests-nncgen/pointers/bin.c
+[211/312] CC tests/+tests-nncgen/rangetypes/bin/tests/+tests/+tests/+tests-nncgen/rangetypes/bin/cowlink/tests-nncgen/rangetypes/bin.c
+[212/312] CLINK tests/+tests/+tests-nncgen/addsub-16bit/bin
+[213/312] CC tests/+tests-nncgen/regalloc/bin/tests/+tests/+tests/+tests-nncgen/regalloc/bin/cowlink/tests-nncgen/regalloc/bin.c
+[214/312] CC tests/+tests-nncgen/recordinitialisers/bin/tests/+tests/+tests/+tests-nncgen/recordinitialisers/bin/cowlink/tests-nncgen/recordinitialisers/bin.c
+[215/312] CC tests/+tests-nncgen/shifts-16bit/bin/tests/+tests/+tests/+tests-nncgen/shifts-16bit/bin/cowlink/tests-nncgen/shifts-16bit/bin.c
+[216/312] CC tests/+tests-nncgen/shifts-8bit/bin/tests/+tests/+tests/+tests-nncgen/shifts-8bit/bin/cowlink/tests-nncgen/shifts-8bit/bin.c
+[217/312] CC tests/+tests-nncgen/unions/bin/tests/+tests/+tests/+tests-nncgen/unions/bin/cowlink/tests-nncgen/unions/bin.c
+[218/312] CC tests/+tests-nncgen/shifts-32bit/bin/tests/+tests/+tests/+tests-nncgen/shifts-32bit/bin/cowlink/tests-nncgen/shifts-32bit/bin.c
+[219/312] CC tests/+tests-nncgen/records/bin/tests/+tests/+tests/+tests-nncgen/records/bin/cowlink/tests-nncgen/records/bin.c
+[220/312] CLINK tests/+tests/+tests-nncgen/addsub-32bit/bin
+[221/312] CLINK tests/+tests/+tests-nncgen/addsub-8bit/bin
+[222/312] CLINK tests/+tests/+tests-nncgen/atoi/bin
+[223/312] CLINK tests/+tests/+tests-nncgen/case-boundaries/bin
+[224/312] CC tests/+tests-nncgen/regcache/bin/tests/+tests/+tests/+tests-nncgen/regcache/bin/cowlink/tests-nncgen/regcache/bin.c
+[225/312] CLINK tests/+tests/+tests-nncgen/casts/bin
+[226/312] CLINK tests/+tests/+tests-nncgen/divrem-16bit-s/bin
+[227/312] CLINK tests/+tests/+tests-nncgen/case/bin
+[228/312] CLINK tests/+tests/+tests-nncgen/arrayinitialisers/bin
+[229/312] CLINK tests/+tests/+tests-nncgen/conditionals/bin
+[230/312] CLINK tests/+tests/+tests-nncgen/divrem-32bit-u/bin
+[231/312] CLINK tests/+tests/+tests-nncgen/divrem-8bit-s/bin
+[232/312] CLINK tests/+tests/+tests-nncgen/divrem-16bit-u/bin
+[233/312] CLINK tests/+tests/+tests-nncgen/divrem-32bit-s/bin
+[234/312] CLINK tests/+tests/+tests-nncgen/divrem-8bit-u/bin
+[235/312] CLINK tests/+tests/+tests-nncgen/interfaces/bin
+[236/312] CLINK tests/+tests/+tests-nncgen/forwards/bin
+[237/312] CLINK tests/+tests/+tests-nncgen/folding/bin
+[238/312] CLINK tests/+tests/+tests-nncgen/logic-32bit/bin
+[239/312] CLINK tests/+tests/+tests-nncgen/inputparams/bin
+[240/312] CLINK tests/+tests/+tests-nncgen/logic-16bit/bin
+[241/312] CLINK tests/+tests/+tests-nncgen/fileio/bin
+[242/312] CLINK tests/+tests/+tests-nncgen/loops/bin
+[243/312] CLINK tests/+tests/+tests-nncgen/itoa/bin
+[244/312] CLINK tests/+tests/+tests-nncgen/logic-8bit/bin
+[245/312] CLINK tests/+tests/+tests-nncgen/malloc/bin
+[246/312] CLINK tests/+tests/+tests-nncgen/mul-16bit-s/bin
+[247/312] CLINK tests/+tests/+tests-nncgen/mul-16bit-u/bin
+[248/312] CLINK tests/+tests/+tests-nncgen/mul-32bit-u/bin
+[249/312] CLINK tests/+tests/+tests-nncgen/mul-32bit-s/bin
+[250/312] CLINK tests/+tests/+tests-nncgen/lvalues/bin
+[251/312] CLINK tests/+tests/+tests-nncgen/outputparams/bin
+[252/312] CLINK tests/+tests/+tests-nncgen/mul-8bit-u/bin
+[253/312] CLINK tests/+tests/+tests-nncgen/nested-calls/bin
+[254/312] CLINK tests/+tests/+tests-nncgen/null/bin
+[255/312] CLINK tests/+tests/+tests-nncgen/rangetypes/bin
+[256/312] CLINK tests/+tests/+tests-nncgen/mul-8bit-s/bin
+[257/312] CLINK tests/+tests/+tests-nncgen/pointers/bin
+[258/312] CLINK tests/+tests/+tests-nncgen/records/bin
+[259/312] CLINK tests/+tests/+tests-nncgen/regalloc/bin
+[260/312] CLINK tests/+tests/+tests-nncgen/unions/bin
+[261/312] CLINK tests/+tests/+tests-nncgen/shifts-8bit/bin
+[262/312] CLINK tests/+tests/+tests-nncgen/recordinitialisers/bin
+[263/312] CLINK tests/+tests/+tests-nncgen/regcache/bin
+[264/312] CLINK tests/+tests/+tests-nncgen/shifts-32bit/bin
+[265/312] TEST tests/+tests/+tests-nncgen/addsub-8bit
+[266/312] TEST tests/+tests/+tests-nncgen/addsub-32bit
+[267/312] CLINK tests/+tests/+tests-nncgen/shifts-16bit/bin
+[268/312] TEST tests/+tests/+tests-nncgen/case
+[269/312] TEST tests/+tests/+tests-nncgen/case-boundaries
+[270/312] TEST tests/+tests/+tests-nncgen/addsub-16bit
+[271/312] TEST tests/+tests/+tests-nncgen/arrayinitialisers
+[272/312] TEST tests/+tests/+tests-nncgen/atoi
+[273/312] TEST tests/+tests/+tests-nncgen/conditionals
+[274/312] TEST tests/+tests/+tests-nncgen/divrem-16bit-u
+[275/312] TEST tests/+tests/+tests-nncgen/divrem-8bit-s
+[276/312] TEST tests/+tests/+tests-nncgen/divrem-16bit-s
+[277/312] TEST tests/+tests/+tests-nncgen/casts
+[278/312] TEST tests/+tests/+tests-nncgen/divrem-32bit-s
+[279/312] TEST tests/+tests/+tests-nncgen/divrem-32bit-u
+[280/312] TEST tests/+tests/+tests-nncgen/folding
+[281/312] TEST tests/+tests/+tests-nncgen/interfaces
+[282/312] TEST tests/+tests/+tests-nncgen/divrem-8bit-u
+[283/312] TEST tests/+tests/+tests-nncgen/fileio
+[284/312] TEST tests/+tests/+tests-nncgen/forwards
+[285/312] TEST tests/+tests/+tests-nncgen/itoa
+[286/312] TEST tests/+tests/+tests-nncgen/inputparams
+[287/312] TEST tests/+tests/+tests-nncgen/logic-32bit
+[288/312] TEST tests/+tests/+tests-nncgen/logic-16bit
+[289/312] TEST tests/+tests/+tests-nncgen/logic-8bit
+[290/312] TEST tests/+tests/+tests-nncgen/lvalues
+[291/312] TEST tests/+tests/+tests-nncgen/loops
+[292/312] TEST tests/+tests/+tests-nncgen/mul-16bit-s
+[293/312] TEST tests/+tests/+tests-nncgen/mul-32bit-u
+[294/312] TEST tests/+tests/+tests-nncgen/malloc
+[295/312] TEST tests/+tests/+tests-nncgen/mul-8bit-u
+[296/312] TEST tests/+tests/+tests-nncgen/recordinitialisers
+[297/312] TEST tests/+tests/+tests-nncgen/mul-16bit-u
+[298/312] TEST tests/+tests/+tests-nncgen/mul-8bit-s
+[299/312] TEST tests/+tests/+tests-nncgen/pointers
+[300/312] TEST tests/+tests/+tests-nncgen/mul-32bit-s
+[301/312] TEST tests/+tests/+tests-nncgen/nested-calls
+[302/312] TEST tests/+tests/+tests-nncgen/outputparams
+[303/312] TEST tests/+tests/+tests-nncgen/records
+[304/312] TEST tests/+tests/+tests-nncgen/null
+[305/312] TEST tests/+tests/+tests-nncgen/regalloc
+[306/312] TEST tests/+tests/+tests-nncgen/rangetypes
+[307/312] TEST tests/+tests/+tests-nncgen/regcache
+[308/312] TEST tests/+tests/+tests-nncgen/shifts-8bit
+[309/312] TEST tests/+tests/+tests-nncgen/shifts-16bit
+[310/312] TEST tests/+tests/+tests-nncgen/shifts-32bit
+[311/312] TEST tests/+tests/+tests-nncgen/unions
+[312/312] TESTSUITE tests/+tests-nncgen
+[1/267] RULE src/cowbe/+src/cowbe/+gen-8080/preprocessed
+[2/267] CHEADERS third_party/z80ex/+z80ex_hdr
+[3/267] COPY src/cowfe/+arch-16bit
+[4/267] COPY src/cowlink/+arch-ncpm
+[5/267] COWWRAP-NCGEN rt/cpm/+cowgolcoo
+[6/267] NEWGEN src/cowbe/+gen-8080
+[7/267] COWFE-NCGEN src/cowlink/+src/cowlink/+src/cowlink/+cowlink-for-ncpm-with-ncgen/main/cowfe
+[8/267] CC third_party/z80ex/+z80ex/third_party/z80ex/z80ex_dasm.c
+third_party/z80ex/z80ex_dasm.c:13:9: warning: "__USE_ISOC99" redefined
+   13 | #define __USE_ISOC99
+      |         ^~~~~~~~~~~~
+In file included from /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /usr/include/stdlib.h:26,
+                 from third_party/z80ex/z80ex_dasm.c:11:
+/usr/include/features.h:368:10: note: this is the location of the previous definition
+  368 | # define __USE_ISOC99           1
+      |          ^~~~~~~~~~~~
+[9/267] COWFE-NNCGEN src/cowfe/+src/cowfe/+src/cowfe/+cowfe-for-16bit-with-nncgen/main/cowfe
+[10/267] COWFE-NCGEN src/cowbe/+src/cowbe/+src/cowbe/+cowbe-for-8080-with-ncgen/main/cowfe
+[11/267] COWBE-NCGEN src/cowlink/+src/cowlink/+cowlink-for-ncpm-with-ncgen/main
+[12/267] BISON third_party/zmac/+parser
+[13/267] COWLINK-NCGEN src/cowlink/+src/cowlink/+cowlink-for-ncpm-with-ncgen/cowlink
+[14/267] CC third_party/zmac/+zmac/third_party/zmac/mio.c
+[15/267] CC third_party/zmac/+zmac/third_party/zmac/zi80dis.cpp
+[16/267] COWBE-NNCGEN src/cowfe/+src/cowfe/+cowfe-for-16bit-with-nncgen/main
+[17/267] COWBE-NCGEN src/cowbe/+src/cowbe/+cowbe-for-8080-with-ncgen/main
+[18/267] COWLINK-NNCGEN src/cowfe/+src/cowfe/+cowfe-for-16bit-with-nncgen/cowlink
+[19/267] COWLINK-NCGEN src/cowbe/+src/cowbe/+cowbe-for-8080-with-ncgen/cowlink
+[20/267] CC src/cowlink/+cowlink-for-ncpm-with-ncgen/src/cowlink/+src/cowlink/+cowlink-for-ncpm-with-ncgen/cowlink/cowlink-for-ncpm-with-ncgen.c
+[21/267] CLINK src/cowlink/+cowlink-for-ncpm-with-ncgen
+[22/267] CC third_party/zmac/+zmac/third_party/zmac/+parser/parser.c
+[23/267] CLINK third_party/zmac/+zmac
+[24/267] ZMAC tools/cpmemu/+biosbdos
+[25/267] OBJECTIFY tools/cpmemu/+biosbdosdata
+[26/267] CC tools/cpmemu/+cpmemu/tools/cpmemu/fileio.c
+[27/267] CC tools/cpmemu/+cpmemu/tools/cpmemu/main.c
+[28/267] CC tools/cpmemu/+cpmemu/tools/cpmemu/emulator.c
+[29/267] CC tools/cpmemu/+cpmemu/tools/cpmemu/biosbdos.c
+[30/267] CC src/cowbe/+cowbe-for-8080-with-ncgen/src/cowbe/+src/cowbe/+cowbe-for-8080-with-ncgen/cowlink/cowbe-for-8080-with-ncgen.c
+[31/267] CLINK src/cowbe/+cowbe-for-8080-with-ncgen
+[32/267] CC src/cowfe/+cowfe-for-16bit-with-nncgen/src/cowfe/+src/cowfe/+cowfe-for-16bit-with-nncgen/cowlink/cowfe-for-16bit-with-nncgen.c
+[33/267] CLINK src/cowfe/+cowfe-for-16bit-with-nncgen
+[34/267] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/addsub-16bit/bin/main/cowfe
+[35/267] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/addsub-8bit/bin/main/cowfe
+[36/267] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/arrayinitialisers/bin/main/cowfe
+[37/267] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/case-boundaries/bin/main/cowfe
+[38/267] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/atoi/bin/main/cowfe
+[39/267] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/case/bin/main/cowfe
+[40/267] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/divrem-16bit-s/bin/main/cowfe
+[41/267] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/casts/bin/main/cowfe
+[42/267] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/addsub-32bit/bin/main/cowfe
+[43/267] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/conditionals/bin/main/cowfe
+[44/267] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/divrem-32bit-u/bin/main/cowfe
+[45/267] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/divrem-16bit-u/bin/main/cowfe
+[46/267] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/divrem-8bit-u/bin/main/cowfe
+[47/267] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/inputparams/bin/main/cowfe
+[48/267] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/forwards/bin/main/cowfe
+[49/267] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/divrem-32bit-s/bin/main/cowfe
+[50/267] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/divrem-8bit-s/bin/main/cowfe
+[51/267] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/interfaces/bin/main/cowfe
+[52/267] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/fileio/bin/main/cowfe
+[53/267] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/folding/bin/main/cowfe
+[54/267] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/logic-32bit/bin/main/cowfe
+[55/267] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/logic-16bit/bin/main/cowfe
+[56/267] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/loops/bin/main/cowfe
+[57/267] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/itoa/bin/main/cowfe
+[58/267] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/logic-8bit/bin/main/cowfe
+[59/267] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/mul-16bit-s/bin/main/cowfe
+[60/267] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/mul-16bit-u/bin/main/cowfe
+[61/267] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/lvalues/bin/main/cowfe
+[62/267] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/malloc/bin/main/cowfe
+[63/267] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/mul-32bit-u/bin/main/cowfe
+[64/267] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/mul-32bit-s/bin/main/cowfe
+[65/267] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/mul-8bit-s/bin/main/cowfe
+[66/267] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/null/bin/main/cowfe
+[67/267] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/rangetypes/bin/main/cowfe
+[68/267] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/recordinitialisers/bin/main/cowfe
+[69/267] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/nested-calls/bin/main/cowfe
+[70/267] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/outputparams/bin/main/cowfe
+[71/267] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/pointers/bin/main/cowfe
+[72/267] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/records/bin/main/cowfe
+[73/267] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/mul-8bit-u/bin/main/cowfe
+[74/267] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/regalloc/bin/main/cowfe
+[75/267] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/regcache/bin/main/cowfe
+[76/267] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/unions/bin/main/cowfe
+[77/267] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/shifts-16bit/bin/main/cowfe
+[78/267] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/shifts-32bit/bin/main/cowfe
+[79/267] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/shifts-8bit/bin/main/cowfe
+[80/267] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/addsub-32bit/bin/main
+[81/267] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/addsub-8bit/bin/main
+[82/267] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/case/bin/main
+[83/267] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/addsub-16bit/bin/main
+[84/267] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/atoi/bin/main
+[85/267] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/arrayinitialisers/bin/main
+[86/267] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/divrem-32bit-s/bin/main
+[87/267] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/divrem-16bit-u/bin/main
+[88/267] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/conditionals/bin/main
+[89/267] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/case-boundaries/bin/main
+[90/267] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/divrem-16bit-s/bin/main
+[91/267] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/casts/bin/main
+[92/267] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/divrem-8bit-s/bin/main
+[93/267] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/divrem-32bit-u/bin/main
+[94/267] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/interfaces/bin/main
+[95/267] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/fileio/bin/main
+[96/267] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/divrem-8bit-u/bin/main
+[97/267] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/folding/bin/main
+[98/267] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/inputparams/bin/main
+[99/267] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/forwards/bin/main
+[100/267] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/itoa/bin/main
+[101/267] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/logic-16bit/bin/main
+[102/267] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/logic-8bit/bin/main
+[103/267] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/logic-32bit/bin/main
+[104/267] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/malloc/bin/main
+[105/267] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/loops/bin/main
+[106/267] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/mul-16bit-s/bin/main
+[107/267] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/lvalues/bin/main
+[108/267] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/mul-16bit-u/bin/main
+[109/267] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/mul-32bit-s/bin/main
+[110/267] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/mul-8bit-s/bin/main
+[111/267] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/null/bin/main
+[112/267] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/mul-8bit-u/bin/main
+[113/267] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/outputparams/bin/main
+[114/267] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/rangetypes/bin/main
+[115/267] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/mul-32bit-u/bin/main
+[116/267] CC third_party/z80ex/+z80ex/third_party/z80ex/z80ex.c
+[117/267] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/pointers/bin/main
+[118/267] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/nested-calls/bin/main
+[119/267] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/shifts-16bit/bin/main
+[120/267] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/regcache/bin/main
+[121/267] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/shifts-32bit/bin/main
+[122/267] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/records/bin/main
+[123/267] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/recordinitialisers/bin/main
+[124/267] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/regalloc/bin/main
+[125/267] LIB third_party/z80ex/+z80ex_lib
+[126/267] COWLINK-NCPM tests/+tests/+tests/+tests-ncpm/addsub-16bit/bin/cowlink
+[127/267] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/unions/bin/main
+[128/267] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/shifts-8bit/bin/main
+[129/267] COWLINK-NCPM tests/+tests/+tests/+tests-ncpm/arrayinitialisers/bin/cowlink
+[130/267] COWLINK-NCPM tests/+tests/+tests/+tests-ncpm/case-boundaries/bin/cowlink
+[131/267] COWLINK-NCPM tests/+tests/+tests/+tests-ncpm/atoi/bin/cowlink
+[132/267] COWLINK-NCPM tests/+tests/+tests/+tests-ncpm/addsub-32bit/bin/cowlink
+[133/267] COWLINK-NCPM tests/+tests/+tests/+tests-ncpm/addsub-8bit/bin/cowlink
+[134/267] COWLINK-NCPM tests/+tests/+tests/+tests-ncpm/conditionals/bin/cowlink
+[135/267] COWLINK-NCPM tests/+tests/+tests/+tests-ncpm/divrem-16bit-s/bin/cowlink
+[136/267] COWLINK-NCPM tests/+tests/+tests/+tests-ncpm/divrem-16bit-u/bin/cowlink
+[137/267] COWLINK-NCPM tests/+tests/+tests/+tests-ncpm/case/bin/cowlink
+[138/267] COWLINK-NCPM tests/+tests/+tests/+tests-ncpm/divrem-32bit-s/bin/cowlink
+[139/267] COWLINK-NCPM tests/+tests/+tests/+tests-ncpm/divrem-8bit-u/bin/cowlink
+[140/267] COWLINK-NCPM tests/+tests/+tests/+tests-ncpm/casts/bin/cowlink
+[141/267] COWLINK-NCPM tests/+tests/+tests/+tests-ncpm/divrem-32bit-u/bin/cowlink
+[142/267] COWLINK-NCPM tests/+tests/+tests/+tests-ncpm/divrem-8bit-s/bin/cowlink
+[143/267] COWLINK-NCPM tests/+tests/+tests/+tests-ncpm/folding/bin/cowlink
+[144/267] COWLINK-NCPM tests/+tests/+tests/+tests-ncpm/fileio/bin/cowlink
+[145/267] COWLINK-NCPM tests/+tests/+tests/+tests-ncpm/forwards/bin/cowlink
+[146/267] COWLINK-NCPM tests/+tests/+tests/+tests-ncpm/logic-32bit/bin/cowlink
+[147/267] COWLINK-NCPM tests/+tests/+tests/+tests-ncpm/itoa/bin/cowlink
+[148/267] COWLINK-NCPM tests/+tests/+tests/+tests-ncpm/inputparams/bin/cowlink
+[149/267] COWLINK-NCPM tests/+tests/+tests/+tests-ncpm/lvalues/bin/cowlink
+[150/267] COWLINK-NCPM tests/+tests/+tests/+tests-ncpm/interfaces/bin/cowlink
+[151/267] COWLINK-NCPM tests/+tests/+tests/+tests-ncpm/logic-16bit/bin/cowlink
+[152/267] COWLINK-NCPM tests/+tests/+tests/+tests-ncpm/loops/bin/cowlink
+[153/267] COWLINK-NCPM tests/+tests/+tests/+tests-ncpm/mul-16bit-s/bin/cowlink
+[154/267] COWLINK-NCPM tests/+tests/+tests/+tests-ncpm/malloc/bin/cowlink
+[155/267] COWLINK-NCPM tests/+tests/+tests/+tests-ncpm/logic-8bit/bin/cowlink
+[156/267] COWLINK-NCPM tests/+tests/+tests/+tests-ncpm/mul-16bit-u/bin/cowlink
+[157/267] COWLINK-NCPM tests/+tests/+tests/+tests-ncpm/null/bin/cowlink
+[158/267] COWLINK-NCPM tests/+tests/+tests/+tests-ncpm/mul-32bit-s/bin/cowlink
+[159/267] COWLINK-NCPM tests/+tests/+tests/+tests-ncpm/mul-8bit-s/bin/cowlink
+[160/267] COWLINK-NCPM tests/+tests/+tests/+tests-ncpm/pointers/bin/cowlink
+[161/267] COWLINK-NCPM tests/+tests/+tests/+tests-ncpm/nested-calls/bin/cowlink
+[162/267] COWLINK-NCPM tests/+tests/+tests/+tests-ncpm/recordinitialisers/bin/cowlink
+[163/267] COWLINK-NCPM tests/+tests/+tests/+tests-ncpm/mul-8bit-u/bin/cowlink
+[164/267] COWLINK-NCPM tests/+tests/+tests/+tests-ncpm/mul-32bit-u/bin/cowlink
+[165/267] COWLINK-NCPM tests/+tests/+tests/+tests-ncpm/outputparams/bin/cowlink
+[166/267] COWLINK-NCPM tests/+tests/+tests/+tests-ncpm/regcache/bin/cowlink
+[167/267] COWLINK-NCPM tests/+tests/+tests/+tests-ncpm/rangetypes/bin/cowlink
+[168/267] COWLINK-NCPM tests/+tests/+tests/+tests-ncpm/shifts-16bit/bin/cowlink
+[169/267] COWLINK-NCPM tests/+tests/+tests/+tests-ncpm/regalloc/bin/cowlink
+[170/267] COWLINK-NCPM tests/+tests/+tests/+tests-ncpm/unions/bin/cowlink
+[171/267] COWLINK-NCPM tests/+tests/+tests/+tests-ncpm/records/bin/cowlink
+[172/267] COWLINK-NCPM tests/+tests/+tests/+tests-ncpm/shifts-32bit/bin/cowlink
+[173/267] ZMAC tests/+tests/+tests-ncpm/addsub-16bit/bin
+[174/267] CLINK tools/cpmemu/+cpmemu
+FAILED: .obj/tools/cpmemu/+cpmemu/cpmemu 
+rm -rf .obj/tools/cpmemu/+cpmemu/sandbox&&python3 build/_sandbox.py --link -s .obj/tools/cpmemu/+cpmemu/sandbox .obj/third_party/z80ex/+z80ex_hdr/z80ex/z80ex.h .obj/tools/cpmemu/+cpmemu/tools/cpmemu/emulator.c/emulator.o .obj/tools/cpmemu/+cpmemu/tools/cpmemu/biosbdos.c/biosbdos.o .obj/tools/cpmemu/+cpmemu/tools/cpmemu/main.c/main.o .obj/tools/cpmemu/+cpmemu/tools/cpmemu/fileio.c/fileio.o .obj/third_party/z80ex/+z80ex_hdr/z80ex_common.h .obj/third_party/z80ex/+z80ex_lib/z80ex.a .obj/third_party/z80ex/+z80ex_hdr/z80ex/z80ex_dasm.h&&(cd .obj/tools/cpmemu/+cpmemu/sandbox && mkdir -p .obj/tools/cpmemu/+cpmemu )&&(cd .obj/tools/cpmemu/+cpmemu/sandbox && gcc -o .obj/tools/cpmemu/+cpmemu/cpmemu -Wl,--start-group .obj/tools/cpmemu/+cpmemu/tools/cpmemu/biosbdos.c/biosbdos.o .obj/tools/cpmemu/+cpmemu/tools/cpmemu/emulator.c/emulator.o .obj/tools/cpmemu/+cpmemu/tools/cpmemu/fileio.c/fileio.o .obj/tools/cpmemu/+cpmemu/tools/cpmemu/main.c/main.o .obj/third_party/z80ex/+z80ex_lib/z80ex.a -lreadline -g -Wl,--end-group )&&python3 build/_sandbox.py --export -s .obj/tools/cpmemu/+cpmemu/sandbox .obj/tools/cpmemu/+cpmemu/cpmemu
+/usr/bin/ld: /workspace/scratch/a9b8b06fdc45/tools/native/usr/lib/x86_64-linux-gnu/libreadline.a(terminal.o): warning: relocation against `UP' in read-only section `.text'
+/usr/bin/ld: /workspace/scratch/a9b8b06fdc45/tools/native/usr/lib/x86_64-linux-gnu/libreadline.a(display.o): in function `_rl_move_cursor_relative':
+(.text+0x11cc): undefined reference to `tputs'
+/usr/bin/ld: /workspace/scratch/a9b8b06fdc45/tools/native/usr/lib/x86_64-linux-gnu/libreadline.a(display.o): in function `_rl_move_vert':
+(.text+0x196c): undefined reference to `tputs'
+/usr/bin/ld: /workspace/scratch/a9b8b06fdc45/tools/native/usr/lib/x86_64-linux-gnu/libreadline.a(display.o): in function `rl_clear_visible_line':
+(.text+0x19cd): undefined reference to `tputs'
+/usr/bin/ld: /workspace/scratch/a9b8b06fdc45/tools/native/usr/lib/x86_64-linux-gnu/libreadline.a(display.o): in function `update_line':
+(.text+0x412b): undefined reference to `tgoto'
+/usr/bin/ld: (.text+0x413f): undefined reference to `tputs'
+/usr/bin/ld: (.text+0x4256): undefined reference to `tputs'
+/usr/bin/ld: (.text+0x441a): undefined reference to `tputs'
+/usr/bin/ld: (.text+0x48c9): undefined reference to `tgoto'
+/usr/bin/ld: (.text+0x48db): undefined reference to `tputs'
+/usr/bin/ld: (.text+0x4c51): undefined reference to `tputs'
+/usr/bin/ld: (.text+0x4dbe): undefined reference to `tputs'
+/usr/bin/ld: /workspace/scratch/a9b8b06fdc45/tools/native/usr/lib/x86_64-linux-gnu/libreadline.a(display.o): in function `_rl_clear_screen':
+(.text+0x7100): undefined reference to `tputs'
+/usr/bin/ld: /workspace/scratch/a9b8b06fdc45/tools/native/usr/lib/x86_64-linux-gnu/libreadline.a(display.o): in function `_rl_update_final':
+(.text+0x729f): undefined reference to `tputs'
+/usr/bin/ld: /workspace/scratch/a9b8b06fdc45/tools/native/usr/lib/x86_64-linux-gnu/libreadline.a(display.o):(.text+0x7400): more undefined references to `tputs' follow
+/usr/bin/ld: /workspace/scratch/a9b8b06fdc45/tools/native/usr/lib/x86_64-linux-gnu/libreadline.a(terminal.o): in function `_rl_get_screen_size':
+(.text+0x15b): undefined reference to `tgetnum'
+/usr/bin/ld: (.text+0x320): undefined reference to `tgetnum'
+/usr/bin/ld: /workspace/scratch/a9b8b06fdc45/tools/native/usr/lib/x86_64-linux-gnu/libreadline.a(terminal.o): in function `_rl_backspace':
+(.text+0x62b): undefined reference to `tputs'
+/usr/bin/ld: /workspace/scratch/a9b8b06fdc45/tools/native/usr/lib/x86_64-linux-gnu/libreadline.a(terminal.o): in function `rl_ding':
+(.text+0x6f9): undefined reference to `tputs'
+/usr/bin/ld: /workspace/scratch/a9b8b06fdc45/tools/native/usr/lib/x86_64-linux-gnu/libreadline.a(terminal.o): in function `_rl_init_terminal_io':
+(.text+0xb7e): undefined reference to `BC'
+/usr/bin/ld: (.text+0xb8b): undefined reference to `PC'
+/usr/bin/ld: (.text+0xb93): undefined reference to `UP'
+/usr/bin/ld: (.text+0xc2e): undefined reference to `tgetent'
+/usr/bin/ld: (.text+0xc6f): undefined reference to `tgetstr'
+/usr/bin/ld: (.text+0xc98): undefined reference to `PC'
+/usr/bin/ld: (.text+0xcae): undefined reference to `BC'
+/usr/bin/ld: (.text+0xcbc): undefined reference to `UP'
+/usr/bin/ld: (.text+0xcce): undefined reference to `tgetflag'
+/usr/bin/ld: (.text+0xd21): undefined reference to `tgetflag'
+/usr/bin/ld: (.text+0xee2): undefined reference to `tgetflag'
+/usr/bin/ld: /workspace/scratch/a9b8b06fdc45/tools/native/usr/lib/x86_64-linux-gnu/libreadline.a(terminal.o): in function `_rl_enable_meta_key':
+(.text+0x10fb): undefined reference to `tputs'
+/usr/bin/ld: /workspace/scratch/a9b8b06fdc45/tools/native/usr/lib/x86_64-linux-gnu/libreadline.a(terminal.o): in function `_rl_disable_meta_key':
+(.text+0x1159): undefined reference to `tputs'
+/usr/bin/ld: /workspace/scratch/a9b8b06fdc45/tools/native/usr/lib/x86_64-linux-gnu/libreadline.a(terminal.o): in function `_rl_cr':
+(.text+0x6a8): undefined reference to `tputs'
+/usr/bin/ld: /workspace/scratch/a9b8b06fdc45/tools/native/usr/lib/x86_64-linux-gnu/libreadline.a(terminal.o): in function `_rl_standout_on':
+(.text+0x767): undefined reference to `tputs'
+/usr/bin/ld: /workspace/scratch/a9b8b06fdc45/tools/native/usr/lib/x86_64-linux-gnu/libreadline.a(terminal.o): in function `_rl_standout_off':
+(.text+0x7a7): undefined reference to `tputs'
+/usr/bin/ld: /workspace/scratch/a9b8b06fdc45/tools/native/usr/lib/x86_64-linux-gnu/libreadline.a(terminal.o):(.text+0x1077): more undefined references to `tputs' follow
+/usr/bin/ld: warning: creating DT_TEXTREL in a PIE
+collect2: error: ld returned 1 exit status
+[175/267] ZMAC tests/+tests/+tests-ncpm/addsub-32bit/bin
+[176/267] COWLINK-NCPM tests/+tests/+tests/+tests-ncpm/shifts-8bit/bin/cowlink
+[177/267] ZMAC tests/+tests/+tests-ncpm/atoi/bin
+[178/267] ZMAC tests/+tests/+tests-ncpm/case-boundaries/bin
+[179/267] ZMAC tests/+tests/+tests-ncpm/addsub-8bit/bin
+[180/267] ZMAC tests/+tests/+tests-ncpm/arrayinitialisers/bin
+[181/267] ZMAC tests/+tests/+tests-ncpm/divrem-16bit-s/bin
+[182/267] ZMAC tests/+tests/+tests-ncpm/case/bin
+[183/267] ZMAC tests/+tests/+tests-ncpm/casts/bin
+[184/267] ZMAC tests/+tests/+tests-ncpm/conditionals/bin
+ninja: build stopped: subcommand failed.
+make: *** [build/ab.mk:126: tests/+tests-ncpm] Error 1

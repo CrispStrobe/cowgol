@@ -35,6 +35,10 @@ jobs:
       run: make -j$(nproc) NINJA='ninja -k 0'
     - name: Verify bootstrap publication
       run: python3 tests/test_bootstrap_publication.py -v
+    - name: Verify owned 8080 assembler
+      run: |
+        python3 tests/test_cowasm8080.py -v
+        COWASM8080="$PWD/bin/cowasm-for-8080-with-nncgen" python3 tests/test_cowasm8080.py -v
     - name: Verify legacy console input
       env:
         COWGOL_REQUIRE_NATIVE_TESTS: '1'

@@ -58,6 +58,10 @@ def main():
                     const assetRoot = new URL(assetPath + '/', location.origin + '/').href;
                     const {runCowgolWasm} = await import(hostUrl);
                     const {qualifyApplications} = await import('/tests/brickwright-wasm/application-scenarios.mjs');
+                    const {qualifyResourceLimits} = await import('/tests/brickwright-wasm/application-resource-scenarios.mjs');
+                    const {qualifyManagedWorkers} = await import('/tests/brickwright-wasm/application-managed-scenarios.mjs');
+                    const runtimeUrl = new URL('./application-worker.mjs', hostUrl).href;
+                    const {createCowgolWorkerRunner} = await import(runtimeUrl);
                     const workerUrl = '/tests/brickwright-wasm/application-worker.mjs';
                     const inWorker = data => new Promise((resolve, reject) => {
                         const worker = new Worker(workerUrl, {type: 'module'});
@@ -76,6 +80,16 @@ def main():
                     });
                     const worker = await inWorker({kind: 'applications'});
                     if (JSON.stringify(main) !== JSON.stringify(worker.result)) throw new Error('page/worker result mismatch');
+                    const resourceLimits = await qualifyResourceLimits(runCowgolWasm);
+                    const resourceWorker = await inWorker({kind: 'resources'});
+                    if (JSON.stringify(resourceLimits) !== JSON.stringify(resourceWorker.result)) throw new Error('resource page/worker mismatch');
+                    const managedWorkers = await qualifyManagedWorkers(createCowgolWorkerRunner, onEntered => {
+                        const url = new URL('/tests/brickwright-wasm/application-managed-browser-worker.mjs', location.origin);
+                        url.searchParams.set('runtime', runtimeUrl);
+                        const worker = new Worker(url, {type: 'module'});
+                        worker.addEventListener('message', ({data}) => {if (data.entered) onEntered();});
+                        return worker;
+                    });
                     let heartbeat = false;
                     await new Promise((resolve, reject) => {
                         const stuck = new Worker(workerUrl, {type: 'module'});
@@ -93,7 +107,8 @@ def main():
                         throw new Error('worker cancellation/recovery failed');
                     }
                     return {programs: main.length, pageRuns: 6, workerRuns: 6, callbackEvents: main[1].events.length,
-                        mainThreadResponsive: heartbeat, infiniteWorkerTerminated: true, freshWorkerPassed: true};
+                        mainThreadResponsive: heartbeat, infiniteWorkerTerminated: true, freshWorkerPassed: true,
+                        resourceLimits, managedWorkers};
                 }""", {"assetPath": relative, "hostPath": host})
                 receipt = {"browser": args.browser, "version": browser.version, "artifactRoot": relative,
                            "host": host, **result}

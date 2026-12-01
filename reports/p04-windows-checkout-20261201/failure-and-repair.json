@@ -1,0 +1,54 @@
+{
+  "scope": "P04 Windows byte-preservation repair; hosted rerun required",
+  "failedHead": "5d272ffd8928e173bde3b95904bcabf4bb590721",
+  "run": 46522032993,
+  "job": 142229473105,
+  "failedStep": "Compare genuine Cowgol modules with independent Node WASI",
+  "previousStep": {
+    "tests": 58,
+    "passed": 58,
+    "failed": 0
+  },
+  "assertion": "test_application_programs.mjs:40, exact package helper vs checkout bytes",
+  "sourceHelpers": [
+    {
+      "path": "rt/cgen-wasm/application-host.mjs",
+      "blob": "0d780c7aaed15454610c811e392540598769ebec",
+      "bytes": 18019,
+      "lf": 393,
+      "cr": 0,
+      "expectedCrlfCheckoutBytes": 18412
+    },
+    {
+      "path": "rt/cgen-wasm/application-worker.mjs",
+      "blob": "ac0a843a57b8a4cc3bd7ca64addbca8dff839a60",
+      "bytes": 9442,
+      "lf": 194,
+      "cr": 0,
+      "expectedCrlfCheckoutBytes": 9636
+    }
+  ],
+  "actualWindowsAssertion": {
+    "packagedBytes": 18019,
+    "checkoutBytes": 18412
+  },
+  "repair": "exact two -text attributes; no changes to helper bytes or byte comparison assertion",
+  "localWitness": {
+    "scope": "Synthetic files matching actual LF counts and byte sizes, not a full checkout; remote git DNS unavailable in local environment",
+    "command": "git clone -c core.autocrlf=true",
+    "beforeBytes": [
+      18412,
+      9636
+    ],
+    "afterBytes": [
+      18019,
+      9442
+    ],
+    "beforeExactMatch": false,
+    "afterExactMatch": true,
+    "bothFreshClonesClean": true,
+    "attributeBlob": "c4c5e7b76a086b0088da59c4288d3979626feae5"
+  },
+  "rawLog": "windows-job-142229473105.log",
+  "status": "repair prepared; exact current-head hosted gate pending"
+}
