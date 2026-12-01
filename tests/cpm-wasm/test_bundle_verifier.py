@@ -83,6 +83,54 @@ class PackageSourceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "prepared source differs from packaged payload: cowgol-cpm.mjs"):
             VERIFY.verify(self.bundle, allow_dirty=True)
 
+    def test_notice_cannot_be_omitted_even_after_shortening_both_manifests(self):
+        # Removing the bytes and their records is different from accidental
+        # corruption: the required-file contract must still reject the bundle.
+        for notice in ("COPYING.zmac", "NOTICE.zmac", "COPYING.zmac-CC0", "COPYING.bison"):
+            with self.subTest(notice=notice):
+                original_manifest = json.loads((self.original / "manifest.json").read_text())
+                self.manifest = original_manifest
+                self.manifest["files"] = [item for item in self.manifest["files"] if item["path"] != notice]
+                self.manifest["generatedInputs"] = [item for item in self.manifest["generatedInputs"]
+                                                     if item["path"] != notice]
+                (self.bundle / notice).unlink()
+                shutil.copyfile(self.original / "sources.tar.gz", self.bundle / "sources.tar.gz")
+                self.edit_archive(lambda entries: entries.pop("cowgol-cpm-wasm-inputs/" + notice))
+                with self.assertRaisesRegex(ValueError, "incomplete or unexpected payload file set"):
+                    VERIFY.verify(self.bundle, allow_dirty=True)
+                shutil.copyfile(self.original / notice, self.bundle / notice)
+
+    def test_prepared_notice_is_required_even_when_binary_package_keeps_it(self):
+        notice = "NOTICE.zmac"
+        self.manifest["generatedInputs"] = [item for item in self.manifest["generatedInputs"]
+                                             if item["path"] != notice]
+        self.edit_archive(lambda entries: entries.pop("cowgol-cpm-wasm-inputs/" + notice))
+        with self.assertRaisesRegex(ValueError, "prepared source set is incomplete"):
+            VERIFY.verify(self.bundle, allow_dirty=True)
+
+    def test_notice_must_match_its_prepared_copy_after_resigning_payload(self):
+        path = self.bundle / "NOTICE.zmac"
+        path.write_text("Replacement notice that omits the original evidence.\n")
+        self.update_record(self.manifest["files"], path.name, path.read_bytes())
+        self.save_manifest()
+        with self.assertRaisesRegex(ValueError, "prepared source differs from packaged payload: NOTICE.zmac"):
+            VERIFY.verify(self.bundle, allow_dirty=True)
+
+    def test_notice_cannot_be_replaced_in_both_copies_after_resigning_all_hashes(self):
+        for notice in ("COPYING.zmac", "NOTICE.zmac", "COPYING.zmac-CC0", "COPYING.bison"):
+            with self.subTest(notice=notice):
+                self.manifest = json.loads((self.original / "manifest.json").read_text())
+                altered = b"Replacement notice that erases the original grant and evidence.\n"
+                (self.bundle / notice).write_bytes(altered)
+                self.update_record(self.manifest["files"], notice, altered)
+                self.update_record(self.manifest["generatedInputs"], notice, altered)
+                shutil.copyfile(self.original / "sources.tar.gz", self.bundle / "sources.tar.gz")
+                self.edit_archive(lambda entries: entries.__setitem__(
+                    "cowgol-cpm-wasm-inputs/" + notice, altered))
+                with self.assertRaisesRegex(ValueError, "required notice differs from trusted source: " + notice):
+                    VERIFY.verify(self.bundle, expected_commit=self.manifest["sourceCommit"], allow_dirty=True)
+                shutil.copyfile(self.original / notice, self.bundle / notice)
+
 
 if __name__ == "__main__":
     unittest.main()
