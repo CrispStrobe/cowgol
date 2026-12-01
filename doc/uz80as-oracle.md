@@ -22,6 +22,7 @@ python3 scripts/compile.py src/cowasm/arch8080.cow -o .obj/a04b-cowasm8080
 python3 scripts/compile.py src/cowasm/archz80.cow -o .obj/a04b-cowasmz80
 python3 tests/assembler-oracles/test_uz80as_builder.py -v
 python3 tests/assembler-oracles/test_uz80as_harness.py -v
+python3 tests/assembler-oracles/test_uz80as_inventory.py -v
 python3 tests/assembler-oracles/qualify_uz80as.py \
   --uz80as-package .obj/uz80as-oracle \
   --owned-8080 .obj/a04b-cowasm8080 --owned-z80 .obj/a04b-cowasmz80 \
@@ -114,3 +115,45 @@ separate diagnostic inventory retains those limits. Application adoption,
 WASM provider qualification, historical relocatable objects and dependency
 distribution retain the later A04/A03/D03 gates in the
 [roadmap](wasm-portability-roadmap.md#a04).
+
+## Separate public emitted-source inventory
+
+[inventory_uz80as.py](../tests/assembler-oracles/inventory_uz80as.py) generates
+47 Intel 8080 and 49 Z80 public programs, then includes the unchanged Z80
+BIOS. It reuses the exact retained A03 portable compiler package from producer
+`a56c9ee3f8900d46adbe5abdb56e2fb603242384`; the package ZIP SHA-256 is
+`25c8e0a26cb10b2b0b33d34337251bc88b9028c71c19108fc847b403a2af4ba4`.
+The existing inventory verifier checks that archive and all 31 package
+payloads before use. This does not rebuild the compiler package or execute
+new CP/M guests.
+
+```sh
+python3 tests/assembler-oracles/inventory_uz80as.py \
+  --package PATH/TO/RETAINED-A03-PACKAGE.zip \
+  --owned-8080 .obj/a04b-cowasm8080 --owned-z80 .obj/a04b-cowasmz80 \
+  --uz80as-package .obj/uz80as-oracle \
+  --extract-dir .obj/a04b-retained-package \
+  --output-dir .obj/uz80as-public-inventory
+```
+
+Each original assembly input is attempted unchanged with both tools. A
+separate reference attempt uses only this cohort's explicit directive/EOF
+profile: dotted ORG/END/DB/DEFB/DW/DEFW/EQU, zero-filled storage, terminal
+CP/M EOF removal, LF framing, and non-emitting layout exports. The original
+bytes and every changed line are retained. The profile does not change
+instructions, register aliases, relative branches, expressions, labels,
+string quoting or unsupported DWORD directives.
+
+All owned images must have valid raw layout; the 96 program images must
+match the retained package's bytes. Reference matches require their actual
+whole-image bytes and origin to agree. Program derivatives also require
+exported TOP/WS/LOMEM, decoded startup SP and validated stack/workspace
+bounds. A rejection remains a rejection even if its derivative succeeds.
+Every process has a finite deadline, and prior result paths are refused.
+
+The inventory records successful byte comparisons, diagnosed source
+rejections, byte/layout disagreements and infrastructure failures separately.
+Its completion status means the requested observations were recorded, not
+that the reference is a production provider. Compiler-generated evidence
+and a raw private-corpus survey must retain their own input, producer and
+execution scopes rather than borrowing the reviewed fixture results.

@@ -140,6 +140,8 @@ jobs:
             2>&1 | tee .obj/uz80as-builder-tests.log
           python3 tests/assembler-oracles/test_uz80as_harness.py -v \
             2>&1 | tee .obj/uz80as-harness-tests.log
+          python3 tests/assembler-oracles/test_uz80as_inventory.py -v \
+            2>&1 | tee .obj/uz80as-inventory-tests.log
       - name: Compare reviewed legal encodings and explicit dialect limits
         shell: bash
         run: |
@@ -167,5 +169,6 @@ jobs:
             .obj/a04b-owned-z80-build.log
             .obj/uz80as-builder-tests.log
             .obj/uz80as-harness-tests.log
+            .obj/uz80as-inventory-tests.log
             .obj/uz80as-qualification.log
           if-no-files-found: error
