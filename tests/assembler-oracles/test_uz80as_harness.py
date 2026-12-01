@@ -151,6 +151,15 @@ class HarnessTests(unittest.TestCase):
         self.assertFalse(result["passed"])
         self.assertIn("unexpected reference diagnostic despite zero exit", result["problems"])
 
+    def test_declared_warning_must_match_exactly(self):
+        case = self.case()
+        warning = "uz80as: warning: no .END statement in the source\n"
+        case["expected_reference_stderr"] = warning
+        good = U.assemble_case(case, "reference", self.fake_positive(stderr=warning), self.root / "good", 2)
+        self.assertTrue(good["passed"], good["problems"])
+        bad = U.assemble_case(case, "reference", self.fake_positive(stderr=warning + "uz80as: warning: other .END failure\n"), self.root / "bad", 2)
+        self.assertFalse(bad["passed"])
+
     def test_actual_reference_command_pins_cpu_and_fill(self):
         fake = self.fake_positive(extra="Path('argv.json').write_text(__import__('json').dumps(sys.argv[1:]))\n")
         result = U.assemble_case(self.case(), "reference", fake, self.root / "run", 2)

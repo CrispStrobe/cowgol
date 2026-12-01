@@ -165,11 +165,10 @@ def assemble_case(case, kind, binary, work, timeout):
             else:
                 symbols = reference_evidence(work, source, case.get("expected_origin", 0x100))
                 stderr = (work / "stderr.log").read_text(errors="replace")
-                # Only this explicit no-END witness permits the documented
-                # warning. Other I/O/parser diagnostics invalidate success,
+                # Only exact fixture-declared warnings are permitted.
+                # Other I/O/parser diagnostics invalidate success,
                 # including uz80as's observed write errors with exit zero.
-                if stderr and not (case.get("allow_no_end_warning") and
-                                   all("warning:" in line and ".END" in line for line in stderr.splitlines())):
+                if stderr != case.get("expected_reference_stderr", ""):
                     problems.append("unexpected reference diagnostic despite zero exit")
             result["observedSymbols"] = symbols
             for name, expected in case.get("expected_symbols", {}).items():

@@ -151,18 +151,43 @@ def cases():
         add(intel_case("characterize-" + name, [E(source)], category="characterization",
                        owned_status="reject", reference_status="success", reference_hex=reference_hex,
                        rationale="The independently out-of-range operand is rejected by Cowgol; uz80as truncation is retained as a semantic difference, never a legal comparison."))
+    shifts = intel_case("shifts-bitwise-current-address", [
+        E("dw 1 shl 7,255 xor 15,0 or 42,255 and 15", bytes.fromhex("8000f0002a000f00")),
+        E("dw $-100h", [8, 0]),
+    ], reference_entries=[E("dw 1<<7,255^15,0|42,255&15"), E("dw $-100h")],
+        category="expression", translation_rules=["Spell these four reviewed bitwise operators as <<, ^, | and &; each expression has just one operator."],
+        rationale="Independent values are 128,240,42,15 and the four preceding words put the current-address difference at 8.")
+    add(shifts)
 
     z80 = Z.cases()
     selected_layout = {"relative-current-address", "jr-forward-positive-127", "jr-backward-negative-128",
                        "djnz-both-short-boundaries", "jr-forward-promotion-all-conditions",
                        "jr-backward-promotion", "jr-cascading-fixed-point", "bios-origin-span",
                        "cpm-layout-symbols", "expression-forward-equates", "physical-eof-without-newline",
-                       "dialect-emitter-stack-pair-aliases", "dialect-cpm-eof"}
+                       "dialect-emitter-stack-pair-aliases", "dialect-cpm-eof", "dialect-label-columns-and-case"}
     for case in z80:
         if case["category"] == "encoding" or case["id"] in selected_layout:
             add(adapt(case, "z80"))
             if case["id"] == "physical-eof-without-newline":
-                result[-1]["allow_no_end_warning"] = True
+                result[-1]["expected_reference_stderr"] = "uz80as: warning: no .END statement in the source\n"
+    set_case = adapt(next(c for c in z80 if c["id"] == "dialect-set-assignment"), "z80")
+    set_case["expected_reference_stderr"] = "program.asm:3: warning: duplicate label (counter)\nprogram.asm:5: warning: duplicate label (counter)\n"
+    set_case["rationale"] = "The explicit mutable-assignment derivative emits 1,2 then CB C7; uz80as reports two separately expected duplicate-label warnings. The SET 0,A instruction is unchanged."
+    add(set_case)
+    conditional = adapt(next(c for c in z80 if c["id"] == "conditional-nesting"), "z80")
+    conditional["reference_source"] = re.sub(r"(?m)^\s*(if|else|endif)\b", lambda m: "#" + m[1], conditional["reference_source"])
+    conditional["translation_rules"].append("These fixed nested IF/ELSE/ENDIF directives use uz80as #IF/#ELSE/#ENDIF; both conditions are independently known constants.")
+    add(conditional)
+    gap = adapt(next(c for c in z80 if c["id"] == "origin-gap-layout"), "z80", use_reference=False)
+    gap["translation_rules"] = ["Use dotted directives only; the original second ORG remains 0104h, with the explicit -f 00 raw gap fill."]
+    gap["rationale"] = "The original origin transition leaves exactly three raw zero-fill bytes between 01 and 02 at 0100h and 0104h."
+    add(gap)
+    forward = adapt(next(c for c in z80 if c["id"] == "expression-forward-equates"), "z80", use_reference=False)
+    forward["id"] += "-original-chain"
+    forward["category"], forward["reference_status"] = "characterization", "reject"
+    forward["translation_rules"] = ["Use dotted directives but retain the original forward-equate chain unchanged."]
+    forward["rationale"] = "Cowgol resolves the acyclic chain to 42; uz80as requires each .EQU operand in its first pass and diagnoses undefined beta/gamma."
+    add(forward)
     add(adapt(Z._case("jp-dialect-ambiguity", [E("jp 1234h", [0xc3, 0x34, 0x12])],
                       rationale="Explicit Z80 selection makes JP unconditional C3, distinct from Intel positive-condition F2."), "z80"))
     for identifier in ("jr-forward-promotion-all-conditions", "jr-backward-promotion", "jr-cascading-fixed-point"):
@@ -193,6 +218,7 @@ def cases():
         "z80-reject-invalid-load-pair": "undefined label (hl)",
         "z80-reject-fake-pair-copy": "undefined label (de)",
         "z80-reject-undefined-label": "undefined label (missing)",
+        "z80-expression-forward-equates-original-chain": "undefined label (beta)",
     }
     for case in result:
         if case["reference_status"] == "reject":

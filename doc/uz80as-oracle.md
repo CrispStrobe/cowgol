@@ -56,13 +56,13 @@ diagnostics, actual outputs, symbols, exit status, finite deadline and exact
 tool identities. It checks bytes against independently specified ISA/layout
 facts, raw image origin against the listing, and selected layout symbols.
 
-The reviewed cohort currently contains 81 expectations:
+The reviewed cohort currently contains 87 expectations:
 
 | Kind | Cases | Meaning |
 | --- | ---: | --- |
-| Strict byte comparisons | 56 | Both tools produce the independently specified bytes and valid scoped layout evidence |
+| Strict byte comparisons | 61 | Both tools produce the independently specified bytes and valid scoped layout evidence |
 | Shared rejection controls | 13 | Both tools diagnose the intended invalid input; a crash, warning or unrelated error is insufficient |
-| Characterizations | 11 | Explicitly different acceptance, expression or layout behavior is retained separately |
+| Characterizations | 12 | Explicitly different acceptance, expression or layout behavior is retained separately |
 | Unsupported DWORD witness | 1 | Cowgol's independently specified 32-bit bytes remain required; uz80as cannot supply that comparison |
 
 Intel register/pair matrices, immediates, memory, stack, accumulator, control
@@ -94,6 +94,12 @@ checks from simply copying the owned output.
   explicit independently calculated addresses, with original unexpanded
   forms retained as separate rejection controls. DJNZ cannot be substituted
   with JP without changing semantics.
+- Shift/bitwise operator spellings, constant conditional directives, string
+  quotes, label columns/case, forward equates and repeated SET assignments
+  have explicit witnesses. The SET derivative emits the expected bytes with
+  two precisely declared duplicate-label warnings; other diagnostics fail
+  that comparison. The unmodified forward-equate chain is a separate
+  uz80as rejection, distinct from its independently resolved derivative.
 - The unknown bare name `rim` is an implicit label in Cowgol's grammar and
   emits no bytes. The external Intel parser rejects it. This observation
   does not establish support for the 8085 RIM instruction.
