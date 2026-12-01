@@ -886,6 +886,23 @@ Repair the reference's malformed/misleading license-file links under D03.
 
 ### L03
 
+**Execution status (1 December 2026): bounded L03a implementation saved in
+[PR #44](https://github.com/CrispStrobe/cowgol/pull/44), source `d835a547`,
+tree `b43f9540`.** It separates the two actual 68000 hosts from the unused
+SoftFloat/FPU/PMMU source closure while preserving the complete `lx68kemu`
+68040 configuration. A clean local run passes five focused methods,
+including actual builds with those sources absent, twelve checked 68000
+program cases across three library profiles, a real 68040 floating-point
+calculation, both host loaders and seven incompatible-profile controls.
+The three retained full-profile objects are byte-identical to their
+pre-change builds on the qualified local C compiler. See the
+[implementation guide](musashi-68000.md) and
+[continuation report](../reports/l03-musashi-20261201/README.md).
+Six actual hosted jobs in four workflows, their artifacts and exact-tree
+integration remain required. Preserve the active A04b/A03 integration order
+before changing main. The complete FPU disposition and wider D03 source/
+distribution packages remain separate; this increment is not full L03.
+
 **Separate 68000 CPU support from the legacy SoftFloat/FPU closure.**
 Owner: Cowgol Musashi build and 68k host adapters.
 Dependencies: none for dependency analysis; D03 for changed packages.

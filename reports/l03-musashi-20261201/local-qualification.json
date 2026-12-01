@@ -1,0 +1,648 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "d835a5478a81dd07cfb157f1e59058170dfd0c93",
+  "sourceTree": "b43f954011af775b7b25dd62d490eeb2c108ba5b",
+  "trackedChanges": [],
+  "testSources": {
+    "tests/test_musashi.py": "b61e5df48c962a71f4301fddd2f05739b29d8f91a92b409eda4e21d409dc3fd2",
+    "tests/musashi_cpu.c": "f432c2471e43c018affa2d8e09a7a5757fb6222bca803fbc19ec15807d56d9f1"
+  },
+  "omittedFrom68000Sources": [
+    "third_party/musashi/softfloat",
+    "third_party/musashi/m68kfpu.c",
+    "third_party/musashi/m68kmmu.h"
+  ],
+  "commands": [
+    {
+      "name": "68000-graph",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "build/ab.py",
+        "-o",
+        ".obj",
+        "build.py",
+        "-D",
+        "OSX=no",
+        "-D",
+        "CC=cc",
+        "-D",
+        "CXX=c++",
+        "-D",
+        "AR=ar",
+        "-D",
+        "CFLAGS=-g -O0",
+        "-D",
+        "CXXFLAGS=-g -O0",
+        "-D",
+        "LDFLAGS=",
+        "-D",
+        "PYTHON=/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-D",
+        "CP=cp",
+        "-D",
+        "EXT="
+      ],
+      "exitStatus": 0,
+      "expectedExitStatus": 0,
+      "passed": true
+    },
+    {
+      "name": "68000-build",
+      "argv": [
+        "ninja",
+        "-f",
+        ".obj/build.ninja",
+        "-j2",
+        "+all"
+      ],
+      "exitStatus": 0,
+      "expectedExitStatus": 0,
+      "passed": true
+    },
+    {
+      "name": "full-graph",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "build/ab.py",
+        "-o",
+        ".obj",
+        "build.py",
+        "-D",
+        "OSX=no",
+        "-D",
+        "CC=cc",
+        "-D",
+        "CXX=c++",
+        "-D",
+        "AR=ar",
+        "-D",
+        "CFLAGS=-g -O0",
+        "-D",
+        "CXXFLAGS=-g -O0",
+        "-D",
+        "LDFLAGS=",
+        "-D",
+        "PYTHON=/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-D",
+        "CP=cp",
+        "-D",
+        "EXT="
+      ],
+      "exitStatus": 0,
+      "expectedExitStatus": 0,
+      "passed": true
+    },
+    {
+      "name": "full-build",
+      "argv": [
+        "ninja",
+        "-f",
+        ".obj/build.ninja",
+        "-j2",
+        "+all"
+      ],
+      "exitStatus": 0,
+      "expectedExitStatus": 0,
+      "passed": true
+    },
+    {
+      "name": "compiler-version",
+      "argv": [
+        "cc",
+        "--version"
+      ],
+      "exitStatus": 0,
+      "expectedExitStatus": 0,
+      "passed": true
+    },
+    {
+      "name": "ninja-version",
+      "argv": [
+        "ninja",
+        "--version"
+      ],
+      "exitStatus": 0,
+      "expectedExitStatus": 0,
+      "passed": true
+    },
+    {
+      "name": "amigacpmemu-harness-build",
+      "argv": [
+        "cc",
+        "-std=c99",
+        "-g",
+        "-O0",
+        "-I/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/third_party/musashi",
+        "-I/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/tools/amigacpmemu",
+        "/workspace/scratch/9a063e2bc436/cowgol/tests/musashi_cpu.c",
+        "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/.obj/tools/amigacpmemu/+musashi_lib/musashi.a",
+        "-o",
+        "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/amigacpmemu-cpu-test",
+        "-lm"
+      ],
+      "exitStatus": 0,
+      "expectedExitStatus": 0,
+      "passed": true
+    },
+    {
+      "name": "amigacpmemu-cpu-execution",
+      "argv": [
+        "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/amigacpmemu-cpu-test",
+        "cpu"
+      ],
+      "exitStatus": 0,
+      "expectedExitStatus": 0,
+      "passed": true
+    },
+    {
+      "name": "ataritosemu-harness-build",
+      "argv": [
+        "cc",
+        "-std=c99",
+        "-g",
+        "-O0",
+        "-I/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/third_party/musashi",
+        "-I/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/tools/ataritosemu",
+        "/workspace/scratch/9a063e2bc436/cowgol/tests/musashi_cpu.c",
+        "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/.obj/tools/ataritosemu/+musashi_lib/musashi.a",
+        "-o",
+        "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/ataritosemu-cpu-test",
+        "-lm"
+      ],
+      "exitStatus": 0,
+      "expectedExitStatus": 0,
+      "passed": true
+    },
+    {
+      "name": "ataritosemu-cpu-execution",
+      "argv": [
+        "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/ataritosemu-cpu-test",
+        "cpu"
+      ],
+      "exitStatus": 0,
+      "expectedExitStatus": 0,
+      "passed": true
+    },
+    {
+      "name": "lx68kemu-harness-build",
+      "argv": [
+        "cc",
+        "-std=c99",
+        "-g",
+        "-O0",
+        "-I/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/third_party/musashi",
+        "-I/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/tools/lx68kemu",
+        "/workspace/scratch/9a063e2bc436/cowgol/tests/musashi_cpu.c",
+        "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/.obj/tools/lx68kemu/+musashi_lib/musashi.a",
+        "-o",
+        "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/lx68kemu-cpu-test",
+        "-lm"
+      ],
+      "exitStatus": 0,
+      "expectedExitStatus": 0,
+      "passed": true
+    },
+    {
+      "name": "lx68kemu-cpu-execution",
+      "argv": [
+        "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/lx68kemu-cpu-test",
+        "cpu"
+      ],
+      "exitStatus": 0,
+      "expectedExitStatus": 0,
+      "passed": true
+    },
+    {
+      "name": "amigacpmemu-loader",
+      "argv": [
+        "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/bin/amigacpmemu",
+        "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/amigacpmemu.prg"
+      ],
+      "exitStatus": 0,
+      "expectedExitStatus": 0,
+      "passed": true
+    },
+    {
+      "name": "amigacpmemu-bad-magic",
+      "argv": [
+        "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/bin/amigacpmemu",
+        "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/amigacpmemu-bad-magic.prg"
+      ],
+      "exitStatus": 1,
+      "expectedExitStatus": 1,
+      "passed": true
+    },
+    {
+      "name": "ataritosemu-loader",
+      "argv": [
+        "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/bin/ataritosemu",
+        "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/ataritosemu.prg"
+      ],
+      "exitStatus": 0,
+      "expectedExitStatus": 0,
+      "passed": true
+    },
+    {
+      "name": "ataritosemu-bad-magic",
+      "argv": [
+        "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/bin/ataritosemu",
+        "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/ataritosemu-bad-magic.prg"
+      ],
+      "exitStatus": 1,
+      "expectedExitStatus": 1,
+      "passed": true
+    },
+    {
+      "name": "reject-010",
+      "argv": [
+        "cc",
+        "-E",
+        "-x",
+        "c",
+        "-DM68K_68000_ONLY=1",
+        "-I/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/invalid-config",
+        "-I/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/third_party/musashi",
+        "-"
+      ],
+      "exitStatus": 1,
+      "expectedExitStatus": null,
+      "passed": true
+    },
+    {
+      "name": "reject-EC020",
+      "argv": [
+        "cc",
+        "-E",
+        "-x",
+        "c",
+        "-DM68K_68000_ONLY=1",
+        "-I/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/invalid-config",
+        "-I/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/third_party/musashi",
+        "-"
+      ],
+      "exitStatus": 1,
+      "expectedExitStatus": null,
+      "passed": true
+    },
+    {
+      "name": "reject-020",
+      "argv": [
+        "cc",
+        "-E",
+        "-x",
+        "c",
+        "-DM68K_68000_ONLY=1",
+        "-I/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/invalid-config",
+        "-I/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/third_party/musashi",
+        "-"
+      ],
+      "exitStatus": 1,
+      "expectedExitStatus": null,
+      "passed": true
+    },
+    {
+      "name": "reject-030",
+      "argv": [
+        "cc",
+        "-E",
+        "-x",
+        "c",
+        "-DM68K_68000_ONLY=1",
+        "-I/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/invalid-config",
+        "-I/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/third_party/musashi",
+        "-"
+      ],
+      "exitStatus": 1,
+      "expectedExitStatus": null,
+      "passed": true
+    },
+    {
+      "name": "reject-040",
+      "argv": [
+        "cc",
+        "-E",
+        "-x",
+        "c",
+        "-DM68K_68000_ONLY=1",
+        "-I/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/invalid-config",
+        "-I/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/third_party/musashi",
+        "-"
+      ],
+      "exitStatus": 1,
+      "expectedExitStatus": null,
+      "passed": true
+    },
+    {
+      "name": "reject-PMMU",
+      "argv": [
+        "cc",
+        "-E",
+        "-x",
+        "c",
+        "-DM68K_68000_ONLY=1",
+        "-I/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/invalid-config",
+        "-I/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/third_party/musashi",
+        "-"
+      ],
+      "exitStatus": 1,
+      "expectedExitStatus": null,
+      "passed": true
+    },
+    {
+      "name": "reject-invalid-profile",
+      "argv": [
+        "cc",
+        "-E",
+        "-x",
+        "c",
+        "-DM68K_68000_ONLY=2",
+        "-I/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/invalid-config",
+        "-I/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/third_party/musashi",
+        "-"
+      ],
+      "exitStatus": 1,
+      "expectedExitStatus": null,
+      "passed": true
+    },
+    {
+      "name": "amigacpmemu-symbols",
+      "argv": [
+        "nm",
+        "-a",
+        "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/bin/amigacpmemu"
+      ],
+      "exitStatus": 0,
+      "expectedExitStatus": 0,
+      "passed": true
+    },
+    {
+      "name": "ataritosemu-symbols",
+      "argv": [
+        "nm",
+        "-a",
+        "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/bin/ataritosemu"
+      ],
+      "exitStatus": 0,
+      "expectedExitStatus": 0,
+      "passed": true
+    },
+    {
+      "name": "lx68k-symbols",
+      "argv": [
+        "nm",
+        "-a",
+        "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/bin/lx68kemu"
+      ],
+      "exitStatus": 0,
+      "expectedExitStatus": 0,
+      "passed": true
+    },
+    {
+      "name": "lx68kemu-harness-build",
+      "argv": [
+        "cc",
+        "-std=c99",
+        "-g",
+        "-O0",
+        "-I/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/third_party/musashi",
+        "-I/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/tools/lx68kemu",
+        "/workspace/scratch/9a063e2bc436/cowgol/tests/musashi_cpu.c",
+        "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/.obj/tools/lx68kemu/+musashi_lib/musashi.a",
+        "-o",
+        "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/lx68kemu-cpu-test",
+        "-lm"
+      ],
+      "exitStatus": 0,
+      "expectedExitStatus": 0,
+      "passed": true
+    },
+    {
+      "name": "lx68k-fpu-execution",
+      "argv": [
+        "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/lx68kemu-cpu-test",
+        "fpu"
+      ],
+      "exitStatus": 0,
+      "expectedExitStatus": 0,
+      "passed": true
+    }
+  ],
+  "checks": {
+    "68000Execution": {
+      "passed": true,
+      "profiles": 3,
+      "casesPerProfile": 4,
+      "result": {
+        "schemaVersion": 1,
+        "mode": "cpu",
+        "cpu": "68000",
+        "cases": 4,
+        "resetChecks": 4,
+        "instructions": 35,
+        "arithmetic": {
+          "byteResult": 128,
+          "wordResult": 65535,
+          "ccr": 25
+        },
+        "flow": {
+          "result": 305419901,
+          "memory": 305419896,
+          "loopIterations": 3
+        },
+        "trap": {
+          "handlerExecutions": 1,
+          "result": 43
+        },
+        "lineF": {
+          "handlerExecutions": 1,
+          "result": 42
+        },
+        "completed": true
+      }
+    },
+    "hostLoaders": {
+      "amigacpmemu": {
+        "passed": true,
+        "imageSha256": "fd7682a597a9e8c6cd8053a99d3ddec4723fc1b1442555e3f3eee70154eda40b",
+        "stdout": "M\n",
+        "exitStatus": 0,
+        "badMagicRejected": true
+      },
+      "ataritosemu": {
+        "passed": true,
+        "imageSha256": "6bc378ec5ce0425eeea194d7b54643b998068909ab51ea9fb02481c3926c24f8",
+        "stdout": "M68K\n",
+        "exitStatus": 0,
+        "badMagicRejected": true
+      }
+    },
+    "invalidProfiles": {
+      "passed": true,
+      "laterCpuOrPmmuControls": 6,
+      "invalidProfileControl": true
+    },
+    "sourceAndLinkedClosure": {
+      "passed": true,
+      "68000Hosts": [
+        "amigacpmemu",
+        "ataritosemu"
+      ],
+      "fullFpuControl": "lx68kemu"
+    },
+    "68040FpuExecution": {
+      "passed": true,
+      "result": {
+        "schemaVersion": 1,
+        "mode": "fpu",
+        "cpu": "68040",
+        "cases": 1,
+        "resetChecks": 1,
+        "instructions": 9,
+        "integerResult": 42,
+        "singleBits": 1109917696,
+        "memoryResult": 42,
+        "completed": true
+      }
+    }
+  },
+  "sourceInputs": {
+    "68000": {
+      "build/_manifest.py": "9078f4c98c9237b093eea2e63d3e6ba234b18e4633b8e23d5f23fc5b3b9a4bf3",
+      "build/_objectify.py": "5f8f302ee9d94db6c786f5c90ac7e0027e5f408db2d5164afe95896e78109c07",
+      "build/_sandbox.py": "0fef59e7abe9330e89b3c9ce3c4a9b7937df0a741158d3abe6315c088856e3fa",
+      "build/ab.mk": "cf4452eb776fdb68aea7bfe4ec542da6ae2a806fb088cc14b4e758b1cad6d017",
+      "build/ab.ninja": "d229abfe2af042c11736e8fef7054c5432eec0ff230319edc1d0c59b1fc6a03f",
+      "build/ab.py": "2270164e6c62dd1fed28f48b9ed2c88b60d2259b6f464101fa5a8665224d2932",
+      "build/brickwright.mk": "91d9ba16ff8cbd8779436341f414c1cff203430e56672e083d1eb1d185addca1",
+      "build/c.py": "05eaf1115fcc065983749cc15b29cf199de34530344dcb00a4ec17a605cc3ab4",
+      "build/gpp.py": "da150b741f67607fd68400cf59935707fc71da55f89ab968c36ea4da7505fe88",
+      "build/nasm.py": "3d6054cf803d48996175bd35825c8a5acf1b37569db11e2982503021d7c1bb1e",
+      "build/pkg.py": "0e7d13f29999f98e20e9a4ffdcd45b06cf8f01d8f805da879909dc369b861323",
+      "build/tass64.py": "38554ab2df444ba979ac3bd0b58e420f228d60e99d2838d779f7efea9970c38d",
+      "build/toolchain.py": "15a49ca865bcdb1dcb7707c544c46ba0b510d8bc73126dd479744167573a4a00",
+      "build/utils.py": "8a7191891c3de5c8eb3acb74f29f03c4015f5bedd9d3d249cc1f560a4df150bb",
+      "build/yacc.py": "c41f6dd88b844dd0f13c944d122dd5fc593027509bf131103d08ad15f90e344c",
+      "build/zip.py": "b7976f9f80d1f2c37ca22ef73c5a3c03269ffbba9ad3262417c12b78ff098b8a",
+      "third_party/musashi/.gitignore": "f3ab9b5f9e4bd0e89ec00c606944ee0ebf18e2517d63ffc8c64fc415e0b1b966",
+      "third_party/musashi/Makefile": "cfdf469413d68a65ce33307d471fba7ef1e291a98a1b54ea8250579baabc0cbd",
+      "third_party/musashi/UPLOAD.md": "f3cdd5112b7dcfaa75832baeb005818b9664419117c7ed62fd4f24296d2d4234",
+      "third_party/musashi/build.py": "6c87b55a48631d2e3b0bf1c973a1939890b7d091df3a1c645f6a061deb362bbe",
+      "third_party/musashi/example/Makefile": "f4acd27ffa92a9b9f20b10e7656928d8a790d3d8010922fc3f61f55ce601d2c8",
+      "third_party/musashi/example/example.txt": "73774608fed566d06f38e856da83c2e811602f6d188c5dc93ad219588aa423d2",
+      "third_party/musashi/example/m68k.h": "2d0776c2311af7ecfabff3857b4309c22df2a15c6d990e2a38b3d775a592cca8",
+      "third_party/musashi/example/m68k_in.c": "10859cc5bfc6866e684c4dcec6a57df3743d2d6f681f4834ad500914d55ae1a7",
+      "third_party/musashi/example/m68kconf.h": "149dbe13fcc9a749b2481c37ebc233284ff1cfb0a817b367fbe595cb385043d7",
+      "third_party/musashi/example/m68kcpu.c": "a90e6575db26f35f4d796d7f0c35521fde77fd7bff54b2fa0453ca9887a17cfe",
+      "third_party/musashi/example/m68kcpu.h": "26ad49df42b79c85e956f231a9e267745d51488145ad858dc946cb4df99e42cc",
+      "third_party/musashi/example/m68kdasm.c": "4226a5efd2fe68a1e3f4ff1e0db56ebd9fc288d4ba2dc45dfcac6ef79be8ab55",
+      "third_party/musashi/example/m68kfpu.c": "98b1103f30f94cec69a7a7623abd876524baaa47b97952b7e4186cc548744c07",
+      "third_party/musashi/example/m68kmake.c": "1a70ce296de34e9090ba95956f11b6266fe6c1da6a9c9a8777deb1a3bf205e09",
+      "third_party/musashi/example/m68kmmu.h": "9ad4387f697419a77e61d056f3a6c7d309e505776dc6151018057ae2404b84ee",
+      "third_party/musashi/example/osd.h": "f0a4a28b015766d0a4c6e181196d3afb7d037536750a13ab721b950681212516",
+      "third_party/musashi/example/osd_dos.c": "c86a134e362b13ae1051e1b1951cf4fff5fe58186be688beb590e8f8348a33df",
+      "third_party/musashi/example/osd_linux.c": "4a8197fe9d9435a6d42fc9ef6009ce7332d21d5375c063328dfd07590de85613",
+      "third_party/musashi/example/program.bin": "95fd98fa2946b271781fb9e5790ea69a67df8eba6c1e4735d71d587a75b43b50",
+      "third_party/musashi/example/sim.c": "0ef008d78783447e4ae8066af42f4e02cee3914790fc3c64b47638223df81a84",
+      "third_party/musashi/example/sim.h": "9d41421cdf6ca39bbeda557e320491446b253f0d2ee879e8c0a892b8297152db",
+      "third_party/musashi/history.txt": "0831ee0020bc52399456d76a41c8a16edd0136719ee50eb4df4431d91571ed15",
+      "third_party/musashi/m68k.h": "2d0776c2311af7ecfabff3857b4309c22df2a15c6d990e2a38b3d775a592cca8",
+      "third_party/musashi/m68k_in.c": "10859cc5bfc6866e684c4dcec6a57df3743d2d6f681f4834ad500914d55ae1a7",
+      "third_party/musashi/m68kcpu.c": "a90e6575db26f35f4d796d7f0c35521fde77fd7bff54b2fa0453ca9887a17cfe",
+      "third_party/musashi/m68kcpu.h": "26ad49df42b79c85e956f231a9e267745d51488145ad858dc946cb4df99e42cc",
+      "third_party/musashi/m68kdasm.c": "4226a5efd2fe68a1e3f4ff1e0db56ebd9fc288d4ba2dc45dfcac6ef79be8ab55",
+      "third_party/musashi/m68kmake.c": "1a70ce296de34e9090ba95956f11b6266fe6c1da6a9c9a8777deb1a3bf205e09",
+      "third_party/musashi/readme.txt": "e777e9d5e36069676fa37daae6bb32a3e6ecb069d8f41a48fb9adcc06a0c5998",
+      "tools/amigacpmemu/bdos.c": "0a62ef0b956e536fad877996e43b749a70d553c0203c7ccc723b761c3767e344",
+      "tools/amigacpmemu/bios.c": "a05d53bc72b670486008fcca689210a533a32750cf9675ad0345064c64372b75",
+      "tools/amigacpmemu/build.py": "f3898813d475a191f2f9004132c2a3780c8b6246007f966640d9061247dfff24",
+      "tools/amigacpmemu/fileio.c": "48368c485adbbc891b58cc2805d2cf993152ed3bef16a187b4293dbb1b56c2cf",
+      "tools/amigacpmemu/fileio.h": "d34422de38bef95291ea085342ffe3b7a4a508fec2bc6be912226e4e87b8cd37",
+      "tools/amigacpmemu/m68kconf.h": "bc6979538dbd98d5112b255310086a9f1d23ee46335f7c2baf8f062d7fb225e1",
+      "tools/amigacpmemu/sim.c": "0a37378b41d8b9d14183d1daad6f186427b65c0ae712e66a48957920ee06308c",
+      "tools/amigacpmemu/sim.h": "b132aaecf878d48fdffa12570673edb4cbfb1fa65c1826e5c8889c417574ec7d",
+      "tools/amigacpmemu/xbios.c": "0fec34e4b333152fc022c9b6616162a44199091b70c30532b1943adc1b548aa4",
+      "tools/ataritosemu/build.py": "b377a07394102cee3188bbbdf6376e905114fa13e8bb62cff12cbecd96c7e26f",
+      "tools/ataritosemu/gemdos.c": "dd497881bc67e04af7e6ff7d17d525f8cc254c32d5f20fa7aaa48387d0752319",
+      "tools/ataritosemu/m68kconf.h": "bc6979538dbd98d5112b255310086a9f1d23ee46335f7c2baf8f062d7fb225e1",
+      "tools/ataritosemu/sim.c": "e34677200cad12e5036361efb5e31c2ff77076a3a3b98e16ce7dc7bc7d8b5301",
+      "tools/ataritosemu/sim.h": "e074b40c8b336390b4a061c2a7c87a16279377aed65290bf7345bf3d754fdd02"
+    },
+    "full": {
+      "build/_manifest.py": "9078f4c98c9237b093eea2e63d3e6ba234b18e4633b8e23d5f23fc5b3b9a4bf3",
+      "build/_objectify.py": "5f8f302ee9d94db6c786f5c90ac7e0027e5f408db2d5164afe95896e78109c07",
+      "build/_sandbox.py": "0fef59e7abe9330e89b3c9ce3c4a9b7937df0a741158d3abe6315c088856e3fa",
+      "build/ab.mk": "cf4452eb776fdb68aea7bfe4ec542da6ae2a806fb088cc14b4e758b1cad6d017",
+      "build/ab.ninja": "d229abfe2af042c11736e8fef7054c5432eec0ff230319edc1d0c59b1fc6a03f",
+      "build/ab.py": "2270164e6c62dd1fed28f48b9ed2c88b60d2259b6f464101fa5a8665224d2932",
+      "build/brickwright.mk": "91d9ba16ff8cbd8779436341f414c1cff203430e56672e083d1eb1d185addca1",
+      "build/c.py": "05eaf1115fcc065983749cc15b29cf199de34530344dcb00a4ec17a605cc3ab4",
+      "build/gpp.py": "da150b741f67607fd68400cf59935707fc71da55f89ab968c36ea4da7505fe88",
+      "build/nasm.py": "3d6054cf803d48996175bd35825c8a5acf1b37569db11e2982503021d7c1bb1e",
+      "build/pkg.py": "0e7d13f29999f98e20e9a4ffdcd45b06cf8f01d8f805da879909dc369b861323",
+      "build/tass64.py": "38554ab2df444ba979ac3bd0b58e420f228d60e99d2838d779f7efea9970c38d",
+      "build/toolchain.py": "15a49ca865bcdb1dcb7707c544c46ba0b510d8bc73126dd479744167573a4a00",
+      "build/utils.py": "8a7191891c3de5c8eb3acb74f29f03c4015f5bedd9d3d249cc1f560a4df150bb",
+      "build/yacc.py": "c41f6dd88b844dd0f13c944d122dd5fc593027509bf131103d08ad15f90e344c",
+      "build/zip.py": "b7976f9f80d1f2c37ca22ef73c5a3c03269ffbba9ad3262417c12b78ff098b8a",
+      "third_party/musashi/.gitignore": "f3ab9b5f9e4bd0e89ec00c606944ee0ebf18e2517d63ffc8c64fc415e0b1b966",
+      "third_party/musashi/Makefile": "cfdf469413d68a65ce33307d471fba7ef1e291a98a1b54ea8250579baabc0cbd",
+      "third_party/musashi/UPLOAD.md": "f3cdd5112b7dcfaa75832baeb005818b9664419117c7ed62fd4f24296d2d4234",
+      "third_party/musashi/build.py": "6c87b55a48631d2e3b0bf1c973a1939890b7d091df3a1c645f6a061deb362bbe",
+      "third_party/musashi/example/Makefile": "f4acd27ffa92a9b9f20b10e7656928d8a790d3d8010922fc3f61f55ce601d2c8",
+      "third_party/musashi/example/example.txt": "73774608fed566d06f38e856da83c2e811602f6d188c5dc93ad219588aa423d2",
+      "third_party/musashi/example/m68k.h": "2d0776c2311af7ecfabff3857b4309c22df2a15c6d990e2a38b3d775a592cca8",
+      "third_party/musashi/example/m68k_in.c": "10859cc5bfc6866e684c4dcec6a57df3743d2d6f681f4834ad500914d55ae1a7",
+      "third_party/musashi/example/m68kconf.h": "149dbe13fcc9a749b2481c37ebc233284ff1cfb0a817b367fbe595cb385043d7",
+      "third_party/musashi/example/m68kcpu.c": "a90e6575db26f35f4d796d7f0c35521fde77fd7bff54b2fa0453ca9887a17cfe",
+      "third_party/musashi/example/m68kcpu.h": "26ad49df42b79c85e956f231a9e267745d51488145ad858dc946cb4df99e42cc",
+      "third_party/musashi/example/m68kdasm.c": "4226a5efd2fe68a1e3f4ff1e0db56ebd9fc288d4ba2dc45dfcac6ef79be8ab55",
+      "third_party/musashi/example/m68kfpu.c": "98b1103f30f94cec69a7a7623abd876524baaa47b97952b7e4186cc548744c07",
+      "third_party/musashi/example/m68kmake.c": "1a70ce296de34e9090ba95956f11b6266fe6c1da6a9c9a8777deb1a3bf205e09",
+      "third_party/musashi/example/m68kmmu.h": "9ad4387f697419a77e61d056f3a6c7d309e505776dc6151018057ae2404b84ee",
+      "third_party/musashi/example/osd.h": "f0a4a28b015766d0a4c6e181196d3afb7d037536750a13ab721b950681212516",
+      "third_party/musashi/example/osd_dos.c": "c86a134e362b13ae1051e1b1951cf4fff5fe58186be688beb590e8f8348a33df",
+      "third_party/musashi/example/osd_linux.c": "4a8197fe9d9435a6d42fc9ef6009ce7332d21d5375c063328dfd07590de85613",
+      "third_party/musashi/example/program.bin": "95fd98fa2946b271781fb9e5790ea69a67df8eba6c1e4735d71d587a75b43b50",
+      "third_party/musashi/example/sim.c": "0ef008d78783447e4ae8066af42f4e02cee3914790fc3c64b47638223df81a84",
+      "third_party/musashi/example/sim.h": "9d41421cdf6ca39bbeda557e320491446b253f0d2ee879e8c0a892b8297152db",
+      "third_party/musashi/history.txt": "0831ee0020bc52399456d76a41c8a16edd0136719ee50eb4df4431d91571ed15",
+      "third_party/musashi/m68k.h": "2d0776c2311af7ecfabff3857b4309c22df2a15c6d990e2a38b3d775a592cca8",
+      "third_party/musashi/m68k_in.c": "10859cc5bfc6866e684c4dcec6a57df3743d2d6f681f4834ad500914d55ae1a7",
+      "third_party/musashi/m68kcpu.c": "a90e6575db26f35f4d796d7f0c35521fde77fd7bff54b2fa0453ca9887a17cfe",
+      "third_party/musashi/m68kcpu.h": "26ad49df42b79c85e956f231a9e267745d51488145ad858dc946cb4df99e42cc",
+      "third_party/musashi/m68kdasm.c": "4226a5efd2fe68a1e3f4ff1e0db56ebd9fc288d4ba2dc45dfcac6ef79be8ab55",
+      "third_party/musashi/m68kfpu.c": "98b1103f30f94cec69a7a7623abd876524baaa47b97952b7e4186cc548744c07",
+      "third_party/musashi/m68kmake.c": "1a70ce296de34e9090ba95956f11b6266fe6c1da6a9c9a8777deb1a3bf205e09",
+      "third_party/musashi/m68kmmu.h": "9ad4387f697419a77e61d056f3a6c7d309e505776dc6151018057ae2404b84ee",
+      "third_party/musashi/readme.txt": "e777e9d5e36069676fa37daae6bb32a3e6ecb069d8f41a48fb9adcc06a0c5998",
+      "third_party/musashi/softfloat/README.txt": "c71e555b87858bcbd6629ca2a1b181babaf8fe129172c15489a9eeeb56a6dc1f",
+      "third_party/musashi/softfloat/mamesf.h": "0060a07e2a2292bb98a79917a8ddd02ae3225173ce37d919eb7e76a8cc661aac",
+      "third_party/musashi/softfloat/milieu.h": "48da7850cbd2481c3d87f7bde42815d0e64d08a2772afb847b5f91d90afcf9be",
+      "third_party/musashi/softfloat/softfloat-macros": "003fd1da7dac65e74c3129af0a45a2fb238140d281ccf456b2f3d18ac633e840",
+      "third_party/musashi/softfloat/softfloat-specialize": "fd721242965459c91d3e27e76a5838816e257777072f7d3e2edc2fd59f26a6b0",
+      "third_party/musashi/softfloat/softfloat.c": "a9249098c1be64f346a20d72250be47e779764819afed2c6ecce7f8687476db6",
+      "third_party/musashi/softfloat/softfloat.h": "5cf048506ee233be66e1ec0ce7f15e0184e3758c14c41829a7f3ab0195f7b509",
+      "tools/lx68kemu/build.py": "e29836cf0e2d30f5bff7b8e10a4401a73304d37f7bf08a709d3238901a2e245e",
+      "tools/lx68kemu/m68kconf.h": "042b2d5a3a75f4e2a004c2e1c7030a09ab5a8960efc3348dd7eaab862271aed7",
+      "tools/lx68kemu/sim.c": "6cf84e2cc35fb24ddda7533fa0ded168e50b702d16f0e03945b0f06bcfd36337",
+      "tools/lx68kemu/sim.h": "154bec49728422b116c2a7fda6fc0a423e58d94c3c026dae27bdc53f7b450ef9"
+    }
+  },
+  "builds": {
+    "68000": {
+      "passed": true,
+      "graphSha256": "a479c40a0f54a29e825b64463eb990f62f7f30156e38eb09e921091c0ce1f44d",
+      "binaries": {
+        "amigacpmemu": "e3d288739ec4df359813474b35ca64432b151d8d762715b8869bc2b08faed882",
+        "ataritosemu": "76a52e921c044f63acc9aef6d0803c923e6438a15770920d08956a71a2d47419"
+      }
+    },
+    "full": {
+      "passed": true,
+      "graphSha256": "cb8d5dee85f718c7d085f776984f7cb30db0de084e8c533d5eab1574ff597f7d",
+      "binaries": {
+        "lx68kemu": "4689c3f957114ec2ceb70024da6b2730ba7e79340ea9a79a45078dbd74050e16"
+      }
+    }
+  }
+}

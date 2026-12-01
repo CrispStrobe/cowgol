@@ -1,0 +1,246 @@
+{
+  "pullRequest": {
+    "url": "https://github.com/CrispStrobe/cowgol/pull/44",
+    "number": 44,
+    "state": "open",
+    "merged": false,
+    "mergeable": true,
+    "draft": true,
+    "body": "## Why\n\nThe existing Amiga CP/M and Atari TOS hosts always select a 68000, but their builds require and link the full SoftFloat/FPU/PMMU closure. L03a makes those two hosts build and execute with that unused source physically absent, while retaining the complete 68040 implementation for lx68kemu.\n\n## Changes\n\n- Select an explicit 68000-only library profile in the two existing hosts; reject incompatible later-CPU/PMMU configurations at compile time.\n- Remove SoftFloat/FPU/MMU source dependencies and private FPU state only from that profile, retaining line-F exceptions and original notices.\n- Add actual isolated production-rule builds, linked-symbol checks, four independent CPU/exception witnesses on all three library profiles, real Amiga/TOS loader/console/exit witnesses, and a real 68040 floating-point calculation.\n- Add a dedicated Linux/Intel macOS workflow with source-bound receipts. Existing native compiler-generated Amiga/TOS and QEMU m68k regressions remain required through C/C++ CI.\n\n## Saved source\n\nImplementation checkpoint e057ccea; test/workflow/guide checkpoint d835a547. Published Git trees were independently fetched back and match the local staged trees. The branch starts from integrated main fac19bb8 and does not change A03/A04 implementation files or their pending heads.\n\n## Validation and integration gate\n\nAll five focused local test methods passed during development. Three full-profile objects (CPU, disassembler and generated opcode handlers) were independently compiled before/after and are byte-identical with cc -O0; the actual 68040 program computes 42 and its exact IEEE single representation. A clean published-source rerun and exact evidence are being retained separately.\n\nBefore integration, require both dedicated hosted jobs plus the routine build-linux and cgen-host jobs, inspect their actual results/artifacts, reconcile any newer main, and verify the resulting exact tree. Existing implementation order #42 then #39 and their evidence reconciliation is preserved; do not merge this independent branch into main while that would alter their already-running prospective trees.\n\nThis increment covers fixed native 68000 host builds. Cross-profile raw CPU contexts, general runtime model switching, wider D03 source/distribution packages, full 68040/FPU licensing disposition and portable/hardware qualification remain separate.",
+    "title": "L03a: isolate the 68000 hosts from the unused Musashi FPU dependency",
+    "base": "main",
+    "base_sha": "fac19bb8b3764a73710ee8bad70bc99a98dc995c",
+    "head": "work/l03-musashi-68000-20261201",
+    "head_sha": "d835a5478a81dd07cfb157f1e59058170dfd0c93",
+    "head_repo_id": 1475321133,
+    "head_repo_full_name": "CrispStrobe/cowgol",
+    "merge_commit_sha": "328fb41d827a580708be33590d8099665f5cda01",
+    "user": {
+      "login": "CrispStrobe",
+      "name": "CrispStrobe",
+      "email": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/154636388?v=4",
+      "id": 154636388
+    },
+    "requested_reviewers": null,
+    "requested_team_reviewers": null,
+    "diff": null,
+    "comments": null,
+    "created_at": "2026-12-01T21:49:32Z",
+    "updated_at": "2026-12-01T21:49:32Z",
+    "closed_at": null,
+    "merged_at": null,
+    "commits": 2,
+    "changed_files": 12,
+    "additions": 861,
+    "deletions": 41,
+    "display_url": "https://github.com/CrispStrobe/cowgol/pull/44",
+    "display_title": "L03a: isolate the 68000 hosts from the unused Musashi FPU dependency"
+  },
+  "workflowRuns": {
+    "workflow_runs": [
+      {
+        "id": 46753149009,
+        "name": "C/C++ CI",
+        "status": "queued",
+        "conclusion": null,
+        "run_number": 329,
+        "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46753149009/jobs",
+        "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46753149009/logs",
+        "workflow_id": 433514585
+      },
+      {
+        "id": 46753148967,
+        "name": "Musashi 68000 dependency isolation",
+        "status": "queued",
+        "conclusion": null,
+        "run_number": 1,
+        "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46753148967/jobs",
+        "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46753148967/logs",
+        "workflow_id": 437569444
+      },
+      {
+        "id": 46753148978,
+        "name": "Cowgol isolated core and bootstrap",
+        "status": "queued",
+        "conclusion": null,
+        "run_number": 49,
+        "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46753148978/jobs",
+        "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46753148978/logs",
+        "workflow_id": 436185721
+      },
+      {
+        "id": 46753148934,
+        "name": "Brickwright RV32 console",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_number": 296,
+        "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46753148934/jobs",
+        "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46753148934/logs",
+        "workflow_id": 433934443
+      },
+      {
+        "id": 46753148977,
+        "name": "Brickwright CP-M and DOS",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_number": 273,
+        "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46753148977/jobs",
+        "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46753148977/logs",
+        "workflow_id": 434006953
+      },
+      {
+        "id": 46753148946,
+        "name": "Brickwright RP2040 SRAM",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_number": 272,
+        "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46753148946/jobs",
+        "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46753148946/logs",
+        "workflow_id": 434008352
+      },
+      {
+        "id": 46753149020,
+        "name": "Brickwright C bridge",
+        "status": "queued",
+        "conclusion": null,
+        "run_number": 329,
+        "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46753149020/jobs",
+        "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46753149020/logs",
+        "workflow_id": 433514584
+      },
+      {
+        "id": 46753148952,
+        "name": "Brickwright target artifacts",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_number": 286,
+        "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46753148952/jobs",
+        "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46753148952/logs",
+        "workflow_id": 433934375
+      },
+      {
+        "id": 46753149013,
+        "name": "Brickwright embedded boards",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_number": 264,
+        "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46753149013/jobs",
+        "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46753149013/logs",
+        "workflow_id": 434026667
+      },
+      {
+        "id": 46753148939,
+        "name": "Brickwright 8051",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_number": 264,
+        "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46753148939/jobs",
+        "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46753148939/logs",
+        "workflow_id": 434026668
+      },
+      {
+        "id": 46753148935,
+        "name": "Brickwright WebAssembly",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_number": 297,
+        "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46753148935/jobs",
+        "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46753148935/logs",
+        "workflow_id": 433933453
+      }
+    ]
+  },
+  "jobsByRun": {
+    "46753149009": {
+      "jobs": [
+        {
+          "id": 143021425886,
+          "name": "build-linux",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 46753149009,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    },
+    "46753148967": {
+      "jobs": [
+        {
+          "id": 143021425628,
+          "name": "68000 hosts and retained 68040 / macos-15-intel",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 46753148967,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 143021426129,
+          "name": "68000 hosts and retained 68040 / ubuntu-24.04",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 46753148967,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    },
+    "46753148978": {
+      "jobs": [
+        {
+          "id": 143021426033,
+          "name": "selected-targets",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 46753148978,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 143021426554,
+          "name": "isolated-core",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 46753148978,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    },
+    "46753149020": {
+      "jobs": [
+        {
+          "id": 143021426026,
+          "name": "cgen-host",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 46753149020,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 143021429111,
+          "name": "eater6502-rom",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_id": 46753149020,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 143021429123,
+          "name": "avr-profiles",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_id": 46753149020,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    }
+  },
+  "scope": "Initial hosted snapshot; queued and skipped entries supply no passed qualification."
+}
+
