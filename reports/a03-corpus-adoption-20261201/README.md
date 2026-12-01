@@ -6,22 +6,42 @@ source, execution-receipt and catalog verification. The [completed hosted
 record](hosted-d9ef558b/README.md) preserves its actual producer `f5cdca4c` and
 exact tree `940e407d`, alongside the unchanged local results below.
 
-Current PR #39 head `47075613` reconciles A03 with repaired A04b `ca61f98f` on
-combined tree `469eebc7`. Its fresh 53 selected jobs across 15 workflows and
-artifact verification remain separate gates; the historical passes do not
-qualify that different tree. This evidence branch remains based on main and
-does not incorporate the implementation branch. The private compiler pin
-remains `34220949`; private evidence and integration retain their own gates.
-The [source-preservation receipt](combined-47075613/publication-verification.json)
-and [exact selected-job inventory](combined-47075613/required-workflows-and-jobs.json)
-record the combined publication and its acceptance gates without claiming passes.
+Current PR #39 head `ae3deba4648814b73a88e5cf06e1be4ff23711f7`
+reconciles A03 with A04b repair `b63d07e854d23d0114c4dcfaa9c353384c00f96d`
+on tree `2de1d5fe278dcfb4fd41b7463dce557d263bad5d`. The merge preserves
+both parents and changes only the shared oracle runner and its regression.
+Its fresh 53 selected jobs across 15 workflows and artifact verification
+remain separate gates. This evidence branch remains based on main and does
+not incorporate the implementation branch. The private compiler pin remains
+`34220949`; private evidence and integration retain their own gates.
 
-The [current combined-source hosted checkpoint](hosted-47075613/README.md)
-preserves **7/53 successful actual jobs** at its 1 December 21:58:52 UTC
-cutoff, all eight then-available archives (147 extracted files), seven full
-job logs and the independently reconstructed emulator source archive.
-The remaining current-tree qualification stays open; these partial results
-and the earlier fully qualified historical tree retain separate identities.
+The preceding combined-source checkpoint at `47075613` / tree `469eebc7`
+[retains its publication proof](combined-47075613/publication-verification.json)
+and [selected-job inventory](combined-47075613/required-workflows-and-jobs.json).
+Its [frozen partial hosted checkpoint](hosted-47075613/README.md) preserves
+**7/53 successful actual jobs** at its 1 December 21:58:52 UTC cutoff, all eight
+then-available archives (147 extracted files), seven full job logs and the
+independently reconstructed emulator source archive.
+
+A [later macOS failure](hosted-47075613-macos-failure/README.md) is preserved
+separately: job `142996788176` failed at 22:04:44 UTC with an unhandled
+`PermissionError` from `os.killpg` in the shared runner. All 10 builder methods
+passed, but the shared harness had 23 passes and one error, so the real
+SjASMPlus comparison was skipped. The original 385,277-byte artifact, full log,
+source identities and offline verification are retained in the 841,684-byte
+failure archive. This supersedes that job's earlier pending status. The earlier cutoff
+remains intact, and every successful job retains its original source identity.
+
+[Repair commit b63d07e8](https://github.com/CrispStrobe/cowgol/commit/b63d07e854d23d0114c4dcfaa9c353384c00f96d)
+recovers only when a fresh poll confirms an exited child and a signal-0 group
+probe confirms the group is absent. Live-child, surviving-group and probe
+permission failures still propagate. A deterministic real-child/output
+regression reproduces the old error and covers all four outcomes; all 92
+builder, shared-runner, uz80as-runner and inventory methods pass locally.
+[Repair evidence in #43](https://github.com/CrispStrobe/cowgol/tree/work/a04b-qualification-20261201/reports/a04b-uz80as-20261201/macos-process-race)
+records those new local results separately. Fresh hosted qualification remains
+required for #42 `b63d07e8` / tree `e8b1e729` and #39 `ae3deba4` / tree
+`2de1d5fe`; earlier passes do not qualify either different tree.
 
 ## Scope and reconciliation
 
@@ -368,7 +388,7 @@ This report remains an integration checkpoint. Historical public `d9ef558b`
 has all 49 jobs and its complete 51-archive audit verified. Private `848ca2b0`
 has 12 actual successful jobs in the fresh metadata audit; its final private
 artifact verification and integration are separate. Current combined public
-head `47075613` requires 53 actual jobs, including the four optional native
+head `ae3deba4` / tree `2de1d5fe` requires 53 actual jobs, including the four optional native
 oracle jobs, plus its own artifact verification. Routine evidence-PR checks
 and exact-tree integration remain required. Queued, cancelled and skipped
 jobs do not establish qualification. This publication changes no main/master

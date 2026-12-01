@@ -249,12 +249,19 @@ remain unchanged historical evidence. Private `848ca2b0` has all 12 actual jobs
 successful in the fresh metadata audit; final private archive verification
 and integration retain their own gates.
 
-Current public head `47075613`, tree `469eebc7`, preserves the A03 changes and
-reconciles repaired A04b `ca61f98f`. Its 53 selected actual jobs across 15
-workflows, including all four native oracle jobs, and new artifact verification
-must qualify that combined tree. This tracker remains evidence-only, based on
-main; neither earlier hosted results nor documentation commits qualify the
-new implementation. Routine evidence checks and exact-tree integration remain
+Current public head `ae3deba4`, tree `2de1d5fe`, preserves the A03 changes and
+merges A04b `b63d07e8` without conflict. The prior `47075613` candidate's macOS
+SjASMPlus job failed in the shared process-group runner after its earlier
+partial cutoff: 10 builder passes, 23 harness passes and one error, with the
+actual comparison skipped. The [complete failure archive](reports/a03-corpus-adoption-20261201/hosted-47075613-macos-failure/README.md)
+preserves the original log/artifact/source proof; earlier successes retain
+their original identities. The narrowly guarded repair and four-outcome
+real-child regression pass all 92 local oracle infrastructure methods.
+Fresh #42 `b63d07e8` / tree `e8b1e729` and #39 `ae3deba4` / tree `2de1d5fe`
+still require their 18 and 53 actual hosted jobs and artifact verification.
+This tracker remains evidence-only, based on main; neither earlier hosted
+results nor documentation commits qualify the new implementation.
+Routine evidence checks and exact-tree integration remain
 required; queued, cancelled and skipped checks are not passes.
 Complete implementation #42's 18 selected jobs and stacked #39's 53 selected
 jobs and their artifacts first. Integrate #42, retarget #39 to main and verify
