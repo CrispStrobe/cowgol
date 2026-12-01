@@ -17,9 +17,11 @@ These are immutable qualification checkpoints; re-read live `main` and
 `master` before further work. P01, P03, A01 and P04 remain
 integrated; D01's provenance/disposition and D03's CP/M component/source
 increment have now integrated after 26 and 12 mandatory hosted jobs passed.
-The [latest continuation report](reports/a03-z80-adoption-20261201/README.md)
-records all 102 inspected branches, current source identities and the A03
-qualification state. The earlier [reconciliation and repair report](reports/plan-progress-20261201/README.md)
+The [latest continuation report](reports/a03-corpus-adoption-20261201/README.md)
+records the 106-public/23-private branch reconciliation, current source
+identities and the A03 corpus qualification state. The earlier
+[production-adoption report](reports/a03-z80-adoption-20261201/README.md) keeps
+its original source and integration evidence. The earlier [reconciliation and repair report](reports/plan-progress-20261201/README.md)
 preserves the D02/D03 integration fixes. Recheck remote heads and open PRs before edits; preserve
 later changes. These are checkpoints, not permanent ref-update leases.
 Target contracts remain in
@@ -201,38 +203,43 @@ retain their own acceptance gates.
 
 ### A03 private-corpus adoption continuation (1 December 2026)
 
-**IN PROGRESS.** The next consumer increment is saved in private
-[corpus PR #17](https://github.com/CrispStrobe/cowgol-corpus/pull/17), after
-reconciling all 106 public and 23 private branch heads. The A04 roadmap PR #37
-integrated at `d371255e` after both actual routine jobs passed; main/master
-were aligned without force and historical branch experiments were preserved.
+**IN PROGRESS; complete local qualification passed.** Private
+[corpus PR #17](https://github.com/CrispStrobe/cowgol-corpus/pull/17) follows a
+reconciliation of all 106 public and 23 private branch heads. The A04 roadmap
+PR #37 integrated at `d371255e` after both actual routine jobs passed;
+main/master were aligned without force and historical experiments retained.
 
-Complete corpus replay exposed real compatibility gaps. Public
-[PR #39](https://github.com/CrispStrobe/cowgol/pull/39), first compatibility producer `da89a1ff`,
-adds strict Intel aliases, underscore symbols, evaluated workspace assertions
-and quoted DEFM data. Its clean-source native qualification passes 55 bootstrap
-and 55 native Z80 tests, 33 tests in each 8080 route, 50 strict compiler/BIOS
-byte cases, 98 program executions and 12 CP/M guest assembler cases. Fresh
-portable reconstruction matches all 30 payloads; local Node and Firefox
-execution pass. Local Chromium/WebKit are environment-blocked; all 23 applicable
-hosted jobs now pass for that exact tree, including all three browser engines.
-The later `cdb980fa` checkpoint repairs JR over-promotion using stable-layout
-discovery, with 57 bootstrap/native tests and 14 CP/M guest cases passing in
-development. Its final producer/consumer qualification remains separate.
+Public [PR #39](https://github.com/CrispStrobe/cowgol/pull/39) saves final
+candidate `34220949` (tree `7a2b4d3a`). It preserves required Intel aliases,
+underscore symbols, evaluated assertions and quoted DEFM data, fixes JR
+promotion against stale forward addresses, and proves a conservative source
+layout before removing reference-assembler residue after TOP. Address
+remapping, all DS/DEFS and unsupported syntax retain complete validated raw
+output. Independent public regressions preserve every discovered counterexample.
 
-The private gate covers all nine current contextual manifests and preserves
-historical reproduction with explicit zmac under its original pins. Two
-three-byte reserved-storage differences reproduce the documented zmac DS
-behavior; independent save/load/control execution passes and their exact
-source/image-bound disposition is being recorded. The complete contextual gate passes at private `9d08ab6e`
-(66 units per selector, 57 identical images, two documented differences and
-all 132 zero-build resumes). Complete file replay recovers 198/201 binaries
-for both targets but exposes aggregate-diagnostic classification and a
-pre-existing forward-JR over-promotion difference. Private `e9c4984e` saves the
-strict aggregate-diagnostic repair and prior complete pass/fail evidence.
-Guarded reference-tail handling and the full strict file comparison remain
-required. Final retained receipts and applicable
-hosted checks remain integration requirements. See the [continuation record](reports/a03-corpus-adoption-20261201/README.md).
+Clean producer `34220949` and private consumer `8637d0c5` pass 57 Z80 and 33
+8080 tests in each bootstrap/native route, 50 strict native byte/layout cases,
+98 native executions and 14 finite CP/M guest cases. All four file cohorts
+preserve 198/201 successes, with all 396 current whole-COM pairs identical and
+all four 201-row resumes rebuilding nothing. All 850 indexed archive inputs
+are unchanged; the three original source-attributed failures remain explicit.
+
+All nine contextual manifests pass: 66 units per selector, 57 identical images,
+two exact documented reserved-storage differences, 62 execution pairs and 21
+file-oracle pairs, plus 20 fresh game continuations. All 132 contextual rows
+resume with zero builds. The private harness has 269 passing methods and one
+separate unavailable MiNT class skip. A local ENOSPC attempt is retained;
+the complete retry used fresh output directories and unchanged sources/tools.
+
+Fresh portable reconstruction matches all 30 payloads. Node main/worker each
+have 29 passing program entries and Firefox page/worker each have 31, including
+the complete batch-relaxation application through both assemblers. All 89
+boundary tests pass. The earlier `da89a1ff` tree's 23 hosted passes and 28
+verified archives remain separate historical evidence. The final candidate's
+49 selected public hosted jobs, 12 private consumer jobs, routine evidence-PR
+checks, retained evidence and exact-tree integration remain required; queued,
+cancelled and skipped checks do not qualify it.
+See the [continuation record](reports/a03-corpus-adoption-20261201/README.md).
 This increment does not close full A03, P02 or optional-reference distribution.
 
 ### Independent assembler assessment (1 December 2026)

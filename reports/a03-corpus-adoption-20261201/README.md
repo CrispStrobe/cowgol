@@ -1,5 +1,10 @@
 # A03: owned Z80 corpus adoption
 
+Current saved candidate: public `34220949` and private `8637d0c5` pass the
+complete local native, portable, file and contextual gates below. Hosted
+qualification and exact-tree integration remain required. Earlier checkpoints and their
+failed attempts keep their own source identities.
+
 ## Scope and reconciliation
 
 This continuation starts from public main/master `921ac3f1879ff0f04817b1be0efbb1ea54a14310`
@@ -104,6 +109,11 @@ Linux/macOS, original-source reconstruction and core isolation. Twelve skipped
 opt-in jobs are excluded. Those results qualify the `da89a1ff` tree only;
 they do not qualify the later relaxation or reference-output changes.
 
+All 28 independently downloaded hosted ZIPs, containing 1,461 members, are
+preserved in the [hosted archive](hosted-da89a1ff/artifacts.tar.gz) with its
+[verification manifest](hosted-da89a1ff/manifest.json) and complete job/check
+metadata. Receipt checkout `ac1e9403` has the same `b6473bef` tree as `da89a1ff`.
+
 The [portable archive parts](portable-evidence-da89a1ff.parts.json) retain all 217
 verified members: source snapshot, package, notices, prepared sources,
 independently rebuilt payloads, native references, complete commands/receipts
@@ -149,7 +159,9 @@ or inapplicable rows, 57 byte-identical COM pairs, two documented storage
 pairs, 62 execution-case pairs and 21 file-oracle pairs, plus the 20 fresh
 full-application continuations. All 132 resumed rows rebuild zero results;
 183 input snapshots and nine baseline archives remain unchanged. The full
-harness passes 258 of 259 methods with one unavailable MiNT-tool exclusion.
+harness has 259 passing methods and a separate unavailable MiNT class-level
+skip. Earlier prose incorrectly subtracted that class skip from the method
+count; the raw log is unchanged and the private count audit corrects it.
 
 All four file selections produce 198/201 binaries, and all four 201-row
 resumes preserve report/manifest bytes. 8080 historical and exact-reference
@@ -157,7 +169,7 @@ gates pass. Z80's strict final gates failed: an aggregate undefined-symbol
 block was not classified by the first-error-only harness, and the complete
 disassembler input exposes pre-existing JR over-promotion from stale forward
 addresses, already present in `d371255e`. The raw failed run is retained;
-these findings are being repaired and are not waived.
+the later complete candidate replay below resolves both findings.
 
 ## Follow-up diagnostic and relaxation checkpoints
 
@@ -185,19 +197,106 @@ late DJNZ/ASSERT failures, exact 32-pass limits and prior-output preservation.
 The actual reference assembler also retains stale bytes after TOP. TOP and
 startup SP alone cannot establish that all such bytes are unused: a valid
 inline high-ORG counterexample needs them at runtime. A conservative source
-layout proof is being added to the native and reusable WASM reference paths.
-It must validate the full raw image first, remove a suffix only for a proven
-monotonic canonical layout, and preserve the full image for unknown syntax
-or address remapping. The complete strict file comparison remains a gate;
-no arbitrary prefix comparison or source-specific waiver is accepted.
+layout proof was added to the native and reusable WASM reference paths. It
+validates the full raw image first and removes a suffix only for a proven
+monotonic canonical layout. Unknown syntax, all DS/DEFS, address remapping,
+backslashes and unsupported source controls retain the full validated image.
+Independent review caught actual address-wrap and hidden carriage-return
+counterexamples before publication; all failing and corrected proofs remain
+in the new evidence archive. No arbitrary prefix comparison or source-specific
+waiver is accepted.
+
+## Complete candidate replay at 34220949 / 8637d0c5
+
+Public producer `34220949bcf4663e4f2d5896eef47401520bf1ff`, tree
+`7a2b4d3a30f21429ffa1f5dd38db7207c25442b4`, and private consumer
+`8637d0c5622293c12157628262aad39fe42d1d8a`, tree
+`42c4d6c62ae6da7d855b61d3673d3cb1b4829d27`, were clean throughout qualification.
+
+| Complete local gate | Observed result |
+| --- | --- |
+| Z80 bootstrap and fresh native | 57/57 in each route |
+| 8080 bootstrap and fresh native | 33/33 in each route |
+| Strict native fixture/context/BIOS raw images | 50/50 cases; 98 actual program executions |
+| Finite owned assembler guest cases | 14/14 across two CP/M hosts |
+| Four complete file cohorts | 198/201 successes in each; the same three source-attributed failures |
+| Current complete COM comparisons | 198/198 exact pairs per target; 396/396 total |
+| Historical success-preservation gates | Both pass; historical byte changes remain separately recorded |
+| Actual file-cohort resumes | Four times 201 rows; zero builds and unchanged report/manifest bytes |
+| Private regression harness | 269 passing methods; one separate unavailable MiNT class skip |
+| All nine contextual manifests | 66 units per selector; 45 positive and 21 expected-failure rows |
+| Contextual comparison | 57 identical images, two documented storage pairs, 62 execution pairs and 21 file-oracle pairs |
+| Fresh full-application continuation controls | 20 additional actual game executions; 144 executions overall |
+| Actual contextual resumes | All 132 rows; zero builds and unchanged digests |
+
+All 850 indexed archive files, 183 contextual input snapshots, nine contextual
+baseline archives, both source trees and the selected tool/runtime hashes
+remain unchanged. The [public aggregate](corpus-qualification-8637d0c5.json)
+records exact counts and private raw-evidence digests without publishing corpus
+source. The strict comparison uses complete published COM images; direct zmac
+raw output is retained separately. The repaired disassembler image is 7,263
+bytes under both current producers. The original missing-symbol program still
+fails with all 13 actual undefined symbols attributed to its unchanged input.
+
+The initial harness/context attempt stopped on local ENOSPC. Its partial logs
+and infrastructure-failure record are retained. The successful run used fresh
+retry directories after verified relocation of older build intermediates;
+the tested compiler's sources and binaries stayed unchanged.
+
+The [new public evidence archive](a03-jr-relaxation-public-evidence-34220949.tar.xz)
+contains 2,552 verified regular files: independent reductions and review
+counterexamples, raw corrected replays, and complete final native/guest
+qualification. Its [member inventory](a03-jr-relaxation-public-inventory-34220949.json)
+and [exact-source summary](native-qualification-summary-34220949.json) are
+adjacent. It contains no private source or host executables. The complete
+portable application separately exercises both owned and explicit-reference
+producer paths, as qualified below.
+
+## Final candidate portable qualification
+
+The fresh original-source package at `34220949` and its independent
+prepared-source rebuild have all 30 payloads byte-identical. All 89 boundary
+tests pass with no skips: 32 Python tests and 57 JavaScript tests. The 49 shared
+source-layout decisions are subcases within that suite, not 49 extra methods.
+All 814 producer inputs and the full 1,706 tracked Git-blob/hash inventory
+remain unchanged, as do the package and copied native-prerequisite fingerprints.
+Those native tools came from the freshly qualified exact same source commit;
+the isolated portable checkout did not modify the corpus qualification tools.
+
+Node 24.22.3 main/worker contexts each pass 29 program result entries; Firefox
+153 page/worker contexts each pass 31. These 120 entries exclude two separately
+recorded post-cancellation recovery executions and the entered-loop/BIOS
+controls. Every context also passes ten successful raw assembler cases,
+including recovery, and eight expected-error controls. The new complete batch
+application executes through both the owned and explicit packaged reference
+producer. Its real direct zmac output is 757 bytes, TOP is 1,012, and the
+canonical 756-byte image matches the independently compiled native output
+exactly. Raw output and its extra byte remain in the evidence.
+
+Current local browser scope is Firefox. Chromium/WebKit and other host
+operating systems require the final candidate's actual hosted results; earlier
+`da89a1ff` hosted success cannot supply those claims. The prior local browser
+environment failures remain recorded under their original attempts.
+
+The [complete portable archive](portable-evidence-34220949-v2.tar.xz) retains
+1,004 verified members, including every original producer input, current
+qualification documentation/workflows, the full tracked-file hash inventory,
+package and notices, rebuilt payloads, native references, raw zmac witness,
+commands and consumer receipts. The [member manifest](portable-evidence-34220949-v2.manifest.json),
+[summary](portable-summary-34220949.json) and [scope notes](portable-qualification-34220949.md)
+are adjacent. The compact archive refers to earlier historical report archives
+by their retained Git identities instead of duplicating those unchanged files.
+Its v2 designation corrects prose spacing in the first compact draft; neither
+producer source nor qualification results changed.
 
 ## Remaining gates and task scope
 
-This report is still an in-progress checkpoint. Before integration, require the
-complete repaired file and contextual cohorts on saved clean source, all
-negative/recovery/resume controls, retained raw evidence, and every applicable
-hosted check. Queued and skipped jobs do not establish qualification. Public
-main/master and private main have not moved to the new implementation.
+This report is still an in-progress checkpoint. Complete local native, portable,
+file and contextual gates pass on the saved candidate. Complete retained
+evidence, all 49 selected public compiler jobs, the 12 required private
+consumer jobs, and routine evidence-PR checks remain required before integration. Expanded compiler CI includes the native CP/M/DOS producer gate. Queued, cancelled and skipped jobs do not
+establish qualification. Public main/master and private main have not moved
+to the new implementation.
 
 Full A03 retains separate application-worker/assets adoption, historical
 relocatable-object disposition and optional-reference distribution gates.
