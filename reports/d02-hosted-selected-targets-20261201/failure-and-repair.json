@@ -1,0 +1,18 @@
+{
+  "sourceHead": "2d40b2a24943619de1ef367d97194bfce26609e8",
+  "workflowRun": 46529667673,
+  "jobId": 142239933374,
+  "job": "selected-targets",
+  "result": "failure",
+  "failureDate": "2026-12-01",
+  "artifact": {
+    "id": 15437153420,
+    "sha256": "2a56fc36edcc2c40d12b4f4827e0dd3fd9c4cf25a53f0587beb86f1b1370bb5c"
+  },
+  "observed": "Three profile switches removed build.ninja but left its included build.targets; missing reference tests failed before config.py could validate the selected closure, with No rule to make target '+check-*'.",
+  "repair": "Invalidate both grouped outputs on environment changes and remove both on generation failure. Keep the existing five integration tests and expected diagnostics unchanged; print actual make version in hosted CI.",
+  "localWitness": "Focused synthetic GNU Make 4.4.1 graph/index witness passed build -> check -> rejected check with expected diagnostic -> restored build. Not a complete D02 source build or reproduction on the hosted Make version. Git shell DNS failure prevents a full checkout in this runtime.",
+  "reconciledMain": "2457b5540cff3dab6f563ab76011244e69817f56",
+  "reconciliationCommit": "5cc932a42d23e72a4e348568b068271eeaf8c5ed",
+  "qualification": "pending new-head complete hosted gates"
+}

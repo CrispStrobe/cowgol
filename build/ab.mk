@@ -78,10 +78,15 @@ $(call check_for_command,cmp)
 $(call check_for_command,$(PYTHON))
 
 pkg-config-hash = $(shell ($(PKG_CONFIG) --list-all && $(HOST_PKG_CONFIG) --list-all) | md5sum)
-build-files = $(shell find . -name .obj -prune -o \( -name 'build.py' -a -type f \) -print) $(wildcard build/*.py) $(wildcard config.py)
-build-file-timestamps = $(shell ls -l $(build-files) | md5sum)
+build-files = $(shell find . -name .obj -prune -o \( -name 'build.py' -a -type f \) -print) $(wildcard build/*.py) $(wildcard config.py native_targets.py src/toolchains.py)
+# A metadata/source edit can preserve both size and timestamp. Fingerprint
+# content so selected-target dependencies never reuse such a stale graph.
+# Include graph modules whose names are not build.py, notably toolchains.py.
+build-file-timestamps = $(shell sha256sum $(build-files) | sha256sum)
 
-# Wipe the build file (forcing a regeneration) if the make environment is different.
+# Invalidate the graph AND its included target index on an environment change.
+# GNU Make 4.3 can otherwise retain the old include and reject a new goal
+# before attempting to rebuild the missing grouped Ninja output.
 # (Conveniently, this includes the pkg-config hash calculated above.)
 
 ignored-variables = MAKE_RESTARTS .VARIABLES MAKECMDGOALS MAKEFLAGS MFLAGS PAGER _ \
@@ -92,7 +97,7 @@ $(shell mkdir -p $(OBJ))
 $(file >$(OBJ)/newvars.txt,$(foreach v,$(filter-out $(ignored-variables),$(.VARIABLES)),$(v)=$($(v))$(newline)))
 $(shell touch $(OBJ)/vars.txt)
 #$(shell diff -u $(OBJ)/vars.txt $(OBJ)/newvars.txt >&2)
-$(shell cmp -s $(OBJ)/newvars.txt $(OBJ)/vars.txt || (rm -f $(OBJ)/build.ninja && echo "Environment changed --- regenerating" >&2))
+$(shell cmp -s $(OBJ)/newvars.txt $(OBJ)/vars.txt || (rm -f $(OBJ)/build.ninja $(OBJ)/build.targets && echo "Environment changed --- regenerating" >&2))
 $(shell mv $(OBJ)/newvars.txt $(OBJ)/vars.txt)
 
 .PHONY: update-ab
@@ -113,10 +118,10 @@ compile_commands.json: $(OBJ)/build.ninja
 export PYTHONHASHSEED = 1
 $(OBJ)/build.ninja $(OBJ)/build.targets &:
 	@echo "AB"
-	$(hide) $(PYTHON) -X pycache_prefix=$(OBJ)/__pycache__ build/ab.py \
+	$(hide) $(PYTHON) -X pycache_prefix=$(OBJ)/__pycache__/$(firstword $(build-file-timestamps)) build/ab.py \
 		-o $(OBJ) build.py \
 		-v $(OBJ)/vars.txt \
-		|| (rm -f $@ && false)
+		|| (rm -f $(OBJ)/build.ninja $(OBJ)/build.targets && false)
 	$(hide) cp $(OBJ)/compile_commands.json compile_commands.json
 
 include $(OBJ)/build.targets

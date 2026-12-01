@@ -10,6 +10,7 @@ Cowgol is a small-system language and compiler toolchain spanning historical com
 | Learn the language | [Language reference](language.md), [FAQ](faq.md), [examples](../examples) |
 | Embed Cowgol in a C application or implement the typed host callbacks | [C driver and host interface](brickwright.md) |
 | Build compiler tools from the self-hosted sources | [Building the compiler](building.md), [compiler internals](toolchain.md), [object file format](coofile.md) |
+| Rebuild the C-hosted compiler and bootstrap without optional target tools | [Isolated core and bootstrap builds](core-build.md) |
 | Discover target IDs, prerequisites and output formats | [Build and artifact catalog](brickwright-builds.md), [machine-readable catalog](brickwright-targets.json) |
 | Compile or run the compiler in a browser | [WebAssembly applications and compiler tools](brickwright-wasm.md) |
 | Compile native CP/M entirely in a browser and execute on the existing Z80 machine | [Portable CP/M compiler and bw-board](wasm-cpm-board.md) |

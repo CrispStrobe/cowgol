@@ -1,0 +1,27 @@
+Environment changed --- regenerating
+AB
+loading build.py
+loading config.py
+loading native_targets.py
+Traceback (most recent call last):
+  File "/tmp/cowgol-d02-selected/.obj/selected-build-test/cpm/build/ab.py", line 768, in <module>
+    main()
+  File "/tmp/cowgol-d02-selected/.obj/selected-build-test/cpm/build/ab.py", line 754, in main
+    loadbuildfile(f)
+  File "/tmp/cowgol-d02-selected/.obj/selected-build-test/cpm/build/ab.py", line 494, in loadbuildfile
+    spec.loader.exec_module(module)
+  File "/tmp/cowgol-d02-selected/.obj/selected-build-test/cpm/build/ab.py", line 97, in exec_module
+    super(SourceFileLoader, self).exec_module(module)
+  File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "build.py", line 3, in <module>
+    import config
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "/tmp/cowgol-d02-selected/.obj/selected-build-test/cpm/build/ab.py", line 97, in exec_module
+    super(SourceFileLoader, self).exec_module(module)
+  File "config.py", line 38, in <module>
+    raise ValueError(f"target/{name} requires runtime source {directory}")
+ValueError: target/ncpm requires runtime source rt/cpn
+make: *** [build/ab.mk:118: .obj/build.targets] Error 1
