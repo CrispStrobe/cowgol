@@ -208,13 +208,17 @@ integrated at `d371255e` after both actual routine jobs passed; main/master
 were aligned without force and historical branch experiments were preserved.
 
 Complete corpus replay exposed real compatibility gaps. Public
-[PR #39](https://github.com/CrispStrobe/cowgol/pull/39), final producer `da89a1ff`,
+[PR #39](https://github.com/CrispStrobe/cowgol/pull/39), first compatibility producer `da89a1ff`,
 adds strict Intel aliases, underscore symbols, evaluated workspace assertions
 and quoted DEFM data. Its clean-source native qualification passes 55 bootstrap
 and 55 native Z80 tests, 33 tests in each 8080 route, 50 strict compiler/BIOS
 byte cases, 98 program executions and 12 CP/M guest assembler cases. Fresh
 portable reconstruction matches all 30 payloads; local Node and Firefox
-execution pass. Local Chromium/WebKit are environment-blocked; hosted checks remain required.
+execution pass. Local Chromium/WebKit are environment-blocked; all 23 applicable
+hosted jobs now pass for that exact tree, including all three browser engines.
+The later `cdb980fa` checkpoint repairs JR over-promotion using stable-layout
+discovery, with 57 bootstrap/native tests and 14 CP/M guest cases passing in
+development. Its final producer/consumer qualification remains separate.
 
 The private gate covers all nine current contextual manifests and preserves
 historical reproduction with explicit zmac under its original pins. Two
@@ -224,8 +228,10 @@ source/image-bound disposition is being recorded. The complete contextual gate p
 (66 units per selector, 57 identical images, two documented differences and
 all 132 zero-build resumes). Complete file replay recovers 198/201 binaries
 for both targets but exposes aggregate-diagnostic classification and a
-pre-existing forward-JR over-promotion difference; their repair and full
-strict file comparison remain required. Final retained receipts and applicable
+pre-existing forward-JR over-promotion difference. Private `e9c4984e` saves the
+strict aggregate-diagnostic repair and prior complete pass/fail evidence.
+Guarded reference-tail handling and the full strict file comparison remain
+required. Final retained receipts and applicable
 hosted checks remain integration requirements. See the [continuation record](reports/a03-corpus-adoption-20261201/README.md).
 This increment does not close full A03, P02 or optional-reference distribution.
 

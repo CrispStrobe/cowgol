@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "head_commit": "da89a1ff0acc18b89453bd0eef01ba7aef63ed4b",
+  "checkout_commit": "ac1e9403f861e27e977f2f5692a7e01fc5855628",
+  "source_tree": "b6473befdcbb9713ed54d0700822428b8b53815e",
+  "status": "verified",
+  "counts": {
+    "successful_jobs": 23,
+    "skipped_checks": 12,
+    "workflow_runs": 7,
+    "artifacts": 28,
+    "artifact_bytes": 5664671,
+    "artifact_members": 1461,
+    "compiler_source_inputs": 812,
+    "identical_compiler_packages": 3,
+    "files_per_compiler_package": 32,
+    "verified_generated_inputs": 30,
+    "prepared_source_rebuilt_payloads": 30,
+    "emulator_source_inputs": 68,
+    "emulator_fixture_source_inputs": 3,
+    "native_differential_source_inputs": 266,
+    "guest_host_source_inputs": 171,
+    "native_differential_cases": 50,
+    "native_differential_executions": 98,
+    "guest_assembler_cases": 12,
+    "bound_native_artifact_files": 981
+  },
+  "artifact_archive": {
+    "path": "artifacts.tar.gz",
+    "bytes": 5331807,
+    "sha256": "29008148abb26d0204b9eb0611cf5a52a0d0a0076e837741ca041a2dfff5b3a8",
+    "members": 28,
+    "uncompressed_artifact_bytes": 5664671
+  },
+  "files": {
+    "api/46676762438-artifacts.json": {
+      "bytes": 1694,
+      "sha256": "939bb6b595c9ead40f7ffdfb50e1154fa2e64a73c41bd3e5db5e0fb167e9244f"
+    },
+    "api/46676762438-jobs.json": {
+      "bytes": 3728,
+      "sha256": "a87118c3e2affbf42da7e9ce9ea0dd79080ba5f0f7afbf9f0d99b79814fd457b"
+    },
+    "api/46676762483-artifacts.json": {
+      "bytes": 4237,
+      "sha256": "c8f717d7b4f625b991c4f4c1e39c226d22b9c4b42cea1877a9011dd67663fa92"
+    },
+    "api/46676762483-jobs.json": {
+      "bytes": 8685,
+      "sha256": "a234a1cb1c38ad4ebfed3fecec8f874a4d190c0ef5808a91f4f6f4c044fb3263"
+    },
+    "api/46676762685-artifacts.json": {
+      "bytes": 1694,
+      "sha256": "68d2c82d6d22cd72e690d724ffe42bd71149cbe12e2a20661fc409ca41391440"
+    },
+    "api/46676762685-jobs.json": {
+      "bytes": 3751,
+      "sha256": "25954acb4b4a8c18d0750858be0e796b92e5824c8f7cfeef9fa86fe6490a907d"
+    },
+    "api/46676762844-artifacts.json": {
+      "bytes": 22,
+      "sha256": "fb09a9699b26ad536855bb4263ff01baa31a107d9af48b348e96cb4a9eb2b8d9"
+    },
+    "api/46676762844-jobs.json": {
+      "bytes": 1413,
+      "sha256": "dff1101a4a785dbd74d11dfb2087fe8d1c26a671475e754a8293a2cee281b1cf"
+    },
+    "api/46676762851-artifacts.json": {
+      "bytes": 862,
+      "sha256": "034058d34759434bf485ff84998166c49417bec8a0dfa06f98792cc62283c5e4"
+    },
+    "api/46676762851-jobs.json": {
+      "bytes": 2215,
+      "sha256": "5fd022505da57bda47deef34216992029a1516fb71081c0becb8ad78b8aa9704"
+    },
+    "api/46676763004-artifacts.json": {
+      "bytes": 7509,
+      "sha256": "65406cc69612469e2106f718f58c1cc82cc094d118d8ed2f57238e3a71c00867"
+    },
+    "api/46676763004-jobs.json": {
+      "bytes": 16662,
+      "sha256": "8a04cf13137c6424b6c71d3f1509d99a39d4eb263d4af5e727f4d331a0e299c1"
+    },
+    "api/46676763177-artifacts.json": {
+      "bytes": 7515,
+      "sha256": "78a4a6414bd93c00787adabb7c5be03485a72ee6d61d353c0b5dff8a410720c2"
+    },
+    "api/46676763177-jobs.json": {
+      "bytes": 19335,
+      "sha256": "04d03c0977cb0b555932a51e45f3089f51bf7ef8b1c1acda7cf0dc15d8755c2d"
+    },
+    "api/check-runs.json": {
+      "bytes": 176846,
+      "sha256": "307c5048f3cb84e1d92ef9f0617d7072ca6036e6053f33a18358063e4bf9dcd0"
+    },
+    "api/checkout-commit.json": {
+      "bytes": 66820,
+      "sha256": "bb795652252e1ef8815212be0f5b519d69770cd82f43d301b81007d012b29fc2"
+    },
+    "artifacts.tar.gz": {
+      "bytes": 5331807,
+      "sha256": "29008148abb26d0204b9eb0611cf5a52a0d0a0076e837741ca041a2dfff5b3a8"
+    },
+    "verification.json": {
+      "bytes": 314014,
+      "sha256": "8477b38784a436bd5aa6edde12ef3573690b8a7359c916574ba6922e91247ce4"
+    }
+  },
+  "archive_readback_verified": true,
+  "advertised_github_digest_verified": true,
+  "scope_note": "These are completed da89 hosted gates. They do not qualify the later staged-JR or tail-guard producer. The C bridge run published no downloadable artifact; its successful check/job metadata is retained."
+}

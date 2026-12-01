@@ -1,0 +1,62 @@
+{
+  "jobs": [
+    {
+      "id": 142746688005,
+      "name": "cgen-host",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 46676762844,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Compile and execute the Cowgol host bridge tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        }
+      ]
+    },
+    {
+      "id": 142746690240,
+      "name": "eater6502-rom",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 46676762844,
+      "logs_url": null,
+      "steps": null
+    },
+    {
+      "id": 142746691034,
+      "name": "avr-profiles",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 46676762844,
+      "logs_url": null,
+      "steps": null
+    }
+  ]
+}

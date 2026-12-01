@@ -53,7 +53,7 @@ resume. Historical recipes, baseline bytes and measured results are retained.
 
 ## Public compatibility repair
 
-Public [PR #39](https://github.com/CrispStrobe/cowgol/pull/39) saves final producer
+Public [PR #39](https://github.com/CrispStrobe/cowgol/pull/39) saves the first compatibility producer
 `da89a1ff0acc18b89453bd0eef01ba7aef63ed4b`, exact tree
 `b6473befdcbb9713ed54d0700822428b8b53815e`. The implementation adds:
 
@@ -96,8 +96,13 @@ operating systems remain separate gates. Browser dependency failures and fresh
 retries retain their own receipts. Local Chromium and WebKit have no page or
 worker execution result: Chromium downloads returned 403 and the cached
 binary hit a prohibited socket operation; WebKit launch validation still
-reported a missing library after local dependency extraction. Hosted browser,
-other-OS and cross-host reconstruction gates remain required.
+reported a missing library after local dependency extraction. The separate
+hosted qualification has now passed all 23 applicable jobs, including the
+Chromium/Firefox/WebKit page and worker consumers, Node on Linux/Windows/macOS,
+fresh compiler and optional-emulator package producers, native Z80 on
+Linux/macOS, original-source reconstruction and core isolation. Twelve skipped
+opt-in jobs are excluded. Those results qualify the `da89a1ff` tree only;
+they do not qualify the later relaxation or reference-output changes.
 
 The [portable archive parts](portable-evidence-da89a1ff.parts.json) retain all 217
 verified members: source snapshot, package, notices, prepared sources,
@@ -148,11 +153,43 @@ harness passes 258 of 259 methods with one unavailable MiNT-tool exclusion.
 
 All four file selections produce 198/201 binaries, and all four 201-row
 resumes preserve report/manifest bytes. 8080 historical and exact-reference
-gates pass. Z80's strict final gates still fail: an aggregate undefined-symbol
-block is not yet classified by the first-error-only harness, and the complete
+gates pass. Z80's strict final gates failed: an aggregate undefined-symbol
+block was not classified by the first-error-only harness, and the complete
 disassembler input exposes pre-existing JR over-promotion from stale forward
 addresses, already present in `d371255e`. The raw failed run is retained;
 these findings are being repaired and are not waived.
+
+## Follow-up diagnostic and relaxation checkpoints
+
+Private checkpoint `e9c4984ebe9464f1f7e110361e847953a0aed4dd` saves the
+aggregate diagnostic repair and complete prior pass/fail evidence. The parser
+requires the exact assembler banner, contiguous passes, unique symbols,
+consistent located lines, final summary and status-one driver exit. Every
+reported symbol must occur outside quoted/comment text on an emitted line
+that matches pristine corpus-owned inline assembly. Coverage independently
+revalidates that evidence. All 59 focused checks pass. The original source
+still fails for its missing symbols; its unchanged assembly now has all 13
+actual errors attributed correctly.
+
+Public checkpoint `cdb980fadc5776d2e46f974a0bf2d5cf280a0963`, tree
+`545a7468151ed4507d07725eae966fac891eacf6`, fixes mixed-pass JR promotion.
+Ordinary passes settle the layout with committed branch widths. A separate
+scan discovers promotions against that unchanged layout while keeping those
+widths for the entire scan. Independently authored 129/130/200-growth cases,
+mixed current/forward/backward expressions and conditional-layout shifts
+cover the defect without publishing private source. Development passes
+57 bootstrap and 57 fresh-native tests, 50 strict byte/layout cases, 98 native
+executions and 14 CP/M guest cases. Independent review additionally verifies
+late DJNZ/ASSERT failures, exact 32-pass limits and prior-output preservation.
+
+The actual reference assembler also retains stale bytes after TOP. TOP and
+startup SP alone cannot establish that all such bytes are unused: a valid
+inline high-ORG counterexample needs them at runtime. A conservative source
+layout proof is being added to the native and reusable WASM reference paths.
+It must validate the full raw image first, remove a suffix only for a proven
+monotonic canonical layout, and preserve the full image for unknown syntax
+or address remapping. The complete strict file comparison remains a gate;
+no arbitrary prefix comparison or source-specific waiver is accepted.
 
 ## Remaining gates and task scope
 
