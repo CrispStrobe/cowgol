@@ -158,6 +158,19 @@ python3 tests/cowasmz80/qualify.py \
   --output .obj/cowasmz80-qualification
 ```
 
+A separate finite guest-host gate compiles this assembler itself for both
+8080 and Z80 CP/M hosts, validates actual static capacity, and checks exact
+output, located rejection with prior-file preservation and provisional
+forward-expression recovery on each. It uses the optional native emulator's
+direct COM loading and host-backed BDOS, rather than a real CCP/OS disk boot.
+It does not qualify unrestricted guest input size or add default build exports.
+
+```sh
+python3 tests/cowasmz80/qualify-hosted.py --build \
+  --assembler bin/cowasm-for-z80-with-nncgen \
+  --output .obj/cowasmz80-hosted
+```
+
 The C/C++ workflow runs these gates and publishes their evidence. The focused
 native workflow also exercises Linux and macOS bootstrap-built assemblers.
 Workflow configuration is not a passing result: the

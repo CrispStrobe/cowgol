@@ -414,6 +414,14 @@ DoD:
 
 ### A03
 
+**Execution status (1 December 2026): native pilot in review.**
+[PR #33](https://github.com/CrispStrobe/cowgol/pull/33) implements an explicitly
+selected native assembler and its independent opcode, compiler-fixture,
+BIOS and finite guest-host gates. The [pilot report](../reports/a03-z80-native-20261201/README.md)
+records exact producer identities and outcomes. Native/WASM production
+selection, payload reconstruction and every downstream consumer migration
+remain open; the full acceptance contract below is unchanged.
+
 **Implement and adopt the required Z80 assembler route.**
 Owner: Cowgol; reuse suitably licensed existing infrastructure where valid.
 Dependencies: A01 error/layout contract; A02 portable integration pattern.
