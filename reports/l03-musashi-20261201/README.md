@@ -31,6 +31,27 @@ assembler/oracle/CP-M compiler files touched by those implementations.
 Older non-ancestor checkpoint and experimental branches remain preserved;
 their existence does not justify importing unrelated historical trees.
 
+The subsequent macOS diagnostic-limit test failed with `PermissionError`
+when the shared oracle runner attempted to signal a process group. The
+repair accepts an exit race only after reaping an exited child and a
+signal-0 group probe returns `ESRCH`; other permission failures still
+propagate. The repaired revisions await fresh qualification:
+
+| PR | Prior cutoff | Repaired head | Repaired tree |
+| --- | --- | --- | --- |
+| [#42](https://github.com/CrispStrobe/cowgol/pull/42) | `ca61f98f` | `b63d07e854d23d0114c4dcfaa9c353384c00f96d` | `e8b1e729c555fe6340587957afe4b22f52e0ed7a` |
+| [#39](https://github.com/CrispStrobe/cowgol/pull/39) | `47075613` | `ae3deba4648814b73a88e5cf06e1be4ff23711f7` | `2de1d5fe278dcfb4fd41b7463dce557d263bad5d` |
+
+The diagnosis and repair receipts are retained in
+[evidence PR #43](https://github.com/CrispStrobe/cowgol/pull/43) under
+`macos-process-race`. The earlier heads remain historical cutoffs; their
+results do not qualify the repaired trees. L03a's implementation remains
+`d835a547` / tree `b43f9540`. At the later **22:19:30 UTC**
+(23:19:30 Europe/Berlin) metadata cutoff, one of its six actual jobs had
+passed and five were queued; complete job/artifact qualification remains open.
+The same cutoff had no completed repaired #42/#39 jobs: #42 had 11 queued
+and seven not yet created; #39 had 26 queued and 27 not yet created.
+
 The initial command-line push lacked authentication. The connected GitHub
 app published each checkpoint instead. Both trees were fetched back and
 matched the corresponding staged trees. The first local-only commit
@@ -129,10 +150,12 @@ state without calling it a pass.
    independently authored loader images are not compiler-source qualification.
 3. `isolated-core`, `selected-targets` and `cgen-host` must pass. Preserve
    their existing required tests and inspect all required artifacts.
-4. Finish the established #42 → retarget/verify #39 → qualified #39 order
-   before changing main. Reconcile this branch with newer main and preserve
-   the original producer identities. If the prospective tree changes, its
-   applicable fresh gates remain required.
+4. Preserve the established integration order: qualify and merge repaired
+   #42, then retarget #39 to main, verify and qualify its exact prospective
+   tree, and merge #39. Their evidence/tracker changes follow. Next reconcile #44 with newer main and qualify
+   that exact tree before integrating it; [evidence PR #45](https://github.com/CrispStrobe/cowgol/pull/45)
+   follows #44. Preserve the original producer identities. A changed
+   prospective tree requires fresh applicable gates.
 5. Evidence/tracker changes retain their own routine CI and exact integration
    identity. Later documentation cannot create an earlier execution result.
 
