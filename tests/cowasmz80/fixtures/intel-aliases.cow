@@ -1,0 +1,26 @@
+include "cowgol.coh";
+
+# Independently authored compatibility witness: mix Intel MVI/STA and Z80
+# LD in a complete application, including Intel M for indirect HL storage.
+var first: uint8;
+var second: uint8;
+var third: uint8;
+@asm "assert __write_first-__skipped == 2";
+@asm "assert __skipped+2 <= __write_first";
+@asm "jr __write_first";
+@asm "__skipped:";
+@asm "mvi a,0";
+@asm "__write_first:";
+@asm "mvi a,42";
+@asm "sta ", first;
+@asm "mvi e,77";
+@asm "ld a,e";
+@asm "sta ", second;
+@asm "ld hl,", third;
+@asm "mvi m,91";
+print_i8(first);
+print_char(' ');
+print_i8(second);
+print_char(' ');
+print_i8(third);
+print_nl();

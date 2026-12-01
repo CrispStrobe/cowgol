@@ -382,7 +382,7 @@ sub ReadToken(): (token: Token) is
         tokenNumber := number as int32;
         if number > 2147483647 then tokenWide := 1; end if;
 		token := TOKEN_NUMBER;
-	elseif (c >= 'A') and (c <= 'Z') then
+	elseif ((c >= 'A') and (c <= 'Z')) or (c == '_') then
 		loop
 			AccumulateTokenByte();
 
@@ -1092,6 +1092,26 @@ sub Displacement(operand: [Operand]) is
     if operand.kind == OPERAND_INDEX then Emit8(operand.value as uint8); end if;
 end sub;
 
+# Intel spellings used by existing inline assembly, with their own operand
+# grammar. M is the HL-indirect byte only here; Z80 conditions stay unchanged.
+sub MviCb implements SymbolCallback is
+    var dest: Operand;
+    if ReadOperand(&dest) != ',' then SimpleError("expected two operands"); end if;
+    var reg: uint8;
+    if dest.kind == OPERAND_BYTE then reg := dest.reg;
+    elseif (dest.kind == OPERAND_CONDITION) and (dest.reg == 7) then reg := 6;
+    else BadOperand(); end if;
+    ExpectExpression();
+    CheckByte();
+    Emit8(0x06 | (reg<<3)); Emit8(tokenNumber as uint8);
+end sub;
+
+sub StaCb implements SymbolCallback is
+    ExpectExpression();
+    if validating != 0 then CheckAddress(); end if;
+    Emit8(0x32); EmitWord(tokenNumber as uint16);
+end sub;
+
 sub LdCb implements SymbolCallback is
     var dest: Operand; var src: Operand;
     var value: uint16; var address: uint16;
@@ -1469,6 +1489,8 @@ sub InitialiseSymbolTable() is
         { "ENDIF", 0, EndIfCb, &s, 255, 0, 0, 0, 0, 1, 0, 0, 0 },
         { "TITLE", 0, TitleCb, &s, 255, 0, 0, 0, 0, 1, 0, 0, 0 },
         { "LD", 0, LdCb, &s, 255, 0, 0, 0, 0, 1, 0, 0, 0 },
+        { "MVI", 0, MviCb, &s, 255, 0, 0, 0, 0, 1, 0, 0, 0 },
+        { "STA", 0, StaCb, &s, 255, 0, 0, 0, 0, 1, 0, 0, 0 },
         { "EX", 0, ExCb, &s, 255, 0, 0, 0, 0, 1, 0, 0, 0 },
         { "RET", 0, RetCb, &s, 255, 0, 0, 0, 0, 1, 0, 0, 0 },
         { "RST", 0, RstCb, &s, 255, 0, 0, 0, 0, 1, 0, 0, 0 },

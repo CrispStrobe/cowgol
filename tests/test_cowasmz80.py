@@ -120,6 +120,70 @@ class CowasmZ80Tests(unittest.TestCase):
         self.succeeds("push b\npush d\npush h\npop b\npop d\npop h",
                       "c5 d5 e5 c1 d1 e1")
 
+    def test_intel_mvi_and_sta_compatibility_have_independent_z80_bytes(self):
+        # Standard Intel spellings for LD r,n / LD (HL),n / LD (nn),A.
+        # M means memory here and remains the sign condition in JP M.
+        self.succeeds(
+            "mvi b,1\nmvi c,2\nmvi d,3\nmvi e,4\n"
+            "mvi h,5\nmvi l,6\nmvi m,7\nmvi a,8\n"
+            "sta 1234h\njp m,1234h\nld a,42\nsta (1234h+1)",
+            "0601 0e02 1603 1e04 2605 2e06 3607 3e08 "
+            "323412 fa3412 3e2a 323512")
+
+    def test_intel_alias_forward_expressions_and_boundary_values(self):
+        self.succeeds("mvi e,target-$-2\nsta target\ntarget: db 0",
+                      "1e03 320501 00")
+        self.succeeds("mvi a,-128\nmvi b,-1\nmvi c,255\nmvi d,(1+2)\n"
+                      "sta 0\nsta 65535", "3e80 06ff 0eff 1603 320000 32ffff")
+
+    def test_intel_alias_invalid_operands_preserve_all_previous_outputs(self):
+        for text in ("mvi bc,1", "mvi af,1", "mvi ix,1", "mvi i,1", "mvi nz,1",
+                     "mvi (hl),1", "mvi (ix+1),1", "mvi a,b", "mvi a", "mvi a,",
+                     "mvi a,1,2", "mvi a,-129", "mvi a,256", "mvi a,4294967295",
+                     "mvi a,value\nvalue equ 256", "sta", "sta a", "sta hl",
+                     "sta -1", "sta 65536", "sta 4294967295", "sta 1,2",
+                     "sta value\nvalue equ 65536"):
+            with self.subTest(text=text):
+                self.fails(text)
+
+    def test_leading_underscore_labels_and_expressions(self):
+        self.succeeds(
+            "__value equ 37\n_count set 2\n__start: ld a,__value\n"
+            "jr nz,_next\nnop\n_next: db _count\n_count set _count+1\n"
+            "db _count\njp __START", "3e25 2001 00 02 03 c30001")
+        self.succeeds("_ equ 38\ndb _", "26")
+
+    def test_underscore_symbols_keep_missing_and_duplicate_definition_errors(self):
+        self.fails("jp _missing", "undefined symbol: _MISSING")
+        self.fails("__label: nop\n__LABEL: nop", "label already defined", line=3)
+
+    def test_assertions_check_final_forward_values_without_emitting_bytes(self):
+        self.succeeds(
+            "assert 1\nassert -1\nassert 4294967295\n"
+            "assert 3+4 == 7\nassert -1 == -1\n"
+            "assert 4294967295 == 4294967295\n"
+            "assert -2147483648 <= -1\nassert -1 <= 0\n"
+            "assert 2147483647 <= 2147483648\n"
+            "assert 4294967294 <= 4294967295\nassert 7 <= 7\n"
+            "assert __end-$ == 1\nassert __end <= __limit\n"
+            "db 42\n__end:\n__limit equ $", "2a")
+
+    def test_false_or_malformed_assertions_preserve_all_previous_outputs(self):
+        for text in ("assert 0", "assert 1 == 2", "assert 2 <= 1",
+                     "assert 4294967295 == -1", "assert -1 == 4294967295",
+                     "assert 0 <= -1", "assert 2147483648 <= 2147483647",
+                     "assert 4294967295 <= 4294967294",
+                     "assert __value == 1\n__value equ 2",
+                     "assert __value <= 1\n__value equ 2"):
+            with self.subTest(text=text):
+                self.fails(text, "assertion failed")
+        for text in ("assert", "assert 1 = 1", "assert 1 ==", "assert 1 <=",
+                     "assert 1 === 1", "assert 1 == 1,2", "assert (1+2",
+                     "assert a", "assert 1 == a"):
+            with self.subTest(text=text):
+                self.fails(text)
+        self.fails("assert __missing == 1", "undefined symbol: __MISSING")
+
     def test_8_bit_arithmetic_and_emitted_accumulator_aliases(self):
         self.succeeds(
             "add a,b\nadd a,(hl)\nadd a,17\nadd a,(ix-128)\n"

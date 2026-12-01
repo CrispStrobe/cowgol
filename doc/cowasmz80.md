@@ -67,6 +67,7 @@ includes base opcodes, CB/ED groups, DD/FD indexing and indexed CB operations.
 | Area | Accepted forms and restrictions |
 | --- | --- |
 | Loads | Byte/pair immediates, register moves, `(HL)`, `(BC)`, `(DE)`, absolute memory, IX/IY offsets, SP transfers and I/R transfers with A. |
+| Intel load aliases | `MVI r,n` for B/C/D/E/H/L/A and `MVI M,n` for `(HL)`; `STA address` stores A at an absolute address. These retain the corresponding byte/address ranges. |
 | Arithmetic | Byte accumulator forms, ADD HL/IX/IY pairs, ADC/SBC HL pairs, increments/decrements, shifts/rotates and bit operations. Invalid pair or mixed-index combinations fail. |
 | Control flow | JP/CALL/RET conditions, JP indirect through HL/IX/IY, JR and NZ/Z/NC/C conditions, short DJNZ, RST, RETI and RETN. |
 | Stack/exchange | BC/DE/HL/AF/IX/IY pushes/pops; EX DE,HL; EX AF,AF'; EX (SP),HL/IX/IY and EXX. Cowgol-emitted B/D/H stack aliases mean BC/DE/HL only in PUSH/POP. |
@@ -130,6 +131,8 @@ division preserve this domain and reject overflow or division by zero.
 Bitwise operators use unsigned 32-bit words. Shift counts are 0..31; shifts
 operate on those words, with left-shift bits beyond bit 31 discarded. Unary
 operators, parentheses, `$`, forward labels and converging equates are supported.
+Case-insensitive identifiers may begin with a letter or underscore and continue
+with letters, digits or underscores, including compiler-generated local labels.
 
 Directives are `ORG`, `EQU`, `SET`, `DB`/`DEFB`, `DW`/`DEFW`, `DWORD`,
 `DS`/`DEFS`, `IF`/`ELSE`/`ENDIF`, `TITLE` and `END`. Character/string data
@@ -155,7 +158,8 @@ COWASMZ80="$PWD/bin/cowasm-for-z80-with-nncgen" \
 ```
 
 The native qualification runner compiles every unchanged fixture named by
-`tests/build.py`, plus the public unsigned-DWORD and long/indexed contexts.
+`tests/build.py`, plus the public unsigned-DWORD, long/indexed and Intel-load-alias
+contexts.
 It assembles the same text with the pilot and explicit zmac reference,
 requires byte equality and independently checked layout, then executes both
 images with exact `.good` output and successful termination. BIOS comparison
