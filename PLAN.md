@@ -65,17 +65,15 @@ retain their original producing revisions.
 | Task | Saved work | Status and remaining gate |
 | --- | --- | --- |
 | P01 | [PR #22](https://github.com/CrispStrobe/cowgol/pull/22): corrected routine BIOS pin and regression | COMPLETE; all nine required jobs passed; merged into main at `f80ef483` with the exact tested tree |
-| P03 | [PR #23](https://github.com/CrispStrobe/cowgol/pull/23): stable generators and original-source comparison | IN PROGRESS; latest head `0b5a593d` also selects `native_targets.py` changes in the existing workflow; deterministic generation/Lua and timeout repairs retained; current-head hosted comparison remains |
-| A01 | [PR #24](https://github.com/CrispStrobe/cowgol/pull/24): assembler operands, expressions, metadata, failure preservation and undefined-layout diagnostics | IN PROGRESS; latest saved head `90ec50b5`; 30 focused tests on both compiler routes, seven finite cases and 14 CP/M-hosted assembler executions pass locally; exact current-head hosted gates remain; temporarily stacked on P03 |
-| P04 | [PR #25](https://github.com/CrispStrobe/cowgol/pull/25): bounded output and managed worker lifecycle | IN PROGRESS; fresh packaged payload passes Node 22 and three browser engines; hosted operating-system matrix pending |
+| P03 | [PR #23](https://github.com/CrispStrobe/cowgol/pull/23): stable generators and original-source comparison | COMPLETE; 38 required jobs passed, merged at `2457b554` with exact qualified tree |
+| A01 | [PR #24](https://github.com/CrispStrobe/cowgol/pull/24): assembler hardening and located layout diagnostics | COMPLETE for scoped A01; 45 required jobs passed, merged at `551ce940` with exact qualified tree; production adoption remains A02/A03 |
+| P04 | [PR #25](https://github.com/CrispStrobe/cowgol/pull/25): bounded output and managed worker lifecycle | IN PROGRESS; Windows checkout-byte repair `33ef7342`, now reconciled with P03/A01 main at `100a34ae`; new 45-job qualification required |
 | D02 | [PR #26](https://github.com/CrispStrobe/cowgol/pull/26): core/bootstrap isolation plus selected native build/check boundaries | IN PROGRESS; selected-target code `a2d4fed2`, evidence head `2d40b2a2`, is locally qualified including stale metadata/bytecode repair; exact current-head hosted gates and optional-reference acquisition/distribution remain |
 | D01 | [PR #27](https://github.com/CrispStrobe/cowgol/pull/27): exact provenance inventory and required notices | IN PROGRESS; inventory, required notices and complete reconstruction locally qualified; ordinary-checkout byte preservation also verified; hosted gates and integration pending |
 | C01 | [PR #29](https://github.com/CrispStrobe/cowgol/pull/29): explicit portable host/embedded-console C profiles | IN PROGRESS; evidence head `2af24ece`, clean producer `b177e3f3`; nine native-C byte matches, eight executions, missing-callback rejection, Node 22/24 and three browser engines qualified locally; hosted OS gates and integration remain |
 | D03 | [PR #30](https://github.com/CrispStrobe/cowgol/pull/30): CP/M component inventory and trusted-source verification | IN PROGRESS; evidence head `b6c62183`, clean producer `30bad5b2`; full source/notice and 26-payload reconstruction controls pass locally; temporarily based on D01; broader package closure and linked SDK attribution remain open |
 
-P01 is integrated on both main and master at `f80ef483210a4f40050042e96f00b7048c9fc2f5`.
-The other implementation branches have incorporated that qualified main
-change and are awaiting their own current-head hosted gates. Queued/skipped
+P01, P03 and A01 are integrated on main at `551ce940c72c2dfbe8e75b69270ab99a4e536449`; master remains at qualified P01 `f80ef483210a4f40050042e96f00b7048c9fc2f5`. The remaining branches require reconciliation and exact current-head hosted gates. See the [1 December integration checkpoint](reports/plan-continuation-20261130/integration-20261201.json). Queued/skipped
 jobs are not passed checks, and the remaining roadmap is not complete. Keep A02/A03 and P02
 behind their stated package/consumer prerequisites; D03 consumes the exact
 D01 disposition instead of inferring permission from the repository license.

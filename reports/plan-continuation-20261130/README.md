@@ -214,3 +214,8 @@ all exact-source gates, update the tracker, then stop after verified delivery.
 New roadmap feature work is outside that finishing task. Read the actual
 remote branches and current gate map before acting; all task reports and
 this interaction evidence are saved remotely.
+
+
+## 1 December integration checkpoint
+
+P03/PR23 and A01/PR24 have integrated normally with 38 and 45 actual successful jobs respectively. Main is `551ce940c72c2dfbe8e75b69270ab99a4e536449`, tree `5631669acf499d13501b76306c0ced8ed5560a4f`; master remains at the qualified P01 ancestor. [Exact run/job, artifact and merge identities](integration-20261201.json) retain the checked producer/consumer receipts and distinguish post-merge repeats. P04/PR25 now incorporates both qualified main changes at `100a34ae`; its new 45-job matrix is required. Do not merge the older successful D02/D01/C01/D03 heads without reconciling and qualifying the actual prospective trees. Production still uses zmac; all uncompleted adoption and licensing tasks remain open.

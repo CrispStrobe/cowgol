@@ -147,11 +147,14 @@
       ],
       "minimumJobs": 38,
       "fullTierRequired": true,
-      "dependencies": []
+      "dependencies": [],
+      "integrated": true,
+      "mergeCommit": "2457b5540cff3dab6f563ab76011244e69817f56",
+      "qualifiedTree": "4521217dcf9aa2fc500d6439a13a2b3a06012b91"
     },
     {
       "number": 24,
-      "observedHead": "90ec50b5f0e29d784f9553d5820844c7862c628a",
+      "observedHead": "06663a1cf73c49369ca24594c81db5af35df8b92",
       "requiredWorkflows": [
         ".github/workflows/ccpp.yml",
         ".github/workflows/brickwright.yml",
@@ -171,11 +174,15 @@
       "dependencies": [
         22,
         23
-      ]
+      ],
+      "integrated": true,
+      "mergeCommit": "551ce940c72c2dfbe8e75b69270ab99a4e536449",
+      "qualifiedTree": "5631669acf499d13501b76306c0ced8ed5560a4f",
+      "testedMergeCheckout": "c355829df3f66d976534e34f2c66fd940c8d44a6"
     },
     {
       "number": 25,
-      "observedHead": "5d272ffd8928e173bde3b95904bcabf4bb590721",
+      "observedHead": "100a34ae4671e55d277fa5eb532e63fcc714b6ec",
       "requiredWorkflows": [
         ".github/workflows/ccpp.yml",
         ".github/workflows/brickwright.yml",
@@ -187,15 +194,16 @@
         ".github/workflows/brickwright-riscv.yml",
         ".github/workflows/brickwright-targets.yml",
         ".github/workflows/wasm-application-host.yml",
-        ".github/workflows/wasm-cpm-board.yml"
+        ".github/workflows/wasm-cpm-board.yml",
+        ".github/workflows/source-reproducibility.yml"
       ],
-      "minimumJobs": 42,
+      "minimumJobs": 45,
       "fullTierRequired": true,
       "dependencies": []
     },
     {
       "number": 26,
-      "observedHead": "2d40b2a24943619de1ef367d97194bfce26609e8",
+      "observedHead": "c9522ed426c6bf4076085fa5c8b392934d926906",
       "requiredWorkflows": [
         ".github/workflows/core-build.yml",
         ".github/workflows/ccpp.yml",
@@ -208,9 +216,10 @@
         ".github/workflows/brickwright-riscv.yml",
         ".github/workflows/brickwright-targets.yml",
         ".github/workflows/wasm-application-host.yml",
-        ".github/workflows/wasm-cpm-board.yml"
+        ".github/workflows/wasm-cpm-board.yml",
+        ".github/workflows/source-reproducibility.yml"
       ],
-      "minimumJobs": 44,
+      "minimumJobs": 47,
       "fullTierRequired": true,
       "dependencies": [],
       "qualifiedLocalProducer": "a2d4fed2771115d01621e8d6fa7a3f41a16b629d"
@@ -288,7 +297,7 @@
     "core-build.yml": "Require isolated-core builds/executions with optional sources physically absent and selected-targets builds/checks with missing selected prerequisites, mixed executor selection, equal-size/preserved-timestamp metadata/bytecode invalidation and CC override controls. Require publication/output preservation.",
     "wasm-cgen-profiles.yml": "Require one fresh source-bound package, nine exact native-driver C matches, independent execution or missing-callback linkage oracle, configuration and in-flight mutation controls, same-package Node Linux/Windows/macOS and all three browser page/worker jobs. Windows C-byte parity is distinct from native POSIX C execution."
   },
-  "qualifiedMain": "f80ef483210a4f40050042e96f00b7048c9fc2f5",
+  "qualifiedMain": "551ce940c72c2dfbe8e75b69270ab99a4e536449",
   "continuationBaselineMain": "f80ef483210a4f40050042e96f00b7048c9fc2f5",
   "observedMaster": "f80ef483210a4f40050042e96f00b7048c9fc2f5",
   "fullTierAdditionalWorkflowJobs": {
