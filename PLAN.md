@@ -209,13 +209,19 @@ reconciliation of all 106 public and 23 private branch heads. The A04 roadmap
 PR #37 integrated at `d371255e` after both actual routine jobs passed;
 main/master were aligned without force and historical experiments retained.
 
-Public [PR #39](https://github.com/CrispStrobe/cowgol/pull/39) saves final
-candidate `34220949` (tree `7a2b4d3a`). It preserves required Intel aliases,
+Public [PR #39](https://github.com/CrispStrobe/cowgol/pull/39) saves functional
+producer `34220949` (tree `7a2b4d3a`). It preserves required Intel aliases,
 underscore symbols, evaluated assertions and quoted DEFM data, fixes JR
 promotion against stale forward addresses, and proves a conservative source
 layout before removing reference-assembler residue after TOP. Address
 remapping, all DS/DEFS and unsupported syntax retain complete validated raw
 output. Independent public regressions preserve every discovered counterexample.
+
+Its current head `d9ef558b` (tree `940e407d`) corrects only the portable test
+summary's reference counter: all three cases already executed, but the field
+reported two targets. Corrected Node main/worker receipts differ only in that
+field; the original receipts and an explicit erratum are retained. The private
+compiler pin stays at the unchanged qualified functional producer `34220949`.
 
 Clean producer `34220949` and private consumer `8637d0c5` pass 57 Z80 and 33
 8080 tests in each bootstrap/native route, 50 strict native byte/layout cases,
@@ -236,7 +242,8 @@ have 29 passing program entries and Firefox page/worker each have 31, including
 the complete batch-relaxation application through both assemblers. All 89
 boundary tests pass. The earlier `da89a1ff` tree's 23 hosted passes and 28
 verified archives remain separate historical evidence. The final candidate's
-49 selected public hosted jobs, 12 private consumer jobs, routine evidence-PR
+49 selected public hosted jobs at `d9ef558b`, 12 private consumer jobs at the
+saved evidence head `848ca2b0`, routine evidence-PR
 checks, retained evidence and exact-tree integration remain required; queued,
 cancelled and skipped checks do not qualify it.
 See the [continuation record](reports/a03-corpus-adoption-20261201/README.md).

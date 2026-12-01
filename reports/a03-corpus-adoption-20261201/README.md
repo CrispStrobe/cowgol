@@ -1,9 +1,11 @@
 # A03: owned Z80 corpus adoption
 
-Current saved candidate: public `34220949` and private `8637d0c5` pass the
-complete local native, portable, file and contextual gates below. Hosted
-qualification and exact-tree integration remain required. Earlier checkpoints and their
-failed attempts keep their own source identities.
+Current public head `d9ef558b` adds only a qualification-summary counter fix to
+functional producer `34220949`. Public producer `34220949` and private consumer
+`8637d0c5` pass the complete local native, portable, file and contextual gates
+below; private evidence is now saved at `848ca2b0`. Hosted qualification of the
+current heads and exact-tree integration remain required. Earlier checkpoints
+and failed attempts keep their own source identities.
 
 ## Scope and reconciliation
 
@@ -289,12 +291,39 @@ by their retained Git identities instead of duplicating those unchanged files.
 Its v2 designation corrects prose spacing in the first compact draft; neither
 producer source nor qualification results changed.
 
+## Qualification-summary correction at d9ef558b
+
+Public follow-up `d9ef558b9abb77557f994a3faf4fefb52564ff0f`, tree
+`940e407d40e32866ef30b3b7cca74f06232c91a4`, changes only the
+`explicitZmacReferenceCases` counter in `tests/cpm-wasm/qualification.mjs`.
+The new complete application brought the actual explicit-reference executions
+to three per context; the old summary still counted two targets. Every actual
+execution, image comparison and output oracle had already run correctly.
+
+The corrected helper derives the count from actual result records. A fresh
+Node main/worker replay with the clean `d9ef558b` helper and retained qualified
+`34220949` package reports three in both contexts. All other receipt fields
+match the original records exactly, including all 29 program entries per
+context; package and native-reference bytes remain unchanged. The two original
+Firefox contexts also contain three actual references and 31 program entries
+each. Their archived summary field remains two and is explicitly corrected
+by this note; no original receipt or archive was rewritten.
+
+The [verification record](counter-fix-d9ef558b/verification.json) retains both
+source scopes, original receipt digests and complete corrected Node receipts.
+Compiler, runtime and producer implementation files are unchanged. The private
+compiler pin stays at its qualified functional producer `34220949`; fresh
+public hosted results must bind their own producer to the `d9ef558b` head or
+its exact-tree synthetic merge. The superseded `34220949` queue is not counted.
+
 ## Remaining gates and task scope
 
 This report is still an in-progress checkpoint. Complete local native, portable,
 file and contextual gates pass on the saved candidate. Complete retained
-evidence, all 49 selected public compiler jobs, the 12 required private
-consumer jobs, and routine evidence-PR checks remain required before integration. Expanded compiler CI includes the native CP/M/DOS producer gate. Queued, cancelled and skipped jobs do not
+evidence, all 49 selected public compiler jobs at `d9ef558b`, the 12 required
+private consumer jobs at `848ca2b0`, and routine evidence-PR checks remain
+required before integration. Expanded compiler CI includes the native
+CP/M/DOS producer gate. Queued, cancelled and skipped jobs do not
 establish qualification. Public main/master and private main have not moved
 to the new implementation.
 

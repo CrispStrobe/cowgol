@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "qualifierCommit": "d9ef558b9abb77557f994a3faf4fefb52564ff0f",
+  "qualifierTree": "940e407d40e32866ef30b3b7cca74f06232c91a4",
+  "producerCommit": "34220949bcf4663e4f2d5896eef47401520bf1ff",
+  "producerTree": "7a2b4d3a30f21429ffa1f5dd38db7207c25442b4",
+  "qualifierChangedFiles": [
+    "tests/cpm-wasm/qualification.mjs"
+  ],
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+    "tests/cpm-wasm/qualify-node.mjs",
+    "/workspace/scratch/cdee15ec733b/cowgol-z80-portable-final-34220949/.obj/a03-final-portable/attempt01/bundle",
+    "/workspace/scratch/b4ee90a2f5c3/bw-board",
+    "/workspace/scratch/cdee15ec733b/cowgol-z80-portable-final-34220949/.obj/a03-final-portable/attempt01/native/manifest.json",
+    "/workspace/scratch/cdee15ec733b/cowgol-progress/reports/a03-corpus-adoption-20261201/counter-fix-d9ef558b/node.json"
+  ],
+  "cwd": "/workspace/scratch/cdee15ec733b/cowgol-z80-qualification-metadata-fix",
+  "exit": 0,
+  "seconds": 4.339,
+  "sourceCleanBeforeAndAfter": true,
+  "packageAndNativeFilesUnchanged": true,
+  "nodeComparisons": [
+    {
+      "context": "main",
+      "oldReportedReferences": 2,
+      "actualReferences": 3,
+      "correctedReportedReferences": 3,
+      "allOtherReceiptFieldsIdentical": true,
+      "programEntries": 29
+    },
+    {
+      "context": "worker",
+      "oldReportedReferences": 2,
+      "actualReferences": 3,
+      "correctedReportedReferences": 3,
+      "allOtherReceiptFieldsIdentical": true,
+      "programEntries": 29
+    }
+  ],
+  "originalBrowserCountAudit": [
+    {
+      "context": "page",
+      "recordedReferences": 2,
+      "actualReferences": 3,
+      "programEntries": 31,
+      "scope": "Original34220949 receipt audited; no browser rerun claimed for this metadata-only check."
+    },
+    {
+      "context": "worker",
+      "recordedReferences": 2,
+      "actualReferences": 3,
+      "programEntries": 31,
+      "scope": "Original34220949 receipt audited; no browser rerun claimed for this metadata-only check."
+    }
+  ],
+  "oldNodeReceipt": {
+    "bytes": 98855,
+    "sha256": "5664e537916e4445f6454a5d6686f9f64a925e0ff7615b93cb8d119dfcab5e61"
+  },
+  "oldFirefoxReceipt": {
+    "bytes": 103980,
+    "sha256": "3999391e3f3029ab645c1050fc23705586abc872134a78096f0c2959e0bd4d67"
+  },
+  "newNodeReceipt": {
+    "bytes": 98855,
+    "sha256": "129ccfe2598d45eb84bff1a765e7e0e37379ee3dc9eaa4578b1cdd9563ccebce"
+  },
+  "sourceFile": {
+    "bytes": 29805,
+    "sha256": "2adf7117237836a450b1d51f5656dff0d57dd3ca0e327a763a2b94a04fbe641c"
+  },
+  "scope": "Focused metadata correction: actual Node main/worker executions use the previously qualified34220949 package. No production bytes, original archive or old receipt is rewritten; final hosted qualification binds its own producer to d9ef558b."
+}
