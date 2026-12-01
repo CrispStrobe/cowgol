@@ -64,6 +64,7 @@ def _case(identifier, entries, *, category="encoding", origin=0x100,
         "reference_source": "\n".join(reference_lines) + "\n",
         "owned_status": owned_status, "reference_status": reference_status,
         "expected_hex": encoded.hex(),
+        "expected_origin": origin,
         "translation_rules": list(translation_rules),
         "line_map": list(range(1, len(lines) + 1)),
         "byte_spans": spans,
@@ -420,8 +421,10 @@ def cases():
               translation_rules=["Replace the sole forward ORG from address 0x0101 to 0x0104 with three explicit reserved zero bytes in the raw SjASMPlus output."],
               rationale="Cowgol's raw image covers the origin gap; a declared three-byte DS makes that same 0x0100..0x0104 image span explicit for the reference."))
     add(_case("bios-origin-span", [
-        _entry("out (255),a", [0xd3, 0xff]), _entry("ret", [0xc9]),
-    ], origin=0xff00, category="layout", rationale="The BIOS-style origin 0xFF00 produces exactly D3 FF C9 without 0xFF00 leading zero bytes."))
+        _label("bios_entry:"), _entry("out (255),a", [0xd3, 0xff]),
+        _entry("ret", [0xc9]), _entry("jp bios_entry", [0xc3, 0x00, 0xff]),
+    ], origin=0xff00, category="layout", expected_symbols={"bios_entry": 0xff00},
+              rationale="The BIOS-style origin 0xFF00 produces six bytes without leading origin padding; the independent JP FF00 and entry symbol bind the declared address."))
     add(_case("cpm-layout-symbols", [
         _entry("ld sp,ws", [0x31, 0x86, 1]), _entry("jp 0", [0xc3, 0, 0]),
         _label("top:"), _label("ws equ top+128"), _label("lomem equ ws+8"),

@@ -13,6 +13,7 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import math
 import os
 from pathlib import Path
 import platform
@@ -22,11 +23,14 @@ import signal
 import subprocess
 import sys
 import tempfile
+import tarfile
 import time
 
 
 ROOT = Path(__file__).resolve().parents[2]
 PIN = "ccc7c1747cead633fe82ae9a0922254683e5bc90"
+SOURCE_TREE = "8ba3343ee82974d158825d06d0a6f36ee8fa3e31"
+SOURCE_INVENTORY_SHA256 = "449d84c2f9a9e4dbd0aef7f1c4fbc93d1be8e3a9ea0a107d939e970c79904884"
 FLAGS = ["--nologo", "--syntax=aFw", "--color=off", "--fullpath=on",
          "--msg=all", "--utc", "--cleanonerror"]
 OUTPUT_LIMIT = 1024 * 1024
@@ -87,10 +91,56 @@ def check_package(package: Path) -> tuple[Path, dict]:
     payloads = manifest.get("payloads", [])
     if not isinstance(payloads, list):
         raise ValueError("invalid SjASMPlus payload inventory")
+    names = [entry.get("path") for entry in payloads if isinstance(entry, dict)]
+    required = {"sjasmplus", "sources.tar.gz", "LICENSE.md", "NOTICE.txt", "build.stdout",
+                "build.stderr", "version.stdout", "version.stderr", "no-lua.asm",
+                "no-lua.stdout", "no-lua.stderr"}
+    if len(names) != len(payloads) or len(names) != len(set(names)) or not required.issubset(names):
+        raise ValueError("incomplete or duplicate SjASMPlus payload inventory")
     for payload in payloads:
         path = checked_child(package, payload.get("path", ""))
         if file_record(path) != {key: payload.get(key) for key in ("size", "sha256")}:
             raise ValueError(f"SjASMPlus payload hash/size mismatch: {payload['path']}")
+    if executable.get("path") != "sjasmplus" or executable.get("version") != "1.24.1":
+        raise ValueError("unexpected SjASMPlus executable/version identity")
+    version = (package / "version.stdout").read_bytes() + (package / "version.stderr").read_bytes()
+    if version.decode().strip() != "1.24.1":
+        raise ValueError("SjASMPlus version evidence disagrees")
+    probe = manifest.get("noLuaProbe", {})
+    if (type(probe.get("status")) is not int or probe["status"] == 0
+            or probe.get("expectedDiagnostic") != "Unrecognized instruction: lua"
+            or b"Unrecognized instruction: lua" not in (package / "no-lua.stderr").read_bytes()
+            or (package / "no-lua.asm").read_bytes() != b"\torg 0\n\tlua\n\tendlua\n"):
+        raise ValueError("missing or inconsistent runtime no-Lua evidence")
+    for name in ("cxx", "make"):
+        tool = manifest.get("build", {}).get("toolchain", {}).get(name, {})
+        if (not tool.get("path") or not tool.get("version")
+                or not re.fullmatch(r"[0-9a-f]{64}", tool.get("sha256", ""))):
+            raise ValueError(f"missing {name} toolchain identity")
+    source = manifest["source"]
+    inventory = source.get("files")
+    if not isinstance(inventory, list) or not inventory:
+        raise ValueError("missing pinned source inventory")
+    canonical = json.dumps(inventory, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
+    if (source.get("tree") != SOURCE_TREE or source.get("manifestSha256") != SOURCE_INVENTORY_SHA256
+            or sha256(canonical) != SOURCE_INVENTORY_SHA256):
+        raise ValueError("source inventory differs from the reviewed pinned closure")
+    expected_members = {"sjasmplus/" + entry["path"]: entry for entry in inventory}
+    license_entry = expected_members.get("sjasmplus/LICENSE.md", {})
+    if file_record(package / "LICENSE.md") != {key: license_entry.get(key) for key in ("size", "sha256")}:
+        raise ValueError("standalone license differs from the pinned source notice")
+    with tarfile.open(package / "sources.tar.gz", "r:gz") as archive:
+        members = archive.getmembers()
+        names = [entry.name for entry in members]
+        if len(set(names)) != len(names) or set(names) != set(expected_members):
+            raise ValueError("source archive member inventory disagrees")
+        for member in members:
+            expected = expected_members[member.name]
+            if not member.isfile() or member.size != expected["size"] or member.size > 8 * 1024 * 1024:
+                raise ValueError(f"invalid source archive member: {member.name}")
+            data = archive.extractfile(member).read()
+            if sha256(data) != expected["sha256"]:
+                raise ValueError(f"source archive differs from pinned input: {member.name}")
     return binary, manifest
 
 
@@ -104,6 +154,8 @@ def clean_environment(work: Path) -> dict[str, str]:
 def run_command(command: list[str], work: Path, timeout: float = 10,
                 output_limit: int = OUTPUT_LIMIT) -> dict:
     """Retain finite diagnostics and kill the process group on a breached bound."""
+    if not math.isfinite(timeout) or not 0 < timeout <= 60 or output_limit <= 0:
+        raise ValueError("process bounds must be finite and positive; timeout at most 60s")
     stdout, stderr = work / "stdout.log", work / "stderr.log"
     started = time.monotonic()
     reason = None
@@ -245,6 +297,8 @@ def assemble_case(case: dict, kind: str, binary: Path, work: Path,
                 meta = json.loads((work / "program.json").read_text())
                 if meta.get("architecture") != "z80" or meta.get("schemaVersion") != 1:
                     problems.append("invalid owned metadata architecture/schema")
+                if meta.get("origin") != case.get("expected_origin", 0x100):
+                    problems.append("owned origin disagrees with independently expected address")
                 if image.is_file() and (meta.get("imageSize") != image.stat().st_size
                                        or meta.get("imageEnd", 0) - meta.get("origin", 0) != image.stat().st_size):
                     problems.append("owned metadata extent disagrees with actual output")
@@ -252,10 +306,14 @@ def assemble_case(case: dict, kind: str, binary: Path, work: Path,
         except (OSError, ValueError, KeyError) as error:
             problems.append(f"missing or invalid layout/symbol evidence: {error}")
     else:
-        if result["returncode"] == 0:
-            problems.append("invalid input returned zero")
+        if result["returncode"] != 1:
+            problems.append("expected diagnosed rejection exit 1, not success or a crash")
         diagnostic = case.get(kind + "_diagnostic") if not original else None
         logs = (work / "stdout.log").read_text(errors="replace") + (work / "stderr.log").read_text(errors="replace")
+        located_error = (r"program\.asm:\d+:\s+error" if kind == "owned"
+                         else r"program\.asm\(\d+\):\s+error:")
+        if not re.search(located_error, logs, flags=re.IGNORECASE):
+            problems.append("rejection lacks an error located in the original input")
         if diagnostic and diagnostic.lower() not in logs.lower():
             problems.append("expected diagnostic not observed")
         if kind == "owned":
@@ -296,16 +354,19 @@ def write_failure_control(reference: Path, stage: Path, timeout: float) -> dict:
     (work / "blocked.bin").mkdir()
     (work / "blocked.bin/previous").write_bytes(b"previous")
     result = run_command([str(reference), *FLAGS, "--raw=blocked.bin", "program.asm"], work, timeout)
-    result["sourcePreserved"] = (work / "program.asm").read_bytes() == source
-    result["destinationPreserved"] = (work / "blocked.bin/previous").read_bytes() == b"previous"
-    result["passed"] = (result["returncode"] != 0 and not result["termination"]
+    result["sourcePreserved"] = ((work / "program.asm").is_file()
+                                 and (work / "program.asm").read_bytes() == source)
+    result["destinationPreserved"] = ((work / "blocked.bin/previous").is_file()
+                                      and (work / "blocked.bin/previous").read_bytes() == b"previous")
+    result["writeErrorObserved"] = "error: opening file for write: blocked.bin" in (work / "stderr.log").read_text(errors="replace")
+    result["passed"] = (result["returncode"] == 1 and not result["termination"] and result["writeErrorObserved"]
                         and result["sourcePreserved"] and result["destinationPreserved"])
     write_json(work / "result.json", result)
     return result
 
 
 def qualify(package: Path, owned: Path, output: Path, timeout: float = 10) -> dict:
-    if timeout <= 0 or timeout > 60:
+    if not math.isfinite(timeout) or timeout <= 0 or timeout > 60:
         raise ValueError("timeout must be in (0, 60] seconds")
     reference, manifest = check_package(package)
     owned = owned.resolve(strict=True)
@@ -363,6 +424,15 @@ def qualify(package: Path, owned: Path, output: Path, timeout: float = 10) -> di
         builder.publish_directory(stage, output)
         stage = None
         return receipt
+    except Exception as error:
+        # A failed comparison is evidence. Keep raw child files even when an
+        # unexpected I/O/metadata error prevents completion of the full cohort.
+        if stage is not None:
+            write_json(stage / "fatal-error.json", {"passed": False, "error": str(error),
+                                                    "type": type(error).__name__})
+            print(f"incomplete failed attempt retained at {stage}", file=sys.stderr)
+            stage = None
+        raise
     finally:
         if stage is not None:
             shutil.rmtree(stage)
@@ -377,7 +447,7 @@ def main() -> int:
     args = parser.parse_args()
     try:
         receipt = qualify(args.sjasmplus_package, args.owned_assembler, args.output_dir, args.timeout)
-    except (OSError, ValueError, subprocess.SubprocessError) as error:
+    except (OSError, ValueError, RuntimeError, tarfile.TarError, subprocess.SubprocessError) as error:
         print(f"oracle qualification failed: {error}", file=sys.stderr)
         return 2
     print(json.dumps(receipt["summary"], sort_keys=True))

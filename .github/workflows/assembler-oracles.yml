@@ -80,9 +80,11 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: cowgol-sjasmplus-oracle-${{ matrix.os }}
+          include-hidden-files: true
           path: |
             .obj/sjasmplus-oracle/**
             .obj/assembler-oracle-results/**
+            .obj/.assembler-oracle-results-staging-*/**
             .obj/sjasmplus-build.log
             .obj/owned-assembler-build.log
             .obj/assembler-oracle-harness.log

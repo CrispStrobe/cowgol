@@ -3,12 +3,14 @@
 
 import copy
 import importlib.util
+import io
 import json
 import os
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import tarfile
 import unittest
 from unittest import mock
 
@@ -48,11 +50,33 @@ class OracleHarnessTests(unittest.TestCase):
         executable = path / "sjasmplus"
         executable.write_bytes(b"#!/bin/sh\nexit 0\n")
         executable.chmod(0o755)
+        source = b"test-only source identity\n"
+        inventory = [{"path": "LICENSE.md", "size": len(source), "sha256": Q.sha256(source)}]
+        canonical = json.dumps(inventory, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
+        digest = Q.sha256(canonical)
+        # Tiny synthetic source closure tests the same validation boundary;
+        # production always uses the hard-coded reviewed upstream inventory.
+        patch = mock.patch.object(Q, "SOURCE_INVENTORY_SHA256", digest)
+        patch.start()
+        self.addCleanup(patch.stop)
+        with tarfile.open(path / "sources.tar.gz", "w:gz") as archive:
+            info = tarfile.TarInfo("sjasmplus/LICENSE.md")
+            info.size = len(source)
+            archive.addfile(info, io.BytesIO(source))
+        for name, data in {"LICENSE.md": source, "NOTICE.txt": b"test-only notice",
+                           "build.stdout": b"", "build.stderr": b"", "version.stdout": b"1.24.1\n",
+                           "version.stderr": b"", "no-lua.asm": b"\torg 0\n\tlua\n\tendlua\n",
+                           "no-lua.stdout": b"", "no-lua.stderr": b"Unrecognized instruction: lua"}.items():
+            (path / name).write_bytes(data)
         manifest = {"schemaVersion": 1, "kind": "cowgol-sjasmplus-native-oracle",
-                    "source": {"commit": Q.PIN},
-                    "build": {"options": {"USE_LUA": 0, "USE_BUNDLED_LUA": 0}},
-                    "executable": {"path": "sjasmplus", **Q.file_record(executable)},
-                    "payloads": []}
+                    "source": {"commit": Q.PIN, "tree": Q.SOURCE_TREE,
+                               "files": inventory, "manifestSha256": digest},
+                    "build": {"options": {"USE_LUA": 0, "USE_BUNDLED_LUA": 0},
+                              "toolchain": {name: {"path": "/test-only", "version": "test-only",
+                                                   "sha256": "a" * 64} for name in ("cxx", "make")}},
+                    "executable": {"path": "sjasmplus", "version": "1.24.1", **Q.file_record(executable)},
+                    "noLuaProbe": {"status": 1, "expectedDiagnostic": "Unrecognized instruction: lua"},
+                    "payloads": [{"path": p.name, **Q.file_record(p)} for p in sorted(path.iterdir())]}
         Q.write_json(path / "manifest.json", manifest)
         return path, manifest
 
@@ -80,27 +104,57 @@ class OracleHarnessTests(unittest.TestCase):
                     Q.check_package(package)
 
     def test_corrupted_declared_source_payload_is_rejected(self):
-        package, manifest = self.package()
+        package, _ = self.package()
         source = package / "sources.tar.gz"
-        source.write_bytes(b"declared source closure")
-        manifest["payloads"] = [{"path": source.name, **Q.file_record(source)}]
-        Q.write_json(package / "manifest.json", manifest)
         source.write_bytes(b"changed source closure")
         with self.assertRaisesRegex(ValueError, "payload hash/size mismatch"):
             Q.check_package(package)
 
     def test_payload_cannot_escape_through_path_or_symlink(self):
         package, manifest = self.package()
+        originals = manifest["payloads"][:]
         outside = self.root / "outside"
         outside.write_bytes(b"outside")
         for name in ("../outside", str(outside), "linked"):
             with self.subTest(path=name):
                 if name == "linked":
                     (package / name).symlink_to(outside)
-                manifest["payloads"] = [{"path": name, **Q.file_record(outside)}]
+                manifest["payloads"] = originals + [{"path": name, **Q.file_record(outside)}]
                 Q.write_json(package / "manifest.json", manifest)
                 with self.assertRaises(ValueError):
                     Q.check_package(package)
+
+    def test_incomplete_or_duplicate_inventory_cannot_be_qualified(self):
+        package, manifest = self.package()
+        Q.check_package(package)
+        for payloads in ([], manifest["payloads"] + [manifest["payloads"][0]]):
+            with self.subTest(payloads=len(payloads)):
+                damaged = copy.deepcopy(manifest)
+                damaged["payloads"] = payloads
+                Q.write_json(package / "manifest.json", damaged)
+                with self.assertRaisesRegex(ValueError, "incomplete or duplicate"):
+                    Q.check_package(package)
+
+    def test_rehashed_archive_still_must_match_pinned_source_inputs(self):
+        package, manifest = self.package()
+        with tarfile.open(package / "sources.tar.gz", "w:gz") as archive:
+            data = b"test-only source identitX\n"
+            info = tarfile.TarInfo("sjasmplus/LICENSE.md")
+            info.size = len(data)
+            archive.addfile(info, io.BytesIO(data))
+        for entry in manifest["payloads"]:
+            if entry["path"] == "sources.tar.gz":
+                entry.update(Q.file_record(package / entry["path"]))
+        Q.write_json(package / "manifest.json", manifest)
+        with self.assertRaisesRegex(ValueError, "differs from pinned input"):
+            Q.check_package(package)
+
+    def test_missing_no_lua_runtime_evidence_is_rejected(self):
+        package, manifest = self.package()
+        manifest.pop("noLuaProbe")
+        Q.write_json(package / "manifest.json", manifest)
+        with self.assertRaisesRegex(ValueError, "no-Lua evidence"):
+            Q.check_package(package)
 
     def test_unmapped_or_unexplained_derivative_is_rejected(self):
         for mode in ("short", "outside", "unexplained"):
@@ -150,6 +204,17 @@ class OracleHarnessTests(unittest.TestCase):
         self.assertFalse(result["passed"])
         self.assertFalse(result["previousOutputsPreserved"])
 
+    def test_silent_error_or_crash_cannot_count_as_expected_rejection(self):
+        for body in ("raise SystemExit(1)\n", "import os, signal; os.kill(os.getpid(), signal.SIGKILL)\n"):
+            with self.subTest(body=body):
+                fake = self.executable(body)
+                case = self.case()
+                case["reference_status"] = "reject"
+                work = self.root / ("silent" if "SystemExit" in body else "crash")
+                result = Q.assemble_case(case, "reference", fake, work, 2)
+                self.assertFalse(result["passed"])
+                self.assertIn("rejection lacks an error located in the original input", result["problems"])
+
     def test_ambient_assembler_options_are_cleared(self):
         script = "import os; print(os.environ.get('SJASMPLUSOPTS', 'absent')); print(os.environ['LC_ALL'])"
         with mock.patch.dict(os.environ, {"SJASMPLUSOPTS": "--zxnext", "LC_ALL": "bad-locale"}):
@@ -163,6 +228,33 @@ class OracleHarnessTests(unittest.TestCase):
         self.assertEqual(result["termination"], "timeout")
         self.assertNotEqual(result["returncode"], 0)
         self.assertLess(result["seconds"], 3)
+
+    def test_nonfinite_timeout_cannot_disable_the_process_deadline(self):
+        for timeout in (float("nan"), float("inf"), -float("inf")):
+            with self.subTest(timeout=timeout), self.assertRaises(ValueError):
+                Q.run_command([sys.executable, "-c", "raise SystemExit(0)"], self.root, timeout=timeout)
+
+    def test_write_failure_damage_is_recorded_without_losing_evidence(self):
+        fake = self.executable("import shutil\nfrom pathlib import Path\n"
+                               "shutil.rmtree('blocked.bin')\n"
+                               "Path('program.asm').unlink()\nraise SystemExit(1)\n")
+        result = Q.write_failure_control(fake, self.root, 2)
+        self.assertFalse(result["passed"])
+        self.assertFalse(result["sourcePreserved"])
+        self.assertFalse(result["destinationPreserved"])
+        self.assertTrue((self.root / "output-write-control/result.json").is_file())
+
+    def test_wrong_origin_with_consistent_extent_is_rejected(self):
+        fake = self.executable("from pathlib import Path\nimport json\n"
+                               "Path('program.bin').write_bytes(b'\\x00')\n"
+                               "Path('program.lst').write_text('')\n"
+                               "Path('program.json').write_text(json.dumps({'schemaVersion':1,"
+                               "'architecture':'z80','symbols':{},'origin':0,'imageEnd':1,'imageSize':1}))\n")
+        case = self.case()
+        case["expected_origin"] = 0xff00
+        result = Q.assemble_case(case, "owned", fake, self.root / "run", 2)
+        self.assertFalse(result["passed"])
+        self.assertIn("owned origin disagrees with independently expected address", result["problems"])
 
     def test_excess_diagnostics_fail_even_if_process_exits_zero(self):
         result = Q.run_command([sys.executable, "-c", "print('x' * 100000)"],
