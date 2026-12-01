@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "repository": "CrispStrobe/cowgol",
+  "pr": 31,
+  "baseBeforeMerge": "15ccd57b58f3b4e3ba11a8f97cee9efea8f1483d",
+  "qualifiedHead": "9c21122efbbd1eefd72754122386c40f21121d90",
+  "ciProducer": "f1d080d83452ab06653d285548254abd1c0a1bc2",
+  "mergeCommit": "34603dff8887640e08660158749fcf05d1fc3e71",
+  "qualifiedTree": "8c414a5426a0617c46b7fb57a1e4281c5241a4f7",
+  "mergeTreeEqualsQualifiedTree": true,
+  "mergeMethod": "merge",
+  "expectedHeadChecked": true,
+  "freshRemoteFetchVerified": true,
+  "requiredHostedJobsPassed": 40,
+  "requiredHostedWorkflows": 12,
+  "artifactArchivesIndependentlyVerified": 17,
+  "unresolvedReviewThreads": 0,
+  "submittedBlockingReviews": 0,
+  "masterPreservedAt": "f765aee981d6387f9e6e79b0149f9354ba87bd84",
+  "postMergeChecks": "separate current-source snapshot, not inferred from pre-merge status"
+}

@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "headCommit": "9c21122efbbd1eefd72754122386c40f21121d90",
+  "producerCommit": "f1d080d83452ab06653d285548254abd1c0a1bc2",
+  "sourceTree": "8c414a5426a0617c46b7fb57a1e4281c5241a4f7",
+  "producerTreeEqualsHead": true,
+  "archiveCount": 17,
+  "allGithubArchiveDigestsVerified": true,
+  "package": {
+    "target": "cowgol-cpm-wasm-tools",
+    "sourceCommit": "f1d080d83452ab06653d285548254abd1c0a1bc2",
+    "sourceDirty": false,
+    "payloads": 29,
+    "compilerVersion": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.64 (a1fe3902bf73a3802eae0357d273d0e37ea79898)",
+    "assemblerSelection": {
+      "cpm8080": {
+        "default": "cowasm8080",
+        "alternatives": [
+          "zmac"
+        ],
+        "defaultTool": "cowasm-8080",
+        "layout": "cowasm-layout-v1"
+      },
+      "cpmz80": {
+        "default": "zmac",
+        "alternatives": [],
+        "defaultTool": "zmac",
+        "layout": "zmac-top-listing"
+      }
+    },
+    "components": 9,
+    "runtimeMembers": 16,
+    "defaultPayloadPolicySatisfied": false
+  },
+  "packageManifestSha256": "10a231d6ce4d3161b9f437ff7602ff2bf7d21c86989c84c55bb6953cb0e2e645",
+  "sourceInputs": 801,
+  "preparedMembers": 29,
+  "threeHostedPackagesByteIdentical": true,
+  "packageFilesCompared": 30,
+  "preparedPayloadsReconstructed": 28,
+  "boardCommit": "7ae919fdd9c88901617d0379bb537152154868de",
+  "nativeReferences": 16,
+  "hostedExecutionsIncludingProducer": 306,
+  "consumerExecutions": 264,
+  "additionalFreshWorkerRecoveryExecutions": 7,
+  "commonCrossHostResultsEqual": 21,
+  "nativeAssemblerCases": 7,
+  "cpmHostedAssemblerHosts": 2,
+  "receipts": [
+    {
+      "path": "cowgol-cpm-fresh-node-receipt/cpm-wasm-fresh-node.json",
+      "sha256": "41b50e06033d8f2d442421e50192743f93ff1e8a4bf512676cb5de5c988c0a9a",
+      "environment": "node",
+      "version": "v22.23.5",
+      "platform": "linux",
+      "architecture": "x64",
+      "browser": null,
+      "executions": 42,
+      "producerHost": true,
+      "lifecycleAndRecovery": true,
+      "nativeAndIndependentOracles": true
+    },
+    {
+      "path": "cowgol-cpm-node-ubuntu-24.04/cpm-wasm-node.json",
+      "sha256": "41b50e06033d8f2d442421e50192743f93ff1e8a4bf512676cb5de5c988c0a9a",
+      "environment": "node",
+      "version": "v22.23.5",
+      "platform": "linux",
+      "architecture": "x64",
+      "browser": null,
+      "executions": 42,
+      "producerHost": false,
+      "lifecycleAndRecovery": true,
+      "nativeAndIndependentOracles": true
+    },
+    {
+      "path": "cowgol-cpm-browser-firefox/cpm-wasm-browser.json",
+      "sha256": "f3e4d126d704466b3653fd6ee4eaec84a6e7ab42dc995ad9b1a1d3ac80961c71",
+      "environment": "browser",
+      "version": "153.0",
+      "platform": null,
+      "architecture": null,
+      "browser": "firefox",
+      "executions": 46,
+      "producerHost": false,
+      "lifecycleAndRecovery": true,
+      "nativeAndIndependentOracles": true
+    },
+    {
+      "path": "cowgol-cpm-browser-chromium/cpm-wasm-browser.json",
+      "sha256": "44b1cfe5e1301f8f6d1c1d8f18335eec0604dd6738d6d49a7bdfc5fa9613d63a",
+      "environment": "browser",
+      "version": "151.0.7922.34",
+      "platform": null,
+      "architecture": null,
+      "browser": "chromium",
+      "executions": 46,
+      "producerHost": false,
+      "lifecycleAndRecovery": true,
+      "nativeAndIndependentOracles": true
+    },
+    {
+      "path": "cowgol-cpm-browser-webkit/cpm-wasm-browser.json",
+      "sha256": "c33c76bc44553aa2fb2f1f85bc08a3438f9ac9ae3fe710c4b74939193d2fc0f4",
+      "environment": "browser",
+      "version": "26.5",
+      "platform": null,
+      "architecture": null,
+      "browser": "webkit",
+      "executions": 46,
+      "producerHost": false,
+      "lifecycleAndRecovery": true,
+      "nativeAndIndependentOracles": true
+    },
+    {
+      "path": "cowgol-cpm-node-macos-15-intel/cpm-wasm-node.json",
+      "sha256": "af10e22947db1fdec0fdc04cea706fb44560fb74c4401fd383f2a4c4d8d03eea",
+      "environment": "node",
+      "version": "v22.23.2",
+      "platform": "darwin",
+      "architecture": "x64",
+      "browser": null,
+      "executions": 42,
+      "producerHost": false,
+      "lifecycleAndRecovery": true,
+      "nativeAndIndependentOracles": true
+    },
+    {
+      "path": "cowgol-cpm-node-windows-latest/cpm-wasm-node.json",
+      "sha256": "ed63c7c19b7b250dfc9d4dc3a02b172fc4223a7cdc99668c9cea3b0a64b3f538",
+      "environment": "node",
+      "version": "v22.23.5",
+      "platform": "win32",
+      "architecture": "x64",
+      "browser": null,
+      "executions": 42,
+      "producerHost": false,
+      "lifecycleAndRecovery": true,
+      "nativeAndIndependentOracles": true
+    }
+  ],
+  "limits": [
+    "Only the stated reconciled head and equal-tree producer are qualified; later changes require fresh qualification.",
+    "Linux WebKit is not a physical Safari/macOS qualification.",
+    "Default payload license policy remains false."
+  ],
+  "nativeCatalogArtifactsVerified": [
+    "cpm8080",
+    "cpmz80",
+    "msdos"
+  ],
+  "nativeCpmCatalogImagesEqualExplicitZmacReferences": true,
+  "originalA02PayloadsRetainedByteIdentically": 28
+}
