@@ -281,11 +281,34 @@ def completed(stdout):
             "guest did not report successful assembler completion")
 
 
-def expected_file(path, expected):
-    actual = path.read_bytes()
+def record_file_bytes(actual, expected):
+    # These runtimes write complete 128-byte CP/M records. Permit exactly the
+    # final record's zero fill, not extra records or arbitrary trailing bytes.
+    expected_size = ((len(expected) + 127) // 128) * 128
+    require(len(actual) == expected_size, "guest file has an unexpected CP/M record count")
     require(actual[:len(expected)] == expected, "guest output does not match independently expected bytes")
     require(not any(actual[len(expected):]), "unexpected nonzero bytes after guest image")
     return actual
+
+
+def expected_file(path, expected):
+    return record_file_bytes(path.read_bytes(), expected)
+
+
+def metadata_file(path, expected):
+    actual = path.read_bytes()
+    # WriteMetadata emits JSON followed only by the file runtime's zero fill;
+    # it does not append a text EOF marker. Check the same record-size contract
+    # before parsing, including rejection of an appended all-zero record.
+    payload = actual.rstrip(b"\0")
+    record_file_bytes(actual, payload)
+    metadata = json.loads(payload.decode(), object_pairs_hook=unique_members)
+    # Python equality treats True == 1 and 29.0 == 29. Canonical JSON keeps
+    # those distinct and rejects nonfinite numeric tokens explicitly.
+    require(json.dumps(metadata, sort_keys=True, allow_nan=False)
+            == json.dumps(expected, sort_keys=True, allow_nan=False),
+            "guest metadata differs from independent layout oracle")
+    return metadata
 
 
 def qualify_host(gate, tools, owned, host, runtime, backend, linker, retro):
@@ -338,15 +361,13 @@ def qualify_host(gate, tools, owned, host, runtime, backend, linker, retro):
         def valid_case(case_dir, record):
             completed(execute(case_dir, "valid"))
             emitted = expected_file(case_dir / "output.bin", VALID_BYTES)
-            metadata = json.loads((case_dir / "layout.jsn").read_bytes().rstrip(b"\0\x1a").decode(),
-                                  object_pairs_hook=unique_members)
             expected_metadata = {
                 "schemaVersion": 1, "architecture": "z80", "origin": 256,
                 "imageEnd": 285, "imageSize": 29, "initialSP": 413,
                 "symbols": {"TOP": 285, "WS": 413, "LOMEM": 421},
                 "stackBytes": 128, "workspaceBytes": 8,
             }
-            require(metadata == expected_metadata, "guest metadata differs from independent layout oracle")
+            metadata = metadata_file(case_dir / "layout.jsn", expected_metadata)
             record.update({"completed": True, "expectedImageHex": VALID_BYTES.hex(),
                            "fileBytes": len(emitted), "metadata": metadata})
 
@@ -374,7 +395,14 @@ def qualify_host(gate, tools, owned, host, runtime, backend, linker, retro):
         def shrinking_case(case_dir, record):
             completed(execute(case_dir, "shrinking-forward-division"))
             expected_file(case_dir / "output.bin", SHRINKING_BYTES)
-            record.update({"completed": True, "expectedImageHex": SHRINKING_BYTES.hex()})
+            metadata = metadata_file(case_dir / "layout.jsn", {
+                "schemaVersion": 1, "architecture": "z80", "origin": 256,
+                "imageEnd": 258, "imageSize": 2, "initialSP": None,
+                "symbols": {"TOP": None, "WS": None, "LOMEM": None},
+                "stackBytes": None, "workspaceBytes": None,
+            })
+            record.update({"completed": True, "expectedImageHex": SHRINKING_BYTES.hex(),
+                           "metadata": metadata})
 
         gate.case(row, "shrinking-forward-division", work, SHRINKING_SOURCE, shrinking_case)
         row["status"] = "passed"
