@@ -136,6 +136,36 @@ Cowgol's range checks or turn the external tool into an automatic fallback.
 The companion [candidate assessment](assembler-oracles-20261201.md) records
 the wider production-provider and distribution requirements.
 
+## Supplementary emitted-source inventory
+
+The separate inventory runner examines unchanged source generated from the
+46 public native fixtures, `examples/helloworld.cow`, both public Z80 inline
+fixtures and the unchanged reference BIOS. It uses the retained qualified
+A03 portable compiler package to produce assembly; it does not rebuild or
+relabel that compiler as the current checkout. The package's actual producer
+remains `a56c9ee3f8900d46adbe5abdb56e2fb603242384`.
+
+```sh
+python3 tests/assembler-oracles/inventory.py \
+  --package reports/a03-z80-adoption-20261201/cowgol-cpm-wasm-tools.zip \
+  --owned-assembler .obj/a04a-cowasmz80 \
+  --sjasmplus-package .obj/sjasmplus-oracle \
+  --output-dir .obj/a04a-source-inventory
+```
+
+This explicitly selected supplement additionally requires Node. It verifies
+the retained ZIP's immutable digest and all 31 declared payloads before use,
+snapshots the current public inputs and records every generated assembly,
+owned/reference result and lexical syntax count. Existing nonempty evidence
+directories are refused. Whole-image matches, reference rejections and
+successful-output mismatches remain different outcomes. A completed inventory
+can include incompatibilities; it is not a provider qualification gate.
+
+The continuation report records the observed 50-input result. It supplies
+the actual dialect inventory required by A04a while keeping the 67 independent
+encoding/layout cases as the routine native oracle cohort. This supplement
+performs no new CP/M guest execution and does not migrate application assets.
+
 ## Receipts and failure handling
 
 Each case retains original/derivative assembly, stdout/stderr, status,
