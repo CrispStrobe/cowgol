@@ -1,0 +1,183 @@
+Environment changed --- regenerating
+AB
+loading build.py
+loading config.py
+loading native_targets.py
+loading src/toolchains.py
+loading build/c.py
+loading build/utils.py
+loading build/toolchain.py
+loading build/tass64.py
+loading build/nasm.py
+loading src/cowfe/build.py
+loading src/build.py
+loading third_party/lemon/build.py
+loading bootstrap/build.py
+loading rt/cgen/build.py
+loading src/cowbe/build.py
+loading tools/newgen/build.py
+loading build/yacc.py
+loading build/gpp.py
+loading src/cowlink/build.py
+loading src/cowwrap/build.py
+loading rt/cpm/build.py
+loading third_party/zmac/build.py
+loading rt/cpmz/build.py
+loading examples/build.py
+[1/109] CC third_party/lemon/+lemon-cowgol/third_party/lemon/lemon-cowgol.c
+[2/109] FLEX tools/newgen/+lexer
+[3/109] CC third_party/lemon/+lemon/third_party/lemon/lemon.c
+[4/109] MKIBURGCODES src/+iburgcodes
+[5/109] CLINK third_party/lemon/+lemon
+[6/109] LEMON tools/newgen/+parser
+[7/109] CLINK third_party/lemon/+lemon-cowgol
+[8/109] CC tools/newgen/+newgen/tools/newgen/main.c
+[9/109] CC tools/newgen/+newgen/tools/newgen/utils.c
+[10/109] CC tools/newgen/+newgen/tools/newgen/+parser/parser.c
+[11/109] CC tools/newgen/+newgen/tools/newgen/+lexer/lexer.yy.c
+[12/109] LEMON-COWGOL src/cowfe/+parser
+[13/109] MKCOBOUT src/+coboutcoh
+[14/109] MKMIDCODESFE src/+midcodesfecoh
+[15/109] COPY src/cowfe/+arch-cgen
+[16/109] CC bootstrap/+cowfe/bootstrap/cowfe-cgen.bootstrap.c
+[17/109] CLINK bootstrap/+cowfe
+[18/109] CC bootstrap/+cowwrap/bootstrap/cowwrap.bootstrap.c
+[19/109] CLINK tools/newgen/+newgen
+[20/109] CC bootstrap/+cowbe/bootstrap/cowbe-cgen.bootstrap.c
+[21/109] RULE src/cowbe/+src/cowbe/+gen-cgen/preprocessed
+[22/109] CLINK bootstrap/+cowbe
+[23/109] CLINK bootstrap/+cowwrap
+[24/109] CC bootstrap/+cowlink/bootstrap/cowlink-cgen.bootstrap.c
+[25/109] COWFE-NCGEN src/cowfe/+src/cowfe/+src/cowfe/+cowfe-for-cgen-with-ncgen/main/cowfe
+[26/109] NEWGEN src/cowbe/+gen-cgen
+[27/109] MKMIDCODESBE src/+midcodesbecoh
+[28/109] MKCOBIN src/+cobincoh
+[29/109] CLINK bootstrap/+cowlink
+[30/109] COWWRAP-NCGEN rt/cgen/+cowgolcoo
+[31/109] COWBE-NCGEN src/cowfe/+src/cowfe/+cowfe-for-cgen-with-ncgen/main
+[32/109] COPY src/cowlink/+arch-cgen
+[33/109] COWFE-NCGEN src/cowbe/+src/cowbe/+src/cowbe/+cowbe-for-cgen-with-ncgen/main/cowfe
+[34/109] COWLINK-NCGEN src/cowfe/+src/cowfe/+cowfe-for-cgen-with-ncgen/cowlink
+[35/109] COWBE-NCGEN src/cowbe/+src/cowbe/+cowbe-for-cgen-with-ncgen/main
+[36/109] COWFE-NCGEN src/cowlink/+src/cowlink/+src/cowlink/+cowlink-for-cgen-with-ncgen/main/cowfe
+[37/109] COWLINK-NCGEN src/cowbe/+src/cowbe/+cowbe-for-cgen-with-ncgen/cowlink
+[38/109] COWBE-NCGEN src/cowlink/+src/cowlink/+cowlink-for-cgen-with-ncgen/main
+[39/109] COPY src/cowfe/+arch-16bit
+[40/109] CC src/cowfe/+cowfe-for-cgen-with-ncgen/src/cowfe/+src/cowfe/+cowfe-for-cgen-with-ncgen/cowlink/cowfe-for-cgen-with-ncgen.c
+[41/109] CLINK src/cowfe/+cowfe-for-cgen-with-ncgen
+[42/109] CC src/cowbe/+cowbe-for-cgen-with-ncgen/src/cowbe/+src/cowbe/+cowbe-for-cgen-with-ncgen/cowlink/cowbe-for-cgen-with-ncgen.c
+[43/109] RULE src/cowbe/+src/cowbe/+gen-8080/preprocessed
+[44/109] COWLINK-NCGEN src/cowlink/+src/cowlink/+cowlink-for-cgen-with-ncgen/cowlink
+[45/109] CLINK src/cowbe/+cowbe-for-cgen-with-ncgen
+[46/109] COWFE-NNCGEN src/cowfe/+src/cowfe/+src/cowfe/+cowfe-for-16bit-with-nncgen/main/cowfe
+[47/109] CC src/cowlink/+cowlink-for-cgen-with-ncgen/src/cowlink/+src/cowlink/+cowlink-for-cgen-with-ncgen/cowlink/cowlink-for-cgen-with-ncgen.c
+[48/109] NEWGEN src/cowbe/+gen-8080
+[49/109] CLINK src/cowlink/+cowlink-for-cgen-with-ncgen
+[50/109] COWFE-NCGEN src/cowbe/+src/cowbe/+src/cowbe/+cowbe-for-8080-with-ncgen/main/cowfe
+[51/109] COWBE-NNCGEN src/cowfe/+src/cowfe/+cowfe-for-16bit-with-nncgen/main
+[52/109] COPY src/cowlink/+arch-ncpm
+[53/109] COWLINK-NNCGEN src/cowfe/+src/cowfe/+cowfe-for-16bit-with-nncgen/cowlink
+[54/109] COWBE-NCGEN src/cowbe/+src/cowbe/+cowbe-for-8080-with-ncgen/main
+[55/109] COWFE-NCGEN src/cowlink/+src/cowlink/+src/cowlink/+cowlink-for-ncpm-with-ncgen/main/cowfe
+[56/109] COWLINK-NCGEN src/cowbe/+src/cowbe/+cowbe-for-8080-with-ncgen/cowlink
+[57/109] COWBE-NCGEN src/cowlink/+src/cowlink/+cowlink-for-ncpm-with-ncgen/main
+[58/109] COWFE-NCGEN src/cowwrap/+src/cowwrap/+src/cowwrap/+cowwrap-with-ncgen/main/cowfe
+[59/109] CC src/cowfe/+cowfe-for-16bit-with-nncgen/src/cowfe/+src/cowfe/+cowfe-for-16bit-with-nncgen/cowlink/cowfe-for-16bit-with-nncgen.c
+[60/109] CLINK src/cowfe/+cowfe-for-16bit-with-nncgen
+[61/109] COWLINK-NCGEN src/cowlink/+src/cowlink/+cowlink-for-ncpm-with-ncgen/cowlink
+[62/109] CC src/cowbe/+cowbe-for-8080-with-ncgen/src/cowbe/+src/cowbe/+cowbe-for-8080-with-ncgen/cowlink/cowbe-for-8080-with-ncgen.c
+[63/109] CLINK src/cowbe/+cowbe-for-8080-with-ncgen
+[64/109] COWBE-NCGEN src/cowwrap/+src/cowwrap/+cowwrap-with-ncgen/main
+[65/109] CC src/cowlink/+cowlink-for-ncpm-with-ncgen/src/cowlink/+src/cowlink/+cowlink-for-ncpm-with-ncgen/cowlink/cowlink-for-ncpm-with-ncgen.c
+[66/109] BISON third_party/zmac/+parser
+[67/109] COWFE-NCPM examples/+examples/+examples/+argv-for-ncpm/main/cowfe
+[68/109] COWFE-NCPM examples/+examples/+examples/+file-for-ncpm/main/cowfe
+[69/109] COWFE-NCPM examples/+examples/+examples/+filetester-for-ncpm/main/cowfe
+[70/109] COWFE-NCPM examples/+examples/+examples/+helloworld-for-ncpm/main/cowfe
+[71/109] COWFE-NCPM examples/+examples/+examples/+icando-for-ncpm/main/cowfe
+[72/109] COWFE-NCPM examples/+examples/+examples/+mandel-for-ncpm/main/cowfe
+[73/109] COWLINK-NCGEN src/cowwrap/+src/cowwrap/+cowwrap-with-ncgen/cowlink
+[74/109] CLINK src/cowlink/+cowlink-for-ncpm-with-ncgen
+[75/109] COWWRAP-NCGEN rt/cpm/+cowgolcoo
+[76/109] CC third_party/zmac/+zmac/third_party/zmac/mio.c
+[77/109] CC third_party/zmac/+zmac/third_party/zmac/zi80dis.cpp
+[78/109] COWBE-NCPM examples/+examples/+argv-for-ncpm/main
+[79/109] COWBE-NCPM examples/+examples/+file-for-ncpm/main
+[80/109] CC third_party/zmac/+zmac/third_party/zmac/+parser/parser.c
+[81/109] COWBE-NCPM examples/+examples/+filetester-for-ncpm/main
+[82/109] COWBE-NCPM examples/+examples/+helloworld-for-ncpm/main
+[83/109] COWBE-NCPM examples/+examples/+icando-for-ncpm/main
+[84/109] COWBE-NCPM examples/+examples/+mandel-for-ncpm/main
+[85/109] CLINK third_party/zmac/+zmac
+[86/109] CC src/cowwrap/+cowwrap-with-ncgen/src/cowwrap/+src/cowwrap/+cowwrap-with-ncgen/cowlink/cowwrap-with-ncgen.c
+[87/109] COWLINK-NCPM examples/+examples/+argv-for-ncpm/cowlink
+[88/109] COWLINK-NCPM examples/+examples/+file-for-ncpm/cowlink
+[89/109] COWLINK-NCPM examples/+examples/+filetester-for-ncpm/cowlink
+[90/109] COWLINK-NCPM examples/+examples/+helloworld-for-ncpm/cowlink
+[91/109] COWLINK-NCPM examples/+examples/+icando-for-ncpm/cowlink
+[92/109] COWLINK-NCPM examples/+examples/+mandel-for-ncpm/cowlink
+[93/109] CLINK src/cowwrap/+cowwrap-with-ncgen
+[94/109] ZMAC examples/+argv-for-ncpm
+[95/109] ZMAC examples/+file-for-ncpm
+[96/109] ZMAC examples/+filetester-for-ncpm
+[97/109] ZMAC examples/+helloworld-for-ncpm
+[98/109] ZMAC examples/+icando-for-ncpm
+[99/109] ZMAC examples/+mandel-for-ncpm
+[100/109] EXPORT src/+ncpm/bin/cowfe-ncpm
+[101/109] EXPORT src/+ncpm/bin/cowbe-ncpm
+[102/109] EXPORT src/+ncpm/bin/cowlink-ncpm
+[103/109] EXPORT src/+ncpm/bin/cowwrap-ncpm
+[104/109] EXPORT +target-ncpm/bin/targets/ncpm/argv.com
+[105/109] EXPORT +target-ncpm/bin/targets/ncpm/file.com
+[106/109] EXPORT +target-ncpm/bin/targets/ncpm/filetester.com
+[107/109] EXPORT +target-ncpm/bin/targets/ncpm/helloworld.com
+[108/109] EXPORT +target-ncpm/bin/targets/ncpm/icando.com
+[109/109] EXPORT +target-ncpm/bin/targets/ncpm/mandel.com
+[1/48] RULE src/cowbe/+src/cowbe/+gen-z80/preprocessed
+[2/48] COPY src/cowlink/+arch-ncpmz
+[3/48] NEWGEN src/cowbe/+gen-z80
+[4/48] COWFE-NCGEN src/cowlink/+src/cowlink/+src/cowlink/+cowlink-for-ncpmz-with-ncgen/main/cowfe
+[5/48] COWFE-NCGEN src/cowbe/+src/cowbe/+src/cowbe/+cowbe-for-z80-with-ncgen/main/cowfe
+[6/48] COWBE-NCGEN src/cowlink/+src/cowlink/+cowlink-for-ncpmz-with-ncgen/main
+[7/48] COWLINK-NCGEN src/cowlink/+src/cowlink/+cowlink-for-ncpmz-with-ncgen/cowlink
+[8/48] COWBE-NCGEN src/cowbe/+src/cowbe/+cowbe-for-z80-with-ncgen/main
+[9/48] COWLINK-NCGEN src/cowbe/+src/cowbe/+cowbe-for-z80-with-ncgen/cowlink
+[10/48] CC src/cowlink/+cowlink-for-ncpmz-with-ncgen/src/cowlink/+src/cowlink/+cowlink-for-ncpmz-with-ncgen/cowlink/cowlink-for-ncpmz-with-ncgen.c
+[11/48] COWFE-NCPMZ examples/+examples/+examples/+argv-for-ncpmz/main/cowfe
+[12/48] COWFE-NCPMZ examples/+examples/+examples/+file-for-ncpmz/main/cowfe
+[13/48] COWFE-NCPMZ examples/+examples/+examples/+filetester-for-ncpmz/main/cowfe
+[14/48] COWFE-NCPMZ examples/+examples/+examples/+helloworld-for-ncpmz/main/cowfe
+[15/48] COWFE-NCPMZ examples/+examples/+examples/+icando-for-ncpmz/main/cowfe
+[16/48] COWFE-NCPMZ examples/+examples/+examples/+mandel-for-ncpmz/main/cowfe
+[17/48] CLINK src/cowlink/+cowlink-for-ncpmz-with-ncgen
+[18/48] COWWRAP-NCGEN rt/cpmz/+cowgolcoo
+[19/48] CC src/cowbe/+cowbe-for-z80-with-ncgen/src/cowbe/+src/cowbe/+cowbe-for-z80-with-ncgen/cowlink/cowbe-for-z80-with-ncgen.c
+[20/48] EXPORT src/+ncpmz/bin/cowfe-ncpmz
+[21/48] CLINK src/cowbe/+cowbe-for-z80-with-ncgen
+[22/48] EXPORT src/+ncpmz/bin/cowlink-ncpmz
+[23/48] COWBE-NCPMZ examples/+examples/+argv-for-ncpmz/main
+[24/48] COWBE-NCPMZ examples/+examples/+file-for-ncpmz/main
+[25/48] COWBE-NCPMZ examples/+examples/+filetester-for-ncpmz/main
+[26/48] COWBE-NCPMZ examples/+examples/+helloworld-for-ncpmz/main
+[27/48] COWBE-NCPMZ examples/+examples/+icando-for-ncpmz/main
+[28/48] COWBE-NCPMZ examples/+examples/+mandel-for-ncpmz/main
+[29/48] COWLINK-NCPMZ examples/+examples/+argv-for-ncpmz/cowlink
+[30/48] COWLINK-NCPMZ examples/+examples/+file-for-ncpmz/cowlink
+[31/48] COWLINK-NCPMZ examples/+examples/+filetester-for-ncpmz/cowlink
+[32/48] COWLINK-NCPMZ examples/+examples/+helloworld-for-ncpmz/cowlink
+[33/48] COWLINK-NCPMZ examples/+examples/+icando-for-ncpmz/cowlink
+[34/48] COWLINK-NCPMZ examples/+examples/+mandel-for-ncpmz/cowlink
+[35/48] ZMAC examples/+argv-for-ncpmz
+[36/48] ZMAC examples/+file-for-ncpmz
+[37/48] ZMAC examples/+filetester-for-ncpmz
+[38/48] ZMAC examples/+helloworld-for-ncpmz
+[39/48] ZMAC examples/+icando-for-ncpmz
+[40/48] ZMAC examples/+mandel-for-ncpmz
+[41/48] EXPORT src/+ncpmz/bin/cowbe-ncpmz
+[42/48] EXPORT src/+ncpmz/bin/cowwrap-ncpmz
+[43/48] EXPORT +target-ncpmz/bin/targets/ncpmz/argv.com
+[44/48] EXPORT +target-ncpmz/bin/targets/ncpmz/file.com
+[45/48] EXPORT +target-ncpmz/bin/targets/ncpmz/filetester.com
+[46/48] EXPORT +target-ncpmz/bin/targets/ncpmz/helloworld.com
+[47/48] EXPORT +target-ncpmz/bin/targets/ncpmz/icando.com
+[48/48] EXPORT +target-ncpmz/bin/targets/ncpmz/mandel.com

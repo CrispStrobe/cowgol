@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "cc456c928877844dd250482ab9077f41b03e1698",
+  "sourceTree": "5c0e5e0649e94d3c5444955d82c4d639eb6112b0",
+  "sourceDirty": false,
+  "boardCommit": "7ae919fdd9c88901617d0379bb537152154868de",
+  "packageManifest": {
+    "bytes": 190992,
+    "sha256": "d3fe952cbef276d8a373b8873425bf9b43481539fe93c352f816c3dad431da24",
+    "sourceCommit": "cc456c928877844dd250482ab9077f41b03e1698",
+    "sourceDirty": false
+  },
+  "ordinaryCasesPerContext": 14,
+  "frontendFailuresPerContext": 2,
+  "ownedAssemblerFailuresPerContext": 1,
+  "explicitZmacReferenceCasesPerContext": 1,
+  "rejectedAssemblerChoicesPerContext": 2,
+  "concurrentRequestsPerContext": 2,
+  "samePackageAcrossAllHosts": true,
+  "commonExecutionReceiptsEqualAcrossAllHosts": true,
+  "totalCompilationExecutions": 180,
+  "freshWorkerRecoveries": 4,
+  "hosts": {
+    "node24": {
+      "version": "v24.22.3",
+      "mainOrPageRuns": 21,
+      "workerRuns": 21,
+      "workerReceiptEquality": true,
+      "guestEnteredLoop": true,
+      "parentResponsive": true,
+      "workerTerminated": true,
+      "freshWorkerPassed": true,
+      "receiptSha256": "32c647eb3b9454da67688c6bd3bb0043bffbc282f0ed38938bce5ecb7ca09d3a"
+    },
+    "chromium": {
+      "version": "151.0.7922.34",
+      "mainOrPageRuns": 23,
+      "workerRuns": 23,
+      "workerReceiptEquality": true,
+      "guestEnteredLoop": true,
+      "parentResponsive": true,
+      "workerTerminated": true,
+      "freshWorkerPassed": true,
+      "receiptSha256": "3371b2b53e4ec6d104e69b464da03af97854530cf2881add18284896e607ecda"
+    },
+    "firefox": {
+      "version": "153.0",
+      "mainOrPageRuns": 23,
+      "workerRuns": 23,
+      "workerReceiptEquality": true,
+      "guestEnteredLoop": true,
+      "parentResponsive": true,
+      "workerTerminated": true,
+      "freshWorkerPassed": true,
+      "receiptSha256": "561d77c3d0f90327d4e3a399b4918b4bb12e01e2b715cd929c77d4562e5d36ea"
+    },
+    "webkit": {
+      "version": "26.5",
+      "mainOrPageRuns": 23,
+      "workerRuns": 23,
+      "workerReceiptEquality": true,
+      "guestEnteredLoop": true,
+      "parentResponsive": true,
+      "workerTerminated": true,
+      "freshWorkerPassed": true,
+      "receiptSha256": "c9a8a638952c5a2b822275b976809a83db94adee4bbe0358be2a84c6b1f37971"
+    }
+  },
+  "browserEnvironment": {
+    "playwrightVersion": "1.62.0",
+    "browsersPath": "/workspace/scratch/cd2c9258c073/toolchain/browsers",
+    "libraryPaths": [
+      "/workspace/scratch/a92682616808/toolchain/c01-browser-libs/root/usr/lib/x86_64-linux-gnu",
+      "/workspace/scratch/cd2c9258c073/toolchain/root/usr/lib/x86_64-linux-gnu"
+    ],
+    "skipHostRequirementsPreflight": true,
+    "preflightExplanation": "Libraries are supplied through LD_LIBRARY_PATH instead of the host ldconfig cache. All three real browsers launched and every page/worker scenario ran without test skips."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "scope": "combined-source qualification; no source changes",
+  "sourceCommit": "b8c8958b4b0c03e521b7d6ec17a22402afaaf59f",
+  "sourceTree": "214583ac38a056c698c906c4a14d360ed732dd84",
+  "cleanBeforeBuild": true,
+  "tools": {
+    "lua55": "Lua 5.5.1  Copyright (C) 1994-2026 Lua.org, PUC-Rio",
+    "lua54": "Lua 5.4.7  Copyright (C) 1994-2024 Lua.org, PUC-Rio",
+    "emcc": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.64 (a1fe3902bf73a3802eae0357d273d0e37ea79898)",
+    "cc": "cc (Debian 14.2.0-19) 14.2.0"
+  }
+}

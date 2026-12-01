@@ -1,0 +1,419 @@
+{
+  "schemaVersion": 2,
+  "repository": "CrispStrobe/cowgol",
+  "baselineMain": "5b250ab9897d8f7a64826d6c5238e4e8afc2e3e7",
+  "baselineMaster": "afec6f7bf131691471fc5cc7523dd03a577d62b3",
+  "policy": [
+    "Refresh actual refs, reviews, rules and jobs before every action; these heads and counts are checkpoints, not leases.",
+    "Use workflow path plus actual job name, not duplicate names across workflows.",
+    "Require latest applicable complete selected attempt at the actual head and tested prospective merge tree; substantive jobs must complete success.",
+    "Missing, queued, in-progress, skipped, neutral, failed, timed-out, cancelled and stale jobs are not passed gates.",
+    "Cancelled label-event duplicates are superseded by later ready/synchronize full selections; do not treat them as required successes.",
+    "Plan jobs must materialize every catalog child, with each child actually successful.",
+    "Include additional applicable workflows introduced by newer source/base changes; the listed sets are minimum initial scopes.",
+    "Inspect relevant job steps and artifact receipts, not only workflow aggregate status.",
+    "PR24 must target main after P01/PR22 and P03/PR23 integrate; never merge it into its temporary work branch.",
+    "Reconcile changed main into each candidate and qualify the resulting exact tree without dropping concurrent work.",
+    "Use normal merge commits with freshly verified expected_head_sha; never force-update main or change repository gates/settings.",
+    "PR30 used a temporary D01/PR27 base. PR27 integrated first; PR30 then retargeted to main and integrated with its exact qualified tree. The temporary work branch was never an integration destination.",
+    "Combined previews work/roadmap-integration-20261130 and work/plan-combined-qualification-20261130 are supplementary evidence only; never merge either as a substitute for scoped PR qualification.",
+    "Apply fullTierAdditionalWorkflowJobs only when fullTierRequired is true. Do not treat scoped-tier skipped AVR/Eater jobs as required scoped successes.",
+    "Re-evaluate workflow applicability after each base update: newly present source-reproducibility, core/selected and C-profile workflows may add gates beyond these checkpoint minimums.",
+    "A report-only descendant preserves its explicitly identified producer evidence, but hosted acceptance must still match the current head/prospective merge tree.",
+    "If actions/runs omits an expected workflow, cross-check commit check-runs and direct run/job endpoints before declaring it absent; PR30 demonstrated a listing inconsistency. Direct queued jobs still do not pass gates.",
+    "PR31 is temporarily based on work/a02-prerequisites-20261201 to keep its A02 diff scoped. Never merge into that temporary branch or substitute the combined prerequisite branch for PR26/27/30. Retarget main only after scoped prerequisites integrate, reconcile actual main, and qualify the exact resulting tree."
+  ],
+  "requiredWorkflowJobs": {
+    ".github/workflows/core-build.yml": [
+      "isolated-core",
+      "selected-targets"
+    ],
+    ".github/workflows/ccpp.yml": [
+      "build-linux"
+    ],
+    ".github/workflows/brickwright.yml": [
+      "cgen-host"
+    ],
+    ".github/workflows/brickwright-wasm.yml": [
+      "wasm32",
+      "compiler-tools"
+    ],
+    ".github/workflows/brickwright-embedded.yml": [
+      "plan",
+      "firmware / microbit-v2",
+      "firmware / esp8266",
+      "firmware / stm32",
+      "firmware / pybadge",
+      "firmware / esp32",
+      "firmware / esp32-c3",
+      "firmware / esp32-s3"
+    ],
+    ".github/workflows/brickwright-rp2040.yml": [
+      "rp2040-sram"
+    ],
+    ".github/workflows/brickwright-8051.yml": [
+      "stc89c52rc"
+    ],
+    ".github/workflows/brickwright-retro.yml": [
+      "retro / cpm8080",
+      "retro / cpmz80",
+      "retro / msdos"
+    ],
+    ".github/workflows/brickwright-riscv.yml": [
+      "riscv32-console"
+    ],
+    ".github/workflows/brickwright-targets.yml": [
+      "plan",
+      "artifact / cgen-host",
+      "artifact / cgen-console",
+      "artifact / arduino-uno",
+      "artifact / arduino-nano",
+      "artifact / atmega168p",
+      "artifact / eater6502",
+      "artifact / arduino-mega"
+    ],
+    ".github/workflows/wasm-application-host.yml": [
+      "Fresh application bundles with pinned Emscripten",
+      "Node 22 on ubuntu-24.04",
+      "Node 22 on windows-latest",
+      "Node 22 on macos-15-intel",
+      "Browser and worker on chromium",
+      "Browser and worker on firefox",
+      "Browser and worker on webkit"
+    ],
+    ".github/workflows/wasm-cpm-board.yml": [
+      "Fresh compiler build and native COM comparison",
+      "Node 22 / ubuntu-24.04",
+      "Node 22 / windows-latest",
+      "Node 22 / macos-15-intel",
+      "Browser page and worker / chromium",
+      "Browser page and worker / firefox",
+      "Browser page and worker / webkit"
+    ],
+    ".github/workflows/cpmemu-wasm.yml": [
+      "Fresh SDK build and native comparison",
+      "Node 22 / ubuntu-24.04",
+      "Node 22 / windows-latest",
+      "Node 22 / macos-15-intel",
+      "Page and worker / chromium",
+      "Page and worker / firefox",
+      "Page and worker / webkit"
+    ],
+    ".github/workflows/source-reproducibility.yml": [
+      "Two original-source builds / ubuntu-24.04",
+      "Two original-source builds / macos-15-intel",
+      "Compare original-source Linux and macOS packages"
+    ],
+    ".github/workflows/wasm-cgen-profiles.yml": [
+      "Fresh C compiler profiles and native parity",
+      "C profiles Node 22 / ubuntu-24.04",
+      "C profiles Node 22 / windows-latest",
+      "C profiles Node 22 / macos-15-intel",
+      "C profiles page and worker / chromium",
+      "C profiles page and worker / firefox",
+      "C profiles page and worker / webkit"
+    ]
+  },
+  "pullRequests": [
+    {
+      "number": 22,
+      "observedHead": "9406e0ad198dbc585798a8fdeb09decac880dcf5",
+      "requiredWorkflows": [
+        ".github/workflows/ccpp.yml",
+        ".github/workflows/brickwright.yml",
+        ".github/workflows/wasm-cpm-board.yml"
+      ],
+      "minimumJobs": 9,
+      "fullTierRequired": false,
+      "dependencies": [],
+      "integrated": true,
+      "mergeCommit": "f80ef483210a4f40050042e96f00b7048c9fc2f5",
+      "qualifiedTree": "62afbbeab1a8348fce6738bfe75db1539b893ffb"
+    },
+    {
+      "number": 23,
+      "observedHead": "0b5a593d7a22eee12a4d24d1ff83fbc8f8e152c9",
+      "requiredWorkflows": [
+        ".github/workflows/ccpp.yml",
+        ".github/workflows/brickwright.yml",
+        ".github/workflows/brickwright-wasm.yml",
+        ".github/workflows/brickwright-embedded.yml",
+        ".github/workflows/brickwright-rp2040.yml",
+        ".github/workflows/brickwright-8051.yml",
+        ".github/workflows/brickwright-retro.yml",
+        ".github/workflows/brickwright-riscv.yml",
+        ".github/workflows/brickwright-targets.yml",
+        ".github/workflows/wasm-cpm-board.yml",
+        ".github/workflows/source-reproducibility.yml"
+      ],
+      "minimumJobs": 38,
+      "fullTierRequired": true,
+      "dependencies": [],
+      "integrated": true,
+      "mergeCommit": "2457b5540cff3dab6f563ab76011244e69817f56",
+      "qualifiedTree": "4521217dcf9aa2fc500d6439a13a2b3a06012b91"
+    },
+    {
+      "number": 24,
+      "observedHead": "06663a1cf73c49369ca24594c81db5af35df8b92",
+      "requiredWorkflows": [
+        ".github/workflows/ccpp.yml",
+        ".github/workflows/brickwright.yml",
+        ".github/workflows/brickwright-wasm.yml",
+        ".github/workflows/brickwright-embedded.yml",
+        ".github/workflows/brickwright-rp2040.yml",
+        ".github/workflows/brickwright-8051.yml",
+        ".github/workflows/brickwright-retro.yml",
+        ".github/workflows/brickwright-riscv.yml",
+        ".github/workflows/brickwright-targets.yml",
+        ".github/workflows/wasm-application-host.yml",
+        ".github/workflows/wasm-cpm-board.yml",
+        ".github/workflows/source-reproducibility.yml"
+      ],
+      "minimumJobs": 45,
+      "fullTierRequired": true,
+      "dependencies": [
+        22,
+        23
+      ],
+      "integrated": true,
+      "mergeCommit": "551ce940c72c2dfbe8e75b69270ab99a4e536449",
+      "qualifiedTree": "5631669acf499d13501b76306c0ced8ed5560a4f",
+      "testedMergeCheckout": "c355829df3f66d976534e34f2c66fd940c8d44a6"
+    },
+    {
+      "number": 25,
+      "observedHead": "100a34ae4671e55d277fa5eb532e63fcc714b6ec",
+      "requiredWorkflows": [
+        ".github/workflows/ccpp.yml",
+        ".github/workflows/brickwright.yml",
+        ".github/workflows/brickwright-wasm.yml",
+        ".github/workflows/brickwright-embedded.yml",
+        ".github/workflows/brickwright-rp2040.yml",
+        ".github/workflows/brickwright-8051.yml",
+        ".github/workflows/brickwright-retro.yml",
+        ".github/workflows/brickwright-riscv.yml",
+        ".github/workflows/brickwright-targets.yml",
+        ".github/workflows/wasm-application-host.yml",
+        ".github/workflows/wasm-cpm-board.yml",
+        ".github/workflows/source-reproducibility.yml"
+      ],
+      "minimumJobs": 45,
+      "fullTierRequired": true,
+      "dependencies": [],
+      "integrated": true,
+      "mergeCommit": "0dcbb389a15ec14146e4f5c5c7c6e23d85f651ae",
+      "qualifiedTree": "2ed938e7732627cd89aa0d13a6c5a5f6daaf8721",
+      "testedMergeCheckout": "ea593b5522dce1016b1762049779af14c38fb817"
+    },
+    {
+      "number": 26,
+      "observedHead": "711f16b6a43f434663cd81fc0ce56214491ca1e1",
+      "requiredWorkflows": [
+        ".github/workflows/core-build.yml",
+        ".github/workflows/ccpp.yml",
+        ".github/workflows/brickwright.yml",
+        ".github/workflows/brickwright-wasm.yml",
+        ".github/workflows/brickwright-embedded.yml",
+        ".github/workflows/brickwright-rp2040.yml",
+        ".github/workflows/brickwright-8051.yml",
+        ".github/workflows/brickwright-retro.yml",
+        ".github/workflows/brickwright-riscv.yml",
+        ".github/workflows/brickwright-targets.yml",
+        ".github/workflows/wasm-application-host.yml",
+        ".github/workflows/wasm-cpm-board.yml",
+        ".github/workflows/source-reproducibility.yml"
+      ],
+      "minimumJobs": 47,
+      "fullTierRequired": true,
+      "dependencies": [],
+      "reconciledTree": "e1defe68d78f3492bb602d6fec4a05a2de9e3ce1",
+      "previousLocalQualification": {
+        "producer": "4c403eaee390126a11cc01304dc3cb5de534e6eb",
+        "tree": "24ba193d95bb4ca1193e7f12a5dbc3f203dd7c1e",
+        "note": "Historical exact-tree result, not a qualification of the newly reconciled head."
+      },
+      "reconciledWithMain": "f765aee981d6387f9e6e79b0149f9354ba87bd84",
+      "localReconciliationReceipt": "reports/plan-progress-20261201/d02/reconciled-main/qualification.json",
+      "currentHostedStatus": "All 47 exact-tree required hosted jobs passed before merge; core/selected increments integrated; optional-reference acquisition/distribution remains open.",
+      "merged": true,
+      "mergeCommit": "bb5f2d5f00b25f2220fc6164ecb7a9cfd3646cd1",
+      "mergedTree": "e1defe68d78f3492bb602d6fec4a05a2de9e3ce1",
+      "passedJobs": 47,
+      "integrationReceipt": "reports/plan-progress-20261201/d02-integration-20261201.json"
+    },
+    {
+      "number": 27,
+      "observedHead": "2aaa48573fb76552bf27cb76322318939264f6f7",
+      "requiredWorkflows": [
+        ".github/workflows/ccpp.yml",
+        ".github/workflows/brickwright.yml",
+        ".github/workflows/wasm-cpm-board.yml",
+        ".github/workflows/cpmemu-wasm.yml",
+        ".github/workflows/wasm-application-host.yml",
+        ".github/workflows/source-reproducibility.yml"
+      ],
+      "minimumJobs": 26,
+      "fullTierRequired": false,
+      "dependencies": [],
+      "reconciledTree": "0b59ed48ca659ea01d331d3174fedb767d4a3aa2",
+      "integrated": true,
+      "mergeCommit": "0c898bcbbaa690eaba7e1d5b9ac1cbce64ffd89d",
+      "qualifiedTree": "0b59ed48ca659ea01d331d3174fedb767d4a3aa2",
+      "testedMergeCheckout": "a5db58cd0c2cf80cf403088258ec65905d632595",
+      "successfulRequiredJobs": 26,
+      "integrationReceipt": "reports/plan-progress-20261201/latest-main-integration.json"
+    },
+    {
+      "number": 29,
+      "observedHead": "ae9401a21bda877fad596f366e6e402a76841028",
+      "requiredWorkflows": [
+        ".github/workflows/ccpp.yml",
+        ".github/workflows/brickwright.yml",
+        ".github/workflows/wasm-cpm-board.yml",
+        ".github/workflows/wasm-application-host.yml",
+        ".github/workflows/wasm-cgen-profiles.yml",
+        ".github/workflows/source-reproducibility.yml",
+        ".github/workflows/core-build.yml"
+      ],
+      "minimumJobs": 28,
+      "fullTierRequired": false,
+      "dependencies": [],
+      "scope": "C01 host/embedded-console API increment; broader D03 disposition remains open",
+      "reconciledTree": "89c718b911dd749ace5bd9b54cd00672979b726f",
+      "previousLocalQualification": {
+        "producer": "2b7f4efbcf1d689995dfc87375efb69feb3bbed8",
+        "tree": "d5b4286b8a7427c261ba1bb453d52f6cac931977",
+        "note": "Historical exact-tree result, not a qualification of the newly reconciled head."
+      },
+      "reconciledWithMain": "bb5f2d5f00b25f2220fc6164ecb7a9cfd3646cd1",
+      "localReconciliationReceipt": "reports/plan-progress-20261201/c01/reconciled-main.json",
+      "currentHostedStatus": "All 28 actual required hosted jobs passed before normal merge; exact qualified tree verified.",
+      "integrated": true,
+      "merged": true,
+      "mergeCommit": "034700f7a772b030cf3cbc8b92a83458e01565cd",
+      "qualifiedTree": "89c718b911dd749ace5bd9b54cd00672979b726f",
+      "testedMergeCheckout": "8c911e3606d39772cc25239730aa07202fa36aa5",
+      "successfulRequiredJobs": 28,
+      "integrationReceipt": "reports/plan-progress-20261201/c01-integration-20261201.json"
+    },
+    {
+      "number": 30,
+      "observedHead": "524f042d3cb3af4f3f2fb81db9370954a6316488",
+      "requiredWorkflows": [
+        ".github/workflows/ccpp.yml",
+        ".github/workflows/brickwright.yml",
+        ".github/workflows/wasm-cpm-board.yml",
+        ".github/workflows/source-reproducibility.yml"
+      ],
+      "minimumJobs": 12,
+      "fullTierRequired": false,
+      "dependencies": [
+        27
+      ],
+      "temporaryBase": "work/d01-zmac-provenance-20261130",
+      "requiredFinalBase": "main",
+      "qualifiedLocalProducer": "524f042d3cb3af4f3f2fb81db9370954a6316488",
+      "scope": "D03 CP/M component/source verification increment; does not clear default payload licensing",
+      "reconciledTree": "2d05a047ea0aa4ad55f7cce1324867ea07a3704b",
+      "hostedQualified": true,
+      "hostedQualifiedHead": "524f042d3cb3af4f3f2fb81db9370954a6316488",
+      "hostedQualifiedTree": "2d05a047ea0aa4ad55f7cce1324867ea07a3704b",
+      "hostedSuccessfulRequiredJobs": 12,
+      "hostedReceipt": "reports/plan-progress-20261201/hosted-checkpoints/d03-hosted-final/qualification.json",
+      "integrated": true,
+      "mergeCommit": "f765aee981d6387f9e6e79b0149f9354ba87bd84",
+      "qualifiedTree": "2d05a047ea0aa4ad55f7cce1324867ea07a3704b",
+      "testedMergeCheckout": "7262913370cd188e810c440fb03e4b13c85a0696",
+      "successfulRequiredJobs": 12,
+      "integrationReceipt": "reports/plan-progress-20261201/latest-main-integration.json",
+      "finalBase": "main",
+      "temporaryBaseWasRetargeted": true
+    },
+    {
+      "number": 28,
+      "observedHead": "5ffa5307d71b9a86cea5cac8b97d94d6154d975f",
+      "requiredWorkflows": [
+        ".github/workflows/ccpp.yml",
+        ".github/workflows/brickwright.yml"
+      ],
+      "minimumJobs": 2,
+      "fullTierRequired": false,
+      "dependencies": [],
+      "scope": "Tracker documentation and raw evidence; refresh actual head and statuses before integration.",
+      "reconciledMain": "034700f7a772b030cf3cbc8b92a83458e01565cd",
+      "observedHeadNote": "Parent checkpoint before C01 integration receipt; refresh actual tracker ref, current checks and prospective tree."
+    },
+    {
+      "number": 31,
+      "observedHead": "cc456c928877844dd250482ab9077f41b03e1698",
+      "requiredWorkflows": [
+        ".github/workflows/core-build.yml",
+        ".github/workflows/ccpp.yml",
+        ".github/workflows/brickwright.yml",
+        ".github/workflows/brickwright-wasm.yml",
+        ".github/workflows/brickwright-embedded.yml",
+        ".github/workflows/brickwright-rp2040.yml",
+        ".github/workflows/brickwright-8051.yml",
+        ".github/workflows/brickwright-retro.yml",
+        ".github/workflows/brickwright-riscv.yml",
+        ".github/workflows/brickwright-targets.yml",
+        ".github/workflows/wasm-cpm-board.yml",
+        ".github/workflows/source-reproducibility.yml"
+      ],
+      "minimumJobs": 40,
+      "fullTierRequired": true,
+      "dependencies": [
+        26,
+        27,
+        30
+      ],
+      "temporaryBase": "work/a02-prerequisites-20261201",
+      "requiredFinalBase": "main",
+      "scope": "A02 native driver and reusable portable 8080 assembler adoption; actual P02 application/assets and broader corpus gates remain separate",
+      "reconciledTree": "5c0e5e0649e94d3c5444955d82c4d639eb6112b0",
+      "draft": false,
+      "localQualification": "reports/plan-progress-20261201/a02/qualification.json",
+      "gateScopeNote": "Re-evaluated actual A02 diff: application-WASM paths and its checked-in bootstrap/runtime inputs are unchanged, so its seven-job workflow is path-inapplicable here. Retain all40 applicable full-tier jobs and reconsider the set after current-main integration. Label-event cancellation is not a pass; ready-for-review event restores full native/C-bridge selections.",
+      "qualifiedLocalProducer": "cc456c928877844dd250482ab9077f41b03e1698",
+      "integratedPrerequisites": [
+        27,
+        30
+      ],
+      "remainingPrerequisites": [
+        26
+      ]
+    }
+  ],
+  "specificSteps": {
+    "source-reproducibility.yml": [
+      "Verify GNU timeout for native execution tests",
+      "Perturb generator ordering and verify compiler fixed point",
+      "Independently regenerate and build two complete packages",
+      "Require exact sources, runtime objects, payloads and archives"
+    ],
+    "wasm-cpm-board.yml": "Require actual fresh build, prepared reconstruction, native references, strong BIOS positive/reverted-byte controls, entered-guest cancellation and recovery in every claimed host. With D03 present, require complete trusted-checkout source inventory including native_targets.py, all prepared/runtime members, reviewed SDK notices, both generated parser exceptions and real rehashed-corruption controls.",
+    "wasm-application-host.yml": "Require freshly packaged host and worker helper copies, resource limits and actual worker lifecycle plus both genuine applications/independent Node WASI.",
+    "core-build.yml": "Require isolated-core builds/executions with optional sources physically absent and selected-targets builds/checks with missing selected prerequisites, mixed executor selection, equal-size/preserved-timestamp metadata/bytecode invalidation and CC override controls. Require publication/output preservation.",
+    "wasm-cgen-profiles.yml": "Require one fresh source-bound package, nine exact native-driver C matches, independent execution or missing-callback linkage oracle, configuration and in-flight mutation controls, same-package Node Linux/Windows/macOS and all three browser page/worker jobs. Windows C-byte parity is distinct from native POSIX C execution."
+  },
+  "qualifiedMain": "034700f7a772b030cf3cbc8b92a83458e01565cd",
+  "continuationBaselineMain": "f80ef483210a4f40050042e96f00b7048c9fc2f5",
+  "observedMaster": "f765aee981d6387f9e6e79b0149f9354ba87bd84",
+  "fullTierAdditionalWorkflowJobs": {
+    ".github/workflows/brickwright.yml": [
+      "avr-profiles",
+      "eater6502-rom"
+    ]
+  },
+  "combinedPreview": {
+    "branch": "work/plan-combined-qualification-20261130",
+    "sourceCommit": "56efb2c4df4c6e33ae743f43dc359fad13f0df93",
+    "sourceTree": "7fdd118badf3c9b03b5b7365b72f5abcc6e832f8",
+    "mergeIntoMain": false,
+    "scope": "Supplementary interaction qualification only; scoped hosted jobs and exact future merge trees remain gates",
+    "localInteractionStatus": "passed; see reports/plan-continuation-20261130/combined-preview/*/qualification.json"
+  },
+  "latestHostedSnapshot": "reports/plan-progress-20261201/hosted-checkpoints/final-current-heads/summary.json",
+  "latestHostedSnapshotObservedAtUtc": "2026-12-01T03:54:02Z"
+}

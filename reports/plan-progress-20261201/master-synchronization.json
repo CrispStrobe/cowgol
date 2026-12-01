@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "observedAtUtc": "2026-12-01T03:16:09.145307+00:00",
+  "branch": "master",
+  "oldHead": "f80ef483210a4f40050042e96f00b7048c9fc2f5",
+  "newHead": "0dcbb389a15ec14146e4f5c5c7c6e23d85f651ae",
+  "qualifiedTree": "2ed938e7732627cd89aa0d13a6c5a5f6daaf8721",
+  "force": false,
+  "expectedOldHeadChecked": true,
+  "fastForwardAncestryVerified": true,
+  "remoteReadback": {
+    "main": "0dcbb389a15ec14146e4f5c5c7c6e23d85f651ae",
+    "master": "0dcbb389a15ec14146e4f5c5c7c6e23d85f651ae"
+  },
+  "qualification": {
+    "p04RequiredSuccessfulJobs": 45,
+    "mainRepeatSuccessfulJobs": 21,
+    "review": "hosted-checkpoints/master-synchronization-review.json"
+  },
+  "laterPendingWorkNotIncluded": [
+    26,
+    27,
+    29,
+    30,
+    31
+  ]
+}

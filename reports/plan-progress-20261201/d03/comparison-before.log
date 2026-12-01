@@ -1,0 +1,34 @@
+test_different_original_source_record_cannot_compare (__main__.BuildComparisonTests.test_different_original_source_record_cannot_compare) ... ERROR
+test_identical_copies_compare_with_explicit_runtime_object_hashes (__main__.BuildComparisonTests.test_identical_copies_compare_with_explicit_runtime_object_hashes) ... ok
+test_same_directory_is_not_an_independent_build (__main__.BuildComparisonTests.test_same_directory_is_not_an_independent_build) ... ok
+test_valid_different_generated_c_cannot_compare (__main__.BuildComparisonTests.test_valid_different_generated_c_cannot_compare) ... ERROR
+
+======================================================================
+ERROR: test_different_original_source_record_cannot_compare (__main__.BuildComparisonTests.test_different_original_source_record_cannot_compare)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a92682616808/d03/tests/cpm-wasm/test_build_comparison.py", line 36, in test_different_original_source_record_cannot_compare
+    COMPARE.VERIFY.verify(self.bundle, allow_dirty=True)
+  File "/workspace/scratch/a92682616808/d03/tests/cpm-wasm/verify-bundle.py", line 152, in verify
+    components = COMPONENTS.inventory(manifest, runtime, source_root=SOURCE_ROOT,
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a92682616808/d03/scripts/cpm-wasm-components.py", line 95, in inventory
+    raise ValueError(f"original source differs from trusted checkout: {name}")
+ValueError: original source differs from trusted checkout: COPYING
+
+======================================================================
+ERROR: test_valid_different_generated_c_cannot_compare (__main__.BuildComparisonTests.test_valid_different_generated_c_cannot_compare)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a92682616808/d03/tests/cpm-wasm/test_build_comparison.py", line 46, in test_valid_different_generated_c_cannot_compare
+    COMPARE.VERIFY.verify(self.bundle, allow_dirty=True)
+  File "/workspace/scratch/a92682616808/d03/tests/cpm-wasm/verify-bundle.py", line 154, in verify
+    require(manifest.get("componentManifest") == components,
+  File "/workspace/scratch/a92682616808/d03/tests/cpm-wasm/verify-bundle.py", line 40, in require
+    raise ValueError(message)
+ValueError: component manifest is missing or differs from the trusted payload contract
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.792s
+
+FAILED (errors=2)

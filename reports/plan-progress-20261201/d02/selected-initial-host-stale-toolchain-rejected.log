@@ -1,0 +1,46 @@
+Environment changed --- regenerating
+AB
+loading build.py
+loading config.py
+loading native_targets.py
+loading src/toolchains.py
+loading build/c.py
+loading build/utils.py
+loading build/toolchain.py
+loading build/tass64.py
+loading build/nasm.py
+loading src/cowfe/build.py
+loading src/build.py
+loading third_party/lemon/build.py
+loading bootstrap/build.py
+loading rt/cgen/build.py
+loading src/cowbe/build.py
+loading tools/newgen/build.py
+loading build/yacc.py
+loading build/gpp.py
+loading src/cowlink/build.py
+loading src/cowwrap/build.py
+Error materialising Target('src/+nncgen'): <function toolchain at 0x7f404bc6d300>
+Arguments: {'self': Target('src/+nncgen'), 'name': 'src/+nncgen', 'cowfe': Target('src/cowfe/+cowfe-for-cgen-with-ncgen'), 'cowbe': Target('src/cowbe/+cowbe-for-cgen-with-ncgen'), 'cowlink': Target('src/cowlink/+cowlink-for-cgen-with-ncgen'), 'cowwrap': Target('src/cowwrap/+cowwrap-with-ncgen'), 'runtime': 'rt/zgen', 'asmext': '.c', 'binext': '.exe', 'assembler': <function cgen at 0x7f404bc5e3e0>, 'tester': <function nativetest at 0x7f404bc6c5e0>, 'dir': '.obj/src/+nncgen'}
+Traceback (most recent call last):
+  File "/workspace/scratch/a92682616808/d02-review/.obj/selected-build-test/host/build/ab.py", line 768, in <module>
+    main()
+  File "/workspace/scratch/a92682616808/d02-review/.obj/selected-build-test/host/build/ab.py", line 754, in main
+    loadbuildfile(f)
+  File "/workspace/scratch/a92682616808/d02-review/.obj/selected-build-test/host/build/ab.py", line 494, in loadbuildfile
+    spec.loader.exec_module(module)
+  File "/workspace/scratch/a92682616808/d02-review/.obj/selected-build-test/host/build/ab.py", line 97, in exec_module
+    super(SourceFileLoader, self).exec_module(module)
+  File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "build.py", line 26, in <module>
+    toolchain.materialise()
+  File "/workspace/scratch/a92682616808/d02-review/.obj/selected-build-test/host/build/ab.py", line 359, in materialise
+    raise e
+  File "/workspace/scratch/a92682616808/d02-review/.obj/selected-build-test/host/build/ab.py", line 354, in materialise
+    self.callback(**cbargs)
+  File "src/toolchains.py", line 210, in toolchain
+    raise ValueError(f"native input declaration differs from {id} runtime {runtime}")
+ValueError: native input declaration differs from nncgen runtime rt/zgen
+build/ab.mk:127: .obj/build.targets: No such file or directory
+make: *** [build/ab.mk:121: .obj/build.targets] Error 1

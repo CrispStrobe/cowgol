@@ -1,0 +1,518 @@
+{
+  "pr": 26,
+  "head": "711f16b6a43f434663cd81fc0ce56214491ca1e1",
+  "tree": "e1defe68d78f3492bb602d6fec4a05a2de9e3ce1",
+  "mergeCheckout": "7ba644b508947a58439cd980ebd02fa4968605fa",
+  "priorMain": "f765aee981d6387f9e6e79b0149f9354ba87bd84",
+  "merge": "bb5f2d5f00b25f2220fc6164ecb7a9cfd3646cd1",
+  "mergedAt": "2026-12-01T04:43:33Z",
+  "merged": true,
+  "requiredJobs": 47,
+  "passedJobs": 47,
+  "runs": [
+    {
+      "path": ".github/workflows/brickwright-rp2040.yml",
+      "id": 46570882787,
+      "attempt": 1,
+      "event": "pull_request",
+      "head": "711f16b6a43f434663cd81fc0ce56214491ca1e1",
+      "conclusion": "success"
+    },
+    {
+      "path": ".github/workflows/brickwright-wasm.yml",
+      "id": 46570882764,
+      "attempt": 1,
+      "event": "pull_request",
+      "head": "711f16b6a43f434663cd81fc0ce56214491ca1e1",
+      "conclusion": "success"
+    },
+    {
+      "path": ".github/workflows/brickwright-riscv.yml",
+      "id": 46570883085,
+      "attempt": 1,
+      "event": "pull_request",
+      "head": "711f16b6a43f434663cd81fc0ce56214491ca1e1",
+      "conclusion": "success"
+    },
+    {
+      "path": ".github/workflows/brickwright-8051.yml",
+      "id": 46570882780,
+      "attempt": 1,
+      "event": "pull_request",
+      "head": "711f16b6a43f434663cd81fc0ce56214491ca1e1",
+      "conclusion": "success"
+    },
+    {
+      "path": ".github/workflows/brickwright.yml",
+      "id": 46570883083,
+      "attempt": 1,
+      "event": "pull_request",
+      "head": "711f16b6a43f434663cd81fc0ce56214491ca1e1",
+      "conclusion": "success"
+    },
+    {
+      "path": ".github/workflows/source-reproducibility.yml",
+      "id": 46570882759,
+      "attempt": 1,
+      "event": "pull_request",
+      "head": "711f16b6a43f434663cd81fc0ce56214491ca1e1",
+      "conclusion": "success"
+    },
+    {
+      "path": ".github/workflows/brickwright-targets.yml",
+      "id": 46570883014,
+      "attempt": 1,
+      "event": "pull_request",
+      "head": "711f16b6a43f434663cd81fc0ce56214491ca1e1",
+      "conclusion": "success"
+    },
+    {
+      "path": ".github/workflows/brickwright-retro.yml",
+      "id": 46570882768,
+      "attempt": 1,
+      "event": "pull_request",
+      "head": "711f16b6a43f434663cd81fc0ce56214491ca1e1",
+      "conclusion": "success"
+    },
+    {
+      "path": ".github/workflows/wasm-application-host.yml",
+      "id": 46570883018,
+      "attempt": 1,
+      "event": "pull_request",
+      "head": "711f16b6a43f434663cd81fc0ce56214491ca1e1",
+      "conclusion": "success"
+    },
+    {
+      "path": ".github/workflows/core-build.yml",
+      "id": 46570882820,
+      "attempt": 1,
+      "event": "pull_request",
+      "head": "711f16b6a43f434663cd81fc0ce56214491ca1e1",
+      "conclusion": "success"
+    },
+    {
+      "path": ".github/workflows/ccpp.yml",
+      "id": 46570882769,
+      "attempt": 1,
+      "event": "pull_request",
+      "head": "711f16b6a43f434663cd81fc0ce56214491ca1e1",
+      "conclusion": "success"
+    },
+    {
+      "path": ".github/workflows/wasm-cpm-board.yml",
+      "id": 46570882887,
+      "attempt": 1,
+      "event": "pull_request",
+      "head": "711f16b6a43f434663cd81fc0ce56214491ca1e1",
+      "conclusion": "success"
+    },
+    {
+      "path": ".github/workflows/brickwright-embedded.yml",
+      "id": 46570882756,
+      "attempt": 1,
+      "event": "pull_request",
+      "head": "711f16b6a43f434663cd81fc0ce56214491ca1e1",
+      "conclusion": "success"
+    }
+  ],
+  "jobs": [
+    {
+      "id": 142391922894,
+      "name": "Node 22 on macos-15-intel",
+      "runId": 46570883018,
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-12-01T04:22:18Z"
+    },
+    {
+      "id": 142391922891,
+      "name": "Browser and worker on webkit",
+      "runId": 46570883018,
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-12-01T04:28:27Z"
+    },
+    {
+      "id": 142391922876,
+      "name": "Node 22 on ubuntu-24.04",
+      "runId": 46570883018,
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-12-01T04:26:49Z"
+    },
+    {
+      "id": 142391922864,
+      "name": "Node 22 on windows-latest",
+      "runId": 46570883018,
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-12-01T04:22:31Z"
+    },
+    {
+      "id": 142391922861,
+      "name": "Browser and worker on chromium",
+      "runId": 46570883018,
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-12-01T04:37:11Z"
+    },
+    {
+      "id": 142391922850,
+      "name": "Browser and worker on firefox",
+      "runId": 46570883018,
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-12-01T04:25:18Z"
+    },
+    {
+      "id": 142391175664,
+      "name": "Browser page and worker / firefox",
+      "runId": 46570882887,
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-12-01T04:28:51Z"
+    },
+    {
+      "id": 142391175633,
+      "name": "Browser page and worker / webkit",
+      "runId": 46570882887,
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-12-01T04:26:53Z"
+    },
+    {
+      "id": 142391175582,
+      "name": "Node 22 / windows-latest",
+      "runId": 46570882887,
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-12-01T04:24:31Z"
+    },
+    {
+      "id": 142391175570,
+      "name": "Node 22 / macos-15-intel",
+      "runId": 46570882887,
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-12-01T04:19:12Z"
+    },
+    {
+      "id": 142391175549,
+      "name": "Browser page and worker / chromium",
+      "runId": 46570882887,
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-12-01T04:20:38Z"
+    },
+    {
+      "id": 142391175537,
+      "name": "Node 22 / ubuntu-24.04",
+      "runId": 46570882887,
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-12-01T04:29:00Z"
+    },
+    {
+      "id": 142388141699,
+      "name": "firmware / esp32",
+      "runId": 46570882756,
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-12-01T04:41:09Z"
+    },
+    {
+      "id": 142388141694,
+      "name": "firmware / microbit-v2",
+      "runId": 46570882756,
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-12-01T04:38:57Z"
+    },
+    {
+      "id": 142388141649,
+      "name": "firmware / stm32",
+      "runId": 46570882756,
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-12-01T04:37:09Z"
+    },
+    {
+      "id": 142388141644,
+      "name": "firmware / pybadge",
+      "runId": 46570882756,
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-12-01T04:29:45Z"
+    },
+    {
+      "id": 142388141629,
+      "name": "firmware / esp32-s3",
+      "runId": 46570882756,
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-12-01T04:28:12Z"
+    },
+    {
+      "id": 142388141607,
+      "name": "firmware / esp32-c3",
+      "runId": 46570882756,
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-12-01T04:25:34Z"
+    },
+    {
+      "id": 142388141603,
+      "name": "firmware / esp8266",
+      "runId": 46570882756,
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-12-01T04:30:48Z"
+    },
+    {
+      "id": 142386031004,
+      "name": "Compare original-source Linux and macOS packages",
+      "runId": 46570882759,
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-12-01T04:30:29Z"
+    },
+    {
+      "id": 142385128850,
+      "name": "artifact / arduino-nano",
+      "runId": 46570883014,
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-12-01T04:30:16Z"
+    },
+    {
+      "id": 142385128708,
+      "name": "artifact / cgen-console",
+      "runId": 46570883014,
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-12-01T04:23:53Z"
+    },
+    {
+      "id": 142385128660,
+      "name": "artifact / atmega168p",
+      "runId": 46570883014,
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-12-01T04:27:20Z"
+    },
+    {
+      "id": 142385128658,
+      "name": "artifact / arduino-uno",
+      "runId": 46570883014,
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-12-01T04:21:40Z"
+    },
+    {
+      "id": 142385128652,
+      "name": "artifact / arduino-mega",
+      "runId": 46570883014,
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-12-01T04:21:05Z"
+    },
+    {
+      "id": 142385128645,
+      "name": "artifact / cgen-host",
+      "runId": 46570883014,
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-12-01T04:29:16Z"
+    },
+    {
+      "id": 142385128610,
+      "name": "artifact / eater6502",
+      "runId": 46570883014,
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-12-01T04:19:25Z"
+    },
+    {
+      "id": 142381445242,
+      "name": "plan",
+      "runId": 46570883014,
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-12-01T03:55:13Z"
+    },
+    {
+      "id": 142381439162,
+      "name": "avr-profiles",
+      "runId": 46570883083,
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-12-01T04:16:58Z"
+    },
+    {
+      "id": 142381439082,
+      "name": "Fresh application bundles with pinned Emscripten",
+      "runId": 46570883018,
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-12-01T04:12:14Z"
+    },
+    {
+      "id": 142381439056,
+      "name": "riscv32-console",
+      "runId": 46570883085,
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-12-01T03:59:17Z"
+    },
+    {
+      "id": 142381438991,
+      "name": "cgen-host",
+      "runId": 46570883083,
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-12-01T04:14:17Z"
+    },
+    {
+      "id": 142381438814,
+      "name": "compiler-tools",
+      "runId": 46570882764,
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-12-01T04:04:00Z"
+    },
+    {
+      "id": 142381438760,
+      "name": "retro / cpmz80",
+      "runId": 46570882768,
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-12-01T04:17:56Z"
+    },
+    {
+      "id": 142381438720,
+      "name": "retro / msdos",
+      "runId": 46570882768,
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-12-01T04:18:59Z"
+    },
+    {
+      "id": 142381438714,
+      "name": "selected-targets",
+      "runId": 46570882820,
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-12-01T04:23:30Z"
+    },
+    {
+      "id": 142381438660,
+      "name": "eater6502-rom",
+      "runId": 46570883083,
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-12-01T04:09:06Z"
+    },
+    {
+      "id": 142381438652,
+      "name": "Fresh compiler build and native COM comparison",
+      "runId": 46570882887,
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-12-01T04:10:24Z"
+    },
+    {
+      "id": 142381438626,
+      "name": "wasm32",
+      "runId": 46570882764,
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-12-01T04:03:14Z"
+    },
+    {
+      "id": 142381438510,
+      "name": "stc89c52rc",
+      "runId": 46570882780,
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-12-01T04:06:42Z"
+    },
+    {
+      "id": 142381438440,
+      "name": "isolated-core",
+      "runId": 46570882820,
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-12-01T04:15:12Z"
+    },
+    {
+      "id": 142381438417,
+      "name": "rp2040-sram",
+      "runId": 46570882787,
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-12-01T03:57:34Z"
+    },
+    {
+      "id": 142381438233,
+      "name": "build-linux",
+      "runId": 46570882769,
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-12-01T04:26:12Z"
+    },
+    {
+      "id": 142381438207,
+      "name": "retro / cpm8080",
+      "runId": 46570882768,
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-12-01T04:07:01Z"
+    },
+    {
+      "id": 142381438203,
+      "name": "Two original-source builds / macos-15-intel",
+      "runId": 46570882759,
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-12-01T03:56:57Z"
+    },
+    {
+      "id": 142381437995,
+      "name": "plan",
+      "runId": 46570882756,
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-12-01T04:02:52Z"
+    },
+    {
+      "id": 142381437889,
+      "name": "Two original-source builds / ubuntu-24.04",
+      "runId": 46570882759,
+      "status": "completed",
+      "conclusion": "success",
+      "completedAt": "2026-12-01T03:57:32Z"
+    }
+  ],
+  "board": "7ae919fdd9c88901617d0379bb537152154868de",
+  "emscripten": "3.1.64",
+  "artifactDigests": {
+    "selected": "6c567e3db5e395f1c59bb75cba7a9ed7d9e53e5815538848e6f32f617fc6f0cf",
+    "core": "d08d7261b87b1c0b41106313fc45f70b47720b4eadc7f2ff7a6363d76d7cda",
+    "cpm": "aaab81a9ed242171f206f8897145db3f2ce5ac997911615c0d813801b0c75567",
+    "nativeReferences": "e763747fdd73c8123528cb0005f4e987cfae6e071bbe244d4fe686b45b76fbf0",
+    "application": "0db4f72027979afb356a4a11c90d243124c5329caab41e922b5ff9c843682a59",
+    "crossHostComparison": "4354282cde603b58a214d6f0ee722739ef72eb8bd785bb6b29365b47e2679ccc"
+  },
+  "verification": "All 47 actual jobs inspected via direct run job endpoints, including step results and all 14 dynamic children. Selected/core and representative producer/consumer logs checked against artifact digest metadata; exact merge checkout and final merge trees match. No independent local archive extraction claimed.",
+  "remaining": "Optional reference acquisition/distribution remains open.",
+  "nextC01": {
+    "head": "ae9401a21bda877fad596f366e6e402a76841028",
+    "tree": "89c718b911dd749ace5bd9b54cd00672979b726f",
+    "parents": [
+      "c38c23ed51a01b3cd2d5a435de225b1223bd9fc8",
+      "bb5f2d5f00b25f2220fc6164ecb7a9cfd3646cd1"
+    ],
+    "verifiedEntries": 1178,
+    "requiredJobs": 28
+  }
+}

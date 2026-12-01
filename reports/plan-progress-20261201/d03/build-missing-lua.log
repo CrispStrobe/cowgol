@@ -1,0 +1,78 @@
++ make LUA=/workspace/scratch/a92682616808/toolchain/root/usr/bin/lua5.4 NINJAFLAGS=-j2 bin/cowfe-for-16bit-with-nncgen bin/cowbe-for-z80-with-ncgen bin/cowbe-for-8080-with-ncgen bin/cowlink-for-ncpmz-with-ncgen bin/cowlink-for-ncpm-with-ncgen rt/cpm/+cowgolcoo rt/cpmz/+cowgolcoo bin/zmac
+AB
+loading build.py
+loading config.py
+loading tools/amigacpmemu/build.py
+loading build/c.py
+loading build/utils.py
+loading build/toolchain.py
+loading third_party/musashi/build.py
+loading third_party/apout/build.py
+loading tools/ataritosemu/build.py
+loading src/misc/build.py
+loading src/build.py
+loading src/toolchains.py
+loading third_party/zmac/build.py
+loading build/yacc.py
+loading build/tass64.py
+loading build/nasm.py
+loading third_party/djlink/build.py
+loading src/cowfe/build.py
+loading third_party/lemon/build.py
+loading bootstrap/build.py
+loading rt/cgen/build.py
+loading src/cowbe/build.py
+loading tools/newgen/build.py
+loading build/gpp.py
+loading src/cowlink/build.py
+loading src/cowwrap/build.py
+loading src/cowbdmp/build.py
+loading src/cowdis/build.py
+loading tools/cpmemu/build.py
+loading third_party/z80ex/build.py
+loading third_party/emu2/build.py
+loading tools/fuzix6303emu/build.py
+loading third_party/rc2014emu/build.py
+loading tools/lx68kemu/build.py
+loading tools/build.py
+loading tools/obpemu/build.py
+loading tools/tubeemu/build.py
+loading third_party/lib6502/build.py
+loading dist/cpm/build.py
+loading rt/cpm/build.py
+loading dist/cpmz/build.py
+loading rt/cpmz/build.py
+loading examples/build.py
+loading rt/unixv7/build.py
+loading src/cowasm/build.py
+loading rt/bk10dx/build.py
+loading rt/fuzix6303/build.py
+loading rt/eater6502/build.py
+loading tests/build.py
+[1/52] FLEX tools/newgen/+lexer
+FAILED: .obj/tools/newgen/+lexer/lexer.yy.c 
+rm -rf .obj/tools/newgen/+lexer/sandbox&&python3 build/_sandbox.py --link -s .obj/tools/newgen/+lexer/sandbox tools/newgen/lexer.l&&(cd .obj/tools/newgen/+lexer/sandbox && mkdir -p .obj/tools/newgen/+lexer )&&(cd .obj/tools/newgen/+lexer/sandbox && flex -s -t tools/newgen/lexer.l > .obj/tools/newgen/+lexer/lexer.yy.c )&&python3 build/_sandbox.py --export -s .obj/tools/newgen/+lexer/sandbox .obj/tools/newgen/+lexer/lexer.yy.c
+flex: fatal internal error, exec of /usr/bin/m4 failed
+[2/52] MKCOBOUT src/+coboutcoh
+FAILED: .obj/src/+coboutcoh/cobout.coh 
+rm -rf .obj/src/+coboutcoh/sandbox&&python3 build/_sandbox.py --link -s .obj/src/+coboutcoh/sandbox src/midcodes.coh.tab scripts/mkcobout.lua scripts/libcowgol.lua&&(cd .obj/src/+coboutcoh/sandbox && mkdir -p .obj/src/+coboutcoh )&&(cd .obj/src/+coboutcoh/sandbox && lua scripts/mkcobout.lua -- src/midcodes.coh.tab .obj/src/+coboutcoh/cobout.coh )&&python3 build/_sandbox.py --export -s .obj/src/+coboutcoh/sandbox .obj/src/+coboutcoh/cobout.coh
+/bin/sh: 1: lua: not found
+[3/52] MKIBURGCODES src/+iburgcodes
+FAILED: .obj/src/+iburgcodes/iburgcodes-coh.h 
+rm -rf .obj/src/+iburgcodes/sandbox&&python3 build/_sandbox.py --link -s .obj/src/+iburgcodes/sandbox src/midcodes.coh.tab scripts/mkiburgcodes.lua scripts/libcowgol.lua&&(cd .obj/src/+iburgcodes/sandbox && mkdir -p .obj/src/+iburgcodes )&&(cd .obj/src/+iburgcodes/sandbox && lua scripts/mkiburgcodes.lua -- src/midcodes.coh.tab .obj/src/+iburgcodes/iburgcodes-coh.h )&&python3 build/_sandbox.py --export -s .obj/src/+iburgcodes/sandbox .obj/src/+iburgcodes/iburgcodes-coh.h
+/bin/sh: 1: lua: not found
+[4/52] MKMIDCODESFE src/+midcodesfecoh
+FAILED: .obj/src/+midcodesfecoh/midcodesfe.coh 
+rm -rf .obj/src/+midcodesfecoh/sandbox&&python3 build/_sandbox.py --link -s .obj/src/+midcodesfecoh/sandbox src/midcodes.coh.tab scripts/mkmidcodescoh.lua scripts/libcowgol.lua&&(cd .obj/src/+midcodesfecoh/sandbox && mkdir -p .obj/src/+midcodesfecoh )&&(cd .obj/src/+midcodesfecoh/sandbox && lua scripts/mkmidcodescoh.lua -- src/midcodes.coh.tab .obj/src/+midcodesfecoh/midcodesfe.coh fe )&&python3 build/_sandbox.py --export -s .obj/src/+midcodesfecoh/sandbox .obj/src/+midcodesfecoh/midcodesfe.coh
+/bin/sh: 1: lua: not found
+[5/52] COPY src/cowfe/+arch-cgen
+[6/52] RULE src/cowbe/+src/cowbe/+gen-cgen/preprocessed
+[7/52] CC bootstrap/+cowwrap/bootstrap/cowwrap.bootstrap.c
+[8/52] CC third_party/lemon/+lemon/third_party/lemon/lemon.c
+[9/52] CC third_party/lemon/+lemon-cowgol/third_party/lemon/lemon-cowgol.c
+[10/52] CC bootstrap/+cowbe/bootstrap/cowbe-cgen.bootstrap.c
+[11/52] CC bootstrap/+cowfe/bootstrap/cowfe-cgen.bootstrap.c
+ninja: build stopped: subcommand failed.
+Environment changed --- regenerating
+make: *** [build/ab.mk:126: bin/cowfe-for-16bit-with-nncgen] Error 1
+cowgol CP/M WASM tools: make exited with status 2

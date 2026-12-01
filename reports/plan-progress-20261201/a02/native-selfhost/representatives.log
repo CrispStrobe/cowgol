@@ -1,0 +1,28 @@
+["/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3", "scripts/assemble-8080.py", ".obj/src/cowfe/+src/cowfe/+cowfe-for-6502-with-ncpm/cowlink/cowfe-for-6502-with-ncpm.asm", "--assembler", "bin/cowasm-for-8080-with-nncgen", "--cpm-tpa-end", "0xe400", "-o", "/workspace/scratch/a92682616808/a02/.obj/a02-qualified/native-selfhost/representatives/cowfe-for-6502-with-ncpm.com", "-m", "/workspace/scratch/a92682616808/a02/.obj/a02-qualified/native-selfhost/representatives/cowfe-for-6502-with-ncpm.json"]
+CP/M Assembler (C) 2020 David Given; 4096kB free
+Pass 1
+Pass 2
+Pass 3
+Finished with 3922kB free
+["bin/zmac", "-j", "-m", "-8", "-o", "/workspace/scratch/a92682616808/a02/.obj/a02-qualified/native-selfhost/representatives/cowfe-for-6502-with-ncpm.cim", ".obj/src/cowfe/+src/cowfe/+cowfe-for-6502-with-ncpm/cowlink/cowfe-for-6502-with-ncpm.asm"]
+["/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3", "scripts/assemble-8080.py", ".obj/src/cowbe/+src/cowbe/+cowbe-for-65c02-rom-with-ncpm/cowlink/cowbe-for-65c02-rom-with-ncpm.asm", "--assembler", "bin/cowasm-for-8080-with-nncgen", "--cpm-tpa-end", "0xe400", "-o", "/workspace/scratch/a92682616808/a02/.obj/a02-qualified/native-selfhost/representatives/cowbe-for-65c02-rom-with-ncpm.com", "-m", "/workspace/scratch/a92682616808/a02/.obj/a02-qualified/native-selfhost/representatives/cowbe-for-65c02-rom-with-ncpm.json"]
+CP/M Assembler (C) 2020 David Given; 4096kB free
+Pass 1
+Pass 2
+Pass 3
+Finished with 3905kB free
+["bin/zmac", "-j", "-m", "-8", "-o", "/workspace/scratch/a92682616808/a02/.obj/a02-qualified/native-selfhost/representatives/cowbe-for-65c02-rom-with-ncpm.cim", ".obj/src/cowbe/+src/cowbe/+cowbe-for-65c02-rom-with-ncpm/cowlink/cowbe-for-65c02-rom-with-ncpm.asm"]
+["/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3", "scripts/assemble-8080.py", ".obj/src/cowlink/+src/cowlink/+cowlink-for-eater6502-with-ncpm/cowlink/cowlink-for-eater6502-with-ncpm.asm", "--assembler", "bin/cowasm-for-8080-with-nncgen", "--cpm-tpa-end", "0xe400", "-o", "/workspace/scratch/a92682616808/a02/.obj/a02-qualified/native-selfhost/representatives/cowlink-for-eater6502-with-ncpm.com", "-m", "/workspace/scratch/a92682616808/a02/.obj/a02-qualified/native-selfhost/representatives/cowlink-for-eater6502-with-ncpm.json"]
+CP/M Assembler (C) 2020 David Given; 4096kB free
+Pass 1
+Pass 2
+Pass 3
+Finished with 4043kB free
+["bin/zmac", "-j", "-m", "-8", "-o", "/workspace/scratch/a92682616808/a02/.obj/a02-qualified/native-selfhost/representatives/cowlink-for-eater6502-with-ncpm.cim", ".obj/src/cowlink/+src/cowlink/+cowlink-for-eater6502-with-ncpm/cowlink/cowlink-for-eater6502-with-ncpm.asm"]
+["/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3", "scripts/assemble-8080.py", ".obj/src/cowwrap/+src/cowwrap/+cowwrap-with-ncpm/cowlink/cowwrap-with-ncpm.asm", "--assembler", "bin/cowasm-for-8080-with-nncgen", "--cpm-tpa-end", "0xe400", "-o", "/workspace/scratch/a92682616808/a02/.obj/a02-qualified/native-selfhost/representatives/cowwrap-with-ncpm.com", "-m", "/workspace/scratch/a92682616808/a02/.obj/a02-qualified/native-selfhost/representatives/cowwrap-with-ncpm.json"]
+CP/M Assembler (C) 2020 David Given; 4096kB free
+Pass 1
+Pass 2
+Pass 3
+Finished with 4061kB free
+["bin/zmac", "-j", "-m", "-8", "-o", "/workspace/scratch/a92682616808/a02/.obj/a02-qualified/native-selfhost/representatives/cowwrap-with-ncpm.cim", ".obj/src/cowwrap/+src/cowwrap/+cowwrap-with-ncpm/cowlink/cowwrap-with-ncpm.asm"]

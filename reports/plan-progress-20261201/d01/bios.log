@@ -1,0 +1,12 @@
+✔ bios.bin: cold and warm boot publish the WBOOT jump-table entry (12.123268ms)
+✔ bios.bin: a COM derives BIOS input/output from page zero across warm boots (11.570042ms)
+✔ bios-vdp.bin: cold and warm boot publish the WBOOT jump-table entry (11.864509ms)
+✔ bios-vdp.bin: a COM derives BIOS input/output from page zero across warm boots (7.787346ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 150.558349

@@ -1,0 +1,94 @@
+{
+  "scope": "Supplementary combined-preview C01 package interaction qualification; no browser repetition or hosted OS result claim.",
+  "dateUtc": "2026-11-30T22:47:52.643971+00:00",
+  "source": {
+    "commit": "56efb2c4df4c6e33ae743f43dc359fad13f0df93",
+    "tree": "7fdd118badf3c9b03b5b7365b72f5abcc6e832f8",
+    "statusPorcelain": ""
+  },
+  "tools": {
+    "node22": "v22.16.0",
+    "cc": "cc (Debian 14.2.0-19) 14.2.0",
+    "python": "Python 3.12.14",
+    "emsdkCommit": "0b3bcbc3b005cbb811d48e497eabcc6846d43001",
+    "emscripten": "3.1.64"
+  },
+  "commands": [
+    "source /workspace/scratch/a9b8b06fdc45/tools/emsdk-p01/emsdk_env.sh && make brickwright/wasm-tools",
+    "python3 scripts/verify-brickwright-artifacts.py dist/brickwright/wasm-tools --target wasm-tools --source-commit 56efb2c4df4c6e33ae743f43dc359fad13f0df93",
+    "/workspace/scratch/372870ef0d26/tools/node-22/bin/node tests/brickwright-wasm/test_compiler_profiles.mjs dist/brickwright/wasm-tools .obj/combined-c01-profiles",
+    "python3 tests/brickwright-wasm/verify_compiler_profile_outputs.py .obj/combined-c01-profiles",
+    "/workspace/scratch/372870ef0d26/tools/node-22/bin/node tests/brickwright-wasm/test_compiler_tools.mjs dist/brickwright/wasm-tools .obj/combined-c01-legacy",
+    "python3 tests/brickwright-wasm/verify_compiler_outputs.py .obj/combined-c01-legacy"
+  ],
+  "node22": {
+    "node": "v22.16.0",
+    "platform": "linux",
+    "architecture": "x64",
+    "main": {
+      "profileCases": 9,
+      "rejectedConfigurations": 17,
+      "snapshottedInputs": 7,
+      "includeFailureAndRecovery": true,
+      "compileFailureAndRecovery": true,
+      "legacyCompatible": true
+    },
+    "worker": {
+      "profileCases": 9,
+      "rejectedConfigurations": 17,
+      "snapshottedInputs": 7,
+      "includeFailureAndRecovery": true,
+      "compileFailureAndRecovery": true,
+      "legacyCompatible": true
+    }
+  },
+  "nativeC": {
+    "nativeParity": 9,
+    "executed": [
+      "host-arithmetic",
+      "host-allocator",
+      "host-args-input",
+      "source-include-first",
+      "user-include-order",
+      "console",
+      "host-callbacks",
+      "host-entry"
+    ],
+    "rejectedLink": [
+      "missing-callback"
+    ]
+  },
+  "legacy": [
+    "WASM cowfe -> cowbe -> cowlink passed, including MEMFS includes and failure recovery",
+    "Programs compiled by WASM cowfe/cowbe/cowlink execute correctly"
+  ],
+  "artifactVerification": "Verified wasm-tools: 9 catalog files at 56efb2c4df4c6e33ae743f43dc359fad13f0df93",
+  "archives": [
+    {
+      "path": "combined-cgen-profiles.zip",
+      "size": 127593,
+      "sha256": "ca0f28ed7f25effd61cfe4d6b973cb31b7a93bb16f946e25805f1b6dfaf4b7e1"
+    },
+    {
+      "path": "generated-c-fixtures.zip",
+      "size": 33883,
+      "sha256": "be09328672e36f5d8595988fa8c0c87d0adf6a657e360b13b944218177388ab7"
+    }
+  ],
+  "generatedCSha256": {
+    "console.c": "dbaf5cdeee8be6c196f2e8b67d6a8a32a8cea372c5317a9a3b2d2223fc62a889",
+    "host-allocator.c": "b642bfae921069a9d40ac4acb3cab699e02c5f6d68595ec8e48ad04eae2a4a01",
+    "host-args-input.c": "e6b639390fa0f9730e01d88419ea07b1271623541399f2e9fc6c608c4a38c81f",
+    "host-arithmetic.c": "7a0831e26a4d94ea74a98e682f1347cd463813a2b55bb3d7f201b0a2cb25e6ff",
+    "host-callbacks.c": "73c95999bb621b071ac4b8d83230df30e18f62238cec58978fc9d6ee4e3fb7d0",
+    "host-entry.c": "61a4b128f5892a8dd99cfb3cc0b0f71a15b9870cfc128382ab0b381503a40914",
+    "missing-callback.c": "3a2cebf1ca9952760b171e32f729287abee1461ce5c9b176f157729f11456194",
+    "source-include-first.c": "96709af14a5b3d3cfc3068836e09305ac431f570d463a100f239c80785df688f",
+    "user-include-order.c": "e8b9fb930009bcf44d20254dcbc270b95a7e4b76db53afd0f01a567eae2cb44d"
+  },
+  "limitations": [
+    "This supplementary Linux Node/native execution evidence does not replace per-PR hosted CI.",
+    "No new browser or Windows/macOS qualification is claimed.",
+    "The explicit profiles emit C; product closure still requires the roadmap platform and distribution gates."
+  ]
+}

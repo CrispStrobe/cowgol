@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "recordedAtUtc": "2026-12-01T03:49:05.087207+00:00",
+  "qualifiedMainBefore": "0dcbb389a15ec14146e4f5c5c7c6e23d85f651ae",
+  "integrations": [
+    {
+      "pr": 27,
+      "head": "2aaa48573fb76552bf27cb76322318939264f6f7",
+      "testedMerge": "a5db58cd0c2cf80cf403088258ec65905d632595",
+      "testedTree": "0b59ed48ca659ea01d331d3174fedb767d4a3aa2",
+      "successfulMandatoryJobs": 26,
+      "allMandatoryJobLogsReviewed": true,
+      "merge": "0c898bcbbaa690eaba7e1d5b9ac1cbce64ffd89d",
+      "mergeParents": [
+        "0dcbb389a15ec14146e4f5c5c7c6e23d85f651ae",
+        "2aaa48573fb76552bf27cb76322318939264f6f7"
+      ],
+      "mergedTree": "0b59ed48ca659ea01d331d3174fedb767d4a3aa2",
+      "method": "normal expected-head pull-request merge",
+      "receipt": "hosted-checkpoints/d01-hosted-final/review.json"
+    },
+    {
+      "pr": 30,
+      "head": "524f042d3cb3af4f3f2fb81db9370954a6316488",
+      "testedMerge": "7262913370cd188e810c440fb03e4b13c85a0696",
+      "testedTree": "2d05a047ea0aa4ad55f7cce1324867ea07a3704b",
+      "successfulMandatoryJobs": 12,
+      "allMandatoryProducerConsumerStepsAndDigestsReviewed": true,
+      "retargetedFrom": "work/d01-zmac-provenance-20261130",
+      "retargetedTo": "main",
+      "actualBaseBeforeMerge": "0c898bcbbaa690eaba7e1d5b9ac1cbce64ffd89d",
+      "oldAndNewBaseTreesEqual": true,
+      "actualProspectiveTreeCalculatedFromGitMergeTree": "2d05a047ea0aa4ad55f7cce1324867ea07a3704b",
+      "merge": "f765aee981d6387f9e6e79b0149f9354ba87bd84",
+      "mergeParents": [
+        "0c898bcbbaa690eaba7e1d5b9ac1cbce64ffd89d",
+        "524f042d3cb3af4f3f2fb81db9370954a6316488"
+      ],
+      "mergedTree": "2d05a047ea0aa4ad55f7cce1324867ea07a3704b",
+      "method": "normal expected-head pull-request merge",
+      "receipt": "hosted-checkpoints/d03-hosted-final/qualification.json"
+    }
+  ],
+  "defaultBranchSynchronization": {
+    "branch": "master",
+    "old": "0dcbb389a15ec14146e4f5c5c7c6e23d85f651ae",
+    "new": "f765aee981d6387f9e6e79b0149f9354ba87bd84",
+    "expectedOldHeadChecked": true,
+    "force": false
+  },
+  "mainAndMaster": "f765aee981d6387f9e6e79b0149f9354ba87bd84",
+  "freshChecksBeforeAction": {
+    "reviews27": [],
+    "reviews30": [],
+    "rulesets": [],
+    "mainProtected": false,
+    "pr27Mergeable": true,
+    "pr30MergeableAfterRetarget": true
+  },
+  "postMergeRepeats": "New repeats may be queued/running; the exact pre-merge qualified trees are the acceptance evidence. No unobserved repeat success is claimed.",
+  "remainingHeads": {
+    "26": "711f16b6a43f434663cd81fc0ce56214491ca1e1",
+    "29": "c38c23ed51a01b3cd2d5a435de225b1223bd9fc8",
+    "31": "cc456c928877844dd250482ab9077f41b03e1698"
+  },
+  "scopeLimits": [
+    "D01 records exact provenance and unresolved disposition; no broader grant or default payload clearance is inferred.",
+    "D03 integrates the CP/M component/source increment; broader package attribution remains open.",
+    "A02 remains on a temporary prerequisite base until D02 integration and final-main tree qualification."
+  ]
+}

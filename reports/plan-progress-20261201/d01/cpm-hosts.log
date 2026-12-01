@@ -1,0 +1,50 @@
+file:///workspace/scratch/a92682616808/d01/tests/cpm-wasm/test_board_host.mjs:12
+if (!process.env.BW_BOARD_ROOT) throw new Error('Set BW_BOARD_ROOT to the pinned bw-board checkout');
+                                      ^
+
+Error: Set BW_BOARD_ROOT to the pinned bw-board checkout
+    at file:///workspace/scratch/a92682616808/d01/tests/cpm-wasm/test_board_host.mjs:12:39
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.22.3
+✖ tests/cpm-wasm/test_board_host.mjs (123.649889ms)
+✔ both native target pipelines return owned COM bytes and validated memory (6.685544ms)
+✔ source directory, ordered includes, root and runtime have deterministic precedence (1.225217ms)
+✔ project names cannot collide with internal outputs, while local runtime shadows are allowed (0.915793ms)
+✔ all request inputs are snapshotted before an asynchronous loader can yield (1.072152ms)
+✔ synchronous and asynchronous loader views are copied with their byte offsets (1.742612ms)
+✔ runtime and intermediate buffers stay independent between tool instances (5.404014ms)
+✔ failed and successful concurrent calls share neither compiler state nor results (1.044345ms)
+✔ every nonzero stage fails even when it leaves a plausible output behind (1.295002ms)
+✔ a missing or empty output is rejected by the producing stage (1.5146ms)
+✔ invalid falsy and noninteger statuses cannot pass as successful tools (1.072955ms)
+✔ arbitrary exceptions with status properties remain failures with their original cause (1.475066ms)
+✔ loader errors propagate unchanged, and invalid loader results fail before instantiation (1.756414ms)
+✔ the combined diagnostic budget stops emission and does not poison the next compile (0.592867ms)
+✔ diagnostic limits apply across stages and accept the exact byte boundary (0.583364ms)
+✔ output-limit failures swallowed by a guest still reject at the host boundary (0.256181ms)
+✔ libc buffering is flushed before the assembler listing is read (0.325529ms)
+✔ oversized intermediates are refused before their bytes are read (0.265118ms)
+✔ malformed assembly encoding fails before the assembler is invoked (0.34559ms)
+✔ native layout permits a dead assembler tail and preserves the heap-header margin (0.63328ms)
+✔ TOP, startup SP, complete image, and unique workspace layout are cross-checked (2.789101ms)
+✔ invalid API values and canonical-path conflicts reject before loading tools (3.52732ms)
+✔ runtime metadata, paths, encoded contents and the selected runtime object are validated (1.754577ms)
+✔ default runtime fetch starts only after project snapshots and checks HTTP failures (1.040346ms)
+✔ malformed factory contracts and initialization errors remain identified stage failures (0.564948ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 24
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 192.19073
+
+✖ failing tests:
+
+test at tests/cpm-wasm/test_board_host.mjs:1:1
+✖ tests/cpm-wasm/test_board_host.mjs (123.649889ms)
+  'test failed'

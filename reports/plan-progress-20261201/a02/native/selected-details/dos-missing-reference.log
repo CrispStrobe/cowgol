@@ -1,0 +1,28 @@
+Environment changed --- regenerating
+AB
+loading build.py
+loading config.py
+loading native_targets.py
+Traceback (most recent call last):
+  File "/workspace/scratch/a92682616808/a02/.obj/selected-build-test/dos/build/ab.py", line 768, in <module>
+    main()
+  File "/workspace/scratch/a92682616808/a02/.obj/selected-build-test/dos/build/ab.py", line 754, in main
+    loadbuildfile(f)
+  File "/workspace/scratch/a92682616808/a02/.obj/selected-build-test/dos/build/ab.py", line 494, in loadbuildfile
+    spec.loader.exec_module(module)
+  File "/workspace/scratch/a92682616808/a02/.obj/selected-build-test/dos/build/ab.py", line 97, in exec_module
+    super(SourceFileLoader, self).exec_module(module)
+  File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "build.py", line 3, in <module>
+    import config
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "/workspace/scratch/a92682616808/a02/.obj/selected-build-test/dos/build/ab.py", line 97, in exec_module
+    super(SourceFileLoader, self).exec_module(module)
+  File "config.py", line 42, in <module>
+    raise ValueError(f"{'check' if group is declaration['executor'] else 'target'}/{name} requires {group['name']} source {directory}")
+ValueError: check/msdos requires emu2 source third_party/emu2
+build/ab.mk:127: .obj/build.targets: No such file or directory
+make: *** [build/ab.mk:121: .obj/build.targets] Error 1

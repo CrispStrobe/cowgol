@@ -1,0 +1,51 @@
+{
+  "localMergeCommit": "07208dfb02451cf2bc768d55e2776c5aae874e8b",
+  "tree": "0b59ed48ca659ea01d331d3174fedb767d4a3aa2",
+  "checkoutAutocrlf": true,
+  "environment": "Linux fresh local Git clone; not a Windows runtime result",
+  "sourcePaths": [
+    {
+      "path": "third_party/zmac/COPYING.publicdomain",
+      "size": 3474,
+      "sha256": "cca74d13baef37e94533c23dbd973f41f5ca52e6b422fc1f7ede7a7012d098ad",
+      "matchesGitBlob": true
+    },
+    {
+      "path": "third_party/zmac/NOTICE.zmac",
+      "size": 4926,
+      "sha256": "fe80135ae50786dfc0ede9f98588e7d4c70ac294dac3fa4c90712c7933ed0e71",
+      "matchesGitBlob": true
+    },
+    {
+      "path": "third_party/zmac/COPYING.cc0",
+      "size": 7048,
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "matchesGitBlob": true
+    },
+    {
+      "path": "third_party/zmac/COPYING.bison",
+      "size": 38166,
+      "sha256": "d9d0d1270a8c018dab0c2f5085a57727d70442805519bf57cb738c1559e47746",
+      "matchesGitBlob": true
+    },
+    {
+      "path": "rt/cgen-wasm/application-host.mjs",
+      "size": 18019,
+      "sha256": "c7f07eee7034874f02e9b2facb1a7f3ed8241045da5dda3514e0ab57d4e7178f",
+      "matchesGitBlob": true
+    },
+    {
+      "path": "rt/cgen-wasm/application-worker.mjs",
+      "size": 9442,
+      "sha256": "d4f5cb52f064fdad8f2d8a3efdbbeb7ed9771e9cc9a3ad7972847fcd2153caa4",
+      "matchesGitBlob": true
+    }
+  ],
+  "existingPackageVerification": {
+    "target": "cowgol-cpm-wasm-tools",
+    "sourceCommit": "30bad5b222092e6d46afe4a2ccf96f220be59e6b",
+    "sourceDirty": false,
+    "payloads": 27,
+    "compilerVersion": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.64 (a1fe3902bf73a3802eae0357d273d0e37ea79898)"
+  }
+}

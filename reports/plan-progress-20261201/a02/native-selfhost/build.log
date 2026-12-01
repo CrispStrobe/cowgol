@@ -1,0 +1,539 @@
+Environment changed --- regenerating
+AB
+loading build.py
+loading config.py
+loading native_targets.py
+loading tools/amigacpmemu/build.py
+loading build/c.py
+loading build/utils.py
+loading build/toolchain.py
+loading third_party/musashi/build.py
+loading third_party/apout/build.py
+loading tools/ataritosemu/build.py
+loading src/misc/build.py
+loading src/build.py
+loading src/toolchains.py
+loading build/tass64.py
+loading build/nasm.py
+loading src/cowfe/build.py
+loading third_party/lemon/build.py
+loading bootstrap/build.py
+loading rt/cgen/build.py
+loading src/cowbe/build.py
+loading tools/newgen/build.py
+loading build/yacc.py
+loading build/gpp.py
+loading src/cowlink/build.py
+loading src/cowwrap/build.py
+loading src/cowbdmp/build.py
+loading src/cowdis/build.py
+loading tools/cpmemu/build.py
+loading third_party/zmac/build.py
+loading third_party/z80ex/build.py
+loading third_party/emu2/build.py
+loading tools/fuzix6303emu/build.py
+loading third_party/rc2014emu/build.py
+loading tools/lx68kemu/build.py
+loading tools/build.py
+loading tools/obpemu/build.py
+loading tools/tubeemu/build.py
+loading third_party/lib6502/build.py
+loading dist/cpm/build.py
+loading rt/cpm/build.py
+loading src/cowasm/build.py
+loading dist/cpmz/build.py
+loading rt/cpmz/build.py
+loading examples/build.py
+loading rt/unixv7/build.py
+loading rt/bk10dx/build.py
+loading rt/fuzix6303/build.py
+loading rt/msdos/build.py
+loading third_party/djlink/build.py
+loading rt/eater6502/build.py
+loading tests/build.py
+loading dist/msdos/build.py
+[1/6] COPY src/cowfe/+arch-6502
+[2/6] COWFE-NCPM src/cowfe/+src/cowfe/+src/cowfe/+cowfe-for-6502-with-ncpm/main/cowfe
+[3/6] COWBE-NCPM src/cowfe/+src/cowfe/+cowfe-for-6502-with-ncpm/main
+[4/6] COWLINK-NCPM src/cowfe/+src/cowfe/+cowfe-for-6502-with-ncpm/cowlink
+[5/6] COWASM-8080 src/cowfe/+cowfe-for-6502-with-ncpm
+CP/M Assembler (C) 2020 David Given; 4096kB free
+Pass 1
+Pass 2
+Pass 3
+Finished with 3922kB free
+[6/6] EXPORT src/cowfe/+cowfe/bin/cowfe-for-6502-with-ncpm
+[1/6] COPY src/cowfe/+arch-80386
+[2/6] COWFE-NCPM src/cowfe/+src/cowfe/+src/cowfe/+cowfe-for-80386-with-ncpm/main/cowfe
+[3/6] COWBE-NCPM src/cowfe/+src/cowfe/+cowfe-for-80386-with-ncpm/main
+[4/6] COWLINK-NCPM src/cowfe/+src/cowfe/+cowfe-for-80386-with-ncpm/cowlink
+[5/6] COWASM-8080 src/cowfe/+cowfe-for-80386-with-ncpm
+CP/M Assembler (C) 2020 David Given; 4096kB free
+Pass 1
+Pass 2
+Pass 3
+Finished with 3923kB free
+[6/6] EXPORT src/cowfe/+cowfe/bin/cowfe-for-80386-with-ncpm
+[1/6] COPY src/cowfe/+arch-basic
+[2/6] COWFE-NCPM src/cowfe/+src/cowfe/+src/cowfe/+cowfe-for-basic-with-ncpm/main/cowfe
+[3/6] COWBE-NCPM src/cowfe/+src/cowfe/+cowfe-for-basic-with-ncpm/main
+[4/6] COWLINK-NCPM src/cowfe/+src/cowfe/+cowfe-for-basic-with-ncpm/cowlink
+[5/6] COWASM-8080 src/cowfe/+cowfe-for-basic-with-ncpm
+CP/M Assembler (C) 2020 David Given; 4096kB free
+Pass 1
+Pass 2
+Pass 3
+Finished with 3925kB free
+[6/6] EXPORT src/cowfe/+cowfe/bin/cowfe-for-basic-with-ncpm
+[1/5] COWFE-NCPM src/cowfe/+src/cowfe/+src/cowfe/+cowfe-for-cgen-with-ncpm/main/cowfe
+[2/5] COWBE-NCPM src/cowfe/+src/cowfe/+cowfe-for-cgen-with-ncpm/main
+[3/5] COWLINK-NCPM src/cowfe/+src/cowfe/+cowfe-for-cgen-with-ncpm/cowlink
+[4/5] COWASM-8080 src/cowfe/+cowfe-for-cgen-with-ncpm
+CP/M Assembler (C) 2020 David Given; 4096kB free
+Pass 1
+Pass 2
+Pass 3
+Finished with 3923kB free
+[5/5] EXPORT src/cowfe/+cowfe/bin/cowfe-for-cgen-with-ncpm
+[1/6] COPY src/cowfe/+arch-pdp11
+[2/6] COWFE-NCPM src/cowfe/+src/cowfe/+src/cowfe/+cowfe-for-pdp11-with-ncpm/main/cowfe
+[3/6] COWBE-NCPM src/cowfe/+src/cowfe/+cowfe-for-pdp11-with-ncpm/main
+[4/6] COWLINK-NCPM src/cowfe/+src/cowfe/+cowfe-for-pdp11-with-ncpm/cowlink
+[5/6] COWASM-8080 src/cowfe/+cowfe-for-pdp11-with-ncpm
+CP/M Assembler (C) 2020 David Given; 4096kB free
+Pass 1
+Pass 2
+Pass 3
+Finished with 3923kB free
+[6/6] EXPORT src/cowfe/+cowfe/bin/cowfe-for-pdp11-with-ncpm
+[1/5] COWFE-NCPM src/cowfe/+src/cowfe/+src/cowfe/+cowfe-for-16bit-with-ncpm/main/cowfe
+[2/5] COWBE-NCPM src/cowfe/+src/cowfe/+cowfe-for-16bit-with-ncpm/main
+[3/5] COWLINK-NCPM src/cowfe/+src/cowfe/+cowfe-for-16bit-with-ncpm/cowlink
+[4/5] COWASM-8080 src/cowfe/+cowfe-for-16bit-with-ncpm
+CP/M Assembler (C) 2020 David Given; 4096kB free
+Pass 1
+Pass 2
+Pass 3
+Finished with 3923kB free
+[5/5] EXPORT src/cowfe/+cowfe/bin/cowfe-for-16bit-with-ncpm
+[1/6] COPY src/cowfe/+arch-32bita2
+[2/6] COWFE-NCPM src/cowfe/+src/cowfe/+src/cowfe/+cowfe-for-32bita2-with-ncpm/main/cowfe
+[3/6] COWBE-NCPM src/cowfe/+src/cowfe/+cowfe-for-32bita2-with-ncpm/main
+[4/6] COWLINK-NCPM src/cowfe/+src/cowfe/+cowfe-for-32bita2-with-ncpm/cowlink
+[5/6] COWASM-8080 src/cowfe/+cowfe-for-32bita2-with-ncpm
+CP/M Assembler (C) 2020 David Given; 4096kB free
+Pass 1
+Pass 2
+Pass 3
+Finished with 3923kB free
+[6/6] EXPORT src/cowfe/+cowfe/bin/cowfe-for-32bita2-with-ncpm
+[1/6] COPY src/cowfe/+arch-32bita
+[2/6] COWFE-NCPM src/cowfe/+src/cowfe/+src/cowfe/+cowfe-for-32bita-with-ncpm/main/cowfe
+[3/6] COWBE-NCPM src/cowfe/+src/cowfe/+cowfe-for-32bita-with-ncpm/main
+[4/6] COWLINK-NCPM src/cowfe/+src/cowfe/+cowfe-for-32bita-with-ncpm/cowlink
+[5/6] COWASM-8080 src/cowfe/+cowfe-for-32bita-with-ncpm
+CP/M Assembler (C) 2020 David Given; 4096kB free
+Pass 1
+Pass 2
+Pass 3
+Finished with 3923kB free
+[6/6] EXPORT src/cowfe/+cowfe/bin/cowfe-for-32bita-with-ncpm
+[1/7] RULE src/cowbe/+src/cowbe/+gen-6303/preprocessed
+[2/7] NEWGEN src/cowbe/+gen-6303
+[3/7] COWFE-NCPM src/cowbe/+src/cowbe/+src/cowbe/+cowbe-for-6303-with-ncpm/main/cowfe
+[4/7] COWBE-NCPM src/cowbe/+src/cowbe/+cowbe-for-6303-with-ncpm/main
+[5/7] COWLINK-NCPM src/cowbe/+src/cowbe/+cowbe-for-6303-with-ncpm/cowlink
+[6/7] COWASM-8080 src/cowbe/+cowbe-for-6303-with-ncpm
+CP/M Assembler (C) 2020 David Given; 4096kB free
+Pass 1
+Pass 2
+Pass 3
+Finished with 3939kB free
+[7/7] EXPORT src/cowbe/+cowbe/bin/cowbe-for-6303-with-ncpm
+[1/7] RULE src/cowbe/+src/cowbe/+gen-6502/preprocessed
+[2/7] NEWGEN src/cowbe/+gen-6502
+[3/7] COWFE-NCPM src/cowbe/+src/cowbe/+src/cowbe/+cowbe-for-6502-with-ncpm/main/cowfe
+[4/7] COWBE-NCPM src/cowbe/+src/cowbe/+cowbe-for-6502-with-ncpm/main
+[5/7] COWLINK-NCPM src/cowbe/+src/cowbe/+cowbe-for-6502-with-ncpm/cowlink
+[6/7] COWASM-8080 src/cowbe/+cowbe-for-6502-with-ncpm
+CP/M Assembler (C) 2020 David Given; 4096kB free
+Pass 1
+Pass 2
+Pass 3
+Finished with 3910kB free
+[7/7] EXPORT src/cowbe/+cowbe/bin/cowbe-for-6502-with-ncpm
+[1/7] RULE src/cowbe/+src/cowbe/+gen-65c02/preprocessed
+[2/7] NEWGEN src/cowbe/+gen-65c02
+[3/7] COWFE-NCPM src/cowbe/+src/cowbe/+src/cowbe/+cowbe-for-65c02-with-ncpm/main/cowfe
+[4/7] COWBE-NCPM src/cowbe/+src/cowbe/+cowbe-for-65c02-with-ncpm/main
+[5/7] COWLINK-NCPM src/cowbe/+src/cowbe/+cowbe-for-65c02-with-ncpm/cowlink
+[6/7] COWASM-8080 src/cowbe/+cowbe-for-65c02-with-ncpm
+CP/M Assembler (C) 2020 David Given; 4096kB free
+Pass 1
+Pass 2
+Pass 3
+Finished with 3906kB free
+[7/7] EXPORT src/cowbe/+cowbe/bin/cowbe-for-65c02-with-ncpm
+[1/7] RULE src/cowbe/+src/cowbe/+gen-65c02-rom/preprocessed
+[2/7] NEWGEN src/cowbe/+gen-65c02-rom
+[3/7] COWFE-NCPM src/cowbe/+src/cowbe/+src/cowbe/+cowbe-for-65c02-rom-with-ncpm/main/cowfe
+[4/7] COWBE-NCPM src/cowbe/+src/cowbe/+cowbe-for-65c02-rom-with-ncpm/main
+[5/7] COWLINK-NCPM src/cowbe/+src/cowbe/+cowbe-for-65c02-rom-with-ncpm/cowlink
+[6/7] COWASM-8080 src/cowbe/+cowbe-for-65c02-rom-with-ncpm
+CP/M Assembler (C) 2020 David Given; 4096kB free
+Pass 1
+Pass 2
+Pass 3
+Finished with 3905kB free
+[7/7] EXPORT src/cowbe/+cowbe/bin/cowbe-for-65c02-rom-with-ncpm
+[1/7] RULE src/cowbe/+src/cowbe/+gen-65c02-tiny/preprocessed
+[2/7] NEWGEN src/cowbe/+gen-65c02-tiny
+[3/7] COWFE-NCPM src/cowbe/+src/cowbe/+src/cowbe/+cowbe-for-65c02-tiny-with-ncpm/main/cowfe
+[4/7] COWBE-NCPM src/cowbe/+src/cowbe/+cowbe-for-65c02-tiny-with-ncpm/main
+[5/7] COWLINK-NCPM src/cowbe/+src/cowbe/+cowbe-for-65c02-tiny-with-ncpm/cowlink
+[6/7] COWASM-8080 src/cowbe/+cowbe-for-65c02-tiny-with-ncpm
+CP/M Assembler (C) 2020 David Given; 4096kB free
+Pass 1
+Pass 2
+Pass 3
+Finished with 3930kB free
+[7/7] EXPORT src/cowbe/+cowbe/bin/cowbe-for-65c02-tiny-with-ncpm
+[1/7] RULE src/cowbe/+src/cowbe/+gen-68000/preprocessed
+[2/7] NEWGEN src/cowbe/+gen-68000
+[3/7] COWFE-NCPM src/cowbe/+src/cowbe/+src/cowbe/+cowbe-for-68000-with-ncpm/main/cowfe
+[4/7] COWBE-NCPM src/cowbe/+src/cowbe/+cowbe-for-68000-with-ncpm/main
+[5/7] COWLINK-NCPM src/cowbe/+src/cowbe/+cowbe-for-68000-with-ncpm/cowlink
+[6/7] COWASM-8080 src/cowbe/+cowbe-for-68000-with-ncpm
+CP/M Assembler (C) 2020 David Given; 4096kB free
+Pass 1
+Pass 2
+Pass 3
+Finished with 3945kB free
+[7/7] EXPORT src/cowbe/+cowbe/bin/cowbe-for-68000-with-ncpm
+[1/7] RULE src/cowbe/+src/cowbe/+gen-80386/preprocessed
+[2/7] NEWGEN src/cowbe/+gen-80386
+[3/7] COWFE-NCPM src/cowbe/+src/cowbe/+src/cowbe/+cowbe-for-80386-with-ncpm/main/cowfe
+[4/7] COWBE-NCPM src/cowbe/+src/cowbe/+cowbe-for-80386-with-ncpm/main
+[5/7] COWLINK-NCPM src/cowbe/+src/cowbe/+cowbe-for-80386-with-ncpm/cowlink
+[6/7] COWASM-8080 src/cowbe/+cowbe-for-80386-with-ncpm
+CP/M Assembler (C) 2020 David Given; 4096kB free
+Pass 1
+Pass 2
+Pass 3
+Finished with 3946kB free
+[7/7] EXPORT src/cowbe/+cowbe/bin/cowbe-for-80386-with-ncpm
+[1/5] COWFE-NCPM src/cowbe/+src/cowbe/+src/cowbe/+cowbe-for-8080-with-ncpm/main/cowfe
+[2/5] COWBE-NCPM src/cowbe/+src/cowbe/+cowbe-for-8080-with-ncpm/main
+[3/5] COWLINK-NCPM src/cowbe/+src/cowbe/+cowbe-for-8080-with-ncpm/cowlink
+[4/5] COWASM-8080 src/cowbe/+cowbe-for-8080-with-ncpm
+CP/M Assembler (C) 2020 David Given; 4096kB free
+Pass 1
+Pass 2
+Pass 3
+Finished with 3941kB free
+[5/5] EXPORT src/cowbe/+cowbe/bin/cowbe-for-8080-with-ncpm
+[1/5] COWFE-NCPM src/cowbe/+src/cowbe/+src/cowbe/+cowbe-for-8086-with-ncpm/main/cowfe
+[2/5] COWBE-NCPM src/cowbe/+src/cowbe/+cowbe-for-8086-with-ncpm/main
+[3/5] COWLINK-NCPM src/cowbe/+src/cowbe/+cowbe-for-8086-with-ncpm/cowlink
+[4/5] COWASM-8080 src/cowbe/+cowbe-for-8086-with-ncpm
+CP/M Assembler (C) 2020 David Given; 4096kB free
+Pass 1
+Pass 2
+Pass 3
+Finished with 3941kB free
+[5/5] EXPORT src/cowbe/+cowbe/bin/cowbe-for-8086-with-ncpm
+[1/7] RULE src/cowbe/+src/cowbe/+gen-basic/preprocessed
+[2/7] NEWGEN src/cowbe/+gen-basic
+[3/7] COWFE-NCPM src/cowbe/+src/cowbe/+src/cowbe/+cowbe-for-basic-with-ncpm/main/cowfe
+[4/7] COWBE-NCPM src/cowbe/+src/cowbe/+cowbe-for-basic-with-ncpm/main
+[5/7] COWLINK-NCPM src/cowbe/+src/cowbe/+cowbe-for-basic-with-ncpm/cowlink
+[6/7] COWASM-8080 src/cowbe/+cowbe-for-basic-with-ncpm
+CP/M Assembler (C) 2020 David Given; 4096kB free
+Pass 1
+Pass 2
+Pass 3
+Finished with 3994kB free
+[7/7] EXPORT src/cowbe/+cowbe/bin/cowbe-for-basic-with-ncpm
+[1/5] COWFE-NCPM src/cowbe/+src/cowbe/+src/cowbe/+cowbe-for-cgen-with-ncpm/main/cowfe
+[2/5] COWBE-NCPM src/cowbe/+src/cowbe/+cowbe-for-cgen-with-ncpm/main
+[3/5] COWLINK-NCPM src/cowbe/+src/cowbe/+cowbe-for-cgen-with-ncpm/cowlink
+[4/5] COWASM-8080 src/cowbe/+cowbe-for-cgen-with-ncpm
+CP/M Assembler (C) 2020 David Given; 4096kB free
+Pass 1
+Pass 2
+Pass 3
+Finished with 3957kB free
+[5/5] EXPORT src/cowbe/+cowbe/bin/cowbe-for-cgen-with-ncpm
+[1/7] RULE src/cowbe/+src/cowbe/+gen-pdp11/preprocessed
+[2/7] NEWGEN src/cowbe/+gen-pdp11
+[3/7] COWFE-NCPM src/cowbe/+src/cowbe/+src/cowbe/+cowbe-for-pdp11-with-ncpm/main/cowfe
+[4/7] COWBE-NCPM src/cowbe/+src/cowbe/+cowbe-for-pdp11-with-ncpm/main
+[5/7] COWLINK-NCPM src/cowbe/+src/cowbe/+cowbe-for-pdp11-with-ncpm/cowlink
+[6/7] COWASM-8080 src/cowbe/+cowbe-for-pdp11-with-ncpm
+CP/M Assembler (C) 2020 David Given; 4096kB free
+Pass 1
+Pass 2
+Pass 3
+Finished with 3916kB free
+[7/7] EXPORT src/cowbe/+cowbe/bin/cowbe-for-pdp11-with-ncpm
+[1/7] RULE src/cowbe/+src/cowbe/+gen-pdp11-rt11/preprocessed
+[2/7] NEWGEN src/cowbe/+gen-pdp11-rt11
+[3/7] COWFE-NCPM src/cowbe/+src/cowbe/+src/cowbe/+cowbe-for-pdp11-rt11-with-ncpm/main/cowfe
+[4/7] COWBE-NCPM src/cowbe/+src/cowbe/+cowbe-for-pdp11-rt11-with-ncpm/main
+[5/7] COWLINK-NCPM src/cowbe/+src/cowbe/+cowbe-for-pdp11-rt11-with-ncpm/cowlink
+[6/7] COWASM-8080 src/cowbe/+cowbe-for-pdp11-rt11-with-ncpm
+CP/M Assembler (C) 2020 David Given; 4096kB free
+Pass 1
+Pass 2
+Pass 3
+Finished with 3916kB free
+[7/7] EXPORT src/cowbe/+cowbe/bin/cowbe-for-pdp11-rt11-with-ncpm
+[1/7] RULE src/cowbe/+src/cowbe/+gen-powerpc/preprocessed
+[2/7] NEWGEN src/cowbe/+gen-powerpc
+[3/7] COWFE-NCPM src/cowbe/+src/cowbe/+src/cowbe/+cowbe-for-powerpc-with-ncpm/main/cowfe
+[4/7] COWBE-NCPM src/cowbe/+src/cowbe/+cowbe-for-powerpc-with-ncpm/main
+[5/7] COWLINK-NCPM src/cowbe/+src/cowbe/+cowbe-for-powerpc-with-ncpm/cowlink
+[6/7] COWASM-8080 src/cowbe/+cowbe-for-powerpc-with-ncpm
+CP/M Assembler (C) 2020 David Given; 4096kB free
+Pass 1
+Pass 2
+Pass 3
+Finished with 3927kB free
+[7/7] EXPORT src/cowbe/+cowbe/bin/cowbe-for-powerpc-with-ncpm
+[1/7] RULE src/cowbe/+src/cowbe/+gen-thumb2/preprocessed
+[2/7] NEWGEN src/cowbe/+gen-thumb2
+[3/7] COWFE-NCPM src/cowbe/+src/cowbe/+src/cowbe/+cowbe-for-thumb2-with-ncpm/main/cowfe
+[4/7] COWBE-NCPM src/cowbe/+src/cowbe/+cowbe-for-thumb2-with-ncpm/main
+[5/7] COWLINK-NCPM src/cowbe/+src/cowbe/+cowbe-for-thumb2-with-ncpm/cowlink
+[6/7] COWASM-8080 src/cowbe/+cowbe-for-thumb2-with-ncpm
+CP/M Assembler (C) 2020 David Given; 4096kB free
+Pass 1
+Pass 2
+Pass 3
+Finished with 3941kB free
+[7/7] EXPORT src/cowbe/+cowbe/bin/cowbe-for-thumb2-with-ncpm
+[1/5] COWFE-NCPM src/cowbe/+src/cowbe/+src/cowbe/+cowbe-for-z80-with-ncpm/main/cowfe
+[2/5] COWBE-NCPM src/cowbe/+src/cowbe/+cowbe-for-z80-with-ncpm/main
+[3/5] COWLINK-NCPM src/cowbe/+src/cowbe/+cowbe-for-z80-with-ncpm/cowlink
+[4/5] COWASM-8080 src/cowbe/+cowbe-for-z80-with-ncpm
+CP/M Assembler (C) 2020 David Given; 4096kB free
+Pass 1
+Pass 2
+Pass 3
+Finished with 3925kB free
+[5/5] EXPORT src/cowbe/+cowbe/bin/cowbe-for-z80-with-ncpm
+[1/6] COPY src/cowlink/+arch-amigacpm
+[2/6] COWFE-NCPM src/cowlink/+src/cowlink/+src/cowlink/+cowlink-for-amigacpm-with-ncpm/main/cowfe
+[3/6] COWBE-NCPM src/cowlink/+src/cowlink/+cowlink-for-amigacpm-with-ncpm/main
+[4/6] COWLINK-NCPM src/cowlink/+src/cowlink/+cowlink-for-amigacpm-with-ncpm/cowlink
+[5/6] COWASM-8080 src/cowlink/+cowlink-for-amigacpm-with-ncpm
+CP/M Assembler (C) 2020 David Given; 4096kB free
+Pass 1
+Pass 2
+Pass 3
+Finished with 4047kB free
+[6/6] EXPORT src/cowlink/+cowlink/bin/cowlink-for-amigacpm-with-ncpm
+[1/6] COPY src/cowlink/+arch-ataritos
+[2/6] COWFE-NCPM src/cowlink/+src/cowlink/+src/cowlink/+cowlink-for-ataritos-with-ncpm/main/cowfe
+[3/6] COWBE-NCPM src/cowlink/+src/cowlink/+cowlink-for-ataritos-with-ncpm/main
+[4/6] COWLINK-NCPM src/cowlink/+src/cowlink/+cowlink-for-ataritos-with-ncpm/cowlink
+[5/6] COWASM-8080 src/cowlink/+cowlink-for-ataritos-with-ncpm
+CP/M Assembler (C) 2020 David Given; 4096kB free
+Pass 1
+Pass 2
+Pass 3
+Finished with 4047kB free
+[6/6] EXPORT src/cowlink/+cowlink/bin/cowlink-for-ataritos-with-ncpm
+[1/6] COPY src/cowlink/+arch-basic
+[2/6] COWFE-NCPM src/cowlink/+src/cowlink/+src/cowlink/+cowlink-for-basic-with-ncpm/main/cowfe
+[3/6] COWBE-NCPM src/cowlink/+src/cowlink/+cowlink-for-basic-with-ncpm/main
+[4/6] COWLINK-NCPM src/cowlink/+src/cowlink/+cowlink-for-basic-with-ncpm/cowlink
+[5/6] COWASM-8080 src/cowlink/+cowlink-for-basic-with-ncpm
+CP/M Assembler (C) 2020 David Given; 4096kB free
+Pass 1
+Pass 2
+Pass 3
+Finished with 4047kB free
+[6/6] EXPORT src/cowlink/+cowlink/bin/cowlink-for-basic-with-ncpm
+[1/6] COPY src/cowlink/+arch-bbct
+[2/6] COWFE-NCPM src/cowlink/+src/cowlink/+src/cowlink/+cowlink-for-bbct-with-ncpm/main/cowfe
+[3/6] COWBE-NCPM src/cowlink/+src/cowlink/+cowlink-for-bbct-with-ncpm/main
+[4/6] COWLINK-NCPM src/cowlink/+src/cowlink/+cowlink-for-bbct-with-ncpm/cowlink
+[5/6] COWASM-8080 src/cowlink/+cowlink-for-bbct-with-ncpm
+CP/M Assembler (C) 2020 David Given; 4096kB free
+Pass 1
+Pass 2
+Pass 3
+Finished with 4045kB free
+[6/6] EXPORT src/cowlink/+cowlink/bin/cowlink-for-bbct-with-ncpm
+[1/6] COPY src/cowlink/+arch-bbctn
+[2/6] COWFE-NCPM src/cowlink/+src/cowlink/+src/cowlink/+cowlink-for-bbctn-with-ncpm/main/cowfe
+[3/6] COWBE-NCPM src/cowlink/+src/cowlink/+cowlink-for-bbctn-with-ncpm/main
+[4/6] COWLINK-NCPM src/cowlink/+src/cowlink/+cowlink-for-bbctn-with-ncpm/cowlink
+[5/6] COWASM-8080 src/cowlink/+cowlink-for-bbctn-with-ncpm
+CP/M Assembler (C) 2020 David Given; 4096kB free
+Pass 1
+Pass 2
+Pass 3
+Finished with 4044kB free
+[6/6] EXPORT src/cowlink/+cowlink/bin/cowlink-for-bbctn-with-ncpm
+[1/6] COPY src/cowlink/+arch-bk10
+[2/6] COWFE-NCPM src/cowlink/+src/cowlink/+src/cowlink/+cowlink-for-bk10-with-ncpm/main/cowfe
+[3/6] COWBE-NCPM src/cowlink/+src/cowlink/+cowlink-for-bk10-with-ncpm/main
+[4/6] COWLINK-NCPM src/cowlink/+src/cowlink/+cowlink-for-bk10-with-ncpm/cowlink
+[5/6] COWASM-8080 src/cowlink/+cowlink-for-bk10-with-ncpm
+CP/M Assembler (C) 2020 David Given; 4096kB free
+Pass 1
+Pass 2
+Pass 3
+Finished with 4045kB free
+[6/6] EXPORT src/cowlink/+cowlink/bin/cowlink-for-bk10-with-ncpm
+[1/6] COPY src/cowlink/+arch-bk10dx
+[2/6] COWFE-NCPM src/cowlink/+src/cowlink/+src/cowlink/+cowlink-for-bk10dx-with-ncpm/main/cowfe
+[3/6] COWBE-NCPM src/cowlink/+src/cowlink/+cowlink-for-bk10dx-with-ncpm/main
+[4/6] COWLINK-NCPM src/cowlink/+src/cowlink/+cowlink-for-bk10dx-with-ncpm/cowlink
+[5/6] COWASM-8080 src/cowlink/+cowlink-for-bk10dx-with-ncpm
+CP/M Assembler (C) 2020 David Given; 4096kB free
+Pass 1
+Pass 2
+Pass 3
+Finished with 4045kB free
+[6/6] EXPORT src/cowlink/+cowlink/bin/cowlink-for-bk10dx-with-ncpm
+[1/5] COWFE-NCPM src/cowlink/+src/cowlink/+src/cowlink/+cowlink-for-cgen-with-ncpm/main/cowfe
+[2/5] COWBE-NCPM src/cowlink/+src/cowlink/+cowlink-for-cgen-with-ncpm/main
+[3/5] COWLINK-NCPM src/cowlink/+src/cowlink/+cowlink-for-cgen-with-ncpm/cowlink
+[4/5] COWASM-8080 src/cowlink/+cowlink-for-cgen-with-ncpm
+CP/M Assembler (C) 2020 David Given; 4096kB free
+Pass 1
+Pass 2
+Pass 3
+Finished with 4047kB free
+[5/5] EXPORT src/cowlink/+cowlink/bin/cowlink-for-cgen-with-ncpm
+[1/6] COPY src/cowlink/+arch-eater6502
+[2/6] COWFE-NCPM src/cowlink/+src/cowlink/+src/cowlink/+cowlink-for-eater6502-with-ncpm/main/cowfe
+[3/6] COWBE-NCPM src/cowlink/+src/cowlink/+cowlink-for-eater6502-with-ncpm/main
+[4/6] COWLINK-NCPM src/cowlink/+src/cowlink/+cowlink-for-eater6502-with-ncpm/cowlink
+[5/6] COWASM-8080 src/cowlink/+cowlink-for-eater6502-with-ncpm
+CP/M Assembler (C) 2020 David Given; 4096kB free
+Pass 1
+Pass 2
+Pass 3
+Finished with 4043kB free
+[6/6] EXPORT src/cowlink/+cowlink/bin/cowlink-for-eater6502-with-ncpm
+[1/6] COPY src/cowlink/+arch-fuzix6303
+[2/6] COWFE-NCPM src/cowlink/+src/cowlink/+src/cowlink/+cowlink-for-fuzix6303-with-ncpm/main/cowfe
+[3/6] COWBE-NCPM src/cowlink/+src/cowlink/+cowlink-for-fuzix6303-with-ncpm/main
+[4/6] COWLINK-NCPM src/cowlink/+src/cowlink/+cowlink-for-fuzix6303-with-ncpm/cowlink
+[5/6] COWASM-8080 src/cowlink/+cowlink-for-fuzix6303-with-ncpm
+CP/M Assembler (C) 2020 David Given; 4096kB free
+Pass 1
+Pass 2
+Pass 3
+Finished with 4046kB free
+[6/6] EXPORT src/cowlink/+cowlink/bin/cowlink-for-fuzix6303-with-ncpm
+[1/6] COPY src/cowlink/+arch-lx386
+[2/6] COWFE-NCPM src/cowlink/+src/cowlink/+src/cowlink/+cowlink-for-lx386-with-ncpm/main/cowfe
+[3/6] COWBE-NCPM src/cowlink/+src/cowlink/+cowlink-for-lx386-with-ncpm/main
+[4/6] COWLINK-NCPM src/cowlink/+src/cowlink/+cowlink-for-lx386-with-ncpm/cowlink
+[5/6] COWASM-8080 src/cowlink/+cowlink-for-lx386-with-ncpm
+CP/M Assembler (C) 2020 David Given; 4096kB free
+Pass 1
+Pass 2
+Pass 3
+Finished with 4046kB free
+[6/6] EXPORT src/cowlink/+cowlink/bin/cowlink-for-lx386-with-ncpm
+[1/6] COPY src/cowlink/+arch-lx68k
+[2/6] COWFE-NCPM src/cowlink/+src/cowlink/+src/cowlink/+cowlink-for-lx68k-with-ncpm/main/cowfe
+[3/6] COWBE-NCPM src/cowlink/+src/cowlink/+cowlink-for-lx68k-with-ncpm/main
+[4/6] COWLINK-NCPM src/cowlink/+src/cowlink/+cowlink-for-lx68k-with-ncpm/cowlink
+[5/6] COWASM-8080 src/cowlink/+cowlink-for-lx68k-with-ncpm
+CP/M Assembler (C) 2020 David Given; 4096kB free
+Pass 1
+Pass 2
+Pass 3
+Finished with 4047kB free
+[6/6] EXPORT src/cowlink/+cowlink/bin/cowlink-for-lx68k-with-ncpm
+[1/6] COPY src/cowlink/+arch-lxppc
+[2/6] COWFE-NCPM src/cowlink/+src/cowlink/+src/cowlink/+cowlink-for-lxppc-with-ncpm/main/cowfe
+[3/6] COWBE-NCPM src/cowlink/+src/cowlink/+cowlink-for-lxppc-with-ncpm/main
+[4/6] COWLINK-NCPM src/cowlink/+src/cowlink/+cowlink-for-lxppc-with-ncpm/cowlink
+[5/6] COWASM-8080 src/cowlink/+cowlink-for-lxppc-with-ncpm
+CP/M Assembler (C) 2020 David Given; 4096kB free
+Pass 1
+Pass 2
+Pass 3
+Finished with 4046kB free
+[6/6] EXPORT src/cowlink/+cowlink/bin/cowlink-for-lxppc-with-ncpm
+[1/6] COPY src/cowlink/+arch-lxthumb2
+[2/6] COWFE-NCPM src/cowlink/+src/cowlink/+src/cowlink/+cowlink-for-lxthumb2-with-ncpm/main/cowfe
+[3/6] COWBE-NCPM src/cowlink/+src/cowlink/+cowlink-for-lxthumb2-with-ncpm/main
+[4/6] COWLINK-NCPM src/cowlink/+src/cowlink/+cowlink-for-lxthumb2-with-ncpm/cowlink
+[5/6] COWASM-8080 src/cowlink/+cowlink-for-lxthumb2-with-ncpm
+CP/M Assembler (C) 2020 David Given; 4096kB free
+Pass 1
+Pass 2
+Pass 3
+Finished with 4046kB free
+[6/6] EXPORT src/cowlink/+cowlink/bin/cowlink-for-lxthumb2-with-ncpm
+[1/5] COWFE-NCPM src/cowlink/+src/cowlink/+src/cowlink/+cowlink-for-msdos-with-ncpm/main/cowfe
+[2/5] COWBE-NCPM src/cowlink/+src/cowlink/+cowlink-for-msdos-with-ncpm/main
+[3/5] COWLINK-NCPM src/cowlink/+src/cowlink/+cowlink-for-msdos-with-ncpm/cowlink
+[4/5] COWASM-8080 src/cowlink/+cowlink-for-msdos-with-ncpm
+CP/M Assembler (C) 2020 David Given; 4096kB free
+Pass 1
+Pass 2
+Pass 3
+Finished with 4047kB free
+[5/5] EXPORT src/cowlink/+cowlink/bin/cowlink-for-msdos-with-ncpm
+[1/5] COWFE-NCPM src/cowlink/+src/cowlink/+src/cowlink/+cowlink-for-ncpm-with-ncpm/main/cowfe
+[2/5] COWBE-NCPM src/cowlink/+src/cowlink/+cowlink-for-ncpm-with-ncpm/main
+[3/5] COWLINK-NCPM src/cowlink/+src/cowlink/+cowlink-for-ncpm-with-ncpm/cowlink
+[4/5] COWASM-8080 src/cowlink/+cowlink-for-ncpm-with-ncpm
+CP/M Assembler (C) 2020 David Given; 4096kB free
+Pass 1
+Pass 2
+Pass 3
+Finished with 4048kB free
+[5/5] EXPORT src/cowlink/+cowlink/bin/cowlink-for-ncpm-with-ncpm
+[1/5] COWFE-NCPM src/cowlink/+src/cowlink/+src/cowlink/+cowlink-for-ncpmz-with-ncpm/main/cowfe
+[2/5] COWBE-NCPM src/cowlink/+src/cowlink/+cowlink-for-ncpmz-with-ncpm/main
+[3/5] COWLINK-NCPM src/cowlink/+src/cowlink/+cowlink-for-ncpmz-with-ncpm/cowlink
+[4/5] COWASM-8080 src/cowlink/+cowlink-for-ncpmz-with-ncpm
+CP/M Assembler (C) 2020 David Given; 4096kB free
+Pass 1
+Pass 2
+Pass 3
+Finished with 4048kB free
+[5/5] EXPORT src/cowlink/+cowlink/bin/cowlink-for-ncpmz-with-ncpm
+[1/6] COPY src/cowlink/+arch-rt11
+[2/6] COWFE-NCPM src/cowlink/+src/cowlink/+src/cowlink/+cowlink-for-rt11-with-ncpm/main/cowfe
+[3/6] COWBE-NCPM src/cowlink/+src/cowlink/+cowlink-for-rt11-with-ncpm/main
+[4/6] COWLINK-NCPM src/cowlink/+src/cowlink/+cowlink-for-rt11-with-ncpm/cowlink
+[5/6] COWASM-8080 src/cowlink/+cowlink-for-rt11-with-ncpm
+CP/M Assembler (C) 2020 David Given; 4096kB free
+Pass 1
+Pass 2
+Pass 3
+Finished with 4046kB free
+[6/6] EXPORT src/cowlink/+cowlink/bin/cowlink-for-rt11-with-ncpm
+[1/6] COPY src/cowlink/+arch-v7unix
+[2/6] COWFE-NCPM src/cowlink/+src/cowlink/+src/cowlink/+cowlink-for-v7unix-with-ncpm/main/cowfe
+[3/6] COWBE-NCPM src/cowlink/+src/cowlink/+cowlink-for-v7unix-with-ncpm/main
+[4/6] COWLINK-NCPM src/cowlink/+src/cowlink/+cowlink-for-v7unix-with-ncpm/cowlink
+[5/6] COWASM-8080 src/cowlink/+cowlink-for-v7unix-with-ncpm
+CP/M Assembler (C) 2020 David Given; 4096kB free
+Pass 1
+Pass 2
+Pass 3
+Finished with 4045kB free
+[6/6] EXPORT src/cowlink/+cowlink/bin/cowlink-for-v7unix-with-ncpm
+[1/5] COWFE-NCPM src/cowwrap/+src/cowwrap/+src/cowwrap/+cowwrap-with-ncpm/main/cowfe
+[2/5] COWBE-NCPM src/cowwrap/+src/cowwrap/+cowwrap-with-ncpm/main
+[3/5] COWLINK-NCPM src/cowwrap/+src/cowwrap/+cowwrap-with-ncpm/cowlink
+[4/5] COWASM-8080 src/cowwrap/+cowwrap-with-ncpm
+CP/M Assembler (C) 2020 David Given; 4096kB free
+Pass 1
+Pass 2
+Pass 3
+Finished with 4061kB free
+[5/5] EXPORT src/cowwrap/+cowwrap/bin/cowwrap-with-ncpm

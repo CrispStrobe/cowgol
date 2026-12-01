@@ -1,0 +1,170 @@
+{
+  "sourceCommit": "56efb2c4df4c6e33ae743f43dc359fad13f0df93",
+  "sourceTree": "7fdd118badf3c9b03b5b7365b72f5abcc6e832f8",
+  "sourceDirtyBefore": false,
+  "scope": "supplemental combined-preview interaction; not current PR hosted qualification",
+  "sourceDirtyAfter": false,
+  "observedAt": "2026-11-30T22:47:58.919039+00:00",
+  "checks": {
+    "selected-suite.log": {
+      "tests": 5,
+      "passed": true,
+      "seconds": 119.179
+    },
+    "generator-ordering.log": {
+      "tests": 4,
+      "passed": true,
+      "seconds": 0.172
+    },
+    "newgen-ordering.log": {
+      "tests": 2,
+      "passed": true,
+      "seconds": 3.83
+    },
+    "bootstrapFixedPoint": {
+      "passed": true,
+      "stageCount": 4,
+      "allMatchCheckedInBootstrap": true,
+      "tools": [
+        {
+          "tool": "cowfe",
+          "bytes": 758264,
+          "sha256": "99dd7afc0f5d17b8348c7598ad845f8e4ade05574cc9ea8281e2b9d416b02f7a",
+          "checkedInBootstrapSha256": "99dd7afc0f5d17b8348c7598ad845f8e4ade05574cc9ea8281e2b9d416b02f7a",
+          "matchesCheckedInBootstrap": true
+        },
+        {
+          "tool": "cowbe",
+          "bytes": 465550,
+          "sha256": "bfce5371a07cdcc4a3f712191347dc4ae6a40fa11a91e94393b106cb0466c9c4",
+          "checkedInBootstrapSha256": "bfce5371a07cdcc4a3f712191347dc4ae6a40fa11a91e94393b106cb0466c9c4",
+          "matchesCheckedInBootstrap": true
+        },
+        {
+          "tool": "cowlink",
+          "bytes": 167183,
+          "sha256": "799e2b0c9858e64f6f41b43bd0e9d02b523b909ff494407f7172bd45f0d8fe93",
+          "checkedInBootstrapSha256": "799e2b0c9858e64f6f41b43bd0e9d02b523b909ff494407f7172bd45f0d8fe93",
+          "matchesCheckedInBootstrap": true
+        },
+        {
+          "tool": "cowwrap",
+          "bytes": 101351,
+          "sha256": "5d35186109fc66bc3ac9b86f48433b40179e611cad8f1e175b405637dcfea581",
+          "checkedInBootstrapSha256": "5d35186109fc66bc3ac9b86f48433b40179e611cad8f1e175b405637dcfea581",
+          "matchesCheckedInBootstrap": true
+        }
+      ]
+    }
+  },
+  "exampleImages": 36,
+  "retroFixtureExecutions": 230,
+  "coreTimeoutSuiteRepeated": false,
+  "codeChanges": false,
+  "files": {
+    "fixed-point-checked-in.json": {
+      "size": 1375,
+      "sha256": "4ce5e18e07e2fda8b9ac171da79deeeec623130ffb80b4c09f2a46a0fefd5cbd"
+    },
+    "fixed-point.json": {
+      "size": 803,
+      "sha256": "d9a53014d7ef7c7f4e713797264528f91c5c94315bab0fa53c99a4ae43227820"
+    },
+    "fixed-point.log": {
+      "size": 7052,
+      "sha256": "c987ceb68c54926a299bb49a42f8bfbd40e43e37797eafd9c1a11bf82c9b55e8"
+    },
+    "generator-ordering.log": {
+      "size": 734,
+      "sha256": "b9ef60b4deaaf5320405d92c56afce222df5ae5d1035a0226603eed48f44eed5"
+    },
+    "newgen-ordering.log": {
+      "size": 438,
+      "sha256": "0b01e441420bc0e605151721994f1c62604757b7d0f21c3c2d6cc80357c8936e"
+    },
+    "selected/bk10dx-no-reference.log": {
+      "size": 1556,
+      "sha256": "95c5e3809a76044d5aad0e27fc85cdf5b3319fdb40df77ebd87cc7645a82394e"
+    },
+    "selected/cpm-build-unix-check.log": {
+      "size": 22499,
+      "sha256": "ace40b585e564406df8d23713a1b8cb055de2215837b36d3254598e2f3a7357a"
+    },
+    "selected/cpm-build.log": {
+      "size": 10628,
+      "sha256": "e60c4443f91c9f823a48848a850eee79317c2790b564bf4be6efbd6d89666ffb"
+    },
+    "selected/cpm-check.log": {
+      "size": 33582,
+      "sha256": "9888653155d748e429db34d726bd807678211eac40043d7091e5925286999aa1"
+    },
+    "selected/cpm-missing-assembler.log": {
+      "size": 1527,
+      "sha256": "ae6284e48579e91ed9681c2993853495db19722afe2aee31e3b4fb3e082cb7f9"
+    },
+    "selected/cpm-missing-reference.log": {
+      "size": 1524,
+      "sha256": "a686baa75bf78417ff9f7c0d058a36827aa494a08434caa2db75740823fdd9f4"
+    },
+    "selected/cpm-restored-metadata.log": {
+      "size": 688,
+      "sha256": "7fd80815398df92457a0c67c3ceb7a2fb19ed733f3ae9764b8368d0365667db0"
+    },
+    "selected/cpm-stale-metadata-rejected.log": {
+      "size": 1459,
+      "sha256": "446d9890932dd2165785802d977edf70cbaf4fe7e867c4de1607d0d63a667339"
+    },
+    "selected/dos-build.log": {
+      "size": 8498,
+      "sha256": "0c440ffce610e55c5261a43ddb9d64cc7c93848aca9c39e7d8b1518737f71aaa"
+    },
+    "selected/dos-check.log": {
+      "size": 21083,
+      "sha256": "bbbbd385c00dc824a919ce2369e227839be88943a6e3fc7fb067f54f8a573238"
+    },
+    "selected/dos-missing-linker.log": {
+      "size": 1539,
+      "sha256": "f8822ba08ac9c7fcf110130d389019a65dadff383337add12db15da0b84f1575"
+    },
+    "selected/dos-missing-reference.log": {
+      "size": 1527,
+      "sha256": "b7c2a1b477ccd1c3b8f86036cbec423ea0fff8d51c57962b5943b02502084c85"
+    },
+    "selected/full-missing-input.log": {
+      "size": 6371,
+      "sha256": "bf833f7ff34a62e164ac2c486fc1e38e47b8aec360048439649e427aa2df4b1e"
+    },
+    "selected/host-cc-override.log": {
+      "size": 6341,
+      "sha256": "1d65238b69916d570b09a861790fef959cbe86b6275787e4af2085d3c04b5465"
+    },
+    "selected/missing-selected-command.log": {
+      "size": 283,
+      "sha256": "2f3bb767492163856c86e6aa5ca9b7bb60d5d8232e304afc6c7ba194e0b8c9a4"
+    },
+    "selected/mixed-profiles.log": {
+      "size": 104,
+      "sha256": "bedf95694995fb8320f4c278bf23733a7e21f8ae2da77619bdcb2ed1e2854c36"
+    },
+    "selected/pdp11-check.log": {
+      "size": 28227,
+      "sha256": "6a3286a4bada82692dbd148b80db76515ce2585c642bac2eb7aff87108c07768"
+    },
+    "selected/receipt.json": {
+      "size": 6874,
+      "sha256": "a5ba7f724d1e9037826fd181d2d957ec2619d3f2cefe7fa6f24424b477b03bfe"
+    },
+    "selected/unknown-target.log": {
+      "size": 1530,
+      "sha256": "3340b911d671631e52dc516030c8137313aad3c62506d505fd317ee376ee8371"
+    },
+    "selected-suite.log": {
+      "size": 877,
+      "sha256": "de4c31be47bdb17fff6b91ad2994e74e8fa3107f2ebab67d710cec7a6ee6b3fe"
+    },
+    "source.json": {
+      "size": 254,
+      "sha256": "4823bf4c0e272a3adc4c2d6e1e1c60e7bf06d213a271bda5a72c6024adba83ca"
+    }
+  }
+}

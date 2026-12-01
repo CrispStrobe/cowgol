@@ -1,0 +1,15 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+{
+  "schemaVersion": 1,
+  "environment": "browser",
+  "browser": "chromium",
+  "version": "151.0.7922.34",
+  "pageRuns": 23,
+  "workerRuns": 23,
+  "pageWorkerReceiptsEqual": true,
+  "parentResponsive": true,
+  "heartbeatTicks": 12,
+  "guestEnteredLoop": true,
+  "workerTerminated": true,
+  "freshWorkerPassed": true
+}

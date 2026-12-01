@@ -1,0 +1,147 @@
+Environment changed --- regenerating
+AB
+loading build.py
+loading config.py
+loading native_targets.py
+loading src/toolchains.py
+loading build/c.py
+loading build/utils.py
+loading build/toolchain.py
+loading build/tass64.py
+loading build/nasm.py
+loading src/cowfe/build.py
+loading src/build.py
+loading third_party/lemon/build.py
+loading bootstrap/build.py
+loading rt/cgen/build.py
+loading src/cowbe/build.py
+loading tools/newgen/build.py
+loading build/yacc.py
+loading build/gpp.py
+loading src/cowlink/build.py
+loading src/cowwrap/build.py
+loading rt/cpm/build.py
+loading third_party/zmac/build.py
+loading rt/cpmz/build.py
+loading examples/build.py
+loading tests/build.py
+loading tools/cpmemu/build.py
+loading third_party/z80ex/build.py
+[1/242] ZMAC tools/cpmemu/+biosbdos
+[2/242] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/addsub-16bit/bin/main/cowfe
+[3/242] CHEADERS third_party/z80ex/+z80ex_hdr
+[4/242] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/addsub-32bit/bin/main/cowfe
+[5/242] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/addsub-8bit/bin/main/cowfe
+[6/242] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/atoi/bin/main/cowfe
+[7/242] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/arrayinitialisers/bin/main/cowfe
+[8/242] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/case/bin/main/cowfe
+[9/242] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/case-boundaries/bin/main/cowfe
+[10/242] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/casts/bin/main/cowfe
+[11/242] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/conditionals/bin/main/cowfe
+[12/242] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/divrem-16bit-s/bin/main/cowfe
+[13/242] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/divrem-16bit-u/bin/main/cowfe
+[14/242] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/divrem-32bit-s/bin/main/cowfe
+[15/242] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/divrem-32bit-u/bin/main/cowfe
+[16/242] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/divrem-8bit-s/bin/main/cowfe
+[17/242] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/divrem-8bit-u/bin/main/cowfe
+[18/242] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/fileio/bin/main/cowfe
+[19/242] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/folding/bin/main/cowfe
+[20/242] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/forwards/bin/main/cowfe
+[21/242] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/inputparams/bin/main/cowfe
+[22/242] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/interfaces/bin/main/cowfe
+[23/242] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/itoa/bin/main/cowfe
+[24/242] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/logic-16bit/bin/main/cowfe
+[25/242] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/logic-32bit/bin/main/cowfe
+[26/242] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/logic-8bit/bin/main/cowfe
+[27/242] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/loops/bin/main/cowfe
+[28/242] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/lvalues/bin/main/cowfe
+[29/242] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/malloc/bin/main/cowfe
+[30/242] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/mul-16bit-s/bin/main/cowfe
+[31/242] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/mul-16bit-u/bin/main/cowfe
+[32/242] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/mul-32bit-s/bin/main/cowfe
+[33/242] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/mul-32bit-u/bin/main/cowfe
+[34/242] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/mul-8bit-s/bin/main/cowfe
+[35/242] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/nested-calls/bin/main/cowfe
+[36/242] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/mul-8bit-u/bin/main/cowfe
+[37/242] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/null/bin/main/cowfe
+[38/242] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/outputparams/bin/main/cowfe
+[39/242] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/pointers/bin/main/cowfe
+[40/242] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/rangetypes/bin/main/cowfe
+[41/242] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/recordinitialisers/bin/main/cowfe
+[42/242] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/records/bin/main/cowfe
+[43/242] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/regalloc/bin/main/cowfe
+[44/242] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/regcache/bin/main/cowfe
+[45/242] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/shifts-16bit/bin/main/cowfe
+[46/242] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/shifts-32bit/bin/main/cowfe
+[47/242] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/shifts-8bit/bin/main/cowfe
+[48/242] COWFE-NCPM tests/+tests/+tests/+tests/+tests-ncpm/unions/bin/main/cowfe
+[49/242] OBJECTIFY tools/cpmemu/+biosbdosdata
+[50/242] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/addsub-16bit/bin/main
+[51/242] CC third_party/z80ex/+z80ex/third_party/z80ex/z80ex_dasm.c
+third_party/z80ex/z80ex_dasm.c:13:9: warning: "__USE_ISOC99" redefined
+   13 | #define __USE_ISOC99
+      |         ^~~~~~~~~~~~
+In file included from /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /usr/include/stdlib.h:26,
+                 from third_party/z80ex/z80ex_dasm.c:11:
+/usr/include/features.h:368:10: note: this is the location of the previous definition
+  368 | # define __USE_ISOC99           1
+      |          ^~~~~~~~~~~~
+[52/242] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/addsub-32bit/bin/main
+[53/242] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/addsub-8bit/bin/main
+[54/242] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/atoi/bin/main
+[55/242] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/arrayinitialisers/bin/main
+[56/242] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/case/bin/main
+[57/242] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/case-boundaries/bin/main
+[58/242] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/casts/bin/main
+[59/242] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/conditionals/bin/main
+[60/242] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/divrem-16bit-s/bin/main
+[61/242] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/divrem-16bit-u/bin/main
+[62/242] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/divrem-32bit-s/bin/main
+[63/242] CC third_party/z80ex/+z80ex/third_party/z80ex/z80ex.c
+[64/242] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/divrem-32bit-u/bin/main
+[65/242] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/divrem-8bit-s/bin/main
+[66/242] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/divrem-8bit-u/bin/main
+[67/242] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/fileio/bin/main
+[68/242] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/folding/bin/main
+[69/242] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/forwards/bin/main
+[70/242] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/inputparams/bin/main
+[71/242] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/interfaces/bin/main
+[72/242] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/itoa/bin/main
+[73/242] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/logic-16bit/bin/main
+[74/242] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/logic-8bit/bin/main
+[75/242] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/logic-32bit/bin/main
+[76/242] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/lvalues/bin/main
+[77/242] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/loops/bin/main
+[78/242] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/malloc/bin/main
+[79/242] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/mul-16bit-s/bin/main
+[80/242] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/mul-16bit-u/bin/main
+[81/242] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/mul-32bit-s/bin/main
+[82/242] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/mul-8bit-s/bin/main
+[83/242] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/mul-32bit-u/bin/main
+[84/242] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/mul-8bit-u/bin/main
+[85/242] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/nested-calls/bin/main
+[86/242] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/null/bin/main
+[87/242] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/outputparams/bin/main
+[88/242] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/pointers/bin/main
+[89/242] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/rangetypes/bin/main
+[90/242] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/recordinitialisers/bin/main
+[91/242] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/records/bin/main
+[92/242] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/regalloc/bin/main
+[93/242] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/regcache/bin/main
+[94/242] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/shifts-16bit/bin/main
+[95/242] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/shifts-32bit/bin/main
+[96/242] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/unions/bin/main
+[97/242] COWBE-NCPM tests/+tests/+tests/+tests-ncpm/shifts-8bit/bin/main
+[98/242] LIB third_party/z80ex/+z80ex_lib
+[99/242] COWLINK-NCPM tests/+tests/+tests/+tests-ncpm/addsub-16bit/bin/cowlink
+[100/242] CC tools/cpmemu/+cpmemu/tools/cpmemu/emulator.c
+FAILED: .obj/tools/cpmemu/+cpmemu/tools/cpmemu/emulator.c/emulator.o 
+rm -rf .obj/tools/cpmemu/+cpmemu/tools/cpmemu/emulator.c/sandbox&&python3 build/_sandbox.py --link -s .obj/tools/cpmemu/+cpmemu/tools/cpmemu/emulator.c/sandbox tools/cpmemu/emulator.c .obj/third_party/z80ex/+z80ex_hdr/z80ex/z80ex.h tools/cpmemu/globals.h .obj/third_party/z80ex/+z80ex_hdr/z80ex_common.h .obj/tools/cpmemu/+biosbdosdata/biosbdos.cim.h .obj/third_party/z80ex/+z80ex_hdr/z80ex/z80ex_dasm.h&&(cd .obj/tools/cpmemu/+cpmemu/tools/cpmemu/emulator.c/sandbox && mkdir -p .obj/tools/cpmemu/+cpmemu/tools/cpmemu/emulator.c )&&(cd .obj/tools/cpmemu/+cpmemu/tools/cpmemu/emulator.c/sandbox && gcc -c -o .obj/tools/cpmemu/+cpmemu/tools/cpmemu/emulator.c/emulator.o tools/cpmemu/emulator.c -g -O0 -I.obj/third_party/z80ex/+z80ex_hdr -I.obj/tools/cpmemu/+biosbdosdata -Itools/cpmemu )&&python3 build/_sandbox.py --export -s .obj/tools/cpmemu/+cpmemu/tools/cpmemu/emulator.c/sandbox .obj/tools/cpmemu/+cpmemu/tools/cpmemu/emulator.c/emulator.o
+tools/cpmemu/emulator.c:7:10: fatal error: readline/readline.h: No such file or directory
+    7 | #include <readline/readline.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+[101/242] CC tools/cpmemu/+cpmemu/tools/cpmemu/biosbdos.c
+ninja: build stopped: subcommand failed.
+make: *** [build/ab.mk:131: +check-ncpm] Error 1

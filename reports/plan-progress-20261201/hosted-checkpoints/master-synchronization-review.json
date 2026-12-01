@@ -1,0 +1,411 @@
+{
+  "schemaVersion": 1,
+  "repository": "CrispStrobe/cowgol",
+  "recordedAt": "2026-12-01T03:13:16Z",
+  "scope": "Independent read-only review of fast-forwarding existing default master to the already qualified main revision; observations precede parent synchronization.",
+  "decision": {
+    "admissible": true,
+    "reason": "Master is an ancestor of main, the destination tree is the exact qualified P04 merge tree, all 45 required P04 jobs and 21 substantive current-main repeat jobs are successful, and no active branch rule or review blocker was observed.",
+    "ref": "refs/heads/master",
+    "expectedOldSha": "f80ef483210a4f40050042e96f00b7048c9fc2f5",
+    "destinationSha": "0dcbb389a15ec14146e4f5c5c7c6e23d85f651ae",
+    "force": false
+  },
+  "remoteRefs": {
+    "method": "git ls-remote origin refs/heads/main refs/heads/master, independently corroborated by GitHub REST reads",
+    "main": "0dcbb389a15ec14146e4f5c5c7c6e23d85f651ae",
+    "master": "f80ef483210a4f40050042e96f00b7048c9fc2f5"
+  },
+  "ancestry": {
+    "method": "git merge-base --is-ancestor and git rev-list --left-right --count",
+    "ancestorCheckExitCode": 0,
+    "masterOnlyCommits": 0,
+    "mainOnlyCommits": 32
+  },
+  "exactTree": {
+    "tree": "2ed938e7732627cd89aa0d13a6c5a5f6daaf8721",
+    "mainCommit": "0dcbb389a15ec14146e4f5c5c7c6e23d85f651ae",
+    "p04Head": "100a34ae4671e55d277fa5eb532e63fcc714b6ec",
+    "testedProspectiveMerge": "ea593b5522dce1016b1762049779af14c38fb817",
+    "testedParents": [
+      "551ce940c72c2dfbe8e75b69270ab99a4e536449",
+      "100a34ae4671e55d277fa5eb532e63fcc714b6ec"
+    ],
+    "allThreeTreesIdentical": true,
+    "mainAndP04HeadDiffEmpty": true
+  },
+  "repositoryConditions": {
+    "defaultBranch": "master",
+    "archived": false,
+    "disabled": false,
+    "connectedAccountCanPush": true,
+    "masterProtected": false,
+    "masterProtection": {
+      "enabled": false,
+      "required_status_checks": {
+        "enforcement_level": "off",
+        "contexts": [],
+        "checks": []
+      }
+    },
+    "rulesets": [],
+    "p04": {
+      "number": 25,
+      "merged": true,
+      "state": "closed",
+      "base": "main",
+      "mergeCommit": "0dcbb389a15ec14146e4f5c5c7c6e23d85f651ae",
+      "reviews": []
+    }
+  },
+  "p04Qualification": {
+    "head": "100a34ae4671e55d277fa5eb532e63fcc714b6ec",
+    "workflowCount": 12,
+    "requiredActualJobs": 45,
+    "actualSuccessfulJobs": 45,
+    "allActualJobsCompletedSuccess": true,
+    "noNewerAttemptObserved": true,
+    "runs": [
+      {
+        "workflow": ".github/workflows/wasm-application-host.yml",
+        "runId": 46558456903,
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "successfulJobs": {
+          "Fresh application bundles with pinned Emscripten": 142339420434,
+          "Node 22 on macos-15-intel": 142339734244,
+          "Browser and worker on chromium": 142339734276,
+          "Browser and worker on firefox": 142339734296,
+          "Node 22 on ubuntu-24.04": 142339734307,
+          "Node 22 on windows-latest": 142339734329,
+          "Browser and worker on webkit": 142339734429
+        }
+      },
+      {
+        "workflow": ".github/workflows/brickwright-riscv.yml",
+        "runId": 46558456667,
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "successfulJobs": {
+          "riscv32-console": 142339419738
+        }
+      },
+      {
+        "workflow": ".github/workflows/brickwright-retro.yml",
+        "runId": 46558456680,
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "successfulJobs": {
+          "retro / msdos": 142339419673,
+          "retro / cpm8080": 142339419871,
+          "retro / cpmz80": 142339420055
+        }
+      },
+      {
+        "workflow": ".github/workflows/brickwright-wasm.yml",
+        "runId": 46558456843,
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "successfulJobs": {
+          "wasm32": 142339420021,
+          "compiler-tools": 142339420662
+        }
+      },
+      {
+        "workflow": ".github/workflows/brickwright-rp2040.yml",
+        "runId": 46558456714,
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "successfulJobs": {
+          "rp2040-sram": 142339420124
+        }
+      },
+      {
+        "workflow": ".github/workflows/brickwright.yml",
+        "runId": 46558456658,
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "successfulJobs": {
+          "eater6502-rom": 142339419808,
+          "cgen-host": 142339419865,
+          "avr-profiles": 142339419892
+        }
+      },
+      {
+        "workflow": ".github/workflows/brickwright-8051.yml",
+        "runId": 46558456944,
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "successfulJobs": {
+          "stc89c52rc": 142339421039
+        }
+      },
+      {
+        "workflow": ".github/workflows/brickwright-targets.yml",
+        "runId": 46558456728,
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "successfulJobs": {
+          "plan": 142339419457,
+          "artifact / cgen-console": 142339478552,
+          "artifact / atmega168p": 142339478563,
+          "artifact / cgen-host": 142339478575,
+          "artifact / arduino-uno": 142339478599,
+          "artifact / arduino-nano": 142339478607,
+          "artifact / eater6502": 142339478669,
+          "artifact / arduino-mega": 142339478752
+        }
+      },
+      {
+        "workflow": ".github/workflows/source-reproducibility.yml",
+        "runId": 46558456678,
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "successfulJobs": {
+          "Two original-source builds / ubuntu-24.04": 142339419469,
+          "Two original-source builds / macos-15-intel": 142339419846,
+          "Compare original-source Linux and macOS packages": 142340786529
+        }
+      },
+      {
+        "workflow": ".github/workflows/brickwright-embedded.yml",
+        "runId": 46558456757,
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "successfulJobs": {
+          "plan": 142339419946,
+          "firmware / esp32-c3": 142339881944,
+          "firmware / esp32-s3": 142339882015,
+          "firmware / esp32": 142339882042,
+          "firmware / esp8266": 142339882071,
+          "firmware / microbit-v2": 142339882078,
+          "firmware / pybadge": 142339882096,
+          "firmware / stm32": 142339882109
+        }
+      },
+      {
+        "workflow": ".github/workflows/wasm-cpm-board.yml",
+        "runId": 46558456719,
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "successfulJobs": {
+          "Fresh compiler build and native COM comparison": 142339419910,
+          "Browser page and worker / chromium": 142340310282,
+          "Browser page and worker / webkit": 142340310287,
+          "Browser page and worker / firefox": 142340310297,
+          "Node 22 / ubuntu-24.04": 142340310299,
+          "Node 22 / macos-15-intel": 142340310303,
+          "Node 22 / windows-latest": 142340310483
+        }
+      },
+      {
+        "workflow": ".github/workflows/ccpp.yml",
+        "runId": 46558456773,
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "successfulJobs": {
+          "build-linux": 142339419867
+        }
+      }
+    ]
+  },
+  "currentMainRepeats": {
+    "head": "0dcbb389a15ec14146e4f5c5c7c6e23d85f651ae",
+    "actualSuccessfulSubstantiveJobs": 21,
+    "relevantStepsInspected": true,
+    "runs": [
+      {
+        "workflow": ".github/workflows/brickwright-wasm.yml",
+        "runId": 46563171978,
+        "event": "workflow_dispatch",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "successfulJobs": {
+          "wasm32": 142355528425,
+          "compiler-tools": 142355528592
+        },
+        "skippedJobs": {}
+      },
+      {
+        "workflow": ".github/workflows/wasm-cpm-board.yml",
+        "runId": 46560091416,
+        "event": "push",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "successfulJobs": {
+          "Fresh compiler build and native COM comparison": 142345041827,
+          "Browser page and worker / firefox": 142345851559,
+          "Browser page and worker / chromium": 142345851587,
+          "Node 22 / ubuntu-24.04": 142345851594,
+          "Node 22 / macos-15-intel": 142345851630,
+          "Node 22 / windows-latest": 142345851633,
+          "Browser page and worker / webkit": 142345851634
+        },
+        "skippedJobs": {}
+      },
+      {
+        "workflow": ".github/workflows/source-reproducibility.yml",
+        "runId": 46560091290,
+        "event": "push",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "successfulJobs": {
+          "Two original-source builds / ubuntu-24.04": 142345041711,
+          "Two original-source builds / macos-15-intel": 142345042223,
+          "Compare original-source Linux and macOS packages": 142346648129
+        },
+        "skippedJobs": {}
+      },
+      {
+        "workflow": ".github/workflows/ccpp.yml",
+        "runId": 46560091243,
+        "event": "push",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "successfulJobs": {
+          "build-linux": 142345041437
+        },
+        "skippedJobs": {}
+      },
+      {
+        "workflow": ".github/workflows/wasm-application-host.yml",
+        "runId": 46560091373,
+        "event": "push",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "successfulJobs": {
+          "Fresh application bundles with pinned Emscripten": 142345041718,
+          "Node 22 on windows-latest": 142345336326,
+          "Node 22 on macos-15-intel": 142345336346,
+          "Node 22 on ubuntu-24.04": 142345336423,
+          "Browser and worker on firefox": 142345336478,
+          "Browser and worker on webkit": 142345336623,
+          "Browser and worker on chromium": 142345336662
+        },
+        "skippedJobs": {}
+      },
+      {
+        "workflow": ".github/workflows/brickwright.yml",
+        "runId": 46560091340,
+        "event": "push",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "successfulJobs": {
+          "cgen-host": 142345041589
+        },
+        "skippedJobs": {
+          "eater6502-rom": 142345043285,
+          "avr-profiles": 142345043409
+        }
+      }
+    ],
+    "skippedWorkflows": [
+      {
+        "workflow": ".github/workflows/brickwright-targets.yml",
+        "runId": 46560091294,
+        "event": "push",
+        "status": "completed",
+        "conclusion": "skipped"
+      },
+      {
+        "workflow": ".github/workflows/brickwright-retro.yml",
+        "runId": 46560091512,
+        "event": "push",
+        "status": "completed",
+        "conclusion": "skipped"
+      },
+      {
+        "workflow": ".github/workflows/brickwright-embedded.yml",
+        "runId": 46560091316,
+        "event": "push",
+        "status": "completed",
+        "conclusion": "skipped"
+      },
+      {
+        "workflow": ".github/workflows/brickwright-8051.yml",
+        "runId": 46560091251,
+        "event": "push",
+        "status": "completed",
+        "conclusion": "skipped"
+      },
+      {
+        "workflow": ".github/workflows/brickwright-wasm.yml",
+        "runId": 46560091331,
+        "event": "push",
+        "status": "completed",
+        "conclusion": "skipped"
+      },
+      {
+        "workflow": ".github/workflows/brickwright-rp2040.yml",
+        "runId": 46560091254,
+        "event": "push",
+        "status": "completed",
+        "conclusion": "skipped"
+      },
+      {
+        "workflow": ".github/workflows/brickwright-riscv.yml",
+        "runId": 46560091332,
+        "event": "push",
+        "status": "completed",
+        "conclusion": "skipped"
+      }
+    ],
+    "skipsCountedAsSuccess": false
+  },
+  "evidence": {
+    "localReports": [
+      "reports/plan-continuation-20261130/integration-20261201.json",
+      "reports/plan-continuation-20261130/p04-integration-20261201.json",
+      "reports/plan-execution-20261130/integration-gates.json"
+    ],
+    "note": "The first integration receipt predates P04 completion; its P04 status was resolved using the later P04 receipt, the updated ledger, and current API job/tree reads.",
+    "remoteEndpoints": [
+      "https://api.github.com/repos/CrispStrobe/cowgol",
+      "https://api.github.com/repos/CrispStrobe/cowgol/branches/master",
+      "https://api.github.com/repos/CrispStrobe/cowgol/rulesets",
+      "https://api.github.com/repos/CrispStrobe/cowgol/git/commits/ea593b5522dce1016b1762049779af14c38fb817",
+      "https://api.github.com/repos/CrispStrobe/cowgol/pulls/25",
+      "https://api.github.com/repos/CrispStrobe/cowgol/pulls/25/reviews?per_page=100",
+      "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs?head_sha=100a34ae4671e55d277fa5eb532e63fcc714b6ec&per_page=100",
+      "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs?head_sha=0dcbb389a15ec14146e4f5c5c7c6e23d85f651ae&per_page=100"
+    ],
+    "jobSource": "Direct latest-attempt job lists for every run above, including actual job and relevant step conclusions."
+  },
+  "limits": [
+    "No source, repository gate or default-branch setting change is included in this recommendation.",
+    "Pending D01/D02/D03/C01/A02 qualification remains separate and receives no credit from this synchronization.",
+    "No independent artifact ZIP extraction was performed in this review.",
+    "This receipt records pre-update observations; it does not independently verify the parent-reported subsequent ref update."
+  ],
+  "mutationsDuringReview": false
+}
