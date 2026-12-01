@@ -6,7 +6,10 @@ hand-encoded expectations, zmac comparisons and CP/M execution tests. The
 maintained native and portable compiler providers remain `cowasm8080` and
 `cowasmz80`.
 
-The implementation is tracked in [PR #40](https://github.com/CrispStrobe/cowgol/pull/40).
+The scoped implementation integrated through
+[PR #40](https://github.com/CrispStrobe/cowgol/pull/40) at `b9fa553c` after
+all 16 actual selected hosted jobs passed, including the native oracle on
+Linux and Intel macOS.
 The [continuation report](../reports/a04a-sjasmplus-20261201/README.md) records
 the tested revisions, actual host results and remaining gates. Configuring
 a workflow does not establish that its jobs have passed.
