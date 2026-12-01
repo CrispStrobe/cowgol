@@ -39,6 +39,8 @@ class NativeRetroTests(unittest.TestCase):
             if process.returncode:
                 raise RuntimeError(process.stdout + process.stderr)
         emulators = {"bin/emu2" if target == "msdos" else "bin/cpmemu" for target in TARGETS}
+        if any(target != "msdos" for target in TARGETS):
+            emulators.add("bin/zmac")  # Explicit independent assembler comparison.
         process = subprocess.run(["make", *sorted(emulators)], cwd=ROOT,
                                  capture_output=True, text=True, timeout=180)
         if process.returncode:
@@ -96,6 +98,19 @@ if ArgvNext() != nil then bw_print_text("unexpected argument"); end if;
                 # emu2 implements DOS AH=1 echo; the bundled cpmemu's BDOS 1
                 # shim intentionally returns the byte without echoing it.
                 self.assertEqual(self.execute(target, output, stdin="Q"), "QQ\n" if target == "msdos" else "Q\n")
+
+    def test_default_cpm_assembler_matches_explicit_zmac_reference(self):
+        for target in (target for target in TARGETS if target != "msdos"):
+            for code, expected in ((PREFIX + 'bw_print_text("assembler selection");', "assembler selection\n"),
+                                   ((ROOT / "tests/case-boundaries.test.cow").read_text(),
+                                    (ROOT / "tests/case-boundaries.good").read_text())):
+                with self.subTest(target=target):
+                    output, _ = self.compile(target, code)
+                    default = output.read_bytes()
+                    self.assertEqual(self.execute(target, output), expected)
+                    output, _ = self.compile(target, code, "--assembler", "zmac")
+                    self.assertEqual(output.read_bytes(), default)
+                    self.assertEqual(self.execute(target, output), expected)
 
     def test_brickwright_real_cpm_boot_load_and_warm_boot(self):
         for target in (target for target in TARGETS if target != "msdos"):
@@ -253,7 +268,7 @@ if ArgvNext() != nil then bw_print_text("unexpected argument"); end if;
 
         def truncate_after_real_assembly(command, *args, **kwargs):
             result = actual_run(command, *args, **kwargs)
-            if Path(command[0]).name == "zmac" and result.returncode == 0:
+            if Path(command[0]).name in ("zmac", Path(RETRO.OWNED_8080).name) and result.returncode == 0:
                 image = Path(command[command.index("-o") + 1])
                 image.write_bytes(image.read_bytes()[:3])
             return result
@@ -265,17 +280,21 @@ if ArgvNext() != nil then bw_print_text("unexpected argument"); end if;
                     original = output.read_bytes()
                     errors = io.StringIO()
                     # Run the actual compiler and assembler. Inject a short
-                    # write only after zmac has returned its genuine listing.
+                    # write only after the assembler returned genuine layout evidence.
                     with patch.object(RETRO.subprocess, "run", side_effect=truncate_after_real_assembly), redirect_stderr(errors):
                         status = RETRO.main([str(self.work / "main.cow"), "--target", target,
                                              "--no-build", "--emit", emit, "-o", str(output)])
                     self.assertEqual(status, 1)
-                    self.assertIn("TOP", errors.getvalue())
+                    self.assertRegex(errors.getvalue(), "TOP|image bytes do not match assembler bounds")
                     self.assertEqual(output.read_bytes(), original)
 
     def test_invalid_target_and_tpa_are_rejected(self):
         for options in (("--target", "../outside"), ("--target", "cpm8080", "--tpa-end", "0x10000"),
-                        ("--target", "msdos", "--tpa-end", "0x8000")):
+                        ("--target", "msdos", "--tpa-end", "0x8000"),
+                        ("--target", "msdos", "--assembler", "zmac"),
+                        ("--target", "msdos", "--assembler", "cowasm8080"),
+                        ("--target", "cpmz80", "--assembler", "cowasm8080"),
+                        ("--target", "cpm8080", "--assembler", "unknown")):
             with self.subTest(options=options):
                 process = subprocess.run([sys.executable, str(DRIVER), *options, "--build-only"],
                                          cwd=self.work, capture_output=True, text=True, timeout=10)

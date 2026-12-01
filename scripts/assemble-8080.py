@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Assemble Intel 8080 text with the owned assembler and staged publication.
 
-This native pilot does not select a new production CP/M assembler. It protects
-the input and previous artifacts across parser, tool, and preparation failures.
+It protects the input and previous artifacts across parser, tool, and
+preparation failures. The optional CP/M contract validates the compiler's
+complete image, stack, workspace and heap-header margin before publication.
 Final artifact replacements use the repository's existing publication helper:
 each rename is atomic, but the collection is not a crash-atomic transaction.
 """
@@ -12,6 +13,7 @@ import hashlib
 import importlib.util
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -65,6 +67,35 @@ def validate_metadata(data, metadata):
     return metadata
 
 
+def validate_cpm_metadata(data, metadata, assembly, tpa_end=0xe400):
+    """Bind the owned assembler's raw facts to the complete Cowgol CP/M ABI."""
+    validate_metadata(data, metadata)
+    if type(tpa_end) is not int or not 0x200 <= tpa_end <= 0xff00:
+        raise ValueError("CP/M TPA end must be in 0x200..0xff00")
+    if metadata["origin"] != 0x100:
+        raise ValueError("CP/M COM must load at 0x100")
+    if not data or metadata["imageEnd"] > tpa_end:
+        raise ValueError("CP/M COM image is empty or exceeds the transient program area")
+    top, workspace, lomem = (metadata["symbols"][name] for name in ("TOP", "WS", "LOMEM"))
+    if top is None or not 0x103 <= top <= metadata["imageEnd"]:
+        raise ValueError("CP/M TOP is outside the complete loaded image")
+    if (metadata["initialSP"] != top + 128 or workspace != metadata["initialSP"] or
+            metadata["stackBytes"] != 128):
+        raise ValueError("CP/M startup stack does not match TOP and WS")
+    layout = re.findall(r"(?m)^ws equ TOP\+([0-9]+)\s*\nLOMEM equ ws\+([0-9]+)\s*$", assembly)
+    if len(layout) != 1 or int(layout[0][0]) != 128:
+        raise ValueError("CP/M linker did not emit the expected stack/workspace layout")
+    workspace_bytes = int(layout[0][1])
+    if (metadata["workspaceBytes"] != workspace_bytes or
+            lomem != workspace + workspace_bytes):
+        raise ValueError("CP/M workspace metadata does not match the linker layout")
+    # Preserve the allocator's aligned free-block header even for zero workspace.
+    if lomem + 8 > tpa_end:
+        raise ValueError("CP/M code, stack and static workspace exceed the transient program area")
+    return {"loadAddress": 0x100, "entryAddress": 0x100, "stackBytes": 128,
+            "workspaceEnd": lomem, "tpaEnd": tpa_end}
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
@@ -72,7 +103,11 @@ def main(argv=None):
     parser.add_argument("-l", "--listing", type=Path)
     parser.add_argument("-m", "--metadata", type=Path)
     parser.add_argument("--assembler", type=Path, help="use an existing native cowasm8080 executable")
+    parser.add_argument("--cpm-tpa-end", type=lambda value: int(value, 0),
+                        help="require the Cowgol CP/M layout below this transient-area upper bound")
     args = parser.parse_args(argv)
+    if args.cpm_tpa_end is not None and not 0x200 <= args.cpm_tpa_end <= 0xff00:
+        parser.error("--cpm-tpa-end must be in 0x200..0xff00")
     try:
         source = args.source.resolve()
         outputs = [item for item in (args.output, args.listing, args.metadata) if item is not None]
@@ -102,7 +137,12 @@ def main(argv=None):
             sys.stderr.write(result.stderr.replace(str(staged_source), str(source)))
             if result.returncode:
                 raise RuntimeError(f"assembler exited with status {result.returncode}")
-            validate_metadata(binary.read_bytes(), json.loads(metadata.read_text(), object_pairs_hook=unique_members))
+            image = binary.read_bytes()
+            layout = json.loads(metadata.read_text(), object_pairs_hook=unique_members)
+            if args.cpm_tpa_end is None:
+                validate_metadata(image, layout)
+            else:
+                validate_cpm_metadata(image, layout, original.decode("utf-8"), args.cpm_tpa_end)
             if hashlib.sha256(source.read_bytes()).digest() != source_digest:
                 raise ValueError("source changed during assembly; artifacts were not published")
             pairs = [(binary, args.output)]

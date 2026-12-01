@@ -164,7 +164,13 @@ class SelectedBuildTests(unittest.TestCase):
             self.assertEqual(self.artifacts(source, name, ".com"), first[name])
         self.assert_graph_excludes(source, "third_party/apout", "third_party/djlink", "third_party/emu2")
         shutil.rmtree(source / "third_party/zmac")
-        self.run_make(source, "cpm-missing-assembler", "target/ncpm", failure="requires zmac source third_party/zmac")
+        self.run_make(source, "cpm-missing-assembler", "target/ncpmz", failure="requires zmac source third_party/zmac")
+        self.assertEqual(self.artifacts(source, "ncpm", ".com"), first["ncpm"])
+        self.run_make(source, "cpm-owned-without-zmac", "target/ncpm")
+        self.assert_graph_excludes(source, "third_party/zmac", "tools/cpmemu", "third_party/z80ex")
+        self.assertEqual(self.artifacts(source, "ncpm", ".com"), first["ncpm"])
+        self.run_make(source, "cpm-reference-missing-bios-assembler", "check/ncpm",
+                      failure="requires cpmemu source third_party/zmac")
         self.assertEqual(self.artifacts(source, "ncpm", ".com"), first["ncpm"])
         self.summary["checks"]["cpm"] = {
             "passed": True, "initiallyOmittedDirectories": list(omitted),
@@ -172,6 +178,7 @@ class SelectedBuildTests(unittest.TestCase):
             "mixedRequestUnixFixtureExecutions": 46,
             "missingAssemblerAndExecutorRejected": True, "previousArtifactsPreserved": True,
             "sameSizeTimestampPreservedMetadataEditRejected": True,
+            "owned8080BuildWithoutZmac": True, "referenceBiosStillRequiresZmac": True,
         }
 
     def test_selected_c_host_honors_cc_with_no_gcc_command(self):

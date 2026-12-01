@@ -12,7 +12,9 @@ def inputs(name, sources=(), commands=(), command_variables=None):
 
 
 ZMAC = inputs("zmac", ("third_party/zmac",), ("bison",))
-CPM = inputs("cpmemu", ("tools/cpmemu", "third_party/z80ex"))
+# The optional reference still assembles its own BIOS with zmac; selecting the
+# owned production 8080 assembler does not remove that independent closure.
+CPM = inputs("cpmemu", ("tools/cpmemu", "third_party/z80ex", "third_party/zmac"), ("bison",))
 TASS = inputs("64tass", commands=("64tass",))
 TUBE = inputs("tubeemu", ("tools/tubeemu", "third_party/lib6502"))
 
@@ -24,7 +26,7 @@ def target(runtime, assembler, executor=None):
 NATIVE_TARGETS = {
     "nncgen": target("rt/cgen", inputs("C compiler", command_variables={"CC": "gcc"}),
                       inputs("native host")),
-    "ncpm": target("rt/cpm", ZMAC, CPM),
+    "ncpm": target("rt/cpm", inputs("cowasm8080", ("src/cowasm",)), CPM),
     "ncpmz": target("rt/cpmz", ZMAC, CPM),
     "unixv7": target("rt/unixv7", inputs("cowasm-pdp11", ("src/cowasm",)),
                       inputs("apout", ("third_party/apout",))),
