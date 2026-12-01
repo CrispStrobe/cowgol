@@ -1,0 +1,237 @@
+{
+  "cutoff": "2026-12-01T21:58:52.383Z",
+  "fullQualificationPassed": false,
+  "scope": "PARTIAL",
+  "successfulJobs": [
+    {
+      "job": "stc89c52rc",
+      "jobId": 142996777043,
+      "log": "logs/job-142996777043.log",
+      "logBytes": 27809,
+      "logSha256": "eb128158cda52348b3442f9fd19eb81f8bb97530dcbe3bac4f770ebe861367ad",
+      "runId": 46746273643,
+      "workflow": "Brickwright 8051"
+    },
+    {
+      "job": "rp2040-sram",
+      "jobId": 142996776923,
+      "log": "logs/job-142996776923.log",
+      "logBytes": 38090,
+      "logSha256": "ef81567ced183a532768d929ff9e28fd8ae4e5c714402e15c759211ea0adc6de",
+      "runId": 46746273431,
+      "workflow": "Brickwright RP2040 SRAM"
+    },
+    {
+      "job": "wasm32",
+      "jobId": 142996777034,
+      "log": "logs/job-142996777034.log",
+      "logBytes": 34963,
+      "logSha256": "a3c2e40bd28203e280022d6b5c60b9cd32bd3664ba92c224e27fc2a0613f9332",
+      "runId": 46746273591,
+      "workflow": "Brickwright WebAssembly"
+    },
+    {
+      "job": "plan",
+      "jobId": 142996775795,
+      "log": "logs/job-142996775795.log",
+      "logBytes": 11255,
+      "logSha256": "39725b0916c315cb79029b04f82db6f3cbdfa5741868f89ef8409d17e2acbb04",
+      "runId": 46746273579,
+      "workflow": "Brickwright target artifacts"
+    },
+    {
+      "job": "Fresh SDK build and native comparison",
+      "jobId": 142996791767,
+      "log": "logs/job-142996791767.log",
+      "logBytes": 66295,
+      "logSha256": "83802e30374bcff40d2ae56129d8fcbe9e0a8e638c745f23eb2d2e5cbe2a1014",
+      "runId": 46746273933,
+      "workflow": "CP/M WebAssembly reference emulator"
+    },
+    {
+      "job": "isolated-core",
+      "jobId": 142996791529,
+      "log": "logs/job-142996791529.log",
+      "logBytes": 28826,
+      "logSha256": "e9d48441358cb0d3423e31ebe2588cf193ce1cc7c9bd882a9a162b3eecc22ee6",
+      "runId": 46746273996,
+      "workflow": "Cowgol isolated core and bootstrap"
+    },
+    {
+      "job": "Native opcode and failure oracles / ubuntu-24.04",
+      "jobId": 142996795205,
+      "log": "logs/job-142996795205.log",
+      "logBytes": 34812,
+      "logSha256": "0c84ad26e63a49ca9e9dce45f22d547b4240ee60d6426ff1b61e0c43bbf42b57",
+      "runId": 46746273841,
+      "workflow": "Owned native Z80 assembler"
+    }
+  ],
+  "workflows": [
+    {
+      "createdJobs": 1,
+      "notCreatedJobs": 0,
+      "queuedJobs": 0,
+      "requiredJobs": 1,
+      "runId": 46746273643,
+      "runningJobs": 0,
+      "successfulJobs": 1,
+      "workflow": "Brickwright 8051",
+      "workflowFile": ".github/workflows/brickwright-8051.yml"
+    },
+    {
+      "createdJobs": 3,
+      "notCreatedJobs": 0,
+      "queuedJobs": 3,
+      "requiredJobs": 3,
+      "runId": 46746274189,
+      "runningJobs": 0,
+      "successfulJobs": 0,
+      "workflow": "Brickwright C bridge",
+      "workflowFile": ".github/workflows/brickwright.yml"
+    },
+    {
+      "createdJobs": 3,
+      "notCreatedJobs": 0,
+      "queuedJobs": 3,
+      "requiredJobs": 3,
+      "runId": 46746274085,
+      "runningJobs": 0,
+      "successfulJobs": 0,
+      "workflow": "Brickwright CP-M and DOS",
+      "workflowFile": ".github/workflows/brickwright-retro.yml"
+    },
+    {
+      "createdJobs": 1,
+      "notCreatedJobs": 0,
+      "queuedJobs": 0,
+      "requiredJobs": 1,
+      "runId": 46746273431,
+      "runningJobs": 0,
+      "successfulJobs": 1,
+      "workflow": "Brickwright RP2040 SRAM",
+      "workflowFile": ".github/workflows/brickwright-rp2040.yml"
+    },
+    {
+      "createdJobs": 1,
+      "notCreatedJobs": 0,
+      "queuedJobs": 1,
+      "requiredJobs": 1,
+      "runId": 46746273992,
+      "runningJobs": 0,
+      "successfulJobs": 0,
+      "workflow": "Brickwright RV32 console",
+      "workflowFile": ".github/workflows/brickwright-riscv.yml"
+    },
+    {
+      "createdJobs": 2,
+      "notCreatedJobs": 0,
+      "queuedJobs": 1,
+      "requiredJobs": 2,
+      "runId": 46746273591,
+      "runningJobs": 0,
+      "successfulJobs": 1,
+      "workflow": "Brickwright WebAssembly",
+      "workflowFile": ".github/workflows/brickwright-wasm.yml"
+    },
+    {
+      "createdJobs": 1,
+      "notCreatedJobs": 7,
+      "queuedJobs": 1,
+      "requiredJobs": 8,
+      "runId": 46746273969,
+      "runningJobs": 0,
+      "successfulJobs": 0,
+      "workflow": "Brickwright embedded boards",
+      "workflowFile": ".github/workflows/brickwright-embedded.yml"
+    },
+    {
+      "createdJobs": 8,
+      "notCreatedJobs": 0,
+      "queuedJobs": 7,
+      "requiredJobs": 8,
+      "runId": 46746273579,
+      "runningJobs": 0,
+      "successfulJobs": 1,
+      "workflow": "Brickwright target artifacts",
+      "workflowFile": ".github/workflows/brickwright-targets.yml"
+    },
+    {
+      "createdJobs": 1,
+      "notCreatedJobs": 0,
+      "queuedJobs": 0,
+      "requiredJobs": 1,
+      "runId": 46746274467,
+      "runningJobs": 1,
+      "successfulJobs": 0,
+      "workflow": "C/C++ CI",
+      "workflowFile": ".github/workflows/ccpp.yml"
+    },
+    {
+      "createdJobs": 7,
+      "notCreatedJobs": 0,
+      "queuedJobs": 6,
+      "requiredJobs": 7,
+      "runId": 46746273933,
+      "runningJobs": 0,
+      "successfulJobs": 1,
+      "workflow": "CP/M WebAssembly reference emulator",
+      "workflowFile": ".github/workflows/cpmemu-wasm.yml"
+    },
+    {
+      "createdJobs": 1,
+      "notCreatedJobs": 6,
+      "queuedJobs": 1,
+      "requiredJobs": 7,
+      "runId": 46746273905,
+      "runningJobs": 0,
+      "successfulJobs": 0,
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "workflowFile": ".github/workflows/wasm-cpm-board.yml"
+    },
+    {
+      "createdJobs": 2,
+      "notCreatedJobs": 0,
+      "queuedJobs": 1,
+      "requiredJobs": 2,
+      "runId": 46746273996,
+      "runningJobs": 0,
+      "successfulJobs": 1,
+      "workflow": "Cowgol isolated core and bootstrap",
+      "workflowFile": ".github/workflows/core-build.yml"
+    },
+    {
+      "createdJobs": 4,
+      "notCreatedJobs": 0,
+      "queuedJobs": 4,
+      "requiredJobs": 4,
+      "runId": 46746273564,
+      "runningJobs": 0,
+      "successfulJobs": 0,
+      "workflow": "Optional native assembler oracles",
+      "workflowFile": ".github/workflows/assembler-oracles.yml"
+    },
+    {
+      "createdJobs": 2,
+      "notCreatedJobs": 1,
+      "queuedJobs": 2,
+      "requiredJobs": 3,
+      "runId": 46746273869,
+      "runningJobs": 0,
+      "successfulJobs": 0,
+      "workflow": "Original-source compiler reproducibility",
+      "workflowFile": ".github/workflows/source-reproducibility.yml"
+    },
+    {
+      "createdJobs": 2,
+      "notCreatedJobs": 0,
+      "queuedJobs": 1,
+      "requiredJobs": 2,
+      "runId": 46746273841,
+      "runningJobs": 0,
+      "successfulJobs": 1,
+      "workflow": "Owned native Z80 assembler",
+      "workflowFile": ".github/workflows/cowasm-z80.yml"
+    }
+  ]
+}

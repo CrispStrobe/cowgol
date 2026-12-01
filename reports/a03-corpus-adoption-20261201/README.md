@@ -16,6 +16,13 @@ The [source-preservation receipt](combined-47075613/publication-verification.jso
 and [exact selected-job inventory](combined-47075613/required-workflows-and-jobs.json)
 record the combined publication and its acceptance gates without claiming passes.
 
+The [current combined-source hosted checkpoint](hosted-47075613/README.md)
+preserves **7/53 successful actual jobs** at its 1 December 21:58:52 UTC
+cutoff, all eight then-available archives (147 extracted files), seven full
+job logs and the independently reconstructed emulator source archive.
+The remaining current-tree qualification stays open; these partial results
+and the earlier fully qualified historical tree retain separate identities.
+
 ## Scope and reconciliation
 
 This continuation starts from public main/master `921ac3f1879ff0f04817b1be0efbb1ea54a14310`

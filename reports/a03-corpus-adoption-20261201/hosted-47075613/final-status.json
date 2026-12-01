@@ -1,0 +1,58 @@
+{
+  "capturedAt": "2026-12-01T21:58:52.383Z",
+  "head": "470756139bd1f3fad17e35b04a77de06d9316695",
+  "base": "ca61f98fcfdfa96dd5ba9fea7e81f57c88462b31",
+  "baseRef": "work/a04b-uz80as-oracle-20261201",
+  "merge": "f2b32b32aabaf8c381e7f300156dfe9b7cac2322",
+  "requiredActualJobs": 53,
+  "createdActualJobs": 39,
+  "notYetCreated": 14,
+  "counts": {
+    "success": 7,
+    "queued": 31,
+    "in_progress": 1
+  },
+  "artifacts": [
+    {
+      "id": 15545331040,
+      "name": "cowgol-wasm32-targets",
+      "bytes": 23811
+    },
+    {
+      "id": 15541739708,
+      "name": "cowgol-stc89c52rc",
+      "bytes": 11949
+    },
+    {
+      "id": 15543243563,
+      "name": "cowgol-isolated-core-evidence",
+      "bytes": 13064
+    },
+    {
+      "id": 15543786820,
+      "name": "cowasm-z80-native-ubuntu-24.04",
+      "bytes": 3223
+    },
+    {
+      "id": 15544856676,
+      "name": "cpmemu-wasm-fresh-evidence",
+      "bytes": 5469
+    },
+    {
+      "id": 15544756864,
+      "name": "cpmemu-wasm-bundle",
+      "bytes": 420599
+    },
+    {
+      "id": 15544192259,
+      "name": "cpmemu-wasm-public-fixtures",
+      "bytes": 61463
+    },
+    {
+      "id": 15543109076,
+      "name": "cowgol-rp2040-sram",
+      "bytes": 15673
+    }
+  ],
+  "fullQualificationPassed": false
+}
