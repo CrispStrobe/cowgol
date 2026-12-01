@@ -1,0 +1,69 @@
+[
+  {
+    "name": "minimal",
+    "target": "cpm8080",
+    "command": [
+      "/workspace/scratch/b4ee90a2f5c3/cowgol-qualification/bin/cowasm-for-8080-with-nncgen",
+      "/workspace/scratch/b4ee90a2f5c3/uz80as-probes/minimal-cpm8080.asm",
+      "-o",
+      "/workspace/scratch/b4ee90a2f5c3/uz80as-probes/minimal-cpm8080-owned.bin"
+    ],
+    "exit_code": 0,
+    "owned_binary_sha256": "24bd31aab43e5ff6f1b9cce4c71231ca4225e3c65988dd76284e586309ec3d29",
+    "output_sha256": "0301b1a3f08b1a80007dc425f7c4d52e17cb891c29b58a7a8769ea7e1550bdda",
+    "bytes": 90,
+    "equal_upstream": true
+  },
+  {
+    "name": "unsigned-dword",
+    "target": "cpm8080",
+    "command": [
+      "/workspace/scratch/b4ee90a2f5c3/cowgol-qualification/bin/cowasm-for-8080-with-nncgen",
+      "/workspace/scratch/b4ee90a2f5c3/uz80as-probes/unsigned-dword-cpm8080.asm",
+      "-o",
+      "/workspace/scratch/b4ee90a2f5c3/uz80as-probes/unsigned-dword-cpm8080-owned.bin"
+    ],
+    "exit_code": 0,
+    "owned_binary_sha256": "24bd31aab43e5ff6f1b9cce4c71231ca4225e3c65988dd76284e586309ec3d29",
+    "output_sha256": "7054b6a1ab7d61372db38d6f8e6213d95a2010ea3b8f71d3a6bd5319515d3125",
+    "bytes": 300,
+    "equal_upstream": true
+  },
+  {
+    "name": "minimal",
+    "target": "cpmz80",
+    "command": [
+      "/workspace/scratch/b4ee90a2f5c3/cowgol-qualification/bin/cowasm-for-z80-with-nncgen",
+      "/workspace/scratch/b4ee90a2f5c3/uz80as-probes/minimal-cpmz80.asm",
+      "-o",
+      "/workspace/scratch/b4ee90a2f5c3/uz80as-probes/minimal-cpmz80-owned.bin"
+    ],
+    "exit_code": 0,
+    "owned_binary_sha256": "3860b0a4e8f2a5510f1b3f584f2e42d52fc1bade31dddcf12ee0b7e15686e1bb",
+    "output_sha256": "d83c6452a7b010a2477362d60eb3d29f5db2236c972c434eafb9c37d1c91d8db",
+    "bytes": 87,
+    "equal_upstream": true
+  },
+  {
+    "name": "indexed-long-after-label-and-push-fixes",
+    "command": [
+      "/workspace/scratch/b4ee90a2f5c3/uz80as-probes/uz80as",
+      "-x",
+      "-t",
+      "z80",
+      "/workspace/scratch/b4ee90a2f5c3/uz80as-probes/generated-indexed-long-cpmz80-label-push-fixes/input.asm",
+      "/workspace/scratch/b4ee90a2f5c3/uz80as-probes/generated-indexed-long-cpmz80-label-push-fixes/output.bin",
+      "/workspace/scratch/b4ee90a2f5c3/uz80as-probes/generated-indexed-long-cpmz80-label-push-fixes/output.lst"
+    ],
+    "exit_code": 1,
+    "stderr": "/workspace/scratch/b4ee90a2f5c3/uz80as-probes/generated-indexed-long-cpmz80-label-push-fixes/input.asm:229: range of relative branch exceeded (256)\n  jr z80pilot_after_data \n  ^\n",
+    "source_sha256": "8d538c0b4665d09882ecc6db8f64d463ccec6197194718e5f7e103de2e1cf1c2",
+    "normalization": [
+      "five lower-case directive aliases org/db/dw/equ/end -> dotted directives",
+      "strip final Ctrl-Z",
+      "use -x for implicit accumulator arithmetic",
+      "replace exactly tab+push h+newline by tab+push hl+newline",
+      "unindent lines containing only labels to column 1"
+    ]
+  }
+]

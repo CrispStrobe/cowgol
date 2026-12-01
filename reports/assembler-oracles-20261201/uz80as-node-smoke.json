@@ -1,0 +1,49 @@
+{
+  "node": "v24.22.3",
+  "contexts": [
+    "Node main thread, fresh module per assembly"
+  ],
+  "results": [
+    {
+      "name": "z80-canonical",
+      "target": "z80",
+      "exit_code": 0,
+      "output_size": 3,
+      "output_hex": "3e123c",
+      "output_sha256": "ee96eb9c0fbf05a67920ccd148a3d0e46f34d067fbd63e900030bd7236dd1873",
+      "equal_native": true,
+      "stdout": [
+        "Pass 1 completed.",
+        "Pass 2 completed."
+      ],
+      "stderr": []
+    },
+    {
+      "name": "8080-canonical",
+      "target": "i8080",
+      "exit_code": 0,
+      "output_size": 3,
+      "output_hex": "3e123c",
+      "output_sha256": "ee96eb9c0fbf05a67920ccd148a3d0e46f34d067fbd63e900030bd7236dd1873",
+      "equal_native": true,
+      "stdout": [
+        "Pass 1 completed.",
+        "Pass 2 completed."
+      ],
+      "stderr": []
+    },
+    {
+      "name": "generated-minimal-cpmz80-aliases",
+      "target": "z80",
+      "exit_code": 0,
+      "output_size": 87,
+      "output_sha256": "d83c6452a7b010a2477362d60eb3d29f5db2236c972c434eafb9c37d1c91d8db",
+      "equal_native": true,
+      "stdout": [
+        "Pass 1 completed.",
+        "Pass 2 completed."
+      ],
+      "stderr": []
+    }
+  ]
+}
