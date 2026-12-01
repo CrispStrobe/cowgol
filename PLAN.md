@@ -345,10 +345,10 @@ continuation; live refs must still be re-read before integration.
 Active A03 #38/#39 retain their independent corpus/compiler work.
 
 [A04b implementation #42](https://github.com/CrispStrobe/cowgol/pull/42) is
-saved at `d397e9a5`, preserving integrated main and the earlier `e7819c75`
-implementation. Continuation review repaired hidden owned stdout errors and
-out-of-source/unmapped diagnostics in the public inventory. The clean saved
-revision passes 10 builder controls, 26 runner controls, 19 inventory controls
+saved at `ca61f98f`, preserving integrated main and the earlier `e7819c75`
+and `d397e9a5` implementations. Continuation review repaired hidden owned stdout errors and
+out-of-source/unmapped diagnostics in the public inventory. That preceding
+`d397e9a5` revision passed 10 builder controls, 26 runner controls, 19 inventory controls
 and all 87 reviewed expectations (61 strict
 comparisons, 13 shared rejections, 12 characterizations, one unsupported
 witness). The separate 97-input public inventory records 69 whole-image
@@ -363,8 +363,21 @@ compatibility evidence. Its
 [report](reports/a04b-uz80as-20261201/README.md) records source identities,
 limits, environment interruption, recovery and continuation gates. The earlier
 33/46 owned regression passes remain bound to `e7819c75`; they are not relabeled.
-The 18 selected actual hosted jobs for `d397e9a5` remain gates; #42/#43 stay unmerged. A04b is
-implemented and locally qualified, with hosted qualification still open.
+Actual macOS CI then found the shared validator comparing an aliased `/var`
+root with a canonical `/private/var` payload. `ca61f98f` repairs that path
+comparison while retaining payload-link and escape rejection. All 91 focused
+controls pass through an aliased temporary root; real pinned SjASMPlus 67/67,
+uz80as 87/87, both blocked-output controls and the complete 97-input inventory
+also pass through aliased output paths. The [path-repair report](reports/a04b-uz80as-20261201/macos-paths/README.md)
+preserves the actual failed job, pre-fix reproductions, exact sources and a
+separate 4,913-file archive. The 18 actual hosted jobs for `ca61f98f` remain
+gates; #42/#43 stay unmerged pending fresh results and artifact verification.
+
+A03 #39 is reconciled with this repaired #42 at `47075613` (tree `469eebc7`),
+temporarily based on the #42 branch. Its 53 selected jobs across 15 workflows
+must qualify that combined tree. The earlier A03 `d9ef558b` has 49 verified
+public hosted jobs and 51 verified artifact archives; these remain historical
+evidence in #38 and do not qualify the combined candidate.
 Companion private research repositories now have immutable-input survey
 baselines and private evidence; those observations are separate from A03
 consumer adoption and from independent instruction-byte conformance.

@@ -501,9 +501,9 @@ Take one bounded child increment per PR:
 
 **A04b continuation (1 December 2026): implemented and locally qualified;
 hosted gates OPEN.** [PR #42](https://github.com/CrispStrobe/cowgol/pull/42)
-contains pinned native uz80as tooling at `d397e9a5`, reconciled with integrated
+contains pinned native uz80as tooling at `ca61f98f`, reconciled with integrated
 main `fac19bb8`. The continuation repairs hidden stdout errors and invalid
-source-line attribution in the inventory. Its clean run passes 87 reviewed
+source-line attribution in the inventory. The preceding `d397e9a5` run passed 87 reviewed
 expectations and the 10/26/19 focused control suites. The earlier `e7819c75`
 owned 8080/Z80 regression results remain separately identified. Its public emitted-source
 inventory preserves 97 originals and explicit derivatives, with 69 derivative
@@ -514,6 +514,14 @@ and [PR #43](https://github.com/CrispStrobe/cowgol/pull/43) retain both immutabl
 historical evidence and the fresh repair archive, negative controls, source
 identities and all 18 selected hosted gates. A03/A04 local compatibility is
 separate from final combined-tree qualification.
+Actual macOS CI subsequently exposed a shared canonical-path mismatch for
+temporary directories. `ca61f98f` repairs it without weakening payload-link
+or escape checks; 91 controls, both real oracle cohorts and the complete
+public inventory pass locally through filesystem aliases. The
+[path-repair report](../reports/a04b-uz80as-20261201/macos-paths/README.md)
+preserves the failed hosted job and complete fresh evidence. Its 18 hosted
+jobs remain open; the separately reconciled A03 candidate `47075613` requires
+53 actual jobs on combined tree `469eebc7`.
 A04c/A04d production and portable alternatives remain separate.
 
 DoD for A04a/A04b:

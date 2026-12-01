@@ -1,10 +1,16 @@
 # A04b: optional native uz80as oracle and public source inventory
 
-**Local qualification passed from the clean published repair `d397e9a5`.
+**Local qualification passed from the published path repair `ca61f98f`.
 Hosted qualification remains pending; A04b is not merged or a production
 provider.** [Implementation PR #42](https://github.com/CrispStrobe/cowgol/pull/42)
 and [evidence PR #43](https://github.com/CrispStrobe/cowgol/pull/43) keep their
 separate source and evidence identities.
+
+The latest [macOS path-repair report](macos-paths/README.md) records an actual
+hosted failure at `d397e9a5`, the portable reproduction and saved repair,
+91 passing controls, both real native oracle cohorts, and the complete
+97-input inventory through aliased output paths. Its separate 4,913-file
+archive preserves current-source identities without changing older results.
 
 The [continuation report](continuation/README.md) records the integrated
 A04a evidence, 112-branch reconciliation, two reproduced inventory defects,
@@ -211,10 +217,10 @@ The historical [saved status snapshot](hosted-status.json) records six selected 
 11 created actual jobs still queued, zero completed successes, and 12 skipped
 placeholders. More dependent jobs can be created later. This is not a claim
 that 11 is the eventual full qualification job count, and skips are not passes.
-The current repaired source is `d397e9a5`; its complete selected contract is
-18 actual jobs across six workflows. See the [current continuation](continuation/README.md).
+The current repaired source is `ca61f98f`; its complete selected contract is
+18 actual jobs across six workflows. See the [current continuation](macos-paths/README.md).
 
-1. Obtain every selected result for `d397e9a5`, inspect failures and verify
+1. Obtain every selected result for `ca61f98f`, inspect failures and verify
    actual hosted archives and producer/merge-tree identities.
 2. Reconcile any subsequent main changes, especially A03 #39; changes to owned
    assembler source require fresh combined-tree evidence.
