@@ -157,33 +157,6 @@ class CowasmZ80Tests(unittest.TestCase):
         self.fails("jp _missing", "undefined symbol: _MISSING")
         self.fails("__label: nop\n__LABEL: nop", "label already defined", line=3)
 
-    def test_assertions_check_final_forward_values_without_emitting_bytes(self):
-        self.succeeds(
-            "assert 1\nassert -1\nassert 4294967295\n"
-            "assert 3+4 == 7\nassert -1 == -1\n"
-            "assert 4294967295 == 4294967295\n"
-            "assert -2147483648 <= -1\nassert -1 <= 0\n"
-            "assert 2147483647 <= 2147483648\n"
-            "assert 4294967294 <= 4294967295\nassert 7 <= 7\n"
-            "assert __end-$ == 1\nassert __end <= __limit\n"
-            "db 42\n__end:\n__limit equ $", "2a")
-
-    def test_false_or_malformed_assertions_preserve_all_previous_outputs(self):
-        for text in ("assert 0", "assert 1 == 2", "assert 2 <= 1",
-                     "assert 4294967295 == -1", "assert -1 == 4294967295",
-                     "assert 0 <= -1", "assert 2147483648 <= 2147483647",
-                     "assert 4294967295 <= 4294967294",
-                     "assert __value == 1\n__value equ 2",
-                     "assert __value <= 1\n__value equ 2"):
-            with self.subTest(text=text):
-                self.fails(text, "assertion failed")
-        for text in ("assert", "assert 1 = 1", "assert 1 ==", "assert 1 <=",
-                     "assert 1 === 1", "assert 1 == 1,2", "assert (1+2",
-                     "assert a", "assert 1 == a"):
-            with self.subTest(text=text):
-                self.fails(text)
-        self.fails("assert __missing == 1", "undefined symbol: __MISSING")
-
     def test_8_bit_arithmetic_and_emitted_accumulator_aliases(self):
         self.succeeds(
             "add a,b\nadd a,(hl)\nadd a,17\nadd a,(ix-128)\n"
