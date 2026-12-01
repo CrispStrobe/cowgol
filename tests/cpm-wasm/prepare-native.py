@@ -72,8 +72,10 @@ def main():
         cases.append(case)
     for target in TARGETS:
         if not args.no_build:
+            # Keep the retained native assembler as an explicit differential
+            # reference for the owned 8080 compiler path in the package.
             run([sys.executable, ROOT / "scripts/compile-retro.py", "--target", target,
-                 "--build-only"], cwd=ROOT)
+                 "--assembler", "zmac", "--build-only"], cwd=ROOT)
         for case in cases:
             with tempfile.TemporaryDirectory(prefix="cpm-reference-", dir=output) as temporary:
                 work = Path(temporary)
@@ -86,13 +88,13 @@ def main():
                 source.write_text(case["source"])
                 path = output / f"{target}-{case['id']}.com"
                 command = [sys.executable, ROOT / "scripts/compile-retro.py", source,
-                           "--target", target, "--no-build", "-o", path]
+                           "--target", target, "--assembler", "zmac", "--no-build", "-o", path]
                 for directory in case.get("includeDirs", []):
                     command.extend(["-I", work / directory])
                 # The portable API includes the project root after explicit dirs.
                 command.extend(["-I", work])
                 run(command, cwd=ROOT)
-                case["native"][target] = {"path": path.name, **record(path.read_bytes())}
+                case["native"][target] = {"path": path.name, "assembler": "zmac", **record(path.read_bytes())}
     board = args.board.resolve()
     if run(["git", "status", "--porcelain", "--untracked-files=no"], cwd=board).strip():
         raise ValueError("bw-board reference checkout must have clean tracked files")
@@ -100,6 +102,7 @@ def main():
     manifest = {"schemaVersion": 1, "sourceCommit": revision(ROOT),
                 "sourceDirty": bool(run(["git", "status", "--porcelain", "--untracked-files=no"], cwd=ROOT).strip()),
                 "board": {"commit": revision(board), "files": files},
+                "nativeAssemblerSelection": {target: "zmac" for target in TARGETS},
                 "targets": list(TARGETS), "cases": cases[:-1], "loop": cases[-1]}
     path = output / "manifest.json"
     path.write_text(json.dumps(manifest, indent=2) + "\n")

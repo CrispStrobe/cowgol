@@ -9,7 +9,14 @@ from pathlib import Path, PurePosixPath
 import re
 import tarfile
 
-TOOLS = ("cowfe-16bit", "cowbe-z80", "cowbe-8080", "cowlink-ncpmz", "cowlink-ncpm", "zmac")
+TOOLS = ("cowfe-16bit", "cowbe-z80", "cowbe-8080", "cowlink-ncpmz", "cowlink-ncpm",
+         "cowasm-8080", "zmac")
+ASSEMBLER_SELECTION = {
+    "cpm8080": {"default": "cowasm8080", "alternatives": ["zmac"],
+                "defaultTool": "cowasm-8080", "layout": "cowasm-layout-v1"},
+    "cpmz80": {"default": "zmac", "alternatives": [],
+               "defaultTool": "zmac", "layout": "zmac-top-listing"},
+}
 FILES = {f"{tool}.{suffix}" for tool in TOOLS for suffix in ("mjs", "wasm")} | {
     "cowgol-cpm.mjs", "board-host.mjs", "runtime.json", "COPYING", "COPYING.brickwright",
     "COPYING.zmac", "NOTICE.zmac", "COPYING.zmac-CC0", "COPYING.bison",
@@ -86,6 +93,8 @@ def verify(directory, expected_commit=None, allow_dirty=False):
     require(type(stack) is int and stack >= 65536 and stack % 16 == 0 and stack + 4 * 1024 * 1024 < memory,
             "invalid compiler stack limit")
     require(manifest.get("tools") == list(TOOLS), "wrong tool chain")
+    require(manifest.get("assemblerSelection") == ASSEMBLER_SELECTION,
+            "wrong target assembler selection")
     require(manifest.get("targets") == ["cpmz80", "cpm8080"], "wrong CP/M target set")
     require(records(manifest.get("files"), "payload") == FILES, "incomplete or unexpected payload file set")
     records(manifest.get("sourceInputs"), "source input")
@@ -137,7 +146,7 @@ def verify(directory, expected_commit=None, allow_dirty=False):
             "source archive has no standalone rebuilding entry point")
     require("build.json" in prepared, "source archive is missing build configuration")
     build = json.loads(prepared["build.json"], object_pairs_hook=unique_object)
-    for key in ("schemaVersion", "tools", "memoryBytes", "stackBytes", "compilerVersion",
+    for key in ("schemaVersion", "tools", "assemblerSelection", "memoryBytes", "stackBytes", "compilerVersion",
                 "sourceCommit", "sourceDirty", "sourceRepository"):
         require(key in build and build[key] == manifest.get(key), f"source archive build configuration differs: {key}")
     for name in COPIED:
@@ -157,6 +166,7 @@ def verify(directory, expected_commit=None, allow_dirty=False):
     return {"target": manifest["target"], "sourceCommit": commit,
             "sourceDirty": manifest["sourceDirty"], "payloads": len(FILES),
             "compilerVersion": manifest["compilerVersion"],
+            "assemblerSelection": manifest["assemblerSelection"],
             "components": len(components["components"]),
             "runtimeMembers": len(components["runtimeFiles"]),
             "defaultPayloadPolicySatisfied": components["defaultPayloadPolicySatisfied"]}

@@ -39,8 +39,15 @@ STAGES = {
     "cowbe-8080": ("cowbe", "cowbe-for-8080-with-ncgen"),
     "cowlink-ncpmz": ("cowlink", "cowlink-for-ncpmz-with-ncgen"),
     "cowlink-ncpm": ("cowlink", "cowlink-for-ncpm-with-ncgen"),
+    "cowasm-8080": ("cowasm", "cowasm-for-8080-with-nncgen"),
 }
 TOOLS = (*STAGES, "zmac")
+ASSEMBLER_SELECTION = {
+    "cpm8080": {"default": "cowasm8080", "alternatives": ["zmac"],
+                "defaultTool": "cowasm-8080", "layout": "cowasm-layout-v1"},
+    "cpmz80": {"default": "zmac", "alternatives": [],
+               "defaultTool": "zmac", "layout": "zmac-top-listing"},
+}
 RUNTIME_LICENSES = {
     "COPYING.emscripten": "LICENSE",
     "COPYING.musl": "system/lib/libc/musl/COPYRIGHT",
@@ -101,7 +108,7 @@ def record(path, name):
 
 def source_files():
     # The legacy build evaluates its complete rule graph. Its original source
-    # files are needed even though only the eight selected targets execute.
+    # files are needed even though only the selected compiler/runtime targets execute.
     return [ROOT / name for name in COMPONENTS.source_names(ROOT)]
 
 
@@ -213,7 +220,8 @@ def main(argv=None):
                 shutil.copy2(source / original, inputs / name)
             for name, relative in RUNTIME_LICENSES.items():
                 shutil.copy2(sdk / relative, inputs / name)
-            config = {"schemaVersion": 1, "tools": list(TOOLS), "memoryBytes": args.memory_size,
+            config = {"schemaVersion": 1, "tools": list(TOOLS),
+                      "assemblerSelection": ASSEMBLER_SELECTION, "memoryBytes": args.memory_size,
                       "stackBytes": args.stack_size, "compilerVersion": version,
                       "sourceCommit": revision, "sourceDirty": dirty,
                       "sourceRepository": "https://github.com/CrispStrobe/cowgol"}
