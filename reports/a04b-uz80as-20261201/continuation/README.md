@@ -154,6 +154,18 @@ Every member was read back and checked against its indexed size and SHA-256.
 `3afb09c89433f9c194bbb9c986e65022c8c32737e45ace171ef158151f381beb`.
 The previous `local-evidence.tar.gz` and historical summaries remain unchanged.
 
+[Independent evidence review](independent-continuation-review.json) found
+no blocker. It verified every indexed member in both archives, all 31 retained
+compiler payloads, the external package's nine payloads and 43 pinned source
+inputs, all 52 original public input hashes, actual result counts and the
+negative-control failures. It also checked that compiler, runtime, tests and
+workflows match `d397e9a5`, and that the earlier archive/summaries are unchanged.
+[Remote publication verification](remote-publication-verification.json)
+independently fetched saved evidence `c9d6c010`, matched its complete tree and
+both archive SHA-256 digests, and rechecked main/master plus the implementation
+head. This final verification-only checkpoint does not change those payloads
+or qualify pending hosted jobs.
+
 The [hosted snapshot](hosted-status.json), captured at **21:09:24 CET**,
 records zero completed successes, eleven created queued jobs and seven
 dependent jobs not yet created. The required complete set is **18 actual
