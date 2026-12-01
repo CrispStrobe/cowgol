@@ -1,0 +1,683 @@
+﻿2026-12-01T03:13:26.8348685Z Current runner version: '2.338.2'
+2026-12-01T03:13:26.8374792Z ##[group]Runner Image Provisioner
+2026-12-01T03:13:26.8375798Z Hosted Compute Agent
+2026-12-01T03:13:26.8376444Z Version: 20261111.635
+2026-12-01T03:13:26.8377135Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-01T03:13:26.8377900Z Build Date: 2026-11-11T01:49:01Z
+2026-12-01T03:13:26.8378598Z Worker ID: {ffa79358-b55f-4f54-a612-714b366ddd38}
+2026-12-01T03:13:26.8379409Z Region: westus
+2026-12-01T03:13:26.8380114Z Cloud: Azure
+2026-12-01T03:13:26.8380701Z ##[endgroup]
+2026-12-01T03:13:26.8382219Z ##[group]Operating System
+2026-12-01T03:13:26.8382894Z Ubuntu
+2026-12-01T03:13:26.8383839Z 24.04.5
+2026-12-01T03:13:26.8384454Z LTS
+2026-12-01T03:13:26.8384962Z ##[endgroup]
+2026-12-01T03:13:26.8385618Z ##[group]Runner Image
+2026-12-01T03:13:26.8386223Z Image: ubuntu-24.04
+2026-12-01T03:13:26.8386906Z Version: 20261122.23.1
+2026-12-01T03:13:26.8388178Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-01T03:13:26.8389794Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+2026-12-01T03:13:26.8390781Z ##[endgroup]
+2026-12-01T03:13:26.8392006Z ##[group]GITHUB_TOKEN Permissions
+2026-12-01T03:13:26.8394205Z Contents: read
+2026-12-01T03:13:26.8394936Z Metadata: read
+2026-12-01T03:13:26.8395519Z ##[endgroup]
+2026-12-01T03:13:26.8397631Z Secret source: Actions
+2026-12-01T03:13:26.8398742Z Cache mode: write
+2026-12-01T03:13:26.8399470Z Prepare workflow directory
+2026-12-01T03:13:26.8790224Z Prepare all required actions
+2026-12-01T03:13:26.8854223Z Getting action download info
+2026-12-01T03:13:27.3929346Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-01T03:13:27.5542633Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-01T03:13:27.6477008Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-01T03:13:27.7290662Z Download action repository 'actions/download-artifact@v4' (SHA:d3f86a106a0bac45b974a628896c90dbdf5c8093)
+2026-12-01T03:13:28.0919650Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-01T03:13:28.3708991Z Complete job name: Node 22 / ubuntu-24.04
+2026-12-01T03:13:28.4702579Z ##[group]Run git config --global core.autocrlf false
+2026-12-01T03:13:28.4704397Z [36;1mgit config --global core.autocrlf false[0m
+2026-12-01T03:13:28.4753208Z shell: /usr/bin/bash -e {0}
+2026-12-01T03:13:28.4754743Z ##[endgroup]
+2026-12-01T03:13:28.5403920Z ##[group]Run actions/checkout@v4
+2026-12-01T03:13:28.5404997Z with:
+2026-12-01T03:13:28.5405839Z   repository: CrispStrobe/cowgol
+2026-12-01T03:13:28.5414509Z   token: ***
+2026-12-01T03:13:28.5415362Z   ssh-strict: true
+2026-12-01T03:13:28.5416212Z   ssh-user: git
+2026-12-01T03:13:28.5417080Z   persist-credentials: true
+2026-12-01T03:13:28.5418027Z   clean: true
+2026-12-01T03:13:28.5418930Z   sparse-checkout-cone-mode: true
+2026-12-01T03:13:28.5419936Z   fetch-depth: 1
+2026-12-01T03:13:28.5420807Z   fetch-tags: false
+2026-12-01T03:13:28.5421667Z   show-progress: true
+2026-12-01T03:13:28.5422534Z   lfs: false
+2026-12-01T03:13:28.5423355Z   submodules: false
+2026-12-01T03:13:28.5424350Z   set-safe-directory: true
+2026-12-01T03:13:28.5425350Z   allow-unsafe-pr-checkout: false
+2026-12-01T03:13:28.5426366Z ##[endgroup]
+2026-12-01T03:13:28.9068986Z Syncing repository: CrispStrobe/cowgol
+2026-12-01T03:13:28.9073656Z ##[group]Getting Git version info
+2026-12-01T03:13:28.9075991Z Working directory is '/home/runner/work/cowgol/cowgol'
+2026-12-01T03:13:28.9079296Z [command]/usr/bin/git version
+2026-12-01T03:13:28.9137852Z git version 2.56.1
+2026-12-01T03:13:28.9187638Z ##[endgroup]
+2026-12-01T03:13:28.9205994Z Copying '/home/runner/.gitconfig' to '/home/runner/work/_temp/877f6a36-712a-40b3-9f24-bf15c6a69c72/.gitconfig'
+2026-12-01T03:13:28.9210841Z Temporarily overriding HOME='/home/runner/work/_temp/877f6a36-712a-40b3-9f24-bf15c6a69c72' before making global git config changes
+2026-12-01T03:13:28.9215382Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T03:13:28.9218795Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cowgol/cowgol
+2026-12-01T03:13:28.9251195Z Deleting the contents of '/home/runner/work/cowgol/cowgol'
+2026-12-01T03:13:28.9256967Z ##[group]Initializing the repository
+2026-12-01T03:13:28.9263141Z [command]/usr/bin/git init /home/runner/work/cowgol/cowgol
+2026-12-01T03:13:28.9456316Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-01T03:13:28.9463652Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-01T03:13:28.9470785Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-01T03:13:28.9473972Z hint: call:
+2026-12-01T03:13:28.9475699Z hint:
+2026-12-01T03:13:28.9477914Z hint: 	git config --global init.defaultBranch <name>
+2026-12-01T03:13:28.9480377Z hint:
+2026-12-01T03:13:28.9482767Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-01T03:13:28.9486516Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-01T03:13:28.9489484Z hint:
+2026-12-01T03:13:28.9491397Z hint: 	git branch -m <name>
+2026-12-01T03:13:28.9493668Z hint:
+2026-12-01T03:13:28.9510357Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-01T03:13:28.9514542Z Initialized empty Git repository in /home/runner/work/cowgol/cowgol/.git/
+2026-12-01T03:13:28.9533680Z [command]/usr/bin/git remote add origin https://github.com/CrispStrobe/cowgol
+2026-12-01T03:13:28.9622422Z ##[endgroup]
+2026-12-01T03:13:28.9626058Z ##[group]Disabling automatic garbage collection
+2026-12-01T03:13:28.9652394Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-01T03:13:28.9728113Z ##[endgroup]
+2026-12-01T03:13:28.9730632Z ##[group]Setting up auth
+2026-12-01T03:13:28.9735631Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T03:13:28.9787048Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T03:13:29.0264964Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T03:13:29.0313891Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T03:13:29.0562469Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-01T03:13:29.0612488Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-01T03:13:29.0863732Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-01T03:13:29.0916839Z ##[endgroup]
+2026-12-01T03:13:29.0918995Z ##[group]Fetching the repository
+2026-12-01T03:13:29.0934475Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +7262913370cd188e810c440fb03e4b13c85a0696:refs/remotes/pull/30/merge
+2026-12-01T03:13:29.8727911Z From https://github.com/CrispStrobe/cowgol
+2026-12-01T03:13:29.8729444Z  * [new ref]         7262913370cd188e810c440fb03e4b13c85a0696 -> pull/30/merge
+2026-12-01T03:13:29.8733391Z ##[endgroup]
+2026-12-01T03:13:29.8734751Z ##[group]Determining the checkout info
+2026-12-01T03:13:29.8736831Z ##[endgroup]
+2026-12-01T03:13:29.8742867Z [command]/usr/bin/git sparse-checkout disable
+2026-12-01T03:13:29.8834916Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-01T03:13:29.8878837Z ##[group]Checking out the ref
+2026-12-01T03:13:29.8883182Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/30/merge
+2026-12-01T03:13:29.9808486Z Note: switching to 'refs/remotes/pull/30/merge'.
+2026-12-01T03:13:29.9809121Z 
+2026-12-01T03:13:29.9809491Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-01T03:13:29.9810159Z changes and commit them, and you can discard any commits you make in this
+2026-12-01T03:13:29.9810832Z state without impacting any branches by switching back to a branch.
+2026-12-01T03:13:29.9811201Z 
+2026-12-01T03:13:29.9811463Z If you want to create a new branch to retain commits you create, you may
+2026-12-01T03:13:29.9812130Z do so (now or later) by using -c with the switch command. Example:
+2026-12-01T03:13:29.9812469Z 
+2026-12-01T03:13:29.9812635Z   git switch -c <new-branch-name>
+2026-12-01T03:13:29.9812868Z 
+2026-12-01T03:13:29.9813027Z Or undo this operation with:
+2026-12-01T03:13:29.9813243Z 
+2026-12-01T03:13:29.9813384Z   git switch -
+2026-12-01T03:13:29.9813925Z 
+2026-12-01T03:13:29.9814230Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-01T03:13:29.9814687Z 
+2026-12-01T03:13:29.9815143Z HEAD is now at 7262913 Merge 524f042d3cb3af4f3f2fb81db9370954a6316488 into 2aaa48573fb76552bf27cb76322318939264f6f7
+2026-12-01T03:13:29.9824420Z ##[endgroup]
+2026-12-01T03:13:29.9884107Z [command]/usr/bin/git log -1 --format=%H
+2026-12-01T03:13:29.9921103Z 7262913370cd188e810c440fb03e4b13c85a0696
+2026-12-01T03:13:30.0162929Z ##[group]Run actions/checkout@v4
+2026-12-01T03:13:30.0163295Z with:
+2026-12-01T03:13:30.0163859Z   repository: CrispStrobe/bw-board
+2026-12-01T03:13:30.0164227Z   ref: 7ae919fdd9c88901617d0379bb537152154868de
+2026-12-01T03:13:30.0164570Z   path: .obj/bw-board
+2026-12-01T03:13:30.0167408Z   token: ***
+2026-12-01T03:13:30.0167671Z   ssh-strict: true
+2026-12-01T03:13:30.0167928Z   ssh-user: git
+2026-12-01T03:13:30.0168194Z   persist-credentials: true
+2026-12-01T03:13:30.0168482Z   clean: true
+2026-12-01T03:13:30.0168752Z   sparse-checkout-cone-mode: true
+2026-12-01T03:13:30.0169058Z   fetch-depth: 1
+2026-12-01T03:13:30.0169329Z   fetch-tags: false
+2026-12-01T03:13:30.0169588Z   show-progress: true
+2026-12-01T03:13:30.0169851Z   lfs: false
+2026-12-01T03:13:30.0170089Z   submodules: false
+2026-12-01T03:13:30.0170351Z   set-safe-directory: true
+2026-12-01T03:13:30.0170671Z   allow-unsafe-pr-checkout: false
+2026-12-01T03:13:30.0170981Z ##[endgroup]
+2026-12-01T03:13:30.1042695Z Syncing repository: CrispStrobe/bw-board
+2026-12-01T03:13:30.1063827Z ##[group]Getting Git version info
+2026-12-01T03:13:30.1078462Z Working directory is '/home/runner/work/cowgol/cowgol/.obj/bw-board'
+2026-12-01T03:13:30.1120326Z [command]/usr/bin/git version
+2026-12-01T03:13:30.1168961Z git version 2.56.1
+2026-12-01T03:13:30.1194007Z ##[endgroup]
+2026-12-01T03:13:30.1204806Z Copying '/home/runner/.gitconfig' to '/home/runner/work/_temp/7dda6662-e9e0-4090-a3df-56adde2acbd7/.gitconfig'
+2026-12-01T03:13:30.1215518Z Temporarily overriding HOME='/home/runner/work/_temp/7dda6662-e9e0-4090-a3df-56adde2acbd7' before making global git config changes
+2026-12-01T03:13:30.1216846Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T03:13:30.1221845Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cowgol/cowgol/.obj/bw-board
+2026-12-01T03:13:30.1266320Z ##[group]Initializing the repository
+2026-12-01T03:13:30.1270809Z [command]/usr/bin/git init /home/runner/work/cowgol/cowgol/.obj/bw-board
+2026-12-01T03:13:30.1319270Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-01T03:13:30.1321767Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-01T03:13:30.1323204Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-01T03:13:30.1324648Z hint: call:
+2026-12-01T03:13:30.1325523Z hint:
+2026-12-01T03:13:30.1326174Z hint: 	git config --global init.defaultBranch <name>
+2026-12-01T03:13:30.1326895Z hint:
+2026-12-01T03:13:30.1327596Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-01T03:13:30.1329058Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-01T03:13:30.1329890Z hint:
+2026-12-01T03:13:30.1330374Z hint: 	git branch -m <name>
+2026-12-01T03:13:30.1330868Z hint:
+2026-12-01T03:13:30.1331570Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-01T03:13:30.1332824Z Initialized empty Git repository in /home/runner/work/cowgol/cowgol/.obj/bw-board/.git/
+2026-12-01T03:13:30.1338321Z [command]/usr/bin/git remote add origin https://github.com/CrispStrobe/bw-board
+2026-12-01T03:13:30.1380765Z ##[endgroup]
+2026-12-01T03:13:30.1381686Z ##[group]Disabling automatic garbage collection
+2026-12-01T03:13:30.1385198Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-01T03:13:30.1435634Z ##[endgroup]
+2026-12-01T03:13:30.1436178Z ##[group]Setting up auth
+2026-12-01T03:13:30.1452005Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T03:13:30.1484934Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T03:13:30.1866946Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T03:13:30.1919833Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T03:13:30.2303861Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-01T03:13:30.2370642Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-01T03:13:30.2657092Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-01T03:13:30.2710888Z ##[endgroup]
+2026-12-01T03:13:30.2711824Z ##[group]Fetching the repository
+2026-12-01T03:13:30.2721406Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 7ae919fdd9c88901617d0379bb537152154868de
+2026-12-01T03:13:33.1561417Z From https://github.com/CrispStrobe/bw-board
+2026-12-01T03:13:33.1562482Z  * branch            7ae919fdd9c88901617d0379bb537152154868de -> FETCH_HEAD
+2026-12-01T03:13:33.1568095Z ##[endgroup]
+2026-12-01T03:13:33.1569178Z ##[group]Determining the checkout info
+2026-12-01T03:13:33.1571109Z ##[endgroup]
+2026-12-01T03:13:33.1579922Z [command]/usr/bin/git sparse-checkout disable
+2026-12-01T03:13:33.1653111Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-01T03:13:33.1697695Z ##[group]Checking out the ref
+2026-12-01T03:13:33.1702741Z [command]/usr/bin/git checkout --progress --force 7ae919fdd9c88901617d0379bb537152154868de
+2026-12-01T03:13:34.1929782Z Updating files:  76% (10588/13896)
+2026-12-01T03:13:34.2009467Z Updating files:  77% (10700/13896)
+2026-12-01T03:13:34.2161104Z Updating files:  78% (10839/13896)
+2026-12-01T03:13:34.2249044Z Updating files:  79% (10978/13896)
+2026-12-01T03:13:34.2372822Z Updating files:  80% (11117/13896)
+2026-12-01T03:13:34.2556156Z Updating files:  81% (11256/13896)
+2026-12-01T03:13:34.3432126Z Updating files:  82% (11395/13896)
+2026-12-01T03:13:34.3521765Z Updating files:  83% (11534/13896)
+2026-12-01T03:13:34.3622566Z Updating files:  84% (11673/13896)
+2026-12-01T03:13:34.3699581Z Updating files:  85% (11812/13896)
+2026-12-01T03:13:34.3823786Z Updating files:  86% (11951/13896)
+2026-12-01T03:13:34.3983807Z Updating files:  87% (12090/13896)
+2026-12-01T03:13:34.4146266Z Updating files:  88% (12229/13896)
+2026-12-01T03:13:34.4252401Z Updating files:  89% (12368/13896)
+2026-12-01T03:13:34.4356155Z Updating files:  90% (12507/13896)
+2026-12-01T03:13:34.5002537Z Updating files:  91% (12646/13896)
+2026-12-01T03:13:34.5131887Z Updating files:  92% (12785/13896)
+2026-12-01T03:13:34.5224508Z Updating files:  93% (12924/13896)
+2026-12-01T03:13:34.5317243Z Updating files:  94% (13063/13896)
+2026-12-01T03:13:34.5418304Z Updating files:  95% (13202/13896)
+2026-12-01T03:13:34.5521005Z Updating files:  96% (13341/13896)
+2026-12-01T03:13:34.5635092Z Updating files:  97% (13480/13896)
+2026-12-01T03:13:34.5731349Z Updating files:  98% (13619/13896)
+2026-12-01T03:13:34.5842742Z Updating files:  99% (13758/13896)
+2026-12-01T03:13:34.5843388Z Updating files: 100% (13896/13896)
+2026-12-01T03:13:34.5844054Z Updating files: 100% (13896/13896), done.
+2026-12-01T03:13:34.5999515Z Note: switching to '7ae919fdd9c88901617d0379bb537152154868de'.
+2026-12-01T03:13:34.6000059Z 
+2026-12-01T03:13:34.6032923Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-01T03:13:34.6034098Z changes and commit them, and you can discard any commits you make in this
+2026-12-01T03:13:34.6034937Z state without impacting any branches by switching back to a branch.
+2026-12-01T03:13:34.6035420Z 
+2026-12-01T03:13:34.6035748Z If you want to create a new branch to retain commits you create, you may
+2026-12-01T03:13:34.6036633Z do so (now or later) by using -c with the switch command. Example:
+2026-12-01T03:13:34.6037076Z 
+2026-12-01T03:13:34.6037246Z   git switch -c <new-branch-name>
+2026-12-01T03:13:34.6037541Z 
+2026-12-01T03:13:34.6037704Z Or undo this operation with:
+2026-12-01T03:13:34.6037980Z 
+2026-12-01T03:13:34.6038518Z   git switch -
+2026-12-01T03:13:34.6038729Z 
+2026-12-01T03:13:34.6039096Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-01T03:13:34.6039627Z 
+2026-12-01T03:13:34.6040145Z HEAD is now at 7ae919f Merge pull request #817 from CrispStrobe/fix/part-bound-controller-video-signal
+2026-12-01T03:13:34.6101086Z ##[endgroup]
+2026-12-01T03:13:34.6157735Z [command]/usr/bin/git log -1 --format=%H
+2026-12-01T03:13:34.6194298Z 7ae919fdd9c88901617d0379bb537152154868de
+2026-12-01T03:13:34.6398863Z ##[group]Run actions/setup-node@v4
+2026-12-01T03:13:34.6399183Z with:
+2026-12-01T03:13:34.6399383Z   node-version: 22
+2026-12-01T03:13:34.6399614Z   always-auth: false
+2026-12-01T03:13:34.6399834Z   check-latest: false
+2026-12-01T03:13:34.6402524Z   token: ***
+2026-12-01T03:13:34.6402729Z ##[endgroup]
+2026-12-01T03:13:34.7947464Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2026-12-01T03:13:34.7952164Z (node:2400) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-01T03:13:34.7953037Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-01T03:13:34.7955458Z ##[group]Environment details
+2026-12-01T03:13:37.7094241Z node: v22.23.5
+2026-12-01T03:13:37.7094724Z npm: 10.9.9
+2026-12-01T03:13:37.7095057Z yarn: 1.22.22
+2026-12-01T03:13:37.7096431Z ##[endgroup]
+2026-12-01T03:13:37.7267140Z ##[group]Run actions/setup-python@v5
+2026-12-01T03:13:37.7267443Z with:
+2026-12-01T03:13:37.7267645Z   python-version: 3.12
+2026-12-01T03:13:37.7267877Z   check-latest: false
+2026-12-01T03:13:37.7270579Z   token: ***
+2026-12-01T03:13:37.7270814Z   update-environment: true
+2026-12-01T03:13:37.7271056Z   allow-prereleases: false
+2026-12-01T03:13:37.7271293Z   freethreaded: false
+2026-12-01T03:13:37.7271510Z ##[endgroup]
+2026-12-01T03:13:37.8665525Z ##[group]Installed versions
+2026-12-01T03:13:37.8805637Z (node:2431) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-01T03:13:37.8807221Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-01T03:13:37.8808179Z Successfully set up CPython (3.12.16)
+2026-12-01T03:13:37.8808952Z ##[endgroup]
+2026-12-01T03:13:37.8999753Z ##[group]Run actions/download-artifact@v4
+2026-12-01T03:13:37.9000077Z with:
+2026-12-01T03:13:37.9000287Z   name: cowgol-cpm-wasm-tools
+2026-12-01T03:13:37.9000543Z   path: dist/cpm-wasm-tools
+2026-12-01T03:13:37.9000780Z   merge-multiple: false
+2026-12-01T03:13:37.9001013Z   repository: CrispStrobe/cowgol
+2026-12-01T03:13:37.9001257Z   run-id: 46563476912
+2026-12-01T03:13:37.9001459Z env:
+2026-12-01T03:13:37.9001887Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-01T03:13:37.9002339Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-01T03:13:37.9002763Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-01T03:13:37.9003143Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-01T03:13:37.9003922Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-01T03:13:37.9004320Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-01T03:13:37.9004636Z ##[endgroup]
+2026-12-01T03:13:38.0619212Z Downloading single artifact
+2026-12-01T03:13:38.0875873Z (node:2439) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-01T03:13:38.0877473Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-01T03:13:38.3590971Z Preparing to download the following artifacts:
+2026-12-01T03:13:38.3592734Z - cowgol-cpm-wasm-tools (ID: 15447088257, Size: 902159, Expected Digest: sha256:4359bf5cc310f16dec623e5d7264f0d71c3e0a1f1211dbd2a22e903888580845)
+2026-12-01T03:13:38.6147364Z Redirecting to blob download url: https://productionresultssa32.blob.core.windows.net/actions-results/71b76a4f-b7bf-8dbf-9953-502cfab285f0/workflow-job-run-3db0e84e-8e5f-5ebf-9a9a-2f542e066bfb/artifacts/cc2eb4705618822ea58c67438f956202c296b5962294f8cd2ca9bd5bd83c86a4.zip
+2026-12-01T03:13:38.6150160Z Starting download of artifact to: /home/runner/work/cowgol/cowgol/dist/cpm-wasm-tools
+2026-12-01T03:13:38.8959153Z (node:2439) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-01T03:13:39.3641440Z SHA256 digest of downloaded artifact is 4359bf5cc310f16dec623e5d7264f0d71c3e0a1f1211dbd2a22e903888580845
+2026-12-01T03:13:39.3642560Z Artifact download completed successfully.
+2026-12-01T03:13:39.3643179Z Total of 1 artifact(s) downloaded
+2026-12-01T03:13:39.3647819Z Download artifact has finished successfully
+2026-12-01T03:13:39.3812487Z ##[group]Run actions/download-artifact@v4
+2026-12-01T03:13:39.3812798Z with:
+2026-12-01T03:13:39.3813022Z   name: cowgol-cpm-native-references
+2026-12-01T03:13:39.3813310Z   path: .obj/cpm-wasm-native
+2026-12-01T03:13:39.3814008Z   merge-multiple: false
+2026-12-01T03:13:39.3814258Z   repository: CrispStrobe/cowgol
+2026-12-01T03:13:39.3814504Z   run-id: 46563476912
+2026-12-01T03:13:39.3814705Z env:
+2026-12-01T03:13:39.3814966Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-01T03:13:39.3815391Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-01T03:13:39.3815816Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-01T03:13:39.3816196Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-01T03:13:39.3816578Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-01T03:13:39.3816959Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-01T03:13:39.3817295Z ##[endgroup]
+2026-12-01T03:13:39.5448181Z Downloading single artifact
+2026-12-01T03:13:39.5602581Z (node:2451) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-01T03:13:39.5603701Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-01T03:13:39.8269517Z Preparing to download the following artifacts:
+2026-12-01T03:13:39.8270612Z - cowgol-cpm-native-references (ID: 15447866841, Size: 13236, Expected Digest: sha256:c4824578c25e6ea548e6d56109ef1df7ec4dd10d48825fd8d1f253c66cbd2289)
+2026-12-01T03:13:40.0755148Z Redirecting to blob download url: https://productionresultssa32.blob.core.windows.net/actions-results/71b76a4f-b7bf-8dbf-9953-502cfab285f0/workflow-job-run-3db0e84e-8e5f-5ebf-9a9a-2f542e066bfb/artifacts/d362e67cad59ab0ac2940d3dd5c02d073e1f917d06814a45f2d523e0e9bc256d.zip
+2026-12-01T03:13:40.0759106Z Starting download of artifact to: /home/runner/work/cowgol/cowgol/.obj/cpm-wasm-native
+2026-12-01T03:13:40.3340356Z (node:2451) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-01T03:13:40.3482388Z SHA256 digest of downloaded artifact is c4824578c25e6ea548e6d56109ef1df7ec4dd10d48825fd8d1f253c66cbd2289
+2026-12-01T03:13:40.3484009Z Artifact download completed successfully.
+2026-12-01T03:13:40.3484698Z Total of 1 artifact(s) downloaded
+2026-12-01T03:13:40.3489209Z Download artifact has finished successfully
+2026-12-01T03:13:40.3652713Z ##[group]Run python tests/cpm-wasm/verify-bundle.py dist/cpm-wasm-tools --source-commit "7262913370cd188e810c440fb03e4b13c85a0696"
+2026-12-01T03:13:40.3653989Z [36;1mpython tests/cpm-wasm/verify-bundle.py dist/cpm-wasm-tools --source-commit "7262913370cd188e810c440fb03e4b13c85a0696"[0m
+2026-12-01T03:13:40.3654755Z [36;1mnode --test tests/cpm-wasm/test_compiler_host.mjs tests/cpm-wasm/test_board_host.mjs[0m
+2026-12-01T03:13:40.3655560Z [36;1mnode tests/cpm-wasm/qualify-node.mjs dist/cpm-wasm-tools .obj/bw-board .obj/cpm-wasm-native/manifest.json .obj/cpm-wasm-node.json[0m
+2026-12-01T03:13:40.3813913Z shell: /usr/bin/bash -e {0}
+2026-12-01T03:13:40.3814198Z env:
+2026-12-01T03:13:40.3814482Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-01T03:13:40.3814957Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-01T03:13:40.3815408Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-01T03:13:40.3815851Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-01T03:13:40.3816245Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-01T03:13:40.3816639Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-01T03:13:40.3817049Z   BW_BOARD_ROOT: /home/runner/work/cowgol/cowgol/.obj/bw-board
+2026-12-01T03:13:40.3817389Z ##[endgroup]
+2026-12-01T03:13:40.5904912Z {
+2026-12-01T03:13:40.5905437Z   "target": "cowgol-cpm-wasm-tools",
+2026-12-01T03:13:40.5906127Z   "sourceCommit": "7262913370cd188e810c440fb03e4b13c85a0696",
+2026-12-01T03:13:40.5906717Z   "sourceDirty": false,
+2026-12-01T03:13:40.5907106Z   "payloads": 27,
+2026-12-01T03:13:40.5908159Z   "compilerVersion": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.64 (a1fe3902bf73a3802eae0357d273d0e37ea79898)",
+2026-12-01T03:13:40.5909154Z   "components": 9,
+2026-12-01T03:13:40.5909525Z   "runtimeMembers": 16,
+2026-12-01T03:13:40.5910030Z   "defaultPayloadPolicySatisfied": false
+2026-12-01T03:13:40.5910498Z }
+2026-12-01T03:13:40.6881095Z TAP version 13
+2026-12-01T03:13:40.9549003Z # Subtest: page-zero-derived BIOS console calls pass and the reverted vector fails
+2026-12-01T03:13:40.9556490Z ok 1 - page-zero-derived BIOS console calls pass and the reverted vector fails
+2026-12-01T03:13:40.9557828Z   ---
+2026-12-01T03:13:40.9558499Z   duration_ms: 112.569042
+2026-12-01T03:13:40.9559120Z   type: 'test'
+2026-12-01T03:13:40.9559646Z   ...
+2026-12-01T03:13:40.9564660Z # Subtest: actual COM loading, guest output and completed warm boot use the existing machine
+2026-12-01T03:13:40.9566560Z ok 2 - actual COM loading, guest output and completed warm boot use the existing machine
+2026-12-01T03:13:40.9567390Z   ---
+2026-12-01T03:13:40.9574408Z   duration_ms: 6.487923
+2026-12-01T03:13:40.9574745Z   type: 'test'
+2026-12-01T03:13:40.9574959Z   ...
+2026-12-01T03:13:40.9575828Z # Subtest: a guest that prints a fake A> and loops never becomes a successful return
+2026-12-01T03:13:40.9576962Z ok 3 - a guest that prints a fake A> and loops never becomes a successful return
+2026-12-01T03:13:40.9577643Z   ---
+2026-12-01T03:13:40.9578010Z   duration_ms: 18.005069
+2026-12-01T03:13:40.9578453Z   type: 'test'
+2026-12-01T03:13:40.9578786Z   ...
+2026-12-01T03:13:40.9579606Z # Subtest: patching WBOOT to RET then calling CONIN cannot impersonate a completed warm boot
+2026-12-01T03:13:40.9587047Z ok 4 - patching WBOOT to RET then calling CONIN cannot impersonate a completed warm boot
+2026-12-01T03:13:40.9588251Z   ---
+2026-12-01T03:13:40.9588609Z   duration_ms: 5.755833
+2026-12-01T03:13:40.9589010Z   type: 'test'
+2026-12-01T03:13:40.9589352Z   ...
+2026-12-01T03:13:40.9590192Z # Subtest: CONIN after an ineffective supplied WBOOT still requires actual CCP reentry
+2026-12-01T03:13:40.9591334Z ok 5 - CONIN after an ineffective supplied WBOOT still requires actual CCP reentry
+2026-12-01T03:13:40.9591782Z   ---
+2026-12-01T03:13:40.9591994Z   duration_ms: 4.226457
+2026-12-01T03:13:40.9592486Z   type: 'test'
+2026-12-01T03:13:40.9592837Z   ...
+2026-12-01T03:13:40.9594243Z # Subtest: a warm boot which reloads altered system tracks is not reported as completed
+2026-12-01T03:13:40.9595466Z ok 6 - a warm boot which reloads altered system tracks is not reported as completed
+2026-12-01T03:13:40.9596216Z   ---
+2026-12-01T03:13:40.9596606Z   duration_ms: 1.72423
+2026-12-01T03:13:40.9597033Z   type: 'test'
+2026-12-01T03:13:40.9597417Z   ...
+2026-12-01T03:13:40.9598298Z # Subtest: CPU halt, cold-boot budget and complete-output budget are explicit failures
+2026-12-01T03:13:40.9614885Z ok 7 - CPU halt, cold-boot budget and complete-output budget are explicit failures
+2026-12-01T03:13:40.9615930Z   ---
+2026-12-01T03:13:40.9616758Z   duration_ms: 13.961784
+2026-12-01T03:13:40.9617238Z   type: 'test'
+2026-12-01T03:13:40.9617589Z   ...
+2026-12-01T03:13:40.9618133Z # Subtest: a failed real CCP lookup is not reported as a completed guest
+2026-12-01T03:13:40.9618853Z ok 8 - a failed real CCP lookup is not reported as a completed guest
+2026-12-01T03:13:40.9619344Z   ---
+2026-12-01T03:13:40.9619718Z   duration_ms: 2.379578
+2026-12-01T03:13:40.9620099Z   type: 'test'
+2026-12-01T03:13:40.9620455Z   ...
+2026-12-01T03:13:40.9621029Z # Subtest: stdin reaches the real guest only, and leftovers do not become CCP commands
+2026-12-01T03:13:40.9621818Z ok 9 - stdin reaches the real guest only, and leftovers do not become CCP commands
+2026-12-01T03:13:40.9622352Z   ---
+2026-12-01T03:13:40.9622713Z   duration_ms: 14.026455
+2026-12-01T03:13:40.9623103Z   type: 'test'
+2026-12-01T03:13:40.9623726Z   ...
+2026-12-01T03:13:40.9624591Z # Subtest: the genuine CCP prepares argv and its uppercase command tail
+2026-12-01T03:13:40.9625543Z ok 10 - the genuine CCP prepares argv and its uppercase command tail
+2026-12-01T03:13:40.9626151Z   ---
+2026-12-01T03:13:40.9626496Z   duration_ms: 13.496974
+2026-12-01T03:13:40.9626886Z   type: 'test'
+2026-12-01T03:13:40.9627229Z   ...
+2026-12-01T03:13:40.9627928Z # Subtest: real BDOS file creation and write change the complete disk snapshot
+2026-12-01T03:13:40.9628959Z ok 11 - real BDOS file creation and write change the complete disk snapshot
+2026-12-01T03:13:40.9629398Z   ---
+2026-12-01T03:13:40.9629606Z   duration_ms: 5.882719
+2026-12-01T03:13:40.9629834Z   type: 'test'
+2026-12-01T03:13:40.9630033Z   ...
+2026-12-01T03:13:40.9630503Z # Subtest: caller bytes are snapshotted before output observers and every run has a fresh disk
+2026-12-01T03:13:40.9631213Z ok 12 - caller bytes are snapshotted before output observers and every run has a fresh disk
+2026-12-01T03:13:40.9631656Z   ---
+2026-12-01T03:13:40.9631854Z   duration_ms: 8.344922
+2026-12-01T03:13:40.9632079Z   type: 'test'
+2026-12-01T03:13:40.9632274Z   ...
+2026-12-01T03:13:40.9632719Z # Subtest: observer exceptions propagate unchanged; asynchronous observers are refused
+2026-12-01T03:13:40.9633378Z ok 13 - observer exceptions propagate unchanged; asynchronous observers are refused
+2026-12-01T03:13:40.9634029Z   ---
+2026-12-01T03:13:40.9634224Z   duration_ms: 3.955811
+2026-12-01T03:13:40.9634468Z   type: 'test'
+2026-12-01T03:13:40.9634674Z   ...
+2026-12-01T03:13:40.9635256Z # Subtest: invalid names, duplicate files, built-in command names and long commands fail before the machine
+2026-12-01T03:13:40.9645757Z ok 14 - invalid names, duplicate files, built-in command names and long commands fail before the machine
+2026-12-01T03:13:40.9646891Z   ---
+2026-12-01T03:13:40.9647252Z   duration_ms: 0.664154
+2026-12-01T03:13:40.9647644Z   type: 'test'
+2026-12-01T03:13:40.9648356Z   ...
+2026-12-01T03:13:40.9649335Z # Subtest: disk capacity, image size, ROM shape and resource bounds fail before allocation by bw-board
+2026-12-01T03:13:40.9650810Z ok 15 - disk capacity, image size, ROM shape and resource bounds fail before allocation by bw-board
+2026-12-01T03:13:40.9651673Z   ---
+2026-12-01T03:13:40.9652058Z   duration_ms: 1.238029
+2026-12-01T03:13:40.9652525Z   type: 'test'
+2026-12-01T03:13:40.9652928Z   ...
+2026-12-01T03:13:40.9726296Z # Subtest: both native target pipelines return owned COM bytes and validated memory
+2026-12-01T03:13:40.9727519Z ok 16 - both native target pipelines return owned COM bytes and validated memory
+2026-12-01T03:13:40.9728082Z   ---
+2026-12-01T03:13:40.9728309Z   duration_ms: 6.49681
+2026-12-01T03:13:40.9728652Z   type: 'test'
+2026-12-01T03:13:40.9728861Z   ...
+2026-12-01T03:13:40.9729459Z # Subtest: source directory, ordered includes, root and runtime have deterministic precedence
+2026-12-01T03:13:40.9730358Z ok 17 - source directory, ordered includes, root and runtime have deterministic precedence
+2026-12-01T03:13:40.9730862Z   ---
+2026-12-01T03:13:40.9731081Z   duration_ms: 1.073311
+2026-12-01T03:13:40.9731413Z   type: 'test'
+2026-12-01T03:13:40.9731622Z   ...
+2026-12-01T03:13:40.9732333Z # Subtest: project names cannot collide with internal outputs, while local runtime shadows are allowed
+2026-12-01T03:13:40.9733232Z ok 18 - project names cannot collide with internal outputs, while local runtime shadows are allowed
+2026-12-01T03:13:40.9733973Z   ---
+2026-12-01T03:13:40.9734263Z   duration_ms: 0.611856
+2026-12-01T03:13:40.9734533Z   type: 'test'
+2026-12-01T03:13:40.9734834Z   ...
+2026-12-01T03:13:40.9735293Z # Subtest: all request inputs are snapshotted before an asynchronous loader can yield
+2026-12-01T03:13:40.9736055Z ok 19 - all request inputs are snapshotted before an asynchronous loader can yield
+2026-12-01T03:13:40.9736623Z   ---
+2026-12-01T03:13:40.9736877Z   duration_ms: 0.89681
+2026-12-01T03:13:40.9737114Z   type: 'test'
+2026-12-01T03:13:40.9737324Z   ...
+2026-12-01T03:13:40.9737877Z # Subtest: synchronous and asynchronous loader views are copied with their byte offsets
+2026-12-01T03:13:40.9738746Z ok 20 - synchronous and asynchronous loader views are copied with their byte offsets
+2026-12-01T03:13:40.9739161Z   ---
+2026-12-01T03:13:40.9739450Z   duration_ms: 2.461822
+2026-12-01T03:13:40.9739684Z   type: 'test'
+2026-12-01T03:13:40.9739886Z   ...
+2026-12-01T03:13:40.9740509Z # Subtest: runtime and intermediate buffers stay independent between tool instances
+2026-12-01T03:13:40.9741209Z ok 21 - runtime and intermediate buffers stay independent between tool instances
+2026-12-01T03:13:40.9741683Z   ---
+2026-12-01T03:13:40.9741959Z   duration_ms: 1.001255
+2026-12-01T03:13:40.9742215Z   type: 'test'
+2026-12-01T03:13:40.9742514Z   ...
+2026-12-01T03:13:40.9742973Z # Subtest: failed and successful concurrent calls share neither compiler state nor results
+2026-12-01T03:13:40.9744041Z ok 22 - failed and successful concurrent calls share neither compiler state nor results
+2026-12-01T03:13:40.9744609Z   ---
+2026-12-01T03:13:40.9744946Z   duration_ms: 1.869692
+2026-12-01T03:13:40.9745231Z   type: 'test'
+2026-12-01T03:13:40.9745431Z   ...
+2026-12-01T03:13:40.9745850Z # Subtest: every nonzero stage fails even when it leaves a plausible output behind
+2026-12-01T03:13:40.9746470Z ok 23 - every nonzero stage fails even when it leaves a plausible output behind
+2026-12-01T03:13:40.9746855Z   ---
+2026-12-01T03:13:40.9747053Z   duration_ms: 2.389236
+2026-12-01T03:13:40.9747277Z   type: 'test'
+2026-12-01T03:13:40.9747476Z   ...
+2026-12-01T03:13:40.9747861Z # Subtest: a missing or empty output is rejected by the producing stage
+2026-12-01T03:13:40.9748622Z ok 24 - a missing or empty output is rejected by the producing stage
+2026-12-01T03:13:40.9749214Z   ---
+2026-12-01T03:13:40.9749550Z   duration_ms: 2.431756
+2026-12-01T03:13:40.9749931Z   type: 'test'
+2026-12-01T03:13:40.9750258Z   ...
+2026-12-01T03:13:40.9751004Z # Subtest: invalid falsy and noninteger statuses cannot pass as successful tools
+2026-12-01T03:13:40.9752394Z ok 25 - invalid falsy and noninteger statuses cannot pass as successful tools
+2026-12-01T03:13:40.9753132Z   ---
+2026-12-01T03:13:40.9753627Z   duration_ms: 1.711886
+2026-12-01T03:13:40.9754054Z   type: 'test'
+2026-12-01T03:13:40.9754384Z   ...
+2026-12-01T03:13:40.9755233Z # Subtest: arbitrary exceptions with status properties remain failures with their original cause
+2026-12-01T03:13:40.9756517Z ok 26 - arbitrary exceptions with status properties remain failures with their original cause
+2026-12-01T03:13:40.9757501Z   ---
+2026-12-01T03:13:40.9757768Z   duration_ms: 1.773282
+2026-12-01T03:13:40.9757993Z   type: 'test'
+2026-12-01T03:13:40.9758296Z   ...
+2026-12-01T03:13:40.9758937Z # Subtest: loader errors propagate unchanged, and invalid loader results fail before instantiation
+2026-12-01T03:13:40.9759764Z ok 27 - loader errors propagate unchanged, and invalid loader results fail before instantiation
+2026-12-01T03:13:40.9760310Z   ---
+2026-12-01T03:13:40.9760526Z   duration_ms: 1.682763
+2026-12-01T03:13:40.9760885Z   type: 'test'
+2026-12-01T03:13:40.9761099Z   ...
+2026-12-01T03:13:40.9761725Z # Subtest: the combined diagnostic budget stops emission and does not poison the next compile
+2026-12-01T03:13:40.9762678Z ok 28 - the combined diagnostic budget stops emission and does not poison the next compile
+2026-12-01T03:13:40.9763223Z   ---
+2026-12-01T03:13:40.9763714Z   duration_ms: 1.129777
+2026-12-01T03:13:40.9764096Z   type: 'test'
+2026-12-01T03:13:40.9764397Z   ...
+2026-12-01T03:13:40.9765137Z # Subtest: diagnostic limits apply across stages and accept the exact byte boundary
+2026-12-01T03:13:40.9766268Z ok 29 - diagnostic limits apply across stages and accept the exact byte boundary
+2026-12-01T03:13:40.9766984Z   ---
+2026-12-01T03:13:40.9767323Z   duration_ms: 1.544102
+2026-12-01T03:13:40.9767712Z   type: 'test'
+2026-12-01T03:13:40.9768054Z   ...
+2026-12-01T03:13:40.9768841Z # Subtest: output-limit failures swallowed by a guest still reject at the host boundary
+2026-12-01T03:13:40.9770091Z ok 30 - output-limit failures swallowed by a guest still reject at the host boundary
+2026-12-01T03:13:40.9770840Z   ---
+2026-12-01T03:13:40.9771186Z   duration_ms: 1.6711
+2026-12-01T03:13:40.9771569Z   type: 'test'
+2026-12-01T03:13:40.9771917Z   ...
+2026-12-01T03:13:40.9772587Z # Subtest: libc buffering is flushed before the assembler listing is read
+2026-12-01T03:13:40.9773838Z ok 31 - libc buffering is flushed before the assembler listing is read
+2026-12-01T03:13:40.9774460Z   ---
+2026-12-01T03:13:40.9774802Z   duration_ms: 0.824805
+2026-12-01T03:13:40.9775198Z   type: 'test'
+2026-12-01T03:13:40.9775543Z   ...
+2026-12-01T03:13:40.9776217Z # Subtest: oversized intermediates are refused before their bytes are read
+2026-12-01T03:13:40.9777253Z ok 32 - oversized intermediates are refused before their bytes are read
+2026-12-01T03:13:40.9777901Z   ---
+2026-12-01T03:13:40.9778253Z   duration_ms: 0.583864
+2026-12-01T03:13:40.9778664Z   type: 'test'
+2026-12-01T03:13:40.9779036Z   ...
+2026-12-01T03:13:40.9779806Z # Subtest: malformed assembly encoding fails before the assembler is invoked
+2026-12-01T03:13:40.9780707Z ok 33 - malformed assembly encoding fails before the assembler is invoked
+2026-12-01T03:13:40.9781185Z   ---
+2026-12-01T03:13:40.9781394Z   duration_ms: 0.640309
+2026-12-01T03:13:40.9781636Z   type: 'test'
+2026-12-01T03:13:40.9781843Z   ...
+2026-12-01T03:13:40.9782308Z # Subtest: native layout permits a dead assembler tail and preserves the heap-header margin
+2026-12-01T03:13:40.9783006Z ok 34 - native layout permits a dead assembler tail and preserves the heap-header margin
+2026-12-01T03:13:40.9783624Z   ---
+2026-12-01T03:13:40.9783929Z   duration_ms: 1.522132
+2026-12-01T03:13:40.9784166Z   type: 'test'
+2026-12-01T03:13:40.9784376Z   ...
+2026-12-01T03:13:40.9784818Z # Subtest: TOP, startup SP, complete image, and unique workspace layout are cross-checked
+2026-12-01T03:13:40.9785506Z ok 35 - TOP, startup SP, complete image, and unique workspace layout are cross-checked
+2026-12-01T03:13:40.9786130Z   ---
+2026-12-01T03:13:40.9786338Z   duration_ms: 10.971182
+2026-12-01T03:13:40.9786572Z   type: 'test'
+2026-12-01T03:13:40.9786775Z   ...
+2026-12-01T03:13:40.9787196Z # Subtest: invalid API values and canonical-path conflicts reject before loading tools
+2026-12-01T03:13:40.9787835Z ok 36 - invalid API values and canonical-path conflicts reject before loading tools
+2026-12-01T03:13:40.9788241Z   ---
+2026-12-01T03:13:40.9788432Z   duration_ms: 5.86654
+2026-12-01T03:13:40.9788655Z   type: 'test'
+2026-12-01T03:13:40.9788845Z   ...
+2026-12-01T03:13:40.9789454Z # Subtest: runtime metadata, paths, encoded contents and the selected runtime object are validated
+2026-12-01T03:13:40.9790189Z ok 37 - runtime metadata, paths, encoded contents and the selected runtime object are validated
+2026-12-01T03:13:40.9790632Z   ---
+2026-12-01T03:13:40.9790824Z   duration_ms: 1.570011
+2026-12-01T03:13:40.9791046Z   type: 'test'
+2026-12-01T03:13:40.9791236Z   ...
+2026-12-01T03:13:40.9791699Z # Subtest: default runtime fetch starts only after project snapshots and checks HTTP failures
+2026-12-01T03:13:40.9792408Z ok 38 - default runtime fetch starts only after project snapshots and checks HTTP failures
+2026-12-01T03:13:40.9792835Z   ---
+2026-12-01T03:13:40.9793030Z   duration_ms: 3.361396
+2026-12-01T03:13:40.9793248Z   type: 'test'
+2026-12-01T03:13:40.9793679Z   ...
+2026-12-01T03:13:40.9794210Z # Subtest: malformed factory contracts and initialization errors remain identified stage failures
+2026-12-01T03:13:40.9795056Z ok 39 - malformed factory contracts and initialization errors remain identified stage failures
+2026-12-01T03:13:40.9795532Z   ---
+2026-12-01T03:13:40.9795754Z   duration_ms: 0.701123
+2026-12-01T03:13:40.9795997Z   type: 'test'
+2026-12-01T03:13:40.9796214Z   ...
+2026-12-01T03:13:40.9796423Z 1..39
+2026-12-01T03:13:40.9796612Z # tests 39
+2026-12-01T03:13:40.9796831Z # suites 0
+2026-12-01T03:13:40.9797042Z # pass 39
+2026-12-01T03:13:40.9797253Z # fail 0
+2026-12-01T03:13:40.9797448Z # cancelled 0
+2026-12-01T03:13:40.9797680Z # skipped 0
+2026-12-01T03:13:40.9797894Z # todo 0
+2026-12-01T03:13:40.9798112Z # duration_ms 323.375
+2026-12-01T03:13:46.0917035Z {
+2026-12-01T03:13:46.0917337Z   "schemaVersion": 1,
+2026-12-01T03:13:46.0917675Z   "environment": "node",
+2026-12-01T03:13:46.0917951Z   "version": "v22.23.5",
+2026-12-01T03:13:46.0918420Z   "platform": "linux",
+2026-12-01T03:13:46.0918938Z   "architecture": "x64",
+2026-12-01T03:13:46.0919435Z   "mainRuns": 19,
+2026-12-01T03:13:46.0919971Z   "workerRuns": 19,
+2026-12-01T03:13:46.0921947Z   "mainWorkerReceiptsEqual": true,
+2026-12-01T03:13:46.0922712Z   "parentResponsive": true,
+2026-12-01T03:13:46.0923240Z   "heartbeatTicks": 11,
+2026-12-01T03:13:46.0924058Z   "guestEnteredLoop": true,
+2026-12-01T03:13:46.0924539Z   "workerTerminated": true,
+2026-12-01T03:13:46.0925022Z   "freshWorkerPassed": true,
+2026-12-01T03:13:46.0925546Z   "hostExitCodePreserved": true
+2026-12-01T03:13:46.0925980Z }
+2026-12-01T03:13:46.1177161Z ##[group]Run actions/upload-artifact@v4
+2026-12-01T03:13:46.1177498Z with:
+2026-12-01T03:13:46.1177721Z   name: cowgol-cpm-node-ubuntu-24.04
+2026-12-01T03:13:46.1178020Z   path: .obj/cpm-wasm-node.json
+2026-12-01T03:13:46.1178278Z   if-no-files-found: warn
+2026-12-01T03:13:46.1178516Z   compression-level: 6
+2026-12-01T03:13:46.1178744Z   overwrite: false
+2026-12-01T03:13:46.1178968Z   include-hidden-files: false
+2026-12-01T03:13:46.1179206Z env:
+2026-12-01T03:13:46.1179470Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-01T03:13:46.1179905Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-01T03:13:46.1180352Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-01T03:13:46.1180738Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-01T03:13:46.1181125Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-01T03:13:46.1181559Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-01T03:13:46.1181892Z ##[endgroup]
+2026-12-01T03:13:46.3212402Z (node:2511) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-01T03:13:46.3214143Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-01T03:13:46.3268143Z With the provided path, there will be 1 file uploaded
+2026-12-01T03:13:46.3284432Z Artifact name is valid!
+2026-12-01T03:13:46.3306454Z Root directory input is valid!
+2026-12-01T03:13:46.7280806Z Beginning upload of artifact content to blob storage
+2026-12-01T03:13:46.7555105Z (node:2511) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-01T03:13:47.0220844Z Uploaded bytes 3759
+2026-12-01T03:13:47.0974319Z Finished uploading artifact content to blob storage!
+2026-12-01T03:13:47.0975921Z SHA256 digest of uploaded artifact zip is c7042426d1a5c34ebf16e7b97971c5bed5f4cbebbb13d58aa848f9adb37f001b
+2026-12-01T03:13:47.0977972Z Finalizing artifact upload
+2026-12-01T03:13:47.4923252Z Artifact cowgol-cpm-node-ubuntu-24.04.zip successfully finalized. Artifact ID 15448901059
+2026-12-01T03:13:47.4926093Z Artifact cowgol-cpm-node-ubuntu-24.04 has been successfully uploaded! Final size is 3759 bytes. Artifact ID is 15448901059
+2026-12-01T03:13:47.4932073Z Artifact download URL: https://github.com/CrispStrobe/cowgol/actions/runs/46563476912/artifacts/15448901059
+2026-12-01T03:13:47.5178759Z Post job cleanup.
+2026-12-01T03:13:47.6673984Z (node:2524) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-01T03:13:47.6675633Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-01T03:13:47.6861940Z Post job cleanup.
+2026-12-01T03:13:47.8417718Z (node:2532) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-01T03:13:47.8419597Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-01T03:13:47.8648119Z Post job cleanup.
+2026-12-01T03:13:47.9854651Z [command]/usr/bin/git version
+2026-12-01T03:13:47.9910886Z git version 2.56.1
+2026-12-01T03:13:47.9948649Z Copying '/home/runner/.gitconfig' to '/home/runner/work/_temp/af260494-02e4-4381-a305-006483d16327/.gitconfig'
+2026-12-01T03:13:47.9965792Z Temporarily overriding HOME='/home/runner/work/_temp/af260494-02e4-4381-a305-006483d16327' before making global git config changes
+2026-12-01T03:13:47.9967644Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T03:13:47.9971014Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cowgol/cowgol/.obj/bw-board
+2026-12-01T03:13:48.0053386Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T03:13:48.0131142Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T03:13:48.0580493Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T03:13:48.0622465Z http.https://github.com/.extraheader
+2026-12-01T03:13:48.0638501Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-01T03:13:48.0698415Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T03:13:48.1045577Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-01T03:13:48.1104957Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-01T03:13:48.1585971Z Post job cleanup.
+2026-12-01T03:13:48.2604532Z [command]/usr/bin/git version
+2026-12-01T03:13:48.2662221Z git version 2.56.1
+2026-12-01T03:13:48.2704535Z Copying '/home/runner/.gitconfig' to '/home/runner/work/_temp/ab8928f6-a165-47e6-85d7-cfbc7e0ea295/.gitconfig'
+2026-12-01T03:13:48.2718181Z Temporarily overriding HOME='/home/runner/work/_temp/ab8928f6-a165-47e6-85d7-cfbc7e0ea295' before making global git config changes
+2026-12-01T03:13:48.2719868Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T03:13:48.2723935Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cowgol/cowgol
+2026-12-01T03:13:48.2781896Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T03:13:48.2831169Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T03:13:48.3205287Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T03:13:48.3264685Z http.https://github.com/.extraheader
+2026-12-01T03:13:48.3273044Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-01T03:13:48.3326218Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T03:13:48.3648538Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-01T03:13:48.3715960Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-01T03:13:48.4183581Z Cleaning up orphan processes
+2026-12-01T03:13:48.4589778Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/download-artifact@v4, actions/setup-node@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+

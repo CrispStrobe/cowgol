@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "baseline": "e46a3aae46271d3fa1dd9c87ec3bd307ba0c6aa6",
+  "localRepairCommit": "1884747ab568a95cf70b5c72bd9e8243555ca9e6",
+  "remoteRepairCommit": "4c403eaee390126a11cc01304dc3cb5de534e6eb",
+  "exactRepairTree": "24ba193d95bb4ca1193e7f12a5dbc3f203dd7c1e",
+  "defect": "src/toolchains.py was omitted from content-bound graph and Python-bytecode cache identity. An invalid runtime edit preserving byte length and modification time silently reused prior outputs even after graph files were removed.",
+  "repair": "Include the actual graph-owned toolchain module in the build input hash, preserving existing cache invalidation for all other graph modules.",
+  "sourceReview": "All current imported repository Python graph modules are covered by build.py filenames, build/*.py, config.py, native_targets.py and src/toolchains.py. Original selected/full behavior and required closures retained.",
+  "regression": "Actual selected native host compilation, invalid runtime rejection with equal file size and timestamp, preservation of all six previous example images, restoration and successful recovery.",
+  "localEnvironment": {
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14"
+  },
+  "checks": {
+    "core": {
+      "passed": 2,
+      "hostFixtureExecutions": 46,
+      "fixedPointBootstrap": true,
+      "receipt": "core-receipt.json"
+    },
+    "selectedInitial": {
+      "passed": 4,
+      "failed": 1,
+      "failure": "Missing local readline/readline.h prerequisite when building the CP/M reference emulator",
+      "receipt": "selected-initial-receipt.json"
+    },
+    "selectedCpmRecovery": {
+      "passed": 1,
+      "referenceFixtureExecutions": {
+        "ncpm": 46,
+        "ncpmz": 46,
+        "mixedRequestUnix": 46
+      },
+      "receipt": "selected-cpm-receipt.json",
+      "scope": "Only the test blocked on local readline headers was rerun, after adding the real prerequisite."
+    },
+    "catalog": {
+      "passed": 3
+    },
+    "bootstrapPublication": {
+      "passed": 6
+    },
+    "cpmPublication": {
+      "passed": 7
+    },
+    "aggregateSelected": {
+      "passedTests": 5,
+      "fixtureExecutions": 230,
+      "exampleImages": 36,
+      "scope": "Four successful initial tests plus one successful CP/M prerequisite-corrected rerun, all on the identical source tree."
+    }
+  },
+  "failedAttemptsRetained": [
+    {
+      "logs": [
+        "before-prerequisites.log",
+        "before-perl-prerequisite.log"
+      ],
+      "classification": "User-space prerequisite setup: m4 executable and Perl IPC::Run search path missing."
+    },
+    {
+      "logs": [
+        "changed.log",
+        "forced.log",
+        "regression-before.log"
+      ],
+      "classification": "Independent pre-fix compiler-build graph defect; expected rejection was falsely accepted."
+    },
+    {
+      "logs": [
+        "regression-initial-expectation.log"
+      ],
+      "classification": "First regression fixture changed both C runtime declarations, so graph rejection preceded the requested mismatch diagnostic. Refined it to change nncgen only; the demonstrated bug and fix are unchanged."
+    },
+    {
+      "logs": [
+        "selected-suite.log",
+        "selected-initial-cpm-check.log"
+      ],
+      "classification": "Missing local readline development headers, not source failure."
+    }
+  ],
+  "scopeLimits": [
+    "Hosted qualification on the remote repair revision remains separate.",
+    "No additional browser, OS matrix or physical-device result is claimed."
+  ],
+  "currentPublishedHead": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7",
+  "currentPublishedTree": "24ba193d95bb4ca1193e7f12a5dbc3f203dd7c1e",
+  "publicationNote": "A redundant workflow-filter addition was removed by an ordinary follow-up commit; current head has exactly the qualified repair tree. Tests retain their original producing commit identities."
+}

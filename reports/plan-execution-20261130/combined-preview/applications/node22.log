@@ -1,0 +1,362 @@
+TAP version 13
+# Subtest: resource limits bound combined console/callback output and permit fresh recovery
+ok 1 - resource limits bound combined console/callback output and permit fresh recovery
+  ---
+  duration_ms: 72.277355
+  type: 'test'
+  ...
+# Subtest: normal return captures empty output with fixed memory
+ok 2 - normal return captures empty output with fixed memory
+  ---
+  duration_ms: 1.582607
+  type: 'test'
+  ...
+# Subtest: byte views respect their offsets and reusable compiled modules get fresh state
+ok 3 - byte views respect their offsets and reusable compiled modules get fresh state
+  ---
+  duration_ms: 1.961988
+  type: 'test'
+  ...
+# Subtest: concurrent calls isolate input cursors, descriptors and output bytes
+ok 4 - concurrent calls isolate input cursors, descriptors and output bytes
+  ---
+  duration_ms: 1.465936
+  type: 'test'
+  ...
+# Subtest: stdout and stderr preserve binary bytes and scatter/gather order
+ok 5 - stdout and stderr preserve binary bytes and scatter/gather order
+  ---
+  duration_ms: 1.051594
+  type: 'test'
+  ...
+# Subtest: buffered stdin scatters bytes, preserves unused memory, and ends at EOF
+ok 6 - buffered stdin scatters bytes, preserves unused memory, and ends at EOF
+  ---
+  duration_ms: 1.055149
+  type: 'test'
+  ...
+# Subtest: string input uses UTF-8, and omitted input immediately returns EOF
+ok 7 - string input uses UTF-8, and omitted input immediately returns EOF
+  ---
+  duration_ms: 1.017843
+  type: 'test'
+  ...
+# Subtest: source bytes and stdin are copied before asynchronous compilation
+ok 8 - source bytes and stdin are copied before asynchronous compilation
+  ---
+  duration_ms: 0.903805
+  type: 'test'
+  ...
+# Subtest: invalid write vectors and result pointers publish no partial output
+    # Subtest: second payload crosses memory end
+    ok 1 - second payload crosses memory end
+      ---
+      duration_ms: 1.065014
+      type: 'test'
+      ...
+    # Subtest: negative payload address is unsigned wasm32
+    ok 2 - negative payload address is unsigned wasm32
+      ---
+      duration_ms: 2.09174
+      type: 'test'
+      ...
+    # Subtest: payload length wraps the address space
+    ok 3 - payload length wraps the address space
+      ---
+      duration_ms: 0.84632
+      type: 'test'
+      ...
+    # Subtest: truncated vector table
+    ok 4 - truncated vector table
+      ---
+      duration_ms: 0.764229
+      type: 'test'
+      ...
+    # Subtest: negative vector address
+    ok 5 - negative vector address
+      ---
+      duration_ms: 3.685083
+      type: 'test'
+      ...
+    # Subtest: huge vector count
+    ok 6 - huge vector count
+      ---
+      duration_ms: 0.658844
+      type: 'test'
+      ...
+    # Subtest: truncated written result
+    ok 7 - truncated written result
+      ---
+      duration_ms: 0.786041
+      type: 'test'
+      ...
+    1..7
+ok 9 - invalid write vectors and result pointers publish no partial output
+  ---
+  duration_ms: 11.228516
+  type: 'test'
+  ...
+# Subtest: invalid reads leave destination, result and input position untouched
+    # Subtest: invalid second payload
+    ok 1 - invalid second payload
+      ---
+      duration_ms: 0.949092
+      type: 'test'
+      ...
+    # Subtest: invalid result pointer
+    ok 2 - invalid result pointer
+      ---
+      duration_ms: 1.161045
+      type: 'test'
+      ...
+    # Subtest: huge iovec count
+    ok 3 - huge iovec count
+      ---
+      duration_ms: 1.526009
+      type: 'test'
+      ...
+    # Subtest: overflowed payload size
+    ok 4 - overflowed payload size
+      ---
+      duration_ms: 0.888332
+      type: 'test'
+      ...
+    1..4
+ok 10 - invalid reads leave destination, result and input position untouched
+  ---
+  duration_ms: 5.106949
+  type: 'test'
+  ...
+# Subtest: zero-length iovecs and zero-count lists allow a one-past-end address
+ok 11 - zero-length iovecs and zero-count lists allow a one-past-end address
+  ---
+  duration_ms: 3.374174
+  type: 'test'
+  ...
+# Subtest: reads snapshot iovecs before overlapping destination buffers overwrite the table
+ok 12 - reads snapshot iovecs before overlapping destination buffers overwrite the table
+  ---
+  duration_ms: 0.867381
+  type: 'test'
+  ...
+# Subtest: writes capture bytes before an overlapping result pointer changes the payload
+ok 13 - writes capture bytes before an overlapping result pointer changes the payload
+  ---
+  duration_ms: 0.757359
+  type: 'test'
+  ...
+# Subtest: a vector total exceeding u32 fails before allocation, output or input consumption
+ok 14 - a vector total exceeding u32 fails before allocation, output or input consumption
+  ---
+  duration_ms: 26.99434
+  type: 'test'
+  ...
+# Subtest: console descriptors enforce direction, closure and no filesystem
+ok 15 - console descriptors enforce direction, closure and no filesystem
+  ---
+  duration_ms: 75.249064
+  type: 'test'
+  ...
+# Subtest: fdstat reports character devices, descriptor rights and zeroed padding
+ok 16 - fdstat reports character devices, descriptor rights and zeroed padding
+  ---
+  duration_ms: 1.02196
+  type: 'test'
+  ...
+# Subtest: console seeks return explicit errors and preserve the output offset
+ok 17 - console seeks return explicit errors and preserve the output offset
+  ---
+  duration_ms: 1.101127
+  type: 'test'
+  ...
+# Subtest: arguments and environment use UTF-8 byte counts and NUL-terminated guest strings
+ok 18 - arguments and environment use UTF-8 byte counts and NUL-terminated guest strings
+  ---
+  duration_ms: 1.085604
+  type: 'test'
+  ...
+# Subtest: default args and environment are empty, without a synthesized executable name
+ok 19 - default args and environment are empty, without a synthesized executable name
+  ---
+  duration_ms: 0.644932
+  type: 'test'
+  ...
+# Subtest: invalid args/environment output ranges are checked before any guest writes
+ok 20 - invalid args/environment output ranges are checked before any guest writes
+  ---
+  duration_ms: 0.767304
+  type: 'test'
+  ...
+# Subtest: proc_exit returns a status, retains output, and never resumes guest execution
+ok 21 - proc_exit returns a status, retains output, and never resumes guest execution
+  ---
+  duration_ms: 1.31303
+  type: 'test'
+  ...
+# Subtest: WASM traps propagate and a later run remains usable
+ok 22 - WASM traps propagate and a later run remains usable
+  ---
+  duration_ms: 7.420241
+  type: 'test'
+  ...
+# Subtest: Brickwright receives signed arguments and copied UTF-8 strings, preserving a leading BOM
+ok 23 - Brickwright receives signed arguments and copied UTF-8 strings, preserving a leading BOM
+  ---
+  duration_ms: 0.809586
+  type: 'test'
+  ...
+# Subtest: all six value callbacks preserve signed i32 boundary results
+ok 24 - all six value callbacks preserve signed i32 boundary results
+  ---
+  duration_ms: 0.742897
+  type: 'test'
+  ...
+# Subtest: missing required Brickwright callbacks fail before _start side effects
+ok 25 - missing required Brickwright callbacks fail before _start side effects
+  ---
+  duration_ms: 0.858589
+  type: 'test'
+  ...
+# Subtest: malformed guest text fails before the callback sees it
+    # Subtest: outside memory
+    ok 1 - outside memory
+      ---
+      duration_ms: 0.654928
+      type: 'test'
+      ...
+    # Subtest: one-past-end pointer
+    ok 2 - one-past-end pointer
+      ---
+      duration_ms: 1.274593
+      type: 'test'
+      ...
+    # Subtest: unterminated tail
+    ok 3 - unterminated tail
+      ---
+      duration_ms: 0.671031
+      type: 'test'
+      ...
+    # Subtest: invalid UTF-8
+    ok 4 - invalid UTF-8
+      ---
+      duration_ms: 0.620046
+      type: 'test'
+      ...
+    1..4
+ok 26 - malformed guest text fails before the callback sees it
+  ---
+  duration_ms: 4.041509
+  type: 'test'
+  ...
+# Subtest: host callback exceptions retain identity and are not guest exit statuses
+ok 27 - host callback exceptions retain identity and are not guest exit statuses
+  ---
+  duration_ms: 1.391185
+  type: 'test'
+  ...
+# Subtest: asynchronous callbacks fail explicitly, including void callbacks
+ok 28 - asynchronous callbacks fail explicitly, including void callbacks
+  ---
+  duration_ms: 2.251515
+  type: 'test'
+  ...
+# Subtest: value callbacks reject implicit JS coercion and out-of-range integers
+ok 29 - value callbacks reject implicit JS coercion and out-of-range integers
+  ---
+  duration_ms: 3.831951
+  type: 'test'
+  ...
+# Subtest: unsupported namespaces, WASI calls and Brickwright calls are rejected
+ok 30 - unsupported namespaces, WASI calls and Brickwright calls are rejected
+  ---
+  duration_ms: 2.046263
+  type: 'test'
+  ...
+# Subtest: commands must export memory and _start, and invalid WASM stays an error
+ok 31 - commands must export memory and _start, and invalid WASM stays an error
+  ---
+  duration_ms: 1.715774
+  type: 'test'
+  ...
+# Subtest: import callbacks cannot run from an automatic WASM start section
+ok 32 - import callbacks cannot run from an automatic WASM start section
+  ---
+  duration_ms: 1.020758
+  type: 'test'
+  ...
+# Subtest: invalid host arguments cannot be encoded as accidental guest input
+ok 33 - invalid host arguments cannot be encoded as accidental guest input
+  ---
+  duration_ms: 0.517564
+  type: 'test'
+  ...
+# Subtest: owned workers bound output, deadlines and cancellation with fresh recovery
+ok 34 - owned workers bound output, deadlines and cancellation with fresh recovery
+  ---
+  duration_ms: 1583.787105
+  type: 'test'
+  ...
+# Subtest: worker transport failures and traps reject without leaking state
+ok 35 - worker transport failures and traps reject without leaking state
+  ---
+  duration_ms: 131.047797
+  type: 'test'
+  ...
+# Subtest: cancellation and replacement suppress results while Node termination is pending
+    # Subtest: cancel
+    ok 1 - cancel
+      ---
+      duration_ms: 1.208611
+      type: 'test'
+      ...
+    # Subtest: abort
+    ok 2 - abort
+      ---
+      duration_ms: 0.437624
+      type: 'test'
+      ...
+    # Subtest: dispose
+    ok 3 - dispose
+      ---
+      duration_ms: 0.356426
+      type: 'test'
+      ...
+    # Subtest: replace
+    ok 4 - replace
+      ---
+      duration_ms: 1.009573
+      type: 'test'
+      ...
+    1..4
+ok 36 - cancellation and replacement suppress results while Node termination is pending
+  ---
+  duration_ms: 4.189942
+  type: 'test'
+  ...
+# Subtest: managed workers snapshot shared source and stdin before asynchronous startup
+ok 37 - managed workers snapshot shared source and stdin before asynchronous startup
+  ---
+  duration_ms: 41.261608
+  type: 'test'
+  ...
+# Subtest: Node worker executes both genuine Cowgol applications with fresh instances
+ok 38 - Node worker executes both genuine Cowgol applications with fresh instances
+  ---
+  duration_ms: 44.090777
+  type: 'test'
+  ...
+# Subtest: an executing infinite WASM worker can be terminated while the parent stays responsive
+ok 39 - an executing infinite WASM worker can be terminated while the parent stays responsive
+  ---
+  duration_ms: 153.738192
+  type: 'test'
+  ...
+1..39
+# tests 58
+# suites 0
+# pass 58
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2014.838854

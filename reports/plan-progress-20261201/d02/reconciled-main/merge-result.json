@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "commit": "cbbcc1440f24f3ab9435addd2ede32faa399d5fc",
+  "tree": "e1defe68d78f3492bb602d6fec4a05a2de9e3ce1",
+  "parents": [
+    "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7",
+    "f765aee981d6387f9e6e79b0149f9354ba87bd84"
+  ],
+  "clean": true,
+  "conflicts": [
+    "scripts/build-cpm-wasm-tools.py::source_files"
+  ],
+  "resolution": "Retain COMPONENTS.source_names(ROOT), which explicitly retains native_targets.py and all D03 original-source inventory inputs.",
+  "identicalTreeToPreparedPrerequisite": "7df46b752aa7d076a6f50c019358a459b57c63fd",
+  "sourceChangesBeyondMerge": false,
+  "rawEvidenceBytesPreserved": true
+}

@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "1884747ab568a95cf70b5c72bd9e8243555ca9e6",
+  "sourceTree": "24ba193d95bb4ca1193e7f12a5dbc3f203dd7c1e",
+  "sourceDirty": false,
+  "checks": {
+    "dos": {
+      "passed": true,
+      "initiallyOmittedDirectories": [
+        "third_party/amigacpm",
+        "third_party/apout",
+        "third_party/emu2",
+        "third_party/lib6502",
+        "third_party/musashi",
+        "third_party/rc2014emu",
+        "third_party/z80ex",
+        "third_party/zmac",
+        "tools/amigacpmemu",
+        "tools/ataritosemu",
+        "tools/cpmemu",
+        "tools/fuzix6303emu",
+        "tools/lx68kemu",
+        "tools/obpemu",
+        "tools/tubeemu"
+      ],
+      "artifactSha256": {
+        "argv": "64843ba6d5c19f6372fe0288523f7a15f1dfa38c65249c8fcff7cbaf323b479a",
+        "file": "86952fb1f6a336215f5fab478ea8457c5ddc5759409eca8f156fd2f1b4d041ef",
+        "filetester": "cfad6758a70b67c6ad2ee70df0738ef378e4ce119224df522fc9653738f4968d",
+        "helloworld": "f9d3d77f5965dde196f96e8bd18c568dbbfd75ecd01611323b01a20bfaa5dd41",
+        "icando": "48f23f6a9e61cdd93775ef515e5f5cdba6b2fbd143959a571c47472c412432f4",
+        "mandel": "5282e650547cc469e530a6b60cafd0c4896a7c74e9a1bafb77eac6b1c35b940e"
+      },
+      "referenceFixtureExecutions": {
+        "msdos": 46
+      },
+      "missingLinkerAndExecutorRejected": true,
+      "previousArtifactsPreserved": true
+    },
+    "declarations": {
+      "passed": true,
+      "nativeProfiles": [
+        "amigacpm",
+        "ataritos",
+        "bbct",
+        "bbct6502",
+        "bbctiny",
+        "bk10dx",
+        "fuzix6303",
+        "lx386",
+        "lx68k",
+        "lxppc",
+        "lxthumb2",
+        "msdos",
+        "ncpm",
+        "ncpmz",
+        "nncgen",
+        "unixv7"
+      ],
+      "missingSelectedCommandRejected": true
+    },
+    "pdp11": {
+      "passed": true,
+      "omittedDirectories": [
+        "third_party/amigacpm",
+        "third_party/djlink",
+        "third_party/emu2",
+        "third_party/lib6502",
+        "third_party/musashi",
+        "third_party/rc2014emu",
+        "third_party/z80ex",
+        "third_party/zmac",
+        "tools/amigacpmemu",
+        "tools/ataritosemu",
+        "tools/cpmemu",
+        "tools/fuzix6303emu",
+        "tools/lx68kemu",
+        "tools/obpemu",
+        "tools/tubeemu"
+      ],
+      "artifactSha256": {
+        "unixv7": {
+          "argv": "7c499ac2661ac35dccc5141d52036c9b6e23533482cd6a644c0e7f4c097793ae",
+          "file": "04171b55c85eecdde00dfa50b301606e92edc04eb6cfd18b8474804ec0499831",
+          "filetester": "26cac48fe7da3697fb632302efe354f1ca0c2a118a72464e7fe0b61e80268c45",
+          "helloworld": "9e0206fdee77966b38b7b0d6a1fdce80d0d175d2257170ad2891705a8dfd2ac0",
+          "icando": "c5494d804dc9d811652988d6f168075bc3c398c43ad21e71a2141c5c86a405c5",
+          "mandel": "1bb9189bcac9e3a7a85a176c02d88b8aa49063f834c8c2be303863551243c461"
+        },
+        "bk10dx": {
+          "argv": "a5a03091e3981060283f71226e73dd9c88c093eae27df69c61120964e6f67f1d",
+          "file": "9dd7aaf14ada82c94c0d3e117f20eff6afd9acafb1060c631002337aff26b617",
+          "filetester": "b52fa5742c9a919828ec661e6052a8a76fde05c679ec15f4694ae01278ab5cca",
+          "helloworld": "e0542820f4389fd618d988cfeb9990205cabc8bcc79ce74b79577e46e15108a2",
+          "icando": "0ef3f86a264333371613e682cd268d7f547794e90f7189338842dd7cd43d7f19",
+          "mandel": "71d2e3a51f9d1dbb56a6f5b590f6f23eb47f59dec87127be490743536f0ddab8"
+        }
+      },
+      "referenceFixtureExecutions": {
+        "unixv7": 46
+      },
+      "bk10dxScope": "build-only",
+      "unknownMixedAndMissingFullProfilesRejected": true,
+      "previousArtifactsPreserved": true
+    },
+    "hostCompilerOverride": {
+      "passed": true,
+      "omittedDirectories": [
+        "third_party/amigacpm",
+        "third_party/apout",
+        "third_party/djlink",
+        "third_party/emu2",
+        "third_party/lib6502",
+        "third_party/musashi",
+        "third_party/rc2014emu",
+        "third_party/z80ex",
+        "third_party/zmac",
+        "tools/amigacpmemu",
+        "tools/ataritosemu",
+        "tools/cpmemu",
+        "tools/fuzix6303emu",
+        "tools/lx68kemu",
+        "tools/obpemu",
+        "tools/tubeemu"
+      ],
+      "artifactSha256": {
+        "argv": "b2e9abb0a2ed76c8753729b3421d417f2ad2ca97008f72777fb4e8bd77b25327",
+        "file": "b7768eb4aec61ea6680f361c41dcd8c01b2faf1ff1d23e4ff521a72350be6fac",
+        "filetester": "af8c94b9cac0a3dbf3279fc8a69417d6892610dedf86a8e5dade7493a79316ae",
+        "helloworld": "f7be2833798f13239fc2e51958cb54e09037b8a548aa613034ebb23514a9e706",
+        "icando": "1a11486a9ce4c80ebb405d2b900e9251d595c4416adc655607bb16c86750adf0",
+        "mandel": "9a8d60eee82af298cc3d398a05eaf2fd2a6e6d0f795964dfd44ae1f3f5cea2ad"
+      },
+      "CC": "cc",
+      "gccAvailableOnPath": false,
+      "expectedOutput": "Hello, world!\n",
+      "sameSizeTimestampPreservedToolchainEditRejected": true,
+      "previousArtifactsPreserved": true,
+      "restoredSourceRecovered": true
+    }
+  }
+}

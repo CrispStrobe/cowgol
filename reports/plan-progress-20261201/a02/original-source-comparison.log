@@ -1,0 +1,319 @@
+{
+  "schemaVersion": 1,
+  "scope": "byte-identical independent original-source builds",
+  "sourceCommit": "cc456c928877844dd250482ab9077f41b03e1698",
+  "compilerVersion": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.64 (a1fe3902bf73a3802eae0357d273d0e37ea79898)",
+  "comparedBuilds": 2,
+  "sourceInputs": 795,
+  "generatedInputs": [
+    {
+      "path": "COPYING",
+      "size": 1301,
+      "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+    },
+    {
+      "path": "COPYING.bison",
+      "size": 38166,
+      "sha256": "d9d0d1270a8c018dab0c2f5085a57727d70442805519bf57cb738c1559e47746"
+    },
+    {
+      "path": "COPYING.brickwright",
+      "size": 1698,
+      "sha256": "35f59742bfd31757a93484a451a1a6594f33b5bbd159024710023ed80e75c77e"
+    },
+    {
+      "path": "COPYING.compiler-rt",
+      "size": 16708,
+      "sha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d"
+    },
+    {
+      "path": "COPYING.emscripten",
+      "size": 5093,
+      "sha256": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86"
+    },
+    {
+      "path": "COPYING.libcxx",
+      "size": 16703,
+      "sha256": "539dd7aed86e8a4f12cbdd0e6c50c189c7d74847e4fecc64ce2c6ee3a01da38b"
+    },
+    {
+      "path": "COPYING.libcxxabi",
+      "size": 16706,
+      "sha256": "e2b35be49f7284a45b7baca8fc7b3ab7440e7902392b2528a457816b5bb2a15c"
+    },
+    {
+      "path": "COPYING.musl",
+      "size": 6204,
+      "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af"
+    },
+    {
+      "path": "COPYING.zmac",
+      "size": 3474,
+      "sha256": "cca74d13baef37e94533c23dbd973f41f5ca52e6b422fc1f7ede7a7012d098ad"
+    },
+    {
+      "path": "COPYING.zmac-CC0",
+      "size": 7048,
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "path": "NOTICE.zmac",
+      "size": 4926,
+      "sha256": "fe80135ae50786dfc0ede9f98588e7d4c70ac294dac3fa4c90712c7933ed0e71"
+    },
+    {
+      "path": "board-host.mjs",
+      "size": 14925,
+      "sha256": "370bd1f712225e9746e1b637a3510e0af5196bd46b4489430c4fce51e1eb5b12"
+    },
+    {
+      "path": "build.json",
+      "size": 856,
+      "sha256": "3777936a9db68b3209a7d72ef7983ee50e0bda8d6edff471db4f2aa177f6f6d3"
+    },
+    {
+      "path": "cowasm-8080.c",
+      "size": 285123,
+      "sha256": "db8ea9984654d90e5e9989b9d66206da24b57485798303535675c1c997fe5d3b"
+    },
+    {
+      "path": "cowbe-8080.c",
+      "size": 527056,
+      "sha256": "2275d423af81d698a472d9c22de93abcd6a2630e13682992ad5a8e57033dea73"
+    },
+    {
+      "path": "cowbe-z80.c",
+      "size": 627078,
+      "sha256": "9366f3ef05905b6693e810ac4042964d9876af1bfd7ddc4697a34bfb0be2065f"
+    },
+    {
+      "path": "cowfe-16bit.c",
+      "size": 754943,
+      "sha256": "59ce94178004bcb8c5ee428cae8f21ba879d84687117acb20e91fcef1b36c8ec"
+    },
+    {
+      "path": "cowgol-cpm.mjs",
+      "size": 23838,
+      "sha256": "df758d497aedc3da957add1fff2f2bb4911fab7342435cd526fc92da76fe52da"
+    },
+    {
+      "path": "cowgol.h",
+      "size": 2337,
+      "sha256": "eabb40181fdccbb3bb66218671b64dd5c64c3de8105005cca1143e0398e3423b"
+    },
+    {
+      "path": "cowlink-ncpm.c",
+      "size": 166692,
+      "sha256": "62f1df23672dd22611715ea96ec00036f8b88952d425cd5909303314666d79c6"
+    },
+    {
+      "path": "cowlink-ncpmz.c",
+      "size": 166687,
+      "sha256": "5ff8fac3a2c1221b64607a48b27a68563de3d48d2732be9a07667709e35cc11e"
+    },
+    {
+      "path": "mio.c",
+      "size": 2548,
+      "sha256": "840e20a18572b33e1c7f16ac208b710ce4bed28f45119c75da3a7933f153fd0e"
+    },
+    {
+      "path": "mio.h",
+      "size": 448,
+      "sha256": "fcb4bdad21fa21c61dd2d24466c740676448885308d923a3b317c8919b353319"
+    },
+    {
+      "path": "parser.c",
+      "size": 402297,
+      "sha256": "e7f728593034bae78a18b641ea5d09683d17edc92e9080b9057ca2374b46207f"
+    },
+    {
+      "path": "parser.h",
+      "size": 10108,
+      "sha256": "5aec91db57484cc944f974a0a6704c6e7c08a00ae2f9305ab9eb99fd501c3b52"
+    },
+    {
+      "path": "rebuild.py",
+      "size": 3881,
+      "sha256": "3e5ff21ee11751985243c3801ae82051effc59b4d3eb7d44dcd0534686eb9095"
+    },
+    {
+      "path": "runtime.json",
+      "size": 69910,
+      "sha256": "a343025cb23019ba30c9809e86d983ed4c018ee9549b0baf316ada0774e59032"
+    },
+    {
+      "path": "zi80dis.cpp",
+      "size": 55022,
+      "sha256": "f873b9e29759b894c89f9f9247598ad24b2b728eb62d0b809ef62b51a1a5eb6b"
+    },
+    {
+      "path": "zi80dis.h",
+      "size": 3116,
+      "sha256": "0bae061591d7834ffe73d38d553e7b80283f0761f9323ec46be8436d50e96578"
+    }
+  ],
+  "runtimeObjects": [
+    {
+      "path": "/cowgol/rt/cpm/cowgol.coo",
+      "size": 15692,
+      "sha256": "9a399442cb2c81fe69364464bb6c1a2daea6061484a54c607292e6b3d71cfc65"
+    },
+    {
+      "path": "/cowgol/rt/cpmz/cowgol.coo",
+      "size": 8406,
+      "sha256": "f875590c436c6f6897ea1d2aade261a11831074f865a3042acb85b5084c9f85e"
+    }
+  ],
+  "files": [
+    {
+      "path": "COPYING",
+      "size": 1301,
+      "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+    },
+    {
+      "path": "COPYING.bison",
+      "size": 38166,
+      "sha256": "d9d0d1270a8c018dab0c2f5085a57727d70442805519bf57cb738c1559e47746"
+    },
+    {
+      "path": "COPYING.brickwright",
+      "size": 1698,
+      "sha256": "35f59742bfd31757a93484a451a1a6594f33b5bbd159024710023ed80e75c77e"
+    },
+    {
+      "path": "COPYING.compiler-rt",
+      "size": 16708,
+      "sha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d"
+    },
+    {
+      "path": "COPYING.emscripten",
+      "size": 5093,
+      "sha256": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86"
+    },
+    {
+      "path": "COPYING.libcxx",
+      "size": 16703,
+      "sha256": "539dd7aed86e8a4f12cbdd0e6c50c189c7d74847e4fecc64ce2c6ee3a01da38b"
+    },
+    {
+      "path": "COPYING.libcxxabi",
+      "size": 16706,
+      "sha256": "e2b35be49f7284a45b7baca8fc7b3ab7440e7902392b2528a457816b5bb2a15c"
+    },
+    {
+      "path": "COPYING.musl",
+      "size": 6204,
+      "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af"
+    },
+    {
+      "path": "COPYING.zmac",
+      "size": 3474,
+      "sha256": "cca74d13baef37e94533c23dbd973f41f5ca52e6b422fc1f7ede7a7012d098ad"
+    },
+    {
+      "path": "COPYING.zmac-CC0",
+      "size": 7048,
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "path": "NOTICE.zmac",
+      "size": 4926,
+      "sha256": "fe80135ae50786dfc0ede9f98588e7d4c70ac294dac3fa4c90712c7933ed0e71"
+    },
+    {
+      "path": "board-host.mjs",
+      "size": 14925,
+      "sha256": "370bd1f712225e9746e1b637a3510e0af5196bd46b4489430c4fce51e1eb5b12"
+    },
+    {
+      "path": "cowasm-8080.mjs",
+      "size": 60917,
+      "sha256": "02d8cb665e8d753477f9882c542b919de416ce6cd1c787949893fef6bff3ca53"
+    },
+    {
+      "path": "cowasm-8080.wasm",
+      "size": 52212,
+      "sha256": "1793b1c75cd68fe3cbf2e7438b1ad8a500936205cf44d12ea13ca9949f712992"
+    },
+    {
+      "path": "cowbe-8080.mjs",
+      "size": 60915,
+      "sha256": "cc9242effb89d6402cd2fcefab9ecba8773c54762f0acb4ae602c37fe09f777a"
+    },
+    {
+      "path": "cowbe-8080.wasm",
+      "size": 103409,
+      "sha256": "a3302d243013bfab28fba88397ebafa15e3b394c68a1adf024d804e1dca81a10"
+    },
+    {
+      "path": "cowbe-z80.mjs",
+      "size": 60913,
+      "sha256": "043d1e2354dc688e8d85ab5182dcb5ff645b103b08911c1149a4791b2733da51"
+    },
+    {
+      "path": "cowbe-z80.wasm",
+      "size": 119818,
+      "sha256": "4b274df0d1fb103cd443c2c469bf9fa6894dd9d6189de6c96d86b3d6b52ebe57"
+    },
+    {
+      "path": "cowfe-16bit.mjs",
+      "size": 60917,
+      "sha256": "dddd863b54538849d8a3451106e325a8afaed0d6042621fa5780fc586949dc40"
+    },
+    {
+      "path": "cowfe-16bit.wasm",
+      "size": 130568,
+      "sha256": "e34a4600425060516276a3e7cabf449159606fb560f242f96611a2f8ff6ccd99"
+    },
+    {
+      "path": "cowgol-cpm.mjs",
+      "size": 23838,
+      "sha256": "df758d497aedc3da957add1fff2f2bb4911fab7342435cd526fc92da76fe52da"
+    },
+    {
+      "path": "cowlink-ncpm.mjs",
+      "size": 60919,
+      "sha256": "952b69257ddc7775efbb6fdf2c0e29c5c59d7bf6e7c3edf2e5be9fd349414a7b"
+    },
+    {
+      "path": "cowlink-ncpm.wasm",
+      "size": 32969,
+      "sha256": "6180def5f823904de82af160bbf1979a2b13f9470700f9fdf3db3cbfb41477ec"
+    },
+    {
+      "path": "cowlink-ncpmz.mjs",
+      "size": 60921,
+      "sha256": "15736af92abf4c530f8a76a8118ff8cec3d4ac1df2fa18ed68920e04071cd0d7"
+    },
+    {
+      "path": "cowlink-ncpmz.wasm",
+      "size": 32969,
+      "sha256": "ba57ce2a79f251dfdf7c9629b1492c9b7f85626cf131fdbd67434d41afa1e83d"
+    },
+    {
+      "path": "manifest.json",
+      "size": 190992,
+      "sha256": "d3fe952cbef276d8a373b8873425bf9b43481539fe93c352f816c3dad431da24"
+    },
+    {
+      "path": "runtime.json",
+      "size": 69910,
+      "sha256": "a343025cb23019ba30c9809e86d983ed4c018ee9549b0baf316ada0774e59032"
+    },
+    {
+      "path": "sources.tar.gz",
+      "size": 567477,
+      "sha256": "e0fb6343cbb2bc4628c15f04a1314017189941b89cd2ffdedd83565276c80e78"
+    },
+    {
+      "path": "zmac.mjs",
+      "size": 66681,
+      "sha256": "d73bb84578f4d2e79f80e6898ef9ec02af68961faa4576c5cbb0eb58bb6a287e"
+    },
+    {
+      "path": "zmac.wasm",
+      "size": 161016,
+      "sha256": "20ce76255ce66c67ccd62412443caa34e348761751d6fd639c63836359236e62"
+    }
+  ]
+}

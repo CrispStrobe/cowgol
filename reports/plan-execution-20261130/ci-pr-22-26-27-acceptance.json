@@ -1,0 +1,559 @@
+{
+  "observedAt": "2026-11-30T21:23:34Z",
+  "policy": "Exact inspected heads; require substantive selected job success, not workflow aggregate/skipped/cancelled/queued states. Plans must materialize every catalog-derived job. No claim these are repository branch-protection rules.",
+  "scopes": [
+    {
+      "pr": 22,
+      "head": "9406e0ad198dbc585798a8fdeb09decac880dcf5",
+      "workflow": ".github/workflows/ccpp.yml",
+      "selectedRunId": 46511292085,
+      "selectedRunAttempt": 1,
+      "requiredJobs": [
+        "build-linux"
+      ],
+      "observedJobs": [
+        {
+          "id": 142174995072,
+          "name": "build-linux",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "pr": 22,
+      "head": "9406e0ad198dbc585798a8fdeb09decac880dcf5",
+      "workflow": ".github/workflows/brickwright.yml",
+      "selectedRunId": 46511291916,
+      "selectedRunAttempt": 1,
+      "requiredJobs": [
+        "cgen-host"
+      ],
+      "observedJobs": [
+        {
+          "id": 142174997558,
+          "name": "cgen-host",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 142174999758,
+          "name": "eater6502-rom",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 142175000082,
+          "name": "avr-profiles",
+          "status": "completed",
+          "conclusion": "skipped"
+        }
+      ]
+    },
+    {
+      "pr": 22,
+      "head": "9406e0ad198dbc585798a8fdeb09decac880dcf5",
+      "workflow": ".github/workflows/wasm-cpm-board.yml",
+      "selectedRunId": 46511291751,
+      "selectedRunAttempt": 1,
+      "requiredJobs": [
+        "Fresh compiler build and native COM comparison",
+        "Node 22 / ubuntu-24.04",
+        "Node 22 / windows-latest",
+        "Node 22 / macos-15-intel",
+        "Browser page and worker / chromium",
+        "Browser page and worker / firefox",
+        "Browser page and worker / webkit"
+      ],
+      "observedJobs": [
+        {
+          "id": 142174995488,
+          "name": "Fresh compiler build and native COM comparison",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 142180670302,
+          "name": "Node 22 / macos-15-intel",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 142180670370,
+          "name": "Browser page and worker / firefox",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 142180670389,
+          "name": "Node 22 / windows-latest",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 142180670445,
+          "name": "Browser page and worker / webkit",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 142180670464,
+          "name": "Node 22 / ubuntu-24.04",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 142180670537,
+          "name": "Browser page and worker / chromium",
+          "status": "queued",
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "pr": 26,
+      "head": "4dfcda1a9ca6c55f0df73126dd1214f5cc635dea",
+      "workflow": ".github/workflows/core-build.yml",
+      "selectedRunId": 46512233996,
+      "selectedRunAttempt": 1,
+      "requiredJobs": [
+        "isolated-core"
+      ],
+      "observedJobs": [
+        {
+          "id": 142178329007,
+          "name": "isolated-core",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "pr": 26,
+      "head": "4dfcda1a9ca6c55f0df73126dd1214f5cc635dea",
+      "workflow": ".github/workflows/ccpp.yml",
+      "selectedRunId": 46515344208,
+      "selectedRunAttempt": 1,
+      "requiredJobs": [
+        "build-linux"
+      ],
+      "observedJobs": [
+        {
+          "id": 142189306778,
+          "name": "build-linux",
+          "status": "queued",
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "pr": 26,
+      "head": "4dfcda1a9ca6c55f0df73126dd1214f5cc635dea",
+      "workflow": ".github/workflows/brickwright.yml",
+      "selectedRunId": 46515344058,
+      "selectedRunAttempt": 1,
+      "requiredJobs": [
+        "cgen-host",
+        "eater6502-rom",
+        "avr-profiles"
+      ],
+      "observedJobs": [
+        {
+          "id": 142189312620,
+          "name": "cgen-host",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 142189313025,
+          "name": "eater6502-rom",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 142189313026,
+          "name": "avr-profiles",
+          "status": "queued",
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "pr": 26,
+      "head": "4dfcda1a9ca6c55f0df73126dd1214f5cc635dea",
+      "workflow": ".github/workflows/brickwright-wasm.yml",
+      "selectedRunId": 46515344118,
+      "selectedRunAttempt": 1,
+      "requiredJobs": [
+        "wasm32",
+        "compiler-tools"
+      ],
+      "observedJobs": [
+        {
+          "id": 142189312384,
+          "name": "wasm32",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 142189312874,
+          "name": "compiler-tools",
+          "status": "queued",
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "pr": 26,
+      "head": "4dfcda1a9ca6c55f0df73126dd1214f5cc635dea",
+      "workflow": ".github/workflows/brickwright-embedded.yml",
+      "selectedRunId": 46515343976,
+      "selectedRunAttempt": 1,
+      "requiredJobs": [
+        "plan",
+        "firmware / microbit-v2",
+        "firmware / esp8266",
+        "firmware / stm32",
+        "firmware / pybadge",
+        "firmware / esp32",
+        "firmware / esp32-c3",
+        "firmware / esp32-s3"
+      ],
+      "observedJobs": [
+        {
+          "id": 142189314592,
+          "name": "plan",
+          "status": "queued",
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "pr": 26,
+      "head": "4dfcda1a9ca6c55f0df73126dd1214f5cc635dea",
+      "workflow": ".github/workflows/brickwright-rp2040.yml",
+      "selectedRunId": 46515344173,
+      "selectedRunAttempt": 1,
+      "requiredJobs": [
+        "rp2040-sram"
+      ],
+      "observedJobs": [
+        {
+          "id": 142189312512,
+          "name": "rp2040-sram",
+          "status": "queued",
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "pr": 26,
+      "head": "4dfcda1a9ca6c55f0df73126dd1214f5cc635dea",
+      "workflow": ".github/workflows/brickwright-8051.yml",
+      "selectedRunId": 46515344110,
+      "selectedRunAttempt": 1,
+      "requiredJobs": [
+        "stc89c52rc"
+      ],
+      "observedJobs": [
+        {
+          "id": 142189313830,
+          "name": "stc89c52rc",
+          "status": "queued",
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "pr": 26,
+      "head": "4dfcda1a9ca6c55f0df73126dd1214f5cc635dea",
+      "workflow": ".github/workflows/brickwright-retro.yml",
+      "selectedRunId": 46515344223,
+      "selectedRunAttempt": 1,
+      "requiredJobs": [
+        "retro / cpm8080",
+        "retro / cpmz80",
+        "retro / msdos"
+      ],
+      "observedJobs": [
+        {
+          "id": 142189315956,
+          "name": "retro / cpm8080",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 142189316517,
+          "name": "retro / cpmz80",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 142189316562,
+          "name": "retro / msdos",
+          "status": "queued",
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "pr": 26,
+      "head": "4dfcda1a9ca6c55f0df73126dd1214f5cc635dea",
+      "workflow": ".github/workflows/brickwright-riscv.yml",
+      "selectedRunId": 46515344087,
+      "selectedRunAttempt": 1,
+      "requiredJobs": [
+        "riscv32-console"
+      ],
+      "observedJobs": [
+        {
+          "id": 142189313234,
+          "name": "riscv32-console",
+          "status": "queued",
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "pr": 26,
+      "head": "4dfcda1a9ca6c55f0df73126dd1214f5cc635dea",
+      "workflow": ".github/workflows/brickwright-targets.yml",
+      "selectedRunId": 46515344100,
+      "selectedRunAttempt": 1,
+      "requiredJobs": [
+        "plan",
+        "artifact / cgen-host",
+        "artifact / cgen-console",
+        "artifact / arduino-uno",
+        "artifact / arduino-nano",
+        "artifact / atmega168p",
+        "artifact / eater6502",
+        "artifact / arduino-mega"
+      ],
+      "observedJobs": [
+        {
+          "id": 142189314203,
+          "name": "plan",
+          "status": "queued",
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "pr": 26,
+      "head": "4dfcda1a9ca6c55f0df73126dd1214f5cc635dea",
+      "workflow": ".github/workflows/wasm-application-host.yml",
+      "selectedRunId": 46512234091,
+      "selectedRunAttempt": 1,
+      "requiredJobs": [
+        "Fresh application bundles with pinned Emscripten",
+        "Node 22 on ubuntu-24.04",
+        "Node 22 on windows-latest",
+        "Node 22 on macos-15-intel",
+        "Browser and worker on chromium",
+        "Browser and worker on firefox",
+        "Browser and worker on webkit"
+      ],
+      "observedJobs": [
+        {
+          "id": 142178326218,
+          "name": "Browser and worker on chromium",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 142178326662,
+          "name": "Node 22 on ubuntu-24.04",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 142178326794,
+          "name": "Browser and worker on webkit",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 142178326864,
+          "name": "Browser and worker on firefox",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 142178326927,
+          "name": "Node 22 on macos-15-intel",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 142178327031,
+          "name": "Fresh application bundles with pinned Emscripten",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 142178327277,
+          "name": "Node 22 on windows-latest",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "pr": 26,
+      "head": "4dfcda1a9ca6c55f0df73126dd1214f5cc635dea",
+      "workflow": ".github/workflows/wasm-cpm-board.yml",
+      "selectedRunId": 46512233791,
+      "selectedRunAttempt": 1,
+      "requiredJobs": [
+        "Fresh compiler build and native COM comparison",
+        "Node 22 / ubuntu-24.04",
+        "Node 22 / windows-latest",
+        "Node 22 / macos-15-intel",
+        "Browser page and worker / chromium",
+        "Browser page and worker / firefox",
+        "Browser page and worker / webkit"
+      ],
+      "observedJobs": [
+        {
+          "id": 142178327207,
+          "name": "Fresh compiler build and native COM comparison",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 142183561070,
+          "name": "Node 22 / windows-latest",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 142183561089,
+          "name": "Browser page and worker / webkit",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 142183561095,
+          "name": "Node 22 / macos-15-intel",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 142183561112,
+          "name": "Browser page and worker / chromium",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 142183561156,
+          "name": "Browser page and worker / firefox",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 142183561227,
+          "name": "Node 22 / ubuntu-24.04",
+          "status": "queued",
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "pr": 27,
+      "head": "35d149d94330c54f482ef4ed02e76b2420088c2a",
+      "workflow": ".github/workflows/ccpp.yml",
+      "selectedRunId": 46516132795,
+      "selectedRunAttempt": 1,
+      "requiredJobs": [
+        "build-linux"
+      ],
+      "observedJobs": [
+        {
+          "id": 142192123545,
+          "name": "build-linux",
+          "status": "queued",
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "pr": 27,
+      "head": "35d149d94330c54f482ef4ed02e76b2420088c2a",
+      "workflow": ".github/workflows/brickwright.yml",
+      "selectedRunId": 46516132826,
+      "selectedRunAttempt": 1,
+      "requiredJobs": [
+        "cgen-host"
+      ],
+      "observedJobs": [
+        {
+          "id": 142192121658,
+          "name": "cgen-host",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 142192124372,
+          "name": "eater6502-rom",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 142192223261,
+          "name": "avr-profiles",
+          "status": "completed",
+          "conclusion": "skipped"
+        }
+      ]
+    },
+    {
+      "pr": 27,
+      "head": "35d149d94330c54f482ef4ed02e76b2420088c2a",
+      "workflow": ".github/workflows/wasm-cpm-board.yml",
+      "selectedRunId": 46515980595,
+      "selectedRunAttempt": 1,
+      "requiredJobs": [
+        "Fresh compiler build and native COM comparison",
+        "Node 22 / ubuntu-24.04",
+        "Node 22 / windows-latest",
+        "Node 22 / macos-15-intel",
+        "Browser page and worker / chromium",
+        "Browser page and worker / firefox",
+        "Browser page and worker / webkit"
+      ],
+      "observedJobs": [
+        {
+          "id": 142191564818,
+          "name": "Fresh compiler build and native COM comparison",
+          "status": "queued",
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "pr": 27,
+      "head": "35d149d94330c54f482ef4ed02e76b2420088c2a",
+      "workflow": ".github/workflows/cpmemu-wasm.yml",
+      "selectedRunId": 46515980754,
+      "selectedRunAttempt": 1,
+      "requiredJobs": [
+        "Fresh SDK build and native comparison",
+        "Node 22 / ubuntu-24.04",
+        "Node 22 / windows-latest",
+        "Node 22 / macos-15-intel",
+        "Page and worker / chromium",
+        "Page and worker / firefox",
+        "Page and worker / webkit"
+      ],
+      "observedJobs": [
+        {
+          "id": 142191566761,
+          "name": "Fresh SDK build and native comparison",
+          "status": "queued",
+          "conclusion": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+test_directory_conflict_preserves_whole_previous_package (__main__.CompilerPublicationTests.test_directory_conflict_preserves_whole_previous_package) ... ok
+test_hardlinked_output_cannot_overwrite_source (__main__.CompilerPublicationTests.test_hardlinked_output_cannot_overwrite_source) ... ok
+test_invalid_memory_bounds_reject_before_publication (__main__.CompilerPublicationTests.test_invalid_memory_bounds_reject_before_publication) ... ok
+test_package_cannot_overwrite_source_adapter (__main__.CompilerPublicationTests.test_package_cannot_overwrite_source_adapter) ... ok
+test_partial_emcc_failure_preserves_previous_package (__main__.CompilerPublicationTests.test_partial_emcc_failure_preserves_previous_package) ... ok
+test_source_snapshot_retains_the_build_profile_input_closure (__main__.CompilerPublicationTests.test_source_snapshot_retains_the_build_profile_input_closure) ... ok
+test_stale_extra_file_is_rejected_without_removing_it (__main__.CompilerPublicationTests.test_stale_extra_file_is_rejected_without_removing_it) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 4.014s
+
+OK

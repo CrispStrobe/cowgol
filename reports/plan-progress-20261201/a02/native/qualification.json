@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "scope": "A02 source-bound native assembler and native selected/core/retro qualification",
+  "sourceCommit": "cc456c928877844dd250482ab9077f41b03e1698",
+  "sourceTree": "5c0e5e0649e94d3c5444955d82c4d639eb6112b0",
+  "sourceDirty": false,
+  "environment": {
+    "python": "3.12.14",
+    "node": "v24.22.3",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "bwBoardCommit": "7ae919fdd9c88901617d0379bb537152154868de"
+  },
+  "checks": {
+    "ownedAssembler": {
+      "passed": true,
+      "tests": 33,
+      "command": [
+        "python3",
+        "tests/test_cowasm8080.py",
+        "-v"
+      ],
+      "log": "assembler.log"
+    },
+    "coreIsolation": {
+      "passed": true,
+      "tests": 2,
+      "hostFixtureExecutions": 46,
+      "bootstrapFixedPoint": true,
+      "publishedBootstrapOutput": "42\n",
+      "command": [
+        "python3",
+        "tests/test_core_build.py",
+        "-v"
+      ],
+      "receipt": "core-receipt.json"
+    },
+    "selectedIsolation": {
+      "passed": true,
+      "tests": 5,
+      "fixtureExecutions": 230,
+      "exampleImages": 36,
+      "ownedCpmWithoutZmac": true,
+      "referenceBiosZmacRequired": true,
+      "command": [
+        "python3",
+        "tests/test_selected_build.py",
+        "-v"
+      ],
+      "receipt": "selected-receipt.json"
+    },
+    "nativeRetro": {
+      "passed": true,
+      "tests": 13,
+      "targets": [
+        "cpm8080",
+        "cpmz80",
+        "msdos"
+      ],
+      "command": [
+        "python3",
+        "tests/brickwright-retro/test_retro.py",
+        "-v"
+      ],
+      "log": "retro-all.log"
+    },
+    "nativeDifferentialAndCpmHosted": {
+      "passed": true,
+      "cases": 7,
+      "cpmHosts": [
+        "cpm8080",
+        "cpmz80"
+      ],
+      "independentReferenceAssembler": "zmac",
+      "receipt": "assembler-qualification.json",
+      "log": "assembler-qualification.log"
+    }
+  },
+  "artifacts": {
+    "assembler-qualification.json": {
+      "size": 12266,
+      "sha256": "347a64d3ceff557a3a847b5b8d042e85a25245a298c99dfb0a97d029d116f47a"
+    },
+    "assembler-qualification.log": {
+      "size": 238,
+      "sha256": "2d402451fbca9f45c14b97be888c06f590e34bdbfe3b4a5aa667f7d52d2352aa"
+    },
+    "assembler.log": {
+      "size": 4487,
+      "sha256": "8be26f099ce62a5012ec12cc31e6a1489c9b6347ffdd2187bc6ae0829448a4b8"
+    },
+    "build-hosted-assemblers.log": {
+      "size": 2337,
+      "sha256": "587ea4440e56f344c55f60ca800bd77c8d5ef0be02e60c402cc26f97902411f5"
+    },
+    "core-details/bootstrap-1.log": {
+      "size": 4982,
+      "sha256": "4d49e60cdc58f26fca30e823919e88569212ac07325024adc6b4e4455f33b823"
+    },
+    "core-details/bootstrap-2.log": {
+      "size": 3460,
+      "sha256": "491dde9025aa30149b1353837fbf1e7756fb3b22d06634c010e0a0bb66129ea0"
+    },
+    "core-details/core-build.log": {
+      "size": 79448,
+      "sha256": "2639ff8fcd96c023d5496cd21df723f44cecd7157c142d596d8fc7db1c13de2d"
+    },
+    "core-details/full-missing-input.log": {
+      "size": 6598,
+      "sha256": "5d783c5c1180c92b9095616013d185f295ce7fd56331757ffb1d7feefb79b7f5"
+    },
+    "core-details/published-bootstrap-execution.log": {
+      "size": 3,
+      "sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0"
+    },
+    "core-details/published-bootstrap-runtime.log": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "core-receipt.json": {
+      "size": 1172,
+      "sha256": "b6e6d8078dcd1e4557e36e58b692144b44d922407809556916d08aeef144fa08"
+    },
+    "core.log": {
+      "size": 402,
+      "sha256": "200e819edf38f08b6adac05d7cc3d3b8adc38992963f473611c23629817e1280"
+    },
+    "retro-all.log": {
+      "size": 1869,
+      "sha256": "0ce4289c4e570a2fc883320b8f92c17066af35540dbabb41d3533177031d503b"
+    },
+    "selected-details/bk10dx-no-reference.log": {
+      "size": 1674,
+      "sha256": "0da46c82ce1a88b1c9b367c2e5b75acf2aac75802f0b67ae3aad529d009f6fd6"
+    },
+    "selected-details/cpm-build-unix-check.log": {
+      "size": 22465,
+      "sha256": "960bb3bfbbc1e59eda2231eb31609fe3167ba1b89bb6dbdf56e625d98a5fd246"
+    },
+    "selected-details/cpm-build.log": {
+      "size": 11726,
+      "sha256": "082fc6424007aeb88d02ea7a39699ef2cc4692786543880fb2ff3b8947c82fda"
+    },
+    "selected-details/cpm-check.log": {
+      "size": 38348,
+      "sha256": "2c9ccef466344d15c25c505d52b18ffd1eef20dd5b1b8ff8b2b5dcef50aaf806"
+    },
+    "selected-details/cpm-missing-assembler.log": {
+      "size": 1646,
+      "sha256": "63ae4d6ba7ef5f4da43d6c45fd57acbe91de1bf3135bba0fe61f4014d9b92144"
+    },
+    "selected-details/cpm-missing-reference.log": {
+      "size": 1642,
+      "sha256": "a923029887bd04706f4f925ec3c7d99d871519b85166674b9b26e4cd9879138b"
+    },
+    "selected-details/cpm-owned-without-zmac.log": {
+      "size": 635,
+      "sha256": "d275fbd39fc6116a4e16f48f2d26ca904f6c3a58caa7f0a31432b2b4b5d54d07"
+    },
+    "selected-details/cpm-reference-missing-bios-assembler.log": {
+      "size": 1646,
+      "sha256": "696b17a5399b3c0c2a510f42282b9ff0fd8ef478f2e8914c67f2fba173cea8ce"
+    },
+    "selected-details/cpm-restored-metadata.log": {
+      "size": 716,
+      "sha256": "ffb51b9b6e8e39c385f0c16308c16eb291d534839a6f19caa4c1d889d0e26e6f"
+    },
+    "selected-details/cpm-stale-metadata-rejected.log": {
+      "size": 1577,
+      "sha256": "ec01fd749f6ee9c0b5e630a847ade1a205697c502f9da6faa2fa688a146172d2"
+    },
+    "selected-details/dos-build.log": {
+      "size": 8498,
+      "sha256": "55f542008a34df307cc19c9c4abe8362c0ebf525fd7b2c95f70f946fb6b47e64"
+    },
+    "selected-details/dos-check.log": {
+      "size": 21083,
+      "sha256": "522cff10f8e45aed8bda9fc7c35baa108086143c424fb15d096e4b691fa891ee"
+    },
+    "selected-details/dos-missing-linker.log": {
+      "size": 1657,
+      "sha256": "8b05d2ffe3e934dcad107a390d799bfd62160e43aeed05fef0ac157c595dc3c7"
+    },
+    "selected-details/dos-missing-reference.log": {
+      "size": 1645,
+      "sha256": "9c297b89331717cbb90ffcaa14707be2bce7af80b1114f528fb6bba066d6070a"
+    },
+    "selected-details/full-missing-input.log": {
+      "size": 6700,
+      "sha256": "6c17efd1d2832305295a94190147540636bec6e920f5086d979f59df5294f221"
+    },
+    "selected-details/host-cc-override.log": {
+      "size": 6341,
+      "sha256": "81b0b535983481ac53ac375e86b184762d15bef318b8422fb2a2c2555f93ee02"
+    },
+    "selected-details/host-restored-toolchain.log": {
+      "size": 583,
+      "sha256": "9f0c75af553809d4a7b820e74c97231051a2ffa34cf54d6ef1fa3e4ef1e7fc3e"
+    },
+    "selected-details/host-stale-toolchain-rejected.log": {
+      "size": 2512,
+      "sha256": "7b179f203f19ba34ee6535071b40e107311c52ab5900373a62cf506f5a7871f4"
+    },
+    "selected-details/missing-selected-command.log": {
+      "size": 294,
+      "sha256": "cebba4ece763afe3c48df57a09408ce34654b0e08511c67033c7af2df45ed298"
+    },
+    "selected-details/mixed-profiles.log": {
+      "size": 104,
+      "sha256": "bedf95694995fb8320f4c278bf23733a7e21f8ae2da77619bdcb2ed1e2854c36"
+    },
+    "selected-details/pdp11-check.log": {
+      "size": 28227,
+      "sha256": "448946cf5ce5700ca34eaa97752d07845835be566cbfbb08327708a89ba2228c"
+    },
+    "selected-details/unknown-target.log": {
+      "size": 1585,
+      "sha256": "40c4c36d1a8f34bf982a96f582ce095c2382b1f6838f7b5ad3e0e25c20f677c6"
+    },
+    "selected-receipt.json": {
+      "size": 7105,
+      "sha256": "2706a8bca3f01730d6a23f3e745a738d6aa498909d43c317b8b19d8acdf56143"
+    },
+    "selected.log": {
+      "size": 877,
+      "sha256": "897128abb697953b3721e307d3b8e39385ac0e2e2d1ec737b79efe8fa5fd910f"
+    },
+    "source-after.json": {
+      "size": 149,
+      "sha256": "9a334597c5bd12a10fc5223cf3d074fe2dfb3d1237bbf44d0ec38545b9831269"
+    },
+    "source-before.json": {
+      "size": 149,
+      "sha256": "9a334597c5bd12a10fc5223cf3d074fe2dfb3d1237bbf44d0ec38545b9831269"
+    }
+  }
+}

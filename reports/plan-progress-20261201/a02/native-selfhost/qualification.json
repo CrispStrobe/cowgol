@@ -1,0 +1,373 @@
+{
+  "schemaVersion": 1,
+  "scope": "A02 supplemental native CP/M-hosted compiler image ceiling compatibility",
+  "sourceCommit": "cc456c928877844dd250482ab9077f41b03e1698",
+  "sourceTree": "5c0e5e0649e94d3c5444955d82c4d639eb6112b0",
+  "sourceDirty": false,
+  "passed": true,
+  "requestedHost": "ncpm",
+  "tpaEnd": 58368,
+  "builtImages": 44,
+  "protectedGraphAssemblies": 44,
+  "familyCounts": {
+    "cowfe": 8,
+    "cowbe": 16,
+    "cowlink": 19,
+    "cowwrap": 1
+  },
+  "makeCommand": [
+    "make",
+    "bin/cowfe-for-6502-with-ncpm",
+    "bin/cowfe-for-80386-with-ncpm",
+    "bin/cowfe-for-basic-with-ncpm",
+    "bin/cowfe-for-cgen-with-ncpm",
+    "bin/cowfe-for-pdp11-with-ncpm",
+    "bin/cowfe-for-16bit-with-ncpm",
+    "bin/cowfe-for-32bita2-with-ncpm",
+    "bin/cowfe-for-32bita-with-ncpm",
+    "bin/cowbe-for-6303-with-ncpm",
+    "bin/cowbe-for-6502-with-ncpm",
+    "bin/cowbe-for-65c02-with-ncpm",
+    "bin/cowbe-for-65c02-rom-with-ncpm",
+    "bin/cowbe-for-65c02-tiny-with-ncpm",
+    "bin/cowbe-for-68000-with-ncpm",
+    "bin/cowbe-for-80386-with-ncpm",
+    "bin/cowbe-for-8080-with-ncpm",
+    "bin/cowbe-for-8086-with-ncpm",
+    "bin/cowbe-for-basic-with-ncpm",
+    "bin/cowbe-for-cgen-with-ncpm",
+    "bin/cowbe-for-pdp11-with-ncpm",
+    "bin/cowbe-for-pdp11-rt11-with-ncpm",
+    "bin/cowbe-for-powerpc-with-ncpm",
+    "bin/cowbe-for-thumb2-with-ncpm",
+    "bin/cowbe-for-z80-with-ncpm",
+    "bin/cowlink-for-amigacpm-with-ncpm",
+    "bin/cowlink-for-ataritos-with-ncpm",
+    "bin/cowlink-for-basic-with-ncpm",
+    "bin/cowlink-for-bbct-with-ncpm",
+    "bin/cowlink-for-bbctn-with-ncpm",
+    "bin/cowlink-for-bk10-with-ncpm",
+    "bin/cowlink-for-bk10dx-with-ncpm",
+    "bin/cowlink-for-cgen-with-ncpm",
+    "bin/cowlink-for-eater6502-with-ncpm",
+    "bin/cowlink-for-fuzix6303-with-ncpm",
+    "bin/cowlink-for-lx386-with-ncpm",
+    "bin/cowlink-for-lx68k-with-ncpm",
+    "bin/cowlink-for-lxppc-with-ncpm",
+    "bin/cowlink-for-lxthumb2-with-ncpm",
+    "bin/cowlink-for-msdos-with-ncpm",
+    "bin/cowlink-for-ncpm-with-ncpm",
+    "bin/cowlink-for-ncpmz-with-ncpm",
+    "bin/cowlink-for-rt11-with-ncpm",
+    "bin/cowlink-for-v7unix-with-ncpm",
+    "bin/cowwrap-with-ncpm",
+    "NINJA=ninja -j2"
+  ],
+  "buildResult": {
+    "returnCode": 0,
+    "seconds": 32.563,
+    "requestedImages": 44
+  },
+  "families": {
+    "cowfe": {
+      "images": 8,
+      "largestImage": "bin/cowfe-for-6502-with-ncpm",
+      "largestImageBytes": 40149,
+      "tightestWorkspace": "bin/cowfe-for-6502-with-ncpm",
+      "minimumRemainingBytesAfterAllocatorHeader": 16299
+    },
+    "cowbe": {
+      "images": 16,
+      "largestImage": "bin/cowbe-for-65c02-rom-with-ncpm",
+      "largestImageBytes": 38604,
+      "tightestWorkspace": "bin/cowbe-for-65c02-rom-with-ncpm",
+      "minimumRemainingBytesAfterAllocatorHeader": 15915
+    },
+    "cowlink": {
+      "images": 19,
+      "largestImage": "bin/cowlink-for-eater6502-with-ncpm",
+      "largestImageBytes": 10354,
+      "tightestWorkspace": "bin/cowlink-for-eater6502-with-ncpm",
+      "minimumRemainingBytesAfterAllocatorHeader": 46688
+    },
+    "cowwrap": {
+      "images": 1,
+      "largestImage": "bin/cowwrap-with-ncpm",
+      "largestImageBytes": 5264,
+      "tightestWorkspace": "bin/cowwrap-with-ncpm",
+      "minimumRemainingBytesAfterAllocatorHeader": 52232
+    }
+  },
+  "allImageBoundsAndWorkspaceWithinTpa": true,
+  "minimumRemainingBytesAfterAllocatorHeader": 15915,
+  "representatives": [
+    {
+      "family": "cowfe",
+      "target": "bin/cowfe-for-6502-with-ncpm",
+      "commands": [
+        [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "scripts/assemble-8080.py",
+          ".obj/src/cowfe/+src/cowfe/+cowfe-for-6502-with-ncpm/cowlink/cowfe-for-6502-with-ncpm.asm",
+          "--assembler",
+          "bin/cowasm-for-8080-with-nncgen",
+          "--cpm-tpa-end",
+          "0xe400",
+          "-o",
+          "/workspace/scratch/a92682616808/a02/.obj/a02-qualified/native-selfhost/representatives/cowfe-for-6502-with-ncpm.com",
+          "-m",
+          "/workspace/scratch/a92682616808/a02/.obj/a02-qualified/native-selfhost/representatives/cowfe-for-6502-with-ncpm.json"
+        ],
+        [
+          "bin/zmac",
+          "-j",
+          "-m",
+          "-8",
+          "-o",
+          "/workspace/scratch/a92682616808/a02/.obj/a02-qualified/native-selfhost/representatives/cowfe-for-6502-with-ncpm.cim",
+          ".obj/src/cowfe/+src/cowfe/+cowfe-for-6502-with-ncpm/cowlink/cowfe-for-6502-with-ncpm.asm"
+        ]
+      ],
+      "metadata": {
+        "schemaVersion": 1,
+        "architecture": "i8080",
+        "origin": 256,
+        "imageEnd": 40405,
+        "imageSize": 40149,
+        "initialSP": 40533,
+        "symbols": {
+          "TOP": 40405,
+          "WS": 40533,
+          "LOMEM": 42061
+        },
+        "stackBytes": 128,
+        "workspaceBytes": 1528
+      },
+      "ownedGraphImageEqual": true,
+      "explicitZmacImageEqual": true,
+      "imageSha256": "189a52724bb524f1848f5eacbd96afaf04f7178892afe82f2e72227774dc3389",
+      "remainingBytesAfterAllocatorHeader": 16299
+    },
+    {
+      "family": "cowbe",
+      "target": "bin/cowbe-for-65c02-rom-with-ncpm",
+      "commands": [
+        [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "scripts/assemble-8080.py",
+          ".obj/src/cowbe/+src/cowbe/+cowbe-for-65c02-rom-with-ncpm/cowlink/cowbe-for-65c02-rom-with-ncpm.asm",
+          "--assembler",
+          "bin/cowasm-for-8080-with-nncgen",
+          "--cpm-tpa-end",
+          "0xe400",
+          "-o",
+          "/workspace/scratch/a92682616808/a02/.obj/a02-qualified/native-selfhost/representatives/cowbe-for-65c02-rom-with-ncpm.com",
+          "-m",
+          "/workspace/scratch/a92682616808/a02/.obj/a02-qualified/native-selfhost/representatives/cowbe-for-65c02-rom-with-ncpm.json"
+        ],
+        [
+          "bin/zmac",
+          "-j",
+          "-m",
+          "-8",
+          "-o",
+          "/workspace/scratch/a92682616808/a02/.obj/a02-qualified/native-selfhost/representatives/cowbe-for-65c02-rom-with-ncpm.cim",
+          ".obj/src/cowbe/+src/cowbe/+cowbe-for-65c02-rom-with-ncpm/cowlink/cowbe-for-65c02-rom-with-ncpm.asm"
+        ]
+      ],
+      "metadata": {
+        "schemaVersion": 1,
+        "architecture": "i8080",
+        "origin": 256,
+        "imageEnd": 38860,
+        "imageSize": 38604,
+        "initialSP": 38988,
+        "symbols": {
+          "TOP": 38860,
+          "WS": 38988,
+          "LOMEM": 42445
+        },
+        "stackBytes": 128,
+        "workspaceBytes": 3457
+      },
+      "ownedGraphImageEqual": true,
+      "explicitZmacImageEqual": true,
+      "imageSha256": "194b059b074da7aa4027b7c9dd6bc2e455393c6ba4349c42a4a1ad7cb45b65ce",
+      "remainingBytesAfterAllocatorHeader": 15915
+    },
+    {
+      "family": "cowlink",
+      "target": "bin/cowlink-for-eater6502-with-ncpm",
+      "commands": [
+        [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "scripts/assemble-8080.py",
+          ".obj/src/cowlink/+src/cowlink/+cowlink-for-eater6502-with-ncpm/cowlink/cowlink-for-eater6502-with-ncpm.asm",
+          "--assembler",
+          "bin/cowasm-for-8080-with-nncgen",
+          "--cpm-tpa-end",
+          "0xe400",
+          "-o",
+          "/workspace/scratch/a92682616808/a02/.obj/a02-qualified/native-selfhost/representatives/cowlink-for-eater6502-with-ncpm.com",
+          "-m",
+          "/workspace/scratch/a92682616808/a02/.obj/a02-qualified/native-selfhost/representatives/cowlink-for-eater6502-with-ncpm.json"
+        ],
+        [
+          "bin/zmac",
+          "-j",
+          "-m",
+          "-8",
+          "-o",
+          "/workspace/scratch/a92682616808/a02/.obj/a02-qualified/native-selfhost/representatives/cowlink-for-eater6502-with-ncpm.cim",
+          ".obj/src/cowlink/+src/cowlink/+cowlink-for-eater6502-with-ncpm/cowlink/cowlink-for-eater6502-with-ncpm.asm"
+        ]
+      ],
+      "metadata": {
+        "schemaVersion": 1,
+        "architecture": "i8080",
+        "origin": 256,
+        "imageEnd": 10610,
+        "imageSize": 10354,
+        "initialSP": 10738,
+        "symbols": {
+          "TOP": 10610,
+          "WS": 10738,
+          "LOMEM": 11672
+        },
+        "stackBytes": 128,
+        "workspaceBytes": 934
+      },
+      "ownedGraphImageEqual": true,
+      "explicitZmacImageEqual": true,
+      "imageSha256": "55f1125d40076adf433bde40847e970860a9dfdea0d36469ecdb15d492db4237",
+      "remainingBytesAfterAllocatorHeader": 46688
+    },
+    {
+      "family": "cowwrap",
+      "target": "bin/cowwrap-with-ncpm",
+      "commands": [
+        [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "scripts/assemble-8080.py",
+          ".obj/src/cowwrap/+src/cowwrap/+cowwrap-with-ncpm/cowlink/cowwrap-with-ncpm.asm",
+          "--assembler",
+          "bin/cowasm-for-8080-with-nncgen",
+          "--cpm-tpa-end",
+          "0xe400",
+          "-o",
+          "/workspace/scratch/a92682616808/a02/.obj/a02-qualified/native-selfhost/representatives/cowwrap-with-ncpm.com",
+          "-m",
+          "/workspace/scratch/a92682616808/a02/.obj/a02-qualified/native-selfhost/representatives/cowwrap-with-ncpm.json"
+        ],
+        [
+          "bin/zmac",
+          "-j",
+          "-m",
+          "-8",
+          "-o",
+          "/workspace/scratch/a92682616808/a02/.obj/a02-qualified/native-selfhost/representatives/cowwrap-with-ncpm.cim",
+          ".obj/src/cowwrap/+src/cowwrap/+cowwrap-with-ncpm/cowlink/cowwrap-with-ncpm.asm"
+        ]
+      ],
+      "metadata": {
+        "schemaVersion": 1,
+        "architecture": "i8080",
+        "origin": 256,
+        "imageEnd": 5520,
+        "imageSize": 5264,
+        "initialSP": 5648,
+        "symbols": {
+          "TOP": 5520,
+          "WS": 5648,
+          "LOMEM": 6128
+        },
+        "stackBytes": 128,
+        "workspaceBytes": 480
+      },
+      "ownedGraphImageEqual": true,
+      "explicitZmacImageEqual": true,
+      "imageSha256": "e0e7c74e994fca3e63a46ded5046223bfcd5b386966366d2476af587279a865c",
+      "remainingBytesAfterAllocatorHeader": 52232
+    }
+  ],
+  "representativeSeconds": 1.765,
+  "sourceCleanBeforeAndAfter": true,
+  "sourceEdits": false,
+  "notes": [
+    "bin/cowfe-ncpm, bin/cowbe-ncpm and bin/cowlink-ncpm name native producer tools; actual guest-hosted compiler aliases end in -with-ncpm.",
+    "All 44 frontend/backend/linker/wrapper aliases declared by current source were built; no other hosted toolchain and no whole make all target was requested.",
+    "The largest loaded image and tightest memory margin coincide within each family, so four retained representative metadata and explicit zmac byte comparisons cover both extrema.",
+    "This supplement validates build/layout compatibility and byte equality, not full runtime execution of every compiler variant.",
+    "An initial receipt-inspection glob also found ab sandbox assembly copies; inspection was restricted to canonical generated assemblies. The build itself succeeded on its first attempt."
+  ],
+  "artifacts": {
+    "build-plan.json": {
+      "size": 3996,
+      "sha256": "aaeb3f35ff0644d9ba9151f3612b39b478704cfd49df14ee34d6e1830df1cbf7"
+    },
+    "build-status.json": {
+      "size": 68,
+      "sha256": "76548fc4e919d934cde798610353f6e6705588d9d32bad0e8a4e433ab0f41c6e"
+    },
+    "build.log": {
+      "size": 23522,
+      "sha256": "dc28c6338178dc10a488148526df0f3eb1364d34a38ce1a5a70e866483cca2f1"
+    },
+    "image-layouts.json": {
+      "size": 32888,
+      "sha256": "72fcae7de1221632b49998632e170246a3c9a4f9e621da3fb1d846482067334e"
+    },
+    "representatives/cowbe-for-65c02-rom-with-ncpm.cim": {
+      "size": 38604,
+      "sha256": "194b059b074da7aa4027b7c9dd6bc2e455393c6ba4349c42a4a1ad7cb45b65ce"
+    },
+    "representatives/cowbe-for-65c02-rom-with-ncpm.com": {
+      "size": 38604,
+      "sha256": "194b059b074da7aa4027b7c9dd6bc2e455393c6ba4349c42a4a1ad7cb45b65ce"
+    },
+    "representatives/cowbe-for-65c02-rom-with-ncpm.json": {
+      "size": 239,
+      "sha256": "81c5396ae8b8be3217d74c0ee96acc0da73ed6da4c6670eabfa9fc045bfd2fab"
+    },
+    "representatives/cowfe-for-6502-with-ncpm.cim": {
+      "size": 40149,
+      "sha256": "189a52724bb524f1848f5eacbd96afaf04f7178892afe82f2e72227774dc3389"
+    },
+    "representatives/cowfe-for-6502-with-ncpm.com": {
+      "size": 40149,
+      "sha256": "189a52724bb524f1848f5eacbd96afaf04f7178892afe82f2e72227774dc3389"
+    },
+    "representatives/cowfe-for-6502-with-ncpm.json": {
+      "size": 239,
+      "sha256": "52d47639d8ed225f9993369656b0d3c30d17bab7da2761231f86d10025dd17e8"
+    },
+    "representatives/cowlink-for-eater6502-with-ncpm.cim": {
+      "size": 10354,
+      "sha256": "55f1125d40076adf433bde40847e970860a9dfdea0d36469ecdb15d492db4237"
+    },
+    "representatives/cowlink-for-eater6502-with-ncpm.com": {
+      "size": 10354,
+      "sha256": "55f1125d40076adf433bde40847e970860a9dfdea0d36469ecdb15d492db4237"
+    },
+    "representatives/cowlink-for-eater6502-with-ncpm.json": {
+      "size": 238,
+      "sha256": "e7baf6190cc4a043ae8afeb8ea9615a6c54cc16c1f615110c4f66804f34c77a7"
+    },
+    "representatives/cowwrap-with-ncpm.cim": {
+      "size": 5264,
+      "sha256": "e0e7c74e994fca3e63a46ded5046223bfcd5b386966366d2476af587279a865c"
+    },
+    "representatives/cowwrap-with-ncpm.com": {
+      "size": 5264,
+      "sha256": "e0e7c74e994fca3e63a46ded5046223bfcd5b386966366d2476af587279a865c"
+    },
+    "representatives/cowwrap-with-ncpm.json": {
+      "size": 232,
+      "sha256": "99b3e90668a0df7f3fc2c6aa6e9bf8505ab1621c12b4f8998537e6b620437d2e"
+    },
+    "representatives.log": {
+      "size": 3531,
+      "sha256": "b93b9562afb6cf897ad98cba6b8bc7a3506e9895966de3e54c2499b987f1b15b"
+    }
+  }
+}

@@ -6,9 +6,15 @@ The [implementation roadmap](doc/wasm-portability-roadmap.md) supplies each
 task's owner/scope, prerequisites, exact code entry points and definition of
 done. Read its shared handoff and qualification requirements before starting.
 
-Current planning baseline: Cowgol `main` and `master` were both
-`afec6f7bf131691471fc5cc7523dd03a577d62b3`. Recheck remote heads and open PRs
-before edits; preserve later changes. Target contracts remain in
+The planning baseline was `afec6f7b`; execution began after PR #21.
+Current qualified implementation `main` is `034700f7a772b030cf3cbc8b92a83458e01565cd`; default `master` remains at the qualified D03 ancestor `f765aee981d6387f9e6e79b0149f9354ba87bd84`. P01, P03, A01 and P04 remain
+integrated; D01's provenance/disposition and D03's CP/M component/source
+increment have now integrated after 26 and 12 mandatory hosted jobs passed.
+The [current reconciliation and repair report](reports/plan-progress-20261201/README.md)
+records all 97 inspected branches, current source identities and new D02/D03
+integration fixes. Recheck remote heads and open PRs before edits; preserve
+later changes. These are checkpoints, not permanent ref-update leases.
+Target contracts remain in
 [the catalog](doc/brickwright-targets.json), with the evidence policy in
 [qualification.md](doc/qualification.md).
 
@@ -33,11 +39,84 @@ The caution is not an NC license. Preferred direction: harden the owned
 route. Preserve zmac until both targets and every production consumer have
 qualified replacements; a documented retention decision remains possible.
 
-Start implementation with **P01** (corrected BIOS in routine CI) and **A01**
-(owned 8080 assembler correctness). **D01**, **D02** inventory and **P03**
-can proceed independently. Every task below is **OPEN** until its own
-implementation and exact evidence are recorded. W1-W4 below are historical
-completed work, not new open tasks.
+The first implementation sequence was **P01** (corrected BIOS in routine CI)
+and **A01** (owned 8080 assembler correctness), with **D01**, **D02** inventory
+and **P03** proceeding independently. P01, P03, A01 and P04 are complete for
+their scoped contracts; use the current checkpoint before starting further
+work. Other tasks remain **OPEN** or **IN PROGRESS** until their own
+implementation, integration and exact acceptance
+evidence are recorded. W1-W4 below are historical completed work, not new
+open tasks.
+
+## Execution checkpoint: 30 November 2026
+
+The first execution audit reconciled all 84 remote branches before editing. The
+three recent non-ancestor checkpoint branches were already superseded by
+reviewed changes on main; the 14 other non-ancestor branches are historical
+experiments retained without importing them indiscriminately. The
+[execution report](reports/plan-execution-20261130/README.md) records the
+historical audit, public source identities, acceptance gates and integration order.
+The resumed audit inspected **92 branches**, current main/master and all six
+then-open PRs before further changes. Its full snapshot is retained in
+[remote-start.json](reports/plan-continuation-20261130/remote-start.json).
+The [continuation report](reports/plan-continuation-20261130/README.md) records
+the additional C01/D03 implementations and A01/D02 repairs; earlier receipts
+retain their original producing revisions.
+
+| Task | Saved work | Status and remaining gate |
+| --- | --- | --- |
+| P01 | [PR #22](https://github.com/CrispStrobe/cowgol/pull/22): corrected routine BIOS pin and regression | COMPLETE; all nine required jobs passed; merged into main at `f80ef483` with the exact tested tree |
+| P03 | [PR #23](https://github.com/CrispStrobe/cowgol/pull/23): stable generators and original-source comparison | COMPLETE; 38 required jobs passed, merged at `2457b554` with exact qualified tree |
+| A01 | [PR #24](https://github.com/CrispStrobe/cowgol/pull/24): assembler hardening and located layout diagnostics | COMPLETE for scoped A01; 45 required jobs passed, merged at `551ce940` with exact qualified tree; production adoption remains A02/A03 |
+| P04 | [PR #25](https://github.com/CrispStrobe/cowgol/pull/25): bounded output and managed worker lifecycle | COMPLETE; 45 actual required jobs passed, merged at `0dcbb389` with exact qualified tree; Windows checkout-byte repair qualified |
+| D02 | [PR #26](https://github.com/CrispStrobe/cowgol/pull/26): core/bootstrap and selected-native isolation | INTEGRATED at `bb5f2d5f` after 47 actual required hosted jobs passed; optional-reference distribution remains open |
+| D01 | [PR #27](https://github.com/CrispStrobe/cowgol/pull/27): exact provenance inventory and required notices | INTEGRATED at `0c898bcb` after all 26 required hosted jobs passed; earlier-author authority and default payload limits remain explicit |
+| C01 | [PR #29](https://github.com/CrispStrobe/cowgol/pull/29): portable host/embedded-console C profiles | INTEGRATED at `034700f7` after all 28 required hosted jobs passed; host/embedded-console API scope complete |
+| D03 | [PR #30](https://github.com/CrispStrobe/cowgol/pull/30): CP/M component inventory and trusted-source verification | CP/M INCREMENT INTEGRATED at `f765aee9`, after all 12 required hosted jobs passed and retarget/prospective-tree identity was verified; broader package/SDK attribution remains open |
+
+P01, P03, A01, P04, D01 and the D03 CP/M increment are now integrated on both main and master at `f765aee981d6387f9e6e79b0149f9354ba87bd84`. D02 has since integrated at `bb5f2d5f`; C01 subsequently integrated at `034700f7` after 28 exact-tree hosted gates passed; tracker and final post-merge qualification remain. See the [latest integration receipt](reports/plan-progress-20261201/latest-main-integration.json). Queued/skipped
+jobs are not passed checks, and the remaining roadmap is not complete. Keep A02/A03 and P02
+behind their stated package/consumer prerequisites; D03 consumes the exact
+D01 disposition instead of inferring permission from the repository license.
+PR #24 is already integrated after P03. PR #30 was retargeted to main after D01 integrated and merged with the exact
+qualified tree; its temporary D01 task base was never an integration destination. C01 produces C, and D03's current default-payload policy result
+remains false; neither increment completes the downstream browser target or
+consumer-adoption tasks.
+
+## 1 December follow-up repair history
+
+Before the D01/D03 integrations recorded above, D01 and C01 incorporated
+main through P04 at published
+`2aaa4857` and `2b7f4efb`. D03 reconciles that D01 at `5b3b9583`, then repairs
+P03 comparison controls for the stronger trusted-source checks at `524f042d`.
+D02 repair `4c403eae` (the subsequent `6362f95e` has the same tree) fixes a
+reproduced missing `src/toolchains.py` content dependency:
+an invalid same-size/timestamp-preserved edit previously returned a stale
+successful build, even after graph deletion because Python bytecode was stale.
+The real regression now requires rejection, output preservation and recovery.
+
+Fresh C01 package qualification passes Node 24 and all three Linux browser
+page/worker engines, native C byte equality and independent execution/link
+oracles. D01's combined byte-preservation and host controls also pass. See the
+[full report and raw evidence](reports/plan-progress-20261201/README.md).
+The current D02/C01 heads and required gates are recorded in the table above;
+earlier green jobs remain historical. None of these reconciliation checkpoints alone
+closes D02/D03's later distribution increments or downstream package adoption.
+
+### A02 implementation checkpoint
+
+[PR #31](https://github.com/CrispStrobe/cowgol/pull/31) now saves the native
+and reusable-package 8080 adoption increment at `cc456c92`. The owned assembler
+is the 8080 default, explicit zmac comparison remains available, and Z80 keeps
+its working assembler. Strict COM/layout validation, staged publication,
+package reconstruction and independent native references are retained.
+Fresh source-bound local qualification passed: two identical original-source
+packages, 28 reconstructed payloads, full native/core/selected checks and
+180 actual portable executions. Hosted current-tree gates are still running.
+The PR is ready for review; its temporary prerequisite branch is not an
+integration destination: #27/#30 have integrated;  #26 is now integrated; retarget to
+current main, reconcile and qualify. P02 actual
+worker/assets adoption and the remaining broader A02 corpus gates stay open.
 
 ## Task index
 
@@ -48,19 +127,19 @@ target IDs proposed in a card do not exist until implemented.
 
 | ID | Scoped deliverable | Prerequisite / sequence |
 | --- | --- | --- |
-| [D01](doc/wasm-portability-roadmap.md#d01) | Complete exact zmac provenance and distribution disposition | Ready; public evidence review, no rights-holder messages authorized |
-| [D02](doc/wasm-portability-roadmap.md#d02) | Core/target builds independent of optional emulator bundles | Inventory ready; retain production dependencies until replacement gates |
-| [D03](doc/wasm-portability-roadmap.md#d03) | Per-payload license/source manifests and reconstruction | D01 disposition; coordinate D02 |
-| [P01](doc/wasm-portability-roadmap.md#p01) | Qualify the repaired CP/M BIOS in routine package CI | Ready; W1-W4 complete |
+| [D01](doc/wasm-portability-roadmap.md#d01) | Complete exact zmac provenance and distribution disposition | Scoped provenance/disposition integrated through PR #27; unresolved authority remains recorded; no rights-holder messages authorized |
+| [D02](doc/wasm-portability-roadmap.md#d02) | Core/target builds independent of optional emulator bundles | Core/selected-target increments integrated through PR #26; optional-reference acquisition/distribution remains |
+| [D03](doc/wasm-portability-roadmap.md#d03) | Per-payload license/source manifests and reconstruction | CP/M source/component increment integrated through PR #30; other packages and linked SDK attribution remain |
+| [P01](doc/wasm-portability-roadmap.md#p01) | Qualify the repaired CP/M BIOS in routine package CI | COMPLETE through PR #22; preserve the qualified pin and regressions |
 | [P02](doc/wasm-portability-roadmap.md#p02) | Adopt the shared CP/M package in actual Brickwright workers/assets | P01; D01/D03 package disposition |
-| [P03](doc/wasm-portability-roadmap.md#p03) | Stable original-source compiler generation across clean hosts | Ready; retain separate prepared-source proof |
-| [P04](doc/wasm-portability-roadmap.md#p04) | Application-WASM output bounds, worker cancellation/recovery | Ready |
-| [A01](doc/wasm-portability-roadmap.md#a01) | Repair cowasm8080 operands/ranges and layout interface | Ready; native pilot |
-| [A02](doc/wasm-portability-roadmap.md#a02) | Adopt cowasm8080 in native and WASM CP/M consumers | A01, D03; P02 consumer integration |
+| [P03](doc/wasm-portability-roadmap.md#p03) | Stable original-source compiler generation across clean hosts | COMPLETE through PR #23; preserve original-source comparison and separate prepared-source proof |
+| [P04](doc/wasm-portability-roadmap.md#p04) | Application-WASM output bounds, worker cancellation/recovery | COMPLETE through PR #25; preserve resource and lifecycle gates |
+| [A01](doc/wasm-portability-roadmap.md#a01) | Repair cowasm8080 operands/ranges and layout interface | COMPLETE scoped A01 through PR #24; production adoption remains A02/A03 |
+| [A02](doc/wasm-portability-roadmap.md#a02) | Adopt cowasm8080 in native and WASM CP/M consumers | Native/portable increment in PR #31; prerequisite integration and exact-source gates remain; P02 application adoption is separate |
 | [A03](doc/wasm-portability-roadmap.md#a03) | Implement/adopt required Z80 assembly and retire mandatory zmac | A01/A02; migrate every invocation first |
 | [X01](doc/wasm-portability-roadmap.md#x01) | Produce validated DOS MZ using owned/permissive assembly/linking | Prototype ready; D03 for product package |
 | [X02](doc/wasm-portability-roadmap.md#x02) | Complete browser DOS compiler and existing CPU/DOS execution | X01, D03; P04 lifecycle contract |
-| [C01](doc/wasm-portability-roadmap.md#c01) | Explicit target/profile-aware portable C generation | API ready; D03 for package |
+| [C01](doc/wasm-portability-roadmap.md#c01) | Explicit target/profile-aware portable C generation | Host/embedded-console API integrated through PR #29; later profiles and D03 package disposition remain |
 | [C02](doc/wasm-portability-roadmap.md#c02) | Complete browser source-to-application-WASM pipeline | C01, D03, P04; WASI pilot then typed host |
 | [B01](doc/wasm-portability-roadmap.md#b01) | Browser Eater W65C02 source-to-ROM pipeline | D03; qualify final assembler |
 | [B02-U/N/M/168](doc/wasm-portability-roadmap.md#b02) | Four separate AVR source-to-ELF/HEX packages | C01, D03; Uno pilot then Nano, Mega and 168P |
@@ -132,3 +211,12 @@ have passed. The previous implementation
 `398728f0fcac6ee530a2bba4db8e3116cd10d397` has now completed all 42 jobs across
 its 11 follow-up workflows. That closure is separate from the new package
 qualification in W4.
+
+
+## D02 integration checkpoint (1 December 2026)
+
+D02 core/bootstrap and selected-native scope integrated at `bb5f2d5f00b25f2220fc6164ecb7a9cfd3646cd1` with the exact qualified tree after all 47 actual jobs passed. [Integration receipt](reports/plan-progress-20261201/d02-integration-20261201.json). C01 reconciled D02 at `ae9401a21bda877fad596f366e6e402a76841028` and subsequently passed all 28 fresh gates, including the two core-build jobs. Optional-reference acquisition/distribution and other unfinished roadmap scopes remain open. No A02 feature integration is part of this bounded batch.
+
+## C01 integration checkpoint (1 December 2026)
+
+PR #29 merged at `034700f7a772b030cf3cbc8b92a83458e01565cd` on exact tree `89c718b911dd749ace5bd9b54cd00672979b726f` after all 28 required hosted jobs passed. All seven scoped implementation PRs are integrated. [C01 integration receipt](reports/plan-progress-20261201/c01-integration-20261201.json) records source, job, artifact and merge identities. Tracker integration and final applicable post-merge checks remain separate. D02/D03 remaining increments, P02/A02/A03/C02, B-series and other roadmap work remain open. No broader licensing clearance is claimed.

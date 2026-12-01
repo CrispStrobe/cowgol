@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "scope": "D02 reconciliation onto qualified D01/D03 main; affected source-snapshot/publication controls only",
+  "sourceCommit": "cbbcc1440f24f3ab9435addd2ede32faa399d5fc",
+  "sourceTree": "e1defe68d78f3492bb602d6fec4a05a2de9e3ce1",
+  "sourceDirty": false,
+  "parents": [
+    "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7",
+    "f765aee981d6387f9e6e79b0149f9354ba87bd84"
+  ],
+  "conflicts": [
+    "scripts/build-cpm-wasm-tools.py::source_files"
+  ],
+  "resolution": "Retain COMPONENTS.source_names(ROOT), which explicitly retains native_targets.py and all D03 original-source inventory inputs.",
+  "checks": {
+    "affectedPublicationAndSourceClosure": {
+      "passed": true,
+      "tests": 7,
+      "seconds": 4.014,
+      "command": [
+        "python3",
+        "tests/test_cpm_wasm_tools_build.py",
+        "-v"
+      ],
+      "log": "publication-tests.log"
+    },
+    "productionSourceWhitespace": {
+      "passed": true,
+      "note": "Inherited raw provenance reports retain their original bytes; scoped check excludes reports/."
+    }
+  },
+  "remainingGate": "Fresh hosted qualification at published equivalent head and actual prospective merge tree; no broad hosted acceptance credit claimed here.",
+  "artifacts": {
+    "before.json": {
+      "bytes": 321,
+      "sha256": "b4ceed0bee4ba1c8f8c8a9870de314e64267029778b861c731688099a660445c"
+    },
+    "merge-result.json": {
+      "bytes": 646,
+      "sha256": "dfc27927b097066c101d341a3d059753e886f2b18f835a1ad8737a0ce92123ae"
+    },
+    "merge.log": {
+      "bytes": 181,
+      "sha256": "d3351a40e0a6131e64b557bab6afe8af41def38376aaf4876177a069d063f411"
+    },
+    "publication-tests.log": {
+      "bytes": 1139,
+      "sha256": "bb9be4569657994f5c7b6d2afa17678ce44aee84950bf34c06088b135bd7c635"
+    },
+    "source-whitespace.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "publishedEquivalentCommit": "711f16b6a43f434663cd81fc0ce56214491ca1e1",
+  "publicationEquality": "Exact Git tree and ordered parents match local merge cbbcc144; publication metadata differs."
+}

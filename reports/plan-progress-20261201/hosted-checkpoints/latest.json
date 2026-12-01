@@ -1,0 +1,1185 @@
+{
+  "schemaVersion": 1,
+  "observedChecksAt": "2026-12-01 03:12:07 UTC",
+  "readOnly": true,
+  "ready": false,
+  "prs": [
+    {
+      "pr": 26,
+      "headSha": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7",
+      "base": "main",
+      "baseSha": "0dcbb389a15ec14146e4f5c5c7c6e23d85f651ae",
+      "hostedSource": {
+        "commit": "d0fcc487e6bfd3e1356bfc9ac5a081fe864f9db7",
+        "tree": "24ba193d95bb4ca1193e7f12a5dbc3f203dd7c1e",
+        "parents": [
+          "0dcbb389a15ec14146e4f5c5c7c6e23d85f651ae",
+          "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7"
+        ],
+        "treeIdenticalToHead": true
+      },
+      "required": 47,
+      "success": 21,
+      "pending": 26,
+      "failures": 0,
+      "unrelatedSkipped": 0,
+      "pendingJobs": [
+        {
+          "id": 142364304617,
+          "name": "Node 22 on ubuntu-24.04",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129205/job/142364304617"
+        },
+        {
+          "id": 142364304535,
+          "name": "Node 22 on windows-latest",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129205/job/142364304535"
+        },
+        {
+          "id": 142364304531,
+          "name": "Browser and worker on chromium",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129205/job/142364304531"
+        },
+        {
+          "id": 142364304526,
+          "name": "Browser and worker on webkit",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129205/job/142364304526"
+        },
+        {
+          "id": 142364304458,
+          "name": "Browser and worker on firefox",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129205/job/142364304458"
+        },
+        {
+          "id": 142363272735,
+          "name": "Node 22 / windows-latest",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129342/job/142363272735"
+        },
+        {
+          "id": 142363272718,
+          "name": "Browser page and worker / firefox",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129342/job/142363272718"
+        },
+        {
+          "id": 142363272685,
+          "name": "Browser page and worker / webkit",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129342/job/142363272685"
+        },
+        {
+          "id": 142363272677,
+          "name": "Node 22 / ubuntu-24.04",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129342/job/142363272677"
+        },
+        {
+          "id": 142363272614,
+          "name": "Browser page and worker / chromium",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129342/job/142363272614"
+        },
+        {
+          "id": 142362683960,
+          "name": "artifact / atmega168p",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129114/job/142362683960"
+        },
+        {
+          "id": 142362683953,
+          "name": "artifact / arduino-nano",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129114/job/142362683953"
+        },
+        {
+          "id": 142362683905,
+          "name": "artifact / cgen-host",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129114/job/142362683905"
+        },
+        {
+          "id": 142362683889,
+          "name": "artifact / arduino-uno",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129114/job/142362683889"
+        },
+        {
+          "id": 142362683878,
+          "name": "artifact / eater6502",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129114/job/142362683878"
+        },
+        {
+          "id": 142362683871,
+          "name": "artifact / arduino-mega",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129114/job/142362683871"
+        },
+        {
+          "id": 142362683860,
+          "name": "artifact / cgen-console",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129114/job/142362683860"
+        },
+        {
+          "id": 142362030678,
+          "name": "firmware / esp32-s3",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129138/job/142362030678"
+        },
+        {
+          "id": 142362030598,
+          "name": "firmware / esp32-c3",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129138/job/142362030598"
+        },
+        {
+          "id": 142362030511,
+          "name": "firmware / esp8266",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129138/job/142362030511"
+        },
+        {
+          "id": 142362030510,
+          "name": "firmware / pybadge",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129138/job/142362030510"
+        },
+        {
+          "id": 142362030448,
+          "name": "firmware / stm32",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129138/job/142362030448"
+        },
+        {
+          "id": 142362030445,
+          "name": "firmware / esp32",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129138/job/142362030445"
+        },
+        {
+          "id": 142358703890,
+          "name": "retro / msdos",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129224/job/142358703890"
+        },
+        {
+          "id": 142358703843,
+          "name": "retro / cpmz80",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129224/job/142358703843"
+        },
+        {
+          "id": 142358693594,
+          "name": "cgen-host",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129220/job/142358693594"
+        }
+      ],
+      "checks": [
+        {
+          "id": 142364304752,
+          "name": "Node 22 on macos-15-intel",
+          "status": "completed",
+          "conclusion": "success",
+          "headSha": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129205/job/142364304752"
+        },
+        {
+          "id": 142364304617,
+          "name": "Node 22 on ubuntu-24.04",
+          "status": "queued",
+          "conclusion": null,
+          "headSha": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129205/job/142364304617"
+        },
+        {
+          "id": 142364304535,
+          "name": "Node 22 on windows-latest",
+          "status": "queued",
+          "conclusion": null,
+          "headSha": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129205/job/142364304535"
+        },
+        {
+          "id": 142364304531,
+          "name": "Browser and worker on chromium",
+          "status": "queued",
+          "conclusion": null,
+          "headSha": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129205/job/142364304531"
+        },
+        {
+          "id": 142364304526,
+          "name": "Browser and worker on webkit",
+          "status": "queued",
+          "conclusion": null,
+          "headSha": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129205/job/142364304526"
+        },
+        {
+          "id": 142364304458,
+          "name": "Browser and worker on firefox",
+          "status": "queued",
+          "conclusion": null,
+          "headSha": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129205/job/142364304458"
+        },
+        {
+          "id": 142363835918,
+          "name": "Compare original-source Linux and macOS packages",
+          "status": "completed",
+          "conclusion": "success",
+          "headSha": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129324/job/142363835918"
+        },
+        {
+          "id": 142363272735,
+          "name": "Node 22 / windows-latest",
+          "status": "queued",
+          "conclusion": null,
+          "headSha": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129342/job/142363272735"
+        },
+        {
+          "id": 142363272718,
+          "name": "Browser page and worker / firefox",
+          "status": "queued",
+          "conclusion": null,
+          "headSha": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129342/job/142363272718"
+        },
+        {
+          "id": 142363272685,
+          "name": "Browser page and worker / webkit",
+          "status": "queued",
+          "conclusion": null,
+          "headSha": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129342/job/142363272685"
+        },
+        {
+          "id": 142363272677,
+          "name": "Node 22 / ubuntu-24.04",
+          "status": "queued",
+          "conclusion": null,
+          "headSha": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129342/job/142363272677"
+        },
+        {
+          "id": 142363272670,
+          "name": "Node 22 / macos-15-intel",
+          "status": "completed",
+          "conclusion": "success",
+          "headSha": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129342/job/142363272670"
+        },
+        {
+          "id": 142363272614,
+          "name": "Browser page and worker / chromium",
+          "status": "queued",
+          "conclusion": null,
+          "headSha": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129342/job/142363272614"
+        },
+        {
+          "id": 142362683960,
+          "name": "artifact / atmega168p",
+          "status": "queued",
+          "conclusion": null,
+          "headSha": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129114/job/142362683960"
+        },
+        {
+          "id": 142362683953,
+          "name": "artifact / arduino-nano",
+          "status": "queued",
+          "conclusion": null,
+          "headSha": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129114/job/142362683953"
+        },
+        {
+          "id": 142362683905,
+          "name": "artifact / cgen-host",
+          "status": "queued",
+          "conclusion": null,
+          "headSha": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129114/job/142362683905"
+        },
+        {
+          "id": 142362683889,
+          "name": "artifact / arduino-uno",
+          "status": "queued",
+          "conclusion": null,
+          "headSha": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129114/job/142362683889"
+        },
+        {
+          "id": 142362683878,
+          "name": "artifact / eater6502",
+          "status": "queued",
+          "conclusion": null,
+          "headSha": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129114/job/142362683878"
+        },
+        {
+          "id": 142362683871,
+          "name": "artifact / arduino-mega",
+          "status": "queued",
+          "conclusion": null,
+          "headSha": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129114/job/142362683871"
+        },
+        {
+          "id": 142362683860,
+          "name": "artifact / cgen-console",
+          "status": "queued",
+          "conclusion": null,
+          "headSha": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129114/job/142362683860"
+        },
+        {
+          "id": 142362030678,
+          "name": "firmware / esp32-s3",
+          "status": "queued",
+          "conclusion": null,
+          "headSha": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129138/job/142362030678"
+        },
+        {
+          "id": 142362030598,
+          "name": "firmware / esp32-c3",
+          "status": "queued",
+          "conclusion": null,
+          "headSha": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129138/job/142362030598"
+        },
+        {
+          "id": 142362030511,
+          "name": "firmware / esp8266",
+          "status": "queued",
+          "conclusion": null,
+          "headSha": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129138/job/142362030511"
+        },
+        {
+          "id": 142362030510,
+          "name": "firmware / pybadge",
+          "status": "queued",
+          "conclusion": null,
+          "headSha": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129138/job/142362030510"
+        },
+        {
+          "id": 142362030448,
+          "name": "firmware / stm32",
+          "status": "queued",
+          "conclusion": null,
+          "headSha": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129138/job/142362030448"
+        },
+        {
+          "id": 142362030445,
+          "name": "firmware / esp32",
+          "status": "queued",
+          "conclusion": null,
+          "headSha": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129138/job/142362030445"
+        },
+        {
+          "id": 142362030384,
+          "name": "firmware / microbit-v2",
+          "status": "completed",
+          "conclusion": "success",
+          "headSha": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129138/job/142362030384"
+        },
+        {
+          "id": 142358703890,
+          "name": "retro / msdos",
+          "status": "queued",
+          "conclusion": null,
+          "headSha": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129224/job/142358703890"
+        },
+        {
+          "id": 142358703843,
+          "name": "retro / cpmz80",
+          "status": "queued",
+          "conclusion": null,
+          "headSha": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129224/job/142358703843"
+        },
+        {
+          "id": 142358703600,
+          "name": "retro / cpm8080",
+          "status": "completed",
+          "conclusion": "success",
+          "headSha": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129224/job/142358703600"
+        },
+        {
+          "id": 142358697834,
+          "name": "Fresh application bundles with pinned Emscripten",
+          "status": "completed",
+          "conclusion": "success",
+          "headSha": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129205/job/142358697834"
+        },
+        {
+          "id": 142358696253,
+          "name": "wasm32",
+          "status": "completed",
+          "conclusion": "success",
+          "headSha": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129384/job/142358696253"
+        },
+        {
+          "id": 142358696201,
+          "name": "stc89c52rc",
+          "status": "completed",
+          "conclusion": "success",
+          "headSha": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129432/job/142358696201"
+        },
+        {
+          "id": 142358695666,
+          "name": "compiler-tools",
+          "status": "completed",
+          "conclusion": "success",
+          "headSha": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129384/job/142358695666"
+        },
+        {
+          "id": 142358695515,
+          "name": "Two original-source builds / ubuntu-24.04",
+          "status": "completed",
+          "conclusion": "success",
+          "headSha": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129324/job/142358695515"
+        },
+        {
+          "id": 142358695241,
+          "name": "rp2040-sram",
+          "status": "completed",
+          "conclusion": "success",
+          "headSha": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129450/job/142358695241"
+        },
+        {
+          "id": 142358695135,
+          "name": "Two original-source builds / macos-15-intel",
+          "status": "completed",
+          "conclusion": "success",
+          "headSha": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129324/job/142358695135"
+        },
+        {
+          "id": 142358695101,
+          "name": "plan",
+          "status": "completed",
+          "conclusion": "success",
+          "headSha": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129114/job/142358695101"
+        },
+        {
+          "id": 142358695094,
+          "name": "Fresh compiler build and native COM comparison",
+          "status": "completed",
+          "conclusion": "success",
+          "headSha": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129342/job/142358695094"
+        },
+        {
+          "id": 142358694982,
+          "name": "build-linux",
+          "status": "completed",
+          "conclusion": "success",
+          "headSha": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129351/job/142358694982"
+        },
+        {
+          "id": 142358694938,
+          "name": "riscv32-console",
+          "status": "completed",
+          "conclusion": "success",
+          "headSha": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129126/job/142358694938"
+        },
+        {
+          "id": 142358694892,
+          "name": "plan",
+          "status": "completed",
+          "conclusion": "success",
+          "headSha": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129138/job/142358694892"
+        },
+        {
+          "id": 142358694829,
+          "name": "selected-targets",
+          "status": "completed",
+          "conclusion": "success",
+          "headSha": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129150/job/142358694829"
+        },
+        {
+          "id": 142358694669,
+          "name": "isolated-core",
+          "status": "completed",
+          "conclusion": "success",
+          "headSha": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129150/job/142358694669"
+        },
+        {
+          "id": 142358693594,
+          "name": "cgen-host",
+          "status": "queued",
+          "conclusion": null,
+          "headSha": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129220/job/142358693594"
+        },
+        {
+          "id": 142358693562,
+          "name": "eater6502-rom",
+          "status": "completed",
+          "conclusion": "success",
+          "headSha": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129220/job/142358693562"
+        },
+        {
+          "id": 142358693188,
+          "name": "avr-profiles",
+          "status": "completed",
+          "conclusion": "success",
+          "headSha": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46564129220/job/142358693188"
+        }
+      ]
+    },
+    {
+      "pr": 30,
+      "headSha": "524f042d3cb3af4f3f2fb81db9370954a6316488",
+      "base": "work/d01-zmac-provenance-20261130",
+      "baseSha": "2aaa48573fb76552bf27cb76322318939264f6f7",
+      "hostedSource": {
+        "commit": "7262913370cd188e810c440fb03e4b13c85a0696",
+        "tree": "2d05a047ea0aa4ad55f7cce1324867ea07a3704b",
+        "parents": [
+          "2aaa48573fb76552bf27cb76322318939264f6f7",
+          "524f042d3cb3af4f3f2fb81db9370954a6316488"
+        ],
+        "treeIdenticalToHead": true
+      },
+      "required": 12,
+      "success": 8,
+      "pending": 4,
+      "failures": 0,
+      "unrelatedSkipped": 12,
+      "pendingJobs": [
+        {
+          "id": 142363268491,
+          "name": "Browser page and worker / chromium",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46563476912/job/142363268491"
+        },
+        {
+          "id": 142363268469,
+          "name": "Browser page and worker / firefox",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46563476912/job/142363268469"
+        },
+        {
+          "id": 142363268461,
+          "name": "Browser page and worker / webkit",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46563476912/job/142363268461"
+        },
+        {
+          "id": 142363268415,
+          "name": "Node 22 / ubuntu-24.04",
+          "status": "queued",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46563476912/job/142363268415"
+        }
+      ],
+      "checks": [
+        {
+          "id": 142363268491,
+          "name": "Browser page and worker / chromium",
+          "status": "queued",
+          "conclusion": null,
+          "headSha": "524f042d3cb3af4f3f2fb81db9370954a6316488",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46563476912/job/142363268491"
+        },
+        {
+          "id": 142363268469,
+          "name": "Browser page and worker / firefox",
+          "status": "queued",
+          "conclusion": null,
+          "headSha": "524f042d3cb3af4f3f2fb81db9370954a6316488",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46563476912/job/142363268469"
+        },
+        {
+          "id": 142363268461,
+          "name": "Browser page and worker / webkit",
+          "status": "queued",
+          "conclusion": null,
+          "headSha": "524f042d3cb3af4f3f2fb81db9370954a6316488",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46563476912/job/142363268461"
+        },
+        {
+          "id": 142363268427,
+          "name": "Node 22 / windows-latest",
+          "status": "completed",
+          "conclusion": "success",
+          "headSha": "524f042d3cb3af4f3f2fb81db9370954a6316488",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46563476912/job/142363268427"
+        },
+        {
+          "id": 142363268420,
+          "name": "Node 22 / macos-15-intel",
+          "status": "completed",
+          "conclusion": "success",
+          "headSha": "524f042d3cb3af4f3f2fb81db9370954a6316488",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46563476912/job/142363268420"
+        },
+        {
+          "id": 142363268415,
+          "name": "Node 22 / ubuntu-24.04",
+          "status": "queued",
+          "conclusion": null,
+          "headSha": "524f042d3cb3af4f3f2fb81db9370954a6316488",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46563476912/job/142363268415"
+        },
+        {
+          "id": 142361886441,
+          "name": "Compare original-source Linux and macOS packages",
+          "status": "completed",
+          "conclusion": "success",
+          "headSha": "524f042d3cb3af4f3f2fb81db9370954a6316488",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46563481510/job/142361886441"
+        },
+        {
+          "id": 142356587387,
+          "name": "compiler-tools",
+          "status": "completed",
+          "conclusion": "skipped",
+          "headSha": "524f042d3cb3af4f3f2fb81db9370954a6316488",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46563476761/job/142356587387"
+        },
+        {
+          "id": 142356586195,
+          "name": "retro / ${{ matrix.target }}",
+          "status": "completed",
+          "conclusion": "skipped",
+          "headSha": "524f042d3cb3af4f3f2fb81db9370954a6316488",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46563476763/job/142356586195"
+        },
+        {
+          "id": 142356560412,
+          "name": "Two original-source builds / macos-15-intel",
+          "status": "completed",
+          "conclusion": "success",
+          "headSha": "524f042d3cb3af4f3f2fb81db9370954a6316488",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46563481510/job/142356560412"
+        },
+        {
+          "id": 142356559939,
+          "name": "Two original-source builds / ubuntu-24.04",
+          "status": "completed",
+          "conclusion": "success",
+          "headSha": "524f042d3cb3af4f3f2fb81db9370954a6316488",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46563481510/job/142356559939"
+        },
+        {
+          "id": 142356542418,
+          "name": "avr-profiles",
+          "status": "completed",
+          "conclusion": "skipped",
+          "headSha": "524f042d3cb3af4f3f2fb81db9370954a6316488",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46563476697/job/142356542418"
+        },
+        {
+          "id": 142356541528,
+          "name": "eater6502-rom",
+          "status": "completed",
+          "conclusion": "skipped",
+          "headSha": "524f042d3cb3af4f3f2fb81db9370954a6316488",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46563476697/job/142356541528"
+        },
+        {
+          "id": 142356540087,
+          "name": "cgen-host",
+          "status": "completed",
+          "conclusion": "success",
+          "headSha": "524f042d3cb3af4f3f2fb81db9370954a6316488",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46563476697/job/142356540087"
+        },
+        {
+          "id": 142356539730,
+          "name": "Fresh compiler build and native COM comparison",
+          "status": "completed",
+          "conclusion": "success",
+          "headSha": "524f042d3cb3af4f3f2fb81db9370954a6316488",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46563476912/job/142356539730"
+        },
+        {
+          "id": 142356538659,
+          "name": "rp2040-sram",
+          "status": "completed",
+          "conclusion": "skipped",
+          "headSha": "524f042d3cb3af4f3f2fb81db9370954a6316488",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46563476935/job/142356538659"
+        },
+        {
+          "id": 142356538281,
+          "name": "firmware / ${{ matrix.target }}",
+          "status": "completed",
+          "conclusion": "skipped",
+          "headSha": "524f042d3cb3af4f3f2fb81db9370954a6316488",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46563476722/job/142356538281"
+        },
+        {
+          "id": 142356538131,
+          "name": "stc89c52rc",
+          "status": "completed",
+          "conclusion": "skipped",
+          "headSha": "524f042d3cb3af4f3f2fb81db9370954a6316488",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46563476989/job/142356538131"
+        },
+        {
+          "id": 142356538098,
+          "name": "artifact / ${{ matrix.target }}",
+          "status": "completed",
+          "conclusion": "skipped",
+          "headSha": "524f042d3cb3af4f3f2fb81db9370954a6316488",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46563476796/job/142356538098"
+        },
+        {
+          "id": 142356538026,
+          "name": "build-linux",
+          "status": "completed",
+          "conclusion": "success",
+          "headSha": "524f042d3cb3af4f3f2fb81db9370954a6316488",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46563476689/job/142356538026"
+        },
+        {
+          "id": 142356537864,
+          "name": "riscv32-console",
+          "status": "completed",
+          "conclusion": "skipped",
+          "headSha": "524f042d3cb3af4f3f2fb81db9370954a6316488",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46563476799/job/142356537864"
+        },
+        {
+          "id": 142356537672,
+          "name": "wasm32",
+          "status": "completed",
+          "conclusion": "skipped",
+          "headSha": "524f042d3cb3af4f3f2fb81db9370954a6316488",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46563476761/job/142356537672"
+        },
+        {
+          "id": 142356537349,
+          "name": "plan",
+          "status": "completed",
+          "conclusion": "skipped",
+          "headSha": "524f042d3cb3af4f3f2fb81db9370954a6316488",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46563476796/job/142356537349"
+        },
+        {
+          "id": 142356537237,
+          "name": "plan",
+          "status": "completed",
+          "conclusion": "skipped",
+          "headSha": "524f042d3cb3af4f3f2fb81db9370954a6316488",
+          "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46563476722/job/142356537237"
+        }
+      ]
+    }
+  ],
+  "p03D02": {
+    "run": 46564129324,
+    "job": 142363835918,
+    "receipt": {
+      "schemaVersion": 1,
+      "scope": "byte-identical independent original-source builds",
+      "sourceCommit": "d0fcc487e6bfd3e1356bfc9ac5a081fe864f9db7",
+      "compilerVersion": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.64 (a1fe3902bf73a3802eae0357d273d0e37ea79898)",
+      "comparedBuilds": 2,
+      "sourceInputs": 790,
+      "generatedInputs": [
+        {
+          "path": "COPYING",
+          "size": 1301,
+          "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+        },
+        {
+          "path": "COPYING.brickwright",
+          "size": 1698,
+          "sha256": "35f59742bfd31757a93484a451a1a6594f33b5bbd159024710023ed80e75c77e"
+        },
+        {
+          "path": "COPYING.compiler-rt",
+          "size": 16708,
+          "sha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d"
+        },
+        {
+          "path": "COPYING.emscripten",
+          "size": 5093,
+          "sha256": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86"
+        },
+        {
+          "path": "COPYING.libcxx",
+          "size": 16703,
+          "sha256": "539dd7aed86e8a4f12cbdd0e6c50c189c7d74847e4fecc64ce2c6ee3a01da38b"
+        },
+        {
+          "path": "COPYING.libcxxabi",
+          "size": 16706,
+          "sha256": "e2b35be49f7284a45b7baca8fc7b3ab7440e7902392b2528a457816b5bb2a15c"
+        },
+        {
+          "path": "COPYING.musl",
+          "size": 6204,
+          "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af"
+        },
+        {
+          "path": "COPYING.zmac",
+          "size": 3474,
+          "sha256": "cca74d13baef37e94533c23dbd973f41f5ca52e6b422fc1f7ede7a7012d098ad"
+        },
+        {
+          "path": "board-host.mjs",
+          "size": 14925,
+          "sha256": "370bd1f712225e9746e1b637a3510e0af5196bd46b4489430c4fce51e1eb5b12"
+        },
+        {
+          "path": "build.json",
+          "size": 495,
+          "sha256": "efade706ced25a0760cc9ea6a3be18354663dddcd75c14f215db24f59acee7ae"
+        },
+        {
+          "path": "cowbe-8080.c",
+          "size": 527056,
+          "sha256": "2275d423af81d698a472d9c22de93abcd6a2630e13682992ad5a8e57033dea73"
+        },
+        {
+          "path": "cowbe-z80.c",
+          "size": 627078,
+          "sha256": "9366f3ef05905b6693e810ac4042964d9876af1bfd7ddc4697a34bfb0be2065f"
+        },
+        {
+          "path": "cowfe-16bit.c",
+          "size": 754943,
+          "sha256": "59ce94178004bcb8c5ee428cae8f21ba879d84687117acb20e91fcef1b36c8ec"
+        },
+        {
+          "path": "cowgol-cpm.mjs",
+          "size": 17746,
+          "sha256": "3c3784b4efa1b180d8addaf6a559cf2634c0018a2f2d3213f876021d2e19e856"
+        },
+        {
+          "path": "cowgol.h",
+          "size": 2337,
+          "sha256": "eabb40181fdccbb3bb66218671b64dd5c64c3de8105005cca1143e0398e3423b"
+        },
+        {
+          "path": "cowlink-ncpm.c",
+          "size": 166692,
+          "sha256": "62f1df23672dd22611715ea96ec00036f8b88952d425cd5909303314666d79c6"
+        },
+        {
+          "path": "cowlink-ncpmz.c",
+          "size": 166687,
+          "sha256": "5ff8fac3a2c1221b64607a48b27a68563de3d48d2732be9a07667709e35cc11e"
+        },
+        {
+          "path": "mio.c",
+          "size": 2548,
+          "sha256": "840e20a18572b33e1c7f16ac208b710ce4bed28f45119c75da3a7933f153fd0e"
+        },
+        {
+          "path": "mio.h",
+          "size": 448,
+          "sha256": "fcb4bdad21fa21c61dd2d24466c740676448885308d923a3b317c8919b353319"
+        },
+        {
+          "path": "parser.c",
+          "size": 402297,
+          "sha256": "e7f728593034bae78a18b641ea5d09683d17edc92e9080b9057ca2374b46207f"
+        },
+        {
+          "path": "parser.h",
+          "size": 10108,
+          "sha256": "5aec91db57484cc944f974a0a6704c6e7c08a00ae2f9305ab9eb99fd501c3b52"
+        },
+        {
+          "path": "rebuild.py",
+          "size": 3866,
+          "sha256": "8a7653f48335e825b2690eac59038154d19c8e846758148202de2f8611cf5dd8"
+        },
+        {
+          "path": "runtime.json",
+          "size": 69910,
+          "sha256": "a343025cb23019ba30c9809e86d983ed4c018ee9549b0baf316ada0774e59032"
+        },
+        {
+          "path": "zi80dis.cpp",
+          "size": 55022,
+          "sha256": "f873b9e29759b894c89f9f9247598ad24b2b728eb62d0b809ef62b51a1a5eb6b"
+        },
+        {
+          "path": "zi80dis.h",
+          "size": 3116,
+          "sha256": "0bae061591d7834ffe73d38d553e7b80283f0761f9323ec46be8436d50e96578"
+        }
+      ],
+      "runtimeObjects": [
+        {
+          "path": "/cowgol/rt/cpm/cowgol.coo",
+          "size": 15692,
+          "sha256": "9a399442cb2c81fe69364464bb6c1a2daea6061484a54c607292e6b3d71cfc65"
+        },
+        {
+          "path": "/cowgol/rt/cpmz/cowgol.coo",
+          "size": 8406,
+          "sha256": "f875590c436c6f6897ea1d2aade261a11831074f865a3042acb85b5084c9f85e"
+        }
+      ],
+      "files": [
+        {
+          "path": "COPYING",
+          "size": 1301,
+          "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+        },
+        {
+          "path": "COPYING.brickwright",
+          "size": 1698,
+          "sha256": "35f59742bfd31757a93484a451a1a6594f33b5bbd159024710023ed80e75c77e"
+        },
+        {
+          "path": "COPYING.compiler-rt",
+          "size": 16708,
+          "sha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d"
+        },
+        {
+          "path": "COPYING.emscripten",
+          "size": 5093,
+          "sha256": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86"
+        },
+        {
+          "path": "COPYING.libcxx",
+          "size": 16703,
+          "sha256": "539dd7aed86e8a4f12cbdd0e6c50c189c7d74847e4fecc64ce2c6ee3a01da38b"
+        },
+        {
+          "path": "COPYING.libcxxabi",
+          "size": 16706,
+          "sha256": "e2b35be49f7284a45b7baca8fc7b3ab7440e7902392b2528a457816b5bb2a15c"
+        },
+        {
+          "path": "COPYING.musl",
+          "size": 6204,
+          "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af"
+        },
+        {
+          "path": "COPYING.zmac",
+          "size": 3474,
+          "sha256": "cca74d13baef37e94533c23dbd973f41f5ca52e6b422fc1f7ede7a7012d098ad"
+        },
+        {
+          "path": "board-host.mjs",
+          "size": 14925,
+          "sha256": "370bd1f712225e9746e1b637a3510e0af5196bd46b4489430c4fce51e1eb5b12"
+        },
+        {
+          "path": "cowbe-8080.mjs",
+          "size": 60915,
+          "sha256": "cc9242effb89d6402cd2fcefab9ecba8773c54762f0acb4ae602c37fe09f777a"
+        },
+        {
+          "path": "cowbe-8080.wasm",
+          "size": 103409,
+          "sha256": "a3302d243013bfab28fba88397ebafa15e3b394c68a1adf024d804e1dca81a10"
+        },
+        {
+          "path": "cowbe-z80.mjs",
+          "size": 60913,
+          "sha256": "043d1e2354dc688e8d85ab5182dcb5ff645b103b08911c1149a4791b2733da51"
+        },
+        {
+          "path": "cowbe-z80.wasm",
+          "size": 119818,
+          "sha256": "4b274df0d1fb103cd443c2c469bf9fa6894dd9d6189de6c96d86b3d6b52ebe57"
+        },
+        {
+          "path": "cowfe-16bit.mjs",
+          "size": 60917,
+          "sha256": "dddd863b54538849d8a3451106e325a8afaed0d6042621fa5780fc586949dc40"
+        },
+        {
+          "path": "cowfe-16bit.wasm",
+          "size": 130568,
+          "sha256": "e34a4600425060516276a3e7cabf449159606fb560f242f96611a2f8ff6ccd99"
+        },
+        {
+          "path": "cowgol-cpm.mjs",
+          "size": 17746,
+          "sha256": "3c3784b4efa1b180d8addaf6a559cf2634c0018a2f2d3213f876021d2e19e856"
+        },
+        {
+          "path": "cowlink-ncpm.mjs",
+          "size": 60919,
+          "sha256": "952b69257ddc7775efbb6fdf2c0e29c5c59d7bf6e7c3edf2e5be9fd349414a7b"
+        },
+        {
+          "path": "cowlink-ncpm.wasm",
+          "size": 32969,
+          "sha256": "6180def5f823904de82af160bbf1979a2b13f9470700f9fdf3db3cbfb41477ec"
+        },
+        {
+          "path": "cowlink-ncpmz.mjs",
+          "size": 60921,
+          "sha256": "15736af92abf4c530f8a76a8118ff8cec3d4ac1df2fa18ed68920e04071cd0d7"
+        },
+        {
+          "path": "cowlink-ncpmz.wasm",
+          "size": 32969,
+          "sha256": "ba57ce2a79f251dfdf7c9629b1492c9b7f85626cf131fdbd67434d41afa1e83d"
+        },
+        {
+          "path": "manifest.json",
+          "size": 133796,
+          "sha256": "8e94cb8e2bac6e6a4e72128ffd2e980a4dfdc9aa0b540201164b8ff0553774ad"
+        },
+        {
+          "path": "runtime.json",
+          "size": 69910,
+          "sha256": "a343025cb23019ba30c9809e86d983ed4c018ee9549b0baf316ada0774e59032"
+        },
+        {
+          "path": "sources.tar.gz",
+          "size": 504801,
+          "sha256": "574a61f5407efa1c5eb8c79314d821194e0fe084bf43e364e64d15a507836822"
+        },
+        {
+          "path": "zmac.mjs",
+          "size": 66681,
+          "sha256": "d73bb84578f4d2e79f80e6898ef9ec02af68961faa4576c5cbb0eb58bb6a287e"
+        },
+        {
+          "path": "zmac.wasm",
+          "size": 161016,
+          "sha256": "20ce76255ce66c67ccd62412443caa34e348761751d6fd639c63836359236e62"
+        }
+      ]
+    },
+    "artifacts": [
+      {
+        "id": 15448145140,
+        "name": "original-source-receipts-ubuntu-24.04",
+        "size_in_bytes": 3543,
+        "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15448145140",
+        "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15448145140/zip",
+        "expired": false,
+        "created_at": "2026-12-01T03:01:29Z",
+        "expires_at": "2027-03-01T02:50:43Z",
+        "updated_at": "2026-12-01T03:01:29Z",
+        "digest": "sha256:a6cba31f85a60c67ead54621d97566392accfe60e75eed314a8ee85b7abec478",
+        "workflow_run": {
+          "id": 46564129324,
+          "repository_id": 1475321133,
+          "head_repository_id": 1475321133,
+          "head_branch": "work/d02-core-isolation-20261130",
+          "head_sha": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7"
+        }
+      },
+      {
+        "id": 15448055244,
+        "name": "original-source-package-ubuntu-24.04",
+        "size_in_bytes": 861813,
+        "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15448055244",
+        "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15448055244/zip",
+        "expired": false,
+        "created_at": "2026-12-01T03:01:27Z",
+        "expires_at": "2027-03-01T02:50:43Z",
+        "updated_at": "2026-12-01T03:01:27Z",
+        "digest": "sha256:0aad94107e7e1ceb194a191d6dc213dc996ee1c679a7df0dba81f027a12cf4f4",
+        "workflow_run": {
+          "id": 46564129324,
+          "repository_id": 1475321133,
+          "head_repository_id": 1475321133,
+          "head_branch": "work/d02-core-isolation-20261130",
+          "head_sha": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7"
+        }
+      },
+      {
+        "id": 15447837117,
+        "name": "original-source-package-macos-15-intel",
+        "size_in_bytes": 861813,
+        "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15447837117",
+        "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15447837117/zip",
+        "expired": false,
+        "created_at": "2026-12-01T03:03:06Z",
+        "expires_at": "2027-03-01T02:50:43Z",
+        "updated_at": "2026-12-01T03:03:06Z",
+        "digest": "sha256:77eb9c3abef7269731f35c89048dbf673bb509f0a1f1b8d630a9cb06b2d57708",
+        "workflow_run": {
+          "id": 46564129324,
+          "repository_id": 1475321133,
+          "head_repository_id": 1475321133,
+          "head_branch": "work/d02-core-isolation-20261130",
+          "head_sha": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7"
+        }
+      },
+      {
+        "id": 15447577767,
+        "name": "original-source-receipts-macos-15-intel",
+        "size_in_bytes": 3542,
+        "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15447577767",
+        "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15447577767/zip",
+        "expired": false,
+        "created_at": "2026-12-01T03:03:08Z",
+        "expires_at": "2027-03-01T02:50:43Z",
+        "updated_at": "2026-12-01T03:03:08Z",
+        "digest": "sha256:064cc8525e96241d514b27782a341900c27e662cd95554c5ca3a1edf6997f900",
+        "workflow_run": {
+          "id": 46564129324,
+          "repository_id": 1475321133,
+          "head_repository_id": 1475321133,
+          "head_branch": "work/d02-core-isolation-20261130",
+          "head_sha": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7"
+        }
+      },
+      {
+        "id": 15447364993,
+        "name": "original-source-cross-host-comparison",
+        "size_in_bytes": 2528,
+        "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15447364993",
+        "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15447364993/zip",
+        "expired": false,
+        "created_at": "2026-12-01T03:10:55Z",
+        "expires_at": "2027-03-01T02:50:43Z",
+        "updated_at": "2026-12-01T03:10:55Z",
+        "digest": "sha256:d5b4aae7bd288eda0812d84680b94d91836930eaa93cd619ace5c4e165579289",
+        "workflow_run": {
+          "id": 46564129324,
+          "repository_id": 1475321133,
+          "head_repository_id": 1475321133,
+          "head_branch": "work/d02-core-isolation-20261130",
+          "head_sha": "6362f95e1d7dc88e3f9f7041cfbef2eec81dd7d7"
+        }
+      }
+    ]
+  },
+  "caveats": [
+    "This snapshot establishes current-head/hosted-merge evidence only; it does not qualify a future integration tree.",
+    "D03 remains stacked on D01; do not merge it into the work base.",
+    "The initial snapshot retained an unavailable running-job log. logs/142363835918.log now contains the completed successful D02 cross-host comparison."
+  ]
+}
+

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "d97048a3cc585390cb03043f128124bc9bb6f297",
+  "workflowRun": 46516131013,
+  "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46516131013",
+  "status": "queued",
+  "jobs": [
+    {
+      "id": 142192116073,
+      "name": "Two original-source builds / macos-15-intel",
+      "status": "queued",
+      "conclusion": null,
+      "steps": null
+    },
+    {
+      "id": 142192116748,
+      "name": "Two original-source builds / ubuntu-24.04",
+      "status": "queued",
+      "conclusion": null,
+      "steps": null
+    }
+  ],
+  "previousRepairedRun": {
+    "sourceCommit": "5ca21946b4cb32a55f7c1f5e5dceb4c5ca704c42",
+    "workflowRun": 46515585546,
+    "conclusion": "cancelled"
+  },
+  "acceptance": {
+    "buildJobs": [
+      "Two original-source builds / ubuntu-24.04",
+      "Two original-source builds / macos-15-intel"
+    ],
+    "requiredBuildSteps": [
+      "Perturb generator ordering and verify compiler fixed point",
+      "Independently regenerate and build two complete packages"
+    ],
+    "comparisonJob": "Compare original-source Linux and macOS packages",
+    "comparisonStep": "Require exact sources, runtime objects, payloads and archives"
+  },
+  "qualification": false
+}

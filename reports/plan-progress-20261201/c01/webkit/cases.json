@@ -1,0 +1,99 @@
+[
+  {
+    "name": "host-arithmetic",
+    "profile": "host",
+    "expected": "8 4 -10 42\n",
+    "source": "include \"cowgol.coh\";\n      print_i8(@bytesof intptr); print_char(' '); print_i8(@bytesof int32); print_char(' ');\n      var value: int32 := -21; var quotient := value / 2;\n      if quotient != -10 then ExitWithError(); end if; print(\"-\"); print_i32((-quotient) as uint32); print_char(' ');\n      var values: uint8[] := {20, 21, 1}; var p := &values[0];\n      var total: uint8 := 0; var i: uint8 := 0;\n      while i < 3 loop total := total + [p]; p := @next p; i := i + 1; end loop;\n      print_i8(total); print_nl();"
+  },
+  {
+    "name": "host-allocator",
+    "profile": "host",
+    "configuration": {
+      "ramSize": 128
+    },
+    "expected": "42\n",
+    "source": "include \"cowgol.coh\"; include \"malloc.coh\";\n      @asm \"if ((char*)__himem - (char*)__lomem != 128) abort();\";\n      var p := Alloc(4096); if [p] != 0 then ExitWithError(); end if;\n      [p] := 42; print_i8([p]); print_nl(); Free(p);"
+  },
+  {
+    "name": "host-args-input",
+    "profile": "host",
+    "args": [
+      "alpha",
+      "beta"
+    ],
+    "input": "Z",
+    "expected": "alpha\nbeta\nZ\n",
+    "source": "include \"cowgol.coh\"; include \"argv.coh\";\n      ArgvInit(); loop var arg := ArgvNext(); if arg == nil then break; end if; print(arg); print_nl(); end loop;\n      print_char(get_char()); print_nl();"
+  },
+  {
+    "name": "source-include-first",
+    "profile": "host",
+    "filename": "src/main.cow",
+    "includePaths": [
+      "first",
+      "second"
+    ],
+    "expected": "11\n",
+    "files": {
+      "src/answer.coh": "const answer := 11;",
+      "first/answer.coh": "const answer := 22;",
+      "second/answer.coh": "const answer := 33;",
+      "answer.coh": "const answer := 44;"
+    },
+    "source": "include \"cowgol.coh\"; include \"answer.coh\"; print_i8(answer); print_nl();"
+  },
+  {
+    "name": "user-include-order",
+    "profile": "host",
+    "filename": "src/main.cow",
+    "includePaths": [
+      "first",
+      "second"
+    ],
+    "expected": "22\n",
+    "files": {
+      "first/answer.coh": "const answer := 22;",
+      "second/answer.coh": "const answer := 33;",
+      "answer.coh": "const answer := 44;"
+    },
+    "source": "include \"cowgol.coh\"; include \"answer.coh\"; print_i8(answer); print_nl();"
+  },
+  {
+    "name": "console",
+    "profile": "embedded-console",
+    "configuration": {
+      "ramSize": 256
+    },
+    "expected": "-2147483648\n2147483647\nempty arguments\n",
+    "source": "include \"cowgol.coh\"; include \"brickwright.coh\"; include \"argv.coh\";\n      @asm \"if ((char*)__himem - (char*)__lomem != 256) abort();\";\n      bw_print_number(-2147483648); bw_print_number(2147483647);\n      ArgvInit(); if ArgvNext() != nil then ExitWithError(); end if; bw_print_text(\"empty arguments\");"
+  },
+  {
+    "name": "host-callbacks",
+    "profile": "host",
+    "configuration": {
+      "withBrickwright": true,
+      "noPosix": true
+    },
+    "expected": "-7\ncalled\n",
+    "hostSource": "#include <stdint.h>\n#include <stdio.h>\nint32_t cowgol_bw_digital_read(int32_t pin) { if (pin != 13) return 1; return -7; }\nvoid cowgol_bw_print_text(const char *text) { puts(text); }\n",
+    "source": "include \"cowgol.coh\"; include \"brickwright.coh\";\n      if bw_digital_read(13) != -7 then ExitWithError(); end if; print(\"-7\\n\"); bw_print_text(\"called\");"
+  },
+  {
+    "name": "host-entry",
+    "profile": "host",
+    "configuration": {
+      "noMain": true,
+      "noArgs": true,
+      "noPosix": true
+    },
+    "expected": "host calls cmain\n",
+    "hostSource": "extern void cmain(void);\nint main(void) { cmain(); return 0; }\n",
+    "source": "include \"cowgol.coh\"; include \"argv.coh\"; ArgvInit(); if ArgvNext() != nil then ExitWithError(); end if; print(\"host calls cmain\\n\");"
+  },
+  {
+    "name": "missing-callback",
+    "profile": "embedded-console",
+    "linkFails": "cowgol_bw_millis",
+    "source": "include \"cowgol.coh\"; include \"brickwright.coh\"; bw_print_number(bw_millis());"
+  }
+]

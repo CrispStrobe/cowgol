@@ -1,0 +1,52 @@
+Environment changed --- regenerating
+AB
+loading build.py
+loading config.py
+loading native_targets.py
+loading src/toolchains.py
+loading build/c.py
+loading build/utils.py
+loading build/toolchain.py
+loading build/tass64.py
+loading build/nasm.py
+loading src/cowfe/build.py
+loading src/build.py
+loading third_party/lemon/build.py
+loading bootstrap/build.py
+loading rt/cgen/build.py
+loading src/cowbe/build.py
+loading tools/newgen/build.py
+loading build/yacc.py
+loading build/gpp.py
+loading src/cowlink/build.py
+loading src/cowwrap/build.py
+loading examples/build.py
+[1/87] LEMON tools/newgen/+parser
+[2/87] FLEX tools/newgen/+lexer
+[3/87] MKIBURGCODES src/+iburgcodes
+[4/87] CLINK third_party/lemon/+lemon-cowgol
+[5/87] CC tools/newgen/+newgen/tools/newgen/main.c
+[6/87] CC tools/newgen/+newgen/tools/newgen/utils.c
+[7/87] CC tools/newgen/+newgen/tools/newgen/+parser/parser.c
+[8/87] CC tools/newgen/+newgen/tools/newgen/+lexer/lexer.yy.c
+[9/87] COPY src/cowfe/+arch-cgen
+[10/87] LEMON-COWGOL src/cowfe/+parser
+[11/87] MKCOBOUT src/+coboutcoh
+[12/87] CC bootstrap/+cowfe/bootstrap/cowfe-cgen.bootstrap.c
+[13/87] MKMIDCODESFE src/+midcodesfecoh
+[14/87] CLINK bootstrap/+cowfe
+[15/87] CC bootstrap/+cowwrap/bootstrap/cowwrap.bootstrap.c
+[16/87] CLINK tools/newgen/+newgen
+[17/87] RULE src/cowbe/+src/cowbe/+gen-cgen/preprocessed
+[18/87] CC bootstrap/+cowbe/bootstrap/cowbe-cgen.bootstrap.c
+[19/87] CLINK bootstrap/+cowbe
+[20/87] CLINK bootstrap/+cowwrap
+[21/87] CC bootstrap/+cowlink/bootstrap/cowlink-cgen.bootstrap.c
+[22/87] COWFE-NCGEN src/cowfe/+src/cowfe/+src/cowfe/+cowfe-for-cgen-with-ncgen/main/cowfe
+FAILED: .obj/src/cowfe/+src/cowfe/+src/cowfe/+cowfe-for-cgen-with-ncgen/main/cowfe/cowfe-for-cgen-with-ncgen/main.cob 
+rm -rf .obj/src/cowfe/+src/cowfe/+src/cowfe/+cowfe-for-cgen-with-ncgen/main/cowfe/sandbox&&python3 build/_sandbox.py --link -s .obj/src/cowfe/+src/cowfe/+src/cowfe/+cowfe-for-cgen-with-ncgen/main/cowfe/sandbox src/cowfe/regcache.coh rt/malloc.coh rt/cgen/argv.coh .obj/bootstrap/+cowfe/cowfe src/cowfe/midcodec.coh rt/strings.coh src/cowfe/namespace.coh rt/fileio.coh .obj/src/cowfe/+arch-cgen/arch.coh rt/cgen/file.coh src/cowfe/allocator.coh rt/cgen/cowgol.coh .obj/src/+coboutcoh/cobout.coh src/cowfe/main.cow src/cowfe/symbols.coh .obj/src/+midcodesfecoh/midcodesfe.coh .obj/src/cowfe/+parser/parser.tokens.coh src/cowfe/emitter.coh src/cowfe/treewalker.coh src/cowfe/codegen.coh .obj/src/cowfe/+parser/parser.coh include/coodecls.coh src/cowfe/types.coh src/cowfe/expressions.coh src/cowfe/lexer.coh rt/common.coh rt/common-file.coh&&(cd .obj/src/cowfe/+src/cowfe/+src/cowfe/+cowfe-for-cgen-with-ncgen/main/cowfe/sandbox && mkdir -p .obj/src/cowfe/+src/cowfe/+src/cowfe/+cowfe-for-cgen-with-ncgen/main/cowfe/cowfe-for-cgen-with-ncgen )&&(cd .obj/src/cowfe/+src/cowfe/+src/cowfe/+cowfe-for-cgen-with-ncgen/main/cowfe/sandbox && chronic .obj/bootstrap/+cowfe/cowfe -I.obj/src/cowfe/+parser/ -Iinclude/ -I.obj/src/cowfe/+arch-cgen/ -Irt/ -I.obj/src/+midcodesfecoh/ -Irt/cgen/ -I.obj/src/+coboutcoh/ -Isrc/cowfe/ src/cowfe/main.cow .obj/src/cowfe/+src/cowfe/+src/cowfe/+cowfe-for-cgen-with-ncgen/main/cowfe/cowfe-for-cgen-with-ncgen/main.cob )&&python3 build/_sandbox.py --export -s .obj/src/cowfe/+src/cowfe/+src/cowfe/+cowfe-for-cgen-with-ncgen/main/cowfe/sandbox .obj/src/cowfe/+src/cowfe/+src/cowfe/+cowfe-for-cgen-with-ncgen/main/cowfe/cowfe-for-cgen-with-ncgen/main.cob
+Can't locate IPC/Run.pm in @INC (you may need to install the IPC::Run module) (@INC entries checked: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/x86_64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /workspace/scratch/a92682616808/toolchain/root/usr/bin/chronic line 57.
+BEGIN failed--compilation aborted at /workspace/scratch/a92682616808/toolchain/root/usr/bin/chronic line 57.
+[23/87] NEWGEN src/cowbe/+gen-cgen
+ninja: build stopped: subcommand failed.
+make: *** [build/ab.mk:130: +target-nncgen] Error 1

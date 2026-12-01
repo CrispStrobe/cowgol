@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "scope": "D03 integration with qualified P03/A01/P04 and reconciled D01; independent package source comparison",
+  "sourceCommit": "524f042d3cb3af4f3f2fb81db9370954a6316488",
+  "sourceTree": "2d05a047ea0aa4ad55f7cce1324867ea07a3704b",
+  "sourceDirty": false,
+  "sourceChangedDuringBuild": false,
+  "boardCommit": "7ae919fdd9c88901617d0379bb537152154868de",
+  "compilerVersion": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.64 (a1fe3902bf73a3802eae0357d273d0e37ea79898)",
+  "host": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "python": "3.12.14"
+  },
+  "before": {
+    "producerCommit": "5cd71f8a819e7ec3d57e7c7245fdb93361df4026",
+    "remoteEquivalent": "5b3b9583cbb39923c9dff350da3ee1af6925cfa6",
+    "tree": "6ec5553b53e3af5c091c06a457acb6140e395bbc",
+    "cleanSource": true,
+    "packageVerifierControls": {
+      "passed": 16,
+      "failed": 0
+    },
+    "comparisonControls": {
+      "passed": 2,
+      "errors": 2,
+      "log": "comparison-before.log"
+    },
+    "failures": [
+      "forged source hash is correctly refused by trusted checkout verification",
+      "generated-C witness omitted D03 component-record updates and failed before reaching build comparison"
+    ]
+  },
+  "repair": {
+    "changedPaths": [
+      "tests/cpm-wasm/test_build_comparison.py"
+    ],
+    "productionVerifierChanged": false,
+    "sourceHashControl": "reject forged original bytes after rewriting artifact records",
+    "generatedSourceControl": "re-sign complete component inventory, require individual verification to pass, then reject unequal generated C"
+  },
+  "checks": {
+    "originalSourceComparison": {
+      "passed": true,
+      "independentBuilds": 2,
+      "sourceInputs": 792,
+      "preparedInputs": 28,
+      "allPayloadAndManifestFiles": 28,
+      "runtimeObjects": 2,
+      "receipt": "original-source-comparison.json"
+    },
+    "preparedSourceReconstruction": {
+      "passed": true,
+      "byteIdenticalPayloads": 26,
+      "receipt": "prepared-reconstruction.json"
+    },
+    "comparisonControls": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "log": "comparison-after.log"
+    },
+    "packageVerifierControls": {
+      "passed": 16,
+      "failed": 0,
+      "skipped": 0,
+      "log": "bundle-verifier-after.log"
+    },
+    "publicationControls": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "sourceTree": "6ec5553b53e3af5c091c06a457acb6140e395bbc",
+      "log": "publication-tests.log"
+    },
+    "compilerAndBoardHosts": {
+      "passed": 39,
+      "failed": 0,
+      "skipped": 0,
+      "sourceTree": "6ec5553b53e3af5c091c06a457acb6140e395bbc",
+      "log": "host-tests.log"
+    },
+    "nativeReferences": {
+      "builtPrograms": 16,
+      "sourceCommit": "524f042d3cb3af4f3f2fb81db9370954a6316488",
+      "receipt": "native/manifest.json"
+    },
+    "node": {
+      "environment": "node",
+      "version": "v24.22.3",
+      "platform": "linux",
+      "architecture": "x64",
+      "mainRuns": 19,
+      "workerRuns": 19,
+      "mainWorkerReceiptsEqual": true,
+      "parentResponsive": true,
+      "guestEnteredLoop": true,
+      "workerTerminated": true,
+      "freshWorkerPassed": true,
+      "hostExitCodePreserved": true,
+      "receipt": "node.json",
+      "passed": true
+    },
+    "chromium": {
+      "environment": "browser",
+      "version": "151.0.7922.34",
+      "browser": "chromium",
+      "pageRuns": 20,
+      "workerRuns": 20,
+      "pageWorkerReceiptsEqual": true,
+      "parentResponsive": true,
+      "guestEnteredLoop": true,
+      "workerTerminated": true,
+      "freshWorkerPassed": true,
+      "receipt": "chromium.json",
+      "passed": true
+    },
+    "firefox": {
+      "environment": "browser",
+      "version": "153.0",
+      "browser": "firefox",
+      "pageRuns": 20,
+      "workerRuns": 20,
+      "pageWorkerReceiptsEqual": true,
+      "parentResponsive": true,
+      "guestEnteredLoop": true,
+      "workerTerminated": true,
+      "freshWorkerPassed": true,
+      "receipt": "firefox.json",
+      "passed": true
+    },
+    "webkit": {
+      "environment": "browser",
+      "version": "26.5",
+      "browser": "webkit",
+      "pageRuns": 20,
+      "workerRuns": 20,
+      "pageWorkerReceiptsEqual": true,
+      "parentResponsive": true,
+      "guestEnteredLoop": true,
+      "workerTerminated": true,
+      "freshWorkerPassed": true,
+      "receipt": "webkit.json",
+      "passed": true
+    }
+  },
+  "environmentSetupFailures": [
+    "build-missing-lua.log",
+    "build-missing-m4.log",
+    "build-missing-perl-ipc.log"
+  ],
+  "browserEnvironment": {
+    "playwrightVersion": "1.62.0",
+    "browserPath": "/workspace/scratch/cd2c9258c073/toolchain/browsers",
+    "webkitLibraryResolution": "Manually extracted libraries supplied through LD_LIBRARY_PATH. Only the system-ldconfig host-library precheck was skipped; the unchanged WebKit execution suite ran successfully."
+  },
+  "remaining": [
+    "Hosted exact-head qualification remains required.",
+    "Reconcile qualified D02 without losing COMPONENTS.source_names, native_targets.py or src/toolchains.py.",
+    "Retarget D03 to main after D01 integration; do not merge into the temporary work base.",
+    "No Safari/macOS, Windows, physical-device or default-payload licensing clearance is claimed by this local Linux run."
+  ],
+  "artifacts": [
+    {
+      "path": "cowgol-cpm-wasm-tools.zip",
+      "size": 901906,
+      "sha256": "4425fdcfc571753ed062a5dbf81f772c5f3289bd09cb7d59c58fc575e714c074"
+    },
+    {
+      "path": "native-reference-programs.zip",
+      "size": 12850,
+      "sha256": "adc90f1d6a84b115248b528499c15dfbeb5bf0ac0545e24b0778ab6837f3e9c8"
+    }
+  ]
+}

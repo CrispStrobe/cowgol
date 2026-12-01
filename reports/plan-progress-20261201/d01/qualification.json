@@ -1,0 +1,70 @@
+{
+  "localMergeCommit": "07208dfb02451cf2bc768d55e2776c5aae874e8b",
+  "tree": "0b59ed48ca659ea01d331d3174fedb767d4a3aa2",
+  "parents": [
+    "18c4e6f4b8bd52cbcc24ad65e0e3496cb980a426",
+    "0dcbb389a15ec14146e4f5c5c7c6e23d85f651ae"
+  ],
+  "resolution": {
+    "path": ".gitattributes",
+    "description": "Preserve four trusted zmac/Bison notice byte rules and both P04 application helper byte rules. No other merge conflicts."
+  },
+  "environment": {
+    "system": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14",
+    "node": "v24.22.3",
+    "boardCommit": "7ae919fdd9c88901617d0379bb537152154868de"
+  },
+  "checks": [
+    {
+      "command": "python3 tests/test_cpm_wasm_tools_build.py -v",
+      "passed": 6,
+      "log": "publication.log"
+    },
+    {
+      "command": "node --test tests/cpm-wasm/test_compiler_host.mjs tests/cpm-wasm/test_board_host.mjs",
+      "environment": "BW_BOARD_ROOT=/workspace/scratch/a92682616808/bw-board",
+      "passed": 39,
+      "log": "cpm-hosts-pinned.log"
+    },
+    {
+      "command": "node --test /workspace/scratch/a92682616808/bw-board/test/cpm-bios-vectors.test.mjs",
+      "passed": 4,
+      "log": "bios.log"
+    },
+    {
+      "command": "node --test tests/brickwright-wasm/test_application_host.mjs tests/brickwright-wasm/test_application_worker.mjs",
+      "passed": 58,
+      "log": "application-hosts.log"
+    },
+    {
+      "command": "COWGOL_CPM_BUNDLE=$PWD/.obj/d01-reconcile/d03-package python3 tests/cpm-wasm/test_bundle_verifier.py -v",
+      "passed": 8,
+      "log": "bundle-verifier.log",
+      "scope": "Verifier corruption controls using unchanged genuine archived D03 package, producer 30bad5b222092e6d46afe4a2ccf96f220be59e6b; not a new combined-tree compiler package."
+    },
+    {
+      "command": "Fresh local clone with core.autocrlf=true, exact byte comparison for all six protected paths, and verification of existing D03 package",
+      "passed": true,
+      "receipt": "autocrlf-reconciliation.json",
+      "scope": "Linux Git checkout behavior; not Windows runtime."
+    }
+  ],
+  "attemptsRetained": [
+    {
+      "log": "cpm-hosts.log",
+      "result": "24 compiler host tests pass; board module explicitly fails absent BW_BOARD_ROOT. Repeated successfully against pinned real board."
+    },
+    {
+      "result": "Initial broad git diff --check found pre-existing CRLF/trailing whitespace in imported report logs; original evidence preserved. Focused code/config/docs diff check passes."
+    }
+  ],
+  "remaining": [
+    "Current-head hosted native C/C++, C bridge and all label-selected full-tier target jobs",
+    "Fresh CP/M package construction, original-source/reconstruction jobs and Node/browser matrix",
+    "Fresh application-host package and Node/browser matrix selected by .gitattributes",
+    "No new physical hardware or Apple Safari result claimed"
+  ],
+  "publishedEquivalentCommit": "2aaa48573fb76552bf27cb76322318939264f6f7",
+  "publicationRelation": "Identical tree and ordered parents; Git data API supplies remote commit metadata."
+}

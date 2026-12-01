@@ -1,0 +1,217 @@
+{
+  "date": "2026-12-01",
+  "repository": "CrispStrobe/cowgol",
+  "main": "551ce940c72c2dfbe8e75b69270ab99a4e536449",
+  "master": "f80ef483210a4f40050042e96f00b7048c9fc2f5",
+  "branchCount": 97,
+  "openPrs": [
+    {
+      "number": 30,
+      "head": "b6c621836b4a5f9c8696dd45f9109ef59027af61",
+      "base": "work/d01-zmac-provenance-20261130"
+    },
+    {
+      "number": 29,
+      "head": "2af24ecea192dc5bc05b613f3845e29aa72d25c7",
+      "base": "main"
+    },
+    {
+      "number": 28,
+      "head": "a6e47ab5a988db2307acb5df6fe5de8666de43bf",
+      "base": "main"
+    },
+    {
+      "number": 27,
+      "head": "18c4e6f4b8bd52cbcc24ad65e0e3496cb980a426",
+      "base": "main"
+    },
+    {
+      "number": 26,
+      "head": "c9522ed426c6bf4076085fa5c8b392934d926906",
+      "base": "main"
+    },
+    {
+      "number": 25,
+      "head": "100a34ae4671e55d277fa5eb532e63fcc714b6ec",
+      "base": "main"
+    }
+  ],
+  "p03": {
+    "head": "0b5a593d7a22eee12a4d24d1ff83fbc8f8e152c9",
+    "merged": true,
+    "merge": "2457b5540cff3dab6f563ab76011244e69817f56",
+    "tree": "4521217dcf9aa2fc500d6439a13a2b3a06012b91",
+    "requiredSuccessfulJobs": 38,
+    "runIds": [
+      46529717130,
+      46529717123,
+      46529717168,
+      46529717314,
+      46529717409,
+      46529717164,
+      46529717268,
+      46529717120,
+      46529717131,
+      46529717148,
+      46529717071
+    ],
+    "postMergeApplicableWorkflowResults": "ccpp, C bridge, CP/M board and source reproduction completed success; other scoped push workflows skipped, not qualification credit"
+  },
+  "a01": {
+    "head": "06663a1cf73c49369ca24594c81db5af35df8b92",
+    "merge": "551ce940c72c2dfbe8e75b69270ab99a4e536449",
+    "merged": true,
+    "parents": [
+      "2457b5540cff3dab6f563ab76011244e69817f56",
+      "06663a1cf73c49369ca24594c81db5af35df8b92"
+    ],
+    "testedMergeCheckout": "c355829df3f66d976534e34f2c66fd940c8d44a6",
+    "tree": "5631669acf499d13501b76306c0ced8ed5560a4f",
+    "requiredSuccessfulJobs": 45,
+    "attempt": 1,
+    "workflowAndJobIds": {
+      "brickwright-riscv.yml": [
+        46548058186,
+        142303921548
+      ],
+      "brickwright-wasm.yml": [
+        46548058072,
+        142303920890,
+        142303921241
+      ],
+      "ccpp.yml": [
+        46548058215,
+        142303921240
+      ],
+      "source-reproducibility.yml": [
+        46548058164,
+        142303921528,
+        142303921999,
+        142314765502
+      ],
+      "brickwright-8051.yml": [
+        46548058291,
+        142303922094
+      ],
+      "brickwright-retro.yml": [
+        46548058039,
+        142303920525,
+        142303920761,
+        142303921047
+      ],
+      "brickwright.yml": [
+        46548058174,
+        142303921650,
+        142303922028,
+        142303922194
+      ],
+      "brickwright-rp2040.yml": [
+        46548058390,
+        142303923326
+      ],
+      "wasm-application-host.yml": [
+        46548058250,
+        142303921913,
+        142303922091,
+        142303922164,
+        142303922197,
+        142303922247,
+        142303922304,
+        142303922345
+      ],
+      "brickwright-embedded.yml": [
+        46548058145,
+        142303921393,
+        142312799829,
+        142312799868,
+        142312799876,
+        142312799882,
+        142312799971,
+        142312800076,
+        142312800198
+      ],
+      "wasm-cpm-board.yml": [
+        46548058285,
+        142303921992,
+        142323695400,
+        142323695500,
+        142323695530,
+        142323695567,
+        142323695587,
+        142323695607
+      ],
+      "brickwright-targets.yml": [
+        46548058179,
+        142303921187,
+        142312326560,
+        142312326591,
+        142312326612,
+        142312326647,
+        142312326682,
+        142312326744,
+        142312327074
+      ]
+    },
+    "allActualJobsCompletedSuccess": true,
+    "boardCommit": "7ae919fdd9c88901617d0379bb537152154868de",
+    "nativeAssemblerTests": 30,
+    "finiteCases": 7,
+    "nativeAssemblerHosts": 2,
+    "nativePrograms": 16,
+    "cpmPayloads": 24,
+    "artifactReceipts": {
+      "cpmPackage": {
+        "id": 15442058104,
+        "sha256": "b48a4e6e91e1079e84339ce2e13f6f35c19e21e2b37f89225c58fff21b62efd0"
+      },
+      "nativeReferences": {
+        "id": 15442831640,
+        "sha256": "119f4ca3877c9b1d78b351ec71a16ae4ea8c93ed52b48415d82cc7b957907525"
+      },
+      "freshReceipt": {
+        "id": 15441948325,
+        "sha256": "b044b983d7160f67b6a2a33077b5934e567338937e3e30b478da19c51bbb6e32"
+      },
+      "originalSourceComparison": {
+        "id": 15441342240,
+        "sha256": "1549526e126878e236ac84178c1625a885c3687e4281d40c301689c6705b103b"
+      },
+      "applicationBundles": {
+        "id": 15440559477,
+        "sha256": "f6e1c6794fe497b23f24a1147733c4d6e31f7f0706b7239aefe0481fe547a2d9"
+      }
+    },
+    "receiptMethod": "Inspected actual job steps, producer/consumer logs and artifact metadata. All six CP/M consumers reported matching package and native-reference download digests, source identity and board pin. Source comparison reported both downloaded digests and byte-identical independent original-source builds. No independent local ZIP extraction claimed for A01; runner receipts were inspected.",
+    "postMergeApplicableRuns": [
+      46558296383,
+      46558296448,
+      46558296323,
+      46558297051,
+      46558296359
+    ],
+    "postMergeStatus": "in progress except C bridge successful"
+  },
+  "p04": {
+    "head": "100a34ae4671e55d277fa5eb532e63fcc714b6ec",
+    "tree": "2ed938e7732627cd89aa0d13a6c5a5f6daaf8721",
+    "parents": [
+      "33ef734221364fa7732c823eba1b266b4effb954",
+      "551ce940c72c2dfbe8e75b69270ab99a4e536449"
+    ],
+    "pathsCompared": 1047,
+    "mergedChanges": 86,
+    "conflicts": 0,
+    "requiredJobs": 45,
+    "status": "new exact-tree qualification in progress"
+  },
+  "d02": {
+    "head": "c9522ed426c6bf4076085fa5c8b392934d926906",
+    "requiredJobs": 47,
+    "status": "prior head workflows completed success, but reconcile latest main and qualify exact tree before merge"
+  },
+  "limitations": [
+    "Direct shell Git reads failed DNS resolution; merged tree verified by API path/mode/type/blob equality.",
+    "Branch protection detail API unavailable (403); branch reported protected=false, rulesets empty, PR clean and no blocking reviews or threads.",
+    "D01 earlier-author rights and D02/D03 remaining increments unchanged."
+  ]
+}

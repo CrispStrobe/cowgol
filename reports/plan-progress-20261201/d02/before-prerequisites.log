@@ -1,0 +1,32 @@
+Environment changed --- regenerating
+AB
+loading build.py
+loading config.py
+loading native_targets.py
+loading src/toolchains.py
+loading build/c.py
+loading build/utils.py
+loading build/toolchain.py
+loading build/tass64.py
+loading build/nasm.py
+loading src/cowfe/build.py
+loading src/build.py
+loading third_party/lemon/build.py
+loading bootstrap/build.py
+loading rt/cgen/build.py
+loading src/cowbe/build.py
+loading tools/newgen/build.py
+loading build/yacc.py
+loading build/gpp.py
+loading src/cowlink/build.py
+loading src/cowwrap/build.py
+loading examples/build.py
+[1/90] CC third_party/lemon/+lemon/third_party/lemon/lemon.c
+[2/90] CC third_party/lemon/+lemon-cowgol/third_party/lemon/lemon-cowgol.c
+[3/90] FLEX tools/newgen/+lexer
+FAILED: .obj/tools/newgen/+lexer/lexer.yy.c 
+rm -rf .obj/tools/newgen/+lexer/sandbox&&python3 build/_sandbox.py --link -s .obj/tools/newgen/+lexer/sandbox tools/newgen/lexer.l&&(cd .obj/tools/newgen/+lexer/sandbox && mkdir -p .obj/tools/newgen/+lexer )&&(cd .obj/tools/newgen/+lexer/sandbox && flex -s -t tools/newgen/lexer.l > .obj/tools/newgen/+lexer/lexer.yy.c )&&python3 build/_sandbox.py --export -s .obj/tools/newgen/+lexer/sandbox .obj/tools/newgen/+lexer/lexer.yy.c
+flex: fatal internal error, exec of /usr/bin/m4 failed
+[4/90] CLINK third_party/lemon/+lemon
+ninja: build stopped: subcommand failed.
+make: *** [build/ab.mk:130: +target-nncgen] Error 1

@@ -1,0 +1,545 @@
+{
+  "schemaVersion": 1,
+  "repository": "CrispStrobe/cowgol",
+  "pullRequest": 27,
+  "statusSnapshotAtUtc": "2026-12-01 03:36:31 UTC",
+  "monitoringStartedAtUtc": "2026-12-01 03:31:33 UTC",
+  "monitoringLimitMinutes": 5,
+  "subsequentPolling": false,
+  "requiredJobs": 26,
+  "passedRequiredJobs": 25,
+  "failedRequiredJobs": 0,
+  "fullyQualified": false,
+  "source": {
+    "head": "2aaa48573fb76552bf27cb76322318939264f6f7",
+    "headTree": "0b59ed48ca659ea01d331d3174fedb767d4a3aa2",
+    "syntheticMerge": "a5db58cd0c2cf80cf403088258ec65905d632595",
+    "syntheticMergeTree": "0b59ed48ca659ea01d331d3174fedb767d4a3aa2",
+    "treesEqual": true,
+    "base": "0dcbb389a15ec14146e4f5c5c7c6e23d85f651ae",
+    "identityRefreshAtUtc": "2026-12-01 03:31:33 UTC",
+    "method": "Previously fetched immutable Git objects show equal tree IDs. GitHub PR metadata at monitoring start retained the same head, base and merge commit.",
+    "prUrl": "https://github.com/CrispStrobe/cowgol/pull/27"
+  },
+  "remainingJobs": [
+    {
+      "id": 142362391903,
+      "name": "Node 22 / ubuntu-24.04",
+      "status": "queued",
+      "conclusion": null,
+      "runId": 46562848979,
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46562848979/job/142362391903"
+    }
+  ],
+  "workflowSummary": [
+    {
+      "id": 46562848979,
+      "name": "Cowgol CP/M WASM and bw-board",
+      "requiredJobs": 7,
+      "successfulJobs": 6,
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46562848979"
+    },
+    {
+      "id": 46562849053,
+      "name": "Original-source compiler reproducibility",
+      "requiredJobs": 3,
+      "successfulJobs": 3,
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46562849053"
+    },
+    {
+      "id": 46562849083,
+      "name": "CP/M WebAssembly reference emulator",
+      "requiredJobs": 7,
+      "successfulJobs": 7,
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46562849083"
+    },
+    {
+      "id": 46562848970,
+      "name": "Brickwright C bridge",
+      "requiredJobs": 1,
+      "successfulJobs": 1,
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46562848970"
+    },
+    {
+      "id": 46562849028,
+      "name": "WASM application host",
+      "requiredJobs": 7,
+      "successfulJobs": 7,
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46562849028"
+    },
+    {
+      "id": 46562849280,
+      "name": "C/C++ CI",
+      "requiredJobs": 1,
+      "successfulJobs": 1,
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46562849280"
+    }
+  ],
+  "producerArtifacts": [
+    {
+      "id": 15447293948,
+      "name": "cowgol-cpm-native-references",
+      "sha256": "dee16521a11b2097077d5300cd4634e265614c32866c28d9b7f5e668389a86a2",
+      "sizeBytes": 13237,
+      "producerHead": "2aaa48573fb76552bf27cb76322318939264f6f7",
+      "producerHeadMatches": true,
+      "evidenceSource": "Previously fetched artifact API record plus producer upload log",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46562848979/artifacts/15447293948"
+    },
+    {
+      "id": 15447138940,
+      "name": "cowgol-cpm-wasm-tools",
+      "sha256": "d1d04a6bcb9386815e74e9307780dba7d53c55cf8b732a02152957becaef0dbf",
+      "sizeBytes": 897058,
+      "producerHead": "2aaa48573fb76552bf27cb76322318939264f6f7",
+      "producerHeadMatches": true,
+      "evidenceSource": "Previously fetched artifact API record plus producer upload log",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46562848979/artifacts/15447138940"
+    }
+  ],
+  "reviewedBrowserConsumers": [
+    {
+      "browser": "firefox",
+      "id": 142362391770,
+      "runId": 46562848979,
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46562848979/job/142362391770",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 4,
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 5,
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 6,
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 7,
+          "name": "Verify package and install pinned browsers",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 8,
+          "name": "Compile and boot in pages and workers, cancel entered loop, recover",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 9,
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 16,
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 17,
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 18,
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 19,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "logFile": "logs/firefox-142362391770.log",
+      "logCharacters": 70130,
+      "checkoutMatchesExpectedMerge": true,
+      "sourceEvidence": [
+        "2026-12-01T03:24:26.6048364Z HEAD is now at a5db58c Merge 2aaa48573fb76552bf27cb76322318939264f6f7 into 0dcbb389a15ec14146e4f5c5c7c6e23d85f651ae"
+      ],
+      "downloads": [
+        {
+          "name": "cowgol-cpm-wasm-tools",
+          "artifactId": 15447138940,
+          "sizeBytes": 897058,
+          "expectedSha256": "d1d04a6bcb9386815e74e9307780dba7d53c55cf8b732a02152957becaef0dbf",
+          "downloadedSha256": "d1d04a6bcb9386815e74e9307780dba7d53c55cf8b732a02152957becaef0dbf",
+          "downloadMatches": true,
+          "producerApiMatches": true,
+          "producerHeadMatches": true
+        },
+        {
+          "name": "cowgol-cpm-native-references",
+          "artifactId": 15447293948,
+          "sizeBytes": 13237,
+          "expectedSha256": "dee16521a11b2097077d5300cd4634e265614c32866c28d9b7f5e668389a86a2",
+          "downloadedSha256": "dee16521a11b2097077d5300cd4634e265614c32866c28d9b7f5e668389a86a2",
+          "downloadMatches": true,
+          "producerApiMatches": true,
+          "producerHeadMatches": true
+        }
+      ],
+      "uploadedArtifacts": [
+        {
+          "name": "cowgol-cpm-browser-firefox",
+          "artifactId": 15449555385,
+          "sha256": "36a31e936e423ac696d507e6360d744b5cb7a4ebae6c9405570632d87eb0e340",
+          "evidence": "upload action log"
+        }
+      ],
+      "packageVerification": {
+        "target": "cowgol-cpm-wasm-tools",
+        "sourceCommit": "a5db58cd0c2cf80cf403088258ec65905d632595",
+        "sourceDirty": false,
+        "payloads": 27,
+        "compilerVersion": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.64 (a1fe3902bf73a3802eae0357d273d0e37ea79898)"
+      },
+      "qualificationReceipt": {
+        "schemaVersion": 1,
+        "environment": "browser",
+        "browser": "firefox",
+        "version": "153.0",
+        "pageRuns": 20,
+        "workerRuns": 20,
+        "pageWorkerReceiptsEqual": true,
+        "parentResponsive": true,
+        "heartbeatTicks": 11,
+        "guestEnteredLoop": true,
+        "workerTerminated": true,
+        "freshWorkerPassed": true
+      }
+    },
+    {
+      "browser": "webkit",
+      "id": 142362391806,
+      "runId": 46562848979,
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46562848979/job/142362391806",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 4,
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 5,
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 6,
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 7,
+          "name": "Verify package and install pinned browsers",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 8,
+          "name": "Compile and boot in pages and workers, cancel entered loop, recover",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 9,
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 16,
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 17,
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 18,
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 19,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "logFile": "logs/webkit-142362391806.log",
+      "logCharacters": 150305,
+      "checkoutMatchesExpectedMerge": true,
+      "sourceEvidence": [
+        "2026-12-01T03:29:39.4248789Z HEAD is now at a5db58c Merge 2aaa48573fb76552bf27cb76322318939264f6f7 into 0dcbb389a15ec14146e4f5c5c7c6e23d85f651ae"
+      ],
+      "downloads": [
+        {
+          "name": "cowgol-cpm-wasm-tools",
+          "artifactId": 15447138940,
+          "sizeBytes": 897058,
+          "expectedSha256": "d1d04a6bcb9386815e74e9307780dba7d53c55cf8b732a02152957becaef0dbf",
+          "downloadedSha256": "d1d04a6bcb9386815e74e9307780dba7d53c55cf8b732a02152957becaef0dbf",
+          "downloadMatches": true,
+          "producerApiMatches": true,
+          "producerHeadMatches": true
+        },
+        {
+          "name": "cowgol-cpm-native-references",
+          "artifactId": 15447293948,
+          "sizeBytes": 13237,
+          "expectedSha256": "dee16521a11b2097077d5300cd4634e265614c32866c28d9b7f5e668389a86a2",
+          "downloadedSha256": "dee16521a11b2097077d5300cd4634e265614c32866c28d9b7f5e668389a86a2",
+          "downloadMatches": true,
+          "producerApiMatches": true,
+          "producerHeadMatches": true
+        }
+      ],
+      "uploadedArtifacts": [
+        {
+          "name": "cowgol-cpm-browser-webkit",
+          "artifactId": 15449760283,
+          "sha256": "172f3b9b67ceae417dc86d7bdf1b7066bec926f5fe0cf42cf82fdab55cba5c5a",
+          "evidence": "upload action log"
+        }
+      ],
+      "packageVerification": {
+        "target": "cowgol-cpm-wasm-tools",
+        "sourceCommit": "a5db58cd0c2cf80cf403088258ec65905d632595",
+        "sourceDirty": false,
+        "payloads": 27,
+        "compilerVersion": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.64 (a1fe3902bf73a3802eae0357d273d0e37ea79898)"
+      },
+      "qualificationReceipt": {
+        "schemaVersion": 1,
+        "environment": "browser",
+        "browser": "webkit",
+        "version": "26.5",
+        "pageRuns": 20,
+        "workerRuns": 20,
+        "pageWorkerReceiptsEqual": true,
+        "parentResponsive": true,
+        "heartbeatTicks": 10,
+        "guestEnteredLoop": true,
+        "workerTerminated": true,
+        "freshWorkerPassed": true
+      }
+    },
+    {
+      "browser": "chromium",
+      "id": 142362391857,
+      "runId": 46562848979,
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46562848979/job/142362391857",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 4,
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 5,
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 6,
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 7,
+          "name": "Verify package and install pinned browsers",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 8,
+          "name": "Compile and boot in pages and workers, cancel entered loop, recover",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 9,
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 16,
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 17,
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 18,
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 19,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "logFile": "logs/chromium-142362391857.log",
+      "logCharacters": 56281,
+      "checkoutMatchesExpectedMerge": true,
+      "sourceEvidence": [
+        "2026-12-01T03:35:28.6647880Z HEAD is now at a5db58c Merge 2aaa48573fb76552bf27cb76322318939264f6f7 into 0dcbb389a15ec14146e4f5c5c7c6e23d85f651ae"
+      ],
+      "downloads": [
+        {
+          "name": "cowgol-cpm-wasm-tools",
+          "artifactId": 15447138940,
+          "sizeBytes": 897058,
+          "expectedSha256": "d1d04a6bcb9386815e74e9307780dba7d53c55cf8b732a02152957becaef0dbf",
+          "downloadedSha256": "d1d04a6bcb9386815e74e9307780dba7d53c55cf8b732a02152957becaef0dbf",
+          "downloadMatches": true,
+          "producerApiMatches": true,
+          "producerHeadMatches": true
+        },
+        {
+          "name": "cowgol-cpm-native-references",
+          "artifactId": 15447293948,
+          "sizeBytes": 13237,
+          "expectedSha256": "dee16521a11b2097077d5300cd4634e265614c32866c28d9b7f5e668389a86a2",
+          "downloadedSha256": "dee16521a11b2097077d5300cd4634e265614c32866c28d9b7f5e668389a86a2",
+          "downloadMatches": true,
+          "producerApiMatches": true,
+          "producerHeadMatches": true
+        }
+      ],
+      "uploadedArtifacts": [
+        {
+          "name": "cowgol-cpm-browser-chromium",
+          "artifactId": 15449118521,
+          "sha256": "cb790c66737fe6e2a0a5c629588948ace69884a1d3fd2fdc8bc265892ee700b5",
+          "evidence": "upload action log"
+        }
+      ],
+      "packageVerification": {
+        "target": "cowgol-cpm-wasm-tools",
+        "sourceCommit": "a5db58cd0c2cf80cf403088258ec65905d632595",
+        "sourceDirty": false,
+        "payloads": 27,
+        "compilerVersion": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.64 (a1fe3902bf73a3802eae0357d273d0e37ea79898)"
+      },
+      "qualificationReceipt": {
+        "schemaVersion": 1,
+        "environment": "browser",
+        "browser": "chromium",
+        "version": "151.0.7922.34",
+        "pageRuns": 20,
+        "workerRuns": 20,
+        "pageWorkerReceiptsEqual": true,
+        "parentResponsive": true,
+        "heartbeatTicks": 12,
+        "guestEnteredLoop": true,
+        "workerTerminated": true,
+        "freshWorkerPassed": true
+      }
+    }
+  ],
+  "allCompletedRequiredJobsHaveInspectedLogs": true,
+  "claimLimits": [
+    "This is a pending snapshot. The final Ubuntu Node job must pass and its source/download receipts must be checked before declaring all 26 mandatory gates qualified.",
+    "The three browser jobs use Playwright on Linux; this does not establish native Safari or physical-device support.",
+    "The new browser result artifact IDs and hashes below are taken from the producer upload action in each job log; no additional artifact API polling was performed.",
+    "Optional scoped workflow skips remain excluded from the 26 mandatory-job count.",
+    "No GitHub writes or further polling occurred while persisting this evidence."
+  ]
+}

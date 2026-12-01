@@ -1,0 +1,83 @@
+[
+  {
+    "path": "console.c",
+    "sha256": "dbaf5cdeee8be6c196f2e8b67d6a8a32a8cea372c5317a9a3b2d2223fc62a889",
+    "equalsNode24": {
+      "chromium": true,
+      "firefox": true,
+      "webkit": true
+    }
+  },
+  {
+    "path": "host-allocator.c",
+    "sha256": "b642bfae921069a9d40ac4acb3cab699e02c5f6d68595ec8e48ad04eae2a4a01",
+    "equalsNode24": {
+      "chromium": true,
+      "firefox": true,
+      "webkit": true
+    }
+  },
+  {
+    "path": "host-args-input.c",
+    "sha256": "e6b639390fa0f9730e01d88419ea07b1271623541399f2e9fc6c608c4a38c81f",
+    "equalsNode24": {
+      "chromium": true,
+      "firefox": true,
+      "webkit": true
+    }
+  },
+  {
+    "path": "host-arithmetic.c",
+    "sha256": "7a0831e26a4d94ea74a98e682f1347cd463813a2b55bb3d7f201b0a2cb25e6ff",
+    "equalsNode24": {
+      "chromium": true,
+      "firefox": true,
+      "webkit": true
+    }
+  },
+  {
+    "path": "host-callbacks.c",
+    "sha256": "73c95999bb621b071ac4b8d83230df30e18f62238cec58978fc9d6ee4e3fb7d0",
+    "equalsNode24": {
+      "chromium": true,
+      "firefox": true,
+      "webkit": true
+    }
+  },
+  {
+    "path": "host-entry.c",
+    "sha256": "61a4b128f5892a8dd99cfb3cc0b0f71a15b9870cfc128382ab0b381503a40914",
+    "equalsNode24": {
+      "chromium": true,
+      "firefox": true,
+      "webkit": true
+    }
+  },
+  {
+    "path": "missing-callback.c",
+    "sha256": "3a2cebf1ca9952760b171e32f729287abee1461ce5c9b176f157729f11456194",
+    "equalsNode24": {
+      "chromium": true,
+      "firefox": true,
+      "webkit": true
+    }
+  },
+  {
+    "path": "source-include-first.c",
+    "sha256": "96709af14a5b3d3cfc3068836e09305ac431f570d463a100f239c80785df688f",
+    "equalsNode24": {
+      "chromium": true,
+      "firefox": true,
+      "webkit": true
+    }
+  },
+  {
+    "path": "user-include-order.c",
+    "sha256": "e8b9fb930009bcf44d20254dcbc270b95a7e4b76db53afd0f01a567eae2cb44d",
+    "equalsNode24": {
+      "chromium": true,
+      "firefox": true,
+      "webkit": true
+    }
+  }
+]

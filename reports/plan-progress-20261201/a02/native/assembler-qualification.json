@@ -1,0 +1,385 @@
+{
+  "schemaVersion": 1,
+  "scope": "native cowasm8080 differential against explicit packaged zmac reference",
+  "sourceCommit": "cc456c928877844dd250482ab9077f41b03e1698",
+  "sourceTree": "5c0e5e0649e94d3c5444955d82c4d639eb6112b0",
+  "sourceDirty": false,
+  "assemblerSha256": "0519ab857623d283158f63f02e269595f7738d04c23e678b07a69b2a66f6fbd7",
+  "compilerPackage": {
+    "bytes": 190992,
+    "sha256": "d3fe952cbef276d8a373b8873425bf9b43481539fe93c352f816c3dad431da24",
+    "sourceCommit": "cc456c928877844dd250482ab9077f41b03e1698",
+    "sourceDirty": false
+  },
+  "boardCommit": "7ae919fdd9c88901617d0379bb537152154868de",
+  "referenceManifest": {
+    "bytes": 14898,
+    "sha256": "e75ffcb5de5d8756269ff7deb518054e07feee5e97c91872721b0c37f7c0a436"
+  },
+  "environment": {
+    "node": "v24.22.3",
+    "platform": "linux",
+    "architecture": "x64"
+  },
+  "cases": 7,
+  "results": [
+    {
+      "id": "embedded-console",
+      "sourceSha256": "4d06a4ebeb9740e14750836174196e86e4df5c3ee4475a7e6016e8e04cd6b618",
+      "assemblySha256": "edf613c4081e983737e0c6ca6ecaa7d262c7cf2d4fcd53d9c787c960ff5c5592",
+      "comSha256": "3ca112402dd509045579c47069b08c175401798b2e34de5fcf661f8056420e1a",
+      "comBytes": 1059,
+      "nativeReferenceEqual": true,
+      "packagedAssemblerEqual": true,
+      "memory": {
+        "schemaVersion": 1,
+        "architecture": "i8080",
+        "origin": 256,
+        "imageEnd": 1315,
+        "imageSize": 1059,
+        "initialSP": 1443,
+        "symbols": {
+          "TOP": 1315,
+          "WS": 1443,
+          "LOMEM": 1509
+        },
+        "stackBytes": 128,
+        "workspaceBytes": 66
+      },
+      "stdout": "Cowgol embedded console\r\n-2147483648\r\n2147483647\r\n21\r\nno arguments\r\n",
+      "files": {},
+      "completed": true,
+      "reason": "warm-boot",
+      "steps": 179013,
+      "guestSteps": 137652,
+      "diskSha256": "974c6d255564e5c1212ad95f891ff79e997270735eafaa6a9976ccebe3f1848e"
+    },
+    {
+      "id": "case-boundaries",
+      "sourceSha256": "80862cbcac3aeaddc6a192662960993be3e848d7c4d2601d76116435ba81955d",
+      "assemblySha256": "07c4b0fe598c2845df65199ac9b4ef4832eeae672a054d8e3bcffb9e582f327a",
+      "comSha256": "b44b184e43ac13caeec0b6f137d0a24b4e1b625c855353404354e4bb65edc6b7",
+      "comBytes": 1072,
+      "nativeReferenceEqual": true,
+      "packagedAssemblerEqual": true,
+      "memory": {
+        "schemaVersion": 1,
+        "architecture": "i8080",
+        "origin": 256,
+        "imageEnd": 1328,
+        "imageSize": 1072,
+        "initialSP": 1456,
+        "symbols": {
+          "TOP": 1328,
+          "WS": 1456,
+          "LOMEM": 1466
+        },
+        "stackBytes": 128,
+        "workspaceBytes": 10
+      },
+      "stdout": "case boundaries OK\r\n",
+      "files": {},
+      "completed": true,
+      "reason": "warm-boot",
+      "steps": 44641,
+      "guestSteps": 3280,
+      "diskSha256": "f35254a241b3963f2ca555dc3830052d4ab7219c09ace66d817585bec5054e7e"
+    },
+    {
+      "id": "source-local-includes",
+      "sourceSha256": "f91767deafb1b8c855416688a674a3696f9b64d8d178d46117063ab215e23bb4",
+      "assemblySha256": "1f6a8c3745c0d352598807848a58359f9336a80dbd7a9c2f2642abee3b6c3e50",
+      "comSha256": "12d2aa0048aaa16aa4a9de0e0698f416195991685630933edf3447492efeed96",
+      "comBytes": 515,
+      "nativeReferenceEqual": true,
+      "packagedAssemblerEqual": true,
+      "memory": {
+        "schemaVersion": 1,
+        "architecture": "i8080",
+        "origin": 256,
+        "imageEnd": 771,
+        "imageSize": 515,
+        "initialSP": 899,
+        "symbols": {
+          "TOP": 771,
+          "WS": 899,
+          "LOMEM": 951
+        },
+        "stackBytes": 128,
+        "workspaceBytes": 52
+      },
+      "stdout": "42\r\n",
+      "files": {},
+      "completed": true,
+      "reason": "warm-boot",
+      "steps": 50973,
+      "guestSteps": 11272,
+      "diskSha256": "0e20bdd2dddf705a89adb412787dc0041fd54d5451c93521709d2d84177adeed"
+    },
+    {
+      "id": "ordered-includes",
+      "sourceSha256": "f91767deafb1b8c855416688a674a3696f9b64d8d178d46117063ab215e23bb4",
+      "assemblySha256": "9061622210b802b725ec4c99c9d693b4c9d64b13b482f271aee350f1fcdb1326",
+      "comSha256": "6d3f32d75eba7d7d847efced737f3eb6aff599341dc1983eed14ce8b9df46137",
+      "comBytes": 515,
+      "nativeReferenceEqual": true,
+      "packagedAssemblerEqual": true,
+      "memory": {
+        "schemaVersion": 1,
+        "architecture": "i8080",
+        "origin": 256,
+        "imageEnd": 771,
+        "imageSize": 515,
+        "initialSP": 899,
+        "symbols": {
+          "TOP": 771,
+          "WS": 899,
+          "LOMEM": 951
+        },
+        "stackBytes": 128,
+        "workspaceBytes": 52
+      },
+      "stdout": "31\r\n",
+      "files": {},
+      "completed": true,
+      "reason": "warm-boot",
+      "steps": 51039,
+      "guestSteps": 11338,
+      "diskSha256": "d8aaa44a3840f467ac45392ffa0bbb82f2dbfd22dbb86733fdf72564ffce5688"
+    },
+    {
+      "id": "arguments-and-input",
+      "sourceSha256": "11ba983cb62ab37136f08a864ac38e29580177ff055627b7beb388848e4ea43b",
+      "assemblySha256": "99ed159c19df3c66785b30d63579f0031dc21b4663fc5e5d972818bf66d16de6",
+      "comSha256": "6ce4358a9c3b0c37618de99779c73d564ce2f45a24f7c098999780fed64bf971",
+      "comBytes": 287,
+      "nativeReferenceEqual": true,
+      "packagedAssemblerEqual": true,
+      "memory": {
+        "schemaVersion": 1,
+        "architecture": "i8080",
+        "origin": 256,
+        "imageEnd": 543,
+        "imageSize": 287,
+        "initialSP": 671,
+        "symbols": {
+          "TOP": 543,
+          "WS": 671,
+          "LOMEM": 686
+        },
+        "stackBytes": 128,
+        "workspaceBytes": 15
+      },
+      "stdout": "ALPHA\r\nBETA\r\nqq\r\n",
+      "files": {},
+      "completed": true,
+      "reason": "warm-boot",
+      "steps": 42618,
+      "guestSteps": 1955,
+      "diskSha256": "06804672a7cb68c3b46e89fc0f0bdeb40b0584c353fad3fdaaad8d33182b380d"
+    },
+    {
+      "id": "disk-roundtrip",
+      "sourceSha256": "2df208a00e15c81169c4d9d4b81edbf8e988d66660c8e17fb717a67c58c534d5",
+      "assemblySha256": "c9386140e54e2979166de057749669a4fd6e94bc67f05a017d3a1ca57894f62f",
+      "comSha256": "0be0ab54c4e8fe1eac7ccd6857d3191d199fd0f0f453c4dd89a06e09787b0496",
+      "comBytes": 1219,
+      "nativeReferenceEqual": true,
+      "packagedAssemblerEqual": true,
+      "memory": {
+        "schemaVersion": 1,
+        "architecture": "i8080",
+        "origin": 256,
+        "imageEnd": 1475,
+        "imageSize": 1219,
+        "initialSP": 1603,
+        "symbols": {
+          "TOP": 1475,
+          "WS": 1603,
+          "LOMEM": 1976
+        },
+        "stackBytes": 128,
+        "workspaceBytes": 373
+      },
+      "stdout": "bcd\r\n",
+      "files": {
+        "INPUT.TXT": {
+          "bytes": 128,
+          "sha256": "a52e7ee5653204b4af5180e39eb2dc53b34d3c1e3be3b1ffda4c61819e45d523"
+        },
+        "RESULT.BIN": {
+          "bytes": 128,
+          "sha256": "ae7d53910e732005c31153cad0cb7a045cd8bfee61cc3de21e7480184f4d45c0"
+        }
+      },
+      "completed": true,
+      "reason": "warm-boot",
+      "steps": 69729,
+      "guestSteps": 26747,
+      "diskSha256": "99eaf2c86289ae6367a26658cd08f60a67c44189b59c887e8beb82d45bf51a5e"
+    },
+    {
+      "id": "prompt-is-program-text",
+      "sourceSha256": "380cc8200a5bdfbf5e9324a8f919ce53123c945a45e4f8f4c5cf666c6b7ab075",
+      "assemblySha256": "71a088a2b2d0f729d0cb961031f5c5404238afd401a2e2ba20efeacbdeeae562",
+      "comSha256": "89023e7dad8805b555638151a5ed9e37c3e07dcf46569097dbf889644a1311e1",
+      "comBytes": 105,
+      "nativeReferenceEqual": true,
+      "packagedAssemblerEqual": true,
+      "memory": {
+        "schemaVersion": 1,
+        "architecture": "i8080",
+        "origin": 256,
+        "imageEnd": 361,
+        "imageSize": 105,
+        "initialSP": 489,
+        "symbols": {
+          "TOP": 361,
+          "WS": 489,
+          "LOMEM": 497
+        },
+        "stackBytes": 128,
+        "workspaceBytes": 8
+      },
+      "stdout": "A>\r\nprogram continued\r\n",
+      "files": {},
+      "completed": true,
+      "reason": "warm-boot",
+      "steps": 40522,
+      "guestSteps": 2349,
+      "diskSha256": "1327590b80c6484462f4acffff0fbe23ec61f33bb806ae2982f2b3a9ba829d1a"
+    }
+  ],
+  "nativeAssemblerHosts": [
+    {
+      "host": "cpm8080",
+      "toolBytes": 16973,
+      "toolSha256": "acbb96d2387128598ac6f22df973f6a4ea9d6e2566dfa19fc420d0437dc785d0",
+      "assembledBytes": [
+        49,
+        134,
+        1,
+        62,
+        42,
+        199
+      ],
+      "metadata": {
+        "schemaVersion": 1,
+        "architecture": "i8080",
+        "origin": 256,
+        "imageEnd": 262,
+        "imageSize": 6,
+        "initialSP": 390,
+        "symbols": {
+          "TOP": 262,
+          "WS": 390,
+          "LOMEM": 398
+        },
+        "stackBytes": 128,
+        "workspaceBytes": 8
+      },
+      "expectedInvalidOperandRejected": true,
+      "previousOutputPreserved": true,
+      "layoutDiagnostics": [
+        {
+          "id": "undefined-ds",
+          "expectedDiagnostic": "INPUT.ASM:2: error at line 2: undefined symbol: MISSING",
+          "previousOutputPreserved": true,
+          "completedThroughCpmWarmBoot": true,
+          "guestSteps": 1347583
+        },
+        {
+          "id": "undefined-org",
+          "expectedDiagnostic": "INPUT.ASM:2: error at line 2: undefined symbol: MISSING",
+          "previousOutputPreserved": true,
+          "completedThroughCpmWarmBoot": true,
+          "guestSteps": 1355487
+        },
+        {
+          "id": "undefined-if",
+          "expectedDiagnostic": "INPUT.ASM:2: error at line 2: undefined symbol: MISSING",
+          "previousOutputPreserved": true,
+          "completedThroughCpmWarmBoot": true,
+          "guestSteps": 1676959
+        },
+        {
+          "id": "cyclic-layout",
+          "expectedDiagnostic": "INPUT.ASM:4: error at line 4: assembly did not converge after 32 passes",
+          "previousOutputPreserved": true,
+          "completedThroughCpmWarmBoot": true,
+          "guestSteps": 1565253
+        }
+      ],
+      "fullDiskWriteRejected": true,
+      "validGuestSteps": 493111,
+      "invalidGuestSteps": 95128,
+      "fullDiskGuestSteps": 366264,
+      "allCompletedThroughCpmWarmBoot": true
+    },
+    {
+      "host": "cpmz80",
+      "toolBytes": 16989,
+      "toolSha256": "666c75235b1684eaa2eea775d5b96d35b44f02754105d0802f36f018fafc3220",
+      "assembledBytes": [
+        49,
+        134,
+        1,
+        62,
+        42,
+        199
+      ],
+      "metadata": {
+        "schemaVersion": 1,
+        "architecture": "i8080",
+        "origin": 256,
+        "imageEnd": 262,
+        "imageSize": 6,
+        "initialSP": 390,
+        "symbols": {
+          "TOP": 262,
+          "WS": 390,
+          "LOMEM": 398
+        },
+        "stackBytes": 128,
+        "workspaceBytes": 8
+      },
+      "expectedInvalidOperandRejected": true,
+      "previousOutputPreserved": true,
+      "layoutDiagnostics": [
+        {
+          "id": "undefined-ds",
+          "expectedDiagnostic": "INPUT.ASM:2: error at line 2: undefined symbol: MISSING",
+          "previousOutputPreserved": true,
+          "completedThroughCpmWarmBoot": true,
+          "guestSteps": 752134
+        },
+        {
+          "id": "undefined-org",
+          "expectedDiagnostic": "INPUT.ASM:2: error at line 2: undefined symbol: MISSING",
+          "previousOutputPreserved": true,
+          "completedThroughCpmWarmBoot": true,
+          "guestSteps": 760230
+        },
+        {
+          "id": "undefined-if",
+          "expectedDiagnostic": "INPUT.ASM:2: error at line 2: undefined symbol: MISSING",
+          "previousOutputPreserved": true,
+          "completedThroughCpmWarmBoot": true,
+          "guestSteps": 920518
+        },
+        {
+          "id": "cyclic-layout",
+          "expectedDiagnostic": "INPUT.ASM:4: error at line 4: assembly did not converge after 32 passes",
+          "previousOutputPreserved": true,
+          "completedThroughCpmWarmBoot": true,
+          "guestSteps": 883936
+        }
+      ],
+      "fullDiskWriteRejected": true,
+      "validGuestSteps": 253871,
+      "invalidGuestSteps": 57127,
+      "fullDiskGuestSteps": 220266,
+      "allCompletedThroughCpmWarmBoot": true
+    }
+  ]
+}

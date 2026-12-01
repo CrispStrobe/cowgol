@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/workspace/scratch/a92682616808/a02/config.py", line 51, in <module>
+    raise ValueError(f"target {name} requires {group['name']} command {command}")
+ValueError: target msdos requires NASM + djlink command nasm
