@@ -1,0 +1,954 @@
+[
+  {
+    "category": "68000",
+    "path": "build/_manifest.py",
+    "resolvedPath": "build/_manifest.py",
+    "blob": "b00ca321130b525cdf30b8a14ed871034658fea8",
+    "bytes": 153,
+    "sha256": "9078f4c98c9237b093eea2e63d3e6ba234b18e4633b8e23d5f23fc5b3b9a4bf3"
+  },
+  {
+    "category": "68000",
+    "path": "build/_objectify.py",
+    "resolvedPath": "build/_objectify.py",
+    "blob": "171489541db2e816be6ceb33a65f4e870146a116",
+    "bytes": 485,
+    "sha256": "5f8f302ee9d94db6c786f5c90ac7e0027e5f408db2d5164afe95896e78109c07"
+  },
+  {
+    "category": "68000",
+    "path": "build/_sandbox.py",
+    "resolvedPath": "build/_sandbox.py",
+    "blob": "f7667a68705bea71841d8cb1b1b4ab05a6a8869f",
+    "bytes": 1361,
+    "sha256": "0fef59e7abe9330e89b3c9ce3c4a9b7937df0a741158d3abe6315c088856e3fa"
+  },
+  {
+    "category": "68000",
+    "path": "build/ab.mk",
+    "resolvedPath": "build/ab.mk",
+    "blob": "4f3e0887761752fcd031a3398b9f5612a9dfe9c4",
+    "bytes": 3896,
+    "sha256": "cf4452eb776fdb68aea7bfe4ec542da6ae2a806fb088cc14b4e758b1cad6d017"
+  },
+  {
+    "category": "68000",
+    "path": "build/ab.ninja",
+    "resolvedPath": "build/ab.ninja",
+    "blob": "98599f85ffda74114c6727829e8e39ca7443d7b0",
+    "bytes": 33,
+    "sha256": "d229abfe2af042c11736e8fef7054c5432eec0ff230319edc1d0c59b1fc6a03f"
+  },
+  {
+    "category": "68000",
+    "path": "build/ab.py",
+    "resolvedPath": "build/ab.py",
+    "blob": "97b5470e1fed44ca59a9b0eed900e07b6e410102",
+    "bytes": 20978,
+    "sha256": "2270164e6c62dd1fed28f48b9ed2c88b60d2259b6f464101fa5a8665224d2932"
+  },
+  {
+    "category": "68000",
+    "path": "build/brickwright.mk",
+    "resolvedPath": "build/brickwright.mk",
+    "blob": "c8c249a5738fa48bc1e703a02990a23e7ddd4bc9",
+    "bytes": 535,
+    "sha256": "91d9ba16ff8cbd8779436341f414c1cff203430e56672e083d1eb1d185addca1"
+  },
+  {
+    "category": "68000",
+    "path": "build/c.py",
+    "resolvedPath": "build/c.py",
+    "blob": "67df0dced321669f9bf02cc34655b2b86a61a513",
+    "bytes": 12630,
+    "sha256": "05eaf1115fcc065983749cc15b29cf199de34530344dcb00a4ec17a605cc3ab4"
+  },
+  {
+    "category": "68000",
+    "path": "build/gpp.py",
+    "resolvedPath": "build/gpp.py",
+    "blob": "8df9f4e93206a6723bae7d955403ec606d7d7860",
+    "bytes": 502,
+    "sha256": "da150b741f67607fd68400cf59935707fc71da55f89ab968c36ea4da7505fe88"
+  },
+  {
+    "category": "68000",
+    "path": "build/nasm.py",
+    "resolvedPath": "build/nasm.py",
+    "blob": "ff5c99bf73f9cee6641e2752b0c82bca64b535f5",
+    "bytes": 292,
+    "sha256": "3d6054cf803d48996175bd35825c8a5acf1b37569db11e2982503021d7c1bb1e"
+  },
+  {
+    "category": "68000",
+    "path": "build/pkg.py",
+    "resolvedPath": "build/pkg.py",
+    "blob": "e1adec5375ad98e66ed519c6b0764215d76a5966",
+    "bytes": 2601,
+    "sha256": "0e7d13f29999f98e20e9a4ffdcd45b06cf8f01d8f805da879909dc369b861323"
+  },
+  {
+    "category": "68000",
+    "path": "build/tass64.py",
+    "resolvedPath": "build/tass64.py",
+    "blob": "f774aedb197c0f5e1c99396857db2b821c804a7b",
+    "bytes": 370,
+    "sha256": "38554ab2df444ba979ac3bd0b58e420f228d60e99d2838d779f7efea9970c38d"
+  },
+  {
+    "category": "68000",
+    "path": "build/toolchain.py",
+    "resolvedPath": "build/toolchain.py",
+    "blob": "e728ef87d93ab33b35f0d4bf7b7534f58e1e297f",
+    "bytes": 191,
+    "sha256": "15a49ca865bcdb1dcb7707c544c46ba0b510d8bc73126dd479744167573a4a00"
+  },
+  {
+    "category": "68000",
+    "path": "build/utils.py",
+    "resolvedPath": "build/utils.py",
+    "blob": "224cae40273c855c47b00a1a35d8c60c6bba2f4f",
+    "bytes": 3934,
+    "sha256": "8a7191891c3de5c8eb3acb74f29f03c4015f5bedd9d3d249cc1f560a4df150bb"
+  },
+  {
+    "category": "68000",
+    "path": "build/yacc.py",
+    "resolvedPath": "build/yacc.py",
+    "blob": "afcf7bf76f46e189be8da92c77468128659a0685",
+    "bytes": 750,
+    "sha256": "c41f6dd88b844dd0f13c944d122dd5fc593027509bf131103d08ad15f90e344c"
+  },
+  {
+    "category": "68000",
+    "path": "build/zip.py",
+    "resolvedPath": "build/zip.py",
+    "blob": "2b631c6947d8ea2792a55ea05a76996454a89478",
+    "bytes": 535,
+    "sha256": "b7976f9f80d1f2c37ca22ef73c5a3c03269ffbba9ad3262417c12b78ff098b8a"
+  },
+  {
+    "category": "68000",
+    "path": "third_party/musashi/.gitignore",
+    "resolvedPath": "third_party/musashi/.gitignore",
+    "blob": "9249b366401ff3b7d0975afff051f40e6e0b6007",
+    "bytes": 274,
+    "sha256": "f3ab9b5f9e4bd0e89ec00c606944ee0ebf18e2517d63ffc8c64fc415e0b1b966"
+  },
+  {
+    "category": "68000",
+    "path": "third_party/musashi/Makefile",
+    "resolvedPath": "third_party/musashi/Makefile",
+    "blob": "5ab4767f3a34112dafe6d49e23c8fb0f4314ae0a",
+    "bytes": 948,
+    "sha256": "cfdf469413d68a65ce33307d471fba7ef1e291a98a1b54ea8250579baabc0cbd"
+  },
+  {
+    "category": "68000",
+    "path": "third_party/musashi/UPLOAD.md",
+    "resolvedPath": "third_party/musashi/UPLOAD.md",
+    "blob": "676ef0e6156db437000cf0aa2e1b42b723d3bc8a",
+    "bytes": 65,
+    "sha256": "f3cdd5112b7dcfaa75832baeb005818b9664419117c7ed62fd4f24296d2d4234"
+  },
+  {
+    "category": "68000",
+    "path": "third_party/musashi/build.py",
+    "resolvedPath": "third_party/musashi/build.py",
+    "blob": "5300a1d780548f8bb47c5b400ffd4f125a66bf8a",
+    "bytes": 1542,
+    "sha256": "6c87b55a48631d2e3b0bf1c973a1939890b7d091df3a1c645f6a061deb362bbe"
+  },
+  {
+    "category": "68000",
+    "path": "third_party/musashi/example/Makefile",
+    "resolvedPath": "third_party/musashi/example/Makefile",
+    "blob": "961581ffaf2bca81baa2fa0e3b4909ecddb93027",
+    "bytes": 1008,
+    "sha256": "f4acd27ffa92a9b9f20b10e7656928d8a790d3d8010922fc3f61f55ce601d2c8"
+  },
+  {
+    "category": "68000",
+    "path": "third_party/musashi/example/example.txt",
+    "resolvedPath": "third_party/musashi/example/example.txt",
+    "blob": "fc679f6ee034784fa983a69f1a25863fcc3a90a9",
+    "bytes": 15467,
+    "sha256": "73774608fed566d06f38e856da83c2e811602f6d188c5dc93ad219588aa423d2"
+  },
+  {
+    "category": "68000",
+    "path": "third_party/musashi/example/m68k.h",
+    "resolvedPath": "third_party/musashi/m68k.h",
+    "blob": "555b314f04f81f773f232d618b2951cf13f0955b",
+    "bytes": 15458,
+    "sha256": "2d0776c2311af7ecfabff3857b4309c22df2a15c6d990e2a38b3d775a592cca8"
+  },
+  {
+    "category": "68000",
+    "path": "third_party/musashi/example/m68k_in.c",
+    "resolvedPath": "third_party/musashi/m68k_in.c",
+    "blob": "e41ea969b432a8f3705aaf89357f202195e0eca1",
+    "bytes": 239225,
+    "sha256": "10859cc5bfc6866e684c4dcec6a57df3743d2d6f681f4834ad500914d55ae1a7"
+  },
+  {
+    "category": "68000",
+    "path": "third_party/musashi/example/m68kconf.h",
+    "resolvedPath": "third_party/musashi/example/m68kconf.h",
+    "blob": "248979218cfe00f3340e69a7e2f4402d4c76a38b",
+    "bytes": 8485,
+    "sha256": "149dbe13fcc9a749b2481c37ebc233284ff1cfb0a817b367fbe595cb385043d7"
+  },
+  {
+    "category": "68000",
+    "path": "third_party/musashi/example/m68kcpu.c",
+    "resolvedPath": "third_party/musashi/m68kcpu.c",
+    "blob": "af0295b9498a845b66fc0fe9327c8d34d2223635",
+    "bytes": 52082,
+    "sha256": "a90e6575db26f35f4d796d7f0c35521fde77fd7bff54b2fa0453ca9887a17cfe"
+  },
+  {
+    "category": "68000",
+    "path": "third_party/musashi/example/m68kcpu.h",
+    "resolvedPath": "third_party/musashi/m68kcpu.h",
+    "blob": "31678339ea3883d8ea55c84f5b600f1f2e35fc25",
+    "bytes": 68621,
+    "sha256": "26ad49df42b79c85e956f231a9e267745d51488145ad858dc946cb4df99e42cc"
+  },
+  {
+    "category": "68000",
+    "path": "third_party/musashi/example/m68kdasm.c",
+    "resolvedPath": "third_party/musashi/m68kdasm.c",
+    "blob": "fbbde31c0e60aee6669cbe9414058ff2530e9f70",
+    "bytes": 111007,
+    "sha256": "4226a5efd2fe68a1e3f4ff1e0db56ebd9fc288d4ba2dc45dfcac6ef79be8ab55"
+  },
+  {
+    "category": "68000",
+    "path": "third_party/musashi/example/m68kfpu.c",
+    "resolvedPath": "third_party/musashi/m68kfpu.c",
+    "blob": "473e07859bd29184b822fb6a029ec72fbc725fd2",
+    "bytes": 35219,
+    "sha256": "98b1103f30f94cec69a7a7623abd876524baaa47b97952b7e4186cc548744c07"
+  },
+  {
+    "category": "68000",
+    "path": "third_party/musashi/example/m68kmake.c",
+    "resolvedPath": "third_party/musashi/m68kmake.c",
+    "blob": "adadc36952bd6a2e9414adf21187620abf828c0f",
+    "bytes": 43869,
+    "sha256": "1a70ce296de34e9090ba95956f11b6266fe6c1da6a9c9a8777deb1a3bf205e09"
+  },
+  {
+    "category": "68000",
+    "path": "third_party/musashi/example/m68kmmu.h",
+    "resolvedPath": "third_party/musashi/m68kmmu.h",
+    "blob": "faba371e72bedbd75b5cff65b40686d110dab2b6",
+    "bytes": 8998,
+    "sha256": "9ad4387f697419a77e61d056f3a6c7d309e505776dc6151018057ae2404b84ee"
+  },
+  {
+    "category": "68000",
+    "path": "third_party/musashi/example/osd.h",
+    "resolvedPath": "third_party/musashi/example/osd.h",
+    "blob": "1ac9e0bd67f10ef2397554100c2c793dda4ca417",
+    "bytes": 91,
+    "sha256": "f0a4a28b015766d0a4c6e181196d3afb7d037536750a13ab721b950681212516"
+  },
+  {
+    "category": "68000",
+    "path": "third_party/musashi/example/osd_dos.c",
+    "resolvedPath": "third_party/musashi/example/osd_dos.c",
+    "blob": "46fe3a69cc04039a013e3affc9a7358dde3addba",
+    "bytes": 279,
+    "sha256": "c86a134e362b13ae1051e1b1951cf4fff5fe58186be688beb590e8f8348a33df"
+  },
+  {
+    "category": "68000",
+    "path": "third_party/musashi/example/osd_linux.c",
+    "resolvedPath": "third_party/musashi/example/osd_linux.c",
+    "blob": "0fbe789dc2f21831d077a2a3cf6be7f5efabb621",
+    "bytes": 759,
+    "sha256": "4a8197fe9d9435a6d42fc9ef6009ce7332d21d5375c063328dfd07590de85613"
+  },
+  {
+    "category": "68000",
+    "path": "third_party/musashi/example/program.bin",
+    "resolvedPath": "third_party/musashi/example/program.bin",
+    "blob": "7dd158d8ae6e9121c3169e978f9a2f3248d0bd93",
+    "bytes": 348,
+    "sha256": "95fd98fa2946b271781fb9e5790ea69a67df8eba6c1e4735d71d587a75b43b50"
+  },
+  {
+    "category": "68000",
+    "path": "third_party/musashi/example/sim.c",
+    "resolvedPath": "third_party/musashi/example/sim.c",
+    "blob": "173045ef675b63987a3c2e77432c299206512bf0",
+    "bytes": 12612,
+    "sha256": "0ef008d78783447e4ae8066af42f4e02cee3914790fc3c64b47638223df81a84"
+  },
+  {
+    "category": "68000",
+    "path": "third_party/musashi/example/sim.h",
+    "resolvedPath": "third_party/musashi/example/sim.h",
+    "blob": "e778006b42dfb62d639bbd3086a7225565e24e9d",
+    "bytes": 530,
+    "sha256": "9d41421cdf6ca39bbeda557e320491446b253f0d2ee879e8c0a892b8297152db"
+  },
+  {
+    "category": "68000",
+    "path": "third_party/musashi/history.txt",
+    "resolvedPath": "third_party/musashi/history.txt",
+    "blob": "e2205dccb1d7796c366f199e3bc631ca3a6e4052",
+    "bytes": 5450,
+    "sha256": "0831ee0020bc52399456d76a41c8a16edd0136719ee50eb4df4431d91571ed15"
+  },
+  {
+    "category": "68000",
+    "path": "third_party/musashi/m68k.h",
+    "resolvedPath": "third_party/musashi/m68k.h",
+    "blob": "555b314f04f81f773f232d618b2951cf13f0955b",
+    "bytes": 15458,
+    "sha256": "2d0776c2311af7ecfabff3857b4309c22df2a15c6d990e2a38b3d775a592cca8"
+  },
+  {
+    "category": "68000",
+    "path": "third_party/musashi/m68k_in.c",
+    "resolvedPath": "third_party/musashi/m68k_in.c",
+    "blob": "e41ea969b432a8f3705aaf89357f202195e0eca1",
+    "bytes": 239225,
+    "sha256": "10859cc5bfc6866e684c4dcec6a57df3743d2d6f681f4834ad500914d55ae1a7"
+  },
+  {
+    "category": "68000",
+    "path": "third_party/musashi/m68kcpu.c",
+    "resolvedPath": "third_party/musashi/m68kcpu.c",
+    "blob": "af0295b9498a845b66fc0fe9327c8d34d2223635",
+    "bytes": 52082,
+    "sha256": "a90e6575db26f35f4d796d7f0c35521fde77fd7bff54b2fa0453ca9887a17cfe"
+  },
+  {
+    "category": "68000",
+    "path": "third_party/musashi/m68kcpu.h",
+    "resolvedPath": "third_party/musashi/m68kcpu.h",
+    "blob": "31678339ea3883d8ea55c84f5b600f1f2e35fc25",
+    "bytes": 68621,
+    "sha256": "26ad49df42b79c85e956f231a9e267745d51488145ad858dc946cb4df99e42cc"
+  },
+  {
+    "category": "68000",
+    "path": "third_party/musashi/m68kdasm.c",
+    "resolvedPath": "third_party/musashi/m68kdasm.c",
+    "blob": "fbbde31c0e60aee6669cbe9414058ff2530e9f70",
+    "bytes": 111007,
+    "sha256": "4226a5efd2fe68a1e3f4ff1e0db56ebd9fc288d4ba2dc45dfcac6ef79be8ab55"
+  },
+  {
+    "category": "68000",
+    "path": "third_party/musashi/m68kmake.c",
+    "resolvedPath": "third_party/musashi/m68kmake.c",
+    "blob": "adadc36952bd6a2e9414adf21187620abf828c0f",
+    "bytes": 43869,
+    "sha256": "1a70ce296de34e9090ba95956f11b6266fe6c1da6a9c9a8777deb1a3bf205e09"
+  },
+  {
+    "category": "68000",
+    "path": "third_party/musashi/readme.txt",
+    "resolvedPath": "third_party/musashi/readme.txt",
+    "blob": "e9d878c9cf1ed5e40a31e8975139e5f1c8747850",
+    "bytes": 12260,
+    "sha256": "e777e9d5e36069676fa37daae6bb32a3e6ecb069d8f41a48fb9adcc06a0c5998"
+  },
+  {
+    "category": "68000",
+    "path": "tools/amigacpmemu/bdos.c",
+    "resolvedPath": "tools/amigacpmemu/bdos.c",
+    "blob": "11008c4d49a35d54f6ae741be98804493c78b4e8",
+    "bytes": 4318,
+    "sha256": "0a62ef0b956e536fad877996e43b749a70d553c0203c7ccc723b761c3767e344"
+  },
+  {
+    "category": "68000",
+    "path": "tools/amigacpmemu/bios.c",
+    "resolvedPath": "tools/amigacpmemu/bios.c",
+    "blob": "5f5bfcb105c64a8093e801e1a62e72ce564f05fa",
+    "bytes": 223,
+    "sha256": "a05d53bc72b670486008fcca689210a533a32750cf9675ad0345064c64372b75"
+  },
+  {
+    "category": "68000",
+    "path": "tools/amigacpmemu/build.py",
+    "resolvedPath": "tools/amigacpmemu/build.py",
+    "blob": "f3639ddbe5def74e8697d895a9110f4b16d9ee64",
+    "bytes": 437,
+    "sha256": "f3898813d475a191f2f9004132c2a3780c8b6246007f966640d9061247dfff24"
+  },
+  {
+    "category": "68000",
+    "path": "tools/amigacpmemu/fileio.c",
+    "resolvedPath": "tools/amigacpmemu/fileio.c",
+    "blob": "315a1f93facea7fcc1ad49ea1fcc7040d075d199",
+    "bytes": 9184,
+    "sha256": "48368c485adbbc891b58cc2805d2cf993152ed3bef16a187b4293dbb1b56c2cf"
+  },
+  {
+    "category": "68000",
+    "path": "tools/amigacpmemu/fileio.h",
+    "resolvedPath": "tools/amigacpmemu/fileio.h",
+    "blob": "faf5799ff24013cfa3f6a1ca6b626cb65f2a3580",
+    "bytes": 883,
+    "sha256": "d34422de38bef95291ea085342ffe3b7a4a508fec2bc6be912226e4e87b8cd37"
+  },
+  {
+    "category": "68000",
+    "path": "tools/amigacpmemu/m68kconf.h",
+    "resolvedPath": "tools/amigacpmemu/m68kconf.h",
+    "blob": "a981c163e89f64f21128a7b403d84d13e5f85362",
+    "bytes": 8744,
+    "sha256": "bc6979538dbd98d5112b255310086a9f1d23ee46335f7c2baf8f062d7fb225e1"
+  },
+  {
+    "category": "68000",
+    "path": "tools/amigacpmemu/sim.c",
+    "resolvedPath": "tools/amigacpmemu/sim.c",
+    "blob": "2fd7033a9dee1972abf48be48ad8447feaf49022",
+    "bytes": 7937,
+    "sha256": "0a37378b41d8b9d14183d1daad6f186427b65c0ae712e66a48957920ee06308c"
+  },
+  {
+    "category": "68000",
+    "path": "tools/amigacpmemu/sim.h",
+    "resolvedPath": "tools/amigacpmemu/sim.h",
+    "blob": "a33ce6fbe390307e755ba726e0b3600e2c0da739",
+    "bytes": 831,
+    "sha256": "b132aaecf878d48fdffa12570673edb4cbfb1fa65c1826e5c8889c417574ec7d"
+  },
+  {
+    "category": "68000",
+    "path": "tools/amigacpmemu/xbios.c",
+    "resolvedPath": "tools/amigacpmemu/xbios.c",
+    "blob": "1ad7cc0810ef4739dd992f4a7e89d28957e310b2",
+    "bytes": 224,
+    "sha256": "0fec34e4b333152fc022c9b6616162a44199091b70c30532b1943adc1b548aa4"
+  },
+  {
+    "category": "68000",
+    "path": "tools/ataritosemu/build.py",
+    "resolvedPath": "tools/ataritosemu/build.py",
+    "blob": "379ff0601baae1fc44aac388705d862810a5a300",
+    "bytes": 354,
+    "sha256": "b377a07394102cee3188bbbdf6376e905114fa13e8bb62cff12cbecd96c7e26f"
+  },
+  {
+    "category": "68000",
+    "path": "tools/ataritosemu/gemdos.c",
+    "resolvedPath": "tools/ataritosemu/gemdos.c",
+    "blob": "0e2bc7b8be44c64b45a66ed9b6a7e30315a8f8d0",
+    "bytes": 1754,
+    "sha256": "dd497881bc67e04af7e6ff7d17d525f8cc254c32d5f20fa7aaa48387d0752319"
+  },
+  {
+    "category": "68000",
+    "path": "tools/ataritosemu/m68kconf.h",
+    "resolvedPath": "tools/ataritosemu/m68kconf.h",
+    "blob": "a981c163e89f64f21128a7b403d84d13e5f85362",
+    "bytes": 8744,
+    "sha256": "bc6979538dbd98d5112b255310086a9f1d23ee46335f7c2baf8f062d7fb225e1"
+  },
+  {
+    "category": "68000",
+    "path": "tools/ataritosemu/sim.c",
+    "resolvedPath": "tools/ataritosemu/sim.c",
+    "blob": "0fdfd189c089be81a3bb7bb767204217e463e1f1",
+    "bytes": 10552,
+    "sha256": "e34677200cad12e5036361efb5e31c2ff77076a3a3b98e16ce7dc7bc7d8b5301"
+  },
+  {
+    "category": "68000",
+    "path": "tools/ataritosemu/sim.h",
+    "resolvedPath": "tools/ataritosemu/sim.h",
+    "blob": "98a8bc91cdeb14ccde76c8df01cffe76297311de",
+    "bytes": 733,
+    "sha256": "e074b40c8b336390b4a061c2a7c87a16279377aed65290bf7345bf3d754fdd02"
+  },
+  {
+    "category": "full",
+    "path": "build/_manifest.py",
+    "resolvedPath": "build/_manifest.py",
+    "blob": "b00ca321130b525cdf30b8a14ed871034658fea8",
+    "bytes": 153,
+    "sha256": "9078f4c98c9237b093eea2e63d3e6ba234b18e4633b8e23d5f23fc5b3b9a4bf3"
+  },
+  {
+    "category": "full",
+    "path": "build/_objectify.py",
+    "resolvedPath": "build/_objectify.py",
+    "blob": "171489541db2e816be6ceb33a65f4e870146a116",
+    "bytes": 485,
+    "sha256": "5f8f302ee9d94db6c786f5c90ac7e0027e5f408db2d5164afe95896e78109c07"
+  },
+  {
+    "category": "full",
+    "path": "build/_sandbox.py",
+    "resolvedPath": "build/_sandbox.py",
+    "blob": "f7667a68705bea71841d8cb1b1b4ab05a6a8869f",
+    "bytes": 1361,
+    "sha256": "0fef59e7abe9330e89b3c9ce3c4a9b7937df0a741158d3abe6315c088856e3fa"
+  },
+  {
+    "category": "full",
+    "path": "build/ab.mk",
+    "resolvedPath": "build/ab.mk",
+    "blob": "4f3e0887761752fcd031a3398b9f5612a9dfe9c4",
+    "bytes": 3896,
+    "sha256": "cf4452eb776fdb68aea7bfe4ec542da6ae2a806fb088cc14b4e758b1cad6d017"
+  },
+  {
+    "category": "full",
+    "path": "build/ab.ninja",
+    "resolvedPath": "build/ab.ninja",
+    "blob": "98599f85ffda74114c6727829e8e39ca7443d7b0",
+    "bytes": 33,
+    "sha256": "d229abfe2af042c11736e8fef7054c5432eec0ff230319edc1d0c59b1fc6a03f"
+  },
+  {
+    "category": "full",
+    "path": "build/ab.py",
+    "resolvedPath": "build/ab.py",
+    "blob": "97b5470e1fed44ca59a9b0eed900e07b6e410102",
+    "bytes": 20978,
+    "sha256": "2270164e6c62dd1fed28f48b9ed2c88b60d2259b6f464101fa5a8665224d2932"
+  },
+  {
+    "category": "full",
+    "path": "build/brickwright.mk",
+    "resolvedPath": "build/brickwright.mk",
+    "blob": "c8c249a5738fa48bc1e703a02990a23e7ddd4bc9",
+    "bytes": 535,
+    "sha256": "91d9ba16ff8cbd8779436341f414c1cff203430e56672e083d1eb1d185addca1"
+  },
+  {
+    "category": "full",
+    "path": "build/c.py",
+    "resolvedPath": "build/c.py",
+    "blob": "67df0dced321669f9bf02cc34655b2b86a61a513",
+    "bytes": 12630,
+    "sha256": "05eaf1115fcc065983749cc15b29cf199de34530344dcb00a4ec17a605cc3ab4"
+  },
+  {
+    "category": "full",
+    "path": "build/gpp.py",
+    "resolvedPath": "build/gpp.py",
+    "blob": "8df9f4e93206a6723bae7d955403ec606d7d7860",
+    "bytes": 502,
+    "sha256": "da150b741f67607fd68400cf59935707fc71da55f89ab968c36ea4da7505fe88"
+  },
+  {
+    "category": "full",
+    "path": "build/nasm.py",
+    "resolvedPath": "build/nasm.py",
+    "blob": "ff5c99bf73f9cee6641e2752b0c82bca64b535f5",
+    "bytes": 292,
+    "sha256": "3d6054cf803d48996175bd35825c8a5acf1b37569db11e2982503021d7c1bb1e"
+  },
+  {
+    "category": "full",
+    "path": "build/pkg.py",
+    "resolvedPath": "build/pkg.py",
+    "blob": "e1adec5375ad98e66ed519c6b0764215d76a5966",
+    "bytes": 2601,
+    "sha256": "0e7d13f29999f98e20e9a4ffdcd45b06cf8f01d8f805da879909dc369b861323"
+  },
+  {
+    "category": "full",
+    "path": "build/tass64.py",
+    "resolvedPath": "build/tass64.py",
+    "blob": "f774aedb197c0f5e1c99396857db2b821c804a7b",
+    "bytes": 370,
+    "sha256": "38554ab2df444ba979ac3bd0b58e420f228d60e99d2838d779f7efea9970c38d"
+  },
+  {
+    "category": "full",
+    "path": "build/toolchain.py",
+    "resolvedPath": "build/toolchain.py",
+    "blob": "e728ef87d93ab33b35f0d4bf7b7534f58e1e297f",
+    "bytes": 191,
+    "sha256": "15a49ca865bcdb1dcb7707c544c46ba0b510d8bc73126dd479744167573a4a00"
+  },
+  {
+    "category": "full",
+    "path": "build/utils.py",
+    "resolvedPath": "build/utils.py",
+    "blob": "224cae40273c855c47b00a1a35d8c60c6bba2f4f",
+    "bytes": 3934,
+    "sha256": "8a7191891c3de5c8eb3acb74f29f03c4015f5bedd9d3d249cc1f560a4df150bb"
+  },
+  {
+    "category": "full",
+    "path": "build/yacc.py",
+    "resolvedPath": "build/yacc.py",
+    "blob": "afcf7bf76f46e189be8da92c77468128659a0685",
+    "bytes": 750,
+    "sha256": "c41f6dd88b844dd0f13c944d122dd5fc593027509bf131103d08ad15f90e344c"
+  },
+  {
+    "category": "full",
+    "path": "build/zip.py",
+    "resolvedPath": "build/zip.py",
+    "blob": "2b631c6947d8ea2792a55ea05a76996454a89478",
+    "bytes": 535,
+    "sha256": "b7976f9f80d1f2c37ca22ef73c5a3c03269ffbba9ad3262417c12b78ff098b8a"
+  },
+  {
+    "category": "full",
+    "path": "third_party/musashi/.gitignore",
+    "resolvedPath": "third_party/musashi/.gitignore",
+    "blob": "9249b366401ff3b7d0975afff051f40e6e0b6007",
+    "bytes": 274,
+    "sha256": "f3ab9b5f9e4bd0e89ec00c606944ee0ebf18e2517d63ffc8c64fc415e0b1b966"
+  },
+  {
+    "category": "full",
+    "path": "third_party/musashi/Makefile",
+    "resolvedPath": "third_party/musashi/Makefile",
+    "blob": "5ab4767f3a34112dafe6d49e23c8fb0f4314ae0a",
+    "bytes": 948,
+    "sha256": "cfdf469413d68a65ce33307d471fba7ef1e291a98a1b54ea8250579baabc0cbd"
+  },
+  {
+    "category": "full",
+    "path": "third_party/musashi/UPLOAD.md",
+    "resolvedPath": "third_party/musashi/UPLOAD.md",
+    "blob": "676ef0e6156db437000cf0aa2e1b42b723d3bc8a",
+    "bytes": 65,
+    "sha256": "f3cdd5112b7dcfaa75832baeb005818b9664419117c7ed62fd4f24296d2d4234"
+  },
+  {
+    "category": "full",
+    "path": "third_party/musashi/build.py",
+    "resolvedPath": "third_party/musashi/build.py",
+    "blob": "5300a1d780548f8bb47c5b400ffd4f125a66bf8a",
+    "bytes": 1542,
+    "sha256": "6c87b55a48631d2e3b0bf1c973a1939890b7d091df3a1c645f6a061deb362bbe"
+  },
+  {
+    "category": "full",
+    "path": "third_party/musashi/example/Makefile",
+    "resolvedPath": "third_party/musashi/example/Makefile",
+    "blob": "961581ffaf2bca81baa2fa0e3b4909ecddb93027",
+    "bytes": 1008,
+    "sha256": "f4acd27ffa92a9b9f20b10e7656928d8a790d3d8010922fc3f61f55ce601d2c8"
+  },
+  {
+    "category": "full",
+    "path": "third_party/musashi/example/example.txt",
+    "resolvedPath": "third_party/musashi/example/example.txt",
+    "blob": "fc679f6ee034784fa983a69f1a25863fcc3a90a9",
+    "bytes": 15467,
+    "sha256": "73774608fed566d06f38e856da83c2e811602f6d188c5dc93ad219588aa423d2"
+  },
+  {
+    "category": "full",
+    "path": "third_party/musashi/example/m68k.h",
+    "resolvedPath": "third_party/musashi/m68k.h",
+    "blob": "555b314f04f81f773f232d618b2951cf13f0955b",
+    "bytes": 15458,
+    "sha256": "2d0776c2311af7ecfabff3857b4309c22df2a15c6d990e2a38b3d775a592cca8"
+  },
+  {
+    "category": "full",
+    "path": "third_party/musashi/example/m68k_in.c",
+    "resolvedPath": "third_party/musashi/m68k_in.c",
+    "blob": "e41ea969b432a8f3705aaf89357f202195e0eca1",
+    "bytes": 239225,
+    "sha256": "10859cc5bfc6866e684c4dcec6a57df3743d2d6f681f4834ad500914d55ae1a7"
+  },
+  {
+    "category": "full",
+    "path": "third_party/musashi/example/m68kconf.h",
+    "resolvedPath": "third_party/musashi/example/m68kconf.h",
+    "blob": "248979218cfe00f3340e69a7e2f4402d4c76a38b",
+    "bytes": 8485,
+    "sha256": "149dbe13fcc9a749b2481c37ebc233284ff1cfb0a817b367fbe595cb385043d7"
+  },
+  {
+    "category": "full",
+    "path": "third_party/musashi/example/m68kcpu.c",
+    "resolvedPath": "third_party/musashi/m68kcpu.c",
+    "blob": "af0295b9498a845b66fc0fe9327c8d34d2223635",
+    "bytes": 52082,
+    "sha256": "a90e6575db26f35f4d796d7f0c35521fde77fd7bff54b2fa0453ca9887a17cfe"
+  },
+  {
+    "category": "full",
+    "path": "third_party/musashi/example/m68kcpu.h",
+    "resolvedPath": "third_party/musashi/m68kcpu.h",
+    "blob": "31678339ea3883d8ea55c84f5b600f1f2e35fc25",
+    "bytes": 68621,
+    "sha256": "26ad49df42b79c85e956f231a9e267745d51488145ad858dc946cb4df99e42cc"
+  },
+  {
+    "category": "full",
+    "path": "third_party/musashi/example/m68kdasm.c",
+    "resolvedPath": "third_party/musashi/m68kdasm.c",
+    "blob": "fbbde31c0e60aee6669cbe9414058ff2530e9f70",
+    "bytes": 111007,
+    "sha256": "4226a5efd2fe68a1e3f4ff1e0db56ebd9fc288d4ba2dc45dfcac6ef79be8ab55"
+  },
+  {
+    "category": "full",
+    "path": "third_party/musashi/example/m68kfpu.c",
+    "resolvedPath": "third_party/musashi/m68kfpu.c",
+    "blob": "473e07859bd29184b822fb6a029ec72fbc725fd2",
+    "bytes": 35219,
+    "sha256": "98b1103f30f94cec69a7a7623abd876524baaa47b97952b7e4186cc548744c07"
+  },
+  {
+    "category": "full",
+    "path": "third_party/musashi/example/m68kmake.c",
+    "resolvedPath": "third_party/musashi/m68kmake.c",
+    "blob": "adadc36952bd6a2e9414adf21187620abf828c0f",
+    "bytes": 43869,
+    "sha256": "1a70ce296de34e9090ba95956f11b6266fe6c1da6a9c9a8777deb1a3bf205e09"
+  },
+  {
+    "category": "full",
+    "path": "third_party/musashi/example/m68kmmu.h",
+    "resolvedPath": "third_party/musashi/m68kmmu.h",
+    "blob": "faba371e72bedbd75b5cff65b40686d110dab2b6",
+    "bytes": 8998,
+    "sha256": "9ad4387f697419a77e61d056f3a6c7d309e505776dc6151018057ae2404b84ee"
+  },
+  {
+    "category": "full",
+    "path": "third_party/musashi/example/osd.h",
+    "resolvedPath": "third_party/musashi/example/osd.h",
+    "blob": "1ac9e0bd67f10ef2397554100c2c793dda4ca417",
+    "bytes": 91,
+    "sha256": "f0a4a28b015766d0a4c6e181196d3afb7d037536750a13ab721b950681212516"
+  },
+  {
+    "category": "full",
+    "path": "third_party/musashi/example/osd_dos.c",
+    "resolvedPath": "third_party/musashi/example/osd_dos.c",
+    "blob": "46fe3a69cc04039a013e3affc9a7358dde3addba",
+    "bytes": 279,
+    "sha256": "c86a134e362b13ae1051e1b1951cf4fff5fe58186be688beb590e8f8348a33df"
+  },
+  {
+    "category": "full",
+    "path": "third_party/musashi/example/osd_linux.c",
+    "resolvedPath": "third_party/musashi/example/osd_linux.c",
+    "blob": "0fbe789dc2f21831d077a2a3cf6be7f5efabb621",
+    "bytes": 759,
+    "sha256": "4a8197fe9d9435a6d42fc9ef6009ce7332d21d5375c063328dfd07590de85613"
+  },
+  {
+    "category": "full",
+    "path": "third_party/musashi/example/program.bin",
+    "resolvedPath": "third_party/musashi/example/program.bin",
+    "blob": "7dd158d8ae6e9121c3169e978f9a2f3248d0bd93",
+    "bytes": 348,
+    "sha256": "95fd98fa2946b271781fb9e5790ea69a67df8eba6c1e4735d71d587a75b43b50"
+  },
+  {
+    "category": "full",
+    "path": "third_party/musashi/example/sim.c",
+    "resolvedPath": "third_party/musashi/example/sim.c",
+    "blob": "173045ef675b63987a3c2e77432c299206512bf0",
+    "bytes": 12612,
+    "sha256": "0ef008d78783447e4ae8066af42f4e02cee3914790fc3c64b47638223df81a84"
+  },
+  {
+    "category": "full",
+    "path": "third_party/musashi/example/sim.h",
+    "resolvedPath": "third_party/musashi/example/sim.h",
+    "blob": "e778006b42dfb62d639bbd3086a7225565e24e9d",
+    "bytes": 530,
+    "sha256": "9d41421cdf6ca39bbeda557e320491446b253f0d2ee879e8c0a892b8297152db"
+  },
+  {
+    "category": "full",
+    "path": "third_party/musashi/history.txt",
+    "resolvedPath": "third_party/musashi/history.txt",
+    "blob": "e2205dccb1d7796c366f199e3bc631ca3a6e4052",
+    "bytes": 5450,
+    "sha256": "0831ee0020bc52399456d76a41c8a16edd0136719ee50eb4df4431d91571ed15"
+  },
+  {
+    "category": "full",
+    "path": "third_party/musashi/m68k.h",
+    "resolvedPath": "third_party/musashi/m68k.h",
+    "blob": "555b314f04f81f773f232d618b2951cf13f0955b",
+    "bytes": 15458,
+    "sha256": "2d0776c2311af7ecfabff3857b4309c22df2a15c6d990e2a38b3d775a592cca8"
+  },
+  {
+    "category": "full",
+    "path": "third_party/musashi/m68k_in.c",
+    "resolvedPath": "third_party/musashi/m68k_in.c",
+    "blob": "e41ea969b432a8f3705aaf89357f202195e0eca1",
+    "bytes": 239225,
+    "sha256": "10859cc5bfc6866e684c4dcec6a57df3743d2d6f681f4834ad500914d55ae1a7"
+  },
+  {
+    "category": "full",
+    "path": "third_party/musashi/m68kcpu.c",
+    "resolvedPath": "third_party/musashi/m68kcpu.c",
+    "blob": "af0295b9498a845b66fc0fe9327c8d34d2223635",
+    "bytes": 52082,
+    "sha256": "a90e6575db26f35f4d796d7f0c35521fde77fd7bff54b2fa0453ca9887a17cfe"
+  },
+  {
+    "category": "full",
+    "path": "third_party/musashi/m68kcpu.h",
+    "resolvedPath": "third_party/musashi/m68kcpu.h",
+    "blob": "31678339ea3883d8ea55c84f5b600f1f2e35fc25",
+    "bytes": 68621,
+    "sha256": "26ad49df42b79c85e956f231a9e267745d51488145ad858dc946cb4df99e42cc"
+  },
+  {
+    "category": "full",
+    "path": "third_party/musashi/m68kdasm.c",
+    "resolvedPath": "third_party/musashi/m68kdasm.c",
+    "blob": "fbbde31c0e60aee6669cbe9414058ff2530e9f70",
+    "bytes": 111007,
+    "sha256": "4226a5efd2fe68a1e3f4ff1e0db56ebd9fc288d4ba2dc45dfcac6ef79be8ab55"
+  },
+  {
+    "category": "full",
+    "path": "third_party/musashi/m68kfpu.c",
+    "resolvedPath": "third_party/musashi/m68kfpu.c",
+    "blob": "473e07859bd29184b822fb6a029ec72fbc725fd2",
+    "bytes": 35219,
+    "sha256": "98b1103f30f94cec69a7a7623abd876524baaa47b97952b7e4186cc548744c07"
+  },
+  {
+    "category": "full",
+    "path": "third_party/musashi/m68kmake.c",
+    "resolvedPath": "third_party/musashi/m68kmake.c",
+    "blob": "adadc36952bd6a2e9414adf21187620abf828c0f",
+    "bytes": 43869,
+    "sha256": "1a70ce296de34e9090ba95956f11b6266fe6c1da6a9c9a8777deb1a3bf205e09"
+  },
+  {
+    "category": "full",
+    "path": "third_party/musashi/m68kmmu.h",
+    "resolvedPath": "third_party/musashi/m68kmmu.h",
+    "blob": "faba371e72bedbd75b5cff65b40686d110dab2b6",
+    "bytes": 8998,
+    "sha256": "9ad4387f697419a77e61d056f3a6c7d309e505776dc6151018057ae2404b84ee"
+  },
+  {
+    "category": "full",
+    "path": "third_party/musashi/readme.txt",
+    "resolvedPath": "third_party/musashi/readme.txt",
+    "blob": "e9d878c9cf1ed5e40a31e8975139e5f1c8747850",
+    "bytes": 12260,
+    "sha256": "e777e9d5e36069676fa37daae6bb32a3e6ecb069d8f41a48fb9adcc06a0c5998"
+  },
+  {
+    "category": "full",
+    "path": "third_party/musashi/softfloat/README.txt",
+    "resolvedPath": "third_party/musashi/softfloat/README.txt",
+    "blob": "9500d25e8a3c605a5bd474779de9872b098a39fb",
+    "bytes": 3450,
+    "sha256": "c71e555b87858bcbd6629ca2a1b181babaf8fe129172c15489a9eeeb56a6dc1f"
+  },
+  {
+    "category": "full",
+    "path": "third_party/musashi/softfloat/mamesf.h",
+    "resolvedPath": "third_party/musashi/softfloat/mamesf.h",
+    "blob": "c4195039486dc26129df41dfc71b96aa0b04d17d",
+    "bytes": 2856,
+    "sha256": "0060a07e2a2292bb98a79917a8ddd02ae3225173ce37d919eb7e76a8cc661aac"
+  },
+  {
+    "category": "full",
+    "path": "third_party/musashi/softfloat/milieu.h",
+    "resolvedPath": "third_party/musashi/softfloat/milieu.h",
+    "blob": "10687b755d0deba0ad8aa0841e210cb8d91f2f5c",
+    "bytes": 2232,
+    "sha256": "48da7850cbd2481c3d87f7bde42815d0e64d08a2772afb847b5f91d90afcf9be"
+  },
+  {
+    "category": "full",
+    "path": "third_party/musashi/softfloat/softfloat-macros",
+    "resolvedPath": "third_party/musashi/softfloat/softfloat-macros",
+    "blob": "5de9031de545e9674f9cf64295c2b4d9a50e0344",
+    "bytes": 24993,
+    "sha256": "003fd1da7dac65e74c3129af0a45a2fb238140d281ccf456b2f3d18ac633e840"
+  },
+  {
+    "category": "full",
+    "path": "third_party/musashi/softfloat/softfloat-specialize",
+    "resolvedPath": "third_party/musashi/softfloat/softfloat-specialize",
+    "blob": "cc97273b8871ad77860c34cb73ed7c12f3f57721",
+    "bytes": 16497,
+    "sha256": "fd721242965459c91d3e27e76a5838816e257777072f7d3e2edc2fd59f26a6b0"
+  },
+  {
+    "category": "full",
+    "path": "third_party/musashi/softfloat/softfloat.c",
+    "resolvedPath": "third_party/musashi/softfloat/softfloat.c",
+    "blob": "400fd593fdca4c299c935caaabaf54e5b0049b2e",
+    "bytes": 158817,
+    "sha256": "a9249098c1be64f346a20d72250be47e779764819afed2c6ecce7f8687476db6"
+  },
+  {
+    "category": "full",
+    "path": "third_party/musashi/softfloat/softfloat.h",
+    "resolvedPath": "third_party/musashi/softfloat/softfloat.h",
+    "blob": "92135e6634818e11a9e3d076de4ada5428ed2e10",
+    "bytes": 17855,
+    "sha256": "5cf048506ee233be66e1ec0ce7f15e0184e3758c14c41829a7f3ab0195f7b509"
+  },
+  {
+    "category": "full",
+    "path": "tools/lx68kemu/build.py",
+    "resolvedPath": "tools/lx68kemu/build.py",
+    "blob": "99a05cc2a3b4afa9be121cc29d221c52a19add86",
+    "bytes": 307,
+    "sha256": "e29836cf0e2d30f5bff7b8e10a4401a73304d37f7bf08a709d3238901a2e245e"
+  },
+  {
+    "category": "full",
+    "path": "tools/lx68kemu/m68kconf.h",
+    "resolvedPath": "tools/lx68kemu/m68kconf.h",
+    "blob": "cdfb1d304551e1baa318eb6a4528dd7663f46124",
+    "bytes": 8728,
+    "sha256": "042b2d5a3a75f4e2a004c2e1c7030a09ab5a8960efc3348dd7eaab862271aed7"
+  },
+  {
+    "category": "full",
+    "path": "tools/lx68kemu/sim.c",
+    "resolvedPath": "tools/lx68kemu/sim.c",
+    "blob": "2b1bd775a54ab2d6939b1b20813c06efd6899ede",
+    "bytes": 9700,
+    "sha256": "6cf84e2cc35fb24ddda7533fa0ded168e50b702d16f0e03945b0f06bcfd36337"
+  },
+  {
+    "category": "full",
+    "path": "tools/lx68kemu/sim.h",
+    "resolvedPath": "tools/lx68kemu/sim.h",
+    "blob": "f0f9b0b6158229a984d24edd7a172282c02fa920",
+    "bytes": 545,
+    "sha256": "154bec49728422b116c2a7fda6fc0a423e58d94c3c026dae27bdc53f7b450ef9"
+  },
+  {
+    "category": "test",
+    "path": "tests/test_musashi.py",
+    "resolvedPath": "tests/test_musashi.py",
+    "blob": "383bf42549d24a810504c4aef87f1f930a4fa2c8",
+    "bytes": 12583,
+    "sha256": "b61e5df48c962a71f4301fddd2f05739b29d8f91a92b409eda4e21d409dc3fd2"
+  },
+  {
+    "category": "test",
+    "path": "tests/musashi_cpu.c",
+    "resolvedPath": "tests/musashi_cpu.c",
+    "blob": "003b702c3a76f9615a7894680495cfaff11be7ab",
+    "bytes": 15011,
+    "sha256": "f432c2471e43c018affa2d8e09a7a5757fb6222bca803fbc19ec15807d56d9f1"
+  }
+]

@@ -9,8 +9,11 @@ can now build with those files physically absent. The complete `lx68kemu`
 68040 implementation remains the default Musashi profile and retains actual
 floating-point execution.
 
-The clean published implementation passes the scoped local gates. Its six
-actual hosted gates and exact-tree integration remain open. This report is
+The clean published implementation passes the scoped local gates. The
+[focused Intel macOS hosted job](hosted-macos-d835a547/README.md) also passes
+on that exact tree, with all five methods and 28 expected-status commands
+independently verified. Five other actual hosted gates and exact-tree
+integration remain open. This report is
 evidence/tracker work; it does not become the implementation producer.
 
 ## Source identities and reconciliation
@@ -140,7 +143,12 @@ or a future product source package.
 [Required gates](required-hosted-gates.json) bind six actual jobs and five
 expected archives to four exact workflow blobs. The
 [initial hosted snapshot](initial-hosted-snapshot.json) preserves the queued
-state without calling it a pass.
+state without calling it a pass. The later
+[Intel macOS result](hosted-macos-d835a547/README.md) qualifies that focused
+job: the complete artifact ZIP, full log, 117 source-input hashes, both test
+sources and workflow identity were verified. Its 68000 and 68040 witness
+outputs match the preserved local outputs byte for byte. The original ZIP
+and full job log are retained in a self-contained raw evidence archive.
 
 1. Both dedicated Linux/Intel macOS jobs must pass the complete source-
    isolation/execution gate and publish their source-bound receipts.
@@ -152,8 +160,8 @@ state without calling it a pass.
    their existing required tests and inspect all required artifacts.
 4. Preserve the established integration order: qualify and merge repaired
    #42, then retarget #39 to main, verify and qualify its exact prospective
-   tree, and merge #39. Their evidence/tracker changes follow. Next reconcile #44 with newer main and qualify
-   that exact tree before integrating it; [evidence PR #45](https://github.com/CrispStrobe/cowgol/pull/45)
+   tree, and merge #39. Their evidence/tracker changes follow. Next reconcile
+   #44 with newer main and qualify that exact tree before integrating it; [evidence PR #45](https://github.com/CrispStrobe/cowgol/pull/45)
    follows #44. Preserve the original producer identities. A changed
    prospective tree requires fresh applicable gates.
 5. Evidence/tracker changes retain their own routine CI and exact integration
