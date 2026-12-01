@@ -199,6 +199,23 @@ preserving earlier successes and recording incompatible inline assembly.
 P02's actual application workers/assets and optional-reference distribution
 retain their own acceptance gates.
 
+### A03 private-corpus adoption continuation (1 December 2026)
+
+**IN PROGRESS.** The next consumer increment is saved in private
+[corpus PR #17](https://github.com/CrispStrobe/cowgol-corpus/pull/17), after
+reconciling all 106 public and 23 private branch heads. The existing A04
+roadmap PR #37 is integrated at `d371255e` with both actual routine jobs passed
+and its exact reviewed tree preserved; main/master were aligned without force.
+
+The initial corpus implementation selects owned Z80 assembly, protects layout
+and publication evidence, and binds the actual assembler into diagnostics and
+resume identity. The fresh integrated compiler passes all six new actual Z80
+integration tests; the local harness passes 242 methods with one explicit MiNT
+tool exclusion. Hosted complete file cohorts and current contextual execution
+remain acceptance gates, together with explicit preservation of the historical
+zmac reproduction paths. See the [continuation record](reports/a03-corpus-adoption-20261201/README.md).
+This checkpoint does not close full A03, P02 or optional-reference distribution.
+
 ### Independent assembler assessment (1 December 2026)
 
 Add **both SjASMPlus and uz80as as candidates for optional independent
