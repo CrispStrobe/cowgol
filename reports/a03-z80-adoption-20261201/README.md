@@ -199,3 +199,11 @@ ships and imports its explicit compatibility wrapper. Its component policy
 therefore remains false, including unresolved earlier zmac contributor
 authority and individual linked SDK source attribution. No target is removed
 to close a task, and no physical-device qualification is claimed.
+
+The private-corpus audit exposed a compatibility defect: the generic runner
+recorded zmac for Z80 but omitted the CLI selection flag. The separately saved
+repair explicitly selects the recorded assembler in compilation and diagnostic
+reproduction, retaining the existing corpus defaults. Its own qualification
+is tracked in the private repository; this public evidence contains no private
+fixtures or implementation source. That repair does not close owned-Z80
+corpus adoption.

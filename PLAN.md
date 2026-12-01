@@ -173,6 +173,11 @@ records the 102-branch reconciliation, incremental source checkpoints and
 qualification state. Its actual receipts, rather than configured workflows,
 determine which package/host combinations have passed.
 
+The consumer audit also found a private-corpus command/identity mismatch when
+the compiler default changes. Its separate compatibility repair explicitly
+selects the already-recorded assembler and retains zmac for corpus Z80. That
+repair has its own hosted gates and is not full owned-Z80 corpus adoption.
+
 Full A03 remains open until private corpus and actual application assets
 migrate, the historical relocatable-object route has a separate disposition,
 and the retained zmac payload can become an optional distribution. The

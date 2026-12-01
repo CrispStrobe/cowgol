@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "observedAt": "2026-12-01T11:24:50.215059+00:00",
+  "observedAt": "2026-12-01T11:33:06.419249+00:00",
   "sourceProducer": "a56c9ee3f8900d46adbe5abdb56e2fb603242384",
   "implementationHead": "945ca3a813690eb2691bcf0518f4e43b4533a120",
   "identicalImplementationTree": "232a2df4a49204527548df9740b7ad9d425e8b30",
@@ -263,14 +263,142 @@
       "bytes": 14906,
       "sha256": "f406ade49f69c77e8c8cb865d4aca07664a0abf7ccdf00abb5dc431e264562ee",
       "digestMatchesGitHub": true
+    },
+    {
+      "path": "hosted-artifacts/cowgol-cpm-node-windows-latest-945ca3a8.zip",
+      "artifactId": 15482050107,
+      "workflowRunId": 46631685604,
+      "bytes": 9930,
+      "sha256": "1d3691c913bef71ac39cccf993d1666fdd2727dc228bd42c094ac4c543d2bd85",
+      "digestMatchesGitHub": true
+    },
+    {
+      "path": "hosted-artifacts/cowgol-cpm-browser-firefox-945ca3a8.zip",
+      "artifactId": 15481806889,
+      "workflowRunId": 46631685604,
+      "bytes": 9836,
+      "sha256": "3ddf03539eaa8e616d9bc7a6c73090e5e70688a47a559ccab1e4192490cba46d",
+      "digestMatchesGitHub": true
+    },
+    {
+      "path": "hosted-artifacts/cowgol-cpm-node-ubuntu-24.04-945ca3a8.zip",
+      "artifactId": 15481443851,
+      "workflowRunId": 46631685604,
+      "bytes": 9930,
+      "sha256": "30ee6f42116e45508c6f2951457c08d986c1a1f5dba2f7e19ecb8ce35bf17c77",
+      "digestMatchesGitHub": true
+    },
+    {
+      "path": "hosted-artifacts/cowgol-cpm-node-macos-15-intel-945ca3a8.zip",
+      "artifactId": 15481074236,
+      "workflowRunId": 46631685604,
+      "bytes": 9930,
+      "sha256": "e6033cdba7fd7c1f2ff157a782b20ef70f5820cb12d396839023035ce877e747",
+      "digestMatchesGitHub": true
+    },
+    {
+      "path": "hosted-artifacts/cpmemu-wasm-browser-chromium-945ca3a8.zip",
+      "artifactId": 15481576511,
+      "workflowRunId": 46631684832,
+      "bytes": 10470,
+      "sha256": "61e35d5e14524b9963888c3a666e76990c9a78b53ebf3926cc429f6124a4185e",
+      "digestMatchesGitHub": true
+    },
+    {
+      "path": "hosted-artifacts/cpmemu-wasm-node-windows-latest-945ca3a8.zip",
+      "artifactId": 15480608125,
+      "workflowRunId": 46631684832,
+      "bytes": 5467,
+      "sha256": "cf624722ab48700d8b327f66e31196b06c0450add7139e35f8d8cdcc83313978",
+      "digestMatchesGitHub": true
+    },
+    {
+      "path": "hosted-artifacts/cpmemu-wasm-public-fixtures-945ca3a8.zip",
+      "artifactId": 15480090780,
+      "workflowRunId": 46631684832,
+      "bytes": 61463,
+      "sha256": "9ef8aa7dcd836ff728c9ed53a65d7ddcf4d4511d5e43055ea746bfb441f5458c",
+      "digestMatchesGitHub": true
+    },
+    {
+      "path": "hosted-artifacts/cpmemu-wasm-browser-webkit-945ca3a8.zip",
+      "artifactId": 15479844642,
+      "workflowRunId": 46631684832,
+      "bytes": 10459,
+      "sha256": "9d47e5104719efed57c2227d8512fac0866e2e49da1b62fc410ce7e51c0713cf",
+      "digestMatchesGitHub": true
+    },
+    {
+      "path": "hosted-artifacts/cpmemu-wasm-fresh-evidence-945ca3a8.zip",
+      "artifactId": 15479741174,
+      "workflowRunId": 46631684832,
+      "bytes": 5469,
+      "sha256": "dfffe70ee0398f9140ad12360341b3419b466899c95bf8d5d80d37929cc5133c",
+      "digestMatchesGitHub": true
+    },
+    {
+      "path": "hosted-artifacts/original-source-receipts-macos-15-intel-945ca3a8.zip",
+      "artifactId": 15480128822,
+      "workflowRunId": 46631684981,
+      "bytes": 3966,
+      "sha256": "191208a75780d60dd5c17210514f7139e42b8fb2ce4ff4928f9dfa8873317d1c",
+      "digestMatchesGitHub": true
+    },
+    {
+      "path": "hosted-artifacts/original-source-package-macos-15-intel-945ca3a8.zip",
+      "artifactId": 15479738977,
+      "workflowRunId": 46631684981,
+      "bytes": 1083373,
+      "sha256": "38f1ac9cc392b1011a112eeeb4b55d2e0409e2198a436dd64e7caf5991d2f174",
+      "digestMatchesGitHub": true
+    },
+    {
+      "path": "hosted-artifacts/cpmemu-wasm-node-ubuntu-24.04-945ca3a8.zip",
+      "artifactId": 15483105078,
+      "workflowRunId": 46631684832,
+      "bytes": 5467,
+      "sha256": "cbb79993e51cd905eb99d4216ea98f19883020bda9b3fed3b3ba162d3bd5712a",
+      "digestMatchesGitHub": true
+    },
+    {
+      "path": "hosted-artifacts/cpmemu-wasm-browser-firefox-945ca3a8.zip",
+      "artifactId": 15483045130,
+      "workflowRunId": 46631684832,
+      "bytes": 10462,
+      "sha256": "32c8a5cbe81e3033b123ca5cdceaef0afc5590f7ee39c6e1cc7c454c02c182a9",
+      "digestMatchesGitHub": true
+    },
+    {
+      "path": "hosted-artifacts/original-source-package-ubuntu-24.04-945ca3a8.zip",
+      "artifactId": 15482800093,
+      "workflowRunId": 46631684981,
+      "bytes": 1083373,
+      "sha256": "7dc37edf6a8c236be2238596e067e607c28c94a890f40c68efae11489858a037",
+      "digestMatchesGitHub": true
+    },
+    {
+      "path": "hosted-artifacts/original-source-cross-host-comparison-945ca3a8.zip",
+      "artifactId": 15482750327,
+      "workflowRunId": 46631684981,
+      "bytes": 2953,
+      "sha256": "4540191eaa835e135ce35d3e2a654a266573c51bba477730982566192c2a9a1c",
+      "digestMatchesGitHub": true
+    },
+    {
+      "path": "hosted-artifacts/original-source-receipts-ubuntu-24.04-945ca3a8.zip",
+      "artifactId": 15482150301,
+      "workflowRunId": 46631684981,
+      "bytes": 3967,
+      "sha256": "50274bec89d671a1c708ff4b6a0e567fc8fd53842a9fd81284a3beaefb32e5be",
+      "digestMatchesGitHub": true
     }
   ],
   "hostedSourceCommit": "ae95b0c702827d3e8763db27376296a03691f096",
   "checkpointEvidence": [
     {
       "path": "hosted-checkpoint.json",
-      "bytes": 26449,
-      "sha256": "e3a7dc19709c8b900dee5238b02db57e1f66b21727811619aeb66227ab1ff6a4"
+      "bytes": 28944,
+      "sha256": "ca5e398285a65dbde0cfb4ce6da49063878105016e0cecbca05eb796ba5a7021"
     },
     {
       "path": "browser-attempt/browser-attempt.json",
