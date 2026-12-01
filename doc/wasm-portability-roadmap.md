@@ -414,13 +414,26 @@ DoD:
 
 ### A03
 
-**Execution status (1 December 2026): native pilot in review.**
-[PR #33](https://github.com/CrispStrobe/cowgol/pull/33) implements an explicitly
-selected native assembler and its independent opcode, compiler-fixture,
-BIOS and finite guest-host gates. The [pilot report](../reports/a03-z80-native-20261201/README.md)
-records exact producer identities and outcomes. Native/WASM production
-selection, payload reconstruction and every downstream consumer migration
-remain open; the full acceptance contract below is unchanged.
+**Execution status (1 December 2026): native/portable production increment integrated; remaining consumers and distribution open.**
+[PR #33](https://github.com/CrispStrobe/cowgol/pull/33) integrated at `25a0c9d1`
+after all 30 selected actual hosted jobs passed. Evidence PR #34 integrated
+at `f140190f` with its exact qualified tree. The
+[pilot report](../reports/a03-z80-native-20261201/README.md) retains its original
+producer identities. [PR #35](https://github.com/CrispStrobe/cowgol/pull/35)
+adopts the owned assembler in the maintained native graph/CLI, reference BIOS,
+optional emulator source reconstruction and reusable CP/M WASM package.
+It integrated at `9e7011a197c28b325f52752279728c9ea70d2a4f` after all 49
+selected actual jobs passed, retaining exact qualified tree
+`232a2df4a49204527548df9740b7ad9d425e8b30`.
+Its [continuation report](../reports/a03-z80-adoption-20261201/README.md)
+records actual local qualification, all six compiler and six reference-emulator
+consumers, original-source reconstruction on Linux/macOS, 23 verified hosted
+archives and the exact integration receipt. A separate private compatibility
+repair has integrated after its own ten hosted jobs; corpus Z80 still selects
+the explicit reference assembler.
+Private corpus, application assets, the historical relocatable-object route
+and removal of zmac from default distributions remain open. The full
+acceptance contract below is unchanged.
 
 **Implement and adopt the required Z80 assembler route.**
 Owner: Cowgol; reuse suitably licensed existing infrastructure where valid.

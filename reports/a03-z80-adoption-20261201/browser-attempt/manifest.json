@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "scope": "Local browser qualification infrastructure failure and read-only branch sequencing evidence",
+  "qualified": false,
+  "browserScenariosExecuted": 0,
+  "pageExecutions": 0,
+  "workerExecutions": 0,
+  "failureStage": "Chromium startup, before page creation",
+  "failureReason": "Sandbox denied process-singleton socket() with EPERM",
+  "restrictedOperationsBypassed": false,
+  "files": [
+    {
+      "path": "receipts/chromium-startup.log.gz",
+      "size": 1691,
+      "sha256": "5f7bf0318540151a700fb852f76dbc45bbc6f20c91fecdaee93448f54792deb0",
+      "encoding": "gzip",
+      "uncompressedSize": 5930,
+      "uncompressedSha256": "fd8a5622d859d221d28378f30ea7989e9c47355f4ef2d938a565d2a11024c152",
+      "rawLogBytesPreserved": true
+    },
+    {
+      "path": "receipts/playwright-official-download-403.log.gz",
+      "size": 606,
+      "sha256": "cb49468dca93025808b0d7912e8d42426931825bf0e53d762a17d55d56e1c4ea",
+      "encoding": "gzip",
+      "uncompressedSize": 4561,
+      "uncompressedSha256": "94b4563490243d36dbff43f59a758a69cbf39465e980c59069b754f0e817a0a3",
+      "rawLogBytesPreserved": true
+    },
+    {
+      "path": "receipts/debian-package-download.log.gz",
+      "size": 251,
+      "sha256": "d052ab28a0bf510a34f6f78bdc294befc39550358366565a8e4c8a0f942dbf2f",
+      "encoding": "gzip",
+      "uncompressedSize": 436,
+      "uncompressedSha256": "447f1f8884612d98374d1fef3d7985dae770bd310987a41be9b954950fe80b9c",
+      "rawLogBytesPreserved": true
+    },
+    {
+      "path": "browser-attempt.json",
+      "size": 3507,
+      "sha256": "0f37789ff435bd4435698fac5f7bfd8b77129c8ea231da0d6936b9c8b48a1179",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "main-master-audit.json",
+      "size": 2494,
+      "sha256": "6539e43ee325c7829abb72ab7135b4e4eaf9f9e263574da9e55ac7fa0b18380b",
+      "encoding": "utf-8"
+    }
+  ],
+  "note": "Gzip files preserve exact raw logs, including diagnostic scratch paths; JSON receipt paths are sanitized. A failed launch is not a compiler/browser test pass."
+}

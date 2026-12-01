@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "a56c9ee3f8900d46adbe5abdb56e2fb603242384",
+  "scope": "Read-only live-source consumer audit; excludes reports, third_party contents, generated bootstrap and built artifacts. Historical dated documentation is distinguished from current guides.",
+  "findings": [
+    {
+      "category": "mandatory-compiler-package",
+      "paths": [
+        "scripts/build-cpm-wasm-tools.py",
+        "scripts/rebuild-cpm-wasm-inputs.py",
+        "scripts/cpm-wasm-components.py",
+        "rt/cpm-wasm/compiler-host.mjs",
+        "tests/cpm-wasm/verify-bundle.py"
+      ],
+      "summary": "Both target defaults execute owned assemblers. The compiler bundle nevertheless always builds and ships zmac.mjs/zmac.wasm, its prepared sources and required notices; the adapter statically imports its factory. It remains mandatory distribution content and an explicit compatibility/reference execution choice.",
+      "next": "Split an optional reference package, factory loading and trusted inventories only after downstream consumers migrate; retain every notice and independent oracle."
+    },
+    {
+      "category": "full-graph-reference-export",
+      "paths": [
+        "build.py",
+        "Makefile",
+        "build/ab.py"
+      ],
+      "summary": "The full/all graph still exports bin/zmac; selected target/check CP/M graphs use owned assembly, including reference BIOS.",
+      "next": "Preserve full reference qualification. D02 can separately isolate the optional reference build/distribution."
+    },
+    {
+      "category": "native-cli-build-closure",
+      "paths": [
+        "scripts/compile-retro.py",
+        "Makefile",
+        "build.py",
+        "build/ab.py"
+      ],
+      "summary": "Static inspection: the ordinary CLI build invokes bare bin/* make goals, selecting the full graph, whose registered rules are materialised. Its final assembler invocation is owned, but source-closure independence must not be inferred from selected target/check tests.",
+      "qualification": "Static code inspection only; no new execution test.",
+      "next": "Qualify or change the CLI build entry before claiming it builds with the zmac source directory absent."
+    },
+    {
+      "category": "explicit-compatible-reference",
+      "paths": [
+        "scripts/compile-retro.py",
+        "scripts/build-cpmemu-wasm.py"
+      ],
+      "summary": "zmac executes only for explicit assembler selection or the retained --zmac option. Owned BIOS source packaging excludes zmac by default."
+    },
+    {
+      "category": "independent-comparison-tests",
+      "paths": [
+        "tests/cowasmz80/qualify.py",
+        "tests/cowasmz80/qualify-hosted.py",
+        "tests/cowasm8080/qualify.mjs",
+        "tests/cpm-wasm/prepare-native.py",
+        "tests/cpm-wasm/qualification.mjs",
+        "tests/brickwright-retro/test_retro.py",
+        "tests/test_zmac_diagnostics.py",
+        "tests/record_zmac_diagnostics.py",
+        ".github/workflows/brickwright-retro.yml"
+      ],
+      "summary": "Explicit native/portable differential and historical diagnostic controls remain deliberate zmac consumers; source-reconstruction workflows also rebuild the retained compiler-package payload."
+    },
+    {
+      "category": "historical-relocatable-route",
+      "paths": [
+        "scripts/build-cpm.sh"
+      ],
+      "summary": "Still invokes tinycowc-8080, zmac -8 to produce .rel files, ld80 and dd. No live caller was found outside its historical adoption note. It is not the maintained flat-COM driver and the owned raw assembler does not implement this .rel contract.",
+      "next": "Retain as historical until its compatibility disposition or independently qualified relocatable replacement is decided."
+    },
+    {
+      "category": "unused-compatibility-declarations",
+      "paths": [
+        "native_targets.py",
+        "src/toolchains.py"
+      ],
+      "summary": "ZMAC input constant and buildzmac helper remain, but no current NATIVE_TARGETS row or production toolchain selects them."
+    },
+    {
+      "category": "current-guide-drift",
+      "paths": [
+        "doc/core-build.md",
+        "doc/brickwright-builds.md"
+      ],
+      "summary": "At audited a56c9ee3, current guides still describe Z80/BIOS zmac dependencies and list bundled zmac as a CP/M artifact tool. These need correction; preserve explicitly historical A02/detailed evidence descriptions."
+    },
+    {
+      "category": "downstream-private-corpus",
+      "summary": "Contextual Z80 units still explicitly use zmac and reject cowasmz80. Generic Z80 probes record zmac by default but omit the CLI selection flag, so using the new compiler default would produce inaccurate assembler identity; owned-Z80 diagnostics are also not recognized.",
+      "next": "Immediately pin the existing declared zmac selection in generic commands and test identity; keep actual owned-Z80 corpus adoption separate.",
+      "privateFixtureContentsCopied": false,
+      "scope": "Private consumer details remain in its own repository."
+    },
+    {
+      "category": "downstream-application",
+      "repository": "CrispStrobe/brickwright",
+      "commit": "d12ded36e65b3a2be2b2500bbd803bbabadadd7a",
+      "paths": [
+        "scripts/build-cowgol-cpm-wasm.sh",
+        "overlay/scratch-gui/src/lib/cowgol-wasm/pipeline.js"
+      ],
+      "summary": "The actual application producer and pipeline still build/package/invoke zmac for both CP/M families. Its old assembler manifest has a simple public-domain label and copies only the old notice.",
+      "next": "P02 must adopt the shared compiler package, API/layout contract, assets and complete component notices with real worker qualification."
+    }
+  ],
+  "conclusion": "No additional maintained flat-COM or BIOS assembler execution consumer in Cowgol was found accidentally left on zmac. Compiler-package distribution, full-graph source dependencies, historical .rel flow and downstream consumers remain separate unfinished scopes.",
+  "externalSourceIdentities": [
+    {
+      "repository": "CrispStrobe/brickwright",
+      "commit": "d12ded36e65b3a2be2b2500bbd803bbabadadd7a",
+      "path": "scripts/build-cowgol-cpm-wasm.sh",
+      "blob": "2e109c237549bdec0d92d2fe8fbfe75ff9fcd34b"
+    },
+    {
+      "repository": "CrispStrobe/brickwright",
+      "commit": "d12ded36e65b3a2be2b2500bbd803bbabadadd7a",
+      "path": "overlay/scratch-gui/src/lib/cowgol-wasm/pipeline.js",
+      "blob": "05d3e310b95da9f67fa1e421247c75b726a0d3bb"
+    }
+  ],
+  "laterDocumentationCorrection": "The current-guide drift noted at a56c9ee3 was corrected in the separate evidence branch at a4c08f9d; the audit remains bound to its original source.",
+  "laterPrivateCompatibilityRepair": "The separate private compatibility repair has integrated on its exact tested tree after all ten selected hosted jobs passed. Generic compilation and diagnostic reproduction explicitly select the recorded assembler, retaining existing corpus defaults. The original audit and full owned-Z80 adoption boundary remain unchanged."
+}

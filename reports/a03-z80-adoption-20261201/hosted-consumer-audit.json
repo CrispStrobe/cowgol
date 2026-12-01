@@ -1,0 +1,1124 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-01T11:43:32.464006+00:00",
+  "scope": "Independent byte and receipt audit of downloaded public hosted artifacts; no CI completion or missing-host claims.",
+  "status": "all included evidence checks passed",
+  "source": {
+    "actualHostedProducer": "ae95b0c702827d3e8763db27376296a03691f096",
+    "implementationHead": "945ca3a813690eb2691bcf0518f4e43b4533a120",
+    "identicalGitTree": "232a2df4a49204527548df9740b7ad9d425e8b30",
+    "producerCommitAndImplementationTreeVerifiedFromGitObjects": true,
+    "sourceDirty": false,
+    "sourceChangedDuringBuild": false,
+    "boardCommit": "7ae919fdd9c88901617d0379bb537152154868de",
+    "compilerVersion": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.64 (a1fe3902bf73a3802eae0357d273d0e37ea79898)"
+  },
+  "artifactVerification": {
+    "count": 23,
+    "metadataInventories": [
+      {
+        "path": "new-artifact-inventory.json",
+        "bytes": 3439,
+        "sha256": "d9abcf7b2f90390b395b1072b3bc454b37547e9d0b39b2a5add98b48790d30f6"
+      },
+      {
+        "path": "additional-artifact-inventory.json",
+        "bytes": 1599,
+        "sha256": "9c774c0d7bee67a48b2e0dd83b8f6f6e34d432e0c744fdc1d2d8edf5f0c3d161"
+      },
+      {
+        "path": "final-artifact-inventory.json",
+        "bytes": 611,
+        "sha256": "ac513a9295d07c83a527bd2c179163b0e41dfb52002fd383c7e3202edd351dad"
+      }
+    ],
+    "publicReceiptIndex": {
+      "path": "reports/a03-z80-adoption-20261201/receipts.json",
+      "bytes": 17780,
+      "sha256": "34416086d143b229b9726e6f70c972e5e649b9632952e77cbad67179da6db379"
+    },
+    "allZipDigestsMatchProvidedGitHubMetadata": true,
+    "allExtractedBytesMatchZipMembers": true,
+    "artifacts": [
+      {
+        "path": "cpmemu-bundle-945ca3a8.zip",
+        "artifactId": 15480260559,
+        "workflowRunId": 46631684832,
+        "bytes": 419522,
+        "sha256": "af1c701f37f12ff6408c537653d6d88a28c32e721a89b7ecaa220dcff64d1f2b",
+        "extractedFiles": 10,
+        "extractedBytesMatchArchive": true
+      },
+      {
+        "path": "cpmemu-macos-945ca3a8.zip",
+        "artifactId": 15481136357,
+        "workflowRunId": 46631684832,
+        "bytes": 5467,
+        "sha256": "7e083419dca75509c552059e5b2047d1c0771073ebee238c86bcc3bea18a9eac",
+        "extractedFiles": 1,
+        "extractedBytesMatchArchive": true
+      },
+      {
+        "path": "cowgol-cpm-wasm-tools-945ca3a8.zip",
+        "artifactId": 15479713782,
+        "workflowRunId": 46631685604,
+        "bytes": 1083373,
+        "sha256": "31ec1113859c05c8ea263b25d7072de7cf193fbbd29524f2a7a5e4287a1c849f",
+        "extractedFiles": 32,
+        "extractedBytesMatchArchive": true
+      },
+      {
+        "path": "cowgol-cpm-native-references-945ca3a8.zip",
+        "artifactId": 15480188241,
+        "workflowRunId": 46631685604,
+        "bytes": 15139,
+        "sha256": "4cb1a43e79a83a39b817a9ee1d6b37e8f741b99369841a17432495a1716ecc37",
+        "extractedFiles": 19,
+        "extractedBytesMatchArchive": true
+      },
+      {
+        "path": "cowgol-cpm-fresh-node-receipt-945ca3a8.zip",
+        "artifactId": 15479703831,
+        "workflowRunId": 46631685604,
+        "bytes": 14906,
+        "sha256": "f406ade49f69c77e8c8cb865d4aca07664a0abf7ccdf00abb5dc431e264562ee",
+        "extractedFiles": 3,
+        "extractedBytesMatchArchive": true
+      },
+      {
+        "path": "cowgol-cpm-node-windows-latest-945ca3a8.zip",
+        "artifactId": 15482050107,
+        "workflowRunId": 46631685604,
+        "bytes": 9930,
+        "sha256": "1d3691c913bef71ac39cccf993d1666fdd2727dc228bd42c094ac4c543d2bd85",
+        "extractedFiles": 1,
+        "extractedBytesMatchArchive": true
+      },
+      {
+        "path": "cowgol-cpm-browser-firefox-945ca3a8.zip",
+        "artifactId": 15481806889,
+        "workflowRunId": 46631685604,
+        "bytes": 9836,
+        "sha256": "3ddf03539eaa8e616d9bc7a6c73090e5e70688a47a559ccab1e4192490cba46d",
+        "extractedFiles": 1,
+        "extractedBytesMatchArchive": true
+      },
+      {
+        "path": "cowgol-cpm-node-ubuntu-24.04-945ca3a8.zip",
+        "artifactId": 15481443851,
+        "workflowRunId": 46631685604,
+        "bytes": 9930,
+        "sha256": "30ee6f42116e45508c6f2951457c08d986c1a1f5dba2f7e19ecb8ce35bf17c77",
+        "extractedFiles": 1,
+        "extractedBytesMatchArchive": true
+      },
+      {
+        "path": "cowgol-cpm-node-macos-15-intel-945ca3a8.zip",
+        "artifactId": 15481074236,
+        "workflowRunId": 46631685604,
+        "bytes": 9930,
+        "sha256": "e6033cdba7fd7c1f2ff157a782b20ef70f5820cb12d396839023035ce877e747",
+        "extractedFiles": 1,
+        "extractedBytesMatchArchive": true
+      },
+      {
+        "path": "cpmemu-wasm-browser-chromium-945ca3a8.zip",
+        "artifactId": 15481576511,
+        "workflowRunId": 46631684832,
+        "bytes": 10470,
+        "sha256": "61e35d5e14524b9963888c3a666e76990c9a78b53ebf3926cc429f6124a4185e",
+        "extractedFiles": 1,
+        "extractedBytesMatchArchive": true
+      },
+      {
+        "path": "cpmemu-wasm-node-windows-latest-945ca3a8.zip",
+        "artifactId": 15480608125,
+        "workflowRunId": 46631684832,
+        "bytes": 5467,
+        "sha256": "cf624722ab48700d8b327f66e31196b06c0450add7139e35f8d8cdcc83313978",
+        "extractedFiles": 1,
+        "extractedBytesMatchArchive": true
+      },
+      {
+        "path": "cpmemu-wasm-public-fixtures-945ca3a8.zip",
+        "artifactId": 15480090780,
+        "workflowRunId": 46631684832,
+        "bytes": 61463,
+        "sha256": "9ef8aa7dcd836ff728c9ed53a65d7ddcf4d4511d5e43055ea746bfb441f5458c",
+        "extractedFiles": 101,
+        "extractedBytesMatchArchive": true
+      },
+      {
+        "path": "cpmemu-wasm-browser-webkit-945ca3a8.zip",
+        "artifactId": 15479844642,
+        "workflowRunId": 46631684832,
+        "bytes": 10459,
+        "sha256": "9d47e5104719efed57c2227d8512fac0866e2e49da1b62fc410ce7e51c0713cf",
+        "extractedFiles": 1,
+        "extractedBytesMatchArchive": true
+      },
+      {
+        "path": "cpmemu-wasm-fresh-evidence-945ca3a8.zip",
+        "artifactId": 15479741174,
+        "workflowRunId": 46631684832,
+        "bytes": 5469,
+        "sha256": "dfffe70ee0398f9140ad12360341b3419b466899c95bf8d5d80d37929cc5133c",
+        "extractedFiles": 1,
+        "extractedBytesMatchArchive": true
+      },
+      {
+        "path": "original-source-receipts-macos-15-intel-945ca3a8.zip",
+        "artifactId": 15480128822,
+        "workflowRunId": 46631684981,
+        "bytes": 3966,
+        "sha256": "191208a75780d60dd5c17210514f7139e42b8fb2ce4ff4928f9dfa8873317d1c",
+        "extractedFiles": 3,
+        "extractedBytesMatchArchive": true
+      },
+      {
+        "path": "original-source-package-macos-15-intel-945ca3a8.zip",
+        "artifactId": 15479738977,
+        "workflowRunId": 46631684981,
+        "bytes": 1083373,
+        "sha256": "38f1ac9cc392b1011a112eeeb4b55d2e0409e2198a436dd64e7caf5991d2f174",
+        "extractedFiles": 32,
+        "extractedBytesMatchArchive": true
+      },
+      {
+        "path": "cpmemu-wasm-node-ubuntu-24.04-945ca3a8.zip",
+        "artifactId": 15483105078,
+        "workflowRunId": 46631684832,
+        "bytes": 5467,
+        "sha256": "cbb79993e51cd905eb99d4216ea98f19883020bda9b3fed3b3ba162d3bd5712a",
+        "extractedFiles": 1,
+        "extractedBytesMatchArchive": true
+      },
+      {
+        "path": "cpmemu-wasm-browser-firefox-945ca3a8.zip",
+        "artifactId": 15483045130,
+        "workflowRunId": 46631684832,
+        "bytes": 10462,
+        "sha256": "32c8a5cbe81e3033b123ca5cdceaef0afc5590f7ee39c6e1cc7c454c02c182a9",
+        "extractedFiles": 1,
+        "extractedBytesMatchArchive": true
+      },
+      {
+        "path": "original-source-package-ubuntu-24.04-945ca3a8.zip",
+        "artifactId": 15482800093,
+        "workflowRunId": 46631684981,
+        "bytes": 1083373,
+        "sha256": "7dc37edf6a8c236be2238596e067e607c28c94a890f40c68efae11489858a037",
+        "extractedFiles": 32,
+        "extractedBytesMatchArchive": true
+      },
+      {
+        "path": "original-source-cross-host-comparison-945ca3a8.zip",
+        "artifactId": 15482750327,
+        "workflowRunId": 46631684981,
+        "bytes": 2953,
+        "sha256": "4540191eaa835e135ce35d3e2a654a266573c51bba477730982566192c2a9a1c",
+        "extractedFiles": 1,
+        "extractedBytesMatchArchive": true
+      },
+      {
+        "path": "original-source-receipts-ubuntu-24.04-945ca3a8.zip",
+        "artifactId": 15482150301,
+        "workflowRunId": 46631684981,
+        "bytes": 3967,
+        "sha256": "50274bec89d671a1c708ff4b6a0e567fc8fd53842a9fd81284a3beaefb32e5be",
+        "extractedFiles": 3,
+        "extractedBytesMatchArchive": true
+      },
+      {
+        "path": "cowgol-cpm-browser-webkit-945ca3a8.zip",
+        "artifactId": 15483975352,
+        "workflowRunId": 46631685604,
+        "bytes": 9835,
+        "sha256": "9ad827992e8b76dbb346d24b0c8752d687bf73cf5a9b77ccc83002dd3a335ba3",
+        "extractedFiles": 1,
+        "extractedBytesMatchArchive": true
+      },
+      {
+        "path": "cowgol-cpm-browser-chromium-945ca3a8.zip",
+        "artifactId": 15482981779,
+        "workflowRunId": 46631685604,
+        "bytes": 9843,
+        "sha256": "52a59611c37a25c13c019c18cceeaa6b97a8eb839dde9cecefce6baee44162b3",
+        "extractedFiles": 1,
+        "extractedBytesMatchArchive": true
+      }
+    ]
+  },
+  "compiler": {
+    "packageManifest": {
+      "path": "cowgol-cpm-wasm-tools-945ca3a8/manifest.json",
+      "bytes": 197220,
+      "sha256": "e8ae07c72909b4f7de3a0363f032009d6eb9e9ba08cc0548843b85318a11ca75"
+    },
+    "payloadsVerified": 31,
+    "nativeReferenceManifest": {
+      "path": "cowgol-cpm-native-references-945ca3a8/manifest.json",
+      "bytes": 18761,
+      "sha256": "3c4a267353ccfce6475d50dbdbb64d468717ed8d93d8a086341b5d4a979f16c0"
+    },
+    "nativeImagesIndependentlyHashed": 18,
+    "nativeReferenceAssemblers": {
+      "cpmz80": "zmac",
+      "cpm8080": "zmac"
+    },
+    "boardFilesIndependentlyHashed": 17,
+    "receipts": [
+      {
+        "receipt": {
+          "path": "cowgol-cpm-node-macos-15-intel-945ca3a8/cpm-wasm-node.json",
+          "bytes": 81530,
+          "sha256": "1d7b63e25d600e520e1c7a0c2c81ed13f5a22360f27a5dc6462478c8f49b167f"
+        },
+        "role": "consumer",
+        "environment": {
+          "environment": "node",
+          "version": "v22.23.2",
+          "platform": "darwin",
+          "architecture": "x64"
+        },
+        "contexts": [
+          "main",
+          "worker"
+        ],
+        "executionsPerContext": 26,
+        "actualContextReceiptsEqual": true,
+        "packageAndNativeManifestHashesVerified": true,
+        "sourceAndBoardVerified": true,
+        "allExecutionComHashesMatchNativeImages": true,
+        "exactScenarioCoverageAndStdoutFileInputOraclesVerified": true,
+        "ownedLayoutsBoundToNativeStartupBytes": true,
+        "lifecycle": {
+          "parentResponsive": true,
+          "heartbeatTicks": 11,
+          "guestEnteredLoop": true,
+          "workerTerminated": true,
+          "freshWorkerPassed": true,
+          "hostExitCodePreserved": true
+        },
+        "defaultBrowserLoadingPassed": false,
+        "z80AssemblyPerContext": {
+          "successful": 5,
+          "rejectedWithPreviousOutputsPreserved": 4,
+          "freshAfterFailurePassed": true
+        },
+        "biosVectorPerContext": {
+          "successful": 2,
+          "negativeControlDetected": true,
+          "freshMachinePassed": true
+        }
+      },
+      {
+        "receipt": {
+          "path": "cowgol-cpm-node-ubuntu-24.04-945ca3a8/cpm-wasm-node.json",
+          "bytes": 81529,
+          "sha256": "a22c597534d4f2810d6c5cf6de31b5d7a448c1fd63cc04d0588e84d9bd692706"
+        },
+        "role": "consumer",
+        "environment": {
+          "environment": "node",
+          "version": "v22.23.5",
+          "platform": "linux",
+          "architecture": "x64"
+        },
+        "contexts": [
+          "main",
+          "worker"
+        ],
+        "executionsPerContext": 26,
+        "actualContextReceiptsEqual": true,
+        "packageAndNativeManifestHashesVerified": true,
+        "sourceAndBoardVerified": true,
+        "allExecutionComHashesMatchNativeImages": true,
+        "exactScenarioCoverageAndStdoutFileInputOraclesVerified": true,
+        "ownedLayoutsBoundToNativeStartupBytes": true,
+        "lifecycle": {
+          "parentResponsive": true,
+          "heartbeatTicks": 11,
+          "guestEnteredLoop": true,
+          "workerTerminated": true,
+          "freshWorkerPassed": true,
+          "hostExitCodePreserved": true
+        },
+        "defaultBrowserLoadingPassed": false,
+        "z80AssemblyPerContext": {
+          "successful": 5,
+          "rejectedWithPreviousOutputsPreserved": 4,
+          "freshAfterFailurePassed": true
+        },
+        "biosVectorPerContext": {
+          "successful": 2,
+          "negativeControlDetected": true,
+          "freshMachinePassed": true
+        }
+      },
+      {
+        "receipt": {
+          "path": "cowgol-cpm-node-windows-latest-945ca3a8/cpm-wasm-node.json",
+          "bytes": 81528,
+          "sha256": "5b2a3a2c8b1b354573114e62fd1b8cd30e6ba84db23f6b8ba2867b292680817e"
+        },
+        "role": "consumer",
+        "environment": {
+          "environment": "node",
+          "version": "v22.23.5",
+          "platform": "win32",
+          "architecture": "x64"
+        },
+        "contexts": [
+          "main",
+          "worker"
+        ],
+        "executionsPerContext": 26,
+        "actualContextReceiptsEqual": true,
+        "packageAndNativeManifestHashesVerified": true,
+        "sourceAndBoardVerified": true,
+        "allExecutionComHashesMatchNativeImages": true,
+        "exactScenarioCoverageAndStdoutFileInputOraclesVerified": true,
+        "ownedLayoutsBoundToNativeStartupBytes": true,
+        "lifecycle": {
+          "parentResponsive": true,
+          "heartbeatTicks": 7,
+          "guestEnteredLoop": true,
+          "workerTerminated": true,
+          "freshWorkerPassed": true,
+          "hostExitCodePreserved": true
+        },
+        "defaultBrowserLoadingPassed": false,
+        "z80AssemblyPerContext": {
+          "successful": 5,
+          "rejectedWithPreviousOutputsPreserved": 4,
+          "freshAfterFailurePassed": true
+        },
+        "biosVectorPerContext": {
+          "successful": 2,
+          "negativeControlDetected": true,
+          "freshMachinePassed": true
+        }
+      },
+      {
+        "receipt": {
+          "path": "cowgol-cpm-browser-chromium-945ca3a8/cpm-wasm-browser.json",
+          "bytes": 86663,
+          "sha256": "50c5527bbdea4d8cbcf295851891f02bfdfcc530dd2b6bc4f3199693de305227"
+        },
+        "role": "consumer",
+        "environment": {
+          "environment": "browser",
+          "browser": "chromium",
+          "version": "151.0.7922.34"
+        },
+        "contexts": [
+          "page",
+          "worker"
+        ],
+        "executionsPerContext": 28,
+        "actualContextReceiptsEqual": true,
+        "packageAndNativeManifestHashesVerified": true,
+        "sourceAndBoardVerified": true,
+        "allExecutionComHashesMatchNativeImages": true,
+        "exactScenarioCoverageAndStdoutFileInputOraclesVerified": true,
+        "ownedLayoutsBoundToNativeStartupBytes": true,
+        "lifecycle": {
+          "parentResponsive": true,
+          "heartbeatTicks": 12,
+          "guestEnteredLoop": true,
+          "workerTerminated": true,
+          "freshWorkerPassed": true
+        },
+        "defaultBrowserLoadingPassed": true,
+        "z80AssemblyPerContext": {
+          "successful": 5,
+          "rejectedWithPreviousOutputsPreserved": 4,
+          "freshAfterFailurePassed": true
+        },
+        "biosVectorPerContext": {
+          "successful": 2,
+          "negativeControlDetected": true,
+          "freshMachinePassed": true
+        }
+      },
+      {
+        "receipt": {
+          "path": "cowgol-cpm-browser-firefox-945ca3a8/cpm-wasm-browser.json",
+          "bytes": 86654,
+          "sha256": "141b7cc90a9492ac456d8104917629bc0cb0efcc1fa8eafd9b1abe4bc72c687d"
+        },
+        "role": "consumer",
+        "environment": {
+          "environment": "browser",
+          "browser": "firefox",
+          "version": "153.0"
+        },
+        "contexts": [
+          "page",
+          "worker"
+        ],
+        "executionsPerContext": 28,
+        "actualContextReceiptsEqual": true,
+        "packageAndNativeManifestHashesVerified": true,
+        "sourceAndBoardVerified": true,
+        "allExecutionComHashesMatchNativeImages": true,
+        "exactScenarioCoverageAndStdoutFileInputOraclesVerified": true,
+        "ownedLayoutsBoundToNativeStartupBytes": true,
+        "lifecycle": {
+          "parentResponsive": true,
+          "heartbeatTicks": 11,
+          "guestEnteredLoop": true,
+          "workerTerminated": true,
+          "freshWorkerPassed": true
+        },
+        "defaultBrowserLoadingPassed": true,
+        "z80AssemblyPerContext": {
+          "successful": 5,
+          "rejectedWithPreviousOutputsPreserved": 4,
+          "freshAfterFailurePassed": true
+        },
+        "biosVectorPerContext": {
+          "successful": 2,
+          "negativeControlDetected": true,
+          "freshMachinePassed": true
+        }
+      },
+      {
+        "receipt": {
+          "path": "cowgol-cpm-browser-webkit-945ca3a8/cpm-wasm-browser.json",
+          "bytes": 86652,
+          "sha256": "37da8058d197f1ff3ebd05a4b38410cdbfb51552dbbd80685329c1a1f0000fc2"
+        },
+        "role": "consumer",
+        "environment": {
+          "environment": "browser",
+          "browser": "webkit",
+          "version": "26.5"
+        },
+        "contexts": [
+          "page",
+          "worker"
+        ],
+        "executionsPerContext": 28,
+        "actualContextReceiptsEqual": true,
+        "packageAndNativeManifestHashesVerified": true,
+        "sourceAndBoardVerified": true,
+        "allExecutionComHashesMatchNativeImages": true,
+        "exactScenarioCoverageAndStdoutFileInputOraclesVerified": true,
+        "ownedLayoutsBoundToNativeStartupBytes": true,
+        "lifecycle": {
+          "parentResponsive": true,
+          "heartbeatTicks": 11,
+          "guestEnteredLoop": true,
+          "workerTerminated": true,
+          "freshWorkerPassed": true
+        },
+        "defaultBrowserLoadingPassed": true,
+        "z80AssemblyPerContext": {
+          "successful": 5,
+          "rejectedWithPreviousOutputsPreserved": 4,
+          "freshAfterFailurePassed": true
+        },
+        "biosVectorPerContext": {
+          "successful": 2,
+          "negativeControlDetected": true,
+          "freshMachinePassed": true
+        }
+      },
+      {
+        "receipt": {
+          "path": "cowgol-cpm-fresh-node-receipt-945ca3a8/cpm-wasm-fresh-node.json",
+          "bytes": 81529,
+          "sha256": "a22c597534d4f2810d6c5cf6de31b5d7a448c1fd63cc04d0588e84d9bd692706"
+        },
+        "role": "producer",
+        "environment": {
+          "environment": "node",
+          "version": "v22.23.5",
+          "platform": "linux",
+          "architecture": "x64"
+        },
+        "contexts": [
+          "main",
+          "worker"
+        ],
+        "executionsPerContext": 26,
+        "actualContextReceiptsEqual": true,
+        "packageAndNativeManifestHashesVerified": true,
+        "sourceAndBoardVerified": true,
+        "allExecutionComHashesMatchNativeImages": true,
+        "exactScenarioCoverageAndStdoutFileInputOraclesVerified": true,
+        "ownedLayoutsBoundToNativeStartupBytes": true,
+        "lifecycle": {
+          "parentResponsive": true,
+          "heartbeatTicks": 11,
+          "guestEnteredLoop": true,
+          "workerTerminated": true,
+          "freshWorkerPassed": true,
+          "hostExitCodePreserved": true
+        },
+        "defaultBrowserLoadingPassed": false,
+        "z80AssemblyPerContext": {
+          "successful": 5,
+          "rejectedWithPreviousOutputsPreserved": 4,
+          "freshAfterFailurePassed": true
+        },
+        "biosVectorPerContext": {
+          "successful": 2,
+          "negativeControlDetected": true,
+          "freshMachinePassed": true
+        }
+      }
+    ],
+    "preparedReconstruction": {
+      "receipt": {
+        "path": "cowgol-cpm-fresh-node-receipt-945ca3a8/cpm-wasm-source-rebuild.json",
+        "bytes": 4735,
+        "sha256": "0ecffdc1ba5d63a9229f4d6af59856eb93be9261682c9801961454983b70b8ff"
+      },
+      "byteIdenticalPayloadsBoundToDownloadedPackage": 30
+    },
+    "native8080Differential": {
+      "receipt": {
+        "path": "cowgol-cpm-fresh-node-receipt-945ca3a8/cowasm8080-native-receipt.json",
+        "bytes": 12266,
+        "sha256": "82e81635ae313e2ee5739749f4b0659e46bacb2330f3ba13fabb25a9ec2ef162"
+      },
+      "cases": 7,
+      "manifestAndImageBindingsVerified": true
+    },
+    "notIncludedAtAuditSnapshot": [],
+    "note": "Node defaultLoadingPassed=false is expected because default browser URL loading is exercised only by browser qualification."
+  },
+  "emulator": {
+    "packageManifest": {
+      "path": "cpmemu-bundle-945ca3a8/manifest.json",
+      "bytes": 13151,
+      "sha256": "6493cec1d705025d831cd0ba63017c2fc41e82d532bd93082377ed5cf9e8526f"
+    },
+    "payloadsVerified": 9,
+    "wasm": {
+      "path": "cpmemu-bundle-945ca3a8/cpmemu.wasm",
+      "bytes": 726471,
+      "sha256": "4eb8ed7aab90503196313ae8ea6466f85280dae1d4dc88f28f85f82d5f8aa961"
+    },
+    "fixtureManifest": {
+      "path": "cpmemu-wasm-public-fixtures-945ca3a8/manifest.json",
+      "bytes": 229762,
+      "sha256": "a7a993ff08bc31da6e9d0f96d4dac0840d818c6fafe40616680e6ed5b88b46cd"
+    },
+    "fixtures": {
+      "assetsIndependentlyHashed": 100,
+      "assetBytes": 53578,
+      "exactAssetFileSetVerified": true,
+      "verifiedAssetInventorySha256": "e7f16f3f9fc1bcc7a17f30476dee0d9b615ee6fd13cec38221fb604e46a1f229",
+      "programs": 55,
+      "scenarios": 55,
+      "positiveCases": 55,
+      "negativeControls": 0,
+      "fixtureSourceFilesBoundToHostedProducer": 3
+    },
+    "receipts": [
+      {
+        "receipt": {
+          "path": "cpmemu-macos-945ca3a8/cpmemu-wasm-node.json",
+          "bytes": 39910,
+          "sha256": "df995cc5af7e91abb0850b7440240da7a5abe281ad447666b67ad84bb13a724c"
+        },
+        "role": "consumer",
+        "environment": {
+          "runtime": "Node",
+          "version": "v22.23.2",
+          "platform": "darwin",
+          "architecture": "x64"
+        },
+        "contexts": [
+          "node"
+        ],
+        "executionsPerContext": 55,
+        "wasmAndFixtureManifestHashesVerified": true,
+        "allScenarioProgramsAndNativeOraclesVerified": true,
+        "expectedNonzeroStatusCasesPerContext": 21,
+        "negativeControlsPerContext": 0
+      },
+      {
+        "receipt": {
+          "path": "cpmemu-wasm-fresh-evidence-945ca3a8/cpmemu-wasm-fresh.json",
+          "bytes": 39909,
+          "sha256": "7eca2eb63f82c258b97c3a8a2be2d3b7d62b77e949f42b6122d32cd5a7d2ec1b"
+        },
+        "role": "producer",
+        "environment": {
+          "runtime": "Node",
+          "version": "v22.23.5",
+          "platform": "linux",
+          "architecture": "x64"
+        },
+        "contexts": [
+          "node"
+        ],
+        "executionsPerContext": 55,
+        "wasmAndFixtureManifestHashesVerified": true,
+        "allScenarioProgramsAndNativeOraclesVerified": true,
+        "expectedNonzeroStatusCasesPerContext": 21,
+        "negativeControlsPerContext": 0
+      },
+      {
+        "receipt": {
+          "path": "cpmemu-wasm-node-ubuntu-24.04-945ca3a8/cpmemu-wasm-node.json",
+          "bytes": 39909,
+          "sha256": "7eca2eb63f82c258b97c3a8a2be2d3b7d62b77e949f42b6122d32cd5a7d2ec1b"
+        },
+        "role": "consumer",
+        "environment": {
+          "runtime": "Node",
+          "version": "v22.23.5",
+          "platform": "linux",
+          "architecture": "x64"
+        },
+        "contexts": [
+          "node"
+        ],
+        "executionsPerContext": 55,
+        "wasmAndFixtureManifestHashesVerified": true,
+        "allScenarioProgramsAndNativeOraclesVerified": true,
+        "expectedNonzeroStatusCasesPerContext": 21,
+        "negativeControlsPerContext": 0
+      },
+      {
+        "receipt": {
+          "path": "cpmemu-wasm-node-windows-latest-945ca3a8/cpmemu-wasm-node.json",
+          "bytes": 39909,
+          "sha256": "3d63dd771b9f5d2ef7eeafb689eaf4ac092b8606d0b9d443dd6023e9f76bd5f0"
+        },
+        "role": "consumer",
+        "environment": {
+          "runtime": "Node",
+          "version": "v22.23.5",
+          "platform": "win32",
+          "architecture": "x64"
+        },
+        "contexts": [
+          "node"
+        ],
+        "executionsPerContext": 55,
+        "wasmAndFixtureManifestHashesVerified": true,
+        "allScenarioProgramsAndNativeOraclesVerified": true,
+        "expectedNonzeroStatusCasesPerContext": 21,
+        "negativeControlsPerContext": 0
+      },
+      {
+        "receipt": {
+          "path": "cpmemu-wasm-browser-chromium-945ca3a8/cpmemu-wasm-browser.json",
+          "bytes": 85144,
+          "sha256": "009683bde4f647618bf798a31d387255c38e1733ba3b7337eec4003adb8dedcb"
+        },
+        "role": "consumer",
+        "environment": {
+          "runtime": "browser",
+          "browser": "chromium",
+          "version": "151.0.7922.34"
+        },
+        "contexts": [
+          "page",
+          "worker"
+        ],
+        "executionsPerContext": 55,
+        "wasmAndFixtureManifestHashesVerified": true,
+        "allScenarioProgramsAndNativeOraclesVerified": true,
+        "expectedNonzeroStatusCasesPerContext": 21,
+        "negativeControlsPerContext": 0,
+        "actualContextReceiptsEqual": true,
+        "lifecycle": {
+          "mainThreadResponsive": true,
+          "heartbeatTicks": 12,
+          "infiniteWorkerEnteredGuest": true,
+          "infiniteWorkerTerminated": true,
+          "freshWorkerPassed": true
+        }
+      },
+      {
+        "receipt": {
+          "path": "cpmemu-wasm-browser-firefox-945ca3a8/cpmemu-wasm-browser.json",
+          "bytes": 85135,
+          "sha256": "68b7d2a30bcd42872056778d7a6c840f31f41345a5b6f5e475309fe202e11736"
+        },
+        "role": "consumer",
+        "environment": {
+          "runtime": "browser",
+          "browser": "firefox",
+          "version": "153.0"
+        },
+        "contexts": [
+          "page",
+          "worker"
+        ],
+        "executionsPerContext": 55,
+        "wasmAndFixtureManifestHashesVerified": true,
+        "allScenarioProgramsAndNativeOraclesVerified": true,
+        "expectedNonzeroStatusCasesPerContext": 21,
+        "negativeControlsPerContext": 0,
+        "actualContextReceiptsEqual": true,
+        "lifecycle": {
+          "mainThreadResponsive": true,
+          "heartbeatTicks": 11,
+          "infiniteWorkerEnteredGuest": true,
+          "infiniteWorkerTerminated": true,
+          "freshWorkerPassed": true
+        }
+      },
+      {
+        "receipt": {
+          "path": "cpmemu-wasm-browser-webkit-945ca3a8/cpmemu-wasm-browser.json",
+          "bytes": 85133,
+          "sha256": "17a05d5937b0f822efa63407071c506b0706794ab38b71ca65e8c211440be24c"
+        },
+        "role": "consumer",
+        "environment": {
+          "runtime": "browser",
+          "browser": "webkit",
+          "version": "26.5"
+        },
+        "contexts": [
+          "page",
+          "worker"
+        ],
+        "executionsPerContext": 55,
+        "wasmAndFixtureManifestHashesVerified": true,
+        "allScenarioProgramsAndNativeOraclesVerified": true,
+        "expectedNonzeroStatusCasesPerContext": 21,
+        "negativeControlsPerContext": 0,
+        "actualContextReceiptsEqual": true,
+        "lifecycle": {
+          "mainThreadResponsive": true,
+          "heartbeatTicks": 11,
+          "infiniteWorkerEnteredGuest": true,
+          "infiniteWorkerTerminated": true,
+          "freshWorkerPassed": true
+        }
+      }
+    ],
+    "allDetailedCaseObservationsEqualAcrossIncludedHosts": true,
+    "note": "The 21 expected nonzero guest statuses per context are successful regression oracles; this public fixture set contains zero negative application controls."
+  },
+  "originalSourceComparison": {
+    "wholePackagesCompared": 3,
+    "all32FilesByteIdenticalAcrossProducerLinuxAndMacPackages": true,
+    "packageFileInventorySha256": "4203a48613ea59da3dc835f28f1993c8985d123cd478afc61496372fd4c007b7",
+    "preparedInputsIndependentlyHashed": 30,
+    "comparisons": [
+      {
+        "kind": "same-host-macos",
+        "receipt": {
+          "path": "original-source-receipts-macos-15-intel-945ca3a8/same-host-comparison.json",
+          "bytes": 9913,
+          "sha256": "9f84ae9fb10f56e7510ba4e1582356013312e1d109f4614cf6d23030fe02bf7e"
+        },
+        "comparedBuilds": 2,
+        "payloadFilesIncludingManifest": 32,
+        "preparedInputs": 30,
+        "runtimeObjects": 2,
+        "sourceInputs": 810,
+        "allDeclaredFilesMatchDownloadedPackages": true
+      },
+      {
+        "kind": "same-host-linux",
+        "receipt": {
+          "path": "original-source-receipts-ubuntu-24.04-945ca3a8/same-host-comparison.json",
+          "bytes": 9913,
+          "sha256": "9f84ae9fb10f56e7510ba4e1582356013312e1d109f4614cf6d23030fe02bf7e"
+        },
+        "comparedBuilds": 2,
+        "payloadFilesIncludingManifest": 32,
+        "preparedInputs": 30,
+        "runtimeObjects": 2,
+        "sourceInputs": 810,
+        "allDeclaredFilesMatchDownloadedPackages": true
+      },
+      {
+        "kind": "cross-host",
+        "receipt": {
+          "path": "original-source-cross-host-comparison-945ca3a8/cross-host-comparison.json",
+          "bytes": 9913,
+          "sha256": "9f84ae9fb10f56e7510ba4e1582356013312e1d109f4614cf6d23030fe02bf7e"
+        },
+        "comparedBuilds": 2,
+        "payloadFilesIncludingManifest": 32,
+        "preparedInputs": 30,
+        "runtimeObjects": 2,
+        "sourceInputs": 810,
+        "allDeclaredFilesMatchDownloadedPackages": true
+      }
+    ],
+    "hostBuilds": [
+      {
+        "host": "macos",
+        "packageManifest": {
+          "path": "original-source-package-macos-15-intel-945ca3a8/manifest.json",
+          "bytes": 197220,
+          "sha256": "e8ae07c72909b4f7de3a0363f032009d6eb9e9ba08cc0548843b85318a11ca75"
+        },
+        "environmentReceipt": {
+          "path": "original-source-receipts-macos-15-intel-945ca3a8/build-host.json",
+          "bytes": 514,
+          "sha256": "9fc48624b32be398e9724bf0bf4cf21af87089df8ddb30341cb7db0c4e281db9"
+        },
+        "environment": {
+          "system": "Darwin",
+          "release": "24.6.0",
+          "architecture": "x86_64",
+          "tools": {
+            "cc": "Apple clang version 17.0.0 (clang-1700.0.13.5)",
+            "lua": "Lua 5.5.1  Copyright (C) 1994-2026 Lua.org, PUC-Rio",
+            "bison": "bison (GNU Bison) 3.8.2",
+            "flex": "flex 2.6.4",
+            "gpp": "GPP 2.28",
+            "ninja": "1.13.2",
+            "timeout": "timeout (GNU coreutils) 9.11",
+            "emcc": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.64 (a1fe3902bf73a3802eae0357d273d0e37ea79898)"
+          }
+        },
+        "bootstrapFixedPointReceipt": {
+          "path": "original-source-receipts-macos-15-intel-945ca3a8/bootstrap-fixed-point.json",
+          "bytes": 804,
+          "sha256": "ad771aa7a3d52653dee40611c61ca7612d25e1504f91d996323fe908ee20ad90"
+        },
+        "bootstrapTools": [
+          {
+            "tool": "cowfe",
+            "bytes": 758359,
+            "sha256": "910df1196d40718113575d05a71cc4f3627d0d4f9b078935220960f05a757da8"
+          },
+          {
+            "tool": "cowbe",
+            "bytes": 465645,
+            "sha256": "4050d9164284019ebd3c427fa38905bb6fd900e67914e16eb364a7ef5850672e"
+          },
+          {
+            "tool": "cowlink",
+            "bytes": 167278,
+            "sha256": "24b474794a26aaa2605b6426bb9661c68d5ebdc928462a8f15900770327a0332"
+          },
+          {
+            "tool": "cowwrap",
+            "bytes": 101446,
+            "sha256": "e4cc7fffb8ba9df68511a821c1a6ad9ae72b58b04d38993649122aa0df9d1aff"
+          }
+        ]
+      },
+      {
+        "host": "linux",
+        "packageManifest": {
+          "path": "original-source-package-ubuntu-24.04-945ca3a8/manifest.json",
+          "bytes": 197220,
+          "sha256": "e8ae07c72909b4f7de3a0363f032009d6eb9e9ba08cc0548843b85318a11ca75"
+        },
+        "environmentReceipt": {
+          "path": "original-source-receipts-ubuntu-24.04-945ca3a8/build-host.json",
+          "bytes": 516,
+          "sha256": "2d1a869f48633c50fe8183fa9304d26053fe7a78456c941a3ffcd5c2c5b1008b"
+        },
+        "environment": {
+          "system": "Linux",
+          "release": "7.0.0-1018-aws",
+          "architecture": "x86_64",
+          "tools": {
+            "cc": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+            "lua": "Lua 5.4.6  Copyright (C) 1994-2023 Lua.org, PUC-Rio",
+            "bison": "bison (GNU Bison) 3.8.2",
+            "flex": "flex 2.6.4",
+            "gpp": "GPP 2.28",
+            "ninja": "1.13.2",
+            "timeout": "timeout (GNU coreutils) 9.4",
+            "emcc": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.64 (a1fe3902bf73a3802eae0357d273d0e37ea79898)"
+          }
+        },
+        "bootstrapFixedPointReceipt": {
+          "path": "original-source-receipts-ubuntu-24.04-945ca3a8/bootstrap-fixed-point.json",
+          "bytes": 803,
+          "sha256": "cd844333d85ac4f0da86ace3656ab8a2898542ee57b44ce0a3c6c02a2ef0dcfc"
+        },
+        "bootstrapTools": [
+          {
+            "tool": "cowfe",
+            "bytes": 758359,
+            "sha256": "910df1196d40718113575d05a71cc4f3627d0d4f9b078935220960f05a757da8"
+          },
+          {
+            "tool": "cowbe",
+            "bytes": 465645,
+            "sha256": "4050d9164284019ebd3c427fa38905bb6fd900e67914e16eb364a7ef5850672e"
+          },
+          {
+            "tool": "cowlink",
+            "bytes": 167278,
+            "sha256": "24b474794a26aaa2605b6426bb9661c68d5ebdc928462a8f15900770327a0332"
+          },
+          {
+            "tool": "cowwrap",
+            "bytes": 101446,
+            "sha256": "e4cc7fffb8ba9df68511a821c1a6ad9ae72b58b04d38993649122aa0df9d1aff"
+          }
+        ]
+      }
+    ],
+    "limitation": "Same-host second-build and bootstrap fixed-point claims are preserved from their hosted receipts; only the uploaded package bytes are independently available here."
+  },
+  "trustedVerifications": [
+    {
+      "receipt": {
+        "path": "compiler-trusted-verification.json",
+        "bytes": 749,
+        "sha256": "44b5577dec9b2d74cd8ba1ef6d1780d19a0227712aa9bd463a610d37a8edf55c"
+      },
+      "result": {
+        "target": "cowgol-cpm-wasm-tools",
+        "sourceCommit": "ae95b0c702827d3e8763db27376296a03691f096",
+        "sourceDirty": false,
+        "payloads": 31,
+        "compilerVersion": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.64 (a1fe3902bf73a3802eae0357d273d0e37ea79898)",
+        "assemblerSelection": {
+          "cpm8080": {
+            "default": "cowasm8080",
+            "alternatives": [
+              "zmac"
+            ],
+            "defaultTool": "cowasm-8080",
+            "layout": "cowasm-layout-v1"
+          },
+          "cpmz80": {
+            "default": "cowasmz80",
+            "alternatives": [
+              "zmac"
+            ],
+            "defaultTool": "cowasm-z80",
+            "layout": "cowasm-layout-v1"
+          }
+        },
+        "components": 9,
+        "runtimeMembers": 16,
+        "defaultPayloadPolicySatisfied": false
+      }
+    },
+    {
+      "receipt": {
+        "path": "compiler-macos-original-trusted-verification.json",
+        "bytes": 749,
+        "sha256": "44b5577dec9b2d74cd8ba1ef6d1780d19a0227712aa9bd463a610d37a8edf55c"
+      },
+      "result": {
+        "target": "cowgol-cpm-wasm-tools",
+        "sourceCommit": "ae95b0c702827d3e8763db27376296a03691f096",
+        "sourceDirty": false,
+        "payloads": 31,
+        "compilerVersion": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.64 (a1fe3902bf73a3802eae0357d273d0e37ea79898)",
+        "assemblerSelection": {
+          "cpm8080": {
+            "default": "cowasm8080",
+            "alternatives": [
+              "zmac"
+            ],
+            "defaultTool": "cowasm-8080",
+            "layout": "cowasm-layout-v1"
+          },
+          "cpmz80": {
+            "default": "cowasmz80",
+            "alternatives": [
+              "zmac"
+            ],
+            "defaultTool": "cowasm-z80",
+            "layout": "cowasm-layout-v1"
+          }
+        },
+        "components": 9,
+        "runtimeMembers": 16,
+        "defaultPayloadPolicySatisfied": false
+      }
+    },
+    {
+      "receipt": {
+        "path": "compiler-linux-original-trusted-verification.json",
+        "bytes": 749,
+        "sha256": "44b5577dec9b2d74cd8ba1ef6d1780d19a0227712aa9bd463a610d37a8edf55c"
+      },
+      "result": {
+        "target": "cowgol-cpm-wasm-tools",
+        "sourceCommit": "ae95b0c702827d3e8763db27376296a03691f096",
+        "sourceDirty": false,
+        "payloads": 31,
+        "compilerVersion": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.64 (a1fe3902bf73a3802eae0357d273d0e37ea79898)",
+        "assemblerSelection": {
+          "cpm8080": {
+            "default": "cowasm8080",
+            "alternatives": [
+              "zmac"
+            ],
+            "defaultTool": "cowasm-8080",
+            "layout": "cowasm-layout-v1"
+          },
+          "cpmz80": {
+            "default": "cowasmz80",
+            "alternatives": [
+              "zmac"
+            ],
+            "defaultTool": "cowasm-z80",
+            "layout": "cowasm-layout-v1"
+          }
+        },
+        "components": 9,
+        "runtimeMembers": 16,
+        "defaultPayloadPolicySatisfied": false
+      }
+    },
+    {
+      "receipt": {
+        "path": "emulator-trusted-verification.json",
+        "bytes": 454,
+        "sha256": "de5a6edb255734fe1663fe6592720eefbe541132bc421ba5567a40674d47f852"
+      },
+      "result": {
+        "sourceCommit": "ae95b0c702827d3e8763db27376296a03691f096",
+        "sourceDirty": false,
+        "sourceChangedDuringBuild": false,
+        "filesVerified": 9,
+        "sourceFilesVerified": 68,
+        "archiveMembersVerified": 72,
+        "sourceCheckoutVerified": true,
+        "compilerVersion": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.64 (a1fe3902bf73a3802eae0357d273d0e37ea79898)",
+        "biosAssembler": "cowasmz80",
+        "externalBiosAssembler": false
+      }
+    }
+  ],
+  "limitations": [
+    "This audit validates the listed public receipt claims and exact downloaded artifact bytes; it does not rerun hosted executions.",
+    "No claim that pending checks or workflows have completed.",
+    "Browser availability and versions come from actual hosted receipts, unrelated to the blocked local Chromium attempt."
+  ],
+  "coverage": {
+    "archiveCount": 23,
+    "compiler": {
+      "producerReceipts": 1,
+      "consumerReceipts": 6,
+      "nodeConsumers": 3,
+      "browserConsumers": 3,
+      "producerMainAndWorkerExecutionRecords": 52,
+      "consumerMainPageAndWorkerExecutionRecords": 324,
+      "common26ExecutionRecordsEqualAcrossAllContexts": true,
+      "countScope": "Counts refer to the main/page and worker execution arrays. Z80 assembler probes, BIOS witnesses and worker-recovery executions are separately recorded."
+    },
+    "emulator": {
+      "producerReceipts": 1,
+      "consumerReceipts": 6,
+      "nodeConsumers": 3,
+      "browserConsumers": 3,
+      "producerExecutionRecords": 55,
+      "consumerNodePageAndWorkerExecutionRecords": 495,
+      "countScope": "Each Node receipt has 55 fixture executions; each browser receipt has 55 page plus 55 worker executions. Lifecycle recovery is separate."
+    },
+    "overallCiJobScope": 49,
+    "overallCiStatusAssessedByThisAudit": false,
+    "ciScopeNote": "The 23 archives and six consumers per product are artifact-evidence coverage, distinct from the overall 49-job CI gate. CI job status and final integration decisions require the separate full CI snapshot."
+  }
+}

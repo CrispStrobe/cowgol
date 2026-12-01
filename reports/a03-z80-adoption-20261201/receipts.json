@@ -1,0 +1,475 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-01T11:58:13.629330+00:00",
+  "sourceProducer": "a56c9ee3f8900d46adbe5abdb56e2fb603242384",
+  "implementationHead": "945ca3a813690eb2691bcf0518f4e43b4533a120",
+  "identicalImplementationTree": "232a2df4a49204527548df9740b7ad9d425e8b30",
+  "packages": [
+    {
+      "path": "cowgol-cpm-wasm-tools.zip",
+      "size": 1083721,
+      "sha256": "25c8e0a26cb10b2b0b33d34337251bc88b9028c71c19108fc847b403a2af4ba4",
+      "sourceCommit": "a56c9ee3f8900d46adbe5abdb56e2fb603242384",
+      "sourceDirty": false,
+      "sourceChangedDuringBuild": false,
+      "files": 31
+    },
+    {
+      "path": "cpmemu-wasm-reference.zip",
+      "size": 418252,
+      "sha256": "691c2792ead26a73f38e7fc69dda89b3d5ecc2277553972b07372c3d9a65da3c",
+      "sourceCommit": "a56c9ee3f8900d46adbe5abdb56e2fb603242384",
+      "sourceDirty": false,
+      "sourceChangedDuringBuild": false,
+      "files": 9
+    }
+  ],
+  "receipts": [
+    {
+      "path": "receipts/native-summary.json.gz",
+      "decodedBytes": 3093,
+      "decodedSha256": "969541fab0a346f8573ee2683c61bc5ca3f9bb2b4c82dddafeb5c20bd4766d32",
+      "bytes": 1179,
+      "sha256": "59a623b67b5685cf03fb7b4dfec344241a54f83f5f5b5b89f62c1af5f99b6137"
+    },
+    {
+      "path": "receipts/native-source-bindings.json.gz",
+      "decodedBytes": 1420,
+      "decodedSha256": "72e2f449679f36fbbff467eb44cf04c9d3584984dd2f48d5d4d17fa97a305730",
+      "bytes": 615,
+      "sha256": "ac86a701e69d16ff4315d26ca427ddad103f385db788a4e7e6798b97f2168061"
+    },
+    {
+      "path": "receipts/native-retro-z80.log.gz",
+      "decodedBytes": 1868,
+      "decodedSha256": "475559b4291764a8226760c201037f7831baa941261f49749e855efc4b22dcb2",
+      "bytes": 497,
+      "sha256": "c2a25f9d4cd71c8fa315eade93193ea89ca901f932393bb4951684191b65645b"
+    },
+    {
+      "path": "receipts/native-retro-8080.log.gz",
+      "decodedBytes": 1868,
+      "decodedSha256": "879b634fb9162bd5c7e4c8bc6df22e63a22da2b49c2abf7149ebc281105b01fa",
+      "bytes": 497,
+      "sha256": "a53132ae4239e6b97dea89c461fa3cc7a47cc45ac1f7604884a1e0d3a642d36e"
+    },
+    {
+      "path": "receipts/selected-cpm.log.gz",
+      "decodedBytes": 245,
+      "decodedSha256": "5c81364996f6ef2e1e41812c5f7b6cae748ec345bb986f4d860068a3faa8e7b2",
+      "bytes": 137,
+      "sha256": "c4ee3a92a67ccd00f8e2d8500fb6f6bccf069a7aa15807cb16161696c5d2e21b"
+    },
+    {
+      "path": "receipts/selected-source-receipt.json.gz",
+      "decodedBytes": 2299,
+      "decodedSha256": "929301ff385a9b4457d5daeb548199a7fb2399531703b80cffaf2ede6dd26517",
+      "bytes": 1040,
+      "sha256": "5fdead5f125c7e08c5ff74d4cd473d728038b117550f005d1be4a369f919e166"
+    },
+    {
+      "path": "receipts/emulator-builder-tests.log.gz",
+      "decodedBytes": 1272,
+      "decodedSha256": "e299c0be1c5d025bb214c64b0480ec71169154af4efad10767f9b52f961f6ec6",
+      "bytes": 344,
+      "sha256": "79dc1f3b5776d4beed95e391e68dcfe7933b7741c61cd4282420f42e9ef2d5ef"
+    },
+    {
+      "path": "receipts/emulator-host-tests.log.gz",
+      "decodedBytes": 2100,
+      "decodedSha256": "f287382462e05b3669505e647664204c2f98498b7298f6edefcc5b041b6aa996",
+      "bytes": 1072,
+      "sha256": "2f95122cc1d870506a89ba5d70ca3f8d32116b7655d20dc97cc39a7620aa39d2"
+    },
+    {
+      "path": "receipts/emulator-native-probes.json.gz",
+      "decodedBytes": 156,
+      "decodedSha256": "463a9cfe628fb6ede737a2421216b718c0c796570422e0401e6f114c104a590f",
+      "bytes": 121,
+      "sha256": "aed1f514359be84add8d788efd6b3f4aabee4e41e5fb5e2e561610e43d5cbe6b"
+    },
+    {
+      "path": "receipts/emulator-wasm-replay.json.gz",
+      "decodedBytes": 39909,
+      "decodedSha256": "b4896fd6908242ae1835a732fff6fd574d4ce4a7c23327d8de2ca289aa54003e",
+      "bytes": 5450,
+      "sha256": "4eb2aa81b4992709e5d1f7829615534c4bf8c081ea9d9c8fe6d88fde989ba3f3"
+    },
+    {
+      "path": "receipts/emulator-clean-verification.json.gz",
+      "decodedBytes": 454,
+      "decodedSha256": "8c4436d9a21ef28e93ee19dbdec689e3e40ff42b456cd6928c5cb5bce717d0f6",
+      "bytes": 299,
+      "sha256": "0145ac6539fb5fb6869e4347a5242dac25aebec8aa990f17d6e1c593a29bd62d"
+    },
+    {
+      "path": "receipts/emulator-byte-bindings.json.gz",
+      "decodedBytes": 806,
+      "decodedSha256": "149a079dd394970f4e4190dd538ead9c09df7a8b316ea7d833c5990e7f6a8084",
+      "bytes": 426,
+      "sha256": "5663a0ee4688231a6b36d20c8b344ce5b14410a17987bb34f2b1e6ef6733d979"
+    },
+    {
+      "path": "receipts/emulator-reconstruction.json.gz",
+      "decodedBytes": 1791,
+      "decodedSha256": "3480c3d37c4b5e44d71ce953ca2bfee6abdb57c3e48b8fcaa76d171f9a305349",
+      "bytes": 705,
+      "sha256": "ab5f28a405375601ca01bb020aef8b5e984247b51c6aadc21bb11fcc77bec874"
+    },
+    {
+      "path": "receipts/compiler-qualification-summary.json.gz",
+      "decodedBytes": 2470,
+      "decodedSha256": "fa26326ae6d2cb2c91136f838414dbdfdb5a1f55b9f2a8285865f0d3f139812f",
+      "bytes": 1152,
+      "sha256": "628b4a9b2b2e5d5738673af101f56373b9c3ebd0a707c4f27061c6a7b599d67b"
+    },
+    {
+      "path": "receipts/compiler-node.json.gz",
+      "decodedBytes": 81528,
+      "decodedSha256": "c9aa5be72284ae1f3f16441b322ebbee7c08610c742f1404499013445bb423e3",
+      "bytes": 9709,
+      "sha256": "a0b5760e831fb0161dd128f8f2afe45df8e7d3e5c891cd0fb9331d3ff3909394"
+    },
+    {
+      "path": "receipts/compiler-native-references.json.gz",
+      "decodedBytes": 18761,
+      "decodedSha256": "20552e654d2a4d201e80a30428f2ff59d891546d0e250138b560c940f04a570a",
+      "bytes": 5099,
+      "sha256": "13898c5e0edd97fd135e577355d0b0705caca5e0a1e7e16f1aefc45870838e90"
+    },
+    {
+      "path": "receipts/compiler-prepared-reconstruction.json.gz",
+      "decodedBytes": 5653,
+      "decodedSha256": "478d985e8a19e8772361fff2ca619f952bd4bd6355d54cc2b01fdab666a612f1",
+      "bytes": 1905,
+      "sha256": "44fedafb1d5c64728b7de750f1813f50e6338ab2a1563afcb4c945bdcf52ab96"
+    },
+    {
+      "path": "receipts/compiler-verifier-tests.log.gz",
+      "decodedBytes": 3252,
+      "decodedSha256": "d5d3ccf40f4bfdc1ccfd808857fabc644f8a18e2c9f81b4f598c5a292d5d19bd",
+      "bytes": 661,
+      "sha256": "30080ec90cf3a40b34c2a45b8a122b0cbb426234faf088b60e31516e56a8b692"
+    },
+    {
+      "path": "receipts/compiler-comparison-tests.log.gz",
+      "decodedBytes": 708,
+      "decodedSha256": "4dcf0e34f288426843bf1bf74dceabcd9d21263baa647cb7f3477eeb33183def",
+      "bytes": 246,
+      "sha256": "478828b5e211714a26d66beb56a05a263fc54d51f7d03e4c4427aea36ae53f75"
+    },
+    {
+      "path": "receipts/compiler-node.log.gz",
+      "decodedBytes": 365,
+      "decodedSha256": "fe5e70f1d89e330f26d2a769101d8b579bf7279f09a36a3b2ea2acbb7baef7e5",
+      "bytes": 229,
+      "sha256": "f1676c1658942b7a611379f7bdc58b2dc5bbdc54813fc9b29bc7a1a364fbadce"
+    },
+    {
+      "path": "receipts/compiler-host-boundary-tests.log.gz",
+      "decodedBytes": 3625,
+      "decodedSha256": "0d0544ad1997fb110404ce21794efb13dbad1cb6f9c45c1f89dca911ee9a6763",
+      "bytes": 1529,
+      "sha256": "29c742873e79750336672b4c91972ffea5855e5bb35de1647835b7601f7fdd6f"
+    },
+    {
+      "path": "receipts/compiler-publication-tests.log.gz",
+      "decodedBytes": 1139,
+      "decodedSha256": "276a3b5eabde1dd47dcb3fa54c86d9f7be442ec5826a06580d61b387abf18453",
+      "bytes": 318,
+      "sha256": "7b102d84f178d4b177500241e13927c9bcc05e6242df0a8e80366614e74b53e0"
+    },
+    {
+      "path": "receipts/pilot-hosted-checks.json.gz",
+      "decodedBytes": 26094,
+      "decodedSha256": "d35a29423f055d791fdf78346676c42713e0d87df3e6502bb6b855ef561796d3",
+      "bytes": 2320,
+      "sha256": "3991a8ba9027012c5a27bd0fd9a2c6838d25dd327837a9e4ebaea81299df81a7"
+    },
+    {
+      "path": "receipts/initial-missing-nasm.txt.gz",
+      "decodedBytes": 320,
+      "decodedSha256": "481e44d04999e68fa8290ecd29d1f4b46318c8231a354980de36325f9ab24ef5",
+      "bytes": 238,
+      "sha256": "69602e4ed2c6f3d02c8635eadcd261ffb61ae820a4635e4f3af3cdb0fab617d3"
+    },
+    {
+      "path": "receipts/emulator-hosted-bindings.json.gz",
+      "decodedBytes": 43968,
+      "decodedSha256": "9080702728b9e18c1b399c65d471a2032b6445c1e887376849a55fb5ffb4e286",
+      "bytes": 6189,
+      "sha256": "a7a8fc9588823e22abadc80dad8da37d553ec90281234de81e8a86dc837c24a0"
+    },
+    {
+      "path": "receipts/emulator-trusted-verification.json.gz",
+      "decodedBytes": 454,
+      "decodedSha256": "de5a6edb255734fe1663fe6592720eefbe541132bc421ba5567a40674d47f852",
+      "bytes": 298,
+      "sha256": "5d2b6ca3b82c435339649272f7cd8dbc7669c91cb09051cd0237b2b76c36defd"
+    },
+    {
+      "path": "receipts/compiler-trusted-verification.json.gz",
+      "decodedBytes": 749,
+      "decodedSha256": "44b5577dec9b2d74cd8ba1ef6d1780d19a0227712aa9bd463a610d37a8edf55c",
+      "bytes": 390,
+      "sha256": "9cc6fa829f064e7e687bbc1b6809cd33a0f7dac53c3d080f451737a0d9ba722e"
+    },
+    {
+      "path": "receipts/compiler-hosted-payload-bindings.json.gz",
+      "decodedBytes": 6429,
+      "decodedSha256": "d1c3a37776831281fd6da51206e5a90857232f6f8c14ef4eb95bf801804001bf",
+      "bytes": 2033,
+      "sha256": "6f7e6c012454a369573d8284231cd998432e6f859975a47c8d7cf2c221a9c192"
+    },
+    {
+      "path": "receipts/compiler-macos-original-trusted-verification.json.gz",
+      "decodedBytes": 749,
+      "decodedSha256": "44b5577dec9b2d74cd8ba1ef6d1780d19a0227712aa9bd463a610d37a8edf55c",
+      "bytes": 390,
+      "sha256": "9cc6fa829f064e7e687bbc1b6809cd33a0f7dac53c3d080f451737a0d9ba722e"
+    },
+    {
+      "path": "receipts/compiler-linux-original-trusted-verification.json.gz",
+      "decodedBytes": 749,
+      "decodedSha256": "44b5577dec9b2d74cd8ba1ef6d1780d19a0227712aa9bd463a610d37a8edf55c",
+      "bytes": 390,
+      "sha256": "9cc6fa829f064e7e687bbc1b6809cd33a0f7dac53c3d080f451737a0d9ba722e"
+    }
+  ],
+  "note": "Historical development receipts keep their dirty or changed states. Explicit byte bindings connect tested emulator runtime and native implementation bytes to published clean sources; they do not relabel old runs.",
+  "hostedArtifacts": [
+    {
+      "path": "hosted-artifacts/cpmemu-bundle-945ca3a8.zip",
+      "artifactId": 15480260559,
+      "workflowRunId": 46631684832,
+      "bytes": 419522,
+      "sha256": "af1c701f37f12ff6408c537653d6d88a28c32e721a89b7ecaa220dcff64d1f2b",
+      "digestMatchesGitHub": true
+    },
+    {
+      "path": "hosted-artifacts/cpmemu-macos-945ca3a8.zip",
+      "artifactId": 15481136357,
+      "workflowRunId": 46631684832,
+      "bytes": 5467,
+      "sha256": "7e083419dca75509c552059e5b2047d1c0771073ebee238c86bcc3bea18a9eac",
+      "digestMatchesGitHub": true
+    },
+    {
+      "path": "hosted-artifacts/cowgol-cpm-wasm-tools-945ca3a8.zip",
+      "artifactId": 15479713782,
+      "workflowRunId": 46631685604,
+      "bytes": 1083373,
+      "sha256": "31ec1113859c05c8ea263b25d7072de7cf193fbbd29524f2a7a5e4287a1c849f",
+      "digestMatchesGitHub": true
+    },
+    {
+      "path": "hosted-artifacts/cowgol-cpm-native-references-945ca3a8.zip",
+      "artifactId": 15480188241,
+      "workflowRunId": 46631685604,
+      "bytes": 15139,
+      "sha256": "4cb1a43e79a83a39b817a9ee1d6b37e8f741b99369841a17432495a1716ecc37",
+      "digestMatchesGitHub": true
+    },
+    {
+      "path": "hosted-artifacts/cowgol-cpm-fresh-node-receipt-945ca3a8.zip",
+      "artifactId": 15479703831,
+      "workflowRunId": 46631685604,
+      "bytes": 14906,
+      "sha256": "f406ade49f69c77e8c8cb865d4aca07664a0abf7ccdf00abb5dc431e264562ee",
+      "digestMatchesGitHub": true
+    },
+    {
+      "path": "hosted-artifacts/cowgol-cpm-node-windows-latest-945ca3a8.zip",
+      "artifactId": 15482050107,
+      "workflowRunId": 46631685604,
+      "bytes": 9930,
+      "sha256": "1d3691c913bef71ac39cccf993d1666fdd2727dc228bd42c094ac4c543d2bd85",
+      "digestMatchesGitHub": true
+    },
+    {
+      "path": "hosted-artifacts/cowgol-cpm-browser-firefox-945ca3a8.zip",
+      "artifactId": 15481806889,
+      "workflowRunId": 46631685604,
+      "bytes": 9836,
+      "sha256": "3ddf03539eaa8e616d9bc7a6c73090e5e70688a47a559ccab1e4192490cba46d",
+      "digestMatchesGitHub": true
+    },
+    {
+      "path": "hosted-artifacts/cowgol-cpm-node-ubuntu-24.04-945ca3a8.zip",
+      "artifactId": 15481443851,
+      "workflowRunId": 46631685604,
+      "bytes": 9930,
+      "sha256": "30ee6f42116e45508c6f2951457c08d986c1a1f5dba2f7e19ecb8ce35bf17c77",
+      "digestMatchesGitHub": true
+    },
+    {
+      "path": "hosted-artifacts/cowgol-cpm-node-macos-15-intel-945ca3a8.zip",
+      "artifactId": 15481074236,
+      "workflowRunId": 46631685604,
+      "bytes": 9930,
+      "sha256": "e6033cdba7fd7c1f2ff157a782b20ef70f5820cb12d396839023035ce877e747",
+      "digestMatchesGitHub": true
+    },
+    {
+      "path": "hosted-artifacts/cpmemu-wasm-browser-chromium-945ca3a8.zip",
+      "artifactId": 15481576511,
+      "workflowRunId": 46631684832,
+      "bytes": 10470,
+      "sha256": "61e35d5e14524b9963888c3a666e76990c9a78b53ebf3926cc429f6124a4185e",
+      "digestMatchesGitHub": true
+    },
+    {
+      "path": "hosted-artifacts/cpmemu-wasm-node-windows-latest-945ca3a8.zip",
+      "artifactId": 15480608125,
+      "workflowRunId": 46631684832,
+      "bytes": 5467,
+      "sha256": "cf624722ab48700d8b327f66e31196b06c0450add7139e35f8d8cdcc83313978",
+      "digestMatchesGitHub": true
+    },
+    {
+      "path": "hosted-artifacts/cpmemu-wasm-public-fixtures-945ca3a8.zip",
+      "artifactId": 15480090780,
+      "workflowRunId": 46631684832,
+      "bytes": 61463,
+      "sha256": "9ef8aa7dcd836ff728c9ed53a65d7ddcf4d4511d5e43055ea746bfb441f5458c",
+      "digestMatchesGitHub": true
+    },
+    {
+      "path": "hosted-artifacts/cpmemu-wasm-browser-webkit-945ca3a8.zip",
+      "artifactId": 15479844642,
+      "workflowRunId": 46631684832,
+      "bytes": 10459,
+      "sha256": "9d47e5104719efed57c2227d8512fac0866e2e49da1b62fc410ce7e51c0713cf",
+      "digestMatchesGitHub": true
+    },
+    {
+      "path": "hosted-artifacts/cpmemu-wasm-fresh-evidence-945ca3a8.zip",
+      "artifactId": 15479741174,
+      "workflowRunId": 46631684832,
+      "bytes": 5469,
+      "sha256": "dfffe70ee0398f9140ad12360341b3419b466899c95bf8d5d80d37929cc5133c",
+      "digestMatchesGitHub": true
+    },
+    {
+      "path": "hosted-artifacts/original-source-receipts-macos-15-intel-945ca3a8.zip",
+      "artifactId": 15480128822,
+      "workflowRunId": 46631684981,
+      "bytes": 3966,
+      "sha256": "191208a75780d60dd5c17210514f7139e42b8fb2ce4ff4928f9dfa8873317d1c",
+      "digestMatchesGitHub": true
+    },
+    {
+      "path": "hosted-artifacts/original-source-package-macos-15-intel-945ca3a8.zip",
+      "artifactId": 15479738977,
+      "workflowRunId": 46631684981,
+      "bytes": 1083373,
+      "sha256": "38f1ac9cc392b1011a112eeeb4b55d2e0409e2198a436dd64e7caf5991d2f174",
+      "digestMatchesGitHub": true
+    },
+    {
+      "path": "hosted-artifacts/cpmemu-wasm-node-ubuntu-24.04-945ca3a8.zip",
+      "artifactId": 15483105078,
+      "workflowRunId": 46631684832,
+      "bytes": 5467,
+      "sha256": "cbb79993e51cd905eb99d4216ea98f19883020bda9b3fed3b3ba162d3bd5712a",
+      "digestMatchesGitHub": true
+    },
+    {
+      "path": "hosted-artifacts/cpmemu-wasm-browser-firefox-945ca3a8.zip",
+      "artifactId": 15483045130,
+      "workflowRunId": 46631684832,
+      "bytes": 10462,
+      "sha256": "32c8a5cbe81e3033b123ca5cdceaef0afc5590f7ee39c6e1cc7c454c02c182a9",
+      "digestMatchesGitHub": true
+    },
+    {
+      "path": "hosted-artifacts/original-source-package-ubuntu-24.04-945ca3a8.zip",
+      "artifactId": 15482800093,
+      "workflowRunId": 46631684981,
+      "bytes": 1083373,
+      "sha256": "7dc37edf6a8c236be2238596e067e607c28c94a890f40c68efae11489858a037",
+      "digestMatchesGitHub": true
+    },
+    {
+      "path": "hosted-artifacts/original-source-cross-host-comparison-945ca3a8.zip",
+      "artifactId": 15482750327,
+      "workflowRunId": 46631684981,
+      "bytes": 2953,
+      "sha256": "4540191eaa835e135ce35d3e2a654a266573c51bba477730982566192c2a9a1c",
+      "digestMatchesGitHub": true
+    },
+    {
+      "path": "hosted-artifacts/original-source-receipts-ubuntu-24.04-945ca3a8.zip",
+      "artifactId": 15482150301,
+      "workflowRunId": 46631684981,
+      "bytes": 3967,
+      "sha256": "50274bec89d671a1c708ff4b6a0e567fc8fd53842a9fd81284a3beaefb32e5be",
+      "digestMatchesGitHub": true
+    },
+    {
+      "path": "hosted-artifacts/cowgol-cpm-browser-webkit-945ca3a8.zip",
+      "artifactId": 15483975352,
+      "workflowRunId": 46631685604,
+      "bytes": 9835,
+      "sha256": "9ad827992e8b76dbb346d24b0c8752d687bf73cf5a9b77ccc83002dd3a335ba3",
+      "digestMatchesGitHub": true
+    },
+    {
+      "path": "hosted-artifacts/cowgol-cpm-browser-chromium-945ca3a8.zip",
+      "artifactId": 15482981779,
+      "workflowRunId": 46631685604,
+      "bytes": 9843,
+      "sha256": "52a59611c37a25c13c019c18cceeaa6b97a8eb839dde9cecefce6baee44162b3",
+      "digestMatchesGitHub": true
+    }
+  ],
+  "hostedSourceCommit": "ae95b0c702827d3e8763db27376296a03691f096",
+  "checkpointEvidence": [
+    {
+      "path": "browser-attempt/browser-attempt.json",
+      "bytes": 3507,
+      "sha256": "0f37789ff435bd4435698fac5f7bfd8b77129c8ea231da0d6936b9c8b48a1179"
+    },
+    {
+      "path": "browser-attempt/main-master-audit.json",
+      "bytes": 2494,
+      "sha256": "6539e43ee325c7829abb72ab7135b4e4eaf9f9e263574da9e55ac7fa0b18380b"
+    },
+    {
+      "path": "browser-attempt/manifest.json",
+      "bytes": 2051,
+      "sha256": "5b55abfe03ed07d971c62ce402d877727421da899e258c26afa2d3ca2cb5b64e"
+    },
+    {
+      "path": "browser-attempt/receipts/playwright-official-download-403.log.gz",
+      "bytes": 606,
+      "sha256": "cb49468dca93025808b0d7912e8d42426931825bf0e53d762a17d55d56e1c4ea"
+    },
+    {
+      "path": "browser-attempt/receipts/chromium-startup.log.gz",
+      "bytes": 1691,
+      "sha256": "5f7bf0318540151a700fb852f76dbc45bbc6f20c91fecdaee93448f54792deb0"
+    },
+    {
+      "path": "browser-attempt/receipts/debian-package-download.log.gz",
+      "bytes": 251,
+      "sha256": "d052ab28a0bf510a34f6f78bdc294befc39550358366565a8e4c8a0f942dbf2f"
+    },
+    {
+      "path": "hosted-consumer-audit.json",
+      "bytes": 40318,
+      "sha256": "664e14fe1b6fa160b7ae2951287f7f9ba5b74da32b44c46291990278388a5301"
+    },
+    {
+      "path": "hosted-checkpoint.json",
+      "bytes": 31138,
+      "sha256": "c550cdb7c5c2e4dcbe35f7a5fadd7ae81835120ceb2aacff133f38d48eca9e38"
+    },
+    {
+      "path": "integration.json",
+      "bytes": 15815,
+      "sha256": "7b7206f4c6e7e36620368868e527a3b6594d2f91e45625c4037de28baf85c9e1"
+    }
+  ],
+  "integratedImplementation": "9e7011a197c28b325f52752279728c9ea70d2a4f"
+}
