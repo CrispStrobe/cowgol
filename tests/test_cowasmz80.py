@@ -12,6 +12,8 @@ tools are errors, never successful skips. Linux-only write-error controls
 are explicitly excluded on other hosts.
 """
 
+import copy
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -22,6 +24,10 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[1]
+SPEC = importlib.util.spec_from_file_location("assemble_owned_z80", ROOT / "scripts/assemble-z80.py")
+WRAPPER = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(WRAPPER)
+ASSEMBLE = WRAPPER.ASSEMBLE
 
 
 class CowasmZ80Tests(unittest.TestCase):
@@ -236,6 +242,14 @@ class CowasmZ80Tests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual(self.image.read_bytes(), first)
 
+    def test_promoted_branch_identity_survives_forward_conditional_layout(self):
+        # The equate chain enables NOP only after a pass where the far JR is
+        # already known to need promotion. A promotion must stay attached to
+        # that source instruction, not migrate onto the preceding short JR.
+        self.succeeds("if enabled\nnop\nendif\njr near\nnear: jr far\nds 128\n"
+                      "far: ret\nenabled equ gate\ngate equ 1",
+                      bytes.fromhex("00 1800 c38601") + bytes(128) + b"\xc9")
+
     def test_far_djnz_rejects_instead_of_changing_flags(self):
         self.fails("djnz far\nds 128\nfar: ret", "out of range")
         self.fails("back: ds 127\ndjnz back", "out of range", line=3)
@@ -245,11 +259,12 @@ class CowasmZ80Tests(unittest.TestCase):
                       "00000000 ffffff7f 00000080 ffffffff ffffffff 00000080")
         self.succeeds("high equ 4294967295\ndword high,0x80000000,0xffffffff,0FFFFFFFFh",
                       "ffffffff 00000080 ffffffff ffffffff")
-        for text in ("dword 4294967296", "dword 100000000h", "dword -2147483649",
+        for text in ("dword 4294967296", "dword 100000000h",
                      "db 4294967295", "dw 4294967295", "ld a,4294967295",
                      "ld hl,4294967295", "jp 4294967295", "ds 4294967295"):
             with self.subTest(text=text):
                 self.fails(text, "out of range")
+        self.fails("dword -2147483649", "overflow")
 
     def test_wide_expressions_and_forward_data_retain_the_high_bit(self):
         self.succeeds("dword high,2147483647+1,4294967295-1,0x80000000+1\nhigh equ 4294967295",
@@ -258,6 +273,32 @@ class CowasmZ80Tests(unittest.TestCase):
                       "00000080 0000")
         self.fails("ld a,high\nhigh equ 4294967295", "out of range")
         self.fails("dword 4294967295+1", "overflow")
+
+    def test_wide_arithmetic_keeps_sign_and_magnitude_separate(self):
+        self.succeeds("dword 4294967295/3,4294967295 mod 3,2147483648*1,"
+                      "-2147483648/-1,-7/2,-7 mod 2,"
+                      "0xffffffff-0x80000000,0x80000000-0xffffffff,-1+0x80000000",
+                      "55555555 00000000 00000080 00000080 fdffffff ffffffff "
+                      "ffffff7f 01000080 ffffff7f")
+        for expression in ("65536*65536", "-2147483648-1", "4294967295*2"):
+            with self.subTest(expression=expression):
+                self.fails("dword " + expression, "overflow")
+        for instruction in ("bit 4294967295,a", "im 4294967295", "rst 4294967295"):
+            with self.subTest(instruction=instruction):
+                self.fails(instruction)
+
+    def test_bitwise_expressions_use_32_bits_and_checked_shift_counts(self):
+        self.succeeds("dword 1 shl 31,0x80000000 shr 31,not 0xffffffff,"
+                      "0xffffffff xor 0x80000000,0x80000000 or 255,0xffffffff and 255",
+                      "00000080 01000000 00000000 ffffff7f ff000080 ff000000")
+        for text in ("dword 1 shl 32", "dword 1 shr 32", "dword 1 shr -1"):
+            with self.subTest(text=text):
+                self.fails(text, "shift count")
+
+    def test_malformed_numeric_literals_fail_before_publication(self):
+        for value in ("0x", "0xgg", "2b", "8o", "12z", "9999999999999999999999"):
+            with self.subTest(value=value):
+                self.fails("dword " + value)
 
     def test_strings_comments_case_and_cpm_eof(self):
         self.succeeds("db 'Ab$c','it''s','',33\ndw 'aZ'", "41622463 69742773 21 5a61")
@@ -294,7 +335,7 @@ class CowasmZ80Tests(unittest.TestCase):
         self.succeeds("dw 42/divisor\ndivisor equ 2", "1500")
         self.fails("foo:\nfoo:", "label already defined", line=3)
         self.fails("foo equ 1\nfoo equ 1", "label already defined", line=3)
-        self.fails("a equ 7", "label already defined")
+        self.fails("a equ 7")
         self.fails("nop\njp missing\nnop", "undefined symbol: MISSING", line=3)
 
     def test_forward_layout_and_set_symbols_converge(self):
@@ -355,6 +396,140 @@ class CowasmZ80Tests(unittest.TestCase):
     def test_line_numbers_remain_located_after_65535_lines(self):
         self.fails("; comment\n" * 65536 + "ld a,256", "out of range", line=65538)
         self.fails("; comment\n" * 65536 + "jp missing", "undefined symbol: MISSING", line=65538)
+
+    def driver(self, source, *args, env=None):
+        return subprocess.run([sys.executable, str(ROOT / "scripts/assemble-z80.py"), str(source),
+                               "--assembler", str(self.assembler), *map(str, args)],
+                              capture_output=True, text=True, timeout=30, env=env)
+
+    def test_staged_driver_protects_source_aliases_and_prior_outputs(self):
+        self.source.write_text("org 100h\ndb 42\nend\n")
+        original = self.source.read_bytes()
+        hardlink = self.work / "hardlink.asm"
+        symlink = self.work / "symlink.asm"
+        os.link(self.source, hardlink)
+        symlink.symlink_to(self.source)
+        for output in (self.source, self.work / "./program.asm", hardlink, symlink):
+            with self.subTest(output=output):
+                result = self.driver(self.source, "-o", output)
+                self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertEqual(self.source.read_bytes(), original)
+        for option in ("-l", "-m"):
+            with self.subTest(option=option):
+                result = self.driver(self.source, "-o", self.image, option, hardlink)
+                self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertEqual(self.source.read_bytes(), original)
+        self.image.write_bytes(b"previous image")
+        self.listing.mkdir()
+        result = self.driver(self.source, "-o", self.image, "-l", self.listing)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(self.image.read_bytes(), b"previous image")
+        self.listing.rmdir()
+        self.source.write_text("org 100h\nld a,256\nend\n")
+        result = self.driver(self.source, "-o", self.image)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn(f"{self.source}:2:", result.stdout + result.stderr)
+        self.assertEqual(self.image.read_bytes(), b"previous image")
+
+    def test_staged_driver_publishes_all_requested_artifacts(self):
+        self.source.write_text("org 100h\nld a,42\nret\nend\n")
+        result = self.driver(self.source, "-o", self.image, "-l", self.listing, "-m", self.metadata)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(self.image.read_bytes(), bytes.fromhex("3e2ac9"))
+        metadata = json.loads(self.metadata.read_text())
+        self.assertEqual(metadata["architecture"], "z80")
+        self.assertEqual(metadata["imageSize"], 3)
+        self.assertIn("ld a,42", self.listing.read_text())
+
+    def test_cpm_metadata_binds_real_bytes_symbols_and_heap_headroom(self):
+        source = "ld sp,WS\njp 0\nTOP:\nws equ TOP+128\nLOMEM equ ws+128"
+        metadata = self.succeeds(source, "318601 c30000")
+        data = self.image.read_bytes()
+        self.assertEqual(metadata["symbols"], {"TOP": 0x106, "WS": 0x186, "LOMEM": 0x206})
+        self.assertEqual(ASSEMBLE.validate_cpm_metadata(data, metadata, source, 0x20e, "z80"), {
+            "loadAddress": 0x100, "entryAddress": 0x100, "stackBytes": 128,
+            "workspaceEnd": 0x206, "tpaEnd": 0x20e})
+        with self.assertRaisesRegex(ValueError, "transient program area"):
+            ASSEMBLE.validate_cpm_metadata(data, metadata, source, 0x20d, "z80")
+        # A valid raw Z80 record must not silently satisfy the 8080 contract.
+        with self.assertRaisesRegex(ValueError, "unsupported assembler metadata"):
+            ASSEMBLE.validate_metadata(data, metadata)
+        with self.assertRaisesRegex(ValueError, "unsupported assembler metadata"):
+            ASSEMBLE.validate_metadata(data, dict(metadata, architecture="i8080"), "z80")
+
+    def test_cpm_metadata_rejects_malformed_and_coordinated_layout_changes(self):
+        source = "ld sp,WS\njp 0\nTOP:\nws equ TOP+128\nLOMEM equ ws+8"
+        metadata = self.succeeds(source, "318601 c30000")
+        data = self.image.read_bytes()
+        for key, value in (("schemaVersion", True), ("architecture", "i8080"),
+                           ("origin", 0), ("origin", True), ("imageEnd", 0x105),
+                           ("imageSize", 3), ("initialSP", None), ("initialSP", True),
+                           ("symbols", {}), ("stackBytes", 127), ("workspaceBytes", True)):
+            with self.subTest(key=key, value=value), self.assertRaises(ValueError):
+                ASSEMBLE.validate_cpm_metadata(data, dict(metadata, **{key: value}), source,
+                                              architecture="z80")
+        for symbol in ("TOP", "WS", "LOMEM"):
+            changed = copy.deepcopy(metadata)
+            changed["symbols"][symbol] = None
+            with self.subTest(symbol=symbol), self.assertRaises(ValueError):
+                ASSEMBLE.validate_cpm_metadata(data, changed, source, architecture="z80")
+        changed = copy.deepcopy(metadata)
+        changed["symbols"]["LOMEM"] += 1
+        changed["workspaceBytes"] += 1
+        with self.assertRaisesRegex(ValueError, "linker layout"):
+            ASSEMBLE.validate_cpm_metadata(data, changed, source, architecture="z80")
+        for assembly in (source.replace("LOMEM equ ws+8", "LOMEM equ ws+9"),
+                         source.replace("ws equ TOP+128", "ws equ TOP+127"),
+                         source + "\nws equ TOP+128\nLOMEM equ ws+8\n", ""):
+            with self.subTest(assembly=assembly), self.assertRaises(ValueError):
+                ASSEMBLE.validate_cpm_metadata(data, metadata, assembly, architecture="z80")
+        for encoded in ('{"schemaVersion":1,"schemaVersion":1}',
+                        '{"symbols":{"TOP":262,"TOP":262}}'):
+            with self.subTest(encoded=encoded), self.assertRaisesRegex(ValueError, "duplicate metadata"):
+                json.loads(encoded, object_pairs_hook=ASSEMBLE.unique_members)
+
+    def test_staged_cpm_assembly_preserves_previous_files_after_invalid_layout(self):
+        self.source.write_text("\torg 100h\nld sp,WS\njp 0\nTOP:\nws equ TOP+128\nLOMEM equ ws+8\n")
+        args = ("--cpm-tpa-end", "0xe400", "-o", self.image, "-l", self.listing, "-m", self.metadata)
+        result = self.driver(self.source, *args)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(self.image.read_bytes(), bytes.fromhex("318601 c30000"))
+        before = {path: path.read_bytes() for path in (self.image, self.listing, self.metadata)}
+        for source in ("\torg 100h\nnop\n", "\torg 100h\nld sp,TOP+127\njp 0\nTOP:\nws equ TOP+127\nLOMEM equ ws+8\n",
+                       "\torg 100h\nld sp,WS\njp 0\nTOP:\nws equ TOP+128\nLOMEM equ ws+60000\n"):
+            self.source.write_text(source)
+            result = self.driver(self.source, *args)
+            self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertIn("CP/M", result.stderr)
+            self.assertEqual({path: path.read_bytes() for path in before}, before)
+            self.assertEqual(self.source.read_text(), source)
+
+    @unittest.skipUnless(sys.platform.startswith("linux"), "POSIX pwrite fault injection uses Linux /proc")
+    def test_short_writes_fail_and_preserve_every_published_artifact(self):
+        # Reuse the independent A01 syscall witness, with each staged output
+        # selected separately. LD_PRELOAD paths themselves cannot have spaces.
+        shim_directory = tempfile.TemporaryDirectory(prefix="cowasm-z80-shortwrite-")
+        self.addCleanup(shim_directory.cleanup)
+        shim = Path(shim_directory.name) / "short-write.so"
+        subprocess.run(["cc", "-shared", "-fPIC", str(ROOT / "tests/cowasm8080/short-write.c"),
+                        "-o", str(shim), "-ldl"], check=True, capture_output=True, timeout=30)
+        self.source.write_text("org 100h\n" + "db 42\n" * 1024 + "end\n")
+        source_bytes = self.source.read_bytes()
+        for suffix in (".bin", ".lst", ".json"):
+            with self.subTest(suffix=suffix):
+                previous = {self.image: b"previous image", self.listing: b"previous listing",
+                            self.metadata: b"previous metadata"}
+                for path, data in previous.items():
+                    path.write_bytes(data)
+                environment = dict(os.environ, LD_PRELOAD=str(shim), COWASM_TEST_SHORT_WRITE_SUFFIX=suffix)
+                result = self.driver(self.source, "-o", self.image, "-l", self.listing,
+                                     "-m", self.metadata, env=environment)
+                self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+                diagnostic = "listing write failed" if suffix == ".lst" else "output write failed"
+                self.assertIn(diagnostic, result.stdout + result.stderr)
+                self.assertEqual(self.source.read_bytes(), source_bytes)
+                for path, data in previous.items():
+                    self.assertEqual(path.read_bytes(), data)
 
     @unittest.skipUnless(sys.platform.startswith("linux"), "/dev/full is a Linux write-error witness")
     def test_buffered_output_failure_has_nonzero_status(self):

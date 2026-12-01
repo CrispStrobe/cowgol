@@ -8,7 +8,10 @@ ARCHS = ["8080", "pdp11", "6303", "tlcs90", "obp"]
 items = {}
 for toolchain in TOOLCHAINS:
     toolchain.materialise()
-    for arch in ARCHS:
+    # The Z80 pilot is deliberately exported only for native C hosts until
+    # actual small-host image/workspace capacity has been qualified.
+    architectures = ARCHS + (["z80"] if toolchain.localname in ("ncgen", "nncgen") else [])
+    for arch in architectures:
         name = "cowasm-for-" + arch + "-with-" + toolchain.localname
         items["bin/" + name] = cowgol(
             name=name,
