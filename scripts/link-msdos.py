@@ -19,8 +19,8 @@ import sys
 import tempfile
 
 
-MAGIC = b"COWMZ001"
-TRAILER = struct.Struct("<8s11I")
+MAGIC = b"COWMZ002"
+TRAILER = struct.Struct("<8s11Q")
 HEADER_BYTES = 32
 STACK_BYTES = 128
 PREFIX = "__cowgol_mz_"
@@ -102,12 +102,12 @@ __cowgol_mz_data_size equ $-$$
 section bss
 __cowgol_mz_bss_size equ $-$$
 section __cowgol_mz_metadata progbits follows=data align=1
-    db 'COWMZ001'
-    dd section.code.start, __cowgol_mz_code_size
-    dd section.stack.start, __cowgol_mz_stack_size
-    dd section.data.start, __cowgol_mz_data_size
-    dd section.bss.vstart, __cowgol_mz_bss_size
-    dd ws, LOMEM, stacktop
+    db 'COWMZ002'
+    dq section.code.start, __cowgol_mz_code_size
+    dq section.stack.start, __cowgol_mz_stack_size
+    dq section.data.start, __cowgol_mz_data_size
+    dq section.bss.vstart, __cowgol_mz_bss_size
+    dq ws, LOMEM, stacktop
 '''
     return ("\n".join(lines) + "\n" + trailer).encode("utf-8"), int(workspace[0])
 

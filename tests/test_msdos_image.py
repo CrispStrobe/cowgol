@@ -103,6 +103,18 @@ class DosImageTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "near-code"):
             self.build(assembly(body="times 65530 db 0x90", data="", workspace=0))
 
+    def test_large_unloaded_bss_cannot_wrap_metadata_fields(self):
+        image, _ = self.build()
+        original = assembly()
+        # A 32-bit trailer previously hid a full 4 GiB BSS increment because
+        # the inherited emitter disables number-overflow warnings. The file
+        # remains small, so only complete-width section metadata detects it.
+        malicious = original.replace(b"ws:", b"resb 0x100000000\nws:")
+        self.source.write_bytes(malicious)
+        with self.assertRaisesRegex(ValueError, "near-data"):
+            DOS.assemble(self.source, self.output, nasm=self.nasm)
+        self.assertEqual(self.output.read_bytes(), image)
+
     def test_bad_header_relocation_and_layout_refused(self):
         image, info = self.build()
         for offset, value in ((0, 0), (2, 512), (4, 0), (6, 2), (8, 3), (10, 0),

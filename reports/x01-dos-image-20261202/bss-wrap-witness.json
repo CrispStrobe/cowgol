@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "beforeCommit": "e15fff99b56bba0c9e612f5aaa3d5264b631349a",
+  "sourceSha256": "b839a0819910090d9fbfe52e3baba96498a692c50275100c85fc163bd9818677",
+  "beforeAcceptedImageSha256": "1eb4d2524e0b0bbc92b6fee8901f97aedffb50729a013310c31da240196b08f9",
+  "counterexample": "Add resb 0x100000000 in the uninitialized BSS before the canonical workspace footer. 32-bit trailer fields truncated the virtual sizes while the loaded file stayed small.",
+  "repair": "Use complete 64-bit private trailer fields and validate before publication.",
+  "afterDiagnostic": "DOS data and static workspace exceed the 64 KiB near-data segment or have inconsistent bounds",
+  "regression": "tests/test_msdos_image.py::DosImageTests.test_large_unloaded_bss_cannot_wrap_metadata_fields"
+}

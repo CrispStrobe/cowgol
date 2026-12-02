@@ -35,7 +35,7 @@ DJLINK implementation source or copy its OMF parser.
 
 The stack deliberately precedes DGROUP, so the existing near-data allocator
 cannot overwrite it. Interior alignment and stack bytes are zero-filled in
-the loaded image. NASM emits section offsets and bounds in a private trailer;
+the loaded image. NASM emits complete 64-bit section offsets and bounds in a private trailer;
 the driver checks them against the canonical source footer and actual startup
 bytes, strips that trailer, and validates the final header and relocation.
 

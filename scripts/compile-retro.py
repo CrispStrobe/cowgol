@@ -63,6 +63,10 @@ def select_assembler(target, assembler=None):
 
 
 def build_targets(target, assembler=None, dos_linker="owned"):
+    if dos_linker not in ("owned", "djlink"):
+        raise ValueError("DOS linker must be owned or djlink")
+    if target != "msdos" and dos_linker != "owned":
+        raise ValueError("DOS linker selection only applies to msdos")
     profile = TARGETS[target]
     assembler = select_assembler(target, assembler)
     targets = [FRONTEND,
@@ -412,7 +416,7 @@ def main(argv=None):
                 binary.write_bytes(canonical)
             (assembly if args.emit == "asm" else binary).replace(output)
         return 0
-    except (OSError, RuntimeError, ValueError) as error:
+    except (OSError, RuntimeError, ValueError, subprocess.TimeoutExpired) as error:
         print(f"cowgol retro: {error}", file=sys.stderr)
         return 1
 

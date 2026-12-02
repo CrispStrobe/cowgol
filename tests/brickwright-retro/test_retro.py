@@ -254,7 +254,10 @@ if ArgvNext() != nil then bw_print_text("unexpected argument"); end if;
                         self.assertTrue(process.stderr)
                         self.assertEqual(output.read_bytes(), original)
                 if target == "msdos":
-                    output, _ = self.compile(target, PREFIX, "--nasm", "false", success=False)
+                    for provider in ("owned", "djlink"):
+                        output, _ = self.compile(target, PREFIX, "--nasm", "false",
+                                                 "--dos-linker", provider, success=False)
+                        self.assertEqual(output.read_bytes(), original)
                     for code in ('@asm "times 65536 db 0";',
                                  'var huge: uint8[65535]; huge[0] := 1; print_i8(huge[0]);'):
                         with self.subTest(memory=code):
@@ -374,10 +377,31 @@ if ArgvNext() != nil then bw_print_text("unexpected argument"); end if;
                         self.assertRegex(errors.getvalue(), "TOP|image bytes do not match assembler bounds")
                         self.assertEqual(output.read_bytes(), original)
 
+    def test_dos_source_output_aliases_are_rejected_before_compilation(self):
+        if "msdos" not in TARGETS:
+            return
+        source = self.work / "source.cow"
+        original = (PREFIX + 'bw_print_text("source survives");').encode()
+        source.write_bytes(original)
+        hardlink = self.work / "alias.exe"
+        os.link(source, hardlink)
+        for output in (source, hardlink):
+            for provider in ("owned", "djlink"):
+                with self.subTest(output=output, provider=provider):
+                    result = subprocess.run([sys.executable, str(DRIVER), str(source), "--target", "msdos",
+                                             "--no-build", "--dos-linker", provider, "-o", str(output)],
+                                            cwd=self.work, capture_output=True, text=True, timeout=10)
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn("overwrite", result.stderr)
+                    self.assertEqual(source.read_bytes(), original)
+
     def test_invalid_target_and_tpa_are_rejected(self):
         for options in (("--target", "../outside"), ("--target", "cpm8080", "--tpa-end", "0x10000"),
                         ("--target", "msdos", "--tpa-end", "0x8000"),
                         ("--target", "msdos", "--assembler", "zmac"),
+                        ("--target", "msdos", "--dos-linker", "unknown"),
+                        ("--target", "cpm8080", "--dos-linker", "djlink"),
+                        ("--target", "cpmz80", "--dos-linker", "djlink"),
                         ("--target", "msdos", "--assembler", "cowasm8080"),
                         ("--target", "cpmz80", "--assembler", "cowasm8080"),
                         ("--target", "cpm8080", "--assembler", "cowasmz80"),
