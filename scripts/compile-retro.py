@@ -73,9 +73,9 @@ def build_targets(target, assembler=None):
 def parse_top(listing):
     """Return the linker's TOP symbol from a zmac listing.
 
-    The .cim file can contain a short dead tail after TOP (zmac writes the
-    highest generated address, which is not always the live code end). The
-    startup SP is derived from TOP, so TOP is the authoritative bound.
+    The .cim file can contain earlier-pass residue or intentional inline data
+    beyond TOP. The startup SP is derived from TOP, but removing a raw suffix
+    additionally requires a proof of the source's monotonic layout.
     """
     matches = re.findall(r"(?mi)^top[ \t]+([0-9a-f]+)[ \t]*\r?$", listing)
     if len(matches) != 1:
@@ -104,8 +104,8 @@ def validate_cpm(data, assembly, tpa_end=0xe400, expected_top=None):
     if expected_top is None:
         # Unit-test/backwards-compatible path: assume TOP is the file end.
         expected_top = 0x100 + len(data)
-    # TOP describes the live code, not the bytes physically present in the
-    # file. A dead assembler tail is allowed, but every byte before TOP must
+    # TOP describes the linker's code end, not every byte physically present
+    # in the file. A raw suffix is allowed, but every byte before TOP must
     # exist; matching SP alone would also accept a three-byte truncated image.
     if not isinstance(expected_top, int) or not 0x103 <= expected_top <= 0x100 + len(data):
         raise ValueError("CP/M TOP is outside the complete loaded image")
@@ -117,6 +117,112 @@ def validate_cpm(data, assembly, tpa_end=0xe400, expected_top=None):
         raise ValueError("CP/M code, stack and static workspace exceed the transient program area")
     return {"loadAddress": 0x100, "entryAddress": 0x100, "stackBytes": 128,
             "workspaceEnd": workspace_end, "tpaEnd": tpa_end}
+
+
+def canonical_cpm_source(assembly):
+    """Prove a conservative monotonic subset of the compiler's COM layout.
+
+    TOP alone cannot prove a raw suffix dead: inline assembly can emit at a
+    high ORG and restore the old PC. Unknown syntax retains the original raw
+    image. Keep this lexical proof in step with compiler-host.mjs; it does not
+    interpret expressions or replace the selected assembler's validation.
+    """
+    instructions = set("""
+        ADC ADD AND BIT CALL CCF CP CPD CPDR CPI CPIR CPL DAA DEC DI DJNZ EI
+        EX EXX HALT IM IN INC IND INDR INI INIR JP JR LD LDD LDDR LDI LDIR
+        NEG NOP OR OTDR OTIR OUT OUTD OUTI POP PUSH RES RET RETI RETN RL RLA
+        RLC RLCA RLD RR RRA RRC RRCA RRD RST SBC SCF SET SLA SLL SRA SRL SUB XOR
+        MOV MVI LXI STAX LDAX SHLD LHLD STA LDA XCHG XTHL SPHL PCHL DAD INX
+        DCX INR DCR SBB ANA XRA ORA CMP ADI ACI SUI SBI ANI XRI ORI RAL RAR
+        CMA CMC STC JMP JNZ JZ JNC JC JPO JPE JM CNZ CZ CNC CC CPO CPE CM
+        RNZ RZ RNC RC RPO RPE RP RM HLT
+    """.split())
+    directives = {"DB", "DEFB", "DEFM", "DW", "DEFW", "DWORD", "DS", "DEFS",
+                  "EQU", "SET", "ASSERT", "TITLE", "IF", "ELSE", "ENDIF"}
+    reserved = instructions | directives | {"ORG", "END", "TOP", "WS", "LOMEM"}
+    identifier = r"[A-Za-z_][A-Za-z0-9_]*"
+    text = assembly.replace("\r\n", "\n")
+    if text.endswith("\x1a"):
+        text = text[:-1]
+    # zmac can treat controls hidden in comments/strings as source lines.
+    # Reject them before discarding either, rather than guessing a dialect.
+    if any(char == "\\" or (char not in "\t\n" and not 32 <= ord(char) <= 126) for char in text):
+        return False
+    statements = []
+    for line in text.split("\n"):
+        plain, index = "", 0
+        while index < len(line):
+            char = line[index]
+            if char == ";":
+                break
+            if char in "\"'" and not (char == "'" and re.search(r"(?i)(?:^|[^A-Za-z0-9_])AF$", plain)):
+                delimiter = char
+                index += 1
+                while index < len(line):
+                    if line[index] == "\\" or not 32 <= ord(line[index]) <= 126:
+                        return False
+                    if line[index] == delimiter:
+                        index += 1
+                        if index < len(line) and line[index] == delimiter:
+                            index += 1
+                            continue
+                        break
+                    index += 1
+                else:
+                    return False
+                plain += "@quoted@"
+                continue
+            if char == "\\" or (char != "\t" and not 32 <= ord(char) <= 126):
+                return False
+            plain += char
+            index += 1
+        if plain.strip():
+            statements.append(plain)
+    if len(statements) < 5 or not re.fullmatch(r"ORG[ \t]+100H", statements[0].strip(), re.I):
+        return False
+    footer = [line.strip().upper() for line in statements[-4:]]
+    if (footer[0] != "TOP:" or not re.fullmatch(r"WS[ \t]+EQU[ \t]+TOP\+128", footer[1])
+            or not re.fullmatch(r"LOMEM[ \t]+EQU[ \t]+WS\+[0-9]+", footer[2]) or footer[3] != "END"):
+        return False
+    for statement in statements[1:-4]:
+        text = statement.strip()
+        label = None
+        match = re.match(r"(" + identifier + r")[ \t]*:(.*)$", text)
+        if match:
+            label, text = match[1], match[2].strip()
+        elif not statement.startswith((" ", "\t")):
+            definition = re.fullmatch(r"(" + identifier + r")[ \t]+((?:EQU|SET)[ \t]+.+)", text, re.I)
+            if not definition:
+                return False
+            label, text = definition[1], definition[2]
+        if label is not None and (not re.fullmatch(identifier, label) or label.upper() in reserved):
+            return False
+        if not text:
+            continue
+        if ":" in text:
+            return False
+        parts = text.split(None, 1)
+        operation, operands = parts[0].upper(), parts[1].strip() if len(parts) == 2 else ""
+        if operation in ("EQU", "SET") and label is not None:
+            if not operands:
+                return False
+        elif operation in ("ELSE", "ENDIF"):
+            if operands:
+                return False
+        elif operation in {"DB", "DEFB", "DEFM", "DW", "DEFW", "DWORD", "ASSERT", "TITLE", "IF"}:
+            if not operands:
+                return False
+        elif operation not in instructions:
+            # Even a positive literal DS can wrap zmac's 16-bit PC without
+            # emitting skipped bytes. Only initialized emission is proved.
+            return False
+    return True
+
+
+def canonical_zmac_cpm_image(data, assembly, top, tpa_end=0xe400):
+    """Validate the complete raw image before removing a proven dead suffix."""
+    validate_cpm(data, assembly, tpa_end, expected_top=top)
+    return data[:top - 0x100] if canonical_cpm_source(assembly) else data
 
 
 def validate_mz(data):
@@ -287,9 +393,9 @@ def main(argv=None):
                     # from the assembler's exit status alone.
                     sys.stderr.write(zmac.stderr)
                     raise RuntimeError(f"zmac exited with status {zmac.returncode}")
-                validate_cpm(image.read_bytes(), assembly.read_text(), args.tpa_end,
-                             parse_top(zmac.stdout))
-                image.replace(binary)
+                canonical = canonical_zmac_cpm_image(image.read_bytes(), assembly.read_bytes().decode("utf-8"),
+                                                     parse_top(zmac.stdout), args.tpa_end)
+                binary.write_bytes(canonical)
             (assembly if args.emit == "asm" else binary).replace(output)
         return 0
     except (OSError, RuntimeError, ValueError) as error:

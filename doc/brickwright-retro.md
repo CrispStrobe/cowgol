@@ -81,6 +81,21 @@ checked together before publication. Truncation before `TOP` is rejected even
 when the first three startup bytes survive. The layout also leaves eight
 bytes for allocator bookkeeping.
 
+Zmac can retain bytes emitted by an earlier assembly pass beyond the final
+`TOP`. The native compiler driver and reusable WASM compiler API remove that
+suffix only after validating the complete raw image and proving that the
+source uses the generated monotonic COM layout: a single initial `ORG 100h`,
+recognized instructions and initialized data, ordinary labels/equates, and
+the exact final `TOP`/stack/workspace declarations. The published prefix is
+unchanged through `TOP`. Unknown syntax retains the complete validated raw
+image, including macros, includes, address remapping, implicit labels,
+`DS`/`DEFS`, and unrecognized source controls. Even a positive reservation
+count can wrap an assembler's address counter without emitting bytes, so it
+cannot establish this proof. Intentional high-address data is preserved.
+Standalone assembler output, DOS and BIOS routes are unaffected. Qualification
+keeps direct zmac raw output separately: a canonical COM comparison does not
+claim that an earlier-pass raw suffix was byte-identical.
+
 The default upper bound for that static layout is **`0xe400`**, the CCP load
 address of the pinned Brickwright CP/M system. For a smaller system, supply its
 corresponding bound, for example `--tpa-end 0xc400`. Values from `0x200` through

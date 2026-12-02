@@ -67,6 +67,7 @@ includes base opcodes, CB/ED groups, DD/FD indexing and indexed CB operations.
 | Area | Accepted forms and restrictions |
 | --- | --- |
 | Loads | Byte/pair immediates, register moves, `(HL)`, `(BC)`, `(DE)`, absolute memory, IX/IY offsets, SP transfers and I/R transfers with A. |
+| Intel load aliases | `MVI r,n` for B/C/D/E/H/L/A and `MVI M,n` for `(HL)`; `STA address` stores A at an absolute address. These retain the corresponding byte/address ranges. |
 | Arithmetic | Byte accumulator forms, ADD HL/IX/IY pairs, ADC/SBC HL pairs, increments/decrements, shifts/rotates and bit operations. Invalid pair or mixed-index combinations fail. |
 | Control flow | JP/CALL/RET conditions, JP indirect through HL/IX/IY, JR and NZ/Z/NC/C conditions, short DJNZ, RST, RETI and RETN. |
 | Stack/exchange | BC/DE/HL/AF/IX/IY pushes/pops; EX DE,HL; EX AF,AF'; EX (SP),HL/IX/IY and EXX. Cowgol-emitted B/D/H stack aliases mean BC/DE/HL only in PUSH/POP. |
@@ -90,8 +91,13 @@ JR starts short and promotes to the equivalent JP when its signed displacement
 from the instruction end cannot fit. A promotion is retained by source
 position, independent of changing addresses or conditional-assembly choices.
 Forward and cascading promotions participate in the bounded fixed-point
-passes. Successful assembly must converge before any binary/listing output is
-opened; nonconvergent source fails after 32 passes.
+passes. Ordinary passes emit only previously committed branch widths. Once
+that layout is unchanged, a separate scan discovers new promotions while still
+emitting the same widths; those promotions take effect in the following pass.
+This keeps forward targets, current addresses and expression terms in one
+consistent layout, including large batches of earlier branch promotions.
+Successful assembly must converge before any binary/listing output is opened;
+nonconvergent source fails after 32 passes, including promotion scans.
 
 A separate dry validation pass checks final operand ranges after convergence.
 Provisional forward values cannot prematurely reject an otherwise valid
@@ -130,10 +136,20 @@ division preserve this domain and reject overflow or division by zero.
 Bitwise operators use unsigned 32-bit words. Shift counts are 0..31; shifts
 operate on those words, with left-shift bits beyond bit 31 discarded. Unary
 operators, parentheses, `$`, forward labels and converging equates are supported.
+Case-insensitive identifiers may begin with a letter or underscore and continue
+with letters, digits or underscores, including compiler-generated local labels.
 
-Directives are `ORG`, `EQU`, `SET`, `DB`/`DEFB`, `DW`/`DEFW`, `DWORD`,
-`DS`/`DEFS`, `IF`/`ELSE`/`ENDIF`, `TITLE` and `END`. Character/string data
-retain case, dollar signs and doubled-apostrophe escapes. CP/M byte 0x1a
+Directives are `ORG`, `EQU`, `SET`, `DB`/`DEFB`/`DEFM`, `DW`/`DEFW`, `DWORD`,
+`DS`/`DEFS`, `IF`/`ELSE`/`ENDIF`, `ASSERT`, `TITLE` and `END`. `ASSERT expression`
+requires a nonzero value; `ASSERT lhs == rhs` and `ASSERT lhs <= rhs` compare
+the full signed/unsigned expression domain. These forms emit no bytes and are
+checked after layout convergence, before output files are opened. Forward
+references are allowed; false assertions and undefined symbols fail. The
+comparison forms are specific to `ASSERT`, not general expression operators.
+Character/string data may use apostrophes or double quotes. They retain case,
+dollar signs and the other quote character; doubling the delimiter emits one
+literal delimiter. The byte-data aliases share the same range and comma-separated
+data rules. CP/M byte 0x1a
 terminates the stream even within its final physical line. Missing symbols,
 duplicate immutable definitions, malformed conditionals and late-pass errors
 remain failures. The 16-bit image bounds cannot wrap silently.
@@ -155,7 +171,8 @@ COWASMZ80="$PWD/bin/cowasm-for-z80-with-nncgen" \
 ```
 
 The native qualification runner compiles every unchanged fixture named by
-`tests/build.py`, plus the public unsigned-DWORD and long/indexed contexts.
+`tests/build.py`, plus the public unsigned-DWORD, long/indexed and Intel-load-alias
+contexts.
 It assembles the same text with the pilot and explicit zmac reference,
 requires byte equality and independently checked layout, then executes both
 images with exact `.good` output and successful termination. BIOS comparison
