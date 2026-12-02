@@ -45,9 +45,14 @@ are intentionally different: DJLINK used a 512-byte header and a smaller
 minimum allocation. Reserving the full near-data arena avoids permitting a
 low-memory DOS load that the existing allocator cannot safely use.
 
-Custom segment/group arrangements, extra segment-valued relocations, or NASM
-preprocessor directives in inline assembly are outside this bounded producer's
-contract and fail with a diagnostic. The explicit OMF reference remains
+Uninitialized stack/BSS storage accepts labels and bounded literal `RESB`
+counts (decimal or `0x` hexadecimal); the driver independently sums these
+counts and checks them against the assembled metadata. This rejects integer
+expressions that NASM could wrap before emitting metadata, including `2^64`
+reservations. Custom segment/group arrangements, extra segment-valued
+relocations, NASM preprocessor directives or computed uninitialized storage
+in inline assembly are outside this bounded producer's contract and fail
+with a diagnostic. The explicit OMF reference remains
 available for such historical inputs. This increment does not implement a
 browser-hosted NASM/compiler package, general OMF linking, overlays or protected
 mode.
