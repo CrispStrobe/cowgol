@@ -126,6 +126,7 @@ def build_image(raw, workspace_bytes):
             or data_start != align16(stack_start + STACK_BYTES)):
         raise ValueError("DOS stack/data segment placement is inconsistent")
     if (bss_start != data_size or ws + workspace_bytes != lomem
+            or not bss_start <= ws <= lomem
             or lomem != bss_start + bss_size or lomem + 8 > 65536):
         raise ValueError("DOS data and static workspace exceed the 64 KiB near-data segment or have inconsistent bounds")
     if len(payload) != data_start + data_size:
@@ -200,12 +201,14 @@ def assemble(source, output, *, nasm="nasm", verbose=False):
         staged_source, raw_path, staged_output = (work / name for name in ("program.asm", "program.bin", "program.exe"))
         staged_source.write_bytes(converted)
         command = [str(nasm), "-f", "bin", "-w-zeroing", "-o", str(raw_path), str(staged_source)]
-        result = subprocess.run(command, capture_output=True, text=True, errors="replace")
+        result = subprocess.run(command, capture_output=True, text=True, errors="replace", timeout=60)
         if verbose or result.returncode:
             sys.stderr.write(result.stdout)
             sys.stderr.write(result.stderr)
         if result.returncode:
             raise RuntimeError(f"NASM exited with status {result.returncode}")
+        if raw_path.stat().st_size > 65536 + STACK_BYTES + 65528 + TRAILER.size:
+            raise ValueError("DOS assembled image exceeds the near-code/data segment capacity")
         image, metadata = build_image(raw_path.read_bytes(), workspace_bytes)
         if source.read_bytes() != original:
             raise ValueError("DOS assembly source changed during image production")
@@ -228,7 +231,7 @@ def main(argv=None):
     try:
         assemble(args.source, args.output, nasm=args.nasm, verbose=args.verbose)
         return 0
-    except (OSError, UnicodeError, RuntimeError, ValueError, struct.error) as error:
+    except (OSError, UnicodeError, RuntimeError, ValueError, struct.error, subprocess.TimeoutExpired) as error:
         print(f"cowgol DOS image: {error}", file=sys.stderr)
         return 1
 

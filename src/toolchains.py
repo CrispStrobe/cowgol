@@ -11,7 +11,6 @@ from build.c import cprogram
 from os.path import *
 from types import SimpleNamespace
 from build.tass64 import tass64
-from build.nasm import nasm
 import config
 
 
@@ -137,9 +136,15 @@ def buildzmac(self, name, srcs: Targets = None):
 
 @Rule
 def buildnasm(self, name, srcs: Targets = None):
-    from third_party.djlink.build import djlink
-    o = nasm(name=name + "/obj", srcs=srcs)
-    djlink(replaces=self, srcs=[o])
+    if len(srcs) != 1:
+        raise ValueError("DOS assembly requires exactly one source")
+    simplerule(
+        replaces=self,
+        ins=[srcs[0], "scripts/link-msdos.py"],
+        outs=["=" + self.localname + ".exe"],
+        commands=["$(PYTHON) $[ins[1]] $[ins[0]] -o $[outs[0]]"],
+        label="ASM-DOS-MZ",
+    )
 
 
 def testimpl(self, dep, command):

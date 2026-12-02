@@ -142,6 +142,28 @@ if ArgvNext() != nil then bw_print_text("unexpected argument"); end if;
                     self.assertEqual(output.read_bytes(), default)
                     self.assertEqual(self.execute(target, output), expected)
 
+    def test_dos_owned_image_matches_explicit_djlink_reference_behavior(self):
+        if "msdos" not in TARGETS:
+            return
+        subprocess.run(["make", "bin/djlink"], cwd=ROOT, check=True,
+                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        programs = [(PREFIX + 'bw_print_text("DOS image provider");', (), "", "DOS image provider\n"),
+                    ((ROOT / "tests/case-boundaries.test.cow").read_text(), (), "",
+                     (ROOT / "tests/case-boundaries.good").read_text()),
+                    (PREFIX + 'print_char(get_char()); print_nl();', (), "Q", "QQ\n"),
+                    (PREFIX + 'include "argv.coh"; ArgvInit(); loop var a := ArgvNext(); '
+                     'if a == nil then break; end if; bw_print_text(a); end loop;',
+                     ("ALPHA", "BETA"), "", "ALPHA\nBETA\n")]
+        for program, arguments, stdin, expected in programs:
+            with self.subTest(program=program[:60]):
+                owned, _ = self.compile("msdos", program)
+                owned_image = owned.read_bytes()
+                self.assertEqual(self.execute("msdos", owned, arguments=arguments, stdin=stdin), expected)
+                reference, _ = self.compile("msdos", program, "--dos-linker", "djlink")
+                self.assertEqual(self.execute("msdos", reference, arguments=arguments, stdin=stdin), expected)
+                RETRO.validate_mz(owned_image)
+                RETRO.validate_mz(reference.read_bytes())
+
     def test_brickwright_real_cpm_boot_load_and_warm_boot(self):
         for target in (target for target in TARGETS if target != "msdos"):
             with self.subTest(target=target):

@@ -24,6 +24,9 @@ ROOT = Path(__file__).resolve().parents[1]
 ASSEMBLER_SPEC = importlib.util.spec_from_file_location("cowgol_assemble_8080", ROOT / "scripts/assemble-8080.py")
 OWNED_ASSEMBLER = importlib.util.module_from_spec(ASSEMBLER_SPEC)
 ASSEMBLER_SPEC.loader.exec_module(OWNED_ASSEMBLER)
+DOS_SPEC = importlib.util.spec_from_file_location("cowgol_dos_image", ROOT / "scripts/link-msdos.py")
+DOS_IMAGE = importlib.util.module_from_spec(DOS_SPEC)
+DOS_SPEC.loader.exec_module(DOS_IMAGE)
 FRONTEND = "bin/cowfe-for-16bit-with-nncgen"
 OWNED_8080 = "bin/cowasm-for-8080-with-nncgen"
 OWNED_Z80 = "bin/cowasm-for-z80-with-nncgen"
@@ -59,15 +62,19 @@ def select_assembler(target, assembler=None):
     return selected
 
 
-def build_targets(target, assembler=None):
+def build_targets(target, assembler=None, dos_linker="owned"):
     profile = TARGETS[target]
     assembler = select_assembler(target, assembler)
-    return [FRONTEND,
-            f"bin/cowbe-for-{profile['backend']}-with-ncgen",
-            f"bin/cowlink-for-{profile['linker']}-with-ncgen",
-            f"rt/{profile['runtime']}/+cowgolcoo",
-            "bin/djlink" if target == "msdos" else
-            OWNED_ASSEMBLERS[assembler][0] if assembler in OWNED_ASSEMBLERS else "bin/zmac"]
+    targets = [FRONTEND,
+               f"bin/cowbe-for-{profile['backend']}-with-ncgen",
+               f"bin/cowlink-for-{profile['linker']}-with-ncgen",
+               f"rt/{profile['runtime']}/+cowgolcoo"]
+    if target == "msdos":
+        if dos_linker == "djlink":
+            targets.append("bin/djlink")
+    else:
+        targets.append(OWNED_ASSEMBLERS[assembler][0] if assembler in OWNED_ASSEMBLERS else "bin/zmac")
+    return targets
 
 
 def parse_top(listing):
@@ -308,6 +315,8 @@ def parse_args(argv=None):
     parser.add_argument("--tpa-end", type=lambda value: int(value, 0), default=0xe400,
                         help="CP/M static transient-area upper bound (default: 0xe400)")
     parser.add_argument("--nasm", default=os.environ.get("NASM", "nasm"))
+    parser.add_argument("--dos-linker", choices=("owned", "djlink"), default="owned",
+                        help="DOS image producer (default: owned NASM binary/MZ driver; djlink is the explicit GPL OMF reference)")
     parser.add_argument("--assembler", choices=(*OWNED_ASSEMBLERS, "zmac"),
                         help="CP/M assembler (default: cowasm8080 for cpm8080, cowasmz80 for cpmz80; zmac is an explicit compatibility/reference route)")
     build = parser.add_mutually_exclusive_group()
@@ -323,6 +332,8 @@ def parse_args(argv=None):
         parser.error("source and --output are required unless --build-only is used")
     if not 0x200 <= args.tpa_end <= 0xff00:
         parser.error("--tpa-end must be in 0x200..0xff00")
+    if args.target != "msdos" and args.dos_linker != "owned":
+        parser.error("--dos-linker only applies to msdos")
     if args.target == "msdos" and args.tpa_end != 0xe400:
         parser.error("--tpa-end only applies to CP/M targets")
     if args.source and args.output and (args.source.resolve() == args.output.resolve() or
@@ -335,7 +346,7 @@ def main(argv=None):
     args = parse_args(argv)
     try:
         profile = TARGETS[args.target]
-        targets = build_targets(args.target, args.assembler)
+        targets = build_targets(args.target, args.assembler, args.dos_linker)
         if not args.no_build:
             run([os.environ.get("MAKE") or ("gmake" if shutil.which("gmake") else "make"), *targets], args.verbose, ROOT)
         if args.build_only:
@@ -358,7 +369,10 @@ def main(argv=None):
                     raise ValueError("Cowgol linker emitted no assembly")
                 assembly.replace(output)
                 return 0
-            if args.target == "msdos":
+            if args.target == "msdos" and args.dos_linker == "owned":
+                DOS_IMAGE.assemble(assembly, binary, nasm=args.nasm, verbose=args.verbose)
+                validate_mz(binary.read_bytes())
+            elif args.target == "msdos":
                 obj, mapfile = work / "program.obj", work / "program.map"
                 run([args.nasm, "-f", "obj", "-o", obj, assembly], args.verbose)
                 validate_omf(obj.read_bytes())

@@ -48,7 +48,7 @@ NATIVE_TARGETS = {
     "bbct": target("rt/bbct", TASS, TUBE),
     "bbctiny": target("rt/bbct", TASS, TUBE),
     "bbct6502": target("rt/bbct", TASS, TUBE),
-    "msdos": target("rt/msdos", inputs("NASM + djlink", ("third_party/djlink",), ("nasm",)),
+    "msdos": target("rt/msdos", inputs("NASM + owned MZ image driver", ("scripts/link-msdos.py",), ("nasm",)),
                      inputs("emu2", ("third_party/emu2",))),
     "ataritos": target("rt/ataritos", inputs("GNU MiNT assembler/linker",
                           commands=("m68k-atari-mint-as", "m68k-atari-mint-ld")),

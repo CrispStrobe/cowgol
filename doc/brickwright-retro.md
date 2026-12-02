@@ -28,9 +28,9 @@ make brickwright/cpm8080 brickwright/cpmz80 brickwright/msdos
 ```
 
 The repository builds the owned `cowasm8080` and `cowasmz80` assemblers for
-8080 and Z80 CP/M, DJLINK for DOS, and the explicitly requested execution
-emulators. NASM is the external DOS assembler. The command builds only the
-selected native compiler chain.
+8080 and Z80 CP/M and uses the original DOS MZ image driver with external
+NASM. DJLINK and the execution emulators are explicit reference tools. The
+command builds only the selected native compiler chain.
 
 For a custom source:
 
@@ -52,8 +52,9 @@ built. `--assembler zmac` explicitly selects the previous assembler for
 comparison or legacy inline assembly on either CP/M target.
 `--assembler cowasm8080` is valid only for `cpm8080`, and
 `--assembler cowasmz80` only for `cpmz80`; assembler options do not apply to
-DOS. No failed assembly
-is silently retried through another assembler. `--nasm` or the `NASM`
+DOS. `--dos-linker djlink` explicitly selects the previous GPL NASM/OMF
+reference linker; the default `--dos-linker owned` uses the original MZ
+producer. No failed assembly is silently retried through another assembler. `--nasm` or the `NASM`
 environment variable selects an alternate NASM executable. Compilation, assembly and image-validation failures leave an
 existing output file unchanged.
 
@@ -132,20 +133,21 @@ and the ROM provenance remains in that repository's `roms/cpm/PROVENANCE`.
 
 ## DOS memory and operating-system contract
 
-`msdos` emits an **8086 real-mode MZ executable**, assembled as NASM OMF and
-linked with the repository's DJLINK. This is a DOS application, not a boot
-sector or freestanding firmware. It needs a DOS environment that provides the
-runtime's `INT 21h` services.
+`msdos` emits an **8086 real-mode MZ executable** through NASM binary
+sections and the original [checked MZ image driver](msdos-image.md). This is a
+DOS application requiring the runtime's `INT 21h` services.
 
-The native backend uses 16-bit near data pointers, separate code/data segments
-and a 128-byte machine stack. The driver checks the MZ signature and declared
-file size, header length, entry address, minimum/maximum allocation, stack
-address and relocation table. Every relocation must refer to bytes in the
-loaded image. Oversized segments that cause NASM to emit 32-bit OMF records are
-rejected before DJLINK. The DJLINK map must contain the expected code/data/BSS/stack
-segments, code must fit one 64 KiB segment, and the near-data group plus eight
-bookkeeping bytes must fit 64 KiB. The stack in the MZ header must agree with
-the actual linker map. DOS overlays are not supported by this path.
+The backend retains 16-bit near data pointers, separate code/data segments
+and a 128-byte machine stack before the data segment. The driver validates
+section bounds, uninitialized workspace, exact file/header sizes, startup
+DS relocation, CS:IP/SS:SP and allocation. It reserves the complete 64 KiB
+near-data address space that the existing runtime allocator assumes. Code
+must fit 64 KiB and data/BSS plus eight bookkeeping bytes must fit 64 KiB.
+Unsupported custom segments or additional segment relocations fail explicitly.
+
+The optional `--dos-linker djlink` comparison route retains NASM OMF checks,
+linker-map validation and the earlier producer. Production does not require
+or automatically invoke that GPL linker. DOS overlays are unsupported.
 
 Console and command-tail handling use the inherited DOS runtime. Newlines use
 CRLF, `Exit()` returns DOS status 0, and `ExitWithError()` returns status 1.
