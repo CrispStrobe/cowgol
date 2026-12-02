@@ -17,6 +17,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const read = async url => new Uint8Array(await readFile(new URL(url)));
 const environment = await loadEnvironment({
   bundleUrl: pathToFileURL(resolve(bundle) + sep).href,
+  packageVariant: 'reference',
   boardUrl: pathToFileURL(resolve(board) + sep).href,
   manifestUrl: pathToFileURL(resolve(manifest)).href,
 }, read);
