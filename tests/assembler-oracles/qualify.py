@@ -65,6 +65,9 @@ def checked_child(root: Path, relative: str) -> Path:
     path = Path(relative)
     if path.is_absolute() or any(p in (".", "..") for p in path.parts):
         raise ValueError(f"unsafe payload path: {relative}")
+    # Resolve the selected root as well as the child: macOS temporary paths
+    # may traverse /var -> /private/var. Payload links remain checked below.
+    root = root.resolve(strict=True)
     result = root / path
     if result.is_symlink() or not result.is_file() or root not in result.resolve().parents:
         raise ValueError(f"missing or unsafe payload: {relative}")
@@ -172,6 +175,18 @@ def run_command(command: list[str], work: Path, timeout: float = 10,
                     os.killpg(process.pid, signal.SIGKILL)
                 except ProcessLookupError:
                     pass
+                except PermissionError:
+                    # Darwin can deny a group signal when only a zombie is
+                    # left. Reap an exited child, then require the group to be
+                    # gone. Probe without delivering a signal to a reused ID.
+                    if process.poll() is None:
+                        raise
+                    try:
+                        os.killpg(process.pid, 0)
+                    except ProcessLookupError:
+                        pass
+                    else:
+                        raise
                 process.wait(timeout=5)
                 break
             time.sleep(0.01)
