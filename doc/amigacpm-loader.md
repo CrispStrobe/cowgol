@@ -85,10 +85,14 @@ success, the independently constructed expected memory image must match
 every guest byte. Allocation failure is injected only in the probe.
 
 The gate covers 51 rejected malformed/truncated/overflow images, one failed
-allocation and eight valid executions, grouped into eight test methods.
+allocation, one failed seek through a real nonseekable FIFO and eleven valid
+executions, grouped into nine test methods. Valid boundary cases include
+two-byte text, odd region lengths and text alone filling the available RAM.
 Every malformed image is also passed to the actual host, where it must fail
 with status 1, the intended diagnostic and no guest output. Signal exits or
-timeouts are failures. Fixture hashes, source hashes, tool versions, complete
+timeouts are failures. The FIFO is also checked through both the probe and
+actual host, with unchanged guest RAM and the exact seek-failure diagnostic.
+Fixture hashes, source hashes, tool versions, complete
 command logs, binary identities and per-case outcomes are saved under
 `.obj/amigacpm-loader-test/`.
 

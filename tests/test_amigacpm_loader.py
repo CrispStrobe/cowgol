@@ -8,6 +8,7 @@ guest RAM untouched. Valid images also execute through the real 68000 host.
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import struct
@@ -246,6 +247,39 @@ class AmigaLoaderTests(unittest.TestCase):
         self.receipt["checks"]["allocation-failure"] = {"passed": True,
                                                         "rejectedBeforeGuestWrites": True}
 
+    def test_nonseekable_input_never_changes_ram(self):
+        name = "nonseekable-input"
+        path = self.work / (name + ".fifo")
+        snapshot = self.work / (name + ".ram")
+        os.mkfifo(path)
+        reader = writer = None
+        try:
+            # Keep both ends open without writing. Separate nonblocking opens
+            # avoid FIFO O_RDWR behavior, which POSIX leaves unspecified, and
+            # let the real hosts open the input without a helper process.
+            reader = os.open(path, os.O_RDONLY | os.O_NONBLOCK)
+            writer = os.open(path, os.O_WRONLY | os.O_NONBLOCK)
+            probe = self.command(name + "-probe", [self.probe, path, snapshot], self.work,
+                                 expected=1, timeout=10)
+            self.assertEqual(probe.stdout, b"RAM_UNCHANGED\n")
+            self.assertEqual(probe.stderr, b"couldn't seek to CP/M-68k header\n")
+            self.assertFalse(snapshot.exists())
+            host = self.command(name + "-host", [self.host, path], self.work,
+                                expected=1, timeout=10)
+            self.assertEqual(host.stdout, b"")
+            self.assertEqual(host.stderr, probe.stderr)
+            self.receipt["checks"][name] = {
+                "passed": True, "inputKind": "nonseekable-fifo",
+                "rejectedBeforeGuestWrites": True, "hostExitStatus": 1,
+                "diagnostic": "couldn't seek to CP/M-68k header",
+            }
+        finally:
+            if writer is not None:
+                os.close(writer)
+            if reader is not None:
+                os.close(reader)
+            path.unlink()
+
     def test_valid_console_data_and_bss_execute(self):
         # MOVEQ #76,D1; MOVEQ #2,D0; TRAP #2; then BDOS system reset.
         console = words(0x724c, 0x7002, 0x4e42, 0x7000, 0x4e42)
@@ -261,7 +295,13 @@ class AmigaLoaderTests(unittest.TestCase):
 
     def test_exact_ram_boundaries_and_empty_optional_segments(self):
         text = words(0x7000, 0x4e42)
+        # A fresh host starts with D0 zero, so this one-word instruction
+        # performs BDOS system reset without any additional text or data.
+        minimal_text = words(0x4e42)
+        self.accept("minimal-two-byte-text", minimal_text)
+        self.accept("odd-text-data", minimal_text + b"\xff", b"Q", bss=1)
         self.accept("no-data-or-bss", text)
+        self.accept("exact-text-boundary", text + b"\0" * (CAPACITY - len(text)))
         self.accept("exact-text-data-boundary", text, b"\0" * (CAPACITY - len(text)))
         self.accept("exact-bss-boundary", text, bss=CAPACITY - len(text))
         # Text/data/BSS additions reach the boundary together, without rounding.
