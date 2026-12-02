@@ -63,7 +63,8 @@ def arguments(argv=None):
     parser.add_argument("--emxx", default=os.environ.get("EMXX"),
                         help="Emscripten C++ linker (default: em++ beside emcc)")
     parser.add_argument("--emscripten-root", type=Path)
-    parser.add_argument("--make", default=os.environ.get("MAKE", "make"))
+    parser.add_argument("--make", default=os.environ.get("MAKE"),
+                        help="explicit legacy Make driver; default uses Python/Ninja")
     parser.add_argument("--jobs", type=int, default=2)
     parser.add_argument("--memory-size", type=lambda v: int(v, 0), default=64 * 1024 * 1024)
     parser.add_argument("--stack-size", type=lambda v: int(v, 0), default=1024 * 1024)
@@ -74,7 +75,7 @@ def arguments(argv=None):
     if args.output_dir is None:
         args.output_dir = ROOT / ("dist/cpm-wasm-reference" if args.include_zmac_reference else "dist/cpm-wasm-tools")
     for name in ("emcc", "make"):
-        if not shlex.split(getattr(args, name)):
+        if getattr(args, name) is not None and not shlex.split(getattr(args, name)):
             parser.error(f"--{name} must name a command")
     if args.emxx is not None and not shlex.split(args.emxx):
         parser.error("--emxx must name a command")
@@ -193,7 +194,11 @@ def main(argv=None):
             copied = [record(source / item["path"], item["path"]) for item in initial]
             if copied != initial:
                 raise ValueError("source changed while taking the compiler input snapshot")
-            run(shlex.split(args.make) + [f"NINJAFLAGS=-j{args.jobs}",
+            # Resolve the original-source frontend inside the copied snapshot,
+            # so compilation cannot read the live checkout behind the snapshot.
+            build_command = (shlex.split(args.make) if args.make is not None else
+                             [sys.executable, str(source / "scripts/build-native.py")])
+            run(build_command + [f"NINJAFLAGS=-j{args.jobs}",
                 f"COWGOL_INCLUDE_ZMAC_REFERENCE={int(args.include_zmac_reference)}",
                 "cpm-package-inputs"], cwd=source, verbose=args.verbose)
             inputs = work / "inputs"

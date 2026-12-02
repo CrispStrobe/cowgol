@@ -35,6 +35,21 @@ AVR_PROFILES = {
 }
 
 
+def default_host_cc():
+    """The normal native C route; legacy/system compilers remain explicit."""
+    return shlex.join([sys.executable, str(ROOT / "scripts/host-cc.py")])
+
+
+def native_build_command(legacy_make=None):
+    selected = legacy_make if legacy_make is not None else os.environ.get("MAKE")
+    if selected is not None:
+        words = shlex.split(selected)
+        if not words:
+            raise ValueError("explicit legacy make command must not be empty")
+        return words
+    return [sys.executable, str(ROOT / "scripts/build-native.py")]
+
+
 def same_path(first, second):
     """Compare names, symlinks and existing hardlinks without creating files."""
     return (first.resolve() == second.resolve() or
@@ -101,6 +116,12 @@ def build_bootstrap(build_dir, compiler, verbose=False):
         digest = hashlib.sha256()
         for item in (source, ROOT / "rt/cgen/cowgol.h"):
             digest.update(item.read_bytes())
+        if compiler == shlex.split(default_host_cc()):
+            digest.update((ROOT / "scripts/host-cc.py").read_bytes())
+            # A different musl/LLVM installation must not reuse a compiler
+            # produced by a previous provider with the same command spelling.
+            described = subprocess.run(compiler + ["--describe"], capture_output=True, check=True)
+            digest.update(described.stdout)
         digest.update(json.dumps(compiler + C_FLAGS).encode())
         signature = digest.hexdigest()
         if not binary.is_file() or not stamp.is_file() or stamp.read_text() != signature:
@@ -165,7 +186,7 @@ def parse_args(argv=None):
     parser.add_argument("--emit", choices=("c", "native"), default="native")
     parser.add_argument("--bootstrap-only", action="store_true", help="build/cache the three compiler tools")
     parser.add_argument("--build-dir", type=Path, default=ROOT / ".obj/brickwright")
-    parser.add_argument("--bootstrap-cc", default=os.environ.get("HOSTCC", "cc"))
+    parser.add_argument("--bootstrap-cc", default=os.environ.get("HOSTCC", default_host_cc()))
     parser.add_argument("--cc", default=None, help="C compiler (AVR profiles default to avr-gcc when available)")
     parser.add_argument("-I", "--include", action="append", type=Path, default=[])
     parser.add_argument("--host-source", action="append", type=Path, default=[])
@@ -185,7 +206,7 @@ def parse_args(argv=None):
         elif args.profile in AVR_PROFILES and shutil.which("avr-gcc"):
             args.cc = "avr-gcc"
         else:
-            args.cc = "cc"
+            args.cc = default_host_cc()
     if args.profile == "embedded-console":
         args.with_brickwright = True
         args.no_posix = True
