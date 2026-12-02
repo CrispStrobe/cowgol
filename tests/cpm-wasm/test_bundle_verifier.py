@@ -78,6 +78,29 @@ class PackageSourceTests(unittest.TestCase):
         self.update_record(self.manifest["files"], "sources.tar.gz", path.read_bytes())
         self.save_manifest()
 
+    def test_valid_package_cannot_pass_the_other_distribution_gate(self):
+        expected = "production" if self.manifest["packageVariant"] == "reference" else "reference"
+        with self.assertRaisesRegex(ValueError, "package variant differs from the requested distribution"):
+            VERIFY.verify(self.bundle, allow_dirty=True, expected_variant=expected)
+
+    def test_variant_cannot_be_relabelled_without_changing_the_actual_package(self):
+        self.manifest["packageVariant"] = "reference" if self.manifest["packageVariant"] == "production" else "production"
+        self.save_manifest()
+        with self.assertRaisesRegex(ValueError, "wrong tool chain"):
+            VERIFY.verify(self.bundle, allow_dirty=True)
+
+    def test_reference_binary_cannot_be_smuggled_into_production(self):
+        if self.manifest["packageVariant"] == "reference":
+            self.assertIn("zmac.wasm", {item["path"] for item in self.manifest["files"]})
+            return
+        payload = b"\0asm\x01\0\0\0"
+        (self.bundle / "zmac.wasm").write_bytes(payload)
+        self.manifest["files"].append({"path": "zmac.wasm", "size": len(payload),
+                                       "sha256": hashlib.sha256(payload).hexdigest()})
+        self.save_manifest()
+        with self.assertRaisesRegex(ValueError, "incomplete or unexpected payload file set"):
+            VERIFY.verify(self.bundle, allow_dirty=True)
+
     def test_changed_generated_c_rejects_even_with_resigned_archive(self):
         self.edit_archive(lambda entries: entries.__setitem__(
             "cowgol-cpm-wasm-inputs/cowbe-z80.c", b"int main(void) { return 0; }\n"))
@@ -149,7 +172,7 @@ class PackageSourceTests(unittest.TestCase):
     def test_notice_cannot_be_omitted_even_after_shortening_both_manifests(self):
         # Removing the bytes and their records is different from accidental
         # corruption: the required-file contract must still reject the bundle.
-        for notice in ("COPYING.zmac", "NOTICE.zmac", "COPYING.zmac-CC0", "COPYING.bison"):
+        for notice in VERIFY.COMPONENTS.package_contract(self.manifest["packageVariant"])["sourceNotices"]:
             with self.subTest(notice=notice):
                 original_manifest = json.loads((self.original / "manifest.json").read_text())
                 self.manifest = original_manifest
@@ -164,7 +187,7 @@ class PackageSourceTests(unittest.TestCase):
                 shutil.copyfile(self.original / notice, self.bundle / notice)
 
     def test_prepared_notice_is_required_even_when_binary_package_keeps_it(self):
-        notice = "NOTICE.zmac"
+        notice = "NOTICE.zmac" if self.manifest["packageVariant"] == "reference" else "COPYING.brickwright"
         self.manifest["generatedInputs"] = [item for item in self.manifest["generatedInputs"]
                                              if item["path"] != notice]
         self.edit_archive(lambda entries: entries.pop("cowgol-cpm-wasm-inputs/" + notice))
@@ -172,15 +195,16 @@ class PackageSourceTests(unittest.TestCase):
             VERIFY.verify(self.bundle, allow_dirty=True)
 
     def test_notice_must_match_its_prepared_copy_after_resigning_payload(self):
-        path = self.bundle / "NOTICE.zmac"
+        notice = "NOTICE.zmac" if self.manifest["packageVariant"] == "reference" else "COPYING.brickwright"
+        path = self.bundle / notice
         path.write_text("Replacement notice that omits the original evidence.\n")
         self.update_record(self.manifest["files"], path.name, path.read_bytes())
         self.save_manifest()
-        with self.assertRaisesRegex(ValueError, "prepared source differs from packaged payload: NOTICE.zmac"):
+        with self.assertRaisesRegex(ValueError, "prepared source differs from packaged payload: " + notice):
             VERIFY.verify(self.bundle, allow_dirty=True)
 
     def test_notice_cannot_be_replaced_in_both_copies_after_resigning_all_hashes(self):
-        for notice in ("COPYING.zmac", "NOTICE.zmac", "COPYING.zmac-CC0", "COPYING.bison"):
+        for notice in VERIFY.COMPONENTS.package_contract(self.manifest["packageVariant"])["sourceNotices"]:
             with self.subTest(notice=notice):
                 self.manifest = json.loads((self.original / "manifest.json").read_text())
                 altered = b"Replacement notice that erases the original grant and evidence.\n"
@@ -258,6 +282,11 @@ class PackageSourceTests(unittest.TestCase):
                 shutil.copyfile(self.original / notice, self.bundle / notice)
 
     def test_generated_parser_cannot_drop_its_exception_after_resigning(self):
+        if self.manifest["packageVariant"] == "production":
+            self.assertFalse(any(item["path"] in ("parser.c", "parser.h") for item in self.manifest["generatedInputs"]))
+            self.assertFalse(any(item["id"] in ("zmac", "bison-skeleton")
+                                 for item in self.manifest["componentManifest"]["components"]))
+            return
         for filename in ("parser.c", "parser.h"):
             with self.subTest(filename=filename):
                 self.manifest = json.loads((self.original / "manifest.json").read_text())

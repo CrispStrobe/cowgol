@@ -29,10 +29,10 @@ jobs:
       run: sudo add-apt-repository ppa:vriviere/ppa -y
     - name: apt
       run: sudo apt install -y moreutils lua5.1 libz80ex-dev flex libbsd-dev libreadline-dev bison binutils-arm-linux-gnueabihf binutils-i686-linux-gnu binutils-powerpc-linux-gnu binutils-m68k-atari-mint binutils-m68k-linux-gnu qemu-user gpp 64tass libfl-dev nasm
-    - name: make
+    - name: Build all native compilers and explicitly run reference regressions
       # Finish independent targets so a failure still reports every platform.
       # Ninja retains a failing exit status when any target fails.
-      run: make -j$(nproc) NINJA='ninja -k 0'
+      run: make full -j$(nproc) NINJA='ninja -k 0'
     - name: Verify owned Amiga CP/M image layout
       run: |
         python3 tests/test_amigacpm_image.py --compare-legacy -v

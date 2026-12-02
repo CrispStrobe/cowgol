@@ -26,8 +26,16 @@ def main():
     args = parser.parse_args()
     root = Path(__file__).resolve().parent
     config = json.loads((root / "build.json").read_text())
-    if config.get("schemaVersion") != 1:
+    if config.get("schemaVersion") != 1 or config.get("packageVariant") not in ("production", "reference"):
         parser.error("unsupported prepared compiler inputs")
+    owned = ["cowfe-16bit", "cowbe-z80", "cowbe-8080", "cowlink-ncpmz", "cowlink-ncpm", "cowasm-8080", "cowasm-z80"]
+    expected_tools = owned + (["zmac"] if config["packageVariant"] == "reference" else [])
+    if config.get("tools") != expected_tools:
+        parser.error("prepared tool set differs from selected package variant")
+    reference_files = {"zmac.c", "mio.c", "mio.h", "zi80dis.cpp", "zi80dis.h", "parser.c", "parser.h",
+                       "COPYING.zmac", "NOTICE.zmac", "COPYING.zmac-CC0", "COPYING.bison", "cowgol-cpm-reference.mjs"}
+    if config["packageVariant"] == "production" and reference_files & {path.name for path in root.iterdir()}:
+        parser.error("production inputs contain optional reference files")
     output = args.output_dir.resolve()
     if output.exists() and (not output.is_dir() or any(output.iterdir())):
         parser.error("--output-dir must be a new or empty directory")
@@ -67,7 +75,7 @@ def main():
             if (output / f"{tool}.wasm").read_bytes()[:8] != b"\0asm\x01\0\0\0":
                 raise ValueError(f"{tool} did not produce a WebAssembly module")
         for path in root.iterdir():
-            if path.name.startswith("COPYING") or path.name in ("NOTICE.zmac", "runtime.json", "cowgol-cpm.mjs", "board-host.mjs"):
+            if path.name.startswith("COPYING") or path.name in ("NOTICE.zmac", "runtime.json", "cowgol-cpm.mjs", "board-host.mjs", "cowgol-cpm-reference.mjs"):
                 shutil.copy2(path, output / path.name)
         return 0
     except (OSError, RuntimeError, ValueError) as error:

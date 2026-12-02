@@ -34,7 +34,8 @@ class SelectedBuildTests(unittest.TestCase):
         cls.work.mkdir(parents=True)
         cls.paths = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode().split("\0")
         cls.environment = dict(os.environ)
-        for name in ("COWGOL_BUILD_PROFILE", "COWGOL_BUILD_TARGETS", "COWGOL_CHECK_TARGETS"):
+        for name in ("COWGOL_BUILD_PROFILE", "COWGOL_BUILD_TARGETS", "COWGOL_CHECK_TARGETS",
+                     "COWGOL_INCLUDE_ZMAC_REFERENCE"):
             cls.environment.pop(name, None)
         cls.summary = {"schemaVersion": 1,
                        "sourceCommit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
@@ -117,7 +118,7 @@ class SelectedBuildTests(unittest.TestCase):
         result = subprocess.run([sys.executable, "-c", "import config"], cwd=ROOT, env=environment,
                                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=10)
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn("requires NASM + djlink command nasm", result.stdout)
+        self.assertIn("requires NASM + owned MZ image driver command nasm", result.stdout)
         (self.work / "missing-selected-command.log").write_text(result.stdout)
         self.summary["checks"]["declarations"] = {
             "passed": True, "nativeProfiles": sorted(expected), "missingSelectedCommandRejected": True,
@@ -191,6 +192,55 @@ class SelectedBuildTests(unittest.TestCase):
             "referenceBiosWithoutZmac": True,
         }
 
+    def test_cpm_package_inputs_exclude_references_and_match_native_stages(self):
+        source, omitted = self.prepare("cpm-package")
+        stages = ("cowfe-for-16bit-with-nncgen", "cowbe-for-8080-with-ncgen",
+                  "cowbe-for-z80-with-ncgen", "cowlink-for-ncpm-with-ncgen",
+                  "cowlink-for-ncpmz-with-ncgen", "cowasm-for-8080-with-nncgen",
+                  "cowasm-for-z80-with-nncgen")
+        runtime_paths = tuple(f".obj/rt/{name}/+cowgolcoo/cowgol.coo" for name in ("cpm", "cpmz"))
+        inputs = tuple("bin/" + name for name in stages) + runtime_paths
+
+        def hashes():
+            result = {}
+            for name in inputs:
+                content = (source / name).read_bytes()
+                self.assertGreater(len(content), 0, name)
+                result[name] = hashlib.sha256(content).hexdigest()
+            return result
+
+        self.run_make(source, "cpm-package-inputs", "cpm-package-inputs")
+        package = hashes()
+        self.assert_graph_excludes(source, *omitted, "tests/_framework.coh")
+        self.assertFalse((source / "bin/zmac").exists())
+        self.run_make(source, "cpm-package-native-consumers", "target/ncpm", "target/ncpmz")
+        for name in ("ncpm", "ncpmz"):
+            self.artifacts(source, name, ".com")
+        self.assertEqual(hashes(), package)
+        self.run_make(source, "cpm-package-restored", "cpm-package-inputs")
+        self.assert_graph_excludes(source, *omitted, "tests/_framework.coh")
+        self.assertEqual(hashes(), package)
+
+        # A requested compatibility tool remains an explicit, real input.
+        self.run_make(source, "cpm-package-missing-zmac", "cpm-package-inputs",
+                      "COWGOL_INCLUDE_ZMAC_REFERENCE=1", failure="third_party/zmac")
+        self.assertEqual(hashes(), package)
+        shutil.copytree(ROOT / "third_party/zmac", source / "third_party/zmac")
+        self.run_make(source, "cpm-package-with-zmac", "cpm-package-inputs",
+                      "COWGOL_INCLUDE_ZMAC_REFERENCE=1")
+        self.assertTrue((source / "bin/zmac").is_file())
+        self.assertEqual(hashes(), package)
+        self.assert_graph_excludes(source, *(path for path in omitted if path != "third_party/zmac"),
+                                   "tests/_framework.coh")
+        self.summary["checks"]["cpmPackageInputs"] = {
+            "passed": True, "initiallyOmittedDirectories": list(omitted),
+            "inputSha256": package, "nativeExampleImages": 12,
+            "nativeStagesByteIdentical": True, "referenceOptInRequired": True,
+            "missingReferencePreservedProductionInputs": True,
+            "referenceToProductionInputsByteIdentical": True,
+            "scope": "native original-source inputs; final WASM compilation is a separate gate",
+        }
+
     def test_selected_c_host_honors_cc_with_no_gcc_command(self):
         source, omitted = self.prepare("host")
         commands = self.work / "host-commands"
@@ -259,8 +309,44 @@ class SelectedBuildTests(unittest.TestCase):
             "unknownMixedAndMissingFullProfilesRejected": True, "previousArtifactsPreserved": True,
         }
 
+    def test_fuzix_build_does_not_require_the_gpl_reference(self):
+        source, omitted = self.prepare("fuzix")
+        self.run_make(source, "fuzix-build", "target/fuzix6303")
+        images = self.artifacts(source, "fuzix6303", ".exe")
+        self.assert_graph_excludes(source, *omitted)
+        self.run_make(source, "fuzix-missing-reference", "check/fuzix6303",
+                      failure="requires fuzix6303emu source tools/fuzix6303emu")
+        self.assertEqual(self.artifacts(source, "fuzix6303", ".exe"), images)
+
+        # Supplying only the host is insufficient: its explicitly selected
+        # GPL CPU is a real reference prerequisite, never a production one.
+        shutil.copytree(ROOT / "tools/fuzix6303emu", source / "tools/fuzix6303emu")
+        self.run_make(source, "fuzix-missing-reference-cpu", "check/fuzix6303",
+                      failure="requires fuzix6303emu source third_party/rc2014emu")
+        self.assertEqual(self.artifacts(source, "fuzix6303", ".exe"), images)
+        shutil.copytree(ROOT / "third_party/rc2014emu", source / "third_party/rc2014emu")
+        log = self.run_make(source, "fuzix-reference-check", "check/fuzix6303")
+        self.assertEqual(log.count("] TEST tests/+tests/+tests-fuzix6303/"), 46)
+        self.assertEqual(self.artifacts(source, "fuzix6303", ".exe"), images)
+
+        # Returning to the build-only profile must also remove the reference
+        # from a previously materialised graph in this same checkout.
+        shutil.rmtree(source / "tools/fuzix6303emu")
+        shutil.rmtree(source / "third_party/rc2014emu")
+        self.run_make(source, "fuzix-production-restored", "target/fuzix6303")
+        self.assert_graph_excludes(source, *omitted)
+        self.assertEqual(self.artifacts(source, "fuzix6303", ".exe"), images)
+        self.summary["checks"]["fuzix"] = {
+            "passed": True, "initiallyOmittedDirectories": list(omitted),
+            "artifactSha256": images, "referenceFixtureExecutions": {"fuzix6303": 46},
+            "missingReferenceHostAndCpuRejected": True,
+            "previousArtifactsPreserved": True,
+            "referenceToProductionGraphRecovered": True,
+            "scope": "native image production; GPL CPU used only for explicit comparison",
+        }
+
     def test_dos_production_linker_is_separate_from_reference_executor(self):
-        source, omitted = self.prepare("dos", ("third_party/djlink",))
+        source, omitted = self.prepare("dos")
         self.run_make(source, "dos-build", "target/msdos")
         images = self.artifacts(source, "msdos", ".exe")
         self.assert_graph_excludes(source, *omitted)
@@ -269,13 +355,15 @@ class SelectedBuildTests(unittest.TestCase):
         log = self.run_make(source, "dos-check", "check/msdos")
         self.assertEqual(log.count("] TEST tests/+tests/+tests-msdos/"), 46)
         self.assertEqual(self.artifacts(source, "msdos", ".exe"), images)
-        shutil.rmtree(source / "third_party/djlink")
-        self.run_make(source, "dos-missing-linker", "target/msdos", failure="requires NASM + djlink source third_party/djlink")
+        (source / "scripts/link-msdos.py").unlink()
+        self.run_make(source, "dos-missing-linker", "target/msdos",
+                      failure="requires NASM + owned MZ image driver source scripts/link-msdos.py")
         self.assertEqual(self.artifacts(source, "msdos", ".exe"), images)
         self.summary["checks"]["dos"] = {
             "passed": True, "initiallyOmittedDirectories": list(omitted),
             "artifactSha256": images, "referenceFixtureExecutions": {"msdos": 46},
             "missingLinkerAndExecutorRejected": True, "previousArtifactsPreserved": True,
+            "productionBuiltWithoutDjlink": True,
         }
 
 

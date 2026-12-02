@@ -82,6 +82,7 @@ for (const name of tools) {
   await writeFile(path.join(temporary, name + '.mjs'),
     `import {factory} from './fake.mjs'; export default settings => factory('${name}', settings);\n`);
 }
+const {default: referenceFactory} = await import(pathToFileURL(path.join(temporary, 'zmac.mjs')));
 const { state, reset } = await import(pathToFileURL(path.join(temporary, 'fake.mjs')));
 const { compileCowgolCpm, CowgolCpmCompileError, CowgolCpmOutputLimitError } =
   await import(pathToFileURL(path.join(temporary, 'compiler-host.mjs')));
@@ -96,7 +97,8 @@ function runtime() {
     '/cowgol/rt/common.coh': base64('common'),
   } };
 }
-const compile = (source = 'A', options = {}) => compileCowgolCpm(source, { runtime: runtime(), ...options });
+const compile = (source = 'A', options = {}) => compileCowgolCpm(source, { runtime: runtime(),
+  ...(options.assembler === 'zmac' ? {referenceAssemblers: {zmac: referenceFactory}} : {}), ...options });
 const expectedStages = ['cowfe-16bit', 'cowbe-z80', 'cowlink-ncpmz', 'cowasm-z80'];
 const expected8080Stages = ['cowfe-16bit', 'cowbe-8080', 'cowlink-ncpm', 'cowasm-8080'];
 const pipelines = [['cpmz80', expectedStages], ['cpm8080', expected8080Stages]];
@@ -107,6 +109,50 @@ const metadata = (architecture = 'i8080') => ({schemaVersion: 1, architecture, o
   imageEnd: 260, imageSize: 4, initialSP: 388,
   symbols: {TOP: 260, WS: 388, LOMEM: 396}, stackBytes: 128, workspaceBytes: 8});
 const deferred = () => { let resolve, reject; const promise = new Promise((yes, no) => { resolve = yes; reject = no; }); return { promise, resolve, reject }; };
+
+test('normal module imports and compiles with optional reference modules physically absent', async () => {
+  const {mkdir} = await import('node:fs/promises');
+  const isolated = path.join(temporary, 'production-only');
+  await mkdir(isolated);
+  for (const name of ['compiler-host.mjs', 'fake.mjs', ...tools.filter(name => name !== 'zmac').map(name => name + '.mjs')]) {
+    await copyFile(path.join(temporary, name), path.join(isolated, name));
+  }
+  const production = await import(pathToFileURL(path.join(isolated, 'compiler-host.mjs')));
+  for (const target of ['cpm8080', 'cpmz80']) {
+    const result = await production.compileCowgolCpm('A', {target, runtime: runtime()});
+    assert.equal(result.assembler, assemblerFor(target));
+  }
+  await assert.rejects(production.compileCowgolCpm('A', {runtime: runtime(), assembler: 'zmac'}),
+    /zmac is an optional reference/);
+});
+
+test('reference provider is required, validated and captured before asynchronous loads', async () => {
+  await assert.rejects(compileCowgolCpm('A', {runtime: runtime(), assembler: 'zmac'}), /optional reference/);
+  for (const providers of [null, [], {zmac: 3}, {unknown: () => {}}]) {
+    await assert.rejects(compileCowgolCpm('A', {runtime: runtime(), referenceAssemblers: providers}), TypeError);
+  }
+  assert.equal(state.instances.length, 0);
+  const gate = deferred(), providers = {zmac: referenceFactory};
+  const pending = compileCowgolCpm('A', {runtime: runtime(), assembler: 'zmac', referenceAssemblers: providers,
+    loadWasm: () => gate.promise});
+  providers.zmac = () => { throw new Error('mutated provider'); };
+  gate.resolve(Uint8Array.of(0));
+  assert.equal((await pending).assembler, 'zmac');
+});
+
+test('optional reference entry preserves Promise errors and owned defaults', async () => {
+  await copyFile(path.join(temporary, 'compiler-host.mjs'), path.join(temporary, 'cowgol-cpm.mjs'));
+  await copyFile(new URL('../../rt/cpm-wasm/reference-host.mjs', import.meta.url),
+    path.join(temporary, 'cowgol-cpm-reference.mjs'));
+  const reference = await import(pathToFileURL(path.join(temporary, 'cowgol-cpm-reference.mjs')));
+  for (const options of [null, [], 0]) {
+    const pending = reference.compileCowgolCpm('A', options);
+    assert(pending instanceof Promise);
+    await assert.rejects(pending, TypeError);
+  }
+  assert.equal((await reference.compileCowgolCpm('A', {runtime: runtime()})).assembler, 'cowasmz80');
+  assert.equal((await reference.compileCowgolCpm('A', {runtime: runtime(), assembler: 'zmac'})).assembler, 'zmac');
+});
 
 test('both native target pipelines return owned COM bytes and validated memory', async () => {
   for (const [target, stages] of pipelines) {

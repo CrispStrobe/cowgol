@@ -3,7 +3,7 @@
 const encoder = new TextEncoder();
 const decoder = new TextDecoder('utf-8', {fatal: true});
 export const TOOL_NAMES = Object.freeze([
-  'cowfe-16bit', 'cowbe-z80', 'cowbe-8080', 'cowlink-ncpmz', 'cowlink-ncpm', 'cowasm-8080', 'cowasm-z80', 'zmac',
+  'cowfe-16bit', 'cowbe-z80', 'cowbe-8080', 'cowlink-ncpmz', 'cowlink-ncpm', 'cowasm-8080', 'cowasm-z80',
 ]);
 
 export function check(condition, message) {
@@ -36,7 +36,11 @@ export async function loadEnvironment(config, readBytes = fetchBytes) {
   const bundleManifestBytes = await readBytes(at('manifest.json', config.bundleUrl));
   const bundle = JSON.parse(decoder.decode(bundleManifestBytes));
   check(bundle.schemaVersion === 1 && bundle.target === 'cowgol-cpm-wasm-tools', 'wrong compiler package');
-  check(JSON.stringify(bundle.tools) === JSON.stringify(TOOL_NAMES), 'wrong compiler/assembler tool set');
+  check(['production', 'reference'].includes(bundle.packageVariant), 'unknown compiler package variant');
+  check(bundle.packageVariant === (config.packageVariant ?? 'production'), 'compiler package differs from requested production/reference variant');
+  const toolNames = bundle.packageVariant === 'reference' ? [...TOOL_NAMES, 'zmac'] : TOOL_NAMES;
+  const referenceAvailable = bundle.packageVariant === 'reference';
+  check(JSON.stringify(bundle.tools) === JSON.stringify(toolNames), 'wrong compiler/assembler tool set');
   check(manifest.nativeAssemblerSelection?.cpm8080 === 'zmac' &&
     manifest.nativeAssemblerSelection?.cpmz80 === 'zmac', 'native references must use the retained zmac assembler');
   check(bundle.sourceCommit === manifest.sourceCommit,
@@ -49,13 +53,14 @@ export async function loadEnvironment(config, readBytes = fetchBytes) {
     await checkBytes(bytes, {bytes: expected.size, sha256: expected.sha256}, `packaged ${name}`);
     return bytes;
   };
-  await Promise.all(['cowgol-cpm.mjs', 'board-host.mjs', ...TOOL_NAMES.map(name => `${name}.mjs`)]
+  await Promise.all(['cowgol-cpm.mjs', 'board-host.mjs', ...toolNames.map(name => `${name}.mjs`)]
     .map(readPayload));
+  if (referenceAvailable) await readPayload('cowgol-cpm-reference.mjs');
   for (const [name, expected] of Object.entries(manifest.board.files)) {
     await checkBytes(await readBytes(at(name, config.boardUrl)), expected, `bw-board ${name}`);
   }
   const [compiler, runner, machine, system, runtimeBytes, ccpBdos, bios, z80Assembler] = await Promise.all([
-    import(at('cowgol-cpm.mjs', config.bundleUrl)),
+    import(at(referenceAvailable ? 'cowgol-cpm-reference.mjs' : 'cowgol-cpm.mjs', config.bundleUrl)),
     import(at('board-host.mjs', config.bundleUrl)),
     import(at('src/z80-machine.js', config.boardUrl)),
     import(at('src/cpm-system.js', config.boardUrl)),
@@ -64,11 +69,13 @@ export async function loadEnvironment(config, readBytes = fetchBytes) {
     readBytes(at('roms/cpm/bios.bin', config.boardUrl)),
     import(at('cowasm-z80.mjs', config.bundleUrl)),
   ]);
-  const binaries = Object.fromEntries(await Promise.all(TOOL_NAMES.map(async name =>
+  const binaries = Object.fromEntries(await Promise.all(toolNames.map(async name =>
     [name, await readPayload(`${name}.wasm`)])));
   const runtime = JSON.parse(decoder.decode(runtimeBytes));
   return {
     manifest,
+    referenceAvailable,
+    packageVariant: bundle.packageVariant,
     manifestIdentity: {bytes: manifestBytes.length, sha256: await sha256(manifestBytes)},
     bundleIdentity: {bytes: bundleManifestBytes.length, sha256: await sha256(bundleManifestBytes),
       sourceCommit: bundle.sourceCommit, sourceDirty: bundle.sourceDirty},
@@ -373,7 +380,7 @@ export async function qualify(environment) {
       check(await sha256(encoder.encode(scenario.source)) === scenario.sourceSha256, 'source digest mismatch');
       const compiled = await compile(scenario.source, requestOptions(environment, scenario, target));
       results.push(await execute(environment, scenario, target, compiled));
-      if (scenario.id === 'disk-roundtrip' || scenario.id === 'z80-batch-relaxation') {
+      if (environment.referenceAvailable && (scenario.id === 'disk-roundtrip' || scenario.id === 'z80-batch-relaxation')) {
         const reference = await compile(scenario.source,
           {...requestOptions(environment, scenario, target), assembler: 'zmac'});
         check(reference.com.length === compiled.com.length &&

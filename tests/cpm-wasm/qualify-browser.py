@@ -53,9 +53,10 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
 
-PAGE = r"""async () => {
+PAGE = r"""async (packageVariant) => {
   const {loadEnvironment, qualify, check} = await import('/harness/qualification.mjs');
   const config = {
+    packageVariant,
     bundleUrl: new URL('/bundle/', location.origin).href,
     boardUrl: new URL('/board/', location.origin).href,
     manifestUrl: new URL('/fixtures/manifest.json', location.origin).href,
@@ -123,6 +124,7 @@ def main():
     parser.add_argument("--browser", choices=("chromium", "firefox", "webkit"), default="chromium")
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--executable")
+    parser.add_argument("--package-variant", choices=("production", "reference"), default="production")
     args = parser.parse_args()
     bundle, board, manifest = args.bundle.resolve(), args.board.resolve(), args.manifest.resolve()
     if manifest.name != "manifest.json":
@@ -146,7 +148,7 @@ def main():
                 page = browser.new_page()
                 page.set_default_timeout(60000)
                 page.goto(f"http://127.0.0.1:{server.server_port}/__test__")
-                result = page.evaluate(PAGE)
+                result = page.evaluate(PAGE, args.package_variant)
                 receipt = {"schemaVersion": 1, "environment": "browser", "browser": args.browser,
                            "version": browser.version, **result}
             finally:

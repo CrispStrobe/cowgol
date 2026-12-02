@@ -33,10 +33,10 @@ def compare(directories, expected_commit=None, allow_dirty=False):
         VERIFY.verify(path, expected_commit, allow_dirty)
     original = directories[0]
     manifest = json.loads((original / "manifest.json").read_text())
-    expected_names = VERIFY.FILES | {"manifest.json"}
+    expected_names = VERIFY.COMPONENTS.package_contract(manifest["packageVariant"])["files"] | {"manifest.json"}
     for current in directories[1:]:
         other = json.loads((current / "manifest.json").read_text())
-        for field in ("sourceCommit", "sourceInputs", "compilerVersion", "generatedInputs"):
+        for field in ("packageVariant", "sourceCommit", "sourceInputs", "compilerVersion", "generatedInputs"):
             if other[field] != manifest[field]:
                 raise ValueError(f"original-source builds differ in {field}: {current}")
         for name in sorted(expected_names):

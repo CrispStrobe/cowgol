@@ -55,6 +55,28 @@ class CompilerPublicationTests(unittest.TestCase):
         metadata.write_bytes(previous)
         self.assertEqual(inspect().returncode, 0)
 
+    def test_default_snapshot_and_payload_exclude_optional_reference_sources(self):
+        self.assertEqual(BUILDER.arguments([]).output_dir, ROOT / "dist/cpm-wasm-tools")
+        self.assertEqual(BUILDER.arguments(["--include-zmac-reference"]).output_dir, ROOT / "dist/cpm-wasm-reference")
+        paths = {path.relative_to(ROOT).as_posix() for path in BUILDER.source_files()}
+        self.assertFalse(any(path.startswith("third_party/") and not path.startswith("third_party/lemon/") for path in paths))
+        self.assertFalse(any(path.startswith("tools/") and not path.startswith("tools/newgen/") for path in paths))
+        for name in ("zmac.mjs", "zmac.wasm", "COPYING.bison", "cowgol-cpm-reference.mjs"):
+            self.assertNotIn(name, BUILDER.FILES)
+        reference = BUILDER.COMPONENTS.package_contract("reference")
+        self.assertIn("zmac", reference["tools"])
+        self.assertIn("cowgol-cpm-reference.mjs", reference["files"])
+        self.assertIn(ROOT / "third_party/zmac/zmac.y", BUILDER.source_files("reference"))
+
+    def test_reference_payload_requires_separate_output_directory(self):
+        bundle = self.work / "reference-package"
+        bundle.mkdir()
+        (bundle / "zmac.wasm").write_bytes(b"previous reference")
+        result = self.invoke("-o", bundle, "--emcc", "nonexistent-cpm-test-emcc")
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertIn("unmanifested", result.stderr)
+        self.assertEqual((bundle / "zmac.wasm").read_bytes(), b"previous reference")
+
     def test_invalid_memory_bounds_reject_before_publication(self):
         for option, value in (("--memory-size", "65536"), ("--memory-size", "8388609"),
                               ("--stack-size", "17"), ("--jobs", "0")):

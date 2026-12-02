@@ -42,13 +42,9 @@ STAGES = {
     "cowasm-8080": ("cowasm", "cowasm-for-8080-with-nncgen"),
     "cowasm-z80": ("cowasm", "cowasm-for-z80-with-nncgen"),
 }
-TOOLS = (*STAGES, "zmac")
-ASSEMBLER_SELECTION = {
-    "cpm8080": {"default": "cowasm8080", "alternatives": ["zmac"],
-                "defaultTool": "cowasm-8080", "layout": "cowasm-layout-v1"},
-    "cpmz80": {"default": "cowasmz80", "alternatives": ["zmac"],
-               "defaultTool": "cowasm-z80", "layout": "cowasm-layout-v1"},
-}
+TOOLS = tuple(STAGES)
+REFERENCE_TOOLS = (*TOOLS, "zmac")
+ASSEMBLER_SELECTION = COMPONENTS.package_contract()["assemblerSelection"]
 RUNTIME_LICENSES = {
     "COPYING.emscripten": "LICENSE",
     "COPYING.musl": "system/lib/libc/musl/COPYRIGHT",
@@ -56,16 +52,13 @@ RUNTIME_LICENSES = {
     "COPYING.libcxx": "system/lib/libcxx/LICENSE.TXT",
     "COPYING.libcxxabi": "system/lib/libcxxabi/LICENSE.TXT",
 }
-FILES = tuple(f"{tool}.{ext}" for tool in TOOLS for ext in ("mjs", "wasm")) + (
-    "cowgol-cpm.mjs", "board-host.mjs", "runtime.json", "COPYING",
-    "COPYING.brickwright", "COPYING.zmac", "NOTICE.zmac", "COPYING.zmac-CC0",
-    "COPYING.bison", *RUNTIME_LICENSES,
-    "sources.tar.gz", "manifest.json")
+FILES = (*sorted(COMPONENTS.package_contract()["files"]), "manifest.json")
 
 
 def arguments(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("-o", "--output-dir", type=Path, default=ROOT / "dist/cpm-wasm-tools")
+    parser.add_argument("-o", "--output-dir", type=Path,
+                        help="default: dist/cpm-wasm-tools, or dist/cpm-wasm-reference for the reference variant")
     parser.add_argument("--emcc", default=os.environ.get("EMCC", "emcc"))
     parser.add_argument("--emxx", default=os.environ.get("EMXX"),
                         help="Emscripten C++ linker (default: em++ beside emcc)")
@@ -75,7 +68,11 @@ def arguments(argv=None):
     parser.add_argument("--memory-size", type=lambda v: int(v, 0), default=64 * 1024 * 1024)
     parser.add_argument("--stack-size", type=lambda v: int(v, 0), default=1024 * 1024)
     parser.add_argument("--verbose", action="store_true")
+    parser.add_argument("--include-zmac-reference", action="store_true",
+                        help="build the explicitly optional reference variant, including zmac and its notices")
     args = parser.parse_args(argv)
+    if args.output_dir is None:
+        args.output_dir = ROOT / ("dist/cpm-wasm-reference" if args.include_zmac_reference else "dist/cpm-wasm-tools")
     for name in ("emcc", "make"):
         if not shlex.split(getattr(args, name)):
             parser.error(f"--{name} must name a command")
@@ -107,10 +104,8 @@ def record(path, name):
     return {"path": name, "size": len(data), "sha256": hashlib.sha256(data).hexdigest()}
 
 
-def source_files():
-    # The legacy build evaluates its complete rule graph. Its original source
-    # files are needed even though only the selected compiler/runtime targets execute.
-    return [ROOT / name for name in COMPONENTS.source_names(ROOT)]
+def source_files(variant="production"):
+    return [ROOT / name for name in COMPONENTS.source_names(ROOT, variant)]
 
 
 def sdk_root(args):
@@ -158,18 +153,21 @@ def archive_inputs(inputs, output):
 def main(argv=None):
     args = arguments(argv)
     try:
+        variant = "reference" if args.include_zmac_reference else "production"
+        contract = COMPONENTS.package_contract(variant)
+        files = (*sorted(contract["files"]), "manifest.json")
         output = args.output_dir.resolve()
-        outputs = [output / name for name in FILES]
+        outputs = [output / name for name in files]
         for path in outputs:
             if path.is_symlink():
                 raise ValueError(f"artifact output must not be a symlink: {path}")
         CGEN.validate_output_files(outputs)
-        sources = source_files()
+        sources = source_files(variant)
         for destination in outputs:
             if any(CGEN.same_path(destination, path) for path in sources):
                 raise ValueError(f"artifact output aliases a build source: {destination}")
         if output.is_dir():
-            extra = sorted(path.name for path in output.iterdir() if path.name not in FILES)
+            extra = sorted(path.name for path in output.iterdir() if path.name not in files)
             if extra:
                 raise ValueError(f"artifact directory contains unmanifested files: {extra}")
         sdk = sdk_root(args)
@@ -195,34 +193,28 @@ def main(argv=None):
             copied = [record(source / item["path"], item["path"]) for item in initial]
             if copied != initial:
                 raise ValueError("source changed while taking the compiler input snapshot")
-            targets = ["bin/" + target for _, target in STAGES.values()]
-            targets += ["rt/cpm/+cowgolcoo", "rt/cpmz/+cowgolcoo", "bin/zmac"]
-            run(shlex.split(args.make) + [f"NINJAFLAGS=-j{args.jobs}", *targets], cwd=source, verbose=args.verbose)
+            run(shlex.split(args.make) + [f"NINJAFLAGS=-j{args.jobs}",
+                f"COWGOL_INCLUDE_ZMAC_REFERENCE={int(args.include_zmac_reference)}",
+                "cpm-package-inputs"], cwd=source, verbose=args.verbose)
             inputs = work / "inputs"
             inputs.mkdir()
             for name, (area, target) in STAGES.items():
                 generated = source / f".obj/src/{area}/+src/{area}/+{target}/cowlink/{target}.c"
                 shutil.copy2(generated, inputs / f"{name}.c")
             shutil.copy2(source / "rt/cgen/cowgol.h", inputs / "cowgol.h")
-            for name in ("mio.c", "mio.h", "zi80dis.cpp", "zi80dis.h"):
-                shutil.copy2(source / "third_party/zmac" / name, inputs / name)
-            for name in ("parser.c", "parser.h"):
-                shutil.copy2(source / ".obj/third_party/zmac/+parser" / name, inputs / name)
+            if args.include_zmac_reference:
+                for name in ("mio.c", "mio.h", "zi80dis.cpp", "zi80dis.h"):
+                    shutil.copy2(source / "third_party/zmac" / name, inputs / name)
+                for name in ("parser.c", "parser.h"):
+                    shutil.copy2(source / ".obj/third_party/zmac/+parser" / name, inputs / name)
             (inputs / "runtime.json").write_text(json.dumps(runtime_bundle(source), indent=2) + "\n")
-            for original, name in (("rt/cpm-wasm/compiler-host.mjs", "cowgol-cpm.mjs"),
-                                   ("rt/cpm-wasm/board-host.mjs", "board-host.mjs"),
-                                   ("rt/cpm-wasm/COPYING.brickwright", "COPYING.brickwright"),
-                                   ("COPYING", "COPYING"),
-                                   ("third_party/zmac/COPYING.publicdomain", "COPYING.zmac"),
-                                   ("third_party/zmac/NOTICE.zmac", "NOTICE.zmac"),
-                                   ("third_party/zmac/COPYING.cc0", "COPYING.zmac-CC0"),
-                                   ("third_party/zmac/COPYING.bison", "COPYING.bison"),
-                                   ("scripts/rebuild-cpm-wasm-inputs.py", "rebuild.py")):
-                shutil.copy2(source / original, inputs / name)
+            for name, original in COMPONENTS.COPIED_SOURCES.items():
+                if name in contract["generated"]:
+                    shutil.copy2(source / original, inputs / name)
             for name, relative in RUNTIME_LICENSES.items():
                 shutil.copy2(sdk / relative, inputs / name)
-            config = {"schemaVersion": 1, "tools": list(TOOLS),
-                      "assemblerSelection": ASSEMBLER_SELECTION, "memoryBytes": args.memory_size,
+            config = {"schemaVersion": 1, "tools": list(contract["tools"]), "packageVariant": variant,
+                      "assemblerSelection": contract["assemblerSelection"], "memoryBytes": args.memory_size,
                       "stackBytes": args.stack_size, "compilerVersion": version,
                       "sourceCommit": revision, "sourceDirty": dirty,
                       "sourceRepository": "https://github.com/CrispStrobe/cowgol"}
@@ -241,7 +233,7 @@ def main(argv=None):
             manifest = {**config, "target": "cowgol-cpm-wasm-tools", "targets": ["cpmz80", "cpm8080"],
                         "sourceDirty": dirty or changed, "sourceChangedDuringBuild": changed,
                         "sourceInputs": initial, "generatedInputs": generated_inputs,
-                        "files": [record(payload / name, name) for name in FILES if name != "manifest.json"]}
+                        "files": [record(payload / name, name) for name in files if name != "manifest.json"]}
             manifest["componentManifest"] = COMPONENTS.inventory(
                 manifest, json.loads((payload / "runtime.json").read_text()),
                 source_root=source, expected_sources=[item["path"] for item in initial])
@@ -249,7 +241,7 @@ def main(argv=None):
                 {path.name: path.read_bytes() for path in inputs.iterdir() if path.is_file()},
                 manifest["componentManifest"])
             (payload / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
-            CGEN.publish_outputs((payload / name, output / name) for name in FILES)
+            CGEN.publish_outputs((payload / name, output / name) for name in files)
         print(output)
         return 0
     except (OSError, RuntimeError, ValueError) as error:

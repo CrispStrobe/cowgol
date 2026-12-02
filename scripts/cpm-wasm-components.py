@@ -11,7 +11,8 @@ import subprocess
 
 
 TOOLS = ("cowfe-16bit", "cowbe-z80", "cowbe-8080", "cowlink-ncpmz", "cowlink-ncpm",
-         "cowasm-8080", "cowasm-z80", "zmac")
+         "cowasm-8080", "cowasm-z80")
+REFERENCE_TOOLS = (*TOOLS, "zmac")
 DIRECTORIES = {"bootstrap", "build", "dist", "examples", "include", "rt",
                "scripts", "src", "tests", "third_party", "tools"}
 EXTRA_SOURCES = {"scripts/build-cpm-wasm-tools.py", "scripts/rebuild-cpm-wasm-inputs.py",
@@ -34,6 +35,7 @@ COPIED_SOURCES = {
     "COPYING.bison": "third_party/zmac/COPYING.bison",
     "cowgol-cpm.mjs": "rt/cpm-wasm/compiler-host.mjs",
     "board-host.mjs": "rt/cpm-wasm/board-host.mjs",
+    "cowgol-cpm-reference.mjs": "rt/cpm-wasm/reference-host.mjs",
     "cowgol.h": "rt/cgen/cowgol.h",
     "rebuild.py": "scripts/rebuild-cpm-wasm-inputs.py",
     **{name: "third_party/zmac/" + name for name in ("mio.c", "mio.h", "zi80dis.cpp", "zi80dis.h")},
@@ -56,14 +58,47 @@ COMPONENTS = (
 )
 
 
+def package_contract(variant="production"):
+    """An exact, trusted allowlist for each explicitly selected distribution."""
+    if variant not in ("production", "reference"):
+        raise ValueError("unsupported CP/M package variant")
+    reference = variant == "reference"
+    tools = REFERENCE_TOOLS if reference else TOOLS
+    source_notices = {name: source for name, source in COPIED_SOURCES.items()
+                      if name.startswith(("COPYING", "NOTICE")) and
+                      (reference or not source.startswith("third_party/zmac/"))}
+    copied = {"cowgol-cpm.mjs", "board-host.mjs", "runtime.json", *source_notices, *SDK_NOTICES.values()}
+    if reference:
+        copied.add("cowgol-cpm-reference.mjs")
+    generated = copied | {name + ".c" for name in TOOLS} | {"cowgol.h", "rebuild.py", "build.json"}
+    if reference:
+        generated |= {"parser.c", "parser.h", "mio.c", "mio.h", "zi80dis.cpp", "zi80dis.h"}
+    files = copied | {f"{name}.{ext}" for name in tools for ext in ("mjs", "wasm")} | {"sources.tar.gz"}
+    selection = {
+        target: {"default": assembler, "alternatives": ["zmac"] if reference else [],
+                 "defaultTool": tool, "layout": "cowasm-layout-v1"}
+        for target, assembler, tool in (("cpm8080", "cowasm8080", "cowasm-8080"),
+                                        ("cpmz80", "cowasmz80", "cowasm-z80"))
+    }
+    return {"tools": tools, "files": files, "copied": copied, "generated": generated,
+            "sourceNotices": source_notices, "assemblerSelection": selection}
+
+
 def record(name, data):
     return {"path": name, "size": len(data), "sha256": hashlib.sha256(data).hexdigest()}
 
 
-def source_names(root):
+def source_names(root, variant="production"):
+    package_contract(variant)
     names = subprocess.check_output(["git", "ls-files", "-z"], cwd=root).decode().split("\0")
-    return sorted({name for name in names if name and (name.split("/")[0] in DIRECTORIES
-                   or name in ("COPYING", "Makefile", "build.py", "config.py", "native_targets.py"))} | EXTRA_SOURCES)
+    selected = {name for name in names if name and (name.split("/")[0] in DIRECTORIES
+                or name in ("COPYING", "Makefile", "build.py", "config.py", "native_targets.py"))} | EXTRA_SOURCES
+    # cpm-package-inputs constructs only the C-hosted compiler and CP/M runtime.
+    # Unrelated reference emulators are neither graph nor snapshot dependencies.
+    return sorted(name for name in selected
+                  if (not name.startswith("third_party/") or name.startswith("third_party/lemon/")
+                      or (variant == "reference" and name.startswith("third_party/zmac/")))
+                  and (not name.startswith("tools/") or name.startswith("tools/newgen/")))
 
 
 def prepared_components(name):
@@ -73,7 +108,7 @@ def prepared_components(name):
         return ["zmac"]
     if name == "COPYING.bison":
         return ["bison-skeleton"]
-    if name in ("cowgol-cpm.mjs", "board-host.mjs"):
+    if name in ("cowgol-cpm.mjs", "board-host.mjs", "cowgol-cpm-reference.mjs"):
         return ["cowgol", "brickwright-adaptation"]
     if name == "COPYING.brickwright":
         return ["brickwright-adaptation"]
@@ -88,6 +123,10 @@ def prepared_components(name):
 
 def inventory(manifest, runtime, *, source_root, expected_sources):
     """Bind every shipped/prepared byte record and nested runtime member."""
+    variant = manifest["packageVariant"]
+    contract = package_contract(variant)
+    definitions = [entry for entry in COMPONENTS
+                   if variant == "reference" or entry[0] not in ("zmac", "bison-skeleton")]
     source = {entry["path"]: entry for entry in manifest["sourceInputs"]}
     if set(source) != set(expected_sources):
         raise ValueError("original source inventory differs from trusted checkout")
@@ -102,7 +141,7 @@ def inventory(manifest, runtime, *, source_root, expected_sources):
                                              "size": notice["size"], "sha256": notice["sha256"]}:
             raise ValueError(f"SDK notice differs from reviewed source: {notice['packagePath']}")
     components = []
-    for name, license_expression, notices, disposition in COMPONENTS:
+    for name, license_expression, notices, disposition in definitions:
         components.append({"id": name, "licenseEvidence": license_expression,
                            "disposition": disposition,
                            "notices": [payload[path] for path in notices]})
@@ -123,10 +162,10 @@ def inventory(manifest, runtime, *, source_root, expected_sources):
     for name in sorted(payload):
         item = dict(payload[name])
         if name == "sources.tar.gz":
-            item.update(components=[entry[0] for entry in COMPONENTS],
+            item.update(components=[entry[0] for entry in definitions],
                         archiveMembers=[{"member": "cowgol-cpm-wasm-inputs/" + path,
                                          **generated[path]} for path in sorted(generated)])
-        elif name.rsplit(".", 1)[0] in TOOLS and name.endswith((".mjs", ".wasm")):
+        elif name.rsplit(".", 1)[0] in contract["tools"] and name.endswith((".mjs", ".wasm")):
             tool = name.rsplit(".", 1)[0]
             inputs = (["parser.c", "parser.h", "mio.c", "mio.h", "zi80dis.cpp", "zi80dis.h"]
                       if tool == "zmac" else [tool + ".c", "cowgol.h"])
@@ -163,10 +202,13 @@ def inventory(manifest, runtime, *, source_root, expected_sources):
         "sourceRepository": manifest["sourceRepository"],
         "compilerVersion": manifest["compilerVersion"],
         "assemblerSelection": manifest["assemblerSelection"],
+        "packageVariant": variant,
+        "referenceToolsBundled": variant == "reference",
         "sdkNoticeReference": sdk_policy,
         "scope": "CP/M compiler payload, prepared sources and nested Cowgol runtime",
         "defaultPayloadPolicySatisfied": False,
-        "unresolved": ["earlier zmac contributor authority", "individual linked SDK object source attribution"],
+        "unresolved": (["earlier zmac contributor authority"] if variant == "reference" else [])
+                      + ["individual linked SDK object source attribution"],
         "components": components,
         "payloads": payloads,
         "preparedInputs": prepared,
@@ -188,17 +230,21 @@ def inventory(manifest, runtime, *, source_root, expected_sources):
 
 def verify_source_bindings(root, prepared, component_manifest):
     """Check direct copies against the verifier checkout, not artifact claims."""
+    contract = package_contract(component_manifest["packageVariant"])
     for name, source in COPIED_SOURCES.items():
+        if name not in contract["generated"]:
+            continue
         if prepared[name] != (root / source).read_bytes():
             raise ValueError(f"prepared input differs from trusted source: {name}")
     # Keep the actual generated parser exception, not just a second copy in
     # an adjacent notice. Other generated bytes still require reconstruction.
-    notice = (root / "third_party/zmac/COPYING.bison").read_bytes()
-    start = notice.index(b"/* As a special exception,")
-    exception = notice[start:notice.index(b"*/", start) + 2]
-    for name in ("parser.c", "parser.h"):
-        if exception not in prepared[name]:
-            raise ValueError(f"generated parser is missing the reviewed Bison exception: {name}")
+    if component_manifest["packageVariant"] == "reference":
+        notice = (root / "third_party/zmac/COPYING.bison").read_bytes()
+        start = notice.index(b"/* As a special exception,")
+        exception = notice[start:notice.index(b"*/", start) + 2]
+        for name in ("parser.c", "parser.h"):
+            if exception not in prepared[name]:
+                raise ValueError(f"generated parser is missing the reviewed Bison exception: {name}")
     for item in component_manifest["preparedInputs"] + component_manifest["runtimeFiles"]:
         for key in ("copiedFrom", "generatedFrom"):
             if key in item:

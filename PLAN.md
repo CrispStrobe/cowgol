@@ -1,5 +1,29 @@
 # Cowgol development plan
 
+## Production dependency continuation — 2 December 2026
+
+The user clarified that **reference tools and explicitly optional GPL build
+paths may remain; normal paths must select qualified permissive providers**.
+The [current inventory](doc/production-dependencies.md) distinguishes actual
+production tools, linked runtimes, developer build infrastructure and references.
+The [continuation](reports/production-policy-20261202/README.md) records the
+119-head reconciliation and preserved open evidence PR #49.
+
+The active production-policy branch combines three bounded changes for
+qualification: an original checked DOS MZ producer replacing normal djlink
+use; a normal native build without reference exports or autodetected GNU
+cross targets; and owned-only CP/M packages with an explicitly requested
+zmac reference variant. Existing target IDs, optional legacy routes and full
+reference CI are retained. Local execution and source-absence checks are in
+progress; hosted integration is not yet claimed.
+
+The normal distribution boundary does not assert that every developer build
+command is permissive: GNU Make/GPP and configured host compilers remain
+external build infrastructure. The explicitly selected legacy SDK firmware
+routes still link their declared LGPL Arduino cores. Their replacement and
+complete linked SDK source attribution remain open. No blanket licence
+clearance is claimed; defaultPayloadPolicySatisfied remains false.
+
 This is the task index for independently reviewable work after the
 30 November 2026 WASM application-host and portable CP/M integration.
 The [implementation roadmap](doc/wasm-portability-roadmap.md) supplies each
@@ -114,7 +138,8 @@ from an application compiled to WASM, and distinguish generated source,
 complete images, guest execution and physical hardware results.
 
 The default app payload follows the user's permissive-license policy;
-GPL tools may remain explicit separate optional downloads/references.
+GPL tools may remain explicit separate optional build paths/downloads/references;
+normal production paths must select the qualified permissive provider.
 Classify actual payloads, generated-code exceptions, runtime libraries and
 OS/ROM assets individually. Keep the small permissive Lemon, apout and
 Musashi CPU dependencies unless a concrete technical need justifies change.

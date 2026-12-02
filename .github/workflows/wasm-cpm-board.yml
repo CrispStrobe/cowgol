@@ -61,7 +61,7 @@ jobs:
   build:
     name: Fresh compiler build and native COM comparison
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -91,38 +91,24 @@ jobs:
         run: |
           source .obj/emsdk/emsdk_env.sh
           python3 scripts/build-cpm-wasm-tools.py
+          python3 scripts/build-cpm-wasm-tools.py --include-zmac-reference -o dist/cpm-wasm-reference
           python3 tests/cpm-wasm/verify-bundle.py dist/cpm-wasm-tools --source-commit "$GITHUB_SHA"
+          python3 tests/cpm-wasm/verify-bundle.py dist/cpm-wasm-reference --package-variant reference --source-commit "$GITHUB_SHA"
       - name: Independently reconstruct every payload from the prepared sources
         shell: bash
         run: |
           source .obj/emsdk/emsdk_env.sh
-          mkdir -p .obj/cpm-rebuild
-          tar -xzf dist/cpm-wasm-tools/sources.tar.gz -C .obj/cpm-rebuild
-          python3 .obj/cpm-rebuild/cowgol-cpm-wasm-inputs/rebuild.py -o .obj/cpm-rebuild/payload
-          python3 - <<'PY'
-          import hashlib, json
-          from pathlib import Path
-          original = Path('dist/cpm-wasm-tools')
-          rebuilt = Path('.obj/cpm-rebuild/payload')
-          manifest = json.loads((original / 'manifest.json').read_text())
-          expected = {item['path'] for item in manifest['files']} - {'sources.tar.gz'}
-          assert {item.name for item in rebuilt.iterdir()} == expected
-          records = []
-          for name in sorted(expected):
-              before, after = (original / name).read_bytes(), (rebuilt / name).read_bytes()
-              assert before == after, name
-              records.append({'path': name, 'size': len(after), 'sha256': hashlib.sha256(after).hexdigest()})
-          receipt = {'sourceCommit': manifest['sourceCommit'], 'compilerVersion': manifest['compilerVersion'],
-                     'byteIdenticalPayloads': len(records), 'files': records}
-          Path('.obj/cpm-wasm-source-rebuild.json').write_text(json.dumps(receipt, indent=2) + '\n')
-          print(json.dumps({'byteIdenticalPayloads': len(records)}))
-          PY
+          python3 tests/cpm-wasm/reconstruct.py dist/cpm-wasm-tools \
+            --source-commit "$GITHUB_SHA" --output .obj/cpm-wasm-source-rebuild.json
+          python3 tests/cpm-wasm/reconstruct.py dist/cpm-wasm-reference --package-variant reference \
+            --source-commit "$GITHUB_SHA" --output .obj/cpm-reference-source-rebuild.json
       - name: Check host boundaries and publication failure preservation
         env:
           BW_BOARD_ROOT: ${{ github.workspace }}/.obj/bw-board
         run: |
           python3 tests/test_cpm_wasm_tools_build.py -v
           python3 tests/cpm-wasm/test_bundle_verifier.py -v
+          COWGOL_CPM_BUNDLE="$PWD/dist/cpm-wasm-reference" python3 tests/cpm-wasm/test_bundle_verifier.py -v
           node --test tests/cpm-wasm/test_compiler_host.mjs tests/cpm-wasm/test_board_host.mjs
           node --test .obj/bw-board/test/cpm-bios-vectors.test.mjs
       - name: Build independent native references and execute freshly compiled COMs
@@ -130,18 +116,25 @@ jobs:
           python3 tests/cpm-wasm/prepare-native.py --board .obj/bw-board
           node tests/cpm-wasm/qualify-node.mjs dist/cpm-wasm-tools .obj/bw-board \
             .obj/cpm-wasm-native/manifest.json .obj/cpm-wasm-fresh-node.json
+          node tests/cpm-wasm/qualify-node.mjs dist/cpm-wasm-reference .obj/bw-board \
+            .obj/cpm-wasm-native/manifest.json .obj/cpm-reference-fresh-node.json reference
       - name: Qualify owned assembler layout and independent zmac parity
         run: |
           make -j2 bin/cowasm-for-8080-with-nncgen bin/cowasm-for-8080-with-ncpm bin/cowasm-for-8080-with-ncpmz bin/cowasm-for-z80-with-nncgen
           COWASM8080="$PWD/bin/cowasm-for-8080-with-nncgen" python3 tests/test_cowasm8080.py -v
           COWASMZ80="$PWD/bin/cowasm-for-z80-with-nncgen" python3 tests/test_cowasmz80.py -v
           node tests/cowasm8080/qualify.mjs bin/cowasm-for-8080-with-nncgen \
-            dist/cpm-wasm-tools .obj/bw-board .obj/cpm-wasm-native/manifest.json \
+            dist/cpm-wasm-reference .obj/bw-board .obj/cpm-wasm-native/manifest.json \
             .obj/cowasm8080-native-receipt.json bin/cowasm-for-8080-with-ncpm bin/cowasm-for-8080-with-ncpmz
       - uses: actions/upload-artifact@v4
         with:
           name: cowgol-cpm-wasm-tools
           path: dist/cpm-wasm-tools/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cowgol-cpm-wasm-reference
+          path: dist/cpm-wasm-reference/
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
@@ -155,6 +148,8 @@ jobs:
           path: |
             .obj/cpm-wasm-fresh-node.json
             .obj/cpm-wasm-source-rebuild.json
+            .obj/cpm-reference-source-rebuild.json
+            .obj/cpm-reference-fresh-node.json
             .obj/cowasm8080-native-receipt.json
           if-no-files-found: warn
 
@@ -191,6 +186,10 @@ jobs:
           path: dist/cpm-wasm-tools
       - uses: actions/download-artifact@v4
         with:
+          name: cowgol-cpm-wasm-reference
+          path: dist/cpm-wasm-reference
+      - uses: actions/download-artifact@v4
+        with:
           name: cowgol-cpm-native-references
           path: .obj/cpm-wasm-native
       - name: Verify payloads and run actual portable compilation and boot
@@ -200,11 +199,15 @@ jobs:
           python tests/cpm-wasm/verify-bundle.py dist/cpm-wasm-tools --source-commit "${{ github.sha }}"
           node --test tests/cpm-wasm/test_compiler_host.mjs tests/cpm-wasm/test_board_host.mjs
           node tests/cpm-wasm/qualify-node.mjs dist/cpm-wasm-tools .obj/bw-board .obj/cpm-wasm-native/manifest.json .obj/cpm-wasm-node.json
+          python tests/cpm-wasm/verify-bundle.py dist/cpm-wasm-reference --package-variant reference --source-commit "${{ github.sha }}"
+          node tests/cpm-wasm/qualify-node.mjs dist/cpm-wasm-reference .obj/bw-board .obj/cpm-wasm-native/manifest.json .obj/cpm-reference-node.json reference
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: cowgol-cpm-node-${{ matrix.os }}
-          path: .obj/cpm-wasm-node.json
+          path: |
+            .obj/cpm-wasm-node.json
+            .obj/cpm-reference-node.json
           if-no-files-found: warn
 
   browser:
@@ -232,11 +235,16 @@ jobs:
           path: dist/cpm-wasm-tools
       - uses: actions/download-artifact@v4
         with:
+          name: cowgol-cpm-wasm-reference
+          path: dist/cpm-wasm-reference
+      - uses: actions/download-artifact@v4
+        with:
           name: cowgol-cpm-native-references
           path: .obj/cpm-wasm-native
       - name: Verify package and install pinned browsers
         run: |
           python tests/cpm-wasm/verify-bundle.py dist/cpm-wasm-tools --source-commit "$GITHUB_SHA"
+          python tests/cpm-wasm/verify-bundle.py dist/cpm-wasm-reference --package-variant reference --source-commit "$GITHUB_SHA"
           python -m pip install playwright==1.62.0
           python -m playwright install --with-deps ${{ matrix.browser }}
       - name: Compile and boot in pages and workers, cancel entered loop, recover
@@ -247,9 +255,19 @@ jobs:
           --bundle dist/cpm-wasm-tools --board .obj/bw-board
           --manifest .obj/cpm-wasm-native/manifest.json
           --browser ${{ matrix.browser }} --output .obj/cpm-wasm-browser.json
+      - name: Qualify explicitly optional reference package in pages and workers
+        timeout-minutes: 3
+        run: >-
+          timeout --signal=TERM --kill-after=5s 150s
+          python tests/cpm-wasm/qualify-browser.py
+          --bundle dist/cpm-wasm-reference --package-variant reference --board .obj/bw-board
+          --manifest .obj/cpm-wasm-native/manifest.json
+          --browser ${{ matrix.browser }} --output .obj/cpm-reference-browser.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: cowgol-cpm-browser-${{ matrix.browser }}
-          path: .obj/cpm-wasm-browser.json
+          path: |
+            .obj/cpm-wasm-browser.json
+            .obj/cpm-reference-browser.json
           if-no-files-found: warn
