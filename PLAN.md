@@ -33,7 +33,7 @@ done. Read its shared handoff and qualification requirements before starting.
 ## Current integration checkpoint: 2 December 2026
 
 The repaired optional native oracle, public Z80 corpus-compatibility increment
-and their evidence are integrated, followed by bounded L03a and L04a:
+and their evidence are integrated, followed by bounded L03a, L04a and L04b:
 
 | Scoped increment | Qualified implementation | Integration and evidence |
 | --- | --- | --- |
@@ -44,6 +44,14 @@ and their evidence are integrated, followed by bounded L03a and L04a:
 | L03a native 68000 dependency isolation | `ea63ea65`, tree `ee6fec74`; all **six actual hosted jobs** passed | [PR #44](https://github.com/CrispStrobe/cowgol/pull/44) merged at `e39beb6e` with the exact qualified tree; the [complete audit](reports/l03-musashi-20261201/hosted-ea63ea65/README.md), finished after integration, verifies all five archives and six full logs |
 | L03a evidence | `018e9ed3`, tree `973a5a1e`; both actual routine jobs passed | [PR #45](https://github.com/CrispStrobe/cowgol/pull/45) merged at `41eb464c` with its exact qualified tree; the [L04a continuation audit](reports/l04a-amiga-loader-20261202/hosted-8a98e64e/README.md) retains both full logs, native artifact and merge object |
 | L04a bounded Amiga CP/M loader validation | `8a98e64e`, tree `8862edc6`; all **six actual hosted jobs** passed | [PR #46](https://github.com/CrispStrobe/cowgol/pull/46) retargeted to main and merged at `cd3a20ce` with the unchanged qualified tree; the [integration receipt](reports/l04a-amiga-loader-20261202/integration-20261202/README.md) preserves exact merge parents and prior archive publication |
+| L04a evidence | `23f31c04`, tree `56b286ec`; both actual routine jobs passed | [PR #47](https://github.com/CrispStrobe/cowgol/pull/47) merged at `7dc9821e` with its exact qualified tree; the [evidence audit](reports/l04a-amiga-loader-20261202/hosted-evidence-23f31c04/README.md) preserves the source-bound results |
+| L04b owned native Amiga image production | `d0806119`, tree `8e06fec7`; all **18 actual hosted jobs** passed | [PR #48](https://github.com/CrispStrobe/cowgol/pull/48) retargeted to main and merged at `303f8ea8` with the unchanged qualified tree; the [complete hosted audit](reports/l04b-amiga-image-20261202/hosted-d0806119/README.md) verifies all 22 archives and 18 full job logs |
+
+Main and master were verified at `303f8ea8` after these integrations. The
+[integration receipt](reports/l04b-amiga-image-20261202/integration-20261202/README.md)
+preserves the exact merge parents and trees. Re-read live refs before updates.
+The follow-up evidence/tracker changes retain their own routine-check and
+integration gates; they do not replace the original hosted producers.
 
 The [resumption-start audit](reports/continuation-20261202/resumption-start.json)
 accounts for **115 live heads** at 09:44:41 CET (08:44:41 UTC): main was
@@ -79,13 +87,14 @@ evidence checkpoint `b1d4c762`, the implementation retargeted to main and
 integrated at `cd3a20ce` with the exact qualified `8862edc6` tree. The
 [continuation report](reports/l04a-amiga-loader-20261202/README.md) records
 the recovered commits, real overflow counterexamples and exact acceptance
-scope. Linker-script provenance/replacement and its D03 disposition remain
-separate L04 work.
+scope. Its loader-only scope is distinct from the native layout replacement
+completed through L04b below; broader D03 distribution remains separate.
 
-Evidence [PR #47](https://github.com/CrispStrobe/cowgol/pull/47) now preserves
+Evidence [PR #47](https://github.com/CrispStrobe/cowgol/pull/47) preserves
 the complete local/hosted qualification and implementation integration.
-Its final candidate retains its own **two actual routine jobs** and unchanged
-prospective-tree gate; those evidence gates are not claimed complete here.
+Candidate `23f31c04` passed both actual routine jobs and merged at `7dc9821e`
+with unchanged tree `56b286ec`; its [separate evidence audit](reports/l04a-amiga-loader-20261202/hosted-evidence-23f31c04/README.md)
+retains those source-bound results.
 
 Private-corpus consumer integration, actual application assets (P02), the
 historical relocatable-object route, optional-reference distribution and
@@ -93,19 +102,26 @@ D03 source attribution remain separate gates. The package's
 `defaultPayloadPolicySatisfied` remains **false**. A04c/A04d production and
 portable alternatives, full A03 and full L03 are not complete.
 
-Bounded **L04b** now replaces the maintained native Amiga image-layout
+Bounded **L04b** is integrated through [PR #48](https://github.com/CrispStrobe/cowgol/pull/48)
+at `303f8ea8`, replacing the maintained native Amiga image-layout
 dependency with an independently authored layout and checked publication
 driver. Saved checkpoints include `f3da85a0` (producer), `1f0ccc13`
 (independent tests) and `85171989` (source-isolated production and native CI).
 The [image contract](doc/amigacpm-image.md) and
 [continuation record](reports/l04b-amiga-image-20261202/README.md) keep the
 derivation and exact local producers. Eight focused methods and the full
-isolated 46-fixture Amiga compiler cohort pass. All 33 authored and 46
+isolated 46-fixture Amiga compiler cohort pass. All 33 focused and 46
 compiler-generated images match the historical producer byte for byte;
 six example images and seven scoped source digests verify. Missing layout
 input preserves all 52 previous images. The maintained target builds with
-the historical directory absent. Combined-tree hosted qualification and
-integration remain pending; broader D03 and portable work remain separate.
+the historical directory absent. All **18 actual hosted jobs** across seven
+workflows passed; the [complete hosted audit](reports/l04b-amiga-image-20261202/hosted-d0806119/README.md)
+verifies all **22 original archives**. Actual hosted checkout `a934cb6d` and
+candidate `d0806119` share qualified tree `8e06fec7`. After #47 integrated,
+#48 retargeted to main and merged with that exact tree, preserving parents
+`7dc9821e` and `d0806119`. The native layout replacement and scoped component
+record are complete; broader D03 distribution, portable GNU-tool packaging,
+retained FPU disposition and physical-device qualification remain separate.
 
 ### Earlier integrated baseline
 
@@ -455,7 +471,7 @@ target IDs proposed in a card do not exist until implemented.
 | [L01](doc/wasm-portability-roadmap.md#l01) | Owned 6502 core with complete BBC Tube host contract | Ready; optional MIT lib6502 retention acceptable |
 | [L02](doc/wasm-portability-roadmap.md#l02) | Permissive 6303/Fuzix executor | D02 reference isolation; D03 package |
 | [L03](doc/wasm-portability-roadmap.md#l03) | Separate 68000 CPU from legacy SoftFloat/FPU closure | Bounded L03a integrated through #44 at `e39beb6e`; six jobs/five archives verified; retained FPU and D03 distribution disposition remain open |
-| [L04](doc/wasm-portability-roadmap.md#l04) | Resolve/replace Amiga CP/M linker-script provenance | L04a integrated through #46 at `cd3a20ce`; L04b owned native image layout and scoped source manifest pass local gates, with exact combined-tree hosted/integration gates pending |
+| [L04](doc/wasm-portability-roadmap.md#l04) | Resolve/replace Amiga CP/M linker-script provenance | Native scope integrated: L04a through #46 at `cd3a20ce`, evidence #47 at `7dc9821e`, and L04b through #48 at `303f8ea8` with exact tree `8e06fec7` after 18 actual jobs/22 archives verified; broader D03 and portable distribution remain separate |
 | [L05 child tasks](doc/wasm-portability-roadmap.md#l05) | Portable packages for each remaining native ABI | Per-row prerequisites; keep native support |
 | [T01](doc/wasm-portability-roadmap.md#t01) | Exact host/target/stage matrix and required CI gates | Inventory ready; evidence from each target task |
 | [T02](doc/wasm-portability-roadmap.md#t02) | Contextual corpus regressions and compiler repairs | Ready; one minimized defect per increment |

@@ -1,0 +1,26 @@
+tree 8862edc62c00b05702ef0f9fb2a0e46b50efdb53
+parent 41eb464c27cd290a2029b9210d8b067a2032f5ec
+parent 8a98e64e58fdae96ddbff1c834b8fdd245660a4f
+author CrispStrobe <154636388+CrispStrobe@users.noreply.github.com> 1796204455 +0100
+committer GitHub <noreply@github.com> 1796204455 +0100
+gpgsig -----BEGIN PGP SIGNATURE-----
+ 
+ wsFcBAABCAAQBQJrD+enCRC1aQ7uu5UhlAAAa/gQAISBtAe/zwiuRfGhpeT9q4Rr
+ osD2xozP34iBEda4raomR8r66n2G0pPnBGkdfTbMP+w7qF2lcXZH0hWsyPZEWrZ6
+ p5V+l5l8gyoXDClIAvGdKV16FB9zZNS18zDB08zPtjDCRwODZbA1xG3PgB+LSLbV
+ 9lzHu6lX9tGhmpA59NCcP27t7IO/Qg9Dx8OtcfWyK9rr3Q82eRmmkOXDAPRDmWY6
+ 0PTVTSRODw7wNddGvZPPieTHDQyJRbZY9FPkbQ407iQJktA6QzpzDIbcE3YIuqxI
+ mAnncAMPZiZSwp0Rk78o2RJvro61jxpg3QzvSLdTqp0HMMEEzMFb5WRfoMNxviMJ
+ YVjkCpMu5yHAC3BAvJzj6dJ0i2L4VvHYbGg2pIs9XudHTiQyJ5SjWzQjmit+mXYg
+ Agkc0IXF0fQpKHKJVTpsfI46xznK+9iwNvKuZscbRfaBv9Y/GpCc4+facz9hpqHD
+ 7LeZEwy6OIYCyQDmty6i4YHD6VugNvL/aD9MEWoazfRbYD+eQMIakEVf00ZVAT+m
+ XQrv539hn5n3BDCujgoqdQJwTQTZxcyDTswuZpfCriXE+FrL9zqJE38BFljAC6Gl
+ Ir3yTQpDloyAZrY91dE7up0Xehgm1svftekm7rIC8GUN1HPbEMzj5Zu1QNafX95O
+ rHgb3sJXD11lrd6Ygfda
+ =X6yH
+ -----END PGP SIGNATURE-----
+ 
+
+Merge pull request #46 from CrispStrobe/work/l04a-amiga-loader-20261202
+
+L04a: reject malformed Amiga CP/M images before guest memory changes

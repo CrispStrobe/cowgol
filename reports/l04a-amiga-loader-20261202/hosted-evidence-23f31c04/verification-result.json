@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "head": "23f31c0458bbcef7ed493bd14e6793e180bdf2e0",
+  "base": "cd3a20cebc4872c85c71d78d320f0c012e2d08e0",
+  "actualHostedCheckout": "e85297240501a663ced76cf6bcf63ec2a0b91b33",
+  "tree": "56b286ecf89af05bc3d4a0c6d2d85dbed143eb2f",
+  "scope": "Static audit of the two completed #47 routine jobs and retained native Z80 artifact; no new execution or compiler producer.",
+  "jobs": [
+    {
+      "runId": 46854123987,
+      "jobId": 143366135890,
+      "name": "build-linux",
+      "conclusion": "success",
+      "logBytes": 1091731,
+      "logSha256": "7bd3c9e0c24d35b869811a79a62607442ce76f22736359a8db420ecfe7621078"
+    },
+    {
+      "runId": 46854123969,
+      "jobId": 143366136737,
+      "name": "cgen-host",
+      "conclusion": "success",
+      "logBytes": 30742,
+      "logSha256": "9fb2a9201d9d673f4d3fddffd48951064c151a5eef2ab05644ebea51e78cdd70"
+    }
+  ],
+  "archive": {
+    "id": 15592853717,
+    "bytes": 1716122,
+    "sha256": "4ea9b4635746bbbcc7758e4af9b16b2a0c2d55f1555ed3f1ae98531ffac59903",
+    "members": 1186
+  },
+  "sourceProof": {
+    "gitTrees": 90,
+    "blobCount": 269,
+    "sourcePaths": 276,
+    "nativeReceiptSources": 266,
+    "guestReceiptSources": 171
+  },
+  "nativeCompilerCohorts": {
+    "amigacpm": 46,
+    "ataritos": 46,
+    "bbct": 46,
+    "bbct6502": 46,
+    "bbctiny": 46,
+    "fuzix6303": 46,
+    "lx386": 46,
+    "lx68k": 46,
+    "lxppc": 46,
+    "lxthumb2": 46,
+    "msdos": 46,
+    "ncpm": 46,
+    "ncpmz": 46,
+    "nncgen": 46,
+    "unixv7": 46
+  },
+  "z80": {
+    "cases": 50,
+    "executions": 98,
+    "guestCases": 14,
+    "payloadBindings": 987,
+    "commands": 368
+  },
+  "reviewSubmissions": 0,
+  "reviewThreads": 0,
+  "changedDocumentationAndReportPaths": 70,
+  "remainingIntegrationGate": "Re-read live head/base/reviews and verify unchanged prospective tree immediately before merge."
+}

@@ -1,0 +1,167 @@
+{
+  "observedAt": "2026-12-02 09:54:32 UTC",
+  "data": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "workflow_runs": [
+        {
+          "id": 46855439941,
+          "name": "Optional native assembler oracles",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_number": 21,
+          "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46855439941/jobs",
+          "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46855439941/logs",
+          "workflow_id": 437234991
+        },
+        {
+          "id": 46855439998,
+          "name": "C/C++ CI",
+          "status": "queued",
+          "conclusion": null,
+          "run_number": 373,
+          "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46855439998/jobs",
+          "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46855439998/logs",
+          "workflow_id": 433514585
+        },
+        {
+          "id": 46855440780,
+          "name": "Owned native Z80 assembler",
+          "status": "queued",
+          "conclusion": null,
+          "run_number": 20,
+          "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46855440780/jobs",
+          "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46855440780/logs",
+          "workflow_id": 436808533
+        },
+        {
+          "id": 46855439644,
+          "name": "Cowgol CP/M WASM and bw-board",
+          "status": "queued",
+          "conclusion": null,
+          "run_number": 110,
+          "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46855439644/jobs",
+          "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46855439644/logs",
+          "workflow_id": 435894698
+        },
+        {
+          "id": 46855439859,
+          "name": "Musashi 68000 dependency isolation",
+          "status": "queued",
+          "conclusion": null,
+          "run_number": 7,
+          "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46855439859/jobs",
+          "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46855439859/logs",
+          "workflow_id": 437569444
+        },
+        {
+          "id": 46855439613,
+          "name": "Brickwright target artifacts",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_number": 330,
+          "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46855439613/jobs",
+          "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46855439613/logs",
+          "workflow_id": 433934375
+        },
+        {
+          "id": 46855439877,
+          "name": "Brickwright WebAssembly",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_number": 341,
+          "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46855439877/jobs",
+          "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46855439877/logs",
+          "workflow_id": 433933453
+        },
+        {
+          "id": 46855439591,
+          "name": "Brickwright RP2040 SRAM",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_number": 316,
+          "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46855439591/jobs",
+          "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46855439591/logs",
+          "workflow_id": 434008352
+        },
+        {
+          "id": 46855439534,
+          "name": "Brickwright C bridge",
+          "status": "queued",
+          "conclusion": null,
+          "run_number": 373,
+          "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46855439534/jobs",
+          "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46855439534/logs",
+          "workflow_id": 433514584
+        },
+        {
+          "id": 46855439334,
+          "name": "Brickwright embedded boards",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_number": 308,
+          "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46855439334/jobs",
+          "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46855439334/logs",
+          "workflow_id": 434026667
+        },
+        {
+          "id": 46855439307,
+          "name": "Brickwright RV32 console",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_number": 340,
+          "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46855439307/jobs",
+          "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46855439307/logs",
+          "workflow_id": 433934443
+        },
+        {
+          "id": 46855439481,
+          "name": "Brickwright CP-M and DOS",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_number": 317,
+          "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46855439481/jobs",
+          "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46855439481/logs",
+          "workflow_id": 434006953
+        },
+        {
+          "id": 46855439314,
+          "name": "Original-source compiler reproducibility",
+          "status": "queued",
+          "conclusion": null,
+          "run_number": 79,
+          "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46855439314/jobs",
+          "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46855439314/logs",
+          "workflow_id": 436178548
+        },
+        {
+          "id": 46855439351,
+          "name": "Cowgol isolated core and bootstrap",
+          "status": "queued",
+          "conclusion": null,
+          "run_number": 60,
+          "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46855439351/jobs",
+          "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46855439351/logs",
+          "workflow_id": 436185721
+        },
+        {
+          "id": 46855439367,
+          "name": "Brickwright 8051",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_number": 308,
+          "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46855439367/jobs",
+          "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46855439367/logs",
+          "workflow_id": 434026668
+        }
+      ]
+    },
+    "isError": false
+  }
+}
+

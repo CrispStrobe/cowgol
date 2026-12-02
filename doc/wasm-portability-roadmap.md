@@ -1013,14 +1013,18 @@ including Linux and Intel macOS loader controls, native compiler cohorts
 and retained CPU/FPU behavior. The final main retarget preserved that
 qualified tree; the [integration receipt](../reports/l04a-amiga-loader-20261202/integration-20261202/README.md)
 records both merge parents and prior complete-audit publication. Evidence
-PR #47 retains its own two routine jobs and prospective-tree gate. See the
+[PR #47](https://github.com/CrispStrobe/cowgol/pull/47) passed both actual routine
+jobs at `23f31c04` and integrated at `7dc9821e` with unchanged tree `56b286ec`;
+its [separate audit](../reports/l04a-amiga-loader-20261202/hosted-evidence-23f31c04/README.md)
+preserves those evidence-source identities. See the
 [loader contract](amigacpm-loader.md) and
 [source-bound continuation](../reports/l04a-amiga-loader-20261202/README.md).
-This increment does not replace or relicense the historical linker script;
-the complete L04 definition of done below remains open.
+The loader increment itself does not replace or relicense the historical
+linker script; the native replacement follows in the completed L04b scope.
 
-**L04b implementation (2 December 2026): local gates pass; combined-tree
-hosted/integration gates pending.** The independently authored
+**L04b native implementation (2 December 2026): INTEGRATED through
+[PR #48](https://github.com/CrispStrobe/cowgol/pull/48) at `303f8ea8`, preserving
+candidate `d0806119` and exact qualified tree `8e06fec7`.** The independently authored
 [image layout and staged driver](amigacpm-image.md) replace the maintained
 native dependency, using the documented header contract and black-box
 observations without reading or translating the historical script. The
@@ -1030,10 +1034,19 @@ Eight focused methods cover independently expected bytes, absolute references,
 initialized data, zeroed BSS, exact capacity and failure preservation. The
 full 46-fixture compiler cohort runs without the historical directory; all
 46 images match the reference bytes, six examples validate, and a missing
-owned layout preserves all 52 earlier images. The
-[continuation](../reports/l04b-amiga-image-20261202/README.md) retains exact
-local source identities and the remaining native CI gate. No portable GNU
-tool package, broader D03 completion or physical-device result is claimed.
+owned layout preserves all 52 earlier images. All **18 actual hosted jobs**
+across seven workflows passed; the [complete hosted audit](../reports/l04b-amiga-image-20261202/hosted-d0806119/README.md)
+verifies all **22 original archives** and 18 full logs. Hosted checkout
+`a934cb6d` has the same `8e06fec7` tree as candidate `d0806119`. After #47
+integrated, #48 retargeted to main and merged with that unchanged tree and
+parents `7dc9821e` / `d0806119`; the [integration receipt](../reports/l04b-amiga-image-20261202/integration-20261202/README.md)
+preserves those identities. The [continuation](../reports/l04b-amiga-image-20261202/README.md)
+retains the earlier local producers and frozen queue snapshots. Native
+layout replacement and its scoped component record are complete. Follow-up
+evidence/tracker changes retain their own routine-check and integration
+gates. Broader D03 release/distribution, portable GNU-tool packaging,
+retained FPU disposition and physical-device qualification remain separate;
+the package-wide `defaultPayloadPolicySatisfied` remains **false**.
 
 **Resolve the small Amiga CP/M linker-script provenance.**
 Owner: Cowgol image format/linker support. Dependencies: D03 manifest update.

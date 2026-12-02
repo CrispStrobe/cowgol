@@ -1,0 +1,403 @@
+{
+  "status": "passed",
+  "implementation": "d080611939a6507f9d2c4771996b2442a1c03e6f",
+  "hostedCheckout": "a934cb6d88f99b7898c78c3d8473b5ac40e54f57",
+  "tree": "8e06fec783fb6d65648a5bec611808c3c3e09aca",
+  "actualSuccessfulJobs": 18,
+  "requiredWorkflows": 7,
+  "jobs": [
+    143370671333,
+    143370671807,
+    143370672176,
+    143370672434,
+    143370672929,
+    143370673212,
+    143370673905,
+    143370674105,
+    143370674459,
+    143370679530,
+    143370679920,
+    143389391222,
+    143389391304,
+    143389391306,
+    143389391367,
+    143389391376,
+    143389391515,
+    143391341021
+  ],
+  "archives": [
+    {
+      "id": 15597966175,
+      "name": "cowgol-cpm-browser-webkit",
+      "size": 12981,
+      "sha256": "9d77a790b92b949bd820a2e3f964648326a51966f6fefa7e34337b4bdb0efad5",
+      "members": 1
+    },
+    {
+      "id": 15597706045,
+      "name": "cowgol-cpm-node-windows-latest",
+      "size": 12485,
+      "sha256": "0ec684430b8159c762cfe78933547d40d2b8380c15795ad22479cdb1c815024a",
+      "members": 1
+    },
+    {
+      "id": 15596519032,
+      "name": "cowgol-cpm-browser-firefox",
+      "size": 12979,
+      "sha256": "b7bcdb31091912cb949e350bf8f1741401dab7bc8669c11088ec7e1f99b3b39c",
+      "members": 1
+    },
+    {
+      "id": 15595984605,
+      "name": "cowgol-cpm-browser-chromium",
+      "size": 12986,
+      "sha256": "d6b22b9d709188eefb87af8842ba85075ea606507e2908b1875805793aa85896",
+      "members": 1
+    },
+    {
+      "id": 15594894244,
+      "name": "cowgol-cpm-node-macos-15-intel",
+      "size": 12490,
+      "sha256": "136c7521512bbbddcf0033bf6745175a132d1051d0ecdc9289bf7f07849ea99a",
+      "members": 1
+    },
+    {
+      "id": 15594404477,
+      "name": "cowgol-cpm-node-ubuntu-24.04",
+      "size": 12488,
+      "sha256": "6f40d00255d8274f20d113a817540e41a44ca85e8eb459c9296349a9e626caa4",
+      "members": 1
+    },
+    {
+      "id": 15594095671,
+      "name": "cowgol-cpm-fresh-node-receipt",
+      "size": 17463,
+      "sha256": "9287c7f897d6dce98465b2bb89142904355940a60195aa65369838a57ce8a2c3",
+      "members": 3
+    },
+    {
+      "id": 15593546791,
+      "name": "cowgol-cpm-wasm-tools",
+      "size": 1090402,
+      "sha256": "3ba9e347093072690bab853e97381d191f420e75a08f408f5f41368362f83bed",
+      "members": 32
+    },
+    {
+      "id": 15593238963,
+      "name": "cowgol-cpm-native-references",
+      "size": 16687,
+      "sha256": "ba09f83c3c5083663eefc2899065ce87287d086af5f779edef8b544f13a66b57",
+      "members": 21
+    },
+    {
+      "id": 15593125983,
+      "name": "musashi-68000-ubuntu-24.04",
+      "size": 191968,
+      "sha256": "8eb837e910f6b6be6841c084f2c24296374ee5d21d1ffb3fcb55e323df1adcd5",
+      "members": 387
+    },
+    {
+      "id": 15592772558,
+      "name": "musashi-68000-macos-15-intel",
+      "size": 275565,
+      "sha256": "b04fb7f0b3c2245ce64824f8c7211019de6dc0612b5c0b79d96fe1257ddbe309",
+      "members": 387
+    },
+    {
+      "id": 15594690704,
+      "name": "cowasm-z80-native-macos-15-intel",
+      "size": 3395,
+      "sha256": "00627a5feae4d97cc266caccd5c4124001bd99f50a8efb91e8ac8faa08251212",
+      "members": 3
+    },
+    {
+      "id": 15593052750,
+      "name": "cowasm-z80-native-ubuntu-24.04",
+      "size": 3223,
+      "sha256": "a74318babf1a775bce378dea45c271423af5654a3698886c9185623a63ceec37",
+      "members": 3
+    },
+    {
+      "id": 15593626262,
+      "name": "cowasm-z80-native-qualification",
+      "size": 1716157,
+      "sha256": "9a4558da496429bee4d252d07a902c92642d2d96715c52b12bc7cfe05e615e87",
+      "members": 1186
+    },
+    {
+      "id": 15593019081,
+      "name": "amigacpm-image-qualification",
+      "size": 607316,
+      "sha256": "32716b6eda7687e5aafbc577dda9ba1efb90d84295fa6cfc67455612a1245c4e",
+      "members": 1169
+    },
+    {
+      "id": 15597755283,
+      "name": "original-source-cross-host-comparison",
+      "size": 2949,
+      "sha256": "9bd580d00a5f1eb9f3ec1148da4ec89d177fe6022bd4bc4312e916b3aa9fe5ce",
+      "members": 1
+    },
+    {
+      "id": 15594790767,
+      "name": "original-source-receipts-ubuntu-24.04",
+      "size": 3964,
+      "sha256": "f15979fda47e0b7651e8dd53f276c7c952d03c77ea423a5f2b5602764a9b3c7b",
+      "members": 3
+    },
+    {
+      "id": 15594695236,
+      "name": "original-source-package-macos-15-intel",
+      "size": 1090402,
+      "sha256": "50795be539f06aa1236a3d617f6696c36fb565d746868965cd14a55904347329",
+      "members": 32
+    },
+    {
+      "id": 15594425087,
+      "name": "original-source-package-ubuntu-24.04",
+      "size": 1090402,
+      "sha256": "035ffcf8fda6e53b2a9580914c7f9d0f71c28a9475b252b0d424eac2bf906cfb",
+      "members": 32
+    },
+    {
+      "id": 15593249616,
+      "name": "original-source-receipts-macos-15-intel",
+      "size": 3963,
+      "sha256": "2bf8fe2ac1f80ab47944f81a80b8fe36bf4024acfc1a172074707519cd8cb049",
+      "members": 3
+    },
+    {
+      "id": 15592578008,
+      "name": "cowgol-isolated-core-evidence",
+      "size": 13070,
+      "sha256": "3b2532b51e65e1cbddac67ba76876cc38ee2ff0991265d6de54ca9974a2e18e0",
+      "members": 7
+    },
+    {
+      "id": 15592054264,
+      "name": "cowgol-selected-target-evidence",
+      "size": 31701,
+      "sha256": "edbadb0237b9293bf873619f79a3abb2adf1acfc9c51caf36860f6dc524a1f36",
+      "members": 22
+    }
+  ],
+  "focused": [
+    {
+      "host": "musashi-68000-macos-15-intel",
+      "sourceInputs": 117,
+      "testSources": 2,
+      "commands": 28,
+      "cpuCases": 12,
+      "fpuCases": 1,
+      "loaderCases": 2,
+      "incompatibleProfiles": 7
+    },
+    {
+      "host": "musashi-68000-ubuntu-24.04",
+      "sourceInputs": 117,
+      "testSources": 2,
+      "commands": 28,
+      "cpuCases": 12,
+      "fpuCases": 1,
+      "loaderCases": 2,
+      "incompatibleProfiles": 7
+    }
+  ],
+  "loaderQualification": [
+    {
+      "host": "musashi-68000-macos-15-intel",
+      "sourceInputs": 54,
+      "testSources": 2,
+      "commands": 130,
+      "caseChecks": 64,
+      "malformedImages": 51,
+      "validExecutions": 11,
+      "allocationFailures": 1,
+      "nonseekableInputs": 1,
+      "fixtureHashes": 63,
+      "exactExpectedRamHashes": 11,
+      "hostBinaryMatchesMusashiReceipt": true
+    },
+    {
+      "host": "musashi-68000-ubuntu-24.04",
+      "sourceInputs": 54,
+      "testSources": 2,
+      "commands": 130,
+      "caseChecks": 64,
+      "malformedImages": 51,
+      "validExecutions": 11,
+      "allocationFailures": 1,
+      "nonseekableInputs": 1,
+      "fixtureHashes": 63,
+      "exactExpectedRamHashes": 11,
+      "hostBinaryMatchesMusashiReceipt": true
+    }
+  ],
+  "nativeCompilerCohorts": {
+    "amigacpm": 46,
+    "ataritos": 46,
+    "lx68k": 46
+  },
+  "z80Qualification": {
+    "cases": 50,
+    "executions": 98,
+    "hostedCases": 14,
+    "sourceBindings": 266,
+    "hostedSourceBindings": 171,
+    "payloadBindings": 987
+  },
+  "amigaImage": {
+    "focusedMethods": 8,
+    "focusedCommands": 155,
+    "focusedChecks": 75,
+    "focusedImages": 37,
+    "focusedSourceBindings": 62,
+    "productionCommands": 141,
+    "compilerFixtureExecutions": 46,
+    "wholeImageReferenceComparisons": 79,
+    "exampleImages": 6,
+    "componentSourceInputs": 7,
+    "isolatedSourceBindings": 897,
+    "preservedImagesOnFailure": 52
+  },
+  "packages": {
+    "byteIdenticalPackages": 3,
+    "originalSourceBindings": 841,
+    "filesPerPackage": 32,
+    "reconstructedPayloads": 30
+  },
+  "portableConsumers": [
+    {
+      "artifact": "cowgol-cpm-node-ubuntu-24.04",
+      "runsPerContext": 29,
+      "contexts": [
+        "main",
+        "worker"
+      ],
+      "freshWorkerPassed": true
+    },
+    {
+      "artifact": "cowgol-cpm-node-windows-latest",
+      "runsPerContext": 29,
+      "contexts": [
+        "main",
+        "worker"
+      ],
+      "freshWorkerPassed": true
+    },
+    {
+      "artifact": "cowgol-cpm-node-macos-15-intel",
+      "runsPerContext": 29,
+      "contexts": [
+        "main",
+        "worker"
+      ],
+      "freshWorkerPassed": true
+    },
+    {
+      "artifact": "cowgol-cpm-browser-chromium",
+      "runsPerContext": 31,
+      "contexts": [
+        "page",
+        "worker"
+      ],
+      "freshWorkerPassed": true
+    },
+    {
+      "artifact": "cowgol-cpm-browser-firefox",
+      "runsPerContext": 31,
+      "contexts": [
+        "page",
+        "worker"
+      ],
+      "freshWorkerPassed": true
+    },
+    {
+      "artifact": "cowgol-cpm-browser-webkit",
+      "runsPerContext": 31,
+      "contexts": [
+        "page",
+        "worker"
+      ],
+      "freshWorkerPassed": true
+    },
+    {
+      "artifact": "cowgol-cpm-fresh-node-receipt",
+      "runsPerContext": 29,
+      "contexts": [
+        "main",
+        "worker"
+      ],
+      "freshWorkerPassed": true
+    }
+  ],
+  "standaloneAssemblerSuites": [
+    {
+      "artifact": "cowasm-z80-native-ubuntu-24.04",
+      "suite": "cowasm-z80-tests.log",
+      "enumeratedMethods": 57,
+      "passedMethods": 57,
+      "excludedMethods": []
+    },
+    {
+      "artifact": "cowasm-z80-native-ubuntu-24.04",
+      "suite": "cowasm-8080-tests.log",
+      "enumeratedMethods": 33,
+      "passedMethods": 33,
+      "excludedMethods": []
+    },
+    {
+      "artifact": "cowasm-z80-native-macos-15-intel",
+      "suite": "cowasm-z80-tests.log",
+      "enumeratedMethods": 57,
+      "passedMethods": 55,
+      "excludedMethods": [
+        "test_buffered_output_failure_has_nonzero_status (__main__.CowasmZ80Tests.test_buffered_output_failure_has_nonzero_status) ... skipped '/dev/full is a Linux write-error witness'",
+        "test_short_writes_fail_and_preserve_every_published_artifact (__main__.CowasmZ80Tests.test_short_writes_fail_and_preserve_every_published_artifact) ... skipped 'POSIX pwrite fault injection uses Linux /proc'"
+      ]
+    },
+    {
+      "artifact": "cowasm-z80-native-macos-15-intel",
+      "suite": "cowasm-8080-tests.log",
+      "enumeratedMethods": 33,
+      "passedMethods": 31,
+      "excludedMethods": [
+        "test_buffered_output_failure_has_nonzero_status (__main__.Cowasm8080Tests.test_buffered_output_failure_has_nonzero_status) ... skipped '/dev/full is a Linux write-error witness'",
+        "test_short_writes_fail_and_preserve_every_published_artifact (__main__.Cowasm8080Tests.test_short_writes_fail_and_preserve_every_published_artifact) ... skipped 'POSIX pwrite fault injection uses Linux /proc'"
+      ]
+    }
+  ],
+  "archiveFileCount": 45,
+  "archivedExecutablesRun": false,
+  "testMethodExclusions": [
+    {
+      "jobId": 143370674105,
+      "line": "2026-12-02T10:22:37.3254987Z test_input_bk10dx (__main__.ConsoleInputTests.test_input_bk10dx) ... skipped 'no BK10DX emulator in this repository'"
+    },
+    {
+      "jobId": 143370679530,
+      "line": "2026-12-02T10:28:08.2067440Z test_buffered_output_failure_has_nonzero_status (__main__.CowasmZ80Tests.test_buffered_output_failure_has_nonzero_status) ... skipped '/dev/full is a Linux write-error witness'"
+    },
+    {
+      "jobId": 143370679530,
+      "line": "2026-12-02T10:28:10.2066640Z test_short_writes_fail_and_preserve_every_published_artifact (__main__.CowasmZ80Tests.test_short_writes_fail_and_preserve_every_published_artifact) ... skipped 'POSIX pwrite fault injection uses Linux /proc'"
+    },
+    {
+      "jobId": 143370679530,
+      "line": "2026-12-02T10:28:13.4228760Z test_buffered_output_failure_has_nonzero_status (__main__.Cowasm8080Tests.test_buffered_output_failure_has_nonzero_status) ... skipped '/dev/full is a Linux write-error witness'"
+    },
+    {
+      "jobId": 143370679530,
+      "line": "2026-12-02T10:28:14.3339980Z test_short_writes_fail_and_preserve_every_published_artifact (__main__.Cowasm8080Tests.test_short_writes_fail_and_preserve_every_published_artifact) ... skipped 'POSIX pwrite fault injection uses Linux /proc'"
+    }
+  ],
+  "scope": "Independent source/content verification of preserved successful hosted observations; does not execute downloaded binaries or qualify a future reconciled tree.",
+  "remainingLimits": [
+    "BK10DX console execution is explicitly skipped because there is no configured emulator; its build-only support is unchanged.",
+    "Intel macOS excludes two Linux-only write-error methods per assembler suite (/dev/full and /proc); these four exclusions are not passes.",
+    "Amiga host/probe binaries, CPU library and build.ninja are not in the native artifact upload; their recorded digests are not independently rehashed here.",
+    "Package-wide defaultPayloadPolicySatisfied remains false.",
+    "Broader D03 distribution and portable GNU tool packaging remain separate.",
+    "No physical-device qualification."
+  ]
+}

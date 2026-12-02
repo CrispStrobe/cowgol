@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "archive": {
+    "format": "tar.xz",
+    "bytes": 3445376,
+    "sha256": "68a0d2ff597596dbcc9d44c798a6d627330e9d2a388be6e5acf9033ebe1e91ef"
+  },
+  "parts": [
+    {
+      "path": "hosted-evidence.tar.xz.part000",
+      "bytes": 1048576,
+      "sha256": "911eaf1cd508dad11451878bc15ef0d28739da01fcc379dfa5a4ef2355043889"
+    },
+    {
+      "path": "hosted-evidence.tar.xz.part001",
+      "bytes": 1048576,
+      "sha256": "d658b3ad8fe4d790637c62024213fef286094af5d74071750334570df29d50d2"
+    },
+    {
+      "path": "hosted-evidence.tar.xz.part002",
+      "bytes": 1048576,
+      "sha256": "242f8af04c6cb8cbcf5fc1aa11c547574a067ec988c3c0116604b5d48f56d4c3"
+    },
+    {
+      "path": "hosted-evidence.tar.xz.part003",
+      "bytes": 299648,
+      "sha256": "51e841169b0a19e7629abe87487037685a702f013a8610566c670b2f6ff16f4e"
+    }
+  ],
+  "files": {
+    "8e06fec783fb6d65648a5bec611808c3c3e09aca.tree": {
+      "bytes": 927,
+      "sha256": "9599383df8bb0e696581c16b6b11850f77cdb50ebdf7ab14f0650f0d6e053d25"
+    },
+    "a934cb6d88f99b7898c78c3d8473b5ac40e54f57.commit": {
+      "bytes": 1201,
+      "sha256": "38958b5a2816d35b7a5a3c082912a0a758de12efdd447ca3f18e8966a4a7c252"
+    },
+    "amigacpm-image-qualification.zip": {
+      "bytes": 607316,
+      "sha256": "32716b6eda7687e5aafbc577dda9ba1efb90d84295fa6cfc67455612a1245c4e"
+    },
+    "cowasm-z80-native-macos-15-intel.zip": {
+      "bytes": 3395,
+      "sha256": "00627a5feae4d97cc266caccd5c4124001bd99f50a8efb91e8ac8faa08251212"
+    },
+    "cowasm-z80-native-qualification.zip": {
+      "bytes": 1716157,
+      "sha256": "9a4558da496429bee4d252d07a902c92642d2d96715c52b12bc7cfe05e615e87"
+    },
+    "cowasm-z80-native-ubuntu-24.04.zip": {
+      "bytes": 3223,
+      "sha256": "a74318babf1a775bce378dea45c271423af5654a3698886c9185623a63ceec37"
+    },
+    "cowgol-cpm-browser-chromium.zip": {
+      "bytes": 12986,
+      "sha256": "d6b22b9d709188eefb87af8842ba85075ea606507e2908b1875805793aa85896"
+    },
+    "cowgol-cpm-browser-firefox.zip": {
+      "bytes": 12979,
+      "sha256": "b7bcdb31091912cb949e350bf8f1741401dab7bc8669c11088ec7e1f99b3b39c"
+    },
+    "cowgol-cpm-browser-webkit.zip": {
+      "bytes": 12981,
+      "sha256": "9d77a790b92b949bd820a2e3f964648326a51966f6fefa7e34337b4bdb0efad5"
+    },
+    "cowgol-cpm-fresh-node-receipt.zip": {
+      "bytes": 17463,
+      "sha256": "9287c7f897d6dce98465b2bb89142904355940a60195aa65369838a57ce8a2c3"
+    },
+    "cowgol-cpm-native-references.zip": {
+      "bytes": 16687,
+      "sha256": "ba09f83c3c5083663eefc2899065ce87287d086af5f779edef8b544f13a66b57"
+    },
+    "cowgol-cpm-node-macos-15-intel.zip": {
+      "bytes": 12490,
+      "sha256": "136c7521512bbbddcf0033bf6745175a132d1051d0ecdc9289bf7f07849ea99a"
+    },
+    "cowgol-cpm-node-ubuntu-24.04.zip": {
+      "bytes": 12488,
+      "sha256": "6f40d00255d8274f20d113a817540e41a44ca85e8eb459c9296349a9e626caa4"
+    },
+    "cowgol-cpm-node-windows-latest.zip": {
+      "bytes": 12485,
+      "sha256": "0ec684430b8159c762cfe78933547d40d2b8380c15795ad22479cdb1c815024a"
+    },
+    "cowgol-cpm-wasm-tools.zip": {
+      "bytes": 1090402,
+      "sha256": "3ba9e347093072690bab853e97381d191f420e75a08f408f5f41368362f83bed"
+    },
+    "cowgol-isolated-core-evidence.zip": {
+      "bytes": 13070,
+      "sha256": "3b2532b51e65e1cbddac67ba76876cc38ee2ff0991265d6de54ca9974a2e18e0"
+    },
+    "cowgol-selected-target-evidence.zip": {
+      "bytes": 31701,
+      "sha256": "edbadb0237b9293bf873619f79a3abb2adf1acfc9c51caf36860f6dc524a1f36"
+    },
+    "d080611939a6507f9d2c4771996b2442a1c03e6f.commit": {
+      "bytes": 402,
+      "sha256": "9e2cb5873be400e46611b90938992418986143b93726d7cd828258690eb1e3a1"
+    },
+    "hosted-commit.json": {
+      "bytes": 2664,
+      "sha256": "6eb0c884d17e3030521b331f9ee648722ad4a75161c33c664cf9343da457e0b7"
+    },
+    "job-143370671333.log": {
+      "bytes": 128719,
+      "sha256": "4473f10dc002cd38c616eafacb928a1d1c673d1461a462dd13c155a5eca6adff"
+    },
+    "job-143370671807.log": {
+      "bytes": 29074,
+      "sha256": "c09b9a0f74aca51cadf925f5a9aa7c20c0dd4eb00069d6aef779dee434d1c2cc"
+    },
+    "job-143370672176.log": {
+      "bytes": 119200,
+      "sha256": "b2c74ff4dba9fed56ee53763e388c83e1be9540835f4c8fee5a8dde3dc7d64ce"
+    },
+    "job-143370672434.log": {
+      "bytes": 31044,
+      "sha256": "417b8de15f2a1385bfedd7ef6e7ce0d942cb9483f88bc95d9e64cf529705c80d"
+    },
+    "job-143370672929.log": {
+      "bytes": 30741,
+      "sha256": "5085afc83290404edaf6be6b6c51a11737eb3121f50fb29ca95cab9b15d94f0d"
+    },
+    "job-143370673212.log": {
+      "bytes": 117291,
+      "sha256": "be81f02d3964da85d5cb5cd3b62c71b66493e80c7450dec06d3434c6869cb222"
+    },
+    "job-143370673905.log": {
+      "bytes": 21199,
+      "sha256": "b4c06e98065c7b0a0592ec4b613a3220bbdf48e55da2df04db6c8b85bc92e02b"
+    },
+    "job-143370674105.log": {
+      "bytes": 1095621,
+      "sha256": "6df826abf3ad197042a204025dadcad9f5b411c5d1c62ae037865607ba231558"
+    },
+    "job-143370674459.log": {
+      "bytes": 26452,
+      "sha256": "b190db52f898a8bec1397cd2be8ee999625cfaebaf7a0e19c648387088402b5f"
+    },
+    "job-143370679530.log": {
+      "bytes": 39447,
+      "sha256": "74e162ea099b7ca6fcfb08bdb98080b763e6007b807a8d9caeb44fa72080b895"
+    },
+    "job-143370679920.log": {
+      "bytes": 34809,
+      "sha256": "85249ff5c2bda79f5a2df9db4560ca6c8d20bbc2d8c6926477ef32bafcdfae38"
+    },
+    "job-143389391222.log": {
+      "bytes": 56958,
+      "sha256": "847613f4648bd94d0d994b457ebb41c703a29ba919cea1a852387b94309239db"
+    },
+    "job-143389391304.log": {
+      "bytes": 61150,
+      "sha256": "08efd399fc5107d7062f1b9b4bf1840af3612aa8fdd4e3b195d00d16da020a57"
+    },
+    "job-143389391306.log": {
+      "bytes": 65417,
+      "sha256": "a87b8e1bbb41a013265854041674fca856300b09c9ccdff52045b4ff151d5071"
+    },
+    "job-143389391367.log": {
+      "bytes": 154093,
+      "sha256": "8d3d59e2986f63c908563527b0585aed7b5658564bbe822e38092d2c5a00aa3f"
+    },
+    "job-143389391376.log": {
+      "bytes": 59576,
+      "sha256": "e1584ec351e10ebc0ee966392b812bc01ada892b8239ae13512ab2bd9343a1ee"
+    },
+    "job-143389391515.log": {
+      "bytes": 73552,
+      "sha256": "454d3132f1fe33a1da0ed03ef937ecaa071aafca1384501eab5e1847aff8dc0c"
+    },
+    "job-143391341021.log": {
+      "bytes": 40784,
+      "sha256": "240e21baf5fd902f77439566526eb15c89c460e7640e39cbfa92f8d8789afa1f"
+    },
+    "metadata.json": {
+      "bytes": 67447,
+      "sha256": "4aea16ed4604f0c4aaeb7578793f9b90fb3e4f238a76c03f042a7b8ef47d30b9"
+    },
+    "musashi-68000-macos-15-intel.zip": {
+      "bytes": 275565,
+      "sha256": "b04fb7f0b3c2245ce64824f8c7211019de6dc0612b5c0b79d96fe1257ddbe309"
+    },
+    "musashi-68000-ubuntu-24.04.zip": {
+      "bytes": 191968,
+      "sha256": "8eb837e910f6b6be6841c084f2c24296374ee5d21d1ffb3fcb55e323df1adcd5"
+    },
+    "original-source-cross-host-comparison.zip": {
+      "bytes": 2949,
+      "sha256": "9bd580d00a5f1eb9f3ec1148da4ec89d177fe6022bd4bc4312e916b3aa9fe5ce"
+    },
+    "original-source-package-macos-15-intel.zip": {
+      "bytes": 1090402,
+      "sha256": "50795be539f06aa1236a3d617f6696c36fb565d746868965cd14a55904347329"
+    },
+    "original-source-package-ubuntu-24.04.zip": {
+      "bytes": 1090402,
+      "sha256": "035ffcf8fda6e53b2a9580914c7f9d0f71c28a9475b252b0d424eac2bf906cfb"
+    },
+    "original-source-receipts-macos-15-intel.zip": {
+      "bytes": 3963,
+      "sha256": "2bf8fe2ac1f80ab47944f81a80b8fe36bf4024acfc1a172074707519cd8cb049"
+    },
+    "original-source-receipts-ubuntu-24.04.zip": {
+      "bytes": 3964,
+      "sha256": "f15979fda47e0b7651e8dd53f276c7c952d03c77ea423a5f2b5602764a9b3c7b"
+    }
+  }
+}

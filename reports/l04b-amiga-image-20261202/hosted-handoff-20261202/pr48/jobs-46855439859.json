@@ -1,0 +1,35 @@
+{
+  "observedAt": "2026-12-02 09:54:32 UTC",
+  "data": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "jobs": [
+        {
+          "id": 143370673905,
+          "name": "68000 hosts and retained 68040 / ubuntu-24.04",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 46855439859,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 143370674459,
+          "name": "68000 hosts and retained 68040 / macos-15-intel",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 46855439859,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    },
+    "isError": false
+  }
+}
+
