@@ -1,0 +1,2864 @@
+{
+  "files": {
+    "full-review/after/build.log": {
+      "bytes": 193,
+      "mode": "0644",
+      "sha256": "7792a5a790c2d1a57cb58ad01399df91bca71b19e50fd5b92ca8fec0bc27c37a"
+    },
+    "full-review/after/obj/m68kcpu.o": {
+      "bytes": 82816,
+      "mode": "0644",
+      "sha256": "5eb75a95ab1ee32257c3e66f93e8ff042c4af15e6bfc478698b27f61a3fce466"
+    },
+    "full-review/after/obj/m68kdasm.o": {
+      "bytes": 172640,
+      "mode": "0644",
+      "sha256": "8f451458a5ce5960b726f4cf7038e05e767359d7730893a3f470bf106f8d97fc"
+    },
+    "full-review/after/obj/m68kmake": {
+      "bytes": 40736,
+      "mode": "0755",
+      "sha256": "fbcdc580d394c4fa2f7aac3840d653b2b014a1b49e17649c21832aa463afeaf0"
+    },
+    "full-review/after/obj/m68kops.c": {
+      "bytes": 795387,
+      "mode": "0644",
+      "sha256": "9af18370adab48f40b087ef6433c1287f1c02b3bc38bf8246fbb57293b7442db"
+    },
+    "full-review/after/obj/m68kops.h": {
+      "bytes": 772,
+      "mode": "0644",
+      "sha256": "f7a4709892d071901c677afafbab575fd99945c76cf1e9869789b54fac13199a"
+    },
+    "full-review/after/obj/m68kops.o": {
+      "bytes": 1031080,
+      "mode": "0644",
+      "sha256": "c5f266f244c1d85d1318b82525d6048c32eafff5bb31af951c4c8e87d0dec7c1"
+    },
+    "full-review/after/third_party/musashi/.gitignore": {
+      "bytes": 274,
+      "mode": "0644",
+      "sha256": "f3ab9b5f9e4bd0e89ec00c606944ee0ebf18e2517d63ffc8c64fc415e0b1b966"
+    },
+    "full-review/after/third_party/musashi/Makefile": {
+      "bytes": 948,
+      "mode": "0644",
+      "sha256": "cfdf469413d68a65ce33307d471fba7ef1e291a98a1b54ea8250579baabc0cbd"
+    },
+    "full-review/after/third_party/musashi/UPLOAD.md": {
+      "bytes": 65,
+      "mode": "0644",
+      "sha256": "f3cdd5112b7dcfaa75832baeb005818b9664419117c7ed62fd4f24296d2d4234"
+    },
+    "full-review/after/third_party/musashi/build.py": {
+      "bytes": 1542,
+      "mode": "0644",
+      "sha256": "6c87b55a48631d2e3b0bf1c973a1939890b7d091df3a1c645f6a061deb362bbe"
+    },
+    "full-review/after/third_party/musashi/example/Makefile": {
+      "bytes": 1008,
+      "mode": "0644",
+      "sha256": "f4acd27ffa92a9b9f20b10e7656928d8a790d3d8010922fc3f61f55ce601d2c8"
+    },
+    "full-review/after/third_party/musashi/example/example.txt": {
+      "bytes": 15467,
+      "mode": "0644",
+      "sha256": "73774608fed566d06f38e856da83c2e811602f6d188c5dc93ad219588aa423d2"
+    },
+    "full-review/after/third_party/musashi/example/m68k.h": {
+      "bytes": 15458,
+      "mode": "0644",
+      "sha256": "2d0776c2311af7ecfabff3857b4309c22df2a15c6d990e2a38b3d775a592cca8"
+    },
+    "full-review/after/third_party/musashi/example/m68k_in.c": {
+      "bytes": 239225,
+      "mode": "0644",
+      "sha256": "10859cc5bfc6866e684c4dcec6a57df3743d2d6f681f4834ad500914d55ae1a7"
+    },
+    "full-review/after/third_party/musashi/example/m68kconf.h": {
+      "bytes": 8485,
+      "mode": "0644",
+      "sha256": "149dbe13fcc9a749b2481c37ebc233284ff1cfb0a817b367fbe595cb385043d7"
+    },
+    "full-review/after/third_party/musashi/example/m68kcpu.c": {
+      "bytes": 52082,
+      "mode": "0644",
+      "sha256": "a90e6575db26f35f4d796d7f0c35521fde77fd7bff54b2fa0453ca9887a17cfe"
+    },
+    "full-review/after/third_party/musashi/example/m68kcpu.h": {
+      "bytes": 68621,
+      "mode": "0644",
+      "sha256": "26ad49df42b79c85e956f231a9e267745d51488145ad858dc946cb4df99e42cc"
+    },
+    "full-review/after/third_party/musashi/example/m68kdasm.c": {
+      "bytes": 111007,
+      "mode": "0644",
+      "sha256": "4226a5efd2fe68a1e3f4ff1e0db56ebd9fc288d4ba2dc45dfcac6ef79be8ab55"
+    },
+    "full-review/after/third_party/musashi/example/m68kfpu.c": {
+      "bytes": 35219,
+      "mode": "0644",
+      "sha256": "98b1103f30f94cec69a7a7623abd876524baaa47b97952b7e4186cc548744c07"
+    },
+    "full-review/after/third_party/musashi/example/m68kmake.c": {
+      "bytes": 43869,
+      "mode": "0644",
+      "sha256": "1a70ce296de34e9090ba95956f11b6266fe6c1da6a9c9a8777deb1a3bf205e09"
+    },
+    "full-review/after/third_party/musashi/example/m68kmmu.h": {
+      "bytes": 8998,
+      "mode": "0644",
+      "sha256": "9ad4387f697419a77e61d056f3a6c7d309e505776dc6151018057ae2404b84ee"
+    },
+    "full-review/after/third_party/musashi/example/osd.h": {
+      "bytes": 91,
+      "mode": "0644",
+      "sha256": "f0a4a28b015766d0a4c6e181196d3afb7d037536750a13ab721b950681212516"
+    },
+    "full-review/after/third_party/musashi/example/osd_dos.c": {
+      "bytes": 279,
+      "mode": "0644",
+      "sha256": "c86a134e362b13ae1051e1b1951cf4fff5fe58186be688beb590e8f8348a33df"
+    },
+    "full-review/after/third_party/musashi/example/osd_linux.c": {
+      "bytes": 759,
+      "mode": "0644",
+      "sha256": "4a8197fe9d9435a6d42fc9ef6009ce7332d21d5375c063328dfd07590de85613"
+    },
+    "full-review/after/third_party/musashi/example/program.bin": {
+      "bytes": 348,
+      "mode": "0644",
+      "sha256": "95fd98fa2946b271781fb9e5790ea69a67df8eba6c1e4735d71d587a75b43b50"
+    },
+    "full-review/after/third_party/musashi/example/sim.c": {
+      "bytes": 12612,
+      "mode": "0644",
+      "sha256": "0ef008d78783447e4ae8066af42f4e02cee3914790fc3c64b47638223df81a84"
+    },
+    "full-review/after/third_party/musashi/example/sim.h": {
+      "bytes": 530,
+      "mode": "0644",
+      "sha256": "9d41421cdf6ca39bbeda557e320491446b253f0d2ee879e8c0a892b8297152db"
+    },
+    "full-review/after/third_party/musashi/history.txt": {
+      "bytes": 5450,
+      "mode": "0644",
+      "sha256": "0831ee0020bc52399456d76a41c8a16edd0136719ee50eb4df4431d91571ed15"
+    },
+    "full-review/after/third_party/musashi/m68k.h": {
+      "bytes": 15458,
+      "mode": "0644",
+      "sha256": "2d0776c2311af7ecfabff3857b4309c22df2a15c6d990e2a38b3d775a592cca8"
+    },
+    "full-review/after/third_party/musashi/m68k_in.c": {
+      "bytes": 239225,
+      "mode": "0644",
+      "sha256": "10859cc5bfc6866e684c4dcec6a57df3743d2d6f681f4834ad500914d55ae1a7"
+    },
+    "full-review/after/third_party/musashi/m68kcpu.c": {
+      "bytes": 52082,
+      "mode": "0644",
+      "sha256": "a90e6575db26f35f4d796d7f0c35521fde77fd7bff54b2fa0453ca9887a17cfe"
+    },
+    "full-review/after/third_party/musashi/m68kcpu.h": {
+      "bytes": 68621,
+      "mode": "0644",
+      "sha256": "26ad49df42b79c85e956f231a9e267745d51488145ad858dc946cb4df99e42cc"
+    },
+    "full-review/after/third_party/musashi/m68kdasm.c": {
+      "bytes": 111007,
+      "mode": "0644",
+      "sha256": "4226a5efd2fe68a1e3f4ff1e0db56ebd9fc288d4ba2dc45dfcac6ef79be8ab55"
+    },
+    "full-review/after/third_party/musashi/m68kfpu.c": {
+      "bytes": 35219,
+      "mode": "0644",
+      "sha256": "98b1103f30f94cec69a7a7623abd876524baaa47b97952b7e4186cc548744c07"
+    },
+    "full-review/after/third_party/musashi/m68kmake.c": {
+      "bytes": 43869,
+      "mode": "0644",
+      "sha256": "1a70ce296de34e9090ba95956f11b6266fe6c1da6a9c9a8777deb1a3bf205e09"
+    },
+    "full-review/after/third_party/musashi/m68kmmu.h": {
+      "bytes": 8998,
+      "mode": "0644",
+      "sha256": "9ad4387f697419a77e61d056f3a6c7d309e505776dc6151018057ae2404b84ee"
+    },
+    "full-review/after/third_party/musashi/readme.txt": {
+      "bytes": 12260,
+      "mode": "0644",
+      "sha256": "e777e9d5e36069676fa37daae6bb32a3e6ecb069d8f41a48fb9adcc06a0c5998"
+    },
+    "full-review/after/third_party/musashi/softfloat/README.txt": {
+      "bytes": 3450,
+      "mode": "0644",
+      "sha256": "c71e555b87858bcbd6629ca2a1b181babaf8fe129172c15489a9eeeb56a6dc1f"
+    },
+    "full-review/after/third_party/musashi/softfloat/mamesf.h": {
+      "bytes": 2856,
+      "mode": "0644",
+      "sha256": "0060a07e2a2292bb98a79917a8ddd02ae3225173ce37d919eb7e76a8cc661aac"
+    },
+    "full-review/after/third_party/musashi/softfloat/milieu.h": {
+      "bytes": 2232,
+      "mode": "0644",
+      "sha256": "48da7850cbd2481c3d87f7bde42815d0e64d08a2772afb847b5f91d90afcf9be"
+    },
+    "full-review/after/third_party/musashi/softfloat/softfloat-macros": {
+      "bytes": 24993,
+      "mode": "0644",
+      "sha256": "003fd1da7dac65e74c3129af0a45a2fb238140d281ccf456b2f3d18ac633e840"
+    },
+    "full-review/after/third_party/musashi/softfloat/softfloat-specialize": {
+      "bytes": 16497,
+      "mode": "0644",
+      "sha256": "fd721242965459c91d3e27e76a5838816e257777072f7d3e2edc2fd59f26a6b0"
+    },
+    "full-review/after/third_party/musashi/softfloat/softfloat.c": {
+      "bytes": 158817,
+      "mode": "0644",
+      "sha256": "a9249098c1be64f346a20d72250be47e779764819afed2c6ecce7f8687476db6"
+    },
+    "full-review/after/third_party/musashi/softfloat/softfloat.h": {
+      "bytes": 17855,
+      "mode": "0644",
+      "sha256": "5cf048506ee233be66e1ec0ce7f15e0184e3758c14c41829a7f3ab0195f7b509"
+    },
+    "full-review/after/tools/lx68kemu/build.py": {
+      "bytes": 307,
+      "mode": "0644",
+      "sha256": "e29836cf0e2d30f5bff7b8e10a4401a73304d37f7bf08a709d3238901a2e245e"
+    },
+    "full-review/after/tools/lx68kemu/m68kconf.h": {
+      "bytes": 8728,
+      "mode": "0755",
+      "sha256": "042b2d5a3a75f4e2a004c2e1c7030a09ab5a8960efc3348dd7eaab862271aed7"
+    },
+    "full-review/after/tools/lx68kemu/sim.c": {
+      "bytes": 9700,
+      "mode": "0755",
+      "sha256": "6cf84e2cc35fb24ddda7533fa0ded168e50b702d16f0e03945b0f06bcfd36337"
+    },
+    "full-review/after/tools/lx68kemu/sim.h": {
+      "bytes": 545,
+      "mode": "0755",
+      "sha256": "154bec49728422b116c2a7fda6fc0a423e58d94c3c026dae27bdc53f7b450ef9"
+    },
+    "full-review/before/build.log": {
+      "bytes": 193,
+      "mode": "0644",
+      "sha256": "7792a5a790c2d1a57cb58ad01399df91bca71b19e50fd5b92ca8fec0bc27c37a"
+    },
+    "full-review/before/obj/m68kcpu.o": {
+      "bytes": 82816,
+      "mode": "0644",
+      "sha256": "5eb75a95ab1ee32257c3e66f93e8ff042c4af15e6bfc478698b27f61a3fce466"
+    },
+    "full-review/before/obj/m68kdasm.o": {
+      "bytes": 172640,
+      "mode": "0644",
+      "sha256": "8f451458a5ce5960b726f4cf7038e05e767359d7730893a3f470bf106f8d97fc"
+    },
+    "full-review/before/obj/m68kmake": {
+      "bytes": 40736,
+      "mode": "0755",
+      "sha256": "fbcdc580d394c4fa2f7aac3840d653b2b014a1b49e17649c21832aa463afeaf0"
+    },
+    "full-review/before/obj/m68kops.c": {
+      "bytes": 795223,
+      "mode": "0644",
+      "sha256": "26b55dd318f07def75c16c01b7cc04d4e57bc57a712aab8cf272e7f740020737"
+    },
+    "full-review/before/obj/m68kops.h": {
+      "bytes": 772,
+      "mode": "0644",
+      "sha256": "f7a4709892d071901c677afafbab575fd99945c76cf1e9869789b54fac13199a"
+    },
+    "full-review/before/obj/m68kops.o": {
+      "bytes": 1031080,
+      "mode": "0644",
+      "sha256": "c5f266f244c1d85d1318b82525d6048c32eafff5bb31af951c4c8e87d0dec7c1"
+    },
+    "full-review/before/third_party/musashi/.gitignore": {
+      "bytes": 274,
+      "mode": "0644",
+      "sha256": "f3ab9b5f9e4bd0e89ec00c606944ee0ebf18e2517d63ffc8c64fc415e0b1b966"
+    },
+    "full-review/before/third_party/musashi/Makefile": {
+      "bytes": 948,
+      "mode": "0644",
+      "sha256": "cfdf469413d68a65ce33307d471fba7ef1e291a98a1b54ea8250579baabc0cbd"
+    },
+    "full-review/before/third_party/musashi/UPLOAD.md": {
+      "bytes": 65,
+      "mode": "0644",
+      "sha256": "f3cdd5112b7dcfaa75832baeb005818b9664419117c7ed62fd4f24296d2d4234"
+    },
+    "full-review/before/third_party/musashi/build.py": {
+      "bytes": 1246,
+      "mode": "0644",
+      "sha256": "df555d4eb0590f730625d749dabbd6077dc49e6ed6193b0bae69898de84a8a65"
+    },
+    "full-review/before/third_party/musashi/example/Makefile": {
+      "bytes": 1008,
+      "mode": "0644",
+      "sha256": "f4acd27ffa92a9b9f20b10e7656928d8a790d3d8010922fc3f61f55ce601d2c8"
+    },
+    "full-review/before/third_party/musashi/example/example.txt": {
+      "bytes": 15467,
+      "mode": "0644",
+      "sha256": "73774608fed566d06f38e856da83c2e811602f6d188c5dc93ad219588aa423d2"
+    },
+    "full-review/before/third_party/musashi/example/m68k.h": {
+      "bytes": 15458,
+      "containedTarget": "full-review/before/third_party/musashi/m68k.h",
+      "dereferencedSymlink": "../m68k.h",
+      "mode": "0644",
+      "sha256": "2d0776c2311af7ecfabff3857b4309c22df2a15c6d990e2a38b3d775a592cca8"
+    },
+    "full-review/before/third_party/musashi/example/m68k_in.c": {
+      "bytes": 239093,
+      "containedTarget": "full-review/before/third_party/musashi/m68k_in.c",
+      "dereferencedSymlink": "../m68k_in.c",
+      "mode": "0644",
+      "sha256": "85080c4e050d08e04b52dd1bdcae85e65240d28cd04b5d161a5f07dc2331c2ba"
+    },
+    "full-review/before/third_party/musashi/example/m68kconf.h": {
+      "bytes": 8485,
+      "mode": "0644",
+      "sha256": "149dbe13fcc9a749b2481c37ebc233284ff1cfb0a817b367fbe595cb385043d7"
+    },
+    "full-review/before/third_party/musashi/example/m68kcpu.c": {
+      "bytes": 52152,
+      "containedTarget": "full-review/before/third_party/musashi/m68kcpu.c",
+      "dereferencedSymlink": "../m68kcpu.c",
+      "mode": "0644",
+      "sha256": "614393ee3a17efba0259cf9b7b0896f71a70a8fe450b371a41c03fd0addb0b07"
+    },
+    "full-review/before/third_party/musashi/example/m68kcpu.h": {
+      "bytes": 67932,
+      "containedTarget": "full-review/before/third_party/musashi/m68kcpu.h",
+      "dereferencedSymlink": "../m68kcpu.h",
+      "mode": "0644",
+      "sha256": "98ff179fc4dad11a04892a334603534bdb9e4c1234ff824fcf41ad08bb1eab02"
+    },
+    "full-review/before/third_party/musashi/example/m68kdasm.c": {
+      "bytes": 111007,
+      "containedTarget": "full-review/before/third_party/musashi/m68kdasm.c",
+      "dereferencedSymlink": "../m68kdasm.c",
+      "mode": "0644",
+      "sha256": "4226a5efd2fe68a1e3f4ff1e0db56ebd9fc288d4ba2dc45dfcac6ef79be8ab55"
+    },
+    "full-review/before/third_party/musashi/example/m68kfpu.c": {
+      "bytes": 35219,
+      "containedTarget": "full-review/before/third_party/musashi/m68kfpu.c",
+      "dereferencedSymlink": "../m68kfpu.c",
+      "mode": "0644",
+      "sha256": "98b1103f30f94cec69a7a7623abd876524baaa47b97952b7e4186cc548744c07"
+    },
+    "full-review/before/third_party/musashi/example/m68kmake.c": {
+      "bytes": 43869,
+      "containedTarget": "full-review/before/third_party/musashi/m68kmake.c",
+      "dereferencedSymlink": "../m68kmake.c",
+      "mode": "0644",
+      "sha256": "1a70ce296de34e9090ba95956f11b6266fe6c1da6a9c9a8777deb1a3bf205e09"
+    },
+    "full-review/before/third_party/musashi/example/m68kmmu.h": {
+      "bytes": 8998,
+      "containedTarget": "full-review/before/third_party/musashi/m68kmmu.h",
+      "dereferencedSymlink": "../m68kmmu.h",
+      "mode": "0644",
+      "sha256": "9ad4387f697419a77e61d056f3a6c7d309e505776dc6151018057ae2404b84ee"
+    },
+    "full-review/before/third_party/musashi/example/osd.h": {
+      "bytes": 91,
+      "mode": "0644",
+      "sha256": "f0a4a28b015766d0a4c6e181196d3afb7d037536750a13ab721b950681212516"
+    },
+    "full-review/before/third_party/musashi/example/osd_dos.c": {
+      "bytes": 279,
+      "mode": "0644",
+      "sha256": "c86a134e362b13ae1051e1b1951cf4fff5fe58186be688beb590e8f8348a33df"
+    },
+    "full-review/before/third_party/musashi/example/osd_linux.c": {
+      "bytes": 759,
+      "mode": "0644",
+      "sha256": "4a8197fe9d9435a6d42fc9ef6009ce7332d21d5375c063328dfd07590de85613"
+    },
+    "full-review/before/third_party/musashi/example/program.bin": {
+      "bytes": 348,
+      "mode": "0644",
+      "sha256": "95fd98fa2946b271781fb9e5790ea69a67df8eba6c1e4735d71d587a75b43b50"
+    },
+    "full-review/before/third_party/musashi/example/sim.c": {
+      "bytes": 12612,
+      "mode": "0644",
+      "sha256": "0ef008d78783447e4ae8066af42f4e02cee3914790fc3c64b47638223df81a84"
+    },
+    "full-review/before/third_party/musashi/example/sim.h": {
+      "bytes": 530,
+      "mode": "0644",
+      "sha256": "9d41421cdf6ca39bbeda557e320491446b253f0d2ee879e8c0a892b8297152db"
+    },
+    "full-review/before/third_party/musashi/history.txt": {
+      "bytes": 5450,
+      "mode": "0644",
+      "sha256": "0831ee0020bc52399456d76a41c8a16edd0136719ee50eb4df4431d91571ed15"
+    },
+    "full-review/before/third_party/musashi/m68k.h": {
+      "bytes": 15458,
+      "mode": "0644",
+      "sha256": "2d0776c2311af7ecfabff3857b4309c22df2a15c6d990e2a38b3d775a592cca8"
+    },
+    "full-review/before/third_party/musashi/m68k_in.c": {
+      "bytes": 239093,
+      "mode": "0644",
+      "sha256": "85080c4e050d08e04b52dd1bdcae85e65240d28cd04b5d161a5f07dc2331c2ba"
+    },
+    "full-review/before/third_party/musashi/m68kcpu.c": {
+      "bytes": 52152,
+      "mode": "0644",
+      "sha256": "614393ee3a17efba0259cf9b7b0896f71a70a8fe450b371a41c03fd0addb0b07"
+    },
+    "full-review/before/third_party/musashi/m68kcpu.h": {
+      "bytes": 67932,
+      "mode": "0644",
+      "sha256": "98ff179fc4dad11a04892a334603534bdb9e4c1234ff824fcf41ad08bb1eab02"
+    },
+    "full-review/before/third_party/musashi/m68kdasm.c": {
+      "bytes": 111007,
+      "mode": "0644",
+      "sha256": "4226a5efd2fe68a1e3f4ff1e0db56ebd9fc288d4ba2dc45dfcac6ef79be8ab55"
+    },
+    "full-review/before/third_party/musashi/m68kfpu.c": {
+      "bytes": 35219,
+      "mode": "0644",
+      "sha256": "98b1103f30f94cec69a7a7623abd876524baaa47b97952b7e4186cc548744c07"
+    },
+    "full-review/before/third_party/musashi/m68kmake.c": {
+      "bytes": 43869,
+      "mode": "0644",
+      "sha256": "1a70ce296de34e9090ba95956f11b6266fe6c1da6a9c9a8777deb1a3bf205e09"
+    },
+    "full-review/before/third_party/musashi/m68kmmu.h": {
+      "bytes": 8998,
+      "mode": "0644",
+      "sha256": "9ad4387f697419a77e61d056f3a6c7d309e505776dc6151018057ae2404b84ee"
+    },
+    "full-review/before/third_party/musashi/readme.txt": {
+      "bytes": 12260,
+      "mode": "0644",
+      "sha256": "e777e9d5e36069676fa37daae6bb32a3e6ecb069d8f41a48fb9adcc06a0c5998"
+    },
+    "full-review/before/third_party/musashi/softfloat/README.txt": {
+      "bytes": 3450,
+      "mode": "0644",
+      "sha256": "c71e555b87858bcbd6629ca2a1b181babaf8fe129172c15489a9eeeb56a6dc1f"
+    },
+    "full-review/before/third_party/musashi/softfloat/mamesf.h": {
+      "bytes": 2856,
+      "mode": "0644",
+      "sha256": "0060a07e2a2292bb98a79917a8ddd02ae3225173ce37d919eb7e76a8cc661aac"
+    },
+    "full-review/before/third_party/musashi/softfloat/milieu.h": {
+      "bytes": 2232,
+      "mode": "0644",
+      "sha256": "48da7850cbd2481c3d87f7bde42815d0e64d08a2772afb847b5f91d90afcf9be"
+    },
+    "full-review/before/third_party/musashi/softfloat/softfloat-macros": {
+      "bytes": 24993,
+      "mode": "0644",
+      "sha256": "003fd1da7dac65e74c3129af0a45a2fb238140d281ccf456b2f3d18ac633e840"
+    },
+    "full-review/before/third_party/musashi/softfloat/softfloat-specialize": {
+      "bytes": 16497,
+      "mode": "0644",
+      "sha256": "fd721242965459c91d3e27e76a5838816e257777072f7d3e2edc2fd59f26a6b0"
+    },
+    "full-review/before/third_party/musashi/softfloat/softfloat.c": {
+      "bytes": 158817,
+      "mode": "0644",
+      "sha256": "a9249098c1be64f346a20d72250be47e779764819afed2c6ecce7f8687476db6"
+    },
+    "full-review/before/third_party/musashi/softfloat/softfloat.h": {
+      "bytes": 17855,
+      "mode": "0644",
+      "sha256": "5cf048506ee233be66e1ec0ce7f15e0184e3758c14c41829a7f3ab0195f7b509"
+    },
+    "full-review/before/tools/lx68kemu/build.py": {
+      "bytes": 307,
+      "mode": "0644",
+      "sha256": "e29836cf0e2d30f5bff7b8e10a4401a73304d37f7bf08a709d3238901a2e245e"
+    },
+    "full-review/before/tools/lx68kemu/m68kconf.h": {
+      "bytes": 8728,
+      "mode": "0755",
+      "sha256": "042b2d5a3a75f4e2a004c2e1c7030a09ab5a8960efc3348dd7eaab862271aed7"
+    },
+    "full-review/before/tools/lx68kemu/sim.c": {
+      "bytes": 9700,
+      "mode": "0755",
+      "sha256": "6cf84e2cc35fb24ddda7533fa0ded168e50b702d16f0e03945b0f06bcfd36337"
+    },
+    "full-review/before/tools/lx68kemu/sim.h": {
+      "bytes": 545,
+      "mode": "0755",
+      "sha256": "154bec49728422b116c2a7fda6fc0a423e58d94c3c026dae27bdc53f7b450ef9"
+    },
+    "full-review/receipt.json": {
+      "bytes": 448,
+      "mode": "0644",
+      "sha256": "eccd404a688301eb093c4ebd7560aec80e9f786116a525309cf59f35b50ca86e"
+    },
+    "helpers/package_evidence.py": {
+      "bytes": 9163,
+      "mode": "0755",
+      "sha256": "00a9f57d25fb121ad3ed8cc5ebc1610bdb5ce8db9eeea91c227ac821f5f6f2c8"
+    },
+    "helpers/verify_evidence.py": {
+      "bytes": 4155,
+      "mode": "0755",
+      "sha256": "9c0dfed46bb9c6de06861f4667c70cda3c7531f74ac05d1bc4ca2d81461db384"
+    },
+    "provenance/source-verification.json": {
+      "bytes": 114006,
+      "mode": "0644",
+      "sha256": "65f85cbeb48e390fb677e702b6cac39762375d87461b18b484f29de79b277e35"
+    },
+    "public-image-inventory/head-commit.json": {
+      "bytes": 1636,
+      "mode": "0644",
+      "sha256": "90080f249b1ee1018e2a573bc57fbaf67fbd538ba22c48029b62b312e506946e"
+    },
+    "public-image-inventory/historical-ccpp.yml": {
+      "bytes": 2523,
+      "mode": "0644",
+      "sha256": "89d1c5bd424a819609762f13c9423a4d96d4c50564cc868502bedca9e12f0dc7"
+    },
+    "public-image-inventory/inventory-receipt.json": {
+      "bytes": 230619,
+      "mode": "0644",
+      "sha256": "01447e3f0e34b29cb791b6ab4a617ceead350d18efbc93967f7b750dc5c410c3"
+    },
+    "public-image-inventory/merge-commit.json": {
+      "bytes": 2663,
+      "mode": "0644",
+      "sha256": "4974ada539a7cbbaca72e56e20b9901e295c0e989762d93b22b45fb1b95053ac"
+    },
+    "run/68000-build.stderr": {
+      "bytes": 0,
+      "mode": "0644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run/68000-build.stdout": {
+      "bytes": 1399,
+      "mode": "0644",
+      "sha256": "7b4dc9bafcf68cb2fbb320909d43fa3d641f1647ae294aabf39cf547dccb851f"
+    },
+    "run/68000-graph.stderr": {
+      "bytes": 0,
+      "mode": "0644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run/68000-graph.stdout": {
+      "bytes": 193,
+      "mode": "0644",
+      "sha256": "6e7cbd5532d1c69b90054a018a68803a79616648cdb55e694234c80c30793723"
+    },
+    "run/68000-source/.ninja_log": {
+      "bytes": 2608,
+      "mode": "0644",
+      "sha256": "5327ebfeaf6d28699ed54e96729f51a5b0fa49324293d36b362bd953842439d5"
+    },
+    "run/68000-source/.obj/+all/bin/amigacpmemu/sandbox/.obj/tools/amigacpmemu/+amigacpmemu/amigacpmemu": {
+      "bytes": 994136,
+      "containedTarget": "run/68000-source/.obj/tools/amigacpmemu/+amigacpmemu/amigacpmemu",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/.obj/tools/amigacpmemu/+amigacpmemu/amigacpmemu",
+      "mode": "0755",
+      "sha256": "e3d288739ec4df359813474b35ca64432b151d8d762715b8869bc2b08faed882"
+    },
+    "run/68000-source/.obj/+all/bin/ataritosemu/sandbox/.obj/tools/ataritosemu/+ataritosemu/ataritosemu": {
+      "bytes": 973040,
+      "containedTarget": "run/68000-source/.obj/tools/ataritosemu/+ataritosemu/ataritosemu",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/.obj/tools/ataritosemu/+ataritosemu/ataritosemu",
+      "mode": "0755",
+      "sha256": "76a52e921c044f63acc9aef6d0803c923e6438a15770920d08956a71a2d47419"
+    },
+    "run/68000-source/.obj/build.ninja": {
+      "bytes": 34504,
+      "mode": "0644",
+      "sha256": "a479c40a0f54a29e825b64463eb990f62f7f30156e38eb09e921091c0ce1f44d"
+    },
+    "run/68000-source/.obj/build.targets": {
+      "bytes": 2583,
+      "mode": "0644",
+      "sha256": "1d12729b90742fe6e4b5af2f707bc54798e30fc3ef6af4aedb516bb9dfe961c9"
+    },
+    "run/68000-source/.obj/compile_commands.json": {
+      "bytes": 5034,
+      "mode": "0644",
+      "sha256": "d19d77bf52c2a99c33b5ac4d753692cfc8987e46cb97097b9825fb981fc08201"
+    },
+    "run/68000-source/.obj/third_party/musashi/+m68kmake/m68kmake": {
+      "bytes": 54672,
+      "mode": "0755",
+      "sha256": "a368018370d32d2f055ff50e3a2f124e1f22a4c859efea574aa7d96eca2a9b14"
+    },
+    "run/68000-source/.obj/third_party/musashi/+m68kmake/sandbox/.obj/third_party/musashi/+m68kmake/third_party/musashi/m68kmake.c/m68kmake.o": {
+      "bytes": 59400,
+      "containedTarget": "run/68000-source/.obj/third_party/musashi/+m68kmake/third_party/musashi/m68kmake.c/m68kmake.o",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/.obj/third_party/musashi/+m68kmake/third_party/musashi/m68kmake.c/m68kmake.o",
+      "mode": "0644",
+      "sha256": "a2fc745bf2a8c9f33594535cc7288c71a79b72858e451f90f1b4b5d376d98f46"
+    },
+    "run/68000-source/.obj/third_party/musashi/+m68kmake/third_party/musashi/m68kmake.c/m68kmake.o": {
+      "bytes": 59400,
+      "mode": "0644",
+      "sha256": "a2fc745bf2a8c9f33594535cc7288c71a79b72858e451f90f1b4b5d376d98f46"
+    },
+    "run/68000-source/.obj/third_party/musashi/+m68kmake/third_party/musashi/m68kmake.c/sandbox/third_party/musashi/m68kmake.c": {
+      "bytes": 43869,
+      "containedTarget": "run/68000-source/third_party/musashi/m68kmake.c",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/third_party/musashi/m68kmake.c",
+      "mode": "0644",
+      "sha256": "1a70ce296de34e9090ba95956f11b6266fe6c1da6a9c9a8777deb1a3bf205e09"
+    },
+    "run/68000-source/.obj/third_party/musashi/+m68kops/m68kops.c": {
+      "bytes": 795387,
+      "mode": "0644",
+      "sha256": "9af18370adab48f40b087ef6433c1287f1c02b3bc38bf8246fbb57293b7442db"
+    },
+    "run/68000-source/.obj/third_party/musashi/+m68kops/m68kops.h": {
+      "bytes": 772,
+      "mode": "0644",
+      "sha256": "f7a4709892d071901c677afafbab575fd99945c76cf1e9869789b54fac13199a"
+    },
+    "run/68000-source/.obj/third_party/musashi/+m68kops/sandbox/.obj/third_party/musashi/+m68kmake/m68kmake": {
+      "bytes": 54672,
+      "containedTarget": "run/68000-source/.obj/third_party/musashi/+m68kmake/m68kmake",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/.obj/third_party/musashi/+m68kmake/m68kmake",
+      "mode": "0755",
+      "sha256": "a368018370d32d2f055ff50e3a2f124e1f22a4c859efea574aa7d96eca2a9b14"
+    },
+    "run/68000-source/.obj/third_party/musashi/+m68kops/sandbox/third_party/musashi/m68k_in.c": {
+      "bytes": 239225,
+      "containedTarget": "run/68000-source/third_party/musashi/m68k_in.c",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/third_party/musashi/m68k_in.c",
+      "mode": "0644",
+      "sha256": "10859cc5bfc6866e684c4dcec6a57df3743d2d6f681f4834ad500914d55ae1a7"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+amigacpmemu/amigacpmemu": {
+      "bytes": 994136,
+      "mode": "0755",
+      "sha256": "e3d288739ec4df359813474b35ca64432b151d8d762715b8869bc2b08faed882"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+amigacpmemu/sandbox/.obj/tools/amigacpmemu/+amigacpmemu/tools/amigacpmemu/bdos.c/bdos.o": {
+      "bytes": 18016,
+      "containedTarget": "run/68000-source/.obj/tools/amigacpmemu/+amigacpmemu/tools/amigacpmemu/bdos.c/bdos.o",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/.obj/tools/amigacpmemu/+amigacpmemu/tools/amigacpmemu/bdos.c/bdos.o",
+      "mode": "0644",
+      "sha256": "8726edef5c0cfb120fa458567ba965a568b40cb2360d73aaea5f652d21ba2712"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+amigacpmemu/sandbox/.obj/tools/amigacpmemu/+amigacpmemu/tools/amigacpmemu/bios.c/bios.o": {
+      "bytes": 5912,
+      "containedTarget": "run/68000-source/.obj/tools/amigacpmemu/+amigacpmemu/tools/amigacpmemu/bios.c/bios.o",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/.obj/tools/amigacpmemu/+amigacpmemu/tools/amigacpmemu/bios.c/bios.o",
+      "mode": "0644",
+      "sha256": "7117929199fd7f51daf9fa15b519f146bd44580ed7227cd9a0caaa11548b1529"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+amigacpmemu/sandbox/.obj/tools/amigacpmemu/+amigacpmemu/tools/amigacpmemu/fileio.c/fileio.o": {
+      "bytes": 23768,
+      "containedTarget": "run/68000-source/.obj/tools/amigacpmemu/+amigacpmemu/tools/amigacpmemu/fileio.c/fileio.o",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/.obj/tools/amigacpmemu/+amigacpmemu/tools/amigacpmemu/fileio.c/fileio.o",
+      "mode": "0644",
+      "sha256": "e7f5f3a3cf4a775b3c014ad274e380d968f6f6d5d83f499232305f0e1980c562"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+amigacpmemu/sandbox/.obj/tools/amigacpmemu/+amigacpmemu/tools/amigacpmemu/sim.c/sim.o": {
+      "bytes": 26304,
+      "containedTarget": "run/68000-source/.obj/tools/amigacpmemu/+amigacpmemu/tools/amigacpmemu/sim.c/sim.o",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/.obj/tools/amigacpmemu/+amigacpmemu/tools/amigacpmemu/sim.c/sim.o",
+      "mode": "0644",
+      "sha256": "867c5b976585fd02a2de007cc949ac36cdde1a990451131cc9ff9ddc83fc8e7c"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+amigacpmemu/sandbox/.obj/tools/amigacpmemu/+amigacpmemu/tools/amigacpmemu/xbios.c/xbios.o": {
+      "bytes": 5920,
+      "containedTarget": "run/68000-source/.obj/tools/amigacpmemu/+amigacpmemu/tools/amigacpmemu/xbios.c/xbios.o",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/.obj/tools/amigacpmemu/+amigacpmemu/tools/amigacpmemu/xbios.c/xbios.o",
+      "mode": "0644",
+      "sha256": "1d7e28ed5b1b182afb1612573b95ed2da57e13387b856713af195627a2148a59"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+amigacpmemu/sandbox/.obj/tools/amigacpmemu/+musashi_hdr/m68kconf.h": {
+      "bytes": 8744,
+      "containedTarget": "run/68000-source/.obj/tools/amigacpmemu/+musashi_hdr/m68kconf.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/.obj/tools/amigacpmemu/+musashi_hdr/m68kconf.h",
+      "mode": "0755",
+      "sha256": "bc6979538dbd98d5112b255310086a9f1d23ee46335f7c2baf8f062d7fb225e1"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+amigacpmemu/sandbox/.obj/tools/amigacpmemu/+musashi_lib/musashi.a": {
+      "bytes": 1559784,
+      "containedTarget": "run/68000-source/.obj/tools/amigacpmemu/+musashi_lib/musashi.a",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/.obj/tools/amigacpmemu/+musashi_lib/musashi.a",
+      "mode": "0644",
+      "sha256": "0d698033574c68c53dae0799c1cc85ad7e7184725d7da3902fa0ad0b3f4674be"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+amigacpmemu/tools/amigacpmemu/bdos.c/bdos.o": {
+      "bytes": 18016,
+      "mode": "0644",
+      "sha256": "8726edef5c0cfb120fa458567ba965a568b40cb2360d73aaea5f652d21ba2712"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+amigacpmemu/tools/amigacpmemu/bdos.c/sandbox/.obj/tools/amigacpmemu/+musashi_hdr/m68kconf.h": {
+      "bytes": 8744,
+      "containedTarget": "run/68000-source/.obj/tools/amigacpmemu/+musashi_hdr/m68kconf.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/.obj/tools/amigacpmemu/+musashi_hdr/m68kconf.h",
+      "mode": "0755",
+      "sha256": "bc6979538dbd98d5112b255310086a9f1d23ee46335f7c2baf8f062d7fb225e1"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+amigacpmemu/tools/amigacpmemu/bdos.c/sandbox/third_party/musashi/m68k.h": {
+      "bytes": 15458,
+      "containedTarget": "run/68000-source/third_party/musashi/m68k.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/third_party/musashi/m68k.h",
+      "mode": "0644",
+      "sha256": "2d0776c2311af7ecfabff3857b4309c22df2a15c6d990e2a38b3d775a592cca8"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+amigacpmemu/tools/amigacpmemu/bdos.c/sandbox/tools/amigacpmemu/bdos.c": {
+      "bytes": 4318,
+      "containedTarget": "run/68000-source/tools/amigacpmemu/bdos.c",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/tools/amigacpmemu/bdos.c",
+      "mode": "0644",
+      "sha256": "0a62ef0b956e536fad877996e43b749a70d553c0203c7ccc723b761c3767e344"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+amigacpmemu/tools/amigacpmemu/bdos.c/sandbox/tools/amigacpmemu/fileio.h": {
+      "bytes": 883,
+      "containedTarget": "run/68000-source/tools/amigacpmemu/fileio.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/tools/amigacpmemu/fileio.h",
+      "mode": "0644",
+      "sha256": "d34422de38bef95291ea085342ffe3b7a4a508fec2bc6be912226e4e87b8cd37"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+amigacpmemu/tools/amigacpmemu/bdos.c/sandbox/tools/amigacpmemu/sim.h": {
+      "bytes": 831,
+      "containedTarget": "run/68000-source/tools/amigacpmemu/sim.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/tools/amigacpmemu/sim.h",
+      "mode": "0755",
+      "sha256": "b132aaecf878d48fdffa12570673edb4cbfb1fa65c1826e5c8889c417574ec7d"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+amigacpmemu/tools/amigacpmemu/bios.c/bios.o": {
+      "bytes": 5912,
+      "mode": "0644",
+      "sha256": "7117929199fd7f51daf9fa15b519f146bd44580ed7227cd9a0caaa11548b1529"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+amigacpmemu/tools/amigacpmemu/bios.c/sandbox/.obj/tools/amigacpmemu/+musashi_hdr/m68kconf.h": {
+      "bytes": 8744,
+      "containedTarget": "run/68000-source/.obj/tools/amigacpmemu/+musashi_hdr/m68kconf.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/.obj/tools/amigacpmemu/+musashi_hdr/m68kconf.h",
+      "mode": "0755",
+      "sha256": "bc6979538dbd98d5112b255310086a9f1d23ee46335f7c2baf8f062d7fb225e1"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+amigacpmemu/tools/amigacpmemu/bios.c/sandbox/third_party/musashi/m68k.h": {
+      "bytes": 15458,
+      "containedTarget": "run/68000-source/third_party/musashi/m68k.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/third_party/musashi/m68k.h",
+      "mode": "0644",
+      "sha256": "2d0776c2311af7ecfabff3857b4309c22df2a15c6d990e2a38b3d775a592cca8"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+amigacpmemu/tools/amigacpmemu/bios.c/sandbox/tools/amigacpmemu/bios.c": {
+      "bytes": 223,
+      "containedTarget": "run/68000-source/tools/amigacpmemu/bios.c",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/tools/amigacpmemu/bios.c",
+      "mode": "0644",
+      "sha256": "a05d53bc72b670486008fcca689210a533a32750cf9675ad0345064c64372b75"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+amigacpmemu/tools/amigacpmemu/bios.c/sandbox/tools/amigacpmemu/fileio.h": {
+      "bytes": 883,
+      "containedTarget": "run/68000-source/tools/amigacpmemu/fileio.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/tools/amigacpmemu/fileio.h",
+      "mode": "0644",
+      "sha256": "d34422de38bef95291ea085342ffe3b7a4a508fec2bc6be912226e4e87b8cd37"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+amigacpmemu/tools/amigacpmemu/bios.c/sandbox/tools/amigacpmemu/sim.h": {
+      "bytes": 831,
+      "containedTarget": "run/68000-source/tools/amigacpmemu/sim.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/tools/amigacpmemu/sim.h",
+      "mode": "0755",
+      "sha256": "b132aaecf878d48fdffa12570673edb4cbfb1fa65c1826e5c8889c417574ec7d"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+amigacpmemu/tools/amigacpmemu/fileio.c/fileio.o": {
+      "bytes": 23768,
+      "mode": "0644",
+      "sha256": "e7f5f3a3cf4a775b3c014ad274e380d968f6f6d5d83f499232305f0e1980c562"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+amigacpmemu/tools/amigacpmemu/fileio.c/sandbox/.obj/tools/amigacpmemu/+musashi_hdr/m68kconf.h": {
+      "bytes": 8744,
+      "containedTarget": "run/68000-source/.obj/tools/amigacpmemu/+musashi_hdr/m68kconf.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/.obj/tools/amigacpmemu/+musashi_hdr/m68kconf.h",
+      "mode": "0755",
+      "sha256": "bc6979538dbd98d5112b255310086a9f1d23ee46335f7c2baf8f062d7fb225e1"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+amigacpmemu/tools/amigacpmemu/fileio.c/sandbox/third_party/musashi/m68k.h": {
+      "bytes": 15458,
+      "containedTarget": "run/68000-source/third_party/musashi/m68k.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/third_party/musashi/m68k.h",
+      "mode": "0644",
+      "sha256": "2d0776c2311af7ecfabff3857b4309c22df2a15c6d990e2a38b3d775a592cca8"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+amigacpmemu/tools/amigacpmemu/fileio.c/sandbox/tools/amigacpmemu/fileio.c": {
+      "bytes": 9184,
+      "containedTarget": "run/68000-source/tools/amigacpmemu/fileio.c",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/tools/amigacpmemu/fileio.c",
+      "mode": "0644",
+      "sha256": "48368c485adbbc891b58cc2805d2cf993152ed3bef16a187b4293dbb1b56c2cf"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+amigacpmemu/tools/amigacpmemu/fileio.c/sandbox/tools/amigacpmemu/fileio.h": {
+      "bytes": 883,
+      "containedTarget": "run/68000-source/tools/amigacpmemu/fileio.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/tools/amigacpmemu/fileio.h",
+      "mode": "0644",
+      "sha256": "d34422de38bef95291ea085342ffe3b7a4a508fec2bc6be912226e4e87b8cd37"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+amigacpmemu/tools/amigacpmemu/fileio.c/sandbox/tools/amigacpmemu/sim.h": {
+      "bytes": 831,
+      "containedTarget": "run/68000-source/tools/amigacpmemu/sim.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/tools/amigacpmemu/sim.h",
+      "mode": "0755",
+      "sha256": "b132aaecf878d48fdffa12570673edb4cbfb1fa65c1826e5c8889c417574ec7d"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+amigacpmemu/tools/amigacpmemu/sim.c/sandbox/.obj/tools/amigacpmemu/+musashi_hdr/m68kconf.h": {
+      "bytes": 8744,
+      "containedTarget": "run/68000-source/.obj/tools/amigacpmemu/+musashi_hdr/m68kconf.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/.obj/tools/amigacpmemu/+musashi_hdr/m68kconf.h",
+      "mode": "0755",
+      "sha256": "bc6979538dbd98d5112b255310086a9f1d23ee46335f7c2baf8f062d7fb225e1"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+amigacpmemu/tools/amigacpmemu/sim.c/sandbox/third_party/musashi/m68k.h": {
+      "bytes": 15458,
+      "containedTarget": "run/68000-source/third_party/musashi/m68k.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/third_party/musashi/m68k.h",
+      "mode": "0644",
+      "sha256": "2d0776c2311af7ecfabff3857b4309c22df2a15c6d990e2a38b3d775a592cca8"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+amigacpmemu/tools/amigacpmemu/sim.c/sandbox/tools/amigacpmemu/fileio.h": {
+      "bytes": 883,
+      "containedTarget": "run/68000-source/tools/amigacpmemu/fileio.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/tools/amigacpmemu/fileio.h",
+      "mode": "0644",
+      "sha256": "d34422de38bef95291ea085342ffe3b7a4a508fec2bc6be912226e4e87b8cd37"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+amigacpmemu/tools/amigacpmemu/sim.c/sandbox/tools/amigacpmemu/sim.c": {
+      "bytes": 7937,
+      "containedTarget": "run/68000-source/tools/amigacpmemu/sim.c",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/tools/amigacpmemu/sim.c",
+      "mode": "0755",
+      "sha256": "0a37378b41d8b9d14183d1daad6f186427b65c0ae712e66a48957920ee06308c"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+amigacpmemu/tools/amigacpmemu/sim.c/sandbox/tools/amigacpmemu/sim.h": {
+      "bytes": 831,
+      "containedTarget": "run/68000-source/tools/amigacpmemu/sim.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/tools/amigacpmemu/sim.h",
+      "mode": "0755",
+      "sha256": "b132aaecf878d48fdffa12570673edb4cbfb1fa65c1826e5c8889c417574ec7d"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+amigacpmemu/tools/amigacpmemu/sim.c/sim.o": {
+      "bytes": 26304,
+      "mode": "0644",
+      "sha256": "867c5b976585fd02a2de007cc949ac36cdde1a990451131cc9ff9ddc83fc8e7c"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+amigacpmemu/tools/amigacpmemu/xbios.c/sandbox/.obj/tools/amigacpmemu/+musashi_hdr/m68kconf.h": {
+      "bytes": 8744,
+      "containedTarget": "run/68000-source/.obj/tools/amigacpmemu/+musashi_hdr/m68kconf.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/.obj/tools/amigacpmemu/+musashi_hdr/m68kconf.h",
+      "mode": "0755",
+      "sha256": "bc6979538dbd98d5112b255310086a9f1d23ee46335f7c2baf8f062d7fb225e1"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+amigacpmemu/tools/amigacpmemu/xbios.c/sandbox/third_party/musashi/m68k.h": {
+      "bytes": 15458,
+      "containedTarget": "run/68000-source/third_party/musashi/m68k.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/third_party/musashi/m68k.h",
+      "mode": "0644",
+      "sha256": "2d0776c2311af7ecfabff3857b4309c22df2a15c6d990e2a38b3d775a592cca8"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+amigacpmemu/tools/amigacpmemu/xbios.c/sandbox/tools/amigacpmemu/fileio.h": {
+      "bytes": 883,
+      "containedTarget": "run/68000-source/tools/amigacpmemu/fileio.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/tools/amigacpmemu/fileio.h",
+      "mode": "0644",
+      "sha256": "d34422de38bef95291ea085342ffe3b7a4a508fec2bc6be912226e4e87b8cd37"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+amigacpmemu/tools/amigacpmemu/xbios.c/sandbox/tools/amigacpmemu/sim.h": {
+      "bytes": 831,
+      "containedTarget": "run/68000-source/tools/amigacpmemu/sim.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/tools/amigacpmemu/sim.h",
+      "mode": "0755",
+      "sha256": "b132aaecf878d48fdffa12570673edb4cbfb1fa65c1826e5c8889c417574ec7d"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+amigacpmemu/tools/amigacpmemu/xbios.c/sandbox/tools/amigacpmemu/xbios.c": {
+      "bytes": 224,
+      "containedTarget": "run/68000-source/tools/amigacpmemu/xbios.c",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/tools/amigacpmemu/xbios.c",
+      "mode": "0644",
+      "sha256": "0fec34e4b333152fc022c9b6616162a44199091b70c30532b1943adc1b548aa4"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+amigacpmemu/tools/amigacpmemu/xbios.c/xbios.o": {
+      "bytes": 5920,
+      "mode": "0644",
+      "sha256": "1d7e28ed5b1b182afb1612573b95ed2da57e13387b856713af195627a2148a59"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+musashi/third_party/musashi/+m68kops/m68kops.c/m68kops.o": {
+      "bytes": 1271712,
+      "mode": "0644",
+      "sha256": "59f411b8e6d1b72db271d62cf3508fceed7ea6aa44597c22b9acd50f9a69fe0a"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+musashi/third_party/musashi/+m68kops/m68kops.c/sandbox/.obj/third_party/musashi/+m68kops/m68kops.c": {
+      "bytes": 795387,
+      "containedTarget": "run/68000-source/.obj/third_party/musashi/+m68kops/m68kops.c",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/.obj/third_party/musashi/+m68kops/m68kops.c",
+      "mode": "0644",
+      "sha256": "9af18370adab48f40b087ef6433c1287f1c02b3bc38bf8246fbb57293b7442db"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+musashi/third_party/musashi/+m68kops/m68kops.c/sandbox/.obj/third_party/musashi/+m68kops/m68kops.h": {
+      "bytes": 772,
+      "containedTarget": "run/68000-source/.obj/third_party/musashi/+m68kops/m68kops.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/.obj/third_party/musashi/+m68kops/m68kops.h",
+      "mode": "0644",
+      "sha256": "f7a4709892d071901c677afafbab575fd99945c76cf1e9869789b54fac13199a"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+musashi/third_party/musashi/+m68kops/m68kops.c/sandbox/.obj/tools/amigacpmemu/+musashi_hdr/m68kconf.h": {
+      "bytes": 8744,
+      "containedTarget": "run/68000-source/.obj/tools/amigacpmemu/+musashi_hdr/m68kconf.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/.obj/tools/amigacpmemu/+musashi_hdr/m68kconf.h",
+      "mode": "0755",
+      "sha256": "bc6979538dbd98d5112b255310086a9f1d23ee46335f7c2baf8f062d7fb225e1"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+musashi/third_party/musashi/+m68kops/m68kops.c/sandbox/third_party/musashi/m68k.h": {
+      "bytes": 15458,
+      "containedTarget": "run/68000-source/third_party/musashi/m68k.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/third_party/musashi/m68k.h",
+      "mode": "0644",
+      "sha256": "2d0776c2311af7ecfabff3857b4309c22df2a15c6d990e2a38b3d775a592cca8"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+musashi/third_party/musashi/+m68kops/m68kops.c/sandbox/third_party/musashi/m68kcpu.h": {
+      "bytes": 68621,
+      "containedTarget": "run/68000-source/third_party/musashi/m68kcpu.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/third_party/musashi/m68kcpu.h",
+      "mode": "0644",
+      "sha256": "26ad49df42b79c85e956f231a9e267745d51488145ad858dc946cb4df99e42cc"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+musashi/third_party/musashi/+m68kops/m68kops.c/sandbox/tools/amigacpmemu/m68kconf.h": {
+      "bytes": 8744,
+      "containedTarget": "run/68000-source/tools/amigacpmemu/m68kconf.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/tools/amigacpmemu/m68kconf.h",
+      "mode": "0755",
+      "sha256": "bc6979538dbd98d5112b255310086a9f1d23ee46335f7c2baf8f062d7fb225e1"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+musashi/third_party/musashi/m68kcpu.c/m68kcpu.o": {
+      "bytes": 55872,
+      "mode": "0644",
+      "sha256": "eb1ccf91a572616bd0943561172dad250928f2d9a88d74797b01e2ad2718155e"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+musashi/third_party/musashi/m68kcpu.c/sandbox/.obj/third_party/musashi/+m68kops/m68kops.h": {
+      "bytes": 772,
+      "containedTarget": "run/68000-source/.obj/third_party/musashi/+m68kops/m68kops.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/.obj/third_party/musashi/+m68kops/m68kops.h",
+      "mode": "0644",
+      "sha256": "f7a4709892d071901c677afafbab575fd99945c76cf1e9869789b54fac13199a"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+musashi/third_party/musashi/m68kcpu.c/sandbox/.obj/tools/amigacpmemu/+musashi_hdr/m68kconf.h": {
+      "bytes": 8744,
+      "containedTarget": "run/68000-source/.obj/tools/amigacpmemu/+musashi_hdr/m68kconf.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/.obj/tools/amigacpmemu/+musashi_hdr/m68kconf.h",
+      "mode": "0755",
+      "sha256": "bc6979538dbd98d5112b255310086a9f1d23ee46335f7c2baf8f062d7fb225e1"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+musashi/third_party/musashi/m68kcpu.c/sandbox/third_party/musashi/m68k.h": {
+      "bytes": 15458,
+      "containedTarget": "run/68000-source/third_party/musashi/m68k.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/third_party/musashi/m68k.h",
+      "mode": "0644",
+      "sha256": "2d0776c2311af7ecfabff3857b4309c22df2a15c6d990e2a38b3d775a592cca8"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+musashi/third_party/musashi/m68kcpu.c/sandbox/third_party/musashi/m68kcpu.c": {
+      "bytes": 52082,
+      "containedTarget": "run/68000-source/third_party/musashi/m68kcpu.c",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/third_party/musashi/m68kcpu.c",
+      "mode": "0644",
+      "sha256": "a90e6575db26f35f4d796d7f0c35521fde77fd7bff54b2fa0453ca9887a17cfe"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+musashi/third_party/musashi/m68kcpu.c/sandbox/third_party/musashi/m68kcpu.h": {
+      "bytes": 68621,
+      "containedTarget": "run/68000-source/third_party/musashi/m68kcpu.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/third_party/musashi/m68kcpu.h",
+      "mode": "0644",
+      "sha256": "26ad49df42b79c85e956f231a9e267745d51488145ad858dc946cb4df99e42cc"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+musashi/third_party/musashi/m68kcpu.c/sandbox/tools/amigacpmemu/m68kconf.h": {
+      "bytes": 8744,
+      "containedTarget": "run/68000-source/tools/amigacpmemu/m68kconf.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/tools/amigacpmemu/m68kconf.h",
+      "mode": "0755",
+      "sha256": "bc6979538dbd98d5112b255310086a9f1d23ee46335f7c2baf8f062d7fb225e1"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+musashi/third_party/musashi/m68kdasm.c/m68kdasm.o": {
+      "bytes": 230704,
+      "mode": "0644",
+      "sha256": "3a79a258cc43c1fca381917592a0611b48c94c38f55124c4378b4287fe3ae4c8"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+musashi/third_party/musashi/m68kdasm.c/sandbox/.obj/third_party/musashi/+m68kops/m68kops.h": {
+      "bytes": 772,
+      "containedTarget": "run/68000-source/.obj/third_party/musashi/+m68kops/m68kops.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/.obj/third_party/musashi/+m68kops/m68kops.h",
+      "mode": "0644",
+      "sha256": "f7a4709892d071901c677afafbab575fd99945c76cf1e9869789b54fac13199a"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+musashi/third_party/musashi/m68kdasm.c/sandbox/.obj/tools/amigacpmemu/+musashi_hdr/m68kconf.h": {
+      "bytes": 8744,
+      "containedTarget": "run/68000-source/.obj/tools/amigacpmemu/+musashi_hdr/m68kconf.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/.obj/tools/amigacpmemu/+musashi_hdr/m68kconf.h",
+      "mode": "0755",
+      "sha256": "bc6979538dbd98d5112b255310086a9f1d23ee46335f7c2baf8f062d7fb225e1"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+musashi/third_party/musashi/m68kdasm.c/sandbox/third_party/musashi/m68k.h": {
+      "bytes": 15458,
+      "containedTarget": "run/68000-source/third_party/musashi/m68k.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/third_party/musashi/m68k.h",
+      "mode": "0644",
+      "sha256": "2d0776c2311af7ecfabff3857b4309c22df2a15c6d990e2a38b3d775a592cca8"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+musashi/third_party/musashi/m68kdasm.c/sandbox/third_party/musashi/m68kcpu.h": {
+      "bytes": 68621,
+      "containedTarget": "run/68000-source/third_party/musashi/m68kcpu.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/third_party/musashi/m68kcpu.h",
+      "mode": "0644",
+      "sha256": "26ad49df42b79c85e956f231a9e267745d51488145ad858dc946cb4df99e42cc"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+musashi/third_party/musashi/m68kdasm.c/sandbox/third_party/musashi/m68kdasm.c": {
+      "bytes": 111007,
+      "containedTarget": "run/68000-source/third_party/musashi/m68kdasm.c",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/third_party/musashi/m68kdasm.c",
+      "mode": "0644",
+      "sha256": "4226a5efd2fe68a1e3f4ff1e0db56ebd9fc288d4ba2dc45dfcac6ef79be8ab55"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+musashi/third_party/musashi/m68kdasm.c/sandbox/tools/amigacpmemu/m68kconf.h": {
+      "bytes": 8744,
+      "containedTarget": "run/68000-source/tools/amigacpmemu/m68kconf.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/tools/amigacpmemu/m68kconf.h",
+      "mode": "0755",
+      "sha256": "bc6979538dbd98d5112b255310086a9f1d23ee46335f7c2baf8f062d7fb225e1"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+musashi_hdr/m68kconf.h": {
+      "bytes": 8744,
+      "mode": "0755",
+      "sha256": "bc6979538dbd98d5112b255310086a9f1d23ee46335f7c2baf8f062d7fb225e1"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+musashi_hdr/sandbox/tools/amigacpmemu/m68kconf.h": {
+      "bytes": 8744,
+      "containedTarget": "run/68000-source/tools/amigacpmemu/m68kconf.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/tools/amigacpmemu/m68kconf.h",
+      "mode": "0755",
+      "sha256": "bc6979538dbd98d5112b255310086a9f1d23ee46335f7c2baf8f062d7fb225e1"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+musashi_lib/musashi.a": {
+      "bytes": 1559784,
+      "mode": "0644",
+      "sha256": "0d698033574c68c53dae0799c1cc85ad7e7184725d7da3902fa0ad0b3f4674be"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+musashi_lib/sandbox/.obj/tools/amigacpmemu/+musashi/third_party/musashi/+m68kops/m68kops.c/m68kops.o": {
+      "bytes": 1271712,
+      "containedTarget": "run/68000-source/.obj/tools/amigacpmemu/+musashi/third_party/musashi/+m68kops/m68kops.c/m68kops.o",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/.obj/tools/amigacpmemu/+musashi/third_party/musashi/+m68kops/m68kops.c/m68kops.o",
+      "mode": "0644",
+      "sha256": "59f411b8e6d1b72db271d62cf3508fceed7ea6aa44597c22b9acd50f9a69fe0a"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+musashi_lib/sandbox/.obj/tools/amigacpmemu/+musashi/third_party/musashi/m68kcpu.c/m68kcpu.o": {
+      "bytes": 55872,
+      "containedTarget": "run/68000-source/.obj/tools/amigacpmemu/+musashi/third_party/musashi/m68kcpu.c/m68kcpu.o",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/.obj/tools/amigacpmemu/+musashi/third_party/musashi/m68kcpu.c/m68kcpu.o",
+      "mode": "0644",
+      "sha256": "eb1ccf91a572616bd0943561172dad250928f2d9a88d74797b01e2ad2718155e"
+    },
+    "run/68000-source/.obj/tools/amigacpmemu/+musashi_lib/sandbox/.obj/tools/amigacpmemu/+musashi/third_party/musashi/m68kdasm.c/m68kdasm.o": {
+      "bytes": 230704,
+      "containedTarget": "run/68000-source/.obj/tools/amigacpmemu/+musashi/third_party/musashi/m68kdasm.c/m68kdasm.o",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/.obj/tools/amigacpmemu/+musashi/third_party/musashi/m68kdasm.c/m68kdasm.o",
+      "mode": "0644",
+      "sha256": "3a79a258cc43c1fca381917592a0611b48c94c38f55124c4378b4287fe3ae4c8"
+    },
+    "run/68000-source/.obj/tools/ataritosemu/+ataritosemu/ataritosemu": {
+      "bytes": 973040,
+      "mode": "0755",
+      "sha256": "76a52e921c044f63acc9aef6d0803c923e6438a15770920d08956a71a2d47419"
+    },
+    "run/68000-source/.obj/tools/ataritosemu/+ataritosemu/sandbox/.obj/tools/ataritosemu/+ataritosemu/tools/ataritosemu/gemdos.c/gemdos.o": {
+      "bytes": 10552,
+      "containedTarget": "run/68000-source/.obj/tools/ataritosemu/+ataritosemu/tools/ataritosemu/gemdos.c/gemdos.o",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/.obj/tools/ataritosemu/+ataritosemu/tools/ataritosemu/gemdos.c/gemdos.o",
+      "mode": "0644",
+      "sha256": "f39ada4f525fd2fb7ade36e693e0c4816d73cc138326ccc41a667926a1dd0c79"
+    },
+    "run/68000-source/.obj/tools/ataritosemu/+ataritosemu/sandbox/.obj/tools/ataritosemu/+ataritosemu/tools/ataritosemu/sim.c/sim.o": {
+      "bytes": 32736,
+      "containedTarget": "run/68000-source/.obj/tools/ataritosemu/+ataritosemu/tools/ataritosemu/sim.c/sim.o",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/.obj/tools/ataritosemu/+ataritosemu/tools/ataritosemu/sim.c/sim.o",
+      "mode": "0644",
+      "sha256": "624abe3a478ad21e717d078a7e286aeabb092ba303d1cafcb91f26c9368b8164"
+    },
+    "run/68000-source/.obj/tools/ataritosemu/+ataritosemu/sandbox/.obj/tools/ataritosemu/+musashi_hdr/m68kconf.h": {
+      "bytes": 8744,
+      "containedTarget": "run/68000-source/.obj/tools/ataritosemu/+musashi_hdr/m68kconf.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/.obj/tools/ataritosemu/+musashi_hdr/m68kconf.h",
+      "mode": "0755",
+      "sha256": "bc6979538dbd98d5112b255310086a9f1d23ee46335f7c2baf8f062d7fb225e1"
+    },
+    "run/68000-source/.obj/tools/ataritosemu/+ataritosemu/sandbox/.obj/tools/ataritosemu/+musashi_lib/musashi.a": {
+      "bytes": 1559784,
+      "containedTarget": "run/68000-source/.obj/tools/ataritosemu/+musashi_lib/musashi.a",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/.obj/tools/ataritosemu/+musashi_lib/musashi.a",
+      "mode": "0644",
+      "sha256": "12d098feecc6a570f0348e1d21334c15e0c144eb94699072805487f0a44eb14b"
+    },
+    "run/68000-source/.obj/tools/ataritosemu/+ataritosemu/tools/ataritosemu/gemdos.c/gemdos.o": {
+      "bytes": 10552,
+      "mode": "0644",
+      "sha256": "f39ada4f525fd2fb7ade36e693e0c4816d73cc138326ccc41a667926a1dd0c79"
+    },
+    "run/68000-source/.obj/tools/ataritosemu/+ataritosemu/tools/ataritosemu/gemdos.c/sandbox/.obj/tools/ataritosemu/+musashi_hdr/m68kconf.h": {
+      "bytes": 8744,
+      "containedTarget": "run/68000-source/.obj/tools/ataritosemu/+musashi_hdr/m68kconf.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/.obj/tools/ataritosemu/+musashi_hdr/m68kconf.h",
+      "mode": "0755",
+      "sha256": "bc6979538dbd98d5112b255310086a9f1d23ee46335f7c2baf8f062d7fb225e1"
+    },
+    "run/68000-source/.obj/tools/ataritosemu/+ataritosemu/tools/ataritosemu/gemdos.c/sandbox/third_party/musashi/m68k.h": {
+      "bytes": 15458,
+      "containedTarget": "run/68000-source/third_party/musashi/m68k.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/third_party/musashi/m68k.h",
+      "mode": "0644",
+      "sha256": "2d0776c2311af7ecfabff3857b4309c22df2a15c6d990e2a38b3d775a592cca8"
+    },
+    "run/68000-source/.obj/tools/ataritosemu/+ataritosemu/tools/ataritosemu/gemdos.c/sandbox/tools/ataritosemu/gemdos.c": {
+      "bytes": 1754,
+      "containedTarget": "run/68000-source/tools/ataritosemu/gemdos.c",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/tools/ataritosemu/gemdos.c",
+      "mode": "0644",
+      "sha256": "dd497881bc67e04af7e6ff7d17d525f8cc254c32d5f20fa7aaa48387d0752319"
+    },
+    "run/68000-source/.obj/tools/ataritosemu/+ataritosemu/tools/ataritosemu/gemdos.c/sandbox/tools/ataritosemu/sim.h": {
+      "bytes": 733,
+      "containedTarget": "run/68000-source/tools/ataritosemu/sim.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/tools/ataritosemu/sim.h",
+      "mode": "0755",
+      "sha256": "e074b40c8b336390b4a061c2a7c87a16279377aed65290bf7345bf3d754fdd02"
+    },
+    "run/68000-source/.obj/tools/ataritosemu/+ataritosemu/tools/ataritosemu/sim.c/sandbox/.obj/tools/ataritosemu/+musashi_hdr/m68kconf.h": {
+      "bytes": 8744,
+      "containedTarget": "run/68000-source/.obj/tools/ataritosemu/+musashi_hdr/m68kconf.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/.obj/tools/ataritosemu/+musashi_hdr/m68kconf.h",
+      "mode": "0755",
+      "sha256": "bc6979538dbd98d5112b255310086a9f1d23ee46335f7c2baf8f062d7fb225e1"
+    },
+    "run/68000-source/.obj/tools/ataritosemu/+ataritosemu/tools/ataritosemu/sim.c/sandbox/third_party/musashi/m68k.h": {
+      "bytes": 15458,
+      "containedTarget": "run/68000-source/third_party/musashi/m68k.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/third_party/musashi/m68k.h",
+      "mode": "0644",
+      "sha256": "2d0776c2311af7ecfabff3857b4309c22df2a15c6d990e2a38b3d775a592cca8"
+    },
+    "run/68000-source/.obj/tools/ataritosemu/+ataritosemu/tools/ataritosemu/sim.c/sandbox/tools/ataritosemu/sim.c": {
+      "bytes": 10552,
+      "containedTarget": "run/68000-source/tools/ataritosemu/sim.c",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/tools/ataritosemu/sim.c",
+      "mode": "0755",
+      "sha256": "e34677200cad12e5036361efb5e31c2ff77076a3a3b98e16ce7dc7bc7d8b5301"
+    },
+    "run/68000-source/.obj/tools/ataritosemu/+ataritosemu/tools/ataritosemu/sim.c/sandbox/tools/ataritosemu/sim.h": {
+      "bytes": 733,
+      "containedTarget": "run/68000-source/tools/ataritosemu/sim.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/tools/ataritosemu/sim.h",
+      "mode": "0755",
+      "sha256": "e074b40c8b336390b4a061c2a7c87a16279377aed65290bf7345bf3d754fdd02"
+    },
+    "run/68000-source/.obj/tools/ataritosemu/+ataritosemu/tools/ataritosemu/sim.c/sim.o": {
+      "bytes": 32736,
+      "mode": "0644",
+      "sha256": "624abe3a478ad21e717d078a7e286aeabb092ba303d1cafcb91f26c9368b8164"
+    },
+    "run/68000-source/.obj/tools/ataritosemu/+musashi/third_party/musashi/+m68kops/m68kops.c/m68kops.o": {
+      "bytes": 1271712,
+      "mode": "0644",
+      "sha256": "63c3275bdc3836fd5db28794ead5ca92b25ce04b265570505358205afd858821"
+    },
+    "run/68000-source/.obj/tools/ataritosemu/+musashi/third_party/musashi/+m68kops/m68kops.c/sandbox/.obj/third_party/musashi/+m68kops/m68kops.c": {
+      "bytes": 795387,
+      "containedTarget": "run/68000-source/.obj/third_party/musashi/+m68kops/m68kops.c",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/.obj/third_party/musashi/+m68kops/m68kops.c",
+      "mode": "0644",
+      "sha256": "9af18370adab48f40b087ef6433c1287f1c02b3bc38bf8246fbb57293b7442db"
+    },
+    "run/68000-source/.obj/tools/ataritosemu/+musashi/third_party/musashi/+m68kops/m68kops.c/sandbox/.obj/third_party/musashi/+m68kops/m68kops.h": {
+      "bytes": 772,
+      "containedTarget": "run/68000-source/.obj/third_party/musashi/+m68kops/m68kops.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/.obj/third_party/musashi/+m68kops/m68kops.h",
+      "mode": "0644",
+      "sha256": "f7a4709892d071901c677afafbab575fd99945c76cf1e9869789b54fac13199a"
+    },
+    "run/68000-source/.obj/tools/ataritosemu/+musashi/third_party/musashi/+m68kops/m68kops.c/sandbox/.obj/tools/ataritosemu/+musashi_hdr/m68kconf.h": {
+      "bytes": 8744,
+      "containedTarget": "run/68000-source/.obj/tools/ataritosemu/+musashi_hdr/m68kconf.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/.obj/tools/ataritosemu/+musashi_hdr/m68kconf.h",
+      "mode": "0755",
+      "sha256": "bc6979538dbd98d5112b255310086a9f1d23ee46335f7c2baf8f062d7fb225e1"
+    },
+    "run/68000-source/.obj/tools/ataritosemu/+musashi/third_party/musashi/+m68kops/m68kops.c/sandbox/third_party/musashi/m68k.h": {
+      "bytes": 15458,
+      "containedTarget": "run/68000-source/third_party/musashi/m68k.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/third_party/musashi/m68k.h",
+      "mode": "0644",
+      "sha256": "2d0776c2311af7ecfabff3857b4309c22df2a15c6d990e2a38b3d775a592cca8"
+    },
+    "run/68000-source/.obj/tools/ataritosemu/+musashi/third_party/musashi/+m68kops/m68kops.c/sandbox/third_party/musashi/m68kcpu.h": {
+      "bytes": 68621,
+      "containedTarget": "run/68000-source/third_party/musashi/m68kcpu.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/third_party/musashi/m68kcpu.h",
+      "mode": "0644",
+      "sha256": "26ad49df42b79c85e956f231a9e267745d51488145ad858dc946cb4df99e42cc"
+    },
+    "run/68000-source/.obj/tools/ataritosemu/+musashi/third_party/musashi/+m68kops/m68kops.c/sandbox/tools/ataritosemu/m68kconf.h": {
+      "bytes": 8744,
+      "containedTarget": "run/68000-source/tools/ataritosemu/m68kconf.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/tools/ataritosemu/m68kconf.h",
+      "mode": "0755",
+      "sha256": "bc6979538dbd98d5112b255310086a9f1d23ee46335f7c2baf8f062d7fb225e1"
+    },
+    "run/68000-source/.obj/tools/ataritosemu/+musashi/third_party/musashi/m68kcpu.c/m68kcpu.o": {
+      "bytes": 55872,
+      "mode": "0644",
+      "sha256": "669b50a4c279b7a39e0b5a89d764ac5675784d999051a2f1d9f485218a6687c4"
+    },
+    "run/68000-source/.obj/tools/ataritosemu/+musashi/third_party/musashi/m68kcpu.c/sandbox/.obj/third_party/musashi/+m68kops/m68kops.h": {
+      "bytes": 772,
+      "containedTarget": "run/68000-source/.obj/third_party/musashi/+m68kops/m68kops.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/.obj/third_party/musashi/+m68kops/m68kops.h",
+      "mode": "0644",
+      "sha256": "f7a4709892d071901c677afafbab575fd99945c76cf1e9869789b54fac13199a"
+    },
+    "run/68000-source/.obj/tools/ataritosemu/+musashi/third_party/musashi/m68kcpu.c/sandbox/.obj/tools/ataritosemu/+musashi_hdr/m68kconf.h": {
+      "bytes": 8744,
+      "containedTarget": "run/68000-source/.obj/tools/ataritosemu/+musashi_hdr/m68kconf.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/.obj/tools/ataritosemu/+musashi_hdr/m68kconf.h",
+      "mode": "0755",
+      "sha256": "bc6979538dbd98d5112b255310086a9f1d23ee46335f7c2baf8f062d7fb225e1"
+    },
+    "run/68000-source/.obj/tools/ataritosemu/+musashi/third_party/musashi/m68kcpu.c/sandbox/third_party/musashi/m68k.h": {
+      "bytes": 15458,
+      "containedTarget": "run/68000-source/third_party/musashi/m68k.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/third_party/musashi/m68k.h",
+      "mode": "0644",
+      "sha256": "2d0776c2311af7ecfabff3857b4309c22df2a15c6d990e2a38b3d775a592cca8"
+    },
+    "run/68000-source/.obj/tools/ataritosemu/+musashi/third_party/musashi/m68kcpu.c/sandbox/third_party/musashi/m68kcpu.c": {
+      "bytes": 52082,
+      "containedTarget": "run/68000-source/third_party/musashi/m68kcpu.c",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/third_party/musashi/m68kcpu.c",
+      "mode": "0644",
+      "sha256": "a90e6575db26f35f4d796d7f0c35521fde77fd7bff54b2fa0453ca9887a17cfe"
+    },
+    "run/68000-source/.obj/tools/ataritosemu/+musashi/third_party/musashi/m68kcpu.c/sandbox/third_party/musashi/m68kcpu.h": {
+      "bytes": 68621,
+      "containedTarget": "run/68000-source/third_party/musashi/m68kcpu.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/third_party/musashi/m68kcpu.h",
+      "mode": "0644",
+      "sha256": "26ad49df42b79c85e956f231a9e267745d51488145ad858dc946cb4df99e42cc"
+    },
+    "run/68000-source/.obj/tools/ataritosemu/+musashi/third_party/musashi/m68kcpu.c/sandbox/tools/ataritosemu/m68kconf.h": {
+      "bytes": 8744,
+      "containedTarget": "run/68000-source/tools/ataritosemu/m68kconf.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/tools/ataritosemu/m68kconf.h",
+      "mode": "0755",
+      "sha256": "bc6979538dbd98d5112b255310086a9f1d23ee46335f7c2baf8f062d7fb225e1"
+    },
+    "run/68000-source/.obj/tools/ataritosemu/+musashi/third_party/musashi/m68kdasm.c/m68kdasm.o": {
+      "bytes": 230704,
+      "mode": "0644",
+      "sha256": "cca72b8ac48241d391310e30ae993a16d15f92b04f77ab2d382ca7e623bfb46b"
+    },
+    "run/68000-source/.obj/tools/ataritosemu/+musashi/third_party/musashi/m68kdasm.c/sandbox/.obj/third_party/musashi/+m68kops/m68kops.h": {
+      "bytes": 772,
+      "containedTarget": "run/68000-source/.obj/third_party/musashi/+m68kops/m68kops.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/.obj/third_party/musashi/+m68kops/m68kops.h",
+      "mode": "0644",
+      "sha256": "f7a4709892d071901c677afafbab575fd99945c76cf1e9869789b54fac13199a"
+    },
+    "run/68000-source/.obj/tools/ataritosemu/+musashi/third_party/musashi/m68kdasm.c/sandbox/.obj/tools/ataritosemu/+musashi_hdr/m68kconf.h": {
+      "bytes": 8744,
+      "containedTarget": "run/68000-source/.obj/tools/ataritosemu/+musashi_hdr/m68kconf.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/.obj/tools/ataritosemu/+musashi_hdr/m68kconf.h",
+      "mode": "0755",
+      "sha256": "bc6979538dbd98d5112b255310086a9f1d23ee46335f7c2baf8f062d7fb225e1"
+    },
+    "run/68000-source/.obj/tools/ataritosemu/+musashi/third_party/musashi/m68kdasm.c/sandbox/third_party/musashi/m68k.h": {
+      "bytes": 15458,
+      "containedTarget": "run/68000-source/third_party/musashi/m68k.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/third_party/musashi/m68k.h",
+      "mode": "0644",
+      "sha256": "2d0776c2311af7ecfabff3857b4309c22df2a15c6d990e2a38b3d775a592cca8"
+    },
+    "run/68000-source/.obj/tools/ataritosemu/+musashi/third_party/musashi/m68kdasm.c/sandbox/third_party/musashi/m68kcpu.h": {
+      "bytes": 68621,
+      "containedTarget": "run/68000-source/third_party/musashi/m68kcpu.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/third_party/musashi/m68kcpu.h",
+      "mode": "0644",
+      "sha256": "26ad49df42b79c85e956f231a9e267745d51488145ad858dc946cb4df99e42cc"
+    },
+    "run/68000-source/.obj/tools/ataritosemu/+musashi/third_party/musashi/m68kdasm.c/sandbox/third_party/musashi/m68kdasm.c": {
+      "bytes": 111007,
+      "containedTarget": "run/68000-source/third_party/musashi/m68kdasm.c",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/third_party/musashi/m68kdasm.c",
+      "mode": "0644",
+      "sha256": "4226a5efd2fe68a1e3f4ff1e0db56ebd9fc288d4ba2dc45dfcac6ef79be8ab55"
+    },
+    "run/68000-source/.obj/tools/ataritosemu/+musashi/third_party/musashi/m68kdasm.c/sandbox/tools/ataritosemu/m68kconf.h": {
+      "bytes": 8744,
+      "containedTarget": "run/68000-source/tools/ataritosemu/m68kconf.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/tools/ataritosemu/m68kconf.h",
+      "mode": "0755",
+      "sha256": "bc6979538dbd98d5112b255310086a9f1d23ee46335f7c2baf8f062d7fb225e1"
+    },
+    "run/68000-source/.obj/tools/ataritosemu/+musashi_hdr/m68kconf.h": {
+      "bytes": 8744,
+      "mode": "0755",
+      "sha256": "bc6979538dbd98d5112b255310086a9f1d23ee46335f7c2baf8f062d7fb225e1"
+    },
+    "run/68000-source/.obj/tools/ataritosemu/+musashi_hdr/sandbox/tools/ataritosemu/m68kconf.h": {
+      "bytes": 8744,
+      "containedTarget": "run/68000-source/tools/ataritosemu/m68kconf.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/tools/ataritosemu/m68kconf.h",
+      "mode": "0755",
+      "sha256": "bc6979538dbd98d5112b255310086a9f1d23ee46335f7c2baf8f062d7fb225e1"
+    },
+    "run/68000-source/.obj/tools/ataritosemu/+musashi_lib/musashi.a": {
+      "bytes": 1559784,
+      "mode": "0644",
+      "sha256": "12d098feecc6a570f0348e1d21334c15e0c144eb94699072805487f0a44eb14b"
+    },
+    "run/68000-source/.obj/tools/ataritosemu/+musashi_lib/sandbox/.obj/tools/ataritosemu/+musashi/third_party/musashi/+m68kops/m68kops.c/m68kops.o": {
+      "bytes": 1271712,
+      "containedTarget": "run/68000-source/.obj/tools/ataritosemu/+musashi/third_party/musashi/+m68kops/m68kops.c/m68kops.o",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/.obj/tools/ataritosemu/+musashi/third_party/musashi/+m68kops/m68kops.c/m68kops.o",
+      "mode": "0644",
+      "sha256": "63c3275bdc3836fd5db28794ead5ca92b25ce04b265570505358205afd858821"
+    },
+    "run/68000-source/.obj/tools/ataritosemu/+musashi_lib/sandbox/.obj/tools/ataritosemu/+musashi/third_party/musashi/m68kcpu.c/m68kcpu.o": {
+      "bytes": 55872,
+      "containedTarget": "run/68000-source/.obj/tools/ataritosemu/+musashi/third_party/musashi/m68kcpu.c/m68kcpu.o",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/.obj/tools/ataritosemu/+musashi/third_party/musashi/m68kcpu.c/m68kcpu.o",
+      "mode": "0644",
+      "sha256": "669b50a4c279b7a39e0b5a89d764ac5675784d999051a2f1d9f485218a6687c4"
+    },
+    "run/68000-source/.obj/tools/ataritosemu/+musashi_lib/sandbox/.obj/tools/ataritosemu/+musashi/third_party/musashi/m68kdasm.c/m68kdasm.o": {
+      "bytes": 230704,
+      "containedTarget": "run/68000-source/.obj/tools/ataritosemu/+musashi/third_party/musashi/m68kdasm.c/m68kdasm.o",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/68000-source/.obj/tools/ataritosemu/+musashi/third_party/musashi/m68kdasm.c/m68kdasm.o",
+      "mode": "0644",
+      "sha256": "cca72b8ac48241d391310e30ae993a16d15f92b04f77ab2d382ca7e623bfb46b"
+    },
+    "run/68000-source/bin/amigacpmemu": {
+      "bytes": 994136,
+      "mode": "0755",
+      "sha256": "e3d288739ec4df359813474b35ca64432b151d8d762715b8869bc2b08faed882"
+    },
+    "run/68000-source/bin/ataritosemu": {
+      "bytes": 973040,
+      "mode": "0755",
+      "sha256": "76a52e921c044f63acc9aef6d0803c923e6438a15770920d08956a71a2d47419"
+    },
+    "run/68000-source/build.py": {
+      "bytes": 135,
+      "mode": "0644",
+      "sha256": "fae3053500186d02f2c25b9d112dcfd1b66abcad53e146137746ee066b44617e"
+    },
+    "run/68000-source/build/_manifest.py": {
+      "bytes": 153,
+      "mode": "0644",
+      "sha256": "9078f4c98c9237b093eea2e63d3e6ba234b18e4633b8e23d5f23fc5b3b9a4bf3"
+    },
+    "run/68000-source/build/_objectify.py": {
+      "bytes": 485,
+      "mode": "0644",
+      "sha256": "5f8f302ee9d94db6c786f5c90ac7e0027e5f408db2d5164afe95896e78109c07"
+    },
+    "run/68000-source/build/_sandbox.py": {
+      "bytes": 1361,
+      "mode": "0644",
+      "sha256": "0fef59e7abe9330e89b3c9ce3c4a9b7937df0a741158d3abe6315c088856e3fa"
+    },
+    "run/68000-source/build/ab.mk": {
+      "bytes": 3896,
+      "mode": "0644",
+      "sha256": "cf4452eb776fdb68aea7bfe4ec542da6ae2a806fb088cc14b4e758b1cad6d017"
+    },
+    "run/68000-source/build/ab.ninja": {
+      "bytes": 33,
+      "mode": "0644",
+      "sha256": "d229abfe2af042c11736e8fef7054c5432eec0ff230319edc1d0c59b1fc6a03f"
+    },
+    "run/68000-source/build/ab.py": {
+      "bytes": 20978,
+      "mode": "0644",
+      "sha256": "2270164e6c62dd1fed28f48b9ed2c88b60d2259b6f464101fa5a8665224d2932"
+    },
+    "run/68000-source/build/brickwright.mk": {
+      "bytes": 535,
+      "mode": "0644",
+      "sha256": "91d9ba16ff8cbd8779436341f414c1cff203430e56672e083d1eb1d185addca1"
+    },
+    "run/68000-source/build/c.py": {
+      "bytes": 12630,
+      "mode": "0644",
+      "sha256": "05eaf1115fcc065983749cc15b29cf199de34530344dcb00a4ec17a605cc3ab4"
+    },
+    "run/68000-source/build/gpp.py": {
+      "bytes": 502,
+      "mode": "0644",
+      "sha256": "da150b741f67607fd68400cf59935707fc71da55f89ab968c36ea4da7505fe88"
+    },
+    "run/68000-source/build/nasm.py": {
+      "bytes": 292,
+      "mode": "0644",
+      "sha256": "3d6054cf803d48996175bd35825c8a5acf1b37569db11e2982503021d7c1bb1e"
+    },
+    "run/68000-source/build/pkg.py": {
+      "bytes": 2601,
+      "mode": "0644",
+      "sha256": "0e7d13f29999f98e20e9a4ffdcd45b06cf8f01d8f805da879909dc369b861323"
+    },
+    "run/68000-source/build/tass64.py": {
+      "bytes": 370,
+      "mode": "0644",
+      "sha256": "38554ab2df444ba979ac3bd0b58e420f228d60e99d2838d779f7efea9970c38d"
+    },
+    "run/68000-source/build/toolchain.py": {
+      "bytes": 191,
+      "mode": "0644",
+      "sha256": "15a49ca865bcdb1dcb7707c544c46ba0b510d8bc73126dd479744167573a4a00"
+    },
+    "run/68000-source/build/utils.py": {
+      "bytes": 3934,
+      "mode": "0644",
+      "sha256": "8a7191891c3de5c8eb3acb74f29f03c4015f5bedd9d3d249cc1f560a4df150bb"
+    },
+    "run/68000-source/build/yacc.py": {
+      "bytes": 750,
+      "mode": "0644",
+      "sha256": "c41f6dd88b844dd0f13c944d122dd5fc593027509bf131103d08ad15f90e344c"
+    },
+    "run/68000-source/build/zip.py": {
+      "bytes": 535,
+      "mode": "0644",
+      "sha256": "b7976f9f80d1f2c37ca22ef73c5a3c03269ffbba9ad3262417c12b78ff098b8a"
+    },
+    "run/68000-source/third_party/musashi/.gitignore": {
+      "bytes": 274,
+      "mode": "0644",
+      "sha256": "f3ab9b5f9e4bd0e89ec00c606944ee0ebf18e2517d63ffc8c64fc415e0b1b966"
+    },
+    "run/68000-source/third_party/musashi/Makefile": {
+      "bytes": 948,
+      "mode": "0644",
+      "sha256": "cfdf469413d68a65ce33307d471fba7ef1e291a98a1b54ea8250579baabc0cbd"
+    },
+    "run/68000-source/third_party/musashi/UPLOAD.md": {
+      "bytes": 65,
+      "mode": "0644",
+      "sha256": "f3cdd5112b7dcfaa75832baeb005818b9664419117c7ed62fd4f24296d2d4234"
+    },
+    "run/68000-source/third_party/musashi/build.py": {
+      "bytes": 1542,
+      "mode": "0644",
+      "sha256": "6c87b55a48631d2e3b0bf1c973a1939890b7d091df3a1c645f6a061deb362bbe"
+    },
+    "run/68000-source/third_party/musashi/example/Makefile": {
+      "bytes": 1008,
+      "mode": "0644",
+      "sha256": "f4acd27ffa92a9b9f20b10e7656928d8a790d3d8010922fc3f61f55ce601d2c8"
+    },
+    "run/68000-source/third_party/musashi/example/example.txt": {
+      "bytes": 15467,
+      "mode": "0644",
+      "sha256": "73774608fed566d06f38e856da83c2e811602f6d188c5dc93ad219588aa423d2"
+    },
+    "run/68000-source/third_party/musashi/example/m68k.h": {
+      "bytes": 15458,
+      "mode": "0644",
+      "sha256": "2d0776c2311af7ecfabff3857b4309c22df2a15c6d990e2a38b3d775a592cca8"
+    },
+    "run/68000-source/third_party/musashi/example/m68k_in.c": {
+      "bytes": 239225,
+      "mode": "0644",
+      "sha256": "10859cc5bfc6866e684c4dcec6a57df3743d2d6f681f4834ad500914d55ae1a7"
+    },
+    "run/68000-source/third_party/musashi/example/m68kconf.h": {
+      "bytes": 8485,
+      "mode": "0644",
+      "sha256": "149dbe13fcc9a749b2481c37ebc233284ff1cfb0a817b367fbe595cb385043d7"
+    },
+    "run/68000-source/third_party/musashi/example/m68kcpu.c": {
+      "bytes": 52082,
+      "mode": "0644",
+      "sha256": "a90e6575db26f35f4d796d7f0c35521fde77fd7bff54b2fa0453ca9887a17cfe"
+    },
+    "run/68000-source/third_party/musashi/example/m68kcpu.h": {
+      "bytes": 68621,
+      "mode": "0644",
+      "sha256": "26ad49df42b79c85e956f231a9e267745d51488145ad858dc946cb4df99e42cc"
+    },
+    "run/68000-source/third_party/musashi/example/m68kdasm.c": {
+      "bytes": 111007,
+      "mode": "0644",
+      "sha256": "4226a5efd2fe68a1e3f4ff1e0db56ebd9fc288d4ba2dc45dfcac6ef79be8ab55"
+    },
+    "run/68000-source/third_party/musashi/example/m68kfpu.c": {
+      "bytes": 35219,
+      "mode": "0644",
+      "sha256": "98b1103f30f94cec69a7a7623abd876524baaa47b97952b7e4186cc548744c07"
+    },
+    "run/68000-source/third_party/musashi/example/m68kmake.c": {
+      "bytes": 43869,
+      "mode": "0644",
+      "sha256": "1a70ce296de34e9090ba95956f11b6266fe6c1da6a9c9a8777deb1a3bf205e09"
+    },
+    "run/68000-source/third_party/musashi/example/m68kmmu.h": {
+      "bytes": 8998,
+      "mode": "0644",
+      "sha256": "9ad4387f697419a77e61d056f3a6c7d309e505776dc6151018057ae2404b84ee"
+    },
+    "run/68000-source/third_party/musashi/example/osd.h": {
+      "bytes": 91,
+      "mode": "0644",
+      "sha256": "f0a4a28b015766d0a4c6e181196d3afb7d037536750a13ab721b950681212516"
+    },
+    "run/68000-source/third_party/musashi/example/osd_dos.c": {
+      "bytes": 279,
+      "mode": "0644",
+      "sha256": "c86a134e362b13ae1051e1b1951cf4fff5fe58186be688beb590e8f8348a33df"
+    },
+    "run/68000-source/third_party/musashi/example/osd_linux.c": {
+      "bytes": 759,
+      "mode": "0644",
+      "sha256": "4a8197fe9d9435a6d42fc9ef6009ce7332d21d5375c063328dfd07590de85613"
+    },
+    "run/68000-source/third_party/musashi/example/program.bin": {
+      "bytes": 348,
+      "mode": "0644",
+      "sha256": "95fd98fa2946b271781fb9e5790ea69a67df8eba6c1e4735d71d587a75b43b50"
+    },
+    "run/68000-source/third_party/musashi/example/sim.c": {
+      "bytes": 12612,
+      "mode": "0644",
+      "sha256": "0ef008d78783447e4ae8066af42f4e02cee3914790fc3c64b47638223df81a84"
+    },
+    "run/68000-source/third_party/musashi/example/sim.h": {
+      "bytes": 530,
+      "mode": "0644",
+      "sha256": "9d41421cdf6ca39bbeda557e320491446b253f0d2ee879e8c0a892b8297152db"
+    },
+    "run/68000-source/third_party/musashi/history.txt": {
+      "bytes": 5450,
+      "mode": "0644",
+      "sha256": "0831ee0020bc52399456d76a41c8a16edd0136719ee50eb4df4431d91571ed15"
+    },
+    "run/68000-source/third_party/musashi/m68k.h": {
+      "bytes": 15458,
+      "mode": "0644",
+      "sha256": "2d0776c2311af7ecfabff3857b4309c22df2a15c6d990e2a38b3d775a592cca8"
+    },
+    "run/68000-source/third_party/musashi/m68k_in.c": {
+      "bytes": 239225,
+      "mode": "0644",
+      "sha256": "10859cc5bfc6866e684c4dcec6a57df3743d2d6f681f4834ad500914d55ae1a7"
+    },
+    "run/68000-source/third_party/musashi/m68kcpu.c": {
+      "bytes": 52082,
+      "mode": "0644",
+      "sha256": "a90e6575db26f35f4d796d7f0c35521fde77fd7bff54b2fa0453ca9887a17cfe"
+    },
+    "run/68000-source/third_party/musashi/m68kcpu.h": {
+      "bytes": 68621,
+      "mode": "0644",
+      "sha256": "26ad49df42b79c85e956f231a9e267745d51488145ad858dc946cb4df99e42cc"
+    },
+    "run/68000-source/third_party/musashi/m68kdasm.c": {
+      "bytes": 111007,
+      "mode": "0644",
+      "sha256": "4226a5efd2fe68a1e3f4ff1e0db56ebd9fc288d4ba2dc45dfcac6ef79be8ab55"
+    },
+    "run/68000-source/third_party/musashi/m68kmake.c": {
+      "bytes": 43869,
+      "mode": "0644",
+      "sha256": "1a70ce296de34e9090ba95956f11b6266fe6c1da6a9c9a8777deb1a3bf205e09"
+    },
+    "run/68000-source/third_party/musashi/readme.txt": {
+      "bytes": 12260,
+      "mode": "0644",
+      "sha256": "e777e9d5e36069676fa37daae6bb32a3e6ecb069d8f41a48fb9adcc06a0c5998"
+    },
+    "run/68000-source/tools/amigacpmemu/bdos.c": {
+      "bytes": 4318,
+      "mode": "0644",
+      "sha256": "0a62ef0b956e536fad877996e43b749a70d553c0203c7ccc723b761c3767e344"
+    },
+    "run/68000-source/tools/amigacpmemu/bios.c": {
+      "bytes": 223,
+      "mode": "0644",
+      "sha256": "a05d53bc72b670486008fcca689210a533a32750cf9675ad0345064c64372b75"
+    },
+    "run/68000-source/tools/amigacpmemu/build.py": {
+      "bytes": 437,
+      "mode": "0644",
+      "sha256": "f3898813d475a191f2f9004132c2a3780c8b6246007f966640d9061247dfff24"
+    },
+    "run/68000-source/tools/amigacpmemu/fileio.c": {
+      "bytes": 9184,
+      "mode": "0644",
+      "sha256": "48368c485adbbc891b58cc2805d2cf993152ed3bef16a187b4293dbb1b56c2cf"
+    },
+    "run/68000-source/tools/amigacpmemu/fileio.h": {
+      "bytes": 883,
+      "mode": "0644",
+      "sha256": "d34422de38bef95291ea085342ffe3b7a4a508fec2bc6be912226e4e87b8cd37"
+    },
+    "run/68000-source/tools/amigacpmemu/m68kconf.h": {
+      "bytes": 8744,
+      "mode": "0755",
+      "sha256": "bc6979538dbd98d5112b255310086a9f1d23ee46335f7c2baf8f062d7fb225e1"
+    },
+    "run/68000-source/tools/amigacpmemu/sim.c": {
+      "bytes": 7937,
+      "mode": "0755",
+      "sha256": "0a37378b41d8b9d14183d1daad6f186427b65c0ae712e66a48957920ee06308c"
+    },
+    "run/68000-source/tools/amigacpmemu/sim.h": {
+      "bytes": 831,
+      "mode": "0755",
+      "sha256": "b132aaecf878d48fdffa12570673edb4cbfb1fa65c1826e5c8889c417574ec7d"
+    },
+    "run/68000-source/tools/amigacpmemu/xbios.c": {
+      "bytes": 224,
+      "mode": "0644",
+      "sha256": "0fec34e4b333152fc022c9b6616162a44199091b70c30532b1943adc1b548aa4"
+    },
+    "run/68000-source/tools/ataritosemu/build.py": {
+      "bytes": 354,
+      "mode": "0644",
+      "sha256": "b377a07394102cee3188bbbdf6376e905114fa13e8bb62cff12cbecd96c7e26f"
+    },
+    "run/68000-source/tools/ataritosemu/gemdos.c": {
+      "bytes": 1754,
+      "mode": "0644",
+      "sha256": "dd497881bc67e04af7e6ff7d17d525f8cc254c32d5f20fa7aaa48387d0752319"
+    },
+    "run/68000-source/tools/ataritosemu/m68kconf.h": {
+      "bytes": 8744,
+      "mode": "0755",
+      "sha256": "bc6979538dbd98d5112b255310086a9f1d23ee46335f7c2baf8f062d7fb225e1"
+    },
+    "run/68000-source/tools/ataritosemu/sim.c": {
+      "bytes": 10552,
+      "mode": "0755",
+      "sha256": "e34677200cad12e5036361efb5e31c2ff77076a3a3b98e16ce7dc7bc7d8b5301"
+    },
+    "run/68000-source/tools/ataritosemu/sim.h": {
+      "bytes": 733,
+      "mode": "0755",
+      "sha256": "e074b40c8b336390b4a061c2a7c87a16279377aed65290bf7345bf3d754fdd02"
+    },
+    "run/amigacpmemu-bad-magic.prg": {
+      "bytes": 44,
+      "mode": "0644",
+      "sha256": "3bb5e105aafba624d9528aef7afcdfa4e7759ef9d0467f45a0b301bcb546c7b2"
+    },
+    "run/amigacpmemu-bad-magic.stderr": {
+      "bytes": 78,
+      "mode": "0644",
+      "sha256": "d6981eb2500af5d697cbabef1ecbf50b920dbf2a1b89a6ed02f19b5b731a613e"
+    },
+    "run/amigacpmemu-bad-magic.stdout": {
+      "bytes": 0,
+      "mode": "0644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run/amigacpmemu-cpu-execution.stderr": {
+      "bytes": 0,
+      "mode": "0644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run/amigacpmemu-cpu-execution.stdout": {
+      "bytes": 321,
+      "mode": "0644",
+      "sha256": "94f5865b2fb3f2611b3332325fc257f600e87e510c389bb29ff07e4187384899"
+    },
+    "run/amigacpmemu-cpu-test": {
+      "bytes": 834520,
+      "mode": "0755",
+      "sha256": "2e688bea6edfcc7c8ecdfb6047feeaba491838573f4091980fb176ed10647d14"
+    },
+    "run/amigacpmemu-harness-build.stderr": {
+      "bytes": 0,
+      "mode": "0644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run/amigacpmemu-harness-build.stdout": {
+      "bytes": 0,
+      "mode": "0644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run/amigacpmemu-loader.stderr": {
+      "bytes": 0,
+      "mode": "0644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run/amigacpmemu-loader.stdout": {
+      "bytes": 2,
+      "mode": "0644",
+      "sha256": "42097422722a4c0bb086b9434939223f169e99acac564e8be0e28ebc888d7f8f"
+    },
+    "run/amigacpmemu-symbols.stderr": {
+      "bytes": 0,
+      "mode": "0644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run/amigacpmemu-symbols.stdout": {
+      "bytes": 98296,
+      "mode": "0644",
+      "sha256": "92bd2c5dcdb3ca19f1714dc421f9804c69640acd8ecbdb2361ec8eef0cd8b064"
+    },
+    "run/amigacpmemu.prg": {
+      "bytes": 44,
+      "mode": "0644",
+      "sha256": "fd7682a597a9e8c6cd8053a99d3ddec4723fc1b1442555e3f3eee70154eda40b"
+    },
+    "run/ataritosemu-bad-magic.prg": {
+      "bytes": 68,
+      "mode": "0644",
+      "sha256": "581085d90e620097b99f9289e1f71dad1a0e89133e7a89fcdef25f4f241bbc86"
+    },
+    "run/ataritosemu-bad-magic.stderr": {
+      "bytes": 66,
+      "mode": "0644",
+      "sha256": "4f344201fae45b95dc7fafe908b3c97e5b50ca60d654464dc3e05e157d635f02"
+    },
+    "run/ataritosemu-bad-magic.stdout": {
+      "bytes": 0,
+      "mode": "0644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run/ataritosemu-cpu-execution.stderr": {
+      "bytes": 0,
+      "mode": "0644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run/ataritosemu-cpu-execution.stdout": {
+      "bytes": 321,
+      "mode": "0644",
+      "sha256": "94f5865b2fb3f2611b3332325fc257f600e87e510c389bb29ff07e4187384899"
+    },
+    "run/ataritosemu-cpu-test": {
+      "bytes": 834520,
+      "mode": "0755",
+      "sha256": "175488d927dbcae3ace1d93ffdc176443ab462027e240855aabf5d61e2b679d1"
+    },
+    "run/ataritosemu-harness-build.stderr": {
+      "bytes": 0,
+      "mode": "0644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run/ataritosemu-harness-build.stdout": {
+      "bytes": 0,
+      "mode": "0644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run/ataritosemu-loader.stderr": {
+      "bytes": 0,
+      "mode": "0644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run/ataritosemu-loader.stdout": {
+      "bytes": 5,
+      "mode": "0644",
+      "sha256": "a1cf04cabb5b858ae4980718a4c50b8e4c59a7ca67cce9917a55b5b94d55052a"
+    },
+    "run/ataritosemu-symbols.stderr": {
+      "bytes": 0,
+      "mode": "0644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run/ataritosemu-symbols.stdout": {
+      "bytes": 96382,
+      "mode": "0644",
+      "sha256": "737ffc5186050751837d5563e3b6babbb287220c14f0924a983207d84dd9f2f0"
+    },
+    "run/ataritosemu.prg": {
+      "bytes": 68,
+      "mode": "0644",
+      "sha256": "6bc378ec5ce0425eeea194d7b54643b998068909ab51ea9fb02481c3926c24f8"
+    },
+    "run/compiler-version.stderr": {
+      "bytes": 0,
+      "mode": "0644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run/compiler-version.stdout": {
+      "bytes": 231,
+      "mode": "0644",
+      "sha256": "78fc11ae2c3ff7c235eb18ed90989d18f6cc864fb27027f839368cd0888deebc"
+    },
+    "run/full-build.stderr": {
+      "bytes": 0,
+      "mode": "0644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run/full-build.stdout": {
+      "bytes": 651,
+      "mode": "0644",
+      "sha256": "bf972c819b447590e67f560ac83f0d7eda59c9dfbef97993c8191aa56d1a8a61"
+    },
+    "run/full-graph.stderr": {
+      "bytes": 0,
+      "mode": "0644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run/full-graph.stdout": {
+      "bytes": 155,
+      "mode": "0644",
+      "sha256": "79ccc74612f2a63adf812068a315e9aeb4c5516ba1c8098baf6ce79d391c25e8"
+    },
+    "run/full-source/.ninja_log": {
+      "bytes": 1305,
+      "mode": "0644",
+      "sha256": "365280e47a7a723cf43c608824082b3e3626aa4da2355bcd9165b6cf4628e90b"
+    },
+    "run/full-source/.obj/+all/bin/lx68kemu/sandbox/.obj/tools/lx68kemu/+lx68kemu/lx68kemu": {
+      "bytes": 1241136,
+      "containedTarget": "run/full-source/.obj/tools/lx68kemu/+lx68kemu/lx68kemu",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/.obj/tools/lx68kemu/+lx68kemu/lx68kemu",
+      "mode": "0755",
+      "sha256": "4689c3f957114ec2ceb70024da6b2730ba7e79340ea9a79a45078dbd74050e16"
+    },
+    "run/full-source/.obj/build.ninja": {
+      "bytes": 18690,
+      "mode": "0644",
+      "sha256": "cb8d5dee85f718c7d085f776984f7cb30db0de084e8c533d5eab1574ff597f7d"
+    },
+    "run/full-source/.obj/build.targets": {
+      "bytes": 1228,
+      "mode": "0644",
+      "sha256": "cc1a26dafcb509ec000a74403d9b60653a996d161852c9d67164d7a57ee7a632"
+    },
+    "run/full-source/.obj/compile_commands.json": {
+      "bytes": 2244,
+      "mode": "0644",
+      "sha256": "e131e0a66c388d6737aadaa833712593b41247007911f0221aef37cadb9987f0"
+    },
+    "run/full-source/.obj/third_party/musashi/+m68kmake/m68kmake": {
+      "bytes": 54672,
+      "mode": "0755",
+      "sha256": "fd8ba860b6150ee4329321d4aa66ee5b2cb054c5d9b6adc162711d160251028a"
+    },
+    "run/full-source/.obj/third_party/musashi/+m68kmake/sandbox/.obj/third_party/musashi/+m68kmake/third_party/musashi/m68kmake.c/m68kmake.o": {
+      "bytes": 59400,
+      "containedTarget": "run/full-source/.obj/third_party/musashi/+m68kmake/third_party/musashi/m68kmake.c/m68kmake.o",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/.obj/third_party/musashi/+m68kmake/third_party/musashi/m68kmake.c/m68kmake.o",
+      "mode": "0644",
+      "sha256": "b405938728e16e6a9cb0ed2acced333d35fc5787406e6d8a42e74860797b8536"
+    },
+    "run/full-source/.obj/third_party/musashi/+m68kmake/third_party/musashi/m68kmake.c/m68kmake.o": {
+      "bytes": 59400,
+      "mode": "0644",
+      "sha256": "b405938728e16e6a9cb0ed2acced333d35fc5787406e6d8a42e74860797b8536"
+    },
+    "run/full-source/.obj/third_party/musashi/+m68kmake/third_party/musashi/m68kmake.c/sandbox/third_party/musashi/m68kmake.c": {
+      "bytes": 43869,
+      "containedTarget": "run/full-source/third_party/musashi/m68kmake.c",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/third_party/musashi/m68kmake.c",
+      "mode": "0644",
+      "sha256": "1a70ce296de34e9090ba95956f11b6266fe6c1da6a9c9a8777deb1a3bf205e09"
+    },
+    "run/full-source/.obj/third_party/musashi/+m68kops/m68kops.c": {
+      "bytes": 795387,
+      "mode": "0644",
+      "sha256": "9af18370adab48f40b087ef6433c1287f1c02b3bc38bf8246fbb57293b7442db"
+    },
+    "run/full-source/.obj/third_party/musashi/+m68kops/m68kops.h": {
+      "bytes": 772,
+      "mode": "0644",
+      "sha256": "f7a4709892d071901c677afafbab575fd99945c76cf1e9869789b54fac13199a"
+    },
+    "run/full-source/.obj/third_party/musashi/+m68kops/sandbox/.obj/third_party/musashi/+m68kmake/m68kmake": {
+      "bytes": 54672,
+      "containedTarget": "run/full-source/.obj/third_party/musashi/+m68kmake/m68kmake",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/.obj/third_party/musashi/+m68kmake/m68kmake",
+      "mode": "0755",
+      "sha256": "fd8ba860b6150ee4329321d4aa66ee5b2cb054c5d9b6adc162711d160251028a"
+    },
+    "run/full-source/.obj/third_party/musashi/+m68kops/sandbox/third_party/musashi/m68k_in.c": {
+      "bytes": 239225,
+      "containedTarget": "run/full-source/third_party/musashi/m68k_in.c",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/third_party/musashi/m68k_in.c",
+      "mode": "0644",
+      "sha256": "10859cc5bfc6866e684c4dcec6a57df3743d2d6f681f4834ad500914d55ae1a7"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+lx68kemu/lx68kemu": {
+      "bytes": 1241136,
+      "mode": "0755",
+      "sha256": "4689c3f957114ec2ceb70024da6b2730ba7e79340ea9a79a45078dbd74050e16"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+lx68kemu/sandbox/.obj/tools/lx68kemu/+lx68kemu/tools/lx68kemu/sim.c/sim.o": {
+      "bytes": 26616,
+      "containedTarget": "run/full-source/.obj/tools/lx68kemu/+lx68kemu/tools/lx68kemu/sim.c/sim.o",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/.obj/tools/lx68kemu/+lx68kemu/tools/lx68kemu/sim.c/sim.o",
+      "mode": "0644",
+      "sha256": "ce457b198ffc594da2d81205ecd77320761f87cede19ec22afc04c8155416cba"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+lx68kemu/sandbox/.obj/tools/lx68kemu/+musashi_hdr/m68kconf.h": {
+      "bytes": 8728,
+      "containedTarget": "run/full-source/.obj/tools/lx68kemu/+musashi_hdr/m68kconf.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/.obj/tools/lx68kemu/+musashi_hdr/m68kconf.h",
+      "mode": "0755",
+      "sha256": "042b2d5a3a75f4e2a004c2e1c7030a09ab5a8960efc3348dd7eaab862271aed7"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+lx68kemu/sandbox/.obj/tools/lx68kemu/+musashi_lib/musashi.a": {
+      "bytes": 1986430,
+      "containedTarget": "run/full-source/.obj/tools/lx68kemu/+musashi_lib/musashi.a",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/.obj/tools/lx68kemu/+musashi_lib/musashi.a",
+      "mode": "0644",
+      "sha256": "f95e5d04681424d6348eb1803ea4d1b7bede287ebcb687cdf26195c32f5afd33"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+lx68kemu/tools/lx68kemu/sim.c/sandbox/.obj/tools/lx68kemu/+musashi_hdr/m68kconf.h": {
+      "bytes": 8728,
+      "containedTarget": "run/full-source/.obj/tools/lx68kemu/+musashi_hdr/m68kconf.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/.obj/tools/lx68kemu/+musashi_hdr/m68kconf.h",
+      "mode": "0755",
+      "sha256": "042b2d5a3a75f4e2a004c2e1c7030a09ab5a8960efc3348dd7eaab862271aed7"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+lx68kemu/tools/lx68kemu/sim.c/sandbox/third_party/musashi/m68k.h": {
+      "bytes": 15458,
+      "containedTarget": "run/full-source/third_party/musashi/m68k.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/third_party/musashi/m68k.h",
+      "mode": "0644",
+      "sha256": "2d0776c2311af7ecfabff3857b4309c22df2a15c6d990e2a38b3d775a592cca8"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+lx68kemu/tools/lx68kemu/sim.c/sandbox/tools/lx68kemu/sim.c": {
+      "bytes": 9700,
+      "containedTarget": "run/full-source/tools/lx68kemu/sim.c",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/tools/lx68kemu/sim.c",
+      "mode": "0755",
+      "sha256": "6cf84e2cc35fb24ddda7533fa0ded168e50b702d16f0e03945b0f06bcfd36337"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+lx68kemu/tools/lx68kemu/sim.c/sandbox/tools/lx68kemu/sim.h": {
+      "bytes": 545,
+      "containedTarget": "run/full-source/tools/lx68kemu/sim.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/tools/lx68kemu/sim.h",
+      "mode": "0755",
+      "sha256": "154bec49728422b116c2a7fda6fc0a423e58d94c3c026dae27bdc53f7b450ef9"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+lx68kemu/tools/lx68kemu/sim.c/sim.o": {
+      "bytes": 26616,
+      "mode": "0644",
+      "sha256": "ce457b198ffc594da2d81205ecd77320761f87cede19ec22afc04c8155416cba"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/+m68kops/m68kops.c/m68kops.o": {
+      "bytes": 1463792,
+      "mode": "0644",
+      "sha256": "0ad4377ad50f7b14371f052c269df01a7a82c587593acf4596fc3bc875382089"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/+m68kops/m68kops.c/sandbox/.obj/third_party/musashi/+m68kops/m68kops.c": {
+      "bytes": 795387,
+      "containedTarget": "run/full-source/.obj/third_party/musashi/+m68kops/m68kops.c",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/.obj/third_party/musashi/+m68kops/m68kops.c",
+      "mode": "0644",
+      "sha256": "9af18370adab48f40b087ef6433c1287f1c02b3bc38bf8246fbb57293b7442db"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/+m68kops/m68kops.c/sandbox/.obj/third_party/musashi/+m68kops/m68kops.h": {
+      "bytes": 772,
+      "containedTarget": "run/full-source/.obj/third_party/musashi/+m68kops/m68kops.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/.obj/third_party/musashi/+m68kops/m68kops.h",
+      "mode": "0644",
+      "sha256": "f7a4709892d071901c677afafbab575fd99945c76cf1e9869789b54fac13199a"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/+m68kops/m68kops.c/sandbox/.obj/tools/lx68kemu/+musashi_hdr/m68kconf.h": {
+      "bytes": 8728,
+      "containedTarget": "run/full-source/.obj/tools/lx68kemu/+musashi_hdr/m68kconf.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/.obj/tools/lx68kemu/+musashi_hdr/m68kconf.h",
+      "mode": "0755",
+      "sha256": "042b2d5a3a75f4e2a004c2e1c7030a09ab5a8960efc3348dd7eaab862271aed7"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/+m68kops/m68kops.c/sandbox/third_party/musashi/m68k.h": {
+      "bytes": 15458,
+      "containedTarget": "run/full-source/third_party/musashi/m68k.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/third_party/musashi/m68k.h",
+      "mode": "0644",
+      "sha256": "2d0776c2311af7ecfabff3857b4309c22df2a15c6d990e2a38b3d775a592cca8"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/+m68kops/m68kops.c/sandbox/third_party/musashi/m68kcpu.h": {
+      "bytes": 68621,
+      "containedTarget": "run/full-source/third_party/musashi/m68kcpu.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/third_party/musashi/m68kcpu.h",
+      "mode": "0644",
+      "sha256": "26ad49df42b79c85e956f231a9e267745d51488145ad858dc946cb4df99e42cc"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/+m68kops/m68kops.c/sandbox/third_party/musashi/m68kfpu.c": {
+      "bytes": 35219,
+      "containedTarget": "run/full-source/third_party/musashi/m68kfpu.c",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/third_party/musashi/m68kfpu.c",
+      "mode": "0644",
+      "sha256": "98b1103f30f94cec69a7a7623abd876524baaa47b97952b7e4186cc548744c07"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/+m68kops/m68kops.c/sandbox/third_party/musashi/m68kmmu.h": {
+      "bytes": 8998,
+      "containedTarget": "run/full-source/third_party/musashi/m68kmmu.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/third_party/musashi/m68kmmu.h",
+      "mode": "0644",
+      "sha256": "9ad4387f697419a77e61d056f3a6c7d309e505776dc6151018057ae2404b84ee"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/+m68kops/m68kops.c/sandbox/third_party/musashi/softfloat/mamesf.h": {
+      "bytes": 2856,
+      "containedTarget": "run/full-source/third_party/musashi/softfloat/mamesf.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/third_party/musashi/softfloat/mamesf.h",
+      "mode": "0644",
+      "sha256": "0060a07e2a2292bb98a79917a8ddd02ae3225173ce37d919eb7e76a8cc661aac"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/+m68kops/m68kops.c/sandbox/third_party/musashi/softfloat/milieu.h": {
+      "bytes": 2232,
+      "containedTarget": "run/full-source/third_party/musashi/softfloat/milieu.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/third_party/musashi/softfloat/milieu.h",
+      "mode": "0644",
+      "sha256": "48da7850cbd2481c3d87f7bde42815d0e64d08a2772afb847b5f91d90afcf9be"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/+m68kops/m68kops.c/sandbox/third_party/musashi/softfloat/softfloat-macros": {
+      "bytes": 24993,
+      "containedTarget": "run/full-source/third_party/musashi/softfloat/softfloat-macros",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/third_party/musashi/softfloat/softfloat-macros",
+      "mode": "0644",
+      "sha256": "003fd1da7dac65e74c3129af0a45a2fb238140d281ccf456b2f3d18ac633e840"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/+m68kops/m68kops.c/sandbox/third_party/musashi/softfloat/softfloat-specialize": {
+      "bytes": 16497,
+      "containedTarget": "run/full-source/third_party/musashi/softfloat/softfloat-specialize",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/third_party/musashi/softfloat/softfloat-specialize",
+      "mode": "0644",
+      "sha256": "fd721242965459c91d3e27e76a5838816e257777072f7d3e2edc2fd59f26a6b0"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/+m68kops/m68kops.c/sandbox/third_party/musashi/softfloat/softfloat.h": {
+      "bytes": 17855,
+      "containedTarget": "run/full-source/third_party/musashi/softfloat/softfloat.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/third_party/musashi/softfloat/softfloat.h",
+      "mode": "0644",
+      "sha256": "5cf048506ee233be66e1ec0ce7f15e0184e3758c14c41829a7f3ab0195f7b509"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/+m68kops/m68kops.c/sandbox/tools/lx68kemu/m68kconf.h": {
+      "bytes": 8728,
+      "containedTarget": "run/full-source/tools/lx68kemu/m68kconf.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/tools/lx68kemu/m68kconf.h",
+      "mode": "0755",
+      "sha256": "042b2d5a3a75f4e2a004c2e1c7030a09ab5a8960efc3348dd7eaab862271aed7"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/m68kcpu.c/m68kcpu.o": {
+      "bytes": 132376,
+      "mode": "0644",
+      "sha256": "2672d05d8fcfa2544c3c0157da2c0df72dbca8f5887f7fed4310f1d550985f1d"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/m68kcpu.c/sandbox/.obj/third_party/musashi/+m68kops/m68kops.h": {
+      "bytes": 772,
+      "containedTarget": "run/full-source/.obj/third_party/musashi/+m68kops/m68kops.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/.obj/third_party/musashi/+m68kops/m68kops.h",
+      "mode": "0644",
+      "sha256": "f7a4709892d071901c677afafbab575fd99945c76cf1e9869789b54fac13199a"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/m68kcpu.c/sandbox/.obj/tools/lx68kemu/+musashi_hdr/m68kconf.h": {
+      "bytes": 8728,
+      "containedTarget": "run/full-source/.obj/tools/lx68kemu/+musashi_hdr/m68kconf.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/.obj/tools/lx68kemu/+musashi_hdr/m68kconf.h",
+      "mode": "0755",
+      "sha256": "042b2d5a3a75f4e2a004c2e1c7030a09ab5a8960efc3348dd7eaab862271aed7"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/m68kcpu.c/sandbox/third_party/musashi/m68k.h": {
+      "bytes": 15458,
+      "containedTarget": "run/full-source/third_party/musashi/m68k.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/third_party/musashi/m68k.h",
+      "mode": "0644",
+      "sha256": "2d0776c2311af7ecfabff3857b4309c22df2a15c6d990e2a38b3d775a592cca8"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/m68kcpu.c/sandbox/third_party/musashi/m68kcpu.c": {
+      "bytes": 52082,
+      "containedTarget": "run/full-source/third_party/musashi/m68kcpu.c",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/third_party/musashi/m68kcpu.c",
+      "mode": "0644",
+      "sha256": "a90e6575db26f35f4d796d7f0c35521fde77fd7bff54b2fa0453ca9887a17cfe"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/m68kcpu.c/sandbox/third_party/musashi/m68kcpu.h": {
+      "bytes": 68621,
+      "containedTarget": "run/full-source/third_party/musashi/m68kcpu.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/third_party/musashi/m68kcpu.h",
+      "mode": "0644",
+      "sha256": "26ad49df42b79c85e956f231a9e267745d51488145ad858dc946cb4df99e42cc"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/m68kcpu.c/sandbox/third_party/musashi/m68kfpu.c": {
+      "bytes": 35219,
+      "containedTarget": "run/full-source/third_party/musashi/m68kfpu.c",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/third_party/musashi/m68kfpu.c",
+      "mode": "0644",
+      "sha256": "98b1103f30f94cec69a7a7623abd876524baaa47b97952b7e4186cc548744c07"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/m68kcpu.c/sandbox/third_party/musashi/m68kmmu.h": {
+      "bytes": 8998,
+      "containedTarget": "run/full-source/third_party/musashi/m68kmmu.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/third_party/musashi/m68kmmu.h",
+      "mode": "0644",
+      "sha256": "9ad4387f697419a77e61d056f3a6c7d309e505776dc6151018057ae2404b84ee"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/m68kcpu.c/sandbox/third_party/musashi/softfloat/mamesf.h": {
+      "bytes": 2856,
+      "containedTarget": "run/full-source/third_party/musashi/softfloat/mamesf.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/third_party/musashi/softfloat/mamesf.h",
+      "mode": "0644",
+      "sha256": "0060a07e2a2292bb98a79917a8ddd02ae3225173ce37d919eb7e76a8cc661aac"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/m68kcpu.c/sandbox/third_party/musashi/softfloat/milieu.h": {
+      "bytes": 2232,
+      "containedTarget": "run/full-source/third_party/musashi/softfloat/milieu.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/third_party/musashi/softfloat/milieu.h",
+      "mode": "0644",
+      "sha256": "48da7850cbd2481c3d87f7bde42815d0e64d08a2772afb847b5f91d90afcf9be"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/m68kcpu.c/sandbox/third_party/musashi/softfloat/softfloat-macros": {
+      "bytes": 24993,
+      "containedTarget": "run/full-source/third_party/musashi/softfloat/softfloat-macros",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/third_party/musashi/softfloat/softfloat-macros",
+      "mode": "0644",
+      "sha256": "003fd1da7dac65e74c3129af0a45a2fb238140d281ccf456b2f3d18ac633e840"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/m68kcpu.c/sandbox/third_party/musashi/softfloat/softfloat-specialize": {
+      "bytes": 16497,
+      "containedTarget": "run/full-source/third_party/musashi/softfloat/softfloat-specialize",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/third_party/musashi/softfloat/softfloat-specialize",
+      "mode": "0644",
+      "sha256": "fd721242965459c91d3e27e76a5838816e257777072f7d3e2edc2fd59f26a6b0"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/m68kcpu.c/sandbox/third_party/musashi/softfloat/softfloat.h": {
+      "bytes": 17855,
+      "containedTarget": "run/full-source/third_party/musashi/softfloat/softfloat.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/third_party/musashi/softfloat/softfloat.h",
+      "mode": "0644",
+      "sha256": "5cf048506ee233be66e1ec0ce7f15e0184e3758c14c41829a7f3ab0195f7b509"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/m68kcpu.c/sandbox/tools/lx68kemu/m68kconf.h": {
+      "bytes": 8728,
+      "containedTarget": "run/full-source/tools/lx68kemu/m68kconf.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/tools/lx68kemu/m68kconf.h",
+      "mode": "0755",
+      "sha256": "042b2d5a3a75f4e2a004c2e1c7030a09ab5a8960efc3348dd7eaab862271aed7"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/m68kdasm.c/m68kdasm.o": {
+      "bytes": 230696,
+      "mode": "0644",
+      "sha256": "69c334489ba67c472b84e98250dcf316a4a1052813a5d18bb333a6719cff23df"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/m68kdasm.c/sandbox/.obj/third_party/musashi/+m68kops/m68kops.h": {
+      "bytes": 772,
+      "containedTarget": "run/full-source/.obj/third_party/musashi/+m68kops/m68kops.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/.obj/third_party/musashi/+m68kops/m68kops.h",
+      "mode": "0644",
+      "sha256": "f7a4709892d071901c677afafbab575fd99945c76cf1e9869789b54fac13199a"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/m68kdasm.c/sandbox/.obj/tools/lx68kemu/+musashi_hdr/m68kconf.h": {
+      "bytes": 8728,
+      "containedTarget": "run/full-source/.obj/tools/lx68kemu/+musashi_hdr/m68kconf.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/.obj/tools/lx68kemu/+musashi_hdr/m68kconf.h",
+      "mode": "0755",
+      "sha256": "042b2d5a3a75f4e2a004c2e1c7030a09ab5a8960efc3348dd7eaab862271aed7"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/m68kdasm.c/sandbox/third_party/musashi/m68k.h": {
+      "bytes": 15458,
+      "containedTarget": "run/full-source/third_party/musashi/m68k.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/third_party/musashi/m68k.h",
+      "mode": "0644",
+      "sha256": "2d0776c2311af7ecfabff3857b4309c22df2a15c6d990e2a38b3d775a592cca8"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/m68kdasm.c/sandbox/third_party/musashi/m68kcpu.h": {
+      "bytes": 68621,
+      "containedTarget": "run/full-source/third_party/musashi/m68kcpu.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/third_party/musashi/m68kcpu.h",
+      "mode": "0644",
+      "sha256": "26ad49df42b79c85e956f231a9e267745d51488145ad858dc946cb4df99e42cc"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/m68kdasm.c/sandbox/third_party/musashi/m68kdasm.c": {
+      "bytes": 111007,
+      "containedTarget": "run/full-source/third_party/musashi/m68kdasm.c",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/third_party/musashi/m68kdasm.c",
+      "mode": "0644",
+      "sha256": "4226a5efd2fe68a1e3f4ff1e0db56ebd9fc288d4ba2dc45dfcac6ef79be8ab55"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/m68kdasm.c/sandbox/third_party/musashi/m68kfpu.c": {
+      "bytes": 35219,
+      "containedTarget": "run/full-source/third_party/musashi/m68kfpu.c",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/third_party/musashi/m68kfpu.c",
+      "mode": "0644",
+      "sha256": "98b1103f30f94cec69a7a7623abd876524baaa47b97952b7e4186cc548744c07"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/m68kdasm.c/sandbox/third_party/musashi/m68kmmu.h": {
+      "bytes": 8998,
+      "containedTarget": "run/full-source/third_party/musashi/m68kmmu.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/third_party/musashi/m68kmmu.h",
+      "mode": "0644",
+      "sha256": "9ad4387f697419a77e61d056f3a6c7d309e505776dc6151018057ae2404b84ee"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/m68kdasm.c/sandbox/third_party/musashi/softfloat/mamesf.h": {
+      "bytes": 2856,
+      "containedTarget": "run/full-source/third_party/musashi/softfloat/mamesf.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/third_party/musashi/softfloat/mamesf.h",
+      "mode": "0644",
+      "sha256": "0060a07e2a2292bb98a79917a8ddd02ae3225173ce37d919eb7e76a8cc661aac"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/m68kdasm.c/sandbox/third_party/musashi/softfloat/milieu.h": {
+      "bytes": 2232,
+      "containedTarget": "run/full-source/third_party/musashi/softfloat/milieu.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/third_party/musashi/softfloat/milieu.h",
+      "mode": "0644",
+      "sha256": "48da7850cbd2481c3d87f7bde42815d0e64d08a2772afb847b5f91d90afcf9be"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/m68kdasm.c/sandbox/third_party/musashi/softfloat/softfloat-macros": {
+      "bytes": 24993,
+      "containedTarget": "run/full-source/third_party/musashi/softfloat/softfloat-macros",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/third_party/musashi/softfloat/softfloat-macros",
+      "mode": "0644",
+      "sha256": "003fd1da7dac65e74c3129af0a45a2fb238140d281ccf456b2f3d18ac633e840"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/m68kdasm.c/sandbox/third_party/musashi/softfloat/softfloat-specialize": {
+      "bytes": 16497,
+      "containedTarget": "run/full-source/third_party/musashi/softfloat/softfloat-specialize",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/third_party/musashi/softfloat/softfloat-specialize",
+      "mode": "0644",
+      "sha256": "fd721242965459c91d3e27e76a5838816e257777072f7d3e2edc2fd59f26a6b0"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/m68kdasm.c/sandbox/third_party/musashi/softfloat/softfloat.h": {
+      "bytes": 17855,
+      "containedTarget": "run/full-source/third_party/musashi/softfloat/softfloat.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/third_party/musashi/softfloat/softfloat.h",
+      "mode": "0644",
+      "sha256": "5cf048506ee233be66e1ec0ce7f15e0184e3758c14c41829a7f3ab0195f7b509"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/m68kdasm.c/sandbox/tools/lx68kemu/m68kconf.h": {
+      "bytes": 8728,
+      "containedTarget": "run/full-source/tools/lx68kemu/m68kconf.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/tools/lx68kemu/m68kconf.h",
+      "mode": "0755",
+      "sha256": "042b2d5a3a75f4e2a004c2e1c7030a09ab5a8960efc3348dd7eaab862271aed7"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/softfloat/softfloat.c/sandbox/.obj/third_party/musashi/+m68kops/m68kops.h": {
+      "bytes": 772,
+      "containedTarget": "run/full-source/.obj/third_party/musashi/+m68kops/m68kops.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/.obj/third_party/musashi/+m68kops/m68kops.h",
+      "mode": "0644",
+      "sha256": "f7a4709892d071901c677afafbab575fd99945c76cf1e9869789b54fac13199a"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/softfloat/softfloat.c/sandbox/.obj/tools/lx68kemu/+musashi_hdr/m68kconf.h": {
+      "bytes": 8728,
+      "containedTarget": "run/full-source/.obj/tools/lx68kemu/+musashi_hdr/m68kconf.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/.obj/tools/lx68kemu/+musashi_hdr/m68kconf.h",
+      "mode": "0755",
+      "sha256": "042b2d5a3a75f4e2a004c2e1c7030a09ab5a8960efc3348dd7eaab862271aed7"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/softfloat/softfloat.c/sandbox/third_party/musashi/m68k.h": {
+      "bytes": 15458,
+      "containedTarget": "run/full-source/third_party/musashi/m68k.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/third_party/musashi/m68k.h",
+      "mode": "0644",
+      "sha256": "2d0776c2311af7ecfabff3857b4309c22df2a15c6d990e2a38b3d775a592cca8"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/softfloat/softfloat.c/sandbox/third_party/musashi/m68kcpu.h": {
+      "bytes": 68621,
+      "containedTarget": "run/full-source/third_party/musashi/m68kcpu.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/third_party/musashi/m68kcpu.h",
+      "mode": "0644",
+      "sha256": "26ad49df42b79c85e956f231a9e267745d51488145ad858dc946cb4df99e42cc"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/softfloat/softfloat.c/sandbox/third_party/musashi/m68kfpu.c": {
+      "bytes": 35219,
+      "containedTarget": "run/full-source/third_party/musashi/m68kfpu.c",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/third_party/musashi/m68kfpu.c",
+      "mode": "0644",
+      "sha256": "98b1103f30f94cec69a7a7623abd876524baaa47b97952b7e4186cc548744c07"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/softfloat/softfloat.c/sandbox/third_party/musashi/m68kmmu.h": {
+      "bytes": 8998,
+      "containedTarget": "run/full-source/third_party/musashi/m68kmmu.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/third_party/musashi/m68kmmu.h",
+      "mode": "0644",
+      "sha256": "9ad4387f697419a77e61d056f3a6c7d309e505776dc6151018057ae2404b84ee"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/softfloat/softfloat.c/sandbox/third_party/musashi/softfloat/mamesf.h": {
+      "bytes": 2856,
+      "containedTarget": "run/full-source/third_party/musashi/softfloat/mamesf.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/third_party/musashi/softfloat/mamesf.h",
+      "mode": "0644",
+      "sha256": "0060a07e2a2292bb98a79917a8ddd02ae3225173ce37d919eb7e76a8cc661aac"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/softfloat/softfloat.c/sandbox/third_party/musashi/softfloat/milieu.h": {
+      "bytes": 2232,
+      "containedTarget": "run/full-source/third_party/musashi/softfloat/milieu.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/third_party/musashi/softfloat/milieu.h",
+      "mode": "0644",
+      "sha256": "48da7850cbd2481c3d87f7bde42815d0e64d08a2772afb847b5f91d90afcf9be"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/softfloat/softfloat.c/sandbox/third_party/musashi/softfloat/softfloat-macros": {
+      "bytes": 24993,
+      "containedTarget": "run/full-source/third_party/musashi/softfloat/softfloat-macros",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/third_party/musashi/softfloat/softfloat-macros",
+      "mode": "0644",
+      "sha256": "003fd1da7dac65e74c3129af0a45a2fb238140d281ccf456b2f3d18ac633e840"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/softfloat/softfloat.c/sandbox/third_party/musashi/softfloat/softfloat-specialize": {
+      "bytes": 16497,
+      "containedTarget": "run/full-source/third_party/musashi/softfloat/softfloat-specialize",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/third_party/musashi/softfloat/softfloat-specialize",
+      "mode": "0644",
+      "sha256": "fd721242965459c91d3e27e76a5838816e257777072f7d3e2edc2fd59f26a6b0"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/softfloat/softfloat.c/sandbox/third_party/musashi/softfloat/softfloat.c": {
+      "bytes": 158817,
+      "containedTarget": "run/full-source/third_party/musashi/softfloat/softfloat.c",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/third_party/musashi/softfloat/softfloat.c",
+      "mode": "0644",
+      "sha256": "a9249098c1be64f346a20d72250be47e779764819afed2c6ecce7f8687476db6"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/softfloat/softfloat.c/sandbox/third_party/musashi/softfloat/softfloat.h": {
+      "bytes": 17855,
+      "containedTarget": "run/full-source/third_party/musashi/softfloat/softfloat.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/third_party/musashi/softfloat/softfloat.h",
+      "mode": "0644",
+      "sha256": "5cf048506ee233be66e1ec0ce7f15e0184e3758c14c41829a7f3ab0195f7b509"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/softfloat/softfloat.c/sandbox/tools/lx68kemu/m68kconf.h": {
+      "bytes": 8728,
+      "containedTarget": "run/full-source/tools/lx68kemu/m68kconf.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/tools/lx68kemu/m68kconf.h",
+      "mode": "0755",
+      "sha256": "042b2d5a3a75f4e2a004c2e1c7030a09ab5a8960efc3348dd7eaab862271aed7"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/softfloat/softfloat.c/softfloat.o": {
+      "bytes": 155680,
+      "mode": "0644",
+      "sha256": "5c33af2d88c4d1dc95e83030066fb5d0f24923e5daee088cd8393e6f1b2046c6"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi_hdr/m68kconf.h": {
+      "bytes": 8728,
+      "mode": "0755",
+      "sha256": "042b2d5a3a75f4e2a004c2e1c7030a09ab5a8960efc3348dd7eaab862271aed7"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi_hdr/sandbox/tools/lx68kemu/m68kconf.h": {
+      "bytes": 8728,
+      "containedTarget": "run/full-source/tools/lx68kemu/m68kconf.h",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/tools/lx68kemu/m68kconf.h",
+      "mode": "0755",
+      "sha256": "042b2d5a3a75f4e2a004c2e1c7030a09ab5a8960efc3348dd7eaab862271aed7"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi_lib/musashi.a": {
+      "bytes": 1986430,
+      "mode": "0644",
+      "sha256": "f95e5d04681424d6348eb1803ea4d1b7bede287ebcb687cdf26195c32f5afd33"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi_lib/sandbox/.obj/tools/lx68kemu/+musashi/third_party/musashi/+m68kops/m68kops.c/m68kops.o": {
+      "bytes": 1463792,
+      "containedTarget": "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/+m68kops/m68kops.c/m68kops.o",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/+m68kops/m68kops.c/m68kops.o",
+      "mode": "0644",
+      "sha256": "0ad4377ad50f7b14371f052c269df01a7a82c587593acf4596fc3bc875382089"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi_lib/sandbox/.obj/tools/lx68kemu/+musashi/third_party/musashi/m68kcpu.c/m68kcpu.o": {
+      "bytes": 132376,
+      "containedTarget": "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/m68kcpu.c/m68kcpu.o",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/m68kcpu.c/m68kcpu.o",
+      "mode": "0644",
+      "sha256": "2672d05d8fcfa2544c3c0157da2c0df72dbca8f5887f7fed4310f1d550985f1d"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi_lib/sandbox/.obj/tools/lx68kemu/+musashi/third_party/musashi/m68kdasm.c/m68kdasm.o": {
+      "bytes": 230696,
+      "containedTarget": "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/m68kdasm.c/m68kdasm.o",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/m68kdasm.c/m68kdasm.o",
+      "mode": "0644",
+      "sha256": "69c334489ba67c472b84e98250dcf316a4a1052813a5d18bb333a6719cff23df"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi_lib/sandbox/.obj/tools/lx68kemu/+musashi/third_party/musashi/softfloat/softfloat.c/softfloat.o": {
+      "bytes": 155680,
+      "containedTarget": "run/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/softfloat/softfloat.c/softfloat.o",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/.obj/tools/lx68kemu/+musashi/third_party/musashi/softfloat/softfloat.c/softfloat.o",
+      "mode": "0644",
+      "sha256": "5c33af2d88c4d1dc95e83030066fb5d0f24923e5daee088cd8393e6f1b2046c6"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi_lib/sandbox/third_party/musashi/m68kfpu.c": {
+      "bytes": 35219,
+      "containedTarget": "run/full-source/third_party/musashi/m68kfpu.c",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/third_party/musashi/m68kfpu.c",
+      "mode": "0644",
+      "sha256": "98b1103f30f94cec69a7a7623abd876524baaa47b97952b7e4186cc548744c07"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi_lib/sandbox/third_party/musashi/softfloat/softfloat-macros": {
+      "bytes": 24993,
+      "containedTarget": "run/full-source/third_party/musashi/softfloat/softfloat-macros",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/third_party/musashi/softfloat/softfloat-macros",
+      "mode": "0644",
+      "sha256": "003fd1da7dac65e74c3129af0a45a2fb238140d281ccf456b2f3d18ac633e840"
+    },
+    "run/full-source/.obj/tools/lx68kemu/+musashi_lib/sandbox/third_party/musashi/softfloat/softfloat-specialize": {
+      "bytes": 16497,
+      "containedTarget": "run/full-source/third_party/musashi/softfloat/softfloat-specialize",
+      "dereferencedSymlink": "/workspace/scratch/9a063e2bc436/cowgol/.obj/musashi-test/full-source/third_party/musashi/softfloat/softfloat-specialize",
+      "mode": "0644",
+      "sha256": "fd721242965459c91d3e27e76a5838816e257777072f7d3e2edc2fd59f26a6b0"
+    },
+    "run/full-source/bin/lx68kemu": {
+      "bytes": 1241136,
+      "mode": "0755",
+      "sha256": "4689c3f957114ec2ceb70024da6b2730ba7e79340ea9a79a45078dbd74050e16"
+    },
+    "run/full-source/build.py": {
+      "bytes": 89,
+      "mode": "0644",
+      "sha256": "8b93c7e4573540490278446090889ba7af0062cffda1f5cf5afe0d91fe8e048a"
+    },
+    "run/full-source/build/_manifest.py": {
+      "bytes": 153,
+      "mode": "0644",
+      "sha256": "9078f4c98c9237b093eea2e63d3e6ba234b18e4633b8e23d5f23fc5b3b9a4bf3"
+    },
+    "run/full-source/build/_objectify.py": {
+      "bytes": 485,
+      "mode": "0644",
+      "sha256": "5f8f302ee9d94db6c786f5c90ac7e0027e5f408db2d5164afe95896e78109c07"
+    },
+    "run/full-source/build/_sandbox.py": {
+      "bytes": 1361,
+      "mode": "0644",
+      "sha256": "0fef59e7abe9330e89b3c9ce3c4a9b7937df0a741158d3abe6315c088856e3fa"
+    },
+    "run/full-source/build/ab.mk": {
+      "bytes": 3896,
+      "mode": "0644",
+      "sha256": "cf4452eb776fdb68aea7bfe4ec542da6ae2a806fb088cc14b4e758b1cad6d017"
+    },
+    "run/full-source/build/ab.ninja": {
+      "bytes": 33,
+      "mode": "0644",
+      "sha256": "d229abfe2af042c11736e8fef7054c5432eec0ff230319edc1d0c59b1fc6a03f"
+    },
+    "run/full-source/build/ab.py": {
+      "bytes": 20978,
+      "mode": "0644",
+      "sha256": "2270164e6c62dd1fed28f48b9ed2c88b60d2259b6f464101fa5a8665224d2932"
+    },
+    "run/full-source/build/brickwright.mk": {
+      "bytes": 535,
+      "mode": "0644",
+      "sha256": "91d9ba16ff8cbd8779436341f414c1cff203430e56672e083d1eb1d185addca1"
+    },
+    "run/full-source/build/c.py": {
+      "bytes": 12630,
+      "mode": "0644",
+      "sha256": "05eaf1115fcc065983749cc15b29cf199de34530344dcb00a4ec17a605cc3ab4"
+    },
+    "run/full-source/build/gpp.py": {
+      "bytes": 502,
+      "mode": "0644",
+      "sha256": "da150b741f67607fd68400cf59935707fc71da55f89ab968c36ea4da7505fe88"
+    },
+    "run/full-source/build/nasm.py": {
+      "bytes": 292,
+      "mode": "0644",
+      "sha256": "3d6054cf803d48996175bd35825c8a5acf1b37569db11e2982503021d7c1bb1e"
+    },
+    "run/full-source/build/pkg.py": {
+      "bytes": 2601,
+      "mode": "0644",
+      "sha256": "0e7d13f29999f98e20e9a4ffdcd45b06cf8f01d8f805da879909dc369b861323"
+    },
+    "run/full-source/build/tass64.py": {
+      "bytes": 370,
+      "mode": "0644",
+      "sha256": "38554ab2df444ba979ac3bd0b58e420f228d60e99d2838d779f7efea9970c38d"
+    },
+    "run/full-source/build/toolchain.py": {
+      "bytes": 191,
+      "mode": "0644",
+      "sha256": "15a49ca865bcdb1dcb7707c544c46ba0b510d8bc73126dd479744167573a4a00"
+    },
+    "run/full-source/build/utils.py": {
+      "bytes": 3934,
+      "mode": "0644",
+      "sha256": "8a7191891c3de5c8eb3acb74f29f03c4015f5bedd9d3d249cc1f560a4df150bb"
+    },
+    "run/full-source/build/yacc.py": {
+      "bytes": 750,
+      "mode": "0644",
+      "sha256": "c41f6dd88b844dd0f13c944d122dd5fc593027509bf131103d08ad15f90e344c"
+    },
+    "run/full-source/build/zip.py": {
+      "bytes": 535,
+      "mode": "0644",
+      "sha256": "b7976f9f80d1f2c37ca22ef73c5a3c03269ffbba9ad3262417c12b78ff098b8a"
+    },
+    "run/full-source/third_party/musashi/.gitignore": {
+      "bytes": 274,
+      "mode": "0644",
+      "sha256": "f3ab9b5f9e4bd0e89ec00c606944ee0ebf18e2517d63ffc8c64fc415e0b1b966"
+    },
+    "run/full-source/third_party/musashi/Makefile": {
+      "bytes": 948,
+      "mode": "0644",
+      "sha256": "cfdf469413d68a65ce33307d471fba7ef1e291a98a1b54ea8250579baabc0cbd"
+    },
+    "run/full-source/third_party/musashi/UPLOAD.md": {
+      "bytes": 65,
+      "mode": "0644",
+      "sha256": "f3cdd5112b7dcfaa75832baeb005818b9664419117c7ed62fd4f24296d2d4234"
+    },
+    "run/full-source/third_party/musashi/build.py": {
+      "bytes": 1542,
+      "mode": "0644",
+      "sha256": "6c87b55a48631d2e3b0bf1c973a1939890b7d091df3a1c645f6a061deb362bbe"
+    },
+    "run/full-source/third_party/musashi/example/Makefile": {
+      "bytes": 1008,
+      "mode": "0644",
+      "sha256": "f4acd27ffa92a9b9f20b10e7656928d8a790d3d8010922fc3f61f55ce601d2c8"
+    },
+    "run/full-source/third_party/musashi/example/example.txt": {
+      "bytes": 15467,
+      "mode": "0644",
+      "sha256": "73774608fed566d06f38e856da83c2e811602f6d188c5dc93ad219588aa423d2"
+    },
+    "run/full-source/third_party/musashi/example/m68k.h": {
+      "bytes": 15458,
+      "mode": "0644",
+      "sha256": "2d0776c2311af7ecfabff3857b4309c22df2a15c6d990e2a38b3d775a592cca8"
+    },
+    "run/full-source/third_party/musashi/example/m68k_in.c": {
+      "bytes": 239225,
+      "mode": "0644",
+      "sha256": "10859cc5bfc6866e684c4dcec6a57df3743d2d6f681f4834ad500914d55ae1a7"
+    },
+    "run/full-source/third_party/musashi/example/m68kconf.h": {
+      "bytes": 8485,
+      "mode": "0644",
+      "sha256": "149dbe13fcc9a749b2481c37ebc233284ff1cfb0a817b367fbe595cb385043d7"
+    },
+    "run/full-source/third_party/musashi/example/m68kcpu.c": {
+      "bytes": 52082,
+      "mode": "0644",
+      "sha256": "a90e6575db26f35f4d796d7f0c35521fde77fd7bff54b2fa0453ca9887a17cfe"
+    },
+    "run/full-source/third_party/musashi/example/m68kcpu.h": {
+      "bytes": 68621,
+      "mode": "0644",
+      "sha256": "26ad49df42b79c85e956f231a9e267745d51488145ad858dc946cb4df99e42cc"
+    },
+    "run/full-source/third_party/musashi/example/m68kdasm.c": {
+      "bytes": 111007,
+      "mode": "0644",
+      "sha256": "4226a5efd2fe68a1e3f4ff1e0db56ebd9fc288d4ba2dc45dfcac6ef79be8ab55"
+    },
+    "run/full-source/third_party/musashi/example/m68kfpu.c": {
+      "bytes": 35219,
+      "mode": "0644",
+      "sha256": "98b1103f30f94cec69a7a7623abd876524baaa47b97952b7e4186cc548744c07"
+    },
+    "run/full-source/third_party/musashi/example/m68kmake.c": {
+      "bytes": 43869,
+      "mode": "0644",
+      "sha256": "1a70ce296de34e9090ba95956f11b6266fe6c1da6a9c9a8777deb1a3bf205e09"
+    },
+    "run/full-source/third_party/musashi/example/m68kmmu.h": {
+      "bytes": 8998,
+      "mode": "0644",
+      "sha256": "9ad4387f697419a77e61d056f3a6c7d309e505776dc6151018057ae2404b84ee"
+    },
+    "run/full-source/third_party/musashi/example/osd.h": {
+      "bytes": 91,
+      "mode": "0644",
+      "sha256": "f0a4a28b015766d0a4c6e181196d3afb7d037536750a13ab721b950681212516"
+    },
+    "run/full-source/third_party/musashi/example/osd_dos.c": {
+      "bytes": 279,
+      "mode": "0644",
+      "sha256": "c86a134e362b13ae1051e1b1951cf4fff5fe58186be688beb590e8f8348a33df"
+    },
+    "run/full-source/third_party/musashi/example/osd_linux.c": {
+      "bytes": 759,
+      "mode": "0644",
+      "sha256": "4a8197fe9d9435a6d42fc9ef6009ce7332d21d5375c063328dfd07590de85613"
+    },
+    "run/full-source/third_party/musashi/example/program.bin": {
+      "bytes": 348,
+      "mode": "0644",
+      "sha256": "95fd98fa2946b271781fb9e5790ea69a67df8eba6c1e4735d71d587a75b43b50"
+    },
+    "run/full-source/third_party/musashi/example/sim.c": {
+      "bytes": 12612,
+      "mode": "0644",
+      "sha256": "0ef008d78783447e4ae8066af42f4e02cee3914790fc3c64b47638223df81a84"
+    },
+    "run/full-source/third_party/musashi/example/sim.h": {
+      "bytes": 530,
+      "mode": "0644",
+      "sha256": "9d41421cdf6ca39bbeda557e320491446b253f0d2ee879e8c0a892b8297152db"
+    },
+    "run/full-source/third_party/musashi/history.txt": {
+      "bytes": 5450,
+      "mode": "0644",
+      "sha256": "0831ee0020bc52399456d76a41c8a16edd0136719ee50eb4df4431d91571ed15"
+    },
+    "run/full-source/third_party/musashi/m68k.h": {
+      "bytes": 15458,
+      "mode": "0644",
+      "sha256": "2d0776c2311af7ecfabff3857b4309c22df2a15c6d990e2a38b3d775a592cca8"
+    },
+    "run/full-source/third_party/musashi/m68k_in.c": {
+      "bytes": 239225,
+      "mode": "0644",
+      "sha256": "10859cc5bfc6866e684c4dcec6a57df3743d2d6f681f4834ad500914d55ae1a7"
+    },
+    "run/full-source/third_party/musashi/m68kcpu.c": {
+      "bytes": 52082,
+      "mode": "0644",
+      "sha256": "a90e6575db26f35f4d796d7f0c35521fde77fd7bff54b2fa0453ca9887a17cfe"
+    },
+    "run/full-source/third_party/musashi/m68kcpu.h": {
+      "bytes": 68621,
+      "mode": "0644",
+      "sha256": "26ad49df42b79c85e956f231a9e267745d51488145ad858dc946cb4df99e42cc"
+    },
+    "run/full-source/third_party/musashi/m68kdasm.c": {
+      "bytes": 111007,
+      "mode": "0644",
+      "sha256": "4226a5efd2fe68a1e3f4ff1e0db56ebd9fc288d4ba2dc45dfcac6ef79be8ab55"
+    },
+    "run/full-source/third_party/musashi/m68kfpu.c": {
+      "bytes": 35219,
+      "mode": "0644",
+      "sha256": "98b1103f30f94cec69a7a7623abd876524baaa47b97952b7e4186cc548744c07"
+    },
+    "run/full-source/third_party/musashi/m68kmake.c": {
+      "bytes": 43869,
+      "mode": "0644",
+      "sha256": "1a70ce296de34e9090ba95956f11b6266fe6c1da6a9c9a8777deb1a3bf205e09"
+    },
+    "run/full-source/third_party/musashi/m68kmmu.h": {
+      "bytes": 8998,
+      "mode": "0644",
+      "sha256": "9ad4387f697419a77e61d056f3a6c7d309e505776dc6151018057ae2404b84ee"
+    },
+    "run/full-source/third_party/musashi/readme.txt": {
+      "bytes": 12260,
+      "mode": "0644",
+      "sha256": "e777e9d5e36069676fa37daae6bb32a3e6ecb069d8f41a48fb9adcc06a0c5998"
+    },
+    "run/full-source/third_party/musashi/softfloat/README.txt": {
+      "bytes": 3450,
+      "mode": "0644",
+      "sha256": "c71e555b87858bcbd6629ca2a1b181babaf8fe129172c15489a9eeeb56a6dc1f"
+    },
+    "run/full-source/third_party/musashi/softfloat/mamesf.h": {
+      "bytes": 2856,
+      "mode": "0644",
+      "sha256": "0060a07e2a2292bb98a79917a8ddd02ae3225173ce37d919eb7e76a8cc661aac"
+    },
+    "run/full-source/third_party/musashi/softfloat/milieu.h": {
+      "bytes": 2232,
+      "mode": "0644",
+      "sha256": "48da7850cbd2481c3d87f7bde42815d0e64d08a2772afb847b5f91d90afcf9be"
+    },
+    "run/full-source/third_party/musashi/softfloat/softfloat-macros": {
+      "bytes": 24993,
+      "mode": "0644",
+      "sha256": "003fd1da7dac65e74c3129af0a45a2fb238140d281ccf456b2f3d18ac633e840"
+    },
+    "run/full-source/third_party/musashi/softfloat/softfloat-specialize": {
+      "bytes": 16497,
+      "mode": "0644",
+      "sha256": "fd721242965459c91d3e27e76a5838816e257777072f7d3e2edc2fd59f26a6b0"
+    },
+    "run/full-source/third_party/musashi/softfloat/softfloat.c": {
+      "bytes": 158817,
+      "mode": "0644",
+      "sha256": "a9249098c1be64f346a20d72250be47e779764819afed2c6ecce7f8687476db6"
+    },
+    "run/full-source/third_party/musashi/softfloat/softfloat.h": {
+      "bytes": 17855,
+      "mode": "0644",
+      "sha256": "5cf048506ee233be66e1ec0ce7f15e0184e3758c14c41829a7f3ab0195f7b509"
+    },
+    "run/full-source/tools/lx68kemu/build.py": {
+      "bytes": 307,
+      "mode": "0644",
+      "sha256": "e29836cf0e2d30f5bff7b8e10a4401a73304d37f7bf08a709d3238901a2e245e"
+    },
+    "run/full-source/tools/lx68kemu/m68kconf.h": {
+      "bytes": 8728,
+      "mode": "0755",
+      "sha256": "042b2d5a3a75f4e2a004c2e1c7030a09ab5a8960efc3348dd7eaab862271aed7"
+    },
+    "run/full-source/tools/lx68kemu/sim.c": {
+      "bytes": 9700,
+      "mode": "0755",
+      "sha256": "6cf84e2cc35fb24ddda7533fa0ded168e50b702d16f0e03945b0f06bcfd36337"
+    },
+    "run/full-source/tools/lx68kemu/sim.h": {
+      "bytes": 545,
+      "mode": "0755",
+      "sha256": "154bec49728422b116c2a7fda6fc0a423e58d94c3c026dae27bdc53f7b450ef9"
+    },
+    "run/invalid-config/m68kconf.h": {
+      "bytes": 8744,
+      "mode": "0644",
+      "sha256": "bc6979538dbd98d5112b255310086a9f1d23ee46335f7c2baf8f062d7fb225e1"
+    },
+    "run/lx68k-fpu-execution.stderr": {
+      "bytes": 0,
+      "mode": "0644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run/lx68k-fpu-execution.stdout": {
+      "bytes": 168,
+      "mode": "0644",
+      "sha256": "5e37fbda4e5c03378420872c555e3e07a8b38418d568e8a96aaa301e2ab9e9af"
+    },
+    "run/lx68k-symbols.stderr": {
+      "bytes": 0,
+      "mode": "0644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run/lx68k-symbols.stdout": {
+      "bytes": 104709,
+      "mode": "0644",
+      "sha256": "00c010bb292b1780fc8ab8a8ead2c0ce3fb7494084e82feab73b9000bb9c38ab"
+    },
+    "run/lx68kemu-cpu-execution.stderr": {
+      "bytes": 0,
+      "mode": "0644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run/lx68kemu-cpu-execution.stdout": {
+      "bytes": 321,
+      "mode": "0644",
+      "sha256": "94f5865b2fb3f2611b3332325fc257f600e87e510c389bb29ff07e4187384899"
+    },
+    "run/lx68kemu-cpu-test": {
+      "bytes": 1114424,
+      "mode": "0755",
+      "sha256": "c32f63e95c6c70b8b610360c1b2b3e64cb144c47f27c2ec304a97f84e740a202"
+    },
+    "run/lx68kemu-harness-build.stderr": {
+      "bytes": 0,
+      "mode": "0644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run/lx68kemu-harness-build.stdout": {
+      "bytes": 0,
+      "mode": "0644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run/ninja-version.stderr": {
+      "bytes": 0,
+      "mode": "0644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run/ninja-version.stdout": {
+      "bytes": 31,
+      "mode": "0644",
+      "sha256": "e0f607ba3199c51172ae8a793ec2348f4a0550c7d5039a6800d38d64b8efccc3"
+    },
+    "run/receipt.json": {
+      "bytes": 26759,
+      "mode": "0644",
+      "sha256": "9ad6cf3109cd860f26f473811481ebc58d8537cc4c156e3546fe2dbde9949b47"
+    },
+    "run/reject-010.stderr": {
+      "bytes": 319,
+      "mode": "0644",
+      "sha256": "b54597d01f5f3fa9daa7751606a94f4f3131e1d2513c01870ea51e7dcb8d6b5d"
+    },
+    "run/reject-010.stdout": {
+      "bytes": 36184,
+      "mode": "0644",
+      "sha256": "a8c458ebef28b164d58f3480b2038a1c72787b35bec21e50caf35465d47f14e6"
+    },
+    "run/reject-020.stderr": {
+      "bytes": 319,
+      "mode": "0644",
+      "sha256": "b54597d01f5f3fa9daa7751606a94f4f3131e1d2513c01870ea51e7dcb8d6b5d"
+    },
+    "run/reject-020.stdout": {
+      "bytes": 35904,
+      "mode": "0644",
+      "sha256": "ee1b7b45866b17810f0e941b60a5d3833a29a11d366042762a41e8c2026546d4"
+    },
+    "run/reject-030.stderr": {
+      "bytes": 319,
+      "mode": "0644",
+      "sha256": "b54597d01f5f3fa9daa7751606a94f4f3131e1d2513c01870ea51e7dcb8d6b5d"
+    },
+    "run/reject-030.stdout": {
+      "bytes": 35560,
+      "mode": "0644",
+      "sha256": "a8c9d78b52e7c2a28b05f23ffe87a966946e00909c4840a762d0a9f57f84bcc4"
+    },
+    "run/reject-040.stderr": {
+      "bytes": 319,
+      "mode": "0644",
+      "sha256": "b54597d01f5f3fa9daa7751606a94f4f3131e1d2513c01870ea51e7dcb8d6b5d"
+    },
+    "run/reject-040.stdout": {
+      "bytes": 35708,
+      "mode": "0644",
+      "sha256": "44bfe77d06e3714e8bec18abbcfa71ad4537d706ab7a9badd9a8e8b3ebddf557"
+    },
+    "run/reject-EC020.stderr": {
+      "bytes": 319,
+      "mode": "0644",
+      "sha256": "b54597d01f5f3fa9daa7751606a94f4f3131e1d2513c01870ea51e7dcb8d6b5d"
+    },
+    "run/reject-EC020.stdout": {
+      "bytes": 36410,
+      "mode": "0644",
+      "sha256": "33e40df65042843e00b4b406a23d0b3d9aec6107767c1985367d844f5d6156b4"
+    },
+    "run/reject-PMMU.stderr": {
+      "bytes": 319,
+      "mode": "0644",
+      "sha256": "b54597d01f5f3fa9daa7751606a94f4f3131e1d2513c01870ea51e7dcb8d6b5d"
+    },
+    "run/reject-PMMU.stdout": {
+      "bytes": 35992,
+      "mode": "0644",
+      "sha256": "6b2071dd3e2a93ea73fed0a205e8a63799ea359ba3d19ddc64a0e76e10429a2e"
+    },
+    "run/reject-invalid-profile.stderr": {
+      "bytes": 245,
+      "mode": "0644",
+      "sha256": "8c6f3aff239dbd1cd2ced1def09bb9544865bd02bd2500105d45cba25890bfef"
+    },
+    "run/reject-invalid-profile.stdout": {
+      "bytes": 35560,
+      "mode": "0644",
+      "sha256": "a8c9d78b52e7c2a28b05f23ffe87a966946e00909c4840a762d0a9f57f84bcc4"
+    },
+    "test-sources/tests/musashi_cpu.c": {
+      "bytes": 15011,
+      "mode": "0644",
+      "sha256": "f432c2471e43c018affa2d8e09a7a5757fb6222bca803fbc19ec15807d56d9f1"
+    },
+    "test-sources/tests/test_musashi.py": {
+      "bytes": 12583,
+      "mode": "0644",
+      "sha256": "b61e5df48c962a71f4301fddd2f05739b29d8f91a92b409eda4e21d409dc3fd2"
+    }
+  },
+  "manifestSelfExcluded": "manifest.json is the only archive member not listed in files.",
+  "schemaVersion": 1
+}

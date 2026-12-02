@@ -1,0 +1,1742 @@
+{
+  "schemaVersion": 1,
+  "observedAtUTC": "2026-12-02T08:44:41.074411+00:00",
+  "repository": "CrispStrobe/cowgol",
+  "readOnlyAudit": true,
+  "refSource": "git ls-remote --heads origin; all 115 live heads exactly match fetched local object identities",
+  "defaultBranch": "master",
+  "integrationBranch": "main",
+  "main": "e39beb6e596013fde3f0f0cf7f8fc8ce2d9267cb",
+  "master": "64bd82ae8156ea3c63979fe0939800cb17a6609b",
+  "mainTree": "ee6fec74d8d19dfdc1c33874e35041820b2f37e6",
+  "masterToMain": {
+    "isFastForward": true,
+    "masterOnlyCommits": 0,
+    "mainOnlyCommits": 4,
+    "action": "Re-read remote refs immediately before non-forced fast-forward; do not treat snapshot as update lease."
+  },
+  "branchCount": 115,
+  "summary": {
+    "historical_experiment_preserve": 14,
+    "integrated_ancestor": 94,
+    "superseded_checkpoint_preserve": 3,
+    "active_continuation": 2,
+    "qualification_preview_never_merge": 2
+  },
+  "priorSnapshot": {
+    "path": "/workspace/scratch/80eff7b1ca10/remote-start-20261202.json",
+    "main": "91be4e4a028616d179f7ac47b755d733f5763c03",
+    "master": "91be4e4a028616d179f7ac47b755d733f5763c03",
+    "branchCount": 114
+  },
+  "changesSincePriorSnapshot": [
+    {
+      "branch": "main",
+      "before": "91be4e4a028616d179f7ac47b755d733f5763c03",
+      "after": "e39beb6e596013fde3f0f0cf7f8fc8ce2d9267cb"
+    },
+    {
+      "branch": "master",
+      "before": "91be4e4a028616d179f7ac47b755d733f5763c03",
+      "after": "64bd82ae8156ea3c63979fe0939800cb17a6609b"
+    },
+    {
+      "branch": "work/l03-musashi-68000-20261201",
+      "before": "d835a5478a81dd07cfb157f1e59058170dfd0c93",
+      "after": "ea63ea6595aecd11225546c9197c987ac2980955"
+    },
+    {
+      "branch": "work/l04a-amiga-loader-20261202",
+      "before": null,
+      "after": "659846f74709c077aba11582aa775bad15b67aae"
+    }
+  ],
+  "removedBranches": [],
+  "pullRequestCount": 45,
+  "openPullRequests": [
+    {
+      "number": 45,
+      "state": "open",
+      "merged": false,
+      "draft": true,
+      "title": "Record L03a 68000 source-isolation qualification and exact continuation gates",
+      "base": "work/l03-musashi-68000-20261201",
+      "base_sha": "d835a5478a81dd07cfb157f1e59058170dfd0c93",
+      "head": "work/l03-musashi-evidence-20261201",
+      "head_sha": "294e258332acd8c81e5349e79653aed3654e72a8",
+      "merge_commit_sha": null,
+      "url": "https://github.com/CrispStrobe/cowgol/pull/45",
+      "updated_at": "2026-12-02T00:52:26Z",
+      "merged_at": null
+    }
+  ],
+  "recentPullRequests": [
+    {
+      "number": 45,
+      "state": "open",
+      "merged": false,
+      "draft": true,
+      "title": "Record L03a 68000 source-isolation qualification and exact continuation gates",
+      "base": "work/l03-musashi-68000-20261201",
+      "base_sha": "d835a5478a81dd07cfb157f1e59058170dfd0c93",
+      "head": "work/l03-musashi-evidence-20261201",
+      "head_sha": "294e258332acd8c81e5349e79653aed3654e72a8",
+      "merge_commit_sha": null,
+      "url": "https://github.com/CrispStrobe/cowgol/pull/45",
+      "updated_at": "2026-12-02T00:52:26Z",
+      "merged_at": null
+    },
+    {
+      "number": 44,
+      "state": "closed",
+      "merged": true,
+      "draft": false,
+      "title": "L03a: isolate the 68000 hosts from the unused Musashi FPU dependency",
+      "base": "main",
+      "base_sha": "64bd82ae8156ea3c63979fe0939800cb17a6609b",
+      "head": "work/l03-musashi-68000-20261201",
+      "head_sha": "ea63ea6595aecd11225546c9197c987ac2980955",
+      "merge_commit_sha": null,
+      "url": "https://github.com/CrispStrobe/cowgol/pull/44",
+      "updated_at": "2026-12-02T05:54:02Z",
+      "merged_at": "2026-12-02T05:54:02Z"
+    },
+    {
+      "number": 43,
+      "state": "closed",
+      "merged": true,
+      "draft": false,
+      "title": "Record A04b uz80as qualification and public source inventory",
+      "base": "main",
+      "base_sha": "91be4e4a028616d179f7ac47b755d733f5763c03",
+      "head": "work/a04b-qualification-20261201",
+      "head_sha": "737f653791446df2dbd960c9025abe7f6d3b6954",
+      "merge_commit_sha": null,
+      "url": "https://github.com/CrispStrobe/cowgol/pull/43",
+      "updated_at": "2026-12-02T05:21:52Z",
+      "merged_at": "2026-12-02T05:21:52Z"
+    },
+    {
+      "number": 42,
+      "state": "closed",
+      "merged": true,
+      "draft": false,
+      "title": "A04b: add a pinned optional uz80as 8080 and Z80 oracle",
+      "base": "main",
+      "base_sha": "fac19bb8b3764a73710ee8bad70bc99a98dc995c",
+      "head": "work/a04b-uz80as-oracle-20261201",
+      "head_sha": "b63d07e854d23d0114c4dcfaa9c353384c00f96d",
+      "merge_commit_sha": null,
+      "url": "https://github.com/CrispStrobe/cowgol/pull/42",
+      "updated_at": "2026-12-02T00:46:32Z",
+      "merged_at": "2026-12-02T00:46:32Z"
+    },
+    {
+      "number": 41,
+      "state": "closed",
+      "merged": true,
+      "draft": false,
+      "title": "Record A04a native oracle qualification and source inventory",
+      "base": "main",
+      "base_sha": "b9fa553cca271897ae490cf933adf677ad5ad939",
+      "head": "work/a04a-sjasmplus-evidence-20261201",
+      "head_sha": "d639240da41fd30d2809440645780901a7b2c123",
+      "merge_commit_sha": null,
+      "url": "https://github.com/CrispStrobe/cowgol/pull/41",
+      "updated_at": "2026-12-01T19:59:12Z",
+      "merged_at": "2026-12-01T19:59:12Z"
+    },
+    {
+      "number": 40,
+      "state": "closed",
+      "merged": true,
+      "draft": false,
+      "title": "A04a: add a pinned optional native SjASMPlus Z80 oracle",
+      "base": "main",
+      "base_sha": "d371255e5611e4ab4b0c34a2023e4f4f9d296740",
+      "head": "work/a04a-sjasmplus-oracle-20261201",
+      "head_sha": "c82bb3edb4f0501a738ad34c23b6eaf1b3e5534d",
+      "merge_commit_sha": null,
+      "url": "https://github.com/CrispStrobe/cowgol/pull/40",
+      "updated_at": "2026-12-01T18:39:43Z",
+      "merged_at": "2026-12-01T18:34:18Z"
+    },
+    {
+      "number": 39,
+      "state": "closed",
+      "merged": true,
+      "draft": false,
+      "title": "A03: preserve corpus compatibility and converge Z80 branch layout",
+      "base": "main",
+      "base_sha": "645ac9ce3af0bae8f43b9419934068a6a8fd7302",
+      "head": "work/a03-z80-corpus-compat-20261201",
+      "head_sha": "ae3deba4648814b73a88e5cf06e1be4ff23711f7",
+      "merge_commit_sha": null,
+      "url": "https://github.com/CrispStrobe/cowgol/pull/39",
+      "updated_at": "2026-12-02T00:47:14Z",
+      "merged_at": "2026-12-02T00:47:14Z"
+    },
+    {
+      "number": 38,
+      "state": "closed",
+      "merged": true,
+      "draft": false,
+      "title": "Record A03 corpus adoption and qualification",
+      "base": "main",
+      "base_sha": "e7552472e5098ce60e9814f1593535bb37a78022",
+      "head": "work/a03-corpus-adoption-20261201",
+      "head_sha": "05de4917d4318c8f1a19c85fa66bc26f826ed17a",
+      "merge_commit_sha": null,
+      "url": "https://github.com/CrispStrobe/cowgol/pull/38",
+      "updated_at": "2026-12-02T05:22:26Z",
+      "merged_at": "2026-12-02T05:22:26Z"
+    }
+  ],
+  "activeNoPRBranches": [
+    "work/l04a-amiga-loader-20261202"
+  ],
+  "policySources": [
+    "doc/brickwright-expansion-20261128.md",
+    "reports/continuation-20261202/README.md",
+    "reports/plan-execution-20261130/README.md",
+    "reports/plan-continuation-20261130/finishing-handoff.md"
+  ],
+  "branches": [
+    {
+      "branch": "ab",
+      "sha": "d9ea745d3deca4d75266c6a8d47801afa1fb23db",
+      "committerDate": "2024-09-08 21:30:28 +0200",
+      "subject": "Upgrade ab.",
+      "ancestorOfMain": false,
+      "mainOnlyCommits": 447,
+      "branchOnlyCommits": 1,
+      "disposition": "historical_experiment_preserve",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "ab2",
+      "sha": "02401af0678af5ee0cf984fe4dc203a27da688d9",
+      "committerDate": "2026-03-09 19:58:48 +0000",
+      "subject": "Ensure that HIMEM is aligned --- some things don't work properly otherwise.",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 400,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "ac1082",
+      "sha": "98c405683f5245681c4877f9767693390077fbd4",
+      "committerDate": "2021-10-22 23:43:32 +0100",
+      "subject": "More opcodes, some addressing modes for dramatically better 8-bit code, and an attempt to put (some) variables into iram.",
+      "ancestorOfMain": false,
+      "mainOnlyCommits": 553,
+      "branchOnlyCommits": 9,
+      "disposition": "historical_experiment_preserve",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "arrayinitialisers",
+      "sha": "9d0abe2758ad77cec89bb7bfc13a8e1967533071",
+      "committerDate": "2017-11-18 10:53:40 +0100",
+      "subject": "Use array initialisers to make the codegen stage a bit smaller.",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 2156,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "basic",
+      "sha": "637ae304b1914202891462b06e6f9cb3f493b006",
+      "committerDate": "2020-07-07 12:32:38 +0200",
+      "subject": "Merge.",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 959,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "bazel",
+      "sha": "942394e4258e7e0c3eab51ad32eac69691463106",
+      "committerDate": "2019-02-03 14:16:41 +0100",
+      "subject": "Add missing file.",
+      "ancestorOfMain": false,
+      "mainOnlyCommits": 1863,
+      "branchOnlyCommits": 16,
+      "disposition": "historical_experiment_preserve",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "bbcdemo",
+      "sha": "4b17ae306db41e028690962bddd2df7771704fea",
+      "committerDate": "2020-06-25 20:28:13 +0200",
+      "subject": "Update README with the BBC Micro demo.",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 987,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "bootstrap",
+      "sha": "9034137d86d121c1cbac1470bd252dd8941df5e6",
+      "committerDate": "2020-06-10 00:37:48 +0200",
+      "subject": "Update bootstrap compilers.",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 1115,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "c64",
+      "sha": "e4173843e7a4a91e501f945b0c11e3d9612f4664",
+      "committerDate": "2020-12-06 01:17:19 +0100",
+      "subject": "Fix the C64 file library so that at least cowasm works.",
+      "ancestorOfMain": false,
+      "mainOnlyCommits": 677,
+      "branchOnlyCommits": 7,
+      "disposition": "historical_experiment_preserve",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "cgen",
+      "sha": "468f092bf5b8acfd6eb8e01045e3d601891d4447",
+      "committerDate": "2020-05-27 22:03:58 +0200",
+      "subject": "Rework the way input arguments are passed to avoid a nasty issue where bad code would be generated if a subroutine call was embedded inside a complex expression or conditional --- the arguments would be evaluated in the wrong place and garbage passed instead. We now have full self-hosting! ncpm and ncpmz use the nncgen compiler now.",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 1282,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "ci",
+      "sha": "6e761782cf982d4e1774c13002d86e94151e56f5",
+      "committerDate": "2019-12-20 17:07:56 +0000",
+      "subject": "When in doubt, give up --- let's just not use the C backend on x86_64.",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 1705,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "ci-scoped-qualification-20261129",
+      "sha": "414b56f85322fd58e9236bb7b39253a71c33b715",
+      "committerDate": "2026-11-29 14:06:56 +0100",
+      "subject": "Make expanded CI qualification opt-in",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 271,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged",
+      "pullRequest": {
+        "number": 12,
+        "state": "closed",
+        "merged": true,
+        "headMatches": true
+      }
+    },
+    {
+      "branch": "classes",
+      "sha": "ad86c21c75a1efbfd6bc2530478fd42538183143",
+      "committerDate": "2020-06-14 17:05:22 +0200",
+      "subject": "Merge pull request #70 from davidgiven/classes",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 1061,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "cleanup",
+      "sha": "f44456b85334f1bed46c4c1db8272c3046203ac1",
+      "committerDate": "2021-11-30 20:20:32 +0000",
+      "subject": "Remove the useless Musashi examples, as they're problematic due to including symlinks.",
+      "ancestorOfMain": false,
+      "mainOnlyCommits": 553,
+      "branchOnlyCommits": 2,
+      "disposition": "historical_experiment_preserve",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "cowcom",
+      "sha": "ee2693a2ae68fbc348f220580fe22474052fa5c7",
+      "committerDate": "2020-05-22 18:32:36 +0200",
+      "subject": "The register cache now doesn't use Ariths when it doesn't have to.",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 1319,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "cowlink",
+      "sha": "e28ad94daebe15d1d57340b738249ea57190207e",
+      "committerDate": "2020-02-15 15:04:02 +0000",
+      "subject": "Partial types are supported (poorly). The memory allocator aligns blocks. Subroutines are declared and named in the coofile. cowlink now calculates the usage graph.",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 1549,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "default/master",
+      "sha": "f4d4d25a857997de5ba25933c67fd215f5584361",
+      "committerDate": "2017-11-15 20:24:15 +0100",
+      "subject": "Remember to build the BBC floppy disk image again.",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 2163,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "docs",
+      "sha": "fc5489201b8093f5684a8e1563e99c1d4a9094fb",
+      "committerDate": "2020-06-06 12:06:23 +0200",
+      "subject": "Merge from trunk.",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 1156,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "docs-qualification-policy-20261129",
+      "sha": "7df8eb6b1e0380f0671d514ca3760671ecc35983",
+      "committerDate": "2026-11-29 15:05:58 +0100",
+      "subject": "docs: explain baseline and opt-in compiler qualification",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 269,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged",
+      "pullRequest": {
+        "number": 13,
+        "state": "closed",
+        "merged": true,
+        "headMatches": true
+      }
+    },
+    {
+      "branch": "dos",
+      "sha": "f5df362672fadb11af06622231162b1995f08fef",
+      "committerDate": "2020-11-07 13:30:57 +0100",
+      "subject": "Add some tests for scaled indexing: turns out the 8086 doesn't seem to support these.",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 776,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "failed-adding-negative-constants",
+      "sha": "9893ec3bb013d4529efbc1e2daa8b149db6c3209",
+      "committerDate": "2018-04-07 22:03:06 +0200",
+      "subject": "Not worth it: use addition of a negative constant for comparing equality against 16-bit literals.",
+      "ancestorOfMain": false,
+      "mainOnlyCommits": 1920,
+      "branchOnlyCommits": 1,
+      "disposition": "historical_experiment_preserve",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "failed-z80-negation",
+      "sha": "f1f5acef6005bf4fbd0d05806cdc5b78487e3cf0",
+      "committerDate": "2018-04-06 18:32:31 +0200",
+      "subject": "Failed: try optimising ld a, #0 to xor a. Unfortunately, xor a changes the flags, and this causes arithmetic to go bad (e.g. when doing a wide operation where the lhs is #0) because the carry doesn't get propagated properly.",
+      "ancestorOfMain": false,
+      "mainOnlyCommits": 1920,
+      "branchOnlyCommits": 2,
+      "disposition": "historical_experiment_preserve",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "feat/branch-audit-20261128",
+      "sha": "542bc664e21644a204de9739c9ee613b6b8ed44d",
+      "committerDate": "2026-11-28 18:47:53 +0100",
+      "subject": "docs: audit all inherited branches before Brickwright target expansion",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 361,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "feat/brickwright-doc-integration-20261128",
+      "sha": "e061b47cdcc8c1fecba4eb77d0fa0746e2436a44",
+      "committerDate": "2026-11-28 21:09:37 +0100",
+      "subject": "Merge README guide while documenting fifteen qualified Brickwright paths",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 322,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "feat/brickwright-expansion-20261128",
+      "sha": "e061b47cdcc8c1fecba4eb77d0fa0746e2436a44",
+      "committerDate": "2026-11-28 21:09:37 +0100",
+      "subject": "Merge README guide while documenting fifteen qualified Brickwright paths",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 322,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged",
+      "pullRequest": {
+        "number": 5,
+        "state": "closed",
+        "merged": true,
+        "headMatches": true
+      }
+    },
+    {
+      "branch": "feat/brickwright-mega-20261128",
+      "sha": "128edb6781e192636181f0b739d8de3acba430e4",
+      "committerDate": "2026-11-28 20:29:26 +0100",
+      "subject": "Qualify Mega inputs and all AVR profiles on actual avr8js execution",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 338,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "feat/brickwright-readme-20261128",
+      "sha": "79d70d60b6ad9a85be997fa7fb1ffcf5c7cb1688",
+      "committerDate": "2026-11-28 20:43:17 +0100",
+      "subject": "docs: clarify tool prerequisites and concurrent target expansion",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 338,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged",
+      "pullRequest": {
+        "number": 6,
+        "state": "closed",
+        "merged": true,
+        "headMatches": true
+      }
+    },
+    {
+      "branch": "feat/brickwright-retro-20261128",
+      "sha": "dd233f626efb253fe0a94447b6324f631035049e",
+      "committerDate": "2026-11-28 20:33:33 +0100",
+      "subject": "Reject oversized DOS OMF segments and correct execution edge fixtures",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 337,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "feat/brickwright-riscv-20261128",
+      "sha": "e3924f5b7cc8350d0efcf69a8fc475bf98b547fe",
+      "committerDate": "2026-11-28 19:17:39 +0100",
+      "subject": "Corrupt actual ELF load headers in RV32 refusal tests",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 356,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged",
+      "pullRequest": {
+        "number": 4,
+        "state": "closed",
+        "merged": true,
+        "headMatches": true
+      }
+    },
+    {
+      "branch": "feat/brickwright-rp2040-20261128",
+      "sha": "6dafa2762493913552fdc7ff735132d29903c2a0",
+      "committerDate": "2026-11-28 20:33:30 +0100",
+      "subject": "Protect RP2040 sources and prove startup initializes its stack",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 338,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "feat/brickwright-targets-20261128",
+      "sha": "c6b41f5eef7bc7671acbe4ed0efac974ff573ab2",
+      "committerDate": "2026-11-28 19:21:50 +0100",
+      "subject": "Merge pinned Emscripten linker flag fix while retaining bounded WASM memory",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 341,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged",
+      "pullRequest": {
+        "number": 2,
+        "state": "closed",
+        "merged": true,
+        "headMatches": true
+      }
+    },
+    {
+      "branch": "feat/brickwright-wasm-20261128",
+      "sha": "c07f8748efc95563ebb7790f5d3560be24a5df19",
+      "committerDate": "2026-11-28 19:21:13 +0100",
+      "subject": "Fix fixed-memory linker flags for pinned Emscripten",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 356,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged",
+      "pullRequest": {
+        "number": 3,
+        "state": "closed",
+        "merged": true,
+        "headMatches": true
+      }
+    },
+    {
+      "branch": "feat/cowgol-integration-20261128",
+      "sha": "89b13e71030f929b40f82018a19b5b3386650342",
+      "committerDate": "2026-11-28 14:04:36 +0100",
+      "subject": "test(avr): qualify smaller fixtures and require ATmega168P storage refusals",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 363,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged",
+      "pullRequest": {
+        "number": 1,
+        "state": "closed",
+        "merged": true,
+        "headMatches": true
+      }
+    },
+    {
+      "branch": "feat/embedded-8051-20261128",
+      "sha": "8af67b35130dbad79eafee3aa16b15ac9b41941a",
+      "committerDate": "2026-11-28 21:03:21 +0100",
+      "subject": "Qualify STC89 firmware with SDCC and 8052 execution tests",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 320,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "feat/embedded-ci-20261128",
+      "sha": "282283605352c811906df5bbe2ef6cf078a7e12e",
+      "committerDate": "2026-11-28 21:03:18 +0100",
+      "subject": "Require real board test suites and the 8051 simulator in CI",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 312,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "feat/embedded-main-integration-20261128",
+      "sha": "9019811385f4ffc6ff2c610d80a3d28f31b1be4d",
+      "committerDate": "2026-11-28 21:37:36 +0100",
+      "subject": "Reconcile comprehensive target guide with refreshed embedded integration",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 300,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "feat/embedded-sdk-20261128",
+      "sha": "4d2d0cac879229c75d76a6ccc125f766c2e96f74",
+      "committerDate": "2026-11-28 21:07:34 +0100",
+      "subject": "Use STM32 platform with an available pinned Arduino core",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 317,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "feat/embedded-targets-20261128",
+      "sha": "5bdf2f97e3b838817a43ad9b0aa43d492accb55a",
+      "committerDate": "2026-11-28 21:38:05 +0100",
+      "subject": "Integrate parallel embedded documentation and preserve its history",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 300,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged",
+      "pullRequest": {
+        "number": 7,
+        "state": "closed",
+        "merged": true,
+        "headMatches": true
+      }
+    },
+    {
+      "branch": "feat/final-readme-20261128",
+      "sha": "b5dbdac68b70e5fb665a9eff8ad65e3bd8c550a8",
+      "committerDate": "2026-11-28 22:49:06 +0100",
+      "subject": "Document public compiler regressions and integration qualification",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 288,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "fix/all-target-platforms-20261129",
+      "sha": "c81bdfaf8bbda8375fb2d26f38a73713034971c9",
+      "committerDate": "2026-11-29 18:34:20 +0100",
+      "subject": "Complete cross-target arithmetic fixes and regenerate integrated bootstrap",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 264,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged",
+      "pullRequest": {
+        "number": 15,
+        "state": "closed",
+        "merged": true,
+        "headMatches": true
+      }
+    },
+    {
+      "branch": "fix/corpus-gaps-20261128",
+      "sha": "cc9927ded7c15f3648864b988c0abc923f8757d0",
+      "committerDate": "2026-11-28 22:53:21 +0100",
+      "subject": "frontend: promote narrow integer indices in pointer arithmetic",
+      "ancestorOfMain": false,
+      "mainOnlyCommits": 289,
+      "branchOnlyCommits": 2,
+      "disposition": "superseded_checkpoint_preserve",
+      "changeSincePriorSnapshot": "unchanged",
+      "pullRequest": {
+        "number": 8,
+        "state": "closed",
+        "merged": true,
+        "headMatches": false
+      },
+      "dispositionEvidence": "reports/plan-execution-20261130/README.md"
+    },
+    {
+      "branch": "fix/corpus-integration-20261128",
+      "sha": "16e12c86bbb8dffdbaca1f24ff0684a6a18a6d90",
+      "committerDate": "2026-11-28 22:40:04 +0100",
+      "subject": "Reject CP/M images truncated before authoritative TOP",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 289,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "fix/corpus-runtime-coverage-20261129",
+      "sha": "ee2399b0ad7f5b4562621f4078f0483cee5835e5",
+      "committerDate": "2026-11-29 09:16:34 +0100",
+      "subject": "Fix width-sensitive cache reuse on PDP11, 6303, and PowerPC",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 277,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged",
+      "pullRequest": {
+        "number": 10,
+        "state": "closed",
+        "merged": true,
+        "headMatches": true
+      }
+    },
+    {
+      "branch": "fix/zmac-diagnostics-20261129",
+      "sha": "caaeb00c2a94850f6cf7d061089fdb9cbeb6a48c",
+      "committerDate": "2026-11-29 12:32:51 +0100",
+      "subject": "Preserve controlled assembler regression evidence in hosted CI",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 273,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged",
+      "pullRequest": {
+        "number": 11,
+        "state": "closed",
+        "merged": true,
+        "headMatches": true
+      }
+    },
+    {
+      "branch": "h6303",
+      "sha": "490f70c91f656323ccbc34e7303b473787064ce7",
+      "committerDate": "2020-07-26 13:50:10 +0200",
+      "subject": "Start thinking about how the 6303 codegen will work.",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 948,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "i80",
+      "sha": "e4ac2b44b4d880fcc7f051daef89ebea840859cc",
+      "committerDate": "2020-06-06 12:09:46 +0200",
+      "subject": "Merge pull request #63 from davidgiven/docs",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 1155,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "iburg",
+      "sha": "8e3d7f1896bd1f0872beb2de76e195b79b978fd7",
+      "committerDate": "2019-12-29 00:09:23 +0000",
+      "subject": "Merge pull request #15 from davidgiven/iburg",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 1662,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "integration/brickwright-compiler-20261130",
+      "sha": "79fae512b5c81133bad9243e3e72d100e1135bbf",
+      "committerDate": "2026-11-30 08:39:34 +0100",
+      "subject": "Regenerate bootstrap for frontend boundary fixes",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 238,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "jumptables",
+      "sha": "4ea30548a30046abd44bb3294df23eed7b885e0e",
+      "committerDate": "2020-06-05 18:36:53 +0200",
+      "subject": "Optimise the Z80 jumptable implementation as much as is humanly possible and it's *still* producing worse code than the old, unoptimised versions, and inflates the compiler annoyingly too. Sigh.",
+      "ancestorOfMain": false,
+      "mainOnlyCommits": 1182,
+      "branchOnlyCommits": 9,
+      "disposition": "historical_experiment_preserve",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "lemon",
+      "sha": "fc6612a1169826f6f4c123bbf4b4c352e7daf1c8",
+      "committerDate": "2020-05-01 21:31:56 +0200",
+      "subject": "Merge pull request #35 from davidgiven/lemon",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 1400,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "m6502",
+      "sha": "1da750373720a0f1c246e9e16bd897cc0bfcfff8",
+      "committerDate": "2020-06-10 23:15:21 +0200",
+      "subject": "I can chop a very easy four hundred bytes or so off the compiler size by simply casing yyruleno to a uint8 before the case statement. D'oh.",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 1113,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "m6502i",
+      "sha": "a1b8770622be89fca89d1280eb0b112c3eadb781",
+      "committerDate": "2020-06-13 21:47:02 +0200",
+      "subject": "Merge pull request #69 from davidgiven/m6502i",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 1078,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "m68000",
+      "sha": "6aec0ce695cd3609544365b7cc0d75a7a99cd7a3",
+      "committerDate": "2024-05-30 23:34:20 +0200",
+      "subject": "Archival checkin of the non-functional cowasm2 variable-sized-instruction stuff.",
+      "ancestorOfMain": false,
+      "mainOnlyCommits": 549,
+      "branchOnlyCommits": 43,
+      "disposition": "historical_experiment_preserve",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "main",
+      "sha": "e39beb6e596013fde3f0f0cf7f8fc8ce2d9267cb",
+      "committerDate": "2026-12-02 06:54:01 +0100",
+      "subject": "Merge pull request #44 from CrispStrobe/work/l03-musashi-68000-20261201",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 0,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "advanced"
+    },
+    {
+      "branch": "master",
+      "sha": "64bd82ae8156ea3c63979fe0939800cb17a6609b",
+      "committerDate": "2026-12-02 06:22:25 +0100",
+      "subject": "Merge pull request #38 from CrispStrobe/work/a03-corpus-adoption-20261201",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 4,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "advanced"
+    },
+    {
+      "branch": "miniyacc",
+      "sha": "677bfcc41d3d7bc7611887d4ee022e4105396d89",
+      "committerDate": "2018-04-28 19:36:13 +0200",
+      "subject": "Merge from master.",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 1864,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "multiarch",
+      "sha": "dcd009d10b5898c0a921fea27cf7168fe291fce1",
+      "committerDate": "2017-11-14 21:51:39 +0100",
+      "subject": "The C64 target now hellos world.",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 2165,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "newgen",
+      "sha": "d6027f46063ef49462c78b26afc411040498cab8",
+      "committerDate": "2020-01-06 00:36:30 +0000",
+      "subject": "The file library can read bytes now. However it's revealed that I haven't done the array-index-type stuff yet, so array indices must now always be intptrs. Hmm.",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 1613,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "newparser",
+      "sha": "84970ebe0ba58fcb12abc78e3907801a8b149890",
+      "committerDate": "2024-04-10 01:30:26 +0200",
+      "subject": "More stuff works.",
+      "ancestorOfMain": false,
+      "mainOnlyCommits": 477,
+      "branchOnlyCommits": 18,
+      "disposition": "historical_experiment_preserve",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "nopromotion",
+      "sha": "bdb36792facdc30ef1add9535ecdbf8fafb6aad4",
+      "committerDate": "2017-09-02 23:57:50 +0200",
+      "subject": "FE_INDEX now enforces type compatibility; update tests to match (they're simpler now because there are fewer valid combinations of types). Pointers have index types. Strings use short index types (fast string indexing!). Pointers are now compared by equality by value rather than by reference.",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 2352,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "oldcowgol",
+      "sha": "7cef89e0cb45d6cd54b4f5c2103160837c6229d6",
+      "committerDate": "2019-12-14 11:27:46 +0100",
+      "subject": "Rearrange all the tinycowc source code.",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 1737,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "osx",
+      "sha": "2031fd00bf16cdbdd7c2224217f4022aeac0f1be",
+      "committerDate": "2024-09-09 22:25:09 +0200",
+      "subject": "Some more minor bug fixes.",
+      "ancestorOfMain": false,
+      "mainOnlyCommits": 447,
+      "branchOnlyCommits": 2,
+      "disposition": "historical_experiment_preserve",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "pointers",
+      "sha": "347827d3b62c9affc67c5a4462b24b9cf972a3db",
+      "committerDate": "2017-08-29 21:21:29 +0200",
+      "subject": "Archival checkin: remember that LOADPTR and SAVEPTR won't, in fact, work because I need to be able to do pointer dereferences as part of other work (consider using a pointer derefence inside a 16-bit add). So, backing all this out and starting again.",
+      "ancestorOfMain": false,
+      "mainOnlyCommits": 2384,
+      "branchOnlyCommits": 3,
+      "disposition": "historical_experiment_preserve",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "simple",
+      "sha": "4bf75db7bded058ea16b15e807f7554a69d70f4a",
+      "committerDate": "2020-11-30 12:04:44 +0100",
+      "subject": "Use the generic frontend for the 6303.",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 691,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "streams",
+      "sha": "271521d7bf3112256d1c0aedf97bbedb7f13a578",
+      "committerDate": "2020-06-17 22:33:23 +0200",
+      "subject": "Update to remove S chunks throughout, including updating the bootstrap compiler.",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 1048,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "tiny",
+      "sha": "d6027f46063ef49462c78b26afc411040498cab8",
+      "committerDate": "2020-01-06 00:36:30 +0000",
+      "subject": "The file library can read bytes now. However it's revealed that I haven't done the array-index-type stuff yet, so array indices must now always be intptrs. Hmm.",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 1613,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "tinycowc-agc",
+      "sha": "0d2477766674f4ed817f06319ffcd14357c5c952",
+      "committerDate": "2019-07-22 00:09:23 +0200",
+      "subject": "Both backends now compile side-by-side and, maybe, run.",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 1803,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "tlcs90",
+      "sha": "938a7fd6e629c5c402eb636c7f8650285d20e5fa",
+      "committerDate": "2022-02-22 23:59:07 +0100",
+      "subject": "Bash the TLCS90 backend into working again.",
+      "ancestorOfMain": false,
+      "mainOnlyCommits": 550,
+      "branchOnlyCommits": 5,
+      "disposition": "historical_experiment_preserve",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "tlcs90asm",
+      "sha": "b3c8447730932c7029b6d8fe55f2f1e48fd2720b",
+      "committerDate": "2020-11-30 16:56:33 +0100",
+      "subject": "Finish up the TLCS90 assembler.",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 692,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "without-unsigned",
+      "sha": "aafeee56dae6020e0a34b11530c464bf5f2f16c1",
+      "committerDate": "2017-08-15 23:24:51 +0200",
+      "subject": "Partially working refactor to not use unsigned types. This hasn't worked as well as I hoped and has actually exposed a bunch of really weird behaviour which will be a pain to deal with in real life. So I don't think I want to do this any more.",
+      "ancestorOfMain": false,
+      "mainOnlyCommits": 2431,
+      "branchOnlyCommits": 2,
+      "disposition": "historical_experiment_preserve",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "work/a02-8080-adoption-20261201",
+      "sha": "9c21122efbbd1eefd72754122386c40f21121d90",
+      "committerDate": "2026-12-01 09:10:25 +0100",
+      "subject": "Merge integrated roadmap prerequisites into A02 adoption",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 93,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged",
+      "pullRequest": {
+        "number": 31,
+        "state": "closed",
+        "merged": true,
+        "headMatches": true
+      }
+    },
+    {
+      "branch": "work/a02-evidence-20261201",
+      "sha": "5a499601f43ca25bf3950e8f8eb158b931a73f48",
+      "committerDate": "2026-12-01 09:23:50 +0100",
+      "subject": "Preserve A02 integration, exact packages and completed qualification",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 91,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged",
+      "pullRequest": {
+        "number": 32,
+        "state": "closed",
+        "merged": true,
+        "headMatches": true
+      }
+    },
+    {
+      "branch": "work/a02-prerequisites-20261201",
+      "sha": "7df46b752aa7d076a6f50c019358a459b57c63fd",
+      "committerDate": "2026-12-01 03:52:36 +0100",
+      "subject": "Prepare A02 prerequisites from repaired D02 and D03 branches",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 134,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "work/a03-corpus-adoption-20261201",
+      "sha": "05de4917d4318c8f1a19c85fa66bc26f826ed17a",
+      "committerDate": "2026-12-02 01:53:10 +0100",
+      "subject": "Reconcile A03 evidence with finalized A04b audit and preserve complete qualification",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 6,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged",
+      "pullRequest": {
+        "number": 38,
+        "state": "closed",
+        "merged": true,
+        "headMatches": true
+      }
+    },
+    {
+      "branch": "work/a03-z80-adoption-20261201",
+      "sha": "945ca3a813690eb2691bcf0518f4e43b4533a120",
+      "committerDate": "2026-12-01 11:57:04 +0100",
+      "subject": "Reconcile qualified native Z80 pilot and evidence integration without changing the implementation tree",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 74,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged",
+      "pullRequest": {
+        "number": 35,
+        "state": "closed",
+        "merged": true,
+        "headMatches": true
+      }
+    },
+    {
+      "branch": "work/a03-z80-adoption-audit-checkpoint-20261201",
+      "sha": "eecd2e7e6fb8e2bc37a623b9d6ddd8b0a855c0fa",
+      "committerDate": "2026-12-01 12:50:15 +0100",
+      "subject": "Record full hosted artifact audit and corpus compatibility integration",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 69,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "work/a03-z80-adoption-evidence-20261201",
+      "sha": "f417314d7bad7728e4fd3da34fc52490f2dc80c9",
+      "committerDate": "2026-12-01 13:00:10 +0100",
+      "subject": "Record qualified A03 integration and the next consumer adoption boundary",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 68,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged",
+      "pullRequest": {
+        "number": 36,
+        "state": "closed",
+        "merged": true,
+        "headMatches": true
+      }
+    },
+    {
+      "branch": "work/a03-z80-corpus-compat-20261201",
+      "sha": "ae3deba4648814b73a88e5cf06e1be4ff23711f7",
+      "committerDate": "2026-12-01 23:16:24 +0100",
+      "subject": "Merge the shared oracle process-group race repair into A03 qualification",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 36,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged",
+      "pullRequest": {
+        "number": 39,
+        "state": "closed",
+        "merged": true,
+        "headMatches": true
+      }
+    },
+    {
+      "branch": "work/a03-z80-evidence-20261201",
+      "sha": "78089a2f0debaea95c2db70ec9277d021d9c1bb1",
+      "committerDate": "2026-12-01 11:37:35 +0100",
+      "subject": "Record passing native Linux and macOS qualification after runtime repair",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 80,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged",
+      "pullRequest": {
+        "number": 34,
+        "state": "closed",
+        "merged": true,
+        "headMatches": true
+      }
+    },
+    {
+      "branch": "work/a03-z80-native-20261201",
+      "sha": "ecdcadd904520ecba9b27a83e265b814f5ee9bc1",
+      "committerDate": "2026-12-01 11:25:57 +0100",
+      "subject": "Use native C file flags and verify truncation on Linux and macOS",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 83,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged",
+      "pullRequest": {
+        "number": 33,
+        "state": "closed",
+        "merged": true,
+        "headMatches": true
+      }
+    },
+    {
+      "branch": "work/a04a-sjasmplus-evidence-20261201",
+      "sha": "d639240da41fd30d2809440645780901a7b2c123",
+      "committerDate": "2026-12-01 19:38:40 +0100",
+      "subject": "docs(a04a): preserve passed hosted gates and exact implementation integration",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 55,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged",
+      "pullRequest": {
+        "number": 41,
+        "state": "closed",
+        "merged": true,
+        "headMatches": true
+      }
+    },
+    {
+      "branch": "work/a04a-sjasmplus-oracle-20261201",
+      "sha": "c82bb3edb4f0501a738ad34c23b6eaf1b3e5534d",
+      "committerDate": "2026-12-01 17:41:37 +0100",
+      "subject": "test(a04a): canonicalize source test roots on macOS",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 58,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged",
+      "pullRequest": {
+        "number": 40,
+        "state": "closed",
+        "merged": true,
+        "headMatches": true
+      }
+    },
+    {
+      "branch": "work/a04b-qualification-20261201",
+      "sha": "737f653791446df2dbd960c9025abe7f6d3b6954",
+      "committerDate": "2026-12-02 01:50:37 +0100",
+      "subject": "Reconcile qualified A04b and A03 integrations and preserve complete hosted evidence",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 21,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged",
+      "pullRequest": {
+        "number": 43,
+        "state": "closed",
+        "merged": true,
+        "headMatches": true
+      }
+    },
+    {
+      "branch": "work/a04b-uz80as-oracle-20261201",
+      "sha": "b63d07e854d23d0114c4dcfaa9c353384c00f96d",
+      "committerDate": "2026-12-01 23:15:47 +0100",
+      "subject": "fix(oracles): handle the macOS process-group exit race conservatively",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 45,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged",
+      "pullRequest": {
+        "number": 42,
+        "state": "closed",
+        "merged": true,
+        "headMatches": true
+      }
+    },
+    {
+      "branch": "work/arithmetic-checkpoint-20261129",
+      "sha": "815a35d4a521c624ac4736dbc7ef219c600e05b4",
+      "committerDate": "2026-11-29 22:11:12 +0100",
+      "subject": "wip: preserve representable wide constants and 64-bit aggregate initialization",
+      "ancestorOfMain": false,
+      "mainOnlyCommits": 254,
+      "branchOnlyCommits": 3,
+      "disposition": "superseded_checkpoint_preserve",
+      "changeSincePriorSnapshot": "unchanged",
+      "dispositionEvidence": "reports/plan-execution-20261130/README.md"
+    },
+    {
+      "branch": "work/arithmetic-review-20261130",
+      "sha": "a922cd1ee1b034362b36575dfda6cfaaacd0cbbd",
+      "committerDate": "2026-11-30 06:10:03 +0100",
+      "subject": "build: regenerate fixed-point bootstrap with case label conversions",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 247,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "work/assembler-oracle-roadmap-20261201",
+      "sha": "0bb3ef28adbe8433ad692282ce78dfbce3523eef",
+      "committerDate": "2026-12-01 14:13:00 +0100",
+      "subject": "docs(asm): preserve pinned oracle probes and qualification limits",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 64,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged",
+      "pullRequest": {
+        "number": 37,
+        "state": "closed",
+        "merged": true,
+        "headMatches": true
+      }
+    },
+    {
+      "branch": "work/avr-fixture-checkpoint-20261129",
+      "sha": "4bf4aa94c7c07d7836bd72ef66d816c8e7fee3cd",
+      "committerDate": "2026-11-29 22:37:37 +0100",
+      "subject": "test: retain all arithmetic assertions within the smallest AVR SRAM budget",
+      "ancestorOfMain": false,
+      "mainOnlyCommits": 251,
+      "branchOnlyCommits": 1,
+      "disposition": "superseded_checkpoint_preserve",
+      "changeSincePriorSnapshot": "unchanged",
+      "dispositionEvidence": "reports/plan-execution-20261130/README.md"
+    },
+    {
+      "branch": "work/c01-profiles-20261130",
+      "sha": "ae9401a21bda877fad596f366e6e402a76841028",
+      "committerDate": "2026-12-01 05:44:11 +0100",
+      "subject": "Merge qualified D02 main into C01 profile integration candidate",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 122,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged",
+      "pullRequest": {
+        "number": 29,
+        "state": "closed",
+        "merged": true,
+        "headMatches": true
+      }
+    },
+    {
+      "branch": "work/cowasm8080-hardening-20261130",
+      "sha": "06663a1cf73c49369ca24594c81db5af35df8b92",
+      "committerDate": "2026-12-01 01:47:10 +0100",
+      "subject": "Reconcile qualified P03 main into A01 before final qualification",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 171,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged",
+      "pullRequest": {
+        "number": 24,
+        "state": "closed",
+        "merged": true,
+        "headMatches": true
+      }
+    },
+    {
+      "branch": "work/cowasm8080-undefined-layout-20261130",
+      "sha": "90ec50b5f0e29d784f9553d5820844c7862c628a",
+      "committerDate": "2026-11-30 23:19:54 +0100",
+      "subject": "test(cowasm8080): retain clean-tree layout diagnostic and guest evidence",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 174,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "work/cpmemu-file-cache-20261130",
+      "sha": "25f9fd95bcd1e49713ccf5a148022382415b6fc7",
+      "committerDate": "2026-11-30 11:39:35 +0100",
+      "subject": "Fix CP/M emulator file cache mutations and missing-file BDOS handling",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 239,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "work/d01-zmac-provenance-20261130",
+      "sha": "2aaa48573fb76552bf27cb76322318939264f6f7",
+      "committerDate": "2026-12-01 03:40:19 +0100",
+      "subject": "Merge qualified P03 A01 and P04 main into D01 notice work",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 157,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged",
+      "pullRequest": {
+        "number": 27,
+        "state": "closed",
+        "merged": true,
+        "headMatches": true
+      }
+    },
+    {
+      "branch": "work/d02-core-isolation-20261130",
+      "sha": "711f16b6a43f434663cd81fc0ce56214491ca1e1",
+      "committerDate": "2026-12-01 04:45:44 +0100",
+      "subject": "Reconcile D02 with qualified D01 and D03 main",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 132,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged",
+      "pullRequest": {
+        "number": 26,
+        "state": "closed",
+        "merged": true,
+        "headMatches": true
+      }
+    },
+    {
+      "branch": "work/d02-selected-targets-20261130",
+      "sha": "2d40b2a24943619de1ef367d97194bfce26609e8",
+      "committerDate": "2026-11-30 23:41:31 +0100",
+      "subject": "test(build): retain exact selected-target and cache-repair qualification",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 185,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "work/d03-cpm-payload-manifest-20261130",
+      "sha": "524f042d3cb3af4f3f2fb81db9370954a6316488",
+      "committerDate": "2026-12-01 03:45:23 +0100",
+      "subject": "test(package): reconcile source comparison controls with trusted D03 inventory",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 151,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged",
+      "pullRequest": {
+        "number": 30,
+        "state": "closed",
+        "merged": true,
+        "headMatches": true
+      }
+    },
+    {
+      "branch": "work/l03-musashi-68000-20261201",
+      "sha": "ea63ea6595aecd11225546c9197c987ac2980955",
+      "committerDate": "2026-12-02 06:23:42 +0100",
+      "subject": "Merge qualified A03 and A04b evidence into L03a continuation",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 1,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "advanced",
+      "pullRequest": {
+        "number": 44,
+        "state": "closed",
+        "merged": true,
+        "headMatches": true
+      }
+    },
+    {
+      "branch": "work/l03-musashi-evidence-20261201",
+      "sha": "294e258332acd8c81e5349e79653aed3654e72a8",
+      "committerDate": "2026-12-02 01:51:57 +0100",
+      "subject": "Preserve complete six-job L03a original-candidate qualification",
+      "ancestorOfMain": false,
+      "mainOnlyCommits": 52,
+      "branchOnlyCommits": 7,
+      "disposition": "active_continuation",
+      "changeSincePriorSnapshot": "unchanged",
+      "pullRequest": {
+        "number": 45,
+        "state": "open",
+        "merged": false,
+        "headMatches": true
+      },
+      "notes": "Draft PR 45 still targets implementation task branch. Published head omits interrupted staged/unstaged local reconciliation; preserve worktree separately."
+    },
+    {
+      "branch": "work/l04a-amiga-loader-20261202",
+      "sha": "659846f74709c077aba11582aa775bad15b67aae",
+      "committerDate": "2026-12-02 06:31:45 +0100",
+      "subject": "ci(amigacpm): qualify checked image loading on Linux and Intel macOS",
+      "ancestorOfMain": false,
+      "mainOnlyCommits": 1,
+      "branchOnlyCommits": 2,
+      "disposition": "active_continuation",
+      "changeSincePriorSnapshot": "new",
+      "notes": "Saved two-commit loader bounds and Linux/macOS qualification increment; no PR at snapshot. Includes qualified L03a implementation parent; lacks only main merge commit."
+    },
+    {
+      "branch": "work/native-fixes-20261130",
+      "sha": "1c3031e4997e640f3edeb3da9d7c66c951818650",
+      "committerDate": "2026-11-30 06:09:34 +0100",
+      "subject": "test: bound native fixture termination grace",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 249,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "work/p01-bios-qualification-20261130",
+      "sha": "9406e0ad198dbc585798a8fdeb09decac880dcf5",
+      "committerDate": "2026-11-30 21:55:42 +0100",
+      "subject": "test: record Node 22 repaired-BIOS compiler qualification",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 196,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged",
+      "pullRequest": {
+        "number": 22,
+        "state": "closed",
+        "merged": true,
+        "headMatches": true
+      }
+    },
+    {
+      "branch": "work/p03-source-generation-20261130",
+      "sha": "0b5a593d7a22eee12a4d24d1ff83fbc8f8e152c9",
+      "committerDate": "2026-11-30 23:42:15 +0100",
+      "subject": "ci: qualify original-source builds when native target metadata changes",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 186,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged",
+      "pullRequest": {
+        "number": 23,
+        "state": "closed",
+        "merged": true,
+        "headMatches": true
+      }
+    },
+    {
+      "branch": "work/p04-wasm-resource-limits-20261130",
+      "sha": "100a34ae4671e55d277fa5eb532e63fcc714b6ec",
+      "committerDate": "2026-12-01 03:05:43 +0100",
+      "subject": "Reconcile qualified P03 and A01 main before P04 integration",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 164,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged",
+      "pullRequest": {
+        "number": 25,
+        "state": "closed",
+        "merged": true,
+        "headMatches": true
+      }
+    },
+    {
+      "branch": "work/plan-combined-qualification-20261130",
+      "sha": "56efb2c4df4c6e33ae743f43dc359fad13f0df93",
+      "committerDate": "2026-11-30 23:43:46 +0100",
+      "subject": "test: preserve combined roadmap qualification preview",
+      "ancestorOfMain": false,
+      "mainOnlyCommits": 144,
+      "branchOnlyCommits": 1,
+      "disposition": "qualification_preview_never_merge",
+      "changeSincePriorSnapshot": "unchanged",
+      "dispositionEvidence": "reports/plan-continuation-20261130/finishing-handoff.md"
+    },
+    {
+      "branch": "work/platform-audit-20261130",
+      "sha": "78237001480f6bab4f7f7ea6108e48e8dd666b68",
+      "committerDate": "2026-11-30 06:05:17 +0100",
+      "subject": "fix: stage complete catalog and WASM tool artifact publications",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 249,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged"
+    },
+    {
+      "branch": "work/platform-continuation-20261129",
+      "sha": "eff06df0eefb4fd7caf7d263c154eb8af6e243c2",
+      "committerDate": "2026-11-30 06:38:08 +0100",
+      "subject": "[skip ci] Fix frontend boundaries, firmware validation, and publication integrity",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 239,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged",
+      "pullRequest": {
+        "number": 16,
+        "state": "closed",
+        "merged": true,
+        "headMatches": true
+      }
+    },
+    {
+      "branch": "work/roadmap-execution-20261130",
+      "sha": "5284f707be5aca4ba6ce7ff8f1ca7b33209fdf3d",
+      "committerDate": "2026-12-01 07:11:54 +0100",
+      "subject": "Record qualified C01 integration and reconcile roadmap tracker with main",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 99,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged",
+      "pullRequest": {
+        "number": 28,
+        "state": "closed",
+        "merged": true,
+        "headMatches": true
+      }
+    },
+    {
+      "branch": "work/roadmap-integration-20261130",
+      "sha": "b8c8958b4b0c03e521b7d6ec17a22402afaaf59f",
+      "committerDate": "2026-11-30 22:25:22 +0100",
+      "subject": "preview: preserve scoped roadmap branches for combined qualification",
+      "ancestorOfMain": false,
+      "mainOnlyCommits": 176,
+      "branchOnlyCommits": 1,
+      "disposition": "qualification_preview_never_merge",
+      "changeSincePriorSnapshot": "unchanged",
+      "dispositionEvidence": "reports/plan-continuation-20261130/finishing-handoff.md"
+    },
+    {
+      "branch": "work/strict-native-test-status",
+      "sha": "cae04aaad86e24197e8893c84aef4478a900b512",
+      "committerDate": "2026-11-29 16:23:26 +0100",
+      "subject": "Require successful native fixture execution before comparing stdout",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 267,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged",
+      "pullRequest": {
+        "number": 14,
+        "state": "closed",
+        "merged": true,
+        "headMatches": true
+      }
+    },
+    {
+      "branch": "work/wasm-cpm-board-20261130",
+      "sha": "86bf43a2efd06e97a4079f026a7efcdb86d918bd",
+      "committerDate": "2026-11-30 17:39:47 +0100",
+      "subject": "Fix Windows long paths and canonical macOS temporary fixture paths",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 213,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged",
+      "pullRequest": {
+        "number": 19,
+        "state": "closed",
+        "merged": true,
+        "headMatches": true
+      }
+    },
+    {
+      "branch": "work/wasm-cpm-board-evidence-20261130",
+      "sha": "006710097f0e95d6996c22f1cacf83a4b43859a1",
+      "committerDate": "2026-11-30 18:45:14 +0100",
+      "subject": "docs: state retained-application replay boundaries [skip ci]",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 204,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged",
+      "pullRequest": {
+        "number": 20,
+        "state": "closed",
+        "merged": true,
+        "headMatches": true
+      }
+    },
+    {
+      "branch": "work/wasm-cpm-integration-20261130",
+      "sha": "398728f0fcac6ee530a2bba4db8e3116cd10d397",
+      "committerDate": "2026-11-30 16:00:57 +0100",
+      "subject": "Bound AVR fixture execution by expected UART output",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 219,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged",
+      "pullRequest": {
+        "number": 18,
+        "state": "closed",
+        "merged": true,
+        "headMatches": true
+      }
+    },
+    {
+      "branch": "work/wasm-cpm-replay-20261130",
+      "sha": "810e58a58dad4364d3a217a553fc98236843e0e9",
+      "committerDate": "2026-11-30 14:59:46 +0100",
+      "subject": "Document CP/M WebAssembly API, licensing and replay contracts",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 224,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged",
+      "pullRequest": {
+        "number": 17,
+        "state": "closed",
+        "merged": true,
+        "headMatches": true
+      }
+    },
+    {
+      "branch": "work/wasm-dependency-roadmap-20261130",
+      "sha": "bb88d96198274f680c532c2bd6a772b1aeb2e1d4",
+      "committerDate": "2026-11-30 21:17:47 +0100",
+      "subject": "docs: define scoped WASM and dependency roadmap",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 201,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged",
+      "pullRequest": {
+        "number": 21,
+        "state": "closed",
+        "merged": true,
+        "headMatches": true
+      }
+    },
+    {
+      "branch": "work/wasm-portable-host-20261130",
+      "sha": "2202c30c2d0b3c86327c36fbda6fa9ad7608e712",
+      "committerDate": "2026-11-30 14:23:25 +0100",
+      "subject": "Record verified WASM portability results and pending macOS runner",
+      "ancestorOfMain": true,
+      "mainOnlyCommits": 230,
+      "branchOnlyCommits": 0,
+      "disposition": "integrated_ancestor",
+      "changeSincePriorSnapshot": "unchanged"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "head": "d835a5478a81dd07cfb157f1e59058170dfd0c93",
+  "tree": "b43f954011af775b7b25dd62d490eeb2c108ba5b",
+  "base": "fac19bb8b3764a73710ee8bad70bc99a98dc995c",
+  "syntheticMerge": "328fb41d827a580708be33590d8099665f5cda01",
+  "requiredActualJobs": 6,
+  "requiredArtifactArchives": 5,
+  "workflows": [
+    {
+      "path": ".github/workflows/musashi.yml",
+      "workflow": "Musashi 68000 dependency isolation",
+      "runId": 46753148967,
+      "jobs": [
+        "68000 hosts and retained 68040 / ubuntu-24.04",
+        "68000 hosts and retained 68040 / macos-15-intel"
+      ],
+      "requiredArtifacts": [
+        "musashi-68000-ubuntu-24.04",
+        "musashi-68000-macos-15-intel"
+      ],
+      "sourceBlob": "acf0ba3d18b9ccf46a3308980c5d9195fd45a724"
+    },
+    {
+      "path": ".github/workflows/ccpp.yml",
+      "workflow": "C/C++ CI",
+      "runId": 46753149009,
+      "jobs": [
+        "build-linux"
+      ],
+      "requiredArtifacts": [
+        "cowasm-z80-native-qualification"
+      ],
+      "nativeFixtureExecutionsRequired": {
+        "amigacpm": 46,
+        "ataritos": 46,
+        "lx68k": 46
+      },
+      "sourceBlob": "e3c8dacfbd1c505fe3581687589614de623b216c"
+    },
+    {
+      "path": ".github/workflows/core-build.yml",
+      "workflow": "Cowgol isolated core and bootstrap",
+      "runId": 46753148978,
+      "jobs": [
+        "isolated-core",
+        "selected-targets"
+      ],
+      "requiredArtifacts": [
+        "cowgol-isolated-core-evidence",
+        "cowgol-selected-target-evidence"
+      ],
+      "sourceBlob": "fe575a069364d34bf332711361c24288cbef062d"
+    },
+    {
+      "path": ".github/workflows/brickwright.yml",
+      "workflow": "Brickwright C bridge",
+      "runId": 46753149020,
+      "jobs": [
+        "cgen-host"
+      ],
+      "requiredArtifacts": [],
+      "sourceBlob": "fcc23811004ae203b2965955a49eb752461d2e45"
+    }
+  ],
+  "skipPolicy": "Opt-in skipped placeholders are excluded, never passes. All named required jobs and command steps must complete successfully."
+}
