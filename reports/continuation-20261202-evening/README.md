@@ -23,6 +23,10 @@ job, full-log, source/artifact and unchanged-tree checks are required before
 merging #49. Private corpus #17 retains its own independent audit and
 integration gate; its private material is not stored here.
 
-All historical branches and qualification records remain unchanged. The
-source-bound branch reconciliation and completed continuation results will
-be added in subsequent remote checkpoints.
+The [source-bound branch audit](branches/README.md) reconciles all 118
+starting heads: 98 are integrated, #49 is pending, and 19 historical,
+superseded or supplementary heads remain preserved. Only main/master and
+the L04b evidence branch advanced since the preceding 118-head audit, all
+by fast-forward. This session adds its own continuation branch after that
+frozen initial observation. Completed qualification and integration results
+will be saved in subsequent checkpoints.
