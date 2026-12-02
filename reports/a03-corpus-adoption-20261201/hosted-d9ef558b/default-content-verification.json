@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "passed": true,
+  "head_commit": "d9ef558b9abb77557f994a3faf4fefb52564ff0f",
+  "checkout_commit": "f5cdca4c00daa9028aafd9261351d784ab1aba06",
+  "source_tree": "940e407d40e32866ef30b3b7cca74f06232c91a4",
+  "checkout_note": "GitHub pull-request merge checkout; all retained source-tree receipts match the head tree and every declared source input was hashed against the clean head checkout.",
+  "counts": {
+    "compiler_source_inputs": 814,
+    "identical_compiler_packages": 3,
+    "files_per_compiler_package": 32,
+    "verified_generated_inputs": 30,
+    "prepared_source_rebuilt_payloads": 30,
+    "emulator_source_inputs": 68,
+    "emulator_fixture_source_inputs": 3,
+    "native_differential_source_inputs": 266,
+    "guest_host_source_inputs": 171,
+    "native_differential_cases": 50,
+    "native_differential_executions": 98,
+    "guest_assembler_cases": 14,
+    "bound_native_artifact_files": 987
+  },
+  "compiler_execution_receipts": [
+    {
+      "artifact": "cowgol-cpm-fresh-node-receipt",
+      "runs_per_primary_context": 29,
+      "exact_primary_contexts": true,
+      "source_and_package_bound": true
+    },
+    {
+      "artifact": "cowgol-cpm-node-ubuntu-24.04",
+      "runs_per_primary_context": 29,
+      "exact_primary_contexts": true,
+      "source_and_package_bound": true
+    },
+    {
+      "artifact": "cowgol-cpm-node-macos-15-intel",
+      "runs_per_primary_context": 29,
+      "exact_primary_contexts": true,
+      "source_and_package_bound": true
+    },
+    {
+      "artifact": "cowgol-cpm-node-windows-latest",
+      "runs_per_primary_context": 29,
+      "exact_primary_contexts": true,
+      "source_and_package_bound": true
+    },
+    {
+      "artifact": "cowgol-cpm-browser-chromium",
+      "runs_per_primary_context": 31,
+      "exact_primary_contexts": true,
+      "source_and_package_bound": true
+    },
+    {
+      "artifact": "cowgol-cpm-browser-firefox",
+      "runs_per_primary_context": 31,
+      "exact_primary_contexts": true,
+      "source_and_package_bound": true
+    },
+    {
+      "artifact": "cowgol-cpm-browser-webkit",
+      "runs_per_primary_context": 31,
+      "exact_primary_contexts": true,
+      "source_and_package_bound": true
+    }
+  ],
+  "emulator_execution_receipts": [
+    {
+      "artifact": "cpmemu-wasm-fresh-evidence",
+      "primary_contexts": 1,
+      "cases_per_context": 55,
+      "source_and_package_bound": true
+    },
+    {
+      "artifact": "cpmemu-wasm-node-ubuntu-24.04",
+      "primary_contexts": 1,
+      "cases_per_context": 55,
+      "source_and_package_bound": true
+    },
+    {
+      "artifact": "cpmemu-wasm-node-macos-15-intel",
+      "primary_contexts": 1,
+      "cases_per_context": 55,
+      "source_and_package_bound": true
+    },
+    {
+      "artifact": "cpmemu-wasm-node-windows-latest",
+      "primary_contexts": 1,
+      "cases_per_context": 55,
+      "source_and_package_bound": true
+    },
+    {
+      "artifact": "cpmemu-wasm-browser-chromium",
+      "primary_contexts": 2,
+      "cases_per_context": 55,
+      "source_and_package_bound": true
+    },
+    {
+      "artifact": "cpmemu-wasm-browser-firefox",
+      "primary_contexts": 2,
+      "cases_per_context": 55,
+      "source_and_package_bound": true
+    },
+    {
+      "artifact": "cpmemu-wasm-browser-webkit",
+      "primary_contexts": 2,
+      "cases_per_context": 55,
+      "source_and_package_bound": true
+    }
+  ],
+  "scope_note": "Default hosted package/native/emulator qualification for the exact stated source tree. Expanded catalog artifacts and all 49 actual job coverage are checked separately; no skipped/cancelled job satisfies an execution requirement."
+}

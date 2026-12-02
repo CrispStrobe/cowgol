@@ -435,7 +435,13 @@ The public corpus-compatibility prerequisite subsequently integrated through
 [PR #39](https://github.com/CrispStrobe/cowgol/pull/39) at
 `91be4e4a028616d179f7ac47b755d733f5763c03`. Its qualified head `ae3deba4`, tree
 `2de1d5fe278dcfb4fd41b7463dce557d263bad5d`, includes A04b's shared runner repairs
-and passed all 53 selected actual hosted jobs before integration. Retargeting
+and passed all 53 selected actual hosted jobs before integration. The
+[completed A03 hosted audit](../reports/a03-corpus-adoption-20261201/hosted-ae3deba4/README.md)
+independently verifies all 55 original artifact archives, all 53 full runner
+logs, all 23 catalog targets and the native/portable execution receipts. Its
+actual hosted producer `f1baa2c` has the same tree. The repair preserves Intel
+aliases, identifiers, assertions and quoted data required by unchanged
+sources, and fixes JR promotion against stale forward-label layout. Retargeting
 from the temporary A04b prerequisite branch to main preserved that exact tree.
 The [integration receipt](../reports/a04b-uz80as-20261201/hosted-b63d07e8/integration-receipt.json)
 records the implemented order and identities. Private-corpus consumer

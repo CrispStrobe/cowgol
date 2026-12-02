@@ -14,7 +14,7 @@ increment are integrated, in their required order:
 | Scoped increment | Qualified implementation | Integration and evidence |
 | --- | --- | --- |
 | A04b optional uz80as oracle and shared runner repairs | `b63d07e8`, tree `e8b1e729`; all **18 actual hosted jobs** passed | [PR #42](https://github.com/CrispStrobe/cowgol/pull/42) merged at `645ac9ce`; [complete hosted audit](reports/a04b-uz80as-20261201/hosted-b63d07e8/README.md) verifies all 21 archives and their contents |
-| A03 public corpus-compatibility and Z80 branch-layout repairs | `ae3deba4`, tree `2de1d5fe`; all **53 actual hosted jobs** passed | [PR #39](https://github.com/CrispStrobe/cowgol/pull/39) retargeted to main and merged at `91be4e4a` with the unchanged qualified tree |
+| A03 public corpus-compatibility and Z80 branch-layout repairs | `ae3deba4`, tree `2de1d5fe`; all **53 actual hosted jobs** passed | [PR #39](https://github.com/CrispStrobe/cowgol/pull/39) retargeted to main and merged at `91be4e4a` with the unchanged qualified tree; [complete hosted audit](reports/a03-corpus-adoption-20261201/hosted-ae3deba4/README.md) verifies all 55 archives and 53 full job logs |
 
 Main and master were verified at `91be4e4a028616d179f7ac47b755d733f5763c03`.
 The [integration receipt](reports/a04b-uz80as-20261201/hosted-b63d07e8/integration-receipt.json)
@@ -23,7 +23,8 @@ keeps both implementation and hosted producer identities. The
 accounts for all 114 remote heads observed before integration. Re-read live
 refs before further changes; these saved identities are not update leases.
 
-Evidence PRs #43/#38 still need their own reconciliation and routine checks.
+Evidence PRs #43/#38 are reconciled on the completed implementations and
+retain their own routine-check and exact-tree integration gates.
 L03a PR #44 must qualify the resulting combined tree before integration;
 its earlier six successful jobs retain their original source identity.
 Private-corpus consumer integration, actual application assets (P02), the
@@ -45,9 +46,11 @@ These are immutable qualification checkpoints; re-read live `main` and
 `master` before further work. P01, P03, A01 and P04 remain
 integrated; D01's provenance/disposition and D03's CP/M component/source
 increment have now integrated after 26 and 12 mandatory hosted jobs passed.
-The [latest continuation report](reports/a03-z80-adoption-20261201/README.md)
-records all 102 inspected branches, current source identities and the A03
-qualification state. The earlier [reconciliation and repair report](reports/plan-progress-20261201/README.md)
+The [latest continuation report](reports/a03-corpus-adoption-20261201/README.md)
+records the 106-public/23-private branch reconciliation, current source
+identities and the A03 corpus qualification state. The earlier
+[production-adoption report](reports/a03-z80-adoption-20261201/README.md) keeps
+its original source and integration evidence. The earlier [reconciliation and repair report](reports/plan-progress-20261201/README.md)
 preserves the D02/D03 integration fixes. Recheck remote heads and open PRs before edits; preserve
 later changes. These are checkpoints, not permanent ref-update leases.
 Target contracts remain in
@@ -229,6 +232,83 @@ source/artifact and integration gates; inspect its existing work before
 starting another migration. Preserve earlier successes and record incompatible
 inline assembly. P02's actual application workers/assets and optional-reference
 distribution retain their own acceptance gates.
+
+### A03 private-corpus adoption continuation (1 December 2026)
+
+**PUBLIC COMPILER REPAIR INTEGRATED; private artifact/integration gates remain.** Private
+[corpus PR #17](https://github.com/CrispStrobe/cowgol-corpus/pull/17) follows a
+reconciliation of all 106 public and 23 private branch heads. The A04 roadmap
+PR #37 integrated at `d371255e` after both actual routine jobs passed;
+main/master were aligned without force and historical experiments retained.
+
+Public [PR #39](https://github.com/CrispStrobe/cowgol/pull/39) saves functional
+producer `34220949` (tree `7a2b4d3a`). It preserves required Intel aliases,
+underscore symbols, evaluated assertions and quoted DEFM data, fixes JR
+promotion against stale forward addresses, and proves a conservative source
+layout before removing reference-assembler residue after TOP. Address
+remapping, all DS/DEFS and unsupported syntax retain complete validated raw
+output. Independent public regressions preserve every discovered counterexample.
+
+Its historical hosted head `d9ef558b` (tree `940e407d`) corrects only the portable test
+summary's reference counter: all three cases already executed, but the field
+reported two targets. Corrected Node main/worker receipts differ only in that
+field; the original receipts and an explicit erratum are retained. The private
+compiler pin stays at the unchanged qualified functional producer `34220949`.
+
+Clean producer `34220949` and private consumer `8637d0c5` pass 57 Z80 and 33
+8080 tests in each bootstrap/native route, 50 strict native byte/layout cases,
+98 native executions and 14 finite CP/M guest cases. All four file cohorts
+preserve 198/201 successes, with all 396 current whole-COM pairs identical and
+all four 201-row resumes rebuilding nothing. All 850 indexed archive inputs
+are unchanged; the three original source-attributed failures remain explicit.
+
+All nine contextual manifests pass: 66 units per selector, 57 identical images,
+two exact documented reserved-storage differences, 62 execution pairs and 21
+file-oracle pairs, plus 20 fresh game continuations. All 132 contextual rows
+resume with zero builds. The private harness has 269 passing methods and one
+separate unavailable MiNT class skip. A local ENOSPC attempt is retained;
+the complete retry used fresh output directories and unchanged sources/tools.
+
+Fresh portable reconstruction matches all 30 payloads. Node main/worker each
+have 29 passing program entries and Firefox page/worker each have 31, including
+the complete batch-relaxation application through both assemblers. All 89
+boundary tests pass. The earlier `da89a1ff` tree's 23 hosted passes and 28
+verified archives remain separate historical evidence. All 49 actual public
+hosted jobs at `d9ef558b` have now passed; the [completed audit](reports/a03-corpus-adoption-20261201/hosted-d9ef558b/README.md)
+independently verifies all 51 archives, 1,695 artifact files, actual producer
+`f5cdca4c` and all 23 catalog targets. The former 19:02/18:59 CET queue snapshots
+remain unchanged historical evidence. Private `848ca2b0` has all 12 actual jobs
+successful in the fresh metadata audit; final private archive verification
+and integration retain their own gates.
+
+Current public head `ae3deba4`, tree `2de1d5fe`, preserves the A03 changes and
+merges A04b `b63d07e8` without conflict. The prior `47075613` candidate's macOS
+SjASMPlus job failed in the shared process-group runner after its earlier
+partial cutoff: 10 builder passes, 23 harness passes and one error, with the
+actual comparison skipped. The [complete failure archive](reports/a03-corpus-adoption-20261201/hosted-47075613-macos-failure/README.md)
+preserves the original log/artifact/source proof; earlier successes retain
+their original identities. The narrowly guarded repair and four-outcome
+real-child regression pass all 92 local oracle infrastructure methods.
+Fresh #42 `b63d07e8` / tree `e8b1e729` completed all 18 actual hosted jobs and
+integrated at `645ac9ce`. Current #39 `ae3deba4` completed all **53 actual jobs
+across 15 workflows** and its [complete 55-archive audit](reports/a03-corpus-adoption-20261201/hosted-ae3deba4/README.md).
+The downloaded ZIPs retain 11,493 regular files and all 53 complete runner logs.
+The audit verifies all 23 catalog targets, three byte-identical compiler
+packages and all 30 reconstructed payloads, native/guest execution receipts,
+all portable consumers and all four Linux/Intel macOS oracle cohorts.
+The 829-file compiler source inventory is checked against the exact selected
+tree; its growth from 814 follows fifteen added oracle scripts.
+
+After #42 integrated, #39 was retargeted to main and the unchanged prospective
+tree verified. It merged at `91be4e4a028616d179f7ac47b755d733f5763c03` with
+exact qualified tree `2de1d5fe278dcfb4fd41b7463dce557d263bad5d` and both parents
+preserved. This tracker remains evidence-only; documentation commits do not
+become package producers. Reconciled evidence #43/#38 retain their own routine
+checks and exact-tree integration gates. Queued, cancelled and skipped checks
+are not passes. Private archive verification/integration and later application
+adoption remain separate.
+See the [continuation record](reports/a03-corpus-adoption-20261201/README.md).
+This increment does not close full A03, P02 or optional-reference distribution.
 
 ### Independent assembler assessment (1 December 2026)
 

@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-02T00:47:43.836683+00:00",
+  "archive": {
+    "name": "hosted-ae3deba4-complete.tar.gz",
+    "size": 22352804,
+    "sha256": "39b0f2b33bb2c3c5af04bac58e9dee9b3a9b9986c682f693568c36962dde5d8e",
+    "regularMembers": 139
+  },
+  "parts": [
+    {
+      "name": "hosted-ae3deba4-complete.tar.gz.part01",
+      "size": 4000000,
+      "sha256": "20e6baa0e8f344d6c98c4a0c38146de145021afdd68782edd8d602de0951b4df"
+    },
+    {
+      "name": "hosted-ae3deba4-complete.tar.gz.part02",
+      "size": 4000000,
+      "sha256": "613a29ea93f9ffe8d14cc2c3bb6b0ec2cd099ef0e7cdee2888ac0b5dbdce91d5"
+    },
+    {
+      "name": "hosted-ae3deba4-complete.tar.gz.part03",
+      "size": 4000000,
+      "sha256": "ccb6c7d1b1b915111878af9cced24b68bd22f9c4552547c383039567f9fc222d"
+    },
+    {
+      "name": "hosted-ae3deba4-complete.tar.gz.part04",
+      "size": 4000000,
+      "sha256": "6c8e4ce69cdd3cfc432c70b05c2c880919bcc7dbff152db2473954d6aa0a320a"
+    },
+    {
+      "name": "hosted-ae3deba4-complete.tar.gz.part05",
+      "size": 4000000,
+      "sha256": "12628675674470ab177b4ba393277f30828fcd24018242c24d61ec9034fec042"
+    },
+    {
+      "name": "hosted-ae3deba4-complete.tar.gz.part06",
+      "size": 2352804,
+      "sha256": "714a70a47161aa3df990cc2fe573e40ab29df47c83f41a1789f51bd1eabae333"
+    }
+  ],
+  "scope": "Original hosted ZIP archives, full job logs, normalized API evidence, exact Git identities and offline verification; no duplicate extracted artifact tree."
+}

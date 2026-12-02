@@ -1,0 +1,26 @@
+{
+  "verifiedAt": "2026-12-02T00:48:11.016705+00:00",
+  "pr": 39,
+  "prUrl": "https://github.com/CrispStrobe/cowgol/pull/39",
+  "merged": true,
+  "mergeCommit": "91be4e4a028616d179f7ac47b755d733f5763c03",
+  "parents": [
+    "645ac9ce3af0bae8f43b9419934068a6a8fd7302",
+    "ae3deba4648814b73a88e5cf06e1be4ff23711f7"
+  ],
+  "implementationHead": "ae3deba4648814b73a88e5cf06e1be4ff23711f7",
+  "qualifiedSyntheticCheckout": "f1baa2c68d310497e5bc3eb4c25d6cc82f22a84a",
+  "sourceTree": "2de1d5fe278dcfb4fd41b7463dce557d263bad5d",
+  "exactQualifiedTreePreserved": true,
+  "prBase": "main",
+  "pr42PrerequisiteMerge": "645ac9ce3af0bae8f43b9419934068a6a8fd7302",
+  "pr42QualifiedTree": "e8b1e729c555fe6340587957afe4b22f52e0ed7a",
+  "scope": "Independent Git-object and merged-PR metadata readback; documentation-only evidence qualification and later main/master states remain separate.",
+  "originalGitCommitObject": {
+    "path": "integration-commit.txt.gz",
+    "uncompressedBytes": 1250,
+    "uncompressedSha256": "a9c8e6a59482b9e26239bae2603c6c7f8dd5741d21bf50cfa15aac6eb3468a87",
+    "gitObjectSha1": "91be4e4a028616d179f7ac47b755d733f5763c03",
+    "reason": "The original signed Git object includes significant continuation whitespace; compressed storage preserves exact bytes."
+  }
+}

@@ -1,0 +1,2291 @@
+{
+  "actualJobs": 53,
+  "artifactBytes": 26635551,
+  "artifactFiles": 11493,
+  "artifacts": 55,
+  "checkout": "f1baa2c68d310497e5bc3eb4c25d6cc82f22a84a",
+  "downloads": [
+    {
+      "id": 15547444906,
+      "members": 7,
+      "name": "cowgol-stc89c52rc",
+      "run": 46758008311,
+      "sha256": "ecd9eae47541a5a3f6f11db6b010860150cd22ed9230a309e6418a17aa6e94ce",
+      "size": 11952
+    },
+    {
+      "id": 15555650030,
+      "members": 7,
+      "name": "cowgol-esp32",
+      "run": 46758007331,
+      "sha256": "fc8c5d3814819868328c6e9e5319d55258a1829af58b2dbe0d9827d5ef1e09f9",
+      "size": 2402478
+    },
+    {
+      "id": 15554657882,
+      "members": 7,
+      "name": "cowgol-esp32-c3",
+      "run": 46758007331,
+      "sha256": "4f5aefbf7e9606901143a3e9540fcddf8bb11afc316938888ff0cf0bd0c5bf94",
+      "size": 2347623
+    },
+    {
+      "id": 15554601126,
+      "members": 7,
+      "name": "cowgol-esp8266",
+      "run": 46758007331,
+      "sha256": "847cbd08f55d62385ef5b3e45070730981427fc0122e4e5a8c2433f356be9954",
+      "size": 721873
+    },
+    {
+      "id": 15554577198,
+      "members": 7,
+      "name": "cowgol-esp32-s3",
+      "run": 46758007331,
+      "sha256": "cc6e2e8b3adf7843336f55f1e2419348fe88b759b2155eb864904a399c2bdf77",
+      "size": 2572164
+    },
+    {
+      "id": 15554511980,
+      "members": 7,
+      "name": "cowgol-stm32",
+      "run": 46758007331,
+      "sha256": "a0eb51e49c3f65ef647e66fc7fca58fc6c9d0d6d8d254e80432fb31b6c8e7e9b",
+      "size": 50415
+    },
+    {
+      "id": 15553981519,
+      "members": 7,
+      "name": "cowgol-pybadge",
+      "run": 46758007331,
+      "sha256": "52539839679855911266a8b19ef5bb893156fce83bfb693c3965c97959d09c8f",
+      "size": 46403
+    },
+    {
+      "id": 15552963768,
+      "members": 7,
+      "name": "cowgol-microbit-v2",
+      "run": 46758007331,
+      "sha256": "d8cddb9ef7f53f20dc45fb60fdb80ce428b23677319039d003c09f7531fb22d7",
+      "size": 31110
+    },
+    {
+      "id": 15551507019,
+      "members": 4,
+      "name": "cowgol-msdos",
+      "run": 46758007333,
+      "sha256": "94b81a5df87303a67b61d1a4b6d8bd6314bc4f1e00d006562f730d44da2d28d4",
+      "size": 4379
+    },
+    {
+      "id": 15551383204,
+      "members": 85,
+      "name": "zmac-diagnostic-evidence",
+      "run": 46758007333,
+      "sha256": "9cd107554612b423caf698593e5e364a0852c02d18187b5f5b0215f4070cd1a9",
+      "size": 899130
+    },
+    {
+      "id": 15551052367,
+      "members": 4,
+      "name": "cowgol-cpmz80",
+      "run": 46758007333,
+      "sha256": "f399f3001fa9a19a32fe32736a5b406d12d4e559c4f275bfda78a72b58326f7a",
+      "size": 4210
+    },
+    {
+      "id": 15549951210,
+      "members": 4,
+      "name": "cowgol-cpm8080",
+      "run": 46758007333,
+      "sha256": "a831beb36018d43c28cb4408857b169738a2d3e3168220e431c4d1953c9d5b54",
+      "size": 4647
+    },
+    {
+      "id": 15548284874,
+      "members": 9,
+      "name": "cowgol-riscv32",
+      "run": 46758007485,
+      "sha256": "3ae51fea5a187123beb13e4abc8659abfd714a4c018a1c0ae8ef73e63dfba7af",
+      "size": 12818
+    },
+    {
+      "id": 15550495124,
+      "members": 8,
+      "name": "cowgol-rp2040-sram",
+      "run": 46758007674,
+      "sha256": "da5515150df9553746d04ba8817e8aee69d7853bf5127de9dc8474f8d94638ba",
+      "size": 15670
+    },
+    {
+      "id": 15556110469,
+      "members": 5,
+      "name": "cowgol-arduino-mega",
+      "run": 46758007336,
+      "sha256": "3340d1c1eebb0be96ef810543deeae2905ba88d4ed75be1efd782b655684d0a5",
+      "size": 14535
+    },
+    {
+      "id": 15555001056,
+      "members": 4,
+      "name": "cowgol-cgen-host",
+      "run": 46758007336,
+      "sha256": "21d15639ff8df81d1c2d282e10d71ab1939add27c9e0494b18d2d105e36f024c",
+      "size": 6639
+    },
+    {
+      "id": 15554827344,
+      "members": 5,
+      "name": "cowgol-arduino-nano",
+      "run": 46758007336,
+      "sha256": "c0ba8185c3ad1bc0d8f81fd4d71acd1bcdbded8e360d802f7af8d48ad54a65dd",
+      "size": 17548
+    },
+    {
+      "id": 15554561455,
+      "members": 5,
+      "name": "cowgol-atmega168p",
+      "run": 46758007336,
+      "sha256": "f9332c81d7e97c39b777aff4b151e0c9f068021c07a0c8e3d8f06ed49e63fb9c",
+      "size": 13780
+    },
+    {
+      "id": 15554208062,
+      "members": 5,
+      "name": "cowgol-eater6502",
+      "run": 46758007336,
+      "sha256": "4a46fd10aa4cdca91136f8c7390ea1f872b7186a7b7aaf7daba7b9f1644bec56",
+      "size": 6337
+    },
+    {
+      "id": 15553953123,
+      "members": 5,
+      "name": "cowgol-arduino-uno",
+      "run": 46758007336,
+      "sha256": "bc84fa338828ac1f09a6ae58a8445f625bf1ca18f544c7db72bb15eee4166149",
+      "size": 17543
+    },
+    {
+      "id": 15552257634,
+      "members": 4,
+      "name": "cowgol-cgen-console",
+      "run": 46758007336,
+      "sha256": "2e836306fe52d13841f8ecd5ff0aba1cc8a654b140717358882bb506899d9552",
+      "size": 8781
+    },
+    {
+      "id": 15549256251,
+      "members": 10,
+      "name": "cowgol-wasm32-targets",
+      "run": 46758007460,
+      "sha256": "cc6bfb5ff63a94033bc940defebf826802d2c0bbb48d8476adaa779675eaeb93",
+      "size": 23812
+    },
+    {
+      "id": 15548856959,
+      "members": 10,
+      "name": "cowgol-wasm-compiler-tools",
+      "run": 46758007460,
+      "sha256": "53c5d820f033f1c6ee86c3d6587a1185988abb258468273d0134a22bc7546e70",
+      "size": 128306
+    },
+    {
+      "id": 15549361076,
+      "members": 1186,
+      "name": "cowasm-z80-native-qualification",
+      "run": 46758007478,
+      "sha256": "6b400ee1b50942de314c2c1bc191d46ea0d13e1a08344619d32b03c32db94030",
+      "size": 1716177
+    },
+    {
+      "id": 15550860186,
+      "members": 7,
+      "name": "cowgol-isolated-core-evidence",
+      "run": 46758007466,
+      "sha256": "572fa4360a1305906c8109e2a788f5dd3a3d0d5b98dc1a598481c63ff492add9",
+      "size": 13063
+    },
+    {
+      "id": 15550420458,
+      "members": 22,
+      "name": "cowgol-selected-target-evidence",
+      "run": 46758007466,
+      "sha256": "52a2bfc47c8e5c84ba1f5867b8ae3713eab69219634bc6613d5af7e2e318bd34",
+      "size": 31692
+    },
+    {
+      "id": 15551282962,
+      "members": 3,
+      "name": "cowasm-z80-native-macos-15-intel",
+      "run": 46758007342,
+      "sha256": "c68ca337524534739f449d2b3c758e1920bcb86c11734682a122d7e533cfae2d",
+      "size": 3398
+    },
+    {
+      "id": 15548858461,
+      "members": 3,
+      "name": "cowasm-z80-native-ubuntu-24.04",
+      "run": 46758007342,
+      "sha256": "42861527a54f268efeb0f81309ee4685b96d9cd3d52c2682bd3a049eaf45489f",
+      "size": 3223
+    },
+    {
+      "id": 15555146277,
+      "members": 1,
+      "name": "cpmemu-wasm-browser-firefox",
+      "run": 46758008447,
+      "sha256": "0f4d676c7dd9676551c97d5ab43c2aed77a17727eafc7ac2126cb9b49811f984",
+      "size": 10462
+    },
+    {
+      "id": 15553656528,
+      "members": 1,
+      "name": "cpmemu-wasm-browser-chromium",
+      "run": 46758008447,
+      "sha256": "b74f14e663f2da633f27ce5022b4816dc493b89b0d90f8edd13f65375093d5bc",
+      "size": 10470
+    },
+    {
+      "id": 15553575197,
+      "members": 1,
+      "name": "cpmemu-wasm-node-macos-15-intel",
+      "run": 46758008447,
+      "sha256": "ceeba57d5835564e9a6420a482d4a60ceccf3af993d25380d4a63f7838e00822",
+      "size": 5467
+    },
+    {
+      "id": 15552992194,
+      "members": 1,
+      "name": "cpmemu-wasm-node-ubuntu-24.04",
+      "run": 46758008447,
+      "sha256": "5e6e2196a86d6b667740875fd9b276b419637418d4216177a4da90338c5ec195",
+      "size": 5467
+    },
+    {
+      "id": 15552593777,
+      "members": 1,
+      "name": "cpmemu-wasm-browser-webkit",
+      "run": 46758008447,
+      "sha256": "f942ea0f380db5feb429f2d45c9c223749d263a1dbf6472b19fa7697360f7488",
+      "size": 10460
+    },
+    {
+      "id": 15552198456,
+      "members": 1,
+      "name": "cpmemu-wasm-node-windows-latest",
+      "run": 46758008447,
+      "sha256": "71f87141121254b01dabb1f5728c526a14c335d184f61ff1dc1344eb03768104",
+      "size": 5467
+    },
+    {
+      "id": 15550315355,
+      "members": 101,
+      "name": "cpmemu-wasm-public-fixtures",
+      "run": 46758008447,
+      "sha256": "64981092a998e8eed1fe7d49c1aa0e6f1d888dea1efd30a0d864b989b675742d",
+      "size": 61463
+    },
+    {
+      "id": 15549792098,
+      "members": 10,
+      "name": "cpmemu-wasm-bundle",
+      "run": 46758008447,
+      "sha256": "2de9ed246a0ca169b4d4303135531e4dd2d56acad0c5dea9eb9ec1f9226ed784",
+      "size": 420599
+    },
+    {
+      "id": 15547684956,
+      "members": 1,
+      "name": "cpmemu-wasm-fresh-evidence",
+      "run": 46758008447,
+      "sha256": "f7d3686111e3ba55739bd193c8aaea2425d3bed2ed4ed1af98d16242d88eac8b",
+      "size": 5469
+    },
+    {
+      "id": 15552939012,
+      "members": 1,
+      "name": "original-source-cross-host-comparison",
+      "run": 46758007943,
+      "sha256": "2816a1bc16669a65651261181e32b981500c20b02b9017d050531575fbb91d23",
+      "size": 2949
+    },
+    {
+      "id": 15551102233,
+      "members": 3,
+      "name": "original-source-receipts-ubuntu-24.04",
+      "run": 46758007943,
+      "sha256": "4fcbfc513ef47e0a1925f3c84b2a56353e986771c1e30df9564a3eaaca90b6fa",
+      "size": 3964
+    },
+    {
+      "id": 15551052597,
+      "members": 32,
+      "name": "original-source-package-ubuntu-24.04",
+      "run": 46758007943,
+      "sha256": "74596de47fbd353266ef56f670ce3e3a11420d9f49a835b6b85c1e8c81365df1",
+      "size": 1089737
+    },
+    {
+      "id": 15550817178,
+      "members": 3,
+      "name": "original-source-receipts-macos-15-intel",
+      "run": 46758007943,
+      "sha256": "480e517f520ced74a8373814a91e2a6d11ba13749ba65219e360a6bb2e774445",
+      "size": 3964
+    },
+    {
+      "id": 15550657425,
+      "members": 32,
+      "name": "original-source-package-macos-15-intel",
+      "run": 46758007943,
+      "sha256": "a11aded4ff680a0a179a74fd65040def6049b38f4872856eaf0fb917cfcdfd2a",
+      "size": 1089737
+    },
+    {
+      "id": 15553672761,
+      "members": 1,
+      "name": "cowgol-cpm-node-ubuntu-24.04",
+      "run": 46758007662,
+      "sha256": "a00bf4e4ae0aecf5751f184c90eb6dd96a8d14f99b176ea9fa540c8adbd03e15",
+      "size": 12487
+    },
+    {
+      "id": 15553269542,
+      "members": 1,
+      "name": "cowgol-cpm-browser-webkit",
+      "run": 46758007662,
+      "sha256": "b1ada9120cd9e323e0f8b874bf87f2949359a3709880b8dfdb39940aa9a6e2bf",
+      "size": 12977
+    },
+    {
+      "id": 15553256390,
+      "members": 1,
+      "name": "cowgol-cpm-node-windows-latest",
+      "run": 46758007662,
+      "sha256": "7929b35e554ce3cd1c200527a589d69406d03dc12e35e3b6501c561c09bae353",
+      "size": 12485
+    },
+    {
+      "id": 15552637982,
+      "members": 1,
+      "name": "cowgol-cpm-browser-firefox",
+      "run": 46758007662,
+      "sha256": "b778f14f8a58546f93f730f8539b52abdb9130ff2a5c2b67076e3d9694d08fb4",
+      "size": 12976
+    },
+    {
+      "id": 15552424904,
+      "members": 1,
+      "name": "cowgol-cpm-browser-chromium",
+      "run": 46758007662,
+      "sha256": "7654bbd906e1eb6b81233f4cdb6eb849586aba327e792c1a400e780019cbabfd",
+      "size": 12983
+    },
+    {
+      "id": 15552223604,
+      "members": 1,
+      "name": "cowgol-cpm-node-macos-15-intel",
+      "run": 46758007662,
+      "sha256": "4d22d73e4b24b99b75d756062b453c998a915dfc2304c7dc3b58e9e1e89ee458",
+      "size": 12487
+    },
+    {
+      "id": 15549803021,
+      "members": 3,
+      "name": "cowgol-cpm-fresh-node-receipt",
+      "run": 46758007662,
+      "sha256": "c80da755f6ec1515d4f1c8938d4dcc6c9b8fc14a14aef25bed9e43c0aff6d715",
+      "size": 17456
+    },
+    {
+      "id": 15549449478,
+      "members": 21,
+      "name": "cowgol-cpm-native-references",
+      "run": 46758007662,
+      "sha256": "e95c3e6d6c4794c19db713ada98a8f4aedf13b5a5da80e3d99f47bff014c1b25",
+      "size": 16686
+    },
+    {
+      "id": 15549002405,
+      "members": 32,
+      "name": "cowgol-cpm-wasm-tools",
+      "run": 46758007662,
+      "sha256": "e1955b6751b2e119a2b3311e0fc25d685a43f33e66d2dcd081ef5d1cdf63f9f3",
+      "size": 1089737
+    },
+    {
+      "id": 15551961128,
+      "members": 1019,
+      "name": "cowgol-sjasmplus-oracle-macos-15-intel",
+      "run": 46758007728,
+      "sha256": "14612133c5715c863082444c729e84eb35a676a840e99907f0635f95a7d23d8e",
+      "size": 873692
+    },
+    {
+      "id": 15551493952,
+      "members": 1019,
+      "name": "cowgol-sjasmplus-oracle-ubuntu-24.04",
+      "run": 46758007728,
+      "sha256": "b63a30213e93f29b315f1cf403bd9e43a8fa6b65418fb680d94949678677ec01",
+      "size": 900648
+    },
+    {
+      "id": 15550359963,
+      "members": 3880,
+      "name": "cowgol-uz80as-oracle-macos-15-intel",
+      "run": 46758007728,
+      "sha256": "76ba0e0c6434943842be5171f89b7912a74e5c92d45e337b9f7a1979e2f01b3f",
+      "size": 4892193
+    },
+    {
+      "id": 15550039788,
+      "members": 3880,
+      "name": "cowgol-uz80as-oracle-ubuntu-24.04",
+      "run": 46758007728,
+      "sha256": "2093cf0ca2eb762a050ff0a8b9b32aa2a67b43b2b77d5dafce241f9d1e0064a1",
+      "size": 4913363
+    }
+  ],
+  "head": "ae3deba4648814b73a88e5cf06e1be4ff23711f7",
+  "jobLogBytes": 3790920,
+  "jobs": [
+    {
+      "commandSteps": [
+        {
+          "conclusion": "success",
+          "name": "Install SDCC and the 8051 simulator",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Check driver and Intel HEX validation",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Compile and execute real 8051 programs",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Build the published STC89 target path",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify published artifact contract",
+          "selected": true
+        }
+      ],
+      "job": 143038789539,
+      "log": {
+        "path": "logs/job-143038789539.log",
+        "sha256": "898ff257d529bdc6cf8bd18dbaff11412e0e67968137e92d94d8cdc132604479",
+        "size": 27869
+      },
+      "name": "stc89c52rc",
+      "run": 46758008311,
+      "workflow": "Brickwright 8051",
+      "workflowBlob": "218083376a662beb3502c0ee862ebdd7e56e7614",
+      "workflowFile": ".github/workflows/brickwright-8051.yml"
+    },
+    {
+      "commandSteps": [
+        {
+          "conclusion": "success",
+          "name": "Execute portable runtime and driver tests",
+          "selected": true
+        }
+      ],
+      "job": 143038797689,
+      "log": {
+        "path": "logs/job-143038797689.log",
+        "sha256": "8e039dee2602375dbc43f7930d6ba8d89e184b9a0408fcd1a995407cd883cf21",
+        "size": 16309
+      },
+      "name": "plan",
+      "run": 46758007331,
+      "workflow": "Brickwright embedded boards",
+      "workflowBlob": "c579c5b0353d8521a69f0a1ad48c13cf233945cd",
+      "workflowFile": ".github/workflows/brickwright-embedded.yml"
+    },
+    {
+      "commandSteps": [
+        {
+          "conclusion": "success",
+          "name": "Install pinned PlatformIO",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Cross-compile regression programs for this board",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Build the published target path",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify published artifact contract",
+          "selected": true
+        }
+      ],
+      "job": 143080146027,
+      "log": {
+        "path": "logs/job-143080146027.log",
+        "sha256": "1455b01dd1bd221c884c11e7751f2ba34a135837d16689fa8e894e31cc5d77b3",
+        "size": 30718
+      },
+      "name": "firmware / microbit-v2",
+      "run": 46758007331,
+      "workflow": "Brickwright embedded boards",
+      "workflowBlob": "c579c5b0353d8521a69f0a1ad48c13cf233945cd",
+      "workflowFile": ".github/workflows/brickwright-embedded.yml"
+    },
+    {
+      "commandSteps": [
+        {
+          "conclusion": "success",
+          "name": "Install pinned PlatformIO",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Cross-compile regression programs for this board",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Build the published target path",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify published artifact contract",
+          "selected": true
+        }
+      ],
+      "job": 143080146130,
+      "log": {
+        "path": "logs/job-143080146130.log",
+        "sha256": "4bba2417a0836e707d4b6443e0f5df4d20c33df019838fd2959fcb07ca702b95",
+        "size": 30559
+      },
+      "name": "firmware / esp8266",
+      "run": 46758007331,
+      "workflow": "Brickwright embedded boards",
+      "workflowBlob": "c579c5b0353d8521a69f0a1ad48c13cf233945cd",
+      "workflowFile": ".github/workflows/brickwright-embedded.yml"
+    },
+    {
+      "commandSteps": [
+        {
+          "conclusion": "success",
+          "name": "Install pinned PlatformIO",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Cross-compile regression programs for this board",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Build the published target path",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify published artifact contract",
+          "selected": true
+        }
+      ],
+      "job": 143080146078,
+      "log": {
+        "path": "logs/job-143080146078.log",
+        "sha256": "aefe5ee9d8e75a637e234a3e983545adc492ed436b2595138dfbd8b57505b13c",
+        "size": 30686
+      },
+      "name": "firmware / stm32",
+      "run": 46758007331,
+      "workflow": "Brickwright embedded boards",
+      "workflowBlob": "c579c5b0353d8521a69f0a1ad48c13cf233945cd",
+      "workflowFile": ".github/workflows/brickwright-embedded.yml"
+    },
+    {
+      "commandSteps": [
+        {
+          "conclusion": "success",
+          "name": "Install pinned PlatformIO",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Cross-compile regression programs for this board",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Build the published target path",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify published artifact contract",
+          "selected": true
+        }
+      ],
+      "job": 143080145992,
+      "log": {
+        "path": "logs/job-143080145992.log",
+        "sha256": "edc2990117eb9328057b7dd4353a203fafcf873c3b2bc8a163a3de9856e5c218",
+        "size": 30643
+      },
+      "name": "firmware / pybadge",
+      "run": 46758007331,
+      "workflow": "Brickwright embedded boards",
+      "workflowBlob": "c579c5b0353d8521a69f0a1ad48c13cf233945cd",
+      "workflowFile": ".github/workflows/brickwright-embedded.yml"
+    },
+    {
+      "commandSteps": [
+        {
+          "conclusion": "success",
+          "name": "Install pinned PlatformIO",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Cross-compile regression programs for this board",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Build the published target path",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify published artifact contract",
+          "selected": true
+        }
+      ],
+      "job": 143080146567,
+      "log": {
+        "path": "logs/job-143080146567.log",
+        "sha256": "74451be55fa8adf09af2cd22eb7d042ba6480561ca872af04e31dae69c82cba6",
+        "size": 31005
+      },
+      "name": "firmware / esp32",
+      "run": 46758007331,
+      "workflow": "Brickwright embedded boards",
+      "workflowBlob": "c579c5b0353d8521a69f0a1ad48c13cf233945cd",
+      "workflowFile": ".github/workflows/brickwright-embedded.yml"
+    },
+    {
+      "commandSteps": [
+        {
+          "conclusion": "success",
+          "name": "Install pinned PlatformIO",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Cross-compile regression programs for this board",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Build the published target path",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify published artifact contract",
+          "selected": true
+        }
+      ],
+      "job": 143080146286,
+      "log": {
+        "path": "logs/job-143080146286.log",
+        "sha256": "8f4dd3b909a5f5d173225f3e99f77ddd909c9cede2dc957399c2449ffddae0a0",
+        "size": 30834
+      },
+      "name": "firmware / esp32-c3",
+      "run": 46758007331,
+      "workflow": "Brickwright embedded boards",
+      "workflowBlob": "c579c5b0353d8521a69f0a1ad48c13cf233945cd",
+      "workflowFile": ".github/workflows/brickwright-embedded.yml"
+    },
+    {
+      "commandSteps": [
+        {
+          "conclusion": "success",
+          "name": "Install pinned PlatformIO",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Cross-compile regression programs for this board",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Build the published target path",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify published artifact contract",
+          "selected": true
+        }
+      ],
+      "job": 143080146125,
+      "log": {
+        "path": "logs/job-143080146125.log",
+        "sha256": "0c2db69e8d685261225a4761508a6fb3db2dd563fd64d5d396e4d581c88a1341",
+        "size": 30917
+      },
+      "name": "firmware / esp32-s3",
+      "run": 46758007331,
+      "workflow": "Brickwright embedded boards",
+      "workflowBlob": "c579c5b0353d8521a69f0a1ad48c13cf233945cd",
+      "workflowFile": ".github/workflows/brickwright-embedded.yml"
+    },
+    {
+      "commandSteps": [
+        {
+          "conclusion": "success",
+          "name": "Install native compiler and emulator dependencies",
+          "selected": true
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Verify bundled assembler diagnostics and output cleanup",
+          "selected": false
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Verify CP/M BDOS file errors and cache lifecycle",
+          "selected": false
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Record controlled assembler before and after comparisons",
+          "selected": false
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Preserve assembler evidence in the job log",
+          "selected": false
+        },
+        {
+          "conclusion": "success",
+          "name": "Compile and execute native programs with bundled CPU emulators",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Build the published target path",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify published artifact contract",
+          "selected": true
+        }
+      ],
+      "job": 143038820223,
+      "log": {
+        "path": "logs/job-143038820223.log",
+        "sha256": "995378fe0750ff9ebc8a888cdd9a06e4b8da0652ef32b57cb99b6b59beed26a7",
+        "size": 40270
+      },
+      "name": "retro / cpm8080",
+      "run": 46758007333,
+      "workflow": "Brickwright CP-M and DOS",
+      "workflowBlob": "3aae29453117f6ec9f97939c6813541748551059",
+      "workflowFile": ".github/workflows/brickwright-retro.yml"
+    },
+    {
+      "commandSteps": [
+        {
+          "conclusion": "success",
+          "name": "Install native compiler and emulator dependencies",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify bundled assembler diagnostics and output cleanup",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify CP/M BDOS file errors and cache lifecycle",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Record controlled assembler before and after comparisons",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Preserve assembler evidence in the job log",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Compile and execute native programs with bundled CPU emulators",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Build the published target path",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify published artifact contract",
+          "selected": true
+        }
+      ],
+      "job": 143038820217,
+      "log": {
+        "path": "logs/job-143038820217.log",
+        "sha256": "a490947d33e3b4d4a3c9bf6d9ba051eaca2250a6e23b597035f65b5b72c9b1d6",
+        "size": 281136
+      },
+      "name": "retro / cpmz80",
+      "run": 46758007333,
+      "workflow": "Brickwright CP-M and DOS",
+      "workflowBlob": "3aae29453117f6ec9f97939c6813541748551059",
+      "workflowFile": ".github/workflows/brickwright-retro.yml"
+    },
+    {
+      "commandSteps": [
+        {
+          "conclusion": "success",
+          "name": "Install native compiler and emulator dependencies",
+          "selected": true
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Verify bundled assembler diagnostics and output cleanup",
+          "selected": false
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Verify CP/M BDOS file errors and cache lifecycle",
+          "selected": false
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Record controlled assembler before and after comparisons",
+          "selected": false
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Preserve assembler evidence in the job log",
+          "selected": false
+        },
+        {
+          "conclusion": "success",
+          "name": "Compile and execute native programs with bundled CPU emulators",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Build the published target path",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify published artifact contract",
+          "selected": true
+        }
+      ],
+      "job": 143038820178,
+      "log": {
+        "path": "logs/job-143038820178.log",
+        "sha256": "3b3506c35668eb4223d9edec408a1cb3427814c53ae74bf0af391a1062171f33",
+        "size": 30154
+      },
+      "name": "retro / msdos",
+      "run": 46758007333,
+      "workflow": "Brickwright CP-M and DOS",
+      "workflowBlob": "3aae29453117f6ec9f97939c6813541748551059",
+      "workflowFile": ".github/workflows/brickwright-retro.yml"
+    },
+    {
+      "commandSteps": [
+        {
+          "conclusion": "success",
+          "name": "Install the RV32 cross toolchain",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Compile and execute actual RV32IMAC programs",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Build the published RV32 target path",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify published artifact contract",
+          "selected": true
+        }
+      ],
+      "job": 143038780406,
+      "log": {
+        "path": "logs/job-143038780406.log",
+        "sha256": "171853986cee1f4c969172f0315158b9df6ce61884e095d3667c332995fded29",
+        "size": 38046
+      },
+      "name": "riscv32-console",
+      "run": 46758007485,
+      "workflow": "Brickwright RV32 console",
+      "workflowBlob": "7d6712ed83fb6e12c6216ffee540fad44977742d",
+      "workflowFile": ".github/workflows/brickwright-riscv.yml"
+    },
+    {
+      "commandSteps": [
+        {
+          "conclusion": "success",
+          "name": "Install the Cortex-M0+ compiler and pinned execution engine",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Compile and execute actual Cortex-M0+ SRAM programs",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Build the public RP2040 SRAM target path",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify published artifact contract",
+          "selected": true
+        }
+      ],
+      "job": 143038783485,
+      "log": {
+        "path": "logs/job-143038783485.log",
+        "sha256": "1e47c2f4af5c69b3a2d96699fb19de91ad39b875e0b73b78f8872c755e0f41ff",
+        "size": 36307
+      },
+      "name": "rp2040-sram",
+      "run": 46758007674,
+      "workflow": "Brickwright RP2040 SRAM",
+      "workflowBlob": "bb5598ca13de69b9e850a5e7ead2b7bdd1db66d2",
+      "workflowFile": ".github/workflows/brickwright-rp2040.yml"
+    },
+    {
+      "commandSteps": [],
+      "job": 143038794604,
+      "log": {
+        "path": "logs/job-143038794604.log",
+        "sha256": "65f18c3e3fffe373ba71862f2a66db23e1fac5aaa992d111358900ca244bd5e4",
+        "size": 11255
+      },
+      "name": "plan",
+      "run": 46758007336,
+      "workflow": "Brickwright target artifacts",
+      "workflowBlob": "95527fe9c1f7660916c8aee63e85555e6f9b2b9c",
+      "workflowFile": ".github/workflows/brickwright-targets.yml"
+    },
+    {
+      "commandSteps": [
+        {
+          "conclusion": "skipped",
+          "name": "Install AVR tools",
+          "selected": false
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Install Eater native compiler tools",
+          "selected": false
+        },
+        {
+          "conclusion": "success",
+          "name": "Build the published target path",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Execute host artifacts",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify published artifact contract",
+          "selected": true
+        }
+      ],
+      "job": 143062749369,
+      "log": {
+        "path": "logs/job-143062749369.log",
+        "sha256": "577b9d8fcba924d6764b3911b6f965e0d5ab52f446b887f3a8624eda39388d2e",
+        "size": 15242
+      },
+      "name": "artifact / cgen-host",
+      "run": 46758007336,
+      "workflow": "Brickwright target artifacts",
+      "workflowBlob": "95527fe9c1f7660916c8aee63e85555e6f9b2b9c",
+      "workflowFile": ".github/workflows/brickwright-targets.yml"
+    },
+    {
+      "commandSteps": [
+        {
+          "conclusion": "skipped",
+          "name": "Install AVR tools",
+          "selected": false
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Install Eater native compiler tools",
+          "selected": false
+        },
+        {
+          "conclusion": "success",
+          "name": "Build the published target path",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Execute host artifacts",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify published artifact contract",
+          "selected": true
+        }
+      ],
+      "job": 143062749422,
+      "log": {
+        "path": "logs/job-143062749422.log",
+        "sha256": "b50fedc6767d1dc6a35893fe71c3bf59da45e8b433b0fc162f417f791d747ef6",
+        "size": 15528
+      },
+      "name": "artifact / cgen-console",
+      "run": 46758007336,
+      "workflow": "Brickwright target artifacts",
+      "workflowBlob": "95527fe9c1f7660916c8aee63e85555e6f9b2b9c",
+      "workflowFile": ".github/workflows/brickwright-targets.yml"
+    },
+    {
+      "commandSteps": [
+        {
+          "conclusion": "success",
+          "name": "Install AVR tools",
+          "selected": true
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Install Eater native compiler tools",
+          "selected": false
+        },
+        {
+          "conclusion": "success",
+          "name": "Build the published target path",
+          "selected": true
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Execute host artifacts",
+          "selected": false
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify published artifact contract",
+          "selected": true
+        }
+      ],
+      "job": 143062749380,
+      "log": {
+        "path": "logs/job-143062749380.log",
+        "sha256": "13eeac094e2f26887e08f7c116c94c1dce2004746ba9ffd1d209199e27d54e2b",
+        "size": 21918
+      },
+      "name": "artifact / arduino-uno",
+      "run": 46758007336,
+      "workflow": "Brickwright target artifacts",
+      "workflowBlob": "95527fe9c1f7660916c8aee63e85555e6f9b2b9c",
+      "workflowFile": ".github/workflows/brickwright-targets.yml"
+    },
+    {
+      "commandSteps": [
+        {
+          "conclusion": "success",
+          "name": "Install AVR tools",
+          "selected": true
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Install Eater native compiler tools",
+          "selected": false
+        },
+        {
+          "conclusion": "success",
+          "name": "Build the published target path",
+          "selected": true
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Execute host artifacts",
+          "selected": false
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify published artifact contract",
+          "selected": true
+        }
+      ],
+      "job": 143062749463,
+      "log": {
+        "path": "logs/job-143062749463.log",
+        "sha256": "684a3aa976b3d31204a8b86f6bff0eb767a0b169b5ff550cc4058a7e51c0a46a",
+        "size": 21779
+      },
+      "name": "artifact / arduino-nano",
+      "run": 46758007336,
+      "workflow": "Brickwright target artifacts",
+      "workflowBlob": "95527fe9c1f7660916c8aee63e85555e6f9b2b9c",
+      "workflowFile": ".github/workflows/brickwright-targets.yml"
+    },
+    {
+      "commandSteps": [
+        {
+          "conclusion": "success",
+          "name": "Install AVR tools",
+          "selected": true
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Install Eater native compiler tools",
+          "selected": false
+        },
+        {
+          "conclusion": "success",
+          "name": "Build the published target path",
+          "selected": true
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Execute host artifacts",
+          "selected": false
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify published artifact contract",
+          "selected": true
+        }
+      ],
+      "job": 143062749376,
+      "log": {
+        "path": "logs/job-143062749376.log",
+        "sha256": "8c152a563e9be41d76267f65c6ddc9b92ccdc3d306188320a0c7c9e013a9721e",
+        "size": 21500
+      },
+      "name": "artifact / atmega168p",
+      "run": 46758007336,
+      "workflow": "Brickwright target artifacts",
+      "workflowBlob": "95527fe9c1f7660916c8aee63e85555e6f9b2b9c",
+      "workflowFile": ".github/workflows/brickwright-targets.yml"
+    },
+    {
+      "commandSteps": [
+        {
+          "conclusion": "skipped",
+          "name": "Install AVR tools",
+          "selected": false
+        },
+        {
+          "conclusion": "success",
+          "name": "Install Eater native compiler tools",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Build the published target path",
+          "selected": true
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Execute host artifacts",
+          "selected": false
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify published artifact contract",
+          "selected": true
+        }
+      ],
+      "job": 143062749437,
+      "log": {
+        "path": "logs/job-143062749437.log",
+        "sha256": "2e735654d0a4392607a98ed64cf57d81ef57696799ee53d28e40065a4ab99558",
+        "size": 26746
+      },
+      "name": "artifact / eater6502",
+      "run": 46758007336,
+      "workflow": "Brickwright target artifacts",
+      "workflowBlob": "95527fe9c1f7660916c8aee63e85555e6f9b2b9c",
+      "workflowFile": ".github/workflows/brickwright-targets.yml"
+    },
+    {
+      "commandSteps": [
+        {
+          "conclusion": "success",
+          "name": "Install AVR tools",
+          "selected": true
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Install Eater native compiler tools",
+          "selected": false
+        },
+        {
+          "conclusion": "success",
+          "name": "Build the published target path",
+          "selected": true
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Execute host artifacts",
+          "selected": false
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify published artifact contract",
+          "selected": true
+        }
+      ],
+      "job": 143062749497,
+      "log": {
+        "path": "logs/job-143062749497.log",
+        "sha256": "ee20971936ac8cb05c38b9cddab9027eea3ced0563d0a7705d32372b37ac67bf",
+        "size": 21945
+      },
+      "name": "artifact / arduino-mega",
+      "run": 46758007336,
+      "workflow": "Brickwright target artifacts",
+      "workflowBlob": "95527fe9c1f7660916c8aee63e85555e6f9b2b9c",
+      "workflowFile": ".github/workflows/brickwright-targets.yml"
+    },
+    {
+      "commandSteps": [
+        {
+          "conclusion": "success",
+          "name": "Install pinned Emscripten SDK",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Compile and execute actual WASI and Brickwright modules",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Build the published application target paths",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify published artifact contracts",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Run freshly compiled applications with the packaged portable host",
+          "selected": true
+        }
+      ],
+      "job": 143038780814,
+      "log": {
+        "path": "logs/job-143038780814.log",
+        "sha256": "6ee55ccc6228ad1331da95a5dae52384f4f57e7d1d9d15e69556d88be177d089",
+        "size": 34962
+      },
+      "name": "wasm32",
+      "run": 46758007460,
+      "workflow": "Brickwright WebAssembly",
+      "workflowBlob": "78d1080617ec8725004fe0d50a20d4303c815d8d",
+      "workflowFile": ".github/workflows/brickwright-wasm.yml"
+    },
+    {
+      "commandSteps": [
+        {
+          "conclusion": "success",
+          "name": "Install pinned Emscripten SDK",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Build browser and worker compiler modules",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Compile through WASM virtual filesystems and execute generated programs",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify published artifact contract",
+          "selected": true
+        }
+      ],
+      "job": 143038781186,
+      "log": {
+        "path": "logs/job-143038781186.log",
+        "sha256": "7e81e1db6e30fb6f5c3722b47fa939840d3d3b14bae92827f28b222cea0e1373",
+        "size": 29258
+      },
+      "name": "compiler-tools",
+      "run": 46758007460,
+      "workflow": "Brickwright WebAssembly",
+      "workflowBlob": "78d1080617ec8725004fe0d50a20d4303c815d8d",
+      "workflowFile": ".github/workflows/brickwright-wasm.yml"
+    },
+    {
+      "commandSteps": [
+        {
+          "conclusion": "success",
+          "name": "Compile and execute the Cowgol host bridge tests",
+          "selected": true
+        }
+      ],
+      "job": 143038784209,
+      "log": {
+        "path": "logs/job-143038784209.log",
+        "sha256": "ff1ae8d344f9fd97bcd5e73aac8a3e2af7365300a781c6d1eb37c7fd15f0d605",
+        "size": 30743
+      },
+      "name": "cgen-host",
+      "run": 46758007482,
+      "workflow": "Brickwright C bridge",
+      "workflowBlob": "fcc23811004ae203b2965955a49eb752461d2e45",
+      "workflowFile": ".github/workflows/brickwright.yml"
+    },
+    {
+      "commandSteps": [
+        {
+          "conclusion": "success",
+          "name": "Install the native 65C02 cross-compiler dependencies",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Compile and execute actual Eater ROMs",
+          "selected": true
+        }
+      ],
+      "job": 143038784152,
+      "log": {
+        "path": "logs/job-143038784152.log",
+        "sha256": "d9e756d7a1b0ce7955e6c52b18ec6aba7f0c5a1804165c210f5c4416ba3616a4",
+        "size": 37477
+      },
+      "name": "eater6502-rom",
+      "run": 46758007482,
+      "workflow": "Brickwright C bridge",
+      "workflowBlob": "fcc23811004ae203b2965955a49eb752461d2e45",
+      "workflowFile": ".github/workflows/brickwright.yml"
+    },
+    {
+      "commandSteps": [
+        {
+          "conclusion": "success",
+          "name": "Install AVR compiler and independent execution oracle",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Compile and execute actual Uno, Nano, Mega and ATmega168P programs",
+          "selected": true
+        }
+      ],
+      "job": 143038783486,
+      "log": {
+        "path": "logs/job-143038783486.log",
+        "sha256": "fbc6bb21f0d9d1e9db3f618327976ce2546cba404acfe5c1bca14dfb360b684e",
+        "size": 28925
+      },
+      "name": "avr-profiles",
+      "run": 46758007482,
+      "workflow": "Brickwright C bridge",
+      "workflowBlob": "fcc23811004ae203b2965955a49eb752461d2e45",
+      "workflowFile": ".github/workflows/brickwright.yml"
+    },
+    {
+      "commandSteps": [
+        {
+          "conclusion": "success",
+          "name": "apt update",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "add-apt-repository",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "apt",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "make",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify bootstrap publication",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify owned 8080 assembler",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify explicit owned native Z80 pilot",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify legacy console input",
+          "selected": true
+        }
+      ],
+      "job": 143038779898,
+      "log": {
+        "path": "logs/job-143038779898.log",
+        "sha256": "75db3ff0a0aad8f9bb7d4df01bcf4e7f74ac44950976f457c74bc809bdcbed9b",
+        "size": 1091299
+      },
+      "name": "build-linux",
+      "run": 46758007478,
+      "workflow": "C/C++ CI",
+      "workflowBlob": "e3c8dacfbd1c505fe3581687589614de623b216c",
+      "workflowFile": ".github/workflows/ccpp.yml"
+    },
+    {
+      "commandSteps": [
+        {
+          "conclusion": "success",
+          "name": "Install only core compiler prerequisites",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Build and execute with optional source directories absent",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify bootstrap publication failure preservation",
+          "selected": true
+        }
+      ],
+      "job": 143038779812,
+      "log": {
+        "path": "logs/job-143038779812.log",
+        "sha256": "fa935bcc3573f65a2188adb905e11d9cb0addc6f394416a048f5ba735e252516",
+        "size": 28762
+      },
+      "name": "isolated-core",
+      "run": 46758007466,
+      "workflow": "Cowgol isolated core and bootstrap",
+      "workflowBlob": "fe575a069364d34bf332711361c24288cbef062d",
+      "workflowFile": ".github/workflows/core-build.yml"
+    },
+    {
+      "commandSteps": [
+        {
+          "conclusion": "success",
+          "name": "Install selected CP/M, PDP-11 and DOS prerequisites",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Build selected images and explicitly execute their references",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Keep every native catalog toolchain declared",
+          "selected": true
+        }
+      ],
+      "job": 143038780666,
+      "log": {
+        "path": "logs/job-143038780666.log",
+        "sha256": "7ce9db6fab8044999af0dd5cea57a66779306eba4af0538f8fb322e6783a594c",
+        "size": 30515
+      },
+      "name": "selected-targets",
+      "run": 46758007466,
+      "workflow": "Cowgol isolated core and bootstrap",
+      "workflowBlob": "fe575a069364d34bf332711361c24288cbef062d",
+      "workflowFile": ".github/workflows/core-build.yml"
+    },
+    {
+      "commandSteps": [
+        {
+          "conclusion": "success",
+          "name": "Run independent native assembler checks",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify the shared C runtime with existing 8080 regressions",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Record actual host and compiler",
+          "selected": true
+        }
+      ],
+      "job": 143038801299,
+      "log": {
+        "path": "logs/job-143038801299.log",
+        "sha256": "1d0ea7babd24b251d5fdd16a67ede08612ad46155c09c2503c708698ca5ddf74",
+        "size": 34809
+      },
+      "name": "Native opcode and failure oracles / ubuntu-24.04",
+      "run": 46758007342,
+      "workflow": "Owned native Z80 assembler",
+      "workflowBlob": "8923bda6b0d575ac9395c5b83ada31d9d7b7fca3",
+      "workflowFile": ".github/workflows/cowasm-z80.yml"
+    },
+    {
+      "commandSteps": [
+        {
+          "conclusion": "success",
+          "name": "Run independent native assembler checks",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify the shared C runtime with existing 8080 regressions",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Record actual host and compiler",
+          "selected": true
+        }
+      ],
+      "job": 143038804885,
+      "log": {
+        "path": "logs/job-143038804885.log",
+        "sha256": "eb7e9ab5af3db0dad808c27733411b64f9a0c804e3c4ef31c91a1b711ce4536a",
+        "size": 34198
+      },
+      "name": "Native opcode and failure oracles / macos-15-intel",
+      "run": 46758007342,
+      "workflow": "Owned native Z80 assembler",
+      "workflowBlob": "8923bda6b0d575ac9395c5b83ada31d9d7b7fca3",
+      "workflowFile": ".github/workflows/cowasm-z80.yml"
+    },
+    {
+      "commandSteps": [
+        {
+          "conclusion": "success",
+          "name": "Install native tools and the pinned SDK",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Build the emulator and complete corresponding source package",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify native boundary behavior and output preservation",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Generate exact public reference cases and replay through WASM",
+          "selected": true
+        }
+      ],
+      "job": 143038795752,
+      "log": {
+        "path": "logs/job-143038795752.log",
+        "sha256": "482c84dc6e6ce24ac190d57aeeeae72a9daea4cfd629024cf1b9dd51e2500d3a",
+        "size": 66432
+      },
+      "name": "Fresh SDK build and native comparison",
+      "run": 46758008447,
+      "workflow": "CP/M WebAssembly reference emulator",
+      "workflowBlob": "979f4c08d4cb8dffd35b17d4fdc940c21d77d3ca",
+      "workflowFile": ".github/workflows/cpmemu-wasm.yml"
+    },
+    {
+      "commandSteps": [
+        {
+          "conclusion": "skipped",
+          "name": "Verify native file cache with the Darwin linker",
+          "selected": false
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify downloaded bytes and native reference replay",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Retain portable application host qualification",
+          "selected": true
+        }
+      ],
+      "job": 143063981895,
+      "log": {
+        "path": "logs/job-143063981895.log",
+        "sha256": "fc1255cbbdf38ca2a98eb449cf842610ba3ea6dae04cc1abe9b081d43182faa1",
+        "size": 57438
+      },
+      "name": "Node 22 / ubuntu-24.04",
+      "run": 46758008447,
+      "workflow": "CP/M WebAssembly reference emulator",
+      "workflowBlob": "979f4c08d4cb8dffd35b17d4fdc940c21d77d3ca",
+      "workflowFile": ".github/workflows/cpmemu-wasm.yml"
+    },
+    {
+      "commandSteps": [
+        {
+          "conclusion": "skipped",
+          "name": "Verify native file cache with the Darwin linker",
+          "selected": false
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify downloaded bytes and native reference replay",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Retain portable application host qualification",
+          "selected": true
+        }
+      ],
+      "job": 143063981884,
+      "log": {
+        "path": "logs/job-143063981884.log",
+        "sha256": "7c80100347e966aad9b50c17c4af7ca43344a8148354156eba045371912016f4",
+        "size": 56621
+      },
+      "name": "Node 22 / windows-latest",
+      "run": 46758008447,
+      "workflow": "CP/M WebAssembly reference emulator",
+      "workflowBlob": "979f4c08d4cb8dffd35b17d4fdc940c21d77d3ca",
+      "workflowFile": ".github/workflows/cpmemu-wasm.yml"
+    },
+    {
+      "commandSteps": [
+        {
+          "conclusion": "success",
+          "name": "Verify native file cache with the Darwin linker",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify downloaded bytes and native reference replay",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Retain portable application host qualification",
+          "selected": true
+        }
+      ],
+      "job": 143063981984,
+      "log": {
+        "path": "logs/job-143063981984.log",
+        "sha256": "eaf6bfad813f33956964715196da7efe8b746cd849fe68dbe97ddb992292ebf7",
+        "size": 59784
+      },
+      "name": "Node 22 / macos-15-intel",
+      "run": 46758008447,
+      "workflow": "CP/M WebAssembly reference emulator",
+      "workflowBlob": "979f4c08d4cb8dffd35b17d4fdc940c21d77d3ca",
+      "workflowFile": ".github/workflows/cpmemu-wasm.yml"
+    },
+    {
+      "commandSteps": [
+        {
+          "conclusion": "success",
+          "name": "Verify the transferred package and install pinned browsers",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Execute references, cancel an entered guest and recover",
+          "selected": true
+        }
+      ],
+      "job": 143063981826,
+      "log": {
+        "path": "logs/job-143063981826.log",
+        "sha256": "06d1fdda84169874721ca59cb50faae935025d66b96bbbde3976dc6e18980684",
+        "size": 49864
+      },
+      "name": "Page and worker / chromium",
+      "run": 46758008447,
+      "workflow": "CP/M WebAssembly reference emulator",
+      "workflowBlob": "979f4c08d4cb8dffd35b17d4fdc940c21d77d3ca",
+      "workflowFile": ".github/workflows/cpmemu-wasm.yml"
+    },
+    {
+      "commandSteps": [
+        {
+          "conclusion": "success",
+          "name": "Verify the transferred package and install pinned browsers",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Execute references, cancel an entered guest and recover",
+          "selected": true
+        }
+      ],
+      "job": 143063981955,
+      "log": {
+        "path": "logs/job-143063981955.log",
+        "sha256": "1fcecb2837e19c5cbbde9049bbeaf836275d76b82ea720acd83dc7174b5e2061",
+        "size": 63817
+      },
+      "name": "Page and worker / firefox",
+      "run": 46758008447,
+      "workflow": "CP/M WebAssembly reference emulator",
+      "workflowBlob": "979f4c08d4cb8dffd35b17d4fdc940c21d77d3ca",
+      "workflowFile": ".github/workflows/cpmemu-wasm.yml"
+    },
+    {
+      "commandSteps": [
+        {
+          "conclusion": "success",
+          "name": "Verify the transferred package and install pinned browsers",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Execute references, cancel an entered guest and recover",
+          "selected": true
+        }
+      ],
+      "job": 143063981834,
+      "log": {
+        "path": "logs/job-143063981834.log",
+        "sha256": "0d42e671f89b686a63785404ce417f5816fea055661fbb4484ab7b26c86c368b",
+        "size": 144158
+      },
+      "name": "Page and worker / webkit",
+      "run": 46758008447,
+      "workflow": "CP/M WebAssembly reference emulator",
+      "workflowBlob": "979f4c08d4cb8dffd35b17d4fdc940c21d77d3ca",
+      "workflowFile": ".github/workflows/cpmemu-wasm.yml"
+    },
+    {
+      "commandSteps": [
+        {
+          "conclusion": "success",
+          "name": "Install Linux generator prerequisites",
+          "selected": true
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Install macOS generator prerequisites",
+          "selected": false
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify GNU timeout for native execution tests",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Install the identical Emscripten release on both hosts",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Perturb generator ordering and verify compiler fixed point",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Independently regenerate and build two complete packages",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Record actual native tools and host identity",
+          "selected": true
+        }
+      ],
+      "job": 143038802042,
+      "log": {
+        "path": "logs/job-143038802042.log",
+        "sha256": "90c07daa0f2d54895291287faf5fdc8c8b4cfb26991c8398acabc7fde58ff265",
+        "size": 118958
+      },
+      "name": "Two original-source builds / ubuntu-24.04",
+      "run": 46758007943,
+      "workflow": "Original-source compiler reproducibility",
+      "workflowBlob": "bb6afffe89a480becf6ddf280b75df5e4265126b",
+      "workflowFile": ".github/workflows/source-reproducibility.yml"
+    },
+    {
+      "commandSteps": [
+        {
+          "conclusion": "skipped",
+          "name": "Install Linux generator prerequisites",
+          "selected": false
+        },
+        {
+          "conclusion": "success",
+          "name": "Install macOS generator prerequisites",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify GNU timeout for native execution tests",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Install the identical Emscripten release on both hosts",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Perturb generator ordering and verify compiler fixed point",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Independently regenerate and build two complete packages",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Record actual native tools and host identity",
+          "selected": true
+        }
+      ],
+      "job": 143038800384,
+      "log": {
+        "path": "logs/job-143038800384.log",
+        "sha256": "f54c8c18bba0103c684b37098e4d489bfcf2d441448f4b2279faf5fddcc06a67",
+        "size": 128281
+      },
+      "name": "Two original-source builds / macos-15-intel",
+      "run": 46758007943,
+      "workflow": "Original-source compiler reproducibility",
+      "workflowBlob": "bb6afffe89a480becf6ddf280b75df5e4265126b",
+      "workflowFile": ".github/workflows/source-reproducibility.yml"
+    },
+    {
+      "commandSteps": [
+        {
+          "conclusion": "success",
+          "name": "Require exact sources, runtime objects, payloads and archives",
+          "selected": true
+        }
+      ],
+      "job": 143082106217,
+      "log": {
+        "path": "logs/job-143082106217.log",
+        "sha256": "adc8bfb51c2681eb40e600d2d2fbfb8763a43ae0f38a511a7b1224fae4f3788c",
+        "size": 40783
+      },
+      "name": "Compare original-source Linux and macOS packages",
+      "run": 46758007943,
+      "workflow": "Original-source compiler reproducibility",
+      "workflowBlob": "bb6afffe89a480becf6ddf280b75df5e4265126b",
+      "workflowFile": ".github/workflows/source-reproducibility.yml"
+    },
+    {
+      "commandSteps": [
+        {
+          "conclusion": "success",
+          "name": "Install native tools and pinned Emscripten",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Build the native compiler stages and portable package",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Independently reconstruct every payload from the prepared sources",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Check host boundaries and publication failure preservation",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Build independent native references and execute freshly compiled COMs",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Qualify owned assembler layout and independent zmac parity",
+          "selected": true
+        }
+      ],
+      "job": 143038800743,
+      "log": {
+        "path": "logs/job-143038800743.log",
+        "sha256": "e931d59f5b96ead5ace4ee6e8473fb7a0ea1b5cc18bef69ae351bf2a0d8ff8e6",
+        "size": 117152
+      },
+      "name": "Fresh compiler build and native COM comparison",
+      "run": 46758007662,
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "workflowBlob": "28a387cc611128c1eaf54c7e13a6d165f0bbb065",
+      "workflowFile": ".github/workflows/wasm-cpm-board.yml"
+    },
+    {
+      "commandSteps": [
+        {
+          "conclusion": "success",
+          "name": "Preserve source bytes when verifying cross-platform hashes",
+          "selected": true
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Allow long source paths on Windows",
+          "selected": false
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify payloads and run actual portable compilation and boot",
+          "selected": true
+        }
+      ],
+      "job": 143067105330,
+      "log": {
+        "path": "logs/job-143067105330.log",
+        "sha256": "d7c94f954b3689ff6d96d63162e44e339151f7414c618bbec24fb0c8049a893e",
+        "size": 57148
+      },
+      "name": "Node 22 / ubuntu-24.04",
+      "run": 46758007662,
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "workflowBlob": "28a387cc611128c1eaf54c7e13a6d165f0bbb065",
+      "workflowFile": ".github/workflows/wasm-cpm-board.yml"
+    },
+    {
+      "commandSteps": [
+        {
+          "conclusion": "success",
+          "name": "Preserve source bytes when verifying cross-platform hashes",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Allow long source paths on Windows",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify payloads and run actual portable compilation and boot",
+          "selected": true
+        }
+      ],
+      "job": 143067105277,
+      "log": {
+        "path": "logs/job-143067105277.log",
+        "sha256": "d0918b41e8554f6bad45e0a047ea734e603237163a1870a17d85c576170425a8",
+        "size": 60721
+      },
+      "name": "Node 22 / windows-latest",
+      "run": 46758007662,
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "workflowBlob": "28a387cc611128c1eaf54c7e13a6d165f0bbb065",
+      "workflowFile": ".github/workflows/wasm-cpm-board.yml"
+    },
+    {
+      "commandSteps": [
+        {
+          "conclusion": "success",
+          "name": "Preserve source bytes when verifying cross-platform hashes",
+          "selected": true
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Allow long source paths on Windows",
+          "selected": false
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify payloads and run actual portable compilation and boot",
+          "selected": true
+        }
+      ],
+      "job": 143067105298,
+      "log": {
+        "path": "logs/job-143067105298.log",
+        "sha256": "756f870e795f0f32881ea23c63739b66f0bc290e49354bcf92cef57395d930a2",
+        "size": 60717
+      },
+      "name": "Node 22 / macos-15-intel",
+      "run": 46758007662,
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "workflowBlob": "28a387cc611128c1eaf54c7e13a6d165f0bbb065",
+      "workflowFile": ".github/workflows/wasm-cpm-board.yml"
+    },
+    {
+      "commandSteps": [
+        {
+          "conclusion": "success",
+          "name": "Verify package and install pinned browsers",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Compile and boot in pages and workers, cancel entered loop, recover",
+          "selected": true
+        }
+      ],
+      "job": 143067105288,
+      "log": {
+        "path": "logs/job-143067105288.log",
+        "sha256": "81c44750aff70ca736e48d999dd8b896852c363862920c03b49f4c3baa42cbc4",
+        "size": 58847
+      },
+      "name": "Browser page and worker / chromium",
+      "run": 46758007662,
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "workflowBlob": "28a387cc611128c1eaf54c7e13a6d165f0bbb065",
+      "workflowFile": ".github/workflows/wasm-cpm-board.yml"
+    },
+    {
+      "commandSteps": [
+        {
+          "conclusion": "success",
+          "name": "Verify package and install pinned browsers",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Compile and boot in pages and workers, cancel entered loop, recover",
+          "selected": true
+        }
+      ],
+      "job": 143067105284,
+      "log": {
+        "path": "logs/job-143067105284.log",
+        "sha256": "8852c41da86354a05b08614c5a8f44510b1b271d901c06466549cb74e4e1d3ef",
+        "size": 73889
+      },
+      "name": "Browser page and worker / firefox",
+      "run": 46758007662,
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "workflowBlob": "28a387cc611128c1eaf54c7e13a6d165f0bbb065",
+      "workflowFile": ".github/workflows/wasm-cpm-board.yml"
+    },
+    {
+      "commandSteps": [
+        {
+          "conclusion": "success",
+          "name": "Verify package and install pinned browsers",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Compile and boot in pages and workers, cancel entered loop, recover",
+          "selected": true
+        }
+      ],
+      "job": 143067105299,
+      "log": {
+        "path": "logs/job-143067105299.log",
+        "sha256": "04660fef904fd6455d55b69a0cc85840a29152a784fc55a3f8491b003865f9a9",
+        "size": 154767
+      },
+      "name": "Browser page and worker / webkit",
+      "run": 46758007662,
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "workflowBlob": "28a387cc611128c1eaf54c7e13a6d165f0bbb065",
+      "workflowFile": ".github/workflows/wasm-cpm-board.yml"
+    },
+    {
+      "commandSteps": [
+        {
+          "conclusion": "success",
+          "name": "Build verified external inputs without Lua",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Build the unchanged owned assembler",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify the harness failure and publication controls",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Compare reviewed legal encodings and explicit dialect limits",
+          "selected": true
+        }
+      ],
+      "job": 143038782338,
+      "log": {
+        "path": "logs/job-143038782338.log",
+        "sha256": "ecffb9d5c8eef6533fea16cc803c32e029122b6f20015af9637b0e0f61eaf5d3",
+        "size": 41120
+      },
+      "name": "SjASMPlus native Z80 oracle / ubuntu-24.04",
+      "run": 46758007728,
+      "workflow": "Optional native assembler oracles",
+      "workflowBlob": "5ffe29c48619cd5af232c6f6aca6701ad4352f0f",
+      "workflowFile": ".github/workflows/assembler-oracles.yml"
+    },
+    {
+      "commandSteps": [
+        {
+          "conclusion": "success",
+          "name": "Build verified external inputs without Lua",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Build the unchanged owned assembler",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify the harness failure and publication controls",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Compare reviewed legal encodings and explicit dialect limits",
+          "selected": true
+        }
+      ],
+      "job": 143038782396,
+      "log": {
+        "path": "logs/job-143038782396.log",
+        "sha256": "43d5e618c5732c9a7899c3d8b0799ff93c73ac6a0406a59f88fe83d3cee23679",
+        "size": 39593
+      },
+      "name": "SjASMPlus native Z80 oracle / macos-15-intel",
+      "run": 46758007728,
+      "workflow": "Optional native assembler oracles",
+      "workflowBlob": "5ffe29c48619cd5af232c6f6aca6701ad4352f0f",
+      "workflowFile": ".github/workflows/assembler-oracles.yml"
+    },
+    {
+      "commandSteps": [
+        {
+          "conclusion": "success",
+          "name": "Build verified external inputs directly with C99",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Build the unchanged owned assemblers",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify source, process, layout and publication controls",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Compare reviewed legal encodings and explicit dialect limits",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Inventory the retained public compiler emissions and BIOS",
+          "selected": true
+        }
+      ],
+      "job": 143038782341,
+      "log": {
+        "path": "logs/job-143038782341.log",
+        "sha256": "03228ef370746768b29ff0217b711eb6e3bc441fd68147341f9ce9dff186e16c",
+        "size": 60066
+      },
+      "name": "uz80as native 8080 and Z80 oracle / ubuntu-24.04",
+      "run": 46758007728,
+      "workflow": "Optional native assembler oracles",
+      "workflowBlob": "5ffe29c48619cd5af232c6f6aca6701ad4352f0f",
+      "workflowFile": ".github/workflows/assembler-oracles.yml"
+    },
+    {
+      "commandSteps": [
+        {
+          "conclusion": "success",
+          "name": "Build verified external inputs directly with C99",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Build the unchanged owned assemblers",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify source, process, layout and publication controls",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Compare reviewed legal encodings and explicit dialect limits",
+          "selected": true
+        },
+        {
+          "conclusion": "success",
+          "name": "Inventory the retained public compiler emissions and BIOS",
+          "selected": true
+        }
+      ],
+      "job": 143038782278,
+      "log": {
+        "path": "logs/job-143038782278.log",
+        "sha256": "782c476675bb00acf5f65bcc134f0ae0f0c97125aba2ffe089c419e9f2ea5ae4",
+        "size": 58450
+      },
+      "name": "uz80as native 8080 and Z80 oracle / macos-15-intel",
+      "run": 46758007728,
+      "workflow": "Optional native assembler oracles",
+      "workflowBlob": "5ffe29c48619cd5af232c6f6aca6701ad4352f0f",
+      "workflowFile": ".github/workflows/assembler-oracles.yml"
+    }
+  ],
+  "metadataScope": "Connector-normalized API results; each source checkout is additionally checked in full retained runner logs. All expected jobs and all applicable named command steps are successful; explicitly inapplicable platform steps remain skipped and no skipped job is counted.",
+  "passed": true,
+  "tree": "2de1d5fe278dcfb4fd41b7463dce557d263bad5d",
+  "workflowCount": 15
+}

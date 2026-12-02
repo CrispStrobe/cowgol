@@ -1,0 +1,478 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "make",
+        "NINJA=ninja -j2",
+        "bin/cowasm-for-z80-with-nncgen",
+        "bin/cowasm-for-8080-with-nncgen",
+        "bin/cowfe-for-16bit-with-nncgen",
+        "bin/cowbe-for-z80-with-ncgen",
+        "bin/cowbe-for-8080-with-ncgen",
+        "bin/cowlink-for-ncpmz-with-ncgen",
+        "bin/cowlink-for-ncpm-with-ncgen",
+        "bin/zmac",
+        "bin/cpmemu",
+        "rt/cpmz/+cowgolcoo",
+        "rt/cpm/+cowgolcoo"
+      ],
+      "environmentOverrides": {},
+      "environmentRemoved": [],
+      "exit": 0,
+      "log": {
+        "bytes": 3120,
+        "path": ".obj/a03-jr-relaxation/formal-34220949/native-build.log",
+        "sha256": "984fa24553e1d193a0acf41f3932508769a24e6799362d7f57d81e3725917b49"
+      },
+      "name": "native-build",
+      "passed": true,
+      "seconds": 4.95,
+      "sourceContentsStable": true,
+      "toolsAfterBuild": [
+        {
+          "bytes": 390552,
+          "path": "bin/cowasm-for-z80-with-nncgen",
+          "sha256": "23deb0e5f280f98c7b1644194eb36048fe4b6efc2eafcedcdd7e324a1861b032"
+        },
+        {
+          "bytes": 268536,
+          "path": "bin/cowasm-for-8080-with-nncgen",
+          "sha256": "a6710dbbf250a8b53f26c8e92a889a7ec14a4f4b1612fefa38179f325ee6061e"
+        },
+        {
+          "bytes": 685256,
+          "path": "bin/cowfe-for-16bit-with-nncgen",
+          "sha256": "4405b26102c483e72f9ee07d15ea22b1177196fb85870fee69ccd4a8f0c0726f"
+        },
+        {
+          "bytes": 580216,
+          "path": "bin/cowbe-for-z80-with-ncgen",
+          "sha256": "b40c3dd029bb5d88bfd22932f482e4756726cb55585f1634f5cdac439f9eb87e"
+        },
+        {
+          "bytes": 491408,
+          "path": "bin/cowbe-for-8080-with-ncgen",
+          "sha256": "78aad7f6ef23859b19889e05b53241abd53bc478044faafc92627edd120122b2"
+        },
+        {
+          "bytes": 178856,
+          "path": "bin/cowlink-for-ncpmz-with-ncgen",
+          "sha256": "97fc342842de9a7cbb7de99e1ff9e526ca04bced9c9d063f515bcaf8b48ac326"
+        },
+        {
+          "bytes": 178832,
+          "path": "bin/cowlink-for-ncpm-with-ncgen",
+          "sha256": "be416b2988cd0c772b5045a514a7a0684c022c73b324e097525cca026ca91c57"
+        },
+        {
+          "bytes": 320152,
+          "path": "bin/zmac",
+          "sha256": "71942d699c7cea8b538693c6217ad1bb8efa2ac840af9a5e33a5ace0a0310834"
+        },
+        {
+          "bytes": 1190952,
+          "path": "bin/cpmemu",
+          "sha256": "3bdf8c83a59fb4716a08723c6698b3753f882fdd1f120b59004c4a11e575a4a6"
+        }
+      ]
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tests/test_cowasmz80.py",
+        "-v"
+      ],
+      "assemblerSelection": "checked-in C bootstrap compiles current archz80.cow",
+      "environmentOverrides": {},
+      "environmentRemoved": [
+        "COWASMZ80"
+      ],
+      "exit": 0,
+      "log": {
+        "bytes": 8286,
+        "path": ".obj/a03-jr-relaxation/formal-34220949/z80-bootstrap-tests.log",
+        "sha256": "8c93bc584ff387713257ea1716138ca8caf643333d08dc7cf18c2a22532d4f99"
+      },
+      "name": "z80-bootstrap-tests",
+      "passed": true,
+      "seconds": 2.406,
+      "testCount": 57
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tests/test_cowasmz80.py",
+        "-v"
+      ],
+      "assemblerSelection": "/workspace/scratch/cdee15ec733b/cowgol-z80-relax-fix/bin/cowasm-for-z80-with-nncgen",
+      "environmentOverrides": {
+        "COWASMZ80": "/workspace/scratch/cdee15ec733b/cowgol-z80-relax-fix/bin/cowasm-for-z80-with-nncgen"
+      },
+      "environmentRemoved": [],
+      "exit": 0,
+      "log": {
+        "bytes": 8286,
+        "path": ".obj/a03-jr-relaxation/formal-34220949/z80-native-tests.log",
+        "sha256": "752cced623e60a9fda73432c2b3603b19f8d89f4353aca379ea6985d30b9d3b2"
+      },
+      "name": "z80-native-tests",
+      "passed": true,
+      "seconds": 1.562,
+      "testCount": 57
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tests/test_cowasm8080.py",
+        "-v"
+      ],
+      "assemblerSelection": "checked-in C bootstrap compiles current arch8080.cow",
+      "environmentOverrides": {},
+      "environmentRemoved": [
+        "COWASM8080"
+      ],
+      "exit": 0,
+      "log": {
+        "bytes": 4487,
+        "path": ".obj/a03-jr-relaxation/formal-34220949/8080-bootstrap-tests.log",
+        "sha256": "36ee96f0d8c36cf499017a6ff5ff2b43de112bf4629832421c3e38b67147a24f"
+      },
+      "name": "8080-bootstrap-tests",
+      "passed": true,
+      "seconds": 1.615,
+      "testCount": 33
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tests/test_cowasm8080.py",
+        "-v"
+      ],
+      "assemblerSelection": "/workspace/scratch/cdee15ec733b/cowgol-z80-relax-fix/bin/cowasm-for-8080-with-nncgen",
+      "environmentOverrides": {
+        "COWASM8080": "/workspace/scratch/cdee15ec733b/cowgol-z80-relax-fix/bin/cowasm-for-8080-with-nncgen"
+      },
+      "environmentRemoved": [],
+      "exit": 0,
+      "log": {
+        "bytes": 4487,
+        "path": ".obj/a03-jr-relaxation/formal-34220949/8080-native-tests.log",
+        "sha256": "13ab30ca59e08fdfac48df2c9d9b0c758a45b84ba088705d7eb80b2fffb1e665"
+      },
+      "name": "8080-native-tests",
+      "passed": true,
+      "seconds": 1.073,
+      "testCount": 33
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tests/cowasmz80/qualify.py",
+        "--no-build",
+        "--assembler",
+        "bin/cowasm-for-z80-with-nncgen",
+        "--output",
+        "/workspace/scratch/cdee15ec733b/cowgol-z80-relax-fix/.obj/a03-jr-relaxation/formal-34220949/native-qualification"
+      ],
+      "assemblerSelection": "/workspace/scratch/cdee15ec733b/cowgol-z80-relax-fix/bin/cowasm-for-z80-with-nncgen",
+      "environmentOverrides": {},
+      "environmentRemoved": [],
+      "exit": 0,
+      "log": {
+        "bytes": 1153,
+        "path": ".obj/a03-jr-relaxation/formal-34220949/native-qualification.log",
+        "sha256": "967f2faa7dab78f46dfdf7c37f5563e53429cfd062333b6e2547b3094aa51d54"
+      },
+      "name": "native-qualification",
+      "passed": true,
+      "receipt": {
+        "bytes": 774420,
+        "path": ".obj/a03-jr-relaxation/formal-34220949/native-qualification/receipt.json",
+        "sha256": "c72fce77654bde1f0c6066e56a448c4936ca63767e898dc8b3fcd3c5753d46be"
+      },
+      "seconds": 4.884,
+      "summary": {
+        "biosCases": 1,
+        "contexts": 3,
+        "executions": 98,
+        "extraAssemblies": 0,
+        "failed": 0,
+        "nativeFixtures": 46,
+        "passed": 50,
+        "skipped": 0
+      }
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tests/cowasmz80/qualify-hosted.py",
+        "--no-build",
+        "--assembler",
+        "bin/cowasm-for-z80-with-nncgen",
+        "--output",
+        "/workspace/scratch/cdee15ec733b/cowgol-z80-relax-fix/.obj/a03-jr-relaxation/formal-34220949/guest-host-qualification"
+      ],
+      "assemblerSelection": "/workspace/scratch/cdee15ec733b/cowgol-z80-relax-fix/bin/cowasm-for-z80-with-nncgen",
+      "environmentOverrides": {},
+      "environmentRemoved": [],
+      "exit": 0,
+      "log": {
+        "bytes": 186,
+        "path": ".obj/a03-jr-relaxation/formal-34220949/guest-host-qualification.log",
+        "sha256": "50af35ba21dfc32969ce188db0de9f1c465f6926c2010ca2a814d9d40f47a401"
+      },
+      "name": "guest-host-qualification",
+      "passed": true,
+      "receipt": {
+        "bytes": 85765,
+        "path": ".obj/a03-jr-relaxation/formal-34220949/guest-host-qualification/qualification.json",
+        "sha256": "7c9624e92eb0d8ded5455aa56605d43730d3d8e4512dbb563f24fe986643516b"
+      },
+      "seconds": 4.958,
+      "summary": {
+        "casesPassed": 14,
+        "hosts": 2,
+        "status": "passed"
+      }
+    }
+  ],
+  "finishedAt": "2026-12-01T17:17:57.108283+00:00",
+  "nativeBuild": {
+    "bytes": 2251,
+    "path": ".obj/a03-jr-relaxation/formal-34220949/native-build-receipt.json",
+    "sha256": "a6d8203da42d60906f17602ba17b876a15e43ed654d0680b47c0b058b374c0ea"
+  },
+  "passed": true,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "sourceEnd": {
+    "commit": "34220949bcf4663e4f2d5896eef47401520bf1ff",
+    "inputs": [
+      {
+        "bytes": 73495,
+        "path": "src/cowasm/archz80.cow",
+        "sha256": "08d91fcc16ea2be1d9809b5d3b823d1f70cad3ac56e807141a9f97721e69a4ce"
+      },
+      {
+        "bytes": 49779,
+        "path": "src/cowasm/arch8080.cow",
+        "sha256": "0c39e535007f64b71c193af100b391bc23bf4b63fe9ef92352f1de09dda34219"
+      },
+      {
+        "bytes": 42832,
+        "path": "tests/test_cowasmz80.py",
+        "sha256": "1d2a263d847f714175413027f493831a968b8d4a83deaa7e5c085278696c2522"
+      },
+      {
+        "bytes": 23474,
+        "path": "tests/test_cowasm8080.py",
+        "sha256": "be97c7b6440f04e56214bfcf7cdd7cf96ace38b53eef2a1fa0092c9e786059c5"
+      },
+      {
+        "bytes": 22956,
+        "path": "tests/cowasmz80/qualify.py",
+        "sha256": "facd5502304152dcb388f02b691af1e8b9ff25fa8260d533535a9bed5b153c7d"
+      },
+      {
+        "bytes": 26092,
+        "path": "tests/cowasmz80/qualify-hosted.py",
+        "sha256": "96ac2287d557e2b34ecba00dec936dfc9990077b1b5feb898240b63588d89ba8"
+      },
+      {
+        "bytes": 20809,
+        "path": "scripts/compile-retro.py",
+        "sha256": "2645927308b82dd6df01a4c8bf2e8552ebc3c3f085a1e32c5646bfcc875df032"
+      },
+      {
+        "bytes": 9132,
+        "path": "scripts/assemble-8080.py",
+        "sha256": "1e2842ec355beb42712ee821e5536e1baf1cfb06e49e6ca72afc3915f85d2d9e"
+      },
+      {
+        "bytes": 762,
+        "path": "scripts/assemble-z80.py",
+        "sha256": "2be4e0089d80c41388d3e1efbc07b4e73ffe95eb664f3b3ea9e5c7059499c04f"
+      },
+      {
+        "bytes": 28611,
+        "path": "rt/cpm-wasm/compiler-host.mjs",
+        "sha256": "14c251329844705240b58fbbfd0ca8beb8cb089cb40a2d838d86c93589b39182"
+      },
+      {
+        "bytes": 29764,
+        "path": "tests/cpm-wasm/qualification.mjs",
+        "sha256": "f7f1fe136d7ce300af5faae412aec0187db50080ced387cb7f717ec8db47f24b"
+      },
+      {
+        "bytes": 4109,
+        "path": "tests/cpm-wasm/cases.json",
+        "sha256": "758578568104352b3205c5a003ada6caf808e4c0565311590ecf587d6f6fafab"
+      }
+    ],
+    "status": "",
+    "tree": "7a2b4d3a30f21429ffa1f5dd38db7207c25442b4"
+  },
+  "sourceStable": true,
+  "sourceStart": {
+    "commit": "34220949bcf4663e4f2d5896eef47401520bf1ff",
+    "inputs": [
+      {
+        "bytes": 73495,
+        "path": "src/cowasm/archz80.cow",
+        "sha256": "08d91fcc16ea2be1d9809b5d3b823d1f70cad3ac56e807141a9f97721e69a4ce"
+      },
+      {
+        "bytes": 49779,
+        "path": "src/cowasm/arch8080.cow",
+        "sha256": "0c39e535007f64b71c193af100b391bc23bf4b63fe9ef92352f1de09dda34219"
+      },
+      {
+        "bytes": 42832,
+        "path": "tests/test_cowasmz80.py",
+        "sha256": "1d2a263d847f714175413027f493831a968b8d4a83deaa7e5c085278696c2522"
+      },
+      {
+        "bytes": 23474,
+        "path": "tests/test_cowasm8080.py",
+        "sha256": "be97c7b6440f04e56214bfcf7cdd7cf96ace38b53eef2a1fa0092c9e786059c5"
+      },
+      {
+        "bytes": 22956,
+        "path": "tests/cowasmz80/qualify.py",
+        "sha256": "facd5502304152dcb388f02b691af1e8b9ff25fa8260d533535a9bed5b153c7d"
+      },
+      {
+        "bytes": 26092,
+        "path": "tests/cowasmz80/qualify-hosted.py",
+        "sha256": "96ac2287d557e2b34ecba00dec936dfc9990077b1b5feb898240b63588d89ba8"
+      },
+      {
+        "bytes": 20809,
+        "path": "scripts/compile-retro.py",
+        "sha256": "2645927308b82dd6df01a4c8bf2e8552ebc3c3f085a1e32c5646bfcc875df032"
+      },
+      {
+        "bytes": 9132,
+        "path": "scripts/assemble-8080.py",
+        "sha256": "1e2842ec355beb42712ee821e5536e1baf1cfb06e49e6ca72afc3915f85d2d9e"
+      },
+      {
+        "bytes": 762,
+        "path": "scripts/assemble-z80.py",
+        "sha256": "2be4e0089d80c41388d3e1efbc07b4e73ffe95eb664f3b3ea9e5c7059499c04f"
+      },
+      {
+        "bytes": 28611,
+        "path": "rt/cpm-wasm/compiler-host.mjs",
+        "sha256": "14c251329844705240b58fbbfd0ca8beb8cb089cb40a2d838d86c93589b39182"
+      },
+      {
+        "bytes": 29764,
+        "path": "tests/cpm-wasm/qualification.mjs",
+        "sha256": "f7f1fe136d7ce300af5faae412aec0187db50080ced387cb7f717ec8db47f24b"
+      },
+      {
+        "bytes": 4109,
+        "path": "tests/cpm-wasm/cases.json",
+        "sha256": "758578568104352b3205c5a003ada6caf808e4c0565311590ecf587d6f6fafab"
+      }
+    ],
+    "status": "",
+    "tree": "7a2b4d3a30f21429ffa1f5dd38db7207c25442b4"
+  },
+  "startedAt": "2026-12-01T17:17:40.563226+00:00",
+  "toolsEnd": [
+    {
+      "bytes": 390552,
+      "path": "bin/cowasm-for-z80-with-nncgen",
+      "sha256": "23deb0e5f280f98c7b1644194eb36048fe4b6efc2eafcedcdd7e324a1861b032"
+    },
+    {
+      "bytes": 268536,
+      "path": "bin/cowasm-for-8080-with-nncgen",
+      "sha256": "a6710dbbf250a8b53f26c8e92a889a7ec14a4f4b1612fefa38179f325ee6061e"
+    },
+    {
+      "bytes": 685256,
+      "path": "bin/cowfe-for-16bit-with-nncgen",
+      "sha256": "4405b26102c483e72f9ee07d15ea22b1177196fb85870fee69ccd4a8f0c0726f"
+    },
+    {
+      "bytes": 580216,
+      "path": "bin/cowbe-for-z80-with-ncgen",
+      "sha256": "b40c3dd029bb5d88bfd22932f482e4756726cb55585f1634f5cdac439f9eb87e"
+    },
+    {
+      "bytes": 491408,
+      "path": "bin/cowbe-for-8080-with-ncgen",
+      "sha256": "78aad7f6ef23859b19889e05b53241abd53bc478044faafc92627edd120122b2"
+    },
+    {
+      "bytes": 178856,
+      "path": "bin/cowlink-for-ncpmz-with-ncgen",
+      "sha256": "97fc342842de9a7cbb7de99e1ff9e526ca04bced9c9d063f515bcaf8b48ac326"
+    },
+    {
+      "bytes": 178832,
+      "path": "bin/cowlink-for-ncpm-with-ncgen",
+      "sha256": "be416b2988cd0c772b5045a514a7a0684c022c73b324e097525cca026ca91c57"
+    },
+    {
+      "bytes": 320152,
+      "path": "bin/zmac",
+      "sha256": "71942d699c7cea8b538693c6217ad1bb8efa2ac840af9a5e33a5ace0a0310834"
+    },
+    {
+      "bytes": 1190952,
+      "path": "bin/cpmemu",
+      "sha256": "3bdf8c83a59fb4716a08723c6698b3753f882fdd1f120b59004c4a11e575a4a6"
+    }
+  ],
+  "toolsStable": true,
+  "toolsStart": [
+    {
+      "bytes": 390552,
+      "path": "bin/cowasm-for-z80-with-nncgen",
+      "sha256": "23deb0e5f280f98c7b1644194eb36048fe4b6efc2eafcedcdd7e324a1861b032"
+    },
+    {
+      "bytes": 268536,
+      "path": "bin/cowasm-for-8080-with-nncgen",
+      "sha256": "a6710dbbf250a8b53f26c8e92a889a7ec14a4f4b1612fefa38179f325ee6061e"
+    },
+    {
+      "bytes": 685256,
+      "path": "bin/cowfe-for-16bit-with-nncgen",
+      "sha256": "4405b26102c483e72f9ee07d15ea22b1177196fb85870fee69ccd4a8f0c0726f"
+    },
+    {
+      "bytes": 580216,
+      "path": "bin/cowbe-for-z80-with-ncgen",
+      "sha256": "b40c3dd029bb5d88bfd22932f482e4756726cb55585f1634f5cdac439f9eb87e"
+    },
+    {
+      "bytes": 491408,
+      "path": "bin/cowbe-for-8080-with-ncgen",
+      "sha256": "78aad7f6ef23859b19889e05b53241abd53bc478044faafc92627edd120122b2"
+    },
+    {
+      "bytes": 178856,
+      "path": "bin/cowlink-for-ncpmz-with-ncgen",
+      "sha256": "97fc342842de9a7cbb7de99e1ff9e526ca04bced9c9d063f515bcaf8b48ac326"
+    },
+    {
+      "bytes": 178832,
+      "path": "bin/cowlink-for-ncpm-with-ncgen",
+      "sha256": "be416b2988cd0c772b5045a514a7a0684c022c73b324e097525cca026ca91c57"
+    },
+    {
+      "bytes": 320152,
+      "path": "bin/zmac",
+      "sha256": "71942d699c7cea8b538693c6217ad1bb8efa2ac840af9a5e33a5ace0a0310834"
+    },
+    {
+      "bytes": 1190952,
+      "path": "bin/cpmemu",
+      "sha256": "3bdf8c83a59fb4716a08723c6698b3753f882fdd1f120b59004c4a11e575a4a6"
+    }
+  ]
+}

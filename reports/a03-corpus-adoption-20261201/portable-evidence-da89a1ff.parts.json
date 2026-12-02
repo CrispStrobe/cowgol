@@ -1,0 +1,23 @@
+{
+  "archive": "portable-evidence-da89a1ff.tar.xz",
+  "bytes": 18081812,
+  "sha256": "a3c8d56ea64b2da41039f092184b4dfc9054f570a7d55e7cf3880446d7c2ba10",
+  "parts": [
+    {
+      "path": "portable-evidence-da89a1ff.tar.xz.part01",
+      "bytes": 6291456,
+      "sha256": "135672002627f011a8b891b0b03e1ba89a24a14363617296626b23081b2e8775"
+    },
+    {
+      "path": "portable-evidence-da89a1ff.tar.xz.part02",
+      "bytes": 6291456,
+      "sha256": "2e20eb3dbd9d66fc377c4d18faf126e7a9af15c3e0eedd41835d991369e39d7a"
+    },
+    {
+      "path": "portable-evidence-da89a1ff.tar.xz.part03",
+      "bytes": 5498900,
+      "sha256": "1a6600559392aab3c5c364d8fdf4249d9b4214e539e3feeb31e5c552c06201a0"
+    }
+  ],
+  "reason": "Lossless transport-sized parts; join in this exact order and verify every part and complete archive before extraction."
+}

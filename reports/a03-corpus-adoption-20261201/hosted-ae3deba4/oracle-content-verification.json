@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-02T00:46:43.966145+00:00",
+  "passed": true,
+  "scope": "Available native oracle archive source, package, case, diagnostic and raw-byte verification; no new native executions",
+  "head": "ae3deba4648814b73a88e5cf06e1be4ff23711f7",
+  "producer": "f1baa2c68d310497e5bc3eb4c25d6cc82f22a84a",
+  "tree": "2de1d5fe278dcfb4fd41b7463dce557d263bad5d",
+  "oracles": [
+    {
+      "artifactId": 15551961128,
+      "name": "cowgol-sjasmplus-oracle-macos-15-intel",
+      "host": {
+        "architecture": "x86_64",
+        "python": "3.12.10",
+        "system": "Darwin"
+      },
+      "packagePin": "ccc7c1747cead633fe82ae9a0922254683e5bc90",
+      "pinnedSourceFiles": 45,
+      "packageClosureAndNoticesVerified": true,
+      "expectationCount": 67,
+      "summary": {
+        "cases": 67,
+        "characterizations": 4,
+        "passed": 67,
+        "strictByteComparisons": 52
+      },
+      "independentRawBytesStatusLayoutsAndCasesVerified": true,
+      "blockedOutputControlVerified": true,
+      "focusedTestMethods": 35,
+      "sourceCommit": "f1baa2c68d310497e5bc3eb4c25d6cc82f22a84a",
+      "tree": "2de1d5fe278dcfb4fd41b7463dce557d263bad5d"
+    },
+    {
+      "artifactId": 15551493952,
+      "name": "cowgol-sjasmplus-oracle-ubuntu-24.04",
+      "host": {
+        "architecture": "x86_64",
+        "python": "3.12.16",
+        "system": "Linux"
+      },
+      "packagePin": "ccc7c1747cead633fe82ae9a0922254683e5bc90",
+      "pinnedSourceFiles": 45,
+      "packageClosureAndNoticesVerified": true,
+      "expectationCount": 67,
+      "summary": {
+        "cases": 67,
+        "characterizations": 4,
+        "passed": 67,
+        "strictByteComparisons": 52
+      },
+      "independentRawBytesStatusLayoutsAndCasesVerified": true,
+      "blockedOutputControlVerified": true,
+      "focusedTestMethods": 35,
+      "sourceCommit": "f1baa2c68d310497e5bc3eb4c25d6cc82f22a84a",
+      "tree": "2de1d5fe278dcfb4fd41b7463dce557d263bad5d"
+    },
+    {
+      "artifactId": 15550359963,
+      "name": "cowgol-uz80as-oracle-macos-15-intel",
+      "host": {
+        "architecture": "x86_64",
+        "python": "3.12.10",
+        "system": "Darwin"
+      },
+      "packagePin": "e7a0567634d11ce5eb119eb3962f74429393ab80",
+      "pinnedSourceFiles": 43,
+      "packageClosureAndNoticesVerified": true,
+      "expectationCount": 87,
+      "summary": {
+        "cases": 87,
+        "characterizations": 12,
+        "passed": 87,
+        "sharedRejections": 13,
+        "strictByteComparisons": 61,
+        "unsupported": 1
+      },
+      "independentRawBytesStatusLayoutsAndCasesVerified": true,
+      "blockedOutputControlVerified": true,
+      "focusedTestMethods": 57,
+      "sourceCommit": "f1baa2c68d310497e5bc3eb4c25d6cc82f22a84a",
+      "tree": "2de1d5fe278dcfb4fd41b7463dce557d263bad5d",
+      "inventory": {
+        "ownedValidatedImages": 97,
+        "unchangedRejected": 97,
+        "bytes-equal": 69,
+        "generatedCowgolInputs": 96,
+        "ownedMatchesPackaged": 96,
+        "rejected": 28
+      },
+      "inventoryRawDirtyFlagPreserved": true,
+      "retainedCompilerProducer": "a56c9ee3f8900d46adbe5abdb56e2fb603242384"
+    },
+    {
+      "artifactId": 15550039788,
+      "name": "cowgol-uz80as-oracle-ubuntu-24.04",
+      "host": {
+        "architecture": "x86_64",
+        "python": "3.12.16",
+        "system": "Linux"
+      },
+      "packagePin": "e7a0567634d11ce5eb119eb3962f74429393ab80",
+      "pinnedSourceFiles": 43,
+      "packageClosureAndNoticesVerified": true,
+      "expectationCount": 87,
+      "summary": {
+        "cases": 87,
+        "characterizations": 12,
+        "passed": 87,
+        "sharedRejections": 13,
+        "strictByteComparisons": 61,
+        "unsupported": 1
+      },
+      "independentRawBytesStatusLayoutsAndCasesVerified": true,
+      "blockedOutputControlVerified": true,
+      "focusedTestMethods": 57,
+      "sourceCommit": "f1baa2c68d310497e5bc3eb4c25d6cc82f22a84a",
+      "tree": "2de1d5fe278dcfb4fd41b7463dce557d263bad5d",
+      "inventory": {
+        "ownedValidatedImages": 97,
+        "unchangedRejected": 97,
+        "bytes-equal": 69,
+        "generatedCowgolInputs": 96,
+        "ownedMatchesPackaged": 96,
+        "rejected": 28
+      },
+      "inventoryRawDirtyFlagPreserved": true,
+      "retainedCompilerProducer": "a56c9ee3f8900d46adbe5abdb56e2fb603242384"
+    }
+  ]
+}

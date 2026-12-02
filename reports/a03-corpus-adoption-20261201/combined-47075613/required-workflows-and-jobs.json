@@ -1,0 +1,505 @@
+{
+  "repository": "CrispStrobe/cowgol",
+  "pr": 39,
+  "headCommit": "470756139bd1f3fad17e35b04a77de06d9316695",
+  "sourceTree": "469eebc7ae467ce8dae448e7ba2f9a05da3855c2",
+  "syntheticMergeCommit": "f2b32b32aabaf8c381e7f300156dfe9b7cac2322",
+  "requiredWorkflowCount": 15,
+  "requiredActualJobs": 53,
+  "requiredLabels": [
+    "ci:compiler",
+    "ci:assembler-oracles"
+  ],
+  "countingPolicy": "Only actual completed successful jobs satisfy required entries. Skipped/cancelled jobs supply no qualification. The two existing plan jobs count as jobs, not compiler executions. Expected 49 unchanged compiler jobs plus 4 oracle jobs; this inventory is not a pass claim.",
+  "historicalMapSha256": "c1d23fc2770990a3c343aaa08683b8f7ee7794b4ee7f2982549256cac952d3dc",
+  "workflows": [
+    {
+      "name": "Brickwright 8051",
+      "file": ".github/workflows/brickwright-8051.yml",
+      "definitionBlob": "218083376a662beb3502c0ee862ebdd7e56e7614",
+      "identicalToHistoricalHead": true,
+      "requiredActualJobs": 1,
+      "jobs": [
+        {
+          "id": "stc89c52rc",
+          "name": "stc89c52rc",
+          "matrix": {}
+        }
+      ]
+    },
+    {
+      "name": "Brickwright embedded boards",
+      "file": ".github/workflows/brickwright-embedded.yml",
+      "definitionBlob": "c579c5b0353d8521a69f0a1ad48c13cf233945cd",
+      "identicalToHistoricalHead": true,
+      "requiredActualJobs": 8,
+      "jobs": [
+        {
+          "id": "plan",
+          "name": "plan",
+          "matrix": {}
+        },
+        {
+          "id": "build",
+          "name": "firmware / microbit-v2",
+          "matrix": {
+            "group": "embedded",
+            "target": "microbit-v2"
+          }
+        },
+        {
+          "id": "build",
+          "name": "firmware / esp8266",
+          "matrix": {
+            "group": "embedded",
+            "target": "esp8266"
+          }
+        },
+        {
+          "id": "build",
+          "name": "firmware / stm32",
+          "matrix": {
+            "group": "embedded",
+            "target": "stm32"
+          }
+        },
+        {
+          "id": "build",
+          "name": "firmware / pybadge",
+          "matrix": {
+            "group": "embedded",
+            "target": "pybadge"
+          }
+        },
+        {
+          "id": "build",
+          "name": "firmware / esp32",
+          "matrix": {
+            "group": "embedded",
+            "target": "esp32"
+          }
+        },
+        {
+          "id": "build",
+          "name": "firmware / esp32-c3",
+          "matrix": {
+            "group": "embedded",
+            "target": "esp32-c3"
+          }
+        },
+        {
+          "id": "build",
+          "name": "firmware / esp32-s3",
+          "matrix": {
+            "group": "embedded",
+            "target": "esp32-s3"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Brickwright CP-M and DOS",
+      "file": ".github/workflows/brickwright-retro.yml",
+      "definitionBlob": "3aae29453117f6ec9f97939c6813541748551059",
+      "identicalToHistoricalHead": true,
+      "requiredActualJobs": 3,
+      "jobs": [
+        {
+          "id": "native-retro",
+          "name": "retro / cpm8080",
+          "matrix": {
+            "target": "cpm8080"
+          }
+        },
+        {
+          "id": "native-retro",
+          "name": "retro / cpmz80",
+          "matrix": {
+            "target": "cpmz80"
+          }
+        },
+        {
+          "id": "native-retro",
+          "name": "retro / msdos",
+          "matrix": {
+            "target": "msdos"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Brickwright RV32 console",
+      "file": ".github/workflows/brickwright-riscv.yml",
+      "definitionBlob": "7d6712ed83fb6e12c6216ffee540fad44977742d",
+      "identicalToHistoricalHead": true,
+      "requiredActualJobs": 1,
+      "jobs": [
+        {
+          "id": "riscv32-console",
+          "name": "riscv32-console",
+          "matrix": {}
+        }
+      ]
+    },
+    {
+      "name": "Brickwright RP2040 SRAM",
+      "file": ".github/workflows/brickwright-rp2040.yml",
+      "definitionBlob": "bb5598ca13de69b9e850a5e7ead2b7bdd1db66d2",
+      "identicalToHistoricalHead": true,
+      "requiredActualJobs": 1,
+      "jobs": [
+        {
+          "id": "rp2040-sram",
+          "name": "rp2040-sram",
+          "matrix": {}
+        }
+      ]
+    },
+    {
+      "name": "Brickwright target artifacts",
+      "file": ".github/workflows/brickwright-targets.yml",
+      "definitionBlob": "95527fe9c1f7660916c8aee63e85555e6f9b2b9c",
+      "identicalToHistoricalHead": true,
+      "requiredActualJobs": 8,
+      "jobs": [
+        {
+          "id": "plan",
+          "name": "plan",
+          "matrix": {}
+        },
+        {
+          "id": "build",
+          "name": "artifact / cgen-host",
+          "matrix": {
+            "group": "host",
+            "target": "cgen-host"
+          }
+        },
+        {
+          "id": "build",
+          "name": "artifact / cgen-console",
+          "matrix": {
+            "group": "host",
+            "target": "cgen-console"
+          }
+        },
+        {
+          "id": "build",
+          "name": "artifact / arduino-uno",
+          "matrix": {
+            "group": "avr",
+            "target": "arduino-uno"
+          }
+        },
+        {
+          "id": "build",
+          "name": "artifact / arduino-nano",
+          "matrix": {
+            "group": "avr",
+            "target": "arduino-nano"
+          }
+        },
+        {
+          "id": "build",
+          "name": "artifact / atmega168p",
+          "matrix": {
+            "group": "avr",
+            "target": "atmega168p"
+          }
+        },
+        {
+          "id": "build",
+          "name": "artifact / eater6502",
+          "matrix": {
+            "group": "eater6502",
+            "target": "eater6502"
+          }
+        },
+        {
+          "id": "build",
+          "name": "artifact / arduino-mega",
+          "matrix": {
+            "group": "avr",
+            "target": "arduino-mega"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Brickwright WebAssembly",
+      "file": ".github/workflows/brickwright-wasm.yml",
+      "definitionBlob": "78d1080617ec8725004fe0d50a20d4303c815d8d",
+      "identicalToHistoricalHead": true,
+      "requiredActualJobs": 2,
+      "jobs": [
+        {
+          "id": "wasm32",
+          "name": "wasm32",
+          "matrix": {}
+        },
+        {
+          "id": "compiler-tools",
+          "name": "compiler-tools",
+          "matrix": {}
+        }
+      ]
+    },
+    {
+      "name": "Brickwright C bridge",
+      "file": ".github/workflows/brickwright.yml",
+      "definitionBlob": "fcc23811004ae203b2965955a49eb752461d2e45",
+      "identicalToHistoricalHead": true,
+      "requiredActualJobs": 3,
+      "jobs": [
+        {
+          "id": "cgen-host",
+          "name": "cgen-host",
+          "matrix": {}
+        },
+        {
+          "id": "eater6502-rom",
+          "name": "eater6502-rom",
+          "matrix": {}
+        },
+        {
+          "id": "avr-profiles",
+          "name": "avr-profiles",
+          "matrix": {}
+        }
+      ]
+    },
+    {
+      "name": "C/C++ CI",
+      "file": ".github/workflows/ccpp.yml",
+      "definitionBlob": "e3c8dacfbd1c505fe3581687589614de623b216c",
+      "identicalToHistoricalHead": true,
+      "requiredActualJobs": 1,
+      "jobs": [
+        {
+          "id": "build-linux",
+          "name": "build-linux",
+          "matrix": {}
+        }
+      ]
+    },
+    {
+      "name": "Cowgol isolated core and bootstrap",
+      "file": ".github/workflows/core-build.yml",
+      "definitionBlob": "fe575a069364d34bf332711361c24288cbef062d",
+      "identicalToHistoricalHead": true,
+      "requiredActualJobs": 2,
+      "jobs": [
+        {
+          "id": "isolated-core",
+          "name": "isolated-core",
+          "matrix": {}
+        },
+        {
+          "id": "selected-targets",
+          "name": "selected-targets",
+          "matrix": {}
+        }
+      ]
+    },
+    {
+      "name": "Owned native Z80 assembler",
+      "file": ".github/workflows/cowasm-z80.yml",
+      "definitionBlob": "8923bda6b0d575ac9395c5b83ada31d9d7b7fca3",
+      "identicalToHistoricalHead": true,
+      "requiredActualJobs": 2,
+      "jobs": [
+        {
+          "id": "native-opcodes",
+          "name": "Native opcode and failure oracles / ubuntu-24.04",
+          "matrix": {
+            "os": "ubuntu-24.04"
+          }
+        },
+        {
+          "id": "native-opcodes",
+          "name": "Native opcode and failure oracles / macos-15-intel",
+          "matrix": {
+            "os": "macos-15-intel"
+          }
+        }
+      ]
+    },
+    {
+      "name": "CP/M WebAssembly reference emulator",
+      "file": ".github/workflows/cpmemu-wasm.yml",
+      "definitionBlob": "979f4c08d4cb8dffd35b17d4fdc940c21d77d3ca",
+      "identicalToHistoricalHead": true,
+      "requiredActualJobs": 7,
+      "jobs": [
+        {
+          "id": "build",
+          "name": "Fresh SDK build and native comparison",
+          "matrix": {}
+        },
+        {
+          "id": "node",
+          "name": "Node 22 / ubuntu-24.04",
+          "matrix": {
+            "os": "ubuntu-24.04"
+          }
+        },
+        {
+          "id": "node",
+          "name": "Node 22 / windows-latest",
+          "matrix": {
+            "os": "windows-latest"
+          }
+        },
+        {
+          "id": "node",
+          "name": "Node 22 / macos-15-intel",
+          "matrix": {
+            "os": "macos-15-intel"
+          }
+        },
+        {
+          "id": "browser",
+          "name": "Page and worker / chromium",
+          "matrix": {
+            "browser": "chromium"
+          }
+        },
+        {
+          "id": "browser",
+          "name": "Page and worker / firefox",
+          "matrix": {
+            "browser": "firefox"
+          }
+        },
+        {
+          "id": "browser",
+          "name": "Page and worker / webkit",
+          "matrix": {
+            "browser": "webkit"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Original-source compiler reproducibility",
+      "file": ".github/workflows/source-reproducibility.yml",
+      "definitionBlob": "bb6afffe89a480becf6ddf280b75df5e4265126b",
+      "identicalToHistoricalHead": true,
+      "requiredActualJobs": 3,
+      "jobs": [
+        {
+          "id": "build",
+          "name": "Two original-source builds / ubuntu-24.04",
+          "matrix": {
+            "os": "ubuntu-24.04"
+          }
+        },
+        {
+          "id": "build",
+          "name": "Two original-source builds / macos-15-intel",
+          "matrix": {
+            "os": "macos-15-intel"
+          }
+        },
+        {
+          "id": "compare-hosts",
+          "name": "Compare original-source Linux and macOS packages",
+          "matrix": {}
+        }
+      ]
+    },
+    {
+      "name": "Cowgol CP/M WASM and bw-board",
+      "file": ".github/workflows/wasm-cpm-board.yml",
+      "definitionBlob": "28a387cc611128c1eaf54c7e13a6d165f0bbb065",
+      "identicalToHistoricalHead": true,
+      "requiredActualJobs": 7,
+      "jobs": [
+        {
+          "id": "build",
+          "name": "Fresh compiler build and native COM comparison",
+          "matrix": {}
+        },
+        {
+          "id": "node",
+          "name": "Node 22 / ubuntu-24.04",
+          "matrix": {
+            "os": "ubuntu-24.04"
+          }
+        },
+        {
+          "id": "node",
+          "name": "Node 22 / windows-latest",
+          "matrix": {
+            "os": "windows-latest"
+          }
+        },
+        {
+          "id": "node",
+          "name": "Node 22 / macos-15-intel",
+          "matrix": {
+            "os": "macos-15-intel"
+          }
+        },
+        {
+          "id": "browser",
+          "name": "Browser page and worker / chromium",
+          "matrix": {
+            "browser": "chromium"
+          }
+        },
+        {
+          "id": "browser",
+          "name": "Browser page and worker / firefox",
+          "matrix": {
+            "browser": "firefox"
+          }
+        },
+        {
+          "id": "browser",
+          "name": "Browser page and worker / webkit",
+          "matrix": {
+            "browser": "webkit"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Optional native assembler oracles",
+      "file": ".github/workflows/assembler-oracles.yml",
+      "definitionBlob": "5ffe29c48619cd5af232c6f6aca6701ad4352f0f",
+      "identicalToA04bParent": true,
+      "requiredActualJobs": 4,
+      "jobs": [
+        {
+          "id": "sjasmplus",
+          "name": "SjASMPlus native Z80 oracle / ubuntu-24.04",
+          "matrix": {
+            "os": "ubuntu-24.04"
+          }
+        },
+        {
+          "id": "sjasmplus",
+          "name": "SjASMPlus native Z80 oracle / macos-15-intel",
+          "matrix": {
+            "os": "macos-15-intel"
+          }
+        },
+        {
+          "id": "uz80as",
+          "name": "uz80as native 8080 and Z80 oracle / ubuntu-24.04",
+          "matrix": {
+            "os": "ubuntu-24.04"
+          }
+        },
+        {
+          "id": "uz80as",
+          "name": "uz80as native 8080 and Z80 oracle / macos-15-intel",
+          "matrix": {
+            "os": "macos-15-intel"
+          }
+        }
+      ]
+    }
+  ]
+}
