@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "a04b": {
+    "pr": 42,
+    "head": "b63d07e854d23d0114c4dcfaa9c353384c00f96d",
+    "hostedCheckout": "2cbd4a373f9c104dfdd1b62c55184088255b5c8c",
+    "tree": "e8b1e729c555fe6340587957afe4b22f52e0ed7a",
+    "merge": "645ac9ce3af0bae8f43b9419934068a6a8fd7302",
+    "mergeParents": [
+      "fac19bb8b3764a73710ee8bad70bc99a98dc995c",
+      "b63d07e854d23d0114c4dcfaa9c353384c00f96d"
+    ],
+    "requiredJobsPassed": 18
+  },
+  "a03": {
+    "pr": 39,
+    "head": "ae3deba4648814b73a88e5cf06e1be4ff23711f7",
+    "tree": "2de1d5fe278dcfb4fd41b7463dce557d263bad5d",
+    "merge": "91be4e4a028616d179f7ac47b755d733f5763c03",
+    "mergeParents": [
+      "645ac9ce3af0bae8f43b9419934068a6a8fd7302",
+      "ae3deba4648814b73a88e5cf06e1be4ff23711f7"
+    ],
+    "requiredJobsPassed": 53
+  },
+  "contentAuditArchive": {
+    "path": "content-audit.tar.gz",
+    "bytes": 368567,
+    "sha256": "6fa22655ea608606c8e547026e3373f94e2c95f499d81ee5b01408b315a95206"
+  },
+  "rawDownloadArchive": {
+    "stage": "download checkpoint; content verification pending",
+    "implementation": "b63d07e854d23d0114c4dcfaa9c353384c00f96d",
+    "artifactCount": 21,
+    "successfulActualJobs": 18,
+    "archive": "hosted-downloads.tar.gz",
+    "bytes": 11883481,
+    "sha256": "96c55e96cdb578fe1bb192f0ee782f9cdf57969fcd6c6a0e7dd0c1820e3dd726",
+    "capturedAt": "2026-12-02T00:43:32.453730+00:00",
+    "parts": [
+      {
+        "path": "hosted-downloads.tar.gz.part01",
+        "bytes": 4000000,
+        "sha256": "0b548b8b3b6ec1d1f027c5aaab0bcf7fd38867516a12ed2bf3bc0ab6f8998842"
+      },
+      {
+        "path": "hosted-downloads.tar.gz.part02",
+        "bytes": 4000000,
+        "sha256": "f8dbc173cd0a6c36b841fb23b48b4260ee4a99b66de73070d1a454f65fa88ee9"
+      },
+      {
+        "path": "hosted-downloads.tar.gz.part03",
+        "bytes": 3883481,
+        "sha256": "e57f1a111ed31ef7c39cb0cd88c906111f81242dc3ef1730cd4243c3e8128f95"
+      }
+    ]
+  }
+}

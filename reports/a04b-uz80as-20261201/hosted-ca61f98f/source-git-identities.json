@@ -1,0 +1,25 @@
+{
+  "capturedAt": "2026-12-01T21:51:33.308834+00:00",
+  "sourceObjects": [
+    {
+      "sha": "ca61f98fcfdfa96dd5ba9fea7e81f57c88462b31",
+      "tree": "86e7f9576de010641a24f98804ac97843423b76e",
+      "parents": [
+        "d397e9a55eb55f413cf50b084900da8ae9d78c2a"
+      ],
+      "rawCommit": "tree 86e7f9576de010641a24f98804ac97843423b76e\nparent d397e9a55eb55f413cf50b084900da8ae9d78c2a\nauthor CrispStrobe <154636388+CrispStrobe@users.noreply.github.com> 1796159315 +0100\ncommitter CrispStrobe <154636388+CrispStrobe@users.noreply.github.com> 1796159315 +0100\n\nfix(oracles): accept canonical temporary-directory aliases\n\nResolve the selected payload root before containment checks so macOS /var temporary directories do not reject valid assembler output. Retain payload symlink and escape checks, and cover both assembler paths with portable alias regressions.",
+      "objectHashVerified": true
+    },
+    {
+      "sha": "0c24fd95a3177aac13833c94726669ba3d831ecd",
+      "tree": "86e7f9576de010641a24f98804ac97843423b76e",
+      "parents": [
+        "fac19bb8b3764a73710ee8bad70bc99a98dc995c",
+        "ca61f98fcfdfa96dd5ba9fea7e81f57c88462b31"
+      ],
+      "rawCommit": "tree 86e7f9576de010641a24f98804ac97843423b76e\nparent fac19bb8b3764a73710ee8bad70bc99a98dc995c\nparent ca61f98fcfdfa96dd5ba9fea7e81f57c88462b31\nauthor CrispStrobe <154636388+CrispStrobe@users.noreply.github.com> 1796159325 +0000\ncommitter GitHub <noreply@github.com> 1796159325 +0000\ngpgsig -----BEGIN PGP SIGNATURE-----\n \n wsFcBAABCAAQBQJrDzddCRC1aQ7uu5UhlAAAo7UQAJDAuc+5Ns9sdm0eGrbsPRRT\n ME5+8g4EJbpekzcOEno7ICahk3vUqyA5HaYYgd7l5VVwO11xqu/GcmzmMa3KPOWM\n tHGkXzCrqRPswgCW4vS0q6XZGhOeae3V8OwvIdl42g+xI/PJfRyQGDKUshOGqISx\n SjGBnd8tahU2WYzbXd5W04LXtJcdSyI2to90Py3bW0e7oIrYoSJBPC0KrTrQeIcM\n YJxTYjnMgYOG/4v5qPXBAC091gM1q9rrUzq4uXN4FjMIV1MMyeSCydrDRslF/182\n sSgWaWH4wCudkJ+0TEe5zRykmqe+n69hvN9XmsrEo/S0xwmot/DJRp9zQKFPRSMo\n yDIq+JFHTsWqThv1u+btoM6ydwgglN9EzlbFweiRvZxJ5oU4pPyppOQifxfRr1am\n MRxPU4np3+KnclUxbJq25VXLltTHudxPjJQLkbZKEzR5mVK4OpuIigUtiXLdsiqh\n zHUvSc2NKxV7DFDTspJ05JyQkuBsDozeLP+aBjJvwMPu55Cd0irUCx/OuqVMBMOA\n HSRGb9AkJoL5XMPbG+wtO3AnAbwR5sQ/LkyxTwOqIMIKJd7GelqHvfD5qWY5RatF\n NmrQKAvbBRHZ8Vc3TKinE9rbrToiet6B2DoEU4NcuoMUq+B+s0kDjV27XDlYTdFT\n o9/uZSPZ1/X0OoaqQYaw\n =ehHS\n -----END PGP SIGNATURE-----\n \n\nMerge ca61f98fcfdfa96dd5ba9fea7e81f57c88462b31 into fac19bb8b3764a73710ee8bad70bc99a98dc995c\n",
+      "objectHashVerified": true
+    }
+  ],
+  "exactTreeIdentityVerified": true
+}

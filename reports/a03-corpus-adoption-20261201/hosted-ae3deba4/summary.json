@@ -1,0 +1,39 @@
+{
+  "head": "ae3deba4648814b73a88e5cf06e1be4ff23711f7",
+  "checkout": "f1baa2c68d310497e5bc3eb4c25d6cc82f22a84a",
+  "tree": "2de1d5fe278dcfb4fd41b7463dce557d263bad5d",
+  "passed": true,
+  "actualJobs": 53,
+  "workflows": 15,
+  "artifactZips": 55,
+  "artifactBytes": 26635551,
+  "artifactFiles": 11493,
+  "fullJobLogs": 53,
+  "jobLogBytes": 3790920,
+  "archive": {
+    "name": "hosted-ae3deba4-complete.tar.gz",
+    "size": 22352804,
+    "sha256": "39b0f2b33bb2c3c5af04bac58e9dee9b3a9b9986c682f693568c36962dde5d8e",
+    "regularMembers": 139
+  },
+  "parts": 6,
+  "integration": {
+    "verifiedAt": "2026-12-02T00:48:11.016705+00:00",
+    "pr": 39,
+    "prUrl": "https://github.com/CrispStrobe/cowgol/pull/39",
+    "merged": true,
+    "mergeCommit": "91be4e4a028616d179f7ac47b755d733f5763c03",
+    "parents": [
+      "645ac9ce3af0bae8f43b9419934068a6a8fd7302",
+      "ae3deba4648814b73a88e5cf06e1be4ff23711f7"
+    ],
+    "implementationHead": "ae3deba4648814b73a88e5cf06e1be4ff23711f7",
+    "qualifiedSyntheticCheckout": "f1baa2c68d310497e5bc3eb4c25d6cc82f22a84a",
+    "sourceTree": "2de1d5fe278dcfb4fd41b7463dce557d263bad5d",
+    "exactQualifiedTreePreserved": true,
+    "prBase": "main",
+    "pr42PrerequisiteMerge": "645ac9ce3af0bae8f43b9419934068a6a8fd7302",
+    "pr42QualifiedTree": "e8b1e729c555fe6340587957afe4b22f52e0ed7a",
+    "scope": "Independent Git-object and merged-PR metadata readback; documentation-only evidence qualification and later main/master states remain separate."
+  }
+}

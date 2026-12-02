@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-01T21:59:46.657740+00:00",
+  "passed": true,
+  "head": "ca61f98fcfdfa96dd5ba9fea7e81f57c88462b31",
+  "producer": "0c24fd95a3177aac13833c94726669ba3d831ecd",
+  "tree": "86e7f9576de010641a24f98804ac97843423b76e",
+  "receipts": [
+    {
+      "artifact": "cowgol-cpm-fresh-node-receipt",
+      "environment": "node",
+      "primaryContexts": 2,
+      "runsPerContext": 26,
+      "freshRecoveryExecutions": 1,
+      "packageAndReferenceBound": true,
+      "exactProgramAndNegativeControlCoverage": true,
+      "responsivenessCancellationAndRecoveryPassed": true
+    }
+  ],
+  "actualPrimaryContextExecutions": 52,
+  "freshRecoveryExecutions": 1,
+  "scope": "Available producing-job and downstream consumer receipts, checked against actual committed source and independent byte/layout/output expectations; no new executions"
+}

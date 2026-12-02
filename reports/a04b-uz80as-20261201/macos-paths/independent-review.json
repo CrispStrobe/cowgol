@@ -1,0 +1,107 @@
+{
+  "archive": {
+    "allIndexedHashesSizesModesVerified": true,
+    "allMembersReadBack": true,
+    "indexedMembers": 4912,
+    "regularMembers": 4913,
+    "sha256": "381e823bbf218defe99e653b7fbab430bbbc70699ce011add90a503609035a4c",
+    "size": 3968162,
+    "uniqueSafeRegularMembers": true
+  },
+  "implementation": {
+    "commit": "ca61f98fcfdfa96dd5ba9fea7e81f57c88462b31",
+    "tree": "86e7f9576de010641a24f98804ac97843423b76e"
+  },
+  "inventory": {
+    "bytes-equal": 69,
+    "generatedCowgolInputs": 96,
+    "ownedMatchesPackaged": 96,
+    "ownedValidatedImages": 97,
+    "rejected": 28,
+    "unchangedRejected": 97
+  },
+  "inventoryByCpu": {
+    "i8080": {
+      "bytes-equal": 44,
+      "rejected": 3
+    },
+    "z80": {
+      "bytes-equal": 25,
+      "rejected": 25
+    }
+  },
+  "limitations": [
+    "Fresh hosted macOS qualification is pending; Linux alias execution is not macOS qualification.",
+    "This review verifies archived evidence and exact sources; it does not rerun compiler or oracle workloads."
+  ],
+  "oracles": {
+    "sjasmplus": {
+      "additionalOriginalInputRejections": 11,
+      "blockedOutputControlVerified": true,
+      "caseInputsMatchCommittedFixtureGenerator": true,
+      "cases": 67,
+      "passed": 67,
+      "rawBytesStatusLayoutsAndReceiptsVerified": true,
+      "strictByteComparisons": 52
+    },
+    "uz80as": {
+      "additionalOriginalInputRejections": 0,
+      "blockedOutputControlVerified": true,
+      "caseInputsMatchCommittedFixtureGenerator": true,
+      "cases": 87,
+      "passed": 87,
+      "rawBytesStatusLayoutsAndReceiptsVerified": true,
+      "strictByteComparisons": 61
+    }
+  },
+  "packages": {
+    "sjasmplus": {
+      "executableModesPreserved": true,
+      "executableSha256": "697892997e2c17a62f5b214820d8d2d5ccfb4282fdd9e62ac89a67a0188a9032",
+      "payloads": 12,
+      "pin": "ccc7c1747cead633fe82ae9a0922254683e5bc90",
+      "pinnedSourceFiles": 45,
+      "validatedSourceClosureAndNotices": true
+    },
+    "uz80as": {
+      "executableModesPreserved": true,
+      "executableSha256": "3d3832de0aa632f85494757125317c402264949643b5b25f3c7aa90b34171d92",
+      "payloads": 9,
+      "pin": "e7a0567634d11ce5eb119eb3962f74429393ab80",
+      "pinnedSourceFiles": 43,
+      "validatedSourceClosureAndNotices": true
+    }
+  },
+  "passed": true,
+  "retainedCompilerPackage": {
+    "producer": "a56c9ee3f8900d46adbe5abdb56e2fb603242384",
+    "sha256": "25c8e0a26cb10b2b0b33d34337251bc88b9028c71c19108fc847b403a2af4ba4",
+    "verifiedPayloads": 31
+  },
+  "reviewedAtUtc": "2026-12-01T21:16:46.030948+00:00",
+  "schemaVersion": 1,
+  "scope": "Independent readback and source/result consistency review; no new compiler or guest executions",
+  "source": {
+    "changedSourceFilesMatched": [
+      "tests/assembler-oracles/qualify.py",
+      "tests/assembler-oracles/test_harness.py",
+      "tests/assembler-oracles/test_uz80as_harness.py"
+    ],
+    "inventoryRawDirtyFlagPreserved": true,
+    "note": "The raw inventory records dirty=true; verified source/input hashes match the saved commit. Empty trackedChanges does not relabel that raw receipt as clean.",
+    "oracleAndInventorySourceBindingsMatchCommit": true,
+    "packagingScriptIncluded": true,
+    "packagingScriptSha256": "382a30382ad87782b420104879606e5e6c90e9b89fe5e48c5fbd82805a52e432",
+    "priorHelperMatchesD397e9a5": true,
+    "repairDiffMatchesSavedCommits": true
+  },
+  "tests": {
+    "actualAliasTargetsVerified": true,
+    "aliasedTemporaryRootMethods": 91,
+    "allPassed": true,
+    "originalMacosErrors": 1,
+    "originalMacosFailures": 5,
+    "originalSharedPreFixErrors": 1,
+    "originalUz80asPreFixFailedAliasSubcases": 2
+  }
+}

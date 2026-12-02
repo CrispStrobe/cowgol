@@ -1,18 +1,29 @@
 # A03: owned Z80 corpus adoption
 
-Historical public head `d9ef558b` is now fully hosted-qualified: all 49 actual
+Public implementation [PR #39](https://github.com/CrispStrobe/cowgol/pull/39)
+is now integrated at `91be4e4a028616d179f7ac47b755d733f5763c03`, after
+all **53 required actual jobs in 15 workflows** passed and all **55 original
+artifact ZIPs** passed source-bound content and transport verification.
+The [completed current audit](hosted-ae3deba4/README.md) preserves all 53 full
+runner logs, the 11,493-file artifact inventory, offline verifiers and exact
+integration proof. The actual checkout producer is `f1baa2c68d310497e5bc3eb4c25d6cc82f22a84a`;
+its tree and the final merge tree both equal qualified head `ae3deba4`'s
+`2de1d5fe278dcfb4fd41b7463dce557d263bad5d` tree.
+
+Historical public head `d9ef558b` is also fully hosted-qualified: all 49 actual
 jobs passed and all 51 downloaded public archives passed independent transport,
 source, execution-receipt and catalog verification. The [completed hosted
 record](hosted-d9ef558b/README.md) preserves its actual producer `f5cdca4c` and
 exact tree `940e407d`, alongside the unchanged local results below.
 
-Current PR #39 head `ae3deba4648814b73a88e5cf06e1be4ff23711f7`
+Qualified PR #39 head `ae3deba4648814b73a88e5cf06e1be4ff23711f7`
 reconciles A03 with A04b repair `b63d07e854d23d0114c4dcfaa9c353384c00f96d`
 on tree `2de1d5fe278dcfb4fd41b7463dce557d263bad5d`. The merge preserves
 both parents and changes only the shared oracle runner and its regression.
-Its fresh 53 selected jobs across 15 workflows and artifact verification
-remain separate gates. This evidence branch remains based on main and does
-not incorporate the implementation branch. The private compiler pin remains
+The completed qualification above belongs to that combined tree. Prerequisite
+#42 integrated at `645ac9ce`; #39 was retargeted to main and its unchanged
+prospective tree verified before integration. This evidence branch now
+incorporates the integrated implementation history. The private compiler pin remains
 `34220949`; private evidence and integration retain their own gates.
 
 The preceding combined-source checkpoint at `47075613` / tree `469eebc7`
@@ -39,9 +50,10 @@ permission failures still propagate. A deterministic real-child/output
 regression reproduces the old error and covers all four outcomes; all 92
 builder, shared-runner, uz80as-runner and inventory methods pass locally.
 [Repair evidence in #43](https://github.com/CrispStrobe/cowgol/tree/work/a04b-qualification-20261201/reports/a04b-uz80as-20261201/macos-process-race)
-records those new local results separately. Fresh hosted qualification remains
-required for #42 `b63d07e8` / tree `e8b1e729` and #39 `ae3deba4` / tree
-`2de1d5fe`; earlier passes do not qualify either different tree.
+records those new local results separately. Fresh hosted qualification has now
+completed for #42 `b63d07e8` / tree `e8b1e729` (18 actual jobs) and #39
+`ae3deba4` / tree `2de1d5fe` (53 actual jobs). Both implementations integrated
+with their exact qualified trees; earlier passes retain their original scope.
 
 ## Scope and reconciliation
 
@@ -384,15 +396,14 @@ private source integration as a documentation-only change.
 
 ## Remaining gates and task scope
 
-This report remains an integration checkpoint. Historical public `d9ef558b`
-has all 49 jobs and its complete 51-archive audit verified. Private `848ca2b0`
-has 12 actual successful jobs in the fresh metadata audit; its final private
-artifact verification and integration are separate. Current combined public
-head `ae3deba4` / tree `2de1d5fe` requires 53 actual jobs, including the four optional native
-oracle jobs, plus its own artifact verification. Routine evidence-PR checks
-and exact-tree integration remain required. Queued, cancelled and skipped
-jobs do not establish qualification. This publication changes no main/master
-or private repository ref and contains no private fixture source.
+The current public implementation `ae3deba4` has completed all 53 actual hosted
+jobs, its complete 55-archive audit, and exact-tree integration at `91be4e4a`.
+Historical public `d9ef558b` retains its 49 jobs and 51-archive audit separately.
+Private `848ca2b0` has 12 actual successful jobs in the recorded metadata audit;
+its final private artifact verification and integration remain separate.
+Reconciled evidence PRs retain their own routine-check and exact-tree gates.
+Queued, cancelled and skipped jobs do not establish qualification. This public
+evidence contains no private fixture source.
 
 Full A03 retains separate application-worker/assets adoption, historical
 relocatable-object disposition and optional-reference distribution gates.

@@ -1,0 +1,196 @@
+name: Optional native assembler oracles
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+    paths:
+      - '.github/workflows/assembler-oracles.yml'
+      - 'scripts/build-sjasmplus-oracle.py'
+      - 'scripts/build-uz80as-oracle.py'
+      - 'scripts/compile.py'
+      - 'scripts/assemble-8080.py'
+      - 'bootstrap/**'
+      - 'src/cowasm/**'
+      - 'rt/**'
+      - 'tests/**'
+      - 'examples/**'
+      - 'tools/cpmemu/biosbdos.z80'
+      - 'reports/a03-z80-adoption-20261201/cowgol-cpm-wasm-tools.zip'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sjasmplus:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'ci:assembler-oracles')
+    name: SjASMPlus native Z80 oracle / ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Acquire the explicit external native oracle source
+        uses: actions/checkout@v4
+        with:
+          repository: z00m128/sjasmplus
+          ref: ccc7c1747cead633fe82ae9a0922254683e5bc90
+          path: .deps/sjasmplus-oracle
+          submodules: false
+          persist-credentials: false
+      - name: Build verified external inputs without Lua
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p .obj
+          python3 scripts/build-sjasmplus-oracle.py \
+            --source-root .deps/sjasmplus-oracle \
+            --output-dir .obj/sjasmplus-oracle \
+            --jobs 2 2>&1 | tee .obj/sjasmplus-build.log
+      - name: Build the unchanged owned assembler
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 scripts/compile.py src/cowasm/archz80.cow \
+            -o .obj/a04a-cowasmz80 2>&1 | tee .obj/owned-assembler-build.log
+      - name: Verify the harness failure and publication controls
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 tests/assembler-oracles/test_builder.py -v \
+            2>&1 | tee .obj/assembler-oracle-builder-tests.log
+          python3 tests/assembler-oracles/test_harness.py -v \
+            2>&1 | tee .obj/assembler-oracle-harness.log
+      - name: Compare reviewed legal encodings and explicit dialect limits
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 tests/assembler-oracles/qualify.py \
+            --sjasmplus-package .obj/sjasmplus-oracle \
+            --owned-assembler .obj/a04a-cowasmz80 \
+            --output-dir .obj/assembler-oracle-results \
+            2>&1 | tee .obj/assembler-oracle-qualification.log
+      - name: Preserve source-bound package, inputs and all actual results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cowgol-sjasmplus-oracle-${{ matrix.os }}
+          include-hidden-files: true
+          path: |
+            .obj/sjasmplus-oracle/**
+            .obj/assembler-oracle-results/**
+            .obj/.assembler-oracle-results-staging-*/**
+            .obj/sjasmplus-build.log
+            .obj/owned-assembler-build.log
+            .obj/assembler-oracle-harness.log
+            .obj/assembler-oracle-builder-tests.log
+            .obj/assembler-oracle-qualification.log
+          if-no-files-found: error
+
+  uz80as:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'ci:assembler-oracles')
+    name: uz80as native 8080 and Z80 oracle / ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Acquire the explicit external native oracle source
+        uses: actions/checkout@v4
+        with:
+          repository: jorgicor/uz80as
+          ref: e7a0567634d11ce5eb119eb3962f74429393ab80
+          path: .deps/uz80as-oracle
+          submodules: false
+          persist-credentials: false
+      - name: Build verified external inputs directly with C99
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p .obj
+          python3 scripts/build-uz80as-oracle.py \
+            --source-root .deps/uz80as-oracle \
+            --output-dir .obj/uz80as-oracle \
+            2>&1 | tee .obj/uz80as-build.log
+      - name: Build the unchanged owned assemblers
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 scripts/compile.py src/cowasm/arch8080.cow \
+            -o .obj/a04b-cowasm8080 2>&1 | tee .obj/a04b-owned-8080-build.log
+          python3 scripts/compile.py src/cowasm/archz80.cow \
+            -o .obj/a04b-cowasmz80 2>&1 | tee .obj/a04b-owned-z80-build.log
+      - name: Verify source, process, layout and publication controls
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 tests/assembler-oracles/test_uz80as_builder.py -v \
+            2>&1 | tee .obj/uz80as-builder-tests.log
+          python3 tests/assembler-oracles/test_uz80as_harness.py -v \
+            2>&1 | tee .obj/uz80as-harness-tests.log
+          python3 tests/assembler-oracles/test_uz80as_inventory.py -v \
+            2>&1 | tee .obj/uz80as-inventory-tests.log
+      - name: Compare reviewed legal encodings and explicit dialect limits
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 tests/assembler-oracles/qualify_uz80as.py \
+            --uz80as-package .obj/uz80as-oracle \
+            --owned-8080 .obj/a04b-cowasm8080 \
+            --owned-z80 .obj/a04b-cowasmz80 \
+            --output-dir .obj/uz80as-oracle-results \
+            2>&1 | tee .obj/uz80as-qualification.log
+      - name: Inventory the retained public compiler emissions and BIOS
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 tests/assembler-oracles/inventory_uz80as.py \
+            --package reports/a03-z80-adoption-20261201/cowgol-cpm-wasm-tools.zip \
+            --owned-8080 .obj/a04b-cowasm8080 \
+            --owned-z80 .obj/a04b-cowasmz80 \
+            --uz80as-package .obj/uz80as-oracle \
+            --extract-dir .obj/uz80as-retained-package \
+            --output-dir .obj/uz80as-public-inventory \
+            2>&1 | tee .obj/uz80as-public-inventory.log
+      - name: Preserve source-bound package, inputs and all actual results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cowgol-uz80as-oracle-${{ matrix.os }}
+          include-hidden-files: true
+          path: |
+            .obj/uz80as-oracle/**
+            .obj/uz80as-oracle-results/**
+            .obj/uz80as-public-inventory/**
+            .obj/.uz80as-public-inventory-staging-*/**
+            .obj/uz80as-public-inventory.log
+            .obj/.uz80as-oracle-results-staging-*/**
+            .obj/a04b-cowasm8080
+            .obj/a04b-cowasmz80
+            .obj/uz80as-build.log
+            .obj/a04b-owned-8080-build.log
+            .obj/a04b-owned-z80-build.log
+            .obj/uz80as-builder-tests.log
+            .obj/uz80as-harness-tests.log
+            .obj/uz80as-inventory-tests.log
+            .obj/uz80as-qualification.log
+          if-no-files-found: error

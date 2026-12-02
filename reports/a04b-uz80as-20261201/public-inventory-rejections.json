@@ -1,0 +1,623 @@
+{
+  "scope": "Examples from the first diagnostics only; categories may overlap and later diagnostics remain in the full archive.",
+  "cases": [
+    {
+      "id": "i8080-native-forwards",
+      "cpu": "i8080",
+      "examples": [
+        {
+          "line": 215,
+          "message": "label too long (f39_CallsDeclaredBeforeImplementation)",
+          "originalLine": 215,
+          "originalText": "f39_CallsDeclaredBeforeImplementation:"
+        },
+        {
+          "line": 218,
+          "message": "label too long (end_f39_CallsDeclaredBeforeImplementation)",
+          "originalLine": 218,
+          "originalText": "end_f39_CallsDeclaredBeforeImplementation:"
+        },
+        {
+          "line": 247,
+          "message": "label too long (f39_CallsDeclaredBeforeImplementation)",
+          "originalLine": 247,
+          "originalText": "\tcall f39_CallsDeclaredBeforeImplementation"
+        }
+      ]
+    },
+    {
+      "id": "i8080-native-recordinitialisers",
+      "cpu": "i8080",
+      "examples": [
+        {
+          "line": 325,
+          "message": "label too long (f41_test_arrays_of_records_s00aa)",
+          "originalLine": 325,
+          "originalText": "f41_test_arrays_of_records_s00aa:"
+        },
+        {
+          "line": 346,
+          "message": "label too long (f41_test_arrays_of_records_s00aa)",
+          "originalLine": 346,
+          "originalText": "\tlhld f41_test_arrays_of_records_s00aa"
+        },
+        {
+          "line": 360,
+          "message": "label too long (f41_test_arrays_of_records_s00aa)",
+          "originalLine": 360,
+          "originalText": "\tlda f41_test_arrays_of_records_s00aa+2"
+        }
+      ]
+    },
+    {
+      "id": "i8080-native-regcache",
+      "cpu": "i8080",
+      "examples": [
+        {
+          "line": 1632,
+          "message": "label too long (f67_cache_overlapping_unsigned_comparison)",
+          "originalLine": 1632,
+          "originalText": "f67_cache_overlapping_unsigned_comparison:"
+        },
+        {
+          "line": 1704,
+          "message": "label too long (end_f67_cache_overlapping_unsigned_comparison)",
+          "originalLine": 1704,
+          "originalText": "end_f67_cache_overlapping_unsigned_comparison:"
+        },
+        {
+          "line": 1713,
+          "message": "label too long (f68_cache_overlapping_signed_comparison)",
+          "originalLine": 1713,
+          "originalText": "f68_cache_overlapping_signed_comparison:"
+        }
+      ]
+    },
+    {
+      "id": "z80-native-addsub-8bit",
+      "cpu": "z80",
+      "examples": [
+        {
+          "line": 284,
+          "message": "unofficial syntax",
+          "originalLine": 284,
+          "originalText": "\tadd 2"
+        },
+        {
+          "line": 338,
+          "message": "unofficial syntax",
+          "originalLine": 338,
+          "originalText": "\tadd 254"
+        },
+        {
+          "line": 353,
+          "message": "unofficial syntax",
+          "originalLine": 353,
+          "originalText": "\tsub a,(hl)"
+        }
+      ]
+    },
+    {
+      "id": "z80-native-atoi",
+      "cpu": "z80",
+      "examples": [
+        {
+          "line": 109,
+          "message": "unofficial syntax",
+          "originalLine": 109,
+          "originalText": "\tadd 48"
+        },
+        {
+          "line": 115,
+          "message": "unofficial syntax",
+          "originalLine": 115,
+          "originalText": "\tadd 87"
+        },
+        {
+          "line": 188,
+          "message": "syntax error",
+          "originalLine": 188,
+          "originalText": "\tpush h"
+        }
+      ]
+    },
+    {
+      "id": "z80-native-arrayinitialisers",
+      "cpu": "z80",
+      "examples": [
+        {
+          "line": 81,
+          "message": "syntax error",
+          "originalLine": 81,
+          "originalText": "\tdword 1"
+        },
+        {
+          "line": 82,
+          "message": "syntax error",
+          "originalLine": 82,
+          "originalText": "\tdword 2"
+        },
+        {
+          "line": 83,
+          "message": "syntax error",
+          "originalLine": 83,
+          "originalText": "\tdword 3"
+        }
+      ]
+    },
+    {
+      "id": "z80-native-case",
+      "cpu": "z80",
+      "examples": [
+        {
+          "line": 376,
+          "message": "range of relative branch exceeded (136)",
+          "originalLine": 376,
+          "originalText": "\tjr c01_007f"
+        },
+        {
+          "line": 544,
+          "message": "range of relative branch exceeded (433)",
+          "originalLine": 544,
+          "originalText": "\tjr c01_008d"
+        },
+        {
+          "line": 550,
+          "message": "range of relative branch exceeded (422)",
+          "originalLine": 550,
+          "originalText": "\tjr c01_008d"
+        }
+      ]
+    },
+    {
+      "id": "z80-native-case-boundaries",
+      "cpu": "z80",
+      "examples": [
+        {
+          "line": 360,
+          "message": "syntax error",
+          "originalLine": 360,
+          "originalText": "\tdword 2147483648"
+        },
+        {
+          "line": 446,
+          "message": "syntax error",
+          "originalLine": 446,
+          "originalText": "\tdword 2147483648"
+        },
+        {
+          "line": 458,
+          "message": "syntax error",
+          "originalLine": 458,
+          "originalText": "\tpush h"
+        }
+      ]
+    },
+    {
+      "id": "z80-native-conditionals",
+      "cpu": "z80",
+      "examples": [
+        {
+          "line": 675,
+          "message": "syntax error",
+          "originalLine": 675,
+          "originalText": "\tpop b"
+        },
+        {
+          "line": 736,
+          "message": "syntax error",
+          "originalLine": 736,
+          "originalText": "\tpop b"
+        },
+        {
+          "line": 1236,
+          "message": "syntax error",
+          "originalLine": 1236,
+          "originalText": "\tpop b"
+        }
+      ]
+    },
+    {
+      "id": "z80-native-fileio",
+      "cpu": "z80",
+      "examples": [
+        {
+          "line": 109,
+          "message": "unofficial syntax",
+          "originalLine": 109,
+          "originalText": "\tadd 48"
+        },
+        {
+          "line": 115,
+          "message": "unofficial syntax",
+          "originalLine": 115,
+          "originalText": "\tadd 87"
+        },
+        {
+          "line": 188,
+          "message": "syntax error",
+          "originalLine": 188,
+          "originalText": "\tpush h"
+        }
+      ]
+    },
+    {
+      "id": "z80-native-folding",
+      "cpu": "z80",
+      "examples": [
+        {
+          "line": 109,
+          "message": "unofficial syntax",
+          "originalLine": 109,
+          "originalText": "\tadd 2"
+        },
+        {
+          "line": 121,
+          "message": "unofficial syntax",
+          "originalLine": 121,
+          "originalText": "\tadd 254"
+        },
+        {
+          "line": 664,
+          "message": "syntax error",
+          "originalLine": 664,
+          "originalText": "\tpop b"
+        }
+      ]
+    },
+    {
+      "id": "z80-native-forwards",
+      "cpu": "z80",
+      "examples": [
+        {
+          "line": 109,
+          "message": "unofficial syntax",
+          "originalLine": 109,
+          "originalText": "\tadd 48"
+        },
+        {
+          "line": 115,
+          "message": "unofficial syntax",
+          "originalLine": 115,
+          "originalText": "\tadd 87"
+        },
+        {
+          "line": 188,
+          "message": "syntax error",
+          "originalLine": 188,
+          "originalText": "\tpush h"
+        }
+      ]
+    },
+    {
+      "id": "z80-native-inputparams",
+      "cpu": "z80",
+      "examples": [
+        {
+          "line": 422,
+          "message": "syntax error",
+          "originalLine": 422,
+          "originalText": "\tpush h"
+        },
+        {
+          "line": 450,
+          "message": "syntax error",
+          "originalLine": 450,
+          "originalText": "\tpush h"
+        },
+        {
+          "line": 458,
+          "message": "syntax error",
+          "originalLine": 458,
+          "originalText": "\tpush b"
+        }
+      ]
+    },
+    {
+      "id": "z80-native-itoa",
+      "cpu": "z80",
+      "examples": [
+        {
+          "line": 101,
+          "message": "unofficial syntax",
+          "originalLine": 101,
+          "originalText": "\tadd 48"
+        },
+        {
+          "line": 107,
+          "message": "unofficial syntax",
+          "originalLine": 107,
+          "originalText": "\tadd 87"
+        },
+        {
+          "line": 243,
+          "message": "unofficial syntax",
+          "originalLine": 243,
+          "originalText": "\tsub a,(hl)"
+        }
+      ]
+    },
+    {
+      "id": "z80-native-logic-8bit",
+      "cpu": "z80",
+      "examples": [
+        {
+          "line": 108,
+          "message": "unofficial syntax",
+          "originalLine": 108,
+          "originalText": "\tor a,(hl)"
+        },
+        {
+          "line": 123,
+          "message": "unofficial syntax",
+          "originalLine": 123,
+          "originalText": "\tand a,(hl)"
+        },
+        {
+          "line": 138,
+          "message": "unofficial syntax",
+          "originalLine": 138,
+          "originalText": "\tand a,(hl)"
+        }
+      ]
+    },
+    {
+      "id": "z80-native-lvalues",
+      "cpu": "z80",
+      "examples": [
+        {
+          "line": 121,
+          "message": "syntax error",
+          "originalLine": 121,
+          "originalText": "\tdword 1"
+        },
+        {
+          "line": 122,
+          "message": "syntax error",
+          "originalLine": 122,
+          "originalText": "\tdword 2"
+        }
+      ]
+    },
+    {
+      "id": "z80-native-malloc",
+      "cpu": "z80",
+      "examples": [
+        {
+          "line": 284,
+          "message": "syntax error",
+          "originalLine": 284,
+          "originalText": "\tpush d"
+        },
+        {
+          "line": 325,
+          "message": "syntax error",
+          "originalLine": 325,
+          "originalText": "\tpush h"
+        }
+      ]
+    },
+    {
+      "id": "z80-native-mul-8bit-s",
+      "cpu": "z80",
+      "examples": [
+        {
+          "line": 211,
+          "message": "unofficial syntax",
+          "originalLine": 211,
+          "originalText": "    add a"
+        },
+        {
+          "line": 214,
+          "message": "unofficial syntax",
+          "originalLine": 214,
+          "originalText": "    add d"
+        }
+      ]
+    },
+    {
+      "id": "z80-native-mul-8bit-u",
+      "cpu": "z80",
+      "examples": [
+        {
+          "line": 198,
+          "message": "unofficial syntax",
+          "originalLine": 198,
+          "originalText": "    add a"
+        },
+        {
+          "line": 201,
+          "message": "unofficial syntax",
+          "originalLine": 201,
+          "originalText": "    add d"
+        }
+      ]
+    },
+    {
+      "id": "z80-native-nested-calls",
+      "cpu": "z80",
+      "examples": [
+        {
+          "line": 96,
+          "message": "syntax error",
+          "originalLine": 96,
+          "originalText": "\tpush h"
+        },
+        {
+          "line": 101,
+          "message": "syntax error",
+          "originalLine": 101,
+          "originalText": "\tpush b"
+        }
+      ]
+    },
+    {
+      "id": "z80-native-pointers",
+      "cpu": "z80",
+      "examples": [
+        {
+          "line": 94,
+          "message": "syntax error",
+          "originalLine": 94,
+          "originalText": "\tpush d"
+        }
+      ]
+    },
+    {
+      "id": "z80-native-recordinitialisers",
+      "cpu": "z80",
+      "examples": [
+        {
+          "line": 69,
+          "message": "syntax error",
+          "originalLine": 69,
+          "originalText": "\tdword 1"
+        },
+        {
+          "line": 332,
+          "message": "label too long (f32_test_arrays_of_records_s00aa)",
+          "originalLine": 332,
+          "originalText": "f32_test_arrays_of_records_s00aa:"
+        },
+        {
+          "line": 353,
+          "message": "label too long (f32_test_arrays_of_records_s00aa)",
+          "originalLine": 353,
+          "originalText": "\tld hl, (f32_test_arrays_of_records_s00aa)"
+        }
+      ]
+    },
+    {
+      "id": "z80-native-regcache",
+      "cpu": "z80",
+      "examples": [
+        {
+          "line": 113,
+          "message": "unofficial syntax",
+          "originalLine": 113,
+          "originalText": "\tsub a,(hl)"
+        },
+        {
+          "line": 134,
+          "message": "unofficial syntax",
+          "originalLine": 134,
+          "originalText": "\tor a,(hl)"
+        },
+        {
+          "line": 155,
+          "message": "unofficial syntax",
+          "originalLine": 155,
+          "originalText": "\txor a,(hl)"
+        }
+      ]
+    },
+    {
+      "id": "z80-native-shifts-32bit",
+      "cpu": "z80",
+      "examples": [
+        {
+          "line": 101,
+          "message": "unofficial syntax",
+          "originalLine": 101,
+          "originalText": "\tadd 48"
+        },
+        {
+          "line": 107,
+          "message": "unofficial syntax",
+          "originalLine": 107,
+          "originalText": "\tadd 87"
+        },
+        {
+          "line": 180,
+          "message": "syntax error",
+          "originalLine": 180,
+          "originalText": "\tpush h"
+        }
+      ]
+    },
+    {
+      "id": "z80-native-shifts-8bit",
+      "cpu": "z80",
+      "examples": [
+        {
+          "line": 415,
+          "message": "unofficial syntax",
+          "originalLine": 415,
+          "originalText": "    add a"
+        }
+      ]
+    },
+    {
+      "id": "z80-inline-indexed-long",
+      "cpu": "z80",
+      "examples": [
+        {
+          "line": 109,
+          "message": "unofficial syntax",
+          "originalLine": 109,
+          "originalText": "\tadd 48"
+        },
+        {
+          "line": 115,
+          "message": "unofficial syntax",
+          "originalLine": 115,
+          "originalText": "\tadd 87"
+        },
+        {
+          "line": 188,
+          "message": "syntax error",
+          "originalLine": 188,
+          "originalText": "\tpush h"
+        }
+      ]
+    },
+    {
+      "id": "z80-inline-unsigned-dword",
+      "cpu": "z80",
+      "examples": [
+        {
+          "line": 48,
+          "message": "unofficial syntax",
+          "originalLine": 48,
+          "originalText": "\tadd 48"
+        },
+        {
+          "line": 53,
+          "message": "unofficial syntax",
+          "originalLine": 53,
+          "originalText": "\tadd 87"
+        },
+        {
+          "line": 110,
+          "message": "syntax error",
+          "originalLine": 110,
+          "originalText": "\tdword 0"
+        }
+      ]
+    },
+    {
+      "id": "z80-bios",
+      "cpu": "z80",
+      "examples": [
+        {
+          "line": 1,
+          "message": "invalid decimal constant",
+          "originalLine": 1,
+          "originalText": "\torg 0xff00 ; FBASE"
+        },
+        {
+          "line": 4,
+          "message": "syntax error",
+          "originalLine": 4,
+          "originalText": "\tout (0xff), a"
+        },
+        {
+          "line": 32,
+          "message": "syntax error",
+          "originalLine": 32,
+          "originalText": "\tld a, 0xc3 ; jp"
+        }
+      ]
+    }
+  ]
+}

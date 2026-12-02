@@ -1,0 +1,35 @@
+{
+  "currentStatusIsAFrozenSnapshot": true,
+  "observedAt": "2026-12-01 22:19:30 UTC",
+  "pullRequests": {
+    "39": {
+      "createdActualJobs": 26,
+      "excludedSkippedPlaceholders": 0,
+      "expectedActualJobs": 53,
+      "failed": 0,
+      "head": "ae3deba4648814b73a88e5cf06e1be4ff23711f7",
+      "passed": 0,
+      "qualifiedForIntegration": false,
+      "queued": 26,
+      "running": 0,
+      "tree": "2de1d5fe278dcfb4fd41b7463dce557d263bad5d",
+      "uncreatedRequiredJobs": 27,
+      "workflowCount": 15
+    },
+    "42": {
+      "createdActualJobs": 11,
+      "excludedSkippedPlaceholders": 2,
+      "expectedActualJobs": 18,
+      "failed": 0,
+      "head": "b63d07e854d23d0114c4dcfaa9c353384c00f96d",
+      "passed": 0,
+      "qualifiedForIntegration": false,
+      "queued": 11,
+      "running": 0,
+      "tree": "e8b1e729c555fe6340587957afe4b22f52e0ed7a",
+      "uncreatedRequiredJobs": 7,
+      "workflowCount": 6
+    }
+  },
+  "scope": "Fresh #42/#39 gates only; unrelated #44 records remain in the original raw snapshot."
+}

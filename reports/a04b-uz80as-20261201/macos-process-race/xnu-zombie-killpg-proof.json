@@ -1,0 +1,23 @@
+{
+  "source_repository": "apple-oss-distributions/xnu",
+  "commit": "f6217f891ac0bb64f3d375211650a4c1ff8ca1ea",
+  "release": "xnu-12377.1.9",
+  "path": "bsd/kern/kern_sig.c",
+  "blob_sha1": "93d9d7c614763d99b3b55e26af6db2030e4c79fc",
+  "source_url": "https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/kern/kern_sig.c#L1707-L1718",
+  "excerpts": [
+    {
+      "line": 1714,
+      "code": "return !(p->p_flag & P_SYSTEM) && p->p_stat != SZOMB;"
+    },
+    {
+      "line": 1718,
+      "code": "error = (karg.nfound > 0 ? 0 : (posix ? EPERM : ESRCH));"
+    }
+  ],
+  "interpretation": "The process-group iteration excludes zombie members, and an existing group with no signallable member yields EPERM under the POSIX path. This supports an exited-child race as a plausible explanation for the observed macOS killpg PermissionError; it is not a trace proving the exact kernel state or XNU release on that runner.",
+  "repair_review": "The repair reaps only an already-exited direct child after EPERM, probes the process group with signal 0, and suppresses the initial EPERM only for ESRCH. Live child, existing group, and persistent probe denial propagate. No second delivered signal is sent to a potentially reused process-group identifier.",
+  "source_size_bytes": 94169,
+  "source_sha256": "343742eb42c5b584c529d348f9772ce03ffedd3be9d986badd60692459b6acdf",
+  "blob_sha1_independently_recomputed": true
+}

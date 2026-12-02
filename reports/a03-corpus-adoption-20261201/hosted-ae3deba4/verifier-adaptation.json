@@ -1,0 +1,25 @@
+{
+  "historicalSource": "d9ef558b9abb77557f994a3faf4fefb52564ff0f",
+  "currentSource": "ae3deba4648814b73a88e5cf06e1be4ff23711f7",
+  "oldSourceInputs": 814,
+  "currentSourceInputs": 829,
+  "addedInputs": [
+    "scripts/build-sjasmplus-oracle.py",
+    "scripts/build-uz80as-oracle.py",
+    "tests/assembler-oracles/inventory-generate-uz80as.mjs",
+    "tests/assembler-oracles/inventory-generate.mjs",
+    "tests/assembler-oracles/inventory.py",
+    "tests/assembler-oracles/inventory_uz80as.py",
+    "tests/assembler-oracles/qualify.py",
+    "tests/assembler-oracles/qualify_uz80as.py",
+    "tests/assembler-oracles/test_builder.py",
+    "tests/assembler-oracles/test_harness.py",
+    "tests/assembler-oracles/test_uz80as_builder.py",
+    "tests/assembler-oracles/test_uz80as_harness.py",
+    "tests/assembler-oracles/test_uz80as_inventory.py",
+    "tests/assembler-oracles/uz80as_cases.py",
+    "tests/assembler-oracles/z80_cases.py"
+  ],
+  "removedInputs": [],
+  "reason": "Original-source package closure includes tracked scripts; A04a/A04b add 15. Adapted verifier requires exact source_names from selected clean source and hashes every file, in addition to the current count. No producer or artifact bytes changed."
+}

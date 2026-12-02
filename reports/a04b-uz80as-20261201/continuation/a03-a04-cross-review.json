@@ -1,0 +1,56 @@
+{
+  "scope": "Local compatibility cross-check of A03 PR #39 with integrated A04a and original A04b; no hosted or inventory-fix qualification",
+  "createdAt": "2026-12-01T20:02:51.297822+00:00",
+  "source": {
+    "commit": "389cddaf50515be41bc110a2c5e19b3ae85b40c9",
+    "tree": "3e0451d4a9c1b9da457fb5aa89f44fbcb141b253",
+    "trackedChanges": "",
+    "inputs": {
+      "a03": "d9ef558b9abb77557f994a3faf4fefb52564ff0f",
+      "integratedA04a": "fac19bb8b3764a73710ee8bad70bc99a98dc995c",
+      "originalA04b": "e7819c75222d32002da795350b43319e6ff92612"
+    },
+    "reconstruction": "local-review-source.bundle contains the two local merge commits and tree objects; its prerequisite commits remain on the existing public branches",
+    "ownedBuildSource": "d9ef558b9abb77557f994a3faf4fefb52564ff0f",
+    "identicalOwnedBuildInputs": [
+      "bootstrap",
+      "rt/cgen",
+      "src",
+      "scripts/compile.py"
+    ]
+  },
+  "results": {
+    "sjasmplus": {
+      "summary": {
+        "cases": 67,
+        "characterizations": 4,
+        "passed": 67,
+        "strictByteComparisons": 52
+      },
+      "passed": true,
+      "writeFailureControlPassed": true,
+      "receiptSha256": "506bccbe89970037607e3535173fd89c999412e76aeee0ea36bb8a6ab3862809"
+    },
+    "uz80as": {
+      "summary": {
+        "cases": 87,
+        "characterizations": 12,
+        "passed": 87,
+        "sharedRejections": 13,
+        "strictByteComparisons": 61,
+        "unsupported": 1
+      },
+      "passed": true,
+      "writeFailureControlPassed": true,
+      "receiptSha256": "83ad00c98295441da3b61b20d9a43047bcb452e6bca4860acb63ce4aa475b8b1"
+    }
+  },
+  "exclusions": [
+    "No remote A03 ref or PR was modified",
+    "No 49-job hosted rerun was triggered",
+    "Does not include later A04b inventory repairs",
+    "Native local x86_64 Linux only",
+    "No final main or master integration qualification"
+  ],
+  "review": "No conflicts in merging A03 with either current main or original A04b. No concrete additional implementation blocker found in bounded review of stable-layout JR promotion, ASSERT signed/unsigned identity and canonical reference-tail handling."
+}

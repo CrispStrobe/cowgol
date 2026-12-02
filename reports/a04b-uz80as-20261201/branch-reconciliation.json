@@ -1,0 +1,615 @@
+{
+  "schemaVersion": 1,
+  "refInventoryObservedAtUtc": "2026-12-01 19:09:39 UTC",
+  "refCount": 111,
+  "scope": "Complete current remote head catalog at the recorded time, plus active PR reconciliation; not a claim that every historical branch was semantically requalified.",
+  "startingMainAndMaster": "d371255e5611e4ab4b0c34a2023e4f4f9d296740",
+  "integratedMainAndMaster": "b9fa553cca271897ae490cf933adf677ad5ad939",
+  "a04a": {
+    "implementationPr": 40,
+    "qualifiedHead": "c82bb3edb4f0501a738ad34c23b6eaf1b3e5534d",
+    "qualifiedTree": "a6225c12778a1322bfb8bb2fc6bacb43a61278cf",
+    "merge": "b9fa553cca271897ae490cf933adf677ad5ad939",
+    "completedSuccessfulJobs": 16,
+    "evidencePr": 41,
+    "evidenceHead": "d639240da41fd30d2809440645780901a7b2c123",
+    "evidenceRoutineJobs": "queued at last observed snapshot; evidence remains unmerged"
+  },
+  "activePrs": [
+    {
+      "number": 42,
+      "title": "A04b: add a pinned optional uz80as 8080 and Z80 oracle",
+      "head": "e7819c75222d32002da795350b43319e6ff92612",
+      "headRef": "work/a04b-uz80as-oracle-20261201",
+      "base": "main",
+      "draft": true
+    },
+    {
+      "number": 41,
+      "title": "Record A04a native oracle qualification and source inventory",
+      "head": "d639240da41fd30d2809440645780901a7b2c123",
+      "headRef": "work/a04a-sjasmplus-evidence-20261201",
+      "base": "main",
+      "draft": false
+    },
+    {
+      "number": 39,
+      "title": "A03: preserve corpus compatibility and converge Z80 branch layout",
+      "head": "d9ef558b9abb77557f994a3faf4fefb52564ff0f",
+      "headRef": "work/a03-z80-corpus-compat-20261201",
+      "base": "main",
+      "draft": false
+    },
+    {
+      "number": 38,
+      "title": "Record A03 corpus adoption and qualification",
+      "head": "833daa81ab1d3e28ecd11414a2cf9b495604a17c",
+      "headRef": "work/a03-corpus-adoption-20261201",
+      "base": "main",
+      "draft": true
+    }
+  ],
+  "branches": [
+    {
+      "name": "ab",
+      "sha": "d9ea745d3deca4d75266c6a8d47801afa1fb23db",
+      "protected": false
+    },
+    {
+      "name": "ab2",
+      "sha": "02401af0678af5ee0cf984fe4dc203a27da688d9",
+      "protected": false
+    },
+    {
+      "name": "ac1082",
+      "sha": "98c405683f5245681c4877f9767693390077fbd4",
+      "protected": false
+    },
+    {
+      "name": "arrayinitialisers",
+      "sha": "9d0abe2758ad77cec89bb7bfc13a8e1967533071",
+      "protected": false
+    },
+    {
+      "name": "basic",
+      "sha": "637ae304b1914202891462b06e6f9cb3f493b006",
+      "protected": false
+    },
+    {
+      "name": "bazel",
+      "sha": "942394e4258e7e0c3eab51ad32eac69691463106",
+      "protected": false
+    },
+    {
+      "name": "bbcdemo",
+      "sha": "4b17ae306db41e028690962bddd2df7771704fea",
+      "protected": false
+    },
+    {
+      "name": "bootstrap",
+      "sha": "9034137d86d121c1cbac1470bd252dd8941df5e6",
+      "protected": false
+    },
+    {
+      "name": "c64",
+      "sha": "e4173843e7a4a91e501f945b0c11e3d9612f4664",
+      "protected": false
+    },
+    {
+      "name": "cgen",
+      "sha": "468f092bf5b8acfd6eb8e01045e3d601891d4447",
+      "protected": false
+    },
+    {
+      "name": "ci",
+      "sha": "6e761782cf982d4e1774c13002d86e94151e56f5",
+      "protected": false
+    },
+    {
+      "name": "ci-scoped-qualification-20261129",
+      "sha": "414b56f85322fd58e9236bb7b39253a71c33b715",
+      "protected": false
+    },
+    {
+      "name": "classes",
+      "sha": "ad86c21c75a1efbfd6bc2530478fd42538183143",
+      "protected": false
+    },
+    {
+      "name": "cleanup",
+      "sha": "f44456b85334f1bed46c4c1db8272c3046203ac1",
+      "protected": false
+    },
+    {
+      "name": "cowcom",
+      "sha": "ee2693a2ae68fbc348f220580fe22474052fa5c7",
+      "protected": false
+    },
+    {
+      "name": "cowlink",
+      "sha": "e28ad94daebe15d1d57340b738249ea57190207e",
+      "protected": false
+    },
+    {
+      "name": "default/master",
+      "sha": "f4d4d25a857997de5ba25933c67fd215f5584361",
+      "protected": false
+    },
+    {
+      "name": "docs",
+      "sha": "fc5489201b8093f5684a8e1563e99c1d4a9094fb",
+      "protected": false
+    },
+    {
+      "name": "docs-qualification-policy-20261129",
+      "sha": "7df8eb6b1e0380f0671d514ca3760671ecc35983",
+      "protected": false
+    },
+    {
+      "name": "dos",
+      "sha": "f5df362672fadb11af06622231162b1995f08fef",
+      "protected": false
+    },
+    {
+      "name": "failed-adding-negative-constants",
+      "sha": "9893ec3bb013d4529efbc1e2daa8b149db6c3209",
+      "protected": false
+    },
+    {
+      "name": "failed-z80-negation",
+      "sha": "f1f5acef6005bf4fbd0d05806cdc5b78487e3cf0",
+      "protected": false
+    },
+    {
+      "name": "feat/branch-audit-20261128",
+      "sha": "542bc664e21644a204de9739c9ee613b6b8ed44d",
+      "protected": false
+    },
+    {
+      "name": "feat/brickwright-doc-integration-20261128",
+      "sha": "e061b47cdcc8c1fecba4eb77d0fa0746e2436a44",
+      "protected": false
+    },
+    {
+      "name": "feat/brickwright-expansion-20261128",
+      "sha": "e061b47cdcc8c1fecba4eb77d0fa0746e2436a44",
+      "protected": false
+    },
+    {
+      "name": "feat/brickwright-mega-20261128",
+      "sha": "128edb6781e192636181f0b739d8de3acba430e4",
+      "protected": false
+    },
+    {
+      "name": "feat/brickwright-readme-20261128",
+      "sha": "79d70d60b6ad9a85be997fa7fb1ffcf5c7cb1688",
+      "protected": false
+    },
+    {
+      "name": "feat/brickwright-retro-20261128",
+      "sha": "dd233f626efb253fe0a94447b6324f631035049e",
+      "protected": false
+    },
+    {
+      "name": "feat/brickwright-riscv-20261128",
+      "sha": "e3924f5b7cc8350d0efcf69a8fc475bf98b547fe",
+      "protected": false
+    },
+    {
+      "name": "feat/brickwright-rp2040-20261128",
+      "sha": "6dafa2762493913552fdc7ff735132d29903c2a0",
+      "protected": false
+    },
+    {
+      "name": "feat/brickwright-targets-20261128",
+      "sha": "c6b41f5eef7bc7671acbe4ed0efac974ff573ab2",
+      "protected": false
+    },
+    {
+      "name": "feat/brickwright-wasm-20261128",
+      "sha": "c07f8748efc95563ebb7790f5d3560be24a5df19",
+      "protected": false
+    },
+    {
+      "name": "feat/cowgol-integration-20261128",
+      "sha": "89b13e71030f929b40f82018a19b5b3386650342",
+      "protected": false
+    },
+    {
+      "name": "feat/embedded-8051-20261128",
+      "sha": "8af67b35130dbad79eafee3aa16b15ac9b41941a",
+      "protected": false
+    },
+    {
+      "name": "feat/embedded-ci-20261128",
+      "sha": "282283605352c811906df5bbe2ef6cf078a7e12e",
+      "protected": false
+    },
+    {
+      "name": "feat/embedded-main-integration-20261128",
+      "sha": "9019811385f4ffc6ff2c610d80a3d28f31b1be4d",
+      "protected": false
+    },
+    {
+      "name": "feat/embedded-sdk-20261128",
+      "sha": "4d2d0cac879229c75d76a6ccc125f766c2e96f74",
+      "protected": false
+    },
+    {
+      "name": "feat/embedded-targets-20261128",
+      "sha": "5bdf2f97e3b838817a43ad9b0aa43d492accb55a",
+      "protected": false
+    },
+    {
+      "name": "feat/final-readme-20261128",
+      "sha": "b5dbdac68b70e5fb665a9eff8ad65e3bd8c550a8",
+      "protected": false
+    },
+    {
+      "name": "fix/all-target-platforms-20261129",
+      "sha": "c81bdfaf8bbda8375fb2d26f38a73713034971c9",
+      "protected": false
+    },
+    {
+      "name": "fix/corpus-gaps-20261128",
+      "sha": "cc9927ded7c15f3648864b988c0abc923f8757d0",
+      "protected": false
+    },
+    {
+      "name": "fix/corpus-integration-20261128",
+      "sha": "16e12c86bbb8dffdbaca1f24ff0684a6a18a6d90",
+      "protected": false
+    },
+    {
+      "name": "fix/corpus-runtime-coverage-20261129",
+      "sha": "ee2399b0ad7f5b4562621f4078f0483cee5835e5",
+      "protected": false
+    },
+    {
+      "name": "fix/zmac-diagnostics-20261129",
+      "sha": "caaeb00c2a94850f6cf7d061089fdb9cbeb6a48c",
+      "protected": false
+    },
+    {
+      "name": "h6303",
+      "sha": "490f70c91f656323ccbc34e7303b473787064ce7",
+      "protected": false
+    },
+    {
+      "name": "i80",
+      "sha": "e4ac2b44b4d880fcc7f051daef89ebea840859cc",
+      "protected": false
+    },
+    {
+      "name": "iburg",
+      "sha": "8e3d7f1896bd1f0872beb2de76e195b79b978fd7",
+      "protected": false
+    },
+    {
+      "name": "integration/brickwright-compiler-20261130",
+      "sha": "79fae512b5c81133bad9243e3e72d100e1135bbf",
+      "protected": false
+    },
+    {
+      "name": "jumptables",
+      "sha": "4ea30548a30046abd44bb3294df23eed7b885e0e",
+      "protected": false
+    },
+    {
+      "name": "lemon",
+      "sha": "fc6612a1169826f6f4c123bbf4b4c352e7daf1c8",
+      "protected": false
+    },
+    {
+      "name": "m6502i",
+      "sha": "a1b8770622be89fca89d1280eb0b112c3eadb781",
+      "protected": false
+    },
+    {
+      "name": "m6502",
+      "sha": "1da750373720a0f1c246e9e16bd897cc0bfcfff8",
+      "protected": false
+    },
+    {
+      "name": "m68000",
+      "sha": "6aec0ce695cd3609544365b7cc0d75a7a99cd7a3",
+      "protected": false
+    },
+    {
+      "name": "main",
+      "sha": "b9fa553cca271897ae490cf933adf677ad5ad939",
+      "protected": false
+    },
+    {
+      "name": "master",
+      "sha": "b9fa553cca271897ae490cf933adf677ad5ad939",
+      "protected": false
+    },
+    {
+      "name": "miniyacc",
+      "sha": "677bfcc41d3d7bc7611887d4ee022e4105396d89",
+      "protected": false
+    },
+    {
+      "name": "multiarch",
+      "sha": "dcd009d10b5898c0a921fea27cf7168fe291fce1",
+      "protected": false
+    },
+    {
+      "name": "newgen",
+      "sha": "d6027f46063ef49462c78b26afc411040498cab8",
+      "protected": false
+    },
+    {
+      "name": "newparser",
+      "sha": "84970ebe0ba58fcb12abc78e3907801a8b149890",
+      "protected": false
+    },
+    {
+      "name": "nopromotion",
+      "sha": "bdb36792facdc30ef1add9535ecdbf8fafb6aad4",
+      "protected": false
+    },
+    {
+      "name": "oldcowgol",
+      "sha": "7cef89e0cb45d6cd54b4f5c2103160837c6229d6",
+      "protected": false
+    },
+    {
+      "name": "osx",
+      "sha": "2031fd00bf16cdbdd7c2224217f4022aeac0f1be",
+      "protected": false
+    },
+    {
+      "name": "pointers",
+      "sha": "347827d3b62c9affc67c5a4462b24b9cf972a3db",
+      "protected": false
+    },
+    {
+      "name": "simple",
+      "sha": "4bf75db7bded058ea16b15e807f7554a69d70f4a",
+      "protected": false
+    },
+    {
+      "name": "streams",
+      "sha": "271521d7bf3112256d1c0aedf97bbedb7f13a578",
+      "protected": false
+    },
+    {
+      "name": "tiny",
+      "sha": "d6027f46063ef49462c78b26afc411040498cab8",
+      "protected": false
+    },
+    {
+      "name": "tinycowc-agc",
+      "sha": "0d2477766674f4ed817f06319ffcd14357c5c952",
+      "protected": false
+    },
+    {
+      "name": "tlcs90asm",
+      "sha": "b3c8447730932c7029b6d8fe55f2f1e48fd2720b",
+      "protected": false
+    },
+    {
+      "name": "tlcs90",
+      "sha": "938a7fd6e629c5c402eb636c7f8650285d20e5fa",
+      "protected": false
+    },
+    {
+      "name": "without-unsigned",
+      "sha": "aafeee56dae6020e0a34b11530c464bf5f2f16c1",
+      "protected": false
+    },
+    {
+      "name": "work/a02-8080-adoption-20261201",
+      "sha": "9c21122efbbd1eefd72754122386c40f21121d90",
+      "protected": false
+    },
+    {
+      "name": "work/a02-evidence-20261201",
+      "sha": "5a499601f43ca25bf3950e8f8eb158b931a73f48",
+      "protected": false
+    },
+    {
+      "name": "work/a02-prerequisites-20261201",
+      "sha": "7df46b752aa7d076a6f50c019358a459b57c63fd",
+      "protected": false
+    },
+    {
+      "name": "work/a03-corpus-adoption-20261201",
+      "sha": "833daa81ab1d3e28ecd11414a2cf9b495604a17c",
+      "protected": false
+    },
+    {
+      "name": "work/a03-z80-adoption-20261201",
+      "sha": "945ca3a813690eb2691bcf0518f4e43b4533a120",
+      "protected": false
+    },
+    {
+      "name": "work/a03-z80-adoption-audit-checkpoint-20261201",
+      "sha": "eecd2e7e6fb8e2bc37a623b9d6ddd8b0a855c0fa",
+      "protected": false
+    },
+    {
+      "name": "work/a03-z80-adoption-evidence-20261201",
+      "sha": "f417314d7bad7728e4fd3da34fc52490f2dc80c9",
+      "protected": false
+    },
+    {
+      "name": "work/a03-z80-corpus-compat-20261201",
+      "sha": "d9ef558b9abb77557f994a3faf4fefb52564ff0f",
+      "protected": false
+    },
+    {
+      "name": "work/a03-z80-evidence-20261201",
+      "sha": "78089a2f0debaea95c2db70ec9277d021d9c1bb1",
+      "protected": false
+    },
+    {
+      "name": "work/a03-z80-native-20261201",
+      "sha": "ecdcadd904520ecba9b27a83e265b814f5ee9bc1",
+      "protected": false
+    },
+    {
+      "name": "work/a04a-sjasmplus-evidence-20261201",
+      "sha": "d639240da41fd30d2809440645780901a7b2c123",
+      "protected": false
+    },
+    {
+      "name": "work/a04a-sjasmplus-oracle-20261201",
+      "sha": "c82bb3edb4f0501a738ad34c23b6eaf1b3e5534d",
+      "protected": false
+    },
+    {
+      "name": "work/a04b-uz80as-oracle-20261201",
+      "sha": "e7819c75222d32002da795350b43319e6ff92612",
+      "protected": false
+    },
+    {
+      "name": "work/arithmetic-checkpoint-20261129",
+      "sha": "815a35d4a521c624ac4736dbc7ef219c600e05b4",
+      "protected": false
+    },
+    {
+      "name": "work/arithmetic-review-20261130",
+      "sha": "a922cd1ee1b034362b36575dfda6cfaaacd0cbbd",
+      "protected": false
+    },
+    {
+      "name": "work/assembler-oracle-roadmap-20261201",
+      "sha": "0bb3ef28adbe8433ad692282ce78dfbce3523eef",
+      "protected": false
+    },
+    {
+      "name": "work/avr-fixture-checkpoint-20261129",
+      "sha": "4bf4aa94c7c07d7836bd72ef66d816c8e7fee3cd",
+      "protected": false
+    },
+    {
+      "name": "work/c01-profiles-20261130",
+      "sha": "ae9401a21bda877fad596f366e6e402a76841028",
+      "protected": false
+    },
+    {
+      "name": "work/cowasm8080-hardening-20261130",
+      "sha": "06663a1cf73c49369ca24594c81db5af35df8b92",
+      "protected": false
+    },
+    {
+      "name": "work/cowasm8080-undefined-layout-20261130",
+      "sha": "90ec50b5f0e29d784f9553d5820844c7862c628a",
+      "protected": false
+    },
+    {
+      "name": "work/cpmemu-file-cache-20261130",
+      "sha": "25f9fd95bcd1e49713ccf5a148022382415b6fc7",
+      "protected": false
+    },
+    {
+      "name": "work/d01-zmac-provenance-20261130",
+      "sha": "2aaa48573fb76552bf27cb76322318939264f6f7",
+      "protected": false
+    },
+    {
+      "name": "work/d02-core-isolation-20261130",
+      "sha": "711f16b6a43f434663cd81fc0ce56214491ca1e1",
+      "protected": false
+    },
+    {
+      "name": "work/d02-selected-targets-20261130",
+      "sha": "2d40b2a24943619de1ef367d97194bfce26609e8",
+      "protected": false
+    },
+    {
+      "name": "work/d03-cpm-payload-manifest-20261130",
+      "sha": "524f042d3cb3af4f3f2fb81db9370954a6316488",
+      "protected": false
+    },
+    {
+      "name": "work/native-fixes-20261130",
+      "sha": "1c3031e4997e640f3edeb3da9d7c66c951818650",
+      "protected": false
+    },
+    {
+      "name": "work/p01-bios-qualification-20261130",
+      "sha": "9406e0ad198dbc585798a8fdeb09decac880dcf5",
+      "protected": false
+    },
+    {
+      "name": "work/p03-source-generation-20261130",
+      "sha": "0b5a593d7a22eee12a4d24d1ff83fbc8f8e152c9",
+      "protected": false
+    },
+    {
+      "name": "work/p04-wasm-resource-limits-20261130",
+      "sha": "100a34ae4671e55d277fa5eb532e63fcc714b6ec",
+      "protected": false
+    },
+    {
+      "name": "work/plan-combined-qualification-20261130",
+      "sha": "56efb2c4df4c6e33ae743f43dc359fad13f0df93",
+      "protected": false
+    },
+    {
+      "name": "work/platform-audit-20261130",
+      "sha": "78237001480f6bab4f7f7ea6108e48e8dd666b68",
+      "protected": false
+    },
+    {
+      "name": "work/platform-continuation-20261129",
+      "sha": "eff06df0eefb4fd7caf7d263c154eb8af6e243c2",
+      "protected": false
+    },
+    {
+      "name": "work/roadmap-execution-20261130",
+      "sha": "5284f707be5aca4ba6ce7ff8f1ca7b33209fdf3d",
+      "protected": false
+    },
+    {
+      "name": "work/roadmap-integration-20261130",
+      "sha": "b8c8958b4b0c03e521b7d6ec17a22402afaaf59f",
+      "protected": false
+    },
+    {
+      "name": "work/strict-native-test-status",
+      "sha": "cae04aaad86e24197e8893c84aef4478a900b512",
+      "protected": false
+    },
+    {
+      "name": "work/wasm-cpm-board-20261130",
+      "sha": "86bf43a2efd06e97a4079f026a7efcdb86d918bd",
+      "protected": false
+    },
+    {
+      "name": "work/wasm-cpm-board-evidence-20261130",
+      "sha": "006710097f0e95d6996c22f1cacf83a4b43859a1",
+      "protected": false
+    },
+    {
+      "name": "work/wasm-cpm-integration-20261130",
+      "sha": "398728f0fcac6ee530a2bba4db8e3116cd10d397",
+      "protected": false
+    },
+    {
+      "name": "work/wasm-cpm-replay-20261130",
+      "sha": "810e58a58dad4364d3a217a553fc98236843e0e9",
+      "protected": false
+    },
+    {
+      "name": "work/wasm-dependency-roadmap-20261130",
+      "sha": "bb88d96198274f680c532c2bd6a772b1aeb2e1d4",
+      "protected": false
+    },
+    {
+      "name": "work/wasm-portable-host-20261130",
+      "sha": "2202c30c2d0b3c86327c36fbda6fa9ad7608e712",
+      "protected": false
+    }
+  ],
+  "notes": [
+    "A03 #38/#39 retain independent corpus-adoption and compiler-compatibility ownership.",
+    "A04b #42 adds optional native oracle tooling without changing owned assembler/compiler source.",
+    "Historical branches are retained; no branch was deleted or force-rewritten.",
+    "The earlier local detailed ancestry/path audit was not restored after the execution environment reset; this saved API catalog does not claim to reconstruct it."
+  ]
+}

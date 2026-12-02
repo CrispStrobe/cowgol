@@ -1,0 +1,106 @@
+[
+  {
+    "archive": "a04a-macos-15-intel.zip",
+    "sha256": "517fdcc8b1996917ef0b49b4abb973a40940d0b54d8acc6fce025d9667535796",
+    "files": 1019,
+    "payloadsVerified": 12,
+    "sourceInputsVerified": 45,
+    "sourceInventorySha256": "449d84c2f9a9e4dbd0aef7f1c4fbc93d1be8e3a9ea0a107d939e970c79904884",
+    "childFileRecordsVerified": 848,
+    "originalInputRejections": 11,
+    "cowgol": {
+      "assemblerSourceSha256": "d3babb36f942734dd52f09725b4031c64fed6b7e8f3a494a4bdf30c619cc0102",
+      "commit": "f32f8e98cf628d0a05a4991b1ab8522ceb742224",
+      "fixtureSha256": "7207870d9fc4beaf8d4b23b0aadfc06d6c618e0338b257e4924db46a9f45af28",
+      "runnerSha256": "36d42d191b25c4be7d9601ea8615ddab6a19106c57ff7732e995c3c6c41132fe",
+      "trackedChanges": "",
+      "tree": "a6225c12778a1322bfb8bb2fc6bacb43a61278cf"
+    },
+    "host": {
+      "architecture": "x86_64",
+      "python": "3.12.10",
+      "system": "Darwin"
+    },
+    "summary": {
+      "cases": 67,
+      "characterizations": 4,
+      "passed": 67,
+      "strictByteComparisons": 52
+    },
+    "writeFailureControlPassed": true,
+    "testLogs": {
+      "assembler-oracle-builder-tests.log": {
+        "testCount": [
+          "10"
+        ],
+        "ok": true
+      },
+      "assembler-oracle-harness.log": {
+        "testCount": [
+          "22"
+        ],
+        "ok": true
+      }
+    },
+    "referenceExecutable": {
+      "path": "sjasmplus",
+      "sha256": "5b43bce530d4d32c892fa0c5c4918f9e3340f295fb3cb18422827569d77c4e01",
+      "size": 411752,
+      "version": "1.24.1"
+    },
+    "sourcePin": "ccc7c1747cead633fe82ae9a0922254683e5bc90",
+    "allChecksPassed": true
+  },
+  {
+    "archive": "a04a-ubuntu-24.04.zip",
+    "sha256": "5dcf964fb7431ee1d4d8af2f910079eb1396bfac1050d9dae4cef208c360e295",
+    "files": 1019,
+    "payloadsVerified": 12,
+    "sourceInputsVerified": 45,
+    "sourceInventorySha256": "449d84c2f9a9e4dbd0aef7f1c4fbc93d1be8e3a9ea0a107d939e970c79904884",
+    "childFileRecordsVerified": 848,
+    "originalInputRejections": 11,
+    "cowgol": {
+      "assemblerSourceSha256": "d3babb36f942734dd52f09725b4031c64fed6b7e8f3a494a4bdf30c619cc0102",
+      "commit": "f32f8e98cf628d0a05a4991b1ab8522ceb742224",
+      "fixtureSha256": "7207870d9fc4beaf8d4b23b0aadfc06d6c618e0338b257e4924db46a9f45af28",
+      "runnerSha256": "36d42d191b25c4be7d9601ea8615ddab6a19106c57ff7732e995c3c6c41132fe",
+      "trackedChanges": "",
+      "tree": "a6225c12778a1322bfb8bb2fc6bacb43a61278cf"
+    },
+    "host": {
+      "architecture": "x86_64",
+      "python": "3.12.16",
+      "system": "Linux"
+    },
+    "summary": {
+      "cases": 67,
+      "characterizations": 4,
+      "passed": 67,
+      "strictByteComparisons": 52
+    },
+    "writeFailureControlPassed": true,
+    "testLogs": {
+      "assembler-oracle-harness.log": {
+        "testCount": [
+          "22"
+        ],
+        "ok": true
+      },
+      "assembler-oracle-builder-tests.log": {
+        "testCount": [
+          "10"
+        ],
+        "ok": true
+      }
+    },
+    "referenceExecutable": {
+      "path": "sjasmplus",
+      "sha256": "bb88cc3532fc6284f0e0c697cbbd3a7c2189b2262d2ea32aad71150d133ac2cf",
+      "size": 483288,
+      "version": "1.24.1"
+    },
+    "sourcePin": "ccc7c1747cead633fe82ae9a0922254683e5bc90",
+    "allChecksPassed": true
+  }
+]
