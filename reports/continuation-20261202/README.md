@@ -1,6 +1,34 @@
 # Cowgol branch and integration audit — 2 December 2026
 
-## Latest continuation: evidence integration and L03a reconciliation
+## Latest resumption: L03a integration and recovered evidence
+
+The [resumption-start snapshot](resumption-start.json) accounts for **115
+live branch heads**, all matching fetched object identities, at **09:44:41
+CET (08:44:41 UTC)**. Main was `e39beb6e`, master was `64bd82ae`, and the
+saved `work/l04a-amiga-loader-20261202` branch was the only added name since
+the earlier 114-head audit. Its loader work remains separate from this report.
+
+The snapshot classifies 94 integrated ancestors, fourteen retained historical
+experiments, three superseded checkpoints, two active continuations and two
+qualification previews. #45 was the only open PR; its then-observed head/base
+remain frozen in the snapshot. No branch was deleted or imported merely
+because it existed. Re-read live refs before any update.
+
+L03a #44 had already merged at `e39beb6e` when this audit resumed. The
+[completed combined-tree audit](../l03-musashi-20261201/hosted-ea63ea65/README.md)
+now independently verifies all six actual successful jobs and five archives
+for `ea63ea65`, tree `ee6fec74`, and proves the final merge kept that exact
+tree. The audit was completed after integration; the pending observations
+below and original `d835a547` results are not relabeled.
+
+Interrupted #45 reconciliation and local documentation were recovered at
+remote checkpoint `d03f99c3` before further edits. #45 is reconciled with
+merged main and retargeted to main; its own routine checks and unchanged
+prospective-tree gate remain required. Full L03/FPU disposition, D03 source/
+distribution closure, private corpus/application adoption and portable or
+physical-device qualification remain separate.
+
+## Earlier continuation checkpoint (06:26 CET)
 
 Evidence **#43 then #38 is integrated**, each after both actual routine jobs
 passed and its prospective tree was verified unchanged. Main and master

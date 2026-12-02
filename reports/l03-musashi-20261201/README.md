@@ -17,16 +17,41 @@ identities. The earlier
 [focused Intel macOS report](hosted-macos-d835a547/README.md) remains
 unchanged as its historical partial checkpoint.
 
-Reconciliation with subsequent A04b/A03 implementation and evidence changes
-is published at `ea63ea65`, tree `ee6fec74`. That combined candidate still
-requires its own complete six-job/five-archive hosted audit before integration.
-A fresh local replay passes on local-only merge `9f6455b3` with the same tree
-and parents; its source identity is retained separately below. This report is
-evidence/tracker work; it does not become the implementation producer.
+The reconciled implementation **`ea63ea65`**, tree **`ee6fec74`**, has now
+passed all six actual hosted jobs and integrated through #44 at **`e39beb6e`**
+with the unchanged tree. The [complete combined-tree audit](hosted-ea63ea65/README.md)
+verifies all five artifacts and six full logs. It was finished after #44 had
+already merged; earlier pending snapshots retain their original scope. The
+local-only `9f6455b3` replay and original `d835a547` hosted results remain
+separate. This report is evidence work and does not become a package producer.
 
-## 2 December continuation
+## 2 December resumption and preserved checkpoints
 
-### Evidence integrated; combined L03a candidate published
+### Combined L03a implementation integrated; complete audit preserved
+
+Implementation `ea63ea6595aecd11225546c9197c987ac2980955`, actual hosted
+checkout `be16b61e4e6c13d8d1844951b0ea32c89017cc80` and final merge
+`e39beb6e596013fde3f0f0cf7f8fc8ce2d9267cb` all have exact tree
+`ee6fec74d8d19dfdc1c33874e35041820b2f37e6`. The merge preserves previous
+main `64bd82ae` and the qualified implementation as its two parents.
+
+The [new audit](hosted-ea63ea65/README.md) retains six successful actual jobs,
+five original ZIPs, every decoded log, raw Git objects and rerunnable source/
+content verification. Both focused OS gates preserve the actual 68000/68040
+and loader witnesses; native Amiga/TOS/Linux-m68k each retain all 46 fixture
+names. The combined Z80 cohort has 50 cases, 98 executions and fourteen guest
+cases. Earlier partial files and the original-candidate audit remain unchanged.
+
+The [resumption-start snapshot](../continuation-20261202/resumption-start.json)
+accounts for all **115 live heads** at 09:44:41 CET (08:44:41 UTC). Main was
+`e39beb6e`, master was `64bd82ae`; the added saved Amiga loader branch is a
+separate continuation and is not qualified by this L03a audit. Evidence #45
+recovers interrupted work at published `d03f99c3`, incorporates integrated
+main and is retargeted to main. Its own routine checks and unchanged
+prospective-tree gate remain required. Full L03/FPU and D03 disposition,
+private/application adoption and hardware qualification remain open.
+
+### Earlier evidence integration checkpoint (06:26 CET)
 
 Evidence [#43](https://github.com/CrispStrobe/cowgol/pull/43) merged at
 `e7552472e5098ce60e9814f1593535bb37a78022`, retaining qualified tree
@@ -212,7 +237,7 @@ dependency exclusion applies to the selected 68000 production build inputs
 and linked code; it is not a claim about every file in this evidence archive
 or a future product source package.
 
-## Hosted and integration gates
+## Historical acceptance contract and remaining scope
 
 [Required gates](required-hosted-gates.json) bind six actual jobs and five
 expected archives to four exact workflow blobs. The
@@ -231,7 +256,9 @@ needed separate content review and only the focused macOS gate had completed
 hosted evidence verification. Repaired #42/#39 still had no completed jobs
 at that cutoff. The [2 December complete audit](hosted-d835a547/README.md)
 now verifies all six original-candidate jobs and every required archive;
-the following acceptance contract still applies to the future reconciled tree.
+the numbered contract below preserves the requirements set for the then-future
+combined tree. Its completed result is recorded in the latest audit; evidence
+#45 retains its own integration gate.
 
 1. Both dedicated Linux/Intel macOS jobs must pass the complete source-
    isolation/execution gate and publish their source-bound receipts.

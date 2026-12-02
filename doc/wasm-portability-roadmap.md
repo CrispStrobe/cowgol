@@ -947,35 +947,29 @@ Repair the reference's malformed/misleading license-file links under D03.
 
 ### L03
 
-**Execution status (2 December 2026): bounded L03a implementation reconciled
-in [PR #44](https://github.com/CrispStrobe/cowgol/pull/44), source `ea63ea65`,
-tree `ee6fec74`; complete six-job/five-archive hosted gate pending for this
-combined tree.** The original implementation `d835a547` / tree `b43f9540`
-separates the two actual 68000 hosts from the unused
-SoftFloat/FPU/PMMU source closure while preserving the complete `lx68kemu`
-68040 configuration. A clean local run passes five focused methods,
-including actual builds with those sources absent, twelve checked 68000
-program cases across three library profiles, a real 68040 floating-point
-calculation, both host loaders and seven incompatible-profile controls.
-The three retained full-profile objects are byte-identical to their
-pre-change builds on the qualified local C compiler. See the
+**Execution status (2 December 2026): bounded L03a integrated through
+[PR #44](https://github.com/CrispStrobe/cowgol/pull/44) at `e39beb6e`, retaining
+qualified implementation `ea63ea65` and exact tree `ee6fec74`.** All six
+actual hosted jobs passed. The [complete combined-tree audit](../reports/l03-musashi-20261201/hosted-ea63ea65/README.md),
+finished after integration, verifies all five ZIPs, six full logs, source
+hashes and the immutable implementation/preview/merge identities.
+
+Both Linux and Intel macOS focused jobs preserve source-isolated 68000
+builds, twelve checked CPU/exception cases, the actual retained 68040
+calculation, both loaders and seven incompatible-profile controls. The
+successful native job preserves all 46 fixtures for each Amiga CP/M, Atari
+TOS and Linux m68k cohort. The combined Z80 evidence also preserves 50
+native cases, 98 executions and fourteen CP/M guest cases. See the
 [implementation guide](musashi-68000.md) and
 [continuation report](../reports/l03-musashi-20261201/README.md).
-All six required actual hosted jobs pass on that original source tree;
-all five archives, both focused hosts, the complete Amiga/TOS/Linux m68k
-compiler cohorts and source/content identities are
-[verified and preserved](../reports/l03-musashi-20261201/hosted-d835a547/README.md).
-A04b/A03 implementations and evidence #43 then #38 have integrated; main
-and master were verified at `64bd82ae`. Published `ea63ea65` preserves that
-main and original L03a as its parents. A fresh five-method local replay
-passes on local-only merge `9f6455b3`, whose tree and parents are identical;
-the [continuation receipt](../reports/continuation-20261202/evidence-integration/README.md)
-retains that source identity. Require all six actual combined-tree jobs and
-five archive audits before integrating #44, then retarget evidence #45 to
-main and require its own routine checks and unchanged prospective tree.
-The old hosted results retain their original identities. The complete FPU
-disposition and wider D03 source/distribution packages remain separate;
-this increment is not full L03.
+
+The [original `d835a547` audit](../reports/l03-musashi-20261201/hosted-d835a547/README.md),
+local-only `9f6455b3` replay and earlier pending snapshots retain their own
+source identities. The [115-head resumption snapshot](../reports/continuation-20261202/resumption-start.json)
+is separate from the historical 114-head audits. Evidence #45 is reconciled
+and retargeted to main; its own routine checks and unchanged prospective
+integration tree remain required. Full 68040/FPU disposition and wider D03
+source/distribution packages remain separate; this increment is not full L03.
 
 **Separate 68000 CPU support from the legacy SoftFloat/FPU closure.**
 Owner: Cowgol Musashi build and 68k host adapters.

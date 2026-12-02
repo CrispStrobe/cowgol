@@ -9,7 +9,7 @@ done. Read its shared handoff and qualification requirements before starting.
 ## Current integration checkpoint: 2 December 2026
 
 The repaired optional native oracle, public Z80 corpus-compatibility increment
-and their evidence are integrated, in their required order:
+and their evidence are integrated, followed by bounded L03a:
 
 | Scoped increment | Qualified implementation | Integration and evidence |
 | --- | --- | --- |
@@ -17,25 +17,28 @@ and their evidence are integrated, in their required order:
 | A03 public corpus-compatibility and Z80 branch-layout repairs | `ae3deba4`, tree `2de1d5fe`; all **53 actual hosted jobs** passed | [PR #39](https://github.com/CrispStrobe/cowgol/pull/39) retargeted to main and merged at `91be4e4a` with the unchanged qualified tree; [complete hosted audit](reports/a03-corpus-adoption-20261201/hosted-ae3deba4/README.md) verifies all 55 archives and 53 full job logs |
 | A04b evidence | `737f6537`, tree `1d51a5c1`; both actual routine jobs passed | [PR #43](https://github.com/CrispStrobe/cowgol/pull/43) merged at `e7552472` with its exact qualified tree |
 | A03 evidence | `05de4917`, tree `8feffe80`; both actual routine jobs passed | [PR #38](https://github.com/CrispStrobe/cowgol/pull/38) retargeted to main and merged at `64bd82ae` with its exact qualified tree |
+| L03a native 68000 dependency isolation | `ea63ea65`, tree `ee6fec74`; all **six actual hosted jobs** passed | [PR #44](https://github.com/CrispStrobe/cowgol/pull/44) merged at `e39beb6e` with the exact qualified tree; the [complete audit](reports/l03-musashi-20261201/hosted-ea63ea65/README.md), finished after integration, verifies all five archives and six full logs |
 
-Main and master were verified at `64bd82ae8156ea3c63979fe0939800cb17a6609b`.
-The [integration receipt](reports/a04b-uz80as-20261201/hosted-b63d07e8/integration-receipt.json)
-keeps both implementation and hosted producer identities. The new
-[evidence integration receipt](reports/continuation-20261202/evidence-integration/README.md)
-binds all four routine jobs, complete decoded logs and merge objects to their
-qualified trees, and records the live **114-branch recheck**. The
-[initial continuation audit](reports/continuation-20261202/README.md)
-accounts for all 114 remote heads observed before integration. Re-read live
-refs before further changes; these saved identities are not update leases.
+The [resumption-start audit](reports/continuation-20261202/resumption-start.json)
+accounts for **115 live heads** at 09:44:41 CET (08:44:41 UTC): main was
+`e39beb6e`, master was `64bd82ae`, and the saved Amiga loader continuation
+was the only added branch since the earlier 114-head audit. Historical
+experiments and preview commits remain preserved. Re-read live refs before
+updates; these observations are not ref-update leases.
 
-L03a [PR #44](https://github.com/CrispStrobe/cowgol/pull/44) now reconciles that
-main at published `ea63ea65`, tree `ee6fec74`. Its complete **six-job/five-archive
-hosted gate remains pending** for this combined tree. A fresh five-method local
-replay passed on local-only merge `9f6455b3`, with the same tree and parents;
-its receipt retains that local source identity. The earlier six successful
-hosted jobs remain bound to original `d835a547` / tree `b43f9540`.
-Evidence [PR #45](https://github.com/CrispStrobe/cowgol/pull/45) follows the
-implementation and retains its own routine checks and exact-tree gate.
+The earlier [evidence integration receipt](reports/continuation-20261202/evidence-integration/README.md)
+preserves the four routine jobs, complete logs, exact #43/#38 merge trees and
+its original **114-head** recheck. The A04b/A03
+[integration receipt](reports/a04b-uz80as-20261201/hosted-b63d07e8/integration-receipt.json)
+retains both implementation and hosted producer identities.
+
+L03a's complete combined-tree audit binds hosted checkout `be16b61e` and
+integration `e39beb6e` to the same `ee6fec74` tree. It was completed after
+#44 merged; the earlier pending snapshot and original `d835a547` / tree
+`b43f9540` results remain unchanged. Evidence
+[PR #45](https://github.com/CrispStrobe/cowgol/pull/45) reconciles integrated
+main, preserves interrupted work at remote checkpoint `d03f99c3`, and
+retains its own routine checks and unchanged prospective-tree gate.
 Private-corpus consumer integration, actual application assets (P02), the
 historical relocatable-object route, optional-reference distribution and
 D03 source attribution remain separate gates. The package's
@@ -388,7 +391,7 @@ target IDs proposed in a card do not exist until implemented.
 | [B06 child tasks](doc/wasm-portability-roadmap.md#b06) | Seven separate SDK-board compiler packages | C01, D03; STM32 pilot then one board per task |
 | [L01](doc/wasm-portability-roadmap.md#l01) | Owned 6502 core with complete BBC Tube host contract | Ready; optional MIT lib6502 retention acceptable |
 | [L02](doc/wasm-portability-roadmap.md#l02) | Permissive 6303/Fuzix executor | D02 reference isolation; D03 package |
-| [L03](doc/wasm-portability-roadmap.md#l03) | Separate 68000 CPU from legacy SoftFloat/FPU closure | L03a [PR #44](https://github.com/CrispStrobe/cowgol/pull/44) reconciled at `ea63ea65` / tree `ee6fec74`; fresh local replay passed on same-tree local-only `9f6455b3`; six-job/five-archive combined hosted gate and integration pending. Original `d835a547` retains its six verified hosted passes. Full FPU and D03 distribution disposition remain open |
+| [L03](doc/wasm-portability-roadmap.md#l03) | Separate 68000 CPU from legacy SoftFloat/FPU closure | Bounded L03a integrated through #44 at `e39beb6e`; six jobs/five archives verified; retained FPU and D03 distribution disposition remain open |
 | [L04](doc/wasm-portability-roadmap.md#l04) | Resolve/replace Amiga CP/M linker-script provenance | D03 manifest; preserve image contract |
 | [L05 child tasks](doc/wasm-portability-roadmap.md#l05) | Portable packages for each remaining native ABI | Per-row prerequisites; keep native support |
 | [T01](doc/wasm-portability-roadmap.md#t01) | Exact host/target/stage matrix and required CI gates | Inventory ready; evidence from each target task |
