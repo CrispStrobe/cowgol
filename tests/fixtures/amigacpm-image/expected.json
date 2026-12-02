@@ -1,0 +1,20 @@
+{
+  "exit": {
+    "textHex": "70004e42",
+    "dataHex": "",
+    "bssBytes": 0,
+    "stdoutHex": ""
+  },
+  "data-bss": {
+    "textHex": "12390000051c70024e421239000005200601003070024e4270004e42",
+    "dataHex": "44000000",
+    "bssBytes": 36,
+    "stdoutHex": "4430"
+  },
+  "common": {
+    "textHex": "1239000005200601003070024e421239000005240601003070024e4270004e42",
+    "dataHex": "",
+    "bssBytes": 12,
+    "stdoutHex": "3030"
+  }
+}

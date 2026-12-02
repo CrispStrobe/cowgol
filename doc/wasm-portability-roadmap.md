@@ -1017,6 +1017,22 @@ PR #47 retains its own two routine jobs and prospective-tree gate. See the
 This increment does not replace or relicense the historical linker script;
 the complete L04 definition of done below remains open.
 
+**L04b implementation (2 December 2026): local gates pass; combined-tree
+hosted/integration gates pending.** The independently authored
+[image layout and staged driver](amigacpm-image.md) replace the maintained
+native dependency, using the documented header contract and black-box
+observations without reading or translating the historical script. The
+[scoped component record](amigacpm-image-components.json) binds seven source
+inputs and distinguishes the external GNU tools and retained reference.
+Eight focused methods cover independently expected bytes, absolute references,
+initialized data, zeroed BSS, exact capacity and failure preservation. The
+full 46-fixture compiler cohort runs without the historical directory; all
+46 images match the reference bytes, six examples validate, and a missing
+owned layout preserves all 52 earlier images. The
+[continuation](../reports/l04b-amiga-image-20261202/README.md) retains exact
+local source identities and the remaining native CI gate. No portable GNU
+tool package, broader D03 completion or physical-device result is claimed.
+
 **Resolve the small Amiga CP/M linker-script provenance.**
 Owner: Cowgol image format/linker support. Dependencies: D03 manifest update.
 

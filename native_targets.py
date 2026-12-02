@@ -53,7 +53,8 @@ NATIVE_TARGETS = {
     "ataritos": target("rt/ataritos", inputs("GNU MiNT assembler/linker",
                           commands=("m68k-atari-mint-as", "m68k-atari-mint-ld")),
                         inputs("ataritosemu", ("tools/ataritosemu", "third_party/musashi"))),
-    "amigacpm": target("rt/amigacpm", inputs("GNU MiNT assembler/linker",
-                          ("third_party/amigacpm",), ("m68k-atari-mint-as", "m68k-atari-mint-ld")),
+    "amigacpm": target("rt/amigacpm", inputs("GNU MiNT tools and owned image layout",
+                          ("rt/amigacpm", "scripts"),
+                          ("m68k-atari-mint-as", "m68k-atari-mint-ld")),
                         inputs("amigacpmemu", ("tools/amigacpmemu", "third_party/musashi"))),
 }

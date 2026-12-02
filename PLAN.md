@@ -69,6 +69,20 @@ D03 source attribution remain separate gates. The package's
 `defaultPayloadPolicySatisfied` remains **false**. A04c/A04d production and
 portable alternatives, full A03 and full L03 are not complete.
 
+Bounded **L04b** now replaces the maintained native Amiga image-layout
+dependency with an independently authored layout and checked publication
+driver. Saved checkpoints include `f3da85a0` (producer), `1f0ccc13`
+(independent tests) and `85171989` (source-isolated production and native CI).
+The [image contract](doc/amigacpm-image.md) and
+[continuation record](reports/l04b-amiga-image-20261202/README.md) keep the
+derivation and exact local producers. Eight focused methods and the full
+isolated 46-fixture Amiga compiler cohort pass. All 33 authored and 46
+compiler-generated images match the historical producer byte for byte;
+six example images and seven scoped source digests verify. Missing layout
+input preserves all 52 previous images. The maintained target builds with
+the historical directory absent. Combined-tree hosted qualification and
+integration remain pending; broader D03 and portable work remain separate.
+
 ### Earlier integrated baseline
 
 The planning baseline was `afec6f7b`; execution began after PR #21.
@@ -416,7 +430,7 @@ target IDs proposed in a card do not exist until implemented.
 | [L01](doc/wasm-portability-roadmap.md#l01) | Owned 6502 core with complete BBC Tube host contract | Ready; optional MIT lib6502 retention acceptable |
 | [L02](doc/wasm-portability-roadmap.md#l02) | Permissive 6303/Fuzix executor | D02 reference isolation; D03 package |
 | [L03](doc/wasm-portability-roadmap.md#l03) | Separate 68000 CPU from legacy SoftFloat/FPU closure | Bounded L03a integrated through #44 at `e39beb6e`; six jobs/five archives verified; retained FPU and D03 distribution disposition remain open |
-| [L04](doc/wasm-portability-roadmap.md#l04) | Resolve/replace Amiga CP/M linker-script provenance | Bounded loader validation L04a integrated through #46 at `cd3a20ce` with qualified tree `8862edc6` after all six actual jobs/five archives verified. Evidence #47 retains its own gate. Linker replacement/provenance and D03 manifest remain open |
+| [L04](doc/wasm-portability-roadmap.md#l04) | Resolve/replace Amiga CP/M linker-script provenance | L04a integrated through #46 at `cd3a20ce`; L04b owned native image layout and scoped source manifest pass local gates, with exact combined-tree hosted/integration gates pending |
 | [L05 child tasks](doc/wasm-portability-roadmap.md#l05) | Portable packages for each remaining native ABI | Per-row prerequisites; keep native support |
 | [T01](doc/wasm-portability-roadmap.md#t01) | Exact host/target/stage matrix and required CI gates | Inventory ready; evidence from each target task |
 | [T02](doc/wasm-portability-roadmap.md#t02) | Contextual corpus regressions and compiler repairs | Ready; one minimized defect per increment |

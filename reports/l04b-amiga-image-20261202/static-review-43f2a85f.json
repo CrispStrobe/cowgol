@@ -1,0 +1,35 @@
+{
+  "head": "43f2a85f12e932df9b65fa0e2257a64fed5ac529",
+  "tree": "f75f280dccce3b2757e73af82bf3f2745b24a79f",
+  "base": "23f31c0458bbcef7ed493bd14e6793e180bdf2e0",
+  "docsChecked": [
+    "PLAN.md",
+    "README.md",
+    "doc/amigacpm-image.md",
+    "doc/building.md",
+    "doc/core-build.md",
+    "doc/wasm-portability-roadmap.md",
+    "reports/l04b-amiga-image-20261202/README.md"
+  ],
+  "relativeLinksChecked": 236,
+  "yamlParsedWithUniqueKeys": [
+    ".github/workflows/ccpp.yml",
+    ".github/workflows/musashi.yml"
+  ],
+  "invokedScriptPathsChecked": [
+    "tests/cowasmz80/qualify-hosted.py",
+    "tests/cowasmz80/qualify.py",
+    "tests/test_amigacpm_build.py",
+    "tests/test_amigacpm_image.py",
+    "tests/test_amigacpm_loader.py",
+    "tests/test_bootstrap_publication.py",
+    "tests/test_console_input.py",
+    "tests/test_cowasm8080.py",
+    "tests/test_cowasmz80.py",
+    "tests/test_musashi.py",
+    "tests/test_powerpc_division.py",
+    "tests/test_x86_division.py"
+  ],
+  "componentHashesChecked": 7,
+  "issues": []
+}

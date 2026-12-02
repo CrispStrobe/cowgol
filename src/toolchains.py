@@ -61,11 +61,14 @@ def buildgasataritos(self, name, srcs: Targets = None):
 
 @Rule
 def buildgasamigacpm(self, name, srcs: Targets = None):
-    buildgasimpl(
-        self,
-        "m68k-atari-mint",
-        lflags="-T third_party/amigacpm/amigacpm.ld",
-        deps=["third_party/amigacpm/amigacpm.ld"],
+    if len(srcs) != 1:
+        raise ValueError("Amiga CP/M assembly requires exactly one source")
+    simplerule(
+        replaces=self,
+        ins=[srcs[0], "scripts/link-amigacpm.py", "rt/amigacpm/image.ld"],
+        outs=["=" + self.localname + ".elf"],
+        commands=["$(PYTHON) $[ins[1]] $[ins[0]] -o $[outs[0]]"],
+        label="ASM-AMIGA-CPM",
     )
 
 
