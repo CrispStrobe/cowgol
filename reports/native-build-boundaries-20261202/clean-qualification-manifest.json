@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "files": [
+    {
+      "path": "core_and_cpm_package_inputs_use_the_direct_host_route/bootstrap-candidates.log",
+      "size": 22,
+      "sha256": "8c35b1682f73592d30612d7b0fabdb384fcfff35cb5a076cb48b85b1368aa794"
+    },
+    {
+      "path": "core_and_cpm_package_inputs_use_the_direct_host_route/core.log",
+      "size": 82681,
+      "sha256": "9906dc6b9d939ef89549495543b30204d2ea497eacc2b93e97fafa815a23c3a6"
+    },
+    {
+      "path": "core_and_cpm_package_inputs_use_the_direct_host_route/cpm-package-inputs.log",
+      "size": 8224,
+      "sha256": "2683fa20421e9b82b5526dda01da5f2db69d28fed64e71194856c7e56bb885d5"
+    },
+    {
+      "path": "core_and_cpm_package_inputs_use_the_direct_host_route/elf-cowasm-for-8080-with-nncgen.log",
+      "size": 2216,
+      "sha256": "a456736f8e01ae9e6640a3e4bf255a91c06029e1bac8ba17a01dbb4c8bf77dba"
+    },
+    {
+      "path": "core_and_cpm_package_inputs_use_the_direct_host_route/elf-cowasm-for-z80-with-nncgen.log",
+      "size": 2219,
+      "sha256": "3611249d617994d881f129cbed99046f812a83bedab93b875ea5608dab388aae"
+    },
+    {
+      "path": "core_and_cpm_package_inputs_use_the_direct_host_route/elf-cowbe-for-8080-with-ncgen.log",
+      "size": 2217,
+      "sha256": "93df1d71ebb702ccc37cea8ec55bd271ddd4e445cc1ab4777e7a31d72b537bc4"
+    },
+    {
+      "path": "core_and_cpm_package_inputs_use_the_direct_host_route/elf-cowbe-for-z80-with-ncgen.log",
+      "size": 2216,
+      "sha256": "5df9ba6c531965ded3be0461c3242f3ccf4e7c019a437fbe567616824483b09f"
+    },
+    {
+      "path": "core_and_cpm_package_inputs_use_the_direct_host_route/elf-cowfe-for-16bit-with-nncgen.log",
+      "size": 2220,
+      "sha256": "b64c428a1174d0de07e67007691f1fbc6ab99455421a326a033bc2d7f888a6a8"
+    },
+    {
+      "path": "core_and_cpm_package_inputs_use_the_direct_host_route/elf-cowlink-for-ncpm-with-ncgen.log",
+      "size": 2210,
+      "sha256": "3652024ebb3c54465b9a983a20004e14a93cda6ceea80543363601b72edc65f4"
+    },
+    {
+      "path": "core_and_cpm_package_inputs_use_the_direct_host_route/elf-cowlink-for-ncpmz-with-ncgen.log",
+      "size": 2211,
+      "sha256": "3756940c6132b78b2beb60430312ebde66567ecda4c6d13ff40c8c7417e14534"
+    },
+    {
+      "path": "core_and_cpm_package_inputs_use_the_direct_host_route/final-host-toolchain.json",
+      "size": 17635,
+      "sha256": "283d021d9aa1323164fc43862beddf84aaab935915e46e51ac38df4ae3f052a6"
+    },
+    {
+      "path": "core_and_cpm_package_inputs_use_the_direct_host_route/source-inputs.json",
+      "size": 90711,
+      "sha256": "824a99d0d598fc89deae3dc28fcf36c451983574d8d08e3f90d17e32a1623274"
+    },
+    {
+      "path": "direct-native-tests.log",
+      "size": 736,
+      "sha256": "f008e66e8283d6db3ea0a2427e1d3e2190500ac2406ede7992e2aacf2ad0fe42"
+    },
+    {
+      "path": "explicit_compiler_bytes_invalidate_prior_success/compiler-final-unchanged.log",
+      "size": 22,
+      "sha256": "8c35b1682f73592d30612d7b0fabdb384fcfff35cb5a076cb48b85b1368aa794"
+    },
+    {
+      "path": "explicit_compiler_bytes_invalidate_prior_success/compiler-initial.log",
+      "size": 97,
+      "sha256": "b0f8cc00865427e447c0a3aa420d8fa44798cd760bfa0e9a2ffb67204cf1729d"
+    },
+    {
+      "path": "explicit_compiler_bytes_invalidate_prior_success/compiler-recovered.log",
+      "size": 97,
+      "sha256": "b0f8cc00865427e447c0a3aa420d8fa44798cd760bfa0e9a2ffb67204cf1729d"
+    },
+    {
+      "path": "explicit_compiler_bytes_invalidate_prior_success/compiler-replaced.log",
+      "size": 1728,
+      "sha256": "67515d42a1e1664724001539a8fddecd0ab108b13f76a3ded298a61ac85bf305"
+    },
+    {
+      "path": "explicit_compiler_bytes_invalidate_prior_success/compiler-unchanged.log",
+      "size": 22,
+      "sha256": "8c35b1682f73592d30612d7b0fabdb384fcfff35cb5a076cb48b85b1368aa794"
+    },
+    {
+      "path": "explicit_compiler_bytes_invalidate_prior_success/elf-lemon.log",
+      "size": 2219,
+      "sha256": "3f0c7ce762aa834df47dd1edc5bab4e3e337943505a59ada6b2fb02642a3cee3"
+    },
+    {
+      "path": "explicit_compiler_bytes_invalidate_prior_success/final-host-toolchain.json",
+      "size": 14135,
+      "sha256": "8c051f87712a68660e87b63a994c150dc41413b686aff6a524e8de3b1dbd95de"
+    },
+    {
+      "path": "explicit_compiler_bytes_invalidate_prior_success/source-inputs.json",
+      "size": 90711,
+      "sha256": "824a99d0d598fc89deae3dc28fcf36c451983574d8d08e3f90d17e32a1623274"
+    },
+    {
+      "path": "host-driver-tests.log",
+      "size": 3333,
+      "sha256": "352c112d740d9ff02e5b0f24a457aee4729799a7af484002c2d49f1af5841701"
+    },
+    {
+      "path": "production_images_survive_graph_failures_and_same_timestamp_edits/alias-all.log",
+      "size": 22,
+      "sha256": "8c35b1682f73592d30612d7b0fabdb384fcfff35cb5a076cb48b85b1368aa794"
+    },
+    {
+      "path": "production_images_survive_graph_failures_and_same_timestamp_edits/alias-production.log",
+      "size": 22,
+      "sha256": "8c35b1682f73592d30612d7b0fabdb384fcfff35cb5a076cb48b85b1368aa794"
+    },
+    {
+      "path": "production_images_survive_graph_failures_and_same_timestamp_edits/elf-argv-for-ncgen.exe.log",
+      "size": 2204,
+      "sha256": "30fbafd9c5aad262ba5b6cb65d4f9a3a3bb6746c3edc8a0d5e1487efca466fcd"
+    },
+    {
+      "path": "production_images_survive_graph_failures_and_same_timestamp_edits/elf-argv-for-nncgen.exe.log",
+      "size": 2205,
+      "sha256": "5679eda5cca7937a5e424e46d47a3bf7ec775b479993cd86b388e23e9672b233"
+    },
+    {
+      "path": "production_images_survive_graph_failures_and_same_timestamp_edits/elf-file-for-ncgen.exe.log",
+      "size": 2208,
+      "sha256": "6aaea9045cdea7e8d1f5781ca08dc3f5d22cf79f69c326760315fd5125d415de"
+    },
+    {
+      "path": "production_images_survive_graph_failures_and_same_timestamp_edits/elf-file-for-nncgen.exe.log",
+      "size": 2209,
+      "sha256": "f6397cedf852a035c907808e4116a1e237cf869cb8018f7efa622f5b3b2b5fa5"
+    },
+    {
+      "path": "production_images_survive_graph_failures_and_same_timestamp_edits/elf-filetester-for-ncgen.exe.log",
+      "size": 2212,
+      "sha256": "838ab743c0e67910268e3cf41b0748bc643f77aacc5b6f7aa78e24a4d80181ca"
+    },
+    {
+      "path": "production_images_survive_graph_failures_and_same_timestamp_edits/elf-filetester-for-nncgen.exe.log",
+      "size": 2213,
+      "sha256": "dad04254ee93eb27e30d007bd88192fcf0e0bc84de40d0f0e102314e9eb1b726"
+    },
+    {
+      "path": "production_images_survive_graph_failures_and_same_timestamp_edits/elf-helloworld-for-ncgen.exe.log",
+      "size": 2212,
+      "sha256": "eeed1a8a8dfdea9ed67e16458229eac4a5af1852957e67f9a5656e0d29463141"
+    },
+    {
+      "path": "production_images_survive_graph_failures_and_same_timestamp_edits/elf-helloworld-for-nncgen.exe.log",
+      "size": 2213,
+      "sha256": "ea8df167708eaf18f1858fc988fcc30035e05b1e89923a81acf3135d5b0d7dd5"
+    },
+    {
+      "path": "production_images_survive_graph_failures_and_same_timestamp_edits/elf-icando-for-ncgen.exe.log",
+      "size": 2208,
+      "sha256": "9fb9b01415579b0b3fc0425688447e25ee6b86b8b5fd75cdd11f391ef992cfda"
+    },
+    {
+      "path": "production_images_survive_graph_failures_and_same_timestamp_edits/elf-icando-for-nncgen.exe.log",
+      "size": 2209,
+      "sha256": "bb4afa5ce261bef3dd0053691a6aff7d575351ef063c9ab6c50550dc07d9a819"
+    },
+    {
+      "path": "production_images_survive_graph_failures_and_same_timestamp_edits/elf-mandel-for-ncgen.exe.log",
+      "size": 2208,
+      "sha256": "358a8db0003c73602e18274bda1b104b1dd8444d8897818311f1b51c4cc25a75"
+    },
+    {
+      "path": "production_images_survive_graph_failures_and_same_timestamp_edits/elf-mandel-for-nncgen.exe.log",
+      "size": 2209,
+      "sha256": "abbec1fe5f002a6d9d5071d392b4f3c44bcb6c99c9c8d42e729dd63a0ce28d82"
+    },
+    {
+      "path": "production_images_survive_graph_failures_and_same_timestamp_edits/execute-ncgen.log",
+      "size": 14,
+      "sha256": "d9014c4624844aa5bac314773d6b689ad467fa4e1d1a50a1b8a99d5a95f72ff5"
+    },
+    {
+      "path": "production_images_survive_graph_failures_and_same_timestamp_edits/execute-nncgen.log",
+      "size": 14,
+      "sha256": "d9014c4624844aa5bac314773d6b689ad467fa4e1d1a50a1b8a99d5a95f72ff5"
+    },
+    {
+      "path": "production_images_survive_graph_failures_and_same_timestamp_edits/final-host-toolchain.json",
+      "size": 17826,
+      "sha256": "135cf29b1bc9541e165bc4e7f845bee5f3873eadcb2d945a36d8e8c428f689e6"
+    },
+    {
+      "path": "production_images_survive_graph_failures_and_same_timestamp_edits/missing-full.log",
+      "size": 3549,
+      "sha256": "df7dae7bb1ec07d4d646fcdd076aa34dd4dac2043b2cf74c48f1133e4b825eaf"
+    },
+    {
+      "path": "production_images_survive_graph_failures_and_same_timestamp_edits/missing-references.log",
+      "size": 3549,
+      "sha256": "ac0b86bc623b15cacf6ed999210cd2805bfe4fa8a7f6bef35c4ed46a548cbdc0"
+    },
+    {
+      "path": "production_images_survive_graph_failures_and_same_timestamp_edits/production-after-failed-full.log",
+      "size": 22,
+      "sha256": "8c35b1682f73592d30612d7b0fabdb384fcfff35cb5a076cb48b85b1368aa794"
+    },
+    {
+      "path": "production_images_survive_graph_failures_and_same_timestamp_edits/production-default.log",
+      "size": 212596,
+      "sha256": "4ff518a79f47142e107faf89bb2288e781d9aaf7f0febbb4f2c9569082205d4c"
+    },
+    {
+      "path": "production_images_survive_graph_failures_and_same_timestamp_edits/production-final-recovery.log",
+      "size": 212596,
+      "sha256": "8bc8fd975fbd536c696ce2d20a16da87c3a4ccb49b1c3e45c789b5b1efe7a122"
+    },
+    {
+      "path": "production_images_survive_graph_failures_and_same_timestamp_edits/recover-native_targets.log",
+      "size": 9351,
+      "sha256": "7c6175a1a9cd033bf10be3c9eff50d2353dedaa76c05bb8ca108c49a98bb9e6c"
+    },
+    {
+      "path": "production_images_survive_graph_failures_and_same_timestamp_edits/recover-toolchains.log",
+      "size": 2723,
+      "sha256": "d27ef88b0e715f34d0e9c87b5bdc43db13ed44b2ace8f68a39f21d7b75cf8f3b"
+    },
+    {
+      "path": "production_images_survive_graph_failures_and_same_timestamp_edits/reject-stale-native_targets.log",
+      "size": 2138,
+      "sha256": "1f2cc2dc865b3d16098420b564080095d5c2a5c7e02d0e9fb0556a5641e32eee"
+    },
+    {
+      "path": "production_images_survive_graph_failures_and_same_timestamp_edits/reject-stale-toolchains.log",
+      "size": 2693,
+      "sha256": "6e9cc227962968c5e63ec33933149d9c40376a02edb7c14f9808a6d2e7695d2d"
+    },
+    {
+      "path": "production_images_survive_graph_failures_and_same_timestamp_edits/source-inputs.json",
+      "size": 90711,
+      "sha256": "824a99d0d598fc89deae3dc28fcf36c451983574d8d08e3f90d17e32a1623274"
+    },
+    {
+      "path": "profile_selection_and_invalid_requests/custom-object-directory.log",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "profile_selection_and_invalid_requests/final-host-toolchain.json",
+      "size": 17392,
+      "sha256": "a88a792d9c2c17b042f98d72bd46e2c22c29a00c37ad5b6f5211ae99b45da8fd"
+    },
+    {
+      "path": "profile_selection_and_invalid_requests/profile-bootstrap.log",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "profile_selection_and_invalid_requests/profile-core.log",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "profile_selection_and_invalid_requests/profile-default.log",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "profile_selection_and_invalid_requests/profile-mixed-selected.log",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "profile_selection_and_invalid_requests/profile-package.log",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "profile_selection_and_invalid_requests/profile-selected.log",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "profile_selection_and_invalid_requests/reject-missing-executor.log",
+      "size": 2038,
+      "sha256": "48058adc594cbe2861154c40f1ce1443de4772fef56fb013ae1c992021e9cd0a"
+    },
+    {
+      "path": "profile_selection_and_invalid_requests/reject-mixed-core.log",
+      "size": 84,
+      "sha256": "663ad6591623c7026048908b5554299466bfa6d611d0d3dd006ccd1486c694e4"
+    },
+    {
+      "path": "profile_selection_and_invalid_requests/reject-mixed-package.log",
+      "size": 84,
+      "sha256": "663ad6591623c7026048908b5554299466bfa6d611d0d3dd006ccd1486c694e4"
+    },
+    {
+      "path": "profile_selection_and_invalid_requests/reject-no-executor.log",
+      "size": 2063,
+      "sha256": "1723257f7929535ed7a123636fc8a5311279e1f2cec999057e552731a87385a0"
+    },
+    {
+      "path": "profile_selection_and_invalid_requests/reject-unknown.log",
+      "size": 1977,
+      "sha256": "ddff5d274e18523b72dc75ec2f924087bda8c0d7c10c7dd841c19858b3ea392a"
+    },
+    {
+      "path": "profile_selection_and_invalid_requests/source-inputs.json",
+      "size": 90711,
+      "sha256": "824a99d0d598fc89deae3dc28fcf36c451983574d8d08e3f90d17e32a1623274"
+    },
+    {
+      "path": "receipt.json",
+      "size": 28815,
+      "sha256": "19f674d5c5077d68648d3eb96eb09699e98264b1cf838cc49958c9394ce7cbbd"
+    },
+    {
+      "path": "reused-toolchain-receipt.json",
+      "size": 15167,
+      "sha256": "023998290ff8f96db0bf7727072a4f9ecf23aa445b9e5525087356d187496458"
+    }
+  ]
+}

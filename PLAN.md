@@ -15,6 +15,12 @@ handling; and changing an explicitly selected compiler's bytes could reuse a
 stale successful build. Saved checkpoints are `2a5d4176`, `5f8bee46` and
 `3ab11ff1`. The clean implementation tree is `6cefa2df`; its final source-bound
 qualification is recorded in the [continuation report](reports/native-build-boundaries-20261202/README.md).
+All 19 host-driver methods and four direct-native integration methods pass
+without skips: 53 commands include ten expected failures, 48 production
+images, 46 compiler fixtures and seven CP/M compiler stages. All 690 copied
+source files in each of four cohorts match the frozen tree; none of the 40
+discoverable forbidden-tool witnesses was invoked. Hosted acceptance remains
+separate from these Linux x86_64 results.
 
 Three previously separate evidence branches are now preserved through normal
 merges: native-host evidence `7aad8e4b` at `72db2629`, production qualification

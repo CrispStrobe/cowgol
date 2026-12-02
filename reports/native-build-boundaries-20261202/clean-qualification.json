@@ -1,0 +1,814 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-02T22:57:07.199241+00:00",
+  "sourceCommit": "3ab11ff106fb9573a7bca72d4ead7e6c59db9246",
+  "sourceTree": "6cefa2dfa73d8df449ad3146133a8d6ab21831a6",
+  "sourceDirty": false,
+  "sourceCheckoutRemainedClean": true,
+  "host": {
+    "system": "Linux",
+    "architecture": "x86_64",
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "pythonExecutable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3"
+  },
+  "hostDriver": {
+    "methods": 19,
+    "passed": 19,
+    "skipped": 0,
+    "logSha256": "352c112d740d9ff02e5b0f24a457aee4729799a7af484002c2d49f1af5841701"
+  },
+  "directNative": {
+    "methods": 4,
+    "passed": 4,
+    "skipped": 0,
+    "commands": 53,
+    "successfulCommands": 43,
+    "expectedFailures": 10,
+    "logSha256": "f008e66e8283d6db3ea0a2427e1d3e2190500ac2406ede7992e2aacf2ad0fe42",
+    "checks": {
+      "core_and_cpm_package_inputs_use_the_direct_host_route": {
+        "passed": true,
+        "sourceInventory": "source-inputs.json",
+        "sourceInventorySha256": "824a99d0d598fc89deae3dc28fcf36c451983574d8d08e3f90d17e32a1623274",
+        "sourceFileCount": 690,
+        "commands": [
+          {
+            "label": "core",
+            "command": [
+              "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+              "scripts/build-native.py",
+              "-j",
+              "2",
+              "core"
+            ],
+            "status": 0,
+            "expectedFailure": false
+          },
+          {
+            "label": "bootstrap-candidates",
+            "command": [
+              "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+              "scripts/build-native.py",
+              "-j",
+              "2",
+              "bootstrap-candidates"
+            ],
+            "status": 0,
+            "expectedFailure": false
+          },
+          {
+            "label": "cpm-package-inputs",
+            "command": [
+              "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+              "scripts/build-native.py",
+              "-j",
+              "2",
+              "cpm-package-inputs"
+            ],
+            "status": 0,
+            "expectedFailure": false
+          },
+          {
+            "label": "elf-cowfe-for-16bit-with-nncgen",
+            "command": [
+              "/workspace/scratch/b9c331231c53/.deps/debian/usr/lib/llvm-19/bin/llvm-readobj",
+              "--program-headers",
+              "--needed-libs",
+              "bin/cowfe-for-16bit-with-nncgen"
+            ],
+            "status": 0,
+            "expectedFailure": false
+          },
+          {
+            "label": "elf-cowbe-for-8080-with-ncgen",
+            "command": [
+              "/workspace/scratch/b9c331231c53/.deps/debian/usr/lib/llvm-19/bin/llvm-readobj",
+              "--program-headers",
+              "--needed-libs",
+              "bin/cowbe-for-8080-with-ncgen"
+            ],
+            "status": 0,
+            "expectedFailure": false
+          },
+          {
+            "label": "elf-cowbe-for-z80-with-ncgen",
+            "command": [
+              "/workspace/scratch/b9c331231c53/.deps/debian/usr/lib/llvm-19/bin/llvm-readobj",
+              "--program-headers",
+              "--needed-libs",
+              "bin/cowbe-for-z80-with-ncgen"
+            ],
+            "status": 0,
+            "expectedFailure": false
+          },
+          {
+            "label": "elf-cowlink-for-ncpm-with-ncgen",
+            "command": [
+              "/workspace/scratch/b9c331231c53/.deps/debian/usr/lib/llvm-19/bin/llvm-readobj",
+              "--program-headers",
+              "--needed-libs",
+              "bin/cowlink-for-ncpm-with-ncgen"
+            ],
+            "status": 0,
+            "expectedFailure": false
+          },
+          {
+            "label": "elf-cowlink-for-ncpmz-with-ncgen",
+            "command": [
+              "/workspace/scratch/b9c331231c53/.deps/debian/usr/lib/llvm-19/bin/llvm-readobj",
+              "--program-headers",
+              "--needed-libs",
+              "bin/cowlink-for-ncpmz-with-ncgen"
+            ],
+            "status": 0,
+            "expectedFailure": false
+          },
+          {
+            "label": "elf-cowasm-for-8080-with-nncgen",
+            "command": [
+              "/workspace/scratch/b9c331231c53/.deps/debian/usr/lib/llvm-19/bin/llvm-readobj",
+              "--program-headers",
+              "--needed-libs",
+              "bin/cowasm-for-8080-with-nncgen"
+            ],
+            "status": 0,
+            "expectedFailure": false
+          },
+          {
+            "label": "elf-cowasm-for-z80-with-nncgen",
+            "command": [
+              "/workspace/scratch/b9c331231c53/.deps/debian/usr/lib/llvm-19/bin/llvm-readobj",
+              "--program-headers",
+              "--needed-libs",
+              "bin/cowasm-for-z80-with-nncgen"
+            ],
+            "status": 0,
+            "expectedFailure": false
+          }
+        ],
+        "hostFixtureExecutions": 46,
+        "bootstrapCandidatesBuilt": true,
+        "cpmPackageInputsSha256": {
+          "bin/cowfe-for-16bit-with-nncgen": "bb09be04c944448f5690489c45bbbc5f533f494ff26af8f2dd4ce8647c3e1600",
+          "bin/cowbe-for-8080-with-ncgen": "c3c92773699bf2bfd08df10c2caeeb8cda38ccfbbe77e0927ad22a487dfc193f",
+          "bin/cowbe-for-z80-with-ncgen": "0bc74b8e050363fbaaed78003a1142ea75ea8d3bde08cfcce2ab0cfbb677afed",
+          "bin/cowlink-for-ncpm-with-ncgen": "85e381fe2d9119250952e7894c8175ff688e17b0c1f05d62e1062419e7f45043",
+          "bin/cowlink-for-ncpmz-with-ncgen": "b2f3b7173554d59a60f7dada36b50777e728fa876c21bf51be45b383eb38ff8a",
+          "bin/cowasm-for-8080-with-nncgen": "2be9d16efbd218a1ffe3f167365db5ffe6ea05459326f4e346a4b5ab037ecd1f",
+          "bin/cowasm-for-z80-with-nncgen": "c6cafff5e6d1a3fc5fbe66b79763e83558e7c027c4810a9471a0380be13d0aa3",
+          ".obj/rt/cpm/+cowgolcoo/cowgol.coo": "9a399442cb2c81fe69364464bb6c1a2daea6061484a54c607292e6b3d71cfc65",
+          ".obj/rt/cpmz/+cowgolcoo/cowgol.coo": "f875590c436c6f6897ea1d2aade261a11831074f865a3042acb85b5084c9f85e"
+        },
+        "inspectedStaticCompilerStages": 7
+      },
+      "explicit_compiler_bytes_invalidate_prior_success": {
+        "passed": true,
+        "sourceInventory": "source-inputs.json",
+        "sourceInventorySha256": "824a99d0d598fc89deae3dc28fcf36c451983574d8d08e3f90d17e32a1623274",
+        "sourceFileCount": 690,
+        "commands": [
+          {
+            "label": "compiler-initial",
+            "command": [
+              "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+              "scripts/build-native.py",
+              "-j",
+              "2",
+              "third_party/lemon/+lemon"
+            ],
+            "status": 0,
+            "expectedFailure": false
+          },
+          {
+            "label": "elf-lemon",
+            "command": [
+              "/workspace/scratch/b9c331231c53/.deps/debian/usr/lib/llvm-19/bin/llvm-readobj",
+              "--program-headers",
+              "--needed-libs",
+              ".obj/third_party/lemon/+lemon/lemon"
+            ],
+            "status": 0,
+            "expectedFailure": false
+          },
+          {
+            "label": "compiler-unchanged",
+            "command": [
+              "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+              "scripts/build-native.py",
+              "-j",
+              "2",
+              "third_party/lemon/+lemon"
+            ],
+            "status": 0,
+            "expectedFailure": false
+          },
+          {
+            "label": "compiler-replaced",
+            "command": [
+              "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+              "scripts/build-native.py",
+              "-j",
+              "2",
+              "third_party/lemon/+lemon"
+            ],
+            "status": 1,
+            "expectedFailure": true
+          },
+          {
+            "label": "compiler-recovered",
+            "command": [
+              "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+              "scripts/build-native.py",
+              "-j",
+              "2",
+              "third_party/lemon/+lemon"
+            ],
+            "status": 0,
+            "expectedFailure": false
+          },
+          {
+            "label": "compiler-final-unchanged",
+            "command": [
+              "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+              "scripts/build-native.py",
+              "-j",
+              "2",
+              "third_party/lemon/+lemon"
+            ],
+            "status": 0,
+            "expectedFailure": false
+          }
+        ],
+        "selectedCompilerRoles": [
+          "cc",
+          "hostcc",
+          "cxx",
+          "hostcxx"
+        ],
+        "sameSizeTimestampProviderMutation": true,
+        "failedBuildPreservesImage": true,
+        "providerPathsContainSpaces": true,
+        "recovery": true,
+        "unchangedBuildsAreNoOps": true
+      },
+      "production_images_survive_graph_failures_and_same_timestamp_edits": {
+        "passed": true,
+        "sourceInventory": "source-inputs.json",
+        "sourceInventorySha256": "824a99d0d598fc89deae3dc28fcf36c451983574d8d08e3f90d17e32a1623274",
+        "sourceFileCount": 690,
+        "commands": [
+          {
+            "label": "production-default",
+            "command": [
+              "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+              "scripts/build-native.py",
+              "-j",
+              "2"
+            ],
+            "status": 0,
+            "expectedFailure": false
+          },
+          {
+            "label": "execute-ncgen",
+            "command": [
+              "bin/examples/helloworld-for-ncgen.exe"
+            ],
+            "status": 0,
+            "expectedFailure": false
+          },
+          {
+            "label": "elf-argv-for-ncgen.exe",
+            "command": [
+              "/workspace/scratch/b9c331231c53/.deps/debian/usr/lib/llvm-19/bin/llvm-readobj",
+              "--program-headers",
+              "--needed-libs",
+              "bin/examples/argv-for-ncgen.exe"
+            ],
+            "status": 0,
+            "expectedFailure": false
+          },
+          {
+            "label": "elf-file-for-ncgen.exe",
+            "command": [
+              "/workspace/scratch/b9c331231c53/.deps/debian/usr/lib/llvm-19/bin/llvm-readobj",
+              "--program-headers",
+              "--needed-libs",
+              "bin/examples/file-for-ncgen.exe"
+            ],
+            "status": 0,
+            "expectedFailure": false
+          },
+          {
+            "label": "elf-filetester-for-ncgen.exe",
+            "command": [
+              "/workspace/scratch/b9c331231c53/.deps/debian/usr/lib/llvm-19/bin/llvm-readobj",
+              "--program-headers",
+              "--needed-libs",
+              "bin/examples/filetester-for-ncgen.exe"
+            ],
+            "status": 0,
+            "expectedFailure": false
+          },
+          {
+            "label": "elf-helloworld-for-ncgen.exe",
+            "command": [
+              "/workspace/scratch/b9c331231c53/.deps/debian/usr/lib/llvm-19/bin/llvm-readobj",
+              "--program-headers",
+              "--needed-libs",
+              "bin/examples/helloworld-for-ncgen.exe"
+            ],
+            "status": 0,
+            "expectedFailure": false
+          },
+          {
+            "label": "elf-icando-for-ncgen.exe",
+            "command": [
+              "/workspace/scratch/b9c331231c53/.deps/debian/usr/lib/llvm-19/bin/llvm-readobj",
+              "--program-headers",
+              "--needed-libs",
+              "bin/examples/icando-for-ncgen.exe"
+            ],
+            "status": 0,
+            "expectedFailure": false
+          },
+          {
+            "label": "elf-mandel-for-ncgen.exe",
+            "command": [
+              "/workspace/scratch/b9c331231c53/.deps/debian/usr/lib/llvm-19/bin/llvm-readobj",
+              "--program-headers",
+              "--needed-libs",
+              "bin/examples/mandel-for-ncgen.exe"
+            ],
+            "status": 0,
+            "expectedFailure": false
+          },
+          {
+            "label": "execute-nncgen",
+            "command": [
+              "bin/examples/helloworld-for-nncgen.exe"
+            ],
+            "status": 0,
+            "expectedFailure": false
+          },
+          {
+            "label": "elf-argv-for-nncgen.exe",
+            "command": [
+              "/workspace/scratch/b9c331231c53/.deps/debian/usr/lib/llvm-19/bin/llvm-readobj",
+              "--program-headers",
+              "--needed-libs",
+              "bin/examples/argv-for-nncgen.exe"
+            ],
+            "status": 0,
+            "expectedFailure": false
+          },
+          {
+            "label": "elf-file-for-nncgen.exe",
+            "command": [
+              "/workspace/scratch/b9c331231c53/.deps/debian/usr/lib/llvm-19/bin/llvm-readobj",
+              "--program-headers",
+              "--needed-libs",
+              "bin/examples/file-for-nncgen.exe"
+            ],
+            "status": 0,
+            "expectedFailure": false
+          },
+          {
+            "label": "elf-filetester-for-nncgen.exe",
+            "command": [
+              "/workspace/scratch/b9c331231c53/.deps/debian/usr/lib/llvm-19/bin/llvm-readobj",
+              "--program-headers",
+              "--needed-libs",
+              "bin/examples/filetester-for-nncgen.exe"
+            ],
+            "status": 0,
+            "expectedFailure": false
+          },
+          {
+            "label": "elf-helloworld-for-nncgen.exe",
+            "command": [
+              "/workspace/scratch/b9c331231c53/.deps/debian/usr/lib/llvm-19/bin/llvm-readobj",
+              "--program-headers",
+              "--needed-libs",
+              "bin/examples/helloworld-for-nncgen.exe"
+            ],
+            "status": 0,
+            "expectedFailure": false
+          },
+          {
+            "label": "elf-icando-for-nncgen.exe",
+            "command": [
+              "/workspace/scratch/b9c331231c53/.deps/debian/usr/lib/llvm-19/bin/llvm-readobj",
+              "--program-headers",
+              "--needed-libs",
+              "bin/examples/icando-for-nncgen.exe"
+            ],
+            "status": 0,
+            "expectedFailure": false
+          },
+          {
+            "label": "elf-mandel-for-nncgen.exe",
+            "command": [
+              "/workspace/scratch/b9c331231c53/.deps/debian/usr/lib/llvm-19/bin/llvm-readobj",
+              "--program-headers",
+              "--needed-libs",
+              "bin/examples/mandel-for-nncgen.exe"
+            ],
+            "status": 0,
+            "expectedFailure": false
+          },
+          {
+            "label": "alias-all",
+            "command": [
+              "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+              "scripts/build-native.py",
+              "-j",
+              "2",
+              "all"
+            ],
+            "status": 0,
+            "expectedFailure": false
+          },
+          {
+            "label": "alias-production",
+            "command": [
+              "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+              "scripts/build-native.py",
+              "-j",
+              "2",
+              "production"
+            ],
+            "status": 0,
+            "expectedFailure": false
+          },
+          {
+            "label": "missing-full",
+            "command": [
+              "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+              "scripts/build-native.py",
+              "-j",
+              "2",
+              "full"
+            ],
+            "status": 1,
+            "expectedFailure": true
+          },
+          {
+            "label": "missing-references",
+            "command": [
+              "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+              "scripts/build-native.py",
+              "-j",
+              "2",
+              "references"
+            ],
+            "status": 1,
+            "expectedFailure": true
+          },
+          {
+            "label": "production-after-failed-full",
+            "command": [
+              "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+              "scripts/build-native.py",
+              "-j",
+              "2"
+            ],
+            "status": 0,
+            "expectedFailure": false
+          },
+          {
+            "label": "reject-stale-native_targets",
+            "command": [
+              "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+              "scripts/build-native.py",
+              "-j",
+              "2",
+              "target/ncpm"
+            ],
+            "status": 1,
+            "expectedFailure": true
+          },
+          {
+            "label": "recover-native_targets",
+            "command": [
+              "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+              "scripts/build-native.py",
+              "-j",
+              "2",
+              "target/ncpm"
+            ],
+            "status": 0,
+            "expectedFailure": false
+          },
+          {
+            "label": "reject-stale-toolchains",
+            "command": [
+              "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+              "scripts/build-native.py",
+              "-j",
+              "2",
+              "target/nncgen"
+            ],
+            "status": 1,
+            "expectedFailure": true
+          },
+          {
+            "label": "recover-toolchains",
+            "command": [
+              "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+              "scripts/build-native.py",
+              "-j",
+              "2",
+              "target/nncgen"
+            ],
+            "status": 0,
+            "expectedFailure": false
+          },
+          {
+            "label": "production-final-recovery",
+            "command": [
+              "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+              "scripts/build-native.py",
+              "-j",
+              "2"
+            ],
+            "status": 0,
+            "expectedFailure": false
+          }
+        ],
+        "productionImages": 48,
+        "imageSha256": {
+          "bin/examples/argv-for-ncgen.exe": "7c5be3ee6fdc2636a01cd4d74bab4bd7a6843e00e46a28b57a2ba23e5a1f1985",
+          "bin/examples/file-for-ncgen.exe": "bbabf4b3727279890194dd6415c9c8008efba43fb44b8c7aef77a17b6a73d038",
+          "bin/examples/filetester-for-ncgen.exe": "24b370bed382b696603e2f6acaf5e25e3ac8697224bcdc00cd0761e09a1cd2a3",
+          "bin/examples/helloworld-for-ncgen.exe": "1258f839842b9ffecccc515e70c6605a00f1d870ed967d457d26d27387650cf4",
+          "bin/examples/icando-for-ncgen.exe": "2ea99bb6c5ec554d6a2934d67d3c0e472f604c40c8e5511c03699e2e46b754e1",
+          "bin/examples/mandel-for-ncgen.exe": "46b6b380afdbc22450a1d167929c7d62e2264d48b84d4f713153e311fa534c8d",
+          "bin/examples/argv-for-nncgen.exe": "2fd39d9d027af854e7c1c60bca9308cfd142cd5d9f08b0eb92f101be818930ff",
+          "bin/examples/file-for-nncgen.exe": "020d185e5000fba508f0af64828bab5adb2c7343b3ee8bcd374e8071ebc3677f",
+          "bin/examples/filetester-for-nncgen.exe": "08203349168e9b46005eb6f8c10ab1998b263f52e3c70a1e4a5eb213c1386de1",
+          "bin/examples/helloworld-for-nncgen.exe": "c4191cd60b5221cc9c27686a9604a05c5a91f62d9a2cedc0fc2f3dcb4a3b3176",
+          "bin/examples/icando-for-nncgen.exe": "74b9a78147db928b0bbd4c984f9659a18d64c1c7204a13acba1d2a746a5c6170",
+          "bin/examples/mandel-for-nncgen.exe": "8751a0ef55364035c994db0d46663644d951822e91806fb1dd439a3215a9f826",
+          "bin/examples/argv-for-ncpm.com": "47952a26796587fbb33ce1708e956d8d1ba5786e64ace4345e10d9c93c41255a",
+          "bin/examples/file-for-ncpm.com": "b5a93f1cf755092c79a4479de40feaebe99b177ab968d4d6f7f93df25a92a6f8",
+          "bin/examples/filetester-for-ncpm.com": "518728f83c2f48d51facc81a40cc53ada3298c69e6b5090a5948bcac8dad4e33",
+          "bin/examples/helloworld-for-ncpm.com": "db7578c8865e5ceb0a04fe7bd6f6f8c67151e121b7220ef1fe810551c7aae7fb",
+          "bin/examples/icando-for-ncpm.com": "54463c87b63331d0fb6844f3213364884f9404d89fa3152f2e1ca15baf2b8fa4",
+          "bin/examples/mandel-for-ncpm.com": "8a4bd9dad12778b9f10f050ba8798409f4f6ae3ec6359a854316d5ce27abeb7b",
+          "bin/examples/argv-for-ncpmz.com": "53d1d9a7c1b1feeb9afc848b3ff7efae5d5c4bfa83bd74588eb3d08a7d2453bb",
+          "bin/examples/file-for-ncpmz.com": "14a48905eb8b0b479aae72ecc62266273eb0cf5bca56327738b9052197023030",
+          "bin/examples/filetester-for-ncpmz.com": "e536629096e7740a3cbac7820301a9dd6575f1b03788a85bc50aa4d5504f0924",
+          "bin/examples/helloworld-for-ncpmz.com": "1350115d2f9837f2c52290ab16778e044b575733b70716e28e30ebfd3675da34",
+          "bin/examples/icando-for-ncpmz.com": "dbd02ba9a40abba7f1cc79e4e20cb32bd357048e6b6729544ed56c9dcbc3823d",
+          "bin/examples/mandel-for-ncpmz.com": "a5340d496dc3ec2a7c99eace50ccd2bb081898ef2b30f09543be9b6be92afdbc",
+          "bin/examples/argv-for-unixv7.exe": "7c499ac2661ac35dccc5141d52036c9b6e23533482cd6a644c0e7f4c097793ae",
+          "bin/examples/file-for-unixv7.exe": "04171b55c85eecdde00dfa50b301606e92edc04eb6cfd18b8474804ec0499831",
+          "bin/examples/filetester-for-unixv7.exe": "26cac48fe7da3697fb632302efe354f1ca0c2a118a72464e7fe0b61e80268c45",
+          "bin/examples/helloworld-for-unixv7.exe": "9e0206fdee77966b38b7b0d6a1fdce80d0d175d2257170ad2891705a8dfd2ac0",
+          "bin/examples/icando-for-unixv7.exe": "c5494d804dc9d811652988d6f168075bc3c398c43ad21e71a2141c5c86a405c5",
+          "bin/examples/mandel-for-unixv7.exe": "1bb9189bcac9e3a7a85a176c02d88b8aa49063f834c8c2be303863551243c461",
+          "bin/examples/argv-for-bk10dx.exe": "a5a03091e3981060283f71226e73dd9c88c093eae27df69c61120964e6f67f1d",
+          "bin/examples/file-for-bk10dx.exe": "9dd7aaf14ada82c94c0d3e117f20eff6afd9acafb1060c631002337aff26b617",
+          "bin/examples/filetester-for-bk10dx.exe": "b52fa5742c9a919828ec661e6052a8a76fde05c679ec15f4694ae01278ab5cca",
+          "bin/examples/helloworld-for-bk10dx.exe": "e0542820f4389fd618d988cfeb9990205cabc8bcc79ce74b79577e46e15108a2",
+          "bin/examples/icando-for-bk10dx.exe": "0ef3f86a264333371613e682cd268d7f547794e90f7189338842dd7cd43d7f19",
+          "bin/examples/mandel-for-bk10dx.exe": "71d2e3a51f9d1dbb56a6f5b590f6f23eb47f59dec87127be490743536f0ddab8",
+          "bin/examples/argv-for-fuzix6303.exe": "192b7ba7d91ab76044a284941901e8a32cbba2e1d58673d48ff9c34bb664124c",
+          "bin/examples/file-for-fuzix6303.exe": "6ef4e2a9a6fd8fe6ec47bc4b15fa705ff14f8201b010104e77e3b5fa0fb5b8cc",
+          "bin/examples/filetester-for-fuzix6303.exe": "07103791fc2bc09155b996cc4c8828a5bb859da35f65b9f5e893dbcfcd18c579",
+          "bin/examples/helloworld-for-fuzix6303.exe": "8b58354a6d71bb43e27d2dc69a9338faa19c3497ff00aae200b45d9820bc4c65",
+          "bin/examples/icando-for-fuzix6303.exe": "789cfdfeca28def047c978331f5c01ae6a17fbd0a0c97aa32baef61351ef16f3",
+          "bin/examples/mandel-for-fuzix6303.exe": "cf0d3c8d362559dd41fdfd27adf4184fffcece95195a26dc272143861bb06b0e",
+          "bin/examples/argv-for-msdos.exe": "259aeb4031b2a09048932e642cdb56b462e9d855bd9086199ad721809714d8ea",
+          "bin/examples/file-for-msdos.exe": "f44b4c720d4ae1301c5034f4a61dfbd4015509878f93f6fd2127cb66639cc976",
+          "bin/examples/filetester-for-msdos.exe": "cee52d446a759c1bd150aeb994f2f18bbb19bde90dd5844b0c0d999aa69b7598",
+          "bin/examples/helloworld-for-msdos.exe": "9d0afd9d4e005a5ac4a6144da91d4c4540f5427f74007fb35daef74f558fe289",
+          "bin/examples/icando-for-msdos.exe": "24064a450c3704d4c3d97d06dc20cdae0ac60a12b7b0e4af4b274fe9de1d8435",
+          "bin/examples/mandel-for-msdos.exe": "914e9c3d71312760a420935794baffa55ba5f1178824e0b0e23753a3650b9f28"
+        },
+        "executedHostTargets": [
+          "ncgen",
+          "nncgen"
+        ],
+        "inspectedStaticHostImages": 12,
+        "sameSizeTimestampMetadataMutations": 2,
+        "aliasesPreserveImages": true,
+        "failedGraphPreservesImages": true,
+        "recovery": true
+      },
+      "profile_selection_and_invalid_requests": {
+        "passed": true,
+        "sourceInventory": "source-inputs.json",
+        "sourceInventorySha256": "824a99d0d598fc89deae3dc28fcf36c451983574d8d08e3f90d17e32a1623274",
+        "sourceFileCount": 690,
+        "commands": [
+          {
+            "label": "profile-default",
+            "command": [
+              "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+              "scripts/build-native.py",
+              "-j",
+              "2",
+              "--generate-only"
+            ],
+            "status": 0,
+            "expectedFailure": false
+          },
+          {
+            "label": "profile-core",
+            "command": [
+              "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+              "scripts/build-native.py",
+              "-j",
+              "2",
+              "--generate-only",
+              "core"
+            ],
+            "status": 0,
+            "expectedFailure": false
+          },
+          {
+            "label": "profile-bootstrap",
+            "command": [
+              "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+              "scripts/build-native.py",
+              "-j",
+              "2",
+              "--generate-only",
+              "bootstrap-candidates"
+            ],
+            "status": 0,
+            "expectedFailure": false
+          },
+          {
+            "label": "profile-package",
+            "command": [
+              "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+              "scripts/build-native.py",
+              "-j",
+              "2",
+              "--generate-only",
+              "cpm-package-inputs"
+            ],
+            "status": 0,
+            "expectedFailure": false
+          },
+          {
+            "label": "profile-selected",
+            "command": [
+              "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+              "scripts/build-native.py",
+              "-j",
+              "2",
+              "--generate-only",
+              "target/ncpm",
+              "target/msdos"
+            ],
+            "status": 0,
+            "expectedFailure": false
+          },
+          {
+            "label": "profile-mixed-selected",
+            "command": [
+              "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+              "scripts/build-native.py",
+              "-j",
+              "2",
+              "--generate-only",
+              "target/ncpm",
+              "check/nncgen"
+            ],
+            "status": 0,
+            "expectedFailure": false
+          },
+          {
+            "label": "reject-mixed-core",
+            "command": [
+              "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+              "scripts/build-native.py",
+              "-j",
+              "2",
+              "--generate-only",
+              "core",
+              "target/ncpm"
+            ],
+            "status": 1,
+            "expectedFailure": true
+          },
+          {
+            "label": "reject-mixed-package",
+            "command": [
+              "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+              "scripts/build-native.py",
+              "-j",
+              "2",
+              "--generate-only",
+              "cpm-package-inputs",
+              "all"
+            ],
+            "status": 1,
+            "expectedFailure": true
+          },
+          {
+            "label": "reject-unknown",
+            "command": [
+              "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+              "scripts/build-native.py",
+              "-j",
+              "2",
+              "--generate-only",
+              "target/not-a-target"
+            ],
+            "status": 1,
+            "expectedFailure": true
+          },
+          {
+            "label": "reject-no-executor",
+            "command": [
+              "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+              "scripts/build-native.py",
+              "-j",
+              "2",
+              "--generate-only",
+              "check/bk10dx"
+            ],
+            "status": 1,
+            "expectedFailure": true
+          },
+          {
+            "label": "reject-missing-executor",
+            "command": [
+              "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+              "scripts/build-native.py",
+              "-j",
+              "2",
+              "--generate-only",
+              "check/ncpm"
+            ],
+            "status": 1,
+            "expectedFailure": true
+          },
+          {
+            "label": "custom-object-directory",
+            "command": [
+              "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+              "scripts/build-native.py",
+              "-j",
+              "2",
+              "--generate-only",
+              "--objdir",
+              ".custom-objects",
+              "core",
+              "CFLAGS=-O1"
+            ],
+            "status": 0,
+            "expectedFailure": false
+          }
+        ],
+        "generateOnlyProfiles": 6,
+        "rejectedRequests": 5,
+        "alternateObjectDirectory": true,
+        "explicitBuildVariable": true
+      }
+    }
+  },
+  "sourceInventories": [
+    {
+      "case": "core_and_cpm_package_inputs_use_the_direct_host_route",
+      "files": 690,
+      "sha256": "824a99d0d598fc89deae3dc28fcf36c451983574d8d08e3f90d17e32a1623274",
+      "allFilesMatchFrozenTree": true
+    },
+    {
+      "case": "explicit_compiler_bytes_invalidate_prior_success",
+      "files": 690,
+      "sha256": "824a99d0d598fc89deae3dc28fcf36c451983574d8d08e3f90d17e32a1623274",
+      "allFilesMatchFrozenTree": true
+    },
+    {
+      "case": "production_images_survive_graph_failures_and_same_timestamp_edits",
+      "files": 690,
+      "sha256": "824a99d0d598fc89deae3dc28fcf36c451983574d8d08e3f90d17e32a1623274",
+      "allFilesMatchFrozenTree": true
+    },
+    {
+      "case": "profile_selection_and_invalid_requests",
+      "files": 690,
+      "sha256": "824a99d0d598fc89deae3dc28fcf36c451983574d8d08e3f90d17e32a1623274",
+      "allFilesMatchFrozenTree": true
+    }
+  ],
+  "uniqueCopiedSourceFiles": 690,
+  "forbiddenCommandWitnessesPerCohort": 40,
+  "forbiddenCommandInvocations": 0,
+  "archive": {
+    "path": "clean-3ab11ff1-evidence.tar.gz",
+    "size": 213227,
+    "sha256": "3e705a649dd9028ad4a76bb0c513bac7eda1080a3b06664ceca705cb57387b77",
+    "files": 66,
+    "manifestSha256": "7ed56f0d01904dda0a98c0e1d44bbac281641c009f4abcb18d35d14de12ffcf5"
+  },
+  "scope": "Linux x86_64 local source-bound qualification; hosted current-head acceptance remains separate.",
+  "hostToolRuntimeClosureComplete": false,
+  "packagePolicySatisfied": false
+}

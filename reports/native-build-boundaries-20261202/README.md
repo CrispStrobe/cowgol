@@ -81,9 +81,27 @@ this bounded command/file identity claim.
 Final qualification runs from a separate clean checkout of
 `3ab11ff106fb9573a7bca72d4ead7e6c59db9246`, tree
 `6cefa2dfa73d8df449ad3146133a8d6ab21831a6`, on Linux x86_64.
-The 19 host-driver methods pass without skips. The full direct-native
-integration replay is running; its final receipt and outcome will be added
-before this continuation is reported complete.
+The checkout was clean before qualification and remained clean afterward.
+The complete direct-native replay took 587.154 seconds.
+
+| Gate | Actual result |
+| --- | --- |
+| Host-driver boundary and real compiler tests | 19 methods passed; no skips |
+| Direct-native integration | All four methods passed; 53 commands, including ten expected failures |
+| Normal production | 48 images across eight targets; both generated host hello programs executed successfully |
+| Core and CP/M package inputs | 46 compiler fixtures passed; bootstrap candidates, seven compiler stages and two CP/M runtime inputs completed |
+| Independent static ELF inspections | 20 outputs: 12 host examples, seven compiler stages and the explicit-provider Lemon executable; no interpreter, dynamic segment or needed shared libraries |
+| Incremental and recovery controls | Unchanged builds are no-ops; changed explicit compiler and two same-size/timestamp metadata edits are detected; failed builds preserve images and recovery restores their original hashes |
+| Source/provider isolation | All 690 copied files in each of four cohorts match the frozen Git tree; all 40 forbidden-tool witnesses remain uninvoked |
+
+The [clean qualification receipt](clean-qualification.json) retains the full
+case/command records, source inventories, tool identities and artifact digest.
+The [66-file evidence archive](clean-3ab11ff1-evidence.tar.gz) contains complete
+command logs, original inventories, final provider receipts and a manifest.
+Every archived file and every source inventory was independently verified;
+the [external manifest](clean-qualification-manifest.json) retains its per-file
+sizes and SHA-256 digests. The archive SHA-256 is
+`3e705a649dd9028ad4a76bb0c513bac7eda1080a3b06664ceca705cb57387b77`.
 
 The [host-driver evidence](host-driver/metadata.json) preserves both actual
 counterexamples, original working-tree test logs and the clean final log.
@@ -99,10 +117,13 @@ qualification is claimed.
 
 ## Hosted integration and next step
 
-The earlier #51 CI state belongs to `208c85ba`, not these repairs. At the latest
-review observation its original-source, Musashi and C bridge workflows had
-passed; four workflows were running, four queued and eight skipped. Those are
-workflow counts, not a count of successful substantive jobs or a final gate.
+The earlier #51 CI state belongs to `208c85ba`, not these repairs. A later
+session observation records successful original-source, Musashi, C bridge,
+native compiler, direct-native, isolated-core and owned-Z80 workflows, with
+four portable workflows still queued and eight optional workflows skipped.
+Those are workflow counts, not a count of successful substantive jobs or a
+final gate. The earlier three-success observation is superseded, while its
+original sources and queue history remain unchanged.
 
 The continuation remains separate from #51 while its prerequisite is open.
 Require the current continuation's applicable hosted direct-native,
