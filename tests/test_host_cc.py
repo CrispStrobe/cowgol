@@ -10,12 +10,151 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts/host-cc.py"
 SPEC = importlib.util.spec_from_file_location("host_cc", SCRIPT)
 DRIVER = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(DRIVER)
+
+
+class HostDriverBoundaryTests(unittest.TestCase):
+    """Driver controls runnable without an installed native C toolchain."""
+
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory(prefix="cowgol host boundary ")
+        self.addCleanup(temporary.cleanup)
+        self.work = Path(temporary.name)
+        self.source = self.work / "program.c"
+        self.source.write_bytes(b"int main(void) { return 0; }\n")
+        self.binary = self.work / "previous program"
+        self.binary.write_bytes(b"previous output")
+        self.include = self.work / "musl headers"
+        self.resource = self.work / "clang resources"
+        self.include.mkdir()
+        (self.resource / "include").mkdir(parents=True)
+        (self.include / "stdio.h").write_bytes(b"/* first musl header */\n")
+        (self.resource / "include" / "stddef.h").write_bytes(b"/* first clang header */\n")
+        self.clang = self.work / "compiler.py"
+        self.clang.write_text("raise SystemExit(0)\n")
+        self.linker = self.work / "lld"
+        self.linker.write_bytes(b"same version, first implementation")
+        self.runtime = {}
+        for name in ("crt1.o", "crti.o", "crtn.o", "libc.a", "compiler-rt"):
+            path = self.work / name
+            path.write_bytes(name.encode())
+            self.runtime[name] = path
+        self.config = {"clang": [sys.executable, str(self.clang)], "lld": str(self.linker),
+                       "clangVersion": "clang version unchanged", "linkerVersion": "LLD unchanged",
+                       "architecture": "x86_64", "machine": 62, "resource": self.resource,
+                       "include": self.include, "runtime": self.runtime}
+
+    def test_driver_and_linker_escape_options_are_rejected_without_invoking_a_child(self):
+        # Every spelling can redirect output, inject lower-level options or
+        # acquire inputs outside the fixed normal-provider argument contract.
+        cases = (["-o" + str(self.source)], ["--output=" + str(self.source)],
+                 ["-Wl,-o," + str(self.source)], ["-Wl,--Map=" + str(self.source)],
+                 ["-Xlinker", "-o", "-Xlinker", str(self.source)],
+                 ["-Xclang", "-o", "-Xclang", str(self.source)],
+                 ["--config=" + str(self.source)], ["@" + str(self.source)],
+                 ["-Wp,-MD," + str(self.source)], ["-Wa,-o," + str(self.source)],
+                 ["-MF", str(self.source)], ["-save-temps"], ["-MJ", str(self.source)],
+                 ["-serialize-diagnostics", str(self.source)], ["-fplugin=" + str(self.source)],
+                 ["-B", str(self.work)], ["-l:libc.a"], ["-L", str(self.work)],
+                 ["--target=i386-linux-musl"], ["-x", "c++"])
+        original = self.source.read_bytes()
+        for options in cases:
+            with self.subTest(options=options), mock.patch.object(DRIVER.subprocess, "run") as child:
+                with self.assertRaises(ValueError):
+                    DRIVER.compile_c(self.config, [*options, str(self.source), "-o", str(self.binary)])
+                child.assert_not_called()
+                self.assertEqual(self.source.read_bytes(), original)
+                self.assertEqual(self.binary.read_bytes(), b"previous output")
+
+    def test_forced_header_alias_and_missing_input_are_rejected(self):
+        for options in (["-include", str(self.binary)], [str(self.work / "missing.c")]):
+            with self.subTest(options=options), mock.patch.object(DRIVER.subprocess, "run") as child:
+                with self.assertRaisesRegex(ValueError, "aliases|existing regular file"):
+                    DRIVER.compile_c(self.config, [*options, str(self.source), "-o", str(self.binary)])
+                child.assert_not_called()
+                self.assertEqual(self.binary.read_bytes(), b"previous output")
+
+    def test_implicit_toolchain_inputs_cannot_be_overwritten(self):
+        for path in (self.runtime["libc.a"], self.linker, self.include / "stdio.h",
+                     self.resource / "include/new-header.h"):
+            with self.subTest(path=path.name), mock.patch.object(DRIVER.subprocess, "run") as child:
+                before = path.read_bytes() if path.exists() else None
+                with self.assertRaisesRegex(ValueError, "toolchain"):
+                    DRIVER.compile_c(self.config, [str(self.source), "-o", str(path)])
+                child.assert_not_called()
+                self.assertEqual(path.read_bytes() if path.exists() else None, before)
+
+    def test_provider_environment_cannot_inject_options_or_secondary_outputs(self):
+        dangerous = {"CCC_OVERRIDE_OPTIONS": "^-fno-integrated-as",
+                     "DEPENDENCIES_OUTPUT": str(self.source),
+                     "CC_PRINT_OPTIONS_FILE": str(self.source), "CPATH": str(self.work),
+                     "CLANG_CONFIG_FILE_USER_DIR": str(self.work)}
+        with mock.patch.dict(os.environ, dangerous), mock.patch.object(DRIVER.subprocess, "run") as child:
+            child.return_value.returncode = 1
+            self.assertEqual(DRIVER.compile_c(self.config, [str(self.source), "-o", str(self.binary)]), 1)
+            environment = child.call_args.kwargs["env"]
+            self.assertTrue(set(dangerous).isdisjoint(environment))
+            self.assertIn("--no-default-config", child.call_args.args[0])
+        self.assertEqual(self.binary.read_bytes(), b"previous output")
+
+    def test_provider_override_names_one_executable_without_injected_arguments(self):
+        environment = {"COWGOL_CLANG": f"{sys.executable} --config=escape.cfg",
+                       "COWGOL_LLD": sys.executable}
+        with mock.patch.dict(os.environ, environment), mock.patch.object(DRIVER.platform, "system", return_value="Linux"), \
+                mock.patch.object(DRIVER.platform, "machine", return_value="x86_64"), \
+                mock.patch.object(DRIVER.subprocess, "run") as child:
+            with self.assertRaisesRegex(ValueError, "without options"):
+                DRIVER.configuration()
+            child.assert_not_called()
+
+    def test_in_place_provider_and_header_changes_invalidate_descriptor(self):
+        config = dict(self.config, clang=[str(self.clang)])
+        initial = DRIVER.describe(config)
+        self.assertEqual(initial, DRIVER.describe(config))
+        for path, group in ((self.clang, "providerInputs"), (self.linker, "providerInputs"),
+                            (self.include / "stdio.h", "headerTrees"),
+                            (self.resource / "include/stddef.h", "headerTrees")):
+            with self.subTest(path=path.name):
+                previous = DRIVER.describe(config)
+                path.write_bytes(path.read_bytes() + b" changed in place")
+                current = DRIVER.describe(config)
+                self.assertNotEqual(previous[group], current[group])
+                self.assertEqual(previous["runtimeInputs"], current["runtimeInputs"])
+                self.assertEqual(previous["compilerVersion"], current["compilerVersion"])
+        (self.include / "forward").symlink_to(self.resource / "include", target_is_directory=True)
+        previous = DRIVER.describe(config)
+        (self.resource / "include/stddef.h").write_bytes(b"changed through header directory alias")
+        self.assertNotEqual(previous["headerTrees"][0], DRIVER.describe(config)["headerTrees"][0])
+
+    def test_source_mutation_and_false_success_leave_previous_output(self):
+        # Preprocessing exercises publication without treating fake bytes as a
+        # real compiler binary. Mutation is injected by an actual child.
+        self.clang.write_text("import sys\nfrom pathlib import Path\n"
+                              "Path(sys.argv[sys.argv.index('-o')+1]).write_bytes(b'complete output')\n"
+                              f"Path({str(self.source)!r}).write_bytes(b'changed source')\n")
+        with self.assertRaisesRegex(ValueError, "input changed"):
+            DRIVER.compile_c(self.config, ["-E", str(self.source), "-o", str(self.binary)])
+        self.assertEqual(self.binary.read_bytes(), b"previous output")
+        self.assertFalse(list(self.work.glob("cowgol-native-*")))
+        self.clang.write_text("raise SystemExit(0)\n")
+        with self.assertRaisesRegex(ValueError, "without producing an output"):
+            DRIVER.compile_c(self.config, ["-E", str(self.source), "-o", str(self.binary)])
+        self.assertEqual(self.binary.read_bytes(), b"previous output")
+
+    def test_publication_failure_preserves_previous_output_and_removes_stage(self):
+        self.clang.write_text("import sys\nfrom pathlib import Path\n"
+                              "Path(sys.argv[sys.argv.index('-o')+1]).write_bytes(b'complete output')\n")
+        with mock.patch.object(DRIVER.Path, "replace", side_effect=OSError("publication denied")):
+            with self.assertRaisesRegex(OSError, "publication denied"):
+                DRIVER.compile_c(self.config, ["-E", str(self.source), "-o", str(self.binary)])
+        self.assertEqual(self.binary.read_bytes(), b"previous output")
+        self.assertFalse(list(self.work.glob("cowgol-native-*")))
 
 
 class NativeHostCompilerTests(unittest.TestCase):

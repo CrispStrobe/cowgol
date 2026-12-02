@@ -29,7 +29,7 @@ for arch in ARCHS:
         name="arch-" + arch,
         ins=["./arch" + arch + ".coh"],
         outs=["=archlink.coh"],
-        commands=["cp $[ins] $[outs]"],
+        commands=["$(CP) $[ins] $[outs]"],
         label="COPY",
     )
 

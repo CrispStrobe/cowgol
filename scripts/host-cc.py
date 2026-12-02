@@ -12,6 +12,7 @@ import json
 import os
 from pathlib import Path
 import platform
+import re
 import shlex
 import shutil
 import struct
@@ -33,8 +34,22 @@ def command(name, default):
     return words
 
 
+def compiler_environment():
+    environment = dict(os.environ)
+    # LLVM's diagnostic/debug environment can inject driver options or write
+    # extra outputs independently of argv. It is not part of this provider.
+    for name in ("CPATH", "C_INCLUDE_PATH", "CPLUS_INCLUDE_PATH", "OBJC_INCLUDE_PATH",
+                 "LIBRARY_PATH", "COMPILER_PATH", "GCC_EXEC_PREFIX", "CCC_OVERRIDE_OPTIONS",
+                 "CLANG_CONFIG_FILE_USER_DIR", "CLANG_CONFIG_FILE_SYSTEM_DIR",
+                 "DEPENDENCIES_OUTPUT", "SUNPRO_DEPENDENCIES", "CC_LOG_DIAGNOSTICS_FILE",
+                 "CC_PRINT_OPTIONS_FILE", "CC_PRINT_HEADERS_FILE", "CC_PRINT_PROC_STAT_FILE"):
+        environment.pop(name, None)
+    return environment
+
+
 def output(words):
-    result = subprocess.run(words, capture_output=True, text=True, timeout=30)
+    result = subprocess.run(words, capture_output=True, text=True, timeout=30,
+                            env=compiler_environment())
     if result.returncode:
         raise ValueError(f"tool probe failed: {shlex.join(words)}\n{result.stderr}")
     return result.stdout.strip()
@@ -53,12 +68,12 @@ def configuration():
     arch, machine = ARCHITECTURES[platform.machine().lower()]
     clang = command("COWGOL_CLANG", "clang")
     linker = command("COWGOL_LLD", "ld.lld")
-    if len(linker) != 1:
-        raise ValueError("COWGOL_LLD must name one linker executable")
-    clang_version, lld_version = output([*clang, "--version"]), output([*linker, "--version"])
+    if len(clang) != 1 or len(linker) != 1:
+        raise ValueError("COWGOL_CLANG and COWGOL_LLD must each name one executable without options")
+    clang_version, lld_version = output([*clang, "--no-default-config", "--version"]), output([*linker, "--version"])
     if "clang version" not in clang_version.lower() or "LLD" not in lld_version:
         raise ValueError("normal native C toolchain requires Clang and LLVM LLD")
-    resource = Path(output([*clang, "-print-resource-dir"]))
+    resource = Path(output([*clang, "--no-default-config", "-print-resource-dir"]))
     require_file(resource / "include/stddef.h", "Clang builtin headers")
     prefix = Path(os.environ.get("COWGOL_MUSL_ROOT", "/usr")).resolve()
     candidates = [(prefix / f"include/{arch}-linux-musl", prefix / f"lib/{arch}-linux-musl"),
@@ -73,7 +88,7 @@ def configuration():
                for name in ("crt1.o", "crti.o", "libc.a", "crtn.o")}
     builtin_path = os.environ.get("COWGOL_COMPILER_RT")
     if not builtin_path:
-        builtin_path = output([*clang, f"--target={arch}-linux-musl", "--rtlib=compiler-rt",
+        builtin_path = output([*clang, "--no-default-config", f"--target={arch}-linux-musl", "--rtlib=compiler-rt",
                                "--print-libgcc-file-name"])
     runtime["compiler-rt"] = require_file(Path(builtin_path),
         "LLVM compiler-rt builtins (install the matching libclang-rt development package "
@@ -85,13 +100,53 @@ def configuration():
             "resource": resource, "include": include.resolve(), "runtime": runtime}
 
 
+def file_identity(path):
+    path = Path(path).resolve(strict=True)
+    digest = hashlib.sha256()
+    size = 0
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(block)
+            size += len(block)
+    return {"path": str(path), "size": size, "sha256": digest.hexdigest()}
+
+
+def header_identity(root):
+    root = Path(root).resolve(strict=True)
+    records = []
+
+    def visit(directory, ancestors):
+        real = directory.resolve(strict=True)
+        if real in ancestors:
+            raise ValueError(f"recursive header directory: {directory}")
+        for path in sorted(directory.iterdir()):
+            if path.is_dir():
+                visit(path, ancestors | {real})
+            elif path.is_file():
+                identity = file_identity(path)
+                records.append({"path": path.relative_to(root).as_posix(),
+                                "size": identity["size"], "sha256": identity["sha256"]})
+            else:
+                raise ValueError(f"header input is not a regular file: {path}")
+
+    visit(root, set())
+    return {"path": str(root), "fileCount": len(records),
+            "sha256": hashlib.sha256(json.dumps(records, sort_keys=True,
+                                                separators=(",", ":")).encode()).hexdigest()}
+
+
 def describe(config):
+    # Version strings and executable paths are insufficient cache identities:
+    # an installation can replace tool bytes or headers in place.
     return {"schemaVersion": 1, "profile": "clang-lld-static-musl",
             "architecture": config["architecture"], "compiler": config["clang"],
             "compilerVersion": config["clangVersion"], "linker": config["lld"],
             "linkerVersion": config["linkerVersion"], "muslInclude": str(config["include"]),
-            "runtimeInputs": [{"name": name, "path": str(path), "size": path.stat().st_size,
-                               "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+            "providerInputs": [dict(name=name, **file_identity(path)) for name, path in
+                               (("clang", config["clang"][0]), ("lld", config["lld"]))],
+            "headerTrees": [dict(name=name, **header_identity(path)) for name, path in
+                            (("musl", config["include"]), ("clang", config["resource"] / "include"))],
+            "runtimeInputs": [dict(name=name, **file_identity(path))
                               for name, path in config["runtime"].items()]}
 
 
@@ -118,15 +173,63 @@ def verify_elf(path, machine, *, relocatable=False):
         raise ValueError("native ELF has no loadable program segment")
 
 
+def validate_arguments(arguments):
+    """Accept the maintained C driver surface, with one controlled output.
+
+    Forwarded compiler/linker options, config files, response files, plugins,
+    dependency/diagnostic outputs and arbitrary -f/-m modes can bypass staging
+    or replace the selected provider. Additional compiler contracts use CC.
+    """
+    single = {"-c", "-E", "-P", "-S", "-w", "-pedantic", "-pedantic-errors",
+              "-pthread", "-ansi", "-fwrapv", "-fno-wrapv", "-ffreestanding",
+              "-ffunction-sections", "-fdata-sections", "-fPIC", "-fpic",
+              "-fno-pic", "-fno-PIC", "-fno-ident", "-fno-addrsig", "-fno-plt",
+              "-fstack-protector-strong", "-fstack-protector-all"}
+    features = {"strict-aliasing", "common", "builtin", "omit-frame-pointer",
+                "unwind-tables", "asynchronous-unwind-tables", "stack-protector"}
+    linker_flags = {"--start-group", "--end-group", "--gc-sections", "--no-gc-sections"}
+    takes_value = {"-o", "-I", "-D", "-U", "-isystem", "-iquote", "-include", "-imacros", "-x"}
+    source_inputs = []
+    i = 0
+    while i < len(arguments):
+        word = arguments[i]
+        if word in takes_value:
+            if i + 1 >= len(arguments) or not arguments[i + 1] or arguments[i + 1].startswith("-"):
+                raise ValueError(f"native C option {word} requires a value")
+            value = arguments[i + 1]
+            if word == "-x" and value != "c":
+                raise ValueError("normal native driver accepts only C language overrides")
+            if word in ("-include", "-imacros"):
+                source_inputs.append(Path(value))
+            i += 2
+            continue
+        if word.startswith("-Wl,"):
+            if not set(word[4:].split(",")) <= linker_flags:
+                raise ValueError("linker option changes the normal output contract; use explicit CC/--cc")
+        elif word.startswith(("-Wa,", "-Wp,")) or word.startswith("@"):
+            raise ValueError("forwarded/response options require an explicit CC/--cc provider")
+        elif word in single or re.fullmatch(r"-O(?:[0-3gsz]|fast)?|-g(?:[0-3]|dwarf-[2-5]|line-tables-only)?", word):
+            pass
+        elif word.startswith("-W") and not word.startswith(("-Wl", "-Wa,", "-Wp,")):
+            pass
+        elif word.startswith("-std=") and re.fullmatch(r"-std=(?:gnu|c)[a-z0-9]+|-std=iso9899:[0-9]+", word):
+            pass
+        elif word.removeprefix("-fno-").removeprefix("-f") in features and word.startswith("-f"):
+            pass
+        elif any(word.startswith(prefix) and len(word) > len(prefix) for prefix in ("-I", "-D", "-U")):
+            pass
+        elif word.startswith("-"):
+            raise ValueError(f"option changes the normal C toolchain contract: {word}; use explicit CC/--cc")
+        else:
+            if not word:
+                raise ValueError("native C input must be a named file")
+            source_inputs.append(Path(word))
+        i += 1
+    return source_inputs
+
+
 def compile_c(config, arguments):
-    # These options change the fixed provider/runtime contract. A caller that
-    # needs another contract must use its explicit compiler override instead.
-    forbidden = ("--target", "-target", "--sysroot", "-isysroot", "-resource-dir",
-                 "--gcc-toolchain", "-gcc-toolchain", "-fuse-ld", "--ld-path",
-                 "-rtlib", "--rtlib", "-stdlib", "--stdlib", "-fno-integrated-as",
-                 "-shared", "-pie", "-static-pie", "-m32", "-nostdlib", "-nodefaultlibs")
-    if any(arg.startswith(forbidden) or arg.startswith("@") for arg in arguments):
-        raise ValueError("option changes the normal C toolchain contract; use an explicit CC/--cc provider")
+    source_inputs = validate_arguments(arguments)
     locations = [i for i, word in enumerate(arguments) if word == "-o"]
     if len(locations) != 1 or locations[0] + 1 >= len(arguments):
         raise ValueError("native C driver requires exactly one '-o OUTPUT' argument")
@@ -135,22 +238,29 @@ def compile_c(config, arguments):
     if str(destination) == "-" or destination.is_symlink():
         raise ValueError("native C output must be a named regular file, not a symlink")
     destination = destination.resolve()
-    if destination.exists() and not destination.is_file():
-        raise ValueError("native C output must be a regular file")
-    for i, word in enumerate(arguments):
-        if i in (position, position - 1) or word.startswith("-"):
-            continue
-        source = Path(word)
-        if source.is_file() and (source.resolve() == destination or
-                               (destination.exists() and source.samefile(destination))):
+    if destination.exists() and (not destination.is_file() or destination.stat().st_nlink != 1):
+        raise ValueError("native C output must be a regular file without hardlink aliases")
+    provider_inputs = [Path(config["clang"][0]), Path(config["lld"]), *config["runtime"].values()]
+    for path in provider_inputs:
+        if destination == Path(path).resolve() or (destination.exists() and path.is_file() and
+                                                  destination.samefile(path)):
+            raise ValueError("native C output aliases a toolchain input")
+    for directory in (config["include"], config["resource"] / "include"):
+        if destination.is_relative_to(Path(directory).resolve()):
+            raise ValueError("native C output would modify toolchain headers")
+    # Bind explicit translation units, object/archive inputs and forced headers.
+    # Included headers found through -I retain the compiler's ordinary semantics.
+    snapshots = []
+    for source in source_inputs:
+        if not source.is_file():
+            raise ValueError(f"native C input must be an existing regular file: {source}")
+        if source.resolve() == destination or (destination.exists() and source.samefile(destination)):
             raise ValueError("native C output aliases an input file")
+        snapshots.append((source, file_identity(source)))
     stage = "preprocess" if "-E" in arguments else "assembly" if "-S" in arguments else "object" if "-c" in arguments else "link"
-    flags = [f"--target={config['architecture']}-linux-musl", "-fintegrated-as", "-nostdinc",
+    flags = ["--no-default-config", f"--target={config['architecture']}-linux-musl", "-fintegrated-as", "-nostdinc",
              "-isystem", str(config["include"]), "-isystem", str(config["resource"] / "include")]
-    environment = dict(os.environ)
-    for name in ("CPATH", "C_INCLUDE_PATH", "CPLUS_INCLUDE_PATH", "OBJC_INCLUDE_PATH",
-                 "LIBRARY_PATH", "COMPILER_PATH", "GCC_EXEC_PREFIX"):
-        environment.pop(name, None)
+    environment = compiler_environment()
     destination.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="cowgol-native-", dir=destination.parent) as directory:
         candidate = Path(directory) / destination.name
@@ -165,10 +275,13 @@ def compile_c(config, arguments):
         result = subprocess.run([*config["clang"], *flags, *words], env=environment)
         if result.returncode:
             return result.returncode if result.returncode > 0 else 128 - result.returncode
-        if not candidate.is_file() or candidate.is_symlink():
+        if not candidate.is_file() or candidate.is_symlink() or candidate.stat().st_nlink != 1:
             raise ValueError("native compiler reported success without producing an output")
         if stage in ("link", "object"):
             verify_elf(candidate, config["machine"], relocatable=stage == "object")
+        for source, identity in snapshots:
+            if file_identity(source) != identity:
+                raise ValueError(f"native C input changed during compilation: {source}")
         candidate.replace(destination)
     return 0
 

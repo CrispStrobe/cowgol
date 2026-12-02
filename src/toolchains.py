@@ -81,7 +81,7 @@ def buildcowasmimpl(self, asm):
         replaces=self,
         ins=[asm] + self.args["srcs"],
         outs=["=" + self.localname + ".bin"],
-        commands=["chronic $[ins[0]] -o $[outs[0]] $[ins[1]]"],
+        commands=["$(CHRONIC) $[ins[0]] -o $[outs[0]] $[ins[1]]"],
         label="ASM",
     )
 

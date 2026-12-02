@@ -15,6 +15,7 @@ import inspect
 import json
 import os
 import re
+import shlex
 import string
 import sys
 import types
@@ -560,7 +561,9 @@ def add_commanddb_entry(commands, file):
 
 def emit_rule(self, ins, outs, cmds=[], label=None):
     name = self.name
-    fins = [self.templateexpand(f) for f in set(filenamesof(ins))]
+    fins = [self.templateexpand(f) for f in sorted(set(filenamesof(ins)))]
+    if outs and cmds:
+        fins.append("scripts/build-host-tools.py")
     fouts = [self.templateexpand(f) for f in filenamesof(outs)]
 
     global outputTargets
@@ -578,7 +581,7 @@ def emit_rule(self, ins, outs, cmds=[], label=None):
 
         if G.AB_SANDBOX == "yes":
             sandbox = join(self.dir, "sandbox")
-            emit(f"rm -rf {sandbox}", into=rule)
+            emit(f"{G.HOST_TOOLS} remove-tree {shlex.quote(sandbox)}", into=rule)
             emit(
                 f"{G.PYTHON} build/_sandbox.py --link -s",
                 sandbox,
@@ -646,7 +649,7 @@ def simplerule(
         if dir and dir not in dirs:
             dirs += [dir]
 
-        cs = [("mkdir -p %s" % dir) for dir in dirs]
+        cs = [f"{G.HOST_TOOLS} mkdir {shlex.quote(dir)}" for dir in dirs]
 
     coreCommands = []
     for c in commands:
@@ -736,6 +739,9 @@ def main():
             name, value = line.split("=", 1)
             G.setdefault(name.strip(), value.strip())
     G.setdefault("AB_SANDBOX", "yes")
+    G.setdefault("HOST_TOOLS", G.PYTHON + " " + shlex.quote(abspath("scripts/build-host-tools.py")))
+    G.setdefault("CHRONIC", G.HOST_TOOLS + " quiet")
+    G.setdefault("TOUCH", G.HOST_TOOLS + " touch")
 
     global ninjaFp, shellFp, jsonFp, outputdir
     outputdir = args.outputdir
