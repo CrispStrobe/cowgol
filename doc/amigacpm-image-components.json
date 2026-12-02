@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "target": "amigacpm",
+  "scope": "native absolute-image production only",
+  "ownedLicense": "BSD-2-Clause",
+  "licenseFile": "COPYING",
+  "inputs": [
+    {
+      "path": "rt/amigacpm/image.ld",
+      "sha256": "fd305c4fc3bb1601b0d23c6cf24f511a91fc148e08eefc309587f17557cbf9c3"
+    },
+    {
+      "path": "scripts/link-amigacpm.py",
+      "sha256": "ae370bc3f34d7447b22c763cbef2e12588f320011fcbbc08fe8c2ebb51743991"
+    },
+    {
+      "path": "src/toolchains.py",
+      "sha256": "689fbe91ed774ddf21a60361d7a228e8874950e271916e5eba30635f5e4e9bd9"
+    },
+    {
+      "path": "native_targets.py",
+      "sha256": "1f30512f3a39d8aa1296716241203c1eec279d937704c6400a8b0cb86d41ac28"
+    },
+    {
+      "path": "src/cowlink/archamigacpm.coh",
+      "sha256": "cb5febba71c7e932f89e264850bb7ed5b17c6dfb56c648e6e8c022ad50fe277d"
+    },
+    {
+      "path": "rt/amigacpm/cowgol.coh",
+      "sha256": "f353609f05cd7da012aa871a01e1a3888fb57d0e9cb7281e05529e125915a44c"
+    },
+    {
+      "path": "tools/amigacpmemu/sim.c",
+      "sha256": "d39de58ea1f75de7a33ecb72609821475e628be08182554753da284202353417"
+    }
+  ],
+  "externalBuildTools": {
+    "m68k-atari-mint-as": {
+      "distributedHere": false,
+      "role": "GNU assembler"
+    },
+    "m68k-atari-mint-ld": {
+      "distributedHere": false,
+      "role": "GNU linker"
+    }
+  },
+  "historicalReference": {
+    "path": "third_party/amigacpm/amigacpm.ld",
+    "productionDependency": false,
+    "permissionDisposition": "unresolved; retained for explicitly selected compatibility research",
+    "provenance": "README.md#credits-and-licenses"
+  },
+  "derivation": "doc/amigacpm-image.md",
+  "broaderD03Complete": false,
+  "packageWideDefaultPolicyChanged": false
+}

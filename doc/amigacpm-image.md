@@ -29,6 +29,11 @@ comparison. Its attribution and history are retained. The maintained build
 no longer requires its directory. No permission for that historical input
 is inferred from the repository's license or from this replacement.
 
+The [scoped component record](amigacpm-image-components.json) binds the
+owned producer and its runtime/build/loader entry points to source digests.
+It also identifies the external GNU tools and retained historical reference;
+it is not a release manifest for other Cowgol packages.
+
 ## Binary contract
 
 The 28-byte header and every multi-byte value use big-endian byte order.
@@ -96,6 +101,26 @@ include independent format/byte checks, explicit historical comparison,
 real text/data/BSS execution, the existing 46-fixture Amiga compiler cohort,
 and a production build with the historical script directory absent. Existing
 Musashi and L04a malformed-loader regressions remain required.
+
+Run the two producer gates with the normal native build prerequisites and
+the MiNT assembler/linker installed:
+
+```sh
+python3 tests/test_amigacpm_image.py --compare-legacy -v
+python3 tests/test_amigacpm_build.py --compare-legacy -v
+```
+
+The first checks original byte fixtures and the failure/publication contract.
+The second builds the unchanged compiler cohort from a copy without the
+historical directory, checks its existing execution oracles, validates the
+scoped source record and compares all 46 images against the old producer.
+It also removes the owned layout after successful builds to ensure that
+missing inputs fail while preserving all 52 fixture/example images.
+Omit `--compare-legacy` when the historical reference is unavailable; the
+independent expected-byte and execution tests still run. The ordinary Linux
+C/C++ workflow requires both gates with that comparison enabled and retains
+their receipts, fixtures and full command logs. Native image production on
+other host systems remains unqualified by this increment.
 
 Broader D03 release manifests, portable compilation, optional GNU tool
 distribution, the retained 68040/FPU disposition and physical-device tests

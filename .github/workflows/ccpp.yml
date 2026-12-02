@@ -33,6 +33,28 @@ jobs:
       # Finish independent targets so a failure still reports every platform.
       # Ninja retains a failing exit status when any target fails.
       run: make -j$(nproc) NINJA='ninja -k 0'
+    - name: Verify owned Amiga CP/M image layout
+      run: |
+        python3 tests/test_amigacpm_image.py --compare-legacy -v
+        python3 tests/test_amigacpm_build.py --compare-legacy -v
+    - name: Preserve Amiga image qualification
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: amigacpm-image-qualification
+        path: |
+          .obj/amigacpm-image-test/receipt.json
+          .obj/amigacpm-image-test/*.stdout
+          .obj/amigacpm-image-test/*.stderr
+          .obj/amigacpm-image-test/*.68k
+          .obj/amigacpm-image-test/*.s
+          .obj/amigacpm-build-test/receipt.json
+          .obj/amigacpm-build-test/*.log
+          .obj/amigacpm-build-test/*.stdout
+          .obj/amigacpm-build-test/*.stderr
+          .obj/amigacpm-build-test/reference/
+        include-hidden-files: true
+        if-no-files-found: error
     - name: Verify bootstrap publication
       run: python3 tests/test_bootstrap_publication.py -v
     - name: Verify owned 8080 assembler
