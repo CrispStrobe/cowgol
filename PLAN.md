@@ -16,6 +16,19 @@ fingerprints and current dependency mappings. Saved implementation checkpoint
 `e6cff63b` contains the first combined driver/lexer/host repair; later checkpoints
 preserve the integration and incremental-build fixes.
 
+Frozen implementation `9420cdd5`, tree `15fba15c`, is saved in
+[PR #51](https://github.com/CrispStrobe/cowgol/pull/51). Its final clean local
+replay passed all 127 focused methods and all three direct-build cohorts:
+48 production images, 46 compiler fixture executions, 19 independent static
+ELF inspections and the graph failure/recovery controls. Each isolated cohort's
+690 source files matches that frozen Git tree. The final receipts, complete
+command logs, historical failed attempts and offline verifier are saved on
+`work/permissive-host-evidence-20261202` without moving the implementation head.
+At the 20:48:02 UTC audit, 15 actual hosted jobs were still queued; skipped jobs
+and local results are not hosted passes. Complete those gates and the current
+review/prospective-tree check before integration, then continue the bounded
+host-tool runtime closure or the next explicit target-provider replacement.
+
 The [native host guide](doc/native-host-build.md) defines the normal and
 explicit compatibility entry points. The
 [continuation record](reports/permissive-host-20261202/README.md) owns exact
