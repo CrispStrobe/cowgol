@@ -181,8 +181,11 @@ def main(argv=None):
         emcc = shlex.split(args.emcc)
         emxx = shlex.split(args.emxx) if args.emxx else [str(sdk / "em++")]
         version = run(emcc + ["--version"]).splitlines()[0]
-        output.parent.mkdir(parents=True, exist_ok=True)
-        with tempfile.TemporaryDirectory(prefix="cowgol-cpm-compiler-", dir=output.parent) as temporary:
+        # Keep intermediates out of the source status check. Publication stages
+        # its own same-filesystem copies beside the final destinations.
+        work_root = ROOT / ".obj"
+        work_root.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix="cowgol-cpm-compiler-", dir=work_root) as temporary:
             work = Path(temporary)
             source = work / "source"
             for path in sources:
