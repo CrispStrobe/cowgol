@@ -118,7 +118,7 @@ class SelectedBuildTests(unittest.TestCase):
         result = subprocess.run([sys.executable, "-c", "import config"], cwd=ROOT, env=environment,
                                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=10)
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn("requires NASM + djlink command nasm", result.stdout)
+        self.assertIn("requires NASM + owned MZ image driver command nasm", result.stdout)
         (self.work / "missing-selected-command.log").write_text(result.stdout)
         self.summary["checks"]["declarations"] = {
             "passed": True, "nativeProfiles": sorted(expected), "missingSelectedCommandRejected": True,
@@ -346,7 +346,7 @@ class SelectedBuildTests(unittest.TestCase):
         }
 
     def test_dos_production_linker_is_separate_from_reference_executor(self):
-        source, omitted = self.prepare("dos", ("third_party/djlink",))
+        source, omitted = self.prepare("dos")
         self.run_make(source, "dos-build", "target/msdos")
         images = self.artifacts(source, "msdos", ".exe")
         self.assert_graph_excludes(source, *omitted)
@@ -355,13 +355,15 @@ class SelectedBuildTests(unittest.TestCase):
         log = self.run_make(source, "dos-check", "check/msdos")
         self.assertEqual(log.count("] TEST tests/+tests/+tests-msdos/"), 46)
         self.assertEqual(self.artifacts(source, "msdos", ".exe"), images)
-        shutil.rmtree(source / "third_party/djlink")
-        self.run_make(source, "dos-missing-linker", "target/msdos", failure="requires NASM + djlink source third_party/djlink")
+        (source / "scripts/link-msdos.py").unlink()
+        self.run_make(source, "dos-missing-linker", "target/msdos",
+                      failure="requires NASM + owned MZ image driver source scripts/link-msdos.py")
         self.assertEqual(self.artifacts(source, "msdos", ".exe"), images)
         self.summary["checks"]["dos"] = {
             "passed": True, "initiallyOmittedDirectories": list(omitted),
             "artifactSha256": images, "referenceFixtureExecutions": {"msdos": 46},
             "missingLinkerAndExecutorRejected": True, "previousArtifactsPreserved": True,
+            "productionBuiltWithoutDjlink": True,
         }
 
 

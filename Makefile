@@ -12,7 +12,14 @@ selected-goals := $(filter target/% check/%,$(MAKECMDGOALS))
 # The old aggregate also builds test-only emulators and reference tools.
 # Select that graph only for an explicit full/reference or reference-tool
 # request. Compiler and runtime file goals use the production graph too.
-reference-goals := $(filter full references bin/amigacpmemu bin/apout bin/ataritosemu bin/cpmemu bin/emu2 bin/fuzix6303emu bin/lx68kemu bin/obpemu bin/tubeemu bin/zmac tests% +tests% third_party/% tools/amigacpmemu% tools/ataritosemu% tools/cpmemu% tools/fuzix6303emu% tools/lx68kemu% tools/obpemu% tools/tubeemu%,$(MAKECMDGOALS))
+reference-tools := bin/amigacpmemu bin/apout bin/ataritosemu bin/cpmemu bin/emu2 \
+    bin/fuzix6303emu bin/lx68kemu bin/obpemu bin/tubeemu bin/zmac \
+    bin/djlink bin/objdump bin/bindiff
+reference-paths := third_party/apout% third_party/djlink% third_party/emu2% \
+    third_party/lib6502% third_party/musashi% third_party/rc2014emu% \
+    third_party/z80ex% third_party/zmac% tools/amigacpmemu% tools/ataritosemu% \
+    tools/cpmemu% tools/fuzix6303emu% tools/lx68kemu% tools/obpemu% tools/tubeemu%
+reference-goals := $(filter full references tests% +tests% $(reference-tools) $(reference-paths),$(MAKECMDGOALS))
 ifneq ($(strip $(cpm-package-goals)),)
 ifneq ($(words $(cpm-package-goals)),$(words $(MAKECMDGOALS)))
 $(error Invoke cpm-package-inputs separately from other build profiles)

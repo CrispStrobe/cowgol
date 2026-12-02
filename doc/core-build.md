@@ -51,10 +51,11 @@ It does not delete those sources from this repository.
 Core and aggregate/selected target goals must be invoked separately. The Makefile
 selects the profile before Python registers toolchains; adding a smaller
 top-level target alone would not isolate dependencies because the inherited
-graph builder materialises every registered rule. zmac and djlink imports
-are now deferred until their production assembler/linker rules are actually
-selected. Both CP/M production routes now use their owned assemblers; DOS
-still needs djlink. The full graph keeps the explicit zmac reference export.
+graph builder materialises every registered rule. Both CP/M production routes
+use their owned assemblers, and DOS uses NASM's binary output with the
+[owned MZ image producer](msdos-image.md). The full graph keeps the explicit
+zmac and djlink reference exports; requesting their named binaries also
+selects the reference graph.
 
 Every previous target remains available. The routine native CI job explicitly
 uses `make full`, preserving all its existing target executions after the
@@ -105,7 +106,7 @@ fuzix6303emu, remain real build prerequisites and failures are not suppressed.
 | `fuzix6303` | Owned 6303 assembler | Fuzix host + rc2014emu |
 | `lx386`, `lxthumb2`, `lx68k`, `lxppc` | Matching GNU assembler/linker | Matching QEMU user-mode executor |
 | `bbct`, `bbctiny`, `bbct6502` | 64tass | BBC Tube host + lib6502 |
-| `msdos` | NASM + djlink | emu2 |
+| `msdos` | NASM + owned MZ image producer | emu2; djlink remains an optional assembly/linking reference |
 | `ataritos` | MiNT assembler/linker | Existing TOS host + Musashi |
 | `amigacpm` | MiNT assembler/linker; [owned layout and checked image driver](amigacpm-image.md) | Existing CP/M-68k host + Musashi |
 
@@ -145,5 +146,5 @@ Core/bootstrap, selected-native and default production graph boundaries have
 an explicit complete-build compatibility route. Pinned optional-reference
 acquisition/distribution and reference-only bundles remain later increments.
 Both CP/M production routes and reference BIOS assembly use owned assemblers.
-DOS linking has its separate X01 replacement gate. No target, reference oracle,
+DOS linking uses the scoped X01 owned image producer. No target, reference oracle,
 vendored notice or historical evidence is removed by this change.

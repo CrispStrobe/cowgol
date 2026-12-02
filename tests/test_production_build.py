@@ -22,7 +22,8 @@ TARGETS = {"ncgen": ".exe", "nncgen": ".exe", "ncpm": ".com", "ncpmz": ".com",
            "unixv7": ".exe", "bk10dx": ".exe", "fuzix6303": ".exe", "msdos": ".exe"}
 PROGRAMS = ("argv", "file", "filetester", "helloworld", "icando", "mandel")
 REFERENCES = ("amigacpmemu", "apout", "ataritosemu", "cpmemu", "emu2",
-              "fuzix6303emu", "lx68kemu", "obpemu", "tubeemu", "zmac")
+              "fuzix6303emu", "lx68kemu", "obpemu", "tubeemu", "zmac",
+              "djlink", "objdump", "bindiff")
 OPTIONAL_COMMANDS = ("64tass", "m68k-atari-mint-as", "m68k-atari-mint-ld",
                      "i686-linux-gnu-as", "i686-linux-gnu-ld",
                      "arm-linux-gnueabihf-as", "arm-linux-gnueabihf-ld",
@@ -119,11 +120,25 @@ class ProductionBuildTests(unittest.TestCase):
         self.assertEqual(self.images(), images)
         self.command("normal-after-refusal", ["make", "NINJA=ninja -j2"])
         self.assertEqual(self.images(), images)
+        # Named compatibility/reference binaries must remain usable when
+        # explicitly requested. Restoring those sources must not activate
+        # them again in the following normal build.
+        for path in OPTIONAL:
+            if (ROOT / path).is_dir():
+                shutil.copytree(ROOT / path, self.source / path)
+        self.command("explicit-djlink-reference", ["make", "bin/djlink", "NINJA=ninja -j2"])
+        self.assertTrue((self.source / "bin/djlink").is_file())
+        self.command("normal-after-reference", ["make", "NINJA=ninja -j2"])
+        self.assertEqual(self.images(), images)
+        graph = (self.source / ".obj/build.ninja").read_text()
+        for path in OPTIONAL:
+            self.assertNotIn(path, graph, path)
         self.receipt["checks"]["productionAggregate"] = {
             "passed": True, "normalTargets": list(TARGETS), "exampleImages": len(images),
             "imageSha256": images, "hostExecution": output,
             "optionalCrossToolsNotInvoked": True, "referenceExportsAbsent": True,
             "explicitReferenceFailurePreservedOutputs": True, "productionRecovered": True,
+            "explicitDjlinkReferenceBuilt": True, "referenceSourcesDoNotActivateNormalGraph": True,
             "scope": "native production aggregate; external host build infrastructure remains required",
         }
 

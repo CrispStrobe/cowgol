@@ -95,7 +95,7 @@ class X86DivisionTests(unittest.TestCase):
         output = self.work / "program.bin"
         if target == "msdos":
             names = ("cowfe-for-16bit-with-nncgen", "cowbe-for-8086-with-ncgen",
-                     "cowlink-for-msdos-with-ncgen", "djlink")
+                     "cowlink-for-msdos-with-ncgen")
             self.require(all(native_tool(name) for name in names), "DOS native compiler tools not built")
             self.require(shutil.which(os.environ.get("NASM", "nasm")), "NASM not installed")
             self.command([sys.executable, ROOT / "scripts/compile-retro.py", source,
