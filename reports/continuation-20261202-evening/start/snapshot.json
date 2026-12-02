@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-02T16:55:14.832436+00:00",
+  "repository": "CrispStrobe/cowgol",
+  "head": "1f66767ee4e1fb2e0e6e60f133d7c10da26e155e",
+  "tree": "ba1cca48efe3b46524e0092de5c69b48b676d97f",
+  "base": "303f8ea80d27953764f274d5ff1ae907d2779431",
+  "nativeFirstAttempt": {
+    "runId": 46919258713,
+    "jobId": 143595816697,
+    "result": "failure",
+    "cause": "MiNT apt dependency download returned HTTP 503; no compiler/test step ran",
+    "exitCode": 100
+  },
+  "cgen": {
+    "runId": 46919258620,
+    "jobId": 143595816360,
+    "result": "success"
+  },
+  "action": "Rerun failed workflow jobs accepted on unchanged head; fresh job/log/artifact gates remain pending.",
+  "integrationReady": false,
+  "files": {
+    "143595816360.log.gz": {
+      "bytes": 7127,
+      "sha256": "dea493bcc86342d0a2d126d1f1e0286c735ec8616039db9b46e2b21d69452f49"
+    },
+    "143595816697.log.gz": {
+      "bytes": 6386,
+      "sha256": "473557c6721d8744e8e5844b6a42fb3a2cc9ac08e6630830808d053bfb790887"
+    },
+    "1f66767ee4e1fb2e0e6e60f133d7c10da26e155e.commit.gz": {
+      "bytes": 218,
+      "sha256": "c88cd57c2213de7a393798340cfdbbca0c7e5d7219f9cd3256a51ec371f24ec8"
+    },
+    "303f8ea80d27953764f274d5ff1ae907d2779431.commit.gz": {
+      "bytes": 959,
+      "sha256": "d7e329dc07ed660edef7159e62a4a90d29be77db997a969f93f7de380b3893cd"
+    },
+    "5ac6c0865e8fb87cb178c33ec53cd6186456c869.commit.gz": {
+      "bytes": 866,
+      "sha256": "74c2e356fe5f3b81ef066a8378fec0b38193023669be17b6fa2369b07d40057f"
+    },
+    "artifacts-46919258713.json": {
+      "bytes": 22,
+      "sha256": "fb09a9699b26ad536855bb4263ff01baa31a107d9af48b348e96cb4a9eb2b8d9"
+    },
+    "files.json": {
+      "bytes": 7548,
+      "sha256": "1417724b6df2102fe3240ee63451e02fc641fd9fa71f6c734d61765d47daefec"
+    },
+    "jobs-46919258620.json": {
+      "bytes": 1413,
+      "sha256": "3721c2268f90b0930365b8453b53efbb0f17f21891ec1bcfeb1038de8f8eafcd"
+    },
+    "jobs-46919258713.json": {
+      "bytes": 2553,
+      "sha256": "4db58388ba264df6865b70716836ec54e615de5d73f0bf79436294c3c28b1dbe"
+    },
+    "pr.json": {
+      "bytes": 5468,
+      "sha256": "51efbe1ca382409e51e0ceeccba2088bdf1d4e8220b130de90bffb420ae3d2e3"
+    },
+    "reviews.json": {
+      "bytes": 20,
+      "sha256": "8c1f6e8a8f0cc2d4e4a74c436878676c6ce7be8fdccfd2b5e060ebaac22e6901"
+    },
+    "runs.json": {
+      "bytes": 3551,
+      "sha256": "d1ab4358ff1324c7b1e109bdbbe30353d08f42b756e3a6251efe41900bb8eaf9"
+    },
+    "threads.json": {
+      "bytes": 27,
+      "sha256": "3e8a08aebce453c022e75a478b159f99c0a339d175c62baff78fe85551e8213d"
+    }
+  },
+  "hostedCheckout": "5ac6c0865e8fb87cb178c33ec53cd6186456c869"
+}
