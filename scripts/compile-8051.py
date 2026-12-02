@@ -196,7 +196,7 @@ def parse_args(argv=None):
     parser.add_argument("--profile", choices=(PROFILE,), default=PROFILE)
     parser.add_argument("--emit", choices=("firmware", "c"), default="firmware")
     parser.add_argument("--cc", default=os.environ.get("SDCC", "sdcc"))
-    parser.add_argument("--bootstrap-cc", default=os.environ.get("HOSTCC", "cc"))
+    parser.add_argument("--bootstrap-cc", default=os.environ.get("HOSTCC", CGEN.default_host_cc()))
     parser.add_argument("--build-dir", type=Path, default=ROOT / ".obj/brickwright")
     parser.add_argument("-I", "--include", type=Path, action="append", default=[])
     parser.add_argument("--verbose", action="store_true")

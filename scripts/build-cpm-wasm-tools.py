@@ -176,8 +176,8 @@ def main(argv=None):
             if any(CGEN.same_path(destination, sdk / name) for name in RUNTIME_LICENSES.values()):
                 raise ValueError(f"artifact output aliases a runtime license source: {destination}")
         initial = [record(path, path.relative_to(ROOT).as_posix()) for path in sources]
-        revision = run(["git", "rev-parse", "HEAD"]).strip()
-        dirty = bool(run(["git", "status", "--porcelain", "--untracked-files=all"]).strip())
+        source_state = COMPONENTS.REPOSITORY.snapshot(ROOT)
+        revision, dirty = source_state["commit"], source_state["dirty"]
         emcc = shlex.split(args.emcc)
         emxx = shlex.split(args.emxx) if args.emxx else [str(sdk / "em++")]
         version = run(emcc + ["--version"]).splitlines()[0]
@@ -233,10 +233,12 @@ def main(argv=None):
                 command.append("--verbose")
             run(command, cwd=inputs, verbose=args.verbose)
             archive_inputs(inputs, payload / "sources.tar.gz")
-            changed = (revision != run(["git", "rev-parse", "HEAD"]).strip()
+            final_state = COMPONENTS.REPOSITORY.snapshot(ROOT)
+            changed = (revision != final_state["commit"]
+                       or COMPONENTS.source_names(ROOT, variant) != [item["path"] for item in initial]
                        or initial != [record(path, path.relative_to(ROOT).as_posix()) for path in sources])
             manifest = {**config, "target": "cowgol-cpm-wasm-tools", "targets": ["cpmz80", "cpm8080"],
-                        "sourceDirty": dirty or changed, "sourceChangedDuringBuild": changed,
+                        "sourceDirty": dirty or final_state["dirty"] or changed, "sourceChangedDuringBuild": changed,
                         "sourceInputs": initial, "generatedInputs": generated_inputs,
                         "files": [record(payload / name, name) for name in files if name != "manifest.json"]}
             manifest["componentManifest"] = COMPONENTS.inventory(

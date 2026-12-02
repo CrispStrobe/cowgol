@@ -13,6 +13,11 @@ from build.utils import stripext, collectattrs
 from build.toolchain import Toolchain, HostToolchain
 from os.path import *
 
+
+def host_toolchain_inputs():
+    receipt = getattr(G, "COWGOL_HOST_TOOLCHAIN_FILE", "")
+    return [receipt, "scripts/host-cc.py"] if receipt else []
+
 if G.OSX != "yes":
     G.STARTGROUP = "-Wl,--start-group"
     G.ENDGROUP = "-Wl,--end-group"
@@ -120,7 +125,7 @@ def cfileimpl(
     t = simplerule(
         replaces=self,
         ins=srcs,
-        deps=other_deps + hdr_files,
+        deps=other_deps + hdr_files + host_toolchain_inputs(),
         outs=[outleaf],
         label=label,
         commands=commands,
@@ -445,7 +450,7 @@ def programimpl(
         replaces=self,
         ins=cfiles + libs,
         outs=[f"={self.localname}{toolchain.EXE}"],
-        deps=deps,
+        deps=deps + host_toolchain_inputs(),
         label=label,
         commands=commands,
         args={"ldflags": ldflags},

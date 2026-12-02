@@ -133,7 +133,7 @@ def parse_args(argv=None):
     parser.add_argument("--profile", choices=("wasi", "brickwright"), default="wasi",
                         help="wasi: portable console; brickwright: typed host imports")
     parser.add_argument("--emcc", default=os.environ.get("EMCC", "emcc"))
-    parser.add_argument("--bootstrap-cc", default=os.environ.get("HOSTCC", "cc"))
+    parser.add_argument("--bootstrap-cc", default=os.environ.get("HOSTCC", shlex.join([sys.executable, str(ROOT / "scripts/host-cc.py")])))
     parser.add_argument("--build-dir", type=Path, default=ROOT / ".obj/brickwright")
     parser.add_argument("-I", "--include", action="append", type=Path, default=[])
     parser.add_argument("--ram-size", type=lambda value: int(value, 0), default=65536,

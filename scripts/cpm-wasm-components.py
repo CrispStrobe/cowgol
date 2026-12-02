@@ -6,8 +6,13 @@ The trusted verifier recomputes the inventory and checks copied source bytes.
 """
 import base64
 import hashlib
+import importlib.util
 import json
-import subprocess
+from pathlib import Path
+
+_METADATA_SPEC = importlib.util.spec_from_file_location("cowgol_repository_metadata", Path(__file__).with_name("repository_metadata.py"))
+REPOSITORY = importlib.util.module_from_spec(_METADATA_SPEC)
+_METADATA_SPEC.loader.exec_module(REPOSITORY)
 
 
 TOOLS = ("cowfe-16bit", "cowbe-z80", "cowbe-8080", "cowlink-ncpmz", "cowlink-ncpm",
@@ -90,9 +95,9 @@ def record(name, data):
 
 def source_names(root, variant="production"):
     package_contract(variant)
-    names = subprocess.check_output(["git", "ls-files", "-z"], cwd=root).decode().split("\0")
+    names = REPOSITORY.tracked_files(root)
     selected = {name for name in names if name and (name.split("/")[0] in DIRECTORIES
-                or name in ("COPYING", "Makefile", "build.py", "config.py", "native_targets.py"))} | EXTRA_SOURCES
+                or name in ("COPYING", "Makefile", "build.py", "config.py", "native_targets.py", "requirements-build.txt"))} | EXTRA_SOURCES
     # cpm-package-inputs constructs only the C-hosted compiler and CP/M runtime.
     # Unrelated reference emulators are neither graph nor snapshot dependencies.
     return sorted(name for name in selected

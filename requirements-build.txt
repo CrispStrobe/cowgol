@@ -1,0 +1,6 @@
+# Pinned pure-Python build metadata provider; Dulwich uses its Apache-2.0 option.
+--require-hashes
+--only-binary=:all:
+dulwich==1.2.22 --hash=sha256:3e5b37a2af11e92a8ae17d32ea232175b26bcfd99569dadc17342ef100d2a99a
+urllib3==2.8.0 --hash=sha256:0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3
+typing_extensions==4.15.0; python_version < "3.12" --hash=sha256:f0fa19c6845758ab08074a0cfa8b7aecb71c999ca73d62883bc25cc018c4e548

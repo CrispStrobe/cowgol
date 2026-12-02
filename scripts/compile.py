@@ -120,7 +120,9 @@ def build_bootstrap(build_dir, compiler, verbose=False):
             digest.update((ROOT / "scripts/host-cc.py").read_bytes())
             # A different musl/LLVM installation must not reuse a compiler
             # produced by a previous provider with the same command spelling.
-            described = subprocess.run(compiler + ["--describe"], capture_output=True, check=True)
+            described = subprocess.run(compiler + ["--describe"], capture_output=True)
+            if described.returncode:
+                raise RuntimeError(described.stderr.decode(errors="replace").strip())
             digest.update(described.stdout)
         digest.update(json.dumps(compiler + C_FLAGS).encode())
         signature = digest.hexdigest()
