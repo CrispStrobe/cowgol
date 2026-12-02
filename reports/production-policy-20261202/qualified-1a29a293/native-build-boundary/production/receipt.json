@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "dcbc2616ba8a2d771002861630ecfb5065f8c911",
+  "sourceTree": "e5bb01c963dcf088edaab0748836bf17a0d41a07",
+  "trackedChanges": [],
+  "omittedDirectories": [
+    "third_party/amigacpm",
+    "third_party/apout",
+    "third_party/djlink",
+    "third_party/emu2",
+    "third_party/lib6502",
+    "third_party/musashi",
+    "third_party/rc2014emu",
+    "third_party/z80ex",
+    "third_party/zmac",
+    "tools/amigacpmemu",
+    "tools/ataritosemu",
+    "tools/cpmemu",
+    "tools/fuzix6303emu",
+    "tools/lx68kemu",
+    "tools/obpemu",
+    "tools/tubeemu"
+  ],
+  "discoverableRefusalWitnesses": [
+    "64tass",
+    "m68k-atari-mint-as",
+    "m68k-atari-mint-ld",
+    "i686-linux-gnu-as",
+    "i686-linux-gnu-ld",
+    "arm-linux-gnueabihf-as",
+    "arm-linux-gnueabihf-ld",
+    "m68k-linux-gnu-as",
+    "m68k-linux-gnu-ld",
+    "powerpc-linux-gnu-as",
+    "powerpc-linux-gnu-ld"
+  ],
+  "commands": [
+    {
+      "label": "normal-default",
+      "command": [
+        "make",
+        "NINJA=ninja -j2"
+      ],
+      "status": 0,
+      "expectedFailure": false
+    },
+    {
+      "label": "normal-host-execution",
+      "command": [
+        "bin/examples/helloworld-for-nncgen.exe"
+      ],
+      "status": 0,
+      "expectedFailure": false
+    },
+    {
+      "label": "normal-alias-all",
+      "command": [
+        "make",
+        "all",
+        "NINJA=ninja -j2"
+      ],
+      "status": 0,
+      "expectedFailure": false
+    },
+    {
+      "label": "normal-alias-production",
+      "command": [
+        "make",
+        "production",
+        "NINJA=ninja -j2"
+      ],
+      "status": 0,
+      "expectedFailure": false
+    },
+    {
+      "label": "explicit-reference-refusal",
+      "command": [
+        "make",
+        "references",
+        "NINJA=ninja -j2"
+      ],
+      "status": 2,
+      "expectedFailure": true
+    },
+    {
+      "label": "normal-after-refusal",
+      "command": [
+        "make",
+        "NINJA=ninja -j2"
+      ],
+      "status": 0,
+      "expectedFailure": false
+    },
+    {
+      "label": "explicit-djlink-reference",
+      "command": [
+        "make",
+        "bin/djlink",
+        "NINJA=ninja -j2"
+      ],
+      "status": 0,
+      "expectedFailure": false
+    },
+    {
+      "label": "normal-after-reference",
+      "command": [
+        "make",
+        "NINJA=ninja -j2"
+      ],
+      "status": 0,
+      "expectedFailure": false
+    }
+  ],
+  "checks": {
+    "productionAggregate": {
+      "passed": true,
+      "normalTargets": [
+        "ncgen",
+        "nncgen",
+        "ncpm",
+        "ncpmz",
+        "unixv7",
+        "bk10dx",
+        "fuzix6303",
+        "msdos"
+      ],
+      "exampleImages": 48,
+      "imageSha256": {
+        "bin/examples/argv-for-ncgen.exe": "08a40b6aeff387f783e658ef2f6b2833be56ab68bdced058a72182022847b8cf",
+        "bin/examples/file-for-ncgen.exe": "b0952c9501759b4464635d33e6297a797c19397d564077fc00cfad609ff5c92c",
+        "bin/examples/filetester-for-ncgen.exe": "22a3363200521bbea0bb04e11416a4cd42bf272d0990f5312c1dc4084a7745b5",
+        "bin/examples/helloworld-for-ncgen.exe": "3528f558095f9a0ed2069482c8986662231441c7c349c67c58af30337785ca05",
+        "bin/examples/icando-for-ncgen.exe": "3ccdaf24fb2191875bf820f2d82e866485b3f99c5c4078f82940b6810baceb66",
+        "bin/examples/mandel-for-ncgen.exe": "0015d061c9aa03026364b23a17327f8af06c2701b1d4ea636db448c4cdd90fbf",
+        "bin/examples/argv-for-nncgen.exe": "fd2b8bd8d31c02cc3cb1870d1d580c6b9c65b581f13e47af559c6723d35ca28a",
+        "bin/examples/file-for-nncgen.exe": "863ace4d8427e40f911667c8b84ef60dfded4679caa337de2535080e128e3140",
+        "bin/examples/filetester-for-nncgen.exe": "8e21e6979714ebf12b12db859522cea3c330204045ea251270477fc93af527d5",
+        "bin/examples/helloworld-for-nncgen.exe": "d65ee477bdf320dc2cdf2832fba4475157a46c56cb602dbbb67965e55a440af9",
+        "bin/examples/icando-for-nncgen.exe": "605bdccde1837bab1b88100197644591740365a6f91fb305e7fefa4b084a66c9",
+        "bin/examples/mandel-for-nncgen.exe": "971577c4708fdc23ad1d05395c522348cf7e6adc5ed3c51ca9acf0ff7dc93c91",
+        "bin/examples/argv-for-ncpm.com": "47952a26796587fbb33ce1708e956d8d1ba5786e64ace4345e10d9c93c41255a",
+        "bin/examples/file-for-ncpm.com": "b5a93f1cf755092c79a4479de40feaebe99b177ab968d4d6f7f93df25a92a6f8",
+        "bin/examples/filetester-for-ncpm.com": "518728f83c2f48d51facc81a40cc53ada3298c69e6b5090a5948bcac8dad4e33",
+        "bin/examples/helloworld-for-ncpm.com": "db7578c8865e5ceb0a04fe7bd6f6f8c67151e121b7220ef1fe810551c7aae7fb",
+        "bin/examples/icando-for-ncpm.com": "54463c87b63331d0fb6844f3213364884f9404d89fa3152f2e1ca15baf2b8fa4",
+        "bin/examples/mandel-for-ncpm.com": "8a4bd9dad12778b9f10f050ba8798409f4f6ae3ec6359a854316d5ce27abeb7b",
+        "bin/examples/argv-for-ncpmz.com": "53d1d9a7c1b1feeb9afc848b3ff7efae5d5c4bfa83bd74588eb3d08a7d2453bb",
+        "bin/examples/file-for-ncpmz.com": "14a48905eb8b0b479aae72ecc62266273eb0cf5bca56327738b9052197023030",
+        "bin/examples/filetester-for-ncpmz.com": "e536629096e7740a3cbac7820301a9dd6575f1b03788a85bc50aa4d5504f0924",
+        "bin/examples/helloworld-for-ncpmz.com": "1350115d2f9837f2c52290ab16778e044b575733b70716e28e30ebfd3675da34",
+        "bin/examples/icando-for-ncpmz.com": "dbd02ba9a40abba7f1cc79e4e20cb32bd357048e6b6729544ed56c9dcbc3823d",
+        "bin/examples/mandel-for-ncpmz.com": "a5340d496dc3ec2a7c99eace50ccd2bb081898ef2b30f09543be9b6be92afdbc",
+        "bin/examples/argv-for-unixv7.exe": "7c499ac2661ac35dccc5141d52036c9b6e23533482cd6a644c0e7f4c097793ae",
+        "bin/examples/file-for-unixv7.exe": "04171b55c85eecdde00dfa50b301606e92edc04eb6cfd18b8474804ec0499831",
+        "bin/examples/filetester-for-unixv7.exe": "26cac48fe7da3697fb632302efe354f1ca0c2a118a72464e7fe0b61e80268c45",
+        "bin/examples/helloworld-for-unixv7.exe": "9e0206fdee77966b38b7b0d6a1fdce80d0d175d2257170ad2891705a8dfd2ac0",
+        "bin/examples/icando-for-unixv7.exe": "c5494d804dc9d811652988d6f168075bc3c398c43ad21e71a2141c5c86a405c5",
+        "bin/examples/mandel-for-unixv7.exe": "1bb9189bcac9e3a7a85a176c02d88b8aa49063f834c8c2be303863551243c461",
+        "bin/examples/argv-for-bk10dx.exe": "a5a03091e3981060283f71226e73dd9c88c093eae27df69c61120964e6f67f1d",
+        "bin/examples/file-for-bk10dx.exe": "9dd7aaf14ada82c94c0d3e117f20eff6afd9acafb1060c631002337aff26b617",
+        "bin/examples/filetester-for-bk10dx.exe": "b52fa5742c9a919828ec661e6052a8a76fde05c679ec15f4694ae01278ab5cca",
+        "bin/examples/helloworld-for-bk10dx.exe": "e0542820f4389fd618d988cfeb9990205cabc8bcc79ce74b79577e46e15108a2",
+        "bin/examples/icando-for-bk10dx.exe": "0ef3f86a264333371613e682cd268d7f547794e90f7189338842dd7cd43d7f19",
+        "bin/examples/mandel-for-bk10dx.exe": "71d2e3a51f9d1dbb56a6f5b590f6f23eb47f59dec87127be490743536f0ddab8",
+        "bin/examples/argv-for-fuzix6303.exe": "192b7ba7d91ab76044a284941901e8a32cbba2e1d58673d48ff9c34bb664124c",
+        "bin/examples/file-for-fuzix6303.exe": "6ef4e2a9a6fd8fe6ec47bc4b15fa705ff14f8201b010104e77e3b5fa0fb5b8cc",
+        "bin/examples/filetester-for-fuzix6303.exe": "07103791fc2bc09155b996cc4c8828a5bb859da35f65b9f5e893dbcfcd18c579",
+        "bin/examples/helloworld-for-fuzix6303.exe": "8b58354a6d71bb43e27d2dc69a9338faa19c3497ff00aae200b45d9820bc4c65",
+        "bin/examples/icando-for-fuzix6303.exe": "789cfdfeca28def047c978331f5c01ae6a17fbd0a0c97aa32baef61351ef16f3",
+        "bin/examples/mandel-for-fuzix6303.exe": "cf0d3c8d362559dd41fdfd27adf4184fffcece95195a26dc272143861bb06b0e",
+        "bin/examples/argv-for-msdos.exe": "259aeb4031b2a09048932e642cdb56b462e9d855bd9086199ad721809714d8ea",
+        "bin/examples/file-for-msdos.exe": "f44b4c720d4ae1301c5034f4a61dfbd4015509878f93f6fd2127cb66639cc976",
+        "bin/examples/filetester-for-msdos.exe": "cee52d446a759c1bd150aeb994f2f18bbb19bde90dd5844b0c0d999aa69b7598",
+        "bin/examples/helloworld-for-msdos.exe": "9d0afd9d4e005a5ac4a6144da91d4c4540f5427f74007fb35daef74f558fe289",
+        "bin/examples/icando-for-msdos.exe": "24064a450c3704d4c3d97d06dc20cdae0ac60a12b7b0e4af4b274fe9de1d8435",
+        "bin/examples/mandel-for-msdos.exe": "914e9c3d71312760a420935794baffa55ba5f1178824e0b0e23753a3650b9f28"
+      },
+      "hostExecution": "Hello, world!\n",
+      "optionalCrossToolsNotInvoked": true,
+      "referenceExportsAbsent": true,
+      "explicitReferenceFailurePreservedOutputs": true,
+      "productionRecovered": true,
+      "explicitDjlinkReferenceBuilt": true,
+      "referenceSourcesDoNotActivateNormalGraph": true,
+      "scope": "native production aggregate; external host build infrastructure remains required"
+    }
+  }
+}

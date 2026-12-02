@@ -1,0 +1,2347 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "1a29a2935a2ba103a1e6b0954360901f8a2a92f3",
+  "sourceTree": "239e4296b7a609d8521c9c28dadedd7ae3d8f8c6",
+  "sourceDirty": false,
+  "nasm": "NASM version 2.16.03",
+  "python": "3.12.16",
+  "fixtureCount": 46,
+  "exampleCount": 6,
+  "identicalLoadedPayloads": 52,
+  "identicalInitialLoaderStates": 52,
+  "executionsAgainstIndependentExpectedOutput": 92,
+  "headerDifferences": [
+    "32-byte owned header versus 512-byte reference header",
+    "owned minimum allocation reserves full 64 KiB near-data arena"
+  ],
+  "rows": [
+    {
+      "name": "addsub-16bit",
+      "kind": "fixture",
+      "sourceSha256": "a20f9d08f0c8fcb9f6ba24626a265373095c23788751184610689efe4f8024b2",
+      "ownedSha256": "a7f8b9c3985f97861ab6233f495f7b23c85979a897a806cb0b1a8f3e6219f27a",
+      "referenceSha256": "3cfe7715fcc2e37772ecd23ce5c6f155ede2e99ad3951f4712569f8a38838b5b",
+      "payloadSha256": "cd8810a8b414938279a66ec65e8dae5592dbb9a930d0a9101cb7a17fe7c7d469",
+      "payloadBytes": 1957,
+      "layout": {
+        "schemaVersion": 1,
+        "format": "cowgol-dos-mz",
+        "codeBytes": 1218,
+        "stackStart": 1232,
+        "stackBytes": 128,
+        "dataStart": 1360,
+        "dataBytes": 597,
+        "bssBytes": 26,
+        "workspaceStart": 597,
+        "workspaceEnd": 623,
+        "minimumAllocationBytes": 66896,
+        "relocations": [
+          {
+            "segment": 0,
+            "offset": 3
+          }
+        ],
+        "headerBytes": 32,
+        "sourceSha256": "a20f9d08f0c8fcb9f6ba24626a265373095c23788751184610689efe4f8024b2",
+        "imageSha256": "a7f8b9c3985f97861ab6233f495f7b23c85979a897a806cb0b1a8f3e6219f27a"
+      },
+      "loaderState": {
+        "ss": 77,
+        "sp": 128,
+        "ip": 0,
+        "cs": 0,
+        "relocations": [
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "expectedOutputSha256": "68e8e9712d2624cc4e754611cb8fde2fff107d11f445a706b74547a67cc57417",
+      "executions": 2
+    },
+    {
+      "name": "addsub-32bit",
+      "kind": "fixture",
+      "sourceSha256": "f5263a0bdd85a5c189207c116de403ccb56cffc62d8fec056bc88f1433a32def",
+      "ownedSha256": "b774081bf7376819433dd78a779772fe4f401e585f3e596ac69ea8de26cc07d3",
+      "referenceSha256": "55b0b29ea5c648588f148a2cf6fd344f96a1837620ef798e0175be805c0e55e8",
+      "payloadSha256": "db6916750125de3fa53ce83118f3f10f484d4e6b74ec6b86499b6a1cceeee3d9",
+      "payloadBytes": 2447,
+      "layout": {
+        "schemaVersion": 1,
+        "format": "cowgol-dos-mz",
+        "codeBytes": 1755,
+        "stackStart": 1760,
+        "stackBytes": 128,
+        "dataStart": 1888,
+        "dataBytes": 559,
+        "bssBytes": 48,
+        "workspaceStart": 559,
+        "workspaceEnd": 607,
+        "minimumAllocationBytes": 67424,
+        "relocations": [
+          {
+            "segment": 0,
+            "offset": 3
+          }
+        ],
+        "headerBytes": 32,
+        "sourceSha256": "f5263a0bdd85a5c189207c116de403ccb56cffc62d8fec056bc88f1433a32def",
+        "imageSha256": "b774081bf7376819433dd78a779772fe4f401e585f3e596ac69ea8de26cc07d3"
+      },
+      "loaderState": {
+        "ss": 110,
+        "sp": 128,
+        "ip": 0,
+        "cs": 0,
+        "relocations": [
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "expectedOutputSha256": "dc2b644999ce78b24ad26400adeb3dbacfe6cb1fb658698a402943850fe0bf6e",
+      "executions": 2
+    },
+    {
+      "name": "addsub-8bit",
+      "kind": "fixture",
+      "sourceSha256": "dfb35f513a25c6d29795c1ee94a96a8e0a66f1ad02e090f1449ee64e5594e45a",
+      "ownedSha256": "49a3a52c57c3017f07655e9546825f1893d50faf285da32eec28dedf8176c4a1",
+      "referenceSha256": "99ab90577086cb14ab4c8d284b1a0e181c71b2dd086b49c5760c9e4c6311ab14",
+      "payloadSha256": "7ee79bc42dd5f20aa67a2dfe55b6f85b0537c62c1a62541387bf74126988402d",
+      "payloadBytes": 1472,
+      "layout": {
+        "schemaVersion": 1,
+        "format": "cowgol-dos-mz",
+        "codeBytes": 863,
+        "stackStart": 864,
+        "stackBytes": 128,
+        "dataStart": 992,
+        "dataBytes": 480,
+        "bssBytes": 13,
+        "workspaceStart": 480,
+        "workspaceEnd": 493,
+        "minimumAllocationBytes": 66528,
+        "relocations": [
+          {
+            "segment": 0,
+            "offset": 3
+          }
+        ],
+        "headerBytes": 32,
+        "sourceSha256": "dfb35f513a25c6d29795c1ee94a96a8e0a66f1ad02e090f1449ee64e5594e45a",
+        "imageSha256": "49a3a52c57c3017f07655e9546825f1893d50faf285da32eec28dedf8176c4a1"
+      },
+      "loaderState": {
+        "ss": 54,
+        "sp": 128,
+        "ip": 0,
+        "cs": 0,
+        "relocations": [
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "expectedOutputSha256": "87c2a0cdd01e27c3644bf666891508a990df7ce826b7601d671e253309f75217",
+      "executions": 2
+    },
+    {
+      "name": "arrayinitialisers",
+      "kind": "fixture",
+      "sourceSha256": "0a5dc8de7df5e208f80151531bfc6a16ed35b4f1f943027126e9ef2301580ea4",
+      "ownedSha256": "b47e78a25ff226ab66f63f733d902ec7ecf2176ccad9c7571d56a2f957e7c63d",
+      "referenceSha256": "07a7c06f3329de01d7747a7ada019f1d2c6b59fe4e141a64b7d3ee0696de95c3",
+      "payloadSha256": "abf5c09cae93c7cab71fad40b34bd1b19a28563ea260d7619d13cd4ca91dccf9",
+      "payloadBytes": 754,
+      "layout": {
+        "schemaVersion": 1,
+        "format": "cowgol-dos-mz",
+        "codeBytes": 413,
+        "stackStart": 416,
+        "stackBytes": 128,
+        "dataStart": 544,
+        "dataBytes": 210,
+        "bssBytes": 9,
+        "workspaceStart": 210,
+        "workspaceEnd": 219,
+        "minimumAllocationBytes": 66080,
+        "relocations": [
+          {
+            "segment": 0,
+            "offset": 3
+          }
+        ],
+        "headerBytes": 32,
+        "sourceSha256": "0a5dc8de7df5e208f80151531bfc6a16ed35b4f1f943027126e9ef2301580ea4",
+        "imageSha256": "b47e78a25ff226ab66f63f733d902ec7ecf2176ccad9c7571d56a2f957e7c63d"
+      },
+      "loaderState": {
+        "ss": 26,
+        "sp": 128,
+        "ip": 0,
+        "cs": 0,
+        "relocations": [
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "expectedOutputSha256": "69f654e75b1b0c18a91a958a97b74ef5bb6c109d0213f8551113e911f6c508ea",
+      "executions": 2
+    },
+    {
+      "name": "atoi",
+      "kind": "fixture",
+      "sourceSha256": "72d11c46c68f9415979286f21284fe8fc83fdf0cf8103b21982d8591b95dee9f",
+      "ownedSha256": "f84fb938c5ac1b0dbf20c6e5c1370f54df35560019e03e3bbcdea5a51248376f",
+      "referenceSha256": "dbb76256cb8103c2f7882ddbcd4232dc6aa98348ae4215f6dc3bf045425af036",
+      "payloadSha256": "d1575582ca50f982ebebb4306a8be960282fe2264bb909384ae713e7c4929f90",
+      "payloadBytes": 1219,
+      "layout": {
+        "schemaVersion": 1,
+        "format": "cowgol-dos-mz",
+        "codeBytes": 989,
+        "stackStart": 992,
+        "stackBytes": 128,
+        "dataStart": 1120,
+        "dataBytes": 99,
+        "bssBytes": 48,
+        "workspaceStart": 99,
+        "workspaceEnd": 147,
+        "minimumAllocationBytes": 66656,
+        "relocations": [
+          {
+            "segment": 0,
+            "offset": 3
+          }
+        ],
+        "headerBytes": 32,
+        "sourceSha256": "72d11c46c68f9415979286f21284fe8fc83fdf0cf8103b21982d8591b95dee9f",
+        "imageSha256": "f84fb938c5ac1b0dbf20c6e5c1370f54df35560019e03e3bbcdea5a51248376f"
+      },
+      "loaderState": {
+        "ss": 62,
+        "sp": 128,
+        "ip": 0,
+        "cs": 0,
+        "relocations": [
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "expectedOutputSha256": "46f116ab9d80ae516e8b904c6cdd0517c4d02038eac32d279217c2d7b2c9d033",
+      "executions": 2
+    },
+    {
+      "name": "case",
+      "kind": "fixture",
+      "sourceSha256": "40fb82f5d9e87e9c4074b46b0cebe997cc9b59522040cc893db026397a901e7b",
+      "ownedSha256": "40d874a2d47e8b6ce607ea3f6171ec9e519c0cfcc151c8d38c140ba59fa3219b",
+      "referenceSha256": "79937ba0eb4a8f238e43885036ac49dcff8f0f5a0736b5b4ce2d660006c1794e",
+      "payloadSha256": "bba6b05b22c1d9fe8723454511d367767aef35cd67e32644f53739a27a2b1b60",
+      "payloadBytes": 3439,
+      "layout": {
+        "schemaVersion": 1,
+        "format": "cowgol-dos-mz",
+        "codeBytes": 2642,
+        "stackStart": 2656,
+        "stackBytes": 128,
+        "dataStart": 2784,
+        "dataBytes": 655,
+        "bssBytes": 15,
+        "workspaceStart": 655,
+        "workspaceEnd": 670,
+        "minimumAllocationBytes": 68320,
+        "relocations": [
+          {
+            "segment": 0,
+            "offset": 3
+          }
+        ],
+        "headerBytes": 32,
+        "sourceSha256": "40fb82f5d9e87e9c4074b46b0cebe997cc9b59522040cc893db026397a901e7b",
+        "imageSha256": "40d874a2d47e8b6ce607ea3f6171ec9e519c0cfcc151c8d38c140ba59fa3219b"
+      },
+      "loaderState": {
+        "ss": 166,
+        "sp": 128,
+        "ip": 0,
+        "cs": 0,
+        "relocations": [
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "expectedOutputSha256": "d6675c7edcbb2a786f45b6d9989b385ddbd28c8baaedf78c32f7613c57e71583",
+      "executions": 2
+    },
+    {
+      "name": "case-boundaries",
+      "kind": "fixture",
+      "sourceSha256": "68bd1af5acae7140433b8be823e637753b5dbb288790605aab6f1338bc86f28b",
+      "ownedSha256": "13753c1d233033d014f3a28096a95bb5a82a265e871288dfd05c99b48dd2c832",
+      "referenceSha256": "fb3bf3db3fa1243f5478c9ac8458de3781ab3db24c0b76972b826e3a9bdd1564",
+      "payloadSha256": "79b1bf2b9a9b15987d971732a9e6a6698771dc6bf9cc270afb199506835b8b27",
+      "payloadBytes": 1154,
+      "layout": {
+        "schemaVersion": 1,
+        "format": "cowgol-dos-mz",
+        "codeBytes": 984,
+        "stackStart": 992,
+        "stackBytes": 128,
+        "dataStart": 1120,
+        "dataBytes": 34,
+        "bssBytes": 10,
+        "workspaceStart": 34,
+        "workspaceEnd": 44,
+        "minimumAllocationBytes": 66656,
+        "relocations": [
+          {
+            "segment": 0,
+            "offset": 3
+          }
+        ],
+        "headerBytes": 32,
+        "sourceSha256": "68bd1af5acae7140433b8be823e637753b5dbb288790605aab6f1338bc86f28b",
+        "imageSha256": "13753c1d233033d014f3a28096a95bb5a82a265e871288dfd05c99b48dd2c832"
+      },
+      "loaderState": {
+        "ss": 62,
+        "sp": 128,
+        "ip": 0,
+        "cs": 0,
+        "relocations": [
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "expectedOutputSha256": "368f3f31fd1953216bce793eeb19c0520fef83e05639bcbc9a02cc5d81cfd49e",
+      "executions": 2
+    },
+    {
+      "name": "casts",
+      "kind": "fixture",
+      "sourceSha256": "97f9ee4cee1d98ebe4f6d13fe68461a645edd6a083ded8810ff7a8281b210dc0",
+      "ownedSha256": "40c13069506ea67c2a9c97205a04ae2bb8c7c78ca9dc411b683ddda43a815ab2",
+      "referenceSha256": "465b11f055da10bffe73a1bc2a52d6c10393915a7dd5365599dd90a024df894c",
+      "payloadSha256": "2cc8c628e586f0ec928bbdc66eda25f4c1bce749573745dad6b5bb451f89c292",
+      "payloadBytes": 2717,
+      "layout": {
+        "schemaVersion": 1,
+        "format": "cowgol-dos-mz",
+        "codeBytes": 1700,
+        "stackStart": 1712,
+        "stackBytes": 128,
+        "dataStart": 1840,
+        "dataBytes": 877,
+        "bssBytes": 16,
+        "workspaceStart": 877,
+        "workspaceEnd": 893,
+        "minimumAllocationBytes": 67376,
+        "relocations": [
+          {
+            "segment": 0,
+            "offset": 3
+          }
+        ],
+        "headerBytes": 32,
+        "sourceSha256": "97f9ee4cee1d98ebe4f6d13fe68461a645edd6a083ded8810ff7a8281b210dc0",
+        "imageSha256": "40c13069506ea67c2a9c97205a04ae2bb8c7c78ca9dc411b683ddda43a815ab2"
+      },
+      "loaderState": {
+        "ss": 107,
+        "sp": 128,
+        "ip": 0,
+        "cs": 0,
+        "relocations": [
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "expectedOutputSha256": "af1c778fdd0f618f11740439e3887d40eeae78c299fb9ad83bc4e55ef1bb1bcc",
+      "executions": 2
+    },
+    {
+      "name": "conditionals",
+      "kind": "fixture",
+      "sourceSha256": "e76e241c5d036a760ebaaf185ed4bf25172b1e46ccca5e5554d933b3aa34f482",
+      "ownedSha256": "6fe32057b9f7d71f8791151767488cc9df759f6a05bf222415b60b5355218c75",
+      "referenceSha256": "cbd10147ff909dd73b8640ec5acee5b2bd71def1d71b1e9ad5d907ce6da9082c",
+      "payloadSha256": "d546972d1a9cc51d05277af766d3bf62ae722f41e6a86fffbffb3e7aaa6a9177",
+      "payloadBytes": 3136,
+      "layout": {
+        "schemaVersion": 1,
+        "format": "cowgol-dos-mz",
+        "codeBytes": 2123,
+        "stackStart": 2128,
+        "stackBytes": 128,
+        "dataStart": 2256,
+        "dataBytes": 880,
+        "bssBytes": 28,
+        "workspaceStart": 880,
+        "workspaceEnd": 908,
+        "minimumAllocationBytes": 67792,
+        "relocations": [
+          {
+            "segment": 0,
+            "offset": 3
+          }
+        ],
+        "headerBytes": 32,
+        "sourceSha256": "e76e241c5d036a760ebaaf185ed4bf25172b1e46ccca5e5554d933b3aa34f482",
+        "imageSha256": "6fe32057b9f7d71f8791151767488cc9df759f6a05bf222415b60b5355218c75"
+      },
+      "loaderState": {
+        "ss": 133,
+        "sp": 128,
+        "ip": 0,
+        "cs": 0,
+        "relocations": [
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "expectedOutputSha256": "21e4986eb5145b1298c216a468f85bb8ef6ef5b53997d045db6292495b0768a2",
+      "executions": 2
+    },
+    {
+      "name": "divrem-16bit-s",
+      "kind": "fixture",
+      "sourceSha256": "5c360ae5a5024c30d881a0fc416ccb3389604d2b8660ebaf4b8f711fcf504c52",
+      "ownedSha256": "a9e4bedbec1926c476423d3138df55034ed0fb949017f5feeedc9307cf1e80b1",
+      "referenceSha256": "0d032031a537e82c280e6ebe358da3de68f13e16fc7fa14141380cab68ff4c11",
+      "payloadSha256": "ba61bb485c302ea336a1f853154b2a768fa6c4fd1fcb329ae703572125f29465",
+      "payloadBytes": 1838,
+      "layout": {
+        "schemaVersion": 1,
+        "format": "cowgol-dos-mz",
+        "codeBytes": 1355,
+        "stackStart": 1360,
+        "stackBytes": 128,
+        "dataStart": 1488,
+        "dataBytes": 350,
+        "bssBytes": 24,
+        "workspaceStart": 350,
+        "workspaceEnd": 374,
+        "minimumAllocationBytes": 67024,
+        "relocations": [
+          {
+            "segment": 0,
+            "offset": 3
+          }
+        ],
+        "headerBytes": 32,
+        "sourceSha256": "5c360ae5a5024c30d881a0fc416ccb3389604d2b8660ebaf4b8f711fcf504c52",
+        "imageSha256": "a9e4bedbec1926c476423d3138df55034ed0fb949017f5feeedc9307cf1e80b1"
+      },
+      "loaderState": {
+        "ss": 85,
+        "sp": 128,
+        "ip": 0,
+        "cs": 0,
+        "relocations": [
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "expectedOutputSha256": "a89dc34178f0594a9275d67a4d0cb09a0724264f77b209ad5cd594e3e6581a3f",
+      "executions": 2
+    },
+    {
+      "name": "divrem-16bit-u",
+      "kind": "fixture",
+      "sourceSha256": "da60fbf86a15b6e9b619fc505d4cb8d51f527327de4e3eeaa5e7b9f1eea588b5",
+      "ownedSha256": "2808c3a5d6d243ec822a8c9c29d2585dd8afaf4fe3c34f6ee5deb46f03c3f0ee",
+      "referenceSha256": "0a910cb5671b3ddf012681b87695c9499267d536df05d29fbe75a79ded6fe194",
+      "payloadSha256": "60e9531f728a2a99b80f811e999bbb817febf3e9ca37969e037dffceee2475c5",
+      "payloadBytes": 1674,
+      "layout": {
+        "schemaVersion": 1,
+        "format": "cowgol-dos-mz",
+        "codeBytes": 1066,
+        "stackStart": 1072,
+        "stackBytes": 128,
+        "dataStart": 1200,
+        "dataBytes": 474,
+        "bssBytes": 30,
+        "workspaceStart": 474,
+        "workspaceEnd": 504,
+        "minimumAllocationBytes": 66736,
+        "relocations": [
+          {
+            "segment": 0,
+            "offset": 3
+          }
+        ],
+        "headerBytes": 32,
+        "sourceSha256": "da60fbf86a15b6e9b619fc505d4cb8d51f527327de4e3eeaa5e7b9f1eea588b5",
+        "imageSha256": "2808c3a5d6d243ec822a8c9c29d2585dd8afaf4fe3c34f6ee5deb46f03c3f0ee"
+      },
+      "loaderState": {
+        "ss": 67,
+        "sp": 128,
+        "ip": 0,
+        "cs": 0,
+        "relocations": [
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "expectedOutputSha256": "bba23de95d89e352add750b94ac77dca03a282e352e4a5f5d938699ba37b653e",
+      "executions": 2
+    },
+    {
+      "name": "divrem-32bit-s",
+      "kind": "fixture",
+      "sourceSha256": "2ee0303b79a42d191d6e71f361f103ba0de5d9da0f89e0be629e9ad789b4389c",
+      "ownedSha256": "da36f7720fd872ae4e15ea7e792e7cc0251184dcd04265da7be84477116b423e",
+      "referenceSha256": "94b7c587c53dc0f5178e42e17e73ccf64371cf90e1e2964f4bc4afd7700c3a48",
+      "payloadSha256": "d39111c2e212013bfd7ede8e123701ddcb8a24052bd65a729f418103b7367667",
+      "payloadBytes": 1790,
+      "layout": {
+        "schemaVersion": 1,
+        "format": "cowgol-dos-mz",
+        "codeBytes": 1340,
+        "stackStart": 1344,
+        "stackBytes": 128,
+        "dataStart": 1472,
+        "dataBytes": 318,
+        "bssBytes": 44,
+        "workspaceStart": 318,
+        "workspaceEnd": 362,
+        "minimumAllocationBytes": 67008,
+        "relocations": [
+          {
+            "segment": 0,
+            "offset": 3
+          }
+        ],
+        "headerBytes": 32,
+        "sourceSha256": "2ee0303b79a42d191d6e71f361f103ba0de5d9da0f89e0be629e9ad789b4389c",
+        "imageSha256": "da36f7720fd872ae4e15ea7e792e7cc0251184dcd04265da7be84477116b423e"
+      },
+      "loaderState": {
+        "ss": 84,
+        "sp": 128,
+        "ip": 0,
+        "cs": 0,
+        "relocations": [
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "expectedOutputSha256": "2840e388d43c591a802d1bdd2b2befca9623baa1f7f63a73d8f9de5d6cbbeb1b",
+      "executions": 2
+    },
+    {
+      "name": "divrem-32bit-u",
+      "kind": "fixture",
+      "sourceSha256": "5434a81279f9d665145511e572383de15eee757a57e7e5ab87d3b903403c2635",
+      "ownedSha256": "f35fea9b0d2009e860ce9813d5fd4d927d04ff378bc38f7a6914edf0c5f05881",
+      "referenceSha256": "974a89daefeb93be4bdda67bfa1aadb06fc8c8db3b441686ce82a74b3a57930d",
+      "payloadSha256": "e7ed6d617492c83e0ac43ee3895ed774dc553b98e5ed2c9609a848f800cfc192",
+      "payloadBytes": 1330,
+      "layout": {
+        "schemaVersion": 1,
+        "format": "cowgol-dos-mz",
+        "codeBytes": 941,
+        "stackStart": 944,
+        "stackBytes": 128,
+        "dataStart": 1072,
+        "dataBytes": 258,
+        "bssBytes": 48,
+        "workspaceStart": 258,
+        "workspaceEnd": 306,
+        "minimumAllocationBytes": 66608,
+        "relocations": [
+          {
+            "segment": 0,
+            "offset": 3
+          }
+        ],
+        "headerBytes": 32,
+        "sourceSha256": "5434a81279f9d665145511e572383de15eee757a57e7e5ab87d3b903403c2635",
+        "imageSha256": "f35fea9b0d2009e860ce9813d5fd4d927d04ff378bc38f7a6914edf0c5f05881"
+      },
+      "loaderState": {
+        "ss": 59,
+        "sp": 128,
+        "ip": 0,
+        "cs": 0,
+        "relocations": [
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "expectedOutputSha256": "f7ad572775182af4b1d609a1656b3e86716f4e711ebc674a537291baf19f4637",
+      "executions": 2
+    },
+    {
+      "name": "divrem-8bit-s",
+      "kind": "fixture",
+      "sourceSha256": "0c3a5ec9b4e47f5b86fc865e41c8c2760e43e22d2fb17b454f95b8b34160f2e9",
+      "ownedSha256": "0b0ab9f7a8fae1c255806d29b5289481acd1484a9193c3d8a8a3e7dd6645913b",
+      "referenceSha256": "92f6a77f7747cd47bf026e766fe83cc04fce417ce6e8f2f7a31d13bbf878f01f",
+      "payloadSha256": "d999e14ee430898a34505fd8dbe8769afcbfaea297280b7e8408b1cc51247095",
+      "payloadBytes": 1616,
+      "layout": {
+        "schemaVersion": 1,
+        "format": "cowgol-dos-mz",
+        "codeBytes": 1173,
+        "stackStart": 1184,
+        "stackBytes": 128,
+        "dataStart": 1312,
+        "dataBytes": 304,
+        "bssBytes": 16,
+        "workspaceStart": 304,
+        "workspaceEnd": 320,
+        "minimumAllocationBytes": 66848,
+        "relocations": [
+          {
+            "segment": 0,
+            "offset": 3
+          }
+        ],
+        "headerBytes": 32,
+        "sourceSha256": "0c3a5ec9b4e47f5b86fc865e41c8c2760e43e22d2fb17b454f95b8b34160f2e9",
+        "imageSha256": "0b0ab9f7a8fae1c255806d29b5289481acd1484a9193c3d8a8a3e7dd6645913b"
+      },
+      "loaderState": {
+        "ss": 74,
+        "sp": 128,
+        "ip": 0,
+        "cs": 0,
+        "relocations": [
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "expectedOutputSha256": "935f7c1e40c764788ccfaa713ca276b5ee72e1330e315a8cbcbcbf7fae9d500f",
+      "executions": 2
+    },
+    {
+      "name": "divrem-8bit-u",
+      "kind": "fixture",
+      "sourceSha256": "8152f5e40f94d53ee5810796f039354c834b364b04f14dbd85829116f76ef3b7",
+      "ownedSha256": "f9d59e367e50d7af0e68eb5875b4e12d2e94c382f1c04676ed5c0fe27b2453e1",
+      "referenceSha256": "9e7401f17830a3672d139e909815dc5f3af7d4962cf02930421f59bf25a0a31f",
+      "payloadSha256": "28e67b062062dd3927c0dae64c14cd611aa7eab23a17c30ef6700a4f6047d290",
+      "payloadBytes": 1554,
+      "layout": {
+        "schemaVersion": 1,
+        "format": "cowgol-dos-mz",
+        "codeBytes": 998,
+        "stackStart": 1008,
+        "stackBytes": 128,
+        "dataStart": 1136,
+        "dataBytes": 418,
+        "bssBytes": 18,
+        "workspaceStart": 418,
+        "workspaceEnd": 436,
+        "minimumAllocationBytes": 66672,
+        "relocations": [
+          {
+            "segment": 0,
+            "offset": 3
+          }
+        ],
+        "headerBytes": 32,
+        "sourceSha256": "8152f5e40f94d53ee5810796f039354c834b364b04f14dbd85829116f76ef3b7",
+        "imageSha256": "f9d59e367e50d7af0e68eb5875b4e12d2e94c382f1c04676ed5c0fe27b2453e1"
+      },
+      "loaderState": {
+        "ss": 63,
+        "sp": 128,
+        "ip": 0,
+        "cs": 0,
+        "relocations": [
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "expectedOutputSha256": "ab412970c6fcda74276fb6898f3a392285271cca5677d93744a347c2798f639b",
+      "executions": 2
+    },
+    {
+      "name": "fileio",
+      "kind": "fixture",
+      "sourceSha256": "f607a6e09114736f4baf640b130649a4cf354be185628aff623b5178c7c5fab1",
+      "ownedSha256": "d3c3f5637bf9f2d963fb9b00fdfad0b09251b3de4c7511257d3f6c9bbece799f",
+      "referenceSha256": "dd61b775bba351e3f82c86ea12e1a1004cfa1feace1eb77ada0f2a41067688ab",
+      "payloadSha256": "a242b9a960f2017c2cd62791d8904eed7976d174c93eb6c91241a05c2f5ed42e",
+      "payloadBytes": 2596,
+      "layout": {
+        "schemaVersion": 1,
+        "format": "cowgol-dos-mz",
+        "codeBytes": 2163,
+        "stackStart": 2176,
+        "stackBytes": 128,
+        "dataStart": 2304,
+        "dataBytes": 292,
+        "bssBytes": 76,
+        "workspaceStart": 292,
+        "workspaceEnd": 368,
+        "minimumAllocationBytes": 67840,
+        "relocations": [
+          {
+            "segment": 0,
+            "offset": 3
+          }
+        ],
+        "headerBytes": 32,
+        "sourceSha256": "f607a6e09114736f4baf640b130649a4cf354be185628aff623b5178c7c5fab1",
+        "imageSha256": "d3c3f5637bf9f2d963fb9b00fdfad0b09251b3de4c7511257d3f6c9bbece799f"
+      },
+      "loaderState": {
+        "ss": 136,
+        "sp": 128,
+        "ip": 0,
+        "cs": 0,
+        "relocations": [
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "expectedOutputSha256": "c1c58c707e8d6bf023830bc006d29f69b88fcc1e34f9b254bfe0ed567c77130c",
+      "executions": 2
+    },
+    {
+      "name": "folding",
+      "kind": "fixture",
+      "sourceSha256": "ad855b5c8b88466bfddee3d76d26eb8f45373664f614552fcd1ac75c59c048e2",
+      "ownedSha256": "04c8e75ba381e84726d1f5005da4ea6d67a81ee2b9846135ff28a464c66b2cf6",
+      "referenceSha256": "45e22275c59f3fd64b034ee37ca3eea6909c429aebee1197916530369044fbae",
+      "payloadSha256": "d8ef65bcc222a19a1a69eb3380bd4294039dfb876d5ddf430142992786e20cde",
+      "payloadBytes": 1766,
+      "layout": {
+        "schemaVersion": 1,
+        "format": "cowgol-dos-mz",
+        "codeBytes": 1191,
+        "stackStart": 1200,
+        "stackBytes": 128,
+        "dataStart": 1328,
+        "dataBytes": 438,
+        "bssBytes": 23,
+        "workspaceStart": 438,
+        "workspaceEnd": 461,
+        "minimumAllocationBytes": 66864,
+        "relocations": [
+          {
+            "segment": 0,
+            "offset": 3
+          }
+        ],
+        "headerBytes": 32,
+        "sourceSha256": "ad855b5c8b88466bfddee3d76d26eb8f45373664f614552fcd1ac75c59c048e2",
+        "imageSha256": "04c8e75ba381e84726d1f5005da4ea6d67a81ee2b9846135ff28a464c66b2cf6"
+      },
+      "loaderState": {
+        "ss": 75,
+        "sp": 128,
+        "ip": 0,
+        "cs": 0,
+        "relocations": [
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "expectedOutputSha256": "27692607ea755a8dd2975c95a64e4d6412ad33f55728d8c7dfbe55f75a536e47",
+      "executions": 2
+    },
+    {
+      "name": "forwards",
+      "kind": "fixture",
+      "sourceSha256": "4d8f3abe8bb6f04684cecf65d770a3dc4ea7c37f7febcf4305bbde8ee01f2742",
+      "ownedSha256": "a9c6223148c01f65cf0a515564a44e56218f7d843024c2a10340d25695e5b38a",
+      "referenceSha256": "c09be90ed0689c4a27ee308460e0aae6f2a996545dfbbe25b982629a55775ec4",
+      "payloadSha256": "717d1f9a306954654f1ef02fe17abb7efeedd96519b071950a11e26b809034ee",
+      "payloadBytes": 628,
+      "layout": {
+        "schemaVersion": 1,
+        "format": "cowgol-dos-mz",
+        "codeBytes": 454,
+        "stackStart": 464,
+        "stackBytes": 128,
+        "dataStart": 592,
+        "dataBytes": 36,
+        "bssBytes": 41,
+        "workspaceStart": 36,
+        "workspaceEnd": 77,
+        "minimumAllocationBytes": 66128,
+        "relocations": [
+          {
+            "segment": 0,
+            "offset": 3
+          }
+        ],
+        "headerBytes": 32,
+        "sourceSha256": "4d8f3abe8bb6f04684cecf65d770a3dc4ea7c37f7febcf4305bbde8ee01f2742",
+        "imageSha256": "a9c6223148c01f65cf0a515564a44e56218f7d843024c2a10340d25695e5b38a"
+      },
+      "loaderState": {
+        "ss": 29,
+        "sp": 128,
+        "ip": 0,
+        "cs": 0,
+        "relocations": [
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "expectedOutputSha256": "3ad6c948f1f878658c131d3346f32e64f0adc2d43e65774cffa6bd50f2bdbe07",
+      "executions": 2
+    },
+    {
+      "name": "inputparams",
+      "kind": "fixture",
+      "sourceSha256": "765f58472379ea671cb4646f49b13545ff2b603333eddd29cc745dbf046a8ba9",
+      "ownedSha256": "2b7be234b840660c524370c28f1f085a1288a26a88e5a5d7242d11b63f48fb90",
+      "referenceSha256": "34cee16256d24b97c62c76f6d7adbdf5e5c9df44c5ac9415bc55840ca294b3de",
+      "payloadSha256": "87e4ac27098f5485d735f8102f461d4e9279e56ac607f32917492c6116b5ae13",
+      "payloadBytes": 888,
+      "layout": {
+        "schemaVersion": 1,
+        "format": "cowgol-dos-mz",
+        "codeBytes": 637,
+        "stackStart": 640,
+        "stackBytes": 128,
+        "dataStart": 768,
+        "dataBytes": 120,
+        "bssBytes": 16,
+        "workspaceStart": 120,
+        "workspaceEnd": 136,
+        "minimumAllocationBytes": 66304,
+        "relocations": [
+          {
+            "segment": 0,
+            "offset": 3
+          }
+        ],
+        "headerBytes": 32,
+        "sourceSha256": "765f58472379ea671cb4646f49b13545ff2b603333eddd29cc745dbf046a8ba9",
+        "imageSha256": "2b7be234b840660c524370c28f1f085a1288a26a88e5a5d7242d11b63f48fb90"
+      },
+      "loaderState": {
+        "ss": 40,
+        "sp": 128,
+        "ip": 0,
+        "cs": 0,
+        "relocations": [
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "expectedOutputSha256": "0d72668f7be0c8c65d83c68a3057e2822ae02cd67ac6e062ccb98e3e93b3c2da",
+      "executions": 2
+    },
+    {
+      "name": "interfaces",
+      "kind": "fixture",
+      "sourceSha256": "b31953b0c55962044f4c83c6eff33d89245df76ef71dc1c1ce146b628dae657d",
+      "ownedSha256": "7f00f32011d712945e7e1136925010b374f5f15e5932db183e67cf4ebd2b557d",
+      "referenceSha256": "cb558257a7243f5ccd26429a0bd7ad8c07820f7d754fbd9850d17c8c1b594970",
+      "payloadSha256": "cf18cad5cae00373ef5dbc409a107923a052cc690c30e2a05443e3fb0556c2f0",
+      "payloadBytes": 558,
+      "layout": {
+        "schemaVersion": 1,
+        "format": "cowgol-dos-mz",
+        "codeBytes": 391,
+        "stackStart": 400,
+        "stackBytes": 128,
+        "dataStart": 528,
+        "dataBytes": 30,
+        "bssBytes": 25,
+        "workspaceStart": 30,
+        "workspaceEnd": 55,
+        "minimumAllocationBytes": 66064,
+        "relocations": [
+          {
+            "segment": 0,
+            "offset": 3
+          }
+        ],
+        "headerBytes": 32,
+        "sourceSha256": "b31953b0c55962044f4c83c6eff33d89245df76ef71dc1c1ce146b628dae657d",
+        "imageSha256": "7f00f32011d712945e7e1136925010b374f5f15e5932db183e67cf4ebd2b557d"
+      },
+      "loaderState": {
+        "ss": 25,
+        "sp": 128,
+        "ip": 0,
+        "cs": 0,
+        "relocations": [
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "expectedOutputSha256": "c1444bfa63160b3feb5a118b3d67ce60444e9e4fb4a19714039ebfa0895e0ce0",
+      "executions": 2
+    },
+    {
+      "name": "itoa",
+      "kind": "fixture",
+      "sourceSha256": "e02f0b354d6e6be4dd7a90d4827985c4e1856eaa7881cc8695172605854219f2",
+      "ownedSha256": "b513b50071de03866920af0f735a838b87345c1c8d3076129ba4347c0d1c7715",
+      "referenceSha256": "5f461672d214e30ddbcd6203bcb3665d9ed72cd18d04bb6a696b5ec935d3a892",
+      "payloadSha256": "057b514b568c6883f43a71466e0d31b0d85c6ac6a9b07e8ebf6e6d930a08f1ac",
+      "payloadBytes": 1612,
+      "layout": {
+        "schemaVersion": 1,
+        "format": "cowgol-dos-mz",
+        "codeBytes": 1270,
+        "stackStart": 1280,
+        "stackBytes": 128,
+        "dataStart": 1408,
+        "dataBytes": 204,
+        "bssBytes": 74,
+        "workspaceStart": 204,
+        "workspaceEnd": 278,
+        "minimumAllocationBytes": 66944,
+        "relocations": [
+          {
+            "segment": 0,
+            "offset": 3
+          }
+        ],
+        "headerBytes": 32,
+        "sourceSha256": "e02f0b354d6e6be4dd7a90d4827985c4e1856eaa7881cc8695172605854219f2",
+        "imageSha256": "b513b50071de03866920af0f735a838b87345c1c8d3076129ba4347c0d1c7715"
+      },
+      "loaderState": {
+        "ss": 80,
+        "sp": 128,
+        "ip": 0,
+        "cs": 0,
+        "relocations": [
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "expectedOutputSha256": "ff61b8ef35f6550675097c5713f4c97cd513ab186f6fe622f694662463d3db76",
+      "executions": 2
+    },
+    {
+      "name": "logic-16bit",
+      "kind": "fixture",
+      "sourceSha256": "60faae9d02821af1e171fff66480c0d04fe081b08c511fe6719f44164c83240e",
+      "ownedSha256": "0ef57270065b553185968b4e05dba0ebd543bd6a31a8e705c41a18d216a35545",
+      "referenceSha256": "6244907f8962ff3dc0c533e05b71635dc31be14dc25300c47c47d8f45f751661",
+      "payloadSha256": "81de2f242ba07108e5c2abdcb01462c3a0c5c96138cb81ddf867c991f2fbe799",
+      "payloadBytes": 656,
+      "layout": {
+        "schemaVersion": 1,
+        "format": "cowgol-dos-mz",
+        "codeBytes": 369,
+        "stackStart": 384,
+        "stackBytes": 128,
+        "dataStart": 512,
+        "dataBytes": 144,
+        "bssBytes": 20,
+        "workspaceStart": 144,
+        "workspaceEnd": 164,
+        "minimumAllocationBytes": 66048,
+        "relocations": [
+          {
+            "segment": 0,
+            "offset": 3
+          }
+        ],
+        "headerBytes": 32,
+        "sourceSha256": "60faae9d02821af1e171fff66480c0d04fe081b08c511fe6719f44164c83240e",
+        "imageSha256": "0ef57270065b553185968b4e05dba0ebd543bd6a31a8e705c41a18d216a35545"
+      },
+      "loaderState": {
+        "ss": 24,
+        "sp": 128,
+        "ip": 0,
+        "cs": 0,
+        "relocations": [
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "expectedOutputSha256": "00f139532266bff90b62472c1d55ef499a64cae0f53cb4ddfa867c770f3f3149",
+      "executions": 2
+    },
+    {
+      "name": "logic-32bit",
+      "kind": "fixture",
+      "sourceSha256": "7a808f743ef8be9570391382e3c129d8e3c20521702ef4213fa45632124ae082",
+      "ownedSha256": "4ee61a4493fa079922283a11b823f9005d2a2939c6c0eaed445a951bb91f3f75",
+      "referenceSha256": "32693d5d04d304aa065df504fa0055f799a6e466fef7ccf65d7fd27e7d86b3c0",
+      "payloadSha256": "52a480b3050140613629e30911f3202f493b00a02294a874acd82f92cdaeaf85",
+      "payloadBytes": 660,
+      "layout": {
+        "schemaVersion": 1,
+        "format": "cowgol-dos-mz",
+        "codeBytes": 418,
+        "stackStart": 432,
+        "stackBytes": 128,
+        "dataStart": 560,
+        "dataBytes": 100,
+        "bssBytes": 32,
+        "workspaceStart": 100,
+        "workspaceEnd": 132,
+        "minimumAllocationBytes": 66096,
+        "relocations": [
+          {
+            "segment": 0,
+            "offset": 3
+          }
+        ],
+        "headerBytes": 32,
+        "sourceSha256": "7a808f743ef8be9570391382e3c129d8e3c20521702ef4213fa45632124ae082",
+        "imageSha256": "4ee61a4493fa079922283a11b823f9005d2a2939c6c0eaed445a951bb91f3f75"
+      },
+      "loaderState": {
+        "ss": 27,
+        "sp": 128,
+        "ip": 0,
+        "cs": 0,
+        "relocations": [
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "expectedOutputSha256": "efa21a93695cee98e1a450d4cd9b6f159a6f639dead373db1eef872b6b22a407",
+      "executions": 2
+    },
+    {
+      "name": "logic-8bit",
+      "kind": "fixture",
+      "sourceSha256": "17fac16c13f7a01b46930b5ecacff3ad49ec67b5a64faceaa44242b5d4b05d1f",
+      "ownedSha256": "a127f22562029e581c158f07ecd9681bd52bb8aeb49170a6aee96bcd2604957e",
+      "referenceSha256": "c235b11b0e5148394955db0668be6232f6d9eaaeef68d287c8149b013c967bf2",
+      "payloadSha256": "e7bc68b65f05e2fa7b47d7c3fb483fbad733a7757be487d88afe3d26fced761e",
+      "payloadBytes": 592,
+      "layout": {
+        "schemaVersion": 1,
+        "format": "cowgol-dos-mz",
+        "codeBytes": 330,
+        "stackStart": 336,
+        "stackBytes": 128,
+        "dataStart": 464,
+        "dataBytes": 128,
+        "bssBytes": 14,
+        "workspaceStart": 128,
+        "workspaceEnd": 142,
+        "minimumAllocationBytes": 66000,
+        "relocations": [
+          {
+            "segment": 0,
+            "offset": 3
+          }
+        ],
+        "headerBytes": 32,
+        "sourceSha256": "17fac16c13f7a01b46930b5ecacff3ad49ec67b5a64faceaa44242b5d4b05d1f",
+        "imageSha256": "a127f22562029e581c158f07ecd9681bd52bb8aeb49170a6aee96bcd2604957e"
+      },
+      "loaderState": {
+        "ss": 21,
+        "sp": 128,
+        "ip": 0,
+        "cs": 0,
+        "relocations": [
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "expectedOutputSha256": "67435e7f1f8eca3295b836393ecc0841022eac80c9248affe8154dad569b60dc",
+      "executions": 2
+    },
+    {
+      "name": "loops",
+      "kind": "fixture",
+      "sourceSha256": "24aa241c743e4308c52b576ff1efcd580a39c390ac027289b043f5085d443955",
+      "ownedSha256": "49c147e42a6b48a1f00490004d469a29fb18f56f9d792d39d43cb4fcfbc492b1",
+      "referenceSha256": "8aa91f47515eac7897a5019aaa846f157b7298e486ad9b588e92314a7a7fc389",
+      "payloadSha256": "fb17170d620520baf3430cd89e90a1548849d82f6031224cca452c7ce88b2e52",
+      "payloadBytes": 415,
+      "layout": {
+        "schemaVersion": 1,
+        "format": "cowgol-dos-mz",
+        "codeBytes": 200,
+        "stackStart": 208,
+        "stackBytes": 128,
+        "dataStart": 336,
+        "dataBytes": 79,
+        "bssBytes": 9,
+        "workspaceStart": 79,
+        "workspaceEnd": 88,
+        "minimumAllocationBytes": 65872,
+        "relocations": [
+          {
+            "segment": 0,
+            "offset": 3
+          }
+        ],
+        "headerBytes": 32,
+        "sourceSha256": "24aa241c743e4308c52b576ff1efcd580a39c390ac027289b043f5085d443955",
+        "imageSha256": "49c147e42a6b48a1f00490004d469a29fb18f56f9d792d39d43cb4fcfbc492b1"
+      },
+      "loaderState": {
+        "ss": 13,
+        "sp": 128,
+        "ip": 0,
+        "cs": 0,
+        "relocations": [
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "expectedOutputSha256": "2f4ea0b64108e64f06c0316a10fe14452c44fde89695d64a92aa5e3fabc72b89",
+      "executions": 2
+    },
+    {
+      "name": "lvalues",
+      "kind": "fixture",
+      "sourceSha256": "1be9280b83c64b84a5f8c87d86bc85c5f990715e2f5dbb3a9b774f11e26c0656",
+      "ownedSha256": "a03e19bed2171ed2d9db464a9769b95b028c56d1a38c13675eb510f7b02797a2",
+      "referenceSha256": "494f67f2a93799499557fd9faba3c15a03a59c11272daf0f62c303d73e44fa16",
+      "payloadSha256": "d571fba8a4c8543a31cde3f362f6a00dc86e8cef94a32928850184abc723c31b",
+      "payloadBytes": 581,
+      "layout": {
+        "schemaVersion": 1,
+        "format": "cowgol-dos-mz",
+        "codeBytes": 372,
+        "stackStart": 384,
+        "stackBytes": 128,
+        "dataStart": 512,
+        "dataBytes": 69,
+        "bssBytes": 16,
+        "workspaceStart": 69,
+        "workspaceEnd": 85,
+        "minimumAllocationBytes": 66048,
+        "relocations": [
+          {
+            "segment": 0,
+            "offset": 3
+          }
+        ],
+        "headerBytes": 32,
+        "sourceSha256": "1be9280b83c64b84a5f8c87d86bc85c5f990715e2f5dbb3a9b774f11e26c0656",
+        "imageSha256": "a03e19bed2171ed2d9db464a9769b95b028c56d1a38c13675eb510f7b02797a2"
+      },
+      "loaderState": {
+        "ss": 24,
+        "sp": 128,
+        "ip": 0,
+        "cs": 0,
+        "relocations": [
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "expectedOutputSha256": "e4f3f31cacf467000d9351b35be585d874660f2cd5aac8eef8c502054da92927",
+      "executions": 2
+    },
+    {
+      "name": "malloc",
+      "kind": "fixture",
+      "sourceSha256": "981e5d8c37d777847356d09fc594d611fb817c66ce2416d24fcd7ade9bb862f4",
+      "ownedSha256": "6cfa05b33ccd7c47e8736ffeb43b2d3e5edc6e7a9422b774eac2e6f094b1e13e",
+      "referenceSha256": "7d93d2c98f5369be51f3e14248aaf0c045e2bd25257f83f25ba5e98a2a9f1be3",
+      "payloadSha256": "aeee6895320e257e1ca1494682b11949194457218ef98b8717a9f0c203a1b5b1",
+      "payloadBytes": 1141,
+      "layout": {
+        "schemaVersion": 1,
+        "format": "cowgol-dos-mz",
+        "codeBytes": 966,
+        "stackStart": 976,
+        "stackBytes": 128,
+        "dataStart": 1104,
+        "dataBytes": 37,
+        "bssBytes": 57,
+        "workspaceStart": 37,
+        "workspaceEnd": 94,
+        "minimumAllocationBytes": 66640,
+        "relocations": [
+          {
+            "segment": 0,
+            "offset": 3
+          }
+        ],
+        "headerBytes": 32,
+        "sourceSha256": "981e5d8c37d777847356d09fc594d611fb817c66ce2416d24fcd7ade9bb862f4",
+        "imageSha256": "6cfa05b33ccd7c47e8736ffeb43b2d3e5edc6e7a9422b774eac2e6f094b1e13e"
+      },
+      "loaderState": {
+        "ss": 61,
+        "sp": 128,
+        "ip": 0,
+        "cs": 0,
+        "relocations": [
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "expectedOutputSha256": "2506a4ecbb4e57110f561c133183f7a7b27f1c9223b189b81a324d627e15bac8",
+      "executions": 2
+    },
+    {
+      "name": "mul-16bit-s",
+      "kind": "fixture",
+      "sourceSha256": "bb064da8782189e4747ff70ff337d0a637d3d06fe9a26d0ed50990c8744dc544",
+      "ownedSha256": "ca196f4c3a0840d83d27c92169567aa7126fb8fa71f1fc24a645f72341887ffa",
+      "referenceSha256": "399add682445d6cc6e6ace6a5d518ec08e64990d917004a36d5d610aea227731",
+      "payloadSha256": "dbe53a592301e7070ba429c8d85125e8ccdb1079b1c905ef1d47126cb6e03443",
+      "payloadBytes": 536,
+      "layout": {
+        "schemaVersion": 1,
+        "format": "cowgol-dos-mz",
+        "codeBytes": 301,
+        "stackStart": 304,
+        "stackBytes": 128,
+        "dataStart": 432,
+        "dataBytes": 104,
+        "bssBytes": 24,
+        "workspaceStart": 104,
+        "workspaceEnd": 128,
+        "minimumAllocationBytes": 65968,
+        "relocations": [
+          {
+            "segment": 0,
+            "offset": 3
+          }
+        ],
+        "headerBytes": 32,
+        "sourceSha256": "bb064da8782189e4747ff70ff337d0a637d3d06fe9a26d0ed50990c8744dc544",
+        "imageSha256": "ca196f4c3a0840d83d27c92169567aa7126fb8fa71f1fc24a645f72341887ffa"
+      },
+      "loaderState": {
+        "ss": 19,
+        "sp": 128,
+        "ip": 0,
+        "cs": 0,
+        "relocations": [
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "expectedOutputSha256": "6e1725e8e2ef4b4da9f6d115c60c28e56dce06629664cdd06389b355df7c7e72",
+      "executions": 2
+    },
+    {
+      "name": "mul-16bit-u",
+      "kind": "fixture",
+      "sourceSha256": "148d4b2dad07654d1ef2597542be68154ac7bb18fd5de77fd1a6276ebba168a7",
+      "ownedSha256": "0a1988cec0f2b395c45b9288cab04aa620cfd064d92f2cca0840a9799c9e3b7b",
+      "referenceSha256": "4a5df366dac4c85ec5e4a2fe9974c407b255de9cda03c936fd18c33766fef830",
+      "payloadSha256": "83d3be0a3ffed855f4f558bc470e9fdfc04b4e1648176aaec568f3ab8eddc58c",
+      "payloadBytes": 543,
+      "layout": {
+        "schemaVersion": 1,
+        "format": "cowgol-dos-mz",
+        "codeBytes": 301,
+        "stackStart": 304,
+        "stackBytes": 128,
+        "dataStart": 432,
+        "dataBytes": 111,
+        "bssBytes": 24,
+        "workspaceStart": 111,
+        "workspaceEnd": 135,
+        "minimumAllocationBytes": 65968,
+        "relocations": [
+          {
+            "segment": 0,
+            "offset": 3
+          }
+        ],
+        "headerBytes": 32,
+        "sourceSha256": "148d4b2dad07654d1ef2597542be68154ac7bb18fd5de77fd1a6276ebba168a7",
+        "imageSha256": "0a1988cec0f2b395c45b9288cab04aa620cfd064d92f2cca0840a9799c9e3b7b"
+      },
+      "loaderState": {
+        "ss": 19,
+        "sp": 128,
+        "ip": 0,
+        "cs": 0,
+        "relocations": [
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "expectedOutputSha256": "706be915417fe1da95f0da3b894a97dc24ffaa605795861f916dfbc373c6b301",
+      "executions": 2
+    },
+    {
+      "name": "mul-32bit-s",
+      "kind": "fixture",
+      "sourceSha256": "2ed0ab7f14d4beb67c36ec850f9705751bf82670bd309c95a26245f3b7a0a66c",
+      "ownedSha256": "ddb0efc40fef71efba146816c5a3cb94b014c37b297602d799a11117536390f1",
+      "referenceSha256": "822abef0af8425d432e948e23eb5fe81efb4ca2ee309d2f549c331843ed64d45",
+      "payloadSha256": "13cf60099a1146f481907ab98c20e9172d025e922957184daecce6e181240b61",
+      "payloadBytes": 728,
+      "layout": {
+        "schemaVersion": 1,
+        "format": "cowgol-dos-mz",
+        "codeBytes": 483,
+        "stackStart": 496,
+        "stackBytes": 128,
+        "dataStart": 624,
+        "dataBytes": 104,
+        "bssBytes": 40,
+        "workspaceStart": 104,
+        "workspaceEnd": 144,
+        "minimumAllocationBytes": 66160,
+        "relocations": [
+          {
+            "segment": 0,
+            "offset": 3
+          }
+        ],
+        "headerBytes": 32,
+        "sourceSha256": "2ed0ab7f14d4beb67c36ec850f9705751bf82670bd309c95a26245f3b7a0a66c",
+        "imageSha256": "ddb0efc40fef71efba146816c5a3cb94b014c37b297602d799a11117536390f1"
+      },
+      "loaderState": {
+        "ss": 31,
+        "sp": 128,
+        "ip": 0,
+        "cs": 0,
+        "relocations": [
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "expectedOutputSha256": "6e1725e8e2ef4b4da9f6d115c60c28e56dce06629664cdd06389b355df7c7e72",
+      "executions": 2
+    },
+    {
+      "name": "mul-32bit-u",
+      "kind": "fixture",
+      "sourceSha256": "7bdefb267811773284c06616b24f853ca450cb4525d2e4523f3604050e75c8a1",
+      "ownedSha256": "cffac28c27f577663d86f8a39f2ea99bc411d5b5c7980e48f1d0e4514faac4c4",
+      "referenceSha256": "3e7a85fe66c4f7613efbe4c5db3c7ea4c53b058b01cda6453f3523406dc7af4a",
+      "payloadSha256": "e662211b69c1d348aef3fb35700c7e8b7e37a0e0d2eb33fc0cff2118dc1c3d9b",
+      "payloadBytes": 624,
+      "layout": {
+        "schemaVersion": 1,
+        "format": "cowgol-dos-mz",
+        "codeBytes": 403,
+        "stackStart": 416,
+        "stackBytes": 128,
+        "dataStart": 544,
+        "dataBytes": 80,
+        "bssBytes": 40,
+        "workspaceStart": 80,
+        "workspaceEnd": 120,
+        "minimumAllocationBytes": 66080,
+        "relocations": [
+          {
+            "segment": 0,
+            "offset": 3
+          }
+        ],
+        "headerBytes": 32,
+        "sourceSha256": "7bdefb267811773284c06616b24f853ca450cb4525d2e4523f3604050e75c8a1",
+        "imageSha256": "cffac28c27f577663d86f8a39f2ea99bc411d5b5c7980e48f1d0e4514faac4c4"
+      },
+      "loaderState": {
+        "ss": 26,
+        "sp": 128,
+        "ip": 0,
+        "cs": 0,
+        "relocations": [
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "expectedOutputSha256": "f31102e495b4366fe1cbc653e2a78ba901acc43ae4c4fb5514d26cb9be5ccefb",
+      "executions": 2
+    },
+    {
+      "name": "mul-8bit-s",
+      "kind": "fixture",
+      "sourceSha256": "ed022dbc7d06ed8e611c069546939ff08af4134d029b401b80830f3e704a425f",
+      "ownedSha256": "8d3e915e09808b66f9c7f9e47bce39eb4c50357fe6238f567c51112a4d86ae29",
+      "referenceSha256": "ef1e79c2ef5174c7b026fcd6a5bec7fda4ad82a0338b9d51c6c3b266c7930c83",
+      "payloadSha256": "fcb00ff7b49e0a43b8acdacecfe515bd6bbbb176a677dc97eb4018353db4dcaa",
+      "payloadBytes": 542,
+      "layout": {
+        "schemaVersion": 1,
+        "format": "cowgol-dos-mz",
+        "codeBytes": 306,
+        "stackStart": 320,
+        "stackBytes": 128,
+        "dataStart": 448,
+        "dataBytes": 94,
+        "bssBytes": 15,
+        "workspaceStart": 94,
+        "workspaceEnd": 109,
+        "minimumAllocationBytes": 65984,
+        "relocations": [
+          {
+            "segment": 0,
+            "offset": 3
+          }
+        ],
+        "headerBytes": 32,
+        "sourceSha256": "ed022dbc7d06ed8e611c069546939ff08af4134d029b401b80830f3e704a425f",
+        "imageSha256": "8d3e915e09808b66f9c7f9e47bce39eb4c50357fe6238f567c51112a4d86ae29"
+      },
+      "loaderState": {
+        "ss": 20,
+        "sp": 128,
+        "ip": 0,
+        "cs": 0,
+        "relocations": [
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "expectedOutputSha256": "1bad88252de219dd6530818bae787b66c6ea26a5755fbcd449f99367c1316dd2",
+      "executions": 2
+    },
+    {
+      "name": "mul-8bit-u",
+      "kind": "fixture",
+      "sourceSha256": "4a43ec632c09725f58160282ec4cf8dd21958d1a6ed52f2a6db9b4d51a832b32",
+      "ownedSha256": "92cd46e28a83f012d2f0a9a7350afe24c8b21b35b7a4f0728a76ca501bc1996f",
+      "referenceSha256": "924d35732a906434f76e982fdb013fd95aa30e0c161293df06042a566d6225c8",
+      "payloadSha256": "ce6ce11d646d3a1309fe94305aef4812e35330ecb2d543076b7ba2ab55b80ad1",
+      "payloadBytes": 505,
+      "layout": {
+        "schemaVersion": 1,
+        "format": "cowgol-dos-mz",
+        "codeBytes": 283,
+        "stackStart": 288,
+        "stackBytes": 128,
+        "dataStart": 416,
+        "dataBytes": 89,
+        "bssBytes": 15,
+        "workspaceStart": 89,
+        "workspaceEnd": 104,
+        "minimumAllocationBytes": 65952,
+        "relocations": [
+          {
+            "segment": 0,
+            "offset": 3
+          }
+        ],
+        "headerBytes": 32,
+        "sourceSha256": "4a43ec632c09725f58160282ec4cf8dd21958d1a6ed52f2a6db9b4d51a832b32",
+        "imageSha256": "92cd46e28a83f012d2f0a9a7350afe24c8b21b35b7a4f0728a76ca501bc1996f"
+      },
+      "loaderState": {
+        "ss": 18,
+        "sp": 128,
+        "ip": 0,
+        "cs": 0,
+        "relocations": [
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "expectedOutputSha256": "b0ea0bb42d9d98ed9542ea4b8e584ff7e5aa012d4dd03116eaf414fdbc622670",
+      "executions": 2
+    },
+    {
+      "name": "nested-calls",
+      "kind": "fixture",
+      "sourceSha256": "ab547f42158205f00ba041cfc4404872161a99230790865e943ee9f69d5ddeee",
+      "ownedSha256": "121abc15f659e26372f2a3d8ac21fb98184e47ef96b3921e643f3fde3aadc09f",
+      "referenceSha256": "615f63d0117ababe89fa1f98a7175f1a3b543ef53a3aca0056e641eb32339558",
+      "payloadSha256": "7b443f4a6a6c8e4113901403305574e6c39bc9dfb197a4ca10fee1c41b54dd95",
+      "payloadBytes": 343,
+      "layout": {
+        "schemaVersion": 1,
+        "format": "cowgol-dos-mz",
+        "codeBytes": 177,
+        "stackStart": 192,
+        "stackBytes": 128,
+        "dataStart": 320,
+        "dataBytes": 23,
+        "bssBytes": 11,
+        "workspaceStart": 23,
+        "workspaceEnd": 34,
+        "minimumAllocationBytes": 65856,
+        "relocations": [
+          {
+            "segment": 0,
+            "offset": 3
+          }
+        ],
+        "headerBytes": 32,
+        "sourceSha256": "ab547f42158205f00ba041cfc4404872161a99230790865e943ee9f69d5ddeee",
+        "imageSha256": "121abc15f659e26372f2a3d8ac21fb98184e47ef96b3921e643f3fde3aadc09f"
+      },
+      "loaderState": {
+        "ss": 12,
+        "sp": 128,
+        "ip": 0,
+        "cs": 0,
+        "relocations": [
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "expectedOutputSha256": "4eb4eaa532c2e5c4db4d14f1ecce122fd2aa263f4d5989b411c05abe786123bb",
+      "executions": 2
+    },
+    {
+      "name": "null",
+      "kind": "fixture",
+      "sourceSha256": "771ad20b78ff219a58a9986cb4a8daa3f2ba0b3767f67009644b88967aacd00c",
+      "ownedSha256": "c37725c27f6f2cecb907ce4c8ebf9fe2f3e915d51f9e2cc8e22636f13f7f289a",
+      "referenceSha256": "97c4e1b6e3465c49b452dc929c8f907259dfe5d9007b25c8f72077e6ca00ae5a",
+      "payloadSha256": "f699ba74cade08c0e02e5e9514c1887676b018da9d1db515c9c6395078c1570a",
+      "payloadBytes": 317,
+      "layout": {
+        "schemaVersion": 1,
+        "format": "cowgol-dos-mz",
+        "codeBytes": 150,
+        "stackStart": 160,
+        "stackBytes": 128,
+        "dataStart": 288,
+        "dataBytes": 29,
+        "bssBytes": 10,
+        "workspaceStart": 29,
+        "workspaceEnd": 39,
+        "minimumAllocationBytes": 65824,
+        "relocations": [
+          {
+            "segment": 0,
+            "offset": 3
+          }
+        ],
+        "headerBytes": 32,
+        "sourceSha256": "771ad20b78ff219a58a9986cb4a8daa3f2ba0b3767f67009644b88967aacd00c",
+        "imageSha256": "c37725c27f6f2cecb907ce4c8ebf9fe2f3e915d51f9e2cc8e22636f13f7f289a"
+      },
+      "loaderState": {
+        "ss": 10,
+        "sp": 128,
+        "ip": 0,
+        "cs": 0,
+        "relocations": [
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "expectedOutputSha256": "d0a2d91f98b1b1e43bbb2b55af7a2e3e5db30f9a7e3abc92b2ed6a9afce2be77",
+      "executions": 2
+    },
+    {
+      "name": "outputparams",
+      "kind": "fixture",
+      "sourceSha256": "477abeacfc7e9f84b676055601f71401f7ccb443ca7da86bcb6f0b967ceb3917",
+      "ownedSha256": "bdea0285453629269ec08889ebe2f27a113e4c4ec6bb5b39911c282f96084b0c",
+      "referenceSha256": "d764f8b9ddadf53f8f5a1a4d493c7ee166134f50b2d0725ee57fc2a01d96a78f",
+      "payloadSha256": "bef50072b13dd308e56ee41cfd27b1f59e6a44cfd23fa4b701c07915ca9d1ca1",
+      "payloadBytes": 805,
+      "layout": {
+        "schemaVersion": 1,
+        "format": "cowgol-dos-mz",
+        "codeBytes": 561,
+        "stackStart": 576,
+        "stackBytes": 128,
+        "dataStart": 704,
+        "dataBytes": 101,
+        "bssBytes": 22,
+        "workspaceStart": 101,
+        "workspaceEnd": 123,
+        "minimumAllocationBytes": 66240,
+        "relocations": [
+          {
+            "segment": 0,
+            "offset": 3
+          }
+        ],
+        "headerBytes": 32,
+        "sourceSha256": "477abeacfc7e9f84b676055601f71401f7ccb443ca7da86bcb6f0b967ceb3917",
+        "imageSha256": "bdea0285453629269ec08889ebe2f27a113e4c4ec6bb5b39911c282f96084b0c"
+      },
+      "loaderState": {
+        "ss": 36,
+        "sp": 128,
+        "ip": 0,
+        "cs": 0,
+        "relocations": [
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "expectedOutputSha256": "261803fad85d42105769778e44cd8c04f5532b115411abd4a5a847ddffb5216a",
+      "executions": 2
+    },
+    {
+      "name": "pointers",
+      "kind": "fixture",
+      "sourceSha256": "db6f1dbff8e84c9cc5b7f8fc43ea83bc54f30576b47ac9be31e2595101efc072",
+      "ownedSha256": "0581b55684ed3647b7b476a360c5becd2da67bf702a408985dbc89a33c831eb4",
+      "referenceSha256": "a7f1b8af86b6e0879fc47c229b27757056614f8c79e55506cf285ea03672892e",
+      "payloadSha256": "d457410ba97e7090596b725a70517ef9fa9a38db6d65179bfa9edd5914808602",
+      "payloadBytes": 934,
+      "layout": {
+        "schemaVersion": 1,
+        "format": "cowgol-dos-mz",
+        "codeBytes": 707,
+        "stackStart": 720,
+        "stackBytes": 128,
+        "dataStart": 848,
+        "dataBytes": 86,
+        "bssBytes": 446,
+        "workspaceStart": 86,
+        "workspaceEnd": 532,
+        "minimumAllocationBytes": 66384,
+        "relocations": [
+          {
+            "segment": 0,
+            "offset": 3
+          }
+        ],
+        "headerBytes": 32,
+        "sourceSha256": "db6f1dbff8e84c9cc5b7f8fc43ea83bc54f30576b47ac9be31e2595101efc072",
+        "imageSha256": "0581b55684ed3647b7b476a360c5becd2da67bf702a408985dbc89a33c831eb4"
+      },
+      "loaderState": {
+        "ss": 45,
+        "sp": 128,
+        "ip": 0,
+        "cs": 0,
+        "relocations": [
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "expectedOutputSha256": "62d540beadfb30f29f3a88ebfb809f87ef5d6cf9ae36b33b055e34dd342f381c",
+      "executions": 2
+    },
+    {
+      "name": "rangetypes",
+      "kind": "fixture",
+      "sourceSha256": "266b6433f2f5801b6367d075f47c8682c7204c7a07f66525636879d1aabdc67c",
+      "ownedSha256": "905302bfd727c462ccd34db86e949595379309f65eca664193b9bda24e184a41",
+      "referenceSha256": "029176a6815c15ef72efcae431edf7b9d4e5967a3d7de69c9241296009448630",
+      "payloadSha256": "e14abdf5e74b02e980ce57018dd1636dad8cd22bd99c22669735babe86a2c05e",
+      "payloadBytes": 287,
+      "layout": {
+        "schemaVersion": 1,
+        "format": "cowgol-dos-mz",
+        "codeBytes": 128,
+        "stackStart": 128,
+        "stackBytes": 128,
+        "dataStart": 256,
+        "dataBytes": 31,
+        "bssBytes": 8,
+        "workspaceStart": 31,
+        "workspaceEnd": 39,
+        "minimumAllocationBytes": 65792,
+        "relocations": [
+          {
+            "segment": 0,
+            "offset": 3
+          }
+        ],
+        "headerBytes": 32,
+        "sourceSha256": "266b6433f2f5801b6367d075f47c8682c7204c7a07f66525636879d1aabdc67c",
+        "imageSha256": "905302bfd727c462ccd34db86e949595379309f65eca664193b9bda24e184a41"
+      },
+      "loaderState": {
+        "ss": 8,
+        "sp": 128,
+        "ip": 0,
+        "cs": 0,
+        "relocations": [
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "expectedOutputSha256": "e9e0033659bc275894b77b32adf6801f6a6579744247b68de3f0ddd2b68bafa4",
+      "executions": 2
+    },
+    {
+      "name": "recordinitialisers",
+      "kind": "fixture",
+      "sourceSha256": "d5b4680d381a4e3d5a386ef578e224c7ba51c0010973dfa09eb185d1d05fa952",
+      "ownedSha256": "a0aa932c09dfa513bf838d21357f7dec00359b930c3e0a466ea3f79d828b505a",
+      "referenceSha256": "ae727074246e9e4ddff6a5d128f8bc643473415d328e9c69ed87a8a7c275e102",
+      "payloadSha256": "5fed48301eacecd23fbf0b028ad29cb813f06bd5ed97f0ce4a2d05f47402a8f9",
+      "payloadBytes": 1074,
+      "layout": {
+        "schemaVersion": 1,
+        "format": "cowgol-dos-mz",
+        "codeBytes": 546,
+        "stackStart": 560,
+        "stackBytes": 128,
+        "dataStart": 688,
+        "dataBytes": 386,
+        "bssBytes": 8,
+        "workspaceStart": 386,
+        "workspaceEnd": 394,
+        "minimumAllocationBytes": 66224,
+        "relocations": [
+          {
+            "segment": 0,
+            "offset": 3
+          }
+        ],
+        "headerBytes": 32,
+        "sourceSha256": "d5b4680d381a4e3d5a386ef578e224c7ba51c0010973dfa09eb185d1d05fa952",
+        "imageSha256": "a0aa932c09dfa513bf838d21357f7dec00359b930c3e0a466ea3f79d828b505a"
+      },
+      "loaderState": {
+        "ss": 35,
+        "sp": 128,
+        "ip": 0,
+        "cs": 0,
+        "relocations": [
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "expectedOutputSha256": "e61d567afc4d9f3ca1aedd4e6364c0385503f72ec89634557e06cc83a922ea70",
+      "executions": 2
+    },
+    {
+      "name": "records",
+      "kind": "fixture",
+      "sourceSha256": "18a9cafd89970f8c19e0bf613a5a56c8d4c839ddeac9399bb9e7bcefeda3d890",
+      "ownedSha256": "480567bc7acdfac902b07083a63f56146d1e6ebcb54481ad8f19f22dd5557cce",
+      "referenceSha256": "806c2c475a7d75183ecaaa74b8febd21c85a156c101061bd6cef7799357d316e",
+      "payloadSha256": "1a248134fd256068c25f05fe99782d76eb06ced1a7892d1f7c3773824471de14",
+      "payloadBytes": 1422,
+      "layout": {
+        "schemaVersion": 1,
+        "format": "cowgol-dos-mz",
+        "codeBytes": 983,
+        "stackStart": 992,
+        "stackBytes": 128,
+        "dataStart": 1120,
+        "dataBytes": 302,
+        "bssBytes": 24,
+        "workspaceStart": 302,
+        "workspaceEnd": 326,
+        "minimumAllocationBytes": 66656,
+        "relocations": [
+          {
+            "segment": 0,
+            "offset": 3
+          }
+        ],
+        "headerBytes": 32,
+        "sourceSha256": "18a9cafd89970f8c19e0bf613a5a56c8d4c839ddeac9399bb9e7bcefeda3d890",
+        "imageSha256": "480567bc7acdfac902b07083a63f56146d1e6ebcb54481ad8f19f22dd5557cce"
+      },
+      "loaderState": {
+        "ss": 62,
+        "sp": 128,
+        "ip": 0,
+        "cs": 0,
+        "relocations": [
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "expectedOutputSha256": "fae89286f443a7c7aa126e495500be78b0c437d19080b827c066640edc2cd374",
+      "executions": 2
+    },
+    {
+      "name": "regalloc",
+      "kind": "fixture",
+      "sourceSha256": "147fc86fa30d7974ec4ce43b2f5e1e042979c66dc492f11bbc51b0cbfec17c1f",
+      "ownedSha256": "12792e4a36284abef0551ece8ae0a05f652e5aa8e6cdc8437b68ad0707db67d9",
+      "referenceSha256": "1524b44892e820cc72081411ca34a594f040cc7258b5b36ee14278c6e2c58e44",
+      "payloadSha256": "30ff666ef19e20eb9c29b2f5312af09c49847dc2e932ac472f4c151fd7561b11",
+      "payloadBytes": 468,
+      "layout": {
+        "schemaVersion": 1,
+        "format": "cowgol-dos-mz",
+        "codeBytes": 310,
+        "stackStart": 320,
+        "stackBytes": 128,
+        "dataStart": 448,
+        "dataBytes": 20,
+        "bssBytes": 25,
+        "workspaceStart": 20,
+        "workspaceEnd": 45,
+        "minimumAllocationBytes": 65984,
+        "relocations": [
+          {
+            "segment": 0,
+            "offset": 3
+          }
+        ],
+        "headerBytes": 32,
+        "sourceSha256": "147fc86fa30d7974ec4ce43b2f5e1e042979c66dc492f11bbc51b0cbfec17c1f",
+        "imageSha256": "12792e4a36284abef0551ece8ae0a05f652e5aa8e6cdc8437b68ad0707db67d9"
+      },
+      "loaderState": {
+        "ss": 20,
+        "sp": 128,
+        "ip": 0,
+        "cs": 0,
+        "relocations": [
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "expectedOutputSha256": "fd350415c268d09970d47bac200271e53cb614ce824fc5780838850fbfe959f4",
+      "executions": 2
+    },
+    {
+      "name": "regcache",
+      "kind": "fixture",
+      "sourceSha256": "86748372523cece72ae26a80e8ac8eca56f430f75e76798e19917bfa351d2aa8",
+      "ownedSha256": "86880a32fbf67c2af2f03c1c01bf2fe2b7c3a20656e34c4dfb3bd2d49a11fbd9",
+      "referenceSha256": "d89b1256caa8a4629dadafc3429d9eae96e34a1764cedd906651914f892fe18a",
+      "payloadSha256": "c3b7b25b47e43ac73649905dcbf3a208d2b58a94a0309ecc845ae8ee15b68d9c",
+      "payloadBytes": 4574,
+      "layout": {
+        "schemaVersion": 1,
+        "format": "cowgol-dos-mz",
+        "codeBytes": 3658,
+        "stackStart": 3664,
+        "stackBytes": 128,
+        "dataStart": 3792,
+        "dataBytes": 782,
+        "bssBytes": 32,
+        "workspaceStart": 782,
+        "workspaceEnd": 814,
+        "minimumAllocationBytes": 69328,
+        "relocations": [
+          {
+            "segment": 0,
+            "offset": 3
+          }
+        ],
+        "headerBytes": 32,
+        "sourceSha256": "86748372523cece72ae26a80e8ac8eca56f430f75e76798e19917bfa351d2aa8",
+        "imageSha256": "86880a32fbf67c2af2f03c1c01bf2fe2b7c3a20656e34c4dfb3bd2d49a11fbd9"
+      },
+      "loaderState": {
+        "ss": 229,
+        "sp": 128,
+        "ip": 0,
+        "cs": 0,
+        "relocations": [
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "expectedOutputSha256": "2097922da1c610880e1cea2efe24a599aa1ffef00ef35e42f97cea3b17c00139",
+      "executions": 2
+    },
+    {
+      "name": "shifts-16bit",
+      "kind": "fixture",
+      "sourceSha256": "cf78a4471eb804883ad77b1834dc8d453424c296904add54364f1b8df6b598cd",
+      "ownedSha256": "12c0497287683f946d4bf9188be3f6b1bdf66d4123bcccbf04d832f886d91909",
+      "referenceSha256": "2c71d95645587146d110cf742d494904fd926519c449c5ab52ebf0af8dd025bb",
+      "payloadSha256": "03c6651ded5e072a37b6891194d93d29ce964e5cc38a540754b0433810763183",
+      "payloadBytes": 904,
+      "layout": {
+        "schemaVersion": 1,
+        "format": "cowgol-dos-mz",
+        "codeBytes": 513,
+        "stackStart": 528,
+        "stackBytes": 128,
+        "dataStart": 656,
+        "dataBytes": 248,
+        "bssBytes": 21,
+        "workspaceStart": 248,
+        "workspaceEnd": 269,
+        "minimumAllocationBytes": 66192,
+        "relocations": [
+          {
+            "segment": 0,
+            "offset": 3
+          }
+        ],
+        "headerBytes": 32,
+        "sourceSha256": "cf78a4471eb804883ad77b1834dc8d453424c296904add54364f1b8df6b598cd",
+        "imageSha256": "12c0497287683f946d4bf9188be3f6b1bdf66d4123bcccbf04d832f886d91909"
+      },
+      "loaderState": {
+        "ss": 33,
+        "sp": 128,
+        "ip": 0,
+        "cs": 0,
+        "relocations": [
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "expectedOutputSha256": "90a41f8dd69b8f75f72160c2e9654e25a82ba5bfb71bcfae1a3a8afb86d71a05",
+      "executions": 2
+    },
+    {
+      "name": "shifts-32bit",
+      "kind": "fixture",
+      "sourceSha256": "394a069fb1c3cedd86cc550ef6442788435f83834f914820e0bdf5bc4331a1f8",
+      "ownedSha256": "02b606740fcb51dd530270ecd34b1e58322a8461d94a5c51bf4fdbba923d2b44",
+      "referenceSha256": "aafd1ca4967ec4bead4a696dc7486483ad8806b013177ccfe5d37782582b5f68",
+      "payloadSha256": "65ffa93ad1030cd7d32e0ab3f6f6c5e77eb9f3ceb9b2ef1fa308ef638453b0d7",
+      "payloadBytes": 2497,
+      "layout": {
+        "schemaVersion": 1,
+        "format": "cowgol-dos-mz",
+        "codeBytes": 1808,
+        "stackStart": 1808,
+        "stackBytes": 128,
+        "dataStart": 1936,
+        "dataBytes": 561,
+        "bssBytes": 89,
+        "workspaceStart": 561,
+        "workspaceEnd": 650,
+        "minimumAllocationBytes": 67472,
+        "relocations": [
+          {
+            "segment": 0,
+            "offset": 3
+          }
+        ],
+        "headerBytes": 32,
+        "sourceSha256": "394a069fb1c3cedd86cc550ef6442788435f83834f914820e0bdf5bc4331a1f8",
+        "imageSha256": "02b606740fcb51dd530270ecd34b1e58322a8461d94a5c51bf4fdbba923d2b44"
+      },
+      "loaderState": {
+        "ss": 113,
+        "sp": 128,
+        "ip": 0,
+        "cs": 0,
+        "relocations": [
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "expectedOutputSha256": "83f60955a6b2fa029b7845477296b4a81c5b5c0f7051dae59b5e187633b49358",
+      "executions": 2
+    },
+    {
+      "name": "shifts-8bit",
+      "kind": "fixture",
+      "sourceSha256": "5899d67d6c70674b4357055e9b3a51195a20c0113da44a590ba460345d3d183e",
+      "ownedSha256": "85b9cbbbe916fcc5fa69d8a1bd2184fb8aa5c05f6410c3566a9beb2cb13acea4",
+      "referenceSha256": "3036acee2468d34b46b6d23a6bfe809f1bfd569e57ecf8f16fa44b1181ee6aeb",
+      "payloadSha256": "158925ac499067d68a5a0c2cf9773708392b3008ba17d98ec6e2bfc8e9e35737",
+      "payloadBytes": 1095,
+      "layout": {
+        "schemaVersion": 1,
+        "format": "cowgol-dos-mz",
+        "codeBytes": 601,
+        "stackStart": 608,
+        "stackBytes": 128,
+        "dataStart": 736,
+        "dataBytes": 359,
+        "bssBytes": 13,
+        "workspaceStart": 359,
+        "workspaceEnd": 372,
+        "minimumAllocationBytes": 66272,
+        "relocations": [
+          {
+            "segment": 0,
+            "offset": 3
+          }
+        ],
+        "headerBytes": 32,
+        "sourceSha256": "5899d67d6c70674b4357055e9b3a51195a20c0113da44a590ba460345d3d183e",
+        "imageSha256": "85b9cbbbe916fcc5fa69d8a1bd2184fb8aa5c05f6410c3566a9beb2cb13acea4"
+      },
+      "loaderState": {
+        "ss": 38,
+        "sp": 128,
+        "ip": 0,
+        "cs": 0,
+        "relocations": [
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "expectedOutputSha256": "92b3bc013c64eb0c3f703c8184fa8b59879258db404e355e5ab7a6e18fdea456",
+      "executions": 2
+    },
+    {
+      "name": "unions",
+      "kind": "fixture",
+      "sourceSha256": "0cc3ff95502785b2373612a631276712d58cb986c26cfbf7cc49f819926ba995",
+      "ownedSha256": "f5644432fc16e0a8387cf8fdc5a2513c8015ca5a0565ec4f407aaa1a5d9e5c1f",
+      "referenceSha256": "78a52e931e94af06bb69b179d8866a063412f2a1c82db08f34db8a162ecd3587",
+      "payloadSha256": "f740436c99bdcda02c64a005c55aaf7dde24a7db4504f432d5a1548e56771ec9",
+      "payloadBytes": 336,
+      "layout": {
+        "schemaVersion": 1,
+        "format": "cowgol-dos-mz",
+        "codeBytes": 171,
+        "stackStart": 176,
+        "stackBytes": 128,
+        "dataStart": 304,
+        "dataBytes": 32,
+        "bssBytes": 10,
+        "workspaceStart": 32,
+        "workspaceEnd": 42,
+        "minimumAllocationBytes": 65840,
+        "relocations": [
+          {
+            "segment": 0,
+            "offset": 3
+          }
+        ],
+        "headerBytes": 32,
+        "sourceSha256": "0cc3ff95502785b2373612a631276712d58cb986c26cfbf7cc49f819926ba995",
+        "imageSha256": "f5644432fc16e0a8387cf8fdc5a2513c8015ca5a0565ec4f407aaa1a5d9e5c1f"
+      },
+      "loaderState": {
+        "ss": 11,
+        "sp": 128,
+        "ip": 0,
+        "cs": 0,
+        "relocations": [
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "expectedOutputSha256": "eba466e8343845c04be06cc17420087158eac69d5af87071cb73645709c3c65a",
+      "executions": 2
+    },
+    {
+      "name": "argv",
+      "kind": "example",
+      "sourceSha256": "6217511b1b18efd0b65a282e19c05a419279160eb2ed4888cb723fefd19c7dbe",
+      "ownedSha256": "259aeb4031b2a09048932e642cdb56b462e9d855bd9086199ad721809714d8ea",
+      "referenceSha256": "64843ba6d5c19f6372fe0288523f7a15f1dfa38c65249c8fcff7cbaf323b479a",
+      "payloadSha256": "944223b7e97ea2dbb7d3bdc497cf56131dc7f5eb5ec5812e00d4b01ebad2f15b",
+      "payloadBytes": 574,
+      "layout": {
+        "schemaVersion": 1,
+        "format": "cowgol-dos-mz",
+        "codeBytes": 430,
+        "stackStart": 432,
+        "stackBytes": 128,
+        "dataStart": 560,
+        "dataBytes": 14,
+        "bssBytes": 142,
+        "workspaceStart": 14,
+        "workspaceEnd": 156,
+        "minimumAllocationBytes": 66096,
+        "relocations": [
+          {
+            "segment": 0,
+            "offset": 3
+          }
+        ],
+        "headerBytes": 32,
+        "sourceSha256": "6217511b1b18efd0b65a282e19c05a419279160eb2ed4888cb723fefd19c7dbe",
+        "imageSha256": "259aeb4031b2a09048932e642cdb56b462e9d855bd9086199ad721809714d8ea"
+      },
+      "loaderState": {
+        "ss": 27,
+        "sp": 128,
+        "ip": 0,
+        "cs": 0,
+        "relocations": [
+          [
+            3,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "file",
+      "kind": "example",
+      "sourceSha256": "96f18874070b3375b5eab62cc1927ea373c16bff39803a870923816643128dea",
+      "ownedSha256": "f44b4c720d4ae1301c5034f4a61dfbd4015509878f93f6fd2127cb66639cc976",
+      "referenceSha256": "86952fb1f6a336215f5fab478ea8457c5ddc5759409eca8f156fd2f1b4d041ef",
+      "payloadSha256": "9eb730a151a927d7ecd6f0e1c44d3f8e4b09bae81a2b35ca16742cc8590f3d71",
+      "payloadBytes": 2153,
+      "layout": {
+        "schemaVersion": 1,
+        "format": "cowgol-dos-mz",
+        "codeBytes": 1832,
+        "stackStart": 1840,
+        "stackBytes": 128,
+        "dataStart": 1968,
+        "dataBytes": 185,
+        "bssBytes": 1236,
+        "workspaceStart": 185,
+        "workspaceEnd": 1421,
+        "minimumAllocationBytes": 67504,
+        "relocations": [
+          {
+            "segment": 0,
+            "offset": 3
+          }
+        ],
+        "headerBytes": 32,
+        "sourceSha256": "96f18874070b3375b5eab62cc1927ea373c16bff39803a870923816643128dea",
+        "imageSha256": "f44b4c720d4ae1301c5034f4a61dfbd4015509878f93f6fd2127cb66639cc976"
+      },
+      "loaderState": {
+        "ss": 115,
+        "sp": 128,
+        "ip": 0,
+        "cs": 0,
+        "relocations": [
+          [
+            3,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "filetester",
+      "kind": "example",
+      "sourceSha256": "0953ec7a4999c82987cbe397f677888eb92d1cfed493a984331a594b7ce317c9",
+      "ownedSha256": "cee52d446a759c1bd150aeb994f2f18bbb19bde90dd5844b0c0d999aa69b7598",
+      "referenceSha256": "cfad6758a70b67c6ad2ee70df0738ef378e4ce119224df522fc9653738f4968d",
+      "payloadSha256": "7395126daa5efba1b1b8f76d7159c4c47b2ca67d3c34867ca180179b6ab4928c",
+      "payloadBytes": 2130,
+      "layout": {
+        "schemaVersion": 1,
+        "format": "cowgol-dos-mz",
+        "codeBytes": 1847,
+        "stackStart": 1856,
+        "stackBytes": 128,
+        "dataStart": 1984,
+        "dataBytes": 146,
+        "bssBytes": 586,
+        "workspaceStart": 146,
+        "workspaceEnd": 732,
+        "minimumAllocationBytes": 67520,
+        "relocations": [
+          {
+            "segment": 0,
+            "offset": 3
+          }
+        ],
+        "headerBytes": 32,
+        "sourceSha256": "0953ec7a4999c82987cbe397f677888eb92d1cfed493a984331a594b7ce317c9",
+        "imageSha256": "cee52d446a759c1bd150aeb994f2f18bbb19bde90dd5844b0c0d999aa69b7598"
+      },
+      "loaderState": {
+        "ss": 116,
+        "sp": 128,
+        "ip": 0,
+        "cs": 0,
+        "relocations": [
+          [
+            3,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "helloworld",
+      "kind": "example",
+      "sourceSha256": "f3a4810fb98754a23d8e9db113d6cc9f281ce5febf810b8157b5e33bf9d0bf0d",
+      "ownedSha256": "9d0afd9d4e005a5ac4a6144da91d4c4540f5427f74007fb35daef74f558fe289",
+      "referenceSha256": "f9d3d77f5965dde196f96e8bd18c568dbbfd75ecd01611323b01a20bfaa5dd41",
+      "payloadSha256": "f644f317e1b2f5f7b96f77f1b64e7a8f4d668bf3d21d9d4660d7bea14e216468",
+      "payloadBytes": 239,
+      "layout": {
+        "schemaVersion": 1,
+        "format": "cowgol-dos-mz",
+        "codeBytes": 92,
+        "stackStart": 96,
+        "stackBytes": 128,
+        "dataStart": 224,
+        "dataBytes": 15,
+        "bssBytes": 8,
+        "workspaceStart": 15,
+        "workspaceEnd": 23,
+        "minimumAllocationBytes": 65760,
+        "relocations": [
+          {
+            "segment": 0,
+            "offset": 3
+          }
+        ],
+        "headerBytes": 32,
+        "sourceSha256": "f3a4810fb98754a23d8e9db113d6cc9f281ce5febf810b8157b5e33bf9d0bf0d",
+        "imageSha256": "9d0afd9d4e005a5ac4a6144da91d4c4540f5427f74007fb35daef74f558fe289"
+      },
+      "loaderState": {
+        "ss": 6,
+        "sp": 128,
+        "ip": 0,
+        "cs": 0,
+        "relocations": [
+          [
+            3,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "icando",
+      "kind": "example",
+      "sourceSha256": "e482c399f20a6a460977f32cb88aa51713335d5dcb6349d8878b75ab08d98c93",
+      "ownedSha256": "24064a450c3704d4c3d97d06dc20cdae0ac60a12b7b0e4af4b274fe9de1d8435",
+      "referenceSha256": "48f23f6a9e61cdd93775ef515e5f5cdba6b2fbd143959a571c47472c412432f4",
+      "payloadSha256": "63a2dd627467c6b357fa3d3c45e09e93972278f588f8b73d4dd675fff7f02bfc",
+      "payloadBytes": 643,
+      "layout": {
+        "schemaVersion": 1,
+        "format": "cowgol-dos-mz",
+        "codeBytes": 467,
+        "stackStart": 480,
+        "stackBytes": 128,
+        "dataStart": 608,
+        "dataBytes": 35,
+        "bssBytes": 41,
+        "workspaceStart": 35,
+        "workspaceEnd": 76,
+        "minimumAllocationBytes": 66144,
+        "relocations": [
+          {
+            "segment": 0,
+            "offset": 3
+          }
+        ],
+        "headerBytes": 32,
+        "sourceSha256": "e482c399f20a6a460977f32cb88aa51713335d5dcb6349d8878b75ab08d98c93",
+        "imageSha256": "24064a450c3704d4c3d97d06dc20cdae0ac60a12b7b0e4af4b274fe9de1d8435"
+      },
+      "loaderState": {
+        "ss": 30,
+        "sp": 128,
+        "ip": 0,
+        "cs": 0,
+        "relocations": [
+          [
+            3,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "mandel",
+      "kind": "example",
+      "sourceSha256": "1b8a730ea369256684adf57cc082553bb9c07e63551564289842dbc0f47f42a9",
+      "ownedSha256": "914e9c3d71312760a420935794baffa55ba5f1178824e0b0e23753a3650b9f28",
+      "referenceSha256": "5282e650547cc469e530a6b60cafd0c4896a7c74e9a1bafb77eac6b1c35b940e",
+      "payloadSha256": "68e50d8c6f7db16ff6c8de6ed8bbb734a69de324d981325990f83d13b400809e",
+      "payloadBytes": 466,
+      "layout": {
+        "schemaVersion": 1,
+        "format": "cowgol-dos-mz",
+        "codeBytes": 318,
+        "stackStart": 320,
+        "stackBytes": 128,
+        "dataStart": 448,
+        "dataBytes": 18,
+        "bssBytes": 27,
+        "workspaceStart": 18,
+        "workspaceEnd": 45,
+        "minimumAllocationBytes": 65984,
+        "relocations": [
+          {
+            "segment": 0,
+            "offset": 3
+          }
+        ],
+        "headerBytes": 32,
+        "sourceSha256": "1b8a730ea369256684adf57cc082553bb9c07e63551564289842dbc0f47f42a9",
+        "imageSha256": "914e9c3d71312760a420935794baffa55ba5f1178824e0b0e23753a3650b9f28"
+      },
+      "loaderState": {
+        "ss": 20,
+        "sp": 128,
+        "ip": 0,
+        "cs": 0,
+        "relocations": [
+          [
+            3,
+            0
+          ]
+        ]
+      }
+    }
+  ]
+}
