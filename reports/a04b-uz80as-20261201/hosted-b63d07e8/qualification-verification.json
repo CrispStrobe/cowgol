@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-02T00:45:34.853845+00:00",
+  "passed": true,
+  "qualificationComplete": true,
+  "head": "b63d07e854d23d0114c4dcfaa9c353384c00f96d",
+  "actualHostedCheckout": "2cbd4a373f9c104dfdd1b62c55184088255b5c8c",
+  "tree": "e8b1e729c555fe6340587957afe4b22f52e0ed7a",
+  "requiredHostedJobs": 18,
+  "successfulHostedJobs": 18,
+  "enabledWorkflowCommandStepsVerified": 65,
+  "expectedOSConditionalCommandSkips": 4,
+  "excludedOptionalJobPlaceholders": 2,
+  "artifactArchives": 21,
+  "artifactFiles": 11082,
+  "packageOriginalSourceInputs": 825,
+  "reconstructedPayloads": 30,
+  "originalSourceHosts": [
+    "Linux x86_64",
+    "Darwin x86_64"
+  ],
+  "originalSourcePackagesByteIdentical": true,
+  "nativeZ80Cases": 49,
+  "nativeZ80Executions": 96,
+  "finiteCpmHostedZ80AssemblerCases": 6,
+  "downstreamPortableConsumers": 6,
+  "downstreamPrimaryExecutions": 324,
+  "separateProducerPrimaryExecutions": 52,
+  "freshWorkerRecoveries": 7,
+  "oracles": {
+    "hosts": [
+      "Linux x86_64",
+      "Darwin x86_64"
+    ],
+    "sjasmplusExpectationsEach": 67,
+    "uz80asExpectationsEach": 87,
+    "focusedTestMethodsPerHost": 92,
+    "publicInventoryOwnedImagesEach": 97,
+    "explicitDerivativeMatchesEach": 69,
+    "diagnosedDerivativeRejectionsEach": 28,
+    "successfulOutputMismatches": 0
+  },
+  "defaultPayloadPolicySatisfied": false,
+  "scope": "Independent byte, source identity, workflow/log and recorded behavior verification of existing hosted evidence. No new compiler or guest executions.",
+  "recommendation": "The 18-job A04b implementation gate is satisfied for b63d07e8/tree e8b1e729. Integration still requires fresh remote head/base inspection and an unchanged prospective tree. Evidence documentation does not become the package producer.",
+  "reports": {
+    "job-coverage-verification.json": {
+      "bytes": 17443,
+      "sha256": "5a81f5e1003847edf10d9da76ca0cf0632675d9f60762a746f55089a884948cc"
+    },
+    "content-verification.json": {
+      "bytes": 1340,
+      "sha256": "b8d2c3c38367f9bba4dd27d5de12785998363ff14d3d7143500523f4d5923cef"
+    },
+    "original-source-content-verification.json": {
+      "bytes": 1019,
+      "sha256": "febed355431acd046558bc08900dec75dcb6b042b5c2755254b8681f5f778742"
+    },
+    "portable-content-verification.json": {
+      "bytes": 2893,
+      "sha256": "5132a3a3ab2f5eda5ccf50c534843f24049505f51acabf253450c7de2e33bde1"
+    },
+    "oracle-content-verification.json": {
+      "bytes": 4378,
+      "sha256": "c6bfc375e024fee3f6a7fa5068109e9d617087153b5b0eb52d073da15e4f4837"
+    }
+  }
+}

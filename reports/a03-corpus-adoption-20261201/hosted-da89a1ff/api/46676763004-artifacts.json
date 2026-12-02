@@ -1,0 +1,175 @@
+{
+  "artifacts": [
+    {
+      "id": 15513590117,
+      "name": "cpmemu-wasm-browser-firefox",
+      "size_in_bytes": 10462,
+      "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15513590117",
+      "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15513590117/zip",
+      "expired": false,
+      "created_at": "2026-12-01T16:34:36Z",
+      "expires_at": "2027-03-01T15:14:49Z",
+      "updated_at": "2026-12-01T16:34:36Z",
+      "digest": "sha256:3e4dbd0af51fff65d724c9dd3e35febd3412678cec5884a78e4ff02e531a6530",
+      "workflow_run": {
+        "id": 46676763004,
+        "repository_id": 1475321133,
+        "head_repository_id": 1475321133,
+        "head_branch": "work/a03-z80-corpus-compat-20261201",
+        "head_sha": "da89a1ff0acc18b89453bd0eef01ba7aef63ed4b"
+      }
+    },
+    {
+      "id": 15511852710,
+      "name": "cpmemu-wasm-browser-chromium",
+      "size_in_bytes": 10470,
+      "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15511852710",
+      "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15511852710/zip",
+      "expired": false,
+      "created_at": "2026-12-01T16:35:11Z",
+      "expires_at": "2027-03-01T15:14:49Z",
+      "updated_at": "2026-12-01T16:35:11Z",
+      "digest": "sha256:7368c921b027bfb397c0ecb4bcf4c18890aa677d0b40e2cec0c54e29b1161384",
+      "workflow_run": {
+        "id": 46676763004,
+        "repository_id": 1475321133,
+        "head_repository_id": 1475321133,
+        "head_branch": "work/a03-z80-corpus-compat-20261201",
+        "head_sha": "da89a1ff0acc18b89453bd0eef01ba7aef63ed4b"
+      }
+    },
+    {
+      "id": 15511826555,
+      "name": "cpmemu-wasm-browser-webkit",
+      "size_in_bytes": 10460,
+      "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15511826555",
+      "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15511826555/zip",
+      "expired": false,
+      "created_at": "2026-12-01T16:29:30Z",
+      "expires_at": "2027-03-01T15:14:49Z",
+      "updated_at": "2026-12-01T16:29:30Z",
+      "digest": "sha256:1a3e7eac6d77c694c26d62b8f26966759063f9fc8de775aa732720e9655629d1",
+      "workflow_run": {
+        "id": 46676763004,
+        "repository_id": 1475321133,
+        "head_repository_id": 1475321133,
+        "head_branch": "work/a03-z80-corpus-compat-20261201",
+        "head_sha": "da89a1ff0acc18b89453bd0eef01ba7aef63ed4b"
+      }
+    },
+    {
+      "id": 15510008602,
+      "name": "cpmemu-wasm-node-windows-latest",
+      "size_in_bytes": 5467,
+      "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15510008602",
+      "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15510008602/zip",
+      "expired": false,
+      "created_at": "2026-12-01T16:24:05Z",
+      "expires_at": "2027-03-01T15:14:49Z",
+      "updated_at": "2026-12-01T16:24:05Z",
+      "digest": "sha256:45a3e3246cf55fe4077a4d360a4f7c68b58753d9fa4e49dbdd557dc79d87645d",
+      "workflow_run": {
+        "id": 46676763004,
+        "repository_id": 1475321133,
+        "head_repository_id": 1475321133,
+        "head_branch": "work/a03-z80-corpus-compat-20261201",
+        "head_sha": "da89a1ff0acc18b89453bd0eef01ba7aef63ed4b"
+      }
+    },
+    {
+      "id": 15508889860,
+      "name": "cpmemu-wasm-node-macos-15-intel",
+      "size_in_bytes": 5467,
+      "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15508889860",
+      "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15508889860/zip",
+      "expired": false,
+      "created_at": "2026-12-01T16:24:14Z",
+      "expires_at": "2027-03-01T15:14:49Z",
+      "updated_at": "2026-12-01T16:24:14Z",
+      "digest": "sha256:fb90c3fef58bb6f79f5ed395dfbe6a71f3d94f99030b81cc0db47501fd195ecd",
+      "workflow_run": {
+        "id": 46676763004,
+        "repository_id": 1475321133,
+        "head_repository_id": 1475321133,
+        "head_branch": "work/a03-z80-corpus-compat-20261201",
+        "head_sha": "da89a1ff0acc18b89453bd0eef01ba7aef63ed4b"
+      }
+    },
+    {
+      "id": 15508609817,
+      "name": "cpmemu-wasm-node-ubuntu-24.04",
+      "size_in_bytes": 5467,
+      "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15508609817",
+      "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15508609817/zip",
+      "expired": false,
+      "created_at": "2026-12-01T16:23:10Z",
+      "expires_at": "2027-03-01T15:14:49Z",
+      "updated_at": "2026-12-01T16:23:10Z",
+      "digest": "sha256:d2e1bdb6d7262d0583898d0b89e1dbe5e7c45a0490cea122a9191f9b3228d9ef",
+      "workflow_run": {
+        "id": 46676763004,
+        "repository_id": 1475321133,
+        "head_repository_id": 1475321133,
+        "head_branch": "work/a03-z80-corpus-compat-20261201",
+        "head_sha": "da89a1ff0acc18b89453bd0eef01ba7aef63ed4b"
+      }
+    },
+    {
+      "id": 15507380279,
+      "name": "cpmemu-wasm-bundle",
+      "size_in_bytes": 420178,
+      "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15507380279",
+      "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15507380279/zip",
+      "expired": false,
+      "created_at": "2026-12-01T15:44:08Z",
+      "expires_at": "2027-03-01T15:14:49Z",
+      "updated_at": "2026-12-01T15:44:08Z",
+      "digest": "sha256:e705f1c5e44e9d1fc48213fa53afb39981c6bc8ec87139cc19f892a607cc1402",
+      "workflow_run": {
+        "id": 46676763004,
+        "repository_id": 1475321133,
+        "head_repository_id": 1475321133,
+        "head_branch": "work/a03-z80-corpus-compat-20261201",
+        "head_sha": "da89a1ff0acc18b89453bd0eef01ba7aef63ed4b"
+      }
+    },
+    {
+      "id": 15505499675,
+      "name": "cpmemu-wasm-fresh-evidence",
+      "size_in_bytes": 5469,
+      "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15505499675",
+      "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15505499675/zip",
+      "expired": false,
+      "created_at": "2026-12-01T15:44:10Z",
+      "expires_at": "2027-03-01T15:14:49Z",
+      "updated_at": "2026-12-01T15:44:10Z",
+      "digest": "sha256:83dd76c04b6f088e75d63d4579bbd9715717ba29529fbe35a149d94314cac742",
+      "workflow_run": {
+        "id": 46676763004,
+        "repository_id": 1475321133,
+        "head_repository_id": 1475321133,
+        "head_branch": "work/a03-z80-corpus-compat-20261201",
+        "head_sha": "da89a1ff0acc18b89453bd0eef01ba7aef63ed4b"
+      }
+    },
+    {
+      "id": 15505299984,
+      "name": "cpmemu-wasm-public-fixtures",
+      "size_in_bytes": 61463,
+      "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15505299984",
+      "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15505299984/zip",
+      "expired": false,
+      "created_at": "2026-12-01T15:44:09Z",
+      "expires_at": "2027-03-01T15:14:49Z",
+      "updated_at": "2026-12-01T15:44:09Z",
+      "digest": "sha256:4a1f1733ec9efdfdfdaebd16401dc103e54e0c5a4a8f521993d1f903189c8fe8",
+      "workflow_run": {
+        "id": 46676763004,
+        "repository_id": 1475321133,
+        "head_repository_id": 1475321133,
+        "head_branch": "work/a03-z80-corpus-compat-20261201",
+        "head_sha": "da89a1ff0acc18b89453bd0eef01ba7aef63ed4b"
+      }
+    }
+  ]
+}

@@ -245,6 +245,95 @@ function validateCpm(com, assembly, top, tpaEnd) {
   return { loadAddress: 0x100, entryAddress: 0x100, stackBytes: 128, workspaceEnd, tpaEnd };
 }
 
+// Match compile-retro.py's conservative lexical proof. TOP/SP alone cannot
+// distinguish dead pass residue from intentional high-ORG data. Any unknown
+// construct keeps the validated raw image; this is not an expression parser.
+function canonicalCpmSource(assembly) {
+  const instructions = new Set(`
+    ADC ADD AND BIT CALL CCF CP CPD CPDR CPI CPIR CPL DAA DEC DI DJNZ EI
+    EX EXX HALT IM IN INC IND INDR INI INIR JP JR LD LDD LDDR LDI LDIR
+    NEG NOP OR OTDR OTIR OUT OUTD OUTI POP PUSH RES RET RETI RETN RL RLA
+    RLC RLCA RLD RR RRA RRC RRCA RRD RST SBC SCF SET SLA SLL SRA SRL SUB XOR
+    MOV MVI LXI STAX LDAX SHLD LHLD STA LDA XCHG XTHL SPHL PCHL DAD INX
+    DCX INR DCR SBB ANA XRA ORA CMP ADI ACI SUI SBI ANI XRI ORI RAL RAR
+    CMA CMC STC JMP JNZ JZ JNC JC JPO JPE JM CNZ CZ CNC CC CPO CPE CM
+    RNZ RZ RNC RC RPO RPE RP RM HLT
+  `.trim().split(/\s+/));
+  const directives = ['DB', 'DEFB', 'DEFM', 'DW', 'DEFW', 'DWORD', 'DS', 'DEFS',
+    'EQU', 'SET', 'ASSERT', 'TITLE', 'IF', 'ELSE', 'ENDIF'];
+  const reserved = new Set([...instructions, ...directives, 'ORG', 'END', 'TOP', 'WS', 'LOMEM']);
+  let text = assembly.replace(/\r\n/g, '\n');
+  if (text.endsWith('\x1a')) text = text.slice(0, -1);
+  // Controls inside comments can be zmac source separators. Reject them
+  // globally before either comments or quoted literals are discarded.
+  for (const char of text) {
+    if (char === '\\' || (char !== '\t' && char !== '\n' &&
+        (char.charCodeAt(0) < 32 || char.charCodeAt(0) > 126))) return false;
+  }
+  const statements = [];
+  for (const line of text.split('\n')) {
+    let plain = '', index = 0;
+    while (index < line.length) {
+      const char = line[index];
+      if (char === ';') break;
+      if ((char === '"' || char === "'") && !(char === "'" && /(?:^|[^A-Za-z0-9_])AF$/i.test(plain))) {
+        const delimiter = char;
+        ++index;
+        let closed = false;
+        while (index < line.length) {
+          if (line[index] === '\\' || line.charCodeAt(index) < 32 || line.charCodeAt(index) > 126) return false;
+          if (line[index] === delimiter) {
+            ++index;
+            if (index < line.length && line[index] === delimiter) { ++index; continue; }
+            closed = true;
+            break;
+          }
+          ++index;
+        }
+        if (!closed) return false;
+        plain += '@quoted@';
+        continue;
+      }
+      if (char === '\\' || (char !== '\t' && (char.charCodeAt(0) < 32 || char.charCodeAt(0) > 126))) return false;
+      plain += char;
+      ++index;
+    }
+    if (plain.trim()) statements.push(plain);
+  }
+  if (statements.length < 5 || !/^ORG[ \t]+100H$/i.test(statements[0].trim())) return false;
+  const footer = statements.slice(-4).map(line => line.trim().toUpperCase());
+  if (footer[0] !== 'TOP:' || !/^WS[ \t]+EQU[ \t]+TOP\+128$/.test(footer[1]) ||
+      !/^LOMEM[ \t]+EQU[ \t]+WS\+[0-9]+$/.test(footer[2]) || footer[3] !== 'END') return false;
+  for (const statement of statements.slice(1, -4)) {
+    let text = statement.trim(), label = null;
+    const labelled = /^([A-Za-z_][A-Za-z0-9_]*)[ \t]*:(.*)$/.exec(text);
+    if (labelled) {
+      label = labelled[1]; text = labelled[2].trim();
+    } else if (!/^[ \t]/.test(statement)) {
+      const definition = /^([A-Za-z_][A-Za-z0-9_]*)[ \t]+((?:EQU|SET)[ \t]+.+)$/i.exec(text);
+      if (!definition) return false;
+      label = definition[1]; text = definition[2];
+    }
+    if (label !== null && (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(label) || reserved.has(label.toUpperCase()))) return false;
+    if (!text) continue;
+    if (text.includes(':')) return false;
+    const split = /^([^ \t]+)(?:[ \t]+(.*))?$/.exec(text);
+    const operation = split[1].toUpperCase(), operands = (split[2] || '').trim();
+    if ((operation === 'EQU' || operation === 'SET') && label !== null) {
+      if (!operands) return false;
+    } else if (operation === 'ELSE' || operation === 'ENDIF') {
+      if (operands) return false;
+    } else if (['DB', 'DEFB', 'DEFM', 'DW', 'DEFW', 'DWORD', 'ASSERT', 'TITLE', 'IF'].includes(operation)) {
+      if (!operands) return false;
+    } else if (!instructions.has(operation)) {
+      // DS/DEFS can wrap the PC without emitting bytes, even with a positive
+      // literal count. They deliberately retain the full raw image.
+      return false;
+    }
+  }
+  return true;
+}
+
 function validateOwnedCpm(com, assembly, metadata, tpaEnd, architecture) {
   validateAssemblerMetadata(com, metadata, architecture);
   if (metadata.origin !== 0x100) throw new Error('CP/M COM origin must be 0x100');
@@ -463,7 +552,7 @@ export async function compileCowgolCpm(source, options = {}) {
     result = await tool('zmac', ['-j', '-m', '-l', profile.cpu, '-o', '/out/program.cim', '/out/program.asm'],
       result.files, ['/out/program.cim']);
   }
-  const com = result.files.get('/out/program.cim');
+  let com = result.files.get('/out/program.cim');
   let memory, listing, layout = null;
   try {
     if (assembler !== 'zmac') {
@@ -472,7 +561,9 @@ export async function compileCowgolCpm(source, options = {}) {
       listing = strictText.decode(result.files.get('/out/program.lst'));
     } else {
       listing = result.stdout;
-      memory = validateCpm(com, assembly, zmacTop(listing), tpaEnd);
+      const top = zmacTop(listing);
+      memory = validateCpm(com, assembly, top, tpaEnd);
+      if (canonicalCpmSource(assembly)) com = com.slice(0, top - 0x100);
     }
   }
   catch (error) {

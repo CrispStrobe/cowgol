@@ -1,0 +1,42 @@
+{
+  "artifacts": [
+    {
+      "id": 15505905095,
+      "name": "cowasm-z80-native-macos-15-intel",
+      "size_in_bytes": 3333,
+      "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15505905095",
+      "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15505905095/zip",
+      "expired": false,
+      "created_at": "2026-12-01T15:40:56Z",
+      "expires_at": "2027-03-01T15:14:49Z",
+      "updated_at": "2026-12-01T15:40:56Z",
+      "digest": "sha256:01368a2b002073b9c48b5275442163835b44da81955af1825e398963b11d40d9",
+      "workflow_run": {
+        "id": 46676762685,
+        "repository_id": 1475321133,
+        "head_repository_id": 1475321133,
+        "head_branch": "work/a03-z80-corpus-compat-20261201",
+        "head_sha": "da89a1ff0acc18b89453bd0eef01ba7aef63ed4b"
+      }
+    },
+    {
+      "id": 15505204866,
+      "name": "cowasm-z80-native-ubuntu-24.04",
+      "size_in_bytes": 3158,
+      "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15505204866",
+      "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15505204866/zip",
+      "expired": false,
+      "created_at": "2026-12-01T15:42:02Z",
+      "expires_at": "2027-03-01T15:14:49Z",
+      "updated_at": "2026-12-01T15:42:02Z",
+      "digest": "sha256:9b7244d6a7773a35cb9650b574244345ea98b3fe45b1ff5519059840a5ee3387",
+      "workflow_run": {
+        "id": 46676762685,
+        "repository_id": 1475321133,
+        "head_repository_id": 1475321133,
+        "head_branch": "work/a03-z80-corpus-compat-20261201",
+        "head_sha": "da89a1ff0acc18b89453bd0eef01ba7aef63ed4b"
+      }
+    }
+  ]
+}

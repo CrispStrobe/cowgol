@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "auditedAt": "2026-12-01T16:30:24.959564+00:00",
+  "sourceCommit": "da89a1ff0acc18b89453bd0eef01ba7aef63ed4b",
+  "summaryCountsCorrect": true,
+  "contexts": [
+    {
+      "receipt": "node.json",
+      "context": "main",
+      "reportedProgramExecutions": 27,
+      "targetSpecificOrdinaryCases": 17,
+      "successfulRawAssembliesIncludingRecovery": 7,
+      "expectedRawFailuresPreservingOutputs": 8,
+      "defaultBrowserLoadingExecutions": 0
+    },
+    {
+      "receipt": "node.json",
+      "context": "worker",
+      "reportedProgramExecutions": 27,
+      "targetSpecificOrdinaryCases": 17,
+      "successfulRawAssembliesIncludingRecovery": 7,
+      "expectedRawFailuresPreservingOutputs": 8,
+      "defaultBrowserLoadingExecutions": 0
+    },
+    {
+      "receipt": "firefox.json",
+      "context": "page",
+      "reportedProgramExecutions": 29,
+      "targetSpecificOrdinaryCases": 17,
+      "successfulRawAssembliesIncludingRecovery": 7,
+      "expectedRawFailuresPreservingOutputs": 8,
+      "defaultBrowserLoadingExecutions": 2
+    },
+    {
+      "receipt": "firefox.json",
+      "context": "worker",
+      "reportedProgramExecutions": 29,
+      "targetSpecificOrdinaryCases": 17,
+      "successfulRawAssembliesIncludingRecovery": 7,
+      "expectedRawFailuresPreservingOutputs": 8,
+      "defaultBrowserLoadingExecutions": 2
+    }
+  ],
+  "uniqueNamedOrdinaryScenarios": 10,
+  "targetSpecificOrdinaryPairs": 17,
+  "reportedProgramExecutionEntriesAcrossContexts": 112,
+  "additionalPostTerminationRecoveryExecutions": 2,
+  "enteredLoopCancellationChecks": 2,
+  "rawAssemblyRunsAcrossContexts": 60,
+  "boundaryTestsPassed": 85,
+  "boundaryTestsSkipped": 0,
+  "reconstructedPayloads": 30,
+  "bundleFilesIncludingSourceArchiveAndManifest": 32,
+  "countingLimits": [
+    "27 Node and 29 Firefox counts are successful program-result entries per context, not unique programs.",
+    "There are 10 named ordinary scenarios, producing 17 target/scenario pairs per context.",
+    "Firefox includes 2 additional default adjacent-asset loading executions per context.",
+    "The 112 program-result entries exclude 2 separate post-termination recovery executions, entered infinite loops and BIOS-vector machine controls.",
+    "The 7 successful raw assembly cases include the fresh-after-rejection recovery case; 8 expected failures preserve prior binary/listing/metadata.",
+    "The 85 boundary tests are separate from program execution and raw assembler fixture counts.",
+    "The 30 independently rebuilt payloads exclude sources.tar.gz and the outer provenance manifest; the complete package has 32 files.",
+    "Reconstruction is from exported prepared inputs after one original-source producer build; no second original-source build or cross-host byte comparison is claimed."
+  ],
+  "executionLimits": [
+    {
+      "scope": "pinned Linux Chromium",
+      "reason": "Standard full-browser and headless-only downloads returned HTTP403; required browser executable absent. No page or worker executions.",
+      "receipts": [
+        "browser-install.json",
+        "browser-install-chromium-shell.json"
+      ]
+    },
+    {
+      "scope": "cached distribution Chromium156.0.8078.108",
+      "reason": "Ordinary unchanged harness launch denied process_singleton socket operation; browser aborted before page creation. No page or worker executions.",
+      "receipt": "browser-chromium-distribution02/qualification.json",
+      "inputFingerprints": "browser-chromium-distribution02/input-fingerprints.json"
+    },
+    {
+      "scope": "Linux WebKit26.5",
+      "reason": "Official browser downloaded. Standard system dependency installer could not switch users;9 exact snapshot runtime packages extracted into user prefix. Final unchanged harness still rejected missing libGLESv2.so.2 before launch. No page or worker executions.",
+      "receipt": "browser-webkit-local-libs02/qualification.json",
+      "inputFingerprints": "browser-webkit-local-libs02/input-fingerprints.json"
+    },
+    {
+      "scope": "hosted Node22 Linux/macOS/Windows and hosted Chromium/Firefox/WebKit",
+      "reason": "Not executed by this local receipt; GitHub workflow gates remain separate."
+    },
+    {
+      "scope": "cross-host original-source reproducibility",
+      "reason": "Not executed here; this receipt has one original-source build and one independent prepared-input payload reconstruction."
+    }
+  ],
+  "abortedAttempt": {
+    "receipt": "browser-chromium-distribution01/qualification.json",
+    "commandsExecuted": 0,
+    "limitation": "Clean-source assertion returned nonempty Git status between initial snapshot and first command, but original helper did not retain the exact entry. Cause unassigned. This attempt supplies no qualification evidence. Later complete browser attempts retain full pre/post status and all producer-source/payload/board/harness fingerprints."
+  }
+}

@@ -1,0 +1,2011 @@
+{
+  "capturedAt": "2026-12-01 21:59:36 UTC",
+  "head": "ca61f98fcfdfa96dd5ba9fea7e81f57c88462b31",
+  "actualCheckout": "0c24fd95a3177aac13833c94726669ba3d831ecd",
+  "tree": "86e7f9576de010641a24f98804ac97843423b76e",
+  "pr": {
+    "url": "https://github.com/CrispStrobe/cowgol/pull/42",
+    "number": 42,
+    "state": "open",
+    "merged": false,
+    "mergeable": true,
+    "draft": true,
+    "body": "## Why\n\nThe owned Intel 8080 and Z80 assemblers need a complementary independent native reference with explicit CPU/dialect selection and auditable failure behavior. A04b adds pinned uz80as research tooling while keeping the maintained compiler defaults on the owned assemblers.\n\n## Current saved revision\n\nHead `ca61f98fcfdfa96dd5ba9fea7e81f57c88462b31`, tree `86e7f9576de010641a24f98804ac97843423b76e`, preserves prior `d397e9a5` and integrated main `fac19bb8`.\n\nActual macOS job [142950296459](https://github.com/CrispStrobe/cowgol/actions/runs/46733288342/job/142950296459) exposed a shared receipt-validator path bug: an unresolved `/var/...` workspace root was compared with a canonical `/private/var/...` payload. Five tests failed and one errored before the real uz80as cohort could run. The repair canonicalizes the selected root, retains payload-link/escape rejection, fixes the canonical package-path assertion, and adds portable positive/negative alias regressions for both owned and reference outputs. The new alias controls reproduce the old failure on Linux.\n\n## Changes\n\n- Verify uz80as 2.02 at `e7a0567634d11ce5eb119eb3962f74429393ab80`, including all 43 selected source files; build 25 C files directly with retained configuration, compiler/executable identities, sources and notices.\n- Compare 87 independent expectations: 61 strict byte comparisons, 13 shared rejections, 12 separate behavior characterizations and one unsupported DWORD witness.\n- Require complete owned layout metadata, declared original-source diagnostic locations, exact warning allowances, finite process deadlines and fresh publication paths. Unexpected owned stdout and invalid error mappings fail.\n- Inventory 96 public programs plus the BIOS, preserving originals and explicit directive/EOF/export derivatives separately. The retained compiler package producer remains `a56c9ee3`.\n- Select Linux/macOS jobs with `ci:assembler-oracles`; ordinary builds acquire no new mandatory dependency.\n\n## Current local validation\n\nAll 91 builder, shared-runner, uz80as-runner and inventory tests pass with TMPDIR deliberately routed through a filesystem alias (10 + 24 + 10 + 28 + 19). Independent review repeated both runner suites and found no blocker.\n\nFresh real pinned native tools on the saved implementation pass 67/67 SjASMPlus and 87/87 uz80as cases, both actual blocked-output controls, and the complete 97-input public inventory through an aliased output path. The inventory retains 97 valid owned images, 96/96 program images matching the retained package, 97 unchanged reference rejections, 69 explicit derivative whole-image matches and 28 diagnosed derivative rejections, with zero successful-output mismatches.\n\nHistorical archives and failed attempts remain tied to their original source identities in [evidence PR #43](https://github.com/CrispStrobe/cowgol/pull/43); the complete current repair archive and independent remote verification are saved in the [path-repair report](https://github.com/CrispStrobe/cowgol/blob/0fe40be108b4fd0faf64b76b1970b4e528e49afc/reports/a04b-uz80as-20261201/macos-paths/README.md).\n\n## Remaining gate\n\nAll 18 selected actual hosted jobs and their artifacts must qualify this current revision/combined tree before integration. Fresh runs are queued/pending; skipped placeholders are excluded. This remains draft until those gates pass. A03 #39 is being reconciled with this repaired branch for separate combined-tree qualification; #38 and #43 retain separate evidence identities.\n\nNo production-provider adoption, new portable compiler-package build, new guest execution or hardware result is claimed by this native-oracle repair. A04c/A04d and dependency-distribution gates remain separate.",
+    "title": "A04b: add a pinned optional uz80as 8080 and Z80 oracle",
+    "base": "main",
+    "base_sha": "fac19bb8b3764a73710ee8bad70bc99a98dc995c",
+    "head": "work/a04b-uz80as-oracle-20261201",
+    "head_sha": "ca61f98fcfdfa96dd5ba9fea7e81f57c88462b31",
+    "head_repo_id": 1475321133,
+    "head_repo_full_name": "CrispStrobe/cowgol",
+    "merge_commit_sha": "0c24fd95a3177aac13833c94726669ba3d831ecd",
+    "user": {
+      "login": "CrispStrobe",
+      "name": "CrispStrobe",
+      "email": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/154636388?v=4",
+      "id": 154636388
+    },
+    "requested_reviewers": null,
+    "requested_team_reviewers": null,
+    "diff": null,
+    "comments": null,
+    "created_at": "2026-12-01T18:50:18Z",
+    "updated_at": "2026-12-01T21:19:55Z",
+    "closed_at": null,
+    "merged_at": null,
+    "commits": 8,
+    "changed_files": 12,
+    "additions": 2180,
+    "deletions": 1,
+    "display_url": "https://github.com/CrispStrobe/cowgol/pull/42",
+    "display_title": "A04b: add a pinned optional uz80as 8080 and Z80 oracle"
+  },
+  "summary": {
+    "expectedActualJobs": 18,
+    "successfulActualJobs": 6,
+    "pendingCreatedJobs": 11,
+    "queued": 10,
+    "inProgress": 1,
+    "failed": [],
+    "notCreated": 1,
+    "skippedPlaceholdersExcluded": 2
+  },
+  "selectedJobs": [
+    {
+      "runId": 46745587319,
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "jobs": [
+          {
+            "id": 142994290648,
+            "name": "Two original-source builds / macos-15-intel",
+            "status": "in_progress",
+            "conclusion": null,
+            "run_id": 46745587319,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Run actions/setup-node@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Install Linux generator prerequisites",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 6
+              },
+              {
+                "name": "Install macOS generator prerequisites",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Verify GNU timeout for native execution tests",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 8
+              },
+              {
+                "name": "Install the identical Emscripten release on both hosts",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 9
+              },
+              {
+                "name": "Perturb generator ordering and verify compiler fixed point",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 10
+              },
+              {
+                "name": "Independently regenerate and build two complete packages",
+                "status": "in_progress",
+                "conclusion": null,
+                "number": 11
+              },
+              {
+                "name": "Record actual native tools and host identity",
+                "status": "pending",
+                "conclusion": null,
+                "number": 12
+              },
+              {
+                "name": "Run actions/upload-artifact@v4",
+                "status": "pending",
+                "conclusion": null,
+                "number": 13
+              },
+              {
+                "name": "Run actions/upload-artifact@v4",
+                "status": "pending",
+                "conclusion": null,
+                "number": 14
+              },
+              {
+                "name": "Post Run actions/setup-node@v4",
+                "status": "pending",
+                "conclusion": null,
+                "number": 25
+              },
+              {
+                "name": "Post Run actions/setup-python@v5",
+                "status": "pending",
+                "conclusion": null,
+                "number": 26
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "pending",
+                "conclusion": null,
+                "number": 27
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "pending",
+                "conclusion": null,
+                "number": 28
+              }
+            ]
+          },
+          {
+            "id": 142994290943,
+            "name": "Two original-source builds / ubuntu-24.04",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 46745587319,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Run actions/setup-node@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Install Linux generator prerequisites",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Install macOS generator prerequisites",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 7
+              },
+              {
+                "name": "Verify GNU timeout for native execution tests",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 8
+              },
+              {
+                "name": "Install the identical Emscripten release on both hosts",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 9
+              },
+              {
+                "name": "Perturb generator ordering and verify compiler fixed point",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 10
+              },
+              {
+                "name": "Independently regenerate and build two complete packages",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 11
+              },
+              {
+                "name": "Record actual native tools and host identity",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 12
+              },
+              {
+                "name": "Run actions/upload-artifact@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 13
+              },
+              {
+                "name": "Run actions/upload-artifact@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 14
+              },
+              {
+                "name": "Post Run actions/setup-node@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 25
+              },
+              {
+                "name": "Post Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 26
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 27
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 28
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 29
+              }
+            ]
+          }
+        ]
+      },
+      "isError": false
+    },
+    {
+      "runId": 46745587111,
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "jobs": [
+          {
+            "id": 142994279140,
+            "name": "SjASMPlus native Z80 oracle / ubuntu-24.04",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 46745587111,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Acquire the explicit external native oracle source",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Build verified external inputs without Lua",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Build the unchanged owned assembler",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Verify the harness failure and publication controls",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Compare reviewed legal encodings and explicit dialect limits",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 8
+              },
+              {
+                "name": "Preserve source-bound package, inputs and all actual results",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 9
+              },
+              {
+                "name": "Post Acquire the explicit external native oracle source",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 16
+              },
+              {
+                "name": "Post Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 17
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 18
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 19
+              }
+            ]
+          },
+          {
+            "id": 142994279591,
+            "name": "SjASMPlus native Z80 oracle / macos-15-intel",
+            "status": "queued",
+            "conclusion": null,
+            "run_id": 46745587111,
+            "logs_url": null,
+            "steps": null
+          },
+          {
+            "id": 142994279642,
+            "name": "uz80as native 8080 and Z80 oracle / ubuntu-24.04",
+            "status": "queued",
+            "conclusion": null,
+            "run_id": 46745587111,
+            "logs_url": null,
+            "steps": null
+          },
+          {
+            "id": 142994279730,
+            "name": "uz80as native 8080 and Z80 oracle / macos-15-intel",
+            "status": "queued",
+            "conclusion": null,
+            "run_id": 46745587111,
+            "logs_url": null,
+            "steps": null
+          }
+        ]
+      },
+      "isError": false
+    },
+    {
+      "runId": 46745587095,
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "jobs": [
+          {
+            "id": 142994278221,
+            "name": "selected-targets",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 46745587095,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Install selected CP/M, PDP-11 and DOS prerequisites",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Build selected images and explicitly execute their references",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Keep every native catalog toolchain declared",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Run actions/upload-artifact@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Post Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 13
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 14
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 15
+              }
+            ]
+          },
+          {
+            "id": 142994278630,
+            "name": "isolated-core",
+            "status": "queued",
+            "conclusion": null,
+            "run_id": 46745587095,
+            "logs_url": null,
+            "steps": null
+          }
+        ]
+      },
+      "isError": false
+    },
+    {
+      "runId": 46745587492,
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "jobs": [
+          {
+            "id": 142994279927,
+            "name": "build-linux",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 46745587492,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "apt update",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "add-apt-repository",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "apt",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "make",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Verify bootstrap publication",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Verify owned 8080 assembler",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 8
+              },
+              {
+                "name": "Verify explicit owned native Z80 pilot",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 9
+              },
+              {
+                "name": "Run actions/upload-artifact@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 10
+              },
+              {
+                "name": "Verify legacy console input",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 11
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 22
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 23
+              }
+            ]
+          }
+        ]
+      },
+      "isError": false
+    },
+    {
+      "runId": 46745587318,
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "jobs": [
+          {
+            "id": 142994279484,
+            "name": "cgen-host",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 46745587318,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Compile and execute the Cowgol host bridge tests",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              }
+            ]
+          },
+          {
+            "id": 142994282439,
+            "name": "avr-profiles",
+            "status": "completed",
+            "conclusion": "skipped",
+            "run_id": 46745587318,
+            "logs_url": null,
+            "steps": null
+          },
+          {
+            "id": 142994283446,
+            "name": "eater6502-rom",
+            "status": "completed",
+            "conclusion": "skipped",
+            "run_id": 46745587318,
+            "logs_url": null,
+            "steps": null
+          }
+        ]
+      },
+      "isError": false
+    },
+    {
+      "runId": 46745587017,
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "jobs": [
+          {
+            "id": 142994294878,
+            "name": "Fresh compiler build and native COM comparison",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 46745587017,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Run actions/setup-node@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Install native tools and pinned Emscripten",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Build the native compiler stages and portable package",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 8
+              },
+              {
+                "name": "Independently reconstruct every payload from the prepared sources",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 9
+              },
+              {
+                "name": "Check host boundaries and publication failure preservation",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 10
+              },
+              {
+                "name": "Build independent native references and execute freshly compiled COMs",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 11
+              },
+              {
+                "name": "Qualify owned assembler layout and independent zmac parity",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 12
+              },
+              {
+                "name": "Run actions/upload-artifact@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 13
+              },
+              {
+                "name": "Run actions/upload-artifact@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 14
+              },
+              {
+                "name": "Run actions/upload-artifact@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 15
+              },
+              {
+                "name": "Post Run actions/setup-python@v5",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 26
+              },
+              {
+                "name": "Post Run actions/setup-node@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 27
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 28
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 29
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 30
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 31
+              }
+            ]
+          },
+          {
+            "id": 143011824473,
+            "name": "Node 22 / macos-15-intel",
+            "status": "queued",
+            "conclusion": null,
+            "run_id": 46745587017,
+            "logs_url": null,
+            "steps": null
+          },
+          {
+            "id": 143011824528,
+            "name": "Browser page and worker / firefox",
+            "status": "queued",
+            "conclusion": null,
+            "run_id": 46745587017,
+            "logs_url": null,
+            "steps": null
+          },
+          {
+            "id": 143011824545,
+            "name": "Node 22 / ubuntu-24.04",
+            "status": "queued",
+            "conclusion": null,
+            "run_id": 46745587017,
+            "logs_url": null,
+            "steps": null
+          },
+          {
+            "id": 143011824557,
+            "name": "Browser page and worker / chromium",
+            "status": "queued",
+            "conclusion": null,
+            "run_id": 46745587017,
+            "logs_url": null,
+            "steps": null
+          },
+          {
+            "id": 143011824574,
+            "name": "Node 22 / windows-latest",
+            "status": "queued",
+            "conclusion": null,
+            "run_id": 46745587017,
+            "logs_url": null,
+            "steps": null
+          },
+          {
+            "id": 143011824659,
+            "name": "Browser page and worker / webkit",
+            "status": "queued",
+            "conclusion": null,
+            "run_id": 46745587017,
+            "logs_url": null,
+            "steps": null
+          }
+        ]
+      },
+      "isError": false
+    }
+  ],
+  "workflows": [
+    {
+      "runId": 46745587319,
+      "jobs": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "jobs": [
+            {
+              "id": 142994290648,
+              "name": "Two original-source builds / macos-15-intel",
+              "status": "in_progress",
+              "conclusion": null,
+              "run_id": 46745587319,
+              "logs_url": null,
+              "steps": [
+                {
+                  "name": "Set up job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 1
+                },
+                {
+                  "name": "Run actions/checkout@v4",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 2
+                },
+                {
+                  "name": "Run actions/checkout@v4",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3
+                },
+                {
+                  "name": "Run actions/setup-python@v5",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 4
+                },
+                {
+                  "name": "Run actions/setup-node@v4",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 5
+                },
+                {
+                  "name": "Install Linux generator prerequisites",
+                  "status": "completed",
+                  "conclusion": "skipped",
+                  "number": 6
+                },
+                {
+                  "name": "Install macOS generator prerequisites",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 7
+                },
+                {
+                  "name": "Verify GNU timeout for native execution tests",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 8
+                },
+                {
+                  "name": "Install the identical Emscripten release on both hosts",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 9
+                },
+                {
+                  "name": "Perturb generator ordering and verify compiler fixed point",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 10
+                },
+                {
+                  "name": "Independently regenerate and build two complete packages",
+                  "status": "in_progress",
+                  "conclusion": null,
+                  "number": 11
+                },
+                {
+                  "name": "Record actual native tools and host identity",
+                  "status": "pending",
+                  "conclusion": null,
+                  "number": 12
+                },
+                {
+                  "name": "Run actions/upload-artifact@v4",
+                  "status": "pending",
+                  "conclusion": null,
+                  "number": 13
+                },
+                {
+                  "name": "Run actions/upload-artifact@v4",
+                  "status": "pending",
+                  "conclusion": null,
+                  "number": 14
+                },
+                {
+                  "name": "Post Run actions/setup-node@v4",
+                  "status": "pending",
+                  "conclusion": null,
+                  "number": 25
+                },
+                {
+                  "name": "Post Run actions/setup-python@v5",
+                  "status": "pending",
+                  "conclusion": null,
+                  "number": 26
+                },
+                {
+                  "name": "Post Run actions/checkout@v4",
+                  "status": "pending",
+                  "conclusion": null,
+                  "number": 27
+                },
+                {
+                  "name": "Post Run actions/checkout@v4",
+                  "status": "pending",
+                  "conclusion": null,
+                  "number": 28
+                }
+              ]
+            },
+            {
+              "id": 142994290943,
+              "name": "Two original-source builds / ubuntu-24.04",
+              "status": "completed",
+              "conclusion": "success",
+              "run_id": 46745587319,
+              "logs_url": null,
+              "steps": [
+                {
+                  "name": "Set up job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 1
+                },
+                {
+                  "name": "Run actions/checkout@v4",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 2
+                },
+                {
+                  "name": "Run actions/checkout@v4",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3
+                },
+                {
+                  "name": "Run actions/setup-python@v5",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 4
+                },
+                {
+                  "name": "Run actions/setup-node@v4",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 5
+                },
+                {
+                  "name": "Install Linux generator prerequisites",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 6
+                },
+                {
+                  "name": "Install macOS generator prerequisites",
+                  "status": "completed",
+                  "conclusion": "skipped",
+                  "number": 7
+                },
+                {
+                  "name": "Verify GNU timeout for native execution tests",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 8
+                },
+                {
+                  "name": "Install the identical Emscripten release on both hosts",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 9
+                },
+                {
+                  "name": "Perturb generator ordering and verify compiler fixed point",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 10
+                },
+                {
+                  "name": "Independently regenerate and build two complete packages",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 11
+                },
+                {
+                  "name": "Record actual native tools and host identity",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 12
+                },
+                {
+                  "name": "Run actions/upload-artifact@v4",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 13
+                },
+                {
+                  "name": "Run actions/upload-artifact@v4",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 14
+                },
+                {
+                  "name": "Post Run actions/setup-node@v4",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 25
+                },
+                {
+                  "name": "Post Run actions/setup-python@v5",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 26
+                },
+                {
+                  "name": "Post Run actions/checkout@v4",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 27
+                },
+                {
+                  "name": "Post Run actions/checkout@v4",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 28
+                },
+                {
+                  "name": "Complete job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 29
+                }
+              ]
+            }
+          ]
+        },
+        "isError": false
+      },
+      "artifacts": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "artifacts": [
+            {
+              "id": 15543871199,
+              "name": "original-source-package-ubuntu-24.04",
+              "size_in_bytes": 1084133,
+              "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15543871199",
+              "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15543871199/zip",
+              "expired": false,
+              "created_at": "2026-12-01T21:48:58Z",
+              "expires_at": "2027-03-01T21:08:47Z",
+              "updated_at": "2026-12-01T21:48:58Z",
+              "digest": "sha256:0bd3cd507a8f35215d33e223b234437b2584fb648d474c130e19dd2fe41599ac",
+              "workflow_run": {
+                "id": 46745587319,
+                "repository_id": 1475321133,
+                "head_repository_id": 1475321133,
+                "head_branch": "work/a04b-uz80as-oracle-20261201",
+                "head_sha": "ca61f98fcfdfa96dd5ba9fea7e81f57c88462b31"
+              }
+            },
+            {
+              "id": 15542889518,
+              "name": "original-source-receipts-ubuntu-24.04",
+              "size_in_bytes": 3964,
+              "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15542889518",
+              "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15542889518/zip",
+              "expired": false,
+              "created_at": "2026-12-01T21:48:58Z",
+              "expires_at": "2027-03-01T21:08:47Z",
+              "updated_at": "2026-12-01T21:48:58Z",
+              "digest": "sha256:98eb5607122a9a511efbd7dc3164123cf19f635084a300068f030d66df2d4ab1",
+              "workflow_run": {
+                "id": 46745587319,
+                "repository_id": 1475321133,
+                "head_repository_id": 1475321133,
+                "head_branch": "work/a04b-uz80as-oracle-20261201",
+                "head_sha": "ca61f98fcfdfa96dd5ba9fea7e81f57c88462b31"
+              }
+            }
+          ]
+        },
+        "isError": false
+      }
+    },
+    {
+      "runId": 46745587111,
+      "jobs": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "jobs": [
+            {
+              "id": 142994279140,
+              "name": "SjASMPlus native Z80 oracle / ubuntu-24.04",
+              "status": "completed",
+              "conclusion": "success",
+              "run_id": 46745587111,
+              "logs_url": null,
+              "steps": [
+                {
+                  "name": "Set up job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 1
+                },
+                {
+                  "name": "Run actions/checkout@v4",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 2
+                },
+                {
+                  "name": "Run actions/setup-python@v5",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3
+                },
+                {
+                  "name": "Acquire the explicit external native oracle source",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 4
+                },
+                {
+                  "name": "Build verified external inputs without Lua",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 5
+                },
+                {
+                  "name": "Build the unchanged owned assembler",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 6
+                },
+                {
+                  "name": "Verify the harness failure and publication controls",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 7
+                },
+                {
+                  "name": "Compare reviewed legal encodings and explicit dialect limits",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 8
+                },
+                {
+                  "name": "Preserve source-bound package, inputs and all actual results",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 9
+                },
+                {
+                  "name": "Post Acquire the explicit external native oracle source",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 16
+                },
+                {
+                  "name": "Post Run actions/setup-python@v5",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 17
+                },
+                {
+                  "name": "Post Run actions/checkout@v4",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 18
+                },
+                {
+                  "name": "Complete job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 19
+                }
+              ]
+            },
+            {
+              "id": 142994279591,
+              "name": "SjASMPlus native Z80 oracle / macos-15-intel",
+              "status": "queued",
+              "conclusion": null,
+              "run_id": 46745587111,
+              "logs_url": null,
+              "steps": null
+            },
+            {
+              "id": 142994279642,
+              "name": "uz80as native 8080 and Z80 oracle / ubuntu-24.04",
+              "status": "queued",
+              "conclusion": null,
+              "run_id": 46745587111,
+              "logs_url": null,
+              "steps": null
+            },
+            {
+              "id": 142994279730,
+              "name": "uz80as native 8080 and Z80 oracle / macos-15-intel",
+              "status": "queued",
+              "conclusion": null,
+              "run_id": 46745587111,
+              "logs_url": null,
+              "steps": null
+            }
+          ]
+        },
+        "isError": false
+      },
+      "artifacts": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "artifacts": [
+            {
+              "id": 15542497233,
+              "name": "cowgol-sjasmplus-oracle-ubuntu-24.04",
+              "size_in_bytes": 900520,
+              "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15542497233",
+              "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15542497233/zip",
+              "expired": false,
+              "created_at": "2026-12-01T21:41:34Z",
+              "expires_at": "2027-03-01T21:08:47Z",
+              "updated_at": "2026-12-01T21:41:34Z",
+              "digest": "sha256:adf36521f4d0542da56c81295de20ff4d10ca5eceee3a9421a0cdd09b6d2c758",
+              "workflow_run": {
+                "id": 46745587111,
+                "repository_id": 1475321133,
+                "head_repository_id": 1475321133,
+                "head_branch": "work/a04b-uz80as-oracle-20261201",
+                "head_sha": "ca61f98fcfdfa96dd5ba9fea7e81f57c88462b31"
+              }
+            }
+          ]
+        },
+        "isError": false
+      }
+    },
+    {
+      "runId": 46745587095,
+      "jobs": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "jobs": [
+            {
+              "id": 142994278221,
+              "name": "selected-targets",
+              "status": "completed",
+              "conclusion": "success",
+              "run_id": 46745587095,
+              "logs_url": null,
+              "steps": [
+                {
+                  "name": "Set up job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 1
+                },
+                {
+                  "name": "Run actions/checkout@v4",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 2
+                },
+                {
+                  "name": "Run actions/setup-python@v5",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3
+                },
+                {
+                  "name": "Install selected CP/M, PDP-11 and DOS prerequisites",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 4
+                },
+                {
+                  "name": "Build selected images and explicitly execute their references",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 5
+                },
+                {
+                  "name": "Keep every native catalog toolchain declared",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 6
+                },
+                {
+                  "name": "Run actions/upload-artifact@v4",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 7
+                },
+                {
+                  "name": "Post Run actions/setup-python@v5",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 13
+                },
+                {
+                  "name": "Post Run actions/checkout@v4",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 14
+                },
+                {
+                  "name": "Complete job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 15
+                }
+              ]
+            },
+            {
+              "id": 142994278630,
+              "name": "isolated-core",
+              "status": "queued",
+              "conclusion": null,
+              "run_id": 46745587095,
+              "logs_url": null,
+              "steps": null
+            }
+          ]
+        },
+        "isError": false
+      },
+      "artifacts": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "artifacts": [
+            {
+              "id": 15542088995,
+              "name": "cowgol-selected-target-evidence",
+              "size_in_bytes": 31674,
+              "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15542088995",
+              "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15542088995/zip",
+              "expired": false,
+              "created_at": "2026-12-01T21:29:05Z",
+              "expires_at": "2027-03-01T21:08:47Z",
+              "updated_at": "2026-12-01T21:29:05Z",
+              "digest": "sha256:103ac822c05bc1f3871a3931334b3ac4754f01c670f9fd7609fc3d9a15303d88",
+              "workflow_run": {
+                "id": 46745587095,
+                "repository_id": 1475321133,
+                "head_repository_id": 1475321133,
+                "head_branch": "work/a04b-uz80as-oracle-20261201",
+                "head_sha": "ca61f98fcfdfa96dd5ba9fea7e81f57c88462b31"
+              }
+            }
+          ]
+        },
+        "isError": false
+      }
+    },
+    {
+      "runId": 46745587492,
+      "jobs": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "jobs": [
+            {
+              "id": 142994279927,
+              "name": "build-linux",
+              "status": "completed",
+              "conclusion": "success",
+              "run_id": 46745587492,
+              "logs_url": null,
+              "steps": [
+                {
+                  "name": "Set up job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 1
+                },
+                {
+                  "name": "Run actions/checkout@v4",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 2
+                },
+                {
+                  "name": "apt update",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3
+                },
+                {
+                  "name": "add-apt-repository",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 4
+                },
+                {
+                  "name": "apt",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 5
+                },
+                {
+                  "name": "make",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 6
+                },
+                {
+                  "name": "Verify bootstrap publication",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 7
+                },
+                {
+                  "name": "Verify owned 8080 assembler",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 8
+                },
+                {
+                  "name": "Verify explicit owned native Z80 pilot",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 9
+                },
+                {
+                  "name": "Run actions/upload-artifact@v4",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 10
+                },
+                {
+                  "name": "Verify legacy console input",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 11
+                },
+                {
+                  "name": "Post Run actions/checkout@v4",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 22
+                },
+                {
+                  "name": "Complete job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 23
+                }
+              ]
+            }
+          ]
+        },
+        "isError": false
+      },
+      "artifacts": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "artifacts": [
+            {
+              "id": 15541299079,
+              "name": "cowasm-z80-native-qualification",
+              "size_in_bytes": 1673532,
+              "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15541299079",
+              "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15541299079/zip",
+              "expired": false,
+              "created_at": "2026-12-01T21:37:15Z",
+              "expires_at": "2027-03-01T21:08:47Z",
+              "updated_at": "2026-12-01T21:37:15Z",
+              "digest": "sha256:0347d6659fd59cced985245439f4007ed50ec5922ee4c9f1b3ebacbe57cfbec4",
+              "workflow_run": {
+                "id": 46745587492,
+                "repository_id": 1475321133,
+                "head_repository_id": 1475321133,
+                "head_branch": "work/a04b-uz80as-oracle-20261201",
+                "head_sha": "ca61f98fcfdfa96dd5ba9fea7e81f57c88462b31"
+              }
+            }
+          ]
+        },
+        "isError": false
+      }
+    },
+    {
+      "runId": 46745587318,
+      "jobs": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "jobs": [
+            {
+              "id": 142994279484,
+              "name": "cgen-host",
+              "status": "completed",
+              "conclusion": "success",
+              "run_id": 46745587318,
+              "logs_url": null,
+              "steps": [
+                {
+                  "name": "Set up job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 1
+                },
+                {
+                  "name": "Run actions/checkout@v4",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 2
+                },
+                {
+                  "name": "Compile and execute the Cowgol host bridge tests",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3
+                },
+                {
+                  "name": "Post Run actions/checkout@v4",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 6
+                },
+                {
+                  "name": "Complete job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 7
+                }
+              ]
+            },
+            {
+              "id": 142994282439,
+              "name": "avr-profiles",
+              "status": "completed",
+              "conclusion": "skipped",
+              "run_id": 46745587318,
+              "logs_url": null,
+              "steps": null
+            },
+            {
+              "id": 142994283446,
+              "name": "eater6502-rom",
+              "status": "completed",
+              "conclusion": "skipped",
+              "run_id": 46745587318,
+              "logs_url": null,
+              "steps": null
+            }
+          ]
+        },
+        "isError": false
+      },
+      "artifacts": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "artifacts": []
+        },
+        "isError": false
+      }
+    },
+    {
+      "runId": 46745587017,
+      "jobs": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "jobs": [
+            {
+              "id": 142994294878,
+              "name": "Fresh compiler build and native COM comparison",
+              "status": "completed",
+              "conclusion": "success",
+              "run_id": 46745587017,
+              "logs_url": null,
+              "steps": [
+                {
+                  "name": "Set up job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 1
+                },
+                {
+                  "name": "Run actions/checkout@v4",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 2
+                },
+                {
+                  "name": "Run actions/checkout@v4",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3
+                },
+                {
+                  "name": "Run actions/checkout@v4",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 4
+                },
+                {
+                  "name": "Run actions/setup-node@v4",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 5
+                },
+                {
+                  "name": "Run actions/setup-python@v5",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 6
+                },
+                {
+                  "name": "Install native tools and pinned Emscripten",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 7
+                },
+                {
+                  "name": "Build the native compiler stages and portable package",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 8
+                },
+                {
+                  "name": "Independently reconstruct every payload from the prepared sources",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 9
+                },
+                {
+                  "name": "Check host boundaries and publication failure preservation",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 10
+                },
+                {
+                  "name": "Build independent native references and execute freshly compiled COMs",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 11
+                },
+                {
+                  "name": "Qualify owned assembler layout and independent zmac parity",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 12
+                },
+                {
+                  "name": "Run actions/upload-artifact@v4",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 13
+                },
+                {
+                  "name": "Run actions/upload-artifact@v4",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 14
+                },
+                {
+                  "name": "Run actions/upload-artifact@v4",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 15
+                },
+                {
+                  "name": "Post Run actions/setup-python@v5",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 26
+                },
+                {
+                  "name": "Post Run actions/setup-node@v4",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 27
+                },
+                {
+                  "name": "Post Run actions/checkout@v4",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 28
+                },
+                {
+                  "name": "Post Run actions/checkout@v4",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 29
+                },
+                {
+                  "name": "Post Run actions/checkout@v4",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 30
+                },
+                {
+                  "name": "Complete job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 31
+                }
+              ]
+            },
+            {
+              "id": 143011824473,
+              "name": "Node 22 / macos-15-intel",
+              "status": "queued",
+              "conclusion": null,
+              "run_id": 46745587017,
+              "logs_url": null,
+              "steps": null
+            },
+            {
+              "id": 143011824528,
+              "name": "Browser page and worker / firefox",
+              "status": "queued",
+              "conclusion": null,
+              "run_id": 46745587017,
+              "logs_url": null,
+              "steps": null
+            },
+            {
+              "id": 143011824545,
+              "name": "Node 22 / ubuntu-24.04",
+              "status": "queued",
+              "conclusion": null,
+              "run_id": 46745587017,
+              "logs_url": null,
+              "steps": null
+            },
+            {
+              "id": 143011824557,
+              "name": "Browser page and worker / chromium",
+              "status": "queued",
+              "conclusion": null,
+              "run_id": 46745587017,
+              "logs_url": null,
+              "steps": null
+            },
+            {
+              "id": 143011824574,
+              "name": "Node 22 / windows-latest",
+              "status": "queued",
+              "conclusion": null,
+              "run_id": 46745587017,
+              "logs_url": null,
+              "steps": null
+            },
+            {
+              "id": 143011824659,
+              "name": "Browser page and worker / webkit",
+              "status": "queued",
+              "conclusion": null,
+              "run_id": 46745587017,
+              "logs_url": null,
+              "steps": null
+            }
+          ]
+        },
+        "isError": false
+      },
+      "artifacts": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "artifacts": [
+            {
+              "id": 15541068799,
+              "name": "cowgol-cpm-wasm-tools",
+              "size_in_bytes": 1084133,
+              "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15541068799",
+              "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15541068799/zip",
+              "expired": false,
+              "created_at": "2026-12-01T21:34:58Z",
+              "expires_at": "2027-03-01T21:08:47Z",
+              "updated_at": "2026-12-01T21:34:58Z",
+              "digest": "sha256:fea1e659de1ab514be8b6684c6d9dc82b6071b18361fac472ac27be39bc70ea1",
+              "workflow_run": {
+                "id": 46745587017,
+                "repository_id": 1475321133,
+                "head_repository_id": 1475321133,
+                "head_branch": "work/a04b-uz80as-oracle-20261201",
+                "head_sha": "ca61f98fcfdfa96dd5ba9fea7e81f57c88462b31"
+              }
+            },
+            {
+              "id": 15540014860,
+              "name": "cowgol-cpm-fresh-node-receipt",
+              "size_in_bytes": 14903,
+              "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15540014860",
+              "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15540014860/zip",
+              "expired": false,
+              "created_at": "2026-12-01T21:35:00Z",
+              "expires_at": "2027-03-01T21:08:47Z",
+              "updated_at": "2026-12-01T21:35:00Z",
+              "digest": "sha256:8394e501891e0f9655ffde8f767f5793e2bc7d8aaad3ada7f56f710985ae7284",
+              "workflow_run": {
+                "id": 46745587017,
+                "repository_id": 1475321133,
+                "head_repository_id": 1475321133,
+                "head_branch": "work/a04b-uz80as-oracle-20261201",
+                "head_sha": "ca61f98fcfdfa96dd5ba9fea7e81f57c88462b31"
+              }
+            },
+            {
+              "id": 15539859999,
+              "name": "cowgol-cpm-native-references",
+              "size_in_bytes": 15138,
+              "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15539859999",
+              "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15539859999/zip",
+              "expired": false,
+              "created_at": "2026-12-01T21:34:59Z",
+              "expires_at": "2027-03-01T21:08:47Z",
+              "updated_at": "2026-12-01T21:34:59Z",
+              "digest": "sha256:bb219bdba2f471e2c6f1b9bbb4548ea682bac3a11f54e5bbfc6d1144e829b33e",
+              "workflow_run": {
+                "id": 46745587017,
+                "repository_id": 1475321133,
+                "head_repository_id": 1475321133,
+                "head_branch": "work/a04b-uz80as-oracle-20261201",
+                "head_sha": "ca61f98fcfdfa96dd5ba9fea7e81f57c88462b31"
+              }
+            }
+          ]
+        },
+        "isError": false
+      }
+    }
+  ]
+}

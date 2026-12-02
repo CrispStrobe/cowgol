@@ -1,0 +1,20 @@
+{
+  "published_commit": "72085d6932c8375313a0934de44d95ba59a290eb",
+  "remote_parts": [
+    {
+      "part": "hosted-d9ef558b-complete.tar.gz.part01",
+      "bytes": 7500000,
+      "sha256": "5c54970b42ecb3f85809c42ffb4c4e020d51dc240aac1ecb4884b87e0293e624",
+      "remote_matches": true
+    },
+    {
+      "part": "hosted-d9ef558b-complete.tar.gz.part02",
+      "bytes": 7785135,
+      "sha256": "aa7a8360a3dc95b4fa070237f3bde66b0c3dee6b1ca4534999dc13b7dd48c69e",
+      "remote_matches": true
+    }
+  ],
+  "reconstructed_bytes": 15285135,
+  "reconstructed_sha256": "2b9affbb1e0427587116858d32330f3f1ea0ed1fc396db4a14832db374908d89",
+  "remote_readback_verified": true
+}

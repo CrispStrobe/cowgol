@@ -1,0 +1,2152 @@
+{
+  "artifactInventories": {
+    "cowgol-arduino-mega": [
+      {
+        "bytes": 1301,
+        "path": "COPYING",
+        "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+      },
+      {
+        "bytes": 833,
+        "path": "manifest.json",
+        "sha256": "46db1b6d41bf25c38ddda0769e582d1b4aef79414f620cb251ea09ac404a768a"
+      },
+      {
+        "bytes": 16561,
+        "path": "program.c",
+        "sha256": "173337eb4419fab58534fcb590650662fbf459e6a4dc7920de2daada5829ff88"
+      },
+      {
+        "bytes": 14408,
+        "path": "program.elf",
+        "sha256": "d6296e3d6647fa99bbe2e095315e9471e833e9a08817547e806a57563ab8e421"
+      },
+      {
+        "bytes": 6367,
+        "path": "program.hex",
+        "sha256": "30f36d9eb8e58f4accf70a7ecbd510771e98d18ca7a935e6339e1beddbacb0d8"
+      }
+    ],
+    "cowgol-arduino-nano": [
+      {
+        "bytes": 1301,
+        "path": "COPYING",
+        "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+      },
+      {
+        "bytes": 834,
+        "path": "manifest.json",
+        "sha256": "84c9937996ad740cb7c8467ea158ddc9e73cd19661a3a4395ce2e156cfd206b9"
+      },
+      {
+        "bytes": 20687,
+        "path": "program.c",
+        "sha256": "76d545fefda32a370fd9d3eb57fd340c1e59b89fee02136df3905fac3b91d2d9"
+      },
+      {
+        "bytes": 12328,
+        "path": "program.elf",
+        "sha256": "ad931f1002926fd7c65350183cd865c8482664e8ecf4cb309df0591dc2ae3d8e"
+      },
+      {
+        "bytes": 10192,
+        "path": "program.hex",
+        "sha256": "da2f6cec2ea41d4f75cd84f7b31916039c4fa34f0434e26843900a63c191c1a5"
+      }
+    ],
+    "cowgol-arduino-uno": [
+      {
+        "bytes": 1301,
+        "path": "COPYING",
+        "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+      },
+      {
+        "bytes": 830,
+        "path": "manifest.json",
+        "sha256": "13486a8eb41e8446613d023eb3be2fbede129d16758688d2396f1865f72a824c"
+      },
+      {
+        "bytes": 20682,
+        "path": "program.c",
+        "sha256": "94f6df9a20098a0c9c712fa6475db720317ae0a609d3c438dda3beb1f319de9d"
+      },
+      {
+        "bytes": 12328,
+        "path": "program.elf",
+        "sha256": "c5e7db5f8d4bbab27fd3adf6bb336ab784c37e0a7fb23bc181d70832b2d75777"
+      },
+      {
+        "bytes": 10192,
+        "path": "program.hex",
+        "sha256": "9cd413b5b63aa87e572df1de182d8a0aadb0a3e237a43d472077b58ff7eb3990"
+      }
+    ],
+    "cowgol-atmega168p": [
+      {
+        "bytes": 1301,
+        "path": "COPYING",
+        "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+      },
+      {
+        "bytes": 830,
+        "path": "manifest.json",
+        "sha256": "d532c845d30bbea35c9735ca402e8794d2e16f542a4350b2ef67bb007be2cc23"
+      },
+      {
+        "bytes": 18314,
+        "path": "program.c",
+        "sha256": "c68f55013f4e6dd72efeb58bd2c72ba1b262c9d12330ffd5356e3b5ba015501b"
+      },
+      {
+        "bytes": 9972,
+        "path": "program.elf",
+        "sha256": "529236fba49c1429710feb9fa107147b32e9050a65dcf656d74100df2ce7994e"
+      },
+      {
+        "bytes": 5274,
+        "path": "program.hex",
+        "sha256": "9a10462ba8eef7b08013a6a3be421001a06f4d7b391a3355b371d1700b437a9d"
+      }
+    ],
+    "cowgol-cgen-console": [
+      {
+        "bytes": 1301,
+        "path": "COPYING",
+        "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+      },
+      {
+        "bytes": 16792,
+        "path": "console",
+        "sha256": "48f34ffd22dfb8c42f39e83413da0b18bdee423681d570e3bddab98b103b9b45"
+      },
+      {
+        "bytes": 11657,
+        "path": "console.c",
+        "sha256": "ec799cb665dd510ac618b94d42c45e5f20da8d7cac5346c15f11d3612fbd5897"
+      },
+      {
+        "bytes": 692,
+        "path": "manifest.json",
+        "sha256": "68f91d8cd6688412de42c8a4e4ac939c6cc11f8ca679603ada6bbffc1f95aca1"
+      }
+    ],
+    "cowgol-cgen-host": [
+      {
+        "bytes": 1301,
+        "path": "COPYING",
+        "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+      },
+      {
+        "bytes": 16432,
+        "path": "hello",
+        "sha256": "1c626b7aad9aa2515b8a329681570b8ef10149984113f0c487dd3e5bc0dad28e"
+      },
+      {
+        "bytes": 5193,
+        "path": "hello.c",
+        "sha256": "d393575afb2284da17a888ba3a9ea1b2af1ea3e5121522fe6e3bdd7d1d138a51"
+      },
+      {
+        "bytes": 651,
+        "path": "manifest.json",
+        "sha256": "03017fee07454551745e3695b7a47a09e147f5b15afbca9cbff3fa655fd43e92"
+      }
+    ],
+    "cowgol-cpm8080": [
+      {
+        "bytes": 1301,
+        "path": "COPYING",
+        "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+      },
+      {
+        "bytes": 677,
+        "path": "manifest.json",
+        "sha256": "4fb696c4d3740579c49b101fdb110fac43ee3b1e288567c695669dad9e5c54ad"
+      },
+      {
+        "bytes": 9612,
+        "path": "program.asm",
+        "sha256": "edf613c4081e983737e0c6ca6ecaa7d262c7cf2d4fcd53d9c787c960ff5c5592"
+      },
+      {
+        "bytes": 1059,
+        "path": "program.com",
+        "sha256": "3ca112402dd509045579c47069b08c175401798b2e34de5fcf661f8056420e1a"
+      }
+    ],
+    "cowgol-cpmz80": [
+      {
+        "bytes": 1301,
+        "path": "COPYING",
+        "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+      },
+      {
+        "bytes": 673,
+        "path": "manifest.json",
+        "sha256": "c013e34c7459f598a7cd35fa5ef6b3935a270c9aede2bca12b1950420c422f9d"
+      },
+      {
+        "bytes": 7825,
+        "path": "program.asm",
+        "sha256": "76291a43df1e6c9f8d0f6534ef8d78e9d7a4554c67e6979ae8595986b11410e4"
+      },
+      {
+        "bytes": 905,
+        "path": "program.com",
+        "sha256": "62e2682d3b3d9225585eecda7370b21593d2dfcaea037a702ccc2c37d702309b"
+      }
+    ],
+    "cowgol-eater6502": [
+      {
+        "bytes": 1301,
+        "path": "COPYING",
+        "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+      },
+      {
+        "bytes": 825,
+        "path": "manifest.json",
+        "sha256": "3862d87ff52fbd5f1ce30ba068180747d874c691f7d15f6751320b6074b5f797"
+      },
+      {
+        "bytes": 9782,
+        "path": "program.asm",
+        "sha256": "5404aecae547076b6d15e8102e16a51a09915844b0c2edbd9f2858ec2e9b47f3"
+      },
+      {
+        "bytes": 32768,
+        "path": "program.bin",
+        "sha256": "77c115f2841884f6d1c83291f560f4e86687e25542eaa6a2136946320f5646a2"
+      },
+      {
+        "bytes": 2010,
+        "path": "program.labels",
+        "sha256": "a6ffaa9931f90684378090351a7248f03a0651d3aa396f2a9cbb91637ad5f58b"
+      }
+    ],
+    "cowgol-esp32": [
+      {
+        "bytes": 1301,
+        "path": "COPYING",
+        "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+      },
+      {
+        "bytes": 2419,
+        "path": "board.json",
+        "sha256": "d4ff29a59e07b45414ef8e616ebb4c47901a0f9d92ad2f7edbfc66ffd2ab8659"
+      },
+      {
+        "bytes": 164778,
+        "path": "firmware.zip",
+        "sha256": "d47b459f4316bd3e152d3bfa96177ac35bebdadca687394dd5640d08b8cfcf18"
+      },
+      {
+        "bytes": 1111,
+        "path": "manifest.json",
+        "sha256": "0b58fbe25f42a973c87688e803da5b3ec414c71fbe9a20334ae51d65225da907"
+      },
+      {
+        "bytes": 18780,
+        "path": "program.c",
+        "sha256": "a51243c7a1d473683329e8656ffcf10c66dcf7bedb06a8d23b2cc7705a7981d0"
+      },
+      {
+        "bytes": 6052748,
+        "path": "program.elf",
+        "sha256": "bc174d2c05ad15a88201b42b0b5397d0b946990aac9d7471980b715b41b7877e"
+      },
+      {
+        "bytes": 12192,
+        "path": "project.zip",
+        "sha256": "764616b12686f9b5dc24c55b3ca4d3876f060a0889c1016c71779b0628bdf1ce"
+      }
+    ],
+    "cowgol-esp32-c3": [
+      {
+        "bytes": 1301,
+        "path": "COPYING",
+        "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+      },
+      {
+        "bytes": 2193,
+        "path": "board.json",
+        "sha256": "6360787e4b414272ab7350629a79bc42f4e470a0017b504571878599faef28cc"
+      },
+      {
+        "bytes": 163583,
+        "path": "firmware.zip",
+        "sha256": "c94cb24c88772c342092d5ca9170f00b9750c45a42965ad7aca667f188ef5274"
+      },
+      {
+        "bytes": 1120,
+        "path": "manifest.json",
+        "sha256": "66a61881c6435bf30dd1ba023c2f24631988ce3d1074ecdfa44e9fd26c78774b"
+      },
+      {
+        "bytes": 18780,
+        "path": "program.c",
+        "sha256": "a51243c7a1d473683329e8656ffcf10c66dcf7bedb06a8d23b2cc7705a7981d0"
+      },
+      {
+        "bytes": 6079688,
+        "path": "program.elf",
+        "sha256": "b85e8fb05cf60bf7ef25738936b1d486fe48dfd1fa51ace59e30b0520e942a08"
+      },
+      {
+        "bytes": 12060,
+        "path": "project.zip",
+        "sha256": "7257937d8287a6202782c22a93874a474350812639aebb5d7bd5f43346128dd7"
+      }
+    ],
+    "cowgol-esp32-s3": [
+      {
+        "bytes": 1301,
+        "path": "COPYING",
+        "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+      },
+      {
+        "bytes": 2585,
+        "path": "board.json",
+        "sha256": "5ed7278855ec3945a06476ffaef0dfd88e8d2a91b9235d46fd9f0f9f4b7a40b9"
+      },
+      {
+        "bytes": 161781,
+        "path": "firmware.zip",
+        "sha256": "3ea3cff97631aa92fba11828280584faab7cde11f13e78c0a7264dd4667ea0b6"
+      },
+      {
+        "bytes": 1120,
+        "path": "manifest.json",
+        "sha256": "5fd0f6988fa1e53507412174e9cbfb1d1ca87a33d2cfcbcf5c49f00efa0a70a5"
+      },
+      {
+        "bytes": 18780,
+        "path": "program.c",
+        "sha256": "a51243c7a1d473683329e8656ffcf10c66dcf7bedb06a8d23b2cc7705a7981d0"
+      },
+      {
+        "bytes": 6605864,
+        "path": "program.elf",
+        "sha256": "3c7b5e128199e2c3c5885f51d078bbaa957ffabb61d4d01282ab3da33bc0584f"
+      },
+      {
+        "bytes": 12264,
+        "path": "project.zip",
+        "sha256": "39aa87ec5fd836e188f4500494f097ea26a7e5b175f85adf0541ca2075174d44"
+      }
+    ],
+    "cowgol-esp8266": [
+      {
+        "bytes": 1301,
+        "path": "COPYING",
+        "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+      },
+      {
+        "bytes": 1600,
+        "path": "board.json",
+        "sha256": "e10fa1faaa38e9fa2dde714a94bdad6b4e14ec9546a2a8a2f4987bb3bf2d306f"
+      },
+      {
+        "bytes": 201447,
+        "path": "firmware.zip",
+        "sha256": "723deecea7f1b0a032eaa2fcad3238446e077458039235eb469e7fecbdfd18a3"
+      },
+      {
+        "bytes": 1117,
+        "path": "manifest.json",
+        "sha256": "7f391ef1c92a38040197cb774933149610bf93c703a2b8bcd3e75f9490c08491"
+      },
+      {
+        "bytes": 18779,
+        "path": "program.c",
+        "sha256": "5e58f75f1714c9628dfaaa4c3db65583050020d2912ce11c70192f3ea7ee3b98"
+      },
+      {
+        "bytes": 1133280,
+        "path": "program.elf",
+        "sha256": "b43e46e5c5c8503edf5eb735470a3e1089cbf225c96e10f93d007a14542eb0bc"
+      },
+      {
+        "bytes": 11963,
+        "path": "project.zip",
+        "sha256": "dffbdff9c84a12c3ad822f15fca75b5e7bb3eb50e3132ac0c6cfc6c409a053a0"
+      }
+    ],
+    "cowgol-microbit-v2": [
+      {
+        "bytes": 1301,
+        "path": "COPYING",
+        "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+      },
+      {
+        "bytes": 1548,
+        "path": "board.json",
+        "sha256": "cdd7d48437edf6d4fef85a97c99961e5ed9f7be8b2e75d49250683c2d64f9fbc"
+      },
+      {
+        "bytes": 5815,
+        "path": "firmware.zip",
+        "sha256": "23cc7caafa24a362c946bc8de44eaf7297e473e1bec16b298684270b81bc626d"
+      },
+      {
+        "bytes": 1126,
+        "path": "manifest.json",
+        "sha256": "685f626458cdfa021c6d5c6c17ff781b00821d059cd965ccc60cff50296f27e0"
+      },
+      {
+        "bytes": 18779,
+        "path": "program.c",
+        "sha256": "98d49cd7349c83b5bebc953a2275cc2c5baa73817c8f303c0fd611431e2fa7a8"
+      },
+      {
+        "bytes": 156564,
+        "path": "program.elf",
+        "sha256": "7ae4ac5ed711e16d51e3399dee556522c02a1f779ab70e9d06e2a85bba958c62"
+      },
+      {
+        "bytes": 11940,
+        "path": "project.zip",
+        "sha256": "af7b0d212b2414946164cdb577a81614edfdfd58390f9f4bdc50d83151787115"
+      }
+    ],
+    "cowgol-msdos": [
+      {
+        "bytes": 1301,
+        "path": "COPYING",
+        "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+      },
+      {
+        "bytes": 671,
+        "path": "manifest.json",
+        "sha256": "e7d7cdf4c740eb9b317c50d0152b90b8519a9599b0035ec8399b2c39cf64d6e5"
+      },
+      {
+        "bytes": 8603,
+        "path": "program.asm",
+        "sha256": "02ef2cfc53672261c188ead46fe77124094c5391ca2e149e6fde4b646b60017f"
+      },
+      {
+        "bytes": 1569,
+        "path": "program.exe",
+        "sha256": "1fbf90ad9deb2e4e50b5a86e613c7b7326e24c2efec1831a0d68995968ef2f68"
+      }
+    ],
+    "cowgol-pybadge": [
+      {
+        "bytes": 1301,
+        "path": "COPYING",
+        "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+      },
+      {
+        "bytes": 1841,
+        "path": "board.json",
+        "sha256": "a14e86c46278e318b3aff46a983c0a697027a0d970849187f55aa90e508aeb1b"
+      },
+      {
+        "bytes": 10603,
+        "path": "firmware.zip",
+        "sha256": "7fdab1a2837ef469a5b2c0ab174390e711fe3883999e2eab0f4bc68ed67fa870"
+      },
+      {
+        "bytes": 1114,
+        "path": "manifest.json",
+        "sha256": "1dfa61a11aae72cabec3710b84232b677992e72d39772f4cbe78777aba12b01d"
+      },
+      {
+        "bytes": 18779,
+        "path": "program.c",
+        "sha256": "98d49cd7349c83b5bebc953a2275cc2c5baa73817c8f303c0fd611431e2fa7a8"
+      },
+      {
+        "bytes": 87492,
+        "path": "program.elf",
+        "sha256": "465f6fddec2a0e6607d65473b7fcefd6469f6a537dd527df71c07f937689ac3c"
+      },
+      {
+        "bytes": 12123,
+        "path": "project.zip",
+        "sha256": "8b09381dd496c859deec845cd655fd80cb1be8c28781210a60a27a22ef8e2cbe"
+      }
+    ],
+    "cowgol-riscv32": [
+      {
+        "bytes": 1301,
+        "path": "COPYING",
+        "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+      },
+      {
+        "bytes": 1068,
+        "path": "LICENSE.startup",
+        "sha256": "e53c4e17a0971ca6cac5010a19876b77a896e3ce172b1f61d934dfd14c595d6d"
+      },
+      {
+        "bytes": 1160,
+        "path": "console.ld",
+        "sha256": "f6bf853336ee0d919ac5ed5462dd2fa9566fb0a341c0c2a1cf86a9ae2b9e5a81"
+      },
+      {
+        "bytes": 1405,
+        "path": "manifest.json",
+        "sha256": "deca9723da3ea75424632528c7e2a487c0de4c346c5ecdfc2a31a53e604c0084"
+      },
+      {
+        "bytes": 864,
+        "path": "program.bin",
+        "sha256": "c45a1c69cbe82a341b95d0e3e2920f4b54ec0fb15400f36820fab4219aaf8197"
+      },
+      {
+        "bytes": 19196,
+        "path": "program.c",
+        "sha256": "00ae3e52fc2ffa25a65ebfd95d569134ca8f8b065d87907b7e7c4ff6fdd4e616"
+      },
+      {
+        "bytes": 6608,
+        "path": "program.elf",
+        "sha256": "c416448002612f4905f7986becd3f6ae59f464703ce7c891cdab1dce81cb8224"
+      },
+      {
+        "bytes": 1556,
+        "path": "program.image.json",
+        "sha256": "740ae1db8ecc92902c4044ff708430fc1bf8a97c1f160eb0da1b6e9014f55132"
+      },
+      {
+        "bytes": 801,
+        "path": "start.S",
+        "sha256": "93b83d029c6b892e382278ca66f14f8c69f48e971d8d45621cecb354bb1fa82d"
+      }
+    ],
+    "cowgol-rp2040-sram": [
+      {
+        "bytes": 1301,
+        "path": "COPYING",
+        "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+      },
+      {
+        "bytes": 1268,
+        "path": "manifest.json",
+        "sha256": "652a1af0ebb30de242b08f77eee9926d83c53a31d231cd92f1ce7d95201fa29b"
+      },
+      {
+        "bytes": 1720,
+        "path": "program.bin",
+        "sha256": "e9fa05568165ae51b84081c2c41ddfae556a4228e8f4589ef09471208f8521ba"
+      },
+      {
+        "bytes": 23684,
+        "path": "program.c",
+        "sha256": "053dfd4ee291f0a9fc4af3f113a67b3b5fa5454dbbebac14c113a10501e67da2"
+      },
+      {
+        "bytes": 9548,
+        "path": "program.elf",
+        "sha256": "8dbcfd2c61cefba52a85ea59abb3c210fb2b6c537cae1cc1cf11dfdc6cc92949"
+      },
+      {
+        "bytes": 2907,
+        "path": "program.image.json",
+        "sha256": "b21c1440dbf0312478ed511469f7490b01516a732d277216c73c6eb2c56fc055"
+      },
+      {
+        "bytes": 1101,
+        "path": "sram.ld",
+        "sha256": "51e04b22905d15f900eef58fe4775751c903d7188a1832d100332559653d8c3b"
+      },
+      {
+        "bytes": 1181,
+        "path": "start.S",
+        "sha256": "47a202cc2d23178bf0681fbaa950339a030227f416471c06a4fd5e5f1b408d2b"
+      }
+    ],
+    "cowgol-stc89c52rc": [
+      {
+        "bytes": 1301,
+        "path": "COPYING",
+        "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+      },
+      {
+        "bytes": 1423,
+        "path": "board.json",
+        "sha256": "39b15e26ef2a0898ac598f87e354f7291f077465744ecdf6466527642e49aa86"
+      },
+      {
+        "bytes": 1114,
+        "path": "manifest.json",
+        "sha256": "6282db9ebed805cca11e26071aeda93724b66115d5fa33f8e16d2f2fd4cf55ec"
+      },
+      {
+        "bytes": 10719,
+        "path": "program.c",
+        "sha256": "f5060915ed71c7b535e4b40da3e61a8ef21a9ef2d842ad9e26ff38671ffcef11"
+      },
+      {
+        "bytes": 9034,
+        "path": "program.ihx",
+        "sha256": "c3865315df90cec9a4d1ec96b00428ad9f5936084b5b17370f0c877294e7b3bd"
+      },
+      {
+        "bytes": 25088,
+        "path": "program.map",
+        "sha256": "cc2836130db98b5e9437bbf48d1709b14241bb6d29c3334e48d370e52a006462"
+      },
+      {
+        "bytes": 1206,
+        "path": "program.mem",
+        "sha256": "a8c1108c696e10e565658623ceee65677f26dd96de4d30bc2df155539bce7327"
+      }
+    ],
+    "cowgol-stm32": [
+      {
+        "bytes": 1301,
+        "path": "COPYING",
+        "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+      },
+      {
+        "bytes": 1870,
+        "path": "board.json",
+        "sha256": "95536063199a18ecfb2c6ad1670d960eedab89ec0b498cbbe75831e41fbc9892"
+      },
+      {
+        "bytes": 12798,
+        "path": "firmware.zip",
+        "sha256": "2a71777da26d07d6f795671c18485ce7b80392011b4c3d7d7e6caef1eb6fa70d"
+      },
+      {
+        "bytes": 1108,
+        "path": "manifest.json",
+        "sha256": "197fc12225a74be850243fcfdd23d3c44bc4b6b27edcf6f1d96fad7cacee6a3e"
+      },
+      {
+        "bytes": 18779,
+        "path": "program.c",
+        "sha256": "fa59bdd7e7b5199b57279747a180807e592d8c397d9d313eaf44e7360645c32e"
+      },
+      {
+        "bytes": 39960,
+        "path": "program.elf",
+        "sha256": "ddc6ba813bd7a5b427a8adcc1ba2581714bdf2ecdfbe37fe77072e0ec1e94a2f"
+      },
+      {
+        "bytes": 12139,
+        "path": "project.zip",
+        "sha256": "effd5106ed0ecd73ea9b097fe560be4905372a456c91e3077f8c2fcd263d2ca7"
+      }
+    ],
+    "cowgol-wasm-compiler-tools": [
+      {
+        "bytes": 1301,
+        "path": "COPYING",
+        "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+      },
+      {
+        "bytes": 60806,
+        "path": "cowbe.mjs",
+        "sha256": "dde3e633dd518fd1d8632709c23e29ee76bcfacb344c211583cc608c3631d115"
+      },
+      {
+        "bytes": 97878,
+        "path": "cowbe.wasm",
+        "sha256": "ca841b4309fe34dea6e439c3e78cc2fa23f67db279742975d5f244dfa5c97070"
+      },
+      {
+        "bytes": 60806,
+        "path": "cowfe.mjs",
+        "sha256": "804c60e78e28350963bce666b7e065db01089d3d99f5f58441745e71df01dc06"
+      },
+      {
+        "bytes": 131580,
+        "path": "cowfe.wasm",
+        "sha256": "28dbdbf4542592197851442f9a0d6fd11c894e35d62f22025f2f4a298b26b18b"
+      },
+      {
+        "bytes": 11954,
+        "path": "cowgol.mjs",
+        "sha256": "a5de1da6ea76c069b8eb716c8caa58c4ee8a2d0000eb39f4265ec8205933fdc4"
+      },
+      {
+        "bytes": 60810,
+        "path": "cowlink.mjs",
+        "sha256": "f82155cadd05c0f3cc4d21783b1cf138e20ce97bbafa18ab8918696480a32fc1"
+      },
+      {
+        "bytes": 32597,
+        "path": "cowlink.wasm",
+        "sha256": "5349de047afcd9ed68073d206b7a6a4ff2b8976b7d69b495f774999eb6a8f024"
+      },
+      {
+        "bytes": 1554,
+        "path": "manifest.json",
+        "sha256": "64d6eb78fff131302c41cbca78f572584addcb52d9c21f53b540829cfc3ae09e"
+      },
+      {
+        "bytes": 30956,
+        "path": "runtime.json",
+        "sha256": "7ba3062453f73635dc5485e863d3fbafb19de4eed6103756d6527daaac5b0564"
+      }
+    ],
+    "cowgol-wasm32-targets": [
+      {
+        "bytes": 1301,
+        "path": "wasm32-brickwright/COPYING",
+        "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+      },
+      {
+        "bytes": 18019,
+        "path": "wasm32-brickwright/application-host.mjs",
+        "sha256": "c7f07eee7034874f02e9b2facb1a7f3ed8241045da5dda3514e0ab57d4e7178f"
+      },
+      {
+        "bytes": 9442,
+        "path": "wasm32-brickwright/application-worker.mjs",
+        "sha256": "d4f5cb52f064fdad8f2d8a3efdbbeb7ed9771e9cc9a3ad7972847fcd2153caa4"
+      },
+      {
+        "bytes": 868,
+        "path": "wasm32-brickwright/manifest.json",
+        "sha256": "6fc9dfd36f4a1d010e37a260406d547128720f4cf0b087ea1e417c4ee20db15f"
+      },
+      {
+        "bytes": 1952,
+        "path": "wasm32-brickwright/program.wasm",
+        "sha256": "995c56e3c1d17e3e540f2ee0fcbd6e2723e20a972c2e7d61a2f55e77d332a894"
+      },
+      {
+        "bytes": 1301,
+        "path": "wasm32-wasi/COPYING",
+        "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+      },
+      {
+        "bytes": 18019,
+        "path": "wasm32-wasi/application-host.mjs",
+        "sha256": "c7f07eee7034874f02e9b2facb1a7f3ed8241045da5dda3514e0ab57d4e7178f"
+      },
+      {
+        "bytes": 9442,
+        "path": "wasm32-wasi/application-worker.mjs",
+        "sha256": "d4f5cb52f064fdad8f2d8a3efdbbeb7ed9771e9cc9a3ad7972847fcd2153caa4"
+      },
+      {
+        "bytes": 849,
+        "path": "wasm32-wasi/manifest.json",
+        "sha256": "fa0691029c0b663cc3685a8c0f813f610317c5511c168805e29bae78433d397f"
+      },
+      {
+        "bytes": 2145,
+        "path": "wasm32-wasi/program.wasm",
+        "sha256": "ed68613602eae554cf6ab15aa77402a04683e23c60e1c181ccdeae11180f46cb"
+      }
+    ],
+    "zmac-diagnostic-evidence": [
+      {
+        "bytes": 80,
+        "path": "baseline/c_payload/program.asm",
+        "sha256": "71abd0117a7fd692b34221757121ca7a470177e7834179835efeab82c363a8f8"
+      },
+      {
+        "bytes": 601,
+        "path": "baseline/c_payload/program.lst",
+        "sha256": "93ebdc5525fbecc339165f57f2a1549200350ca3a5110ea5c729eaae322fa40c"
+      },
+      {
+        "bytes": 56,
+        "path": "baseline/disappearing_conditional_error/program.asm",
+        "sha256": "f1881b9fe41ba4406ee33491a5dd7cbc52ff250b7c073e57494b2fbd6a7f0f7b"
+      },
+      {
+        "bytes": 1,
+        "path": "baseline/disappearing_conditional_error/program.cim",
+        "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      },
+      {
+        "bytes": 290,
+        "path": "baseline/disappearing_conditional_error/program.lst",
+        "sha256": "88c549fca70ac0d9d63d3e0831a1c6844dae98ae7ea4077a11771f7e31ab785a"
+      },
+      {
+        "bytes": 23,
+        "path": "baseline/endif_at_eof/program.asm",
+        "sha256": "3ec6c9c6f3d2f0dddb88e9a5c95d4c377c7691fd56adedb6ed139d24848d81f8"
+      },
+      {
+        "bytes": 1,
+        "path": "baseline/endif_at_eof/program.cim",
+        "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      },
+      {
+        "bytes": 23,
+        "path": "baseline/endif_before_instruction/program.asm",
+        "sha256": "602069213dca160abe573edc2a0439a5c3110ea1f70bfe4f4ca4623d50dda4fd"
+      },
+      {
+        "bytes": 55,
+        "path": "baseline/late_conditional_error/program.asm",
+        "sha256": "f7afb43baf5e9657f2945cb8670438944907e3e920993c9c5388f92bc074d2a6"
+      },
+      {
+        "bytes": 1,
+        "path": "baseline/late_conditional_error/program.cim",
+        "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      },
+      {
+        "bytes": 123,
+        "path": "baseline/late_conditional_error/program.lst",
+        "sha256": "2fabddf951d5eeb4ff519ff4f787eaa2813e5e744fab7078f484608f40c9e20f"
+      },
+      {
+        "bytes": 54,
+        "path": "baseline/real_phase_error/program.asm",
+        "sha256": "f16713d4e5e901d67eddaf1afff796b01239acdb33dbe66004efc9367e892c40"
+      },
+      {
+        "bytes": 471,
+        "path": "baseline/real_phase_error/program.lst",
+        "sha256": "c1b6122e8935270fc874a7915c7f0bd93001691c6dca3109b7f61aaa9947f74c"
+      },
+      {
+        "bytes": 9970,
+        "path": "baseline/tests.log",
+        "sha256": "da2d0748fa2a04bc4dc5d91e96acb83c1fd8f1db0f577faf1e83a43505422ad8"
+      },
+      {
+        "bytes": 22,
+        "path": "baseline/undeclared_symbol/program.asm",
+        "sha256": "3224f349323fad1f715844ca7146e459da5ba930b4c2f6c89e8b478e5c8adeec"
+      },
+      {
+        "bytes": 252,
+        "path": "baseline/undeclared_symbol/program.lst",
+        "sha256": "81b8f8d8091ac7f522f4ff99a9115809ec80ebb88d2e38acef752bb1bd02ba63"
+      },
+      {
+        "bytes": 59,
+        "path": "baseline/valid_forward_8080/program.asm",
+        "sha256": "25b4bb93581a4691381debff38bc9a96e9974ef68a4ea1af7279dcd2af572eb6"
+      },
+      {
+        "bytes": 8,
+        "path": "baseline/valid_forward_8080/program.cim",
+        "sha256": "8b3eb6f41bf315dc1dbcee4f19639e291b8d67b23e2b29163954472d78453815"
+      },
+      {
+        "bytes": 403,
+        "path": "baseline/valid_forward_8080/program.lst",
+        "sha256": "5866c13f3325ab04dda7323ad34ef7eace77680fb17a44a615e3259b9b4afcbd"
+      },
+      {
+        "bytes": 57,
+        "path": "baseline/valid_forward_z80/program.asm",
+        "sha256": "b1fa0a5b14db52496ab7839f7efc6e3c6d6938663465392aa3ab3aa389634798"
+      },
+      {
+        "bytes": 8,
+        "path": "baseline/valid_forward_z80/program.cim",
+        "sha256": "8b3eb6f41bf315dc1dbcee4f19639e291b8d67b23e2b29163954472d78453815"
+      },
+      {
+        "bytes": 401,
+        "path": "baseline/valid_forward_z80/program.lst",
+        "sha256": "f8a3f339e60eb198c45ccee0238cd5c61c2a5894a0d33143580c75992cf20719"
+      },
+      {
+        "bytes": 133,
+        "path": "baseline/x86_payload/program.asm",
+        "sha256": "d28464f8f2ad261992312e20022006b4aa2df5f828271aaf9870b56eabecfdcc"
+      },
+      {
+        "bytes": 875,
+        "path": "baseline/x86_payload/program.lst",
+        "sha256": "71e6584fc35de4f1195250fd30b54f868d410863b59b0cc5f1c266792bbd44ff"
+      },
+      {
+        "bytes": 400619,
+        "path": "baseline.c",
+        "sha256": "a08cfdc5032be6d26df1721f805d5d0d03075b6cae92db53c5467f2ad3bdc564"
+      },
+      {
+        "bytes": 10081,
+        "path": "baseline.h",
+        "sha256": "dc004420f52d6fcbb5bc2c3010b860324dbfd5d5144fc5ff7e0d1328da3ab114"
+      },
+      {
+        "bytes": 250000,
+        "path": "baseline.o",
+        "sha256": "a6fca2464e71464d939a5a215e34c970efa7b8be002c9161073885144289619e"
+      },
+      {
+        "bytes": 201471,
+        "path": "baseline.y",
+        "sha256": "f1aecc05856a97aa1edc6ffd135a9d8c6d02691631a5be5772acaa9e4a2bb2c6"
+      },
+      {
+        "bytes": 485,
+        "path": "build-identity.json",
+        "sha256": "d47aed7979ccc32f18e76d21d80e7a4aac9e2617125aaa7c78308c6992936bbb"
+      },
+      {
+        "bytes": 76078,
+        "path": "evidence.json",
+        "sha256": "9602284bc80b4445fdd76bc77e372ac40228aeb2451b14256ddfd93877e26089"
+      },
+      {
+        "bytes": 80,
+        "path": "first_fix/c_payload/program.asm",
+        "sha256": "71abd0117a7fd692b34221757121ca7a470177e7834179835efeab82c363a8f8"
+      },
+      {
+        "bytes": 531,
+        "path": "first_fix/c_payload/program.lst",
+        "sha256": "9010f90cd691c5eabdc89b7bc36fa1da19755b718f3756257d751ea309dd37a5"
+      },
+      {
+        "bytes": 56,
+        "path": "first_fix/disappearing_conditional_error/program.asm",
+        "sha256": "f1881b9fe41ba4406ee33491a5dd7cbc52ff250b7c073e57494b2fbd6a7f0f7b"
+      },
+      {
+        "bytes": 290,
+        "path": "first_fix/disappearing_conditional_error/program.lst",
+        "sha256": "88c549fca70ac0d9d63d3e0831a1c6844dae98ae7ea4077a11771f7e31ab785a"
+      },
+      {
+        "bytes": 23,
+        "path": "first_fix/endif_at_eof/program.asm",
+        "sha256": "3ec6c9c6f3d2f0dddb88e9a5c95d4c377c7691fd56adedb6ed139d24848d81f8"
+      },
+      {
+        "bytes": 23,
+        "path": "first_fix/endif_before_instruction/program.asm",
+        "sha256": "602069213dca160abe573edc2a0439a5c3110ea1f70bfe4f4ca4623d50dda4fd"
+      },
+      {
+        "bytes": 55,
+        "path": "first_fix/late_conditional_error/program.asm",
+        "sha256": "f7afb43baf5e9657f2945cb8670438944907e3e920993c9c5388f92bc074d2a6"
+      },
+      {
+        "bytes": 405,
+        "path": "first_fix/late_conditional_error/program.lst",
+        "sha256": "c8fe4908d1f8325a104e08882d97500e0a8d73e32fd7fad55d4bc8c20ca79601"
+      },
+      {
+        "bytes": 54,
+        "path": "first_fix/real_phase_error/program.asm",
+        "sha256": "f16713d4e5e901d67eddaf1afff796b01239acdb33dbe66004efc9367e892c40"
+      },
+      {
+        "bytes": 425,
+        "path": "first_fix/real_phase_error/program.lst",
+        "sha256": "8e620621fc647447ed532f9d763360e23a8556f34b0c418896ffd8ccebc27362"
+      },
+      {
+        "bytes": 3702,
+        "path": "first_fix/tests.log",
+        "sha256": "2dd72a23bbcfd7c149cd7b7f4adafd3762b11234e8ba70eaa6715b077996a0cc"
+      },
+      {
+        "bytes": 22,
+        "path": "first_fix/undeclared_symbol/program.asm",
+        "sha256": "3224f349323fad1f715844ca7146e459da5ba930b4c2f6c89e8b478e5c8adeec"
+      },
+      {
+        "bytes": 252,
+        "path": "first_fix/undeclared_symbol/program.lst",
+        "sha256": "81b8f8d8091ac7f522f4ff99a9115809ec80ebb88d2e38acef752bb1bd02ba63"
+      },
+      {
+        "bytes": 59,
+        "path": "first_fix/valid_forward_8080/program.asm",
+        "sha256": "25b4bb93581a4691381debff38bc9a96e9974ef68a4ea1af7279dcd2af572eb6"
+      },
+      {
+        "bytes": 8,
+        "path": "first_fix/valid_forward_8080/program.cim",
+        "sha256": "8b3eb6f41bf315dc1dbcee4f19639e291b8d67b23e2b29163954472d78453815"
+      },
+      {
+        "bytes": 403,
+        "path": "first_fix/valid_forward_8080/program.lst",
+        "sha256": "5866c13f3325ab04dda7323ad34ef7eace77680fb17a44a615e3259b9b4afcbd"
+      },
+      {
+        "bytes": 57,
+        "path": "first_fix/valid_forward_z80/program.asm",
+        "sha256": "b1fa0a5b14db52496ab7839f7efc6e3c6d6938663465392aa3ab3aa389634798"
+      },
+      {
+        "bytes": 8,
+        "path": "first_fix/valid_forward_z80/program.cim",
+        "sha256": "8b3eb6f41bf315dc1dbcee4f19639e291b8d67b23e2b29163954472d78453815"
+      },
+      {
+        "bytes": 401,
+        "path": "first_fix/valid_forward_z80/program.lst",
+        "sha256": "f8a3f339e60eb198c45ccee0238cd5c61c2a5894a0d33143580c75992cf20719"
+      },
+      {
+        "bytes": 133,
+        "path": "first_fix/x86_payload/program.asm",
+        "sha256": "d28464f8f2ad261992312e20022006b4aa2df5f828271aaf9870b56eabecfdcc"
+      },
+      {
+        "bytes": 805,
+        "path": "first_fix/x86_payload/program.lst",
+        "sha256": "dc97f93088630ab8184b1d175bfd23498ffc02022703d2bf4ffc1d7067a9f8ac"
+      },
+      {
+        "bytes": 401912,
+        "path": "first_fix.c",
+        "sha256": "f191e3d402305d3bf910aed8a3d7d3e86a0e434b850323e9ce38d87bccc38332"
+      },
+      {
+        "bytes": 10086,
+        "path": "first_fix.h",
+        "sha256": "88b42475b6630ebe012f2fca5d70b8fa095046d1ac2d8c683b0f6bcf256bc99f"
+      },
+      {
+        "bytes": 250296,
+        "path": "first_fix.o",
+        "sha256": "80ed002cd05a0c497811b61c8dc1116a90fbc50a9f84016a7dfc7cff74cc821d"
+      },
+      {
+        "bytes": 202123,
+        "path": "first_fix.y",
+        "sha256": "e161c554ef613ffed6f488ed5fe42d46f44597ddb7c50f53198799851609fed5"
+      },
+      {
+        "bytes": 80,
+        "path": "fixed/c_payload/program.asm",
+        "sha256": "71abd0117a7fd692b34221757121ca7a470177e7834179835efeab82c363a8f8"
+      },
+      {
+        "bytes": 531,
+        "path": "fixed/c_payload/program.lst",
+        "sha256": "9010f90cd691c5eabdc89b7bc36fa1da19755b718f3756257d751ea309dd37a5"
+      },
+      {
+        "bytes": 56,
+        "path": "fixed/disappearing_conditional_error/program.asm",
+        "sha256": "f1881b9fe41ba4406ee33491a5dd7cbc52ff250b7c073e57494b2fbd6a7f0f7b"
+      },
+      {
+        "bytes": 290,
+        "path": "fixed/disappearing_conditional_error/program.lst",
+        "sha256": "88c549fca70ac0d9d63d3e0831a1c6844dae98ae7ea4077a11771f7e31ab785a"
+      },
+      {
+        "bytes": 23,
+        "path": "fixed/endif_at_eof/program.asm",
+        "sha256": "3ec6c9c6f3d2f0dddb88e9a5c95d4c377c7691fd56adedb6ed139d24848d81f8"
+      },
+      {
+        "bytes": 23,
+        "path": "fixed/endif_before_instruction/program.asm",
+        "sha256": "602069213dca160abe573edc2a0439a5c3110ea1f70bfe4f4ca4623d50dda4fd"
+      },
+      {
+        "bytes": 55,
+        "path": "fixed/late_conditional_error/program.asm",
+        "sha256": "f7afb43baf5e9657f2945cb8670438944907e3e920993c9c5388f92bc074d2a6"
+      },
+      {
+        "bytes": 405,
+        "path": "fixed/late_conditional_error/program.lst",
+        "sha256": "c8fe4908d1f8325a104e08882d97500e0a8d73e32fd7fad55d4bc8c20ca79601"
+      },
+      {
+        "bytes": 54,
+        "path": "fixed/real_phase_error/program.asm",
+        "sha256": "f16713d4e5e901d67eddaf1afff796b01239acdb33dbe66004efc9367e892c40"
+      },
+      {
+        "bytes": 425,
+        "path": "fixed/real_phase_error/program.lst",
+        "sha256": "8e620621fc647447ed532f9d763360e23a8556f34b0c418896ffd8ccebc27362"
+      },
+      {
+        "bytes": 1914,
+        "path": "fixed/tests.log",
+        "sha256": "6d53ddb9fdb1a376153df92e50e93ecdede2bf24af87fd6957fc020faabdb58d"
+      },
+      {
+        "bytes": 22,
+        "path": "fixed/undeclared_symbol/program.asm",
+        "sha256": "3224f349323fad1f715844ca7146e459da5ba930b4c2f6c89e8b478e5c8adeec"
+      },
+      {
+        "bytes": 252,
+        "path": "fixed/undeclared_symbol/program.lst",
+        "sha256": "81b8f8d8091ac7f522f4ff99a9115809ec80ebb88d2e38acef752bb1bd02ba63"
+      },
+      {
+        "bytes": 59,
+        "path": "fixed/valid_forward_8080/program.asm",
+        "sha256": "25b4bb93581a4691381debff38bc9a96e9974ef68a4ea1af7279dcd2af572eb6"
+      },
+      {
+        "bytes": 8,
+        "path": "fixed/valid_forward_8080/program.cim",
+        "sha256": "8b3eb6f41bf315dc1dbcee4f19639e291b8d67b23e2b29163954472d78453815"
+      },
+      {
+        "bytes": 403,
+        "path": "fixed/valid_forward_8080/program.lst",
+        "sha256": "5866c13f3325ab04dda7323ad34ef7eace77680fb17a44a615e3259b9b4afcbd"
+      },
+      {
+        "bytes": 57,
+        "path": "fixed/valid_forward_z80/program.asm",
+        "sha256": "b1fa0a5b14db52496ab7839f7efc6e3c6d6938663465392aa3ab3aa389634798"
+      },
+      {
+        "bytes": 8,
+        "path": "fixed/valid_forward_z80/program.cim",
+        "sha256": "8b3eb6f41bf315dc1dbcee4f19639e291b8d67b23e2b29163954472d78453815"
+      },
+      {
+        "bytes": 401,
+        "path": "fixed/valid_forward_z80/program.lst",
+        "sha256": "f8a3f339e60eb198c45ccee0238cd5c61c2a5894a0d33143580c75992cf20719"
+      },
+      {
+        "bytes": 133,
+        "path": "fixed/x86_payload/program.asm",
+        "sha256": "d28464f8f2ad261992312e20022006b4aa2df5f828271aaf9870b56eabecfdcc"
+      },
+      {
+        "bytes": 805,
+        "path": "fixed/x86_payload/program.lst",
+        "sha256": "dc97f93088630ab8184b1d175bfd23498ffc02022703d2bf4ffc1d7067a9f8ac"
+      },
+      {
+        "bytes": 399416,
+        "path": "fixed.c",
+        "sha256": "f9dbb6150beb5fda89c12060f13b9a9960975f4aab81088345b07fedcf4eb101"
+      },
+      {
+        "bytes": 10066,
+        "path": "fixed.h",
+        "sha256": "ea8e0478ec5289e91f60d63ea0f74b934c43a41436b1932a457c6c23b5240795"
+      },
+      {
+        "bytes": 250296,
+        "path": "fixed.o",
+        "sha256": "d4af063aecef304c4a88ddb04c2c400b0a280de7d9e237033e940eeaa940b9ea"
+      },
+      {
+        "bytes": 202191,
+        "path": "fixed.y",
+        "sha256": "92886808c28c65b5cc216968eb09c6e73d760af723d633cabbd8fa2e48195cd1"
+      },
+      {
+        "bytes": 3976,
+        "path": "mio.o",
+        "sha256": "9f0417a19e2c240fcf1691cfc0839597928f1c65ee985421456177a84c98607d"
+      },
+      {
+        "bytes": 62336,
+        "path": "zi80dis.o",
+        "sha256": "a570856a012324e3d710218ca484aaa69b098d1287b9f9f03c5a87e38ee5bcc8"
+      },
+      {
+        "bytes": 215384,
+        "path": "zmac-baseline",
+        "sha256": "0c8625bf715268b8e27962c85b8f656944e3e2c1de61b2ebcc0722e84681a756"
+      },
+      {
+        "bytes": 215384,
+        "path": "zmac-first_fix",
+        "sha256": "66bc79aedb037e2a00b753cea2c187e9f1b122718c45f5d9684abccf1ff41cd9"
+      },
+      {
+        "bytes": 215384,
+        "path": "zmac-fixed",
+        "sha256": "a6ec396e4c8907e5a8c2126a8b3193789cfa5d36118e126b5798a75e80ca92ec"
+      }
+    ]
+  },
+  "artifacts": "/workspace/scratch/db5caeea6951/a03-audit/final/extracted",
+  "catalogTargetsPassed": 23,
+  "checks": [
+    {
+      "check": "catalog-target",
+      "result": {
+        "artifact": "cowgol-cgen-host",
+        "catalogFiles": 3,
+        "catalogVerifier": "Verified cgen-host: 3 catalog files at f5cdca4c00daa9028aafd9261351d784ab1aba06",
+        "manifest": {
+          "bytes": 651,
+          "sha256": "03017fee07454551745e3695b7a47a09e147f5b15afbca9cbff3fa655fd43e92"
+        },
+        "sourceCommit": "f5cdca4c00daa9028aafd9261351d784ab1aba06",
+        "target": "cgen-host"
+      },
+      "status": "passed",
+      "target": "cgen-host"
+    },
+    {
+      "check": "catalog-target",
+      "result": {
+        "artifact": "cowgol-cgen-console",
+        "catalogFiles": 3,
+        "catalogVerifier": "Verified cgen-console: 3 catalog files at f5cdca4c00daa9028aafd9261351d784ab1aba06",
+        "manifest": {
+          "bytes": 692,
+          "sha256": "68f91d8cd6688412de42c8a4e4ac939c6cc11f8ca679603ada6bbffc1f95aca1"
+        },
+        "sourceCommit": "f5cdca4c00daa9028aafd9261351d784ab1aba06",
+        "target": "cgen-console"
+      },
+      "status": "passed",
+      "target": "cgen-console"
+    },
+    {
+      "check": "catalog-target",
+      "result": {
+        "artifact": "cowgol-arduino-uno",
+        "catalogFiles": 4,
+        "catalogVerifier": "Verified arduino-uno: 4 catalog files at f5cdca4c00daa9028aafd9261351d784ab1aba06",
+        "manifest": {
+          "bytes": 830,
+          "sha256": "13486a8eb41e8446613d023eb3be2fbede129d16758688d2396f1865f72a824c"
+        },
+        "sourceCommit": "f5cdca4c00daa9028aafd9261351d784ab1aba06",
+        "target": "arduino-uno"
+      },
+      "status": "passed",
+      "target": "arduino-uno"
+    },
+    {
+      "check": "catalog-target",
+      "result": {
+        "artifact": "cowgol-arduino-nano",
+        "catalogFiles": 4,
+        "catalogVerifier": "Verified arduino-nano: 4 catalog files at f5cdca4c00daa9028aafd9261351d784ab1aba06",
+        "manifest": {
+          "bytes": 834,
+          "sha256": "84c9937996ad740cb7c8467ea158ddc9e73cd19661a3a4395ce2e156cfd206b9"
+        },
+        "sourceCommit": "f5cdca4c00daa9028aafd9261351d784ab1aba06",
+        "target": "arduino-nano"
+      },
+      "status": "passed",
+      "target": "arduino-nano"
+    },
+    {
+      "check": "catalog-target",
+      "result": {
+        "artifact": "cowgol-atmega168p",
+        "catalogFiles": 4,
+        "catalogVerifier": "Verified atmega168p: 4 catalog files at f5cdca4c00daa9028aafd9261351d784ab1aba06",
+        "manifest": {
+          "bytes": 830,
+          "sha256": "d532c845d30bbea35c9735ca402e8794d2e16f542a4350b2ef67bb007be2cc23"
+        },
+        "sourceCommit": "f5cdca4c00daa9028aafd9261351d784ab1aba06",
+        "target": "atmega168p"
+      },
+      "status": "passed",
+      "target": "atmega168p"
+    },
+    {
+      "check": "catalog-target",
+      "result": {
+        "artifact": "cowgol-eater6502",
+        "catalogFiles": 4,
+        "catalogVerifier": "Verified eater6502: 4 catalog files at f5cdca4c00daa9028aafd9261351d784ab1aba06",
+        "manifest": {
+          "bytes": 825,
+          "sha256": "3862d87ff52fbd5f1ce30ba068180747d874c691f7d15f6751320b6074b5f797"
+        },
+        "sourceCommit": "f5cdca4c00daa9028aafd9261351d784ab1aba06",
+        "target": "eater6502"
+      },
+      "status": "passed",
+      "target": "eater6502"
+    },
+    {
+      "check": "catalog-target",
+      "result": {
+        "artifact": "cowgol-riscv32",
+        "catalogFiles": 8,
+        "catalogVerifier": "Verified riscv32: 8 catalog files at f5cdca4c00daa9028aafd9261351d784ab1aba06",
+        "image": {
+          "architecture": "rv32imac",
+          "binaryFileBackedSegmentsExact": true,
+          "bytes": 864,
+          "elfMetadataExact": true,
+          "segments": 2,
+          "sha256": "c45a1c69cbe82a341b95d0e3e2920f4b54ec0fb15400f36820fab4219aaf8197"
+        },
+        "manifest": {
+          "bytes": 1405,
+          "sha256": "deca9723da3ea75424632528c7e2a487c0de4c346c5ecdfc2a31a53e604c0084"
+        },
+        "sourceCommit": "f5cdca4c00daa9028aafd9261351d784ab1aba06",
+        "target": "riscv32"
+      },
+      "status": "passed",
+      "target": "riscv32"
+    },
+    {
+      "check": "catalog-target",
+      "result": {
+        "artifact": "cowgol-wasm32-targets",
+        "catalogFiles": 4,
+        "catalogVerifier": "Verified wasm32-wasi: 4 catalog files at f5cdca4c00daa9028aafd9261351d784ab1aba06",
+        "manifest": {
+          "bytes": 849,
+          "sha256": "fa0691029c0b663cc3685a8c0f813f610317c5511c168805e29bae78433d397f"
+        },
+        "sourceCommit": "f5cdca4c00daa9028aafd9261351d784ab1aba06",
+        "target": "wasm32-wasi",
+        "wasmHeaders": 1
+      },
+      "status": "passed",
+      "target": "wasm32-wasi"
+    },
+    {
+      "check": "catalog-target",
+      "result": {
+        "artifact": "cowgol-wasm32-targets",
+        "catalogFiles": 4,
+        "catalogVerifier": "Verified wasm32-brickwright: 4 catalog files at f5cdca4c00daa9028aafd9261351d784ab1aba06",
+        "manifest": {
+          "bytes": 868,
+          "sha256": "6fc9dfd36f4a1d010e37a260406d547128720f4cf0b087ea1e417c4ee20db15f"
+        },
+        "sourceCommit": "f5cdca4c00daa9028aafd9261351d784ab1aba06",
+        "target": "wasm32-brickwright",
+        "wasmHeaders": 1
+      },
+      "status": "passed",
+      "target": "wasm32-brickwright"
+    },
+    {
+      "check": "catalog-target",
+      "result": {
+        "artifact": "cowgol-wasm-compiler-tools",
+        "catalogFiles": 9,
+        "catalogVerifier": "Verified wasm-tools: 9 catalog files at f5cdca4c00daa9028aafd9261351d784ab1aba06",
+        "manifest": {
+          "bytes": 1554,
+          "sha256": "64d6eb78fff131302c41cbca78f572584addcb52d9c21f53b540829cfc3ae09e"
+        },
+        "runtimeHeaders": 15,
+        "sourceCommit": "f5cdca4c00daa9028aafd9261351d784ab1aba06",
+        "target": "wasm-tools",
+        "wasmHeaders": 3
+      },
+      "status": "passed",
+      "target": "wasm-tools"
+    },
+    {
+      "check": "catalog-target",
+      "result": {
+        "artifact": "cowgol-arduino-mega",
+        "catalogFiles": 4,
+        "catalogVerifier": "Verified arduino-mega: 4 catalog files at f5cdca4c00daa9028aafd9261351d784ab1aba06",
+        "manifest": {
+          "bytes": 833,
+          "sha256": "46db1b6d41bf25c38ddda0769e582d1b4aef79414f620cb251ea09ac404a768a"
+        },
+        "sourceCommit": "f5cdca4c00daa9028aafd9261351d784ab1aba06",
+        "target": "arduino-mega"
+      },
+      "status": "passed",
+      "target": "arduino-mega"
+    },
+    {
+      "check": "catalog-target",
+      "result": {
+        "artifact": "cowgol-cpm8080",
+        "catalogFiles": 3,
+        "catalogVerifier": "Verified cpm8080: 3 catalog files at f5cdca4c00daa9028aafd9261351d784ab1aba06",
+        "manifest": {
+          "bytes": 677,
+          "sha256": "4fb696c4d3740579c49b101fdb110fac43ee3b1e288567c695669dad9e5c54ad"
+        },
+        "sourceCommit": "f5cdca4c00daa9028aafd9261351d784ab1aba06",
+        "target": "cpm8080"
+      },
+      "status": "passed",
+      "target": "cpm8080"
+    },
+    {
+      "check": "catalog-target",
+      "result": {
+        "artifact": "cowgol-cpmz80",
+        "catalogFiles": 3,
+        "catalogVerifier": "Verified cpmz80: 3 catalog files at f5cdca4c00daa9028aafd9261351d784ab1aba06",
+        "manifest": {
+          "bytes": 673,
+          "sha256": "c013e34c7459f598a7cd35fa5ef6b3935a270c9aede2bca12b1950420c422f9d"
+        },
+        "sourceCommit": "f5cdca4c00daa9028aafd9261351d784ab1aba06",
+        "target": "cpmz80"
+      },
+      "status": "passed",
+      "target": "cpmz80"
+    },
+    {
+      "check": "catalog-target",
+      "result": {
+        "artifact": "cowgol-msdos",
+        "catalogFiles": 3,
+        "catalogVerifier": "Verified msdos: 3 catalog files at f5cdca4c00daa9028aafd9261351d784ab1aba06",
+        "manifest": {
+          "bytes": 671,
+          "sha256": "e7d7cdf4c740eb9b317c50d0152b90b8519a9599b0035ec8399b2c39cf64d6e5"
+        },
+        "sourceCommit": "f5cdca4c00daa9028aafd9261351d784ab1aba06",
+        "target": "msdos"
+      },
+      "status": "passed",
+      "target": "msdos"
+    },
+    {
+      "check": "catalog-target",
+      "result": {
+        "artifact": "cowgol-rp2040-sram",
+        "catalogFiles": 7,
+        "catalogVerifier": "Verified rp2040-sram: 7 catalog files at f5cdca4c00daa9028aafd9261351d784ab1aba06",
+        "image": {
+          "architecture": "armv6-m",
+          "binaryFileBackedSegmentsExact": true,
+          "bytes": 1720,
+          "elfMetadataExact": true,
+          "segments": 2,
+          "sha256": "e9fa05568165ae51b84081c2c41ddfae556a4228e8f4589ef09471208f8521ba"
+        },
+        "manifest": {
+          "bytes": 1268,
+          "sha256": "652a1af0ebb30de242b08f77eee9926d83c53a31d231cd92f1ce7d95201fa29b"
+        },
+        "sourceCommit": "f5cdca4c00daa9028aafd9261351d784ab1aba06",
+        "target": "rp2040-sram"
+      },
+      "status": "passed",
+      "target": "rp2040-sram"
+    },
+    {
+      "check": "catalog-target",
+      "result": {
+        "artifact": "cowgol-microbit-v2",
+        "catalogFiles": 6,
+        "catalogVerifier": "Verified microbit-v2: 6 catalog files at f5cdca4c00daa9028aafd9261351d784ab1aba06",
+        "embedded": {
+          "boardCatalogBound": true,
+          "copiedSourcesAndGeneratedConfigurationExact": true,
+          "elfValidated": true,
+          "firmwareMembers": 4,
+          "flashImages": [
+            {
+              "offset": 0,
+              "path": "firmware.hex",
+              "sha256": "c7c3304214a99ba9548aa3bc319c4ff12cfb124a86ba18de9186953381bf245d",
+              "size": 9685
+            }
+          ],
+          "imageCount": 1,
+          "projectMembers": 11,
+          "toolPackagesConsistent": true
+        },
+        "manifest": {
+          "bytes": 1126,
+          "sha256": "685f626458cdfa021c6d5c6c17ff781b00821d059cd965ccc60cff50296f27e0"
+        },
+        "sourceCommit": "f5cdca4c00daa9028aafd9261351d784ab1aba06",
+        "target": "microbit-v2"
+      },
+      "status": "passed",
+      "target": "microbit-v2"
+    },
+    {
+      "check": "catalog-target",
+      "result": {
+        "artifact": "cowgol-esp8266",
+        "catalogFiles": 6,
+        "catalogVerifier": "Verified esp8266: 6 catalog files at f5cdca4c00daa9028aafd9261351d784ab1aba06",
+        "embedded": {
+          "boardCatalogBound": true,
+          "copiedSourcesAndGeneratedConfigurationExact": true,
+          "elfValidated": true,
+          "firmwareMembers": 4,
+          "flashImages": [
+            {
+              "offset": 0,
+              "path": "firmware.bin",
+              "sha256": "47f90b3f2120fc4310340be5432873c638669d328247a21fb5528ef5ee42382e",
+              "size": 270672
+            }
+          ],
+          "imageCount": 1,
+          "projectMembers": 11,
+          "toolPackagesConsistent": true
+        },
+        "manifest": {
+          "bytes": 1117,
+          "sha256": "7f391ef1c92a38040197cb774933149610bf93c703a2b8bcd3e75f9490c08491"
+        },
+        "sourceCommit": "f5cdca4c00daa9028aafd9261351d784ab1aba06",
+        "target": "esp8266"
+      },
+      "status": "passed",
+      "target": "esp8266"
+    },
+    {
+      "check": "catalog-target",
+      "result": {
+        "artifact": "cowgol-stm32",
+        "catalogFiles": 6,
+        "catalogVerifier": "Verified stm32: 6 catalog files at f5cdca4c00daa9028aafd9261351d784ab1aba06",
+        "embedded": {
+          "boardCatalogBound": true,
+          "copiedSourcesAndGeneratedConfigurationExact": true,
+          "elfValidated": true,
+          "firmwareMembers": 4,
+          "flashImages": [
+            {
+              "offset": 134217728,
+              "path": "firmware.bin",
+              "sha256": "cd604dc801f9b140464675d0020b4ec4f854cfa12e0d0a2f42dd26a49a4dcfa9",
+              "size": 14796
+            }
+          ],
+          "imageCount": 1,
+          "projectMembers": 11,
+          "toolPackagesConsistent": true
+        },
+        "manifest": {
+          "bytes": 1108,
+          "sha256": "197fc12225a74be850243fcfdd23d3c44bc4b6b27edcf6f1d96fad7cacee6a3e"
+        },
+        "sourceCommit": "f5cdca4c00daa9028aafd9261351d784ab1aba06",
+        "target": "stm32"
+      },
+      "status": "passed",
+      "target": "stm32"
+    },
+    {
+      "check": "catalog-target",
+      "result": {
+        "artifact": "cowgol-pybadge",
+        "catalogFiles": 6,
+        "catalogVerifier": "Verified pybadge: 6 catalog files at f5cdca4c00daa9028aafd9261351d784ab1aba06",
+        "embedded": {
+          "boardCatalogBound": true,
+          "copiedSourcesAndGeneratedConfigurationExact": true,
+          "elfValidated": true,
+          "firmwareMembers": 4,
+          "flashImages": [
+            {
+              "offset": 16384,
+              "path": "firmware.bin",
+              "sha256": "c22f2c2882f0872440a795143cd1d59cd69a520d8630d65d31958699508dac8a",
+              "size": 12172
+            }
+          ],
+          "imageCount": 1,
+          "projectMembers": 11,
+          "toolPackagesConsistent": true
+        },
+        "manifest": {
+          "bytes": 1114,
+          "sha256": "1dfa61a11aae72cabec3710b84232b677992e72d39772f4cbe78777aba12b01d"
+        },
+        "sourceCommit": "f5cdca4c00daa9028aafd9261351d784ab1aba06",
+        "target": "pybadge"
+      },
+      "status": "passed",
+      "target": "pybadge"
+    },
+    {
+      "check": "catalog-target",
+      "result": {
+        "artifact": "cowgol-esp32",
+        "catalogFiles": 6,
+        "catalogVerifier": "Verified esp32: 6 catalog files at f5cdca4c00daa9028aafd9261351d784ab1aba06",
+        "embedded": {
+          "boardCatalogBound": true,
+          "copiedSourcesAndGeneratedConfigurationExact": true,
+          "elfValidated": true,
+          "firmwareMembers": 7,
+          "flashImages": [
+            {
+              "offset": 4096,
+              "path": "bootloader.bin",
+              "sha256": "3d234a7471f67b013686dabd4dee7c1fa915c9928463616a94bc9297acf1abf8",
+              "size": 17536
+            },
+            {
+              "offset": 32768,
+              "path": "partitions.bin",
+              "sha256": "148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1",
+              "size": 3072
+            },
+            {
+              "offset": 57344,
+              "path": "boot_app0.bin",
+              "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0",
+              "size": 8192
+            },
+            {
+              "offset": 65536,
+              "path": "firmware.bin",
+              "sha256": "4e834fbf608ba49310782c95264f6b6f84eae68f23276239cb20ba14f2223016",
+              "size": 268992
+            }
+          ],
+          "imageCount": 4,
+          "projectMembers": 11,
+          "toolPackagesConsistent": true
+        },
+        "manifest": {
+          "bytes": 1111,
+          "sha256": "0b58fbe25f42a973c87688e803da5b3ec414c71fbe9a20334ae51d65225da907"
+        },
+        "sourceCommit": "f5cdca4c00daa9028aafd9261351d784ab1aba06",
+        "target": "esp32"
+      },
+      "status": "passed",
+      "target": "esp32"
+    },
+    {
+      "check": "catalog-target",
+      "result": {
+        "artifact": "cowgol-esp32-c3",
+        "catalogFiles": 6,
+        "catalogVerifier": "Verified esp32-c3: 6 catalog files at f5cdca4c00daa9028aafd9261351d784ab1aba06",
+        "embedded": {
+          "boardCatalogBound": true,
+          "copiedSourcesAndGeneratedConfigurationExact": true,
+          "elfValidated": true,
+          "firmwareMembers": 7,
+          "flashImages": [
+            {
+              "offset": 0,
+              "path": "bootloader.bin",
+              "sha256": "30d47ab1f344cfa69f6b2f718ffa72fc7baea6db047eaabefea162db29e6821c",
+              "size": 13248
+            },
+            {
+              "offset": 32768,
+              "path": "partitions.bin",
+              "sha256": "148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1",
+              "size": 3072
+            },
+            {
+              "offset": 57344,
+              "path": "boot_app0.bin",
+              "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0",
+              "size": 8192
+            },
+            {
+              "offset": 65536,
+              "path": "firmware.bin",
+              "sha256": "6014d4f5a88d4879d0ef8af1cf482e460efc08514aded60b12f3bd2fdd9fca68",
+              "size": 272688
+            }
+          ],
+          "imageCount": 4,
+          "projectMembers": 11,
+          "toolPackagesConsistent": true
+        },
+        "manifest": {
+          "bytes": 1120,
+          "sha256": "66a61881c6435bf30dd1ba023c2f24631988ce3d1074ecdfa44e9fd26c78774b"
+        },
+        "sourceCommit": "f5cdca4c00daa9028aafd9261351d784ab1aba06",
+        "target": "esp32-c3"
+      },
+      "status": "passed",
+      "target": "esp32-c3"
+    },
+    {
+      "check": "catalog-target",
+      "result": {
+        "artifact": "cowgol-esp32-s3",
+        "catalogFiles": 6,
+        "catalogVerifier": "Verified esp32-s3: 6 catalog files at f5cdca4c00daa9028aafd9261351d784ab1aba06",
+        "embedded": {
+          "boardCatalogBound": true,
+          "copiedSourcesAndGeneratedConfigurationExact": true,
+          "elfValidated": true,
+          "firmwareMembers": 7,
+          "flashImages": [
+            {
+              "offset": 0,
+              "path": "bootloader.bin",
+              "sha256": "1776e4dd896a69d0a5c2e79957b0e2a88aa4129b1381d6478683515a1f6af343",
+              "size": 15104
+            },
+            {
+              "offset": 32768,
+              "path": "partitions.bin",
+              "sha256": "1d9cca96de0fe07ad7fc0648b9878ddecd9ce565e38b589ad20fea698ed4c80c",
+              "size": 3072
+            },
+            {
+              "offset": 57344,
+              "path": "boot_app0.bin",
+              "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0",
+              "size": 8192
+            },
+            {
+              "offset": 65536,
+              "path": "firmware.bin",
+              "sha256": "27a04ec3888747d40ca2a760a3bcc58780f735ad5d903a61290432df2357151a",
+              "size": 265216
+            }
+          ],
+          "imageCount": 4,
+          "projectMembers": 11,
+          "toolPackagesConsistent": true
+        },
+        "manifest": {
+          "bytes": 1120,
+          "sha256": "5fd0f6988fa1e53507412174e9cbfb1d1ca87a33d2cfcbcf5c49f00efa0a70a5"
+        },
+        "sourceCommit": "f5cdca4c00daa9028aafd9261351d784ab1aba06",
+        "target": "esp32-s3"
+      },
+      "status": "passed",
+      "target": "esp32-s3"
+    },
+    {
+      "check": "catalog-target",
+      "result": {
+        "artifact": "cowgol-stc89c52rc",
+        "catalogFiles": 6,
+        "catalogVerifier": "Verified stc89c52rc: 6 catalog files at f5cdca4c00daa9028aafd9261351d784ab1aba06",
+        "image": {
+          "declaredFilesVerified": 4,
+          "image": {
+            "highestAddress": 3760,
+            "loadedBytes": 3761
+          },
+          "memory": {
+            "flash": {
+              "end": 3760,
+              "limit": 8192,
+              "start": 0,
+              "used": 3761
+            },
+            "stack": {
+              "iramLimit": 256,
+              "reserved": 128,
+              "start": 59
+            },
+            "xram": {
+              "end": 197,
+              "limit": 248,
+              "start": 8,
+              "used": 190
+            }
+          }
+        },
+        "manifest": {
+          "bytes": 1114,
+          "sha256": "6282db9ebed805cca11e26071aeda93724b66115d5fa33f8e16d2f2fd4cf55ec"
+        },
+        "sourceCommit": "f5cdca4c00daa9028aafd9261351d784ab1aba06",
+        "target": "stc89c52rc"
+      },
+      "status": "passed",
+      "target": "stc89c52rc"
+    },
+    {
+      "check": "zmac-diagnostics",
+      "result": {
+        "allDeclaredFingerprintsChecked": true,
+        "buildIdentity": {
+          "compiler_checkout": "f5cdca4c00daa9028aafd9261351d784ab1aba06",
+          "compiler_tree": "940e407d40e32866ef30b3b7cca74f06232c91a4",
+          "run_attempt": "1",
+          "run_id": "46707248390",
+          "variant_compile_flags": [
+            "-O1",
+            "-Ithird_party/zmac"
+          ],
+          "versions": {
+            "bison": "bison (GNU Bison) 3.8.2",
+            "g++": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+            "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+          },
+          "workflow": ".github/workflows/brickwright-retro.yml"
+        },
+        "fixedSuiteAndRecorderBoundToSelectedSource": true,
+        "historicalSourcesBoundToGit": true,
+        "variants": {
+          "baseline": {
+            "failedTests": [
+              "test_directive_error_without_listing_keeps_exact_line_at_eof",
+              "test_error_hidden_by_final_conditional_still_fails_without_invented_evidence",
+              "test_foreign_c_payloads_have_complete_diagnostics_without_startup_phase_error",
+              "test_foreign_x86_payloads_have_complete_diagnostics",
+              "test_prior_syntax_errors_do_not_turn_forward_equates_into_phase_errors",
+              "test_syntax_error_first_exposed_on_a_later_pass_still_fails"
+            ],
+            "probes": 10,
+            "revision": "604f5a546bc8715d2cc91cd7ecd08c5547a07da4",
+            "source": {
+              "bytes": 201471,
+              "sha256": "f1aecc05856a97aa1edc6ffd135a9d8c6d02691631a5be5772acaa9e4a2bb2c6"
+            },
+            "testCount": 11,
+            "testExit": 1
+          },
+          "first_fix": {
+            "failedTests": [
+              "test_directive_error_without_listing_does_not_move_to_next_instruction",
+              "test_directive_error_without_listing_keeps_exact_line_at_eof"
+            ],
+            "probes": 10,
+            "revision": "31360587a4420b337b1da9712820861d6f2d7bf5",
+            "source": {
+              "bytes": 202123,
+              "sha256": "e161c554ef613ffed6f488ed5fe42d46f44597ddb7c50f53198799851609fed5"
+            },
+            "testCount": 11,
+            "testExit": 1
+          },
+          "fixed": {
+            "failedTests": [],
+            "probes": 10,
+            "revision": "f5cdca4c00daa9028aafd9261351d784ab1aba06",
+            "source": {
+              "bytes": 202191,
+              "sha256": "92886808c28c65b5cc216968eb09c6e73d760af723d633cabbd8fa2e48195cd1"
+            },
+            "testCount": 11,
+            "testExit": 0
+          }
+        }
+      },
+      "status": "passed"
+    }
+  ],
+  "expectedCatalogTargets": 23,
+  "expectedCheckoutMerge": "f5cdca4c00daa9028aafd9261351d784ab1aba06",
+  "expectedTree": "940e407d40e32866ef30b3b7cca74f06232c91a4",
+  "finishedAt": "2026-12-01T21:08:32.118083+00:00",
+  "head": "d9ef558b9abb77557f994a3faf4fefb52564ff0f",
+  "limits": [
+    "Transport ZIP/API digests and complete job/run coverage are verified by the separate monitor.",
+    "The expected merge/tree identities are supplied by that API monitor; this program performs no network lookup.",
+    "Catalog manifests lack execution receipts and full source-input provenance; runtime execution claims require the corresponding successful jobs/logs.",
+    "Embedded firmware is cross-compiled evidence; no physical board execution or independent SDK ELF-to-flash rebuild occurs here.",
+    "Generic and application WASM modules receive header/hash/source-wrapper checks here, not execution.",
+    "Retro native/emulator execution and CP/M producer receipts are handled by the separate default verifier."
+  ],
+  "schemaVersion": 1,
+  "scope": "expanded artifact contents only",
+  "source": "/workspace/scratch/db5caeea6951/a03-audit/source",
+  "sourceBindings": {
+    "COPYING": {
+      "bytes": 1301,
+      "gitBlob": "aa9ae505a214f0c15c3ed9ea959c4752566c0c03",
+      "resolvedPath": "COPYING",
+      "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+    },
+    "bootstrap/cowbe-cgen.bootstrap.c": {
+      "bytes": 465645,
+      "gitBlob": "71c652117c5d543bae341c0edaeddeb7a7c09712",
+      "resolvedPath": "bootstrap/cowbe-cgen.bootstrap.c",
+      "sha256": "4050d9164284019ebd3c427fa38905bb6fd900e67914e16eb364a7ef5850672e"
+    },
+    "bootstrap/cowfe-cgen.bootstrap.c": {
+      "bytes": 758359,
+      "gitBlob": "dafa4fda1810cb51ac32d1f99ea01852bd242cd0",
+      "resolvedPath": "bootstrap/cowfe-cgen.bootstrap.c",
+      "sha256": "910df1196d40718113575d05a71cc4f3627d0d4f9b078935220960f05a757da8"
+    },
+    "bootstrap/cowlink-cgen.bootstrap.c": {
+      "bytes": 167278,
+      "gitBlob": "6873136eec734b86b316c15e86ed9d2009d98d32",
+      "resolvedPath": "bootstrap/cowlink-cgen.bootstrap.c",
+      "sha256": "24b474794a26aaa2605b6426bb9661c68d5ebdc928462a8f15900770327a0332"
+    },
+    "doc/brickwright-targets.json": {
+      "bytes": 38689,
+      "gitBlob": "ea44f71e0eece956f8132f8036f7826f7a0eae67",
+      "resolvedPath": "doc/brickwright-targets.json",
+      "sha256": "ff27679406470f89b35aff3a83e6d4a6426062cf5d37048fde99e00126944d2e"
+    },
+    "examples/brickwright/arduino-mega.cow": {
+      "bytes": 367,
+      "gitBlob": "2948bf5c329909d9e64303e67a28eb5b50e1751f",
+      "resolvedPath": "examples/brickwright/arduino-mega.cow",
+      "sha256": "b56a890aa120f21eb3b0741108db05bc6fb97b5a9a991695a56df17ad033e47f"
+    },
+    "examples/brickwright/arduino-nano.cow": {
+      "bytes": 808,
+      "gitBlob": "df21ed4c5233cb00148512d1975c9685efe245a6",
+      "resolvedPath": "examples/brickwright/arduino-nano.cow",
+      "sha256": "895c83371ea839c5c7d65dae7089971791a372015e7fdb956dc61d805052a15d"
+    },
+    "examples/brickwright/arduino-uno.cow": {
+      "bytes": 791,
+      "gitBlob": "698a6f381f76dfcfca27a1091126f89e9fb64a0b",
+      "resolvedPath": "examples/brickwright/arduino-uno.cow",
+      "sha256": "f2bed80df022d91782d3ffd9fbb0c76afce1eb602100c45f6464877c90f58a48"
+    },
+    "examples/brickwright/canvas-circuit.cow": {
+      "bytes": 953,
+      "gitBlob": "9ebbcb8f66e8d01c584d4c4bc091453f63e61635",
+      "resolvedPath": "examples/brickwright/canvas-circuit.cow",
+      "sha256": "000c92bc1ae3f8fb5622a48430312fdab0b6e37a4fd19e3baae97f8e9ba25f15"
+    },
+    "examples/brickwright/embedded-console.cow": {
+      "bytes": 695,
+      "gitBlob": "9eac87af38bfe42f31769687ce46252631bdcd74",
+      "resolvedPath": "examples/brickwright/embedded-console.cow",
+      "sha256": "4d06a4ebeb9740e14750836174196e86e4df5c3ee4475a7e6016e8e04cd6b618"
+    },
+    "examples/brickwright/stc89c52rc.cow": {
+      "bytes": 593,
+      "gitBlob": "4ce2b0be1ea3aee31f1ef6c0abcf2e9ee4d97691",
+      "resolvedPath": "examples/brickwright/stc89c52rc.cow",
+      "sha256": "2546ceac2ad1a148ff27332464053bf4eed23a97e0a6894c21b64ee93af38cc5"
+    },
+    "examples/helloworld.cow": {
+      "bytes": 50,
+      "gitBlob": "b3f9d70a711418ac2997a945ae884e0117704cc2",
+      "resolvedPath": "examples/helloworld.cow",
+      "sha256": "987c7002211fe8da7d3275b8baa5902fad608053fd7d5785c13c80809f96b2ba"
+    },
+    "rt/brickwright-console.coh": {
+      "bytes": 669,
+      "gitBlob": "8b1eac6b758dd518ce5ce4a9727b3dd4582259ae",
+      "resolvedPath": "rt/brickwright-console.coh",
+      "sha256": "5b31698b5e23a0760d75e711a5ba85fd73d8766242286d3d58f7216d4cfae59e"
+    },
+    "rt/cgen-wasm/application-host.mjs": {
+      "bytes": 18019,
+      "gitBlob": "0d780c7aaed15454610c811e392540598769ebec",
+      "resolvedPath": "rt/cgen-wasm/application-host.mjs",
+      "sha256": "c7f07eee7034874f02e9b2facb1a7f3ed8241045da5dda3514e0ab57d4e7178f"
+    },
+    "rt/cgen-wasm/application-worker.mjs": {
+      "bytes": 9442,
+      "gitBlob": "ac0a843a57b8a4cc3bd7ca64addbca8dff839a60",
+      "resolvedPath": "rt/cgen-wasm/application-worker.mjs",
+      "sha256": "d4f5cb52f064fdad8f2d8a3efdbbeb7ed9771e9cc9a3ad7972847fcd2153caa4"
+    },
+    "rt/cgen-wasm/compiler-host.mjs": {
+      "bytes": 11954,
+      "gitBlob": "62a61fda502054a5e76fd6d0308ec9729eaf0cb5",
+      "resolvedPath": "rt/cgen-wasm/compiler-host.mjs",
+      "sha256": "a5de1da6ea76c069b8eb716c8caa58c4ee8a2d0000eb39f4265ec8205933fdc4"
+    },
+    "rt/cgen/argv.coh": {
+      "bytes": 492,
+      "gitBlob": "bef97e724b1706cd5f4865700866e7db5c1441d1",
+      "resolvedPath": "rt/cgen/argv.coh",
+      "sha256": "c795603408bc65da8ae0dfe6acab6760a86e02ca3fb674e02bdf7a859d4c8db4"
+    },
+    "rt/cgen/brickwright-console.h": {
+      "bytes": 1080,
+      "gitBlob": "824f05bdfb69a0d3eaba247884e4fecc6f1d5680",
+      "resolvedPath": "rt/cgen/brickwright-console.h",
+      "sha256": "1f4bab5ea244564ef0f9b57cd74c4e2002e643b2051dc55a5fd0241e37040593"
+    },
+    "rt/cgen/brickwright.coh": {
+      "bytes": 3745,
+      "gitBlob": "2d6c6883e630ceaf712b47de40fe46f2a192500d",
+      "resolvedPath": "rt/cgen/brickwright.coh",
+      "sha256": "02f35f6a5b8d9968eefd835a79ad03dc8c0db58aa0b035822449db18aad1dd95"
+    },
+    "rt/cgen/brickwright.h": {
+      "bytes": 1787,
+      "gitBlob": "02a1a87f5dfe172986f1023c78aec245c39dcc51",
+      "resolvedPath": "rt/cgen/brickwright.h",
+      "sha256": "13d50114b8576e6d9b30efc8e8faa58039f2b164577ca87eb93e27c230284726"
+    },
+    "rt/cgen/cowgol.coh": {
+      "bytes": 858,
+      "gitBlob": "cba59d932780e4de97991b68350f62b0a1af1045",
+      "resolvedPath": "rt/cgen/cowgol.coh",
+      "sha256": "b0eb53c0129a8b212ee0314c0fb098e8f80f29120ad3661257d00570c40c9425"
+    },
+    "rt/cgen/cowgol.h": {
+      "bytes": 2337,
+      "gitBlob": "09494e7044224e397d7e3a2c16025c58818a32a9",
+      "resolvedPath": "rt/cgen/cowgol.h",
+      "sha256": "eabb40181fdccbb3bb66218671b64dd5c64c3de8105005cca1143e0398e3423b"
+    },
+    "rt/cgen/file.coh": {
+      "bytes": 2043,
+      "gitBlob": "8b1d61600de944fe3aa58d3fafd76a0a018c1d12",
+      "resolvedPath": "rt/cgen/file.coh",
+      "sha256": "f435dddf802330571e8ce39a32523470928d630596951313b126eae2bfa71a58"
+    },
+    "rt/cgen/malloc.coh": {
+      "bytes": 813,
+      "gitBlob": "aa36d852f6b5807ef774f95ebb771d405d213415",
+      "resolvedPath": "rt/cgen/malloc.coh",
+      "sha256": "839a58db88124105b1f7a4bdf10c404ca6f0d8bdc9350d72b064ac2161ec508e"
+    },
+    "rt/common-file.coh": {
+      "bytes": 538,
+      "gitBlob": "1293f59818a541b56e5eda7818e1e3ac7865e51d",
+      "resolvedPath": "rt/common-file.coh",
+      "sha256": "10f38cc9a1204a06eecf043e364dffe444dc0088585cb140bb20a4947a03816d"
+    },
+    "rt/common.coh": {
+      "bytes": 2848,
+      "gitBlob": "24f1a144e585a1cbf1cf95bc4eff6ef22003216d",
+      "resolvedPath": "rt/common.coh",
+      "sha256": "a4ae20c8872543dd99c8136e3547d10ad021059bb21805bbfd6e785e995f2d4a"
+    },
+    "rt/embedded/THIRD_PARTY.md": {
+      "bytes": 1714,
+      "gitBlob": "2ac9f3314152fbf06e362d08cf6f7397773ac139",
+      "resolvedPath": "rt/embedded/THIRD_PARTY.md",
+      "sha256": "b2a991b4b73eb0ed7f473969b87f48d1c3d74c0a48db710c6bf4fdd9a590a011"
+    },
+    "rt/embedded/boards.json": {
+      "bytes": 10475,
+      "gitBlob": "2115836bb95171ee98ff74f91b3bb2f81a67cfb1",
+      "resolvedPath": "rt/embedded/boards.json",
+      "sha256": "4fa1b06a778190e7e1444977ba8f227da343744206716e8667567d4b9c8916e2"
+    },
+    "rt/embedded/export.py": {
+      "bytes": 1784,
+      "gitBlob": "75b27ce829b4982a725ad3e5f83166d139327383",
+      "resolvedPath": "rt/embedded/export.py",
+      "sha256": "09f53517723c166ca543c06e815b83c34959bca869af8e4b1aafcd7c296d6041"
+    },
+    "rt/embedded/host.cpp": {
+      "bytes": 3827,
+      "gitBlob": "3ec977d20c04814ac5af9f8d33eda6701a4ab769",
+      "resolvedPath": "rt/embedded/host.cpp",
+      "sha256": "74810aef81e51eec4c8628f3bfb02e143d64bcc3687bd67247326879321bd9eb"
+    },
+    "rt/embedded/runtime.h": {
+      "bytes": 1450,
+      "gitBlob": "9995cab29af4cda9fe69caac7af138f6595a2ec3",
+      "resolvedPath": "rt/embedded/runtime.h",
+      "sha256": "15c501ebd6e028b475b22f3f49f4083733fc8764c13208163d28c432d72cbf78"
+    },
+    "rt/fileio.coh": {
+      "bytes": 2769,
+      "gitBlob": "cf299d2cc038afdd2e38abef9e398e6c6146bf50",
+      "resolvedPath": "rt/fileio.coh",
+      "sha256": "9d8f18c0c2959ffaa709da3c22a941f1a61471981328cc5eee4bd514d2bbea20"
+    },
+    "rt/malloc.coh": {
+      "bytes": 5417,
+      "gitBlob": "5d748114320b5994030c604ab926a5a22536a33f",
+      "resolvedPath": "rt/malloc.coh",
+      "sha256": "21e3de260f2beb9794f2b62089b0d5077553884006ce715e433eb0b28376402c"
+    },
+    "rt/riscv32/LICENSE.startup": {
+      "bytes": 1068,
+      "gitBlob": "64556deb596b2bf990bd248108a0dce64eeb88bd",
+      "resolvedPath": "rt/riscv32/LICENSE.startup",
+      "sha256": "e53c4e17a0971ca6cac5010a19876b77a896e3ce172b1f61d934dfd14c595d6d"
+    },
+    "rt/riscv32/console.ld": {
+      "bytes": 1160,
+      "gitBlob": "24aac80487f19581af9f29c6ce59960f558324f8",
+      "resolvedPath": "rt/riscv32/console.ld",
+      "sha256": "f6bf853336ee0d919ac5ed5462dd2fa9566fb0a341c0c2a1cf86a9ae2b9e5a81"
+    },
+    "rt/riscv32/start.S": {
+      "bytes": 801,
+      "gitBlob": "b998ec5fd74f79cf53c887a15e95e83e7ff17dd1",
+      "resolvedPath": "rt/riscv32/start.S",
+      "sha256": "93b83d029c6b892e382278ca66f14f8c69f48e971d8d45621cecb354bb1fa82d"
+    },
+    "rt/rp2040/sram.ld": {
+      "bytes": 1101,
+      "gitBlob": "9f309ef9d4a8d21022025fb6b4cbce9036b58576",
+      "resolvedPath": "rt/rp2040/sram.ld",
+      "sha256": "51e04b22905d15f900eef58fe4775751c903d7188a1832d100332559653d8c3b"
+    },
+    "rt/rp2040/start.S": {
+      "bytes": 1181,
+      "gitBlob": "043180bb93f77fd0d4c2504f1418a6f9b0428672",
+      "resolvedPath": "rt/rp2040/start.S",
+      "sha256": "47a202cc2d23178bf0681fbaa950339a030227f416471c06a4fd5e5f1b408d2b"
+    },
+    "rt/strings.coh": {
+      "bytes": 1334,
+      "gitBlob": "c6fbd22ed2cfcaf444f986fb56e3a6021d1530c0",
+      "resolvedPath": "rt/strings.coh",
+      "sha256": "a756df674763e8481c3e211b3c23bfd330ac970d4f7b59477e63ba7e041cd287"
+    },
+    "scripts/build-wasm-tools.py": {
+      "bytes": 5067,
+      "gitBlob": "0b9ec80583688eda1de2f52c6f4d6a85374b01f3",
+      "resolvedPath": "scripts/build-wasm-tools.py",
+      "sha256": "1372374acf2ddd91e299f9389671eab7cd2ea04e31817d24f4b94dfaac30ff27"
+    },
+    "scripts/compile-8051.py": {
+      "bytes": 10588,
+      "gitBlob": "6c64eee3005692434a1cfc55a76583f80103bd33",
+      "resolvedPath": "scripts/compile-8051.py",
+      "sha256": "7c7e325e10b79d0bb79259040f39ea3948cd5944854bde14259f438ae0fb040d"
+    },
+    "scripts/compile-embedded.py": {
+      "bytes": 16307,
+      "gitBlob": "8edb63db235b2e3903e638c455bb81c4de085bf5",
+      "resolvedPath": "scripts/compile-embedded.py",
+      "sha256": "109059b512e2960730ecab6fd8cd81cb4e3296bc3de5c06a928b29254681a6ab"
+    },
+    "scripts/compile-riscv.py": {
+      "bytes": 10016,
+      "gitBlob": "5c1eea281974397aaa261bd639c99bea36c47544",
+      "resolvedPath": "scripts/compile-riscv.py",
+      "sha256": "ba5536b217812a943fe1c46e04295dc775230b3000baeffea7b5fb829cae7d6b"
+    },
+    "scripts/compile-rp2040.py": {
+      "bytes": 10301,
+      "gitBlob": "d556d16fb2ff243b0ec42e12436d18a21227c69a",
+      "resolvedPath": "scripts/compile-rp2040.py",
+      "sha256": "7fdc02e25bc261ec2ec0c7cd254907f5d633dc9f94f2bb077f8c88f34033cf7b"
+    },
+    "scripts/compile.py": {
+      "bytes": 12740,
+      "gitBlob": "40c09d1befe00b2e3aedd6c33c86424c5967dafa",
+      "resolvedPath": "scripts/compile.py",
+      "sha256": "7bbbe8eee7aaba91b550f0fc3d43207dd69351a8aec9e13dc9f22c7b802d6e28"
+    },
+    "scripts/verify-brickwright-artifacts.py": {
+      "bytes": 5278,
+      "gitBlob": "5104da9641bed8088bef2e581f275609afdf7835",
+      "resolvedPath": "scripts/verify-brickwright-artifacts.py",
+      "sha256": "78a8a810c3fa985fecbfc5d409d796888bb340c67663836a2fbc15df7841af5f"
+    },
+    "tests/record_zmac_diagnostics.py": {
+      "bytes": 9027,
+      "gitBlob": "d201fee3a82a707ce9757ffcd6195373c4c96e7d",
+      "resolvedPath": "tests/record_zmac_diagnostics.py",
+      "sha256": "b872bc8beaa85755439c056631d00f6557c5d1f0cf436f556a6061af7d5655c8"
+    },
+    "tests/test_zmac_diagnostics.py": {
+      "bytes": 7466,
+      "gitBlob": "23528962394b5390a7624185f8433fc81e46d576",
+      "resolvedPath": "tests/test_zmac_diagnostics.py",
+      "sha256": "b69af453fc121700ee5c5e5f9991f536a27eeccb2ec35cecf1cbbd048b111bbe"
+    },
+    "third_party/zmac/zmac.y": {
+      "bytes": 202191,
+      "gitBlob": "86de49dcf912a8a1c1ccd1237af93e15284c45e5",
+      "resolvedPath": "third_party/zmac/zmac.y",
+      "sha256": "92886808c28c65b5cc216968eb09c6e73d760af723d633cabbd8fa2e48195cd1"
+    }
+  },
+  "sourceEnd": {
+    "expectedMergeCommit": "f5cdca4c00daa9028aafd9261351d784ab1aba06",
+    "head": "d9ef558b9abb77557f994a3faf4fefb52564ff0f",
+    "status": "",
+    "tree": "940e407d40e32866ef30b3b7cca74f06232c91a4"
+  },
+  "sourceStart": {
+    "expectedMergeCommit": "f5cdca4c00daa9028aafd9261351d784ab1aba06",
+    "head": "d9ef558b9abb77557f994a3faf4fefb52564ff0f",
+    "status": "",
+    "tree": "940e407d40e32866ef30b3b7cca74f06232c91a4"
+  },
+  "startedAt": "2026-12-01T21:08:31.937939+00:00",
+  "status": "passed"
+}

@@ -1,0 +1,28 @@
+{
+  "target": "cowgol-cpm-wasm-tools",
+  "sourceCommit": "0c24fd95a3177aac13833c94726669ba3d831ecd",
+  "sourceDirty": false,
+  "payloads": 31,
+  "compilerVersion": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.64 (a1fe3902bf73a3802eae0357d273d0e37ea79898)",
+  "assemblerSelection": {
+    "cpm8080": {
+      "default": "cowasm8080",
+      "alternatives": [
+        "zmac"
+      ],
+      "defaultTool": "cowasm-8080",
+      "layout": "cowasm-layout-v1"
+    },
+    "cpmz80": {
+      "default": "cowasmz80",
+      "alternatives": [
+        "zmac"
+      ],
+      "defaultTool": "cowasm-z80",
+      "layout": "cowasm-layout-v1"
+    }
+  },
+  "components": 9,
+  "runtimeMembers": 16,
+  "defaultPayloadPolicySatisfied": false
+}

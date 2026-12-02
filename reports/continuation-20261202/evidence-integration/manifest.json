@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "createdAtUtc": "2026-12-02 05:26:23 UTC",
+  "scope": "New routine-job API metadata and complete decoded logs, immutable commit objects, branch recheck and fresh local receipt only. Original implementation archives are linked, not duplicated.",
+  "files": [
+    {
+      "path": "branch-reconciliation.json",
+      "bytes": 17301,
+      "sha256": "16f89aaefc63d0e6a61fd256ed68ba7d481514d25104c872d8ba5d531df475c5"
+    },
+    {
+      "path": "git-commit-objects.json.gz",
+      "bytes": 4730,
+      "sha256": "0b1be3893568d82fc6916b30f6a8c55f9f25a985bd613e1f426ee0cb5e1908e9",
+      "decodedBytes": 11721,
+      "decodedSha256": "ffad2100b1baba5a82ead1d14b2d9f9c6bb1ea9d6103703d5c47f958ca11bccb"
+    },
+    {
+      "path": "integration-receipt.json",
+      "bytes": 6257,
+      "sha256": "1237006d23dee58bc1fde7f1a3aa3a72ff0a7fc4ae8d4fe4533cbf9fee543f80"
+    },
+    {
+      "path": "job-143123407542.log.gz",
+      "bytes": 143636,
+      "sha256": "141ac87402f80dc9320badc38de7b5b5a6ba172fd2a528623ab94d0b46027c00",
+      "decodedBytes": 1091294,
+      "decodedSha256": "17faf4bda2dd073643a40c4cf214e357e57203b4bdef4cad318d9aa5f58aa00d"
+    },
+    {
+      "path": "job-143123410257.log.gz",
+      "bytes": 7135,
+      "sha256": "dbb6e27bc1a5c2d6b1b5f7a78d828e816da0890ec04b891ed69d29ecf9cbc148",
+      "decodedBytes": 30743,
+      "decodedSha256": "fac4f084a3eaf7311069d098a167c16816d524c6ca37753b1573afbdc4fdf071"
+    },
+    {
+      "path": "job-143124625570.log.gz",
+      "bytes": 143035,
+      "sha256": "9726530e8421237b1d1a6355122767a8c11d7424af318a15fd298d9d01770e1b",
+      "decodedBytes": 1087523,
+      "decodedSha256": "936e1f67e243393d7140cf00d6de748a090e8b7b6cba90232e7691b9ed52abb5"
+    },
+    {
+      "path": "job-143124627646.log.gz",
+      "bytes": 7142,
+      "sha256": "72bc30cb2001d847365ee7f7bba2faee8b374a14d6fb78144d7a38e1acb6a8d6",
+      "decodedBytes": 30743,
+      "decodedSha256": "d402c8b424d35c5f30140be97e15916c5a5bf1438718926a1fee111f81bf2a66"
+    },
+    {
+      "path": "local-replay-receipt.json.gz",
+      "bytes": 5061,
+      "sha256": "d74b885f511ab18086376f73f7f4b12b176dac0bc79e1373c181dba08f21b236",
+      "decodedBytes": 26955,
+      "decodedSha256": "7b4e518a3f028363507b9661cca231d9cfc7d3674c09d1d9585bb71cbe9cc3f7"
+    },
+    {
+      "path": "remote-branches-recheck.json",
+      "bytes": 12900,
+      "sha256": "ea49c5aa1e194d0ed43d7978041a0fba6a448b65ac9066241bbcbae18830b368"
+    },
+    {
+      "path": "remote-start.json.gz",
+      "bytes": 5099,
+      "sha256": "6c4a6406be4fbb06d2b71e15f8eaded868f6dd53d524ebe90abb6518967d1ba9",
+      "decodedBytes": 22246,
+      "decodedSha256": "16a4bfa3bf0aa3cf1f8a11dc3d3d569e46c5ab31434096ee02f6fb1b218e69e9"
+    },
+    {
+      "path": "routine-metadata.json.gz",
+      "bytes": 5609,
+      "sha256": "10447693dbcd7291bdf07cab70a7d0bf3328887692e162396824b8591669724e",
+      "decodedBytes": 28354,
+      "decodedSha256": "686767aff3421868cc2294b3b402e77259bebe154a954e2eecc07c0556cffb34"
+    }
+  ]
+}

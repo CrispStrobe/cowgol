@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "observedAtUtc": "2026-12-02 05:26:23 UTC",
+  "passed": true,
+  "scope": "Evidence-only PR qualification and integration; original compiler/oracle producers remain unchanged. No new hosted L03a qualification is claimed.",
+  "routineJobs": [
+    {
+      "pr": 43,
+      "head": "737f653791446df2dbd960c9025abe7f6d3b6954",
+      "tree": "1d51a5c1e66e68a3b1839ff09aab5cf28fbddb09",
+      "actualHostedCheckout": "04e950fb6e8e79387aed23b9d254deb1120ff90f",
+      "runId": 46782324771,
+      "jobId": 143123407542,
+      "jobName": "build-linux",
+      "status": "completed",
+      "conclusion": "success",
+      "allReturnedStepsSuccessful": true,
+      "returnedStepCount": 13,
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46782324771/job/143123407542",
+      "decodedLog": "job-143123407542.log.gz"
+    },
+    {
+      "pr": 43,
+      "head": "737f653791446df2dbd960c9025abe7f6d3b6954",
+      "tree": "1d51a5c1e66e68a3b1839ff09aab5cf28fbddb09",
+      "actualHostedCheckout": "04e950fb6e8e79387aed23b9d254deb1120ff90f",
+      "runId": 46782324653,
+      "jobId": 143123410257,
+      "jobName": "cgen-host",
+      "status": "completed",
+      "conclusion": "success",
+      "allReturnedStepsSuccessful": true,
+      "returnedStepCount": 5,
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46782324653/job/143123410257",
+      "decodedLog": "job-143123410257.log.gz"
+    },
+    {
+      "pr": 38,
+      "head": "05de4917d4318c8f1a19c85fa66bc26f826ed17a",
+      "tree": "8feffe80e8bd2cee5ef7a3304838f8539eb89624",
+      "actualHostedCheckout": "e68f3b205b89facd7124717cc116ae69ee5ce04f",
+      "runId": 46782680864,
+      "jobId": 143124625570,
+      "jobName": "build-linux",
+      "status": "completed",
+      "conclusion": "success",
+      "allReturnedStepsSuccessful": true,
+      "returnedStepCount": 13,
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46782680864/job/143124625570",
+      "decodedLog": "job-143124625570.log.gz"
+    },
+    {
+      "pr": 38,
+      "head": "05de4917d4318c8f1a19c85fa66bc26f826ed17a",
+      "tree": "8feffe80e8bd2cee5ef7a3304838f8539eb89624",
+      "actualHostedCheckout": "e68f3b205b89facd7124717cc116ae69ee5ce04f",
+      "runId": 46782680872,
+      "jobId": 143124627646,
+      "jobName": "cgen-host",
+      "status": "completed",
+      "conclusion": "success",
+      "allReturnedStepsSuccessful": true,
+      "returnedStepCount": 5,
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46782680872/job/143124627646",
+      "decodedLog": "job-143124627646.log.gz"
+    }
+  ],
+  "excludedOptionalJobs": [
+    {
+      "runId": 46782324653,
+      "jobId": 143123411966,
+      "name": "avr-profiles",
+      "conclusion": "skipped"
+    },
+    {
+      "runId": 46782324653,
+      "jobId": 143123412232,
+      "name": "eater6502-rom",
+      "conclusion": "skipped"
+    },
+    {
+      "runId": 46782680872,
+      "jobId": 143124629280,
+      "name": "avr-profiles",
+      "conclusion": "skipped"
+    },
+    {
+      "runId": 46782680872,
+      "jobId": 143124699214,
+      "name": "eater6502-rom",
+      "conclusion": "skipped"
+    }
+  ],
+  "integrations": [
+    {
+      "pr": 43,
+      "head": "737f653791446df2dbd960c9025abe7f6d3b6954",
+      "baseBeforeMerge": "91be4e4a028616d179f7ac47b755d733f5763c03",
+      "merge": "e7552472e5098ce60e9814f1593535bb37a78022",
+      "tree": "1d51a5c1e66e68a3b1839ff09aab5cf28fbddb09",
+      "actualHostedCheckout": "04e950fb6e8e79387aed23b9d254deb1120ff90f",
+      "exactQualifiedTreePreserved": true
+    },
+    {
+      "pr": 38,
+      "head": "05de4917d4318c8f1a19c85fa66bc26f826ed17a",
+      "baseBeforeMerge": "e7552472e5098ce60e9814f1593535bb37a78022",
+      "merge": "64bd82ae8156ea3c63979fe0939800cb17a6609b",
+      "tree": "8feffe80e8bd2cee5ef7a3304838f8539eb89624",
+      "actualHostedCheckout": "e68f3b205b89facd7124717cc116ae69ee5ce04f",
+      "temporaryBaseDuringQualification": "737f653791446df2dbd960c9025abe7f6d3b6954",
+      "retargetedToMainBeforeMerge": true,
+      "exactQualifiedTreePreserved": true
+    }
+  ],
+  "main": "64bd82ae8156ea3c63979fe0939800cb17a6609b",
+  "master": "64bd82ae8156ea3c63979fe0939800cb17a6609b",
+  "branchRecheck": "branch-reconciliation.json",
+  "l03Continuation": {
+    "pr": 44,
+    "publishedHead": "ea63ea6595aecd11225546c9197c987ac2980955",
+    "tree": "ee6fec74d8d19dfdc1c33874e35041820b2f37e6",
+    "parents": [
+      "d835a5478a81dd07cfb157f1e59058170dfd0c93",
+      "64bd82ae8156ea3c63979fe0939800cb17a6609b"
+    ],
+    "originalQualifiedHead": "d835a5478a81dd07cfb157f1e59058170dfd0c93",
+    "originalQualifiedTree": "b43f954011af775b7b25dd62d490eeb2c108ba5b",
+    "requiredActualHostedJobs": 6,
+    "requiredArtifactArchives": 5,
+    "combinedHostedGate": "Pending complete current-tree job and artifact audit at this checkpoint; earlier d835a547 results remain historical.",
+    "freshLocalReplay": {
+      "sourceCommit": "9f6455b36678d3b06435a7a42d8a77404740be90",
+      "sourceTree": "ee6fec74d8d19dfdc1c33874e35041820b2f37e6",
+      "publishedHeadSameTree": true,
+      "publishedHeadSameParents": true,
+      "localCommitPublishedAsRemoteBranchHead": false,
+      "trackedChanges": [],
+      "commandChecks": 28,
+      "allCommandChecksPassed": true,
+      "expectedFailureControls": 7,
+      "testMethods": 5,
+      "reportedTestDurationSeconds": 5.036,
+      "receipt": "local-replay-receipt.json.gz",
+      "scope": "Linux native source-isolation, CPU/loader/profile controls. Command count includes builds and version queries; it is not an execution count."
+    },
+    "evidencePr": 45,
+    "broadL03": "OPEN; retained full FPU disposition and D03 source/distribution packages remain separate."
+  },
+  "originalArchiveReassemblyChecks": [
+    {
+      "scope": "A04b b63d07e8",
+      "bytes": 11883481,
+      "sha256": "96c55e96cdb578fe1bb192f0ee782f9cdf57969fcd6c6a0e7dd0c1820e3dd726",
+      "passed": true,
+      "existingPath": "../../a04b-uz80as-20261201/hosted-b63d07e8/"
+    },
+    {
+      "scope": "A03 ae3deba4",
+      "bytes": 22352804,
+      "sha256": "39b0f2b33bb2c3c5af04bac58e9dee9b3a9b9986c682f693568c36962dde5d8e",
+      "passed": true,
+      "existingPath": "../../a03-corpus-adoption-20261201/hosted-ae3deba4/"
+    }
+  ]
+}

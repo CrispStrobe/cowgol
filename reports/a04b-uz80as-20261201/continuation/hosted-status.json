@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "source": "d397e9a55eb55f413cf50b084900da8ae9d78c2a",
+  "tree": "789299f706740a1125c55f90a3d628e4dc8d1b9e",
+  "observedAt": "2026-12-01T20:09:24.446Z",
+  "expectedActualJobs": 18,
+  "createdActualJobs": 11,
+  "passed": 0,
+  "failed": 0,
+  "skippedExcluded": 2,
+  "workflows": [
+    {
+      "id": 46733288519,
+      "name": "Cowgol CP/M WASM and bw-board",
+      "status": "pending",
+      "conclusion": null,
+      "run_number": 101,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46733288519/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46733288519/logs",
+      "workflow_id": 435894698,
+      "jobs": [
+        {
+          "id": 142950219194,
+          "name": "Fresh compiler build and native COM comparison",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 46733288519,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    },
+    {
+      "id": 46733288237,
+      "name": "Original-source compiler reproducibility",
+      "status": "pending",
+      "conclusion": null,
+      "run_number": 70,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46733288237/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46733288237/logs",
+      "workflow_id": 436178548,
+      "jobs": [
+        {
+          "id": 142950218375,
+          "name": "Two original-source builds / macos-15-intel",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 46733288237,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 142950218929,
+          "name": "Two original-source builds / ubuntu-24.04",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 46733288237,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    },
+    {
+      "id": 46733288416,
+      "name": "C/C++ CI",
+      "status": "pending",
+      "conclusion": null,
+      "run_number": 316,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46733288416/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46733288416/logs",
+      "workflow_id": 433514585,
+      "jobs": [
+        {
+          "id": 142950218252,
+          "name": "build-linux",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 46733288416,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    },
+    {
+      "id": 46733288272,
+      "name": "Cowgol isolated core and bootstrap",
+      "status": "pending",
+      "conclusion": null,
+      "run_number": 45,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46733288272/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46733288272/logs",
+      "workflow_id": 436185721,
+      "jobs": [
+        {
+          "id": 142950219039,
+          "name": "selected-targets",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 46733288272,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 142950219836,
+          "name": "isolated-core",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 46733288272,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    },
+    {
+      "id": 46733288394,
+      "name": "Brickwright C bridge",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 316,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46733288394/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46733288394/logs",
+      "workflow_id": 433514584,
+      "jobs": [
+        {
+          "id": 142950208034,
+          "name": "cgen-host",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 46733288394,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 142950211605,
+          "name": "eater6502-rom",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_id": 46733288394,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 142950212363,
+          "name": "avr-profiles",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_id": 46733288394,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    },
+    {
+      "id": 46733288342,
+      "name": "Optional native assembler oracles",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 12,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46733288342/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46733288342/logs",
+      "workflow_id": 437234991,
+      "jobs": [
+        {
+          "id": 142950295739,
+          "name": "uz80as native 8080 and Z80 oracle / ubuntu-24.04",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 46733288342,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 142950296396,
+          "name": "SjASMPlus native Z80 oracle / ubuntu-24.04",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 46733288342,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 142950296459,
+          "name": "uz80as native 8080 and Z80 oracle / macos-15-intel",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 46733288342,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 142950296874,
+          "name": "SjASMPlus native Z80 oracle / macos-15-intel",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 46733288342,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    }
+  ],
+  "note": "Only actual successful jobs on this saved revision count; dependent jobs may not yet be instantiated. Ordinary skipped placeholders excluded. Artifact verification remains required."
+}

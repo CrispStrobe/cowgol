@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "34220949bcf4663e4f2d5896eef47401520bf1ff",
+  "sourceTree": "7a2b4d3a30f21429ffa1f5dd38db7207c25442b4",
+  "status": "passed-local-scope",
+  "sourceDirty": false,
+  "startedAt": "2026-12-01T17:28:19.381042+00:00",
+  "finishedAt": "2026-12-01T17:29:46.666294+00:00",
+  "sourceIdentity": {
+    "trackedFilesVerifiedAgainstGit": 1706,
+    "sourceFilesSha256": "190082f0ac06c62c7497f4affb33ab174cda64e5f47383b3b7beadba0a92b801",
+    "everyCommandCleanBeforeAndAfter": true,
+    "packageAndNativeToolFingerprintsUnchanged": true
+  },
+  "sourceBuild": {
+    "freshOriginalSourcePackage": true,
+    "producerInputs": 814,
+    "producerInputBytes": 8271896,
+    "allPreparedPayloadsByteIdentical": 30,
+    "comparisonExcludes": [
+      "sources.tar.gz",
+      "outer manifest.json"
+    ],
+    "scope": "One fresh source build plus one independent prepared-input rebuild on the same Linux host."
+  },
+  "boundaryTests": {
+    "total": 89,
+    "passed": 89,
+    "skipped": 0,
+    "groups": {
+      "native-canonical-layout-boundaries": 2,
+      "publication-boundaries": 7,
+      "bundle-verifier-controls": 19,
+      "comparison-controls": 4,
+      "compiler-and-board-host-boundaries": 53,
+      "bios-vector-controls": 4
+    },
+    "pythonTests": 32,
+    "nodeTests": 57,
+    "sharedGuardDecisionVectors": 49,
+    "sharedVectorScope": "Same 49 expected decisions in Python and actual JavaScript host for both targets; counted inside framework tests."
+  },
+  "programResults": {
+    "listedTotal": 120,
+    "ordinaryNamedScenarios": 11,
+    "ordinaryTargetScenarioPairsPerContext": 18,
+    "node": {
+      "version": "v24.22.3",
+      "main": 29,
+      "worker": 29
+    },
+    "firefox": {
+      "version": "153.0",
+      "page": 31,
+      "worker": 31
+    },
+    "separatePostCancellationRecoveryExecutions": 2,
+    "listedTotalExcludes": [
+      "the 2 separately recorded recovery executions",
+      "entered-loop controls",
+      "BIOS vector controls",
+      "raw assembler invocations"
+    ]
+  },
+  "rawAssemblerControls": {
+    "contexts": 4,
+    "successfulPerContext": 10,
+    "expectedRejectionsPerContext": 8,
+    "totalAssemblyInvocations": 72,
+    "previousOutputsPreservedOnRejection": true,
+    "forwardGrowth129Bytes": 647,
+    "forwardGrowth130Bytes": 650,
+    "mixedTargetExpressionBytes": 650,
+    "scope": "Independent raw byte/layout controls; these are assembly calls, not guest program executions."
+  },
+  "newBatchApplication": {
+    "scenario": "z80-batch-relaxation",
+    "target": "cpmz80",
+    "ownedAndExplicitZmacExecutedInEveryContext": true,
+    "stdout": "batch relaxation complete\r\n",
+    "canonicalComBytes": 756,
+    "canonicalComSha256": "16f6cac89f0de32fee752ca45753e26159325fcca679292782f0eb76b730b5b1"
+  },
+  "directZmacReference": {
+    "sourceCommit": "34220949bcf4663e4f2d5896eef47401520bf1ff",
+    "sourceDirty": false,
+    "commands": [
+      {
+        "label": "emit-linked-assembly",
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "/workspace/scratch/cdee15ec733b/cowgol-z80-portable-final-34220949/scripts/compile-retro.py",
+          "/workspace/scratch/cdee15ec733b/cowgol-z80-portable-final-34220949/tests/cowasmz80/fixtures/batch-relaxation.cow",
+          "--target",
+          "cpmz80",
+          "--emit",
+          "raw-asm",
+          "--no-build",
+          "-o",
+          "/workspace/scratch/cdee15ec733b/cowgol-z80-portable-final-34220949/.obj/a03-final-portable/attempt01/tail-reference/program.asm"
+        ],
+        "returncode": 0
+      },
+      {
+        "label": "direct-zmac",
+        "argv": [
+          "/workspace/scratch/cdee15ec733b/cowgol-z80-portable-final-34220949/bin/zmac",
+          "-j",
+          "-m",
+          "-l",
+          "-z",
+          "-o",
+          "/workspace/scratch/cdee15ec733b/cowgol-z80-portable-final-34220949/.obj/a03-final-portable/attempt01/tail-reference/reference.cim",
+          "/workspace/scratch/cdee15ec733b/cowgol-z80-portable-final-34220949/.obj/a03-final-portable/attempt01/tail-reference/program.asm"
+        ],
+        "returncode": 0
+      }
+    ],
+    "sourceProof": true,
+    "top": 1012,
+    "rawBytes": 757,
+    "canonicalBytes": 756,
+    "removedSuffixBytes": 1,
+    "rawSha256": "4452cbdc868312b7d1cdeb20a4373ddc73fa1fbfe2c8d4054204a5f83f17e6b7",
+    "canonicalSha256": "16f6cac89f0de32fee752ca45753e26159325fcca679292782f0eb76b730b5b1",
+    "originalSourceSha256": "0faa15db382a08f83b47b0ca559d73070e6a540ad2944c68f8cf4b2b60adb48b",
+    "assemblySha256": "04cfd45ca0f71ab446248f258018b6f6e7636a75521eab50bf16744847fe8130",
+    "canonicalEqualsNativeReference": true,
+    "canonicalIsExactPrefix": true,
+    "scope": "Direct standalone zmac bytes retained whole; canonical prefix checked separately."
+  },
+  "cancellationAndRecovery": {
+    "node": {
+      "parentResponsive": true,
+      "guestEnteredLoop": true,
+      "workerTerminated": true,
+      "freshWorkerPassed": true
+    },
+    "firefox": {
+      "parentResponsive": true,
+      "guestEnteredLoop": true,
+      "workerTerminated": true,
+      "freshWorkerPassed": true
+    }
+  },
+  "dependencies": {
+    "emscripten": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.64 (a1fe3902bf73a3802eae0357d273d0e37ea79898)",
+    "emsdkCommit": "0b3bcbc3b005cbb811d48e497eabcc6846d43001",
+    "boardCommit": "7ae919fdd9c88901617d0379bb537152154868de",
+    "nodeVersion": "v24.22.3",
+    "firefoxVersion": "153.0",
+    "playwrightVersion": "1.62.0"
+  },
+  "localScope": [
+    "Linux Node main thread and worker",
+    "Linux Firefox page and worker"
+  ],
+  "notRunHere": [
+    "Chromium and WebKit for this commit",
+    "Windows and macOS Node hosts",
+    "cross-host original-source reproducibility"
+  ],
+  "browserLimitReason": {
+    "chromium": "Previous local launch explicitly denied socket creation; no new attempt.",
+    "webkit": "Previous ordinary local dependency resolution did not satisfy browser launch; no new attempt."
+  },
+  "archiveSourceScope": "All 814 original producer input paths, materialized as the build snapshot copies them, plus selected current docs/workflows. Historical report archives are not duplicated; full 1,706 tracked-file/Git-blob inventory is retained.",
+  "setup": "Disk-space exhaustion paused setup before any qualification process started; the sole final attempt completed with all source and package checks intact.",
+  "commandsAndRawLogs": "attempt01/qualification.json and attempt01/commands/"
+}

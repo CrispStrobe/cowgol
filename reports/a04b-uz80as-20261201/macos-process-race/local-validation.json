@@ -1,0 +1,85 @@
+{
+  "host": {
+    "machine": "x86_64",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "pythonExecutableSha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5",
+    "pythonVersion": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "system": "Linux"
+  },
+  "newSharedRegressionSubcases": 4,
+  "regressionBefore": {
+    "expectedOutcome": "one error and two failed subcases in one test method",
+    "helperRevision": "ca61f98fcfdfa96dd5ba9fea7e81f57c88462b31",
+    "intentionalMixedSource": true,
+    "log": "logs/regression-before.log",
+    "selectedMethod": "test_group_signal_permission_race_requires_exit_and_missing_group",
+    "testRevision": "b63d07e854d23d0114c4dcfaa9c353384c00f96d"
+  },
+  "scope": "Local Linux source/build/harness controls; no new native oracle cohort or compiler/guest run",
+  "sourceBinding": "All final source/test bytes in the repair worktree were compared with the committed snapshots.",
+  "sourceHead": "b63d07e854d23d0114c4dcfaa9c353384c00f96d",
+  "sourceTree": "e8b1e729c555fe6340587957afe4b22f52e0ed7a",
+  "suites": [
+    {
+      "log": "logs/test_builder-repaired.log",
+      "logSha256": "79cd4e93acf789b4cc267f1582bf7dc81500fcf706f5d3502f2c28f4d2cfa39a",
+      "methods": 10,
+      "passed": true,
+      "replayArgv": [
+        "python3",
+        "source/current/tests/assembler-oracles/test_builder.py",
+        "-v"
+      ],
+      "script": "tests/assembler-oracles/test_builder.py"
+    },
+    {
+      "log": "logs/regression-after.log",
+      "logSha256": "cdbdc8331bcef6e2e1b0bc3bd38c809b9c8237bfb83d30c9d158b753c02526b0",
+      "methods": 25,
+      "passed": true,
+      "replayArgv": [
+        "python3",
+        "source/current/tests/assembler-oracles/test_harness.py",
+        "-v"
+      ],
+      "script": "tests/assembler-oracles/test_harness.py"
+    },
+    {
+      "log": "logs/test_uz80as_builder-repaired.log",
+      "logSha256": "cf20c30c94895ae43ecc65c79e23c0f979f067787f16c7fedcb85152c2fb8ac5",
+      "methods": 10,
+      "passed": true,
+      "replayArgv": [
+        "python3",
+        "source/current/tests/assembler-oracles/test_uz80as_builder.py",
+        "-v"
+      ],
+      "script": "tests/assembler-oracles/test_uz80as_builder.py"
+    },
+    {
+      "log": "logs/repair-uz80as-harness.log",
+      "logSha256": "b8e715922a753c7e5d4fa51576ebfb1048361a1f26aa05ed673ef8a99e0cc3b9",
+      "methods": 28,
+      "passed": true,
+      "replayArgv": [
+        "python3",
+        "source/current/tests/assembler-oracles/test_uz80as_harness.py",
+        "-v"
+      ],
+      "script": "tests/assembler-oracles/test_uz80as_harness.py"
+    },
+    {
+      "log": "logs/repair-uz80as-inventory.log",
+      "logSha256": "5189e300d6757c5651215eff4a50f3c6d457699872b9eb95ed6c298fb114a846",
+      "methods": 19,
+      "passed": true,
+      "replayArgv": [
+        "python3",
+        "source/current/tests/assembler-oracles/test_uz80as_inventory.py",
+        "-v"
+      ],
+      "script": "tests/assembler-oracles/test_uz80as_inventory.py"
+    }
+  ],
+  "totalMethods": 92
+}

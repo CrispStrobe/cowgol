@@ -1,0 +1,99 @@
+{
+  "artifacts": [
+    {
+      "id": 15509877388,
+      "name": "original-source-cross-host-comparison",
+      "size_in_bytes": 2955,
+      "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15509877388",
+      "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15509877388/zip",
+      "expired": false,
+      "created_at": "2026-12-01T16:15:57Z",
+      "expires_at": "2027-03-01T15:14:49Z",
+      "updated_at": "2026-12-01T16:15:57Z",
+      "digest": "sha256:ea089eeb3769729f80f4c0a537ef3fddf3d02902e043b5d8dd7d181625ac7f52",
+      "workflow_run": {
+        "id": 46676762483,
+        "repository_id": 1475321133,
+        "head_repository_id": 1475321133,
+        "head_branch": "work/a03-z80-corpus-compat-20261201",
+        "head_sha": "da89a1ff0acc18b89453bd0eef01ba7aef63ed4b"
+      }
+    },
+    {
+      "id": 15507065172,
+      "name": "original-source-package-macos-15-intel",
+      "size_in_bytes": 1085144,
+      "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15507065172",
+      "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15507065172/zip",
+      "expired": false,
+      "created_at": "2026-12-01T15:41:59Z",
+      "expires_at": "2027-03-01T15:14:49Z",
+      "updated_at": "2026-12-01T15:41:59Z",
+      "digest": "sha256:b561b697f3ecaa2598985db42b672b4869695767830ea494751ba78c1e639032",
+      "workflow_run": {
+        "id": 46676762483,
+        "repository_id": 1475321133,
+        "head_repository_id": 1475321133,
+        "head_branch": "work/a03-z80-corpus-compat-20261201",
+        "head_sha": "da89a1ff0acc18b89453bd0eef01ba7aef63ed4b"
+      }
+    },
+    {
+      "id": 15506115225,
+      "name": "original-source-receipts-macos-15-intel",
+      "size_in_bytes": 3969,
+      "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15506115225",
+      "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15506115225/zip",
+      "expired": false,
+      "created_at": "2026-12-01T15:42:01Z",
+      "expires_at": "2027-03-01T15:14:49Z",
+      "updated_at": "2026-12-01T15:42:01Z",
+      "digest": "sha256:f6b8ea97948701cfd702a68664f9e797d53f1ca11d860efd166c71fe00b57585",
+      "workflow_run": {
+        "id": 46676762483,
+        "repository_id": 1475321133,
+        "head_repository_id": 1475321133,
+        "head_branch": "work/a03-z80-corpus-compat-20261201",
+        "head_sha": "da89a1ff0acc18b89453bd0eef01ba7aef63ed4b"
+      }
+    },
+    {
+      "id": 15505269288,
+      "name": "original-source-receipts-ubuntu-24.04",
+      "size_in_bytes": 3969,
+      "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15505269288",
+      "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15505269288/zip",
+      "expired": false,
+      "created_at": "2026-12-01T15:39:52Z",
+      "expires_at": "2027-03-01T15:14:49Z",
+      "updated_at": "2026-12-01T15:39:52Z",
+      "digest": "sha256:e548b21f4cab65d53be75e6ae4e287fe3f1fb35dc84101633e8da5f9d4d5f7a5",
+      "workflow_run": {
+        "id": 46676762483,
+        "repository_id": 1475321133,
+        "head_repository_id": 1475321133,
+        "head_branch": "work/a03-z80-corpus-compat-20261201",
+        "head_sha": "da89a1ff0acc18b89453bd0eef01ba7aef63ed4b"
+      }
+    },
+    {
+      "id": 15504819419,
+      "name": "original-source-package-ubuntu-24.04",
+      "size_in_bytes": 1085144,
+      "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15504819419",
+      "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15504819419/zip",
+      "expired": false,
+      "created_at": "2026-12-01T15:39:51Z",
+      "expires_at": "2027-03-01T15:14:49Z",
+      "updated_at": "2026-12-01T15:39:51Z",
+      "digest": "sha256:7fc3db6908d0fb0cff56aaa1cd2028f8bc2b9fc6b81aca6e5665fe4463b3470e",
+      "workflow_run": {
+        "id": 46676762483,
+        "repository_id": 1475321133,
+        "head_repository_id": 1475321133,
+        "head_branch": "work/a03-z80-corpus-compat-20261201",
+        "head_sha": "da89a1ff0acc18b89453bd0eef01ba7aef63ed4b"
+      }
+    }
+  ]
+}

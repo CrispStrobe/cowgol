@@ -9,7 +9,7 @@ can now build with those files physically absent. The complete `lx68kemu`
 68040 implementation remains the default Musashi profile and retains actual
 floating-point execution.
 
-The clean published implementation passes the scoped local gates and all
+The original clean published implementation `d835a547` passes the scoped local gates and all
 **six required actual hosted jobs** on exact tree `b43f9540`. The
 [complete hosted audit](hosted-d835a547/README.md) independently verifies
 all five artifact archives, the six full job logs and their source/content
@@ -18,11 +18,50 @@ identities. The earlier
 unchanged as its historical partial checkpoint.
 
 Reconciliation with subsequent A04b/A03 implementation and evidence changes
-produces a different tree. That combined candidate still requires its own
-six actual jobs and artifact verification before integration. This report is
+is published at `ea63ea65`, tree `ee6fec74`. That combined candidate still
+requires its own complete six-job/five-archive hosted audit before integration.
+A fresh local replay passes on local-only merge `9f6455b3` with the same tree
+and parents; its source identity is retained separately below. This report is
 evidence/tracker work; it does not become the implementation producer.
 
 ## 2 December continuation
+
+### Evidence integrated; combined L03a candidate published
+
+Evidence [#43](https://github.com/CrispStrobe/cowgol/pull/43) merged at
+`e7552472e5098ce60e9814f1593535bb37a78022`, retaining qualified tree
+`1d51a5c1e66e68a3b1839ff09aab5cf28fbddb09`. Evidence
+[#38](https://github.com/CrispStrobe/cowgol/pull/38) was then retargeted to
+main and merged at `64bd82ae8156ea3c63979fe0939800cb17a6609b`, retaining
+qualified tree `8feffe80e8bd2cee5ef7a3304838f8539eb89624`. Each evidence
+candidate passed both actual routine jobs. All four complete decoded logs,
+job/step metadata and immutable commit objects are preserved in the
+[evidence integration receipt](../continuation-20261202/evidence-integration/README.md).
+The live 114-head recheck at **06:26:23 CET (05:26:23 UTC)** found main and
+master at `64bd82ae`, no added/deleted branch names and only the expected
+main/master and L03a implementation advances since this session's inventory.
+
+The reconciled L03a implementation is published at
+`ea63ea6595aecd11225546c9197c987ac2980955`, tree
+`ee6fec74d8d19dfdc1c33874e35041820b2f37e6`, with original `d835a547` and
+integrated main `64bd82ae` as its two parents. Its fresh local replay ran
+all **five focused methods**, with **28 expected-status command checks**,
+on local-only merge `9f6455b36678d3b06435a7a42d8a77404740be90` and a clean
+tracked tree. That local commit has exactly the published tree and parents.
+The [source-bound receipt](../continuation-20261202/evidence-integration/local-replay-receipt.json.gz)
+keeps `9f6455b3` as the producer; it is not relabeled as the published head or
+a hosted result. Seven commands deliberately reject incompatible profiles.
+These command counts include builds and version queries, not just executions.
+
+At this checkpoint the **complete six-job/five-archive hosted gate for
+`ea63ea65` remains pending**. The completed original-candidate qualification
+below remains unchanged. Integrate #44 only after the combined gate passes
+and its prospective tree is unchanged. Evidence #45 follows its implementation,
+must retarget to main after #44 integrates, and retains its own routine checks.
+Full L03, retained-FPU disposition and D03 distribution/source attribution
+remain open.
+
+### Preserved original-candidate qualification
 
 The original L03a candidate `d835a547` is fully qualified for its stated
 native scope. The successful hosted checkout is `328fb41d`; both have tree
@@ -44,14 +83,11 @@ preserve the exact result. The audit checks retained hosted observations;
 it does not relabel an old execution or claim physical-device validation.
 
 A04b #42 and A03 #39 subsequently integrated at `645ac9ce` and `91be4e4a`;
-main/master were both `91be4e4a028616d179f7ac47b755d733f5763c03` at this
-continuation check. Reconcile evidence #43 and #38, then stack/reconcile
-L03a #44 on the final #38 evidence candidate so its six applicable jobs can
-qualify the prospective combined tree while the evidence jobs run.
-Integrate **#43 → #38 → #44** only after their respective exact gates pass,
-with unchanged prospective trees; #45 follows its implementation and retains
-its own routine checks. These are continuation instructions, not a claim
-that the later combined L03a candidate has already passed.
+main/master were both `91be4e4a028616d179f7ac47b755d733f5763c03` at the
+earlier continuation check. The required **#43 → #38** evidence order has
+now completed as recorded above. The combined #44 qualification and #45
+evidence integration remain separate gates; the original receipts below
+are not relabeled as results for that later candidate.
 
 ## Source identities and reconciliation
 
@@ -205,11 +241,10 @@ the following acceptance contract still applies to the future reconciled tree.
    independently authored loader images are not compiler-source qualification.
 3. `isolated-core`, `selected-targets` and `cgen-host` must pass. Preserve
    their existing required tests and inspect all required artifacts.
-4. #42 and #39 are now integrated. Preserve their qualified implementation
-   histories while reconciling evidence #43 then #38. Stack/reconcile #44
-   on the final #38 evidence candidate and qualify its exact prospective
-   tree. Integrate #43, #38 and then #44 only after their respective actual
-   gates pass and the prospective trees remain unchanged;
+4. #42/#39 implementations and #43/#38 evidence are integrated. The published
+   #44 combined candidate `ea63ea65` preserves both histories. Qualify its
+   exact prospective tree and integrate only after its six actual gates and
+   five archive audits pass and the prospective tree remains unchanged;
    [evidence PR #45](https://github.com/CrispStrobe/cowgol/pull/45) follows
    #44. Preserve the original producer identities. A changed prospective
    tree requires fresh applicable gates.

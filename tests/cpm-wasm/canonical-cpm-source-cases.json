@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 1,
+  "description": "Shared native/JavaScript proof decisions. Instrumented layout bytes are tested separately from actual assembler execution.",
+  "prefix": "\torg 100h\n\tld sp,TOP+128\n",
+  "suffix": "TOP:\nws equ TOP+128\nLOMEM equ ws+8\n\tend\n",
+  "cases": [
+    {
+      "id": "generated-instructions",
+      "body": "\tld a,65\n\tret\n",
+      "canonical": true
+    },
+    {
+      "id": "explicit-labels-and-values",
+      "body": "_entry:\n_entry_limit equ $+4\nmutable_count set 3\n\tjp _entry\n",
+      "canonical": true
+    },
+    {
+      "id": "forward-conditional-initialized-bytes",
+      "body": "\tif later\n\tnop\n\telse\n\tdb 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\n\tendif\nlater equ 1\n",
+      "canonical": true
+    },
+    {
+      "id": "quoted-directives-and-comments",
+      "body": "\tdefm \"org; \"\"1200h\"\"\", 'it''s: a label' ; include \"unknown\"\n\tdefb 65\n\tdefw $+2\n",
+      "canonical": true
+    },
+    {
+      "id": "register-prime",
+      "body": "\tex af,af'\n\tld a,'A'\n",
+      "canonical": true
+    },
+    {
+      "id": "unproven-quoted-backslash",
+      "body": "\tdb \"C:\\tmp; org 1200h\"\n",
+      "canonical": false
+    },
+    {
+      "id": "crlf-and-terminal-eof",
+      "assembly": "\torg 100h\r\n\tld sp,TOP+128\r\n\tDB 65\r\nTOP:\r\nws equ TOP+128\r\nLOMEM equ ws+8\r\n\tend\r\n\u001a",
+      "canonical": true
+    },
+    {
+      "id": "comments-around-layout",
+      "assembly": "; source comment\n\torg 100h\n\tld sp,TOP+128\n\tDB 65 ; org 1200h\nTOP:\nws equ TOP+128\nLOMEM equ ws+8\n\tend\n; trailing comment\n",
+      "canonical": true
+    },
+    {
+      "id": "second-org",
+      "body": "\torg 1200h\npayload: db 65\n\torg 104h\n",
+      "canonical": false
+    },
+    {
+      "id": "org-expression",
+      "assembly": "\torg 100h+0\n\tld sp,TOP+128\n\tdb 65\nTOP:\nws equ TOP+128\nLOMEM equ ws+8\n\tend\n",
+      "canonical": false
+    },
+    {
+      "id": "missing-org",
+      "assembly": "\tld sp,TOP+128\n\tdb 65\nTOP:\nws equ TOP+128\nLOMEM equ ws+8\n\tend\n",
+      "canonical": false
+    },
+    {
+      "id": "column-zero-operation",
+      "body": "nop\n",
+      "canonical": false
+    },
+    {
+      "id": "implicit-label-instruction",
+      "body": "entry nop\n",
+      "canonical": false
+    },
+    {
+      "id": "bare-label",
+      "body": "entry\n",
+      "canonical": false
+    },
+    {
+      "id": "bare-aseg",
+      "body": "ASEG\n",
+      "canonical": false
+    },
+    {
+      "id": "bare-cseg",
+      "body": "CSEG\n",
+      "canonical": false
+    },
+    {
+      "id": "bare-dseg",
+      "body": "DSEG\n",
+      "canonical": false
+    },
+    {
+      "id": "bare-dephase",
+      "body": "DEPHASE\n",
+      "canonical": false
+    },
+    {
+      "id": "phase",
+      "body": "\tphase 1200h\n\tdb 65\n\tdephase\n",
+      "canonical": false
+    },
+    {
+      "id": "location-counter-alias",
+      "body": "$ equ 1200h\n",
+      "canonical": false
+    },
+    {
+      "id": "reserved-label",
+      "body": "org: nop\n",
+      "canonical": false
+    },
+    {
+      "id": "include",
+      "body": "\tinclude \"external.asm\"\n",
+      "canonical": false
+    },
+    {
+      "id": "macro-definition",
+      "body": "hidden macro\n\tnop\n\tendm\n",
+      "canonical": false
+    },
+    {
+      "id": "unknown-pseudodirective",
+      "body": "\t.byte 65\n",
+      "canonical": false
+    },
+    {
+      "id": "continuation",
+      "body": "\tdb 1,\\\n\t2\n",
+      "canonical": false
+    },
+    {
+      "id": "second-statement-colon",
+      "body": "\tnop : org 1200h\n",
+      "canonical": false
+    },
+    {
+      "id": "ds-zero",
+      "body": "\tds 0\n",
+      "canonical": false
+    },
+    {
+      "id": "defs-filled-literal",
+      "body": "\tdefs 16,0\n",
+      "canonical": false
+    },
+    {
+      "id": "ds-literal-wrap",
+      "body": "\tds 65534\n",
+      "canonical": false
+    },
+    {
+      "id": "ds-expression",
+      "body": "\tds 4-2\n",
+      "canonical": false
+    },
+    {
+      "id": "ds-negative",
+      "body": "\tds -1\n",
+      "canonical": false
+    },
+    {
+      "id": "ds-character",
+      "body": "\tds 'A'\n",
+      "canonical": false
+    },
+    {
+      "id": "ds-quoted-wide",
+      "body": "\tds 'ÿþý'\n",
+      "canonical": false
+    },
+    {
+      "id": "defs-quoted-wide",
+      "body": "\tdefs \"Āā\",0\n",
+      "canonical": false
+    },
+    {
+      "id": "unterminated-quote",
+      "body": "\tdefm \"unterminated\n",
+      "canonical": false
+    },
+    {
+      "id": "eof-inside-source",
+      "body": "\u001a\n\tdb 65\n",
+      "canonical": false
+    },
+    {
+      "id": "multiple-terminal-eof",
+      "assembly": "\torg 100h\n\tld sp,TOP+128\n\tdb 65\nTOP:\nws equ TOP+128\nLOMEM equ ws+8\n\tend\n\u001a\u001a",
+      "canonical": false
+    },
+    {
+      "id": "missing-top-label",
+      "assembly": "\torg 100h\n\tld sp,TOP+128\n\tdb 65\nws equ TOP+128\nLOMEM equ ws+8\n\tend\n",
+      "canonical": false
+    },
+    {
+      "id": "missing-end",
+      "assembly": "\torg 100h\n\tld sp,TOP+128\n\tdb 65\nTOP:\nws equ TOP+128\nLOMEM equ ws+8\n",
+      "canonical": false
+    },
+    {
+      "id": "post-top-emission",
+      "assembly": "\torg 100h\n\tld sp,TOP+128\n\tdb 65\nTOP:\nws equ TOP+128\nLOMEM equ ws+8\n\tend\n\tdb 66\n",
+      "canonical": false
+    },
+    {
+      "id": "early-end",
+      "body": "\tend\n\tdb 65\n",
+      "canonical": false
+    },
+    {
+      "id": "quoted-cr-remapping",
+      "body": "\tif 0\n\tdb \"ignored\r\tendif\r\torg 110h\r\tdb 4\r\torg 103h\r\tif 0\r;ignored\"\n\tendif\n\tnop\n",
+      "canonical": false
+    },
+    {
+      "id": "comment-cr-remapping",
+      "body": ";hidden\r\torg 110h\r\tdb 4\r\torg 103h\r;hidden\n\tnop\n",
+      "canonical": false
+    },
+    {
+      "id": "comment-eof-control",
+      "body": "; comment\u001a\n\tnop\n",
+      "canonical": false
+    },
+    {
+      "id": "comment-formfeed-control",
+      "body": "; comment\f\n\tnop\n",
+      "canonical": false
+    },
+    {
+      "id": "comment-vertical-tab-control",
+      "body": "; comment\u000b\n\tnop\n",
+      "canonical": false
+    },
+    {
+      "id": "comment-legacy-control",
+      "body": "; comment\u000f\n\tnop\n",
+      "canonical": false
+    },
+    {
+      "id": "comment-nonascii",
+      "body": "; comment\u0080\n\tnop\n",
+      "canonical": false
+    },
+    {
+      "id": "duplicate-top",
+      "body": "TOP:\n\tdb 65\n",
+      "canonical": false
+    }
+  ]
+}

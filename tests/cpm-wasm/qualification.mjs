@@ -263,6 +263,15 @@ export async function qualifyBiosVector(run, boardOptions) {
  */
 export async function qualifyZ80Assembler({z80Assembler}) {
   const hex = source => Uint8Array.from(source.replace(/\s/g, '').match(/../g), value => parseInt(value, 16));
+  // These addresses follow from 129/130 three-byte JP instructions, a short
+  // JR over one NOP, and 256 explicitly initialized bytes. No oracle supplies
+  // them. Mixed-generation PC/forward-label values must not grow the near JR.
+  const growthCases = [
+    {id: 'forward-pc-growth-129', count: 129, far: 0x386},
+    {id: 'forward-pc-growth-130', count: 130, far: 0x389},
+    {id: 'mixed-forward-current-pc', count: 130, far: 0x389, mixed: true},
+  ];
+  const initializedPadding = Array(16).fill('db ' + Array(16).fill('0').join(',')).join('\n');
   const successes = [
     {id: 'indexed-prefixes', source: 'ld ix,1234h\nld iy,5678h\nld h,(ix-128)\nld (iy+127),l\n' +
       'bit 7,(ix-1)\nres 0,(iy+1)\nadc hl,de\nldir',
@@ -273,12 +282,33 @@ export async function qualifyZ80Assembler({z80Assembler}) {
       expected: Uint8Array.from([...hex('c38301 c38801'), ...new Uint8Array(130), 0xc9])},
     {id: 'provisional-division', origin: 0, source: 'db 42/(finish-start)\nstart:\n' +
       'if enabled\ndb 1\nendif\nfinish:\nenabled equ 1', expected: Uint8Array.of(42, 1)},
+    {id: 'intel-aliases-assertions', source: 'assert __end-__start == 8\n' +
+      'assert __start+8 <= __end\nassert __start\nassert -1 <= 4294967295\n' +
+      'assert 4294967295 == 4294967295\n__start:\nmvi a,42\nsta __value\n' +
+      'mvi m,255\n__value: db 0\n__end: ret', expected: hex('3e2a 320701 36ff 00 c9')},
+    {id: 'quoted-defm', source: `defm "Ab$'c""D",0\ndefm 'E"f''G',255`,
+      expected: hex('4162242763224400 4522662747ff')},
+    ...growthCases.map(({id, count, far, mixed}) => ({id,
+      source: 'back_anchor:\n' + 'jr far_target\n'.repeat(count) +
+        'jr ' + (mixed ? '$+3+near_target-back_anchor-(near_target-back_anchor)' : 'near_target') +
+        '\nnop\nnear_target:\n' + initializedPadding + '\nfar_target: ret',
+      expected: Uint8Array.from([
+        ...Array.from({length: count}, () => [0xc3, far & 255, far >>> 8]).flat(),
+        0x18, 1, 0, ...new Uint8Array(256), 0xc9,
+      ]),
+    })),
   ];
   const failures = [
     {id: 'byte-range', source: 'ld a,256', diagnostic: 'out of range'},
     {id: 'indexed-range', source: 'ld a,(ix+128)', diagnostic: 'out of range'},
     {id: 'far-djnz', source: 'djnz far\nds 128\nfar: ret', diagnostic: 'out of range'},
     {id: 'unsigned-overflow', source: 'dword 4294967295+1', diagnostic: 'overflow'},
+    {id: 'mvi-byte-range', source: 'mvi a,256', diagnostic: 'out of range'},
+    {id: 'sta-address-range', source: 'sta 65536', diagnostic: 'out of range'},
+    {id: 'false-assert-equality', source: 'assert __value == -1\n__value equ 4294967295',
+      diagnostic: 'assertion failed'},
+    {id: 'false-assert-ordering', source: 'assert __value <= -1\n__value equ 4294967295',
+      diagnostic: 'assertion failed'},
   ];
   const previous = encoder.encode('previous artifact bytes');
   const paths = ['/output.bin', '/output.lst', '/layout.json'];
@@ -343,7 +373,7 @@ export async function qualify(environment) {
       check(await sha256(encoder.encode(scenario.source)) === scenario.sourceSha256, 'source digest mismatch');
       const compiled = await compile(scenario.source, requestOptions(environment, scenario, target));
       results.push(await execute(environment, scenario, target, compiled));
-      if (scenario.id === 'disk-roundtrip') {
+      if (scenario.id === 'disk-roundtrip' || scenario.id === 'z80-batch-relaxation') {
         const reference = await compile(scenario.source,
           {...requestOptions(environment, scenario, target), assembler: 'zmac'});
         check(reference.com.length === compiled.com.length &&
@@ -447,7 +477,8 @@ export async function qualify(environment) {
     targets: manifest.targets, executions: results.length,
     ordinaryCases: manifest.cases.reduce((count, item) => count + item.targets.length, 0),
     expectedFrontendFailures: manifest.targets.length, concurrentRequests: 2,
-    expectedOwnedAssemblerFailures: invalidAssembly.length, explicitZmacReferenceCases: manifest.targets.length,
+    expectedOwnedAssemblerFailures: invalidAssembly.length,
+    explicitZmacReferenceCases: results.filter(result => result.assembler === 'zmac').length,
     rejectedAssemblerChoices: invalidChoices.length,
     inputSnapshotPassed: true, defaultLoadingPassed: environment.defaultLoadingAvailable,
     biosVector, z80Assembly, results};

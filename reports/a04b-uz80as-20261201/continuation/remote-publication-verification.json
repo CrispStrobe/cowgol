@@ -1,0 +1,28 @@
+{
+  "observedAt": "2026-12-01T20:12:36.581337+00:00",
+  "refs": {
+    "origin/work/a04b-uz80as-oracle-20261201": "d397e9a55eb55f413cf50b084900da8ae9d78c2a",
+    "origin/work/a04b-qualification-20261201": "c9d6c01020444238515d858511e8733fc508633c",
+    "origin/main": "fac19bb8b3764a73710ee8bad70bc99a98dc995c",
+    "origin/master": "fac19bb8b3764a73710ee8bad70bc99a98dc995c"
+  },
+  "trees": {
+    "origin/work/a04b-uz80as-oracle-20261201": "789299f706740a1125c55f90a3d628e4dc8d1b9e",
+    "origin/work/a04b-qualification-20261201": "bc080f0874f17da74c89a236e58a20413a2b3970"
+  },
+  "sourcePathsUnchangedBetweenImplementationAndEvidence": true,
+  "historicalArchiveUnchanged": true,
+  "historicalArchiveBlob": "820009f4b58d547bf73769599c1b2584768f1d19",
+  "artifacts": {
+    "local-repair-evidence.tar.gz": {
+      "size": 4435481,
+      "sha256": "3afb09c89433f9c194bbb9c986e65022c8c32737e45ace171ef158151f381beb",
+      "verifiedFromFetchedRemoteCommit": true
+    },
+    "a03-a04-cross-review.tar.gz": {
+      "size": 1015156,
+      "sha256": "5b925d6c60753d508f5d84fb69a4248532deb6286c26077afd1b383c62b1c40d",
+      "verifiedFromFetchedRemoteCommit": true
+    }
+  }
+}

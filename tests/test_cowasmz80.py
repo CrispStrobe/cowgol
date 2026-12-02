@@ -78,6 +78,7 @@ class CowasmZ80Tests(unittest.TestCase):
         self.assertIn(f"{self.source}:{line}:", result.stdout + result.stderr)
         for path, data in previous.items():
             self.assertEqual(path.read_bytes(), data, str(path))
+        return result
 
     def test_register_moves_and_indexed_memory_preserve_real_h_l(self):
         self.succeeds(
@@ -119,6 +120,86 @@ class CowasmZ80Tests(unittest.TestCase):
         # these encode BC/DE/HL stack operations, never byte-sized pushes.
         self.succeeds("push b\npush d\npush h\npop b\npop d\npop h",
                       "c5 d5 e5 c1 d1 e1")
+
+    def test_intel_mvi_and_sta_compatibility_have_independent_z80_bytes(self):
+        # Standard Intel spellings for LD r,n / LD (HL),n / LD (nn),A.
+        # M means memory here and remains the sign condition in JP M.
+        self.succeeds(
+            "mvi b,1\nmvi c,2\nmvi d,3\nmvi e,4\n"
+            "mvi h,5\nmvi l,6\nmvi m,7\nmvi a,8\n"
+            "sta 1234h\njp m,1234h\nld a,42\nsta (1234h+1)",
+            "0601 0e02 1603 1e04 2605 2e06 3607 3e08 "
+            "323412 fa3412 3e2a 323512")
+
+    def test_intel_alias_forward_expressions_and_boundary_values(self):
+        self.succeeds("mvi e,target-$-2\nsta target\ntarget: db 0",
+                      "1e03 320501 00")
+        self.succeeds("mvi a,-128\nmvi b,-1\nmvi c,255\nmvi d,(1+2)\n"
+                      "sta 0\nsta 65535", "3e80 06ff 0eff 1603 320000 32ffff")
+
+    def test_intel_alias_invalid_operands_preserve_all_previous_outputs(self):
+        for text in ("mvi bc,1", "mvi af,1", "mvi ix,1", "mvi i,1", "mvi nz,1",
+                     "mvi (hl),1", "mvi (ix+1),1", "mvi a,b", "mvi a", "mvi a,",
+                     "mvi a,1,2", "mvi a,-129", "mvi a,256", "mvi a,4294967295",
+                     "mvi a,value\nvalue equ 256", "sta", "sta a", "sta hl",
+                     "sta -1", "sta 65536", "sta 4294967295", "sta 1,2",
+                     "sta value\nvalue equ 65536"):
+            with self.subTest(text=text):
+                self.fails(text)
+
+    def test_leading_underscore_labels_and_expressions(self):
+        self.succeeds(
+            "__value equ 37\n_count set 2\n__start: ld a,__value\n"
+            "jr nz,_next\nnop\n_next: db _count\n_count set _count+1\n"
+            "db _count\njp __START", "3e25 2001 00 02 03 c30001")
+        self.succeeds("_ equ 38\ndb _", "26")
+
+    def test_underscore_symbols_keep_missing_and_duplicate_definition_errors(self):
+        self.fails("jp _missing", "undefined symbol: _MISSING")
+        self.fails("__label: nop\n__LABEL: nop", "label already defined", line=3)
+
+    def test_assertions_check_final_forward_values_without_emitting_bytes(self):
+        self.succeeds(
+            "assert 1\nassert -1\nassert 4294967295\n"
+            "assert 3+4 == 7\nassert -1 == -1\n"
+            "assert 4294967295 == 4294967295\n"
+            "assert -2147483648 <= -1\nassert -1 <= 0\n"
+            "assert 2147483647 <= 2147483648\n"
+            "assert 4294967294 <= 4294967295\nassert 7 <= 7\n"
+            "assert __end-$ == 1\nassert __end <= __limit\n"
+            "db 42\n__end:\n__limit equ $", "2a")
+
+    def test_false_or_malformed_assertions_preserve_all_previous_outputs(self):
+        for text in ("assert 0", "assert 1 == 2", "assert 2 <= 1",
+                     "assert 4294967295 == -1", "assert -1 == 4294967295",
+                     "assert 0 <= -1", "assert 2147483648 <= 2147483647",
+                     "assert 4294967295 <= 4294967294",
+                     "assert __value == 1\n__value equ 2",
+                     "assert __value <= 1\n__value equ 2"):
+            with self.subTest(text=text):
+                self.fails(text, "assertion failed")
+        for text in ("assert", "assert 1 = 1", "assert 1 ==", "assert 1 <=",
+                     "assert 1 === 1", "assert 1 == 1,2", "assert (1+2",
+                     "assert a", "assert 1 == a"):
+            with self.subTest(text=text):
+                self.fails(text)
+        self.fails("assert __missing == 1", "undefined symbol: __MISSING")
+
+    def test_defm_and_both_string_delimiters_preserve_literal_bytes(self):
+        self.succeeds(
+            "defm \"Ab$'c\"\"D\",0\ndefm 'E\"f''G',255",
+            "41 62 24 27 63 22 44 00 45 22 66 27 47 ff")
+        self.succeeds('db "Mixed $ Case",13,10\ndefb "Q""R"\nld a,"x"',
+                      b'Mixed $ Case\r\nQ"R' + bytes.fromhex("3e78"))
+        self.succeeds("defm \"\",''", b"")
+
+    def test_malformed_string_data_preserves_all_previous_outputs(self):
+        for text in ('defm "unterminated', "defm 'unterminated",
+                     'defm "one",', 'defm "one" "two"',
+                     'defm "a\nb"', 'defm 256', 'defm -129',
+                     'defm 4294967295', 'ld a,"ab"'):
+            with self.subTest(text=text):
+                self.fails(text)
 
     def test_8_bit_arithmetic_and_emitted_accumulator_aliases(self):
         self.succeeds(
@@ -255,12 +336,45 @@ class CowasmZ80Tests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual(self.image.read_bytes(), first)
 
+    def test_batch_promotions_do_not_mistake_stale_forward_labels_for_far_targets(self):
+        # 130 earlier JP promotions move this pass's PC by more than a signed
+        # displacement. The next forward label must still be one byte away.
+        padding = ("db " + ",".join(["0"] * 16) + "\n") * 16
+        for count in (129, 130, 200):
+            with self.subTest(far_branches=count):
+                target = 0x100 + 3 * count + 3 + 256
+                expected = (b"\xc3" + target.to_bytes(2, "little")) * count
+                expected += bytes.fromhex("200100") + bytes(256) + b"\xc9"
+                self.succeeds("jr far\n" * count + "jr nz,near\nnop\nnear:\n"
+                              + padding + "far: ret", expected)
+
+    def test_relaxation_preserves_mixed_current_forward_and_backward_expressions(self):
+        count = 130
+        padding = ("db " + ",".join(["0"] * 16) + "\n") * 16
+        prefix = "backward:\n" + "jr far\n" * count
+        # Forward/backward terms cancel, leaving $+3. Substituting only an
+        # earlier PC while keeping the expression's current $ would be wrong.
+        self.succeeds(prefix + "jr forward+($-backward)-(forward-backward)+3\n"
+                      + "nop\nforward:\n" + padding + "far: ret",
+                      bytes.fromhex("c38903") * count + bytes.fromhex("180100")
+                      + bytes(256) + b"\xc9")
+        # Here prefix growth really makes the expression's displacement far;
+        # the final JP targets 780 while the repeated branches target 906.
+        self.succeeds(prefix + "jr $+forward-backward-260\nnop\nforward:\n"
+                      + padding + "far: ret",
+                      bytes.fromhex("c38a03") * count + bytes.fromhex("c30c0300")
+                      + bytes(256) + b"\xc9")
+
     def test_promoted_branch_identity_survives_forward_conditional_layout(self):
-        # The equate chain enables NOP only after a pass where the far JR is
-        # already known to need promotion. A promotion must stay attached to
-        # that source instruction, not migrate onto the preceding short JR.
+        # Forward equates can change active source before branch widths settle.
         self.succeeds("if enabled\nnop\nendif\njr near\nnear: jr far\nds 128\n"
                       "far: ret\nenabled equ gate\ngate equ 1",
+                      bytes.fromhex("00 1800 c38601") + bytes(128) + b"\xc9")
+        # Here the committed far-JR promotion itself enables a preceding NOP.
+        # Its cache entry must remain on that source instruction, not migrate
+        # onto the short JR as conditional assembly changes its address.
+        self.succeeds("if far-start-132\nnop\nendif\nstart:\njr near\n"
+                      "near: jr far\nds 128\nfar: ret",
                       bytes.fromhex("00 1800 c38601") + bytes(128) + b"\xc9")
 
     def test_ranges_use_converged_layout_after_forward_conditional_shrinks(self):
@@ -289,6 +403,11 @@ class CowasmZ80Tests(unittest.TestCase):
     def test_far_djnz_rejects_instead_of_changing_flags(self):
         self.fails("djnz far\nds 128\nfar: ret", "out of range")
         self.fails("back: ds 127\ndjnz back", "out of range", line=3)
+        # DJNZ starts at displacement 127. The intervening JR then grows and
+        # makes its final displacement 128; validation must still fail before
+        # any of the previously published files are replaced.
+        self.fails("djnz finish\njr far\nds 125\nfinish: nop\nds 4\nfar: ret",
+                   "out of range")
 
     def test_dword_accepts_unsigned_range_without_truncating_operands(self):
         self.succeeds("dword 0,2147483647,2147483648,4294967295,-1,-2147483648",
@@ -383,6 +502,21 @@ class CowasmZ80Tests(unittest.TestCase):
         self.fails("alpha equ beta+1\nbeta equ alpha+1\ndw alpha", "did not converge", line=5)
         self.fails("ds missing", "undefined symbol: MISSING")
         self.fails("org missing", "undefined symbol: MISSING")
+        # A 29-link forward EQU chain leaves exactly the 32nd bounded pass for
+        # promotion discovery, followed by dry validation and final emission.
+        def chain(count):
+            return ("db alpha0\n" + "".join(f"alpha{i} equ alpha{i+1}\n" for i in range(count))
+                    + f"alpha{count} equ 1")
+        result = self.assemble(chain(29))
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(self.image.read_bytes(), b"\x01")
+        self.assertEqual([int(line[5:]) for line in result.stdout.splitlines() if line.startswith("Pass ")],
+                         list(range(1, 35)))
+        # One more link needs a 33rd layout/discovery pass and is rejected at
+        # the unchanged limit, retaining image, listing and metadata sentinels.
+        result = self.fails(chain(30), "did not converge", line=34)
+        self.assertEqual([int(line[5:]) for line in result.stdout.splitlines() if line.startswith("Pass ")],
+                         list(range(1, 33)))
 
     def test_nested_conditionals_and_late_errors_preserve_old_outputs(self):
         self.succeeds("if 0\nif 1\ndb 1\nendif\nelse\ndb 2\nendif", "02")

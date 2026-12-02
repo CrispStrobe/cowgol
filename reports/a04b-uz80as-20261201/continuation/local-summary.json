@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 1,
+  "kind": "a04b-inventory-repair-local-qualification",
+  "startedAt": "2026-12-01T20:03:56.782184+00:00",
+  "sourceBefore": {
+    "commit": "d397e9a55eb55f413cf50b084900da8ae9d78c2a",
+    "tree": "789299f706740a1125c55f90a3d628e4dc8d1b9e",
+    "dirty": false
+  },
+  "host": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "python": "3.12.14"
+  },
+  "steps": [
+    {
+      "name": "build-owned-8080",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/compile.py",
+        "src/cowasm/arch8080.cow",
+        "-o",
+        "/tmp/cowgol-a04b-continuation-0dcc555f/cowasm8080"
+      ],
+      "cwd": "/tmp/cowgol-continuation-0dcc555f",
+      "returncode": 0,
+      "seconds": 0.767,
+      "log": {
+        "path": "/tmp/cowgol-a04b-continuation-0dcc555f/logs/build-owned-8080.log",
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "build-owned-z80",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/compile.py",
+        "src/cowasm/archz80.cow",
+        "-o",
+        "/tmp/cowgol-a04b-continuation-0dcc555f/cowasmz80"
+      ],
+      "cwd": "/tmp/cowgol-continuation-0dcc555f",
+      "returncode": 0,
+      "seconds": 1.12,
+      "log": {
+        "path": "/tmp/cowgol-a04b-continuation-0dcc555f/logs/build-owned-z80.log",
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "builder-controls",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tests/assembler-oracles/test_uz80as_builder.py",
+        "-v"
+      ],
+      "cwd": "/tmp/cowgol-continuation-0dcc555f",
+      "returncode": 0,
+      "seconds": 0.517,
+      "log": {
+        "path": "/tmp/cowgol-a04b-continuation-0dcc555f/logs/builder-controls.log",
+        "size": 1413,
+        "sha256": "8409cd54e3e4e47b34f4212e7d352cb97a191d712973036ebd1b2caba26b3a03"
+      }
+    },
+    {
+      "name": "harness-controls",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tests/assembler-oracles/test_uz80as_harness.py",
+        "-v"
+      ],
+      "cwd": "/tmp/cowgol-continuation-0dcc555f",
+      "returncode": 0,
+      "seconds": 1.067,
+      "log": {
+        "path": "/tmp/cowgol-a04b-continuation-0dcc555f/logs/harness-controls.log",
+        "size": 3705,
+        "sha256": "318ff7e197765664abd9da5b44059799f54942ade0cf5fb2989b04fa704ed505"
+      }
+    },
+    {
+      "name": "inventory-controls",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tests/assembler-oracles/test_uz80as_inventory.py",
+        "-v"
+      ],
+      "cwd": "/tmp/cowgol-continuation-0dcc555f",
+      "returncode": 0,
+      "seconds": 0.666,
+      "log": {
+        "path": "/tmp/cowgol-a04b-continuation-0dcc555f/logs/inventory-controls.log",
+        "size": 3072,
+        "sha256": "3694dd2b9d83a42c81dd344860924b8042fd5a043ec24ce61228e34eb1097727"
+      }
+    },
+    {
+      "name": "reviewed-oracle",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tests/assembler-oracles/qualify_uz80as.py",
+        "--uz80as-package",
+        "/tmp/cowgol-a04b-continuation-0dcc555f/uz80as-package",
+        "--owned-8080",
+        "/tmp/cowgol-a04b-continuation-0dcc555f/cowasm8080",
+        "--owned-z80",
+        "/tmp/cowgol-a04b-continuation-0dcc555f/cowasmz80",
+        "--output-dir",
+        "/tmp/cowgol-a04b-continuation-0dcc555f/oracle-results"
+      ],
+      "cwd": "/tmp/cowgol-continuation-0dcc555f",
+      "returncode": 0,
+      "seconds": 2.226,
+      "log": {
+        "path": "/tmp/cowgol-a04b-continuation-0dcc555f/logs/reviewed-oracle.log",
+        "size": 3178,
+        "sha256": "b93e2897dedc0cb64b68c3b4a7f3cde467a28d20310bf65d4a565db34c5f9fd8"
+      }
+    },
+    {
+      "name": "public-inventory",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tests/assembler-oracles/inventory_uz80as.py",
+        "--package",
+        "reports/a03-z80-adoption-20261201/cowgol-cpm-wasm-tools.zip",
+        "--uz80as-package",
+        "/tmp/cowgol-a04b-continuation-0dcc555f/uz80as-package",
+        "--owned-8080",
+        "/tmp/cowgol-a04b-continuation-0dcc555f/cowasm8080",
+        "--owned-z80",
+        "/tmp/cowgol-a04b-continuation-0dcc555f/cowasmz80",
+        "--extract-dir",
+        "/tmp/cowgol-a04b-continuation-0dcc555f/retained-package",
+        "--output-dir",
+        "/tmp/cowgol-a04b-continuation-0dcc555f/public-inventory"
+      ],
+      "cwd": "/tmp/cowgol-continuation-0dcc555f",
+      "returncode": 0,
+      "seconds": 19.74,
+      "log": {
+        "path": "/tmp/cowgol-a04b-continuation-0dcc555f/logs/public-inventory.log",
+        "size": 5654,
+        "sha256": "ad8cb8cea7e1d30a8b1cc78711e5a91cd23d7e9e19509cb3e7849c1a16181939"
+      }
+    }
+  ],
+  "scope": {
+    "productionAssemblerChanged": false,
+    "newCompilerPackage": false,
+    "guestExecution": false,
+    "hostedQualification": false
+  },
+  "note": "The external package was freshly rebuilt before this runner from the unchanged, pinned builder. Its full source and builder hashes are retained.",
+  "sourceAfter": {
+    "commit": "d397e9a55eb55f413cf50b084900da8ae9d78c2a",
+    "tree": "789299f706740a1125c55f90a3d628e4dc8d1b9e",
+    "dirty": false
+  },
+  "finishedAt": "2026-12-01T20:04:22.896817+00:00",
+  "allCommandsSucceeded": true,
+  "sourceUnchanged": true,
+  "ownedExecutables": [
+    {
+      "path": "/tmp/cowgol-a04b-continuation-0dcc555f/cowasm8080",
+      "size": 80672,
+      "sha256": "9b6e7257166767676d47e4ff5dcd96b3cb5fa3e6ec6894ba2aa3ee7afdbe9249"
+    },
+    {
+      "path": "/tmp/cowgol-a04b-continuation-0dcc555f/cowasmz80",
+      "size": 95200,
+      "sha256": "b1d6f14e3f94d1cab909d81621f2e3ecc464bc45322fe238cba33bc5780df373"
+    }
+  ],
+  "reviewedOracle": {
+    "receipt": {
+      "path": "/tmp/cowgol-a04b-continuation-0dcc555f/oracle-results/receipt.json",
+      "size": 380334,
+      "sha256": "c85d167be3b3069e9f749fc5ef49a33cf122c65f2637140a53ef019ee04999c5"
+    },
+    "summary": {
+      "cases": 87,
+      "characterizations": 12,
+      "passed": 87,
+      "sharedRejections": 13,
+      "strictByteComparisons": 61,
+      "unsupported": 1
+    },
+    "passed": true,
+    "complete": null
+  },
+  "publicInventory": {
+    "receipt": {
+      "path": "/tmp/cowgol-a04b-continuation-0dcc555f/public-inventory/receipt.json",
+      "size": 3127306,
+      "sha256": "2a4cf17f1c618699549417b3733693682fad47bf261affbde9405bf77824f6db"
+    },
+    "summary": {
+      "byCpu": {
+        "i8080": {
+          "derivativeReference": {
+            "bytes-equal": 44,
+            "rejected": 3
+          },
+          "unchangedReference": {
+            "rejected": 47
+          }
+        },
+        "z80": {
+          "derivativeReference": {
+            "bytes-equal": 25,
+            "rejected": 25
+          },
+          "unchangedReference": {
+            "rejected": 50
+          }
+        }
+      },
+      "directiveEofDerivative": {
+        "bytes-equal": 69,
+        "rejected": 28
+      },
+      "generatedCowgolInputs": 96,
+      "ownedMatchesPackaged": 96,
+      "ownedValidatedImages": 97,
+      "unchangedReference": {
+        "rejected": 97
+      }
+    },
+    "passed": null,
+    "complete": true
+  }
+}

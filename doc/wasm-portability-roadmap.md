@@ -414,7 +414,7 @@ DoD:
 
 ### A03
 
-**Execution status (1 December 2026): native/portable production increment integrated; remaining consumers and distribution open.**
+**Execution status (2 December 2026): native/portable production and public corpus-compatibility increments integrated; remaining consumer and distribution gates open.**
 [PR #33](https://github.com/CrispStrobe/cowgol/pull/33) integrated at `25a0c9d1`
 after all 30 selected actual hosted jobs passed. Evidence PR #34 integrated
 at `f140190f` with its exact qualified tree. The
@@ -429,10 +429,29 @@ Its [continuation report](../reports/a03-z80-adoption-20261201/README.md)
 records actual local qualification, all six compiler and six reference-emulator
 consumers, original-source reconstruction on Linux/macOS, 23 verified hosted
 archives and the exact integration receipt. A separate private compatibility
-repair has integrated after its own ten hosted jobs; corpus Z80 still selects
-the explicit reference assembler.
-Private corpus, application assets, the historical relocatable-object route
-and removal of zmac from default distributions remain open. The full
+repair integrated after its own ten hosted jobs; at that checkpoint corpus
+Z80 still selected the explicit reference assembler.
+The public corpus-compatibility prerequisite subsequently integrated through
+[PR #39](https://github.com/CrispStrobe/cowgol/pull/39) at
+`91be4e4a028616d179f7ac47b755d733f5763c03`. Its qualified head `ae3deba4`, tree
+`2de1d5fe278dcfb4fd41b7463dce557d263bad5d`, includes A04b's shared runner repairs
+and passed all 53 selected actual hosted jobs before integration. The
+[completed A03 hosted audit](../reports/a03-corpus-adoption-20261201/hosted-ae3deba4/README.md)
+independently verifies all 55 original artifact archives, all 53 full runner
+logs, all 23 catalog targets and the native/portable execution receipts. Its
+actual hosted producer `f1baa2c` has the same tree. The repair preserves Intel
+aliases, identifiers, assertions and quoted data required by unchanged
+sources, and fixes JR promotion against stale forward-label layout. Retargeting
+from the temporary A04b prerequisite branch to main preserved that exact tree.
+The [integration receipt](../reports/a04b-uz80as-20261201/hosted-b63d07e8/integration-receipt.json)
+records the implemented order and identities. Evidence #43 and #38 have
+subsequently integrated at `e7552472` and `64bd82ae`, each with its exact
+qualified tree after both actual routine jobs passed. The
+[evidence integration receipt](../reports/continuation-20261202/evidence-integration/README.md)
+preserves their separate job and source bindings. Private-corpus consumer
+integration has its own source/artifact gates; application assets, the
+historical relocatable-object route and removal of zmac from default
+distributions remain open. Full A03 and P02 are not complete. The full
 acceptance contract below is unchanged.
 
 **Implement and adopt the required Z80 assembler route.**
@@ -463,12 +482,17 @@ DoD:
 
 ### A04
 
-**Execution status (1 December 2026): scoped A04a native oracle integrated
-through [PR #40](https://github.com/CrispStrobe/cowgol/pull/40) at `b9fa553c`,
-after all 16 actual selected hosted jobs passed. The Linux/Intel macOS
-archives, exact source trees and implementation integration are recorded in the
-[continuation report](../reports/a04a-sjasmplus-20261201/README.md).
-A04b and production/portable alternatives remain OPEN.** The
+**Execution status (2 December 2026): scoped A04a and A04b native oracles
+integrated.** [PR #40](https://github.com/CrispStrobe/cowgol/pull/40) merged
+at `b9fa553c` after all 16 actual selected hosted jobs passed; its
+[continuation report](../reports/a04a-sjasmplus-20261201/README.md) preserves
+the source and artifact evidence. [PR #42](https://github.com/CrispStrobe/cowgol/pull/42)
+merged at `645ac9ce` after all 18 actual selected hosted jobs passed, with
+all 21 archives independently verified on the exact qualified tree. The
+[completed A04b audit](../reports/a04b-uz80as-20261201/hosted-b63d07e8/README.md)
+records both Linux/Intel macOS oracles and package/consumer verification.
+A04c/A04d production and portable alternatives and D03 distribution gates
+remain OPEN. The
 [candidate assessment](assembler-oracles-20261201.md) identifies pinned
 SjASMPlus and uz80as sources and concrete compatibility gaps. Neither is
 currently a Cowgol provider. The [A04a guide](sjasmplus-oracle.md) describes
@@ -498,6 +522,43 @@ Take one bounded child increment per PR:
 | A04b | Pinned external uz80as, native Intel 8080 oracle; then overlapping Z80 encodings | Explicit `-t i8080` / `-t z80`, reviewed directive/expression translation, independent byte expectations and documented unsupported/error semantics |
 | A04c | An explicitly selected native alternative, only if a candidate's coverage justifies it | Complete claimed emitted/inline syntax, JR relaxation and layout contract, original-source diagnostics, failed-output preservation, native regression and CP/M execution gates |
 | A04d | Optional WASM alternative, only after A04c and a measured product need | Exact dependency/source inventory and reconstruction, all six Node/browser consumers, fresh state, quotas, cancellation/recovery and truthful capability/payload records |
+
+**A04b continuation (1–2 December 2026): scoped native oracle COMPLETE and
+integrated.** [PR #42](https://github.com/CrispStrobe/cowgol/pull/42) merged
+at `645ac9ce` from pinned implementation `b63d07e8`, exact qualified tree
+`e8b1e729c555fe6340587957afe4b22f52e0ed7a`, after all 18 actual hosted jobs and
+21 downloaded artifact archives passed independent verification. The continuation repairs hidden stdout errors and invalid
+source-line attribution in the inventory. The preceding `d397e9a5` run passed 87 reviewed
+expectations and the 10/26/19 focused control suites. The earlier `e7819c75`
+owned 8080/Z80 regression results remain separately identified. Its public emitted-source
+inventory preserves 97 originals and explicit derivatives, with 69 derivative
+whole-image matches and 28 diagnosed rejections. All 96 owned program images
+match the retained `a56c9ee3` package; this is not a new compiler build or guest
+execution. [The evidence report](../reports/a04b-uz80as-20261201/README.md)
+and [PR #43](https://github.com/CrispStrobe/cowgol/pull/43) retain both immutable
+historical evidence and the fresh repair archive, negative controls, source
+identities and all 18 selected hosted gates. A03/A04 local compatibility is
+separate from final combined-tree qualification.
+Actual macOS CI subsequently exposed a shared canonical-path mismatch for
+temporary directories. `ca61f98f` repairs it without weakening payload-link
+or escape checks; 91 controls, both real oracle cohorts and the complete
+public inventory pass locally through filesystem aliases. The
+[path-repair report](../reports/a04b-uz80as-20261201/macos-paths/README.md)
+preserves the failed hosted job and complete fresh evidence. A subsequent
+macOS shared-harness failure at A03 `47075613` exposed a process-group signal
+race. `b63d07e8` requires confirmed child exit and group absence before
+accepting that signal error; 92 focused local methods pass. The
+[process-repair report](../reports/a04b-uz80as-20261201/macos-process-race/README.md)
+preserves the original failure, regression and source proof. Its 18 fresh
+hosted jobs subsequently passed, and the complete audit verifies 825 original
+package source inputs, 30 reconstructed payloads and all six portable
+consumers alongside the independent native oracles. The reconciled A03
+candidate `ae3deba4` then passed all 53 actual jobs on combined tree `2de1d5fe`
+and integrated at `91be4e4a` after #42. Earlier results retain their original
+sources; frozen queue/failure receipts remain unchanged. Evidence #43/#38
+subsequently passed both routine jobs each and integrated at `e7552472` /
+`64bd82ae` with unchanged qualified trees. A04c/A04d production
+and portable alternatives remain separate.
 
 DoD for A04a/A04b:
 
@@ -886,9 +947,11 @@ Repair the reference's malformed/misleading license-file links under D03.
 
 ### L03
 
-**Execution status (2 December 2026): bounded L03a implementation saved in
-[PR #44](https://github.com/CrispStrobe/cowgol/pull/44), source `d835a547`,
-tree `b43f9540`.** It separates the two actual 68000 hosts from the unused
+**Execution status (2 December 2026): bounded L03a implementation reconciled
+in [PR #44](https://github.com/CrispStrobe/cowgol/pull/44), source `ea63ea65`,
+tree `ee6fec74`; complete six-job/five-archive hosted gate pending for this
+combined tree.** The original implementation `d835a547` / tree `b43f9540`
+separates the two actual 68000 hosts from the unused
 SoftFloat/FPU/PMMU source closure while preserving the complete `lx68kemu`
 68040 configuration. A clean local run passes five focused methods,
 including actual builds with those sources absent, twelve checked 68000
@@ -898,15 +961,21 @@ The three retained full-profile objects are byte-identical to their
 pre-change builds on the qualified local C compiler. See the
 [implementation guide](musashi-68000.md) and
 [continuation report](../reports/l03-musashi-20261201/README.md).
-All six required actual hosted jobs now pass on that exact source tree;
+All six required actual hosted jobs pass on that original source tree;
 all five archives, both focused hosts, the complete Amiga/TOS/Linux m68k
 compiler cohorts and source/content identities are
 [verified and preserved](../reports/l03-musashi-20261201/hosted-d835a547/README.md).
-A04b/A03 implementations have integrated. Reconcile evidence #43 then #38
-and stack/reconcile #44 on that final evidence candidate; qualify its six
-fresh jobs before exact-tree integration. The old results retain their
-original identities. The complete FPU disposition and wider D03 source/
-distribution packages remain separate; this increment is not full L03.
+A04b/A03 implementations and evidence #43 then #38 have integrated; main
+and master were verified at `64bd82ae`. Published `ea63ea65` preserves that
+main and original L03a as its parents. A fresh five-method local replay
+passes on local-only merge `9f6455b3`, whose tree and parents are identical;
+the [continuation receipt](../reports/continuation-20261202/evidence-integration/README.md)
+retains that source identity. Require all six actual combined-tree jobs and
+five archive audits before integrating #44, then retarget evidence #45 to
+main and require its own routine checks and unchanged prospective tree.
+The old hosted results retain their original identities. The complete FPU
+disposition and wider D03 source/distribution packages remain separate;
+this increment is not full L03.
 
 **Separate 68000 CPU support from the legacy SoftFloat/FPU closure.**
 Owner: Cowgol Musashi build and 68k host adapters.

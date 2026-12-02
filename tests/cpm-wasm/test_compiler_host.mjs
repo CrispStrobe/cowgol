@@ -2,7 +2,7 @@
 // qualification lives alongside this file and exercises the built WASM tools.
 import assert from 'node:assert/strict';
 import { after, beforeEach, test } from 'node:test';
-import { copyFile, mkdtemp, realpath, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -382,7 +382,7 @@ function layoutOverrides({ assembly, com, listing } = {}) {
       return 0;
     }
     const status = tool.defaultRun();
-    if (tool.name === 'cowlink-ncpmz' && assembly !== undefined) tool.FS.writeFile('/out/program.asm', assembly);
+    if (tool.name.startsWith('cowlink-') && assembly !== undefined) tool.FS.writeFile('/out/program.asm', assembly);
     return status;
   };
 }
@@ -394,6 +394,50 @@ test('native layout permits a dead assembler tail and preserves the heap-header 
   assert.equal((await compile('A', { tpaEnd: 0x200, assembler: 'zmac' })).memory.workspaceEnd, 0x1f8);
   layoutOverrides({ assembly: 'ws equ TOP+128\nLOMEM equ ws+117\n' });
   await assert.rejects(compile('A', { tpaEnd: 0x200, assembler: 'zmac' }), error => error.stage === 'validate-cpm' && /workspace/.test(error.message));
+});
+
+test('shared Python/JavaScript proof vectors choose identical canonical or raw zmac output', async () => {
+  const fixtures = JSON.parse(await readFile(new URL('./canonical-cpm-source-cases.json', import.meta.url), 'utf8'));
+  assert.equal(fixtures.schemaVersion, 1);
+  const raw = Uint8Array.of(0x31, 0x84, 1, 65, 0xaa, 0xbb);
+  for (const [target] of pipelines) {
+    for (const fixture of fixtures.cases) {
+      reset();
+      const assembly = fixture.assembly ?? fixtures.prefix + (fixture.body || '') + fixtures.suffix;
+      layoutOverrides({assembly, com: raw});
+      const result = await compile('A', {target, assembler: 'zmac'});
+      assert.deepEqual(result.com, fixture.canonical ? raw.slice(0, 4) : raw, `${target}: ${fixture.id}`);
+      assert.equal(result.assembly, assembly, `${target}: ${fixture.id}: original assembly`);
+      assert.equal(result.listing, 'TOP 0104\n');
+      assert.deepEqual(state.instances.at(-1).FS.files.get('/out/program.cim'), raw, 'raw assembler image is untouched');
+    }
+  }
+});
+
+test('zmac normalization preserves every live byte and validates the whole raw image first', async () => {
+  const assembly = '\torg 100h\n\tld sp,TOP+128\n\tdb 65\nTOP:\nws equ TOP+128\nLOMEM equ ws+8\n\tend\n';
+  const raw = Uint8Array.of(0x31, 0x84, 1, 66, 0xaa, 0xbb);
+  const oversized = new Uint8Array(257); oversized.set(raw);
+  for (const [target] of pipelines) {
+    layoutOverrides({assembly, com: raw});
+    const previous = await compile('A', {target, assembler: 'zmac'});
+    assert.deepEqual(previous.com, raw.slice(0, 4));
+    const invalid = [
+      {com: oversized, tpaEnd: 0x200},
+      {com: raw.slice(0, 3)},
+      {listing: ''}, {listing: 'TOP 0104\nTOP 0104\n'}, {listing: 'TOP 0107\n'},
+      {com: Uint8Array.of(0, 0x84, 1, 66, 0xaa, 0xbb)},
+      {com: Uint8Array.of(0x31, 0x85, 1, 66, 0xaa, 0xbb)},
+      {assembly: assembly.replace('ws equ TOP+128', 'ws equ TOP+127')},
+      {assembly: assembly.replace('ws+8', 'ws+117'), tpaEnd: 0x200},
+    ];
+    for (const [index, fixture] of invalid.entries()) {
+      layoutOverrides({assembly, com: raw, ...fixture});
+      await assert.rejects(compile('A', {target, assembler: 'zmac', tpaEnd: fixture.tpaEnd}),
+        error => error.stage === 'validate-cpm' && error.status === 0, `${target}: invalid raw layout ${index}`);
+      assert.deepEqual(previous.com, raw.slice(0, 4), 'a rejected call cannot alter an earlier result');
+    }
+  }
 });
 
 test('TOP, startup SP, complete image, and unique workspace layout are cross-checked', async () => {
@@ -486,7 +530,9 @@ test(`owned metadata cross-checks the linker layout after raw image validation (
 test(`owned images preserve dead-tail acceptance, the full load bound and exact allocator headroom (${target})`, async () => {
   override({com: Uint8Array.of(0x31, 0x84, 1, 65, 0xaa, 0xbb),
     layout: {...ownedMetadata(), imageEnd: 262, imageSize: 6}});
-  assert.equal((await compile('A', {target})).memory.workspaceEnd, 0x18c);
+  const retained = await compile('A', {target});
+  assert.equal(retained.memory.workspaceEnd, 0x18c);
+  assert.deepEqual(retained.com, Uint8Array.of(0x31, 0x84, 1, 65, 0xaa, 0xbb));
   for (const workspace of [116, 117]) {
     override({assembly: 'ws equ TOP+128\nLOMEM equ ws+' + workspace + '\n',
       layout: {...ownedMetadata(), symbols: {...ownedMetadata().symbols, LOMEM: 388 + workspace}, workspaceBytes: workspace}});
