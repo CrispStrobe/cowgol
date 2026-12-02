@@ -886,7 +886,7 @@ Repair the reference's malformed/misleading license-file links under D03.
 
 ### L03
 
-**Execution status (1 December 2026): bounded L03a implementation saved in
+**Execution status (2 December 2026): bounded L03a implementation saved in
 [PR #44](https://github.com/CrispStrobe/cowgol/pull/44), source `d835a547`,
 tree `b43f9540`.** It separates the two actual 68000 hosts from the unused
 SoftFloat/FPU/PMMU source closure while preserving the complete `lx68kemu`
@@ -898,12 +898,14 @@ The three retained full-profile objects are byte-identical to their
 pre-change builds on the qualified local C compiler. See the
 [implementation guide](musashi-68000.md) and
 [continuation report](../reports/l03-musashi-20261201/README.md).
-The focused Intel macOS hosted job also passes on the exact source tree;
-its five methods, 28 expected-status commands and source-bound artifacts are
-[verified and preserved](../reports/l03-musashi-20261201/hosted-macos-d835a547/README.md).
-Remaining hosted jobs, artifact/content verification and exact-tree
-integration remain required. Preserve the active A04b/A03 integration order
-before changing main. The complete FPU disposition and wider D03 source/
+All six required actual hosted jobs now pass on that exact source tree;
+all five archives, both focused hosts, the complete Amiga/TOS/Linux m68k
+compiler cohorts and source/content identities are
+[verified and preserved](../reports/l03-musashi-20261201/hosted-d835a547/README.md).
+A04b/A03 implementations have integrated. Reconcile evidence #43 then #38
+and stack/reconcile #44 on that final evidence candidate; qualify its six
+fresh jobs before exact-tree integration. The old results retain their
+original identities. The complete FPU disposition and wider D03 source/
 distribution packages remain separate; this increment is not full L03.
 
 **Separate 68000 CPU support from the legacy SoftFloat/FPU closure.**

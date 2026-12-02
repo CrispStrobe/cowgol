@@ -9,12 +9,49 @@ can now build with those files physically absent. The complete `lx68kemu`
 68040 implementation remains the default Musashi profile and retains actual
 floating-point execution.
 
-The clean published implementation passes the scoped local gates. The
-[focused Intel macOS hosted job](hosted-macos-d835a547/README.md) also passes
-on that exact tree, with all five methods and 28 expected-status commands
-independently verified. Remaining hosted/artifact gates and exact-tree
-integration remain open. This report is
+The clean published implementation passes the scoped local gates and all
+**six required actual hosted jobs** on exact tree `b43f9540`. The
+[complete hosted audit](hosted-d835a547/README.md) independently verifies
+all five artifact archives, the six full job logs and their source/content
+identities. The earlier
+[focused Intel macOS report](hosted-macos-d835a547/README.md) remains
+unchanged as its historical partial checkpoint.
+
+Reconciliation with subsequent A04b/A03 implementation and evidence changes
+produces a different tree. That combined candidate still requires its own
+six actual jobs and artifact verification before integration. This report is
 evidence/tracker work; it does not become the implementation producer.
+
+## 2 December continuation
+
+The original L03a candidate `d835a547` is fully qualified for its stated
+native scope. The successful hosted checkout is `328fb41d`; both have tree
+`b43f9540`. The complete audit preserves the two raw Git commit objects,
+four workflow identities, all six job logs and five original ZIPs, containing
+**1,279 members**. Both Linux/Intel macOS focused receipts pass 117 source
+hashes and both test-source hashes, all 28 expected-status commands, the
+68000/68040 witnesses, loaders and profile rejection controls. The native
+job executes the complete **46-fixture Amiga CP/M, Atari TOS and Linux m68k
+cohorts**. No skipped placeholders count as passed jobs.
+
+The [complete raw archive](hosted-d835a547/l03-hosted-audit-d835a547-20261202.tar.gz)
+is **3,707,353 bytes**, SHA-256
+`a4fe559392d728e662ed4bdd30d9b095e10284174fdb2f246904f749e568c13c`.
+Its [summary](hosted-d835a547/archive-summary.json),
+[independent verification](hosted-d835a547/verification-result.json) and
+[source identity proof](hosted-d835a547/source-identity-verification.json)
+preserve the exact result. The audit checks retained hosted observations;
+it does not relabel an old execution or claim physical-device validation.
+
+A04b #42 and A03 #39 subsequently integrated at `645ac9ce` and `91be4e4a`;
+main/master were both `91be4e4a028616d179f7ac47b755d733f5763c03` at this
+continuation check. Reconcile evidence #43 and #38, then stack/reconcile
+L03a #44 on the final #38 evidence candidate so its six applicable jobs can
+qualify the prospective combined tree while the evidence jobs run.
+Integrate **#43 → #38 → #44** only after their respective exact gates pass,
+with unchanged prospective trees; #45 follows its implementation and retains
+its own routine checks. These are continuation instructions, not a claim
+that the later combined L03a candidate has already passed.
 
 ## Source identities and reconciliation
 
@@ -38,7 +75,8 @@ The subsequent macOS diagnostic-limit test failed with `PermissionError`
 when the shared oracle runner attempted to signal a process group. The
 repair accepts an exit race only after reaping an exited child and a
 signal-0 group probe returns `ESRCH`; other permission failures still
-propagate. The repaired revisions await fresh qualification:
+propagate. At that historical cutoff, the repaired revisions awaited fresh
+qualification; their subsequent integrations are recorded above:
 
 | PR | Prior cutoff | Repaired head | Repaired tree |
 | --- | --- | --- | --- |
@@ -51,7 +89,7 @@ The diagnosis and repair receipts are retained in
 results do not qualify the repaired trees. L03a's implementation remains
 `d835a547` / tree `b43f9540`. At the later **22:19:30 UTC**
 (23:19:30 Europe/Berlin) metadata cutoff, one of its six actual jobs had
-passed and five were queued; complete job/artifact qualification remains open.
+passed and five were queued; complete job/artifact qualification was still open.
 The same cutoff had no completed repaired #42/#39 jobs: #42 had 11 queued
 and seven not yet created; #39 had 26 queued and 27 not yet created.
 
@@ -150,12 +188,14 @@ sources and workflow identity were verified. Its 68000 and 68040 witness
 outputs match the preserved local outputs byte for byte. The original ZIP
 and full job log are retained in a self-contained raw evidence archive.
 
-The [final metadata handoff](final-hosted-handoff.json), captured at
+The [earlier final metadata handoff](final-hosted-handoff.json), captured at
 **23:25:44 CET (22:25:44 UTC)**, records two of six jobs successful and
-four queued. The newly successful `cgen-host` job still needs its separate
-artifact/content review; only the focused macOS gate has completed hosted
-evidence verification here. Repaired #42/#39 still had no completed jobs
-at that cutoff.
+four queued. At that cutoff, the newly successful `cgen-host` job still
+needed separate content review and only the focused macOS gate had completed
+hosted evidence verification. Repaired #42/#39 still had no completed jobs
+at that cutoff. The [2 December complete audit](hosted-d835a547/README.md)
+now verifies all six original-candidate jobs and every required archive;
+the following acceptance contract still applies to the future reconciled tree.
 
 1. Both dedicated Linux/Intel macOS jobs must pass the complete source-
    isolation/execution gate and publish their source-bound receipts.
@@ -165,12 +205,14 @@ at that cutoff.
    independently authored loader images are not compiler-source qualification.
 3. `isolated-core`, `selected-targets` and `cgen-host` must pass. Preserve
    their existing required tests and inspect all required artifacts.
-4. Preserve the established integration order: qualify and merge repaired
-   #42, then retarget #39 to main, verify and qualify its exact prospective
-   tree, and merge #39. Their evidence/tracker changes follow. Next reconcile
-   #44 with newer main and qualify that exact tree before integrating it; [evidence PR #45](https://github.com/CrispStrobe/cowgol/pull/45)
-   follows #44. Preserve the original producer identities. A changed
-   prospective tree requires fresh applicable gates.
+4. #42 and #39 are now integrated. Preserve their qualified implementation
+   histories while reconciling evidence #43 then #38. Stack/reconcile #44
+   on the final #38 evidence candidate and qualify its exact prospective
+   tree. Integrate #43, #38 and then #44 only after their respective actual
+   gates pass and the prospective trees remain unchanged;
+   [evidence PR #45](https://github.com/CrispStrobe/cowgol/pull/45) follows
+   #44. Preserve the original producer identities. A changed prospective
+   tree requires fresh applicable gates.
 5. Evidence/tracker changes retain their own routine CI and exact integration
    identity. Later documentation cannot create an earlier execution result.
 

@@ -262,7 +262,7 @@ target IDs proposed in a card do not exist until implemented.
 | [B06 child tasks](doc/wasm-portability-roadmap.md#b06) | Seven separate SDK-board compiler packages | C01, D03; STM32 pilot then one board per task |
 | [L01](doc/wasm-portability-roadmap.md#l01) | Owned 6502 core with complete BBC Tube host contract | Ready; optional MIT lib6502 retention acceptable |
 | [L02](doc/wasm-portability-roadmap.md#l02) | Permissive 6303/Fuzix executor | D02 reference isolation; D03 package |
-| [L03](doc/wasm-portability-roadmap.md#l03) | Separate 68000 CPU from legacy SoftFloat/FPU closure | L03a native 68000 source-isolation increment saved in [PR #44](https://github.com/CrispStrobe/cowgol/pull/44); clean local execution/closure gates and the focused Intel macOS job pass with verified artifacts; remaining hosted/artifact gates remain; full FPU and D03 distribution disposition remain |
+| [L03](doc/wasm-portability-roadmap.md#l03) | Separate 68000 CPU from legacy SoftFloat/FPU closure | L03a native 68000 increment in [PR #44](https://github.com/CrispStrobe/cowgol/pull/44): original `d835a547` tree passes all six actual hosted jobs with five independently verified archives; fresh combined-tree qualification and integration remain; full FPU and D03 distribution disposition remain |
 | [L04](doc/wasm-portability-roadmap.md#l04) | Resolve/replace Amiga CP/M linker-script provenance | D03 manifest; preserve image contract |
 | [L05 child tasks](doc/wasm-portability-roadmap.md#l05) | Portable packages for each remaining native ABI | Per-row prerequisites; keep native support |
 | [T01](doc/wasm-portability-roadmap.md#t01) | Exact host/target/stage matrix and required CI gates | Inventory ready; evidence from each target task |
