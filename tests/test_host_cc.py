@@ -4,6 +4,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import shlex
 import shutil
 import struct
 import subprocess
@@ -77,6 +78,17 @@ class HostDriverBoundaryTests(unittest.TestCase):
             with self.subTest(options=options), mock.patch.object(DRIVER.subprocess, "run") as child:
                 with self.assertRaisesRegex(ValueError, "aliases|existing regular file"):
                     DRIVER.compile_c(self.config, [*options, str(self.source), "-o", str(self.binary)])
+                child.assert_not_called()
+                self.assertEqual(self.binary.read_bytes(), b"previous output")
+
+    def test_response_file_option_values_are_rejected_without_invoking_a_child(self):
+        # LLVM expands @tokens before option parsing. An apparent include
+        # directory or macro value can therefore inject secondary outputs.
+        for option in ("-I", "-D", "-U", "-isystem", "-iquote", "-include", "-imacros", "-x"):
+            with self.subTest(option=option), mock.patch.object(DRIVER.subprocess, "run") as child:
+                with self.assertRaisesRegex(ValueError, "response-file"):
+                    DRIVER.compile_c(self.config, [option, "@escape.rsp", str(self.source),
+                                                   "-o", str(self.binary)])
                 child.assert_not_called()
                 self.assertEqual(self.binary.read_bytes(), b"previous output")
 
@@ -235,6 +247,37 @@ int main(int argc, char **argv) {
         (self.work / "stdio.h").write_text('#error "ambient non-musl header selected"\n')
         environment = dict(os.environ, CPATH=str(self.work), C_INCLUDE_PATH=str(self.work))
         result = self.invoke(self.source, "-o", self.binary, environment=environment)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_response_file_value_cannot_overwrite_an_unrelated_file(self):
+        victim = self.work / "unrelated file"
+        victim.write_bytes(b"previous unrelated contents")
+        response = self.work / "escape.rsp"
+        response.write_text(shlex.join([".", "-serialize-diagnostics", str(victim)]))
+        original_source = self.source.read_bytes()
+        result = self.invoke("-I", "@" + str(response), self.source, "-o", self.binary)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("response-file", result.stderr)
+        self.assertEqual(victim.read_bytes(), b"previous unrelated contents")
+        self.assertEqual(self.source.read_bytes(), original_source)
+        self.assertEqual(self.binary.read_bytes(), b"previous output")
+        self.assertFalse(list(self.work.glob("cowgol-native-*")))
+        # A refused request must not poison a subsequent ordinary build.
+        result = self.invoke(self.source, "-o", self.binary)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        result = subprocess.run([self.binary], capture_output=True, text=True, timeout=5)
+        self.assertEqual((result.returncode, result.stdout), (0, "42\n"))
+
+    def test_literal_at_paths_remain_valid_when_not_forwarded_as_response_tokens(self):
+        includes = self.work / "@headers"
+        includes.mkdir()
+        (includes / "selected.h").write_text("#define SELECTED 42\n")
+        self.source.write_text('#include <selected.h>\nint main(void) { return SELECTED - 42; }\n')
+        result = subprocess.run([sys.executable, str(SCRIPT), "-I@headers", self.source.name,
+                                 "-o", "@program"], cwd=self.work,
+                                capture_output=True, text=True, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        result = subprocess.run([self.work / "@program"], capture_output=True, text=True, timeout=5)
         self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_false_success_and_dynamic_output_are_rejected_before_publication(self):
