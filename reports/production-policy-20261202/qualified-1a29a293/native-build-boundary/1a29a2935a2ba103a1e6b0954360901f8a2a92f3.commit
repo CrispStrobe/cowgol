@@ -1,0 +1,7 @@
+tree 239e4296b7a609d8521c9c28dadedd7ae3d8f8c6
+parent e02bbd814a661d8c2374287d10c7a6f845f10974
+parent 0d4d7adc596233f394ef07fb93c761dfaee6bf7a
+author CrispStrobe <154636388+CrispStrobe@users.noreply.github.com> 1796235442 +0100
+committer CrispStrobe <154636388+CrispStrobe@users.noreply.github.com> 1796235442 +0100
+
+Validate DOS storage bounds before NASM evaluation in the combined production build

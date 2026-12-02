@@ -1,0 +1,293 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "commit": "d6b4ecca09b0270d3ee74601bc90e0c08fa66197",
+      "tree": "ca8add664e8bc66cc05140602c7c722af15601d0"
+    },
+    {
+      "commit": "ef30b2a2940c9f4f8b359ad78d42817a26cf0d88",
+      "tree": "ca8add664e8bc66cc05140602c7c722af15601d0"
+    },
+    {
+      "commit": "dcbc2616ba8a2d771002861630ecfb5065f8c911",
+      "tree": "e5bb01c963dcf088edaab0748836bf17a0d41a07"
+    },
+    {
+      "commit": "1a29a2935a2ba103a1e6b0954360901f8a2a92f3",
+      "tree": "239e4296b7a609d8521c9c28dadedd7ae3d8f8c6"
+    }
+  ],
+  "logs": [
+    {
+      "path": "core/bootstrap-1.log.gz",
+      "uncompressedBytes": 4960,
+      "uncompressedSha256": "8fe359a758fa8b75a126dca9e01f46cf75cc32369e8b0dd8e0f74a711e8c975c",
+      "compressedSha256": "ac9c25f5602ef2830cc2f4bac419aef6788f192ff4070740bd0b56b10a335ea5"
+    },
+    {
+      "path": "core/bootstrap-2.log.gz",
+      "uncompressedBytes": 3460,
+      "uncompressedSha256": "a400715f8c3155ebfbaa09ded23e8581406326f393071b15aa2f4fbb2fbc78c0",
+      "compressedSha256": "5a797f7596135853eb234617d20ee792c55884cb3f16fb29fb850411d7695f1d"
+    },
+    {
+      "path": "core/core-build.log.gz",
+      "uncompressedBytes": 80459,
+      "uncompressedSha256": "85806af26edc164fb9c5e8113da8b7bf3a68dd3a258613e0627904148c758676",
+      "compressedSha256": "9f8519b850d2b9311af4b4489020e5fe5aab02b0463e56403c1079c2048737a9"
+    },
+    {
+      "path": "core/full-missing-input.log.gz",
+      "uncompressedBytes": 3720,
+      "uncompressedSha256": "ba9c8fc81ed2c0b91ac1a0e5be560b074f942f43a952c55279218d276f1ac7f6",
+      "compressedSha256": "3a4c8052983f447017ec5e505b751b41cb3d41273f671d6286842c447fc90997"
+    },
+    {
+      "path": "core/published-bootstrap-execution.log.gz",
+      "uncompressedBytes": 3,
+      "uncompressedSha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+      "compressedSha256": "216c6cc7ba062437a7ba63b6ad660009b0f1d923c9b12bcc7ca3782f632294f5"
+    },
+    {
+      "path": "core/published-bootstrap-runtime.log.gz",
+      "uncompressedBytes": 0,
+      "uncompressedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "compressedSha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec"
+    },
+    {
+      "path": "selected/bk10dx-no-reference.log.gz",
+      "uncompressedBytes": 1734,
+      "uncompressedSha256": "3d54d88028ac1dcaf27861465e170ff89649c28c3b52f06006af67bb9743a944",
+      "compressedSha256": "d48285a0c5dee3cf6b776901cab55709f1ff3bd1cfa353f8c728b437285ba302"
+    },
+    {
+      "path": "selected/cpm-build-unix-check.log.gz",
+      "uncompressedBytes": 22443,
+      "uncompressedSha256": "c0bdcf441a6831c4abb55aab0a210a12f64d262b568ddea1b63fbb8aacae579c",
+      "compressedSha256": "c6a7ef5d4566e051a3d5ff9f91a4ce884d8ac51ab769c4308d2fd8a5625979c5"
+    },
+    {
+      "path": "selected/cpm-build.log.gz",
+      "uncompressedBytes": 12688,
+      "uncompressedSha256": "703aedda1fdef320e1b2c4448b1684189a6e3d4e9994d96780284ba1140c7109",
+      "compressedSha256": "f2a0066ca36a703139d5e9b486d7049658527c776bd6e7eb37391de0bda49886"
+    },
+    {
+      "path": "selected/cpm-check.log.gz",
+      "uncompressedBytes": 44731,
+      "uncompressedSha256": "6951fa83607f8776605801b6a6409124e4d4be1fdf255fbaa25a28ff885d143f",
+      "compressedSha256": "923e9fe69680a183e8a3918769254a0bee6a8069a7f42ce58be9fb53f079d37c"
+    },
+    {
+      "path": "selected/cpm-missing-owned-assembler.log.gz",
+      "uncompressedBytes": 1702,
+      "uncompressedSha256": "66d83ad0add78e813b5af1b8d97c2a102b3a2b9789fba877bbbceb46e3af22c1",
+      "compressedSha256": "48a18952c70b6d24336e9f3027f96987d8aedd2bd0136fe4a8186e6662a4f5f0"
+    },
+    {
+      "path": "selected/cpm-missing-reference.log.gz",
+      "uncompressedBytes": 1699,
+      "uncompressedSha256": "1d0d29841b17fc9c4d35659df5677dcf8e8c24f8e564611d9420246e3d993f6c",
+      "compressedSha256": "cdccd2755f08b7483906a9501b28882c3fb8a1f39918e80a9310b5e809bba93c"
+    },
+    {
+      "path": "selected/cpm-owned-without-zmac.log.gz",
+      "uncompressedBytes": 660,
+      "uncompressedSha256": "09083f221904823b1e7650ee682e0aba7d10cf5eac04a8ec177b42cbc8329e8d",
+      "compressedSha256": "5fa0177617a45c38b35a776f1cd4dad4d5dcc1175fb5f17126a2a183e428aa63"
+    },
+    {
+      "path": "selected/cpm-package-inputs.log.gz",
+      "uncompressedBytes": 7173,
+      "uncompressedSha256": "5f68e4bdfb70683512f8017118d0ac78a574b5eae3d102114b775b9093c8261a",
+      "compressedSha256": "fd505fec17f5ce6efca19459f165744bafb7da801923a85e5083bddcc528f145"
+    },
+    {
+      "path": "selected/cpm-package-missing-zmac.log.gz",
+      "uncompressedBytes": 740,
+      "uncompressedSha256": "7508509ee5beb7773e3cdfecb0d502c7d16b8478b6408ac7e441d82d2e312799",
+      "compressedSha256": "a342a2c0eef21b5b418b837e5aab7ff04ccd5dac21ac6ade880d1f72f1319db2"
+    },
+    {
+      "path": "selected/cpm-package-native-consumers.log.gz",
+      "uncompressedBytes": 6432,
+      "uncompressedSha256": "cbd62e5f3919e3db19c4d725a134b0d1015b10dca752954870ebb34bb465b25c",
+      "compressedSha256": "8755b1170c275e7913003899312085963969bd6cab7dc70344ba8a2b647e0d94"
+    },
+    {
+      "path": "selected/cpm-package-restored.log.gz",
+      "uncompressedBytes": 612,
+      "uncompressedSha256": "f9756174a918067d886c4df6106962e90f674c8f12d4d898c8d99c5ca622c1fa",
+      "compressedSha256": "c8297e010a744897639d329887e13b9870893dc22db084ec7b37f69f35dc02ad"
+    },
+    {
+      "path": "selected/cpm-package-with-zmac.log.gz",
+      "uncompressedBytes": 920,
+      "uncompressedSha256": "42b286bd9964da1110dcf173db39c84474bcb7d415304839e4e071e339c4ab51",
+      "compressedSha256": "b350d3cf7e88b0b7879c886467b3dcb7a5a47c5c1dd83ef938be32abb803b1b2"
+    },
+    {
+      "path": "selected/cpm-restored-metadata.log.gz",
+      "uncompressedBytes": 660,
+      "uncompressedSha256": "09083f221904823b1e7650ee682e0aba7d10cf5eac04a8ec177b42cbc8329e8d",
+      "compressedSha256": "5fa0177617a45c38b35a776f1cd4dad4d5dcc1175fb5f17126a2a183e428aa63"
+    },
+    {
+      "path": "selected/cpm-stale-metadata-rejected.log.gz",
+      "uncompressedBytes": 1637,
+      "uncompressedSha256": "76f618dca4c52c6106e3b767f81cfa526d22cc16c60d784d393d7f49d1139b00",
+      "compressedSha256": "b5103493fe2c40d85c6b1525bdfd17195162062541329a38312b4241dc89b3b8"
+    },
+    {
+      "path": "selected/dos-build.log.gz",
+      "uncompressedBytes": 7318,
+      "uncompressedSha256": "8ba96e5f3e6f5957f7b7909fb6e177dbfd3188cd8d3cd2bc37f35eb3c4ab343e",
+      "compressedSha256": "ca5f4b884540fc5b4d1af59ed879283ffb211060cea2f95d6c4b849f0a3adfa5"
+    },
+    {
+      "path": "selected/dos-check.log.gz",
+      "uncompressedBytes": 18125,
+      "uncompressedSha256": "a6290860443bd5ed6b60e4689e062c8b2a4672e8e5780438c0c814dee9ca8f78",
+      "compressedSha256": "5e0348f4a78fa01849fdee48a63b0bfc1a3e8e6fe3041a164306c43d5c4fabd1"
+    },
+    {
+      "path": "selected/dos-missing-linker.log.gz",
+      "uncompressedBytes": 1732,
+      "uncompressedSha256": "d746ef3205c5a93b66666c48f939f96a3cfdb3f888cfb411b154a635fbf77627",
+      "compressedSha256": "cd6867870f6dadf1c3d8d75691bcd472278fe7534033d31d117b324f7e5b27e2"
+    },
+    {
+      "path": "selected/dos-missing-reference.log.gz",
+      "uncompressedBytes": 1702,
+      "uncompressedSha256": "70bd5fe61bc253857c17159a4e417dc2b79e28b72cd02986f985b032ae9fd8cb",
+      "compressedSha256": "1df885953e72b91a588632e0dd7f060b83f3b6add99dc27ecd6d693beb936d56"
+    },
+    {
+      "path": "selected/full-missing-input.log.gz",
+      "uncompressedBytes": 3789,
+      "uncompressedSha256": "0093839de8dfc1e314ebe183ec9e31118e5476c055e5a3f3f49ce65e83d333d9",
+      "compressedSha256": "2e9d4886417f967561ab4d0407e68c1301d75138cc145ad79dfc1bb4b5b25498"
+    },
+    {
+      "path": "selected/fuzix-build.log.gz",
+      "uncompressedBytes": 8044,
+      "uncompressedSha256": "04243cda4ab21402bee83b114f3c52bc552579bd16caa68dab8c30364cc8b16d",
+      "compressedSha256": "9cf1cf7690ed251cf78d3297346f38f4b74d365f0fe79fbcc1e95db10268e288"
+    },
+    {
+      "path": "selected/fuzix-missing-reference-cpu.log.gz",
+      "uncompressedBytes": 1729,
+      "uncompressedSha256": "e99dc5a113a16daeebac87bd4165abc24eb53fea79d3883931543e05b7a8ff92",
+      "compressedSha256": "5f8231301561621ac618a18d4b6b8b3e628fed2d0de471d5634ecd6ab71ad81c"
+    },
+    {
+      "path": "selected/fuzix-missing-reference.log.gz",
+      "uncompressedBytes": 1726,
+      "uncompressedSha256": "9a420709918f3534b7946e583d85f2524c89d1b606b4c06925417a104e0fdbaa",
+      "compressedSha256": "a5c819f7babb7852f60d5b60333098d040d014943cec3fa5edbe5f9e3f59600d"
+    },
+    {
+      "path": "selected/fuzix-production-restored.log.gz",
+      "uncompressedBytes": 619,
+      "uncompressedSha256": "6de756306b44a99e3ed44e91ae23cb3b72af20d1bce85a60cbd2706c1d5cddc0",
+      "compressedSha256": "87284bc4a07a80dfaa8297a41dc5611905424306b9cab45fe0413b3262573427"
+    },
+    {
+      "path": "selected/fuzix-reference-check.log.gz",
+      "uncompressedBytes": 18589,
+      "uncompressedSha256": "aed8581a0083ba764c098b7f5cdbb8b04ec0fca491ac02272afd9e9e96276ae5",
+      "compressedSha256": "3d7e0743ad8237d869c17816a052111fcb010d56cc33ddb5dde0f6f9ebe17347"
+    },
+    {
+      "path": "selected/host-cc-override.log.gz",
+      "uncompressedBytes": 6319,
+      "uncompressedSha256": "60776ab68e931441d313a754eea81cb9e6499991a6b7520a65700747575ac712",
+      "compressedSha256": "c3249626fcf4320d4f76e43a0d274a3553ddf37f81234c542e0de64eaf46bd6c"
+    },
+    {
+      "path": "selected/host-restored-toolchain.log.gz",
+      "uncompressedBytes": 561,
+      "uncompressedSha256": "e2789aa800503f2c01bbabd81d6f37612bbc4360194da1bfa744121a749d9893",
+      "compressedSha256": "029bba56f3955b9f4172745af95790540e4974613178d5069a5338c32c01e238"
+    },
+    {
+      "path": "selected/host-stale-toolchain-rejected.log.gz",
+      "uncompressedBytes": 2562,
+      "uncompressedSha256": "8d211d68ac317ee7c77d43c458ff338986d9b690b97f7a5822ae94b04d3bf007",
+      "compressedSha256": "7166513843c91ca5de293fd01477ee505a4af3d54edfb25becae903d0b1cadfb"
+    },
+    {
+      "path": "selected/missing-selected-command.log.gz",
+      "uncompressedBytes": 321,
+      "uncompressedSha256": "251ef78b1ca5def675fb45da5ad0ad9794b5821d7bd903330e8fe1b77d888988",
+      "compressedSha256": "968e6b6fbc316d9a16710a60b4991958fef539643bc519159a619862d3d184d9"
+    },
+    {
+      "path": "selected/mixed-profiles.log.gz",
+      "uncompressedBytes": 104,
+      "uncompressedSha256": "125e1266286c78dff7e93adfdbd70a069b90a5490c76522b0cb049affa5f27c8",
+      "compressedSha256": "2b21b99cd7b84aec4898cc99ebb8e484f04b52cb086c4bb77ba2ff16bb588d8d"
+    },
+    {
+      "path": "selected/pdp11-check.log.gz",
+      "uncompressedBytes": 28205,
+      "uncompressedSha256": "d7ea4f0262a69a53e47c39f069dba2d3ae918d0399baa6d1f2ce1d37464765dc",
+      "compressedSha256": "a323ad2a4073cb4aa717fbb4080da122339e6e27bc499662b998d62fcbd7d0a7"
+    },
+    {
+      "path": "selected/unknown-target.log.gz",
+      "uncompressedBytes": 1645,
+      "uncompressedSha256": "1de7f24f0092820069452dc316fbd5740f59d66f016b1c03f260e06eed5bef18",
+      "compressedSha256": "732e4d3edec9dd08812a500909afcfbff501bba9dcd11248110ee4d109661205"
+    },
+    {
+      "path": "production/explicit-djlink-reference.log.gz",
+      "uncompressedBytes": 2596,
+      "uncompressedSha256": "c180ffb0aabdeea07a792b7fe54e3e95ca2abbf733ec8fca9c2022786823f2bf",
+      "compressedSha256": "ec22f0d675c50f2712cb155554dcf7e4d9575a8895583e0410c13b1467261cab"
+    },
+    {
+      "path": "production/explicit-reference-refusal.log.gz",
+      "uncompressedBytes": 3964,
+      "uncompressedSha256": "cba6125138e4023189d40415b6539bac38dc17e84e739c72bf71ffa6a3a8e13b",
+      "compressedSha256": "2d083892801b1b486b65699889a14c577892366b6e898def82474edb7f5146ef"
+    },
+    {
+      "path": "production/normal-after-reference.log.gz",
+      "uncompressedBytes": 965,
+      "uncompressedSha256": "1118fe750ff73ce50a2c151eaf5db3c38e8faa965570416d1624936b49b66047",
+      "compressedSha256": "9e46ea74ae9cf46b5345a9d3eccaba43cd4dea037f37d83b32a61a01d5a28a26"
+    },
+    {
+      "path": "production/normal-after-refusal.log.gz",
+      "uncompressedBytes": 965,
+      "uncompressedSha256": "1118fe750ff73ce50a2c151eaf5db3c38e8faa965570416d1624936b49b66047",
+      "compressedSha256": "9e46ea74ae9cf46b5345a9d3eccaba43cd4dea037f37d83b32a61a01d5a28a26"
+    },
+    {
+      "path": "production/normal-alias-all.log.gz",
+      "uncompressedBytes": 22,
+      "uncompressedSha256": "8c35b1682f73592d30612d7b0fabdb384fcfff35cb5a076cb48b85b1368aa794",
+      "compressedSha256": "477c74f8a4b493ef1d65e0de0be589add8e753e0fd2730b0d5360bb507ce6f8b"
+    },
+    {
+      "path": "production/normal-alias-production.log.gz",
+      "uncompressedBytes": 22,
+      "uncompressedSha256": "8c35b1682f73592d30612d7b0fabdb384fcfff35cb5a076cb48b85b1368aa794",
+      "compressedSha256": "477c74f8a4b493ef1d65e0de0be589add8e753e0fd2730b0d5360bb507ce6f8b"
+    },
+    {
+      "path": "production/normal-default.log.gz",
+      "uncompressedBytes": 211733,
+      "uncompressedSha256": "a2d14b993efbc49542e408accd19fb2ce453de45a6d5d4498317c95e49204f10",
+      "compressedSha256": "7a508e4ce90627f46277e65146d9ad123e6469e4f60c60e846d5809f2c2a0c92"
+    },
+    {
+      "path": "production/normal-host-execution.log.gz",
+      "uncompressedBytes": 14,
+      "uncompressedSha256": "d9014c4624844aa5bac314773d6b689ad467fa4e1d1a50a1b8a99d5a95f72ff5",
+      "compressedSha256": "a31a7b476ce03c9b081c7ade0a18c4bdf7ccf9011f977b7f5e536cf0f7edfa72"
+    }
+  ]
+}
