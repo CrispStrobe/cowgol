@@ -222,6 +222,22 @@ int main(int argc, char **argv) {
         result = subprocess.run([self.binary, "13"], capture_output=True, text=True, timeout=5)
         self.assertEqual((result.returncode, result.stdout), (0, "wide division passed\n"))
 
+    def test_explicit_c_language_does_not_apply_to_linker_runtime_inputs(self):
+        source = self.work / "source without extension"
+        source.write_bytes(self.source.read_bytes())
+        result = self.invoke("-x", "c", source, "-o", self.binary)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        result = subprocess.run([self.binary], capture_output=True, text=True, timeout=5)
+        self.assertEqual((result.returncode, result.stdout), (0, "42\n"))
+        # The same language override still works for separate compilation.
+        obj = self.work / "program.o"
+        result = self.invoke("-x", "c", "-c", source, "-o", obj)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        result = self.invoke(obj, "-o", self.binary)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        result = subprocess.run([self.binary], capture_output=True, text=True, timeout=5)
+        self.assertEqual((result.returncode, result.stdout), (0, "42\n"))
+
     def test_compile_error_and_missing_runtime_preserve_previous_output(self):
         self.source.write_text("this is not valid C\n")
         result = self.invoke(self.source, "-o", self.binary)

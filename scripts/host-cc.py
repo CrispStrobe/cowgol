@@ -276,6 +276,9 @@ def compile_c(config, arguments):
             runtime = config["runtime"]
             words = ["-nostdlib", "-static", f"--ld-path={config['lld']}",
                      str(runtime["crt1.o"]), str(runtime["crti.o"]), *words,
+                     # A caller's -x c applies to following inputs. Restore
+                     # suffix-based handling for our object/archive inputs.
+                     "-x", "none",
                      "-Wl,--start-group", str(runtime["libc.a"]), str(runtime["compiler-rt"]),
                      "-Wl,--end-group", str(runtime["crtn.o"])]
         result = subprocess.run([*config["clang"], *flags, *words], env=environment)
