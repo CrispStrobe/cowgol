@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "implementation": "d835a5478a81dd07cfb157f1e59058170dfd0c93",
+  "hostedCheckout": "328fb41d827a580708be33590d8099665f5cda01",
+  "tree": "b43f954011af775b7b25dd62d490eeb2c108ba5b",
+  "commitObjects": [
+    {
+      "file": "d835a5478a81dd07cfb157f1e59058170dfd0c93.commit.gz",
+      "gitObjectId": "d835a5478a81dd07cfb157f1e59058170dfd0c93",
+      "tree": "b43f954011af775b7b25dd62d490eeb2c108ba5b",
+      "parents": [
+        "e057ccea3c710f4f28d15b774017a2024375f1cf"
+      ],
+      "size": 345,
+      "sha256": "4d414e640f83ca12812aefafe035a9843fc17d064b677caf72b3b16185eee08c",
+      "encoding": "gzip",
+      "sizeScope": "decompressed Git object content",
+      "compressedSize": 226,
+      "compressedSha256": "2c5fdad93f25b6d421aeb5ecdf60c43de0758166cfdc433ae5255617cd4a4016"
+    },
+    {
+      "file": "328fb41d827a580708be33590d8099665f5cda01.commit.gz",
+      "gitObjectId": "328fb41d827a580708be33590d8099665f5cda01",
+      "tree": "b43f954011af775b7b25dd62d490eeb2c108ba5b",
+      "parents": [
+        "fac19bb8b3764a73710ee8bad70bc99a98dc995c",
+        "d835a5478a81dd07cfb157f1e59058170dfd0c93"
+      ],
+      "size": 1201,
+      "sha256": "a72b4c6167f56075937b95d730c2578b1ccc78f32b8be0b6951a034ecfae0719",
+      "encoding": "gzip",
+      "sizeScope": "decompressed Git object content",
+      "compressedSize": 869,
+      "compressedSha256": "7bcf90aa7dad3d98995108655c652dd099c51c3347f4e78d29231696be85c1c8"
+    }
+  ],
+  "workflows": [
+    {
+      "path": ".github/workflows/musashi.yml",
+      "blob": "acf0ba3d18b9ccf46a3308980c5d9195fd45a724",
+      "matchesAcceptanceInventory": true
+    },
+    {
+      "path": ".github/workflows/ccpp.yml",
+      "blob": "e3c8dacfbd1c505fe3581687589614de623b216c",
+      "matchesAcceptanceInventory": true
+    },
+    {
+      "path": ".github/workflows/core-build.yml",
+      "blob": "fe575a069364d34bf332711361c24288cbef062d",
+      "matchesAcceptanceInventory": true
+    },
+    {
+      "path": ".github/workflows/brickwright.yml",
+      "blob": "fcc23811004ae203b2965955a49eb752461d2e45",
+      "matchesAcceptanceInventory": true
+    }
+  ]
+}

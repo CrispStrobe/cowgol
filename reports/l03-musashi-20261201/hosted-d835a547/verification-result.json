@@ -1,0 +1,87 @@
+{
+  "status": "passed",
+  "implementation": "d835a5478a81dd07cfb157f1e59058170dfd0c93",
+  "hostedCheckout": "328fb41d827a580708be33590d8099665f5cda01",
+  "tree": "b43f954011af775b7b25dd62d490eeb2c108ba5b",
+  "jobs": [
+    143021425628,
+    143021425886,
+    143021426026,
+    143021426033,
+    143021426129,
+    143021426554
+  ],
+  "archives": [
+    {
+      "id": 15548140781,
+      "name": "cowgol-selected-target-evidence",
+      "size": 31669,
+      "sha256": "16893a921e8c8c193b62000b3d87c83dacdc8bde847cfe7684b83386465d51f1",
+      "members": 22
+    },
+    {
+      "id": 15547532590,
+      "name": "cowgol-isolated-core-evidence",
+      "size": 13071,
+      "sha256": "1a07aa3be2d2da8065e9e6d57aa119110f2fa31c55836a7799c3937bc97d1a0c",
+      "members": 7
+    },
+    {
+      "id": 15547372287,
+      "name": "cowasm-z80-native-qualification",
+      "size": 1673631,
+      "sha256": "25de0475cc4b09a6bbdaa678ec865603e64c33142a0aebdddaf7344da3ae901b",
+      "members": 1124
+    },
+    {
+      "id": 15547025437,
+      "name": "musashi-68000-macos-15-intel",
+      "size": 196846,
+      "sha256": "3977b595952b5fb0adcf927490af324c8f9e129fd56cf71fb016c4344dbbeaf2",
+      "members": 63
+    },
+    {
+      "id": 15546051704,
+      "name": "musashi-68000-ubuntu-24.04",
+      "size": 113328,
+      "sha256": "832e3e486b0a71aaf93a04a3f35bd7c15cd7fddf54f98208fe0517c007d2950e",
+      "members": 63
+    }
+  ],
+  "focused": [
+    {
+      "host": "musashi-68000-macos-15-intel",
+      "sourceInputs": 117,
+      "testSources": 2,
+      "commands": 28,
+      "cpuCases": 12,
+      "fpuCases": 1,
+      "loaderCases": 2,
+      "incompatibleProfiles": 7
+    },
+    {
+      "host": "musashi-68000-ubuntu-24.04",
+      "sourceInputs": 117,
+      "testSources": 2,
+      "commands": 28,
+      "cpuCases": 12,
+      "fpuCases": 1,
+      "loaderCases": 2,
+      "incompatibleProfiles": 7
+    }
+  ],
+  "nativeCompilerCohorts": {
+    "amigacpm": 46,
+    "ataritos": 46,
+    "lx68k": 46
+  },
+  "z80Qualification": {
+    "cases": 49,
+    "executions": 96,
+    "hostedCases": 6,
+    "sourceBindings": 264,
+    "hostedSourceBindings": 171,
+    "payloadBindings": 944
+  },
+  "scope": "Independent source/content verification of preserved successful hosted observations; does not execute downloaded binaries or qualify a future reconciled tree."
+}

@@ -8,25 +8,37 @@ done. Read its shared handoff and qualification requirements before starting.
 
 ## Current integration checkpoint: 2 December 2026
 
-The repaired optional native oracle and the public Z80 corpus-compatibility
-increment are integrated, in their required order:
+The repaired optional native oracle, public Z80 corpus-compatibility increment
+and their evidence are integrated, followed by bounded L03a:
 
 | Scoped increment | Qualified implementation | Integration and evidence |
 | --- | --- | --- |
 | A04b optional uz80as oracle and shared runner repairs | `b63d07e8`, tree `e8b1e729`; all **18 actual hosted jobs** passed | [PR #42](https://github.com/CrispStrobe/cowgol/pull/42) merged at `645ac9ce`; [complete hosted audit](reports/a04b-uz80as-20261201/hosted-b63d07e8/README.md) verifies all 21 archives and their contents |
 | A03 public corpus-compatibility and Z80 branch-layout repairs | `ae3deba4`, tree `2de1d5fe`; all **53 actual hosted jobs** passed | [PR #39](https://github.com/CrispStrobe/cowgol/pull/39) retargeted to main and merged at `91be4e4a` with the unchanged qualified tree; [complete hosted audit](reports/a03-corpus-adoption-20261201/hosted-ae3deba4/README.md) verifies all 55 archives and 53 full job logs |
+| A04b evidence | `737f6537`, tree `1d51a5c1`; both actual routine jobs passed | [PR #43](https://github.com/CrispStrobe/cowgol/pull/43) merged at `e7552472` with its exact qualified tree |
+| A03 evidence | `05de4917`, tree `8feffe80`; both actual routine jobs passed | [PR #38](https://github.com/CrispStrobe/cowgol/pull/38) retargeted to main and merged at `64bd82ae` with its exact qualified tree |
+| L03a native 68000 dependency isolation | `ea63ea65`, tree `ee6fec74`; all **six actual hosted jobs** passed | [PR #44](https://github.com/CrispStrobe/cowgol/pull/44) merged at `e39beb6e` with the exact qualified tree; the [complete audit](reports/l03-musashi-20261201/hosted-ea63ea65/README.md), finished after integration, verifies all five archives and six full logs |
 
-Main and master were verified at `91be4e4a028616d179f7ac47b755d733f5763c03`.
-The [integration receipt](reports/a04b-uz80as-20261201/hosted-b63d07e8/integration-receipt.json)
-keeps both implementation and hosted producer identities. The
-[initial continuation audit](reports/continuation-20261202/README.md)
-accounts for all 114 remote heads observed before integration. Re-read live
-refs before further changes; these saved identities are not update leases.
+The [resumption-start audit](reports/continuation-20261202/resumption-start.json)
+accounts for **115 live heads** at 09:44:41 CET (08:44:41 UTC): main was
+`e39beb6e`, master was `64bd82ae`, and the saved Amiga loader continuation
+was the only added branch since the earlier 114-head audit. Historical
+experiments and preview commits remain preserved. Re-read live refs before
+updates; these observations are not ref-update leases.
 
-Evidence PRs #43/#38 are reconciled on the completed implementations and
-retain their own routine-check and exact-tree integration gates.
-L03a PR #44 must qualify the resulting combined tree before integration;
-its earlier six successful jobs retain their original source identity.
+The earlier [evidence integration receipt](reports/continuation-20261202/evidence-integration/README.md)
+preserves the four routine jobs, complete logs, exact #43/#38 merge trees and
+its original **114-head** recheck. The A04b/A03
+[integration receipt](reports/a04b-uz80as-20261201/hosted-b63d07e8/integration-receipt.json)
+retains both implementation and hosted producer identities.
+
+L03a's complete combined-tree audit binds hosted checkout `be16b61e` and
+integration `e39beb6e` to the same `ee6fec74` tree. It was completed after
+#44 merged; the earlier pending snapshot and original `d835a547` / tree
+`b43f9540` results remain unchanged. Evidence
+[PR #45](https://github.com/CrispStrobe/cowgol/pull/45) reconciles integrated
+main, preserves interrupted work at remote checkpoint `d03f99c3`, and
+retains its own routine checks and unchanged prospective-tree gate.
 Private-corpus consumer integration, actual application assets (P02), the
 historical relocatable-object route, optional-reference distribution and
 D03 source attribution remain separate gates. The package's
@@ -303,8 +315,10 @@ After #42 integrated, #39 was retargeted to main and the unchanged prospective
 tree verified. It merged at `91be4e4a028616d179f7ac47b755d733f5763c03` with
 exact qualified tree `2de1d5fe278dcfb4fd41b7463dce557d263bad5d` and both parents
 preserved. This tracker remains evidence-only; documentation commits do not
-become package producers. Reconciled evidence #43/#38 retain their own routine
-checks and exact-tree integration gates. Queued, cancelled and skipped checks
+become package producers. Reconciled evidence #43/#38 subsequently passed
+their two routine jobs each and integrated at `e7552472` / `64bd82ae` with
+unchanged qualified trees; the [new receipt](reports/continuation-20261202/evidence-integration/README.md)
+preserves those separate source bindings. Queued, cancelled and skipped checks
 are not passes. Private archive verification/integration and later application
 adoption remain separate.
 See the [continuation record](reports/a03-corpus-adoption-20261201/README.md).
@@ -377,7 +391,7 @@ target IDs proposed in a card do not exist until implemented.
 | [B06 child tasks](doc/wasm-portability-roadmap.md#b06) | Seven separate SDK-board compiler packages | C01, D03; STM32 pilot then one board per task |
 | [L01](doc/wasm-portability-roadmap.md#l01) | Owned 6502 core with complete BBC Tube host contract | Ready; optional MIT lib6502 retention acceptable |
 | [L02](doc/wasm-portability-roadmap.md#l02) | Permissive 6303/Fuzix executor | D02 reference isolation; D03 package |
-| [L03](doc/wasm-portability-roadmap.md#l03) | Separate 68000 CPU from legacy SoftFloat/FPU closure | Analysis ready; preserve all 68k routes |
+| [L03](doc/wasm-portability-roadmap.md#l03) | Separate 68000 CPU from legacy SoftFloat/FPU closure | Bounded L03a integrated through #44 at `e39beb6e`; six jobs/five archives verified; retained FPU and D03 distribution disposition remain open |
 | [L04](doc/wasm-portability-roadmap.md#l04) | Resolve/replace Amiga CP/M linker-script provenance | D03 manifest; preserve image contract |
 | [L05 child tasks](doc/wasm-portability-roadmap.md#l05) | Portable packages for each remaining native ABI | Per-row prerequisites; keep native support |
 | [T01](doc/wasm-portability-roadmap.md#t01) | Exact host/target/stage matrix and required CI gates | Inventory ready; evidence from each target task |
@@ -506,8 +520,9 @@ A03 #39 incorporated this repair at `ae3deba4` (tree `2de1d5fe`), preserving
 both `47075613` and `b63d07e8` as parents. All **53 selected actual jobs** across
 15 workflows then passed. After #42 integrated, #39 retargeted from its
 temporary prerequisite branch to main, retained its exact prospective tree
-and merged at `91be4e4a`. Evidence #38/#43 retains its own reconciliation and
-routine-check gates. The frozen 1 December 23:19:30 CET queue snapshot remains
+and merged at `91be4e4a`. Evidence #43 then #38 subsequently integrated at
+`e7552472` and `64bd82ae`, each after both actual routine jobs passed and its
+prospective tree was verified unchanged. The frozen 1 December 23:19:30 CET queue snapshot remains
 historical: #42 then had 11 queued and seven uncreated jobs, and #39 had 26
 queued and 27 uncreated. It is not relabeled as the completed qualification.
 The earlier A03 `d9ef558b` has 49 verified public hosted jobs and 51 verified

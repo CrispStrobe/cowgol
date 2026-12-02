@@ -1,0 +1,95 @@
+{
+  "status": "passed",
+  "implementation": "ea63ea6595aecd11225546c9197c987ac2980955",
+  "hostedCheckout": "be16b61e4e6c13d8d1844951b0ea32c89017cc80",
+  "tree": "ee6fec74d8d19dfdc1c33874e35041820b2f37e6",
+  "integration": {
+    "commit": "e39beb6e596013fde3f0f0cf7f8fc8ce2d9267cb",
+    "tree": "ee6fec74d8d19dfdc1c33874e35041820b2f37e6",
+    "parents": [
+      "64bd82ae8156ea3c63979fe0939800cb17a6609b",
+      "ea63ea6595aecd11225546c9197c987ac2980955"
+    ]
+  },
+  "jobs": [
+    143240361361,
+    143240361611,
+    143240362450,
+    143240362696,
+    143240572892,
+    143240578537
+  ],
+  "archives": [
+    {
+      "id": 15574380141,
+      "name": "cowgol-isolated-core-evidence",
+      "size": 13058,
+      "sha256": "bb7db0dcb54dff979289011a0fe591c5d833a5b10c4136ef90949923dcff3f59",
+      "members": 7
+    },
+    {
+      "id": 15572094980,
+      "name": "cowgol-selected-target-evidence",
+      "size": 31691,
+      "sha256": "64e534c16410326846f7d8b3e8657db6e9dda806fba4e2254e78f054a6be420a",
+      "members": 22
+    },
+    {
+      "id": 15572634974,
+      "name": "cowasm-z80-native-qualification",
+      "size": 1716187,
+      "sha256": "16271621a1add941e4a13103191eb94ba89c56aa057072ef2584694e64f3fe29",
+      "members": 1186
+    },
+    {
+      "id": 15574225377,
+      "name": "musashi-68000-macos-15-intel",
+      "size": 196832,
+      "sha256": "c78deb05da9efb0371ca7f76ae1b7c06d46d79b887c279a259f1f714ca6e1838",
+      "members": 63
+    },
+    {
+      "id": 15573744605,
+      "name": "musashi-68000-ubuntu-24.04",
+      "size": 113325,
+      "sha256": "6800d34c90a6edf2820716a3a31d9a1ffa1605c46170a4313f8799eafd81844d",
+      "members": 63
+    }
+  ],
+  "focused": [
+    {
+      "host": "musashi-68000-macos-15-intel",
+      "sourceInputs": 117,
+      "testSources": 2,
+      "commands": 28,
+      "cpuCases": 12,
+      "fpuCases": 1,
+      "loaderCases": 2,
+      "incompatibleProfiles": 7
+    },
+    {
+      "host": "musashi-68000-ubuntu-24.04",
+      "sourceInputs": 117,
+      "testSources": 2,
+      "commands": 28,
+      "cpuCases": 12,
+      "fpuCases": 1,
+      "loaderCases": 2,
+      "incompatibleProfiles": 7
+    }
+  ],
+  "nativeCompilerCohorts": {
+    "amigacpm": 46,
+    "ataritos": 46,
+    "lx68k": 46
+  },
+  "z80Qualification": {
+    "cases": 50,
+    "executions": 98,
+    "hostedCases": 14,
+    "sourceBindings": 266,
+    "hostedSourceBindings": 171,
+    "payloadBindings": 987
+  },
+  "scope": "Independent source/content verification of preserved successful hosted observations; does not execute downloaded binaries or qualify a future reconciled tree."
+}

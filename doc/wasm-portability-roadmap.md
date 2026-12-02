@@ -444,7 +444,11 @@ aliases, identifiers, assertions and quoted data required by unchanged
 sources, and fixes JR promotion against stale forward-label layout. Retargeting
 from the temporary A04b prerequisite branch to main preserved that exact tree.
 The [integration receipt](../reports/a04b-uz80as-20261201/hosted-b63d07e8/integration-receipt.json)
-records the implemented order and identities. Private-corpus consumer
+records the implemented order and identities. Evidence #43 and #38 have
+subsequently integrated at `e7552472` and `64bd82ae`, each with its exact
+qualified tree after both actual routine jobs passed. The
+[evidence integration receipt](../reports/continuation-20261202/evidence-integration/README.md)
+preserves their separate job and source bindings. Private-corpus consumer
 integration has its own source/artifact gates; application assets, the
 historical relocatable-object route and removal of zmac from default
 distributions remain open. Full A03 and P02 are not complete. The full
@@ -552,7 +556,8 @@ consumers alongside the independent native oracles. The reconciled A03
 candidate `ae3deba4` then passed all 53 actual jobs on combined tree `2de1d5fe`
 and integrated at `91be4e4a` after #42. Earlier results retain their original
 sources; frozen queue/failure receipts remain unchanged. Evidence #43/#38
-still requires its own routine checks and reconciliation. A04c/A04d production
+subsequently passed both routine jobs each and integrated at `e7552472` /
+`64bd82ae` with unchanged qualified trees. A04c/A04d production
 and portable alternatives remain separate.
 
 DoD for A04a/A04b:
@@ -941,6 +946,30 @@ passes, preserve the native target and explicit optional GPL reference.
 Repair the reference's malformed/misleading license-file links under D03.
 
 ### L03
+
+**Execution status (2 December 2026): bounded L03a integrated through
+[PR #44](https://github.com/CrispStrobe/cowgol/pull/44) at `e39beb6e`, retaining
+qualified implementation `ea63ea65` and exact tree `ee6fec74`.** All six
+actual hosted jobs passed. The [complete combined-tree audit](../reports/l03-musashi-20261201/hosted-ea63ea65/README.md),
+finished after integration, verifies all five ZIPs, six full logs, source
+hashes and the immutable implementation/preview/merge identities.
+
+Both Linux and Intel macOS focused jobs preserve source-isolated 68000
+builds, twelve checked CPU/exception cases, the actual retained 68040
+calculation, both loaders and seven incompatible-profile controls. The
+successful native job preserves all 46 fixtures for each Amiga CP/M, Atari
+TOS and Linux m68k cohort. The combined Z80 evidence also preserves 50
+native cases, 98 executions and fourteen CP/M guest cases. See the
+[implementation guide](musashi-68000.md) and
+[continuation report](../reports/l03-musashi-20261201/README.md).
+
+The [original `d835a547` audit](../reports/l03-musashi-20261201/hosted-d835a547/README.md),
+local-only `9f6455b3` replay and earlier pending snapshots retain their own
+source identities. The [115-head resumption snapshot](../reports/continuation-20261202/resumption-start.json)
+is separate from the historical 114-head audits. Evidence #45 is reconciled
+and retargeted to main; its own routine checks and unchanged prospective
+integration tree remain required. Full 68040/FPU disposition and wider D03
+source/distribution packages remain separate; this increment is not full L03.
 
 **Separate 68000 CPU support from the legacy SoftFloat/FPU closure.**
 Owner: Cowgol Musashi build and 68k host adapters.

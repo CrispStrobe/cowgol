@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "files": {
+    "README.md": {
+      "bytes": 4987,
+      "sha256": "9bbcdb0472f58c44a5f16f4f7c874c736d9cc3d08f2519d3aeb4ed5423bed924",
+      "mode": "0o644"
+    },
+    "artifact-members.json": {
+      "bytes": 12567,
+      "sha256": "a6c15ff6d9216ca081da4a6f8cdab53927bd33436fe6cc798c39b99401c3e8d0",
+      "mode": "0o644"
+    },
+    "artifact.json": {
+      "bytes": 753,
+      "sha256": "6483444146362f95ee84b274fad18f1d09ce37e0ace0026b768f7b882c06fe4e",
+      "mode": "0o644"
+    },
+    "job.json": {
+      "bytes": 1432,
+      "sha256": "3914ca3e0472441e617eb477bef56307924c729204aa87e0fc0cbacba9e26ee2",
+      "mode": "0o644"
+    },
+    "job.log": {
+      "bytes": 18929,
+      "sha256": "bf1127029924e28a99e6b363d527d0c5e25f43a228db66ceb131770e37460e27",
+      "mode": "0o644"
+    },
+    "local-witnesses/amigacpmemu-cpu-execution.stdout": {
+      "bytes": 321,
+      "sha256": "94f5865b2fb3f2611b3332325fc257f600e87e510c389bb29ff07e4187384899",
+      "mode": "0o644"
+    },
+    "local-witnesses/ataritosemu-cpu-execution.stdout": {
+      "bytes": 321,
+      "sha256": "94f5865b2fb3f2611b3332325fc257f600e87e510c389bb29ff07e4187384899",
+      "mode": "0o644"
+    },
+    "local-witnesses/lx68k-fpu-execution.stdout": {
+      "bytes": 168,
+      "sha256": "5e37fbda4e5c03378420872c555e3e07a8b38418d568e8a96aaa301e2ab9e9af",
+      "mode": "0o644"
+    },
+    "local-witnesses/lx68kemu-cpu-execution.stdout": {
+      "bytes": 321,
+      "sha256": "94f5865b2fb3f2611b3332325fc257f600e87e510c389bb29ff07e4187384899",
+      "mode": "0o644"
+    },
+    "local-witnesses/source.json": {
+      "bytes": 879,
+      "sha256": "1d7adce5f3e3b3b13898c5e82e52c7bc1f042e767230ae8e42b0f6a23e2128b9",
+      "mode": "0o644"
+    },
+    "musashi-68000-macos-15-intel.zip": {
+      "bytes": 196846,
+      "sha256": "3977b595952b5fb0adcf927490af324c8f9e129fd56cf71fb016c4344dbbeaf2",
+      "mode": "0o644"
+    },
+    "receipt.json": {
+      "bytes": 26419,
+      "sha256": "fb7c9a6b478cbb8d4044d714a8cadcd4ddfa3c1cc8c71bac5c616984f8826d5e",
+      "mode": "0o644"
+    },
+    "run.json": {
+      "bytes": 14329,
+      "sha256": "71b3d253e6f2f194213e5a2f55ef603453317e24b0da06563e9160abbf1564c7",
+      "mode": "0o644"
+    },
+    "source-identity.json": {
+      "bytes": 1862,
+      "sha256": "79d4e86d4618448010e1d42647e5740c6e0f68694ed331357978e5f57b1b44f2",
+      "mode": "0o644"
+    },
+    "source-verification.json": {
+      "bytes": 33649,
+      "sha256": "b05bca7af586d1e8ff15439ac759e5da57e67a12bc9da8fcefff8bc59d4c12ab",
+      "mode": "0o644"
+    },
+    "verification.json": {
+      "bytes": 2296,
+      "sha256": "934dcf44faf808814280841f44c07774e5dc3bf0f8f2cc9b8d0c6f76db12692c",
+      "mode": "0o644"
+    },
+    "verify-hosted.py": {
+      "bytes": 11211,
+      "sha256": "8a2e6e68c7d89c9828612ef4fdbdcbf1b31b4ea78b3c328006791e704144446c",
+      "mode": "0o644"
+    }
+  },
+  "scope": "Complete original macOS hosted ZIP and decoded job log plus public metadata and independently checked receipts. No working-tree edits."
+}

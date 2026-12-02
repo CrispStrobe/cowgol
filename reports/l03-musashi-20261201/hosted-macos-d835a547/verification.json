@@ -1,0 +1,71 @@
+{
+  "passed": true,
+  "jobId": 143021425628,
+  "runId": 46753148967,
+  "jobConclusion": "success",
+  "sourceHead": "d835a5478a81dd07cfb157f1e59058170dfd0c93",
+  "actualCheckout": "328fb41d827a580708be33590d8099665f5cda01",
+  "identicalTree": "b43f954011af775b7b25dd62d490eeb2c108ba5b",
+  "workflowBlob": "acf0ba3d18b9ccf46a3308980c5d9195fd45a724",
+  "artifactId": 15547025437,
+  "artifactBytes": 196846,
+  "artifactSha256": "3977b595952b5fb0adcf927490af324c8f9e129fd56cf71fb016c4344dbbeaf2",
+  "artifactMembers": 63,
+  "jobLogBytes": 18929,
+  "jobLogSha256": "bf1127029924e28a99e6b363d527d0c5e25f43a228db66ceb131770e37460e27",
+  "completedTestMethods": 5,
+  "completedCommandChecks": 28,
+  "gitSourceInputHashChecks": 117,
+  "gitTestSourceHashChecks": 2,
+  "workflowBlobChecks": 1,
+  "cpuProfiles": 3,
+  "cpuCasesPerProfile": 4,
+  "cpuCaseExecutions": 12,
+  "cpuWitness": {
+    "schemaVersion": 1,
+    "mode": "cpu",
+    "cpu": "68000",
+    "cases": 4,
+    "resetChecks": 4,
+    "instructions": 35,
+    "arithmetic": {
+      "byteResult": 128,
+      "wordResult": 65535,
+      "ccr": 25
+    },
+    "flow": {
+      "result": 305419901,
+      "memory": 305419896,
+      "loopIterations": 3
+    },
+    "trap": {
+      "handlerExecutions": 1,
+      "result": 43
+    },
+    "lineF": {
+      "handlerExecutions": 1,
+      "result": 42
+    },
+    "completed": true
+  },
+  "fpuWitness": {
+    "schemaVersion": 1,
+    "mode": "fpu",
+    "cpu": "68040",
+    "cases": 1,
+    "resetChecks": 1,
+    "instructions": 9,
+    "integerResult": 42,
+    "singleBits": 1109917696,
+    "memoryResult": 42,
+    "completed": true
+  },
+  "witnessesByteIdenticalToLocal": true,
+  "loaderOutputs": {
+    "amigacpmemu": "M\n",
+    "ataritosemu": "M68K\n"
+  },
+  "compiler": "Apple clang version 17.0.0 (clang-1700.0.13.5)\nTarget: x86_64-apple-darwin24.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin",
+  "ninja": "1.11.1.git.kitware.jobserver-1",
+  "scope": "One completed Intel macOS focused job. No claim for Linux, compiler-generated guest cohorts, remaining gates or integration. The workflow uploaded logs, receipts, graphs and loader images; built binaries and source copies are represented by receipt hashes, not archived bytes."
+}
