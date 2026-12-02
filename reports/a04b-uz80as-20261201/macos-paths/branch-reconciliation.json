@@ -1,0 +1,898 @@
+{
+  "observedAt": "2026-12-01T21:06:48.630199+00:00",
+  "repository": "CrispStrobe/cowgol",
+  "main": "fac19bb8b3764a73710ee8bad70bc99a98dc995c",
+  "master": "fac19bb8b3764a73710ee8bad70bc99a98dc995c",
+  "remoteHeadCount": 112,
+  "categories": {
+    "retained-historical-experiment": 14,
+    "main-ancestor": 89,
+    "superseded-checkpoint": 3,
+    "active-pr": 4,
+    "historical-qualification-preview": 2
+  },
+  "priorAudit": {
+    "ref": "9251d16c0e39ed4cabd6e599f6b6e212deeb73d4",
+    "path": "reports/a04b-uz80as-20261201/continuation/branch-reconciliation.json",
+    "observedAt": "2026-12-01T20:05:52.785161+00:00"
+  },
+  "changesSincePriorAudit": [
+    {
+      "branch": "work/a04b-qualification-20261201",
+      "previous": "c974411d10765620a0c317e0411fd1e080ac51e9",
+      "current": "9251d16c0e39ed4cabd6e599f6b6e212deeb73d4"
+    }
+  ],
+  "removedSincePriorAudit": [],
+  "activeImplementationChangedPaths": {
+    "pr39": [
+      "doc/brickwright-retro.md",
+      "doc/cowasmz80.md",
+      "rt/cpm-wasm/compiler-host.mjs",
+      "scripts/compile-retro.py",
+      "src/cowasm/archz80.cow",
+      "tests/brickwright-retro/test_retro.py",
+      "tests/cowasmz80/fixtures/batch-relaxation.cow",
+      "tests/cowasmz80/fixtures/intel-aliases.cow",
+      "tests/cowasmz80/fixtures/intel-aliases.good",
+      "tests/cowasmz80/qualify-hosted.py",
+      "tests/cowasmz80/qualify.py",
+      "tests/cpm-wasm/canonical-cpm-source-cases.json",
+      "tests/cpm-wasm/cases.json",
+      "tests/cpm-wasm/qualification.mjs",
+      "tests/cpm-wasm/test_compiler_host.mjs",
+      "tests/test_cowasmz80.py"
+    ],
+    "pr42": [
+      ".github/workflows/assembler-oracles.yml",
+      "doc/uz80as-oracle.md",
+      "scripts/build-uz80as-oracle.py",
+      "tests/assembler-oracles/inventory-generate-uz80as.mjs",
+      "tests/assembler-oracles/inventory_uz80as.py",
+      "tests/assembler-oracles/qualify_uz80as.py",
+      "tests/assembler-oracles/test_uz80as_builder.py",
+      "tests/assembler-oracles/test_uz80as_harness.py",
+      "tests/assembler-oracles/test_uz80as_inventory.py",
+      "tests/assembler-oracles/uz80as_cases.py"
+    ],
+    "overlap": []
+  },
+  "evidenceTopology": {
+    "pr38Base": "main",
+    "pr38ContainsPr39": false,
+    "pr38ChangedPathsArePlanAndReportOnly": true,
+    "pr43Base": "work/a04b-uz80as-oracle-20261201",
+    "pr43ContainsPr42": true
+  },
+  "branches": [
+    {
+      "branch": "ab",
+      "sha": "d9ea745d3deca4d75266c6a8d47801afa1fb23db",
+      "ancestorOfMain": false,
+      "category": "retained-historical-experiment",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "ab2",
+      "sha": "02401af0678af5ee0cf984fe4dc203a27da688d9",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "ac1082",
+      "sha": "98c405683f5245681c4877f9767693390077fbd4",
+      "ancestorOfMain": false,
+      "category": "retained-historical-experiment",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "arrayinitialisers",
+      "sha": "9d0abe2758ad77cec89bb7bfc13a8e1967533071",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "basic",
+      "sha": "637ae304b1914202891462b06e6f9cb3f493b006",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "bazel",
+      "sha": "942394e4258e7e0c3eab51ad32eac69691463106",
+      "ancestorOfMain": false,
+      "category": "retained-historical-experiment",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "bbcdemo",
+      "sha": "4b17ae306db41e028690962bddd2df7771704fea",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "bootstrap",
+      "sha": "9034137d86d121c1cbac1470bd252dd8941df5e6",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "c64",
+      "sha": "e4173843e7a4a91e501f945b0c11e3d9612f4664",
+      "ancestorOfMain": false,
+      "category": "retained-historical-experiment",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "cgen",
+      "sha": "468f092bf5b8acfd6eb8e01045e3d601891d4447",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "ci",
+      "sha": "6e761782cf982d4e1774c13002d86e94151e56f5",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "ci-scoped-qualification-20261129",
+      "sha": "414b56f85322fd58e9236bb7b39253a71c33b715",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "classes",
+      "sha": "ad86c21c75a1efbfd6bc2530478fd42538183143",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "cleanup",
+      "sha": "f44456b85334f1bed46c4c1db8272c3046203ac1",
+      "ancestorOfMain": false,
+      "category": "retained-historical-experiment",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "cowcom",
+      "sha": "ee2693a2ae68fbc348f220580fe22474052fa5c7",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "cowlink",
+      "sha": "e28ad94daebe15d1d57340b738249ea57190207e",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "default/master",
+      "sha": "f4d4d25a857997de5ba25933c67fd215f5584361",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "docs",
+      "sha": "fc5489201b8093f5684a8e1563e99c1d4a9094fb",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "docs-qualification-policy-20261129",
+      "sha": "7df8eb6b1e0380f0671d514ca3760671ecc35983",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "dos",
+      "sha": "f5df362672fadb11af06622231162b1995f08fef",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "failed-adding-negative-constants",
+      "sha": "9893ec3bb013d4529efbc1e2daa8b149db6c3209",
+      "ancestorOfMain": false,
+      "category": "retained-historical-experiment",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "failed-z80-negation",
+      "sha": "f1f5acef6005bf4fbd0d05806cdc5b78487e3cf0",
+      "ancestorOfMain": false,
+      "category": "retained-historical-experiment",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "feat/branch-audit-20261128",
+      "sha": "542bc664e21644a204de9739c9ee613b6b8ed44d",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "feat/brickwright-doc-integration-20261128",
+      "sha": "e061b47cdcc8c1fecba4eb77d0fa0746e2436a44",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "feat/brickwright-expansion-20261128",
+      "sha": "e061b47cdcc8c1fecba4eb77d0fa0746e2436a44",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "feat/brickwright-mega-20261128",
+      "sha": "128edb6781e192636181f0b739d8de3acba430e4",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "feat/brickwright-readme-20261128",
+      "sha": "79d70d60b6ad9a85be997fa7fb1ffcf5c7cb1688",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "feat/brickwright-retro-20261128",
+      "sha": "dd233f626efb253fe0a94447b6324f631035049e",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "feat/brickwright-riscv-20261128",
+      "sha": "e3924f5b7cc8350d0efcf69a8fc475bf98b547fe",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "feat/brickwright-rp2040-20261128",
+      "sha": "6dafa2762493913552fdc7ff735132d29903c2a0",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "feat/brickwright-targets-20261128",
+      "sha": "c6b41f5eef7bc7671acbe4ed0efac974ff573ab2",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "feat/brickwright-wasm-20261128",
+      "sha": "c07f8748efc95563ebb7790f5d3560be24a5df19",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "feat/cowgol-integration-20261128",
+      "sha": "89b13e71030f929b40f82018a19b5b3386650342",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "feat/embedded-8051-20261128",
+      "sha": "8af67b35130dbad79eafee3aa16b15ac9b41941a",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "feat/embedded-ci-20261128",
+      "sha": "282283605352c811906df5bbe2ef6cf078a7e12e",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "feat/embedded-main-integration-20261128",
+      "sha": "9019811385f4ffc6ff2c610d80a3d28f31b1be4d",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "feat/embedded-sdk-20261128",
+      "sha": "4d2d0cac879229c75d76a6ccc125f766c2e96f74",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "feat/embedded-targets-20261128",
+      "sha": "5bdf2f97e3b838817a43ad9b0aa43d492accb55a",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "feat/final-readme-20261128",
+      "sha": "b5dbdac68b70e5fb665a9eff8ad65e3bd8c550a8",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "fix/all-target-platforms-20261129",
+      "sha": "c81bdfaf8bbda8375fb2d26f38a73713034971c9",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "fix/corpus-gaps-20261128",
+      "sha": "cc9927ded7c15f3648864b988c0abc923f8757d0",
+      "ancestorOfMain": false,
+      "category": "superseded-checkpoint",
+      "unchangedFromPriorAudit": true,
+      "priorDisposition": {
+        "disposition": "patch-equivalent in main",
+        "equivalent_commits": [
+          "37bc0f21",
+          "5955aeee"
+        ],
+        "evidence": "git cherry origin/main gives - for both commits; merged PR9"
+      }
+    },
+    {
+      "branch": "fix/corpus-integration-20261128",
+      "sha": "16e12c86bbb8dffdbaca1f24ff0684a6a18a6d90",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "fix/corpus-runtime-coverage-20261129",
+      "sha": "ee2399b0ad7f5b4562621f4078f0483cee5835e5",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "fix/zmac-diagnostics-20261129",
+      "sha": "caaeb00c2a94850f6cf7d061089fdb9cbeb6a48c",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "h6303",
+      "sha": "490f70c91f656323ccbc34e7303b473787064ce7",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "i80",
+      "sha": "e4ac2b44b4d880fcc7f051daef89ebea840859cc",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "iburg",
+      "sha": "8e3d7f1896bd1f0872beb2de76e195b79b978fd7",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "integration/brickwright-compiler-20261130",
+      "sha": "79fae512b5c81133bad9243e3e72d100e1135bbf",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "jumptables",
+      "sha": "4ea30548a30046abd44bb3294df23eed7b885e0e",
+      "ancestorOfMain": false,
+      "category": "retained-historical-experiment",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "lemon",
+      "sha": "fc6612a1169826f6f4c123bbf4b4c352e7daf1c8",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "m6502",
+      "sha": "1da750373720a0f1c246e9e16bd897cc0bfcfff8",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "m6502i",
+      "sha": "a1b8770622be89fca89d1280eb0b112c3eadb781",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "m68000",
+      "sha": "6aec0ce695cd3609544365b7cc0d75a7a99cd7a3",
+      "ancestorOfMain": false,
+      "category": "retained-historical-experiment",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "main",
+      "sha": "fac19bb8b3764a73710ee8bad70bc99a98dc995c",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "master",
+      "sha": "fac19bb8b3764a73710ee8bad70bc99a98dc995c",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "miniyacc",
+      "sha": "677bfcc41d3d7bc7611887d4ee022e4105396d89",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "multiarch",
+      "sha": "dcd009d10b5898c0a921fea27cf7168fe291fce1",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "newgen",
+      "sha": "d6027f46063ef49462c78b26afc411040498cab8",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "newparser",
+      "sha": "84970ebe0ba58fcb12abc78e3907801a8b149890",
+      "ancestorOfMain": false,
+      "category": "retained-historical-experiment",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "nopromotion",
+      "sha": "bdb36792facdc30ef1add9535ecdbf8fafb6aad4",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "oldcowgol",
+      "sha": "7cef89e0cb45d6cd54b4f5c2103160837c6229d6",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "osx",
+      "sha": "2031fd00bf16cdbdd7c2224217f4022aeac0f1be",
+      "ancestorOfMain": false,
+      "category": "retained-historical-experiment",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "pointers",
+      "sha": "347827d3b62c9affc67c5a4462b24b9cf972a3db",
+      "ancestorOfMain": false,
+      "category": "retained-historical-experiment",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "simple",
+      "sha": "4bf75db7bded058ea16b15e807f7554a69d70f4a",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "streams",
+      "sha": "271521d7bf3112256d1c0aedf97bbedb7f13a578",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "tiny",
+      "sha": "d6027f46063ef49462c78b26afc411040498cab8",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "tinycowc-agc",
+      "sha": "0d2477766674f4ed817f06319ffcd14357c5c952",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "tlcs90",
+      "sha": "938a7fd6e629c5c402eb636c7f8650285d20e5fa",
+      "ancestorOfMain": false,
+      "category": "retained-historical-experiment",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "tlcs90asm",
+      "sha": "b3c8447730932c7029b6d8fe55f2f1e48fd2720b",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "without-unsigned",
+      "sha": "aafeee56dae6020e0a34b11530c464bf5f2f16c1",
+      "ancestorOfMain": false,
+      "category": "retained-historical-experiment",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "work/a02-8080-adoption-20261201",
+      "sha": "9c21122efbbd1eefd72754122386c40f21121d90",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "work/a02-evidence-20261201",
+      "sha": "5a499601f43ca25bf3950e8f8eb158b931a73f48",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "work/a02-prerequisites-20261201",
+      "sha": "7df46b752aa7d076a6f50c019358a459b57c63fd",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "work/a03-corpus-adoption-20261201",
+      "sha": "833daa81ab1d3e28ecd11414a2cf9b495604a17c",
+      "ancestorOfMain": false,
+      "category": "active-pr",
+      "unchangedFromPriorAudit": true,
+      "pullRequest": {
+        "number": 38,
+        "role": "A03 evidence only",
+        "base": "main",
+        "draft": true,
+        "url": "https://github.com/CrispStrobe/cowgol/pull/38"
+      }
+    },
+    {
+      "branch": "work/a03-z80-adoption-20261201",
+      "sha": "945ca3a813690eb2691bcf0518f4e43b4533a120",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "work/a03-z80-adoption-audit-checkpoint-20261201",
+      "sha": "eecd2e7e6fb8e2bc37a623b9d6ddd8b0a855c0fa",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "work/a03-z80-adoption-evidence-20261201",
+      "sha": "f417314d7bad7728e4fd3da34fc52490f2dc80c9",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "work/a03-z80-corpus-compat-20261201",
+      "sha": "d9ef558b9abb77557f994a3faf4fefb52564ff0f",
+      "ancestorOfMain": false,
+      "category": "active-pr",
+      "unchangedFromPriorAudit": true,
+      "pullRequest": {
+        "number": 39,
+        "role": "A03 compiler implementation",
+        "base": "main",
+        "draft": false,
+        "url": "https://github.com/CrispStrobe/cowgol/pull/39"
+      }
+    },
+    {
+      "branch": "work/a03-z80-evidence-20261201",
+      "sha": "78089a2f0debaea95c2db70ec9277d021d9c1bb1",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "work/a03-z80-native-20261201",
+      "sha": "ecdcadd904520ecba9b27a83e265b814f5ee9bc1",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "work/a04a-sjasmplus-evidence-20261201",
+      "sha": "d639240da41fd30d2809440645780901a7b2c123",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "work/a04a-sjasmplus-oracle-20261201",
+      "sha": "c82bb3edb4f0501a738ad34c23b6eaf1b3e5534d",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "work/a04b-qualification-20261201",
+      "sha": "9251d16c0e39ed4cabd6e599f6b6e212deeb73d4",
+      "ancestorOfMain": false,
+      "category": "active-pr",
+      "unchangedFromPriorAudit": false,
+      "pullRequest": {
+        "number": 43,
+        "role": "A04b evidence",
+        "base": "work/a04b-uz80as-oracle-20261201",
+        "draft": true,
+        "url": "https://github.com/CrispStrobe/cowgol/pull/43"
+      }
+    },
+    {
+      "branch": "work/a04b-uz80as-oracle-20261201",
+      "sha": "d397e9a55eb55f413cf50b084900da8ae9d78c2a",
+      "ancestorOfMain": false,
+      "category": "active-pr",
+      "unchangedFromPriorAudit": true,
+      "pullRequest": {
+        "number": 42,
+        "role": "A04b oracle implementation",
+        "base": "main",
+        "draft": true,
+        "url": "https://github.com/CrispStrobe/cowgol/pull/42"
+      }
+    },
+    {
+      "branch": "work/arithmetic-checkpoint-20261129",
+      "sha": "815a35d4a521c624ac4736dbc7ef219c600e05b4",
+      "ancestorOfMain": false,
+      "category": "superseded-checkpoint",
+      "unchangedFromPriorAudit": true,
+      "priorDisposition": {
+        "disposition": "superseded by integrated repairs",
+        "evidence": "current archcgen retains checkpoint promotions and adds subsequent case/INIT8 corrections; retained tests expanded after checkpoint"
+      }
+    },
+    {
+      "branch": "work/arithmetic-review-20261130",
+      "sha": "a922cd1ee1b034362b36575dfda6cfaaacd0cbbd",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "work/assembler-oracle-roadmap-20261201",
+      "sha": "0bb3ef28adbe8433ad692282ce78dfbce3523eef",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "work/avr-fixture-checkpoint-20261129",
+      "sha": "4bf4aa94c7c07d7836bd72ef66d816c8e7fee3cd",
+      "ancestorOfMain": false,
+      "category": "superseded-checkpoint",
+      "unchangedFromPriorAudit": true,
+      "priorDisposition": {
+        "disposition": "fixture memory reduction retained with later qualification fixes",
+        "evidence": "current test_avr retains bounded fixture transformation and adds required-tool failures, case coverage and UART-derived cycle budget"
+      }
+    },
+    {
+      "branch": "work/c01-profiles-20261130",
+      "sha": "ae9401a21bda877fad596f366e6e402a76841028",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "work/cowasm8080-hardening-20261130",
+      "sha": "06663a1cf73c49369ca24594c81db5af35df8b92",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "work/cowasm8080-undefined-layout-20261130",
+      "sha": "90ec50b5f0e29d784f9553d5820844c7862c628a",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "work/cpmemu-file-cache-20261130",
+      "sha": "25f9fd95bcd1e49713ccf5a148022382415b6fc7",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "work/d01-zmac-provenance-20261130",
+      "sha": "2aaa48573fb76552bf27cb76322318939264f6f7",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "work/d02-core-isolation-20261130",
+      "sha": "711f16b6a43f434663cd81fc0ce56214491ca1e1",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "work/d02-selected-targets-20261130",
+      "sha": "2d40b2a24943619de1ef367d97194bfce26609e8",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "work/d03-cpm-payload-manifest-20261130",
+      "sha": "524f042d3cb3af4f3f2fb81db9370954a6316488",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "work/native-fixes-20261130",
+      "sha": "1c3031e4997e640f3edeb3da9d7c66c951818650",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "work/p01-bios-qualification-20261130",
+      "sha": "9406e0ad198dbc585798a8fdeb09decac880dcf5",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "work/p03-source-generation-20261130",
+      "sha": "0b5a593d7a22eee12a4d24d1ff83fbc8f8e152c9",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "work/p04-wasm-resource-limits-20261130",
+      "sha": "100a34ae4671e55d277fa5eb532e63fcc714b6ec",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "work/plan-combined-qualification-20261130",
+      "sha": "56efb2c4df4c6e33ae743f43dc359fad13f0df93",
+      "ancestorOfMain": false,
+      "category": "historical-qualification-preview",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "work/platform-audit-20261130",
+      "sha": "78237001480f6bab4f7f7ea6108e48e8dd666b68",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "work/platform-continuation-20261129",
+      "sha": "eff06df0eefb4fd7caf7d263c154eb8af6e243c2",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "work/roadmap-execution-20261130",
+      "sha": "5284f707be5aca4ba6ce7ff8f1ca7b33209fdf3d",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "work/roadmap-integration-20261130",
+      "sha": "b8c8958b4b0c03e521b7d6ec17a22402afaaf59f",
+      "ancestorOfMain": false,
+      "category": "historical-qualification-preview",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "work/strict-native-test-status",
+      "sha": "cae04aaad86e24197e8893c84aef4478a900b512",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "work/wasm-cpm-board-20261130",
+      "sha": "86bf43a2efd06e97a4079f026a7efcdb86d918bd",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "work/wasm-cpm-board-evidence-20261130",
+      "sha": "006710097f0e95d6996c22f1cacf83a4b43859a1",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "work/wasm-cpm-integration-20261130",
+      "sha": "398728f0fcac6ee530a2bba4db8e3116cd10d397",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "work/wasm-cpm-replay-20261130",
+      "sha": "810e58a58dad4364d3a217a553fc98236843e0e9",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "work/wasm-dependency-roadmap-20261130",
+      "sha": "bb88d96198274f680c532c2bd6a772b1aeb2e1d4",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    },
+    {
+      "branch": "work/wasm-portable-host-20261130",
+      "sha": "2202c30c2d0b3c86327c36fbda6fa9ad7608e712",
+      "ancestorOfMain": true,
+      "category": "main-ancestor",
+      "unchangedFromPriorAudit": true
+    }
+  ],
+  "scope": "Read-only ancestry and branch ownership audit; not semantic qualification or permission to integrate. Remote heads read via git ls-remote; no refs changed."
+}

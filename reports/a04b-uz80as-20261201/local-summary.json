@@ -1,0 +1,163 @@
+{
+  "allCommandsSucceeded": true,
+  "archive": {
+    "archiveManifestSha256": "e103ac3f5873a5994448bd9e2567afaf71d40eacb42d82dea1a84c18c2878c73",
+    "artifactRecords": 4102,
+    "completeFreshRun": true,
+    "files": 4103,
+    "gitBlob": "820009f4b58d547bf73769599c1b2584768f1d19",
+    "historicalRawAttemptsIncluded": false,
+    "path": "local-evidence.tar.gz",
+    "sha256": "f16a364bc5baa77d41f2f801b0619c9d7ab8567a9d641d7370cbb0eaf333fd73",
+    "size": 5968677
+  },
+  "cleanAtEnd": true,
+  "controls": {
+    "builder-controls": {
+      "log": "run/builder-controls.log",
+      "passed": 10,
+      "total": 10
+    },
+    "harness-controls": {
+      "log": "run/harness-controls.log",
+      "passed": 26,
+      "total": 26
+    },
+    "inventory-controls": {
+      "log": "run/inventory-controls.log",
+      "passed": 14,
+      "total": 14
+    },
+    "owned-8080-regressions": {
+      "log": "run/owned-8080-regressions.log",
+      "passed": 33,
+      "total": 33
+    },
+    "owned-z80-regressions": {
+      "log": "run/owned-z80-regressions.log",
+      "passed": 46,
+      "total": 46
+    }
+  },
+  "finishedAt": "2026-12-01T19:12:13.814042+00:00",
+  "host": {
+    "machine": "x86_64",
+    "python": "3.12.14",
+    "system": "Linux"
+  },
+  "kind": "a04b-recovered-local-qualification-summary",
+  "nativeOracle": {
+    "compiledSources": 25,
+    "compiler": {
+      "cc": {
+        "path": "/usr/bin/cc",
+        "realPath": "/usr/bin/x86_64-linux-gnu-gcc-14",
+        "sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+        "version": "cc (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+      }
+    },
+    "executable": {
+      "path": "uz80as",
+      "sha256": "3d3832de0aa632f85494757125317c402264949643b5b25f3c7aa90b34171d92",
+      "size": 198160,
+      "version": "2.02"
+    },
+    "pin": "e7a0567634d11ce5eb119eb3962f74429393ab80",
+    "selectedFiles": 43,
+    "sourceInventorySha256": "07610ae4406bf7028a2cb865ae79efbcca3a40911d06f959ef429fdc0c769246",
+    "sourceTree": "280da2f5fd7923ddd0bfcb72d2b15baca9a29a71"
+  },
+  "ownedExecutables": [
+    {
+      "path": "cowasm8080",
+      "sha256": "9b6e7257166767676d47e4ff5dcd96b3cb5fa3e6ec6894ba2aa3ee7afdbe9249",
+      "size": 80672
+    },
+    {
+      "path": "cowasmz80",
+      "sha256": "b1d6f14e3f94d1cab909d81621f2e3ecc464bc45322fe238cba33bc5780df373",
+      "size": 95200
+    }
+  ],
+  "publicInventory": {
+    "byCpu": {
+      "i8080": {
+        "derivativeReference": {
+          "bytes-equal": 44,
+          "rejected": 3
+        },
+        "unchangedReference": {
+          "rejected": 47
+        }
+      },
+      "z80": {
+        "derivativeReference": {
+          "bytes-equal": 25,
+          "rejected": 25
+        },
+        "unchangedReference": {
+          "rejected": 50
+        }
+      }
+    },
+    "complete": true,
+    "directiveEofDerivative": {
+      "bytes-equal": 69,
+      "rejected": 28
+    },
+    "generatedCowgolInputs": 96,
+    "node": {
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "sha256": "acbe4b8d9153b841ed0697cbfc4f93e767386620edb745ab9358306c0a6f31aa",
+      "size": 126951512,
+      "version": "v24.22.3"
+    },
+    "ownedMatchesPackaged": 96,
+    "ownedValidatedImages": 97,
+    "retainedCompilerProducer": "a56c9ee3f8900d46adbe5abdb56e2fb603242384",
+    "retainedCompilerSourceDirty": false,
+    "retainedPackageArchive": {
+      "path": "/home/agent/cowgol-recovery-20261201/reports/a03-z80-adoption-20261201/cowgol-cpm-wasm-tools.zip",
+      "sha256": "25c8e0a26cb10b2b0b33d34337251bc88b9028c71c19108fc847b403a2af4ba4",
+      "size": 1083721
+    },
+    "unchangedReference": {
+      "rejected": 97
+    },
+    "validatedReferenceCpmLayouts": 69,
+    "verifiedPackagePayloads": 31
+  },
+  "recovery": "Fresh clone after previous execution environment became unavailable; historical raw local attempts were not restored.",
+  "reviewedOracle": {
+    "cases": 87,
+    "characterizations": 12,
+    "encodingGroups": {
+      "i8080": {
+        "groups": 14,
+        "instructionLines": 311
+      },
+      "z80": {
+        "groups": 27,
+        "instructionLines": 1199
+      }
+    },
+    "outputWriteControlPassed": true,
+    "passed": 87,
+    "sharedRejections": 13,
+    "strictByteComparisons": 61,
+    "unsupported": 1
+  },
+  "schemaVersion": 1,
+  "scope": {
+    "newCompilerPackageBuild": false,
+    "newGuestExecution": false,
+    "privateCorpusIncluded": false,
+    "productionProviderQualified": false,
+    "wasmProviderQualified": false
+  },
+  "source": {
+    "commit": "e7819c75222d32002da795350b43319e6ff92612",
+    "dirty": false,
+    "tree": "8a9076d5a2835a3c74fa44488a27e8fc6f87b387"
+  }
+}

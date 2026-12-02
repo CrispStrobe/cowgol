@@ -1,0 +1,23 @@
+{
+  "archive": "hosted-47075613-macos-oracle-failure.tar.gz",
+  "archiveSha256": "8ade8842d9703862098841bb1b7db1f3d857fe04d542fabf735aa8d3ac27a0f0",
+  "archiveSize": 841684,
+  "artifact": {
+    "id": 15545497441,
+    "sha256": "328c07c05a54e7127b782cc9e8e49c28423e89be2a410549bcc6fa32adf0d0d7",
+    "size": 385277
+  },
+  "checkout": "f2b32b32aabaf8c381e7f300156dfe9b7cac2322",
+  "evidenceCommit": "c3bb7b75fe0dece634d9226dba2ba370d62cd022",
+  "head": "470756139bd1f3fad17e35b04a77de06d9316695",
+  "jobUrl": "https://github.com/CrispStrobe/cowgol/actions/runs/46746273564/job/142996788176",
+  "originalLog": {
+    "file": "failure/job-142996788176.log",
+    "sha256": "806bed267e6bb8f210186ff0fd6fb3830f4be4a9edefab0eb0435a058955a7de",
+    "size": 35204
+  },
+  "pr": 38,
+  "readmeUrl": "https://github.com/CrispStrobe/cowgol/blob/c3bb7b75fe0dece634d9226dba2ba370d62cd022/reports/a03-corpus-adoption-20261201/hosted-47075613-macos-failure/README.md",
+  "relationship": "Immutable failed attempt; the repaired source does not relabel or replace its evidence.",
+  "tree": "469eebc7ae467ce8dae448e7ba2f9a05da3855c2"
+}

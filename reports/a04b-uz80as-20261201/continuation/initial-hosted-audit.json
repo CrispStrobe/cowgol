@@ -1,0 +1,803 @@
+{
+  "schemaVersion": 1,
+  "repository": "CrispStrobe/cowgol",
+  "capturedAtUtc": "2026-12-01 20:01:27 UTC",
+  "scope": "Read-only GitHub source-identity and current-status audit; no artifact download or validation",
+  "pr41": {
+    "headSha": "d639240da41fd30d2809440645780901a7b2c123",
+    "baseSha": "b9fa553cca271897ae490cf933adf677ad5ad939",
+    "actualHostedCheckoutSha": "1ca76783fd0478c1685cbb1c329de04a3f1bc4df",
+    "observedFinalIntegrationSha": "fac19bb8b3764a73710ee8bad70bc99a98dc995c",
+    "observedMerged": true,
+    "jobs": [
+      {
+        "id": 142893045873,
+        "runId": 46717363293,
+        "name": "build-linux",
+        "conclusion": "success",
+        "checkedOutCommit": "1ca76783fd0478c1685cbb1c329de04a3f1bc4df",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46717363293/job/142893045873",
+        "logLength": 1081489,
+        "checkoutLogExcerpts": [
+          {
+            "line": 92,
+            "text": "2026-12-01T19:31:25.2274064Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +1ca76783fd0478c1685cbb1c329de04a3f1bc4df:refs/remotes/pull/41/merge"
+          },
+          {
+            "line": 94,
+            "text": "2026-12-01T19:31:26.9499757Z  * [new ref]         1ca76783fd0478c1685cbb1c329de04a3f1bc4df -> pull/41/merge"
+          },
+          {
+            "line": 121,
+            "text": "2026-12-01T19:31:27.0792876Z [command]/usr/bin/git log -1 --format=%H"
+          },
+          {
+            "line": 122,
+            "text": "2026-12-01T19:31:27.0813733Z 1ca76783fd0478c1685cbb1c329de04a3f1bc4df"
+          }
+        ]
+      },
+      {
+        "id": 142893056413,
+        "runId": 46717363337,
+        "name": "cgen-host",
+        "conclusion": "success",
+        "checkedOutCommit": "1ca76783fd0478c1685cbb1c329de04a3f1bc4df",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/46717363337/job/142893056413",
+        "logLength": 30740,
+        "checkoutLogExcerpts": [
+          {
+            "line": 91,
+            "text": "2026-12-01T19:25:58.3895044Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +1ca76783fd0478c1685cbb1c329de04a3f1bc4df:refs/remotes/pull/41/merge"
+          },
+          {
+            "line": 93,
+            "text": "2026-12-01T19:26:00.0135217Z  * [new ref]         1ca76783fd0478c1685cbb1c329de04a3f1bc4df -> pull/41/merge"
+          },
+          {
+            "line": 120,
+            "text": "2026-12-01T19:26:00.1610643Z [command]/usr/bin/git log -1 --format=%H"
+          },
+          {
+            "line": 121,
+            "text": "2026-12-01T19:26:00.1635940Z 1ca76783fd0478c1685cbb1c329de04a3f1bc4df"
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "Both actual required jobs passed. Earlier cancelled runs and all skipped placeholders are excluded.",
+      "Exact tree equivalence and branch updates are owned by root; this record proves the job checkout source.",
+      "Final integration was confirmed from fresh GitHub PR metadata."
+    ]
+  },
+  "currentPrStatuses": [
+    {
+      "pr": 39,
+      "headSha": "d9ef558b9abb77557f994a3faf4fefb52564ff0f",
+      "baseShaReportedByPrApi": "d371255e5611e4ab4b0c34a2023e4f4f9d296740",
+      "baseName": "main",
+      "draft": false,
+      "mergeable": false,
+      "expectedActualJobs": 49,
+      "counts": {
+        "success": 43,
+        "queued": 6
+      },
+      "workflowRuns": [
+        {
+          "id": 46707247936,
+          "name": "Brickwright RP2040 SRAM",
+          "status": "completed",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "id": 142856665060,
+              "name": "rp2040-sram",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 46707248000,
+          "name": "Brickwright target artifacts",
+          "status": "queued",
+          "conclusion": null,
+          "jobs": [
+            {
+              "id": 142856665862,
+              "name": "plan",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 142889725433,
+              "name": "artifact / arduino-nano",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 142889725448,
+              "name": "artifact / cgen-console",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 142889725515,
+              "name": "artifact / atmega168p",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 142889725524,
+              "name": "artifact / cgen-host",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 142889725594,
+              "name": "artifact / eater6502",
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "id": 142889725639,
+              "name": "artifact / arduino-uno",
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "id": 142889725800,
+              "name": "artifact / arduino-mega",
+              "status": "queued",
+              "conclusion": null
+            }
+          ]
+        },
+        {
+          "id": 46707248003,
+          "name": "Brickwright RV32 console",
+          "status": "completed",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "id": 142856657483,
+              "name": "riscv32-console",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 46707248072,
+          "name": "Owned native Z80 assembler",
+          "status": "completed",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "id": 142856665725,
+              "name": "Native opcode and failure oracles / ubuntu-24.04",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 142856666240,
+              "name": "Native opcode and failure oracles / macos-15-intel",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 46707248280,
+          "name": "C/C++ CI",
+          "status": "completed",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "id": 142856666539,
+              "name": "build-linux",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 46707248219,
+          "name": "Brickwright 8051",
+          "status": "completed",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "id": 142856666642,
+              "name": "stc89c52rc",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 46707248036,
+          "name": "Brickwright WebAssembly",
+          "status": "completed",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "id": 142856667027,
+              "name": "wasm32",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 142856667269,
+              "name": "compiler-tools",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 46707248183,
+          "name": "Brickwright C bridge",
+          "status": "completed",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "id": 142856664878,
+              "name": "cgen-host",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 142856665282,
+              "name": "avr-profiles",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 142856665395,
+              "name": "eater6502-rom",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 46707248390,
+          "name": "Brickwright CP-M and DOS",
+          "status": "completed",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "id": 142856669761,
+              "name": "retro / cpmz80",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 142856670318,
+              "name": "retro / msdos",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 142856670430,
+              "name": "retro / cpm8080",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 46707248304,
+          "name": "Cowgol isolated core and bootstrap",
+          "status": "completed",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "id": 142856668672,
+              "name": "selected-targets",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 142856669319,
+              "name": "isolated-core",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 46707247952,
+          "name": "Brickwright embedded boards",
+          "status": "queued",
+          "conclusion": null,
+          "jobs": [
+            {
+              "id": 142856689432,
+              "name": "plan",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 142898141727,
+              "name": "firmware / esp32",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 142898141776,
+              "name": "firmware / esp8266",
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "id": 142898141788,
+              "name": "firmware / microbit-v2",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 142898141811,
+              "name": "firmware / stm32",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 142898141830,
+              "name": "firmware / esp32-c3",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 142898141893,
+              "name": "firmware / esp32-s3",
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "id": 142898142094,
+              "name": "firmware / pybadge",
+              "status": "queued",
+              "conclusion": null
+            }
+          ]
+        },
+        {
+          "id": 46707248170,
+          "name": "CP/M WebAssembly reference emulator",
+          "status": "completed",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "id": 142856665701,
+              "name": "Fresh SDK build and native comparison",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 142885160927,
+              "name": "Page and worker / webkit",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 142885160952,
+              "name": "Node 22 / ubuntu-24.04",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 142885160965,
+              "name": "Node 22 / windows-latest",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 142885160985,
+              "name": "Page and worker / chromium",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 142885161004,
+              "name": "Page and worker / firefox",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 142885161069,
+              "name": "Node 22 / macos-15-intel",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 46707248117,
+          "name": "Original-source compiler reproducibility",
+          "status": "completed",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "id": 142856964135,
+              "name": "Two original-source builds / macos-15-intel",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 142856964954,
+              "name": "Two original-source builds / ubuntu-24.04",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 142895950526,
+              "name": "Compare original-source Linux and macOS packages",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 46707248312,
+          "name": "Cowgol CP/M WASM and bw-board",
+          "status": "completed",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "id": 142856853260,
+              "name": "Fresh compiler build and native COM comparison",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 142893294508,
+              "name": "Browser page and worker / chromium",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 142893294523,
+              "name": "Browser page and worker / firefox",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 142893294625,
+              "name": "Browser page and worker / webkit",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 142893294645,
+              "name": "Node 22 / ubuntu-24.04",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 142893294678,
+              "name": "Node 22 / windows-latest",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 142893294706,
+              "name": "Node 22 / macos-15-intel",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pr": 42,
+      "headSha": "e7819c75222d32002da795350b43319e6ff92612",
+      "baseShaReportedByPrApi": "b9fa553cca271897ae490cf933adf677ad5ad939",
+      "baseName": "main",
+      "draft": true,
+      "mergeable": false,
+      "expectedActualJobs": 18,
+      "counts": {
+        "skipped": 12,
+        "queued": 11,
+        "success": 7
+      },
+      "workflowRuns": [
+        {
+          "id": 46723023069,
+          "name": "Brickwright 8051",
+          "status": "completed",
+          "conclusion": "skipped",
+          "jobs": [
+            {
+              "id": 142913378404,
+              "name": "stc89c52rc",
+              "status": "completed",
+              "conclusion": "skipped"
+            }
+          ]
+        },
+        {
+          "id": 46723022724,
+          "name": "C/C++ CI",
+          "status": "pending",
+          "conclusion": null,
+          "jobs": [
+            {
+              "id": 142913305985,
+              "name": "build-linux",
+              "status": "queued",
+              "conclusion": null
+            }
+          ]
+        },
+        {
+          "id": 46723022767,
+          "name": "Brickwright WebAssembly",
+          "status": "completed",
+          "conclusion": "skipped",
+          "jobs": [
+            {
+              "id": 142913296189,
+              "name": "wasm32",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "id": 142913361370,
+              "name": "compiler-tools",
+              "status": "completed",
+              "conclusion": "skipped"
+            }
+          ]
+        },
+        {
+          "id": 46723023089,
+          "name": "Brickwright CP-M and DOS",
+          "status": "completed",
+          "conclusion": "skipped",
+          "jobs": [
+            {
+              "id": 142913298142,
+              "name": "retro / ${{ matrix.target }}",
+              "status": "completed",
+              "conclusion": "skipped"
+            }
+          ]
+        },
+        {
+          "id": 46723023105,
+          "name": "Cowgol isolated core and bootstrap",
+          "status": "queued",
+          "conclusion": null,
+          "jobs": [
+            {
+              "id": 142913307674,
+              "name": "selected-targets",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 142913308282,
+              "name": "isolated-core",
+              "status": "queued",
+              "conclusion": null
+            }
+          ]
+        },
+        {
+          "id": 46723023044,
+          "name": "Brickwright RP2040 SRAM",
+          "status": "completed",
+          "conclusion": "skipped",
+          "jobs": [
+            {
+              "id": 142913297389,
+              "name": "rp2040-sram",
+              "status": "completed",
+              "conclusion": "skipped"
+            }
+          ]
+        },
+        {
+          "id": 46723023014,
+          "name": "Brickwright embedded boards",
+          "status": "completed",
+          "conclusion": "skipped",
+          "jobs": [
+            {
+              "id": 142913299546,
+              "name": "plan",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "id": 142913301370,
+              "name": "firmware / ${{ matrix.target }}",
+              "status": "completed",
+              "conclusion": "skipped"
+            }
+          ]
+        },
+        {
+          "id": 46723022725,
+          "name": "Brickwright RV32 console",
+          "status": "completed",
+          "conclusion": "skipped",
+          "jobs": [
+            {
+              "id": 142913297749,
+              "name": "riscv32-console",
+              "status": "completed",
+              "conclusion": "skipped"
+            }
+          ]
+        },
+        {
+          "id": 46723022897,
+          "name": "Brickwright target artifacts",
+          "status": "completed",
+          "conclusion": "skipped",
+          "jobs": [
+            {
+              "id": 142913299441,
+              "name": "artifact / ${{ matrix.target }}",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "id": 142913299458,
+              "name": "plan",
+              "status": "completed",
+              "conclusion": "skipped"
+            }
+          ]
+        },
+        {
+          "id": 46723023078,
+          "name": "Brickwright C bridge",
+          "status": "completed",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "id": 142913306909,
+              "name": "cgen-host",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 142913309354,
+              "name": "avr-profiles",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "id": 142913413263,
+              "name": "eater6502-rom",
+              "status": "completed",
+              "conclusion": "skipped"
+            }
+          ]
+        },
+        {
+          "id": 46723022989,
+          "name": "Cowgol CP/M WASM and bw-board",
+          "status": "queued",
+          "conclusion": null,
+          "jobs": [
+            {
+              "id": 142913308555,
+              "name": "Fresh compiler build and native COM comparison",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 142941478141,
+              "name": "Node 22 / ubuntu-24.04",
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "id": 142941478194,
+              "name": "Node 22 / macos-15-intel",
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "id": 142941478195,
+              "name": "Browser page and worker / chromium",
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "id": 142941478269,
+              "name": "Browser page and worker / firefox",
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "id": 142941478302,
+              "name": "Node 22 / windows-latest",
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "id": 142941478515,
+              "name": "Browser page and worker / webkit",
+              "status": "queued",
+              "conclusion": null
+            }
+          ]
+        },
+        {
+          "id": 46723023353,
+          "name": "Optional native assembler oracles",
+          "status": "queued",
+          "conclusion": null,
+          "jobs": [
+            {
+              "id": 142913307130,
+              "name": "SjASMPlus native Z80 oracle / macos-15-intel",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 142913307758,
+              "name": "SjASMPlus native Z80 oracle / ubuntu-24.04",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 142913307834,
+              "name": "uz80as native 8080 and Z80 oracle / ubuntu-24.04",
+              "status": "queued",
+              "conclusion": null
+            },
+            {
+              "id": 142913308685,
+              "name": "uz80as native 8080 and Z80 oracle / macos-15-intel",
+              "status": "queued",
+              "conclusion": null
+            }
+          ]
+        },
+        {
+          "id": 46723023355,
+          "name": "Original-source compiler reproducibility",
+          "status": "queued",
+          "conclusion": null,
+          "jobs": [
+            {
+              "id": 142913307328,
+              "name": "Two original-source builds / macos-15-intel",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 142913307978,
+              "name": "Two original-source builds / ubuntu-24.04",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 142946611910,
+              "name": "Compare original-source Linux and macOS packages",
+              "status": "queued",
+              "conclusion": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "API workflow status can lag actual child-job state; use per-job counts.",
+    "Queued or skipped jobs do not qualify any tree.",
+    "PR API base SHA is retained exactly as returned, not claimed to be live main.",
+    "A04b repair will update PR #42; these existing-head results must remain historical when the head changes."
+  ]
+}

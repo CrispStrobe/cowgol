@@ -1,0 +1,164 @@
+{
+  "archiveMatchesExpectedBytesAndDigest": true,
+  "expectedArchive": {
+    "bytes": 133775,
+    "sha256": "b6b755a73be87aed1c7f6c5bb5a7e39dad0ed26fe86b791aa7cb0f6d30c38195"
+  },
+  "fetchMethod": "Direct unauthenticated HTTPS GET of raw.githubusercontent.com immutable commit URLs; no local Git checkout used as download source",
+  "files": [
+    {
+      "bytes": 133775,
+      "httpStatus": 200,
+      "name": "repair-evidence.tar.gz",
+      "responseHeaders": {
+        "Content-Length": "133775",
+        "Content-Type": "application/octet-stream",
+        "Date": "Tue, 01 Dec 2026 22:25:11 GMT",
+        "ETag": "\"91308a2f51d99cf228ef4554c5e12aa836925f12827b770e13c4a30a5957b06c\""
+      },
+      "sha256": "b6b755a73be87aed1c7f6c5bb5a7e39dad0ed26fe86b791aa7cb0f6d30c38195",
+      "url": "https://raw.githubusercontent.com/CrispStrobe/cowgol/0a4917cc1d215aa92a43e35a780b20c8cf33d3cd/reports/a04b-uz80as-20261201/macos-process-race/repair-evidence.tar.gz"
+    },
+    {
+      "bytes": 6261,
+      "httpStatus": 200,
+      "name": "verify_evidence.py",
+      "responseHeaders": {
+        "Content-Length": "6261",
+        "Content-Type": "text/plain; charset=utf-8",
+        "Date": "Tue, 01 Dec 2026 22:25:11 GMT",
+        "ETag": "\"b504866db60d54e5b8c55d865177c85727c4597e695ac5218ff3f3e68016ac2e\""
+      },
+      "sha256": "c56153d34a9468c4ed0ba3e5b34a0d803406ded6ea52224a155954604c96097a",
+      "url": "https://raw.githubusercontent.com/CrispStrobe/cowgol/0a4917cc1d215aa92a43e35a780b20c8cf33d3cd/reports/a04b-uz80as-20261201/macos-process-race/verify_evidence.py"
+    }
+  ],
+  "fullHostedQualificationClaimed": false,
+  "hostedSummaryAsArchived": {
+    "currentStatusIsAFrozenSnapshot": true,
+    "observedAt": "2026-12-01 22:19:30 UTC",
+    "pullRequests": {
+      "39": {
+        "createdActualJobs": 26,
+        "excludedSkippedPlaceholders": 0,
+        "expectedActualJobs": 53,
+        "failed": 0,
+        "head": "ae3deba4648814b73a88e5cf06e1be4ff23711f7",
+        "passed": 0,
+        "qualifiedForIntegration": false,
+        "queued": 26,
+        "running": 0,
+        "tree": "2de1d5fe278dcfb4fd41b7463dce557d263bad5d",
+        "uncreatedRequiredJobs": 27,
+        "workflowCount": 15
+      },
+      "42": {
+        "createdActualJobs": 11,
+        "excludedSkippedPlaceholders": 2,
+        "expectedActualJobs": 18,
+        "failed": 0,
+        "head": "b63d07e854d23d0114c4dcfaa9c353384c00f96d",
+        "passed": 0,
+        "qualifiedForIntegration": false,
+        "queued": 11,
+        "running": 0,
+        "tree": "e8b1e729c555fe6340587957afe4b22f52e0ed7a",
+        "uncreatedRequiredJobs": 7,
+        "workflowCount": 6
+      }
+    },
+    "scope": "Fresh #42/#39 gates only; unrelated #44 records remain in the original raw snapshot."
+  },
+  "nativeToolsRerun": false,
+  "newHostedWorkflowRunOrRerun": false,
+  "offlineVerifier": {
+    "command": [
+      "python3",
+      "verify_evidence.py",
+      "repair-evidence.tar.gz"
+    ],
+    "result": {
+      "allCommitTreeAndBlobIdentitiesMatch": true,
+      "allMemberHashesSizesModesMatch": true,
+      "archive": "repair-evidence.tar.gz",
+      "baselineFailureRetained": true,
+      "executedCompilerOrGuestDuringVerification": false,
+      "executedTestSuitesDuringVerification": false,
+      "independentFinalRealChildControls": 5,
+      "indexedFiles": 101,
+      "newSourceHostedQualification": "pending at frozen snapshot",
+      "recordedPassingMethods": 92,
+      "regularMembers": 102,
+      "verified": true,
+      "verifiedGitObjects": 22,
+      "verifiedSourceBindings": 31
+    },
+    "returncode": 0,
+    "stderrBytes": 0,
+    "stdoutBytes": 535,
+    "stdoutSha256": "fcb09806c10dd5cce2e0e9d320a36b173b9c8ed1cb8648e9822f39e24c4f2468"
+  },
+  "publishedCommit": "0a4917cc1d215aa92a43e35a780b20c8cf33d3cd",
+  "publishedReportPath": "reports/a04b-uz80as-20261201/macos-process-race",
+  "remoteReadbackPassed": true,
+  "repository": "CrispStrobe/cowgol",
+  "schemaVersion": 1,
+  "scope": "independent immutable remote readback of shared oracle runner repair evidence",
+  "sourceCommitIdentities": {
+    "2cbd4a373f9c104dfdd1b62c55184088255b5c8c": {
+      "parents": [
+        "fac19bb8b3764a73710ee8bad70bc99a98dc995c",
+        "b63d07e854d23d0114c4dcfaa9c353384c00f96d"
+      ],
+      "tree": "e8b1e729c555fe6340587957afe4b22f52e0ed7a"
+    },
+    "470756139bd1f3fad17e35b04a77de06d9316695": {
+      "parents": [
+        "24dab10527e145cfba11e53359b31e17f2cc7f38"
+      ],
+      "tree": "469eebc7ae467ce8dae448e7ba2f9a05da3855c2"
+    },
+    "ae3deba4648814b73a88e5cf06e1be4ff23711f7": {
+      "parents": [
+        "470756139bd1f3fad17e35b04a77de06d9316695",
+        "b63d07e854d23d0114c4dcfaa9c353384c00f96d"
+      ],
+      "tree": "2de1d5fe278dcfb4fd41b7463dce557d263bad5d"
+    },
+    "b63d07e854d23d0114c4dcfaa9c353384c00f96d": {
+      "parents": [
+        "ca61f98fcfdfa96dd5ba9fea7e81f57c88462b31"
+      ],
+      "tree": "e8b1e729c555fe6340587957afe4b22f52e0ed7a"
+    },
+    "ca61f98fcfdfa96dd5ba9fea7e81f57c88462b31": {
+      "parents": [
+        "d397e9a55eb55f413cf50b084900da8ae9d78c2a"
+      ],
+      "tree": "86e7f9576de010641a24f98804ac97843423b76e"
+    },
+    "f1baa2c68d310497e5bc3eb4c25d6cc82f22a84a": {
+      "parents": [
+        "b63d07e854d23d0114c4dcfaa9c353384c00f96d",
+        "ae3deba4648814b73a88e5cf06e1be4ff23711f7"
+      ],
+      "tree": "2de1d5fe278dcfb4fd41b7463dce557d263bad5d"
+    },
+    "f2b32b32aabaf8c381e7f300156dfe9b7cac2322": {
+      "parents": [
+        "ca61f98fcfdfa96dd5ba9fea7e81f57c88462b31",
+        "470756139bd1f3fad17e35b04a77de06d9316695"
+      ],
+      "tree": "469eebc7ae467ce8dae448e7ba2f9a05da3855c2"
+    },
+    "fac19bb8b3764a73710ee8bad70bc99a98dc995c": {
+      "parents": [
+        "b9fa553cca271897ae490cf933adf677ad5ad939",
+        "d639240da41fd30d2809440645780901a7b2c123"
+      ],
+      "tree": "44c07e3ee9a6be8a55806283d1661bee517da727"
+    }
+  },
+  "testSuitesRerun": false,
+  "verifiedAt": "2026-12-01T22:25:31.007285+00:00"
+}
