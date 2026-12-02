@@ -1,5 +1,18 @@
 # L04b: independently authored Amiga CP/M image layout
 
+## Current integration: 2 December 2026
+
+The native image producer is integrated through [PR #48](https://github.com/CrispStrobe/cowgol/pull/48)
+at `303f8ea8`, after all **18 required actual jobs across seven workflows**
+and all **22 original artifact archives** passed the [complete hosted audit](hosted-d0806119/README.md).
+Candidate `d0806119`, actual hosted checkout `a934cb6d`, and the integration
+share exact tree `8e06fec7`. Prerequisite evidence #47 integrated first at
+`7dc9821e` after its own two routine jobs and complete audit. Retargeting #48
+to main preserved the qualified tree; main/master were then synchronized.
+The [integration receipt](integration-20261202/README.md) records exact merge
+parents and the incremental remote checkpoints. The follow-up evidence PR
+retains its own routine gate and does not become a new compiler producer.
+
 ## Starting checkpoint
 
 This continuation begins from the complete saved L04a stack at
@@ -78,10 +91,10 @@ uses a separate temporary filesystem. Neither attempt is a qualification
 pass, and unavailable bytes are not reconstructed. The local archive records
 their evidence limits separately.
 
-Current-head hosted jobs, source-bound artifacts and an unchanged integration
-tree remain required. Integrate #47 first, retarget this task to main, then
-verify the tested tree; its temporary prerequisite branch is not an
-integration destination.
+The required hosted jobs, source-bound artifacts and unchanged integration
+tree have now passed verification. #47 integrated first, this task retargeted
+to main, and #48 integrated with its exact qualified tree. The temporary
+prerequisite branch was never an integration destination.
 
 The [reviewed gate inventory](hosted-gates-43f2a85f.json) requires **18 actual
 jobs across seven workflows** without opt-in labels: native compiler, host C,

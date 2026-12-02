@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "repository": "https://github.com/CrispStrobe/cowgol",
+  "pr47": {
+    "checkedAt": "2026-12-02T15:36:31.560Z",
+    "head": "23f31c0458bbcef7ed493bd14e6793e180bdf2e0",
+    "base": "cd3a20cebc4872c85c71d78d320f0c012e2d08e0",
+    "prospective": "e85297240501a663ced76cf6bcf63ec2a0b91b33",
+    "tree": "56b286ecf89af05bc3d4a0c6d2d85dbed143eb2f",
+    "parents": [
+      "cd3a20cebc4872c85c71d78d320f0c012e2d08e0",
+      "23f31c0458bbcef7ed493bd14e6793e180bdf2e0"
+    ],
+    "reviews": {
+      "reviews": []
+    },
+    "threads": {
+      "review_threads": []
+    },
+    "auditPublication": "96ec415f6e8932bf5c592689fa56c03f772656dd",
+    "requiredJobIds": [
+      143366135890,
+      143366136737
+    ],
+    "mergeCommit": "7dc9821e736e11fbaa95e7e323f5d8db4aeeb562",
+    "mergeTree": "56b286ecf89af05bc3d4a0c6d2d85dbed143eb2f",
+    "mergeParents": [
+      "cd3a20cebc4872c85c71d78d320f0c012e2d08e0",
+      "23f31c0458bbcef7ed493bd14e6793e180bdf2e0"
+    ]
+  },
+  "pr48": {
+    "checkedAt": "2026-12-02T15:41:21.212Z",
+    "head": "d080611939a6507f9d2c4771996b2442a1c03e6f",
+    "base": "7dc9821e736e11fbaa95e7e323f5d8db4aeeb562",
+    "prospectiveTree": "8e06fec783fb6d65648a5bec611808c3c3e09aca",
+    "hostedProducer": "a934cb6d88f99b7898c78c3d8473b5ac40e54f57",
+    "apiMergeCommitSha": "a934cb6d88f99b7898c78c3d8473b5ac40e54f57",
+    "expectedMergeParents": [
+      "7dc9821e736e11fbaa95e7e323f5d8db4aeeb562",
+      "d080611939a6507f9d2c4771996b2442a1c03e6f"
+    ],
+    "requiredActualJobs": [
+      143370671333,
+      143370671807,
+      143370672176,
+      143370672434,
+      143370672929,
+      143370673212,
+      143370673905,
+      143370674105,
+      143370674459,
+      143370679530,
+      143370679920,
+      143389391222,
+      143389391304,
+      143389391306,
+      143389391367,
+      143389391376,
+      143389391515,
+      143391341021
+    ],
+    "reviews": {
+      "reviews": []
+    },
+    "threads": {
+      "review_threads": []
+    },
+    "auditPublication": "3e10e045ddeebaea83057d56f21bc7c75aaf6834",
+    "policy": "Retarget to main preserves the original exact qualified tree; actual hosted identity remains unchanged.",
+    "mergeCommit": "303f8ea80d27953764f274d5ff1ae907d2779431",
+    "mergeTree": "8e06fec783fb6d65648a5bec611808c3c3e09aca",
+    "mergeParents": [
+      "7dc9821e736e11fbaa95e7e323f5d8db4aeeb562",
+      "d080611939a6507f9d2c4771996b2442a1c03e6f"
+    ]
+  },
+  "masterFastForward": {
+    "from": "cd3a20cebc4872c85c71d78d320f0c012e2d08e0",
+    "to": "303f8ea80d27953764f274d5ff1ae907d2779431",
+    "force": false,
+    "checkedAt": "2026-12-02T15:41:35.464Z"
+  },
+  "evidenceReconciliation": {
+    "commit": "59c1ef8ca558024df66c73ecd76bac7a61ca20f2",
+    "tree": "0f9caa55744723d0eff9d47826fddc798d743612",
+    "parents": [
+      "3e10e045ddeebaea83057d56f21bc7c75aaf6834",
+      "303f8ea80d27953764f274d5ff1ae907d2779431"
+    ]
+  },
+  "scope": "The existing loader evidence and native Amiga image producer are integrated with the exact qualified trees. Hosted producer identities remain unchanged. This receipt does not qualify subsequent documentation/evidence changes or close broader D03, retained FPU, portable GNU-tool or hardware gates."
+}
