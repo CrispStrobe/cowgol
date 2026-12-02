@@ -11,6 +11,8 @@ implementation, prerequisite and preview commit objects prove that hosted
 checkout `62b51678` has the same tree. The prepared loader-content verifier
 was exercised against the clean local receipt; that
 [local control](local-verifier-control.json) is separate from hosted work.
+Raw commit objects are stored with binary Git attributes to preserve their
+signature continuation spaces and original line endings on every host.
 
 Continue in a fresh audit directory so these pending observations remain
 unchanged:
