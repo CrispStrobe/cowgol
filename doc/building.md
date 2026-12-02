@@ -14,8 +14,10 @@ For named board, machine and WASM paths, see [portable compilation](portability.
 and [the artifact catalog](brickwright-builds.md). These paths do not require
 the Brickwright GUI.
 
-Use the full build below for compiler-source development, bootstrap
-regeneration, and native Cowgol code generators. Consult the current
+Use the production build below for compiler-source development and native
+Cowgol code generators. `make core` and `./update-bootstrap.sh` provide smaller
+compiler/bootstrap paths. Use `make full` when reference executors and target
+regressions are required; see [build profiles](core-build.md). Consult the current
 [native CI recipe](../.github/workflows/ccpp.yml) for the actual host package
 and toolchain requirements; the historical examples below may use earlier
 tool names or package availability. The [qualification guide](qualification.md)
@@ -29,13 +31,11 @@ dependencies.
 
   - chronic, Python 3 and Lua 5.1 (needed for the build)
 
-  - the Pasmo Z80 assembler (needed to build part of the CP/M emulator)
-
   - the 64tass 6502 assembler (needed to build the 6502 code)
 
-  - the libz80ex Z80 emulation library (needed for the CP/M emulator)
+  - the bundled Z80Ex Z80 emulation library (only for the explicit CP/M reference emulator)
   
-  - flex and bison and libbsd and libreadline (these are standard)
+  - flex; Bison, libbsd and libreadline are needed by explicit reference tools
 
   - a C compiler and these GNU binutils packages:
 
@@ -60,12 +60,23 @@ adding any custom package sources as above) with:
       binutils-powerpc-linux-gnu binutils-m68k-linux-gnu binutils-m68k-atari-mint \
       qemu-user gpp 64tass nasm python3
 
-Once done you can build the compiler itself with:
+Once done you can build the production compiler tools and images with:
 
 
 ```
 make -j<something>
 ```
+
+The production graph keeps reference executors and their dependencies out of
+the build. To also build those tools and execute the established native
+regression suite, request the complete graph explicitly:
+
+```
+make full -j<something>
+```
+
+`make check/<native-toolchain>` selects only that target's execution reference;
+`make target/<native-toolchain>` builds its images without an executor.
 
 You'll be left with a lot of stuff in the `bin` directory. The tools are all
 labeled as (name)-for-(toolchain)-with-(toolchain).  So,

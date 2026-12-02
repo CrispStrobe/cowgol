@@ -4,10 +4,21 @@ import shutil
 from native_targets import NATIVE_TARGETS
 
 build_profile = os.environ.get("COWGOL_BUILD_PROFILE", "full")
-if build_profile not in ("core", "selected", "full"):
-    raise ValueError("COWGOL_BUILD_PROFILE must be core, selected or full")
-core_build = build_profile == "core"
+if build_profile not in ("core", "selected", "production", "cpm-package", "full"):
+    raise ValueError("COWGOL_BUILD_PROFILE must be core, selected, production, cpm-package or full")
+cpm_package_build = build_profile == "cpm-package"
+core_build = build_profile in ("core", "cpm-package")
 selected_build = build_profile == "selected"
+production_build = build_profile == "production"
+include_zmac_reference = os.environ.get("COWGOL_INCLUDE_ZMAC_REFERENCE", "0")
+if cpm_package_build and include_zmac_reference not in ("0", "1"):
+    raise ValueError("COWGOL_INCLUDE_ZMAC_REFERENCE must be 0 or 1")
+include_zmac_reference = include_zmac_reference == "1"
+# These target paths use owned assembly/linking, with NASM for DOS syntax.
+# GNU/MiNT and 64tass cross targets remain available through explicit
+# target/check/full requests, never by PATH auto-detection in normal builds.
+PRODUCTION_TARGETS = frozenset(("ncgen", "nncgen", "ncpm", "ncpmz", "unixv7",
+                                "bk10dx", "fuzix6303", "msdos"))
 selected_targets = set(os.environ.get("COWGOL_BUILD_TARGETS", "").split()) if selected_build else set()
 checked_targets = set(os.environ.get("COWGOL_CHECK_TARGETS", "").split()) if selected_build else set()
 
@@ -15,6 +26,8 @@ checked_targets = set(os.environ.get("COWGOL_CHECK_TARGETS", "").split()) if sel
 def include_toolchain(name, available=True):
     if selected_build:
         return name in selected_targets
+    if production_build and name not in PRODUCTION_TARGETS:
+        return False
     return not core_build and available
 
 
@@ -37,9 +50,9 @@ if selected_build:
             if not os.path.isdir(directory):
                 raise ValueError(f"target/{name} requires runtime source {directory}")
         for group in groups:
-            for directory in group["sources"]:
-                if not os.path.isdir(directory):
-                    raise ValueError(f"{'check' if group is declaration['executor'] else 'target'}/{name} requires {group['name']} source {directory}")
+            for source in group["sources"]:
+                if not (os.path.isdir(source) or os.path.isfile(source)):
+                    raise ValueError(f"{'check' if group is declaration['executor'] else 'target'}/{name} requires {group['name']} source {source}")
             commands = list(group["commands"])
             for variable, default in group.get("commandVariables", {}).items():
                 words = shlex.split(os.environ.get(variable, default))

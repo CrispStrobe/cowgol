@@ -7,8 +7,18 @@ endif
 include build/brickwright.mk
 else
 core-goals := $(filter core bootstrap-candidates,$(MAKECMDGOALS))
+cpm-package-goals := $(filter cpm-package-inputs,$(MAKECMDGOALS))
 selected-goals := $(filter target/% check/%,$(MAKECMDGOALS))
-ifneq ($(strip $(core-goals)),)
+# The old aggregate also builds test-only emulators and reference tools.
+# Select that graph only for an explicit full/reference or reference-tool
+# request. Compiler and runtime file goals use the production graph too.
+reference-goals := $(filter full references bin/amigacpmemu bin/apout bin/ataritosemu bin/cpmemu bin/emu2 bin/fuzix6303emu bin/lx68kemu bin/obpemu bin/tubeemu bin/zmac tests% +tests% third_party/% tools/amigacpmemu% tools/ataritosemu% tools/cpmemu% tools/fuzix6303emu% tools/lx68kemu% tools/obpemu% tools/tubeemu%,$(MAKECMDGOALS))
+ifneq ($(strip $(cpm-package-goals)),)
+ifneq ($(words $(cpm-package-goals)),$(words $(MAKECMDGOALS)))
+$(error Invoke cpm-package-inputs separately from other build profiles)
+endif
+override export COWGOL_BUILD_PROFILE := cpm-package
+else ifneq ($(strip $(core-goals)),)
 ifneq ($(words $(core-goals)),$(words $(MAKECMDGOALS)))
 $(error Invoke core/bootstrap-candidates separately from full or selected-target goals)
 endif
@@ -20,8 +30,10 @@ endif
 override export COWGOL_BUILD_PROFILE := selected
 override export COWGOL_BUILD_TARGETS := $(sort $(patsubst target/%,%,$(filter target/%,$(selected-goals))) $(patsubst check/%,%,$(filter check/%,$(selected-goals))))
 override export COWGOL_CHECK_TARGETS := $(sort $(patsubst check/%,%,$(filter check/%,$(selected-goals))))
-else
+else ifneq ($(strip $(reference-goals)),)
 override export COWGOL_BUILD_PROFILE := full
+else
+override export COWGOL_BUILD_PROFILE := production
 endif
 
 export OBJ = .obj
@@ -33,11 +45,14 @@ export CFLAGS = -g -O0
 export LDFLAGS = -g
 export NINJAFLAGS =
 
-.PHONY: all full core bootstrap-candidates
+.PHONY: all production full references core bootstrap-candidates cpm-package-inputs
 all: +all
+production: +all
 full: +all
+references: +all
 core: +core
 bootstrap-candidates: +bootstrap-candidates
+cpm-package-inputs: +cpm-package-inputs
 
 $(filter target/%,$(selected-goals)): target/%: +target-%
 $(filter check/%,$(selected-goals)): check/%: +check-%

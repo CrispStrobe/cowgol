@@ -1,4 +1,22 @@
-# Core compiler and bootstrap builds
+# Production, reference and core compiler builds
+
+`make`, `make all` and `make production` build the existing compiler tools,
+runtimes, examples and native distributions for its normal toolchains: C
+hosts, 8080/Z80 CP/M, PDP-11 Unix V7/BK10DX, Fuzix 6303 and NASM-based DOS
+when NASM is available. Installed GNU/MiNT/64tass cross tools do not
+automatically add their optional target paths to this normal build.
+They do not construct reference emulators or run target fixtures. In
+particular, the production graph does not import Z80Ex, rc2014emu, emu2,
+the reference Musashi/FPU host, readline debuggers or zmac merely because
+their sources are present. `make full` and `make references` explicitly
+select the complete historical build and reference regression graph.
+
+This boundary separates production outputs from independent comparison
+tools. It is not a claim that every external compiler or cross assembler
+has a permissive licence: the GNU, 64tass and SDK toolchain routes remain
+separate dependency work. Reference sources and their notices are retained.
+Use the defined target/distribution outputs, not an indiscriminate archive
+of a reused `bin/` directory, which can retain older reference binaries.
 
 `make core` builds the native C-hosted compiler from its current Cowgol source
 and executes all 46 C-host fixtures plus the native fixture exit-status
@@ -19,14 +37,18 @@ It does not delete those sources from this repository.
 | --- | --- |
 | `make core` | Current C-hosted compiler, owned assemblers and host fixtures |
 | `make bootstrap-candidates` | Four current C bootstrap candidates through the second compiler generation |
+| `make cpm-package-inputs` | Seven C-hosted CP/M compiler stages and two runtime objects; no fixtures, native retro compilers or references |
+| `make cpm-package-inputs COWGOL_INCLUDE_ZMAC_REFERENCE=1` | Same production inputs plus the explicitly requested zmac compatibility tool |
 | `make target/<native-toolchain>` | Selected compiler tools, runtime object and six real example images; no reference executor |
 | `make check/<native-toolchain>` | The same selected build plus all 46 native fixtures on its explicitly selected executor |
 | `./update-bootstrap.sh` | Build and publish those four bootstrap candidates without optional target tools |
-| `make`, `make all`, `make full` | Existing complete graph, reference executors and applicable target regressions |
+| `make`, `make all`, `make production` | Production compilers, runtimes, examples and distributions; no reference executors or target fixture execution |
+| `make full`, `make references` | Complete graph, explicit reference executors and applicable target regressions |
+| `make bin/cpmemu`, `make bin/zmac`, other reference executable goals | Explicit reference request; preserves the existing named tool entry points |
 | `./update-bootstrap.sh --full` | Existing complete build before bootstrap publication |
 | `make brickwright/<target>` | Existing independent catalog driver; unchanged |
 
-Core and full/selected target goals must be invoked separately. The Makefile
+Core and aggregate/selected target goals must be invoked separately. The Makefile
 selects the profile before Python registers toolchains; adding a smaller
 top-level target alone would not isolate dependencies because the inherited
 graph builder materialises every registered rule. zmac and djlink imports
@@ -34,8 +56,9 @@ are now deferred until their production assembler/linker rules are actually
 selected. Both CP/M production routes now use their owned assemblers; DOS
 still needs djlink. The full graph keeps the explicit zmac reference export.
 
-The normal/full graph retains its former default and every previous target.
-Missing inputs in an explicitly full build are still errors. Core does not
+Every previous target remains available. The routine native CI job explicitly
+uses `make full`, preserving all its existing target executions after the
+default changes. Missing inputs in an explicitly full build are still errors. Core does not
 turn missing target tests into passes, and it does not supply cross-target
 qualification. Native fixture exit-status regressions also remain in core:
 they now depend on their actual build-rule source without irrelevant zmac or
@@ -94,11 +117,14 @@ qualification.
 
 The [selected-build integration test](../tests/test_selected_build.py)
 physically omits optional source directories. It builds 8080/Z80 CP/M,
-PDP-11 Unix V7/BK10DX and DOS images, then explicitly supplies only the chosen
+PDP-11 Unix V7/BK10DX, Fuzix 6303 and DOS images, then explicitly supplies only the chosen
 reference closure and checks the established independent fixture outputs.
 It also verifies that adding executor selection does not change the image
 bytes, and that absent selected assembler/linker/executor inputs preserve
-previous outputs. Its logs and receipt live under `.obj/selected-build-test`.
+previous outputs. The Fuzix cohort additionally removes its host and GPL CPU
+again after all 46 reference executions, checks that the graph returns to
+production-only dependencies, and verifies all six example images stay
+byte-identical. Its logs and receipt live under `.obj/selected-build-test`.
 
 ## Bootstrap validation
 
@@ -115,10 +141,9 @@ generator work and receipts.
 
 ## D02 scope still open
 
-Core/bootstrap and selected-native graph boundaries are implemented with an
-explicit complete-build compatibility route. Pinned optional-reference
+Core/bootstrap, selected-native and default production graph boundaries have
+an explicit complete-build compatibility route. Pinned optional-reference
 acquisition/distribution and reference-only bundles remain later increments.
-The 8080 production route has adopted the owned assembler; Z80 production,
-reference BIOS assembly and DOS linking retain their current dependencies
-until their separate replacement tasks qualify. No target, reference oracle,
+Both CP/M production routes and reference BIOS assembly use owned assemblers.
+DOS linking has its separate X01 replacement gate. No target, reference oracle,
 vendored notice or historical evidence is removed by this change.
