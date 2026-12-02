@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "archiveFilesVerified": 937,
+  "gitObjectsVerified": 103,
+  "sourceCommitsVerified": 4,
+  "runs": {
+    "final": {
+      "sourceCommit": "8a98e64e58fdae96ddbff1c834b8fdd245660a4f",
+      "sourceTree": "8862edc62c00b05702ef0f9fb2a0e46b50efdb53",
+      "methods": 14,
+      "commands": 158,
+      "cases": 64,
+      "acceptedCases": 11,
+      "rejectedCases": 53,
+      "sourceInputCounts": {
+        "68000": 59,
+        "full": 58,
+        "loader": 54
+      },
+      "passed": true
+    },
+    "prior": {
+      "sourceCommit": "37a9e1a61c74d205c2033333fcc00a7424808e7d",
+      "sourceTree": "9bd0f74f7571c738e0cc0f5263ed00fa147e61f2",
+      "methods": 14,
+      "commands": 158,
+      "cases": 64,
+      "acceptedCases": 11,
+      "rejectedCases": 53,
+      "sourceInputCounts": {
+        "68000": 59,
+        "full": 58,
+        "loader": 54
+      },
+      "passed": true
+    }
+  },
+  "negativeControls": 2,
+  "archivedProgramsExecuted": 0,
+  "scope": "Independent static verification of retained source bindings, logs, receipts, fixtures and binary digests; not a new execution or cross-host qualification"
+}

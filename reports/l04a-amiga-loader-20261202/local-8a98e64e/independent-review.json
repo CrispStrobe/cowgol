@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "8a98e64e58fdae96ddbff1c834b8fdd245660a4f",
+  "sourceTree": "8862edc62c00b05702ef0f9fb2a0e46b50efdb53",
+  "reviewScope": "Read-only review of the loader diff, test probe, cases, workflow integration, and retained local execution evidence",
+  "reviewedPaths": [
+    "tools/amigacpmemu/sim.c",
+    "tests/amigacpm_loader_probe.c",
+    "tests/test_amigacpm_loader.py",
+    "tests/test_musashi.py",
+    ".github/workflows/musashi.yml",
+    "doc/amigacpm-loader.md"
+  ],
+  "findings": [
+    {
+      "topic": "Arithmetic bounds",
+      "result": "Each decoded 32-bit segment is compared with remaining size_t capacity before subtraction or addition. Every later sum is bounded by the 1 MiB guest RAM allocation, including on 32-bit size_t hosts. Unsigned READ_LONG operands remove the prior signed-shift risk."
+    },
+    {
+      "topic": "Failure publication",
+      "result": "The loader reads and checks a local header and complete bounded temporary payload before its first guest-RAM write. Allocation, seek, header and payload-read errors use pre-load diagnostics and exit failure. The probe includes the production parser and scans every guest byte against the original dirty-RAM sentinel after failure."
+    },
+    {
+      "topic": "Accepted compatibility",
+      "result": "Successful header placement, fixed 0x500 entry, contiguous text/data/BSS, optional empty data/BSS and ignored symbol/padding suffixes remain explicit. New fixtures cover exact text and combined memory boundaries, two-byte entry text and odd region lengths."
+    },
+    {
+      "topic": "Source-bound build reuse",
+      "result": "The loader test validates the reused host hash and all 54 production input digests before reuse. This audit resolves recorded copied-input symlinks against Git tree/blob objects and confirms all source identities, while retaining the final and preceding runs separately."
+    },
+    {
+      "topic": "Evidence limits",
+      "result": "The local receipts demonstrate loader and retained Musashi execution on the recorded Linux host. They do not establish hosted macOS, the full native compiler cohort, arbitrary guest sandboxing, linker-script provenance, browser packaging, or physical hardware. Static archive verification does not execute any archived binary."
+    }
+  ],
+  "blockingIssueFoundInReviewedScope": false,
+  "qualificationGateStatus": "Local evidence verified separately; hosted exact-tree and integration gates belong to the parent continuation."
+}

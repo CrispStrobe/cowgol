@@ -39,6 +39,17 @@ integration `e39beb6e` to the same `ee6fec74` tree. It was completed after
 [PR #45](https://github.com/CrispStrobe/cowgol/pull/45) reconciles integrated
 main, preserves interrupted work at remote checkpoint `d03f99c3`, and
 retains its own routine checks and unchanged prospective-tree gate.
+
+Bounded **L04a** now continues the previously saved Amiga CP/M loader repair
+through [PR #46](https://github.com/CrispStrobe/cowgol/pull/46), candidate
+`8a98e64e`, tree `8862edc6`. Its clean local replay passes all five existing
+Musashi methods and nine loader methods covering 64 cases. The six actual
+hosted jobs and final integration remain pending; the
+[continuation report](reports/l04a-amiga-loader-20261202/README.md) records
+the recovered commits, real overflow counterexamples and exact acceptance
+scope. Linker-script provenance/replacement and its D03 disposition remain
+separate L04 work.
+
 Private-corpus consumer integration, actual application assets (P02), the
 historical relocatable-object route, optional-reference distribution and
 D03 source attribution remain separate gates. The package's
@@ -392,7 +403,7 @@ target IDs proposed in a card do not exist until implemented.
 | [L01](doc/wasm-portability-roadmap.md#l01) | Owned 6502 core with complete BBC Tube host contract | Ready; optional MIT lib6502 retention acceptable |
 | [L02](doc/wasm-portability-roadmap.md#l02) | Permissive 6303/Fuzix executor | D02 reference isolation; D03 package |
 | [L03](doc/wasm-portability-roadmap.md#l03) | Separate 68000 CPU from legacy SoftFloat/FPU closure | Bounded L03a integrated through #44 at `e39beb6e`; six jobs/five archives verified; retained FPU and D03 distribution disposition remain open |
-| [L04](doc/wasm-portability-roadmap.md#l04) | Resolve/replace Amiga CP/M linker-script provenance | D03 manifest; preserve image contract |
+| [L04](doc/wasm-portability-roadmap.md#l04) | Resolve/replace Amiga CP/M linker-script provenance | Bounded loader validation L04a in #46 at `8a98e64e`; local checks pass, hosted/integration gates pending. Linker replacement/provenance and D03 manifest remain open |
 | [L05 child tasks](doc/wasm-portability-roadmap.md#l05) | Portable packages for each remaining native ABI | Per-row prerequisites; keep native support |
 | [T01](doc/wasm-portability-roadmap.md#t01) | Exact host/target/stage matrix and required CI gates | Inventory ready; evidence from each target task |
 | [T02](doc/wasm-portability-roadmap.md#t02) | Contextual corpus regressions and compiler repairs | Ready; one minimized defect per increment |

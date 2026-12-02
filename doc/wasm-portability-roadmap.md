@@ -996,6 +996,21 @@ DoD:
 
 ### L04
 
+**Execution status (2 December 2026): bounded loader-validation prerequisite
+L04a is saved in [PR #46](https://github.com/CrispStrobe/cowgol/pull/46),
+candidate `8a98e64e`, tree `8862edc6`.** The existing absolute-image loader
+checks each segment before summing, stages complete initialized contents,
+and changes guest RAM only after successful validation and reading. Public
+fixtures reproduce two previously accepted wrapped-size images. Nine real
+loader methods cover 64 cases, including exact RAM boundaries, dirty-RAM
+preservation, truncated files, allocation failure and a nonseekable stream.
+The clean local combined candidate also passes all five existing Musashi
+methods; its six actual hosted jobs and integration remain pending. See the
+[loader contract](amigacpm-loader.md) and
+[source-bound continuation](../reports/l04a-amiga-loader-20261202/README.md).
+This increment does not replace or relicense the historical linker script;
+the complete L04 definition of done below remains open.
+
 **Resolve the small Amiga CP/M linker-script provenance.**
 Owner: Cowgol image format/linker support. Dependencies: D03 manifest update.
 
