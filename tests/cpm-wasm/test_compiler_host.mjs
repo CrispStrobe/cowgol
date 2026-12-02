@@ -140,6 +140,20 @@ test('reference provider is required, validated and captured before asynchronous
   assert.equal((await pending).assembler, 'zmac');
 });
 
+test('optional reference entry preserves Promise errors and owned defaults', async () => {
+  await copyFile(path.join(temporary, 'compiler-host.mjs'), path.join(temporary, 'cowgol-cpm.mjs'));
+  await copyFile(new URL('../../rt/cpm-wasm/reference-host.mjs', import.meta.url),
+    path.join(temporary, 'cowgol-cpm-reference.mjs'));
+  const reference = await import(pathToFileURL(path.join(temporary, 'cowgol-cpm-reference.mjs')));
+  for (const options of [null, [], 0]) {
+    const pending = reference.compileCowgolCpm('A', options);
+    assert(pending instanceof Promise);
+    await assert.rejects(pending, TypeError);
+  }
+  assert.equal((await reference.compileCowgolCpm('A', {runtime: runtime()})).assembler, 'cowasmz80');
+  assert.equal((await reference.compileCowgolCpm('A', {runtime: runtime(), assembler: 'zmac'})).assembler, 'zmac');
+});
+
 test('both native target pipelines return owned COM bytes and validated memory', async () => {
   for (const [target, stages] of pipelines) {
     reset();

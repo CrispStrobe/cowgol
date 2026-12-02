@@ -4,7 +4,7 @@ import { compileCowgolCpm as compile } from './cowgol-cpm.mjs';
 import createZmacAssembler from './zmac.mjs';
 export { CowgolCpmCompileError, CowgolCpmOutputLimitError } from './cowgol-cpm.mjs';
 
-export function compileCowgolCpm(source, options = {}) {
+export async function compileCowgolCpm(source, options = {}) {
   if (options === null || typeof options !== 'object' || Array.isArray(options)) {
     throw new TypeError('options must be an object');
   }

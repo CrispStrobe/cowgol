@@ -57,7 +57,8 @@ FILES = (*sorted(COMPONENTS.package_contract()["files"]), "manifest.json")
 
 def arguments(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("-o", "--output-dir", type=Path, default=ROOT / "dist/cpm-wasm-tools")
+    parser.add_argument("-o", "--output-dir", type=Path,
+                        help="default: dist/cpm-wasm-tools, or dist/cpm-wasm-reference for the reference variant")
     parser.add_argument("--emcc", default=os.environ.get("EMCC", "emcc"))
     parser.add_argument("--emxx", default=os.environ.get("EMXX"),
                         help="Emscripten C++ linker (default: em++ beside emcc)")
@@ -70,6 +71,8 @@ def arguments(argv=None):
     parser.add_argument("--include-zmac-reference", action="store_true",
                         help="build the explicitly optional reference variant, including zmac and its notices")
     args = parser.parse_args(argv)
+    if args.output_dir is None:
+        args.output_dir = ROOT / ("dist/cpm-wasm-reference" if args.include_zmac_reference else "dist/cpm-wasm-tools")
     for name in ("emcc", "make"):
         if not shlex.split(getattr(args, name)):
             parser.error(f"--{name} must name a command")

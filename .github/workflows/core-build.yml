@@ -62,6 +62,10 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y build-essential flex gpp lua5.4 ninja-build moreutils
+      - name: Verify production and optional dependency inventory coverage
+        run: |
+          python3 scripts/verify-production-dependencies.py
+          python3 tests/test_production_dependencies.py -v
       - name: Build and execute with optional source directories absent
         run: python3 tests/test_core_build.py -v
       - name: Verify bootstrap publication failure preservation
@@ -77,16 +81,18 @@ jobs:
 
   selected-targets:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install selected CP/M, PDP-11 and DOS prerequisites
+      - name: Install production and explicit reference prerequisites
         run: |
           sudo apt-get update
           sudo apt-get install -y build-essential bison flex gpp lua5.4 ninja-build moreutils nasm libreadline-dev
+      - name: Build normal production with all reference source trees absent
+        run: python3 tests/test_production_build.py -v
       - name: Build selected images and explicitly execute their references
         run: |
           make --version
@@ -100,4 +106,6 @@ jobs:
           path: |
             .obj/selected-build-test/*.log
             .obj/selected-build-test/receipt.json
+            .obj/production-build-test/*.log
+            .obj/production-build-test/receipt.json
           if-no-files-found: warn

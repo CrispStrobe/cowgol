@@ -78,6 +78,11 @@ class PackageSourceTests(unittest.TestCase):
         self.update_record(self.manifest["files"], "sources.tar.gz", path.read_bytes())
         self.save_manifest()
 
+    def test_valid_package_cannot_pass_the_other_distribution_gate(self):
+        expected = "production" if self.manifest["packageVariant"] == "reference" else "reference"
+        with self.assertRaisesRegex(ValueError, "package variant differs from the requested distribution"):
+            VERIFY.verify(self.bundle, allow_dirty=True, expected_variant=expected)
+
     def test_variant_cannot_be_relabelled_without_changing_the_actual_package(self):
         self.manifest["packageVariant"] = "reference" if self.manifest["packageVariant"] == "production" else "production"
         self.save_manifest()

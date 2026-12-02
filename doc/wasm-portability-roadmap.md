@@ -70,7 +70,9 @@ as WASM for architectural consistency.
 ## Product and reference-tool policy
 
 Default in-app payloads use the user's MIT/BSD/Apache/similarly permissive
-policy. GPL tools may be explicit separate optional downloads with their
+policy. The 2 December user clarification also permits explicitly selected
+optional GPL build paths and reference tools; they must not be selected by
+the normal production path. GPL tools may be explicit separate optional downloads with their
 applicable notices/source obligations; never silently pull them into the
 default bundle. An optional tool route can provide a complete browser build
 only when that dependency and acquisition step are visible in its capability

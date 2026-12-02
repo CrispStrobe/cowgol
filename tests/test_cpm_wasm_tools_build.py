@@ -56,6 +56,8 @@ class CompilerPublicationTests(unittest.TestCase):
         self.assertEqual(inspect().returncode, 0)
 
     def test_default_snapshot_and_payload_exclude_optional_reference_sources(self):
+        self.assertEqual(BUILDER.arguments([]).output_dir, ROOT / "dist/cpm-wasm-tools")
+        self.assertEqual(BUILDER.arguments(["--include-zmac-reference"]).output_dir, ROOT / "dist/cpm-wasm-reference")
         paths = {path.relative_to(ROOT).as_posix() for path in BUILDER.source_files()}
         self.assertFalse(any(path.startswith("third_party/") and not path.startswith("third_party/lemon/") for path in paths))
         self.assertFalse(any(path.startswith("tools/") and not path.startswith("tools/newgen/") for path in paths))

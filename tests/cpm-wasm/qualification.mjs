@@ -37,6 +37,7 @@ export async function loadEnvironment(config, readBytes = fetchBytes) {
   const bundle = JSON.parse(decoder.decode(bundleManifestBytes));
   check(bundle.schemaVersion === 1 && bundle.target === 'cowgol-cpm-wasm-tools', 'wrong compiler package');
   check(['production', 'reference'].includes(bundle.packageVariant), 'unknown compiler package variant');
+  check(bundle.packageVariant === (config.packageVariant ?? 'production'), 'compiler package differs from requested production/reference variant');
   const toolNames = bundle.packageVariant === 'reference' ? [...TOOL_NAMES, 'zmac'] : TOOL_NAMES;
   const referenceAvailable = bundle.packageVariant === 'reference';
   check(JSON.stringify(bundle.tools) === JSON.stringify(toolNames), 'wrong compiler/assembler tool set');

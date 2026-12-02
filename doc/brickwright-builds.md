@@ -54,7 +54,7 @@ array defines IDs, sources, drivers, make paths, output filenames and CI workflo
 | `brickwright/eater6502` | `dist/brickwright/eater6502/` | `program.bin`, `program.asm`, `program.labels` | Native Cowgol build dependencies and 64tass |
 | `brickwright/cpm8080` | `dist/brickwright/cpm8080/` | `program.com`, `program.asm` | Native Cowgol build dependencies; owned 8080 assembler |
 | `brickwright/cpmz80` | `dist/brickwright/cpmz80/` | `program.com`, `program.asm` | Native Cowgol build dependencies; owned Z80 assembler |
-| `brickwright/msdos` | `dist/brickwright/msdos/` | `program.exe`, `program.asm` | Native Cowgol build dependencies, NASM; bundled djlink |
+| `brickwright/msdos` | `dist/brickwright/msdos/` | `program.exe`, `program.asm` | Native Cowgol build dependencies, NASM; original checked MZ driver |
 | `brickwright/riscv32` | `dist/brickwright/riscv32/` | ELF, binary, generated C, load manifest, startup and linker script | Bare-metal RISC-V GCC and binutils |
 | `brickwright/rp2040-sram` | `dist/brickwright/rp2040-sram/` | ELF, binary, generated C, load manifest, startup and linker script | Bare-metal ARM GCC and binutils |
 | `brickwright/microbit-v2` | `dist/brickwright/microbit-v2/` | ELF, C, firmware/project ZIPs, board metadata | PlatformIO 6.1.18; pinned board platform |

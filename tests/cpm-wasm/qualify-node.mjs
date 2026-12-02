@@ -6,10 +6,12 @@ import {pathToFileURL} from 'node:url';
 import {Worker} from 'node:worker_threads';
 import {loadEnvironment, qualify} from './qualification.mjs';
 
-const [bundle, board, manifest, output] = process.argv.slice(2);
+const [bundle, board, manifest, output, packageVariant = 'production'] = process.argv.slice(2);
 assert(bundle && board && manifest && output,
   'usage: qualify-node.mjs BUNDLE BW_BOARD NATIVE_MANIFEST OUTPUT_JSON');
+assert(['production', 'reference'].includes(packageVariant), 'invalid package variant');
 const config = {
+  packageVariant,
   bundleUrl: pathToFileURL(resolve(bundle) + sep).href,
   boardUrl: pathToFileURL(resolve(board) + sep).href,
   manifestUrl: pathToFileURL(resolve(manifest)).href,

@@ -49,7 +49,7 @@ def records(entries, description):
     return seen
 
 
-def verify(directory, expected_commit=None, allow_dirty=False):
+def verify(directory, expected_commit=None, allow_dirty=False, expected_variant=None):
     path = directory / "manifest.json"
     require(path.is_file() and not path.is_symlink(), "manifest is missing or is not a regular file")
     manifest = json.loads(path.read_text(), object_pairs_hook=unique_object)
@@ -58,6 +58,7 @@ def verify(directory, expected_commit=None, allow_dirty=False):
     require(manifest.get("target") == "cowgol-cpm-wasm-tools", "wrong package target")
     variant = manifest.get("packageVariant")
     contract = COMPONENTS.package_contract(variant)
+    require(expected_variant is None or variant == expected_variant, "package variant differs from the requested distribution")
     files, generated, copied = (contract[name] for name in ("files", "generated", "copied"))
     commit = manifest.get("sourceCommit")
     require(isinstance(commit, str) and re.fullmatch(r"[0-9a-f]{40}", commit), "missing full source commit")
@@ -156,10 +157,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     parser.add_argument("--source-commit")
+    parser.add_argument("--package-variant", choices=("production", "reference"), default="production")
     parser.add_argument("--allow-dirty", action="store_true", help="allow explicitly marked local development builds")
     args = parser.parse_args()
     try:
-        print(json.dumps(verify(args.directory.resolve(), args.source_commit, args.allow_dirty), indent=2))
+        print(json.dumps(verify(args.directory.resolve(), args.source_commit, args.allow_dirty, args.package_variant), indent=2))
     except (OSError, ValueError, TypeError, KeyError, tarfile.TarError) as error:
         parser.exit(1, f"Cowgol CP/M package: {error}\n")
 

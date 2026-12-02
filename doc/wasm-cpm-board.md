@@ -17,7 +17,7 @@ compiler payload. The source attribution is retained in
 
 ## Build the package
 
-Requirements: Python 3, GNU Make, Ninja, C/C++, Lua, Flex, Bison, gpp, moreutils
+Requirements: Python 3, GNU Make, Ninja, C/C++, Lua, Flex, gpp, moreutils
 (`chronic`) and Emscripten. CI pins **Emscripten 3.1.64**.
 
 ```sh
@@ -32,15 +32,15 @@ still has the CP/M machine's 64 KiB address space and native stack/workspace
 contract.
 
 The builder copies its source inputs, regenerates native tools in that
-snapshot, compiles the generated C and zmac sources to WASM, and finishes all
+snapshot through `make cpm-package-inputs`, compiles the generated C to WASM, and finishes all
 payloads before replacing existing files. A failed build preserves the previous
 package. Destination preflight rejects directory conflicts and aliases of
 source or notice files. Individual replacements are atomic; the complete
 directory is not a crash-atomic transaction.
 
-The package contains eight ES-module/WASM pairs (`cowfe-16bit`, `cowbe-z80`,
-`cowbe-8080`, `cowlink-ncpmz`, `cowlink-ncpm`, `cowasm-8080`, `cowasm-z80`,
-`zmac`), `cowgol-cpm.mjs`,
+The normal package contains seven ES-module/WASM pairs (`cowfe-16bit`, `cowbe-z80`,
+`cowbe-8080`, `cowlink-ncpmz`, `cowlink-ncpm`, `cowasm-8080`, `cowasm-z80`),
+`cowgol-cpm.mjs`,
 `board-host.mjs`, runtime headers/objects in `runtime.json`, component notices,
 a prepared-input source archive, and a manifest. Its manifest records the
 source revision, dirty/change flags, original-input hashes, generated-input
@@ -48,10 +48,40 @@ hashes, every payload's size and SHA-256, and the assembler selection for
 each target. Both owned assemblers are generated from the same source
 snapshot as the other Cowgol stages. The verifier checks this selection in
 both the public manifest and the prepared-source build configuration.
+The production snapshot contains Lemon and the compiler generator, with all
+optional emulator and zmac source trees absent. The default source archive
+contains no zmac implementation, Bison parser, or reference entry point.
 
 The machine modules and CP/M/BIOS images are explicit caller inputs. The
 repository's existing 23 catalog targets remain unchanged; this package has
 its own builder and workflow.
+
+## Explicit optional reference package
+
+Reference and legacy build paths remain supported. Request them deliberately:
+
+```sh
+python3 scripts/build-cpm-wasm-tools.py --include-zmac-reference
+python3 tests/cpm-wasm/verify-bundle.py dist/cpm-wasm-reference --package-variant reference
+```
+
+This selects `packageVariant: "reference"`, uses a separate default output
+folder, and additionally requires Bison. It includes zmac, its exact historical
+notices and generated-parser exception, plus `cowgol-cpm-reference.mjs`.
+Import that entry point and select `assembler: 'zmac'` to run a comparison:
+
+```js
+import { compileCowgolCpm } from './cpm-wasm-reference/cowgol-cpm-reference.mjs';
+const result = await compileCowgolCpm(source, { target: 'cpmz80', assembler: 'zmac' });
+```
+
+The normal `cowgol-cpm.mjs` entry has no import of zmac. It rejects a zmac
+request before loading any tool unless an explicit `referenceAssemblers.zmac`
+factory is supplied. Hosts managing their own optional downloads may use that
+factory with `loadWasm`; ordinary callers need only the seven owned tools.
+There is no automatic reference download or fallback. A reference package
+cannot be relabelled as production or overlaid with production output while
+leaving stale reference files: the verifier and publication preflight reject it.
 
 ## Compile in a browser or worker
 
@@ -79,12 +109,13 @@ worker for the next request.
 | Option | Contract |
 | --- | --- |
 | `target` | `cpmz80` (default) or `cpm8080`. The latter produces 8080-compatible code; qualification uses the existing Z80 CPU. |
-| `assembler` | `cowasm8080` (default for `cpm8080`), `cowasmz80` (default for `cpmz80`), or explicit `zmac` for either target's reference comparison or legacy inline-assembly dialect. Selecting an owned assembler for the other architecture is rejected. |
+| `assembler` | `cowasm8080` (default for `cpm8080`), `cowasmz80` (default for `cpmz80`), or explicit `zmac` with the optional reference entry point/provider for either target's reference comparison or legacy inline-assembly dialect. Selecting an owned assembler for the other architecture is rejected. |
+| `referenceAssemblers` | Explicit optional provider map `{zmac: factory}`; absent by default. Captured before asynchronous loading. |
 | `filename` | Canonical relative project path, default `program.cow`. |
 | `files` | Extra project paths mapped to strings or `Uint8Array` bytes. The main filename cannot also appear here. |
 | `includeDirs` | Relative project directories, searched in caller order after the main source directory. |
 | `runtime` | Parsed package `runtime.json`; fetched beside the adapter when omitted. |
-| `loadWasm(name)` | Optional synchronous/asynchronous provider of tool bytes; names match the eight tool basenames; the owned assemblers request `cowasm-8080` or `cowasm-z80`. |
+| `loadWasm(name)` | Optional synchronous/asynchronous provider of tool bytes; names match the selected variant's tool basenames; the owned assemblers request `cowasm-8080` or `cowasm-z80`. |
 | `tpaEnd` | Exclusive transient-area ceiling, default `0xe400`, range `0x200..0xff00`. It must fit the consuming machine. |
 | `maxOutputBytes` | Combined diagnostic stdout/stderr limit across compilation; default 16 MiB. |
 | `maxArtifactBytes` | Maximum size of each intermediate file; default 16 MiB. |
@@ -260,7 +291,7 @@ their receipts; workflow configuration alone is not evidence of a pass.
 ## Component boundaries and following work
 
 Cowgol sources retain BSD-2-Clause; the adapted Brickwright pipeline retains
-BSD-3-Clause. zmac's historical notice is included unchanged and must not be
+BSD-3-Clause. The optional reference variant includes zmac's historical notice unchanged; it must not be
 relabeled as an unqualified BSD/MIT grant. Emscripten runtime components and
 the existing machine/OS assets retain their own notices.
 
@@ -268,7 +299,7 @@ The GPL Z80Ex package remains an optional reference executor. This route uses
 the existing `bw-board` Z80 machine and real CP/M loader. Browser-only Cowgol
 source to an application WASM module still needs a C-to-WASM compiler.
 The owned assemblers now serve both reusable CP/M routes by default. The
-explicit reference/legacy-dialect choice still uses the packaged zmac. This does not resolve its
+explicit reference/legacy-dialect choice uses the separately requested reference package. This does not resolve its
 earlier-author authority or the complete linked SDK notice closure.
 Updating Brickwright's currently pinned offline payload remains the separate
 P02 consumer integration increment. See the [A02 scope](a02-adoption.md).

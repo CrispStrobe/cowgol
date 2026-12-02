@@ -2,7 +2,7 @@
 
 New CP/M compiler packages include a versioned `componentManifest` inside
 `manifest.json`. It covers every shipped file and prepared archive member,
-nine component notice groups, and all decoded Cowgol runtime members. The
+seven component notice groups by default (nine in the optional reference variant), and all decoded Cowgol runtime members. The
 verifier reports current counts from its required file and runtime contracts.
 The owned Z80 module and its generated C are bound to `src/cowasm/archz80.cow`,
 alongside the existing owned 8080 source binding.
@@ -11,8 +11,8 @@ The inventory records each file's size and SHA-256, its component notice
 records, direct copied-source identities, prepared compiler/link inputs,
 and the exact membership of `sources.tar.gz` and `runtime.json`. Cowgol's
 BSD notice and the Brickwright adaptation's BSD notice remain distinct from
-zmac's unresolved contributor grants and the generated Bison parser's
-exception. SDK component notices are conservative coverage; they do not
+the optional reference variant's unresolved zmac contributor grants and
+generated Bison parser exception. SDK component notices are conservative coverage; they do not
 assert that every named library contributes an object to every module.
 
 ## Verify against the producing source
@@ -37,7 +37,7 @@ All five SDK notice copies are checked against the reviewed source digests
 in [`sdk-notice-policy.json`](../rt/cpm-wasm/sdk-notice-policy.json). The
 policy identifies the immutable Emscripten source revision for those notice
 bytes, independently of the compiler's reported version. A toolchain with
-changed notice text needs a reviewed policy update. Both generated Bison
+changed notice text needs a reviewed policy update. In the reference variant, both generated Bison
 parser files must retain the actual special-exception text. Rewriting all
 artifact-declared hashes does not bypass these source/notice checks.
 
@@ -63,15 +63,19 @@ HEX files. The actual prepared-member and runtime-member allowlists enforce
 the compiler package's boundary. The original source-input inventory may
 name build-graph dependencies that are not shipped in the prepared archive.
 
-`defaultPayloadPolicySatisfied` remains **false**. The inventory preserves
-the unresolved earlier zmac contributor authority and the remaining task
-of tracing individual linked SDK objects to their source/notice closure.
-It neither approves the current zmac payload for a new permissive-only
-default distribution nor changes its existing transitional production use.
+`defaultPayloadPolicySatisfied` remains **false**. Both variants retain the remaining task of tracing individual linked SDK
+objects to their source/notice closure. The production variant excludes
+zmac and its parser entirely; the reference variant additionally preserves
+the unresolved earlier zmac contributor authority. These distinct facts are
+recorded in `packageVariant`, `referenceToolsBundled` and `unresolved`.
+Removing zmac does not by itself establish complete SDK object attribution.
 
 This is the CP/M inventory and trusted-source-check increment of D03.
 General compiler, application, reference-emulator and board packages, full
 linked-runtime attribution, and application consumer adoption remain
-separate work. A02/A03 now select owned assemblers for both reusable CP/M
-compiler routes; removing the retained zmac payload requires the remaining
-consumer migrations and a separate distribution change.
+separate work. A02/A03 select owned assemblers for both reusable CP/M compiler routes.
+The normal package now contains only those qualified providers. Build an
+explicit optional reference variant with `--include-zmac-reference` and use
+its `cowgol-cpm-reference.mjs` entry point to retain legacy comparisons.
+Existing external application assets must adopt a newly qualified package
+separately; changing this builder does not silently update those consumers.
