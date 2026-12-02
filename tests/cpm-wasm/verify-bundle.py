@@ -9,37 +9,14 @@ from pathlib import Path, PurePosixPath
 import re
 import tarfile
 
-TOOLS = ("cowfe-16bit", "cowbe-z80", "cowbe-8080", "cowlink-ncpmz", "cowlink-ncpm",
-         "cowasm-8080", "cowasm-z80", "zmac")
-ASSEMBLER_SELECTION = {
-    "cpm8080": {"default": "cowasm8080", "alternatives": ["zmac"],
-                "defaultTool": "cowasm-8080", "layout": "cowasm-layout-v1"},
-    "cpmz80": {"default": "cowasmz80", "alternatives": ["zmac"],
-               "defaultTool": "cowasm-z80", "layout": "cowasm-layout-v1"},
-}
-FILES = {f"{tool}.{suffix}" for tool in TOOLS for suffix in ("mjs", "wasm")} | {
-    "cowgol-cpm.mjs", "board-host.mjs", "runtime.json", "COPYING", "COPYING.brickwright",
-    "COPYING.zmac", "NOTICE.zmac", "COPYING.zmac-CC0", "COPYING.bison",
-    "COPYING.emscripten", "COPYING.musl", "COPYING.compiler-rt",
-    "COPYING.libcxx", "COPYING.libcxxabi", "sources.tar.gz",
-}
-COPIED = {name for name in FILES if name.startswith("COPYING")} | {
-    "NOTICE.zmac", "cowgol-cpm.mjs", "board-host.mjs", "runtime.json"}
-GENERATED = COPIED | {f"{tool}.c" for tool in TOOLS if tool != "zmac"} | {
-    "cowgol.h", "mio.c", "mio.h", "parser.c", "parser.h", "zi80dis.cpp", "zi80dis.h",
-    "rebuild.py", "build.json",
-}
-SOURCE_NOTICES = {
-    "COPYING.zmac": "third_party/zmac/COPYING.publicdomain",
-    "NOTICE.zmac": "third_party/zmac/NOTICE.zmac",
-    "COPYING.zmac-CC0": "third_party/zmac/COPYING.cc0",
-    "COPYING.bison": "third_party/zmac/COPYING.bison",
-}
 SOURCE_ROOT = Path(__file__).resolve().parents[2]
 COMPONENT_SPEC = importlib.util.spec_from_file_location(
     "cpm_components", SOURCE_ROOT / "scripts/cpm-wasm-components.py")
 COMPONENTS = importlib.util.module_from_spec(COMPONENT_SPEC)
 COMPONENT_SPEC.loader.exec_module(COMPONENTS)
+
+# Default names remain available to downstream production-package tests.
+FILES = COMPONENTS.package_contract()["files"]
 
 
 def require(condition, message):
@@ -79,6 +56,9 @@ def verify(directory, expected_commit=None, allow_dirty=False):
     require(type(manifest.get("schemaVersion")) is int and manifest["schemaVersion"] == 1,
             "unsupported package schema")
     require(manifest.get("target") == "cowgol-cpm-wasm-tools", "wrong package target")
+    variant = manifest.get("packageVariant")
+    contract = COMPONENTS.package_contract(variant)
+    files, generated, copied = (contract[name] for name in ("files", "generated", "copied"))
     commit = manifest.get("sourceCommit")
     require(isinstance(commit, str) and re.fullmatch(r"[0-9a-f]{40}", commit), "missing full source commit")
     if expected_commit:
@@ -92,15 +72,15 @@ def verify(directory, expected_commit=None, allow_dirty=False):
             "invalid compiler memory limit")
     require(type(stack) is int and stack >= 65536 and stack % 16 == 0 and stack + 4 * 1024 * 1024 < memory,
             "invalid compiler stack limit")
-    require(manifest.get("tools") == list(TOOLS), "wrong tool chain")
-    require(manifest.get("assemblerSelection") == ASSEMBLER_SELECTION,
+    require(manifest.get("tools") == list(contract["tools"]), "wrong tool chain")
+    require(manifest.get("assemblerSelection") == contract["assemblerSelection"],
             "wrong target assembler selection")
     require(manifest.get("targets") == ["cpmz80", "cpm8080"], "wrong CP/M target set")
-    require(records(manifest.get("files"), "payload") == FILES, "incomplete or unexpected payload file set")
+    require(records(manifest.get("files"), "payload") == files, "incomplete or unexpected payload file set")
     records(manifest.get("sourceInputs"), "source input")
     generated_paths = records(manifest.get("generatedInputs"), "generated input")
-    require(generated_paths == GENERATED, "prepared source set is incomplete or contains unexpected files")
-    require({path.name for path in directory.iterdir()} == FILES | {"manifest.json"},
+    require(generated_paths == generated, "prepared source set is incomplete or contains unexpected files")
+    require({path.name for path in directory.iterdir()} == files | {"manifest.json"},
             "package directory contains missing or unmanifested files")
     for entry in manifest["files"]:
         path = directory / entry["path"]
@@ -146,25 +126,25 @@ def verify(directory, expected_commit=None, allow_dirty=False):
             "source archive has no standalone rebuilding entry point")
     require("build.json" in prepared, "source archive is missing build configuration")
     build = json.loads(prepared["build.json"], object_pairs_hook=unique_object)
-    for key in ("schemaVersion", "tools", "assemblerSelection", "memoryBytes", "stackBytes", "compilerVersion",
+    for key in ("schemaVersion", "packageVariant", "tools", "assemblerSelection", "memoryBytes", "stackBytes", "compilerVersion",
                 "sourceCommit", "sourceDirty", "sourceRepository"):
         require(key in build and build[key] == manifest.get(key), f"source archive build configuration differs: {key}")
-    for name in COPIED:
+    for name in copied:
         require(name in prepared and prepared[name] == (directory / name).read_bytes(),
                 f"prepared source differs from packaged payload: {name}")
     # Hashes declared by the artifact itself cannot establish notice content.
     # Anchor this bounded component check in the trusted verifier checkout,
     # so replacing both copies and rehashing both tables cannot erase grants.
-    for name, source in SOURCE_NOTICES.items():
+    for name, source in contract["sourceNotices"].items():
         require(prepared[name] == (SOURCE_ROOT / source).read_bytes(),
                 f"required notice differs from trusted source: {name}")
     components = COMPONENTS.inventory(manifest, runtime, source_root=SOURCE_ROOT,
-                                      expected_sources=COMPONENTS.source_names(SOURCE_ROOT))
+                                      expected_sources=COMPONENTS.source_names(SOURCE_ROOT, variant))
     require(manifest.get("componentManifest") == components,
             "component manifest is missing or differs from the trusted payload contract")
     COMPONENTS.verify_source_bindings(SOURCE_ROOT, prepared, components)
     return {"target": manifest["target"], "sourceCommit": commit,
-            "sourceDirty": manifest["sourceDirty"], "payloads": len(FILES),
+            "sourceDirty": manifest["sourceDirty"], "payloads": len(files), "packageVariant": variant,
             "compilerVersion": manifest["compilerVersion"],
             "assemblerSelection": manifest["assemblerSelection"],
             "components": len(components["components"]),

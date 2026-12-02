@@ -10,14 +10,12 @@ import createZ80Linker from './cowlink-ncpmz.mjs';
 import create8080Linker from './cowlink-ncpm.mjs';
 import create8080Assembler from './cowasm-8080.mjs';
 import createZ80Assembler from './cowasm-z80.mjs';
-import createZmacAssembler from './zmac.mjs';
 
 const factories = new Map([
   ['cowfe-16bit', createFrontend], ['cowbe-z80', createZ80Backend],
   ['cowbe-8080', create8080Backend], ['cowlink-ncpmz', createZ80Linker],
   ['cowlink-ncpm', create8080Linker], ['cowasm-8080', create8080Assembler],
   ['cowasm-z80', createZ80Assembler],
-  ['zmac', createZmacAssembler],
 ]);
 const targets = new Map([
   ['cpmz80', { backend: 'cowbe-z80', linker: 'cowlink-ncpmz', runtime: 'cpmz', cpu: '-z',
@@ -386,13 +384,27 @@ export async function compileCowgolCpm(source, options = {}) {
   // Read and validate every caller-owned value before the first await.
   const { target: targetOption, assembler: assemblerOption, filename: filenameOption, files: filesOption,
     includeDirs: includeDirsOption, tpaEnd: tpaEndOption, maxOutputBytes: outputLimitOption,
-    maxArtifactBytes: artifactLimitOption, loadWasm, runtime: suppliedRuntime } = options;
+    maxArtifactBytes: artifactLimitOption, loadWasm, runtime: suppliedRuntime,
+    referenceAssemblers: referenceOption } = options;
   const target = targetOption === undefined ? 'cpmz80' : targetOption;
   if (typeof target !== 'string' || !targets.has(target)) throw new TypeError('unsupported CP/M target');
   const profile = targets.get(target);
   const assembler = assemblerOption === undefined ? profile.assembler : assemblerOption;
   if (assembler !== 'zmac' && assembler !== profile.assembler) {
     throw new TypeError('unsupported assembler for CP/M target ' + target);
+  }
+  // Capture an explicitly supplied reference provider before the first await.
+  // The normal module has no import (static or dynamic) of optional tool code.
+  const providers = referenceOption === undefined ? {} : record(referenceOption, 'referenceAssemblers');
+  if (Object.keys(providers).some(name => name !== 'zmac')) {
+    throw new TypeError('unsupported reference assembler provider');
+  }
+  const referenceFactory = providers.zmac;
+  if (referenceFactory !== undefined && typeof referenceFactory !== 'function') {
+    throw new TypeError('referenceAssemblers.zmac must be a tool factory');
+  }
+  if (assembler === 'zmac' && referenceFactory === undefined) {
+    throw new TypeError('zmac is an optional reference; load the reference package or supply referenceAssemblers.zmac');
   }
   const filename = '/work/' + relativePath(filenameOption === undefined ? 'program.cow' : filenameOption, 'filename');
   const directory = filename.slice(0, filename.lastIndexOf('/'));
@@ -474,7 +486,7 @@ export async function compileCowgolCpm(source, options = {}) {
     if (wasmBinary !== undefined) settings.wasmBinary = wasmBinary;
     let instance;
     try {
-      instance = await factories.get(name)(settings);
+      instance = await (name === 'zmac' ? referenceFactory : factories.get(name))(settings);
       const FS = instance.FS;
       if (!FS || typeof instance.callMain !== 'function' || typeof instance._fflush !== 'function') {
         throw new TypeError('compiler bundle must export FS, callMain and _fflush');
