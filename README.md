@@ -402,7 +402,7 @@ GPL-licensed code. Consult the component notices for redistribution:
 
 | Component | Notice or source |
 | --- | --- |
-| Amiga CP/M-68k linker support | [`third_party/amigacpm/`](third_party/amigacpm), from [cpm68k-amiga](https://github.com/juollila/cpm68k-amiga) |
+| Historical Amiga CP/M-68k layout reference | [`third_party/amigacpm/`](third_party/amigacpm), from [cpm68k-amiga](https://github.com/juollila/cpm68k-amiga); maintained builds use the [independently authored layout](doc/amigacpm-image.md) |
 | lib6502, by Ian Piumarta | [`COPYING.lib6502`](third_party/lib6502/COPYING.lib6502) |
 | zmac | [Component notice and same-release CC0 evidence](third_party/zmac/NOTICE.zmac), [unchanged 1999 caution](third_party/zmac/COPYING.publicdomain), [per-file inventory and distribution disposition](doc/zmac-provenance-20261130.md) |
 | Lemon parser generator | [`LICENSE.md`](third_party/lemon/LICENSE.md) |

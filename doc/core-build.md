@@ -83,7 +83,8 @@ fuzix6303emu, remain real build prerequisites and failures are not suppressed.
 | `lx386`, `lxthumb2`, `lx68k`, `lxppc` | Matching GNU assembler/linker | Matching QEMU user-mode executor |
 | `bbct`, `bbctiny`, `bbct6502` | 64tass | BBC Tube host + lib6502 |
 | `msdos` | NASM + djlink | emu2 |
-| `ataritos`, `amigacpm` | MiNT assembler/linker; Amiga linker script | Existing TOS/CP-M host + Musashi |
+| `ataritos` | MiNT assembler/linker | Existing TOS host + Musashi |
+| `amigacpm` | MiNT assembler/linker; [owned layout and checked image driver](amigacpm-image.md) | Existing CP/M-68k host + Musashi |
 
 These are the existing native toolchain names, not new catalog target IDs.
 Board/SDK artifacts still use `make brickwright/<target>` and their existing
