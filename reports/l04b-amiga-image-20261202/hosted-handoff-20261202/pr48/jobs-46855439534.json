@@ -1,0 +1,44 @@
+{
+  "observedAt": "2026-12-02 09:54:32 UTC",
+  "data": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "jobs": [
+        {
+          "id": 143370672929,
+          "name": "cgen-host",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 46855439534,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 143370675136,
+          "name": "avr-profiles",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_id": 46855439534,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 143370675270,
+          "name": "eater6502-rom",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_id": 46855439534,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    },
+    "isError": false
+  }
+}
+

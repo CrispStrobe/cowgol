@@ -1,0 +1,51 @@
+{
+  "observedAt": "2026-12-02 09:54:32 UTC",
+  "data": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "url": "https://github.com/CrispStrobe/cowgol/pull/48",
+      "number": 48,
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "draft": false,
+      "body": "## Why\n\nThe maintained Amiga CP/M-68k target depended on a historical linker script whose imported directory has no explicit license grant. This replaces that production dependency with an independently authored BSD layout derived from the documented file format, the existing emitter/loader contract, and black-box compatibility observations. The historical script and its attribution remain available for explicit comparisons.\n\n## Changes\n\n- Preserve the big-endian absolute image, 0x500 entry, text/data/BSS layout, nonloaded BSS, and strict-next-128-byte zero padding.\n- Assemble and link into staging files, independently validate the complete image, reject aliases and changed inputs, and publish through one atomic replacement.\n- Migrate the native build rule and dependency inventory; retain the external GNU MiNT tools and every existing target.\n- Bind seven native source inputs in a scoped component record, update build documentation, and require the new format and production-isolation gates in routine CI.\n- Preserve the prior #45/#46 integrations and frozen #47 evidence candidate.\n\n## Saved candidate and qualification\n\nCandidate **`d080611939a6507f9d2c4771996b2442a1c03e6f`**, tree **`8e06fec783fb6d65648a5bec611808c3c3e09aca`**. Incremental public checkpoints: `ecfb6435`, `f3da85a0`, `1f0ccc13`, `85171989`, then this reconciled candidate.\n\nIndependent local producer `19d69f3a` passes eight methods, 155 expected-status commands, 75 checks and 37 images, including 33 complete historical-image comparisons, real text/data/BSS/COMMON execution and exact memory boundaries.\n\nClean isolated producer `07cdddec` builds with the historical directory absent, executes all 46 existing compiler fixtures, matches all 46 complete historical images, validates six examples and seven component-source digests, and preserves all 52 prior images when the owned layout is removed. All 141 expected-status commands pass, including successful recovery.\n\nIndependent review covers spaced paths, source mutation, false-success tools and a real orphan section. Its CI wiring finding is repaired. The 855,588-byte local archive preserves 2,126 indexed files, original producer source proof, 148 black-box baseline vectors, all 79 complete comparisons and full command logs. Static replay verifies the archive without executing stored binaries. Preliminary graph and ENOSPC attempts remain explicitly separate.\n\n[Image contract](https://github.com/CrispStrobe/cowgol/blob/d080611939a6507f9d2c4771996b2442a1c03e6f/doc/amigacpm-image.md) · [Local evidence and offline replay](https://github.com/CrispStrobe/cowgol/tree/d080611939a6507f9d2c4771996b2442a1c03e6f/reports/l04b-amiga-image-20261202/local-qualification)\n\n## Required hosted gate and integration order\n\nRequire **18 actual jobs across seven workflows**: native compiler, host C, two core/selected jobs, two Musashi jobs, two Z80 jobs, three original-source reproducibility jobs, and seven portable CP/M producer/consumer jobs. Verify their source-bound logs and artifacts; disabled label-only checks are not passes.\n\nTemporarily stacked on frozen #47 at `23f31c04` to qualify the combined tree. Integrate #47 first, retarget this PR to main, then verify the unchanged prospective tree and current reviews before merging. The temporary branch is not an integration destination.\n\nThis is native image production. Broader D03 release/distribution, portable GNU-tool packaging, retained 68040/FPU disposition and physical-device qualification remain separate. The package-wide default-payload policy result is unchanged.",
+      "title": "L04b: replace native Amiga image layout with checked original implementation",
+      "base": "work/l04a-amiga-evidence-20261202",
+      "base_sha": "23f31c0458bbcef7ed493bd14e6793e180bdf2e0",
+      "head": "work/l04b-amiga-image-20261202",
+      "head_sha": "d080611939a6507f9d2c4771996b2442a1c03e6f",
+      "head_repo_id": 1475321133,
+      "head_repo_full_name": "CrispStrobe/cowgol",
+      "merge_commit_sha": "a934cb6d88f99b7898c78c3d8473b5ac40e54f57",
+      "user": {
+        "login": "CrispStrobe",
+        "name": "CrispStrobe",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/154636388?v=4",
+        "id": 154636388
+      },
+      "requested_reviewers": null,
+      "requested_team_reviewers": null,
+      "diff": null,
+      "comments": null,
+      "created_at": "2026-12-02T09:52:42Z",
+      "updated_at": "2026-12-02T09:52:42Z",
+      "closed_at": null,
+      "merged_at": null,
+      "commits": 5,
+      "changed_files": 29,
+      "additions": 11476,
+      "deletions": 14,
+      "display_url": "https://github.com/CrispStrobe/cowgol/pull/48",
+      "display_title": "L04b: replace native Amiga image layout with checked original implementation"
+    },
+    "isError": false
+  }
+}
+

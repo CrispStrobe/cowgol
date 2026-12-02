@@ -1,0 +1,127 @@
+{
+  "status": "source-and-preview-verified",
+  "objects": {
+    "head": {
+      "commit": "23f31c0458bbcef7ed493bd14e6793e180bdf2e0",
+      "tree": "56b286ecf89af05bc3d4a0c6d2d85dbed143eb2f",
+      "parents": [
+        "b1d4c7624f790e70f9ce180502e595b500938e7d",
+        "cd3a20cebc4872c85c71d78d320f0c012e2d08e0"
+      ],
+      "rawSha256": "fc5cec9443d346b36414b0bde4573aa81d8ce66f865bc7af837e7f634627d3b6",
+      "size": 386
+    },
+    "checkout": {
+      "commit": "e85297240501a663ced76cf6bcf63ec2a0b91b33",
+      "tree": "56b286ecf89af05bc3d4a0c6d2d85dbed143eb2f",
+      "parents": [
+        "cd3a20cebc4872c85c71d78d320f0c012e2d08e0",
+        "23f31c0458bbcef7ed493bd14e6793e180bdf2e0"
+      ],
+      "rawSha256": "6925c8f5eee6a719b8c93c49e7be635bb8f3c2ad2e31abf8cc10a4c71b7f3341",
+      "size": 1201
+    },
+    "base": {
+      "commit": "cd3a20cebc4872c85c71d78d320f0c012e2d08e0",
+      "tree": "8862edc62c00b05702ef0f9fb2a0e46b50efdb53",
+      "parents": [
+        "41eb464c27cd290a2029b9210d8b067a2032f5ec",
+        "8a98e64e58fdae96ddbff1c834b8fdd245660a4f"
+      ],
+      "rawSha256": "e1bed831a4355a734b29d9216d14d8dc467b533d75369bfd626297180fd1e7fd",
+      "size": 1249
+    },
+    "publishedArchive": {
+      "commit": "b1d4c7624f790e70f9ce180502e595b500938e7d",
+      "tree": "6a58a39741cd7c46f6b2f40e433f60a5b15ef03c",
+      "parents": [
+        "bddc77a66ce1e4c68b3e01bc7e089b2a1abb5c9f"
+      ],
+      "rawSha256": "64c4f1d50d605617eba9bc7a36cb40731a5e9e5d1123a9683f847d6f82f8ff36",
+      "size": 332
+    }
+  },
+  "changedFiles": [
+    "PLAN.md",
+    "doc/wasm-portability-roadmap.md",
+    "reports/l04a-amiga-loader-20261202/README.md",
+    "reports/l04a-amiga-loader-20261202/hosted-8a98e64e/.gitattributes",
+    "reports/l04a-amiga-loader-20261202/hosted-8a98e64e/018e9ed38f1aa138e7ebe1fb5c25184b2c17267b.commit",
+    "reports/l04a-amiga-loader-20261202/hosted-8a98e64e/62b5167880f852211c95ec6120784617228a7c66.commit",
+    "reports/l04a-amiga-loader-20261202/hosted-8a98e64e/8a98e64e58fdae96ddbff1c834b8fdd245660a4f.commit",
+    "reports/l04a-amiga-loader-20261202/hosted-8a98e64e/README.md",
+    "reports/l04a-amiga-loader-20261202/hosted-8a98e64e/archive-summary.json",
+    "reports/l04a-amiga-loader-20261202/hosted-8a98e64e/bcf33fb2cd488eb657d0d9f0fc446c84d741e558.commit",
+    "reports/l04a-amiga-loader-20261202/hosted-8a98e64e/focused-verifier-before-after.json",
+    "reports/l04a-amiga-loader-20261202/hosted-8a98e64e/hosted-8a98e64e-complete.tar.gz.part001",
+    "reports/l04a-amiga-loader-20261202/hosted-8a98e64e/hosted-8a98e64e-complete.tar.gz.part002",
+    "reports/l04a-amiga-loader-20261202/hosted-8a98e64e/hosted-8a98e64e-complete.tar.gz.part003",
+    "reports/l04a-amiga-loader-20261202/hosted-8a98e64e/hosted-8a98e64e-complete.tar.gz.part004",
+    "reports/l04a-amiga-loader-20261202/hosted-8a98e64e/hosted-8a98e64e-complete.tar.gz.part005",
+    "reports/l04a-amiga-loader-20261202/hosted-8a98e64e/hosted-8a98e64e-complete.tar.gz.part006",
+    "reports/l04a-amiga-loader-20261202/hosted-8a98e64e/hosted-8a98e64e-complete.tar.gz.part007",
+    "reports/l04a-amiga-loader-20261202/hosted-8a98e64e/hosted-8a98e64e-complete.tar.gz.part008",
+    "reports/l04a-amiga-loader-20261202/hosted-8a98e64e/loader_content.py",
+    "reports/l04a-amiga-loader-20261202/hosted-8a98e64e/local-audit-source.json",
+    "reports/l04a-amiga-loader-20261202/hosted-8a98e64e/pr45-routine-verification.json",
+    "reports/l04a-amiga-loader-20261202/hosted-8a98e64e/verification-result.json",
+    "reports/l04a-amiga-loader-20261202/hosted-8a98e64e/verifier-adjustment.patch",
+    "reports/l04a-amiga-loader-20261202/hosted-8a98e64e/verify-archive.py",
+    "reports/l04a-amiga-loader-20261202/hosted-8a98e64e/verify-focused.py",
+    "reports/l04a-amiga-loader-20261202/hosted-8a98e64e/verify-hosted.prepared.py.focused.stderr",
+    "reports/l04a-amiga-loader-20261202/hosted-8a98e64e/verify-hosted.prepared.py.focused.stdout",
+    "reports/l04a-amiga-loader-20261202/hosted-8a98e64e/verify-hosted.py",
+    "reports/l04a-amiga-loader-20261202/hosted-8a98e64e/verify-hosted.py.focused.stderr",
+    "reports/l04a-amiga-loader-20261202/hosted-8a98e64e/verify-hosted.py.focused.stdout",
+    "reports/l04a-amiga-loader-20261202/hosted-pending/continuation/.gitattributes",
+    "reports/l04a-amiga-loader-20261202/hosted-pending/continuation/018e9ed38f1aa138e7ebe1fb5c25184b2c17267b.commit",
+    "reports/l04a-amiga-loader-20261202/hosted-pending/continuation/62b5167880f852211c95ec6120784617228a7c66.commit",
+    "reports/l04a-amiga-loader-20261202/hosted-pending/continuation/8a98e64e58fdae96ddbff1c834b8fdd245660a4f.commit",
+    "reports/l04a-amiga-loader-20261202/hosted-pending/continuation/README.md",
+    "reports/l04a-amiga-loader-20261202/hosted-pending/continuation/final-status-snapshot.json",
+    "reports/l04a-amiga-loader-20261202/hosted-pending/continuation/loader_content.py",
+    "reports/l04a-amiga-loader-20261202/hosted-pending/continuation/local-verifier-control.json",
+    "reports/l04a-amiga-loader-20261202/hosted-pending/continuation/prepared-audit-state.json",
+    "reports/l04a-amiga-loader-20261202/hosted-pending/continuation/prepared-verifier-additional-checks.patch",
+    "reports/l04a-amiga-loader-20261202/hosted-pending/continuation/source-identities.json",
+    "reports/l04a-amiga-loader-20261202/hosted-pending/continuation/verify-hosted.py",
+    "reports/l04a-amiga-loader-20261202/hosted-pending/l03-evidence-pr45-gate-pending-20261202T090155Z.json",
+    "reports/l04a-amiga-loader-20261202/hosted-pending/l03-evidence-pr45-gate-pending-20261202T090155Z.tar.gz",
+    "reports/l04a-amiga-loader-20261202/hosted-pending/l04a-initial-queued-8a98e64e-20261202.manifest.json",
+    "reports/l04a-amiga-loader-20261202/hosted-pending/l04a-initial-queued-8a98e64e-20261202.tar.gz",
+    "reports/l04a-amiga-loader-20261202/hosted-pending/pr45-final-status-20261202T090504Z.json",
+    "reports/l04a-amiga-loader-20261202/integration-20261202/.gitattributes",
+    "reports/l04a-amiga-loader-20261202/integration-20261202/018e9ed38f1aa138e7ebe1fb5c25184b2c17267b.commit",
+    "reports/l04a-amiga-loader-20261202/integration-20261202/41eb464c27cd290a2029b9210d8b067a2032f5ec.commit",
+    "reports/l04a-amiga-loader-20261202/integration-20261202/62b5167880f852211c95ec6120784617228a7c66.commit",
+    "reports/l04a-amiga-loader-20261202/integration-20261202/8a98e64e58fdae96ddbff1c834b8fdd245660a4f.commit",
+    "reports/l04a-amiga-loader-20261202/integration-20261202/9dcb522af0a25771831382a1cda805c68d87f9f5.commit",
+    "reports/l04a-amiga-loader-20261202/integration-20261202/README.md",
+    "reports/l04a-amiga-loader-20261202/integration-20261202/b1d4c7624f790e70f9ce180502e595b500938e7d.commit",
+    "reports/l04a-amiga-loader-20261202/integration-20261202/ccf904637c5a3bb13e00bf97c628d3e88ccf9bd6.commit",
+    "reports/l04a-amiga-loader-20261202/integration-20261202/cd3a20cebc4872c85c71d78d320f0c012e2d08e0.commit",
+    "reports/l04a-amiga-loader-20261202/integration-20261202/e39beb6e596013fde3f0f0cf7f8fc8ce2d9267cb.commit",
+    "reports/l04a-amiga-loader-20261202/integration-20261202/fe83858f84ef20145fda4b444678af781c218fae.commit",
+    "reports/l04a-amiga-loader-20261202/integration-20261202/integration-receipt.json",
+    "reports/l04a-amiga-loader-20261202/integration-20261202/verify-integration.py",
+    "reports/l04a-amiga-loader-20261202/local-8a98e64e/README.md",
+    "reports/l04a-amiga-loader-20261202/local-8a98e64e/archive-summary.json",
+    "reports/l04a-amiga-loader-20261202/local-8a98e64e/archive-verification-result.json",
+    "reports/l04a-amiga-loader-20261202/local-8a98e64e/independent-review.json",
+    "reports/l04a-amiga-loader-20261202/local-8a98e64e/local-8a98e64e-and-prior37a9e1a6.tar.xz",
+    "reports/l04a-amiga-loader-20261202/local-8a98e64e/summary.json",
+    "reports/l04a-amiga-loader-20261202/local-8a98e64e/verify-local.py",
+    "reports/l04a-amiga-loader-20261202/source-and-integration-state.json"
+  ],
+  "workflowSources": {
+    ".github/workflows/ccpp.yml": {
+      "size": 2523,
+      "sha256": "89d1c5bd424a819609762f13c9423a4d96d4c50564cc868502bedca9e12f0dc7"
+    },
+    ".github/workflows/brickwright.yml": {
+      "size": 3609,
+      "sha256": "eb1dd3ce309a800f0a697b1daf55d231f5ad2e9bfd1850b4b0b8e4c4c4dcc01e"
+    }
+  },
+  "limits": "Both actual routine jobs are still queued at the initial observation. Source proof is not a CI pass."
+}

@@ -1,0 +1,230 @@
+{
+  "archive": "l04a-pr47-complete.tar.gz",
+  "size": 2271270,
+  "sha256": "576364e5aae05100e5b19ef18aa0546eb8debc074867c9935eb36068b8f3de40",
+  "partSizeLimit": 1048576,
+  "parts": [
+    {
+      "path": "l04a-pr47-complete.tar.gz.part001",
+      "offset": 0,
+      "size": 1048576,
+      "sha256": "388ff64fbe55652d6dfc6cab472a4a78b0a40aaa488be89054173f49e0cfe55c"
+    },
+    {
+      "path": "l04a-pr47-complete.tar.gz.part002",
+      "offset": 1048576,
+      "size": 1048576,
+      "sha256": "4ef621e52c8af40ba563ec8920cf3b26d340882f61733295bcdf2fe217e2f85c"
+    },
+    {
+      "path": "l04a-pr47-complete.tar.gz.part003",
+      "offset": 2097152,
+      "size": 174118,
+      "sha256": "b67fccbc156cff5413ae8910c45ccd337a6511bbdf4e06d39db262b4bb26c7c9"
+    }
+  ],
+  "files": [
+    {
+      "path": "23f31c0458bbcef7ed493bd14e6793e180bdf2e0.commit",
+      "size": 386,
+      "sha256": "fc5cec9443d346b36414b0bde4573aa81d8ce66f865bc7af837e7f634627d3b6"
+    },
+    {
+      "path": "README.md",
+      "size": 4271,
+      "sha256": "df37abb0b88a48fb469e3097b36e765ca5f06424afb088736462260f57496d69"
+    },
+    {
+      "path": "artifacts-46854123987.json",
+      "size": 860,
+      "sha256": "88e0fc66896e7772208dbd620fc2151fd5f3a47bab63fcfde20d130abde46c0a"
+    },
+    {
+      "path": "branch-reconciliation.json",
+      "size": 1427,
+      "sha256": "c2d160f6c42224ebdb608bb73aa5188502c3e3d47a88e50339ec26ca8dbb9bc9"
+    },
+    {
+      "path": "branches-page-1.json",
+      "size": 21632,
+      "sha256": "27176e55a5914f538ef653e44d2d2120485693960e7e16fee67a30ed99e6a555"
+    },
+    {
+      "path": "branches-page-2.json",
+      "size": 4104,
+      "sha256": "ac3965c88ea9406b532facff5f895a4be1084e3f6dc642c4846e1a49a58f92b5"
+    },
+    {
+      "path": "capture-source.py",
+      "size": 3087,
+      "sha256": "5b38b22599d429101ef7e6606b6b59f0163617e6195b4d56843390af2c36319e"
+    },
+    {
+      "path": "cd3a20cebc4872c85c71d78d320f0c012e2d08e0.commit",
+      "size": 1249,
+      "sha256": "e1bed831a4355a734b29d9216d14d8dc467b533d75369bfd626297180fd1e7fd"
+    },
+    {
+      "path": "changed-paths.json",
+      "size": 6295,
+      "sha256": "82d9ac4c4b370642ccae6dc4f16ba760fc9cd2d8ac17a9c446fac3badceaff77"
+    },
+    {
+      "path": "e85297240501a663ced76cf6bcf63ec2a0b91b33.commit",
+      "size": 1201,
+      "sha256": "6925c8f5eee6a719b8c93c49e7be635bb8f3c2ad2e31abf8cc10a4c71b7f3341"
+    },
+    {
+      "path": "job-143366135890.log",
+      "size": 1091731,
+      "sha256": "7bd3c9e0c24d35b869811a79a62607442ce76f22736359a8db420ecfe7621078"
+    },
+    {
+      "path": "job-143366136737.log",
+      "size": 30742,
+      "sha256": "9fb2a9201d9d673f4d3fddffd48951064c151a5eef2ab05644ebea51e78cdd70"
+    },
+    {
+      "path": "jobs-46854123969.json",
+      "size": 1413,
+      "sha256": "f76b386c6a259862a45136ba9bc6aa23d359fe3ca089767e35eac638fbbe6462"
+    },
+    {
+      "path": "jobs-46854123987.json",
+      "size": 2215,
+      "sha256": "ca00d6bc8ea9d833136696b099c4aa631c91353c33dc68dd690be85b9064291e"
+    },
+    {
+      "path": "manifest.json",
+      "size": 5634,
+      "sha256": "1c43d112ce861b4bcce8e2fea7df3d9344e3c55d08ac14911ecaacadd8b077e5"
+    },
+    {
+      "path": "pr47-base.json",
+      "size": 2764,
+      "sha256": "8f0785121f01293372847216162664793c24a7ee3a814f9a648138d1d1ac1959"
+    },
+    {
+      "path": "pr47-cowasm-z80-native-qualification.zip",
+      "size": 1716122,
+      "sha256": "4ea9b4635746bbbcc7758e4af9b16b2a0c2d55f1555ed3f1ae98531ffac59903"
+    },
+    {
+      "path": "pr47-head.json",
+      "size": 1465,
+      "sha256": "141375e5988ca2e049d873b2476f747ac94c1591f0596a992e36751596c4641c"
+    },
+    {
+      "path": "pr47-preview.json",
+      "size": 2664,
+      "sha256": "ae8232d3d9bbf688370dae686f2a98bb9286240b3c2d7db3481099fcc624bd6c"
+    },
+    {
+      "path": "pr47-runs.json",
+      "size": 7078,
+      "sha256": "b48865fbcbbc92d40aa5975cc3beb825a84707b1ccc88c52afb24468ab6f4b86"
+    },
+    {
+      "path": "pr47.json",
+      "size": 3514,
+      "sha256": "f3001799d8bf034805d5c83f9b5d5eec797dc1a8e27da470fd2a7ed1e13ef5c3"
+    },
+    {
+      "path": "previous-branches.json",
+      "size": 64703,
+      "sha256": "eb4d17895ee40ef012447cf1191009713b5bc35014a09f99cffe612cb12f10cc"
+    },
+    {
+      "path": "replay.stdout",
+      "size": 1883,
+      "sha256": "eba2a01387ad7ab187b8db41f8e7eaf90f3417cddff27faa412c5dd36c2d4bd5"
+    },
+    {
+      "path": "review-threads.json",
+      "size": 27,
+      "sha256": "3e8a08aebce453c022e75a478b159f99c0a339d175c62baff78fe85551e8213d"
+    },
+    {
+      "path": "reviews.json",
+      "size": 20,
+      "sha256": "8c1f6e8a8f0cc2d4e4a74c436878676c6ce7be8fdccfd2b5e060ebaac22e6901"
+    },
+    {
+      "path": "source-bindings.json",
+      "size": 82641,
+      "sha256": "c775812c4004ec1e69099c9ad1487fdd480956c1c267c0d98ecb4f9c19e97044"
+    },
+    {
+      "path": "source-blobs.tar.gz",
+      "size": 552342,
+      "sha256": "f73c90755104a825f4f3c58e23195011decc3a7eb4760de712b8beedf7fb1413"
+    },
+    {
+      "path": "source-root-tree.json",
+      "size": 5687,
+      "sha256": "7b528e1d1fad41bff9f7f85c59fdca4aa67465237d690c8ae02ff106219f7e4c"
+    },
+    {
+      "path": "source-tree-_github.json",
+      "size": 4692,
+      "sha256": "6b2b7bd6e03e9be716f7265d08c909f4120fe86cb3d6b2d95aff9b77886d0485"
+    },
+    {
+      "path": "source-tree-bootstrap.json",
+      "size": 1337,
+      "sha256": "dae69d2ed84d53d5fd0efe6968edac3f3dc6cc9a724f7ea76071b1bf5afc4982"
+    },
+    {
+      "path": "source-tree-build.json",
+      "size": 3669,
+      "sha256": "c516fbd48e3cbdebb28aa19f725caaf790fc5e6dd39ec3010497cfe27fb63393"
+    },
+    {
+      "path": "source-tree-include.json",
+      "size": 406,
+      "sha256": "8ce4bc7a2478119f736e57eb61fbea486710c85267617eec0d6db831678d846b"
+    },
+    {
+      "path": "source-tree-rt.json",
+      "size": 39197,
+      "sha256": "69ccd6932c5be37a881330e2d9069761a81ae5b5b1913bd4fc90f90c6b982b62"
+    },
+    {
+      "path": "source-tree-scripts.json",
+      "size": 6777,
+      "sha256": "3c8dfd34d8dda64c5cd8a4a5c8e8a8250a596cfce182495933129c4ef1750c9c"
+    },
+    {
+      "path": "source-tree-src.json",
+      "size": 28342,
+      "sha256": "9dae957eae5a6c1cd7bd9b9ac7f8bfc61fb7d1b701f83944837911242a3ba1a3"
+    },
+    {
+      "path": "source-tree-tests.json",
+      "size": 58974,
+      "sha256": "cb79184f325da9505ab2c48a2b8e0a0fa2c905646858154f62a15e770654b86b"
+    },
+    {
+      "path": "source-tree-third_party.json",
+      "size": 49386,
+      "sha256": "6df74ba8df22a62eff1964e3f8555b1becb00cd7567d910d8365b1a18a966a53"
+    },
+    {
+      "path": "source-tree-tools.json",
+      "size": 13155,
+      "sha256": "30156700e0413e37ef0ddea63a43a8da3b12a8f5e2dce1fedb9753f0bbc43310"
+    },
+    {
+      "path": "verification-result.json",
+      "size": 1883,
+      "sha256": "eba2a01387ad7ab187b8db41f8e7eaf90f3417cddff27faa412c5dd36c2d4bd5"
+    },
+    {
+      "path": "verify-pr47.py",
+      "size": 12390,
+      "sha256": "55f98626b3ba9e40ce191d175054fb8019456ce8e1ea87cd5e43603a13f49c0b"
+    }
+  ],
+  "root": ".",
+  "indexedFiles": 40
+}

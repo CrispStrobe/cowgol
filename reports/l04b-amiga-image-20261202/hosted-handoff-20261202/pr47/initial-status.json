@@ -1,0 +1,331 @@
+{
+  "observedAt": "2026-12-02T09:47:36.255Z",
+  "runs": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "workflow_runs": [
+        {
+          "id": 46854123868,
+          "name": "Brickwright WebAssembly",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_number": 340,
+          "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46854123868/jobs",
+          "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46854123868/logs",
+          "workflow_id": 433933453
+        },
+        {
+          "id": 46854123945,
+          "name": "Brickwright target artifacts",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_number": 329,
+          "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46854123945/jobs",
+          "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46854123945/logs",
+          "workflow_id": 433934375
+        },
+        {
+          "id": 46854123885,
+          "name": "Brickwright embedded boards",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_number": 307,
+          "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46854123885/jobs",
+          "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46854123885/logs",
+          "workflow_id": 434026667
+        },
+        {
+          "id": 46854124275,
+          "name": "Brickwright RP2040 SRAM",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_number": 315,
+          "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46854124275/jobs",
+          "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46854124275/logs",
+          "workflow_id": 434008352
+        },
+        {
+          "id": 46854123969,
+          "name": "Brickwright C bridge",
+          "status": "pending",
+          "conclusion": null,
+          "run_number": 372,
+          "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46854123969/jobs",
+          "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46854123969/logs",
+          "workflow_id": 433514584
+        },
+        {
+          "id": 46854123987,
+          "name": "C/C++ CI",
+          "status": "pending",
+          "conclusion": null,
+          "run_number": 372,
+          "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46854123987/jobs",
+          "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46854123987/logs",
+          "workflow_id": 433514585
+        },
+        {
+          "id": 46854124076,
+          "name": "Brickwright 8051",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_number": 307,
+          "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46854124076/jobs",
+          "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46854124076/logs",
+          "workflow_id": 434026668
+        },
+        {
+          "id": 46854124040,
+          "name": "Brickwright CP-M and DOS",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_number": 316,
+          "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46854124040/jobs",
+          "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46854124040/logs",
+          "workflow_id": 434006953
+        },
+        {
+          "id": 46854123970,
+          "name": "Brickwright RV32 console",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_number": 339,
+          "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46854123970/jobs",
+          "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46854123970/logs",
+          "workflow_id": 433934443
+        },
+        {
+          "id": 46854066476,
+          "name": "Brickwright RV32 console",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_number": 338,
+          "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46854066476/jobs",
+          "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46854066476/logs",
+          "workflow_id": 433934443
+        },
+        {
+          "id": 46854066578,
+          "name": "Brickwright 8051",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_number": 306,
+          "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46854066578/jobs",
+          "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46854066578/logs",
+          "workflow_id": 434026668
+        },
+        {
+          "id": 46854066582,
+          "name": "Brickwright CP-M and DOS",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_number": 315,
+          "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46854066582/jobs",
+          "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46854066582/logs",
+          "workflow_id": 434006953
+        },
+        {
+          "id": 46854066530,
+          "name": "Brickwright RP2040 SRAM",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_number": 314,
+          "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46854066530/jobs",
+          "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46854066530/logs",
+          "workflow_id": 434008352
+        },
+        {
+          "id": 46854066714,
+          "name": "Brickwright WebAssembly",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_number": 339,
+          "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46854066714/jobs",
+          "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46854066714/logs",
+          "workflow_id": 433933453
+        },
+        {
+          "id": 46854066605,
+          "name": "Brickwright embedded boards",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_number": 306,
+          "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46854066605/jobs",
+          "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46854066605/logs",
+          "workflow_id": 434026667
+        },
+        {
+          "id": 46854066993,
+          "name": "Brickwright target artifacts",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_number": 328,
+          "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46854066993/jobs",
+          "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46854066993/logs",
+          "workflow_id": 433934375
+        },
+        {
+          "id": 46854067001,
+          "name": "C/C++ CI",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "run_number": 371,
+          "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46854067001/jobs",
+          "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46854067001/logs",
+          "workflow_id": 433514585
+        },
+        {
+          "id": 46854066534,
+          "name": "Brickwright C bridge",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "run_number": 371,
+          "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46854066534/jobs",
+          "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/46854066534/logs",
+          "workflow_id": 433514584
+        }
+      ]
+    },
+    "isError": false
+  },
+  "pr": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "url": "https://github.com/CrispStrobe/cowgol/pull/47",
+      "number": 47,
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "draft": false,
+      "body": "## Completed loader qualification and integration\n\nL04a implementation #46 is merged at `cd3a20cebc4872c85c71d78d320f0c012e2d08e0` with exact qualified tree `8862edc62c00b05702ef0f9fb2a0e46b50efdb53`. Prerequisite evidence #45 merged at `41eb464c` with its exact qualified tree.\n\nThis evidence candidate is `23f31c0458bbcef7ed493bd14e6793e180bdf2e0`, tree `56b286ecf89af05bc3d4a0c6d2d85dbed143eb2f`. It preserves both published evidence and integrated main as parents.\n\n## Preserved verification\n\n- All six actual #46 hosted jobs, five original artifact ZIPs and complete logs passed source/content verification.\n- Both Linux and Intel macOS loader cohorts passed all 64 cases and 130 commands, with original fixtures and reconstructed expected RAM checks.\n- CPU/FPU/profile controls, all 46 Amiga/TOS/Linux-m68k compiler fixtures, and Z80 50 cases / 98 executions / 14 guest cases are verified.\n- A 7,340,528-byte archive in eight raw parts preserves 3,229 indexed files, six original ZIPs and eight full logs, including #45's separate routine gate.\n- Static replay verifies every archived byte and both source/content audits without executing downloaded binaries.\n- A prepared verifier's mistaken unique-command-name assumption is corrected explicitly. Its first duplicated build log was overwritten by the producer and remains unavailable; no bytes are reconstructed or claimed retained.\n- Immutable raw Git objects verify #45/#46 integration, source-tree identity and the local/public publication mapping.\n\n[Complete hosted audit](https://github.com/CrispStrobe/cowgol/tree/23f31c0458bbcef7ed493bd14e6793e180bdf2e0/reports/l04a-amiga-loader-20261202/hosted-8a98e64e) · [Integration receipt](https://github.com/CrispStrobe/cowgol/tree/23f31c0458bbcef7ed493bd14e6793e180bdf2e0/reports/l04a-amiga-loader-20261202/integration-20261202)\n\n## This PR's remaining gate\n\nThe PR is retargeted to main. Require its own actual `build-linux` and `cgen-host` jobs on this frozen candidate, no unresolved reviews, and an unchanged prospective integration tree. Historical implementation passes do not replace these routine checks. This evidence commit is not a new compiler producer.\n\nThe L04b image-layout replacement, broader D03 distribution and retained FPU disposition remain separate work.",
+      "title": "Record L04a loader qualification and exact continuation gates",
+      "base": "main",
+      "base_sha": "cd3a20cebc4872c85c71d78d320f0c012e2d08e0",
+      "head": "work/l04a-amiga-evidence-20261202",
+      "head_sha": "23f31c0458bbcef7ed493bd14e6793e180bdf2e0",
+      "head_repo_id": 1475321133,
+      "head_repo_full_name": "CrispStrobe/cowgol",
+      "merge_commit_sha": "e85297240501a663ced76cf6bcf63ec2a0b91b33",
+      "user": {
+        "login": "CrispStrobe",
+        "name": "CrispStrobe",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/154636388?v=4",
+        "id": 154636388
+      },
+      "requested_reviewers": null,
+      "requested_team_reviewers": null,
+      "diff": null,
+      "comments": null,
+      "created_at": "2026-12-02T09:04:28Z",
+      "updated_at": "2026-12-02T09:44:56Z",
+      "closed_at": null,
+      "merged_at": null,
+      "commits": 5,
+      "changed_files": 70,
+      "additions": 3244,
+      "deletions": 3,
+      "display_url": "https://github.com/CrispStrobe/cowgol/pull/47",
+      "display_title": "Record L04a loader qualification and exact continuation gates"
+    },
+    "isError": false
+  },
+  "reviews": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "reviews": []
+    },
+    "isError": false
+  },
+  "reviewThreads": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "review_threads": []
+    },
+    "isError": false
+  },
+  "jobs": [
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "jobs": [
+          {
+            "id": 143366136737,
+            "name": "cgen-host",
+            "status": "queued",
+            "conclusion": null,
+            "run_id": 46854123969,
+            "logs_url": null,
+            "steps": null
+          },
+          {
+            "id": 143366138640,
+            "name": "eater6502-rom",
+            "status": "completed",
+            "conclusion": "skipped",
+            "run_id": 46854123969,
+            "logs_url": null,
+            "steps": null
+          },
+          {
+            "id": 143366138788,
+            "name": "avr-profiles",
+            "status": "completed",
+            "conclusion": "skipped",
+            "run_id": 46854123969,
+            "logs_url": null,
+            "steps": null
+          }
+        ]
+      },
+      "isError": false
+    },
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "jobs": [
+          {
+            "id": 143366135890,
+            "name": "build-linux",
+            "status": "queued",
+            "conclusion": null,
+            "run_id": 46854123987,
+            "logs_url": null,
+            "steps": null
+          }
+        ]
+      },
+      "isError": false
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "observedAt": "2026-12-02 09:54:32 UTC",
+  "data": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "jobs": [
+        {
+          "id": 143370679530,
+          "name": "Native opcode and failure oracles / macos-15-intel",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 46855440780,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 143370679920,
+          "name": "Native opcode and failure oracles / ubuntu-24.04",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 46855440780,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    },
+    "isError": false
+  }
+}
+

@@ -1,0 +1,71 @@
+{
+  "observedAt": "2026-12-02T09:52:44Z",
+  "head": "23f31c0458bbcef7ed493bd14e6793e180bdf2e0",
+  "checkout": "e85297240501a663ced76cf6bcf63ec2a0b91b33",
+  "tree": "56b286ecf89af05bc3d4a0c6d2d85dbed143eb2f",
+  "status": "pending",
+  "jobs": {
+    "46854123969": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "jobs": [
+          {
+            "id": 143366136737,
+            "name": "cgen-host",
+            "status": "queued",
+            "conclusion": null,
+            "run_id": 46854123969,
+            "logs_url": null,
+            "steps": null
+          },
+          {
+            "id": 143366138640,
+            "name": "eater6502-rom",
+            "status": "completed",
+            "conclusion": "skipped",
+            "run_id": 46854123969,
+            "logs_url": null,
+            "steps": null
+          },
+          {
+            "id": 143366138788,
+            "name": "avr-profiles",
+            "status": "completed",
+            "conclusion": "skipped",
+            "run_id": 46854123969,
+            "logs_url": null,
+            "steps": null
+          }
+        ]
+      },
+      "isError": false
+    },
+    "46854123987": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "jobs": [
+          {
+            "id": 143366135890,
+            "name": "build-linux",
+            "status": "queued",
+            "conclusion": null,
+            "run_id": 46854123987,
+            "logs_url": null,
+            "steps": null
+          }
+        ]
+      },
+      "isError": false
+    }
+  }
+}
