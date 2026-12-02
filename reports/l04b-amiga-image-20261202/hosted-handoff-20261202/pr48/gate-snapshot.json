@@ -1,0 +1,359 @@
+{
+  "schema": "cowgol-hosted-initial-gate-v1",
+  "observedAt": "2026-12-02 09:54:32 UTC",
+  "repository": "CrispStrobe/cowgol",
+  "pr": 48,
+  "head": "d080611939a6507f9d2c4771996b2442a1c03e6f",
+  "base": "23f31c0458bbcef7ed493bd14e6793e180bdf2e0",
+  "candidateTree": "8e06fec783fb6d65648a5bec611808c3c3e09aca",
+  "syntheticCommit": "a934cb6d88f99b7898c78c3d8473b5ac40e54f57",
+  "syntheticParents": [
+    "23f31c0458bbcef7ed493bd14e6793e180bdf2e0",
+    "d080611939a6507f9d2c4771996b2442a1c03e6f"
+  ],
+  "syntheticTreeMatchesCandidate": true,
+  "headAndBaseMatchLivePr": true,
+  "reviews": [],
+  "reviewThreads": [],
+  "requiredActualJobs": 18,
+  "instantiatedActualJobs": 11,
+  "notYetInstantiatedRequiredJobs": 7,
+  "passedActualJobs": 0,
+  "actualJobs": [
+    {
+      "workflow": ".github/workflows/brickwright.yml",
+      "workflowName": "Brickwright C bridge",
+      "runId": 46855439534,
+      "jobId": "cgen-host",
+      "name": "cgen-host",
+      "matrix": {},
+      "needs": [],
+      "actualJobId": 143370672929,
+      "status": "queued",
+      "conclusion": null,
+      "steps": null
+    },
+    {
+      "workflow": ".github/workflows/ccpp.yml",
+      "workflowName": "C/C++ CI",
+      "runId": 46855439998,
+      "jobId": "build-linux",
+      "name": "build-linux",
+      "matrix": {},
+      "needs": [],
+      "actualJobId": 143370674105,
+      "status": "queued",
+      "conclusion": null,
+      "steps": null
+    },
+    {
+      "workflow": ".github/workflows/core-build.yml",
+      "workflowName": "Cowgol isolated core and bootstrap",
+      "runId": 46855439351,
+      "jobId": "isolated-core",
+      "name": "isolated-core",
+      "matrix": {},
+      "needs": [],
+      "actualJobId": 143370671807,
+      "status": "queued",
+      "conclusion": null,
+      "steps": null
+    },
+    {
+      "workflow": ".github/workflows/core-build.yml",
+      "workflowName": "Cowgol isolated core and bootstrap",
+      "runId": 46855439351,
+      "jobId": "selected-targets",
+      "name": "selected-targets",
+      "matrix": {},
+      "needs": [],
+      "actualJobId": 143370672434,
+      "status": "queued",
+      "conclusion": null,
+      "steps": null
+    },
+    {
+      "workflow": ".github/workflows/cowasm-z80.yml",
+      "workflowName": "Owned native Z80 assembler",
+      "runId": 46855440780,
+      "jobId": "native-opcodes",
+      "name": "Native opcode and failure oracles / ubuntu-24.04",
+      "matrix": {
+        "os": "ubuntu-24.04"
+      },
+      "needs": [],
+      "actualJobId": 143370679920,
+      "status": "queued",
+      "conclusion": null,
+      "steps": null
+    },
+    {
+      "workflow": ".github/workflows/cowasm-z80.yml",
+      "workflowName": "Owned native Z80 assembler",
+      "runId": 46855440780,
+      "jobId": "native-opcodes",
+      "name": "Native opcode and failure oracles / macos-15-intel",
+      "matrix": {
+        "os": "macos-15-intel"
+      },
+      "needs": [],
+      "actualJobId": 143370679530,
+      "status": "queued",
+      "conclusion": null,
+      "steps": null
+    },
+    {
+      "workflow": ".github/workflows/musashi.yml",
+      "workflowName": "Musashi 68000 dependency isolation",
+      "runId": 46855439859,
+      "jobId": "native",
+      "name": "68000 hosts and retained 68040 / ubuntu-24.04",
+      "matrix": {
+        "os": "ubuntu-24.04"
+      },
+      "needs": [],
+      "actualJobId": 143370673905,
+      "status": "queued",
+      "conclusion": null,
+      "steps": null
+    },
+    {
+      "workflow": ".github/workflows/musashi.yml",
+      "workflowName": "Musashi 68000 dependency isolation",
+      "runId": 46855439859,
+      "jobId": "native",
+      "name": "68000 hosts and retained 68040 / macos-15-intel",
+      "matrix": {
+        "os": "macos-15-intel"
+      },
+      "needs": [],
+      "actualJobId": 143370674459,
+      "status": "queued",
+      "conclusion": null,
+      "steps": null
+    },
+    {
+      "workflow": ".github/workflows/source-reproducibility.yml",
+      "workflowName": "Original-source compiler reproducibility",
+      "runId": 46855439314,
+      "jobId": "build",
+      "name": "Two original-source builds / ubuntu-24.04",
+      "matrix": {
+        "os": "ubuntu-24.04"
+      },
+      "needs": [],
+      "actualJobId": 143370672176,
+      "status": "queued",
+      "conclusion": null,
+      "steps": null
+    },
+    {
+      "workflow": ".github/workflows/source-reproducibility.yml",
+      "workflowName": "Original-source compiler reproducibility",
+      "runId": 46855439314,
+      "jobId": "build",
+      "name": "Two original-source builds / macos-15-intel",
+      "matrix": {
+        "os": "macos-15-intel"
+      },
+      "needs": [],
+      "actualJobId": 143370671333,
+      "status": "queued",
+      "conclusion": null,
+      "steps": null
+    },
+    {
+      "workflow": ".github/workflows/source-reproducibility.yml",
+      "workflowName": "Original-source compiler reproducibility",
+      "runId": 46855439314,
+      "jobId": "compare-hosts",
+      "name": "Compare original-source Linux and macOS packages",
+      "matrix": {},
+      "needs": "build",
+      "status": "not-yet-instantiated-pending-prerequisites",
+      "conclusion": null,
+      "actualJobId": null,
+      "steps": null
+    },
+    {
+      "workflow": ".github/workflows/wasm-cpm-board.yml",
+      "workflowName": "Cowgol CP/M WASM and bw-board",
+      "runId": 46855439644,
+      "jobId": "build",
+      "name": "Fresh compiler build and native COM comparison",
+      "matrix": {},
+      "needs": [],
+      "actualJobId": 143370673212,
+      "status": "queued",
+      "conclusion": null,
+      "steps": null
+    },
+    {
+      "workflow": ".github/workflows/wasm-cpm-board.yml",
+      "workflowName": "Cowgol CP/M WASM and bw-board",
+      "runId": 46855439644,
+      "jobId": "node",
+      "name": "Node 22 / ubuntu-24.04",
+      "matrix": {
+        "os": "ubuntu-24.04"
+      },
+      "needs": "build",
+      "status": "not-yet-instantiated-pending-prerequisites",
+      "conclusion": null,
+      "actualJobId": null,
+      "steps": null
+    },
+    {
+      "workflow": ".github/workflows/wasm-cpm-board.yml",
+      "workflowName": "Cowgol CP/M WASM and bw-board",
+      "runId": 46855439644,
+      "jobId": "node",
+      "name": "Node 22 / windows-latest",
+      "matrix": {
+        "os": "windows-latest"
+      },
+      "needs": "build",
+      "status": "not-yet-instantiated-pending-prerequisites",
+      "conclusion": null,
+      "actualJobId": null,
+      "steps": null
+    },
+    {
+      "workflow": ".github/workflows/wasm-cpm-board.yml",
+      "workflowName": "Cowgol CP/M WASM and bw-board",
+      "runId": 46855439644,
+      "jobId": "node",
+      "name": "Node 22 / macos-15-intel",
+      "matrix": {
+        "os": "macos-15-intel"
+      },
+      "needs": "build",
+      "status": "not-yet-instantiated-pending-prerequisites",
+      "conclusion": null,
+      "actualJobId": null,
+      "steps": null
+    },
+    {
+      "workflow": ".github/workflows/wasm-cpm-board.yml",
+      "workflowName": "Cowgol CP/M WASM and bw-board",
+      "runId": 46855439644,
+      "jobId": "browser",
+      "name": "Browser page and worker / chromium",
+      "matrix": {
+        "browser": "chromium"
+      },
+      "needs": "build",
+      "status": "not-yet-instantiated-pending-prerequisites",
+      "conclusion": null,
+      "actualJobId": null,
+      "steps": null
+    },
+    {
+      "workflow": ".github/workflows/wasm-cpm-board.yml",
+      "workflowName": "Cowgol CP/M WASM and bw-board",
+      "runId": 46855439644,
+      "jobId": "browser",
+      "name": "Browser page and worker / firefox",
+      "matrix": {
+        "browser": "firefox"
+      },
+      "needs": "build",
+      "status": "not-yet-instantiated-pending-prerequisites",
+      "conclusion": null,
+      "actualJobId": null,
+      "steps": null
+    },
+    {
+      "workflow": ".github/workflows/wasm-cpm-board.yml",
+      "workflowName": "Cowgol CP/M WASM and bw-board",
+      "runId": 46855439644,
+      "jobId": "browser",
+      "name": "Browser page and worker / webkit",
+      "matrix": {
+        "browser": "webkit"
+      },
+      "needs": "build",
+      "status": "not-yet-instantiated-pending-prerequisites",
+      "conclusion": null,
+      "actualJobId": null,
+      "steps": null
+    }
+  ],
+  "disabledLabelGatedJobDefinitions": [
+    {
+      "workflow": ".github/workflows/assembler-oracles.yml",
+      "jobId": "sjasmplus",
+      "if": "github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'ci:assembler-oracles')"
+    },
+    {
+      "workflow": ".github/workflows/assembler-oracles.yml",
+      "jobId": "uz80as",
+      "if": "github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'ci:assembler-oracles')"
+    },
+    {
+      "workflow": ".github/workflows/brickwright-8051.yml",
+      "jobId": "stc89c52rc",
+      "if": "${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:compiler')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:compiler')) }}"
+    },
+    {
+      "workflow": ".github/workflows/brickwright-embedded.yml",
+      "jobId": "plan",
+      "if": "${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:compiler')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:compiler')) }}"
+    },
+    {
+      "workflow": ".github/workflows/brickwright-embedded.yml",
+      "jobId": "build",
+      "if": "${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:compiler')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:compiler')) }}"
+    },
+    {
+      "workflow": ".github/workflows/brickwright-retro.yml",
+      "jobId": "native-retro",
+      "if": "${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:compiler')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:compiler')) }}"
+    },
+    {
+      "workflow": ".github/workflows/brickwright-riscv.yml",
+      "jobId": "riscv32-console",
+      "if": "${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:compiler')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:compiler')) }}"
+    },
+    {
+      "workflow": ".github/workflows/brickwright-rp2040.yml",
+      "jobId": "rp2040-sram",
+      "if": "${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:compiler')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:compiler')) }}"
+    },
+    {
+      "workflow": ".github/workflows/brickwright-targets.yml",
+      "jobId": "plan",
+      "if": "${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:compiler')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:compiler')) }}"
+    },
+    {
+      "workflow": ".github/workflows/brickwright-targets.yml",
+      "jobId": "build",
+      "if": "${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:compiler')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:compiler')) }}"
+    },
+    {
+      "workflow": ".github/workflows/brickwright-wasm.yml",
+      "jobId": "wasm32",
+      "if": "${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:compiler')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:compiler')) }}"
+    },
+    {
+      "workflow": ".github/workflows/brickwright-wasm.yml",
+      "jobId": "compiler-tools",
+      "if": "${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:compiler')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:compiler')) }}"
+    },
+    {
+      "workflow": ".github/workflows/brickwright.yml",
+      "jobId": "eater6502-rom",
+      "if": "${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:compiler')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:compiler')) }}"
+    },
+    {
+      "workflow": ".github/workflows/brickwright.yml",
+      "jobId": "avr-profiles",
+      "if": "${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:compiler')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:compiler')) }}"
+    }
+  ],
+  "hostedQualified": false,
+  "integrationReady": false,
+  "scope": "Initial frozen-candidate snapshot only. No pending job is a pass; no complete-job logs or artifacts existed for validation at this cutoff. Earlier local producer receipts retain their own identities.",
+  "syntheticRawCommitHashVerified": true,
+  "syntheticRawCommitSource": "Reconstructed from the GitHub verified signature/payload and accepted only after the complete Git object hash matched the immutable synthetic commit ID."
+}
