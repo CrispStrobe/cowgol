@@ -1,0 +1,1723 @@
+{
+  "schemaVersion": 1,
+  "auditedOn": "2026-12-02",
+  "sourceRepository": "https://github.com/CrispStrobe/cowgol",
+  "auditBaselineCommit": "303f8ea80d27953764f274d5ff1ae907d2779431",
+  "policy": {
+    "normalPath": "Qualified permissive providers; no implicit GPL/copyleft provider or linked SDK.",
+    "optionalPaths": "Explicitly selected GPL/copyleft legacy builds and independent reference tools may remain.",
+    "scope": "Role and configured-path inventory; not an installed-tool attestation or blanket legal clearance.",
+    "complete": false
+  },
+  "components": {
+    "cowgol": {
+      "name": "Cowgol compiler, owned assemblers, linkers and runtimes",
+      "licenseEvidence": "BSD-2-Clause",
+      "category": "permissive",
+      "roles": [
+        "production-source",
+        "generated-runtime"
+      ],
+      "evidence": [
+        "COPYING",
+        "src/cowasm",
+        "src/cowlink",
+        "rt"
+      ],
+      "notes": "Repository licence covers owned code; individual imported notices remain separate."
+    },
+    "brickwright-adaptation": {
+      "name": "Portable CP/M adapter derived from Brickwright",
+      "licenseEvidence": "BSD-3-Clause",
+      "category": "permissive",
+      "roles": [
+        "production-source"
+      ],
+      "evidence": [
+        "rt/cpm-wasm/COPYING.brickwright",
+        "rt/cpm-wasm/compiler-host.mjs"
+      ],
+      "notes": "Retain the adapter notice independently of Cowgol BSD-2-Clause."
+    },
+    "lemon": {
+      "name": "Lemon parser generator and skeleton",
+      "licenseEvidence": "Public domain declaration",
+      "category": "permissive",
+      "roles": [
+        "build-generator",
+        "generated-source"
+      ],
+      "evidence": [
+        "third_party/lemon/LICENSE.md",
+        "third_party/lemon/lempar.c"
+      ],
+      "notes": "Actual public-domain statement applies to the imported generator/skeleton."
+    },
+    "nasm": {
+      "name": "NASM assembler",
+      "licenseEvidence": "BSD-2-Clause (2.07 and later)",
+      "category": "permissive",
+      "roles": [
+        "external-production-tool"
+      ],
+      "evidence": [
+        "build/nasm.py",
+        "scripts/compile-retro.py",
+        "https://www.nasm.us/doc/nasm01.html#section-1.1.1"
+      ],
+      "notes": "Installed executable is external; current workflows do not pin a NASM release.",
+      "pin": null
+    },
+    "djlink": {
+      "name": "DJLINK OMF/MZ linker",
+      "licenseEvidence": "GPL-2.0 plus copying.dj additional executable-distribution grant",
+      "category": "copyleft",
+      "roles": [
+        "production-tool-at-audit-baseline",
+        "reference-tool"
+      ],
+      "evidence": [
+        "third_party/djlink/copying",
+        "third_party/djlink/copying.dj",
+        "src/toolchains.py",
+        "scripts/compile-retro.py"
+      ],
+      "notes": "Additional permission for unmodified executables is not a blanket permissive source licence. X01 replacement is tracked separately."
+    },
+    "zmac": {
+      "name": "Retained zmac assembler",
+      "licenseEvidence": "LicenseRef-zmac-legacy-and-contributor-grants",
+      "category": "unresolved",
+      "roles": [
+        "optional-native-provider",
+        "compiler-package-at-audit-baseline",
+        "reference-tool"
+      ],
+      "evidence": [
+        "third_party/zmac/NOTICE.zmac",
+        "third_party/zmac/COPYING.publicdomain",
+        "third_party/zmac/COPYING.cc0",
+        "scripts/build-cpm-wasm-tools.py"
+      ],
+      "notes": "Same-release CC0 evidence exists; earlier-contributor authority remains unresolved. Native CP/M defaults are already owned; baseline portable package still contains zmac."
+    },
+    "bison-skeleton": {
+      "name": "Generated zmac parser skeleton",
+      "licenseEvidence": "GPL-3.0-or-later WITH Bison-exception-2.2",
+      "category": "exception-qualified",
+      "roles": [
+        "generated-source-in-reference-provider"
+      ],
+      "evidence": [
+        "third_party/zmac/COPYING.bison"
+      ],
+      "notes": "Exception permits other terms for a larger non-parser-generator work; it does not determine zmac grammar provenance."
+    },
+    "z80ex": {
+      "name": "Z80Ex/FUSE CPU reference",
+      "licenseEvidence": "GPL-2.0-only",
+      "category": "copyleft",
+      "roles": [
+        "reference-executor"
+      ],
+      "evidence": [
+        "third_party/z80ex/z80ex.c",
+        "third_party/z80ex/COPYING",
+        "native_targets.py",
+        "scripts/build-cpmemu-wasm.py"
+      ],
+      "notes": "Separate reference emulator; not the bw-board production machine."
+    },
+    "emu2": {
+      "name": "emu2 DOS reference",
+      "licenseEvidence": "GPL-2.0-family; retain exact imported notice",
+      "category": "copyleft",
+      "roles": [
+        "reference-executor"
+      ],
+      "evidence": [
+        "third_party/emu2/LICENSE",
+        "native_targets.py",
+        "src/toolchains.py"
+      ],
+      "notes": "Only DOS test execution needs this component; DOS compilation need not."
+    },
+    "rc2014emu": {
+      "name": "RC2014 6800/6303 reference core",
+      "licenseEvidence": "GPL-3.0 declaration in UPSTREAM.md",
+      "category": "copyleft",
+      "roles": [
+        "reference-executor"
+      ],
+      "evidence": [
+        "third_party/rc2014emu/UPSTREAM.md",
+        "third_party/rc2014emu/6800.c",
+        "native_targets.py"
+      ],
+      "notes": "Fuzix production assembler is owned. Existing COPYING is a captured GitHub HTML page and UPSTREAM.md names absent COPYING.md; reference-notice repair remains open."
+    },
+    "lib6502": {
+      "name": "lib6502 BBC Tube CPU",
+      "licenseEvidence": "MIT",
+      "category": "permissive",
+      "roles": [
+        "reference-executor"
+      ],
+      "evidence": [
+        "third_party/lib6502/COPYING.lib6502",
+        "tools/tubeemu/build.py"
+      ],
+      "notes": "BBC Tube host/OS semantics remain separate from CPU licensing."
+    },
+    "apout": {
+      "name": "Apout PDP-11 execution environment",
+      "licenseEvidence": "Permissive Warren Toomey/Eric Edwards notices; individual source notices retained",
+      "category": "permissive",
+      "roles": [
+        "reference-executor"
+      ],
+      "evidence": [
+        "third_party/apout/COPYRIGHT",
+        "third_party/apout/bsd_signal.c"
+      ],
+      "notes": "Do not replace individual notices with a repository-wide label."
+    },
+    "musashi-68000": {
+      "name": "Musashi isolated 68000 CPU profile",
+      "licenseEvidence": "MIT CPU files",
+      "category": "permissive",
+      "roles": [
+        "reference-executor"
+      ],
+      "evidence": [
+        "third_party/musashi/readme.txt",
+        "third_party/musashi/build.py",
+        "doc/musashi-68000.md"
+      ],
+      "notes": "68000-only profile excludes nested FPU, PMMU and SoftFloat source inputs; this is not a licence claim for every Musashi directory member."
+    },
+    "softfloat-2b": {
+      "name": "Legacy SoftFloat 2b",
+      "licenseEvidence": "Custom indemnity and derivative-notice terms",
+      "category": "custom",
+      "roles": [
+        "optional-reference-executor"
+      ],
+      "evidence": [
+        "third_party/musashi/softfloat/README.txt",
+        "third_party/musashi/softfloat/softfloat.c"
+      ],
+      "notes": "Not GPL and not an NC licence. Modern SoftFloat BSD terms cannot be substituted. Retained general 68040/lx68k host is separate from the isolated 68000 profile."
+    },
+    "musashi-pmmu": {
+      "name": "Musashi MAME-derived PMMU",
+      "licenseEvidence": "MAME attribution with external licensing reference; exact disposition unresolved",
+      "category": "unresolved",
+      "roles": [
+        "optional-reference-executor"
+      ],
+      "evidence": [
+        "third_party/musashi/m68kmmu.h",
+        "third_party/musashi/build.py"
+      ],
+      "notes": "Excluded by the 68000-only source profile; do not blanket-clear under Musashi MIT."
+    },
+    "historical-amiga-layout": {
+      "name": "Historical Amiga CP/M image layout",
+      "licenseEvidence": "No explicit grant in imported file",
+      "category": "unresolved",
+      "roles": [
+        "reference-input"
+      ],
+      "evidence": [
+        "third_party/amigacpm/amigacpm.ld",
+        "doc/amigacpm-image-components.json"
+      ],
+      "notes": "Already replaced in native production by the owned image layout and checked publication driver."
+    },
+    "gnu-binutils": {
+      "name": "GNU assembler/linker/objcopy families",
+      "licenseEvidence": "GPL-3.0-or-later family; exact installed release and files require attribution",
+      "category": "copyleft",
+      "roles": [
+        "external-production-tool"
+      ],
+      "evidence": [
+        "native_targets.py",
+        "scripts/compile-riscv.py",
+        "scripts/compile-rp2040.py",
+        "scripts/build-brickwright.py",
+        "https://sourceware.org/git/?p=binutils-gdb.git;a=blob_plain;f=COPYING3;hb=HEAD"
+      ],
+      "notes": "Tool licence is separate from assembled/linked program inputs. Linux/MiNT/embedded routes remain explicit replacement or optional-tool work.",
+      "pin": null
+    },
+    "gcc": {
+      "name": "GNU C/C++ and cross compilers",
+      "licenseEvidence": "GPL-3.0-or-later compiler family; version-specific component terms apply",
+      "category": "copyleft",
+      "roles": [
+        "external-production-tool",
+        "host-bootstrap-tool"
+      ],
+      "evidence": [
+        "Makefile",
+        "build/ab.mk",
+        "scripts/compile.py",
+        "scripts/compile-riscv.py",
+        "scripts/compile-rp2040.py",
+        "https://www.gnu.org/licenses/gcc-exception-3.1.html"
+      ],
+      "notes": "GCC itself differs from its runtime library exception. Native defaults and explicit CC/HOSTCC overrides must be recorded.",
+      "pin": null
+    },
+    "gcc-runtime": {
+      "name": "GCC support runtime",
+      "licenseEvidence": "GPL family WITH GCC runtime exception where the specific object carries it",
+      "category": "exception-qualified",
+      "roles": [
+        "linked-runtime"
+      ],
+      "evidence": [
+        "scripts/compile-riscv.py",
+        "scripts/compile-rp2040.py",
+        "https://www.gnu.org/licenses/gcc-exception-3.1.html"
+      ],
+      "notes": "RV32 and RP2040 drivers explicitly link -lgcc. No object-by-object closure or blanket permissive-runtime claim is made."
+    },
+    "64tass": {
+      "name": "64tass 65xx assembler",
+      "licenseEvidence": "GPL-2.0 family with additional per-file notices",
+      "category": "copyleft",
+      "roles": [
+        "external-production-tool"
+      ],
+      "evidence": [
+        "native_targets.py",
+        "scripts/compile-eater6502.py",
+        "https://sourceforge.net/projects/tass64/"
+      ],
+      "notes": "External tool used by BBC/Eater production image routes; exact installed source closure is not pinned here.",
+      "pin": null
+    },
+    "sdcc-suite": {
+      "name": "SDCC MCS-51 compiler, preprocessor, assembler and linker",
+      "licenseEvidence": "SDCC GPLv2-family; sdcpp/sdas/sdld GPLv3-family; see version-specific manual",
+      "category": "copyleft",
+      "roles": [
+        "external-production-tool"
+      ],
+      "evidence": [
+        "scripts/compile-8051.py",
+        "https://sdcc.sourceforge.net/doc/sdccman.pdf"
+      ],
+      "notes": "Do not label the complete suite permissive because generated code can be distributed under independent terms.",
+      "pin": null
+    },
+    "sdcc-runtime": {
+      "name": "SDCC MCS-51 support runtime",
+      "licenseEvidence": "GPLv2 plus linking exception for most runtime files; exact selected files pending",
+      "category": "exception-qualified",
+      "roles": [
+        "linked-runtime"
+      ],
+      "evidence": [
+        "scripts/compile-8051.py",
+        "https://sourceforge.net/p/sdcc/wiki/SDCC%20Library%20Licenses/"
+      ],
+      "notes": "MCS-51 is the claimed target; no PIC non-free input is selected. Object/source mapping remains required."
+    },
+    "avr-libc": {
+      "name": "AVR libc and startup",
+      "licenseEvidence": "Modified BSD; per-file notices retained",
+      "category": "permissive",
+      "roles": [
+        "linked-runtime"
+      ],
+      "evidence": [
+        "rt/cgen/brickwright-avr.h",
+        "https://github.com/avrdudes/avr-libc/blob/main/LICENSE"
+      ],
+      "notes": "AVR profiles use direct AVR runtime code, not the Arduino SDK cores selected by the seven SDK-board routes.",
+      "pin": null
+    },
+    "emscripten": {
+      "name": "Emscripten/LLVM SDK and runtime notices",
+      "licenseEvidence": "Emscripten MIT OR NCSA; LLVM Apache-2.0 with exceptions and legacy notices; musl notices",
+      "category": "permissive-family-audit-incomplete",
+      "roles": [
+        "external-production-tool",
+        "linked-runtime",
+        "generated-runtime"
+      ],
+      "evidence": [
+        "rt/cpm-wasm/sdk-notice-policy.json",
+        ".github/workflows/wasm-cpm-board.yml",
+        "scripts/build-cpm-wasm-tools.py"
+      ],
+      "notes": "The five pinned notices are verified; individual linked SDK archive-member attribution remains open.",
+      "pin": {
+        "sdkVersion": "3.1.64",
+        "emsdkCommit": "0b3bcbc3b005cbb811d48e497eabcc6846d43001",
+        "noticeSourceCommit": "a1fe3902bf73a3802eae0357d273d0e37ea79898"
+      }
+    },
+    "selected-host-compiler": {
+      "name": "Caller-selected host C/C++ compiler",
+      "licenseEvidence": "Depends on actual selected compiler",
+      "category": "selection-dependent",
+      "roles": [
+        "host-bootstrap-tool",
+        "external-production-tool"
+      ],
+      "evidence": [
+        "scripts/compile.py",
+        "Makefile",
+        "build/ab.mk"
+      ],
+      "notes": "A command named cc is not evidence of a permissive compiler. Record executable identity and selected flags for each qualification."
+    },
+    "host-system-runtime": {
+      "name": "Host C/POSIX runtime and system libraries",
+      "licenseEvidence": "Host-selected; libc/runtime terms require per-platform attribution",
+      "category": "selection-dependent",
+      "roles": [
+        "linked-runtime"
+      ],
+      "evidence": [
+        "rt/cgen/cowgol.h",
+        "build/c.py",
+        "scripts/compile.py"
+      ],
+      "notes": "Generated C does not establish the terms of a linked host executable."
+    },
+    "arduino-nrf5": {
+      "name": "Arduino nRF5 SDK core",
+      "licenseEvidence": "LGPL-2.1 family; selected SDK file terms remain separate",
+      "category": "copyleft",
+      "roles": [
+        "linked-runtime"
+      ],
+      "evidence": [
+        "rt/embedded/THIRD_PARTY.md",
+        "rt/embedded/boards.json",
+        "rt/embedded/host.cpp",
+        "https://github.com/sandeepmistry/arduino-nRF5"
+      ],
+      "notes": "Explicit SDK board route still links this core. No qualified permissive SDK replacement is declared; optional GPL/LGPL routes remain allowed only as such."
+    },
+    "arduino-stm32": {
+      "name": "Arduino STM32 SDK core",
+      "licenseEvidence": "LGPL-2.1 family; selected SDK file terms remain separate",
+      "category": "copyleft",
+      "roles": [
+        "linked-runtime"
+      ],
+      "evidence": [
+        "rt/embedded/THIRD_PARTY.md",
+        "rt/embedded/boards.json",
+        "rt/embedded/host.cpp",
+        "https://github.com/stm32duino/Arduino_Core_STM32"
+      ],
+      "notes": "Explicit SDK board route still links this core. No qualified permissive SDK replacement is declared; optional GPL/LGPL routes remain allowed only as such."
+    },
+    "arduino-samd": {
+      "name": "Adafruit Arduino SAMD SDK core",
+      "licenseEvidence": "LGPL-2.1 family; selected SDK file terms remain separate",
+      "category": "copyleft",
+      "roles": [
+        "linked-runtime"
+      ],
+      "evidence": [
+        "rt/embedded/THIRD_PARTY.md",
+        "rt/embedded/boards.json",
+        "rt/embedded/host.cpp",
+        "https://github.com/adafruit/ArduinoCore-samd"
+      ],
+      "notes": "Explicit SDK board route still links this core. No qualified permissive SDK replacement is declared; optional GPL/LGPL routes remain allowed only as such."
+    },
+    "arduino-esp8266": {
+      "name": "Arduino ESP8266 SDK core",
+      "licenseEvidence": "LGPL-2.1 family; selected SDK file terms remain separate",
+      "category": "copyleft",
+      "roles": [
+        "linked-runtime"
+      ],
+      "evidence": [
+        "rt/embedded/THIRD_PARTY.md",
+        "rt/embedded/boards.json",
+        "rt/embedded/host.cpp",
+        "https://github.com/esp8266/Arduino"
+      ],
+      "notes": "Explicit SDK board route still links this core. No qualified permissive SDK replacement is declared; optional GPL/LGPL routes remain allowed only as such."
+    },
+    "arduino-esp32": {
+      "name": "Arduino ESP32/C3/S3 SDK core",
+      "licenseEvidence": "LGPL-2.1 family; selected SDK file terms remain separate",
+      "category": "copyleft",
+      "roles": [
+        "linked-runtime"
+      ],
+      "evidence": [
+        "rt/embedded/THIRD_PARTY.md",
+        "rt/embedded/boards.json",
+        "rt/embedded/host.cpp",
+        "https://github.com/espressif/arduino-esp32"
+      ],
+      "notes": "Explicit SDK board route still links this core. No qualified permissive SDK replacement is declared; optional GPL/LGPL routes remain allowed only as such."
+    },
+    "sdk-other": {
+      "name": "Board SDK/startup/bootloader and third-party material",
+      "licenseEvidence": "Mixed vendor/component terms; exact linked closure pending",
+      "category": "unresolved",
+      "roles": [
+        "linked-runtime",
+        "firmware-input"
+      ],
+      "evidence": [
+        "rt/embedded/THIRD_PARTY.md",
+        "rt/embedded/boards.json",
+        "scripts/compile-embedded.py"
+      ],
+      "notes": "Platform version pins do not pin or audit every transitive framework/tool package. Preserve each firmware manifest and source/relinking material."
+    },
+    "qemu": {
+      "name": "QEMU user-mode executors",
+      "licenseEvidence": "GPL family; not shipped by Cowgol",
+      "category": "copyleft",
+      "roles": [
+        "reference-executor"
+      ],
+      "evidence": [
+        "native_targets.py",
+        ".github/workflows/ccpp.yml"
+      ],
+      "notes": "Explicit checks only; these are not production assemblers/linkers."
+    },
+    "bw-board": {
+      "name": "Existing bw-board CPU and machine",
+      "licenseEvidence": "MIT machine source; OS/ROM assets have separate grants",
+      "category": "permissive",
+      "roles": [
+        "external-execution-machine"
+      ],
+      "evidence": [
+        "doc/wasm-cpm-board.md",
+        ".github/workflows/wasm-cpm-board.yml"
+      ],
+      "notes": "Selected dependency closure excludes unrelated LGPL test HEX and ehBASIC NC reference ROM.",
+      "pin": {
+        "cpmMachineCommit": "7ae919fdd9c88901617d0379bb537152154868de"
+      }
+    },
+    "cpm-os": {
+      "name": "CP/M OS and BIOS execution inputs",
+      "licenseEvidence": "Distinct DRDOS CP/M grant; MIT BIOS",
+      "category": "custom",
+      "roles": [
+        "external-execution-assets"
+      ],
+      "evidence": [
+        "doc/wasm-cpm-board.md",
+        "scripts/cpm-wasm-components.py"
+      ],
+      "notes": "Separate explicit machine/OS inputs, not included in the compiler package."
+    },
+    "sjasmplus": {
+      "name": "Pinned optional SjASMPlus oracle",
+      "licenseEvidence": "BSD-3-Clause project plus zlib core/CRC32C",
+      "category": "permissive",
+      "roles": [
+        "reference-tool"
+      ],
+      "evidence": [
+        "scripts/build-sjasmplus-oracle.py",
+        "doc/assembler-oracles-20261201.md"
+      ],
+      "notes": "No Lua build; optional MIT Lua components and upstream tests are outside the selected source closure.",
+      "pin": {
+        "commit": "ccc7c1747cead633fe82ae9a0922254683e5bc90",
+        "version": "1.24.1",
+        "USE_LUA": 0
+      }
+    },
+    "uz80as": {
+      "name": "Pinned optional uz80as oracle",
+      "licenseEvidence": "MIT selected runtime sources",
+      "category": "permissive",
+      "roles": [
+        "reference-tool"
+      ],
+      "evidence": [
+        "scripts/build-uz80as-oracle.py",
+        "doc/assembler-oracles-20261201.md"
+      ],
+      "notes": "Direct C build excludes the separate GPL Autotools macro; no production provider is claimed.",
+      "pin": {
+        "commit": "e7a0567634d11ce5eb119eb3962f74429393ab80",
+        "version": "2.02"
+      }
+    },
+    "gnu-make": {
+      "name": "GNU Make host build orchestration",
+      "licenseEvidence": "GPL-3.0-or-later",
+      "category": "copyleft",
+      "roles": [
+        "host-build-orchestration"
+      ],
+      "evidence": [
+        "build/ab.mk",
+        "https://www.gnu.org/software/make/"
+      ],
+      "notes": "The current build explicitly requires GNU Make 4; it is not shipped in compiler payloads and is not a reference-only dependency.",
+      "pin": null
+    },
+    "gpp": {
+      "name": "GPP host code-generator preprocessor",
+      "licenseEvidence": "LGPL-3.0-or-later current upstream; older installed versions may use LGPL-2.1",
+      "category": "copyleft",
+      "roles": [
+        "host-build-generator"
+      ],
+      "evidence": [
+        "build/gpp.py",
+        "tools/newgen/build.py",
+        "https://github.com/logological/gpp/blob/master/src/gpp.c"
+      ],
+      "notes": "Original-source native backend generation uses GPP; not copied into generated compiler payloads.",
+      "pin": null
+    },
+    "flex": {
+      "name": "Flex lexer generator and generated scanner",
+      "licenseEvidence": "BSD-style Flex terms; selected scanner skeleton needs its original notices",
+      "category": "permissive-family-audit-incomplete",
+      "roles": [
+        "host-build-generator",
+        "generated-source"
+      ],
+      "evidence": [
+        "build/yacc.py",
+        "tools/newgen/build.py",
+        "https://github.com/westes/flex/blob/master/COPYING"
+      ],
+      "notes": "Flex generated scanners carry the upstream skeleton exception/no-copyright statement; the lexer input has its own Cowgol licence. Inspect selected source notices for release attribution.",
+      "pin": null
+    },
+    "bison": {
+      "name": "GNU Bison executable",
+      "licenseEvidence": "GPL-3.0-or-later",
+      "category": "copyleft",
+      "roles": [
+        "reference-provider-build-generator"
+      ],
+      "evidence": [
+        "build/yacc.py",
+        "third_party/zmac/build.py",
+        "third_party/zmac/COPYING.bison"
+      ],
+      "notes": "Current zmac package build invokes it; Bison executable is not shipped with that package.",
+      "pin": null
+    }
+  },
+  "coverage": {
+    "nativeTargets": {
+      "amigacpm": {
+        "declaration": {
+          "runtime": "rt/amigacpm",
+          "assembler": {
+            "name": "GNU MiNT tools and owned image layout",
+            "sources": [
+              "rt/amigacpm",
+              "scripts"
+            ],
+            "commands": [
+              "m68k-atari-mint-as",
+              "m68k-atari-mint-ld"
+            ],
+            "commandVariables": {}
+          },
+          "executor": {
+            "name": "amigacpmemu",
+            "sources": [
+              "tools/amigacpmemu",
+              "third_party/musashi"
+            ],
+            "commands": [],
+            "commandVariables": {}
+          }
+        },
+        "productionComponents": [
+          "cowgol",
+          "gnu-binutils"
+        ],
+        "referenceComponents": [
+          "musashi-68000"
+        ]
+      },
+      "ataritos": {
+        "declaration": {
+          "runtime": "rt/ataritos",
+          "assembler": {
+            "name": "GNU MiNT assembler/linker",
+            "sources": [],
+            "commands": [
+              "m68k-atari-mint-as",
+              "m68k-atari-mint-ld"
+            ],
+            "commandVariables": {}
+          },
+          "executor": {
+            "name": "ataritosemu",
+            "sources": [
+              "tools/ataritosemu",
+              "third_party/musashi"
+            ],
+            "commands": [],
+            "commandVariables": {}
+          }
+        },
+        "productionComponents": [
+          "cowgol",
+          "gnu-binutils"
+        ],
+        "referenceComponents": [
+          "musashi-68000"
+        ]
+      },
+      "bbct": {
+        "declaration": {
+          "runtime": "rt/bbct",
+          "assembler": {
+            "name": "64tass",
+            "sources": [],
+            "commands": [
+              "64tass"
+            ],
+            "commandVariables": {}
+          },
+          "executor": {
+            "name": "tubeemu",
+            "sources": [
+              "tools/tubeemu",
+              "third_party/lib6502"
+            ],
+            "commands": [],
+            "commandVariables": {}
+          }
+        },
+        "productionComponents": [
+          "cowgol",
+          "64tass"
+        ],
+        "referenceComponents": [
+          "lib6502"
+        ]
+      },
+      "bbct6502": {
+        "declaration": {
+          "runtime": "rt/bbct",
+          "assembler": {
+            "name": "64tass",
+            "sources": [],
+            "commands": [
+              "64tass"
+            ],
+            "commandVariables": {}
+          },
+          "executor": {
+            "name": "tubeemu",
+            "sources": [
+              "tools/tubeemu",
+              "third_party/lib6502"
+            ],
+            "commands": [],
+            "commandVariables": {}
+          }
+        },
+        "productionComponents": [
+          "cowgol",
+          "64tass"
+        ],
+        "referenceComponents": [
+          "lib6502"
+        ]
+      },
+      "bbctiny": {
+        "declaration": {
+          "runtime": "rt/bbct",
+          "assembler": {
+            "name": "64tass",
+            "sources": [],
+            "commands": [
+              "64tass"
+            ],
+            "commandVariables": {}
+          },
+          "executor": {
+            "name": "tubeemu",
+            "sources": [
+              "tools/tubeemu",
+              "third_party/lib6502"
+            ],
+            "commands": [],
+            "commandVariables": {}
+          }
+        },
+        "productionComponents": [
+          "cowgol",
+          "64tass"
+        ],
+        "referenceComponents": [
+          "lib6502"
+        ]
+      },
+      "bk10dx": {
+        "declaration": {
+          "runtime": "rt/bk10dx",
+          "assembler": {
+            "name": "cowasm-pdp11",
+            "sources": [
+              "src/cowasm"
+            ],
+            "commands": [],
+            "commandVariables": {}
+          },
+          "executor": null
+        },
+        "productionComponents": [
+          "cowgol"
+        ],
+        "referenceComponents": []
+      },
+      "fuzix6303": {
+        "declaration": {
+          "runtime": "rt/fuzix6303",
+          "assembler": {
+            "name": "cowasm-6303",
+            "sources": [
+              "src/cowasm"
+            ],
+            "commands": [],
+            "commandVariables": {}
+          },
+          "executor": {
+            "name": "fuzix6303emu",
+            "sources": [
+              "tools/fuzix6303emu",
+              "third_party/rc2014emu"
+            ],
+            "commands": [],
+            "commandVariables": {}
+          }
+        },
+        "productionComponents": [
+          "cowgol"
+        ],
+        "referenceComponents": [
+          "rc2014emu"
+        ]
+      },
+      "lx386": {
+        "declaration": {
+          "runtime": "rt/lx386",
+          "assembler": {
+            "name": "GNU i386 assembler/linker",
+            "sources": [],
+            "commands": [
+              "i686-linux-gnu-as",
+              "i686-linux-gnu-ld"
+            ],
+            "commandVariables": {}
+          },
+          "executor": {
+            "name": "qemu-i386",
+            "sources": [],
+            "commands": [
+              "qemu-i386"
+            ],
+            "commandVariables": {}
+          }
+        },
+        "productionComponents": [
+          "cowgol",
+          "gnu-binutils"
+        ],
+        "referenceComponents": [
+          "qemu"
+        ]
+      },
+      "lx68k": {
+        "declaration": {
+          "runtime": "rt/lx68k",
+          "assembler": {
+            "name": "GNU m68k assembler/linker",
+            "sources": [],
+            "commands": [
+              "m68k-linux-gnu-as",
+              "m68k-linux-gnu-ld"
+            ],
+            "commandVariables": {}
+          },
+          "executor": {
+            "name": "qemu-m68k",
+            "sources": [],
+            "commands": [
+              "qemu-m68k"
+            ],
+            "commandVariables": {}
+          }
+        },
+        "productionComponents": [
+          "cowgol",
+          "gnu-binutils"
+        ],
+        "referenceComponents": [
+          "qemu"
+        ]
+      },
+      "lxppc": {
+        "declaration": {
+          "runtime": "rt/lxppc",
+          "assembler": {
+            "name": "GNU PowerPC assembler/linker",
+            "sources": [],
+            "commands": [
+              "powerpc-linux-gnu-as",
+              "powerpc-linux-gnu-ld"
+            ],
+            "commandVariables": {}
+          },
+          "executor": {
+            "name": "qemu-ppc",
+            "sources": [],
+            "commands": [
+              "qemu-ppc"
+            ],
+            "commandVariables": {}
+          }
+        },
+        "productionComponents": [
+          "cowgol",
+          "gnu-binutils"
+        ],
+        "referenceComponents": [
+          "qemu"
+        ]
+      },
+      "lxthumb2": {
+        "declaration": {
+          "runtime": "rt/lxthumb2",
+          "assembler": {
+            "name": "GNU ARM assembler/linker",
+            "sources": [],
+            "commands": [
+              "arm-linux-gnueabihf-as",
+              "arm-linux-gnueabihf-ld"
+            ],
+            "commandVariables": {}
+          },
+          "executor": {
+            "name": "qemu-arm",
+            "sources": [],
+            "commands": [
+              "qemu-arm"
+            ],
+            "commandVariables": {}
+          }
+        },
+        "productionComponents": [
+          "cowgol",
+          "gnu-binutils"
+        ],
+        "referenceComponents": [
+          "qemu"
+        ]
+      },
+      "msdos": {
+        "declaration": {
+          "runtime": "rt/msdos",
+          "assembler": {
+            "name": "NASM + djlink",
+            "sources": [
+              "third_party/djlink"
+            ],
+            "commands": [
+              "nasm"
+            ],
+            "commandVariables": {}
+          },
+          "executor": {
+            "name": "emu2",
+            "sources": [
+              "third_party/emu2"
+            ],
+            "commands": [],
+            "commandVariables": {}
+          }
+        },
+        "productionComponents": [
+          "cowgol",
+          "nasm",
+          "djlink"
+        ],
+        "referenceComponents": [
+          "emu2"
+        ]
+      },
+      "ncpm": {
+        "declaration": {
+          "runtime": "rt/cpm",
+          "assembler": {
+            "name": "cowasm8080",
+            "sources": [
+              "src/cowasm"
+            ],
+            "commands": [],
+            "commandVariables": {}
+          },
+          "executor": {
+            "name": "cpmemu",
+            "sources": [
+              "tools/cpmemu",
+              "third_party/z80ex",
+              "src/cowasm"
+            ],
+            "commands": [],
+            "commandVariables": {}
+          }
+        },
+        "productionComponents": [
+          "cowgol"
+        ],
+        "referenceComponents": [
+          "z80ex"
+        ]
+      },
+      "ncpmz": {
+        "declaration": {
+          "runtime": "rt/cpmz",
+          "assembler": {
+            "name": "cowasmz80",
+            "sources": [
+              "src/cowasm"
+            ],
+            "commands": [],
+            "commandVariables": {}
+          },
+          "executor": {
+            "name": "cpmemu",
+            "sources": [
+              "tools/cpmemu",
+              "third_party/z80ex",
+              "src/cowasm"
+            ],
+            "commands": [],
+            "commandVariables": {}
+          }
+        },
+        "productionComponents": [
+          "cowgol"
+        ],
+        "referenceComponents": [
+          "z80ex"
+        ]
+      },
+      "nncgen": {
+        "declaration": {
+          "runtime": "rt/cgen",
+          "assembler": {
+            "name": "C compiler",
+            "sources": [],
+            "commands": [],
+            "commandVariables": {
+              "CC": "gcc"
+            }
+          },
+          "executor": {
+            "name": "native host",
+            "sources": [],
+            "commands": [],
+            "commandVariables": {}
+          }
+        },
+        "productionComponents": [
+          "cowgol",
+          "selected-host-compiler",
+          "host-system-runtime"
+        ],
+        "referenceComponents": []
+      },
+      "unixv7": {
+        "declaration": {
+          "runtime": "rt/unixv7",
+          "assembler": {
+            "name": "cowasm-pdp11",
+            "sources": [
+              "src/cowasm"
+            ],
+            "commands": [],
+            "commandVariables": {}
+          },
+          "executor": {
+            "name": "apout",
+            "sources": [
+              "third_party/apout"
+            ],
+            "commands": [],
+            "commandVariables": {}
+          }
+        },
+        "productionComponents": [
+          "cowgol"
+        ],
+        "referenceComponents": [
+          "apout"
+        ]
+      }
+    },
+    "buildTargets": {
+      "cgen-host": {
+        "selector": {
+          "driver": "scripts/compile.py",
+          "kind": "cgen",
+          "profile": "host",
+          "buildPath": "brickwright/cgen-host"
+        },
+        "productionComponents": [
+          "cowgol",
+          "selected-host-compiler",
+          "host-system-runtime"
+        ],
+        "selection": "explicit artifact target; compiler/runtime choices above are the defaults within that target"
+      },
+      "cgen-console": {
+        "selector": {
+          "driver": "scripts/compile.py",
+          "kind": "cgen",
+          "profile": "embedded-console",
+          "buildPath": "brickwright/cgen-console"
+        },
+        "productionComponents": [
+          "cowgol",
+          "selected-host-compiler",
+          "host-system-runtime"
+        ],
+        "selection": "explicit artifact target; compiler/runtime choices above are the defaults within that target"
+      },
+      "arduino-uno": {
+        "selector": {
+          "driver": "scripts/compile.py",
+          "kind": "avr",
+          "profile": "arduino-uno",
+          "buildPath": "brickwright/arduino-uno"
+        },
+        "productionComponents": [
+          "cowgol",
+          "gcc",
+          "gnu-binutils",
+          "gcc-runtime",
+          "avr-libc"
+        ],
+        "selection": "explicit artifact target; compiler/runtime choices above are the defaults within that target"
+      },
+      "arduino-nano": {
+        "selector": {
+          "driver": "scripts/compile.py",
+          "kind": "avr",
+          "profile": "arduino-nano",
+          "buildPath": "brickwright/arduino-nano"
+        },
+        "productionComponents": [
+          "cowgol",
+          "gcc",
+          "gnu-binutils",
+          "gcc-runtime",
+          "avr-libc"
+        ],
+        "selection": "explicit artifact target; compiler/runtime choices above are the defaults within that target"
+      },
+      "atmega168p": {
+        "selector": {
+          "driver": "scripts/compile.py",
+          "kind": "avr",
+          "profile": "atmega168p",
+          "buildPath": "brickwright/atmega168p"
+        },
+        "productionComponents": [
+          "cowgol",
+          "gcc",
+          "gnu-binutils",
+          "gcc-runtime",
+          "avr-libc"
+        ],
+        "selection": "explicit artifact target; compiler/runtime choices above are the defaults within that target"
+      },
+      "eater6502": {
+        "selector": {
+          "driver": "scripts/compile-eater6502.py",
+          "kind": "eater6502",
+          "profile": null,
+          "buildPath": "brickwright/eater6502"
+        },
+        "productionComponents": [
+          "cowgol",
+          "64tass"
+        ],
+        "selection": "explicit artifact target; compiler/runtime choices above are the defaults within that target"
+      },
+      "riscv32": {
+        "selector": {
+          "driver": "scripts/compile-riscv.py",
+          "kind": "riscv32",
+          "profile": "console",
+          "buildPath": "brickwright/riscv32"
+        },
+        "productionComponents": [
+          "cowgol",
+          "gcc",
+          "gnu-binutils",
+          "gcc-runtime"
+        ],
+        "selection": "explicit artifact target; compiler/runtime choices above are the defaults within that target"
+      },
+      "wasm32-wasi": {
+        "selector": {
+          "driver": "scripts/compile-wasm.py",
+          "kind": "wasm",
+          "profile": "wasi",
+          "buildPath": "brickwright/wasm32-wasi"
+        },
+        "productionComponents": [
+          "cowgol",
+          "emscripten"
+        ],
+        "selection": "explicit artifact target; compiler/runtime choices above are the defaults within that target"
+      },
+      "wasm32-brickwright": {
+        "selector": {
+          "driver": "scripts/compile-wasm.py",
+          "kind": "wasm",
+          "profile": "brickwright",
+          "buildPath": "brickwright/wasm32-brickwright"
+        },
+        "productionComponents": [
+          "cowgol",
+          "emscripten"
+        ],
+        "selection": "explicit artifact target; compiler/runtime choices above are the defaults within that target"
+      },
+      "wasm-tools": {
+        "selector": {
+          "driver": "scripts/build-wasm-tools.py",
+          "kind": "wasm-tools",
+          "profile": "cgen-compiler",
+          "buildPath": "brickwright/wasm-tools"
+        },
+        "productionComponents": [
+          "cowgol",
+          "emscripten"
+        ],
+        "selection": "explicit artifact target; compiler/runtime choices above are the defaults within that target"
+      },
+      "arduino-mega": {
+        "selector": {
+          "driver": "scripts/compile.py",
+          "kind": "avr",
+          "profile": "arduino-mega",
+          "buildPath": "brickwright/arduino-mega"
+        },
+        "productionComponents": [
+          "cowgol",
+          "gcc",
+          "gnu-binutils",
+          "gcc-runtime",
+          "avr-libc"
+        ],
+        "selection": "explicit artifact target; compiler/runtime choices above are the defaults within that target"
+      },
+      "cpm8080": {
+        "selector": {
+          "driver": "scripts/compile-retro.py",
+          "kind": "retro",
+          "profile": "cpm8080",
+          "buildPath": "brickwright/cpm8080"
+        },
+        "productionComponents": [
+          "cowgol"
+        ],
+        "selection": "explicit artifact target; compiler/runtime choices above are the defaults within that target"
+      },
+      "cpmz80": {
+        "selector": {
+          "driver": "scripts/compile-retro.py",
+          "kind": "retro",
+          "profile": "cpmz80",
+          "buildPath": "brickwright/cpmz80"
+        },
+        "productionComponents": [
+          "cowgol"
+        ],
+        "selection": "explicit artifact target; compiler/runtime choices above are the defaults within that target"
+      },
+      "msdos": {
+        "selector": {
+          "driver": "scripts/compile-retro.py",
+          "kind": "retro",
+          "profile": "msdos",
+          "buildPath": "brickwright/msdos"
+        },
+        "productionComponents": [
+          "cowgol",
+          "nasm",
+          "djlink"
+        ],
+        "selection": "explicit artifact target; compiler/runtime choices above are the defaults within that target"
+      },
+      "rp2040-sram": {
+        "selector": {
+          "driver": "scripts/compile-rp2040.py",
+          "kind": "rp2040",
+          "profile": "sram-console",
+          "buildPath": "brickwright/rp2040-sram"
+        },
+        "productionComponents": [
+          "cowgol",
+          "gcc",
+          "gnu-binutils",
+          "gcc-runtime"
+        ],
+        "selection": "explicit artifact target; compiler/runtime choices above are the defaults within that target"
+      },
+      "microbit-v2": {
+        "selector": {
+          "driver": "scripts/compile-embedded.py",
+          "kind": "embedded",
+          "profile": "microbit-v2",
+          "buildPath": "brickwright/microbit-v2"
+        },
+        "productionComponents": [
+          "cowgol",
+          "gcc",
+          "gnu-binutils",
+          "arduino-nrf5",
+          "sdk-other"
+        ],
+        "selection": "explicit artifact target; compiler/runtime choices above are the defaults within that target"
+      },
+      "esp8266": {
+        "selector": {
+          "driver": "scripts/compile-embedded.py",
+          "kind": "embedded",
+          "profile": "esp8266",
+          "buildPath": "brickwright/esp8266"
+        },
+        "productionComponents": [
+          "cowgol",
+          "gcc",
+          "gnu-binutils",
+          "arduino-esp8266",
+          "sdk-other"
+        ],
+        "selection": "explicit artifact target; compiler/runtime choices above are the defaults within that target"
+      },
+      "stm32": {
+        "selector": {
+          "driver": "scripts/compile-embedded.py",
+          "kind": "embedded",
+          "profile": "stm32",
+          "buildPath": "brickwright/stm32"
+        },
+        "productionComponents": [
+          "cowgol",
+          "gcc",
+          "gnu-binutils",
+          "arduino-stm32",
+          "sdk-other"
+        ],
+        "selection": "explicit artifact target; compiler/runtime choices above are the defaults within that target"
+      },
+      "pybadge": {
+        "selector": {
+          "driver": "scripts/compile-embedded.py",
+          "kind": "embedded",
+          "profile": "pybadge",
+          "buildPath": "brickwright/pybadge"
+        },
+        "productionComponents": [
+          "cowgol",
+          "gcc",
+          "gnu-binutils",
+          "arduino-samd",
+          "sdk-other"
+        ],
+        "selection": "explicit artifact target; compiler/runtime choices above are the defaults within that target"
+      },
+      "esp32": {
+        "selector": {
+          "driver": "scripts/compile-embedded.py",
+          "kind": "embedded",
+          "profile": "esp32",
+          "buildPath": "brickwright/esp32"
+        },
+        "productionComponents": [
+          "cowgol",
+          "gcc",
+          "gnu-binutils",
+          "arduino-esp32",
+          "sdk-other"
+        ],
+        "selection": "explicit artifact target; compiler/runtime choices above are the defaults within that target"
+      },
+      "esp32-c3": {
+        "selector": {
+          "driver": "scripts/compile-embedded.py",
+          "kind": "embedded",
+          "profile": "esp32-c3",
+          "buildPath": "brickwright/esp32-c3"
+        },
+        "productionComponents": [
+          "cowgol",
+          "gcc",
+          "gnu-binutils",
+          "arduino-esp32",
+          "sdk-other"
+        ],
+        "selection": "explicit artifact target; compiler/runtime choices above are the defaults within that target"
+      },
+      "esp32-s3": {
+        "selector": {
+          "driver": "scripts/compile-embedded.py",
+          "kind": "embedded",
+          "profile": "esp32-s3",
+          "buildPath": "brickwright/esp32-s3"
+        },
+        "productionComponents": [
+          "cowgol",
+          "gcc",
+          "gnu-binutils",
+          "arduino-esp32",
+          "sdk-other"
+        ],
+        "selection": "explicit artifact target; compiler/runtime choices above are the defaults within that target"
+      },
+      "stc89c52rc": {
+        "selector": {
+          "driver": "scripts/compile-8051.py",
+          "kind": "8051",
+          "profile": "stc89c52rc",
+          "buildPath": "brickwright/stc89c52rc"
+        },
+        "productionComponents": [
+          "cowgol",
+          "sdcc-suite",
+          "sdcc-runtime"
+        ],
+        "selection": "explicit artifact target; compiler/runtime choices above are the defaults within that target"
+      }
+    },
+    "driverProfiles": {
+      "host": {
+        "productionComponents": [
+          "cowgol",
+          "selected-host-compiler",
+          "host-system-runtime"
+        ]
+      },
+      "embedded-console": {
+        "productionComponents": [
+          "cowgol",
+          "selected-host-compiler",
+          "host-system-runtime"
+        ]
+      },
+      "arduino-uno": {
+        "productionComponents": [
+          "cowgol",
+          "gcc",
+          "gnu-binutils",
+          "gcc-runtime",
+          "avr-libc"
+        ]
+      },
+      "arduino-nano": {
+        "productionComponents": [
+          "cowgol",
+          "gcc",
+          "gnu-binutils",
+          "gcc-runtime",
+          "avr-libc"
+        ]
+      },
+      "atmega168p": {
+        "productionComponents": [
+          "cowgol",
+          "gcc",
+          "gnu-binutils",
+          "gcc-runtime",
+          "avr-libc"
+        ]
+      },
+      "arduino-mega": {
+        "productionComponents": [
+          "cowgol",
+          "gcc",
+          "gnu-binutils",
+          "gcc-runtime",
+          "avr-libc"
+        ]
+      }
+    },
+    "sdkBoards": {
+      "esp32": {
+        "selector": {
+          "framework": "arduino",
+          "platform": "espressif32@6.12.0",
+          "board": "esp32dev",
+          "mcu": "esp32"
+        },
+        "linkedCoreComponent": "arduino-esp32",
+        "selection": "explicit SDK board route; current framework remains LGPL"
+      },
+      "esp32-c3": {
+        "selector": {
+          "framework": "arduino",
+          "platform": "espressif32@6.12.0",
+          "board": "esp32-c3-devkitm-1",
+          "mcu": "esp32c3"
+        },
+        "linkedCoreComponent": "arduino-esp32",
+        "selection": "explicit SDK board route; current framework remains LGPL"
+      },
+      "esp32-s3": {
+        "selector": {
+          "framework": "arduino",
+          "platform": "espressif32@6.12.0",
+          "board": "esp32-s3-devkitc-1",
+          "mcu": "esp32s3"
+        },
+        "linkedCoreComponent": "arduino-esp32",
+        "selection": "explicit SDK board route; current framework remains LGPL"
+      },
+      "esp8266": {
+        "selector": {
+          "framework": "arduino",
+          "platform": "espressif8266@4.2.1",
+          "board": "nodemcuv2",
+          "mcu": "esp8266"
+        },
+        "linkedCoreComponent": "arduino-esp8266",
+        "selection": "explicit SDK board route; current framework remains LGPL"
+      },
+      "microbit-v2": {
+        "selector": {
+          "framework": "arduino",
+          "platform": "nordicnrf52@10.9.0",
+          "board": "bbcmicrobit_v2",
+          "mcu": "nrf52833"
+        },
+        "linkedCoreComponent": "arduino-nrf5",
+        "selection": "explicit SDK board route; current framework remains LGPL"
+      },
+      "pybadge": {
+        "selector": {
+          "framework": "arduino",
+          "platform": "atmelsam@8.3.0",
+          "board": "adafruit_pybadge_m4",
+          "mcu": "samd51j19a"
+        },
+        "linkedCoreComponent": "arduino-samd",
+        "selection": "explicit SDK board route; current framework remains LGPL"
+      },
+      "stm32": {
+        "selector": {
+          "framework": "arduino",
+          "platform": "ststm32@19.5.0",
+          "board": "bluepill_f103c8",
+          "mcu": "stm32f103c8t6"
+        },
+        "linkedCoreComponent": "arduino-stm32",
+        "selection": "explicit SDK board route; current framework remains LGPL"
+      }
+    }
+  },
+  "packages": {
+    "cpm-compiler": {
+      "builder": "scripts/build-cpm-wasm-tools.py",
+      "productionComponents": [
+        "cowgol",
+        "brickwright-adaptation",
+        "emscripten",
+        "zmac",
+        "bison-skeleton"
+      ],
+      "baselineTools": [
+        "cowfe-16bit",
+        "cowbe-z80",
+        "cowbe-8080",
+        "cowlink-ncpmz",
+        "cowlink-ncpm",
+        "cowasm-8080",
+        "cowasm-z80",
+        "zmac"
+      ],
+      "baselineStatus": "owned assembler defaults but retained zmac included in normal package; removal under implementation",
+      "externalExecutionComponents": [
+        "bw-board",
+        "cpm-os"
+      ]
+    },
+    "cpm-reference-emulator": {
+      "builder": "scripts/build-cpmemu-wasm.py",
+      "referenceComponents": [
+        "cowgol",
+        "z80ex",
+        "emscripten"
+      ],
+      "status": "explicit GPL reference package, not production machine"
+    },
+    "general-compiler-wasm": {
+      "builder": "scripts/build-wasm-tools.py",
+      "productionComponents": [
+        "cowgol",
+        "emscripten"
+      ],
+      "status": "C-output compiler package; final native/application toolchain remains separate"
+    }
+  },
+  "buildInfrastructure": {
+    "components": [
+      "selected-host-compiler",
+      "gnu-make",
+      "gpp",
+      "flex",
+      "lemon"
+    ],
+    "scope": "Host original-source generation/build tools; not included in shipped compiler payloads. Normal build is not claimed free of all GPL host utilities.",
+    "sources": [
+      "Makefile",
+      "build/ab.mk",
+      "tools/newgen/build.py",
+      "build/gpp.py"
+    ]
+  },
+  "optionalOracles": {
+    "components": [
+      "djlink",
+      "zmac",
+      "z80ex",
+      "emu2",
+      "rc2014emu",
+      "qemu",
+      "sjasmplus",
+      "uz80as",
+      "historical-amiga-layout",
+      "softfloat-2b",
+      "musashi-pmmu"
+    ]
+  },
+  "licenseEvidenceFiles": [
+    {
+      "path": "COPYING",
+      "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+    },
+    {
+      "path": "rt/cpm-wasm/COPYING.brickwright",
+      "sha256": "35f59742bfd31757a93484a451a1a6594f33b5bbd159024710023ed80e75c77e"
+    },
+    {
+      "path": "third_party/djlink/copying",
+      "sha256": "b15f41248f0957edfd2d91202ee810a6ef2d92c0256d330585d806677306a706"
+    },
+    {
+      "path": "third_party/djlink/copying.dj",
+      "sha256": "8480b986f44809ecdf43c682079d5c278be49000a73151570ca9e39a5ede045b"
+    },
+    {
+      "path": "third_party/z80ex/COPYING",
+      "sha256": "32b1062f7da84967e7019d01ab805935caa7ab7321a7ced0e30ebe75e5df1670"
+    },
+    {
+      "path": "third_party/z80ex/z80ex.c",
+      "sha256": "2e85cd907ccc9d74bbb6a56a4fd69266056943b263ab6a3cc44ba6b2f9f560ef"
+    },
+    {
+      "path": "third_party/emu2/LICENSE",
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+    },
+    {
+      "path": "third_party/rc2014emu/UPSTREAM.md",
+      "sha256": "738afc3291eba4b068d15bc508f324214df0c41fa861fb60bf1c93d45ab0a50a"
+    },
+    {
+      "path": "third_party/zmac/NOTICE.zmac",
+      "sha256": "fe80135ae50786dfc0ede9f98588e7d4c70ac294dac3fa4c90712c7933ed0e71"
+    },
+    {
+      "path": "third_party/zmac/COPYING.bison",
+      "sha256": "d9d0d1270a8c018dab0c2f5085a57727d70442805519bf57cb738c1559e47746"
+    },
+    {
+      "path": "third_party/zmac/COPYING.cc0",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "path": "third_party/zmac/COPYING.publicdomain",
+      "sha256": "cca74d13baef37e94533c23dbd973f41f5ca52e6b422fc1f7ede7a7012d098ad"
+    },
+    {
+      "path": "third_party/lemon/LICENSE.md",
+      "sha256": "9c6479123f32a1ed50d9a0af203dfe8972e65035b0cdeef436b5f8d0924517fe"
+    },
+    {
+      "path": "third_party/lib6502/COPYING.lib6502",
+      "sha256": "cd247e7d1bda98970b7d9aa22d44d032baff135409792cc11cc9a2bfeedffc54"
+    },
+    {
+      "path": "third_party/apout/COPYRIGHT",
+      "sha256": "faa64345e383906f3c3df4e7131414b815a1ed290f5ed7597ce7a9d17631487b"
+    },
+    {
+      "path": "third_party/musashi/readme.txt",
+      "sha256": "e777e9d5e36069676fa37daae6bb32a3e6ecb069d8f41a48fb9adcc06a0c5998"
+    },
+    {
+      "path": "third_party/musashi/softfloat/README.txt",
+      "sha256": "c71e555b87858bcbd6629ca2a1b181babaf8fe129172c15489a9eeeb56a6dc1f"
+    },
+    {
+      "path": "third_party/musashi/m68kmmu.h",
+      "sha256": "9ad4387f697419a77e61d056f3a6c7d309e505776dc6151018057ae2404b84ee"
+    },
+    {
+      "path": "rt/embedded/THIRD_PARTY.md",
+      "sha256": "b2a991b4b73eb0ed7f473969b87f48d1c3d74c0a48db710c6bf4fdd9a590a011"
+    }
+  ],
+  "knownLimits": [
+    "Inventory baseline includes DJLINK in DOS production; update provider mapping only after its replacement is qualified and integrated.",
+    "Native default aggregate at audit baseline is full, exporting references and auto-selecting available GNU/64tass targets; production/default boundary work remains separate.",
+    "Seven explicitly selected SDK firmware routes still link LGPL Arduino cores; none is silently relabelled permissive.",
+    "GNU/SDCC/64tass final-stage tools remain external; optional-route allowance does not prove a permissive replacement exists.",
+    "Runtime exceptions, system libc, SDK objects and ROM grants are separate from compiler/tool licences.",
+    "sourceInputs metadata is not the prepared-source archive; inspect actual sources.tar.gz members and linked payloads.",
+    "Historical reports and reference archives retain their original producing licences and identities; they are not current production packages."
+  ],
+  "plannedIncrements": [
+    {
+      "id": "production-default-boundary",
+      "status": "implementation in progress",
+      "intent": "Normal aggregate excludes reference tools and implicit GPL-only target selection; explicit full/check/legacy routes retain tests."
+    },
+    {
+      "id": "X01-owned-msdos",
+      "status": "implementation in progress",
+      "intent": "NASM plus owned validated MZ image driver; explicit DJLINK reference retained."
+    },
+    {
+      "id": "cpm-owned-only-default",
+      "status": "implementation in progress",
+      "intent": "Normal portable compiler package omits zmac/Bison parser; reference provider requires explicit opt-in."
+    }
+  ],
+  "externalLicenseLookupDate": "2026-12-02"
+}
