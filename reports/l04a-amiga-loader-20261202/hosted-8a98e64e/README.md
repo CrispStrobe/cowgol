@@ -91,9 +91,12 @@ This controlled partial replay does not establish the full hosted gate.
 
 ## Integration boundary
 
-Implementation #46 still requires a fresh retarget to `main` and an unchanged
-prospective tree after the qualified prerequisite #45. Evidence #47 retains
-its own routine checks and integration gate. No implementation source, PR
-head or remote ref was changed by this audit. The linker-script provenance
+At this audit's pre-integration cutoff, implementation #46 still required a
+fresh retarget to `main` and an unchanged prospective tree after qualified
+prerequisite #45. It subsequently integrated at `cd3a20ce`; the
+[separate integration receipt](../integration-20261202/README.md) preserves
+the unchanged tree and publication mapping without altering this archive.
+Evidence #47 retains its own routine checks and integration gate. No
+implementation source was changed by this audit. The linker-script provenance
 and replacement, full L03/FPU disposition, D03 distribution, application
 adoption and physical-device qualification remain separate work.

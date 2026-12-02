@@ -1,0 +1,159 @@
+{
+  "status": "qualified-implementation-integrated",
+  "objects": {
+    "previousMain": {
+      "commit": "e39beb6e596013fde3f0f0cf7f8fc8ce2d9267cb",
+      "tree": "ee6fec74d8d19dfdc1c33874e35041820b2f37e6",
+      "parents": [
+        "64bd82ae8156ea3c63979fe0939800cb17a6609b",
+        "ea63ea6595aecd11225546c9197c987ac2980955"
+      ],
+      "rawObject": "e39beb6e596013fde3f0f0cf7f8fc8ce2d9267cb.commit",
+      "size": 1249,
+      "sha256": "fb36f9cccc447c8f702b7c9da9574a454428f615b28a98163c0e23c573e592cc"
+    },
+    "pr45Candidate": {
+      "commit": "018e9ed38f1aa138e7ebe1fb5c25184b2c17267b",
+      "tree": "973a5a1e6295db3528698a5c9f30ef81c8f81b7e",
+      "parents": [
+        "d03f99c3a6204344022627eebf3fd7f5717b863f",
+        "e39beb6e596013fde3f0f0cf7f8fc8ce2d9267cb"
+      ],
+      "rawObject": "018e9ed38f1aa138e7ebe1fb5c25184b2c17267b.commit",
+      "size": 394,
+      "sha256": "82a5eb39193e767ada5994f5336ae468dedf788279ca379dd78388b74960b426"
+    },
+    "pr45HostedCheckout": {
+      "commit": "fe83858f84ef20145fda4b444678af781c218fae",
+      "tree": "973a5a1e6295db3528698a5c9f30ef81c8f81b7e",
+      "parents": [
+        "e39beb6e596013fde3f0f0cf7f8fc8ce2d9267cb",
+        "018e9ed38f1aa138e7ebe1fb5c25184b2c17267b"
+      ],
+      "rawObject": "fe83858f84ef20145fda4b444678af781c218fae.commit",
+      "size": 1201,
+      "sha256": "50f84e291230fbce721d5ebda8c777d2a7077fb1428fd753a2b28d716e7282f3"
+    },
+    "pr45Integration": {
+      "commit": "41eb464c27cd290a2029b9210d8b067a2032f5ec",
+      "tree": "973a5a1e6295db3528698a5c9f30ef81c8f81b7e",
+      "parents": [
+        "e39beb6e596013fde3f0f0cf7f8fc8ce2d9267cb",
+        "018e9ed38f1aa138e7ebe1fb5c25184b2c17267b"
+      ],
+      "rawObject": "41eb464c27cd290a2029b9210d8b067a2032f5ec.commit",
+      "size": 1261,
+      "sha256": "74b051ac96ebf5c337edb2fccd35bbb62686637945c774f4c668cba9b2918bd4"
+    },
+    "pr46Candidate": {
+      "commit": "8a98e64e58fdae96ddbff1c834b8fdd245660a4f",
+      "tree": "8862edc62c00b05702ef0f9fb2a0e46b50efdb53",
+      "parents": [
+        "37a9e1a61c74d205c2033333fcc00a7424808e7d",
+        "018e9ed38f1aa138e7ebe1fb5c25184b2c17267b"
+      ],
+      "rawObject": "8a98e64e58fdae96ddbff1c834b8fdd245660a4f.commit",
+      "size": 381,
+      "sha256": "0844c66d5c5d03fbd9460ba16815017b446a9b1552d1003008297861ad974e58"
+    },
+    "pr46HostedCheckout": {
+      "commit": "62b5167880f852211c95ec6120784617228a7c66",
+      "tree": "8862edc62c00b05702ef0f9fb2a0e46b50efdb53",
+      "parents": [
+        "018e9ed38f1aa138e7ebe1fb5c25184b2c17267b",
+        "8a98e64e58fdae96ddbff1c834b8fdd245660a4f"
+      ],
+      "rawObject": "62b5167880f852211c95ec6120784617228a7c66.commit",
+      "size": 1201,
+      "sha256": "43a21b3e479dd74a96fa290155cd6f2d941220f2faf912eb966f6aa131b4d971"
+    },
+    "pr46Integration": {
+      "commit": "cd3a20cebc4872c85c71d78d320f0c012e2d08e0",
+      "tree": "8862edc62c00b05702ef0f9fb2a0e46b50efdb53",
+      "parents": [
+        "41eb464c27cd290a2029b9210d8b067a2032f5ec",
+        "8a98e64e58fdae96ddbff1c834b8fdd245660a4f"
+      ],
+      "rawObject": "cd3a20cebc4872c85c71d78d320f0c012e2d08e0.commit",
+      "size": 1249,
+      "sha256": "e1bed831a4355a734b29d9216d14d8dc467b533d75369bfd626297180fd1e7fd"
+    },
+    "localArchivePublicationCandidate": {
+      "commit": "9dcb522af0a25771831382a1cda805c68d87f9f5",
+      "tree": "6a58a39741cd7c46f6b2f40e433f60a5b15ef03c",
+      "parents": [
+        "bcf33fb2cd488eb657d0d9f0fc446c84d741e558"
+      ],
+      "rawObject": "9dcb522af0a25771831382a1cda805c68d87f9f5.commit",
+      "size": 259,
+      "sha256": "80babfe8e0efef1a2d2898a2dec78afe531af2bbfbe9faeed2ecbaa152608ffe"
+    },
+    "remoteArchivePublication": {
+      "commit": "b1d4c7624f790e70f9ce180502e595b500938e7d",
+      "tree": "6a58a39741cd7c46f6b2f40e433f60a5b15ef03c",
+      "parents": [
+        "bddc77a66ce1e4c68b3e01bc7e089b2a1abb5c9f"
+      ],
+      "rawObject": "b1d4c7624f790e70f9ce180502e595b500938e7d.commit",
+      "size": 332,
+      "sha256": "64c4f1d50d605617eba9bc7a36cb40731a5e9e5d1123a9683f847d6f82f8ff36"
+    },
+    "localEvidenceReconciliation": {
+      "commit": "ccf904637c5a3bb13e00bf97c628d3e88ccf9bd6",
+      "tree": "6a58a39741cd7c46f6b2f40e433f60a5b15ef03c",
+      "parents": [
+        "b1d4c7624f790e70f9ce180502e595b500938e7d",
+        "cd3a20cebc4872c85c71d78d320f0c012e2d08e0"
+      ],
+      "rawObject": "ccf904637c5a3bb13e00bf97c628d3e88ccf9bd6.commit",
+      "size": 312,
+      "sha256": "df13c0d148320ae4fca3ff4776e28b075489d83011e3227fbc04e5465a776515"
+    }
+  },
+  "archivePublication": {
+    "remoteCommit": "b1d4c7624f790e70f9ce180502e595b500938e7d",
+    "localCandidateCommit": "9dcb522af0a25771831382a1cda805c68d87f9f5",
+    "identicalTree": "6a58a39741cd7c46f6b2f40e433f60a5b15ef03c",
+    "archiveSize": 7340528,
+    "archiveSha256": "d892f719a756f96fde6791799d22fd27b40063fd1440685affe36da35a5306b6",
+    "parts": 8,
+    "partSizeLimit": 1048576,
+    "indexedFiles": 3229,
+    "archivePreservedWithoutModification": true
+  },
+  "pr45Gate": {
+    "actualJobsPassed": [
+      143336471969,
+      143336473777
+    ],
+    "verification": "../hosted-8a98e64e/pr45-routine-verification.json"
+  },
+  "pr46Gate": {
+    "actualJobsPassed": [
+      143336982529,
+      143336983433,
+      143336983548,
+      143336983819,
+      143336984236,
+      143336984930
+    ],
+    "originalArchivesVerified": 5,
+    "verification": "../hosted-8a98e64e/verification-result.json"
+  },
+  "evidencePR47": {
+    "publishedArchiveCheckpoint": "b1d4c7624f790e70f9ce180502e595b500938e7d",
+    "qualifiedMain": "cd3a20cebc4872c85c71d78d320f0c012e2d08e0",
+    "localReconciliation": "ccf904637c5a3bb13e00bf97c628d3e88ccf9bd6",
+    "status": "final-evidence-candidate-needs-own-routine-gate",
+    "requiredActualJobs": [
+      "build-linux",
+      "cgen-host"
+    ],
+    "remainingSteps": [
+      "Publish final evidence candidate preserving qualified main history",
+      "Retarget #47 to main and verify unchanged prospective tree",
+      "Require both actual routine jobs before evidence integration"
+    ]
+  },
+  "scope": "Exact source/hosted/integration identities and archive publication mapping. No new producer, emulator execution, portable package or hardware qualification is created by this evidence update."
+}
