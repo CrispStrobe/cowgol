@@ -1,5 +1,33 @@
 # Cowgol development plan
 
+## Native build boundary continuation — 2 December 2026
+
+The [128-branch reconciliation](reports/native-build-boundaries-20261202/remote-start.json)
+read current main `9f59ac80`, default master `49974bcf` and PR #51
+`208c85ba` before changes. PR #49 is already merged. The three earlier #51
+hosted failures are repaired by `30dc1f7f`; this continuation preserves those
+repairs and does not recreate the owned generator or native build driver.
+
+The separate `work/native-build-boundaries-20261202` continuation repairs
+three reproduced defects: response files hidden in compiler option values
+could overwrite unrelated files; accepted `-x c` leaked into runtime archive
+handling; and changing an explicitly selected compiler's bytes could reuse a
+stale successful build. Saved checkpoints are `2a5d4176`, `5f8bee46` and
+`3ab11ff1`. The clean implementation tree is `6cefa2df`; its final source-bound
+qualification is recorded in the [continuation report](reports/native-build-boundaries-20261202/README.md).
+
+Three previously separate evidence branches are now preserved through normal
+merges: native-host evidence `7aad8e4b` at `72db2629`, production qualification
+`0af265b0` at `2ab6619a`, and the earlier integration/failure audit `7c7a8b25`
+at `c2cb14f4`. Their original producers, failed attempts and queue snapshots
+remain historical. The sections below retain their earlier observation times.
+
+PR #51 and this continuation retain their own hosted gates. Do not merge into
+the temporary prerequisite branch: after #51 integrates, reconcile main and
+verify the resulting tested tree before retargeting. The host-tool transitive
+runtime closure, other hosts, SDK attribution and broader package disposition
+remain open; package-wide policy satisfaction remains false.
+
 ## Direct native host continuation — 2 December 2026
 
 Reconciled the live 126-head inventory before editing. Production-policy

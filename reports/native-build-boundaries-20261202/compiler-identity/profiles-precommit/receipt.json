@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "5f8bee46495a3521ed25f418546f2617650cb859",
+  "sourceDirty": true,
+  "omittedInputs": [
+    "third_party/amigacpm",
+    "third_party/apout",
+    "third_party/djlink",
+    "third_party/emu2",
+    "third_party/lib6502",
+    "third_party/musashi",
+    "third_party/rc2014emu",
+    "third_party/z80ex",
+    "third_party/zmac",
+    "tools/amigacpmemu",
+    "tools/ataritosemu",
+    "tools/cpmemu",
+    "tools/fuzix6303emu",
+    "tools/lx68kemu",
+    "tools/obpemu",
+    "tools/tubeemu",
+    "Makefile",
+    "build/ab.mk"
+  ],
+  "forbiddenCommands": [
+    "make",
+    "gmake",
+    "gcc",
+    "g++",
+    "cc",
+    "c++",
+    "ar",
+    "as",
+    "ld",
+    "ld.bfd",
+    "gpp",
+    "chronic",
+    "flex",
+    "m4",
+    "git",
+    "cp",
+    "mkdir",
+    "rm",
+    "touch",
+    "cmp",
+    "find",
+    "ls",
+    "sha256sum",
+    "md5sum",
+    "sed",
+    "awk",
+    "grep",
+    "sort",
+    "uname"
+  ],
+  "optionalCrossToolWitnesses": [
+    "64tass",
+    "m68k-atari-mint-as",
+    "m68k-atari-mint-ld",
+    "i686-linux-gnu-as",
+    "i686-linux-gnu-ld",
+    "arm-linux-gnueabihf-as",
+    "arm-linux-gnueabihf-ld",
+    "m68k-linux-gnu-as",
+    "m68k-linux-gnu-ld",
+    "powerpc-linux-gnu-as",
+    "powerpc-linux-gnu-ld"
+  ],
+  "checks": {
+    "profile_selection_and_invalid_requests": {
+      "passed": true,
+      "sourceInventory": "source-inputs.json",
+      "sourceInventorySha256": "824a99d0d598fc89deae3dc28fcf36c451983574d8d08e3f90d17e32a1623274",
+      "sourceFileCount": 690,
+      "commands": [
+        {
+          "label": "profile-default",
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "scripts/build-native.py",
+            "-j",
+            "2",
+            "--generate-only"
+          ],
+          "status": 0,
+          "expectedFailure": false
+        },
+        {
+          "label": "profile-core",
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "scripts/build-native.py",
+            "-j",
+            "2",
+            "--generate-only",
+            "core"
+          ],
+          "status": 0,
+          "expectedFailure": false
+        },
+        {
+          "label": "profile-bootstrap",
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "scripts/build-native.py",
+            "-j",
+            "2",
+            "--generate-only",
+            "bootstrap-candidates"
+          ],
+          "status": 0,
+          "expectedFailure": false
+        },
+        {
+          "label": "profile-package",
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "scripts/build-native.py",
+            "-j",
+            "2",
+            "--generate-only",
+            "cpm-package-inputs"
+          ],
+          "status": 0,
+          "expectedFailure": false
+        },
+        {
+          "label": "profile-selected",
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "scripts/build-native.py",
+            "-j",
+            "2",
+            "--generate-only",
+            "target/ncpm",
+            "target/msdos"
+          ],
+          "status": 0,
+          "expectedFailure": false
+        },
+        {
+          "label": "profile-mixed-selected",
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "scripts/build-native.py",
+            "-j",
+            "2",
+            "--generate-only",
+            "target/ncpm",
+            "check/nncgen"
+          ],
+          "status": 0,
+          "expectedFailure": false
+        },
+        {
+          "label": "reject-mixed-core",
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "scripts/build-native.py",
+            "-j",
+            "2",
+            "--generate-only",
+            "core",
+            "target/ncpm"
+          ],
+          "status": 1,
+          "expectedFailure": true
+        },
+        {
+          "label": "reject-mixed-package",
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "scripts/build-native.py",
+            "-j",
+            "2",
+            "--generate-only",
+            "cpm-package-inputs",
+            "all"
+          ],
+          "status": 1,
+          "expectedFailure": true
+        },
+        {
+          "label": "reject-unknown",
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "scripts/build-native.py",
+            "-j",
+            "2",
+            "--generate-only",
+            "target/not-a-target"
+          ],
+          "status": 1,
+          "expectedFailure": true
+        },
+        {
+          "label": "reject-no-executor",
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "scripts/build-native.py",
+            "-j",
+            "2",
+            "--generate-only",
+            "check/bk10dx"
+          ],
+          "status": 1,
+          "expectedFailure": true
+        },
+        {
+          "label": "reject-missing-executor",
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "scripts/build-native.py",
+            "-j",
+            "2",
+            "--generate-only",
+            "check/ncpm"
+          ],
+          "status": 1,
+          "expectedFailure": true
+        },
+        {
+          "label": "custom-object-directory",
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "scripts/build-native.py",
+            "-j",
+            "2",
+            "--generate-only",
+            "--objdir",
+            ".custom-objects",
+            "core",
+            "CFLAGS=-O1"
+          ],
+          "status": 0,
+          "expectedFailure": false
+        }
+      ],
+      "generateOnlyProfiles": 6,
+      "rejectedRequests": 5,
+      "alternateObjectDirectory": true,
+      "explicitBuildVariable": true
+    }
+  }
+}

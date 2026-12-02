@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "scope": "Files in this host-driver evidence directory except the manifest itself. Hashes establish content integrity, not origin signatures.",
+  "files": [
+    {
+      "path": "clean-final-tests.log",
+      "size": 3333,
+      "sha256": "352c112d740d9ff02e5b0f24a457aee4729799a7af484002c2d49f1af5841701"
+    },
+    {
+      "path": "language-baseline/result.json",
+      "size": 602,
+      "sha256": "b0b885496fe4e6d93e285d294b7828ed9b1bd759562e2a6672470e8bf3b08e46"
+    },
+    {
+      "path": "language-baseline/stderr.log.gz",
+      "size": 2007,
+      "sha256": "dfe1b4ac9d5f7f0d6768d7d04e183f52cf1d8e31ecb24fc5eb04decf98e48b9d"
+    },
+    {
+      "path": "language-fix-tests.log",
+      "size": 3333,
+      "sha256": "8a311adb409267304529da4108add29faee320a746fed5f60f3d7eb11cd5add5"
+    },
+    {
+      "path": "language-repaired/llvm-readobj.log",
+      "size": 2237,
+      "sha256": "15f5cd9b3bf0cd052e557e15b40c6520dad1f063879f26d26934dff94bb10d53"
+    },
+    {
+      "path": "language-repaired/result.json",
+      "size": 663,
+      "sha256": "c288c3982a02cbedc3c8ff67d1a8dc206279a1c8be33bd1fd89dc0c8ad346bf9"
+    },
+    {
+      "path": "metadata.json",
+      "size": 5954,
+      "sha256": "f33e6ca4ebf30943804de270656974c52d4d936114a714b76190987fc27b65ea"
+    },
+    {
+      "path": "response-fix-tests.log",
+      "size": 3161,
+      "sha256": "ea11cdefe06e2c7ee4e0b1bb4f024ca5e7096b547e83af0098f96f8ab2b60048"
+    },
+    {
+      "path": "response-reproduction.json",
+      "size": 1844,
+      "sha256": "6d476a9e3208483f531b208e8cf0c6b7143e1bb9df29ba120f5f4b7d4c5e0332"
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "scope": "Bounded host C driver argument and publication regressions on Linux x86_64; no hosted or other-host qualification is asserted by this directory.",
+  "commits": {
+    "baseline": "208c85ba40a662aa1f92780b233797628660d371",
+    "responseFix": "2a5d4176f8645902a9f167c28e62e9ad1e60c5d9",
+    "languageFix": "5f8bee46495a3521ed25f418546f2617650cb859",
+    "cleanFinalImplementation": "3ab11ff106fb9573a7bca72d4ead7e6c59db9246"
+  },
+  "sourceFiles": {
+    "baseline": {
+      "scripts/host-cc.py": {
+        "sha256": "6546d886406d9dcaa4ceb62ff9c708275ba230ea468af587fc99ac7e0c364ee3",
+        "size": 15651
+      },
+      "tests/test_host_cc.py": {
+        "sha256": "3627e0b023f436636b8e0ce2ae303260311b9692b89562a6ba1ba70e3217d777",
+        "size": 15863
+      }
+    },
+    "responseFix": {
+      "scripts/host-cc.py": {
+        "sha256": "325293b713b185f1853c429c8871aa7527ea37dc428bcb3352473f336c2b36da",
+        "size": 16112
+      },
+      "tests/test_host_cc.py": {
+        "sha256": "81d707b588f491d163707f31be46172dba72124a48f6f285b7d65ebb82a80f44",
+        "size": 18655
+      }
+    },
+    "languageFix": {
+      "scripts/host-cc.py": {
+        "sha256": "00c55a286e18832a6388d70fad16c3925f50e34658ca95275abe1b815300756d",
+        "size": 16299
+      },
+      "tests/test_host_cc.py": {
+        "sha256": "b767db3d0e0ceb8948ca98c59f009414920a6d42567ea23f6b7327807656e2b7",
+        "size": 19657
+      }
+    },
+    "cleanFinalImplementation": {
+      "scripts/host-cc.py": {
+        "sha256": "00c55a286e18832a6388d70fad16c3925f50e34658ca95275abe1b815300756d",
+        "size": 16299
+      },
+      "tests/test_host_cc.py": {
+        "sha256": "b767db3d0e0ceb8948ca98c59f009414920a6d42567ea23f6b7327807656e2b7",
+        "size": 19657
+      }
+    }
+  },
+  "compiler": "Debian clang version 19.1.7 (3+b1)",
+  "historicalBaselineExecution": {
+    "checkoutCommit": "9420cdd5e2a443dd284e576c0bf179e8a423484f",
+    "checkout": "/workspace/scratch/b9c331231c53/cowgol",
+    "driverSha256": "6546d886406d9dcaa4ceb62ff9c708275ba230ea468af587fc99ac7e0c364ee3",
+    "driverMatchesBaseline208c85ba": true,
+    "note": "Original commands executed the preserved earlier checkout driver. Its exact bytes equal the current 208c85ba baseline driver. Receipts retain their original absolute paths and identifiers; this does not relabel the old complete checkout as 208c85ba."
+  },
+  "observations": [
+    {
+      "files": [
+        "response-reproduction.json",
+        "response-fix-tests.log"
+      ],
+      "sourceState": "Baseline comparison plus uncommitted response-fix working tree; not a clean whole-tree qualification.",
+      "laterSourceCommit": "2a5d4176f8645902a9f167c28e62e9ad1e60c5d9",
+      "tests": 18,
+      "skips": 0,
+      "result": "Baseline returned success and replaced an unrelated file with 220 bytes of serialized diagnostics; repaired invocation rejected the response value and preserved the source, prior binary and unrelated file. Literal joined include/output @ paths and successful recovery also passed."
+    },
+    {
+      "files": [
+        "language-baseline/result.json",
+        "language-baseline/stderr.log.gz"
+      ],
+      "sourceState": "Preserved baseline driver, byte-identical to current baseline.",
+      "result": "Accepted -x c leaked into appended runtime archives and caused a real compilation failure; previous output was preserved."
+    },
+    {
+      "files": [
+        "language-repaired/result.json",
+        "language-repaired/llvm-readobj.log",
+        "language-fix-tests.log"
+      ],
+      "sourceState": "Uncommitted language-fix working tree; not a clean whole-tree qualification.",
+      "laterSourceCommit": "5f8bee46495a3521ed25f418546f2617650cb859",
+      "tests": 19,
+      "skips": 0,
+      "result": "Extensionless C source compiled and executed successfully, with exit 0 and stdout consisting of 42 followed by a newline. Direct and object-then-link regressions passed; independent LLVM inspection found no interpreter, dynamic segment or needed shared libraries."
+    },
+    {
+      "files": [
+        "clean-final-tests.log"
+      ],
+      "sourceState": "Root reran the complete host driver suite on the exact clean final implementation before subsequent evidence-only commits.",
+      "sourceCommit": "3ab11ff106fb9573a7bca72d4ead7e6c59db9246",
+      "sourceTree": "6cefa2dfa73d8df449ad3146133a8d6ab21831a6",
+      "command": "python3 tests/test_host_cc.py -v",
+      "tests": 19,
+      "skips": 0,
+      "result": "Passed all 19 host driver tests; this is the clean final source-bound run, distinct from the original agent working-tree runs."
+    }
+  ],
+  "preservedCompression": {
+    "language-baseline/stderr.log.gz": {
+      "encoding": "gzip, deterministic mtime=0",
+      "originalRelativePath": "language-baseline/stderr.log",
+      "uncompressedSize": 102875,
+      "uncompressedSha256": "ec45cb905ef63c0cb7f29853bc2123dae85c3947a18ea75043bc9a618341f0f6",
+      "note": "Full original stderr bytes are preserved, compressed to avoid repeating verbose diagnostics from binary archives interpreted as C. The original receipt retains its uncompressed stderrLog name."
+    }
+  },
+  "replay": {
+    "testFile": "tests/test_host_cc.py",
+    "command": "python3 tests/test_host_cc.py -v",
+    "keyTests": [
+      "HostDriverBoundaryTests.test_response_file_option_values_are_rejected_without_invoking_a_child",
+      "NativeHostCompilerTests.test_response_file_value_cannot_overwrite_an_unrelated_file",
+      "NativeHostCompilerTests.test_literal_at_paths_remain_valid_when_not_forwarded_as_response_tokens",
+      "NativeHostCompilerTests.test_explicit_c_language_does_not_apply_to_linker_runtime_inputs"
+    ],
+    "notes": "Use the documented Clang/LLD/musl prerequisites. The original JSON receipts preserve the command vectors and driver content hashes for both counterexamples; existing checked-in regressions supply the maintained replay."
+  }
+}

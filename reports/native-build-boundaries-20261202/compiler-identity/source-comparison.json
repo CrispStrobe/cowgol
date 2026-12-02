@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "reviewedBeforeSource": "208c85ba40a662aa1f92780b233797628660d371",
+  "savedImplementation": "3ab11ff106fb9573a7bca72d4ead7e6c59db9246",
+  "beforeReproduction": {
+    "kind": "isolated bounded source copy, not a clean Git checkout",
+    "copiedFrom": "9420cdd5e2a443dd284e576c0bf179e8a423484f",
+    "refreshedFromReviewedBaseline": [
+      "scripts/build-native.py",
+      "build/c.py",
+      "scripts/host-cc.py"
+    ],
+    "verifiedRelevantInputs": [
+      {
+        "path": "scripts/build-native.py",
+        "sha256": "a1238db4816cc333d813e672ff900e79133fc447ff50db0dcbd8cdd488876ecf",
+        "matchesReviewedBaseline": true
+      },
+      {
+        "path": "build/c.py",
+        "sha256": "666db038c5a9d9ff47125615aed5f21d95ee359a2ae08b59f33fe79c7d3a2370",
+        "matchesReviewedBaseline": true
+      },
+      {
+        "path": "scripts/host-cc.py",
+        "sha256": "6546d886406d9dcaa4ceb62ff9c708275ba230ea468af587fc99ac7e0c364ee3",
+        "matchesReviewedBaseline": true
+      },
+      {
+        "path": "third_party/lemon/lemon.c",
+        "sha256": "0f57212703788fbce885f6df74c0d021a7f13665a49699119b770e09dcd77949",
+        "matchesReviewedBaseline": true
+      }
+    ],
+    "declaredGraphSources": 73,
+    "declaredGraphDifferencesFromReviewedBaseline": [],
+    "command": [
+      "python3",
+      "scripts/build-native.py",
+      "third_party/lemon/+lemon"
+    ],
+    "mutation": "Explicit CC/HOSTCC wrapper replaced with an exit-93 script while restoring its original byte length and mtime.",
+    "result": "Rebuild incorrectly returned success/no work, unchanged receipt and executable; direct wrapper invocation returned 93."
+  },
+  "precommitEvidence": [
+    {
+      "evidenceDirectory": "after-precommit",
+      "recordedSourceCommit": "2a5d4176f8645902a9f167c28e62e9ad1e60c5d9",
+      "recordedSourceDirty": true,
+      "comparedTo": "3ab11ff106fb9573a7bca72d4ead7e6c59db9246",
+      "sourceFiles": 690,
+      "matchingFiles": 689,
+      "differences": [
+        {
+          "path": "PLAN.md",
+          "observedSha256": "e3ea0725dce97f77a392855dbb0f52b541a8281f56bf259e0a9667e9c2974fac",
+          "savedImplementationSha256": "c2de11208ac14186e5e7dfb6dd7dc8536667ea943ca3ea0eb30fc8dc6af840a7"
+        }
+      ]
+    },
+    {
+      "evidenceDirectory": "profiles-precommit",
+      "recordedSourceCommit": "5f8bee46495a3521ed25f418546f2617650cb859",
+      "recordedSourceDirty": true,
+      "comparedTo": "3ab11ff106fb9573a7bca72d4ead7e6c59db9246",
+      "sourceFiles": 690,
+      "matchingFiles": 690,
+      "differences": []
+    }
+  ],
+  "limits": [
+    "Original receipts are retained byte-for-byte, including sourceDirty=true.",
+    "Saved implementation identity is a source comparison, not a retrospective producer label.",
+    "These narrow local runs do not establish hosted acceptance or complete transitive tool runtime attribution.",
+    "The final clean direct-native replay is recorded separately by the parent continuation."
+  ]
+}
