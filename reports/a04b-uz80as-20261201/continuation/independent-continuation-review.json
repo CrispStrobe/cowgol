@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent-a04b-continuation-evidence-review",
+  "reviewer": "audit_open_prs independent agent",
+  "observedAt": "2026-12-01T20:13:50.252490+00:00",
+  "result": "pass",
+  "blockingIssues": [],
+  "observedSource": {
+    "commit": "d397e9a55eb55f413cf50b084900da8ae9d78c2a",
+    "tree": "789299f706740a1125c55f90a3d628e4dc8d1b9e"
+  },
+  "observedEvidence": {
+    "commit": "964445999b3236509ad1184f6766f31de9c6d766",
+    "tree": "bc080f0874f17da74c89a236e58a20413a2b3970",
+    "trackedChanges": "",
+    "path": "/tmp/cowgol-a04b-evidence-0dcc555f"
+  },
+  "verified": {
+    "repairArchive": {
+      "files": 3899,
+      "indexedRecords": 3898,
+      "sha256": "3afb09c89433f9c194bbb9c986e65022c8c32737e45ace171ef158151f381beb",
+      "manifestSha256": "4534c755296ba98bb7260ffe3e24cf10cf6aa9bd0b519a1836ceb3fdce7f79b4",
+      "allIndexedSizesAndHashesMatch": true,
+      "exactIndexedMemberSet": true,
+      "duplicateOrUnsafeMemberPaths": false
+    },
+    "qualificationEvidence": {
+      "builderControlMethods": 10,
+      "runnerControlMethods": 26,
+      "inventoryControlMethods": 19,
+      "allRecordedLogsSuccessful": true,
+      "oracleCases": 87,
+      "oracleCasesPassed": 87,
+      "blockedOutputControlPassed": true,
+      "rawReceiptsMatchLocalSummary": true,
+      "cleanSourceIdentitiesMatchPublishedImplementation": true
+    },
+    "publicInventory": {
+      "declaredOriginalPublicFilesVerifiedAgainstGit": 52,
+      "ownedLayouts": 97,
+      "retainedPackageWholeImagesCompared": 96,
+      "unchangedReferenceRejections": 97,
+      "derivativeWholeImageMatches": 69,
+      "derivativeRejections": 28,
+      "successfulOutputMismatches": 0,
+      "all69MatchesHaveValidatedCpmLayout": true
+    },
+    "negativeControl": {
+      "methodsRun": 19,
+      "expectedFailingMethods": 4,
+      "failedSubcases": 23,
+      "rawFailureNamesMatchDeclaredExpectations": true,
+      "baselineInventoryHashMatchesE781": true,
+      "testHashMatchesPublishedD397": true,
+      "intentionalDirtyCheckoutDisclosed": true
+    },
+    "packageIdentity": {
+      "retainedCompilerZipMatchesPublicGitBlob": true,
+      "retainedCompilerPayloadsVerified": 31,
+      "externalNativePayloadsVerified": 9,
+      "pinnedExternalSourceFilesVerified": 43,
+      "externalSourceGitBlobHashesVerified": true
+    },
+    "crossReviewArchive": {
+      "files": 2214,
+      "indexedRecords": 2213,
+      "sha256": "5b925d6c60753d508f5d84fb69a4248532deb6286c26077afd1b383c62b1c40d",
+      "allIndexedSizesAndHashesMatch": true,
+      "sjasmplusCasesPassed": 67,
+      "uz80asCasesPassed": 87,
+      "bothBlockedOutputControlsPassed": true,
+      "receiptHashesAndTreeMatchSummary": true,
+      "bundlePreamblePrerequisitesAreThreeDeclaredPublicCommits": true,
+      "predatesInventoryRepairScopeDisclosed": true
+    },
+    "preservation": {
+      "allDifferencesFromPublishedImplementationAreDocumentationOrReports": true,
+      "compilerRuntimeBuildTestAndWorkflowFilesEqualD397": true,
+      "historicalE781ArchiveUnchanged": true,
+      "historicalE781ArchiveSha256": "f16a364bc5baa77d41f2f801b0619c9d7ab8567a9d641d7370cbb0eaf333fd73",
+      "historicalSummaryAndIdentityFilesUnchanged": true
+    },
+    "reconciliation": {
+      "branchAncestryIndependentlyRechecked": true,
+      "branches": 112,
+      "ancestorsOfFac19bb8": 89,
+      "retainedNonAncestors": 23,
+      "activePrBranches": 4,
+      "a04aEvidenceHeadTestedAndMergedTreesEqual": "44c07e3ee9a6be8a55806283d1661bee517da727"
+    },
+    "hostedSnapshot": {
+      "recordedAt": "2026-12-01T20:09:24.446Z",
+      "expectedActualJobs": 18,
+      "createdQueuedActualJobs": 11,
+      "dependentJobsNotYetCreated": 7,
+      "actualSuccesses": 0,
+      "notPresentedAsPassed": true
+    },
+    "publicSourceBoundary": {
+      "allDeclaredInventoryOriginalsMatchPublicRepositoryInputs": true,
+      "retainedCompilerZipIsPublicRepositoryArtifact": true,
+      "externalSourceArchiveMatchesPinnedPublicSourceManifest": true,
+      "noPrivateFixturePathsFound": true
+    }
+  },
+  "limits": [
+    "Evidence review only: no compiler, fixture or regression tests rerun.",
+    "Hosted snapshot reviewed as historical source-bound status; no current CI or artifact qualification inferred.",
+    "Git bundle preamble, indexed bytes and declared public prerequisites verified; bundle was not imported into a new repository.",
+    "No private source was found in the reviewed archive member inventory or bound original-source inputs; this is a source/provenance audit, not a proof about arbitrary binary semantics.",
+    "Remote publication verification is performed separately by root; this review identifies the observed local evidence tree."
+  ],
+  "mutations": [
+    "Only this new independent review JSON was written; no reviewed checkout or remote was changed."
+  ]
+}

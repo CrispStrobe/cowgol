@@ -1,0 +1,354 @@
+{
+  "archive": {
+    "bytes": 841684,
+    "name": "hosted-47075613-macos-oracle-failure.tar.gz",
+    "sha256": "8ade8842d9703862098841bb1b7db1f3d857fe04d542fabf735aa8d3ac27a0f0"
+  },
+  "artifactId": 15545497441,
+  "checkout": "f2b32b32aabaf8c381e7f300156dfe9b7cac2322",
+  "fullQualificationPassed": false,
+  "head": "470756139bd1f3fad17e35b04a77de06d9316695",
+  "jobId": 142996788176,
+  "memberBytes": 1308873,
+  "memberCount": 56,
+  "members": [
+    {
+      "bytes": 5305,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/FAILURE.md",
+      "sha256": "d8e3b491f9a69e35cae1b408927ff0a446a0c7e2393fd0f2e57f37f96a1378a1"
+    },
+    {
+      "bytes": 733,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/api/artifact-15545497441.json",
+      "sha256": "56e9f6a140c9a0561be1ea4fe95ed9f51da22dd1588ee5bc0d3f3ff15d22ebef"
+    },
+    {
+      "bytes": 1404,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/api/head-commit.json",
+      "sha256": "305acfd804ac98688b99118a70c4d1ed093e0c0f49b9801941737e246a32b94b"
+    },
+    {
+      "bytes": 3292,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/api/job-142996788176.json",
+      "sha256": "9686fb3b5fa573286f596d4d9f12f549174e10498211ddabcc16790c0bdbcb68"
+    },
+    {
+      "bytes": 2663,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/api/merge-commit.json",
+      "sha256": "12376116f24bd72c30ce9400cb02a392a9122b195a306a3e722e755253f32259"
+    },
+    {
+      "bytes": 13026,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/api/run-46746273564.json",
+      "sha256": "c431e90e87cd91f66c81411d7ecfe52206e38f33e60bd57f2520a82c072b60d1"
+    },
+    {
+      "bytes": 54849,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/connector-snapshot.json",
+      "sha256": "3cc67d3e7e817be6f39dd5f6c9cf12f012cfd255074b655dec595e2e5f87844f"
+    },
+    {
+      "bytes": 3417,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/downloads/15545497441.verified.json",
+      "sha256": "bc4d7d8ef75753f86ee210e75cfc1e38c85d748ce87a81b2cc9a53feb94325a8"
+    },
+    {
+      "bytes": 385277,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/downloads/15545497441.zip",
+      "sha256": "328c07c05a54e7127b782cc9e8e49c28423e89be2a410549bcc6fa32adf0d0d7"
+    },
+    {
+      "bytes": 1515,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/extracted/15545497441/assembler-oracle-builder-tests.log",
+      "sha256": "c31ec0f351715e15405af8ad61f97155675a1ec015d07b7a41a3351086221211"
+    },
+    {
+      "bytes": 4679,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/extracted/15545497441/assembler-oracle-harness.log",
+      "sha256": "3d4a012b25ab1ef625d9a33a4728cacc254c518b94e79986ac291f2c578c415a"
+    },
+    {
+      "bytes": 0,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/extracted/15545497441/owned-assembler-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 217,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/extracted/15545497441/sjasmplus-build.log",
+      "sha256": "632b254dc9d11937be771133acbe506437f0b1123b4b33f2fa635e9ac4dd6fcd"
+    },
+    {
+      "bytes": 1476,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/extracted/15545497441/sjasmplus-oracle/LICENSE.md",
+      "sha256": "d8d8f9f81e4e5dc3712f97c5ae7636003253a574f3d978efc3efd365a2628e5a"
+    },
+    {
+      "bytes": 578,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/extracted/15545497441/sjasmplus-oracle/NOTICE.txt",
+      "sha256": "25bb291856760b8fe83e93b3f8381280f2067ee8bd6bb830f50777e8e2d6d5b3"
+    },
+    {
+      "bytes": 0,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/extracted/15545497441/sjasmplus-oracle/build.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 3317,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/extracted/15545497441/sjasmplus-oracle/build.stdout",
+      "sha256": "8128a6f5f03eacb4aaf4098471cc24d95fe19c1842c1a33971ddb3b49acb1205"
+    },
+    {
+      "bytes": 16351,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/extracted/15545497441/sjasmplus-oracle/manifest.json",
+      "sha256": "b2ef0bd663b362aafd9d98428086529742a35293226a3ef6cf496c89b42206b7"
+    },
+    {
+      "bytes": 20,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/extracted/15545497441/sjasmplus-oracle/no-lua.asm",
+      "sha256": "86f473136e4657a8e49cb756330c738cf6005d3ccabb91836637a62c18f36edd"
+    },
+    {
+      "bytes": 0,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/extracted/15545497441/sjasmplus-oracle/no-lua.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 245,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/extracted/15545497441/sjasmplus-oracle/no-lua.stderr",
+      "sha256": "a178b3bb64e636fe05e65b34f27fbc60a197dda5b8e3a713c8f13589322294cf"
+    },
+    {
+      "bytes": 0,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/extracted/15545497441/sjasmplus-oracle/no-lua.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 411752,
+      "mode": "0o755",
+      "path": "hosted-47075613-macos-oracle-failure/extracted/15545497441/sjasmplus-oracle/sjasmplus",
+      "sha256": "5b43bce530d4d32c892fa0c5c4918f9e3340f295fb3cb18422827569d77c4e01"
+    },
+    {
+      "bytes": 181938,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/extracted/15545497441/sjasmplus-oracle/sources.tar.gz",
+      "sha256": "62ac8346c58fada0170c706f49eddab72449e953440cad2c8c1120de3b6d73db"
+    },
+    {
+      "bytes": 7,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/extracted/15545497441/sjasmplus-oracle/version.stderr",
+      "sha256": "6cf1af66b4136eb686b1cb8f306977cf4c4105497a114b5f197f5980ac57f4fc"
+    },
+    {
+      "bytes": 0,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/extracted/15545497441/sjasmplus-oracle/version.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1350,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/failure-verification.json",
+      "sha256": "3fe9ae653e40c1d17d11de63ad2958a5b68479831ae575dec96b23615565d64f"
+    },
+    {
+      "bytes": 1725,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/fetch_failure_metadata.py",
+      "sha256": "03411252c2e11d99bace3185d8d7355fc671033ae19d19ac293693addebf55d4"
+    },
+    {
+      "bytes": 6826,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/git-objects/0ed62896eb43bd563ee1905e4c82e724feb27aea.tree",
+      "sha256": "8b36c32c12b508ed96632990d83ec723d6bae78025611550dc7664f7ccb0a18a"
+    },
+    {
+      "bytes": 1307,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/git-objects/3d2620d6b1c0057a9adfac423eb94c9d6f99d0c0.tree",
+      "sha256": "0be5fc5ecc049ff00e6eada9d87da820eb909a62f4bc6fc126937f8b0d203b97"
+    },
+    {
+      "bytes": 927,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/git-objects/469eebc7ae467ce8dae448e7ba2f9a05da3855c2.tree",
+      "sha256": "fc174cf6c16d12c0092cfcc77c3c754bca064a3fc26637da6852fbb93b11415d"
+    },
+    {
+      "bytes": 533,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/git-objects/470756139bd1f3fad17e35b04a77de06d9316695.commit",
+      "sha256": "24f3eaa3f02b0b7bd091c3f056dd8c872df39209d9113403c30478104b7fe485"
+    },
+    {
+      "bytes": 36,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/git-objects/6716328f68e0db5fcc7b6dd28accbf111028d680.tree",
+      "sha256": "24badc27213f4cfb8747ec4a84e2e7f02b72f25115b2ba166eb2d50f772a37cc"
+    },
+    {
+      "bytes": 927,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/git-objects/86e7f9576de010641a24f98804ac97843423b76e.tree",
+      "sha256": "6413c41927233a6e9fed2ab7f80482ed2870ac426f7095a602f95849edf91765"
+    },
+    {
+      "bytes": 805,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/git-objects/a5b2ec8f3a310b7ff7a2c89eb378b422f7a993ed.tree",
+      "sha256": "1b4dc37a52fbb76bc626af4c36dbea01e5db6f4c1727f1e40ba4bf41152327f4"
+    },
+    {
+      "bytes": 598,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/git-objects/c3e4f910e34348cce9f12d1d29aecd9f07e23d77.tree",
+      "sha256": "c28a8f37ca964ef95d28a730995c12538a191d34c4a549681fc6d923fde1d44e"
+    },
+    {
+      "bytes": 6826,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/git-objects/c5f4a3e54e484dacb871aff56003a1153d788aa9.tree",
+      "sha256": "988cb948f98f7171b4229640be58203179ece9d99ddfcd15a072dadbb76c6a1d"
+    },
+    {
+      "bytes": 567,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/git-objects/ca61f98fcfdfa96dd5ba9fea7e81f57c88462b31.commit",
+      "sha256": "3787a6963c5ee6537a6dd80dc042fb92ef28e0ccb5f9d18419034841f154fabc"
+    },
+    {
+      "bytes": 1307,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/git-objects/dc5b2627174dbbf559359c63fbbce62577b364a4.tree",
+      "sha256": "3ead0aa41f3b75c02a71274252a5e9d2e79fe5585dce80da89e5e46d0dd15aab"
+    },
+    {
+      "bytes": 1201,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/git-objects/f2b32b32aabaf8c381e7f300156dfe9b7cac2322.commit",
+      "sha256": "d679941d82cc7bae1e58f2609e641930a07ee4b2e826c0f48285a7267030afcc"
+    },
+    {
+      "bytes": 382,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/history-reference.json",
+      "sha256": "c2969d243bc22ab22aeea13f06d02f1b4f1a89a43e3c3dfbbf724d8fd868908e"
+    },
+    {
+      "bytes": 35204,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/job-142996788176.log",
+      "sha256": "806bed267e6bb8f210186ff0fd6fb3830f4be4a9edefab0eb0435a058955a7de"
+    },
+    {
+      "bytes": 767,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/metadata/15545497441.json",
+      "sha256": "38402e600adf6c1de758071e83ba346b1801922e55b87f3f074ff3c4d55db9c8"
+    },
+    {
+      "bytes": 1271,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/previous-cutoff.json",
+      "sha256": "6025f0a26d2f93260526ab9511cf7036b2c27c7fad6541bc283e42b91ab9f0a1"
+    },
+    {
+      "bytes": 1109,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/raw-metadata-receipt.json",
+      "sha256": "f04b7024aa90c1774dd90035e51f51129b4ccba7b3b7158ccd773eabd798f31b"
+    },
+    {
+      "bytes": 10215,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/seal_failure.py",
+      "sha256": "949eecab7204fcd1cb46396df56f72af9a5fd6a80cc3db6166ae759d342585b9"
+    },
+    {
+      "bytes": 5602,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/source-provenance.json",
+      "sha256": "5670b0d861142e306548466157f79fd78b2cc8514d66df8589b845a94c4073fc"
+    },
+    {
+      "bytes": 7630,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/source/470756139bd1f3fad17e35b04a77de06d9316695/.github/workflows/assembler-oracles.yml",
+      "sha256": "b5cfefa7c8f9bbb03a7c9ec60013d37e69d64ef9b83303d6b5ccc5886ac2270b"
+    },
+    {
+      "bytes": 14208,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/source/470756139bd1f3fad17e35b04a77de06d9316695/scripts/build-sjasmplus-oracle.py",
+      "sha256": "9618a24d9c8d2fac25bb58b81a8ad642a44633ff5215bcdff22a0e19465f0755"
+    },
+    {
+      "bytes": 24738,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/source/470756139bd1f3fad17e35b04a77de06d9316695/tests/assembler-oracles/qualify.py",
+      "sha256": "6e92447dd42bc1424b883d6773ae737db65d1416ca5800f486180bba7a171fa4"
+    },
+    {
+      "bytes": 17007,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/source/470756139bd1f3fad17e35b04a77de06d9316695/tests/assembler-oracles/test_harness.py",
+      "sha256": "e3bfb8b7fa64acba2e69d938b5163a155c9ad88ac6e7d116376e96a09652421b"
+    },
+    {
+      "bytes": 7630,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/source/ca61f98fcfdfa96dd5ba9fea7e81f57c88462b31/.github/workflows/assembler-oracles.yml",
+      "sha256": "b5cfefa7c8f9bbb03a7c9ec60013d37e69d64ef9b83303d6b5ccc5886ac2270b"
+    },
+    {
+      "bytes": 14208,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/source/ca61f98fcfdfa96dd5ba9fea7e81f57c88462b31/scripts/build-sjasmplus-oracle.py",
+      "sha256": "9618a24d9c8d2fac25bb58b81a8ad642a44633ff5215bcdff22a0e19465f0755"
+    },
+    {
+      "bytes": 24738,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/source/ca61f98fcfdfa96dd5ba9fea7e81f57c88462b31/tests/assembler-oracles/qualify.py",
+      "sha256": "6e92447dd42bc1424b883d6773ae737db65d1416ca5800f486180bba7a171fa4"
+    },
+    {
+      "bytes": 17007,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/source/ca61f98fcfdfa96dd5ba9fea7e81f57c88462b31/tests/assembler-oracles/test_harness.py",
+      "sha256": "e3bfb8b7fa64acba2e69d938b5163a155c9ad88ac6e7d116376e96a09652421b"
+    },
+    {
+      "bytes": 10161,
+      "mode": "0o644",
+      "path": "hosted-47075613-macos-oracle-failure/verify_failure.py",
+      "sha256": "0c7358d013e748e43d953428c0577d432b8d55e392a02f9f387b8a766675f25a"
+    }
+  ],
+  "scope": "preserved macOS oracle failure; not full qualification",
+  "sourceTree": "469eebc7ae467ce8dae448e7ba2f9a05da3855c2"
+}

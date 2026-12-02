@@ -1,0 +1,67 @@
+{
+  "capturedAt": "2026-12-01T22:01:43.141981+00:00",
+  "cutoff": "2026-12-01T21:58:52.383Z",
+  "head": "470756139bd1f3fad17e35b04a77de06d9316695",
+  "verifiedZipCount": 8,
+  "verifiedFileCount": 147,
+  "totalZipBytes": 555251,
+  "artifacts": [
+    {
+      "id": 15541739708,
+      "name": "cowgol-stc89c52rc",
+      "bytes": 11949,
+      "sha256": "94c040856106d576ea4b5449a548afc2e4514d8fe0335e5309f7bef8e8139b0a",
+      "files": 7
+    },
+    {
+      "id": 15543109076,
+      "name": "cowgol-rp2040-sram",
+      "bytes": 15673,
+      "sha256": "f0096250cd77c32c7a5323c6f62af1741cff99d6e7cd641438d4e8b7fec32904",
+      "files": 8
+    },
+    {
+      "id": 15543243563,
+      "name": "cowgol-isolated-core-evidence",
+      "bytes": 13064,
+      "sha256": "bb374fabfe2cc86fb454cb312f61a5ccbbdde90d0f80d9457efe6fa763014a91",
+      "files": 7
+    },
+    {
+      "id": 15543786820,
+      "name": "cowasm-z80-native-ubuntu-24.04",
+      "bytes": 3223,
+      "sha256": "f963089f9ac63748689b19401b0bf69a7b9047968a3494119cfd235ffe45766b",
+      "files": 3
+    },
+    {
+      "id": 15544192259,
+      "name": "cpmemu-wasm-public-fixtures",
+      "bytes": 61463,
+      "sha256": "aa3ce3f3dd6d9ac4a1d181ebf1efb6f41924d02dad96d6973a532aec9371fed6",
+      "files": 101
+    },
+    {
+      "id": 15544756864,
+      "name": "cpmemu-wasm-bundle",
+      "bytes": 420599,
+      "sha256": "b7ae0cf1c2bc32a0e5c18b707c7dc487a1fbfd19cb8c6c5dc543a87cb85f247a",
+      "files": 10
+    },
+    {
+      "id": 15544856676,
+      "name": "cpmemu-wasm-fresh-evidence",
+      "bytes": 5469,
+      "sha256": "5edc90d984511b5556728065a9f0ac95280025cf3182344d46ebca3ca1d3b227",
+      "files": 1
+    },
+    {
+      "id": 15545331040,
+      "name": "cowgol-wasm32-targets",
+      "bytes": 23811,
+      "sha256": "1e9d0499ea592169ff5fd791c89ae0f9164624d6f27cfee8d40cc037257443b9",
+      "files": 10
+    }
+  ],
+  "fullQualificationPassed": false
+}

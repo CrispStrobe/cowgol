@@ -1,0 +1,23 @@
+{
+  "artifacts": [
+    {
+      "id": 15506405043,
+      "name": "cowasm-z80-native-qualification",
+      "size_in_bytes": 1711230,
+      "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15506405043",
+      "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15506405043/zip",
+      "expired": false,
+      "created_at": "2026-12-01T15:41:25Z",
+      "expires_at": "2027-03-01T15:14:49Z",
+      "updated_at": "2026-12-01T15:41:25Z",
+      "digest": "sha256:ef87a188fe204eb4bfeacf96c5d1077e06f768a19e2cb1c9bfa27f48e2d6185f",
+      "workflow_run": {
+        "id": 46676762851,
+        "repository_id": 1475321133,
+        "head_repository_id": 1475321133,
+        "head_branch": "work/a03-z80-corpus-compat-20261201",
+        "head_sha": "da89a1ff0acc18b89453bd0eef01ba7aef63ed4b"
+      }
+    }
+  ]
+}

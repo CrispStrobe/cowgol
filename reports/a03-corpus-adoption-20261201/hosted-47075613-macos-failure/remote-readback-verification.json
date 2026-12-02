@@ -1,0 +1,84 @@
+{
+  "allMemberPathsSizesModesAndHashesVerified": true,
+  "archiveMembersVerified": 56,
+  "artifactId": 15545497441,
+  "fetchMethod": "Direct unauthenticated HTTPS GET of raw.githubusercontent.com immutable commit URLs; no local Git checkout used as download source",
+  "files": [
+    {
+      "bytes": 841684,
+      "expectedBytes": 841684,
+      "expectedSha256": "8ade8842d9703862098841bb1b7db1f3d857fe04d542fabf735aa8d3ac27a0f0",
+      "httpStatus": 200,
+      "matchesOriginalSealedPublication": true,
+      "name": "hosted-47075613-macos-oracle-failure.tar.gz",
+      "responseHeaders": {
+        "Content-Length": "841684",
+        "Content-Type": "application/octet-stream",
+        "Date": "Tue, 01 Dec 2026 22:19:33 GMT",
+        "ETag": "\"32ed73c04e7b85ebeb7aa9a30b5d45767a824f644cd98d2c97813f885aaa7953\""
+      },
+      "sha256": "8ade8842d9703862098841bb1b7db1f3d857fe04d542fabf735aa8d3ac27a0f0",
+      "url": "https://raw.githubusercontent.com/CrispStrobe/cowgol/c3bb7b75fe0dece634d9226dba2ba370d62cd022/reports/a03-corpus-adoption-20261201/hosted-47075613-macos-failure/hosted-47075613-macos-oracle-failure.tar.gz"
+    },
+    {
+      "bytes": 14132,
+      "expectedBytes": 14132,
+      "expectedSha256": "1e64d0941f8f5cf3749b6aee5ff642f4c288aadf885322ee98aef7ee26f1f64b",
+      "httpStatus": 200,
+      "matchesOriginalSealedPublication": true,
+      "name": "hosted-47075613-macos-oracle-failure.manifest.json",
+      "responseHeaders": {
+        "Content-Length": "14132",
+        "Content-Type": "text/plain; charset=utf-8",
+        "Date": "Tue, 01 Dec 2026 22:19:33 GMT",
+        "ETag": "\"6b1ac093472eccba99db6f0c95bd013634c88ad1aece6a76c89048d5bd8f8398\""
+      },
+      "sha256": "1e64d0941f8f5cf3749b6aee5ff642f4c288aadf885322ee98aef7ee26f1f64b",
+      "url": "https://raw.githubusercontent.com/CrispStrobe/cowgol/c3bb7b75fe0dece634d9226dba2ba370d62cd022/reports/a03-corpus-adoption-20261201/hosted-47075613-macos-failure/hosted-47075613-macos-oracle-failure.manifest.json"
+    },
+    {
+      "bytes": 1350,
+      "expectedBytes": 1350,
+      "expectedSha256": "3fe9ae653e40c1d17d11de63ad2958a5b68479831ae575dec96b23615565d64f",
+      "httpStatus": 200,
+      "matchesOriginalSealedPublication": true,
+      "name": "failure-verification.json",
+      "responseHeaders": {
+        "Content-Length": "1350",
+        "Content-Type": "text/plain; charset=utf-8",
+        "Date": "Tue, 01 Dec 2026 22:19:33 GMT",
+        "ETag": "\"a0889cce9aefa4999f15b115c1db26e54e7cfbeaa9527c0a7dc28286adc70491\""
+      },
+      "sha256": "3fe9ae653e40c1d17d11de63ad2958a5b68479831ae575dec96b23615565d64f",
+      "url": "https://raw.githubusercontent.com/CrispStrobe/cowgol/c3bb7b75fe0dece634d9226dba2ba370d62cd022/reports/a03-corpus-adoption-20261201/hosted-47075613-macos-failure/failure-verification.json"
+    }
+  ],
+  "freshExtractionOfflineVerifier": {
+    "nativeOracleExecuted": false,
+    "receiptBytes": 1350,
+    "receiptMatchesPublishedBytes": true,
+    "receiptSha256": "3fe9ae653e40c1d17d11de63ad2958a5b68479831ae575dec96b23615565d64f",
+    "returncode": 0,
+    "script": "verify_failure.py",
+    "stderrBytes": 0,
+    "stdoutMatchesReceiptObject": true
+  },
+  "fullQualificationPassed": false,
+  "hostedJobConclusion": "failure",
+  "jobId": 142996788176,
+  "newHostedWorkflowRunOrRerun": false,
+  "previousPartialCutoffPreserved": true,
+  "publishedCommit": "c3bb7b75fe0dece634d9226dba2ba370d62cd022",
+  "publishedReportPath": "reports/a03-corpus-adoption-20261201/hosted-47075613-macos-failure",
+  "remoteReadbackPassed": true,
+  "repository": "CrispStrobe/cowgol",
+  "schemaVersion": 1,
+  "scope": "independent immutable remote readback of preserved failed oracle evidence",
+  "sourceIdentity": {
+    "base": "ca61f98fcfdfa96dd5ba9fea7e81f57c88462b31",
+    "checkout": "f2b32b32aabaf8c381e7f300156dfe9b7cac2322",
+    "head": "470756139bd1f3fad17e35b04a77de06d9316695",
+    "sourceTree": "469eebc7ae467ce8dae448e7ba2f9a05da3855c2"
+  },
+  "verifiedAt": "2026-12-01T22:19:33.950770+00:00"
+}

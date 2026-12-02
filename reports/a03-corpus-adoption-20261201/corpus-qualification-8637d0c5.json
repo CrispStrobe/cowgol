@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "scope": "Public aggregate only; complete source-bound evidence remains in the private corpus repository",
+  "compiler": {
+    "commit": "34220949bcf4663e4f2d5896eef47401520bf1ff",
+    "tracked_status": "",
+    "tree": "7a2b4d3a30f21429ffa1f5dd38db7207c25442b4"
+  },
+  "consumer": {
+    "commit": "8637d0c5622293c12157628262aad39fe42d1d8a",
+    "tracked_status": "",
+    "tree": "42c4d6c62ae6da7d855b61d3673d3cb1b4829d27"
+  },
+  "fileCohorts": [
+    {
+      "target": "cpm8080",
+      "selection": "owned",
+      "rows": 201,
+      "successes": 198,
+      "sourceAttributedFailures": 3,
+      "allFailureCategories": [
+        "target-inline-asm"
+      ],
+      "passed": true,
+      "zeroBuildResume": true,
+      "unchangedAfterResume": true
+    },
+    {
+      "target": "cpm8080",
+      "selection": "reference",
+      "rows": 201,
+      "successes": 198,
+      "sourceAttributedFailures": 3,
+      "allFailureCategories": [
+        "target-inline-asm"
+      ],
+      "passed": true,
+      "zeroBuildResume": true,
+      "unchangedAfterResume": true
+    },
+    {
+      "target": "cpmz80",
+      "selection": "owned",
+      "rows": 201,
+      "successes": 198,
+      "sourceAttributedFailures": 3,
+      "allFailureCategories": [
+        "target-inline-asm"
+      ],
+      "passed": true,
+      "zeroBuildResume": true,
+      "unchangedAfterResume": true
+    },
+    {
+      "target": "cpmz80",
+      "selection": "reference",
+      "rows": 201,
+      "successes": 198,
+      "sourceAttributedFailures": 3,
+      "allFailureCategories": [
+        "target-inline-asm"
+      ],
+      "passed": true,
+      "zeroBuildResume": true,
+      "unchangedAfterResume": true
+    }
+  ],
+  "comparisons": [
+    {
+      "comparison": "historical",
+      "exit": 0,
+      "target": "cpm8080"
+    },
+    {
+      "comparison": "differential",
+      "exit": 0,
+      "target": "cpm8080"
+    },
+    {
+      "comparison": "historical",
+      "exit": 0,
+      "target": "cpmz80"
+    },
+    {
+      "comparison": "differential",
+      "exit": 0,
+      "target": "cpmz80"
+    }
+  ],
+  "currentIdenticalWholeComPairs": {
+    "cpm8080": 198,
+    "cpmz80": 198
+  },
+  "archiveInputFilesVerifiedUnchanged": 850,
+  "contextual": {
+    "status": "passed",
+    "additional_game_executions": 20,
+    "assembler_runs": 18,
+    "documented_gap_images": 2,
+    "identical_execution_cases": 62,
+    "identical_file_oracles": 21,
+    "identical_images": 57,
+    "resume_builds": 0,
+    "resumed_rows": 132,
+    "runner_entries": 3,
+    "units": 66,
+    "inputPaths": 183,
+    "baselineArchives": 9,
+    "inputsUnchanged": true
+  },
+  "harness": {
+    "passingTestMethods": 269,
+    "skippedTestMethods": 0,
+    "skippedClasses": 1,
+    "classSkipReason": "MiNT cross-tools are unavailable locally",
+    "status": "OK (skipped=1)"
+  },
+  "rawPrivateEvidenceDigests": {
+    "work/a03-file-cohorts-qualified-8637d0c5/summary.json": {
+      "bytes": 12997,
+      "sha256": "a793fab142b134817f2557b394e72fa03a29f1bc80b60a562886cdd19989d0ef"
+    },
+    "work/a03-contexts-qualified-8637d0c5-retry1/summary.json": {
+      "bytes": 163767,
+      "sha256": "f89cde97362c8fade5063cb0f4bad0211d6ef3ec8ea9cde09fb94b0f7a08599a"
+    },
+    "harness.log": {
+      "bytes": 47154,
+      "sha256": "e99e5c06dcf7276fba81b3a8f8df5da3ca772aa83e93006dda85f3dcaca3fa36"
+    }
+  },
+  "limitations": [
+    "Current whole-COM equality is distinct from historical success preservation; historical byte changes remain recorded.",
+    "The two source/image-bound reserved-storage pairs are documented differences, not whole-image identity.",
+    "A retained ENOSPC attempt preceded the complete fresh retry; it is not counted as qualification.",
+    "Earlier producer passes and queued/skipped hosted jobs do not qualify this source tree."
+  ]
+}

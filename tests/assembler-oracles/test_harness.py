@@ -2,11 +2,13 @@
 """Adversarial controls for the opt-in oracle receipt and publication boundary."""
 
 import copy
+import errno
 import importlib.util
 import io
 import json
 import os
 from pathlib import Path
+import signal
 import subprocess
 import sys
 import tempfile
@@ -123,6 +125,34 @@ class OracleHarnessTests(unittest.TestCase):
                 Q.write_json(package / "manifest.json", manifest)
                 with self.assertRaises(ValueError):
                     Q.check_package(package)
+
+    def test_payload_under_aliased_root_is_accepted(self):
+        # macOS temp roots commonly traverse /var -> /private/var. Exercise
+        # the same filesystem relationship on every native test host.
+        actual = self.root / "actual"
+        actual.mkdir()
+        alias = self.root / "alias"
+        alias.symlink_to(actual, target_is_directory=True)
+        payload = actual / "program.bin"
+        payload.write_bytes(b"\0")
+        self.assertEqual(Q.checked_child(alias, "program.bin").read_bytes(), b"\0")
+
+    def test_aliased_root_still_rejects_linked_or_escaping_payloads(self):
+        actual = self.root / "actual"
+        actual.mkdir()
+        alias = self.root / "alias"
+        alias.symlink_to(actual, target_is_directory=True)
+        outside = self.root / "outside"
+        outside.mkdir()
+        (outside / "program.bin").write_bytes(b"\0")
+        (actual / "program.bin").write_bytes(b"\0")
+        (actual / "linked.bin").symlink_to(actual / "program.bin")
+        (actual / "outside.bin").symlink_to(outside / "program.bin")
+        (actual / "escape").symlink_to(outside, target_is_directory=True)
+        for name in ("linked.bin", "outside.bin", "escape/program.bin",
+                     "../outside/program.bin", str(outside / "program.bin")):
+            with self.subTest(path=name), self.assertRaises(ValueError):
+                Q.checked_child(alias, name)
 
     def test_incomplete_or_duplicate_inventory_cannot_be_qualified(self):
         package, manifest = self.package()
@@ -263,6 +293,65 @@ class OracleHarnessTests(unittest.TestCase):
         self.assertGreater(result["diagnosticBytesObserved"], 1024)
         self.assertEqual((self.root / "stdout.log").stat().st_size
                          + (self.root / "stderr.log").stat().st_size, 1024)
+
+    def test_group_signal_permission_race_requires_exit_and_missing_group(self):
+        # A real child produces the excess output, then waits for a handshake.
+        # Inject only the signal outcomes so this Darwin race is deterministic
+        # on every host, including the live-child and surviving-group controls.
+        real_popen, real_killpg = subprocess.Popen, os.killpg
+        script = ("from pathlib import Path\nimport time\n"
+                  "print('x' * 100000, flush=True)\n"
+                  "while not Path('allow-exit').exists(): time.sleep(0.001)\n")
+        for state in ("gone", "running", "group-present", "group-denied"):
+            with self.subTest(state=state):
+                work = self.root / state
+                work.mkdir()
+                children = []
+
+                def launch(*args, **kwargs):
+                    child = real_popen(*args, **kwargs)
+                    children.append(child)
+                    return child
+
+                def signal_group(pgid, sig):
+                    child = children[0]
+                    self.assertEqual(pgid, child.pid)
+                    if sig == signal.SIGKILL:
+                        self.assertIsNone(child.poll())
+                        if state != "running":
+                            (work / "allow-exit").touch()
+                            self.assertEqual(child.wait(timeout=5), 0)
+                        raise PermissionError(errno.EPERM, "injected group denial")
+                    self.assertEqual(sig, 0)  # Never kill a potentially reused PGID.
+                    if state == "gone":
+                        return real_killpg(pgid, 0)
+                    if state == "group-present":
+                        return None
+                    raise PermissionError(errno.EPERM, "injected group probe denial")
+
+                try:
+                    with mock.patch.object(Q.subprocess, "Popen", side_effect=launch), \
+                            mock.patch.object(Q.os, "killpg", side_effect=signal_group) as group:
+                        command = [sys.executable, "-c", script]
+                        if state == "gone":
+                            result = Q.run_command(command, work, output_limit=1024)
+                            self.assertEqual(result["returncode"], 0)
+                            self.assertEqual(result["termination"], "diagnostic-limit")
+                            self.assertEqual(result["diagnosticBytesObserved"], 100001)
+                            self.assertEqual((work / "stdout.log").read_bytes(), b"x" * 1024)
+                            self.assertEqual((work / "stderr.log").read_bytes(), b"")
+                        else:
+                            with self.assertRaises(PermissionError) as caught:
+                                Q.run_command(command, work, output_limit=1024)
+                            self.assertEqual(caught.exception.errno, errno.EPERM)
+                        self.assertEqual(group.call_count, 1 if state == "running" else 2)
+                        self.assertEqual(len(children), 1)
+                        self.assertEqual(children[0].poll(), None if state == "running" else 0)
+                finally:
+                    for child in children:
+                        if child.poll() is None:
+                            real_killpg(child.pid, signal.SIGKILL)
+                        child.wait(timeout=5)
 
     def test_exclusive_publication_preserves_every_existing_destination_kind(self):
         for kind in ("empty-directory", "nonempty-directory", "file", "dangling-symlink"):

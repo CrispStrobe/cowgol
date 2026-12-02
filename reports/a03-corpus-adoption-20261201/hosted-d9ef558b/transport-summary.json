@@ -1,0 +1,362 @@
+{
+  "passed": true,
+  "artifacts": [
+    {
+      "artifact_id": 15524885135,
+      "name": "cowgol-rp2040-sram",
+      "zip_bytes": 15669,
+      "members": 8,
+      "verified": true
+    },
+    {
+      "artifact_id": 15523253797,
+      "name": "cowgol-riscv32",
+      "zip_bytes": 12815,
+      "members": 9,
+      "verified": true
+    },
+    {
+      "artifact_id": 15526125463,
+      "name": "cowasm-z80-native-ubuntu-24.04",
+      "zip_bytes": 3225,
+      "members": 3,
+      "verified": true
+    },
+    {
+      "artifact_id": 15522559818,
+      "name": "cowasm-z80-native-macos-15-intel",
+      "zip_bytes": 3396,
+      "members": 3,
+      "verified": true
+    },
+    {
+      "artifact_id": 15524771583,
+      "name": "cowasm-z80-native-qualification",
+      "zip_bytes": 1716201,
+      "members": 1186,
+      "verified": true
+    },
+    {
+      "artifact_id": 15526370988,
+      "name": "cowgol-stc89c52rc",
+      "zip_bytes": 11949,
+      "members": 7,
+      "verified": true
+    },
+    {
+      "artifact_id": 15526586120,
+      "name": "cowgol-wasm32-targets",
+      "zip_bytes": 23812,
+      "members": 10,
+      "verified": true
+    },
+    {
+      "artifact_id": 15522599664,
+      "name": "cowgol-wasm-compiler-tools",
+      "zip_bytes": 128308,
+      "members": 10,
+      "verified": true
+    },
+    {
+      "artifact_id": 15526532132,
+      "name": "cowgol-msdos",
+      "zip_bytes": 4380,
+      "members": 4,
+      "verified": true
+    },
+    {
+      "artifact_id": 15525677043,
+      "name": "cowgol-cpm8080",
+      "zip_bytes": 4647,
+      "members": 4,
+      "verified": true
+    },
+    {
+      "artifact_id": 15524508586,
+      "name": "cowgol-cpmz80",
+      "zip_bytes": 4210,
+      "members": 4,
+      "verified": true
+    },
+    {
+      "artifact_id": 15524188685,
+      "name": "zmac-diagnostic-evidence",
+      "zip_bytes": 899125,
+      "members": 85,
+      "verified": true
+    },
+    {
+      "artifact_id": 15525157303,
+      "name": "cowgol-selected-target-evidence",
+      "zip_bytes": 31703,
+      "members": 22,
+      "verified": true
+    },
+    {
+      "artifact_id": 15524947329,
+      "name": "cowgol-isolated-core-evidence",
+      "zip_bytes": 13069,
+      "members": 7,
+      "verified": true
+    },
+    {
+      "artifact_id": 15533120466,
+      "name": "cowgol-cpm-node-macos-15-intel",
+      "zip_bytes": 12488,
+      "members": 1,
+      "verified": true
+    },
+    {
+      "artifact_id": 15532242126,
+      "name": "cowgol-cpm-browser-firefox",
+      "zip_bytes": 12977,
+      "members": 1,
+      "verified": true
+    },
+    {
+      "artifact_id": 15530996328,
+      "name": "cowgol-cpm-node-ubuntu-24.04",
+      "zip_bytes": 12488,
+      "members": 1,
+      "verified": true
+    },
+    {
+      "artifact_id": 15530917345,
+      "name": "cowgol-cpm-browser-webkit",
+      "zip_bytes": 12979,
+      "members": 1,
+      "verified": true
+    },
+    {
+      "artifact_id": 15530352816,
+      "name": "cowgol-cpm-browser-chromium",
+      "zip_bytes": 12984,
+      "members": 1,
+      "verified": true
+    },
+    {
+      "artifact_id": 15529744538,
+      "name": "cowgol-cpm-node-windows-latest",
+      "zip_bytes": 12487,
+      "members": 1,
+      "verified": true
+    },
+    {
+      "artifact_id": 15526486206,
+      "name": "cowgol-cpm-native-references",
+      "zip_bytes": 16685,
+      "members": 21,
+      "verified": true
+    },
+    {
+      "artifact_id": 15526135794,
+      "name": "cowgol-cpm-fresh-node-receipt",
+      "zip_bytes": 17457,
+      "members": 3,
+      "verified": true
+    },
+    {
+      "artifact_id": 15524751462,
+      "name": "cowgol-cpm-wasm-tools",
+      "zip_bytes": 1088946,
+      "members": 32,
+      "verified": true
+    },
+    {
+      "artifact_id": 15530670582,
+      "name": "cpmemu-wasm-browser-chromium",
+      "zip_bytes": 10470,
+      "members": 1,
+      "verified": true
+    },
+    {
+      "artifact_id": 15530285171,
+      "name": "cpmemu-wasm-browser-webkit",
+      "zip_bytes": 10459,
+      "members": 1,
+      "verified": true
+    },
+    {
+      "artifact_id": 15529976743,
+      "name": "cpmemu-wasm-node-ubuntu-24.04",
+      "zip_bytes": 5467,
+      "members": 1,
+      "verified": true
+    },
+    {
+      "artifact_id": 15529442356,
+      "name": "cpmemu-wasm-node-macos-15-intel",
+      "zip_bytes": 5467,
+      "members": 1,
+      "verified": true
+    },
+    {
+      "artifact_id": 15528552493,
+      "name": "cpmemu-wasm-browser-firefox",
+      "zip_bytes": 10462,
+      "members": 1,
+      "verified": true
+    },
+    {
+      "artifact_id": 15528080943,
+      "name": "cpmemu-wasm-node-windows-latest",
+      "zip_bytes": 5467,
+      "members": 1,
+      "verified": true
+    },
+    {
+      "artifact_id": 15523569325,
+      "name": "cpmemu-wasm-bundle",
+      "zip_bytes": 420597,
+      "members": 10,
+      "verified": true
+    },
+    {
+      "artifact_id": 15523054626,
+      "name": "cpmemu-wasm-public-fixtures",
+      "zip_bytes": 61463,
+      "members": 101,
+      "verified": true
+    },
+    {
+      "artifact_id": 15521289955,
+      "name": "cpmemu-wasm-fresh-evidence",
+      "zip_bytes": 5469,
+      "members": 1,
+      "verified": true
+    },
+    {
+      "artifact_id": 15529357516,
+      "name": "original-source-cross-host-comparison",
+      "zip_bytes": 2949,
+      "members": 1,
+      "verified": true
+    },
+    {
+      "artifact_id": 15526526642,
+      "name": "original-source-receipts-ubuntu-24.04",
+      "zip_bytes": 3963,
+      "members": 3,
+      "verified": true
+    },
+    {
+      "artifact_id": 15526011326,
+      "name": "original-source-package-ubuntu-24.04",
+      "zip_bytes": 1088946,
+      "members": 32,
+      "verified": true
+    },
+    {
+      "artifact_id": 15525385789,
+      "name": "original-source-package-macos-15-intel",
+      "zip_bytes": 1088946,
+      "members": 32,
+      "verified": true
+    },
+    {
+      "artifact_id": 15524089371,
+      "name": "original-source-receipts-macos-15-intel",
+      "zip_bytes": 3962,
+      "members": 3,
+      "verified": true
+    },
+    {
+      "artifact_id": 15536157741,
+      "name": "cowgol-arduino-mega",
+      "zip_bytes": 14536,
+      "members": 5,
+      "verified": true
+    },
+    {
+      "artifact_id": 15535952109,
+      "name": "cowgol-arduino-uno",
+      "zip_bytes": 17543,
+      "members": 5,
+      "verified": true
+    },
+    {
+      "artifact_id": 15533574828,
+      "name": "cowgol-eater6502",
+      "zip_bytes": 6332,
+      "members": 5,
+      "verified": true
+    },
+    {
+      "artifact_id": 15531833945,
+      "name": "cowgol-cgen-host",
+      "zip_bytes": 6639,
+      "members": 4,
+      "verified": true
+    },
+    {
+      "artifact_id": 15531150244,
+      "name": "cowgol-cgen-console",
+      "zip_bytes": 8781,
+      "members": 4,
+      "verified": true
+    },
+    {
+      "artifact_id": 15530774392,
+      "name": "cowgol-atmega168p",
+      "zip_bytes": 13779,
+      "members": 5,
+      "verified": true
+    },
+    {
+      "artifact_id": 15530349245,
+      "name": "cowgol-arduino-nano",
+      "zip_bytes": 17548,
+      "members": 5,
+      "verified": true
+    },
+    {
+      "artifact_id": 15535662528,
+      "name": "cowgol-esp8266",
+      "zip_bytes": 721873,
+      "members": 7,
+      "verified": true
+    },
+    {
+      "artifact_id": 15535446336,
+      "name": "cowgol-esp32-s3",
+      "zip_bytes": 2572152,
+      "members": 7,
+      "verified": true
+    },
+    {
+      "artifact_id": 15533963271,
+      "name": "cowgol-pybadge",
+      "zip_bytes": 46402,
+      "members": 7,
+      "verified": true
+    },
+    {
+      "artifact_id": 15533372151,
+      "name": "cowgol-microbit-v2",
+      "zip_bytes": 31110,
+      "members": 7,
+      "verified": true
+    },
+    {
+      "artifact_id": 15532654107,
+      "name": "cowgol-stm32",
+      "zip_bytes": 50415,
+      "members": 7,
+      "verified": true
+    },
+    {
+      "artifact_id": 15530809000,
+      "name": "cowgol-esp32-c3",
+      "zip_bytes": 2348322,
+      "members": 7,
+      "verified": true
+    },
+    {
+      "artifact_id": 15530149160,
+      "name": "cowgol-esp32",
+      "zip_bytes": 2402726,
+      "members": 7,
+      "verified": true
+    }
+  ]
+}

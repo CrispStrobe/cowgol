@@ -1,0 +1,164 @@
+{
+  "completedAtUtc": "2026-12-01T21:14:07.421272+00:00",
+  "exclusions": [
+    "production alternative",
+    "new portable compiler package",
+    "new guest execution",
+    "physical device results",
+    "full A03/A04 completion"
+  ],
+  "host": {
+    "cc": "cc (Debian 14.2.0-19) 14.2.0",
+    "machine": "x86_64",
+    "node": "v24.22.3",
+    "python": "3.12.16",
+    "system": "Linux"
+  },
+  "implementation": {
+    "commit": "ca61f98fcfdfa96dd5ba9fea7e81f57c88462b31",
+    "previousCommit": "d397e9a55eb55f413cf50b084900da8ae9d78c2a",
+    "trackedChanges": "",
+    "tree": "86e7f9576de010641a24f98804ac97843423b76e"
+  },
+  "negativeControls": {
+    "linuxPreFix": {
+      "errors": 1,
+      "failedAliasSubcases": 2,
+      "sharedHarnessMethods": 24,
+      "uz80asHarnessMethods": 28
+    },
+    "macosActualCheckout": "85dbef86cb3c25d3cb20c5dac10db95014c0de51",
+    "macosJob": "https://github.com/CrispStrobe/cowgol/actions/runs/46733288342/job/142950296459",
+    "macosOriginalHarnessErrors": 1,
+    "macosOriginalHarnessFailures": 5,
+    "macosSourceTree": "789299f706740a1125c55f90a3d628e4dc8d1b9e",
+    "sourceRelation": "New public regression tests against unchanged prior helper; not a clean package producer."
+  },
+  "publicInventory": {
+    "byCpu": {
+      "i8080": {
+        "derivativeReference": {
+          "bytes-equal": 44,
+          "rejected": 3
+        },
+        "unchangedReference": {
+          "rejected": 47
+        }
+      },
+      "z80": {
+        "derivativeReference": {
+          "bytes-equal": 25,
+          "rejected": 25
+        },
+        "unchangedReference": {
+          "rejected": 50
+        }
+      }
+    },
+    "directiveEofDerivative": {
+      "bytes-equal": 69,
+      "rejected": 28
+    },
+    "generatedCowgolInputs": 96,
+    "ownedMatchesPackaged": 96,
+    "ownedValidatedImages": 97,
+    "unchangedReference": {
+      "rejected": 97
+    }
+  },
+  "realOracleResults": {
+    "sjasmplus": {
+      "blockedOutputControlPassed": true,
+      "summary": {
+        "cases": 67,
+        "characterizations": 4,
+        "passed": 67,
+        "strictByteComparisons": 52
+      }
+    },
+    "uz80as": {
+      "blockedOutputControlPassed": true,
+      "summary": {
+        "cases": 87,
+        "characterizations": 12,
+        "passed": 87,
+        "sharedRejections": 13,
+        "strictByteComparisons": 61,
+        "unsupported": 1
+      }
+    }
+  },
+  "realOutputRootUsesFilesystemAlias": true,
+  "remainingGates": {
+    "A03CombinedCandidate": "470756139bd1f3fad17e35b04a77de06d9316695",
+    "A03CombinedTree": "469eebc7ae467ce8dae448e7ba2f9a05da3855c2",
+    "currentHostedJobs": 18,
+    "stateAtPublication": "pending; local alias execution is not actual macOS qualification"
+  },
+  "retainedCompilerPackage": {
+    "note": "Already preserved unchanged in Git; not duplicated in this repair archive.",
+    "producer": "a56c9ee3f8900d46adbe5abdb56e2fb603242384",
+    "repositoryPath": "reports/a03-z80-adoption-20261201/cowgol-cpm-wasm-tools.zip",
+    "sha256": "25c8e0a26cb10b2b0b33d34337251bc88b9028c71c19108fc847b403a2af4ba4",
+    "size": 1083721
+  },
+  "schemaVersion": 1,
+  "scope": "A04b shared native oracle receipt path repair; no compiler/provider change",
+  "tests": {
+    "methods": 91,
+    "sourceRelation": "All tested implementation/test bytes equal the saved commit; suite logs predate GitHub commit creation.",
+    "suites": [
+      {
+        "returncode": 0,
+        "suite": "test_builder.py",
+        "summary": [
+          "----------------------------------------------------------------------",
+          "Ran 10 tests in 0.412s",
+          "",
+          "OK"
+        ]
+      },
+      {
+        "returncode": 0,
+        "suite": "test_harness.py",
+        "summary": [
+          "----------------------------------------------------------------------",
+          "Ran 24 tests in 0.299s",
+          "",
+          "OK"
+        ]
+      },
+      {
+        "returncode": 0,
+        "suite": "test_uz80as_builder.py",
+        "summary": [
+          "----------------------------------------------------------------------",
+          "Ran 10 tests in 0.344s",
+          "",
+          "OK"
+        ]
+      },
+      {
+        "returncode": 0,
+        "suite": "test_uz80as_harness.py",
+        "summary": [
+          "----------------------------------------------------------------------",
+          "Ran 28 tests in 0.950s",
+          "",
+          "OK"
+        ]
+      },
+      {
+        "returncode": 0,
+        "suite": "test_uz80as_inventory.py",
+        "summary": [
+          "----------------------------------------------------------------------",
+          "Ran 19 tests in 0.557s",
+          "",
+          "OK"
+        ]
+      }
+    ],
+    "temporaryRootUsesFilesystemAlias": true
+  }
+}

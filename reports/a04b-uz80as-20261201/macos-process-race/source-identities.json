@@ -1,0 +1,459 @@
+{
+  "combinedA03": {
+    "branch": "work/a03-z80-corpus-compat-20261201",
+    "head": "ae3deba4648814b73a88e5cf06e1be4ff23711f7",
+    "pr": 39,
+    "previousHead": "470756139bd1f3fad17e35b04a77de06d9316695",
+    "syntheticCheckout": "f1baa2c68d310497e5bc3eb4c25d6cc82f22a84a"
+  },
+  "commits": {
+    "2cbd4a373f9c104dfdd1b62c55184088255b5c8c": {
+      "parents": [
+        "fac19bb8b3764a73710ee8bad70bc99a98dc995c",
+        "b63d07e854d23d0114c4dcfaa9c353384c00f96d"
+      ],
+      "tree": "e8b1e729c555fe6340587957afe4b22f52e0ed7a"
+    },
+    "470756139bd1f3fad17e35b04a77de06d9316695": {
+      "parents": [
+        "24dab10527e145cfba11e53359b31e17f2cc7f38"
+      ],
+      "tree": "469eebc7ae467ce8dae448e7ba2f9a05da3855c2"
+    },
+    "ae3deba4648814b73a88e5cf06e1be4ff23711f7": {
+      "parents": [
+        "470756139bd1f3fad17e35b04a77de06d9316695",
+        "b63d07e854d23d0114c4dcfaa9c353384c00f96d"
+      ],
+      "tree": "2de1d5fe278dcfb4fd41b7463dce557d263bad5d"
+    },
+    "b63d07e854d23d0114c4dcfaa9c353384c00f96d": {
+      "parents": [
+        "ca61f98fcfdfa96dd5ba9fea7e81f57c88462b31"
+      ],
+      "tree": "e8b1e729c555fe6340587957afe4b22f52e0ed7a"
+    },
+    "ca61f98fcfdfa96dd5ba9fea7e81f57c88462b31": {
+      "parents": [
+        "d397e9a55eb55f413cf50b084900da8ae9d78c2a"
+      ],
+      "tree": "86e7f9576de010641a24f98804ac97843423b76e"
+    },
+    "f1baa2c68d310497e5bc3eb4c25d6cc82f22a84a": {
+      "parents": [
+        "b63d07e854d23d0114c4dcfaa9c353384c00f96d",
+        "ae3deba4648814b73a88e5cf06e1be4ff23711f7"
+      ],
+      "tree": "2de1d5fe278dcfb4fd41b7463dce557d263bad5d"
+    },
+    "f2b32b32aabaf8c381e7f300156dfe9b7cac2322": {
+      "parents": [
+        "ca61f98fcfdfa96dd5ba9fea7e81f57c88462b31",
+        "470756139bd1f3fad17e35b04a77de06d9316695"
+      ],
+      "tree": "469eebc7ae467ce8dae448e7ba2f9a05da3855c2"
+    },
+    "fac19bb8b3764a73710ee8bad70bc99a98dc995c": {
+      "parents": [
+        "b9fa553cca271897ae490cf933adf677ad5ad939",
+        "d639240da41fd30d2809440645780901a7b2c123"
+      ],
+      "tree": "44c07e3ee9a6be8a55806283d1661bee517da727"
+    }
+  },
+  "evidenceBaseCommit": "d19f7aabb48a6f173af61ebd460c148a2fd26c27",
+  "failedHostedAttempt": {
+    "checkout": "f2b32b32aabaf8c381e7f300156dfe9b7cac2322",
+    "head": "470756139bd1f3fad17e35b04a77de06d9316695",
+    "job": 142996788176,
+    "workflowRun": 46746273564
+  },
+  "gitObjects": {
+    "0ed62896eb43bd563ee1905e4c82e724feb27aea": {
+      "file": "git-objects/0ed62896eb43bd563ee1905e4c82e724feb27aea.tree",
+      "type": "tree"
+    },
+    "126542c37394c2190ac52f646eaf743405aab773": {
+      "file": "git-objects/126542c37394c2190ac52f646eaf743405aab773.tree",
+      "type": "tree"
+    },
+    "2cbd4a373f9c104dfdd1b62c55184088255b5c8c": {
+      "file": "git-objects/2cbd4a373f9c104dfdd1b62c55184088255b5c8c.commit",
+      "type": "commit"
+    },
+    "2de1d5fe278dcfb4fd41b7463dce557d263bad5d": {
+      "file": "git-objects/2de1d5fe278dcfb4fd41b7463dce557d263bad5d.tree",
+      "type": "tree"
+    },
+    "3d2620d6b1c0057a9adfac423eb94c9d6f99d0c0": {
+      "file": "git-objects/3d2620d6b1c0057a9adfac423eb94c9d6f99d0c0.tree",
+      "type": "tree"
+    },
+    "44c07e3ee9a6be8a55806283d1661bee517da727": {
+      "file": "git-objects/44c07e3ee9a6be8a55806283d1661bee517da727.tree",
+      "type": "tree"
+    },
+    "469eebc7ae467ce8dae448e7ba2f9a05da3855c2": {
+      "file": "git-objects/469eebc7ae467ce8dae448e7ba2f9a05da3855c2.tree",
+      "type": "tree"
+    },
+    "470756139bd1f3fad17e35b04a77de06d9316695": {
+      "file": "git-objects/470756139bd1f3fad17e35b04a77de06d9316695.commit",
+      "type": "commit"
+    },
+    "6716328f68e0db5fcc7b6dd28accbf111028d680": {
+      "file": "git-objects/6716328f68e0db5fcc7b6dd28accbf111028d680.tree",
+      "type": "tree"
+    },
+    "824745d74618fcd5cbbc8d4801ac24e85c629801": {
+      "file": "git-objects/824745d74618fcd5cbbc8d4801ac24e85c629801.tree",
+      "type": "tree"
+    },
+    "86e7f9576de010641a24f98804ac97843423b76e": {
+      "file": "git-objects/86e7f9576de010641a24f98804ac97843423b76e.tree",
+      "type": "tree"
+    },
+    "8a3177d001c2587688661edf5662d62a4307625f": {
+      "file": "git-objects/8a3177d001c2587688661edf5662d62a4307625f.tree",
+      "type": "tree"
+    },
+    "a5b2ec8f3a310b7ff7a2c89eb378b422f7a993ed": {
+      "file": "git-objects/a5b2ec8f3a310b7ff7a2c89eb378b422f7a993ed.tree",
+      "type": "tree"
+    },
+    "ae3deba4648814b73a88e5cf06e1be4ff23711f7": {
+      "file": "git-objects/ae3deba4648814b73a88e5cf06e1be4ff23711f7.commit",
+      "type": "commit"
+    },
+    "b63d07e854d23d0114c4dcfaa9c353384c00f96d": {
+      "file": "git-objects/b63d07e854d23d0114c4dcfaa9c353384c00f96d.commit",
+      "type": "commit"
+    },
+    "c3e4f910e34348cce9f12d1d29aecd9f07e23d77": {
+      "file": "git-objects/c3e4f910e34348cce9f12d1d29aecd9f07e23d77.tree",
+      "type": "tree"
+    },
+    "c5f4a3e54e484dacb871aff56003a1153d788aa9": {
+      "file": "git-objects/c5f4a3e54e484dacb871aff56003a1153d788aa9.tree",
+      "type": "tree"
+    },
+    "ca61f98fcfdfa96dd5ba9fea7e81f57c88462b31": {
+      "file": "git-objects/ca61f98fcfdfa96dd5ba9fea7e81f57c88462b31.commit",
+      "type": "commit"
+    },
+    "e8b1e729c555fe6340587957afe4b22f52e0ed7a": {
+      "file": "git-objects/e8b1e729c555fe6340587957afe4b22f52e0ed7a.tree",
+      "type": "tree"
+    },
+    "f1baa2c68d310497e5bc3eb4c25d6cc82f22a84a": {
+      "file": "git-objects/f1baa2c68d310497e5bc3eb4c25d6cc82f22a84a.commit",
+      "type": "commit"
+    },
+    "f2b32b32aabaf8c381e7f300156dfe9b7cac2322": {
+      "file": "git-objects/f2b32b32aabaf8c381e7f300156dfe9b7cac2322.commit",
+      "type": "commit"
+    },
+    "fac19bb8b3764a73710ee8bad70bc99a98dc995c": {
+      "file": "git-objects/fac19bb8b3764a73710ee8bad70bc99a98dc995c.commit",
+      "type": "commit"
+    }
+  },
+  "implementation": {
+    "branch": "work/a04b-uz80as-oracle-20261201",
+    "head": "b63d07e854d23d0114c4dcfaa9c353384c00f96d",
+    "pr": 42,
+    "previousHead": "ca61f98fcfdfa96dd5ba9fea7e81f57c88462b31",
+    "syntheticCheckout": "2cbd4a373f9c104dfdd1b62c55184088255b5c8c"
+  },
+  "repository": "CrispStrobe/cowgol",
+  "sourceFiles": [
+    {
+      "file": "source/current/tests/assembler-oracles/inventory-generate-uz80as.mjs",
+      "gitBlob": "f876438b44297c941855cf13da01d84e81485ec2",
+      "gitMode": "100644",
+      "path": "tests/assembler-oracles/inventory-generate-uz80as.mjs",
+      "revision": "b63d07e854d23d0114c4dcfaa9c353384c00f96d",
+      "sha256": "f8fbf043ceb82b084149c4698ca6cca012e8786ff087fcc4a2ddc4e008d0db23",
+      "size": 2843
+    },
+    {
+      "file": "source/current/tests/assembler-oracles/inventory-generate.mjs",
+      "gitBlob": "736d2a9d7ea3d62c45315ad4468bd831465bd1ab",
+      "gitMode": "100644",
+      "path": "tests/assembler-oracles/inventory-generate.mjs",
+      "revision": "b63d07e854d23d0114c4dcfaa9c353384c00f96d",
+      "sha256": "246bf1fd384625a5247c1d2f31e2d5ea6537cd46b360ed4aa77323a07c59c9f6",
+      "size": 2420
+    },
+    {
+      "file": "source/current/tests/assembler-oracles/inventory.py",
+      "gitBlob": "598f64e8c66280b64a2f2f9f3e81bb60cc3dc4ac",
+      "gitMode": "100644",
+      "path": "tests/assembler-oracles/inventory.py",
+      "revision": "b63d07e854d23d0114c4dcfaa9c353384c00f96d",
+      "sha256": "fb34855c589e508a1431ced031848634aeaaaa3a8446119cb40fda39d50c82ea",
+      "size": 16796
+    },
+    {
+      "file": "source/current/tests/assembler-oracles/inventory_uz80as.py",
+      "gitBlob": "88e0aa16f6ac68cc6464a04f7a93bff7386fcca2",
+      "gitMode": "100644",
+      "path": "tests/assembler-oracles/inventory_uz80as.py",
+      "revision": "b63d07e854d23d0114c4dcfaa9c353384c00f96d",
+      "sha256": "f2ce166b1d8274d670475f4ed401d8da020e786a67793f71d37e61035b656cbb",
+      "size": 21640
+    },
+    {
+      "file": "source/current/tests/assembler-oracles/qualify.py",
+      "gitBlob": "cb973a4a2c3fca3d3d89b4b5464056f71f820862",
+      "gitMode": "100644",
+      "path": "tests/assembler-oracles/qualify.py",
+      "revision": "b63d07e854d23d0114c4dcfaa9c353384c00f96d",
+      "sha256": "047ee1ade7b69014be23d969bf50438a55046c57df75c477738175568e40e6df",
+      "size": 25294
+    },
+    {
+      "file": "source/current/tests/assembler-oracles/qualify_uz80as.py",
+      "gitBlob": "9b013946a57d65d92bb061657880274e2c9b9fa2",
+      "gitMode": "100644",
+      "path": "tests/assembler-oracles/qualify_uz80as.py",
+      "revision": "b63d07e854d23d0114c4dcfaa9c353384c00f96d",
+      "sha256": "9a4ee0035a340a9067ebdf8e5ee0fe1834add9001176cbf7bb147a3086cc35f7",
+      "size": 19351
+    },
+    {
+      "file": "source/current/tests/assembler-oracles/test_builder.py",
+      "gitBlob": "f21468ea8cdb9ec762b5dbffe82cf33a1bedfe9b",
+      "gitMode": "100644",
+      "path": "tests/assembler-oracles/test_builder.py",
+      "revision": "b63d07e854d23d0114c4dcfaa9c353384c00f96d",
+      "sha256": "c0156d7dc9ef285e8acfb66237caa27830118b476dbd56f16f60d0fe6b72a264",
+      "size": 7061
+    },
+    {
+      "file": "source/current/tests/assembler-oracles/test_harness.py",
+      "gitBlob": "137120910055c13f8b62ce75f5da87ec7f47e291",
+      "gitMode": "100644",
+      "path": "tests/assembler-oracles/test_harness.py",
+      "revision": "b63d07e854d23d0114c4dcfaa9c353384c00f96d",
+      "sha256": "33fde8a25f28a3f3ce713b45590a416d49e6d6504e02b37acca66e8b9fac78ab",
+      "size": 20434
+    },
+    {
+      "file": "source/current/tests/assembler-oracles/test_uz80as_builder.py",
+      "gitBlob": "6c49488507f4de65efe0fd0054b98b8f8df84fc6",
+      "gitMode": "100644",
+      "path": "tests/assembler-oracles/test_uz80as_builder.py",
+      "revision": "b63d07e854d23d0114c4dcfaa9c353384c00f96d",
+      "sha256": "d1c207a9136f20c64915a0edb669f9cd27b436a4ae4775c9fb5f1d1ff0e59020",
+      "size": 6577
+    },
+    {
+      "file": "source/current/tests/assembler-oracles/test_uz80as_harness.py",
+      "gitBlob": "e363f53acf0bec8ae72f211012d0c791d745817d",
+      "gitMode": "100644",
+      "path": "tests/assembler-oracles/test_uz80as_harness.py",
+      "revision": "b63d07e854d23d0114c4dcfaa9c353384c00f96d",
+      "sha256": "559fba3f13cf5b7b07fc82f520f39dc679952ba2f2b31e6224413579f4a17033",
+      "size": 18258
+    },
+    {
+      "file": "source/current/tests/assembler-oracles/test_uz80as_inventory.py",
+      "gitBlob": "b719fdb93ac3d32d9a84703bd4b7dfc767c7aece",
+      "gitMode": "100644",
+      "path": "tests/assembler-oracles/test_uz80as_inventory.py",
+      "revision": "b63d07e854d23d0114c4dcfaa9c353384c00f96d",
+      "sha256": "5090041b10c6deb6672cf904f051767c3bf8e1ff98f7b3f4bdfafcbac27ce6bc",
+      "size": 11890
+    },
+    {
+      "file": "source/current/tests/assembler-oracles/uz80as_cases.py",
+      "gitBlob": "94dcd72a33bc12ca500b8d68a8750c684ea5689e",
+      "gitMode": "100644",
+      "path": "tests/assembler-oracles/uz80as_cases.py",
+      "revision": "b63d07e854d23d0114c4dcfaa9c353384c00f96d",
+      "sha256": "ffbba6f8392640d66df081561a765878a8e4d2931acb8d06bc67cfc97bb5b27a",
+      "size": 18420
+    },
+    {
+      "file": "source/current/tests/assembler-oracles/z80_cases.py",
+      "gitBlob": "4912f250601072e1b7c9eb3262f99eeb7386746e",
+      "gitMode": "100644",
+      "path": "tests/assembler-oracles/z80_cases.py",
+      "revision": "b63d07e854d23d0114c4dcfaa9c353384c00f96d",
+      "sha256": "7207870d9fc4beaf8d4b23b0aadfc06d6c618e0338b257e4924db46a9f45af28",
+      "size": 31796
+    },
+    {
+      "file": "source/current/scripts/build-sjasmplus-oracle.py",
+      "gitBlob": "cb8848198c988e3a17eace83c9f5e2c34bd19171",
+      "gitMode": "100644",
+      "path": "scripts/build-sjasmplus-oracle.py",
+      "revision": "b63d07e854d23d0114c4dcfaa9c353384c00f96d",
+      "sha256": "9618a24d9c8d2fac25bb58b81a8ad642a44633ff5215bcdff22a0e19465f0755",
+      "size": 14208
+    },
+    {
+      "file": "source/current/scripts/build-uz80as-oracle.py",
+      "gitBlob": "8cafdfb6785c4d2936e72818ce4c3043769ba6ad",
+      "gitMode": "100644",
+      "path": "scripts/build-uz80as-oracle.py",
+      "revision": "b63d07e854d23d0114c4dcfaa9c353384c00f96d",
+      "sha256": "10fe1967ab71d56df4c4d98ff5dd864490bf7254b277aaec044d0ab767816e54",
+      "size": 9669
+    },
+    {
+      "file": "source/current/scripts/assemble-8080.py",
+      "gitBlob": "788bb167902e64aec6a404e4ab515631dfb11afc",
+      "gitMode": "100644",
+      "path": "scripts/assemble-8080.py",
+      "revision": "b63d07e854d23d0114c4dcfaa9c353384c00f96d",
+      "sha256": "1e2842ec355beb42712ee821e5536e1baf1cfb06e49e6ca72afc3915f85d2d9e",
+      "size": 9132
+    },
+    {
+      "file": "source/current/scripts/compile.py",
+      "gitBlob": "40c09d1befe00b2e3aedd6c33c86424c5967dafa",
+      "gitMode": "100644",
+      "path": "scripts/compile.py",
+      "revision": "b63d07e854d23d0114c4dcfaa9c353384c00f96d",
+      "sha256": "7bbbe8eee7aaba91b550f0fc3d43207dd69351a8aec9e13dc9f22c7b802d6e28",
+      "size": 12740
+    },
+    {
+      "file": "source/current/tests/build.py",
+      "gitBlob": "7485ef99c31338050f957a7f27bb2cf8291e4629",
+      "gitMode": "100644",
+      "path": "tests/build.py",
+      "revision": "b63d07e854d23d0114c4dcfaa9c353384c00f96d",
+      "sha256": "27e5e330465f0caf026efa53f41042e0bdac8ab4cf77ce52086c4c69d4c9b060",
+      "size": 2456
+    },
+    {
+      "file": "source/current/.github/workflows/assembler-oracles.yml",
+      "gitBlob": "5ffe29c48619cd5af232c6f6aca6701ad4352f0f",
+      "gitMode": "100644",
+      "path": ".github/workflows/assembler-oracles.yml",
+      "revision": "b63d07e854d23d0114c4dcfaa9c353384c00f96d",
+      "sha256": "b5cfefa7c8f9bbb03a7c9ec60013d37e69d64ef9b83303d6b5ccc5886ac2270b",
+      "size": 7630
+    },
+    {
+      "file": "source/baseline/tests/assembler-oracles/qualify.py",
+      "gitBlob": "0acad95b4f5d6fb0fb0051403f79f2f10b1eb971",
+      "gitMode": "100644",
+      "path": "tests/assembler-oracles/qualify.py",
+      "revision": "ca61f98fcfdfa96dd5ba9fea7e81f57c88462b31",
+      "sha256": "6e92447dd42bc1424b883d6773ae737db65d1416ca5800f486180bba7a171fa4",
+      "size": 24738
+    },
+    {
+      "file": "source/baseline/tests/assembler-oracles/qualify.py",
+      "gitBlob": "0acad95b4f5d6fb0fb0051403f79f2f10b1eb971",
+      "gitMode": "100644",
+      "path": "tests/assembler-oracles/qualify.py",
+      "revision": "470756139bd1f3fad17e35b04a77de06d9316695",
+      "sha256": "6e92447dd42bc1424b883d6773ae737db65d1416ca5800f486180bba7a171fa4",
+      "size": 24738
+    },
+    {
+      "file": "source/baseline/tests/assembler-oracles/qualify.py",
+      "gitBlob": "0acad95b4f5d6fb0fb0051403f79f2f10b1eb971",
+      "gitMode": "100644",
+      "path": "tests/assembler-oracles/qualify.py",
+      "revision": "f2b32b32aabaf8c381e7f300156dfe9b7cac2322",
+      "sha256": "6e92447dd42bc1424b883d6773ae737db65d1416ca5800f486180bba7a171fa4",
+      "size": 24738
+    },
+    {
+      "file": "source/current/tests/assembler-oracles/qualify.py",
+      "gitBlob": "cb973a4a2c3fca3d3d89b4b5464056f71f820862",
+      "gitMode": "100644",
+      "path": "tests/assembler-oracles/qualify.py",
+      "revision": "ae3deba4648814b73a88e5cf06e1be4ff23711f7",
+      "sha256": "047ee1ade7b69014be23d969bf50438a55046c57df75c477738175568e40e6df",
+      "size": 25294
+    },
+    {
+      "file": "source/current/tests/assembler-oracles/qualify.py",
+      "gitBlob": "cb973a4a2c3fca3d3d89b4b5464056f71f820862",
+      "gitMode": "100644",
+      "path": "tests/assembler-oracles/qualify.py",
+      "revision": "2cbd4a373f9c104dfdd1b62c55184088255b5c8c",
+      "sha256": "047ee1ade7b69014be23d969bf50438a55046c57df75c477738175568e40e6df",
+      "size": 25294
+    },
+    {
+      "file": "source/current/tests/assembler-oracles/qualify.py",
+      "gitBlob": "cb973a4a2c3fca3d3d89b4b5464056f71f820862",
+      "gitMode": "100644",
+      "path": "tests/assembler-oracles/qualify.py",
+      "revision": "f1baa2c68d310497e5bc3eb4c25d6cc82f22a84a",
+      "sha256": "047ee1ade7b69014be23d969bf50438a55046c57df75c477738175568e40e6df",
+      "size": 25294
+    },
+    {
+      "file": "source/baseline/tests/assembler-oracles/test_harness.py",
+      "gitBlob": "7accea26c898102e51c3f4ac966b78ce9ff4f786",
+      "gitMode": "100644",
+      "path": "tests/assembler-oracles/test_harness.py",
+      "revision": "ca61f98fcfdfa96dd5ba9fea7e81f57c88462b31",
+      "sha256": "e3bfb8b7fa64acba2e69d938b5163a155c9ad88ac6e7d116376e96a09652421b",
+      "size": 17007
+    },
+    {
+      "file": "source/baseline/tests/assembler-oracles/test_harness.py",
+      "gitBlob": "7accea26c898102e51c3f4ac966b78ce9ff4f786",
+      "gitMode": "100644",
+      "path": "tests/assembler-oracles/test_harness.py",
+      "revision": "470756139bd1f3fad17e35b04a77de06d9316695",
+      "sha256": "e3bfb8b7fa64acba2e69d938b5163a155c9ad88ac6e7d116376e96a09652421b",
+      "size": 17007
+    },
+    {
+      "file": "source/baseline/tests/assembler-oracles/test_harness.py",
+      "gitBlob": "7accea26c898102e51c3f4ac966b78ce9ff4f786",
+      "gitMode": "100644",
+      "path": "tests/assembler-oracles/test_harness.py",
+      "revision": "f2b32b32aabaf8c381e7f300156dfe9b7cac2322",
+      "sha256": "e3bfb8b7fa64acba2e69d938b5163a155c9ad88ac6e7d116376e96a09652421b",
+      "size": 17007
+    },
+    {
+      "file": "source/current/tests/assembler-oracles/test_harness.py",
+      "gitBlob": "137120910055c13f8b62ce75f5da87ec7f47e291",
+      "gitMode": "100644",
+      "path": "tests/assembler-oracles/test_harness.py",
+      "revision": "ae3deba4648814b73a88e5cf06e1be4ff23711f7",
+      "sha256": "33fde8a25f28a3f3ce713b45590a416d49e6d6504e02b37acca66e8b9fac78ab",
+      "size": 20434
+    },
+    {
+      "file": "source/current/tests/assembler-oracles/test_harness.py",
+      "gitBlob": "137120910055c13f8b62ce75f5da87ec7f47e291",
+      "gitMode": "100644",
+      "path": "tests/assembler-oracles/test_harness.py",
+      "revision": "2cbd4a373f9c104dfdd1b62c55184088255b5c8c",
+      "sha256": "33fde8a25f28a3f3ce713b45590a416d49e6d6504e02b37acca66e8b9fac78ab",
+      "size": 20434
+    },
+    {
+      "file": "source/current/tests/assembler-oracles/test_harness.py",
+      "gitBlob": "137120910055c13f8b62ce75f5da87ec7f47e291",
+      "gitMode": "100644",
+      "path": "tests/assembler-oracles/test_harness.py",
+      "revision": "f1baa2c68d310497e5bc3eb4c25d6cc82f22a84a",
+      "sha256": "33fde8a25f28a3f3ce713b45590a416d49e6d6504e02b37acca66e8b9fac78ab",
+      "size": 20434
+    }
+  ],
+  "verification": {
+    "allArchivedSourceBytesMatchRecordedGitBlobs": true,
+    "bothNewHeadsAndSyntheticCheckoutsHaveIdenticalRepairedHelperAndTest": true,
+    "bothOldHeadsHaveIdenticalSharedHelperAndTest": true,
+    "bothSyntheticCheckoutTreesEqualTheirImplementationTrees": true,
+    "evidenceBranchIsNotTheImplementationProducer": true,
+    "onlyTwoImplementationFilesChanged": true,
+    "testsRanOnFinalFileBytesBeforeSourceCommit": true
+  }
+}

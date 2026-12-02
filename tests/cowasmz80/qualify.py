@@ -352,7 +352,7 @@ class Qualification:
     def run(self):
         fixtures = native_fixtures()
         contextual = [(name, FIXTURES / (name + ".cow"), FIXTURES / (name + ".good"))
-                      for name in ("unsigned-dword", "indexed-long")]
+                      for name in ("unsigned-dword", "indexed-long", "intel-aliases")]
         all_fixtures = fixtures + contextual
         self.receipt["requiredNativeFixtures"] = [name for name, _, _ in fixtures]
         self.receipt["requiredContexts"] = [name for name, _, _ in contextual]

@@ -1,0 +1,84 @@
+{
+  "archive": {
+    "files": 4103,
+    "gitBlob": "820009f4b58d547bf73769599c1b2584768f1d19",
+    "manifestRecordsVerified": 4102,
+    "path": "local-evidence.tar.gz",
+    "sha256": "f16a364bc5baa77d41f2f801b0619c9d7ab8567a9d641d7370cbb0eaf333fd73",
+    "size": 5968677
+  },
+  "findings": [],
+  "kind": "independent-a04b-recovered-archive-review",
+  "limitations": [
+    "Read-only revalidation of the saved recovered run; no new native assembly or guest execution was performed by this review.",
+    "Hosted workflow completion and uploaded hosted artifacts remain a separate qualification gate.",
+    "Earlier local public raw attempts lost with the previous execution environment are not in this archive and were not reconstructed or verified.",
+    "Private corpus evidence is held separately in its private repositories; this archive review does not qualify those sources."
+  ],
+  "passed": true,
+  "reviewedAt": "2026-12-01T19:16:55.116865+00:00",
+  "schemaVersion": 1,
+  "source": {
+    "commit": "e7819c75222d32002da795350b43319e6ff92612",
+    "githubCommitTreeReadConfirmed": true,
+    "repository": "https://github.com/CrispStrobe/cowgol",
+    "tree": "8a9076d5a2835a3c74fa44488a27e8fc6f87b387"
+  },
+  "verification": {
+    "blockedOutputControlVerified": true,
+    "byCpu": {
+      "i8080": {
+        "derivativeReference:bytes-equal": 44,
+        "derivativeReference:rejected": 3,
+        "unchangedReference:rejected": 47
+      },
+      "z80": {
+        "derivativeReference:bytes-equal": 25,
+        "derivativeReference:rejected": 25,
+        "unchangedReference:rejected": 50
+      }
+    },
+    "cleanSourceReceipts": true,
+    "directiveEofDerivative": {
+      "bytes-equal": 69,
+      "rejected": 28
+    },
+    "exactManifestCoverageAndAllHashes": true,
+    "inventoryActualBytesLayoutDiagnosticsAndPerAttemptReceiptsVerified": true,
+    "inventoryAssemblerAttempts": 291,
+    "nativeCCompilationInputs": 25,
+    "nativePackagePayloadsVerified": 9,
+    "nativeSelectedInputsVerified": 43,
+    "oracleActualBytesOriginsSymbolsDiagnosticsAndPriorArtifactPreservationVerified": true,
+    "oracleAttempts": 174,
+    "oracleCases": 87,
+    "oracleCounts": {
+      "characterizations": 12,
+      "sharedRejections": 13,
+      "strictByteComparisons": 61,
+      "unsupported": 1
+    },
+    "originalAndDerivativeSourcesAndMapsVerified": 97,
+    "ownedValidImages": 97,
+    "ownedWholeImagesEqualPackagedPrograms": 96,
+    "publicAssemblyInputs": 97,
+    "publicCowgolPrograms": 96,
+    "publicInputSnapshotsComparedToGit": 52,
+    "publishedSourceFilesComparedToGit": 185,
+    "receiptSourceAndScriptHashesVerified": true,
+    "retainedCompilerArchiveSha256": "25c8e0a26cb10b2b0b33d34337251bc88b9028c71c19108fc847b403a2af4ba4",
+    "retainedCompilerPayloadsVerified": 31,
+    "retainedCompilerProducer": "a56c9ee3f8900d46adbe5abdb56e2fb603242384",
+    "safeUniqueRegularFiles": true,
+    "testsVerifiedFromArchivedLogs": {
+      "builder-controls": 10,
+      "harness-controls": 26,
+      "inventory-controls": 14,
+      "owned-8080-regressions": 33,
+      "owned-z80-regressions": 46
+    },
+    "unchangedReference": {
+      "rejected": 97
+    }
+  }
+}

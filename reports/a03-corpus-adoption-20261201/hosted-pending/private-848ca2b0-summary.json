@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "status": "pending",
+  "observed_at": "2026-12-01T17:59:01.970Z",
+  "head_commit": "848ca2b0bbb2f76f65a6e8f68ca8167529814ac6",
+  "head_tree": "144127dad9dce4039e1af3a07073b75c36ff4511",
+  "synthetic_merge_commit": "0e6762fbb31ef18a43ed1495a543ce7639a82d7c",
+  "synthetic_merge_tree": "144127dad9dce4039e1af3a07073b75c36ff4511",
+  "functional_compiler_pin": "34220949bcf4663e4f2d5896eef47401520bf1ff",
+  "selected_workflows": 4,
+  "required_jobs": 12,
+  "queued_jobs": 12,
+  "completed_successes": 0,
+  "reported_failures": 0,
+  "assigned_runners": 0,
+  "started_steps": 0,
+  "downloadable_artifacts": 0,
+  "queue_age_seconds": 1156,
+  "superseded_same_pr_runs": 27,
+  "superseded_noncompleted_runs": 0,
+  "actionable_cancellation": false,
+  "ci_mutations_performed": false,
+  "source_modified": false,
+  "scope": "Pending hosted evidence only; no hosted qualification claimed. Existing completed local qualification retains its original source pins.",
+  "private_evidence_archive": {
+    "bytes": 16416,
+    "sha256": "4f50b957cbb20179c2baba129578d228ca807b064f732b9faf35e401eddc06d0"
+  }
+}

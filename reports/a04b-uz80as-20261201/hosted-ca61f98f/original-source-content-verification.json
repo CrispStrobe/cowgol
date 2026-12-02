@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-01T21:59:43.667897+00:00",
+  "passed": true,
+  "head": "ca61f98fcfdfa96dd5ba9fea7e81f57c88462b31",
+  "producer": "0c24fd95a3177aac13833c94726669ba3d831ecd",
+  "tree": "86e7f9576de010641a24f98804ac97843423b76e",
+  "hostBuilds": [
+    {
+      "host": "ubuntu-24.04",
+      "system": "Linux",
+      "architecture": "x86_64",
+      "packageByteIdenticalToFreshProducer": true,
+      "sameHostComparedBuilds": 2,
+      "sourceInputs": 825,
+      "payloads": 31,
+      "bootstrapTools": 4
+    }
+  ],
+  "crossHostComparisonAvailableAndVerified": false,
+  "isolatedCoreAvailableAndVerified": false,
+  "scope": "Available source regeneration, package bytes and core receipts inspected; no new rebuild or execution"
+}

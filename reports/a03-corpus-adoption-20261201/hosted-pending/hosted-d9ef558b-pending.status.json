@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "status": "pending",
+  "queried_at_utc": "2026-12-01 18:02:14 UTC",
+  "repository": "CrispStrobe/cowgol",
+  "pr": 39,
+  "head_commit": "d9ef558b9abb77557f994a3faf4fefb52564ff0f",
+  "checkout_commit": "f5cdca4c00daa9028aafd9261351d784ab1aba06",
+  "source_tree": "940e407d40e32866ef30b3b7cca74f06232c91a4",
+  "applicable_workflows": 14,
+  "required_actual_jobs": 49,
+  "expected_artifact_zips": 51,
+  "workflow_states": {
+    "queued": 9,
+    "pending": 5
+  },
+  "instantiated_jobs": 22,
+  "job_states": {
+    "queued": 22
+  },
+  "check_runs": 22,
+  "check_states": {
+    "queued": 22
+  },
+  "actual_successful_jobs": 0,
+  "completed_job_steps": 0,
+  "all_instantiated_jobs_have_no_assigned_runner": true,
+  "dependent_jobs_not_yet_instantiated": 27,
+  "final_head_artifacts_downloaded": 0,
+  "final_head_artifacts_qualified": 0,
+  "qualification_pass_claimed": false,
+  "old_342_runs": {
+    "total": 32,
+    "cancelled": 23,
+    "skipped": 8,
+    "success": 1,
+    "active": 0
+  },
+  "note": "Prepared audit checkpoint only. Queued/pending jobs and prepared helpers do not satisfy hosted qualification; older receipts remain bound to their actual source."
+}
