@@ -1,6 +1,24 @@
 # L04a: checked Amiga CP/M image loading — 2 December 2026
 
-## Latest saved handoff
+## Current integration checkpoint
+
+Implementation [PR #46](https://github.com/CrispStrobe/cowgol/pull/46) is
+integrated at `cd3a20cebc4872c85c71d78d320f0c012e2d08e0`, retaining the exact
+qualified implementation `8a98e64e` / tree `8862edc6`. All six actual hosted
+jobs and five original archives passed the [complete audit](hosted-8a98e64e/README.md),
+including both operating systems' 64 loader cases and the native compiler
+cohorts. Prerequisite #45 integrated first at `41eb464c` after both of its
+actual routine jobs passed.
+
+The complete archive was published at evidence checkpoint `b1d4c762`
+before implementation integration. The [separate immutable receipt](integration-20261202/README.md)
+preserves the source, hosted, local/public archive and actual merge identities.
+The frozen local/hosted archives and earlier observations below remain unchanged.
+Evidence [PR #47](https://github.com/CrispStrobe/cowgol/pull/47) retains its own
+two actual routine jobs, main retarget and unchanged prospective-tree gate;
+its final evidence integration is not claimed complete here.
+
+## Historical queued handoff — 10:05 CET
 
 At **10:05 CET (09:05 UTC)**, neither of #45's two required routine jobs nor
 any of #46's six required implementation jobs had started. All eight were
@@ -22,8 +40,8 @@ has integrated and the prospective tree remains unchanged.
 The existing Amiga CP/M-68k loader now validates complete image bounds before
 changing guest memory. [Implementation PR #46](https://github.com/CrispStrobe/cowgol/pull/46)
 continues the saved repair branch instead of duplicating its work. The
-combined candidate passes its focused local replay; hosted qualification
-and integration remain separate gates at this checkpoint.
+combined candidate passed its focused local replay and subsequently completed
+the hosted and unchanged-tree integration gates recorded above.
 
 ## Sources and recovered work
 
@@ -106,7 +124,7 @@ and [independent review](local-8a98e64e/independent-review.json) are retained.
 Positive RAM snapshots were deleted after the test's byte-for-byte checks;
 the recorded observation hashes remain, and no raw snapshots are invented.
 
-## Hosted and integration gate
+## Hosted and integration contract
 
 Require six actual jobs for the final candidate: `build-linux`, `cgen-host`,
 `isolated-core`, `selected-targets`, and both Linux/Intel macOS Musashi jobs.
@@ -126,11 +144,12 @@ records both routine jobs still queued at **10:01:55 CET (09:01:55 UTC)**.
 Its source/preview proof passes; its full gate verifier deliberately exits
 2 with a pending diagnostic. A source proof is not a CI pass.
 
-The implementation is temporarily based on evidence #45. Integrate #45
-into main first, retarget #46 to main and require an unchanged prospective
-tree before its expected-head merge. Never merge #46 into the temporary
-evidence branch. This report is evidence work; it does not become a new
-implementation or package producer.
+The implementation was temporarily based on evidence #45. The required
+sequence is complete: #45 integrated into main, #46 retargeted to main with
+an unchanged prospective tree, and its expected-head merge produced
+`cd3a20ce`. The temporary evidence branch was never an integration destination.
+This report is evidence work; it does not become a new implementation or
+package producer. #47's own evidence gate remains separate.
 
 ## Remaining scope
 

@@ -1,0 +1,11 @@
+{
+  "localAuditEvidenceCommit": "bcf33fb2cd488eb657d0d9f0fc446c84d741e558",
+  "localAuditEvidenceTree": "2d1d904698241b01960490526bf4216a61b3393d",
+  "rawCommitFile": "bcf33fb2cd488eb657d0d9f0fc446c84d741e558.commit",
+  "rawCommitSha256": "2b6d9acf8cc7ef646e4a6242116e7b8e8f77bf4e1d6c77b3aea84efbc2ece5e9",
+  "archiveSha256": "d892f719a756f96fde6791799d22fd27b40063fd1440685affe36da35a5306b6",
+  "archiveSize": 7340528,
+  "implementationCommit": "8a98e64e58fdae96ddbff1c834b8fdd245660a4f",
+  "implementationTree": "8862edc62c00b05702ef0f9fb2a0e46b50efdb53",
+  "scope": "Original locally committed complete audit before byte-identical archive splitting. This is an evidence commit, not a new compiler or package producer. Remote publication may use different commit metadata; the indexed archive and actual implementation identities remain unchanged."
+}

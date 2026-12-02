@@ -1,0 +1,420 @@
+{
+  "head": "43f2a85f12e932df9b65fa0e2257a64fed5ac529",
+  "base": "23f31c0458bbcef7ed493bd14e6793e180bdf2e0",
+  "assumptions": {
+    "event": "pull_request",
+    "actions": [
+      "opened",
+      "synchronize",
+      "reopened"
+    ],
+    "labels": []
+  },
+  "actualJobsRequired": 18,
+  "workflowsRequired": 7,
+  "actualJobs": [
+    {
+      "workflow": ".github/workflows/brickwright.yml",
+      "workflowName": "Brickwright C bridge",
+      "jobId": "cgen-host",
+      "name": "cgen-host",
+      "matrix": {},
+      "needs": [],
+      "triggeringPaths": [
+        ".github/workflows/ccpp.yml",
+        ".github/workflows/musashi.yml",
+        "PLAN.md",
+        "README.md",
+        "doc/amigacpm-image-components.json",
+        "doc/amigacpm-image.md",
+        "doc/building.md",
+        "doc/core-build.md",
+        "doc/wasm-portability-roadmap.md",
+        "native_targets.py",
+        "reports/l04b-amiga-image-20261202/README.md",
+        "reports/l04b-amiga-image-20261202/remote-start.json",
+        "rt/amigacpm/image.ld",
+        "scripts/link-amigacpm.py",
+        "src/toolchains.py",
+        "tests/fixtures/amigacpm-image/common.s",
+        "tests/fixtures/amigacpm-image/data-bss.s",
+        "tests/fixtures/amigacpm-image/exit.s",
+        "tests/fixtures/amigacpm-image/expected.json",
+        "tests/test_amigacpm_build.py",
+        "tests/test_amigacpm_image.py"
+      ]
+    },
+    {
+      "workflow": ".github/workflows/ccpp.yml",
+      "workflowName": "C/C++ CI",
+      "jobId": "build-linux",
+      "name": "build-linux",
+      "matrix": {},
+      "needs": [],
+      "triggeringPaths": [
+        ".github/workflows/ccpp.yml",
+        ".github/workflows/musashi.yml",
+        "PLAN.md",
+        "README.md",
+        "doc/amigacpm-image-components.json",
+        "doc/amigacpm-image.md",
+        "doc/building.md",
+        "doc/core-build.md",
+        "doc/wasm-portability-roadmap.md",
+        "native_targets.py",
+        "reports/l04b-amiga-image-20261202/README.md",
+        "reports/l04b-amiga-image-20261202/remote-start.json",
+        "rt/amigacpm/image.ld",
+        "scripts/link-amigacpm.py",
+        "src/toolchains.py",
+        "tests/fixtures/amigacpm-image/common.s",
+        "tests/fixtures/amigacpm-image/data-bss.s",
+        "tests/fixtures/amigacpm-image/exit.s",
+        "tests/fixtures/amigacpm-image/expected.json",
+        "tests/test_amigacpm_build.py",
+        "tests/test_amigacpm_image.py"
+      ]
+    },
+    {
+      "workflow": ".github/workflows/core-build.yml",
+      "workflowName": "Cowgol isolated core and bootstrap",
+      "jobId": "isolated-core",
+      "name": "isolated-core",
+      "matrix": {},
+      "needs": [],
+      "triggeringPaths": [
+        "native_targets.py",
+        "rt/amigacpm/image.ld",
+        "scripts/link-amigacpm.py",
+        "src/toolchains.py",
+        "tests/fixtures/amigacpm-image/common.s",
+        "tests/fixtures/amigacpm-image/data-bss.s",
+        "tests/fixtures/amigacpm-image/exit.s",
+        "tests/fixtures/amigacpm-image/expected.json",
+        "tests/test_amigacpm_build.py",
+        "tests/test_amigacpm_image.py"
+      ]
+    },
+    {
+      "workflow": ".github/workflows/core-build.yml",
+      "workflowName": "Cowgol isolated core and bootstrap",
+      "jobId": "selected-targets",
+      "name": "selected-targets",
+      "matrix": {},
+      "needs": [],
+      "triggeringPaths": [
+        "native_targets.py",
+        "rt/amigacpm/image.ld",
+        "scripts/link-amigacpm.py",
+        "src/toolchains.py",
+        "tests/fixtures/amigacpm-image/common.s",
+        "tests/fixtures/amigacpm-image/data-bss.s",
+        "tests/fixtures/amigacpm-image/exit.s",
+        "tests/fixtures/amigacpm-image/expected.json",
+        "tests/test_amigacpm_build.py",
+        "tests/test_amigacpm_image.py"
+      ]
+    },
+    {
+      "workflow": ".github/workflows/cowasm-z80.yml",
+      "workflowName": "Owned native Z80 assembler",
+      "jobId": "native-opcodes",
+      "name": "Native opcode and failure oracles / ubuntu-24.04",
+      "matrix": {
+        "os": "ubuntu-24.04"
+      },
+      "needs": [],
+      "triggeringPaths": [
+        "rt/amigacpm/image.ld"
+      ]
+    },
+    {
+      "workflow": ".github/workflows/cowasm-z80.yml",
+      "workflowName": "Owned native Z80 assembler",
+      "jobId": "native-opcodes",
+      "name": "Native opcode and failure oracles / macos-15-intel",
+      "matrix": {
+        "os": "macos-15-intel"
+      },
+      "needs": [],
+      "triggeringPaths": [
+        "rt/amigacpm/image.ld"
+      ]
+    },
+    {
+      "workflow": ".github/workflows/musashi.yml",
+      "workflowName": "Musashi 68000 dependency isolation",
+      "jobId": "native",
+      "name": "68000 hosts and retained 68040 / ubuntu-24.04",
+      "matrix": {
+        "os": "ubuntu-24.04"
+      },
+      "needs": [],
+      "triggeringPaths": [
+        ".github/workflows/musashi.yml",
+        "native_targets.py",
+        "rt/amigacpm/image.ld",
+        "scripts/link-amigacpm.py",
+        "src/toolchains.py",
+        "tests/fixtures/amigacpm-image/common.s",
+        "tests/fixtures/amigacpm-image/data-bss.s",
+        "tests/fixtures/amigacpm-image/exit.s",
+        "tests/fixtures/amigacpm-image/expected.json",
+        "tests/test_amigacpm_build.py",
+        "tests/test_amigacpm_image.py"
+      ]
+    },
+    {
+      "workflow": ".github/workflows/musashi.yml",
+      "workflowName": "Musashi 68000 dependency isolation",
+      "jobId": "native",
+      "name": "68000 hosts and retained 68040 / macos-15-intel",
+      "matrix": {
+        "os": "macos-15-intel"
+      },
+      "needs": [],
+      "triggeringPaths": [
+        ".github/workflows/musashi.yml",
+        "native_targets.py",
+        "rt/amigacpm/image.ld",
+        "scripts/link-amigacpm.py",
+        "src/toolchains.py",
+        "tests/fixtures/amigacpm-image/common.s",
+        "tests/fixtures/amigacpm-image/data-bss.s",
+        "tests/fixtures/amigacpm-image/exit.s",
+        "tests/fixtures/amigacpm-image/expected.json",
+        "tests/test_amigacpm_build.py",
+        "tests/test_amigacpm_image.py"
+      ]
+    },
+    {
+      "workflow": ".github/workflows/source-reproducibility.yml",
+      "workflowName": "Original-source compiler reproducibility",
+      "jobId": "build",
+      "name": "Two original-source builds / ubuntu-24.04",
+      "matrix": {
+        "os": "ubuntu-24.04"
+      },
+      "needs": [],
+      "triggeringPaths": [
+        "native_targets.py",
+        "rt/amigacpm/image.ld",
+        "scripts/link-amigacpm.py",
+        "src/toolchains.py"
+      ]
+    },
+    {
+      "workflow": ".github/workflows/source-reproducibility.yml",
+      "workflowName": "Original-source compiler reproducibility",
+      "jobId": "build",
+      "name": "Two original-source builds / macos-15-intel",
+      "matrix": {
+        "os": "macos-15-intel"
+      },
+      "needs": [],
+      "triggeringPaths": [
+        "native_targets.py",
+        "rt/amigacpm/image.ld",
+        "scripts/link-amigacpm.py",
+        "src/toolchains.py"
+      ]
+    },
+    {
+      "workflow": ".github/workflows/source-reproducibility.yml",
+      "workflowName": "Original-source compiler reproducibility",
+      "jobId": "compare-hosts",
+      "name": "Compare original-source Linux and macOS packages",
+      "matrix": {},
+      "needs": "build",
+      "triggeringPaths": [
+        "native_targets.py",
+        "rt/amigacpm/image.ld",
+        "scripts/link-amigacpm.py",
+        "src/toolchains.py"
+      ]
+    },
+    {
+      "workflow": ".github/workflows/wasm-cpm-board.yml",
+      "workflowName": "Cowgol CP/M WASM and bw-board",
+      "jobId": "build",
+      "name": "Fresh compiler build and native COM comparison",
+      "matrix": {},
+      "needs": [],
+      "triggeringPaths": [
+        "native_targets.py",
+        "rt/amigacpm/image.ld",
+        "scripts/link-amigacpm.py",
+        "src/toolchains.py"
+      ]
+    },
+    {
+      "workflow": ".github/workflows/wasm-cpm-board.yml",
+      "workflowName": "Cowgol CP/M WASM and bw-board",
+      "jobId": "node",
+      "name": "Node 22 / ubuntu-24.04",
+      "matrix": {
+        "os": "ubuntu-24.04"
+      },
+      "needs": "build",
+      "triggeringPaths": [
+        "native_targets.py",
+        "rt/amigacpm/image.ld",
+        "scripts/link-amigacpm.py",
+        "src/toolchains.py"
+      ]
+    },
+    {
+      "workflow": ".github/workflows/wasm-cpm-board.yml",
+      "workflowName": "Cowgol CP/M WASM and bw-board",
+      "jobId": "node",
+      "name": "Node 22 / windows-latest",
+      "matrix": {
+        "os": "windows-latest"
+      },
+      "needs": "build",
+      "triggeringPaths": [
+        "native_targets.py",
+        "rt/amigacpm/image.ld",
+        "scripts/link-amigacpm.py",
+        "src/toolchains.py"
+      ]
+    },
+    {
+      "workflow": ".github/workflows/wasm-cpm-board.yml",
+      "workflowName": "Cowgol CP/M WASM and bw-board",
+      "jobId": "node",
+      "name": "Node 22 / macos-15-intel",
+      "matrix": {
+        "os": "macos-15-intel"
+      },
+      "needs": "build",
+      "triggeringPaths": [
+        "native_targets.py",
+        "rt/amigacpm/image.ld",
+        "scripts/link-amigacpm.py",
+        "src/toolchains.py"
+      ]
+    },
+    {
+      "workflow": ".github/workflows/wasm-cpm-board.yml",
+      "workflowName": "Cowgol CP/M WASM and bw-board",
+      "jobId": "browser",
+      "name": "Browser page and worker / chromium",
+      "matrix": {
+        "browser": "chromium"
+      },
+      "needs": "build",
+      "triggeringPaths": [
+        "native_targets.py",
+        "rt/amigacpm/image.ld",
+        "scripts/link-amigacpm.py",
+        "src/toolchains.py"
+      ]
+    },
+    {
+      "workflow": ".github/workflows/wasm-cpm-board.yml",
+      "workflowName": "Cowgol CP/M WASM and bw-board",
+      "jobId": "browser",
+      "name": "Browser page and worker / firefox",
+      "matrix": {
+        "browser": "firefox"
+      },
+      "needs": "build",
+      "triggeringPaths": [
+        "native_targets.py",
+        "rt/amigacpm/image.ld",
+        "scripts/link-amigacpm.py",
+        "src/toolchains.py"
+      ]
+    },
+    {
+      "workflow": ".github/workflows/wasm-cpm-board.yml",
+      "workflowName": "Cowgol CP/M WASM and bw-board",
+      "jobId": "browser",
+      "name": "Browser page and worker / webkit",
+      "matrix": {
+        "browser": "webkit"
+      },
+      "needs": "build",
+      "triggeringPaths": [
+        "native_targets.py",
+        "rt/amigacpm/image.ld",
+        "scripts/link-amigacpm.py",
+        "src/toolchains.py"
+      ]
+    }
+  ],
+  "labelGatedSkippedDefinitions": [
+    {
+      "workflow": ".github/workflows/assembler-oracles.yml",
+      "jobId": "sjasmplus",
+      "if": "github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'ci:assembler-oracles')"
+    },
+    {
+      "workflow": ".github/workflows/assembler-oracles.yml",
+      "jobId": "uz80as",
+      "if": "github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'ci:assembler-oracles')"
+    },
+    {
+      "workflow": ".github/workflows/brickwright-8051.yml",
+      "jobId": "stc89c52rc",
+      "if": "${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:compiler')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:compiler')) }}"
+    },
+    {
+      "workflow": ".github/workflows/brickwright-embedded.yml",
+      "jobId": "plan",
+      "if": "${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:compiler')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:compiler')) }}"
+    },
+    {
+      "workflow": ".github/workflows/brickwright-embedded.yml",
+      "jobId": "build",
+      "if": "${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:compiler')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:compiler')) }}"
+    },
+    {
+      "workflow": ".github/workflows/brickwright-retro.yml",
+      "jobId": "native-retro",
+      "if": "${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:compiler')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:compiler')) }}"
+    },
+    {
+      "workflow": ".github/workflows/brickwright-riscv.yml",
+      "jobId": "riscv32-console",
+      "if": "${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:compiler')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:compiler')) }}"
+    },
+    {
+      "workflow": ".github/workflows/brickwright-rp2040.yml",
+      "jobId": "rp2040-sram",
+      "if": "${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:compiler')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:compiler')) }}"
+    },
+    {
+      "workflow": ".github/workflows/brickwright-targets.yml",
+      "jobId": "plan",
+      "if": "${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:compiler')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:compiler')) }}"
+    },
+    {
+      "workflow": ".github/workflows/brickwright-targets.yml",
+      "jobId": "build",
+      "if": "${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:compiler')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:compiler')) }}"
+    },
+    {
+      "workflow": ".github/workflows/brickwright-wasm.yml",
+      "jobId": "wasm32",
+      "if": "${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:compiler')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:compiler')) }}"
+    },
+    {
+      "workflow": ".github/workflows/brickwright-wasm.yml",
+      "jobId": "compiler-tools",
+      "if": "${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:compiler')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:compiler')) }}"
+    },
+    {
+      "workflow": ".github/workflows/brickwright.yml",
+      "jobId": "eater6502-rom",
+      "if": "${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:compiler')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:compiler')) }}"
+    },
+    {
+      "workflow": ".github/workflows/brickwright.yml",
+      "jobId": "avr-profiles",
+      "if": "${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:compiler')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:compiler')) }}"
+    }
+  ],
+  "note": "Skipped placeholders provide no qualification. Pending actual jobs remain gates. Source-only changes alter source/package closure and therefore retain the unconditional source-reproducibility and portable-source package workflows."
+}

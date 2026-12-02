@@ -48,3 +48,45 @@ Broader D03 packages, GNU tool distribution, the retained 68040/FPU
 disposition, browser compilation and physical-device qualification remain
 separate work. This task does not change the package-wide false default
 payload policy result.
+
+## Saved implementation and local qualification
+
+Published checkpoints preserve the scope/audit at `ecfb6435`, producer at
+`f3da85a0`, independent tests at `1f0ccc13`, and isolated production,
+component record and native CI at `85171989`. Later reconciliation preserves
+the frozen #47 candidate `23f31c04` and integrated #46 main `cd3a20ce`.
+That reconciliation changes evidence and documentation, not the producer.
+
+The independent test producer `19d69f3a` passes eight methods, 155
+expected-status commands, 75 checks, 37 images and 33 whole-image reference
+comparisons. It executes three original text/data/BSS/COMMON fixtures and
+three exact-capacity cases, with independent RAM snapshots for the original
+fixtures. Clean isolated producer `07cdddec` passes 141 expected-status
+commands, all 46 existing compiler execution oracles, all 46 whole-image
+comparisons, six example images and seven component-source digests. Missing
+layout input preserves all 52 images and restoration recovers successfully.
+
+Independent review verifies paths containing spaces, rejected input mutation,
+a falsely successful assembler with no object, and an actual GNU ELF orphan
+section. Its CI gap is repaired: the native workflow requires both new suites;
+Musashi also triggers for producer/layout/test changes.
+
+A preliminary build-description error was repaired before the published
+producer. A later source-isolation attempt exhausted the shared filesystem
+before it could save its captured make output; the successful clean replay
+uses a separate temporary filesystem. Neither attempt is a qualification
+pass, and unavailable bytes are not reconstructed. The local archive records
+their evidence limits separately.
+
+Current-head hosted jobs, source-bound artifacts and an unchanged integration
+tree remain required. Integrate #47 first, retarget this task to main, then
+verify the tested tree; its temporary prerequisite branch is not an
+integration destination.
+
+The [reviewed gate inventory](hosted-gates-43f2a85f.json) requires **18 actual
+jobs across seven workflows** without opt-in labels: native compiler, host C,
+two core/selected jobs, two Musashi jobs, two Z80 jobs, three original-source
+reproducibility jobs and seven portable CP/M producer/consumer jobs. Disabled
+label-only jobs are not passes. The [static review](static-review-43f2a85f.json)
+checks 236 local links/anchors, workflow keys and invoked test paths, as well
+as all seven scoped source digests, against its recorded source tree.
