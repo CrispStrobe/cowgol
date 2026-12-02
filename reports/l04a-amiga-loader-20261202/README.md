@@ -1,5 +1,24 @@
 # L04a: checked Amiga CP/M image loading — 2 December 2026
 
+## Latest saved handoff
+
+At **10:05 CET (09:05 UTC)**, neither of #45's two required routine jobs nor
+any of #46's six required implementation jobs had started. All eight were
+queued with no steps; no new hosted pass is claimed. The exact
+[#45 status](hosted-pending/pr45-final-status-20261202T090504Z.json) and
+[#46 status and prepared audit](hosted-pending/continuation/prepared-audit-state.json)
+are retained separately from the earlier immutable snapshots. The
+[continuation guide](hosted-pending/continuation/README.md) locates every
+job, expected archive and source-bound verifier.
+
+Local qualification and evidence publication are complete. Evidence
+[PR #47](https://github.com/CrispStrobe/cowgol/pull/47) remains draft; it has
+its own routine checks and exact-tree integration gate. Preserve the order
+**#45 → #46 → #47**, with each retargeted to main only when its prerequisite
+has integrated and the prospective tree remains unchanged.
+
+## Implementation scope
+
 The existing Amiga CP/M-68k loader now validates complete image bounds before
 changing guest memory. [Implementation PR #46](https://github.com/CrispStrobe/cowgol/pull/46)
 continues the saved repair branch instead of duplicating its work. The

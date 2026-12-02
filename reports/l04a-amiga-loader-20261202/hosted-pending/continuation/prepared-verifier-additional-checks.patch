@@ -1,0 +1,47 @@
+--- initial/verify-hosted.py
++++ prepared/verify-hosted.py
+@@ -120,6 +120,8 @@
+     assert source_count == 117
+     assert verify_source_map(d["testSources"]) == 2
+     assert len(d["commands"]) == 28 and all(x["passed"] for x in d["commands"])
++    commands = {c["name"]: c for c in d["commands"]}
++    assert len(commands) == 28
+     for command in d["commands"]:
+         expected, actual = command["expectedExitStatus"], command["exitStatus"]
+         assert actual == expected if expected is not None else actual != 0
+@@ -138,17 +140,35 @@
+     cpu = json.loads(outputs[0])
+     assert cpu["completed"] and cpu["cases"] == 4 and cpu["resetChecks"] == 4
+     assert cpu["arithmetic"] == {"byteResult": 128, "wordResult": 65535, "ccr": 25}
++    assert cpu["flow"] == {"result": 0x1234567d, "memory": 0x12345678, "loopIterations": 3}
+     assert cpu["trap"] == {"handlerExecutions": 1, "result": 43}
+     assert cpu["lineF"] == {"handlerExecutions": 1, "result": 42}
+     fpu = json.loads((base / "lx68k-fpu-execution.stdout").read_bytes())
+     assert fpu["completed"] and fpu["integerResult"] == fpu["memoryResult"] == 42
+     assert fpu["singleBits"] == 0x42280000
++    assert fpu["cpu"] == "68040" and fpu["cases"] == fpu["resetChecks"] == 1
++    assert d["checks"]["68000Execution"] == {
++        "passed": True, "profiles": 3, "casesPerProfile": 4, "result": cpu}
++    assert d["checks"]["68040FpuExecution"] == {"passed": True, "result": fpu}
++    assert d["checks"]["invalidProfiles"] == {
++        "passed": True, "laterCpuOrPmmuControls": 6, "invalidProfileControl": True}
++    for rejected in ("010", "EC020", "020", "030", "040", "PMMU", "invalid-profile"):
++        command = commands["reject-" + rejected]
++        assert command["expectedExitStatus"] is None and command["exitStatus"] != 0
++        expected = ("M68K_68000_ONLY must be 0 or 1" if rejected == "invalid-profile" else
++                    "M68K_68000_ONLY requires later CPU variants and PMMU to be disabled")
++        assert expected in (base / ("reject-" + rejected + ".stderr")).read_text()
++    assert d["checks"]["sourceAndLinkedClosure"] == {
++        "passed": True, "68000Hosts": ["amigacpmemu", "ataritosemu"], "fullFpuControl": "lx68kemu"}
+     for host, output in (("amigacpmemu", b"M\n"), ("ataritosemu", b"M68K\n")):
+         assert (base / (host + "-loader.stdout")).read_bytes() == output
+         assert (base / (host + "-loader.stderr")).read_bytes() == b""
+         assert sha((base / (host + ".prg")).read_bytes()) == d["checks"]["hostLoaders"][host]["imageSha256"]
+         assert (base / (host + "-bad-magic.stdout")).read_bytes() == b""
+         assert b"bad magic number" in (base / (host + "-bad-magic.stderr")).read_bytes()
++        assert d["checks"]["hostLoaders"][host] == {
++            "passed": True, "imageSha256": sha((base / (host + ".prg")).read_bytes()),
++            "stdout": output.decode(), "exitStatus": 0, "badMagicRejected": True}
+     symbols = re.compile(r"\b_?(?:float(?:32|64|x80|128)_[A-Za-z0-9_]+|(?:int|uint)(?:32|64)_to_float[A-Za-z0-9_]+|m68040_fpu_op[01]|m68881_mmu_ops|pmmu_translate_addr)\b")
+     for host in ("amigacpmemu", "ataritosemu"):
+         assert not symbols.search((base / (host + "-symbols.stdout")).read_text())

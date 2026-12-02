@@ -1,0 +1,18 @@
+{
+  "scope": "Local source-bound receipt used to validate verifier before hosted artifacts were available; not hosted qualification",
+  "sourceCommit": "8a98e64e58fdae96ddbff1c834b8fdd245660a4f",
+  "sourceTree": "8862edc62c00b05702ef0f9fb2a0e46b50efdb53",
+  "result": {
+    "sourceInputs": 54,
+    "testSources": 2,
+    "commands": 130,
+    "caseChecks": 64,
+    "malformedImages": 51,
+    "validExecutions": 11,
+    "allocationFailures": 1,
+    "nonseekableInputs": 1,
+    "fixtureHashes": 63,
+    "exactExpectedRamHashes": 11,
+    "hostBinaryMatchesMusashiReceipt": true
+  }
+}
