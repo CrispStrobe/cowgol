@@ -15,7 +15,21 @@ simplerule(
 
 
 @Rule
-def musashilib(self, name, m68kconf: Target = None):
+def musashilib(self, name, m68kconf: Target = None, cpu_only=False):
+    # Keep the original FPU/PMMU closure for general Musashi consumers.
+    # The explicit 68000 profile must also build when those sources are absent.
+    fpu_sources = [] if cpu_only else [
+        "third_party/musashi/m68kmmu.h",
+        "third_party/musashi/softfloat/softfloat.c",
+        "third_party/musashi/softfloat/softfloat.h",
+        "third_party/musashi/softfloat/milieu.h",
+        "third_party/musashi/softfloat/mamesf.h",
+    ]
+    fpu_deps = [] if cpu_only else [
+        "third_party/musashi/softfloat/softfloat-macros",
+        "third_party/musashi/softfloat/softfloat-specialize",
+        "third_party/musashi/m68kfpu.c",
+    ]
     clibrary(
         replaces=self,
         srcs=[
@@ -24,17 +38,9 @@ def musashilib(self, name, m68kconf: Target = None):
             "third_party/musashi/m68kcpu.h",
             "third_party/musashi/m68kdasm.c",
             "third_party/musashi/m68k.h",
-            "third_party/musashi/m68kmmu.h",
-            "third_party/musashi/softfloat/softfloat.c",
-            "third_party/musashi/softfloat/softfloat.h",
-            "third_party/musashi/softfloat/milieu.h",
-            "third_party/musashi/softfloat/mamesf.h",
             "third_party/musashi+m68kops",
-        ],
-        deps=[
-            "third_party/musashi/softfloat/softfloat-macros",
-            "third_party/musashi/softfloat/softfloat-specialize",
-            "third_party/musashi/m68kfpu.c",
-        ],
+        ] + fpu_sources,
+        deps=fpu_deps,
+        cflags=["-DM68K_68000_ONLY=1"] if cpu_only else [],
         hdrs={"m68kconf.h": m68kconf},
     )

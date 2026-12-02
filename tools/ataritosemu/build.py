@@ -4,6 +4,7 @@ from third_party.musashi.build import musashilib
 musashilib(
     name="musashi",
     m68kconf="tools/ataritosemu/m68kconf.h",
+    cpu_only=True,
 )
 
 cprogram(
