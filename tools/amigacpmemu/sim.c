@@ -24,10 +24,10 @@ void disassemble_program();
 #define READ_BYTE(BASE, ADDR) (BASE)[ADDR]
 #define READ_WORD(BASE, ADDR) (((BASE)[ADDR]<<8) |			\
 							  (BASE)[(ADDR)+1])
-#define READ_LONG(BASE, ADDR) (((BASE)[ADDR]<<24) |			\
-							  ((BASE)[(ADDR)+1]<<16) |		\
-							  ((BASE)[(ADDR)+2]<<8) |		\
-							  (BASE)[(ADDR)+3])
+#define READ_LONG(BASE, ADDR) (((uint32_t)(BASE)[ADDR]<<24) |			\
+							  ((uint32_t)(BASE)[(ADDR)+1]<<16) |		\
+							  ((uint32_t)(BASE)[(ADDR)+2]<<8) |		\
+							  (uint32_t)(BASE)[(ADDR)+3])
 
 #define WRITE_BYTE(BASE, ADDR, VAL) (BASE)[ADDR] = (VAL)&0xff
 #define WRITE_WORD(BASE, ADDR, VAL) (BASE)[ADDR] = ((VAL)>>8) & 0xff;		\
@@ -227,6 +227,13 @@ void cpu_instr_callback(int apc)
 	}
 }
 
+static void load_error(const char* message)
+{
+	/* There is no guest CPU state to disassemble before a successful load. */
+	fprintf(stderr, "%s\n", message);
+	exit(EXIT_FAILURE);
+}
+
 static void load_program(FILE* fd)
 {
 	/* The Amiga CP/M-68k header looks like this:
@@ -241,35 +248,58 @@ static void load_program(FILE* fd)
 	 * 1c
 	 */
 
-	fseek(fd, 0, SEEK_SET);
-	if (fread(g_ram, 1, 0x1c, fd) != 0x1c)
-		exit_error("couldn't read CP/M-68k header");
-	
-	if (READ_WORD(g_ram, 0x00) == 0x601b)
-		exit_error("non contiguous segments are not supported");
+	uint8_t header[0x1c];
+	if (fseek(fd, 0, SEEK_SET) != 0)
+		load_error("couldn't seek to CP/M-68k header");
+	if (fread(header, 1, sizeof(header), fd) != sizeof(header))
+		load_error("couldn't read CP/M-68k header");
 
-	if (READ_WORD(g_ram, 0x00) != 0x601a)
-		exit_error("bad magic number, not an Amiga CP/M-68k executable");
+	if (READ_WORD(header, 0x00) == 0x601b)
+		load_error("non contiguous segments are not supported");
 
-	if (READ_LONG(g_ram, 0x16) != 0x500)
-		exit_error("unsupported excution address");
+	if (READ_WORD(header, 0x00) != 0x601a)
+		load_error("bad magic number, not an Amiga CP/M-68k executable");
 
-	if (READ_WORD(g_ram, 0x1a) != 0xffff)
-		exit_error("relative binaries are not supported");
+	if (READ_LONG(header, 0x16) != INIT_PC)
+		load_error("unsupported execution address");
 
-	uint32_t text_size = READ_LONG(g_ram, 0x02);
-	uint32_t data_size = READ_LONG(g_ram, 0x06);
-	uint32_t bss_size = READ_LONG(g_ram, 0x0a);
-	uint32_t file_size = text_size + data_size;
+	if (READ_WORD(header, 0x1a) != 0xffff)
+		load_error("relative binaries are not supported");
 
-	if (fread(g_ram+0x500, 1, file_size, fd) != file_size)
-		exit_error("couldn't read program data");
+	uint32_t text_size = READ_LONG(header, 0x02);
+	uint32_t data_size = READ_LONG(header, 0x06);
+	uint32_t bss_size = READ_LONG(header, 0x0a);
+	size_t capacity = sizeof(g_ram) - INIT_PC;
 
-	uint32_t bss_start = 0x500 + file_size;
-	uint32_t bss_end = bss_start + bss_size;
-	for (uint32_t addr=bss_start; addr<bss_end; addr++)
-			WRITE_BYTE(g_ram, addr, 0);
+	/* Check each addend before summing it. Host size_t may itself be 32-bit. */
+	if (text_size < 2)
+		load_error("CP/M-68k text does not contain an entry instruction");
+	if (text_size > capacity)
+		load_error("CP/M-68k text segment exceeds guest RAM");
+	capacity -= text_size;
+	if (data_size > capacity)
+		load_error("CP/M-68k data segment exceeds guest RAM");
+	capacity -= data_size;
+	if (bss_size > capacity)
+		load_error("CP/M-68k BSS segment exceeds guest RAM");
 
+	size_t file_size = (size_t)text_size + data_size;
+	uint8_t* image = malloc(file_size);
+	if (!image)
+		load_error("couldn't allocate CP/M-68k load buffer");
+	if (fread(image, 1, file_size, fd) != file_size)
+	{
+		free(image);
+		load_error("couldn't read program data");
+	}
+
+	/* Publish only after the whole image has been checked and read. Keep the
+	 * historical header bytes at low RAM and ignore non-loaded file suffixes.
+	 * The symbol table and disk padding are not part of text/data/BSS. */
+	memcpy(g_ram, header, sizeof(header));
+	memcpy(g_ram + INIT_PC, image, file_size);
+	memset(g_ram + INIT_PC + file_size, 0, bss_size);
+	free(image);
 }
 
 static void syntax_error(void)

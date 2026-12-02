@@ -26,6 +26,7 @@ Cowgol is a small-system language and compiler toolchain spanning historical com
 | STC89C52RC / MCS-51 | [8051 runtime](brickwright-8051.md) |
 | W65C02 ROM | [Eater 65C02](brickwright.md#native-eater-65c02-rom) |
 | CP/M 8080/Z80 and DOS 8086 | [Native computer ports](brickwright-retro.md) |
+| Amiga CP/M-68k absolute images | [Checked image loading](amigacpm-loader.md), [68000 host dependency profile](musashi-68000.md) |
 | RV32IMAC freestanding console | [RISC-V runtime](brickwright-riscv.md) |
 | RP2040 SRAM loader | [RP2040 runtime](brickwright-rp2040.md) |
 | WASI and typed WASM host | [WebAssembly](brickwright-wasm.md) |
