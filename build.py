@@ -14,12 +14,15 @@ if config.cpm_package_build:
         "cowasm-for-8080-with-nncgen": "cowasm",
         "cowasm-for-z80-with-nncgen": "cowasm",
     }
-    items = {"bin/" + name: "src/" + stage + "+" + name
-             for name, stage in stages.items()}
+    # Each source module already owns its bin/ export rules. Depend on those
+    # outputs instead of defining a second producer for the same path.
+    inputs = ["src/" + stage + "+" + name for name, stage in stages.items()]
+    inputs += ["bin/" + name for name in stages]
+    items = {}
     if config.include_zmac_reference:
         items["bin/zmac"] = "third_party/zmac"
     export(name="cpm-package-inputs", items=items,
-           deps=["rt/cpm+cowgolcoo", "rt/cpmz+cowgolcoo"])
+           deps=inputs + ["rt/cpm+cowgolcoo", "rt/cpmz+cowgolcoo"])
 elif config.core_build:
     # The graph materialises every registered rule, so the profile must select
     # its toolchains before source build files are imported.
