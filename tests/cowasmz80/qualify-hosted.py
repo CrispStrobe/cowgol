@@ -2,7 +2,7 @@
 """Measure and execute the owned Z80 assembler on both native CP/M hosts.
 
 This gate builds the same archz80.cow source for 8080 and Z80 guests, checks
-its actual static image/workspace capacity, and executes three independently
+its actual static image/workspace capacity, and executes seven independently
 specified finite assembler cases on each guest. The optional native cpmemu
 loads a COM directly and emulates BDOS against host files; this is explicitly
 not a real CCP/OS disk-boot or physical-hardware qualification.
@@ -103,11 +103,41 @@ end
 """
 # On an intermediate pass finish=258; after the conditional shrinks it is 257.
 # The final quotient is -10, followed by RET. No retained-assembler output is
-# used as the expected result for any of the three guest execution cases.
+# used as the expected result for any of the guest execution cases.
 SHRINKING_BYTES = bytes.fromhex("f6c9")
+COMPATIBILITY_SOURCE = """org 100h
+assert __end-__start == 8
+assert __start+8 <= __end
+assert __start
+assert -1 <= 4294967295
+assert 4294967295 == 4294967295
+__start:
+mvi a,42
+sta __value
+mvi m,255
+__value: db 0
+__end: ret
+defm "Ab$'c""D",0
+defm 'E"f''G',255
+end
+"""
+# MVI A,42; STA 0107h; MVI M,255; DB 0; RET, then exact quoted data.
+# Assertions emit no bytes; quoted strings preserve case and both delimiters.
+COMPATIBILITY_BYTES = bytes.fromhex("3e2a 320701 36ff 00 c9 4162242763224400 4522662747ff")
+FALSE_ASSERTIONS = {
+    "false-assert-equality": "org 100h\nassert __value == -1\n__value equ 4294967295\nend\n",
+    "false-assert-ordering": "org 100h\nassert __value <= -1\n__value equ 4294967295\nend\n",
+}
+BATCH_PROMOTION_SOURCE = ("org 100h\n" + "jr far\n" * 130
+                          + "jr nz,near\nnop\nnear:\n"
+                          + ("db " + ",".join(["0"] * 16) + "\n") * 16
+                          + "far: ret\nend\n")
+# 130 JP instructions target 0389h. The following conditional JR stays short
+# with displacement +1, followed by NOP, 256 initialized bytes and RET.
+BATCH_PROMOTION_BYTES = bytes.fromhex("c38903") * 130 + bytes.fromhex("200100") + bytes(256) + b"\xc9"
 LIMITATIONS = [
     "Execution uses optional native cpmemu with direct COM loading and host-backed BDOS, not real CCP/OS disk boot.",
-    "Only the three finite assembler inputs per guest host are executed; unrestricted self-assembly or corpus-sized inputs are not qualified.",
+    "Only the seven finite assembler inputs per guest host are executed; unrestricted self-assembly or corpus-sized inputs are not qualified.",
     "Measured guest images are qualification artifacts, not new default build exports.",
 ]
 
@@ -405,6 +435,54 @@ def qualify_host(gate, tools, owned, host, runtime, backend, linker, retro):
                            "metadata": metadata})
 
         gate.case(row, "shrinking-forward-division", work, SHRINKING_SOURCE, shrinking_case)
+
+        def compatibility_case(case_dir, record):
+            completed(execute(case_dir, "intel-aliases-assertions"))
+            emitted = expected_file(case_dir / "output.bin", COMPATIBILITY_BYTES)
+            metadata = metadata_file(case_dir / "layout.jsn", {
+                "schemaVersion": 1, "architecture": "z80", "origin": 256,
+                "imageEnd": 279, "imageSize": 23, "initialSP": None,
+                "symbols": {"TOP": None, "WS": None, "LOMEM": None},
+                "stackBytes": None, "workspaceBytes": None,
+            })
+            record.update({"completed": True, "expectedImageHex": COMPATIBILITY_BYTES.hex(),
+                           "fileBytes": len(emitted), "metadata": metadata})
+
+        gate.case(row, "intel-aliases-assertions", work, COMPATIBILITY_SOURCE, compatibility_case)
+
+        def false_assertion_case(case_dir, record):
+            previous_image = (valid_dir / "output.bin").read_bytes()
+            previous_metadata = (valid_dir / "layout.jsn").read_bytes()
+            (case_dir / "output.bin").write_bytes(previous_image)
+            (case_dir / "layout.jsn").write_bytes(previous_metadata)
+            stdout = execute(case_dir, record["id"])
+            require("INPUT.ASM:2:" in stdout and "assertion failed" in stdout
+                    and "Finished with" not in stdout,
+                    "guest did not report the expected located assertion failure")
+            require((case_dir / "output.bin").read_bytes() == previous_image,
+                    "failed guest assertion replaced the prior image")
+            require((case_dir / "layout.jsn").read_bytes() == previous_metadata,
+                    "failed guest assertion replaced the prior metadata")
+            record.update({"expectedDiagnostic": True, "priorImageAndMetadataPreserved": True,
+                           "previousImageSha256": hashlib.sha256(previous_image).hexdigest(),
+                           "previousMetadataSha256": hashlib.sha256(previous_metadata).hexdigest()})
+
+        for name, source in FALSE_ASSERTIONS.items():
+            gate.case(row, name, work, source, false_assertion_case)
+
+        def batch_promotion_case(case_dir, record):
+            completed(execute(case_dir, "batch-forward-relaxation"))
+            emitted = expected_file(case_dir / "output.bin", BATCH_PROMOTION_BYTES)
+            metadata = metadata_file(case_dir / "layout.jsn", {
+                "schemaVersion": 1, "architecture": "z80", "origin": 256,
+                "imageEnd": 906, "imageSize": 650, "initialSP": None,
+                "symbols": {"TOP": None, "WS": None, "LOMEM": None},
+                "stackBytes": None, "workspaceBytes": None,
+            })
+            record.update({"completed": True, "expectedImageHex": BATCH_PROMOTION_BYTES.hex(),
+                           "fileBytes": len(emitted), "metadata": metadata})
+
+        gate.case(row, "batch-forward-relaxation", work, BATCH_PROMOTION_SOURCE, batch_promotion_case)
         row["status"] = "passed"
     except Exception as error:
         row["status"] = "failed"

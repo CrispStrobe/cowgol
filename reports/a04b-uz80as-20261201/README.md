@@ -1,18 +1,33 @@
 # A04b: optional native uz80as oracle and public source inventory
 
-**The published process-boundary repair `b63d07e8` passes all 92 focused
-local controls. Fresh hosted qualification remains pending; A04b is not
-merged or a production provider.** [Implementation PR #42](https://github.com/CrispStrobe/cowgol/pull/42)
-and [evidence PR #43](https://github.com/CrispStrobe/cowgol/pull/43) keep their
-separate source and evidence identities.
+**A04b's scoped optional native oracle is qualified and integrated.**
+[Implementation PR #42](https://github.com/CrispStrobe/cowgol/pull/42) merged
+at `645ac9ce3af0bae8f43b9419934068a6a8fd7302` from `b63d07e8`, retaining exact
+qualified tree `e8b1e729c555fe6340587957afe4b22f52e0ed7a`, after all **18 actual
+hosted jobs** passed. The [completed hosted audit](hosted-b63d07e8/README.md)
+independently verifies all **21 archives / 11,082 files**, the producing
+checkout `2cbd4a3`, original-source packages, all six portable consumers,
+both native oracle cohorts on Linux/Intel macOS and the complete public
+inventory. [Evidence PR #43](https://github.com/CrispStrobe/cowgol/pull/43)
+retains its own routine checks and integration gate; its documentation
+commits do not become compiler/oracle producers.
 
-The latest [macOS process-race report](macos-process-race/README.md) preserves
-the actual failed shared-harness job on A03 `47075613`, the bounded repair,
-pre-fix regression, independent real-child controls and source identities.
-#42 is saved at `b63d07e8`; #39 incorporates it at `ae3deba4`. Their fresh
-18/53-job gates remain open at the saved 23:19:30 CET snapshot. The final
-guard requires both direct-child exit and process-group absence before
-accepting the signal race; existing or inaccessible groups remain failures.
+The stacked [A03 compatibility PR #39](https://github.com/CrispStrobe/cowgol/pull/39)
+subsequently passed all **53 actual hosted jobs**, retargeted to main with
+its unchanged qualified tree `2de1d5fe`, and integrated at
+`91be4e4a028616d179f7ac47b755d733f5763c03`. Both main and master were verified
+at that commit. The [integration receipt](hosted-b63d07e8/integration-receipt.json)
+records both merges, their parents and exact trees. The
+[initial 2 December branch audit](../continuation-20261202/README.md)
+accounts for all 114 direct remote heads before those integrations.
+
+The [macOS process-race report](macos-process-race/README.md) remains the
+frozen record of the failed shared-harness job on A03 `47075613`, the bounded
+repair, pre-fix regression and independent real-child controls. Its saved
+23:19:30 CET snapshot had the 18/53-job gates pending; the later completed
+qualification above has its own source-bound records. The guard requires
+both direct-child exit and process-group absence before accepting the signal
+race; existing or inaccessible groups remain failures.
 
 The earlier [macOS path-repair report](macos-paths/README.md) records an actual
 hosted failure at `d397e9a5`, the portable reproduction and saved repair,
@@ -29,8 +44,8 @@ Its 3,899-file repair archive is separate from the unchanged 4,103-file
 The [historical path-repair hosted continuation](hosted-ca61f98f/README.md) preserves
 **6/18 completed actual jobs** at its 1 December 21:59:36 UTC snapshot,
 eight independently verified archives containing 2,254 files, and six full
-job logs. Twelve required outcomes remain open; the saved partial results
-do not qualify integration. All earlier evidence below keeps its original
+job logs. Twelve required outcomes were still open at that historical cutoff;
+those partial results were not used to qualify the later integration. All earlier evidence below keeps its original
 source identity.
 
 ## Reconciliation before this increment
@@ -221,7 +236,7 @@ source and test logs. Earlier observed outcomes are only historical context;
 this archive does not claim to reconstruct or independently verify their raw
 logs. No source edit from the published checkpoints was lost.
 
-## Historical hosted snapshot and current continuation gates
+## Historical hosted snapshot and remaining continuation
 
 [The selected Linux/macOS oracle run](https://github.com/CrispStrobe/cowgol/actions/runs/46723023353)
 now runs both pinned native oracles and, in each uz80as job, the full public
@@ -234,20 +249,23 @@ The historical [saved status snapshot](hosted-status.json) records six selected 
 11 created actual jobs still queued, zero completed successes, and 12 skipped
 placeholders. More dependent jobs can be created later. This is not a claim
 that 11 is the eventual full qualification job count, and skips are not passes.
-The current repaired source is `b63d07e8`; its complete selected contract is
-18 actual jobs across six workflows. A03 incorporates the same repair at
-`ae3deba4` and requires 53 actual jobs across 15 workflows. See the
-[current continuation](macos-process-race/README.md); the prior `ca61f98f`
-partial audit remains frozen at its original source and cutoff.
+The repaired source `b63d07e8` subsequently completed all 18 actual jobs
+across six workflows, while A03 `ae3deba4` completed all 53 actual jobs across
+15 workflows. Their integrations are recorded above. The original snapshots,
+failed attempts and `ca61f98f` partial audit remain frozen at their source
+identities and cutoffs.
 
-1. Obtain every selected result for `b63d07e8`, inspect failures and verify
-   actual hosted archives and producer/merge-tree identities.
-2. Reconcile any subsequent main changes, especially A03 #39; changes to owned
-   assembler source require fresh combined-tree evidence.
-3. Integrate #42 only after its complete gates pass. Retarget #43 to main and
-   apply its own checks. The separate A04a tracker update in #41 is already
-   integrated and preserved by the current implementation/evidence branches.
-   Keep main/master synchronized after qualified integration.
+1. Reconcile this evidence PR #43 against integrated main, preserve all
+   source-bound archives, and require its applicable routine checks.
+2. Reconcile A03 evidence #38 with that finalized evidence head. If stacked
+   temporarily for parallel qualification, integrate #43 first, retarget #38
+   to main and verify its unchanged prospective tree before integration.
+3. Reconcile L03a #44 against the finalized predecessor evidence tree and
+   require its six actual combined-tree hosted gates. A temporary #38 base
+   may qualify that prospective tree in parallel; retarget to main only after
+   #38 integrates, then verify the same tree. Freeze predecessor heads before
+   stacking, preserve history, and never merge into the temporary base.
+   Keep main/master synchronized after each qualified integration.
 4. Continue research with explicit dialect/build-context cohorts in the
    companion private repositories. Those sources, diagnostics and archives
    remain private and are not included here.

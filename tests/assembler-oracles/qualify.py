@@ -175,6 +175,18 @@ def run_command(command: list[str], work: Path, timeout: float = 10,
                     os.killpg(process.pid, signal.SIGKILL)
                 except ProcessLookupError:
                     pass
+                except PermissionError:
+                    # Darwin can deny a group signal when only a zombie is
+                    # left. Reap an exited child, then require the group to be
+                    # gone. Probe without delivering a signal to a reused ID.
+                    if process.poll() is None:
+                        raise
+                    try:
+                        os.killpg(process.pid, 0)
+                    except ProcessLookupError:
+                        pass
+                    else:
+                        raise
                 process.wait(timeout=5)
                 break
             time.sleep(0.01)

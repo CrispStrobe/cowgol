@@ -414,7 +414,7 @@ DoD:
 
 ### A03
 
-**Execution status (1 December 2026): native/portable production increment integrated; remaining consumers and distribution open.**
+**Execution status (2 December 2026): native/portable production and public corpus-compatibility increments integrated; remaining consumer and distribution gates open.**
 [PR #33](https://github.com/CrispStrobe/cowgol/pull/33) integrated at `25a0c9d1`
 after all 30 selected actual hosted jobs passed. Evidence PR #34 integrated
 at `f140190f` with its exact qualified tree. The
@@ -429,10 +429,19 @@ Its [continuation report](../reports/a03-z80-adoption-20261201/README.md)
 records actual local qualification, all six compiler and six reference-emulator
 consumers, original-source reconstruction on Linux/macOS, 23 verified hosted
 archives and the exact integration receipt. A separate private compatibility
-repair has integrated after its own ten hosted jobs; corpus Z80 still selects
-the explicit reference assembler.
-Private corpus, application assets, the historical relocatable-object route
-and removal of zmac from default distributions remain open. The full
+repair integrated after its own ten hosted jobs; at that checkpoint corpus
+Z80 still selected the explicit reference assembler.
+The public corpus-compatibility prerequisite subsequently integrated through
+[PR #39](https://github.com/CrispStrobe/cowgol/pull/39) at
+`91be4e4a028616d179f7ac47b755d733f5763c03`. Its qualified head `ae3deba4`, tree
+`2de1d5fe278dcfb4fd41b7463dce557d263bad5d`, includes A04b's shared runner repairs
+and passed all 53 selected actual hosted jobs before integration. Retargeting
+from the temporary A04b prerequisite branch to main preserved that exact tree.
+The [integration receipt](../reports/a04b-uz80as-20261201/hosted-b63d07e8/integration-receipt.json)
+records the implemented order and identities. Private-corpus consumer
+integration has its own source/artifact gates; application assets, the
+historical relocatable-object route and removal of zmac from default
+distributions remain open. Full A03 and P02 are not complete. The full
 acceptance contract below is unchanged.
 
 **Implement and adopt the required Z80 assembler route.**
@@ -463,12 +472,17 @@ DoD:
 
 ### A04
 
-**Execution status (1 December 2026): scoped A04a native oracle integrated
-through [PR #40](https://github.com/CrispStrobe/cowgol/pull/40) at `b9fa553c`,
-after all 16 actual selected hosted jobs passed. The Linux/Intel macOS
-archives, exact source trees and implementation integration are recorded in the
-[continuation report](../reports/a04a-sjasmplus-20261201/README.md).
-A04b hosted qualification and production/portable alternatives remain OPEN.** The
+**Execution status (2 December 2026): scoped A04a and A04b native oracles
+integrated.** [PR #40](https://github.com/CrispStrobe/cowgol/pull/40) merged
+at `b9fa553c` after all 16 actual selected hosted jobs passed; its
+[continuation report](../reports/a04a-sjasmplus-20261201/README.md) preserves
+the source and artifact evidence. [PR #42](https://github.com/CrispStrobe/cowgol/pull/42)
+merged at `645ac9ce` after all 18 actual selected hosted jobs passed, with
+all 21 archives independently verified on the exact qualified tree. The
+[completed A04b audit](../reports/a04b-uz80as-20261201/hosted-b63d07e8/README.md)
+records both Linux/Intel macOS oracles and package/consumer verification.
+A04c/A04d production and portable alternatives and D03 distribution gates
+remain OPEN. The
 [candidate assessment](assembler-oracles-20261201.md) identifies pinned
 SjASMPlus and uz80as sources and concrete compatibility gaps. Neither is
 currently a Cowgol provider. The [A04a guide](sjasmplus-oracle.md) describes
@@ -499,10 +513,11 @@ Take one bounded child increment per PR:
 | A04c | An explicitly selected native alternative, only if a candidate's coverage justifies it | Complete claimed emitted/inline syntax, JR relaxation and layout contract, original-source diagnostics, failed-output preservation, native regression and CP/M execution gates |
 | A04d | Optional WASM alternative, only after A04c and a measured product need | Exact dependency/source inventory and reconstruction, all six Node/browser consumers, fresh state, quotas, cancellation/recovery and truthful capability/payload records |
 
-**A04b continuation (1 December 2026): implemented and locally qualified;
-hosted gates OPEN.** [PR #42](https://github.com/CrispStrobe/cowgol/pull/42)
-contains pinned native uz80as tooling at `b63d07e8`, reconciled with integrated
-main `fac19bb8`. The continuation repairs hidden stdout errors and invalid
+**A04b continuation (1–2 December 2026): scoped native oracle COMPLETE and
+integrated.** [PR #42](https://github.com/CrispStrobe/cowgol/pull/42) merged
+at `645ac9ce` from pinned implementation `b63d07e8`, exact qualified tree
+`e8b1e729c555fe6340587957afe4b22f52e0ed7a`, after all 18 actual hosted jobs and
+21 downloaded artifact archives passed independent verification. The continuation repairs hidden stdout errors and invalid
 source-line attribution in the inventory. The preceding `d397e9a5` run passed 87 reviewed
 expectations and the 10/26/19 focused control suites. The earlier `e7819c75`
 owned 8080/Z80 regression results remain separately identified. Its public emitted-source
@@ -525,10 +540,14 @@ race. `b63d07e8` requires confirmed child exit and group absence before
 accepting that signal error; 92 focused local methods pass. The
 [process-repair report](../reports/a04b-uz80as-20261201/macos-process-race/README.md)
 preserves the original failure, regression and source proof. Its 18 fresh
-hosted jobs remain open; the reconciled A03 candidate `ae3deba4` requires
-53 actual jobs on combined tree `2de1d5fe`. Earlier results retain their
-original sources and do not qualify either new tree.
-A04c/A04d production and portable alternatives remain separate.
+hosted jobs subsequently passed, and the complete audit verifies 825 original
+package source inputs, 30 reconstructed payloads and all six portable
+consumers alongside the independent native oracles. The reconciled A03
+candidate `ae3deba4` then passed all 53 actual jobs on combined tree `2de1d5fe`
+and integrated at `91be4e4a` after #42. Earlier results retain their original
+sources; frozen queue/failure receipts remain unchanged. Evidence #43/#38
+still requires its own routine checks and reconciliation. A04c/A04d production
+and portable alternatives remain separate.
 
 DoD for A04a/A04b:
 

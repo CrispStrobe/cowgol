@@ -40,6 +40,9 @@ var emitting: uint8 := 0;
 # Operand values may reference previous-pass labels until layout converges.
 # A separate dry validation pass checks their final ranges before any output.
 var validating: uint8 := 0;
+# Discover branch promotions only against an unchanged layout. New records
+# take effect in the following pass, so a scan never mixes address generations.
+var discoveringPromotions: uint8 := 0;
 var initialBytes: uint8[3];
 var programCounterSet: uint8;
 var currentInsn: [Symbol];
@@ -382,7 +385,7 @@ sub ReadToken(): (token: Token) is
         tokenNumber := number as int32;
         if number > 2147483647 then tokenWide := 1; end if;
 		token := TOKEN_NUMBER;
-	elseif (c >= 'A') and (c <= 'Z') then
+	elseif ((c >= 'A') and (c <= 'Z')) or (c == '_') then
 		loop
 			AccumulateTokenByte();
 
@@ -406,13 +409,14 @@ sub ReadToken(): (token: Token) is
 			tokenSymbol := [psymbol];
 		end if;
 		token := TOKEN_IDENTIFIER;
-	elseif (c == '\'') then
+	elseif (c == '\'') or (c == '"') then
         # Character data is case-sensitive and does not elide '$'.
+        var delimiter := c;
         loop
             c := GetC();
-            if c == '\'' then
+            if c == delimiter then
                 c := GetC();
-                if c != '\'' then
+                if c != delimiter then
                     UngetC(c);
                     break;
                 end if;
@@ -1092,6 +1096,54 @@ sub Displacement(operand: [Operand]) is
     if operand.kind == OPERAND_INDEX then Emit8(operand.value as uint8); end if;
 end sub;
 
+# Intel spellings used by existing inline assembly, with their own operand
+# grammar. M is the HL-indirect byte only here; Z80 conditions stay unchanged.
+sub MviCb implements SymbolCallback is
+    var dest: Operand;
+    if ReadOperand(&dest) != ',' then SimpleError("expected two operands"); end if;
+    var reg: uint8;
+    if dest.kind == OPERAND_BYTE then reg := dest.reg;
+    elseif (dest.kind == OPERAND_CONDITION) and (dest.reg == 7) then reg := 6;
+    else BadOperand(); end if;
+    ExpectExpression();
+    CheckByte();
+    Emit8(0x06 | (reg<<3)); Emit8(tokenNumber as uint8);
+end sub;
+
+sub StaCb implements SymbolCallback is
+    ExpectExpression();
+    if validating != 0 then CheckAddress(); end if;
+    Emit8(0x32); EmitWord(tokenNumber as uint16);
+end sub;
+
+# Assertions constrain the final layout, not provisional forward values.
+# Keep the supported comparisons local to ASSERT rather than broadening the
+# arithmetic expression grammar. The wide bit distinguishes -1 from 0xffffffff.
+sub AssertCb implements SymbolCallback is
+    var separator := ReadExpression();
+    var lhs := tokenNumber;
+    var lhsWide := tokenWide;
+    var lhsUnknown := expressionUnknown;
+    if (separator != '=') and (separator != '<') then
+        RequireEnd(separator);
+        if (validating != 0) and (lhsUnknown == 0) and (lhs == 0) then
+            SimpleError("assertion failed");
+        end if;
+        return;
+    end if;
+    Expect('=');
+    ExpectExpression();
+    if (validating != 0) and (lhsUnknown == 0) and (expressionUnknown == 0) then
+        var accepted: uint8 := 0;
+        if lhsWide == tokenWide then
+            if ((separator == '=') and (lhs == tokenNumber))
+                or ((separator == '<') and (lhs <= tokenNumber)) then accepted := 1; end if;
+        elseif (separator == '<') and (lhsWide < tokenWide) then accepted := 1;
+        end if;
+        if accepted == 0 then SimpleError("assertion failed"); end if;
+    end if;
+end sub;
+
 sub LdCb implements SymbolCallback is
     var dest: Operand; var src: Operand;
     var value: uint16; var address: uint16;
@@ -1292,7 +1344,11 @@ sub JumpCb implements SymbolCallback is
             if validating != 0 then
                 SimpleError("DJNZ displacement out of range (-128..127); far expansion is not supported");
             end if;
-        elseif promoted == 0 then Promote(); promoted := 1;
+        elseif promoted == 0 then
+            if discoveringPromotions != 0 then Promote();
+            elseif validating != 0 then
+                SimpleError("JR displacement changed after relaxation");
+            end if;
         end if;
     end if;
     if (instruction != 0x10) and (promoted != 0) then
@@ -1455,6 +1511,7 @@ sub InitialiseSymbolTable() is
         { "SHR", OP_SHR, OperatorCb, &s, 255, 0, 0, 0, 0, 1, 0, 0, 0 },
         { "DB", 0, DbCb, &s, 255, 0, 0, 0, 0, 1, 0, 0, 0 },
         { "DEFB", 0, DbCb, &s, 255, 0, 0, 0, 0, 1, 0, 0, 0 },
+        { "DEFM", 0, DbCb, &s, 255, 0, 0, 0, 0, 1, 0, 0, 0 },
         { "DW", 0, DwCb, &s, 255, 0, 0, 0, 0, 1, 0, 0, 0 },
         { "DEFW", 0, DwCb, &s, 255, 0, 0, 0, 0, 1, 0, 0, 0 },
         { "DWORD", 0, DwordCb, &s, 255, 0, 0, 0, 0, 1, 0, 0, 0 },
@@ -1468,7 +1525,10 @@ sub InitialiseSymbolTable() is
         { "ELSE", 0, ElseCb, &s, 255, 0, 0, 0, 0, 1, 0, 0, 0 },
         { "ENDIF", 0, EndIfCb, &s, 255, 0, 0, 0, 0, 1, 0, 0, 0 },
         { "TITLE", 0, TitleCb, &s, 255, 0, 0, 0, 0, 1, 0, 0, 0 },
+        { "ASSERT", 0, AssertCb, &s, 255, 0, 0, 0, 0, 1, 0, 0, 0 },
         { "LD", 0, LdCb, &s, 255, 0, 0, 0, 0, 1, 0, 0, 0 },
+        { "MVI", 0, MviCb, &s, 255, 0, 0, 0, 0, 1, 0, 0, 0 },
+        { "STA", 0, StaCb, &s, 255, 0, 0, 0, 0, 1, 0, 0, 0 },
         { "EX", 0, ExCb, &s, 255, 0, 0, 0, 0, 1, 0, 0, 0 },
         { "RET", 0, RetCb, &s, 255, 0, 0, 0, 0, 1, 0, 0, 0 },
         { "RST", 0, RstCb, &s, 255, 0, 0, 0, 0, 1, 0, 0, 0 },
@@ -1810,7 +1870,12 @@ loop
     pass := pass + 1;
     Pass();
     CheckSetConvergence();
-    if (pass >= 2) and (labelsChanged == 0) then break; end if;
+    if discoveringPromotions != 0 then
+        discoveringPromotions := 0;
+        if labelsChanged == 0 then break; end if;
+    elseif (pass >= 2) and (labelsChanged == 0) then
+        discoveringPromotions := 1;
+    end if;
     if pass >= 32 then
         # Unknown layout expressions request another pass. A missing symbol
         # is still an undefined use, whereas defined but cyclic expressions
