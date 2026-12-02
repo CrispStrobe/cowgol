@@ -124,7 +124,7 @@ jobs:
           COWASM8080="$PWD/bin/cowasm-for-8080-with-nncgen" python3 tests/test_cowasm8080.py -v
           COWASMZ80="$PWD/bin/cowasm-for-z80-with-nncgen" python3 tests/test_cowasmz80.py -v
           node tests/cowasm8080/qualify.mjs bin/cowasm-for-8080-with-nncgen \
-            dist/cpm-wasm-tools .obj/bw-board .obj/cpm-wasm-native/manifest.json \
+            dist/cpm-wasm-reference .obj/bw-board .obj/cpm-wasm-native/manifest.json \
             .obj/cowasm8080-native-receipt.json bin/cowasm-for-8080-with-ncpm bin/cowasm-for-8080-with-ncpmz
       - uses: actions/upload-artifact@v4
         with:
