@@ -1,0 +1,65 @@
+{
+  "path": "hosted-8a98e64e-complete.tar.gz",
+  "root": "cowgol-l04a-hosted-8a98e64e",
+  "size": 7340528,
+  "sha256": "d892f719a756f96fde6791799d22fd27b40063fd1440685affe36da35a5306b6",
+  "indexedFiles": 3229,
+  "indexedBytes": 27595676,
+  "implementation": "8a98e64e58fdae96ddbff1c834b8fdd245660a4f",
+  "hostedCheckout": "62b5167880f852211c95ec6120784617228a7c66",
+  "tree": "8862edc62c00b05702ef0f9fb2a0e46b50efdb53",
+  "pr45Integration": "41eb464c27cd290a2029b9210d8b067a2032f5ec",
+  "contents": "Six original ZIPs, eight complete decoded job logs, raw metadata, extracted artifacts, source/preview/integration objects, initial observations and verification scripts.",
+  "partSizeLimit": 1048576,
+  "parts": [
+    {
+      "path": "hosted-8a98e64e-complete.tar.gz.part001",
+      "offset": 0,
+      "size": 1048576,
+      "sha256": "39797ed3786327a66a7f2ad4b48d25d502ce2350fe320adbba34d1b59348a9b2"
+    },
+    {
+      "path": "hosted-8a98e64e-complete.tar.gz.part002",
+      "offset": 1048576,
+      "size": 1048576,
+      "sha256": "520f6a6e60e9719a57ef226449ae0bf36500e719571e004e754bb563170bf400"
+    },
+    {
+      "path": "hosted-8a98e64e-complete.tar.gz.part003",
+      "offset": 2097152,
+      "size": 1048576,
+      "sha256": "39110887be56db251300813fb712f477888adc131bae09f3f4ca12d7bd7eb1c6"
+    },
+    {
+      "path": "hosted-8a98e64e-complete.tar.gz.part004",
+      "offset": 3145728,
+      "size": 1048576,
+      "sha256": "81b89dafbf79503d511aefff4df7d7e3d55468bc568925e4cbde60f720a5af88"
+    },
+    {
+      "path": "hosted-8a98e64e-complete.tar.gz.part005",
+      "offset": 4194304,
+      "size": 1048576,
+      "sha256": "8adbb22d962c56780e36d3cbb3dde23474e32b920f06d5faea6618180dbd62bd"
+    },
+    {
+      "path": "hosted-8a98e64e-complete.tar.gz.part006",
+      "offset": 5242880,
+      "size": 1048576,
+      "sha256": "21a7efd2189be27825b346ef8e8b68a8d6666b4d883f0f98fab422038d8c54fa"
+    },
+    {
+      "path": "hosted-8a98e64e-complete.tar.gz.part007",
+      "offset": 6291456,
+      "size": 1048576,
+      "sha256": "858d839db55557a700996fa50f2e3a66f3e8ce11ac6e692e5d280be6299d0acd"
+    },
+    {
+      "path": "hosted-8a98e64e-complete.tar.gz.part008",
+      "offset": 7340032,
+      "size": 496,
+      "sha256": "b3936d6257700aaacce0755564e24f8b6cfd632c2fa6b92e833798941d521bc4"
+    }
+  ],
+  "reassembly": "Concatenate parts in listed order; verify every part size/digest and the complete archive size/digest before extraction."
+}

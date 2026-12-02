@@ -1,0 +1,117 @@
+{
+  "status": "passed",
+  "implementation": "8a98e64e58fdae96ddbff1c834b8fdd245660a4f",
+  "hostedCheckout": "62b5167880f852211c95ec6120784617228a7c66",
+  "tree": "8862edc62c00b05702ef0f9fb2a0e46b50efdb53",
+  "jobs": [
+    143336982529,
+    143336983433,
+    143336983548,
+    143336983819,
+    143336984236,
+    143336984930
+  ],
+  "archives": [
+    {
+      "id": 15589340426,
+      "name": "musashi-68000-ubuntu-24.04",
+      "size": 191982,
+      "sha256": "a703f1e852cc32d6eafa792f64c9862ace419a161c20ea0015de745f2daca738",
+      "members": 387
+    },
+    {
+      "id": 15588113559,
+      "name": "musashi-68000-macos-15-intel",
+      "size": 275562,
+      "sha256": "03617492f81e874f3adcf7ff2ddaa5a9f9e5715798255d9b2566b3e9a78f417f",
+      "members": 387
+    },
+    {
+      "id": 15589121889,
+      "name": "cowasm-z80-native-qualification",
+      "size": 1716361,
+      "sha256": "7d522f13ae4408cb14e7d6568b8d16812c79f9c0bc16d8f1e89ac3b083ef8e38",
+      "members": 1186
+    },
+    {
+      "id": 15589640759,
+      "name": "cowgol-selected-target-evidence",
+      "size": 31679,
+      "sha256": "043867d57e3ee2d3406de92314aebf31c4af38667925768281d8557f9695a788",
+      "members": 22
+    },
+    {
+      "id": 15588443916,
+      "name": "cowgol-isolated-core-evidence",
+      "size": 13063,
+      "sha256": "e700292fa2e26ae5c79eb8782c57ae1c7997c1f6426ee12cee45453ad088b032",
+      "members": 7
+    }
+  ],
+  "focused": [
+    {
+      "host": "musashi-68000-macos-15-intel",
+      "sourceInputs": 117,
+      "testSources": 2,
+      "commands": 28,
+      "cpuCases": 12,
+      "fpuCases": 1,
+      "loaderCases": 2,
+      "incompatibleProfiles": 7
+    },
+    {
+      "host": "musashi-68000-ubuntu-24.04",
+      "sourceInputs": 117,
+      "testSources": 2,
+      "commands": 28,
+      "cpuCases": 12,
+      "fpuCases": 1,
+      "loaderCases": 2,
+      "incompatibleProfiles": 7
+    }
+  ],
+  "loaderQualification": [
+    {
+      "host": "musashi-68000-macos-15-intel",
+      "sourceInputs": 54,
+      "testSources": 2,
+      "commands": 130,
+      "caseChecks": 64,
+      "malformedImages": 51,
+      "validExecutions": 11,
+      "allocationFailures": 1,
+      "nonseekableInputs": 1,
+      "fixtureHashes": 63,
+      "exactExpectedRamHashes": 11,
+      "hostBinaryMatchesMusashiReceipt": true
+    },
+    {
+      "host": "musashi-68000-ubuntu-24.04",
+      "sourceInputs": 54,
+      "testSources": 2,
+      "commands": 130,
+      "caseChecks": 64,
+      "malformedImages": 51,
+      "validExecutions": 11,
+      "allocationFailures": 1,
+      "nonseekableInputs": 1,
+      "fixtureHashes": 63,
+      "exactExpectedRamHashes": 11,
+      "hostBinaryMatchesMusashiReceipt": true
+    }
+  ],
+  "nativeCompilerCohorts": {
+    "amigacpm": 46,
+    "ataritos": 46,
+    "lx68k": 46
+  },
+  "z80Qualification": {
+    "cases": 50,
+    "executions": 98,
+    "hostedCases": 14,
+    "sourceBindings": 266,
+    "hostedSourceBindings": 171,
+    "payloadBindings": 987
+  },
+  "scope": "Independent source/content verification of preserved successful hosted observations; does not execute downloaded binaries or qualify a future reconciled tree."
+}

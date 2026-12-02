@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "scope": "partial Musashi content only",
+  "host": "musashi-68000-ubuntu-24.04",
+  "focused": [
+    {
+      "host": "musashi-68000-ubuntu-24.04",
+      "sourceInputs": 117,
+      "testSources": 2,
+      "commands": 28,
+      "cpuCases": 12,
+      "fpuCases": 1,
+      "loaderCases": 2,
+      "incompatibleProfiles": 7
+    }
+  ]
+}

@@ -1005,7 +1005,11 @@ fixtures reproduce two previously accepted wrapped-size images. Nine real
 loader methods cover 64 cases, including exact RAM boundaries, dirty-RAM
 preservation, truncated files, allocation failure and a nonseekable stream.
 The clean local combined candidate also passes all five existing Musashi
-methods; its six actual hosted jobs and integration remain pending. See the
+methods. All six actual hosted jobs and five original archives now pass
+the [complete hosted audit](../reports/l04a-amiga-loader-20261202/hosted-8a98e64e/README.md),
+including Linux and Intel macOS loader controls, native compiler cohorts
+and retained CPU/FPU behavior. Main retarget and unchanged-tree integration
+remain required at this qualification checkpoint. See the
 [loader contract](amigacpm-loader.md) and
 [source-bound continuation](../reports/l04a-amiga-loader-20261202/README.md).
 This increment does not replace or relicense the historical linker script;

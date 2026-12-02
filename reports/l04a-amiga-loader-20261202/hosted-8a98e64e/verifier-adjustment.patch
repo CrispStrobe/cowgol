@@ -1,0 +1,28 @@
+--- verify-hosted.prepared.py
++++ verify-hosted.py
+@@ -1,6 +1,7 @@
+ #!/usr/bin/env python3
+ """Verify preserved L04a hosted metadata, archives, source hashes and witnesses."""
+ import ast
++from collections import Counter
+ import hashlib
+ import json
+ import posixpath
+@@ -121,7 +122,16 @@
+     assert verify_source_map(d["testSources"]) == 2
+     assert len(d["commands"]) == 28 and all(x["passed"] for x in d["commands"])
+     commands = {c["name"]: c for c in d["commands"]}
+-    assert len(commands) == 28
++    # The frozen harness builds lx68kemu for both the CPU and FPU methods.
++    # Preserve all 28 command records and allow only this exact duplication.
++    # Its first build stdout/stderr is overwritten by the identical second
++    # build; the two execution output files are distinct and checked below.
++    counts = Counter(c["name"] for c in d["commands"])
++    assert len(commands) == 27
++    assert {name: count for name, count in counts.items() if count > 1} == {
++        "lx68kemu-harness-build": 2}
++    duplicate_builds = [c for c in d["commands"] if c["name"] == "lx68kemu-harness-build"]
++    assert duplicate_builds[0] == duplicate_builds[1]
+     for command in d["commands"]:
+         expected, actual = command["expectedExitStatus"], command["exitStatus"]
+         assert actual == expected if expected is not None else actual != 0

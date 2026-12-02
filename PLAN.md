@@ -18,6 +18,7 @@ and their evidence are integrated, followed by bounded L03a:
 | A04b evidence | `737f6537`, tree `1d51a5c1`; both actual routine jobs passed | [PR #43](https://github.com/CrispStrobe/cowgol/pull/43) merged at `e7552472` with its exact qualified tree |
 | A03 evidence | `05de4917`, tree `8feffe80`; both actual routine jobs passed | [PR #38](https://github.com/CrispStrobe/cowgol/pull/38) retargeted to main and merged at `64bd82ae` with its exact qualified tree |
 | L03a native 68000 dependency isolation | `ea63ea65`, tree `ee6fec74`; all **six actual hosted jobs** passed | [PR #44](https://github.com/CrispStrobe/cowgol/pull/44) merged at `e39beb6e` with the exact qualified tree; the [complete audit](reports/l03-musashi-20261201/hosted-ea63ea65/README.md), finished after integration, verifies all five archives and six full logs |
+| L03a evidence | `018e9ed3`, tree `973a5a1e`; both actual routine jobs passed | [PR #45](https://github.com/CrispStrobe/cowgol/pull/45) merged at `41eb464c` with its exact qualified tree; the [L04a continuation audit](reports/l04a-amiga-loader-20261202/hosted-8a98e64e/README.md) retains both full logs, native artifact and merge object |
 
 The [resumption-start audit](reports/continuation-20261202/resumption-start.json)
 accounts for **115 live heads** at 09:44:41 CET (08:44:41 UTC): main was
@@ -38,13 +39,18 @@ integration `e39beb6e` to the same `ee6fec74` tree. It was completed after
 `b43f9540` results remain unchanged. Evidence
 [PR #45](https://github.com/CrispStrobe/cowgol/pull/45) reconciles integrated
 main, preserves interrupted work at remote checkpoint `d03f99c3`, and
-retains its own routine checks and unchanged prospective-tree gate.
+integrated at `41eb464c` after both actual routine jobs and the unchanged
+`973a5a1e` prospective tree passed verification.
 
 Bounded **L04a** now continues the previously saved Amiga CP/M loader repair
 through [PR #46](https://github.com/CrispStrobe/cowgol/pull/46), candidate
 `8a98e64e`, tree `8862edc6`. Its clean local replay passes all five existing
-Musashi methods and nine loader methods covering 64 cases. The six actual
-hosted jobs and final integration remain pending; the
+Musashi methods and nine loader methods covering 64 cases. All **six actual
+hosted jobs** and all **five original archives** now pass the
+[complete hosted audit](reports/l04a-amiga-loader-20261202/hosted-8a98e64e/README.md),
+including both Linux and Intel macOS loader/CPU/FPU cohorts and full native
+Amiga/TOS/Linux-m68k regressions. The final main retarget and unchanged-tree
+integration gate remain pending at this qualification checkpoint; the
 [continuation report](reports/l04a-amiga-loader-20261202/README.md) records
 the recovered commits, real overflow counterexamples and exact acceptance
 scope. Linker-script provenance/replacement and its D03 disposition remain
@@ -403,7 +409,7 @@ target IDs proposed in a card do not exist until implemented.
 | [L01](doc/wasm-portability-roadmap.md#l01) | Owned 6502 core with complete BBC Tube host contract | Ready; optional MIT lib6502 retention acceptable |
 | [L02](doc/wasm-portability-roadmap.md#l02) | Permissive 6303/Fuzix executor | D02 reference isolation; D03 package |
 | [L03](doc/wasm-portability-roadmap.md#l03) | Separate 68000 CPU from legacy SoftFloat/FPU closure | Bounded L03a integrated through #44 at `e39beb6e`; six jobs/five archives verified; retained FPU and D03 distribution disposition remain open |
-| [L04](doc/wasm-portability-roadmap.md#l04) | Resolve/replace Amiga CP/M linker-script provenance | Bounded loader validation L04a in #46 at `8a98e64e`; local checks pass, hosted/integration gates pending. Linker replacement/provenance and D03 manifest remain open |
+| [L04](doc/wasm-portability-roadmap.md#l04) | Resolve/replace Amiga CP/M linker-script provenance | Bounded loader validation L04a in #46 at `8a98e64e`; all six actual hosted jobs/five archives verified; main retarget and unchanged-tree integration remain. Linker replacement/provenance and D03 manifest remain open |
 | [L05 child tasks](doc/wasm-portability-roadmap.md#l05) | Portable packages for each remaining native ABI | Per-row prerequisites; keep native support |
 | [T01](doc/wasm-portability-roadmap.md#t01) | Exact host/target/stage matrix and required CI gates | Inventory ready; evidence from each target task |
 | [T02](doc/wasm-portability-roadmap.md#t02) | Contextual corpus regressions and compiler repairs | Ready; one minimized defect per increment |
