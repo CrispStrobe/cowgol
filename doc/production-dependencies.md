@@ -150,6 +150,21 @@ dependency declarations, artifact selectors and SDK pins. A successful coverage
 check must mean that every actual target is mapped and its recorded selector
 still matches the source; it must not mean that all licences are permissive.
 
+Run the coverage check from a full checkout:
+
+```sh
+python3 scripts/verify-production-dependencies.py
+python3 tests/test_production_dependencies.py -v
+```
+
+The checker reads actual native metadata, the catalog, the C driver's declared
+AVR profiles, SDK board selectors and the default CP/M package tool/file
+contract. It also verifies the retained licence-evidence digests. It rejects
+unmapped targets, missing production components, changed provider declarations,
+stale SDK selection and default-package drift. The negative controls include
+omitted native/artifact rows and a firmware mapping that hides its LGPL core.
+It performs no compiler build, downloaded-code execution or text-only GPL scan.
+
 When a provider changes, update the affected native and artifact component
 lists, its selection mode, package contract and qualification link together.
 Keep optional references and legacy paths labelled explicitly. A missing

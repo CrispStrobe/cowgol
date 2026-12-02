@@ -1550,7 +1550,12 @@
         "zmac",
         "bison-skeleton"
       ],
-      "baselineTools": [
+      "baselineStatus": "owned assembler defaults but retained zmac included in normal package; removal under implementation",
+      "externalExecutionComponents": [
+        "bw-board",
+        "cpm-os"
+      ],
+      "expectedDefaultTools": [
         "cowfe-16bit",
         "cowbe-z80",
         "cowbe-8080",
@@ -1560,10 +1565,39 @@
         "cowasm-z80",
         "zmac"
       ],
-      "baselineStatus": "owned assembler defaults but retained zmac included in normal package; removal under implementation",
-      "externalExecutionComponents": [
-        "bw-board",
-        "cpm-os"
+      "expectedDefaultFiles": [
+        "cowfe-16bit.mjs",
+        "cowfe-16bit.wasm",
+        "cowbe-z80.mjs",
+        "cowbe-z80.wasm",
+        "cowbe-8080.mjs",
+        "cowbe-8080.wasm",
+        "cowlink-ncpmz.mjs",
+        "cowlink-ncpmz.wasm",
+        "cowlink-ncpm.mjs",
+        "cowlink-ncpm.wasm",
+        "cowasm-8080.mjs",
+        "cowasm-8080.wasm",
+        "cowasm-z80.mjs",
+        "cowasm-z80.wasm",
+        "zmac.mjs",
+        "zmac.wasm",
+        "cowgol-cpm.mjs",
+        "board-host.mjs",
+        "runtime.json",
+        "COPYING",
+        "COPYING.brickwright",
+        "COPYING.zmac",
+        "NOTICE.zmac",
+        "COPYING.zmac-CC0",
+        "COPYING.bison",
+        "COPYING.emscripten",
+        "COPYING.musl",
+        "COPYING.compiler-rt",
+        "COPYING.libcxx",
+        "COPYING.libcxxabi",
+        "sources.tar.gz",
+        "manifest.json"
       ]
     },
     "cpm-reference-emulator": {
