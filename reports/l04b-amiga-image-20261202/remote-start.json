@@ -1,0 +1,821 @@
+{
+  "observedAt": "2026-12-02T09:26:19.551960+00:00",
+  "main": "e39beb6e596013fde3f0f0cf7f8fc8ce2d9267cb",
+  "master": "e39beb6e596013fde3f0f0cf7f8fc8ce2d9267cb",
+  "prerequisite": "bddc77a66ce1e4c68b3e01bc7e089b2a1abb5c9f",
+  "remoteHeadCount": 116,
+  "heads": [
+    {
+      "branch": "ab",
+      "commit": "d9ea745d3deca4d75266c6a8d47801afa1fb23db",
+      "tree": "9a5143a35b0a5586f05b8d68f71bbdc823e82c77",
+      "classification": "retained-independent-history",
+      "subject": "Upgrade ab."
+    },
+    {
+      "branch": "ab2",
+      "commit": "02401af0678af5ee0cf984fe4dc203a27da688d9",
+      "tree": "9eb78ac84af5b5f16422768f1001556ad05a8d39",
+      "classification": "integrated-main",
+      "subject": "Ensure that HIMEM is aligned --- some things don't work properly otherwise."
+    },
+    {
+      "branch": "ac1082",
+      "commit": "98c405683f5245681c4877f9767693390077fbd4",
+      "tree": "b2a1fc05f27c42b7fbf3d8a706d7b4d681ed07a1",
+      "classification": "retained-independent-history",
+      "subject": "More opcodes, some addressing modes for dramatically better 8-bit code, and an attempt to put (some) variables into iram."
+    },
+    {
+      "branch": "arrayinitialisers",
+      "commit": "9d0abe2758ad77cec89bb7bfc13a8e1967533071",
+      "tree": "814eaaae478c0b265750e6f993d3a30203439750",
+      "classification": "integrated-main",
+      "subject": "Use array initialisers to make the codegen stage a bit smaller."
+    },
+    {
+      "branch": "basic",
+      "commit": "637ae304b1914202891462b06e6f9cb3f493b006",
+      "tree": "35ed84f1cf3918aa521135e5991cd73591de9601",
+      "classification": "integrated-main",
+      "subject": "Merge."
+    },
+    {
+      "branch": "bazel",
+      "commit": "942394e4258e7e0c3eab51ad32eac69691463106",
+      "tree": "7ddfdb6a505e779eaf2d70ad67aa320853455c1e",
+      "classification": "retained-independent-history",
+      "subject": "Add missing file."
+    },
+    {
+      "branch": "bbcdemo",
+      "commit": "4b17ae306db41e028690962bddd2df7771704fea",
+      "tree": "bf66a96f83d08818f71ba93ccc0880597dc45867",
+      "classification": "integrated-main",
+      "subject": "Update README with the BBC Micro demo."
+    },
+    {
+      "branch": "bootstrap",
+      "commit": "9034137d86d121c1cbac1470bd252dd8941df5e6",
+      "tree": "3601bc241ef876a4a7196e449d74099ff689744a",
+      "classification": "integrated-main",
+      "subject": "Update bootstrap compilers."
+    },
+    {
+      "branch": "c64",
+      "commit": "e4173843e7a4a91e501f945b0c11e3d9612f4664",
+      "tree": "f174d89ce417b9119fe583ca208c9c58a2971df5",
+      "classification": "retained-independent-history",
+      "subject": "Fix the C64 file library so that at least cowasm works."
+    },
+    {
+      "branch": "cgen",
+      "commit": "468f092bf5b8acfd6eb8e01045e3d601891d4447",
+      "tree": "affaf88c6f5290c02d4b7c81ee83c01ee86d6c9a",
+      "classification": "integrated-main",
+      "subject": "Rework the way input arguments are passed to avoid a nasty issue where bad code would be generated if a subroutine call was embedded inside a complex expression or conditional --- the arguments would be evaluated in the wrong place and garbage passed instead. We now have full self-hosting! ncpm and ncpmz use the nncgen compiler now."
+    },
+    {
+      "branch": "ci",
+      "commit": "6e761782cf982d4e1774c13002d86e94151e56f5",
+      "tree": "dba7fbbc4835ff868b48853755ee3cd8859d9bf0",
+      "classification": "integrated-main",
+      "subject": "When in doubt, give up --- let's just not use the C backend on x86_64."
+    },
+    {
+      "branch": "ci-scoped-qualification-20261129",
+      "commit": "414b56f85322fd58e9236bb7b39253a71c33b715",
+      "tree": "da3284c2689169e655f6b7ef69e9e158c200cc49",
+      "classification": "integrated-main",
+      "subject": "Make expanded CI qualification opt-in"
+    },
+    {
+      "branch": "classes",
+      "commit": "ad86c21c75a1efbfd6bc2530478fd42538183143",
+      "tree": "b570981ecd607b1d4f46176c4d048aa662e3e76e",
+      "classification": "integrated-main",
+      "subject": "Merge pull request #70 from davidgiven/classes"
+    },
+    {
+      "branch": "cleanup",
+      "commit": "f44456b85334f1bed46c4c1db8272c3046203ac1",
+      "tree": "55345d950006f55535159f3386dfd917b1bb90e7",
+      "classification": "retained-independent-history",
+      "subject": "Remove the useless Musashi examples, as they're problematic due to including symlinks."
+    },
+    {
+      "branch": "cowcom",
+      "commit": "ee2693a2ae68fbc348f220580fe22474052fa5c7",
+      "tree": "8a871bfde82d68985ce3b003f062b3ab4b3c7771",
+      "classification": "integrated-main",
+      "subject": "The register cache now doesn't use Ariths when it doesn't have to."
+    },
+    {
+      "branch": "cowlink",
+      "commit": "e28ad94daebe15d1d57340b738249ea57190207e",
+      "tree": "e12854ef1ce966e76613bd1c99153b2cb1348054",
+      "classification": "integrated-main",
+      "subject": "Partial types are supported (poorly). The memory allocator aligns blocks. Subroutines are declared and named in the coofile. cowlink now calculates the usage graph."
+    },
+    {
+      "branch": "default/master",
+      "commit": "f4d4d25a857997de5ba25933c67fd215f5584361",
+      "tree": "108703be4b7e6fb73ebc7b2f825e19061d917429",
+      "classification": "integrated-main",
+      "subject": "Remember to build the BBC floppy disk image again."
+    },
+    {
+      "branch": "docs",
+      "commit": "fc5489201b8093f5684a8e1563e99c1d4a9094fb",
+      "tree": "0ef6684476c6629db1c7eaebf66c855ceccd2388",
+      "classification": "integrated-main",
+      "subject": "Merge from trunk."
+    },
+    {
+      "branch": "docs-qualification-policy-20261129",
+      "commit": "7df8eb6b1e0380f0671d514ca3760671ecc35983",
+      "tree": "7d35474744d830f5946e5ed9426c0fef52e80514",
+      "classification": "integrated-main",
+      "subject": "docs: explain baseline and opt-in compiler qualification"
+    },
+    {
+      "branch": "dos",
+      "commit": "f5df362672fadb11af06622231162b1995f08fef",
+      "tree": "4ba2654eee01af1ed4acdfaf4ab1ca98bcb979cb",
+      "classification": "integrated-main",
+      "subject": "Add some tests for scaled indexing: turns out the 8086 doesn't seem to support these."
+    },
+    {
+      "branch": "failed-adding-negative-constants",
+      "commit": "9893ec3bb013d4529efbc1e2daa8b149db6c3209",
+      "tree": "13fab55f23186b2c07abee8b76055da317719ae8",
+      "classification": "retained-independent-history",
+      "subject": "Not worth it: use addition of a negative constant for comparing equality against 16-bit literals."
+    },
+    {
+      "branch": "failed-z80-negation",
+      "commit": "f1f5acef6005bf4fbd0d05806cdc5b78487e3cf0",
+      "tree": "e5c8dde417c66b37e0e9ca823144f39da70616d0",
+      "classification": "retained-independent-history",
+      "subject": "Failed: try optimising ld a, #0 to xor a. Unfortunately, xor a changes the flags, and this causes arithmetic to go bad (e.g. when doing a wide operation where the lhs is #0) because the carry doesn't get propagated properly."
+    },
+    {
+      "branch": "feat/branch-audit-20261128",
+      "commit": "542bc664e21644a204de9739c9ee613b6b8ed44d",
+      "tree": "330417e7c91020cf0641d3956a14475611bfcf35",
+      "classification": "integrated-main",
+      "subject": "docs: audit all inherited branches before Brickwright target expansion"
+    },
+    {
+      "branch": "feat/brickwright-doc-integration-20261128",
+      "commit": "e061b47cdcc8c1fecba4eb77d0fa0746e2436a44",
+      "tree": "6f89f863cf98cbe3c72c916c12ab4541a6307698",
+      "classification": "integrated-main",
+      "subject": "Merge README guide while documenting fifteen qualified Brickwright paths"
+    },
+    {
+      "branch": "feat/brickwright-expansion-20261128",
+      "commit": "e061b47cdcc8c1fecba4eb77d0fa0746e2436a44",
+      "tree": "6f89f863cf98cbe3c72c916c12ab4541a6307698",
+      "classification": "integrated-main",
+      "subject": "Merge README guide while documenting fifteen qualified Brickwright paths"
+    },
+    {
+      "branch": "feat/brickwright-mega-20261128",
+      "commit": "128edb6781e192636181f0b739d8de3acba430e4",
+      "tree": "72b68c006418d4ad08b03123f49cfdc12b51d50e",
+      "classification": "integrated-main",
+      "subject": "Qualify Mega inputs and all AVR profiles on actual avr8js execution"
+    },
+    {
+      "branch": "feat/brickwright-readme-20261128",
+      "commit": "79d70d60b6ad9a85be997fa7fb1ffcf5c7cb1688",
+      "tree": "b4b21eaad4796a8429a53e8db41f9b93c292ccbd",
+      "classification": "integrated-main",
+      "subject": "docs: clarify tool prerequisites and concurrent target expansion"
+    },
+    {
+      "branch": "feat/brickwright-retro-20261128",
+      "commit": "dd233f626efb253fe0a94447b6324f631035049e",
+      "tree": "373236596fc4d26b568cd4bf5d873531c87fe2f2",
+      "classification": "integrated-main",
+      "subject": "Reject oversized DOS OMF segments and correct execution edge fixtures"
+    },
+    {
+      "branch": "feat/brickwright-riscv-20261128",
+      "commit": "e3924f5b7cc8350d0efcf69a8fc475bf98b547fe",
+      "tree": "4e1a6b2c7a8fe6cf5d0a1fb8dc0dc09f2eec0ef5",
+      "classification": "integrated-main",
+      "subject": "Corrupt actual ELF load headers in RV32 refusal tests"
+    },
+    {
+      "branch": "feat/brickwright-rp2040-20261128",
+      "commit": "6dafa2762493913552fdc7ff735132d29903c2a0",
+      "tree": "e589a516207cafd9cde702dcb8a4606c56abbccc",
+      "classification": "integrated-main",
+      "subject": "Protect RP2040 sources and prove startup initializes its stack"
+    },
+    {
+      "branch": "feat/brickwright-targets-20261128",
+      "commit": "c6b41f5eef7bc7671acbe4ed0efac974ff573ab2",
+      "tree": "384f4830bd90933201746e653bb2ed0793381394",
+      "classification": "integrated-main",
+      "subject": "Merge pinned Emscripten linker flag fix while retaining bounded WASM memory"
+    },
+    {
+      "branch": "feat/brickwright-wasm-20261128",
+      "commit": "c07f8748efc95563ebb7790f5d3560be24a5df19",
+      "tree": "d2b00e8d53e6003ee73a619426525f4ca12af7dd",
+      "classification": "integrated-main",
+      "subject": "Fix fixed-memory linker flags for pinned Emscripten"
+    },
+    {
+      "branch": "feat/cowgol-integration-20261128",
+      "commit": "89b13e71030f929b40f82018a19b5b3386650342",
+      "tree": "06d0c0c063f1dfa8d9038edb886066a74c8ef148",
+      "classification": "integrated-main",
+      "subject": "test(avr): qualify smaller fixtures and require ATmega168P storage refusals"
+    },
+    {
+      "branch": "feat/embedded-8051-20261128",
+      "commit": "8af67b35130dbad79eafee3aa16b15ac9b41941a",
+      "tree": "86d05c1f7573c5a34c32b8f58761ccb05556ebb9",
+      "classification": "integrated-main",
+      "subject": "Qualify STC89 firmware with SDCC and 8052 execution tests"
+    },
+    {
+      "branch": "feat/embedded-ci-20261128",
+      "commit": "282283605352c811906df5bbe2ef6cf078a7e12e",
+      "tree": "b0e18717262635d3bea7c8c55663ec5fcf60c76a",
+      "classification": "integrated-main",
+      "subject": "Require real board test suites and the 8051 simulator in CI"
+    },
+    {
+      "branch": "feat/embedded-main-integration-20261128",
+      "commit": "9019811385f4ffc6ff2c610d80a3d28f31b1be4d",
+      "tree": "f0535129ccada96db3fec794839700871384fa6e",
+      "classification": "integrated-main",
+      "subject": "Reconcile comprehensive target guide with refreshed embedded integration"
+    },
+    {
+      "branch": "feat/embedded-sdk-20261128",
+      "commit": "4d2d0cac879229c75d76a6ccc125f766c2e96f74",
+      "tree": "b98fab4e1755f4b20eca660cba10c74d7f1a120f",
+      "classification": "integrated-main",
+      "subject": "Use STM32 platform with an available pinned Arduino core"
+    },
+    {
+      "branch": "feat/embedded-targets-20261128",
+      "commit": "5bdf2f97e3b838817a43ad9b0aa43d492accb55a",
+      "tree": "6e5478e1583421cc31286ba357e5cd8b11e7a1ad",
+      "classification": "integrated-main",
+      "subject": "Integrate parallel embedded documentation and preserve its history"
+    },
+    {
+      "branch": "feat/final-readme-20261128",
+      "commit": "b5dbdac68b70e5fb665a9eff8ad65e3bd8c550a8",
+      "tree": "c1191839438ddb6a490355d73df9288b2a883392",
+      "classification": "integrated-main",
+      "subject": "Document public compiler regressions and integration qualification"
+    },
+    {
+      "branch": "fix/all-target-platforms-20261129",
+      "commit": "c81bdfaf8bbda8375fb2d26f38a73713034971c9",
+      "tree": "a0dd5718c1258d055d3d034738dabb1c13092916",
+      "classification": "integrated-main",
+      "subject": "Complete cross-target arithmetic fixes and regenerate integrated bootstrap"
+    },
+    {
+      "branch": "fix/corpus-gaps-20261128",
+      "commit": "cc9927ded7c15f3648864b988c0abc923f8757d0",
+      "tree": "af5e5ab92dc4d95fc8b8225e938861e297ec32c2",
+      "classification": "retained-independent-history",
+      "subject": "frontend: promote narrow integer indices in pointer arithmetic"
+    },
+    {
+      "branch": "fix/corpus-integration-20261128",
+      "commit": "16e12c86bbb8dffdbaca1f24ff0684a6a18a6d90",
+      "tree": "e4d00c62ab8a7fc1255b54d267437f6d6113b13a",
+      "classification": "integrated-main",
+      "subject": "Reject CP/M images truncated before authoritative TOP"
+    },
+    {
+      "branch": "fix/corpus-runtime-coverage-20261129",
+      "commit": "ee2399b0ad7f5b4562621f4078f0483cee5835e5",
+      "tree": "53b07cc4800e31ecd20e6e6a38e75515b10083a3",
+      "classification": "integrated-main",
+      "subject": "Fix width-sensitive cache reuse on PDP11, 6303, and PowerPC"
+    },
+    {
+      "branch": "fix/zmac-diagnostics-20261129",
+      "commit": "caaeb00c2a94850f6cf7d061089fdb9cbeb6a48c",
+      "tree": "9b35389b8a02cac1752c1e81b052ab6efd79a63d",
+      "classification": "integrated-main",
+      "subject": "Preserve controlled assembler regression evidence in hosted CI"
+    },
+    {
+      "branch": "h6303",
+      "commit": "490f70c91f656323ccbc34e7303b473787064ce7",
+      "tree": "2fac073d8cac736bc1f661fca6cc82047be8e6db",
+      "classification": "integrated-main",
+      "subject": "Start thinking about how the 6303 codegen will work."
+    },
+    {
+      "branch": "i80",
+      "commit": "e4ac2b44b4d880fcc7f051daef89ebea840859cc",
+      "tree": "0ef6684476c6629db1c7eaebf66c855ceccd2388",
+      "classification": "integrated-main",
+      "subject": "Merge pull request #63 from davidgiven/docs"
+    },
+    {
+      "branch": "iburg",
+      "commit": "8e3d7f1896bd1f0872beb2de76e195b79b978fd7",
+      "tree": "b9e41c28a895c1765e6f9ef2d38da24c49f80b0d",
+      "classification": "integrated-main",
+      "subject": "Merge pull request #15 from davidgiven/iburg"
+    },
+    {
+      "branch": "integration/brickwright-compiler-20261130",
+      "commit": "79fae512b5c81133bad9243e3e72d100e1135bbf",
+      "tree": "bc6c41133bb8537f199868bb6a580de5893cc2d3",
+      "classification": "integrated-main",
+      "subject": "Regenerate bootstrap for frontend boundary fixes"
+    },
+    {
+      "branch": "jumptables",
+      "commit": "4ea30548a30046abd44bb3294df23eed7b885e0e",
+      "tree": "feade231e8890bc6d0e1e038e8a90a0365a9c2da",
+      "classification": "retained-independent-history",
+      "subject": "Optimise the Z80 jumptable implementation as much as is humanly possible and it's *still* producing worse code than the old, unoptimised versions, and inflates the compiler annoyingly too. Sigh."
+    },
+    {
+      "branch": "lemon",
+      "commit": "fc6612a1169826f6f4c123bbf4b4c352e7daf1c8",
+      "tree": "83adf3d48d2202ade1c487731066570e93ebd001",
+      "classification": "integrated-main",
+      "subject": "Merge pull request #35 from davidgiven/lemon"
+    },
+    {
+      "branch": "m6502",
+      "commit": "1da750373720a0f1c246e9e16bd897cc0bfcfff8",
+      "tree": "b0b5fca5c86fafb00e4fe2b17a8f4b2d17616158",
+      "classification": "integrated-main",
+      "subject": "I can chop a very easy four hundred bytes or so off the compiler size by simply casing yyruleno to a uint8 before the case statement. D'oh."
+    },
+    {
+      "branch": "m6502i",
+      "commit": "a1b8770622be89fca89d1280eb0b112c3eadb781",
+      "tree": "a5b5ee152c512604143742375d0d82ae3dad0472",
+      "classification": "integrated-main",
+      "subject": "Merge pull request #69 from davidgiven/m6502i"
+    },
+    {
+      "branch": "m68000",
+      "commit": "6aec0ce695cd3609544365b7cc0d75a7a99cd7a3",
+      "tree": "d32f120010c8fadb6697d1546336ece93fa56b11",
+      "classification": "retained-independent-history",
+      "subject": "Archival checkin of the non-functional cowasm2 variable-sized-instruction stuff."
+    },
+    {
+      "branch": "main",
+      "commit": "e39beb6e596013fde3f0f0cf7f8fc8ce2d9267cb",
+      "tree": "ee6fec74d8d19dfdc1c33874e35041820b2f37e6",
+      "classification": "integrated-main",
+      "subject": "Merge pull request #44 from CrispStrobe/work/l03-musashi-68000-20261201"
+    },
+    {
+      "branch": "master",
+      "commit": "e39beb6e596013fde3f0f0cf7f8fc8ce2d9267cb",
+      "tree": "ee6fec74d8d19dfdc1c33874e35041820b2f37e6",
+      "classification": "integrated-main",
+      "subject": "Merge pull request #44 from CrispStrobe/work/l03-musashi-68000-20261201"
+    },
+    {
+      "branch": "miniyacc",
+      "commit": "677bfcc41d3d7bc7611887d4ee022e4105396d89",
+      "tree": "77143180cdba7272c9e032ac7b144d18e78dace0",
+      "classification": "integrated-main",
+      "subject": "Merge from master."
+    },
+    {
+      "branch": "multiarch",
+      "commit": "dcd009d10b5898c0a921fea27cf7168fe291fce1",
+      "tree": "6a6f3dc6914ade449d9c574e0d47cae26a6c99ef",
+      "classification": "integrated-main",
+      "subject": "The C64 target now hellos world."
+    },
+    {
+      "branch": "newgen",
+      "commit": "d6027f46063ef49462c78b26afc411040498cab8",
+      "tree": "e7b5e7b2917402b5d74725f82dbbd235482f4981",
+      "classification": "integrated-main",
+      "subject": "The file library can read bytes now. However it's revealed that I haven't done the array-index-type stuff yet, so array indices must now always be intptrs. Hmm."
+    },
+    {
+      "branch": "newparser",
+      "commit": "84970ebe0ba58fcb12abc78e3907801a8b149890",
+      "tree": "f3c6449a4930b3b3a51203c7440dbad8cae1ade6",
+      "classification": "retained-independent-history",
+      "subject": "More stuff works."
+    },
+    {
+      "branch": "nopromotion",
+      "commit": "bdb36792facdc30ef1add9535ecdbf8fafb6aad4",
+      "tree": "ed5aa905b4253cd05cc0011b7afd402a07b65664",
+      "classification": "integrated-main",
+      "subject": "FE_INDEX now enforces type compatibility; update tests to match (they're simpler now because there are fewer valid combinations of types). Pointers have index types. Strings use short index types (fast string indexing!). Pointers are now compared by equality by value rather than by reference."
+    },
+    {
+      "branch": "oldcowgol",
+      "commit": "7cef89e0cb45d6cd54b4f5c2103160837c6229d6",
+      "tree": "1b4eb91aed9aa7cdc32812021992c5be6e5ef645",
+      "classification": "integrated-main",
+      "subject": "Rearrange all the tinycowc source code."
+    },
+    {
+      "branch": "osx",
+      "commit": "2031fd00bf16cdbdd7c2224217f4022aeac0f1be",
+      "tree": "bc35b854c45b2f9147f8a5a53d986407b8c1308c",
+      "classification": "retained-independent-history",
+      "subject": "Some more minor bug fixes."
+    },
+    {
+      "branch": "pointers",
+      "commit": "347827d3b62c9affc67c5a4462b24b9cf972a3db",
+      "tree": "f3b5ed41a9c1d3403efffb4db62a867f03783863",
+      "classification": "retained-independent-history",
+      "subject": "Archival checkin: remember that LOADPTR and SAVEPTR won't, in fact, work because I need to be able to do pointer dereferences as part of other work (consider using a pointer derefence inside a 16-bit add). So, backing all this out and starting again."
+    },
+    {
+      "branch": "simple",
+      "commit": "4bf75db7bded058ea16b15e807f7554a69d70f4a",
+      "tree": "34608e7913c5a52b804bcef253a5776f30e879ee",
+      "classification": "integrated-main",
+      "subject": "Use the generic frontend for the 6303."
+    },
+    {
+      "branch": "streams",
+      "commit": "271521d7bf3112256d1c0aedf97bbedb7f13a578",
+      "tree": "2482bac151bd756b1b6f9c0c76518a67a4596c2a",
+      "classification": "integrated-main",
+      "subject": "Update to remove S chunks throughout, including updating the bootstrap compiler."
+    },
+    {
+      "branch": "tiny",
+      "commit": "d6027f46063ef49462c78b26afc411040498cab8",
+      "tree": "e7b5e7b2917402b5d74725f82dbbd235482f4981",
+      "classification": "integrated-main",
+      "subject": "The file library can read bytes now. However it's revealed that I haven't done the array-index-type stuff yet, so array indices must now always be intptrs. Hmm."
+    },
+    {
+      "branch": "tinycowc-agc",
+      "commit": "0d2477766674f4ed817f06319ffcd14357c5c952",
+      "tree": "a34f1537a259053568e0b05c770f95928406bbe1",
+      "classification": "integrated-main",
+      "subject": "Both backends now compile side-by-side and, maybe, run."
+    },
+    {
+      "branch": "tlcs90",
+      "commit": "938a7fd6e629c5c402eb636c7f8650285d20e5fa",
+      "tree": "803fa890193cd67b12ae460234997cb84b39bef2",
+      "classification": "retained-independent-history",
+      "subject": "Bash the TLCS90 backend into working again."
+    },
+    {
+      "branch": "tlcs90asm",
+      "commit": "b3c8447730932c7029b6d8fe55f2f1e48fd2720b",
+      "tree": "8edbcbafad35c5c3a1fb4acbe311b4a8dde47c9b",
+      "classification": "integrated-main",
+      "subject": "Finish up the TLCS90 assembler."
+    },
+    {
+      "branch": "without-unsigned",
+      "commit": "aafeee56dae6020e0a34b11530c464bf5f2f16c1",
+      "tree": "fed61ab8b40c7a752d2618eedd42f472846b546f",
+      "classification": "retained-independent-history",
+      "subject": "Partially working refactor to not use unsigned types. This hasn't worked as well as I hoped and has actually exposed a bunch of really weird behaviour which will be a pain to deal with in real life. So I don't think I want to do this any more."
+    },
+    {
+      "branch": "work/a02-8080-adoption-20261201",
+      "commit": "9c21122efbbd1eefd72754122386c40f21121d90",
+      "tree": "8c414a5426a0617c46b7fb57a1e4281c5241a4f7",
+      "classification": "integrated-main",
+      "subject": "Merge integrated roadmap prerequisites into A02 adoption"
+    },
+    {
+      "branch": "work/a02-evidence-20261201",
+      "commit": "5a499601f43ca25bf3950e8f8eb158b931a73f48",
+      "tree": "176628b0bc052c7b50bff3c5aef7fee5ae5af631",
+      "classification": "integrated-main",
+      "subject": "Preserve A02 integration, exact packages and completed qualification"
+    },
+    {
+      "branch": "work/a02-prerequisites-20261201",
+      "commit": "7df46b752aa7d076a6f50c019358a459b57c63fd",
+      "tree": "e1defe68d78f3492bb602d6fec4a05a2de9e3ce1",
+      "classification": "integrated-main",
+      "subject": "Prepare A02 prerequisites from repaired D02 and D03 branches"
+    },
+    {
+      "branch": "work/a03-corpus-adoption-20261201",
+      "commit": "05de4917d4318c8f1a19c85fa66bc26f826ed17a",
+      "tree": "8feffe80e8bd2cee5ef7a3304838f8539eb89624",
+      "classification": "integrated-main",
+      "subject": "Reconcile A03 evidence with finalized A04b audit and preserve complete qualification"
+    },
+    {
+      "branch": "work/a03-z80-adoption-20261201",
+      "commit": "945ca3a813690eb2691bcf0518f4e43b4533a120",
+      "tree": "232a2df4a49204527548df9740b7ad9d425e8b30",
+      "classification": "integrated-main",
+      "subject": "Reconcile qualified native Z80 pilot and evidence integration without changing the implementation tree"
+    },
+    {
+      "branch": "work/a03-z80-adoption-audit-checkpoint-20261201",
+      "commit": "eecd2e7e6fb8e2bc37a623b9d6ddd8b0a855c0fa",
+      "tree": "ea3906f3d56957e4956d8100773cfc5e850cd625",
+      "classification": "integrated-main",
+      "subject": "Record full hosted artifact audit and corpus compatibility integration"
+    },
+    {
+      "branch": "work/a03-z80-adoption-evidence-20261201",
+      "commit": "f417314d7bad7728e4fd3da34fc52490f2dc80c9",
+      "tree": "4d3834f8a8d1248e9a094c7be4ebd58eab3bf7c0",
+      "classification": "integrated-main",
+      "subject": "Record qualified A03 integration and the next consumer adoption boundary"
+    },
+    {
+      "branch": "work/a03-z80-corpus-compat-20261201",
+      "commit": "ae3deba4648814b73a88e5cf06e1be4ff23711f7",
+      "tree": "2de1d5fe278dcfb4fd41b7463dce557d263bad5d",
+      "classification": "integrated-main",
+      "subject": "Merge the shared oracle process-group race repair into A03 qualification"
+    },
+    {
+      "branch": "work/a03-z80-evidence-20261201",
+      "commit": "78089a2f0debaea95c2db70ec9277d021d9c1bb1",
+      "tree": "d95b1b189587a13370774b01eca6876a5e933977",
+      "classification": "integrated-main",
+      "subject": "Record passing native Linux and macOS qualification after runtime repair"
+    },
+    {
+      "branch": "work/a03-z80-native-20261201",
+      "commit": "ecdcadd904520ecba9b27a83e265b814f5ee9bc1",
+      "tree": "43ea5dfe048a56f711537aba3cf7d491603e543a",
+      "classification": "integrated-main",
+      "subject": "Use native C file flags and verify truncation on Linux and macOS"
+    },
+    {
+      "branch": "work/a04a-sjasmplus-evidence-20261201",
+      "commit": "d639240da41fd30d2809440645780901a7b2c123",
+      "tree": "44c07e3ee9a6be8a55806283d1661bee517da727",
+      "classification": "integrated-main",
+      "subject": "docs(a04a): preserve passed hosted gates and exact implementation integration"
+    },
+    {
+      "branch": "work/a04a-sjasmplus-oracle-20261201",
+      "commit": "c82bb3edb4f0501a738ad34c23b6eaf1b3e5534d",
+      "tree": "a6225c12778a1322bfb8bb2fc6bacb43a61278cf",
+      "classification": "integrated-main",
+      "subject": "test(a04a): canonicalize source test roots on macOS"
+    },
+    {
+      "branch": "work/a04b-qualification-20261201",
+      "commit": "737f653791446df2dbd960c9025abe7f6d3b6954",
+      "tree": "1d51a5c1e66e68a3b1839ff09aab5cf28fbddb09",
+      "classification": "integrated-main",
+      "subject": "Reconcile qualified A04b and A03 integrations and preserve complete hosted evidence"
+    },
+    {
+      "branch": "work/a04b-uz80as-oracle-20261201",
+      "commit": "b63d07e854d23d0114c4dcfaa9c353384c00f96d",
+      "tree": "e8b1e729c555fe6340587957afe4b22f52e0ed7a",
+      "classification": "integrated-main",
+      "subject": "fix(oracles): handle the macOS process-group exit race conservatively"
+    },
+    {
+      "branch": "work/arithmetic-checkpoint-20261129",
+      "commit": "815a35d4a521c624ac4736dbc7ef219c600e05b4",
+      "tree": "caae35dfd3c1ae1bab86cf172a278c9889962cca",
+      "classification": "retained-independent-history",
+      "subject": "wip: preserve representable wide constants and 64-bit aggregate initialization"
+    },
+    {
+      "branch": "work/arithmetic-review-20261130",
+      "commit": "a922cd1ee1b034362b36575dfda6cfaaacd0cbbd",
+      "tree": "4379fb2d89e646089470ccf8b970a722134e1738",
+      "classification": "integrated-main",
+      "subject": "build: regenerate fixed-point bootstrap with case label conversions"
+    },
+    {
+      "branch": "work/assembler-oracle-roadmap-20261201",
+      "commit": "0bb3ef28adbe8433ad692282ce78dfbce3523eef",
+      "tree": "f43b492b7c9b10ad86d6c512fe786545d75a6532",
+      "classification": "integrated-main",
+      "subject": "docs(asm): preserve pinned oracle probes and qualification limits"
+    },
+    {
+      "branch": "work/avr-fixture-checkpoint-20261129",
+      "commit": "4bf4aa94c7c07d7836bd72ef66d816c8e7fee3cd",
+      "tree": "b77ec6a8ecc7a9a25285b1e130f6627f1d15098f",
+      "classification": "retained-independent-history",
+      "subject": "test: retain all arithmetic assertions within the smallest AVR SRAM budget"
+    },
+    {
+      "branch": "work/c01-profiles-20261130",
+      "commit": "ae9401a21bda877fad596f366e6e402a76841028",
+      "tree": "89c718b911dd749ace5bd9b54cd00672979b726f",
+      "classification": "integrated-main",
+      "subject": "Merge qualified D02 main into C01 profile integration candidate"
+    },
+    {
+      "branch": "work/cowasm8080-hardening-20261130",
+      "commit": "06663a1cf73c49369ca24594c81db5af35df8b92",
+      "tree": "5631669acf499d13501b76306c0ced8ed5560a4f",
+      "classification": "integrated-main",
+      "subject": "Reconcile qualified P03 main into A01 before final qualification"
+    },
+    {
+      "branch": "work/cowasm8080-undefined-layout-20261130",
+      "commit": "90ec50b5f0e29d784f9553d5820844c7862c628a",
+      "tree": "b3e31003a7b5aa23172aa139e9898aed7c53e793",
+      "classification": "integrated-main",
+      "subject": "test(cowasm8080): retain clean-tree layout diagnostic and guest evidence"
+    },
+    {
+      "branch": "work/cpmemu-file-cache-20261130",
+      "commit": "25f9fd95bcd1e49713ccf5a148022382415b6fc7",
+      "tree": "3fa330567159c9e0a3ab4a0bf02ac781d7e0b0cd",
+      "classification": "integrated-main",
+      "subject": "Fix CP/M emulator file cache mutations and missing-file BDOS handling"
+    },
+    {
+      "branch": "work/d01-zmac-provenance-20261130",
+      "commit": "2aaa48573fb76552bf27cb76322318939264f6f7",
+      "tree": "0b59ed48ca659ea01d331d3174fedb767d4a3aa2",
+      "classification": "integrated-main",
+      "subject": "Merge qualified P03 A01 and P04 main into D01 notice work"
+    },
+    {
+      "branch": "work/d02-core-isolation-20261130",
+      "commit": "711f16b6a43f434663cd81fc0ce56214491ca1e1",
+      "tree": "e1defe68d78f3492bb602d6fec4a05a2de9e3ce1",
+      "classification": "integrated-main",
+      "subject": "Reconcile D02 with qualified D01 and D03 main"
+    },
+    {
+      "branch": "work/d02-selected-targets-20261130",
+      "commit": "2d40b2a24943619de1ef367d97194bfce26609e8",
+      "tree": "0bdd955ca7dc9325377c7c4f853a1a1fd028a88b",
+      "classification": "integrated-main",
+      "subject": "test(build): retain exact selected-target and cache-repair qualification"
+    },
+    {
+      "branch": "work/d03-cpm-payload-manifest-20261130",
+      "commit": "524f042d3cb3af4f3f2fb81db9370954a6316488",
+      "tree": "2d05a047ea0aa4ad55f7cce1324867ea07a3704b",
+      "classification": "integrated-main",
+      "subject": "test(package): reconcile source comparison controls with trusted D03 inventory"
+    },
+    {
+      "branch": "work/l03-musashi-68000-20261201",
+      "commit": "ea63ea6595aecd11225546c9197c987ac2980955",
+      "tree": "ee6fec74d8d19dfdc1c33874e35041820b2f37e6",
+      "classification": "integrated-main",
+      "subject": "Merge qualified A03 and A04b evidence into L03a continuation"
+    },
+    {
+      "branch": "work/l03-musashi-evidence-20261201",
+      "commit": "018e9ed38f1aa138e7ebe1fb5c25184b2c17267b",
+      "tree": "973a5a1e6295db3528698a5c9f30ef81c8f81b7e",
+      "classification": "preserved-by-current-L04a-stack",
+      "subject": "Verify complete L03a combined-tree qualification and reconcile integrated main"
+    },
+    {
+      "branch": "work/l04a-amiga-evidence-20261202",
+      "commit": "bddc77a66ce1e4c68b3e01bc7e089b2a1abb5c9f",
+      "tree": "c693ece65be8a3ef9fd795a776d75bdc8816d24b",
+      "classification": "preserved-by-current-L04a-stack",
+      "subject": "Preserve raw qualification commit bytes across checkout platforms"
+    },
+    {
+      "branch": "work/l04a-amiga-loader-20261202",
+      "commit": "8a98e64e58fdae96ddbff1c834b8fdd245660a4f",
+      "tree": "8862edc62c00b05702ef0f9fb2a0e46b50efdb53",
+      "classification": "preserved-by-current-L04a-stack",
+      "subject": "Reconcile Amiga loader qualification with completed L03a evidence"
+    },
+    {
+      "branch": "work/native-fixes-20261130",
+      "commit": "1c3031e4997e640f3edeb3da9d7c66c951818650",
+      "tree": "38e5711610c7ef8748191eb1b4a5c0c68cb28a3b",
+      "classification": "integrated-main",
+      "subject": "test: bound native fixture termination grace"
+    },
+    {
+      "branch": "work/p01-bios-qualification-20261130",
+      "commit": "9406e0ad198dbc585798a8fdeb09decac880dcf5",
+      "tree": "62afbbeab1a8348fce6738bfe75db1539b893ffb",
+      "classification": "integrated-main",
+      "subject": "test: record Node 22 repaired-BIOS compiler qualification"
+    },
+    {
+      "branch": "work/p03-source-generation-20261130",
+      "commit": "0b5a593d7a22eee12a4d24d1ff83fbc8f8e152c9",
+      "tree": "4521217dcf9aa2fc500d6439a13a2b3a06012b91",
+      "classification": "integrated-main",
+      "subject": "ci: qualify original-source builds when native target metadata changes"
+    },
+    {
+      "branch": "work/p04-wasm-resource-limits-20261130",
+      "commit": "100a34ae4671e55d277fa5eb532e63fcc714b6ec",
+      "tree": "2ed938e7732627cd89aa0d13a6c5a5f6daaf8721",
+      "classification": "integrated-main",
+      "subject": "Reconcile qualified P03 and A01 main before P04 integration"
+    },
+    {
+      "branch": "work/plan-combined-qualification-20261130",
+      "commit": "56efb2c4df4c6e33ae743f43dc359fad13f0df93",
+      "tree": "7fdd118badf3c9b03b5b7365b72f5abcc6e832f8",
+      "classification": "retained-independent-history",
+      "subject": "test: preserve combined roadmap qualification preview"
+    },
+    {
+      "branch": "work/platform-audit-20261130",
+      "commit": "78237001480f6bab4f7f7ea6108e48e8dd666b68",
+      "tree": "7d0a03da227e8f4a83af54903c9c2cb043eaa4ae",
+      "classification": "integrated-main",
+      "subject": "fix: stage complete catalog and WASM tool artifact publications"
+    },
+    {
+      "branch": "work/platform-continuation-20261129",
+      "commit": "eff06df0eefb4fd7caf7d263c154eb8af6e243c2",
+      "tree": "21198d503acb6234e7a3ae7b337a47cd8ed03ea9",
+      "classification": "integrated-main",
+      "subject": "[skip ci] Fix frontend boundaries, firmware validation, and publication integrity"
+    },
+    {
+      "branch": "work/roadmap-execution-20261130",
+      "commit": "5284f707be5aca4ba6ce7ff8f1ca7b33209fdf3d",
+      "tree": "3e181b87422cd402b7ddbf55c29163ba5f2f6b8c",
+      "classification": "integrated-main",
+      "subject": "Record qualified C01 integration and reconcile roadmap tracker with main"
+    },
+    {
+      "branch": "work/roadmap-integration-20261130",
+      "commit": "b8c8958b4b0c03e521b7d6ec17a22402afaaf59f",
+      "tree": "214583ac38a056c698c906c4a14d360ed732dd84",
+      "classification": "retained-independent-history",
+      "subject": "preview: preserve scoped roadmap branches for combined qualification"
+    },
+    {
+      "branch": "work/strict-native-test-status",
+      "commit": "cae04aaad86e24197e8893c84aef4478a900b512",
+      "tree": "739b512296f3ed2796193eace5572d1b754fd7ef",
+      "classification": "integrated-main",
+      "subject": "Require successful native fixture execution before comparing stdout"
+    },
+    {
+      "branch": "work/wasm-cpm-board-20261130",
+      "commit": "86bf43a2efd06e97a4079f026a7efcdb86d918bd",
+      "tree": "4f788099470507f72baf33abd1bc538480e3b395",
+      "classification": "integrated-main",
+      "subject": "Fix Windows long paths and canonical macOS temporary fixture paths"
+    },
+    {
+      "branch": "work/wasm-cpm-board-evidence-20261130",
+      "commit": "006710097f0e95d6996c22f1cacf83a4b43859a1",
+      "tree": "9b79ebfd03093c6436564aa50840d3fa4bb7ce05",
+      "classification": "integrated-main",
+      "subject": "docs: state retained-application replay boundaries [skip ci]"
+    },
+    {
+      "branch": "work/wasm-cpm-integration-20261130",
+      "commit": "398728f0fcac6ee530a2bba4db8e3116cd10d397",
+      "tree": "79dad70e0e7c5ad07883776d35e982a94462cdb1",
+      "classification": "integrated-main",
+      "subject": "Bound AVR fixture execution by expected UART output"
+    },
+    {
+      "branch": "work/wasm-cpm-replay-20261130",
+      "commit": "810e58a58dad4364d3a217a553fc98236843e0e9",
+      "tree": "61e0d81587057b72bdcb8b684efaf5e5a1313012",
+      "classification": "integrated-main",
+      "subject": "Document CP/M WebAssembly API, licensing and replay contracts"
+    },
+    {
+      "branch": "work/wasm-dependency-roadmap-20261130",
+      "commit": "bb88d96198274f680c532c2bd6a772b1aeb2e1d4",
+      "tree": "b46ae8d4b4ad1b6db9c336948ef0fbb845355608",
+      "classification": "integrated-main",
+      "subject": "docs: define scoped WASM and dependency roadmap"
+    },
+    {
+      "branch": "work/wasm-portable-host-20261130",
+      "commit": "2202c30c2d0b3c86327c36fbda6fa9ad7608e712",
+      "tree": "c607f327b449e664563719e6feb8817f0ee9a676",
+      "classification": "integrated-main",
+      "subject": "Record verified WASM portability results and pending macOS runner"
+    }
+  ]
+}
