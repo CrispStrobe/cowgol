@@ -1,0 +1,33 @@
+{
+  "status": "pending",
+  "observedAtUTC": "2026-12-02 09:01:55 UTC",
+  "archive": "l03-evidence-pr45-gate-pending-20261202T090155Z.tar.gz",
+  "root": "l03-evidence-pr45-gate-pending-20261202T090155Z",
+  "size": 11921,
+  "sha256": "bf6c84f5fd246879b7d37324a2bc5a8239a565377153f1366144b5e4bc1594c2",
+  "indexedFiles": 14,
+  "indexedBytes": 39600,
+  "sourceCommit": "018e9ed38f1aa138e7ebe1fb5c25184b2c17267b",
+  "sourceTree": "973a5a1e6295db3528698a5c9f30ef81c8f81b7e",
+  "hostedCheckout": "fe83858f84ef20145fda4b444678af781c218fae",
+  "passedActualJobs": 0,
+  "queuedActualJobs": 2,
+  "verifierResults": {
+    "sourceOnly": {
+      "exitStatus": 0,
+      "stdout": {
+        "status": "passed",
+        "sourceCommit": "018e9ed38f1aa138e7ebe1fb5c25184b2c17267b",
+        "sourceTree": "973a5a1e6295db3528698a5c9f30ef81c8f81b7e",
+        "hostedCheckout": "fe83858f84ef20145fda4b444678af781c218fae",
+        "scope": "Source identity only; no successful hosted gate is claimed."
+      }
+    },
+    "fullGate": {
+      "exitStatus": 2,
+      "stderr": "Pending gate: completed actual job metadata and full logs are still required.\n",
+      "expectedPendingRefusal": true
+    }
+  },
+  "scope": "Immutable pending snapshot; subsequent live polling remains separate. No passing hosted gate or integration claimed."
+}

@@ -1,0 +1,26 @@
+tree ee6fec74d8d19dfdc1c33874e35041820b2f37e6
+parent 64bd82ae8156ea3c63979fe0939800cb17a6609b
+parent ea63ea6595aecd11225546c9197c987ac2980955
+author CrispStrobe <154636388+CrispStrobe@users.noreply.github.com> 1796190841 +0100
+committer GitHub <noreply@github.com> 1796190841 +0100
+gpgsig -----BEGIN PGP SIGNATURE-----
+ 
+ wsFcBAABCAAQBQJrD7J5CRC1aQ7uu5UhlAAAmSYQADGTi4kLSaMccPcaIxXuvwY1
+ HbJDERrbm5ayiBK7Ml4xPulVHYBNHviSxR3C5h53J/n8E642NtT7bquIh8x0LQe3
+ nOMonYSVtpGWmE9Mi94JUTqmUoN4p63mdE0C/8oK9sYb4pk5s21ra9Jxzx1LSf4I
+ gxV6OZm78JkmaSJiEIr3maOw7zhwNWAUek+IVPuR2csH6uD9ZSZRLVSbQK3vR70d
+ EtjTC5wT+bn0MWh9yRCoVBlw+Teq0FBjhSQcR4wLp92WmAARcMZkc2efr1dCuihg
+ Et3GGhgrh21B8C+XOgV/2/NHMATdmwXap4SoGFx0enEGzmVP8ggM71rCBLfwSx+S
+ NSUBX51ht6n4WlsNZnwOp66EW7JC6MrhDcLzaKO/mtoEKa3H5eaodqRdMy1mx5hD
+ 4jxlT4OQg9Tvr87G6/fp/j2oCiCA3i8tZ3UKBoWWe+wzxf85ZI14q/pJtF6JMPK7
+ Zdk1MXlYJS6NEZ0QN4Snss98ATHPeEGmcUT/bm9YbD8bPkaETECmwzFC02rUjsf0
+ yAz8HFo5CsGSBge0JRwxCwIi0p6wqStnazYSCESk2P47mCsSaI0+w9FNMCk67hHL
+ 4F0PmjW4aEqjhkoRM2XEAmd9reh0PTCyQ6dMgtpyTI+lUB89e824RK6ESez9bGDC
+ JwgrfqGlgFXb0SnxSK/9
+ =438g
+ -----END PGP SIGNATURE-----
+ 
+
+Merge pull request #44 from CrispStrobe/work/l03-musashi-68000-20261201
+
+L03a: isolate the 68000 hosts from the unused Musashi FPU dependency

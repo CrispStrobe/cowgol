@@ -1,0 +1,72 @@
+{
+  "path": "/workspace/scratch/412e442bced4/l04a-initial-queued-8a98e64e-20261202.tar.gz",
+  "size": 12430,
+  "sha256": "dc60cc9632815df1dd22a1762ee28a353756af51fd96fe284e4b180ce23331fb",
+  "regularFiles": 11,
+  "scope": "Frozen initial queued L04a hosted-audit checkpoint; prepared verifiers and local control do not establish hosted qualification",
+  "sourceCommit": "8a98e64e58fdae96ddbff1c834b8fdd245660a4f",
+  "sourceTree": "8862edc62c00b05702ef0f9fb2a0e46b50efdb53",
+  "requiredHostedJobs": 6,
+  "observedPassingHostedJobs": 0,
+  "inventory": {
+    "schemaVersion": 1,
+    "scope": "Frozen initial queued L04a hosted-audit checkpoint; prepared verifiers and local control do not establish hosted qualification",
+    "createdAt": "2026-12-02T09:01:56.757480+00:00",
+    "sourceCommit": "8a98e64e58fdae96ddbff1c834b8fdd245660a4f",
+    "sourceTree": "8862edc62c00b05702ef0f9fb2a0e46b50efdb53",
+    "requiredHostedJobs": 6,
+    "observedPassingHostedJobs": 0,
+    "files": [
+      {
+        "path": "018e9ed38f1aa138e7ebe1fb5c25184b2c17267b.commit",
+        "size": 394,
+        "sha256": "82a5eb39193e767ada5994f5336ae468dedf788279ca379dd78388b74960b426"
+      },
+      {
+        "path": "62b5167880f852211c95ec6120784617228a7c66.commit",
+        "size": 1201,
+        "sha256": "43a21b3e479dd74a96fa290155cd6f2d941220f2faf912eb966f6aa131b4d971"
+      },
+      {
+        "path": "8a98e64e58fdae96ddbff1c834b8fdd245660a4f.commit",
+        "size": 381,
+        "sha256": "0844c66d5c5d03fbd9460ba16815017b446a9b1552d1003008297861ad974e58"
+      },
+      {
+        "path": "README.pending.md",
+        "size": 2422,
+        "sha256": "59a31949f95cdc8a3ebda518444b6e4133a862d2b00f73e6745c50655b8d9f43"
+      },
+      {
+        "path": "initial-hosted-snapshot.json",
+        "size": 9128,
+        "sha256": "803afe4aff0113e02b76b23978e52d5c30153de5d656c2e3e287813a5a9ccf1f"
+      },
+      {
+        "path": "initial-job-snapshot.json",
+        "size": 3373,
+        "sha256": "f3bdae915da6d9da84128dd56453668a8e374538403d86f74bac362f13f6f30d"
+      },
+      {
+        "path": "loader_content.py",
+        "size": 9835,
+        "sha256": "a856efd86ac839c78ca19b64934d9a9533c15c5d5fdd3e74fe28f7dd3559833a"
+      },
+      {
+        "path": "local-verifier-control.json",
+        "size": 579,
+        "sha256": "56406461c9878244a3b271bbf6936ffab1bb6a02e699dd7bef4e30d93e397527"
+      },
+      {
+        "path": "source-identities.json",
+        "size": 773,
+        "sha256": "ac895cd362eeeb0a57dad315cd3f63a666b3e63833316f74258790e51686736b"
+      },
+      {
+        "path": "verify-hosted.py",
+        "size": 12284,
+        "sha256": "b2e133db8d90675429f5387d5483eba61039625674d5b2ee00314d5e6fd1fe7d"
+      }
+    ]
+  }
+}

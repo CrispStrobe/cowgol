@@ -1,0 +1,131 @@
+{
+  "observedAt": "2026-12-02T09:05:12.816Z",
+  "sourceCommit": "8a98e64e58fdae96ddbff1c834b8fdd245660a4f",
+  "sourceTree": "8862edc62c00b05702ef0f9fb2a0e46b50efdb53",
+  "runs": {
+    "46845610282": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "jobs": [
+          {
+            "id": 143336983819,
+            "name": "68000 hosts and retained 68040 / ubuntu-24.04",
+            "status": "queued",
+            "conclusion": null,
+            "run_id": 46845610282,
+            "logs_url": null,
+            "steps": null
+          },
+          {
+            "id": 143336984236,
+            "name": "68000 hosts and retained 68040 / macos-15-intel",
+            "status": "queued",
+            "conclusion": null,
+            "run_id": 46845610282,
+            "logs_url": null,
+            "steps": null
+          }
+        ]
+      },
+      "isError": false
+    },
+    "46845610399": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "jobs": [
+          {
+            "id": 143336983433,
+            "name": "build-linux",
+            "status": "queued",
+            "conclusion": null,
+            "run_id": 46845610399,
+            "logs_url": null,
+            "steps": null
+          }
+        ]
+      },
+      "isError": false
+    },
+    "46845610280": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "jobs": [
+          {
+            "id": 143336983548,
+            "name": "isolated-core",
+            "status": "queued",
+            "conclusion": null,
+            "run_id": 46845610280,
+            "logs_url": null,
+            "steps": null
+          },
+          {
+            "id": 143336984930,
+            "name": "selected-targets",
+            "status": "queued",
+            "conclusion": null,
+            "run_id": 46845610280,
+            "logs_url": null,
+            "steps": null
+          }
+        ]
+      },
+      "isError": false
+    },
+    "46845610099": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "jobs": [
+          {
+            "id": 143336982529,
+            "name": "cgen-host",
+            "status": "queued",
+            "conclusion": null,
+            "run_id": 46845610099,
+            "logs_url": null,
+            "steps": null
+          },
+          {
+            "id": 143336985189,
+            "name": "eater6502-rom",
+            "status": "completed",
+            "conclusion": "skipped",
+            "run_id": 46845610099,
+            "logs_url": null,
+            "steps": null
+          },
+          {
+            "id": 143336985321,
+            "name": "avr-profiles",
+            "status": "completed",
+            "conclusion": "skipped",
+            "run_id": 46845610099,
+            "logs_url": null,
+            "steps": null
+          }
+        ]
+      },
+      "isError": false
+    }
+  }
+}

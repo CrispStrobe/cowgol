@@ -1,0 +1,63 @@
+{
+  "observedAtUTC": "2026-12-02 09:05:04 UTC",
+  "jobsByRun": {
+    "46845457115": [
+      {
+        "id": 143336473777,
+        "name": "build-linux",
+        "status": "queued",
+        "conclusion": null,
+        "run_id": 46845457115,
+        "logs_url": null,
+        "steps": null
+      }
+    ],
+    "46845456914": [
+      {
+        "id": 143336471969,
+        "name": "cgen-host",
+        "status": "queued",
+        "conclusion": null,
+        "run_id": 46845456914,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 143336473745,
+        "name": "avr-profiles",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_id": 46845456914,
+        "logs_url": null,
+        "steps": null
+      },
+      {
+        "id": 143336474843,
+        "name": "eater6502-rom",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_id": 46845456914,
+        "logs_url": null,
+        "steps": null
+      }
+    ]
+  },
+  "sourceCommit": "018e9ed38f1aa138e7ebe1fb5c25184b2c17267b",
+  "sourceTree": "973a5a1e6295db3528698a5c9f30ef81c8f81b7e",
+  "hostedCheckout": "fe83858f84ef20145fda4b444678af781c218fae",
+  "status": "pending",
+  "passedActualJobs": 0,
+  "pendingActualJobs": 2,
+  "excludedSupersededRuns": [
+    46845366021,
+    46845366005
+  ],
+  "actualJobsStarted": false,
+  "requiredJobIds": [
+    143336473777,
+    143336471969
+  ],
+  "reason": "Both actual required jobs remain queued with no steps; no hosted pass or integration claimed.",
+  "historicalPendingArchive": "l03-evidence-pr45-gate-pending-20261202T090155Z.tar.gz",
+  "historicalPendingArchiveUnchanged": true
+}

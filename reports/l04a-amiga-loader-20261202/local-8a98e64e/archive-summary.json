@@ -1,0 +1,17 @@
+{
+  "archive": "local-8a98e64e-and-prior37a9e1a6.tar.xz",
+  "size": 2258012,
+  "sha256": "b2c5864855219e3f1273a67b36c5eb77e1862f87d15657dc865d78dcaf965689",
+  "regularFiles": 938,
+  "uncompressedBytes": 35796760,
+  "verifier": {
+    "path": "verify-local.py",
+    "sha256": "ce10e870dce4bd903782a3933f5fcbe92a8db4539bad63f0f222673710f23107"
+  },
+  "sourceCommit": "8a98e64e58fdae96ddbff1c834b8fdd245660a4f",
+  "sourceTree": "8862edc62c00b05702ef0f9fb2a0e46b50efdb53",
+  "priorSourceCommit": "37a9e1a61c74d205c2033333fcc00a7424808e7d",
+  "priorSourceTree": "9bd0f74f7571c738e0cc0f5263ed00fa147e61f2",
+  "verification": "python3 verify-local.py local-8a98e64e-and-prior37a9e1a6.tar.xz",
+  "archivedProgramsExecutedByVerifier": 0
+}

@@ -1,0 +1,111 @@
+{
+  "status": "pending-hosted-execution",
+  "observedAt": "2026-12-02T09:05:12.816Z",
+  "sourceCommit": "8a98e64e58fdae96ddbff1c834b8fdd245660a4f",
+  "sourceTree": "8862edc62c00b05702ef0f9fb2a0e46b50efdb53",
+  "hostedCheckout": "62b5167880f852211c95ec6120784617228a7c66",
+  "actualJobs": [
+    {
+      "id": 143336983819,
+      "name": "68000 hosts and retained 68040 / ubuntu-24.04",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "id": 143336984236,
+      "name": "68000 hosts and retained 68040 / macos-15-intel",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "id": 143336983433,
+      "name": "build-linux",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "id": 143336983548,
+      "name": "isolated-core",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "id": 143336984930,
+      "name": "selected-targets",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "id": 143336982529,
+      "name": "cgen-host",
+      "status": "queued",
+      "conclusion": null
+    }
+  ],
+  "skippedPlaceholders": [
+    {
+      "id": 143336985189,
+      "name": "eater6502-rom",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 143336985321,
+      "name": "avr-profiles",
+      "status": "completed",
+      "conclusion": "skipped"
+    }
+  ],
+  "actualJobsStarted": 0,
+  "actualJobsPassed": 0,
+  "hostedArchivesAcquired": 0,
+  "hostedLogsAcquired": 0,
+  "fullHostedVerifierExecuted": false,
+  "loaderVerifierLocalControlPassed": true,
+  "preparedVerifierSyntaxChecked": true,
+  "expectedArchives": [
+    "musashi-68000-macos-15-intel",
+    "musashi-68000-ubuntu-24.04",
+    "cowasm-z80-native-qualification",
+    "cowgol-isolated-core-evidence",
+    "cowgol-selected-target-evidence"
+  ],
+  "preparedFiles": {
+    "verify-hosted.py": {
+      "size": 13729,
+      "sha256": "2a6d7189da419ec5b05e7c684b04262d70139c7a84fd365b35ab6dec4aca0f92"
+    },
+    "loader_content.py": {
+      "size": 9835,
+      "sha256": "a856efd86ac839c78ca19b64934d9a9533c15c5d5fdd3e74fe28f7dd3559833a"
+    },
+    "local-verifier-control.json": {
+      "size": 579,
+      "sha256": "56406461c9878244a3b271bbf6936ffab1bb6a02e699dd7bef4e30d93e397527"
+    },
+    "source-identities.json": {
+      "size": 773,
+      "sha256": "ac895cd362eeeb0a57dad315cd3f63a666b3e63833316f74258790e51686736b"
+    },
+    "final-status-snapshot.json": {
+      "size": 3167,
+      "sha256": "418f7ac57344ff0868329de690c7eafe62ed19c03e200cfc8492c44f13d76d9a"
+    },
+    "prepared-verifier-additional-checks.patch": {
+      "size": 3262,
+      "sha256": "a1361c66ea09cdc5d116c47da3b7cd275a96602d7f3143660103c70d3cf39727"
+    }
+  },
+  "initialArchivePreserved": {
+    "path": "l04a-initial-queued-8a98e64e-20261202.tar.gz",
+    "size": 12430,
+    "sha256": "dc60cc9632815df1dd22a1762ee28a353756af51fd96fe284e4b180ce23331fb"
+  },
+  "nextSteps": [
+    "Acquire completed exact-candidate job and artifact metadata into hosted-metadata.json, all six complete decoded logs and five original artifact ZIPs",
+    "Verify ZIP sizes/digests and safe extracted content; preserve failed or incomplete observations separately",
+    "Run python3 verify-hosted.py /path/to/cowgol containing the frozen implementation",
+    "Publish complete source-bound audit before integration; keep initial pending snapshot immutable"
+  ],
+  "limits": "All six actual jobs remain queued with no steps; local qualification and prepared verification code do not establish hosted qualification."
+}

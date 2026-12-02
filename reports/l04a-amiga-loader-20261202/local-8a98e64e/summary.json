@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "scope": "Local Linux execution evidence; no new hosted, browser or physical-device claim",
+  "host": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "python": "3.12.16"
+  },
+  "runs": {
+    "final": {
+      "sourceCommit": "8a98e64e58fdae96ddbff1c834b8fdd245660a4f",
+      "sourceTree": "8862edc62c00b05702ef0f9fb2a0e46b50efdb53",
+      "trackedChanges": [],
+      "methodCounts": {
+        "musashi": 5,
+        "loader": 9
+      },
+      "commandCounts": {
+        "musashi": 28,
+        "loader": 130
+      },
+      "sourceInputCounts": {
+        "68000": 59,
+        "full": 58,
+        "loader": 54,
+        "uniqueIncludingTestSources": 76
+      },
+      "loaderCaseCount": 64,
+      "loaderImageCount": 63,
+      "acceptedLoaderCases": 11,
+      "rejectedLoaderCases": 53,
+      "binaryIdentities": {
+        "host": "acc8939e749bc7814553d3daf7346edd618372d16c440e2ff3d78f12fb6d733c",
+        "probe": "1bfa9a6294d346bb0b6569ecf6e92640beafb6947b98fd66f80259f683a656fa",
+        "cpuLibrary": "705a2bec5eabb584a9e2c00b2d9abbd3c4eab9be0c3dfadb8c53c5175f5d859a"
+      }
+    },
+    "prior": {
+      "sourceCommit": "37a9e1a61c74d205c2033333fcc00a7424808e7d",
+      "sourceTree": "9bd0f74f7571c738e0cc0f5263ed00fa147e61f2",
+      "trackedChanges": [],
+      "methodCounts": {
+        "musashi": 5,
+        "loader": 9
+      },
+      "commandCounts": {
+        "musashi": 28,
+        "loader": 130
+      },
+      "sourceInputCounts": {
+        "68000": 59,
+        "full": 58,
+        "loader": 54,
+        "uniqueIncludingTestSources": 76
+      },
+      "loaderCaseCount": 64,
+      "loaderImageCount": 63,
+      "acceptedLoaderCases": 11,
+      "rejectedLoaderCases": 53,
+      "binaryIdentities": {
+        "host": "acc8939e749bc7814553d3daf7346edd618372d16c440e2ff3d78f12fb6d733c",
+        "probe": "1bfa9a6294d346bb0b6569ecf6e92640beafb6947b98fd66f80259f683a656fa",
+        "cpuLibrary": "705a2bec5eabb584a9e2c00b2d9abbd3c4eab9be0c3dfadb8c53c5175f5d859a"
+      }
+    }
+  },
+  "priorToFinal": {
+    "changedPaths": [
+      "PLAN.md",
+      "doc/README.md",
+      "doc/wasm-portability-roadmap.md",
+      "reports/continuation-20261202/README.md",
+      "reports/continuation-20261202/evidence-integration/README.md",
+      "reports/continuation-20261202/evidence-integration/branch-reconciliation.json",
+      "reports/continuation-20261202/evidence-integration/git-commit-objects.json.gz",
+      "reports/continuation-20261202/evidence-integration/integration-receipt.json",
+      "reports/continuation-20261202/evidence-integration/job-143123407542.log.gz",
+      "reports/continuation-20261202/evidence-integration/job-143123410257.log.gz",
+      "reports/continuation-20261202/evidence-integration/job-143124625570.log.gz",
+      "reports/continuation-20261202/evidence-integration/job-143124627646.log.gz",
+      "reports/continuation-20261202/evidence-integration/local-replay-receipt.json.gz",
+      "reports/continuation-20261202/evidence-integration/manifest.json",
+      "reports/continuation-20261202/evidence-integration/remote-branches-recheck.json",
+      "reports/continuation-20261202/evidence-integration/remote-start.json.gz",
+      "reports/continuation-20261202/evidence-integration/routine-metadata.json.gz",
+      "reports/continuation-20261202/evidence-integration/verification.json",
+      "reports/continuation-20261202/evidence-integration/verify-integration.py",
+      "reports/continuation-20261202/resumption-start.json",
+      "reports/l03-musashi-20261201/README.md",
+      "reports/l03-musashi-20261201/archive-summary.json",
+      "reports/l03-musashi-20261201/final-hosted-handoff.json",
+      "reports/l03-musashi-20261201/full-profile-object-identity.json",
+      "reports/l03-musashi-20261201/hosted-d835a547/328fb41d827a580708be33590d8099665f5cda01.commit.gz",
+      "reports/l03-musashi-20261201/hosted-d835a547/README.md",
+      "reports/l03-musashi-20261201/hosted-d835a547/archive-copy-verification.json",
+      "reports/l03-musashi-20261201/hosted-d835a547/archive-index.json",
+      "reports/l03-musashi-20261201/hosted-d835a547/archive-summary.json",
+      "reports/l03-musashi-20261201/hosted-d835a547/d835a5478a81dd07cfb157f1e59058170dfd0c93.commit.gz",
+      "reports/l03-musashi-20261201/hosted-d835a547/hosted-metadata.json",
+      "reports/l03-musashi-20261201/hosted-d835a547/l03-hosted-audit-d835a547-20261202.tar.gz",
+      "reports/l03-musashi-20261201/hosted-d835a547/source-identity-verification.json",
+      "reports/l03-musashi-20261201/hosted-d835a547/verification-result.json",
+      "reports/l03-musashi-20261201/hosted-d835a547/verify-hosted.py",
+      "reports/l03-musashi-20261201/hosted-ea63ea65/README.md",
+      "reports/l03-musashi-20261201/hosted-ea63ea65/archive-summary.json",
+      "reports/l03-musashi-20261201/hosted-ea63ea65/hosted-ea63ea65-complete.tar.gz",
+      "reports/l03-musashi-20261201/hosted-ea63ea65/verification-result.json",
+      "reports/l03-musashi-20261201/hosted-ea63ea65/verify-archive.py",
+      "reports/l03-musashi-20261201/hosted-macos-d835a547/README.md",
+      "reports/l03-musashi-20261201/hosted-macos-d835a547/archive-manifest.json",
+      "reports/l03-musashi-20261201/hosted-macos-d835a547/archive-summary.json",
+      "reports/l03-musashi-20261201/hosted-macos-d835a547/archive-verification.json",
+      "reports/l03-musashi-20261201/hosted-macos-d835a547/artifact-members.json",
+      "reports/l03-musashi-20261201/hosted-macos-d835a547/l03-macos-hosted-evidence.tar.gz",
+      "reports/l03-musashi-20261201/hosted-macos-d835a547/receipt.json",
+      "reports/l03-musashi-20261201/hosted-macos-d835a547/remote-readback-verification.json",
+      "reports/l03-musashi-20261201/hosted-macos-d835a547/source-identity.json",
+      "reports/l03-musashi-20261201/hosted-macos-d835a547/source-verification.json",
+      "reports/l03-musashi-20261201/hosted-macos-d835a547/verification.json",
+      "reports/l03-musashi-20261201/independent-verification.json",
+      "reports/l03-musashi-20261201/initial-hosted-snapshot.json",
+      "reports/l03-musashi-20261201/l03-local-evidence-d835a547.tar.gz.part01",
+      "reports/l03-musashi-20261201/l03-local-evidence-d835a547.tar.gz.part02",
+      "reports/l03-musashi-20261201/l03-local-evidence-d835a547.tar.gz.part03",
+      "reports/l03-musashi-20261201/local-qualification.json",
+      "reports/l03-musashi-20261201/manifest.json",
+      "reports/l03-musashi-20261201/reassemble-evidence.py",
+      "reports/l03-musashi-20261201/reassembly-verification.json",
+      "reports/l03-musashi-20261201/remote-readback-verification.json",
+      "reports/l03-musashi-20261201/remote-start.json",
+      "reports/l03-musashi-20261201/required-hosted-gates.json",
+      "reports/l03-musashi-20261201/source-verification.json",
+      "reports/l03-musashi-20261201/verify_evidence.py"
+    ],
+    "productionAndTestSourcesIdentical": true,
+    "loaderHostProbeAndCpuLibraryHashesIdentical": true
+  },
+  "negativeControls": {
+    "beforeSource": "9f6455b36678d3b06435a7a42d8a77404740be90",
+    "beforePublishedEquivalent": "ea63ea6595aecd11225546c9197c987ac2980955",
+    "beforeTree": "ee6fec74d8d19dfdc1c33874e35041820b2f37e6",
+    "afterSource": "37a9e1a61c74d205c2033333fcc00a7424808e7d",
+    "sourceRelabeling": false
+  },
+  "preservationNotes": [
+    "Original receipt and log bytes copied unchanged.",
+    "Generated positive RAM snapshots were compared byte-for-byte by the tests and then deleted by the harness. Their observed hashes are preserved in the receipts and independently recomputed by the verifier; no raw snapshots are invented.",
+    "Git symlinks in copied Musashi example sources are resolved through retained tree/blob proofs, matching shutil.copytree semantics.",
+    "Intermediate .o files, duplicate original source directories and exploratory source trees are omitted. All recorded source input bytes, generated C/headers, graphs, executables, static libraries, fixtures and command logs for the two clean runs are retained.",
+    "The two clean source identities remain separate even though production inputs and output binary hashes match."
+  ]
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "verifier": "verify-hosted.prepared.py",
+    "sha256": "2a6d7189da419ec5b05e7c684b04262d70139c7a84fd365b35ab6dec4aca0f92",
+    "argv": [
+      "python3",
+      "/workspace/scratch/caadcf598f87/hosted-evidence/pr46/verify-focused.py",
+      "/workspace/scratch/caadcf598f87/hosted-evidence/pr46/verify-hosted.prepared.py",
+      "/workspace/scratch/caadcf598f87/hosted-audit",
+      "musashi-68000-ubuntu-24.04"
+    ],
+    "exitStatus": 1,
+    "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderrSha256": "68d58aadeecf70cca0d806e974e4d7c46ef668d1973a402ea35fb40a807d0f94"
+  },
+  {
+    "verifier": "verify-hosted.py",
+    "sha256": "4a8a5709ec241bb45d2755d14f220a0afa46696299c5f80564b2a01af7dfdcdf",
+    "argv": [
+      "python3",
+      "/workspace/scratch/caadcf598f87/hosted-evidence/pr46/verify-focused.py",
+      "/workspace/scratch/caadcf598f87/hosted-evidence/pr46/verify-hosted.py",
+      "/workspace/scratch/caadcf598f87/hosted-audit",
+      "musashi-68000-ubuntu-24.04"
+    ],
+    "exitStatus": 0,
+    "stdoutSha256": "45eb0fb219822b0320d19adcea646b2ab1ac2b58f8edad79f225d236971e0cc2",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]
