@@ -43,13 +43,14 @@ def main(argv=None):
         for path in paths:
             Path(path).touch()
     elif operation == "copy":
-        # The graph's -H copy follows command-line symlinks. shutil.copy2 has
-        # that behavior already; no recursive/directory copy is supported.
+        # Match cp -H: follow command-line links and retain mode, but give a
+        # successful output a fresh mtime. Preserving the input mtime makes
+        # generated headers older than their graph/tool dependencies forever.
         if paths[0] == "-H":
             paths = paths[1:]
         if len(paths) != 2:
             raise ValueError("copy requires one source and one destination")
-        shutil.copy2(*paths)
+        shutil.copy(*paths)
     else:
         raise ValueError(f"unknown build operation: {operation}")
     return 0

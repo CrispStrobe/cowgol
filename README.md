@@ -24,10 +24,12 @@ For the complete manuals, start with the [documentation index](doc/README.md).
 
 ## Quick start
 
-Requirements: Python 3 and a GCC-compatible C compiler on a little-endian POSIX host. On Debian/Ubuntu:
+The normal native route uses Python 3, Clang, LLD, LLVM compiler-rt and musl
+on Linux x86_64/aarch64. The executed local qualification is Linux x86_64;
+other hosts retain explicit compiler selections. On Debian/Ubuntu:
 
 ```sh
-sudo apt-get install git build-essential python3
+sudo apt-get install git python3 clang lld libclang-rt-dev musl-dev
 git clone https://github.com/CrispStrobe/cowgol.git
 cd cowgol
 
@@ -42,6 +44,14 @@ Hello, world!
 ```
 
 The first run builds and caches the three C bootstrap tools. Later runs reuse the cache. You do not need Lua, Ninja, a separate Cowgol installation, an assembler or an emulator for this path.
+
+For compiler-source development, use `python3 scripts/build-native.py`; it
+adds Ninja, LLVM's archiver, Lua and NASM for the full normal aggregate. The
+[native host guide](doc/native-host-build.md) lists its prerequisites, smaller
+profiles, explicit compatibility providers and remaining dependency limits.
+The resulting normal C-host executables use static musl/LLVM builtins.
+The installed tools' own system libraries remain a separate unresolved
+dependency boundary; this is not blanket clearance of every host runtime.
 
 ### A first program
 
@@ -64,13 +74,17 @@ Cowgol is a compiled language with explicit, small-system-friendly data types an
 
 ```sh
 python3 scripts/compile.py hello.cow --emit c -o .obj/hello.c
-cc -std=gnu99 -O2 -fno-strict-aliasing -fwrapv .obj/hello.c -o .obj/hello-from-c
+python3 scripts/host-cc.py -std=gnu99 -O2 -fno-strict-aliasing -fwrapv .obj/hello.c -o .obj/hello-from-c
 .obj/hello-from-c
 ```
 
 The convenience driver's C export includes its runtime headers and license notice. For embedding, use `--no-main` and a custom C host with `--host-source`; the application calls `cmain()`. It uses static workspace and is not reentrant.
 
 Select `--bootstrap-cc` (or `HOSTCC`) for tools that run on the host, and `--cc` (or `CC`) for the application compiler. The two can be different. See [the C driver and runtime guide](doc/brickwright.md) for includes, runtime profiles, compiler flags and host callbacks.
+
+For an explicitly selected system compiler, including the existing macOS
+route, use `HOSTCC=cc CC=cc python3 scripts/compile.py hello.cow -o .obj/hello`.
+That output retains the chosen platform compiler/runtime contract.
 
 ## How the compilation routes fit together
 
@@ -90,19 +104,18 @@ A CPU backend alone is not a board port. Each runnable target also needs its own
 The public catalog contains **23 named build paths**. These are explicit runtime and artifact contracts, not merely lists of processor names. For historical reasons, the Make interface uses the `brickwright/` namespace; the builds do not need the GUI.
 
 ```sh
-make brickwright/list
-make brickwright/cgen-host
+python3 scripts/build-brickwright.py --list
+python3 scripts/build-brickwright.py --target cgen-host
 dist/brickwright/cgen-host/hello
 
-make brickwright/cgen-console
-make brickwright/arduino-uno
+python3 scripts/build-brickwright.py --target cgen-console
+python3 scripts/build-brickwright.py --target arduino-uno
 
-# Equivalent machine-readable build interface
-python3 scripts/build-brickwright.py --list
-python3 scripts/build-brickwright.py --target arduino-nano
+# Explicit legacy Make interface remains available.
+make brickwright/list
 ```
 
-Each path builds a checked-in example into `dist/brickwright/<target>/`, with a license notice and a hash manifest. Individual target drivers accept your own source. The catalog builder deliberately does not have a source override.
+Each path builds a checked-in example into `dist/brickwright/<target>/`, with a license notice and a hash manifest. Artifact metadata requires the hash-pinned dependencies in `requirements-build.txt`, including Dulwich under its Apache-2.0 option. Individual target drivers accept your own source. The catalog builder deliberately does not have a source override.
 
 | Public target | Concrete machine / runtime | Main outputs |
 | --- | --- | --- |

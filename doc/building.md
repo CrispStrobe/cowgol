@@ -4,6 +4,13 @@ Building and using the compiler
 Choose the build path
 ---------------------
 
+The normal compiler-source path is now `python3 scripts/build-native.py`.
+Read [the direct native host guide](native-host-build.md) for the LLVM/musl
+prerequisites, owned generators, selected targets and qualified scope.
+The Make/toolchain instructions retained below describe explicitly selected
+compatibility and reference builds; their external dependencies are not the
+normal direct-driver defaults.
+
 This guide retains the original full, self-hosted compiler build and native
 cross-development instructions. It is not required for every Cowgol program.
 

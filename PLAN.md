@@ -1,6 +1,34 @@
 # Cowgol development plan
 
+## Direct native host continuation — 2 December 2026
+
+Reconciled the live 126-head inventory before editing. Production-policy
+PR #50 is integrated at `49974bcf` on both main/master. Its saved host branch
+`5205170d` already contains generator checkpoint `2dfa2e61`; the continuation
+preserves both that work and integrated main as parents at `a9da91ec`.
+Evidence PR #49 remains separate while its native hosted gate is incomplete.
+
+The host checkpoint had callers for an uncommitted `scripts/build-native.py`.
+The continuation supplies that direct Python/Ninja driver, owned build helpers,
+an original Newgen lexer (explicit Flex comparison retained), static-musl host
+compiler publication repairs, bootstrap entry-point migration, provider/source
+fingerprints and current dependency mappings. Saved implementation checkpoint
+`e6cff63b` contains the first combined driver/lexer/host repair; later checkpoints
+preserve the integration and incremental-build fixes.
+
+The [native host guide](doc/native-host-build.md) defines the normal and
+explicit compatibility entry points. The
+[continuation record](reports/permissive-host-20261202/README.md) owns exact
+qualification state. Keep local/hosted sources distinct and integrate only
+after the declared current-head gates pass. Normal C outputs use static
+musl/compiler-rt, while the installed tool executables' transitive platform
+libraries remain unresolved. Package-wide policy satisfaction remains false;
+SDK/runtime attribution and other platform tasks remain open.
+
 ## Production dependency continuation — 2 December 2026
+
+The following is the preserved initial #50 checkpoint; use the newer host
+continuation above for current normal build infrastructure.
 
 The user clarified that **reference tools and explicitly optional GPL build
 paths may remain; normal paths must select qualified permissive providers**.

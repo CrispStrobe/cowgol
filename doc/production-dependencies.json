@@ -4,7 +4,7 @@
   "sourceRepository": "https://github.com/CrispStrobe/cowgol",
   "auditBaselineCommit": "303f8ea80d27953764f274d5ff1ae907d2779431",
   "policy": {
-    "normalPath": "Normal final-stage image providers and package contents use qualified permissive routes; developer host tools and selected host libc are separately recorded, not silently cleared.",
+    "normalPath": "Normal source builds select Python/Ninja, owned generators/helpers and Clang/LLD with static musl/compiler-rt Cowgol C outputs; final-stage normal target providers and package contents use the declared routes. Installed host-tool runtime closure remains open.",
     "optionalPaths": "Explicitly selected GPL/copyleft legacy builds and independent reference tools may remain.",
     "scope": "Role and configured-path inventory; not an installed-tool attestation or blanket legal clearance.",
     "complete": false
@@ -24,7 +24,11 @@
         "src/cowlink",
         "rt",
         "scripts/link-msdos.py",
-        "doc/msdos-image.md"
+        "doc/msdos-image.md",
+        "scripts/build-native.py",
+        "scripts/build-host-tools.py",
+        "scripts/preprocess-newgen.py",
+        "tools/newgen/lexer.c"
       ],
       "notes": "Repository licence covers owned code; individual imported notices remain separate."
     },
@@ -253,7 +257,7 @@
         "scripts/build-brickwright.py",
         "https://sourceware.org/git/?p=binutils-gdb.git;a=blob_plain;f=COPYING3;hb=HEAD"
       ],
-      "notes": "Tool licence is separate from assembled/linked program inputs. Linux/MiNT/embedded routes remain explicit replacement or optional-tool work. Makefile also defaults AR=ar for host builds; GNU cross-target selection is explicit outside the normal aggregate.",
+      "notes": "GNU assembler/linker/objcopy providers remain explicit optional cross/legacy routes. Legacy Makefile AR=ar is retained; the normal direct driver selects llvm-ar. Installed LLVM tools may still link GNU runtime libraries, recorded separately.",
       "pin": null
     },
     "gcc": {
@@ -261,8 +265,8 @@
       "licenseEvidence": "GPL-3.0-or-later compiler family; version-specific component terms apply",
       "category": "copyleft",
       "roles": [
-        "external-production-tool",
-        "host-bootstrap-tool"
+        "explicit-legacy-provider",
+        "external-production-tool"
       ],
       "evidence": [
         "Makefile",
@@ -272,7 +276,7 @@
         "scripts/compile-rp2040.py",
         "https://www.gnu.org/licenses/gcc-exception-3.1.html"
       ],
-      "notes": "GCC itself differs from its runtime library exception. Native defaults and explicit CC/HOSTCC overrides must be recorded.",
+      "notes": "GCC itself differs from its runtime library exception. GCC/G++ remain legacy Make defaults and explicit CC/HOSTCC/CXX overrides; normal host C selects scripts/host-cc.py.",
       "pin": null
     },
     "gcc-runtime": {
@@ -287,7 +291,7 @@
         "scripts/compile-rp2040.py",
         "https://www.gnu.org/licenses/gcc-exception-3.1.html"
       ],
-      "notes": "RV32 and RP2040 drivers explicitly link -lgcc. No object-by-object closure or blanket permissive-runtime claim is made."
+      "notes": "RV32/RP2040 drivers explicitly link -lgcc; installed host tools can also dynamically link libgcc/libstdc++. The normal Cowgol native C output uses compiler-rt instead. Exact selected archive members and system-library terms remain separately auditable."
     },
     "64tass": {
       "name": "64tass 65xx assembler",
@@ -371,29 +375,29 @@
       "licenseEvidence": "Depends on actual selected compiler",
       "category": "selection-dependent",
       "roles": [
-        "host-bootstrap-tool",
-        "external-production-tool"
+        "explicit-host-provider"
       ],
       "evidence": [
         "scripts/compile.py",
         "Makefile",
         "build/ab.mk"
       ],
-      "notes": "Makefile defaults remain CC=gcc and CXX=g++; command-line overrides may select another provider. This inventory does not call an executable named cc permissive or claim GCC has been replaced."
+      "notes": "Explicit CC/HOSTCC/CXX overrides and legacy Make can select other compilers. Normal direct/source and convenience C builds select Clang/LLD through host-cc.py; an override is not an implicit permissive claim."
     },
     "host-system-runtime": {
-      "name": "Host C/POSIX runtime and system libraries",
+      "name": "Installed host-tool libraries and explicitly selected host output runtime",
       "licenseEvidence": "Host-selected; libc/runtime terms require per-platform attribution",
       "category": "selection-dependent",
       "roles": [
-        "linked-runtime"
+        "host-tool-linked-runtime",
+        "explicit-provider-linked-runtime"
       ],
       "evidence": [
         "rt/cgen/cowgol.h",
         "build/c.py",
         "scripts/compile.py"
       ],
-      "notes": "Generated C does not establish the terms of a linked host executable."
+      "notes": "Installed Debian Clang/LLVM/Python tools still dynamically use system libraries such as glibc, libstdc++ and libgcc. Normal generated Cowgol C outputs instead link static musl/compiler-rt. Explicit other host compiler selections retain their actual host runtime terms; neither closure is cleared by an executable name."
     },
     "arduino-nrf5": {
       "name": "Arduino nRF5 SDK core",
@@ -567,13 +571,13 @@
       "licenseEvidence": "GPL-3.0-or-later",
       "category": "copyleft",
       "roles": [
-        "host-build-orchestration"
+        "explicit-legacy-build-orchestration"
       ],
       "evidence": [
         "build/ab.mk",
         "https://www.gnu.org/software/make/"
       ],
-      "notes": "The current build explicitly requires GNU Make 4; it is not shipped in compiler payloads and is not a reference-only dependency.",
+      "notes": "The retained explicit Make route requires GNU Make 4. Normal source builds and default driver calls use Python/Ninja directly; GNU Make is not copied into compiler payloads.",
       "pin": null
     },
     "gpp": {
@@ -581,14 +585,14 @@
       "licenseEvidence": "LGPL-3.0-or-later current upstream; older installed versions may use LGPL-2.1",
       "category": "copyleft",
       "roles": [
-        "host-build-generator"
+        "explicit-reference-build-generator"
       ],
       "evidence": [
         "build/gpp.py",
         "tools/newgen/build.py",
         "https://github.com/logological/gpp/blob/master/src/gpp.c"
       ],
-      "notes": "Original-source native backend generation uses GPP; not copied into generated compiler payloads.",
+      "notes": "COWGOL_NG_PREPROCESSOR=gpp selects the retained explicit reference. Normal backend generation uses the original bounded Python preprocessor and preserves its declared-source contract.",
       "pin": null
     },
     "flex": {
@@ -596,15 +600,15 @@
       "licenseEvidence": "BSD-style Flex terms; selected scanner skeleton needs its original notices",
       "category": "permissive-family-audit-incomplete",
       "roles": [
-        "host-build-generator",
-        "generated-source"
+        "explicit-reference-build-generator",
+        "reference-generated-source"
       ],
       "evidence": [
         "build/yacc.py",
         "tools/newgen/build.py",
         "https://github.com/westes/flex/blob/master/COPYING"
       ],
-      "notes": "Flex generated scanners carry the upstream skeleton exception/no-copyright statement; the lexer input has its own Cowgol licence. Inspect selected source notices for release attribution.",
+      "notes": "COWGOL_NEWGEN_LEXER=flex selects the retained scanner generator and its GNU m4 prerequisite. Normal Newgen compiles the original BSD lexer.c directly. Reference scanner notices remain unchanged.",
       "pin": null
     },
     "bison": {
@@ -620,6 +624,167 @@
         "third_party/zmac/COPYING.bison"
       ],
       "notes": "Current zmac package build invokes it; Bison executable is not shipped with that package.",
+      "pin": null
+    },
+    "llvm-host": {
+      "name": "Clang, LLD and llvm-ar host tools",
+      "licenseEvidence": "Apache-2.0 WITH LLVM-exception and retained legacy LLVM notices",
+      "category": "permissive",
+      "roles": [
+        "host-bootstrap-tool",
+        "host-build-tool"
+      ],
+      "evidence": [
+        "scripts/host-cc.py",
+        "scripts/build-native.py",
+        "rt/cgen-host/COPYING.compiler-rt",
+        "https://llvm.org/LICENSE.txt"
+      ],
+      "notes": "Normal C compiler/linker/archive providers. The LLVM project licence does not clear glibc, libstdc++ or libgcc dynamically linked into a particular installed LLVM executable; record those separately.",
+      "pin": null
+    },
+    "musl-host": {
+      "name": "musl C runtime and startup for Cowgol native C output",
+      "licenseEvidence": "MIT and retained individual musl notices",
+      "category": "permissive",
+      "roles": [
+        "linked-runtime"
+      ],
+      "evidence": [
+        "scripts/host-cc.py",
+        "rt/cgen-host/COPYING.musl"
+      ],
+      "notes": "Normal Linux x86_64/aarch64 C outputs link the selected musl CRT objects and static libc.a. Actual toolchain receipts bind their hashes; external development installations are not vendored or silently substituted.",
+      "pin": null
+    },
+    "compiler-rt-host": {
+      "name": "LLVM compiler-rt builtins for Cowgol native C output",
+      "licenseEvidence": "Apache-2.0 WITH LLVM-exception",
+      "category": "permissive",
+      "roles": [
+        "linked-runtime"
+      ],
+      "evidence": [
+        "scripts/host-cc.py",
+        "rt/cgen-host/COPYING.compiler-rt"
+      ],
+      "notes": "Normal host C link explicitly selects libclang_rt.builtins; no libgcc fallback. This does not describe runtime dependencies of installed compiler executables.",
+      "pin": null
+    },
+    "python": {
+      "name": "Python build interpreter",
+      "licenseEvidence": "PSF licence with separately licensed distribution dependencies",
+      "category": "permissive-family-audit-incomplete",
+      "roles": [
+        "host-build-tool"
+      ],
+      "evidence": [
+        "scripts/build-native.py",
+        "scripts/build-host-tools.py",
+        "https://docs.python.org/3/license.html"
+      ],
+      "notes": "The running Python interpreter executes owned graph/helpers and local metadata readers. Installed extension modules and system-linked libraries are separate host-tool runtime inputs.",
+      "pin": null
+    },
+    "ninja": {
+      "name": "Ninja build executor",
+      "licenseEvidence": "Apache-2.0 upstream",
+      "category": "permissive",
+      "roles": [
+        "host-build-tool"
+      ],
+      "evidence": [
+        "scripts/build-native.py",
+        "build/ab.ninja",
+        "https://github.com/ninja-build/ninja/blob/master/COPYING"
+      ],
+      "notes": "Normal graph execution bypasses GNU Make. The installed executable and its transitive system libraries require their own distribution/runtime attribution.",
+      "pin": null
+    },
+    "lua": {
+      "name": "Lua source generator interpreter",
+      "licenseEvidence": "MIT upstream Lua distribution",
+      "category": "permissive",
+      "roles": [
+        "host-build-generator"
+      ],
+      "evidence": [
+        "scripts/build-native.py",
+        "scripts/mkmidcodescoh.lua",
+        "https://www.lua.org/license.html"
+      ],
+      "notes": "Lua runs the existing owned midcode/source generators. Installed interpreter and selected system libraries remain separate inputs.",
+      "pin": null
+    },
+    "host-shell": {
+      "name": "Selected POSIX shell for Ninja graph commands",
+      "licenseEvidence": "Host/distribution dependent; not cleared by Cowgol or Ninja licences",
+      "category": "selection-dependent",
+      "roles": [
+        "host-build-tool"
+      ],
+      "evidence": [
+        "scripts/build-native.py",
+        "build/ab.ninja"
+      ],
+      "notes": "The direct graph still uses the selected POSIX shell; the recorded Linux environment uses /bin/sh. Shell executable and system-library closure are not replaced or blanket-cleared."
+    },
+    "dulwich": {
+      "name": "Dulwich local Git metadata reader",
+      "licenseEvidence": "Apache-2.0 option of Apache-2.0 OR GPL-2.0-or-later",
+      "category": "permissive",
+      "roles": [
+        "host-packaging-metadata"
+      ],
+      "evidence": [
+        "scripts/repository_metadata.py",
+        "requirements-build.txt",
+        "doc/dependency-notices/dulwich-1.2.22.COPYING"
+      ],
+      "notes": "Pinned pure-Python metadata reader uses its Apache option for local commit/index/dirty-state reads. Normal package metadata does not spawn Git or execute hooks.",
+      "pin": "1.2.22"
+    },
+    "urllib3": {
+      "name": "urllib3 dependency of the metadata provider",
+      "licenseEvidence": "MIT",
+      "category": "permissive",
+      "roles": [
+        "host-packaging-dependency"
+      ],
+      "evidence": [
+        "requirements-build.txt",
+        "doc/dependency-notices/urllib3-2.8.0.COPYING"
+      ],
+      "notes": "Pinned dependency retained with notice; the Cowgol metadata reader performs local reads and does not request network access.",
+      "pin": "2.8.0"
+    },
+    "typing-extensions": {
+      "name": "typing_extensions dependency on Python older than 3.12",
+      "licenseEvidence": "PSF-2.0",
+      "category": "permissive",
+      "roles": [
+        "host-packaging-dependency"
+      ],
+      "evidence": [
+        "requirements-build.txt",
+        "doc/dependency-notices/typing_extensions-4.15.0.COPYING"
+      ],
+      "notes": "Pinned conditional dependency with its retained notice. Python 3.12 and later do not select it through requirements-build.txt.",
+      "pin": "4.15.0"
+    },
+    "gnu-m4": {
+      "name": "GNU m4 used by explicitly selected Flex generation",
+      "licenseEvidence": "GPL-3.0-or-later upstream",
+      "category": "copyleft",
+      "roles": [
+        "explicit-reference-build-generator"
+      ],
+      "evidence": [
+        "build/yacc.py",
+        "tools/newgen/build.py",
+        "https://www.gnu.org/software/m4/"
+      ],
+      "notes": "The owned Newgen lexer removes normal Flex/m4 generation. COWGOL_NEWGEN_LEXER=flex is explicit reference work and retains the actual Flex prerequisite.",
       "pin": null
     }
   },
@@ -1074,12 +1239,17 @@
         },
         "productionComponents": [
           "cowgol",
-          "selected-host-compiler",
-          "host-system-runtime"
+          "llvm-host",
+          "musl-host",
+          "compiler-rt-host"
         ],
         "referenceComponents": [],
         "normalAggregate": true,
-        "selection": "normal aggregate when required provider is available"
+        "selection": "normal aggregate when required provider is available",
+        "explicitOverrideComponents": [
+          "selected-host-compiler",
+          "host-system-runtime"
+        ]
       },
       "unixv7": {
         "declaration": {
@@ -1121,10 +1291,15 @@
         },
         "productionComponents": [
           "cowgol",
+          "llvm-host",
+          "musl-host",
+          "compiler-rt-host"
+        ],
+        "selection": "explicit artifact target; compiler/runtime choices above are the defaults within that target",
+        "explicitOverrideComponents": [
           "selected-host-compiler",
           "host-system-runtime"
-        ],
-        "selection": "explicit artifact target; compiler/runtime choices above are the defaults within that target"
+        ]
       },
       "cgen-console": {
         "selector": {
@@ -1135,10 +1310,15 @@
         },
         "productionComponents": [
           "cowgol",
+          "llvm-host",
+          "musl-host",
+          "compiler-rt-host"
+        ],
+        "selection": "explicit artifact target; compiler/runtime choices above are the defaults within that target",
+        "explicitOverrideComponents": [
           "selected-host-compiler",
           "host-system-runtime"
-        ],
-        "selection": "explicit artifact target; compiler/runtime choices above are the defaults within that target"
+        ]
       },
       "arduino-uno": {
         "selector": {
@@ -1454,6 +1634,11 @@
       "host": {
         "productionComponents": [
           "cowgol",
+          "llvm-host",
+          "musl-host",
+          "compiler-rt-host"
+        ],
+        "explicitOverrideComponents": [
           "selected-host-compiler",
           "host-system-runtime"
         ]
@@ -1461,6 +1646,11 @@
       "embedded-console": {
         "productionComponents": [
           "cowgol",
+          "llvm-host",
+          "musl-host",
+          "compiler-rt-host"
+        ],
+        "explicitOverrideComponents": [
           "selected-host-compiler",
           "host-system-runtime"
         ]
@@ -1873,25 +2063,91 @@
   },
   "buildInfrastructure": {
     "components": [
+      "cowgol",
+      "python",
+      "ninja",
+      "lua",
+      "lemon",
+      "llvm-host",
+      "musl-host",
+      "compiler-rt-host",
+      "host-shell",
+      "dulwich",
+      "urllib3",
+      "typing-extensions"
+    ],
+    "explicitLegacyComponents": [
       "selected-host-compiler",
       "gcc",
       "gnu-binutils",
       "gnu-make",
       "gpp",
       "flex",
-      "lemon"
+      "gnu-m4"
     ],
-    "scope": "Normal original-source host builds still default to GCC/G++, ar, GNU Make and GPP; these tools are not bundled in the portable compiler package. Selected host system libraries may themselves be copyleft. No all-host-tools or all-host-runtime clearance is claimed.",
+    "hostToolRuntimeComponents": [
+      "host-system-runtime",
+      "gcc-runtime"
+    ],
+    "hostToolRuntimeClosureComplete": false,
+    "normalLinkedRuntimeComponents": [
+      "musl-host",
+      "compiler-rt-host"
+    ],
+    "scope": "Configured normal provider names and Cowgol output runtime are replaced. This is not a claim that every installed Clang/LLVM/Python/Ninja/Lua/shell executable or its linked libraries is permissive: the qualified Debian tools still use system glibc/libstdc++/libgcc. Exact platform-tool runtime closure remains open.",
     "sources": [
-      "Makefile",
-      "build/ab.mk",
+      "scripts/build-native.py",
+      "scripts/host-cc.py",
+      "scripts/compile.py",
+      "scripts/build-host-tools.py",
+      "scripts/repository_metadata.py",
       "tools/newgen/build.py",
-      "build/gpp.py"
+      "build/gpp.py",
+      "Makefile",
+      "build/ab.mk"
     ],
     "defaultCommands": {
+      "CC": [
+        "<python>",
+        "scripts/host-cc.py"
+      ],
+      "NINJA": [
+        "ninja"
+      ],
+      "AR": [
+        "llvm-ar"
+      ],
+      "LUA": [
+        "lua"
+      ],
+      "COWGOL_NG_PREPROCESSOR": "owned",
+      "COWGOL_NEWGEN_LEXER": "owned",
+      "nativeBuildCommand": [
+        "<python>",
+        "scripts/build-native.py"
+      ],
+      "bootstrapCC": [
+        "<python>",
+        "scripts/host-cc.py"
+      ],
+      "convenienceCC": [
+        "<python>",
+        "scripts/host-cc.py"
+      ],
+      "normalProfile": "production",
+      "COWGOL_CLANG": "clang",
+      "COWGOL_LLD": "ld.lld"
+    },
+    "legacyMakeCommands": {
       "CC": "gcc",
       "CXX": "g++",
       "AR": "ar"
+    },
+    "metadataProvider": {
+      "provider": "dulwich",
+      "version": "1.2.22",
+      "requirements": "requirements-build.txt",
+      "requirementsSha256": "718234a90d60dc3ed9b6848c3541e578b51c0d3fea811a24b103a31e9b5d012d"
     }
   },
   "optionalOracles": {
@@ -1906,7 +2162,10 @@
       "uz80as",
       "historical-amiga-layout",
       "softfloat-2b",
-      "musashi-pmmu"
+      "musashi-pmmu",
+      "gpp",
+      "flex",
+      "gnu-m4"
     ]
   },
   "licenseEvidenceFiles": [
@@ -1985,18 +2244,39 @@
     {
       "path": "rt/embedded/THIRD_PARTY.md",
       "sha256": "b2a991b4b73eb0ed7f473969b87f48d1c3d74c0a48db710c6bf4fdd9a590a011"
+    },
+    {
+      "path": "rt/cgen-host/COPYING.musl",
+      "sha256": "8d51fb83b8860aca6362ccf2b4eaa71362e7c2ca54c09cdaa5da18e419ef4a91"
+    },
+    {
+      "path": "rt/cgen-host/COPYING.compiler-rt",
+      "sha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d"
+    },
+    {
+      "path": "doc/dependency-notices/dulwich-1.2.22.COPYING",
+      "sha256": "e17db6e0f06d3a70a9a6a6e4e1b85c6dfaa2c7d0154147c798435e333f4b366d"
+    },
+    {
+      "path": "doc/dependency-notices/urllib3-2.8.0.COPYING",
+      "sha256": "130e3a64d5fdd5d096a752694634a7d9df284469de86e5732100268041e3d686"
+    },
+    {
+      "path": "doc/dependency-notices/typing_extensions-4.15.0.COPYING",
+      "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
     }
   ],
   "knownLimits": [
     "Normal final-stage DOS and CP/M routes are replaced; this is not a repo-wide or host-tool-wide removal of copyleft.",
-    "The normal original-source build still defaults to GCC/G++, ar, GNU Make and GPP; selected native host runtime terms remain platform dependent.",
+    "Normal host source builds now select Python/Ninja, Clang/LLD/llvm-ar, owned Newgen preprocessing/scanning and owned helpers; Cowgol C outputs use static musl/compiler-rt. The installed tool executables still have platform runtime dependencies including copyleft system libraries; their transitive closure is not complete.",
     "Seven explicitly selected SDK firmware routes still link LGPL Arduino cores; none is silently relabelled permissive.",
     "GNU/SDCC/64tass final-stage tools remain on explicit optional routes; an optional route is not a qualified permissive replacement.",
     "The portable CP/M production package omits zmac and its parser, but individual linked Emscripten SDK archive-member source attribution remains open; defaultPayloadPolicySatisfied remains false.",
     "Runtime exceptions, system libc, SDK objects and ROM grants are separate from compiler/tool licences.",
     "sourceInputs metadata is not the prepared-source archive; inspect actual sources.tar.gz members and linked payloads.",
     "Historical reports and reference archives retain their original producing licences and identities; they are not current production packages.",
-    "Independent local increment tests are not final combined or hosted CI qualification; producing source and reconstruction identities must be retained separately."
+    "Independent local increment tests are not final combined or hosted CI qualification; producing source and reconstruction identities must be retained separately.",
+    "The bounded host-cc profile covers Linux x86_64/aarch64. Other hosts and C++ reference builds require explicit providers; qualified output-stage success is not a claim of platform-wide host-tool licence closure."
   ],
   "plannedIncrements": [
     {
@@ -2035,6 +2315,21 @@
         "tests/test_cpm_wasm_tools_build.py"
       ],
       "scope": "Seven-tool production contract and trusted source copies; full linked SDK object attribution remains open."
+    },
+    {
+      "id": "permissive-host-provider-continuation",
+      "status": "implemented with scoped local qualification; combined hosted integration tracked separately",
+      "prerequisiteIntegrationCommit": "49974bcf2b52a7917818cc7dc4e35a8bc33a50b6",
+      "savedHostCheckpoint": "5205170d8237570492f37953498076e11e2948b9",
+      "result": "Complete direct Python/Ninja entry point; default Clang/LLD static musl C provider, llvm-ar, original Newgen lexer/preprocessor and build helpers; local package metadata through pinned Apache-option Dulwich.",
+      "qualification": [
+        "tests/test_host_cc.py",
+        "tests/test_permissive_native_build.py",
+        "tests/test_ng_preprocessor.py",
+        "tests/test_newgen_lexer.py",
+        "tests/test_repository_metadata.py"
+      ],
+      "scope": "Normal configured tools and generated Cowgol native C output runtime. Installed host-tool dynamic runtime and SDK/object-level attribution remain open."
     }
   ],
   "externalLicenseLookupDate": "2026-12-02",
@@ -2079,16 +2374,20 @@
     "coreTargets": {
       "ncgen": [
         "cowgol",
-        "selected-host-compiler",
-        "host-system-runtime"
+        "llvm-host",
+        "musl-host",
+        "compiler-rt-host"
       ]
     },
     "entryPoints": [
-      "make",
-      "make all",
-      "make production"
+      "python3 scripts/build-native.py",
+      "python3 scripts/build-native.py all",
+      "python3 scripts/build-native.py production"
     ],
     "explicitLegacyEntryPoints": [
+      "make",
+      "make all",
+      "make production",
       "make full",
       "make references",
       "make target/<name>",
@@ -2099,8 +2398,11 @@
       "Makefile",
       "config.py",
       "build.py",
-      "tests/test_selected_build.py"
+      "tests/test_selected_build.py",
+      "scripts/build-native.py",
+      "scripts/host-cc.py",
+      "tests/test_permissive_native_build.py"
     ],
-    "scope": "Configured final-stage target allowlist and reference-free aggregate. This is not a claim that GCC/GNU Make/GPP or the host runtime have been replaced."
+    "scope": "Normal direct driver, configured target allowlist and owned generators/helpers. Cowgol native C outputs use static musl/compiler-rt on supported Linux hosts. Installed host-tool and shell runtime closure remains open; explicit overrides and legacy Make retain their declared providers."
   }
 }

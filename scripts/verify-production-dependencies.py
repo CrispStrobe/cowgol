@@ -11,9 +11,12 @@ import ast
 import hashlib
 import importlib.util
 import json
+import os
 from pathlib import Path
 import re
+import shlex
 import sys
+from unittest import mock
 
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[1]
@@ -81,7 +84,7 @@ def declared_production_targets(root):
     raise ValueError("config no longer declares an auditable PRODUCTION_TARGETS allowlist")
 
 
-def declared_host_defaults(root):
+def declared_legacy_make_defaults(root):
     # Parse this Makefile's simple exported command defaults. Do not execute
     # Make or call its selected compilers while checking inventory coverage.
     defaults = {}
@@ -95,6 +98,74 @@ def declared_host_defaults(root):
     if set(defaults) != {"CC", "CXX", "AR"}:
         raise ValueError("Makefile no longer declares auditable host command defaults")
     return defaults
+
+
+def literal_call_default(path, key, *, function=None):
+    """Read an actual selector call without invoking its tool/probe path."""
+    found = []
+    for node in ast.walk(ast.parse(path.read_text())):
+        if not isinstance(node, ast.Call) or len(node.args) < 2:
+            continue
+        matches = (isinstance(node.func, ast.Name) and node.func.id == function
+                   if function else isinstance(node.func, ast.Attribute) and node.func.attr == "get")
+        if matches and isinstance(node.args[0], ast.Constant) and node.args[0].value == key:
+            try:
+                found.append(ast.literal_eval(node.args[1]))
+            except (ValueError, TypeError):
+                raise ValueError(f"{path.name}: {key} default is no longer an auditable literal")
+    if len(found) != 1:
+        raise ValueError(f"{path.name}: expected one actual {key} default selector")
+    return found[0]
+
+
+def declared_normal_host_defaults(root):
+    # These imports expose only pure argument/default helpers. No build,
+    # compiler probe, repository read, subprocess or installation is executed.
+    native = module(root / "scripts/build-native.py", "cowgol_dependency_host_build")
+    compiler = module(root / "scripts/compile.py", "cowgol_dependency_host_compile")
+
+    def argv(value):
+        words = shlex.split(value) if isinstance(value, str) else value
+        result = []
+        for word in words:
+            if word == sys.executable:
+                result.append("<python>")
+            elif Path(word).is_absolute() and Path(word).is_relative_to(root):
+                result.append(Path(word).relative_to(root).as_posix())
+            else:
+                result.append(word)
+        return result
+
+    defaults = native.default_providers([sys.executable])
+    for selector, path in (("COWGOL_NEWGEN_LEXER", "tools/newgen/build.py"),
+                           ("COWGOL_NG_PREPROCESSOR", "build/gpp.py")):
+        if defaults[selector] != literal_call_default(root / path, selector):
+            raise ValueError(f"normal generator default disagrees with actual {selector} selector")
+    actual = {name: argv(value) if name in ("CC", "AR", "NINJA", "LUA") else value
+              for name, value in defaults.items()}
+    # Caller overrides are intentionally excluded: this is the configured
+    # default inventory, not an attestation of this process's environment.
+    with mock.patch.dict(os.environ, {}, clear=True):
+        options = compiler.parse_args(["--bootstrap-only"])
+        actual["nativeBuildCommand"] = argv(compiler.native_build_command())
+        actual["bootstrapCC"] = argv(options.bootstrap_cc)
+        actual["convenienceCC"] = argv(options.cc)
+        actual["normalProfile"] = native.select_profile(native.arguments([]).goals)[0]
+    actual["COWGOL_CLANG"] = literal_call_default(root / "scripts/host-cc.py", "COWGOL_CLANG", function="command")
+    actual["COWGOL_LLD"] = literal_call_default(root / "scripts/host-cc.py", "COWGOL_LLD", function="command")
+    return actual
+
+
+def declared_metadata_version(root):
+    versions = []
+    for node in ast.walk(ast.parse((root / "scripts/repository_metadata.py").read_text())):
+        if (isinstance(node, ast.Compare) and isinstance(node.left, ast.Attribute)
+                and isinstance(node.left.value, ast.Name) and node.left.value.id == "dulwich"
+                and node.left.attr == "__version__" and len(node.comparators) == 1):
+            versions.append(".".join(map(str, ast.literal_eval(node.comparators[0]))))
+    if len(versions) != 1:
+        raise ValueError("metadata reader no longer has one auditable Dulwich version requirement")
+    return versions[0]
 
 
 def validate(root, inventory):
@@ -211,9 +282,33 @@ def validate(root, inventory):
     if package["productionComponents"] != package["variants"]["production"]["components"]:
         raise ValueError("CP/M production component list differs from production variant")
 
-    component_ids("host build infrastructure", inventory["buildInfrastructure"]["components"], nonempty=True)
-    if inventory["buildInfrastructure"]["defaultCommands"] != declared_host_defaults(root):
-        raise ValueError("host command defaults changed; record actual compiler and archiver providers")
+    infrastructure = inventory["buildInfrastructure"]
+    for name in ("components", "explicitLegacyComponents", "hostToolRuntimeComponents", "normalLinkedRuntimeComponents"):
+        component_ids("host build infrastructure " + name, infrastructure[name], nonempty=True)
+    if infrastructure["defaultCommands"] != declared_normal_host_defaults(root):
+        raise ValueError("normal host command defaults changed; record actual direct/compiler/generator providers")
+    if infrastructure["legacyMakeCommands"] != declared_legacy_make_defaults(root):
+        raise ValueError("legacy Make host command defaults changed; record explicit compiler and archiver providers")
+    if infrastructure["hostToolRuntimeClosureComplete"] is not False:
+        raise ValueError("installed host-tool runtime closure remains open; system libraries are not cleared")
+    if set(infrastructure["normalLinkedRuntimeComponents"]) != {"musl-host", "compiler-rt-host"}:
+        raise ValueError("normal native C runtime mapping must retain musl and compiler-rt")
+    required_host = {"cowgol", "llvm-host", *infrastructure["normalLinkedRuntimeComponents"]}
+    for name, identifiers in (("ncgen", normal["coreTargets"]["ncgen"]),
+                              ("nncgen", coverage["nativeTargets"]["nncgen"]["productionComponents"]),
+                              *((name, coverage["buildTargets"][name]["productionComponents"])
+                                for name in ("cgen-host", "cgen-console")),
+                              *((name, coverage["driverProfiles"][name]["productionComponents"])
+                                for name in ("host", "embedded-console"))):
+        if set(identifiers) != required_host:
+            raise ValueError(f"host C route {name}: default compiler/runtime components changed")
+    metadata = infrastructure["metadataProvider"]
+    if (metadata["provider"] != "dulwich" or metadata["version"] != declared_metadata_version(root)
+            or metadata["version"] != components["dulwich"]["pin"]):
+        raise ValueError("normal package metadata provider/version changed")
+    requirements = metadata["requirements"]
+    if requirements != "requirements-build.txt" or hashlib.sha256((root / requirements).read_bytes()).hexdigest() != metadata["requirementsSha256"]:
+        raise ValueError("pinned metadata build requirements changed")
     component_ids("optional references", inventory["optionalOracles"]["components"], nonempty=True)
     evidence_names = set()
     for record in inventory["licenseEvidenceFiles"]:
@@ -235,6 +330,7 @@ def validate(root, inventory):
                    "normalConfiguredTargets": len(production_targets), "cpmPackageVariants": 2},
         "productionPolicyComplete": inventory["policy"]["complete"],
         "explicitOptionalPathsAllowed": True,
+        "hostToolRuntimeClosureComplete": infrastructure["hostToolRuntimeClosureComplete"],
     }
 
 

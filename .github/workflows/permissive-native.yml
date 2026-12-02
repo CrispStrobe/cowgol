@@ -1,0 +1,58 @@
+name: Direct native tools and static musl outputs
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux-native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: ./.github/actions/build-metadata
+      - name: Install declared native tools and explicit lexer comparison
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang lld llvm libclang-rt-dev musl-dev ninja-build lua5.4 nasm flex
+      - name: Verify host compiler and original generator contracts
+        run: |
+          python3 scripts/host-cc.py --describe
+          python3 tests/test_host_cc.py -v
+          python3 tests/test_ng_preprocessor.py -v
+          COWGOL_REQUIRE_NEWGEN_REFERENCE=1 python3 tests/test_newgen_lexer.py -v
+          python3 tests/test_repository_metadata.py -v
+          python3 scripts/verify-production-dependencies.py
+          python3 tests/test_production_dependencies.py -v
+      - name: Build with forbidden-tool witnesses and reference sources absent
+        run: python3 tests/test_permissive_native_build.py -v
+      - name: Qualify the normal application and artifact drivers
+        run: |
+          python3 tests/test_brickwright.py -v
+          python3 tests/test_brickwright_build.py -v
+          python3 tests/test_bootstrap_publication.py -v
+          python3 tests/test_cpm_wasm_tools_build.py -v
+      - name: Preserve source-bound build and execution receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: direct-native-linux-evidence
+          path: |
+            .obj/permissive-native-build-test/receipt.json
+            .obj/permissive-native-build-test/*/source-inputs.json
+            .obj/permissive-native-build-test/*/*.log
+            .obj/permissive-native-build-test/*/source/.obj/host-toolchain.json
+          include-hidden-files: true
+          if-no-files-found: error

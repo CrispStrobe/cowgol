@@ -43,7 +43,9 @@ def default_host_cc():
 def native_build_command(legacy_make=None):
     selected = legacy_make if legacy_make is not None else os.environ.get("MAKE")
     if selected is not None:
-        words = shlex.split(selected)
+        # Preserve the shell entry point's historical literal executable path
+        # behavior while also accepting explicit command vectors with options.
+        words = [selected] if Path(selected).is_file() else shlex.split(selected)
         if not words:
             raise ValueError("explicit legacy make command must not be empty")
         return words

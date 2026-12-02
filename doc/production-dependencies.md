@@ -6,8 +6,10 @@ The normal final-stage image providers and package contents must use qualified
 permissive routes. Explicitly selected legacy build paths and independent
 reference tools may use GPL/copyleft components. A reference executable must
 not become an implicit production dependency or enter the normal shipped
-package. Developer host tools and the selected host C runtime are recorded
-separately below; they have not all been replaced.
+package. The normal host entry point now selects Python/Ninja, owned generators
+and Clang/LLD, and generated Cowgol C executables use static musl/compiler-rt.
+Installed build-tool executables still have their own system-library closure;
+that separate closure remains open and is recorded below.
 
 The initial audit on 2 December 2026 used
 `303f8ea80d27953764f274d5ff1ae907d2779431`; that identity is preserved in the
@@ -21,7 +23,11 @@ build tools, generated code, linked runtime material, reference executors and
 external machine/OS assets. It does not declare every path permissive.
 
 The production build boundary, original DOS MZ driver and owned-only default
-CP/M package are now implemented and locally exercised. Final combined-source
+CP/M package are integrated through PR #50 at `49974bcf`. The host continuation
+preserves the saved `5205170d` host/generator work and the later main changes.
+The direct build driver, original Newgen lexer and bounded build helpers now
+complete that saved implementation; their exact qualification is separate from
+the earlier DOS/CP/M producer evidence. Final combined-source
 and hosted qualification is recorded separately in the
 [continuation evidence](../reports/production-policy-20261202/README.md).
 The JSON retains the implementation checkpoints and the scope of each local
@@ -41,7 +47,9 @@ result. It does not turn a prior build into evidence for a later source tree.
 | AVR, RV32 and RP2040 | External GNU compiler/binutils; support runtime and startup | Tool and linked-runtime terms are separate. Runtime exceptions do not turn GCC into a permissive compiler. |
 | STC89C52RC | External SDCC suite and selected runtime | Separate the GPL compiler/assembler/linker from runtime linking exceptions; no replacement is claimed. |
 | Seven SDK boards | Arduino framework cores and other board SDK inputs | These explicit board routes still link LGPL cores. They remain legacy SDK choices, with notices and source/relinking material; no permissive firmware closure is claimed. |
-| C host/bootstrap | Make defaults are `CC=gcc`, `CXX=g++`, `AR=ar`; host C library is selected by the platform | These host dependencies remain. A compiler override or command called `cc` is not proof of permissive licensing. |
+| Normal C host/bootstrap and C artifacts | `scripts/build-native.py` and `scripts/compile.py` select `host-cc.py`: Clang, LLD, static musl and compiler-rt; the direct graph selects `llvm-ar` | Bounded Linux x86_64/aarch64 profile; actual execution evidence is host-specific. Explicit compiler overrides retain their real provider/runtime terms. |
+| Installed host-tool runtime | Python/Ninja/LLVM/Lua and the POSIX shell still use their installed distribution libraries | The qualified Debian tools include dynamic glibc/libstdc++/libgcc dependencies. Replacing the selected compiler executable does not establish a permissive transitive host-tool runtime closure. |
+| Explicit legacy host entry points | Make retains `CC=gcc`, `CXX=g++`, `AR=ar` | These defaults and explicit alternate compiler providers remain recorded and independently checked. |
 | Application/general compiler WASM | Emscripten/LLVM plus runtime material | Preserve the pinned toolchain and notices; complete per-object SDK attribution remains open. |
 
 The source for this table is the actual
@@ -55,8 +63,10 @@ contains only permissive runtime code.
 
 ### Normal aggregate and CP/M package contract
 
-Bare `make`, `make all` and `make production` select the production profile.
-Its configured target allowlist is `ncgen`, `nncgen`, `ncpm`, `ncpmz`,
+Bare `python3 scripts/build-native.py`, its `all` goal and its `production`
+goal select the normal production profile. The retained Make commands are
+explicit legacy host entry points, even when they request that same target
+profile. The configured target allowlist is `ncgen`, `nncgen`, `ncpm`, `ncpmz`,
 `unixv7`, `bk10dx`, `fuzix6303` and `msdos`; DOS still requires NASM to be
 available. Reference executors and tests require an explicit full/reference or
 check request. The source-absent cases in
@@ -145,8 +155,11 @@ The actual selected archive members and notices must accompany release evidence.
 
 **Flex:** the [upstream notice](https://github.com/westes/flex/blob/master/COPYING)
 permits use of its generated scanners independently of the generator's
-copyright terms. The lexer input retains its own licence. Lemon's imported
-generator/skeleton has a [public-domain declaration](../third_party/lemon/LICENSE.md).
+copyright terms. The lexer input retains its own licence. Normal Newgen now
+compiles the original [BSD scanner](../tools/newgen/lexer.c) directly;
+`COWGOL_NEWGEN_LEXER=flex` retains explicit reference generation and its GNU m4
+prerequisite. Lemon's imported generator/skeleton has a
+[public-domain declaration](../third_party/lemon/LICENSE.md).
 
 **Emscripten:** CP/M CI pins SDK **3.1.64**, emsdk commit
 `0b3bcbc3b005cbb811d48e497eabcc6846d43001`. The
@@ -168,18 +181,58 @@ reconstruction and actual runtime/JS/WASM contents independently.
 
 ## Host build infrastructure
 
-Original-source development builds still default to GCC/G++, `ar`, GNU Make
-and GPP, with Flex, Lemon, Lua, Python and Ninja. [Makefile](../Makefile) records
-the actual command defaults; [build/ab.mk](../build/ab.mk) explicitly
-requires GNU Make 4; [newgen](../tools/newgen/build.py) invokes
-[GPP](../build/gpp.py) and Flex. Current GPP is
-[LGPL-3.0-or-later](https://github.com/logological/gpp/blob/master/src/gpp.c).
-These programs are not bundled in the portable compiler package. Native host
-executables also use the selected platform's C library, whose own terms may
-be copyleft. This work does not claim that normal original-source builds
-invoke no GPL/LGPL tools or that every host executable has a permissive linked
-runtime. Those are remaining scope limits, even though the default DOS and
-CP/M final-stage providers have changed.
+The normal source-build command is:
+
+```sh
+python3 scripts/build-native.py
+```
+
+The [direct driver](../scripts/build-native.py) generates the existing graph
+and invokes Ninja without GNU Make. Its `default_providers()` function feeds
+the actual command selection and the inventory checker. Compiler drivers use
+that entry point by default through
+[the shared helper](../scripts/compile.py); an explicit `MAKE` or `--make`
+selection retains the legacy route.
+
+| Normal stage | Selected implementation | Remaining qualification boundary |
+| --- | --- | --- |
+| Build graph and execution | Python, owned AB graph and Ninja | Installed interpreter/executor and POSIX shell dependencies are platform inputs. |
+| Native C tools and applications | [Clang/LLD driver](../scripts/host-cc.py), musl CRT/static libc, LLVM compiler-rt builtins | Driver verifies ELF machine/type and rejects dynamic interpreter/dependency segments before publication. Linux x86_64/aarch64 are declared profiles; evidence for one architecture does not qualify the other. |
+| Native archives | `llvm-ar` | Explicit `AR`/`HOSTAR` providers must retain their own attribution. |
+| Newgen preprocessing and scanning | [Original bounded preprocessor](../scripts/preprocess-newgen.py) and [original scanner](../tools/newgen/lexer.c) | Explicit `COWGOL_NG_PREPROCESSOR=gpp` and `COWGOL_NEWGEN_LEXER=flex` are reference choices. |
+| Parser and midcode generation | Existing public-domain Lemon and Lua scripts | Lua's installed runtime and retained per-file notices remain separate inputs. |
+| Filesystem operations and quiet command execution | [Owned bounded helpers](../scripts/build-host-tools.py) | These implement required graph operations, not general replacements for every system command. |
+| Package source identity and dirty-state metadata | [Local Dulwich reader](../scripts/repository_metadata.py), selecting its Apache licence option | Version and wheel hashes are pinned in [requirements-build.txt](../requirements-build.txt); urllib3 and conditional typing_extensions notices are retained. The reader does not spawn Git or execute hooks. |
+
+The [lexer qualification](../tests/test_newgen_lexer.py) compares independent
+expected tokens and all sixteen maintained backend generators against an
+explicit Flex reference. The thirty-two complete generated backend files
+match. Numeric EOF handling and malformed/unterminated input rejection are
+separate repaired behaviors; this is not an all-input identity assertion.
+The [host C controls](../tests/test_host_cc.py) and
+[direct-build controls](../tests/test_permissive_native_build.py) exercise the
+selected providers, output preservation and source/graph boundaries. Local
+results retain their actual source/toolchain identity; later hosted results
+must establish their own completed gate.
+
+**The installed host-tool runtime closure is still open.** In the qualified
+Debian environment, Clang/LLVM and Python executables still dynamically load
+system libraries, including glibc, libstdc++ or libgcc according to the
+individual executable. Ninja, Lua and `/bin/sh` likewise retain their installed
+runtime inputs. Those dependencies are distinct from the static musl and
+compiler-rt linked into Cowgol's produced native C executables. The latter
+result does not establish that running the complete development environment
+uses no GPL/LGPL material. The JSON deliberately retains
+`hostToolRuntimeClosureComplete: false`.
+
+[Makefile](../Makefile) and [build/ab.mk](../build/ab.mk) remain explicit legacy
+entry points with their GNU Make/GCC/G++/`ar` defaults. Other host operating
+systems and C++ reference builds use explicitly selected providers. GPP's
+[LGPL terms](https://github.com/logological/gpp/blob/master/src/gpp.c), Flex's
+notices and GNU m4's role remain recorded for reference builds. Existing GNU,
+SDCC, 64tass and LGPL SDK paths retain their separately declared optional
+status. None of these changes completes linked SDK attribution or changes
+`defaultPayloadPolicySatisfied` from false.
 
 ## Keeping this inventory current
 
@@ -196,15 +249,21 @@ python3 tests/test_production_dependencies.py -v
 ```
 
 The checker reads actual native metadata, the configured normal target
-allowlist, Make host-command defaults, the catalog, the C driver's declared
-AVR profiles, SDK board selectors and both CP/M variant contracts. It also
+allowlist, the direct driver's consumed provider defaults, the convenience
+C driver's argument defaults, the actual Clang/LLD and Newgen selectors, the
+retained legacy Make defaults, the catalog, the C driver's declared AVR
+profiles, SDK board selectors and both CP/M variant contracts. It binds the
+Dulwich reader's version requirement and the pinned dependency file. It also
 verifies the retained licence-evidence digests. It rejects unmapped targets,
 missing components, stale declarations, SDK selection or package drift, and
 copyleft/reference providers inserted into a normal native component list.
-Its 17 controls include omitted native/artifact rows, an LGPL core hidden from
+Its 23 methods include omitted native/artifact rows, an LGPL core hidden from
 firmware, a legacy target falsely labelled normal, a prepared reference source
-inserted into production and a GCC default falsely relabelled Clang. It
-performs no compiler build, downloaded-code execution or text-only GPL scan.
+inserted into production, changed real provider source defaults, lost musl or
+compiler-rt mappings, stale metadata pins and an installed runtime closure
+falsely labelled complete. Ambient `CC`/`HOSTCC`/`MAKE` overrides do not change
+the configured-default audit. It performs no compiler/tool execution,
+downloaded-code execution or text-only GPL scan.
 
 When a provider changes, update the affected native and artifact component
 lists, its selection mode, package contract and qualification link together.

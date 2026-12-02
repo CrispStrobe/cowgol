@@ -35,6 +35,14 @@ VARIABLES = {"OBJ", "CC", "CXX", "AR", "HOSTCC", "HOSTCXX", "HOSTAR", "CFLAGS",
              "COWGOL_NEWGEN_LEXER", "COWGOL_NG_PREPROCESSOR"}
 
 
+def default_providers(python=None):
+    """Auditable defaults also consumed by the actual command selection."""
+    python = python or [sys.executable]
+    return {"CC": shlex.join([*python, str(ROOT / "scripts/host-cc.py")]),
+            "NINJA": "ninja", "AR": "llvm-ar", "LUA": "lua",
+            "COWGOL_NG_PREPROCESSOR": "owned", "COWGOL_NEWGEN_LEXER": "owned"}
+
+
 def select_profile(goals):
     core = [goal for goal in goals if goal in ("core", "bootstrap-candidates")]
     package = [goal for goal in goals if goal == "cpm-package-inputs"]
@@ -70,7 +78,8 @@ def command(value, description):
 def graph_sources():
     # Do not traverse generated sandboxes, dependencies or evidence archives.
     paths = {ROOT / "build.py", ROOT / "config.py", ROOT / "native_targets.py",
-             ROOT / "src/toolchains.py", Path(__file__)}
+             ROOT / "src/toolchains.py", ROOT / "build/ab.ninja",
+             ROOT / "scripts/build-host-tools.py", Path(__file__)}
     for dirname in ("build", "bootstrap", "dist", "examples", "rt", "src", "tests", "third_party", "tools"):
         for directory, children, files in os.walk(ROOT / dirname):
             children[:] = [name for name in children if not name.startswith(".")
@@ -135,22 +144,34 @@ def build(args):
     if (ROOT / obj).is_symlink() or not (ROOT / obj).resolve().is_relative_to(ROOT):
         raise ValueError("OBJ must remain inside this source checkout")
     python = command(environment.get("PYTHON", sys.executable), "Python")
-    ninja = command(environment.get("NINJA", "ninja"), "Ninja")
-    host_cc = shlex.join([*python, str(ROOT / "scripts/host-cc.py")])
+    providers = default_providers(python)
+    ninja = command(environment.get("NINJA", providers["NINJA"]), "Ninja")
+    host_cc = providers["CC"]
     helper = shlex.join([*python, str(ROOT / "scripts/build-host-tools.py")])
     cc = shlex.join(command(environment.get("CC", host_cc), "host C compiler"))
     hostcc = shlex.join(command(environment.get("HOSTCC", cc), "bootstrap C compiler"))
-    ar = shlex.join(command(environment.get("AR", "llvm-ar"), "LLVM archiver or explicit AR"))
+    ar = shlex.join(command(environment.get("AR", providers["AR"]), "LLVM archiver or explicit AR"))
     hostar = shlex.join(command(environment.get("HOSTAR", ar), "host archiver"))
-    lua = shlex.join(command(environment.get("LUA", "lua"), "Lua"))
-    if profile == "production" and not shutil.which("nasm"):
+    lua = shlex.join(command(environment.get("LUA", providers["LUA"]), "Lua"))
+    for selector in ("COWGOL_NG_PREPROCESSOR", "COWGOL_NEWGEN_LEXER"):
+        environment.setdefault(selector, providers[selector])
+    if profile == "production" and any(goal in ("all", "production") for goal in args.goals) and not shutil.which("nasm"):
         raise ValueError("normal production includes DOS and requires NASM; use an explicit core/target goal for a smaller build")
     description = {"schemaVersion": 1, "profile": profile, "cc": cc, "hostcc": hostcc,
                    "ar": ar, "hostar": hostar, "lua": lua, "python": python, "ninja": ninja,
                    "nativeRuntime": "explicit-provider",
-                   "newgenPreprocessor": environment.get("COWGOL_NG_PREPROCESSOR", "owned"),
-                   "newgenLexer": environment.get("COWGOL_NEWGEN_LEXER", "owned"),
+                   "newgenPreprocessor": environment["COWGOL_NG_PREPROCESSOR"],
+                   "newgenLexer": environment["COWGOL_NEWGEN_LEXER"],
                    "includeZmacReference": environment.get("COWGOL_INCLUDE_ZMAC_REFERENCE", "0")}
+    description["buildToolInputs"] = []
+    for role, words in (("python", python), ("ninja", ninja), ("ar", shlex.split(ar)),
+                        ("hostar", shlex.split(hostar)), ("lua", shlex.split(lua))):
+        for word in words:
+            path = Path(word)
+            if path.is_file():
+                path = path.resolve()
+                description["buildToolInputs"].append({"role": role, "path": str(path),
+                    "sha256": hashlib.sha256(path.read_bytes()).hexdigest()})
     if cc == host_cc or hostcc == host_cc:
         result = subprocess.run([*python, str(ROOT / "scripts/host-cc.py"), "--describe"],
                                 env=environment, capture_output=True, text=True, check=True)

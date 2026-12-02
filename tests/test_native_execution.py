@@ -59,7 +59,9 @@ class NativeExecutionTests(unittest.TestCase):
             generation = subprocess.run(
                 [sys.executable, "build/ab.py", "-q", "-o", str(obj),
                  "-D", f"AB_SANDBOX={sandbox}", "-D", "OSX=no",
-                 "-D", f"PYTHON={shlex.quote(sys.executable)}", str(description)],
+                 "-D", f"PYTHON={shlex.quote(sys.executable)}",
+                 "-D", "HOST_TOOLS=" + shlex.join([sys.executable, str(ROOT / "scripts/build-host-tools.py")]),
+                 str(description)],
                 cwd=ROOT, capture_output=True, text=True, timeout=20)
             self.assertEqual(generation.returncode, 0, generation.stdout + generation.stderr)
             ninja = (ROOT / obj / "build.ninja").read_text()

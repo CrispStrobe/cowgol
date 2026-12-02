@@ -3,9 +3,13 @@
 
 import copy
 import importlib.util
+import os
 from pathlib import Path
+import shutil
 import sys
+import tempfile
 import unittest
+from unittest import mock
 
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[1]
@@ -113,11 +117,82 @@ class ProductionDependencyCoverageTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "CP/M component coverage: unmapped"):
                     VERIFY.validate(ROOT, inventory)
 
-    def test_gcc_default_cannot_be_relabelled_permissive_without_a_real_change(self):
+    def test_explicit_legacy_make_defaults_remain_independently_recorded(self):
         inventory = self.changed()
-        inventory["buildInfrastructure"]["defaultCommands"]["CC"] = "clang"
-        with self.assertRaisesRegex(ValueError, "host command defaults changed"):
+        inventory["buildInfrastructure"]["legacyMakeCommands"]["CC"] = "clang"
+        with self.assertRaisesRegex(ValueError, "legacy Make host command defaults changed"):
             VERIFY.validate(ROOT, inventory)
+
+    def test_normal_provider_claims_must_match_actual_source_defaults(self):
+        for name, value in (("AR", ["ar"]), ("CC", ["gcc"]),
+                            ("COWGOL_NG_PREPROCESSOR", "gpp"),
+                            ("COWGOL_NEWGEN_LEXER", "flex"),
+                            ("nativeBuildCommand", ["make"])):
+            with self.subTest(provider=name):
+                inventory = self.changed()
+                inventory["buildInfrastructure"]["defaultCommands"][name] = value
+                with self.assertRaisesRegex(ValueError, "normal host command defaults changed"):
+                    VERIFY.validate(ROOT, inventory)
+
+    def test_real_provider_source_changes_invalidate_inventory(self):
+        sources = ("scripts/build-native.py", "scripts/compile.py", "scripts/host-cc.py",
+                   "tools/newgen/build.py", "build/gpp.py")
+        changes = (
+            ("scripts/build-native.py", '"AR": "llvm-ar"', '"AR": "ar"'),
+            ("scripts/host-cc.py", 'command("COWGOL_CLANG", "clang")', 'command("COWGOL_CLANG", "gcc")'),
+            ("scripts/compile.py", 'return [sys.executable, str(ROOT / "scripts/build-native.py")]', 'return ["make"]'),
+            ("tools/newgen/build.py", 'get("COWGOL_NEWGEN_LEXER", "owned")', 'get("COWGOL_NEWGEN_LEXER", "flex")'),
+            ("build/gpp.py", 'get("COWGOL_NG_PREPROCESSOR", "owned")', 'get("COWGOL_NG_PREPROCESSOR", "gpp")'),
+        )
+        actual_reader = VERIFY.declared_normal_host_defaults
+        for name, before, after in changes:
+            with self.subTest(source=name), tempfile.TemporaryDirectory(prefix="cowgol-provider-drift-") as temporary:
+                root = Path(temporary)
+                for source in sources:
+                    path = root / source
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(ROOT / source, path)
+                text = (root / name).read_text()
+                self.assertEqual(text.count(before), 1)
+                (root / name).write_text(text.replace(before, after))
+                # Validate the real inventory while observing changed source
+                # through the same parser/default helper used in production.
+                with mock.patch.object(VERIFY, "declared_normal_host_defaults", lambda _: actual_reader(root)):
+                    with self.assertRaisesRegex(ValueError, "normal (host command defaults|generator default)"):
+                        VERIFY.validate(ROOT, self.inventory)
+
+    def test_native_output_runtime_cannot_lose_musl_or_compiler_rt(self):
+        inventory = self.changed()
+        inventory["coverage"]["buildTargets"]["cgen-host"]["productionComponents"].remove("musl-host")
+        with self.assertRaisesRegex(ValueError, "host C route cgen-host: default compiler/runtime components changed"):
+            VERIFY.validate(ROOT, inventory)
+        inventory = self.changed()
+        inventory["buildInfrastructure"]["normalLinkedRuntimeComponents"].remove("compiler-rt-host")
+        with self.assertRaisesRegex(ValueError, "normal native C runtime mapping"):
+            VERIFY.validate(ROOT, inventory)
+
+    def test_installed_tool_runtime_is_not_silently_cleared(self):
+        inventory = self.changed()
+        inventory["buildInfrastructure"]["hostToolRuntimeClosureComplete"] = True
+        with self.assertRaisesRegex(ValueError, "installed host-tool runtime closure remains open"):
+            VERIFY.validate(ROOT, inventory)
+
+    def test_metadata_provider_and_pinned_requirements_are_bound(self):
+        for field, value, diagnostic in (("version", "1.2.23", "metadata provider/version"),
+                                         ("requirementsSha256", "0" * 64, "pinned metadata build requirements")):
+            with self.subTest(field=field):
+                inventory = self.changed()
+                inventory["buildInfrastructure"]["metadataProvider"][field] = value
+                with self.assertRaisesRegex(ValueError, diagnostic):
+                    VERIFY.validate(ROOT, inventory)
+
+    def test_inventory_uses_defaults_without_running_tools_or_ambient_overrides(self):
+        with mock.patch.dict(os.environ, {"CC": "gcc", "HOSTCC": "gcc", "MAKE": "make", "AR": "ar"}), \
+             mock.patch("subprocess.run", side_effect=AssertionError("inventory must not execute a tool")):
+            result = VERIFY.validate(ROOT, self.inventory)
+            self.assertTrue(result["coverageValid"])
+            self.assertEqual(os.environ["MAKE"], "make")
+            self.assertFalse(result["hostToolRuntimeClosureComplete"])
 
     def test_modified_licence_evidence_is_rejected(self):
         inventory = self.changed()

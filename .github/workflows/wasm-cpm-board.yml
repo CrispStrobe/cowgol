@@ -57,6 +57,15 @@ concurrency:
 permissions:
   contents: read
 
+# Explicit compatibility/reference cohorts retain their established providers.
+# The separate permissive-native workflow qualifies the normal direct driver.
+env:
+  CC: cc
+  HOSTCC: cc
+  CXX: c++
+  HOSTCXX: c++
+  MAKE: make
+
 jobs:
   build:
     name: Fresh compiler build and native COM comparison
@@ -64,6 +73,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - uses: ./.github/actions/build-metadata
       - uses: actions/checkout@v4
         with:
           repository: CrispStrobe/bw-board
@@ -83,14 +93,16 @@ jobs:
       - name: Install native tools and pinned Emscripten
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential bison flex gpp lua5.4 ninja-build moreutils
+          sudo apt-get install -y build-essential bison flex gpp lua5.4 ninja-build moreutils clang lld llvm libclang-rt-dev musl-dev
           .obj/emsdk/emsdk install 3.1.64
           .obj/emsdk/emsdk activate 3.1.64
       - name: Build the native compiler stages and portable package
         shell: bash
         run: |
           source .obj/emsdk/emsdk_env.sh
-          python3 scripts/build-cpm-wasm-tools.py
+          # Qualify the normal producer independently of this workflow's
+          # explicitly selected legacy/reference comparison providers.
+          env -u CC -u HOSTCC -u CXX -u HOSTCXX -u MAKE python3 scripts/build-cpm-wasm-tools.py
           python3 scripts/build-cpm-wasm-tools.py --include-zmac-reference -o dist/cpm-wasm-reference
           python3 tests/cpm-wasm/verify-bundle.py dist/cpm-wasm-tools --source-commit "$GITHUB_SHA"
           python3 tests/cpm-wasm/verify-bundle.py dist/cpm-wasm-reference --package-variant reference --source-commit "$GITHUB_SHA"
@@ -169,6 +181,7 @@ jobs:
         if: runner.os == 'Windows'
         run: git config --global core.longpaths true
       - uses: actions/checkout@v4
+      - uses: ./.github/actions/build-metadata
       - uses: actions/checkout@v4
         with:
           repository: CrispStrobe/bw-board
@@ -221,6 +234,7 @@ jobs:
         browser: [chromium, firefox, webkit]
     steps:
       - uses: actions/checkout@v4
+      - uses: ./.github/actions/build-metadata
       - uses: actions/checkout@v4
         with:
           repository: CrispStrobe/bw-board
