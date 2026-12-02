@@ -45,6 +45,8 @@ def prepare_source(source):
     lines = []
     seen = {"code": 0, "stack": 0, "data": 0, "bss": 0}
     group_count = relocation_count = 0
+    current_segment = None
+    storage = {"stack": 0, "bss": 0}
     for number, line in enumerate(text.splitlines(), 1):
         statement = plain_statement(line)
         lower = statement.lower()
@@ -74,6 +76,7 @@ def prepare_source(source):
             else:
                 declaration = "section " + name
             seen[name] += 1
+            current_segment = name
             lines.append(declaration)
         elif re.match(r"group\b", structural):
             if structural != "group dgroup data bss":
@@ -85,6 +88,22 @@ def prepare_source(source):
                 raise ValueError(f"line {number}: unsupported DOS segment relocation; expected startup mov ax,dgroup")
             relocation_count += 1
             lines.append("mov ax,0 ; patched to the DGROUP paragraph and relocated by DOS")
+        elif current_segment in storage:
+            # NASM evaluates expressions in fixed-width integers. Even a
+            # 64-bit trailer cannot recover a reservation already wrapped by
+            # its parser (for example 2**64). Independently sum only the
+            # bounded literal RESB contract emitted for stack/workspace.
+            reservation = re.sub(r"^(?:[A-Za-z_.$?][A-Za-z_0-9.$?]*:\s*)+", "", lower)
+            if reservation:
+                match = re.fullmatch(r"resb\s+(0x[0-9a-f]+|[0-9]+)", reservation)
+                if not match:
+                    raise ValueError(f"line {number}: DOS {current_segment} storage requires a bounded literal RESB count")
+                count = int(match[1], 16 if match[1].startswith("0x") else 10)
+                storage[current_segment] += count
+                limit = STACK_BYTES if current_segment == "stack" else 65528
+                if storage[current_segment] > limit:
+                    raise ValueError(f"line {number}: DOS near-data/stack storage exceeds its segment limit")
+            lines.append(line)
         else:
             lines.append(line)
     if any(not count for count in seen.values()) or group_count != 1 or relocation_count != 1:
@@ -109,16 +128,18 @@ section __cowgol_mz_metadata progbits follows=data align=1
     dq section.bss.vstart, __cowgol_mz_bss_size
     dq ws, LOMEM, stacktop
 '''
-    return ("\n".join(lines) + "\n" + trailer).encode("utf-8"), int(workspace[0])
+    return ("\n".join(lines) + "\n" + trailer).encode("utf-8"), int(workspace[0]), storage
 
 
-def build_image(raw, workspace_bytes):
+def build_image(raw, workspace_bytes, storage):
     if len(raw) < TRAILER.size:
         raise ValueError("NASM did not emit complete DOS image metadata")
     values = TRAILER.unpack_from(raw, len(raw) - TRAILER.size)
     magic, code_start, code_size, stack_start, stack_size, data_start, data_size, bss_start, bss_size, ws, lomem, stacktop = values
     if magic != MAGIC:
         raise ValueError("NASM DOS image metadata signature is invalid")
+    if stack_size != storage["stack"] or bss_size != storage["bss"]:
+        raise ValueError("DOS storage metadata differs from independently counted source reservations")
     payload = bytearray(raw[:-TRAILER.size])
     if code_start != 0 or not 7 <= code_size <= 65536:
         raise ValueError("DOS code segment exceeds the 64 KiB near-code limit")
@@ -194,7 +215,7 @@ def assemble(source, output, *, nasm="nasm", verbose=False):
     if source == output or (output.exists() and source.samefile(output)):
         raise ValueError("DOS output must not overwrite its assembly source")
     original = source.read_bytes()
-    converted, workspace_bytes = prepare_source(original)
+    converted, workspace_bytes, storage = prepare_source(original)
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="cowgol-dos-", dir=output.parent) as directory:
         work = Path(directory)
@@ -209,7 +230,7 @@ def assemble(source, output, *, nasm="nasm", verbose=False):
             raise RuntimeError(f"NASM exited with status {result.returncode}")
         if raw_path.stat().st_size > 65536 + STACK_BYTES + 65528 + TRAILER.size:
             raise ValueError("DOS assembled image exceeds the near-code/data segment capacity")
-        image, metadata = build_image(raw_path.read_bytes(), workspace_bytes)
+        image, metadata = build_image(raw_path.read_bytes(), workspace_bytes, storage)
         if source.read_bytes() != original:
             raise ValueError("DOS assembly source changed during image production")
         staged_output.write_bytes(image)

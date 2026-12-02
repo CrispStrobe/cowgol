@@ -108,12 +108,32 @@ class DosImageTests(unittest.TestCase):
         original = assembly()
         # A 32-bit trailer previously hid a full 4 GiB BSS increment because
         # the inherited emitter disables number-overflow warnings. The file
-        # remains small, so only complete-width section metadata detects it.
+        # remains small; source reservation checks and complete-width metadata
+        # must reject it without trying to allocate that virtual storage.
         malicious = original.replace(b"ws:", b"resb 0x100000000\nws:")
         self.source.write_bytes(malicious)
         with self.assertRaisesRegex(ValueError, "near-data"):
             DOS.assemble(self.source, self.output, nasm=self.nasm)
         self.assertEqual(self.output.read_bytes(), image)
+
+    def test_nasm_integer_wrap_and_expression_storage_are_rejected(self):
+        image, _ = self.build()
+        for count in ("0x10000000000000000", "18446744073709551616", "0xffffffffffffffff + 1",
+                      "1 << 64", "-1", "65520 + 8", "count"):
+            with self.subTest(count=count):
+                self.source.write_bytes(assembly().replace(b"ws:", ("resb " + count + "\nws:").encode()))
+                with self.assertRaisesRegex(ValueError, "storage"):
+                    DOS.assemble(self.source, self.output, nasm=self.nasm)
+                self.assertEqual(self.output.read_bytes(), image)
+        self.source.write_bytes(assembly().replace(b"resb 128", b"resb 18446744073709551744"))
+        with self.assertRaisesRegex(ValueError, "storage"):
+            DOS.assemble(self.source, self.output, nasm=self.nasm)
+        self.assertEqual(self.output.read_bytes(), image)
+        # Bounded additional literal BSS reservations remain supported.
+        _, info = self.build(assembly().replace(b"ws:", b"extra: resb 0x10\nresb 3\nws:"))
+        self.assertEqual(info["bssBytes"], 31)
+        self.assertEqual(info["workspaceStart"], 27)
+        self.assertEqual(info["workspaceEnd"], 39)
 
     def test_bad_header_relocation_and_layout_refused(self):
         image, info = self.build()

@@ -6,5 +6,14 @@
   "counterexample": "Add resb 0x100000000 in the uninitialized BSS before the canonical workspace footer. 32-bit trailer fields truncated the virtual sizes while the loaded file stayed small.",
   "repair": "Use complete 64-bit private trailer fields and validate before publication.",
   "afterDiagnostic": "DOS data and static workspace exceed the 64 KiB near-data segment or have inconsistent bounds",
-  "regression": "tests/test_msdos_image.py::DosImageTests.test_large_unloaded_bss_cannot_wrap_metadata_fields"
+  "regression": "tests/test_msdos_image.py::DosImageTests.test_large_unloaded_bss_cannot_wrap_metadata_fields",
+  "followup": {
+    "beforeCommit": "c52dc6850104953ed8b7d003de57394f41363c00",
+    "sourceSha256": "34df071f2558bdd2ef6a35a0c4ca57164a28b811f22af78a66f58813e01caabe",
+    "beforeAcceptedImageSha256": "1eb4d2524e0b0bbc92b6fee8901f97aedffb50729a013310c31da240196b08f9",
+    "counterexample": "NASM also wraps numeric expressions at 64 bits: literal 0x10000000000000000, decimal 18446744073709551616 and 0xffffffffffffffff + 1 previously produced zero BSS bytes.",
+    "repair": "Independently count bounded literal RESB statements in stack/BSS before NASM; reject computed reservations; require exact agreement with complete-width trailer.",
+    "afterDiagnostic": "line 21: DOS near-data/stack storage exceeds its segment limit",
+    "regression": "tests/test_msdos_image.py::DosImageTests.test_nasm_integer_wrap_and_expression_storage_are_rejected"
+  }
 }
