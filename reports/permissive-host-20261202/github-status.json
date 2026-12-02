@@ -1,0 +1,51 @@
+{
+  "repository": "CrispStrobe/cowgol",
+  "frozenCandidate": {
+    "commit": "9420cdd5e2a443dd284e576c0bf179e8a423484f",
+    "tree": "15fba15c7ebba2997652c0a44fc9fd323d31583e"
+  },
+  "observedStartedUTC": "2026-12-02 20:46:23 UTC",
+  "observedFinishedUTC": "2026-12-02 20:48:02 UTC",
+  "scope": "Read-only, multi-request GitHub snapshot. No PR mutations, merges or workflow reruns. Queued and skipped jobs are not passes; dependent jobs may not yet exist.",
+  "summary": {
+    "failedActualJobs": 0,
+    "frozenHeadUnchanged": true,
+    "instantiatedJobCount": 29,
+    "jobConclusionCounts": {
+      "null": 15,
+      "skipped": 14
+    },
+    "jobStatusCounts": {
+      "completed": 14,
+      "queued": 15
+    },
+    "knownNewBranchSinceInitial126HeadAudit": "work/permissive-host-continuation-20261202",
+    "mainMasterSha": "49974bcf2b52a7917818cc7dc4e35a8bc33a50b6",
+    "newPullRequestsSincePriorInspection": [],
+    "passedActualJobs": 0,
+    "remoteBranchCount": 127,
+    "remoteHeadChangesSinceRecordedTracking": [],
+    "workflowConclusionCounts": {
+      "null": 11,
+      "skipped": 8
+    },
+    "workflowCount": 19,
+    "workflowStatusCounts": {
+      "completed": 8,
+      "queued": 11
+    }
+  },
+  "fullSnapshotSha256": "f7bcd3c4953add2a3a5af74ba04950a7d12e5ac84505c3147f05cb9abb70190c",
+  "fullSnapshotArchivePath": "hosted/github-observation-9420cdd5.json",
+  "pullRequest": {
+    "url": "https://github.com/CrispStrobe/cowgol/pull/51",
+    "state": "open",
+    "merged": false,
+    "mergeable": true,
+    "draft": true,
+    "base": "main",
+    "base_sha": "49974bcf2b52a7917818cc7dc4e35a8bc33a50b6",
+    "head": "work/permissive-host-continuation-20261202",
+    "head_sha": "9420cdd5e2a443dd284e576c0bf179e8a423484f"
+  }
+}
