@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Qualify Cowgol's ACK EM44 backend (doc/ack-em-backend.md).
+"""Qualify Cowgol's ACK EM backends, EM44 and EM22 (doc/ack-em-backend.md).
 
 Static checks compile small programs to readable EM and inspect the code
 the backend chose. Live checks build every program of the normal Cowgol test
 suite (tests/build.py TESTS) to EM, link it with ACK's external-EM ingress and
 require the exact expected output on ACK's EM interpreter and, when a runner
-is given, on native linux386 built from the same EM module.
+is given, on the model's native target (EM44: linux386; EM22: 8080 CP/M)
+built from the same EM module.
 """
 
 import argparse
@@ -67,15 +68,57 @@ STATIC = {
         lambda em, ops: " stl -4\n" in em and " lol -4\n" in em),
 }
 
+STATIC22 = {
+    "byte-add-wraps-in-a-word": (
+        "sub f(a: uint8, b: uint8): (c: uint8) is c := a + b; end sub;\n"
+        "var c: uint8 := f(200, 100);\n",
+        lambda em, ops: " adu 2\n loc 255\n and 2\n" in em and "adi" not in ops),
+    "int32-is-a-two-word-value": (
+        "sub f(a: uint32): (b: uint32) is b := a + 70000; end sub; var b: uint32 := f(1);\n",
+        lambda em, ops: " ldc 70000\n" in em and " adu 4\n" in em and " loi 4\n" in em),
+    "pointers-are-one-word": (
+        "var x: uint8[2]; var p: [uint8] := &x[1]; [p] := 1;\n",
+        lambda em, ops: re.search(r" lae cws\+\d+\n lae cws\+\d+\n sti 2\n", em) is not None
+        and re.search(r" loc 1\n lae cws\+\d+\n loi 2\n sti 1\n", em) is not None),
+    "signed-division-uses-wrapping-helpers": (
+        "var a: int16 := -7; var b: int16 := 2; var c: int16 := a / b; var d: int16 := a % b;\n"
+        "var e: int32 := -7; var f: int32 := 2; var g: int32 := e / f; var h: int32 := e % f;\n",
+        lambda em, ops: all(" cal $%s\n" % h in em for h in ("cow_dvs2", "cow_rms2", "cow_dvs4", "cow_rms4"))
+        and "dvi" not in em.split(" pro $cow_dvs2")[0] and "rmi" not in em.split(" pro $cow_dvs2")[0]),
+    "negation-avoids-trapping-ngi": (
+        "var a: int32 := 5; var b: int32 := -a; var c: int16 := 5; var d: int16 := -c;\n",
+        lambda em, ops: "ngi" not in ops and " ldc 0\n exg 4\n sbu 4\n" in em and " loc 0\n exg 2\n sbu 2\n" in em),
+    "signed-byte-compare-sign-extends": (
+        "sub f(a: int8, b: int8): (c: uint8) is c := 0; if a < b then c := 1; end if; end sub;\n"
+        "var c: uint8 := f(-1, 1);\n",
+        lambda em, ops: " loc 128\n xor 2\n loc 128\n sbi 2\n" in em and "blt" in ops),
+    "int32-compare-uses-cmi": (
+        "sub f(a: int32, b: int32): (c: uint8) is c := 0; if a < b then c := 1; end if; end sub;\n"
+        "var c: uint8 := f(-1, 1);\n",
+        lambda em, ops: " cmi 4\n zlt *" in em),
+    "narrowing-cannot-overflow": (
+        "var a: uint32 := 70000; var b: uint16 := a as uint16;\n",
+        lambda em, ops: " ldc 65535\n and 4\n loc 4\n loc 2\n cuu\n" in em),
+    "frames-hold-only-used-case-slots": (
+        "sub g(a: uint8) is case a is when 1: a := 3; when 2: a := 4; end case; end sub;\n"
+        "sub h(a: uint8): (b: uint8) is b := a; end sub;\n"
+        "g(2); var b: uint8 := h(1);\n",
+        lambda em, ops: re.search(r" pro \$f\d+_g\n", em) is not None and " stl -4\n" in em
+        and re.search(r" pro \$f\d+_g\n(?:(?! end ).*\n)* end 4\n", em) is not None
+        and re.search(r" pro \$f\d+_h\n(?:(?! end ).*\n)* end 0\n", em) is not None),
+}
+# model -> (static checks, interpreter target, native target)
+MODEL_CHECKS = {"em44": (STATIC, "em44", "linux386"), "em22": (STATIC22, "em22", "cpm")}
 
-def static_checks(bindir, work, report):
+
+def static_checks(bindir, work, report, model="em44"):
     failures = []
-    for name, (source, check) in STATIC.items():
+    for name, (source, check) in MODEL_CHECKS[model][0].items():
         program = work / (name + ".cow")
         program.write_text("include \"cowgol.coh\";\n" + source)
         module = work / (name + ".e")
         try:
-            build_em.compile_em(program, module, bindir, work=work)
+            build_em.compile_em(program, module, bindir, work=work, model=model)
             em = module.read_text()
             ok = bool(check(em, instructions(em)))
             detail = ""
@@ -90,29 +133,36 @@ def static_checks(bindir, work, report):
 def live_checks(args, work, report):
     failures = []
     interpreter = build_em.interpreter_for(args.ack)
-    targets = [("em44", [interpreter])]
+    _, vm_target, native_target = MODEL_CHECKS[args.model]
+    targets = [(vm_target, [interpreter])]
     if args.runner:
-        targets.append(("linux386", [args.runner]))
+        targets.append((native_target, [args.runner.resolve()]))
     programs = [(name, ROOT / "tests") for name in suite()]
     programs += [(path.name[:-len(".test.cow")], HERE) for path in sorted(HERE.glob("*.test.cow"))]
     if args.only:
         programs = [item for item in programs if item[0] in args.only]
     for name, directory in programs:
         source = directory / (name + ".test.cow")
-        # Some .good files use CRLF; the other testers compare text lines too.
-        expected = (directory / (name + ".good")).read_bytes().replace(b"\r\n", b"\n")
         module = work / (name + ".e")
         entry = {"name": name, "results": {}}
         report["live"].append(entry)
         try:
-            build_em.compile_em(source, module, args.bindir, [ROOT / "tests"], work=work)
+            build_em.compile_em(source, module, args.bindir, [ROOT / "tests"], work=work, model=args.model)
             entry["emSha256"] = hashlib.sha256(module.read_bytes()).hexdigest()
         except build_em.BuildError as error:
             entry["results"]["compile"] = {"pass": False, "detail": str(error)[-800:]}
             failures.append(name + ":compile")
             continue
         for target, runner in targets:
-            for optimize in (False, True) if target == "linux386" else (False,):
+            # Some .good files use CRLF; the other testers compare text lines
+            # too. <name>.<target>.good declares a target's own behaviour.
+            good = directory / ("%s.%s.good" % (name, target))
+            if not good.exists():
+                good = directory / (name + ".good")
+            expected = good.read_bytes().replace(b"\r\n", b"\n")
+            if target == "cpm":
+                expected = expected.replace(b"\n", b"\r\n")  # ACK's CP/M console
+            for optimize in (False, True) if target == native_target else (False,):
                 key = target + ("-O" if optimize else "")
                 image = work / ("%s.%s" % (name, key))
                 try:
@@ -133,16 +183,19 @@ def live_checks(args, work, report):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--bindir", type=Path, default=ROOT / "bin")
-    parser.add_argument("--ack", type=Path, help="ACK driver with em44 (and linux386) platforms")
-    parser.add_argument("--runner", type=Path, help="linux386 runner such as qemu-i386")
+    parser.add_argument("--model", choices=sorted(MODEL_CHECKS), default="em44")
+    parser.add_argument("--ack", type=Path, help="ACK driver with the model's platforms "
+                        "(em44 and linux386, or em22 and cpm)")
+    parser.add_argument("--runner", type=Path, help="native runner: qemu-i386 for em44, "
+                        "a CP/M emulator such as ACK's plat/cpm/emu for em22")
     parser.add_argument("--only", action="append", help="run only these suite programs")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
-    report = {"static": [], "live": []}
+    report = {"model": args.model, "static": [], "live": []}
     with tempfile.TemporaryDirectory(dir=args.output) as work:
         work = Path(work)
-        failures = static_checks(args.bindir, work, report)
+        failures = static_checks(args.bindir, work, report, args.model)
         if args.ack:
             failures += live_checks(args, work, report)
     report["failures"] = failures
@@ -154,7 +207,8 @@ def main():
             print("%s %s %s %s" % ("PASS" if result["pass"] else "FAIL", entry["name"], key,
                                    result["detail"].replace("\n", " | ")[:300]))
     live = sum(len(entry["results"]) for entry in report["live"])
-    print("cowgol-em: %d static, %d live, %d failed" % (len(report["static"]), live, len(failures)))
+    print("cowgol-em %s: %d static, %d live, %d failed" % (args.model, len(report["static"]), live,
+                                                            len(failures)))
     return 1 if failures else 0
 
 

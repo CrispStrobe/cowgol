@@ -1,4 +1,4 @@
-name: ACK EM44 backend
+name: ACK EM backends
 
 # One job, only for changes to the EM route. The ACK toolchain is an explicit
 # external dependency, built at a pinned revision and cached by that revision.
@@ -10,10 +10,14 @@ on:
       - 'src/cowfe/archem.coh'
       - 'src/cowbe/archem.cow.ng'
       - 'src/cowlink/archem.coh'
+      - 'src/cowfe/archem22.coh'
+      - 'src/cowbe/archem22.cow.ng'
+      - 'src/cowlink/archem22.coh'
       - 'src/cowfe/build.py'
       - 'src/cowbe/build.py'
       - 'src/cowlink/build.py'
       - 'rt/em/**'
+      - 'rt/em22/**'
       - 'rt/common.coh'
       - 'rt/fileio.coh'
       - 'rt/common-file.coh'
@@ -27,10 +31,14 @@ on:
       - 'src/cowfe/archem.coh'
       - 'src/cowbe/archem.cow.ng'
       - 'src/cowlink/archem.coh'
+      - 'src/cowfe/archem22.coh'
+      - 'src/cowbe/archem22.cow.ng'
+      - 'src/cowlink/archem22.coh'
       - 'src/cowfe/build.py'
       - 'src/cowbe/build.py'
       - 'src/cowlink/build.py'
       - 'rt/em/**'
+      - 'rt/em22/**'
       - 'rt/common.coh'
       - 'rt/fileio.coh'
       - 'rt/common-file.coh'
@@ -70,9 +78,11 @@ jobs:
         id: ack-cache
         uses: actions/cache@v4
         with:
-          path: ${{ runner.temp }}/ack/.obj/staging
-          key: ack-em44-linux386-${{ env.ACK_REVISION }}-ubuntu-24.04
-      - name: Build ACK with the em44 and linux386 platforms
+          path: |
+            ${{ runner.temp }}/ack/.obj/staging
+            ${{ runner.temp }}/ack/.obj/plat/cpm/emu/+emu/emu
+          key: ack-em44-linux386-em22-cpm-${{ env.ACK_REVISION }}-ubuntu-24.04
+      - name: Build ACK with the em44, linux386, em22 and cpm platforms
         if: steps.ack-cache.outputs.cache-hit != 'true'
         run: |
           git init -q "$RUNNER_TEMP/ack"
@@ -81,22 +91,31 @@ jobs:
           git checkout -q --detach FETCH_HEAD
           test "$(git rev-parse HEAD)" = "$ACK_REVISION"
           # ACK selects platforms by editing PLATS in its Makefile.
-          sed -i 's/^PLATS = all$/PLATS = em44 linux386/' Makefile
-          grep -qx 'PLATS = em44 linux386' Makefile
-          make -j"$(nproc)" AB_SANDBOX=no +compiler +em-interpreter
+          sed -i 's/^PLATS = all$/PLATS = em44 linux386 em22 cpm/' Makefile
+          grep -qx 'PLATS = em44 linux386 em22 cpm' Makefile
+          make -j"$(nproc)" AB_SANDBOX=no +compiler +em-interpreter plat/cpm/emu/+emu
       - name: Build the host EM compiler stages
         run: >-
           python3 scripts/build-native.py -j"$(nproc)"
           bin/cowfe-for-em-with-ncgen bin/cowbe-for-em-with-ncgen
-          bin/cowlink-for-em-with-ncgen bin/cowwrap-with-ncgen
-      - name: Qualify EM output on the EM interpreter and linux386
+          bin/cowlink-for-em-with-ncgen bin/cowfe-for-em22-with-ncgen
+          bin/cowbe-for-em22-with-ncgen bin/cowlink-for-em22-with-ncgen
+          bin/cowwrap-with-ncgen
+      - name: Qualify EM44 output on the EM interpreter and linux386
         run: >-
           python3 tests/em/check.py --ack "$RUNNER_TEMP/ack/.obj/staging/bin/ack"
           --runner "$(command -v qemu-i386)" --output .obj/em-check
-      - name: Preserve the EM qualification report
+      - name: Qualify EM22 output on the EM interpreter and 8080 CP/M
+        if: success() || failure()
+        run: >-
+          python3 tests/em/check.py --model em22 --ack "$RUNNER_TEMP/ack/.obj/staging/bin/ack"
+          --runner "$RUNNER_TEMP/ack/.obj/plat/cpm/emu/+emu/emu" --output .obj/em22-check
+      - name: Preserve the EM qualification reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ack-em44-report
-          path: .obj/em-check/report.json
+          name: ack-em-reports
+          path: |
+            .obj/em-check/report.json
+            .obj/em22-check/report.json
           if-no-files-found: warn
