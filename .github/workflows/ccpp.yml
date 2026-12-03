@@ -38,9 +38,12 @@ jobs:
     - name: apt update
       run: sudo apt update
     - name: add-apt-repository
-      run: sudo add-apt-repository ppa:vriviere/ppa -y
+      # A Launchpad outage must not hide the verified fallback below.
+      run: sudo add-apt-repository ppa:vriviere/ppa -y || echo "::warning::could not add ppa:vriviere/ppa"
     - name: apt
-      run: sudo apt install -y moreutils lua5.1 libz80ex-dev flex libbsd-dev libreadline-dev bison binutils-arm-linux-gnueabihf binutils-i686-linux-gnu binutils-powerpc-linux-gnu binutils-m68k-atari-mint binutils-m68k-linux-gnu qemu-user gpp 64tass libfl-dev nasm
+      run: sudo apt install -y moreutils lua5.1 libz80ex-dev flex libbsd-dev libreadline-dev bison binutils-arm-linux-gnueabihf binutils-i686-linux-gnu binutils-powerpc-linux-gnu binutils-m68k-linux-gnu qemu-user gpp 64tass libfl-dev nasm
+    - name: Install Atari MiNT binutils (PPA, or the same published .deb from Launchpad)
+      run: sh scripts/install-atari-mint-binutils.sh
     - name: Build all native compilers and explicitly run reference regressions
       # Finish independent targets so a failure still reports every platform.
       # Ninja retains a failing exit status when any target fails.

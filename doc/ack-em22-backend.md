@@ -2,8 +2,8 @@
 
 The EM22 backend is the 16-bit counterpart of the [EM44 backend](ack-em-backend.md).
 It emits ACK EM for ACK's EM22 model (2-byte words and pointers), which ACK
-builds for its full EM interpreter, as a native 8080 CP/M program or as an
-8086 `pc86` boot floppy image. It is a
+builds for its full EM interpreter, as a native 8080 CP/M program, as an
+8086 `pc86` boot floppy image or as an 8086 MS-DOS `.COM` program. It is a
 separate model, not a reinterpretation of EM44 output, and follows ACK's
 [external-EM contract](https://github.com/CrispStrobe/ack/blob/main/doc/EXTERNAL-EM.md)
 for `em22`.
@@ -16,10 +16,11 @@ python3 scripts/build-em.py --model em22 --ack ACK/bin/ack -o hello.em hello.cow
 ACK/lib/ack/em_int hello.em
 python3 scripts/build-em.py --model em22 --target cpm --ack ACK/bin/ack -O -o hello.com hello.cow
 python3 scripts/build-em.py --model em22 --target pc86 --ack ACK/bin/ack -O -o hello.img hello.cow
+python3 scripts/build-em.py --model em22 --target msdos86 --ack ACK/bin/ack -O -o hello.com hello.cow
 ```
 
-`ACK` is a staging tree of the CrispStrobe ACK fork with the `em22`, `cpm`
-and `pc86` platforms. Like EM44, the Cowgol stages are built only for the host (`ncgen`)
+`ACK` is a staging tree of the CrispStrobe ACK fork with the `em22`, `cpm`,
+`pc86` and `msdos86` platforms. Like EM44, the Cowgol stages are built only for the host (`ncgen`)
 toolchain.
 
 ## Pieces
@@ -71,6 +72,19 @@ The 8080 route runs on CP/M, whose conventions show through ACK's C library:
   declares CP/M's file length in `tests/em/files.cpm.good`.
 * The program, its data, the heap and the stack share the 64 KiB address
   space; the heap is a fixed 8 KiB.
+
+## MS-DOS behaviour
+
+`msdos86` is a raw `.COM` program. The checks run it with ACK's shared DOS
+harness (`scripts/dos_execution.py` of the ACK source tree) under ACK's
+hash-pinned DOSBox-X (`scripts/fetch-dos-test-deps.py`). Its INT 21h
+launcher writes standard output and standard error to separate files and
+records the actual DOS termination word, so the program's exit status is
+checked (0 with a normal termination). The console's CR LF is folded to LF
+for comparison and nothing else. MS-DOS has a real file system: `files` runs
+there with 8.3 names and exact byte lengths. A divide fault does not end the
+program: DOSBox-X reports the unhandled interrupt until the harness deadline,
+which fails the run.
 
 ## pc86 behaviour
 
@@ -132,18 +146,21 @@ division helpers, no `ngi`, sign extension, `cmi 4` for signed 32-bit
 comparison, overflow-free narrowing and frame sizing). Its live part builds
 every program of the normal suite plus `tests/em/*.test.cow` (except the
 EM44-only `interop`; `interop22` is EM22-only) and requires the
-exact expected output on ACK's EM interpreter, and on CP/M and `pc86` with
-and without ACK's `-O`. A `<name>.cpm.good` file, where present, declares
+exact expected output on ACK's EM interpreter, and on CP/M, `pc86` and
+MS-DOS with and without ACK's `-O`. A `<name>.cpm.good` file, where present, declares
 CP/M's own result; programs a destination cannot run are reported as skipped.
 
 ```sh
 python3 tests/em/check.py --model em22 --ack ACK/bin/ack \
     --runner ACK-BUILD/.obj/plat/cpm/emu/+emu/emu \
-    --pc86-runner ACK-BUILD/.obj/plat/pc86/emu/+emu/emu --output .obj/em22-check
+    --pc86-runner ACK-BUILD/.obj/plat/pc86/emu/+emu/emu \
+    --dosbox "$ACK_DOSBOX" --ack-source ACK-SOURCE --output .obj/em22-check
 ```
 
 The runners are the CP/M and pc86 emulators built in the ACK tree
-(`make plat/cpm/emu/+emu plat/pc86/emu/+emu`).
+(`make plat/cpm/emu/+emu plat/pc86/emu/+emu`) and the DOSBox-X provisioned by
+`ACK-SOURCE/scripts/fetch-dos-test-deps.py` (`source` its `env.sh` for
+`ACK_DOSBOX`). `--ack-source` is an ACK checkout at the pinned revision.
 
 Mutation checks of the backend caught the following:
 
@@ -151,14 +168,14 @@ Mutation checks of the backend caught the following:
 * comparing signed 32-bit values with `cmu`;
 * restoring fixed 64-byte frames;
 * disabling the 32-bit `MIN / -1` guards;
-* disabling the 16-bit guards in `$cow_dvs2`/`$cow_rms2`, on `pc86` only
-  (an 8086 divide error ends the `edges` run);
+* disabling the 16-bit guards in `$cow_dvs2`/`$cow_rms2`, on `pc86` and
+  MS-DOS only (an 8086 divide error ends or stalls the `edges` run);
 * swapping the C argument order in `interop22`.
 
 The 16-bit guard mutations pass on the EM interpreter and on CP/M, which
-both wrap a 2-byte `MIN / -1` without trapping; `pc86` is the destination
-that observes them.
+both wrap a 2-byte `MIN / -1` without trapping; the two 8086 destinations
+observe them.
 
-Limits: EM22 only (no EM24); the EM interpreter, CP/M and `pc86` are the
-only qualified destinations (not `msdos86`); no browser route from Cowgol;
-no 64-bit integers; no files on `pc86`.
+Limits: EM22 only (no EM24); the EM interpreter, CP/M, `pc86` and MS-DOS
+are the only qualified destinations; no browser route from Cowgol; no
+64-bit integers; no files on `pc86`.
