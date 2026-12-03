@@ -1,0 +1,52 @@
+[
+  {
+    "file": "llvm-4k.elf",
+    "sha256": "13c4c9da1fdda51889ee8e69fce334644b9c9ea2f950a94647f7ce033c22e263",
+    "accepted": false,
+    "diagnostic": "ELF load segment has mismatched Linux 64 KiB page offsets"
+  },
+  {
+    "file": "llvm-64k.elf",
+    "sha256": "f62c3e863c855d6b3da06856b8358f47c00e1f4c30ba7fbe6f3826bca8c8dfe3",
+    "accepted": true,
+    "layout": {
+      "schemaVersion": 1,
+      "format": "elf32-armv7-static",
+      "entryAddress": 131284,
+      "entryInstructionSet": "A32",
+      "armEabiVersion": 5,
+      "floatAbi": "soft",
+      "maximumLoadPageSize": 65536,
+      "fileBytes": 1528,
+      "loadSegments": [
+        {
+          "offset": 0,
+          "address": 65536,
+          "fileBytes": 212,
+          "memoryBytes": 212,
+          "flags": 4,
+          "alignment": 65536
+        },
+        {
+          "offset": 212,
+          "address": 131284,
+          "fileBytes": 164,
+          "memoryBytes": 164,
+          "flags": 5,
+          "alignment": 65536
+        },
+        {
+          "offset": 376,
+          "address": 196984,
+          "fileBytes": 15,
+          "memoryBytes": 1048609,
+          "flags": 6,
+          "alignment": 65536
+        }
+      ],
+      "bssBytes": 1048594,
+      "nonExecutableStack": true,
+      "undefinedSymbols": 0
+    }
+  }
+]

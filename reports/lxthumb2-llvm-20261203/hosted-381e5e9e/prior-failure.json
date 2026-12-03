@@ -1,0 +1,97 @@
+{
+  "head": "1c65ff54b1b5a7e1744ac8e2bf360391e270e4b8",
+  "run": {
+    "id": 47048541904,
+    "name": "Linux ARM/Thumb-2 LLVM provider",
+    "status": "completed",
+    "conclusion": "failure",
+    "run_number": 3,
+    "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47048541904/jobs",
+    "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47048541904/logs",
+    "workflow_id": 439221124
+  },
+  "jobs": [
+    {
+      "id": 144054308704,
+      "name": "linux-arm",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_id": 47048541904,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run ./.github/actions/build-metadata",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Install LLVM production tools and explicit execution/comparison references",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Check static image validation and publication",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Qualify compiler fixtures, provider replacement and source isolation",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 7
+        },
+        {
+          "name": "Check the maintained Linux ARM console-input consumers",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8
+        },
+        {
+          "name": "Preserve source-bound image and execution evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 17
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        }
+      ]
+    }
+  ]
+}

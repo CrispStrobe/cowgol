@@ -1,0 +1,426 @@
+{
+  "observedAt": "2026-12-03 06:20:07 UTC",
+  "repository": "CrispStrobe/cowgol",
+  "pr": 56,
+  "sourceHead": "5fba538d45bb0ca88e1fe7f80363ee56b63f8509",
+  "sourceTree": "6deab6e020e88039983ba7262297d35f511880c0",
+  "originalBase": "6c50cbb71a1d06813c8eb0a1098c5043a5cd9787",
+  "merge": {
+    "sha": "967d2cd42d8f3afe20ab582e8c6c1451bfbd35e5",
+    "merged": true,
+    "message": "Pull Request successfully merged"
+  },
+  "actualMergeTree": "6deab6e020e88039983ba7262297d35f511880c0",
+  "prospectiveAndActualTreesEqualAcceptedEvidence": true,
+  "mainAndMasterExpected": "967d2cd42d8f3afe20ab582e8c6c1451bfbd35e5",
+  "mainAndMasterSync": {
+    "success": true
+  },
+  "sourceChanges": "58 PLAN/roadmap/i386 report paths only; all executable inputs equal the integrated #55 implementation.",
+  "currentSourceRuns": [
+    {
+      "id": 47043870498,
+      "name": "Brickwright CP-M and DOS",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 353,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47043870498/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47043870498/logs",
+      "workflow_id": 434006953
+    },
+    {
+      "id": 47043870933,
+      "name": "Brickwright C bridge",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 409,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47043870933/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47043870933/logs",
+      "workflow_id": 433514584
+    },
+    {
+      "id": 47043867925,
+      "name": "Brickwright target artifacts",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 366,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47043867925/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47043867925/logs",
+      "workflow_id": 433934375
+    },
+    {
+      "id": 47043867841,
+      "name": "Brickwright RP2040 SRAM",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 352,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47043867841/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47043867841/logs",
+      "workflow_id": 434008352
+    },
+    {
+      "id": 47043867851,
+      "name": "Brickwright 8051",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 344,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47043867851/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47043867851/logs",
+      "workflow_id": 434026668
+    },
+    {
+      "id": 47043868031,
+      "name": "Brickwright WebAssembly",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 377,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47043868031/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47043868031/logs",
+      "workflow_id": 433933453
+    },
+    {
+      "id": 47043867890,
+      "name": "Brickwright RV32 console",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 376,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47043867890/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47043867890/logs",
+      "workflow_id": 433934443
+    },
+    {
+      "id": 47043867802,
+      "name": "Brickwright embedded boards",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 344,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47043867802/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47043867802/logs",
+      "workflow_id": 434026667
+    },
+    {
+      "id": 47043867962,
+      "name": "C/C++ CI",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 409,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47043867962/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47043867962/logs",
+      "workflow_id": 433514585
+    },
+    {
+      "id": 47043868096,
+      "name": "Direct native tools and static musl outputs",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 21,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47043868096/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47043868096/logs",
+      "workflow_id": 438800785
+    }
+  ],
+  "actualGates": [
+    {
+      "runId": 47043867962,
+      "jobs": [
+        {
+          "id": 144038671170,
+          "name": "build-linux",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 47043867962,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run ./.github/actions/build-metadata",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "apt update",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "add-apt-repository",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "apt",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Build all native compilers and explicitly run reference regressions",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Verify owned Amiga CP/M image layout",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Preserve Amiga image qualification",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Verify bootstrap publication",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Verify owned 8080 assembler",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            },
+            {
+              "name": "Verify explicit owned native Z80 pilot",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            },
+            {
+              "name": "Verify legacy console input",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 28
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 29
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "runId": 47043870933,
+      "jobs": [
+        {
+          "id": 144038680700,
+          "name": "cgen-host",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 47043870933,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run ./.github/actions/build-metadata",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Compile and execute the Cowgol host bridge tests",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            }
+          ]
+        },
+        {
+          "id": 144038682601,
+          "name": "eater6502-rom",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_id": 47043870933,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 144038683199,
+          "name": "avr-profiles",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_id": 47043870933,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    },
+    {
+      "runId": 47043868096,
+      "jobs": [
+        {
+          "id": 144038791283,
+          "name": "linux-native",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 47043868096,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run ./.github/actions/build-metadata",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Install declared native tools and explicit lexer comparison",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Verify host compiler and original generator contracts",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Build with forbidden-tool witnesses and reference sources absent",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Qualify the normal application and artifact drivers",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Preserve source-bound build and execution receipts",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 17
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 18
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 19
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewSubmissions": {
+    "reviews": []
+  },
+  "reviewThreads": {
+    "review_threads": []
+  },
+  "scope": "Routine evidence-only acceptance. These jobs are not substituted for the source-bound #55 implementation qualification or #57 ARM qualification.",
+  "rawArchive": {
+    "path": "prior-pr56-acceptance-logs.zip",
+    "size": 178818,
+    "sha256": "a0fb7592e4a8b1bfc441587e60341767c017819f9311f083ba66c919b207891f",
+    "members": [
+      {
+        "path": "acceptance.json",
+        "bytes": 12815,
+        "sha256": "c319e883ed6fe21a4ae4e21f450fb7114d3b65e9dbef3bfbe5fefe2c6d9ca90d"
+      },
+      {
+        "path": "logs/job-144038671170.log",
+        "bytes": 1094044,
+        "sha256": "8bc03ead5f858c9c8590b75e53676e8cc7bfaad673d2339416a78c581a974230"
+      },
+      {
+        "path": "logs/job-144038680700.log",
+        "bytes": 34878,
+        "sha256": "e9996451023cf4e6989322ceec0d8924c75c9aafa6ed806be155b790d47d3d0c"
+      },
+      {
+        "path": "logs/job-144038791283.log",
+        "bytes": 64009,
+        "sha256": "681d7128560c41d0aa7efeae962a55e0e16ddc209a21b09002ec08ee0b3065db"
+      }
+    ],
+    "memberBytesVerified": true
+  }
+}

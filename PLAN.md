@@ -60,21 +60,42 @@ passes; existing package-wide `defaultPayloadPolicySatisfied` remains false.
 ## Native Linux ARM/Thumb-2 LLVM continuation — 3 December 2026
 
 The [starting reconciliation](reports/lxthumb2-llvm-20261203/remote-start.json)
-accounts for all 133 remote heads. PR #55 is integrated at `6c50cbb7` on
-main/master. Evidence-only PR #56 remains separate until its three current
-routine checks finish. Earlier experimental branches and checkpoints remain
-preserved; none supplies an unintegrated ARM provider implementation.
+accounts for all 133 then-existing remote heads. PR #55 is integrated at
+`6c50cbb7`. Evidence-only PR #56 passed all three routine gates and integrated
+at `967d2cd4` with exact accepted-tree equality; main/master were synchronized.
+Historical experiments and saved previews remain preserved.
 
-The next bounded L05-TH prerequisite is a checked LLVM assembler/linker
-provider for the existing native `lxthumb2` target, with an explicit GNU
-reference selection. Preserve the A32 entry and Thumb-2 Linux syscall runtime,
-the 46 unchanged native fixture expectations, and the normal eight-target
-aggregate. Nineteen applicable hosted checks passed on the reconciled
-candidate `381e5e9e`. Main and master adopted the exact qualified tree at
-`43c9e6fc`. The
-[continuation report](reports/lxthumb2-llvm-20261203/README.md) records actual
-source identities, results and remaining gates. Full browser packaging,
-installed host-tool runtime closure and D03 attribution remain open.
+[PR #57](https://github.com/CrispStrobe/cowgol/pull/57) supplies the bounded
+native L05-TH prerequisite: checked LLVM assembly/linking for `lxthumb2`,
+with explicit GNU reference selection. Checkpoints `50507094`, `6ed38fef`
+and repaired `df6ae4a6` are saved remotely. Its tree `3d845e91` preserves
+the A32 entry, Thumb-2 Linux syscall runtime and normal eight-target aggregate.
+Independent review reproduced a larger-page layout regression before the
+64 KiB correction; its original counterexample and failing regression remain
+in the [continuation report](reports/lxthumb2-llvm-20261203/README.md).
+
+Clean `df6ae4a6` passes 66 focused methods and both isolated ARM methods:
+201 commands, 46 LLVM fixture executions, 46 GNU reference executions,
+two maintained selected-consumer methods and six validated example images.
+All 98 images pass independent 4/16/64 KiB mapping checks, and all 1,400
+copied source-file bindings match the frozen Git tree. Actual execution is
+QEMU on a 4 KiB host; larger-page kernel execution is not claimed.
+
+Reconciliation `1c65ff54` incorporates PR #56's reviewed i386 evidence.
+A subsequent hosted failure exposed Ubuntu GNU's 4 KiB reference layout;
+PR #60 corrected that reference-only requirement while retaining LLVM's
+strict 4/16/64 KiB gate. Final candidate `381e5e9e`, hosted checkout
+`eea910d4` and PR #57 integration `43c9e6fc` all share tree `172c1402`.
+All **19 actual hosted jobs** passed; 14 skipped placeholders are excluded.
+The [completed hosted audit](reports/lxthumb2-llvm-20261203/hosted-381e5e9e/README.md)
+retains all successful logs, the original failed ARM log and the independently
+verified ARM archive: 1,400 source bindings, 201 command records, 46 LLVM and
+46 GNU executions, 52 LLVM images satisfying all three page sizes and 46 GNU
+images satisfying the 4 KiB execution contract. Earlier local results retain
+their original source identities. Native L05-TH is qualified and integrated;
+evidence PR #58 has its own routine and integration gates.
+Full L05-TH browser packaging, installed host-tool runtime closure and D03
+attribution remain open; package-wide policy satisfaction remains false.
 
 ## ACK EM output publication continuation — 3 December 2026
 

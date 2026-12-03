@@ -1,0 +1,28 @@
+test_entry_must_be_file_backed_executable_and_match_start (__main__.ImageValidationTests.test_entry_must_be_file_backed_executable_and_match_start) ... ok
+test_independent_code_data_and_zero_fill_layout (__main__.ImageValidationTests.test_independent_code_data_and_zero_fill_layout) ... ok
+test_rejects_dynamic_loader_libraries_tls_and_executable_stack (__main__.ImageValidationTests.test_rejects_dynamic_loader_libraries_tls_and_executable_stack) ... ok
+test_rejects_former_4k_only_load_layout (__main__.ImageValidationTests.test_rejects_former_4k_only_load_layout) ... ok
+test_rejects_load_below_the_first_64k_page (__main__.ImageValidationTests.test_rejects_load_below_the_first_64k_page) ... ok
+test_rejects_load_overflow_alignment_and_writable_code (__main__.ImageValidationTests.test_rejects_load_overflow_alignment_and_writable_code) ... ok
+test_rejects_missing_wrong_and_conflicting_arm_mapping_symbols (__main__.ImageValidationTests.test_rejects_missing_wrong_and_conflicting_arm_mapping_symbols) ... ok
+test_rejects_overlapping_or_conflicting_load_mappings (__main__.ImageValidationTests.test_rejects_overlapping_or_conflicting_load_mappings) ... ok
+test_rejects_same_permission_segments_remapping_live_page (__main__.ImageValidationTests.test_rejects_same_permission_segments_remapping_live_page) ... ok
+test_rejects_unmapped_sections_bss_overlap_and_bad_symbol_tables (__main__.ImageValidationTests.test_rejects_unmapped_sections_bss_overlap_and_bad_symbol_tables) ... ok
+test_rejects_unresolved_symbols_relocations_and_dynamic_sections (__main__.ImageValidationTests.test_rejects_unresolved_symbols_relocations_and_dynamic_sections) ... ok
+test_rejects_wrong_class_machine_kind_and_truncated_tables (__main__.ImageValidationTests.test_rejects_wrong_class_machine_kind_and_truncated_tables) ... ok
+test_requires_little_endian_eabi5_base_pcs_and_a32_entry (__main__.ImageValidationTests.test_requires_little_endian_eabi5_base_pcs_and_a32_entry) ... ok
+test_hand_encoded_a32_thumb_interworking_oracle_executes (__main__.LLVMExecutionTests.test_hand_encoded_a32_thumb_interworking_oracle_executes) ... ok
+test_real_arm_thumb_code_data_bss_division_and_static_syscalls (__main__.LLVMExecutionTests.test_real_arm_thumb_code_data_bss_division_and_static_syscalls) ... ok
+test_real_bad_assembly_unresolved_symbol_and_thumb_entry_preserve_and_recover (__main__.LLVMExecutionTests.test_real_bad_assembly_unresolved_symbol_and_thumb_entry_preserve_and_recover) ... ok
+test_assembler_and_linker_failures_preserve_outputs_and_recover (__main__.PublicationTests.test_assembler_and_linker_failures_preserve_outputs_and_recover) ... ok
+test_corrupt_linker_image_and_missing_start_preserve_old_output (__main__.PublicationTests.test_corrupt_linker_image_and_missing_start_preserve_old_output) ... ok
+test_input_and_provider_changes_during_build_reject_publication (__main__.PublicationTests.test_input_and_provider_changes_during_build_reject_publication) ... ok
+test_literal_provider_paths_and_exact_identity (__main__.PublicationTests.test_literal_provider_paths_and_exact_identity) ... ok
+test_replaced_destination_after_tool_execution_is_rejected (__main__.PublicationTests.test_replaced_destination_after_tool_execution_is_rejected) ... ok
+test_source_provider_and_output_aliases_are_rejected (__main__.PublicationTests.test_source_provider_and_output_aliases_are_rejected) ... ok
+test_tool_diagnostics_are_bounded (__main__.PublicationTests.test_tool_diagnostics_are_bounded) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 2.902s
+
+OK
