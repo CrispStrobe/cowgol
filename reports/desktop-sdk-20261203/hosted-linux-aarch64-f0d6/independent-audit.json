@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "scope": "Historical hosted native Linux AArch64 SDK qualification for f0d6fe41 only",
+  "auditPassed": true,
+  "countsAsCurrentCandidateGate": false,
+  "candidateHead": "f0d6fe41343336e9ff7bbb88af9fbf660b9ff5a6",
+  "actualCheckout": "bd39429589459c7e322b3b094ad345795d1ad1b1",
+  "sourceTree": "af8b94c346d2ae3291ecf653167587430f0746d0",
+  "sourceBinding": {
+    "mergeParents": [
+      "009f142671e9c45aab8bb97e9d215f0379c9a0a1",
+      "f0d6fe41343336e9ff7bbb88af9fbf660b9ff5a6"
+    ],
+    "headAndPreviewTreesEqual": true,
+    "nonReportSourceRecords": 1017,
+    "allSourceRowsMatchGitBlobBytes": true,
+    "internalSymlinks": 8,
+    "copiedPayloadsMatchGit": 18
+  },
+  "github": {
+    "artifactId": 15762547920,
+    "workflowRunId": 47174042989,
+    "jobId": 144494921547,
+    "jobConclusion": "success",
+    "artifactBytes": 1666429,
+    "artifactSha256": "bc8cb45608bfd65fb19d9d089bdf9eb7d3ff4657a53ec47755f280ff771df23f",
+    "githubDigestMatches": true,
+    "runnerImage": "ubuntu-24.04-arm",
+    "host": {
+      "system": "Linux",
+      "architecture": "aarch64",
+      "runnerArchitecture": "ARM64"
+    },
+    "fullJobLogSha256": "2279ce771f53010ab13c5269ebb067e7d49c6a90c6695373c84d1700cb4d9f47"
+  },
+  "sdkArchive": {
+    "bytesEach": 758108,
+    "sha256": "873c3ea0ce6f858cde228433ea95a2dc5a0035afd0c9d7ab686c161a4510509c",
+    "sameProducerByteIdentical": true,
+    "members": 25,
+    "payloads": 24,
+    "mandatoryMembershipBytesModesAndTimesVerified": true,
+    "noticesMatchCommittedSources": true,
+    "defaultPayloadPolicySatisfied": false
+  },
+  "nativeStages": [
+    {
+      "stage": "cowfe",
+      "bytes": 761440,
+      "sha256": "5f781229c0accd26f31ee9b38764f77d461aadd043def004c2918c3a79eaa35f",
+      "format": "ELF64 little-endian",
+      "machine": 183,
+      "type": "ET_EXEC",
+      "executableEntryValidated": true,
+      "noDynamicOrInterpreterSegment": true
+    },
+    {
+      "stage": "cowbe",
+      "bytes": 504000,
+      "sha256": "decbacb3306a56ec0f60206323cf8e667562975561a8aaab04204f5719eecd90",
+      "format": "ELF64 little-endian",
+      "machine": 183,
+      "type": "ET_EXEC",
+      "executableEntryValidated": true,
+      "noDynamicOrInterpreterSegment": true
+    },
+    {
+      "stage": "cowlink",
+      "bytes": 212368,
+      "sha256": "c8e8858971bc64321b9810da9cd16fd5b592d7a6ba5e72f65cabacceeded6ee7",
+      "format": "ELF64 little-endian",
+      "machine": 183,
+      "type": "ET_EXEC",
+      "executableEntryValidated": true,
+      "noDynamicOrInterpreterSegment": true
+    },
+    {
+      "stage": "cowwrap",
+      "bytes": 141056,
+      "sha256": "5e16881855fa268516525337075514adf38e33154b54321c5e26b45d5107ed88",
+      "format": "ELF64 little-endian",
+      "machine": 183,
+      "type": "ET_EXEC",
+      "executableEntryValidated": true,
+      "noDynamicOrInterpreterSegment": true
+    }
+  ],
+  "bootstrapFixedPoints": {
+    "fourRecordsBindCommittedBootstrapHashes": true,
+    "bothSuccessfulProducerLogsBindSameRecords": true,
+    "records": [
+      {
+        "ncgenEqualsNncgenEqualsBootstrap": true,
+        "sha256": "cd779f195d6482864feda53502d91e08577201d0057b0253619e6eef9d6a94fc",
+        "stage": "cowfe"
+      },
+      {
+        "ncgenEqualsNncgenEqualsBootstrap": true,
+        "sha256": "95dd0589bfc1bc4bfc1c74faf3d77d30ef593e1e99557a07c065577b5433b8d1",
+        "stage": "cowbe"
+      },
+      {
+        "ncgenEqualsNncgenEqualsBootstrap": true,
+        "sha256": "da37750e146c460b64550ddeab2ac1bfdf7ae00964f0681ebeb494a829195fcb",
+        "stage": "cowlink"
+      },
+      {
+        "ncgenEqualsNncgenEqualsBootstrap": true,
+        "sha256": "f322f4f869439de2e7ef2f89d45db483fea43be6cb8daa01c8593eb3378adb6d",
+        "stage": "cowwrap"
+      }
+    ],
+    "generatedCFilesUploadedForIndependentThreeWayRecomparison": false
+  },
+  "provider": {
+    "profile": "clang-lld-static-musl",
+    "compilerVersion": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+    "linkerVersion": "Ubuntu LLD 18.1.3 (compatible with GNU linkers)",
+    "providerRuntimeAndHeaderIdentityInventoriesConsistent": true,
+    "hostedProviderFilesAvailableForRehash": false
+  },
+  "qualification": {
+    "passed": true,
+    "receiptSha256": "d94d38c2db5b46809973aa110a7c8397ece82264fd45239553864ae8dc4d9cae",
+    "commands": 116,
+    "fullCommandLogFilesRehashed": 232,
+    "nativeExecutionsWithExactLogs": 51,
+    "owningNativeFixtures": 46,
+    "allNativeExecutionsExitZeroExactStdoutEmptyStderr": true,
+    "consumerInputHashRecordsBoundToGit": 95,
+    "rawReferenceHashesVerified": 46,
+    "referenceCRLFCanonicalizedCases": [
+      "nested-calls"
+    ],
+    "controls": [
+      "corrupt-runtime",
+      "emit-c-without-provider",
+      "failing-final-provider",
+      "false-success-nonnative",
+      "false-success-wrong-architecture",
+      "included-source-alias",
+      "invalid-cowgol",
+      "missing-final-provider",
+      "missing-runtime",
+      "wrong-host-manifest"
+    ],
+    "controlRefusalsAndPreservationHashesVerified": true,
+    "producerHiddenAndRelocationRecorded": true,
+    "allConsumerBinariesAvailableForIndependentRehash": false,
+    "wrongArchitectureControlImageHeaderVerified": true,
+    "reversingKnownCpuMutationMatchesOriginalHelloReceiptHash": true
+  },
+  "focusedControls": {
+    "methodsInFullJobLog": 34,
+    "producer": 12,
+    "driver": 22,
+    "scope": "Earlier candidate's Linux control suites"
+  },
+  "limitations": [
+    "This is an earlier f0d6fe41/af8b94c3 candidate pass; it does not qualify the later Apple SDK repair or any current candidate.",
+    "The uploaded artifact contains four packaged compiler binaries but not all generated consumer binaries, raw three-generation C outputs, installed provider files, or the final consumer result.bin; those unavailable bytes were not independently rehashed.",
+    "Actual native execution, relocation, preserved outputs, standalone C emission and the binary round trip are supported by the exact-source harness receipt and complete hashed command logs; no emulator replay was performed.",
+    "Source and package hashes establish byte consistency, not publisher authenticity, a complete toolchain license audit or cross-host reproducibility."
+  ]
+}
