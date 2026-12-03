@@ -25,33 +25,34 @@ def known_image():
     A32 loads a Thumb function pointer and BX interworks into an exit(37).
     RW data contains 0x44332211 followed by 16 zero BSS bytes. Local $a/$d/$t
     mapping symbols distinguish code and the embedded pointer literal.
+    Loads occupy separate 64 KiB pages with congruent file/virtual offsets.
     """
     image = bytearray(0x418)
     image[:16] = b"\x7fELF\x01\x01\x01" + bytes(9)
-    struct.pack_into("<HHIIIIIHHHHHH", image, 16, 2, 40, 1, 0x08048100, 52,
+    struct.pack_into("<HHIIIIIHHHHHH", image, 16, 2, 40, 1, 0x08040100, 52,
                      0x300, 0x05000200, 52, 32, 3, 40, 7, 6)
-    struct.pack_into("<8I", image, 52, 1, 0, 0x08048000, 0x08048000,
-                     0x112, 0x112, 5, 0x1000)
-    struct.pack_into("<8I", image, 84, 1, 0x200, 0x0804A200, 0x0804A200,
-                     4, 20, 6, 0x1000)
+    struct.pack_into("<8I", image, 52, 1, 0, 0x08040000, 0x08040000,
+                     0x112, 0x112, 5, 0x10000)
+    struct.pack_into("<8I", image, 84, 1, 0x200, 0x08050200, 0x08050200,
+                     4, 20, 6, 0x10000)
     struct.pack_into("<8I", image, 116, 0x6474E551, 0, 0, 0, 0, 0, 6, 0)
-    image[0x100:0x112] = bytes.fromhex("00309fe513ff2fe10d8104080127252000df")
+    image[0x100:0x112] = bytes.fromhex("00309fe513ff2fe10d0104080127252000df")
     image[0x200:0x204] = bytes.fromhex("11223344")
     strings = b"\0$a\0$d\0$t\0_start\0_thumb_start\0"
     image[0x210:0x210 + len(strings)] = strings
-    symbols = ((1, 0x08048100, 0, 0, 0, 1),
-               (4, 0x08048108, 0, 0, 0, 1),
-               (7, 0x0804810C, 0, 0, 0, 1),
-               (10, 0x08048100, 8, 0x12, 0, 1),
-               (17, 0x0804810D, 6, 0x12, 0, 1))
+    symbols = ((1, 0x08040100, 0, 0, 0, 1),
+               (4, 0x08040108, 0, 0, 0, 1),
+               (7, 0x0804010C, 0, 0, 0, 1),
+               (10, 0x08040100, 8, 0x12, 0, 1),
+               (17, 0x0804010D, 6, 0x12, 0, 1))
     for index, row in enumerate(symbols, 1):
         struct.pack_into("<IIIBBH", image, 0x240 + 16 * index, *row)
     names = b"\0.text\0.data\0.bss\0.strtab\0.symtab\0.shstrtab\0"
     image[0x2B0:0x2B0 + len(names)] = names
     rows = (
-        (1, 1, 6, 0x08048100, 0x100, 18, 0, 0, 4, 0),
-        (7, 1, 3, 0x0804A200, 0x200, 4, 0, 0, 4, 0),
-        (13, 8, 3, 0x0804A204, 0x204, 16, 0, 0, 4, 0),
+        (1, 1, 6, 0x08040100, 0x100, 18, 0, 0, 4, 0),
+        (7, 1, 3, 0x08050200, 0x200, 4, 0, 0, 4, 0),
+        (13, 8, 3, 0x08050204, 0x204, 16, 0, 0, 4, 0),
         (18, 3, 0, 0, 0x210, len(strings), 0, 0, 1, 0),
         (26, 2, 0, 0, 0x240, 96, 4, 4, 4, 16),
         (34, 3, 0, 0, 0x2B0, len(names), 0, 0, 1, 0),
@@ -59,6 +60,46 @@ def known_image():
     for index, row in enumerate(rows, 1):
         struct.pack_into("<10I", image, 0x300 + 40 * index, *row)
     return image
+
+
+def former_4k_image():
+    """The independent fixture's original 4 KiB-only layout, kept as a bug witness.
+
+    These fixed addresses are the layout accepted before the large-page
+    repair. No production constant or validator constructs the expectations.
+    """
+    image = known_image()
+    struct.pack_into("<I", image, 24, 0x08048100)
+    struct.pack_into("<8I", image, 52, 1, 0, 0x08048000, 0x08048000,
+                     0x112, 0x112, 5, 0x1000)
+    struct.pack_into("<8I", image, 84, 1, 0x200, 0x0804A200, 0x0804A200,
+                     4, 20, 6, 0x1000)
+    struct.pack_into("<I", image, 0x108, 0x0804810D)
+    for location, address in ((0x254, 0x08048100), (0x264, 0x08048108),
+                              (0x274, 0x0804810C), (0x284, 0x08048100),
+                              (0x294, 0x0804810D), (0x334, 0x08048100),
+                              (0x35C, 0x0804A200), (0x384, 0x0804A204)):
+        struct.pack_into("<I", image, location, address)
+    return image
+
+
+def independent_load_page_checks(image):
+    """Compute Linux mapping prerequisites from ELF headers, without DRIVER."""
+    phoff, = struct.unpack_from("<I", image, 28)
+    size, count = struct.unpack_from("<HH", image, 42)
+    loads = [struct.unpack_from("<8I", image, phoff + size * index)
+             for index in range(count)]
+    loads = sorted((load for load in loads if load[0] == 1), key=lambda load: load[2])
+    result = {}
+    for page in (4096, 16384, 65536):
+        intervals = [(load[2] // page, (load[2] + load[5] + page - 1) // page)
+                     for load in loads]
+        result[page] = {
+            "congruent": all((load[2] - load[1]) % page == 0 for load in loads),
+            "separate": all(first[1] <= second[0]
+                            for first, second in zip(intervals, intervals[1:])),
+        }
+    return result
 
 
 class ImageValidationTests(unittest.TestCase):
@@ -71,15 +112,31 @@ class ImageValidationTests(unittest.TestCase):
     def test_independent_code_data_and_zero_fill_layout(self):
         image = known_image()
         result = DRIVER.validate_image(image)
-        self.assertEqual(result["entryAddress"], 0x08048100)
+        self.assertEqual(result["entryAddress"], 0x08040100)
         self.assertEqual(result["bssBytes"], 16)
         self.assertEqual(result["fileBytes"], 1048)
         self.assertEqual([segment["flags"] for segment in result["loadSegments"]], [5, 6])
-        self.assertEqual(image[0x100:0x112], bytes.fromhex("00309fe513ff2fe10d8104080127252000df"))
+        self.assertEqual(image[0x100:0x112], bytes.fromhex("00309fe513ff2fe10d0104080127252000df"))
         self.assertEqual(image[0x200:0x204], bytes.fromhex("11223344"))
         self.assertEqual(result["entryInstructionSet"], "A32")
         self.assertEqual(result["armEabiVersion"], 5)
         self.assertEqual(result["floatAbi"], "soft")
+        self.assertEqual(independent_load_page_checks(image), {
+            4096: {"congruent": True, "separate": True},
+            16384: {"congruent": True, "separate": True},
+            65536: {"congruent": True, "separate": True}})
+
+    def test_rejects_former_4k_only_load_layout(self):
+        image = former_4k_image()
+        self.assertEqual(independent_load_page_checks(image), {
+            4096: {"congruent": True, "separate": True},
+            16384: {"congruent": False, "separate": False},
+            65536: {"congruent": False, "separate": False}})
+        with self.assertRaisesRegex(ValueError, "64 KiB"):
+            DRIVER.validate_image(image)
+
+    def test_rejects_load_below_the_first_64k_page(self):
+        self.reject(52 + 8, "I", 0x1000, "address space")
 
     def test_requires_little_endian_eabi5_base_pcs_and_a32_entry(self):
         for flags in (0x05000000, 0x05000200):
@@ -91,7 +148,7 @@ class ImageValidationTests(unittest.TestCase):
                 self.reject(36, "I", flags, "EABI5.*soft-float")
         for low_bits in (1, 2, 3):
             with self.subTest(low_bits=low_bits):
-                self.reject(24, "I", 0x08048100 + low_bits, "word-aligned A32")
+                self.reject(24, "I", 0x08040100 + low_bits, "word-aligned A32")
 
     def test_rejects_missing_wrong_and_conflicting_arm_mapping_symbols(self):
         # A32 entry must not be a Thumb or literal-data mapping interval.
@@ -100,10 +157,10 @@ class ImageValidationTests(unittest.TestCase):
                 self.reject(0x212, "B", character, "A32 mapping interval")
         self.reject(0x250 + 12, "B", 0x10, "invalid ARM mapping symbol")
         self.reject(0x250 + 8, "I", 4, "invalid ARM mapping symbol")
-        self.reject(0x270 + 4, "I", 0x0804810D, "instruction alignment")
-        self.reject(0x260 + 4, "I", 0x08048100, "conflicting ARM mapping")
-        self.reject(0x250 + 4, "I", 0x08049000, "outside its allocated section")
-        self.reject(0x260 + 4, "I", 0x08048102, "mapping boundary")
+        self.reject(0x270 + 4, "I", 0x0804010D, "instruction alignment")
+        self.reject(0x260 + 4, "I", 0x08040100, "conflicting ARM mapping")
+        self.reject(0x250 + 4, "I", 0x08041000, "outside its allocated section")
+        self.reject(0x260 + 4, "I", 0x08040102, "mapping boundary")
 
     def test_rejects_wrong_class_machine_kind_and_truncated_tables(self):
         for offset, fmt, value, diagnostic in (
@@ -132,44 +189,44 @@ class ImageValidationTests(unittest.TestCase):
                 (52 + 24, 7, "writable-executable"),
                 (52 + 24, 1, "readable"),
                 (52 + 28, 3, "alignment"),
-                (84 + 8, 0x0804A201, "alignment")):
+                (84 + 8, 0x08050201, "alignment")):
             with self.subTest(offset=offset, value=value):
                 self.reject(offset, "I", value, diagnostic)
         image = known_image()
         struct.pack_into("<I", image, 84 + 28, 1)
-        struct.pack_into("<I", image, 84 + 8, 0x0804A201)
+        struct.pack_into("<I", image, 84 + 8, 0x08050201)
         with self.assertRaisesRegex(ValueError, "page offsets"):
             DRIVER.validate_image(image)
 
     def test_rejects_overlapping_or_conflicting_load_mappings(self):
         image = known_image()
         struct.pack_into("<I", image, 84 + 4, 0x100)
-        struct.pack_into("<I", image, 84 + 8, 0x08048100)
+        struct.pack_into("<I", image, 84 + 8, 0x08040100)
         with self.assertRaisesRegex(ValueError, "ranges overlap"):
             DRIVER.validate_image(image)
-        self.reject(84 + 8, "I", 0x08048200, "share a page")
+        self.reject(84 + 8, "I", 0x08040200, "share a page")
 
     def test_rejects_same_permission_segments_remapping_live_page(self):
         # Byte ranges do not overlap and both loads are RX. Nevertheless the
-        # second maps file page 0x1000 over the entry's file page 0, so a Linux
+        # second maps file page 0x10000 over the entry's file page 0, so a Linux
         # loader loses the executable code. Permissions alone cannot prove
         # that shared load pages are safe.
         image = known_image()
-        image.extend(bytes(0x1218 - len(image)))
-        struct.pack_into("<8I", image, 84, 1, 0x1200, 0x08048200,
-                         0x08048200, 4, 20, 5, 0x1000)
+        image.extend(bytes(0x10218 - len(image)))
+        struct.pack_into("<8I", image, 84, 1, 0x10200, 0x08040200,
+                         0x08040200, 4, 20, 5, 0x10000)
         struct.pack_into("<IIII", image, 0x300 + 2 * 40 + 8,
-                         2, 0x08048200, 0x1200, 4)
+                         2, 0x08040200, 0x10200, 4)
         struct.pack_into("<IIII", image, 0x300 + 3 * 40 + 8,
-                         2, 0x08048204, 0x1204, 16)
-        image[0x1200:0x1204] = bytes.fromhex("11223344")
+                         2, 0x08040204, 0x10204, 16)
+        image[0x10200:0x10204] = bytes.fromhex("11223344")
         with self.assertRaisesRegex(ValueError, "share a page"):
             DRIVER.validate_image(image)
 
     def test_entry_must_be_file_backed_executable_and_match_start(self):
-        self.reject(24, "I", 0x0804A204, "file-backed executable")
-        self.reject(24, "I", 0x08048101, "word-aligned A32")
-        self.reject(0x280 + 4, "I", 0x08048101, "defined global _start")
+        self.reject(24, "I", 0x08050204, "file-backed executable")
+        self.reject(24, "I", 0x08040101, "word-aligned A32")
+        self.reject(0x280 + 4, "I", 0x08040101, "defined global _start")
         self.reject(0x280 + 12, "B", 2, "global executable")
 
     def test_rejects_unresolved_symbols_relocations_and_dynamic_sections(self):
@@ -181,8 +238,8 @@ class ImageValidationTests(unittest.TestCase):
 
     def test_rejects_unmapped_sections_bss_overlap_and_bad_symbol_tables(self):
         for offset, fmt, value, diagnostic in (
-                (0x300 + 3 * 40 + 12, "I", 0x0804A200, "BSS overlaps"),
-                (0x300 + 2 * 40 + 12, "I", 0x0804B000, "outside one load"),
+                (0x300 + 3 * 40 + 12, "I", 0x08050200, "BSS overlaps"),
+                (0x300 + 2 * 40 + 12, "I", 0x08060000, "outside one load"),
                 (0x300 + 2 * 40 + 16, "I", 0x201, "file-backed load"),
                 (0x300 + 5 * 40 + 36, "I", 8, "symbol table"),
                 (0x300 + 5 * 40 + 24, "I", 1, "wrong type"),
@@ -404,6 +461,10 @@ zeroed: .space 65536
         result = DRIVER.build_image(self.source, self.output, self.config)
         self.assertGreaterEqual(result["bssBytes"], 65536)
         self.assertEqual(result["entryInstructionSet"], "A32")
+        self.assertEqual(independent_load_page_checks(self.output.read_bytes()), {
+            4096: {"congruent": True, "separate": True},
+            16384: {"congruent": True, "separate": True},
+            65536: {"congruent": True, "separate": True}})
         self.execute(37, b"LLVM!\n")
         again = self.work / "second.elf"
         DRIVER.build_image(self.source, again, self.config)

@@ -58,14 +58,46 @@ read at review time. The finalized initial receipts and their hashes are
 preserved in the integration-source audit; both retain the same clean Git
 source and counterexample assembly/image hashes.
 
-The page-size correction and fresh producer qualification are in progress.
-Do not treat the initial passes as qualification of the missing compatibility
-behavior, or relabel them as results for a later source revision.
+The page-size correction is saved at `df6ae4a6771300911921699dc05f75292f6f0375`,
+tree `3d845e91e72de7fddfac4e56bb72c7adedc4db4d`. The new regression fails
+against the preceding driver and passes after correction; the
+[before/after logs](page-size-review/regression/) retain that distinction.
+The initial results above remain bound to their original source.
+
+## Final clean local qualification
+
+The [source audit](final-df6ae4a6/source-audit.json) and
+[complete receipt](final-df6ae4a6/receipt.json) bind the following results to
+clean `df6ae4a6`. The [raw evidence archive](final-df6ae4a6/raw-evidence.zip)
+contains all 685 retained command, source-inventory, image and execution files.
+Its SHA-256 is `82567627e1bf3809c72d3ccac09183c4a2b4aac89ce415044ef8492792afcdf2`.
+
+| Gate | Final observed result |
+| --- | --- |
+| ARM image/publication methods | 23 passed |
+| Dependency-inventory methods | 25 passed |
+| Existing i386 image/publication methods | 18 passed |
+| ARM isolated integration | Both methods passed; 201 commands, including three intended failures and successful recovery |
+| Compiler execution | 46 LLVM fixtures and 46 GNU references passed the unchanged expected-output oracles and successful exit checks |
+| Selected consumers and examples | Two maintained console methods passed; six examples built and validated |
+| Independent load-page geometry | All 98 images (six LLVM examples, 46 LLVM fixtures, 46 GNU fixtures) satisfy 4/16/64 KiB congruence and separate mappings |
+| Frozen-source bindings | All 700 copied files match the Git tree in each of two cohorts: 1,400 bindings |
+
+The original frontend/backend/linker/runtime and fixture expectations are
+unchanged. No GNU refusal witness is invoked in default production. The
+source tree remains clean; actual LLVM/provider hashes and source inventories
+are retained. The final correction is ARM-specific; the earlier full i386
+integration replay is not relabeled as a later-source run. Current hosted
+qualification includes its own i386 preservation gate.
 
 ## Remaining gates and limits
 
-Actual current-head hosted jobs, code review and the prospective merge tree
-remain required before integration. Skipped/queued jobs are not passed gates.
+The [final code review](final-review.md) records no outstanding concrete defect
+on exact candidate `df6ae4a6`. The [dated hosted snapshot](hosted-df6ae4a6-pending.json)
+records 12 created actual jobs still queued and seven dependent jobs not yet
+created, out of 19 required gates. Actual current-head completion and the
+prospective merge tree remain required before integration. Skipped/queued
+jobs are not passed gates.
 Full L05-TH browser/worker packaging, other host environments, D03
 source/notice attribution and installed host-tool runtime closure remain open.
 Package-wide policy satisfaction remains false. Physical-device or actual

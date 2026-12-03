@@ -3,20 +3,31 @@
 ## Native Linux ARM/Thumb-2 LLVM continuation — 3 December 2026
 
 The [starting reconciliation](reports/lxthumb2-llvm-20261203/remote-start.json)
-accounts for all 133 remote heads. PR #55 is integrated at `6c50cbb7` on
-main/master. Evidence-only PR #56 remains separate until its three current
-routine checks finish. Earlier experimental branches and checkpoints remain
-preserved; none supplies an unintegrated ARM provider implementation.
+accounts for all 133 then-existing remote heads. PR #55 is integrated at
+`6c50cbb7` on main/master. Evidence-only PR #56 retains its independent
+routine gates. Historical experiments and saved previews remain preserved.
 
-The next bounded L05-TH prerequisite is a checked LLVM assembler/linker
-provider for the existing native `lxthumb2` target, with an explicit GNU
-reference selection. Preserve the A32 entry and Thumb-2 Linux syscall runtime,
-the 46 unchanged native fixture expectations, and the normal eight-target
-aggregate. Implementation and qualification proceed on
-`work/lxthumb2-llvm-20261203`; the
-[continuation report](reports/lxthumb2-llvm-20261203/README.md) records actual
-source identities, results and remaining gates. Full browser packaging,
-installed host-tool runtime closure and D03 attribution remain open.
+[PR #57](https://github.com/CrispStrobe/cowgol/pull/57) supplies the bounded
+native L05-TH prerequisite: checked LLVM assembly/linking for `lxthumb2`,
+with explicit GNU reference selection. Checkpoints `50507094`, `6ed38fef`
+and final `df6ae4a6` are saved remotely. The final tree `3d845e91` preserves
+the A32 entry, Thumb-2 Linux syscall runtime and normal eight-target aggregate.
+Independent review reproduced a larger-page layout regression before the
+64 KiB correction; its original counterexample and failing regression remain
+in the [continuation report](reports/lxthumb2-llvm-20261203/README.md).
+
+Clean `df6ae4a6` passes 66 focused methods and both isolated ARM methods:
+201 commands, 46 LLVM fixture executions, 46 GNU reference executions,
+two maintained selected-consumer methods and six validated example images.
+All 98 images pass independent 4/16/64 KiB mapping checks, and all 1,400
+copied source-file bindings match the frozen Git tree. Actual execution is
+QEMU on a 4 KiB host; larger-page kernel execution is not claimed.
+
+Current-head hosted jobs, final review and the prospective merge tree remain
+integration gates. The separate evidence branch preserves exact sources,
+raw receipts and earlier results without moving the implementation producer.
+Full L05-TH browser packaging, installed host-tool runtime closure and D03
+attribution remain open; package-wide policy satisfaction remains false.
 
 ## Native Linux i386 LLVM continuation — 3 December 2026
 

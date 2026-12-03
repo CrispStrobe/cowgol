@@ -25,6 +25,9 @@ import tempfile
 MAX_IMAGE_BYTES = 64 * 1024 * 1024
 MAX_DIAGNOSTIC_BYTES = 64 * 1024
 TOOL_TIMEOUT = 60
+# AArch32 compatibility programs can run under 4, 16 or 64 KiB Linux kernels.
+# Keep the largest supported page size even on a 4 KiB build/test host.
+MAX_LOAD_PAGE_SIZE = 65536
 PT_LOAD, PT_DYNAMIC, PT_INTERP, PT_TLS = 1, 2, 3, 7
 PT_GNU_STACK = 0x6474E551
 SHT_SYMTAB, SHT_STRTAB, SHT_NOBITS = 2, 3, 8
@@ -98,6 +101,7 @@ def describe(config=None):
     config = config or configuration()
     return {"schemaVersion": 1, "profile": "llvm-static-linux-armv7",
             "target": "armv7-unknown-linux-gnueabi", "cpu": "cortex-a15", "floatAbi": "soft",
+            "maximumLoadPageSize": MAX_LOAD_PAGE_SIZE,
             "compilerVersion": config["compilerVersion"],
             "linkerVersion": config["linkerVersion"],
             "providerInputs": [dict(role=role, **file_identity(config[key]))
@@ -148,16 +152,17 @@ def validate_image(image):
             continue
         if not memsz or filesz > memsz or offset + filesz > len(image):
             raise ValueError("invalid ELF load segment file/memory extent")
-        if address < 0x1000 or address + memsz > 0x100000000:
+        if address < MAX_LOAD_PAGE_SIZE or address + memsz > 0x100000000:
             raise ValueError("ELF load segment exceeds the ARM address space")
         if pflags & ~7 or not pflags & 4 or pflags & 3 == 3:
             raise ValueError("ELF load segments must be readable and never writable-executable")
         if align not in (0, 1) and (align & (align - 1) or address % align != offset % align):
             raise ValueError("invalid ELF load segment alignment")
-        # Linux maps load segments at page granularity; an otherwise valid
-        # p_align=1 must not hide an inconsistent file/virtual page offset.
-        if address % 4096 != offset % 4096:
-            raise ValueError("ELF load segment has mismatched Linux page offsets")
+        # Linux maps load segments at its kernel page granularity. Requiring
+        # congruence at 64 KiB also covers 4/16 KiB, independently of p_align
+        # or the page size on the build/test host.
+        if address % MAX_LOAD_PAGE_SIZE != offset % MAX_LOAD_PAGE_SIZE:
+            raise ValueError("ELF load segment has mismatched Linux 64 KiB page offsets")
         loads.append({"offset": offset, "address": address, "fileBytes": filesz,
                       "memoryBytes": memsz, "flags": pflags, "alignment": align})
     if not loads or len(stacks) != 1:
@@ -168,9 +173,10 @@ def validate_image(image):
             raise ValueError("ELF load segment memory ranges overlap")
         # A later load can remap a live page from a different file page even
         # when both segments have identical permissions and disjoint byte
-        # ranges. The bounded LLD producer gives each load distinct pages.
-        if (first["address"] + first["memoryBytes"] + 4095) // 4096 > second["address"] // 4096:
-            raise ValueError("ELF load segments share a page")
+        # ranges. Separate 64 KiB pages also keep loads separate at 4/16 KiB.
+        if ((first["address"] + first["memoryBytes"] + MAX_LOAD_PAGE_SIZE - 1) //
+                MAX_LOAD_PAGE_SIZE > second["address"] // MAX_LOAD_PAGE_SIZE):
+            raise ValueError("ELF load segments share a page at 64 KiB")
     if not any(segment["flags"] & 1 and segment["address"] <= entry <
                segment["address"] + segment["fileBytes"] for segment in loads):
         raise ValueError("ELF entry is not in file-backed executable memory")
@@ -279,6 +285,7 @@ def validate_image(image):
         raise ValueError("ELF entry instruction crosses an ARM mapping boundary")
     return {"schemaVersion": 1, "format": "elf32-armv7-static", "entryAddress": entry,
             "entryInstructionSet": "A32", "armEabiVersion": 5, "floatAbi": "soft",
+            "maximumLoadPageSize": MAX_LOAD_PAGE_SIZE,
             "fileBytes": len(image), "loadSegments": loads,
             "bssBytes": sum(segment["memoryBytes"] - segment["fileBytes"] for segment in loads),
             "nonExecutableStack": True, "undefinedSymbols": 0}
@@ -313,7 +320,7 @@ def build_image(source, output, config=None):
             raise ValueError("invalid LLVM assembler output")
         run_tool([config["linker"], "-m", "armelf_linux_eabi", "-static", "--no-dynamic-linker",
                   "--no-undefined", "--fatal-warnings", "--build-id=none", "-z", "noexecstack",
-                  "-z", "max-page-size=4096", "--entry=_start", obj, "-o", image])
+                  "-z", f"max-page-size={MAX_LOAD_PAGE_SIZE}", "--entry=_start", obj, "-o", image])
         if image.is_symlink() or not image.is_file() or image.stat().st_size > MAX_IMAGE_BYTES:
             raise ValueError("invalid LLVM linker output")
         result = validate_image(image.read_bytes())

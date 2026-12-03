@@ -1,0 +1,68 @@
+{
+  "observedAt": "2026-12-03T06:04:04.732281+00:00",
+  "sourceCommit": "df6ae4a6771300911921699dc05f75292f6f0375",
+  "sourceTree": "3d845e91e72de7fddfac4e56bb72c7adedc4db4d",
+  "sourceDirty": false,
+  "focused": [
+    {
+      "file": "focused.log",
+      "methods": 23,
+      "passed": true,
+      "sha256": "20c9196597fb2a44323f4ceb8be937b935c2fb43c6314a024473eb9957540087"
+    },
+    {
+      "file": "inventory-tests.log",
+      "methods": 25,
+      "passed": true,
+      "sha256": "ed27f29f0407e7f7682d46edc61477596a7853bc114a7d227e7fc7b1df093bac"
+    },
+    {
+      "file": "i386-focused.log",
+      "methods": 18,
+      "passed": true,
+      "sha256": "2b898730e4c975921e9dfaa248a8fa6835496f7340ba0e64eb18d217fc228126"
+    }
+  ],
+  "focusedMethods": 66,
+  "cohorts": [
+    {
+      "case": "isolated_default_target_fixtures_and_provider_recovery",
+      "passed": true,
+      "filesMatchFrozenGitTree": 700,
+      "commands": 197,
+      "intendedFailures": 3,
+      "fixtureExecutions": 46,
+      "referenceExecutions": 46,
+      "selectedConsumerMethods": 2
+    },
+    {
+      "case": "unrelated_profiles_do_not_require_lxthumb2_providers",
+      "passed": true,
+      "filesMatchFrozenGitTree": 700,
+      "commands": 4,
+      "intendedFailures": 0,
+      "fixtureExecutions": 0,
+      "referenceExecutions": 0,
+      "selectedConsumerMethods": 0
+    }
+  ],
+  "pageGeometry": {
+    "independentlyCheckedLoadPageSizes": [
+      4096,
+      16384,
+      65536
+    ],
+    "loadPageCheckedImages": {
+      "llvmExamples": 6,
+      "llvmFixtures": 46,
+      "gnuFixtures": 46
+    },
+    "largerPageKernelExecutionQualified": false
+  },
+  "archive": "raw-evidence.zip",
+  "archiveFiles": 685,
+  "archiveSha256": "82567627e1bf3809c72d3ccac09183c4a2b4aac89ce415044ef8492792afcdf2",
+  "archiveBytes": 952549,
+  "receiptSha256": "933c312af15f4b0184f87e25209bfaa762424a53833a8c3846e99efbeb662e3a",
+  "scope": "Actual Linux x86_64 local qualification with QEMU ARM on a 4 KiB-page host. 4/16/64 KiB geometry is structural proof, not actual large-page kernel execution. Hosted gates and full L05-TH packaging remain separate."
+}
