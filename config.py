@@ -1,7 +1,7 @@
 import os
 import shlex
 import shutil
-from native_targets import NATIVE_TARGETS
+from native_targets import NATIVE_TARGETS, DEFAULT_LX386_PROVIDER, LX386_PROVIDERS
 
 build_profile = os.environ.get("COWGOL_BUILD_PROFILE", "full")
 if build_profile not in ("core", "selected", "production", "cpm-package", "full"):
@@ -21,6 +21,17 @@ PRODUCTION_TARGETS = frozenset(("ncgen", "nncgen", "ncpm", "ncpmz", "unixv7",
                                 "bk10dx", "fuzix6303", "msdos"))
 selected_targets = set(os.environ.get("COWGOL_BUILD_TARGETS", "").split()) if selected_build else set()
 checked_targets = set(os.environ.get("COWGOL_CHECK_TARGETS", "").split()) if selected_build else set()
+lx386_provider = os.environ.get("COWGOL_LX386_PROVIDER", DEFAULT_LX386_PROVIDER)
+if lx386_provider not in LX386_PROVIDERS:
+    raise ValueError("COWGOL_LX386_PROVIDER must be llvm or gnu")
+
+
+def lx386_commands():
+    if lx386_provider == "llvm":
+        # These selectors name literal executable files, including spaces.
+        return (os.environ.get("COWGOL_LX386_CLANG", "clang"),
+                os.environ.get("COWGOL_LX386_LLD", "ld.lld"))
+    return LX386_PROVIDERS["gnu"]["commands"]
 
 
 def include_toolchain(name, available=True):
@@ -41,7 +52,7 @@ if selected_build:
         raise ValueError("checked targets must also be selected")
     for name in sorted(selected_targets):
         declaration = NATIVE_TARGETS[name]
-        groups = [declaration["assembler"]]
+        groups = [LX386_PROVIDERS[lx386_provider] if name == "lx386" else declaration["assembler"]]
         if name in checked_targets:
             if declaration["executor"] is None:
                 raise ValueError(f"check/{name} has no qualified reference executor; use target/{name} for build-only output")
@@ -58,6 +69,8 @@ if selected_build:
             # command named nasm on PATH.
             commands = [os.environ.get("NASM", "nasm") if command == "nasm" else command
                         for command in group["commands"]]
+            if name == "lx386" and group is LX386_PROVIDERS[lx386_provider]:
+                commands = list(lx386_commands())
             for variable, default in group.get("commandVariables", {}).items():
                 words = shlex.split(os.environ.get(variable, default))
                 if not words:
@@ -76,7 +89,7 @@ def enable_if(command):
 
 has_gccataritos = enable_if("m68k-atari-mint-as")
 has_nasm = enable_if(os.environ.get("NASM", "nasm"))
-has_gcc386 = enable_if("i686-linux-gnu-as")
+has_lx386_tools = all(enable_if(command) for command in lx386_commands())
 has_gcc68k = enable_if("m68k-linux-gnu-as")
 has_gccthumb2 = enable_if("arm-linux-gnueabihf-as")
 has_gccpowerpc = enable_if("powerpc-linux-gnu-as")
@@ -89,7 +102,7 @@ has_qemu68k = enable_if("qemu-m68k")
 has_ataritos = include_toolchain("ataritos", has_gccataritos)
 has_amigacpm = include_toolchain("amigacpm", has_gccataritos)
 has_msdos = include_toolchain("msdos", has_nasm)
-has_lx386 = include_toolchain("lx386", has_gcc386)
+has_lx386 = include_toolchain("lx386", has_lx386_tools)
 has_lxthumb2 = include_toolchain("lxthumb2", has_gccthumb2)
 has_lx68k = include_toolchain("lx68k", has_gcc68k)
 has_lxppc = include_toolchain("lxppc", has_gccpowerpc)

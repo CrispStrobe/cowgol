@@ -4,7 +4,9 @@
 Run after building the native frontend/backend/linker binaries and runtime COO
 files, for example with the repository's normal native build. Missing native
 tools or external cross assemblers/emulators are reported as explicit skips.
-The i386 binary can also be assembled and run directly on an x86 Linux host.
+The i386 binary uses the checked LLVM assembler/linker driver by default and
+can run directly on an x86 Linux host. Set COWGOL_LX386_PROVIDER=gnu for the
+explicit GNU assembler/linker comparison route.
 
     python3 tests/test_console_input.py -v
 
@@ -25,6 +27,7 @@ from pathlib import Path
 import platform
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -126,6 +129,22 @@ class ConsoleInputTests(unittest.TestCase):
 
     def executable(self, target, asm):
         binary = asm.with_suffix(".bin")
+        if target == "lx386":
+            provider = os.environ.get("COWGOL_LX386_PROVIDER", "llvm")
+            self.assertIn(provider, ("llvm", "gnu"),
+                          "COWGOL_LX386_PROVIDER must be llvm or gnu")
+            if provider == "llvm":
+                driver = ROOT / "scripts/link-lx386.py"
+                if not driver.is_file():
+                    self.missing_prerequisite("checked i386 LLVM image driver not available")
+                for variable, default in (("COWGOL_LX386_CLANG", "clang"),
+                                          ("COWGOL_LX386_LLD", "ld.lld")):
+                    selected = os.environ.get(variable, default)
+                    if not shutil.which(selected):
+                        self.missing_prerequisite(f"i386 LLVM provider {variable} not available: {selected!r}")
+                self.command([sys.executable, driver, asm, "-o", binary])
+                self.assertGreater(binary.stat().st_size, 0)
+                return binary
         if target in ("unixv7", "bk10dx", "fuzix6303"):
             arch = "6303" if target == "fuzix6303" else "pdp11"
             assembler = native_tool(f"cowasm-for-{arch}-with-ncgen")

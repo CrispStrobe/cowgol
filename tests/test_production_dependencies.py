@@ -70,6 +70,19 @@ class ProductionDependencyCoverageTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "native target msdos: implicit copyleft/unresolved provider djlink"):
             VERIFY.validate(ROOT, inventory)
 
+    def test_linux_i386_default_provider_and_components_are_bound(self):
+        for field, value in (("default", "gnu"), ("productionComponents", ["cowgol", "gnu-binutils"]),
+                             ("referenceComponents", ["qemu"])):
+            with self.subTest(field=field):
+                inventory = self.changed()
+                inventory["nativeProviderSelections"]["lx386"][field] = value
+                with self.assertRaisesRegex(ValueError, "Linux i386"):
+                    VERIFY.validate(ROOT, inventory)
+        inventory = self.changed()
+        inventory["coverage"]["nativeTargets"]["lx386"]["productionComponents"].append("gnu-binutils")
+        with self.assertRaisesRegex(ValueError, "Linux i386 default/reference component mapping"):
+            VERIFY.validate(ROOT, inventory)
+
     def test_stale_driver_or_profile_is_rejected(self):
         inventory = self.changed()
         inventory["coverage"]["buildTargets"]["cpmz80"]["selector"]["profile"] = "unreviewed-provider"

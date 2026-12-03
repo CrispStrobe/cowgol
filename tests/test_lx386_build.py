@@ -1,0 +1,383 @@
+#!/usr/bin/env python3
+"""Qualify the explicit Linux i386 target without GNU production providers.
+
+One isolated compiler cohort builds the six examples and runs the existing
+46 fixture oracles through qemu-i386. Discoverable GNU refusal witnesses
+prove that the default producer does not invoke them. Source/tool identities,
+commands, actual execution statuses and recovery evidence remain under
+.obj/lx386-build-test. QEMU and optional GNU comparisons are reference tools;
+this gate does not assert host-tool runtime or package-wide licence closure.
+SPDX-License-Identifier: BSD-2-Clause
+"""
+
+import ast
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import unittest
+
+from test_core_build import OPTIONAL
+
+
+ROOT = Path(__file__).resolve().parents[1]
+PROGRAMS = ("argv", "file", "filetester", "helloworld", "icando", "mandel")
+FORBIDDEN = ("i686-linux-gnu-as", "i686-linux-gnu-ld", "as", "ld", "ld.bfd",
+             "gcc", "g++", "cc", "c++", "ar", "make", "gmake", "gpp", "flex", "git")
+OMITTED = (*OPTIONAL, "Makefile", "build/ab.mk")
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def file_identity(path):
+    path = Path(path).resolve(strict=True)
+    return {"path": str(path), "size": path.stat().st_size, "sha256": digest(path)}
+
+
+def load_module(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+class Lx386BuildTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tools = {}
+        for name in ("clang", "ld.lld", "llvm-ar", "ninja", "lua", "qemu-i386", "timeout", "diff"):
+            variable = {"clang": "COWGOL_LX386_CLANG", "ld.lld": "COWGOL_LX386_LLD"}.get(name)
+            selected = os.environ.get(variable, name) if variable else name
+            path = shutil.which(selected)
+            if not path:
+                raise RuntimeError(f"lx386 integration gate requires {name}: {selected!r}")
+            cls.tools[name] = dict(file_identity(path), executable=os.path.abspath(path))
+        cls.reference_tools = {name: shutil.which(name)
+                               for name in ("i686-linux-gnu-as", "i686-linux-gnu-ld")}
+        required_reference = os.environ.get("COWGOL_REQUIRE_LX386_REFERENCE", "0")
+        if required_reference not in ("0", "1"):
+            raise RuntimeError("COWGOL_REQUIRE_LX386_REFERENCE must be 0 or 1")
+        cls.compare_reference = all(cls.reference_tools.values())
+        if required_reference == "1" and not cls.compare_reference:
+            raise RuntimeError("required lx386 GNU comparison needs i686-linux-gnu-as and i686-linux-gnu-ld")
+
+        metadata = load_module("lx386_test_metadata", ROOT / "scripts/repository_metadata.py")
+        snapshot = metadata.snapshot(ROOT)
+        from dulwich import porcelain
+        with metadata.open_repository(ROOT) as repository:
+            state = porcelain.status(repository, untracked_files="all", optional_locks=False)
+            tree = repository[repository.head()].tree.decode("ascii")
+        cls.paths = sorted(set(snapshot["trackedFiles"]) |
+                           {path.decode("utf-8") for path in state.untracked})
+        cls.work = ROOT / ".obj/lx386-build-test"
+        if cls.work.exists():
+            shutil.rmtree(cls.work)
+        cls.work.mkdir(parents=True)
+        cls.receipt = {"schemaVersion": 1, "sourceCommit": snapshot["commit"],
+                       "sourceTree": tree, "sourceDirty": snapshot["dirty"],
+                       "omittedInputs": list(OMITTED), "forbiddenCommands": list(FORBIDDEN),
+                       "tools": cls.tools, "referenceRequired": required_reference == "1",
+                       "referenceAvailable": cls.compare_reference,
+                       "referenceTools": {name: file_identity(path) for name, path in
+                                          cls.reference_tools.items() if path}, "checks": {}}
+        cls.addClassCleanup(cls.save_receipt)
+
+    @classmethod
+    def save_receipt(cls):
+        (cls.work / "receipt.json").write_text(json.dumps(cls.receipt, indent=2) + "\n")
+
+    def setUp(self):
+        self.case = self.work / self._testMethodName.removeprefix("test_")
+        self.source = self.case / "source"
+        self.source.mkdir(parents=True)
+        inventory = []
+        for name in self.paths:
+            if (not name or name.startswith(("reports/", ".github/", ".obj/", "bin/")) or
+                    any(name == part or name.startswith(part + "/") for part in OMITTED)):
+                continue
+            original, destination = ROOT / name, self.source / name
+            if not original.is_file():
+                continue
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(original, destination)
+            inventory.append({"path": name, "size": destination.stat().st_size,
+                              "sha256": digest(destination)})
+        inventory_path = self.case / "source-inputs.json"
+        inventory_path.write_text(json.dumps(inventory, indent=2) + "\n")
+        self.record = {"passed": False, "sourceInventory": "source-inputs.json",
+                       "sourceInventorySha256": digest(inventory_path),
+                       "sourceFileCount": len(inventory), "commands": []}
+        self.receipt["checks"][self.case.name] = self.record
+        self.environment = dict(os.environ)
+        for name in ("CC", "CXX", "AR", "HOSTCC", "HOSTCXX", "HOSTAR", "CFLAGS", "CXXFLAGS",
+                     "LDFLAGS", "HOSTCFLAGS", "HOSTCXXFLAGS", "HOSTLDFLAGS", "NINJAFLAGS", "OBJ",
+                     "COWGOL_BUILD_PROFILE", "COWGOL_BUILD_TARGETS", "COWGOL_CHECK_TARGETS",
+                     "COWGOL_INCLUDE_ZMAC_REFERENCE", "COWGOL_NG_PREPROCESSOR", "COWGOL_NEWGEN_LEXER",
+                     "COWGOL_LX386_PROVIDER", "COWGOL_LX386_CLANG", "COWGOL_LX386_LLD"):
+            self.environment.pop(name, None)
+        self.witnesses = self.case / "forbidden-tools"
+        self.witnesses.mkdir()
+        self.witness_log = self.case / "forbidden-invocations.jsonl"
+        for name in FORBIDDEN:
+            path = self.witnesses / name
+            path.write_text(f"#!{sys.executable}\nimport json,sys\n"
+                            f"with open({str(self.witness_log)!r}, 'a') as log:\n"
+                            "    log.write(json.dumps(sys.argv) + '\\n')\n"
+                            "sys.stderr.write('forbidden GNU production provider: ' + sys.argv[0] + '\\n')\n"
+                            "raise SystemExit(93)\n")
+            path.chmod(0o755)
+        self.environment["PATH"] = str(self.witnesses) + os.pathsep + self.environment["PATH"]
+        for name in FORBIDDEN:
+            self.assertEqual(shutil.which(name, path=self.environment["PATH"]), str(self.witnesses / name))
+        for name in OMITTED:
+            self.assertFalse((self.source / name).exists(), name)
+        self.save_receipt()
+
+    def command(self, label, command, *, failure=None, timeout=900):
+        args = [str(word) for word in command]
+        result = subprocess.run(args, cwd=self.source, env=self.environment,
+                                stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=timeout)
+        (self.case / (label + ".stdout")).write_bytes(result.stdout)
+        (self.case / (label + ".stderr")).write_bytes(result.stderr)
+        self.record["commands"].append({"label": label, "argv": args, "exitStatus": result.returncode,
+                                        "expectedFailure": failure is not None,
+                                        "stdoutSha256": hashlib.sha256(result.stdout).hexdigest(),
+                                        "stderrSha256": hashlib.sha256(result.stderr).hexdigest()})
+        self.save_receipt()
+        output = (result.stdout + result.stderr).decode(errors="replace")
+        if failure is None:
+            self.assertEqual(result.returncode, 0, output[-16000:])
+        else:
+            self.assertGreater(result.returncode, 0, "invalid build must fail with a positive status\n" + output[-16000:])
+            self.assertIn(failure, output)
+        self.assertFalse(self.witness_log.exists(), self.witness_log.read_text()
+                         if self.witness_log.exists() else "")
+        return result
+
+    def build(self, label, *goals, failure=None, generate=False):
+        command = [sys.executable, "scripts/build-native.py", "-j", "2"]
+        if generate:
+            command.append("--generate-only")
+        return self.command(label, command + list(goals), failure=failure)
+
+    def selected_wrappers(self):
+        directory = self.case / "selected tools with spaces"
+        directory.mkdir()
+        providers = {}
+        self.provider_log = self.case / "provider-invocations.jsonl"
+        for role, name in (("clang", "clang"), ("lld", "ld.lld")):
+            path = directory / ("selected " + role)
+            actual = self.tools[name]["executable"]
+            path.write_text(
+                f"#!{sys.executable}\nimport json,os,sys\nFAIL = 0\n"
+                "probe = '--version' in sys.argv[1:]\n"
+                f"with open({str(self.provider_log)!r}, 'a') as log:\n"
+                f"    log.write(json.dumps(dict(role={role!r}, argv=sys.argv, probe=probe, "
+                "failed=bool(FAIL and not probe))) + '\\n')\n"
+                "if FAIL and not probe:\n"
+                f"    sys.stderr.write('changed lx386 {role} provider invoked\\n')\n"
+                "    raise SystemExit(91)\n"
+                f"os.execv({actual!r}, [{actual!r}, *sys.argv[1:]])\n")
+            path.chmod(0o755)
+            providers[role] = path
+            # Selection is relative to the source root, while the actual
+            # image command runs in AB's nested sandbox. The direct driver
+            # must preserve the invoked filename while resolving that base.
+            self.environment["COWGOL_LX386_" + ("CLANG" if role == "clang" else "LLD")] = os.path.relpath(path, self.source)
+        self.record["selectedProviderWrappers"] = {role: file_identity(path) for role, path in providers.items()}
+        return providers
+
+    def qemu_wrapper(self):
+        self.execution_log = self.case / "qemu-executions.jsonl"
+        path = self.witnesses / "qemu-i386"
+        actual = self.tools["qemu-i386"]["executable"]
+        path.write_text(
+            f"#!{sys.executable}\nimport hashlib,json,os,subprocess,sys\nfrom pathlib import Path\n"
+            f"result = subprocess.run([{actual!r}, *sys.argv[1:]], capture_output=True)\n"
+            "record = dict(argv=sys.argv, cwd=os.getcwd(), exitStatus=result.returncode, "
+            "imageSha256=hashlib.sha256(Path(sys.argv[1]).read_bytes()).hexdigest(), "
+            "stdoutSha256=hashlib.sha256(result.stdout).hexdigest(), "
+            "stderrSha256=hashlib.sha256(result.stderr).hexdigest())\n"
+            f"with open({str(self.execution_log)!r}, 'a') as log:\n"
+            "    log.write(json.dumps(record) + '\\n')\n"
+            "sys.stdout.buffer.write(result.stdout)\nsys.stdout.buffer.flush()\n"
+            "sys.stderr.buffer.write(result.stderr)\nsys.stderr.buffer.flush()\n"
+            "if result.returncode < 0:\n    os.kill(os.getpid(), -result.returncode)\n"
+            "raise SystemExit(result.returncode)\n")
+        path.chmod(0o755)
+
+    def check_receipt(self, providers, label):
+        receipt_path = self.source / ".obj/host-toolchain.json"
+        receipt = json.loads(receipt_path.read_text())
+        self.assertIn("lx386", receipt)
+        for role, path in providers.items():
+            inputs = [row for row in receipt["buildToolInputs"] if row["role"] == "lx386-" + role]
+            self.assertEqual(len(inputs), 1, inputs)
+            self.assertEqual(inputs[0]["path"], str(path.resolve()))
+            self.assertEqual(inputs[0]["sha256"], digest(path))
+        shutil.copyfile(receipt_path, self.case / (label + ".json"))
+        return receipt_path.read_bytes()
+
+    def preserved(self, images):
+        for relative, expected in images.items():
+            self.assertEqual(digest(self.source / relative), expected, relative)
+
+    def test_isolated_default_target_fixtures_and_provider_recovery(self):
+        providers = self.selected_wrappers()
+        self.qemu_wrapper()
+        driver = load_module("isolated_lx386_image", self.source / "scripts/link-lx386.py")
+        self.build("default-target", "target/lx386")
+        graph = (self.source / ".obj/build.ninja").read_text()
+        (self.case / "default-target.ninja").write_text(graph)
+        self.assertIn("scripts/link-lx386.py", graph)
+        self.assertNotIn("i686-linux-gnu-as ", graph)
+        self.assertNotIn("i686-linux-gnu-ld ", graph)
+        self.assertNotIn("tests/_framework.coh", graph)
+        for path in OPTIONAL:
+            self.assertNotIn(path, graph, path)
+        images = {}
+        examples = {}
+        for name in PROGRAMS:
+            relative = f"bin/targets/lx386/{name}.exe"
+            image = self.source / relative
+            examples[name] = {"sha256": digest(image), "layout": driver.validate_image(image.read_bytes())}
+            images[relative] = digest(image)
+        initial_receipt = self.check_receipt(providers, "default-toolchain")
+        self.assertIn(b"ninja: no work to do.", self.build("default-target-unchanged", "target/lx386").stdout)
+
+        result = self.build("default-fixtures", "check/lx386")
+        shutil.copyfile(self.source / ".obj/build.ninja", self.case / "default-check.ninja")
+        self.assertEqual(result.stdout.count(b"] TEST tests/+tests/+tests-lx386/"), 46)
+        fixtures = None
+        for node in ast.parse((self.source / "tests/build.py").read_text()).body:
+            if isinstance(node, ast.Assign) and any(isinstance(target, ast.Name) and target.id == "TESTS"
+                                                   for target in node.targets):
+                fixtures = ast.literal_eval(node.value)
+        self.assertIsNotNone(fixtures)
+        self.assertEqual(len(fixtures), 46)
+        self.assertEqual(len(set(fixtures)), 46)
+        executions = [json.loads(line) for line in self.execution_log.read_text().splitlines()]
+        self.assertEqual(len(executions), 46)
+        reference = self.case / "reference"
+        reference.mkdir()
+        fixture_results = {}
+        for name in fixtures:
+            prefix = self.source / ".obj/tests/+tests/+tests-lx386" / name
+            image = prefix / "bin/tests-lx386" / name / "bin.elf"
+            output = prefix / "tests-lx386" / (name + ".bad")
+            assembly = self.source / ".obj/tests/+tests/+tests/+tests-lx386" / name \
+                / "bin/cowlink/tests-lx386" / name / "bin.s"
+            oracle = self.source / "tests" / (name + ".good")
+            matches = [row for row in executions if row["argv"][1].endswith(f"/tests-lx386/{name}/bin.elf")]
+            self.assertEqual(len(matches), 1, name)
+            execution = matches[0]
+            self.assertEqual(execution["exitStatus"], 0, name)
+            self.assertEqual(execution["imageSha256"], digest(image), name)
+            self.assertEqual(execution["stdoutSha256"], digest(output), name)
+            self.command("oracle-" + name, [self.tools["diff"]["executable"], "-u", "-w", output, oracle])
+            row = {"assemblySha256": digest(assembly), "imageSha256": digest(image),
+                   "outputSha256": digest(output), "oracleSha256": digest(oracle),
+                   "layout": driver.validate_image(image.read_bytes()), "execution": execution,
+                   "outputCheckedBy": "unchanged tests/*.good and existing native diff -u -w rule"}
+            images[image.relative_to(self.source).as_posix()] = digest(image)
+            if self.compare_reference:
+                obj, legacy_image = reference / (name + ".o"), reference / (name + ".elf")
+                self.command("reference-as-" + name,
+                             [self.reference_tools["i686-linux-gnu-as"], "-g", assembly, "-o", obj])
+                self.command("reference-ld-" + name,
+                             [self.reference_tools["i686-linux-gnu-ld"], "-g", obj, "-o", legacy_image])
+                legacy_output = self.command("reference-execute-" + name,
+                                             [self.tools["qemu-i386"]["executable"], legacy_image], timeout=10)
+                self.assertEqual(legacy_output.stdout, output.read_bytes(), name)
+                row["reference"] = {"imageSha256": digest(legacy_image),
+                                    "assemblySha256": digest(assembly), "exitStatus": legacy_output.returncode,
+                                    "stdoutSha256": hashlib.sha256(legacy_output.stdout).hexdigest(),
+                                    "executionEqual": True,
+                                    "wholeImageEqual": image.read_bytes() == legacy_image.read_bytes()}
+            fixture_results[name] = row
+        self.record.update(fixtureExecutions=46, fixtures=fixture_results, examples=examples,
+                           referenceExecutions=46 if self.compare_reference else 0,
+                           defaultGnuInvocations=0, providerSelectionWasImplicit=True)
+        self.save_receipt()
+
+        # A missing real runtime input must invalidate an incremental target
+        # request without replacing any published example or fixture image.
+        runtime = self.source / "rt/lx386/cowgol.cos"
+        held = self.case / "held-cowgol.cos"
+        runtime.rename(held)
+        try:
+            self.build("missing-runtime", "target/lx386", failure="cowgol.cos")
+            self.preserved(images)
+        finally:
+            held.rename(runtime)
+        self.build("restored-runtime", "target/lx386")
+        self.preserved(images)
+
+        for role, path in providers.items():
+            saved, stamp = path.read_bytes(), path.stat()
+            changed = saved.replace(b"FAIL = 0", b"FAIL = 1", 1)
+            self.assertNotEqual(changed, saved)
+            self.assertEqual(len(changed), len(saved))
+            try:
+                path.write_bytes(changed)
+                os.utime(path, ns=(stamp.st_atime_ns, stamp.st_mtime_ns))
+                self.build("replaced-" + role, "target/lx386", failure=f"changed lx386 {role} provider invoked")
+                self.assertNotEqual(self.check_receipt(providers, "replaced-" + role + "-toolchain"), initial_receipt)
+                self.preserved(images)
+            finally:
+                path.write_bytes(saved)
+                os.utime(path, ns=(stamp.st_atime_ns, stamp.st_mtime_ns))
+            self.build("recovered-" + role, "target/lx386")
+            self.preserved(images)
+            self.assertEqual(self.check_receipt(providers, "recovered-" + role + "-toolchain"), initial_receipt)
+            self.assertIn(b"ninja: no work to do.", self.build("unchanged-after-" + role, "target/lx386").stdout)
+        invocations = [json.loads(line) for line in self.provider_log.read_text().splitlines()]
+        for role in providers:
+            self.assertTrue(any(row["role"] == role and row["failed"] and not row["probe"]
+                                for row in invocations), role + " replacement never reached an actual image command")
+        self.environment["COWGOL_LX386_PROVIDER"] = "gnu"
+        self.build("explicit-gnu-graph", "target/lx386", generate=True)
+        reference_graph = (self.source / ".obj/build.ninja").read_text()
+        self.assertIn("i686-linux-gnu-as ", reference_graph)
+        self.assertIn("i686-linux-gnu-ld ", reference_graph)
+        self.assertNotIn("scripts/link-lx386.py", reference_graph)
+        self.preserved(images)
+        for item in json.loads((self.case / "source-inputs.json").read_text()):
+            self.assertEqual(digest(self.source / item["path"]), item["sha256"], item["path"])
+        for item in self.tools.values():
+            self.assertEqual(digest(Path(item["path"])), item["sha256"], item["path"])
+        self.record.update(passed=True, imageSha256=images, missingRuntimePreservesImages=True,
+                           sameSizeTimestampProviderMutations=2, providerPathsContainSpaces=True,
+                           relativeProviderPaths=True,
+                           explicitGnuGraphRetained=True, recovery=True,
+                           sourceInventoryVerifiedUnchanged=True, installedToolsVerifiedUnchanged=True)
+
+    def test_unrelated_profiles_do_not_require_lx386_providers(self):
+        self.environment["COWGOL_LX386_CLANG"] = str(self.case / "missing i386 clang")
+        self.environment["COWGOL_LX386_LLD"] = str(self.case / "missing i386 lld")
+        # Graph generation needs no assembler invocation; a discoverable
+        # NASM witness keeps this selection-only check independent of NASM.
+        self.environment["NASM"] = str(self.witnesses / "as")
+        for label, goal in (("core", "core"), ("package", "cpm-package-inputs"),
+                            ("cpm", "target/ncpm"), ("aggregate", "all")):
+            self.build(label + "-without-i386-tools", goal, generate=True)
+            receipt = json.loads((self.source / ".obj/host-toolchain.json").read_text())
+            self.assertNotIn("lx386", receipt)
+            self.assertFalse(any(row["role"].startswith("lx386-") for row in receipt["buildToolInputs"]))
+            graph = (self.source / ".obj/build.ninja").read_text()
+            self.assertNotIn("scripts/link-lx386.py", graph)
+            self.assertNotIn("i686-linux-gnu-as ", graph)
+            self.assertNotIn("i686-linux-gnu-ld ", graph)
+            self.assertFalse((self.source / "bin").exists(), "generate-only executed build commands")
+        self.record.update(passed=True, generatedProfiles=4, unavailableProvidersNotRequired=True,
+                           aggregateDoesNotActivateLx386=True)
+
+
+if __name__ == "__main__":
+    unittest.main()

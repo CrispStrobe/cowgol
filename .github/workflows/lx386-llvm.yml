@@ -1,0 +1,99 @@
+name: Linux i386 LLVM provider
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - '.github/workflows/lx386-llvm.yml'
+      - 'build.py'
+      - 'config.py'
+      - 'native_targets.py'
+      - 'bootstrap/**'
+      - 'build/**'
+      - 'src/**'
+      - 'rt/**'
+      - 'include/**'
+      - 'tools/newgen/**'
+      - 'third_party/lemon/**'
+      - 'examples/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'doc/production-dependencies.json'
+  pull_request:
+    paths:
+      - '.github/workflows/lx386-llvm.yml'
+      - 'build.py'
+      - 'config.py'
+      - 'native_targets.py'
+      - 'bootstrap/**'
+      - 'build/**'
+      - 'src/**'
+      - 'rt/**'
+      - 'include/**'
+      - 'tools/newgen/**'
+      - 'third_party/lemon/**'
+      - 'examples/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'doc/production-dependencies.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux-i386:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: ./.github/actions/build-metadata
+      - name: Install LLVM production tools and explicit execution/comparison references
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang lld llvm libclang-rt-dev musl-dev ninja-build lua5.4 nasm qemu-user binutils-i686-linux-gnu
+      - name: Check static image validation and publication
+        env:
+          COWGOL_REQUIRE_LX386: '1'
+        run: |
+          python3 scripts/link-lx386.py --describe
+          python3 tests/test_lx386_image.py -v
+          python3 scripts/verify-production-dependencies.py
+          python3 tests/test_production_dependencies.py -v
+      - name: Qualify compiler fixtures, provider replacement and source isolation
+        env:
+          COWGOL_REQUIRE_LX386_REFERENCE: '1'
+        run: python3 tests/test_lx386_build.py -v
+      - name: Check the maintained input and signed-division consumers
+        env:
+          COWGOL_REQUIRE_NATIVE_TESTS: '1'
+        run: |
+          python3 scripts/build-native.py -j2 target/lx386
+          python3 -m unittest discover -s tests -p test_console_input.py -k lx386 -v
+          python3 -m unittest discover -s tests -p test_x86_division.py -k i386_divmods32 -v
+      - name: Preserve source-bound image and execution evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lx386-llvm-linux-evidence
+          path: |
+            .obj/lx386-build-test/receipt.json
+            .obj/lx386-build-test/*/source-inputs.json
+            .obj/lx386-build-test/*/*.stdout
+            .obj/lx386-build-test/*/*.stderr
+            .obj/lx386-build-test/*/*.jsonl
+            .obj/lx386-build-test/*/reference/
+            .obj/lx386-build-test/*/source/.obj/host-toolchain.json
+            .obj/lx386-build-test/*/source/.obj/tests/**/*.elf
+            .obj/lx386-build-test/*/source/.obj/tests/**/*.s
+            .obj/lx386-build-test/*/source/.obj/tests/**/*.bad
+            .obj/lx386-build-test/*/source/bin/targets/lx386/
+          include-hidden-files: true
+          if-no-files-found: error
