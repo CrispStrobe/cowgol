@@ -1,0 +1,106 @@
+{
+  "sourceHead": "928a6aa5c0268895cbd9d91d886852db5acff850",
+  "sourceCheckout": "7ea6af05344dd691c2627f88d1cd4f61faf67b67",
+  "sourceTree": "19f1bbffa824b3afbba0f71ad2cbd14bf23d8ea5",
+  "workflowRunId": 47120264644,
+  "complete": false,
+  "hosts": [
+    {
+      "platform": "macos-15-intel",
+      "jobId": 144302097019,
+      "log": {
+        "file": "144302097019.log",
+        "bytes": 130301,
+        "sha256": "229fc4c5fea2dc779ee3b816f18c7a18cdd30dbfc77b4ce17ddc3c3502bee744",
+        "expectedCheckoutPresent": true,
+        "executedCgenMethods": {
+          "test_bootstrap_stages_reject_truncated_outputs_and_recover": "2026-12-03T14:04:13.9852300Z test_bootstrap_stages_reject_truncated_outputs_and_recover (__main__.CgenFileRuntimeTests.test_bootstrap_stages_reject_truncated_outputs_and_recover) ... ok",
+          "test_real_short_file_write_and_fresh_recovery": "2026-12-03T14:04:15.2247060Z test_real_short_file_write_and_fresh_recovery (__main__.CgenFileRuntimeTests.test_real_short_file_write_and_fresh_recovery) ... ok",
+          "test_write_and_close_fault_contracts": "2026-12-03T14:04:15.9701510Z test_write_and_close_fault_contracts (__main__.CgenFileRuntimeTests.test_write_and_close_fault_contracts) ... ok"
+        },
+        "cgenSkips": 0
+      },
+      "fixedPoint": {
+        "sourceCommit": "7ea6af05344dd691c2627f88d1cd4f61faf67b67",
+        "allFourMatchCheckedInBootstrap": true,
+        "host": {
+          "system": "Darwin",
+          "architecture": "x86_64"
+        },
+        "tools": [
+          {
+            "tool": "cowfe",
+            "bytes": 759571,
+            "sha256": "cd779f195d6482864feda53502d91e08577201d0057b0253619e6eef9d6a94fc"
+          },
+          {
+            "tool": "cowbe",
+            "bytes": 466835,
+            "sha256": "95dd0589bfc1bc4bfc1c74faf3d77d30ef593e1e99557a07c065577b5433b8d1"
+          },
+          {
+            "tool": "cowlink",
+            "bytes": 168457,
+            "sha256": "da37750e146c460b64550ddeab2ac1bfdf7ae00964f0681ebeb494a829195fcb"
+          },
+          {
+            "tool": "cowwrap",
+            "bytes": 102636,
+            "sha256": "f322f4f869439de2e7ef2f89d45db483fea43be6cb8daa01c8593eb3378adb6d"
+          }
+        ]
+      },
+      "sameHostComparison": {
+        "sourceCommit": "7ea6af05344dd691c2627f88d1cd4f61faf67b67",
+        "comparedBuilds": 2,
+        "payloadFileCount": 26,
+        "sourceInputCount": 670,
+        "generatedInputCount": 20,
+        "runtimeObjectCount": 2
+      },
+      "host": {
+        "system": "Darwin",
+        "release": "24.6.0",
+        "architecture": "x86_64",
+        "tools": {
+          "cc": "Apple clang version 17.0.0 (clang-1700.0.13.5)",
+          "lua": "Lua 5.5.1  Copyright (C) 1994-2026 Lua.org, PUC-Rio",
+          "bison": "bison (GNU Bison) 3.8.2",
+          "flex": "flex 2.6.4",
+          "gpp": "GPP 2.28",
+          "ninja": "1.13.2",
+          "timeout": "timeout (GNU coreutils) 9.11",
+          "emcc": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.64 (a1fe3902bf73a3802eae0357d273d0e37ea79898)"
+        }
+      }
+    }
+  ],
+  "crossHostComparison": null,
+  "archives": [
+    {
+      "name": "original-source-receipts-macos-15-intel.zip",
+      "artifactId": 15728998332,
+      "bytes": 3381,
+      "sha256": "2589fd60d21109a9cbc66fb7422490d67e383a6c9c53c9ec88ed2934e2ceca23",
+      "publishedDigestVerified": true,
+      "members": [
+        {
+          "name": "bootstrap-fixed-point.json",
+          "bytes": 804,
+          "sha256": "75739e4e86514b38ce49717e60a72740e770dda3a759778a8f3320148a393410"
+        },
+        {
+          "name": "build-host.json",
+          "bytes": 514,
+          "sha256": "9fc48624b32be398e9724bf0bf4cf21af87089df8ddb30341cb7db0c4e281db9"
+        },
+        {
+          "name": "same-host-comparison.json",
+          "bytes": 7594,
+          "sha256": "e20c26ade4249ced71b46593acf64e28c25510170a18896d6d88aeabc692e9e8"
+        }
+      ]
+    }
+  ],
+  "limits": "Receipt and full-log audit; complete compiler package archives were not downloaded or independently reconstructed."
+}

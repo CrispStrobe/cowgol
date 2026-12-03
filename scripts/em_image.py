@@ -186,6 +186,14 @@ def _cpm(image):
     return {"format": "ack-cpm", "fileBytes": len(image)}
 
 
+def _pc86(image):
+    # ACK's pc86 platform writes a boot floppy image: a boot sector with the
+    # PC signature, then the program the boot sector loads into one segment.
+    _require(512 < len(image) <= 512 + 0x10000, "pc86 image has no program or exceeds one segment")
+    _require(image[510:512] == b"\x55\xaa", "pc86 image lacks the boot-sector signature")
+    return {"format": "ack-pc86", "fileBytes": len(image)}
+
+
 def validate_image(path, target):
     """Read and validate a regular staged file, returning format metadata.
 
@@ -193,7 +201,7 @@ def validate_image(path, target):
     File size is bounded before reading; symlink/hardlink aliases and special
     files cannot be published as compiler-produced images.
     """
-    if target not in ("em44", "linux386", "em22", "cpm"):
+    if target not in ("em44", "linux386", "em22", "cpm", "pc86"):
         raise ImageError("unsupported ACK image target: %r" % target)
     path = Path(path)
     try:
@@ -214,4 +222,4 @@ def validate_image(path, target):
     except OSError as error:
         raise ImageError("cannot read ACK output: %s" % error) from error
     return {"em44": _em44, "linux386": _linux386,
-            "em22": lambda data: _em(data, 2), "cpm": _cpm}[target](image)
+            "em22": lambda data: _em(data, 2), "cpm": _cpm, "pc86": _pc86}[target](image)

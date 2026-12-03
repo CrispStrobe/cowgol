@@ -1,0 +1,24 @@
+{
+  "workflow": "C/C++ CI",
+  "workflow_file": ".github/workflows/ccpp.yml",
+  "job": "build-linux",
+  "name": "build-linux",
+  "matrix": {},
+  "needs": null,
+  "run_id": 47120264594,
+  "job_id": 144302269128,
+  "status": "completed",
+  "conclusion": "success",
+  "log": {
+    "path": "logs/144302269128.log",
+    "bytes": 1099641,
+    "sha256": "d48bf12e0e5b5b9530b4bed40449e84bf65484206f89e491c253bab50d18b517",
+    "checkout_matches": true,
+    "checkout_head_lines": [
+      [
+        "7ea6af0",
+        "Merge 928a6aa5c0268895cbd9d91d886852db5acff850 into 4737f60d9bdb94f4f327dc59a61d391e324a98e4"
+      ]
+    ]
+  }
+}

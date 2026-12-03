@@ -1,0 +1,33 @@
+{
+  "review": "Cgen buffered-close semantic and CI review",
+  "source_commit": "c0f6bffde286d50c13a7128b411a0fcaa419dd21",
+  "independent_command": "HOSTCC=cc python3 tests/test_cgen_file_runtime.py -v",
+  "provider": "cc (Debian 14.2.0-19) 14.2.0",
+  "result": {
+    "methods": 3,
+    "executions": 18,
+    "errors": 0,
+    "skips": 0,
+    "seconds": 5.54
+  },
+  "initial_normal_provider_attempt": {
+    "methods": 0,
+    "errors": 1,
+    "reason": "This reviewer shell has no configured Clang; host-cc rejected the missing selected provider. No fallback occurred."
+  },
+  "review_findings": [],
+  "files": {
+    "rt/cgen/file.coh": "55689bf93f0aa6f7c4efc6fac1943cc4aa230733384d4cdce161d9ace11b9d7e",
+    "bootstrap/cowfe-cgen.bootstrap.c": "cd779f195d6482864feda53502d91e08577201d0057b0253619e6eef9d6a94fc",
+    "bootstrap/cowbe-cgen.bootstrap.c": "95dd0589bfc1bc4bfc1c74faf3d77d30ef593e1e99557a07c065577b5433b8d1",
+    "bootstrap/cowlink-cgen.bootstrap.c": "da37750e146c460b64550ddeab2ac1bfdf7ae00964f0681ebeb494a829195fcb",
+    "bootstrap/cowwrap.bootstrap.c": "f322f4f869439de2e7ef2f89d45db483fea43be6cb8daa01c8593eb3378adb6d",
+    "tests/test_cgen_file_runtime.py": "708024da0a7ce190b6c6ad3f062964ee85fc63d2d9c064ffc5f51d97445d2732",
+    "tests/cgen/file-faults.cow": "ce0e99504e74d40e6324dd83609ea514bc57d0851a2ae41870906d3f90150771",
+    "tests/cgen/file-faults.c": "4748a3017f2babd1b6d7b3445164accd90072b531cddbf9d3409493ffd1b5c34",
+    "tests/cgen/file-faults.h": "0c2347a9e8ae8b0b7d9bd28173d661c6ba18e1a915bc43bd6483eacab56b1031",
+    ".github/workflows/brickwright.yml": "1a4c08e96214a7f0c0b412b23f3b3ef629840cccf414ec3e308dc2c0fcd8ce54",
+    ".github/workflows/permissive-native.yml": "38373612e846ad84136afc2c0c4dc39fa88d26613b52fecb06bad433388f4897",
+    ".github/workflows/source-reproducibility.yml": "a5296937c36dae19b9fbffaacfdf0c491849ab6d82e5a903fb5696334b7c68fa"
+  }
+}

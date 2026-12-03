@@ -1,0 +1,116 @@
+# Actual Cgen runtime calls checked against independent host service doubles.
+include "cowgol.coh";
+include "file.coh";
+
+sub Begin(mode: uint32, length: uint32) is
+	@asm "cgen_file_begin(", mode, ", ", length, ");";
+end sub;
+
+sub Calls(writes: uint32, closes: uint32): (ok: uint32) is
+	@asm ok, " = cgen_file_calls(", writes, ", ", closes, ");";
+end sub;
+
+sub CloseError(): (error: uint8) is
+	@asm error, " = cgen_file_close_error();";
+end sub;
+
+sub Fail(code: uint32) is
+	@asm "exit(", code, ");";
+end sub;
+
+sub Prepare(f: [FCB], mode: uint32, length: uint32) is
+	Begin(mode, length);
+	_fcb_init(f);
+	f.fd := 197;
+	f.pos := 19;
+	FCBPutChar(f, 0);
+	FCBPutChar(f, 127);
+	FCBPutChar(f, 128);
+	FCBPutChar(f, 255);
+	if length == 0 then FCBSeek(f, 19); end if;
+end sub;
+
+sub Retained(f: [FCB]) is
+	if (f.pos != 19) or (f.index != 4) then Fail(11); end if;
+	if (f.flags & FCB_FLAG_WRITE) == 0 then Fail(12); end if;
+	if (f.buffer[0] != 0) or (f.buffer[1] != 127) or
+		(f.buffer[2] != 128) or (f.buffer[3] != 255) then Fail(13); end if;
+end sub;
+
+sub CheckFlush(mode: uint32, length: uint32, expected_error: uint8) is
+	var f: FCB;
+	Prepare(&f, mode, length);
+	FCBFlush(&f);
+	if FCBError(&f) != expected_error then Fail(14); end if;
+	if expected_error != 0 then
+		Retained(&f);
+	else
+		if f.pos != 19 + length then Fail(15); end if;
+		if (f.index != 0) or (f.flags != 0) then Fail(16); end if;
+	end if;
+	if Calls(1, 0) != 1 then Fail(17); end if;
+end sub;
+
+sub CheckClose(mode: uint32, length: uint32, expected_error: uint8,
+		expected_write_error: uint8) is
+	var f: FCB;
+	Prepare(&f, mode, length);
+	if FCBClose(&f) != expected_error then Fail(21); end if;
+	if FCBError(&f) != expected_write_error then Fail(22); end if;
+	if expected_write_error != 0 then
+		Retained(&f);
+	else
+		if f.pos != 19 + length then Fail(23); end if;
+		if (f.index != 0) or (f.flags != 0) then Fail(24); end if;
+	end if;
+	# Even when a write fails, the descriptor must close exactly once.
+	if Calls(1, 1) != 1 then Fail(25); end if;
+end sub;
+
+CheckFlush(0, 4, 0);
+CheckFlush(1, 4, 1);
+CheckFlush(2, 4, 1);
+CheckFlush(3, 4, 1);
+CheckFlush(4, 4, 1);
+CheckFlush(0, 0, 0);
+
+CheckClose(0, 4, 0, 0);
+CheckClose(1, 4, 1, 1);
+CheckClose(2, 4, 1, 1);
+CheckClose(3, 4, 1, 1);
+CheckClose(4, 4, 1, 1);
+CheckClose(0, 0, 0, 0);
+CheckClose(5, 4, CloseError(), 0);
+# An actual close errno takes precedence over the generic write-error result.
+CheckClose(6, 4, CloseError(), 1);
+
+# A failure observed by an earlier explicit flush remains visible at close.
+var f: FCB;
+Prepare(&f, 1, 4);
+FCBFlush(&f);
+if FCBClose(&f) == 0 then Fail(31); end if;
+Retained(&f);
+if Calls(2, 1) != 1 then Fail(32); end if;
+
+# A read-only descriptor with pending output rejects the write without calling
+# the service, but still releases the descriptor and keeps the failed buffer.
+Prepare(&f, 0, 4);
+f.readonly := 1;
+if FCBClose(&f) == 0 then Fail(41); end if;
+Retained(&f);
+if Calls(0, 1) != 1 then Fail(42); end if;
+
+# Preserve the existing read-error-only close contract: no write is pending.
+Begin(0, 4);
+_fcb_init(&f);
+f.fd := 197;
+f.pos := 19;
+f.index := 2;
+f.flags := FCB_FLAG_READ | FCB_FLAG_ERROR;
+if FCBClose(&f) != 0 then Fail(51); end if;
+if (f.pos != 21) or (f.index != 0) or (f.flags != 0) then Fail(52); end if;
+if Calls(0, 1) != 1 then Fail(53); end if;
+
+# Reinitializing the FCB recovers after failure.
+CheckClose(0, 4, 0, 0);
+print("cgen file faults passed\n");

@@ -7,7 +7,7 @@ Pipeline (doc/ack-em-backend.md, doc/ack-em22-backend.md), for model em44
   cowfe -> cowbe -> cowlink                        Cowgol source to readable EM (.e)
   ACK external-EM ingress (runtime c)              .e to an EM load image for ACK's
                                                   interpreter, or to a native target
-                                                  (em44: linux386; em22: cpm)
+                                                  (em44: linux386; em22: cpm, pc86)
 
 The Cowgol stages are the host (ncgen) compilers built by
 ``scripts/build-native.py`` (goals bin/cowfe-for-em-with-ncgen, ...). ACK is an
@@ -31,7 +31,7 @@ TARGETS = ("em44", "linux386")
 # model -> Cowgol architecture, runtime, module header, ACK targets
 MODELS = {
     "em44": ("em", RUNTIME, b" mes 2,4,4\n", TARGETS),
-    "em22": ("em22", ROOT / "rt/em22", b" mes 2,2,2\n", ("em22", "cpm")),
+    "em22": ("em22", ROOT / "rt/em22", b" mes 2,2,2\n", ("em22", "cpm", "pc86")),
 }
 ACK_INPUT_SUFFIXES = (".c", ".e", ".k", ".m", ".o", ".a")
 MAX_DIAGNOSTIC_BYTES = 64 * 1024

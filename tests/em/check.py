@@ -16,9 +16,11 @@ import importlib.util
 import json
 from pathlib import Path
 import re
+import select
 import subprocess
 import sys
 import tempfile
+import time
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
@@ -111,6 +113,34 @@ STATIC22 = {
 MODEL_CHECKS = {"em44": (STATIC, "em44", "linux386"), "em22": (STATIC22, "em22", "cpm")}
 # tests/em programs whose inline EM and C ABI belong to one model.
 MODEL_PROGRAMS = {"interop": "em44", "interop22": "em22"}
+# Programs a destination cannot run: pc86 is a bare boot image without files.
+TARGET_EXCLUSIONS = {"pc86": {"files"}}
+# pc86 boots from a floppy image and ends in a terminal loop (ACK
+# doc/EXTERNAL-EM.md): require the exact banner and halt marker, then stop.
+PC86_BANNER = re.compile(rb"\AACKBOOT\n\r\.*\n\rRunning\.\n\r")
+PC86_HALT = b"\n\rHalted.\n\r"
+
+
+def run_pc86(emulator, image, cwd, timeout=60):
+    """Return (program console bytes or None, raw output)."""
+    process = subprocess.Popen([str(emulator), str(image)], cwd=cwd, stdin=subprocess.DEVNULL,
+                               stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    output, deadline = b"", time.monotonic() + timeout
+    try:
+        while PC86_HALT not in output and time.monotonic() < deadline:
+            if select.select([process.stdout], [], [], 0.2)[0]:
+                chunk = process.stdout.read1(4096)
+                if not chunk:
+                    break
+                output += chunk
+    finally:
+        if process.poll() is None:
+            process.kill()
+        error = process.communicate()[1]
+    banner = PC86_BANNER.match(output)
+    if not banner or not output.endswith(PC86_HALT):
+        return None, output + error
+    return output[banner.end():-len(PC86_HALT)], output
 
 
 def static_checks(bindir, work, report, model="em44"):
@@ -139,6 +169,10 @@ def live_checks(args, work, report):
     targets = [(vm_target, [interpreter])]
     if args.runner:
         targets.append((native_target, [args.runner.resolve()]))
+    if args.pc86_runner:
+        if args.model != "em22":
+            raise SystemExit("--pc86-runner applies to the em22 model")
+        targets.append(("pc86", [args.pc86_runner.resolve()]))
     programs = [(name, ROOT / "tests") for name in suite()]
     programs += [(path.name[:-len(".test.cow")], HERE) for path in sorted(HERE.glob("*.test.cow"))]
     for name, _ in programs:
@@ -170,16 +204,27 @@ def live_checks(args, work, report):
             expected = good.read_bytes().replace(b"\r\n", b"\n")
             if target == "cpm":
                 expected = expected.replace(b"\n", b"\r\n")  # ACK's CP/M console
-            for optimize in (False, True) if target == native_target else (False,):
+            elif target == "pc86":
+                expected = expected.replace(b"\n", b"\n\r")  # pc86 BIOS console
+            if name in TARGET_EXCLUSIONS.get(target, ()):
+                report["skipped"].append({"name": name, "target": target})
+                continue
+            for optimize in (False, True) if target != vm_target else (False,):
                 key = target + ("-O" if optimize else "")
                 image = work / ("%s.%s" % (name, key))
                 try:
                     build_em.ack_build(args.ack, module, image, target, optimize, extra)
-                    result = subprocess.run([str(x) for x in runner + [image]], cwd=work,
-                                            capture_output=True, timeout=60, stdin=subprocess.DEVNULL)
-                    ok = result.returncode == 0 and result.stdout == expected
-                    detail = "" if ok else "exit %d\n%s" % (result.returncode, (
-                        result.stdout.decode(errors="replace") + result.stderr.decode(errors="replace"))[-600:])
+                    if target == "pc86":
+                        body, raw = run_pc86(runner[0], image, work)
+                        ok = body == expected
+                        detail = "" if ok else ("no banner/halt: " if body is None else "") + \
+                            raw.decode(errors="replace")[-600:]
+                    else:
+                        result = subprocess.run([str(x) for x in runner + [image]], cwd=work,
+                                                capture_output=True, timeout=60, stdin=subprocess.DEVNULL)
+                        ok = result.returncode == 0 and result.stdout == expected
+                        detail = "" if ok else "exit %d\n%s" % (result.returncode, (
+                            result.stdout.decode(errors="replace") + result.stderr.decode(errors="replace"))[-600:])
                 except (build_em.BuildError, subprocess.TimeoutExpired) as error:
                     ok, detail = False, str(error)[-800:]
                 entry["results"][key] = {"pass": ok, "detail": detail}
@@ -196,6 +241,8 @@ def main():
                         "(em44 and linux386, or em22 and cpm)")
     parser.add_argument("--runner", type=Path, help="native runner: qemu-i386 for em44, "
                         "a CP/M emulator such as ACK's plat/cpm/emu for em22")
+    parser.add_argument("--pc86-runner", type=Path, help="em22 only: ACK's plat/pc86/emu, which "
+                        "boots each program as an 8086 floppy image")
     parser.add_argument("--only", action="append", help="run only these suite programs")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()

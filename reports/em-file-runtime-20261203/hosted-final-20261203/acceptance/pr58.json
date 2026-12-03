@@ -1,0 +1,51 @@
+{
+  "head": "65d445ca23f9bff25fe38fae1e4d3024dc4b895b",
+  "checkout": "05c855f00fb7b4924e16b6e6fc9e610d46b2af1f",
+  "tree": "ca25be961c15ca63b1b62d068fec76b2e43f0800",
+  "actualPassedJobs": 3,
+  "observedAt": "2026-12-03 12:36:34 UTC",
+  "jobs": [
+    {
+      "jobId": 144229422410,
+      "name": "cgen-host",
+      "runId": 47099559352,
+      "source": [
+        "2026-12-03T11:57:04.6403511Z HEAD is now at 05c855f Merge 65d445ca23f9bff25fe38fae1e4d3024dc4b895b into b356c8738c4668f3df19d8996ea6aa765d4b7bd7"
+      ],
+      "exactExpectedCheckoutPresent": true,
+      "logFile": "pr58-job-144229422410.log",
+      "logBytes": 34879,
+      "logSha256": "d633cd12510103d825c508327f815feb3b0038e8cec96a5b501d863f7420c2b2"
+    },
+    {
+      "jobId": 144229419726,
+      "name": "build-linux",
+      "runId": 47099559304,
+      "source": [
+        "2026-12-03T12:08:50.9861097Z HEAD is now at 05c855f Merge 65d445ca23f9bff25fe38fae1e4d3024dc4b895b into b356c8738c4668f3df19d8996ea6aa765d4b7bd7"
+      ],
+      "exactExpectedCheckoutPresent": true,
+      "logFile": "pr58-job-144229419726.log",
+      "logBytes": 1093617,
+      "logSha256": "13ef796223657730c11cf5026fbe5273416b155f135ac305dca89c0520d26eab"
+    },
+    {
+      "jobId": 144229409603,
+      "name": "linux-native",
+      "runId": 47099555505,
+      "source": [
+        "2026-12-03T12:16:33.6760956Z HEAD is now at 05c855f Merge 65d445ca23f9bff25fe38fae1e4d3024dc4b895b into b356c8738c4668f3df19d8996ea6aa765d4b7bd7"
+      ],
+      "exactExpectedCheckoutPresent": true,
+      "logFile": "pr58-job-144229409603.log",
+      "logBytes": 64081,
+      "logSha256": "b2aa6053d150a7e57131f4f8093436638e1b8f7212cb94bc5ab7e0e047b0e342"
+    }
+  ],
+  "scope": "All three current routine jobs passed and their complete logs identify the exact tested checkout. Integration still requires qualified predecessors, retargeting to main, and unchanged prospective tree.",
+  "logArchive": {
+    "path": "/tmp/cowgol-f27-audit/pr58-job-logs.tar.gz",
+    "bytes": 167226,
+    "sha256": "343a6d3db4721c3ee6c4e917aaa50cc363ef116a5839fa89a12bb2781d73af0d"
+  }
+}

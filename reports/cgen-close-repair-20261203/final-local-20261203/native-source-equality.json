@@ -1,0 +1,17 @@
+{
+  "sourceCommit": "1ffa009ead3446ed6d53cb54b2f86e2969f8a7cd",
+  "hostedCandidate": "928a6aa5c0268895cbd9d91d886852db5acff850",
+  "allCopiedSourceBindingsMatchBothCommits": true,
+  "cohorts": {
+    "core_and_cpm_package_inputs_use_the_direct_host_route": 742,
+    "explicit_compiler_bytes_invalidate_prior_success": 742,
+    "nasm_selection_and_bytes_invalidate_dos_images": 742,
+    "production_images_survive_graph_failures_and_same_timestamp_edits": 742,
+    "profile_selection_and_invalid_requests": 742
+  },
+  "comparisons": 3710,
+  "uniqueSourcePaths": 742,
+  "allFiveMethodsPassed": true,
+  "commands": 63,
+  "workingTreeAfter": ""
+}
