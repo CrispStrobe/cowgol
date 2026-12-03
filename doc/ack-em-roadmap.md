@@ -41,8 +41,10 @@ observation. Reconcile their actual latest source and gates before overlapping
 work; this plan neither adopts their code nor replaces their evidence.
 
 The shared IDs are maintained with
-[ACK's canonical programme](https://github.com/CrispStrobe/ack/blob/docs/shared-em-64bit-roadmap-20261203/doc/SHARED-TOOLCHAIN-ROADMAP.md)
-and [CrispBASIC's implementation scope](https://github.com/CrispStrobe/crispbasic/blob/74380c1b856c11efbe19cc7432fcb3d50e8ea30c/docs/ack-em-roadmap.md).
+[ACK's canonical programme](https://github.com/CrispStrobe/ack/blob/2612c9cf4bfbfa1fa141f4253556fedfd5f61237/doc/SHARED-TOOLCHAIN-ROADMAP.md)
+and [CrispBASIC's implementation scope](https://github.com/CrispStrobe/crispbasic/blob/71d0756233dcca45888584e914fee5a200c99799/docs/ack-em-roadmap.md).
+These are immutable coordinated planning checkpoints; each repository keeps
+later implementation and qualification state in its current PLAN.
 Cowgol owns the implementation and acceptance below. Existing
 [portability task cards](wasm-portability-roadmap.md), [PLAN](../PLAN.md),
 [qualification policy](qualification.md) and source-bound reports retain
@@ -91,7 +93,7 @@ is not automatically an ACK relocatable-object assembler.
 ## Integrated EM44 and desktop delivery
 
 This is the next delivery milestone within the existing shared IDs. ACK owns
-the [canonical programme](https://github.com/CrispStrobe/ack/blob/docs/shared-em-64bit-roadmap-20261203/doc/SHARED-TOOLCHAIN-ROADMAP.md);
+the [canonical programme](https://github.com/CrispStrobe/ack/blob/2612c9cf4bfbfa1fa141f4253556fedfd5f61237/doc/SHARED-TOOLCHAIN-ROADMAP.md);
 Cowgol owns its compiler stages, language/runtime semantics, packages and
 consumer acceptance below. Each implementation increment names an owner and
 reviewer and records the applicable supplier and consumer revisions.
