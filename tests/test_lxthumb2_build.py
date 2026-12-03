@@ -233,12 +233,13 @@ class Lxthumb2BuildTests(unittest.TestCase):
         for relative, expected in images.items():
             self.assertEqual(digest(self.source / relative), expected, relative)
 
-    def check_load_pages(self, image):
+    def check_load_pages(self, image, *, required_pages=LOAD_PAGE_SIZES):
         """Check actual ELF load headers independently of the image driver.
 
-        These necessary mapping conditions preserve the GNU producer's
-        4/16/64 KiB layouts. They do not establish execution on kernels using
-        those larger page sizes; the separate QEMU executions use 4 KiB.
+        LLVM must meet the mapping conditions for 4, 16 and 64 KiB pages.
+        The host-default GNU reference must qualify for the 4 KiB QEMU
+        execution. Report its larger-page properties regardless of the host
+        linker's defaults.
         """
         data = image.read_bytes()
         self.assertGreaterEqual(len(data), 52, str(image))
@@ -267,8 +268,9 @@ class Lxthumb2BuildTests(unittest.TestCase):
                             for load in loads)
             separate = all(first[1] <= second[0]
                            for first, second in zip(ranges, ranges[1:]))
-            self.assertTrue(congruent, f"{image}: load offsets mismatch {page}-byte pages")
-            self.assertTrue(separate, f"{image}: load mappings overlap at {page}-byte pages")
+            if page in required_pages:
+                self.assertTrue(congruent, f"{image}: load offsets mismatch {page}-byte pages")
+                self.assertTrue(separate, f"{image}: load mappings overlap at {page}-byte pages")
             results.append({"pageBytes": page,
                             "allLoadFileOffsetsCongruent": congruent,
                             "loadPageRangesSeparate": separate,
@@ -277,7 +279,7 @@ class Lxthumb2BuildTests(unittest.TestCase):
                                                     for load in loads]})
         return {"source": "independently decoded ELF32 program headers",
                 "scope": "necessary structural mapping conditions, not larger-page execution",
-                "loadCount": len(loads), "pageSizes": results}
+                "loadCount": len(loads), "requiredPageSizes": list(required_pages), "pageSizes": results}
 
     def selected_consumers(self):
         # A selected-only build has its own exports and extensionless internal
@@ -400,7 +402,7 @@ class Lxthumb2BuildTests(unittest.TestCase):
                              [self.reference_tools["arm-linux-gnueabihf-as"], "-g", assembly, "-o", obj])
                 self.command("reference-ld-" + name,
                              [self.reference_tools["arm-linux-gnueabihf-ld"], "-g", obj, "-o", legacy_image])
-                reference_pages = self.check_load_pages(legacy_image)
+                reference_pages = self.check_load_pages(legacy_image, required_pages=(4096,))
                 legacy_output = self.command("reference-execute-" + name,
                                              [self.tools["qemu-arm"]["executable"], legacy_image], timeout=10)
                 self.assertEqual(legacy_output.stdout, output.read_bytes(), name)
