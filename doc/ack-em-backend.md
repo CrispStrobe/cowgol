@@ -112,10 +112,21 @@ driver rejects overlap with explicit source/link inputs, selected providers,
 its runtime/driver files, and the other requested output before running tools.
 The frontend's complete opened-file trace additionally protects actual Cowgol
 include files before publication, including names with nonstandard extensions.
+For ANSI C and conditionally preprocessed readable EM, ACK compiles each unit
+once to its supported compact `.k` boundary and records the actual resolved
+includes. Final linking consumes those exact compact bytes. Macro-selected and
+transitive includes are protected without parsing C or rereading headers for a
+second compilation. The selected `ACKDIR` installation, or ACK's default staging
+root when it is unset, is also protected from output replacement.
 ACK inputs still require distinct basenames. Relative paths and paths containing
 spaces are accepted; destination control characters are rejected because the
 frontend's file trace is line based. `--link` and `--emit-em` require `--ack`. Tool startup and
 timeout errors produce a `build-em:` diagnostic and failure status.
+
+Source ingress is qualified for `.c` and `.e`; already compiled `.k`, `.m`,
+`.o` and `.a` inputs remain available. Other source-language suffixes are rejected
+until they have an explicit dependency/publication contract. The readable EM
+preprocessor is selected by ACK only when the file's first byte is `#`.
 
 ### Regression gates
 

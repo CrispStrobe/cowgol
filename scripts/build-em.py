@@ -26,6 +26,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 RUNTIME = ROOT / "rt/em"
 TARGETS = ("em44", "linux386")
+ACK_INPUT_SUFFIXES = (".c", ".e", ".k", ".m", ".o", ".a")
 MAX_DIAGNOSTIC_BYTES = 64 * 1024
 MAX_MODULE_BYTES = 64 * 1024 * 1024
 _image_spec = importlib.util.spec_from_file_location("cowgol_em_image", ROOT / "scripts/em_image.py")
@@ -88,7 +89,7 @@ def protected_files(bindir):
 def check_destination(output, inputs):
     # Keep the leaf path: resolve() here would turn a symlink into its victim.
     output = Path(output).absolute()
-    if any(ord(character) < 32 for character in str(output)):
+    if any(ord(character) < 32 for path in (output, output.resolve()) for character in str(path)):
         raise BuildError("output paths must not contain control characters")
     if output.is_symlink() or output.exists() and (
             not output.is_file() or output.stat().st_nlink != 1):
@@ -96,6 +97,7 @@ def check_destination(output, inputs):
     for original in inputs:
         original = Path(original)
         if (output.resolve() == original.resolve() or
+                original.is_dir() and output.resolve().is_relative_to(original.resolve()) or
                 output.exists() and original.exists() and output.samefile(original)):
             raise BuildError("output must not overwrite an input, provider or another output: %s" % output)
     return output
@@ -209,7 +211,14 @@ def compile_em(source, output, bindir, includes=(), work=None, dependencies=None
     return output
 
 
-def ack_build(ack, module, output, target="em44", optimize=False, extra=()):
+def ack_environment(ack):
+    environment = dict(os.environ)
+    directory = Path(environment.get("ACKDIR") or Path(ack).parents[1]).resolve()
+    environment["ACKDIR"] = str(directory)
+    return environment, directory
+
+
+def ack_build(ack, module, output, target="em44", optimize=False, extra=(), dependencies=None):
     """Build readable EM through ACK's external-EM ingress with the C runtime.
 
     ``extra`` names further ACK inputs (for example ANSI C modules) linked into
@@ -219,23 +228,62 @@ def ack_build(ack, module, output, target="em44", optimize=False, extra=()):
         raise BuildError("target %r is not qualified (%s)" % (target, ", ".join(TARGETS)))
     ack = input_file(ack)
     module, *extra = [input_file(path) for path in [module, *extra]]
+    for source in [module, *extra]:
+        if source.suffix not in ACK_INPUT_SUFFIXES:
+            raise BuildError("ACK input must be C/EM source or a compiled ACK input (%s): %s" %
+                             (", ".join(ACK_INPUT_SUFFIXES), source))
     stems = [path.stem for path in [module, *extra]]
     if len(set(stems)) != len(stems):
         # ACK names intermediates by basename; equal stems overwrite each other.
         raise BuildError("ACK inputs need distinct basenames: %s" % ", ".join(map(str, [module, *extra])))
-    env = dict(os.environ)
-    env.setdefault("ACKDIR", str(ack.parents[1]))
-    inputs = [ack, module, *extra, Path(__file__).resolve(), ROOT / "scripts/em_image.py"]
+    env, sdk = ack_environment(ack)
+    inputs = [ack, sdk, module, *extra, Path(__file__).resolve(), ROOT / "scripts/em_image.py"]
     output = check_destination(output, inputs)
     with tempfile.TemporaryDirectory(prefix="cowgol-ack-") as temporary:
         temporary = Path(temporary)
         work = temporary / "work"
         work.mkdir()
         image = temporary / "image"
+        flags = ["-m" + target, "-.c"] + (["-O"] if optimize else [])
+        prepared = []
+        for index, source in enumerate([module, *extra]):
+            # ACK's readable-EM encoder conditionally invokes cpp when the
+            # very first byte is '#'; plain generated EM has no preprocessing.
+            with source.open("rb") as stream:
+                preprocessed_em = source.suffix == ".e" and stream.read(1) == b"#"
+            if source.suffix != ".c" and not preprocessed_em:
+                prepared.append(source)
+                continue
+            unit = temporary / ("unit-%d" % index)
+            unit.mkdir()
+            compact, dependency_file = unit / (source.stem + ".k"), unit / "inputs.txt"
+            # ACK's supported compact-EM boundary compiles each source once.
+            # Its own preprocessor records actual macro-selected includes;
+            # final linking consumes .k and never re-reads those include files.
+            run([ack] + flags + ["-c.k", "-Rcpp-d" + str(dependency_file),
+                                "-o", compact, source], cwd=work, env=env)
+            for generated in (compact, dependency_file):
+                if (generated.is_symlink() or not generated.is_file() or
+                        generated.stat().st_nlink != 1 or generated.stat().st_size > MAX_MODULE_BYTES):
+                    raise BuildError("ACK did not produce regular intermediate/dependency files")
+            with dependency_file.open("rb") as stream:
+                while True:
+                    line = stream.readline(MAX_DIAGNOSTIC_BYTES + 1)
+                    if not line:
+                        break
+                    if len(line) > MAX_DIAGNOSTIC_BYTES:
+                        raise BuildError("ACK input trace line exceeds the diagnostic limit")
+                    name = Path(os.fsdecode(line.rstrip(b"\r\n")))
+                    if not str(name) or name == Path("."):
+                        raise BuildError("ACK reported an empty input dependency")
+                    inputs.append(input_file(name if name.is_absolute() else work / name))
+            prepared.append(compact)
+        check_destination(output, inputs)
+        if dependencies is not None:
+            dependencies.extend(inputs)
         # ACK writes intermediates by basename. Neither those files nor its
         # final output share a directory with any published artifact.
-        run([ack, "-m" + target, "-.c"] + (["-O"] if optimize else []) + [module]
-            + extra + ["-o", image], cwd=work, env=env)
+        run([ack] + flags + prepared + ["-o", image], cwd=work, env=env)
         try:
             _image.validate_image(image, target)
         except ValueError as error:
@@ -256,7 +304,7 @@ def main(argv=None):
     parser.add_argument("-O", dest="optimize", action="store_true")
     parser.add_argument("-I", dest="includes", action="append", default=[])
     parser.add_argument("--link", type=Path, action="append", default=[],
-                        help="extra ACK input linked into the program, e.g. an ANSI C module")
+                        help="additional C/EM source or compiled ACK input linked into the program")
     parser.add_argument("--emit-em", type=Path, help="also keep the readable EM module here")
     parser.add_argument("-o", dest="output", type=Path, required=True)
     parser.add_argument("source", type=Path)
@@ -267,6 +315,7 @@ def main(argv=None):
         inputs = [input_file(args.source)] + [input_file(path) for path in args.link] + protected_files(args.bindir)
         if args.ack:
             inputs.append(input_file(args.ack))
+            inputs.append(ack_environment(inputs[-1])[1])
         outputs = [args.output] + ([args.emit_em] if args.emit_em else [])
         for index, output in enumerate(outputs):
             check_destination(output, inputs + outputs[:index] + outputs[index + 1:])
@@ -279,7 +328,7 @@ def main(argv=None):
             for index, output in enumerate(outputs):
                 check_destination(output, inputs + outputs[:index] + outputs[index + 1:])
             image = Path(scratch) / "image"
-            ack_build(args.ack, module, image, args.target, args.optimize, args.link)
+            ack_build(args.ack, module, image, args.target, args.optimize, args.link, dependencies=inputs)
             pending = []
             if args.emit_em:
                 pending.append((module, args.emit_em, 0o644))

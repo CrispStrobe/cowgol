@@ -68,7 +68,14 @@ if kind == "ack":
         path = pathlib.Path(argument)
         if path.suffix in (".e", ".c"):
             pathlib.Path(path.stem + ".k").write_bytes(b"ACK intermediate")
-    fixture = here / ("elf.bin" if "-mlinux386" in sys.argv else "em.bin")
+    if "-c.k" in sys.argv:
+        # The real ACK cpp trace is one opened include path per line. These
+        # fake C/EM inputs have no headers; optional tests exercise real includes.
+        dependency = next(arg[len("-Rcpp-d"):] for arg in sys.argv[1:] if arg.startswith("-Rcpp-d"))
+        pathlib.Path(dependency).write_text("")
+        fixture = here / "compiled.k"
+    else:
+        fixture = here / ("elf.bin" if "-mlinux386" in sys.argv else "em.bin")
 elif kind == "cowlink-for-em":
     fixture = here / "module.e"
 else:
@@ -84,6 +91,10 @@ if kind == "cowfe-for-em":
             return
         seen.add(path)
         print("  > " + str(path))
+        if mode == "long-trace" and len(seen) == 1:
+            # Keep each line short, but put the next include trace beyond the
+            # 64 KiB returned diagnostic excerpt while retaining the main trace.
+            sys.stdout.write(("progress " * 128 + "\n") * 80)
         for include in re.findall(r'\binclude\s+"([^"\n]+)"', path.read_text()):
             for directory in directories:
                 candidate = directory / include
@@ -132,7 +143,8 @@ class PublicationTests(unittest.TestCase):
             executable.write_text("#!" + sys.executable + "\n" + PROVIDER)
             executable.chmod(0o755)
         for name, data in (("em.bin", EM_IMAGE), ("elf.bin", elf_image()),
-                           ("module.e", EM_MODULE), ("stage.bin", b"compiler stage")):
+                           ("module.e", EM_MODULE), ("stage.bin", b"compiler stage"),
+                           ("compiled.k", b"fake compiled C unit")):
             (self.bindir / name).write_bytes(data)
         self.source = self.root / "source file.cow"
         self.source.write_text('include "cowgol.coh";\n')
@@ -245,7 +257,11 @@ class PublicationTests(unittest.TestCase):
         self.assertEqual(stat.S_IMODE(self.emit.stat().st_mode), 0o644)
         ack_call = [call for call in self.calls() if call["kind"] == "ack"][-1]
         self.assertNotEqual(Path(ack_call["cwd"]), self.published)
-        self.assertIn(str(self.extra), ack_call["argv"])
+        c_compilation = [call for call in self.calls() if "-c.k" in call["argv"]]
+        self.assertEqual(len(c_compilation), 1)
+        self.assertIn(str(self.extra), c_compilation[0]["argv"])
+        self.assertNotIn(str(self.extra), ack_call["argv"])
+        self.assertTrue(any(argument.endswith(".k") for argument in ack_call["argv"]))
 
     def test_standalone_success_and_linux_executable_mode(self):
         BUILD.compile_em(self.source, self.emit, self.bindir)
@@ -267,6 +283,32 @@ class PublicationTests(unittest.TestCase):
         self.assertEqual(self.calls(), [])
         self.assert_preserved(original)
         self.assert_preserved()
+
+    def test_unqualified_source_suffixes_are_rejected_before_provider_runs(self):
+        for suffix in (".p", ".mod", ".f", ".i", ".unknown", ""):
+            with self.subTest(suffix=suffix):
+                source = self.root / ("unqualified" + suffix)
+                source.write_bytes(b"not a qualified EM ingress source")
+                original = self.snapshot(source)
+                for module, extra in ((source, []), (self.module, [source])):
+                    with self.assertRaisesRegex(BUILD.BuildError, "unsupported|qualified|suffix"):
+                        BUILD.ack_build(self.ack, module, self.output, extra=extra)
+                self.assert_preserved(original)
+                self.assert_preserved()
+        self.assertEqual(self.calls(), [])
+
+    def test_qualified_compact_object_and_archive_inputs_are_linked_unchanged(self):
+        for suffix in (".k", ".m", ".o", ".a"):
+            with self.subTest(suffix=suffix):
+                compiled = self.root / ("compiled unit" + suffix)
+                compiled.write_bytes(b"independent compiled-input fixture")
+                original = self.snapshot(compiled)
+                BUILD.ack_build(self.ack, self.module, self.output, extra=[compiled])
+                self.assertEqual(self.output.read_bytes(), EM_IMAGE)
+                self.assertIn(str(compiled), self.calls()[-1]["argv"])
+                self.assertNotIn("-c.k", self.calls()[-1]["argv"])
+                self.assert_preserved(original)
+                self.assertEqual(self.side.read_bytes(), self.before[self.side][0])
 
     def test_direct_output_cannot_replace_input_or_provider(self):
         cases = [
@@ -324,6 +366,42 @@ class PublicationTests(unittest.TestCase):
         self.assertEqual(self.calls(), [])
         self.assert_preserved(original)
 
+    def test_control_characters_in_direct_and_resolved_outputs_are_rejected(self):
+        unusual = self.root / "directory with\nnewline"
+        unusual.mkdir()
+        alias = self.root / "ordinary directory alias"
+        alias.symlink_to(unusual, target_is_directory=True)
+        for output in (self.published / "result\nname.eout", alias / "result.eout"):
+            with self.subTest(output=str(output)):
+                with self.assertRaises(BUILD.BuildError):
+                    BUILD.ack_build(self.ack, self.module, output)
+                with self.assertRaises(BUILD.BuildError):
+                    BUILD.compile_em(self.source, output, self.bindir)
+                self.assertFalse(output.exists())
+                self.assert_preserved()
+        self.assertEqual(self.calls(), [])
+
+    def test_implicit_and_selected_ack_runtime_trees_cannot_be_outputs(self):
+        default_runtime = self.bindir.parent / "lib/ack/runtime.m"
+        selected_root = self.root / "selected ACK installation"
+        selected_runtime = selected_root / "share/ack/descr/em44"
+        for path in (default_runtime, selected_runtime):
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(b"retained ACK provider input")
+        original = self.snapshot(default_runtime, selected_runtime)
+        with mock.patch.dict(os.environ):
+            os.environ.pop("ACKDIR", None)
+            with self.assertRaises(BUILD.BuildError):
+                BUILD.ack_build(self.ack, self.module, default_runtime)
+            os.environ["ACKDIR"] = str(selected_root)
+            with self.assertRaises(BUILD.BuildError):
+                BUILD.ack_build(self.ack, self.module, selected_runtime)
+            status, diagnostic = self.main(self.cli_args(output=selected_runtime))
+            self.assertEqual(status, 1, diagnostic)
+        self.assert_preserved(original)
+        self.assert_preserved()
+        self.assertEqual(self.calls(), [])
+
     def test_cli_rejects_pair_aliases_before_compilation(self):
         for second in (self.output, self.source, self.ack):
             with self.subTest(second=second.name):
@@ -359,6 +437,20 @@ class PublicationTests(unittest.TestCase):
         self.assert_preserved(original)
         self.assert_preserved()
         self.assertTrue(any(call["kind"] == "cowfe-for-em" for call in self.calls()))
+
+    def test_include_trace_beyond_diagnostic_excerpt_still_protects_input(self):
+        victim = self.root / "late include.arbitrary-extension"
+        victim.write_text("var retained: uint8 := 1;\n")
+        self.source.write_text('include "late include.arbitrary-extension";\n')
+        original = self.snapshot(self.source, victim)
+        self.set_behavior(**{"cowfe-for-em": "long-trace"})
+        safe_output = self.published / "safe long trace.e"
+        BUILD.compile_em(self.source, safe_output, self.bindir)
+        self.assertEqual(safe_output.read_bytes(), EM_MODULE)
+        with self.assertRaisesRegex(BUILD.BuildError, "overwrite|alias"):
+            BUILD.compile_em(self.source, victim, self.bindir)
+        self.assert_preserved(original)
+        self.assert_preserved()
 
     def test_cli_requires_ack_for_link_and_secondary_output(self):
         for extra in (["--link", str(self.extra)], ["--emit-em", str(self.emit)]):
@@ -498,6 +590,94 @@ class PublicationTests(unittest.TestCase):
         self.assertEqual(self.output.read_bytes()[:2], b"\xad\x0e")
         self.assertNotEqual(self.output.read_bytes(), self.before[self.output][0])
         self.assertEqual(self.side.read_bytes(), self.before[self.side][0])
+
+    @unittest.skipUnless(os.environ.get("COWGOL_TEST_ACK"), "COWGOL_TEST_ACK not selected")
+    def test_real_ack_primary_c_protects_macro_selected_transitive_header(self):
+        ack = Path(os.environ["COWGOL_TEST_ACK"])
+        source = self.root / "main program.c"
+        outer = self.root / "outer shared.header"
+        inner = self.root / "inner values.arbitrary-extension"
+        source.write_text('#if 0\n#include "not an actual dependency"\n#endif\n'
+                          '#define HEADER "outer shared.header"\n#include HEADER\n'
+                          'int main(void) { return ANSWER; }\n')
+        outer.write_text('#include "inner values.arbitrary-extension"\n')
+        inner.write_text("#define ANSWER 0\n")
+        original = self.snapshot(source, outer, inner)
+        # Qualify the fixture independently before asking it to reject aliasing.
+        safe_output = self.published / "safe C image.eout"
+        BUILD.ack_build(ack, source, safe_output)
+        self.assertEqual(safe_output.read_bytes()[:2], b"\xad\x0e")
+        with self.assertRaisesRegex(BUILD.BuildError, "overwrite|alias"):
+            BUILD.ack_build(ack, source, inner)
+        self.assert_preserved(original)
+        self.assert_preserved()
+
+    @unittest.skipUnless(os.environ.get("COWGOL_TEST_ACK"), "COWGOL_TEST_ACK not selected")
+    def test_real_ack_readable_em_wrapper_preserves_included_source(self):
+        ack = Path(os.environ["COWGOL_TEST_ACK"])
+        wrapper = self.root / "wrapper.e"
+        body = self.root / "included EM body.arbitrary-extension"
+        wrapper.write_text('#include "included EM body.arbitrary-extension"\n')
+        body.write_text(" mes 2,4,4\n exp $main\n pro $main,0\n loc 0\n ret 4\n end 0\n")
+        original = self.snapshot(wrapper, body)
+        safe_output = self.published / "safe preprocessed EM.eout"
+        BUILD.ack_build(ack, wrapper, safe_output)
+        self.assertEqual(safe_output.read_bytes()[:2], b"\xad\x0e")
+        with self.assertRaisesRegex(BUILD.BuildError, "overwrite|alias"):
+            BUILD.ack_build(ack, wrapper, body)
+        self.assert_preserved(original)
+        self.assert_preserved()
+
+    @unittest.skipUnless(os.environ.get("COWGOL_TEST_ACK"), "COWGOL_TEST_ACK not selected")
+    def test_real_ack_two_c_units_retain_the_first_units_header_dependency(self):
+        ack = Path(os.environ["COWGOL_TEST_ACK"])
+        first = self.root / "first unit.c"
+        second = self.root / "second unit.c"
+        first_header = self.root / "first values.arbitrary-extension"
+        second_header = self.root / "second values.arbitrary-extension"
+        first_header.write_text("#define FIRST_VALUE 3\n")
+        second_header.write_text("#define SECOND_VALUE 3\n")
+        first.write_text('#include "first values.arbitrary-extension"\n'
+                         'int first(void) { return FIRST_VALUE; }\n')
+        second.write_text('#include "second values.arbitrary-extension"\n'
+                          'extern int first(void); int main(void) { return first() - SECOND_VALUE; }\n')
+        original = self.snapshot(first, second, first_header, second_header)
+        safe_output = self.published / "safe two-unit C image.eout"
+        BUILD.ack_build(ack, first, safe_output, extra=[second])
+        self.assertEqual(safe_output.read_bytes()[:2], b"\xad\x0e")
+        # A shared dependency filename overwritten by the second cpp process
+        # would silently lose the first unit's actual include closure.
+        with self.assertRaisesRegex(BUILD.BuildError, "overwrite|alias"):
+            BUILD.ack_build(ack, first, first_header, extra=[second])
+        self.assert_preserved(original)
+        self.assert_preserved()
+
+    @unittest.skipUnless(os.environ.get("COWGOL_TEST_ACK") and os.environ.get("COWGOL_TEST_BINDIR"),
+                         "COWGOL_TEST_ACK and COWGOL_TEST_BINDIR not both selected")
+    def test_real_cli_link_header_cannot_be_either_published_output(self):
+        ack, bindir = Path(os.environ["COWGOL_TEST_ACK"]), Path(os.environ["COWGOL_TEST_BINDIR"])
+        header = self.root / "foreign values.arbitrary-extension"
+        header.write_text("#define ANSWER 1\n")
+        self.extra.write_text('#include "foreign values.arbitrary-extension"\n'
+                              'int helper(void) { return ANSWER; }\n')
+        self.source.write_text('include "cowgol.coh";\nprint("ok\\n");\n')
+        base = ["--bindir", str(bindir), "--ack", str(ack), "--link", str(self.extra)]
+        status, diagnostic = self.main(base + ["--emit-em", str(self.emit), "-o", str(self.output),
+                                               str(self.source)])
+        self.assertEqual(status, 0, diagnostic)
+        original = self.snapshot(self.source, self.extra, header, self.output, self.emit, self.side)
+        for output, emit in ((header, self.emit), (self.output, header)):
+            with self.subTest(output=output.name, emit=emit.name):
+                # Keep the two negative controls independent on an unfixed
+                # driver, where the first attempt would corrupt the header.
+                for path, (data, mode) in original.items():
+                    path.write_bytes(data)
+                    path.chmod(mode)
+                status, diagnostic = self.main(base + ["--emit-em", str(emit), "-o", str(output),
+                                                       str(self.source)])
+                self.assertEqual(status, 1, diagnostic)
+                self.assertRegex(diagnostic, "overwrite|alias")
+                self.assert_preserved(original)
 
     @unittest.skipUnless(os.environ.get("COWGOL_TEST_BINDIR"), "COWGOL_TEST_BINDIR not selected")
     def test_real_cowgol_trace_protects_transitive_include_of_any_extension(self):
