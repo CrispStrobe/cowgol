@@ -16,8 +16,10 @@ The implementation supports Linux x86_64/aarch64. The normal native workflow
 has separate x86_64 and AArch64 build/run cohorts. The
 [source-checked AArch64 result](../reports/desktop-native-20261203/qualification/arm64-hosted/audit.json)
 records an actual successful native run for tree `1f106144`, alongside local
-x86_64 qualification. Desktop SDK extraction, relocation and release publication
-remain separate gates. Other hosts keep explicit compiler overrides. No target
+x86_64 qualification. The [desktop SDK](desktop-sdk.md) implements packaging
+and separate extraction/relocation gates for Linux and explicit native Apple
+Clang hosts; successful host-specific receipts and release publication remain
+separate gates. Other hosts keep explicit compiler overrides. No target
 ID is removed.
 
 ### Buffered output failures
@@ -51,12 +53,13 @@ SC/EM/W64 IDs. No published native desktop release matrix is claimed here.
 | Linux x86-64 | Normal Clang/LLD/static-musl route is implemented and executed in CI. | EM44 full interpreter and Linux i386 under QEMU are exercised; the i386 program is a 32-bit target output. | Node and desktop-browser page/worker cohorts exist. | Package the qualified tools, runtime and runner; extract, relocate and compile/run a sample from the released bytes. |
 | Linux AArch64 | Native `linux-native-arm64` passed on `ubuntu-24.04-arm` for frozen tree `1f106144`; the downloaded source/provider-bound artifact passes independent audit. | No dedicated Cowgol EM host cohort recorded here. | Native AArch64 execution is established; portable-host packages retain their own gates. | Qualify an extracted/relocated SDK, then publish versioned AArch64 binaries. |
 | macOS Intel x64 | Explicit `CC=cc`/`HOSTCC=cc` compatibility builds run compiler/bootstrap and generated native C tests. | No dedicated Cowgol EM host cohort recorded here. | Node on `macos-15-intel` is exercised. | Preserve existing execution; qualify extracted/relocated SDK and application distributions with the selected SDK/runtime. |
-| macOS ARM64 / Apple Silicon | Cgen reuse with native Apple Clang is the planned first route; Intel evidence does not qualify it. | Planned host qualification. | No Apple Silicon/Safari device qualification inferred from Linux WebKit or Intel Node. | Add real ARM64 compile/run, Mach-O/runtime and package gates. |
+| macOS ARM64 / Apple Silicon | Dedicated native Apple Clang Cgen cohort checks actual host, four fixed points, all native fixtures and Mach-O/runtime; qualification requires its actual receipt. | Planned EM host qualification. | No Apple Silicon/Safari device qualification inferred from Linux WebKit or Intel Node. | Complete the native ARM64 and extracted/relocated SDK gates, then versioned publication. |
 | Windows x64 | A native Cgen provider/runtime/PE route needs separate implementation and qualification. | Planned host qualification; portable interpreter work has its own ABI/services. | Node on `windows-latest` is exercised for existing Wasm packages. | Qualify native tools and output, paths/binary I/O/process cleanup, then extraction/installation and sample execution. |
 | Windows ARM64 | Separate native provider/ABI/runtime work; x64 or emulated tests do not establish native support. | Planned host qualification. | No ARM64 result inferred from the current Windows runner. | Follow Windows x64 with an actual ARM64 package and native execution cohort. |
 
 Source contracts: [host compiler](../scripts/host-cc.py),
 [normal native CI](../.github/workflows/permissive-native.yml),
+[desktop Cgen/SDK CI](../.github/workflows/desktop-cgen.yml),
 [Linux/Intel macOS compiler reproduction](../.github/workflows/source-reproducibility.yml),
 [portable CP/M package](../.github/workflows/wasm-cpm-board.yml) and
 [application host](../.github/workflows/wasm-application-host.yml). The
@@ -81,7 +84,8 @@ copied-source inventories, command logs and per-cohort toolchain records.
 Each architecture needs its own successful source-bound result. These are
 build/run receipts; desktop SDK extraction, relocation and release publication
 remain separate delivery gates. Apple Silicon remains a separate planned
-native Cgen cohort.
+native Cgen cohort in the desktop workflow. See [SDK qualification](desktop-sdk.md#qualification-and-publication)
+for its actual source-build and extracted-package acceptance contract.
 
 The 3 December 2026 AArch64 result is job `144368737988` in run `47138930394`.
 Its clean tested checkout is preview `fd900577`, with the same tree as frozen

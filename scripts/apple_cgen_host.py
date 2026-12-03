@@ -53,8 +53,8 @@ def apple_provider(expected, *, require_runner=False, cc=None):
     selected = Path(cc) if cc is not None else paths["clang"]
     if not selected.is_absolute() or selected not in (Path("/usr/bin/clang"), paths["clang"]):
         raise ValueError("Apple qualification requires /usr/bin/clang or the selected xcrun clang")
-    version = command_output([str(selected), "--version"])
-    target = command_output([str(selected), "-dumpmachine"])
+    version = command_output([str(selected), "--no-default-config", "--version"])
+    target = command_output([str(selected), "--no-default-config", "-dumpmachine"])
     if not version.startswith("Apple clang version") or not target.startswith(expected + "-apple-"):
         raise ValueError(f"Apple Clang provider mismatch: {version!r}, {target!r}")
     sdk = Path(command_output(["/usr/bin/xcrun", "--sdk", "macosx", "--show-sdk-path"]))
@@ -64,7 +64,7 @@ def apple_provider(expected, *, require_runner=False, cc=None):
     provider = {
         "profile": "apple-clang", "architecture": expected,
         "host": host,
-        "compiler": [str(selected)], "compilerVersion": version, "compilerTarget": target,
+        "compiler": [str(selected), "--no-default-config"], "compilerVersion": version, "compilerTarget": target,
         "archiver": [str(paths["ar"])],
         "toolInputs": [{"role": role, "path": str(path), "sha256": digest(path)}
                        for role, path in (("compiler-entry", selected), ("compiler", paths["clang"]),

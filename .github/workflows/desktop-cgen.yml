@@ -88,7 +88,8 @@ jobs:
           path: |
             ${{ runner.temp }}/cowgol-desktop-sdk-qualification/receipt.json
             ${{ runner.temp }}/cowgol-desktop-sdk-qualification/logs/
-            ${{ runner.temp }}/cowgol-desktop-sdk-qualification/*.zip
+            ${{ runner.temp }}/cowgol-desktop-sdk-qualification/archives/
+            ${{ runner.temp }}/cowgol-desktop-sdk-qualification/control providers/
           include-hidden-files: true
           if-no-files-found: error
   apple-cgen:
@@ -147,6 +148,7 @@ jobs:
             .obj/desktop-apple-cgen/host-toolchain.json
             ${{ runner.temp }}/cowgol-desktop-sdk-qualification/receipt.json
             ${{ runner.temp }}/cowgol-desktop-sdk-qualification/logs/
-            ${{ runner.temp }}/cowgol-desktop-sdk-qualification/*.zip
+            ${{ runner.temp }}/cowgol-desktop-sdk-qualification/archives/
+            ${{ runner.temp }}/cowgol-desktop-sdk-qualification/control providers/
           include-hidden-files: true
           if-no-files-found: error
