@@ -87,6 +87,10 @@ use independent ELF fixtures plus real Clang/LLD output, initialized-data/BSS
 execution, negative inputs and publication recovery. Whole-compiler controls
 retain the six examples, 46 original fixture expectations, exact execution
 statuses, GNU comparisons, missing-input recovery and provider replacement.
+The isolated selected-target build also runs the maintained console and
+division consumers before fixture compilation, with canonical full-build
+compiler exports absent. This checks extensionless internal-tool discovery
+without allowing a prior core or full build to supply missing prerequisites.
 
 This is the native provider prerequisite for **L05-386**, not its full browser
 compiler package. Portable compiler/linker distribution, a browser execution
