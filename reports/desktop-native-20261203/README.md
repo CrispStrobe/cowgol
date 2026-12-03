@@ -1,5 +1,9 @@
 # pc86 integrity and Linux ARM64 continuation
 
+[The current qualification record](qualification/README.md) contains completed
+local native and hosted AArch64/EM audits for frozen implementation `6ebaaa29`.
+The intake and first-checkpoint observations below retain their original scope.
+
 ## Source intake and saved checkpoints
 
 The continuation first read PLAN and the owning native-host/EM roadmaps, then
@@ -73,7 +77,8 @@ separate artifact names per architecture.
 to local `ee0ab68d`, tree `7565cf12`: the actual x64 provider preflight and
 one graph/profile integration method pass, and all three wrong-architecture
 controls reject. That local result is not ARM64 execution evidence. The new
-hosted ARM64 job must pass on the current candidate before host qualification.
+hosted ARM64 job has since passed on frozen `6ebaaa29`; its downloaded artifact
+and source-bound audit are retained in the current qualification record.
 The complete normal native suite is retained without weaker expectations.
 
 ## Acceptance and next work

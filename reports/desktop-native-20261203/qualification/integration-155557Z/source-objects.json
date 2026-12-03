@@ -1,0 +1,61 @@
+[
+  {
+    "commit": "22204bb6e8a3c0590780bb56f2b40b8851bf8fe7",
+    "tree": "24389e6ecde63027a546b8d066aeace00630ba38",
+    "parents": [
+      "4737f60d9bdb94f4f327dc59a61d391e324a98e4",
+      "d0b2774c0e1f64f2fc7626d21f2521874d54811e"
+    ],
+    "rawBody": "tree 24389e6ecde63027a546b8d066aeace00630ba38\nparent 4737f60d9bdb94f4f327dc59a61d391e324a98e4\nparent d0b2774c0e1f64f2fc7626d21f2521874d54811e\nauthor CrispStrobe <154636388+CrispStrobe@users.noreply.github.com> 1796309890 +0100\ncommitter GitHub <noreply@github.com> 1796309890 +0100\ngpgsig -----BEGIN PGP SIGNATURE-----\n \n wsFcBAABCAAQBQJrEYOCCRC1aQ7uu5UhlAAAMisQAJHaEkUGW6F09BdgpoI5Kbbd\n lKooM42j1qCJ0zx39T3tEYlzFgz6L4F2at24KAS9LQ94nUoN5kSrQJfntmHvA9+K\n /5jguCTENtVAesyiIKzfOZ+wO/onISWxMMT5khvLJn3LE62jQJlrBCjvbi5dP9U9\n Hx/27OSHSM9Wx7wTDy+/BUAYM5J3fIF+RQPVPOf0lF1UEwvuKEDrmGVcJm4o3WNn\n m5it4YZUozakT/hupCOpkQyL3LmN7DZ5Gp0RTBwrQJLlwfQrdt/wtb6FcK4nJTi0\n xhGBU1/6GFcRyJ+Kp38S/qgCQPZuLo9ZEXW+2bwwdeHlyIdOAaUK9m7vBqjlwpXg\n 4ouUe7sKedTt/a8iyALpaZ5TVyHyhtJej9NXh8Soi/XmXEjZtKpXmteJ9a+dQT5f\n QhSXZOgdD9dwlRKvXEc7Rz3eSOBseqPzpOSxRiw6uP+tsZlqdVrjZhwSAA/ia/iA\n xGL+9VqJvft1cGCAcAuJGZbTvRwEO5u+0DR610F7MGA0Wm5/fTR23/Hr9Bb5I8p5\n bOcq+bN3TmnZacgpkBsbZJX7jpy94e5xJm/wJiioT7cvlUUBgqnXV84/B91+ptOn\n x3lPQ9qf8he2qnh2IUWgg6csRWFyxJ28t20K4WBcrWBPUk2SHeFD8j8qNcToS/xG\n N3gZnENqSeUgiL54Jsvr\n =wgLr\n -----END PGP SIGNATURE-----\n \n\nMerge pull request #69 from CrispStrobe/work/em22-file-write-20261203\n\nPort EM file-write error handling to the EM22 runtime",
+    "sha1Verified": true
+  },
+  {
+    "commit": "218361ef8ed89b32e2aa2938e9571a676980ca8c",
+    "tree": "94fe76ad4dfd50be2db667f996468309c603a86d",
+    "parents": [
+      "22204bb6e8a3c0590780bb56f2b40b8851bf8fe7",
+      "735d1472037310b56fb03170562af0b015df8f88"
+    ],
+    "rawBody": "tree 94fe76ad4dfd50be2db667f996468309c603a86d\nparent 22204bb6e8a3c0590780bb56f2b40b8851bf8fe7\nparent 735d1472037310b56fb03170562af0b015df8f88\nauthor CrispStrobe <154636388+CrispStrobe@users.noreply.github.com> 1796312914 +0100\ncommitter GitHub <noreply@github.com> 1796312914 +0100\ngpgsig -----BEGIN PGP SIGNATURE-----\n \n wsFcBAABCAAQBQJrEY9SCRC1aQ7uu5UhlAAAtEkQAC+svq+08zHLXQHzE8N+lMeP\n 367RcyXw/V/k8ruw73XyAlNLH5cErgpAIsIeWgZmBKI0mtM4I8gq5ODsDsbgQZsH\n 9bA7ALEXDMRtuYRpweZ4a3cb9WINlwBv2b7ERe7iLzt6+v0TE6pk1fGF+v21ekvv\n gp00UQf0ynlqxUm9yFG0E2X3lehcxA1t+DfS1QhCLiCvqR6LmdznIhvlgCf7d1rc\n 5K43Qn1vhi8mJGDyc7+K1FVdxY2LcObRzeVdDqqCNWV1LkucuCOeQS0bNMDSrgye\n mqoeuJ6oW/eSXLarUr9EqLCcH1mLdLDpWkduJeNy+gEfE7E4Kk+/s+XOjenJcUMh\n SzZtrjPY66/lbCJVASUKC+eaZgz/roxihYnOTybSBgdslrZKVpqqNqSC1+u3hXBo\n 1V+ks5e/PlkcE98uVULYz2sDZmj1te2lICLJ/1USEI9K2efQxojA5F6MHmjFM6zT\n 8XXMVMw1Lxn67cDJh4H+zCQvwSw4v59zJmC8sxXmqbxjAp+DgVidBdVsYNfcFWct\n ZcEi0d4KLNMgnIduCw7AoIB1kqJ48c5NlOwhJEVYzR937VVeoKFJTDsVfUC9R6cy\n A9mTK/AVeldpKRC8/7rX3MByjWAbksiYFPg4GD5Uzo784exeAlGh9xEDIRJWm5ci\n b6tl4gy5aChZuB7xLqAz\n =L1bM\n -----END PGP SIGNATURE-----\n \n\nMerge pull request #70 from CrispStrobe/work/em22-pc86-20261203\n\nQualify pc86 as an EM22 destination and the 16-bit division guards",
+    "sha1Verified": true
+  },
+  {
+    "commit": "735d1472037310b56fb03170562af0b015df8f88",
+    "tree": "94fe76ad4dfd50be2db667f996468309c603a86d",
+    "parents": [
+      "b6b421e1975929ee5f6cb32a39a6c35e185669e3",
+      "22204bb6e8a3c0590780bb56f2b40b8851bf8fe7"
+    ],
+    "rawBody": "tree 94fe76ad4dfd50be2db667f996468309c603a86d\nparent b6b421e1975929ee5f6cb32a39a6c35e185669e3\nparent 22204bb6e8a3c0590780bb56f2b40b8851bf8fe7\nauthor crispasr integration <cze+github@mailbox.org> 1796309903 +0000\ncommitter crispasr integration <cze+github@mailbox.org> 1796309903 +0000\n\nMerge main (EM22 file-write port) into the pc86 branch\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n# Conflicts:\n#\tdoc/ack-em22-backend.md\n",
+    "sha1Verified": true
+  },
+  {
+    "commit": "6ebaaa292ffb0454f400f927b204b759df913246",
+    "tree": "1f10614467ace62a827ff13c56f9e5658ec4e786",
+    "parents": [
+      "a198edd7560d48ad0ccd93809285cb869be4e6fd"
+    ],
+    "rawBody": "tree 1f10614467ace62a827ff13c56f9e5658ec4e786\nparent a198edd7560d48ad0ccd93809285cb869be4e6fd\nauthor CrispStrobe <154636388+CrispStrobe@users.noreply.github.com> 1796311656 +0100\ncommitter CrispStrobe <154636388+CrispStrobe@users.noreply.github.com> 1796311656 +0100\n\nEnforce the real pc86 boot bound and preserve desktop qualification evidence\n\nRequire the whole pc86 image to be shorter than 0xfe00 after real pinned-ACK\nloader probes reproduce the sector-pointer wrap. Preserve original runner\nfailure controls, #68's completed 41-job audit and Linux ARM64 gate controls.\nRefresh the current plan, README and shared roadmap without relabeling\nhistorical source-bound results or claiming completed desktop packages.",
+    "sha1Verified": true
+  },
+  {
+    "commit": "fd9005777fd9e0a3210c81d480536f4bd178fe22",
+    "tree": "1f10614467ace62a827ff13c56f9e5658ec4e786",
+    "parents": [
+      "22204bb6e8a3c0590780bb56f2b40b8851bf8fe7",
+      "6ebaaa292ffb0454f400f927b204b759df913246"
+    ],
+    "rawBody": "tree 1f10614467ace62a827ff13c56f9e5658ec4e786\nparent 22204bb6e8a3c0590780bb56f2b40b8851bf8fe7\nparent 6ebaaa292ffb0454f400f927b204b759df913246\nauthor CrispStrobe <154636388+CrispStrobe@users.noreply.github.com> 1796311694 +0100\ncommitter GitHub <noreply@github.com> 1796311694 +0100\ngpgsig -----BEGIN PGP SIGNATURE-----\n \n wsFcBAABCAAQBQJrEYqOCRC1aQ7uu5UhlAAACqgQABy28qfZNYgZPkDJwp7HJxL9\n 3zIhNOJZbyhBiiZai5JFBMnwWDALrMb6aiAQuF1y6XB1wG0JlD1ZZZH88DY2f21Z\n FH0X6wv02x65Zlfoa9XtdJQ42YQ5Ho/IpxsugjTV5DD2PRW5+EPuJ/qZvZcpIiz7\n cHZJTyPT+GTxSDxjyKkjSVbzp+BZPUh4VJiEWp/SsWpVzi9QJwTSW5LiyvI3vHBh\n hkwuPoUm3BUZfdmOy2tdF9lFH8Tj8ZXBiEkrdtfTsyXOaQq+f8cCq+PQJBVgvaIO\n jr8/WYB7grlkNJuJGnaRQlGvZRgPUKR924puC7OmeQDUbAsBxoG4ha27E+9h7MeD\n 180IDQL9oOe9o0jBUrJHgSB78RoRlW55OIHy1nZ43vt0ycBrkcTb0Jl9LQiPMbLG\n BToGVHp2ZdD6XObxRKYEvogKM7HO5djdY1cb2UReTV+2+cZ9eVveO+M1MYcBtdIL\n wiI3jxOZQRQeggCVk/BcqZpkmEMr/D23BFisl1it/YCxXTBtyZLB1RiqLX/ZXXvf\n 0v1muRD0riXdWn55LY9CS/yQy5PvLZTC9z0r5U7tnDI/+6X+ysfUVy7ZZxg3jzhn\n R9shccj9hYoBsQ6Y0TaVBuFWkJxI8mJyg7w593FTr9OrqRQfuqygxQ6lsHJbnaUL\n OrhLGzOvuFK9OfMbfwab\n =Xtov\n -----END PGP SIGNATURE-----\n \n\nMerge 6ebaaa292ffb0454f400f927b204b759df913246 into 22204bb6e8a3c0590780bb56f2b40b8851bf8fe7\n",
+    "sha1Verified": true
+  },
+  {
+    "commit": "84d30fcdce5545969ece4a5ba387c1efcde710f5",
+    "tree": "1f10614467ace62a827ff13c56f9e5658ec4e786",
+    "parents": [
+      "218361ef8ed89b32e2aa2938e9571a676980ca8c",
+      "6ebaaa292ffb0454f400f927b204b759df913246"
+    ],
+    "rawBody": "tree 1f10614467ace62a827ff13c56f9e5658ec4e786\nparent 218361ef8ed89b32e2aa2938e9571a676980ca8c\nparent 6ebaaa292ffb0454f400f927b204b759df913246\nauthor CrispStrobe <154636388+CrispStrobe@users.noreply.github.com> 1796312963 +0000\ncommitter GitHub <noreply@github.com> 1796312963 +0000\ngpgsig -----BEGIN PGP SIGNATURE-----\n \n wsFcBAABCAAQBQJrEY+DCRC1aQ7uu5UhlAAAcOUQAD7xchRs8T4VSDaGOPIdMNSE\n 7SX8JBAP4/rsvFKBm0yhgkh/opPfY18v8iHPKirgNROtV0RPj4jYWnhYaLv0cTIw\n uIx/82lpRs3qvPojmnUh6q6Oa39FHLNzTsonXOMp2i+qbGxHfXmy+9piBTrK3zSj\n 3WBvUchd9TNGhpNP2K/FVzP9htHr1yLVO1UiKhuLz+P8V6mbYelkHeiwn+tjK19d\n fEMk1KZyN62wmWAB4bJzGiaToQzQTMhI6f2GM8LvmPzv20R7ncIRQGn7M7zoRnQx\n WkwoUT8NoBWyMX9Df2D2m3yhf6nUfIdUpUTltrpUTQAOMC/8qDqwSxUmhCgrbv44\n 04k3jzgNV5D1saTj2DyVWVCGy0DDEzsIaAK1oUphwZIrAhX/ss3M6u0HPs+4GqVn\n G3i4rnVVBhc6ypO37l7rKR+/Bq8qzKmvFinEyaZUem0krwxVViSPEy/ebUVJE4mG\n 3XqG+1wGhj4GKvAbgXs03QVZ1l9roR7chuwx1oBe1lmp/PiJn18FpkZGv6fKxd3Q\n 6JKiPUmzx/L5MUAnQsRrixywdhG1s/+tNllh/8wNvG3p/2sI09YLgCUi544erGyw\n 0YNhRHZlfzGo2Z9VZFcs5t69LomE73BANCFQR2Zbb/CSAnJN3AuSx1xq2QaCAr2U\n iSk1z65aDpsEmphQpr+H\n =EyOr\n -----END PGP SIGNATURE-----\n \n\nMerge 6ebaaa292ffb0454f400f927b204b759df913246 into 218361ef8ed89b32e2aa2938e9571a676980ca8c\n",
+    "sha1Verified": true
+  }
+]

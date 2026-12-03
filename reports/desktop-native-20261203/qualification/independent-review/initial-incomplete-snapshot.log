@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/tmp/cowgol-pr71-review-9rsf00v6/tests/em/test_pc86_runner.py", line 21, in <module>
+    SPEC.loader.exec_module(CHECK)
+  File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/tmp/cowgol-pr71-review-9rsf00v6/tests/em/check.py", line 31, in <module>
+    spec.loader.exec_module(build_em)
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1132, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1190, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/cowgol-pr71-review-9rsf00v6/scripts/build-em.py'

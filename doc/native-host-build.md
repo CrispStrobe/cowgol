@@ -13,10 +13,12 @@ preprocessor and small build helpers complete the native build route.
 Normal artifact metadata reads use pinned Dulwich under its Apache-2.0 option.
 
 The implementation supports Linux x86_64/aarch64. The normal native workflow
-now configures separate x86_64 and AArch64 build/run cohorts; the AArch64 gate
-must actually pass before it establishes host qualification. Existing local
-execution evidence is Linux x86_64. Other hosts keep explicit compiler
-overrides. No target ID is removed.
+has separate x86_64 and AArch64 build/run cohorts. The
+[source-checked AArch64 result](../reports/desktop-native-20261203/qualification/arm64-hosted/audit.json)
+records an actual successful native run for tree `1f106144`, alongside local
+x86_64 qualification. Desktop SDK extraction, relocation and release publication
+remain separate gates. Other hosts keep explicit compiler overrides. No target
+ID is removed.
 
 ### Buffered output failures
 
@@ -47,7 +49,7 @@ SC/EM/W64 IDs. No published native desktop release matrix is claimed here.
 | Host | Native Cowgol tools and Cgen applications | Cowgol EM execution on this host | Portable Wasm evidence | Delivery work |
 | --- | --- | --- | --- | --- |
 | Linux x86-64 | Normal Clang/LLD/static-musl route is implemented and executed in CI. | EM44 full interpreter and Linux i386 under QEMU are exercised; the i386 program is a 32-bit target output. | Node and desktop-browser page/worker cohorts exist. | Package the qualified tools, runtime and runner; extract, relocate and compile/run a sample from the released bytes. |
-| Linux AArch64 | `host-cc.py` declares the architecture; `linux-native-arm64` now configures the same normal-provider build/run gate on `ubuntu-24.04-arm`. Its current-source execution result remains required. | No dedicated Cowgol EM host cohort recorded here. | A passing x86-64 package does not qualify this host. | Complete the native gate, then qualify an extracted/relocated package before announcing AArch64 binaries. |
+| Linux AArch64 | Native `linux-native-arm64` passed on `ubuntu-24.04-arm` for frozen tree `1f106144`; the downloaded source/provider-bound artifact passes independent audit. | No dedicated Cowgol EM host cohort recorded here. | Native AArch64 execution is established; portable-host packages retain their own gates. | Qualify an extracted/relocated SDK, then publish versioned AArch64 binaries. |
 | macOS Intel x64 | Explicit `CC=cc`/`HOSTCC=cc` compatibility builds run compiler/bootstrap and generated native C tests. | No dedicated Cowgol EM host cohort recorded here. | Node on `macos-15-intel` is exercised. | Preserve existing execution; qualify extracted/relocated SDK and application distributions with the selected SDK/runtime. |
 | macOS ARM64 / Apple Silicon | Cgen reuse with native Apple Clang is the planned first route; Intel evidence does not qualify it. | Planned host qualification. | No Apple Silicon/Safari device qualification inferred from Linux WebKit or Intel Node. | Add real ARM64 compile/run, Mach-O/runtime and package gates. |
 | Windows x64 | A native Cgen provider/runtime/PE route needs separate implementation and qualification. | Planned host qualification; portable interpreter work has its own ABI/services. | Node on `windows-latest` is exercised for existing Wasm packages. | Qualify native tools and output, paths/binary I/O/process cleanup, then extraction/installation and sample execution. |
@@ -81,12 +83,21 @@ build/run receipts; desktop SDK extraction, relocation and release publication
 remain separate delivery gates. Apple Silicon remains a separate planned
 native Cgen cohort.
 
+The 3 December 2026 AArch64 result is job `144368737988` in run `47138930394`.
+Its clean tested checkout is preview `fd900577`, with the same tree as frozen
+implementation `6ebaaa29`. All 127 unittest methods pass, including all five
+native integration methods. The artifact independently retains 46 host fixture
+executions, 48 production-image hashes, 20 static AArch64 ELF inspections and
+746 matching source-input hashes in each of five cohorts. The
+[qualification record](../reports/desktop-native-20261203/qualification/README.md)
+retains the original ZIP, full log, provider identities and audit procedure.
+
 ### Desktop delivery sequence and acceptance
 
 This work extends SC01/SC04/SC05/SC07/SC08; it does not introduce another
 backend or replace the current language runtime.
 
-1. Keep Linux x86-64 and Intel macOS passing. Qualify Linux AArch64 and
+1. Keep Linux x86-64, Linux AArch64 and Intel macOS passing. Qualify
    Apple Silicon using the existing Cgen frontend/backend and a named native
    C provider. The normal wrapper remains Linux-only until another provider
    contract is implemented; explicit compatibility commands retain their

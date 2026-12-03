@@ -3,8 +3,8 @@
 ## Current continuation: pc86 integrity and Linux ARM64 — 3 December 2026
 
 The latest intake preserves the existing Cgen, EM22 and desktop work before
-adding another implementation. EM22 backend #66 and its file-runtime repair
-#69 are integrated on `main` at `22204bb6`; default `master` has now been
+adding another implementation. At intake, EM22 backend #66 and its file-runtime
+repair #69 were integrated on `main` at `22204bb6`; default `master` was then
 fast-forwarded to the same commit. The candidate branch
 `work/desktop-native-continuation-20261203` combines that baseline with
 #68, #70 and the separately saved Cgen evidence. Its first remote checkpoints
@@ -16,8 +16,19 @@ the branch inventory, completed #68 audit and independent failure controls.
 | --- | --- |
 | Cgen buffered-close repair #68 | All 41 required hosted jobs passed on its original `928a6aa5`/`19f1bbff` source tree, including Linux/Intel macOS fixed points. That evidence is preserved; the combined EM22/pc86 tree receives a fresh gate. |
 | EM22 pc86 proposal #70 | Preserve the new destination, arithmetic/file fixture split and real 8086 division-guard control. Repair the newly reproduced false success on emulator errors or drained trailing output, and reject images that wrap ACK's boot loader sector pointer. |
-| Linux AArch64 Cgen | Add `linux-native-arm64` on `ubuntu-24.04-arm`, retaining the x86-64 gate and all existing tests. Bind observed host, runner and Clang/LLD/static-musl identities to the source. An actual successful ARM64 run remains required; configuring CI is not execution evidence. |
+| Linux AArch64 Cgen | Native job `144368737988` passed on actual AArch64/ARM64 with Clang/LLD/static musl. The audited artifact binds 127 passing methods, all five native cohorts and 3,730 copied-source hashes to frozen tree `1f106144`. Extracted/relocated SDK and versioned delivery remain open. |
 | Desktop delivery after these gates | Qualify Apple Silicon's Cgen provider and package the native tools/runtime. Extract and relocate the SDK, build/run a sample, then publish versioned artifacts. Windows x64/ARM64, full-EM browser delivery and dependency closure remain separate work. |
+
+[The completed qualification record](reports/desktop-native-20261203/qualification/README.md)
+preserves the full local five-method native pass, hosted ARM64 artifact audit,
+63 focused EM methods, 147 EM44 and 243 EM22 live executions, and the original
+producer identities. Implementation [PR #71](https://github.com/CrispStrobe/cowgol/pull/71)
+is recorded at frozen `6ebaaa29`, with 42 applicable hosted jobs. Its current
+completion and integration status is recorded on that PR. Evidence is saved
+separately so it does not restart those gates. Concurrent PR #70 integration advanced `main`
+to `218361ef`; its history was already included, and the independently computed
+new merge preview retains the same `1f106144` tested tree. Read live refs and
+job states again before promotion.
 
 The pc86 boundary has a real positive/negative loader comparison: a 65,022-byte
 image reaches `Running.` and `Halted.`, while a 65,024-byte image keeps loading

@@ -1,0 +1,143 @@
+{
+  "sourceCommit": "6ebaaa292ffb0454f400f927b204b759df913246",
+  "snapshotFiles": [
+    {
+      "path": "tests/em/check.py",
+      "sha256": "2183e37d17b6253c753eba84cc430b4ced1cdcc86ee59a3559ca3a415f6c240d",
+      "bytes": 15714
+    },
+    {
+      "path": "tests/em/test_pc86_runner.py",
+      "sha256": "1938906967af69dc3331b966917ac2a098e6cde7e1ca51334cbc5a408c4b717c",
+      "bytes": 5236
+    },
+    {
+      "path": "tests/em/test_image.py",
+      "sha256": "b536e71c0b861959d7a73ae4ecc1930e392fd1f4187839d4641774911fae690e",
+      "bytes": 13483
+    },
+    {
+      "path": "scripts/em_image.py",
+      "sha256": "644c4e2c81d05744de5ca1c9d55cd149517ad498f198ee5c03c4561acbed6a21",
+      "bytes": 12293
+    },
+    {
+      "path": "tests/test_permissive_native_build.py",
+      "sha256": "bc8c5fa9db1d182426568e69a86c62ecbe284b91b2a80a774813ee0cbe58c443",
+      "bytes": 25073
+    },
+    {
+      "path": ".github/workflows/permissive-native.yml",
+      "sha256": "408b21019b4ff2be18c4c0e308b635ac87f52ec20579be99ccde5a1c760c3825",
+      "bytes": 4208
+    },
+    {
+      "path": "scripts/build-em.py",
+      "bytes": 18019,
+      "sha256": "61cdbb4dd039c61d6ff1a933a0a116152b32c424999869f13a56589813eb2b19"
+    },
+    {
+      "path": "tests/test_core_build.py",
+      "bytes": 5710,
+      "sha256": "8684c829cd8f1bb128a0a08c27eb10acf21ede9db0ebb921934950d786da4b91"
+    },
+    {
+      "path": "tests/test_production_build.py",
+      "bytes": 7683,
+      "sha256": "8e3c069dbfdff75bb63a53e427e4f7adeda32f18de352f42c6aa9bd9cad49fa3"
+    }
+  ],
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "tests/em/test_pc86_runner.py",
+        "-v"
+      ],
+      "returncode": 1,
+      "seconds": 0.552,
+      "log": "/tmp/cowgol-pr71-review-9rsf00v6/initial-incomplete-snapshot.log",
+      "sha256": "a19bbb59d56ef2b5491da0c8e9a3a100e36bd93efa6ecf4781265dafa99eb54b"
+    },
+    {
+      "command": [
+        "python3",
+        "tests/em/test_image.py",
+        "-v"
+      ],
+      "returncode": 0,
+      "seconds": 0.36,
+      "log": "/tmp/cowgol-pr71-review-9rsf00v6/test_image.log",
+      "sha256": "13221a0787c320a486e3ab8cb26fef3364298b94fdf5a3ea9c1bbbdfcbcd2ea3"
+    },
+    {
+      "command": [
+        "python3",
+        "tests/em/test_pc86_runner.py",
+        "-v"
+      ],
+      "returncode": 0,
+      "seconds": 1.682,
+      "log": "/tmp/cowgol-pr71-review-9rsf00v6/test_pc86_runner.log",
+      "sha256": "e89a9afe294325ab429f0120ab90a50e11487e6af67dd042b566059eff2cd9ae"
+    },
+    {
+      "name": "wrong-host-architecture",
+      "command": [
+        "python3",
+        "exact-workflow-preflight.py"
+      ],
+      "returncode": 1,
+      "seconds": 0.044,
+      "expectedFailure": true,
+      "expectedDiagnostic": "native host mismatch",
+      "log": "/tmp/cowgol-pr71-review-9rsf00v6/wrong-host-architecture.log",
+      "sha256": "ebbcb01d039cca241f21f858831da104de9abae744d8cc0c99aa191cb331dff9"
+    },
+    {
+      "name": "wrong-runner-architecture",
+      "command": [
+        "python3",
+        "exact-workflow-preflight.py"
+      ],
+      "returncode": 1,
+      "seconds": 0.056,
+      "expectedFailure": true,
+      "expectedDiagnostic": "runner architecture mismatch",
+      "log": "/tmp/cowgol-pr71-review-9rsf00v6/wrong-runner-architecture.log",
+      "sha256": "1bad20b536b33e4b5f397e72518af4d1d21bc0659ce88152834fd741b32c9813"
+    },
+    {
+      "name": "wrong-suite-architecture",
+      "command": [
+        "python3",
+        "tests/test_permissive_native_build.py",
+        "PermissiveNativeBuildTests.test_profile_selection_and_invalid_requests",
+        "-v"
+      ],
+      "returncode": 5,
+      "seconds": 0.114,
+      "expectedFailure": true,
+      "expectedDiagnostic": "direct native gate requires Linux/aarch64",
+      "log": "/tmp/cowgol-pr71-review-9rsf00v6/wrong-suite-architecture.log",
+      "sha256": "9b96cd5465d4df02d2dd213581d4c73f83490f18997bed38072e16afc832737f"
+    }
+  ],
+  "sourceTree": "1f10614467ace62a827ff13c56f9e5658ec4e786",
+  "snapshotUnchangedAfterChecks": true,
+  "verdict": "No blocker found in the new pc86 runner/image-boundary and ARM64 qualification delta.",
+  "findings": [],
+  "scope": {
+    "base": "c5b434bbe3e6ed4f769472b84200d1b272038302",
+    "head": "6ebaaa292ffb0454f400f927b204b759df913246",
+    "runtimeTests": "18 image methods and 9 runner methods passed without skips",
+    "nativeChecks": "Three architecture mismatch controls rejected before any build; no local ARM64 execution claim",
+    "initialHarnessCorrection": "First isolated runner import lacked scripts/build-em.py; dependency exported from same frozen commit before successful run."
+  },
+  "reviewNotes": [
+    "pc86 image length below 0xfe00 follows supplier boot.s increment-before-unsigned-ja loop; actual ACK rounds odd final lengths, and the bound applies to produced bytes. This is a structural load bound, not a BSS/stack capacity gate.",
+    "Runner drains stdout and stderr together, rejects diagnostics/nonzero exited children, preserves trailing stdout, bounds observation bytes/deadline, and kills/reaps its own process session.",
+    "The POSIX skip decorator cannot skip this required hosted test cohort, because ACK EM CI runs on Ubuntu. No new skips were added to the native gate.",
+    "Host platform, runner architecture, provider profile/architecture, and actual inspected static ELF machine format agree by explicit checks. Source and provider content identities remain in receipts; true ARM64 qualification still requires hosted success."
+  ]
+}

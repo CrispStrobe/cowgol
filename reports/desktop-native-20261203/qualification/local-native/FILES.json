@@ -1,0 +1,30 @@
+{
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 1451,
+      "sha256": "bce6105b50c6ed7e3db911012eade612ff3f3ce75f2a5a16c7a36e6856a5e112"
+    },
+    {
+      "path": "archive-manifest.json",
+      "bytes": 17607,
+      "sha256": "eeacd70807c2b643766d6e2e919431dff0e2322f91a7fe1a959265cea091fa8d"
+    },
+    {
+      "path": "audit.json",
+      "bytes": 21483,
+      "sha256": "83d3f7f0c7cb8670e878f0cbe1f4cc26b05bf21d872da3eb012ad7148c850c7f"
+    },
+    {
+      "path": "selected-native-evidence.tar.gz",
+      "bytes": 743619,
+      "sha256": "9a8c3c4e9ca827fa28d1c0675cc7bdfe9a7e06f30f46e6c9dbd55f44a76f1e42"
+    },
+    {
+      "path": "verify.py",
+      "bytes": 4896,
+      "sha256": "fd2013ab6f7ccc6654c2760faa7f7a34ea2303d43c0f815f94c1f680bcd8b4a8"
+    }
+  ],
+  "scope": "Exact publication subset; original payload/archive bytes preserved and log gzip lossless."
+}

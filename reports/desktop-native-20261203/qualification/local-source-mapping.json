@@ -1,0 +1,54 @@
+{
+  "recordedAt": "2026-12-03T15:35:30.660521+00:00",
+  "remoteCandidate": "6ebaaa292ffb0454f400f927b204b759df913246",
+  "remoteTree": "1f10614467ace62a827ff13c56f9e5658ec4e786",
+  "focusedAndNativeLocalProducer": "5bddeee37709e8649b6e2f669108972223136847",
+  "localTree": "1f10614467ace62a827ff13c56f9e5658ec4e786",
+  "identicalTrees": true,
+  "semanticLaunchProducer": "a6af0b06e4f058bd95e538d959684a66438eb49b",
+  "semanticToRemoteChangedFiles": [
+    "reports/desktop-native-20261203/pc86-boundaries/receipt.json",
+    "reports/desktop-native-20261203/remote-start.json"
+  ],
+  "semanticImplementationUnchanged": true,
+  "em44": {
+    "static": 7,
+    "live": 147,
+    "failures": [],
+    "exclusions": [
+      {
+        "name": "interop22",
+        "model": "em22"
+      }
+    ]
+  },
+  "em22": {
+    "static": 9,
+    "live": 243,
+    "failures": [],
+    "exclusions": [
+      {
+        "name": "interop",
+        "model": "em44"
+      },
+      {
+        "name": "files",
+        "target": "pc86"
+      }
+    ]
+  },
+  "focusedEm": {
+    "methods": 63,
+    "errors": 0,
+    "failures": 0,
+    "skips": 0
+  },
+  "cgen": {
+    "methods": 3,
+    "errors": 0,
+    "failures": 0,
+    "skips": 0
+  },
+  "native": "running; completion is recorded separately",
+  "incompleteSdkAttempt": "Initial 54-method suite had two infrastructure errors because an older local ACK staging tree had no em22 descriptor; rebuilt the unchanged pinned ACK source with all required platforms and reran successfully."
+}
