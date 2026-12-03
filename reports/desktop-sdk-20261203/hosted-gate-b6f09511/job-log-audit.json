@@ -1,0 +1,377 @@
+{
+  "schemaVersion": 1,
+  "head": "b6f0951188ecd6ca52b7c9b35bdfedc9299471f3",
+  "expectedTree": "bb512d66368bed3f42ea075525b5ae8d64a8867e",
+  "previewCommit": "a97a731963c29822adfaa33318379e9234b9e6aa",
+  "requiredJobs": 22,
+  "successfulExecutionLogs": 20,
+  "failedExecutionLogs": 2,
+  "allRetrievedInitialCheckoutsMatch": true,
+  "allRequiredSuccessfulLogsBound": false,
+  "qualificationPassed": false,
+  "captureScope": "Complete decoded GitHub job log text, stored as UTF-8 without newline edits. Source tree equality is independently re-read from the GitHub Git commit API; original artifacts are preserved separately.",
+  "jobLogs": [
+    {
+      "jobId": 144534746621,
+      "workflow": "Brickwright C bridge",
+      "name": "cgen-host",
+      "checkpointJobId": 144534746621,
+      "conclusion": "success",
+      "path": "job-logs/144534746621.log",
+      "bytes": 35692,
+      "sha256": "e38924a220c90e0d178b90ef4eda1d81a006f4a1d6cfc94503b6c675e6fb07eb",
+      "gitBlob": "f1835a6d4b288ba460c75457ab2a7797bded29b2",
+      "initialCheckoutCommit": "a97a731963c29822adfaa33318379e9234b9e6aa",
+      "initialCheckoutTree": "bb512d66368bed3f42ea075525b5ae8d64a8867e",
+      "allLoggedCheckoutCommits": [
+        "a97a731963c29822adfaa33318379e9234b9e6aa"
+      ]
+    },
+    {
+      "jobId": 144543245302,
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "name": "Browser page and worker / chromium",
+      "checkpointJobId": 144543245302,
+      "conclusion": "success",
+      "path": "job-logs/144543245302.log",
+      "bytes": 72047,
+      "sha256": "902f6ffd8582c68588013fc104e5ccad3b13d02dd00a5c54d193bceb27aa3f01",
+      "gitBlob": "a2351a804b22e7dfe5fa5e582495c2b9f7670818",
+      "initialCheckoutCommit": "a97a731963c29822adfaa33318379e9234b9e6aa",
+      "initialCheckoutTree": "bb512d66368bed3f42ea075525b5ae8d64a8867e",
+      "allLoggedCheckoutCommits": [
+        "a97a731963c29822adfaa33318379e9234b9e6aa",
+        "7ae919fdd9c88901617d0379bb537152154868de"
+      ]
+    },
+    {
+      "jobId": 144543245204,
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "name": "Browser page and worker / firefox",
+      "checkpointJobId": 144543245204,
+      "conclusion": "success",
+      "path": "job-logs/144543245204.log",
+      "bytes": 85887,
+      "sha256": "a2c3a7f5b3c06d06e8541b0be586bc6baa233baa147a08f4990370ae6a7106d3",
+      "gitBlob": "f8db5491e4d39f40c8626b2cc70caf0c328715a6",
+      "initialCheckoutCommit": "a97a731963c29822adfaa33318379e9234b9e6aa",
+      "initialCheckoutTree": "bb512d66368bed3f42ea075525b5ae8d64a8867e",
+      "allLoggedCheckoutCommits": [
+        "a97a731963c29822adfaa33318379e9234b9e6aa",
+        "7ae919fdd9c88901617d0379bb537152154868de"
+      ]
+    },
+    {
+      "jobId": 144543245258,
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "name": "Browser page and worker / webkit",
+      "checkpointJobId": 144543245258,
+      "conclusion": "success",
+      "path": "job-logs/144543245258.log",
+      "bytes": 165828,
+      "sha256": "f338817fc1513c73cd2310442f5d4a85a5936bca759604585b2e720490e7bb49",
+      "gitBlob": "ced89e74cd47af2b7171a73708db2eef1fce7776",
+      "initialCheckoutCommit": "a97a731963c29822adfaa33318379e9234b9e6aa",
+      "initialCheckoutTree": "bb512d66368bed3f42ea075525b5ae8d64a8867e",
+      "allLoggedCheckoutCommits": [
+        "a97a731963c29822adfaa33318379e9234b9e6aa",
+        "7ae919fdd9c88901617d0379bb537152154868de"
+      ]
+    },
+    {
+      "jobId": 144534732723,
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "name": "Fresh compiler build and native COM comparison",
+      "checkpointJobId": 144534732723,
+      "conclusion": "success",
+      "path": "job-logs/144534732723.log",
+      "bytes": 139048,
+      "sha256": "bf1afb9d7acedad127505ac500c9769091b20df0c805a83bd3f69cc1c64c5f62",
+      "gitBlob": "ceff6c39a2dd16cfbad72c47f2be149ba10f64d4",
+      "initialCheckoutCommit": "a97a731963c29822adfaa33318379e9234b9e6aa",
+      "initialCheckoutTree": "bb512d66368bed3f42ea075525b5ae8d64a8867e",
+      "allLoggedCheckoutCommits": [
+        "a97a731963c29822adfaa33318379e9234b9e6aa",
+        "7ae919fdd9c88901617d0379bb537152154868de",
+        "0b3bcbc3b005cbb811d48e497eabcc6846d43001"
+      ]
+    },
+    {
+      "jobId": 144543245223,
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "name": "Node 22 / macos-15-intel",
+      "checkpointJobId": 144543245223,
+      "conclusion": "success",
+      "path": "job-logs/144543245223.log",
+      "bytes": 79131,
+      "sha256": "332552ab1759fb39478584aadefe8921c1c2cc5fbd6b7668ed6fe2015e1f5767",
+      "gitBlob": "b4a1440a6f053ae03dc371cd20db56e1df39e9bb",
+      "initialCheckoutCommit": "a97a731963c29822adfaa33318379e9234b9e6aa",
+      "initialCheckoutTree": "bb512d66368bed3f42ea075525b5ae8d64a8867e",
+      "allLoggedCheckoutCommits": [
+        "a97a731963c29822adfaa33318379e9234b9e6aa",
+        "7ae919fdd9c88901617d0379bb537152154868de"
+      ]
+    },
+    {
+      "jobId": 144543245283,
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "name": "Node 22 / ubuntu-24.04",
+      "checkpointJobId": 144543245283,
+      "conclusion": "success",
+      "path": "job-logs/144543245283.log",
+      "bytes": 70020,
+      "sha256": "90ad4320cf1f03c11d13bd0144c8e25ad1604b5e21afb0250c60d75bcaf1eb8e",
+      "gitBlob": "b3f725057c4b1730a78d0ebd5f74a0bfcb2e01fc",
+      "initialCheckoutCommit": "a97a731963c29822adfaa33318379e9234b9e6aa",
+      "initialCheckoutTree": "bb512d66368bed3f42ea075525b5ae8d64a8867e",
+      "allLoggedCheckoutCommits": [
+        "a97a731963c29822adfaa33318379e9234b9e6aa",
+        "7ae919fdd9c88901617d0379bb537152154868de"
+      ]
+    },
+    {
+      "jobId": 144543245285,
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "name": "Node 22 / windows-latest",
+      "checkpointJobId": 144543245285,
+      "conclusion": "success",
+      "path": "job-logs/144543245285.log",
+      "bytes": 78785,
+      "sha256": "50cadf0b308239df6089a401cdd1d4b1a6c8c1ccd343ec43aaddf5c118e72970",
+      "gitBlob": "e32ee7bd069bd1ac336e994fcf9ac89f9d607545",
+      "initialCheckoutCommit": "a97a731963c29822adfaa33318379e9234b9e6aa",
+      "initialCheckoutTree": "bb512d66368bed3f42ea075525b5ae8d64a8867e",
+      "allLoggedCheckoutCommits": [
+        "a97a731963c29822adfaa33318379e9234b9e6aa",
+        "7ae919fdd9c88901617d0379bb537152154868de"
+      ]
+    },
+    {
+      "jobId": 144534884476,
+      "workflow": "Cowgol isolated core and bootstrap",
+      "name": "isolated-core",
+      "checkpointJobId": 144534884476,
+      "conclusion": "success",
+      "path": "job-logs/144534884476.log",
+      "bytes": 41737,
+      "sha256": "e42b2334cce98e23d8fe799e70c7e748d1d5f2e0e26e7a1b3f0ca4826e615b71",
+      "gitBlob": "6d13dd7d319cf4616ced36b555ff17622dd9dc54",
+      "initialCheckoutCommit": "a97a731963c29822adfaa33318379e9234b9e6aa",
+      "initialCheckoutTree": "bb512d66368bed3f42ea075525b5ae8d64a8867e",
+      "allLoggedCheckoutCommits": [
+        "a97a731963c29822adfaa33318379e9234b9e6aa"
+      ]
+    },
+    {
+      "jobId": 144534883900,
+      "workflow": "Cowgol isolated core and bootstrap",
+      "name": "selected-targets",
+      "checkpointJobId": 144534883900,
+      "conclusion": "success",
+      "path": "job-logs/144534883900.log",
+      "bytes": 38251,
+      "sha256": "e666a640a0404626fcc62af4e808b8075a71f8110923c90ed32725ec498fe797",
+      "gitBlob": "ca2cce5689aaa944e2e4e9d9ce4589506c961d16",
+      "initialCheckoutCommit": "a97a731963c29822adfaa33318379e9234b9e6aa",
+      "initialCheckoutTree": "bb512d66368bed3f42ea075525b5ae8d64a8867e",
+      "allLoggedCheckoutCommits": [
+        "a97a731963c29822adfaa33318379e9234b9e6aa"
+      ]
+    },
+    {
+      "jobId": 144534909650,
+      "workflow": "Direct native tools and static musl outputs",
+      "name": "linux-native",
+      "checkpointJobId": 144534909650,
+      "conclusion": "success",
+      "path": "job-logs/144534909650.log",
+      "bytes": 69163,
+      "sha256": "a2876b5380efccf0b360d37852bccd749d6d078c4a4270a2343338f488fdc369",
+      "gitBlob": "b6040aa357817a186b15e7200c43610cd1569f8e",
+      "initialCheckoutCommit": "a97a731963c29822adfaa33318379e9234b9e6aa",
+      "initialCheckoutTree": "bb512d66368bed3f42ea075525b5ae8d64a8867e",
+      "allLoggedCheckoutCommits": [
+        "a97a731963c29822adfaa33318379e9234b9e6aa"
+      ]
+    },
+    {
+      "jobId": 144534909001,
+      "workflow": "Direct native tools and static musl outputs",
+      "name": "linux-native-arm64",
+      "checkpointJobId": 144534909001,
+      "conclusion": "success",
+      "path": "job-logs/144534909001.log",
+      "bytes": 68944,
+      "sha256": "2ad5d9aff691ce694d68a6d9481f1a6b1da144a65c71bffd0be496009ad98da6",
+      "gitBlob": "15e34030314addeac5ae4e540d066f2b0203798d",
+      "initialCheckoutCommit": "a97a731963c29822adfaa33318379e9234b9e6aa",
+      "initialCheckoutTree": "bb512d66368bed3f42ea075525b5ae8d64a8867e",
+      "allLoggedCheckoutCommits": [
+        "a97a731963c29822adfaa33318379e9234b9e6aa"
+      ]
+    },
+    {
+      "jobId": 144534704667,
+      "workflow": "Linux ARM/Thumb-2 LLVM provider",
+      "name": "linux-arm",
+      "checkpointJobId": 144534704667,
+      "conclusion": "success",
+      "path": "job-logs/144534704667.log",
+      "bytes": 61588,
+      "sha256": "842c85018d37d5b199562652759199e978fbb310f86b071af13c5527dd3195a1",
+      "gitBlob": "bd5ddc8ff40b19c526db76dab08ec5df88976276",
+      "initialCheckoutCommit": "a97a731963c29822adfaa33318379e9234b9e6aa",
+      "initialCheckoutTree": "bb512d66368bed3f42ea075525b5ae8d64a8867e",
+      "allLoggedCheckoutCommits": [
+        "a97a731963c29822adfaa33318379e9234b9e6aa"
+      ]
+    },
+    {
+      "jobId": 144534704954,
+      "workflow": "Linux i386 LLVM provider",
+      "name": "linux-i386",
+      "checkpointJobId": 144534704954,
+      "conclusion": "success",
+      "path": "job-logs/144534704954.log",
+      "bytes": 61167,
+      "sha256": "e840a39e648a809dc61a654dcec5ed28b32d940926b3072f16947a70e6539f5e",
+      "gitBlob": "83f2b96ba7549b0c2542d50202d2372d2e8dff93",
+      "initialCheckoutCommit": "a97a731963c29822adfaa33318379e9234b9e6aa",
+      "initialCheckoutTree": "bb512d66368bed3f42ea075525b5ae8d64a8867e",
+      "allLoggedCheckoutCommits": [
+        "a97a731963c29822adfaa33318379e9234b9e6aa"
+      ]
+    },
+    {
+      "jobId": 144534715745,
+      "workflow": "Native desktop Cgen SDKs",
+      "name": "desktop-cgen-macos-x86_64",
+      "checkpointJobId": 144554130747,
+      "conclusion": "success",
+      "path": "job-logs/144534715745.log",
+      "bytes": 44782,
+      "sha256": "36d1305639d586da7ab9a261806e79bc404b90e7243b0fa30cc04c8d89093155",
+      "gitBlob": "106e701b3aa983b305f24d411554bea2373779e5",
+      "initialCheckoutCommit": "a97a731963c29822adfaa33318379e9234b9e6aa",
+      "initialCheckoutTree": "bb512d66368bed3f42ea075525b5ae8d64a8867e",
+      "allLoggedCheckoutCommits": [
+        "a97a731963c29822adfaa33318379e9234b9e6aa"
+      ]
+    },
+    {
+      "jobId": 144534715648,
+      "workflow": "Native desktop Cgen SDKs",
+      "name": "desktop-sdk-linux-aarch64",
+      "checkpointJobId": 144554198149,
+      "conclusion": "success",
+      "path": "job-logs/144534715648.log",
+      "bytes": 40773,
+      "sha256": "6220f3da897cba3fca1074bdf9b08e035e43bbd6cc13daca9d0d743291b7d89d",
+      "gitBlob": "fc8f6b79e868dfaaba758dfb0133547a9c1dd134",
+      "initialCheckoutCommit": "a97a731963c29822adfaa33318379e9234b9e6aa",
+      "initialCheckoutTree": "bb512d66368bed3f42ea075525b5ae8d64a8867e",
+      "allLoggedCheckoutCommits": [
+        "a97a731963c29822adfaa33318379e9234b9e6aa"
+      ]
+    },
+    {
+      "jobId": 144534715620,
+      "workflow": "Native desktop Cgen SDKs",
+      "name": "desktop-sdk-linux-x86_64",
+      "checkpointJobId": 144554132233,
+      "conclusion": "success",
+      "path": "job-logs/144534715620.log",
+      "bytes": 41025,
+      "sha256": "3c219edc50788863ab81a674d19ae9f4a00b925d297d1bf3cf2126966059ab8a",
+      "gitBlob": "6ad74a65ff07b87d2ad016cd2e458efd9305e3a6",
+      "initialCheckoutCommit": "a97a731963c29822adfaa33318379e9234b9e6aa",
+      "initialCheckoutTree": "bb512d66368bed3f42ea075525b5ae8d64a8867e",
+      "allLoggedCheckoutCommits": [
+        "a97a731963c29822adfaa33318379e9234b9e6aa"
+      ]
+    },
+    {
+      "jobId": 144544281250,
+      "workflow": "Original-source compiler reproducibility",
+      "name": "Compare original-source Linux and macOS packages",
+      "checkpointJobId": 144544281250,
+      "conclusion": "success",
+      "path": "job-logs/144544281250.log",
+      "bytes": 41027,
+      "sha256": "8471a6c1ddbee9f169b28fa6ec013042876326dfbb812230654ff19cd286f613",
+      "gitBlob": "b69d8e0eb351b3b881de068923bc40dc0840030c",
+      "initialCheckoutCommit": "a97a731963c29822adfaa33318379e9234b9e6aa",
+      "initialCheckoutTree": "bb512d66368bed3f42ea075525b5ae8d64a8867e",
+      "allLoggedCheckoutCommits": [
+        "a97a731963c29822adfaa33318379e9234b9e6aa"
+      ]
+    },
+    {
+      "jobId": 144534931928,
+      "workflow": "Original-source compiler reproducibility",
+      "name": "Two original-source builds / macos-15-intel",
+      "checkpointJobId": 144534931928,
+      "conclusion": "success",
+      "path": "job-logs/144534931928.log",
+      "bytes": 132453,
+      "sha256": "e6bfe69e89c296898858dc695b7f4c1a82929f68acc6446cc83dea35c60d87ca",
+      "gitBlob": "0bfa4d9dee2fd453e5822081add55bb6ac959eb4",
+      "initialCheckoutCommit": "a97a731963c29822adfaa33318379e9234b9e6aa",
+      "initialCheckoutTree": "bb512d66368bed3f42ea075525b5ae8d64a8867e",
+      "allLoggedCheckoutCommits": [
+        "a97a731963c29822adfaa33318379e9234b9e6aa",
+        "0b3bcbc3b005cbb811d48e497eabcc6846d43001"
+      ]
+    },
+    {
+      "jobId": 144534931337,
+      "workflow": "Original-source compiler reproducibility",
+      "name": "Two original-source builds / ubuntu-24.04",
+      "checkpointJobId": 144534931337,
+      "conclusion": "success",
+      "path": "job-logs/144534931337.log",
+      "bytes": 121172,
+      "sha256": "e2bfef8eb28864556d4ab35a3e19a2cef4373d68c2453e2efbe0f953e1d379b7",
+      "gitBlob": "dda445d2f83993a38587bb2c651f5d106e63f47b",
+      "initialCheckoutCommit": "a97a731963c29822adfaa33318379e9234b9e6aa",
+      "initialCheckoutTree": "bb512d66368bed3f42ea075525b5ae8d64a8867e",
+      "allLoggedCheckoutCommits": [
+        "a97a731963c29822adfaa33318379e9234b9e6aa",
+        "0b3bcbc3b005cbb811d48e497eabcc6846d43001"
+      ]
+    },
+    {
+      "jobId": 144534715131,
+      "workflow": "C/C++ CI",
+      "name": "build-linux",
+      "checkpointJobId": null,
+      "conclusion": "failure",
+      "path": "job-logs/144534715131.log",
+      "bytes": 26778,
+      "sha256": "7b3eb4c2c76e43fab0ef2896dbb726e402cd5067ae317b5ae8e0db97f99194f5",
+      "gitBlob": "ff035a720d27427536b3560759bc8baca232c249",
+      "initialCheckoutCommit": "a97a731963c29822adfaa33318379e9234b9e6aa",
+      "initialCheckoutTree": "bb512d66368bed3f42ea075525b5ae8d64a8867e",
+      "allLoggedCheckoutCommits": [
+        "a97a731963c29822adfaa33318379e9234b9e6aa"
+      ]
+    },
+    {
+      "jobId": 144536875532,
+      "workflow": "C/C++ CI",
+      "name": "build-linux",
+      "checkpointJobId": 144536875532,
+      "conclusion": "failure",
+      "path": "job-logs/144536875532.log",
+      "bytes": 26963,
+      "sha256": "4f7c6ca0c1f5be09825f4c9e605ee5521c0e2c978ba834b85ab1cff57c57e793",
+      "gitBlob": "f0311ce6d292d3b99b8f8708f6ef504db991d1c2",
+      "initialCheckoutCommit": "a97a731963c29822adfaa33318379e9234b9e6aa",
+      "initialCheckoutTree": "bb512d66368bed3f42ea075525b5ae8d64a8867e",
+      "allLoggedCheckoutCommits": [
+        "a97a731963c29822adfaa33318379e9234b9e6aa"
+      ]
+    }
+  ]
+}

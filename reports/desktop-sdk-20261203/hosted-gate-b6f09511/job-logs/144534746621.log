@@ -1,0 +1,355 @@
+﻿2026-12-03T19:27:12.7878478Z Current runner version: '2.338.2'
+2026-12-03T19:27:12.7901562Z ##[group]Runner Image Provisioner
+2026-12-03T19:27:12.7902413Z Hosted Compute Agent
+2026-12-03T19:27:12.7902945Z Version: 20261111.635
+2026-12-03T19:27:12.7903645Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-03T19:27:12.7904338Z Build Date: 2026-11-11T01:49:01Z
+2026-12-03T19:27:12.7905020Z Worker ID: {92789957-8da5-48b1-894d-a096b0c605ec}
+2026-12-03T19:27:12.7905721Z Region: us-east-1
+2026-12-03T19:27:12.7906230Z Cloud: AWS
+2026-12-03T19:27:12.7906804Z ##[endgroup]
+2026-12-03T19:27:12.7908265Z ##[group]Operating System
+2026-12-03T19:27:12.7908988Z Ubuntu
+2026-12-03T19:27:12.7909500Z 24.04.5
+2026-12-03T19:27:12.7909956Z LTS
+2026-12-03T19:27:12.7910491Z ##[endgroup]
+2026-12-03T19:27:12.7911028Z ##[group]Runner Image
+2026-12-03T19:27:12.7911881Z Image: ubuntu-24.04
+2026-12-03T19:27:12.7912441Z Version: 20261129.29.1
+2026-12-03T19:27:12.7913710Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-03T19:27:12.7915275Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-03T19:27:12.7916215Z ##[endgroup]
+2026-12-03T19:27:12.7917306Z ##[group]GITHUB_TOKEN Permissions
+2026-12-03T19:27:12.7919604Z Contents: read
+2026-12-03T19:27:12.7920206Z Metadata: read
+2026-12-03T19:27:12.7920766Z ##[endgroup]
+2026-12-03T19:27:12.7923142Z Secret source: Actions
+2026-12-03T19:27:12.7924075Z Cache mode: write
+2026-12-03T19:27:12.7925005Z Prepare workflow directory
+2026-12-03T19:27:12.8299045Z Prepare all required actions
+2026-12-03T19:27:12.8349627Z Getting action download info
+2026-12-03T19:27:13.0683996Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-03T19:27:14.2277006Z Complete job name: cgen-host
+2026-12-03T19:27:14.2952225Z ##[group]Run actions/checkout@v4
+2026-12-03T19:27:14.2953057Z with:
+2026-12-03T19:27:14.2953468Z   repository: CrispStrobe/cowgol
+2026-12-03T19:27:14.2956748Z   token: ***
+2026-12-03T19:27:14.2957146Z   ssh-strict: true
+2026-12-03T19:27:14.2957570Z   ssh-user: git
+2026-12-03T19:27:14.2957995Z   persist-credentials: true
+2026-12-03T19:27:14.2958442Z   clean: true
+2026-12-03T19:27:14.2958899Z   sparse-checkout-cone-mode: true
+2026-12-03T19:27:14.2959377Z   fetch-depth: 1
+2026-12-03T19:27:14.2959821Z   fetch-tags: false
+2026-12-03T19:27:14.2960236Z   show-progress: true
+2026-12-03T19:27:14.2960697Z   lfs: false
+2026-12-03T19:27:14.2961141Z   submodules: false
+2026-12-03T19:27:14.2961776Z   set-safe-directory: true
+2026-12-03T19:27:14.2962263Z   allow-unsafe-pr-checkout: false
+2026-12-03T19:27:14.2962912Z env:
+2026-12-03T19:27:14.2963288Z   CC: cc
+2026-12-03T19:27:14.2963706Z   HOSTCC: cc
+2026-12-03T19:27:14.2964094Z   CXX: c++
+2026-12-03T19:27:14.2964468Z   HOSTCXX: c++
+2026-12-03T19:27:14.2964973Z   MAKE: make
+2026-12-03T19:27:14.2965349Z ##[endgroup]
+2026-12-03T19:27:16.6180208Z Syncing repository: CrispStrobe/cowgol
+2026-12-03T19:27:16.6181797Z ##[group]Getting Git version info
+2026-12-03T19:27:16.6182285Z Working directory is '/home/runner/work/cowgol/cowgol'
+2026-12-03T19:27:16.6182955Z [command]/usr/bin/git version
+2026-12-03T19:27:16.8557330Z git version 2.56.1
+2026-12-03T19:27:16.8569924Z ##[endgroup]
+2026-12-03T19:27:16.8582121Z Temporarily overriding HOME='/home/runner/work/_temp/50e6863d-3a77-4b31-b113-8cdcd1f02043' before making global git config changes
+2026-12-03T19:27:16.8587020Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T19:27:16.8587750Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cowgol/cowgol
+2026-12-03T19:27:16.8932478Z Deleting the contents of '/home/runner/work/cowgol/cowgol'
+2026-12-03T19:27:16.8934891Z ##[group]Initializing the repository
+2026-12-03T19:27:16.8937831Z [command]/usr/bin/git init /home/runner/work/cowgol/cowgol
+2026-12-03T19:27:16.9074107Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-03T19:27:16.9074709Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-03T19:27:16.9075485Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-03T19:27:16.9075919Z hint: call:
+2026-12-03T19:27:16.9076152Z hint:
+2026-12-03T19:27:16.9076515Z hint: 	git config --global init.defaultBranch <name>
+2026-12-03T19:27:16.9076884Z hint:
+2026-12-03T19:27:16.9077202Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-03T19:27:16.9077699Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-03T19:27:16.9078070Z hint:
+2026-12-03T19:27:16.9078336Z hint: 	git branch -m <name>
+2026-12-03T19:27:16.9078613Z hint:
+2026-12-03T19:27:16.9078963Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-03T19:27:16.9081683Z Initialized empty Git repository in /home/runner/work/cowgol/cowgol/.git/
+2026-12-03T19:27:16.9088960Z [command]/usr/bin/git remote add origin https://github.com/CrispStrobe/cowgol
+2026-12-03T19:27:16.9131164Z ##[endgroup]
+2026-12-03T19:27:16.9132181Z ##[group]Disabling automatic garbage collection
+2026-12-03T19:27:16.9132857Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-03T19:27:16.9154217Z ##[endgroup]
+2026-12-03T19:27:16.9154858Z ##[group]Setting up auth
+2026-12-03T19:27:16.9159084Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T19:27:16.9184940Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T19:27:17.2507138Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T19:27:17.2530862Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T19:27:17.2686590Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T19:27:17.2705577Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T19:27:17.2849766Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-03T19:27:17.2876285Z ##[endgroup]
+2026-12-03T19:27:17.2876952Z ##[group]Fetching the repository
+2026-12-03T19:27:17.2884969Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +a97a731963c29822adfaa33318379e9234b9e6aa:refs/remotes/pull/74/merge
+2026-12-03T19:27:20.8461577Z From https://github.com/CrispStrobe/cowgol
+2026-12-03T19:27:20.8462157Z  * [new ref]         a97a731963c29822adfaa33318379e9234b9e6aa -> pull/74/merge
+2026-12-03T19:27:20.8465508Z ##[endgroup]
+2026-12-03T19:27:20.8465948Z ##[group]Determining the checkout info
+2026-12-03T19:27:20.8467758Z ##[endgroup]
+2026-12-03T19:27:20.8472474Z [command]/usr/bin/git sparse-checkout disable
+2026-12-03T19:27:20.8537226Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-03T19:27:20.8560457Z ##[group]Checking out the ref
+2026-12-03T19:27:20.8562433Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/74/merge
+2026-12-03T19:27:21.3087419Z Note: switching to 'refs/remotes/pull/74/merge'.
+2026-12-03T19:27:21.3087718Z 
+2026-12-03T19:27:21.3087933Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-03T19:27:21.3088550Z changes and commit them, and you can discard any commits you make in this
+2026-12-03T19:27:21.3088974Z state without impacting any branches by switching back to a branch.
+2026-12-03T19:27:21.3089281Z 
+2026-12-03T19:27:21.3089488Z If you want to create a new branch to retain commits you create, you may
+2026-12-03T19:27:21.3089940Z do so (now or later) by using -c with the switch command. Example:
+2026-12-03T19:27:21.3090139Z 
+2026-12-03T19:27:21.3090454Z   git switch -c <new-branch-name>
+2026-12-03T19:27:21.3090796Z 
+2026-12-03T19:27:21.3090965Z Or undo this operation with:
+2026-12-03T19:27:21.3091373Z 
+2026-12-03T19:27:21.3091507Z   git switch -
+2026-12-03T19:27:21.3091692Z 
+2026-12-03T19:27:21.3091934Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-03T19:27:21.3092323Z 
+2026-12-03T19:27:21.3092684Z HEAD is now at a97a731 Merge b6f0951188ecd6ca52b7c9b35bdfedc9299471f3 into 009f142671e9c45aab8bb97e9d215f0379c9a0a1
+2026-12-03T19:27:21.3121704Z ##[endgroup]
+2026-12-03T19:27:21.3165783Z [command]/usr/bin/git log -1 --format=%H
+2026-12-03T19:27:21.3192796Z a97a731963c29822adfaa33318379e9234b9e6aa
+2026-12-03T19:27:21.3395225Z Prepare all required actions
+2026-12-03T19:27:21.3433095Z ##[group]Run ./.github/actions/build-metadata
+2026-12-03T19:27:21.3433373Z env:
+2026-12-03T19:27:21.3433599Z   CC: cc
+2026-12-03T19:27:21.3433875Z   HOSTCC: cc
+2026-12-03T19:27:21.3434088Z   CXX: c++
+2026-12-03T19:27:21.3434290Z   HOSTCXX: c++
+2026-12-03T19:27:21.3434496Z   MAKE: make
+2026-12-03T19:27:21.3434723Z ##[endgroup]
+2026-12-03T19:27:21.3479494Z ##[start-action display=Run python -m pip install --disable-pip-version-check --target "$RUNNER_TEMP/cowgol-build-metadata" -r requirements-build.txt;id=__self.__run]
+2026-12-03T19:27:21.3518282Z ##[group]Run python -m pip install --disable-pip-version-check --target "$RUNNER_TEMP/cowgol-build-metadata" -r requirements-build.txt
+2026-12-03T19:27:21.3519148Z [36;1mpython -m pip install --disable-pip-version-check --target "$RUNNER_TEMP/cowgol-build-metadata" -r requirements-build.txt[0m
+2026-12-03T19:27:21.3519670Z [36;1mpython - <<'PY'[0m
+2026-12-03T19:27:21.3520016Z [36;1mimport os[0m
+2026-12-03T19:27:21.3520254Z [36;1mfrom pathlib import Path[0m
+2026-12-03T19:27:21.3520630Z [36;1mprefix = str(Path(os.environ['RUNNER_TEMP']) / 'cowgol-build-metadata')[0m
+2026-12-03T19:27:21.3521029Z [36;1mprevious = os.environ.get('PYTHONPATH')[0m
+2026-12-03T19:27:21.3521585Z [36;1mvalue = prefix + (os.pathsep + previous if previous else '')[0m
+2026-12-03T19:27:21.3522032Z [36;1mwith open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as stream:[0m
+2026-12-03T19:27:21.3522484Z [36;1m    stream.write('PYTHONPATH=' + value + '\n')[0m
+2026-12-03T19:27:21.3522805Z [36;1mPY[0m
+2026-12-03T19:27:21.9107851Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-03T19:27:21.9108239Z env:
+2026-12-03T19:27:21.9108588Z   CC: cc
+2026-12-03T19:27:21.9108794Z   HOSTCC: cc
+2026-12-03T19:27:21.9109119Z   CXX: c++
+2026-12-03T19:27:21.9109334Z   HOSTCXX: c++
+2026-12-03T19:27:21.9109568Z   MAKE: make
+2026-12-03T19:27:21.9109778Z ##[endgroup]
+2026-12-03T19:27:24.1952493Z Ignoring typing_extensions: markers 'python_version < "3.12"' don't match your environment
+2026-12-03T19:27:24.3753760Z Collecting dulwich==1.2.22 (from -r requirements-build.txt (line 4))
+2026-12-03T19:27:24.3981485Z   Downloading dulwich-1.2.22-py3-none-any.whl (763 kB)
+2026-12-03T19:27:24.4216611Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 763.6/763.6 kB 34.7 MB/s eta 0:00:00
+2026-12-03T19:27:24.4439443Z Collecting urllib3==2.8.0 (from -r requirements-build.txt (line 5))
+2026-12-03T19:27:24.4466674Z   Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+2026-12-03T19:27:24.4494267Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 135.7/135.7 kB 88.2 MB/s eta 0:00:00
+2026-12-03T19:27:24.6878284Z Installing collected packages: urllib3, dulwich
+2026-12-03T19:27:25.0606333Z Successfully installed dulwich-1.2.22 urllib3-2.8.0
+2026-12-03T19:27:25.1500096Z ##[end-action id=__self.__run;outcome=success;conclusion=success;duration_ms=3801]
+2026-12-03T19:27:25.1534047Z ##[group]Run python3 -m unittest discover -s tests -p test_brickwright.py -v
+2026-12-03T19:27:25.1534514Z [36;1mpython3 -m unittest discover -s tests -p test_brickwright.py -v[0m
+2026-12-03T19:27:25.1534938Z [36;1mpython3 -m unittest discover -s tests -p test_brickwright_build.py -v[0m
+2026-12-03T19:27:25.1535341Z [36;1mpython3 tests/test_artifact_contract.py -v[0m
+2026-12-03T19:27:25.1535769Z [36;1mpython3 tests/test_platform_catalog.py -v[0m
+2026-12-03T19:27:25.1536063Z [36;1mpython3 tests/test_driver_outputs.py -v[0m
+2026-12-03T19:27:25.1536363Z [36;1mpython3 tests/test_image_validation.py -v[0m
+2026-12-03T19:27:25.1536709Z [36;1mpython3 tests/test_qualification_requirements.py -v[0m
+2026-12-03T19:27:25.1537025Z [36;1mpython3 tests/test_cgen_division.py -v[0m
+2026-12-03T19:27:25.1537327Z [36;1mpython3 tests/test_cgen_file_runtime.py -v[0m
+2026-12-03T19:27:25.1537640Z [36;1mpython3 tests/test_cpmemu_fileio.py -v[0m
+2026-12-03T19:27:25.1538007Z [36;1mpython3 tests/test_frontend_boundaries.py -v[0m
+2026-12-03T19:27:25.1567813Z shell: /usr/bin/bash -e {0}
+2026-12-03T19:27:25.1568107Z env:
+2026-12-03T19:27:25.1568358Z   CC: cc
+2026-12-03T19:27:25.1568586Z   HOSTCC: cc
+2026-12-03T19:27:25.1568793Z   CXX: c++
+2026-12-03T19:27:25.1568998Z   HOSTCXX: c++
+2026-12-03T19:27:25.1569236Z   MAKE: make
+2026-12-03T19:27:25.1569526Z   PYTHONPATH: /home/runner/work/_temp/cowgol-build-metadata
+2026-12-03T19:27:25.1569869Z ##[endgroup]
+2026-12-03T19:27:31.7222369Z test_environment_bootstrap_executable_replacement_invalidates_cache (test_brickwright.BootstrapProviderIdentityTests.test_environment_bootstrap_executable_replacement_invalidates_cache) ... ok
+2026-12-03T19:27:37.1274044Z test_explicit_bootstrap_wrapper_replacement_invalidates_cache (test_brickwright.BootstrapProviderIdentityTests.test_explicit_bootstrap_wrapper_replacement_invalidates_cache) ... ok
+2026-12-03T19:27:39.7202853Z test_avr_compiler_selection_honours_explicit_overrides (test_brickwright.CompilerTests.test_avr_compiler_selection_honours_explicit_overrides) ... ok
+2026-12-03T19:27:39.7548804Z test_bad_ram_size_rejected_before_output (test_brickwright.CompilerTests.test_bad_ram_size_rejected_before_output) ... ok
+2026-12-03T19:27:39.8252212Z test_c_export_is_standalone (test_brickwright.CompilerTests.test_c_export_is_standalone) ... ok
+2026-12-03T19:27:39.8628311Z test_cached_bootstrap_is_reused (test_brickwright.CompilerTests.test_cached_bootstrap_is_reused) ... ok
+2026-12-03T19:27:39.9332136Z test_cgen_output_must_not_replace_host_source (test_brickwright.CompilerTests.test_cgen_output_must_not_replace_host_source) ... ok
+2026-12-03T19:27:39.9714934Z test_compile_error_preserves_existing_output (test_brickwright.CompilerTests.test_compile_error_preserves_existing_output) ... ok
+2026-12-03T19:27:40.0758876Z test_eater_rom_and_labels_must_have_distinct_destinations (test_brickwright.CompilerTests.test_eater_rom_and_labels_must_have_distinct_destinations) ... ok
+2026-12-03T19:27:40.2433665Z test_embedded_console_export_is_standalone_and_uses_selected_arena (test_brickwright.CompilerTests.test_embedded_console_export_is_standalone_and_uses_selected_arena) ... ok
+2026-12-03T19:27:40.3232121Z test_embedded_console_keeps_missing_host_operations_as_link_errors (test_brickwright.CompilerTests.test_embedded_console_keeps_missing_host_operations_as_link_errors) ... ok
+2026-12-03T19:27:40.4117386Z test_embedded_console_profile_runs_native_arrays_pointers_and_division (test_brickwright.CompilerTests.test_embedded_console_profile_runs_native_arrays_pointers_and_division) ... ok
+2026-12-03T19:27:40.4925644Z test_embedded_host_controls_entrypoint_and_ram (test_brickwright.CompilerTests.test_embedded_host_controls_entrypoint_and_ram) ... ok
+2026-12-03T19:27:40.6212398Z test_every_canvas_circuit_turtle_and_console_callback (test_brickwright.CompilerTests.test_every_canvas_circuit_turtle_and_console_callback) ... ok
+2026-12-03T19:27:40.6612400Z test_linker_refuses_combined_call_workspaces_before_they_wrap (test_brickwright.CompilerTests.test_linker_refuses_combined_call_workspaces_before_they_wrap) ... ok
+2026-12-03T19:27:40.7509765Z test_local_include_takes_precedence_over_common_runtime (test_brickwright.CompilerTests.test_local_include_takes_precedence_over_common_runtime) ... ok
+2026-12-03T19:27:40.8273170Z test_missing_host_callback_is_link_error (test_brickwright.CompilerTests.test_missing_host_callback_is_link_error) ... ok
+2026-12-03T19:27:40.9076712Z test_native_hello_and_paths_with_spaces (test_brickwright.CompilerTests.test_native_hello_and_paths_with_spaces) ... ok
+2026-12-03T19:27:40.9903312Z test_no_args_supports_host_entrypoint_without_allocator (test_brickwright.CompilerTests.test_no_args_supports_host_entrypoint_without_allocator) ... ok
+2026-12-03T19:27:41.2549868Z test_oversized_arrays_records_and_static_frames_are_refused (test_brickwright.CompilerTests.test_oversized_arrays_records_and_static_frames_are_refused) ... ok
+2026-12-03T19:27:41.3502909Z test_portable_console_handles_signed_limits_and_text (test_brickwright.CompilerTests.test_portable_console_handles_signed_limits_and_text) ... ok
+2026-12-03T19:27:41.3887301Z test_portable_console_refuses_non_console_calls (test_brickwright.CompilerTests.test_portable_console_refuses_non_console_calls) ... ok
+2026-12-03T19:27:42.9237405Z test_runtime_integer_and_control_flow_regression (test_brickwright.CompilerTests.test_runtime_integer_and_control_flow_regression) ... ok
+2026-12-03T19:27:43.0412104Z test_sb3_creator_generated_loop_and_active_low_fixture (test_brickwright.CompilerTests.test_sb3_creator_generated_loop_and_active_low_fixture) ... ok
+2026-12-03T19:27:46.9576799Z test_target_drivers_reject_source_output_aliases_before_building (test_brickwright.CompilerTests.test_target_drivers_reject_source_output_aliases_before_building) ... ok
+2026-12-03T19:27:46.9578116Z 
+2026-12-03T19:27:46.9578382Z ----------------------------------------------------------------------
+2026-12-03T19:27:46.9579381Z Ran 25 tests in 21.677s
+2026-12-03T19:27:46.9579640Z 
+2026-12-03T19:27:46.9579849Z OK
+2026-12-03T19:27:50.1780480Z test_every_catalog_target_rejects_conflicting_outputs_before_building (test_brickwright_build.ArtifactTests.test_every_catalog_target_rejects_conflicting_outputs_before_building) ... ok
+2026-12-03T19:27:53.0204282Z test_failed_target_build_keeps_previous_artifacts (test_brickwright_build.ArtifactTests.test_failed_target_build_keeps_previous_artifacts) ... ok
+2026-12-03T19:27:53.6949699Z test_host_artifacts_execute_and_match_published_hashes (test_brickwright_build.ArtifactTests.test_host_artifacts_execute_and_match_published_hashes) ... ok
+2026-12-03T19:27:53.9650063Z test_manifest_and_ci_matrix_resolve_real_paths (test_brickwright_build.ArtifactTests.test_manifest_and_ci_matrix_resolve_real_paths) ... ok
+2026-12-03T19:27:54.0029590Z test_public_make_listing_works_without_legacy_build_graph (test_brickwright_build.ArtifactTests.test_public_make_listing_works_without_legacy_build_graph) ... ok
+2026-12-03T19:27:54.0383753Z test_unknown_target_does_not_create_output (test_brickwright_build.ArtifactTests.test_unknown_target_does_not_create_output) ... ok
+2026-12-03T19:27:54.0384713Z 
+2026-12-03T19:27:54.0385003Z ----------------------------------------------------------------------
+2026-12-03T19:27:54.0385842Z Ran 6 tests in 7.037s
+2026-12-03T19:27:54.0386118Z 
+2026-12-03T19:27:54.0386270Z OK
+2026-12-03T19:27:54.3904177Z test_actual_host_build_passes_catalog_verification (__main__.ArtifactContractTests.test_actual_host_build_passes_catalog_verification) ... ok
+2026-12-03T19:27:54.5456913Z test_cli_expected_identity_and_multiple_directories (__main__.ArtifactContractTests.test_cli_expected_identity_and_multiple_directories) ... ok
+2026-12-03T19:27:54.5469212Z test_duplicate_json_members_are_rejected_at_every_level (__main__.ArtifactContractTests.test_duplicate_json_members_are_rejected_at_every_level) ... ok
+2026-12-03T19:27:54.5589256Z test_every_catalog_contract_is_accepted (__main__.ArtifactContractTests.test_every_catalog_contract_is_accepted) ... ok
+2026-12-03T19:27:54.6111694Z test_every_required_payload_is_mandatory_even_if_removed_from_manifest (__main__.ArtifactContractTests.test_every_required_payload_is_mandatory_even_if_removed_from_manifest) ... ok
+2026-12-03T19:27:54.6117880Z test_expected_target_and_revision_reject_otherwise_valid_bundles (__main__.ArtifactContractTests.test_expected_target_and_revision_reject_otherwise_valid_bundles) ... ok
+2026-12-03T19:27:54.6129269Z test_extra_and_duplicate_manifest_payloads_are_rejected (__main__.ArtifactContractTests.test_extra_and_duplicate_manifest_payloads_are_rejected) ... ok
+2026-12-03T19:27:54.7935642Z test_malformed_entries_fail_cleanly (__main__.ArtifactContractTests.test_malformed_entries_fail_cleanly) ... ok
+2026-12-03T19:27:54.7946718Z test_manifest_must_be_a_regular_object (__main__.ArtifactContractTests.test_manifest_must_be_a_regular_object) ... ok
+2026-12-03T19:27:54.7962212Z test_metadata_fields_cannot_be_omitted (__main__.ArtifactContractTests.test_metadata_fields_cannot_be_omitted) ... ok
+2026-12-03T19:27:54.7979155Z test_missing_modified_and_symlinked_payloads_are_rejected (__main__.ArtifactContractTests.test_missing_modified_and_symlinked_payloads_are_rejected) ... ok
+2026-12-03T19:27:54.7997162Z test_unknown_or_mismatched_identity_is_rejected (__main__.ArtifactContractTests.test_unknown_or_mismatched_identity_is_rejected) ... ok
+2026-12-03T19:27:54.8243903Z test_unmanifested_directory_members_are_rejected_for_every_target (__main__.ArtifactContractTests.test_unmanifested_directory_members_are_rejected_for_every_target) ... ok
+2026-12-03T19:27:54.8244634Z 
+2026-12-03T19:27:54.8652461Z ----------------------------------------------------------------------
+2026-12-03T19:27:54.8653051Z Ran 13 tests in 0.741s
+2026-12-03T19:27:54.8653370Z 
+2026-12-03T19:27:54.8653490Z OK
+2026-12-03T19:27:54.8654291Z test_every_artifact_target_is_built_by_its_declared_workflow (__main__.PlatformCatalogTests.test_every_artifact_target_is_built_by_its_declared_workflow) ... ok
+2026-12-03T19:27:54.8677846Z test_every_artifact_upload_follows_identity_verification (__main__.PlatformCatalogTests.test_every_artifact_upload_follows_identity_verification) ... ok
+2026-12-03T19:27:54.8710892Z test_native_qualification_matches_every_configured_toolchain (__main__.PlatformCatalogTests.test_native_qualification_matches_every_configured_toolchain) ... ok
+2026-12-03T19:27:54.8712111Z 
+2026-12-03T19:27:54.8712319Z ----------------------------------------------------------------------
+2026-12-03T19:27:54.8712900Z Ran 3 tests in 0.007s
+2026-12-03T19:27:54.8713102Z 
+2026-12-03T19:27:54.8713238Z OK
+2026-12-03T19:27:54.9378428Z test_8051_bundle_rejects_a_conflicting_member_before_building (__main__.OutputPublicationTests.test_8051_bundle_rejects_a_conflicting_member_before_building) ... ok
+2026-12-03T19:27:54.9385963Z test_all_candidates_are_read_before_publishing_any_member (__main__.OutputPublicationTests.test_all_candidates_are_read_before_publishing_any_member) ... ok
+2026-12-03T19:27:54.9393861Z test_image_and_sidecar_conflicts_are_rejected_without_changing_files (__main__.OutputPublicationTests.test_image_and_sidecar_conflicts_are_rejected_without_changing_files) ... ok
+2026-12-03T19:27:54.9406080Z test_sdk_conflicting_file_or_directory_preserves_every_old_output (__main__.OutputPublicationTests.test_sdk_conflicting_file_or_directory_preserves_every_old_output) ... ok
+2026-12-03T19:27:54.9414514Z test_sdk_success_preserves_unrelated_files_and_refuses_symlink_members (__main__.OutputPublicationTests.test_sdk_success_preserves_unrelated_files_and_refuses_symlink_members) ... ok
+2026-12-03T19:27:54.9422225Z test_successful_publication_preserves_bytes_modes_and_source_candidates (__main__.OutputPublicationTests.test_successful_publication_preserves_bytes_modes_and_source_candidates) ... ok
+2026-12-03T19:27:54.9474816Z test_wasm_tool_outputs_are_validated_before_any_compilation (__main__.OutputPublicationTests.test_wasm_tool_outputs_are_validated_before_any_compilation) ... ok
+2026-12-03T19:27:54.9550922Z test_wasm_tool_publication_preserves_all_outputs_on_staging_failure (__main__.OutputPublicationTests.test_wasm_tool_publication_preserves_all_outputs_on_staging_failure) ... ok
+2026-12-03T19:27:54.9552492Z 
+2026-12-03T19:27:54.9552734Z ----------------------------------------------------------------------
+2026-12-03T19:27:54.9553173Z Ran 8 tests in 0.019s
+2026-12-03T19:27:54.9553346Z 
+2026-12-03T19:27:54.9553502Z OK
+2026-12-03T19:27:55.0114109Z test_fixed_flash_origins_are_preserved (__main__.FirmwareImageValidationTests.test_fixed_flash_origins_are_preserved) ... ok
+2026-12-03T19:27:55.0117039Z test_sdk_hex_rejects_overlapping_data_and_bad_entry_addresses (__main__.FirmwareImageValidationTests.test_sdk_hex_rejects_overlapping_data_and_bad_entry_addresses) ... ok
+2026-12-03T19:27:55.0126732Z test_undeclared_board_images_are_rejected (__main__.FirmwareImageValidationTests.test_undeclared_board_images_are_rejected) ... ok
+2026-12-03T19:27:55.0165040Z test_wrong_fixed_flash_offsets_preserve_previous_bundle (__main__.FirmwareImageValidationTests.test_wrong_fixed_flash_offsets_preserve_previous_bundle) ... ok
+2026-12-03T19:27:55.0167308Z test_zero_memory_elf_segments_cannot_hide_file_bytes (__main__.FirmwareImageValidationTests.test_zero_memory_elf_segments_cannot_hide_file_bytes) ... ok
+2026-12-03T19:27:55.0167807Z 
+2026-12-03T19:27:55.0167980Z ----------------------------------------------------------------------
+2026-12-03T19:27:55.0168315Z Ran 5 tests in 0.008s
+2026-12-03T19:27:55.0168456Z 
+2026-12-03T19:27:55.0168578Z OK
+2026-12-03T19:27:55.2544425Z test_optional_local_suites_keep_explicit_skips (__main__.QualificationRequirementTests.test_optional_local_suites_keep_explicit_skips) ... ok
+2026-12-03T19:27:55.7391925Z test_required_suites_cannot_succeed_by_skipping (__main__.QualificationRequirementTests.test_required_suites_cannot_succeed_by_skipping) ... ok
+2026-12-03T19:27:55.7393121Z 
+2026-12-03T19:27:55.7393393Z ----------------------------------------------------------------------
+2026-12-03T19:27:55.7394128Z Ran 2 tests in 0.684s
+2026-12-03T19:27:55.7394445Z 
+2026-12-03T19:27:55.7394696Z OK
+2026-12-03T19:27:58.5822394Z test_case_labels_match_selector_width_including_signed_minimum (__main__.CgenDivisionTests.test_case_labels_match_selector_width_including_signed_minimum) ... ok
+2026-12-03T19:27:58.5889953Z test_constant_zero_divisors_report_a_source_error (__main__.CgenDivisionTests.test_constant_zero_divisors_report_a_source_error) ... ok
+2026-12-03T19:27:58.7791545Z test_divmods32_runtime_wrappers_share_backend_overflow_semantics (__main__.CgenDivisionTests.test_divmods32_runtime_wrappers_share_backend_overflow_semantics) ... ok
+2026-12-03T19:28:00.3921429Z test_literal_divisors_use_the_operand_width_and_signedness (__main__.CgenDivisionTests.test_literal_divisors_use_the_operand_width_and_signedness) ... ok
+2026-12-03T19:28:01.4742811Z test_representable_wide_results_remain_constants_and_initializers (__main__.CgenDivisionTests.test_representable_wide_results_remain_constants_and_initializers) ... ok
+2026-12-03T19:28:03.9104772Z test_typed_constant_folding_matches_variable_widths (__main__.CgenDivisionTests.test_typed_constant_folding_matches_variable_widths) ... ok
+2026-12-03T19:28:04.5153193Z test_unsigned_multiplication_does_not_overflow_promoted_signed_int (__main__.CgenDivisionTests.test_unsigned_multiplication_does_not_overflow_promoted_signed_int) ... ok
+2026-12-03T19:28:05.1753467Z test_variable_and_literal_divisors_wrap_with_defined_remainders (__main__.CgenDivisionTests.test_variable_and_literal_divisors_wrap_with_defined_remainders) ... ok
+2026-12-03T19:28:05.3104144Z test_wide_constant_expressions_preserve_bits_beyond_literal_storage (__main__.CgenDivisionTests.test_wide_constant_expressions_preserve_bits_beyond_literal_storage) ... ok
+2026-12-03T19:28:05.5887141Z test_wide_literal_rewrites_keep_64bit_arithmetic (__main__.CgenDivisionTests.test_wide_literal_rewrites_keep_64bit_arithmetic) ... ok
+2026-12-03T19:28:06.0172663Z test_zero_divisors_still_reach_the_runtime_operator (__main__.CgenDivisionTests.test_zero_divisors_still_reach_the_runtime_operator) ... ok
+2026-12-03T19:28:06.0173323Z 
+2026-12-03T19:28:06.0173462Z ----------------------------------------------------------------------
+2026-12-03T19:28:06.0173774Z Ran 11 tests in 10.230s
+2026-12-03T19:28:08.7238246Z 
+2026-12-03T19:28:08.7238694Z OK
+2026-12-03T19:28:08.7239374Z test_bootstrap_stages_reject_truncated_outputs_and_recover (__main__.CgenFileRuntimeTests.test_bootstrap_stages_reject_truncated_outputs_and_recover) ... ok
+2026-12-03T19:28:08.9633775Z test_real_short_file_write_and_fresh_recovery (__main__.CgenFileRuntimeTests.test_real_short_file_write_and_fresh_recovery) ... ok
+2026-12-03T19:28:09.1373421Z test_write_and_close_fault_contracts (__main__.CgenFileRuntimeTests.test_write_and_close_fault_contracts) ... ok
+2026-12-03T19:28:09.1374592Z 
+2026-12-03T19:28:09.1374981Z ----------------------------------------------------------------------
+2026-12-03T19:28:09.1375394Z Ran 3 tests in 3.072s
+2026-12-03T19:28:09.1375535Z 
+2026-12-03T19:28:09.1375609Z OK
+2026-12-03T19:28:09.3612971Z test_absent_delete_and_undefined_drive_keep_unrelated_cache (__main__.CpmemuFileCacheTests.test_absent_delete_and_undefined_drive_keep_unrelated_cache) ... ok
+2026-12-03T19:28:09.3620048Z test_absent_rename_preserves_cached_destination (__main__.CpmemuFileCacheTests.test_absent_rename_preserves_cached_destination) ... ok
+2026-12-03T19:28:09.3627731Z test_create_keeps_existing_contents_without_truncation (__main__.CpmemuFileCacheTests.test_create_keeps_existing_contents_without_truncation) ... ok
+2026-12-03T19:28:09.3635245Z test_create_upgrades_cached_readonly_with_create_flags (__main__.CpmemuFileCacheTests.test_create_upgrades_cached_readonly_with_create_flags) ... ok
+2026-12-03T19:28:09.3642924Z test_failed_rename_preserves_both_cached_descriptors (__main__.CpmemuFileCacheTests.test_failed_rename_preserves_both_cached_descriptors) ... ok
+2026-12-03T19:28:09.3650198Z test_failed_unlink_reports_failure_and_keeps_cached_descriptor (__main__.CpmemuFileCacheTests.test_failed_unlink_reports_failure_and_keeps_cached_descriptor) ... ok
+2026-12-03T19:28:09.3657945Z test_partial_wildcard_delete_preserves_failed_name (__main__.CpmemuFileCacheTests.test_partial_wildcard_delete_preserves_failed_name) ... ok
+2026-12-03T19:28:09.3665299Z test_readonly_delete_recreate_writes_new_path (__main__.CpmemuFileCacheTests.test_readonly_delete_recreate_writes_new_path) ... ok
+2026-12-03T19:28:09.3673582Z test_rename_invalidates_actual_destination_on_source_drive (__main__.CpmemuFileCacheTests.test_rename_invalidates_actual_destination_on_source_drive) ... ok
+2026-12-03T19:28:09.3681469Z test_rename_invalidates_source_and_replaced_destination (__main__.CpmemuFileCacheTests.test_rename_invalidates_source_and_replaced_destination) ... ok
+2026-12-03T19:28:09.3689414Z test_wildcard_invalidates_only_deleted_names_on_selected_drive (__main__.CpmemuFileCacheTests.test_wildcard_invalidates_only_deleted_names_on_selected_drive) ... ok
+2026-12-03T19:28:09.3696600Z test_writable_delete_recreate_writes_new_path (__main__.CpmemuFileCacheTests.test_writable_delete_recreate_writes_new_path) ... ok
+2026-12-03T19:28:09.3697682Z 
+2026-12-03T19:28:09.3698677Z ----------------------------------------------------------------------
+2026-12-03T19:28:09.3699417Z Ran 12 tests in 0.190s
+2026-12-03T19:28:09.3699669Z 
+2026-12-03T19:28:09.3699968Z OK
+2026-12-03T19:28:11.8573615Z test_folded_shifts_enforce_the_same_count_type_as_runtime_shifts (__main__.FrontendBoundaryTests.test_folded_shifts_enforce_the_same_count_type_as_runtime_shifts) ... ok
+2026-12-03T19:28:11.8609533Z test_folded_shifts_reject_pointer_operands (__main__.FrontendBoundaryTests.test_folded_shifts_reject_pointer_operands) ... ok
+2026-12-03T19:28:11.8901925Z test_numeric_tokens_do_not_silently_discard_high_bits (__main__.FrontendBoundaryTests.test_numeric_tokens_do_not_silently_discard_high_bits) ... ok
+2026-12-03T19:28:12.1245118Z test_numeric_tokens_preserve_the_complete_32bit_range (__main__.FrontendBoundaryTests.test_numeric_tokens_preserve_the_complete_32bit_range) ... ok
+2026-12-03T19:28:12.1340976Z test_numeric_tokens_require_digits_after_a_base_prefix (__main__.FrontendBoundaryTests.test_numeric_tokens_require_digits_after_a_base_prefix) ... ok
+2026-12-03T19:28:12.2129040Z test_record_offsets_are_checked_before_narrowing (__main__.FrontendBoundaryTests.test_record_offsets_are_checked_before_narrowing) ... ok
+2026-12-03T19:28:12.3720383Z test_typed_constant_shifts_accept_runtime_counts (__main__.FrontendBoundaryTests.test_typed_constant_shifts_accept_runtime_counts) ... ok
+2026-12-03T19:28:12.3738516Z test_untyped_constant_shift_with_runtime_count_requires_a_type (__main__.FrontendBoundaryTests.test_untyped_constant_shift_with_runtime_count_requires_a_type) ... ok
+2026-12-03T19:28:12.5424850Z test_untyped_relational_comparisons_use_signed_literal_values (__main__.FrontendBoundaryTests.test_untyped_relational_comparisons_use_signed_literal_values) ... ok
+2026-12-03T19:28:12.5426232Z 
+2026-12-03T19:28:12.5426750Z ----------------------------------------------------------------------
+2026-12-03T19:28:12.5427493Z Ran 9 tests in 3.126s
+2026-12-03T19:28:12.5427774Z 
+2026-12-03T19:28:12.5428021Z OK
+2026-12-03T19:28:12.5611708Z Post job cleanup.
+2026-12-03T19:28:12.6210586Z [command]/usr/bin/git version
+2026-12-03T19:28:12.6242027Z git version 2.56.1
+2026-12-03T19:28:12.6271977Z Temporarily overriding HOME='/home/runner/work/_temp/a59cfa20-3678-475a-a2ee-7a7b0bfc8482' before making global git config changes
+2026-12-03T19:28:12.6272719Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T19:28:12.6276963Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cowgol/cowgol
+2026-12-03T19:28:12.6304922Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T19:28:12.6332485Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T19:28:12.6519177Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T19:28:12.6540403Z http.https://github.com/.extraheader
+2026-12-03T19:28:12.6547211Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-03T19:28:12.6568726Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T19:28:12.6796298Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T19:28:12.6848873Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T19:28:12.7122231Z Cleaning up orphan processes
+2026-12-03T19:28:12.7369292Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

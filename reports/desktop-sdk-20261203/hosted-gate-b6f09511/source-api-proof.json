@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "recordedUtc": "2026-12-03 20:19:14 UTC",
+  "head": {
+    "sha": "b6f0951188ecd6ca52b7c9b35bdfedc9299471f3",
+    "node_id": "C_kwDOV--dLdoAKGI2ZjA5NTExODhlY2Q2Y2E1MmI3YzliMzViZGZlZGM5Mjk5NDcxZjM",
+    "url": "https://api.github.com/repos/CrispStrobe/cowgol/git/commits/b6f0951188ecd6ca52b7c9b35bdfedc9299471f3",
+    "html_url": "https://github.com/CrispStrobe/cowgol/commit/b6f0951188ecd6ca52b7c9b35bdfedc9299471f3",
+    "author": {
+      "name": "CrispStrobe",
+      "email": "154636388+CrispStrobe@users.noreply.github.com",
+      "date": "2026-12-03T19:26:44Z"
+    },
+    "committer": {
+      "name": "CrispStrobe",
+      "email": "154636388+CrispStrobe@users.noreply.github.com",
+      "date": "2026-12-03T19:26:44Z"
+    },
+    "tree": {
+      "sha": "bb512d66368bed3f42ea075525b5ae8d64a8867e",
+      "url": "https://api.github.com/repos/CrispStrobe/cowgol/git/trees/bb512d66368bed3f42ea075525b5ae8d64a8867e"
+    },
+    "message": "Exercise canonical Apple SDK paths through a portable symlink witness",
+    "parents": [
+      {
+        "sha": "2aee6396f4ab462b080ed3ae7838b05692cbe29e",
+        "url": "https://api.github.com/repos/CrispStrobe/cowgol/git/commits/2aee6396f4ab462b080ed3ae7838b05692cbe29e",
+        "html_url": "https://github.com/CrispStrobe/cowgol/commit/2aee6396f4ab462b080ed3ae7838b05692cbe29e"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "preview": {
+    "sha": "a97a731963c29822adfaa33318379e9234b9e6aa",
+    "node_id": "C_kwDOV--dLdoAKGE5N2E3MzE5NjNjMjk4MjJhZGZhYTMzMzE4Mzc5ZTkyMzRiOWU2YWE",
+    "url": "https://api.github.com/repos/CrispStrobe/cowgol/git/commits/a97a731963c29822adfaa33318379e9234b9e6aa",
+    "html_url": "https://github.com/CrispStrobe/cowgol/commit/a97a731963c29822adfaa33318379e9234b9e6aa",
+    "author": {
+      "name": "CrispStrobe",
+      "email": "154636388+CrispStrobe@users.noreply.github.com",
+      "date": "2026-12-03T19:26:50Z"
+    },
+    "committer": {
+      "name": "GitHub",
+      "email": "noreply@github.com",
+      "date": "2026-12-03T19:26:50Z"
+    },
+    "tree": {
+      "sha": "bb512d66368bed3f42ea075525b5ae8d64a8867e",
+      "url": "https://api.github.com/repos/CrispStrobe/cowgol/git/trees/bb512d66368bed3f42ea075525b5ae8d64a8867e"
+    },
+    "message": "Merge b6f0951188ecd6ca52b7c9b35bdfedc9299471f3 into 009f142671e9c45aab8bb97e9d215f0379c9a0a1",
+    "parents": [
+      {
+        "sha": "009f142671e9c45aab8bb97e9d215f0379c9a0a1",
+        "url": "https://api.github.com/repos/CrispStrobe/cowgol/git/commits/009f142671e9c45aab8bb97e9d215f0379c9a0a1",
+        "html_url": "https://github.com/CrispStrobe/cowgol/commit/009f142671e9c45aab8bb97e9d215f0379c9a0a1"
+      },
+      {
+        "sha": "b6f0951188ecd6ca52b7c9b35bdfedc9299471f3",
+        "url": "https://api.github.com/repos/CrispStrobe/cowgol/git/commits/b6f0951188ecd6ca52b7c9b35bdfedc9299471f3",
+        "html_url": "https://github.com/CrispStrobe/cowgol/commit/b6f0951188ecd6ca52b7c9b35bdfedc9299471f3"
+      }
+    ],
+    "verification": {
+      "verified": true,
+      "reason": "valid",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrEcJ6CRC1aQ7uu5UhlAAAbZsQAHWFybtj+VYz+8CvpjcNiRWC\nBwvPRllud4YBKfPZGCsTFeqwtojBMtRdCBX/j3LKoR+CA7HTS5vqENNS7NpBQAX8\ncwBJ6IruaBcNabLikWXMw9b6dTjnH39Yu9VKHPwNg6Ks3Ne1TJxtMcuGTnXyxfU+\nMCocb1NQoBLEvTpnUrp9CeNSbCOFt+WeMaaC6omsOPxd6cNcrgzikHzPtC6mYTHV\n5CM5S3+WVe/jAipF7pPxvvIVZZ58JBBScbKixT/GUaoS3kMnejp4ld2PfqId9Ck4\nMPkO9wWIl0wZ2kShh6JcrJ+Nug/VajLf59skxKa3+c+4eKPd4AILxSC9Z2Medl/G\nwd/JbEANTAZ+dxwWJIjCyhlszhAbCsiZmGU9tDIqNUlyw9gjG+hbnPJLTjfHp/R5\nvuk8dMKBeKGlsp3IntEySr5IXal6mV0+ssuMbGAseu9qAx8aUjpqRJp4DLb0Zoy8\nquuPk7gw6cRyeD4XNhKFCH1fs+uUuNcQPvv4HkDLuqEuynxs2+C3hpo/HX8ycnIc\n6e3fB1U3IBzoFb51b5+VXuYiaZ+QbczyTOHYe8YeDM8bcGZimW+7NcpvjDC+GzDV\nvXPd0niUeNN81Ark4CkCE+Omq47LRoXXtSU3hRHVnuzxGbij23rWxofHFlvo3zaY\ngg05hmbFyb0T2csW9c0c\n=v7At\n-----END PGP SIGNATURE-----\n",
+      "payload": "tree bb512d66368bed3f42ea075525b5ae8d64a8867e\nparent 009f142671e9c45aab8bb97e9d215f0379c9a0a1\nparent b6f0951188ecd6ca52b7c9b35bdfedc9299471f3\nauthor CrispStrobe <154636388+CrispStrobe@users.noreply.github.com> 1796326010 +0000\ncommitter GitHub <noreply@github.com> 1796326010 +0000\n\nMerge b6f0951188ecd6ca52b7c9b35bdfedc9299471f3 into 009f142671e9c45aab8bb97e9d215f0379c9a0a1\n",
+      "verified_at": "2026-12-03T19:26:50Z"
+    }
+  },
+  "testedSourceRef": {
+    "ref": "refs/heads/evidence/desktop-sdk-tested-b6f09511",
+    "node_id": "REF_kwDOV--dLdoAL3JlZnMvaGVhZHMvZXZpZGVuY2UvZGVza3RvcC1zZGstdGVzdGVkLWI2ZjA5NTEx",
+    "url": "https://api.github.com/repos/CrispStrobe/cowgol/git/refs/heads/evidence/desktop-sdk-tested-b6f09511",
+    "object": {
+      "sha": "a97a731963c29822adfaa33318379e9234b9e6aa",
+      "type": "commit",
+      "url": "https://api.github.com/repos/CrispStrobe/cowgol/git/commits/a97a731963c29822adfaa33318379e9234b9e6aa"
+    }
+  },
+  "main": {
+    "ref": "refs/heads/main",
+    "node_id": "REF_kwDOV--dLa9yZWZzL2hlYWRzL21haW4",
+    "url": "https://api.github.com/repos/CrispStrobe/cowgol/git/refs/heads/main",
+    "object": {
+      "sha": "009f142671e9c45aab8bb97e9d215f0379c9a0a1",
+      "type": "commit",
+      "url": "https://api.github.com/repos/CrispStrobe/cowgol/git/commits/009f142671e9c45aab8bb97e9d215f0379c9a0a1"
+    }
+  },
+  "master": {
+    "ref": "refs/heads/master",
+    "node_id": "REF_kwDOV--dLbFyZWZzL2hlYWRzL21hc3Rlcg",
+    "url": "https://api.github.com/repos/CrispStrobe/cowgol/git/refs/heads/master",
+    "object": {
+      "sha": "009f142671e9c45aab8bb97e9d215f0379c9a0a1",
+      "type": "commit",
+      "url": "https://api.github.com/repos/CrispStrobe/cowgol/git/commits/009f142671e9c45aab8bb97e9d215f0379c9a0a1"
+    }
+  },
+  "method": "Fresh read-only GitHub Git commit/ref API after the local execution environment became unavailable.",
+  "treeEqualityPassed": true,
+  "previewParentsPassed": true
+}
