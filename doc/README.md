@@ -9,7 +9,7 @@ Cowgol is a small-system language and compiler toolchain spanning historical com
 | Compile a first program or export standalone C | [Getting started](../README.md#quick-start), [portable compilation and target selection](portability.md) |
 | Learn the language | [Language reference](language.md), [FAQ](faq.md), [examples](../examples) |
 | Embed Cowgol in a C application or implement the typed host callbacks | [C driver and host interface](brickwright.md) |
-| Build compiler tools from the self-hosted sources | [Building the compiler](building.md), [compiler internals](toolchain.md), [object file format](coofile.md) |
+| Build compiler tools from the self-hosted sources | [Normal native build](native-host-build.md), [compatibility builds](building.md), [compiler internals](toolchain.md), [object file format](coofile.md) |
 | Rebuild the C-hosted compiler and bootstrap without optional target tools | [Isolated core and bootstrap builds](core-build.md) |
 | Discover target IDs, prerequisites and output formats | [Build and artifact catalog](brickwright-builds.md), [machine-readable catalog](brickwright-targets.json) |
 | Compile or run the compiler in a browser | [WebAssembly applications and compiler tools](brickwright-wasm.md) |
@@ -30,6 +30,7 @@ Cowgol is a small-system language and compiler toolchain spanning historical com
 | RV32IMAC freestanding console | [RISC-V runtime](brickwright-riscv.md) |
 | RP2040 SRAM loader | [RP2040 runtime](brickwright-rp2040.md) |
 | WASI and typed WASM host | [WebAssembly](brickwright-wasm.md) |
+| Linux i386 with LLVM assembly/linking | [ELF32 provider and image contract](lx386-llvm.md) |
 | Other inherited native architectures/OSes | [Native build](building.md), [target definitions](../src/toolchains.py) |
 
 The `brickwright/` make namespace and many guide filenames retain their historical names. The tools and runtime ports can be used without the Brickwright GUI. Each target has its own supported capabilities; a CPU match alone does not establish a compatible runtime.
@@ -38,11 +39,14 @@ The `brickwright/` make namespace and many guide filenames retain their historic
 
 - [Qualification and regression workflow](qualification.md): what a passing check establishes, local execution commands, CI selection, corpus-driven fixes and artifact verification.
 - [Development plan](../PLAN.md): prioritized task index and completed portable-compiler foundation.
+- [ACK EM and shared toolchain roadmap](ack-em-roadmap.md): planned direct EM output, exact 64-bit values, separate wider machine models and native64 adoption, plus shared host, debugging, build and qualification work.
+- [Production and reference dependencies](production-dependencies.md): current provider roles, package contents and remaining dependency work.
+- [Source reproducibility](source-reproducibility.md): deterministic generation, source reconstruction and bootstrap checks.
 - [WASM, target and dependency roadmap](wasm-portability-roadmap.md): scoped implementation tasks, code entry points, dependencies and definitions of done for all target families.
 - [zmac provenance and replacement decision](zmac-provenance-20261130.md): same-release CC0 evidence, remaining rights questions and the staged assembler transition.
 - [Owned native Z80 assembler pilot](cowasmz80.md): explicit native usage, checked operands/expressions, branch relaxation, layout/publication contract and qualification boundaries.
 - [Integer arithmetic portability](arithmetic-portability.md): shared semantics, boundary cases and backend-specific corrections.
-- [Current platform continuation](platform-continuation-20261130.md): fixes, exact qualification revisions and artifact receipts.
+- [30 November platform continuation](platform-continuation-20261130.md): fixes, exact qualification revisions and artifact receipts.
 - [Portable native CP/M WASM continuation](wasm-cpm-board-20261130.md): reused Brickwright pipeline/Z80 machine, source-to-COM qualification and reproducible package.
 - [zmac diagnostics](zmac-diagnostics.md): controlled assembler regressions.
 - [Initial target validation](brickwright-validation-20261128.md), [five-target expansion](brickwright-expansion-20261128.md), [embedded integration](embedded-targets-20261128.md): historical evidence and exact revision scope.
