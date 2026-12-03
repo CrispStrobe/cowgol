@@ -4,8 +4,9 @@
 
 The [starting reconciliation](reports/lxthumb2-llvm-20261203/remote-start.json)
 accounts for all 133 then-existing remote heads. PR #55 is integrated at
-`6c50cbb7` on main/master. Evidence-only PR #56 retains its independent
-routine gates. Historical experiments and saved previews remain preserved.
+`6c50cbb7`. Evidence-only PR #56 passed all three routine gates and integrated
+at `967d2cd4` with exact accepted-tree equality; main/master were synchronized.
+Historical experiments and saved previews remain preserved.
 
 [PR #57](https://github.com/CrispStrobe/cowgol/pull/57) supplies the bounded
 native L05-TH prerequisite: checked LLVM assembly/linking for `lxthumb2`,

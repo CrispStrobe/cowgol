@@ -5,7 +5,12 @@
 The continuation starts from `6c50cbb71a1d06813c8eb0a1098c5043a5cd9787`
 on both main and master. The [remote inventory](remote-start.json) accounts
 for all 133 then-existing heads. PR #55 was already integrated; evidence-only
-PR #56 retains its independent routine gates. No active branch supplied a
+PR #56 subsequently passed all three routine gates and integrated at
+`967d2cd42d8f3afe20ab582e8c6c1451bfbd35e5`. Its accepted, prospective and
+actual merge trees equal `6deab6e020e88039983ba7262297d35f511880c0`, and
+main/master were synchronized. The [acceptance record](prior-pr56-integration.json)
+and [three exact decoded job logs](prior-pr56-acceptance-logs.zip) preserve that
+observation. No active branch supplied a
 competing ARM provider implementation.
 
 This is the native prerequisite for roadmap **L05-TH**. The existing
@@ -30,8 +35,9 @@ policy completion are separate.
   [source-equality receipt](source-equality-1c65ff54.json) verifies that all
   58 changed paths are PLAN, the roadmap or prior i386 reports; every
   production, build, test, configuration and workflow file equals `df6ae4a6`.
-  PR #56 retains its independent integration gates. This branch merge does
-  not claim that it has already integrated into main.
+  PR #56's separate acceptance is recorded above. The
+  [prospective merge after its integration](prospective-after-pr56.json)
+  still equals this ARM candidate's complete tree exactly.
 
 ## Initial clean qualification and review finding
 
