@@ -15,8 +15,21 @@ concurrency:
 
 jobs:
   linux-native:
-    runs-on: ubuntu-24.04
+    name: ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: linux-native
+            runner: ubuntu-24.04
+            architecture: x86_64
+          - name: linux-native-arm64
+            runner: ubuntu-24.04-arm
+            architecture: aarch64
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 30
+    env:
+      COWGOL_EXPECT_NATIVE_ARCH: ${{ matrix.architecture }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -29,7 +42,29 @@ jobs:
           sudo apt-get install -y clang lld llvm libclang-rt-dev musl-dev ninja-build lua5.4 nasm flex
       - name: Verify host compiler and original generator contracts
         run: |
-          python3 scripts/host-cc.py --describe
+          python3 - <<'PY'
+          import json, os, platform, runpy, subprocess, sys
+          from pathlib import Path
+          expected = os.environ['COWGOL_EXPECT_NATIVE_ARCH']
+          host = {'system': platform.system(), 'release': platform.release(),
+                  'architecture': platform.machine().lower(),
+                  'runnerArchitecture': os.environ['RUNNER_ARCH']}
+          if host['system'] != 'Linux' or host['architecture'] != expected:
+              raise SystemExit(f'native host mismatch: expected Linux/{expected}, observed {host}')
+          if host['runnerArchitecture'] != {'x86_64': 'X64', 'aarch64': 'ARM64'}[expected]:
+              raise SystemExit(f'runner architecture mismatch: {host}')
+          provider = json.loads(subprocess.check_output(
+              [sys.executable, 'scripts/host-cc.py', '--describe'], text=True))
+          if provider['architecture'] != expected or provider['profile'] != 'clang-lld-static-musl':
+              raise SystemExit(f'native provider mismatch: {provider}')
+          source = runpy.run_path('scripts/repository_metadata.py')['snapshot'](Path.cwd())
+          receipt = {'schemaVersion': 1, 'sourceCommit': source['commit'],
+                     'sourceDirty': source['dirty'], 'host': host,
+                     'expectedArchitecture': expected, 'defaultCProvider': provider}
+          Path('.obj').mkdir(exist_ok=True)
+          Path('.obj/native-host.json').write_text(json.dumps(receipt, indent=2) + '\n')
+          print(json.dumps(receipt, indent=2))
+          PY
           python3 tests/test_host_cc.py -v
           python3 tests/test_ng_preprocessor.py -v
           COWGOL_REQUIRE_NEWGEN_REFERENCE=1 python3 tests/test_newgen_lexer.py -v
@@ -49,8 +84,9 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: direct-native-linux-evidence
+          name: direct-native-linux-${{ matrix.architecture }}-evidence
           path: |
+            .obj/native-host.json
             .obj/permissive-native-build-test/receipt.json
             .obj/permissive-native-build-test/*/source-inputs.json
             .obj/permissive-native-build-test/*/*.log
