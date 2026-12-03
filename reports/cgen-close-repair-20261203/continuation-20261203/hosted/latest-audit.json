@@ -1,0 +1,711 @@
+{
+  "head": "928a6aa5c0268895cbd9d91d886852db5acff850",
+  "preview": "7ea6af05344dd691c2627f88d1cd4f61faf67b67",
+  "tree": "19f1bbffa824b3afbba0f71ad2cbd14bf23d8ea5",
+  "snapshot": "snapshot-013.json",
+  "observed_at": "2026-12-03T14:17:32.132Z",
+  "expected_actual_jobs": 41,
+  "passed": 8,
+  "passed_logs_source_checked": 8,
+  "not_created": 13,
+  "queued": 18,
+  "in_progress": 2,
+  "failed_or_cancelled": 0,
+  "skipped_placeholders_excluded": [
+    {
+      "workflow": "Brickwright target artifacts",
+      "job": "plan",
+      "id": 144302083948
+    },
+    {
+      "workflow": "Brickwright target artifacts",
+      "job": "artifact / ${{ matrix.target }}",
+      "id": 144302085165
+    },
+    {
+      "workflow": "Brickwright 8051",
+      "job": "stc89c52rc",
+      "id": 144302152137
+    },
+    {
+      "workflow": "Optional native assembler oracles",
+      "job": "SjASMPlus native Z80 oracle / ${{ matrix.os }}",
+      "id": 144302086061
+    },
+    {
+      "workflow": "Optional native assembler oracles",
+      "job": "uz80as native 8080 and Z80 oracle / ${{ matrix.os }}",
+      "id": 144302168601
+    },
+    {
+      "workflow": "Brickwright CP-M and DOS",
+      "job": "retro / ${{ matrix.target }}",
+      "id": 144302085277
+    },
+    {
+      "workflow": "Brickwright WebAssembly",
+      "job": "wasm32",
+      "id": 144302084252
+    },
+    {
+      "workflow": "Brickwright WebAssembly",
+      "job": "compiler-tools",
+      "id": 144302085028
+    },
+    {
+      "workflow": "Brickwright RV32 console",
+      "job": "riscv32-console",
+      "id": 144302086628
+    },
+    {
+      "workflow": "Brickwright RP2040 SRAM",
+      "job": "rp2040-sram",
+      "id": 144302146489
+    },
+    {
+      "workflow": "Brickwright embedded boards",
+      "job": "plan",
+      "id": 144302084902
+    },
+    {
+      "workflow": "Brickwright embedded boards",
+      "job": "firmware / ${{ matrix.target }}",
+      "id": 144302147297
+    },
+    {
+      "workflow": "Brickwright C bridge",
+      "job": "avr-profiles",
+      "id": 144302096218
+    },
+    {
+      "workflow": "Brickwright C bridge",
+      "job": "eater6502-rom",
+      "id": 144302096513
+    }
+  ],
+  "jobs": [
+    {
+      "workflow": "ACK EM backends",
+      "workflow_file": ".github/workflows/ack-em.yml",
+      "job": "em44",
+      "name": "em44",
+      "matrix": {},
+      "needs": null,
+      "run_id": 47120264794,
+      "job_id": 144302081950,
+      "status": "completed",
+      "conclusion": "success",
+      "log": {
+        "path": "logs/144302081950.log",
+        "bytes": 78922,
+        "sha256": "579f7fa8f10bb7ce71ee3f9924bb8a898d657cae831a14ca10cc6d5beca68f4a",
+        "checkout_matches": true,
+        "checkout_head_lines": [
+          [
+            "7ea6af0",
+            "Merge 928a6aa5c0268895cbd9d91d886852db5acff850 into 4737f60d9bdb94f4f327dc59a61d391e324a98e4"
+          ]
+        ]
+      }
+    },
+    {
+      "workflow": "Brickwright C bridge",
+      "workflow_file": ".github/workflows/brickwright.yml",
+      "job": "cgen-host",
+      "name": "cgen-host",
+      "matrix": {},
+      "needs": null,
+      "run_id": 47120264634,
+      "job_id": 144302093202,
+      "status": "completed",
+      "conclusion": "success",
+      "log": {
+        "path": "logs/144302093202.log",
+        "bytes": 35694,
+        "sha256": "5584f617b84c72e018d52f9e87fad22a41d2274d625670d9126aca8462cd2a91",
+        "checkout_matches": true,
+        "checkout_head_lines": [
+          [
+            "7ea6af0",
+            "Merge 928a6aa5c0268895cbd9d91d886852db5acff850 into 4737f60d9bdb94f4f327dc59a61d391e324a98e4"
+          ]
+        ]
+      }
+    },
+    {
+      "workflow": "C/C++ CI",
+      "workflow_file": ".github/workflows/ccpp.yml",
+      "job": "build-linux",
+      "name": "build-linux",
+      "matrix": {},
+      "needs": null,
+      "run_id": 47120264594,
+      "job_id": 144302269128,
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "workflow": "Cowgol isolated core and bootstrap",
+      "workflow_file": ".github/workflows/core-build.yml",
+      "job": "isolated-core",
+      "name": "isolated-core",
+      "matrix": {},
+      "needs": null,
+      "run_id": 47120264612,
+      "job_id": 144302093077,
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "workflow": "Cowgol isolated core and bootstrap",
+      "workflow_file": ".github/workflows/core-build.yml",
+      "job": "selected-targets",
+      "name": "selected-targets",
+      "matrix": {},
+      "needs": null,
+      "run_id": 47120264612,
+      "job_id": 144302094172,
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "workflow": "Owned native Z80 assembler",
+      "workflow_file": ".github/workflows/cowasm-z80.yml",
+      "job": "native-opcodes",
+      "name": "Native opcode and failure oracles / ubuntu-24.04",
+      "matrix": {
+        "os": "ubuntu-24.04"
+      },
+      "needs": null,
+      "run_id": 47120264751,
+      "job_id": 144302093626,
+      "status": "completed",
+      "conclusion": "success",
+      "log": {
+        "path": "logs/144302093626.log",
+        "bytes": 39693,
+        "sha256": "ca3f732a4f3c379b9ac694d7749f33eb189ab857fca23f8029d2bcae6deb13f0",
+        "checkout_matches": true,
+        "checkout_head_lines": [
+          [
+            "7ea6af0",
+            "Merge 928a6aa5c0268895cbd9d91d886852db5acff850 into 4737f60d9bdb94f4f327dc59a61d391e324a98e4"
+          ]
+        ]
+      }
+    },
+    {
+      "workflow": "Owned native Z80 assembler",
+      "workflow_file": ".github/workflows/cowasm-z80.yml",
+      "job": "native-opcodes",
+      "name": "Native opcode and failure oracles / macos-15-intel",
+      "matrix": {
+        "os": "macos-15-intel"
+      },
+      "needs": null,
+      "run_id": 47120264751,
+      "job_id": 144302093567,
+      "status": "completed",
+      "conclusion": "success",
+      "log": {
+        "path": "logs/144302093567.log",
+        "bytes": 44491,
+        "sha256": "628677e1667441393540cfbfdd64de65fadfe3d181c20d15b0a314c92fc87466",
+        "checkout_matches": true,
+        "checkout_head_lines": [
+          [
+            "7ea6af0",
+            "Merge 928a6aa5c0268895cbd9d91d886852db5acff850 into 4737f60d9bdb94f4f327dc59a61d391e324a98e4"
+          ]
+        ]
+      }
+    },
+    {
+      "workflow": "CP/M WebAssembly reference emulator",
+      "workflow_file": ".github/workflows/cpmemu-wasm.yml",
+      "job": "build",
+      "name": "Fresh SDK build and native comparison",
+      "matrix": {},
+      "needs": null,
+      "run_id": 47120264649,
+      "job_id": 144302096880,
+      "status": "completed",
+      "conclusion": "success",
+      "log": {
+        "path": "logs/144302096880.log",
+        "bytes": 73300,
+        "sha256": "8433a2190ec67b27bdc6c99dd9329f95eb850ff1f3af2a1ad6418b95261f9025",
+        "checkout_matches": true,
+        "checkout_head_lines": [
+          [
+            "7ea6af0",
+            "Merge 928a6aa5c0268895cbd9d91d886852db5acff850 into 4737f60d9bdb94f4f327dc59a61d391e324a98e4"
+          ],
+          [
+            "0b3bcbc",
+            "3.1.64 (#1426)"
+          ]
+        ]
+      }
+    },
+    {
+      "workflow": "CP/M WebAssembly reference emulator",
+      "workflow_file": ".github/workflows/cpmemu-wasm.yml",
+      "job": "node",
+      "name": "Node 22 / ubuntu-24.04",
+      "matrix": {
+        "os": "ubuntu-24.04"
+      },
+      "needs": "build",
+      "run_id": 47120264649,
+      "job_id": 144316138490,
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "workflow": "CP/M WebAssembly reference emulator",
+      "workflow_file": ".github/workflows/cpmemu-wasm.yml",
+      "job": "node",
+      "name": "Node 22 / windows-latest",
+      "matrix": {
+        "os": "windows-latest"
+      },
+      "needs": "build",
+      "run_id": 47120264649,
+      "job_id": 144316138452,
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "workflow": "CP/M WebAssembly reference emulator",
+      "workflow_file": ".github/workflows/cpmemu-wasm.yml",
+      "job": "node",
+      "name": "Node 22 / macos-15-intel",
+      "matrix": {
+        "os": "macos-15-intel"
+      },
+      "needs": "build",
+      "run_id": 47120264649,
+      "job_id": 144316138918,
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "workflow": "CP/M WebAssembly reference emulator",
+      "workflow_file": ".github/workflows/cpmemu-wasm.yml",
+      "job": "browser",
+      "name": "Page and worker / chromium",
+      "matrix": {
+        "browser": "chromium"
+      },
+      "needs": "build",
+      "run_id": 47120264649,
+      "job_id": 144316138479,
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "workflow": "CP/M WebAssembly reference emulator",
+      "workflow_file": ".github/workflows/cpmemu-wasm.yml",
+      "job": "browser",
+      "name": "Page and worker / firefox",
+      "matrix": {
+        "browser": "firefox"
+      },
+      "needs": "build",
+      "run_id": 47120264649,
+      "job_id": 144316138401,
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "workflow": "CP/M WebAssembly reference emulator",
+      "workflow_file": ".github/workflows/cpmemu-wasm.yml",
+      "job": "browser",
+      "name": "Page and worker / webkit",
+      "matrix": {
+        "browser": "webkit"
+      },
+      "needs": "build",
+      "run_id": 47120264649,
+      "job_id": 144316138403,
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "workflow": "Linux i386 LLVM provider",
+      "workflow_file": ".github/workflows/lx386-llvm.yml",
+      "job": "linux-i386",
+      "name": "linux-i386",
+      "matrix": {},
+      "needs": null,
+      "run_id": 47120264633,
+      "job_id": 144302091999,
+      "status": "completed",
+      "conclusion": "success",
+      "log": {
+        "path": "logs/144302091999.log",
+        "bytes": 60766,
+        "sha256": "5edab989745f220b18cbc2b89cb141c994f9e0fd4819994af6a147620af88b76",
+        "checkout_matches": true,
+        "checkout_head_lines": [
+          [
+            "7ea6af0",
+            "Merge 928a6aa5c0268895cbd9d91d886852db5acff850 into 4737f60d9bdb94f4f327dc59a61d391e324a98e4"
+          ]
+        ]
+      }
+    },
+    {
+      "workflow": "Linux ARM/Thumb-2 LLVM provider",
+      "workflow_file": ".github/workflows/lxthumb2-llvm.yml",
+      "job": "linux-arm",
+      "name": "linux-arm",
+      "matrix": {},
+      "needs": null,
+      "run_id": 47120264581,
+      "job_id": 144302092423,
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "workflow": "Direct native tools and static musl outputs",
+      "workflow_file": ".github/workflows/permissive-native.yml",
+      "job": "linux-native",
+      "name": "linux-native",
+      "matrix": {},
+      "needs": null,
+      "run_id": 47120264752,
+      "job_id": 144302092004,
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "workflow": "Original-source compiler reproducibility",
+      "workflow_file": ".github/workflows/source-reproducibility.yml",
+      "job": "build",
+      "name": "Two original-source builds / ubuntu-24.04",
+      "matrix": {
+        "os": "ubuntu-24.04"
+      },
+      "needs": null,
+      "run_id": 47120264644,
+      "job_id": 144302096601,
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "workflow": "Original-source compiler reproducibility",
+      "workflow_file": ".github/workflows/source-reproducibility.yml",
+      "job": "build",
+      "name": "Two original-source builds / macos-15-intel",
+      "matrix": {
+        "os": "macos-15-intel"
+      },
+      "needs": null,
+      "run_id": 47120264644,
+      "job_id": 144302097019,
+      "status": "completed",
+      "conclusion": "success",
+      "log": {
+        "path": "logs/144302097019.log",
+        "bytes": 130301,
+        "sha256": "229fc4c5fea2dc779ee3b816f18c7a18cdd30dbfc77b4ce17ddc3c3502bee744",
+        "checkout_matches": true,
+        "checkout_head_lines": [
+          [
+            "7ea6af0",
+            "Merge 928a6aa5c0268895cbd9d91d886852db5acff850 into 4737f60d9bdb94f4f327dc59a61d391e324a98e4"
+          ],
+          [
+            "0b3bcbc",
+            "3.1.64 (#1426)"
+          ]
+        ]
+      }
+    },
+    {
+      "workflow": "Original-source compiler reproducibility",
+      "workflow_file": ".github/workflows/source-reproducibility.yml",
+      "job": "compare-hosts",
+      "name": "Compare original-source Linux and macOS packages",
+      "matrix": {},
+      "needs": "build",
+      "status": "not_created"
+    },
+    {
+      "workflow": "WASM application host",
+      "workflow_file": ".github/workflows/wasm-application-host.yml",
+      "job": "fresh-applications",
+      "name": "Fresh application bundles with pinned Emscripten",
+      "matrix": {},
+      "needs": null,
+      "run_id": 47120264787,
+      "job_id": 144302135707,
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "workflow": "WASM application host",
+      "workflow_file": ".github/workflows/wasm-application-host.yml",
+      "job": "node",
+      "name": "Node 22 on ubuntu-24.04",
+      "matrix": {
+        "os": "ubuntu-24.04"
+      },
+      "needs": "fresh-applications",
+      "status": "not_created"
+    },
+    {
+      "workflow": "WASM application host",
+      "workflow_file": ".github/workflows/wasm-application-host.yml",
+      "job": "node",
+      "name": "Node 22 on windows-latest",
+      "matrix": {
+        "os": "windows-latest"
+      },
+      "needs": "fresh-applications",
+      "status": "not_created"
+    },
+    {
+      "workflow": "WASM application host",
+      "workflow_file": ".github/workflows/wasm-application-host.yml",
+      "job": "node",
+      "name": "Node 22 on macos-15-intel",
+      "matrix": {
+        "os": "macos-15-intel"
+      },
+      "needs": "fresh-applications",
+      "status": "not_created"
+    },
+    {
+      "workflow": "WASM application host",
+      "workflow_file": ".github/workflows/wasm-application-host.yml",
+      "job": "browser",
+      "name": "Browser and worker on chromium",
+      "matrix": {
+        "browser": "chromium"
+      },
+      "needs": "fresh-applications",
+      "status": "not_created"
+    },
+    {
+      "workflow": "WASM application host",
+      "workflow_file": ".github/workflows/wasm-application-host.yml",
+      "job": "browser",
+      "name": "Browser and worker on firefox",
+      "matrix": {
+        "browser": "firefox"
+      },
+      "needs": "fresh-applications",
+      "status": "not_created"
+    },
+    {
+      "workflow": "WASM application host",
+      "workflow_file": ".github/workflows/wasm-application-host.yml",
+      "job": "browser",
+      "name": "Browser and worker on webkit",
+      "matrix": {
+        "browser": "webkit"
+      },
+      "needs": "fresh-applications",
+      "status": "not_created"
+    },
+    {
+      "workflow": "Portable C compiler profiles",
+      "workflow_file": ".github/workflows/wasm-cgen-profiles.yml",
+      "job": "build",
+      "name": "Fresh C compiler profiles and native parity",
+      "matrix": {},
+      "needs": null,
+      "run_id": 47120264740,
+      "job_id": 144302092382,
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "workflow": "Portable C compiler profiles",
+      "workflow_file": ".github/workflows/wasm-cgen-profiles.yml",
+      "job": "node",
+      "name": "C profiles Node 22 / ubuntu-24.04",
+      "matrix": {
+        "os": "ubuntu-24.04"
+      },
+      "needs": "build",
+      "status": "not_created"
+    },
+    {
+      "workflow": "Portable C compiler profiles",
+      "workflow_file": ".github/workflows/wasm-cgen-profiles.yml",
+      "job": "node",
+      "name": "C profiles Node 22 / windows-latest",
+      "matrix": {
+        "os": "windows-latest"
+      },
+      "needs": "build",
+      "status": "not_created"
+    },
+    {
+      "workflow": "Portable C compiler profiles",
+      "workflow_file": ".github/workflows/wasm-cgen-profiles.yml",
+      "job": "node",
+      "name": "C profiles Node 22 / macos-15-intel",
+      "matrix": {
+        "os": "macos-15-intel"
+      },
+      "needs": "build",
+      "status": "not_created"
+    },
+    {
+      "workflow": "Portable C compiler profiles",
+      "workflow_file": ".github/workflows/wasm-cgen-profiles.yml",
+      "job": "browser",
+      "name": "C profiles page and worker / chromium",
+      "matrix": {
+        "browser": "chromium"
+      },
+      "needs": "build",
+      "status": "not_created"
+    },
+    {
+      "workflow": "Portable C compiler profiles",
+      "workflow_file": ".github/workflows/wasm-cgen-profiles.yml",
+      "job": "browser",
+      "name": "C profiles page and worker / firefox",
+      "matrix": {
+        "browser": "firefox"
+      },
+      "needs": "build",
+      "status": "not_created"
+    },
+    {
+      "workflow": "Portable C compiler profiles",
+      "workflow_file": ".github/workflows/wasm-cgen-profiles.yml",
+      "job": "browser",
+      "name": "C profiles page and worker / webkit",
+      "matrix": {
+        "browser": "webkit"
+      },
+      "needs": "build",
+      "status": "not_created"
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "workflow_file": ".github/workflows/wasm-cpm-board.yml",
+      "job": "build",
+      "name": "Fresh compiler build and native COM comparison",
+      "matrix": {},
+      "needs": null,
+      "run_id": 47120264603,
+      "job_id": 144302092474,
+      "status": "completed",
+      "conclusion": "success",
+      "log": {
+        "path": "logs/144302092474.log",
+        "bytes": 138933,
+        "sha256": "102f4feaa8a3d6c7f630574478e2749367a147e4747ae86b85b8c0599e63e705",
+        "checkout_matches": true,
+        "checkout_head_lines": [
+          [
+            "7ea6af0",
+            "Merge 928a6aa5c0268895cbd9d91d886852db5acff850 into 4737f60d9bdb94f4f327dc59a61d391e324a98e4"
+          ],
+          [
+            "7ae919f",
+            "Merge pull request #817 from CrispStrobe/fix/part-bound-controller-video-signal"
+          ],
+          [
+            "0b3bcbc",
+            "3.1.64 (#1426)"
+          ]
+        ]
+      }
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "workflow_file": ".github/workflows/wasm-cpm-board.yml",
+      "job": "node",
+      "name": "Node 22 / ubuntu-24.04",
+      "matrix": {
+        "os": "ubuntu-24.04"
+      },
+      "needs": "build",
+      "run_id": 47120264603,
+      "job_id": 144318675394,
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "workflow_file": ".github/workflows/wasm-cpm-board.yml",
+      "job": "node",
+      "name": "Node 22 / windows-latest",
+      "matrix": {
+        "os": "windows-latest"
+      },
+      "needs": "build",
+      "run_id": 47120264603,
+      "job_id": 144318675456,
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "workflow_file": ".github/workflows/wasm-cpm-board.yml",
+      "job": "node",
+      "name": "Node 22 / macos-15-intel",
+      "matrix": {
+        "os": "macos-15-intel"
+      },
+      "needs": "build",
+      "run_id": 47120264603,
+      "job_id": 144318675395,
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "workflow_file": ".github/workflows/wasm-cpm-board.yml",
+      "job": "browser",
+      "name": "Browser page and worker / chromium",
+      "matrix": {
+        "browser": "chromium"
+      },
+      "needs": "build",
+      "run_id": 47120264603,
+      "job_id": 144318675362,
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "workflow_file": ".github/workflows/wasm-cpm-board.yml",
+      "job": "browser",
+      "name": "Browser page and worker / firefox",
+      "matrix": {
+        "browser": "firefox"
+      },
+      "needs": "build",
+      "run_id": 47120264603,
+      "job_id": 144318675350,
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "workflow_file": ".github/workflows/wasm-cpm-board.yml",
+      "job": "browser",
+      "name": "Browser page and worker / webkit",
+      "matrix": {
+        "browser": "webkit"
+      },
+      "needs": "build",
+      "run_id": 47120264603,
+      "job_id": 144318675402,
+      "status": "queued",
+      "conclusion": null
+    }
+  ],
+  "errors": [],
+  "complete": false
+}
