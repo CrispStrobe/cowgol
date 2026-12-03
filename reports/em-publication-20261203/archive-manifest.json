@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-03T09:45:25.487059+00:00",
+  "sourceCommit": "07d4da5f9685dd24ec078570253216a14853fe27",
+  "sourceTree": "acfad81979c01766190adaec6d5d634ddeeb65e1",
+  "archive": {
+    "path": "local-qualification.tar.gz",
+    "bytes": 191646,
+    "sha256": "dd3d41066cb3e13b69cbb108f55c80ea16f87235114d3fcd3659fdc8bf38b01e"
+  },
+  "files": [
+    {
+      "path": "ack-build-invocation.json",
+      "bytes": 263,
+      "sha256": "f09f25af39d634550c1e3391d4f637a2fd57b0900beb14462497eb84a72a0155"
+    },
+    {
+      "path": "ack-build-source.json",
+      "bytes": 235,
+      "sha256": "889e82263008e808c6f2a7af3734c2998e02e2d2fcd7a5d47274652452a38e27"
+    },
+    {
+      "path": "ack-build-with-libconfig.log",
+      "bytes": 2208199,
+      "sha256": "3c6ebf26837e7eed168096d6ecac16aa90d0759369fbee0a69bbf14aebcc090a"
+    },
+    {
+      "path": "ack-build.log",
+      "bytes": 8000,
+      "sha256": "eab20a675d3640c21e6e06dd309110618708c02ce8f2327b849ede78fc0ad6d5"
+    },
+    {
+      "path": "ack-env.sh",
+      "bytes": 555,
+      "sha256": "45f36b6501c3b835155c7453fd68803478c197cce709dabe709494544b45c2a8"
+    },
+    {
+      "path": "ack-source-equality.json",
+      "bytes": 323,
+      "sha256": "3464a4560970518a9e82c5fb1dee84de42a0281684decad5289d00316c518ae1"
+    },
+    {
+      "path": "ack-staging-inventory.json",
+      "bytes": 24585,
+      "sha256": "89a152eda8864fc59f4f904398e04897b3e119b0f163328899115a54ae092c21"
+    },
+    {
+      "path": "baseline/invocation.json",
+      "bytes": 590,
+      "sha256": "4483583de305606e8c8de1f67bba28924a4da34dcb7018ba88d02ac1b08876f4"
+    },
+    {
+      "path": "baseline/report.json",
+      "bytes": 30827,
+      "sha256": "3fd18dcbdcab69fdb1d8ee81cb1159a887bce900fe2b3f5b0be8ea3ea68a8d7d"
+    },
+    {
+      "path": "baseline/run.log",
+      "bytes": 16356,
+      "sha256": "0e455df5d2a70aad02676089576cd39fcd25f59c598cea026ff891a5b106b370"
+    },
+    {
+      "path": "baseline-pinned/invocation.json",
+      "bytes": 707,
+      "sha256": "1d186dd51f272828e05eb4b48143e77874fcc42349907f8328be63ad678b9172"
+    },
+    {
+      "path": "baseline-pinned/report.json",
+      "bytes": 16054,
+      "sha256": "e9083820e196b2e6573cf56773ab8f183b50a872bbfd11f63eb7b8f2f8603a7b"
+    },
+    {
+      "path": "baseline-pinned/run.log",
+      "bytes": 3971,
+      "sha256": "b2ac6bb0b9316244c5d70a847a5317cbb4ba6115f6ebd0ead08847555f43058b"
+    },
+    {
+      "path": "baseline-source.json",
+      "bytes": 977,
+      "sha256": "07fafbf1e027e1ca9d30a9aa06fc5487fa5e82d8fb8fa89b1d1ccd4067f5a277"
+    },
+    {
+      "path": "build.log",
+      "bytes": 4858,
+      "sha256": "ac96cdbabaa498b4270c19dd31850b69c68d94bd6d107965b66a563c78ea3be9"
+    },
+    {
+      "path": "candidate-dirty-1/comparison.json",
+      "bytes": 154,
+      "sha256": "1b7147ae3e776f10b77c71b17a779299f71f8d869a770221a57079b35d115b8b"
+    },
+    {
+      "path": "candidate-dirty-1/invocation.json",
+      "bytes": 2396,
+      "sha256": "eac65331592b2d0c024f89b18e15ccacb2b0efd26bc8c4608da40259772faee4"
+    },
+    {
+      "path": "candidate-dirty-1/report.json",
+      "bytes": 16054,
+      "sha256": "e9083820e196b2e6573cf56773ab8f183b50a872bbfd11f63eb7b8f2f8603a7b"
+    },
+    {
+      "path": "candidate-dirty-1/run.log",
+      "bytes": 3971,
+      "sha256": "b2ac6bb0b9316244c5d70a847a5317cbb4ba6115f6ebd0ead08847555f43058b"
+    },
+    {
+      "path": "final-07d4da5f/build.log",
+      "bytes": 4858,
+      "sha256": "e44e33fdcb21c29b7e2de19ecfba16712b392e66959d198fa134ff9694bd721f"
+    },
+    {
+      "path": "final-07d4da5f/comparison.json",
+      "bytes": 154,
+      "sha256": "1b7147ae3e776f10b77c71b17a779299f71f8d869a770221a57079b35d115b8b"
+    },
+    {
+      "path": "final-07d4da5f/focused.log",
+      "bytes": 7031,
+      "sha256": "d76d4731c3dfecfb5aae643f3f6b33d746f8defa24a329899137227634e88348"
+    },
+    {
+      "path": "final-07d4da5f/invocation.json",
+      "bytes": 6310,
+      "sha256": "c52b207345ac3393999ef59d66e6e0bb32cd7f6a02d6b617d42fbadbeea0fe3d"
+    },
+    {
+      "path": "final-07d4da5f/probe-scope.json",
+      "bytes": 1216,
+      "sha256": "502eff5f98633b272230674247fb586f6bc1c28ad9e3c7feaa8ddc1b51902ffd"
+    },
+    {
+      "path": "final-07d4da5f/probe.json",
+      "bytes": 2437,
+      "sha256": "3425004be50934705bc2eb126353e96b8085e62b37daca00b96d92b9f6abfc9e"
+    },
+    {
+      "path": "final-07d4da5f/probe.log",
+      "bytes": 2502,
+      "sha256": "3c884d15a11ecb860518db0e39c7eed8a9c5fe7c6a5e4777f7260205e76a0449"
+    },
+    {
+      "path": "final-07d4da5f/semantic/report.json",
+      "bytes": 16054,
+      "sha256": "e9083820e196b2e6573cf56773ab8f183b50a872bbfd11f63eb7b8f2f8603a7b"
+    },
+    {
+      "path": "final-07d4da5f/semantic.log",
+      "bytes": 3971,
+      "sha256": "b2ac6bb0b9316244c5d70a847a5317cbb4ba6115f6ebd0ead08847555f43058b"
+    },
+    {
+      "path": "fixtures/int.mess",
+      "bytes": 1175,
+      "sha256": "2151b8ffbbf5500d41d197945223fdb0cc2d65469559cf56e97a1be6827dca6c"
+    },
+    {
+      "path": "fixtures/interop-cowgol.e",
+      "bytes": 2540,
+      "sha256": "1db9cc448cb135a692235200aef6c4c4c1831a1ee33609edaf27addb4901c8e8"
+    },
+    {
+      "path": "fixtures/interop-cowgol.k",
+      "bytes": 1395,
+      "sha256": "51679b75016e1ce84dbb8cf3076d9188ed5f15499e5276a20494f3be412b4b67"
+    },
+    {
+      "path": "fixtures/interop-cowgol.o",
+      "bytes": 2147,
+      "sha256": "b07bd0e5eaf3a85f10e3913019dc94e3483d10d8525dc046176d5a7c7079cee3"
+    },
+    {
+      "path": "fixtures/interop.em44",
+      "bytes": 1421,
+      "sha256": "6a29f6b11f4a0609e89a883f5eb034a4a769de17e2442ccfe08654e6d641abb8"
+    },
+    {
+      "path": "fixtures/interop.k",
+      "bytes": 501,
+      "sha256": "9bdeeca8931edbbabb2e7c158d650c9f82a2e2e849ec40357dc96ca95198827e"
+    },
+    {
+      "path": "fixtures/interop.linux386",
+      "bytes": 2834,
+      "sha256": "80f60e35511a057ec7f6c598dc2ce82396ccc3249c9723f80fab377040a99c4b"
+    },
+    {
+      "path": "fixtures/interop.o",
+      "bytes": 511,
+      "sha256": "4a582de586bdaadffccb36eb2090393bccb394ab6564a17473af7406347cf583"
+    },
+    {
+      "path": "fixtures/receipt.json",
+      "bytes": 741,
+      "sha256": "e3e0ed6d7705b8052d8e8e25bae2b45b1efca4ad3a267d07365ceadfad2b4048"
+    }
+  ]
+}

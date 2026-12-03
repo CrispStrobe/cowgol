@@ -1,0 +1,127 @@
+{
+  "observedAt": "2026-12-03T05:56:10.525492+00:00",
+  "sourceCommit": "6ed38fefc503b752b9879bc386b862543ef605d2",
+  "sourceTree": "78d95e916930d168a3471f4bda4ce7c3309a17e7",
+  "sourceDirty": false,
+  "focused": [
+    {
+      "file": "arm-clean-focused.log",
+      "methods": 21,
+      "passed": true,
+      "sha256": "e86364b9ba9e0ebd09c45529e9cba4802ea4791454b0cbeae7245020b8bd522a"
+    },
+    {
+      "file": "arm-clean-inventory-tests.log",
+      "methods": 25,
+      "passed": true,
+      "sha256": "ffad84c2b22a3ed6653377d28ec0f363a22204b2b3c3253ea7bea752ccba289d"
+    },
+    {
+      "file": "arm-clean-i386-focused.log",
+      "methods": 18,
+      "passed": true,
+      "sha256": "837d9f0cc352966d10c07c1b691ee637f821a2551896dae7f7accd7e05bae29a"
+    }
+  ],
+  "methodsPassed": 64,
+  "integrationStatus": "in progress at this snapshot; not a passed gate",
+  "reviewFinding": "The initial ARM linker forces 4KiB pages. Review identified incompatibility with the larger load-page alignment preserved by GNU. See the separate page-size review witness. These focused passes do not qualify that missing behavior.",
+  "toolSource": "Debian trixie snapshot20261130T180000Z, packages extracted into a task-local prefix; Python metadata dependencies pinned by requirements-build.txt",
+  "packages": [
+    {
+      "file": "binutils-arm-linux-gnueabihf_2.44-3_amd64.deb",
+      "bytes": 1500984,
+      "sha256": "9733b7a7a320da0ca637d71e69ab663c64f550ad542a848e5755c8170c8caf09"
+    },
+    {
+      "file": "binutils-i686-linux-gnu_2.44-3_amd64.deb",
+      "bytes": 1633968,
+      "sha256": "1ab92ebd1f19f17841fc509c75a19b9e4ba19ff6a9b23d71d502bf1ac273bff3"
+    },
+    {
+      "file": "clang-19_1%3a19.1.7-3+b1_amd64.deb",
+      "bytes": 116584,
+      "sha256": "bbb74458d782b7792b61b0eed92746df5e6d033778c045cf8c2b3835b7c4efc4"
+    },
+    {
+      "file": "flex_2.6.4-8.2+b4_amd64.deb",
+      "bytes": 423136,
+      "sha256": "75f963765232c356d0a2fb70e780dfa9de2425aca036ec60eefb7fc98a2c905b"
+    },
+    {
+      "file": "libclang-common-19-dev_1%3a19.1.7-3+b1_amd64.deb",
+      "bytes": 739932,
+      "sha256": "4018e40e2d4144fe38c45822e68cca63c1bf6c7872c3073ebb262ad4b2f9b8bc"
+    },
+    {
+      "file": "libclang-cpp19_1%3a19.1.7-3+b1_amd64.deb",
+      "bytes": 13191148,
+      "sha256": "a7d2b6df51050834f6ea5c0d5e34869c2298b0bcdaa91eff17ba3db2cd545c47"
+    },
+    {
+      "file": "libclang-rt-19-dev_1%3a19.1.7-3+b1_amd64.deb",
+      "bytes": 3690176,
+      "sha256": "0c03a0a8fa37228e2de6c36d02ff0806643885c515a8137d1bcd22e248497cd6"
+    },
+    {
+      "file": "libclang1-19_1%3a19.1.7-3+b1_amd64.deb",
+      "bytes": 7623496,
+      "sha256": "4e7e2a5fe236e280d32fb529350b3c1cfd9410a964629a57ea079a314c45d7a3"
+    },
+    {
+      "file": "libllvm19_1%3a19.1.7-3+b1_amd64.deb",
+      "bytes": 25978316,
+      "sha256": "db0d614d61345ca710fb73e75105f1ec6e38898fa7b3aa99fa7eb7d8b0a11d57"
+    },
+    {
+      "file": "lld-19_1%3a19.1.7-3+b1_amd64.deb",
+      "bytes": 1374952,
+      "sha256": "756a805e8811d527dd2b5417f016c9342b8631fa9c1ddcd56265c13ae33bf3a4"
+    },
+    {
+      "file": "llvm-19-linker-tools_1%3a19.1.7-3+b1_amd64.deb",
+      "bytes": 1263460,
+      "sha256": "874a0a5cde797cda3e94e9310a0a9958608f526f177637414a8ce9620c804818"
+    },
+    {
+      "file": "llvm-19-runtime_1%3a19.1.7-3+b1_amd64.deb",
+      "bytes": 550636,
+      "sha256": "84a9dfc277f0914cb84e6cb3d139d3eb3dfe19f06670bbdea4241e8e3d921a4e"
+    },
+    {
+      "file": "llvm-19_1%3a19.1.7-3+b1_amd64.deb",
+      "bytes": 16385748,
+      "sha256": "0b1b7263f4f45e261099240fdbf00fc14b42b88410fd829e041bf83ea45866cb"
+    },
+    {
+      "file": "lua5.4_5.4.7-1+b2_amd64.deb",
+      "bytes": 130752,
+      "sha256": "da5947f8274bdcd0dd6d1aaf6d780bc7537827455d456d07dc9c14daf702f1df"
+    },
+    {
+      "file": "musl-dev_1.2.5-3.1~deb13u1_amd64.deb",
+      "bytes": 615788,
+      "sha256": "a3f7d47e452129bb65aae201d6c115abf4d5d3efb136b38b7c6b4fa03ec065e9"
+    },
+    {
+      "file": "musl_1.2.5-3.1~deb13u1_amd64.deb",
+      "bytes": 428012,
+      "sha256": "fd4231e1c189c0ebe01182747f83817593fefa7f6b690c484410646288b60058"
+    },
+    {
+      "file": "nasm_2.16.03-1_amd64.deb",
+      "bytes": 418028,
+      "sha256": "e5096e91356d643f54d46f3ede1d8d44e45c81a3995fb057c28ec51e3791818f"
+    },
+    {
+      "file": "ninja-build_1.12.1-1_amd64.deb",
+      "bytes": 142132,
+      "sha256": "bc172ce9270bd6fcd6d5335a83ff9d3c7ba0d13ec624cfdfa1b5aa06901dc453"
+    },
+    {
+      "file": "qemu-user_1%3a10.0.13+ds-0+deb13u1_amd64.deb",
+      "bytes": 71089852,
+      "sha256": "ca6ede739327a20ae5a3498230c8a3a9a072c586e131bc6bcc1201eb1725e336"
+    }
+  ]
+}

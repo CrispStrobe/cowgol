@@ -1138,14 +1138,22 @@ Retain credits/history; do not contact upstream without authorization.
 
 ### L05
 
-**Native L05-TH prerequisite (3 December 2026): IMPLEMENTATION IN PROGRESS.**
+**Native L05-TH prerequisite (3 December 2026): QUALIFIED AND INTEGRATED.**
 The [ARM/Thumb-2 continuation](../reports/lxthumb2-llvm-20261203/README.md)
 adds a checked Clang integrated-assembler and LLD provider for explicitly
 selected native `lxthumb2` builds, with `COWGOL_LXTHUMB2_PROVIDER=gnu` for
 references. The [contract](lxthumb2-llvm.md) preserves A32-to-Thumb interworking,
 the Linux syscall runtime and original fixture expectations. Source-bound
 local/hosted results and current integration state belong to the continuation
-record. Full L05-TH browser packaging, D03 and installed host-tool runtime
+record. Final implementation `381e5e9e` passed all 19 actual hosted jobs and
+merged through PR #57 at `43c9e6fc` with exact tree `172c1402`. The
+[completed audit](../reports/lxthumb2-llvm-20261203/hosted-381e5e9e/README.md)
+preserves the original GNU reference failure, all final logs and the checked
+ARM archive: 46 LLVM and 46 GNU fixture executions, strict 4/16/64 KiB LLVM
+geometry and the host-default GNU 4 KiB reference contract. Prior local
+results retain producer `df6ae4a6`. Evidence PR #58 has its own current-tree
+routine and integration gates.
+Full L05-TH browser packaging, D03 and installed host-tool runtime
 closure remain open; the normal aggregate is unchanged.
 
 **Native L05-386 prerequisite (3 December 2026): QUALIFIED AND INTEGRATED.** The

@@ -2,14 +2,22 @@
 
 ## Status and scope
 
-**Approved programme; implementation tasks remain planned.** This document
+**Approved programme; the bounded EM44 pilot is implemented.** This document
 scopes the 3 December 2026 decision to exchange the strongest practices of
 Cowgol, ACK and CrispBASIC, add ACK EM output to the other two compilers, and
 extend ACK with exact 64-bit integer support, separately specified 64-bit
 machine models and native 64-bit targets. It is an implementation handoff,
-not a new compiler capability or qualification receipt.
+not a blanket qualification receipt. The [EM44 backend guide](ack-em-backend.md)
+describes the implemented native emitter, runtime, interpreter/Linux i386
+outputs and explicit Cowgol/C wrappers from PRs
+[#61](https://github.com/CrispStrobe/cowgol/pull/61) and
+[#62](https://github.com/CrispStrobe/cowgol/pull/62). Complete EM22/browser
+delivery, wider models and native64 adoption remain open. Publication safety
+[#63](https://github.com/CrispStrobe/cowgol/pull/63) and file-write error
+handling [#65](https://github.com/CrispStrobe/cowgol/pull/65) have their own
+source-bound qualification and integration gates.
 
-The inspected Cowgol base is
+The initial planning observation inspected Cowgol base
 `967d2cd42d8f3afe20ab582e8c6c1451bfbd35e5`, with main/master aligned.
 Native i386 LLVM implementation [#55](https://github.com/CrispStrobe/cowgol/pull/55)
 and its evidence [#56](https://github.com/CrispStrobe/cowgol/pull/56) are
@@ -69,9 +77,9 @@ is not automatically an ACK relocatable-object assembler.
 
 ## Shared work packages
 
-Every SC item is **planned** for the common contract and Cowgol adoption.
-Existing local mechanisms are starting points, not proof that the shared
-version is complete.
+The common SC contracts and full Cowgol adoption remain **planned**.
+Existing mechanisms and bounded SC04 publication repairs are starting points,
+not proof that the shared version is complete.
 
 ### SC01
 
@@ -258,8 +266,11 @@ working quick starts and credits rather than becoming a sequence of PR logs.
 
 ## ACK EM implementation
 
-All EM items below remain **planned**. ACK owns its format/profile/runtime
-contract; Cowgol owns its language lowering and runtime adaptation.
+The initial native EM44 subset of EM01/EM02 and the EM06 Linux i386 and
+mixed-language pilot are implemented. The broader task contracts below remain
+open, including separately qualified EM22, browser delivery and additional
+native outputs. ACK owns its format/profile/runtime contract; Cowgol owns its
+language lowering and runtime adaptation.
 
 ### EM01
 
@@ -284,10 +295,11 @@ Dependencies: EM01; SC03/SC04 acceptance infrastructure.
 
 Use the current pipeline:
 `cowfe → typed .cob → cowbe → annotated .coo → cowlink → textual EM`.
-Add an EM instruction-rule emitter and EM link-output module, with a matching
-frontend layout/runtime/toolchain registration. Proposed new paths such as
-`src/cowbe/archem.cow.ng`, `src/cowlink/archem.coh` and `rt/ackem/`
-are implementation locations, not existing files or commands.
+The native EM44 pilot implements the EM instruction-rule emitter and link
+output with matching frontend layout/runtime/toolchain registration in
+`src/cowbe/archem.cow.ng`, `src/cowlink/archem.coh` and `rt/em/`.
+Further profiles and portable packages need their own implementations and
+qualification; the existing files do not establish that wider scope.
 
 Start with an explicit EM44 32-bit pointer/layout profile and 8/16/32-bit
 integer language surface. Reuse typed midcodes, separate compilation,

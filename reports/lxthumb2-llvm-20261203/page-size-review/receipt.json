@@ -1,0 +1,647 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-03T05:55:49.630760+00:00",
+  "sourceCommit": "6ed38fefc503b752b9879bc386b862543ef605d2",
+  "sourceTree": "78d95e916930d168a3471f4bda4ce7c3309a17e7",
+  "sourceDirty": false,
+  "sourceReceiptSha256": "073d68db86a0ca4e1f15a4711235cd973ea7fafeb45c9654f8643a99bb5912e5",
+  "isolatedSource": "/workspace/scratch/c4f925c06368/cowgol/.obj/lxthumb2-build-test/isolated_default_target_fixtures_and_provider_recovery/source/.obj/examples/+examples/+helloworld-for-lxthumb2/cowlink/helloworld-for-lxthumb2.s",
+  "sourceSha256": "bdd4b2d27df2cdc764d3fb8095ddfb23eec5eeb0fec502677fbd4b3d6aa56bda",
+  "isolatedOriginalImage": "/workspace/scratch/c4f925c06368/cowgol/.obj/lxthumb2-build-test/isolated_default_target_fixtures_and_provider_recovery/source/bin/targets/lxthumb2/helloworld.exe",
+  "originalImageSha256": "13c4c9da1fdda51889ee8e69fce334644b9c9ea2f950a94647f7ce033c22e263",
+  "hostPageSize": 4096,
+  "toolVersions": {
+    "clang": "Debian clang version 19.1.7 (3+b1)",
+    "ld.lld": "Debian LLD 19.1.7 (compatible with GNU linkers)",
+    "qemu-arm": "qemu-arm version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+    "arm-linux-gnueabihf-as": "GNU assembler (GNU Binutils for Debian) 2.44",
+    "arm-linux-gnueabihf-ld": "GNU ld (GNU Binutils for Debian) 2.44"
+  },
+  "commands": [
+    {
+      "label": "gnu-as",
+      "argv": [
+        "arm-linux-gnueabihf-as",
+        "-g",
+        "/workspace/scratch/c4f925c06368/cowgol-arm-evidence/reports/lxthumb2-llvm-20261203/page-size-review/helloworld.s",
+        "-o",
+        "/workspace/scratch/c4f925c06368/cowgol-arm-evidence/reports/lxthumb2-llvm-20261203/page-size-review/gnu.o"
+      ],
+      "status": 0,
+      "stdout": "gnu-as.stdout",
+      "stderr": "gnu-as.stderr",
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "gnu-ld",
+      "argv": [
+        "arm-linux-gnueabihf-ld",
+        "-g",
+        "/workspace/scratch/c4f925c06368/cowgol-arm-evidence/reports/lxthumb2-llvm-20261203/page-size-review/gnu.o",
+        "-o",
+        "/workspace/scratch/c4f925c06368/cowgol-arm-evidence/reports/lxthumb2-llvm-20261203/page-size-review/gnu-default.elf"
+      ],
+      "status": 0,
+      "stdout": "gnu-ld.stdout",
+      "stderr": "gnu-ld.stderr",
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "llvm-as",
+      "argv": [
+        "clang",
+        "--no-default-config",
+        "--target=armv7-unknown-linux-gnueabi",
+        "-mcpu=cortex-a15",
+        "-mfloat-abi=soft",
+        "-integrated-as",
+        "-x",
+        "assembler",
+        "-c",
+        "/workspace/scratch/c4f925c06368/cowgol-arm-evidence/reports/lxthumb2-llvm-20261203/page-size-review/helloworld.s",
+        "-o",
+        "/workspace/scratch/c4f925c06368/cowgol-arm-evidence/reports/lxthumb2-llvm-20261203/page-size-review/llvm.o"
+      ],
+      "status": 0,
+      "stdout": "llvm-as.stdout",
+      "stderr": "llvm-as.stderr",
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "llvm-ld-64k",
+      "argv": [
+        "ld.lld",
+        "-m",
+        "armelf_linux_eabi",
+        "-static",
+        "--no-dynamic-linker",
+        "--no-undefined",
+        "--fatal-warnings",
+        "--build-id=none",
+        "-z",
+        "noexecstack",
+        "-z",
+        "max-page-size=65536",
+        "--entry=_start",
+        "/workspace/scratch/c4f925c06368/cowgol-arm-evidence/reports/lxthumb2-llvm-20261203/page-size-review/llvm.o",
+        "-o",
+        "/workspace/scratch/c4f925c06368/cowgol-arm-evidence/reports/lxthumb2-llvm-20261203/page-size-review/llvm-64k.elf"
+      ],
+      "status": 0,
+      "stdout": "llvm-ld-64k.stdout",
+      "stderr": "llvm-ld-64k.stderr",
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "llvm-4k.elf-qemu",
+      "argv": [
+        "qemu-arm",
+        "/workspace/scratch/c4f925c06368/cowgol-arm-evidence/reports/lxthumb2-llvm-20261203/page-size-review/llvm-4k.elf"
+      ],
+      "status": 0,
+      "stdout": "llvm-4k.elf-qemu.stdout",
+      "stderr": "llvm-4k.elf-qemu.stderr",
+      "stdoutSha256": "d9014c4624844aa5bac314773d6b689ad467fa4e1d1a50a1b8a99d5a95f72ff5",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "llvm-4k.elf-qemu-p64k",
+      "argv": [
+        "qemu-arm",
+        "-p",
+        "65536",
+        "/workspace/scratch/c4f925c06368/cowgol-arm-evidence/reports/lxthumb2-llvm-20261203/page-size-review/llvm-4k.elf"
+      ],
+      "status": 0,
+      "stdout": "llvm-4k.elf-qemu-p64k.stdout",
+      "stderr": "llvm-4k.elf-qemu-p64k.stderr",
+      "stdoutSha256": "d9014c4624844aa5bac314773d6b689ad467fa4e1d1a50a1b8a99d5a95f72ff5",
+      "stderrSha256": "0109f57334a43a299c64d6690b2430810c6fa33ecba6f993d0607dfc8d550d7f"
+    },
+    {
+      "label": "llvm-4k.elf-readelf",
+      "argv": [
+        "readelf",
+        "-l",
+        "/workspace/scratch/c4f925c06368/cowgol-arm-evidence/reports/lxthumb2-llvm-20261203/page-size-review/llvm-4k.elf"
+      ],
+      "status": 0,
+      "stdout": "llvm-4k.elf-readelf.stdout",
+      "stderr": "llvm-4k.elf-readelf.stderr",
+      "stdoutSha256": "7ec891f504e7163e105fdf49cc0ff81ed30e16e545237f47bd945813e8e365ff",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "gnu-default.elf-qemu",
+      "argv": [
+        "qemu-arm",
+        "/workspace/scratch/c4f925c06368/cowgol-arm-evidence/reports/lxthumb2-llvm-20261203/page-size-review/gnu-default.elf"
+      ],
+      "status": 0,
+      "stdout": "gnu-default.elf-qemu.stdout",
+      "stderr": "gnu-default.elf-qemu.stderr",
+      "stdoutSha256": "d9014c4624844aa5bac314773d6b689ad467fa4e1d1a50a1b8a99d5a95f72ff5",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "gnu-default.elf-qemu-p64k",
+      "argv": [
+        "qemu-arm",
+        "-p",
+        "65536",
+        "/workspace/scratch/c4f925c06368/cowgol-arm-evidence/reports/lxthumb2-llvm-20261203/page-size-review/gnu-default.elf"
+      ],
+      "status": 0,
+      "stdout": "gnu-default.elf-qemu-p64k.stdout",
+      "stderr": "gnu-default.elf-qemu-p64k.stderr",
+      "stdoutSha256": "d9014c4624844aa5bac314773d6b689ad467fa4e1d1a50a1b8a99d5a95f72ff5",
+      "stderrSha256": "0109f57334a43a299c64d6690b2430810c6fa33ecba6f993d0607dfc8d550d7f"
+    },
+    {
+      "label": "gnu-default.elf-readelf",
+      "argv": [
+        "readelf",
+        "-l",
+        "/workspace/scratch/c4f925c06368/cowgol-arm-evidence/reports/lxthumb2-llvm-20261203/page-size-review/gnu-default.elf"
+      ],
+      "status": 0,
+      "stdout": "gnu-default.elf-readelf.stdout",
+      "stderr": "gnu-default.elf-readelf.stderr",
+      "stdoutSha256": "62c9701c5d19b406c2091707c4f95b1e8923847bef2ce457864be3e51404bf93",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "llvm-64k.elf-qemu",
+      "argv": [
+        "qemu-arm",
+        "/workspace/scratch/c4f925c06368/cowgol-arm-evidence/reports/lxthumb2-llvm-20261203/page-size-review/llvm-64k.elf"
+      ],
+      "status": 0,
+      "stdout": "llvm-64k.elf-qemu.stdout",
+      "stderr": "llvm-64k.elf-qemu.stderr",
+      "stdoutSha256": "d9014c4624844aa5bac314773d6b689ad467fa4e1d1a50a1b8a99d5a95f72ff5",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "llvm-64k.elf-qemu-p64k",
+      "argv": [
+        "qemu-arm",
+        "-p",
+        "65536",
+        "/workspace/scratch/c4f925c06368/cowgol-arm-evidence/reports/lxthumb2-llvm-20261203/page-size-review/llvm-64k.elf"
+      ],
+      "status": 0,
+      "stdout": "llvm-64k.elf-qemu-p64k.stdout",
+      "stderr": "llvm-64k.elf-qemu-p64k.stderr",
+      "stdoutSha256": "d9014c4624844aa5bac314773d6b689ad467fa4e1d1a50a1b8a99d5a95f72ff5",
+      "stderrSha256": "0109f57334a43a299c64d6690b2430810c6fa33ecba6f993d0607dfc8d550d7f"
+    },
+    {
+      "label": "llvm-64k.elf-readelf",
+      "argv": [
+        "readelf",
+        "-l",
+        "/workspace/scratch/c4f925c06368/cowgol-arm-evidence/reports/lxthumb2-llvm-20261203/page-size-review/llvm-64k.elf"
+      ],
+      "status": 0,
+      "stdout": "llvm-64k.elf-readelf.stdout",
+      "stderr": "llvm-64k.elf-readelf.stderr",
+      "stdoutSha256": "b0300762603301bdd587b6e87e6848fe85be92eecbb91824826fb1f2d73fe524",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "clang-version",
+      "argv": [
+        "clang",
+        "--version"
+      ],
+      "status": 0,
+      "stdout": "clang-version.stdout",
+      "stderr": "clang-version.stderr",
+      "stdoutSha256": "19faebda21c38ef4878c0ef32339005ebf59ea46224d1fe00838a7c5a24aea36",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "ld.lld-version",
+      "argv": [
+        "ld.lld",
+        "--version"
+      ],
+      "status": 0,
+      "stdout": "ld.lld-version.stdout",
+      "stderr": "ld.lld-version.stderr",
+      "stdoutSha256": "e3d624696544a4d73ac6c4f364ddf6f6fbcd9b1b959025c7997f02fe2ffa4a13",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "qemu-arm-version",
+      "argv": [
+        "qemu-arm",
+        "-version"
+      ],
+      "status": 0,
+      "stdout": "qemu-arm-version.stdout",
+      "stderr": "qemu-arm-version.stderr",
+      "stdoutSha256": "fa9635001013c3519e3fd943be39e96cba999a81495a095ade49d56f06df0fe1",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "arm-linux-gnueabihf-as-version",
+      "argv": [
+        "arm-linux-gnueabihf-as",
+        "--version"
+      ],
+      "status": 0,
+      "stdout": "arm-linux-gnueabihf-as-version.stdout",
+      "stderr": "arm-linux-gnueabihf-as-version.stderr",
+      "stdoutSha256": "f4bbcc7fcb5e0e4a1505819cdcef7d59179fcced7af5be22200d150f26b2f3ba",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "arm-linux-gnueabihf-ld-version",
+      "argv": [
+        "arm-linux-gnueabihf-ld",
+        "--version"
+      ],
+      "status": 0,
+      "stdout": "arm-linux-gnueabihf-ld-version.stdout",
+      "stderr": "arm-linux-gnueabihf-ld-version.stderr",
+      "stdoutSha256": "cfff299abc32f737f1cb856667d31ff328f3755d06d98bc093a3ed8e98d4339e",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "results": [
+    {
+      "file": "llvm-4k.elf",
+      "sha256": "13c4c9da1fdda51889ee8e69fce334644b9c9ea2f950a94647f7ce033c22e263",
+      "bytes": 1528,
+      "entry": "0x110d4",
+      "segments": [
+        {
+          "offset": 0,
+          "vaddr": 65536,
+          "filesz": 212,
+          "memsz": 212,
+          "flags": 4,
+          "align": 4096
+        },
+        {
+          "offset": 212,
+          "vaddr": 69844,
+          "filesz": 164,
+          "memsz": 164,
+          "flags": 5,
+          "align": 4096
+        },
+        {
+          "offset": 376,
+          "vaddr": 74104,
+          "filesz": 15,
+          "memsz": 1048609,
+          "flags": 6,
+          "align": 4096
+        }
+      ],
+      "pageChecks": {
+        "4096": {
+          "allLoadOffsetsCongruent": true,
+          "loadMappings": [
+            {
+              "offset": "0x0",
+              "vaddr": "0x10000",
+              "linuxMapFileOffset": 0,
+              "pageCongruent": true,
+              "virtualPageStart": 65536,
+              "virtualPageEnd": 69632
+            },
+            {
+              "offset": "0xd4",
+              "vaddr": "0x110d4",
+              "linuxMapFileOffset": 0,
+              "pageCongruent": true,
+              "virtualPageStart": 69632,
+              "virtualPageEnd": 73728
+            },
+            {
+              "offset": "0x178",
+              "vaddr": "0x12178",
+              "linuxMapFileOffset": 0,
+              "pageCongruent": true,
+              "virtualPageStart": 73728,
+              "virtualPageEnd": 1126400
+            }
+          ]
+        },
+        "16384": {
+          "allLoadOffsetsCongruent": false,
+          "loadMappings": [
+            {
+              "offset": "0x0",
+              "vaddr": "0x10000",
+              "linuxMapFileOffset": 0,
+              "pageCongruent": true,
+              "virtualPageStart": 65536,
+              "virtualPageEnd": 81920
+            },
+            {
+              "offset": "0xd4",
+              "vaddr": "0x110d4",
+              "linuxMapFileOffset": -4096,
+              "pageCongruent": false,
+              "virtualPageStart": 65536,
+              "virtualPageEnd": 81920
+            },
+            {
+              "offset": "0x178",
+              "vaddr": "0x12178",
+              "linuxMapFileOffset": -8192,
+              "pageCongruent": false,
+              "virtualPageStart": 65536,
+              "virtualPageEnd": 1130496
+            }
+          ]
+        },
+        "65536": {
+          "allLoadOffsetsCongruent": false,
+          "loadMappings": [
+            {
+              "offset": "0x0",
+              "vaddr": "0x10000",
+              "linuxMapFileOffset": 0,
+              "pageCongruent": true,
+              "virtualPageStart": 65536,
+              "virtualPageEnd": 131072
+            },
+            {
+              "offset": "0xd4",
+              "vaddr": "0x110d4",
+              "linuxMapFileOffset": -4096,
+              "pageCongruent": false,
+              "virtualPageStart": 65536,
+              "virtualPageEnd": 131072
+            },
+            {
+              "offset": "0x178",
+              "vaddr": "0x12178",
+              "linuxMapFileOffset": -8192,
+              "pageCongruent": false,
+              "virtualPageStart": 65536,
+              "virtualPageEnd": 1179648
+            }
+          ]
+        }
+      },
+      "qemu4k": {
+        "exit": 0,
+        "stdout": "Hello, world!\n",
+        "stderr": ""
+      },
+      "qemuDeprecatedPageOption": {
+        "exit": 0,
+        "stdout": "Hello, world!\n",
+        "stderr": "qemu-arm: warning: Deprecated page size option cannot change host page size (4096)\n"
+      }
+    },
+    {
+      "file": "gnu-default.elf",
+      "sha256": "df204dc32804e431dbcc99164c54cd3c13a5e60710078711d9f25c5d67611c36",
+      "bytes": 2416,
+      "entry": "0x10074",
+      "segments": [
+        {
+          "offset": 0,
+          "vaddr": 65536,
+          "filesz": 272,
+          "memsz": 272,
+          "flags": 5,
+          "align": 65536
+        },
+        {
+          "offset": 272,
+          "vaddr": 131344,
+          "filesz": 15,
+          "memsz": 1048612,
+          "flags": 6,
+          "align": 65536
+        }
+      ],
+      "pageChecks": {
+        "4096": {
+          "allLoadOffsetsCongruent": true,
+          "loadMappings": [
+            {
+              "offset": "0x0",
+              "vaddr": "0x10000",
+              "linuxMapFileOffset": 0,
+              "pageCongruent": true,
+              "virtualPageStart": 65536,
+              "virtualPageEnd": 69632
+            },
+            {
+              "offset": "0x110",
+              "vaddr": "0x20110",
+              "linuxMapFileOffset": 0,
+              "pageCongruent": true,
+              "virtualPageStart": 131072,
+              "virtualPageEnd": 1183744
+            }
+          ]
+        },
+        "16384": {
+          "allLoadOffsetsCongruent": true,
+          "loadMappings": [
+            {
+              "offset": "0x0",
+              "vaddr": "0x10000",
+              "linuxMapFileOffset": 0,
+              "pageCongruent": true,
+              "virtualPageStart": 65536,
+              "virtualPageEnd": 81920
+            },
+            {
+              "offset": "0x110",
+              "vaddr": "0x20110",
+              "linuxMapFileOffset": 0,
+              "pageCongruent": true,
+              "virtualPageStart": 131072,
+              "virtualPageEnd": 1196032
+            }
+          ]
+        },
+        "65536": {
+          "allLoadOffsetsCongruent": true,
+          "loadMappings": [
+            {
+              "offset": "0x0",
+              "vaddr": "0x10000",
+              "linuxMapFileOffset": 0,
+              "pageCongruent": true,
+              "virtualPageStart": 65536,
+              "virtualPageEnd": 131072
+            },
+            {
+              "offset": "0x110",
+              "vaddr": "0x20110",
+              "linuxMapFileOffset": 0,
+              "pageCongruent": true,
+              "virtualPageStart": 131072,
+              "virtualPageEnd": 1245184
+            }
+          ]
+        }
+      },
+      "qemu4k": {
+        "exit": 0,
+        "stdout": "Hello, world!\n",
+        "stderr": ""
+      },
+      "qemuDeprecatedPageOption": {
+        "exit": 0,
+        "stdout": "Hello, world!\n",
+        "stderr": "qemu-arm: warning: Deprecated page size option cannot change host page size (4096)\n"
+      }
+    },
+    {
+      "file": "llvm-64k.elf",
+      "sha256": "f62c3e863c855d6b3da06856b8358f47c00e1f4c30ba7fbe6f3826bca8c8dfe3",
+      "bytes": 1528,
+      "entry": "0x200d4",
+      "segments": [
+        {
+          "offset": 0,
+          "vaddr": 65536,
+          "filesz": 212,
+          "memsz": 212,
+          "flags": 4,
+          "align": 65536
+        },
+        {
+          "offset": 212,
+          "vaddr": 131284,
+          "filesz": 164,
+          "memsz": 164,
+          "flags": 5,
+          "align": 65536
+        },
+        {
+          "offset": 376,
+          "vaddr": 196984,
+          "filesz": 15,
+          "memsz": 1048609,
+          "flags": 6,
+          "align": 65536
+        }
+      ],
+      "pageChecks": {
+        "4096": {
+          "allLoadOffsetsCongruent": true,
+          "loadMappings": [
+            {
+              "offset": "0x0",
+              "vaddr": "0x10000",
+              "linuxMapFileOffset": 0,
+              "pageCongruent": true,
+              "virtualPageStart": 65536,
+              "virtualPageEnd": 69632
+            },
+            {
+              "offset": "0xd4",
+              "vaddr": "0x200d4",
+              "linuxMapFileOffset": 0,
+              "pageCongruent": true,
+              "virtualPageStart": 131072,
+              "virtualPageEnd": 135168
+            },
+            {
+              "offset": "0x178",
+              "vaddr": "0x30178",
+              "linuxMapFileOffset": 0,
+              "pageCongruent": true,
+              "virtualPageStart": 196608,
+              "virtualPageEnd": 1249280
+            }
+          ]
+        },
+        "16384": {
+          "allLoadOffsetsCongruent": true,
+          "loadMappings": [
+            {
+              "offset": "0x0",
+              "vaddr": "0x10000",
+              "linuxMapFileOffset": 0,
+              "pageCongruent": true,
+              "virtualPageStart": 65536,
+              "virtualPageEnd": 81920
+            },
+            {
+              "offset": "0xd4",
+              "vaddr": "0x200d4",
+              "linuxMapFileOffset": 0,
+              "pageCongruent": true,
+              "virtualPageStart": 131072,
+              "virtualPageEnd": 147456
+            },
+            {
+              "offset": "0x178",
+              "vaddr": "0x30178",
+              "linuxMapFileOffset": 0,
+              "pageCongruent": true,
+              "virtualPageStart": 196608,
+              "virtualPageEnd": 1261568
+            }
+          ]
+        },
+        "65536": {
+          "allLoadOffsetsCongruent": true,
+          "loadMappings": [
+            {
+              "offset": "0x0",
+              "vaddr": "0x10000",
+              "linuxMapFileOffset": 0,
+              "pageCongruent": true,
+              "virtualPageStart": 65536,
+              "virtualPageEnd": 131072
+            },
+            {
+              "offset": "0xd4",
+              "vaddr": "0x200d4",
+              "linuxMapFileOffset": 0,
+              "pageCongruent": true,
+              "virtualPageStart": 131072,
+              "virtualPageEnd": 196608
+            },
+            {
+              "offset": "0x178",
+              "vaddr": "0x30178",
+              "linuxMapFileOffset": 0,
+              "pageCongruent": true,
+              "virtualPageStart": 196608,
+              "virtualPageEnd": 1310720
+            }
+          ]
+        }
+      },
+      "qemu4k": {
+        "exit": 0,
+        "stdout": "Hello, world!\n",
+        "stderr": ""
+      },
+      "qemuDeprecatedPageOption": {
+        "exit": 0,
+        "stdout": "Hello, world!\n",
+        "stderr": "qemu-arm: warning: Deprecated page size option cannot change host page size (4096)\n"
+      }
+    }
+  ],
+  "scope": "Independent ELF load-congruence arithmetic. Actual execution is only under installed QEMU on a 4096-byte-page host. Deprecated -p 65536 does not change host page size. LLD 64K is a proposal demonstrated on this one program, not yet integrated or fully qualified.",
+  "sources": [
+    "https://kernel.googlesource.com/pub/scm/linux/kernel/git/torvalds/linux/+/224e74511041c2d33dcf24adf54d447eb72399c8/arch/arm64/Kconfig",
+    "https://github.com/torvalds/linux/blob/master/fs/binfmt_elf.c",
+    "https://qemu.googlesource.com/qemu/+/aa601bd4f1208d85906f7778679c57d91cef6c70/linux-user/main.c"
+  ],
+  "preliminaryScratchAttempt": "An initial unrelated scratch copy used copyfile without the executable mode and QEMU rejected it with Exec format error. This clean-producer comparison copies the original mode with copy2; no ELF bytes were changed."
+}

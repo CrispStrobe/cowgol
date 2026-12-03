@@ -1,0 +1,29 @@
+{
+  "baselineCommit": "07d4da5f9685dd24ec078570253216a14853fe27",
+  "fixedRuntimeSha256": "04eb70a6e725b85e27fd7b51c15f0d0e1a19843b2f305185322dec2f05e5a4a4",
+  "fixtureCommit": "a4f77716f8a047f16ba1a7573005ac1ecd3d91dc",
+  "method": "Each original runtime directory was copied into a separate temporary directory; only file.coh was replaced. The test module selected that runtime path; compiler binaries and public fixtures were unchanged.",
+  "variants": {
+    "baseline-07d4da5f": {
+      "runtimeSha256": "bbb9b180df606d1cfadb66ece2c3aa7db1785b2706a99208de2e0dcb0c462080",
+      "testMethods": 2,
+      "expectedAssertionFailures": 6,
+      "errors": 0,
+      "skipped": 0
+    },
+    "missing-short-count-check": {
+      "runtimeSha256": "7d2770185ae35fbb196735def1d14bea40bd88d25906478215fd0ad59205612b",
+      "testMethods": 2,
+      "expectedAssertionFailures": 6,
+      "errors": 0,
+      "skipped": 0
+    },
+    "missing-flush-error-on-close": {
+      "runtimeSha256": "829eb1e3ba3988f3bbc77c5b79613b58620990b8517184eb692e71b3a4cdc726",
+      "testMethods": 2,
+      "expectedAssertionFailures": 6,
+      "errors": 0,
+      "skipped": 0
+    }
+  }
+}

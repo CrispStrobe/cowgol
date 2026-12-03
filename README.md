@@ -124,14 +124,17 @@ That output retains the chosen platform compiler/runtime contract.
 | Native targets including Eater, CP/M and DOS | Rebuilt Cowgol frontend, native backend and linker generate target assembly; target assembler/linker produces the image | Native ROM or operating-system executable |
 | WASM-hosted compiler tools | C bootstrap tools built to WASM and driven through isolated virtual filesystems | Generated C and compiler diagnostics |
 | WASM-hosted native CP/M compiler | Rebuilt 16-bit frontend, Z80/8080 backend, native linker and selected assembler run in WASM (owned 8080 and Z80; explicit zmac reference choice) | Complete COM, assembly, memory layout and diagnostics |
+| ACK EM44 | Rebuilt Cowgol EM frontend, backend and linker emit readable EM; an explicitly selected ACK toolchain encodes and links it | EM44 load image for ACK's full interpreter, or a Linux i386 executable |
 
 The convenience driver builds the checked-in C bootstrap, not the current Cowgol source compiler from scratch. To develop compiler internals or use native code generators, follow [the full native build](doc/building.md) and [toolchain guide](doc/toolchain.md).
 
 A CPU backend alone is not a board port. Each runnable target also needs its own runtime, memory layout, ABI and loader or operating system.
 
-An additive ACK EM output route is [planned](doc/ack-em-roadmap.md#em02).
-It will preserve Cowgol's language and workspace model while using ACK's
-explicitly selected intermediate-code/runtime/native-output contracts.
+The additive [ACK EM44 route](doc/ack-em-backend.md) supports 8/16/32-bit
+integers with 32-bit words and pointers, preserving Cowgol's static workspace
+and no-recursion model. Its interpreter and Linux i386 routes include explicit
+Cowgol/C ABI wrappers and real file I/O. EM22, browser EM ingress and wider
+integer/model adoption remain [planned](doc/ack-em-roadmap.md).
 The current C99 output and 64-bit Cgen pointer representation are not a
 drop-in input to ACK's C frontend.
 
@@ -436,13 +439,14 @@ See [the FAQ](doc/faq.md), [artifact guide](doc/brickwright-builds.md), [languag
 
 The [shared-toolchain roadmap](doc/ack-em-roadmap.md) scopes the approved next
 work with [ACK](https://github.com/CrispStrobe/ack) and
-[CrispBASIC](https://github.com/CrispStrobe/crispbasic). The capabilities below
-are **planned**, with implementation and acceptance tracked in the linked
-cards. Existing native, C and WASM routes remain the starting point.
+[CrispBASIC](https://github.com/CrispStrobe/crispbasic). The EM44 interpreter
+and Linux i386 pilot is implemented; the extensions below remain planned,
+with implementation and acceptance tracked in the linked cards. Existing
+native, C and WASM routes remain the starting point.
 
 | Work | Intended result |
 | --- | --- |
-| [Direct ACK EM output](doc/ack-em-roadmap.md#em02) | A Cowgol emitter, link adapter and runtime; first a declared 32-bit profile, followed by separately qualified compact/portable and native output routes. |
+| [Direct ACK EM output](doc/ack-em-roadmap.md#em02) | Extend the implemented EM44 emitter, link adapter and runtime with separately qualified compact/portable profiles and further native output routes. |
 | [Exact wide values and machine models](doc/ack-em-roadmap.md#w64-1) | Consume ACK's exact 64-bit integers/helpers, then independently specified word/pointer models and native64 backends. Integer width does not silently change Cowgol workspace limits or its no-recursion rule. |
 | [Capabilities and current status](doc/ack-em-roadmap.md#sc01) | Comparable target/profile records and generated status tied to actual artifacts and executed stages. |
 | [Host/session and source debugging](doc/ack-em-roadmap.md#sc02) | Shared console/time/GPIO/graphics contracts, worker lifecycle tests, and a [source stepper/debugger](doc/ack-em-roadmap.md#sc06) with compiler-owned mappings. |

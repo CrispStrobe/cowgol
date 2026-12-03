@@ -1,0 +1,61 @@
+{
+  "producer": "6ed38fefc503b752b9879bc386b862543ef605d2",
+  "tree": "78d95e916930d168a3471f4bda4ce7c3309a17e7",
+  "cohorts": {
+    "lxthumb2": {
+      "checks": [
+        {
+          "case": "isolated_default_target_fixtures_and_provider_recovery",
+          "filesMatchFrozenGitTree": 700,
+          "commands": 197,
+          "intendedFailures": 3,
+          "fixtureExecutions": 46,
+          "referenceExecutions": 46,
+          "selectedConsumerMethods": 2
+        },
+        {
+          "case": "unrelated_profiles_do_not_require_lxthumb2_providers",
+          "filesMatchFrozenGitTree": 700,
+          "commands": 4,
+          "intendedFailures": 0,
+          "fixtureExecutions": 0,
+          "referenceExecutions": 0,
+          "selectedConsumerMethods": 0
+        }
+      ],
+      "archive": "lxthumb2-raw-evidence.zip",
+      "archiveFiles": 685,
+      "archiveSha256": "53c56152d2c777c57bcc25deb1be9047922a3c7dc98d0979e3b1314e35929bc4",
+      "archiveBytes": 950048,
+      "receiptSha256": "005609895ee472de04919bb6d18238ffcf74da196f3a7a3cb785ad0b1f306485"
+    },
+    "lx386": {
+      "checks": [
+        {
+          "case": "isolated_default_target_fixtures_and_provider_recovery",
+          "filesMatchFrozenGitTree": 700,
+          "commands": 198,
+          "intendedFailures": 3,
+          "fixtureExecutions": 46,
+          "referenceExecutions": 46,
+          "selectedConsumerMethods": 4
+        },
+        {
+          "case": "unrelated_profiles_do_not_require_lx386_providers",
+          "filesMatchFrozenGitTree": 700,
+          "commands": 4,
+          "intendedFailures": 0,
+          "fixtureExecutions": 0,
+          "referenceExecutions": 0,
+          "selectedConsumerMethods": 0
+        }
+      ],
+      "archive": "lx386-raw-evidence.zip",
+      "archiveFiles": 687,
+      "archiveSha256": "09fd42dfb8d358aa518926821292a09889401dd7f944ff4d725290e69d95ec93",
+      "archiveBytes": 890752,
+      "receiptSha256": "1d9a63c5cd291bf8bd63f8396f597cac6fe418f138584d0f1cd5153313335dc6"
+    }
+  },
+  "scope": "All observed initial gates pass at this producer, but the reviewed4KiB ARM layout compatibility defect remains. These results are historical after the page-size repair; no large-page kernel execution is claimed."
+}

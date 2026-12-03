@@ -1,0 +1,2268 @@
+{
+  "implementation": "381e5e9e3887326c4cd9f0bedf0d9e173ea9bd07",
+  "qualifiedTree": "172c140266771b837d68af4e53afa131ae38a960",
+  "hostedCheckout": "eea910d415f927e342dd69c35543cfdee17d3daa",
+  "integrated": "43c9e6fc2631b5f6e65b137211770a0c8ed492b7",
+  "runs": [
+    {
+      "id": 47061917170,
+      "name": "Original-source compiler reproducibility",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 102,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47061917170/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47061917170/logs",
+      "workflow_id": 436178548
+    },
+    {
+      "id": 47061917234,
+      "name": "Cowgol CP/M WASM and bw-board",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 134,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47061917234/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47061917234/logs",
+      "workflow_id": 435894698
+    },
+    {
+      "id": 47061917310,
+      "name": "Linux ARM/Thumb-2 LLVM provider",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 5,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47061917310/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47061917310/logs",
+      "workflow_id": 439221124
+    },
+    {
+      "id": 47061917211,
+      "name": "Direct native tools and static musl outputs",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 35,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47061917211/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47061917211/logs",
+      "workflow_id": 438800785
+    },
+    {
+      "id": 47061917478,
+      "name": "Brickwright C bridge",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 424,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47061917478/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47061917478/logs",
+      "workflow_id": 433514584
+    },
+    {
+      "id": 47061917230,
+      "name": "Cowgol isolated core and bootstrap",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 85,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47061917230/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47061917230/logs",
+      "workflow_id": 436185721
+    },
+    {
+      "id": 47061917551,
+      "name": "Linux i386 LLVM provider",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 9,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47061917551/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47061917551/logs",
+      "workflow_id": 439168260
+    },
+    {
+      "id": 47061917290,
+      "name": "Musashi 68000 dependency isolation",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 26,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47061917290/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47061917290/logs",
+      "workflow_id": 437569444
+    },
+    {
+      "id": 47061917298,
+      "name": "C/C++ CI",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 424,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47061917298/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47061917298/logs",
+      "workflow_id": 433514585
+    },
+    {
+      "id": 47061917127,
+      "name": "Brickwright CP-M and DOS",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 368,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47061917127/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47061917127/logs",
+      "workflow_id": 434006953
+    },
+    {
+      "id": 47061917476,
+      "name": "Optional native assembler oracles",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 34,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47061917476/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47061917476/logs",
+      "workflow_id": 437234991
+    },
+    {
+      "id": 47061917466,
+      "name": "Brickwright WebAssembly",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 392,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47061917466/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47061917466/logs",
+      "workflow_id": 433933453
+    },
+    {
+      "id": 47061917428,
+      "name": "Brickwright 8051",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 359,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47061917428/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47061917428/logs",
+      "workflow_id": 434026668
+    },
+    {
+      "id": 47061917142,
+      "name": "Brickwright RV32 console",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 391,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47061917142/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47061917142/logs",
+      "workflow_id": 433934443
+    },
+    {
+      "id": 47061917204,
+      "name": "Brickwright target artifacts",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 381,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47061917204/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47061917204/logs",
+      "workflow_id": 433934375
+    },
+    {
+      "id": 47061917392,
+      "name": "Brickwright embedded boards",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 359,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47061917392/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47061917392/logs",
+      "workflow_id": 434026667
+    },
+    {
+      "id": 47061917238,
+      "name": "Brickwright RP2040 SRAM",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 367,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47061917238/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47061917238/logs",
+      "workflow_id": 434008352
+    }
+  ],
+  "jobs": [
+    {
+      "id": 144099254154,
+      "name": "Two original-source builds / macos-15-intel",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47061917170,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run ./.github/actions/build-metadata",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Install Linux generator prerequisites",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7
+        },
+        {
+          "name": "Install macOS generator prerequisites",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Verify GNU timeout for native execution tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Install the identical Emscripten release on both hosts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Perturb generator ordering and verify compiler fixed point",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Independently regenerate and build two complete packages",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Record actual native tools and host identity",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 28
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 29
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 30
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 31
+        }
+      ],
+      "workflow": "Original-source compiler reproducibility"
+    },
+    {
+      "id": 144099254564,
+      "name": "Two original-source builds / ubuntu-24.04",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47061917170,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run ./.github/actions/build-metadata",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Install Linux generator prerequisites",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Install macOS generator prerequisites",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8
+        },
+        {
+          "name": "Verify GNU timeout for native execution tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Install the identical Emscripten release on both hosts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Perturb generator ordering and verify compiler fixed point",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Independently regenerate and build two complete packages",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Record actual native tools and host identity",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 28
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 29
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 30
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 31
+        }
+      ],
+      "workflow": "Original-source compiler reproducibility"
+    },
+    {
+      "id": 144109566609,
+      "name": "Compare original-source Linux and macOS packages",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47061917170,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run ./.github/actions/build-metadata",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Require exact sources, runtime objects, payloads and archives",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        }
+      ],
+      "workflow": "Original-source compiler reproducibility"
+    },
+    {
+      "id": 144099251340,
+      "name": "Fresh compiler build and native COM comparison",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47061917234,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run ./.github/actions/build-metadata",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Install native tools and pinned Emscripten",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Build the native compiler stages and portable package",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Independently reconstruct every payload from the prepared sources",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Check host boundaries and publication failure preservation",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Build independent native references and execute freshly compiled COMs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Qualify owned assembler layout and independent zmac parity",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 30
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 31
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 32
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 33
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 34
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 35
+        }
+      ],
+      "workflow": "Cowgol CP/M WASM and bw-board"
+    },
+    {
+      "id": 144107315499,
+      "name": "Node 22 / ubuntu-24.04",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47061917234,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Preserve source bytes when verifying cross-platform hashes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Allow long source paths on Windows",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 3
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run ./.github/actions/build-metadata",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Verify payloads and run actual portable compilation and boot",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27
+        }
+      ],
+      "workflow": "Cowgol CP/M WASM and bw-board"
+    },
+    {
+      "id": 144107315506,
+      "name": "Node 22 / windows-latest",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47061917234,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Preserve source bytes when verifying cross-platform hashes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Allow long source paths on Windows",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run ./.github/actions/build-metadata",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Verify payloads and run actual portable compilation and boot",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27
+        }
+      ],
+      "workflow": "Cowgol CP/M WASM and bw-board"
+    },
+    {
+      "id": 144107315554,
+      "name": "Browser page and worker / chromium",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47061917234,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run ./.github/actions/build-metadata",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Verify package and install pinned browsers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Compile and boot in pages and workers, cancel entered loop, recover",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Qualify explicitly optional reference package in pages and workers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25
+        }
+      ],
+      "workflow": "Cowgol CP/M WASM and bw-board"
+    },
+    {
+      "id": 144107315555,
+      "name": "Node 22 / macos-15-intel",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47061917234,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Preserve source bytes when verifying cross-platform hashes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Allow long source paths on Windows",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 3
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run ./.github/actions/build-metadata",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Verify payloads and run actual portable compilation and boot",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27
+        }
+      ],
+      "workflow": "Cowgol CP/M WASM and bw-board"
+    },
+    {
+      "id": 144107315594,
+      "name": "Browser page and worker / webkit",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47061917234,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run ./.github/actions/build-metadata",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Verify package and install pinned browsers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Compile and boot in pages and workers, cancel entered loop, recover",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Qualify explicitly optional reference package in pages and workers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25
+        }
+      ],
+      "workflow": "Cowgol CP/M WASM and bw-board"
+    },
+    {
+      "id": 144107315604,
+      "name": "Browser page and worker / firefox",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47061917234,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run ./.github/actions/build-metadata",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Verify package and install pinned browsers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Compile and boot in pages and workers, cancel entered loop, recover",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Qualify explicitly optional reference package in pages and workers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25
+        }
+      ],
+      "workflow": "Cowgol CP/M WASM and bw-board"
+    },
+    {
+      "id": 144099251435,
+      "name": "linux-arm",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47061917310,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run ./.github/actions/build-metadata",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Install LLVM production tools and explicit execution/comparison references",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Check static image validation and publication",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Qualify compiler fixtures, provider replacement and source isolation",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Check the maintained Linux ARM console-input consumers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Preserve source-bound image and execution evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        }
+      ],
+      "workflow": "Linux ARM/Thumb-2 LLVM provider"
+    },
+    {
+      "id": 144099251238,
+      "name": "linux-native",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47061917211,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run ./.github/actions/build-metadata",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Install declared native tools and explicit lexer comparison",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Verify host compiler and original generator contracts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Build with forbidden-tool witnesses and reference sources absent",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Qualify the normal application and artifact drivers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Preserve source-bound build and execution receipts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        }
+      ],
+      "workflow": "Direct native tools and static musl outputs"
+    },
+    {
+      "id": 144099251653,
+      "name": "cgen-host",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47061917478,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run ./.github/actions/build-metadata",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Compile and execute the Cowgol host bridge tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        }
+      ],
+      "workflow": "Brickwright C bridge"
+    },
+    {
+      "id": 144099253873,
+      "name": "eater6502-rom",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 47061917478,
+      "logs_url": null,
+      "steps": null,
+      "workflow": "Brickwright C bridge"
+    },
+    {
+      "id": 144099254028,
+      "name": "avr-profiles",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 47061917478,
+      "logs_url": null,
+      "steps": null,
+      "workflow": "Brickwright C bridge"
+    },
+    {
+      "id": 144099251098,
+      "name": "selected-targets",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47061917230,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run ./.github/actions/build-metadata",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Install production and explicit reference prerequisites",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Build normal production with all reference source trees absent",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Build selected images and explicitly execute their references",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Keep every native catalog toolchain declared",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        }
+      ],
+      "workflow": "Cowgol isolated core and bootstrap"
+    },
+    {
+      "id": 144099251628,
+      "name": "isolated-core",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47061917230,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run ./.github/actions/build-metadata",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Install only core compiler prerequisites",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Verify production and optional dependency inventory coverage",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Build and execute with optional source directories absent",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Verify bootstrap publication failure preservation",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        }
+      ],
+      "workflow": "Cowgol isolated core and bootstrap"
+    },
+    {
+      "id": 144099251613,
+      "name": "linux-i386",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47061917551,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run ./.github/actions/build-metadata",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Install LLVM production tools and explicit execution/comparison references",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Check static image validation and publication",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Qualify compiler fixtures, provider replacement and source isolation",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Check the maintained input and signed-division consumers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Preserve source-bound image and execution evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        }
+      ],
+      "workflow": "Linux i386 LLVM provider"
+    },
+    {
+      "id": 144099251826,
+      "name": "68000 hosts and retained 68040 / macos-15-intel",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47061917290,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run ./.github/actions/build-metadata",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Install native build scheduler",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Qualify source closure and actual execution",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Qualify checked Amiga CP/M image loading",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Preserve source-bound qualification receipt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        }
+      ],
+      "workflow": "Musashi 68000 dependency isolation"
+    },
+    {
+      "id": 144099252306,
+      "name": "68000 hosts and retained 68040 / ubuntu-24.04",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47061917290,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run ./.github/actions/build-metadata",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Install native build scheduler",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Qualify source closure and actual execution",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Qualify checked Amiga CP/M image loading",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Preserve source-bound qualification receipt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        }
+      ],
+      "workflow": "Musashi 68000 dependency isolation"
+    },
+    {
+      "id": 144099251472,
+      "name": "build-linux",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47061917298,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run ./.github/actions/build-metadata",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "apt update",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "add-apt-repository",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "apt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Build all native compilers and explicitly run reference regressions",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Verify owned Amiga CP/M image layout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Preserve Amiga image qualification",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Verify bootstrap publication",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Verify owned 8080 assembler",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Verify explicit owned native Z80 pilot",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Verify legacy console input",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 28
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 29
+        }
+      ],
+      "workflow": "C/C++ CI"
+    },
+    {
+      "id": 144099252993,
+      "name": "retro / ${{ matrix.target }}",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 47061917127,
+      "logs_url": null,
+      "steps": null,
+      "workflow": "Brickwright CP-M and DOS"
+    },
+    {
+      "id": 144099253801,
+      "name": "uz80as native 8080 and Z80 oracle / ${{ matrix.os }}",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 47061917476,
+      "logs_url": null,
+      "steps": null,
+      "workflow": "Optional native assembler oracles"
+    },
+    {
+      "id": 144099255449,
+      "name": "SjASMPlus native Z80 oracle / ${{ matrix.os }}",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 47061917476,
+      "logs_url": null,
+      "steps": null,
+      "workflow": "Optional native assembler oracles"
+    },
+    {
+      "id": 144099254325,
+      "name": "wasm32",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 47061917466,
+      "logs_url": null,
+      "steps": null,
+      "workflow": "Brickwright WebAssembly"
+    },
+    {
+      "id": 144099319032,
+      "name": "compiler-tools",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 47061917466,
+      "logs_url": null,
+      "steps": null,
+      "workflow": "Brickwright WebAssembly"
+    },
+    {
+      "id": 144099254086,
+      "name": "stc89c52rc",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 47061917428,
+      "logs_url": null,
+      "steps": null,
+      "workflow": "Brickwright 8051"
+    },
+    {
+      "id": 144099255005,
+      "name": "riscv32-console",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 47061917142,
+      "logs_url": null,
+      "steps": null,
+      "workflow": "Brickwright RV32 console"
+    },
+    {
+      "id": 144099253711,
+      "name": "plan",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 47061917204,
+      "logs_url": null,
+      "steps": null,
+      "workflow": "Brickwright target artifacts"
+    },
+    {
+      "id": 144099255242,
+      "name": "artifact / ${{ matrix.target }}",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 47061917204,
+      "logs_url": null,
+      "steps": null,
+      "workflow": "Brickwright target artifacts"
+    },
+    {
+      "id": 144099253485,
+      "name": "plan",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 47061917392,
+      "logs_url": null,
+      "steps": null,
+      "workflow": "Brickwright embedded boards"
+    },
+    {
+      "id": 144099254376,
+      "name": "firmware / ${{ matrix.target }}",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 47061917392,
+      "logs_url": null,
+      "steps": null,
+      "workflow": "Brickwright embedded boards"
+    },
+    {
+      "id": 144099254363,
+      "name": "rp2040-sram",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 47061917238,
+      "logs_url": null,
+      "steps": null,
+      "workflow": "Brickwright RP2040 SRAM"
+    }
+  ],
+  "artifact": {
+    "id": 15697829228,
+    "name": "lxthumb2-llvm-linux-evidence",
+    "size_in_bytes": 1032333,
+    "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15697829228",
+    "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15697829228/zip",
+    "expired": false,
+    "created_at": "2026-12-03T08:23:11Z",
+    "expires_at": "2027-03-03T07:55:08Z",
+    "updated_at": "2026-12-03T08:23:11Z",
+    "digest": "sha256:63c39c85da034c8bd66e86426eaf19bdebc5b85470dbfc6ada2f926312f90d37",
+    "workflow_run": {
+      "id": 47061917310,
+      "repository_id": 1475321133,
+      "head_repository_id": 1475321133,
+      "head_branch": "work/lxthumb2-llvm-20261203",
+      "head_sha": "381e5e9e3887326c4cd9f0bedf0d9e173ea9bd07"
+    }
+  },
+  "testMerge": {
+    "sha": "eea910d415f927e342dd69c35543cfdee17d3daa",
+    "node_id": "C_kwDOV--dLdoAKGVlYTkxMGQ0MTVmOTI3ZTM0MmRkNjljMzU1NDNjZmRlZTE3ZDNkYWE",
+    "url": "https://api.github.com/repos/CrispStrobe/cowgol/git/commits/eea910d415f927e342dd69c35543cfdee17d3daa",
+    "html_url": "https://github.com/CrispStrobe/cowgol/commit/eea910d415f927e342dd69c35543cfdee17d3daa",
+    "author": {
+      "name": "CrispStrobe",
+      "email": "154636388+CrispStrobe@users.noreply.github.com",
+      "date": "2026-12-03T07:55:05Z"
+    },
+    "committer": {
+      "name": "GitHub",
+      "email": "noreply@github.com",
+      "date": "2026-12-03T07:55:05Z"
+    },
+    "tree": {
+      "sha": "172c140266771b837d68af4e53afa131ae38a960",
+      "url": "https://api.github.com/repos/CrispStrobe/cowgol/git/trees/172c140266771b837d68af4e53afa131ae38a960"
+    },
+    "message": "Merge 381e5e9e3887326c4cd9f0bedf0d9e173ea9bd07 into 967d2cd42d8f3afe20ab582e8c6c1451bfbd35e5",
+    "parents": [
+      {
+        "sha": "967d2cd42d8f3afe20ab582e8c6c1451bfbd35e5",
+        "url": "https://api.github.com/repos/CrispStrobe/cowgol/git/commits/967d2cd42d8f3afe20ab582e8c6c1451bfbd35e5",
+        "html_url": "https://github.com/CrispStrobe/cowgol/commit/967d2cd42d8f3afe20ab582e8c6c1451bfbd35e5"
+      },
+      {
+        "sha": "381e5e9e3887326c4cd9f0bedf0d9e173ea9bd07",
+        "url": "https://api.github.com/repos/CrispStrobe/cowgol/git/commits/381e5e9e3887326c4cd9f0bedf0d9e173ea9bd07",
+        "html_url": "https://github.com/CrispStrobe/cowgol/commit/381e5e9e3887326c4cd9f0bedf0d9e173ea9bd07"
+      }
+    ],
+    "verification": {
+      "verified": true,
+      "reason": "valid",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrESBZCRC1aQ7uu5UhlAAAOMYQAFR8N+C0B+Lv7qm+HnHz0jMl\n1hwCzsnR3wXaM7Ro4bNzWFIqfNWk4nXODIfbqlHj8KbenLF88m5vNqcHKeZ/97EE\nnaqMFM3eiwqpTFvm34l5jSCy7Nw0kkTQkvuA9qwhDvmZbM399s/GBP30DEZc6PlY\nJ5LY9SURGro1BlN9zjONeUDwBvFC/tx1thcO2aOY3KJR0S6lRXjqwdFJyDFrU9d7\nbOjHA9QLp4HdySVudqFMeQdg1+NZ6Sv/hG6mSHYwz6AgnhcpwQ5YSztqQgCCTwlY\njVUJAz+Lms2u6pxweYVN8SWvMrbLyDJW5mZ8Z7/c6+E/wNKYs/gmjMkL8O8gtkQL\nSojdONVLgX3b5ohMUArIy/WZZx8Z4SpsRcEJDfayLHk4GJLJOKOB47vBePxnaJyp\n6N54jaPGJT71LjANmCG9IiXQ23jvGHsy4wxwctYznB3xUIR+kvDBrZIRZ1Pwqw3p\nzg6lnMtES9fHwmKSwSKKtz17d7/Nm21M+KY8/kh5KN0qNepogVHunC3Jqn+I4tC8\nn9ANotSo7YL0ccN8K0uQmxHGNTgrMiIdeCYG+gQcDAPEWAYxsBCW8SbK/hl5NyBb\nuzlySDzKFhbwPHm+AnzL3JPoXnQj+plc7LFbtkKt16xZF7ET7Fjqic5B+TBOOSSf\ncx4FMoTYD8SGBwxHLXi0\n=xNqH\n-----END PGP SIGNATURE-----\n",
+      "payload": "tree 172c140266771b837d68af4e53afa131ae38a960\nparent 967d2cd42d8f3afe20ab582e8c6c1451bfbd35e5\nparent 381e5e9e3887326c4cd9f0bedf0d9e173ea9bd07\nauthor CrispStrobe <154636388+CrispStrobe@users.noreply.github.com> 1796284505 +0100\ncommitter GitHub <noreply@github.com> 1796284505 +0100\n\nMerge 381e5e9e3887326c4cd9f0bedf0d9e173ea9bd07 into 967d2cd42d8f3afe20ab582e8c6c1451bfbd35e5\n",
+      "verified_at": "2026-12-03T07:55:06Z"
+    }
+  }
+}

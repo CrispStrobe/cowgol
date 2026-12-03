@@ -40,7 +40,8 @@ The `brickwright/` make namespace and many guide filenames retain their historic
 
 - [Qualification and regression workflow](qualification.md): what a passing check establishes, local execution commands, CI selection, corpus-driven fixes and artifact verification.
 - [Development plan](../PLAN.md): prioritized task index and completed portable-compiler foundation.
-- [ACK EM and shared toolchain roadmap](ack-em-roadmap.md): planned direct EM output, exact 64-bit values, separate wider machine models and native64 adoption, plus shared host, debugging, build and qualification work.
+- [ACK EM44 backend](ack-em-backend.md): direct EM output, full-interpreter and Linux i386 builds, mixed Cowgol/C calls and checked file/output behavior.
+- [ACK EM and shared toolchain roadmap](ack-em-roadmap.md): the implemented EM44 pilot and planned compact/portable profiles, exact 64-bit values, wider machine models and native64 adoption, plus shared host, debugging, build and qualification work.
 - [Production and reference dependencies](production-dependencies.md): current provider roles, package contents and remaining dependency work.
 - [Source reproducibility](source-reproducibility.md): deterministic generation, source reconstruction and bootstrap checks.
 - [WASM, target and dependency roadmap](wasm-portability-roadmap.md): scoped implementation tasks, code entry points, dependencies and definitions of done for all target families.

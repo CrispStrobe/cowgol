@@ -30,6 +30,8 @@ SPEC.loader.exec_module(BUILD)
 class FileRuntimeTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        if resource is None:
+            raise RuntimeError("selected EM file-runtime gate requires POSIX file-size limits")
         cls.ack = Path(os.environ["COWGOL_TEST_ACK"]).resolve()
         cls.bindir = Path(os.environ.get("COWGOL_TEST_BINDIR", ROOT / "bin")).resolve()
         runner = os.environ.get("COWGOL_TEST_I386_RUNNER") or shutil.which("qemu-i386")
@@ -69,7 +71,6 @@ class FileRuntimeTests(unittest.TestCase):
                 image = self.image(module, target, optimize, [FIXTURES / "file-faults.c"])
                 self.execute(runner, image, b"")
 
-    @unittest.skipUnless(resource is not None, "host file-size limits require POSIX")
     def test_real_short_file_write_and_fresh_recovery(self):
         short_module = self.compile("file-short-write")
         recovery_module = self.compile("file-recovery")

@@ -1,0 +1,105 @@
+{
+  "recordedAtUtc": "2026-12-03T11:49:27.700650+00:00",
+  "localTestedCommit": "a4f77716f8a047f16ba1a7573005ac1ecd3d91dc",
+  "localTestedTree": "69f5128c6a90357c75cc1563fff2fd11a6588162",
+  "remoteCheckpoint": "3cda119584a142f7c638f6716c74b822c05b52b2",
+  "remoteTree": "d89bbad3c6d90f27362c3f9f397cd32ed73161e2",
+  "remainingTreeDifferences": [
+    {
+      "status": "M",
+      "path": "PLAN.md"
+    },
+    {
+      "status": "M",
+      "path": "README.md"
+    },
+    {
+      "status": "M",
+      "path": "doc/README.md"
+    },
+    {
+      "status": "A",
+      "path": "doc/ack-em-roadmap.md"
+    },
+    {
+      "status": "M",
+      "path": "doc/wasm-portability-roadmap.md"
+    }
+  ],
+  "scopedFiles": {
+    "rt/em/file.coh": {
+      "localSha256": "04eb70a6e725b85e27fd7b51c15f0d0e1a19843b2f305185322dec2f05e5a4a4",
+      "remoteSha256": "04eb70a6e725b85e27fd7b51c15f0d0e1a19843b2f305185322dec2f05e5a4a4",
+      "bytesEqual": true,
+      "matchesOriginalReceipt": true
+    },
+    "tests/em/test_file_runtime.py": {
+      "localSha256": "883b6a09841749791906d20096a79d7d9b624ad9ecca8574417c01bbcb6c04b0",
+      "remoteSha256": "883b6a09841749791906d20096a79d7d9b624ad9ecca8574417c01bbcb6c04b0",
+      "bytesEqual": true,
+      "matchesOriginalReceipt": true
+    },
+    "tests/em/fixtures/file-faults.c": {
+      "localSha256": "0625f8c6835fa97557542143fcc040628590a63f7ca611adfd828d0738ab3197",
+      "remoteSha256": "0625f8c6835fa97557542143fcc040628590a63f7ca611adfd828d0738ab3197",
+      "bytesEqual": true,
+      "matchesOriginalReceipt": true
+    },
+    "tests/em/fixtures/file-faults.cow": {
+      "localSha256": "1b15192987103058957c2ac55a30043ebd99067a64517f63208d6903087ccd8e",
+      "remoteSha256": "1b15192987103058957c2ac55a30043ebd99067a64517f63208d6903087ccd8e",
+      "bytesEqual": true,
+      "matchesOriginalReceipt": true
+    },
+    "tests/em/fixtures/file-short-write.cow": {
+      "localSha256": "2ad4051b461d863688d1eddfb37fe05e3d9d26a3c2bc1eaf394e916a2d21fd8b",
+      "remoteSha256": "2ad4051b461d863688d1eddfb37fe05e3d9d26a3c2bc1eaf394e916a2d21fd8b",
+      "bytesEqual": true,
+      "matchesOriginalReceipt": true
+    },
+    "tests/em/fixtures/file-recovery.cow": {
+      "localSha256": "aeca94f2ced511b6f40b688f88cda533d51f7d1ef2bc9499d82ca69867ad04d6",
+      "remoteSha256": "aeca94f2ced511b6f40b688f88cda533d51f7d1ef2bc9499d82ca69867ad04d6",
+      "bytesEqual": true,
+      "matchesOriginalReceipt": true
+    },
+    "doc/ack-em-backend.md": {
+      "localSha256": "cd827aedd90028d7b0d8b085e7bfa21246a007ab93c2d8505451dab2fb0cc99b",
+      "remoteSha256": "cd827aedd90028d7b0d8b085e7bfa21246a007ab93c2d8505451dab2fb0cc99b",
+      "bytesEqual": true,
+      "matchesOriginalReceipt": true
+    }
+  },
+  "rawEvidenceCopies": {
+    "qualification-a4f77716.json": {
+      "originalPath": "/tmp/cowgol-em-file-qualification.json",
+      "sizeBytes": 2109,
+      "sha256": "10574db190a1195b4c5480706a9f0bba29db61a0eae8a8a01ad96b56c1d4804e",
+      "copiedWithoutModification": true
+    },
+    "focused-a4f77716.log": {
+      "originalPath": "/tmp/cowgol-em-file-focused.log",
+      "sizeBytes": 7286,
+      "sha256": "f0b92563bb0e7f01602c889ac10b22b71d295c92b1356ad340118bf6ea92c145",
+      "copiedWithoutModification": true
+    },
+    "semantic-a4f77716.log": {
+      "originalPath": "/tmp/cowgol-em-file-semantic.log",
+      "sizeBytes": 3971,
+      "sha256": "b2ac6bb0b9316244c5d70a847a5317cbb4ba6115f6ebd0ead08847555f43058b",
+      "copiedWithoutModification": true
+    },
+    "semantic-a4f77716.json": {
+      "originalPath": "/tmp/cowgol-em-file-semantic/report.json",
+      "sizeBytes": 16054,
+      "sha256": "1282a4e13edd635480c032d6ddb55857d24716fa0e099f68d396759f6ae05c38",
+      "copiedWithoutModification": true
+    },
+    "baseline-and-mutations.json": {
+      "originalPath": "/tmp/cowgol-em-file-baseline-mutations.json",
+      "sizeBytes": 18418,
+      "sha256": "718d452606ceb10f1980e4974b945f007fbbad3479022083cb1fac2e39663c53",
+      "copiedWithoutModification": true
+    }
+  }
+}

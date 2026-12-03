@@ -1,0 +1,32 @@
+{
+  "localCommit": "a4f77716",
+  "localCompilerStages": "/workspace/scratch/fb6fb4e5ef04/em-frozen/bin",
+  "ackRevision": "13eee468bcae3f8374efb3413ed8f4cd4b340a1b",
+  "validation": {
+    "focusedMethods": 48,
+    "focusedSkips": 0,
+    "static": 7,
+    "semanticExecutions": 144,
+    "newRuntimeExecutions": 9,
+    "negativeControls": {
+      "baseline-07d4da5f": 6,
+      "missing-short-count-check": 6,
+      "missing-flush-error-on-close": 6
+    }
+  },
+  "sha256": {
+    "rt/em/file.coh": "04eb70a6e725b85e27fd7b51c15f0d0e1a19843b2f305185322dec2f05e5a4a4",
+    "tests/em/test_file_runtime.py": "883b6a09841749791906d20096a79d7d9b624ad9ecca8574417c01bbcb6c04b0",
+    "tests/em/fixtures/file-faults.c": "0625f8c6835fa97557542143fcc040628590a63f7ca611adfd828d0738ab3197",
+    "tests/em/fixtures/file-faults.cow": "1b15192987103058957c2ac55a30043ebd99067a64517f63208d6903087ccd8e",
+    "tests/em/fixtures/file-short-write.cow": "2ad4051b461d863688d1eddfb37fe05e3d9d26a3c2bc1eaf394e916a2d21fd8b",
+    "tests/em/fixtures/file-recovery.cow": "aeca94f2ced511b6f40b688f88cda533d51f7d1ef2bc9499d82ca69867ad04d6",
+    "doc/ack-em-backend.md": "cd827aedd90028d7b0d8b085e7bfa21246a007ab93c2d8505451dab2fb0cc99b",
+    "/workspace/scratch/fb6fb4e5ef04/em-frozen/bin/cowwrap-with-ncgen": "ff554f327629b9ab5008c84a6371f143f1eb54aaa4f6252e89527f6135a38dff",
+    "/workspace/scratch/fb6fb4e5ef04/em-frozen/bin/cowbe-for-em-with-ncgen": "31b7e599be87964e13ce0f6d6a35858ce75f75265b9da4dcff82ef98aebc6a9e",
+    "/workspace/scratch/fb6fb4e5ef04/em-frozen/bin/cowlink-for-em-with-ncgen": "3fa41ee94a9a6ab39263b0f1b726d5172485cc36ee4ebdc3bee912cde2200af6",
+    "/workspace/scratch/fb6fb4e5ef04/em-frozen/bin/cowfe-for-em-with-ncgen": "aca7d49847ffbea1a9fe7e8e5dc30d0be88d0fbca82c8ca4eb32b4012eec1a8a",
+    "/workspace/scratch/fb6fb4e5ef04/em-qualification/ack-13eee468/.obj/staging/bin/ack": "bdffbc5e36603b4491ecc3b5a19a5faf0129179cd32f1aa13a7e3d699a6c2f0f",
+    "/workspace/scratch/fb6fb4e5ef04/em-qualification/ack-13eee468/.obj/staging/lib/ack/em_int": "a79cd0b27c656b27215e30e33c547d8d6a5275e2fe442089ded76a8e6a5ecff2"
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "sourceCommit": "07d4da5f9685dd24ec078570253216a14853fe27",
+  "sourceTree": "acfad81979c01766190adaec6d5d634ddeeb65e1",
+  "ackRevision": "13eee468bcae3f8374efb3413ed8f4cd4b340a1b",
+  "cwd": "/workspace/scratch/fb6fb4e5ef04/em-frozen",
+  "environmentFile": "/workspace/scratch/fb6fb4e5ef04/em-qualification/ack-env.sh",
+  "COWGOL_TEST_ACK": "/workspace/scratch/fb6fb4e5ef04/em-qualification/ack-13eee468/.obj/staging/bin/ack",
+  "COWGOL_TEST_BINDIR": "/workspace/scratch/fb6fb4e5ef04/em-frozen/bin",
+  "tools": {
+    "ack": {
+      "path": "/workspace/scratch/fb6fb4e5ef04/em-qualification/ack-13eee468/.obj/staging/bin/ack",
+      "size": 109944,
+      "sha256": "bdffbc5e36603b4491ecc3b5a19a5faf0129179cd32f1aa13a7e3d699a6c2f0f"
+    },
+    "em_int": {
+      "path": "/workspace/scratch/fb6fb4e5ef04/em-qualification/ack-13eee468/.obj/staging/lib/ack/em_int",
+      "size": 426968,
+      "sha256": "a79cd0b27c656b27215e30e33c547d8d6a5275e2fe442089ded76a8e6a5ecff2"
+    },
+    "qemu-i386": {
+      "path": "/workspace/scratch/327a06f675c1/tool-deps/root/usr/bin/qemu-i386",
+      "size": 14087856,
+      "sha256": "3378bb95493e33dc6cb215a8d89c4aeb58d12201b817413a4c0449ffa5abb443"
+    },
+    "cowfe-for-em-with-ncgen": {
+      "path": "/workspace/scratch/fb6fb4e5ef04/em-frozen/bin/cowfe-for-em-with-ncgen",
+      "size": 778864,
+      "sha256": "aca7d49847ffbea1a9fe7e8e5dc30d0be88d0fbca82c8ca4eb32b4012eec1a8a"
+    },
+    "cowbe-for-em-with-ncgen": {
+      "path": "/workspace/scratch/fb6fb4e5ef04/em-frozen/bin/cowbe-for-em-with-ncgen",
+      "size": 420536,
+      "sha256": "31b7e599be87964e13ce0f6d6a35858ce75f75265b9da4dcff82ef98aebc6a9e"
+    },
+    "cowlink-for-em-with-ncgen": {
+      "path": "/workspace/scratch/fb6fb4e5ef04/em-frozen/bin/cowlink-for-em-with-ncgen",
+      "size": 217624,
+      "sha256": "3fa41ee94a9a6ab39263b0f1b726d5172485cc36ee4ebdc3bee912cde2200af6"
+    },
+    "cowwrap-with-ncgen": {
+      "path": "/workspace/scratch/fb6fb4e5ef04/em-frozen/bin/cowwrap-with-ncgen",
+      "size": 139440,
+      "sha256": "ff554f327629b9ab5008c84a6371f143f1eb54aaa4f6252e89527f6135a38dff"
+    }
+  },
+  "sourceBefore": {
+    "checkedBlobCount": 2460,
+    "mismatches": [],
+    "gitStatus": ""
+  },
+  "started": "2026-12-03T09:42:37.008186+00:00",
+  "commands": [
+    {
+      "name": "build",
+      "argv": [
+        "python3",
+        "scripts/build-native.py",
+        "-j4",
+        "bin/cowfe-for-em-with-ncgen",
+        "bin/cowbe-for-em-with-ncgen",
+        "bin/cowlink-for-em-with-ncgen",
+        "bin/cowwrap-with-ncgen"
+      ],
+      "started": "2026-12-03T09:42:37.008791+00:00",
+      "exit": 0,
+      "finished": "2026-12-03T09:42:46.386997+00:00",
+      "log": "/workspace/scratch/fb6fb4e5ef04/em-qualification/final-07d4da5f/build.log"
+    },
+    {
+      "name": "focused",
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/em",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "started": "2026-12-03T09:42:46.389377+00:00",
+      "exit": 0,
+      "finished": "2026-12-03T09:42:53.297222+00:00",
+      "log": "/workspace/scratch/fb6fb4e5ef04/em-qualification/final-07d4da5f/focused.log"
+    },
+    {
+      "name": "semantic",
+      "argv": [
+        "python3",
+        "tests/em/check.py",
+        "--ack",
+        "/workspace/scratch/fb6fb4e5ef04/em-qualification/ack-13eee468/.obj/staging/bin/ack",
+        "--runner",
+        "/workspace/scratch/327a06f675c1/tool-deps/root/usr/bin/qemu-i386",
+        "--output",
+        "/workspace/scratch/fb6fb4e5ef04/em-qualification/final-07d4da5f/semantic"
+      ],
+      "started": "2026-12-03T09:42:53.297991+00:00",
+      "exit": 0,
+      "finished": "2026-12-03T09:43:00.882506+00:00",
+      "log": "/workspace/scratch/fb6fb4e5ef04/em-qualification/final-07d4da5f/semantic.log"
+    },
+    {
+      "name": "probe",
+      "argv": [
+        "python3",
+        "reports/em-publication-20261203/reproduce.py",
+        "--repo",
+        "/workspace/scratch/fb6fb4e5ef04/em-frozen",
+        "--ack",
+        "/workspace/scratch/fb6fb4e5ef04/em-qualification/ack-13eee468/.obj/staging/bin/ack",
+        "--report",
+        "/workspace/scratch/fb6fb4e5ef04/em-qualification/final-07d4da5f/probe.json"
+      ],
+      "started": "2026-12-03T09:43:00.884175+00:00",
+      "exit": 0,
+      "finished": "2026-12-03T09:43:01.180700+00:00",
+      "log": "/workspace/scratch/fb6fb4e5ef04/em-qualification/final-07d4da5f/probe.log"
+    }
+  ],
+  "sourceAfter": {
+    "checkedBlobCount": 2460,
+    "mismatches": [],
+    "gitStatus": ""
+  },
+  "finished": "2026-12-03T09:43:01.403267+00:00",
+  "allSourceUnchanged": true,
+  "toolsAfter": {
+    "ack": {
+      "path": "/workspace/scratch/fb6fb4e5ef04/em-qualification/ack-13eee468/.obj/staging/bin/ack",
+      "size": 109944,
+      "sha256": "bdffbc5e36603b4491ecc3b5a19a5faf0129179cd32f1aa13a7e3d699a6c2f0f"
+    },
+    "em_int": {
+      "path": "/workspace/scratch/fb6fb4e5ef04/em-qualification/ack-13eee468/.obj/staging/lib/ack/em_int",
+      "size": 426968,
+      "sha256": "a79cd0b27c656b27215e30e33c547d8d6a5275e2fe442089ded76a8e6a5ecff2"
+    },
+    "qemu-i386": {
+      "path": "/workspace/scratch/327a06f675c1/tool-deps/root/usr/bin/qemu-i386",
+      "size": 14087856,
+      "sha256": "3378bb95493e33dc6cb215a8d89c4aeb58d12201b817413a4c0449ffa5abb443"
+    },
+    "cowfe-for-em-with-ncgen": {
+      "path": "/workspace/scratch/fb6fb4e5ef04/em-frozen/bin/cowfe-for-em-with-ncgen",
+      "size": 778864,
+      "sha256": "aca7d49847ffbea1a9fe7e8e5dc30d0be88d0fbca82c8ca4eb32b4012eec1a8a"
+    },
+    "cowbe-for-em-with-ncgen": {
+      "path": "/workspace/scratch/fb6fb4e5ef04/em-frozen/bin/cowbe-for-em-with-ncgen",
+      "size": 420536,
+      "sha256": "31b7e599be87964e13ce0f6d6a35858ce75f75265b9da4dcff82ef98aebc6a9e"
+    },
+    "cowlink-for-em-with-ncgen": {
+      "path": "/workspace/scratch/fb6fb4e5ef04/em-frozen/bin/cowlink-for-em-with-ncgen",
+      "size": 217624,
+      "sha256": "3fa41ee94a9a6ab39263b0f1b726d5172485cc36ee4ebdc3bee912cde2200af6"
+    },
+    "cowwrap-with-ncgen": {
+      "path": "/workspace/scratch/fb6fb4e5ef04/em-frozen/bin/cowwrap-with-ncgen",
+      "size": 139440,
+      "sha256": "ff554f327629b9ab5008c84a6371f143f1eb54aaa4f6252e89527f6135a38dff"
+    }
+  },
+  "allToolsUnchanged": true
+}
