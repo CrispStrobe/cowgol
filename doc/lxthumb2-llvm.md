@@ -48,6 +48,9 @@ This uses `arm-linux-gnueabihf-as` and `arm-linux-gnueabihf-ld` under their
 own terms. Full/reference CI retains this selection. The dedicated LLVM
 workflow compares unchanged generated assembly and expected fixture behavior
 with the GNU route; differing ELF layouts are not execution failures.
+It requires the host-default GNU linker output to satisfy the 4 KiB
+mapping used for the QEMU comparison. The receipt also records its 16 KiB
+and 64 KiB layout results, which depend on the GNU linker defaults.
 
 ## ABI, image and publication contract
 
@@ -58,8 +61,8 @@ flags, one global aligned `_start` in an A32 mapping interval, bounded program
 and section tables, nonoverlapping loads, initialized data and zero-filled BSS.
 Load addresses and offsets retain 64 KiB congruence and separate page mappings,
 also satisfying the structural requirements for 4 KiB and 16 KiB pages.
-This preserves the historical GNU ARM layout compatibility. Actual execution
-on a large-page kernel remains a separate qualification.
+The LLVM build requires this layout regardless of the host GNU defaults.
+Actual execution on a large-page kernel remains a separate qualification.
 Dynamic loading, TLS, unresolved symbols, remaining relocations, writable and
 executable load segments, and executable stacks are rejected. The
 [ARM ABI source note](elf-arm-sources.md) identifies the format definitions.
