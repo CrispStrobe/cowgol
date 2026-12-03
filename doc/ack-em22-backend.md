@@ -86,6 +86,20 @@ The 8080 route runs on CP/M, whose conventions show through ACK's C library:
   ends the run before `Halted.`. This is the destination that qualifies the
   16-bit division guards (below).
 
+## File runtime
+
+`rt/em22/file.coh` follows the EM44 file runtime's error contract: a write
+that does not account for the whole buffer (short, zero or failed) sets the
+FCB error and keeps the pending bytes and position, and `FCBClose` closes
+the descriptor even after a failed flush but returns that failure.
+`tests/em/test_file_runtime.py` checks this on the EM22 interpreter with
+independent C service doubles (`fixtures/file-faults22.cow` with
+`file-faults.c`) and with a real short write under a host file-size limit,
+followed by fresh recovery. Disabling either rule fails both tests. CP/M is
+not a route for these checks: it has no exit status for the fault fixture,
+its console output also goes through the replaced `write`, and its files are
+whole 128-byte records. `pc86` has no file system at all.
+
 ## Qualification
 
 `scripts/em_image.py` validates every published image before replacing an
