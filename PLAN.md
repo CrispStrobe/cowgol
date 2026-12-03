@@ -12,6 +12,26 @@ qualification result.
 
 ### Observed source and integration boundaries
 
+**Publication preflight, 3 December 2026 at 13:55 CET.** `main` is now
+[`a0092d40c57f3fdef2f40e3147d309269b9e9418`](https://github.com/CrispStrobe/cowgol/commit/a0092d40c57f3fdef2f40e3147d309269b9e9418),
+tree `ca25be961c15ca63b1b62d068fec76b2e43f0800`. The combined implementation,
+shared documentation, publication repair and supplementary evidence are
+integrated there. Main now includes both #59 and #62. Default `master`
+remains at `6b3572c5aad95b3b40b75408f25034a8e2a463f2`; exposing the integrated
+source and documents on the default branch remains a separate next action.
+
+| Scope | Current source state | Remaining gate |
+| --- | --- | --- |
+| Combined history and publication repair | [#63](https://github.com/CrispStrobe/cowgol/pull/63) merged at `9adbc890fddaafd7df02c9853de48aa5bb22fbb1` at 13:49 CET. | Preserve its integrated #59/#61/#62 history, publication controls and source-bound receipts; no new execution result follows from this status update. |
+| Supplementary evidence | [#64](https://github.com/CrispStrobe/cowgol/pull/64) merged at `54f8cdf244be00068d028ebaffd14bb469bde806` at 13:50 CET; [#58](https://github.com/CrispStrobe/cowgol/pull/58) merged at `a0092d40c57f3fdef2f40e3147d309269b9e9418` at 13:51 CET. | Retain every original tested source, result and report; integration does not requalify a changed implementation. |
+| File runtime | [#65](https://github.com/CrispStrobe/cowgol/pull/65) remains open at unchanged head `30cba7b2b523594956c456afeb18e86330a31fec`, now based on `main`. | Complete its current-head/current-base and prospective-tree gates before integration. This documentation follow-up preserves that candidate. |
+| EM22 proposal | [#66](https://github.com/CrispStrobe/cowgol/pull/66) remains separate from the integrated main and #65 repairs. Its recorded head `fb09f2a7b4e54502be2aa142bec13918101e2953` starts from the earlier `5afb28f2` main. | Reconcile the integrated baseline and qualified file-runtime fixes, preserve all 48 EM44 programs/144 executions, then qualify EM22 publication, I/O and wrappers separately. |
+
+#### Earlier intake snapshot (historical)
+
+The following intake recorded the pre-merge branch split and proposed order.
+It is retained as history and is superseded by the publication preflight above.
+
 The inspected composition is #65 head
 [`30cba7b2b523594956c456afeb18e86330a31fec`](https://github.com/CrispStrobe/cowgol/commit/30cba7b2b523594956c456afeb18e86330a31fec),
 tree `32365493182a983060ef87edecea8b441d0411e6`. It preserves the histories
@@ -37,7 +57,7 @@ cancelled and skipped jobs are not passed gates.
 
 | Existing task ownership | Deliverable and completion boundary |
 | --- | --- |
-| EM02/EM06, SC03/SC04/SC07 | Finish the combined EM44 baseline and separately qualify EM22. Preserve language arithmetic, no recursion/static workspace, mixed-language wrappers, real failure controls and destination-specific file/console behavior. |
+| EM02/EM06, SC03/SC04/SC07 | Finish #65's file-runtime integration on the combined main baseline, align the default branch, and separately qualify EM22. Preserve language arithmetic, no recursion/static workspace, mixed-language wrappers, real failure controls and destination-specific file/console behavior. |
 | SC01/SC04/SC05/SC07/SC08 | Produce a maintained desktop host/output matrix and durable versioned tool/SDK/application distributions. Qualify Linux AArch64 and Apple Silicon through Cgen first, retain Linux x86-64 and Intel macOS, then add a deliberate Windows x64 route and a separate Windows ARM64 gate. Cgen desktop delivery does not wait for ACK native64 backends. |
 | EM01/EM05, SC02/SC03/SC06 | Package the full EM interpreter as a native/Wasm reference and application runner with a versioned session contract, diagnostics and source-stepper hooks. The compact integer-only EMVM remains a separately measured profile. |
 | EM05, SC04/SC07 | Complete browser Cowgol source → portable Cowgol EM stages → ACK encode/link/runtime → full-EM runner, using the shipped package offline. Preserve separate C02 application-Wasm and X02 DOS-image obligations. |

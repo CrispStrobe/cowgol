@@ -8,7 +8,8 @@ It extends the existing task IDs with Cgen desktop qualification/distribution,
 versioned full-EM native/Wasm runner and debugger contracts, complete browser
 Cowgol EM compilation and durable source-bound releases. The
 [current PLAN checkpoint](../PLAN.md#next-milestone-integrated-em44-and-desktop-delivery--3-december-2026)
-records the open integration stack and EM22 proposal; implementations and
+records the integrated #63/#64/#58 history, remaining #65 file-runtime gate,
+separate EM22 proposal and default-branch alignment. Implementations and
 earlier receipts keep their own qualification boundaries.
 
 | Existing task | Next milestone responsibility |
@@ -18,9 +19,12 @@ earlier receipts keep their own qualification boundaries.
 | T02, P03, D01-D03 | SC03/SC04/SC05 exact semantic baselines, reproducibility, ACK dependency inventory and durable releases with actual notices and source/artifact identities. |
 | C02, X02, L05 and other portable target cards | EM05 completes the actual Cowgol/ACK browser compiler and runner chain. It does not replace application-Wasm, DOS image or native platform finishing/execution requirements. |
 
-The native EM44 subset and basic interoperability are implemented; the shared
-delivery milestone remains open. EM22 proposal #66 must preserve the newer
-48-program EM44 baseline and inherit output/file-runtime repairs. Cgen
+The native EM44 subset and basic interoperability are implemented. At the
+13:55 CET publication preflight, `main` at `a0092d40` includes the combined
+history, publication repair #63 and evidence #64/#58; #65 remains open at
+unchanged head `30cba7b2` against main. Default `master` still needs alignment.
+The shared delivery milestone remains open. EM22 proposal #66 must preserve
+the newer 48-program EM44 baseline and inherit output/file-runtime repairs. Cgen
 desktop binaries do not wait for ACK W64-3; wide EM values, address models
 and native64 adoption remain separately gated. Linux RV64, FreeBSD and
 RP2350 follow only a named workload and independently scoped platform gates.
@@ -30,6 +34,11 @@ cross-project work without replacing the task cards below. All new SC, EM
 and W64 completion claims require their own implementation, artifact and
 execution evidence. Read the current [PLAN](../PLAN.md) before
 choosing work; its new index links each shared ID and owning acceptance card.
+
+### Earlier planning snapshot (historical)
+
+The following observation retains the original planning source; the current
+programme and publication preflight above supersede its branch/PR status.
 
 The inspected default/main source is
 `967d2cd42d8f3afe20ab582e8c6c1451bfbd35e5`: native i386 LLVM #55 and evidence

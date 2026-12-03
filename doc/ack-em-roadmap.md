@@ -13,9 +13,13 @@ outputs and explicit Cowgol/C wrappers from PRs
 [#61](https://github.com/CrispStrobe/cowgol/pull/61) and
 [#62](https://github.com/CrispStrobe/cowgol/pull/62). Complete EM22/browser
 delivery, wider models and native64 adoption remain open. Publication safety
-[#63](https://github.com/CrispStrobe/cowgol/pull/63) and file-write error
-handling [#65](https://github.com/CrispStrobe/cowgol/pull/65) have their own
-source-bound qualification and integration gates.
+[#63](https://github.com/CrispStrobe/cowgol/pull/63) and evidence #64/#58 are
+integrated in `main` at the 13:55 CET publication preflight, whose head is
+`a0092d40c57f3fdef2f40e3147d309269b9e9418`. File-write error handling
+[#65](https://github.com/CrispStrobe/cowgol/pull/65) remains an open candidate
+at `30cba7b2b523594956c456afeb18e86330a31fec`, now based on main, with its own
+current-source and prospective-tree gates. Default `master` still requires
+alignment with the integrated implementation and documentation.
 
 The approved delivery extension below turns those increments into a usable
 desktop and browser toolchain. [PLAN](../PLAN.md#next-milestone-integrated-em44-and-desktop-delivery--3-december-2026)
@@ -97,15 +101,20 @@ reviewer and records the applicable supplier and consumer revisions.
 
 **Owners: Cowgol build/runtime maintainers; IDs EM02/EM06, SC03/SC04/SC07.**
 
-- [ ] Reconcile the main/master histories and the recorded #63 → #64 → #58 →
-      #65 sequence. Preserve the frozen implementation producers and original
-      artifacts; run gates on the actual prospective integration tree. Publish
-      the resulting current documentation on the repository's default branch.
+- [x] Integrate the combined main/master histories and publication repair
+      through #63, followed by evidence #64 and #58. The 13:55 CET preflight
+      records main `a0092d40`; [PLAN](../PLAN.md#observed-source-and-integration-boundaries)
+      preserves the full merge identities and earlier intake snapshot.
+- [ ] Complete #65's file-runtime integration against current main. Preserve
+      the frozen implementation producers and original artifacts; run gates
+      on the actual current head/base and prospective integration tree. Align
+      the default branch with the resulting implementation and documentation.
 - [ ] Preserve the EM44 baseline of 46 normal programs, edge cases and the
       Cowgol/C fixture: 48 programs and 144 executions across the full EM
       interpreter, Linux i386 and optimized Linux i386. Keep expected bytes
       and successful completion independent of the emitter under test.
-- [ ] Reconcile EM22 proposal #66 with that combined baseline. Extend the
+- [ ] Reconcile EM22 proposal #66 with integrated main and the qualified #65
+      file-runtime fixes. Extend the
       staged-output/image/dependency controls to its model and CP/M images;
       port incomplete-write and close/flush-error behavior to `rt/em22`.
       Retain EM44 foreign-call coverage, then qualify EM22 wrappers separately.
