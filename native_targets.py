@@ -17,6 +17,13 @@ ZMAC = inputs("zmac", ("third_party/zmac",), ("bison",))
 CPM = inputs("cpmemu", ("tools/cpmemu", "third_party/z80ex", "src/cowasm"))
 TASS = inputs("64tass", commands=("64tass",))
 TUBE = inputs("tubeemu", ("tools/tubeemu", "third_party/lib6502"))
+DEFAULT_LX386_PROVIDER = "llvm"
+LX386_PROVIDERS = {
+    "llvm": inputs("LLVM i386 assembler/linker", ("scripts/link-lx386.py",),
+                   ("clang", "ld.lld")),
+    "gnu": inputs("GNU i386 assembler/linker",
+                  commands=("i686-linux-gnu-as", "i686-linux-gnu-ld")),
+}
 
 
 def target(runtime, assembler, executor=None):
@@ -36,8 +43,7 @@ NATIVE_TARGETS = {
     "lxthumb2": target("rt/lxthumb2", inputs("GNU ARM assembler/linker",
                           commands=("arm-linux-gnueabihf-as", "arm-linux-gnueabihf-ld")),
                         inputs("qemu-arm", commands=("qemu-arm",))),
-    "lx386": target("rt/lx386", inputs("GNU i386 assembler/linker",
-                       commands=("i686-linux-gnu-as", "i686-linux-gnu-ld")),
+    "lx386": target("rt/lx386", LX386_PROVIDERS[DEFAULT_LX386_PROVIDER],
                      inputs("qemu-i386", commands=("qemu-i386",))),
     "lx68k": target("rt/lx68k", inputs("GNU m68k assembler/linker",
                        commands=("m68k-linux-gnu-as", "m68k-linux-gnu-ld")),

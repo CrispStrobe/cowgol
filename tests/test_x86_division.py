@@ -3,6 +3,8 @@
 Run after the native build. COWGOL_REQUIRE_NATIVE_TESTS=1 makes missing build
 tools or emulators a failure. These checks cover runtime divisors, literal -1,
 reused operands, and hardware divide-by-zero separately from compilation.
+The i386 route uses the checked LLVM image driver by default; select
+COWGOL_LX386_PROVIDER=gnu for the explicit GNU comparison.
 """
 
 import os
@@ -12,6 +14,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,8 +22,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def native_tool(name):
     kind = name.split("-", 1)[0]
-    for path in (ROOT / "bin" / name,
-                 ROOT / ".obj/src" / kind / ("+" + name) / (name + ".exe")):
+    folder = ROOT / ".obj/src" / kind / ("+" + name)
+    for path in (ROOT / "bin" / name, folder / name, folder / (name + ".exe")):
         if path.is_file() and os.access(path, os.X_OK):
             return path
     return None
@@ -101,20 +104,35 @@ class X86DivisionTests(unittest.TestCase):
             self.command([sys.executable, ROOT / "scripts/compile-retro.py", source,
                           "--target", "msdos", "--no-build", "-o", output])
             return output
+        provider = os.environ.get("COWGOL_LX386_PROVIDER", "llvm")
+        self.assertIn(provider, ("llvm", "gnu"),
+                      "COWGOL_LX386_PROVIDER must be llvm or gnu")
         names = ("cowfe-for-80386-with-nncgen", "cowbe-for-80386-with-ncgen",
                  "cowlink-for-lx386-with-ncgen")
         tools = [native_tool(name) for name in names]
         runtime = ROOT / ".obj/rt/lx386/+cowgolcoo/cowgol.coo"
         self.require(all(tools) and runtime.is_file(), "i386 native compiler/runtime not built")
-        assembler = shutil.which("i686-linux-gnu-as") or shutil.which("as")
-        linker = shutil.which("i686-linux-gnu-ld") or shutil.which("ld")
-        self.require(assembler and linker, "i386 binutils not installed")
+        if provider == "llvm":
+            driver = ROOT / "scripts/link-lx386.py"
+            self.require(driver.is_file(), "checked i386 LLVM image driver not available")
+            for variable, default in (("COWGOL_LX386_CLANG", "clang"),
+                                      ("COWGOL_LX386_LLD", "ld.lld")):
+                selected = os.environ.get(variable, default)
+                self.require(shutil.which(selected),
+                             f"i386 LLVM provider {variable} not available: {selected!r}")
+        else:
+            assembler = shutil.which("i686-linux-gnu-as") or shutil.which("as")
+            linker = shutil.which("i686-linux-gnu-ld") or shutil.which("ld")
+            self.require(assembler and linker, "i386 binutils not installed")
         cob, coo, assembly, obj = (self.work / name for name in ("program.cob", "program.coo", "program.s", "program.o"))
         self.command([tools[0], f"-I{ROOT / 'rt'}/", f"-I{ROOT / 'rt/lx386'}/", source, cob])
         self.command([tools[1], cob, coo])
         self.command([tools[2], "-o", assembly, coo, runtime])
-        self.command([assembler, "--32", "-o", obj, assembly])
-        self.command([linker, "-m", "elf_i386", "-o", output, obj])
+        if provider == "llvm":
+            self.command([sys.executable, driver, assembly, "-o", output])
+        else:
+            self.command([assembler, "--32", "-o", obj, assembly])
+            self.command([linker, "-m", "elf_i386", "-o", output, obj])
         return output
 
     def execute(self, target, binary, *, success=True, timeout=30):
@@ -136,6 +154,27 @@ class X86DivisionTests(unittest.TestCase):
         binary = self.compile("lx386", program)
         result = self.execute("lx386", binary)
         self.assertEqual(result.stdout, expected)
+
+    def test_i386_divmods32_discovers_internal_stages_without_exports(self):
+        # A selected target builds these stage executables internally without
+        # the bin/ exports supplied by core/full. Recreate that filesystem
+        # contract independently of any existing build in the real checkout.
+        names = ("cowfe-for-80386-with-nncgen", "cowbe-for-80386-with-ncgen",
+                 "cowlink-for-lx386-with-ncgen")
+        with mock.patch.dict(globals(), {"ROOT": self.work}):
+            self.assertFalse((ROOT / "bin").exists())
+            for name in names:
+                with self.subTest(stage=name):
+                    stage = ROOT / ".obj/src" / name.split("-", 1)[0] / ("+" + name) / name
+                    stage.parent.mkdir(parents=True)
+                    stage.write_text(f"#!{sys.executable}\nprint({name!r})\n")
+                    stage.chmod(0o644)
+                    self.assertIsNone(native_tool(name), "non-executable stage was selected")
+                    stage.chmod(0o755)
+                    selected = native_tool(name)
+                    self.assertIsNotNone(selected, "selected-target stage needs no bin export")
+                    result = self.command([selected])
+                    self.assertEqual(result.stdout, name + "\n")
 
     def test_hardware_divide_by_zero_does_not_take_the_minus_one_shortcut(self):
         for target, widths in (("lx386", (8, 16, 32)), ("msdos", (8, 16))):

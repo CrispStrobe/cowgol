@@ -1091,6 +1091,14 @@ Retain credits/history; do not contact upstream without authorization.
 
 ### L05
 
+**Native L05-386 prerequisite (3 December 2026): IN PROGRESS.** The
+[LLVM continuation](../reports/lx386-llvm-20261203/README.md) replaces the
+explicitly selected native i386 final-stage default with a checked Clang/LLD
+producer while retaining `COWGOL_LX386_PROVIDER=gnu` for references.
+The [contract](lx386-llvm.md) keeps ELF32 publication, provider identity and
+actual fixture execution separate from full browser packaging. This bounded
+increment does not close L05-386, D03 or installed host-tool runtime closure.
+
 **Package remaining native backends for portable compilation.**
 Owner: one target/ABI maintainer per child task.
 Dependencies: D03; prerequisite in each row. Each row is OPEN and must be

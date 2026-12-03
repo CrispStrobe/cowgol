@@ -195,7 +195,20 @@ def validate(root, inventory):
             if Path(evidence).is_absolute() or ".." in Path(evidence).parts or not path.exists():
                 raise ValueError(f"component {identifier}: missing or invalid local evidence {evidence}")
 
-    native = module(root / "native_targets.py", "cowgol_dependency_native").NATIVE_TARGETS
+    native_module = module(root / "native_targets.py", "cowgol_dependency_native")
+    native = native_module.NATIVE_TARGETS
+    lx386 = inventory["nativeProviderSelections"]["lx386"]
+    if (lx386["default"] != native_module.DEFAULT_LX386_PROVIDER or
+            lx386["providers"] != normalize(native_module.LX386_PROVIDERS)):
+        raise ValueError("Linux i386 provider selection changed; review its component mapping")
+    if lx386["default"] != "llvm" or lx386["productionComponents"] != ["cowgol", "llvm-host"]:
+        raise ValueError("Linux i386 normal provider must retain LLVM and the Cowgol runtime")
+    if lx386["referenceComponents"] != ["gnu-binutils", "qemu"]:
+        raise ValueError("Linux i386 explicit reference components changed")
+    for selector, expected in (("COWGOL_LX386_CLANG", "clang"), ("COWGOL_LX386_LLD", "ld.lld")):
+        if (literal_call_default(root / "scripts/link-lx386.py", selector) != expected or
+                literal_call_default(root / "config.py", selector) != expected):
+            raise ValueError("Linux i386 provider executable defaults changed")
     normal = inventory["normalBuild"]
     production_targets = declared_production_targets(root)
     if normal["configuredTargets"] != sorted(production_targets):
@@ -210,6 +223,9 @@ def validate(root, inventory):
             raise ValueError(f"native target {name}: dependency declaration changed; review its component mapping")
         component_ids(f"native {name}", expected["productionComponents"], nonempty=True)
         component_ids(f"native reference {name}", expected["referenceComponents"])
+        if name == "lx386" and any(expected[field] != lx386[field]
+                                   for field in ("productionComponents", "referenceComponents")):
+            raise ValueError("Linux i386 default/reference component mapping differs")
         if expected["normalAggregate"] is not (name in production_targets):
             raise ValueError(f"native target {name}: normal/explicit selection differs from config")
         if name in production_targets:

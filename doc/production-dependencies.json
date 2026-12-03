@@ -632,15 +632,17 @@
       "category": "permissive",
       "roles": [
         "host-bootstrap-tool",
-        "host-build-tool"
+        "host-build-tool",
+        "external-production-tool"
       ],
       "evidence": [
         "scripts/host-cc.py",
         "scripts/build-native.py",
         "rt/cgen-host/COPYING.compiler-rt",
-        "https://llvm.org/LICENSE.txt"
+        "https://llvm.org/LICENSE.txt",
+        "scripts/link-lx386.py"
       ],
-      "notes": "Normal C compiler/linker/archive providers. The LLVM project licence does not clear glibc, libstdc++ or libgcc dynamically linked into a particular installed LLVM executable; record those separately.",
+      "notes": "Normal C compiler/linker/archive providers and native Linux i386 final assembly/linking. The i386 output links only the Cowgol syscall runtime, without a C library. The LLVM project licence does not clear glibc, libstdc++ or libgcc dynamically linked into a particular installed LLVM executable; record those separately.",
       "pin": null
     },
     "musl-host": {
@@ -1004,11 +1006,13 @@
         "declaration": {
           "runtime": "rt/lx386",
           "assembler": {
-            "name": "GNU i386 assembler/linker",
-            "sources": [],
+            "name": "LLVM i386 assembler/linker",
+            "sources": [
+              "scripts/link-lx386.py"
+            ],
             "commands": [
-              "i686-linux-gnu-as",
-              "i686-linux-gnu-ld"
+              "clang",
+              "ld.lld"
             ],
             "commandVariables": {}
           },
@@ -1023,13 +1027,14 @@
         },
         "productionComponents": [
           "cowgol",
-          "gnu-binutils"
+          "llvm-host"
         ],
         "referenceComponents": [
+          "gnu-binutils",
           "qemu"
         ],
         "normalAggregate": false,
-        "selection": "explicit target/check/full legacy route; excluded from normal aggregate"
+        "selection": "explicit target/check/full route; defaults to checked LLVM assembly/linking, with GNU selected only by COWGOL_LX386_PROVIDER=gnu; excluded from normal aggregate"
       },
       "lx68k": {
         "declaration": {
@@ -2404,5 +2409,41 @@
       "tests/test_permissive_native_build.py"
     ],
     "scope": "Normal direct driver, configured target allowlist and owned generators/helpers. Cowgol native C outputs use static musl/compiler-rt on supported Linux hosts. Installed host-tool and shell runtime closure remains open; explicit overrides and legacy Make retain their declared providers."
+  },
+  "nativeProviderSelections": {
+    "lx386": {
+      "default": "llvm",
+      "providers": {
+        "llvm": {
+          "name": "LLVM i386 assembler/linker",
+          "sources": [
+            "scripts/link-lx386.py"
+          ],
+          "commands": [
+            "clang",
+            "ld.lld"
+          ],
+          "commandVariables": {}
+        },
+        "gnu": {
+          "name": "GNU i386 assembler/linker",
+          "sources": [],
+          "commands": [
+            "i686-linux-gnu-as",
+            "i686-linux-gnu-ld"
+          ],
+          "commandVariables": {}
+        }
+      },
+      "productionComponents": [
+        "cowgol",
+        "llvm-host"
+      ],
+      "referenceComponents": [
+        "gnu-binutils",
+        "qemu"
+      ],
+      "scope": "Native Linux i386 final assembly/link provider. GNU is explicit through COWGOL_LX386_PROVIDER=gnu; full browser packaging and installed LLVM runtime closure remain open."
+    }
   }
 }

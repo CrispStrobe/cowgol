@@ -7,7 +7,7 @@ from build.ab import (
     filenamesof,
     filenameof,
 )
-from build.c import cprogram
+from build.c import cprogram, host_toolchain_inputs
 from os.path import *
 from types import SimpleNamespace
 from build.tass64 import tass64
@@ -40,7 +40,19 @@ def buildgasarm(self, name, srcs: Targets = None):
 
 @Rule
 def buildgas386(self, name, srcs: Targets = None):
-    buildgasimpl(self, "i686-linux-gnu")
+    if config.lx386_provider == "gnu":
+        buildgasimpl(self, "i686-linux-gnu")
+        return
+    if len(srcs) != 1:
+        raise ValueError("Linux i386 assembly requires exactly one source")
+    simplerule(
+        replaces=self,
+        ins=[srcs[0], "scripts/link-lx386.py"],
+        outs=["=" + self.localname + ".elf"],
+        commands=["$(PYTHON) $[ins[1]] $[ins[0]] -o $[outs[0]]"],
+        deps=host_toolchain_inputs(),
+        label="ASM-LLVM-I386",
+    )
 
 
 @Rule

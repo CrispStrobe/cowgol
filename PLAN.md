@@ -1,5 +1,23 @@
 # Cowgol development plan
 
+## Native Linux i386 LLVM continuation — 3 December 2026
+
+The [starting reconciliation](reports/lx386-llvm-20261203/remote-start.json)
+accounts for all 131 remote heads. PRs #49–54 are already integrated;
+main/master start at `939b90d3`, with no open public pull requests.
+The next bounded provider replacement makes LLVM integrated assembly and LLD
+the default for explicitly selected native `lx386` images. The unchanged
+Cowgol backend/runtime preserves Linux i386 syscalls; an explicit GNU provider
+remains available. The [image contract](doc/lx386-llvm.md) defines static ELF32
+validation, staged publication and selected-provider cache identity.
+
+Implementation and qualification are in progress on
+`work/lx386-llvm-20261203`. The [continuation report](reports/lx386-llvm-20261203/README.md)
+owns exact source identities and observed gates. This is a native prerequisite
+for L05-386; full browser packaging, installed host-tool runtime closure,
+other target providers and D03 SDK attribution remain open. The normal
+aggregate remains eight targets and package-wide policy satisfaction is false.
+
 ## Native provider cache continuation — 3 December 2026
 
 The [starting reconciliation](reports/native-provider-cache-20261203/remote-start.json)

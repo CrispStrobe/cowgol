@@ -36,6 +36,7 @@ not require the metadata package until a source-tracked distribution is built.
 | Bootstrap candidates | `python3 scripts/build-native.py bootstrap-candidates` | Build all four C bootstrap candidates without publishing them |
 | Bootstrap publication | `python3 scripts/regenerate-bootstrap.py` | Build candidates, then validate/publish the complete set; `update-bootstrap.sh` remains a wrapper |
 | Selected images | `python3 scripts/build-native.py target/ncpm target/ncpmz` | Only those targets' declared image dependencies |
+| Linux i386 images | `python3 scripts/build-native.py target/lx386` | Explicit checked LLVM ELF32 route; [provider contract](lx386-llvm.md) |
 | CP/M package sources | `python3 scripts/build-native.py cpm-package-inputs` | Seven native compiler stages and two CP/M runtime inputs |
 | Host artifact | `python3 scripts/build-brickwright.py --target cgen-host` | C, static native program, notices and manifest |
 
