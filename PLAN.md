@@ -1,5 +1,62 @@
 # Cowgol development plan
 
+## Shared toolchain and ACK EM programme — 3 December 2026
+
+**Approved scope.** The current task
+programme covers the earlier ACK/Cowgol/CrispBASIC comparison, Cowgol and
+CrispBASIC output through ACK EM, exact 64-bit integers in ACK, separately
+specified 64-bit machine models and native 64-bit backends. The detailed
+[Cowgol implementation roadmap](doc/ack-em-roadmap.md) owns scope,
+dependencies, source entry points and acceptance; it complements the
+[existing portability roadmap](doc/wasm-portability-roadmap.md).
+
+Main and master include the ARM/Thumb-2 implementation from
+[#57](https://github.com/CrispStrobe/cowgol/pull/57) at `43c9e6fc`.
+[#58](https://github.com/CrispStrobe/cowgol/pull/58) preserves supplementary evidence.
+The native EM44 pilot in [#61](https://github.com/CrispStrobe/cowgol/pull/61)
+is on main and master at `f4311ec3`. Its hosted gate ran the interpreter and
+Linux i386, with 7 static checks and 141 live comparisons. The external EM44
+ingress is now on [ACK main](https://github.com/CrispStrobe/ack/pull/130).
+Brickwright adoption still needs a qualified package and execution receipt.
+Keep the existing production defaults and target IDs until that receipt exists.
+
+### New task ownership and acceptance
+
+| Shared ID | Cowgol work and dependency |
+| --- | --- |
+| [SC01](doc/ack-em-roadmap.md#sc01) | Versioned capability/target/profile records, adapted from the existing catalog; separate compiler host, generated output, complete image and execution evidence. |
+| [SC02](doc/ack-em-roadmap.md#sc02) | Console/time/GPIO/graphics/session ABI and lifecycle conformance; preserve the existing typed callbacks and P04 worker guarantees. |
+| [SC03](doc/ack-em-roadmap.md#sc03) | Independent semantic vectors and comparable compile/runtime/memory/size benchmarks; retain language-specific semantics and T02 corpus provenance. |
+| [SC04](doc/ack-em-roadmap.md#sc04) | Provider-content cache identities, safe output publication, generator/bootstrap/package reproducibility and relocated-distribution execution. |
+| [SC05](doc/ack-em-roadmap.md#sc05) | Per-payload production/optional/reference dependency inventory and qualified replacements; continue D01-D03 rather than claiming blanket clearance. |
+| [SC06](doc/ack-em-roadmap.md#sc06) | Source debugger and Code-tab stepping protocol, source mappings and live workspace/call-frame inspection; depends on supplier hooks and session support. |
+| [SC07](doc/ack-em-roadmap.md#sc07) | Exact-source/tool/artifact receipts and immutable downstream pins; actual Brickwright/corpus adoption extends P02. |
+| [SC08](doc/ack-em-roadmap.md#sc08) | Generated current-status/docs from validated capability/evidence records; retain historical reports and useful README entry points. |
+| [EM01](doc/ack-em-roadmap.md#em01) | Consume ACK's explicit external-EM profile/runtime/encoding contract. |
+| [EM02](doc/ack-em-roadmap.md#em02) | Cowgol-owned direct EM backend, link-output adapter and runtime; first EM44 with 8/16/32-bit integers, then separately qualified EM22. |
+| [EM03](doc/ack-em-roadmap.md#em03) | Coordinate CrispBASIC's compact bridge; existing Cowgol C99/64-bit-pointer output is not an ACK-C-ready C89 route. |
+| [EM04](doc/ack-em-roadmap.md#em04) | Share compatible runtime services with CrispBASIC's richer EM path while each language retains its own semantics. |
+| [EM05](doc/ack-em-roadmap.md#em05) | Portable Cowgol EM stages and ACK browser EM ingress/runner; complete X02 browser DOS and C02 source-to-application-WASM as distinct outputs. |
+| [EM06](doc/ack-em-roadmap.md#em06) | Actual native output and mixed-language ABI tests with explicit wrappers/runtime selection. |
+| [W64-1](doc/ack-em-roadmap.md#w64-1) | ACK-owned exact signed/unsigned 64-bit values, operations/helpers and serialization; Cowgol contributes arithmetic expectations. |
+| [W64-2](doc/ack-em-roadmap.md#w64-2) | ACK-owned word/pointer/address models and versioned images, independent of merely supporting 64-bit integers. |
+| [W64-3](doc/ack-em-roadmap.md#w64-3) | ACK native64 backends, initially Linux x86_64/AArch64; macOS/Windows remain separate ABI/runtime deliverables. |
+| [W64-4](doc/ack-em-roadmap.md#w64-4) | Cowgol wide-integer/profile/runtime consumption and cross-model regressions, gated on the corresponding ACK work. |
+
+Start with SC01/EM01 and semantic fixtures. ACK's W64-1 can proceed in
+parallel with Cowgol's EM02 32-bit pilot; later helpers/native64 adoption
+must preserve exact arithmetic and reject unsupported profiles. Keep
+Cowgol's static workspace, multiple output parameters, interface calls and
+no-recursion contract. Increasing integer/pointer width does not silently
+remove its object/workspace limits.
+
+The new route is additive. Normal production dependencies follow the existing
+permissive-provider policy, with explicitly selected GPL/copyleft legacy
+builds and references retained. Complete browser compilation, native
+execution, package reconstruction, consumer adoption and physical-device
+testing have separate gates. This planning change creates none of those
+passes; existing package-wide `defaultPayloadPolicySatisfied` remains false.
+
 ## Native Linux ARM/Thumb-2 LLVM continuation — 3 December 2026
 
 The [starting reconciliation](reports/lxthumb2-llvm-20261203/remote-start.json)
@@ -12,8 +69,9 @@ The next bounded L05-TH prerequisite is a checked LLVM assembler/linker
 provider for the existing native `lxthumb2` target, with an explicit GNU
 reference selection. Preserve the A32 entry and Thumb-2 Linux syscall runtime,
 the 46 unchanged native fixture expectations, and the normal eight-target
-aggregate. Implementation and qualification proceed on
-`work/lxthumb2-llvm-20261203`; the
+aggregate. Nineteen applicable hosted checks passed on the reconciled
+candidate `381e5e9e`. Main and master adopted the exact qualified tree at
+`43c9e6fc`. The
 [continuation report](reports/lxthumb2-llvm-20261203/README.md) records actual
 source identities, results and remaining gates. Full browser packaging,
 installed host-tool runtime closure and D03 attribution remain open.

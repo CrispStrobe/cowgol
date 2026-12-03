@@ -22,6 +22,24 @@ The original native compiler, runtimes, tools, examples and history remain part 
 
 For the complete manuals, start with the [documentation index](doc/README.md).
 
+## Choose a compilation route
+
+| Goal | Start here | What the route delivers |
+| --- | --- | --- |
+| Write a native console program | [Quick start](#quick-start) | A host executable through Cowgol's C backend and the selected C toolchain/runtime. |
+| Change the compiler or build native machine images | [Direct native build](doc/native-host-build.md) | Rebuilt compiler stages and explicitly selected native targets; the normal aggregate contains eight targets. |
+| Embed Cowgol in another program or simulator | [C export](#export-c-or-embed-a-program-in-a-c-application) and [host interface](doc/brickwright.md) | Generated C and typed callbacks with an explicit runtime profile. |
+| Build board firmware | [Target catalog](doc/brickwright-targets.json) and [artifact guide](doc/brickwright-builds.md) | Target-specific images and metadata; external compiler/SDK prerequisites vary. |
+| Run a compiled application in Node or a browser | [WASM applications](#webassembly-applications) | A standalone WASM command module, reusable host and owned worker lifecycle. |
+| Run the compiler in a browser | [WASM compiler](#run-the-cowgol-compiler-in-webassembly) | Generated C; the separate [CP/M route](#compile-native-cpm-programs-entirely-in-a-browser) produces complete COM images. |
+
+The catalog's 23 paths describe different stages and runtime contracts. A
+browser-hosted compiler that returns C still needs a final C compiler/linker;
+a built firmware image still needs its claimed execution or device test.
+See [qualification](doc/qualification.md) for what each result establishes.
+Current work and planned capabilities live in [PLAN](PLAN.md) and the
+[ACK EM/shared-toolchain roadmap](doc/ack-em-roadmap.md).
+
 ## Quick start
 
 The normal native route uses Python 3, Clang, LLD, LLVM compiler-rt and musl
@@ -52,6 +70,18 @@ profiles, explicit compatibility providers and remaining dependency limits.
 The resulting normal C-host executables use static musl/LLVM builtins.
 The installed tools' own system libraries remain a separate unresolved
 dependency boundary; this is not blanket clearance of every host runtime.
+
+Native Linux i386 is also available as an explicitly selected target using
+Clang integrated assembly and LLD with the existing Cowgol Linux syscall
+runtime:
+
+```sh
+python3 scripts/build-native.py target/lx386
+```
+
+Its [ELF32 contract](doc/lx386-llvm.md) checks layout and staged publication.
+The explicit GNU reference provider remains available; this target selection
+does not add every optional cross toolchain to the normal aggregate.
 
 ### A first program
 
@@ -98,6 +128,12 @@ That output retains the chosen platform compiler/runtime contract.
 The convenience driver builds the checked-in C bootstrap, not the current Cowgol source compiler from scratch. To develop compiler internals or use native code generators, follow [the full native build](doc/building.md) and [toolchain guide](doc/toolchain.md).
 
 A CPU backend alone is not a board port. Each runnable target also needs its own runtime, memory layout, ABI and loader or operating system.
+
+An additive ACK EM output route is [planned](doc/ack-em-roadmap.md#em02).
+It will preserve Cowgol's language and workspace model while using ACK's
+explicitly selected intermediate-code/runtime/native-output contracts.
+The current C99 output and 64-bit Cgen pointer representation are not a
+drop-in input to ACK's C frontend.
 
 ## Build targets and artifacts
 
@@ -175,6 +211,11 @@ Change the profile for Uno, Mega or ATmega168P. D0/D1 are reserved for UART, and
 
 Seven board ports use the C backend and pinned PlatformIO Arduino SDKs. The SDK provides startup, linker layout and serial transport; our runtime adapts Cowgol's console, digital GPIO, delay and allocation contracts.
 
+These commands explicitly select the documented SDK paths. Their linked
+Arduino cores and external tools have their own licence terms; they are
+separate from the normal production aggregate. See the
+[production and reference inventory](doc/production-dependencies.md).
+
 ```sh
 python3 -m pip install platformio==6.1.18
 make brickwright/esp32-c3
@@ -191,10 +232,17 @@ The MCS-51 runtime uses SDCC with explicit tagged-pointer, startup, UART, timer,
 ### Native CP/M and DOS programs
 
 ```sh
-make brickwright/cpm8080 brickwright/cpmz80 brickwright/msdos
+python3 scripts/build-brickwright.py --target cpm8080
+python3 scripts/build-brickwright.py --target cpmz80
+python3 scripts/build-brickwright.py --target msdos
 ```
 
 The native Cowgol backends produce platform-appropriate executables. CP/M programs are tested through their OS loader, and DOS programs require a DOS-compatible environment. They implement the portable console subset rather than the full graphical/GPIO host interface. See [the native computer guide](doc/brickwright-retro.md).
+
+The maintained CP/M routes default to the owned `cowasm8080`/`cowasmz80`
+assemblers. DOS uses NASM and the checked owned MZ producer. Reference
+assembler/linker choices remain explicit; they are not automatic fallbacks
+after a production build error.
 
 ### Eater 65C02 ROMs
 
@@ -216,7 +264,8 @@ With the pinned Emscripten 3.1.64 SDK installed:
 
 ```sh
 python3 scripts/compile-wasm.py examples/helloworld.cow --profile wasi -o .obj/hello.wasm
-make brickwright/wasm32-wasi brickwright/wasm32-brickwright
+python3 scripts/build-brickwright.py --target wasm32-wasi
+python3 scripts/build-brickwright.py --target wasm32-brickwright
 ```
 
 The WASI profile supplies a console and exit contract. The application-host profile also imports the program's used typed host callbacks. Modules export `memory` and `_start` and use fixed linear memory. Each application bundle includes `application-host.mjs`: its `runCowgolWasm` API supplies buffered console I/O and a fresh instance in Node, browsers, or workers, with explicit Brickwright callbacks. See [the WASM application guide](doc/brickwright-wasm.md#portable-application-runner) for usage, memory, and worker cancellation requirements.
@@ -226,7 +275,7 @@ The WASI profile supplies a console and exit contract. The application-host prof
 A different deliverable builds the actual `cowfe`, `cowbe` and `cowlink` bootstrap tools into WASM.
 
 ```sh
-make brickwright/wasm-tools
+python3 scripts/build-brickwright.py --target wasm-tools
 ```
 
 Serve the generated assets together and import the compiler adapter in a browser module or worker:
@@ -243,6 +292,12 @@ console.log(c, diagnostics);
 The adapter runs each stage in a fresh instance with isolated virtual filesystems. It supports additional project files, diagnostics and custom WASM loaders for Node. Each stage has a fixed memory budget.
 
 The `compileCowgol` API returns C. Use a suitable C toolchain and the target runtime for the next build stage. Its low-level C output includes `cowgol.h` (in `rt/cgen`). The adapter does not create a worker automatically. See [the WASM compiler guide](doc/brickwright-wasm.md), [implementation](rt/cgen-wasm/compiler-host.mjs) and [tests](tests/brickwright-wasm/test_compiler_tools.mjs).
+
+For standalone host or embedded-console C output, use the qualified
+`compileCowgolProfile` API described in
+[portable C profiles](doc/portable-c-profiles.md). Its profile/runtime
+selection does not supply a browser-hosted final C compiler or enable every
+board profile.
 
 ### Compile native CP/M programs entirely in a browser
 
@@ -296,7 +351,13 @@ See [the full host interface](doc/brickwright.md) for callback signatures and pr
 
 ## Native toolchains and upstream targets
 
-The full build rebuilds the current compiler from Cowgol sources and supports the original native architecture/OS combinations according to the installed tools. It has a larger dependency set than the convenient C driver: GNU Make, Python, Ninja, C/C++, Lua, and target-specific assemblers, linkers and emulators.
+The compiler-source build rebuilds the current compiler from Cowgol sources.
+The normal Python/Ninja entry point selects the eight declared production
+targets and their providers; `target/<id>` selects additional native routes
+with their documented dependencies. The explicit legacy Make/full-reference
+build retains the larger set of architecture/OS combinations, generators
+and execution oracles. A selected target's runtime and provider contract
+still applies, even when it uses the same CPU as another target.
 
 See [building.md](doc/building.md), [toolchain.md](doc/toolchain.md), [src/toolchains.py](src/toolchains.py), [config.py](config.py) and the [native CI recipe](.github/workflows/ccpp.yml). Not every inherited backend is a qualified standalone board route, and several inherited runtimes have incomplete OS services.
 
@@ -371,6 +432,33 @@ The [validation record](doc/brickwright-validation-20261128.md), [expansion audi
 
 See [the FAQ](doc/faq.md), [artifact guide](doc/brickwright-builds.md), [language reference](doc/language.md) and the target guides for detailed troubleshooting.
 
+## Development direction
+
+The [shared-toolchain roadmap](doc/ack-em-roadmap.md) scopes the approved next
+work with [ACK](https://github.com/CrispStrobe/ack) and
+[CrispBASIC](https://github.com/CrispStrobe/crispbasic). The capabilities below
+are **planned**, with implementation and acceptance tracked in the linked
+cards. Existing native, C and WASM routes remain the starting point.
+
+| Work | Intended result |
+| --- | --- |
+| [Direct ACK EM output](doc/ack-em-roadmap.md#em02) | A Cowgol emitter, link adapter and runtime; first a declared 32-bit profile, followed by separately qualified compact/portable and native output routes. |
+| [Exact wide values and machine models](doc/ack-em-roadmap.md#w64-1) | Consume ACK's exact 64-bit integers/helpers, then independently specified word/pointer models and native64 backends. Integer width does not silently change Cowgol workspace limits or its no-recursion rule. |
+| [Capabilities and current status](doc/ack-em-roadmap.md#sc01) | Comparable target/profile records and generated status tied to actual artifacts and executed stages. |
+| [Host/session and source debugging](doc/ack-em-roadmap.md#sc02) | Shared console/time/GPIO/graphics contracts, worker lifecycle tests, and a [source stepper/debugger](doc/ack-em-roadmap.md#sc06) with compiler-owned mappings. |
+| [Semantic tests and benchmarks](doc/ack-em-roadmap.md#sc03) | Independent expected results and comparable compile/runtime/memory/size measurements, preserving language differences. |
+| [Reliable distribution and consumer adoption](doc/ack-em-roadmap.md#sc04) | Content-bound build caches, preserved outputs on failure, deterministic/relocated packages, exact source and supplier pins. |
+| [Complete browser toolchains](doc/ack-em-roadmap.md#em05) | Finish browser DOS and source-to-application-WASM pipelines, with the actual final compiler/linker/runtime stages and application integration. |
+
+Cowgol contributes its dependency isolation, deterministic bootstrap,
+provider-cache and worker-lifecycle practices. ACK contributes EM and
+explicit machine/runtime/native-output contracts. CrispBASIC contributes
+observable runtime/graphics parity and practical distribution experience.
+Shared contracts do not merge the languages or make their runtimes
+interchangeable. See [PLAN](PLAN.md) for the next ready increment and
+[dependency work](doc/ack-em-roadmap.md#sc05) for remaining production versus
+optional/reference closure.
+
 ## Repository map and contributing
 
 | Path | Purpose |
@@ -388,7 +476,13 @@ See [the FAQ](doc/faq.md), [artifact guide](doc/brickwright-builds.md), [languag
 
 When adding a target, define its CPU/ABI, startup, memory, supported API, I/O and exit behavior; implement the runtime and driver; register the outputs in the target catalog; and add real execution or appropriately scoped build/host checks. Record tool versions, notices and limitations.
 
-Compiler changes must account for both Cowgol sources and the generated C bootstrap. Use [update-bootstrap.sh](update-bootstrap.sh) with the full native build dependencies to regenerate it. Report issues with the target/profile, compiler revision, command, toolchain version and a small reproducer at [this repository's issue tracker](https://github.com/CrispStrobe/cowgol/issues).
+Compiler changes must account for both Cowgol sources and the generated C
+bootstrap. Use [regenerate-bootstrap.py](scripts/regenerate-bootstrap.py)
+with the [native prerequisites](doc/native-host-build.md); the existing
+[update-bootstrap.sh](update-bootstrap.sh) remains its wrapper. Preserve
+the four-stage fixed-point and affected native/portable regressions. Report
+the target/profile, compiler revision, command, toolchain version and a small
+reproducer when describing a failure.
 
 The [branch integration audit](doc/branch-integration-20261128.md) and follow-on target audits preserve original upstream experimental branches and feature ancestry. Inherited experiments are not additional qualified targets. The [previous extended usage guide](https://github.com/CrispStrobe/cowgol/blob/daf306dbb85592ba37d35460259c916ada2b8046/README.md) retains the longer command, memory-map, API and test examples.
 
@@ -408,6 +502,15 @@ SDK board firmware links additional framework and toolchain components under
 their own licenses. Exported projects and firmware bundles include SDK license
 information; [the SDK notice index](rt/embedded/THIRD_PARTY.md) links the
 component sources and redistribution guidance.
+
+The [production/reference inventory](doc/production-dependencies.md)
+describes the actual default provider selections, explicit legacy builds,
+reference tools, linked runtimes and shipped package contents. Qualified
+permissive providers are the normal direction; optional GPL/copyleft paths
+remain explicitly selected. The default CP/M compiler package excludes zmac,
+while its reference variant is separate. This does not close linked SDK
+attribution, installed host-tool runtime dependencies or the package-wide
+`defaultPayloadPolicySatisfied` result, which remains false.
 
 The contents of `third_party/` have their own authors and license terms.
 They are not all covered by Cowgol's BSD license; some components contain
