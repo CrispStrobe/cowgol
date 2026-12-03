@@ -32,6 +32,7 @@ For the complete manuals, start with the [documentation index](doc/README.md).
 | Build board firmware | [Target catalog](doc/brickwright-targets.json) and [artifact guide](doc/brickwright-builds.md) | Target-specific images and metadata; external compiler/SDK prerequisites vary. |
 | Run a compiled application in Node or a browser | [WASM applications](#webassembly-applications) | A standalone WASM command module, reusable host and owned worker lifecycle. |
 | Run the compiler in a browser | [WASM compiler](#run-the-cowgol-compiler-in-webassembly) | Generated C; the separate [CP/M route](#compile-native-cpm-programs-entirely-in-a-browser) produces complete COM images. |
+| Emit or execute ACK EM | [EM44 backend guide](doc/ack-em-backend.md) | Readable EM, an image for ACK's full interpreter, or Linux i386 output through the selected ACK toolchain. |
 
 The catalog's 23 paths describe different stages and runtime contracts. A
 browser-hosted compiler that returns C still needs a final C compiler/linker;
@@ -116,6 +117,31 @@ For an explicitly selected system compiler, including the existing macOS
 route, use `HOSTCC=cc CC=cc python3 scripts/compile.py hello.cow -o .obj/hello`.
 That output retains the chosen platform compiler/runtime contract.
 
+### Desktop availability
+
+The host C backend provides the first route to modern desktop applications.
+Choose the compiler/runtime for the machine that will run the output; the
+compiler host and application target may differ.
+
+| Platform | Current route and delivery boundary |
+| --- | --- |
+| Linux x86-64 | Normal native compiler/application builds use Clang, LLD, static musl and compiler-rt, with execution evidence. |
+| Linux AArch64 | Implemented normal host profile; a dedicated native build/run/package cohort remains to be qualified. |
+| macOS Intel x64 | Explicit system-compiler Cgen route with native compiler/bootstrap and application-test evidence. |
+| macOS ARM64 / Apple Silicon | Planned qualification of the same Cgen route with native Apple Clang and its SDK/runtime. |
+| Windows x64 | Existing Node/Wasm packages run on the Windows test host; a native compiler/application `.exe` route and distribution need separate work. |
+| Windows ARM64 | Separate native provider, ABI, runtime and execution/package qualification is planned. |
+
+Use the source-build commands above for the implemented routes. Versioned
+desktop SDKs, sample application binaries and full-EM runner distributions
+are part of the [delivery milestone](doc/ack-em-roadmap.md#integrated-em44-and-desktop-delivery).
+The [host guide](doc/native-host-build.md#desktop-host-and-application-matrix)
+records detailed evidence and limits. A passing Wasm package does not establish
+native application or Apple Silicon/Windows ARM64 support.
+
+Qualifying Linux AArch64 and Apple Silicon, then a deliberate Windows native
+route, can reuse Cgen without waiting for ACK's new native64 backends.
+
 ## How the compilation routes fit together
 
 | Route | Implementation | Result |
@@ -133,8 +159,13 @@ A CPU backend alone is not a board port. Each runnable target also needs its own
 The additive [ACK EM44 route](doc/ack-em-backend.md) supports 8/16/32-bit
 integers with 32-bit words and pointers, preserving Cowgol's static workspace
 and no-recursion model. Its interpreter and Linux i386 routes include explicit
-Cowgol/C ABI wrappers and real file I/O. EM22, browser EM ingress and wider
-integer/model adoption remain [planned](doc/ack-em-roadmap.md).
+Cowgol/C ABI wrappers and real file I/O. The full interpreter is useful both
+for running these programs and for comparing the same EM module with native
+output. Complete Cowgol EM22/browser delivery and wider integer/model
+adoption remain [planned](doc/ack-em-roadmap.md). ACK supplies public EM44
+Wasm ingress/runner APIs; Cowgol still needs its portable EM producer and
+qualified end-to-end browser package. The compact integer-only EMVM is a
+separate runtime profile.
 The current C99 output and 64-bit Cgen pointer representation are not a
 drop-in input to ACK's C frontend.
 
@@ -446,13 +477,15 @@ native, C and WASM routes remain the starting point.
 
 | Work | Intended result |
 | --- | --- |
+| [Desktop SDK and application delivery](doc/ack-em-roadmap.md#deliver-desktop-tools-and-applications-through-cgen) | Qualify Linux AArch64 and Apple Silicon through Cgen, retain Linux x86-64/Intel macOS, then add Windows x64/ARM64 with their own runtime and package gates. |
 | [Direct ACK EM output](doc/ack-em-roadmap.md#em02) | Extend the implemented EM44 emitter, link adapter and runtime with separately qualified compact/portable profiles and further native output routes. |
+| [Full-EM runner and reference](doc/ack-em-roadmap.md#package-the-full-em-runner-and-reference) | Versioned native/Wasm runner packages, stable sessions, diagnostics and source-stepper hooks; deterministic instruction budgets remain separate from deadline/worker termination. |
 | [Exact wide values and machine models](doc/ack-em-roadmap.md#w64-1) | Consume ACK's exact 64-bit integers/helpers, then independently specified word/pointer models and native64 backends. Integer width does not silently change Cowgol workspace limits or its no-recursion rule. |
 | [Capabilities and current status](doc/ack-em-roadmap.md#sc01) | Comparable target/profile records and generated status tied to actual artifacts and executed stages. |
 | [Host/session and source debugging](doc/ack-em-roadmap.md#sc02) | Shared console/time/GPIO/graphics contracts, worker lifecycle tests, and a [source stepper/debugger](doc/ack-em-roadmap.md#sc06) with compiler-owned mappings. |
 | [Semantic tests and benchmarks](doc/ack-em-roadmap.md#sc03) | Independent expected results and comparable compile/runtime/memory/size measurements, preserving language differences. |
-| [Reliable distribution and consumer adoption](doc/ack-em-roadmap.md#sc04) | Content-bound build caches, preserved outputs on failure, deterministic/relocated packages, exact source and supplier pins. |
-| [Complete browser toolchains](doc/ack-em-roadmap.md#em05) | Finish browser DOS and source-to-application-WASM pipelines, with the actual final compiler/linker/runtime stages and application integration. |
+| [Reliable distribution and consumer adoption](doc/ack-em-roadmap.md#sc04) | Content-bound build caches, preserved outputs on failure, deterministic/relocated SDK and application packages, durable versions/notices/receipts and exact consumer pins. |
+| [Complete browser toolchains](doc/ack-em-roadmap.md#em05) | Connect the portable Cowgol EM compiler to ACK's stages/runner; finish the separate browser DOS and source-to-application-WASM pipelines and actual consumer execution. |
 
 Cowgol contributes its dependency isolation, deterministic bootstrap,
 provider-cache and worker-lifecycle practices. ACK contributes EM and
@@ -462,6 +495,10 @@ Shared contracts do not merge the languages or make their runtimes
 interchangeable. See [PLAN](PLAN.md) for the next ready increment and
 [dependency work](doc/ack-em-roadmap.md#sc05) for remaining production versus
 optional/reference closure.
+
+Linux RV64, FreeBSD and RP2350 are selective follow-on candidates after the
+desktop milestone and a named workload justify their runtime, provider and
+execution gates. They are not additional advertised targets.
 
 ## Repository map and contributing
 

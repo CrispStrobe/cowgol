@@ -35,6 +35,52 @@ result. It does not turn a prior build into evidence for a later source tree.
 
 ## Production and distribution findings
 
+### ACK EM and desktop delivery inventory extension
+
+**Approved SC05 work; the machine-readable inventory is not yet extended.**
+The explicit [EM driver](../scripts/build-em.py) now uses an external ACK
+installation. Its compiler-stage/runtime/provider closure is additional to
+the existing 16-native/23-artifact inventory below. The eight-target normal
+aggregate is unchanged. The new route must be inventoried before a normal
+desktop SDK or runner package is promoted; an ACK repository-level licence
+label cannot classify all selected stages or linked runtime objects.
+
+| Selection or product | Inventory and acceptance required |
+| --- | --- |
+| Cowgol → readable EM | Bind Cowgol frontend/backend/linker, generators, runtime sources and model to the emitted module and source receipt. |
+| ACK toolchain for EM/native output | Record supplier commit, selected driver/encoder/optimizer/linker/backend, build/bootstrap tools, executable identities, startup and C/runtime archives. The [current workflow pin](../.github/workflows/ack-em.yml) identifies the tested supplier, not a licence clearance. |
+| Full-EM native/Wasm runner | Inventory the interpreter, host-service adapters, Wasm/JavaScript support and their shipped assets separately from the compact EMVM and optional CPU/OS references. |
+| Desktop Cgen SDK and applications | Record the selected C compiler/linker/builtins, headers/CRT/libc, platform SDK and actual application linkage for each Linux/macOS/Windows architecture. Distinguish tool-host dependencies from code shipped in an application. |
+| Optional references and legacy providers | Keep GNU/SDCC/emulator/oracle choices explicit, with their actual GPL/copyleft or other terms and notices. No implicit fallback or unlabelled inclusion in the normal production package. |
+
+Normal production selections continue to require qualified permissive
+providers and payloads, such as components under MIT/BSD/Apache-family terms.
+Preserve each component's exact licence and attribution; that shorthand is
+not a replacement for the existing notice files. Review installed host-tool,
+platform SDK and OS-runtime boundaries explicitly. A passing application
+does not settle its compiler's dynamic dependency closure.
+
+SC04/SC05/SC07 acceptance for the
+[desktop and EM delivery milestone](ack-em-roadmap.md#integrated-em44-and-desktop-delivery):
+
+- [ ] Extend the inventory/validators for the chosen ACK stages and the
+      separately shipped SDK, runner and application products, including
+      generated/link-selected runtime material and source/rebuild provenance.
+- [ ] Fail verification on omitted providers, unlisted runtime objects,
+      licence/notice drift or an optional reference entering a normal package.
+      Prove normal builds fail clearly when a selected provider is absent.
+- [ ] Verify the exact extracted/relocated release and sample output against
+      the inventory, payload hashes and source-bound execution receipt.
+      Preserve optional/reference variants and their independent checks.
+- [ ] Keep installed-tool runtime closure, linked SDK attribution and any
+      unresolved rights/distribution question visible. Do not mark package-wide
+      `defaultPayloadPolicySatisfied` true merely because ACK, LLVM or Cowgol
+      supplies a permissive top-level notice.
+
+### Existing production routes
+
+The following table retains the existing routes and their actual providers.
+
 | Path | Current provider or selection | Disposition and remaining scope |
 | --- | --- | --- |
 | Native CP/M 8080 and Z80 | Owned `cowasm8080` / `cowasmz80`; BSD Cowgol runtime | Already the normal native route. Keep explicit zmac comparisons separate. |

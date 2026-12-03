@@ -2,7 +2,7 @@
 
 Cowgol's original compiler is deliberately designed for small systems: strongly typed data, statement-by-statement compilation, table-driven code generation and whole-program static workspace placement. No recursion lets the linker reuse storage for subroutines whose lifetimes do not overlap. This repository extends the compiler and runtimes without replacing that model. See [language](language.md) and [toolchain internals](toolchain.md).
 
-## Three build paths, two different kinds of WASM
+## Compilation routes and two uses of Wasm
 
 ```text
 Cowgol source + runtime headers
@@ -24,7 +24,20 @@ Cowgol source + runtime headers
 
 The checked-in C bootstrap contains actual Cowgol compiler stages, not an interpreter of Cowgol source. The convenient Python driver uses the C backend and builds/caches these tools on the host. Compiler-source development and native backends use the full self-hosting build.
 
+The additive [ACK EM44 route](ack-em-backend.md) uses target-specific Cowgol
+frontend/backend/linker stages to emit EM, then an explicitly selected ACK
+toolchain to build a full-interpreter image or native Linux i386 output.
+Its internal static-workspace and no-recursion rules remain Cowgol's.
+The full interpreter and ACK's compact integer-only EMVM are separate
+runtime profiles; selecting one does not qualify the other.
+
 The `wasm-tools` route instead runs the three C bootstrap compiler stages in WASM and returns C plus diagnostics. The `wasm32-wasi` and `wasm32-brickwright` routes produce **compiled applications**; neither needs a Cowgol compiler to be present at runtime. The WASM-hosted compiler still needs a separate C compiler to finish an application. See [WebAssembly](brickwright-wasm.md).
+
+ACK already supplies public EM44 Wasm ingress and a runner with Node
+evidence. The complete Cowgol browser EM compiler/stage/runtime chain is
+still a [delivery task](ack-em-roadmap.md#complete-and-publish-the-actual-products),
+alongside the distinct application-Wasm and browser DOS pipelines. An EM
+program interpreted inside Wasm is not a directly generated Wasm application.
 
 Do not mix frontend/backend/linker intermediates from different target or compiler revisions. They carry target layout and compiler metadata. Rebuild the compiler when its Cowgol sources change; update the checked-in C bootstrap with [update-bootstrap.sh](../update-bootstrap.sh) when those changes must reach the C driver and browser tools.
 
@@ -51,6 +64,7 @@ The host C compiler for bootstrap tools (`--bootstrap-cc` / `HOSTCC`) is separat
 | Desired output | Route / guide |
 | --- | --- |
 | Native host executable or standalone C | [scripts/compile.py](../scripts/compile.py), [C driver](brickwright.md) |
+| Full EM interpreter image or ACK Linux i386 executable | [ACK EM44 backend](ack-em-backend.md), [scripts/build-em.py](../scripts/build-em.py) |
 | Classic AVR firmware | [scripts/compile.py](../scripts/compile.py) with AVR profile, then AVR objcopy; [AVR guide](brickwright.md), [Mega](brickwright-mega.md) |
 | SDK board firmware or editable PlatformIO project | [scripts/compile-embedded.py](../scripts/compile-embedded.py); [embedded boards](brickwright-embedded.md) |
 | STC89 firmware | [scripts/compile-8051.py](../scripts/compile-8051.py); [MCS-51 runtime](brickwright-8051.md) |
@@ -64,6 +78,18 @@ The host C compiler for bootstrap tools (`--bootstrap-cc` / `HOSTCC`) is separat
 `make brickwright/list` lists named, tested catalog paths. `make brickwright/<target>` builds the catalog's fixed example, **not your custom source**. Use the individual drivers for custom source. The [build guide](brickwright-builds.md) maps all catalog entries to output files, prerequisites and manifests.
 
 ## What portability means
+
+For desktop use, consult the
+[host and application matrix](native-host-build.md#desktop-host-and-application-matrix).
+Linux x86-64 and Intel macOS have scoped native execution evidence; Linux
+AArch64, Apple Silicon and Windows native delivery have separate remaining
+gates. Existing Node/Wasm results establish their tested portable hosts,
+not native PE/Mach-O/ELF application support on every architecture.
+
+The first desktop milestone reuses Cgen and the selected C compiler/runtime.
+It can deliver native 64-bit applications before ACK's new native64 backends
+exist. W64-4 still owns exact wide EM values and separately ratified pointer/
+address models; an output ISA or host process width does not settle them.
 
 A language, CPU architecture, ABI, runtime, loader and application host are different contracts. Before moving a program, establish all of the following:
 
@@ -88,3 +114,10 @@ A standalone compiled program can run directly on its matching host or machine. 
 Brickwright's code editor, visual source translation, simulator, hosted compiler service and media loaders are separate consumers. An ordinary Cowgol program need not translate to Blocks to compile or execute. See the [host interface](brickwright.md) for a deterministic trace-host example.
 
 The compiler is not a sandbox: `@asm` can emit arbitrary code including C. Isolate untrusted compilation and execution, and enforce resource limits at the actual host boundary. See [qualification](qualification.md) for regression and execution checks.
+
+Desktop and runner distribution also require an extracted/relocated package
+to build or execute the advertised sample without the producer checkout.
+The [shared delivery gates](ack-em-roadmap.md#integrated-em44-and-desktop-delivery)
+cover durable versions, complete assets, actual licences/notices, exact
+source/tool/runtime/runner identities and downstream adoption. A source build,
+CI artifact and released SDK are separately recorded outcomes.
