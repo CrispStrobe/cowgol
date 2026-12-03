@@ -50,13 +50,15 @@ class NewgenOrderingTests(unittest.TestCase):
         shim = cls.work / "unstable-sort.c"
         shim.write_text(UNSTABLE_SORT)
         cls.unstable = cls.work / "newgen-unstable"
+        lexer = (".obj/tools/newgen/+lexer/lexer.yy.c"
+                 if os.environ.get("COWGOL_NEWGEN_LEXER") == "flex" else "tools/newgen/lexer.c")
         result = subprocess.run(
             [*shlex.split(os.environ.get("CC", "cc")), "-std=gnu99", "-DCOWGOL",
              "-Dqsort=cowgol_test_qsort", "-Itools/newgen",
              "-I.obj/tools/newgen/+parser", "-I.obj/src/+iburgcodes",
              "tools/newgen/main.c", "tools/newgen/utils.c",
              ".obj/tools/newgen/+parser/parser.c",
-             ".obj/tools/newgen/+lexer/lexer.yy.c", shim, "-o", cls.unstable],
+             lexer, shim, "-o", cls.unstable],
             cwd=ROOT, capture_output=True, text=True, timeout=60)
         if result.returncode:
             raise RuntimeError(result.stdout + result.stderr)

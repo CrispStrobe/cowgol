@@ -109,7 +109,7 @@ def parse_args(argv=None):
     parser.add_argument("--image-json", type=Path, help="validated ELF segments and memory layout")
     parser.add_argument("--build-dir", type=Path, default=ROOT / ".obj/brickwright")
     parser.add_argument("--bootstrap-only", action="store_true")
-    parser.add_argument("--bootstrap-cc", default=os.environ.get("HOSTCC", "cc"))
+    parser.add_argument("--bootstrap-cc", default=os.environ.get("HOSTCC", CGEN.default_host_cc()))
     parser.add_argument("--cc", default=os.environ.get("ARM_CC", "arm-none-eabi-gcc"))
     parser.add_argument("--objcopy", default=os.environ.get("ARM_OBJCOPY", "arm-none-eabi-objcopy"))
     parser.add_argument("-I", "--include", type=Path, action="append", default=[])

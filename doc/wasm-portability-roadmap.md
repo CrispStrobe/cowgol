@@ -183,6 +183,17 @@ DoD:
 
 ### D02
 
+**Host continuation (2 December 2026): IN PROGRESS.** PR #50's normal
+production selections are integrated at `49974bcf`. Saved host/generator work
+at `5205170d` is reconciled with that main in the
+[direct native continuation](../reports/permissive-host-20261202/README.md).
+It completes the missing Python/Ninja entry point, owned Newgen lexer and
+filesystem/process helpers, static-musl C-host checks, bootstrap publication
+entry point and dependency inventory. Read the current report for exact
+tested/published revisions and hosted gates. The installed tools' transitive
+system-library closure remains open; this bounded increment does not close
+D02, D03, SDK/runtime attribution or portable package disposition.
+
 Status: core/bootstrap and selected-native increments integrated through PR #26 (47 actual hosted jobs); optional-reference acquisition/distribution remains OPEN.
 
 **Execution status (30 November 2026): IN PROGRESS.** [PR #26](https://github.com/CrispStrobe/cowgol/pull/26) now includes the core/bootstrap boundary and the selected-native graph increment. Public code `a2d4fed2`, with evidence at `2d40b2a2`, declares all 16 non-bootstrap native toolchains, separates `target/<toolchain>` builds from `check/<toolchain>` reference execution, and repairs stale metadata/bytecode handling. Local isolated-source, example-build, native-execution and preservation checks pass. Exact current-head hosted acceptance and integration remain gates; pinned optional-reference acquisition/distribution remains OPEN.

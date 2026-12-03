@@ -1,0 +1,265 @@
+#!/usr/bin/env python3
+"""Exercise the direct native build with legacy tools and source trees absent.
+
+These are real build/execution gates. Refusal witnesses are discoverable on
+PATH and log any attempted invocation. Source snapshots, command logs and
+image hashes remain under .obj/permissive-native-build-test for diagnosis.
+The host tools' own platform libraries are distinct from the inspected
+static-musl Cowgol outputs; this suite does not assert their licence closure.
+"""
+
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import unittest
+
+from test_core_build import OPTIONAL
+from test_production_build import OPTIONAL_COMMANDS, PROGRAMS, REFERENCES, TARGETS
+
+
+ROOT = Path(__file__).resolve().parents[1]
+FORBIDDEN = ("make", "gmake", "gcc", "g++", "cc", "c++", "ar", "as", "ld", "ld.bfd",
+             "gpp", "chronic", "flex", "m4", "git", "cp", "mkdir", "rm", "touch",
+             "cmp", "find", "ls", "sha256sum", "md5sum", "sed", "awk", "grep", "sort", "uname")
+OMITTED = (*OPTIONAL, "Makefile", "build/ab.mk")
+CPM_STAGES = ("cowfe-for-16bit-with-nncgen", "cowbe-for-8080-with-ncgen",
+              "cowbe-for-z80-with-ncgen", "cowlink-for-ncpm-with-ncgen",
+              "cowlink-for-ncpmz-with-ncgen", "cowasm-for-8080-with-nncgen",
+              "cowasm-for-z80-with-nncgen")
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+class PermissiveNativeBuildTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        for tool in ("clang", "ld.lld", "llvm-ar", "llvm-readobj", "ninja", "lua", "nasm"):
+            if not shutil.which(tool):
+                raise RuntimeError(f"direct native integration gate requires {tool}")
+        if not (ROOT / "scripts/build-native.py").is_file():
+            raise RuntimeError("direct native integration gate requires scripts/build-native.py")
+        spec = importlib.util.spec_from_file_location("permissive_test_metadata", ROOT / "scripts/repository_metadata.py")
+        metadata = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(metadata)
+        snapshot = metadata.snapshot(ROOT)
+        # Include in-progress source files too: a continuation test must not
+        # silently exercise the old committed tree before its checkpoint.
+        from dulwich import porcelain
+        with metadata.open_repository(ROOT) as repository:
+            state = porcelain.status(repository, untracked_files="all", optional_locks=False)
+        cls.paths = sorted(set(snapshot["trackedFiles"]) |
+                           {path.decode("utf-8") for path in state.untracked})
+        cls.work = Path(os.environ.get("COWGOL_PERMISSIVE_TEST_ROOT",
+                                      str(ROOT / ".obj/permissive-native-build-test"))).resolve()
+        if cls.work.exists():
+            shutil.rmtree(cls.work)
+        cls.work.mkdir(parents=True)
+        cls.receipt = {"schemaVersion": 1, "sourceCommit": snapshot["commit"],
+                       "sourceDirty": snapshot["dirty"], "omittedInputs": list(OMITTED),
+                       "forbiddenCommands": list(FORBIDDEN),
+                       "optionalCrossToolWitnesses": list(OPTIONAL_COMMANDS), "checks": {}}
+        cls.addClassCleanup(lambda: (cls.work / "receipt.json").write_text(
+            json.dumps(cls.receipt, indent=2) + "\n"))
+
+    def setUp(self):
+        self.case = self.work / self._testMethodName.removeprefix("test_")
+        self.source = self.case / "source"
+        self.source.mkdir(parents=True)
+        copied = []
+        for name in self.paths:
+            if (not name or name.startswith(("reports/", ".github/", ".obj/", "bin/")) or
+                    any(name == part or name.startswith(part + "/") for part in OMITTED)):
+                continue
+            original = ROOT / name
+            if not original.is_file():
+                continue
+            destination = self.source / name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(original, destination)
+            copied.append({"path": name, "sha256": digest(destination)})
+        (self.case / "source-inputs.json").write_text(json.dumps(copied, indent=2) + "\n")
+        self.record = {"passed": False, "sourceInventory": "source-inputs.json",
+                       "sourceInventorySha256": digest(self.case / "source-inputs.json"),
+                       "sourceFileCount": len(copied), "commands": []}
+        self.receipt["checks"][self.case.name] = self.record
+        self.environment = dict(os.environ)
+        for name in ("MAKE", "CC", "CXX", "AR", "HOSTCC", "HOSTCXX", "HOSTAR", "CFLAGS",
+                     "CXXFLAGS", "LDFLAGS", "HOSTCFLAGS", "HOSTCXXFLAGS", "HOSTLDFLAGS",
+                     "NINJAFLAGS", "OBJ", "COWGOL_BUILD_PROFILE", "COWGOL_BUILD_TARGETS",
+                     "COWGOL_CHECK_TARGETS", "COWGOL_INCLUDE_ZMAC_REFERENCE",
+                     "COWGOL_NG_PREPROCESSOR", "COWGOL_NEWGEN_LEXER"):
+            self.environment.pop(name, None)
+        witnesses = self.case / "forbidden-tools"
+        witnesses.mkdir()
+        self.witness_log = self.case / "forbidden-invocations.jsonl"
+        for name in (*FORBIDDEN, *OPTIONAL_COMMANDS):
+            path = witnesses / name
+            path.write_text(f"#!{sys.executable}\nimport json,sys\n"
+                            f"with open({str(self.witness_log)!r}, 'a') as log:\n"
+                            "    log.write(json.dumps(sys.argv) + '\\n')\n"
+                            "sys.stderr.write('forbidden legacy tool invoked: ' + sys.argv[0] + '\\n')\n"
+                            "raise SystemExit(93)\n")
+            path.chmod(0o755)
+        self.environment["PATH"] = str(witnesses) + os.pathsep + self.environment["PATH"]
+        for name in (*FORBIDDEN, *OPTIONAL_COMMANDS):
+            self.assertEqual(shutil.which(name, path=self.environment["PATH"]), str(witnesses / name))
+        for name in OMITTED:
+            self.assertFalse((self.source / name).exists(), name)
+
+    def run_command(self, label, command, *, failure=None):
+        result = subprocess.run([str(word) for word in command], cwd=self.source,
+                                env=self.environment, stdout=subprocess.PIPE,
+                                stderr=subprocess.STDOUT, text=True, timeout=900)
+        (self.case / (label + ".log")).write_text(result.stdout)
+        self.record["commands"].append({"label": label, "command": [str(word) for word in command],
+                                        "status": result.returncode, "expectedFailure": failure is not None})
+        if failure is None:
+            self.assertEqual(result.returncode, 0, result.stdout[-16000:])
+        else:
+            self.assertNotEqual(result.returncode, 0, "invalid build request unexpectedly succeeded")
+            self.assertIn(failure, result.stdout)
+        self.assertFalse(self.witness_log.exists(), self.witness_log.read_text()
+                         if self.witness_log.exists() else "")
+        return result.stdout
+
+    def build(self, label, *goals, failure=None, generate=False, objdir=None):
+        command = [sys.executable, "scripts/build-native.py", "-j", "2"]
+        if generate:
+            command.append("--generate-only")
+        if objdir:
+            command += ["--objdir", objdir]
+        return self.run_command(label, command + list(goals), failure=failure)
+
+    def images(self):
+        results = {}
+        for target, suffix in TARGETS.items():
+            for name in PROGRAMS:
+                relative = f"bin/examples/{name}-for-{target}{suffix}"
+                path = self.source / relative
+                self.assertGreater(path.stat().st_size, 0, relative)
+                if target == "msdos":
+                    self.assertEqual(path.read_bytes()[:2], b"MZ", relative)
+                results[relative] = digest(path)
+        return results
+
+    def inspect_static_host(self, relative):
+        output = self.run_command("elf-" + Path(relative).name,
+                                  [shutil.which("llvm-readobj"), "--program-headers",
+                                   "--needed-libs", relative])
+        self.assertIn("Format: elf64-x86-64" if os.uname().machine == "x86_64" else "Format: elf64-littleaarch64", output)
+        self.assertNotIn("PT_INTERP", output)
+        self.assertNotIn("PT_DYNAMIC", output)
+        self.assertIn("NeededLibraries [\n]", output)
+
+    def test_profile_selection_and_invalid_requests(self):
+        for label, goals, expected in (
+                ("default", (), ("+all",)),
+                ("core", ("core",), ("+core",)),
+                ("bootstrap", ("bootstrap-candidates",), ("+bootstrap-candidates",)),
+                ("package", ("cpm-package-inputs",), ("+cpm-package-inputs",)),
+                ("selected", ("target/ncpm", "target/msdos"), ("+target-ncpm", "+target-msdos")),
+                ("mixed-selected", ("target/ncpm", "check/nncgen"), ("+target-ncpm", "+check-nncgen"))):
+            self.build("profile-" + label, *goals, generate=True)
+            graph = (self.source / ".obj/build.ninja").read_text()
+            for target in expected:
+                self.assertIn("build " + target + " :phony", graph)
+            for path in OPTIONAL:
+                self.assertNotIn(path, graph, label + ": " + path)
+            self.assertFalse((self.source / "bin").exists(), "generate-only executed build commands")
+        for label, goals, error in (
+                ("mixed-core", ("core", "target/ncpm"), "profiles separately"),
+                ("mixed-package", ("cpm-package-inputs", "all"), "profiles separately"),
+                ("unknown", ("target/not-a-target",), "unknown native target"),
+                ("no-executor", ("check/bk10dx",), "no qualified reference executor"),
+                ("missing-executor", ("check/ncpm",), "requires cpmemu source tools/cpmemu")):
+            self.build("reject-" + label, *goals, generate=True, failure=error)
+        self.build("custom-object-directory", "core", "CFLAGS=-O1", generate=True, objdir=".custom-objects")
+        self.assertTrue((self.source / ".custom-objects/build.ninja").is_file())
+        self.record.update(passed=True, generateOnlyProfiles=6, rejectedRequests=5,
+                           alternateObjectDirectory=True, explicitBuildVariable=True)
+
+    def test_production_images_survive_graph_failures_and_same_timestamp_edits(self):
+        self.build("production-default")
+        original = self.images()
+        graph = (self.source / ".obj/build.ninja").read_text()
+        for path in OPTIONAL:
+            self.assertNotIn(path, graph, path)
+        self.assertNotIn("tests/_framework.coh", graph)
+        for name in REFERENCES:
+            self.assertFalse((self.source / "bin" / name).exists(), name)
+        for target in ("ncgen", "nncgen"):
+            relative = f"bin/examples/helloworld-for-{target}.exe"
+            self.assertEqual(self.run_command("execute-" + target, [relative]), "Hello, world!\n")
+            for program in PROGRAMS:
+                self.inspect_static_host(f"bin/examples/{program}-for-{target}.exe")
+        for alias in ("all", "production"):
+            output = self.build("alias-" + alias, alias)
+            self.assertIn("ninja: no work to do.", output,
+                          "an unchanged normal build must not rebuild its copied inputs")
+            self.assertEqual(self.images(), original)
+        # The missing optional sources must make these explicit paths fail,
+        # never a green all-skipped reference build or a silent fallback.
+        for goal in ("full", "references"):
+            output = self.build("missing-" + goal, goal, failure="")
+            self.assertTrue(any(path in output for path in OPTIONAL), output[-4000:])
+            self.assertEqual(self.images(), original)
+        self.build("production-after-failed-full")
+        self.assertEqual(self.images(), original)
+        for relative, old, new, goal, diagnostic in (
+                ("native_targets.py", b'"ncpm": target("rt/cpm"', b'"ncpm": target("rt/cpn"',
+                 "target/ncpm", "requires runtime source rt/cpn"),
+                ("src/toolchains.py", b'runtime="rt/cgen",', b'runtime="rt/zgen",',
+                 "target/nncgen", "native input declaration differs from nncgen runtime rt/zgen")):
+            metadata = self.source / relative
+            saved, stamp = metadata.read_bytes(), metadata.stat()
+            offset = saved.index(b'name="nncgen",') if relative == "src/toolchains.py" else 0
+            changed = saved[:offset] + saved[offset:].replace(old, new, 1)
+            self.assertNotEqual(changed, saved)
+            self.assertEqual(len(changed), len(saved))
+            try:
+                metadata.write_bytes(changed)
+                os.utime(metadata, ns=(stamp.st_atime_ns, stamp.st_mtime_ns))
+                self.build("reject-stale-" + metadata.stem, goal, failure=diagnostic)
+                self.assertEqual(self.images(), original)
+            finally:
+                metadata.write_bytes(saved)
+                os.utime(metadata, ns=(stamp.st_atime_ns, stamp.st_mtime_ns))
+            self.build("recover-" + metadata.stem, goal)
+        self.build("production-final-recovery")
+        self.assertEqual(self.images(), original)
+        self.record.update(passed=True, productionImages=48, imageSha256=original,
+                           executedHostTargets=["ncgen", "nncgen"], inspectedStaticHostImages=12,
+                           sameSizeTimestampMetadataMutations=2, aliasesPreserveImages=True,
+                           failedGraphPreservesImages=True, recovery=True)
+
+    def test_core_and_cpm_package_inputs_use_the_direct_host_route(self):
+        log = self.build("core", "core")
+        self.assertEqual(log.count("] TEST tests/+tests/+tests-nncgen/"), 46)
+        self.assertIn("TEST-NATIVE-EXECUTION", log)
+        self.build("bootstrap-candidates", "bootstrap-candidates")
+        self.build("cpm-package-inputs", "cpm-package-inputs")
+        stages = {}
+        for name in CPM_STAGES:
+            relative = "bin/" + name
+            self.assertGreater((self.source / relative).stat().st_size, 0, relative)
+            self.inspect_static_host(relative)
+            stages[relative] = digest(self.source / relative)
+        for name in ("cpm", "cpmz"):
+            relative = f".obj/rt/{name}/+cowgolcoo/cowgol.coo"
+            self.assertGreater((self.source / relative).stat().st_size, 0, relative)
+            stages[relative] = digest(self.source / relative)
+        self.assertFalse((self.source / "bin/zmac").exists())
+        self.record.update(passed=True, hostFixtureExecutions=46,
+                           bootstrapCandidatesBuilt=True, cpmPackageInputsSha256=stages,
+                           inspectedStaticCompilerStages=7)
+
+
+if __name__ == "__main__":
+    unittest.main()

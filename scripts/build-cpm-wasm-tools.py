@@ -63,7 +63,8 @@ def arguments(argv=None):
     parser.add_argument("--emxx", default=os.environ.get("EMXX"),
                         help="Emscripten C++ linker (default: em++ beside emcc)")
     parser.add_argument("--emscripten-root", type=Path)
-    parser.add_argument("--make", default=os.environ.get("MAKE", "make"))
+    parser.add_argument("--make", default=os.environ.get("MAKE"),
+                        help="explicit legacy Make driver; default uses Python/Ninja")
     parser.add_argument("--jobs", type=int, default=2)
     parser.add_argument("--memory-size", type=lambda v: int(v, 0), default=64 * 1024 * 1024)
     parser.add_argument("--stack-size", type=lambda v: int(v, 0), default=1024 * 1024)
@@ -74,7 +75,7 @@ def arguments(argv=None):
     if args.output_dir is None:
         args.output_dir = ROOT / ("dist/cpm-wasm-reference" if args.include_zmac_reference else "dist/cpm-wasm-tools")
     for name in ("emcc", "make"):
-        if not shlex.split(getattr(args, name)):
+        if getattr(args, name) is not None and not shlex.split(getattr(args, name)):
             parser.error(f"--{name} must name a command")
     if args.emxx is not None and not shlex.split(args.emxx):
         parser.error("--emxx must name a command")
@@ -175,13 +176,16 @@ def main(argv=None):
             if any(CGEN.same_path(destination, sdk / name) for name in RUNTIME_LICENSES.values()):
                 raise ValueError(f"artifact output aliases a runtime license source: {destination}")
         initial = [record(path, path.relative_to(ROOT).as_posix()) for path in sources]
-        revision = run(["git", "rev-parse", "HEAD"]).strip()
-        dirty = bool(run(["git", "status", "--porcelain", "--untracked-files=all"]).strip())
+        source_state = COMPONENTS.REPOSITORY.snapshot(ROOT)
+        revision, dirty = source_state["commit"], source_state["dirty"]
         emcc = shlex.split(args.emcc)
         emxx = shlex.split(args.emxx) if args.emxx else [str(sdk / "em++")]
         version = run(emcc + ["--version"]).splitlines()[0]
-        output.parent.mkdir(parents=True, exist_ok=True)
-        with tempfile.TemporaryDirectory(prefix="cowgol-cpm-compiler-", dir=output.parent) as temporary:
+        # Keep intermediates out of the source status check. Publication stages
+        # its own same-filesystem copies beside the final destinations.
+        work_root = ROOT / ".obj"
+        work_root.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix="cowgol-cpm-compiler-", dir=work_root) as temporary:
             work = Path(temporary)
             source = work / "source"
             for path in sources:
@@ -193,7 +197,11 @@ def main(argv=None):
             copied = [record(source / item["path"], item["path"]) for item in initial]
             if copied != initial:
                 raise ValueError("source changed while taking the compiler input snapshot")
-            run(shlex.split(args.make) + [f"NINJAFLAGS=-j{args.jobs}",
+            # Resolve the original-source frontend inside the copied snapshot,
+            # so compilation cannot read the live checkout behind the snapshot.
+            build_command = (shlex.split(args.make) if args.make is not None else
+                             [sys.executable, str(source / "scripts/build-native.py")])
+            run(build_command + [f"NINJAFLAGS=-j{args.jobs}",
                 f"COWGOL_INCLUDE_ZMAC_REFERENCE={int(args.include_zmac_reference)}",
                 "cpm-package-inputs"], cwd=source, verbose=args.verbose)
             inputs = work / "inputs"
@@ -228,10 +236,12 @@ def main(argv=None):
                 command.append("--verbose")
             run(command, cwd=inputs, verbose=args.verbose)
             archive_inputs(inputs, payload / "sources.tar.gz")
-            changed = (revision != run(["git", "rev-parse", "HEAD"]).strip()
+            final_state = COMPONENTS.REPOSITORY.snapshot(ROOT)
+            changed = (revision != final_state["commit"]
+                       or COMPONENTS.source_names(ROOT, variant) != [item["path"] for item in initial]
                        or initial != [record(path, path.relative_to(ROOT).as_posix()) for path in sources])
             manifest = {**config, "target": "cowgol-cpm-wasm-tools", "targets": ["cpmz80", "cpm8080"],
-                        "sourceDirty": dirty or changed, "sourceChangedDuringBuild": changed,
+                        "sourceDirty": dirty or final_state["dirty"] or changed, "sourceChangedDuringBuild": changed,
                         "sourceInputs": initial, "generatedInputs": generated_inputs,
                         "files": [record(payload / name, name) for name in files if name != "manifest.json"]}
             manifest["componentManifest"] = COMPONENTS.inventory(

@@ -20,6 +20,9 @@ CATALOG = ROOT / "doc/brickwright-targets.json"
 SPEC = importlib.util.spec_from_file_location("cowgol_compile", ROOT / "scripts/compile.py")
 CGEN = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(CGEN)
+METADATA_SPEC = importlib.util.spec_from_file_location("cowgol_repository_metadata", ROOT / "scripts/repository_metadata.py")
+REPOSITORY = importlib.util.module_from_spec(METADATA_SPEC)
+METADATA_SPEC.loader.exec_module(REPOSITORY)
 
 
 def targets():
@@ -96,11 +99,11 @@ def build(entry, output_root):
             if name not in entry["files"] or Path(name).name != name:
                 raise ValueError("copy destination is not a declared artifact")
             (work / name).write_bytes((ROOT / original).read_bytes())
-        revision = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True)
+        source_state = REPOSITORY.snapshot(ROOT)
         metadata = {
             "schemaVersion": 1, "target": entry["id"], "buildPath": entry["buildPath"],
             "source": entry["source"], "profile": entry["profile"],
-            "sourceCommit": revision.stdout.strip() if revision.returncode == 0 else None,
+            "sourceCommit": source_state["commit"], "sourceDirty": source_state["dirty"],
             "files": [],
         }
         for name in entry["files"]:

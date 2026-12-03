@@ -76,7 +76,7 @@ def testsuite(self, name, toolchain: Target = None):
         replaces=self,
         ins=tests,
         outs=["=stamp"],
-        commands=["touch $[outs]"],
+        commands=["$(TOUCH) $[outs]"],
         label="TESTSUITE",
     )
 
@@ -90,6 +90,7 @@ native_execution = simplerule(
         "build/ab.py",
         "build/ab.ninja",
         "build/_sandbox.py",
+        "scripts/build-host-tools.py",
         "build/c.py",
         "build/toolchain.py",
         "build/utils.py",
@@ -99,7 +100,7 @@ native_execution = simplerule(
         "native_targets.py",
     ],
     outs=["=stamp"],
-    commands=["$(PYTHON) $[ins[0]] -v", "touch $[outs]"],
+    commands=["$(PYTHON) $[ins[0]] -v", "$(TOUCH) $[outs]"],
     label="TEST-NATIVE-EXECUTION",
 )
 

@@ -251,7 +251,7 @@ def main(argv=None):
     parser.add_argument("-o", "--output", type=Path, required=True)
     parser.add_argument("--emit", choices=("firmware", "project", "c"), default="firmware")
     parser.add_argument("--build-dir", type=Path, default=ROOT / ".obj/brickwright")
-    parser.add_argument("--bootstrap-cc", default=os.environ.get("HOSTCC", "cc"))
+    parser.add_argument("--bootstrap-cc", default=os.environ.get("HOSTCC", CGEN.default_host_cc()))
     parser.add_argument("--pio", default=os.environ.get("PIO"), help="PlatformIO command; default: current Python -m platformio")
     parser.add_argument("--ram-size", type=lambda x: int(x, 0), help="bounded allocation arena; default is board-specific")
     parser.add_argument("-I", "--include", type=Path, action="append", default=[])

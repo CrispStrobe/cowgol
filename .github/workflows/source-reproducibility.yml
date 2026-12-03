@@ -51,6 +51,15 @@ concurrency:
 permissions:
   contents: read
 
+# Explicit compatibility/reference cohorts retain their established providers.
+# The separate permissive-native workflow qualifies the normal direct driver.
+env:
+  CC: cc
+  HOSTCC: cc
+  CXX: c++
+  HOSTCXX: c++
+  MAKE: make
+
 jobs:
   build:
     name: Two original-source builds / ${{ matrix.os }}
@@ -62,6 +71,7 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+      - uses: ./.github/actions/build-metadata
       - uses: actions/checkout@v4
         with:
           repository: emscripten-core/emsdk
@@ -156,6 +166,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      - uses: ./.github/actions/build-metadata
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

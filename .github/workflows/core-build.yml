@@ -49,12 +49,22 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
+# Explicit compatibility/reference cohorts retain their established providers.
+# The separate permissive-native workflow qualifies the normal direct driver.
+env:
+  CC: cc
+  HOSTCC: cc
+  CXX: c++
+  HOSTCXX: c++
+  MAKE: make
+
 jobs:
   isolated-core:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+      - uses: ./.github/actions/build-metadata
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -84,6 +94,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - uses: ./.github/actions/build-metadata
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

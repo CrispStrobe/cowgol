@@ -1,6 +1,7 @@
 .obj
 bin
 .ninja_log
+.ninja_lock
 .vscode
 compile_commands.json
 __pycache__/
@@ -8,3 +9,4 @@ __pycache__/
 /dist/brickwright/
 /dist/cpmemu-wasm/
 /dist/cpm-wasm-tools/
+/dist/cpm-wasm-reference/

@@ -16,6 +16,15 @@ concurrency:
   group: rp2040-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+# Explicit compatibility/reference cohorts retain their established providers.
+# The separate permissive-native workflow qualifies the normal direct driver.
+env:
+  CC: cc
+  HOSTCC: cc
+  CXX: c++
+  HOSTCXX: c++
+  MAKE: make
+
 jobs:
   rp2040-sram:
     if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:compiler')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:compiler')) }}
@@ -23,6 +32,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - uses: ./.github/actions/build-metadata
       - uses: actions/checkout@v4
         with:
           repository: CrispStrobe/bw-board

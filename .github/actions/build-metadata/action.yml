@@ -1,0 +1,17 @@
+name: Install pinned source metadata provider
+description: Install the declared Apache-option Dulwich provider in an isolated directory.
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        python -m pip install --disable-pip-version-check --target "$RUNNER_TEMP/cowgol-build-metadata" -r requirements-build.txt
+        python - <<'PY'
+        import os
+        from pathlib import Path
+        prefix = str(Path(os.environ['RUNNER_TEMP']) / 'cowgol-build-metadata')
+        previous = os.environ.get('PYTHONPATH')
+        value = prefix + (os.pathsep + previous if previous else '')
+        with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as stream:
+            stream.write('PYTHONPATH=' + value + '\n')
+        PY

@@ -47,6 +47,15 @@ concurrency:
 permissions:
   contents: read
 
+# Explicit compatibility/reference cohorts retain their established providers.
+# The separate permissive-native workflow qualifies the normal direct driver.
+env:
+  CC: cc
+  HOSTCC: cc
+  CXX: c++
+  HOSTCXX: c++
+  MAKE: make
+
 jobs:
   fresh-applications:
     name: Fresh application bundles with pinned Emscripten
@@ -54,6 +63,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - uses: ./.github/actions/build-metadata
       - uses: actions/checkout@v4
         with:
           repository: emscripten-core/emsdk
@@ -97,6 +107,7 @@ jobs:
         os: [ubuntu-24.04, windows-latest, macos-15-intel]
     steps:
       - uses: actions/checkout@v4
+      - uses: ./.github/actions/build-metadata
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -122,6 +133,7 @@ jobs:
         browser: [chromium, firefox, webkit]
     steps:
       - uses: actions/checkout@v4
+      - uses: ./.github/actions/build-metadata
       - uses: actions/setup-node@v4
         with:
           node-version: '22'

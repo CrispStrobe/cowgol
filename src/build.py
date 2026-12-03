@@ -33,7 +33,7 @@ def cowlib(
         ins=[toolchain.cowfe, cow] + srcs,
         outs=["=" + self.localname + ".cob"],
         commands=[
-            "chronic $[ins[0]] " + (" ".join(flags)) + " $[ins[1]] $[outs[0]]"
+            "$(CHRONIC) $[ins[0]] " + (" ".join(flags)) + " $[ins[1]] $[outs[0]]"
         ],
         label="COWFE-" + toolchain.localname.upper(),
     )
@@ -42,7 +42,7 @@ def cowlib(
         replaces=self,
         ins=[toolchain.cowbe, cob],
         outs=["=" + self.localname + ".coo"],
-        commands=["chronic $[ins[0]] $[ins[1]] $[outs]"],
+        commands=["$(CHRONIC) $[ins[0]] $[ins[1]] $[outs]"],
         label="COWBE-" + toolchain.localname.upper(),
     )
 
@@ -55,7 +55,7 @@ def cowlink(self, name, deps: Targets = [], toolchain: Target = None):
         name=name + "/cowlink",
         ins=[toolchain.cowlink] + [coos],
         outs=["=" + self.localname + toolchain.asmext],
-        commands=["chronic $[ins[0]] -o $[outs] $[filenamesof(ins[1:])]"],
+        commands=["$(CHRONIC) $[ins[0]] -o $[outs] $[filenamesof(ins[1:])]"],
         label="COWLINK-" + toolchain.localname.upper(),
     )
 
@@ -87,7 +87,7 @@ def cowwrap(self, name, src: Target = None, toolchain: Target = "src+ncgen"):
         ins=[toolchain.cowwrap, src],
         outs=["=cowgol.coo"],
         label="COWWRAP-" + toolchain.localname.upper(),
-        commands=["chronic $[ins[0]] $[ins[1]] $[outs]"],
+        commands=["$(CHRONIC) $[ins[0]] $[ins[1]] $[outs]"],
     )
 
 
@@ -99,7 +99,7 @@ simplerule(
         "src/midcodes.coh.tab",
     ],
     outs=["=midcodesfe.coh"],
-    commands=["lua $[ins[0]] -- $[ins[2]] $[outs[0]] fe"],
+    commands=["$(LUA) $[ins[0]] -- $[ins[2]] $[outs[0]] fe"],
     label="MKMIDCODESFE",
 )
 
@@ -111,7 +111,7 @@ simplerule(
         "src/midcodes.coh.tab",
     ],
     outs=["=midcodesbe.coh"],
-    commands=["lua $[ins[0]] -- $[ins[2]] $[outs[0]] be"],
+    commands=["$(LUA) $[ins[0]] -- $[ins[2]] $[outs[0]] be"],
     label="MKMIDCODESBE",
 )
 
@@ -123,7 +123,7 @@ simplerule(
         "src/midcodes.coh.tab",
     ],
     outs=["=cobout.coh"],
-    commands=["lua $[ins[0]] -- $[ins[2]] $[outs[0]]"],
+    commands=["$(LUA) $[ins[0]] -- $[ins[2]] $[outs[0]]"],
     label="MKCOBOUT",
 )
 
@@ -135,7 +135,7 @@ simplerule(
         "src/midcodes.coh.tab",
     ],
     outs=["=iburgcodes-coh.h"],
-    commands=["lua $[ins[0]] -- $[ins[2]] $[outs[0]]"],
+    commands=["$(LUA) $[ins[0]] -- $[ins[2]] $[outs[0]]"],
     label="MKIBURGCODES",
 )
 
@@ -147,6 +147,6 @@ simplerule(
         "src/midcodes.coh.tab",
     ],
     outs=["=cobin.coh"],
-    commands=["lua $[ins[0]] -- $[ins[2]] $[outs[0]]"],
+    commands=["$(LUA) $[ins[0]] -- $[ins[2]] $[outs[0]]"],
     label="MKCOBIN",
 )

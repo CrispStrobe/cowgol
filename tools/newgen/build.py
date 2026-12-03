@@ -1,12 +1,20 @@
 from build.ab import Rule, Targets, simplerule
 from build.c import cprogram
-from build.yacc import flex
+import os
 from build.gpp import gpp
 from third_party.lemon.build import lemon
 
 lemon(name="parser", src="./parser.y")
 
-flex(name="lexer", src="./lexer.l")
+lexer_provider = os.environ.get("COWGOL_NEWGEN_LEXER", "owned")
+if lexer_provider == "owned":
+    lexer_source = "./lexer.c"
+elif lexer_provider == "flex":
+    from build.yacc import flex
+    flex(name="lexer", src="./lexer.l")
+    lexer_source = ".+lexer"
+else:
+    raise ValueError("COWGOL_NEWGEN_LEXER must be owned or flex")
 
 cprogram(
     name="newgen",
@@ -15,7 +23,7 @@ cprogram(
         "./utils.c",
         "./globals.h",
         ".+parser",
-        ".+lexer",
+        lexer_source,
         "src+iburgcodes",
     ],
     cflags=["-DCOWGOL"],

@@ -21,6 +21,9 @@ import tempfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
+BUILD_SPEC = importlib.util.spec_from_file_location("cowgol_build_support", ROOT / "scripts/compile.py")
+BUILD = importlib.util.module_from_spec(BUILD_SPEC)
+BUILD_SPEC.loader.exec_module(BUILD)
 ASSEMBLER_SPEC = importlib.util.spec_from_file_location("cowgol_assemble_8080", ROOT / "scripts/assemble-8080.py")
 OWNED_ASSEMBLER = importlib.util.module_from_spec(ASSEMBLER_SPEC)
 ASSEMBLER_SPEC.loader.exec_module(OWNED_ASSEMBLER)
@@ -352,7 +355,7 @@ def main(argv=None):
         profile = TARGETS[args.target]
         targets = build_targets(args.target, args.assembler, args.dos_linker)
         if not args.no_build:
-            run([os.environ.get("MAKE") or ("gmake" if shutil.which("gmake") else "make"), *targets], args.verbose, ROOT)
+            run([*BUILD.native_build_command(), *targets], args.verbose, ROOT)
         if args.build_only:
             return 0
         source, output = args.source.resolve(), args.output.resolve()

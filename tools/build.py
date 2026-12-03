@@ -18,7 +18,7 @@ def tocpm(self, name, src: Target = None):
         replaces=self,
         ins=["tools/tocpm.lua", src],
         outs=["=" + self.localname + ".txt"],
-        commands=["lua $[ins[0]] < $[ins[1]] > $[outs]"],
+        commands=["$(LUA) $[ins[0]] < $[ins[1]] > $[outs]"],
         label="TOCPM",
     )
 

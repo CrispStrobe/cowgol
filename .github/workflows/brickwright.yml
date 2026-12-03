@@ -14,6 +14,15 @@ concurrency:
 permissions:
   contents: read
 
+# Explicit compatibility/reference cohorts retain their established providers.
+# The separate permissive-native workflow qualifies the normal direct driver.
+env:
+  CC: cc
+  HOSTCC: cc
+  CXX: c++
+  HOSTCXX: c++
+  MAKE: make
+
 jobs:
   cgen-host:
     if: ${{ github.event.action != 'labeled' }}
@@ -21,6 +30,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      - uses: ./.github/actions/build-metadata
       - name: Compile and execute the Cowgol host bridge tests
         run: |
           python3 -m unittest discover -s tests -p test_brickwright.py -v
@@ -39,6 +49,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - uses: ./.github/actions/build-metadata
       - uses: actions/checkout@v4
         with:
           repository: CrispStrobe/bw-board
@@ -62,6 +73,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - uses: ./.github/actions/build-metadata
       - uses: actions/setup-node@v4
         with:
           node-version: '22'

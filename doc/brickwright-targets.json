@@ -675,12 +675,18 @@
       "files": [
         "hello",
         "hello.c",
-        "COPYING"
+        "COPYING",
+        "COPYING.musl",
+        "COPYING.compiler-rt"
       ],
       "buildPath": "brickwright/cgen-host",
       "artifactDirectory": "dist/brickwright/cgen-host",
       "ciGroup": "host",
-      "ciWorkflow": ".github/workflows/brickwright-targets.yml"
+      "ciWorkflow": ".github/workflows/brickwright-targets.yml",
+      "copyFiles": {
+        "rt/cgen-host/COPYING.musl": "COPYING.musl",
+        "rt/cgen-host/COPYING.compiler-rt": "COPYING.compiler-rt"
+      }
     },
     {
       "id": "cgen-console",
@@ -691,12 +697,18 @@
       "files": [
         "console",
         "console.c",
-        "COPYING"
+        "COPYING",
+        "COPYING.musl",
+        "COPYING.compiler-rt"
       ],
       "buildPath": "brickwright/cgen-console",
       "artifactDirectory": "dist/brickwright/cgen-console",
       "ciGroup": "host",
-      "ciWorkflow": ".github/workflows/brickwright-targets.yml"
+      "ciWorkflow": ".github/workflows/brickwright-targets.yml",
+      "copyFiles": {
+        "rt/cgen-host/COPYING.musl": "COPYING.musl",
+        "rt/cgen-host/COPYING.compiler-rt": "COPYING.compiler-rt"
+      }
     },
     {
       "id": "arduino-uno",
