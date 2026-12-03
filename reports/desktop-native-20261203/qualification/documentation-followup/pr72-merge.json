@@ -1,0 +1,41 @@
+{
+  "observedAt": "2026-12-03 16:56:15 UTC",
+  "pullRequest": 72,
+  "head": "852248485abb1dc00dccbdae85480c3ac66202aa",
+  "requiredLatestJobs": 4,
+  "allRequiredLatestJobsPassed": true,
+  "actualTestedPreview": "b581e8586c72f2eaa09bf9db35513aaa1c6e2bd7",
+  "testedTree": "a4ad63ebfe6a88db30b0e5d0b24436f98be1569b",
+  "previewFirstParent": "6ebaaa292ffb0454f400f927b204b759df913246",
+  "currentBaseUsedForIndependentMerge": "ed7ba7e5b5a5087ea5d204488daf9baaacfeedc2",
+  "mergeResult": {
+    "sha": "009f142671e9c45aab8bb97e9d215f0379c9a0a1",
+    "merged": true,
+    "message": "Pull Request successfully merged"
+  },
+  "postMergeVerification": {
+    "main": "009f142671e9c45aab8bb97e9d215f0379c9a0a1",
+    "tree": "a4ad63ebfe6a88db30b0e5d0b24436f98be1569b",
+    "parents": [
+      "ed7ba7e5b5a5087ea5d204488daf9baaacfeedc2",
+      "852248485abb1dc00dccbdae85480c3ac66202aa"
+    ],
+    "evidenceTreePreserved": true
+  },
+  "defaultBranchFastForward": {
+    "branch": "master",
+    "expectedPrevious": "ed7ba7e5b5a5087ea5d204488daf9baaacfeedc2",
+    "newHead": "009f142671e9c45aab8bb97e9d215f0379c9a0a1",
+    "force": false,
+    "result": {
+      "success": true
+    }
+  },
+  "pullRequestState": {
+    "state": "closed",
+    "merged": true,
+    "mergeCommit": "009f142671e9c45aab8bb97e9d215f0379c9a0a1",
+    "mergedAt": "2026-12-03T16:54:48Z"
+  },
+  "failureHistory": "Original legacy build failed on an HTTP503 package index before compilation. Its queued retry was superseded by ready_for_review and cancelled without executed steps. The latest full legacy build and Cgen jobs passed. Earlier failures and cancellations remain retained, not counted as passes."
+}
