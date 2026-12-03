@@ -37,11 +37,13 @@ four dated 3 December were current work rather than new implementation tasks:
   are preserved as parents of remote checkpoint `5f3403b6`, whose tree was
   compared with the local composition before publication. Their original
   sources, failures and receipts remain unchanged.
-- EM22 #66 at `9ca5c2e8` retains its existing implementation, including
-  interoperability and publication work. A normal main merge is conflict-free,
-  but `rt/em22/file.coh` still accepts short writes and masks flush failures.
-  It needs both repairs, model-specific service controls and a fresh complete
-  qualification before integration. No duplicate EM22 implementation is added.
+- At the initial audit, EM22 #66 at `9ca5c2e8` retained its existing
+  implementation, including interoperability and publication work. It then
+  integrated concurrently into main at `4737f60d`, tree `79d968a2`, while this
+  Cgen PR was being prepared. The continuation preserves that history through
+  a conflict-free normal merge. `rt/em22/file.coh` still accepts short writes
+  and masks flush failures, so both repairs and model-specific failure controls
+  remain an explicit follow-up. No duplicate EM22 implementation is added.
 
 ## Independent execution controls
 

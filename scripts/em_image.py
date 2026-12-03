@@ -1,6 +1,6 @@
-"""Bounded format checks for the two qualified ACK EM destinations.
+"""Bounded format checks for the qualified ACK EM destinations.
 
-The EM44 layout follows ACK ``util/ass/assrl.c:copyout`` and
+The EM44 and EM22 layouts follow ACK ``util/ass/assrl.c:copyout`` and
 ``util/int/read.c:rd_header,rd_gda,rd_proctab``. The Linux format follows
 ``util/amisc/aelflod.c`` and ``plat/linux386/descr`` in CrispStrobe/ack.
 See https://github.com/CrispStrobe/ack/tree/13eee468bcae3f8374efb3413ed8f4cd4b340a1b.
@@ -31,19 +31,28 @@ def _require(condition, message):
 
 
 def _em44(image):
-    # Eight 16-bit fields followed by eight pointer-sized (4-byte) fields.
-    _require(len(image) >= 48, "truncated EM44 header")
+    return _em(image, 4)
+
+
+def _em(image, unit):
+    # Eight 16-bit fields followed by eight pointer-sized fields. EM44 words
+    # and pointers are 4 bytes, EM22 words and pointers 2 bytes.
+    name = "EM%d%d" % (unit, unit)
+    field = "<8I" if unit == 4 else "<8H"
+    header = 16 + 8 * unit
+    _require(len(image) >= header, "truncated %s header" % name)
     magic, flags, unresolved, version, word, pointer, _, _ = struct.unpack_from("<8H", image)
     _require(magic == 0x0EAD and version == 3, "unsupported EM load-image magic or version")
-    _require((word, pointer) == (4, 4), "ACK load image is not the EM44 profile")
+    _require((word, pointer) == (unit, unit), "ACK load image is not the %s profile" % name)
     _require(unresolved == 0, "EM load image contains unresolved references")
-    text, descriptors, procedures, entry, lines, data_size, _, _ = struct.unpack_from("<8I", image, 16)
-    _require(text > 0 and text % 4 == 0, "invalid EM44 text extent")
-    _require(data_size <= 0x7FFFFFFC, "EM data exceeds the full interpreter address model")
+    text, descriptors, procedures, entry, lines, data_size, _, _ = struct.unpack_from(field, image, 16)
+    _require(text > 0 and text % unit == 0, "invalid %s text extent" % name)
+    _require(data_size <= (0x7FFFFFFC if unit == 4 else 0xFFFE),
+             "EM data exceeds the full interpreter address model")
     _require(procedures > 0 and entry < procedures, "invalid EM entry procedure")
-    position = 48 + text
+    position = header + text
     _require(position <= len(image), "truncated EM text")
-    table_bytes = procedures * 8
+    table_bytes = procedures * 2 * unit
     _require(table_bytes <= len(image) - position, "truncated EM procedure table")
     _require(descriptors <= (len(image) - position - table_bytes) // 2,
              "truncated EM data descriptors")
@@ -61,15 +70,15 @@ def _em44(image):
         kind = take(1)[0]
         if kind == 0:
             _require(previous is not None, "EM repetition has no preceding initializer")
-            repeat = int.from_bytes(take(4), "little")
+            repeat = int.from_bytes(take(unit), "little")
             size = previous * repeat
             previous = None  # The interpreter rejects repeating a repetition.
         else:
             count = take(1)[0]
             if kind == 1:  # Zero/uninitialized words have no file payload.
-                size = count * 4
+                size = count * unit
             elif kind in (2, 3, 4, 5):
-                size = count * (1 if kind == 2 else 4)
+                size = count * (1 if kind == 2 else unit)
                 take(size)
             elif kind in (6, 7):
                 _require(count in (1, 2, 4), "unsupported EM integer initializer width")
@@ -89,13 +98,14 @@ def _em44(image):
     _require(initialized == data_size, "EM initializers do not fill the declared data extent")
     _require(position + table_bytes == len(image), "truncated EM procedure table or unexpected trailing bytes")
     for index in range(procedures):
-        locals_size, address = struct.unpack_from("<2I", image, position + index * 8)
+        locals_size, address = struct.unpack_from("<2I" if unit == 4 else "<2H", image,
+                                                  position + index * 2 * unit)
         _require(locals_size <= 0x7FFFFFFF, "EM procedure locals exceed the interpreter size model")
         # An unused empty procedure can start at the text endpoint. The entry
         # procedure must have a file-backed instruction to execute.
         _require(address <= text and (index != entry or address < text),
                  "EM procedure entry is outside text")
-    return {"format": "ack-em44", "fileBytes": len(image), "textBytes": text,
+    return {"format": "ack-" + name.lower(), "fileBytes": len(image), "textBytes": text,
             "dataBytes": data_size, "dataDescriptors": descriptors,
             "procedures": procedures, "entryProcedure": entry}
 
@@ -167,6 +177,15 @@ def _linux386(image):
             "entryAddress": entry, "loadSegments": len(loads), "sections": shcount}
 
 
+def _cpm(image):
+    # ACK's cpm platform writes a raw 8080 program loaded at 0x0100; with the
+    # BDOS above it, it must fit below 0xFE00 and carry no other image header.
+    _require(0 < len(image) <= 0xFE00 - 0x0100, "CP/M program is empty or exceeds the 8080 TPA")
+    _require(image[:2] != b"\xad\x0e" and image[:4] != b"\x7fELF",
+             "CP/M program must be a raw .com image")
+    return {"format": "ack-cpm", "fileBytes": len(image)}
+
+
 def validate_image(path, target):
     """Read and validate a regular staged file, returning format metadata.
 
@@ -174,7 +193,7 @@ def validate_image(path, target):
     File size is bounded before reading; symlink/hardlink aliases and special
     files cannot be published as compiler-produced images.
     """
-    if target not in ("em44", "linux386"):
+    if target not in ("em44", "linux386", "em22", "cpm"):
         raise ImageError("unsupported ACK image target: %r" % target)
     path = Path(path)
     try:
@@ -194,4 +213,5 @@ def validate_image(path, target):
                  and len(image) <= MAX_IMAGE_BYTES, "ACK output changed size during validation")
     except OSError as error:
         raise ImageError("cannot read ACK output: %s" % error) from error
-    return _em44(image) if target == "em44" else _linux386(image)
+    return {"em44": _em44, "linux386": _linux386,
+            "em22": lambda data: _em(data, 2), "cpm": _cpm}[target](image)

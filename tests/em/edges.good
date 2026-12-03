@@ -8,10 +8,11 @@ i32 -min: yes
 i8 min/-1: yes
 i8 min%-1: yes
 i16 min/-1: yes
+i16 min%-1: yes
 create: yes
 close written: yes
 reopen: yes
-length: yes
+length: 11
 first byte: yes
 seek byte: yes
 missing file: yes

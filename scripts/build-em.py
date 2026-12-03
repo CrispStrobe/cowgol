@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
-"""Compile Cowgol to ACK EM44 and build it with ACK.
+"""Compile Cowgol to ACK EM (EM44 or EM22) and build it with ACK.
 
-Pipeline (doc/ack-em-backend.md):
+Pipeline (doc/ack-em-backend.md, doc/ack-em22-backend.md), for model em44
+(stages cowfe-for-em, ...) or em22 (stages cowfe-for-em22, ...):
 
-  cowfe-for-em -> cowbe-for-em -> cowlink-for-em   Cowgol source to readable EM (.e)
-  ACK external-EM ingress (model em44, runtime c)  .e to an EM44 load image for
-                                                  ACK's interpreter, or to linux386
+  cowfe -> cowbe -> cowlink                        Cowgol source to readable EM (.e)
+  ACK external-EM ingress (runtime c)              .e to an EM load image for ACK's
+                                                  interpreter, or to a native target
+                                                  (em44: linux386; em22: cpm)
 
 The Cowgol stages are the host (ncgen) compilers built by
 ``scripts/build-native.py`` (goals bin/cowfe-for-em-with-ncgen, ...). ACK is an
 explicit external dependency: pass ``--ack`` (bin/ack of an ACK staging tree
-with the em44 and linux386 platforms).
+with the platforms of the selected model).
 """
 
 import argparse
@@ -26,6 +28,11 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 RUNTIME = ROOT / "rt/em"
 TARGETS = ("em44", "linux386")
+# model -> Cowgol architecture, runtime, module header, ACK targets
+MODELS = {
+    "em44": ("em", RUNTIME, b" mes 2,4,4\n", TARGETS),
+    "em22": ("em22", ROOT / "rt/em22", b" mes 2,2,2\n", ("em22", "cpm")),
+}
 ACK_INPUT_SUFFIXES = (".c", ".e", ".k", ".m", ".o", ".a")
 MAX_DIAGNOSTIC_BYTES = 64 * 1024
 MAX_MODULE_BYTES = 64 * 1024 * 1024
@@ -79,11 +86,20 @@ def input_file(path):
     return path
 
 
-def protected_files(bindir):
+def model_of(target):
+    for model, (_, _, _, targets) in MODELS.items():
+        if target in targets:
+            return model
+    raise BuildError("target %r is not qualified (%s)" %
+                     (target, ", ".join(t for spec in MODELS.values() for t in spec[3])))
+
+
+def protected_files(bindir, model="em44"):
     """Explicit compiler/runtime inputs that publication must never replace."""
+    arch, runtime = MODELS[model][:2]
     stages = [tool(bindir, name) for name in
-              ("cowfe-for-em", "cowbe-for-em", "cowlink-for-em", "cowwrap")]
-    return stages + [Path(__file__).resolve(), ROOT / "scripts/em_image.py"] + list(RUNTIME.glob("*"))
+              ("cowfe-for-" + arch, "cowbe-for-" + arch, "cowlink-for-" + arch, "cowwrap")]
+    return stages + [Path(__file__).resolve(), ROOT / "scripts/em_image.py"] + list(runtime.glob("*"))
 
 
 def check_destination(output, inputs):
@@ -157,26 +173,26 @@ def publish(outputs, inputs):
             raise
 
 
-def validate_module(path):
+def validate_module(path, model="em44"):
+    header = MODELS[model][2]
     if (path.is_symlink() or not path.is_file() or
-            path.stat().st_nlink != 1 or not 11 <= path.stat().st_size <= MAX_MODULE_BYTES):
-        raise BuildError("cowlink did not produce a bounded regular EM44 module")
+            path.stat().st_nlink != 1 or not len(header) <= path.stat().st_size <= MAX_MODULE_BYTES):
+        raise BuildError("cowlink did not produce a bounded regular %s module" % model.upper())
     with path.open("rb") as stream:
-        if stream.read(10) != b" mes 2,4,4":
-            raise BuildError("cowlink did not produce an EM44 module")
-        if stream.read(1) != b"\n":
-            raise BuildError("cowlink did not produce an EM44 module")
+        if stream.read(len(header)) != header:
+            raise BuildError("cowlink did not produce an %s module" % model.upper())
 
 
-def compile_em(source, output, bindir, includes=(), work=None, dependencies=None):
+def compile_em(source, output, bindir, includes=(), work=None, dependencies=None, model="em44"):
     """Compile one Cowgol program (plus the EM runtime) to readable EM."""
+    arch, runtime = MODELS[model][:2]
     source = input_file(source)
-    inputs = [source] + protected_files(bindir)
+    inputs = [source] + protected_files(bindir, model)
     output = check_destination(output, inputs)
     with tempfile.TemporaryDirectory(dir=work) as scratch:
         scratch = Path(scratch)
         module = scratch / "program.e"
-        dirs = [source.parent, ROOT / "rt", RUNTIME] + [Path(d).resolve() for d in includes]
+        dirs = [source.parent, ROOT / "rt", runtime] + [Path(d).resolve() for d in includes]
         flags = ["-I%s/" % d for d in dict.fromkeys(dirs)]
         cob, coo, rtcoo = scratch / "main.cob", scratch / "main.coo", scratch / "cowgol.coo"
         opened = []
@@ -198,15 +214,15 @@ def compile_em(source, output, bindir, includes=(), work=None, dependencies=None
             if source not in opened:
                 raise BuildError("Cowgol frontend did not report its opened source files")
 
-        run([tool(bindir, "cowfe-for-em")] + flags + [source, cob], stdout_observer=observe_inputs)
+        run([tool(bindir, "cowfe-for-" + arch)] + flags + [source, cob], stdout_observer=observe_inputs)
         inputs.extend(opened)
         check_destination(output, inputs)
         if dependencies is not None:
             dependencies.extend(opened)
-        run([tool(bindir, "cowbe-for-em"), cob, coo])
-        run([tool(bindir, "cowwrap"), RUNTIME / "cowgol.cos", rtcoo])
-        run([tool(bindir, "cowlink-for-em"), "-o", module, coo, rtcoo])
-        validate_module(module)
+        run([tool(bindir, "cowbe-for-" + arch), cob, coo])
+        run([tool(bindir, "cowwrap"), runtime / "cowgol.cos", rtcoo])
+        run([tool(bindir, "cowlink-for-" + arch), "-o", module, coo, rtcoo])
+        validate_module(module, model)
         publish([(module, output, 0o644)], inputs)
     return output
 
@@ -224,8 +240,7 @@ def ack_build(ack, module, output, target="em44", optimize=False, extra=(), depe
     ``extra`` names further ACK inputs (for example ANSI C modules) linked into
     the same program; calls between them need explicit C-convention wrappers.
     """
-    if target not in TARGETS:
-        raise BuildError("target %r is not qualified (%s)" % (target, ", ".join(TARGETS)))
+    model_of(target)  # the image check below enforces the model's word size
     ack = input_file(ack)
     module, *extra = [input_file(path) for path in [module, *extra]]
     for source in [module, *extra]:
@@ -300,7 +315,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--bindir", type=Path, default=ROOT / "bin", help="Cowgol host compiler stages")
     parser.add_argument("--ack", type=Path, help="ACK driver; omit to stop at readable EM")
-    parser.add_argument("--target", choices=TARGETS, default="em44")
+    parser.add_argument("--model", choices=sorted(MODELS), default="em44")
+    parser.add_argument("--target", help="ACK destination (default: the model itself)")
     parser.add_argument("-O", dest="optimize", action="store_true")
     parser.add_argument("-I", dest="includes", action="append", default=[])
     parser.add_argument("--link", type=Path, action="append", default=[],
@@ -310,9 +326,12 @@ def main(argv=None):
     parser.add_argument("source", type=Path)
     args = parser.parse_args(argv)
     try:
+        target = args.target or args.model
+        if target not in MODELS[args.model][3]:
+            raise BuildError("target %r is not qualified for %s" % (target, args.model))
         if not args.ack and (args.link or args.emit_em):
             raise BuildError("--link and --emit-em require --ack")
-        inputs = [input_file(args.source)] + [input_file(path) for path in args.link] + protected_files(args.bindir)
+        inputs = [input_file(args.source)] + [input_file(path) for path in args.link] + protected_files(args.bindir, args.model)
         if args.ack:
             inputs.append(input_file(args.ack))
             inputs.append(ack_environment(inputs[-1])[1])
@@ -320,19 +339,20 @@ def main(argv=None):
         for index, output in enumerate(outputs):
             check_destination(output, inputs + outputs[:index] + outputs[index + 1:])
         if not args.ack:
-            compile_em(args.source, args.output, args.bindir, args.includes)
+            compile_em(args.source, args.output, args.bindir, args.includes, model=args.model)
             return 0
         with tempfile.TemporaryDirectory() as scratch:
             module = Path(scratch) / "program.e"
-            compile_em(args.source, module, args.bindir, args.includes, dependencies=inputs)
+            compile_em(args.source, module, args.bindir, args.includes, dependencies=inputs,
+                       model=args.model)
             for index, output in enumerate(outputs):
                 check_destination(output, inputs + outputs[:index] + outputs[index + 1:])
             image = Path(scratch) / "image"
-            ack_build(args.ack, module, image, args.target, args.optimize, args.link, dependencies=inputs)
+            ack_build(args.ack, module, image, target, args.optimize, args.link, dependencies=inputs)
             pending = []
             if args.emit_em:
                 pending.append((module, args.emit_em, 0o644))
-            pending.append((image, args.output, 0o755 if args.target == "linux386" else 0o644))
+            pending.append((image, args.output, 0o755 if target == "linux386" else 0o644))
             publish(pending, inputs)
     except (BuildError, OSError, subprocess.SubprocessError) as error:
         print("build-em: %s" % error, file=sys.stderr)

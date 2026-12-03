@@ -7,8 +7,10 @@ The continuation reconciles all 146 starting remote heads. Desktop/EM roadmap
 `0d6d861b` after all three actual jobs passed with exact tree `15ed63ab`;
 main/master were fast-forward aligned. The saved Cgen failure observation and
 completed EM hosted audit are retained as parents of checkpoint `5f3403b6`.
-EM22 [#66](https://github.com/CrispStrobe/cowgol/pull/66) remains separate:
-its new file runtime still needs the two #65 repairs and fresh qualification.
+EM22 [#66](https://github.com/CrispStrobe/cowgol/pull/66) integrated concurrently
+at `4737f60d` and is preserved through a normal merge. Its new file runtime
+still needs the two #65 repairs and model-specific failure qualification;
+this Cgen change does not replace that follow-up.
 
 Implementation checkpoint `c0f6bffd` repairs `rt/cgen/file.coh`: a successful
 descriptor close now reports a retained buffered-write failure, while a real

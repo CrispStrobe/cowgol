@@ -31,6 +31,17 @@ def em_image():
         "00000000 00000000 00000000 04000000"))
 
 
+def em22_image():
+    # EM22: 2-byte header fields after the first eight. 2-byte text, two
+    # initialized words and two procedures; procedure 0 enters at byte 0,
+    # the unused empty procedure 1 is at the text endpoint.
+    return bytearray(bytes.fromhex(
+        "ad0e 0000 0000 0300 0200 0200 0000 0000 "
+        "0200 0100 0200 0000 0000 0400 0000 0000 "
+        "0102 0302 2211 4433 "
+        "0000 0000 0000 0200"))
+
+
 def elf_image(sections=False):
     # One ACK-style RWX load starting at file offset 0. Code at 0x54 exits
     # with status 37 on i386; the extra 16 memory bytes represent BSS.
@@ -217,7 +228,38 @@ class ImageTests(unittest.TestCase):
 
     def test_unknown_profile_is_rejected(self):
         with self.assertRaisesRegex(IMAGE.ImageError, "unsupported"):
+            IMAGE.validate_image(self.output, "em24")
+
+    def test_em22_specimen_is_accepted_and_profiles_are_not_interchangeable(self):
+        self.output.write_bytes(em22_image())
+        self.assertEqual(IMAGE.validate_image(self.output, "em22")["format"], "ack-em22")
+        with self.assertRaisesRegex(IMAGE.ImageError, "EM44 profile"):
+            IMAGE.validate_image(self.output, "em44")
+        self.output.write_bytes(em_image())
+        with self.assertRaisesRegex(IMAGE.ImageError, "EM22 profile"):
             IMAGE.validate_image(self.output, "em22")
+
+    def test_em22_corruptions_are_rejected(self):
+        cases = {
+            "truncated procedure table": lambda image: image[:-1],
+            "trailing byte": lambda image: image + b"\0",
+            "data extent": lambda image: image[:26] + b"\x06\x00" + image[28:],
+            "entry outside text": lambda image: image[:-2] + b"\x03\x00",
+        }
+        for name, corrupt in cases.items():
+            with self.subTest(name=name):
+                self.output.write_bytes(bytes(corrupt(em22_image())))
+                with self.assertRaises(IMAGE.ImageError):
+                    IMAGE.validate_image(self.output, "em22")
+
+    def test_cpm_program_bounds(self):
+        self.output.write_bytes(b"\xc3\x00\x01" + bytes(100))
+        self.assertEqual(IMAGE.validate_image(self.output, "cpm")["format"], "ack-cpm")
+        for image in (b"", bytes(0xFE00 - 0x0100 + 1), bytes(em22_image()), elf_image()):
+            with self.subTest(size=len(image)):
+                self.output.write_bytes(bytes(image))
+                with self.assertRaises(IMAGE.ImageError):
+                    IMAGE.validate_image(self.output, "cpm")
 
 
 if __name__ == "__main__":
