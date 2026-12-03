@@ -1,0 +1,208 @@
+{
+  "packages": [
+    {
+      "file": "binutils-i686-linux-gnu_2.44-3_amd64.deb",
+      "fields": [
+        "Package: binutils-i686-linux-gnu",
+        "Version: 2.44-3",
+        "Architecture: amd64"
+      ],
+      "bytes": 1633968,
+      "sha256": "1ab92ebd1f19f17841fc509c75a19b9e4ba19ff6a9b23d71d502bf1ac273bff3"
+    },
+    {
+      "file": "bison_2%3a3.8.2+dfsg-1+b2_amd64.deb",
+      "fields": [
+        "Package: bison",
+        "Version: 2:3.8.2+dfsg-1+b2",
+        "Architecture: amd64"
+      ],
+      "bytes": 1169636,
+      "sha256": "ce6eb1f7aad18850e32d223a68f54bcbe756d74f138c8ec5460ad9d220f4d335"
+    },
+    {
+      "file": "clang-19_1%3a19.1.7-3+b1_amd64.deb",
+      "fields": [
+        "Package: clang-19",
+        "Version: 1:19.1.7-3+b1",
+        "Architecture: amd64"
+      ],
+      "bytes": 116584,
+      "sha256": "bbb74458d782b7792b61b0eed92746df5e6d033778c045cf8c2b3835b7c4efc4"
+    },
+    {
+      "file": "flex_2.6.4-8.2+b4_amd64.deb",
+      "fields": [
+        "Package: flex",
+        "Version: 2.6.4-8.2+b4",
+        "Architecture: amd64"
+      ],
+      "bytes": 423136,
+      "sha256": "75f963765232c356d0a2fb70e780dfa9de2425aca036ec60eefb7fc98a2c905b"
+    },
+    {
+      "file": "gpp_2.28-2_amd64.deb",
+      "fields": [
+        "Package: gpp",
+        "Version: 2.28-2",
+        "Architecture: amd64"
+      ],
+      "bytes": 87644,
+      "sha256": "31a60e27e020d727109649df762feccd88b70640df777a4bb77d0d5ff24093ae"
+    },
+    {
+      "file": "libclang-common-19-dev_1%3a19.1.7-3+b1_amd64.deb",
+      "fields": [
+        "Package: libclang-common-19-dev",
+        "Version: 1:19.1.7-3+b1",
+        "Architecture: amd64"
+      ],
+      "bytes": 739932,
+      "sha256": "4018e40e2d4144fe38c45822e68cca63c1bf6c7872c3073ebb262ad4b2f9b8bc"
+    },
+    {
+      "file": "libclang-cpp19_1%3a19.1.7-3+b1_amd64.deb",
+      "fields": [
+        "Package: libclang-cpp19",
+        "Version: 1:19.1.7-3+b1",
+        "Architecture: amd64"
+      ],
+      "bytes": 13191148,
+      "sha256": "a7d2b6df51050834f6ea5c0d5e34869c2298b0bcdaa91eff17ba3db2cd545c47"
+    },
+    {
+      "file": "libclang-rt-19-dev_1%3a19.1.7-3+b1_amd64.deb",
+      "fields": [
+        "Package: libclang-rt-19-dev",
+        "Version: 1:19.1.7-3+b1",
+        "Architecture: amd64"
+      ],
+      "bytes": 3690176,
+      "sha256": "0c03a0a8fa37228e2de6c36d02ff0806643885c515a8137d1bcd22e248497cd6"
+    },
+    {
+      "file": "libfl2_2.6.4-8.2+b4_amd64.deb",
+      "fields": [
+        "Package: libfl2",
+        "Version: 2.6.4-8.2+b4",
+        "Architecture: amd64"
+      ],
+      "bytes": 84304,
+      "sha256": "4c6946a46df35fbf044a376f398499205d160d814806e9bec6cc7cc7cb554e77"
+    },
+    {
+      "file": "lld-19_1%3a19.1.7-3+b1_amd64.deb",
+      "fields": [
+        "Package: lld-19",
+        "Version: 1:19.1.7-3+b1",
+        "Architecture: amd64"
+      ],
+      "bytes": 1374952,
+      "sha256": "756a805e8811d527dd2b5417f016c9342b8631fa9c1ddcd56265c13ae33bf3a4"
+    },
+    {
+      "file": "llvm-19-runtime_1%3a19.1.7-3+b1_amd64.deb",
+      "fields": [
+        "Package: llvm-19-runtime",
+        "Version: 1:19.1.7-3+b1",
+        "Architecture: amd64"
+      ],
+      "bytes": 550636,
+      "sha256": "84a9dfc277f0914cb84e6cb3d139d3eb3dfe19f06670bbdea4241e8e3d921a4e"
+    },
+    {
+      "file": "llvm-19-tools_1%3a19.1.7-3+b1_amd64.deb",
+      "fields": [
+        "Package: llvm-19-tools",
+        "Version: 1:19.1.7-3+b1",
+        "Architecture: amd64"
+      ],
+      "bytes": 510936,
+      "sha256": "452a16286ed957c41be096624affd751ccb359de8aa80cfbb2472f6cbd16e688"
+    },
+    {
+      "file": "llvm-19_1%3a19.1.7-3+b1_amd64.deb",
+      "fields": [
+        "Package: llvm-19",
+        "Version: 1:19.1.7-3+b1",
+        "Architecture: amd64"
+      ],
+      "bytes": 16385748,
+      "sha256": "0b1b7263f4f45e261099240fdbf00fc14b42b88410fd829e041bf83ea45866cb"
+    },
+    {
+      "file": "lua5.4_5.4.7-1+b2_amd64.deb",
+      "fields": [
+        "Package: lua5.4",
+        "Version: 5.4.7-1+b2",
+        "Architecture: amd64"
+      ],
+      "bytes": 130752,
+      "sha256": "da5947f8274bdcd0dd6d1aaf6d780bc7537827455d456d07dc9c14daf702f1df"
+    },
+    {
+      "file": "moreutils_0.69-1_amd64.deb",
+      "fields": [
+        "Package: moreutils",
+        "Version: 0.69-1",
+        "Architecture: amd64"
+      ],
+      "bytes": 62808,
+      "sha256": "a621f7f967a307176b4882534c4aebaaff503a37eddfff7dd0ef188a8b0945ed"
+    },
+    {
+      "file": "musl-dev_1.2.5-3.1~deb13u1_amd64.deb",
+      "fields": [
+        "Package: musl-dev",
+        "Version: 1.2.5-3.1~deb13u1",
+        "Architecture: amd64"
+      ],
+      "bytes": 615788,
+      "sha256": "a3f7d47e452129bb65aae201d6c115abf4d5d3efb136b38b7c6b4fa03ec065e9"
+    },
+    {
+      "file": "musl_1.2.5-3.1~deb13u1_amd64.deb",
+      "fields": [
+        "Package: musl",
+        "Version: 1.2.5-3.1~deb13u1",
+        "Architecture: amd64"
+      ],
+      "bytes": 428012,
+      "sha256": "fd4231e1c189c0ebe01182747f83817593fefa7f6b690c484410646288b60058"
+    },
+    {
+      "file": "nasm_2.16.03-1_amd64.deb",
+      "fields": [
+        "Package: nasm",
+        "Version: 2.16.03-1",
+        "Architecture: amd64"
+      ],
+      "bytes": 418028,
+      "sha256": "e5096e91356d643f54d46f3ede1d8d44e45c81a3995fb057c28ec51e3791818f"
+    },
+    {
+      "file": "ninja-build_1.12.1-1_amd64.deb",
+      "fields": [
+        "Package: ninja-build",
+        "Version: 1.12.1-1",
+        "Architecture: amd64"
+      ],
+      "bytes": 142132,
+      "sha256": "bc172ce9270bd6fcd6d5335a83ff9d3c7ba0d13ec624cfdfa1b5aa06901dc453"
+    },
+    {
+      "file": "qemu-user_1%3a10.0.13+ds-0+deb13u1_amd64.deb",
+      "fields": [
+        "Package: qemu-user",
+        "Version: 1:10.0.13+ds-0+deb13u1",
+        "Architecture: amd64"
+      ],
+      "bytes": 71089852,
+      "sha256": "ca6ede739327a20ae5a3498230c8a3a9a072c586e131bc6bcc1201eb1725e336"
+    }
+  ],
+  "installation": "User-local extraction; unmodified Debian package contents, with declared PATH/LD_LIBRARY_PATH and musl prefix. Packages are qualification infrastructure, not shipped Cowgol payload.",
+  "host": "Linux x86_64/glibc2.41",
+  "normalGeneratedHostRuntime": "static musl1.2.5/LLVMcompiler-rt19",
+  "hostToolRuntimeClosureComplete": false
+}

@@ -10,7 +10,7 @@ routine gates. Historical experiments and saved previews remain preserved.
 [PR #57](https://github.com/CrispStrobe/cowgol/pull/57) supplies the bounded
 native L05-TH prerequisite: checked LLVM assembly/linking for `lxthumb2`,
 with explicit GNU reference selection. Checkpoints `50507094`, `6ed38fef`
-and final `df6ae4a6` are saved remotely. The final tree `3d845e91` preserves
+and repaired `df6ae4a6` are saved remotely. Its tree `3d845e91` preserves
 the A32 entry, Thumb-2 Linux syscall runtime and normal eight-target aggregate.
 Independent review reproduced a larger-page layout regression before the
 64 KiB correction; its original counterexample and failing regression remain
@@ -23,7 +23,10 @@ All 98 images pass independent 4/16/64 KiB mapping checks, and all 1,400
 copied source-file bindings match the frozen Git tree. Actual execution is
 QEMU on a 4 KiB host; larger-page kernel execution is not claimed.
 
-Current-head hosted jobs, final review and the prospective merge tree remain
+Reconciliation `1c65ff54` incorporates PR #56's reviewed i386 evidence;
+its source-equality receipt confirms that only PLAN, the roadmap and prior
+i386 reports changed. The final code review records no outstanding concrete
+defect. Current-head hosted jobs and the prospective merge tree remain
 integration gates. The separate evidence branch preserves exact sources,
 raw receipts and earlier results without moving the implementation producer.
 Full L05-TH browser packaging, installed host-tool runtime closure and D03
@@ -40,12 +43,28 @@ Cowgol backend/runtime preserves Linux i386 syscalls; an explicit GNU provider
 remains available. The [image contract](doc/lx386-llvm.md) defines static ELF32
 validation, staged publication and selected-provider cache identity.
 
-Implementation and qualification are in progress on
-`work/lx386-llvm-20261203`. The [continuation report](reports/lx386-llvm-20261203/README.md)
-owns exact source identities and observed gates. This is a native prerequisite
-for L05-386; full browser packaging, installed host-tool runtime closure,
-other target providers and D03 SDK attribution remain open. The normal
-aggregate remains eight targets and package-wide policy satisfaction is false.
+Repaired candidate `a370917e`, tree `c824d0de`, is integrated through
+[PR #55](https://github.com/CrispStrobe/cowgol/pull/55) at `6c50cbb7`, with exact
+tested-tree equality. All 18 applicable hosted jobs across eight workflows
+pass, and main/master are aligned at that merge at the recorded observation.
+Its clean local replay
+passes 53 focused methods and both isolated integration methods: six examples,
+46 unchanged fixture executions, 46 independent GNU comparisons and all
+provider/input failure-preservation and recovery controls. Four maintained
+consumer methods run immediately after a clean selected-target build, before
+fixtures, with no canonical full-build compiler exports present. All 695
+copied source files in each of two cohorts match the frozen Git tree.
+
+The [continuation report](reports/lx386-llvm-20261203/README.md) preserves the
+initial `702efd87` results and both original hosted failures. The repair adds
+extensionless compiler discovery and refreshes two reviewed shared-input
+hashes in the Amiga component record. No earlier failure is relabeled as a
+pass. The final acceptance log bundle and source-equality receipt are saved
+with the reports; [PR #56](https://github.com/CrispStrobe/cowgol/pull/56) carries
+the separate evidence/tracker change against main. This completes the native prerequisite for
+L05-386; full browser packaging, installed host-tool runtime closure, other
+target providers and D03 SDK attribution remain open. The normal aggregate
+remains eight targets and package-wide policy satisfaction is false.
 
 ## Native provider cache continuation — 3 December 2026
 

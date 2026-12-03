@@ -21,6 +21,17 @@ policy completion are separate.
 - `6ed38fefc503b752b9879bc386b862543ef605d2`, tree
   `78d95e916930d168a3471f4bda4ce7c3309a17e7`: initial combined implementation
   in [PR #57](https://github.com/CrispStrobe/cowgol/pull/57).
+- `df6ae4a6771300911921699dc05f75292f6f0375`, tree
+  `3d845e91e72de7fddfac4e56bb72c7adedc4db4d`: repaired and locally qualified
+  ARM page geometry.
+- `1c65ff54b1b5a7e1744ac8e2bf360391e270e4b8`, tree
+  `4f94a2edf0479e37d7e17a0425f6b1e81afd6ccd`: reconciles the reviewed
+  i386 evidence head `5fba538d` from PR #56. The
+  [source-equality receipt](source-equality-1c65ff54.json) verifies that all
+  58 changed paths are PLAN, the roadmap or prior i386 reports; every
+  production, build, test, configuration and workflow file equals `df6ae4a6`.
+  PR #56 retains its independent integration gates. This branch merge does
+  not claim that it has already integrated into main.
 
 ## Initial clean qualification and review finding
 
@@ -95,7 +106,9 @@ qualification includes its own i386 preservation gate.
 The [final code review](final-review.md) records no outstanding concrete defect
 on exact candidate `df6ae4a6`. The [dated hosted snapshot](hosted-df6ae4a6-pending.json)
 records 12 created actual jobs still queued and seven dependent jobs not yet
-created, out of 19 required gates. Actual current-head completion and the
+created, out of 19 required gates. That snapshot belongs to the superseded
+head; the reconciled `1c65ff54` candidate has fresh hosted runs. Actual
+current-head completion and the
 prospective merge tree remain required before integration. Skipped/queued
 jobs are not passed gates.
 Full L05-TH browser/worker packaging, other host environments, D03

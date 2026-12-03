@@ -1,0 +1,30 @@
+{
+  "candidate": "a370917e1a4fa39c5b2e2c83f6d4f7161a9b6227",
+  "checkout": "e9a186c6a79d4840e14e1688384fb48eac3caa6f",
+  "tree": "c824d0deb6200af819605fc610e83bfbb907bab1",
+  "artifactId": 15687633901,
+  "jobId": 144025689800,
+  "jobConclusion": "success",
+  "archiveBytes": 930782,
+  "archiveSha256": "c241c9e76f80364623cdae693c09491561356b0ed6e19fb43adf459cdb294ca6",
+  "archiveEntries": 785,
+  "zipCrcPassed": true,
+  "checks": {
+    "isolated_default_target_fixtures_and_provider_recovery": {
+      "sourcePathsVerifiedAgainstCandidate": 695,
+      "commandLogPairsVerified": 198,
+      "expectedFailures": 3,
+      "imagesHashAndStructureVerified": 52,
+      "fixtureOraclesAndReferenceOutputsVerified": 46,
+      "cleanSelectedConsumerMethodsAndLogPairsVerified": 4
+    },
+    "unrelated_profiles_do_not_require_lx386_providers": {
+      "sourcePathsVerifiedAgainstCandidate": 695,
+      "commandLogPairsVerified": 4,
+      "expectedFailures": 0,
+      "imagesHashAndStructureVerified": 0,
+      "fixtureOraclesAndReferenceOutputsVerified": 0
+    }
+  },
+  "uniqueSourcePathsVerified": 695
+}

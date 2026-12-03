@@ -1,0 +1,152 @@
+[
+  {
+    "path": "arithmetic-receipt.json",
+    "size": 1798,
+    "sha256": "7835b7af4aa39be1cf790a90c1c82204f2fb935d465fc9c8898c1c9b99f97197"
+  },
+  {
+    "path": "console-tests.log",
+    "size": 262,
+    "sha256": "466455899b6d3c2aba8f4ec3a1d9451536c1fe2e5d01c7687a37fd861eb7c2e0"
+  },
+  {
+    "path": "divmod-tests.log",
+    "size": 211,
+    "sha256": "30436509006133b5f90e20a60f253586ca4f2eaa1d6013f6fd499dd80a02cc8d"
+  },
+  {
+    "path": "divzero-16.cow",
+    "size": 156,
+    "sha256": "3e0fad76d651630f6ccb5793c34e23d434fc9eaba21416d3dba0f2de902f814b"
+  },
+  {
+    "path": "divzero-16.elf",
+    "size": 1792,
+    "sha256": "0f001052b16af24da30420789194a01d6da62f7987c0a32a670c507fccaee453"
+  },
+  {
+    "path": "divzero-16.stderr",
+    "size": 72,
+    "sha256": "9d58646f79a129aa5ffd5b205e4811fa5b627b324aea852875b8a30d365ef98c"
+  },
+  {
+    "path": "divzero-16.stdout",
+    "size": 7,
+    "sha256": "9160d4be34c8695bd172a76c7c7966587ea5a4d991ad22c87b2b91af54aa9ebb"
+  },
+  {
+    "path": "divzero-32.cow",
+    "size": 161,
+    "sha256": "29fa7c7673735f1136c7a355550baa3ef1e2274b55b2245a4b0d4f306b86b71c"
+  },
+  {
+    "path": "divzero-32.elf",
+    "size": 1812,
+    "sha256": "96498df6375b85568e554fbeb58493f81563f10641c026689daa37eea597ce62"
+  },
+  {
+    "path": "divzero-32.stderr",
+    "size": 72,
+    "sha256": "9d58646f79a129aa5ffd5b205e4811fa5b627b324aea852875b8a30d365ef98c"
+  },
+  {
+    "path": "divzero-32.stdout",
+    "size": 7,
+    "sha256": "9160d4be34c8695bd172a76c7c7966587ea5a4d991ad22c87b2b91af54aa9ebb"
+  },
+  {
+    "path": "divzero-8.cow",
+    "size": 150,
+    "sha256": "cc37f44e13d99d988b3127be1943569b9bc6a9321d015ee4bcc319b9d9fa02ec"
+  },
+  {
+    "path": "divzero-8.elf",
+    "size": 1680,
+    "sha256": "00d04d91ffa74f59495eb0b05f1cd6e66d112d745e5d46313d3520693e776db0"
+  },
+  {
+    "path": "divzero-8.stderr",
+    "size": 72,
+    "sha256": "9d58646f79a129aa5ffd5b205e4811fa5b627b324aea852875b8a30d365ef98c"
+  },
+  {
+    "path": "divzero-8.stdout",
+    "size": 7,
+    "sha256": "9160d4be34c8695bd172a76c7c7966587ea5a4d991ad22c87b2b91af54aa9ebb"
+  },
+  {
+    "path": "image-tests.log",
+    "size": 2819,
+    "sha256": "9131a0236523d6962a15349ffa4c1162845145c60dbcf858855ced9268098838"
+  },
+  {
+    "path": "inventory-tests.log",
+    "size": 4025,
+    "sha256": "25a17369764131b3bd4615158d5d6a1ffade6cbef3da7bfa884592ff3755f17b"
+  },
+  {
+    "path": "native-execution-tests.log",
+    "size": 936,
+    "sha256": "c5b5ebb0e447e4315726497b4ca48fd6e1e05b3ad35a9d4e77c63f64bd0a0ef1"
+  },
+  {
+    "path": "signed-16.cow",
+    "size": 950,
+    "sha256": "4322a016f04f851d823dada34aa300052530727cd6b7fdba3d3c8c7da37bfad4"
+  },
+  {
+    "path": "signed-16.elf",
+    "size": 2560,
+    "sha256": "c3256f9292015eefc48a3e678b01a9d9ee9ee43c2d74142eff3fd6210bb97ea8"
+  },
+  {
+    "path": "signed-16.expected",
+    "size": 1670,
+    "sha256": "4980225591bf40b28b92256ebc2abcfe775a76ebbae142bba487a33617b526df"
+  },
+  {
+    "path": "signed-16.stdout",
+    "size": 1670,
+    "sha256": "4980225591bf40b28b92256ebc2abcfe775a76ebbae142bba487a33617b526df"
+  },
+  {
+    "path": "signed-32.cow",
+    "size": 975,
+    "sha256": "2a86df73b4d0a17b9c369676a24d3152a926ac4b664eda21d953c20eae0b2612"
+  },
+  {
+    "path": "signed-32.elf",
+    "size": 2580,
+    "sha256": "5dc4f004e0c729414b9810102a3151705fac4cc35fe12b33c7d81270b8cf10e0"
+  },
+  {
+    "path": "signed-32.expected",
+    "size": 3006,
+    "sha256": "7b4127152eb56429b98099d29a71f70d7a81e1aa50077561aa735516bfa0445b"
+  },
+  {
+    "path": "signed-32.stdout",
+    "size": 3006,
+    "sha256": "7b4127152eb56429b98099d29a71f70d7a81e1aa50077561aa735516bfa0445b"
+  },
+  {
+    "path": "signed-8.cow",
+    "size": 924,
+    "sha256": "47399b11b0806f0318b04f3b55ecfe285c7414126fbef1300936850195590fe3"
+  },
+  {
+    "path": "signed-8.elf",
+    "size": 2384,
+    "sha256": "af781c8ce6f9f2eaac1f56a1e9924b6d25b317d169396c567ad4b42ee7da3d10"
+  },
+  {
+    "path": "signed-8.expected",
+    "size": 1002,
+    "sha256": "a7b52164b935994a0b1b6a439bb96e666e3228120447e02efbd7d610251b2079"
+  },
+  {
+    "path": "signed-8.stdout",
+    "size": 1002,
+    "sha256": "a7b52164b935994a0b1b6a439bb96e666e3228120447e02efbd7d610251b2079"
+  }
+]

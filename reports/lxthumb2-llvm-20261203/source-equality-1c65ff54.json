@@ -1,0 +1,561 @@
+{
+  "observedAt": "2026-12-03T06:15:26.935195+00:00",
+  "qualifiedSource": {
+    "commit": "df6ae4a6771300911921699dc05f75292f6f0375",
+    "tree": "3d845e91e72de7fddfac4e56bb72c7adedc4db4d"
+  },
+  "reconciledCandidate": {
+    "commit": "1c65ff54b1b5a7e1744ac8e2bf360391e270e4b8",
+    "tree": "4f94a2edf0479e37d7e17a0425f6b1e81afd6ccd",
+    "parents": [
+      "df6ae4a6771300911921699dc05f75292f6f0375",
+      "5fba538d45bb0ca88e1fe7f80363ee56b63f8509"
+    ]
+  },
+  "reviewedPriorEvidence": {
+    "pr": 56,
+    "head": "5fba538d45bb0ca88e1fe7f80363ee56b63f8509",
+    "integratedToMainAtThisObservation": false
+  },
+  "changedPaths": [
+    {
+      "path": "PLAN.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "006855933824a3f660da5a207664497b02a5b572"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "29fec6ef7997adff514bdeb7d5b7573c018488ba"
+      }
+    },
+    {
+      "path": "doc/wasm-portability-roadmap.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5b1ef5eb3178e9ab7a110a218a61a15350467d2a"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1d5768726d7e64826280f912168def0a125503cd"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/README.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e9f453a83851f9ae824d71cb7c0b8eb97dfb5421"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "82caf0c0ec4a9d1276047e808a82472506b3ded8"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/amiga-manifest-repair-review.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f8cbec2032dd6f939a356105db01452d64c488d4"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/arithmetic-receipt.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "349a3bafc52a6d16aac18cd9adbf99e5314781e8"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/focused-receipt-a370917e.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "730557605ebb967f0bb35bc1aadecb8380a26f60"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/hosted-amiga-a370917e-audit.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2ec5c1ece7775a547ffc0b7c6ceba590ded51cfc"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/hosted-amiga-a370917e.zip",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8071c7664f17cc43c06b09d9b684db95609c9a0c"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/hosted-amiga-a370917e.zip.members.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6378b2eb60e6041157120fbc466e54ac726cf8c0"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/hosted-ccpp-a370917e-github.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "66f388832764100d562b508d7f3378a20ce6d90c"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/hosted-ccpp-a370917e-logs.zip",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "13f9a83f491ea51ae8813580114f4fe93a43289b"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/hosted-ccpp-a370917e-logs.zip.members.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1cfb08e6cdf026e76454f82e055e105bd54f5bdc"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/hosted-ccpp-a370917e.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6463a2241c863985ca82f30afe126920393bfbee"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/hosted-compat-failure-702efd87-audit.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fb37947369813b4168a17dbffc0e403557fb95e7"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/hosted-compat-failure-702efd87-logs.zip",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3ae4e1c7e73982ea932ea9618b7ba044740040aa"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/hosted-compat-failure-702efd87-logs.zip.members.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d7c03727f6bce5827c911fcba1ca46ce3dea2144"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/hosted-compat-failure-702efd87.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c175b8770a3376b8fc91d07867ebe4157f91fc26"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/hosted-compat-failure-702efd87.zip",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8073a8871df2d22f4864c9460959a3807e70d6cf"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/hosted-compat-failure-702efd87.zip.members.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4d7ffa801e0d829ba5418a28e273e95c0e936bff"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/hosted-failure-702efd87-audit.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f3a4d42956abb531b3bc6f86fff3dba8774b47c0"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/hosted-failure-702efd87.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a445b7914f1977cc9fa4bbad86b82147dcc939d7"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/hosted-failure-702efd87.log",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3f38b24da80440b994caac3c82b9f89b43ffef37"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/hosted-failure-702efd87.zip",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6b5aa388d0444a4fa2ac8b99caed376752d41b1b"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/hosted-failure-702efd87.zip.members.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8e0f4b530aa2eb56b6e5abf1b9ece8e4ae96d98f"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/hosted-final-a370917e-archive.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ffa1004b2e02f8f0e982a757be82d75fcafe124e"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/hosted-final-a370917e.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f1a2271001d4049d2f4029f0f3f5b4d6ff018e04"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/hosted-final-a370917e.zip",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6fc88f922cec853cd03780f80cb365cdbf1ea8f5"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/hosted-i386-a370917e-audit.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6ea8ca17219fbcf4bfe9c1c834e3c71e89b1884b"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/hosted-i386-a370917e-github.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "55303a23d88fe09ffa86e9485b826e22a8ec4a98"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/hosted-i386-a370917e.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fa2bd56b60b8fd610294ff5c3dd471fa5db15b25"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/hosted-i386-a370917e.log",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8a60e0d8cad39f9bb58c84001859618c0e5071f4"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/hosted-i386-a370917e.zip",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f4d614d47276dd556845352d3fd98cf0fbeb0277"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/hosted-i386-a370917e.zip.members.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "752c35260fcf38c87be954d68c2c766a789ada39"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/implementation-source-equality.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "017f2ffa677be5f393834a79486ddf2f9a1bb044"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/local-clean-702efd87.zip",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7ec71e2231a236433adbdad59976436a48b6c57f"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/local-clean-702efd87.zip.members.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ed139494e94f1486f7d5ec9cc263c105477fc007"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/local-clean-a370917e.zip",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d22261568f4341ee836a50be44b5ba92ee3e9f33"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/local-clean-a370917e.zip.members.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f330d99204a0583b38b2cbd6c6921494db4e039a"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/local-preliminary-absolute.zip",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8d60b64f775607f1bfb58a2c884517bcd05dc3b1"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/local-preliminary-absolute.zip.members.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "dcea8f75e44220b4913e43696b37f46c357ddc8e"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/local-qualification-a370917e.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ebe2eee42e4897cfd4e72f11189a679941f302f0"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/local-qualification.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "18e822d5f1022f49ca0327eb2370771680e6c8fb"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/local-receipt-a370917e.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d5c8d92c19a1e4a966bdb8881ebcc4fc6baa8307"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/local-receipt.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e5b206d62816f5fe7e2556bdf37c0058988eaaa8"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/local-replay-summary-a370917e.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "14884f23a9ed675bd8f721b492912659c529f74e"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/local-replay-summary.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d24490b75db21d419a6e9f36e757182371cdd444"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/local-report-scope-review.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "613640863c588a3730edc54ff46ced48820d56cb"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/local-source-tree-verification-a370917e.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2120c7fe099a3a16042af604f5148bd4742eb7a1"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/local-source-tree-verification.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4574716b13080e213ee80a98c74ff4ee4b4c8428"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/prepare-lx386-repair-evidence.py",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fa22f1844e80a8e93d1190946b0599bfe8c89b83"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/qualify-arithmetic.py",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d0ca261873f3b21128d90915c54dc0c4cb0f689f"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/remote-recheck-a370917e.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f1ccc5e28aefd0301becb84ae7b1ac2082879704"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/runtime-702efd87.zip",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b9c2b480dfc07722b1dca81f0a8edd3b6d40f534"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/runtime-702efd87.zip.members.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3f83c866639f396354ba5a7a7192cef687a48a66"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/runtime-a370917e.zip",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "871ac8478aa2cefe22840831da0b32188049e9fd"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/runtime-a370917e.zip.members.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "496e38f38595f29d18b99f023efaddcac9a962a5"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/source-preflight-a370917e.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a95604f70c042889bd4da36f088f80441696ffb0"
+      }
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/toolchain-inputs.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8da2ec9d406f72cac232e1ee77fe697048837709"
+      }
+    }
+  ],
+  "changedPathCount": 58,
+  "unchangedPathCount": 2378,
+  "allDifferencesLimitedToPlanRoadmapAndPriorI386Reports": true,
+  "productionBuildTestConfigurationAndWorkflowFilesIdentical": true,
+  "qualificationScope": "Local execution remains bound to df6ae4a6. No local execution is relabeled as a full-tree run of this documentation/evidence merge. Current-head hosted results and prospective merge-tree equality remain integration gates."
+}

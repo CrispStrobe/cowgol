@@ -1,0 +1,728 @@
+﻿2026-12-03T04:52:46.1078582Z Current runner version: '2.338.2'
+2026-12-03T04:52:46.1103877Z ##[group]Runner Image Provisioner
+2026-12-03T04:52:46.1104806Z Hosted Compute Agent
+2026-12-03T04:52:46.1105504Z Version: 20261111.635
+2026-12-03T04:52:46.1106561Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-03T04:52:46.1107313Z Build Date: 2026-11-11T01:49:01Z
+2026-12-03T04:52:46.1108153Z Worker ID: {98b43916-9595-4108-84be-73854f81683e}
+2026-12-03T04:52:46.1108921Z Region: westcentralus
+2026-12-03T04:52:46.1109567Z Cloud: Azure
+2026-12-03T04:52:46.1110177Z ##[endgroup]
+2026-12-03T04:52:46.1111744Z ##[group]Operating System
+2026-12-03T04:52:46.1112524Z Ubuntu
+2026-12-03T04:52:46.1113102Z 24.04.5
+2026-12-03T04:52:46.1113639Z LTS
+2026-12-03T04:52:46.1114320Z ##[endgroup]
+2026-12-03T04:52:46.1114920Z ##[group]Runner Image
+2026-12-03T04:52:46.1115795Z Image: ubuntu-24.04
+2026-12-03T04:52:46.1116422Z Version: 20261122.23.1
+2026-12-03T04:52:46.1117803Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-03T04:52:46.1119402Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+2026-12-03T04:52:46.1120484Z ##[endgroup]
+2026-12-03T04:52:46.1121648Z ##[group]GITHUB_TOKEN Permissions
+2026-12-03T04:52:46.1123682Z Contents: read
+2026-12-03T04:52:46.1124325Z Metadata: read
+2026-12-03T04:52:46.1124917Z ##[endgroup]
+2026-12-03T04:52:46.1127314Z Secret source: Actions
+2026-12-03T04:52:46.1128334Z Cache mode: write
+2026-12-03T04:52:46.1129218Z Prepare workflow directory
+2026-12-03T04:52:46.1464346Z Prepare all required actions
+2026-12-03T04:52:46.1513886Z Getting action download info
+2026-12-03T04:52:46.5695509Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-03T04:52:46.7102436Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-03T04:52:46.8065095Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-03T04:52:47.0166970Z Complete job name: linux-i386
+2026-12-03T04:52:47.1054114Z ##[group]Run actions/checkout@v4
+2026-12-03T04:52:47.1055138Z with:
+2026-12-03T04:52:47.1055824Z   repository: CrispStrobe/cowgol
+2026-12-03T04:52:47.1060096Z   token: ***
+2026-12-03T04:52:47.1060587Z   ssh-strict: true
+2026-12-03T04:52:47.1061078Z   ssh-user: git
+2026-12-03T04:52:47.1061618Z   persist-credentials: true
+2026-12-03T04:52:47.1062151Z   clean: true
+2026-12-03T04:52:47.1062653Z   sparse-checkout-cone-mode: true
+2026-12-03T04:52:47.1063228Z   fetch-depth: 1
+2026-12-03T04:52:47.1063706Z   fetch-tags: false
+2026-12-03T04:52:47.1064207Z   show-progress: true
+2026-12-03T04:52:47.1064692Z   lfs: false
+2026-12-03T04:52:47.1065149Z   submodules: false
+2026-12-03T04:52:47.1065753Z   set-safe-directory: true
+2026-12-03T04:52:47.1066315Z   allow-unsafe-pr-checkout: false
+2026-12-03T04:52:47.1067099Z ##[endgroup]
+2026-12-03T04:52:47.3311211Z Syncing repository: CrispStrobe/cowgol
+2026-12-03T04:52:47.3313354Z ##[group]Getting Git version info
+2026-12-03T04:52:47.3314173Z Working directory is '/home/runner/work/cowgol/cowgol'
+2026-12-03T04:52:47.3315270Z [command]/usr/bin/git version
+2026-12-03T04:52:47.3407063Z git version 2.56.1
+2026-12-03T04:52:47.3422114Z ##[endgroup]
+2026-12-03T04:52:47.3435456Z Temporarily overriding HOME='/home/runner/work/_temp/1f650519-ca4a-4874-ba8f-c0f69e6c4984' before making global git config changes
+2026-12-03T04:52:47.3438594Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T04:52:47.3442174Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cowgol/cowgol
+2026-12-03T04:52:47.3502748Z Deleting the contents of '/home/runner/work/cowgol/cowgol'
+2026-12-03T04:52:47.3507691Z ##[group]Initializing the repository
+2026-12-03T04:52:47.3513998Z [command]/usr/bin/git init /home/runner/work/cowgol/cowgol
+2026-12-03T04:52:47.3610435Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-03T04:52:47.3612977Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-03T04:52:47.3614651Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-03T04:52:47.3616661Z hint: call:
+2026-12-03T04:52:47.3617545Z hint:
+2026-12-03T04:52:47.3618568Z hint: 	git config --global init.defaultBranch <name>
+2026-12-03T04:52:47.3619752Z hint:
+2026-12-03T04:52:47.3620970Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-03T04:52:47.3622844Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-03T04:52:47.3624416Z hint:
+2026-12-03T04:52:47.3625416Z hint: 	git branch -m <name>
+2026-12-03T04:52:47.3626832Z hint:
+2026-12-03T04:52:47.3628253Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-03T04:52:47.3630416Z Initialized empty Git repository in /home/runner/work/cowgol/cowgol/.git/
+2026-12-03T04:52:47.3634244Z [command]/usr/bin/git remote add origin https://github.com/CrispStrobe/cowgol
+2026-12-03T04:52:47.3729527Z ##[endgroup]
+2026-12-03T04:52:47.3731115Z ##[group]Disabling automatic garbage collection
+2026-12-03T04:52:47.3733636Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-03T04:52:47.3819245Z ##[endgroup]
+2026-12-03T04:52:47.3820955Z ##[group]Setting up auth
+2026-12-03T04:52:47.3822670Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T04:52:47.3858620Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T04:52:47.4291301Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T04:52:47.4360887Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T04:52:47.4648258Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T04:52:47.4696753Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T04:52:47.4954487Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-03T04:52:47.5006074Z ##[endgroup]
+2026-12-03T04:52:47.5006934Z ##[group]Fetching the repository
+2026-12-03T04:52:47.5019343Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +818f03e7e1fc38e824d74a777fecd2dfeaebbbf9:refs/remotes/pull/55/merge
+2026-12-03T04:52:50.1647943Z From https://github.com/CrispStrobe/cowgol
+2026-12-03T04:52:50.1649840Z  * [new ref]         818f03e7e1fc38e824d74a777fecd2dfeaebbbf9 -> pull/55/merge
+2026-12-03T04:52:50.1653324Z ##[endgroup]
+2026-12-03T04:52:50.1654623Z ##[group]Determining the checkout info
+2026-12-03T04:52:50.1656140Z ##[endgroup]
+2026-12-03T04:52:50.1670418Z [command]/usr/bin/git sparse-checkout disable
+2026-12-03T04:52:50.1735378Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-03T04:52:50.1777456Z ##[group]Checking out the ref
+2026-12-03T04:52:50.1780870Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/55/merge
+2026-12-03T04:52:50.6434556Z Note: switching to 'refs/remotes/pull/55/merge'.
+2026-12-03T04:52:50.6435436Z 
+2026-12-03T04:52:50.6435940Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-03T04:52:50.6436517Z changes and commit them, and you can discard any commits you make in this
+2026-12-03T04:52:50.6437032Z state without impacting any branches by switching back to a branch.
+2026-12-03T04:52:50.6437373Z 
+2026-12-03T04:52:50.6437622Z If you want to create a new branch to retain commits you create, you may
+2026-12-03T04:52:50.6438075Z do so (now or later) by using -c with the switch command. Example:
+2026-12-03T04:52:50.6438865Z 
+2026-12-03T04:52:50.6438988Z   git switch -c <new-branch-name>
+2026-12-03T04:52:50.6439194Z 
+2026-12-03T04:52:50.6439340Z Or undo this operation with:
+2026-12-03T04:52:50.6439517Z 
+2026-12-03T04:52:50.6439632Z   git switch -
+2026-12-03T04:52:50.6439866Z 
+2026-12-03T04:52:50.6534499Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-03T04:52:50.6535246Z 
+2026-12-03T04:52:50.6536091Z HEAD is now at 818f03e Merge 702efd87db0057fcda946d4c2a857b0fc8397759 into 939b90d340ecc2e3f29662457124f70c87f45a6e
+2026-12-03T04:52:50.6539680Z ##[endgroup]
+2026-12-03T04:52:50.6552667Z [command]/usr/bin/git log -1 --format=%H
+2026-12-03T04:52:50.6591987Z 818f03e7e1fc38e824d74a777fecd2dfeaebbbf9
+2026-12-03T04:52:50.6896632Z ##[group]Run actions/setup-python@v5
+2026-12-03T04:52:50.6896983Z with:
+2026-12-03T04:52:50.6897234Z   python-version: 3.12
+2026-12-03T04:52:50.6897496Z   check-latest: false
+2026-12-03T04:52:50.6900129Z   token: ***
+2026-12-03T04:52:50.6900380Z   update-environment: true
+2026-12-03T04:52:50.6900695Z   allow-prereleases: false
+2026-12-03T04:52:50.6900979Z   freethreaded: false
+2026-12-03T04:52:50.6901229Z ##[endgroup]
+2026-12-03T04:52:50.8288951Z ##[group]Installed versions
+2026-12-03T04:52:50.8369790Z (node:2566) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T04:52:50.8370673Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T04:52:50.8371367Z Successfully set up CPython (3.12.16)
+2026-12-03T04:52:50.8372080Z ##[endgroup]
+2026-12-03T04:52:50.8657931Z Prepare all required actions
+2026-12-03T04:52:50.8718639Z ##[group]Run ./.github/actions/build-metadata
+2026-12-03T04:52:50.8719129Z env:
+2026-12-03T04:52:50.8719479Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T04:52:50.8720285Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-03T04:52:50.8721184Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T04:52:50.8722008Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T04:52:50.8722677Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T04:52:50.8723294Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-03T04:52:50.8723883Z ##[endgroup]
+2026-12-03T04:52:50.8804380Z ##[start-action display=Run python -m pip install --disable-pip-version-check --target "$RUNNER_TEMP/cowgol-build-metadata" -r requirements-build.txt;id=__self.__run]
+2026-12-03T04:52:50.8856712Z ##[group]Run python -m pip install --disable-pip-version-check --target "$RUNNER_TEMP/cowgol-build-metadata" -r requirements-build.txt
+2026-12-03T04:52:50.8858426Z [36;1mpython -m pip install --disable-pip-version-check --target "$RUNNER_TEMP/cowgol-build-metadata" -r requirements-build.txt[0m
+2026-12-03T04:52:50.8859402Z [36;1mpython - <<'PY'[0m
+2026-12-03T04:52:50.8859797Z [36;1mimport os[0m
+2026-12-03T04:52:50.8860171Z [36;1mfrom pathlib import Path[0m
+2026-12-03T04:52:50.8860849Z [36;1mprefix = str(Path(os.environ['RUNNER_TEMP']) / 'cowgol-build-metadata')[0m
+2026-12-03T04:52:50.8861572Z [36;1mprevious = os.environ.get('PYTHONPATH')[0m
+2026-12-03T04:52:50.8862229Z [36;1mvalue = prefix + (os.pathsep + previous if previous else '')[0m
+2026-12-03T04:52:50.8863026Z [36;1mwith open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as stream:[0m
+2026-12-03T04:52:50.8863741Z [36;1m    stream.write('PYTHONPATH=' + value + '\n')[0m
+2026-12-03T04:52:50.8864250Z [36;1mPY[0m
+2026-12-03T04:52:50.8946519Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-03T04:52:50.8947108Z env:
+2026-12-03T04:52:50.8947596Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T04:52:50.8948320Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-03T04:52:50.8949138Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T04:52:50.8949810Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T04:52:50.8950756Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T04:52:50.8951404Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-03T04:52:50.8951922Z ##[endgroup]
+2026-12-03T04:52:54.0820005Z Ignoring typing_extensions: markers 'python_version < "3.12"' don't match your environment
+2026-12-03T04:52:54.3902311Z Collecting dulwich==1.2.22 (from -r requirements-build.txt (line 4))
+2026-12-03T04:52:54.5026457Z   Downloading dulwich-1.2.22-py3-none-any.whl (763 kB)
+2026-12-03T04:52:54.5842721Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 763.6/763.6 kB 19.5 MB/s  0:00:00
+2026-12-03T04:52:54.6196725Z Collecting urllib3==2.8.0 (from -r requirements-build.txt (line 5))
+2026-12-03T04:52:54.6389188Z   Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+2026-12-03T04:52:54.8283757Z Installing collected packages: urllib3, dulwich
+2026-12-03T04:52:55.4169766Z 
+2026-12-03T04:52:55.4178773Z Successfully installed dulwich-1.2.22 urllib3-2.8.0
+2026-12-03T04:52:55.4983696Z ##[end-action id=__self.__run;outcome=success;conclusion=success;duration_ms=4617]
+2026-12-03T04:52:55.5023408Z ##[group]Run sudo apt-get update
+2026-12-03T04:52:55.5023735Z [36;1msudo apt-get update[0m
+2026-12-03T04:52:55.5024304Z [36;1msudo apt-get install -y clang lld llvm libclang-rt-dev musl-dev ninja-build lua5.4 nasm qemu-user binutils-i686-linux-gnu[0m
+2026-12-03T04:52:55.5071411Z shell: /usr/bin/bash -e {0}
+2026-12-03T04:52:55.5071674Z env:
+2026-12-03T04:52:55.5071952Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T04:52:55.5072396Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-03T04:52:55.5072824Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T04:52:55.5073210Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T04:52:55.5073595Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T04:52:55.5073988Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-03T04:52:55.5074384Z   PYTHONPATH: /home/runner/work/_temp/cowgol-build-metadata
+2026-12-03T04:52:55.5074753Z ##[endgroup]
+2026-12-03T04:52:55.6489141Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-03T04:52:55.6632465Z Get:6 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease [3600 B]
+2026-12-03T04:52:55.6878838Z Hit:2 http://azure.archive.ubuntu.com/ubuntu noble InRelease
+2026-12-03T04:52:55.6896683Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+2026-12-03T04:52:55.6979128Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+2026-12-03T04:52:55.7046792Z Get:5 http://azure.archive.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+2026-12-03T04:52:55.8047812Z Get:7 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 Packages [888 kB]
+2026-12-03T04:52:55.8241185Z Get:8 https://packages.microsoft.com/ubuntu/24.04/prod noble/main arm64 Packages [811 kB]
+2026-12-03T04:52:55.9380338Z Get:9 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1510 kB]
+2026-12-03T04:52:55.9466726Z Get:10 http://azure.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [323 kB]
+2026-12-03T04:52:55.9491886Z Get:11 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1728 kB]
+2026-12-03T04:52:55.9581126Z Get:12 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [348 kB]
+2026-12-03T04:52:55.9606266Z Get:13 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2010 kB]
+2026-12-03T04:52:55.9717000Z Get:14 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [455 kB]
+2026-12-03T04:52:55.9747885Z Get:15 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [59.6 kB]
+2026-12-03T04:52:55.9756936Z Get:16 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en [15.1 kB]
+2026-12-03T04:52:55.9963618Z Get:17 http://azure.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [31.2 kB]
+2026-12-03T04:52:56.0532152Z Get:18 http://azure.archive.ubuntu.com/ubuntu noble-security/main amd64 Packages [1257 kB]
+2026-12-03T04:52:56.1008953Z Get:19 http://azure.archive.ubuntu.com/ubuntu noble-security/main Translation-en [250 kB]
+2026-12-03T04:52:56.1029476Z Get:20 http://azure.archive.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1256 kB]
+2026-12-03T04:52:56.1104832Z Get:21 http://azure.archive.ubuntu.com/ubuntu noble-security/universe Translation-en [256 kB]
+2026-12-03T04:52:56.1127864Z Get:22 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1874 kB]
+2026-12-03T04:52:56.1223957Z Get:23 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted Translation-en [429 kB]
+2026-12-03T04:53:03.6575933Z Fetched 13.9 MB in 2s (9176 kB/s)
+2026-12-03T04:53:05.0361306Z Reading package lists...
+2026-12-03T04:53:05.0777363Z Reading package lists...
+2026-12-03T04:53:05.3786145Z Building dependency tree...
+2026-12-03T04:53:05.3793687Z Reading state information...
+2026-12-03T04:53:05.5493384Z The following additional packages will be installed:
+2026-12-03T04:53:05.5494204Z   binutils binutils-common binutils-x86-64-linux-gnu libbinutils libctf-nobfd0
+2026-12-03T04:53:05.5501448Z   libctf0 libgprofng0 libsframe1 llvm-runtime musl qemu-user-binfmt
+2026-12-03T04:53:05.5513373Z Suggested packages:
+2026-12-03T04:53:05.5513719Z   binutils-doc gprofng-gui
+2026-12-03T04:53:05.6055141Z The following NEW packages will be installed:
+2026-12-03T04:53:05.6061260Z   binutils-i686-linux-gnu clang libclang-rt-dev lld llvm llvm-runtime lua5.4
+2026-12-03T04:53:05.6063460Z   musl musl-dev nasm ninja-build qemu-user qemu-user-binfmt
+2026-12-03T04:53:05.6066832Z The following packages will be upgraded:
+2026-12-03T04:53:05.6068482Z   binutils binutils-common binutils-x86-64-linux-gnu libbinutils libctf-nobfd0
+2026-12-03T04:53:05.6073494Z   libctf0 libgprofng0 libsframe1
+2026-12-03T04:53:05.6288100Z 8 upgraded, 13 newly installed, 0 to remove and 74 not upgraded.
+2026-12-03T04:53:05.6288704Z Need to get 18.7 MB of archives.
+2026-12-03T04:53:05.6289220Z After this operation, 89.0 MB of additional disk space will be used.
+2026-12-03T04:53:05.6289654Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-03T04:53:05.6505293Z Get:2 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libgprofng0 amd64 2.42-4ubuntu2.11 [849 kB]
+2026-12-03T04:53:05.6597240Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libctf0 amd64 2.42-4ubuntu2.11 [94.5 kB]
+2026-12-03T04:53:05.6617853Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libctf-nobfd0 amd64 2.42-4ubuntu2.11 [98.8 kB]
+2026-12-03T04:53:05.6636640Z Get:5 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 binutils-x86-64-linux-gnu amd64 2.42-4ubuntu2.11 [2463 kB]
+2026-12-03T04:53:05.6795420Z Get:6 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libbinutils amd64 2.42-4ubuntu2.11 [578 kB]
+2026-12-03T04:53:05.6841154Z Get:7 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 binutils amd64 2.42-4ubuntu2.11 [18.0 kB]
+2026-12-03T04:53:05.6853679Z Get:8 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 binutils-common amd64 2.42-4ubuntu2.11 [241 kB]
+2026-12-03T04:53:05.6879884Z Get:9 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libsframe1 amd64 2.42-4ubuntu2.11 [16.6 kB]
+2026-12-03T04:53:05.6891337Z Get:10 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 clang amd64 1:18.0-59~exp2 [5846 B]
+2026-12-03T04:53:05.7365115Z Get:11 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 libclang-rt-dev amd64 1:18.0-59~exp2 [5490 B]
+2026-12-03T04:53:05.7378454Z Get:12 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 lld amd64 1:18.0-59~exp2 [5494 B]
+2026-12-03T04:53:05.7390445Z Get:13 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 llvm-runtime amd64 1:18.0-59~exp2 [5496 B]
+2026-12-03T04:53:05.7402088Z Get:14 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 llvm amd64 1:18.0-59~exp2 [4146 B]
+2026-12-03T04:53:05.7413638Z Get:15 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 lua5.4 amd64 5.4.6-3build2 [159 kB]
+2026-12-03T04:53:05.7434124Z Get:16 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 nasm amd64 2.16.01-1build1 [459 kB]
+2026-12-03T04:53:05.7473078Z Get:17 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 ninja-build amd64 1.11.1-2 [129 kB]
+2026-12-03T04:53:05.7494519Z Get:18 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe amd64 qemu-user amd64 1:8.2.2+ds-0ubuntu1.18 [9635 kB]
+2026-12-03T04:53:05.8080486Z Get:19 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe amd64 qemu-user-binfmt amd64 1:8.2.2+ds-0ubuntu1.18 [3638 B]
+2026-12-03T04:53:05.8547567Z Get:20 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 binutils-i686-linux-gnu amd64 2.42-4ubuntu2.11 [2895 kB]
+2026-12-03T04:53:05.8733558Z Get:21 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 musl amd64 1.2.4-2 [416 kB]
+2026-12-03T04:53:05.8771512Z Get:22 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 musl-dev amd64 1.2.4-2 [616 kB]
+2026-12-03T04:53:06.1867018Z Fetched 18.7 MB in 0s (70.4 MB/s)
+2026-12-03T04:53:06.2849417Z (Reading database ... 
+2026-12-03T04:53:06.2850010Z (Reading database ... 5%
+2026-12-03T04:53:06.2850345Z (Reading database ... 10%
+2026-12-03T04:53:06.2850625Z (Reading database ... 15%
+2026-12-03T04:53:06.2850918Z (Reading database ... 20%
+2026-12-03T04:53:06.2851333Z (Reading database ... 25%
+2026-12-03T04:53:06.2851577Z (Reading database ... 30%
+2026-12-03T04:53:06.2851852Z (Reading database ... 35%
+2026-12-03T04:53:06.2852094Z (Reading database ... 40%
+2026-12-03T04:53:06.2852365Z (Reading database ... 45%
+2026-12-03T04:53:06.2852606Z (Reading database ... 50%
+2026-12-03T04:53:06.3336941Z (Reading database ... 55%
+2026-12-03T04:53:06.8108951Z (Reading database ... 60%
+2026-12-03T04:53:07.0626001Z (Reading database ... 65%
+2026-12-03T04:53:07.3689167Z (Reading database ... 70%
+2026-12-03T04:53:07.6755324Z (Reading database ... 75%
+2026-12-03T04:53:08.0766050Z (Reading database ... 80%
+2026-12-03T04:53:08.8887382Z (Reading database ... 85%
+2026-12-03T04:53:09.7170961Z (Reading database ... 90%
+2026-12-03T04:53:10.5130113Z (Reading database ... 95%
+2026-12-03T04:53:10.5130585Z (Reading database ... 100%
+2026-12-03T04:53:10.5131114Z (Reading database ... 217196 files and directories currently installed.)
+2026-12-03T04:53:10.5182072Z Preparing to unpack .../00-libgprofng0_2.42-4ubuntu2.11_amd64.deb ...
+2026-12-03T04:53:10.5229497Z Unpacking libgprofng0:amd64 (2.42-4ubuntu2.11) over (2.42-4ubuntu2.10) ...
+2026-12-03T04:53:10.5837659Z Preparing to unpack .../01-libctf0_2.42-4ubuntu2.11_amd64.deb ...
+2026-12-03T04:53:10.5908002Z Unpacking libctf0:amd64 (2.42-4ubuntu2.11) over (2.42-4ubuntu2.10) ...
+2026-12-03T04:53:10.6314812Z Preparing to unpack .../02-libctf-nobfd0_2.42-4ubuntu2.11_amd64.deb ...
+2026-12-03T04:53:10.6336987Z Unpacking libctf-nobfd0:amd64 (2.42-4ubuntu2.11) over (2.42-4ubuntu2.10) ...
+2026-12-03T04:53:10.6778533Z Preparing to unpack .../03-binutils-x86-64-linux-gnu_2.42-4ubuntu2.11_amd64.deb ...
+2026-12-03T04:53:10.6796593Z Unpacking binutils-x86-64-linux-gnu (2.42-4ubuntu2.11) over (2.42-4ubuntu2.10) ...
+2026-12-03T04:53:10.8789423Z Preparing to unpack .../04-libbinutils_2.42-4ubuntu2.11_amd64.deb ...
+2026-12-03T04:53:10.8810131Z Unpacking libbinutils:amd64 (2.42-4ubuntu2.11) over (2.42-4ubuntu2.10) ...
+2026-12-03T04:53:10.9287259Z Preparing to unpack .../05-binutils_2.42-4ubuntu2.11_amd64.deb ...
+2026-12-03T04:53:10.9303723Z Unpacking binutils (2.42-4ubuntu2.11) over (2.42-4ubuntu2.10) ...
+2026-12-03T04:53:10.9745318Z Preparing to unpack .../06-binutils-common_2.42-4ubuntu2.11_amd64.deb ...
+2026-12-03T04:53:10.9762846Z Unpacking binutils-common:amd64 (2.42-4ubuntu2.11) over (2.42-4ubuntu2.10) ...
+2026-12-03T04:53:11.0248328Z Preparing to unpack .../07-libsframe1_2.42-4ubuntu2.11_amd64.deb ...
+2026-12-03T04:53:11.0329956Z Unpacking libsframe1:amd64 (2.42-4ubuntu2.11) over (2.42-4ubuntu2.10) ...
+2026-12-03T04:53:11.0570800Z Selecting previously unselected package clang.
+2026-12-03T04:53:11.0719998Z Preparing to unpack .../08-clang_1%3a18.0-59~exp2_amd64.deb ...
+2026-12-03T04:53:11.0728119Z Unpacking clang (1:18.0-59~exp2) ...
+2026-12-03T04:53:11.0953728Z Selecting previously unselected package libclang-rt-dev.
+2026-12-03T04:53:11.1099951Z Preparing to unpack .../09-libclang-rt-dev_1%3a18.0-59~exp2_amd64.deb ...
+2026-12-03T04:53:11.1106181Z Unpacking libclang-rt-dev (1:18.0-59~exp2) ...
+2026-12-03T04:53:11.1332429Z Selecting previously unselected package lld:amd64.
+2026-12-03T04:53:11.1479574Z Preparing to unpack .../10-lld_1%3a18.0-59~exp2_amd64.deb ...
+2026-12-03T04:53:11.1486882Z Unpacking lld:amd64 (1:18.0-59~exp2) ...
+2026-12-03T04:53:11.1774066Z Selecting previously unselected package llvm-runtime:amd64.
+2026-12-03T04:53:11.1919645Z Preparing to unpack .../11-llvm-runtime_1%3a18.0-59~exp2_amd64.deb ...
+2026-12-03T04:53:11.1926589Z Unpacking llvm-runtime:amd64 (1:18.0-59~exp2) ...
+2026-12-03T04:53:11.2155306Z Selecting previously unselected package llvm.
+2026-12-03T04:53:11.2307597Z Preparing to unpack .../12-llvm_1%3a18.0-59~exp2_amd64.deb ...
+2026-12-03T04:53:11.2349740Z Unpacking llvm (1:18.0-59~exp2) ...
+2026-12-03T04:53:11.2678859Z Selecting previously unselected package lua5.4.
+2026-12-03T04:53:11.2830323Z Preparing to unpack .../13-lua5.4_5.4.6-3build2_amd64.deb ...
+2026-12-03T04:53:11.2835838Z Unpacking lua5.4 (5.4.6-3build2) ...
+2026-12-03T04:53:11.3087838Z Selecting previously unselected package nasm.
+2026-12-03T04:53:11.3234764Z Preparing to unpack .../14-nasm_2.16.01-1build1_amd64.deb ...
+2026-12-03T04:53:11.3241249Z Unpacking nasm (2.16.01-1build1) ...
+2026-12-03T04:53:11.3583799Z Selecting previously unselected package ninja-build.
+2026-12-03T04:53:11.3730768Z Preparing to unpack .../15-ninja-build_1.11.1-2_amd64.deb ...
+2026-12-03T04:53:11.3737116Z Unpacking ninja-build (1.11.1-2) ...
+2026-12-03T04:53:11.4219577Z Selecting previously unselected package qemu-user.
+2026-12-03T04:53:11.4367478Z Preparing to unpack .../16-qemu-user_1%3a8.2.2+ds-0ubuntu1.18_amd64.deb ...
+2026-12-03T04:53:11.4373883Z Unpacking qemu-user (1:8.2.2+ds-0ubuntu1.18) ...
+2026-12-03T04:53:11.6751807Z Selecting previously unselected package qemu-user-binfmt.
+2026-12-03T04:53:11.6901661Z Preparing to unpack .../17-qemu-user-binfmt_1%3a8.2.2+ds-0ubuntu1.18_amd64.deb ...
+2026-12-03T04:53:11.6908328Z Unpacking qemu-user-binfmt (1:8.2.2+ds-0ubuntu1.18) ...
+2026-12-03T04:53:11.7196134Z Selecting previously unselected package binutils-i686-linux-gnu.
+2026-12-03T04:53:11.7343258Z Preparing to unpack .../18-binutils-i686-linux-gnu_2.42-4ubuntu2.11_amd64.deb ...
+2026-12-03T04:53:11.7350779Z Unpacking binutils-i686-linux-gnu (2.42-4ubuntu2.11) ...
+2026-12-03T04:53:11.8451835Z Selecting previously unselected package musl:amd64.
+2026-12-03T04:53:11.8602280Z Preparing to unpack .../19-musl_1.2.4-2_amd64.deb ...
+2026-12-03T04:53:11.8610710Z Unpacking musl:amd64 (1.2.4-2) ...
+2026-12-03T04:53:11.8996687Z Selecting previously unselected package musl-dev:amd64.
+2026-12-03T04:53:11.9144939Z Preparing to unpack .../20-musl-dev_1.2.4-2_amd64.deb ...
+2026-12-03T04:53:11.9152241Z Unpacking musl-dev:amd64 (1.2.4-2) ...
+2026-12-03T04:53:11.9982207Z Setting up lua5.4 (5.4.6-3build2) ...
+2026-12-03T04:53:12.0047461Z update-alternatives: using /usr/bin/lua5.4 to provide /usr/bin/lua (lua-interpreter) in auto mode
+2026-12-03T04:53:12.0098713Z update-alternatives: using /usr/bin/luac5.4 to provide /usr/bin/luac (lua-compiler) in auto mode
+2026-12-03T04:53:12.0116532Z Setting up lld:amd64 (1:18.0-59~exp2) ...
+2026-12-03T04:53:12.0133864Z Setting up binutils-common:amd64 (2.42-4ubuntu2.11) ...
+2026-12-03T04:53:12.0207121Z Setting up libctf-nobfd0:amd64 (2.42-4ubuntu2.11) ...
+2026-12-03T04:53:12.0223053Z Setting up libsframe1:amd64 (2.42-4ubuntu2.11) ...
+2026-12-03T04:53:12.0240986Z Setting up ninja-build (1.11.1-2) ...
+2026-12-03T04:53:12.0257105Z Setting up qemu-user (1:8.2.2+ds-0ubuntu1.18) ...
+2026-12-03T04:53:12.0273325Z Setting up clang (1:18.0-59~exp2) ...
+2026-12-03T04:53:12.0490414Z Setting up llvm-runtime:amd64 (1:18.0-59~exp2) ...
+2026-12-03T04:53:12.0506343Z Setting up llvm (1:18.0-59~exp2) ...
+2026-12-03T04:53:12.0522327Z Setting up nasm (2.16.01-1build1) ...
+2026-12-03T04:53:12.0537989Z Setting up musl:amd64 (1.2.4-2) ...
+2026-12-03T04:53:12.0567758Z Setting up libbinutils:amd64 (2.42-4ubuntu2.11) ...
+2026-12-03T04:53:12.0583308Z Setting up libclang-rt-dev (1:18.0-59~exp2) ...
+2026-12-03T04:53:12.0599755Z Setting up qemu-user-binfmt (1:8.2.2+ds-0ubuntu1.18) ...
+2026-12-03T04:53:12.0669933Z Setting up libctf0:amd64 (2.42-4ubuntu2.11) ...
+2026-12-03T04:53:12.0670618Z Setting up binutils-i686-linux-gnu (2.42-4ubuntu2.11) ...
+2026-12-03T04:53:12.0686281Z Setting up musl-dev:amd64 (1.2.4-2) ...
+2026-12-03T04:53:12.0716065Z Setting up libgprofng0:amd64 (2.42-4ubuntu2.11) ...
+2026-12-03T04:53:12.0733214Z Setting up binutils-x86-64-linux-gnu (2.42-4ubuntu2.11) ...
+2026-12-03T04:53:12.0749162Z Setting up binutils (2.42-4ubuntu2.11) ...
+2026-12-03T04:53:12.0771536Z Processing triggers for libc-bin (2.39-0ubuntu8.12) ...
+2026-12-03T04:53:12.1517291Z Processing triggers for systemd (255.4-1ubuntu8.19) ...
+2026-12-03T04:53:12.1884385Z Processing triggers for man-db (2.12.0-4build2) ...
+2026-12-03T04:53:12.1953707Z Not building database; man-db/auto-update is not 'true'.
+2026-12-03T04:53:13.3611088Z 
+2026-12-03T04:53:13.3611824Z Running kernel seems to be up-to-date.
+2026-12-03T04:53:13.3612211Z 
+2026-12-03T04:53:13.3612383Z No services need to be restarted.
+2026-12-03T04:53:13.3612646Z 
+2026-12-03T04:53:13.3612814Z No containers need to be restarted.
+2026-12-03T04:53:13.3613077Z 
+2026-12-03T04:53:13.3613281Z No user sessions are running outdated binaries.
+2026-12-03T04:53:13.3613611Z 
+2026-12-03T04:53:13.3613901Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-03T04:53:14.5435234Z ##[group]Run python3 scripts/link-lx386.py --describe
+2026-12-03T04:53:14.5435901Z [36;1mpython3 scripts/link-lx386.py --describe[0m
+2026-12-03T04:53:14.5436406Z [36;1mpython3 tests/test_lx386_image.py -v[0m
+2026-12-03T04:53:14.5436864Z [36;1mpython3 scripts/verify-production-dependencies.py[0m
+2026-12-03T04:53:14.5437272Z [36;1mpython3 tests/test_production_dependencies.py -v[0m
+2026-12-03T04:53:14.5486848Z shell: /usr/bin/bash -e {0}
+2026-12-03T04:53:14.5487115Z env:
+2026-12-03T04:53:14.5487396Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T04:53:14.5487854Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-03T04:53:14.5488285Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T04:53:14.5488667Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T04:53:14.5489048Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T04:53:14.5489478Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-03T04:53:14.5489873Z   PYTHONPATH: /home/runner/work/_temp/cowgol-build-metadata
+2026-12-03T04:53:14.5490209Z   COWGOL_REQUIRE_LX386: 1
+2026-12-03T04:53:14.5490453Z ##[endgroup]
+2026-12-03T04:53:17.8752457Z {
+2026-12-03T04:53:17.8752862Z   "schemaVersion": 1,
+2026-12-03T04:53:17.8753267Z   "profile": "llvm-static-linux-i386",
+2026-12-03T04:53:17.8753732Z   "target": "i386-unknown-linux-gnu",
+2026-12-03T04:53:17.8754118Z   "cpu": "i386",
+2026-12-03T04:53:17.8754540Z   "compilerVersion": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+2026-12-03T04:53:17.8755163Z   "linkerVersion": "Ubuntu LLD 18.1.3 (compatible with GNU linkers)",
+2026-12-03T04:53:17.8755904Z   "providerInputs": [
+2026-12-03T04:53:17.8756242Z     {
+2026-12-03T04:53:17.8756532Z       "role": "clang",
+2026-12-03T04:53:17.8756887Z       "path": "/usr/bin/clang",
+2026-12-03T04:53:17.8757314Z       "resolvedPath": "/usr/lib/llvm-18/bin/clang",
+2026-12-03T04:53:17.8757766Z       "size": 140592,
+2026-12-03T04:53:17.8758352Z       "sha256": "8ef402d453d1ba4902e4ee0f0f847f6cfa01400c95aa43c24e97818b9c0e3f45"
+2026-12-03T04:53:17.8758962Z     },
+2026-12-03T04:53:17.8759227Z     {
+2026-12-03T04:53:17.8759501Z       "role": "lld",
+2026-12-03T04:53:17.8760167Z       "path": "/usr/bin/ld.lld",
+2026-12-03T04:53:17.8760461Z       "resolvedPath": "/usr/lib/llvm-18/bin/lld",
+2026-12-03T04:53:17.8760765Z       "size": 5195712,
+2026-12-03T04:53:17.8761120Z       "sha256": "7ad9a0e8fe6d0e79b71172d731e33872c0274e49fceb7b516d774876d5a58ade"
+2026-12-03T04:53:17.8761507Z     }
+2026-12-03T04:53:17.8761696Z   ],
+2026-12-03T04:53:17.8761963Z   "linkedRuntime": "Cowgol Linux i386 syscalls; no C library",
+2026-12-03T04:53:17.8762338Z   "hostToolRuntimeClosureComplete": false
+2026-12-03T04:53:17.8762626Z }
+2026-12-03T04:53:18.4248323Z test_entry_must_be_file_backed_executable_and_match_start (__main__.ImageValidationTests.test_entry_must_be_file_backed_executable_and_match_start) ... ok
+2026-12-03T04:53:18.4249963Z test_independent_code_data_and_zero_fill_layout (__main__.ImageValidationTests.test_independent_code_data_and_zero_fill_layout) ... ok
+2026-12-03T04:53:18.4251921Z test_rejects_dynamic_loader_libraries_tls_and_executable_stack (__main__.ImageValidationTests.test_rejects_dynamic_loader_libraries_tls_and_executable_stack) ... ok
+2026-12-03T04:53:18.4256061Z test_rejects_load_overflow_alignment_and_writable_code (__main__.ImageValidationTests.test_rejects_load_overflow_alignment_and_writable_code) ... ok
+2026-12-03T04:53:18.4257719Z test_rejects_overlapping_or_conflicting_load_mappings (__main__.ImageValidationTests.test_rejects_overlapping_or_conflicting_load_mappings) ... ok
+2026-12-03T04:53:18.4259341Z test_rejects_same_permission_segments_remapping_live_page (__main__.ImageValidationTests.test_rejects_same_permission_segments_remapping_live_page) ... ok
+2026-12-03T04:53:18.4263446Z test_rejects_unmapped_sections_bss_overlap_and_bad_symbol_tables (__main__.ImageValidationTests.test_rejects_unmapped_sections_bss_overlap_and_bad_symbol_tables) ... ok
+2026-12-03T04:53:18.4266677Z test_rejects_unresolved_symbols_relocations_and_dynamic_sections (__main__.ImageValidationTests.test_rejects_unresolved_symbols_relocations_and_dynamic_sections) ... ok
+2026-12-03T04:53:18.4269680Z test_rejects_wrong_class_machine_kind_and_truncated_tables (__main__.ImageValidationTests.test_rejects_wrong_class_machine_kind_and_truncated_tables) ... ok
+2026-12-03T04:53:19.1154862Z test_real_bad_assembly_and_unresolved_symbol_preserve_and_recover (__main__.LLVMExecutionTests.test_real_bad_assembly_and_unresolved_symbol_preserve_and_recover) ... ok
+2026-12-03T04:53:19.2755431Z test_real_i386_code_data_bss_and_static_syscalls (__main__.LLVMExecutionTests.test_real_i386_code_data_bss_and_static_syscalls) ... ok
+2026-12-03T04:53:19.6352249Z test_assembler_and_linker_failures_preserve_outputs_and_recover (__main__.PublicationTests.test_assembler_and_linker_failures_preserve_outputs_and_recover) ... ok
+2026-12-03T04:53:19.8961089Z test_corrupt_linker_image_and_missing_start_preserve_old_output (__main__.PublicationTests.test_corrupt_linker_image_and_missing_start_preserve_old_output) ... ok
+2026-12-03T04:53:20.1576791Z test_input_and_provider_changes_during_build_reject_publication (__main__.PublicationTests.test_input_and_provider_changes_during_build_reject_publication) ... ok
+2026-12-03T04:53:20.3537727Z test_literal_provider_paths_and_exact_identity (__main__.PublicationTests.test_literal_provider_paths_and_exact_identity) ... ok
+2026-12-03T04:53:20.4854178Z test_replaced_destination_after_tool_execution_is_rejected (__main__.PublicationTests.test_replaced_destination_after_tool_execution_is_rejected) ... ok
+2026-12-03T04:53:20.9387377Z test_source_provider_and_output_aliases_are_rejected (__main__.PublicationTests.test_source_provider_and_output_aliases_are_rejected) ... ok
+2026-12-03T04:53:21.0378445Z test_tool_diagnostics_are_bounded (__main__.PublicationTests.test_tool_diagnostics_are_bounded) ... ok
+2026-12-03T04:53:21.0379088Z 
+2026-12-03T04:53:21.0379401Z ----------------------------------------------------------------------
+2026-12-03T04:53:21.0379975Z Ran 18 tests in 2.614s
+2026-12-03T04:53:21.0380183Z 
+2026-12-03T04:53:21.0380300Z OK
+2026-12-03T04:53:21.2059179Z {
+2026-12-03T04:53:21.2060036Z   "coverageValid": true,
+2026-12-03T04:53:21.2060844Z   "scope": "Declared target/provider coverage and retained licence evidence; not execution or licence clearance",
+2026-12-03T04:53:21.2061593Z   "counts": {
+2026-12-03T04:53:21.2061895Z     "components": 52,
+2026-12-03T04:53:21.2062213Z     "nativeTargets": 16,
+2026-12-03T04:53:21.2062549Z     "artifactTargets": 23,
+2026-12-03T04:53:21.2062897Z     "driverProfiles": 6,
+2026-12-03T04:53:21.2063230Z     "sdkBoards": 7,
+2026-12-03T04:53:21.2063559Z     "licenseEvidenceFiles": 24,
+2026-12-03T04:53:21.2063955Z     "normalConfiguredTargets": 8,
+2026-12-03T04:53:21.2064340Z     "cpmPackageVariants": 2
+2026-12-03T04:53:21.2064663Z   },
+2026-12-03T04:53:21.2064959Z   "productionPolicyComplete": false,
+2026-12-03T04:53:21.2065417Z   "explicitOptionalPathsAllowed": true,
+2026-12-03T04:53:21.2066114Z   "hostToolRuntimeClosureComplete": false
+2026-12-03T04:53:21.2066519Z }
+2026-12-03T04:53:21.3374748Z test_changed_sdk_framework_is_not_silently_cleared (__main__.ProductionDependencyCoverageTests.test_changed_sdk_framework_is_not_silently_cleared) ... ok
+2026-12-03T04:53:21.3975451Z test_checkout_is_fully_mapped_without_claiming_execution (__main__.ProductionDependencyCoverageTests.test_checkout_is_fully_mapped_without_claiming_execution) ... ok
+2026-12-03T04:53:21.4678557Z test_default_package_tool_or_file_drift_requires_review (__main__.ProductionDependencyCoverageTests.test_default_package_tool_or_file_drift_requires_review) ... ok
+2026-12-03T04:53:21.4680449Z test_duplicate_json_keys_are_rejected (__main__.ProductionDependencyCoverageTests.test_duplicate_json_keys_are_rejected) ... ok
+2026-12-03T04:53:21.5248259Z test_explicit_legacy_make_defaults_remain_independently_recorded (__main__.ProductionDependencyCoverageTests.test_explicit_legacy_make_defaults_remain_independently_recorded) ... ok
+2026-12-03T04:53:21.5810393Z test_installed_tool_runtime_is_not_silently_cleared (__main__.ProductionDependencyCoverageTests.test_installed_tool_runtime_is_not_silently_cleared) ... ok
+2026-12-03T04:53:21.6394353Z test_inventory_uses_defaults_without_running_tools_or_ambient_overrides (__main__.ProductionDependencyCoverageTests.test_inventory_uses_defaults_without_running_tools_or_ambient_overrides) ... ok
+2026-12-03T04:53:21.6644998Z test_linked_sdk_core_must_appear_in_firmware_component_list (__main__.ProductionDependencyCoverageTests.test_linked_sdk_core_must_appear_in_firmware_component_list) ... ok
+2026-12-03T04:53:21.6984595Z test_linux_i386_default_provider_and_components_are_bound (__main__.ProductionDependencyCoverageTests.test_linux_i386_default_provider_and_components_are_bound) ... ok
+2026-12-03T04:53:21.8116897Z test_metadata_provider_and_pinned_requirements_are_bound (__main__.ProductionDependencyCoverageTests.test_metadata_provider_and_pinned_requirements_are_bound) ... ok
+2026-12-03T04:53:21.8683880Z test_modified_licence_evidence_is_rejected (__main__.ProductionDependencyCoverageTests.test_modified_licence_evidence_is_rejected) ... ok
+2026-12-03T04:53:21.9864822Z test_native_output_runtime_cannot_lose_musl_or_compiler_rt (__main__.ProductionDependencyCoverageTests.test_native_output_runtime_cannot_lose_musl_or_compiler_rt) ... ok
+2026-12-03T04:53:22.0069332Z test_normal_allowlist_changes_require_mapping_review (__main__.ProductionDependencyCoverageTests.test_normal_allowlist_changes_require_mapping_review) ... ok
+2026-12-03T04:53:22.2893651Z test_normal_provider_claims_must_match_actual_source_defaults (__main__.ProductionDependencyCoverageTests.test_normal_provider_claims_must_match_actual_source_defaults) ... ok
+2026-12-03T04:53:22.3107420Z test_omitting_a_real_artifact_route_is_rejected (__main__.ProductionDependencyCoverageTests.test_omitting_a_real_artifact_route_is_rejected) ... ok
+2026-12-03T04:53:22.3317321Z test_omitting_a_real_native_target_is_rejected (__main__.ProductionDependencyCoverageTests.test_omitting_a_real_native_target_is_rejected) ... ok
+2026-12-03T04:53:22.3529688Z test_optional_legacy_target_cannot_be_labelled_normal (__main__.ProductionDependencyCoverageTests.test_optional_legacy_target_cannot_be_labelled_normal) ... ok
+2026-12-03T04:53:22.4236714Z test_optional_package_and_sdk_component_coverage_cannot_disappear (__main__.ProductionDependencyCoverageTests.test_optional_package_and_sdk_component_coverage_cannot_disappear) ... ok
+2026-12-03T04:53:22.6814544Z test_real_provider_source_changes_invalidate_inventory (__main__.ProductionDependencyCoverageTests.test_real_provider_source_changes_invalidate_inventory) ... ok
+2026-12-03T04:53:22.7173331Z test_reference_prepared_sources_cannot_enter_production_contract (__main__.ProductionDependencyCoverageTests.test_reference_prepared_sources_cannot_enter_production_contract) ... ok
+2026-12-03T04:53:22.7446334Z test_reference_provider_cannot_enter_a_normal_component_mapping (__main__.ProductionDependencyCoverageTests.test_reference_provider_cannot_enter_a_normal_component_mapping) ... ok
+2026-12-03T04:53:22.7662259Z test_stale_driver_or_profile_is_rejected (__main__.ProductionDependencyCoverageTests.test_stale_driver_or_profile_is_rejected) ... ok
+2026-12-03T04:53:22.7871603Z test_stale_native_provider_cannot_keep_a_green_inventory (__main__.ProductionDependencyCoverageTests.test_stale_native_provider_cannot_keep_a_green_inventory) ... ok
+2026-12-03T04:53:22.8083882Z test_unknown_component_cannot_hide_behind_a_target_mapping (__main__.ProductionDependencyCoverageTests.test_unknown_component_cannot_hide_behind_a_target_mapping) ... ok
+2026-12-03T04:53:22.8085018Z 
+2026-12-03T04:53:22.8085245Z ----------------------------------------------------------------------
+2026-12-03T04:53:22.8085941Z Ran 24 tests in 1.497s
+2026-12-03T04:53:22.8086149Z 
+2026-12-03T04:53:22.8086272Z OK
+2026-12-03T04:53:22.8291254Z ##[group]Run python3 tests/test_lx386_build.py -v
+2026-12-03T04:53:22.8291670Z [36;1mpython3 tests/test_lx386_build.py -v[0m
+2026-12-03T04:53:22.8339512Z shell: /usr/bin/bash -e {0}
+2026-12-03T04:53:22.8339775Z env:
+2026-12-03T04:53:22.8340054Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T04:53:22.8340519Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-03T04:53:22.8340955Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T04:53:22.8341337Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T04:53:22.8341722Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T04:53:22.8342103Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-03T04:53:22.8342504Z   PYTHONPATH: /home/runner/work/_temp/cowgol-build-metadata
+2026-12-03T04:53:22.8342838Z   COWGOL_REQUIRE_LX386_REFERENCE: 1
+2026-12-03T04:53:22.8343106Z ##[endgroup]
+2026-12-03T04:55:18.9871969Z test_isolated_default_target_fixtures_and_provider_recovery (__main__.Lx386BuildTests.test_isolated_default_target_fixtures_and_provider_recovery) ... ok
+2026-12-03T04:55:24.8288199Z test_unrelated_profiles_do_not_require_lx386_providers (__main__.Lx386BuildTests.test_unrelated_profiles_do_not_require_lx386_providers) ... ok
+2026-12-03T04:55:24.8342567Z 
+2026-12-03T04:55:24.8342856Z ----------------------------------------------------------------------
+2026-12-03T04:55:24.8343430Z Ran 2 tests in 121.932s
+2026-12-03T04:55:24.8343618Z 
+2026-12-03T04:55:24.8343710Z OK
+2026-12-03T04:55:24.8647559Z ##[group]Run python3 scripts/build-native.py -j2 target/lx386
+2026-12-03T04:55:24.8648069Z [36;1mpython3 scripts/build-native.py -j2 target/lx386[0m
+2026-12-03T04:55:24.8648575Z [36;1mpython3 -m unittest discover -s tests -p test_console_input.py -k lx386 -v[0m
+2026-12-03T04:55:24.8649148Z [36;1mpython3 -m unittest discover -s tests -p test_x86_division.py -k i386_divmods32 -v[0m
+2026-12-03T04:55:24.8697121Z shell: /usr/bin/bash -e {0}
+2026-12-03T04:55:24.8697393Z env:
+2026-12-03T04:55:24.8697675Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T04:55:24.8698184Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-03T04:55:24.8698625Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T04:55:24.8699243Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T04:55:24.8699636Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T04:55:24.8700053Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-03T04:55:24.8700457Z   PYTHONPATH: /home/runner/work/_temp/cowgol-build-metadata
+2026-12-03T04:55:24.8700798Z   COWGOL_REQUIRE_NATIVE_TESTS: 1
+2026-12-03T04:55:24.8701060Z ##[endgroup]
+2026-12-03T04:55:26.6776733Z [1/103] CC third_party/lemon/+lemon-cowgol/third_party/lemon/lemon-cowgol.c
+2026-12-03T04:55:26.6777916Z third_party/lemon/lemon-cowgol.c:4303:56: warning: data argument not used by format string [-Wformat-extra-args]
+2026-12-03T04:55:26.6778950Z  4303 |   fprintf(out,"var yy_lookahead: YYCODETYPE[] := {\n", n); lineno++;
+2026-12-03T04:55:26.6779577Z       |               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~  ^
+2026-12-03T04:55:26.6780392Z third_party/lemon/lemon-cowgol.c:4444:57: warning: data argument not used by format string [-Wformat-extra-args]
+2026-12-03T04:55:26.6781495Z  4444 |         fprintf(out, "sub destructor_%d() is # \n", sp->index, sp->name); lineno++;
+2026-12-03T04:55:26.6782239Z       |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~             ^
+2026-12-03T04:55:26.6783032Z third_party/lemon/lemon-cowgol.c:4523:30: warning: data argument not used by format string [-Wformat-extra-args]
+2026-12-03T04:55:26.6783889Z  4523 |         fprintf(out, "end if;\n", lineno++);
+2026-12-03T04:55:26.6784357Z       |                      ~~~~~~~~~~~  ^
+2026-12-03T04:55:26.6785157Z third_party/lemon/lemon-cowgol.c:4578:24: warning: data argument not used by format string [-Wformat-extra-args]
+2026-12-03T04:55:26.6786173Z  4578 |     fprintf(out, "\n", rp->iRule); lineno++;
+2026-12-03T04:55:26.6786647Z       |                  ~~~~  ^
+2026-12-03T04:55:26.6787051Z 4 warnings generated.
+2026-12-03T04:55:26.6811455Z [2/103] CC third_party/lemon/+lemon/third_party/lemon/lemon.c
+2026-12-03T04:55:26.8114535Z [3/103] MKIBURGCODES src/+iburgcodes
+2026-12-03T04:55:26.9894390Z [4/103] CLINK third_party/lemon/+lemon
+2026-12-03T04:55:27.1242107Z [5/103] CLINK third_party/lemon/+lemon-cowgol
+2026-12-03T04:55:27.1344778Z [6/103] LEMON tools/newgen/+parser
+2026-12-03T04:55:27.4666336Z [7/103] CC tools/newgen/+newgen/tools/newgen/main.c
+2026-12-03T04:55:27.4667574Z tools/newgen/main.c:80:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+2026-12-03T04:55:27.4668555Z    80 | }
+2026-12-03T04:55:27.4668955Z       | ^
+2026-12-03T04:55:27.4669598Z tools/newgen/main.c:93:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+2026-12-03T04:55:27.4670335Z    93 | }
+2026-12-03T04:55:27.4670626Z       | ^
+2026-12-03T04:55:27.4671427Z tools/newgen/main.c:732:47: warning: format specifies type 'unsigned int' but the argument has type 'uint64_t' (aka 'unsigned long') [-Wformat]
+2026-12-03T04:55:27.4672836Z   732 |         fprintf(outhfp, "const ALL_REGS := 0x%x;\n", ((uint64_t)1<<registercount) - 1);
+2026-12-03T04:55:27.4673735Z       |                                              ~~      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-03T04:55:27.4674379Z       |                                              %lx
+2026-12-03T04:55:27.4675835Z 3 warnings generated.
+2026-12-03T04:55:27.7699715Z [8/103] CC tools/newgen/+newgen/tools/newgen/utils.c
+2026-12-03T04:55:28.0707453Z [9/103] CC bootstrap/+cowfe/bootstrap/cowfe-cgen.bootstrap.c
+2026-12-03T04:55:28.0885011Z [10/103] CC tools/newgen/+newgen/tools/newgen/+parser/parser.c
+2026-12-03T04:55:28.2355344Z [11/103] LEMON-COWGOL src/cowfe/+parser
+2026-12-03T04:55:28.3734581Z [12/103] MKCOBOUT src/+coboutcoh
+2026-12-03T04:55:28.3822226Z [13/103] CC tools/newgen/+newgen/tools/newgen/lexer.c
+2026-12-03T04:55:28.5105149Z [14/103] MKMIDCODESFE src/+midcodesfecoh
+2026-12-03T04:55:28.5519614Z [15/103] COPY src/cowfe/+arch-cgen
+2026-12-03T04:55:28.8276371Z [16/103] CLINK bootstrap/+cowfe
+2026-12-03T04:55:29.2151478Z [17/103] CC bootstrap/+cowwrap/bootstrap/cowwrap.bootstrap.c
+2026-12-03T04:55:29.2400825Z [18/103] CC bootstrap/+cowbe/bootstrap/cowbe-cgen.bootstrap.c
+2026-12-03T04:55:29.4166820Z [19/103] NEWGEN-PREPROCESS src/cowbe/+src/cowbe/+gen-cgen/preprocessed
+2026-12-03T04:55:29.5277990Z [20/103] CLINK tools/newgen/+newgen
+2026-12-03T04:55:29.7436867Z [21/103] CLINK bootstrap/+cowbe
+2026-12-03T04:55:29.9909575Z [22/103] CC bootstrap/+cowlink/bootstrap/cowlink-cgen.bootstrap.c
+2026-12-03T04:55:30.0556097Z [23/103] CLINK bootstrap/+cowwrap
+2026-12-03T04:55:30.1903351Z [24/103] NEWGEN src/cowbe/+gen-cgen
+2026-12-03T04:55:30.2710554Z [25/103] COWFE-NCGEN src/cowfe/+src/cowfe/+src/cowfe/+cowfe-for-cgen-with-ncgen/main/cowfe
+2026-12-03T04:55:30.3266494Z [26/103] MKMIDCODESBE src/+midcodesbecoh
+2026-12-03T04:55:30.4053718Z [27/103] MKCOBIN src/+cobincoh
+2026-12-03T04:55:30.6346580Z [28/103] CLINK bootstrap/+cowlink
+2026-12-03T04:55:30.7704997Z [29/103] COWBE-NCGEN src/cowfe/+src/cowfe/+cowfe-for-cgen-with-ncgen/main
+2026-12-03T04:55:30.8082508Z [30/103] COWWRAP-NCGEN rt/cgen/+cowgolcoo
+2026-12-03T04:55:30.9755195Z [31/103] COPY src/cowlink/+arch-cgen
+2026-12-03T04:55:31.0141977Z [32/103] COWFE-NCGEN src/cowbe/+src/cowbe/+src/cowbe/+cowbe-for-cgen-with-ncgen/main/cowfe
+2026-12-03T04:55:31.2368069Z [33/103] COWLINK-NCGEN src/cowfe/+src/cowfe/+cowfe-for-cgen-with-ncgen/cowlink
+2026-12-03T04:55:31.3062577Z [34/103] COWBE-NCGEN src/cowbe/+src/cowbe/+cowbe-for-cgen-with-ncgen/main
+2026-12-03T04:55:31.4264366Z [35/103] COWFE-NCGEN src/cowlink/+src/cowlink/+src/cowlink/+cowlink-for-cgen-with-ncgen/main/cowfe
+2026-12-03T04:55:31.6603493Z [36/103] COWLINK-NCGEN src/cowbe/+src/cowbe/+cowbe-for-cgen-with-ncgen/cowlink
+2026-12-03T04:55:31.8667273Z [37/103] COWBE-NCGEN src/cowlink/+src/cowlink/+cowlink-for-cgen-with-ncgen/main
+2026-12-03T04:55:32.0387803Z [38/103] COPY src/cowfe/+arch-80386
+2026-12-03T04:55:32.2377589Z [39/103] CC src/cowfe/+cowfe-for-cgen-with-ncgen/src/cowfe/+src/cowfe/+cowfe-for-cgen-with-ncgen/cowlink/cowfe-for-cgen-with-ncgen.c
+2026-12-03T04:55:32.5561670Z [40/103] CLINK src/cowfe/+cowfe-for-cgen-with-ncgen
+2026-12-03T04:55:32.7435034Z [41/103] CC src/cowbe/+cowbe-for-cgen-with-ncgen/src/cowbe/+src/cowbe/+cowbe-for-cgen-with-ncgen/cowlink/cowbe-for-cgen-with-ncgen.c
+2026-12-03T04:55:32.7513149Z [42/103] COWLINK-NCGEN src/cowlink/+src/cowlink/+cowlink-for-cgen-with-ncgen/cowlink
+2026-12-03T04:55:32.9181899Z [43/103] NEWGEN-PREPROCESS src/cowbe/+src/cowbe/+gen-80386/preprocessed
+2026-12-03T04:55:33.0642183Z [44/103] CLINK src/cowbe/+cowbe-for-cgen-with-ncgen
+2026-12-03T04:55:33.3452836Z [45/103] COWFE-NNCGEN src/cowfe/+src/cowfe/+src/cowfe/+cowfe-for-80386-with-nncgen/main/cowfe
+2026-12-03T04:55:33.3687974Z [46/103] CC src/cowlink/+cowlink-for-cgen-with-ncgen/src/cowlink/+src/cowlink/+cowlink-for-cgen-with-ncgen/cowlink/cowlink-for-cgen-with-ncgen.c
+2026-12-03T04:55:33.4788839Z [47/103] NEWGEN src/cowbe/+gen-80386
+2026-12-03T04:55:33.6749996Z [48/103] CLINK src/cowlink/+cowlink-for-cgen-with-ncgen
+2026-12-03T04:55:33.8446303Z [49/103] COWBE-NNCGEN src/cowfe/+src/cowfe/+cowfe-for-80386-with-nncgen/main
+2026-12-03T04:55:33.9220942Z [50/103] COWFE-NCGEN src/cowbe/+src/cowbe/+src/cowbe/+cowbe-for-80386-with-ncgen/main/cowfe
+2026-12-03T04:55:34.0125838Z [51/103] COPY src/cowlink/+arch-lx386
+2026-12-03T04:55:34.1866694Z [52/103] COWLINK-NNCGEN src/cowfe/+src/cowfe/+cowfe-for-80386-with-nncgen/cowlink
+2026-12-03T04:55:34.3272661Z [53/103] COWBE-NCGEN src/cowbe/+src/cowbe/+cowbe-for-80386-with-ncgen/main
+2026-12-03T04:55:34.3733643Z [54/103] COWFE-NCGEN src/cowlink/+src/cowlink/+src/cowlink/+cowlink-for-lx386-with-ncgen/main/cowfe
+2026-12-03T04:55:34.6080832Z [55/103] COWLINK-NCGEN src/cowbe/+src/cowbe/+cowbe-for-80386-with-ncgen/cowlink
+2026-12-03T04:55:34.8177150Z [56/103] COWBE-NCGEN src/cowlink/+src/cowlink/+cowlink-for-lx386-with-ncgen/main
+2026-12-03T04:55:35.0006522Z [57/103] COWFE-NCGEN src/cowwrap/+src/cowwrap/+src/cowwrap/+cowwrap-with-ncgen/main/cowfe
+2026-12-03T04:55:35.2531729Z [58/103] CC src/cowfe/+cowfe-for-80386-with-nncgen/src/cowfe/+src/cowfe/+cowfe-for-80386-with-nncgen/cowlink/cowfe-for-80386-with-nncgen.c
+2026-12-03T04:55:35.5687274Z [59/103] CLINK src/cowfe/+cowfe-for-80386-with-nncgen
+2026-12-03T04:55:35.7419198Z [60/103] CC src/cowbe/+cowbe-for-80386-with-ncgen/src/cowbe/+src/cowbe/+cowbe-for-80386-with-ncgen/cowlink/cowbe-for-80386-with-ncgen.c
+2026-12-03T04:55:35.7605555Z [61/103] COWLINK-NCGEN src/cowlink/+src/cowlink/+cowlink-for-lx386-with-ncgen/cowlink
+2026-12-03T04:55:35.9371843Z [62/103] COWBE-NCGEN src/cowwrap/+src/cowwrap/+cowwrap-with-ncgen/main
+2026-12-03T04:55:36.0797430Z [63/103] CLINK src/cowbe/+cowbe-for-80386-with-ncgen
+2026-12-03T04:55:36.2548018Z [64/103] COWFE-LX386 examples/+examples/+examples/+argv-for-lx386/main/cowfe
+2026-12-03T04:55:36.3914730Z [65/103] CC src/cowlink/+cowlink-for-lx386-with-ncgen/src/cowlink/+src/cowlink/+cowlink-for-lx386-with-ncgen/cowlink/cowlink-for-lx386-with-ncgen.c
+2026-12-03T04:55:36.4355247Z [66/103] COWFE-LX386 examples/+examples/+examples/+file-for-lx386/main/cowfe
+2026-12-03T04:55:36.5703759Z [67/103] COWFE-LX386 examples/+examples/+examples/+filetester-for-lx386/main/cowfe
+2026-12-03T04:55:36.6156706Z [68/103] COWFE-LX386 examples/+examples/+examples/+helloworld-for-lx386/main/cowfe
+2026-12-03T04:55:36.7526190Z [69/103] COWFE-LX386 examples/+examples/+examples/+icando-for-lx386/main/cowfe
+2026-12-03T04:55:36.7962876Z [70/103] COWFE-LX386 examples/+examples/+examples/+mandel-for-lx386/main/cowfe
+2026-12-03T04:55:36.9455076Z [71/103] COWLINK-NCGEN src/cowwrap/+src/cowwrap/+cowwrap-with-ncgen/cowlink
+2026-12-03T04:55:37.1208859Z [72/103] CLINK src/cowlink/+cowlink-for-lx386-with-ncgen
+2026-12-03T04:55:37.1308653Z [73/103] COWWRAP-NCGEN rt/lx386/+cowgolcoo
+2026-12-03T04:55:37.3112094Z [74/103] COWBE-LX386 examples/+examples/+argv-for-lx386/main
+2026-12-03T04:55:37.3310539Z [75/103] COWBE-LX386 examples/+examples/+file-for-lx386/main
+2026-12-03T04:55:37.4954729Z [76/103] COWBE-LX386 examples/+examples/+filetester-for-lx386/main
+2026-12-03T04:55:37.5097470Z [77/103] COWBE-LX386 examples/+examples/+helloworld-for-lx386/main
+2026-12-03T04:55:37.6723857Z [78/103] COWBE-LX386 examples/+examples/+icando-for-lx386/main
+2026-12-03T04:55:37.6874774Z [79/103] COWBE-LX386 examples/+examples/+mandel-for-lx386/main
+2026-12-03T04:55:37.8608831Z [80/103] COWLINK-LX386 examples/+examples/+argv-for-lx386/cowlink
+2026-12-03T04:55:38.0329287Z [81/103] COWLINK-LX386 examples/+examples/+file-for-lx386/cowlink
+2026-12-03T04:55:38.0668495Z [82/103] CC src/cowwrap/+cowwrap-with-ncgen/src/cowwrap/+src/cowwrap/+cowwrap-with-ncgen/cowlink/cowwrap-with-ncgen.c
+2026-12-03T04:55:38.2059732Z [83/103] COWLINK-LX386 examples/+examples/+filetester-for-lx386/cowlink
+2026-12-03T04:55:38.2362743Z [84/103] COWLINK-LX386 examples/+examples/+helloworld-for-lx386/cowlink
+2026-12-03T04:55:38.3760647Z [85/103] COWLINK-LX386 examples/+examples/+icando-for-lx386/cowlink
+2026-12-03T04:55:38.4070763Z [86/103] COWLINK-LX386 examples/+examples/+mandel-for-lx386/cowlink
+2026-12-03T04:55:38.6922317Z [87/103] CLINK src/cowwrap/+cowwrap-with-ncgen
+2026-12-03T04:55:38.7223967Z [88/103] ASM-LLVM-I386 examples/+argv-for-lx386
+2026-12-03T04:55:38.9882138Z [89/103] ASM-LLVM-I386 examples/+file-for-lx386
+2026-12-03T04:55:39.0323893Z [90/103] ASM-LLVM-I386 examples/+filetester-for-lx386
+2026-12-03T04:55:39.3006680Z [91/103] ASM-LLVM-I386 examples/+helloworld-for-lx386
+2026-12-03T04:55:39.3427882Z [92/103] ASM-LLVM-I386 examples/+icando-for-lx386
+2026-12-03T04:55:39.5083872Z [93/103] EXPORT src/+lx386/bin/cowfe-lx386
+2026-12-03T04:55:39.6100890Z [94/103] ASM-LLVM-I386 examples/+mandel-for-lx386
+2026-12-03T04:55:39.6757100Z [95/103] EXPORT src/+lx386/bin/cowbe-lx386
+2026-12-03T04:55:39.7775244Z [96/103] EXPORT src/+lx386/bin/cowlink-lx386
+2026-12-03T04:55:39.8418672Z [97/103] EXPORT src/+lx386/bin/cowwrap-lx386
+2026-12-03T04:55:39.9428408Z [98/103] EXPORT +target-lx386/bin/targets/lx386/argv.exe
+2026-12-03T04:55:40.0080553Z [99/103] EXPORT +target-lx386/bin/targets/lx386/file.exe
+2026-12-03T04:55:40.1099641Z [100/103] EXPORT +target-lx386/bin/targets/lx386/filetester.exe
+2026-12-03T04:55:40.1756760Z [101/103] EXPORT +target-lx386/bin/targets/lx386/helloworld.exe
+2026-12-03T04:55:40.2776734Z [102/103] EXPORT +target-lx386/bin/targets/lx386/icando.exe
+2026-12-03T04:55:40.3416533Z [103/103] EXPORT +target-lx386/bin/targets/lx386/mandel.exe
+2026-12-03T04:55:40.4237384Z test_codegen_lx386 (test_console_input.ConsoleInputTests.test_codegen_lx386) ... ok
+2026-12-03T04:55:40.6102114Z test_input_lx386 (test_console_input.ConsoleInputTests.test_input_lx386) ... ok
+2026-12-03T04:55:40.6105090Z 
+2026-12-03T04:55:40.6105495Z ----------------------------------------------------------------------
+2026-12-03T04:55:40.6106462Z Ran 2 tests in 0.197s
+2026-12-03T04:55:40.6106779Z 
+2026-12-03T04:55:40.6107089Z OK
+2026-12-03T04:55:40.6811603Z test_i386_divmods32_runtime_helper (test_x86_division.X86DivisionTests.test_i386_divmods32_runtime_helper) ... FAIL
+2026-12-03T04:55:40.6812428Z 
+2026-12-03T04:55:40.6812644Z ======================================================================
+2026-12-03T04:55:40.6813287Z FAIL: test_i386_divmods32_runtime_helper (test_x86_division.X86DivisionTests.test_i386_divmods32_runtime_helper)
+2026-12-03T04:55:40.6813870Z ----------------------------------------------------------------------
+2026-12-03T04:55:40.6814269Z Traceback (most recent call last):
+2026-12-03T04:55:40.6820771Z   File "/home/runner/work/cowgol/cowgol/tests/test_x86_division.py", line 153, in test_i386_divmods32_runtime_helper
+2026-12-03T04:55:40.6821409Z     binary = self.compile("lx386", program)
+2026-12-03T04:55:40.6821720Z              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-03T04:55:40.6822217Z   File "/home/runner/work/cowgol/cowgol/tests/test_x86_division.py", line 113, in compile
+2026-12-03T04:55:40.6822818Z     self.require(all(tools) and runtime.is_file(), "i386 native compiler/runtime not built")
+2026-12-03T04:55:40.6823424Z   File "/home/runner/work/cowgol/cowgol/tests/test_x86_division.py", line 84, in require
+2026-12-03T04:55:40.6823862Z     self.fail(message)
+2026-12-03T04:55:40.6824143Z AssertionError: i386 native compiler/runtime not built
+2026-12-03T04:55:40.6824385Z 
+2026-12-03T04:55:40.6824540Z ----------------------------------------------------------------------
+2026-12-03T04:55:40.6824877Z Ran 1 test in 0.002s
+2026-12-03T04:55:40.6825052Z 
+2026-12-03T04:55:40.6825314Z FAILED (failures=1)
+2026-12-03T04:55:40.6927416Z ##[error]Process completed with exit code 1.
+2026-12-03T04:55:40.7033698Z ##[group]Run actions/upload-artifact@v4
+2026-12-03T04:55:40.7034054Z with:
+2026-12-03T04:55:40.7034351Z   name: lx386-llvm-linux-evidence
+2026-12-03T04:55:40.7036278Z   path: .obj/lx386-build-test/receipt.json
+.obj/lx386-build-test/*/source-inputs.json
+.obj/lx386-build-test/*/*.stdout
+.obj/lx386-build-test/*/*.stderr
+.obj/lx386-build-test/*/*.jsonl
+.obj/lx386-build-test/*/reference/
+.obj/lx386-build-test/*/source/.obj/host-toolchain.json
+.obj/lx386-build-test/*/source/.obj/tests/**/*.elf
+.obj/lx386-build-test/*/source/.obj/tests/**/*.s
+.obj/lx386-build-test/*/source/.obj/tests/**/*.bad
+.obj/lx386-build-test/*/source/bin/targets/lx386/
+
+2026-12-03T04:55:40.7038115Z   include-hidden-files: true
+2026-12-03T04:55:40.7038481Z   if-no-files-found: error
+2026-12-03T04:55:40.7038731Z   compression-level: 6
+2026-12-03T04:55:40.7038968Z   overwrite: false
+2026-12-03T04:55:40.7039268Z env:
+2026-12-03T04:55:40.7039570Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T04:55:40.7040128Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-03T04:55:40.7040578Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T04:55:40.7041061Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T04:55:40.7041447Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T04:55:40.7041930Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-03T04:55:40.7042331Z   PYTHONPATH: /home/runner/work/_temp/cowgol-build-metadata
+2026-12-03T04:55:40.7042760Z ##[endgroup]
+2026-12-03T04:55:40.8797708Z (node:11230) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T04:55:40.8798845Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T04:55:43.1134649Z With the provided path, there will be 781 files uploaded
+2026-12-03T04:55:43.1140495Z Artifact name is valid!
+2026-12-03T04:55:43.1141049Z Root directory input is valid!
+2026-12-03T04:55:43.5069362Z Beginning upload of artifact content to blob storage
+2026-12-03T04:55:43.8743393Z (node:11230) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-03T04:55:44.4248156Z Uploaded bytes 928793
+2026-12-03T04:55:44.4830102Z Finished uploading artifact content to blob storage!
+2026-12-03T04:55:44.4831222Z SHA256 digest of uploaded artifact zip is cc829f08774851e862453daf0f68d3cf0686fa6b1499087c53438a8f2b94289d
+2026-12-03T04:55:44.4832659Z Finalizing artifact upload
+2026-12-03T04:55:44.8583214Z Artifact lx386-llvm-linux-evidence.zip successfully finalized. Artifact ID 15687002124
+2026-12-03T04:55:44.8584519Z Artifact lx386-llvm-linux-evidence has been successfully uploaded! Final size is 928793 bytes. Artifact ID is 15687002124
+2026-12-03T04:55:44.8592113Z Artifact download URL: https://github.com/CrispStrobe/cowgol/actions/runs/47037059265/artifacts/15687002124
+2026-12-03T04:55:44.8933665Z Post job cleanup.
+2026-12-03T04:55:44.9851018Z [command]/usr/bin/git version
+2026-12-03T04:55:44.9898377Z git version 2.56.1
+2026-12-03T04:55:44.9937594Z Temporarily overriding HOME='/home/runner/work/_temp/8886d9ae-2df4-41c3-8f41-70caa132f900' before making global git config changes
+2026-12-03T04:55:44.9938720Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T04:55:44.9943315Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cowgol/cowgol
+2026-12-03T04:55:44.9991560Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T04:55:45.0057873Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T04:55:45.0363161Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T04:55:45.0408688Z http.https://github.com/.extraheader
+2026-12-03T04:55:45.0416606Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-03T04:55:45.0484197Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T04:55:45.0785561Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T04:55:45.0857908Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T04:55:45.1340442Z Cleaning up orphan processes
+2026-12-03T04:55:45.1733305Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
