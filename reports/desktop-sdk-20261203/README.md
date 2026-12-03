@@ -44,6 +44,18 @@ files remain regular and independently hashed. The corrected candidate needs
 its own complete local and hosted qualification; the first refusal is not
 relabeled as a successful run.
 
+### First real package-build failure
+
+The [second local receipt](initial-build-goal-failure.json) and
+[build diagnostic](initial-build-goal-failure.log) bind the next refusal to
+public producer `38145101bc9c3b001fc88a8bfa2bd8b078d48d93`. Its copied
+source preserves and verifies all eight retained links, but Ninja rejects
+the producer's `src/cowfe+cowfe-for-cgen-with-ncgen` goal before compilation.
+The producer now requests the actual `src/cowfe/+cowfe-for-cgen-with-ncgen`
+graph spelling, consistently for all four stages and both generations.
+This is a build invocation repair; fixed-point and consumer checks remain
+unchanged. The corrected candidate requires a fresh complete execution.
+
 The initial path-based gate review selects 18 existing actual jobs across
 eight workflows, plus the four new desktop jobs. Recompute the final source
 diff before integration. Keep queued/cancelled/skipped jobs distinct from

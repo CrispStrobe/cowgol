@@ -190,7 +190,7 @@ def package(args):
     provider, compiler, archiver, host = provider_for(args.provider, args.cc)
     protected = provider_paths(provider) + [objdir]
     safe_destination(output, tracked, protected)
-    goals = [f"src/{stage}+{stage_name(stage, generation)}"
+    goals = [f"src/{stage}/+{stage_name(stage, generation)}"
              for stage in STAGES for generation in ("ncgen", "nncgen")]
     subprocess.run([sys.executable, str(ROOT / "scripts/build-native.py"),
                     "--objdir", args.objdir, f"-j{args.jobs}", *goals],
