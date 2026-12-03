@@ -198,6 +198,15 @@ def _pc86(image):
     return {"format": "ack-pc86", "fileBytes": len(image)}
 
 
+def _dos_com(image):
+    # ACK's msdos86 platform writes a raw .COM program, loaded at 0x0100 in
+    # one 64 KiB segment; an MZ or ELF header is a different format.
+    _require(0 < len(image) <= 0xFF00, "DOS .COM program is empty or exceeds one segment")
+    _require(image[:2] not in (b"MZ", b"ZM") and image[:4] != b"\x7fELF",
+             "DOS output must be a raw .COM program")
+    return {"format": "ack-msdos86-com", "fileBytes": len(image)}
+
+
 def validate_image(path, target):
     """Read and validate a regular staged file, returning format metadata.
 
@@ -205,7 +214,7 @@ def validate_image(path, target):
     File size is bounded before reading; symlink/hardlink aliases and special
     files cannot be published as compiler-produced images.
     """
-    if target not in ("em44", "linux386", "em22", "cpm", "pc86"):
+    if target not in ("em44", "linux386", "em22", "cpm", "pc86", "msdos86"):
         raise ImageError("unsupported ACK image target: %r" % target)
     path = Path(path)
     try:
@@ -226,4 +235,5 @@ def validate_image(path, target):
     except OSError as error:
         raise ImageError("cannot read ACK output: %s" % error) from error
     return {"em44": _em44, "linux386": _linux386,
-            "em22": lambda data: _em(data, 2), "cpm": _cpm, "pc86": _pc86}[target](image)
+            "em22": lambda data: _em(data, 2), "cpm": _cpm, "pc86": _pc86,
+            "msdos86": _dos_com}[target](image)
