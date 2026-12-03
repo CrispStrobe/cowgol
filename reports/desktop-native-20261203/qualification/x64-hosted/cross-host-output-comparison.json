@@ -1,0 +1,370 @@
+{
+  "sourceTree": "1f10614467ace62a827ff13c56f9e5658ec4e786",
+  "inputAudits": [
+    {
+      "role": "local-x86_64",
+      "auditSha256": "83d3f7f0c7cb8670e878f0cbe1f4cc26b05bf21d872da3eb012ad7148c850c7f",
+      "source": "5bddeee37709e8649b6e2f669108972223136847"
+    },
+    {
+      "role": "hosted-aarch64",
+      "auditSha256": "819f74d1881458551fb8d32e9bfdae8b7f77b35424a9bbfec9d811456d482da3",
+      "source": "fd9005777fd9e0a3210c81d480536f4bd178fe22"
+    },
+    {
+      "role": "hosted-x86_64",
+      "auditSha256": "b1aaa8ff21bdfa955ec07272ae4315f3fd109564dbf38c3f35f4fcbee749c41c",
+      "source": "fd9005777fd9e0a3210c81d480536f4bd178fe22"
+    }
+  ],
+  "crossTargetProductionImagesCompared": 36,
+  "cpmRuntimeObjectsCompared": 2,
+  "allRecordedHashesAgree": true,
+  "scope": "Read-only comparison of the three completed producer receipts on the same source tree. No additional compiler execution; actual native-host binaries retain their separate architecture/provider qualifications.",
+  "images": [
+    {
+      "path": "bin/examples/argv-for-ncpm.com",
+      "sha256ByProducer": {
+        "local-x86_64": "47952a26796587fbb33ce1708e956d8d1ba5786e64ace4345e10d9c93c41255a",
+        "hosted-aarch64": "47952a26796587fbb33ce1708e956d8d1ba5786e64ace4345e10d9c93c41255a",
+        "hosted-x86_64": "47952a26796587fbb33ce1708e956d8d1ba5786e64ace4345e10d9c93c41255a"
+      },
+      "identical": true
+    },
+    {
+      "path": "bin/examples/file-for-ncpm.com",
+      "sha256ByProducer": {
+        "local-x86_64": "b5a93f1cf755092c79a4479de40feaebe99b177ab968d4d6f7f93df25a92a6f8",
+        "hosted-aarch64": "b5a93f1cf755092c79a4479de40feaebe99b177ab968d4d6f7f93df25a92a6f8",
+        "hosted-x86_64": "b5a93f1cf755092c79a4479de40feaebe99b177ab968d4d6f7f93df25a92a6f8"
+      },
+      "identical": true
+    },
+    {
+      "path": "bin/examples/filetester-for-ncpm.com",
+      "sha256ByProducer": {
+        "local-x86_64": "518728f83c2f48d51facc81a40cc53ada3298c69e6b5090a5948bcac8dad4e33",
+        "hosted-aarch64": "518728f83c2f48d51facc81a40cc53ada3298c69e6b5090a5948bcac8dad4e33",
+        "hosted-x86_64": "518728f83c2f48d51facc81a40cc53ada3298c69e6b5090a5948bcac8dad4e33"
+      },
+      "identical": true
+    },
+    {
+      "path": "bin/examples/helloworld-for-ncpm.com",
+      "sha256ByProducer": {
+        "local-x86_64": "db7578c8865e5ceb0a04fe7bd6f6f8c67151e121b7220ef1fe810551c7aae7fb",
+        "hosted-aarch64": "db7578c8865e5ceb0a04fe7bd6f6f8c67151e121b7220ef1fe810551c7aae7fb",
+        "hosted-x86_64": "db7578c8865e5ceb0a04fe7bd6f6f8c67151e121b7220ef1fe810551c7aae7fb"
+      },
+      "identical": true
+    },
+    {
+      "path": "bin/examples/icando-for-ncpm.com",
+      "sha256ByProducer": {
+        "local-x86_64": "54463c87b63331d0fb6844f3213364884f9404d89fa3152f2e1ca15baf2b8fa4",
+        "hosted-aarch64": "54463c87b63331d0fb6844f3213364884f9404d89fa3152f2e1ca15baf2b8fa4",
+        "hosted-x86_64": "54463c87b63331d0fb6844f3213364884f9404d89fa3152f2e1ca15baf2b8fa4"
+      },
+      "identical": true
+    },
+    {
+      "path": "bin/examples/mandel-for-ncpm.com",
+      "sha256ByProducer": {
+        "local-x86_64": "8a4bd9dad12778b9f10f050ba8798409f4f6ae3ec6359a854316d5ce27abeb7b",
+        "hosted-aarch64": "8a4bd9dad12778b9f10f050ba8798409f4f6ae3ec6359a854316d5ce27abeb7b",
+        "hosted-x86_64": "8a4bd9dad12778b9f10f050ba8798409f4f6ae3ec6359a854316d5ce27abeb7b"
+      },
+      "identical": true
+    },
+    {
+      "path": "bin/examples/argv-for-ncpmz.com",
+      "sha256ByProducer": {
+        "local-x86_64": "53d1d9a7c1b1feeb9afc848b3ff7efae5d5c4bfa83bd74588eb3d08a7d2453bb",
+        "hosted-aarch64": "53d1d9a7c1b1feeb9afc848b3ff7efae5d5c4bfa83bd74588eb3d08a7d2453bb",
+        "hosted-x86_64": "53d1d9a7c1b1feeb9afc848b3ff7efae5d5c4bfa83bd74588eb3d08a7d2453bb"
+      },
+      "identical": true
+    },
+    {
+      "path": "bin/examples/file-for-ncpmz.com",
+      "sha256ByProducer": {
+        "local-x86_64": "14a48905eb8b0b479aae72ecc62266273eb0cf5bca56327738b9052197023030",
+        "hosted-aarch64": "14a48905eb8b0b479aae72ecc62266273eb0cf5bca56327738b9052197023030",
+        "hosted-x86_64": "14a48905eb8b0b479aae72ecc62266273eb0cf5bca56327738b9052197023030"
+      },
+      "identical": true
+    },
+    {
+      "path": "bin/examples/filetester-for-ncpmz.com",
+      "sha256ByProducer": {
+        "local-x86_64": "e536629096e7740a3cbac7820301a9dd6575f1b03788a85bc50aa4d5504f0924",
+        "hosted-aarch64": "e536629096e7740a3cbac7820301a9dd6575f1b03788a85bc50aa4d5504f0924",
+        "hosted-x86_64": "e536629096e7740a3cbac7820301a9dd6575f1b03788a85bc50aa4d5504f0924"
+      },
+      "identical": true
+    },
+    {
+      "path": "bin/examples/helloworld-for-ncpmz.com",
+      "sha256ByProducer": {
+        "local-x86_64": "1350115d2f9837f2c52290ab16778e044b575733b70716e28e30ebfd3675da34",
+        "hosted-aarch64": "1350115d2f9837f2c52290ab16778e044b575733b70716e28e30ebfd3675da34",
+        "hosted-x86_64": "1350115d2f9837f2c52290ab16778e044b575733b70716e28e30ebfd3675da34"
+      },
+      "identical": true
+    },
+    {
+      "path": "bin/examples/icando-for-ncpmz.com",
+      "sha256ByProducer": {
+        "local-x86_64": "dbd02ba9a40abba7f1cc79e4e20cb32bd357048e6b6729544ed56c9dcbc3823d",
+        "hosted-aarch64": "dbd02ba9a40abba7f1cc79e4e20cb32bd357048e6b6729544ed56c9dcbc3823d",
+        "hosted-x86_64": "dbd02ba9a40abba7f1cc79e4e20cb32bd357048e6b6729544ed56c9dcbc3823d"
+      },
+      "identical": true
+    },
+    {
+      "path": "bin/examples/mandel-for-ncpmz.com",
+      "sha256ByProducer": {
+        "local-x86_64": "a5340d496dc3ec2a7c99eace50ccd2bb081898ef2b30f09543be9b6be92afdbc",
+        "hosted-aarch64": "a5340d496dc3ec2a7c99eace50ccd2bb081898ef2b30f09543be9b6be92afdbc",
+        "hosted-x86_64": "a5340d496dc3ec2a7c99eace50ccd2bb081898ef2b30f09543be9b6be92afdbc"
+      },
+      "identical": true
+    },
+    {
+      "path": "bin/examples/argv-for-unixv7.exe",
+      "sha256ByProducer": {
+        "local-x86_64": "7c499ac2661ac35dccc5141d52036c9b6e23533482cd6a644c0e7f4c097793ae",
+        "hosted-aarch64": "7c499ac2661ac35dccc5141d52036c9b6e23533482cd6a644c0e7f4c097793ae",
+        "hosted-x86_64": "7c499ac2661ac35dccc5141d52036c9b6e23533482cd6a644c0e7f4c097793ae"
+      },
+      "identical": true
+    },
+    {
+      "path": "bin/examples/file-for-unixv7.exe",
+      "sha256ByProducer": {
+        "local-x86_64": "04171b55c85eecdde00dfa50b301606e92edc04eb6cfd18b8474804ec0499831",
+        "hosted-aarch64": "04171b55c85eecdde00dfa50b301606e92edc04eb6cfd18b8474804ec0499831",
+        "hosted-x86_64": "04171b55c85eecdde00dfa50b301606e92edc04eb6cfd18b8474804ec0499831"
+      },
+      "identical": true
+    },
+    {
+      "path": "bin/examples/filetester-for-unixv7.exe",
+      "sha256ByProducer": {
+        "local-x86_64": "26cac48fe7da3697fb632302efe354f1ca0c2a118a72464e7fe0b61e80268c45",
+        "hosted-aarch64": "26cac48fe7da3697fb632302efe354f1ca0c2a118a72464e7fe0b61e80268c45",
+        "hosted-x86_64": "26cac48fe7da3697fb632302efe354f1ca0c2a118a72464e7fe0b61e80268c45"
+      },
+      "identical": true
+    },
+    {
+      "path": "bin/examples/helloworld-for-unixv7.exe",
+      "sha256ByProducer": {
+        "local-x86_64": "9e0206fdee77966b38b7b0d6a1fdce80d0d175d2257170ad2891705a8dfd2ac0",
+        "hosted-aarch64": "9e0206fdee77966b38b7b0d6a1fdce80d0d175d2257170ad2891705a8dfd2ac0",
+        "hosted-x86_64": "9e0206fdee77966b38b7b0d6a1fdce80d0d175d2257170ad2891705a8dfd2ac0"
+      },
+      "identical": true
+    },
+    {
+      "path": "bin/examples/icando-for-unixv7.exe",
+      "sha256ByProducer": {
+        "local-x86_64": "c5494d804dc9d811652988d6f168075bc3c398c43ad21e71a2141c5c86a405c5",
+        "hosted-aarch64": "c5494d804dc9d811652988d6f168075bc3c398c43ad21e71a2141c5c86a405c5",
+        "hosted-x86_64": "c5494d804dc9d811652988d6f168075bc3c398c43ad21e71a2141c5c86a405c5"
+      },
+      "identical": true
+    },
+    {
+      "path": "bin/examples/mandel-for-unixv7.exe",
+      "sha256ByProducer": {
+        "local-x86_64": "1bb9189bcac9e3a7a85a176c02d88b8aa49063f834c8c2be303863551243c461",
+        "hosted-aarch64": "1bb9189bcac9e3a7a85a176c02d88b8aa49063f834c8c2be303863551243c461",
+        "hosted-x86_64": "1bb9189bcac9e3a7a85a176c02d88b8aa49063f834c8c2be303863551243c461"
+      },
+      "identical": true
+    },
+    {
+      "path": "bin/examples/argv-for-bk10dx.exe",
+      "sha256ByProducer": {
+        "local-x86_64": "a5a03091e3981060283f71226e73dd9c88c093eae27df69c61120964e6f67f1d",
+        "hosted-aarch64": "a5a03091e3981060283f71226e73dd9c88c093eae27df69c61120964e6f67f1d",
+        "hosted-x86_64": "a5a03091e3981060283f71226e73dd9c88c093eae27df69c61120964e6f67f1d"
+      },
+      "identical": true
+    },
+    {
+      "path": "bin/examples/file-for-bk10dx.exe",
+      "sha256ByProducer": {
+        "local-x86_64": "9dd7aaf14ada82c94c0d3e117f20eff6afd9acafb1060c631002337aff26b617",
+        "hosted-aarch64": "9dd7aaf14ada82c94c0d3e117f20eff6afd9acafb1060c631002337aff26b617",
+        "hosted-x86_64": "9dd7aaf14ada82c94c0d3e117f20eff6afd9acafb1060c631002337aff26b617"
+      },
+      "identical": true
+    },
+    {
+      "path": "bin/examples/filetester-for-bk10dx.exe",
+      "sha256ByProducer": {
+        "local-x86_64": "b52fa5742c9a919828ec661e6052a8a76fde05c679ec15f4694ae01278ab5cca",
+        "hosted-aarch64": "b52fa5742c9a919828ec661e6052a8a76fde05c679ec15f4694ae01278ab5cca",
+        "hosted-x86_64": "b52fa5742c9a919828ec661e6052a8a76fde05c679ec15f4694ae01278ab5cca"
+      },
+      "identical": true
+    },
+    {
+      "path": "bin/examples/helloworld-for-bk10dx.exe",
+      "sha256ByProducer": {
+        "local-x86_64": "e0542820f4389fd618d988cfeb9990205cabc8bcc79ce74b79577e46e15108a2",
+        "hosted-aarch64": "e0542820f4389fd618d988cfeb9990205cabc8bcc79ce74b79577e46e15108a2",
+        "hosted-x86_64": "e0542820f4389fd618d988cfeb9990205cabc8bcc79ce74b79577e46e15108a2"
+      },
+      "identical": true
+    },
+    {
+      "path": "bin/examples/icando-for-bk10dx.exe",
+      "sha256ByProducer": {
+        "local-x86_64": "0ef3f86a264333371613e682cd268d7f547794e90f7189338842dd7cd43d7f19",
+        "hosted-aarch64": "0ef3f86a264333371613e682cd268d7f547794e90f7189338842dd7cd43d7f19",
+        "hosted-x86_64": "0ef3f86a264333371613e682cd268d7f547794e90f7189338842dd7cd43d7f19"
+      },
+      "identical": true
+    },
+    {
+      "path": "bin/examples/mandel-for-bk10dx.exe",
+      "sha256ByProducer": {
+        "local-x86_64": "71d2e3a51f9d1dbb56a6f5b590f6f23eb47f59dec87127be490743536f0ddab8",
+        "hosted-aarch64": "71d2e3a51f9d1dbb56a6f5b590f6f23eb47f59dec87127be490743536f0ddab8",
+        "hosted-x86_64": "71d2e3a51f9d1dbb56a6f5b590f6f23eb47f59dec87127be490743536f0ddab8"
+      },
+      "identical": true
+    },
+    {
+      "path": "bin/examples/argv-for-fuzix6303.exe",
+      "sha256ByProducer": {
+        "local-x86_64": "192b7ba7d91ab76044a284941901e8a32cbba2e1d58673d48ff9c34bb664124c",
+        "hosted-aarch64": "192b7ba7d91ab76044a284941901e8a32cbba2e1d58673d48ff9c34bb664124c",
+        "hosted-x86_64": "192b7ba7d91ab76044a284941901e8a32cbba2e1d58673d48ff9c34bb664124c"
+      },
+      "identical": true
+    },
+    {
+      "path": "bin/examples/file-for-fuzix6303.exe",
+      "sha256ByProducer": {
+        "local-x86_64": "6ef4e2a9a6fd8fe6ec47bc4b15fa705ff14f8201b010104e77e3b5fa0fb5b8cc",
+        "hosted-aarch64": "6ef4e2a9a6fd8fe6ec47bc4b15fa705ff14f8201b010104e77e3b5fa0fb5b8cc",
+        "hosted-x86_64": "6ef4e2a9a6fd8fe6ec47bc4b15fa705ff14f8201b010104e77e3b5fa0fb5b8cc"
+      },
+      "identical": true
+    },
+    {
+      "path": "bin/examples/filetester-for-fuzix6303.exe",
+      "sha256ByProducer": {
+        "local-x86_64": "07103791fc2bc09155b996cc4c8828a5bb859da35f65b9f5e893dbcfcd18c579",
+        "hosted-aarch64": "07103791fc2bc09155b996cc4c8828a5bb859da35f65b9f5e893dbcfcd18c579",
+        "hosted-x86_64": "07103791fc2bc09155b996cc4c8828a5bb859da35f65b9f5e893dbcfcd18c579"
+      },
+      "identical": true
+    },
+    {
+      "path": "bin/examples/helloworld-for-fuzix6303.exe",
+      "sha256ByProducer": {
+        "local-x86_64": "8b58354a6d71bb43e27d2dc69a9338faa19c3497ff00aae200b45d9820bc4c65",
+        "hosted-aarch64": "8b58354a6d71bb43e27d2dc69a9338faa19c3497ff00aae200b45d9820bc4c65",
+        "hosted-x86_64": "8b58354a6d71bb43e27d2dc69a9338faa19c3497ff00aae200b45d9820bc4c65"
+      },
+      "identical": true
+    },
+    {
+      "path": "bin/examples/icando-for-fuzix6303.exe",
+      "sha256ByProducer": {
+        "local-x86_64": "789cfdfeca28def047c978331f5c01ae6a17fbd0a0c97aa32baef61351ef16f3",
+        "hosted-aarch64": "789cfdfeca28def047c978331f5c01ae6a17fbd0a0c97aa32baef61351ef16f3",
+        "hosted-x86_64": "789cfdfeca28def047c978331f5c01ae6a17fbd0a0c97aa32baef61351ef16f3"
+      },
+      "identical": true
+    },
+    {
+      "path": "bin/examples/mandel-for-fuzix6303.exe",
+      "sha256ByProducer": {
+        "local-x86_64": "cf0d3c8d362559dd41fdfd27adf4184fffcece95195a26dc272143861bb06b0e",
+        "hosted-aarch64": "cf0d3c8d362559dd41fdfd27adf4184fffcece95195a26dc272143861bb06b0e",
+        "hosted-x86_64": "cf0d3c8d362559dd41fdfd27adf4184fffcece95195a26dc272143861bb06b0e"
+      },
+      "identical": true
+    },
+    {
+      "path": "bin/examples/argv-for-msdos.exe",
+      "sha256ByProducer": {
+        "local-x86_64": "259aeb4031b2a09048932e642cdb56b462e9d855bd9086199ad721809714d8ea",
+        "hosted-aarch64": "259aeb4031b2a09048932e642cdb56b462e9d855bd9086199ad721809714d8ea",
+        "hosted-x86_64": "259aeb4031b2a09048932e642cdb56b462e9d855bd9086199ad721809714d8ea"
+      },
+      "identical": true
+    },
+    {
+      "path": "bin/examples/file-for-msdos.exe",
+      "sha256ByProducer": {
+        "local-x86_64": "f44b4c720d4ae1301c5034f4a61dfbd4015509878f93f6fd2127cb66639cc976",
+        "hosted-aarch64": "f44b4c720d4ae1301c5034f4a61dfbd4015509878f93f6fd2127cb66639cc976",
+        "hosted-x86_64": "f44b4c720d4ae1301c5034f4a61dfbd4015509878f93f6fd2127cb66639cc976"
+      },
+      "identical": true
+    },
+    {
+      "path": "bin/examples/filetester-for-msdos.exe",
+      "sha256ByProducer": {
+        "local-x86_64": "cee52d446a759c1bd150aeb994f2f18bbb19bde90dd5844b0c0d999aa69b7598",
+        "hosted-aarch64": "cee52d446a759c1bd150aeb994f2f18bbb19bde90dd5844b0c0d999aa69b7598",
+        "hosted-x86_64": "cee52d446a759c1bd150aeb994f2f18bbb19bde90dd5844b0c0d999aa69b7598"
+      },
+      "identical": true
+    },
+    {
+      "path": "bin/examples/helloworld-for-msdos.exe",
+      "sha256ByProducer": {
+        "local-x86_64": "9d0afd9d4e005a5ac4a6144da91d4c4540f5427f74007fb35daef74f558fe289",
+        "hosted-aarch64": "9d0afd9d4e005a5ac4a6144da91d4c4540f5427f74007fb35daef74f558fe289",
+        "hosted-x86_64": "9d0afd9d4e005a5ac4a6144da91d4c4540f5427f74007fb35daef74f558fe289"
+      },
+      "identical": true
+    },
+    {
+      "path": "bin/examples/icando-for-msdos.exe",
+      "sha256ByProducer": {
+        "local-x86_64": "24064a450c3704d4c3d97d06dc20cdae0ac60a12b7b0e4af4b274fe9de1d8435",
+        "hosted-aarch64": "24064a450c3704d4c3d97d06dc20cdae0ac60a12b7b0e4af4b274fe9de1d8435",
+        "hosted-x86_64": "24064a450c3704d4c3d97d06dc20cdae0ac60a12b7b0e4af4b274fe9de1d8435"
+      },
+      "identical": true
+    },
+    {
+      "path": "bin/examples/mandel-for-msdos.exe",
+      "sha256ByProducer": {
+        "local-x86_64": "914e9c3d71312760a420935794baffa55ba5f1178824e0b0e23753a3650b9f28",
+        "hosted-aarch64": "914e9c3d71312760a420935794baffa55ba5f1178824e0b0e23753a3650b9f28",
+        "hosted-x86_64": "914e9c3d71312760a420935794baffa55ba5f1178824e0b0e23753a3650b9f28"
+      },
+      "identical": true
+    }
+  ],
+  "cpmRuntimeObjects": [
+    {
+      "path": ".obj/rt/cpm/+cowgolcoo/cowgol.coo",
+      "sha256ByProducer": {
+        "local-x86_64": "9a399442cb2c81fe69364464bb6c1a2daea6061484a54c607292e6b3d71cfc65",
+        "hosted-aarch64": "9a399442cb2c81fe69364464bb6c1a2daea6061484a54c607292e6b3d71cfc65",
+        "hosted-x86_64": "9a399442cb2c81fe69364464bb6c1a2daea6061484a54c607292e6b3d71cfc65"
+      },
+      "identical": true
+    },
+    {
+      "path": ".obj/rt/cpmz/+cowgolcoo/cowgol.coo",
+      "sha256ByProducer": {
+        "local-x86_64": "f875590c436c6f6897ea1d2aade261a11831074f865a3042acb85b5084c9f85e",
+        "hosted-aarch64": "f875590c436c6f6897ea1d2aade261a11831074f865a3042acb85b5084c9f85e",
+        "hosted-x86_64": "f875590c436c6f6897ea1d2aade261a11831074f865a3042acb85b5084c9f85e"
+      },
+      "identical": true
+    }
+  ]
+}

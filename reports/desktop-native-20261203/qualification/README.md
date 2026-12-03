@@ -42,6 +42,12 @@ errors because that staging tree lacked the EM22 descriptor. The
 
 ## Completed hosted evidence
 
+**The complete implementation gate is passed and PR #71 is merged.** All
+42 required actual jobs across 13 selected workflows passed; the final
+integrated tree is unchanged. The [aggregate gate and integration record](final-integration/README.md)
+retains the independent preflight, actual merge response and default-branch
+fast-forward, with optional skips and historical producers kept explicit.
+
 [The native Linux ARM64 audit](arm64-hosted/audit.json) records successful job
 `144368737988` in run `47138930394`. The actual host is Linux `aarch64`, the
 Actions runner reports `ARM64`, and the selected provider is Clang/LLD 18.1.3
@@ -51,6 +57,10 @@ The downloaded artifact retains 63 commands, 12 expected failures, 46 native
 host fixture executions, 48 production-image hashes and 20 independent static
 AArch64 ELF inspections. All 3,730 copied-source hash bindings match the
 frozen tree. Its original 75-file ZIP matches GitHub's published SHA-256.
+[The hosted x86-64 audit](x64-hosted/README.md) independently verifies its
+matching 127-method/five-cohort pass and original artifact ZIP. All 36
+non-host-native output hashes and both CP/M runtime-object hashes agree across
+both hosted architectures and the local x86-64 cohort.
 [A cross-host comparison](cross-host-retro-images.json) also finds identical
 hashes for all 36 non-host-native production images from the local x86_64 and
 hosted AArch64 cohorts. The 12 host-native Cgen images have their own format
