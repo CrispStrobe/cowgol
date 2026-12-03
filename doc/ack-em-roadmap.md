@@ -2,7 +2,7 @@
 
 ## Status and scope
 
-**Approved programme; the bounded EM44 pilot is implemented.** This document
+**Approved programme; native EM44 and EM22 routes are implemented.** This document
 scopes the 3 December 2026 decision to exchange the strongest practices of
 Cowgol, ACK and CrispBASIC, add ACK EM output to the other two compilers, and
 extend ACK with exact 64-bit integer support, separately specified 64-bit
@@ -11,19 +11,21 @@ not a blanket qualification receipt. The [EM44 backend guide](ack-em-backend.md)
 describes the implemented native emitter, runtime, interpreter/Linux i386
 outputs and explicit Cowgol/C wrappers from PRs
 [#61](https://github.com/CrispStrobe/cowgol/pull/61) and
-[#62](https://github.com/CrispStrobe/cowgol/pull/62). Complete EM22/browser
-delivery, wider models and native64 adoption remain open. Publication safety
-[#63](https://github.com/CrispStrobe/cowgol/pull/63), evidence #64/#58 and
-file-write error handling [#65](https://github.com/CrispStrobe/cowgol/pull/65)
-are integrated at the 14:01 CET publication preflight. Both `main` and default
-`master` point to `628df0a6196914718f9de444e3e188999bd77b26`, retaining
-the exact qualified #65 tree. The separate EM22 candidate and Cgen close-error
-follow-up still require their own current-source acceptance gates.
+[#62](https://github.com/CrispStrobe/cowgol/pull/62). The [EM22 guide](ack-em22-backend.md)
+describes the interpreter/8080 CP/M route from #66 and file-error repair #69,
+now integrated at `22204bb6` on both `main` and default `master`. The current
+continuation combines Cgen close repair #68, pc86 proposal #70 and their saved
+evidence, repairs pc86 observation/image-boundary defects, and adds a native
+Linux ARM64 gate. Its combined source needs its own hosted acceptance; #68's
+completed 41-job gate remains evidence for its original `19f1bbff` tree.
+Complete browser delivery, released desktop packages, wider models and
+native64 adoption remain open.
 
 The approved delivery extension below turns those increments into a usable
 desktop and browser toolchain. [PLAN](../PLAN.md#next-milestone-integrated-em44-and-desktop-delivery--3-december-2026)
-records the dated branch/PR state, including the separate EM22 proposal #66.
-Its implementation is not part of this document's #65 source baseline.
+records dated branch/PR state and links the current continuation above its
+retained historical snapshots. Publication safety #63, evidence #64/#58 and
+EM44 file-write handling #65 remain part of the integrated baseline.
 ACK already supplies public EM44 Wasm ingress and a runner through
 [#133](https://github.com/CrispStrobe/ack/pull/133) and
 [#135](https://github.com/CrispStrobe/ack/pull/135), with Node execution
@@ -112,20 +114,19 @@ reviewer and records the applicable supplier and consumer revisions.
       Cowgol/C fixture: 48 programs and 144 executions across the full EM
       interpreter, Linux i386 and optimized Linux i386. Keep expected bytes
       and successful completion independent of the emitter under test.
-- [ ] Reconcile EM22 proposal #66 (`9ca5c2e8`, now containing #62/#63 and an
-      EM22 interop fixture) with current main and the qualified #65 file-runtime
-      fixes. Preserve and qualify its implemented model-aware protected inputs,
-      staged output and EM22/CP-M image checks; inherit the corrected EM44
-      file runtime and port incomplete-write and close/flush-error behavior
-      to `rt/em22`.
-      Retain EM44 foreign-call coverage and qualify the new EM22 wrappers
-      separately on the resulting source.
+- [x] Integrate EM22 #66 and port incomplete-write and close/flush-error
+      handling through #69 at `22204bb6`, preserving #65's EM44 runtime and
+      model-specific interpreter failure controls. Keep protected inputs,
+      staged output and EM22/CP-M image checks. The new combined #68/#70 tree
+      must rerun both models, foreign-call wrappers and file-runtime gates.
 - [ ] Preserve EM22's bounded heap, case-slot frame sizing and actual CP/M
       stack/address-space checks. Declare 8.3 filenames, record-rounded file
       lengths and console newline rules as target behavior. Record the
-      ineffective 16-bit division-guard mutation; add a discriminating control
-      before advertising that guard on another target. Do not equate full
-      EM22 execution with compact EMVM acceptance.
+      ineffective interpreter/CP-M 16-bit division-guard mutation and #70's
+      discriminating pc86 control. Reject host-emulator errors even with a
+      matching console frame, and reject pc86 images that wrap the loader's
+      sector pointer. Do not equate full EM22 execution with compact EMVM
+      acceptance.
 
 Completion requires the reconciled source, actual current gates, original
 negative controls, remaining limits and documentation to agree. A local
@@ -159,9 +160,14 @@ Wasm use recorded independently.
       binds passing local service/real-file/stage controls and the original
       eight failing assertions to their sources. Complete the candidate's
       hosted native, original-source and portable-consumer gates before
-      integration; the remaining desktop delivery items are unchanged.
+      integration. #68 now has all 41 original hosted jobs passed; preserve
+      its completed audit and qualify the current combined source separately.
+      The remaining desktop delivery items are unchanged.
 - [ ] Keep Linux x86-64 passing; add actual Linux AArch64 and macOS ARM64
       build/run/package cohorts, retaining the existing Intel macOS cohort.
+      The current continuation adds `linux-native-arm64` with strict actual
+      host/provider checks and architecture-specific receipts. Its real ARM64
+      execution remains a gate, and SDK extraction/relocation is still separate.
       On macOS qualify the selected native C compiler/SDK, runtime and Mach-O
       output; a passing Intel job does not qualify Apple Silicon.
 - [ ] Add Windows x64 as an explicit native host/provider route. Check the

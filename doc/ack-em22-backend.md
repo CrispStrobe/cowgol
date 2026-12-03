@@ -80,7 +80,11 @@ The 8080 route runs on CP/M, whose conventions show through ACK's C library:
 * The console shows ACK's boot banner (`ACKBOOT`, one dot per loaded sector,
   `Running.`), then the program's output with `\n` written as LF CR, then
   `Halted.` and a terminal loop. The checks require that exact frame and stop
-  the emulator at the halt marker. There is no exit status.
+  the emulator at the halt marker. The guest has no exit status; a failing
+  host emulator exit or any stderr diagnostic still fails the observation.
+  Both pipes are drained, so trailing output cannot be lost when stopping the
+  emulator. The host runner bounds captured output at 64 KiB and stops the
+  runner's process session on completion, failure or its deadline.
 * There is no file system, so `tests/em/files.test.cow` is not run there.
 * CPU faults are real: 8086 `idiv` raises a divide error on `MIN / -1`, which
   ends the run before `Halted.`. This is the destination that qualifies the
@@ -105,8 +109,22 @@ whole 128-byte records. `pc86` has no file system at all.
 `scripts/em_image.py` validates every published image before replacing an
 output: the EM22 load image layout (2-byte pointer-sized header, data and
 procedure-table fields, as `em_int` reads them) a bounded raw CP/M
-program and a `pc86` boot image (boot-sector signature, one segment). `tests/em/test_image.py` holds independently authored EM22, CP/M and
+program and a `pc86` boot image. The latter must contain a program and the
+boot-sector signature, and its **whole file**, including the boot sector,
+must be shorter than `0xfe00` bytes. ACK's `plat/pc86/boot.s` loads the program
+at offset `0x0200` in the boot sector's segment and increments its 16-bit
+sector pointer before comparing it with `enddata`; at `0xfe00` or above that
+pointer can wrap before the loader terminates. These structural checks do
+not establish free space for BSS or the stack.
+`tests/em/test_image.py` holds independently authored EM22, CP/M and
 `pc86` specimens and corruptions.
+
+`tests/em/test_pc86_runner.py` supplies independent child-process console
+bytes, error bytes and exit statuses. Its failure controls include a complete
+success-looking transcript followed by an emulator error, a nonzero host
+exit, trailing bytes retained only during pipe draining, malformed framing,
+an output limit and a silent timeout. They qualify the observation boundary;
+the actual compiled-program gate below still supplies execution evidence.
 
 `tests/em/check.py --model em22` runs nine static checks of the generated
 code (byte wrap masks, two-word values, one-word pointers, the wrapping

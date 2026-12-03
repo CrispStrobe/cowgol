@@ -1,0 +1,654 @@
+{
+  "schemaVersion": 1,
+  "observedUtc": "2026-12-03T15:17:14.872Z",
+  "pullRequest": 68,
+  "sourceHead": "928a6aa5c0268895cbd9d91d886852db5acff850",
+  "sourceCheckout": "7ea6af05344dd691c2627f88d1cd4f61faf67b67",
+  "sourceTree": "19f1bbffa824b3afbba0f71ad2cbd14bf23d8ea5",
+  "sourceObjects": [
+    {
+      "commit": "928a6aa5c0268895cbd9d91d886852db5acff850",
+      "tree": "19f1bbffa824b3afbba0f71ad2cbd14bf23d8ea5",
+      "rawObjectSha1Verified": true,
+      "parents": [
+        "1ffa009ead3446ed6d53cb54b2f86e2969f8a7cd"
+      ]
+    },
+    {
+      "commit": "7ea6af05344dd691c2627f88d1cd4f61faf67b67",
+      "tree": "19f1bbffa824b3afbba0f71ad2cbd14bf23d8ea5",
+      "rawObjectSha1Verified": true,
+      "parents": [
+        "4737f60d9bdb94f4f327dc59a61d391e324a98e4",
+        "928a6aa5c0268895cbd9d91d886852db5acff850"
+      ]
+    }
+  ],
+  "qualificationScope": "Completed historical PR #68 gate on its own tested preview; current main has advanced and its combined tree is outside this receipt.",
+  "expectedJobSetMatchesArchivedGate": true,
+  "actualJobs": 41,
+  "successfulActualJobs": 41,
+  "selectedWorkflows": 13,
+  "excludedSkippedWorkflows": [
+    {
+      "id": 47120264582,
+      "name": "Brickwright target artifacts"
+    },
+    {
+      "id": 47120264941,
+      "name": "Brickwright 8051"
+    },
+    {
+      "id": 47120264604,
+      "name": "Optional native assembler oracles"
+    },
+    {
+      "id": 47120264694,
+      "name": "Brickwright CP-M and DOS"
+    },
+    {
+      "id": 47120264577,
+      "name": "Brickwright WebAssembly"
+    },
+    {
+      "id": 47120264774,
+      "name": "Brickwright RV32 console"
+    },
+    {
+      "id": 47120264708,
+      "name": "Brickwright RP2040 SRAM"
+    },
+    {
+      "id": 47120264608,
+      "name": "Brickwright embedded boards"
+    }
+  ],
+  "excludedSkippedJobsInSelectedWorkflows": [
+    {
+      "workflow": "Brickwright C bridge",
+      "id": 144302096218,
+      "name": "avr-profiles"
+    },
+    {
+      "workflow": "Brickwright C bridge",
+      "id": 144302096513,
+      "name": "eater6502-rom"
+    }
+  ],
+  "jobs": [
+    {
+      "workflow": "Brickwright C bridge",
+      "id": 144302093202,
+      "name": "cgen-host",
+      "runId": 47120264634,
+      "status": "completed",
+      "conclusion": "success",
+      "evidence": "full decoded log, checkout checked"
+    },
+    {
+      "workflow": "Direct native tools and static musl outputs",
+      "id": 144302092004,
+      "name": "linux-native",
+      "runId": 47120264752,
+      "status": "completed",
+      "conclusion": "success",
+      "evidence": "full decoded log, checkout checked"
+    },
+    {
+      "workflow": "C/C++ CI",
+      "id": 144302269128,
+      "name": "build-linux",
+      "runId": 47120264594,
+      "status": "completed",
+      "conclusion": "success",
+      "evidence": "full decoded log, checkout checked"
+    },
+    {
+      "workflow": "Linux ARM/Thumb-2 LLVM provider",
+      "id": 144302092423,
+      "name": "linux-arm",
+      "runId": 47120264581,
+      "status": "completed",
+      "conclusion": "success",
+      "evidence": "API job and step states only in this checkpoint"
+    },
+    {
+      "workflow": "Linux i386 LLVM provider",
+      "id": 144302091999,
+      "name": "linux-i386",
+      "runId": 47120264633,
+      "status": "completed",
+      "conclusion": "success",
+      "evidence": "API job and step states only in this checkpoint"
+    },
+    {
+      "workflow": "ACK EM backends",
+      "id": 144302081950,
+      "name": "em44",
+      "runId": 47120264794,
+      "status": "completed",
+      "conclusion": "success",
+      "evidence": "full decoded log, checkout checked"
+    },
+    {
+      "workflow": "Portable C compiler profiles",
+      "id": 144302092382,
+      "name": "Fresh C compiler profiles and native parity",
+      "runId": 47120264740,
+      "status": "completed",
+      "conclusion": "success",
+      "evidence": "API job and step states only in this checkpoint"
+    },
+    {
+      "workflow": "Portable C compiler profiles",
+      "id": 144331466470,
+      "name": "C profiles page and worker / chromium",
+      "runId": 47120264740,
+      "status": "completed",
+      "conclusion": "success",
+      "evidence": "API job and step states only in this checkpoint"
+    },
+    {
+      "workflow": "Portable C compiler profiles",
+      "id": 144331466473,
+      "name": "C profiles Node 22 / macos-15-intel",
+      "runId": 47120264740,
+      "status": "completed",
+      "conclusion": "success",
+      "evidence": "API job and step states only in this checkpoint"
+    },
+    {
+      "workflow": "Portable C compiler profiles",
+      "id": 144331466520,
+      "name": "C profiles page and worker / firefox",
+      "runId": 47120264740,
+      "status": "completed",
+      "conclusion": "success",
+      "evidence": "API job and step states only in this checkpoint"
+    },
+    {
+      "workflow": "Portable C compiler profiles",
+      "id": 144331466522,
+      "name": "C profiles page and worker / webkit",
+      "runId": 47120264740,
+      "status": "completed",
+      "conclusion": "success",
+      "evidence": "API job and step states only in this checkpoint"
+    },
+    {
+      "workflow": "Portable C compiler profiles",
+      "id": 144331466536,
+      "name": "C profiles Node 22 / ubuntu-24.04",
+      "runId": 47120264740,
+      "status": "completed",
+      "conclusion": "success",
+      "evidence": "API job and step states only in this checkpoint"
+    },
+    {
+      "workflow": "Portable C compiler profiles",
+      "id": 144331466561,
+      "name": "C profiles Node 22 / windows-latest",
+      "runId": 47120264740,
+      "status": "completed",
+      "conclusion": "success",
+      "evidence": "API job and step states only in this checkpoint"
+    },
+    {
+      "workflow": "Cowgol isolated core and bootstrap",
+      "id": 144302093077,
+      "name": "isolated-core",
+      "runId": 47120264612,
+      "status": "completed",
+      "conclusion": "success",
+      "evidence": "API job and step states only in this checkpoint"
+    },
+    {
+      "workflow": "Cowgol isolated core and bootstrap",
+      "id": 144302094172,
+      "name": "selected-targets",
+      "runId": 47120264612,
+      "status": "completed",
+      "conclusion": "success",
+      "evidence": "API job and step states only in this checkpoint"
+    },
+    {
+      "workflow": "CP/M WebAssembly reference emulator",
+      "id": 144302096880,
+      "name": "Fresh SDK build and native comparison",
+      "runId": 47120264649,
+      "status": "completed",
+      "conclusion": "success",
+      "evidence": "API job and step states only in this checkpoint"
+    },
+    {
+      "workflow": "CP/M WebAssembly reference emulator",
+      "id": 144316138401,
+      "name": "Page and worker / firefox",
+      "runId": 47120264649,
+      "status": "completed",
+      "conclusion": "success",
+      "evidence": "API job and step states only in this checkpoint"
+    },
+    {
+      "workflow": "CP/M WebAssembly reference emulator",
+      "id": 144316138403,
+      "name": "Page and worker / webkit",
+      "runId": 47120264649,
+      "status": "completed",
+      "conclusion": "success",
+      "evidence": "API job and step states only in this checkpoint"
+    },
+    {
+      "workflow": "CP/M WebAssembly reference emulator",
+      "id": 144316138452,
+      "name": "Node 22 / windows-latest",
+      "runId": 47120264649,
+      "status": "completed",
+      "conclusion": "success",
+      "evidence": "API job and step states only in this checkpoint"
+    },
+    {
+      "workflow": "CP/M WebAssembly reference emulator",
+      "id": 144316138479,
+      "name": "Page and worker / chromium",
+      "runId": 47120264649,
+      "status": "completed",
+      "conclusion": "success",
+      "evidence": "API job and step states only in this checkpoint"
+    },
+    {
+      "workflow": "CP/M WebAssembly reference emulator",
+      "id": 144316138490,
+      "name": "Node 22 / ubuntu-24.04",
+      "runId": 47120264649,
+      "status": "completed",
+      "conclusion": "success",
+      "evidence": "API job and step states only in this checkpoint"
+    },
+    {
+      "workflow": "CP/M WebAssembly reference emulator",
+      "id": 144316138918,
+      "name": "Node 22 / macos-15-intel",
+      "runId": 47120264649,
+      "status": "completed",
+      "conclusion": "success",
+      "evidence": "API job and step states only in this checkpoint"
+    },
+    {
+      "workflow": "Original-source compiler reproducibility",
+      "id": 144302096601,
+      "name": "Two original-source builds / ubuntu-24.04",
+      "runId": 47120264644,
+      "status": "completed",
+      "conclusion": "success",
+      "evidence": "full decoded log, checkout checked"
+    },
+    {
+      "workflow": "Original-source compiler reproducibility",
+      "id": 144302097019,
+      "name": "Two original-source builds / macos-15-intel",
+      "runId": 47120264644,
+      "status": "completed",
+      "conclusion": "success",
+      "evidence": "full decoded log, checkout checked"
+    },
+    {
+      "workflow": "Original-source compiler reproducibility",
+      "id": 144320771828,
+      "name": "Compare original-source Linux and macOS packages",
+      "runId": 47120264644,
+      "status": "completed",
+      "conclusion": "success",
+      "evidence": "full decoded log, checkout checked"
+    },
+    {
+      "workflow": "Owned native Z80 assembler",
+      "id": 144302093567,
+      "name": "Native opcode and failure oracles / macos-15-intel",
+      "runId": 47120264751,
+      "status": "completed",
+      "conclusion": "success",
+      "evidence": "API job and step states only in this checkpoint"
+    },
+    {
+      "workflow": "Owned native Z80 assembler",
+      "id": 144302093626,
+      "name": "Native opcode and failure oracles / ubuntu-24.04",
+      "runId": 47120264751,
+      "status": "completed",
+      "conclusion": "success",
+      "evidence": "API job and step states only in this checkpoint"
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "id": 144302092474,
+      "name": "Fresh compiler build and native COM comparison",
+      "runId": 47120264603,
+      "status": "completed",
+      "conclusion": "success",
+      "evidence": "API job and step states only in this checkpoint"
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "id": 144318675350,
+      "name": "Browser page and worker / firefox",
+      "runId": 47120264603,
+      "status": "completed",
+      "conclusion": "success",
+      "evidence": "API job and step states only in this checkpoint"
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "id": 144318675362,
+      "name": "Browser page and worker / chromium",
+      "runId": 47120264603,
+      "status": "completed",
+      "conclusion": "success",
+      "evidence": "API job and step states only in this checkpoint"
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "id": 144318675394,
+      "name": "Node 22 / ubuntu-24.04",
+      "runId": 47120264603,
+      "status": "completed",
+      "conclusion": "success",
+      "evidence": "API job and step states only in this checkpoint"
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "id": 144318675395,
+      "name": "Node 22 / macos-15-intel",
+      "runId": 47120264603,
+      "status": "completed",
+      "conclusion": "success",
+      "evidence": "API job and step states only in this checkpoint"
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "id": 144318675402,
+      "name": "Browser page and worker / webkit",
+      "runId": 47120264603,
+      "status": "completed",
+      "conclusion": "success",
+      "evidence": "API job and step states only in this checkpoint"
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "id": 144318675456,
+      "name": "Node 22 / windows-latest",
+      "runId": 47120264603,
+      "status": "completed",
+      "conclusion": "success",
+      "evidence": "API job and step states only in this checkpoint"
+    },
+    {
+      "workflow": "WASM application host",
+      "id": 144302135707,
+      "name": "Fresh application bundles with pinned Emscripten",
+      "runId": 47120264787,
+      "status": "completed",
+      "conclusion": "success",
+      "evidence": "API job and step states only in this checkpoint"
+    },
+    {
+      "workflow": "WASM application host",
+      "id": 144323769197,
+      "name": "Browser and worker on firefox",
+      "runId": 47120264787,
+      "status": "completed",
+      "conclusion": "success",
+      "evidence": "API job and step states only in this checkpoint"
+    },
+    {
+      "workflow": "WASM application host",
+      "id": 144323769278,
+      "name": "Node 22 on macos-15-intel",
+      "runId": 47120264787,
+      "status": "completed",
+      "conclusion": "success",
+      "evidence": "API job and step states only in this checkpoint"
+    },
+    {
+      "workflow": "WASM application host",
+      "id": 144323769287,
+      "name": "Browser and worker on chromium",
+      "runId": 47120264787,
+      "status": "completed",
+      "conclusion": "success",
+      "evidence": "API job and step states only in this checkpoint"
+    },
+    {
+      "workflow": "WASM application host",
+      "id": 144323769303,
+      "name": "Browser and worker on webkit",
+      "runId": 47120264787,
+      "status": "completed",
+      "conclusion": "success",
+      "evidence": "API job and step states only in this checkpoint"
+    },
+    {
+      "workflow": "WASM application host",
+      "id": 144323769305,
+      "name": "Node 22 on ubuntu-24.04",
+      "runId": 47120264787,
+      "status": "completed",
+      "conclusion": "success",
+      "evidence": "API job and step states only in this checkpoint"
+    },
+    {
+      "workflow": "WASM application host",
+      "id": 144323769329,
+      "name": "Node 22 on windows-latest",
+      "runId": 47120264787,
+      "status": "completed",
+      "conclusion": "success",
+      "evidence": "API job and step states only in this checkpoint"
+    }
+  ],
+  "fullLogAudit": [
+    {
+      "jobId": 144302081950,
+      "workflow": "ACK EM backends",
+      "name": "em44",
+      "file": "logs/144302081950.log",
+      "bytes": 78922,
+      "sha256": "579f7fa8f10bb7ce71ee3f9924bb8a898d657cae831a14ca10cc6d5beca68f4a",
+      "checkoutCommandAndReturnedShaVerified": true,
+      "sourceCheckout": "7ea6af05344dd691c2627f88d1cd4f61faf67b67",
+      "pullHeadRecordedInLog": true,
+      "emResults": [
+        "2026-12-03T14:07:54.9763860Z cowgol-em em44: 7 static, 144 live, 0 failed",
+        "2026-12-03T14:07:58.8482253Z cowgol-em em22: 9 static, 144 live, 0 failed"
+      ],
+      "qualificationBoundary": "Before #69: existing EM44 file-runtime controls only; no EM22 file-fault qualification follows from this job."
+    },
+    {
+      "jobId": 144302092004,
+      "workflow": "Direct native tools and static musl outputs",
+      "name": "linux-native",
+      "file": "logs/144302092004.log",
+      "bytes": 65117,
+      "sha256": "1ff3cf8420310c7a43c4de26fdc4ec65883e0f2676dd2112880b8d2d4fb0f6c3",
+      "checkoutCommandAndReturnedShaVerified": true,
+      "sourceCheckout": "7ea6af05344dd691c2627f88d1cd4f61faf67b67",
+      "pullHeadRecordedInLog": true,
+      "cgenFileRuntimeMethods": {
+        "test_bootstrap_stages_reject_truncated_outputs_and_recover": "2026-12-03T14:21:52.8815223Z test_bootstrap_stages_reject_truncated_outputs_and_recover (__main__.CgenFileRuntimeTests.test_bootstrap_stages_reject_truncated_outputs_and_recover) ... ok",
+        "test_real_short_file_write_and_fresh_recovery": "2026-12-03T14:21:53.4818457Z test_real_short_file_write_and_fresh_recovery (__main__.CgenFileRuntimeTests.test_real_short_file_write_and_fresh_recovery) ... ok",
+        "test_write_and_close_fault_contracts": "2026-12-03T14:21:53.8384099Z test_write_and_close_fault_contracts (__main__.CgenFileRuntimeTests.test_write_and_close_fault_contracts) ... ok"
+      },
+      "cgenMethodSkips": 0
+    },
+    {
+      "jobId": 144302093202,
+      "workflow": "Brickwright C bridge",
+      "name": "cgen-host",
+      "file": "logs/144302093202.log",
+      "bytes": 35694,
+      "sha256": "5584f617b84c72e018d52f9e87fad22a41d2274d625670d9126aca8462cd2a91",
+      "checkoutCommandAndReturnedShaVerified": true,
+      "sourceCheckout": "7ea6af05344dd691c2627f88d1cd4f61faf67b67",
+      "pullHeadRecordedInLog": true,
+      "cgenFileRuntimeMethods": {
+        "test_bootstrap_stages_reject_truncated_outputs_and_recover": "2026-12-03T14:16:04.9503278Z test_bootstrap_stages_reject_truncated_outputs_and_recover (__main__.CgenFileRuntimeTests.test_bootstrap_stages_reject_truncated_outputs_and_recover) ... ok",
+        "test_real_short_file_write_and_fresh_recovery": "2026-12-03T14:16:05.2799789Z test_real_short_file_write_and_fresh_recovery (__main__.CgenFileRuntimeTests.test_real_short_file_write_and_fresh_recovery) ... ok",
+        "test_write_and_close_fault_contracts": "2026-12-03T14:16:05.5262572Z test_write_and_close_fault_contracts (__main__.CgenFileRuntimeTests.test_write_and_close_fault_contracts) ... ok"
+      },
+      "cgenMethodSkips": 0
+    },
+    {
+      "jobId": 144302096601,
+      "workflow": "Original-source compiler reproducibility",
+      "name": "Two original-source builds / ubuntu-24.04",
+      "file": "logs/144302096601.log",
+      "bytes": 121134,
+      "sha256": "cfd83092d903d92a7516e587c035f8d88376b6ef3238fad7ef7b810f4cf16fa6",
+      "checkoutCommandAndReturnedShaVerified": true,
+      "sourceCheckout": "7ea6af05344dd691c2627f88d1cd4f61faf67b67",
+      "pullHeadRecordedInLog": true,
+      "cgenFileRuntimeMethods": {
+        "test_bootstrap_stages_reject_truncated_outputs_and_recover": "2026-12-03T14:19:44.7383894Z test_bootstrap_stages_reject_truncated_outputs_and_recover (__main__.CgenFileRuntimeTests.test_bootstrap_stages_reject_truncated_outputs_and_recover) ... ok",
+        "test_real_short_file_write_and_fresh_recovery": "2026-12-03T14:19:44.9742065Z test_real_short_file_write_and_fresh_recovery (__main__.CgenFileRuntimeTests.test_real_short_file_write_and_fresh_recovery) ... ok",
+        "test_write_and_close_fault_contracts": "2026-12-03T14:19:45.1461531Z test_write_and_close_fault_contracts (__main__.CgenFileRuntimeTests.test_write_and_close_fault_contracts) ... ok"
+      },
+      "cgenMethodSkips": 0,
+      "loggedReceipts": [
+        {
+          "scope": "ncgen versus nncgen generated C fixed point",
+          "host": {
+            "system": "Linux",
+            "architecture": "x86_64"
+          },
+          "allFourMatchCheckedInBootstrap": true,
+          "tools": [
+            {
+              "tool": "cowfe",
+              "bytes": 759571,
+              "sha256": "cd779f195d6482864feda53502d91e08577201d0057b0253619e6eef9d6a94fc"
+            },
+            {
+              "tool": "cowbe",
+              "bytes": 466835,
+              "sha256": "95dd0589bfc1bc4bfc1c74faf3d77d30ef593e1e99557a07c065577b5433b8d1"
+            },
+            {
+              "tool": "cowlink",
+              "bytes": 168457,
+              "sha256": "da37750e146c460b64550ddeab2ac1bfdf7ae00964f0681ebeb494a829195fcb"
+            },
+            {
+              "tool": "cowwrap",
+              "bytes": 102636,
+              "sha256": "f322f4f869439de2e7ef2f89d45db483fea43be6cb8daa01c8593eb3378adb6d"
+            }
+          ]
+        },
+        {
+          "scope": "byte-identical independent original-source builds",
+          "comparedBuilds": 2,
+          "sourceInputs": 670,
+          "generatedInputs": 20,
+          "runtimeObjects": 2,
+          "payloadFiles": 26
+        }
+      ]
+    },
+    {
+      "jobId": 144302097019,
+      "workflow": "Original-source compiler reproducibility",
+      "name": "Two original-source builds / macos-15-intel",
+      "file": "logs/144302097019.log",
+      "bytes": 130301,
+      "sha256": "229fc4c5fea2dc779ee3b816f18c7a18cdd30dbfc77b4ce17ddc3c3502bee744",
+      "checkoutCommandAndReturnedShaVerified": true,
+      "sourceCheckout": "7ea6af05344dd691c2627f88d1cd4f61faf67b67",
+      "pullHeadRecordedInLog": true,
+      "cgenFileRuntimeMethods": {
+        "test_bootstrap_stages_reject_truncated_outputs_and_recover": "2026-12-03T14:04:13.9852300Z test_bootstrap_stages_reject_truncated_outputs_and_recover (__main__.CgenFileRuntimeTests.test_bootstrap_stages_reject_truncated_outputs_and_recover) ... ok",
+        "test_real_short_file_write_and_fresh_recovery": "2026-12-03T14:04:15.2247060Z test_real_short_file_write_and_fresh_recovery (__main__.CgenFileRuntimeTests.test_real_short_file_write_and_fresh_recovery) ... ok",
+        "test_write_and_close_fault_contracts": "2026-12-03T14:04:15.9701510Z test_write_and_close_fault_contracts (__main__.CgenFileRuntimeTests.test_write_and_close_fault_contracts) ... ok"
+      },
+      "cgenMethodSkips": 0,
+      "loggedReceipts": [
+        {
+          "scope": "ncgen versus nncgen generated C fixed point",
+          "host": {
+            "system": "Darwin",
+            "architecture": "x86_64"
+          },
+          "allFourMatchCheckedInBootstrap": true,
+          "tools": [
+            {
+              "tool": "cowfe",
+              "bytes": 759571,
+              "sha256": "cd779f195d6482864feda53502d91e08577201d0057b0253619e6eef9d6a94fc"
+            },
+            {
+              "tool": "cowbe",
+              "bytes": 466835,
+              "sha256": "95dd0589bfc1bc4bfc1c74faf3d77d30ef593e1e99557a07c065577b5433b8d1"
+            },
+            {
+              "tool": "cowlink",
+              "bytes": 168457,
+              "sha256": "da37750e146c460b64550ddeab2ac1bfdf7ae00964f0681ebeb494a829195fcb"
+            },
+            {
+              "tool": "cowwrap",
+              "bytes": 102636,
+              "sha256": "f322f4f869439de2e7ef2f89d45db483fea43be6cb8daa01c8593eb3378adb6d"
+            }
+          ]
+        },
+        {
+          "scope": "byte-identical independent original-source builds",
+          "comparedBuilds": 2,
+          "sourceInputs": 670,
+          "generatedInputs": 20,
+          "runtimeObjects": 2,
+          "payloadFiles": 26
+        }
+      ]
+    },
+    {
+      "jobId": 144302269128,
+      "workflow": "C/C++ CI",
+      "name": "build-linux",
+      "file": "logs/144302269128.log",
+      "bytes": 1099641,
+      "sha256": "d48bf12e0e5b5b9530b4bed40449e84bf65484206f89e491c253bab50d18b517",
+      "checkoutCommandAndReturnedShaVerified": true,
+      "sourceCheckout": "7ea6af05344dd691c2627f88d1cd4f61faf67b67",
+      "pullHeadRecordedInLog": true
+    },
+    {
+      "jobId": 144320771828,
+      "workflow": "Original-source compiler reproducibility",
+      "name": "Compare original-source Linux and macOS packages",
+      "file": "logs/144320771828.log",
+      "bytes": 41027,
+      "sha256": "88a47d9c49067a9fe4a9e982c20e204d0fa41a3387dcfbb00c10ea8e71a87f25",
+      "checkoutCommandAndReturnedShaVerified": true,
+      "sourceCheckout": "7ea6af05344dd691c2627f88d1cd4f61faf67b67",
+      "pullHeadRecordedInLog": true,
+      "loggedReceipts": [
+        {
+          "scope": "byte-identical independent original-source builds",
+          "comparedBuilds": 2,
+          "sourceInputs": 670,
+          "generatedInputs": 20,
+          "runtimeObjects": 2,
+          "payloadFiles": 26
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Seven complete decoded text logs were retrieved and checked; other 34 successful jobs have API state evidence here.",
+    "No complete package ZIPs were downloaded or independently reconstructed in this checkpoint. Logged fixed-point and same-/cross-host receipts were parsed and checked.",
+    "The ACK job restores its pinned toolchain from cache, and predates #69 EM22 file-fault tests.",
+    "Decoded log text is retained as UTF-8; this is not a byte-preservation claim for an original compressed GitHub log download.",
+    "No tree containing later main changes is qualified by this historical receipt."
+  ]
+}

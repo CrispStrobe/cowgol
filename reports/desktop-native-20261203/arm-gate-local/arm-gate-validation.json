@@ -1,0 +1,37 @@
+{
+  "sourceCommit": "ee0ab68ddbe4348aa6c02db01a616a69c30da003",
+  "sourceDirty": false,
+  "sourceTree": "7565cf12c5df5b668cdd253e7d28f71c6cea8444",
+  "host": {
+    "system": "Linux",
+    "release": "6.18.64",
+    "machine": "x86_64",
+    "architecture": "x86_64",
+    "expectedArchitecture": "x86_64"
+  },
+  "preflightAndIntegrationProviderDescriptionsEqual": true,
+  "modifiedTestHashBound": {
+    "path": "tests/test_permissive_native_build.py",
+    "sha256": "bc8c5fa9db1d182426568e69a86c62ecbe284b91b2a80a774813ee0cbe58c443"
+  },
+  "focusedMethodsPassed": 1,
+  "unexpectedSkips": 0,
+  "scope": "Linux x86_64 host/provider receipt and graph/profile controls; ARM64 execution pending hosted CI",
+  "failureControls": [
+    {
+      "control": "wrong-native-architecture",
+      "status": 1,
+      "expectedDiagnosticObserved": true
+    },
+    {
+      "control": "wrong-runner-architecture",
+      "status": 1,
+      "expectedDiagnosticObserved": true
+    },
+    {
+      "control": "integration-suite-wrong-host",
+      "status": 5,
+      "expectedDiagnosticObserved": true
+    }
+  ]
+}

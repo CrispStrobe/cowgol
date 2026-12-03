@@ -1,0 +1,21 @@
+wrong-native-architecture
+native host mismatch: expected Linux/aarch64, observed {'system': 'Linux', 'release': '6.18.64', 'architecture': 'x86_64', 'runnerArchitecture': 'ARM64'}
+
+wrong-runner-architecture
+runner architecture mismatch: {'system': 'Linux', 'release': '6.18.64', 'architecture': 'x86_64', 'runnerArchitecture': 'ARM64'}
+
+integration-suite-wrong-host
+setUpClass (__main__.PermissiveNativeBuildTests) ... ERROR
+
+======================================================================
+ERROR: setUpClass (__main__.PermissiveNativeBuildTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cowgol-arm-next-20261203/tests/test_permissive_native_build.py", line 49, in setUpClass
+    raise RuntimeError(f"direct native gate requires Linux/{expected}; "
+RuntimeError: direct native gate requires Linux/aarch64; observed Linux/x86_64
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+FAILED (errors=1)
