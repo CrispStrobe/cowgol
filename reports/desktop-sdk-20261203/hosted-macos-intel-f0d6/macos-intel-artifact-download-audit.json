@@ -1,0 +1,24 @@
+{
+  "artifactId": 15762725945,
+  "workflowRunId": 47174042989,
+  "jobId": 144494920779,
+  "jobConclusion": "failure",
+  "head": "f0d6fe41343336e9ff7bbb88af9fbf660b9ff5a6",
+  "bytes": 965893,
+  "sha256": "f021d5edefb257adf074024b686a174989965b828ee0d24104c3cd623185bc0b",
+  "githubDigestMatches": true,
+  "originalArchive": "artifacts/15762725945-original.zip",
+  "receipts": [
+    {
+      "path": "artifacts/15762725945-extracted/cowgol/cowgol/.obj/desktop-apple-evidence/receipt.json",
+      "scope": "native Apple Cgen original-source build and execution",
+      "passed": true,
+      "sourceCommit": "bd39429589459c7e322b3b094ad345795d1ad1b1",
+      "fixedPoints": 4,
+      "compilerImages": 8,
+      "fixtures": 46,
+      "commands": 231
+    }
+  ],
+  "scope": "Original failed job artifact retained. Native Apple source cohort passed; subsequent runtime test setup failed before extracted SDK qualification."
+}
