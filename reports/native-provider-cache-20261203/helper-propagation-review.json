@@ -1,0 +1,62 @@
+{
+  "sourceCommit": "f283c03097234762d1e7f45991cfb713aea0f7cb",
+  "sourceTree": "8211dcdfa87817dc6565bf3b79a4af2f0f3e17f9",
+  "sourceCleanAfterChecks": true,
+  "checks": [
+    {
+      "name": "bootstrap-publication",
+      "command": [
+        "python3",
+        "tests/test_bootstrap_publication.py",
+        "BootstrapPublicationTests.test_complete_regeneration_publishes_all_four_candidates",
+        "-v"
+      ],
+      "exitStatus": 0
+    },
+    {
+      "name": "dependency-source-closure",
+      "command": [
+        "python3",
+        "tests/test_production_dependencies.py",
+        "ProductionDependencyCoverageTests.test_real_provider_source_changes_invalidate_inventory",
+        "-v"
+      ],
+      "exitStatus": 0
+    },
+    {
+      "name": "cowasmz80 source snapshot",
+      "exitStatus": 0,
+      "helperSha256": "5f85cbb98c248788697cfc9ad2fb70137641ca4be67e2f4f5765de459d45420d",
+      "missingHelperControlExit": 1
+    },
+    {
+      "name": "zmac source snapshot",
+      "exitStatus": 0,
+      "helperSha256": "5f85cbb98c248788697cfc9ad2fb70137641ca4be67e2f4f5765de459d45420d",
+      "missingHelperControlExit": 1
+    }
+  ],
+  "referenceSourceContractRequiresHelper": true,
+  "workflowFilters": {
+    "assembler-oracles.yml": {
+      "helperFilters": 1,
+      "sha256": "6bb365f71c7067b1eb21ca1f60a02fd0d3ef9ebb3abd0e2242a3989a8e57530a"
+    },
+    "cowasm-z80.yml": {
+      "helperFilters": 2,
+      "sha256": "f3df5a7f2f782ee0dbd87d9ad4618acd6bb2fcb1b8e5c4e7e0116e57914e2542"
+    },
+    "cpmemu-wasm.yml": {
+      "helperFilters": 2,
+      "sha256": "55caa6edc90a8e37e9fb0e3c11521123d4c52363db0a9e01e5ee31972837261c"
+    },
+    "wasm-application-host.yml": {
+      "helperFilters": 2,
+      "sha256": "c7646e432c4c39538852ad089c8167c9b4131604da8024c26255a1a17826a4e5"
+    },
+    "wasm-cgen-profiles.yml": {
+      "helperFilters": 2,
+      "sha256": "949ef68a81ff0107b3ffa8b2087b6b9998e9fb838a3c18c0f86d6135e32025fc"
+    }
+  }
+}
