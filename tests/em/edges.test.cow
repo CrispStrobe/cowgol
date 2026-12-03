@@ -1,7 +1,6 @@
 # EM-specific edges: Cowgol's wrapping signed arithmetic, which EM's dvi/rmi/
-# ngi would trap on, and the runtime's real file calls through ACK's libc.
+# ngi would trap on (and 8086 idiv does on pc86). Real files: files.test.cow.
 include "cowgol.coh";
-include "file.coh";
 include "tests/_framework.coh";
 
 sub divs32(a: int32, b: int32): (q: int32, r: int32) is q := a / b; r := a % b; end sub;
@@ -34,24 +33,3 @@ var r16: int16;
 (q16, r16) := divs16(-32768, -1);
 print("i16 min/-1"); if q16 == -32768 then yes(); else no(); end if;
 print("i16 min%-1"); if r16 == 0 then yes(); else no(); end if;
-
-var fcb: FCB;
-var e: uint8 := FCBOpenOut(&fcb, "em-edges.tmp");
-print("create"); if e == 0 then yes(); else no(); end if;
-FCBPutString(&fcb, "hello, file");
-e := FCBClose(&fcb);
-print("close written"); if e == 0 then yes(); else no(); end if;
-e := FCBOpenIn(&fcb, "em-edges.tmp");
-print("reopen"); if e == 0 then yes(); else no(); end if;
-var length: uint32 := FCBExt(&fcb);
-# CP/M files have 128-byte record granularity (edges.cpm.good).
-print("length: "); print_i32(length); print_nl();
-var c: uint8 := FCBGetChar(&fcb);
-print("first byte"); if c == 'h' then yes(); else no(); end if;
-FCBSeek(&fcb, 7);
-c := FCBGetChar(&fcb);
-print("seek byte"); if c == 'f' then yes(); else no(); end if;
-e := FCBClose(&fcb);
-# The name stays distinct when CP/M truncates it to 8.3.
-e := FCBOpenIn(&fcb, "emnofile.tmp");
-print("missing file"); if e != 0 then yes(); else no(); end if;

@@ -252,6 +252,18 @@ class ImageTests(unittest.TestCase):
                 with self.assertRaises(IMAGE.ImageError):
                     IMAGE.validate_image(self.output, "em22")
 
+    def test_pc86_boot_image_bounds(self):
+        sector = bytearray(512)
+        sector[510:512] = b"\x55\xaa"
+        self.output.write_bytes(bytes(sector) + b"\x90")
+        self.assertEqual(IMAGE.validate_image(self.output, "pc86")["format"], "ack-pc86")
+        for image in (bytes(sector), bytes(512) + b"\x90", bytes(sector) + bytes(0x10001),
+                      bytes(em22_image())):
+            with self.subTest(size=len(image)):
+                self.output.write_bytes(bytes(image))
+                with self.assertRaises(IMAGE.ImageError):
+                    IMAGE.validate_image(self.output, "pc86")
+
     def test_cpm_program_bounds(self):
         self.output.write_bytes(b"\xc3\x00\x01" + bytes(100))
         self.assertEqual(IMAGE.validate_image(self.output, "cpm")["format"], "ack-cpm")
