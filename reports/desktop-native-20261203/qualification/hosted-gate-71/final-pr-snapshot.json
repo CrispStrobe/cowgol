@@ -1,0 +1,31 @@
+{
+  "observedUtc": "2026-12-03T16:17:30.146Z",
+  "pullRequest": {
+    "url": "https://github.com/CrispStrobe/cowgol/pull/71",
+    "number": 71,
+    "state": "open",
+    "merged": false,
+    "mergeable": true,
+    "draft": false,
+    "title": "Harden pc86 qualification and add native Linux ARM64 coverage",
+    "base": "main",
+    "base_sha": "22204bb6e8a3c0590780bb56f2b40b8851bf8fe7",
+    "head": "work/desktop-native-continuation-20261203",
+    "head_sha": "6ebaaa292ffb0454f400f927b204b759df913246",
+    "head_repo_id": 1475321133,
+    "head_repo_full_name": "CrispStrobe/cowgol",
+    "merge_commit_sha": "84d30fcdce5545969ece4a5ba387c1efcde710f5",
+    "requested_reviewers": null,
+    "requested_team_reviewers": null,
+    "created_at": "2026-12-03T15:28:12Z",
+    "updated_at": "2026-12-03T16:04:18Z",
+    "closed_at": null,
+    "merged_at": null,
+    "commits": 15,
+    "changed_files": 161,
+    "additions": 50625,
+    "deletions": 30330,
+    "display_url": "https://github.com/CrispStrobe/cowgol/pull/71",
+    "display_title": "Harden pc86 qualification and add native Linux ARM64 coverage"
+  }
+}

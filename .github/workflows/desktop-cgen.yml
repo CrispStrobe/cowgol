@@ -1,0 +1,154 @@
+name: Native desktop Cgen SDKs
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - '.github/workflows/desktop-cgen.yml'
+      - '.github/actions/build-metadata/**'
+      - 'bootstrap/**'
+      - 'build/**'
+      - 'build.py'
+      - 'config.py'
+      - 'native_targets.py'
+      - 'include/**'
+      - 'src/**'
+      - 'rt/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'tools/newgen/**'
+      - 'third_party/lemon/**'
+      - 'requirements-build.txt'
+  pull_request:
+    paths:
+      - '.github/workflows/desktop-cgen.yml'
+      - '.github/actions/build-metadata/**'
+      - 'bootstrap/**'
+      - 'build/**'
+      - 'build.py'
+      - 'config.py'
+      - 'native_targets.py'
+      - 'include/**'
+      - 'src/**'
+      - 'rt/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'tools/newgen/**'
+      - 'third_party/lemon/**'
+      - 'requirements-build.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux-sdk:
+    name: ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: desktop-sdk-linux-x86_64
+            runner: ubuntu-24.04
+            architecture: x86_64
+          - name: desktop-sdk-linux-aarch64
+            runner: ubuntu-24.04-arm
+            architecture: aarch64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: ./.github/actions/build-metadata
+      - name: Install the declared native provider and owned build prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang lld llvm libclang-rt-dev musl-dev ninja-build lua5.4
+      - name: Check package publication and consumer refusal boundaries
+        run: |
+          python3 tests/test_desktop_sdk_package.py -v
+          python3 tests/test_desktop_sdk_driver.py -v
+      - name: Build, extract, relocate and execute the SDK without its producer
+        run: |
+          python3 tests/qualify_desktop_sdk.py \
+            --work-dir "$RUNNER_TEMP/cowgol-desktop-sdk-qualification" \
+            --expected-system Linux --expected-architecture '${{ matrix.architecture }}' \
+            --provider clang-lld-static-musl
+      - name: Preserve the SDK and source-bound consumer evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: desktop-sdk-linux-${{ matrix.architecture }}-evidence
+          path: |
+            ${{ runner.temp }}/cowgol-desktop-sdk-qualification/receipt.json
+            ${{ runner.temp }}/cowgol-desktop-sdk-qualification/logs/
+            ${{ runner.temp }}/cowgol-desktop-sdk-qualification/archives/
+            ${{ runner.temp }}/cowgol-desktop-sdk-qualification/control providers/
+          include-hidden-files: true
+          if-no-files-found: error
+  apple-cgen:
+    name: ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: desktop-cgen-macos-arm64
+            runner: macos-15
+            architecture: arm64
+          - name: desktop-cgen-macos-x86_64
+            runner: macos-15-intel
+            architecture: x86_64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: ./.github/actions/build-metadata
+      - name: Install native build tools and select the explicit Apple provider
+        shell: bash
+        run: |
+          brew install lua ninja
+          echo "CC=$(xcrun --find clang)" >> "$GITHUB_ENV"
+          echo "HOSTCC=$(xcrun --find clang)" >> "$GITHUB_ENV"
+          echo "AR=$(xcrun --find ar)" >> "$GITHUB_ENV"
+          echo "HOSTAR=$(xcrun --find ar)" >> "$GITHUB_ENV"
+      - name: Check host and image rejection controls
+        run: |
+          python3 tests/test_apple_cgen_host.py -v
+          python3 tests/test_desktop_sdk_package.py -v
+          python3 tests/test_desktop_sdk_driver.py -v
+      - name: Require actual native host, original-source fixed points and every fixture
+        run: |
+          python3 tests/qualify_apple_cgen.py \
+            --architecture '${{ matrix.architecture }}' --require-runner \
+            --cc "$CC" --source-commit "$GITHUB_SHA" \
+            --output .obj/desktop-apple-evidence
+          python3 tests/test_cgen_file_runtime.py -v
+      - name: Build and execute the extracted SDK after hiding and relocating its producer
+        run: |
+          python3 tests/qualify_desktop_sdk.py \
+            --work-dir "$RUNNER_TEMP/cowgol-desktop-sdk-qualification" \
+            --expected-system Darwin --expected-architecture '${{ matrix.architecture }}' \
+            --provider apple-clang --cc "$CC"
+      - name: Preserve source-bound Apple and SDK receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: desktop-cgen-macos-${{ matrix.architecture }}-evidence
+          path: |
+            .obj/desktop-apple-evidence/
+            .obj/desktop-apple-cgen/host-toolchain.json
+            ${{ runner.temp }}/cowgol-desktop-sdk-qualification/receipt.json
+            ${{ runner.temp }}/cowgol-desktop-sdk-qualification/logs/
+            ${{ runner.temp }}/cowgol-desktop-sdk-qualification/archives/
+            ${{ runner.temp }}/cowgol-desktop-sdk-qualification/control providers/
+          include-hidden-files: true
+          if-no-files-found: error
