@@ -21,7 +21,7 @@ work; this plan neither adopts their code nor replaces their evidence.
 
 The shared IDs are maintained with
 [ACK's canonical programme](https://github.com/CrispStrobe/ack/blob/docs/shared-em-64bit-roadmap-20261203/doc/SHARED-TOOLCHAIN-ROADMAP.md)
-and [CrispBASIC's implementation scope](https://github.com/CrispStrobe/crispbasic/blob/docs/shared-em-64bit-roadmap-20261203/docs/ack-em-roadmap.md).
+and [CrispBASIC's implementation scope](https://github.com/CrispStrobe/crispbasic/blob/74380c1b856c11efbe19cc7432fcb3d50e8ea30c/docs/ack-em-roadmap.md).
 Cowgol owns the implementation and acceptance below. Existing
 [portability task cards](wasm-portability-roadmap.md), [PLAN](../PLAN.md),
 [qualification policy](qualification.md) and source-bound reports retain
