@@ -1,0 +1,15 @@
+# A real host file-size limit permits only the first three of these four bytes.
+include "cowgol.coh";
+include "file.coh";
+
+var f: FCB;
+if FCBOpenOut(&f, "result.bin") != 0 then ExitWithError(); end if;
+FCBPutChar(&f, 0);
+FCBPutChar(&f, 127);
+FCBPutChar(&f, 128);
+FCBPutChar(&f, 255);
+FCBFlush(&f);
+if FCBError(&f) != 1 then ExitWithError(); end if;
+if (f.pos != 0) or (f.index != 4) then ExitWithError(); end if;
+if FCBClose(&f) == 0 then ExitWithError(); end if;
+print("incomplete write retained\n");

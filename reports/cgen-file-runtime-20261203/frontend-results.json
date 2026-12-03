@@ -1,0 +1,36 @@
+{
+  "revision": "30cba7b2b523594956c456afeb18e86330a31fec",
+  "bootstrapBinarySha256": "95a0d17494a341a8e033cf7c5607ee8391f1906f970a77dbc777b5623b13e5be",
+  "results": [
+    {
+      "command": [
+        "/tmp/cowgol-cgen-close-observation/build/bootstrap/cowfe",
+        "-I/workspace/scratch/29b47588783a/cowgol/rt/",
+        "-I/workspace/scratch/29b47588783a/cowgol/rt/cgen/",
+        "/tmp/cowgol-cgen-close-observation/short-write.cow",
+        "/tmp/cowgol-cgen-close-observation/frontend-normal.cob"
+      ],
+      "rlimitFsize": "inherited normal limit",
+      "exit": 0,
+      "stdout": "COWFE: 4096kB free\n  > /tmp/cowgol-cgen-close-observation/short-write.cow\n    > /workspace/scratch/29b47588783a/cowgol/rt/cgen/cowgol.coh\n      > /workspace/scratch/29b47588783a/cowgol/rt/common.coh\n    < /workspace/scratch/29b47588783a/cowgol/rt/cgen/cowgol.coh\n  < /tmp/cowgol-cgen-close-observation/short-write.cow\n    > /workspace/scratch/29b47588783a/cowgol/rt/cgen/file.coh\n      > /workspace/scratch/29b47588783a/cowgol/rt/fileio.coh\n    < /workspace/scratch/29b47588783a/cowgol/rt/cgen/file.coh\n      > /workspace/scratch/29b47588783a/cowgol/rt/common-file.coh\n    < /workspace/scratch/29b47588783a/cowgol/rt/cgen/file.coh\n  < /tmp/cowgol-cgen-close-observation/short-write.cow\ndone: 4066kB free\n",
+      "stderr": "",
+      "outputBytes": 10151,
+      "outputSha256": "4e4e153ffa8ee6addb73750a42d8307a4ab70c3a819988b8aeddb8006e0d2c89"
+    },
+    {
+      "command": [
+        "/tmp/cowgol-cgen-close-observation/build/bootstrap/cowfe",
+        "-I/workspace/scratch/29b47588783a/cowgol/rt/",
+        "-I/workspace/scratch/29b47588783a/cowgol/rt/cgen/",
+        "/tmp/cowgol-cgen-close-observation/short-write.cow",
+        "/tmp/cowgol-cgen-close-observation/frontend-limited.cob"
+      ],
+      "rlimitFsize": 3,
+      "exit": 0,
+      "stdout": "COWFE: 4096kB free\n  > /tmp/cowgol-cgen-close-observation/short-write.cow\n    > /workspace/scratch/29b47588783a/cowgol/rt/cgen/cowgol.coh\n      > /workspace/scratch/29b47588783a/cowgol/rt/common.coh\n    < /workspace/scratch/29b47588783a/cowgol/rt/cgen/cowgol.coh\n  < /tmp/cowgol-cgen-close-observation/short-write.cow\n    > /workspace/scratch/29b47588783a/cowgol/rt/cgen/file.coh\n      > /workspace/scratch/29b47588783a/cowgol/rt/fileio.coh\n    < /workspace/scratch/29b47588783a/cowgol/rt/cgen/file.coh\n      > /workspace/scratch/29b47588783a/cowgol/rt/common-file.coh\n    < /workspace/scratch/29b47588783a/cowgol/rt/cgen/file.coh\n  < /tmp/cowgol-cgen-close-observation/short-write.cow\ndone: 4066kB free\n",
+      "stderr": "",
+      "outputBytes": 3,
+      "outputSha256": "9b4443e19e68f57000fc1209ebc092eba09fd1f703ce5fa42bca8e1b1bf55a67"
+    }
+  ]
+}
