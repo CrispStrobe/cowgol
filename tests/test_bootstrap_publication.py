@@ -25,6 +25,7 @@ class BootstrapPublicationTests(unittest.TestCase):
         (self.root / "scripts").mkdir()
         shutil.copy2(ROOT / "update-bootstrap.sh", self.root)
         shutil.copy2(ROOT / "scripts/compile.py", self.root / "scripts")
+        shutil.copy2(ROOT / "scripts/provider_identity.py", self.root / "scripts")
         shutil.copy2(ROOT / "scripts/regenerate-bootstrap.py", self.root / "scripts")
         helper = ROOT / "scripts/update-bootstrap.py"
         if helper.exists():

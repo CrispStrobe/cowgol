@@ -8,6 +8,7 @@ on:
       - 'scripts/build-sjasmplus-oracle.py'
       - 'scripts/build-uz80as-oracle.py'
       - 'scripts/compile.py'
+      - 'scripts/provider_identity.py'
       - 'scripts/assemble-8080.py'
       - 'bootstrap/**'
       - 'src/cowasm/**'

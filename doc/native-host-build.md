@@ -67,6 +67,13 @@ application compiler independently. Changed or missing bootstrap providers
 invalidate the cached success. A failing replacement preserves prior bootstrap
 programs and their successful stamps; an unchanged provider keeps the cache.
 
+Direct owned DOS image builds also bind the selected `NASM` executable and
+its contents. `NASM` is one literal executable path, including spaces, rather
+than a shell command. The normal aggregate, selected DOS goals and raw DOS
+image goals honor that same selection. Core, CP/M and unrelated raw compiler
+stages do not acquire a NASM requirement. The optional DJLINK reference
+fixtures retain their existing assembler invocation contract.
+
 ## Explicit compatibility and reference routes
 
 GNU Make and the retained external tools remain available when selected:

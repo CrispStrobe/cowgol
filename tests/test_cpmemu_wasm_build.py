@@ -106,6 +106,20 @@ class CpmemuWasmBuildTests(unittest.TestCase):
         self.assertEqual({path.name for path in bundle.iterdir()}, set(BUILDER.FILES))
         self.assertFalse(list(self.work.glob("cowgol-cpmemu-wasm-*")))
 
+    def test_both_source_variants_keep_their_builder_runnable(self):
+        for assembler in ("cowasmz80", "zmac"):
+            with self.subTest(assembler=assembler):
+                source = self.work / assembler
+                for original in BUILDER.source_files(assembler):
+                    destination = source / original.relative_to(ROOT)
+                    destination.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(original, destination)
+                result = subprocess.run(
+                    [sys.executable, str(source / "scripts/build-cpmemu-wasm.py"), "--help"],
+                    cwd=source, capture_output=True, text=True, timeout=15)
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertIn("--assembler", result.stdout)
+
     def test_owned_bios_rebuilds_from_source_snapshot_without_zmac(self):
         source = self.work / "source"
         for original in BUILDER.source_files():
