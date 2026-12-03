@@ -157,6 +157,40 @@ class SDKDriverTests(unittest.TestCase):
             output.chmod(0o755)
         return b""
 
+    def apple_fixture(self):
+        self.manifest["host"] = {"system": "Darwin", "architecture": "x86_64"}
+        self.manifest["provider"] = {"profile": "apple-clang", "architecture": "x86_64"}
+        for stage in ("cowfe", "cowbe", "cowlink", "cowwrap"):
+            (self.package / "libexec" / stage).write_bytes(macho(cpu=0x1000007))
+        self.write_manifest()
+        mock.patch.object(SDK.platform, "system", return_value="Darwin").start()
+        installed = self.work / "installed macOS SDK with spaces.sdk"
+        installed.mkdir()
+        (installed / "SDKSettings.json").write_text('{"Version": "15.4"}\n')
+        (installed / "usr/include").mkdir(parents=True)
+        (installed / "usr/include/stdlib.h").write_text("/* installed SDK header */\n")
+        return installed
+
+    def apple_run(self, installed, command, *, cwd):
+        words = [str(word) for word in command]
+        if words[0] == "/usr/bin/xcrun":
+            self.assertEqual(words[1:3], ["--sdk", "macosx"])
+            if words[3:] == ["--show-sdk-path"]:
+                return (str(installed) + "\n").encode()
+            self.assertEqual(words[3:], ["--show-sdk-version"])
+            return b"15.4\n"
+        if "--version" in words:
+            self.assertIn("--no-default-config", words)
+            return b"Apple clang version qualification-control\nTarget: x86_64-apple-darwin\n"
+        if Path(words[0]).name in ("cowfe", "cowbe", "cowlink"):
+            return self.fake_run(command, cwd=cwd)
+        self.assertIn("--no-default-config", words)
+        self.assertEqual(words[words.index("-isysroot") + 1], str(installed))
+        output = Path(words[words.index("-o") + 1])
+        output.write_bytes(macho(cpu=0x1000007))
+        output.chmod(0o755)
+        return b""
+
     def test_complete_relocated_manifest_and_native_image_are_accepted(self):
         self.assertEqual(SDK.verify_package(self.package), self.manifest)
         relocated = self.work / "different parent" / "SDK with spaces"
@@ -367,6 +401,81 @@ class SDKDriverTests(unittest.TestCase):
                 self.assertEqual(called.call_count, 1)
             self.assertEqual(path.read_bytes(), before)
 
+    def test_apple_native_output_selects_installed_sdk_with_spaces_and_ignores_ambient_sdkroot(self):
+        installed = self.apple_fixture()
+        def selected_run(command, **kwargs):
+            return self.apple_run(installed, command, **kwargs)
+        with mock.patch.dict(os.environ, {"SDKROOT": str(self.work / "hostile ambient SDK")}), \
+                mock.patch.object(SDK, "run", side_effect=selected_run) as called:
+            self.assertNotIn("SDKROOT", SDK.process_environment())
+            SDK.compile_source(self.package, self.manifest, self.source, self.output, cc=sys.executable)
+        self.assertEqual(self.output.read_bytes(), macho(cpu=0x1000007))
+        selections = [call.args[0] for call in called.call_args_list if str(call.args[0][0]) == "/usr/bin/xcrun"]
+        self.assertEqual([command[-1] for command in selections],
+                         ["--show-sdk-path", "--show-sdk-version", "--show-sdk-path", "--show-sdk-version"])
+        self.assertFalse(list(self.work.glob(".cowgol-sdk-*")))
+
+    def test_apple_sdk_settings_and_headers_cannot_be_output_destinations(self):
+        installed = self.apple_fixture()
+        for target in (installed / "SDKSettings.json", installed / "usr/include/stdlib.h",
+                       installed / "new/subdir/program"):
+            original = target.read_bytes() if target.exists() else None
+            parent_existed = target.parent.exists()
+            def selected_run(command, **kwargs):
+                return self.apple_run(installed, command, **kwargs)
+            with self.subTest(target=target.name), mock.patch.object(SDK, "run", side_effect=selected_run) as called:
+                with self.assertRaisesRegex(SDK.SDKError, "overwrite an input or provider"):
+                    SDK.compile_source(self.package, self.manifest, self.source, target, cc=sys.executable)
+                commands = [[str(word) for word in call.args[0]] for call in called.call_args_list]
+                self.assertFalse(any(Path(command[0]).name in ("cowfe", "cowbe", "cowlink")
+                                     or "-o" in command for command in commands))
+            if original is None:
+                self.assertFalse(target.exists())
+            else:
+                self.assertEqual(target.read_bytes(), original)
+            if not parent_existed:
+                self.assertFalse((installed / "new").exists())
+            self.assertFalse(list(target.parent.glob(".cowgol-sdk-*")))
+        self.assert_old_output()
+
+    def test_apple_sdk_settings_version_or_selection_changes_prevent_publication(self):
+        installed = self.apple_fixture()
+        replacement = self.work / "replacement macOS SDK.sdk"
+        replacement.mkdir()
+        settings = installed / "SDKSettings.json"
+        original = settings.read_bytes()
+        (replacement / "SDKSettings.json").write_bytes(original)
+        for mutation in ("settings", "version", "selection"):
+            settings.write_bytes(original)
+            compiled = False
+            def changed_run(command, **kwargs):
+                nonlocal compiled
+                words = [str(word) for word in command]
+                if compiled and mutation == "version" and words[-1] == "--show-sdk-version":
+                    return b"15.5\n"
+                selected = replacement if compiled and mutation == "selection" else installed
+                result = self.apple_run(selected, command, **kwargs)
+                if "-isysroot" in words:
+                    compiled = True
+                    if mutation == "settings":
+                        settings.write_text('{"Version": "changed during compilation"}\n')
+                return result
+            with self.subTest(mutation=mutation), mock.patch.object(SDK, "run", side_effect=changed_run):
+                with self.assertRaisesRegex(SDK.SDKError, "selected Apple SDK changed"):
+                    SDK.compile_source(self.package, self.manifest, self.source, self.output, cc=sys.executable)
+            self.assert_old_output()
+
+    def test_apple_c_emission_and_package_verification_need_no_installed_sdk(self):
+        self.apple_fixture()
+        with mock.patch.object(SDK, "run", side_effect=self.fake_run) as called:
+            SDK.verify_package(self.package)
+            called.assert_not_called()
+            SDK.compile_source(self.package, self.manifest, self.source, self.output,
+                               emit="c", cc="/missing Apple compiler")
+        self.assertEqual([Path(call.args[0][0]).name for call in called.call_args_list],
+                         ["cowfe", "cowbe", "cowlink"])
+        self.assertIn("Runtime license:", self.output.read_text())
+
     def test_group_permission_race_requires_exited_child_and_absent_group(self):
         for state in ("gone", "present", "denied", "running"):
             process = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(20)"], start_new_session=True)
@@ -416,10 +525,14 @@ class SDKDriverTests(unittest.TestCase):
     def test_provider_flags_and_implicit_environment_injection_are_not_sdk_options(self):
         with self.assertRaisesRegex(SDK.SDKError, "without flags"):
             SDK.explicit_compiler(sys.executable + " -c pass")
-        with mock.patch.dict(os.environ, {"CCC_OVERRIDE_OPTIONS": "bad", "DEPENDENCIES_OUTPUT": "old output"}):
+        with mock.patch.dict(os.environ, {"CCC_OVERRIDE_OPTIONS": "bad", "DEPENDENCIES_OUTPUT": "old output",
+                                         "SDKROOT": "/untrusted/ambient SDK"}):
             environment = SDK.process_environment()
+            actual = SDK.run([sys.executable, "-c", "import os; print(os.environ.get('SDKROOT', 'unset'))"], cwd=self.work)
         self.assertNotIn("CCC_OVERRIDE_OPTIONS", environment)
         self.assertNotIn("DEPENDENCIES_OUTPUT", environment)
+        self.assertNotIn("SDKROOT", environment)
+        self.assertEqual(actual, b"unset\n")
 
 
 if __name__ == "__main__":

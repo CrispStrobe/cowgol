@@ -78,6 +78,31 @@ reference conversion, record raw and expected hashes, and retain exact
 actual stdout, zero status and empty stderr checks. The original failed
 receipt remains a partial run; controls and relocation were not reached.
 
+### First hosted Intel source result and SDK selection failure
+
+The complete local Linux cohort then passed on `f0d6fe41`: 39 focused
+methods, 51 native executions, all 46 suite fixtures, ten controls and
+extraction/relocation with the producer hidden. The
+[original archive and complete evidence](https://github.com/CrispStrobe/cowgol/tree/1367dc3a441f046c79c20b08b9bfb8645cb0f096/reports/desktop-sdk-20261203/evidence)
+remain bound to that source.
+
+The [first Intel macOS desktop job](https://github.com/CrispStrobe/cowgol/actions/runs/47174042989/job/144494920779)
+tested merge preview `bd39429589459c7e322b3b094ad345795d1ad1b1`, whose tree
+equals `f0d6fe41`'s `af8b94c346d2ae3291ecf653167587430f0746d0`. Its actual
+Apple source cohort passed all four bootstrap fixed points and 46 native
+fixtures. The subsequent existing file-runtime test setup failed before any
+method ran: the selected absolute Xcode Clang path could not find `stdlib.h`
+without the macOS SDK path. The source harness had supplied `SDKROOT` only
+inside its child environment. No extracted SDK consumer ran in that job.
+
+The workflow now exports the selected SDK for those existing runtime tests,
+and gives that test cohort its own step. The standalone consumer separately
+selects and protects its installed macOS SDK, supplies `-isysroot` explicitly,
+and rechecks its settings before publication. It continues to ignore ambient
+`SDKROOT`; C emission and package verification need no C provider or SDK.
+The failed overall job remains a failure despite its successful source
+cohort. The corrected candidate requires complete fresh qualification.
+
 The initial path-based gate review selects 18 existing actual jobs across
 eight workflows, plus the four new desktop jobs. Recompute the final source
 diff before integration. Keep queued/cancelled/skipped jobs distinct from

@@ -489,6 +489,30 @@ def describe_linux_provider(command, cwd, arch):
     return provider, paths
 
 
+def describe_apple_sdk(cwd):
+    """Select the installed macOS SDK without trusting ambient SDKROOT."""
+    command = ["/usr/bin/xcrun", "--sdk", "macosx"]
+    value = run(command + ["--show-sdk-path"], cwd=cwd).decode("utf-8").strip()
+    path = Path(value)
+    if (not path.is_absolute() or not path.is_dir() or
+            any(ord(character) < 32 or ord(character) == 127 for character in value)):
+        raise SDKError("Apple SDK selection must name an installed absolute SDK directory")
+    path = path.resolve(strict=True)
+    version = run(command + ["--show-sdk-version"], cwd=cwd).decode("utf-8").strip()
+    if not version or any(ord(character) < 32 or ord(character) == 127 for character in version):
+        raise SDKError("selected Apple SDK has no valid version identity")
+    settings = []
+    for name in ("SDKSettings.json", "SDKSettings.plist"):
+        item = path / name
+        if item.exists() or item.is_symlink():
+            record = file_record(regular_file(item, limit=MAX_MANIFEST_BYTES))
+            settings.append({"name": name, "size": record["size"], "sha256": record["sha256"]})
+    if not settings:
+        raise SDKError("selected Apple SDK has no settings identity")
+    # This records selection/version/settings, not every installed SDK byte.
+    return {"path": str(path), "version": version, "settings": settings}
+
+
 def compile_source(root, manifest, source, destination, *, emit="native", includes=(), cc=None):
     root = Path(root).resolve()
     source = named_input(source)
@@ -497,6 +521,7 @@ def compile_source(root, manifest, source, destination, *, emit="native", includ
     inputs = [source]
     protected = [named_input(sys.executable)]
     live_provider = None
+    live_sdk = None
     system, arch = manifest["host"]["system"], architecture(manifest["host"]["architecture"])
     selected = None
     if emit == "native":
@@ -508,6 +533,16 @@ def compile_source(root, manifest, source, destination, *, emit="native", includ
         else:
             raise SDKError("Apple SDK native output requires explicit --cc /usr/bin/clang")
         check_destination(destination, root, inputs + protected)
+        if system == "Darwin":
+            selected = selected + ["--no-default-config"]
+            version = run(selected + ["--version"], cwd=source.parent).decode("utf-8", errors="replace")
+            target = re.search(r"^Target:\s+(\S+)", version, re.MULTILINE)
+            if "Apple clang version" not in version or target is None or "-apple-" not in target[1] or architecture(target[1].split("-", 1)[0]) != arch:
+                raise SDKError("Apple SDK requires native Apple Clang as its explicit provider")
+            live_sdk = describe_apple_sdk(source.parent)
+            protected.append(Path(live_sdk["path"]))
+            check_destination(destination, root, inputs + protected)
+            selected += ["-isysroot", live_sdk["path"]]
     destination.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".cowgol-sdk-", dir=destination.parent) as directory:
         work = Path(directory)
@@ -515,12 +550,6 @@ def compile_source(root, manifest, source, destination, *, emit="native", includ
             live_provider, provider_paths = describe_linux_provider(selected, work, arch)
             protected.extend(provider_paths)
             check_destination(destination, root, inputs + protected)
-        if system == "Darwin" and selected is not None:
-            selected = selected + ["--no-default-config"]
-            version = run(selected + ["--version"], cwd=work).decode("utf-8", errors="replace")
-            target = re.search(r"^Target:\s+(\S+)", version, re.MULTILINE)
-            if "Apple clang version" not in version or target is None or "-apple-" not in target[1] or architecture(target[1].split("-", 1)[0]) != arch:
-                raise SDKError("Apple SDK requires native Apple Clang as its explicit provider")
         paths = [source.parent] + [Path(path).resolve(strict=True) for path in includes] + [root / "rt/cgen", root / "rt"]
         if any(not path.is_dir() for path in paths):
             raise SDKError("include paths must name existing directories")
@@ -557,6 +586,8 @@ def compile_source(root, manifest, source, destination, *, emit="native", includ
         verify_package(root)
         if live_provider is not None and describe_linux_provider(selected, work, arch)[0] != live_provider:
             raise SDKError("installed Linux provider changed during compilation")
+        if live_sdk is not None and describe_apple_sdk(work) != live_sdk:
+            raise SDKError("selected Apple SDK changed during compilation")
         check_destination(destination, root, inputs + protected)
         candidate.replace(destination)
     return destination
