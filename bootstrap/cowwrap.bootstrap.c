@@ -1918,6 +1918,33 @@ c01_012d:;
 
 }
 
+// FCBError workspace at ws+1232 length ws+9
+void f50_FCBError(void) {
+
+	i1 v1210 = (i1)+0;
+	i8 v1211 = (i8)(intptr_t)(ws+1240);
+	*(i1*)(intptr_t)v1211 = v1210;
+
+	i8 v1212 = (i8)(intptr_t)(ws+1232);
+	i8 v1213 = *(i8*)(intptr_t)v1212;
+	i8 v1214 = (0U+v1213)+(i8)(+524);
+	i1 v1215 = *(i1*)(intptr_t)v1214;
+	i1 v1216 = (0U+v1215)&(i1)(+1);
+	i1 v1217 = (i1)+0;
+	if (v1216==v1217) goto c01_0136; else goto c01_0135;
+
+c01_0135:;
+
+	i1 v1218 = (i1)+1;
+	i8 v1219 = (i8)(intptr_t)(ws+1240);
+	*(i1*)(intptr_t)v1219 = v1218;
+
+c01_0136:;
+
+c01_0132:;
+
+}
+
 // FCBRawRead workspace at ws+1360 length ws+36
 void f40_FCBRawRead(void) {
 
@@ -2154,8 +2181,9 @@ void f55_FCBOpenOut(void) {
 
 }
 	void f45_FCBFlush(void);
+	void f50_FCBError(void);
 
-// FCBClose workspace at ws+1208 length ws+16
+// FCBClose workspace at ws+1208 length ws+17
 void f56_FCBClose(void) {
 
 	i8 v1365 = (i8)(intptr_t)(ws+1208);
@@ -2188,6 +2216,33 @@ close(
 
 
 
+	i8 v1372 = (i8)(intptr_t)(ws+1216);
+	i1 v1373 = *(i1*)(intptr_t)v1372;
+	i1 v1374 = (i1)+0;
+	if (v1373==v1374) goto c01_015c; else goto c01_015d;
+
+c01_015c:;
+
+	i8 v1375 = (i8)(intptr_t)(ws+1208);
+	i8 v1376 = *(i8*)(intptr_t)v1375;
+	*(i8*)(intptr_t)(ws+1232) = v1376;
+	i8 v1377 = (i8)(intptr_t)(f50_FCBError);
+
+	((void(*)(void))(intptr_t)v1377)();
+
+	i1 v1378 = *(i1*)(intptr_t)(ws+1240);
+	i8 v1379 = (i8)(intptr_t)(ws+1224);
+	*(i1*)(intptr_t)v1379 = v1378;
+
+	i8 v1380 = (i8)(intptr_t)(ws+1224);
+	i1 v1381 = *(i1*)(intptr_t)v1380;
+	i8 v1382 = (i8)(intptr_t)(ws+1216);
+	*(i1*)(intptr_t)v1382 = v1381;
+
+c01_015d:;
+
+c01_0159:;
+
 }
 const i1 c01_s0009[] = { 0x43,0x4f,0x57,0x57,0x52,0x41,0x50,0x3a,0x20,0 };
 	void f11_print(void);
@@ -2202,15 +2257,15 @@ const i1 c01_s000b[] = { 0x63,0x6f,0x77,0x77,0x72,0x61,0x70,0x20,0x3c,0x69,0x6e,
 // SyntaxError workspace at ws+1200 length ws+0
 void f61_SyntaxError(void) {
 
-	i8 v1449 = (i8)(intptr_t)c01_s000b;
-	*(i8*)(intptr_t)(ws+1392) = v1449;
-	i8 v1450 = (i8)(intptr_t)(f11_print);
+	i8 v1460 = (i8)(intptr_t)c01_s000b;
+	*(i8*)(intptr_t)(ws+1392) = v1460;
+	i8 v1461 = (i8)(intptr_t)(f11_print);
 
-	((void(*)(void))(intptr_t)v1450)();
+	((void(*)(void))(intptr_t)v1461)();
 
-	i8 v1451 = (i8)(intptr_t)(f5_ExitWithError);
+	i8 v1462 = (i8)(intptr_t)(f5_ExitWithError);
 
-	((void(*)(void))(intptr_t)v1451)();
+	((void(*)(void))(intptr_t)v1462)();
 
 }
 const i1 c01_s000c[] = { 0x65,0x72,0x72,0x6f,0x72,0x3a,0x20,0 };
@@ -2222,26 +2277,26 @@ const i1 c01_s000c[] = { 0x65,0x72,0x72,0x6f,0x72,0x3a,0x20,0 };
 // FatalError workspace at ws+1312 length ws+8
 void f62_FatalError(void) {
 
-	i8 v1452 = (i8)(intptr_t)c01_s000c;
-	*(i8*)(intptr_t)(ws+1392) = v1452;
-	i8 v1453 = (i8)(intptr_t)(f11_print);
+	i8 v1463 = (i8)(intptr_t)c01_s000c;
+	*(i8*)(intptr_t)(ws+1392) = v1463;
+	i8 v1464 = (i8)(intptr_t)(f11_print);
 
-	((void(*)(void))(intptr_t)v1453)();
+	((void(*)(void))(intptr_t)v1464)();
 
-	i8 v1454 = (i8)(intptr_t)(ws+1312);
-	i8 v1455 = *(i8*)(intptr_t)v1454;
-	*(i8*)(intptr_t)(ws+1392) = v1455;
-	i8 v1456 = (i8)(intptr_t)(f11_print);
+	i8 v1465 = (i8)(intptr_t)(ws+1312);
+	i8 v1466 = *(i8*)(intptr_t)v1465;
+	*(i8*)(intptr_t)(ws+1392) = v1466;
+	i8 v1467 = (i8)(intptr_t)(f11_print);
 
-	((void(*)(void))(intptr_t)v1456)();
+	((void(*)(void))(intptr_t)v1467)();
 
-	i8 v1457 = (i8)(intptr_t)(f12_print_nl);
+	i8 v1468 = (i8)(intptr_t)(f12_print_nl);
 
-	((void(*)(void))(intptr_t)v1457)();
+	((void(*)(void))(intptr_t)v1468)();
 
-	i8 v1458 = (i8)(intptr_t)(f5_ExitWithError);
+	i8 v1469 = (i8)(intptr_t)(f5_ExitWithError);
 
-	((void(*)(void))(intptr_t)v1458)();
+	((void(*)(void))(intptr_t)v1469)();
 
 }
 	void f35_Alloc(void);
@@ -2249,99 +2304,99 @@ void f62_FatalError(void) {
 // E_b8 workspace at ws+1304 length ws+24
 void f63_E_b8(void) {
 
-	i8 v1459 = (i8)(intptr_t)(ws+1112);
-	i8 v1460 = *(i8*)(intptr_t)v1459;
-	i8 v1461 = (i8)+0;
-	if (v1460==v1461) goto c01_0170; else goto c01_016f;
-
-c01_016f:;
-
-	i8 v1462 = (i8)(intptr_t)(ws+1112);
-	i8 v1463 = *(i8*)(intptr_t)v1462;
-	i8 v1464 = (0U+v1463)+(i8)(+16);
-	i8 v1465 = *(i8*)(intptr_t)v1464;
-	i8 v1466 = (i8)(intptr_t)(ws+1312);
-	*(i8*)(intptr_t)v1466 = v1465;
-
-	i8 v1467 = (i8)(intptr_t)(ws+1312);
-	i8 v1468 = *(i8*)(intptr_t)v1467;
-	i8 v1469 = (0U+v1468)+(i8)(+255);
-	i1 v1470 = *(i1*)(intptr_t)v1469;
-	i1 v1471 = (i1)+255;
-	if (v1470==v1471) goto c01_0174; else goto c01_0175;
+	i8 v1470 = (i8)(intptr_t)(ws+1112);
+	i8 v1471 = *(i8*)(intptr_t)v1470;
+	i8 v1472 = (i8)+0;
+	if (v1471==v1472) goto c01_0175; else goto c01_0174;
 
 c01_0174:;
 
-	i8 v1472 = (i8)+264;
-	*(i8*)(intptr_t)(ws+1368) = v1472;
-	i8 v1473 = (i8)(intptr_t)(f35_Alloc);
+	i8 v1473 = (i8)(intptr_t)(ws+1112);
+	i8 v1474 = *(i8*)(intptr_t)v1473;
+	i8 v1475 = (0U+v1474)+(i8)(+16);
+	i8 v1476 = *(i8*)(intptr_t)v1475;
+	i8 v1477 = (i8)(intptr_t)(ws+1312);
+	*(i8*)(intptr_t)v1477 = v1476;
 
-	((void(*)(void))(intptr_t)v1473)();
-
-	i8 v1474 = *(i8*)(intptr_t)(ws+1376);
-	i8 v1475 = (i8)(intptr_t)(ws+1320);
-	*(i8*)(intptr_t)v1475 = v1474;
-
-	i8 v1476 = (i8)(intptr_t)(ws+1320);
-	i8 v1477 = *(i8*)(intptr_t)v1476;
 	i8 v1478 = (i8)(intptr_t)(ws+1312);
-	*(i8*)(intptr_t)v1478 = v1477;
+	i8 v1479 = *(i8*)(intptr_t)v1478;
+	i8 v1480 = (0U+v1479)+(i8)(+255);
+	i1 v1481 = *(i1*)(intptr_t)v1480;
+	i1 v1482 = (i1)+255;
+	if (v1481==v1482) goto c01_0179; else goto c01_017a;
 
-	i8 v1479 = (i8)(intptr_t)(ws+1312);
-	i8 v1480 = *(i8*)(intptr_t)v1479;
-	i8 v1481 = (i8)(intptr_t)(ws+1112);
-	i8 v1482 = *(i8*)(intptr_t)v1481;
-	i8 v1483 = (0U+v1482)+(i8)(+16);
-	i8 v1484 = *(i8*)(intptr_t)v1483;
-	i8 v1485 = (0U+v1484)+(i8)(+256);
-	*(i8*)(intptr_t)v1485 = v1480;
+c01_0179:;
 
-	i8 v1486 = (i8)(intptr_t)(ws+1312);
-	i8 v1487 = *(i8*)(intptr_t)v1486;
-	i8 v1488 = (i8)(intptr_t)(ws+1112);
-	i8 v1489 = *(i8*)(intptr_t)v1488;
-	i8 v1490 = (0U+v1489)+(i8)(+16);
-	*(i8*)(intptr_t)v1490 = v1487;
+	i8 v1483 = (i8)+264;
+	*(i8*)(intptr_t)(ws+1368) = v1483;
+	i8 v1484 = (i8)(intptr_t)(f35_Alloc);
+
+	((void(*)(void))(intptr_t)v1484)();
+
+	i8 v1485 = *(i8*)(intptr_t)(ws+1376);
+	i8 v1486 = (i8)(intptr_t)(ws+1320);
+	*(i8*)(intptr_t)v1486 = v1485;
+
+	i8 v1487 = (i8)(intptr_t)(ws+1320);
+	i8 v1488 = *(i8*)(intptr_t)v1487;
+	i8 v1489 = (i8)(intptr_t)(ws+1312);
+	*(i8*)(intptr_t)v1489 = v1488;
+
+	i8 v1490 = (i8)(intptr_t)(ws+1312);
+	i8 v1491 = *(i8*)(intptr_t)v1490;
+	i8 v1492 = (i8)(intptr_t)(ws+1112);
+	i8 v1493 = *(i8*)(intptr_t)v1492;
+	i8 v1494 = (0U+v1493)+(i8)(+16);
+	i8 v1495 = *(i8*)(intptr_t)v1494;
+	i8 v1496 = (0U+v1495)+(i8)(+256);
+	*(i8*)(intptr_t)v1496 = v1491;
+
+	i8 v1497 = (i8)(intptr_t)(ws+1312);
+	i8 v1498 = *(i8*)(intptr_t)v1497;
+	i8 v1499 = (i8)(intptr_t)(ws+1112);
+	i8 v1500 = *(i8*)(intptr_t)v1499;
+	i8 v1501 = (0U+v1500)+(i8)(+16);
+	*(i8*)(intptr_t)v1501 = v1498;
+
+c01_017a:;
+
+c01_0176:;
+
+	i8 v1502 = (i8)(intptr_t)(ws+1304);
+	i1 v1503 = *(i1*)(intptr_t)v1502;
+	i8 v1504 = (i8)(intptr_t)(ws+1312);
+	i8 v1505 = *(i8*)(intptr_t)v1504;
+	i8 v1506 = (i8)(intptr_t)(ws+1312);
+	i8 v1507 = *(i8*)(intptr_t)v1506;
+	i8 v1508 = (0U+v1507)+(i8)(+255);
+	i1 v1509 = *(i1*)(intptr_t)v1508;
+	i8 v1510 = v1509;
+	i8 v1511 = (0U+v1505)+v1510;
+	*(i1*)(intptr_t)v1511 = v1503;
+
+	i8 v1512 = (i8)(intptr_t)(ws+1312);
+	i8 v1513 = *(i8*)(intptr_t)v1512;
+	i8 v1514 = (0U+v1513)+(i8)(+255);
+	i1 v1515 = *(i1*)(intptr_t)v1514;
+	i1 v1516 = (0U+v1515)+(i1)(+1);
+	i8 v1517 = (i8)(intptr_t)(ws+1312);
+	i8 v1518 = *(i8*)(intptr_t)v1517;
+	i8 v1519 = (0U+v1518)+(i8)(+255);
+	*(i1*)(intptr_t)v1519 = v1516;
+
+	i8 v1520 = (i8)(intptr_t)(ws+1112);
+	i8 v1521 = *(i8*)(intptr_t)v1520;
+	i8 v1522 = (0U+v1521)+(i8)(+24);
+	i2 v1523 = *(i2*)(intptr_t)v1522;
+	i2 v1524 = (0U+v1523)+(i2)(+1);
+	i8 v1525 = (i8)(intptr_t)(ws+1112);
+	i8 v1526 = *(i8*)(intptr_t)v1525;
+	i8 v1527 = (0U+v1526)+(i8)(+24);
+	*(i2*)(intptr_t)v1527 = v1524;
 
 c01_0175:;
 
 c01_0171:;
-
-	i8 v1491 = (i8)(intptr_t)(ws+1304);
-	i1 v1492 = *(i1*)(intptr_t)v1491;
-	i8 v1493 = (i8)(intptr_t)(ws+1312);
-	i8 v1494 = *(i8*)(intptr_t)v1493;
-	i8 v1495 = (i8)(intptr_t)(ws+1312);
-	i8 v1496 = *(i8*)(intptr_t)v1495;
-	i8 v1497 = (0U+v1496)+(i8)(+255);
-	i1 v1498 = *(i1*)(intptr_t)v1497;
-	i8 v1499 = v1498;
-	i8 v1500 = (0U+v1494)+v1499;
-	*(i1*)(intptr_t)v1500 = v1492;
-
-	i8 v1501 = (i8)(intptr_t)(ws+1312);
-	i8 v1502 = *(i8*)(intptr_t)v1501;
-	i8 v1503 = (0U+v1502)+(i8)(+255);
-	i1 v1504 = *(i1*)(intptr_t)v1503;
-	i1 v1505 = (0U+v1504)+(i1)(+1);
-	i8 v1506 = (i8)(intptr_t)(ws+1312);
-	i8 v1507 = *(i8*)(intptr_t)v1506;
-	i8 v1508 = (0U+v1507)+(i8)(+255);
-	*(i1*)(intptr_t)v1508 = v1505;
-
-	i8 v1509 = (i8)(intptr_t)(ws+1112);
-	i8 v1510 = *(i8*)(intptr_t)v1509;
-	i8 v1511 = (0U+v1510)+(i8)(+24);
-	i2 v1512 = *(i2*)(intptr_t)v1511;
-	i2 v1513 = (0U+v1512)+(i2)(+1);
-	i8 v1514 = (i8)(intptr_t)(ws+1112);
-	i8 v1515 = *(i8*)(intptr_t)v1514;
-	i8 v1516 = (0U+v1515)+(i8)(+24);
-	*(i2*)(intptr_t)v1516 = v1513;
-
-c01_0170:;
-
-c01_016c:;
 
 }
 	void f63_E_b8(void);
@@ -2349,43 +2404,43 @@ c01_016c:;
 // E workspace at ws+1280 length ws+9
 void f64_E(void) {
 
-c01_0176:;
-
-	i8 v1517 = (i8)(intptr_t)(ws+1280);
-	i8 v1518 = *(i8*)(intptr_t)v1517;
-	i1 v1519 = *(i1*)(intptr_t)v1518;
-	i8 v1520 = (i8)(intptr_t)(ws+1288);
-	*(i1*)(intptr_t)v1520 = v1519;
-
-	i8 v1521 = (i8)(intptr_t)(ws+1280);
-	i8 v1522 = *(i8*)(intptr_t)v1521;
-	i8 v1523 = (0U+v1522)+(i8)(+1);
-	i8 v1524 = (i8)(intptr_t)(ws+1280);
-	*(i8*)(intptr_t)v1524 = v1523;
-
-	i8 v1525 = (i8)(intptr_t)(ws+1288);
-	i1 v1526 = *(i1*)(intptr_t)v1525;
-	i1 v1527 = (i1)+0;
-	if (v1526==v1527) goto c01_017b; else goto c01_017c;
-
 c01_017b:;
 
-	goto c01_0177;
+	i8 v1528 = (i8)(intptr_t)(ws+1280);
+	i8 v1529 = *(i8*)(intptr_t)v1528;
+	i1 v1530 = *(i1*)(intptr_t)v1529;
+	i8 v1531 = (i8)(intptr_t)(ws+1288);
+	*(i1*)(intptr_t)v1531 = v1530;
+
+	i8 v1532 = (i8)(intptr_t)(ws+1280);
+	i8 v1533 = *(i8*)(intptr_t)v1532;
+	i8 v1534 = (0U+v1533)+(i8)(+1);
+	i8 v1535 = (i8)(intptr_t)(ws+1280);
+	*(i8*)(intptr_t)v1535 = v1534;
+
+	i8 v1536 = (i8)(intptr_t)(ws+1288);
+	i1 v1537 = *(i1*)(intptr_t)v1536;
+	i1 v1538 = (i1)+0;
+	if (v1537==v1538) goto c01_0180; else goto c01_0181;
+
+c01_0180:;
+
+	goto c01_017c;
+
+c01_0181:;
+
+c01_017d:;
+
+	i8 v1539 = (i8)(intptr_t)(ws+1288);
+	i1 v1540 = *(i1*)(intptr_t)v1539;
+	*(i1*)(intptr_t)(ws+1304) = v1540;
+	i8 v1541 = (i8)(intptr_t)(f63_E_b8);
+
+	((void(*)(void))(intptr_t)v1541)();
+
+	goto c01_017b;
 
 c01_017c:;
-
-c01_0178:;
-
-	i8 v1528 = (i8)(intptr_t)(ws+1288);
-	i1 v1529 = *(i1*)(intptr_t)v1528;
-	*(i1*)(intptr_t)(ws+1304) = v1529;
-	i8 v1530 = (i8)(intptr_t)(f63_E_b8);
-
-	((void(*)(void))(intptr_t)v1530)();
-
-	goto c01_0176;
-
-c01_0177:;
 
 }
 	void f63_E_b8(void);
@@ -2394,23 +2449,23 @@ c01_0177:;
 // E_b16 workspace at ws+1296 length ws+2
 void f65_E_b16(void) {
 
-	i8 v1531 = (i8)(intptr_t)(ws+1296);
-	i2 v1532 = *(i2*)(intptr_t)v1531;
-	i1 v1533 = v1532;
-	*(i1*)(intptr_t)(ws+1304) = v1533;
-	i8 v1534 = (i8)(intptr_t)(f63_E_b8);
+	i8 v1542 = (i8)(intptr_t)(ws+1296);
+	i2 v1543 = *(i2*)(intptr_t)v1542;
+	i1 v1544 = v1543;
+	*(i1*)(intptr_t)(ws+1304) = v1544;
+	i8 v1545 = (i8)(intptr_t)(f63_E_b8);
 
-	((void(*)(void))(intptr_t)v1534)();
+	((void(*)(void))(intptr_t)v1545)();
 
-	i8 v1535 = (i8)(intptr_t)(ws+1296);
-	i2 v1536 = *(i2*)(intptr_t)v1535;
-	i1 v1537 = (i1)+8;
-	i2 v1538 = ((i2)v1536)>>v1537;
-	i1 v1539 = v1538;
-	*(i1*)(intptr_t)(ws+1304) = v1539;
-	i8 v1540 = (i8)(intptr_t)(f63_E_b8);
+	i8 v1546 = (i8)(intptr_t)(ws+1296);
+	i2 v1547 = *(i2*)(intptr_t)v1546;
+	i1 v1548 = (i1)+8;
+	i2 v1549 = ((i2)v1547)>>v1548;
+	i1 v1550 = v1549;
+	*(i1*)(intptr_t)(ws+1304) = v1550;
+	i8 v1551 = (i8)(intptr_t)(f63_E_b8);
 
-	((void(*)(void))(intptr_t)v1540)();
+	((void(*)(void))(intptr_t)v1551)();
 
 }
 	void f35_Alloc(void);
@@ -2419,57 +2474,57 @@ void f65_E_b16(void) {
 // EmitterPushChunk workspace at ws+1296 length ws+24
 void f67_EmitterPushChunk(void) {
 
-	i8 v1551 = (i8)+26;
-	*(i8*)(intptr_t)(ws+1368) = v1551;
-	i8 v1552 = (i8)(intptr_t)(f35_Alloc);
+	i8 v1562 = (i8)+26;
+	*(i8*)(intptr_t)(ws+1368) = v1562;
+	i8 v1563 = (i8)(intptr_t)(f35_Alloc);
 
-	((void(*)(void))(intptr_t)v1552)();
+	((void(*)(void))(intptr_t)v1563)();
 
-	i8 v1553 = *(i8*)(intptr_t)(ws+1376);
-	i8 v1554 = (i8)(intptr_t)(ws+1296);
-	*(i8*)(intptr_t)v1554 = v1553;
+	i8 v1564 = *(i8*)(intptr_t)(ws+1376);
+	i8 v1565 = (i8)(intptr_t)(ws+1296);
+	*(i8*)(intptr_t)v1565 = v1564;
 
-	i8 v1555 = (i8)(intptr_t)(ws+1296);
-	i8 v1556 = *(i8*)(intptr_t)v1555;
-	i8 v1557 = (i8)(intptr_t)(ws+1304);
-	*(i8*)(intptr_t)v1557 = v1556;
+	i8 v1566 = (i8)(intptr_t)(ws+1296);
+	i8 v1567 = *(i8*)(intptr_t)v1566;
+	i8 v1568 = (i8)(intptr_t)(ws+1304);
+	*(i8*)(intptr_t)v1568 = v1567;
 
-	i8 v1558 = (i8)+264;
-	*(i8*)(intptr_t)(ws+1368) = v1558;
-	i8 v1559 = (i8)(intptr_t)(f35_Alloc);
+	i8 v1569 = (i8)+264;
+	*(i8*)(intptr_t)(ws+1368) = v1569;
+	i8 v1570 = (i8)(intptr_t)(f35_Alloc);
 
-	((void(*)(void))(intptr_t)v1559)();
+	((void(*)(void))(intptr_t)v1570)();
 
-	i8 v1560 = *(i8*)(intptr_t)(ws+1376);
-	i8 v1561 = (i8)(intptr_t)(ws+1312);
-	*(i8*)(intptr_t)v1561 = v1560;
+	i8 v1571 = *(i8*)(intptr_t)(ws+1376);
+	i8 v1572 = (i8)(intptr_t)(ws+1312);
+	*(i8*)(intptr_t)v1572 = v1571;
 
-	i8 v1562 = (i8)(intptr_t)(ws+1312);
-	i8 v1563 = *(i8*)(intptr_t)v1562;
-	i8 v1564 = (i8)(intptr_t)(ws+1304);
-	i8 v1565 = *(i8*)(intptr_t)v1564;
-	i8 v1566 = (0U+v1565)+(i8)(+16);
-	*(i8*)(intptr_t)v1566 = v1563;
-
-	i8 v1567 = (i8)(intptr_t)(ws+1304);
-	i8 v1568 = *(i8*)(intptr_t)v1567;
-	i8 v1569 = (0U+v1568)+(i8)(+16);
-	i8 v1570 = *(i8*)(intptr_t)v1569;
-	i8 v1571 = (i8)(intptr_t)(ws+1304);
-	i8 v1572 = *(i8*)(intptr_t)v1571;
-	i8 v1573 = (0U+v1572)+(i8)(+8);
-	*(i8*)(intptr_t)v1573 = v1570;
-
-	i8 v1574 = (i8)(intptr_t)(ws+1112);
-	i8 v1575 = *(i8*)(intptr_t)v1574;
-	i8 v1576 = (i8)(intptr_t)(ws+1304);
-	i8 v1577 = *(i8*)(intptr_t)v1576;
-	*(i8*)(intptr_t)v1577 = v1575;
+	i8 v1573 = (i8)(intptr_t)(ws+1312);
+	i8 v1574 = *(i8*)(intptr_t)v1573;
+	i8 v1575 = (i8)(intptr_t)(ws+1304);
+	i8 v1576 = *(i8*)(intptr_t)v1575;
+	i8 v1577 = (0U+v1576)+(i8)(+16);
+	*(i8*)(intptr_t)v1577 = v1574;
 
 	i8 v1578 = (i8)(intptr_t)(ws+1304);
 	i8 v1579 = *(i8*)(intptr_t)v1578;
-	i8 v1580 = (i8)(intptr_t)(ws+1112);
-	*(i8*)(intptr_t)v1580 = v1579;
+	i8 v1580 = (0U+v1579)+(i8)(+16);
+	i8 v1581 = *(i8*)(intptr_t)v1580;
+	i8 v1582 = (i8)(intptr_t)(ws+1304);
+	i8 v1583 = *(i8*)(intptr_t)v1582;
+	i8 v1584 = (0U+v1583)+(i8)(+8);
+	*(i8*)(intptr_t)v1584 = v1581;
+
+	i8 v1585 = (i8)(intptr_t)(ws+1112);
+	i8 v1586 = *(i8*)(intptr_t)v1585;
+	i8 v1587 = (i8)(intptr_t)(ws+1304);
+	i8 v1588 = *(i8*)(intptr_t)v1587;
+	*(i8*)(intptr_t)v1588 = v1586;
+
+	i8 v1589 = (i8)(intptr_t)(ws+1304);
+	i8 v1590 = *(i8*)(intptr_t)v1589;
+	i8 v1591 = (i8)(intptr_t)(ws+1112);
+	*(i8*)(intptr_t)v1591 = v1590;
 
 }
 	void f48_FCBPutChar(void);
@@ -2482,140 +2537,140 @@ void f67_EmitterPushChunk(void) {
 // EmitterPopChunk workspace at ws+1296 length ws+40
 void f68_EmitterPopChunk(void) {
 
-	i8 v1581 = (i8)(intptr_t)(ws+584);
-	*(i8*)(intptr_t)(ws+1336) = v1581;
-	i8 v1582 = (i8)(intptr_t)(ws+1296);
-	i1 v1583 = *(i1*)(intptr_t)v1582;
-	*(i1*)(intptr_t)(ws+1344) = v1583;
-	i8 v1584 = (i8)(intptr_t)(f48_FCBPutChar);
+	i8 v1592 = (i8)(intptr_t)(ws+584);
+	*(i8*)(intptr_t)(ws+1336) = v1592;
+	i8 v1593 = (i8)(intptr_t)(ws+1296);
+	i1 v1594 = *(i1*)(intptr_t)v1593;
+	*(i1*)(intptr_t)(ws+1344) = v1594;
+	i8 v1595 = (i8)(intptr_t)(f48_FCBPutChar);
 
-	((void(*)(void))(intptr_t)v1584)();
+	((void(*)(void))(intptr_t)v1595)();
 
-	i8 v1585 = (i8)(intptr_t)(ws+1112);
-	i8 v1586 = *(i8*)(intptr_t)v1585;
-	i8 v1587 = (0U+v1586)+(i8)(+24);
-	i2 v1588 = *(i2*)(intptr_t)v1587;
-	i8 v1589 = (i8)(intptr_t)(ws+1298);
-	*(i2*)(intptr_t)v1589 = v1588;
+	i8 v1596 = (i8)(intptr_t)(ws+1112);
+	i8 v1597 = *(i8*)(intptr_t)v1596;
+	i8 v1598 = (0U+v1597)+(i8)(+24);
+	i2 v1599 = *(i2*)(intptr_t)v1598;
+	i8 v1600 = (i8)(intptr_t)(ws+1298);
+	*(i2*)(intptr_t)v1600 = v1599;
 
-	i8 v1590 = (i8)(intptr_t)(ws+584);
-	*(i8*)(intptr_t)(ws+1336) = v1590;
-	i8 v1591 = (i8)(intptr_t)(ws+1298);
-	i2 v1592 = *(i2*)(intptr_t)v1591;
-	i1 v1593 = v1592;
-	*(i1*)(intptr_t)(ws+1344) = v1593;
-	i8 v1594 = (i8)(intptr_t)(f48_FCBPutChar);
+	i8 v1601 = (i8)(intptr_t)(ws+584);
+	*(i8*)(intptr_t)(ws+1336) = v1601;
+	i8 v1602 = (i8)(intptr_t)(ws+1298);
+	i2 v1603 = *(i2*)(intptr_t)v1602;
+	i1 v1604 = v1603;
+	*(i1*)(intptr_t)(ws+1344) = v1604;
+	i8 v1605 = (i8)(intptr_t)(f48_FCBPutChar);
 
-	((void(*)(void))(intptr_t)v1594)();
+	((void(*)(void))(intptr_t)v1605)();
 
-	i8 v1595 = (i8)(intptr_t)(ws+584);
-	*(i8*)(intptr_t)(ws+1336) = v1595;
-	i8 v1596 = (i8)(intptr_t)(ws+1298);
-	i2 v1597 = *(i2*)(intptr_t)v1596;
-	i1 v1598 = (i1)+8;
-	i2 v1599 = ((i2)v1597)>>v1598;
-	i1 v1600 = v1599;
-	*(i1*)(intptr_t)(ws+1344) = v1600;
-	i8 v1601 = (i8)(intptr_t)(f48_FCBPutChar);
+	i8 v1606 = (i8)(intptr_t)(ws+584);
+	*(i8*)(intptr_t)(ws+1336) = v1606;
+	i8 v1607 = (i8)(intptr_t)(ws+1298);
+	i2 v1608 = *(i2*)(intptr_t)v1607;
+	i1 v1609 = (i1)+8;
+	i2 v1610 = ((i2)v1608)>>v1609;
+	i1 v1611 = v1610;
+	*(i1*)(intptr_t)(ws+1344) = v1611;
+	i8 v1612 = (i8)(intptr_t)(f48_FCBPutChar);
 
-	((void(*)(void))(intptr_t)v1601)();
+	((void(*)(void))(intptr_t)v1612)();
 
-	i8 v1602 = (i8)(intptr_t)(ws+1112);
-	i8 v1603 = *(i8*)(intptr_t)v1602;
-	i8 v1604 = (0U+v1603)+(i8)(+8);
-	i8 v1605 = *(i8*)(intptr_t)v1604;
-	i8 v1606 = (i8)(intptr_t)(ws+1304);
-	*(i8*)(intptr_t)v1606 = v1605;
-
-c01_017d:;
-
-	i8 v1607 = (i8)(intptr_t)(ws+1304);
-	i8 v1608 = *(i8*)(intptr_t)v1607;
-	i8 v1609 = (i8)+0;
-	if (v1608==v1609) goto c01_0182; else goto c01_0181;
-
-c01_0181:;
-
-	i1 v1610 = (i1)+0;
-	i8 v1611 = (i8)(intptr_t)(ws+1312);
-	*(i1*)(intptr_t)v1611 = v1610;
-
-c01_0183:;
-
-	i8 v1612 = (i8)(intptr_t)(ws+1312);
-	i1 v1613 = *(i1*)(intptr_t)v1612;
-	i8 v1614 = (i8)(intptr_t)(ws+1304);
-	i8 v1615 = *(i8*)(intptr_t)v1614;
-	i8 v1616 = (0U+v1615)+(i8)(+255);
-	i1 v1617 = *(i1*)(intptr_t)v1616;
-	if (v1613==v1617) goto c01_0188; else goto c01_0187;
-
-c01_0187:;
-
-	i8 v1618 = (i8)(intptr_t)(ws+584);
-	*(i8*)(intptr_t)(ws+1336) = v1618;
-	i8 v1619 = (i8)(intptr_t)(ws+1304);
-	i8 v1620 = *(i8*)(intptr_t)v1619;
-	i8 v1621 = (i8)(intptr_t)(ws+1312);
-	i1 v1622 = *(i1*)(intptr_t)v1621;
-	i8 v1623 = v1622;
-	i8 v1624 = (0U+v1620)+v1623;
-	i1 v1625 = *(i1*)(intptr_t)v1624;
-	*(i1*)(intptr_t)(ws+1344) = v1625;
-	i8 v1626 = (i8)(intptr_t)(f48_FCBPutChar);
-
-	((void(*)(void))(intptr_t)v1626)();
-
-	i8 v1627 = (i8)(intptr_t)(ws+1312);
-	i1 v1628 = *(i1*)(intptr_t)v1627;
-	i1 v1629 = (0U+v1628)+(i1)(+1);
-	i8 v1630 = (i8)(intptr_t)(ws+1312);
-	*(i1*)(intptr_t)v1630 = v1629;
-
-	goto c01_0183;
-
-c01_0188:;
-
-	i8 v1631 = (i8)(intptr_t)(ws+1304);
-	i8 v1632 = *(i8*)(intptr_t)v1631;
-	i8 v1633 = (0U+v1632)+(i8)(+256);
-	i8 v1634 = *(i8*)(intptr_t)v1633;
-	i8 v1635 = (i8)(intptr_t)(ws+1320);
-	*(i8*)(intptr_t)v1635 = v1634;
-
-	i8 v1636 = (i8)(intptr_t)(ws+1304);
-	i8 v1637 = *(i8*)(intptr_t)v1636;
-	*(i8*)(intptr_t)(ws+1336) = v1637;
-	i8 v1638 = (i8)(intptr_t)(f37_Free);
-
-	((void(*)(void))(intptr_t)v1638)();
-
-	i8 v1639 = (i8)(intptr_t)(ws+1320);
-	i8 v1640 = *(i8*)(intptr_t)v1639;
-	i8 v1641 = (i8)(intptr_t)(ws+1304);
-	*(i8*)(intptr_t)v1641 = v1640;
-
-	goto c01_017d;
+	i8 v1613 = (i8)(intptr_t)(ws+1112);
+	i8 v1614 = *(i8*)(intptr_t)v1613;
+	i8 v1615 = (0U+v1614)+(i8)(+8);
+	i8 v1616 = *(i8*)(intptr_t)v1615;
+	i8 v1617 = (i8)(intptr_t)(ws+1304);
+	*(i8*)(intptr_t)v1617 = v1616;
 
 c01_0182:;
 
-	i8 v1642 = (i8)(intptr_t)(ws+1112);
+	i8 v1618 = (i8)(intptr_t)(ws+1304);
+	i8 v1619 = *(i8*)(intptr_t)v1618;
+	i8 v1620 = (i8)+0;
+	if (v1619==v1620) goto c01_0187; else goto c01_0186;
+
+c01_0186:;
+
+	i1 v1621 = (i1)+0;
+	i8 v1622 = (i8)(intptr_t)(ws+1312);
+	*(i1*)(intptr_t)v1622 = v1621;
+
+c01_0188:;
+
+	i8 v1623 = (i8)(intptr_t)(ws+1312);
+	i1 v1624 = *(i1*)(intptr_t)v1623;
+	i8 v1625 = (i8)(intptr_t)(ws+1304);
+	i8 v1626 = *(i8*)(intptr_t)v1625;
+	i8 v1627 = (0U+v1626)+(i8)(+255);
+	i1 v1628 = *(i1*)(intptr_t)v1627;
+	if (v1624==v1628) goto c01_018d; else goto c01_018c;
+
+c01_018c:;
+
+	i8 v1629 = (i8)(intptr_t)(ws+584);
+	*(i8*)(intptr_t)(ws+1336) = v1629;
+	i8 v1630 = (i8)(intptr_t)(ws+1304);
+	i8 v1631 = *(i8*)(intptr_t)v1630;
+	i8 v1632 = (i8)(intptr_t)(ws+1312);
+	i1 v1633 = *(i1*)(intptr_t)v1632;
+	i8 v1634 = v1633;
+	i8 v1635 = (0U+v1631)+v1634;
+	i1 v1636 = *(i1*)(intptr_t)v1635;
+	*(i1*)(intptr_t)(ws+1344) = v1636;
+	i8 v1637 = (i8)(intptr_t)(f48_FCBPutChar);
+
+	((void(*)(void))(intptr_t)v1637)();
+
+	i8 v1638 = (i8)(intptr_t)(ws+1312);
+	i1 v1639 = *(i1*)(intptr_t)v1638;
+	i1 v1640 = (0U+v1639)+(i1)(+1);
+	i8 v1641 = (i8)(intptr_t)(ws+1312);
+	*(i1*)(intptr_t)v1641 = v1640;
+
+	goto c01_0188;
+
+c01_018d:;
+
+	i8 v1642 = (i8)(intptr_t)(ws+1304);
 	i8 v1643 = *(i8*)(intptr_t)v1642;
-	i8 v1644 = *(i8*)(intptr_t)v1643;
-	i8 v1645 = (i8)(intptr_t)(ws+1328);
-	*(i8*)(intptr_t)v1645 = v1644;
+	i8 v1644 = (0U+v1643)+(i8)(+256);
+	i8 v1645 = *(i8*)(intptr_t)v1644;
+	i8 v1646 = (i8)(intptr_t)(ws+1320);
+	*(i8*)(intptr_t)v1646 = v1645;
 
-	i8 v1646 = (i8)(intptr_t)(ws+1112);
-	i8 v1647 = *(i8*)(intptr_t)v1646;
-	*(i8*)(intptr_t)(ws+1336) = v1647;
-	i8 v1648 = (i8)(intptr_t)(f37_Free);
+	i8 v1647 = (i8)(intptr_t)(ws+1304);
+	i8 v1648 = *(i8*)(intptr_t)v1647;
+	*(i8*)(intptr_t)(ws+1336) = v1648;
+	i8 v1649 = (i8)(intptr_t)(f37_Free);
 
-	((void(*)(void))(intptr_t)v1648)();
+	((void(*)(void))(intptr_t)v1649)();
 
-	i8 v1649 = (i8)(intptr_t)(ws+1328);
-	i8 v1650 = *(i8*)(intptr_t)v1649;
-	i8 v1651 = (i8)(intptr_t)(ws+1112);
-	*(i8*)(intptr_t)v1651 = v1650;
+	i8 v1650 = (i8)(intptr_t)(ws+1320);
+	i8 v1651 = *(i8*)(intptr_t)v1650;
+	i8 v1652 = (i8)(intptr_t)(ws+1304);
+	*(i8*)(intptr_t)v1652 = v1651;
+
+	goto c01_0182;
+
+c01_0187:;
+
+	i8 v1653 = (i8)(intptr_t)(ws+1112);
+	i8 v1654 = *(i8*)(intptr_t)v1653;
+	i8 v1655 = *(i8*)(intptr_t)v1654;
+	i8 v1656 = (i8)(intptr_t)(ws+1328);
+	*(i8*)(intptr_t)v1656 = v1655;
+
+	i8 v1657 = (i8)(intptr_t)(ws+1112);
+	i8 v1658 = *(i8*)(intptr_t)v1657;
+	*(i8*)(intptr_t)(ws+1336) = v1658;
+	i8 v1659 = (i8)(intptr_t)(f37_Free);
+
+	((void(*)(void))(intptr_t)v1659)();
+
+	i8 v1660 = (i8)(intptr_t)(ws+1328);
+	i8 v1661 = *(i8*)(intptr_t)v1660;
+	i8 v1662 = (i8)(intptr_t)(ws+1112);
+	*(i8*)(intptr_t)v1662 = v1661;
 
 }
 	void f55_FCBOpenOut(void);
@@ -2625,35 +2680,35 @@ const i1 c01_s000d[] = { 0x63,0x61,0x6e,0x6e,0x6f,0x74,0x20,0x6f,0x70,0x65,0x6e,
 // EmitterOpenfile workspace at ws+1200 length ws+9
 void f69_EmitterOpenfile(void) {
 
-	i8 v1652 = (i8)(intptr_t)(ws+584);
-	*(i8*)(intptr_t)(ws+1216) = v1652;
-	i8 v1653 = (i8)(intptr_t)(ws+1200);
-	i8 v1654 = *(i8*)(intptr_t)v1653;
-	*(i8*)(intptr_t)(ws+1224) = v1654;
-	i8 v1655 = (i8)(intptr_t)(f55_FCBOpenOut);
+	i8 v1663 = (i8)(intptr_t)(ws+584);
+	*(i8*)(intptr_t)(ws+1216) = v1663;
+	i8 v1664 = (i8)(intptr_t)(ws+1200);
+	i8 v1665 = *(i8*)(intptr_t)v1664;
+	*(i8*)(intptr_t)(ws+1224) = v1665;
+	i8 v1666 = (i8)(intptr_t)(f55_FCBOpenOut);
 
-	((void(*)(void))(intptr_t)v1655)();
+	((void(*)(void))(intptr_t)v1666)();
 
-	i1 v1656 = *(i1*)(intptr_t)(ws+1232);
-	i8 v1657 = (i8)(intptr_t)(ws+1208);
-	*(i1*)(intptr_t)v1657 = v1656;
+	i1 v1667 = *(i1*)(intptr_t)(ws+1232);
+	i8 v1668 = (i8)(intptr_t)(ws+1208);
+	*(i1*)(intptr_t)v1668 = v1667;
 
-	i8 v1658 = (i8)(intptr_t)(ws+1208);
-	i1 v1659 = *(i1*)(intptr_t)v1658;
-	i1 v1660 = (i1)+0;
-	if (v1659==v1660) goto c01_018d; else goto c01_018c;
+	i8 v1669 = (i8)(intptr_t)(ws+1208);
+	i1 v1670 = *(i1*)(intptr_t)v1669;
+	i1 v1671 = (i1)+0;
+	if (v1670==v1671) goto c01_0192; else goto c01_0191;
 
-c01_018c:;
+c01_0191:;
 
-	i8 v1661 = (i8)(intptr_t)c01_s000d;
-	*(i8*)(intptr_t)(ws+1312) = v1661;
-	i8 v1662 = (i8)(intptr_t)(f62_FatalError);
+	i8 v1672 = (i8)(intptr_t)c01_s000d;
+	*(i8*)(intptr_t)(ws+1312) = v1672;
+	i8 v1673 = (i8)(intptr_t)(f62_FatalError);
 
-	((void(*)(void))(intptr_t)v1662)();
+	((void(*)(void))(intptr_t)v1673)();
 
-c01_018d:;
+c01_0192:;
 
-c01_0189:;
+c01_018e:;
 
 }
 	void f48_FCBPutChar(void);
@@ -2666,56 +2721,56 @@ const i1 c01_s000e[] = { 0x63,0x61,0x6e,0x6e,0x6f,0x74,0x20,0x63,0x6c,0x6f,0x73,
 // EmitterClosefile workspace at ws+1200 length ws+1
 void f70_EmitterClosefile(void) {
 
-	i8 v1663 = (i8)(intptr_t)(ws+584);
-	*(i8*)(intptr_t)(ws+1336) = v1663;
-	i1 v1664 = (i1)+69;
-	*(i1*)(intptr_t)(ws+1344) = v1664;
-	i8 v1665 = (i8)(intptr_t)(f48_FCBPutChar);
+	i8 v1674 = (i8)(intptr_t)(ws+584);
+	*(i8*)(intptr_t)(ws+1336) = v1674;
+	i1 v1675 = (i1)+69;
+	*(i1*)(intptr_t)(ws+1344) = v1675;
+	i8 v1676 = (i8)(intptr_t)(f48_FCBPutChar);
 
-	((void(*)(void))(intptr_t)v1665)();
+	((void(*)(void))(intptr_t)v1676)();
 
-	i8 v1666 = (i8)(intptr_t)(ws+584);
-	*(i8*)(intptr_t)(ws+1336) = v1666;
-	i1 v1667 = (i1)+0;
-	*(i1*)(intptr_t)(ws+1344) = v1667;
-	i8 v1668 = (i8)(intptr_t)(f48_FCBPutChar);
-
-	((void(*)(void))(intptr_t)v1668)();
-
-	i8 v1669 = (i8)(intptr_t)(ws+584);
-	*(i8*)(intptr_t)(ws+1336) = v1669;
-	i1 v1670 = (i1)+0;
-	*(i1*)(intptr_t)(ws+1344) = v1670;
-	i8 v1671 = (i8)(intptr_t)(f48_FCBPutChar);
-
-	((void(*)(void))(intptr_t)v1671)();
-
-	i8 v1672 = (i8)(intptr_t)(ws+584);
-	*(i8*)(intptr_t)(ws+1208) = v1672;
-	i8 v1673 = (i8)(intptr_t)(f56_FCBClose);
-
-	((void(*)(void))(intptr_t)v1673)();
-
-	i1 v1674 = *(i1*)(intptr_t)(ws+1216);
-	i8 v1675 = (i8)(intptr_t)(ws+1200);
-	*(i1*)(intptr_t)v1675 = v1674;
-
-	i8 v1676 = (i8)(intptr_t)(ws+1200);
-	i1 v1677 = *(i1*)(intptr_t)v1676;
+	i8 v1677 = (i8)(intptr_t)(ws+584);
+	*(i8*)(intptr_t)(ws+1336) = v1677;
 	i1 v1678 = (i1)+0;
-	if (v1677==v1678) goto c01_0192; else goto c01_0191;
+	*(i1*)(intptr_t)(ws+1344) = v1678;
+	i8 v1679 = (i8)(intptr_t)(f48_FCBPutChar);
 
-c01_0191:;
+	((void(*)(void))(intptr_t)v1679)();
 
-	i8 v1679 = (i8)(intptr_t)c01_s000e;
-	*(i8*)(intptr_t)(ws+1312) = v1679;
-	i8 v1680 = (i8)(intptr_t)(f62_FatalError);
+	i8 v1680 = (i8)(intptr_t)(ws+584);
+	*(i8*)(intptr_t)(ws+1336) = v1680;
+	i1 v1681 = (i1)+0;
+	*(i1*)(intptr_t)(ws+1344) = v1681;
+	i8 v1682 = (i8)(intptr_t)(f48_FCBPutChar);
 
-	((void(*)(void))(intptr_t)v1680)();
+	((void(*)(void))(intptr_t)v1682)();
 
-c01_0192:;
+	i8 v1683 = (i8)(intptr_t)(ws+584);
+	*(i8*)(intptr_t)(ws+1208) = v1683;
+	i8 v1684 = (i8)(intptr_t)(f56_FCBClose);
 
-c01_018e:;
+	((void(*)(void))(intptr_t)v1684)();
+
+	i1 v1685 = *(i1*)(intptr_t)(ws+1216);
+	i8 v1686 = (i8)(intptr_t)(ws+1200);
+	*(i1*)(intptr_t)v1686 = v1685;
+
+	i8 v1687 = (i8)(intptr_t)(ws+1200);
+	i1 v1688 = *(i1*)(intptr_t)v1687;
+	i1 v1689 = (i1)+0;
+	if (v1688==v1689) goto c01_0197; else goto c01_0196;
+
+c01_0196:;
+
+	i8 v1690 = (i8)(intptr_t)c01_s000e;
+	*(i8*)(intptr_t)(ws+1312) = v1690;
+	i8 v1691 = (i8)(intptr_t)(f62_FatalError);
+
+	((void(*)(void))(intptr_t)v1691)();
+
+c01_0197:;
+
+c01_0193:;
 
 }
 	void f67_EmitterPushChunk(void);
@@ -2726,29 +2781,29 @@ c01_018e:;
 // EmitterDeclareSubroutine workspace at ws+1256 length ws+16
 void f71_EmitterDeclareSubroutine(void) {
 
-	i8 v1681 = (i8)(intptr_t)(f67_EmitterPushChunk);
+	i8 v1692 = (i8)(intptr_t)(f67_EmitterPushChunk);
 
-	((void(*)(void))(intptr_t)v1681)();
+	((void(*)(void))(intptr_t)v1692)();
 
-	i8 v1682 = (i8)(intptr_t)(ws+1256);
-	i2 v1683 = *(i2*)(intptr_t)v1682;
-	*(i2*)(intptr_t)(ws+1296) = v1683;
-	i8 v1684 = (i8)(intptr_t)(f65_E_b16);
+	i8 v1693 = (i8)(intptr_t)(ws+1256);
+	i2 v1694 = *(i2*)(intptr_t)v1693;
+	*(i2*)(intptr_t)(ws+1296) = v1694;
+	i8 v1695 = (i8)(intptr_t)(f65_E_b16);
 
-	((void(*)(void))(intptr_t)v1684)();
+	((void(*)(void))(intptr_t)v1695)();
 
-	i8 v1685 = (i8)(intptr_t)(ws+1264);
-	i8 v1686 = *(i8*)(intptr_t)v1685;
-	*(i8*)(intptr_t)(ws+1280) = v1686;
-	i8 v1687 = (i8)(intptr_t)(f64_E);
+	i8 v1696 = (i8)(intptr_t)(ws+1264);
+	i8 v1697 = *(i8*)(intptr_t)v1696;
+	*(i8*)(intptr_t)(ws+1280) = v1697;
+	i8 v1698 = (i8)(intptr_t)(f64_E);
 
-	((void(*)(void))(intptr_t)v1687)();
+	((void(*)(void))(intptr_t)v1698)();
 
-	i1 v1688 = (i1)+78;
-	*(i1*)(intptr_t)(ws+1296) = v1688;
-	i8 v1689 = (i8)(intptr_t)(f68_EmitterPopChunk);
+	i1 v1699 = (i1)+78;
+	*(i1*)(intptr_t)(ws+1296) = v1699;
+	i8 v1700 = (i8)(intptr_t)(f68_EmitterPopChunk);
 
-	((void(*)(void))(intptr_t)v1689)();
+	((void(*)(void))(intptr_t)v1700)();
 
 }
 	void f67_EmitterPushChunk(void);
@@ -2759,29 +2814,29 @@ void f71_EmitterDeclareSubroutine(void) {
 // EmitterDeclareExternal workspace at ws+1264 length ws+16
 void f72_EmitterDeclareExternal(void) {
 
-	i8 v1690 = (i8)(intptr_t)(f67_EmitterPushChunk);
+	i8 v1701 = (i8)(intptr_t)(f67_EmitterPushChunk);
 
-	((void(*)(void))(intptr_t)v1690)();
+	((void(*)(void))(intptr_t)v1701)();
 
-	i8 v1691 = (i8)(intptr_t)(ws+1264);
-	i2 v1692 = *(i2*)(intptr_t)v1691;
-	*(i2*)(intptr_t)(ws+1296) = v1692;
-	i8 v1693 = (i8)(intptr_t)(f65_E_b16);
+	i8 v1702 = (i8)(intptr_t)(ws+1264);
+	i2 v1703 = *(i2*)(intptr_t)v1702;
+	*(i2*)(intptr_t)(ws+1296) = v1703;
+	i8 v1704 = (i8)(intptr_t)(f65_E_b16);
 
-	((void(*)(void))(intptr_t)v1693)();
+	((void(*)(void))(intptr_t)v1704)();
 
-	i8 v1694 = (i8)(intptr_t)(ws+1272);
-	i8 v1695 = *(i8*)(intptr_t)v1694;
-	*(i8*)(intptr_t)(ws+1280) = v1695;
-	i8 v1696 = (i8)(intptr_t)(f64_E);
+	i8 v1705 = (i8)(intptr_t)(ws+1272);
+	i8 v1706 = *(i8*)(intptr_t)v1705;
+	*(i8*)(intptr_t)(ws+1280) = v1706;
+	i8 v1707 = (i8)(intptr_t)(f64_E);
 
-	((void(*)(void))(intptr_t)v1696)();
+	((void(*)(void))(intptr_t)v1707)();
 
-	i1 v1697 = (i1)+88;
-	*(i1*)(intptr_t)(ws+1296) = v1697;
-	i8 v1698 = (i8)(intptr_t)(f68_EmitterPopChunk);
+	i1 v1708 = (i1)+88;
+	*(i1*)(intptr_t)(ws+1296) = v1708;
+	i8 v1709 = (i8)(intptr_t)(f68_EmitterPopChunk);
 
-	((void(*)(void))(intptr_t)v1698)();
+	((void(*)(void))(intptr_t)v1709)();
 
 }
 	void f67_EmitterPushChunk(void);
@@ -2792,41 +2847,41 @@ void f72_EmitterDeclareExternal(void) {
 // EmitterReferenceSubroutine workspace at ws+1288 length ws+4
 void f73_EmitterReferenceSubroutine(void) {
 
-	i8 v1699 = (i8)(intptr_t)(ws+1288);
-	i2 v1700 = *(i2*)(intptr_t)v1699;
-	i8 v1701 = (i8)(intptr_t)(ws+1290);
-	i2 v1702 = *(i2*)(intptr_t)v1701;
-	if (v1700==v1702) goto c01_0197; else goto c01_0196;
+	i8 v1710 = (i8)(intptr_t)(ws+1288);
+	i2 v1711 = *(i2*)(intptr_t)v1710;
+	i8 v1712 = (i8)(intptr_t)(ws+1290);
+	i2 v1713 = *(i2*)(intptr_t)v1712;
+	if (v1711==v1713) goto c01_019c; else goto c01_019b;
 
-c01_0196:;
+c01_019b:;
 
-	i8 v1703 = (i8)(intptr_t)(f67_EmitterPushChunk);
+	i8 v1714 = (i8)(intptr_t)(f67_EmitterPushChunk);
 
-	((void(*)(void))(intptr_t)v1703)();
+	((void(*)(void))(intptr_t)v1714)();
 
-	i8 v1704 = (i8)(intptr_t)(ws+1288);
-	i2 v1705 = *(i2*)(intptr_t)v1704;
-	*(i2*)(intptr_t)(ws+1296) = v1705;
-	i8 v1706 = (i8)(intptr_t)(f65_E_b16);
+	i8 v1715 = (i8)(intptr_t)(ws+1288);
+	i2 v1716 = *(i2*)(intptr_t)v1715;
+	*(i2*)(intptr_t)(ws+1296) = v1716;
+	i8 v1717 = (i8)(intptr_t)(f65_E_b16);
 
-	((void(*)(void))(intptr_t)v1706)();
+	((void(*)(void))(intptr_t)v1717)();
 
-	i8 v1707 = (i8)(intptr_t)(ws+1290);
-	i2 v1708 = *(i2*)(intptr_t)v1707;
-	*(i2*)(intptr_t)(ws+1296) = v1708;
-	i8 v1709 = (i8)(intptr_t)(f65_E_b16);
+	i8 v1718 = (i8)(intptr_t)(ws+1290);
+	i2 v1719 = *(i2*)(intptr_t)v1718;
+	*(i2*)(intptr_t)(ws+1296) = v1719;
+	i8 v1720 = (i8)(intptr_t)(f65_E_b16);
 
-	((void(*)(void))(intptr_t)v1709)();
+	((void(*)(void))(intptr_t)v1720)();
 
-	i1 v1710 = (i1)+82;
-	*(i1*)(intptr_t)(ws+1296) = v1710;
-	i8 v1711 = (i8)(intptr_t)(f68_EmitterPopChunk);
+	i1 v1721 = (i1)+82;
+	*(i1*)(intptr_t)(ws+1296) = v1721;
+	i8 v1722 = (i8)(intptr_t)(f68_EmitterPopChunk);
 
-	((void(*)(void))(intptr_t)v1711)();
+	((void(*)(void))(intptr_t)v1722)();
 
-c01_0197:;
+c01_019c:;
 
-c01_0193:;
+c01_0198:;
 
 }
 	void f67_EmitterPushChunk(void);
@@ -2838,36 +2893,36 @@ c01_0193:;
 // EmitterDeclareWorkspace workspace at ws+1272 length ws+6
 void f74_EmitterDeclareWorkspace(void) {
 
-	i8 v1712 = (i8)(intptr_t)(f67_EmitterPushChunk);
-
-	((void(*)(void))(intptr_t)v1712)();
-
-	i8 v1713 = (i8)(intptr_t)(ws+1272);
-	i2 v1714 = *(i2*)(intptr_t)v1713;
-	*(i2*)(intptr_t)(ws+1296) = v1714;
-	i8 v1715 = (i8)(intptr_t)(f65_E_b16);
-
-	((void(*)(void))(intptr_t)v1715)();
-
-	i8 v1716 = (i8)(intptr_t)(ws+1274);
-	i1 v1717 = *(i1*)(intptr_t)v1716;
-	*(i1*)(intptr_t)(ws+1304) = v1717;
-	i8 v1718 = (i8)(intptr_t)(f63_E_b8);
-
-	((void(*)(void))(intptr_t)v1718)();
-
-	i8 v1719 = (i8)(intptr_t)(ws+1276);
-	i2 v1720 = *(i2*)(intptr_t)v1719;
-	*(i2*)(intptr_t)(ws+1296) = v1720;
-	i8 v1721 = (i8)(intptr_t)(f65_E_b16);
-
-	((void(*)(void))(intptr_t)v1721)();
-
-	i1 v1722 = (i1)+87;
-	*(i1*)(intptr_t)(ws+1296) = v1722;
-	i8 v1723 = (i8)(intptr_t)(f68_EmitterPopChunk);
+	i8 v1723 = (i8)(intptr_t)(f67_EmitterPushChunk);
 
 	((void(*)(void))(intptr_t)v1723)();
+
+	i8 v1724 = (i8)(intptr_t)(ws+1272);
+	i2 v1725 = *(i2*)(intptr_t)v1724;
+	*(i2*)(intptr_t)(ws+1296) = v1725;
+	i8 v1726 = (i8)(intptr_t)(f65_E_b16);
+
+	((void(*)(void))(intptr_t)v1726)();
+
+	i8 v1727 = (i8)(intptr_t)(ws+1274);
+	i1 v1728 = *(i1*)(intptr_t)v1727;
+	*(i1*)(intptr_t)(ws+1304) = v1728;
+	i8 v1729 = (i8)(intptr_t)(f63_E_b8);
+
+	((void(*)(void))(intptr_t)v1729)();
+
+	i8 v1730 = (i8)(intptr_t)(ws+1276);
+	i2 v1731 = *(i2*)(intptr_t)v1730;
+	*(i2*)(intptr_t)(ws+1296) = v1731;
+	i8 v1732 = (i8)(intptr_t)(f65_E_b16);
+
+	((void(*)(void))(intptr_t)v1732)();
+
+	i1 v1733 = (i1)+87;
+	*(i1*)(intptr_t)(ws+1296) = v1733;
+	i8 v1734 = (i8)(intptr_t)(f68_EmitterPopChunk);
+
+	((void(*)(void))(intptr_t)v1734)();
 
 }
 	void f25_StrCmp(void);
@@ -2877,115 +2932,115 @@ void f74_EmitterDeclareWorkspace(void) {
 // GetSymbol workspace at ws+1288 length ws+40
 void f75_GetSymbol(void) {
 
-	i8 v1730 = (i8)(intptr_t)(ws+1144);
-	i8 v1731 = *(i8*)(intptr_t)v1730;
-	i8 v1732 = (i8)(intptr_t)(ws+1296);
-	*(i8*)(intptr_t)v1732 = v1731;
-
-c01_0198:;
-
-	i8 v1733 = (i8)(intptr_t)(ws+1296);
-	i8 v1734 = *(i8*)(intptr_t)v1733;
-	i8 v1735 = (i8)+0;
-	if (v1734==v1735) goto c01_019d; else goto c01_019c;
-
-c01_019c:;
-
-	i8 v1736 = (i8)(intptr_t)(ws+1288);
-	i8 v1737 = *(i8*)(intptr_t)v1736;
-	*(i8*)(intptr_t)(ws+1328) = v1737;
-	i8 v1738 = (i8)(intptr_t)(ws+1296);
-	i8 v1739 = *(i8*)(intptr_t)v1738;
-	i8 v1740 = (0U+v1739)+(i8)(+8);
-	i8 v1741 = *(i8*)(intptr_t)v1740;
-	*(i8*)(intptr_t)(ws+1336) = v1741;
-	i8 v1742 = (i8)(intptr_t)(f25_StrCmp);
-
-	((void(*)(void))(intptr_t)v1742)();
-
-	i1 v1743 = *(i1*)(intptr_t)(ws+1344);
-	i8 v1744 = (i8)(intptr_t)(ws+1304);
-	*(i1*)(intptr_t)v1744 = v1743;
-
-	i8 v1745 = (i8)(intptr_t)(ws+1304);
-	i1 v1746 = *(i1*)(intptr_t)v1745;
-	i1 v1747 = (i1)+0;
-	if (v1746==v1747) goto c01_01a1; else goto c01_01a2;
-
-c01_01a1:;
-
-	return;
-
-c01_01a2:;
-
-c01_019e:;
-
-	i8 v1748 = (i8)(intptr_t)(ws+1296);
-	i8 v1749 = *(i8*)(intptr_t)v1748;
-	i8 v1750 = *(i8*)(intptr_t)v1749;
-	i8 v1751 = (i8)(intptr_t)(ws+1296);
-	*(i8*)(intptr_t)v1751 = v1750;
-
-	goto c01_0198;
+	i8 v1741 = (i8)(intptr_t)(ws+1144);
+	i8 v1742 = *(i8*)(intptr_t)v1741;
+	i8 v1743 = (i8)(intptr_t)(ws+1296);
+	*(i8*)(intptr_t)v1743 = v1742;
 
 c01_019d:;
 
-	i8 v1752 = (i8)+19;
-	*(i8*)(intptr_t)(ws+1368) = v1752;
-	i8 v1753 = (i8)(intptr_t)(f35_Alloc);
+	i8 v1744 = (i8)(intptr_t)(ws+1296);
+	i8 v1745 = *(i8*)(intptr_t)v1744;
+	i8 v1746 = (i8)+0;
+	if (v1745==v1746) goto c01_01a2; else goto c01_01a1;
+
+c01_01a1:;
+
+	i8 v1747 = (i8)(intptr_t)(ws+1288);
+	i8 v1748 = *(i8*)(intptr_t)v1747;
+	*(i8*)(intptr_t)(ws+1328) = v1748;
+	i8 v1749 = (i8)(intptr_t)(ws+1296);
+	i8 v1750 = *(i8*)(intptr_t)v1749;
+	i8 v1751 = (0U+v1750)+(i8)(+8);
+	i8 v1752 = *(i8*)(intptr_t)v1751;
+	*(i8*)(intptr_t)(ws+1336) = v1752;
+	i8 v1753 = (i8)(intptr_t)(f25_StrCmp);
 
 	((void(*)(void))(intptr_t)v1753)();
 
-	i8 v1754 = *(i8*)(intptr_t)(ws+1376);
-	i8 v1755 = (i8)(intptr_t)(ws+1312);
-	*(i8*)(intptr_t)v1755 = v1754;
+	i1 v1754 = *(i1*)(intptr_t)(ws+1344);
+	i8 v1755 = (i8)(intptr_t)(ws+1304);
+	*(i1*)(intptr_t)v1755 = v1754;
 
-	i8 v1756 = (i8)(intptr_t)(ws+1312);
-	i8 v1757 = *(i8*)(intptr_t)v1756;
-	i8 v1758 = (i8)(intptr_t)(ws+1296);
-	*(i8*)(intptr_t)v1758 = v1757;
+	i8 v1756 = (i8)(intptr_t)(ws+1304);
+	i1 v1757 = *(i1*)(intptr_t)v1756;
+	i1 v1758 = (i1)+0;
+	if (v1757==v1758) goto c01_01a6; else goto c01_01a7;
 
-	i8 v1759 = (i8)(intptr_t)(ws+1288);
+c01_01a6:;
+
+	return;
+
+c01_01a7:;
+
+c01_01a3:;
+
+	i8 v1759 = (i8)(intptr_t)(ws+1296);
 	i8 v1760 = *(i8*)(intptr_t)v1759;
-	*(i8*)(intptr_t)(ws+1328) = v1760;
-	i8 v1761 = (i8)(intptr_t)(f39_StrDup);
+	i8 v1761 = *(i8*)(intptr_t)v1760;
+	i8 v1762 = (i8)(intptr_t)(ws+1296);
+	*(i8*)(intptr_t)v1762 = v1761;
 
-	((void(*)(void))(intptr_t)v1761)();
+	goto c01_019d;
 
-	i8 v1762 = *(i8*)(intptr_t)(ws+1336);
-	i8 v1763 = (i8)(intptr_t)(ws+1320);
-	*(i8*)(intptr_t)v1763 = v1762;
+c01_01a2:;
 
-	i8 v1764 = (i8)(intptr_t)(ws+1320);
-	i8 v1765 = *(i8*)(intptr_t)v1764;
-	i8 v1766 = (i8)(intptr_t)(ws+1296);
-	i8 v1767 = *(i8*)(intptr_t)v1766;
-	i8 v1768 = (0U+v1767)+(i8)(+8);
-	*(i8*)(intptr_t)v1768 = v1765;
+	i8 v1763 = (i8)+19;
+	*(i8*)(intptr_t)(ws+1368) = v1763;
+	i8 v1764 = (i8)(intptr_t)(f35_Alloc);
 
-	i8 v1769 = (i8)(intptr_t)(ws+1152);
-	i2 v1770 = *(i2*)(intptr_t)v1769;
-	i8 v1771 = (i8)(intptr_t)(ws+1296);
-	i8 v1772 = *(i8*)(intptr_t)v1771;
-	i8 v1773 = (0U+v1772)+(i8)(+16);
-	*(i2*)(intptr_t)v1773 = v1770;
+	((void(*)(void))(intptr_t)v1764)();
 
-	i8 v1774 = (i8)(intptr_t)(ws+1152);
-	i2 v1775 = *(i2*)(intptr_t)v1774;
-	i2 v1776 = (0U+v1775)+(i2)(+1);
-	i8 v1777 = (i8)(intptr_t)(ws+1152);
-	*(i2*)(intptr_t)v1777 = v1776;
+	i8 v1765 = *(i8*)(intptr_t)(ws+1376);
+	i8 v1766 = (i8)(intptr_t)(ws+1312);
+	*(i8*)(intptr_t)v1766 = v1765;
 
-	i8 v1778 = (i8)(intptr_t)(ws+1144);
-	i8 v1779 = *(i8*)(intptr_t)v1778;
-	i8 v1780 = (i8)(intptr_t)(ws+1296);
-	i8 v1781 = *(i8*)(intptr_t)v1780;
-	*(i8*)(intptr_t)v1781 = v1779;
+	i8 v1767 = (i8)(intptr_t)(ws+1312);
+	i8 v1768 = *(i8*)(intptr_t)v1767;
+	i8 v1769 = (i8)(intptr_t)(ws+1296);
+	*(i8*)(intptr_t)v1769 = v1768;
 
+	i8 v1770 = (i8)(intptr_t)(ws+1288);
+	i8 v1771 = *(i8*)(intptr_t)v1770;
+	*(i8*)(intptr_t)(ws+1328) = v1771;
+	i8 v1772 = (i8)(intptr_t)(f39_StrDup);
+
+	((void(*)(void))(intptr_t)v1772)();
+
+	i8 v1773 = *(i8*)(intptr_t)(ws+1336);
+	i8 v1774 = (i8)(intptr_t)(ws+1320);
+	*(i8*)(intptr_t)v1774 = v1773;
+
+	i8 v1775 = (i8)(intptr_t)(ws+1320);
+	i8 v1776 = *(i8*)(intptr_t)v1775;
+	i8 v1777 = (i8)(intptr_t)(ws+1296);
+	i8 v1778 = *(i8*)(intptr_t)v1777;
+	i8 v1779 = (0U+v1778)+(i8)(+8);
+	*(i8*)(intptr_t)v1779 = v1776;
+
+	i8 v1780 = (i8)(intptr_t)(ws+1152);
+	i2 v1781 = *(i2*)(intptr_t)v1780;
 	i8 v1782 = (i8)(intptr_t)(ws+1296);
 	i8 v1783 = *(i8*)(intptr_t)v1782;
-	i8 v1784 = (i8)(intptr_t)(ws+1144);
-	*(i8*)(intptr_t)v1784 = v1783;
+	i8 v1784 = (0U+v1783)+(i8)(+16);
+	*(i2*)(intptr_t)v1784 = v1781;
+
+	i8 v1785 = (i8)(intptr_t)(ws+1152);
+	i2 v1786 = *(i2*)(intptr_t)v1785;
+	i2 v1787 = (0U+v1786)+(i2)(+1);
+	i8 v1788 = (i8)(intptr_t)(ws+1152);
+	*(i2*)(intptr_t)v1788 = v1787;
+
+	i8 v1789 = (i8)(intptr_t)(ws+1144);
+	i8 v1790 = *(i8*)(intptr_t)v1789;
+	i8 v1791 = (i8)(intptr_t)(ws+1296);
+	i8 v1792 = *(i8*)(intptr_t)v1791;
+	*(i8*)(intptr_t)v1792 = v1790;
+
+	i8 v1793 = (i8)(intptr_t)(ws+1296);
+	i8 v1794 = *(i8*)(intptr_t)v1793;
+	i8 v1795 = (i8)(intptr_t)(ws+1144);
+	*(i8*)(intptr_t)v1795 = v1794;
 
 }
 const i1 c01_s000f[] = { 0x40,0 };
@@ -2994,20 +3049,20 @@ const i1 c01_s000f[] = { 0x40,0 };
 // GetC workspace at ws+1312 length ws+1
 void f77_GetC(void) {
 
-	i8 v1791 = (i8)(intptr_t)(ws+48);
-	*(i8*)(intptr_t)(ws+1320) = v1791;
-	i8 v1792 = (i8)(intptr_t)(f47_FCBGetChar);
+	i8 v1802 = (i8)(intptr_t)(ws+48);
+	*(i8*)(intptr_t)(ws+1320) = v1802;
+	i8 v1803 = (i8)(intptr_t)(f47_FCBGetChar);
 
-	((void(*)(void))(intptr_t)v1792)();
+	((void(*)(void))(intptr_t)v1803)();
 
-	i1 v1793 = *(i1*)(intptr_t)(ws+1328);
-	i8 v1794 = (i8)(intptr_t)(ws+1312);
-	*(i1*)(intptr_t)v1794 = v1793;
+	i1 v1804 = *(i1*)(intptr_t)(ws+1328);
+	i8 v1805 = (i8)(intptr_t)(ws+1312);
+	*(i1*)(intptr_t)v1805 = v1804;
 
-	i8 v1795 = (i8)(intptr_t)(ws+1312);
-	i1 v1796 = *(i1*)(intptr_t)v1795;
-	i8 v1797 = (i8)(intptr_t)(ws+1200);
-	*(i1*)(intptr_t)v1797 = v1796;
+	i8 v1806 = (i8)(intptr_t)(ws+1312);
+	i1 v1807 = *(i1*)(intptr_t)v1806;
+	i8 v1808 = (i8)(intptr_t)(ws+1200);
+	*(i1*)(intptr_t)v1808 = v1807;
 
 }
 const i1 c01_s0010[] = { 0x6d,0x61,0x6c,0x66,0x6f,0x72,0x6d,0x65,0x64,0x20,0x63,0x6f,0x77,0x77,0x72,0x61,0x70,0x20,0x64,0x69,0x72,0x65,0x63,0x74,0x69,0x76,0x65,0 };
@@ -3017,27 +3072,27 @@ const i1 c01_s0010[] = { 0x6d,0x61,0x6c,0x66,0x6f,0x72,0x6d,0x65,0x64,0x20,0x63,
 // ExpectC workspace at ws+1288 length ws+1
 void f78_ExpectC(void) {
 
-	i8 v1798 = (i8)(intptr_t)(ws+1200);
-	i1 v1799 = *(i1*)(intptr_t)v1798;
-	i8 v1800 = (i8)(intptr_t)(ws+1288);
-	i1 v1801 = *(i1*)(intptr_t)v1800;
-	if (v1799==v1801) goto c01_01a7; else goto c01_01a6;
+	i8 v1809 = (i8)(intptr_t)(ws+1200);
+	i1 v1810 = *(i1*)(intptr_t)v1809;
+	i8 v1811 = (i8)(intptr_t)(ws+1288);
+	i1 v1812 = *(i1*)(intptr_t)v1811;
+	if (v1810==v1812) goto c01_01ac; else goto c01_01ab;
 
-c01_01a6:;
+c01_01ab:;
 
-	i8 v1802 = (i8)(intptr_t)c01_s0010;
-	*(i8*)(intptr_t)(ws+1312) = v1802;
-	i8 v1803 = (i8)(intptr_t)(f62_FatalError);
+	i8 v1813 = (i8)(intptr_t)c01_s0010;
+	*(i8*)(intptr_t)(ws+1312) = v1813;
+	i8 v1814 = (i8)(intptr_t)(f62_FatalError);
 
-	((void(*)(void))(intptr_t)v1803)();
+	((void(*)(void))(intptr_t)v1814)();
 
-c01_01a7:;
+c01_01ac:;
 
-c01_01a3:;
+c01_01a8:;
 
-	i8 v1804 = (i8)(intptr_t)(f77_GetC);
+	i8 v1815 = (i8)(intptr_t)(f77_GetC);
 
-	((void(*)(void))(intptr_t)v1804)();
+	((void(*)(void))(intptr_t)v1815)();
 
 }
 	void f77_GetC(void);
@@ -3045,42 +3100,42 @@ c01_01a3:;
 // SkipToEndOfLine workspace at ws+1240 length ws+0
 void f79_SkipToEndOfLine(void) {
 
-c01_01a8:;
+c01_01ad:;
 
-	i8 v1805 = (i8)(intptr_t)(ws+1200);
-	i1 v1806 = *(i1*)(intptr_t)v1805;
-	i1 v1807 = (i1)+0;
-	if (v1806==v1807) goto c01_01b1; else goto c01_01b4;
+	i8 v1816 = (i8)(intptr_t)(ws+1200);
+	i1 v1817 = *(i1*)(intptr_t)v1816;
+	i1 v1818 = (i1)+0;
+	if (v1817==v1818) goto c01_01b6; else goto c01_01b9;
 
-c01_01b4:;
+c01_01b9:;
 
-	i8 v1808 = (i8)(intptr_t)(ws+1200);
-	i1 v1809 = *(i1*)(intptr_t)v1808;
-	i1 v1810 = (i1)+26;
-	if (v1809==v1810) goto c01_01b1; else goto c01_01b3;
+	i8 v1819 = (i8)(intptr_t)(ws+1200);
+	i1 v1820 = *(i1*)(intptr_t)v1819;
+	i1 v1821 = (i1)+26;
+	if (v1820==v1821) goto c01_01b6; else goto c01_01b8;
 
-c01_01b3:;
+c01_01b8:;
 
-	i8 v1811 = (i8)(intptr_t)(ws+1200);
-	i1 v1812 = *(i1*)(intptr_t)v1811;
-	i1 v1813 = (i1)+10;
-	if (v1812==v1813) goto c01_01b1; else goto c01_01b2;
+	i8 v1822 = (i8)(intptr_t)(ws+1200);
+	i1 v1823 = *(i1*)(intptr_t)v1822;
+	i1 v1824 = (i1)+10;
+	if (v1823==v1824) goto c01_01b6; else goto c01_01b7;
 
-c01_01b1:;
+c01_01b6:;
 
-	goto c01_01a9;
+	goto c01_01ae;
 
-c01_01b2:;
+c01_01b7:;
 
-c01_01aa:;
+c01_01af:;
 
-	i8 v1814 = (i8)(intptr_t)(f77_GetC);
+	i8 v1825 = (i8)(intptr_t)(f77_GetC);
 
-	((void(*)(void))(intptr_t)v1814)();
+	((void(*)(void))(intptr_t)v1825)();
 
-	goto c01_01a8;
+	goto c01_01ad;
 
-c01_01a9:;
+c01_01ae:;
 
 }
 	void f77_GetC(void);
@@ -3088,35 +3143,35 @@ c01_01a9:;
 // SkipWhitespace workspace at ws+1312 length ws+0
 void f80_SkipWhitespace(void) {
 
-c01_01b5:;
+c01_01ba:;
 
-	i8 v1815 = (i8)(intptr_t)(ws+1200);
-	i1 v1816 = *(i1*)(intptr_t)v1815;
-	i1 v1817 = (i1)+32;
-	if (v1816==v1817) goto c01_01bd; else goto c01_01be;
+	i8 v1826 = (i8)(intptr_t)(ws+1200);
+	i1 v1827 = *(i1*)(intptr_t)v1826;
+	i1 v1828 = (i1)+32;
+	if (v1827==v1828) goto c01_01c2; else goto c01_01c3;
 
-c01_01be:;
+c01_01c3:;
 
-	i8 v1818 = (i8)(intptr_t)(ws+1200);
-	i1 v1819 = *(i1*)(intptr_t)v1818;
-	i1 v1820 = (i1)+9;
-	if (v1819==v1820) goto c01_01bd; else goto c01_01bc;
+	i8 v1829 = (i8)(intptr_t)(ws+1200);
+	i1 v1830 = *(i1*)(intptr_t)v1829;
+	i1 v1831 = (i1)+9;
+	if (v1830==v1831) goto c01_01c2; else goto c01_01c1;
+
+c01_01c1:;
+
+	goto c01_01bb;
+
+c01_01c2:;
 
 c01_01bc:;
 
-	goto c01_01b6;
+	i8 v1832 = (i8)(intptr_t)(f77_GetC);
 
-c01_01bd:;
+	((void(*)(void))(intptr_t)v1832)();
 
-c01_01b7:;
+	goto c01_01ba;
 
-	i8 v1821 = (i8)(intptr_t)(f77_GetC);
-
-	((void(*)(void))(intptr_t)v1821)();
-
-	goto c01_01b5;
-
-c01_01b6:;
+c01_01bb:;
 
 }
 	void f80_SkipWhitespace(void);
@@ -3127,119 +3182,119 @@ const i1 c01_s0011[] = { 0x77,0x6f,0x72,0x64,0x20,0x74,0x6f,0x6f,0x20,0x6c,0x6f,
 // ReadWord workspace at ws+1304 length ws+8
 void f81_ReadWord(void) {
 
-	i8 v1822 = (i8)(intptr_t)(f80_SkipWhitespace);
+	i8 v1833 = (i8)(intptr_t)(f80_SkipWhitespace);
 
-	((void(*)(void))(intptr_t)v1822)();
+	((void(*)(void))(intptr_t)v1833)();
 
-	i8 v1823 = (i8)(intptr_t)(ws+1204);
-	i8 v1824 = (i8)(intptr_t)(ws+1304);
-	*(i8*)(intptr_t)v1824 = v1823;
+	i8 v1834 = (i8)(intptr_t)(ws+1204);
+	i8 v1835 = (i8)(intptr_t)(ws+1304);
+	*(i8*)(intptr_t)v1835 = v1834;
 
-c01_01bf:;
+c01_01c4:;
 
-	i8 v1825 = (i8)(intptr_t)(ws+1200);
-	i1 v1826 = *(i1*)(intptr_t)v1825;
-	i1 v1827 = (i1)+48;
-	if (v1826<v1827) goto c01_01d7; else goto c01_01d8;
+	i8 v1836 = (i8)(intptr_t)(ws+1200);
+	i1 v1837 = *(i1*)(intptr_t)v1836;
+	i1 v1838 = (i1)+48;
+	if (v1837<v1838) goto c01_01dc; else goto c01_01dd;
 
-c01_01d8:;
+c01_01dd:;
 
-	i1 v1828 = (i1)+57;
-	i8 v1829 = (i8)(intptr_t)(ws+1200);
-	i1 v1830 = *(i1*)(intptr_t)v1829;
-	if (v1828<v1830) goto c01_01d7; else goto c01_01d3;
+	i1 v1839 = (i1)+57;
+	i8 v1840 = (i8)(intptr_t)(ws+1200);
+	i1 v1841 = *(i1*)(intptr_t)v1840;
+	if (v1839<v1841) goto c01_01dc; else goto c01_01d8;
 
-c01_01d7:;
+c01_01dc:;
 
-	i8 v1831 = (i8)(intptr_t)(ws+1200);
-	i1 v1832 = *(i1*)(intptr_t)v1831;
-	i1 v1833 = (i1)+97;
-	if (v1832<v1833) goto c01_01d6; else goto c01_01d9;
-
-c01_01d9:;
-
-	i1 v1834 = (i1)+122;
-	i8 v1835 = (i8)(intptr_t)(ws+1200);
-	i1 v1836 = *(i1*)(intptr_t)v1835;
-	if (v1834<v1836) goto c01_01d6; else goto c01_01d3;
-
-c01_01d6:;
-
-	i8 v1837 = (i8)(intptr_t)(ws+1200);
-	i1 v1838 = *(i1*)(intptr_t)v1837;
-	i1 v1839 = (i1)+65;
-	if (v1838<v1839) goto c01_01d5; else goto c01_01da;
-
-c01_01da:;
-
-	i1 v1840 = (i1)+90;
-	i8 v1841 = (i8)(intptr_t)(ws+1200);
-	i1 v1842 = *(i1*)(intptr_t)v1841;
-	if (v1840<v1842) goto c01_01d5; else goto c01_01d3;
-
-c01_01d5:;
-
-	i8 v1843 = (i8)(intptr_t)(ws+1200);
-	i1 v1844 = *(i1*)(intptr_t)v1843;
-	i1 v1845 = (i1)+95;
-	if (v1844==v1845) goto c01_01d3; else goto c01_01d4;
-
-c01_01d4:;
-
-	i8 v1846 = (i8)(intptr_t)(ws+1200);
-	i1 v1847 = *(i1*)(intptr_t)v1846;
-	i1 v1848 = (i1)+64;
-	if (v1847==v1848) goto c01_01d3; else goto c01_01d2;
-
-c01_01d2:;
-
-	goto c01_01c0;
-
-c01_01d3:;
-
-c01_01c1:;
-
-	i8 v1849 = (i8)(intptr_t)(ws+1200);
-	i1 v1850 = *(i1*)(intptr_t)v1849;
-	i8 v1851 = (i8)(intptr_t)(ws+1304);
-	i8 v1852 = *(i8*)(intptr_t)v1851;
-	*(i1*)(intptr_t)v1852 = v1850;
-
-	i8 v1853 = (i8)(intptr_t)(ws+1304);
-	i8 v1854 = *(i8*)(intptr_t)v1853;
-	i8 v1855 = (0U+v1854)+(i8)(+1);
-	i8 v1856 = (i8)(intptr_t)(ws+1304);
-	*(i8*)(intptr_t)v1856 = v1855;
-
-	i8 v1857 = (i8)(intptr_t)(ws+1304);
-	i8 v1858 = *(i8*)(intptr_t)v1857;
-	i8 v1859 = (i8)(intptr_t)(ws+1236);
-	if (v1858==v1859) goto c01_01de; else goto c01_01df;
+	i8 v1842 = (i8)(intptr_t)(ws+1200);
+	i1 v1843 = *(i1*)(intptr_t)v1842;
+	i1 v1844 = (i1)+97;
+	if (v1843<v1844) goto c01_01db; else goto c01_01de;
 
 c01_01de:;
 
-	i8 v1860 = (i8)(intptr_t)c01_s0011;
-	*(i8*)(intptr_t)(ws+1312) = v1860;
-	i8 v1861 = (i8)(intptr_t)(f62_FatalError);
-
-	((void(*)(void))(intptr_t)v1861)();
-
-c01_01df:;
+	i1 v1845 = (i1)+122;
+	i8 v1846 = (i8)(intptr_t)(ws+1200);
+	i1 v1847 = *(i1*)(intptr_t)v1846;
+	if (v1845<v1847) goto c01_01db; else goto c01_01d8;
 
 c01_01db:;
 
-	i8 v1862 = (i8)(intptr_t)(f77_GetC);
+	i8 v1848 = (i8)(intptr_t)(ws+1200);
+	i1 v1849 = *(i1*)(intptr_t)v1848;
+	i1 v1850 = (i1)+65;
+	if (v1849<v1850) goto c01_01da; else goto c01_01df;
 
-	((void(*)(void))(intptr_t)v1862)();
+c01_01df:;
 
-	goto c01_01bf;
+	i1 v1851 = (i1)+90;
+	i8 v1852 = (i8)(intptr_t)(ws+1200);
+	i1 v1853 = *(i1*)(intptr_t)v1852;
+	if (v1851<v1853) goto c01_01da; else goto c01_01d8;
 
-c01_01c0:;
+c01_01da:;
 
-	i1 v1863 = (i1)+0;
+	i8 v1854 = (i8)(intptr_t)(ws+1200);
+	i1 v1855 = *(i1*)(intptr_t)v1854;
+	i1 v1856 = (i1)+95;
+	if (v1855==v1856) goto c01_01d8; else goto c01_01d9;
+
+c01_01d9:;
+
+	i8 v1857 = (i8)(intptr_t)(ws+1200);
+	i1 v1858 = *(i1*)(intptr_t)v1857;
+	i1 v1859 = (i1)+64;
+	if (v1858==v1859) goto c01_01d8; else goto c01_01d7;
+
+c01_01d7:;
+
+	goto c01_01c5;
+
+c01_01d8:;
+
+c01_01c6:;
+
+	i8 v1860 = (i8)(intptr_t)(ws+1200);
+	i1 v1861 = *(i1*)(intptr_t)v1860;
+	i8 v1862 = (i8)(intptr_t)(ws+1304);
+	i8 v1863 = *(i8*)(intptr_t)v1862;
+	*(i1*)(intptr_t)v1863 = v1861;
+
 	i8 v1864 = (i8)(intptr_t)(ws+1304);
 	i8 v1865 = *(i8*)(intptr_t)v1864;
-	*(i1*)(intptr_t)v1865 = v1863;
+	i8 v1866 = (0U+v1865)+(i8)(+1);
+	i8 v1867 = (i8)(intptr_t)(ws+1304);
+	*(i8*)(intptr_t)v1867 = v1866;
+
+	i8 v1868 = (i8)(intptr_t)(ws+1304);
+	i8 v1869 = *(i8*)(intptr_t)v1868;
+	i8 v1870 = (i8)(intptr_t)(ws+1236);
+	if (v1869==v1870) goto c01_01e3; else goto c01_01e4;
+
+c01_01e3:;
+
+	i8 v1871 = (i8)(intptr_t)c01_s0011;
+	*(i8*)(intptr_t)(ws+1312) = v1871;
+	i8 v1872 = (i8)(intptr_t)(f62_FatalError);
+
+	((void(*)(void))(intptr_t)v1872)();
+
+c01_01e4:;
+
+c01_01e0:;
+
+	i8 v1873 = (i8)(intptr_t)(f77_GetC);
+
+	((void(*)(void))(intptr_t)v1873)();
+
+	goto c01_01c4;
+
+c01_01c5:;
+
+	i1 v1874 = (i1)+0;
+	i8 v1875 = (i8)(intptr_t)(ws+1304);
+	i8 v1876 = *(i8*)(intptr_t)v1875;
+	*(i1*)(intptr_t)v1876 = v1874;
 
 }
 	void f81_ReadWord(void);
@@ -3250,40 +3305,40 @@ const i1 c01_s0012[] = { 0x6d,0x61,0x6c,0x66,0x6f,0x72,0x6d,0x65,0x64,0x20,0x6e,
 // ReadNumber workspace at ws+1288 length ws+16
 void f82_ReadNumber(void) {
 
-	i8 v1866 = (i8)(intptr_t)(f81_ReadWord);
-
-	((void(*)(void))(intptr_t)v1866)();
-
-	i8 v1867 = (i8)(intptr_t)(ws+1204);
-	*(i8*)(intptr_t)(ws+1304) = v1867;
-	i8 v1868 = (i8)(intptr_t)(f21_AToI);
-
-	((void(*)(void))(intptr_t)v1868)();
-
-	i8 v1869 = *(i8*)(intptr_t)(ws+1320);
-	i8 v1870 = (i8)(intptr_t)(ws+1296);
-	*(i8*)(intptr_t)v1870 = v1869;
-
-	i4 v1871 = *(i4*)(intptr_t)(ws+1312);
-	i8 v1872 = (i8)(intptr_t)(ws+1288);
-	*(i4*)(intptr_t)v1872 = v1871;
-
-	i8 v1873 = (i8)(intptr_t)(ws+1296);
-	i8 v1874 = *(i8*)(intptr_t)v1873;
-	i8 v1875 = (i8)(intptr_t)(ws+1204);
-	if (v1874==v1875) goto c01_01e3; else goto c01_01e4;
-
-c01_01e3:;
-
-	i8 v1876 = (i8)(intptr_t)c01_s0012;
-	*(i8*)(intptr_t)(ws+1312) = v1876;
-	i8 v1877 = (i8)(intptr_t)(f62_FatalError);
+	i8 v1877 = (i8)(intptr_t)(f81_ReadWord);
 
 	((void(*)(void))(intptr_t)v1877)();
 
-c01_01e4:;
+	i8 v1878 = (i8)(intptr_t)(ws+1204);
+	*(i8*)(intptr_t)(ws+1304) = v1878;
+	i8 v1879 = (i8)(intptr_t)(f21_AToI);
 
-c01_01e0:;
+	((void(*)(void))(intptr_t)v1879)();
+
+	i8 v1880 = *(i8*)(intptr_t)(ws+1320);
+	i8 v1881 = (i8)(intptr_t)(ws+1296);
+	*(i8*)(intptr_t)v1881 = v1880;
+
+	i4 v1882 = *(i4*)(intptr_t)(ws+1312);
+	i8 v1883 = (i8)(intptr_t)(ws+1288);
+	*(i4*)(intptr_t)v1883 = v1882;
+
+	i8 v1884 = (i8)(intptr_t)(ws+1296);
+	i8 v1885 = *(i8*)(intptr_t)v1884;
+	i8 v1886 = (i8)(intptr_t)(ws+1204);
+	if (v1885==v1886) goto c01_01e8; else goto c01_01e9;
+
+c01_01e8:;
+
+	i8 v1887 = (i8)(intptr_t)c01_s0012;
+	*(i8*)(intptr_t)(ws+1312) = v1887;
+	i8 v1888 = (i8)(intptr_t)(f62_FatalError);
+
+	((void(*)(void))(intptr_t)v1888)();
+
+c01_01e9:;
+
+c01_01e5:;
 
 }
 	void f72_EmitterDeclareExternal(void);
@@ -3291,43 +3346,43 @@ c01_01e0:;
 // MarkSubroutinePublic workspace at ws+1256 length ws+8
 void f83_MarkSubroutinePublic(void) {
 
-	i8 v1878 = (i8)(intptr_t)(ws+1256);
-	i8 v1879 = *(i8*)(intptr_t)v1878;
-	i8 v1880 = (0U+v1879)+(i8)(+18);
-	i1 v1881 = *(i1*)(intptr_t)v1880;
-	i1 v1882 = (0U+v1881)&(i1)(+2);
-	i1 v1883 = (i1)+0;
-	if (v1882==v1883) goto c01_01e8; else goto c01_01e9;
-
-c01_01e8:;
-
-	i8 v1884 = (i8)(intptr_t)(ws+1256);
-	i8 v1885 = *(i8*)(intptr_t)v1884;
-	i8 v1886 = (0U+v1885)+(i8)(+18);
-	i1 v1887 = *(i1*)(intptr_t)v1886;
-	i1 v1888 = (0U+v1887)|(i1)(+2);
 	i8 v1889 = (i8)(intptr_t)(ws+1256);
 	i8 v1890 = *(i8*)(intptr_t)v1889;
 	i8 v1891 = (0U+v1890)+(i8)(+18);
-	*(i1*)(intptr_t)v1891 = v1888;
+	i1 v1892 = *(i1*)(intptr_t)v1891;
+	i1 v1893 = (0U+v1892)&(i1)(+2);
+	i1 v1894 = (i1)+0;
+	if (v1893==v1894) goto c01_01ed; else goto c01_01ee;
 
-	i8 v1892 = (i8)(intptr_t)(ws+1256);
-	i8 v1893 = *(i8*)(intptr_t)v1892;
-	i8 v1894 = (0U+v1893)+(i8)(+16);
-	i2 v1895 = *(i2*)(intptr_t)v1894;
-	*(i2*)(intptr_t)(ws+1264) = v1895;
-	i8 v1896 = (i8)(intptr_t)(ws+1256);
-	i8 v1897 = *(i8*)(intptr_t)v1896;
-	i8 v1898 = (0U+v1897)+(i8)(+8);
-	i8 v1899 = *(i8*)(intptr_t)v1898;
-	*(i8*)(intptr_t)(ws+1272) = v1899;
-	i8 v1900 = (i8)(intptr_t)(f72_EmitterDeclareExternal);
+c01_01ed:;
 
-	((void(*)(void))(intptr_t)v1900)();
+	i8 v1895 = (i8)(intptr_t)(ws+1256);
+	i8 v1896 = *(i8*)(intptr_t)v1895;
+	i8 v1897 = (0U+v1896)+(i8)(+18);
+	i1 v1898 = *(i1*)(intptr_t)v1897;
+	i1 v1899 = (0U+v1898)|(i1)(+2);
+	i8 v1900 = (i8)(intptr_t)(ws+1256);
+	i8 v1901 = *(i8*)(intptr_t)v1900;
+	i8 v1902 = (0U+v1901)+(i8)(+18);
+	*(i1*)(intptr_t)v1902 = v1899;
 
-c01_01e9:;
+	i8 v1903 = (i8)(intptr_t)(ws+1256);
+	i8 v1904 = *(i8*)(intptr_t)v1903;
+	i8 v1905 = (0U+v1904)+(i8)(+16);
+	i2 v1906 = *(i2*)(intptr_t)v1905;
+	*(i2*)(intptr_t)(ws+1264) = v1906;
+	i8 v1907 = (i8)(intptr_t)(ws+1256);
+	i8 v1908 = *(i8*)(intptr_t)v1907;
+	i8 v1909 = (0U+v1908)+(i8)(+8);
+	i8 v1910 = *(i8*)(intptr_t)v1909;
+	*(i8*)(intptr_t)(ws+1272) = v1910;
+	i8 v1911 = (i8)(intptr_t)(f72_EmitterDeclareExternal);
 
-c01_01e5:;
+	((void(*)(void))(intptr_t)v1911)();
+
+c01_01ee:;
+
+c01_01ea:;
 
 }
 	void f68_EmitterPopChunk(void);
@@ -3335,26 +3390,26 @@ c01_01e5:;
 // CloseChunk workspace at ws+1256 length ws+0
 void f85_CloseChunk(void) {
 
-	i8 v1910 = (i8)(intptr_t)(ws+1160);
-	i8 v1911 = *(i8*)(intptr_t)v1910;
-	i8 v1912 = (i8)+0;
-	if (v1911==v1912) goto c01_01ee; else goto c01_01ed;
+	i8 v1921 = (i8)(intptr_t)(ws+1160);
+	i8 v1922 = *(i8*)(intptr_t)v1921;
+	i8 v1923 = (i8)+0;
+	if (v1922==v1923) goto c01_01f3; else goto c01_01f2;
 
-c01_01ed:;
+c01_01f2:;
 
-	i1 v1913 = (i1)+70;
-	*(i1*)(intptr_t)(ws+1296) = v1913;
-	i8 v1914 = (i8)(intptr_t)(f68_EmitterPopChunk);
+	i1 v1924 = (i1)+70;
+	*(i1*)(intptr_t)(ws+1296) = v1924;
+	i8 v1925 = (i8)(intptr_t)(f68_EmitterPopChunk);
 
-	((void(*)(void))(intptr_t)v1914)();
+	((void(*)(void))(intptr_t)v1925)();
 
-	i8 v1915 = (i8)+0;
-	i8 v1916 = (i8)(intptr_t)(ws+1160);
-	*(i8*)(intptr_t)v1916 = v1915;
+	i8 v1926 = (i8)+0;
+	i8 v1927 = (i8)(intptr_t)(ws+1160);
+	*(i8*)(intptr_t)v1927 = v1926;
 
-c01_01ee:;
+c01_01f3:;
 
-c01_01ea:;
+c01_01ef:;
 
 }
 	void f85_CloseChunk(void);
@@ -3370,117 +3425,117 @@ c01_01ea:;
 // DeclareSubroutine workspace at ws+1240 length ws+16
 void f86_DeclareSubroutine(void) {
 
-	i8 v1917 = (i8)(intptr_t)(f85_CloseChunk);
+	i8 v1928 = (i8)(intptr_t)(f85_CloseChunk);
 
-	((void(*)(void))(intptr_t)v1917)();
+	((void(*)(void))(intptr_t)v1928)();
 
-	i8 v1918 = (i8)(intptr_t)(f77_GetC);
+	i8 v1929 = (i8)(intptr_t)(f77_GetC);
 
-	((void(*)(void))(intptr_t)v1918)();
+	((void(*)(void))(intptr_t)v1929)();
 
-	i8 v1919 = (i8)(intptr_t)(f81_ReadWord);
+	i8 v1930 = (i8)(intptr_t)(f81_ReadWord);
 
-	((void(*)(void))(intptr_t)v1919)();
+	((void(*)(void))(intptr_t)v1930)();
 
-	i8 v1920 = (i8)(intptr_t)(ws+1204);
-	*(i8*)(intptr_t)(ws+1288) = v1920;
-	i8 v1921 = (i8)(intptr_t)(f75_GetSymbol);
+	i8 v1931 = (i8)(intptr_t)(ws+1204);
+	*(i8*)(intptr_t)(ws+1288) = v1931;
+	i8 v1932 = (i8)(intptr_t)(f75_GetSymbol);
 
-	((void(*)(void))(intptr_t)v1921)();
+	((void(*)(void))(intptr_t)v1932)();
 
-	i8 v1922 = *(i8*)(intptr_t)(ws+1296);
-	i8 v1923 = (i8)(intptr_t)(ws+1248);
-	*(i8*)(intptr_t)v1923 = v1922;
+	i8 v1933 = *(i8*)(intptr_t)(ws+1296);
+	i8 v1934 = (i8)(intptr_t)(ws+1248);
+	*(i8*)(intptr_t)v1934 = v1933;
 
-	i8 v1924 = (i8)(intptr_t)(ws+1248);
-	i8 v1925 = *(i8*)(intptr_t)v1924;
-	i8 v1926 = (i8)(intptr_t)(ws+1160);
-	*(i8*)(intptr_t)v1926 = v1925;
-
-	i8 v1927 = (i8)(intptr_t)(ws+1160);
-	i8 v1928 = *(i8*)(intptr_t)v1927;
-	i8 v1929 = (0U+v1928)+(i8)(+18);
-	i1 v1930 = *(i1*)(intptr_t)v1929;
-	i1 v1931 = (0U+v1930)|(i1)(+1);
-	i8 v1932 = (i8)(intptr_t)(ws+1160);
-	i8 v1933 = *(i8*)(intptr_t)v1932;
-	i8 v1934 = (0U+v1933)+(i8)(+18);
-	*(i1*)(intptr_t)v1934 = v1931;
-
-	i8 v1935 = (i8)(intptr_t)(ws+1240);
-	i1 v1936 = *(i1*)(intptr_t)v1935;
-	i1 v1937 = (i1)+0;
-	if (v1936==v1937) goto c01_01f3; else goto c01_01f2;
-
-c01_01f2:;
+	i8 v1935 = (i8)(intptr_t)(ws+1248);
+	i8 v1936 = *(i8*)(intptr_t)v1935;
+	i8 v1937 = (i8)(intptr_t)(ws+1160);
+	*(i8*)(intptr_t)v1937 = v1936;
 
 	i8 v1938 = (i8)(intptr_t)(ws+1160);
 	i8 v1939 = *(i8*)(intptr_t)v1938;
-	*(i8*)(intptr_t)(ws+1256) = v1939;
-	i8 v1940 = (i8)(intptr_t)(f83_MarkSubroutinePublic);
+	i8 v1940 = (0U+v1939)+(i8)(+18);
+	i1 v1941 = *(i1*)(intptr_t)v1940;
+	i1 v1942 = (0U+v1941)|(i1)(+1);
+	i8 v1943 = (i8)(intptr_t)(ws+1160);
+	i8 v1944 = *(i8*)(intptr_t)v1943;
+	i8 v1945 = (0U+v1944)+(i8)(+18);
+	*(i1*)(intptr_t)v1945 = v1942;
 
-	((void(*)(void))(intptr_t)v1940)();
-
-c01_01f3:;
-
-c01_01ef:;
-
-	i8 v1941 = (i8)(intptr_t)(ws+1160);
-	i8 v1942 = *(i8*)(intptr_t)v1941;
-	i8 v1943 = (0U+v1942)+(i8)(+18);
-	i1 v1944 = *(i1*)(intptr_t)v1943;
-	i1 v1945 = (0U+v1944)&(i1)(+4);
-	i1 v1946 = (i1)+0;
-	if (v1945==v1946) goto c01_01f7; else goto c01_01f8;
+	i8 v1946 = (i8)(intptr_t)(ws+1240);
+	i1 v1947 = *(i1*)(intptr_t)v1946;
+	i1 v1948 = (i1)+0;
+	if (v1947==v1948) goto c01_01f8; else goto c01_01f7;
 
 c01_01f7:;
 
-	i8 v1947 = (i8)(intptr_t)(ws+1160);
-	i8 v1948 = *(i8*)(intptr_t)v1947;
-	i8 v1949 = (0U+v1948)+(i8)(+16);
-	i2 v1950 = *(i2*)(intptr_t)v1949;
-	*(i2*)(intptr_t)(ws+1256) = v1950;
-	i8 v1951 = (i8)(intptr_t)(ws+1160);
-	i8 v1952 = *(i8*)(intptr_t)v1951;
-	i8 v1953 = (0U+v1952)+(i8)(+8);
-	i8 v1954 = *(i8*)(intptr_t)v1953;
-	*(i8*)(intptr_t)(ws+1264) = v1954;
-	i8 v1955 = (i8)(intptr_t)(f71_EmitterDeclareSubroutine);
+	i8 v1949 = (i8)(intptr_t)(ws+1160);
+	i8 v1950 = *(i8*)(intptr_t)v1949;
+	*(i8*)(intptr_t)(ws+1256) = v1950;
+	i8 v1951 = (i8)(intptr_t)(f83_MarkSubroutinePublic);
 
-	((void(*)(void))(intptr_t)v1955)();
-
-	i8 v1956 = (i8)(intptr_t)(ws+1160);
-	i8 v1957 = *(i8*)(intptr_t)v1956;
-	i8 v1958 = (0U+v1957)+(i8)(+18);
-	i1 v1959 = *(i1*)(intptr_t)v1958;
-	i1 v1960 = (0U+v1959)|(i1)(+4);
-	i8 v1961 = (i8)(intptr_t)(ws+1160);
-	i8 v1962 = *(i8*)(intptr_t)v1961;
-	i8 v1963 = (0U+v1962)+(i8)(+18);
-	*(i1*)(intptr_t)v1963 = v1960;
+	((void(*)(void))(intptr_t)v1951)();
 
 c01_01f8:;
 
 c01_01f4:;
 
-	i8 v1964 = (i8)(intptr_t)(f67_EmitterPushChunk);
+	i8 v1952 = (i8)(intptr_t)(ws+1160);
+	i8 v1953 = *(i8*)(intptr_t)v1952;
+	i8 v1954 = (0U+v1953)+(i8)(+18);
+	i1 v1955 = *(i1*)(intptr_t)v1954;
+	i1 v1956 = (0U+v1955)&(i1)(+4);
+	i1 v1957 = (i1)+0;
+	if (v1956==v1957) goto c01_01fc; else goto c01_01fd;
 
-	((void(*)(void))(intptr_t)v1964)();
+c01_01fc:;
 
-	i1 v1965 = (i1)+128;
-	*(i1*)(intptr_t)(ws+1304) = v1965;
-	i8 v1966 = (i8)(intptr_t)(f63_E_b8);
+	i8 v1958 = (i8)(intptr_t)(ws+1160);
+	i8 v1959 = *(i8*)(intptr_t)v1958;
+	i8 v1960 = (0U+v1959)+(i8)(+16);
+	i2 v1961 = *(i2*)(intptr_t)v1960;
+	*(i2*)(intptr_t)(ws+1256) = v1961;
+	i8 v1962 = (i8)(intptr_t)(ws+1160);
+	i8 v1963 = *(i8*)(intptr_t)v1962;
+	i8 v1964 = (0U+v1963)+(i8)(+8);
+	i8 v1965 = *(i8*)(intptr_t)v1964;
+	*(i8*)(intptr_t)(ws+1264) = v1965;
+	i8 v1966 = (i8)(intptr_t)(f71_EmitterDeclareSubroutine);
 
 	((void(*)(void))(intptr_t)v1966)();
 
 	i8 v1967 = (i8)(intptr_t)(ws+1160);
 	i8 v1968 = *(i8*)(intptr_t)v1967;
-	i8 v1969 = (0U+v1968)+(i8)(+16);
-	i2 v1970 = *(i2*)(intptr_t)v1969;
-	*(i2*)(intptr_t)(ws+1296) = v1970;
-	i8 v1971 = (i8)(intptr_t)(f65_E_b16);
+	i8 v1969 = (0U+v1968)+(i8)(+18);
+	i1 v1970 = *(i1*)(intptr_t)v1969;
+	i1 v1971 = (0U+v1970)|(i1)(+4);
+	i8 v1972 = (i8)(intptr_t)(ws+1160);
+	i8 v1973 = *(i8*)(intptr_t)v1972;
+	i8 v1974 = (0U+v1973)+(i8)(+18);
+	*(i1*)(intptr_t)v1974 = v1971;
 
-	((void(*)(void))(intptr_t)v1971)();
+c01_01fd:;
+
+c01_01f9:;
+
+	i8 v1975 = (i8)(intptr_t)(f67_EmitterPushChunk);
+
+	((void(*)(void))(intptr_t)v1975)();
+
+	i1 v1976 = (i1)+128;
+	*(i1*)(intptr_t)(ws+1304) = v1976;
+	i8 v1977 = (i8)(intptr_t)(f63_E_b8);
+
+	((void(*)(void))(intptr_t)v1977)();
+
+	i8 v1978 = (i8)(intptr_t)(ws+1160);
+	i8 v1979 = *(i8*)(intptr_t)v1978;
+	i8 v1980 = (0U+v1979)+(i8)(+16);
+	i2 v1981 = *(i2*)(intptr_t)v1980;
+	*(i2*)(intptr_t)(ws+1296) = v1981;
+	i8 v1982 = (i8)(intptr_t)(f65_E_b16);
+
+	((void(*)(void))(intptr_t)v1982)();
 
 }
 	void f77_GetC(void);
@@ -3495,79 +3550,79 @@ c01_01f4:;
 // SetSubroutineWorkspace workspace at ws+1240 length ws+30
 void f87_SetSubroutineWorkspace(void) {
 
-	i8 v1972 = (i8)(intptr_t)(f77_GetC);
+	i8 v1983 = (i8)(intptr_t)(f77_GetC);
 
-	((void(*)(void))(intptr_t)v1972)();
+	((void(*)(void))(intptr_t)v1983)();
 
-	i8 v1973 = (i8)(intptr_t)(f81_ReadWord);
+	i8 v1984 = (i8)(intptr_t)(f81_ReadWord);
 
-	((void(*)(void))(intptr_t)v1973)();
+	((void(*)(void))(intptr_t)v1984)();
 
-	i8 v1974 = (i8)(intptr_t)(ws+1204);
-	*(i8*)(intptr_t)(ws+1288) = v1974;
-	i8 v1975 = (i8)(intptr_t)(f75_GetSymbol);
+	i8 v1985 = (i8)(intptr_t)(ws+1204);
+	*(i8*)(intptr_t)(ws+1288) = v1985;
+	i8 v1986 = (i8)(intptr_t)(f75_GetSymbol);
 
-	((void(*)(void))(intptr_t)v1975)();
+	((void(*)(void))(intptr_t)v1986)();
 
-	i8 v1976 = *(i8*)(intptr_t)(ws+1296);
-	i8 v1977 = (i8)(intptr_t)(ws+1240);
-	*(i8*)(intptr_t)v1977 = v1976;
+	i8 v1987 = *(i8*)(intptr_t)(ws+1296);
+	i8 v1988 = (i8)(intptr_t)(ws+1240);
+	*(i8*)(intptr_t)v1988 = v1987;
 
-	i8 v1978 = (i8)(intptr_t)(ws+1240);
-	i8 v1979 = *(i8*)(intptr_t)v1978;
-	i8 v1980 = (i8)(intptr_t)(ws+1248);
-	*(i8*)(intptr_t)v1980 = v1979;
+	i8 v1989 = (i8)(intptr_t)(ws+1240);
+	i8 v1990 = *(i8*)(intptr_t)v1989;
+	i8 v1991 = (i8)(intptr_t)(ws+1248);
+	*(i8*)(intptr_t)v1991 = v1990;
 
-	i8 v1981 = (i8)(intptr_t)(f80_SkipWhitespace);
+	i8 v1992 = (i8)(intptr_t)(f80_SkipWhitespace);
 
-	((void(*)(void))(intptr_t)v1981)();
+	((void(*)(void))(intptr_t)v1992)();
 
-	i8 v1982 = (i8)(intptr_t)(f82_ReadNumber);
+	i8 v1993 = (i8)(intptr_t)(f82_ReadNumber);
 
-	((void(*)(void))(intptr_t)v1982)();
+	((void(*)(void))(intptr_t)v1993)();
 
-	i4 v1983 = *(i4*)(intptr_t)(ws+1288);
-	i8 v1984 = (i8)(intptr_t)(ws+1256);
-	*(i4*)(intptr_t)v1984 = v1983;
+	i4 v1994 = *(i4*)(intptr_t)(ws+1288);
+	i8 v1995 = (i8)(intptr_t)(ws+1256);
+	*(i4*)(intptr_t)v1995 = v1994;
 
-	i8 v1985 = (i8)(intptr_t)(ws+1256);
-	i4 v1986 = *(i4*)(intptr_t)v1985;
-	i1 v1987 = (s1)(s4)v1986;
-	i8 v1988 = (i8)(intptr_t)(ws+1260);
-	*(i1*)(intptr_t)v1988 = v1987;
+	i8 v1996 = (i8)(intptr_t)(ws+1256);
+	i4 v1997 = *(i4*)(intptr_t)v1996;
+	i1 v1998 = (s1)(s4)v1997;
+	i8 v1999 = (i8)(intptr_t)(ws+1260);
+	*(i1*)(intptr_t)v1999 = v1998;
 
-	i8 v1989 = (i8)(intptr_t)(f80_SkipWhitespace);
+	i8 v2000 = (i8)(intptr_t)(f80_SkipWhitespace);
 
-	((void(*)(void))(intptr_t)v1989)();
+	((void(*)(void))(intptr_t)v2000)();
 
-	i8 v1990 = (i8)(intptr_t)(f82_ReadNumber);
+	i8 v2001 = (i8)(intptr_t)(f82_ReadNumber);
 
-	((void(*)(void))(intptr_t)v1990)();
+	((void(*)(void))(intptr_t)v2001)();
 
-	i4 v1991 = *(i4*)(intptr_t)(ws+1288);
-	i8 v1992 = (i8)(intptr_t)(ws+1264);
-	*(i4*)(intptr_t)v1992 = v1991;
+	i4 v2002 = *(i4*)(intptr_t)(ws+1288);
+	i8 v2003 = (i8)(intptr_t)(ws+1264);
+	*(i4*)(intptr_t)v2003 = v2002;
 
-	i8 v1993 = (i8)(intptr_t)(ws+1264);
-	i4 v1994 = *(i4*)(intptr_t)v1993;
-	i2 v1995 = (s2)(s4)v1994;
-	i8 v1996 = (i8)(intptr_t)(ws+1268);
-	*(i2*)(intptr_t)v1996 = v1995;
+	i8 v2004 = (i8)(intptr_t)(ws+1264);
+	i4 v2005 = *(i4*)(intptr_t)v2004;
+	i2 v2006 = (s2)(s4)v2005;
+	i8 v2007 = (i8)(intptr_t)(ws+1268);
+	*(i2*)(intptr_t)v2007 = v2006;
 
-	i8 v1997 = (i8)(intptr_t)(ws+1248);
-	i8 v1998 = *(i8*)(intptr_t)v1997;
-	i8 v1999 = (0U+v1998)+(i8)(+16);
-	i2 v2000 = *(i2*)(intptr_t)v1999;
-	*(i2*)(intptr_t)(ws+1272) = v2000;
-	i8 v2001 = (i8)(intptr_t)(ws+1260);
-	i1 v2002 = *(i1*)(intptr_t)v2001;
-	*(i1*)(intptr_t)(ws+1274) = v2002;
-	i8 v2003 = (i8)(intptr_t)(ws+1268);
-	i2 v2004 = *(i2*)(intptr_t)v2003;
-	*(i2*)(intptr_t)(ws+1276) = v2004;
-	i8 v2005 = (i8)(intptr_t)(f74_EmitterDeclareWorkspace);
+	i8 v2008 = (i8)(intptr_t)(ws+1248);
+	i8 v2009 = *(i8*)(intptr_t)v2008;
+	i8 v2010 = (0U+v2009)+(i8)(+16);
+	i2 v2011 = *(i2*)(intptr_t)v2010;
+	*(i2*)(intptr_t)(ws+1272) = v2011;
+	i8 v2012 = (i8)(intptr_t)(ws+1260);
+	i1 v2013 = *(i1*)(intptr_t)v2012;
+	*(i1*)(intptr_t)(ws+1274) = v2013;
+	i8 v2014 = (i8)(intptr_t)(ws+1268);
+	i2 v2015 = *(i2*)(intptr_t)v2014;
+	*(i2*)(intptr_t)(ws+1276) = v2015;
+	i8 v2016 = (i8)(intptr_t)(f74_EmitterDeclareWorkspace);
 
-	((void(*)(void))(intptr_t)v2005)();
+	((void(*)(void))(intptr_t)v2016)();
 
 }
 	void f77_GetC(void);
@@ -3586,127 +3641,127 @@ void f87_SetSubroutineWorkspace(void) {
 // EmitWorkspaceRef workspace at ws+1256 length ws+30
 void f88_EmitWorkspaceRef(void) {
 
-	i8 v2006 = (i8)(intptr_t)(f77_GetC);
+	i8 v2017 = (i8)(intptr_t)(f77_GetC);
 
-	((void(*)(void))(intptr_t)v2006)();
+	((void(*)(void))(intptr_t)v2017)();
 
-	i8 v2007 = (i8)(intptr_t)(f81_ReadWord);
+	i8 v2018 = (i8)(intptr_t)(f81_ReadWord);
 
-	((void(*)(void))(intptr_t)v2007)();
+	((void(*)(void))(intptr_t)v2018)();
 
-	i8 v2008 = (i8)(intptr_t)(ws+1160);
-	i8 v2009 = *(i8*)(intptr_t)v2008;
-	i8 v2010 = (i8)(intptr_t)(ws+1256);
-	*(i8*)(intptr_t)v2010 = v2009;
+	i8 v2019 = (i8)(intptr_t)(ws+1160);
+	i8 v2020 = *(i8*)(intptr_t)v2019;
+	i8 v2021 = (i8)(intptr_t)(ws+1256);
+	*(i8*)(intptr_t)v2021 = v2020;
 
-	i8 v2011 = (i8)(intptr_t)(ws+1204);
-	i1 v2012 = *(i1*)(intptr_t)v2011;
-	i1 v2013 = (i1)+0;
-	if (v2012==v2013) goto c01_01fd; else goto c01_01fc;
+	i8 v2022 = (i8)(intptr_t)(ws+1204);
+	i1 v2023 = *(i1*)(intptr_t)v2022;
+	i1 v2024 = (i1)+0;
+	if (v2023==v2024) goto c01_0202; else goto c01_0201;
 
-c01_01fc:;
+c01_0201:;
 
-	i8 v2014 = (i8)(intptr_t)(ws+1204);
-	*(i8*)(intptr_t)(ws+1288) = v2014;
-	i8 v2015 = (i8)(intptr_t)(f75_GetSymbol);
+	i8 v2025 = (i8)(intptr_t)(ws+1204);
+	*(i8*)(intptr_t)(ws+1288) = v2025;
+	i8 v2026 = (i8)(intptr_t)(f75_GetSymbol);
 
-	((void(*)(void))(intptr_t)v2015)();
+	((void(*)(void))(intptr_t)v2026)();
 
-	i8 v2016 = *(i8*)(intptr_t)(ws+1296);
-	i8 v2017 = (i8)(intptr_t)(ws+1264);
-	*(i8*)(intptr_t)v2017 = v2016;
+	i8 v2027 = *(i8*)(intptr_t)(ws+1296);
+	i8 v2028 = (i8)(intptr_t)(ws+1264);
+	*(i8*)(intptr_t)v2028 = v2027;
 
-	i8 v2018 = (i8)(intptr_t)(ws+1264);
-	i8 v2019 = *(i8*)(intptr_t)v2018;
-	i8 v2020 = (i8)(intptr_t)(ws+1256);
-	*(i8*)(intptr_t)v2020 = v2019;
+	i8 v2029 = (i8)(intptr_t)(ws+1264);
+	i8 v2030 = *(i8*)(intptr_t)v2029;
+	i8 v2031 = (i8)(intptr_t)(ws+1256);
+	*(i8*)(intptr_t)v2031 = v2030;
 
-	i8 v2021 = (i8)(intptr_t)(ws+1160);
-	i8 v2022 = *(i8*)(intptr_t)v2021;
-	i8 v2023 = (0U+v2022)+(i8)(+16);
-	i2 v2024 = *(i2*)(intptr_t)v2023;
-	*(i2*)(intptr_t)(ws+1288) = v2024;
-	i8 v2025 = (i8)(intptr_t)(ws+1256);
-	i8 v2026 = *(i8*)(intptr_t)v2025;
-	i8 v2027 = (0U+v2026)+(i8)(+16);
-	i2 v2028 = *(i2*)(intptr_t)v2027;
-	*(i2*)(intptr_t)(ws+1290) = v2028;
-	i8 v2029 = (i8)(intptr_t)(f73_EmitterReferenceSubroutine);
-
-	((void(*)(void))(intptr_t)v2029)();
-
-c01_01fd:;
-
-c01_01f9:;
-
-	i1 v2030 = (i1)+46;
-	*(i1*)(intptr_t)(ws+1288) = v2030;
-	i8 v2031 = (i8)(intptr_t)(f78_ExpectC);
-
-	((void(*)(void))(intptr_t)v2031)();
-
-	i8 v2032 = (i8)(intptr_t)(f82_ReadNumber);
-
-	((void(*)(void))(intptr_t)v2032)();
-
-	i4 v2033 = *(i4*)(intptr_t)(ws+1288);
-	i8 v2034 = (i8)(intptr_t)(ws+1272);
-	*(i4*)(intptr_t)v2034 = v2033;
-
-	i8 v2035 = (i8)(intptr_t)(ws+1272);
-	i4 v2036 = *(i4*)(intptr_t)v2035;
-	i1 v2037 = (s1)(s4)v2036;
-	i8 v2038 = (i8)(intptr_t)(ws+1276);
-	*(i1*)(intptr_t)v2038 = v2037;
-
-	i1 v2039 = (i1)+46;
-	*(i1*)(intptr_t)(ws+1288) = v2039;
-	i8 v2040 = (i8)(intptr_t)(f78_ExpectC);
+	i8 v2032 = (i8)(intptr_t)(ws+1160);
+	i8 v2033 = *(i8*)(intptr_t)v2032;
+	i8 v2034 = (0U+v2033)+(i8)(+16);
+	i2 v2035 = *(i2*)(intptr_t)v2034;
+	*(i2*)(intptr_t)(ws+1288) = v2035;
+	i8 v2036 = (i8)(intptr_t)(ws+1256);
+	i8 v2037 = *(i8*)(intptr_t)v2036;
+	i8 v2038 = (0U+v2037)+(i8)(+16);
+	i2 v2039 = *(i2*)(intptr_t)v2038;
+	*(i2*)(intptr_t)(ws+1290) = v2039;
+	i8 v2040 = (i8)(intptr_t)(f73_EmitterReferenceSubroutine);
 
 	((void(*)(void))(intptr_t)v2040)();
 
-	i8 v2041 = (i8)(intptr_t)(f82_ReadNumber);
+c01_0202:;
 
-	((void(*)(void))(intptr_t)v2041)();
+c01_01fe:;
 
-	i4 v2042 = *(i4*)(intptr_t)(ws+1288);
-	i8 v2043 = (i8)(intptr_t)(ws+1280);
-	*(i4*)(intptr_t)v2043 = v2042;
+	i1 v2041 = (i1)+46;
+	*(i1*)(intptr_t)(ws+1288) = v2041;
+	i8 v2042 = (i8)(intptr_t)(f78_ExpectC);
 
-	i8 v2044 = (i8)(intptr_t)(ws+1280);
-	i4 v2045 = *(i4*)(intptr_t)v2044;
-	i2 v2046 = (s2)(s4)v2045;
-	i8 v2047 = (i8)(intptr_t)(ws+1284);
-	*(i2*)(intptr_t)v2047 = v2046;
+	((void(*)(void))(intptr_t)v2042)();
 
-	i1 v2048 = (i1)+2;
-	*(i1*)(intptr_t)(ws+1304) = v2048;
-	i8 v2049 = (i8)(intptr_t)(f63_E_b8);
+	i8 v2043 = (i8)(intptr_t)(f82_ReadNumber);
 
-	((void(*)(void))(intptr_t)v2049)();
+	((void(*)(void))(intptr_t)v2043)();
 
-	i8 v2050 = (i8)(intptr_t)(ws+1256);
-	i8 v2051 = *(i8*)(intptr_t)v2050;
-	i8 v2052 = (0U+v2051)+(i8)(+16);
-	i2 v2053 = *(i2*)(intptr_t)v2052;
-	*(i2*)(intptr_t)(ws+1296) = v2053;
-	i8 v2054 = (i8)(intptr_t)(f65_E_b16);
+	i4 v2044 = *(i4*)(intptr_t)(ws+1288);
+	i8 v2045 = (i8)(intptr_t)(ws+1272);
+	*(i4*)(intptr_t)v2045 = v2044;
 
-	((void(*)(void))(intptr_t)v2054)();
+	i8 v2046 = (i8)(intptr_t)(ws+1272);
+	i4 v2047 = *(i4*)(intptr_t)v2046;
+	i1 v2048 = (s1)(s4)v2047;
+	i8 v2049 = (i8)(intptr_t)(ws+1276);
+	*(i1*)(intptr_t)v2049 = v2048;
 
-	i8 v2055 = (i8)(intptr_t)(ws+1276);
-	i1 v2056 = *(i1*)(intptr_t)v2055;
-	*(i1*)(intptr_t)(ws+1304) = v2056;
-	i8 v2057 = (i8)(intptr_t)(f63_E_b8);
+	i1 v2050 = (i1)+46;
+	*(i1*)(intptr_t)(ws+1288) = v2050;
+	i8 v2051 = (i8)(intptr_t)(f78_ExpectC);
 
-	((void(*)(void))(intptr_t)v2057)();
+	((void(*)(void))(intptr_t)v2051)();
 
+	i8 v2052 = (i8)(intptr_t)(f82_ReadNumber);
+
+	((void(*)(void))(intptr_t)v2052)();
+
+	i4 v2053 = *(i4*)(intptr_t)(ws+1288);
+	i8 v2054 = (i8)(intptr_t)(ws+1280);
+	*(i4*)(intptr_t)v2054 = v2053;
+
+	i8 v2055 = (i8)(intptr_t)(ws+1280);
+	i4 v2056 = *(i4*)(intptr_t)v2055;
+	i2 v2057 = (s2)(s4)v2056;
 	i8 v2058 = (i8)(intptr_t)(ws+1284);
-	i2 v2059 = *(i2*)(intptr_t)v2058;
-	*(i2*)(intptr_t)(ws+1296) = v2059;
-	i8 v2060 = (i8)(intptr_t)(f65_E_b16);
+	*(i2*)(intptr_t)v2058 = v2057;
+
+	i1 v2059 = (i1)+2;
+	*(i1*)(intptr_t)(ws+1304) = v2059;
+	i8 v2060 = (i8)(intptr_t)(f63_E_b8);
 
 	((void(*)(void))(intptr_t)v2060)();
+
+	i8 v2061 = (i8)(intptr_t)(ws+1256);
+	i8 v2062 = *(i8*)(intptr_t)v2061;
+	i8 v2063 = (0U+v2062)+(i8)(+16);
+	i2 v2064 = *(i2*)(intptr_t)v2063;
+	*(i2*)(intptr_t)(ws+1296) = v2064;
+	i8 v2065 = (i8)(intptr_t)(f65_E_b16);
+
+	((void(*)(void))(intptr_t)v2065)();
+
+	i8 v2066 = (i8)(intptr_t)(ws+1276);
+	i1 v2067 = *(i1*)(intptr_t)v2066;
+	*(i1*)(intptr_t)(ws+1304) = v2067;
+	i8 v2068 = (i8)(intptr_t)(f63_E_b8);
+
+	((void(*)(void))(intptr_t)v2068)();
+
+	i8 v2069 = (i8)(intptr_t)(ws+1284);
+	i2 v2070 = *(i2*)(intptr_t)v2069;
+	*(i2*)(intptr_t)(ws+1296) = v2070;
+	i8 v2071 = (i8)(intptr_t)(f65_E_b16);
+
+	((void(*)(void))(intptr_t)v2071)();
 
 }
 const i1 c01_s0013[] = { 0x73,0x6f,0x75,0x72,0x63,0x65,0x20,0x74,0x65,0x78,0x74,0x20,0x77,0x69,0x74,0x68,0x20,0x6e,0x6f,0x20,0x73,0x75,0x62,0x72,0x6f,0x75,0x74,0x69,0x6e,0x65,0x20,0x64,0x65,0x66,0x69,0x6e,0x65,0x64,0 };
@@ -3729,196 +3784,196 @@ const i1 c01_s0013[] = { 0x73,0x6f,0x75,0x72,0x63,0x65,0x20,0x74,0x65,0x78,0x74,
 // SourceLine workspace at ws+1240 length ws+16
 void f89_SourceLine(void) {
 
-	i8 v2061 = (i8)(intptr_t)(ws+1160);
-	i8 v2062 = *(i8*)(intptr_t)v2061;
-	i8 v2063 = (i8)+0;
-	if (v2062==v2063) goto c01_0201; else goto c01_0202;
+	i8 v2072 = (i8)(intptr_t)(ws+1160);
+	i8 v2073 = *(i8*)(intptr_t)v2072;
+	i8 v2074 = (i8)+0;
+	if (v2073==v2074) goto c01_0206; else goto c01_0207;
 
-c01_0201:;
+c01_0206:;
 
-	i8 v2064 = (i8)(intptr_t)c01_s0013;
-	*(i8*)(intptr_t)(ws+1312) = v2064;
-	i8 v2065 = (i8)(intptr_t)(f62_FatalError);
+	i8 v2075 = (i8)(intptr_t)c01_s0013;
+	*(i8*)(intptr_t)(ws+1312) = v2075;
+	i8 v2076 = (i8)(intptr_t)(f62_FatalError);
 
-	((void(*)(void))(intptr_t)v2065)();
+	((void(*)(void))(intptr_t)v2076)();
 
-c01_0202:;
-
-c01_01fe:;
+c01_0207:;
 
 c01_0203:;
 
-	i8 v2066 = (i8)(intptr_t)(ws+1200);
-	i1 v2067 = *(i1*)(intptr_t)v2066;
-	i1 v2068 = (i1)+0;
-	if (v2067==v2068) goto c01_020c; else goto c01_020f;
+c01_0208:;
 
-c01_020f:;
-
-	i8 v2069 = (i8)(intptr_t)(ws+1200);
-	i1 v2070 = *(i1*)(intptr_t)v2069;
-	i1 v2071 = (i1)+10;
-	if (v2070==v2071) goto c01_020c; else goto c01_020e;
-
-c01_020e:;
-
-	i8 v2072 = (i8)(intptr_t)(ws+1200);
-	i1 v2073 = *(i1*)(intptr_t)v2072;
-	i1 v2074 = (i1)+26;
-	if (v2073==v2074) goto c01_020c; else goto c01_020d;
-
-c01_020c:;
-
-	goto c01_0204;
-
-c01_020d:;
-
-c01_0205:;
-
-	i8 v2075 = (i8)(intptr_t)(ws+1200);
-	i1 v2076 = *(i1*)(intptr_t)v2075;
-	i1 v2077 = (i1)+13;
-	if (v2076==v2077) goto c01_0214; else goto c01_0213;
-
-c01_0213:;
-
-	i8 v2078 = (i8)(intptr_t)(ws+1200);
-	i1 v2079 = *(i1*)(intptr_t)v2078;
-	i1 v2080 = (i1)+96;
-	if (v2079==v2080) goto c01_0218; else goto c01_0219;
-
-c01_0218:;
-
-	i8 v2081 = (i8)(intptr_t)(f77_GetC);
-
-	((void(*)(void))(intptr_t)v2081)();
-
-	i8 v2082 = (i8)(intptr_t)(ws+1200);
-	i1 v2083 = *(i1*)(intptr_t)v2082;
-
-	if (v2083 != (i1)(+96)) goto c01_021b;
-
-	i1 v2084 = (i1)+4;
-	*(i1*)(intptr_t)(ws+1304) = v2084;
-	i8 v2085 = (i8)(intptr_t)(f63_E_b8);
-
-	((void(*)(void))(intptr_t)v2085)();
-
-	i8 v2086 = (i8)(intptr_t)(f77_GetC);
-
-	((void(*)(void))(intptr_t)v2086)();
-
-	goto c01_021a;
-
-c01_021b:;
-
-	if (v2083 != (i1)(+94)) goto c01_021c;
-
-	i1 v2087 = (i1)+3;
-	*(i1*)(intptr_t)(ws+1304) = v2087;
-	i8 v2088 = (i8)(intptr_t)(f63_E_b8);
-
-	((void(*)(void))(intptr_t)v2088)();
-
-	i8 v2089 = (i8)(intptr_t)(f77_GetC);
-
-	((void(*)(void))(intptr_t)v2089)();
-
-	goto c01_021a;
-
-c01_021c:;
-
-	if (v2083 != (i1)(+36)) goto c01_021d;
-
-	i8 v2090 = (i8)(intptr_t)(f88_EmitWorkspaceRef);
-
-	((void(*)(void))(intptr_t)v2090)();
-
-	goto c01_021a;
-
-c01_021d:;
-
-	i8 v2091 = (i8)(intptr_t)(f81_ReadWord);
-
-	((void(*)(void))(intptr_t)v2091)();
-
-	i8 v2092 = (i8)(intptr_t)(ws+1204);
-	*(i8*)(intptr_t)(ws+1288) = v2092;
-	i8 v2093 = (i8)(intptr_t)(f75_GetSymbol);
-
-	((void(*)(void))(intptr_t)v2093)();
-
-	i8 v2094 = *(i8*)(intptr_t)(ws+1296);
-	i8 v2095 = (i8)(intptr_t)(ws+1240);
-	*(i8*)(intptr_t)v2095 = v2094;
-
-	i8 v2096 = (i8)(intptr_t)(ws+1240);
-	i8 v2097 = *(i8*)(intptr_t)v2096;
-	i8 v2098 = (i8)(intptr_t)(ws+1248);
-	*(i8*)(intptr_t)v2098 = v2097;
-
-	i1 v2099 = (i1)+1;
-	*(i1*)(intptr_t)(ws+1304) = v2099;
-	i8 v2100 = (i8)(intptr_t)(f63_E_b8);
-
-	((void(*)(void))(intptr_t)v2100)();
-
-	i8 v2101 = (i8)(intptr_t)(ws+1248);
-	i8 v2102 = *(i8*)(intptr_t)v2101;
-	i8 v2103 = (0U+v2102)+(i8)(+16);
-	i2 v2104 = *(i2*)(intptr_t)v2103;
-	*(i2*)(intptr_t)(ws+1296) = v2104;
-	i8 v2105 = (i8)(intptr_t)(f65_E_b16);
-
-	((void(*)(void))(intptr_t)v2105)();
-
-	i8 v2106 = (i8)(intptr_t)(ws+1160);
-	i8 v2107 = *(i8*)(intptr_t)v2106;
-	i8 v2108 = (0U+v2107)+(i8)(+16);
-	i2 v2109 = *(i2*)(intptr_t)v2108;
-	*(i2*)(intptr_t)(ws+1288) = v2109;
-	i8 v2110 = (i8)(intptr_t)(ws+1248);
-	i8 v2111 = *(i8*)(intptr_t)v2110;
-	i8 v2112 = (0U+v2111)+(i8)(+16);
-	i2 v2113 = *(i2*)(intptr_t)v2112;
-	*(i2*)(intptr_t)(ws+1290) = v2113;
-	i8 v2114 = (i8)(intptr_t)(f73_EmitterReferenceSubroutine);
-
-	((void(*)(void))(intptr_t)v2114)();
-
-c01_021a:;
-
-
-	goto c01_0215;
-
-c01_0219:;
-
-	i8 v2115 = (i8)(intptr_t)(ws+1200);
-	i1 v2116 = *(i1*)(intptr_t)v2115;
-	*(i1*)(intptr_t)(ws+1304) = v2116;
-	i8 v2117 = (i8)(intptr_t)(f63_E_b8);
-
-	((void(*)(void))(intptr_t)v2117)();
-
-	i8 v2118 = (i8)(intptr_t)(f77_GetC);
-
-	((void(*)(void))(intptr_t)v2118)();
-
-c01_0215:;
+	i8 v2077 = (i8)(intptr_t)(ws+1200);
+	i1 v2078 = *(i1*)(intptr_t)v2077;
+	i1 v2079 = (i1)+0;
+	if (v2078==v2079) goto c01_0211; else goto c01_0214;
 
 c01_0214:;
 
-c01_0210:;
+	i8 v2080 = (i8)(intptr_t)(ws+1200);
+	i1 v2081 = *(i1*)(intptr_t)v2080;
+	i1 v2082 = (i1)+10;
+	if (v2081==v2082) goto c01_0211; else goto c01_0213;
 
-	goto c01_0203;
+c01_0213:;
 
-c01_0204:;
+	i8 v2083 = (i8)(intptr_t)(ws+1200);
+	i1 v2084 = *(i1*)(intptr_t)v2083;
+	i1 v2085 = (i1)+26;
+	if (v2084==v2085) goto c01_0211; else goto c01_0212;
 
-	i1 v2119 = (i1)+10;
-	*(i1*)(intptr_t)(ws+1304) = v2119;
-	i8 v2120 = (i8)(intptr_t)(f63_E_b8);
+c01_0211:;
 
-	((void(*)(void))(intptr_t)v2120)();
+	goto c01_0209;
+
+c01_0212:;
+
+c01_020a:;
+
+	i8 v2086 = (i8)(intptr_t)(ws+1200);
+	i1 v2087 = *(i1*)(intptr_t)v2086;
+	i1 v2088 = (i1)+13;
+	if (v2087==v2088) goto c01_0219; else goto c01_0218;
+
+c01_0218:;
+
+	i8 v2089 = (i8)(intptr_t)(ws+1200);
+	i1 v2090 = *(i1*)(intptr_t)v2089;
+	i1 v2091 = (i1)+96;
+	if (v2090==v2091) goto c01_021d; else goto c01_021e;
+
+c01_021d:;
+
+	i8 v2092 = (i8)(intptr_t)(f77_GetC);
+
+	((void(*)(void))(intptr_t)v2092)();
+
+	i8 v2093 = (i8)(intptr_t)(ws+1200);
+	i1 v2094 = *(i1*)(intptr_t)v2093;
+
+	if (v2094 != (i1)(+96)) goto c01_0220;
+
+	i1 v2095 = (i1)+4;
+	*(i1*)(intptr_t)(ws+1304) = v2095;
+	i8 v2096 = (i8)(intptr_t)(f63_E_b8);
+
+	((void(*)(void))(intptr_t)v2096)();
+
+	i8 v2097 = (i8)(intptr_t)(f77_GetC);
+
+	((void(*)(void))(intptr_t)v2097)();
+
+	goto c01_021f;
+
+c01_0220:;
+
+	if (v2094 != (i1)(+94)) goto c01_0221;
+
+	i1 v2098 = (i1)+3;
+	*(i1*)(intptr_t)(ws+1304) = v2098;
+	i8 v2099 = (i8)(intptr_t)(f63_E_b8);
+
+	((void(*)(void))(intptr_t)v2099)();
+
+	i8 v2100 = (i8)(intptr_t)(f77_GetC);
+
+	((void(*)(void))(intptr_t)v2100)();
+
+	goto c01_021f;
+
+c01_0221:;
+
+	if (v2094 != (i1)(+36)) goto c01_0222;
+
+	i8 v2101 = (i8)(intptr_t)(f88_EmitWorkspaceRef);
+
+	((void(*)(void))(intptr_t)v2101)();
+
+	goto c01_021f;
+
+c01_0222:;
+
+	i8 v2102 = (i8)(intptr_t)(f81_ReadWord);
+
+	((void(*)(void))(intptr_t)v2102)();
+
+	i8 v2103 = (i8)(intptr_t)(ws+1204);
+	*(i8*)(intptr_t)(ws+1288) = v2103;
+	i8 v2104 = (i8)(intptr_t)(f75_GetSymbol);
+
+	((void(*)(void))(intptr_t)v2104)();
+
+	i8 v2105 = *(i8*)(intptr_t)(ws+1296);
+	i8 v2106 = (i8)(intptr_t)(ws+1240);
+	*(i8*)(intptr_t)v2106 = v2105;
+
+	i8 v2107 = (i8)(intptr_t)(ws+1240);
+	i8 v2108 = *(i8*)(intptr_t)v2107;
+	i8 v2109 = (i8)(intptr_t)(ws+1248);
+	*(i8*)(intptr_t)v2109 = v2108;
+
+	i1 v2110 = (i1)+1;
+	*(i1*)(intptr_t)(ws+1304) = v2110;
+	i8 v2111 = (i8)(intptr_t)(f63_E_b8);
+
+	((void(*)(void))(intptr_t)v2111)();
+
+	i8 v2112 = (i8)(intptr_t)(ws+1248);
+	i8 v2113 = *(i8*)(intptr_t)v2112;
+	i8 v2114 = (0U+v2113)+(i8)(+16);
+	i2 v2115 = *(i2*)(intptr_t)v2114;
+	*(i2*)(intptr_t)(ws+1296) = v2115;
+	i8 v2116 = (i8)(intptr_t)(f65_E_b16);
+
+	((void(*)(void))(intptr_t)v2116)();
+
+	i8 v2117 = (i8)(intptr_t)(ws+1160);
+	i8 v2118 = *(i8*)(intptr_t)v2117;
+	i8 v2119 = (0U+v2118)+(i8)(+16);
+	i2 v2120 = *(i2*)(intptr_t)v2119;
+	*(i2*)(intptr_t)(ws+1288) = v2120;
+	i8 v2121 = (i8)(intptr_t)(ws+1248);
+	i8 v2122 = *(i8*)(intptr_t)v2121;
+	i8 v2123 = (0U+v2122)+(i8)(+16);
+	i2 v2124 = *(i2*)(intptr_t)v2123;
+	*(i2*)(intptr_t)(ws+1290) = v2124;
+	i8 v2125 = (i8)(intptr_t)(f73_EmitterReferenceSubroutine);
+
+	((void(*)(void))(intptr_t)v2125)();
+
+c01_021f:;
+
+
+	goto c01_021a;
+
+c01_021e:;
+
+	i8 v2126 = (i8)(intptr_t)(ws+1200);
+	i1 v2127 = *(i1*)(intptr_t)v2126;
+	*(i1*)(intptr_t)(ws+1304) = v2127;
+	i8 v2128 = (i8)(intptr_t)(f63_E_b8);
+
+	((void(*)(void))(intptr_t)v2128)();
+
+	i8 v2129 = (i8)(intptr_t)(f77_GetC);
+
+	((void(*)(void))(intptr_t)v2129)();
+
+c01_021a:;
+
+c01_0219:;
+
+c01_0215:;
+
+	goto c01_0208;
+
+c01_0209:;
+
+	i1 v2130 = (i1)+10;
+	*(i1*)(intptr_t)(ws+1304) = v2130;
+	i8 v2131 = (i8)(intptr_t)(f63_E_b8);
+
+	((void(*)(void))(intptr_t)v2131)();
 
 }
 	void f77_GetC(void);
@@ -3937,19 +3992,17 @@ const i1 c01_s0014[] = { 0x62,0x61,0x64,0x20,0x63,0x6f,0x77,0x77,0x72,0x61,0x70,
 // ProcessFile workspace at ws+1200 length ws+36
 void f76_ProcessFile(void) {
 
-	i8 v1785 = (i8)(intptr_t)c01_s000f;
-	i8 v1786 = (i8)(intptr_t)(ws+1128);
-	*(i8*)(intptr_t)v1786 = v1785;
+	i8 v1796 = (i8)(intptr_t)c01_s000f;
+	i8 v1797 = (i8)(intptr_t)(ws+1128);
+	*(i8*)(intptr_t)v1797 = v1796;
 
-	i1 v1787 = (i1)+5;
-	i8 v1788 = (i8)(intptr_t)(ws+1138);
-	*(i1*)(intptr_t)v1788 = v1787;
+	i1 v1798 = (i1)+5;
+	i8 v1799 = (i8)(intptr_t)(ws+1138);
+	*(i1*)(intptr_t)v1799 = v1798;
 
-	i2 v1789 = (i2)+0;
-	i8 v1790 = (i8)(intptr_t)(ws+1202);
-	*(i2*)(intptr_t)v1790 = v1789;
-
-
+	i2 v1800 = (i2)+0;
+	i8 v1801 = (i8)(intptr_t)(ws+1202);
+	*(i2*)(intptr_t)v1801 = v1800;
 
 
 
@@ -3962,123 +4015,125 @@ void f76_ProcessFile(void) {
 
 
 
-	i8 v2121 = (i8)(intptr_t)(f77_GetC);
 
-	((void(*)(void))(intptr_t)v2121)();
 
-c01_021e:;
+	i8 v2132 = (i8)(intptr_t)(f77_GetC);
 
-	i8 v2122 = (i8)(intptr_t)(ws+1200);
-	i1 v2123 = *(i1*)(intptr_t)v2122;
-	i1 v2124 = (i1)+0;
-	if (v2123==v2124) goto c01_0225; else goto c01_0227;
+	((void(*)(void))(intptr_t)v2132)();
 
-c01_0227:;
+c01_0223:;
 
-	i8 v2125 = (i8)(intptr_t)(ws+1200);
-	i1 v2126 = *(i1*)(intptr_t)v2125;
-	i1 v2127 = (i1)+26;
-	if (v2126==v2127) goto c01_0225; else goto c01_0226;
-
-c01_0225:;
-
-	goto c01_021f;
-
-c01_0226:;
-
-c01_0220:;
-
-	i8 v2128 = (i8)(intptr_t)(ws+1200);
-	i1 v2129 = *(i1*)(intptr_t)v2128;
-
-	if (v2129 != (i1)(+38)) goto c01_0229;
-
-	i8 v2130 = (i8)(intptr_t)(f77_GetC);
-
-	((void(*)(void))(intptr_t)v2130)();
-
-	i8 v2131 = (i8)(intptr_t)(ws+1200);
-	i1 v2132 = *(i1*)(intptr_t)v2131;
-
-	if (v2132 != (i1)(+88)) goto c01_022b;
-
-	i1 v2133 = (i1)+1;
-	*(i1*)(intptr_t)(ws+1240) = v2133;
-	i8 v2134 = (i8)(intptr_t)(f86_DeclareSubroutine);
-
-	((void(*)(void))(intptr_t)v2134)();
-
-	goto c01_022a;
-
-c01_022b:;
-
-	if (v2132 != (i1)(+83)) goto c01_022c;
-
+	i8 v2133 = (i8)(intptr_t)(ws+1200);
+	i1 v2134 = *(i1*)(intptr_t)v2133;
 	i1 v2135 = (i1)+0;
-	*(i1*)(intptr_t)(ws+1240) = v2135;
-	i8 v2136 = (i8)(intptr_t)(f86_DeclareSubroutine);
-
-	((void(*)(void))(intptr_t)v2136)();
-
-	goto c01_022a;
+	if (v2134==v2135) goto c01_022a; else goto c01_022c;
 
 c01_022c:;
 
-	if (v2132 != (i1)(+87)) goto c01_022d;
-
-	i8 v2137 = (i8)(intptr_t)(f87_SetSubroutineWorkspace);
-
-	((void(*)(void))(intptr_t)v2137)();
-
-	goto c01_022a;
-
-c01_022d:;
-
-	i8 v2138 = (i8)(intptr_t)c01_s0014;
-	*(i8*)(intptr_t)(ws+1312) = v2138;
-	i8 v2139 = (i8)(intptr_t)(f62_FatalError);
-
-	((void(*)(void))(intptr_t)v2139)();
+	i8 v2136 = (i8)(intptr_t)(ws+1200);
+	i1 v2137 = *(i1*)(intptr_t)v2136;
+	i1 v2138 = (i1)+26;
+	if (v2137==v2138) goto c01_022a; else goto c01_022b;
 
 c01_022a:;
 
+	goto c01_0224;
 
-	i8 v2140 = (i8)(intptr_t)(f79_SkipToEndOfLine);
+c01_022b:;
 
-	((void(*)(void))(intptr_t)v2140)();
+c01_0225:;
 
-	goto c01_0228;
+	i8 v2139 = (i8)(intptr_t)(ws+1200);
+	i1 v2140 = *(i1*)(intptr_t)v2139;
 
-c01_0229:;
+	if (v2140 != (i1)(+38)) goto c01_022e;
 
-	if (v2129 != (i1)(+35)) goto c01_022e;
-
-	i8 v2141 = (i8)(intptr_t)(f79_SkipToEndOfLine);
+	i8 v2141 = (i8)(intptr_t)(f77_GetC);
 
 	((void(*)(void))(intptr_t)v2141)();
 
-	goto c01_0228;
+	i8 v2142 = (i8)(intptr_t)(ws+1200);
+	i1 v2143 = *(i1*)(intptr_t)v2142;
+
+	if (v2143 != (i1)(+88)) goto c01_0230;
+
+	i1 v2144 = (i1)+1;
+	*(i1*)(intptr_t)(ws+1240) = v2144;
+	i8 v2145 = (i8)(intptr_t)(f86_DeclareSubroutine);
+
+	((void(*)(void))(intptr_t)v2145)();
+
+	goto c01_022f;
+
+c01_0230:;
+
+	if (v2143 != (i1)(+83)) goto c01_0231;
+
+	i1 v2146 = (i1)+0;
+	*(i1*)(intptr_t)(ws+1240) = v2146;
+	i8 v2147 = (i8)(intptr_t)(f86_DeclareSubroutine);
+
+	((void(*)(void))(intptr_t)v2147)();
+
+	goto c01_022f;
+
+c01_0231:;
+
+	if (v2143 != (i1)(+87)) goto c01_0232;
+
+	i8 v2148 = (i8)(intptr_t)(f87_SetSubroutineWorkspace);
+
+	((void(*)(void))(intptr_t)v2148)();
+
+	goto c01_022f;
+
+c01_0232:;
+
+	i8 v2149 = (i8)(intptr_t)c01_s0014;
+	*(i8*)(intptr_t)(ws+1312) = v2149;
+	i8 v2150 = (i8)(intptr_t)(f62_FatalError);
+
+	((void(*)(void))(intptr_t)v2150)();
+
+c01_022f:;
+
+
+	i8 v2151 = (i8)(intptr_t)(f79_SkipToEndOfLine);
+
+	((void(*)(void))(intptr_t)v2151)();
+
+	goto c01_022d;
 
 c01_022e:;
 
-	i8 v2142 = (i8)(intptr_t)(f89_SourceLine);
+	if (v2140 != (i1)(+35)) goto c01_0233;
 
-	((void(*)(void))(intptr_t)v2142)();
+	i8 v2152 = (i8)(intptr_t)(f79_SkipToEndOfLine);
 
-c01_0228:;
+	((void(*)(void))(intptr_t)v2152)();
+
+	goto c01_022d;
+
+c01_0233:;
+
+	i8 v2153 = (i8)(intptr_t)(f89_SourceLine);
+
+	((void(*)(void))(intptr_t)v2153)();
+
+c01_022d:;
 
 
-	i8 v2143 = (i8)(intptr_t)(f77_GetC);
+	i8 v2154 = (i8)(intptr_t)(f77_GetC);
 
-	((void(*)(void))(intptr_t)v2143)();
+	((void(*)(void))(intptr_t)v2154)();
 
-	goto c01_021e;
+	goto c01_0223;
 
-c01_021f:;
+c01_0224:;
 
-	i8 v2144 = (i8)(intptr_t)(f85_CloseChunk);
+	i8 v2155 = (i8)(intptr_t)(f85_CloseChunk);
 
-	((void(*)(void))(intptr_t)v2144)();
+	((void(*)(void))(intptr_t)v2155)();
 
 }
 const i1 c01_s0015[] = { 0x72,0x65,0x66,0x65,0x72,0x65,0x6e,0x63,0x65,0x20,0x74,0x6f,0x20,0x75,0x6e,0x64,0x65,0x63,0x6c,0x61,0x72,0x65,0x64,0x20,0x73,0x79,0x6d,0x62,0x6f,0x6c,0x20,0x27,0 };
@@ -4092,88 +4147,88 @@ const i1 c01_s0017[] = { 0x66,0x61,0x69,0x6c,0x65,0x64,0 };
 // CheckSymbols workspace at ws+1200 length ws+16
 void f90_CheckSymbols(void) {
 
-	i1 v2145 = (i1)+1;
-	i8 v2146 = (i8)(intptr_t)(ws+1200);
-	*(i1*)(intptr_t)v2146 = v2145;
+	i1 v2156 = (i1)+1;
+	i8 v2157 = (i8)(intptr_t)(ws+1200);
+	*(i1*)(intptr_t)v2157 = v2156;
 
-	i8 v2147 = (i8)(intptr_t)(ws+1144);
-	i8 v2148 = *(i8*)(intptr_t)v2147;
-	i8 v2149 = (i8)(intptr_t)(ws+1208);
-	*(i8*)(intptr_t)v2149 = v2148;
-
-c01_022f:;
-
-	i8 v2150 = (i8)(intptr_t)(ws+1208);
-	i8 v2151 = *(i8*)(intptr_t)v2150;
-	i8 v2152 = (i8)+0;
-	if (v2151==v2152) goto c01_0234; else goto c01_0233;
-
-c01_0233:;
-
-	i8 v2153 = (i8)(intptr_t)(ws+1208);
-	i8 v2154 = *(i8*)(intptr_t)v2153;
-	i8 v2155 = (0U+v2154)+(i8)(+18);
-	i1 v2156 = *(i1*)(intptr_t)v2155;
-	i1 v2157 = (i1)+0;
-	if (v2156==v2157) goto c01_0238; else goto c01_0239;
-
-c01_0238:;
-
-	i8 v2158 = (i8)(intptr_t)c01_s0015;
-	*(i8*)(intptr_t)(ws+1392) = v2158;
-	i8 v2159 = (i8)(intptr_t)(f11_print);
-
-	((void(*)(void))(intptr_t)v2159)();
-
+	i8 v2158 = (i8)(intptr_t)(ws+1144);
+	i8 v2159 = *(i8*)(intptr_t)v2158;
 	i8 v2160 = (i8)(intptr_t)(ws+1208);
-	i8 v2161 = *(i8*)(intptr_t)v2160;
-	i8 v2162 = (0U+v2161)+(i8)(+8);
-	i8 v2163 = *(i8*)(intptr_t)v2162;
-	*(i8*)(intptr_t)(ws+1392) = v2163;
-	i8 v2164 = (i8)(intptr_t)(f11_print);
-
-	((void(*)(void))(intptr_t)v2164)();
-
-	i8 v2165 = (i8)(intptr_t)c01_s0016;
-	*(i8*)(intptr_t)(ws+1392) = v2165;
-	i8 v2166 = (i8)(intptr_t)(f11_print);
-
-	((void(*)(void))(intptr_t)v2166)();
-
-	i1 v2167 = (i1)+0;
-	i8 v2168 = (i8)(intptr_t)(ws+1200);
-	*(i1*)(intptr_t)v2168 = v2167;
-
-c01_0239:;
-
-c01_0235:;
-
-	i8 v2169 = (i8)(intptr_t)(ws+1208);
-	i8 v2170 = *(i8*)(intptr_t)v2169;
-	i8 v2171 = *(i8*)(intptr_t)v2170;
-	i8 v2172 = (i8)(intptr_t)(ws+1208);
-	*(i8*)(intptr_t)v2172 = v2171;
-
-	goto c01_022f;
+	*(i8*)(intptr_t)v2160 = v2159;
 
 c01_0234:;
 
-	i8 v2173 = (i8)(intptr_t)(ws+1200);
-	i1 v2174 = *(i1*)(intptr_t)v2173;
-	i1 v2175 = (i1)+0;
-	if (v2174==v2175) goto c01_023d; else goto c01_023e;
+	i8 v2161 = (i8)(intptr_t)(ws+1208);
+	i8 v2162 = *(i8*)(intptr_t)v2161;
+	i8 v2163 = (i8)+0;
+	if (v2162==v2163) goto c01_0239; else goto c01_0238;
+
+c01_0238:;
+
+	i8 v2164 = (i8)(intptr_t)(ws+1208);
+	i8 v2165 = *(i8*)(intptr_t)v2164;
+	i8 v2166 = (0U+v2165)+(i8)(+18);
+	i1 v2167 = *(i1*)(intptr_t)v2166;
+	i1 v2168 = (i1)+0;
+	if (v2167==v2168) goto c01_023d; else goto c01_023e;
 
 c01_023d:;
 
-	i8 v2176 = (i8)(intptr_t)c01_s0017;
-	*(i8*)(intptr_t)(ws+1312) = v2176;
-	i8 v2177 = (i8)(intptr_t)(f62_FatalError);
+	i8 v2169 = (i8)(intptr_t)c01_s0015;
+	*(i8*)(intptr_t)(ws+1392) = v2169;
+	i8 v2170 = (i8)(intptr_t)(f11_print);
+
+	((void(*)(void))(intptr_t)v2170)();
+
+	i8 v2171 = (i8)(intptr_t)(ws+1208);
+	i8 v2172 = *(i8*)(intptr_t)v2171;
+	i8 v2173 = (0U+v2172)+(i8)(+8);
+	i8 v2174 = *(i8*)(intptr_t)v2173;
+	*(i8*)(intptr_t)(ws+1392) = v2174;
+	i8 v2175 = (i8)(intptr_t)(f11_print);
+
+	((void(*)(void))(intptr_t)v2175)();
+
+	i8 v2176 = (i8)(intptr_t)c01_s0016;
+	*(i8*)(intptr_t)(ws+1392) = v2176;
+	i8 v2177 = (i8)(intptr_t)(f11_print);
 
 	((void(*)(void))(intptr_t)v2177)();
+
+	i1 v2178 = (i1)+0;
+	i8 v2179 = (i8)(intptr_t)(ws+1200);
+	*(i1*)(intptr_t)v2179 = v2178;
 
 c01_023e:;
 
 c01_023a:;
+
+	i8 v2180 = (i8)(intptr_t)(ws+1208);
+	i8 v2181 = *(i8*)(intptr_t)v2180;
+	i8 v2182 = *(i8*)(intptr_t)v2181;
+	i8 v2183 = (i8)(intptr_t)(ws+1208);
+	*(i8*)(intptr_t)v2183 = v2182;
+
+	goto c01_0234;
+
+c01_0239:;
+
+	i8 v2184 = (i8)(intptr_t)(ws+1200);
+	i1 v2185 = *(i1*)(intptr_t)v2184;
+	i1 v2186 = (i1)+0;
+	if (v2185==v2186) goto c01_0242; else goto c01_0243;
+
+c01_0242:;
+
+	i8 v2187 = (i8)(intptr_t)c01_s0017;
+	*(i8*)(intptr_t)(ws+1312) = v2187;
+	i8 v2188 = (i8)(intptr_t)(f62_FatalError);
+
+	((void(*)(void))(intptr_t)v2188)();
+
+c01_0243:;
+
+c01_023f:;
 
 }
 	void f23_ArgvInit(void);
@@ -4282,44 +4337,43 @@ void f2___main(void) {
 
 
 
-	i8 v1432 = (i8)+0;
-	i8 v1433 = (i8)(intptr_t)(ws+32);
-	*(i8*)(intptr_t)v1433 = v1432;
+	i8 v1443 = (i8)+0;
+	i8 v1444 = (i8)(intptr_t)(ws+32);
+	*(i8*)(intptr_t)v1444 = v1443;
 
-	i8 v1434 = (i8)+0;
-	i8 v1435 = (i8)(intptr_t)(ws+40);
-	*(i8*)(intptr_t)v1435 = v1434;
+	i8 v1445 = (i8)+0;
+	i8 v1446 = (i8)(intptr_t)(ws+40);
+	*(i8*)(intptr_t)v1446 = v1445;
 
-	i8 v1436 = (i8)(intptr_t)c01_s0009;
-	*(i8*)(intptr_t)(ws+1392) = v1436;
-	i8 v1437 = (i8)(intptr_t)(f11_print);
-
-	((void(*)(void))(intptr_t)v1437)();
-
-	i8 v1438 = (i8)(intptr_t)(f38_GetFreeMemory);
-
-	((void(*)(void))(intptr_t)v1438)();
-
-	i8 v1439 = *(i8*)(intptr_t)(ws+1200);
-	i8 v1440 = (i8)(intptr_t)(ws+576);
-	*(i8*)(intptr_t)v1440 = v1439;
-
-	i8 v1441 = (i8)(intptr_t)(ws+576);
-	i8 v1442 = *(i8*)(intptr_t)v1441;
-	i1 v1443 = (i1)+10;
-	i8 v1444 = ((i8)v1442)>>v1443;
-	i2 v1445 = v1444;
-	*(i2*)(intptr_t)(ws+1200) = v1445;
-	i8 v1446 = (i8)(intptr_t)(f16_print_i16);
-
-	((void(*)(void))(intptr_t)v1446)();
-
-	i8 v1447 = (i8)(intptr_t)c01_s000a;
+	i8 v1447 = (i8)(intptr_t)c01_s0009;
 	*(i8*)(intptr_t)(ws+1392) = v1447;
 	i8 v1448 = (i8)(intptr_t)(f11_print);
 
 	((void(*)(void))(intptr_t)v1448)();
 
+	i8 v1449 = (i8)(intptr_t)(f38_GetFreeMemory);
+
+	((void(*)(void))(intptr_t)v1449)();
+
+	i8 v1450 = *(i8*)(intptr_t)(ws+1200);
+	i8 v1451 = (i8)(intptr_t)(ws+576);
+	*(i8*)(intptr_t)v1451 = v1450;
+
+	i8 v1452 = (i8)(intptr_t)(ws+576);
+	i8 v1453 = *(i8*)(intptr_t)v1452;
+	i1 v1454 = (i1)+10;
+	i8 v1455 = ((i8)v1453)>>v1454;
+	i2 v1456 = v1455;
+	*(i2*)(intptr_t)(ws+1200) = v1456;
+	i8 v1457 = (i8)(intptr_t)(f16_print_i16);
+
+	((void(*)(void))(intptr_t)v1457)();
+
+	i8 v1458 = (i8)(intptr_t)c01_s000a;
+	*(i8*)(intptr_t)(ws+1392) = v1458;
+	i8 v1459 = (i8)(intptr_t)(f11_print);
+
+	((void(*)(void))(intptr_t)v1459)();
 
 
 
@@ -4334,136 +4388,137 @@ void f2___main(void) {
 
 
 
-	i8 v1724 = (i8)(intptr_t)(ws+1120);
-	i8 v1725 = (i8)(intptr_t)(ws+1144);
-	*(i8*)(intptr_t)v1725 = v1724;
 
-	i2 v1726 = (i2)+1;
-	i8 v1727 = (i8)(intptr_t)(ws+1152);
-	*(i2*)(intptr_t)v1727 = v1726;
+	i8 v1735 = (i8)(intptr_t)(ws+1120);
+	i8 v1736 = (i8)(intptr_t)(ws+1144);
+	*(i8*)(intptr_t)v1736 = v1735;
 
-	i8 v1728 = (i8)+0;
-	i8 v1729 = (i8)(intptr_t)(ws+1160);
-	*(i8*)(intptr_t)v1729 = v1728;
+	i2 v1737 = (i2)+1;
+	i8 v1738 = (i8)(intptr_t)(ws+1152);
+	*(i2*)(intptr_t)v1738 = v1737;
+
+	i8 v1739 = (i8)+0;
+	i8 v1740 = (i8)(intptr_t)(ws+1160);
+	*(i8*)(intptr_t)v1740 = v1739;
 
 
 
 
-	i8 v2178 = (i8)(intptr_t)(f23_ArgvInit);
+	i8 v2189 = (i8)(intptr_t)(f23_ArgvInit);
 
-	((void(*)(void))(intptr_t)v2178)();
+	((void(*)(void))(intptr_t)v2189)();
 
-	i8 v2179 = (i8)(intptr_t)(f24_ArgvNext);
+	i8 v2190 = (i8)(intptr_t)(f24_ArgvNext);
 
-	((void(*)(void))(intptr_t)v2179)();
+	((void(*)(void))(intptr_t)v2190)();
 
-	i8 v2180 = *(i8*)(intptr_t)(ws+1200);
-	i8 v2181 = (i8)(intptr_t)(ws+1168);
-	*(i8*)(intptr_t)v2181 = v2180;
+	i8 v2191 = *(i8*)(intptr_t)(ws+1200);
+	i8 v2192 = (i8)(intptr_t)(ws+1168);
+	*(i8*)(intptr_t)v2192 = v2191;
 
-	i8 v2182 = (i8)(intptr_t)(ws+1168);
-	i8 v2183 = *(i8*)(intptr_t)v2182;
-	i8 v2184 = (i8)(intptr_t)(ws+32);
-	*(i8*)(intptr_t)v2184 = v2183;
+	i8 v2193 = (i8)(intptr_t)(ws+1168);
+	i8 v2194 = *(i8*)(intptr_t)v2193;
+	i8 v2195 = (i8)(intptr_t)(ws+32);
+	*(i8*)(intptr_t)v2195 = v2194;
 
-	i8 v2185 = (i8)(intptr_t)(f24_ArgvNext);
+	i8 v2196 = (i8)(intptr_t)(f24_ArgvNext);
 
-	((void(*)(void))(intptr_t)v2185)();
+	((void(*)(void))(intptr_t)v2196)();
 
-	i8 v2186 = *(i8*)(intptr_t)(ws+1200);
-	i8 v2187 = (i8)(intptr_t)(ws+1176);
-	*(i8*)(intptr_t)v2187 = v2186;
+	i8 v2197 = *(i8*)(intptr_t)(ws+1200);
+	i8 v2198 = (i8)(intptr_t)(ws+1176);
+	*(i8*)(intptr_t)v2198 = v2197;
 
-	i8 v2188 = (i8)(intptr_t)(ws+1176);
-	i8 v2189 = *(i8*)(intptr_t)v2188;
-	i8 v2190 = (i8)(intptr_t)(ws+40);
-	*(i8*)(intptr_t)v2190 = v2189;
+	i8 v2199 = (i8)(intptr_t)(ws+1176);
+	i8 v2200 = *(i8*)(intptr_t)v2199;
+	i8 v2201 = (i8)(intptr_t)(ws+40);
+	*(i8*)(intptr_t)v2201 = v2200;
 
-	i8 v2191 = (i8)(intptr_t)(f24_ArgvNext);
+	i8 v2202 = (i8)(intptr_t)(f24_ArgvNext);
 
-	((void(*)(void))(intptr_t)v2191)();
+	((void(*)(void))(intptr_t)v2202)();
 
-	i8 v2192 = *(i8*)(intptr_t)(ws+1200);
-	i8 v2193 = (i8)(intptr_t)(ws+1184);
-	*(i8*)(intptr_t)v2193 = v2192;
+	i8 v2203 = *(i8*)(intptr_t)(ws+1200);
+	i8 v2204 = (i8)(intptr_t)(ws+1184);
+	*(i8*)(intptr_t)v2204 = v2203;
 
-	i8 v2194 = (i8)(intptr_t)(ws+32);
-	i8 v2195 = *(i8*)(intptr_t)v2194;
-	i8 v2196 = (i8)+0;
-	if (v2195==v2196) goto c01_0246; else goto c01_0249;
-
-c01_0249:;
-
-	i8 v2197 = (i8)(intptr_t)(ws+40);
-	i8 v2198 = *(i8*)(intptr_t)v2197;
-	i8 v2199 = (i8)+0;
-	if (v2198==v2199) goto c01_0246; else goto c01_0248;
-
-c01_0248:;
-
-	i8 v2200 = (i8)(intptr_t)(ws+1184);
-	i8 v2201 = *(i8*)(intptr_t)v2200;
-	i8 v2202 = (i8)+0;
-	if (v2201==v2202) goto c01_0247; else goto c01_0246;
-
-c01_0246:;
-
-	i8 v2203 = (i8)(intptr_t)(f61_SyntaxError);
-
-	((void(*)(void))(intptr_t)v2203)();
-
-c01_0247:;
-
-c01_023f:;
-
-	i8 v2204 = (i8)(intptr_t)(ws+48);
-	*(i8*)(intptr_t)(ws+1200) = v2204;
 	i8 v2205 = (i8)(intptr_t)(ws+32);
 	i8 v2206 = *(i8*)(intptr_t)v2205;
-	*(i8*)(intptr_t)(ws+1208) = v2206;
-	i8 v2207 = (i8)(intptr_t)(f53_FCBOpenIn);
-
-	((void(*)(void))(intptr_t)v2207)();
-
-	i1 v2208 = *(i1*)(intptr_t)(ws+1216);
-	i8 v2209 = (i8)(intptr_t)(ws+1192);
-	*(i1*)(intptr_t)v2209 = v2208;
-
-	i8 v2210 = (i8)(intptr_t)(ws+1192);
-	i1 v2211 = *(i1*)(intptr_t)v2210;
-	i1 v2212 = (i1)+0;
-	if (v2211==v2212) goto c01_024e; else goto c01_024d;
-
-c01_024d:;
-
-	i8 v2213 = (i8)(intptr_t)c01_s0018;
-	*(i8*)(intptr_t)(ws+1312) = v2213;
-	i8 v2214 = (i8)(intptr_t)(f62_FatalError);
-
-	((void(*)(void))(intptr_t)v2214)();
+	i8 v2207 = (i8)+0;
+	if (v2206==v2207) goto c01_024b; else goto c01_024e;
 
 c01_024e:;
 
-c01_024a:;
+	i8 v2208 = (i8)(intptr_t)(ws+40);
+	i8 v2209 = *(i8*)(intptr_t)v2208;
+	i8 v2210 = (i8)+0;
+	if (v2209==v2210) goto c01_024b; else goto c01_024d;
 
-	i8 v2215 = (i8)(intptr_t)(ws+40);
-	i8 v2216 = *(i8*)(intptr_t)v2215;
-	*(i8*)(intptr_t)(ws+1200) = v2216;
-	i8 v2217 = (i8)(intptr_t)(f69_EmitterOpenfile);
+c01_024d:;
 
-	((void(*)(void))(intptr_t)v2217)();
+	i8 v2211 = (i8)(intptr_t)(ws+1184);
+	i8 v2212 = *(i8*)(intptr_t)v2211;
+	i8 v2213 = (i8)+0;
+	if (v2212==v2213) goto c01_024c; else goto c01_024b;
 
-	i8 v2218 = (i8)(intptr_t)(f76_ProcessFile);
+c01_024b:;
+
+	i8 v2214 = (i8)(intptr_t)(f61_SyntaxError);
+
+	((void(*)(void))(intptr_t)v2214)();
+
+c01_024c:;
+
+c01_0244:;
+
+	i8 v2215 = (i8)(intptr_t)(ws+48);
+	*(i8*)(intptr_t)(ws+1200) = v2215;
+	i8 v2216 = (i8)(intptr_t)(ws+32);
+	i8 v2217 = *(i8*)(intptr_t)v2216;
+	*(i8*)(intptr_t)(ws+1208) = v2217;
+	i8 v2218 = (i8)(intptr_t)(f53_FCBOpenIn);
 
 	((void(*)(void))(intptr_t)v2218)();
 
-	i8 v2219 = (i8)(intptr_t)(f90_CheckSymbols);
+	i1 v2219 = *(i1*)(intptr_t)(ws+1216);
+	i8 v2220 = (i8)(intptr_t)(ws+1192);
+	*(i1*)(intptr_t)v2220 = v2219;
 
-	((void(*)(void))(intptr_t)v2219)();
+	i8 v2221 = (i8)(intptr_t)(ws+1192);
+	i1 v2222 = *(i1*)(intptr_t)v2221;
+	i1 v2223 = (i1)+0;
+	if (v2222==v2223) goto c01_0253; else goto c01_0252;
 
-	i8 v2220 = (i8)(intptr_t)(f70_EmitterClosefile);
+c01_0252:;
 
-	((void(*)(void))(intptr_t)v2220)();
+	i8 v2224 = (i8)(intptr_t)c01_s0018;
+	*(i8*)(intptr_t)(ws+1312) = v2224;
+	i8 v2225 = (i8)(intptr_t)(f62_FatalError);
+
+	((void(*)(void))(intptr_t)v2225)();
+
+c01_0253:;
+
+c01_024f:;
+
+	i8 v2226 = (i8)(intptr_t)(ws+40);
+	i8 v2227 = *(i8*)(intptr_t)v2226;
+	*(i8*)(intptr_t)(ws+1200) = v2227;
+	i8 v2228 = (i8)(intptr_t)(f69_EmitterOpenfile);
+
+	((void(*)(void))(intptr_t)v2228)();
+
+	i8 v2229 = (i8)(intptr_t)(f76_ProcessFile);
+
+	((void(*)(void))(intptr_t)v2229)();
+
+	i8 v2230 = (i8)(intptr_t)(f90_CheckSymbols);
+
+	((void(*)(void))(intptr_t)v2230)();
+
+	i8 v2231 = (i8)(intptr_t)(f70_EmitterClosefile);
+
+	((void(*)(void))(intptr_t)v2231)();
 
 }
 void cmain(void) {
