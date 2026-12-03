@@ -19,6 +19,7 @@ on:
       - 'scripts/build-brickwright.py'
       - 'scripts/verify-brickwright-artifacts.py'
       - 'scripts/compile.py'
+      - 'scripts/provider_identity.py'
       - 'scripts/compile-wasm.py'
   pull_request:
     paths:
@@ -37,6 +38,7 @@ on:
       - 'scripts/build-brickwright.py'
       - 'scripts/verify-brickwright-artifacts.py'
       - 'scripts/compile.py'
+      - 'scripts/provider_identity.py'
       - 'scripts/compile-wasm.py'
   workflow_dispatch:
 

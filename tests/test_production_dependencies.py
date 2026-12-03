@@ -136,6 +136,7 @@ class ProductionDependencyCoverageTests(unittest.TestCase):
 
     def test_real_provider_source_changes_invalidate_inventory(self):
         sources = ("scripts/build-native.py", "scripts/compile.py", "scripts/host-cc.py",
+                   "scripts/provider_identity.py",
                    "tools/newgen/build.py", "build/gpp.py")
         changes = (
             ("scripts/build-native.py", '"AR": "llvm-ar"', '"AR": "ar"'),

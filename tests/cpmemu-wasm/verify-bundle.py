@@ -13,6 +13,7 @@ PAYLOADS = {"cpmemu.mjs", "cpmemu.wasm", "cpm-host.mjs", "COPYING", "COPYING.z80
             "COPYING.emscripten", "COPYING.musl", "COPYING.compiler-rt", "sources.tar.gz"}
 RUNTIME_LICENSES = {"COPYING.emscripten", "COPYING.musl", "COPYING.compiler-rt"}
 REQUIRED_SOURCES = {"COPYING", "scripts/build-cpmemu-wasm.py", "scripts/compile.py",
+                    "scripts/provider_identity.py",
                     "tools/cpmemu/wasm-main.c", "tools/cpmemu/wasm-library.js",
                     "tools/cpmemu/cpm-host.mjs", "tools/cpmemu/biosbdos.c",
                     "tools/cpmemu/biosbdos.z80", "tools/cpmemu/fileio.c", "tools/cpmemu/globals.h",

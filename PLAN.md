@@ -1,5 +1,32 @@
 # Cowgol development plan
 
+## Native provider cache continuation — 3 December 2026
+
+The [starting reconciliation](reports/native-provider-cache-20261203/remote-start.json)
+accounts for 129 public remote heads. PR #51 and PR #52 integrated concurrently
+at `400f4295` and `a115c60b`; both merges preserve their respective candidate
+trees exactly, as checked in the [source equality receipt](reports/native-provider-cache-20261203/integration-source-equality.json).
+Their original hosted gates passed 40 and 15 actual jobs; 14 skipped jobs for
+each PR remain explicit exclusions. The audit verified all 65 original
+artifact archives. Those results belong to the earlier producers.
+
+The separate `work/native-provider-cache-20261203` follow-up fixes two further
+reproduced stale-success paths: cached bootstrap programs ignored changes to
+explicit compiler executables/wrappers, and native DOS builds ignored changes
+to the selected NASM provider. Both now bind their actual provider contents;
+DOS availability and execution use the same literal executable path. Core,
+CP/M and unrelated raw compiler stages retain no NASM dependency. Source-copy
+consumers, reference package source contracts and affected CI filters include
+the new shared helper.
+
+Implementation checkpoints `d5f2d787` and `6174be82` are saved remotely. Real
+focused bootstrap and DOS replacement/preservation/recovery regressions pass
+on their recorded component trees. The [continuation report](reports/native-provider-cache-20261203/README.md)
+keeps those identities separate from the pending combined-tree and hosted
+acceptance. Complete those gates before integration. Installed host-tool
+runtime closure, other hosts, SDK attribution and broader package disposition
+remain open; package-wide policy satisfaction remains false.
+
 ## Native build boundary continuation — 2 December 2026
 
 The [128-branch reconciliation](reports/native-build-boundaries-20261202/remote-start.json)

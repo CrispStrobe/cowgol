@@ -60,6 +60,20 @@ even when the path, size and timestamp stay unchanged. Optional C++ providers
 are recorded without executing them or requiring them for a C-only goal.
 This does not inventory arbitrary files or libraries loaded inside a wrapper.
 
+The cached C bootstrap used by `scripts/compile.py` and the target drivers
+uses the same executable/file-argument identities. `HOSTCC` or
+`--bootstrap-cc` selects that provider; `CC`/`--cc` still selects the final
+application compiler independently. Changed or missing bootstrap providers
+invalidate the cached success. A failing replacement preserves prior bootstrap
+programs and their successful stamps; an unchanged provider keeps the cache.
+
+Direct owned DOS image builds also bind the selected `NASM` executable and
+its contents. `NASM` is one literal executable path, including spaces, rather
+than a shell command. The normal aggregate, selected DOS goals and raw DOS
+image goals honor that same selection. Core, CP/M and unrelated raw compiler
+stages do not acquire a NASM requirement. The optional DJLINK reference
+fixtures retain their existing assembler invocation contract.
+
 ## Explicit compatibility and reference routes
 
 GNU Make and the retained external tools remain available when selected:

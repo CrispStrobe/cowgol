@@ -152,6 +152,7 @@ def prepare_bios(work, args, source_root=ROOT):
 
 def source_files(assembler="cowasmz80"):
     paths = {ROOT / "COPYING", ROOT / "scripts/compile.py",
+             ROOT / "scripts/provider_identity.py",
              ROOT / "scripts/assemble-8080.py", Path(__file__).resolve()}
     directories = ["tools/cpmemu", "third_party/z80ex"]
     if assembler == "zmac":
