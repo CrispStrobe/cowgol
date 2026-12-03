@@ -110,13 +110,24 @@ qualification includes its own i386 preservation gate.
 ## Remaining gates and limits
 
 The [final code review](final-review.md) records no outstanding concrete defect
-on exact candidate `df6ae4a6`. The [dated hosted snapshot](hosted-df6ae4a6-pending.json)
-records 12 created actual jobs still queued and seven dependent jobs not yet
-created, out of 19 required gates. That snapshot belongs to the superseded
-head; the reconciled `1c65ff54` candidate has fresh hosted runs. Actual
-current-head completion and the
-prospective merge tree remain required before integration. Skipped/queued
-jobs are not passed gates.
+on exact candidate `df6ae4a6`. The [earlier hosted snapshot](hosted-df6ae4a6-pending.json)
+belongs to that superseded head. The [current-head snapshot](hosted-1c65ff54-pending.json),
+observed at 06:22 UTC on 3 December 2026, records 12 created actual jobs still
+queued and seven dependent jobs not yet created, out of 19 required gates
+for reconciled candidate `1c65ff54`. None has failed or passed at that
+observation. Superseded ARM runs were cancelled; optional skipped runs are
+explicit exclusions. The remaining block is hosted execution, not a local
+test failure.
+
+Resume acceptance against this exact current head: require all 19 actual
+jobs to succeed, retain their source-bound logs/artifacts, recheck current
+reviews and main/master, and confirm the prospective merge tree before
+integrating PR #57. The last prospective tree against main `967d2cd4` equals
+candidate tree `4f94a2ed` exactly. After implementation integration, retarget
+evidence PR #58 from the temporary implementation branch to main, then
+require its own actual routine gates. Do not merge the evidence PR into its
+temporary base. Skipped, queued, cancelled and absent jobs are not passed
+gates; no background completion or future merge is recorded as accomplished.
 Full L05-TH browser/worker packaging, other host environments, D03
 source/notice attribution and installed host-tool runtime closure remain open.
 Package-wide policy satisfaction remains false. Physical-device or actual
