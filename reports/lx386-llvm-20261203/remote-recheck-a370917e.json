@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-03T05:17:38.321899+00:00",
+  "initialHeadCount": 131,
+  "currentHeadCount": 133,
+  "changedOrAdded": [
+    {
+      "branch": "work/lx386-evidence-20261203",
+      "old": null,
+      "new": "eb00e6435d0eaacac1bd7917ccb8cc4b2b943852"
+    },
+    {
+      "branch": "work/lx386-llvm-20261203",
+      "old": null,
+      "new": "a370917e1a4fa39c5b2e2c83f6d4f7161a9b6227"
+    }
+  ],
+  "removed": [],
+  "main": "939b90d340ecc2e3f29662457124f70c87f45a6e",
+  "master": "939b90d340ecc2e3f29662457124f70c87f45a6e",
+  "unexpectedChanges": [],
+  "openPullRequests": [
+    55,
+    56
+  ],
+  "scope": "Read-only reconciliation while current-head gates finish; fresh merge-time refs are still required."
+}

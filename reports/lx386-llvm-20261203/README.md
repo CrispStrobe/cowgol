@@ -8,7 +8,8 @@ The repaired candidate is `a370917e1a4fa39c5b2e2c83f6d4f7161a9b6227`, tree
 locally with 53 focused methods and both isolated integration methods. Its
 clean selected-only build now executes all four maintained consumer methods
 before fixture compilation, with no full-build compiler exports present.
-Fresh hosted acceptance and integration remain pending at this checkpoint.
+The current Linux i386 and full compatibility hosted jobs also pass. Broader hosted
+acceptance and integration remain pending at this checkpoint.
 
 Initial candidate `702efd87` has two preserved hosted failures: division-test
 compiler discovery in a clean selected build, and stale Amiga component hashes
@@ -38,6 +39,9 @@ and reconciliation. Initial implementation `702efd87` is followed by repair
 normal merge `42432429` retains the repair as a parent of the evidence branch.
 GitHub objects
 were compared with the locally prepared Git tree before each ref update.
+The [later remote recheck](remote-recheck-a370917e.json) accounts for 133
+heads: only these two work branches were added; no pre-existing branch moved
+or disappeared, and no unrelated PR appeared while qualification ran.
 
 ## Implementation and independent review
 
@@ -84,15 +88,15 @@ The [Amiga component-record review](amiga-manifest-repair-review.json)
 refreshes exactly two digest fields.
 All seven inputs match their source bytes. The Amiga rule and shared helper,
 non-i386 target declarations and Amiga/MiNT selection expressions remain
-unchanged. Full Amiga execution still requires the new hosted compatibility
-gate; this source review alone does not establish that result.
+unchanged. The later hosted compatibility gate below supplies the actual
+Amiga execution result; this source review alone does not establish it.
 
 | Gate on clean a370917e | Observed result |
 | --- | --- |
 | Focused controls | 53 methods pass: 18 image/publication, 24 inventory, two console, two division and seven execution-harness methods; no skips |
 | Isolated integration | Two methods pass in 134.701 seconds; 202 recorded commands, 199 successful commands and three required failures |
 | Clean selected consumers | Two console and two division methods pass before fixtures, without canonical or `.exe` compiler exports |
-| Compiler behavior | Six examples, 46 LLVM fixture executions and 46 independently built GNU reference executions retain the unchanged expected outputs/statuses |
+| Compiler behavior | Six examples build and pass ELF validation; all 46 LLVM fixture executions and 46 independently built GNU reference executions match the unchanged expected outputs/statuses |
 | Failure and recovery | Missing runtime input and both same-size/preserved-mtime provider replacements preserve all 52 prior images, then recover |
 | Source and tool identity | All 695 copied files in each of two cohorts match exact frozen Git blobs; no forbidden GNU witness runs; copied source and installed provider bytes remain unchanged |
 
@@ -109,6 +113,11 @@ Consumer tests clean their temporary program
 images; their full logs, frozen source and retained compiler-stage identities
 remain available. The broader arithmetic replay below remains historical
 `702efd87` evidence and is not claimed as a new replay.
+
+The [independent report review](local-report-scope-review.json) verified the
+local counts, archive contents, links, source scope and historical retention.
+Its example-wording finding is corrected here: the examples are built and
+ELF-validated; output/status oracles apply to the executed fixture cohorts.
 
 ## Initial local qualification at 702efd87
 
@@ -217,6 +226,39 @@ two hashes requires review of unchanged Amiga-specific behavior followed by
 a fresh hosted gate; a record repair alone does not qualify execution.
 
 ## Hosted and integration gates
+
+The [current Linux i386 job](https://github.com/CrispStrobe/cowgol/actions/runs/47040011488/job/144025689800)
+passes in full at synthetic checkout `e9a186c6`, whose tree equals frozen
+candidate `a370917e` exactly. The [hosted receipt](hosted-i386-a370917e.json)
+binds the [unchanged GitHub archive](hosted-i386-a370917e.zip),
+[member manifest](hosted-i386-a370917e.zip.members.json),
+[complete decoded job log](hosted-i386-a370917e.log),
+[independent audit](hosted-i386-a370917e-audit.json), and
+[GitHub job/artifact metadata](hosted-i386-a370917e-github.json).
+The 930,782-byte archive matches GitHub's SHA-256 digest; all 785 members pass
+CRC and exact member hashing. The audit checks both 695-file inventories
+against frozen Git blobs, all 202 command-log pairs, 52 validated images,
+all 46 fixture/reference comparisons and the four clean consumer methods.
+The complete job also passes its focused image/inventory controls and final
+standalone console/division commands. This is the new i386 gate's result;
+the other required workflows retain their own acceptance state.
+
+The [current full compatibility job](https://github.com/CrispStrobe/cowgol/actions/runs/47040011447/job/144025689366)
+also passes at checkout `e9a186c6`, including the formerly failing Amiga
+gate. Its [receipt](hosted-ccpp-a370917e.json) binds the
+[unchanged Amiga artifact](hosted-amiga-a370917e.zip),
+[member manifest](hosted-amiga-a370917e.zip.members.json),
+[full decoded log archive](hosted-ccpp-a370917e-logs.zip),
+[GitHub metadata](hosted-ccpp-a370917e-github.json), and
+[independent Amiga audit](hosted-amiga-a370917e-audit.json).
+The 608,963-byte artifact matches GitHub's SHA-256 digest; all 1,169 entries
+pass CRC and member hashing. The audit verifies 932 source inputs, eight
+declared symlinks against frozen Git targets, all seven manifest pins, and
+141 recorded command outcomes including the intended missing-layout failure.
+All 46 isolated fixture execution lines, unchanged source-bound oracles and
+archived outputs are checked; all 46 owned/legacy image pairs are byte-equal.
+Other compatibility artifacts are listed in GitHub metadata without a claim
+that their contents were independently downloaded and audited here.
 
 PR #55's current-head workflows are authoritative. The required applicable
 gates are the new Linux i386 workflow, direct-native build, core/selected

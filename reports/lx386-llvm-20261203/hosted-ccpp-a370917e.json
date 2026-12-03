@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "candidate": "a370917e1a4fa39c5b2e2c83f6d4f7161a9b6227",
+  "checkout": "e9a186c6a79d4840e14e1688384fb48eac3caa6f",
+  "tree": "c824d0deb6200af819605fc610e83bfbb907bab1",
+  "runUrl": "https://github.com/CrispStrobe/cowgol/actions/runs/47040011447",
+  "jobId": 144025689366,
+  "jobConclusion": "success",
+  "artifactId": 15688273393,
+  "archive": {
+    "file": "hosted-amiga-a370917e.zip",
+    "size": 608963,
+    "sha256": "fd9f67abd52602b23fb943e96a279fdc03538e63aa419acb126f3c3f02b1c6dc",
+    "members": 1169,
+    "memberManifest": "hosted-amiga-a370917e.zip.members.json",
+    "memberManifestSha256": "8999db12ca736a416db5840cca3bde61f2d34ef6ca7b848b25a605fbc440b34e"
+  },
+  "logs": {
+    "file": "hosted-ccpp-a370917e-logs.zip",
+    "size": 145020,
+    "sha256": "4d26e0cad28295e0232e4c2de8f51e27405423000bf14585f23cf51da846e37a",
+    "members": 1,
+    "memberManifest": "hosted-ccpp-a370917e-logs.zip.members.json",
+    "memberManifestSha256": "4bcb54d975446e140903f82e061a083c1ec525ec7fbaebc694b12b2de29aa619"
+  },
+  "audit": "hosted-amiga-a370917e-audit.json",
+  "scope": "Full compatibility job passes. Deep artifact audit covers the affected Amiga qualification only; other artifacts are listed by GitHub metadata without a claimed download/content audit."
+}
