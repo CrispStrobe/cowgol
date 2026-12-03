@@ -1,0 +1,26 @@
+{
+  "driverSha256": "00c55a286e18832a6388d70fad16c3925f50e34658ca95275abe1b815300756d",
+  "command": [
+    "python3",
+    "/workspace/scratch/d0c7279add5e/cowgol/scripts/host-cc.py",
+    "-w",
+    "-x",
+    "c",
+    "/workspace/scratch/d0c7279add5e/review-host/language-repaired/source-without-extension",
+    "-o",
+    "/workspace/scratch/d0c7279add5e/review-host/language-repaired/program"
+  ],
+  "returncode": 0,
+  "stderr": "",
+  "execution": {
+    "returncode": 0,
+    "stdout": "42\n",
+    "stderr": ""
+  },
+  "staticInspection": {
+    "returncode": 0,
+    "interpreterAbsent": true,
+    "dynamicSegmentAbsent": true,
+    "neededLibrariesEmpty": true
+  }
+}

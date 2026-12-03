@@ -197,6 +197,12 @@ def validate_arguments(arguments):
             if i + 1 >= len(arguments) or not arguments[i + 1] or arguments[i + 1].startswith("-"):
                 raise ValueError(f"native C option {word} requires a value")
             value = arguments[i + 1]
+            # Clang expands response files before parsing options, including
+            # tokens that this parser treats as option values. The output is
+            # replaced with an absolute staging path below; all other values
+            # reach Clang unchanged and must not introduce new arguments.
+            if word != "-o" and value.startswith("@"):
+                raise ValueError("response-file option values require an explicit CC/--cc provider")
             if word == "-x" and value != "c":
                 raise ValueError("normal native driver accepts only C language overrides")
             if word in ("-include", "-imacros"):
@@ -270,6 +276,9 @@ def compile_c(config, arguments):
             runtime = config["runtime"]
             words = ["-nostdlib", "-static", f"--ld-path={config['lld']}",
                      str(runtime["crt1.o"]), str(runtime["crti.o"]), *words,
+                     # A caller's -x c applies to following inputs. Restore
+                     # suffix-based handling for our object/archive inputs.
+                     "-x", "none",
                      "-Wl,--start-group", str(runtime["libc.a"]), str(runtime["compiler-rt"]),
                      "-Wl,--end-group", str(runtime["crtn.o"])]
         result = subprocess.run([*config["clang"], *flags, *words], env=environment)

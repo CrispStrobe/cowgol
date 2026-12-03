@@ -1,0 +1,893 @@
+{
+  "schemaVersion": 1,
+  "executedSourceCommit": "dcbc2616ba8a2d771002861630ecfb5065f8c911",
+  "executedTree": "e5bb01c963dcf088edaab0748836bf17a0d41a07",
+  "publicCandidate": "1a29a2935a2ba103a1e6b0954360901f8a2a92f3",
+  "publicTree": "239e4296b7a609d8521c9c28dadedd7ae3d8f8c6",
+  "copiedSourceFiles": 673,
+  "graphBytesIdentical": true,
+  "graphSha256": "bdaf1b5ff3187f2e47bd4de0996a74d5f37ea61c9f6ea7e7b2060eb207bd4d52",
+  "originalBuildInputs": [
+    {
+      "path": "bootstrap/cowbe-cgen.bootstrap.c",
+      "sha256": "4050d9164284019ebd3c427fa38905bb6fd900e67914e16eb364a7ef5850672e"
+    },
+    {
+      "path": "bootstrap/cowfe-cgen.bootstrap.c",
+      "sha256": "910df1196d40718113575d05a71cc4f3627d0d4f9b078935220960f05a757da8"
+    },
+    {
+      "path": "bootstrap/cowlink-cgen.bootstrap.c",
+      "sha256": "24b474794a26aaa2605b6426bb9661c68d5ebdc928462a8f15900770327a0332"
+    },
+    {
+      "path": "bootstrap/cowwrap.bootstrap.c",
+      "sha256": "e4cc7fffb8ba9df68511a821c1a6ad9ae72b58b04d38993649122aa0df9d1aff"
+    },
+    {
+      "path": "dist/cpm/demo.sub",
+      "sha256": "2d4c7b6d944a13ec8c6694c643334bc3ac605cfe15f1a173bac85b336c2db9f6"
+    },
+    {
+      "path": "dist/cpmz/demo.sub",
+      "sha256": "2d4c7b6d944a13ec8c6694c643334bc3ac605cfe15f1a173bac85b336c2db9f6"
+    },
+    {
+      "path": "dist/msdos/demo.bat",
+      "sha256": "f9614565eed9c4628cb2f2df5557545569c700ecd059db88d54fe919c440c48e"
+    },
+    {
+      "path": "examples/argv.cow",
+      "sha256": "5c5d125fc7c723258487e2cddee02d6bdcfdac70bb533820406c2340faa38948"
+    },
+    {
+      "path": "examples/file.cow",
+      "sha256": "d31db36fae60252cff864e7ff162037359905e64008e81ae40e1faabf72e078c"
+    },
+    {
+      "path": "examples/filetester.cow",
+      "sha256": "56cb85e9e3c8d31270c8417e3d8bfda239798d440e4b7f03c0f93200f961d59c"
+    },
+    {
+      "path": "examples/helloworld.cow",
+      "sha256": "987c7002211fe8da7d3275b8baa5902fad608053fd7d5785c13c80809f96b2ba"
+    },
+    {
+      "path": "examples/icando.cow",
+      "sha256": "eb97dd898cd21d2696e05effbe7dc79b80b500ffc0cdc1b1e7f7b5c92cde9c10"
+    },
+    {
+      "path": "examples/mandel.cow",
+      "sha256": "3bdcd02e5a69d9c934c6820ab5f43a06984e5a774d69006cef494fe431b01ac2"
+    },
+    {
+      "path": "include/coodecls.coh",
+      "sha256": "a80260fa69db34c7b881d7e63678521a8d35ee2323c80dfca29777eb5a9d984b"
+    },
+    {
+      "path": "rt/bbct/cowgol.cos",
+      "sha256": "d98c7ff9f4ee796d3359eacfcde6d38fee9ad4eb39cce71fedad452bc413f1bd"
+    },
+    {
+      "path": "rt/bk10dx/argv.coh",
+      "sha256": "118850dc306f7979275bac4d1acee6894d4a1a2b53106f0eb1cd7e767ef00677"
+    },
+    {
+      "path": "rt/bk10dx/cowgol.coh",
+      "sha256": "081b3450a386728881121ebce72943871462f1a91299718343bf9b4abae0f69c"
+    },
+    {
+      "path": "rt/bk10dx/cowgol.cos",
+      "sha256": "148e8257640e4c9e71b37e06318ad44314bae0a3a5d32eb60df0e5da2d7456f5"
+    },
+    {
+      "path": "rt/bk10dx/file.coh",
+      "sha256": "cc109e8817eb0fbc3524ff89ddbab806162039d6f65ea1dadff875b79c3d2999"
+    },
+    {
+      "path": "rt/cgen/argv.coh",
+      "sha256": "c795603408bc65da8ae0dfe6acab6760a86e02ca3fb674e02bdf7a859d4c8db4"
+    },
+    {
+      "path": "rt/cgen/cowgol.coh",
+      "sha256": "b0eb53c0129a8b212ee0314c0fb098e8f80f29120ad3661257d00570c40c9425"
+    },
+    {
+      "path": "rt/cgen/cowgol.cos",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rt/cgen/cowgol.h",
+      "sha256": "eabb40181fdccbb3bb66218671b64dd5c64c3de8105005cca1143e0398e3423b"
+    },
+    {
+      "path": "rt/cgen/file.coh",
+      "sha256": "f435dddf802330571e8ce39a32523470928d630596951313b126eae2bfa71a58"
+    },
+    {
+      "path": "rt/common-file.coh",
+      "sha256": "10f38cc9a1204a06eecf043e364dffe444dc0088585cb140bb20a4947a03816d"
+    },
+    {
+      "path": "rt/common.coh",
+      "sha256": "a4ae20c8872543dd99c8136e3547d10ad021059bb21805bbfd6e785e995f2d4a"
+    },
+    {
+      "path": "rt/cpm/argv.coh",
+      "sha256": "404452d96f690d18d75bbf95487d20b718dca4a1f4c4a71848e2cc44b4268dfe"
+    },
+    {
+      "path": "rt/cpm/cowgol.coh",
+      "sha256": "15830e8cccf527f83aa458a1ab31bdcc20d3152fd97892178b09ce5936265bf9"
+    },
+    {
+      "path": "rt/cpm/cowgol.cos",
+      "sha256": "8417a41a0d61fa1a8e8528ee1c59b814eb23a1c7df5683c28ae1a100e128bdcb"
+    },
+    {
+      "path": "rt/cpm/file.coh",
+      "sha256": "d7898e0888f8e765e8acbd5d0d7e8592fd06b6639df10ee16400bcf114b82f4a"
+    },
+    {
+      "path": "rt/cpmz/argv.coh",
+      "sha256": "404452d96f690d18d75bbf95487d20b718dca4a1f4c4a71848e2cc44b4268dfe"
+    },
+    {
+      "path": "rt/cpmz/cowgol.coh",
+      "sha256": "e4027a1e1d07f2f0452334526e9e603f8a63c6dff8635efbd7fd94e227fcd66c"
+    },
+    {
+      "path": "rt/cpmz/cowgol.cos",
+      "sha256": "70c41e565f902b1adfbf28cfcb6e5f537ed0aaf3d5e3ccbeb7a3470853f5f2f2"
+    },
+    {
+      "path": "rt/cpmz/file.coh",
+      "sha256": "d43c380c9cef454ca26b2bf232f8c2bdb0182b04fac2baf2520144ddab843fde"
+    },
+    {
+      "path": "rt/fileio.coh",
+      "sha256": "9d8f18c0c2959ffaa709da3c22a941f1a61471981328cc5eee4bd514d2bbea20"
+    },
+    {
+      "path": "rt/fuzix6303/argv.coh",
+      "sha256": "3aa476147e6cdf2dc3d48f0f8321f48b3c7f841a0087f0de46ad3fbce095a184"
+    },
+    {
+      "path": "rt/fuzix6303/cowgol.coh",
+      "sha256": "71257a391ab1e8f13f5ed84ab22167ab10a15ed28bb0ef7be60f3d82a75c3553"
+    },
+    {
+      "path": "rt/fuzix6303/cowgol.cos",
+      "sha256": "85a4f088412f6234382b8f7c617bf2755118078e94cbd2bd3b50eb6f1a42c70d"
+    },
+    {
+      "path": "rt/fuzix6303/file.coh",
+      "sha256": "80b18a67cd3c9fd70d00f5bfe266dd438e614a4112d3d7c2a35d32d9e53591ad"
+    },
+    {
+      "path": "rt/malloc.coh",
+      "sha256": "21e3de260f2beb9794f2b62089b0d5077553884006ce715e433eb0b28376402c"
+    },
+    {
+      "path": "rt/msdos/argv.coh",
+      "sha256": "e7947202c149a73b0308b952f7cc645e080a294cfe3dfd2fbdb252a77174e696"
+    },
+    {
+      "path": "rt/msdos/cowgol.coh",
+      "sha256": "b0aff2a85ce3a96a06d65ad3d182069234455e06efd49e822ed233f93633362f"
+    },
+    {
+      "path": "rt/msdos/cowgol.cos",
+      "sha256": "999bd3a08920de8fc80db88c2073aa9e9c3e9f1179178116dd3f451b42b9cf16"
+    },
+    {
+      "path": "rt/msdos/file.coh",
+      "sha256": "e5244395066ae492c0108a39fbae770d1f7b4711652895457d6f2837e3e40874"
+    },
+    {
+      "path": "rt/strings.coh",
+      "sha256": "a756df674763e8481c3e211b3c23bfd330ac970d4f7b59477e63ba7e041cd287"
+    },
+    {
+      "path": "rt/unixv7/argv.coh",
+      "sha256": "903c5ed45d43ea6a4f8a82c39bab31dfb6ed8e347768a8f6bac78eb02df8c00e"
+    },
+    {
+      "path": "rt/unixv7/cowgol.coh",
+      "sha256": "c273a300c44f9a1f29541bfffb0367672a72f47251bc620bbf981eb59e12ebe4"
+    },
+    {
+      "path": "rt/unixv7/cowgol.cos",
+      "sha256": "051fb4f4a52883bcdccac071b6721f45fde2ff7dec439b431b758315eb18d09f"
+    },
+    {
+      "path": "rt/unixv7/file.coh",
+      "sha256": "80a4103ed6ce3e8264ab2cc1f329bf39bce37656ba4cd95f3ffe8f52f3453975"
+    },
+    {
+      "path": "scripts/assemble-8080.py",
+      "sha256": "1e2842ec355beb42712ee821e5536e1baf1cfb06e49e6ca72afc3915f85d2d9e"
+    },
+    {
+      "path": "scripts/assemble-z80.py",
+      "sha256": "2be4e0089d80c41388d3e1efbc07b4e73ffe95eb664f3b3ea9e5c7059499c04f"
+    },
+    {
+      "path": "scripts/compile.py",
+      "sha256": "7bbbe8eee7aaba91b550f0fc3d43207dd69351a8aec9e13dc9f22c7b802d6e28"
+    },
+    {
+      "path": "scripts/libcowgol.lua",
+      "sha256": "2932909b0a58a336ddba2558f6ce85c8e87d5de959ccecec54c3ea3dd05cec2e"
+    },
+    {
+      "path": "scripts/link-msdos.py",
+      "sha256": "eb7d494e6205095024803965d274076f74b5f3f4aaa9ec7501eb7fcfb470a218"
+    },
+    {
+      "path": "scripts/mkcobin.lua",
+      "sha256": "de7d18143fc47f40b620ead37e6ebcebecdc4fb41a3ecf5b27f1a817e8214da1"
+    },
+    {
+      "path": "scripts/mkcobout.lua",
+      "sha256": "88c9a87a22248fdd208048a581ff97d3ea3094e17b5b91a1fb28c3878d4cd47b"
+    },
+    {
+      "path": "scripts/mkiburgcodes.lua",
+      "sha256": "ed1554b8fe6ac2a49716a43252dbec71d2f01281cd1e74419afccad8f0b8f3bb"
+    },
+    {
+      "path": "scripts/mkmidcodescoh.lua",
+      "sha256": "4f3a66c10eed62cb1ff01f67a21b69188a2208f65e2ee22b6dc4103eb5279d80"
+    },
+    {
+      "path": "src/cowasm/arch6303.cow",
+      "sha256": "f9d934049fbf530cd166ea2e94042fc321e14e5c9d77e8e6655c9502d9bc1a85"
+    },
+    {
+      "path": "src/cowasm/arch8080.cow",
+      "sha256": "0c39e535007f64b71c193af100b391bc23bf4b63fe9ef92352f1de09dda34219"
+    },
+    {
+      "path": "src/cowasm/archobp.cow",
+      "sha256": "c91a548a560ab5c6ca71cdd501de4a3fe63be8d75f8212e49b8b0c755296f3fe"
+    },
+    {
+      "path": "src/cowasm/archpdp11.cow",
+      "sha256": "624a2383762fac4350c0463e1b9e08f726e2f057be5452c666878d71232cef21"
+    },
+    {
+      "path": "src/cowasm/archtlcs90.cow",
+      "sha256": "e4a0f6831a0f79bb006fe9da53cdaf73cd58407e003fbc80b236df8c4b1a744c"
+    },
+    {
+      "path": "src/cowasm/archz80.cow",
+      "sha256": "08d91fcc16ea2be1d9809b5d3b823d1f70cad3ac56e807141a9f97721e69a4ce"
+    },
+    {
+      "path": "src/cowasm/cowasm.coh",
+      "sha256": "9f622a7f5c107740360f6383c259bb47309f0d2d9fa2de3e34fe71db0672b12e"
+    },
+    {
+      "path": "src/cowasm/stdsyms.coh",
+      "sha256": "146a7a84b869cb1f48f9e20424fb07187c52cffc1488f697914e2004bdbf4693"
+    },
+    {
+      "path": "src/cowbdmp/main.cow",
+      "sha256": "54fe53b1d5fed5022e5c0b7274471a398f26709d1c8f2a83c56b008fc7221854"
+    },
+    {
+      "path": "src/cowbdmp/types.coh",
+      "sha256": "71cf0f1cb88e472e4d6b26f73a9af759602874a7037070ea66911f28862b4d4b"
+    },
+    {
+      "path": "src/cowbe/allocator.coh",
+      "sha256": "f30ccef523558e5006d95ff4fa7b4f672a3dcccfa2ec95fe2cef190fbe33be35"
+    },
+    {
+      "path": "src/cowbe/arch6303.cow.ng",
+      "sha256": "e2595fe1c6249433954f4137b58e7635fd32d705a3b6aa06e4c1e76b5fbf44e6"
+    },
+    {
+      "path": "src/cowbe/arch6502.cow.ng",
+      "sha256": "95b69fefdbe22496f5fd043a5503ceecce1bd39d5c70db67a60014e7aa771476"
+    },
+    {
+      "path": "src/cowbe/arch65c02-rom.cow.ng",
+      "sha256": "3508fed75b3f52d90bc673ea70f922ecb9d19069751869192c5645ea92362260"
+    },
+    {
+      "path": "src/cowbe/arch65c02-tiny.cow.ng",
+      "sha256": "948e2852e1a4f9d13392a73ca9910bc0c7237e68737e3096f1fe5472abcb11f0"
+    },
+    {
+      "path": "src/cowbe/arch65c02.cow.ng",
+      "sha256": "cc3825e22ab59c10d6a148dad7c9fbd32086414680b7f92297303730bde9ba56"
+    },
+    {
+      "path": "src/cowbe/arch68000.cow.ng",
+      "sha256": "279b704bf05c6b5953f4fe80962d23a88c19b50887ec3a8f7198e88675619460"
+    },
+    {
+      "path": "src/cowbe/arch80386.cow.ng",
+      "sha256": "fa3181dfaf57cb6d3669417e8a53646ea79b84e3a991c3167251dd8d17c8fc40"
+    },
+    {
+      "path": "src/cowbe/arch8080.cow.ng",
+      "sha256": "5d630d2ca433c507a06e4dfbf8ff4450186c532973e9e881ff1c6cd4511553f2"
+    },
+    {
+      "path": "src/cowbe/arch8086.cow.ng",
+      "sha256": "020ec3320e675a52930f65af686db95c9d0238e6022971f996abb1c370129c99"
+    },
+    {
+      "path": "src/cowbe/archbasic.cow.ng",
+      "sha256": "f346eb443bdfbba2b2e118b54a30820eb8db81cb91ef8d00da0d7953a9348763"
+    },
+    {
+      "path": "src/cowbe/archcgen.cow.ng",
+      "sha256": "ce07288d498c6fd315bf019b37586f09f3ee1ae4d7c71909184fbcbb3f8975c2"
+    },
+    {
+      "path": "src/cowbe/archpdp11-rt11.cow.ng",
+      "sha256": "5f7b0da926fb98e9fb20734db1f3b777585e18083b150bbf48b070a93c44ad43"
+    },
+    {
+      "path": "src/cowbe/archpdp11.cow.ng",
+      "sha256": "c4a2e935d83b562551a620d760fd4ad06dfec7cf5dc1be513aad26dadc642eb4"
+    },
+    {
+      "path": "src/cowbe/archpowerpc.cow.ng",
+      "sha256": "6a214033aba6a8a3d8a1cae00ef7dd33f648e017a5d1201537d1ee39c79302a9"
+    },
+    {
+      "path": "src/cowbe/archthumb2.cow.ng",
+      "sha256": "d2602d9e03c4f4ce24de60dda99056169b6fe8a2017e0b727909a8efdab797fb"
+    },
+    {
+      "path": "src/cowbe/archz80.cow.ng",
+      "sha256": "f91b2f06f95f07d78b24786c316193340d645740903cb214ef8e571b112429f0"
+    },
+    {
+      "path": "src/cowbe/codegen.coh",
+      "sha256": "7749a67def17a8c8bda2a9741aa30ba72a582c5e1cbe6adefb874a11a50720f7"
+    },
+    {
+      "path": "src/cowbe/emitter.coh",
+      "sha256": "dd74a504fa375286ca2a2b458bbc18c4d542578dbc91bfc3dbdfcbe9a3fda56c"
+    },
+    {
+      "path": "src/cowbe/inputter.coh",
+      "sha256": "3b71310bce71c08fcc06872aecb503b492db9957a6a88a59b5db29bb3a52f411"
+    },
+    {
+      "path": "src/cowbe/main.cow",
+      "sha256": "f19dcc61ab0993f325cf0f109c5cf36a57941ceec3d54352dedd23a9df01dc52"
+    },
+    {
+      "path": "src/cowbe/midcodec.coh",
+      "sha256": "43d5ec26d3bc47ba367f172c79841677bf79878a2ad8312a0a0b41ebac174395"
+    },
+    {
+      "path": "src/cowbe/processor.coh",
+      "sha256": "b2ce78ea30a10f620bb52da7f0a48f070bfbfcb4e2a6e67b47d836620ccf22d4"
+    },
+    {
+      "path": "src/cowbe/regcache.coh",
+      "sha256": "ecb73881db7e00f6dbc01a6a215e3e37b5dc469384bdd5a0d4ddc8737f90a981"
+    },
+    {
+      "path": "src/cowbe/treewalker.coh",
+      "sha256": "0fe492d7736169d7efd77567fc416223bb22984b2eb7fae67a847b05ec887ae9"
+    },
+    {
+      "path": "src/cowbe/types.coh",
+      "sha256": "4390fac614aee8177f143adbbc5524cdbc4d540662e30370d9ced5b0e1f6a9d4"
+    },
+    {
+      "path": "src/cowbe/utils.coh",
+      "sha256": "5a1fb9b60ada4f8e570198994601946ebf14d2dbb55f203a24c63858b2ecc17f"
+    },
+    {
+      "path": "src/cowdis/archtlcs90.cow",
+      "sha256": "e353f353df5c32cf3f445d093f822450e8262e6596876096c3bed6da51a63d02"
+    },
+    {
+      "path": "src/cowfe/allocator.coh",
+      "sha256": "13509c79e9889688f182edbe41d705604a0a4643bbc1433a63b8167391a1b681"
+    },
+    {
+      "path": "src/cowfe/arch16bit.coh",
+      "sha256": "99f34d304deae0a4e066578d12d233c1138ce86712bdacdc308872b6984c33f2"
+    },
+    {
+      "path": "src/cowfe/arch32bita.coh",
+      "sha256": "f4a187b36516b088e8b34289169dff8ebc9b9bdde44301a117c4ced121df4447"
+    },
+    {
+      "path": "src/cowfe/arch32bita2.coh",
+      "sha256": "65c019a82e06552b88f0b1446e3379045c2f870c2ab3d92401e51692217a9b01"
+    },
+    {
+      "path": "src/cowfe/arch6502.coh",
+      "sha256": "aee2e6a6ff7c0e9752bd2a7bd304037f9579034a87bbee5c88a704717882da9f"
+    },
+    {
+      "path": "src/cowfe/arch80386.coh",
+      "sha256": "64846de714883192593c723614bcc0ab84774749918f26433b8fa6127dc04266"
+    },
+    {
+      "path": "src/cowfe/archbasic.coh",
+      "sha256": "ecd8fbc193dd0aeea58dc95d74154f79c6015ba6d579afcb90fea4373b009f15"
+    },
+    {
+      "path": "src/cowfe/archcgen.coh",
+      "sha256": "90bb2edd88049f3be6fb7bcda182203ae3e2e617fae7080d2ed4a6dd26a4c3a0"
+    },
+    {
+      "path": "src/cowfe/archpdp11.coh",
+      "sha256": "ed6330cc8640dac532f4f3d960d2e965384dcdd671decb63519b9e6dfc8a5be8"
+    },
+    {
+      "path": "src/cowfe/codegen.coh",
+      "sha256": "c9be1ceeb5eef0efaaf246ef3871d528f72efac70be97ab44b29e747f0d1a64a"
+    },
+    {
+      "path": "src/cowfe/emitter.coh",
+      "sha256": "617a1cdcc091cb64e077feda73298b7cbecb7cb8dd37c95632d6ca0430c51dfa"
+    },
+    {
+      "path": "src/cowfe/expressions.coh",
+      "sha256": "f5c6a5e7695590efa21778111cc598f25cd3d7496e671a06897c6b4820e8f111"
+    },
+    {
+      "path": "src/cowfe/lempar.coh",
+      "sha256": "69533a90de9dc1dc8239cbc3bf077b2320536f562b834d9e72e9dcacdd79aae2"
+    },
+    {
+      "path": "src/cowfe/lexer.coh",
+      "sha256": "ee3ad6f58832d778eeacb2a958c7d1cec4550ec8f154f450c9a6ff727c4b0ca8"
+    },
+    {
+      "path": "src/cowfe/main.cow",
+      "sha256": "7e42fc74ec8d5811cbe26cfbbab598a39598194dbbd677a41c2b4ea31f16bbe8"
+    },
+    {
+      "path": "src/cowfe/midcodec.coh",
+      "sha256": "c5092b71f890ae792ca313dd0966cf67ad18ad0aba04cd564f1efb2c831f7fc4"
+    },
+    {
+      "path": "src/cowfe/namespace.coh",
+      "sha256": "580eca8b9602f42eff6678860e8abd1eb93d7f04bc5bf319fde8401cb271f6dd"
+    },
+    {
+      "path": "src/cowfe/parser.y",
+      "sha256": "5e098b735919c0164f999e55963e886fa8f0601e1f1b65d803d1ecc1ccb1cca7"
+    },
+    {
+      "path": "src/cowfe/regcache.coh",
+      "sha256": "9d925e6caf139264e635423504551cd0d453b2746d62bd559c47ff0d449af4fb"
+    },
+    {
+      "path": "src/cowfe/symbols.coh",
+      "sha256": "bd90c59fb743ad6f2c59a596ec54a965a17ad9f703b3cc6b2489930acf8ae67b"
+    },
+    {
+      "path": "src/cowfe/treewalker.coh",
+      "sha256": "926cc8731a8df01682ac180f9ecf79c91fabb2ccfc7468bb7e2bee00a13b02d7"
+    },
+    {
+      "path": "src/cowfe/types.coh",
+      "sha256": "9df3d622ccc9690eb3be5990c31fe9703637dce6777d421ce406c96df706e6ef"
+    },
+    {
+      "path": "src/cowlink/archamigacpm.coh",
+      "sha256": "cb5febba71c7e932f89e264850bb7ed5b17c6dfb56c648e6e8c022ad50fe277d"
+    },
+    {
+      "path": "src/cowlink/archataritos.coh",
+      "sha256": "43fdc3c7bbe3764db9a2b9d4ba022b282e9ed021a6e8d69a01879c984ed6411f"
+    },
+    {
+      "path": "src/cowlink/archbasic.coh",
+      "sha256": "e75f7d4cd8a408587b4289345933cd29e05375781c7fc990537e31e56563714f"
+    },
+    {
+      "path": "src/cowlink/archbbct.coh",
+      "sha256": "2424c8185284696d2ae55e1da53f05ea4fef74baeb08c82d0da0ef1f8493fb55"
+    },
+    {
+      "path": "src/cowlink/archbbctn.coh",
+      "sha256": "a7b6be4785e9d206bd482c534b6c7e12331f74ae93bce7d35877c10a8328d2f2"
+    },
+    {
+      "path": "src/cowlink/archbk10.coh",
+      "sha256": "7c25d929087a6cf6098b0e6e9c91faef13e5d0082e8d8119241134cafdfeceb7"
+    },
+    {
+      "path": "src/cowlink/archbk10dx.coh",
+      "sha256": "af7057892f1cb21db5c80e7273138e2d0a1ed37b33844a1b0710d23272971ea2"
+    },
+    {
+      "path": "src/cowlink/archcgen.coh",
+      "sha256": "ce0fe4f44dbb74227fb224e93ba8f3dc13f7dce5dc912698a377822e42c7e34c"
+    },
+    {
+      "path": "src/cowlink/archeater6502.coh",
+      "sha256": "8375faed92ffcd484403bd4b6264a874e2e8a8f46859d4b6dda5b864de626dcf"
+    },
+    {
+      "path": "src/cowlink/archfuzix6303.coh",
+      "sha256": "2f3b7ec2d31bbcf078c3a134e7c0c97cbfd284dd01649ba79e4c56f7c12c9794"
+    },
+    {
+      "path": "src/cowlink/archlx386.coh",
+      "sha256": "5590595f4cad039bf89a1e15f9d4e971a35be667f695a7f18f8406ed88d56f80"
+    },
+    {
+      "path": "src/cowlink/archlx68k.coh",
+      "sha256": "4b3e3963cd4a03f1581e11e5936673eec09b474015a628e95a1ad38300aa1f4b"
+    },
+    {
+      "path": "src/cowlink/archlxppc.coh",
+      "sha256": "491c46afdd8f22d00b9e5c0f8643ddb0e454caae809e72cd44dffbac409e1d30"
+    },
+    {
+      "path": "src/cowlink/archlxthumb2.coh",
+      "sha256": "82b98b904b8eb7f22eb12841b6c6db0ecbbcaac4334181fc3ec945e579bf87e7"
+    },
+    {
+      "path": "src/cowlink/archmsdos.coh",
+      "sha256": "c9e71aa0d48b564ec4064f5aa8ed146fa4367941596a77d05878f9f46d86dd71"
+    },
+    {
+      "path": "src/cowlink/archncpm.coh",
+      "sha256": "940a8b28df5d952b3ed2b2c649fa851f00ba653709b03d664ef063ba99a93f0a"
+    },
+    {
+      "path": "src/cowlink/archncpmz.coh",
+      "sha256": "d8c88092f277d690fe887975160608fba5e9e88d5b085649a6c4dea3b87b2b4f"
+    },
+    {
+      "path": "src/cowlink/archrt11.coh",
+      "sha256": "d89ea5117a1213a6cbbfa8561235cf37e6d0908ab81f603e701fd6c2730d3e15"
+    },
+    {
+      "path": "src/cowlink/archv7unix.coh",
+      "sha256": "c7acaa0732532a14663ad15e54a8ee675d35271ce858928c541755d1b4b47410"
+    },
+    {
+      "path": "src/cowlink/asmwrite.coh",
+      "sha256": "61b67f5c662eed887b88cfc568d90892613581db8d91ce50fa116e1bdce74e90"
+    },
+    {
+      "path": "src/cowlink/cooread.coh",
+      "sha256": "64bf2e4d18b1c9e8e531b2407a41f2f597ba26e925176c1279603122a2652b69"
+    },
+    {
+      "path": "src/cowlink/emitter.coh",
+      "sha256": "a2cf4fc3e01c04e281a72f1bfd63f852a31592b320d1ea03a6888e820f966aba"
+    },
+    {
+      "path": "src/cowlink/graph.coh",
+      "sha256": "8d98ea6c00c388f3401dcd60f1eac7ba8ab4821675b7d3c47edb1606c9841be5"
+    },
+    {
+      "path": "src/cowlink/main.cow",
+      "sha256": "a23e6f05dceac2334e5171cf1602fcb7403a8ab07f5fe349966568ca86dc6d3a"
+    },
+    {
+      "path": "src/cowlink/streams.coh",
+      "sha256": "84acea0ddbb88f53f165d6eea0c3da9fd78d1f4a532cad9a52aef398fcbd20f4"
+    },
+    {
+      "path": "src/cowlink/types.coh",
+      "sha256": "b3757a99225c79016bc2a20650f1fd6f1e6fd4f829eff85c84b44a161065992d"
+    },
+    {
+      "path": "src/cowlink/utils.coh",
+      "sha256": "5a1fb9b60ada4f8e570198994601946ebf14d2dbb55f203a24c63858b2ecc17f"
+    },
+    {
+      "path": "src/cowwrap/emitter.coh",
+      "sha256": "06b998acac06ea319ea86ee364d2ac84f4b113e907a2b67525037609c11a370f"
+    },
+    {
+      "path": "src/cowwrap/main.cow",
+      "sha256": "83a320741fcc616165842319565e27e2c4b804914cc06660889a2292ba92daac"
+    },
+    {
+      "path": "src/cowwrap/reader.coh",
+      "sha256": "01c903ec7c2062f7121517b3600db9d8209bcc954b40ec7077e059e9fd7ef0bd"
+    },
+    {
+      "path": "src/midcodes.coh.tab",
+      "sha256": "cc6fd6b34bf9640809a20272de8ac7a325e62bccecc5cec3c2d14b3741aa338a"
+    },
+    {
+      "path": "src/misc/basicify.cow",
+      "sha256": "a0c5c5a1401fc95209886e9a695085a4c6ae8a7be9215bdad1cf771970ab2cc9"
+    },
+    {
+      "path": "third_party/lemon/lemon-cowgol.c",
+      "sha256": "d60aea0c190d1b9a9e0b4d1b565da42f96e7da5d9dc07272ea97848c48a66500"
+    },
+    {
+      "path": "third_party/lemon/lemon.c",
+      "sha256": "0f57212703788fbce885f6df74c0d021a7f13665a49699119b770e09dcd77949"
+    },
+    {
+      "path": "third_party/lemon/lempar.c",
+      "sha256": "e461b879c12f57eb003f7f8b7eec529da57c64084e00c7b03455e0610a27f8b4"
+    },
+    {
+      "path": "tools/mkadfs.c",
+      "sha256": "48a931f441610740adea34861036752b514d98a1b692bd4f1ec5e735eed092c3"
+    },
+    {
+      "path": "tools/mkdfs.c",
+      "sha256": "0a7b2c5d389e604c6826ec77adab10d4414d8baf588a6491bdbc456a64bab993"
+    },
+    {
+      "path": "tools/newgen/globals.h",
+      "sha256": "7b24ca3e4fe72ea002eac8977db00bce36a381d7a2495bcb9ce8b4e225b0f7a3"
+    },
+    {
+      "path": "tools/newgen/lexer.l",
+      "sha256": "528099994bdf593457b4be1dee2473e244fdf17b4d2392c2d0d626b73d39a4f7"
+    },
+    {
+      "path": "tools/newgen/main.c",
+      "sha256": "63a92409bf9d624d9b0360f1f35417b03d0f5af2b34d7dcb0edbda4ad9ffd930"
+    },
+    {
+      "path": "tools/newgen/parser.y",
+      "sha256": "466a114c2310ffe2f6c6d8b01de6bee73553f145cf705251663883668b1efc4f"
+    },
+    {
+      "path": "tools/newgen/utils.c",
+      "sha256": "d83ded2b19956c0e8b2ed0763b8ddac000b8d1e52db02177223d018c78960187"
+    },
+    {
+      "path": "tools/tocpm.lua",
+      "sha256": "38dc5ca55848e8922ccd1df29b92949d756851b28042c36ca04ca743116600f0"
+    }
+  ],
+  "originalBuildInputCount": 161,
+  "scope": "Fresh graph from exact public candidate with all optional reference sources absent; identical complete Ninja graph and original transitive input bytes to executed production cohort. No repeated execution is claimed. All build-description files, build Python helpers, graph template, config/selectors and the integration-test source are byte-identical too.",
+  "graphAndHelperInputs": [
+    {
+      "path": "Makefile",
+      "sha256": "bf23a9d40da111daf24d85881b49a993e6be029275090f300cbe92d3aefc7b14"
+    },
+    {
+      "path": "bootstrap/build.py",
+      "sha256": "5372978c54f2bdb938cabf8b0eefeaaf0488bccea357990e567244a8f226c197"
+    },
+    {
+      "path": "build.py",
+      "sha256": "4a6f055b303ad6a7b4cbdc1106cc3be90c1d65903a3e1213f961244a1309734e"
+    },
+    {
+      "path": "build/_manifest.py",
+      "sha256": "9078f4c98c9237b093eea2e63d3e6ba234b18e4633b8e23d5f23fc5b3b9a4bf3"
+    },
+    {
+      "path": "build/_objectify.py",
+      "sha256": "5f8f302ee9d94db6c786f5c90ac7e0027e5f408db2d5164afe95896e78109c07"
+    },
+    {
+      "path": "build/_sandbox.py",
+      "sha256": "0fef59e7abe9330e89b3c9ce3c4a9b7937df0a741158d3abe6315c088856e3fa"
+    },
+    {
+      "path": "build/ab.ninja",
+      "sha256": "d229abfe2af042c11736e8fef7054c5432eec0ff230319edc1d0c59b1fc6a03f"
+    },
+    {
+      "path": "build/ab.py",
+      "sha256": "2270164e6c62dd1fed28f48b9ed2c88b60d2259b6f464101fa5a8665224d2932"
+    },
+    {
+      "path": "build/c.py",
+      "sha256": "05eaf1115fcc065983749cc15b29cf199de34530344dcb00a4ec17a605cc3ab4"
+    },
+    {
+      "path": "build/gpp.py",
+      "sha256": "da150b741f67607fd68400cf59935707fc71da55f89ab968c36ea4da7505fe88"
+    },
+    {
+      "path": "build/nasm.py",
+      "sha256": "3d6054cf803d48996175bd35825c8a5acf1b37569db11e2982503021d7c1bb1e"
+    },
+    {
+      "path": "build/pkg.py",
+      "sha256": "0e7d13f29999f98e20e9a4ffdcd45b06cf8f01d8f805da879909dc369b861323"
+    },
+    {
+      "path": "build/tass64.py",
+      "sha256": "38554ab2df444ba979ac3bd0b58e420f228d60e99d2838d779f7efea9970c38d"
+    },
+    {
+      "path": "build/toolchain.py",
+      "sha256": "15a49ca865bcdb1dcb7707c544c46ba0b510d8bc73126dd479744167573a4a00"
+    },
+    {
+      "path": "build/utils.py",
+      "sha256": "8a7191891c3de5c8eb3acb74f29f03c4015f5bedd9d3d249cc1f560a4df150bb"
+    },
+    {
+      "path": "build/yacc.py",
+      "sha256": "c41f6dd88b844dd0f13c944d122dd5fc593027509bf131103d08ad15f90e344c"
+    },
+    {
+      "path": "build/zip.py",
+      "sha256": "b7976f9f80d1f2c37ca22ef73c5a3c03269ffbba9ad3262417c12b78ff098b8a"
+    },
+    {
+      "path": "config.py",
+      "sha256": "a3103d2d0ca71c1ffe9705c78f8001540d37286b081f902fa346ba9b12d07f2b"
+    },
+    {
+      "path": "dist/amigacpm/build.py",
+      "sha256": "90c7f90c7f31eb10c7e562107f1add53edf36805aa8323589655fa0749de195e"
+    },
+    {
+      "path": "dist/ataritos/build.py",
+      "sha256": "49ad09e9dafb4cc18c5a9343b3015c70b9b2d9f36e0d8600c0d57caf5d335eaa"
+    },
+    {
+      "path": "dist/bbct/build.py",
+      "sha256": "537f9911945d350b09a4b412b8557bdf57fc1a082b8c3eb7ce80d67dbeb620c9"
+    },
+    {
+      "path": "dist/cpm/build.py",
+      "sha256": "947e233106b1612cce9e9246adb2317aed5407f66b2981bed653523572212fdf"
+    },
+    {
+      "path": "dist/cpmz/build.py",
+      "sha256": "012614e29f03c29c17fd17dc66a96a74ce8b01a271a0ac84e1d9a0ca64275f67"
+    },
+    {
+      "path": "dist/msdos/build.py",
+      "sha256": "4c7d0e69bc1228ec54927af11081080b7317bf55c002c783edc14cda1c81ba44"
+    },
+    {
+      "path": "examples/build.py",
+      "sha256": "3678cb8773cdff75df782f6756ef996f507a3cd18d84ce70a26a6ffa6a7a8645"
+    },
+    {
+      "path": "native_targets.py",
+      "sha256": "84b75d313839d1947562e57d5a5a2618d65bf52fdd75b8945003fcef421eee6e"
+    },
+    {
+      "path": "rt/amigacpm/build.py",
+      "sha256": "374c428de40662f153bb7187ef2496ea125b14c682fd29b47cc41d8768b73045"
+    },
+    {
+      "path": "rt/ataritos/build.py",
+      "sha256": "374c428de40662f153bb7187ef2496ea125b14c682fd29b47cc41d8768b73045"
+    },
+    {
+      "path": "rt/bbct/build.py",
+      "sha256": "e23fd6f863e171525431792ae29154c77bafffed35eafaf7d004ed42a54b6800"
+    },
+    {
+      "path": "rt/bk10/build.py",
+      "sha256": "e23fd6f863e171525431792ae29154c77bafffed35eafaf7d004ed42a54b6800"
+    },
+    {
+      "path": "rt/bk10dx/build.py",
+      "sha256": "e23fd6f863e171525431792ae29154c77bafffed35eafaf7d004ed42a54b6800"
+    },
+    {
+      "path": "rt/cgen/build.py",
+      "sha256": "e23fd6f863e171525431792ae29154c77bafffed35eafaf7d004ed42a54b6800"
+    },
+    {
+      "path": "rt/cpm/build.py",
+      "sha256": "e23fd6f863e171525431792ae29154c77bafffed35eafaf7d004ed42a54b6800"
+    },
+    {
+      "path": "rt/cpmz/build.py",
+      "sha256": "e23fd6f863e171525431792ae29154c77bafffed35eafaf7d004ed42a54b6800"
+    },
+    {
+      "path": "rt/eater6502/build.py",
+      "sha256": "0d0e8a4b25784d1becb5604e195f99151e82c8a5573c5be4de295647eff494ab"
+    },
+    {
+      "path": "rt/fuzix6303/build.py",
+      "sha256": "e23fd6f863e171525431792ae29154c77bafffed35eafaf7d004ed42a54b6800"
+    },
+    {
+      "path": "rt/lx386/build.py",
+      "sha256": "e23fd6f863e171525431792ae29154c77bafffed35eafaf7d004ed42a54b6800"
+    },
+    {
+      "path": "rt/lx68k/build.py",
+      "sha256": "374c428de40662f153bb7187ef2496ea125b14c682fd29b47cc41d8768b73045"
+    },
+    {
+      "path": "rt/lxppc/build.py",
+      "sha256": "e23fd6f863e171525431792ae29154c77bafffed35eafaf7d004ed42a54b6800"
+    },
+    {
+      "path": "rt/lxthumb2/build.py",
+      "sha256": "e23fd6f863e171525431792ae29154c77bafffed35eafaf7d004ed42a54b6800"
+    },
+    {
+      "path": "rt/msdos/build.py",
+      "sha256": "e23fd6f863e171525431792ae29154c77bafffed35eafaf7d004ed42a54b6800"
+    },
+    {
+      "path": "rt/rt11/build.py",
+      "sha256": "e23fd6f863e171525431792ae29154c77bafffed35eafaf7d004ed42a54b6800"
+    },
+    {
+      "path": "rt/unixv7/build.py",
+      "sha256": "e23fd6f863e171525431792ae29154c77bafffed35eafaf7d004ed42a54b6800"
+    },
+    {
+      "path": "src/build.py",
+      "sha256": "8cf006978aa77b679ae91fd4c4200f23573ca6693193a199da8fd6fc3ee7d48d"
+    },
+    {
+      "path": "src/cowasm/build.py",
+      "sha256": "192d80841490cbe4a925e65c0f564dedf3b587adbf7f436c8532050215ef43e5"
+    },
+    {
+      "path": "src/cowbdmp/build.py",
+      "sha256": "5a1a39ae0ef9e69a8fbf1ebfd1956a1b8e765ab00844798fd9bf2e752a647ac8"
+    },
+    {
+      "path": "src/cowbe/build.py",
+      "sha256": "94642ade8e816576a3d8b06f7ca12eaa0903ddc82b32aa6c53e07d0cff5bdfd7"
+    },
+    {
+      "path": "src/cowdis/build.py",
+      "sha256": "113cb7488d0aecc61e28db0816c1012db80dea2f22a6058250c8c97197571d96"
+    },
+    {
+      "path": "src/cowfe/build.py",
+      "sha256": "7e646d7b929a55c2fc81c31882ffc68259689f4fa83ec7a9b1c6de2c6d11ce1f"
+    },
+    {
+      "path": "src/cowlink/build.py",
+      "sha256": "492c905371c2d28440c0672765293b13701f926af1a021f258e8a0bc5ab03316"
+    },
+    {
+      "path": "src/cowwrap/build.py",
+      "sha256": "350ce641ce551e6f215f58113ef870b8eb2eb09b938ff498caee8c6156ce662a"
+    },
+    {
+      "path": "src/misc/build.py",
+      "sha256": "dee52b8be7941cf9c64f3cd746b6a7a751ca6ad3c7b0d541c760c351e41aa6ef"
+    },
+    {
+      "path": "src/toolchains.py",
+      "sha256": "8ee151c2b32a669667e5cfd090fb470a6359ecda954ced8171e8da337bc26d98"
+    },
+    {
+      "path": "tests/build.py",
+      "sha256": "27e5e330465f0caf026efa53f41042e0bdac8ab4cf77ce52086c4c69d4c9b060"
+    },
+    {
+      "path": "tests/test_production_build.py",
+      "sha256": "8e3c069dbfdff75bb63a53e427e4f7adeda32f18de352f42c6aa9bd9cad49fa3"
+    },
+    {
+      "path": "third_party/lemon/build.py",
+      "sha256": "fb074e53fb126d3b242557978e551c3d83d780480c234833dc01707fc05abbee"
+    },
+    {
+      "path": "tools/build.py",
+      "sha256": "162ab9352f18520be03f81cc6919c111b9217a9ebb1e6ae32e569590f31c7d78"
+    },
+    {
+      "path": "tools/newgen/build.py",
+      "sha256": "1a041ae81e56331b50bf4bfbc47cfe6f3f60c78cb389d329bac24da1070cae0d"
+    }
+  ],
+  "graphAndHelperInputCount": 58
+}

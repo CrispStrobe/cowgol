@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "2a5d4176f8645902a9f167c28e62e9ad1e60c5d9",
+  "sourceDirty": true,
+  "omittedInputs": [
+    "third_party/amigacpm",
+    "third_party/apout",
+    "third_party/djlink",
+    "third_party/emu2",
+    "third_party/lib6502",
+    "third_party/musashi",
+    "third_party/rc2014emu",
+    "third_party/z80ex",
+    "third_party/zmac",
+    "tools/amigacpmemu",
+    "tools/ataritosemu",
+    "tools/cpmemu",
+    "tools/fuzix6303emu",
+    "tools/lx68kemu",
+    "tools/obpemu",
+    "tools/tubeemu",
+    "Makefile",
+    "build/ab.mk"
+  ],
+  "forbiddenCommands": [
+    "make",
+    "gmake",
+    "gcc",
+    "g++",
+    "cc",
+    "c++",
+    "ar",
+    "as",
+    "ld",
+    "ld.bfd",
+    "gpp",
+    "chronic",
+    "flex",
+    "m4",
+    "git",
+    "cp",
+    "mkdir",
+    "rm",
+    "touch",
+    "cmp",
+    "find",
+    "ls",
+    "sha256sum",
+    "md5sum",
+    "sed",
+    "awk",
+    "grep",
+    "sort",
+    "uname"
+  ],
+  "optionalCrossToolWitnesses": [
+    "64tass",
+    "m68k-atari-mint-as",
+    "m68k-atari-mint-ld",
+    "i686-linux-gnu-as",
+    "i686-linux-gnu-ld",
+    "arm-linux-gnueabihf-as",
+    "arm-linux-gnueabihf-ld",
+    "m68k-linux-gnu-as",
+    "m68k-linux-gnu-ld",
+    "powerpc-linux-gnu-as",
+    "powerpc-linux-gnu-ld"
+  ],
+  "checks": {
+    "explicit_compiler_bytes_invalidate_prior_success": {
+      "passed": true,
+      "sourceInventory": "source-inputs.json",
+      "sourceInventorySha256": "f0ee1b19f3ca39409d95f7a95fabb8bbd63af6c618fa0c27ba601c7145d4c619",
+      "sourceFileCount": 690,
+      "commands": [
+        {
+          "label": "compiler-initial",
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "scripts/build-native.py",
+            "-j",
+            "2",
+            "third_party/lemon/+lemon"
+          ],
+          "status": 0,
+          "expectedFailure": false
+        },
+        {
+          "label": "elf-lemon",
+          "command": [
+            "/workspace/scratch/b9c331231c53/.deps/debian/usr/lib/llvm-19/bin/llvm-readobj",
+            "--program-headers",
+            "--needed-libs",
+            ".obj/third_party/lemon/+lemon/lemon"
+          ],
+          "status": 0,
+          "expectedFailure": false
+        },
+        {
+          "label": "compiler-unchanged",
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "scripts/build-native.py",
+            "-j",
+            "2",
+            "third_party/lemon/+lemon"
+          ],
+          "status": 0,
+          "expectedFailure": false
+        },
+        {
+          "label": "compiler-replaced",
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "scripts/build-native.py",
+            "-j",
+            "2",
+            "third_party/lemon/+lemon"
+          ],
+          "status": 1,
+          "expectedFailure": true
+        },
+        {
+          "label": "compiler-recovered",
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "scripts/build-native.py",
+            "-j",
+            "2",
+            "third_party/lemon/+lemon"
+          ],
+          "status": 0,
+          "expectedFailure": false
+        },
+        {
+          "label": "compiler-final-unchanged",
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "scripts/build-native.py",
+            "-j",
+            "2",
+            "third_party/lemon/+lemon"
+          ],
+          "status": 0,
+          "expectedFailure": false
+        }
+      ],
+      "selectedCompilerRoles": [
+        "cc",
+        "hostcc",
+        "cxx",
+        "hostcxx"
+      ],
+      "sameSizeTimestampProviderMutation": true,
+      "failedBuildPreservesImage": true,
+      "providerPathsContainSpaces": true,
+      "recovery": true,
+      "unchangedBuildsAreNoOps": true
+    }
+  }
+}

@@ -1,0 +1,403 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "1a29a2935a2ba103a1e6b0954360901f8a2a92f3",
+  "sourceDirty": false,
+  "board": {
+    "commit": "7ae919fdd9c88901617d0379bb537152154868de",
+    "files": {
+      "package.json": {
+        "bytes": 2969,
+        "sha256": "ff91e0e077c6e39cea49f5c1f07219637fee72f206a670649178a6a09d5e3e8c"
+      },
+      "roms/cpm/bios.bin": {
+        "bytes": 527,
+        "sha256": "d12f911854cb093aaf396b90d53590043ccae7fde42db34472890e908cc6c2ec"
+      },
+      "roms/cpm/cpm22-64k.bin": {
+        "bytes": 5683,
+        "sha256": "e4d9e61e14325e405456eaee5b84e9baa1243f5eb9f8c45341872eeb62cf486d"
+      },
+      "src/ay-3-8912.js": {
+        "bytes": 14640,
+        "sha256": "cf34ec93b1a16c292a971e721b6d2ceb791a3a9739140d8c73f0b2aa5cfe3be1"
+      },
+      "src/buffer244.js": {
+        "bytes": 1097,
+        "sha256": "cabd1579bf709c174dca5c03fd0470cab3ded9526310c57c3f4d18c16fb335f2"
+      },
+      "src/cpm-system.js": {
+        "bytes": 9619,
+        "sha256": "87021d9a40c4c76d55031ac847b58363ce4b8df54dd777dd2facf9e43e4b1b62"
+      },
+      "src/instruction-debug-events.js": {
+        "bytes": 31969,
+        "sha256": "a9878350aac83b4392f1f77fc7cfa4030f4098e7ba021ee796d3b14a7421a206"
+      },
+      "src/latch374.js": {
+        "bytes": 1350,
+        "sha256": "78cab7db792dc201f5ae2451f7106d1e068e864d6e24bbd7e6b45fa160887772"
+      },
+      "src/machine-checkpoint.js": {
+        "bytes": 8280,
+        "sha256": "576a8420212a8eedaf89dc0dff27cb26e8a7e73c89162e242d65b8e1cc3f0139"
+      },
+      "src/mc6845.js": {
+        "bytes": 11618,
+        "sha256": "1619a819f53b152ccfe3eacf2b67b0768039ef609c82375007f6bbf373e570d8"
+      },
+      "src/mc6850.js": {
+        "bytes": 2854,
+        "sha256": "e987c5243a92a7b43533a99ff9bf2da29e0bd608a2417162c7b5dfeb1cb75889"
+      },
+      "src/tms9918.js": {
+        "bytes": 15097,
+        "sha256": "afa16b1f3cec6d6b7b41b0855be7c8f4d36312e3a8abd8421360b1ef403828b3"
+      },
+      "src/z80-ctc.js": {
+        "bytes": 6314,
+        "sha256": "ca07b685630a646fb22eabc095b6e4013009268c6a85b7168418accb52990c7f"
+      },
+      "src/z80-machine.js": {
+        "bytes": 34254,
+        "sha256": "1296db74640b24cd7f8c9e215a6d7eed9e40e00d407c1fbecaa00841860ee242"
+      },
+      "src/z80.js": {
+        "bytes": 36616,
+        "sha256": "2a83493f98a5c227680bef50dbf38f388e0be4f560a2a015b03aa875458f9b01"
+      },
+      "src/zx-tape.js": {
+        "bytes": 3391,
+        "sha256": "1fed055d60467bc0bf44a004f586fb7f21d8350814492fba2d29a3cbac69cc63"
+      },
+      "src/zx-ula.js": {
+        "bytes": 15389,
+        "sha256": "8665185fb88b4db0fac0e998a312f1460f1a4d79300743aa4d21ba995264f1ba"
+      }
+    }
+  },
+  "nativeAssemblerSelection": {
+    "cpmz80": "zmac",
+    "cpm8080": "zmac"
+  },
+  "targets": [
+    "cpmz80",
+    "cpm8080"
+  ],
+  "cases": [
+    {
+      "id": "embedded-console",
+      "sourceFile": "examples/brickwright/embedded-console.cow",
+      "stdout": "Cowgol embedded console\r\n-2147483648\r\n2147483647\r\n21\r\nno arguments\r\n",
+      "source": "# This uses native Cowgol arrays, pointers and division, beyond the reversible\n# Blocks conversion subset. The embedded-console C profile provides print calls.\ninclude \"cowgol.coh\";\ninclude \"brickwright.coh\";\ninclude \"argv.coh\";\n\nbw_print_text(\"Cowgol embedded console\");\nbw_print_number(-2147483648);\nbw_print_number(2147483647);\n\nvar values: int32[] := {21, -9, 30};\nvar pointer := &values[0];\nvar total: int32 := 0;\nvar index: uint8 := 0;\nwhile index < 3 loop\n    total := total + [pointer];\n    pointer := @next pointer;\n    index := index + 1;\nend loop;\nbw_print_number(total / 2);\n\nArgvInit();\nif ArgvNext() == nil then\n    bw_print_text(\"no arguments\");\nelse\n    ExitWithError();\nend if;\n",
+      "filename": "program.cow",
+      "sourceSha256": "4d06a4ebeb9740e14750836174196e86e4df5c3ee4475a7e6016e8e04cd6b618",
+      "native": {
+        "cpmz80": {
+          "path": "cpmz80-embedded-console.com",
+          "assembler": "zmac",
+          "bytes": 905,
+          "sha256": "62e2682d3b3d9225585eecda7370b21593d2dfcaea037a702ccc2c37d702309b"
+        },
+        "cpm8080": {
+          "path": "cpm8080-embedded-console.com",
+          "assembler": "zmac",
+          "bytes": 1059,
+          "sha256": "3ca112402dd509045579c47069b08c175401798b2e34de5fcf661f8056420e1a"
+        }
+      },
+      "targets": [
+        "cpmz80",
+        "cpm8080"
+      ]
+    },
+    {
+      "id": "case-boundaries",
+      "sourceFile": "tests/case-boundaries.test.cow",
+      "stdout": "case boundaries OK\r\n",
+      "source": "include \"cowgol.coh\";\n\n# Keep this fixture small enough for the ATmega168P and STC89C52RC.\n# A success line is printed only after every selector matched its label.\n\nsub check_int8(value: int8, expected: uint8) is\n\tvar selected: uint8;\n\tcase value is\n\t\twhen -128: selected := 1;\n\t\twhen -1: selected := 2;\n\t\twhen 0: selected := 3;\n\t\twhen 127: selected := 4;\n\t\twhen else: selected := 0;\n\tend case;\n\tif selected != expected then ExitWithError(); end if;\nend sub;\nvar initialised_int8: int8[] := {-128};\n\nsub check_uint8(value: uint8, expected: uint8) is\n\tvar selected: uint8;\n\tcase value is\n\t\twhen -128: selected := 1;\n\t\twhen -1: selected := 2;\n\t\twhen 0: selected := 3;\n\t\twhen 127: selected := 4;\n\t\twhen else: selected := 0;\n\tend case;\n\tif selected != expected then ExitWithError(); end if;\nend sub;\nvar initialised_uint8: uint8[] := {-128};\n\nsub check_int16(value: int16, expected: uint8) is\n\tvar selected: uint8;\n\tcase value is\n\t\twhen -32768: selected := 1;\n\t\twhen -1: selected := 2;\n\t\twhen 0: selected := 3;\n\t\twhen 32767: selected := 4;\n\t\twhen else: selected := 0;\n\tend case;\n\tif selected != expected then ExitWithError(); end if;\nend sub;\nvar initialised_int16: int16[] := {-32768};\n\nsub check_uint16(value: uint16, expected: uint8) is\n\tvar selected: uint8;\n\tcase value is\n\t\twhen -32768: selected := 1;\n\t\twhen -1: selected := 2;\n\t\twhen 0: selected := 3;\n\t\twhen 32767: selected := 4;\n\t\twhen else: selected := 0;\n\tend case;\n\tif selected != expected then ExitWithError(); end if;\nend sub;\nvar initialised_uint16: uint16[] := {-32768};\n\nsub check_int32(value: int32, expected: uint8) is\n\tvar selected: uint8;\n\tcase value is\n\t\twhen -2147483648: selected := 1;\n\t\twhen -1: selected := 2;\n\t\twhen 0: selected := 3;\n\t\twhen 2147483647: selected := 4;\n\t\twhen else: selected := 0;\n\tend case;\n\tif selected != expected then ExitWithError(); end if;\nend sub;\nvar initialised_int32: int32[] := {-2147483648};\n\nsub check_uint32(value: uint32, expected: uint8) is\n\tvar selected: uint8;\n\tcase value is\n\t\twhen -2147483648: selected := 1;\n\t\twhen -1: selected := 2;\n\t\twhen 0: selected := 3;\n\t\twhen 2147483647: selected := 4;\n\t\twhen else: selected := 0;\n\tend case;\n\tif selected != expected then ExitWithError(); end if;\nend sub;\nvar initialised_uint32: uint32[] := {-2147483648};\n\ncheck_int8(-128, 1);\ncheck_int8(-1, 2);\ncheck_int8(0, 3);\ncheck_int8(127, 4);\ncheck_int8(7, 0);\ncheck_int8(initialised_int8[0], 1);\ncheck_uint8(-128, 1);\ncheck_uint8(-1, 2);\ncheck_uint8(0, 3);\ncheck_uint8(127, 4);\ncheck_uint8(7, 0);\ncheck_uint8(initialised_uint8[0], 1);\ncheck_int16(-32768, 1);\ncheck_int16(-1, 2);\ncheck_int16(0, 3);\ncheck_int16(32767, 4);\ncheck_int16(7, 0);\ncheck_int16(initialised_int16[0], 1);\ncheck_uint16(-32768, 1);\ncheck_uint16(-1, 2);\ncheck_uint16(0, 3);\ncheck_uint16(32767, 4);\ncheck_uint16(7, 0);\ncheck_uint16(initialised_uint16[0], 1);\ncheck_int32(-2147483648, 1);\ncheck_int32(-1, 2);\ncheck_int32(0, 3);\ncheck_int32(2147483647, 4);\ncheck_int32(7, 0);\ncheck_int32(initialised_int32[0], 1);\ncheck_uint32(-2147483648, 1);\ncheck_uint32(-1, 2);\ncheck_uint32(0, 3);\ncheck_uint32(2147483647, 4);\ncheck_uint32(7, 0);\ncheck_uint32(initialised_uint32[0], 1);\nprint(\"case boundaries OK\\n\");\n",
+      "filename": "program.cow",
+      "sourceSha256": "80862cbcac3aeaddc6a192662960993be3e848d7c4d2601d76116435ba81955d",
+      "native": {
+        "cpmz80": {
+          "path": "cpmz80-case-boundaries.com",
+          "assembler": "zmac",
+          "bytes": 1077,
+          "sha256": "4de24af324d9abf8f6427f5f625c90ad62f79e3893ee76be89be123ab1bc7ea3"
+        },
+        "cpm8080": {
+          "path": "cpm8080-case-boundaries.com",
+          "assembler": "zmac",
+          "bytes": 1072,
+          "sha256": "b44b184e43ac13caeec0b6f137d0a24b4e1b625c855353404354e4bb65edc6b7"
+        }
+      },
+      "targets": [
+        "cpmz80",
+        "cpm8080"
+      ]
+    },
+    {
+      "id": "source-local-includes",
+      "filename": "src/main.cow",
+      "source": "include \"cowgol.coh\"; include \"value.coh\"; print_i8(VALUE); print_nl();\n",
+      "files": {
+        "src/value.coh": "const VALUE := 42;\n",
+        "extras/value.coh": "const VALUE := 83;\n",
+        "value.coh": "const VALUE := 99;\n"
+      },
+      "includeDirs": [
+        "extras"
+      ],
+      "stdout": "42\r\n",
+      "sourceSha256": "f91767deafb1b8c855416688a674a3696f9b64d8d178d46117063ab215e23bb4",
+      "native": {
+        "cpmz80": {
+          "path": "cpmz80-source-local-includes.com",
+          "assembler": "zmac",
+          "bytes": 391,
+          "sha256": "7653ec32712606d548a75a6c7b59c97aeb8697978ba632c2efd0a59df13e4ef1"
+        },
+        "cpm8080": {
+          "path": "cpm8080-source-local-includes.com",
+          "assembler": "zmac",
+          "bytes": 515,
+          "sha256": "12d2aa0048aaa16aa4a9de0e0698f416195991685630933edf3447492efeed96"
+        }
+      },
+      "targets": [
+        "cpmz80",
+        "cpm8080"
+      ]
+    },
+    {
+      "id": "ordered-includes",
+      "filename": "src/main.cow",
+      "source": "include \"cowgol.coh\"; include \"value.coh\"; print_i8(VALUE); print_nl();\n",
+      "files": {
+        "extra headers/value.coh": "const VALUE := 31;\n",
+        "fallback/value.coh": "const VALUE := 83;\n"
+      },
+      "includeDirs": [
+        "extra headers",
+        "fallback"
+      ],
+      "stdout": "31\r\n",
+      "sourceSha256": "f91767deafb1b8c855416688a674a3696f9b64d8d178d46117063ab215e23bb4",
+      "native": {
+        "cpmz80": {
+          "path": "cpmz80-ordered-includes.com",
+          "assembler": "zmac",
+          "bytes": 391,
+          "sha256": "c65aa9185b6498e8448c2557fced405c563f42e144b448072ef67eb9e10ced31"
+        },
+        "cpm8080": {
+          "path": "cpm8080-ordered-includes.com",
+          "assembler": "zmac",
+          "bytes": 515,
+          "sha256": "6d3f32d75eba7d7d847efced737f3eb6aff599341dc1983eed14ce8b9df46137"
+        }
+      },
+      "targets": [
+        "cpmz80",
+        "cpm8080"
+      ]
+    },
+    {
+      "id": "arguments-and-input",
+      "source": "include \"cowgol.coh\"; include \"argv.coh\"; ArgvInit(); loop var argument := ArgvNext(); if argument == nil then break; end if; print(argument); print_nl(); end loop; print_char(get_char()); print_nl();\n",
+      "argv": [
+        "ALPHA",
+        "BETA"
+      ],
+      "stdin": "q",
+      "stdout": "ALPHA\r\nBETA\r\nqq\r\n",
+      "filename": "program.cow",
+      "sourceSha256": "11ba983cb62ab37136f08a864ac38e29580177ff055627b7beb388848e4ea43b",
+      "native": {
+        "cpmz80": {
+          "path": "cpmz80-arguments-and-input.com",
+          "assembler": "zmac",
+          "bytes": 277,
+          "sha256": "1470909bd2c95e477df38952e338840dda3e320feeae4e312dd1eaf353569a1a"
+        },
+        "cpm8080": {
+          "path": "cpm8080-arguments-and-input.com",
+          "assembler": "zmac",
+          "bytes": 287,
+          "sha256": "6ce4358a9c3b0c37618de99779c73d564ce2f45a24f7c098999780fed64bf971"
+        }
+      },
+      "targets": [
+        "cpmz80",
+        "cpm8080"
+      ]
+    },
+    {
+      "id": "disk-roundtrip",
+      "source": "include \"cowgol.coh\"; include \"file.coh\"; var input: FCB; var output: FCB; var error: uint8; (error) := FCBOpenIn(&input, \"INPUT.TXT\"); if error != 0 then print(\"input open failed\\n\"); ExitWithError(); end if; (error) := FCBOpenOut(&output, \"RESULT.BIN\"); if error != 0 then print(\"output open failed\\n\"); ExitWithError(); end if; var count: uint8 := 0; while count < 3 loop var value := FCBGetChar(&input); FCBPutChar(&output, value + 1); count := count + 1; end loop; FCBPutChar(&output, 26); (error) := FCBClose(&input); (error) := FCBClose(&output); if error != 0 then print(\"close failed\\n\"); ExitWithError(); end if; (error) := FCBOpenIn(&input, \"RESULT.BIN\"); if error != 0 then print(\"reopen failed\\n\"); ExitWithError(); end if; count := 0; while count < 3 loop print_char(FCBGetChar(&input)); count := count + 1; end loop; (error) := FCBClose(&input); print_nl();\n",
+      "diskFiles": {
+        "INPUT.TXT": "abc"
+      },
+      "expectedFiles": {
+        "INPUT.TXT": [
+          97,
+          98,
+          99
+        ],
+        "RESULT.BIN": [
+          98,
+          99,
+          100,
+          26
+        ]
+      },
+      "stdout": "bcd\r\n",
+      "filename": "program.cow",
+      "sourceSha256": "2df208a00e15c81169c4d9d4b81edbf8e988d66660c8e17fb717a67c58c534d5",
+      "native": {
+        "cpmz80": {
+          "path": "cpmz80-disk-roundtrip.com",
+          "assembler": "zmac",
+          "bytes": 1178,
+          "sha256": "c7d13397df04e9b07d596572161169993304c1a57ada0ce0296a9ecc076a4ce9"
+        },
+        "cpm8080": {
+          "path": "cpm8080-disk-roundtrip.com",
+          "assembler": "zmac",
+          "bytes": 1219,
+          "sha256": "0be0ab54c4e8fe1eac7ccd6857d3191d199fd0f0f453c4dd89a06e09787b0496"
+        }
+      },
+      "targets": [
+        "cpmz80",
+        "cpm8080"
+      ]
+    },
+    {
+      "id": "prompt-is-program-text",
+      "source": "include \"cowgol.coh\"; print(\"A>\\nprogram continued\\n\");\n",
+      "stdout": "A>\r\nprogram continued\r\n",
+      "filename": "program.cow",
+      "sourceSha256": "380cc8200a5bdfbf5e9324a8f919ce53123c945a45e4f8f4c5cf666c6b7ab075",
+      "native": {
+        "cpmz80": {
+          "path": "cpmz80-prompt-is-program-text.com",
+          "assembler": "zmac",
+          "bytes": 102,
+          "sha256": "07b1f5b7017ebf7a4907774d1a001ca92504416a669b5861c147790e515aef87"
+        },
+        "cpm8080": {
+          "path": "cpm8080-prompt-is-program-text.com",
+          "assembler": "zmac",
+          "bytes": 105,
+          "sha256": "89023e7dad8805b555638151a5ed9e37c3e07dcf46569097dbf889644a1311e1"
+        }
+      },
+      "targets": [
+        "cpmz80",
+        "cpm8080"
+      ]
+    },
+    {
+      "id": "z80-unsigned-dword",
+      "targets": [
+        "cpmz80"
+      ],
+      "sourceFile": "tests/cowasmz80/fixtures/unsigned-dword.cow",
+      "stdout": "00000000\r\n80000000\r\nffffffff\r\n",
+      "source": "include \"cowgol.coh\";\n\n# These are actual uint32 initializers, not assembler-only probes. Their\n# generated DWORD values cross both the signed-32 boundary and UINT32_MAX.\nvar values: uint32[] := {0, 2147483648, 4294967295};\nvar index: @indexof values := 0;\nwhile index < @sizeof values loop\n    print_hex_i32(values[index]);\n    print_nl();\n    index := index + 1;\nend loop;\n",
+      "filename": "program.cow",
+      "sourceSha256": "0cbbe517f6ca4ff2f295bf822fcd82f51b5c2efd52751aa2fa4784b0f4d4e1c3",
+      "native": {
+        "cpmz80": {
+          "path": "cpmz80-z80-unsigned-dword.com",
+          "assembler": "zmac",
+          "bytes": 265,
+          "sha256": "a4b121b0798e53f35241602025d9119b20f1f48ce224c275e3453c21d59bc9f9"
+        }
+      }
+    },
+    {
+      "id": "z80-indexed-long",
+      "targets": [
+        "cpmz80"
+      ],
+      "sourceFile": "tests/cowasmz80/fixtures/indexed-long.cow",
+      "stdout": "37 91\r\nindexed long branch complete\r\n",
+      "source": "include \"cowgol.coh\";\n\n# Exercise signed indexed boundaries and the public inline-assembly route\n# inside a complete compiler-generated CP/M application. The JR must grow\n# across the 256-byte data area; only the two written bytes are observed.\n# Initialize every padding byte explicitly so the byte comparison has a\n# defined oracle. The optional zmac reference can retain earlier-pass bytes\n# inside DS storage after branch promotion; owned DS instead zero-fills it.\nvar low: uint8;\nvar high: uint8;\n@asm \"push ix\";\n@asm \"push iy\";\n@asm \"jr z80pilot_after_data\";\n@asm \"z80pilot_data:\";\n@asm \"db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\";\n@asm \"db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\";\n@asm \"db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\";\n@asm \"db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\";\n@asm \"db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\";\n@asm \"db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\";\n@asm \"db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\";\n@asm \"db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\";\n@asm \"db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\";\n@asm \"db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\";\n@asm \"db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\";\n@asm \"db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\";\n@asm \"db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\";\n@asm \"db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\";\n@asm \"db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\";\n@asm \"db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\";\n@asm \"z80pilot_after_data:\";\n@asm \"ld ix,z80pilot_data+128\";\n@asm \"ld iy,z80pilot_data+128\";\n@asm \"ld (ix-128),37\";\n@asm \"ld (iy+127),91\";\n@asm \"ld a,(ix-128)\";\n@asm \"ld (\", low, \"),a\";\n@asm \"ld a,(iy+127)\";\n@asm \"ld (\", high, \"),a\";\n@asm \"pop iy\";\n@asm \"pop ix\";\nprint_i8(low);\nprint_char(' ');\nprint_i8(high);\nprint_nl();\nprint(\"indexed long branch complete\\n\");\n",
+      "filename": "program.cow",
+      "sourceSha256": "97dca87aeac59990fd77238d9c0e06dfb89caee67cab4f9e252624e60b64e491",
+      "native": {
+        "cpmz80": {
+          "path": "cpmz80-z80-indexed-long.com",
+          "assembler": "zmac",
+          "bytes": 734,
+          "sha256": "f0b3637f3ae14bebbd30a3f183dd7598fc0996f673c8042db8d398c72559ec2b"
+        }
+      }
+    },
+    {
+      "id": "z80-intel-aliases",
+      "targets": [
+        "cpmz80"
+      ],
+      "sourceFile": "tests/cowasmz80/fixtures/intel-aliases.cow",
+      "stdout": "42 77 91\r\n",
+      "source": "include \"cowgol.coh\";\n\n# Independently authored compatibility witness: mix Intel MVI/STA and Z80\n# LD in a complete application, including Intel M for indirect HL storage.\nvar first: uint8;\nvar second: uint8;\nvar third: uint8;\n@asm \"assert __write_first-__skipped == 2\";\n@asm \"assert __skipped+2 <= __write_first\";\n@asm \"jr __write_first\";\n@asm \"__skipped:\";\n@asm \"mvi a,0\";\n@asm \"__write_first:\";\n@asm \"mvi a,42\";\n@asm \"sta \", first;\n@asm \"mvi e,77\";\n@asm \"ld a,e\";\n@asm \"sta \", second;\n@asm \"ld hl,\", third;\n@asm \"mvi m,91\";\n@asm \"jr __after_text\";\n@asm \"__text: defm \\\"Mixed$\\\",'\\\"',0\";\n@asm \"__after_text:\";\nprint_i8(first);\nprint_char(' ');\nprint_i8(second);\nprint_char(' ');\nprint_i8(third);\nprint_nl();\n",
+      "filename": "program.cow",
+      "sourceSha256": "7395bc110913d0566ffe6b8911518a1a01da6e43bdde9185190c2172e440dc50",
+      "native": {
+        "cpmz80": {
+          "path": "cpmz80-z80-intel-aliases.com",
+          "assembler": "zmac",
+          "bytes": 444,
+          "sha256": "ec4f292061759340b7a735868e65a33f69cc5bb4f901766673e3b54e103d33a4"
+        }
+      }
+    },
+    {
+      "id": "z80-batch-relaxation",
+      "targets": [
+        "cpmz80"
+      ],
+      "sourceFile": "tests/cowasmz80/fixtures/batch-relaxation.cow",
+      "stdout": "batch relaxation complete\r\n",
+      "source": "include \"cowgol.coh\";\n\n# Independently authored full application: 130 far branches grow to JP,\n# while the following JR must remain a one-byte displacement over NOP.\n# Explicit initialized padding makes the current emitted extent unambiguous.\n# The raw reference has a stale final byte; both producer paths must publish\n# identical complete COM images and still execute this independent output.\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_far\";\n@asm \"jr __batch_near\";\n@asm \"nop\";\n@asm \"__batch_near:\";\n@asm \"db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\";\n@asm \"db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\";\n@asm \"db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\";\n@asm \"db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\";\n@asm \"db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\";\n@asm \"db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\";\n@asm \"db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\";\n@asm \"db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\";\n@asm \"db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\";\n@asm \"db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\";\n@asm \"db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\";\n@asm \"db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\";\n@asm \"db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\";\n@asm \"db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\";\n@asm \"db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\";\n@asm \"db 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\";\n@asm \"__batch_far:\";\nprint(\"batch relaxation complete\\n\");\n",
+      "filename": "program.cow",
+      "sourceSha256": "0faa15db382a08f83b47b0ca559d73070e6a540ad2944c68f8cf4b2b60adb48b",
+      "native": {
+        "cpmz80": {
+          "path": "cpmz80-z80-batch-relaxation.com",
+          "assembler": "zmac",
+          "bytes": 756,
+          "sha256": "16f6cac89f0de32fee752ca45753e26159325fcca679292782f0eb76b730b5b1"
+        }
+      }
+    }
+  ],
+  "loop": {
+    "id": "entered-loop",
+    "source": "include \"cowgol.coh\"; var first: uint8 := 1; loop if first != 0 then first := 0; print(\"COWGOL_ENTERED_LOOP\\n\"); end if; end loop;\n",
+    "marker": "COWGOL_ENTERED_LOOP\r\n",
+    "filename": "program.cow",
+    "sourceSha256": "c393fee3868590f839c0f84afeb21d271c9098dc2efa3d43f7d4a99598284412",
+    "native": {
+      "cpmz80": {
+        "path": "cpmz80-entered-loop.com",
+        "assembler": "zmac",
+        "bytes": 118,
+        "sha256": "c607a016d04d079f15dc377c32792d7298f01dcc568346774c170c8f7d6f5601"
+      },
+      "cpm8080": {
+        "path": "cpm8080-entered-loop.com",
+        "assembler": "zmac",
+        "bytes": 123,
+        "sha256": "6275d8a3e26e66c2d317028ec4886f806e7447303a5414878ee1eb745ed6da67"
+      }
+    },
+    "targets": [
+      "cpmz80",
+      "cpm8080"
+    ]
+  }
+}

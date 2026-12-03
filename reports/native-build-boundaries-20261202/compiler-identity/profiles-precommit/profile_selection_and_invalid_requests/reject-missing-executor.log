@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/d0c7279add5e/review-profile-qualification/profile_selection_and_invalid_requests/source/build/ab.py", line 782, in <module>
+    main()
+  File "/workspace/scratch/d0c7279add5e/review-profile-qualification/profile_selection_and_invalid_requests/source/build/ab.py", line 768, in main
+    loadbuildfile(f)
+  File "/workspace/scratch/d0c7279add5e/review-profile-qualification/profile_selection_and_invalid_requests/source/build/ab.py", line 495, in loadbuildfile
+    spec.loader.exec_module(module)
+  File "/workspace/scratch/d0c7279add5e/review-profile-qualification/profile_selection_and_invalid_requests/source/build/ab.py", line 98, in exec_module
+    super(SourceFileLoader, self).exec_module(module)
+  File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "build.py", line 3, in <module>
+    import config
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "/workspace/scratch/d0c7279add5e/review-profile-qualification/profile_selection_and_invalid_requests/source/build/ab.py", line 98, in exec_module
+    super(SourceFileLoader, self).exec_module(module)
+  File "config.py", line 55, in <module>
+    raise ValueError(f"{'check' if group is declaration['executor'] else 'target'}/{name} requires {group['name']} source {source}")
+ValueError: check/ncpm requires cpmemu source tools/cpmemu
+cowgol native build: Command '['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3', '-B', '-X', 'pycache_prefix=/workspace/scratch/d0c7279add5e/review-profile-qualification/profile_selection_and_invalid_requests/source/.obj/__pycache__/044f7ec53990591d68de8d96d573680aa07dee6122a7b86a9226476ec35dc404', 'build/ab.py', '-o', '.obj/.graph-m2e53v58', '-v', '.obj/.graph-m2e53v58/vars.txt', '-q', 'build.py']' returned non-zero exit status 1.

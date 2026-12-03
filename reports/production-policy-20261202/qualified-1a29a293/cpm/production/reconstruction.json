@@ -1,0 +1,128 @@
+{
+  "sourceCommit": "1a29a2935a2ba103a1e6b0954360901f8a2a92f3",
+  "packageVariant": "production",
+  "compilerVersion": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.64 (a1fe3902bf73a3802eae0357d273d0e37ea79898)",
+  "byteIdenticalPayloads": 24,
+  "files": [
+    {
+      "path": "COPYING",
+      "size": 1301,
+      "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+    },
+    {
+      "path": "COPYING.brickwright",
+      "size": 1698,
+      "sha256": "35f59742bfd31757a93484a451a1a6594f33b5bbd159024710023ed80e75c77e"
+    },
+    {
+      "path": "COPYING.compiler-rt",
+      "size": 16708,
+      "sha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d"
+    },
+    {
+      "path": "COPYING.emscripten",
+      "size": 5093,
+      "sha256": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86"
+    },
+    {
+      "path": "COPYING.libcxx",
+      "size": 16703,
+      "sha256": "539dd7aed86e8a4f12cbdd0e6c50c189c7d74847e4fecc64ce2c6ee3a01da38b"
+    },
+    {
+      "path": "COPYING.libcxxabi",
+      "size": 16706,
+      "sha256": "e2b35be49f7284a45b7baca8fc7b3ab7440e7902392b2528a457816b5bb2a15c"
+    },
+    {
+      "path": "COPYING.musl",
+      "size": 6204,
+      "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af"
+    },
+    {
+      "path": "board-host.mjs",
+      "size": 14925,
+      "sha256": "370bd1f712225e9746e1b637a3510e0af5196bd46b4489430c4fce51e1eb5b12"
+    },
+    {
+      "path": "cowasm-8080.mjs",
+      "size": 60917,
+      "sha256": "02d8cb665e8d753477f9882c542b919de416ce6cd1c787949893fef6bff3ca53"
+    },
+    {
+      "path": "cowasm-8080.wasm",
+      "size": 51913,
+      "sha256": "fa408683a9f55c800bcfc5695dbcf390f15bdf0b79892c4a51a3b455766b4032"
+    },
+    {
+      "path": "cowasm-z80.mjs",
+      "size": 60915,
+      "sha256": "e06d11b45902aa6eccb291c93f8c6d7b3477b79edbce309958e184eefd7ddeb2"
+    },
+    {
+      "path": "cowasm-z80.wasm",
+      "size": 69064,
+      "sha256": "e52bf09444ff41de31f65dbd8e6fc41882b484718e22fa060a5122dfd2ed25ad"
+    },
+    {
+      "path": "cowbe-8080.mjs",
+      "size": 60915,
+      "sha256": "cc9242effb89d6402cd2fcefab9ecba8773c54762f0acb4ae602c37fe09f777a"
+    },
+    {
+      "path": "cowbe-8080.wasm",
+      "size": 103494,
+      "sha256": "7e1580d1401d7f93ce3d6f356bcf626cc1b2b5784fff93cf1df63308f9111585"
+    },
+    {
+      "path": "cowbe-z80.mjs",
+      "size": 60913,
+      "sha256": "043d1e2354dc688e8d85ab5182dcb5ff645b103b08911c1149a4791b2733da51"
+    },
+    {
+      "path": "cowbe-z80.wasm",
+      "size": 119903,
+      "sha256": "11079083cf3509088065e6f9ba109a2f10c37b0f775b78a98967b904c8a8ea0f"
+    },
+    {
+      "path": "cowfe-16bit.mjs",
+      "size": 60917,
+      "sha256": "dddd863b54538849d8a3451106e325a8afaed0d6042621fa5780fc586949dc40"
+    },
+    {
+      "path": "cowfe-16bit.wasm",
+      "size": 130650,
+      "sha256": "d7aa2831b7fde4721cfc6232da9f6d07285e2b3602cde97590156fe32a4410cf"
+    },
+    {
+      "path": "cowgol-cpm.mjs",
+      "size": 29406,
+      "sha256": "d0118335a33f954730511cf82d8b26a489b940ce4756681299107302d79e737b"
+    },
+    {
+      "path": "cowlink-ncpm.mjs",
+      "size": 60919,
+      "sha256": "952b69257ddc7775efbb6fdf2c0e29c5c59d7bf6e7c3edf2e5be9fd349414a7b"
+    },
+    {
+      "path": "cowlink-ncpm.wasm",
+      "size": 33015,
+      "sha256": "5bede136e7f995b70c69bf7eb6a674479e89ccfbdbbf33982298aadfd70f4f72"
+    },
+    {
+      "path": "cowlink-ncpmz.mjs",
+      "size": 60921,
+      "sha256": "15736af92abf4c530f8a76a8118ff8cec3d4ac1df2fa18ed68920e04071cd0d7"
+    },
+    {
+      "path": "cowlink-ncpmz.wasm",
+      "size": 33015,
+      "sha256": "fd106c86f17f6cdfa30fbb0062296562a60a1cb04518c78985fc5da102f6aa32"
+    },
+    {
+      "path": "runtime.json",
+      "size": 69910,
+      "sha256": "a343025cb23019ba30c9809e86d983ed4c018ee9549b0baf316ada0774e59032"
+    }
+  ]
+}

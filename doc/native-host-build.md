@@ -53,6 +53,13 @@ Changing a tool, provider or generator selection invalidates the corresponding
 build. Failed graph generation returns failure before Ninja executes and
 leaves previously published programs intact.
 
+Explicit `CC`, `HOSTCC`, `CXX` and `HOSTCXX` selections participate in that
+receipt too. It records the resolved executable and literal file arguments,
+including named wrapper scripts. Replacing those bytes invalidates the build
+even when the path, size and timestamp stay unchanged. Optional C++ providers
+are recorded without executing them or requiring them for a C-only goal.
+This does not inventory arbitrary files or libraries loaded inside a wrapper.
+
 ## Explicit compatibility and reference routes
 
 GNU Make and the retained external tools remain available when selected:
@@ -84,6 +91,12 @@ one executable each. Use the caller's `CC`/`--cc` override for a different
 compiler contract. The normal wrapper rejects forwarded/configuration options,
 secondary outputs and output aliases before invoking Clang, validates ELF
 architecture/static linkage, and publishes only a successful staged result.
+
+Response-file tokens are also rejected when supplied as option values, such as
+`-I @arguments.rsp`: Clang would expand them before parsing the include option.
+Literal joined paths such as `-I@headers` remain valid. An explicit `-x c`
+supports extensionless C input; the wrapper restores ordinary file-type
+handling before adding its runtime objects and archives.
 
 ## Evidence and remaining boundaries
 

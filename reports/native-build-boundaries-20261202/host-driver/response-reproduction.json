@@ -1,0 +1,48 @@
+{
+  "baselineCommit": "208c85ba40a662aa1f92780b233797628660d371",
+  "compiler": "Debian clang version 19.1.7 (3+b1)",
+  "cases": [
+    {
+      "label": "baseline",
+      "driver": "/workspace/scratch/b9c331231c53/cowgol/scripts/host-cc.py",
+      "driverSha256": "6546d886406d9dcaa4ceb62ff9c708275ba230ea468af587fc99ac7e0c364ee3",
+      "command": [
+        "python3",
+        "/workspace/scratch/b9c331231c53/cowgol/scripts/host-cc.py",
+        "-I",
+        "@/workspace/scratch/d0c7279add5e/review-host/response-baseline/escape.rsp",
+        "/workspace/scratch/d0c7279add5e/review-host/response-baseline/program.c",
+        "-o",
+        "/workspace/scratch/d0c7279add5e/review-host/response-baseline/program"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "sourcePreserved": true,
+      "unrelatedFilePreserved": false,
+      "priorOutputPreserved": false,
+      "victimSize": 220,
+      "victimPrefixHex": "4449414701080000"
+    },
+    {
+      "label": "repaired",
+      "driver": "/workspace/scratch/d0c7279add5e/cowgol/scripts/host-cc.py",
+      "driverSha256": "325293b713b185f1853c429c8871aa7527ea37dc428bcb3352473f336c2b36da",
+      "command": [
+        "python3",
+        "/workspace/scratch/d0c7279add5e/cowgol/scripts/host-cc.py",
+        "-I",
+        "@/workspace/scratch/d0c7279add5e/review-host/response-repaired/escape.rsp",
+        "/workspace/scratch/d0c7279add5e/review-host/response-repaired/program.c",
+        "-o",
+        "/workspace/scratch/d0c7279add5e/review-host/response-repaired/program"
+      ],
+      "returncode": 1,
+      "stderr": "host-cc: response-file option values require an explicit CC/--cc provider\n",
+      "sourcePreserved": true,
+      "unrelatedFilePreserved": true,
+      "priorOutputPreserved": true,
+      "victimSize": 27,
+      "victimPrefixHex": "70726576696f7573"
+    }
+  ]
+}

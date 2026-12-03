@@ -13,6 +13,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import shlex
 import shutil
 import subprocess
 import sys
@@ -259,6 +260,61 @@ class PermissiveNativeBuildTests(unittest.TestCase):
         self.record.update(passed=True, hostFixtureExecutions=46,
                            bootstrapCandidatesBuilt=True, cpmPackageInputsSha256=stages,
                            inspectedStaticCompilerStages=7)
+
+    def test_explicit_compiler_bytes_invalidate_prior_success(self):
+        # Use the real normal compiler through a selected wrapper. CC/HOSTCC
+        # exercise a literal file argument; CXX/HOSTCXX exercise an executable
+        # path containing spaces, without requiring any C++ compilation.
+        provider = self.case / "selected tools" / "compiler wrapper.py"
+        provider.parent.mkdir()
+        provider.write_text(
+            f"#!{sys.executable}\nimport os,sys\nFAIL = 0\n"
+            "if FAIL:\n"
+            "    sys.stderr.write('changed explicit compiler invoked\\n')\n"
+            "    raise SystemExit(93)\n"
+            f"os.execv({sys.executable!r}, [{sys.executable!r}, "
+            f"{str(self.source / 'scripts/host-cc.py')!r}, *sys.argv[1:]])\n")
+        provider.chmod(0o755)
+        command = shlex.join([sys.executable, str(provider)])
+        self.environment.update(CC=command, HOSTCC=command,
+                                CXX=shlex.quote(str(provider)), HOSTCXX=shlex.quote(str(provider)))
+        goal = "third_party/lemon/+lemon"
+        self.build("compiler-initial", goal)
+        output = self.source / ".obj/third_party/lemon/+lemon/lemon"
+        original_image = digest(output)
+        self.inspect_static_host(output.relative_to(self.source).as_posix())
+        receipt_path = self.source / ".obj/host-toolchain.json"
+        original_receipt = receipt_path.read_bytes()
+
+        def provider_roles():
+            inputs = json.loads(receipt_path.read_text())["buildToolInputs"]
+            selected = [item for item in inputs if item["path"] == str(provider.resolve())]
+            self.assertTrue(all(item["sha256"] == digest(provider) for item in selected))
+            return {item["role"] for item in selected}
+
+        self.assertEqual(provider_roles(), {"cc", "hostcc", "cxx", "hostcxx"})
+        self.assertIn("ninja: no work to do.", self.build("compiler-unchanged", goal))
+        original_provider, stamp = provider.read_bytes(), provider.stat()
+        changed = original_provider.replace(b"FAIL = 0", b"FAIL = 1", 1)
+        self.assertNotEqual(changed, original_provider)
+        self.assertEqual(len(changed), len(original_provider))
+        try:
+            provider.write_bytes(changed)
+            os.utime(provider, ns=(stamp.st_atime_ns, stamp.st_mtime_ns))
+            self.build("compiler-replaced", goal, failure="changed explicit compiler invoked")
+            self.assertNotEqual(receipt_path.read_bytes(), original_receipt)
+            self.assertEqual(provider_roles(), {"cc", "hostcc", "cxx", "hostcxx"})
+            self.assertEqual(digest(output), original_image)
+        finally:
+            provider.write_bytes(original_provider)
+            os.utime(provider, ns=(stamp.st_atime_ns, stamp.st_mtime_ns))
+        self.build("compiler-recovered", goal)
+        self.assertEqual(receipt_path.read_bytes(), original_receipt)
+        self.assertEqual(digest(output), original_image)
+        self.assertIn("ninja: no work to do.", self.build("compiler-final-unchanged", goal))
+        self.record.update(passed=True, selectedCompilerRoles=["cc", "hostcc", "cxx", "hostcxx"],
+                           sameSizeTimestampProviderMutation=True, failedBuildPreservesImage=True,
+                           providerPathsContainSpaces=True, recovery=True, unchangedBuildsAreNoOps=True)
 
 
 if __name__ == "__main__":

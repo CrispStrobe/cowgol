@@ -75,6 +75,28 @@ def command(value, description):
     return words
 
 
+def command_file_inputs(role, value):
+    """Fingerprint a selected executable and literal file arguments.
+
+    Resolving an optional provider here must not execute it or require that
+    provider for an unrelated goal. The recorded command still invalidates
+    the graph when an unavailable provider becomes available or disappears.
+    Named wrapper scripts are inputs too, including paths containing spaces.
+    """
+    words = shlex.split(value) if isinstance(value, str) else list(value)
+    if not words:
+        return []
+    executable = shutil.which(words[0])
+    paths = ([Path(executable)] if executable else []) + [Path(word) for word in words[1:]]
+    inputs = {}
+    for path in paths:
+        if path.is_file():
+            path = path.resolve()
+            inputs[str(path)] = {"role": role, "path": str(path),
+                                 "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+    return list(inputs.values())
+
+
 def graph_sources():
     # Do not traverse generated sandboxes, dependencies or evidence archives.
     paths = {ROOT / "build.py", ROOT / "config.py", ROOT / "native_targets.py",
@@ -163,15 +185,6 @@ def build(args):
                    "newgenPreprocessor": environment["COWGOL_NG_PREPROCESSOR"],
                    "newgenLexer": environment["COWGOL_NEWGEN_LEXER"],
                    "includeZmacReference": environment.get("COWGOL_INCLUDE_ZMAC_REFERENCE", "0")}
-    description["buildToolInputs"] = []
-    for role, words in (("python", python), ("ninja", ninja), ("ar", shlex.split(ar)),
-                        ("hostar", shlex.split(hostar)), ("lua", shlex.split(lua))):
-        for word in words:
-            path = Path(word)
-            if path.is_file():
-                path = path.resolve()
-                description["buildToolInputs"].append({"role": role, "path": str(path),
-                    "sha256": hashlib.sha256(path.read_bytes()).hexdigest()})
     if cc == host_cc or hostcc == host_cc:
         result = subprocess.run([*python, str(ROOT / "scripts/host-cc.py"), "--describe"],
                                 env=environment, capture_output=True, text=True, check=True)
@@ -196,6 +209,14 @@ def build(args):
     if defaults["AB_SANDBOX"] not in ("yes", "no"):
         raise ValueError("AB_SANDBOX must be yes or no")
     description["buildVariables"] = defaults
+    description["buildToolInputs"] = [
+        item
+        for role, selected in (("python", python), ("ninja", ninja), ("ar", ar),
+                               ("hostar", hostar), ("lua", lua), ("cc", cc),
+                               ("hostcc", hostcc), ("cxx", defaults["CXX"]),
+                               ("hostcxx", defaults["HOSTCXX"]))
+        for item in command_file_inputs(role, selected)
+    ]
     inputs = [{"path": path.relative_to(ROOT).as_posix(), "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
               for path in graph_sources()]
     signature = hashlib.sha256(json.dumps(inputs, sort_keys=True).encode()).hexdigest()

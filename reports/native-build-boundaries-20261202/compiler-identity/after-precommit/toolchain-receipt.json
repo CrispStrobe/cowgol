@@ -1,0 +1,341 @@
+{
+  "ar": "/workspace/scratch/b9c331231c53/.deps/debian/usr/lib/llvm-19/bin/llvm-ar",
+  "buildToolInputs": [
+    {
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+      "role": "python",
+      "sha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5"
+    },
+    {
+      "path": "/workspace/scratch/b9c331231c53/.deps/debian/usr/bin/ninja",
+      "role": "ninja",
+      "sha256": "e8e646527e23aa7a66d0f04b86b89f1bb2f25edcc1c5e402a0989e5364c8779b"
+    },
+    {
+      "path": "/workspace/scratch/b9c331231c53/.deps/debian/usr/lib/llvm-19/bin/llvm-ar",
+      "role": "ar",
+      "sha256": "e15ccf58a2db49c1d9589a515bebc191abee12db35c809f092a70ed8e1ea2f8e"
+    },
+    {
+      "path": "/workspace/scratch/b9c331231c53/.deps/debian/usr/lib/llvm-19/bin/llvm-ar",
+      "role": "hostar",
+      "sha256": "e15ccf58a2db49c1d9589a515bebc191abee12db35c809f092a70ed8e1ea2f8e"
+    },
+    {
+      "path": "/workspace/scratch/b9c331231c53/.deps/debian/usr/bin/lua5.4",
+      "role": "lua",
+      "sha256": "f895ac4a6d717f76e709a88e6c9b5b49272f0d07436edd235569afd9ed791307"
+    },
+    {
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+      "role": "cc",
+      "sha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5"
+    },
+    {
+      "path": "/workspace/scratch/d0c7279add5e/review-qualification/explicit_compiler_bytes_invalidate_prior_success/selected tools/compiler wrapper.py",
+      "role": "cc",
+      "sha256": "8dbc4613eb11cf9e8eae5cd69e8d22c5e571cce491c8691ed0f1b4022b650faf"
+    },
+    {
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+      "role": "hostcc",
+      "sha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5"
+    },
+    {
+      "path": "/workspace/scratch/d0c7279add5e/review-qualification/explicit_compiler_bytes_invalidate_prior_success/selected tools/compiler wrapper.py",
+      "role": "hostcc",
+      "sha256": "8dbc4613eb11cf9e8eae5cd69e8d22c5e571cce491c8691ed0f1b4022b650faf"
+    },
+    {
+      "path": "/workspace/scratch/d0c7279add5e/review-qualification/explicit_compiler_bytes_invalidate_prior_success/selected tools/compiler wrapper.py",
+      "role": "cxx",
+      "sha256": "8dbc4613eb11cf9e8eae5cd69e8d22c5e571cce491c8691ed0f1b4022b650faf"
+    },
+    {
+      "path": "/workspace/scratch/d0c7279add5e/review-qualification/explicit_compiler_bytes_invalidate_prior_success/selected tools/compiler wrapper.py",
+      "role": "hostcxx",
+      "sha256": "8dbc4613eb11cf9e8eae5cd69e8d22c5e571cce491c8691ed0f1b4022b650faf"
+    }
+  ],
+  "buildVariables": {
+    "AB_SANDBOX": "yes",
+    "AR": "/workspace/scratch/b9c331231c53/.deps/debian/usr/lib/llvm-19/bin/llvm-ar",
+    "CC": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 '/workspace/scratch/d0c7279add5e/review-qualification/explicit_compiler_bytes_invalidate_prior_success/selected tools/compiler wrapper.py'",
+    "CFLAGS": "-g -O0",
+    "CHRONIC": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 /workspace/scratch/d0c7279add5e/review-qualification/explicit_compiler_bytes_invalidate_prior_success/source/scripts/build-host-tools.py quiet",
+    "COWGOL_HOST_TOOLCHAIN_FILE": ".obj/host-toolchain.json",
+    "CP": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 /workspace/scratch/d0c7279add5e/review-qualification/explicit_compiler_bytes_invalidate_prior_success/source/scripts/build-host-tools.py copy",
+    "CXX": "'/workspace/scratch/d0c7279add5e/review-qualification/explicit_compiler_bytes_invalidate_prior_success/selected tools/compiler wrapper.py'",
+    "CXXFLAGS": "-g -O0",
+    "ECHO": "echo",
+    "EXT": "",
+    "HOSTAR": "/workspace/scratch/b9c331231c53/.deps/debian/usr/lib/llvm-19/bin/llvm-ar",
+    "HOSTCC": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 '/workspace/scratch/d0c7279add5e/review-qualification/explicit_compiler_bytes_invalidate_prior_success/selected tools/compiler wrapper.py'",
+    "HOSTCFLAGS": "-g -O0",
+    "HOSTCXX": "'/workspace/scratch/d0c7279add5e/review-qualification/explicit_compiler_bytes_invalidate_prior_success/selected tools/compiler wrapper.py'",
+    "HOSTCXXFLAGS": "-g -O0",
+    "HOSTLDFLAGS": "-g",
+    "HOST_PKG_CONFIG": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 /workspace/scratch/d0c7279add5e/review-qualification/explicit_compiler_bytes_invalidate_prior_success/source/scripts/build-host-tools.py no-pkgconfig",
+    "HOST_TOOLS": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 /workspace/scratch/d0c7279add5e/review-qualification/explicit_compiler_bytes_invalidate_prior_success/source/scripts/build-host-tools.py",
+    "LDFLAGS": "-g",
+    "LINUX": "yes",
+    "LUA": "/workspace/scratch/b9c331231c53/.deps/bin/lua",
+    "OBJ": ".obj",
+    "OSX": "no",
+    "PKG_CONFIG": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 /workspace/scratch/d0c7279add5e/review-qualification/explicit_compiler_bytes_invalidate_prior_success/source/scripts/build-host-tools.py no-pkgconfig",
+    "PYTHON": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "SHELL": "/bin/sh",
+    "TOUCH": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 /workspace/scratch/d0c7279add5e/review-qualification/explicit_compiler_bytes_invalidate_prior_success/source/scripts/build-host-tools.py touch",
+    "WINDOWS": "no"
+  },
+  "cc": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 '/workspace/scratch/d0c7279add5e/review-qualification/explicit_compiler_bytes_invalidate_prior_success/selected tools/compiler wrapper.py'",
+  "graphSources": [
+    {
+      "path": "bootstrap/build.py",
+      "sha256": "5372978c54f2bdb938cabf8b0eefeaaf0488bccea357990e567244a8f226c197"
+    },
+    {
+      "path": "build/_manifest.py",
+      "sha256": "9078f4c98c9237b093eea2e63d3e6ba234b18e4633b8e23d5f23fc5b3b9a4bf3"
+    },
+    {
+      "path": "build/_objectify.py",
+      "sha256": "5f8f302ee9d94db6c786f5c90ac7e0027e5f408db2d5164afe95896e78109c07"
+    },
+    {
+      "path": "build/_sandbox.py",
+      "sha256": "0fef59e7abe9330e89b3c9ce3c4a9b7937df0a741158d3abe6315c088856e3fa"
+    },
+    {
+      "path": "build/ab.ninja",
+      "sha256": "d229abfe2af042c11736e8fef7054c5432eec0ff230319edc1d0c59b1fc6a03f"
+    },
+    {
+      "path": "build/ab.py",
+      "sha256": "60d2371aed36be8a9ae2181161ad9c42be70631f6509ff395a1d1ceffdb366ce"
+    },
+    {
+      "path": "build/c.py",
+      "sha256": "666db038c5a9d9ff47125615aed5f21d95ee359a2ae08b59f33fe79c7d3a2370"
+    },
+    {
+      "path": "build/gpp.py",
+      "sha256": "ca51ac15c46bd0443a7193cdc7e7a84ecbc131427a3b08ea239a81d2cba442b1"
+    },
+    {
+      "path": "build/nasm.py",
+      "sha256": "3d6054cf803d48996175bd35825c8a5acf1b37569db11e2982503021d7c1bb1e"
+    },
+    {
+      "path": "build/pkg.py",
+      "sha256": "0e7d13f29999f98e20e9a4ffdcd45b06cf8f01d8f805da879909dc369b861323"
+    },
+    {
+      "path": "build/tass64.py",
+      "sha256": "38554ab2df444ba979ac3bd0b58e420f228d60e99d2838d779f7efea9970c38d"
+    },
+    {
+      "path": "build/toolchain.py",
+      "sha256": "15a49ca865bcdb1dcb7707c544c46ba0b510d8bc73126dd479744167573a4a00"
+    },
+    {
+      "path": "build/utils.py",
+      "sha256": "511681a9fc546d5f5bb0f3ce615427e0ed8bd4cf8020fc6c6e5c22549b42b0f8"
+    },
+    {
+      "path": "build/yacc.py",
+      "sha256": "c41f6dd88b844dd0f13c944d122dd5fc593027509bf131103d08ad15f90e344c"
+    },
+    {
+      "path": "build/zip.py",
+      "sha256": "b7976f9f80d1f2c37ca22ef73c5a3c03269ffbba9ad3262417c12b78ff098b8a"
+    },
+    {
+      "path": "build.py",
+      "sha256": "4a6f055b303ad6a7b4cbdc1106cc3be90c1d65903a3e1213f961244a1309734e"
+    },
+    {
+      "path": "config.py",
+      "sha256": "a3103d2d0ca71c1ffe9705c78f8001540d37286b081f902fa346ba9b12d07f2b"
+    },
+    {
+      "path": "dist/amigacpm/build.py",
+      "sha256": "90c7f90c7f31eb10c7e562107f1add53edf36805aa8323589655fa0749de195e"
+    },
+    {
+      "path": "dist/ataritos/build.py",
+      "sha256": "49ad09e9dafb4cc18c5a9343b3015c70b9b2d9f36e0d8600c0d57caf5d335eaa"
+    },
+    {
+      "path": "dist/bbct/build.py",
+      "sha256": "537f9911945d350b09a4b412b8557bdf57fc1a082b8c3eb7ce80d67dbeb620c9"
+    },
+    {
+      "path": "dist/cpm/build.py",
+      "sha256": "947e233106b1612cce9e9246adb2317aed5407f66b2981bed653523572212fdf"
+    },
+    {
+      "path": "dist/cpmz/build.py",
+      "sha256": "012614e29f03c29c17fd17dc66a96a74ce8b01a271a0ac84e1d9a0ca64275f67"
+    },
+    {
+      "path": "dist/msdos/build.py",
+      "sha256": "4c7d0e69bc1228ec54927af11081080b7317bf55c002c783edc14cda1c81ba44"
+    },
+    {
+      "path": "examples/build.py",
+      "sha256": "3678cb8773cdff75df782f6756ef996f507a3cd18d84ce70a26a6ffa6a7a8645"
+    },
+    {
+      "path": "native_targets.py",
+      "sha256": "84b75d313839d1947562e57d5a5a2618d65bf52fdd75b8945003fcef421eee6e"
+    },
+    {
+      "path": "rt/amigacpm/build.py",
+      "sha256": "374c428de40662f153bb7187ef2496ea125b14c682fd29b47cc41d8768b73045"
+    },
+    {
+      "path": "rt/ataritos/build.py",
+      "sha256": "374c428de40662f153bb7187ef2496ea125b14c682fd29b47cc41d8768b73045"
+    },
+    {
+      "path": "rt/bbct/build.py",
+      "sha256": "e23fd6f863e171525431792ae29154c77bafffed35eafaf7d004ed42a54b6800"
+    },
+    {
+      "path": "rt/bk10/build.py",
+      "sha256": "e23fd6f863e171525431792ae29154c77bafffed35eafaf7d004ed42a54b6800"
+    },
+    {
+      "path": "rt/bk10dx/build.py",
+      "sha256": "e23fd6f863e171525431792ae29154c77bafffed35eafaf7d004ed42a54b6800"
+    },
+    {
+      "path": "rt/cgen/build.py",
+      "sha256": "e23fd6f863e171525431792ae29154c77bafffed35eafaf7d004ed42a54b6800"
+    },
+    {
+      "path": "rt/cpm/build.py",
+      "sha256": "e23fd6f863e171525431792ae29154c77bafffed35eafaf7d004ed42a54b6800"
+    },
+    {
+      "path": "rt/cpmz/build.py",
+      "sha256": "e23fd6f863e171525431792ae29154c77bafffed35eafaf7d004ed42a54b6800"
+    },
+    {
+      "path": "rt/eater6502/build.py",
+      "sha256": "0d0e8a4b25784d1becb5604e195f99151e82c8a5573c5be4de295647eff494ab"
+    },
+    {
+      "path": "rt/fuzix6303/build.py",
+      "sha256": "e23fd6f863e171525431792ae29154c77bafffed35eafaf7d004ed42a54b6800"
+    },
+    {
+      "path": "rt/lx386/build.py",
+      "sha256": "e23fd6f863e171525431792ae29154c77bafffed35eafaf7d004ed42a54b6800"
+    },
+    {
+      "path": "rt/lx68k/build.py",
+      "sha256": "374c428de40662f153bb7187ef2496ea125b14c682fd29b47cc41d8768b73045"
+    },
+    {
+      "path": "rt/lxppc/build.py",
+      "sha256": "e23fd6f863e171525431792ae29154c77bafffed35eafaf7d004ed42a54b6800"
+    },
+    {
+      "path": "rt/lxthumb2/build.py",
+      "sha256": "e23fd6f863e171525431792ae29154c77bafffed35eafaf7d004ed42a54b6800"
+    },
+    {
+      "path": "rt/msdos/build.py",
+      "sha256": "e23fd6f863e171525431792ae29154c77bafffed35eafaf7d004ed42a54b6800"
+    },
+    {
+      "path": "rt/rt11/build.py",
+      "sha256": "e23fd6f863e171525431792ae29154c77bafffed35eafaf7d004ed42a54b6800"
+    },
+    {
+      "path": "rt/unixv7/build.py",
+      "sha256": "e23fd6f863e171525431792ae29154c77bafffed35eafaf7d004ed42a54b6800"
+    },
+    {
+      "path": "scripts/build-host-tools.py",
+      "sha256": "2ac9ce3cdebe286ab062890c771444c03d91c5e72607e387dbec6a6275df6193"
+    },
+    {
+      "path": "scripts/build-native.py",
+      "sha256": "4ee93578a35e2b6472d9299c361a8c5fce18b420ef004221751bf051974fac00"
+    },
+    {
+      "path": "src/build.py",
+      "sha256": "f8f1df38763d7eb9867b6dc0fb820226f79c29c34a89df323733f7a8365ba809"
+    },
+    {
+      "path": "src/cowasm/build.py",
+      "sha256": "192d80841490cbe4a925e65c0f564dedf3b587adbf7f436c8532050215ef43e5"
+    },
+    {
+      "path": "src/cowbdmp/build.py",
+      "sha256": "5a1a39ae0ef9e69a8fbf1ebfd1956a1b8e765ab00844798fd9bf2e752a647ac8"
+    },
+    {
+      "path": "src/cowbe/build.py",
+      "sha256": "94642ade8e816576a3d8b06f7ca12eaa0903ddc82b32aa6c53e07d0cff5bdfd7"
+    },
+    {
+      "path": "src/cowdis/build.py",
+      "sha256": "113cb7488d0aecc61e28db0816c1012db80dea2f22a6058250c8c97197571d96"
+    },
+    {
+      "path": "src/cowfe/build.py",
+      "sha256": "5426936244a6c8f0e675273b19c5ea0bd7b738ddd120380f6f6eb14d85a012a7"
+    },
+    {
+      "path": "src/cowlink/build.py",
+      "sha256": "56d97422b65d9d58f69169e69d7e3ab83514be8c80b23d1ba69076995ca9825e"
+    },
+    {
+      "path": "src/cowwrap/build.py",
+      "sha256": "350ce641ce551e6f215f58113ef870b8eb2eb09b938ff498caee8c6156ce662a"
+    },
+    {
+      "path": "src/misc/build.py",
+      "sha256": "dee52b8be7941cf9c64f3cd746b6a7a751ca6ad3c7b0d541c760c351e41aa6ef"
+    },
+    {
+      "path": "src/toolchains.py",
+      "sha256": "42ce1586774abdd871c24766f8b8b367d3d941e1202ce34f311edbc80f316de2"
+    },
+    {
+      "path": "tests/build.py",
+      "sha256": "b6d8fe409a0059449cd474d43713859e2a218b8e64e7b31767f975a67fbe0282"
+    },
+    {
+      "path": "third_party/lemon/build.py",
+      "sha256": "fb074e53fb126d3b242557978e551c3d83d780480c234833dc01707fc05abbee"
+    },
+    {
+      "path": "tools/build.py",
+      "sha256": "a66d14f50b16d79b87336fe26241f2817356196042495234657cc85e52f82dcf"
+    },
+    {
+      "path": "tools/newgen/build.py",
+      "sha256": "feb23cd1125abbcf5ea14de2043ee1b9329006b5b26136d00f8c3bd7031473c3"
+    }
+  ],
+  "hostar": "/workspace/scratch/b9c331231c53/.deps/debian/usr/lib/llvm-19/bin/llvm-ar",
+  "hostcc": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 '/workspace/scratch/d0c7279add5e/review-qualification/explicit_compiler_bytes_invalidate_prior_success/selected tools/compiler wrapper.py'",
+  "includeZmacReference": "0",
+  "lua": "/workspace/scratch/b9c331231c53/.deps/bin/lua",
+  "nativeRuntime": "explicit-provider",
+  "newgenLexer": "owned",
+  "newgenPreprocessor": "owned",
+  "ninja": [
+    "/workspace/scratch/b9c331231c53/.deps/debian/usr/bin/ninja"
+  ],
+  "profile": "production",
+  "python": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3"
+  ],
+  "schemaVersion": 1
+}

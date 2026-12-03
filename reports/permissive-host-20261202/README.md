@@ -18,12 +18,15 @@ reused as a lease after #50 advanced main.
 | --- | --- |
 | `a9da91ecbb19a1925592b90f1903625b9a7c440a` | Merge saved host work and integrated #50, preserving both parents; tree `d5d196b7` |
 | `e6cff63b284879e94483272d8509004618d13b81` | Direct build driver, owned Newgen lexer/build helpers and host publication repair; tree `d9cdc020` |
+| `9420cdd5e2a443dd284e576c0bf179e8a423484f` | Frozen implementation with integration, cache, workflow, inventory and test repairs; tree `15fba15c7ebba2997652c0a44fc9fd323d31583e` |
 
-Both checkpoints were saved to
+All three checkpoints were saved to
 `work/permissive-host-continuation-20261202` and fetched back before continuing.
-Later integration, workflow, inventory and qualification checkpoints are
-additive. The existing production qualification and Amiga evidence branches
-remain preserved.
+[PR #51](https://github.com/CrispStrobe/cowgol/pull/51) carries the frozen
+implementation. This final evidence is saved separately on
+`work/permissive-host-evidence-20261202` so publishing logs does not change the
+implementation head under qualification. The existing production qualification
+and Amiga evidence branches remain preserved.
 
 ## Implemented scope
 
@@ -47,13 +50,50 @@ remain preserved.
   The normal CP/M WASM producer uses the direct route; its separate reference
   package retains the explicitly selected legacy route.
 
-## Qualification state
+## Completed local qualification
 
-Focused local checks have passed for host compiler boundaries, the Newgen
-preprocessor/lexer, source metadata, native execution status, bootstrap
-publication, host-bridge programs and dependency inventory. The lexer cohort
-matches both generated files for all 16 maintained backend roots: 32 complete
-comparisons against the explicitly selected Flex reference.
+The final replay used clean commit `9420cdd5e2a443dd284e576c0bf179e8a423484f`,
+tree `15fba15c7ebba2997652c0a44fc9fd323d31583e`. All **127 focused methods**
+and all **three direct-build methods** passed. The direct suite completed
+47 recorded commands, including nine expected failures, in 499.605 seconds.
+Every command returned its expected status. No focused method was skipped.
+
+| Focused suite | Passed methods |
+| --- | ---: |
+| Host compiler publication and argument boundaries | 15 |
+| Owned Newgen preprocessor | 14 |
+| Owned Newgen lexer and generator comparisons | 10 |
+| Repository metadata | 5 |
+| Production dependency inventory | 23 |
+| Bootstrap publication | 6 |
+| Host bridge programs | 23 |
+| Artifact build publication | 6 |
+| CP/M WASM package publication | 9 |
+| Platform catalog | 3 |
+| Artifact contract | 13 |
+
+The lexer cohort matches both generated files for all 16 maintained backend
+roots: **32 complete output comparisons** against the explicitly selected
+Flex reference. The normal direct-build cohorts omit optional reference
+source directories, `Makefile` and `build/ab.mk`. Forty discoverable refusal
+witnesses cover legacy host tools, filesystem commands, Git and optional
+cross tools; none was invoked.
+
+| Direct cohort | Observed result |
+| --- | --- |
+| Core and CP/M package inputs | All 46 compiler fixtures executed successfully; the nested seven-method native execution-status suite passed; bootstrap candidates completed; seven CP/M compiler stages and two runtime inputs were produced |
+| Normal production | All 48 images across eight normal targets built; both C-host hello programs executed; all 12 C-host example images and seven CP/M stages independently inspected as static ELF outputs |
+| Incremental and failure controls | Unchanged `all`/`production` aliases did no work; missing full/reference source requests preserved images; same-size, same-timestamp metadata edits were detected; both recoveries and the final production rebuild retained the original image hashes |
+| Profile controls | Six generation-only profiles, five rejected invalid requests, a custom object directory and an explicit build-variable override passed |
+
+Each of the three isolated source copies contains **690 files**. Their common
+inventory digest is
+`47f7d13ddf2c92ebed72d929fdc39521bd461756bcca2809dbe2594b7f852485`.
+Every copied file was independently matched to its immutable Git object in
+the frozen implementation, with no mismatches. The final direct receipt digest
+is `6adbb2c2a0fad77eb6cb2a6ebb87ace92d336243ff6ba6720d9c85ffa6317bcc`.
+
+### Earlier attempts and repaired defects
 
 The first normal native build completed all 2,463 Ninja steps. The subsequent
 source-absent/witness cohort exposed and repaired two infrastructure defects:
@@ -61,12 +101,52 @@ a duplicate helper dependency in core sandbox setup, and copy operations that
 retained old input timestamps and caused repeated rebuilds. Historical failed
 attempts are separate from the final source-bound replay; matching 46 host
 fixture outputs before a later infrastructure failure is not a passed core
-suite.
+suite. The initial production replay was interrupted with exit 130 after the
+timestamp defect was diagnosed. Its cancellation record identifies the
+completed stages and the unfinished recovery sequence. Neither earlier
+attempt is counted as a final passing cohort. Their logs and source inventories
+remain under the archive's `history/` prefix, separate from the final replay.
 
-Final source-bound replay and hosted qualification are in progress. Do not
-interpret these preliminary observations as current-head hosted acceptance.
-The final receipt will identify each source snapshot, commands, results,
-failure/recovery controls and retained logs.
+## Retained evidence and verification
+
+[local-evidence.json](local-evidence.json) identifies the implementation,
+qualification scope, each archived file and every ordered ZIP part by size
+and SHA-256. The archive retains **112 files**: final focused logs, all 47
+direct command logs, three source inventories, completion/source-binding
+records, four final toolchain descriptors, historical attempt records,
+package/toolchain acquisition receipts and the full GitHub observation.
+
+Run the offline verifier from an evidence checkout:
+
+```sh
+python3 reports/permissive-host-20261202/verify-local-evidence.py --source-repo .
+```
+
+It checks every archive byte and member, focused cohort counts and terminal
+results, every direct command log, static-ELF inspection output, actual core
+execution markers, no-op/hello results and the final receipt/source bindings.
+With `--source-repo`, it also compares all 690 source-file digests against the
+recorded Git commit. It does not extract or execute archived programs. Git is
+an explicitly selected read-only evidence tool here. Omitting the option
+verifies the package internally without checking local Git objects.
+
+The final image **hashes**, inspection output and execution logs are retained;
+generated image bytes are not archived. The implementation source is retained
+in Git. Historical dirty source inventories are preserved, but complete
+historical working trees are not reconstructed or claimed reproducible.
+
+## Hosted qualification remains pending
+
+The [GitHub observation](github-status.json), completed at **20:48:02 UTC on
+2 December 2026**, found all 127 then-published branch heads consistent with
+the recorded remote refs, main/master unchanged at `49974bcf`, no new PR and
+no reviews or review threads on #51. This observation precedes publication of
+the new evidence branch and is not a ref-update lease.
+
+For `9420cdd5`, 11 workflows were queued and eight skipped. Of 29 instantiated
+jobs, **15 were queued and 14 skipped**; zero actual jobs had passed or failed.
+Dependent consumer jobs may not yet exist. Local completion is not hosted
+acceptance. This report does not authorize or claim integration of #51 or #49.
 
 ## Required integration gates and remaining work
 

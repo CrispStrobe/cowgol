@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "1a29a2935a2ba103a1e6b0954360901f8a2a92f3",
+  "sourceTree": "239e4296b7a609d8521c9c28dadedd7ae3d8f8c6",
+  "sourceDirty": false,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "architecture": "x86_64",
+  "python": "3.12.16",
+  "nasm": "NASM version 2.16.03",
+  "nasmSha256": "b0e9b463a6f800117de60c0a55507b7880dfa0d4dbf15f47e1350e23c54c0128",
+  "gcc": "gcc (Debian 14.2.0-19) 14.2.0",
+  "sourceFilesSha256": {
+    "scripts/link-msdos.py": "eb7d494e6205095024803965d274076f74b5f3f4aaa9ec7501eb7fcfb470a218",
+    "scripts/compile-retro.py": "8566ee002cc3f988bcaba86e3b783ad4d0ed47a3f86e535e546d8cc7b60b4873",
+    "src/toolchains.py": "8ee151c2b32a669667e5cfd090fb470a6359ecda954ced8171e8da337bc26d98",
+    "native_targets.py": "84b75d313839d1947562e57d5a5a2618d65bf52fdd75b8945003fcef421eee6e",
+    "config.py": "a3103d2d0ca71c1ffe9705c78f8001540d37286b081f902fa346ba9b12d07f2b",
+    "Makefile": "bf23a9d40da111daf24d85881b49a993e6be029275090f300cbe92d3aefc7b14",
+    "build.py": "4a6f055b303ad6a7b4cbdc1106cc3be90c1d65903a3e1213f961244a1309734e",
+    "tests/test_msdos_image.py": "f5bd28de7ce32e1ec50ce90966350c7201983d4fb5e77b9d7110cafb26da4dcc",
+    "tests/qualify_msdos_image.py": "7b42aec39e093151838e1efd66e7ed45ad40da547621ca87798168405c952ee5",
+    "tests/brickwright-retro/test_retro.py": "bc07a8217fe3185ac20ca428052533506dbf670d5e7cd20100a4fd5463bcbe32"
+  },
+  "passed": {
+    "focusedImageMethods": 8,
+    "retroSuiteMethods": 18,
+    "nativeFixtures": 46,
+    "loadedPayloadAndLoaderStatePairs": 52,
+    "fixtureExecutionsAgainstExpectedOutput": 92,
+    "defaultCliCompileAndExecution": true
+  },
+  "stdoutComparison": "CRLF is normalized to LF on observed and expected fixture output; loaded executable payload comparisons use complete raw bytes.",
+  "defaultCliCommand": "python3 scripts/compile-retro.py examples/brickwright/embedded-console.cow --target msdos -o .obj/default-dos.exe --verbose",
+  "defaultImageSha256": "7fd8b1b1d970635edbb2a5065826dc258e0ed32226515bc7fcc484a7da9830f4",
+  "intentionalImageChanges": [
+    "32-byte MZ header instead of 512-byte reference header",
+    "Minimum allocation reserves the complete 64 KiB near-data arena required by the existing runtime"
+  ],
+  "remaining": [
+    "Hosted checks on this candidate are managed separately by the parent.",
+    "This is native DOS production; browser toolchain packaging and physical DOS hardware were not qualified here."
+  ],
+  "evidenceFiles": [
+    {
+      "path": "default-compile.log",
+      "size": 3040,
+      "sha256": "39477f667c07f5980848c390370b88131c042124c82d8d575a799b69e72984de"
+    },
+    {
+      "path": "default-dos.exe",
+      "size": 1089,
+      "sha256": "7fd8b1b1d970635edbb2a5065826dc258e0ed32226515bc7fcc484a7da9830f4"
+    },
+    {
+      "path": "default.stdout",
+      "size": 68,
+      "sha256": "d2eb3028f0f8391ebec317f4e4fb8a876e7df680f4083ccc819aed4a2af4c1ef"
+    },
+    {
+      "path": "image-tests.log",
+      "size": 1349,
+      "sha256": "5937bd692134ccc0211591bf2fdcc7af9b79706417adb659a370129b5a30764f"
+    },
+    {
+      "path": "native-build-and-46-fixtures.log",
+      "size": 24986,
+      "sha256": "4cadb87f18ba4f0a6c6f88c6560c9245c6530c128b0074cbcb6b964b062faf01"
+    },
+    {
+      "path": "parity-receipt.json",
+      "size": 74373,
+      "sha256": "b4e812b6d48b34b23df423938d0a0ef983f14686d1389e2e6b27eb55501fd973"
+    },
+    {
+      "path": "parity.log",
+      "size": 553,
+      "sha256": "218b7d8339b1cd6c23f5fa496b528e9cae34f1601f58a458e555159fe2cf8de3"
+    },
+    {
+      "path": "reference-build.log",
+      "size": 2344,
+      "sha256": "a0cb339cfe3ab9978cded62961504b4b55834725feece6162a1c3034e0f39fb6"
+    },
+    {
+      "path": "retro-tests.log",
+      "size": 2726,
+      "sha256": "c5f3747a89cfa639125a673a7a9941f09b723d5c04215dbe9ce4a3500579d085"
+    }
+  ]
+}

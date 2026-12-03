@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "algorithm": "SHA-256",
+  "excludes": [
+    "sha256.json"
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 3668,
+      "sha256": "2f09630d0c230fc13ca38865de351d5e20d71a10736bb85a8d0f2ba9b56bf824"
+    },
+    {
+      "path": "after-precommit/explicit_compiler_bytes_invalidate_prior_success/compiler-final-unchanged.log",
+      "bytes": 22,
+      "sha256": "8c35b1682f73592d30612d7b0fabdb384fcfff35cb5a076cb48b85b1368aa794"
+    },
+    {
+      "path": "after-precommit/explicit_compiler_bytes_invalidate_prior_success/compiler-initial.log",
+      "bytes": 97,
+      "sha256": "b0f8cc00865427e447c0a3aa420d8fa44798cd760bfa0e9a2ffb67204cf1729d"
+    },
+    {
+      "path": "after-precommit/explicit_compiler_bytes_invalidate_prior_success/compiler-recovered.log",
+      "bytes": 97,
+      "sha256": "b0f8cc00865427e447c0a3aa420d8fa44798cd760bfa0e9a2ffb67204cf1729d"
+    },
+    {
+      "path": "after-precommit/explicit_compiler_bytes_invalidate_prior_success/compiler-replaced.log",
+      "bytes": 1731,
+      "sha256": "1de8fbd870b5a353cc72923b49fe2ae3a7d6f082e9122588bc0699b250d05aae"
+    },
+    {
+      "path": "after-precommit/explicit_compiler_bytes_invalidate_prior_success/compiler-unchanged.log",
+      "bytes": 22,
+      "sha256": "8c35b1682f73592d30612d7b0fabdb384fcfff35cb5a076cb48b85b1368aa794"
+    },
+    {
+      "path": "after-precommit/explicit_compiler_bytes_invalidate_prior_success/elf-lemon.log",
+      "bytes": 2219,
+      "sha256": "3f0c7ce762aa834df47dd1edc5bab4e3e337943505a59ada6b2fb02642a3cee3"
+    },
+    {
+      "path": "after-precommit/explicit_compiler_bytes_invalidate_prior_success/source-inputs.json",
+      "bytes": 90711,
+      "sha256": "f0ee1b19f3ca39409d95f7a95fabb8bbd63af6c618fa0c27ba601c7145d4c619"
+    },
+    {
+      "path": "after-precommit/receipt.json",
+      "bytes": 4007,
+      "sha256": "8ccbc3f07b654b821165b4f9c4866ec0a1f896cf7779f34bd70a9d634e1e4065"
+    },
+    {
+      "path": "after-precommit/toolchain-receipt.json",
+      "bytes": 14151,
+      "sha256": "b176feb9580590d4dc05fe67d041650a635fcd0b7a72cb2852f0592c39f0fd6e"
+    },
+    {
+      "path": "before/changed-compiler.log",
+      "bytes": 22,
+      "sha256": "8c35b1682f73592d30612d7b0fabdb384fcfff35cb5a076cb48b85b1368aa794"
+    },
+    {
+      "path": "before/compiler-repro.json",
+      "bytes": 277,
+      "sha256": "9180fb2637f82fb22d5f16769aca0e43f1aebf6272b999c296c2b51537a7d86b"
+    },
+    {
+      "path": "before/initial.log",
+      "bytes": 97,
+      "sha256": "b0f8cc00865427e447c0a3aa420d8fa44798cd760bfa0e9a2ffb67204cf1729d"
+    },
+    {
+      "path": "before/toolchain-receipt.json",
+      "bytes": 13750,
+      "sha256": "30b1ad5a5e2a7c1be838fce014cbf5af2993d263123bc7caf0370f4298f64421"
+    },
+    {
+      "path": "profiles-precommit/profile_selection_and_invalid_requests/custom-object-directory.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "profiles-precommit/profile_selection_and_invalid_requests/profile-bootstrap.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "profiles-precommit/profile_selection_and_invalid_requests/profile-core.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "profiles-precommit/profile_selection_and_invalid_requests/profile-default.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "profiles-precommit/profile_selection_and_invalid_requests/profile-mixed-selected.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "profiles-precommit/profile_selection_and_invalid_requests/profile-package.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "profiles-precommit/profile_selection_and_invalid_requests/profile-selected.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "profiles-precommit/profile_selection_and_invalid_requests/reject-missing-executor.log",
+      "bytes": 2092,
+      "sha256": "74377324c71c9a74043ed1b6f285cb9405ca58969829db2e7e39a41de947b8f0"
+    },
+    {
+      "path": "profiles-precommit/profile_selection_and_invalid_requests/reject-mixed-core.log",
+      "bytes": 84,
+      "sha256": "663ad6591623c7026048908b5554299466bfa6d611d0d3dd006ccd1486c694e4"
+    },
+    {
+      "path": "profiles-precommit/profile_selection_and_invalid_requests/reject-mixed-package.log",
+      "bytes": 84,
+      "sha256": "663ad6591623c7026048908b5554299466bfa6d611d0d3dd006ccd1486c694e4"
+    },
+    {
+      "path": "profiles-precommit/profile_selection_and_invalid_requests/reject-no-executor.log",
+      "bytes": 2117,
+      "sha256": "a32b705771e40102f30ffabb79e847c524c13aee06115a6c1aa6316d3883b179"
+    },
+    {
+      "path": "profiles-precommit/profile_selection_and_invalid_requests/reject-unknown.log",
+      "bytes": 2031,
+      "sha256": "b77029d295fcd33ff93502d226eb8810f4bdbe057a784e8205b5b98c221e4faa"
+    },
+    {
+      "path": "profiles-precommit/profile_selection_and_invalid_requests/source-inputs.json",
+      "bytes": 90711,
+      "sha256": "824a99d0d598fc89deae3dc28fcf36c451983574d8d08e3f90d17e32a1623274"
+    },
+    {
+      "path": "profiles-precommit/receipt.json",
+      "bytes": 6359,
+      "sha256": "45ee66d67082dc2f5652c0597b169a54d303df562fc32cb29e2769e9b8d33015"
+    },
+    {
+      "path": "source-comparison.json",
+      "bytes": 2995,
+      "sha256": "e78d5664468884b8a37394ba4500d8af4706f765b2b41a443854434de3c7bf55"
+    }
+  ]
+}
