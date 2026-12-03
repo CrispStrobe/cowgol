@@ -1,5 +1,60 @@
 # Cowgol development plan
 
+## Shared toolchain and ACK EM programme — 3 December 2026
+
+**Approved scope; new implementation remains planned.** The current task
+programme covers the earlier ACK/Cowgol/CrispBASIC comparison, Cowgol and
+CrispBASIC output through ACK EM, exact 64-bit integers in ACK, separately
+specified 64-bit machine models and native 64-bit backends. The detailed
+[Cowgol implementation roadmap](doc/ack-em-roadmap.md) owns scope,
+dependencies, source entry points and acceptance; it complements the
+[existing portability roadmap](doc/wasm-portability-roadmap.md).
+
+At this planning checkpoint, main/master are
+`967d2cd42d8f3afe20ab582e8c6c1451bfbd35e5`. PRs #55/#56 are integrated.
+ARM/Thumb-2 implementation [#57](https://github.com/CrispStrobe/cowgol/pull/57)
+and evidence [#58](https://github.com/CrispStrobe/cowgol/pull/58) are open;
+reconcile their current heads/gates before overlapping work. Existing
+production defaults, target IDs and source-bound qualification are preserved.
+The dated progress notes below retain their original observations.
+
+### New task ownership and acceptance
+
+| Shared ID | Cowgol work and dependency |
+| --- | --- |
+| [SC01](doc/ack-em-roadmap.md#sc01) | Versioned capability/target/profile records, adapted from the existing catalog; separate compiler host, generated output, complete image and execution evidence. |
+| [SC02](doc/ack-em-roadmap.md#sc02) | Console/time/GPIO/graphics/session ABI and lifecycle conformance; preserve the existing typed callbacks and P04 worker guarantees. |
+| [SC03](doc/ack-em-roadmap.md#sc03) | Independent semantic vectors and comparable compile/runtime/memory/size benchmarks; retain language-specific semantics and T02 corpus provenance. |
+| [SC04](doc/ack-em-roadmap.md#sc04) | Provider-content cache identities, safe output publication, generator/bootstrap/package reproducibility and relocated-distribution execution. |
+| [SC05](doc/ack-em-roadmap.md#sc05) | Per-payload production/optional/reference dependency inventory and qualified replacements; continue D01-D03 rather than claiming blanket clearance. |
+| [SC06](doc/ack-em-roadmap.md#sc06) | Source debugger and Code-tab stepping protocol, source mappings and live workspace/call-frame inspection; depends on supplier hooks and session support. |
+| [SC07](doc/ack-em-roadmap.md#sc07) | Exact-source/tool/artifact receipts and immutable downstream pins; actual Brickwright/corpus adoption extends P02. |
+| [SC08](doc/ack-em-roadmap.md#sc08) | Generated current-status/docs from validated capability/evidence records; retain historical reports and useful README entry points. |
+| [EM01](doc/ack-em-roadmap.md#em01) | Consume ACK's explicit external-EM profile/runtime/encoding contract. |
+| [EM02](doc/ack-em-roadmap.md#em02) | Cowgol-owned direct EM backend, link-output adapter and runtime; first EM44 with 8/16/32-bit integers, then separately qualified EM22. |
+| [EM03](doc/ack-em-roadmap.md#em03) | Coordinate CrispBASIC's compact bridge; existing Cowgol C99/64-bit-pointer output is not an ACK-C-ready C89 route. |
+| [EM04](doc/ack-em-roadmap.md#em04) | Share compatible runtime services with CrispBASIC's richer EM path while each language retains its own semantics. |
+| [EM05](doc/ack-em-roadmap.md#em05) | Portable Cowgol EM stages and ACK browser EM ingress/runner; complete X02 browser DOS and C02 source-to-application-WASM as distinct outputs. |
+| [EM06](doc/ack-em-roadmap.md#em06) | Actual native output and mixed-language ABI tests with explicit wrappers/runtime selection. |
+| [W64-1](doc/ack-em-roadmap.md#w64-1) | ACK-owned exact signed/unsigned 64-bit values, operations/helpers and serialization; Cowgol contributes arithmetic expectations. |
+| [W64-2](doc/ack-em-roadmap.md#w64-2) | ACK-owned word/pointer/address models and versioned images, independent of merely supporting 64-bit integers. |
+| [W64-3](doc/ack-em-roadmap.md#w64-3) | ACK native64 backends, initially Linux x86_64/AArch64; macOS/Windows remain separate ABI/runtime deliverables. |
+| [W64-4](doc/ack-em-roadmap.md#w64-4) | Cowgol wide-integer/profile/runtime consumption and cross-model regressions, gated on the corresponding ACK work. |
+
+Start with SC01/EM01 and semantic fixtures. ACK's W64-1 can proceed in
+parallel with Cowgol's EM02 32-bit pilot; later helpers/native64 adoption
+must preserve exact arithmetic and reject unsupported profiles. Keep
+Cowgol's static workspace, multiple output parameters, interface calls and
+no-recursion contract. Increasing integer/pointer width does not silently
+remove its object/workspace limits.
+
+The new route is additive. Normal production dependencies follow the existing
+permissive-provider policy, with explicitly selected GPL/copyleft legacy
+builds and references retained. Complete browser compilation, native
+execution, package reconstruction, consumer adoption and physical-device
+testing have separate gates. This planning change creates none of those
+passes; existing package-wide `defaultPayloadPolicySatisfied` remains false.
+
 ## Native Linux i386 LLVM continuation — 3 December 2026
 
 The [starting reconciliation](reports/lx386-llvm-20261203/remote-start.json)

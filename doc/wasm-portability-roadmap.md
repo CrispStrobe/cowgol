@@ -1,5 +1,52 @@
 # Cowgol WASM, target and dependency roadmap
 
+## Current programme — 3 December 2026
+
+The [ACK EM and shared toolchain roadmap](ack-em-roadmap.md) adds the approved
+cross-project work without replacing the task cards below. All new SC, EM
+and W64 items are planned until their own implementation, artifact and
+execution evidence is recorded. Read the current [PLAN](../PLAN.md) before
+choosing work; its new index links each shared ID and owning acceptance card.
+
+The inspected default/main source is
+`967d2cd42d8f3afe20ab582e8c6c1451bfbd35e5`: native i386 LLVM #55 and evidence
+#56 are integrated. ARM/Thumb-2 #57/#58 remain open at this checkpoint.
+The eight-target normal aggregate, 23 public catalog paths and existing
+runtime/production/optional-reference contracts are preserved. Native
+providers already integrated must not be reimplemented from an older card.
+Earlier dated status paragraphs are historical observations; their detailed
+acceptance requirements remain active for unfinished scope.
+
+| Existing scope | Shared programme extension |
+| --- | --- |
+| T01 catalog, host/target qualification | [SC01](ack-em-roadmap.md#sc01) common capability/profile schema and [SC08](ack-em-roadmap.md#sc08) generated current status. |
+| P04 lifecycle; typed host callbacks | [SC02](ack-em-roadmap.md#sc02) console/time/GPIO/graphics/session conformance and [SC06](ack-em-roadmap.md#sc06) source debugger/Code-tab stepper. |
+| T02 corpus and arithmetic regressions | [SC03](ack-em-roadmap.md#sc03) semantic vectors and comparable performance/memory/size benchmarks. |
+| P03 generation/bootstrap; D02 build identity | [SC04](ack-em-roadmap.md#sc04) content-bound caches, staged output and reproducible/relocated package execution. |
+| D01-D03, A03/A04 and native provider replacements | [SC05](ack-em-roadmap.md#sc05) exact production/optional/reference closure; no blanket package clearance. |
+| P02 consumer adoption; D03 package/source proof | [SC07](ack-em-roadmap.md#sc07) versioned receipts, supplier pins and complete consumer tests. |
+| New Cowgol EM target | [EM01](ack-em-roadmap.md#em01) ACK contract, [EM02](ack-em-roadmap.md#em02) direct backend/runtime, [EM06](ack-em-roadmap.md#em06) native output and mixed-language ABI. |
+| Companion CrispBASIC integration | [EM03](ack-em-roadmap.md#em03) compact bridge and [EM04](ack-em-roadmap.md#em04) rich runtime; Cowgol retains its own language semantics. |
+| X02 browser DOS; C02 application-WASM; B/L portable targets | [EM05](ack-em-roadmap.md#em05) complete portable EM stages/runner and consumers, with each final image/runtime separately qualified. |
+| New wide-value/model consumption | [W64-1](ack-em-roadmap.md#w64-1) exact integer helpers, [W64-2](ack-em-roadmap.md#w64-2) machine models, [W64-3](ack-em-roadmap.md#w64-3) ACK native64 and [W64-4](ack-em-roadmap.md#w64-4) Cowgol adoption. |
+
+EM02 starts with a declared 32-bit profile and 8/16/32-bit integers; unsupported
+wide values are rejected until qualified helper/native support arrives.
+EM22, EM44 and prospective 64-bit profiles are not interchangeable. Preserve
+Cowgol's wrapping arithmetic, static workspace, multiple outputs, interfaces
+and no-recursion rule. The current C99/64-bit-pointer C output does not become
+ACK-C-compatible through a flag change. Browser EM execution does not
+automatically complete X02 DOS images or C02 application-WASM production.
+
+The native owned DOS MZ provider and owned-only default CP/M package are
+already integrated through #50 and subsequent host/provider work. X01's
+remaining package/consumer obligations and X02 stay explicit; historical
+zmac/DJLINK starting-state descriptions below are not current defaults.
+The current [dependency inventory](production-dependencies.md) documents
+actual provider selection and unresolved linked SDK/installed-tool scope.
+
+## Historical origin and task contracts
+
 This is the executable handoff behind [PLAN.md](../PLAN.md), created
 30 November 2026. All task cards below are OPEN unless their own status is
 explicitly changed with implementation and qualification evidence. A task's
