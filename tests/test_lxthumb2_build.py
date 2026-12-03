@@ -19,6 +19,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import struct
 import subprocess
 import sys
 import unittest
@@ -28,6 +29,7 @@ from test_core_build import OPTIONAL
 
 ROOT = Path(__file__).resolve().parents[1]
 PROGRAMS = ("argv", "file", "filetester", "helloworld", "icando", "mandel")
+LOAD_PAGE_SIZES = (4096, 16384, 65536)
 FORBIDDEN = ("arm-linux-gnueabihf-as", "arm-linux-gnueabihf-ld", "as", "ld", "ld.bfd",
              "gcc", "g++", "cc", "c++", "ar", "make", "gmake", "gpp", "flex", "git")
 OMITTED = (*OPTIONAL, "Makefile", "build/ab.mk")
@@ -231,6 +233,52 @@ class Lxthumb2BuildTests(unittest.TestCase):
         for relative, expected in images.items():
             self.assertEqual(digest(self.source / relative), expected, relative)
 
+    def check_load_pages(self, image):
+        """Check actual ELF load headers independently of the image driver.
+
+        These necessary mapping conditions preserve the GNU producer's
+        4/16/64 KiB layouts. They do not establish execution on kernels using
+        those larger page sizes; the separate QEMU executions use 4 KiB.
+        """
+        data = image.read_bytes()
+        self.assertGreaterEqual(len(data), 52, str(image))
+        self.assertEqual(data[:7], b"\x7fELF\x01\x01\x01", str(image))
+        self.assertEqual(struct.unpack_from("<HH", data, 16), (2, 40), str(image))
+        phoff = struct.unpack_from("<I", data, 28)[0]
+        phsize, phcount = struct.unpack_from("<HH", data, 42)
+        self.assertEqual(phsize, 32, str(image))
+        self.assertGreater(phcount, 0, str(image))
+        self.assertGreaterEqual(phoff, 52, str(image))
+        self.assertLessEqual(phoff + phsize * phcount, len(data), str(image))
+        headers = [struct.unpack_from("<8I", data, phoff + phsize * n)
+                   for n in range(phcount)]
+        loads = [header for header in headers if header[0] == 1]
+        self.assertTrue(loads, str(image))
+        for load in loads:
+            self.assertGreater(load[5], 0, str(image))
+            self.assertLessEqual(load[4], load[5], str(image))
+            self.assertLessEqual(load[1] + load[4], len(data), str(image))
+            self.assertLessEqual(load[2] + load[5], 0x100000000, str(image))
+        results = []
+        for page in LOAD_PAGE_SIZES:
+            congruent = all(load[1] % page == load[2] % page for load in loads)
+            ranges = sorted((load[2] // page * page,
+                             (load[2] + load[5] + page - 1) // page * page)
+                            for load in loads)
+            separate = all(first[1] <= second[0]
+                           for first, second in zip(ranges, ranges[1:]))
+            self.assertTrue(congruent, f"{image}: load offsets mismatch {page}-byte pages")
+            self.assertTrue(separate, f"{image}: load mappings overlap at {page}-byte pages")
+            results.append({"pageBytes": page,
+                            "allLoadFileOffsetsCongruent": congruent,
+                            "loadPageRangesSeparate": separate,
+                            "loadPageRanges": ranges,
+                            "linuxMapFileOffsets": [load[1] - load[2] % page
+                                                    for load in loads]})
+        return {"source": "independently decoded ELF32 program headers",
+                "scope": "necessary structural mapping conditions, not larger-page execution",
+                "loadCount": len(loads), "pageSizes": results}
+
     def selected_consumers(self):
         # A selected-only build has its own exports and extensionless internal
         # compiler stages. A prior full/core build used to hide a broken
@@ -296,7 +344,8 @@ class Lxthumb2BuildTests(unittest.TestCase):
         for name in PROGRAMS:
             relative = f"bin/targets/lxthumb2/{name}.exe"
             image = self.source / relative
-            examples[name] = {"sha256": digest(image), "layout": driver.validate_image(image.read_bytes())}
+            examples[name] = {"sha256": digest(image), "layout": driver.validate_image(image.read_bytes()),
+                              "loadPageChecks": self.check_load_pages(image)}
             # The maintained Linux entry begins in A32 and switches to
             # Thumb-2 using BLX; it is not a Cortex-M odd-address entry.
             self.assertEqual(examples[name]["layout"]["entryAddress"] & 3, 0, name)
@@ -341,6 +390,7 @@ class Lxthumb2BuildTests(unittest.TestCase):
             row = {"assemblySha256": digest(assembly), "imageSha256": digest(image),
                    "outputSha256": digest(output), "oracleSha256": digest(oracle),
                    "layout": driver.validate_image(image.read_bytes()), "execution": execution,
+                   "loadPageChecks": self.check_load_pages(image),
                    "outputCheckedBy": "unchanged tests/*.good and existing native diff -u -w rule"}
             self.assertEqual(row["layout"]["entryAddress"] & 3, 0, name)
             images[image.relative_to(self.source).as_posix()] = digest(image)
@@ -350,18 +400,25 @@ class Lxthumb2BuildTests(unittest.TestCase):
                              [self.reference_tools["arm-linux-gnueabihf-as"], "-g", assembly, "-o", obj])
                 self.command("reference-ld-" + name,
                              [self.reference_tools["arm-linux-gnueabihf-ld"], "-g", obj, "-o", legacy_image])
+                reference_pages = self.check_load_pages(legacy_image)
                 legacy_output = self.command("reference-execute-" + name,
                                              [self.tools["qemu-arm"]["executable"], legacy_image], timeout=10)
                 self.assertEqual(legacy_output.stdout, output.read_bytes(), name)
                 row["reference"] = {"imageSha256": digest(legacy_image),
                                     "assemblySha256": digest(assembly), "exitStatus": legacy_output.returncode,
                                     "stdoutSha256": hashlib.sha256(legacy_output.stdout).hexdigest(),
+                                    "loadPageChecks": reference_pages,
                                     "executionEqual": True,
                                     "wholeImageEqual": image.read_bytes() == legacy_image.read_bytes()}
             self.assertEqual(digest(assembly), row["assemblySha256"], name)
             fixture_results[name] = row
         self.record.update(fixtureExecutions=46, fixtures=fixture_results, examples=examples,
                            referenceExecutions=46 if self.compare_reference else 0,
+                           independentlyCheckedLoadPageSizes=list(LOAD_PAGE_SIZES),
+                           loadPageCheckedImages={"llvmExamples": len(examples),
+                                                  "llvmFixtures": len(fixture_results),
+                                                  "gnuFixtures": len(fixture_results) if self.compare_reference else 0},
+                           largerPageKernelExecutionQualified=False,
                            defaultGnuInvocations=0, providerSelectionWasImplicit=True)
         self.save_receipt()
 

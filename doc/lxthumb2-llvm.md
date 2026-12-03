@@ -56,6 +56,10 @@ This is Linux ARM, with the existing A32 `_start` switching to Thumb-2 through
 The validator checks ELF32 little-endian `EM_ARM`/`ET_EXEC`, EABI5 base/soft
 flags, one global aligned `_start` in an A32 mapping interval, bounded program
 and section tables, nonoverlapping loads, initialized data and zero-filled BSS.
+Load addresses and offsets retain 64 KiB congruence and separate page mappings,
+also satisfying the structural requirements for 4 KiB and 16 KiB pages.
+This preserves the historical GNU ARM layout compatibility. Actual execution
+on a large-page kernel remains a separate qualification.
 Dynamic loading, TLS, unresolved symbols, remaining relocations, writable and
 executable load segments, and executable stacks are rejected. The
 [ARM ABI source note](elf-arm-sources.md) identifies the format definitions.
