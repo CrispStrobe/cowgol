@@ -8,8 +8,11 @@ observed data loss in the additive ACK EM driver. Frozen producer
 `acfad81979c01766190adaec6d5d634ddeeb65e1`, passes a clean four-stage compiler
 rebuild, all **46 focused methods with zero skips**, and **7 static checks plus
 144 real executions**. All 48 emitted EM module hashes and every static/runtime
-result equal the immutable #62 baseline. This is local Linux x86_64 evidence;
-required current-head hosted integration gates remain separate.
+result equal the immutable #62 baseline. The completed
+[hosted audit](hosted-07d4da5f/README.md) now also verifies all 18 selected jobs
+and 23 original archives for this exact frozen tree. The reconciled producer
+`f27bff83`, tree `650ef031`, incorporates integrated #62 and #59; its fresh
+current-head hosted integration gates remain separate.
 
 The [final invocation](final-invocation.json) binds complete commands,
 timestamps, tool hashes and source equality. All **2,460 tracked blobs** match
@@ -104,7 +107,7 @@ now stop at the required opened-source trace before their originally named
 later stages. [The scope note](final-probe-scope.json) preserves that limitation.
 The current 32-method suite independently exercises the later-stage failures.
 
-## Evidence and remaining integration gate
+## Preserved local evidence and original queue snapshot
 
 The [local archive](local-qualification.tar.gz) contains all 37 retained raw
 logs, receipts, supplier identities, historical attempts and interop fixtures.
@@ -118,11 +121,17 @@ and synthetic PR merge both have tree `acfad819`. This snapshot is not a live
 merge authorization. #62 has its own remaining gates; #59's three routine jobs
 are queued, and #58's earlier passes belong to its older evidence tree.
 
-Integrate qualified #62 first, then retarget #63 to the integration branch.
-Preserve #59, recompute the prospective merge tree and qualify any changed
-combined tree. Never merge #63 into its temporary task-branch base. The separate
-evidence/tracker branch has its own routine checks.
+The subsequent [hosted completion and reconciliation record](hosted-07d4da5f/README.md)
+retains this original queue snapshot without treating it as current status.
+#62 integrated into master at `6b3572c5`; #59 integrated into main at `5afb28f2`.
+PR #63 is now retargeted to main, with both histories preserved in `f27bff83`.
+Its [source comparison](hosted-07d4da5f/integration-source-equality.json) proves
+that only five Markdown files differ from the audited frozen producer. Fresh
+selected jobs and prospective-tree verification remain required for that
+changed combined tree. Never merge #63 into a temporary task-branch base.
+The separate evidence/tracker branch retains its own routine checks.
 
-The bounded repair is implemented and locally qualified. Broader SC04 provider/
+The bounded repair is implemented, with local and hosted qualification of the
+frozen producer complete. Broader SC04 provider/
 package reproducibility, browser EM ingress, wide integers, application adoption
 and dependency closure remain open. Package-wide policy satisfaction remains false.

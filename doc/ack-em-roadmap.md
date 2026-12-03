@@ -1,0 +1,496 @@
+# Cowgol, ACK EM and shared toolchain roadmap
+
+## Status and scope
+
+**Approved programme; implementation tasks remain planned.** This document
+scopes the 3 December 2026 decision to exchange the strongest practices of
+Cowgol, ACK and CrispBASIC, add ACK EM output to the other two compilers, and
+extend ACK with exact 64-bit integer support, separately specified 64-bit
+machine models and native 64-bit targets. It is an implementation handoff,
+not a new compiler capability or qualification receipt.
+
+The inspected Cowgol base is
+`967d2cd42d8f3afe20ab582e8c6c1451bfbd35e5`, with main/master aligned.
+Native i386 LLVM implementation [#55](https://github.com/CrispStrobe/cowgol/pull/55)
+and its evidence [#56](https://github.com/CrispStrobe/cowgol/pull/56) are
+integrated. ARM/Thumb-2 implementation
+[#57](https://github.com/CrispStrobe/cowgol/pull/57) and evidence
+[#58](https://github.com/CrispStrobe/cowgol/pull/58) were open at this
+observation. Reconcile their actual latest source and gates before overlapping
+work; this plan neither adopts their code nor replaces their evidence.
+
+The shared IDs are maintained with
+[ACK's canonical programme](https://github.com/CrispStrobe/ack/blob/docs/shared-em-64bit-roadmap-20261203/doc/SHARED-TOOLCHAIN-ROADMAP.md)
+and [CrispBASIC's implementation scope](https://github.com/CrispStrobe/crispbasic/blob/74380c1b856c11efbe19cc7432fcb3d50e8ea30c/docs/ack-em-roadmap.md).
+Cowgol owns the implementation and acceptance below. Existing
+[portability task cards](wasm-portability-roadmap.md), [PLAN](../PLAN.md),
+[qualification policy](qualification.md) and source-bound reports retain
+their identities and unfinished obligations. Do not blanket-renumber them.
+
+## Preserve the working foundations
+
+Cowgol remains a strongly typed small-system language with native and C
+backends, separate compilation, multiple output parameters, interfaces and
+static workspace analysis. The initial EM route preserves its no-recursion
+rule, object/workspace limits and existing arithmetic contract. EM itself
+can support recursion; Cowgol's restriction does not constrain another
+language using the same intermediate language.
+
+Keep the current C/AVR/SDK, native CP/M/DOS/legacy and WASM routes working.
+The 23 catalog paths, 16 native declarations and eight normal aggregate
+targets are different sets. Compiler-host WASM, generated C, complete
+machine images, an executing guest and a physical board are separate stages.
+The current general WASM compiler returns C; the CP/M package completes
+browser source-to-COM. Application-WASM execution already exists, while
+browser-only construction of that application still needs its final compiler
+and runtime closure. The existing RP2040 route is SRAM-only.
+
+Preserve the owned 8080/Z80 assemblers and checked DOS MZ producer, the
+minimal production build, fresh portable instances, output preservation,
+source reconstruction and fixed-point bootstrap gates. Keep explicit
+optional reference/legacy providers and their notices. The current
+[dependency inventory](production-dependencies.md) remains authoritative:
+SDK-linked material and installed host-tool runtime closure are unfinished,
+and `defaultPayloadPolicySatisfied` remains false.
+
+## What moves between the projects
+
+| Direction | Transfer | Concrete Cowgol outcome |
+| --- | --- | --- |
+| ACK to Cowgol | Complete EM toolchain, explicit machine models and runtime selection, native-output qualification | A direct Cowgol EM backend with declared widths and a complete encode/link/run route; no inference from processor names alone. |
+| CrispBASIC to Cowgol | Observable runtime parity, graphics/input contracts, usable desktop/browser delivery | Compare actual console/callback behavior and packaged applications; qualify extracted/relocated distributions and real application workers. |
+| Cowgol to ACK and CrispBASIC | Content-bound provider caches, staged output, dependency isolation, deterministic generators, owned worker lifecycle | Export independent failure witnesses and contracts, then add equivalent tests in each owning implementation. |
+| All three | Exact semantic vectors, capability/evidence schema, source debugging and downstream pins | Shared external contracts with language-owned semantics, runtimes and compiler internals. |
+
+Do not merge the parsers or force one internal IR. Reuse an assembler, runtime
+helper or validator only after qualifying its input dialect, object/image
+format, ABI, licensing and diagnostic behavior. An owned raw CP/M assembler
+is not automatically an ACK relocatable-object assembler.
+
+## Shared work packages
+
+Every SC item is **planned** for the common contract and Cowgol adoption.
+Existing local mechanisms are starting points, not proof that the shared
+version is complete.
+
+### SC01
+
+**Capability, target and profile schema.** Owners: all three repositories;
+Cowgol owns its adapter and catalog. Dependencies: none for the first schema.
+
+Start from [the target catalog](brickwright-targets.json),
+[native declarations](../native_targets.py) and
+[provider inventory](production-dependencies.json). Define a versioned record
+with language/dialect, compiler host, output stage/format, CPU/ABI, word and
+pointer widths, byte order, integer/float widths, runtime, memory budgets,
+implemented host APIs, provider/dependency selection and evidence links.
+Record planned, built, validated and executed stages explicitly; physical
+evidence and unavailable environments remain separate. Use namespaced stable
+target IDs and migration aliases instead of equating similarly named boards.
+
+Acceptance: validate real records from all three projects; independently
+check them against build declarations and artifacts; reject inconsistent
+profiles and unsupported combinations. Keep 23-path catalog coverage and
+historical IDs intact. This extends T01 without changing existing counts
+into a new common denominator.
+
+### SC02
+
+**Console, time, GPIO, graphics and session ABI.** Owners: shared contract
+plus each supplier's adapter; consumer lifecycle remains with its owner.
+Dependencies: SC01; use completed P04 as the Cowgol foundation.
+
+Start from [the typed host declarations](../rt/cgen/brickwright.coh),
+[portable host](../rt/cgen-wasm/application-host.mjs) and
+[owned worker](../rt/cgen-wasm/application-worker.mjs). Specify byte-preserving
+stdin/stdout/stderr, EOF, exit versus trap, deterministic clock injection,
+GPIO latch versus sampled state, callback types and declared graphics
+capabilities. Define graphics coordinates, colour, text, frame presentation,
+input and readback only for adapters implementing them; port CrispBASIC's
+observable parity approach without claiming full BBC graphics in Cowgol.
+
+Session records must cover load, run, cancellation, disposal, quota/deadline
+failure, input ownership and fresh recovery. Async input/delay or RPC needs
+an explicit ABI change: the existing synchronous callback contract must not
+silently become resumable. Acceptance includes real guest entry, parent
+responsiveness, stale-result suppression, exact bytes and a successful next
+run on native/Node/browser workers. Unsupported APIs fail explicitly.
+
+Include ownership and cleanup controls: snapshot caller-owned source/input
+before asynchronous work, copy guest-backed values before host retention,
+and invalidate disposed instance views. Failure, trap, cancellation and
+partial initialization must release the resources owned by that session;
+check a fresh run for leaked handles, stale callbacks and reused guest state.
+
+### SC03
+
+**Semantic regression catalogue and comparable benchmarks.** Owners:
+language/compiler maintainers; shared vector format. Dependencies: SC01.
+
+Reuse [arithmetic regressions](arithmetic-portability.md) and public minimized
+corpus defects. Catalogue widths, casts, overflow, signed/unsigned comparison,
+shift edges, division/remainder, pointer/index bounds, records/arrays,
+initializers, calls, EOF, memory exhaustion and successful completion.
+Cowgol has no floating point; ACK/CrispBASIC float/decimal/NaN/signed-zero
+vectors are applicable only to profiles that implement those semantics.
+Cross-language vectors include a semantic precondition or explicit expected
+difference. Preserve Cowgol wrapping and minimum/-1 behavior; agreement with
+an implementation is supplementary to an independent expected result.
+
+Share constrained-memory fixtures with ACK's small-board work. Verify static
+workspace liveness/overlay, complete call-graph paths and worst-case main
+stack separately from interrupt stacks/reservations on targets exposing
+interrupts. Include nested-call and main/interrupt overlap counterexamples,
+canaries/dirty-memory observations and expected rejection at capacity.
+An image that fits flash or matches console output does not prove that live
+arguments survive an interrupt. Preserve each target's actual memory/ABI
+contract; lack of interrupt support is an explicit capability, not a skipped
+proof. Test ownership/lifetime and cleanup of allocated resources at runtime
+boundaries without promising language-level unwinding where none exists.
+
+Measure compilation time, peak memory, payload/runtime/code size and execution
+cost on identical inputs, target/runtime contracts and host configurations.
+Separate cold/warm caches, compiler-host cost and guest execution. Publish
+tool/source identities, sample counts and dispersion; do not rank unrelated
+corpus success ratios. Accept only fixtures with provenance and no private
+corpus leakage. Integrate with T02 and each existing test harness.
+
+### SC04
+
+**Provider identity, safe publication and reproducible packages.** Owners:
+build/package maintainers. Dependencies: SC01 for shared receipts.
+
+Generalize the existing [provider helper](../scripts/provider_identity.py),
+[native build contracts](native-host-build.md),
+[generator/fixed-point checks](source-reproducibility.md) and staged image
+producers. Bind selected executable/wrapper contents, relevant options,
+headers/runtime/source closure and tool versions to cache identity. Preserve
+optional providers as optional; do not add unrelated tool requirements.
+
+Acceptance includes same-path/same-size/same-timestamp provider changes,
+missing/failing providers, no-op cache hits, recovery and no stale success.
+Exercise source/output aliases, short/failed writes, malformed images and
+pre-publication failures without damaging earlier artifacts. Keep per-file
+atomic rename distinct from crash-atomic multi-file transactions.
+
+For generation, test perturbed iteration/sort order, original-source rebuilds
+and all four Cowgol bootstrap stages. For distribution, reconstruct declared
+inputs and final archives on clean hosts, then extract into a different
+directory and run with the producer tree absent. Check spaces, path aliases,
+runtime lookup, permissions and installed entry points. Record justified
+host-specific differences separately from byte-identical claims. Coordinate
+P03/D02/D03 and retain existing non-EM regressions.
+
+### SC05
+
+**Normal production, optional legacy and reference dependency disposition.**
+Owners: per-deliverable providers and inventory; shared classification.
+Dependencies: SC01; extends D01/D02/D03, A03/A04 and native provider work.
+
+Classify build executables, generated output, linked libraries, SDKs,
+emulators, OS/ROM assets, nested archives and installed tool runtimes
+separately. Bind actual component/version/source/notice hashes to each
+payload. A runtime exception is not a blanket change to the compiler's
+licence. Keep ordinary paths on qualified permissive providers; user-selected
+GPL/copyleft legacy builds and independent references remain explicit options.
+
+Acceptance requires selected production builds with optional sources absent
+and discoverable refusal witnesses uninvoked, exact package membership,
+notice/source-reconstruction checks and preserved reference qualification.
+Complete remaining SDK/provider/runtime replacements as bounded target tasks;
+do not erase a supported target or claim package-wide clearance from one
+replacement. Use ACK's owned tools where genuinely compatible, and transfer
+Cowgol's production/reference separation to the companion projects.
+
+### SC06
+
+**Source debugger and Code-tab stepper protocol.** Owners: shared UI/session
+contract; Cowgol frontend/backend/runtime owns source semantics.
+Dependencies: SC01/SC02; EM support builds on EM02/EM05.
+
+Plan source spans and statement boundaries, breakpoints, pause/continue,
+step into/over/out, variable views, call frames and termination. Carry original
+file/line information through Cowgol's frontend/COB/COO/EM route as needed;
+the current intermediate formats do not by themselves establish a debugger.
+Map static workspace and reused locations to the currently live routine,
+including nested routines/interfaces and multiple output parameters.
+
+Acceptance uses real compiled source in the Code tab and independent
+expected stop locations/values. Specify optimized-out or unsupported values
+rather than inventing them. Worker termination is not stepping, and EM
+instruction addresses are not automatically Cowgol source positions.
+Preserve existing native execution and browser responsiveness.
+
+### SC07
+
+**Exact-source evidence and downstream adoption.** Owners: suppliers plus
+Brickwright/corpus consumers. Dependencies: relevant implementation and
+SC01/SC05; extends P02 and D03.
+
+Version a receipt tying original source, compiler/tree, tools, runtime/machine
+inputs, payload hashes, test commands, execution status and exclusions
+together. Keep implementation, evidence-only updates and consumer pins
+distinct. Shared verifier tests must reject corrupt/missing source, stale
+pins, wrong runtime, mismatched profiles and incomplete notices.
+
+Acceptance includes actual unchanged source through all claimed stages and
+successful termination, not stdout alone. A consumer adopts one immutable
+package and verifies its cached/offline startup, repeated compilation,
+project changes, errors, cancellation, disposal and fresh recovery. Reconcile
+existing Brickwright and private-corpus migrations before creating duplicate
+work. Public evidence must not expose restricted corpus inputs.
+
+### SC08
+
+**Generated current status and readable documentation.** Owners: each
+catalog/docs adapter; shared schema from SC01 and receipts from SC07.
+
+Generate a compact current capability/status view from validated records,
+then link it from README and PLAN. Preserve chronological reports and
+original failed/queued observations as historical evidence. Check for stale
+claims such as older zmac payload descriptions after the owned-only default
+package change. Do not rewrite an old receipt to appear current.
+
+Acceptance: generation is deterministic, stale/missing evidence fails the
+selected check, current docs distinguish available versus planned features,
+and all maintained roadmap entry points link the owning task. README retains
+working quick starts and credits rather than becoming a sequence of PR logs.
+
+## ACK EM implementation
+
+All EM items below remain **planned**. ACK owns its format/profile/runtime
+contract; Cowgol owns its language lowering and runtime adaptation.
+
+### EM01
+
+**Consume ACK's external EM, profile and runtime contract.** Owner: ACK,
+with Cowgol acceptance fixtures. Dependencies: SC01/SC03.
+
+Pin textual EM and canonical encoding conventions, word/pointer profiles
+(EM22, EM24 and EM44 where actually supported), byte order/alignment,
+startup/entry, symbols, stack effects, runtime calls and diagnostics.
+Textual EM, compact EM, linked EM executables and native outputs are distinct
+artifacts. A profile-qualified EM output is not universal across layouts.
+
+Acceptance: a hand-authored public Cowgol-style entry/console fixture passes
+ACK encoding, execution and one native output route with declared runtime.
+Record how internal Cowgol procedures meet the external entry ABI. ACK's
+C-startup trap mask must not silently define Cowgol arithmetic.
+
+### EM02
+
+**Implement Cowgol's direct EM backend.** Owner: Cowgol.
+Dependencies: EM01; SC03/SC04 acceptance infrastructure.
+
+Use the current pipeline:
+`cowfe → typed .cob → cowbe → annotated .coo → cowlink → textual EM`.
+Add an EM instruction-rule emitter and EM link-output module, with a matching
+frontend layout/runtime/toolchain registration. Proposed new paths such as
+`src/cowbe/archem.cow.ng`, `src/cowlink/archem.coh` and `rt/ackem/`
+are implementation locations, not existing files or commands.
+
+Start with an explicit EM44 32-bit pointer/layout profile and 8/16/32-bit
+integer language surface. Reuse typed midcodes, separate compilation,
+reachability/external resolution and workspace placement. Stacked virtual
+registers can map to EM evaluation stacks; verify operand order, stack shape
+at branches and narrow-width normalization. Keep Cowgol's internal
+workspace-based parameter/output convention, with thin external ABI wrappers.
+Qualify interface procedure references and indirect calls rather than
+reinterpreting every procedure reference as a data pointer.
+
+Lower strings/static initializers and relocatable addresses with EM-aware
+symbols/directives. Do not serialize host byte order into target constants.
+Implement console/input/exit/memory first, then allocator, argv and file I/O
+needed for larger programs/self-hosting. Target-specific inline assembly
+requires an EM-specific runtime or a located unsupported-source diagnostic.
+
+Preserve wrapping at each width, truncation-toward-zero division and signed
+minimum/-1 quotient/remainder through explicit lowering/helpers; test actual
+ACK startup/trap behavior. Current general EM integer execution does not
+supply arbitrary eight-byte operations. Initial unsupported 64-bit source
+must be rejected, never narrowed. W64-4 adds it after W64-1 qualification.
+
+Acceptance: original Cowgol source executes via full EM interpretation and
+one ACK native route (initially Linux i386), with independently expected
+console/status/state. Cover loops/branches, arrays/records, casts, signed and
+unsigned arithmetic, direct/nested/interface calls, multiple outputs,
+static initializers, multiple units and workspace overflow. Compare existing
+Cowgol outputs semantically, not necessarily byte-for-byte. Preserve all
+current backends and bootstrap regressions. Add a separately qualified
+EM22 profile before claiming compact browser EMVM compatibility.
+
+### EM03
+
+**Coordinate CrispBASIC's compact bridge without assuming a Cowgol C bridge.**
+Owner: CrispBASIC; Cowgol supplies compatible target/runtime expectations.
+Dependencies: EM01/SC03.
+
+Existing Cowgol C output uses interleaved declarations, designated
+initializers, 64-bit integer storage for pointers, C99 headers and a
+little-endian runtime. Changing the C compiler or typedefs does not produce
+an ACK-C-compatible profile. If a separate bounded C89 bridge is useful,
+scope declaration/initializer lowering, pointer widths, runtime and rejected
+features explicitly and compare it with direct EM. It is not a prerequisite
+for EM02. Share only proven C/EM boundary fixtures with CrispBASIC.
+
+### EM04
+
+**Coordinate richer language/runtime lowering.** Owner: CrispBASIC; Cowgol
+owns its own language semantics and narrow shared runtime adapters.
+Dependencies: EM01/SC02/SC03.
+
+CrispBASIC's BBC strings, numeric/float behavior, arrays, procedures, graphics
+and interactive I/O remain its responsibility. Reuse agreed console/time/
+graphics or memory service contracts when semantics match. Do not route BBC
+BASIC through ACK BASIC or infer Cowgol floating point/recursion from EM.
+Cross-repository acceptance records explicit supported subsets and differences.
+
+### EM05
+
+**Complete browser EM ingress and consumer toolchains.** Owners: ACK for
+EM-source facade/encoding/linking/execution stages; Cowgol for portable emitter
+and runtime packages; consumer for application integration.
+Dependencies: EM01/EM02, SC02/SC05/SC07.
+
+Build the real Cowgol EM frontend/backend/linker/runtime stages for portable
+use, add an explicit ACK EM-source entry and runtime/profile selector, then
+run the complete advertised chain in a worker. The current general ACK
+source-language facade must not be assumed to accept arbitrary EM input.
+Full interpreter and compact EMVM have different instruction/runtime scopes;
+declare which is used. A returned EM file is not an application WASM module.
+
+Keep X02's complete browser DOS pipeline and C02's complete source-to-
+application-WASM pipeline as explicit deliverables. An EM route can satisfy
+a final-stage prerequisite only after the actual ACK backend/linker/runtime
+and output image execute in that browser path. Otherwise retain the owned
+DOS producer or separately qualified C-to-WASM route. No service/native
+subprocess may hide behind a browser-only claim.
+
+Acceptance: immutable package reconstruction, complete input/source-to-output
+execution, resource/cancellation/fresh-recovery controls and actual consumer
+adoption on the declared host/browser matrix. A first EM22 VM route does not
+close general EM44, firmware, application-WASM or native64 delivery.
+
+### EM06
+
+**Native output and mixed-language ABI qualification.** Owners: ACK native
+backend/runtime; Cowgol frontend/ABI adapters.
+Dependencies: EM01/EM02; SC03; W64-3 for native64 outputs.
+
+The existing-width EM06 pilot precedes W64-3. Its later native64 acceptance
+consumes W64-3; these are ordered sub-gates, not a circular prerequisite.
+
+Qualify target-by-target startup, image/loader, calling convention, memory,
+console/files/exit and image bounds. Start with one common 32-bit route,
+then actual 16-bit/legacy targets without assuming every ACK backend handles
+every operation/helper. Maintain compile/link/execute counts separately.
+
+Mixed-language tests use narrow C-compatible wrappers around Cowgol's internal
+workspace ABI; define signedness, widths, structure layout, ownership,
+string/array representation, procedure callbacks, error propagation and
+reentrancy explicitly. EM alone does not make language ABIs identical.
+Exercise calls in both directions, multiple Cowgol outputs, nested/interface
+callbacks and out-of-lifetime rejection/documentation. Cowgol retains its
+no-recursion/static-workspace contract unless a separately scoped language
+change is implemented.
+
+## Exact 64-bit values and machine models
+
+The following work is approved but **planned**. Integer width, EM word width,
+pointer width, address-space capacity and host CPU architecture are separate
+capabilities. A WASM-hosted compiler running on a 64-bit machine does not
+thereby gain a 64-bit guest model.
+
+### W64-1
+
+**Exact signed and unsigned 64-bit values throughout ACK.** Owner: ACK;
+Cowgol supplies language-specific semantic vectors.
+Dependencies: EM01/SC03; may start alongside the EM02 32-bit pilot.
+
+Cover parsing/constants, IR/text encoding, optimizers, interpreter operations,
+native/helper lowering, libraries and serialization. Values above 2^53 must
+not round through JavaScript Number; portable interfaces use an exact
+representation with explicit signedness and canonical serialization.
+Exercise boundaries around 2^31, 2^32, 2^53 and 2^63, maximum unsigned values,
+wide shifts, widening/narrowing, multiplication and signed/unsigned division
+and remainder. Compare optimized/unoptimized execution with independent
+expected values. Eight-byte integers may use helpers on 16/32-bit targets;
+this does not require eight-byte pointers.
+
+Cowgol acceptance keeps its wrapping/minimum-divided-by-minus-one contract,
+and detects helpers that trap, truncate or change signedness. Do not promote
+a backend solely because its parser accepts an eight-byte constant.
+
+### W64-2
+
+**Specify separate 64-bit word/pointer/address models and versioned images.**
+Owner: ACK format/ABI design; Cowgol consumes ratified profiles.
+Dependencies: EM01/W64-1 where needed; SC01/SC07.
+
+Define model names, layouts/alignment/endian rules, exact offsets and
+relocation widths, loader/interpreter memory limits, image versioning and
+compatibility errors. New model identifiers are proposals until implemented.
+Retain existing EM22/EM24/EM44 encodings and qualify rejection of unsupported
+versions/addresses without narrowing. Portable memory representation and
+allocation limits need explicit handling rather than assuming WASM32 memory
+or a JS number can represent every declared address.
+
+### W64-3
+
+**Native 64-bit backends and OS/runtime delivery.** Owner: ACK.
+Dependencies: W64-1/W64-2, the existing-width EM06 pilot, and per-platform
+runtime work. The native64 EM06 sub-gates follow these backend implementations.
+
+Initial targets are Linux x86_64 and Linux AArch64, with independently
+specified ABI, object/executable format, startup, stack, helpers, library and
+syscall contracts. macOS and Windows require their own ABI/object/startup/
+runtime/signing/distribution qualification; CPU support is not OS support.
+Cowgol contributes original-source programs and wrapper/memory tests.
+Require actual emitted native image execution and reproducible/relocatable
+distribution evidence; host-running-64-bit compiler tests are insufficient.
+
+### W64-4
+
+**Adopt wide integers and qualified machine profiles in Cowgol.**
+Owner: Cowgol; depends on W64-1, and W64-2/W64-3 for the corresponding models.
+
+Extend the EM frontend layout/backend/runtime to match the ratified profile.
+Add exact 64-bit constants/computed values, casts, operations, initializers,
+calls and serialization; the current frontend literal store and arithmetic
+folding need an explicit scope rather than assuming cgen's wide types remove
+all frontend limits. Use qualified helpers preserving Cowgol wrapping on
+narrower machines where chosen.
+Preserve existing 8/16/32-bit behavior and native/C routes.
+
+A larger pointer/word model does not remove Cowgol's 65535-byte object/static
+workspace bounds or no-recursion rule. Widening those compiler structures
+requires its own explicit design, diagnostics and capacity tests within this
+adoption work before a larger capacity claim. Test mixed-width data and
+cross-model rejection, byte order, overflow, stack/workspace/arena budgets,
+native versus full-EM versus portable behavior and exact helper versions.
+Expose only qualified stages in SC01 and adopt the resulting immutable
+package through SC07.
+
+## Delivery sequence and completion gates
+
+1. Reconcile live refs, PRs and active branches, including #57/#58 and all
+   current supplier/consumer work. Preserve working outputs and source-bound
+   history. Establish SC01, EM01 and shared semantic vectors first.
+2. Develop ACK W64-1 and the Cowgol EM02 32-bit pilot independently, with
+   explicit dependencies. CrispBASIC's EM03/EM04 own separate compiler work.
+   SC02/SC04/SC05 can transfer existing mechanisms without waiting for EM.
+3. Qualify Cowgol native full-EM and one ACK native output, then EM22 and
+   actual browser ingress/consumer integration. Continue X02 and C02 to
+   complete image/application production; do not close them with EM text.
+4. Adopt W64-1 helpers in Cowgol, then ratified W64-2 profiles and W64-3
+   native64 routes. Preserve old profiles; qualify each runtime/OS separately.
+5. Add SC06 source debugging and SC08 generated current status alongside the
+   actual capability/evidence producers. A documentation commit is not a
+   compiler, browser, debugger or hardware pass.
+
+Every increment records owner, source/tool/runtime identities, intended
+negative controls, original regressions preserved, actual required jobs,
+exclusions, artifact/source reconstruction and the next dependency. Save
+small implementation checkpoints remotely and separate evidence-only updates
+from producing sources. Apply the existing qualification policy rather than
+duplicating old task implementations or changing earlier receipts.
