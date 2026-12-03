@@ -1,0 +1,82 @@
+{
+  "observedAt": "2026-12-03 15:39:11 UTC",
+  "repository": "CrispStrobe/cowgol",
+  "pullRequest": 71,
+  "runId": 47138930394,
+  "jobId": 144368737988,
+  "head": "6ebaaa292ffb0454f400f927b204b759df913246",
+  "preview": "fd9005777fd9e0a3210c81d480536f4bd178fe22",
+  "sourceTree": "1f10614467ace62a827ff13c56f9e5658ec4e786",
+  "steps": {
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Run ./.github/actions/build-metadata",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Install declared native tools and explicit lexer comparison",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Verify host compiler and original generator contracts",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Build with forbidden-tool witnesses and reference sources absent",
+        "status": "in_progress",
+        "conclusion": null,
+        "number": 7
+      },
+      {
+        "name": "Qualify the normal application and artifact drivers",
+        "status": "pending",
+        "conclusion": null,
+        "number": 8
+      },
+      {
+        "name": "Preserve source-bound build and execution receipts",
+        "status": "pending",
+        "conclusion": null,
+        "number": 9
+      },
+      {
+        "name": "Post Run actions/setup-python@v5",
+        "status": "pending",
+        "conclusion": null,
+        "number": 17
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "status": "pending",
+        "conclusion": null,
+        "number": 18
+      }
+    ]
+  },
+  "state": "in_progress",
+  "scope": "ARM64 job only; full workflow status owned by root"
+}

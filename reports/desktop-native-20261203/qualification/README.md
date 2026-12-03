@@ -18,6 +18,10 @@ not change the implementation or turn historical producers into new ones.
 - [Four-stage fixed point](bootstrap-fixed-point.json): the complete local
   native core cohort produced identical ncgen, nncgen and checked-in C files
   for frontend, backend, linker and wrapper.
+- [Complete native integration audit](local-native/audit.json): all five
+  methods passed, with 63 recorded commands including 12 expected failures.
+  The copied-source inventories bind 746 inputs in each of five cohorts to
+  the frozen implementation; production receipts retain 48 image hashes.
 - [Independent review](independent-review/review.json): exact frozen-source
   image/runner methods pass, all three wrong-architecture controls reject,
   and no source blocker was found.
@@ -36,11 +40,48 @@ errors because that staging tree lacked the EM22 descriptor. The
 [original log](initial-incomplete-sdk.log) remains unchanged; the completed
 63-method run uses the freshly rebuilt, unchanged supplier revision.
 
-## Pending at this checkpoint
+## Completed hosted evidence
 
-The full five-method local native integration run is still in progress.
-Its complete receipt and copied-source audit will be appended after it ends.
-PR #71 requires 42 actual hosted jobs across 13 selected workflows, including
-the new ARM64 job. Queued and skipped jobs are not passed gates. The complete
-hosted audit and prospective integration-tree check remain required before
-promotion. The independent review does not supply an ARM64 execution pass.
+[The native Linux ARM64 audit](arm64-hosted/audit.json) records successful job
+`144368737988` in run `47138930394`. The actual host is Linux `aarch64`, the
+Actions runner reports `ARM64`, and the selected provider is Clang/LLD 18.1.3
+with AArch64 static musl and compiler-rt. All 127 unittest methods passed
+without unexpected skips, including the complete five-method native suite.
+The downloaded artifact retains 63 commands, 12 expected failures, 46 native
+host fixture executions, 48 production-image hashes and 20 independent static
+AArch64 ELF inspections. All 3,730 copied-source hash bindings match the
+frozen tree. Its original 75-file ZIP matches GitHub's published SHA-256.
+[A cross-host comparison](cross-host-retro-images.json) also finds identical
+hashes for all 36 non-host-native production images from the local x86_64 and
+hosted AArch64 cohorts. The 12 host-native Cgen images have their own format
+and execution checks; this hash comparison adds no target execution claim.
+
+[The ACK EM hosted audit](em-hosted/audit.json) records successful job
+`144368736426` in run `47138930061`. The complete source-checked log contains
+exactly the expected 63 focused methods, 7/147 EM44 static/live results and
+9/243 EM22 results, all passed. It also records fresh builds of the pinned ACK
+SDK, both reference emulators and Cowgol's EM compiler stages. The report ZIP
+was not downloaded; its upload identity is a log observation only.
+
+Both jobs actually checked out preview `fd9005777fd9e0a3210c81d480536f4bd178fe22`,
+whose tree is identical to implementation `6ebaaa29`. Neither result is
+attributed to a different producer commit. Compressed complete logs, audit
+procedures, source comparisons and relevant artifact metadata accompany the
+compact reports. This establishes native Linux AArch64 build and execution;
+relocated SDKs, versioned releases and the other desktop hosts remain separate
+acceptance tasks.
+
+## Remaining integration gates
+
+PR #71 requires 42 actual hosted jobs across 13 selected workflows. The
+[15:54:13 UTC observation](hosted-jobs-20261203T155413Z.json) contains 20 passed,
+2 running and 20 queued required jobs; two optional C-bridge jobs were skipped
+and do not count as passes. Later snapshots must establish completion before
+promotion. Current reviews and equality of the prospective integration tree
+remain required, including after any concurrent base-branch advance.
+
+[The 15:55:57 UTC integration audit](integration-155557Z/README.md) records
+concurrent PR #70 integration, current main `218361ef`, and regenerated
+preview `84d30fcd`. Both the old and new previews and an independent merge
+calculation retain tree `1f106144`. PR #71 is mergeable with no reviews or
+threads at that observation; refs and reviews still need a final refresh.

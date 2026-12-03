@@ -1,0 +1,115 @@
+{
+  "repository": "CrispStrobe/cowgol",
+  "pullRequest": 71,
+  "runId": 47138930061,
+  "jobId": 144368736426,
+  "jobConclusion": "success",
+  "runUrl": "https://github.com/CrispStrobe/cowgol/actions/runs/47138930061/job/144368736426",
+  "headCommit": "6ebaaa292ffb0454f400f927b204b759df913246",
+  "testedPreviewCommit": "fd9005777fd9e0a3210c81d480536f4bd178fe22",
+  "sourceTree": "1f10614467ace62a827ff13c56f9e5658ec4e786",
+  "sourceBinding": "Full checkout log names preview and both parents. GitHub comparison has frozen head as merge base, one added preview commit and no changed files; local frozen-head Git tree equals the recorded tree.",
+  "log": {
+    "name": "job-144368736426.log",
+    "bytes": 3023670,
+    "lines": 29290,
+    "sha256": "a88b3d75ee8041167dda0e2ed424cbd11621c87a3e34cd81467aa19ba474a9ce",
+    "format": "Complete connector-decoded job log retained as UTF-8, including leading BOM; not the original downloadable ZIP.",
+    "transportCharacters": 3013870,
+    "transportUtf16Checksum": 272994144
+  },
+  "focusedMethods": {
+    "count": 63,
+    "passed": 63,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exactMethodIdentitiesMatchFrozenSource": true,
+    "classes": {
+      "test_file_runtime.FileRuntimeEM22Tests": 2,
+      "test_file_runtime.FileRuntimeTests": 2,
+      "test_image.ImageTests": 18,
+      "test_pc86_runner.Pc86RunnerTests": 9,
+      "test_publication.PublicationTests": 32
+    }
+  },
+  "cohorts": {
+    "em44": {
+      "staticChecks": 7,
+      "liveExecutions": 147,
+      "semanticPrograms": 49,
+      "failures": 0,
+      "routes": {
+        "em44": 49,
+        "linux386": 49,
+        "linux386-O": 49
+      },
+      "exactRowsMatchFrozenSource": true,
+      "modelExclusions": [
+        "interop22"
+      ],
+      "targetExclusions": []
+    },
+    "em22": {
+      "staticChecks": 9,
+      "liveExecutions": 243,
+      "semanticPrograms": 49,
+      "failures": 0,
+      "routes": {
+        "em22": 49,
+        "cpm": 49,
+        "cpm-O": 49,
+        "pc86": 48,
+        "pc86-O": 48
+      },
+      "exactRowsMatchFrozenSource": true,
+      "modelExclusions": [
+        "interop"
+      ],
+      "targetExclusions": [
+        {
+          "name": "files",
+          "target": "pc86"
+        },
+        {
+          "name": "files",
+          "target": "pc86-O"
+        }
+      ]
+    }
+  },
+  "ackSupplier": {
+    "revision": "13eee468bcae3f8374efb3413ed8f4cd4b340a1b",
+    "freshSdkActions": 5911,
+    "bothEmulatorBuildStep": "success"
+  },
+  "freshCowgolStageBuildActions": 75,
+  "jobSteps": {
+    "total": 16,
+    "successful": 16,
+    "skipped": 0
+  },
+  "artifactObservation": {
+    "name": "ack-em-reports",
+    "id": 15742953121,
+    "bytesLogged": 5536,
+    "sha256Logged": "c4966193838f6c8bff92c2316afe17497c070a7a03d6dc2bb6edcb4723702520",
+    "downloaded": false,
+    "reason": "No download required: all expected verdict rows and source binding are present in the retained complete job log. ZIP bytes and JSON report contents were not independently inspected."
+  },
+  "sourceSha256": {
+    "tests/em/test_file_runtime.py": "4aafa82efa9faf8036869c7971ac16737e9a111fbb3a5ee0e30f3e120e4a9aa8",
+    "tests/em/test_image.py": "b536e71c0b861959d7a73ae4ecc1930e392fd1f4187839d4641774911fae690e",
+    "tests/em/test_pc86_runner.py": "1938906967af69dc3331b966917ac2a098e6cde7e1ca51334cbc5a408c4b717c",
+    "tests/em/test_publication.py": "4fe5a3b2638f96ca1b48d23503aab5c52f12496eb2e907961397ae9abd000fa6",
+    "tests/build.py": "b6d8fe409a0059449cd474d43713859e2a218b8e64e7b31767f975a67fbe0282",
+    "tests/em/check.py": "2183e37d17b6253c753eba84cc430b4ced1cdcc86ee59a3559ca3a415f6c240d",
+    ".github/workflows/ack-em.yml": "79e374f4442e4d3e3442d416bc46ad2e7cd6b2cbfdaa079f97d4b83951d6f4a3",
+    "scripts/em_image.py": "644c4e2c81d05744de5ca1c9d55cd149517ad498f198ee5c03c4561acbed6a21"
+  },
+  "limitations": [
+    "Does not qualify any other hosted job or the latest prospective integration tree.",
+    "Model and filesystem exclusions are intentional source-defined exclusions, not successful executions.",
+    "Report ZIP upload identity is a log observation only; no archive hash or contents verification is claimed."
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "observedUtc": "2026-12-03T15:56:02.391721+00:00",
+  "headUnchanged": true,
+  "currentBase": "218361ef8ed89b32e2aa2938e9571a676980ca8c",
+  "previousBase": "22204bb6e8a3c0590780bb56f2b40b8851bf8fe7",
+  "mainAdvance": "PR #70 merged at 2026-12-03T15:48:35Z. Its head735d1472 was already an ancestor of the PR71 candidate.",
+  "currentMaster": "22204bb6e8a3c0590780bb56f2b40b8851bf8fe7",
+  "pullRequest71": {
+    "state": "open",
+    "merged": false,
+    "mergeable": true,
+    "draft": false,
+    "head": "6ebaaa292ffb0454f400f927b204b759df913246",
+    "preview": "84d30fcdce5545969ece4a5ba387c1efcde710f5",
+    "previousPreview": "fd9005777fd9e0a3210c81d480536f4bd178fe22",
+    "tree": "1f10614467ace62a827ff13c56f9e5658ec4e786"
+  },
+  "reviewCount": 0,
+  "reviewThreadCount": 0,
+  "unresolvedReviewThreads": 0,
+  "actualSourceConflict": false,
+  "independentMergeTree": {
+    "status": 0,
+    "tree": "1f10614467ace62a827ff13c56f9e5658ec4e786",
+    "command": [
+      "git",
+      "merge-tree",
+      "--write-tree",
+      "218361ef8ed89b32e2aa2938e9571a676980ca8c",
+      "6ebaaa292ffb0454f400f927b204b759df913246"
+    ]
+  },
+  "headOldPreviewNewPreviewAndProspectiveTreesIdentical": true,
+  "connectorBaseShaCaveat": "get_pr_info base_sha still reports22204bb6 although the actual main ref is218361ef and the current GitHub preview has218361ef as its first parent; live Git refs and hash-verified commit objects govern this assessment.",
+  "concurrentChanges": "Only concurrent incoming change is #70 integration. Since saved intake, master was fast-forwarded, our continuation branch advanced and our evidence branch was added; no other branch change or deletion observed.",
+  "eligibility": "No source-conflict/review blocker in this snapshot. CI eligibility belongs to the root audit. Before merging, refresh exact head6ebaaa29 and current main218361ef leases; preserve old and new preview identities even though their trees are equal.",
+  "earlierMergeableFalse": "Superseded by this fresh mergeable=true API observation and independent conflict-free merge-tree; its cause is not established by this audit."
+}
