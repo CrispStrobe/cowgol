@@ -60,7 +60,9 @@ end sub;
 		@asm "ste ", i;
 	end if;
 
-	if i < 0 then
+	# A successful write must account for the whole buffer. A zero or short
+	# write otherwise makes FCBFlush discard bytes that were never written.
+	if i != (len as int32) then
 		fcb.flags := fcb.flags | FCB_FLAG_ERROR;
 	end if;
 end sub;
@@ -120,7 +122,9 @@ sub FCBClose(fcb: [FCB]): (errno: uint8) is
 	@asm "asp 4";
 	@asm "lfr 4";
 	@asm "ste ", result;
-	errno := 0;
+	# Close even after a failed flush, but preserve that failure for callers
+	# (including the compiler emitters) that check only FCBClose's result.
+	errno := FCBError(fcb);
 	if result < 0 then
 		errno := 1;
 	end if;

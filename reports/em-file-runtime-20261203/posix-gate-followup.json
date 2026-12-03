@@ -1,0 +1,20 @@
+{
+  "basisHead": "3cda119584a142f7c638f6716c74b822c05b52b2",
+  "basisTestSha256": "883b6a09841749791906d20096a79d7d9b624ad9ecca8574417c01bbcb6c04b0",
+  "workingTestSha256": "4238dd16c218e6877d2a42b94d18ef23dac1e4dff396e3a830460e6db089dd92",
+  "change": "The selected ACK runtime gate now raises an error when POSIX resource limits are unavailable; the inner skip is removed.",
+  "reportedBy": "/root, task handoff to /root/next_increment during 3 December 2026 continuation",
+  "reportedResult": {
+    "testMethods": 2,
+    "actualExecutions": 9,
+    "success": true
+  },
+  "resultScope": "Separate parent-agent rerun of the two new methods after the gate tightening, corroborated by the preserved log. The nine executions follow the unchanged three-route fixture harness. This is not a replay of all 48 methods or 144 semantic executions. Original receipts remain unchanged.",
+  "rawRerunLog": {
+    "originalPath": "/tmp/cowgol-em-file-posix-final.log",
+    "savedPath": "posix-gate-followup.log",
+    "sizeBytes": 334,
+    "sha256": "224035e1302723881fde3b3ae3bc1882d2d08a49fbbfe4682c3bf250945aaa9f",
+    "copiedWithoutModification": true
+  }
+}

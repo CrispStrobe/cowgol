@@ -1,5 +1,32 @@
 # Cowgol development plan
 
+## EM file-write integrity continuation — 3 December 2026
+
+The latest reconciliation accounts for 142 remote heads, preserving the
+integrated roadmap (#59), EM44 backend (#61), interoperability (#62), and
+the publication-safety and evidence continuations (#63/#64/#58).
+The bounded EM02/SC03 follow-up in
+[PR #65](https://github.com/CrispStrobe/cowgol/pull/65) repairs two reproduced
+runtime failures: incomplete writes were reported as successful, and a
+successful close hid a preceding flush error.
+
+The EM file runtime now requires the complete requested byte count and
+reports failed buffered writes when closing the descriptor. Shared FCB
+semantics and other backends are preserved. Independent service-boundary
+fixtures and a real file-size limit verify partial writes, retained buffers,
+close/error propagation and fresh binary-file recovery on the EM44 interpreter
+and Linux i386 at both optimization settings.
+
+The [continuation record](reports/em-file-runtime-20261203/README.md) retains
+the original failure controls, local source/tool identities and exact results:
+48 focused methods without skips, seven static checks, 144 existing semantic
+executions and nine additional file-runtime executions. Current-head hosted
+checks and prospective-tree verification remain integration gates; earlier
+observations retain their original producers. The README and shared roadmap
+now distinguish the implemented EM44 pilot from the unfinished EM22/browser,
+wide-value/model and native64 work. Provider/package reproducibility and
+broader dependency closure remain open.
+
 ## Shared toolchain and ACK EM programme — 3 December 2026
 
 **Approved scope.** The current task

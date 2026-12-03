@@ -70,6 +70,19 @@ returns 0. Runtime services call `write`, `read`, `open`, `creat`, `lseek`,
 `bss` block. File creation uses `creat` and reopens for update, because the
 V7-style `open` in ACK's EM library cannot create files.
 
+Buffered file writes succeed only when the service reports the complete
+requested byte count. Failed seeks, negative results, zero-progress writes
+and short writes set `FCB_FLAG_ERROR`; `FCBFlush` retains the pending bytes,
+buffer index and original file position. A successful zero-length write is
+still accepted. Bytes already accepted by the host file service are not
+rolled back.
+
+`FCBClose` always attempts to close the descriptor and reports failure if
+the pending write could not be flushed or the close itself fails. The write
+error is sticky: another flush does not erase it. A new open operation
+initializes a fresh FCB state. The existing read-only error/close behavior
+is unchanged; this contract concerns pending buffered writes.
+
 ## Calling C and being called from C
 
 Cowgol's own `@extern` links Cowgol modules to each other; foreign code uses
@@ -134,6 +147,21 @@ The dedicated EM workflow runs `tests/em/test_image.py` and
 `tests/em/test_publication.py`, including controlled partial output, invalid
 images, aliases, side-file isolation, paired publication and fresh recovery.
 These boundary checks supplement the real semantic suite below.
+
+`tests/em/test_file_runtime.py` executes the same Cowgol fixtures on EM44
+and native Linux i386 with and without ACK optimization. Independent C
+service doubles verify the actual descriptor, offset, binary payload, byte
+count and close calls for complete, incomplete, zero-length and failing
+operations. A separate real-file regression imposes a three-byte host file
+size limit on a four-byte write, checks the resulting file and error status,
+then reopens and verifies a complete binary round trip in a fresh run.
+The selected runtime gate requires ACK, the Cowgol EM stages and
+`qemu-i386`; the real-file limit check requires a POSIX host.
+
+```sh
+COWGOL_TEST_ACK=ACK/bin/ack COWGOL_TEST_BINDIR="$PWD/bin" \
+    python3 tests/em/test_file_runtime.py -v
+```
 
 `tests/em/check.py` compiles small programs and checks the code the backend
 chose (wrap masks, no trapping signed operations, helper calls, sign
