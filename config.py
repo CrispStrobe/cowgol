@@ -53,7 +53,11 @@ if selected_build:
             for source in group["sources"]:
                 if not (os.path.isdir(source) or os.path.isfile(source)):
                     raise ValueError(f"{'check' if group is declaration['executor'] else 'target'}/{name} requires {group['name']} source {source}")
-            commands = list(group["commands"])
+            # link-msdos.py treats NASM as one executable filename, including
+            # spaces. Validate that same selection instead of an unrelated
+            # command named nasm on PATH.
+            commands = [os.environ.get("NASM", "nasm") if command == "nasm" else command
+                        for command in group["commands"]]
             for variable, default in group.get("commandVariables", {}).items():
                 words = shlex.split(os.environ.get(variable, default))
                 if not words:
@@ -71,7 +75,7 @@ def enable_if(command):
 
 
 has_gccataritos = enable_if("m68k-atari-mint-as")
-has_nasm = enable_if("nasm")
+has_nasm = enable_if(os.environ.get("NASM", "nasm"))
 has_gcc386 = enable_if("i686-linux-gnu-as")
 has_gcc68k = enable_if("m68k-linux-gnu-as")
 has_gccthumb2 = enable_if("arm-linux-gnueabihf-as")

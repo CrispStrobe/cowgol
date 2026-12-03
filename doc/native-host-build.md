@@ -60,6 +60,13 @@ even when the path, size and timestamp stay unchanged. Optional C++ providers
 are recorded without executing them or requiring them for a C-only goal.
 This does not inventory arbitrary files or libraries loaded inside a wrapper.
 
+The cached C bootstrap used by `scripts/compile.py` and the target drivers
+uses the same executable/file-argument identities. `HOSTCC` or
+`--bootstrap-cc` selects that provider; `CC`/`--cc` still selects the final
+application compiler independently. Changed or missing bootstrap providers
+must be invoked again and fail normally, preserving prior bootstrap programs
+and their successful stamps. An unchanged provider keeps the cached programs.
+
 ## Explicit compatibility and reference routes
 
 GNU Make and the retained external tools remain available when selected:

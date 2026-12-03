@@ -12,6 +12,7 @@ import os
 from pathlib import Path
 import platform
 import re
+import runpy
 import shlex
 import shutil
 import subprocess
@@ -20,6 +21,9 @@ import tempfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
+# Read the shared helper by filename; isolated checkouts must not reuse a
+# helper imported from another checkout or a stale timestamp-based .pyc.
+command_file_inputs = runpy.run_path(str(ROOT / "scripts/provider_identity.py"))["command_file_inputs"]
 REFERENCE_TOOLS = {"amigacpmemu", "apout", "ataritosemu", "cpmemu", "emu2",
                    "fuzix6303emu", "lx68kemu", "obpemu", "tubeemu", "zmac",
                    "djlink", "objdump", "bindiff"}
@@ -30,7 +34,7 @@ REFERENCE_PATHS = ("third_party/apout", "third_party/djlink", "third_party/emu2"
                    "tools/lx68kemu", "tools/obpemu", "tools/tubeemu")
 VARIABLES = {"OBJ", "CC", "CXX", "AR", "HOSTCC", "HOSTCXX", "HOSTAR", "CFLAGS",
              "CXXFLAGS", "LDFLAGS", "HOSTCFLAGS", "HOSTCXXFLAGS", "HOSTLDFLAGS",
-             "NINJA", "NINJAFLAGS", "LUA", "PYTHON", "PKG_CONFIG", "HOST_PKG_CONFIG",
+             "NINJA", "NINJAFLAGS", "LUA", "PYTHON", "NASM", "PKG_CONFIG", "HOST_PKG_CONFIG",
              "AB_SANDBOX", "V", "VERBOSE", "COWGOL_INCLUDE_ZMAC_REFERENCE",
              "COWGOL_NEWGEN_LEXER", "COWGOL_NG_PREPROCESSOR"}
 
@@ -75,33 +79,11 @@ def command(value, description):
     return words
 
 
-def command_file_inputs(role, value):
-    """Fingerprint a selected executable and literal file arguments.
-
-    Resolving an optional provider here must not execute it or require that
-    provider for an unrelated goal. The recorded command still invalidates
-    the graph when an unavailable provider becomes available or disappears.
-    Named wrapper scripts are inputs too, including paths containing spaces.
-    """
-    words = shlex.split(value) if isinstance(value, str) else list(value)
-    if not words:
-        return []
-    executable = shutil.which(words[0])
-    paths = ([Path(executable)] if executable else []) + [Path(word) for word in words[1:]]
-    inputs = {}
-    for path in paths:
-        if path.is_file():
-            path = path.resolve()
-            inputs[str(path)] = {"role": role, "path": str(path),
-                                 "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
-    return list(inputs.values())
-
-
 def graph_sources():
     # Do not traverse generated sandboxes, dependencies or evidence archives.
     paths = {ROOT / "build.py", ROOT / "config.py", ROOT / "native_targets.py",
              ROOT / "src/toolchains.py", ROOT / "build/ab.ninja",
-             ROOT / "scripts/build-host-tools.py", Path(__file__)}
+             ROOT / "scripts/build-host-tools.py", ROOT / "scripts/provider_identity.py", Path(__file__)}
     for dirname in ("build", "bootstrap", "dist", "examples", "rt", "src", "tests", "third_party", "tools"):
         for directory, children, files in os.walk(ROOT / dirname):
             children[:] = [name for name in children if not name.startswith(".")
@@ -177,8 +159,23 @@ def build(args):
     lua = shlex.join(command(environment.get("LUA", providers["LUA"]), "Lua"))
     for selector in ("COWGOL_NG_PREPROCESSOR", "COWGOL_NEWGEN_LEXER"):
         environment.setdefault(selector, providers[selector])
-    if profile == "production" and any(goal in ("all", "production") for goal in args.goals) and not shutil.which("nasm"):
-        raise ValueError("normal production includes DOS and requires NASM; use an explicit core/target goal for a smaller build")
+    # The DOS image driver takes one literal executable filename, not a shell
+    # command. Keep selection, graph availability and execution consistent,
+    # including installed paths containing spaces. Core/package builds must
+    # not probe or require this unrelated assembler.
+    nasm = None
+    if profile not in ("core", "cpm-package"):
+        selected_nasm = environment.get("NASM", "nasm")
+        found_nasm = shutil.which(selected_nasm)
+        if found_nasm:
+            nasm = os.path.abspath(found_nasm)
+            environment["NASM"] = nasm
+        needs_dos = (profile == "selected" and "msdos" in targets) or (
+            profile == "production" and any(goal in ("all", "production", "+all") for goal in args.goals))
+        if needs_dos and nasm is None:
+            raise ValueError("normal production includes DOS and requires NASM; "
+                             f"selected executable is unavailable: {selected_nasm!r}; "
+                             "use an explicit core/target goal for a smaller build")
     description = {"schemaVersion": 1, "profile": profile, "cc": cc, "hostcc": hostcc,
                    "ar": ar, "hostar": hostar, "lua": lua, "python": python, "ninja": ninja,
                    "nativeRuntime": "explicit-provider",
@@ -234,6 +231,18 @@ def build(args):
         if not args.verbose:
             generator += ["-q"]
         subprocess.run([*generator, "build.py"], env=environment, check=True)
+        # A production-profile graph also serves raw compiler-stage goals.
+        # Bind NASM only when the requested dependency closure actually uses
+        # the DOS producer; inspecting Ninja's commands does not execute them.
+        # This covers raw image/alias goals without guessing their spelling.
+        selected_commands = subprocess.run(
+            [*ninja, "-f", str(stage / "build.ninja"), "-t", "commands", *goals],
+            env=environment, capture_output=True, text=True, check=True).stdout
+        if "scripts/link-msdos.py" in selected_commands:
+            if nasm is None:
+                raise ValueError("DOS image production requires the selected NASM executable")
+            description["nasm"] = nasm
+            description["buildToolInputs"].extend(command_file_inputs("nasm", shlex.join([nasm])))
         for name in ("build.ninja", "build.targets", "compile_commands.json"):
             write_changed(output / name, (stage / name).read_bytes())
         write_changed(output / "host-toolchain.json", (json.dumps(description, indent=2, sort_keys=True) + "\n").encode())

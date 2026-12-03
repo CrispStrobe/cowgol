@@ -12,6 +12,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import runpy
 import shlex
 import shutil
 import subprocess
@@ -20,6 +21,9 @@ import tempfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
+# These drivers are also loaded by filename from other scripts and tests.
+# Read the helper source directly instead of sharing an import/.pyc cache.
+command_file_inputs = runpy.run_path(str(ROOT / "scripts/provider_identity.py"))["command_file_inputs"]
 C_FLAGS = ["-std=gnu99", "-O2", "-fno-strict-aliasing", "-fwrapv"]
 TOOLS = ("cowfe", "cowbe", "cowlink")
 AVR_PROFILES = {
@@ -111,11 +115,15 @@ def build_bootstrap(build_dir, compiler, verbose=False):
     directory = build_dir / "bootstrap"
     directory.mkdir(parents=True, exist_ok=True)
     binaries = {}
+    provider_inputs = json.dumps(command_file_inputs("bootstrap-cc", compiler), sort_keys=True).encode()
     for tool in TOOLS:
         source = ROOT / "bootstrap" / f"{tool}-cgen.bootstrap.c"
         binary = directory / tool
         stamp = directory / f"{tool}.sha256"
         digest = hashlib.sha256()
+        # A command's spelling is not its identity: explicit wrappers and
+        # executables may be replaced without changing size or timestamps.
+        digest.update(provider_inputs)
         for item in (source, ROOT / "rt/cgen/cowgol.h"):
             digest.update(item.read_bytes())
         if compiler == shlex.split(default_host_cc()):
