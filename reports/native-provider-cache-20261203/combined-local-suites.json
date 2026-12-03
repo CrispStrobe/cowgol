@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "scope": "Local combined-source driver, artifact, source-package, dependency and host-wrapper regression suites",
+  "sourceCommit": "f283c03097234762d1e7f45991cfb713aea0f7cb",
+  "sourceTree": "8211dcdfa87817dc6565bf3b79a4af2f0f3e17f9",
+  "sourceDirtyBefore": false,
+  "sourceDirtyAfter": false,
+  "startedAt": "2026-12-03T00:21:52.546616+00:00",
+  "completedAt": "2026-12-03T00:22:48.511479+00:00",
+  "totalTests": 97,
+  "skips": 0,
+  "checks": [
+    {
+      "suite": "tests/test_brickwright.py",
+      "command": [
+        "python3",
+        "tests/test_brickwright.py",
+        "-v"
+      ],
+      "tests": 25,
+      "skips": 0,
+      "returncode": 0,
+      "seconds": 35.347,
+      "logSha256": "3b916bfaa688528b52d8450f3bf40d6abf45e0370f902ad5e29d62bf797d1362"
+    },
+    {
+      "suite": "tests/test_brickwright_build.py",
+      "command": [
+        "python3",
+        "tests/test_brickwright_build.py",
+        "-v"
+      ],
+      "tests": 6,
+      "skips": 0,
+      "returncode": 0,
+      "seconds": 9.877,
+      "logSha256": "d6a94cf9628519f006639ea8558733ebd34b350620915b4f25c293757501f665"
+    },
+    {
+      "suite": "tests/test_bootstrap_publication.py",
+      "command": [
+        "python3",
+        "tests/test_bootstrap_publication.py",
+        "-v"
+      ],
+      "tests": 6,
+      "skips": 0,
+      "returncode": 0,
+      "seconds": 0.454,
+      "logSha256": "5d3d1a35f0282dc02810cc672c33710bf4c1a191d39fe2b4f04aef02eaedab38"
+    },
+    {
+      "suite": "tests/test_cpmemu_wasm_build.py",
+      "command": [
+        "python3",
+        "tests/test_cpmemu_wasm_build.py",
+        "-v"
+      ],
+      "tests": 9,
+      "skips": 0,
+      "returncode": 0,
+      "seconds": 3.947,
+      "logSha256": "b14e063ef4758bec7c7ca9ffcf253238b5b04f66b6e36f47ecfe98aca9fa1f06"
+    },
+    {
+      "suite": "tests/test_cpm_wasm_tools_build.py",
+      "command": [
+        "python3",
+        "tests/test_cpm_wasm_tools_build.py",
+        "-v"
+      ],
+      "tests": 9,
+      "skips": 0,
+      "returncode": 0,
+      "seconds": 3.608,
+      "logSha256": "025ea970fefd76bbdecc74e4cd992d19d7e44fdaef34e4222d77a1162db9571a"
+    },
+    {
+      "suite": "tests/test_production_dependencies.py",
+      "command": [
+        "python3",
+        "tests/test_production_dependencies.py",
+        "-v"
+      ],
+      "tests": 23,
+      "skips": 0,
+      "returncode": 0,
+      "seconds": 0.411,
+      "logSha256": "6f52c35546cebd6d86256a022e62916876d8b37cb75dc4caffe160894a06d96e"
+    },
+    {
+      "suite": "tests/test_host_cc.py",
+      "command": [
+        "python3",
+        "tests/test_host_cc.py",
+        "-v"
+      ],
+      "tests": 19,
+      "skips": 0,
+      "returncode": 0,
+      "seconds": 2.311,
+      "logSha256": "2846e864b7d01a6cc4b0607a256e6498d8426f055068d9989251227b73714ced"
+    }
+  ],
+  "limitations": [
+    "Linux x86_64 execution only",
+    "Separate full native gate and hosted acceptance required",
+    "No installed-tool transitive-runtime or package-wide policy clearance"
+  ]
+}
