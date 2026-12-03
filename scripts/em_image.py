@@ -188,8 +188,12 @@ def _cpm(image):
 
 def _pc86(image):
     # ACK's pc86 platform writes a boot floppy image: a boot sector with the
-    # PC signature, then the program the boot sector loads into one segment.
-    _require(512 < len(image) <= 512 + 0x10000, "pc86 image has no program or exceeds one segment")
+    # PC signature, then the program in the SAME segment at offset 0x0200.
+    # In plat/pc86/boot.s, BX advances by 512 before `cmp bx, enddata; ja`.
+    # enddata must be below 0xfe00: at/above it the next increment wraps
+    # instead of terminating the loader. The boot sector is part of this
+    # bound, not an additional 512 bytes outside the segment.
+    _require(512 < len(image) < 0xFE00, "pc86 image has no program or exceeds the boot loader's segment bound")
     _require(image[510:512] == b"\x55\xaa", "pc86 image lacks the boot-sector signature")
     return {"format": "ack-pc86", "fileBytes": len(image)}
 

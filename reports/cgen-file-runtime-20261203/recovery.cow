@@ -1,0 +1,19 @@
+# Run after the limited writer, with the normal host limit restored.
+include "cowgol.coh";
+include "file.coh";
+
+var f: FCB;
+if FCBOpenOut(&f, "result.bin") != 0 then ExitWithError(); end if;
+FCBPutChar(&f, 0);
+FCBPutChar(&f, 127);
+FCBPutChar(&f, 128);
+FCBPutChar(&f, 255);
+if FCBClose(&f) != 0 then ExitWithError(); end if;
+if FCBOpenIn(&f, "result.bin") != 0 then ExitWithError(); end if;
+if FCBExt(&f) != 4 then ExitWithError(); end if;
+if FCBGetChar(&f) != 0 then ExitWithError(); end if;
+if FCBGetChar(&f) != 127 then ExitWithError(); end if;
+if FCBGetChar(&f) != 128 then ExitWithError(); end if;
+if FCBGetChar(&f) != 255 then ExitWithError(); end if;
+if FCBClose(&f) != 0 then ExitWithError(); end if;
+print("file write recovered\n");

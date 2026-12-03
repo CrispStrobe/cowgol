@@ -1,0 +1,112 @@
+{
+  "ackSource": "13eee468bcae3f8374efb3413ed8f4cd4b340a1b",
+  "emulatorSha256": "41840861734858663d51082d9b526a99ec98bc5efc59cc1d3f0cd381292865dc",
+  "ackSha256": "58a157cdbb533b31601de6edb00be2922cd0db87ed11d616a5debdfd9afa23b2",
+  "cases": [
+    {
+      "requestedBytes": 64512,
+      "command": [
+        "/tmp/cowgol-ack-pin-20261203/.obj/staging/bin/ack",
+        "-mpc86",
+        "-.c",
+        "-o",
+        "/tmp/cowgol-pc86-review-evidence-20261203/boot-bound/probe-fc00.img",
+        "/tmp/cowgol-pc86-review-evidence-20261203/boot-bound/probe-fc00.s"
+      ],
+      "compileStatus": 0,
+      "diagnostic": "",
+      "fileBytes": 64512,
+      "sha256": "5703c909e4cf57191636783e8fc0b8d0163dba276ddd24eac9be390111a24b1b",
+      "body": "",
+      "runningMarker": true,
+      "haltMarker": true,
+      "consoleBytes": 158,
+      "consoleSha256": "fc37215296da9ff2c86a0adc0c854900a6ff719e6d6d98713f3703d5952d0d7b",
+      "consoleTail": "ACKBOOT\n\r..............................................................................................................................\n\rRunning.\n\r\n\rHalted.\n\r"
+    },
+    {
+      "requestedBytes": 65022,
+      "command": [
+        "/tmp/cowgol-ack-pin-20261203/.obj/staging/bin/ack",
+        "-mpc86",
+        "-.c",
+        "-o",
+        "/tmp/cowgol-pc86-review-evidence-20261203/boot-bound/probe-fdfe.img",
+        "/tmp/cowgol-pc86-review-evidence-20261203/boot-bound/probe-fdfe.s"
+      ],
+      "compileStatus": 0,
+      "diagnostic": "",
+      "fileBytes": 65022,
+      "sha256": "a21ca6bac6c189dad49f2f86094116bc1e6d566e6692953f6824bd8be8471418",
+      "body": "",
+      "runningMarker": true,
+      "haltMarker": true,
+      "consoleBytes": 158,
+      "consoleSha256": "fc37215296da9ff2c86a0adc0c854900a6ff719e6d6d98713f3703d5952d0d7b",
+      "consoleTail": "ACKBOOT\n\r..............................................................................................................................\n\rRunning.\n\r\n\rHalted.\n\r"
+    },
+    {
+      "requestedBytes": 65023,
+      "command": [
+        "/tmp/cowgol-ack-pin-20261203/.obj/staging/bin/ack",
+        "-mpc86",
+        "-.c",
+        "-o",
+        "/tmp/cowgol-pc86-review-evidence-20261203/boot-bound/probe-fdff.img",
+        "/tmp/cowgol-pc86-review-evidence-20261203/boot-bound/probe-fdff.s"
+      ],
+      "compileStatus": 0,
+      "diagnostic": "",
+      "fileBytes": 65024,
+      "sha256": "4c39c3659128b56002d64024cbd23cb5fceb63540e85053a3d7c6c1cac9896a9",
+      "body": null,
+      "runningMarker": false,
+      "haltMarker": false,
+      "consoleBytes": 65574,
+      "consoleSha256": "65cbfc78fc7d2882d94cd611fd41cc2810aa09ff269fc770330bae4779acf1af",
+      "consoleTail": "..........................................................................................................................\npc86 runner exceeded the output limit"
+    },
+    {
+      "requestedBytes": 65024,
+      "command": [
+        "/tmp/cowgol-ack-pin-20261203/.obj/staging/bin/ack",
+        "-mpc86",
+        "-.c",
+        "-o",
+        "/tmp/cowgol-pc86-review-evidence-20261203/boot-bound/probe-fe00.img",
+        "/tmp/cowgol-pc86-review-evidence-20261203/boot-bound/probe-fe00.s"
+      ],
+      "compileStatus": 0,
+      "diagnostic": "",
+      "fileBytes": 65024,
+      "sha256": "4c39c3659128b56002d64024cbd23cb5fceb63540e85053a3d7c6c1cac9896a9",
+      "body": null,
+      "runningMarker": false,
+      "haltMarker": false,
+      "consoleBytes": 65574,
+      "consoleSha256": "65cbfc78fc7d2882d94cd611fd41cc2810aa09ff269fc770330bae4779acf1af",
+      "consoleTail": "..........................................................................................................................\npc86 runner exceeded the output limit"
+    },
+    {
+      "requestedBytes": 65026,
+      "command": [
+        "/tmp/cowgol-ack-pin-20261203/.obj/staging/bin/ack",
+        "-mpc86",
+        "-.c",
+        "-o",
+        "/tmp/cowgol-pc86-review-evidence-20261203/boot-bound/probe-fe02.img",
+        "/tmp/cowgol-pc86-review-evidence-20261203/boot-bound/probe-fe02.s"
+      ],
+      "compileStatus": 0,
+      "diagnostic": "",
+      "fileBytes": 65026,
+      "sha256": "75d3bbcca037200a21d775db90d82c038374549fd0bea62ffc4a9f725f65bc57",
+      "body": null,
+      "runningMarker": false,
+      "haltMarker": false,
+      "consoleBytes": 65574,
+      "consoleSha256": "65cbfc78fc7d2882d94cd611fd41cc2810aa09ff269fc770330bae4779acf1af",
+      "consoleTail": "..........................................................................................................................\npc86 runner exceeded the output limit"
+    }
+  ]
+}

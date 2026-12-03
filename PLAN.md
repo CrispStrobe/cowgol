@@ -1,5 +1,65 @@
 # Cowgol development plan
 
+## Current continuation: pc86 integrity and Linux ARM64 — 3 December 2026
+
+The latest intake preserves the existing Cgen, EM22 and desktop work before
+adding another implementation. EM22 backend #66 and its file-runtime repair
+#69 are integrated on `main` at `22204bb6`; default `master` has now been
+fast-forwarded to the same commit. The candidate branch
+`work/desktop-native-continuation-20261203` combines that baseline with
+#68, #70 and the separately saved Cgen evidence. Its first remote checkpoints
+are `c5b434bb` (reconciliation) and `a198edd7` (runner repair and ARM64 gate).
+The [continuation record](reports/desktop-native-20261203/README.md) retains
+the branch inventory, completed #68 audit and independent failure controls.
+
+| Scope | Implementation and acceptance boundary |
+| --- | --- |
+| Cgen buffered-close repair #68 | All 41 required hosted jobs passed on its original `928a6aa5`/`19f1bbff` source tree, including Linux/Intel macOS fixed points. That evidence is preserved; the combined EM22/pc86 tree receives a fresh gate. |
+| EM22 pc86 proposal #70 | Preserve the new destination, arithmetic/file fixture split and real 8086 division-guard control. Repair the newly reproduced false success on emulator errors or drained trailing output, and reject images that wrap ACK's boot loader sector pointer. |
+| Linux AArch64 Cgen | Add `linux-native-arm64` on `ubuntu-24.04-arm`, retaining the x86-64 gate and all existing tests. Bind observed host, runner and Clang/LLD/static-musl identities to the source. An actual successful ARM64 run remains required; configuring CI is not execution evidence. |
+| Desktop delivery after these gates | Qualify Apple Silicon's Cgen provider and package the native tools/runtime. Extract and relocate the SDK, build/run a sample, then publish versioned artifacts. Windows x64/ARM64, full-EM browser delivery and dependency closure remain separate work. |
+
+The pc86 boundary has a real positive/negative loader comparison: a 65,022-byte
+image reaches `Running.` and `Halted.`, while a 65,024-byte image keeps loading
+sectors and never reaches the program. The validator now requires the whole
+image, including its boot sector, to be shorter than `0xfe00`. Host-emulator
+diagnostics and failed exits defeat an otherwise matching transcript; both
+pipes, deadlines and captured output are bounded by the observation contract.
+
+The dated sections below retain their original intake and qualification
+observations. Their older open-PR/branch snapshots are historical; this section
+and the continuation record describe the current increment. Prior results
+remain bound to their original source, and current hosted gates must pass
+before promotion of the combined candidate.
+
+## Cgen buffered-close integrity continuation — 3 December 2026
+
+The continuation reconciles all 146 starting remote heads. Desktop/EM roadmap
+[PR #67](https://github.com/CrispStrobe/cowgol/pull/67) is integrated at
+`0d6d861b` after all three actual jobs passed with exact tree `15ed63ab`;
+main/master were fast-forward aligned. The saved Cgen failure observation and
+completed EM hosted audit are retained as parents of checkpoint `5f3403b6`.
+EM22 [#66](https://github.com/CrispStrobe/cowgol/pull/66) integrated concurrently
+at `4737f60d` and is preserved through a normal merge. Its new file runtime
+still needs the two #65 repairs and model-specific failure qualification;
+this Cgen change does not replace that follow-up.
+
+Implementation checkpoint `c0f6bffd` repairs `rt/cgen/file.coh`: a successful
+descriptor close now reports a retained buffered-write failure, while a real
+close errno keeps priority. All four checked-in bootstrap C files are
+regenerated through the maintained native provider and reach a byte-identical
+ncgen/nncgen fixed point. Shared FCB semantics and the existing read-error-only
+close contract are preserved.
+
+The [continuation record](reports/cgen-close-repair-20261203/README.md) keeps
+independent service faults, actual three-byte file limits, fresh recovery and
+all four compiler-stage exit-status controls. The original source produces
+eight expected assertion failures; the repaired normal and explicit reference
+cohorts each pass all three methods without skips. Routine host, normal native
+and Linux/macOS original-source workflows now run the new regression.
+Hosted acceptance and integration belong to the exact candidate being tested;
+desktop packages, additional hosts and full EM22/browser delivery remain open.
+
 ## Next milestone: integrated EM44 and desktop delivery — 3 December 2026
 
 The approved next work extends the existing SC/EM/W64 tasks with usable
@@ -11,6 +71,9 @@ This documentation increment changes no compiler, runtime, supplier pin or
 qualification result.
 
 ### Observed source and integration boundaries
+
+The following 14:01 CET snapshot is historical. The current continuation above
+supersedes its open-PR and branch state without replacing its source evidence.
 
 **Publication preflight, 3 December 2026 at 14:01 CET.** `main` and default
 `master` are now aligned at

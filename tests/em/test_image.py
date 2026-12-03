@@ -257,8 +257,14 @@ class ImageTests(unittest.TestCase):
         sector[510:512] = b"\x55\xaa"
         self.output.write_bytes(bytes(sector) + b"\x90")
         self.assertEqual(IMAGE.validate_image(self.output, "pc86")["format"], "ack-pc86")
-        for image in (bytes(sector), bytes(512) + b"\x90", bytes(sector) + bytes(0x10001),
-                      bytes(em22_image())):
+        # boot.s loads within the segment containing the boot sector and
+        # increments BX by 512 before its unsigned `ja enddata` test.
+        # 0xfdff still permits that comparison; 0xfe00 requires a wrapped BX.
+        largest = bytes(sector) + bytes(0xFDFF - 512)
+        self.assertEqual(self.validate(largest, "pc86")["fileBytes"], 0xFDFF)
+        for image in (bytes(sector), bytes(512) + b"\x90", bytes(em22_image()),
+                      *(bytes(sector) + bytes(size - 512)
+                        for size in (0xFE00, 0xFFFF, 0x10000, 0x10001, 0x10200, 0x10201))):
             with self.subTest(size=len(image)):
                 self.output.write_bytes(bytes(image))
                 with self.assertRaises(IMAGE.ImageError):

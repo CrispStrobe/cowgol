@@ -1,0 +1,33 @@
+{
+  "revision": "30cba7b2b523594956c456afeb18e86330a31fec",
+  "normalCompilerRoute": "scripts/compile.py + scripts/host-cc.py (static musl + LLVM/compiler-rt)",
+  "results": [
+    {
+      "program": "short-write",
+      "rlimitFsize": 3,
+      "exit": 1,
+      "stdout": "",
+      "stderr": "",
+      "fileHex": "007f80",
+      "programSha256": "ef6c9b241b0400ea16963eabb610b5e1bd372f4d334654d907a557ef699678fb"
+    },
+    {
+      "program": "observe",
+      "rlimitFsize": 3,
+      "exit": 0,
+      "stdout": "close=0 error=1 pos=0 index=4\n",
+      "stderr": "",
+      "fileHex": "007f80",
+      "programSha256": "0fc4c62626620c0b1e70486e5f85120ac819edf20dbb9408a8c664eb34ef62b8"
+    },
+    {
+      "program": "recovery",
+      "rlimitFsize": "inherited normal limit",
+      "exit": 0,
+      "stdout": "file write recovered\n",
+      "stderr": "",
+      "fileHex": "007f80ff",
+      "programSha256": "fabea10cf12c0d135ba93b7025f32046c7bc802c9268c13a9ff6d43a1ba67f70"
+    }
+  ]
+}

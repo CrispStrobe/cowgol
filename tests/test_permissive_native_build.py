@@ -13,6 +13,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import platform
 import shlex
 import shutil
 import subprocess
@@ -41,11 +42,25 @@ def digest(path):
 class PermissiveNativeBuildTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        architecture = {"x86_64": "x86_64", "amd64": "x86_64",
+                        "aarch64": "aarch64", "arm64": "aarch64"}.get(platform.machine().lower())
+        expected = os.environ.get("COWGOL_EXPECT_NATIVE_ARCH", architecture)
+        if platform.system() != "Linux" or architecture is None or expected != architecture:
+            raise RuntimeError(f"direct native gate requires Linux/{expected}; "
+                               f"observed {platform.system()}/{platform.machine()}")
+        cls.host = {"system": platform.system(), "release": platform.release(),
+                    "machine": platform.machine(), "architecture": architecture,
+                    "expectedArchitecture": expected}
         for tool in ("clang", "ld.lld", "llvm-ar", "llvm-readobj", "ninja", "lua", "nasm"):
             if not shutil.which(tool):
                 raise RuntimeError(f"direct native integration gate requires {tool}")
         if not (ROOT / "scripts/build-native.py").is_file():
             raise RuntimeError("direct native integration gate requires scripts/build-native.py")
+        provider = json.loads(subprocess.check_output(
+            [sys.executable, str(ROOT / "scripts/host-cc.py"), "--describe"],
+            text=True, timeout=60))
+        if provider.get("architecture") != architecture or provider.get("profile") != "clang-lld-static-musl":
+            raise RuntimeError("direct native provider does not match the observed host architecture")
         spec = importlib.util.spec_from_file_location("permissive_test_metadata", ROOT / "scripts/repository_metadata.py")
         metadata = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(metadata)
@@ -63,7 +78,8 @@ class PermissiveNativeBuildTests(unittest.TestCase):
             shutil.rmtree(cls.work)
         cls.work.mkdir(parents=True)
         cls.receipt = {"schemaVersion": 1, "sourceCommit": snapshot["commit"],
-                       "sourceDirty": snapshot["dirty"], "omittedInputs": list(OMITTED),
+                       "sourceDirty": snapshot["dirty"], "host": cls.host,
+                       "defaultCProvider": provider, "omittedInputs": list(OMITTED),
                        "forbiddenCommands": list(FORBIDDEN),
                        "optionalCrossToolWitnesses": list(OPTIONAL_COMMANDS), "checks": {}}
         cls.addClassCleanup(lambda: (cls.work / "receipt.json").write_text(
@@ -154,7 +170,8 @@ class PermissiveNativeBuildTests(unittest.TestCase):
         output = self.run_command("elf-" + Path(relative).name,
                                   [shutil.which("llvm-readobj"), "--program-headers",
                                    "--needed-libs", relative])
-        self.assertIn("Format: elf64-x86-64" if os.uname().machine == "x86_64" else "Format: elf64-littleaarch64", output)
+        formats = {"x86_64": "elf64-x86-64", "aarch64": "elf64-littleaarch64"}
+        self.assertIn("Format: " + formats[self.host["architecture"]], output)
         self.assertNotIn("PT_INTERP", output)
         self.assertNotIn("PT_DYNAMIC", output)
         self.assertIn("NeededLibraries [\n]", output)

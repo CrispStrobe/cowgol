@@ -1,0 +1,72 @@
+{
+  "scope": "exact runtime/bootstrap/test inputs for the first local passing cohorts",
+  "codeCheckpoint": "c0f6bffde286d50c13a7128b411a0fcaa419dd21",
+  "testsNotYetCommittedAtRun": true,
+  "inputs": [
+    {
+      "path": "rt/cgen/file.coh",
+      "bytes": 2235,
+      "sha256": "55689bf93f0aa6f7c4efc6fac1943cc4aa230733384d4cdce161d9ace11b9d7e"
+    },
+    {
+      "path": "rt/fileio.coh",
+      "bytes": 2769,
+      "sha256": "9d8f18c0c2959ffaa709da3c22a941f1a61471981328cc5eee4bd514d2bbea20"
+    },
+    {
+      "path": "rt/cgen/cowgol.h",
+      "bytes": 2337,
+      "sha256": "eabb40181fdccbb3bb66218671b64dd5c64c3de8105005cca1143e0398e3423b"
+    },
+    {
+      "path": "tests/test_cgen_file_runtime.py",
+      "bytes": 6591,
+      "sha256": "708024da0a7ce190b6c6ad3f062964ee85fc63d2d9c064ffc5f51d97445d2732"
+    },
+    {
+      "path": "tests/cgen/file-faults.c",
+      "bytes": 1788,
+      "sha256": "4748a3017f2babd1b6d7b3445164accd90072b531cddbf9d3409493ffd1b5c34"
+    },
+    {
+      "path": "tests/cgen/file-faults.h",
+      "bytes": 603,
+      "sha256": "0c2347a9e8ae8b0b7d9bd28173d661c6ba18e1a915bc43bd6483eacab56b1031"
+    },
+    {
+      "path": "tests/cgen/file-faults.cow",
+      "bytes": 3411,
+      "sha256": "ce0e99504e74d40e6324dd83609ea514bc57d0851a2ae41870906d3f90150771"
+    },
+    {
+      "path": "tests/em/fixtures/file-short-write.cow",
+      "bytes": 502,
+      "sha256": "2ad4051b461d863688d1eddfb37fe05e3d9d26a3c2bc1eaf394e916a2d21fd8b"
+    },
+    {
+      "path": "tests/em/fixtures/file-recovery.cow",
+      "bytes": 741,
+      "sha256": "aeca94f2ced511b6f40b688f88cda533d51f7d1ef2bc9499d82ca69867ad04d6"
+    },
+    {
+      "path": "bootstrap/cowwrap.bootstrap.c",
+      "bytes": 102636,
+      "sha256": "f322f4f869439de2e7ef2f89d45db483fea43be6cb8daa01c8593eb3378adb6d"
+    },
+    {
+      "path": "bootstrap/cowlink-cgen.bootstrap.c",
+      "bytes": 168457,
+      "sha256": "da37750e146c460b64550ddeab2ac1bfdf7ae00964f0681ebeb494a829195fcb"
+    },
+    {
+      "path": "bootstrap/cowbe-cgen.bootstrap.c",
+      "bytes": 466835,
+      "sha256": "95dd0589bfc1bc4bfc1c74faf3d77d30ef593e1e99557a07c065577b5433b8d1"
+    },
+    {
+      "path": "bootstrap/cowfe-cgen.bootstrap.c",
+      "bytes": 759571,
+      "sha256": "cd779f195d6482864feda53502d91e08577201d0057b0253619e6eef9d6a94fc"
+    }
+  ]
+}

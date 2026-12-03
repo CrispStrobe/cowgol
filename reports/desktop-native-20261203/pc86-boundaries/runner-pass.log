@@ -1,0 +1,14 @@
+test_drained_trailing_bytes_are_not_discarded (test_pc86_runner.Pc86RunnerTests.test_drained_trailing_bytes_are_not_discarded) ... ok
+test_fault_diagnostics_defeat_complete_console_frame (test_pc86_runner.Pc86RunnerTests.test_fault_diagnostics_defeat_complete_console_frame) ... ok
+test_fragmented_complete_frame_and_terminal_loop (test_pc86_runner.Pc86RunnerTests.test_fragmented_complete_frame_and_terminal_loop) ... ok
+test_missing_runner_is_a_failed_observation (test_pc86_runner.Pc86RunnerTests.test_missing_runner_is_a_failed_observation) ... ok
+test_nonzero_process_status_defeats_complete_console_frame (test_pc86_runner.Pc86RunnerTests.test_nonzero_process_status_defeats_complete_console_frame) ... ok
+test_output_is_bounded_even_when_no_halt_is_printed (test_pc86_runner.Pc86RunnerTests.test_output_is_bounded_even_when_no_halt_is_printed) ... ok
+test_refuses_missing_or_malformed_boot_frame (test_pc86_runner.Pc86RunnerTests.test_refuses_missing_or_malformed_boot_frame) ... ok
+test_silent_emulator_obeys_deadline (test_pc86_runner.Pc86RunnerTests.test_silent_emulator_obeys_deadline) ... ok
+test_successful_exit_keeps_the_complete_frame (test_pc86_runner.Pc86RunnerTests.test_successful_exit_keeps_the_complete_frame) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.401s
+
+OK

@@ -1,0 +1,23 @@
+test_ack_elf_rwx_layout_and_optional_symbol_section_tail (test_image.ImageTests.test_ack_elf_rwx_layout_and_optional_symbol_section_tail) ... ok
+test_complete_em_image_and_unused_empty_procedure (test_image.ImageTests.test_complete_em_image_and_unused_empty_procedure) ... ok
+test_cpm_program_bounds (test_image.ImageTests.test_cpm_program_bounds) ... ok
+test_elf_identity_and_program_header_rejections (test_image.ImageTests.test_elf_identity_and_program_header_rejections) ... ok
+test_elf_malformed_optional_sections_are_rejected (test_image.ImageTests.test_elf_malformed_optional_sections_are_rejected) ... ok
+test_em22_corruptions_are_rejected (test_image.ImageTests.test_em22_corruptions_are_rejected) ... ok
+test_em22_specimen_is_accepted_and_profiles_are_not_interchangeable (test_image.ImageTests.test_em22_specimen_is_accepted_and_profiles_are_not_interchangeable) ... ok
+test_em_bad_repetition_and_scalar_initializers (test_image.ImageTests.test_em_bad_repetition_and_scalar_initializers) ... ok
+test_em_extent_and_entry_bounds (test_image.ImageTests.test_em_extent_and_entry_bounds) ... ok
+test_em_header_profile_version_and_link_closure (test_image.ImageTests.test_em_header_profile_version_and_link_closure) ... ok
+test_em_mixed_initializers_and_repetition (test_image.ImageTests.test_em_mixed_initializers_and_repetition) ... ok
+test_em_procedure_address_and_local_bounds (test_image.ImageTests.test_em_procedure_address_and_local_bounds) ... ok
+test_every_truncation_of_file_backed_elf_is_rejected (test_image.ImageTests.test_every_truncation_of_file_backed_elf_is_rejected) ... ok
+test_every_truncation_of_known_em_image_is_rejected (test_image.ImageTests.test_every_truncation_of_known_em_image_is_rejected) ... ok
+test_missing_special_and_linked_outputs_are_rejected (test_image.ImageTests.test_missing_special_and_linked_outputs_are_rejected) ... ok
+test_pc86_boot_image_bounds (test_image.ImageTests.test_pc86_boot_image_bounds) ... ok
+test_sparse_oversized_output_is_rejected_before_reading (test_image.ImageTests.test_sparse_oversized_output_is_rejected_before_reading) ... ok
+test_unknown_profile_is_rejected (test_image.ImageTests.test_unknown_profile_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.052s
+
+OK

@@ -14,9 +14,11 @@ import ast
 import hashlib
 import importlib.util
 import json
+import os
 from pathlib import Path
 import re
 import select
+import signal
 import subprocess
 import sys
 import tempfile
@@ -117,30 +119,62 @@ MODEL_PROGRAMS = {"interop": "em44", "interop22": "em22"}
 TARGET_EXCLUSIONS = {"pc86": {"files"}}
 # pc86 boots from a floppy image and ends in a terminal loop (ACK
 # doc/EXTERNAL-EM.md): require the exact banner and halt marker, then stop.
-PC86_BANNER = re.compile(rb"\AACKBOOT\n\r\.*\n\rRunning\.\n\r")
+PC86_BANNER = re.compile(rb"\AACKBOOT\n\r\.+\n\rRunning\.\n\r")
 PC86_HALT = b"\n\rHalted.\n\r"
+PC86_OUTPUT_LIMIT = 64 * 1024
 
 
 def run_pc86(emulator, image, cwd, timeout=60):
     """Return (program console bytes or None, raw output)."""
-    process = subprocess.Popen([str(emulator), str(image)], cwd=cwd, stdin=subprocess.DEVNULL,
-                               stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-    output, deadline = b"", time.monotonic() + timeout
     try:
-        while PC86_HALT not in output and time.monotonic() < deadline:
-            if select.select([process.stdout], [], [], 0.2)[0]:
-                chunk = process.stdout.read1(4096)
+        process = subprocess.Popen([str(emulator), str(image)], cwd=cwd, stdin=subprocess.DEVNULL,
+                                   stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                   start_new_session=True)
+    except OSError as error:
+        return None, ("pc86 runner could not start: %s" % error).encode()[:PC86_OUTPUT_LIMIT]
+    output, error = bytearray(), bytearray()
+    streams = {process.stdout: output, process.stderr: error}
+    deadline, failure, stopped = time.monotonic() + timeout, None, False
+    try:
+        while streams and PC86_HALT not in output:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                failure = b"pc86 runner timed out"
+                break
+            ready, _, _ = select.select(list(streams), [], [], min(0.2, remaining))
+            for stream in ready:
+                chunk = os.read(stream.fileno(), 4096)
                 if not chunk:
-                    break
-                output += chunk
+                    del streams[stream]
+                else:
+                    streams[stream].extend(chunk)
+            if len(output) + len(error) > PC86_OUTPUT_LIMIT:
+                failure = b"pc86 runner exceeded the output limit"
+                break
     finally:
-        if process.poll() is None:
-            process.kill()
-        error = process.communicate()[1]
+        # A successful pc86 program loops in the boot loader. Stop its own
+        # session, including a runner wrapper's children, then retain BOTH
+        # drained streams. Bytes after the halt marker must not disappear.
+        stopped = process.poll() is None
+        try:
+            os.killpg(process.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        tail, diagnostics = process.communicate()
+        output.extend(tail)
+        error.extend(diagnostics)
+    if len(output) + len(error) > PC86_OUTPUT_LIMIT:
+        failure = b"pc86 runner exceeded the output limit"
+    intentional_stop = stopped and process.returncode == -signal.SIGKILL
+    if process.returncode != 0 and not intentional_stop:
+        failure = ("pc86 runner exited with status %d" % process.returncode).encode()
+    raw = bytes(output + error)[:PC86_OUTPUT_LIMIT]
+    if failure:
+        raw += b"\n" + failure
     banner = PC86_BANNER.match(output)
-    if not banner or not output.endswith(PC86_HALT):
-        return None, output + error
-    return output[banner.end():-len(PC86_HALT)], output
+    if failure or error or not banner or not output.endswith(PC86_HALT):
+        return None, raw
+    return bytes(output[banner.end():-len(PC86_HALT)]), raw
 
 
 def static_checks(bindir, work, report, model="em44"):

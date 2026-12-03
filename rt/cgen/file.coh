@@ -71,6 +71,11 @@ sub FCBClose(fcb: [FCB]): (errno: uint8) is
 	@asm "errno = 0;";
 	@asm "close(", fd, ");";
 	@asm errno, " = errno;";
+	# Preserve the host close error when present. A successful descriptor
+	# close must still report a failed buffered write from FCBFlush.
+	if errno == 0 then
+		errno := FCBError(fcb);
+	end if;
 end sub;
 
 sub FCBExt(fcb: [FCB]): (len: uint32) is

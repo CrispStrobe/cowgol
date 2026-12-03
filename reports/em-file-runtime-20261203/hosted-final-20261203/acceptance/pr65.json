@@ -1,0 +1,597 @@
+{
+  "repository": "CrispStrobe/cowgol",
+  "pr": 65,
+  "head": "30cba7b2b523594956c456afeb18e86330a31fec",
+  "checkout": "b0eda1c08ef12e15d9f0320fbf9b02b3e3d6cc47",
+  "tree": "32365493182a983060ef87edecea8b441d0411e6",
+  "observedAt": "2026-12-03 12:55:57 UTC",
+  "testedBaseSha": "65d445ca23f9bff25fe38fae1e4d3024dc4b895b",
+  "currentPRBase": "main",
+  "currentPRBaseSha": "a0092d40c57f3fdef2f40e3147d309269b9e9418",
+  "requiredActualJobs": 20,
+  "successfulJobsWithVerifiedLogs": 20,
+  "fullGateSatisfied": true,
+  "jobs": [
+    {
+      "jobId": 144231412079,
+      "runId": 47100094331,
+      "name": "build-linux",
+      "conclusion": "success",
+      "checkoutVerified": "b0eda1c08ef12e15d9f0320fbf9b02b3e3d6cc47",
+      "tree": "32365493182a983060ef87edecea8b441d0411e6",
+      "logFile": "job-144231412079.log",
+      "logSourcePath": "/tmp/cowgol-pr65-gate-audit/job-144231412079.log",
+      "logBytes": 1097243,
+      "logSha256": "1e2618ed4de4166e1efcfac620fa6e1379d5fef869786b59c479eb01138f6873",
+      "checkoutEvidenceLines": [
+        "2026-12-03T12:03:50.0782248Z HEAD is now at b0eda1c Merge 30cba7b2b523594956c456afeb18e86330a31fec into 65d445ca23f9bff25fe38fae1e4d3024dc4b895b",
+        "2026-12-03T12:03:50.0900270Z b0eda1c08ef12e15d9f0320fbf9b02b3e3d6cc47"
+      ]
+    },
+    {
+      "jobId": 144231276495,
+      "runId": 47100093287,
+      "name": "cgen-host",
+      "conclusion": "success",
+      "checkoutVerified": "b0eda1c08ef12e15d9f0320fbf9b02b3e3d6cc47",
+      "tree": "32365493182a983060ef87edecea8b441d0411e6",
+      "logFile": "job-144231276495.log",
+      "logSourcePath": "/tmp/cowgol-pr65-gate-audit/job-144231276495.log",
+      "logBytes": 34877,
+      "logSha256": "8d504519bd55981b005b5325ef35528eeaf871304e055811f4d4a501e8a027dc",
+      "checkoutEvidenceLines": [
+        "2026-12-03T12:02:49.6596937Z HEAD is now at b0eda1c Merge 30cba7b2b523594956c456afeb18e86330a31fec into 65d445ca23f9bff25fe38fae1e4d3024dc4b895b",
+        "2026-12-03T12:02:49.6721361Z b0eda1c08ef12e15d9f0320fbf9b02b3e3d6cc47"
+      ]
+    },
+    {
+      "jobId": 144231261728,
+      "runId": 47100090163,
+      "name": "linux-i386",
+      "conclusion": "success",
+      "checkoutVerified": "b0eda1c08ef12e15d9f0320fbf9b02b3e3d6cc47",
+      "tree": "32365493182a983060ef87edecea8b441d0411e6",
+      "logFile": "job-144231261728.log",
+      "logSourcePath": "/tmp/cowgol-pr65-gate-audit/job-144231261728.log",
+      "logBytes": 64807,
+      "logSha256": "a281c24410af592257b9c6162d91ac4995a5c9981a6d610fb62eb01b5d4785cd",
+      "checkoutEvidenceLines": [
+        "2026-12-03T12:06:12.4610563Z HEAD is now at b0eda1c Merge 30cba7b2b523594956c456afeb18e86330a31fec into 65d445ca23f9bff25fe38fae1e4d3024dc4b895b",
+        "2026-12-03T12:06:12.4705234Z b0eda1c08ef12e15d9f0320fbf9b02b3e3d6cc47"
+      ]
+    },
+    {
+      "jobId": 144231261835,
+      "runId": 47100090527,
+      "name": "selected-targets",
+      "conclusion": "success",
+      "checkoutVerified": "b0eda1c08ef12e15d9f0320fbf9b02b3e3d6cc47",
+      "tree": "32365493182a983060ef87edecea8b441d0411e6",
+      "logFile": "job-144231261835.log",
+      "logSourcePath": "/tmp/cowgol-pr65-gate-audit/job-144231261835.log",
+      "logBytes": 37993,
+      "logSha256": "fecfdf90918dd3494bdd570a4fcedf68119a2d2d66c6839dec0df8911a39aafd",
+      "checkoutEvidenceLines": [
+        "2026-12-03T11:59:12.5655419Z HEAD is now at b0eda1c Merge 30cba7b2b523594956c456afeb18e86330a31fec into 65d445ca23f9bff25fe38fae1e4d3024dc4b895b",
+        "2026-12-03T11:59:12.5696364Z b0eda1c08ef12e15d9f0320fbf9b02b3e3d6cc47"
+      ]
+    },
+    {
+      "jobId": 144231262420,
+      "runId": 47100090527,
+      "name": "isolated-core",
+      "conclusion": "success",
+      "checkoutVerified": "b0eda1c08ef12e15d9f0320fbf9b02b3e3d6cc47",
+      "tree": "32365493182a983060ef87edecea8b441d0411e6",
+      "logFile": "job-144231262420.log",
+      "logSourcePath": "/tmp/cowgol-pr65-gate-audit/job-144231262420.log",
+      "logBytes": 41335,
+      "logSha256": "301f1d73fc55b823000242feba5984c63425de83829da277fde18c881680ce0c",
+      "checkoutEvidenceLines": [
+        "2026-12-03T12:27:09.0246909Z HEAD is now at b0eda1c Merge 30cba7b2b523594956c456afeb18e86330a31fec into 65d445ca23f9bff25fe38fae1e4d3024dc4b895b",
+        "2026-12-03T12:27:09.0332552Z b0eda1c08ef12e15d9f0320fbf9b02b3e3d6cc47"
+      ]
+    },
+    {
+      "jobId": 144231257385,
+      "runId": 47100090127,
+      "name": "Native opcode and failure oracles / ubuntu-24.04",
+      "conclusion": "success",
+      "checkoutVerified": "b0eda1c08ef12e15d9f0320fbf9b02b3e3d6cc47",
+      "tree": "32365493182a983060ef87edecea8b441d0411e6",
+      "logFile": "job-144231257385.log",
+      "logSourcePath": "/tmp/cowgol-pr65-gate-audit/job-144231257385.log",
+      "logBytes": 39693,
+      "logSha256": "dc83c241fb0bdb291c65f054108e14160cbceb445781384fd9826549e7f09d19",
+      "checkoutEvidenceLines": [
+        "2026-12-03T12:15:58.9121950Z HEAD is now at b0eda1c Merge 30cba7b2b523594956c456afeb18e86330a31fec into 65d445ca23f9bff25fe38fae1e4d3024dc4b895b",
+        "2026-12-03T12:15:58.9216729Z b0eda1c08ef12e15d9f0320fbf9b02b3e3d6cc47"
+      ]
+    },
+    {
+      "jobId": 144231257878,
+      "runId": 47100090127,
+      "name": "Native opcode and failure oracles / macos-15-intel",
+      "conclusion": "success",
+      "checkoutVerified": "b0eda1c08ef12e15d9f0320fbf9b02b3e3d6cc47",
+      "tree": "32365493182a983060ef87edecea8b441d0411e6",
+      "logFile": "job-144231257878.log",
+      "logSourcePath": "/tmp/cowgol-pr65-gate-audit/job-144231257878.log",
+      "logBytes": 44917,
+      "logSha256": "bb37f5b08d40c1907e8648b2e0ac921cb6c3adc0f8812889647cc906848ccdbb",
+      "checkoutEvidenceLines": [
+        "2026-12-03T12:02:29.0479140Z HEAD is now at b0eda1c Merge 30cba7b2b523594956c456afeb18e86330a31fec into 65d445ca23f9bff25fe38fae1e4d3024dc4b895b",
+        "2026-12-03T12:02:29.0957240Z b0eda1c08ef12e15d9f0320fbf9b02b3e3d6cc47"
+      ]
+    },
+    {
+      "jobId": 144231401538,
+      "runId": 47100090347,
+      "name": "linux-native",
+      "conclusion": "success",
+      "checkoutVerified": "b0eda1c08ef12e15d9f0320fbf9b02b3e3d6cc47",
+      "tree": "32365493182a983060ef87edecea8b441d0411e6",
+      "logFile": "job-144231401538.log",
+      "logSourcePath": "/tmp/cowgol-pr65-hosted-audit/native-job-144231401538.log",
+      "logBytes": 64205,
+      "logSha256": "fe1f7f39f3d2732ab09cd267fd552070a6894f5c6aff48dbe6a9a9293a4225db",
+      "checkoutEvidenceLines": [
+        "2026-12-03T12:03:54.1377510Z HEAD is now at b0eda1c Merge 30cba7b2b523594956c456afeb18e86330a31fec into 65d445ca23f9bff25fe38fae1e4d3024dc4b895b",
+        "2026-12-03T12:03:54.1408182Z b0eda1c08ef12e15d9f0320fbf9b02b3e3d6cc47"
+      ]
+    },
+    {
+      "jobId": 144231264842,
+      "runId": 47100090289,
+      "name": "linux-arm",
+      "conclusion": "success",
+      "checkoutVerified": "b0eda1c08ef12e15d9f0320fbf9b02b3e3d6cc47",
+      "tree": "32365493182a983060ef87edecea8b441d0411e6",
+      "logFile": "job-144231264842.log",
+      "logSourcePath": "/tmp/cowgol-pr65-gate-audit/job-144231264842.log",
+      "logBytes": 65501,
+      "logSha256": "25c2af7bff7b978d14208f2a0818cfb160ea8d372c77fd826d9c7cb734cbf12b",
+      "checkoutEvidenceLines": [
+        "2026-12-03T12:31:06.1112564Z HEAD is now at b0eda1c Merge 30cba7b2b523594956c456afeb18e86330a31fec into 65d445ca23f9bff25fe38fae1e4d3024dc4b895b",
+        "2026-12-03T12:31:06.1175656Z b0eda1c08ef12e15d9f0320fbf9b02b3e3d6cc47"
+      ]
+    },
+    {
+      "jobId": 144231257955,
+      "runId": 47100090617,
+      "name": "em44",
+      "conclusion": "success",
+      "checkoutVerified": "b0eda1c08ef12e15d9f0320fbf9b02b3e3d6cc47",
+      "tree": "32365493182a983060ef87edecea8b441d0411e6",
+      "logFile": "job-144231257955.log",
+      "logSourcePath": "/tmp/cowgol-pr65-hosted-audit/ack-job-144231257955.log",
+      "logBytes": 66026,
+      "logSha256": "d9b94d04e1cf833f99ffc13df7291f4cbfe95287ad95eb4f92f63de5dc285f0b",
+      "checkoutEvidenceLines": [
+        "2026-12-03T12:35:41.7129527Z HEAD is now at b0eda1c Merge 30cba7b2b523594956c456afeb18e86330a31fec into 65d445ca23f9bff25fe38fae1e4d3024dc4b895b",
+        "2026-12-03T12:35:41.7242213Z b0eda1c08ef12e15d9f0320fbf9b02b3e3d6cc47"
+      ]
+    },
+    {
+      "jobId": 144231259821,
+      "runId": 47100089983,
+      "name": "Two original-source builds / ubuntu-24.04",
+      "conclusion": "success",
+      "checkoutVerified": "b0eda1c08ef12e15d9f0320fbf9b02b3e3d6cc47",
+      "tree": "32365493182a983060ef87edecea8b441d0411e6",
+      "logFile": "job-144231259821.log",
+      "logSourcePath": "/tmp/cowgol-pr65-hosted-audit/original-linux-job-144231259821.log",
+      "logBytes": 120321,
+      "logSha256": "d25eaf82b1bb9b7d41f7a9d37c96f0bfb06a6513fd07d8986ede85e4113d9106",
+      "checkoutEvidenceLines": [
+        "2026-12-03T12:14:56.3769204Z HEAD is now at b0eda1c Merge 30cba7b2b523594956c456afeb18e86330a31fec into 65d445ca23f9bff25fe38fae1e4d3024dc4b895b",
+        "2026-12-03T12:14:56.3867411Z b0eda1c08ef12e15d9f0320fbf9b02b3e3d6cc47"
+      ]
+    },
+    {
+      "jobId": 144231260501,
+      "runId": 47100089983,
+      "name": "Two original-source builds / macos-15-intel",
+      "conclusion": "success",
+      "checkoutVerified": "b0eda1c08ef12e15d9f0320fbf9b02b3e3d6cc47",
+      "tree": "32365493182a983060ef87edecea8b441d0411e6",
+      "logFile": "job-144231260501.log",
+      "logSourcePath": "/tmp/cowgol-pr65-gate-audit/job-144231260501.log",
+      "logBytes": 126705,
+      "logSha256": "111352f0f3095dbd92e81fec7a2b6bdf864c897435c9f5760f79ed6a9528cdc1",
+      "checkoutEvidenceLines": [
+        "2026-12-03T12:24:39.5308410Z HEAD is now at b0eda1c Merge 30cba7b2b523594956c456afeb18e86330a31fec into 65d445ca23f9bff25fe38fae1e4d3024dc4b895b",
+        "2026-12-03T12:24:39.5715910Z b0eda1c08ef12e15d9f0320fbf9b02b3e3d6cc47"
+      ]
+    },
+    {
+      "jobId": 144251933594,
+      "runId": 47100089983,
+      "name": "Compare original-source Linux and macOS packages",
+      "conclusion": "success",
+      "checkoutVerified": "b0eda1c08ef12e15d9f0320fbf9b02b3e3d6cc47",
+      "tree": "32365493182a983060ef87edecea8b441d0411e6",
+      "logFile": "job-144251933594.log",
+      "logSourcePath": "/tmp/cowgol-pr65-hosted-audit/cross-host-job-144251933594.log",
+      "logBytes": 41027,
+      "logSha256": "6f3df72433c595b6b34f2b717dbb28c60b24c16286fb30af52a68e4b09f57d91",
+      "checkoutEvidenceLines": [
+        "2026-12-03T12:41:50.4307135Z HEAD is now at b0eda1c Merge 30cba7b2b523594956c456afeb18e86330a31fec into 65d445ca23f9bff25fe38fae1e4d3024dc4b895b",
+        "2026-12-03T12:41:50.4397448Z b0eda1c08ef12e15d9f0320fbf9b02b3e3d6cc47"
+      ]
+    },
+    {
+      "jobId": 144231261312,
+      "runId": 47100090202,
+      "name": "Fresh compiler build and native COM comparison",
+      "conclusion": "success",
+      "checkoutVerified": "b0eda1c08ef12e15d9f0320fbf9b02b3e3d6cc47",
+      "tree": "32365493182a983060ef87edecea8b441d0411e6",
+      "logFile": "job-144231261312.log",
+      "logSourcePath": "/tmp/cowgol-pr65-gate-audit/job-144231261312.log",
+      "logBytes": 138932,
+      "logSha256": "2609e0e474bfa40e97c89d46c48d6deef7b8e351c44b8fa190c9da6d3ad6a2c2",
+      "checkoutEvidenceLines": [
+        "2026-12-03T12:08:14.9408407Z HEAD is now at b0eda1c Merge 30cba7b2b523594956c456afeb18e86330a31fec into 65d445ca23f9bff25fe38fae1e4d3024dc4b895b",
+        "2026-12-03T12:08:14.9490283Z b0eda1c08ef12e15d9f0320fbf9b02b3e3d6cc47"
+      ]
+    },
+    {
+      "jobId": 144241866229,
+      "runId": 47100090202,
+      "name": "Browser page and worker / firefox",
+      "conclusion": "success",
+      "checkoutVerified": "b0eda1c08ef12e15d9f0320fbf9b02b3e3d6cc47",
+      "tree": "32365493182a983060ef87edecea8b441d0411e6",
+      "logFile": "job-144241866229.log",
+      "logSourcePath": "/tmp/cowgol-pr65-gate-audit/job-144241866229.log",
+      "logBytes": 86204,
+      "logSha256": "3a981dca6f1cf7aa92f2d8617e89597cd12724e7201eb2fdfebe0528def65b43",
+      "checkoutEvidenceLines": [
+        "2026-12-03T12:27:46.5184896Z HEAD is now at b0eda1c Merge 30cba7b2b523594956c456afeb18e86330a31fec into 65d445ca23f9bff25fe38fae1e4d3024dc4b895b",
+        "2026-12-03T12:27:46.5287287Z b0eda1c08ef12e15d9f0320fbf9b02b3e3d6cc47"
+      ]
+    },
+    {
+      "jobId": 144241866243,
+      "runId": 47100090202,
+      "name": "Browser page and worker / chromium",
+      "conclusion": "success",
+      "checkoutVerified": "b0eda1c08ef12e15d9f0320fbf9b02b3e3d6cc47",
+      "tree": "32365493182a983060ef87edecea8b441d0411e6",
+      "logFile": "job-144241866243.log",
+      "logSourcePath": "/tmp/cowgol-pr65-gate-audit/job-144241866243.log",
+      "logBytes": 72058,
+      "logSha256": "3709c5d667054d44b9b5a97d1bfc5f420debdae95b2cca6787c4285b0ee26ffd",
+      "checkoutEvidenceLines": [
+        "2026-12-03T12:37:15.3496507Z HEAD is now at b0eda1c Merge 30cba7b2b523594956c456afeb18e86330a31fec into 65d445ca23f9bff25fe38fae1e4d3024dc4b895b",
+        "2026-12-03T12:37:15.3626265Z b0eda1c08ef12e15d9f0320fbf9b02b3e3d6cc47"
+      ]
+    },
+    {
+      "jobId": 144241866250,
+      "runId": 47100090202,
+      "name": "Browser page and worker / webkit",
+      "conclusion": "success",
+      "checkoutVerified": "b0eda1c08ef12e15d9f0320fbf9b02b3e3d6cc47",
+      "tree": "32365493182a983060ef87edecea8b441d0411e6",
+      "logFile": "job-144241866250.log",
+      "logSourcePath": "/tmp/cowgol-pr65-gate-audit/job-144241866250.log",
+      "logBytes": 166750,
+      "logSha256": "44fda1c9b60b59a247be0df203737b2ffe728cda39cc4e2939af19c0c4355ced",
+      "checkoutEvidenceLines": [
+        "2026-12-03T12:34:00.5980186Z HEAD is now at b0eda1c Merge 30cba7b2b523594956c456afeb18e86330a31fec into 65d445ca23f9bff25fe38fae1e4d3024dc4b895b",
+        "2026-12-03T12:34:00.6092752Z b0eda1c08ef12e15d9f0320fbf9b02b3e3d6cc47"
+      ]
+    },
+    {
+      "jobId": 144241866267,
+      "runId": 47100090202,
+      "name": "Node 22 / windows-latest",
+      "conclusion": "success",
+      "checkoutVerified": "b0eda1c08ef12e15d9f0320fbf9b02b3e3d6cc47",
+      "tree": "32365493182a983060ef87edecea8b441d0411e6",
+      "logFile": "job-144241866267.log",
+      "logSourcePath": "/tmp/cowgol-pr65-gate-audit/job-144241866267.log",
+      "logBytes": 76629,
+      "logSha256": "4f483df3447aa6d80be8b56416cbbfd38b544154ee1683b93f3abab18f02f86b",
+      "checkoutEvidenceLines": [
+        "2026-12-03T12:31:59.2810899Z HEAD is now at b0eda1c Merge 30cba7b2b523594956c456afeb18e86330a31fec into 65d445ca23f9bff25fe38fae1e4d3024dc4b895b",
+        "2026-12-03T12:31:59.6948589Z b0eda1c08ef12e15d9f0320fbf9b02b3e3d6cc47"
+      ]
+    },
+    {
+      "jobId": 144241866269,
+      "runId": 47100090202,
+      "name": "Node 22 / macos-15-intel",
+      "conclusion": "success",
+      "checkoutVerified": "b0eda1c08ef12e15d9f0320fbf9b02b3e3d6cc47",
+      "tree": "32365493182a983060ef87edecea8b441d0411e6",
+      "logFile": "job-144241866269.log",
+      "logSourcePath": "/tmp/cowgol-pr65-gate-audit/job-144241866269.log",
+      "logBytes": 80457,
+      "logSha256": "77030c03c90bcb69f28f505fcd69510c8f0690dc224ee1ebdf92532e8c4a6320",
+      "checkoutEvidenceLines": [
+        "2026-12-03T12:42:19.2430650Z HEAD is now at b0eda1c Merge 30cba7b2b523594956c456afeb18e86330a31fec into 65d445ca23f9bff25fe38fae1e4d3024dc4b895b",
+        "2026-12-03T12:42:19.2861810Z b0eda1c08ef12e15d9f0320fbf9b02b3e3d6cc47"
+      ]
+    },
+    {
+      "jobId": 144241867326,
+      "runId": 47100090202,
+      "name": "Node 22 / ubuntu-24.04",
+      "conclusion": "success",
+      "checkoutVerified": "b0eda1c08ef12e15d9f0320fbf9b02b3e3d6cc47",
+      "tree": "32365493182a983060ef87edecea8b441d0411e6",
+      "logFile": "job-144241867326.log",
+      "logSourcePath": "/tmp/cowgol-pr65-gate-audit/job-144241867326.log",
+      "logBytes": 70078,
+      "logSha256": "b541d0173357bf4681b87611eb043de881b31890d02cfd6c8f57ebd626ab3d97",
+      "checkoutEvidenceLines": [
+        "2026-12-03T12:54:06.7653839Z HEAD is now at b0eda1c Merge 30cba7b2b523594956c456afeb18e86330a31fec into 65d445ca23f9bff25fe38fae1e4d3024dc4b895b",
+        "2026-12-03T12:54:06.7759730Z b0eda1c08ef12e15d9f0320fbf9b02b3e3d6cc47"
+      ]
+    }
+  ],
+  "pendingJobs": [],
+  "criticalArtifactAudits": {
+    "available-audit.json": {
+      "head": "30cba7b2b523594956c456afeb18e86330a31fec",
+      "testMerge": "b0eda1c08ef12e15d9f0320fbf9b02b3e3d6cc47",
+      "tree": "32365493182a983060ef87edecea8b441d0411e6",
+      "archives": [
+        {
+          "name": "cowgol-cpm-wasm-tools",
+          "id": 15717036525,
+          "runId": 47100090202,
+          "bytes": 865032,
+          "sha256": "7c02741e360f9dfb6a61040495830e9bc83e52adf0db5b8d163cc73d868ace20",
+          "members": 26
+        },
+        {
+          "name": "cowgol-cpm-wasm-reference",
+          "id": 15716960967,
+          "runId": 47100090202,
+          "bytes": 1083797,
+          "sha256": "86fe8720bfb1782bfe3412d72628be7ff212c904e924b42f8f101c4570234409",
+          "members": 33
+        },
+        {
+          "name": "cowgol-cpm-native-references",
+          "id": 15716536518,
+          "runId": 47100090202,
+          "bytes": 16686,
+          "sha256": "776ebe7e9498e50fa7b43c0a8776fd2f60afb48dffbb5a0b6f2c07863d94a537",
+          "members": 21
+        },
+        {
+          "name": "cowgol-cpm-fresh-node-receipt",
+          "id": 15716321916,
+          "runId": 47100090202,
+          "bytes": 31483,
+          "sha256": "36b372a62e522be28c34c3f159cdcf0390d3e11b44268c7dec3b2b193644ea83",
+          "members": 5
+        },
+        {
+          "name": "lx386-llvm-linux-evidence",
+          "id": 15716985467,
+          "runId": 47100090163,
+          "bytes": 933612,
+          "sha256": "ec05eea4d8ece864ecaaf8baeccc602fbc00584b39291feb0c5aecaf3b8c75b1",
+          "members": 785
+        },
+        {
+          "name": "direct-native-linux-evidence",
+          "id": 15717860993,
+          "runId": 47100090347,
+          "bytes": 286992,
+          "sha256": "504017ee13319758716633e93aa9e76825c2d6ec38bef721c4f77681a5871d57",
+          "members": 74
+        },
+        {
+          "name": "original-source-receipts-ubuntu-24.04",
+          "id": 15717835227,
+          "runId": 47100089983,
+          "bytes": 3387,
+          "sha256": "f2dfbc717684152aeae41730ee5a2a314a411a643fd7827fb0aa7aa84041de7a",
+          "members": 3
+        },
+        {
+          "name": "original-source-package-ubuntu-24.04",
+          "id": 15715449563,
+          "runId": 47100089983,
+          "bytes": 865032,
+          "sha256": "3c3f712b7d68ff6188557aeb331cab54ab5d39d7c736248e4b20b553d3e86815",
+          "members": 26
+        }
+      ],
+      "packages": {
+        "cowgol-cpm-wasm-tools": {
+          "sourceBindings": 654,
+          "payloadFiles": 25,
+          "generatedInputs": 20,
+          "runtimeFiles": 16,
+          "manifestSha256": "5c8a1071811baf67418b7f9e449cfc6a9beacd776362c079acfb981563cce93c",
+          "variant": "production",
+          "defaultPayloadPolicySatisfied": false,
+          "fixedEmRuntimeSha256": "04eb70a6e725b85e27fd7b51c15f0d0e1a19843b2f305185322dec2f05e5a4a4"
+        },
+        "cowgol-cpm-wasm-reference": {
+          "sourceBindings": 670,
+          "payloadFiles": 32,
+          "generatedInputs": 31,
+          "runtimeFiles": 16,
+          "manifestSha256": "f368c4dd203e084d6c3c149750875ea5549b074b6c59d6056fd54f3090b5a911",
+          "variant": "reference",
+          "defaultPayloadPolicySatisfied": false,
+          "fixedEmRuntimeSha256": "04eb70a6e725b85e27fd7b51c15f0d0e1a19843b2f305185322dec2f05e5a4a4"
+        },
+        "original-source-package-ubuntu-24.04": {
+          "sourceBindings": 654,
+          "payloadFiles": 25,
+          "generatedInputs": 20,
+          "runtimeFiles": 16,
+          "manifestSha256": "5c8a1071811baf67418b7f9e449cfc6a9beacd776362c079acfb981563cce93c",
+          "variant": "production",
+          "defaultPayloadPolicySatisfied": false,
+          "fixedEmRuntimeSha256": "04eb70a6e725b85e27fd7b51c15f0d0e1a19843b2f305185322dec2f05e5a4a4"
+        }
+      },
+      "receipts": {
+        "originalLinuxEqualsProducer": {
+          "identicalMembers": 26,
+          "includesManifestAndPreparedArchive": true
+        },
+        "nativeCpmReferences": {
+          "images": 20,
+          "sourceCases": 11,
+          "loopCases": 1
+        },
+        "cpm-wasm": {
+          "reconstructedPayloads": 24,
+          "mainExecutions": 26,
+          "workerExecutions": 26,
+          "freshWorkerPassed": true,
+          "producerDefaultLoadingPassed": false
+        },
+        "cpm-reference": {
+          "reconstructedPayloads": 31,
+          "mainExecutions": 29,
+          "workerExecutions": 29,
+          "freshWorkerPassed": true,
+          "producerDefaultLoadingPassed": false
+        },
+        "native8080": {
+          "cases": 7,
+          "sourceTree": "32365493182a983060ef87edecea8b441d0411e6"
+        },
+        "originalLinux": {
+          "independentBuilds": 2,
+          "identicalFiles": 26,
+          "bootstrapFixedPointTools": 4
+        },
+        "lx386-llvm-linux-evidence": {
+          "checks": {
+            "isolated_default_target_fixtures_and_provider_recovery": {
+              "sourceFiles": 725,
+              "commands": 198
+            },
+            "unrelated_profiles_do_not_require_lx386_providers": {
+              "sourceFiles": 725,
+              "commands": 4
+            }
+          },
+          "sourceBindings": 1450,
+          "commands": 202,
+          "expectedFailures": 3,
+          "hashedCommandStreams": 404
+        },
+        "direct-native-linux-evidence": {
+          "checks": {
+            "core_and_cpm_package_inputs_use_the_direct_host_route": {
+              "sourceFiles": 725,
+              "commands": 10
+            },
+            "explicit_compiler_bytes_invalidate_prior_success": {
+              "sourceFiles": 725,
+              "commands": 6
+            },
+            "nasm_selection_and_bytes_invalidate_dos_images": {
+              "sourceFiles": 725,
+              "commands": 10
+            },
+            "production_images_survive_graph_failures_and_same_timestamp_edits": {
+              "sourceFiles": 725,
+              "commands": 25
+            },
+            "profile_selection_and_invalid_requests": {
+              "sourceFiles": 725,
+              "commands": 12
+            }
+          },
+          "sourceBindings": 3625,
+          "commands": 63,
+          "expectedFailures": 12,
+          "hashedCommandStreams": 0
+        }
+      },
+      "uniqueGitBlobsChecked": 743,
+      "limitations": [
+        "ACK job and other incomplete hosted jobs are outside this partial audit.",
+        "The archived metadata reports executions; this audit validates source and payload bindings without rerunning builds.",
+        "CP/M producer direct-load receipts do not assert default loading, and component manifest policy remains explicitly unresolved."
+      ]
+    },
+    "ack-audit.json": {
+      "head": "30cba7b2b523594956c456afeb18e86330a31fec",
+      "testMerge": "b0eda1c08ef12e15d9f0320fbf9b02b3e3d6cc47",
+      "sourceTree": "32365493182a983060ef87edecea8b441d0411e6",
+      "runId": 47100090617,
+      "jobId": 144231257955,
+      "artifactId": 15720616487,
+      "artifactBytes": 2600,
+      "artifactSha256": "effc9429e688808cd1c110997d0d2636825915c2001cdd701e79aa0ab2b9869d",
+      "reportSha256": "1282a4e13edd635480c032d6ddb55857d24716fa0e099f68d396759f6ae05c38",
+      "logBytes": 66026,
+      "logSha256": "d9b94d04e1cf833f99ffc13df7291f4cbfe95287ad95eb4f92f63de5dc285f0b",
+      "ackRevisionSelected": "13eee468bcae3f8374efb3413ed8f4cd4b340a1b",
+      "cacheRestored": true,
+      "freshCompilerBuildLastAction": "[53/53] EXPORT src/cowfe/+cowfe/bin/cowfe-for-em-with-ncgen",
+      "freshCompilerBuildActions": 53,
+      "freshCompilerStages": [
+        "cowfe-for-em-with-ncgen",
+        "cowbe-for-em-with-ncgen",
+        "cowlink-for-em-with-ncgen",
+        "cowwrap-with-ncgen"
+      ],
+      "focusedMethods": 48,
+      "focusedSkipped": 0,
+      "staticChecks": 7,
+      "semanticPrograms": 48,
+      "semanticExecutions": 144,
+      "newFileRuntimeMethodsWithinFocusedCount": 2,
+      "newFileRuntimeExecutionsAdditionalToSemanticCount": 9,
+      "limitations": [
+        "The semantic artifact has no embedded source commit or tree; binding uses the current run head and full job checkout/build log.",
+        "The artifact records 48 EM module digests but does not archive module bytes.",
+        "The 9 new file runtime executions are proven by successful named methods and their frozen source; they are outside the 144 semantic report rows.",
+        "A restored ACK cache is the pinned dependency selection, not evidence that ACK itself was rebuilt in this job."
+      ]
+    },
+    "cross-host-audit.json": {
+      "head": "30cba7b2b523594956c456afeb18e86330a31fec",
+      "testMerge": "b0eda1c08ef12e15d9f0320fbf9b02b3e3d6cc47",
+      "runId": 47100089983,
+      "jobId": 144251933594,
+      "artifactId": 15721027358,
+      "artifactBytes": 2372,
+      "artifactSha256": "fd91b83e3f9e7f14bb69fbd90c7fa7791f6ab64bb8663984afa0c3d01c4d502a",
+      "receiptSha256": "72720ed3e8169341234493af6328f9ab621c9da9a9ba9d9998c0221bfe78874d",
+      "logBytes": 41027,
+      "logSha256": "6f3df72433c595b6b34f2b717dbb28c60b24c16286fb30af52a68e4b09f57d91",
+      "sourceBindings": 654,
+      "comparedHosts": [
+        "Linux/x86_64",
+        "Darwin/x86_64"
+      ],
+      "independentBuildsPerHost": 2,
+      "identicalPackageMembers": 26,
+      "identicalPreparedInputs": 20,
+      "identicalRuntimeObjects": 2,
+      "identicalBootstrapFixedPointTools": 4,
+      "linuxPackageId": 15715449563,
+      "macPackageId": 15720190425,
+      "linuxPackageSha256": "3c3f712b7d68ff6188557aeb331cab54ab5d39d7c736248e4b20b553d3e86815",
+      "macPackageSha256": "c03f36864eeb32befec724bf1750f794732bbc16dc85ea4164dac3dadeb06bb1",
+      "limitations": [
+        "Linux package bytes were independently downloaded and checked; Mac package bytes are bound by the exact hosted download and successful cross-host comparison, supplemented by independently downloaded Mac receipts."
+      ]
+    }
+  },
+  "scope": "The exact frozen source tree is qualified by actual selected jobs. Skipped workflows and job placeholders are excluded. The tested synthetic checkout is retained separately from the later PR base retarget. Integration must preserve the tested tree. Artifact limitations are preserved in the individual audit records.",
+  "logArchive": {
+    "path": "/tmp/cowgol-pr65-gate-audit/pr65-job-logs.tar.gz",
+    "bytes": 438638,
+    "sha256": "1e12d2459bd665d05ebc5f20f6b2cbe3aef04df4c5e70a08f6b861bbf5040fa1"
+  }
+}

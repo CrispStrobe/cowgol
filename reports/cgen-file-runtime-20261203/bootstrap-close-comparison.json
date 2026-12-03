@@ -1,0 +1,35 @@
+{
+  "revision": "30cba7b2b523594956c456afeb18e86330a31fec",
+  "normalization": "Replace generated ws+decimal addresses with ws+OFFSET only.",
+  "allFourBodiesMatchAfterAddressNormalization": true,
+  "functions": {
+    "cowbe-cgen.bootstrap.c": {
+      "sourceSha256": "4050d9164284019ebd3c427fa38905bb6fd900e67914e16eb364a7ef5850672e",
+      "firstLine": 2018,
+      "lastLine": 2050,
+      "functionBody": "void f56_FCBClose(void) {\n\n\ti8 v1365 = (i8)(intptr_t)(ws+4000);\n\ti8 v1366 = *(i8*)(intptr_t)v1365;\n\t*(i8*)(intptr_t)(ws+4416) = v1366;\n\ti8 v1367 = (i8)(intptr_t)(f45_FCBFlush);\n\n\t((void(*)(void))(intptr_t)v1367)();\n\n\ti8 v1368 = (i8)(intptr_t)(ws+4000);\n\ti8 v1369 = *(i8*)(intptr_t)v1368;\n\ti4 v1370 = *(i4*)(intptr_t)v1369;\n\ti8 v1371 = (i8)(intptr_t)(ws+4012);\n\t*(i4*)(intptr_t)v1371 = v1370;\n\n\n\t\nerrno = 0; \n\n\n\t\nclose( \n*(i4*)(intptr_t)(ws+4012) \n); \n\n\n\t\n*(i1*)(intptr_t)(ws+4008) \n = errno; \n\n\n\n}",
+      "normalizedWorkspaceBodySha256": "947747c5759fc288d83c472653105106449b65f2905af05337c6ecacab9f6236"
+    },
+    "cowfe-cgen.bootstrap.c": {
+      "sourceSha256": "910df1196d40718113575d05a71cc4f3627d0d4f9b078935220960f05a757da8",
+      "firstLine": 2080,
+      "lastLine": 2112,
+      "functionBody": "void f56_FCBClose(void) {\n\n\ti8 v1365 = (i8)(intptr_t)(ws+3392);\n\ti8 v1366 = *(i8*)(intptr_t)v1365;\n\t*(i8*)(intptr_t)(ws+3648) = v1366;\n\ti8 v1367 = (i8)(intptr_t)(f45_FCBFlush);\n\n\t((void(*)(void))(intptr_t)v1367)();\n\n\ti8 v1368 = (i8)(intptr_t)(ws+3392);\n\ti8 v1369 = *(i8*)(intptr_t)v1368;\n\ti4 v1370 = *(i4*)(intptr_t)v1369;\n\ti8 v1371 = (i8)(intptr_t)(ws+3404);\n\t*(i4*)(intptr_t)v1371 = v1370;\n\n\n\t\nerrno = 0; \n\n\n\t\nclose( \n*(i4*)(intptr_t)(ws+3404) \n); \n\n\n\t\n*(i1*)(intptr_t)(ws+3400) \n = errno; \n\n\n\n}",
+      "normalizedWorkspaceBodySha256": "947747c5759fc288d83c472653105106449b65f2905af05337c6ecacab9f6236"
+    },
+    "cowlink-cgen.bootstrap.c": {
+      "sourceSha256": "24b474794a26aaa2605b6426bb9661c68d5ebdc928462a8f15900770327a0332",
+      "firstLine": 2330,
+      "lastLine": 2362,
+      "functionBody": "void f56_FCBClose(void) {\n\n\ti8 v1365 = (i8)(intptr_t)(ws+848);\n\ti8 v1366 = *(i8*)(intptr_t)v1365;\n\t*(i8*)(intptr_t)(ws+1136) = v1366;\n\ti8 v1367 = (i8)(intptr_t)(f45_FCBFlush);\n\n\t((void(*)(void))(intptr_t)v1367)();\n\n\ti8 v1368 = (i8)(intptr_t)(ws+848);\n\ti8 v1369 = *(i8*)(intptr_t)v1368;\n\ti4 v1370 = *(i4*)(intptr_t)v1369;\n\ti8 v1371 = (i8)(intptr_t)(ws+860);\n\t*(i4*)(intptr_t)v1371 = v1370;\n\n\n\t\nerrno = 0; \n\n\n\t\nclose( \n*(i4*)(intptr_t)(ws+860) \n); \n\n\n\t\n*(i1*)(intptr_t)(ws+856) \n = errno; \n\n\n\n}",
+      "normalizedWorkspaceBodySha256": "947747c5759fc288d83c472653105106449b65f2905af05337c6ecacab9f6236"
+    },
+    "cowwrap.bootstrap.c": {
+      "sourceSha256": "e4cc7fffb8ba9df68511a821c1a6ad9ae72b58b04d38993649122aa0df9d1aff",
+      "firstLine": 2159,
+      "lastLine": 2191,
+      "functionBody": "void f56_FCBClose(void) {\n\n\ti8 v1365 = (i8)(intptr_t)(ws+1208);\n\ti8 v1366 = *(i8*)(intptr_t)v1365;\n\t*(i8*)(intptr_t)(ws+1368) = v1366;\n\ti8 v1367 = (i8)(intptr_t)(f45_FCBFlush);\n\n\t((void(*)(void))(intptr_t)v1367)();\n\n\ti8 v1368 = (i8)(intptr_t)(ws+1208);\n\ti8 v1369 = *(i8*)(intptr_t)v1368;\n\ti4 v1370 = *(i4*)(intptr_t)v1369;\n\ti8 v1371 = (i8)(intptr_t)(ws+1220);\n\t*(i4*)(intptr_t)v1371 = v1370;\n\n\n\t\nerrno = 0; \n\n\n\t\nclose( \n*(i4*)(intptr_t)(ws+1220) \n); \n\n\n\t\n*(i1*)(intptr_t)(ws+1216) \n = errno; \n\n\n\n}",
+      "normalizedWorkspaceBodySha256": "947747c5759fc288d83c472653105106449b65f2905af05337c6ecacab9f6236"
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "originalSource": "628df0a6196914718f9de444e3e188999bd77b26",
+  "testsRun": 3,
+  "failures": [
+    [
+      "test_bootstrap_stages_reject_truncated_outputs_and_recover (cgen_file_negative.CgenFileRuntimeTests.test_bootstrap_stages_reject_truncated_outputs_and_recover) (stage='cowfe')",
+      "Traceback (most recent call last):\n  File \"/tmp/cowgol-e31531c1fa51/tests/test_cgen_file_runtime.py\", line 132, in test_bootstrap_stages_reject_truncated_outputs_and_recover\n    self.assertEqual(result.returncode, 1, (name, result.stdout, result.stderr))\nAssertionError: 0 != 1 : ('cowfe', b'COWFE: 4096kB free\\n  > /tmp/cowgol cgen files xzgr16w9/program.cow\\n    > /tmp/cowgol-cgen-negative-e31531c1fa51/rt/cgen/cowgol.coh\\n      > /tmp/cowgol-cgen-negative-e31531c1fa51/rt/common.coh\\n    < /tmp/cowgol-cgen-negative-e31531c1fa51/rt/cgen/cowgol.coh\\n  < /tmp/cowgol cgen files xzgr16w9/program.cow\\ndone: 4084kB free\\n', b'')\n"
+    ],
+    [
+      "test_bootstrap_stages_reject_truncated_outputs_and_recover (cgen_file_negative.CgenFileRuntimeTests.test_bootstrap_stages_reject_truncated_outputs_and_recover) (stage='cowbe')",
+      "Traceback (most recent call last):\n  File \"/tmp/cowgol-e31531c1fa51/tests/test_cgen_file_runtime.py\", line 132, in test_bootstrap_stages_reject_truncated_outputs_and_recover\n    self.assertEqual(result.returncode, 1, (name, result.stdout, result.stderr))\nAssertionError: 0 != 1 : ('cowbe', b'COWBE: 4096kB free\\n__main\\nAlignUp\\nExit\\nExitWithError\\nMemSet\\nget_char\\nprint_char\\ndivmodu32\\ndivmods32\\nprint\\nprint_nl\\nUIToA\\nIToA\\nprint_i32\\nprint_i16\\nprint_i8\\nprint_hex_i8\\nprint_hex_i16\\nprint_hex_i32\\nAToI\\nMemZero\\ndone: 4087kB free\\n', b'')\n"
+    ],
+    [
+      "test_bootstrap_stages_reject_truncated_outputs_and_recover (cgen_file_negative.CgenFileRuntimeTests.test_bootstrap_stages_reject_truncated_outputs_and_recover) (stage='cowlink')",
+      "Traceback (most recent call last):\n  File \"/tmp/cowgol-e31531c1fa51/tests/test_cgen_file_runtime.py\", line 132, in test_bootstrap_stages_reject_truncated_outputs_and_recover\n    self.assertEqual(result.returncode, 1, (name, result.stdout, result.stderr))\nAssertionError: 0 != 1 : ('cowlink', b'COWLINK: 4096kB free\\nAdding input file: /tmp/cowgol cgen files xzgr16w9/normal.coo\\nAnalysing...\\nWorkspace sizes:\\n  #0: 33 bytes\\n  #1: 0 bytes\\n  #2: 0 bytes\\n  #3: 0 bytes\\nCreating output file: /tmp/cowgol cgen files xzgr16w9/limited.c\\nCopying from input file: /tmp/cowgol cgen files xzgr16w9/normal.coo\\ndone: 4090kB free\\n', b'')\n"
+    ],
+    [
+      "test_bootstrap_stages_reject_truncated_outputs_and_recover (cgen_file_negative.CgenFileRuntimeTests.test_bootstrap_stages_reject_truncated_outputs_and_recover) (stage='cowwrap')",
+      "Traceback (most recent call last):\n  File \"/tmp/cowgol-e31531c1fa51/tests/test_cgen_file_runtime.py\", line 132, in test_bootstrap_stages_reject_truncated_outputs_and_recover\n    self.assertEqual(result.returncode, 1, (name, result.stdout, result.stderr))\nAssertionError: 0 != 1 : ('cowwrap', b'COWWRAP: 4096kB free\\n', b'')\n"
+    ],
+    [
+      "test_real_short_file_write_and_fresh_recovery (cgen_file_negative.CgenFileRuntimeTests.test_real_short_file_write_and_fresh_recovery) (optimize='-O0')",
+      "Traceback (most recent call last):\n  File \"/tmp/cowgol-e31531c1fa51/tests/test_cgen_file_runtime.py\", line 104, in test_real_short_file_write_and_fresh_recovery\n    self.successful([short], stdout=b\"incomplete write retained\\n\", limited=True)\n  File \"/tmp/cowgol-e31531c1fa51/tests/test_cgen_file_runtime.py\", line 69, in successful\n    self.assertEqual(result.returncode, 0, (result.stdout, result.stderr))\nAssertionError: 1 != 0 : (b'', b'')\n"
+    ],
+    [
+      "test_real_short_file_write_and_fresh_recovery (cgen_file_negative.CgenFileRuntimeTests.test_real_short_file_write_and_fresh_recovery) (optimize='-O2')",
+      "Traceback (most recent call last):\n  File \"/tmp/cowgol-e31531c1fa51/tests/test_cgen_file_runtime.py\", line 104, in test_real_short_file_write_and_fresh_recovery\n    self.successful([short], stdout=b\"incomplete write retained\\n\", limited=True)\n  File \"/tmp/cowgol-e31531c1fa51/tests/test_cgen_file_runtime.py\", line 69, in successful\n    self.assertEqual(result.returncode, 0, (result.stdout, result.stderr))\nAssertionError: 1 != 0 : (b'', b'')\n"
+    ],
+    [
+      "test_write_and_close_fault_contracts (cgen_file_negative.CgenFileRuntimeTests.test_write_and_close_fault_contracts) (optimize='-O0')",
+      "Traceback (most recent call last):\n  File \"/tmp/cowgol-e31531c1fa51/tests/test_cgen_file_runtime.py\", line 96, in test_write_and_close_fault_contracts\n    self.successful([binary], stdout=b\"cgen file faults passed\\n\")\n  File \"/tmp/cowgol-e31531c1fa51/tests/test_cgen_file_runtime.py\", line 69, in successful\n    self.assertEqual(result.returncode, 0, (result.stdout, result.stderr))\nAssertionError: 21 != 0 : (b'', b'')\n"
+    ],
+    [
+      "test_write_and_close_fault_contracts (cgen_file_negative.CgenFileRuntimeTests.test_write_and_close_fault_contracts) (optimize='-O2')",
+      "Traceback (most recent call last):\n  File \"/tmp/cowgol-e31531c1fa51/tests/test_cgen_file_runtime.py\", line 96, in test_write_and_close_fault_contracts\n    self.successful([binary], stdout=b\"cgen file faults passed\\n\")\n  File \"/tmp/cowgol-e31531c1fa51/tests/test_cgen_file_runtime.py\", line 69, in successful\n    self.assertEqual(result.returncode, 0, (result.stdout, result.stderr))\nAssertionError: 21 != 0 : (b'', b'')\n"
+    ]
+  ],
+  "errors": [],
+  "skips": []
+}

@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "ee0ab68ddbe4348aa6c02db01a616a69c30da003",
+  "sourceDirty": false,
+  "host": {
+    "system": "Linux",
+    "release": "6.18.64",
+    "architecture": "x86_64",
+    "runnerArchitecture": "X64"
+  },
+  "expectedArchitecture": "x86_64",
+  "defaultCProvider": {
+    "schemaVersion": 1,
+    "profile": "clang-lld-static-musl",
+    "architecture": "x86_64",
+    "compiler": [
+      "/workspace/scratch/327a06f675c1/tool-deps/bin/clang"
+    ],
+    "compilerVersion": "Debian clang version 19.1.7 (3+b1)",
+    "linker": "/workspace/scratch/327a06f675c1/tool-deps/bin/ld.lld",
+    "linkerVersion": "Debian LLD 19.1.7 (compatible with GNU linkers)",
+    "muslInclude": "/workspace/scratch/327a06f675c1/tool-deps/root/usr/include/x86_64-linux-musl",
+    "providerInputs": [
+      {
+        "name": "clang",
+        "path": "/workspace/scratch/327a06f675c1/tool-deps/root/usr/lib/llvm-19/bin/clang",
+        "size": 132352,
+        "sha256": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a"
+      },
+      {
+        "name": "lld",
+        "path": "/workspace/scratch/327a06f675c1/tool-deps/root/usr/lib/llvm-19/bin/lld",
+        "size": 5634096,
+        "sha256": "7a2fd87d82662beac4371a1a21067b37cd4b7d43777aa61c089d85c45f772f6e"
+      }
+    ],
+    "headerTrees": [
+      {
+        "name": "musl",
+        "path": "/workspace/scratch/327a06f675c1/tool-deps/root/usr/include/x86_64-linux-musl",
+        "fileCount": 218,
+        "sha256": "c94b225b30ef13c3dc0a8b13158264ee5e60c55d0e3f05ba0885ebd1db7971bc"
+      },
+      {
+        "name": "clang",
+        "path": "/workspace/scratch/327a06f675c1/tool-deps/root/usr/lib/llvm-19/lib/clang/19/include",
+        "fileCount": 258,
+        "sha256": "9dad315ae399a2aa93a2340c97be2a7c987894d9d88a2d6eedb4e588325237c5"
+      }
+    ],
+    "runtimeInputs": [
+      {
+        "name": "crt1.o",
+        "path": "/workspace/scratch/327a06f675c1/tool-deps/root/usr/lib/x86_64-linux-musl/crt1.o",
+        "size": 5320,
+        "sha256": "4c806dbe3de6717ac518d8247e1ad273ee5822969e8830d82b4320385d951a50"
+      },
+      {
+        "name": "crti.o",
+        "path": "/workspace/scratch/327a06f675c1/tool-deps/root/usr/lib/x86_64-linux-musl/crti.o",
+        "size": 2600,
+        "sha256": "2c2ad962d7943c200bac9ba6444318aaa91d695f8a7869906bea9ff0c8216b9d"
+      },
+      {
+        "name": "libc.a",
+        "path": "/workspace/scratch/327a06f675c1/tool-deps/root/usr/lib/x86_64-linux-musl/libc.a",
+        "size": 2617438,
+        "sha256": "8bc2e4ae908fd91ffeb8ad004b339e6e6b52c29c058d28c28a62e8d62cb379c0"
+      },
+      {
+        "name": "crtn.o",
+        "path": "/workspace/scratch/327a06f675c1/tool-deps/root/usr/lib/x86_64-linux-musl/crtn.o",
+        "size": 2544,
+        "sha256": "4bc1b96ce8bb29ed4e73564356b6014d4281f28d2a9cc7fe0b73db4f7f61a82c"
+      },
+      {
+        "name": "compiler-rt",
+        "path": "/workspace/scratch/327a06f675c1/tool-deps/root/usr/lib/llvm-19/lib/clang/19/lib/linux/libclang_rt.builtins-x86_64.a",
+        "size": 264682,
+        "sha256": "40f81d93515a4cc6d45563fd504ed5602e49633a76739fdd5852c107c24d2789"
+      }
+    ]
+  }
+}

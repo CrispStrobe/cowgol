@@ -1,0 +1,88 @@
+[1/64] CC third_party/lemon/+lemon-cowgol/third_party/lemon/lemon-cowgol.c
+third_party/lemon/lemon-cowgol.c:4303:56: warning: data argument not used by format string [-Wformat-extra-args]
+ 4303 |   fprintf(out,"var yy_lookahead: YYCODETYPE[] := {\n", n); lineno++;
+      |               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~  ^
+third_party/lemon/lemon-cowgol.c:4444:57: warning: data argument not used by format string [-Wformat-extra-args]
+ 4444 |         fprintf(out, "sub destructor_%d() is # \n", sp->index, sp->name); lineno++;
+      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~             ^
+third_party/lemon/lemon-cowgol.c:4523:30: warning: data argument not used by format string [-Wformat-extra-args]
+ 4523 |         fprintf(out, "end if;\n", lineno++);
+      |                      ~~~~~~~~~~~  ^
+third_party/lemon/lemon-cowgol.c:4578:24: warning: data argument not used by format string [-Wformat-extra-args]
+ 4578 |     fprintf(out, "\n", rp->iRule); lineno++;
+      |                  ~~~~  ^
+4 warnings generated.
+[2/64] CC third_party/lemon/+lemon/third_party/lemon/lemon.c
+[3/64] MKIBURGCODES src/+iburgcodes
+[4/64] CLINK third_party/lemon/+lemon
+[5/64] LEMON tools/newgen/+parser
+[6/64] CLINK third_party/lemon/+lemon-cowgol
+[7/64] CC tools/newgen/+newgen/tools/newgen/main.c
+tools/newgen/main.c:80:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+   80 | }
+      | ^
+tools/newgen/main.c:93:1: warning: non-void function does not return a value in all control paths [-Wreturn-type]
+   93 | }
+      | ^
+tools/newgen/main.c:732:47: warning: format specifies type 'unsigned int' but the argument has type 'uint64_t' (aka 'unsigned long') [-Wformat]
+  732 |         fprintf(outhfp, "const ALL_REGS := 0x%x;\n", ((uint64_t)1<<registercount) - 1);
+      |                                              ~~      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                              %lx
+3 warnings generated.
+[8/64] CC tools/newgen/+newgen/tools/newgen/utils.c
+[9/64] CC tools/newgen/+newgen/tools/newgen/+parser/parser.c
+[10/64] CC bootstrap/+cowfe/bootstrap/cowfe-cgen.bootstrap.c
+[11/64] CC tools/newgen/+newgen/tools/newgen/lexer.c
+[12/64] MKCOBOUT src/+coboutcoh
+[13/64] LEMON-COWGOL src/cowfe/+parser
+[14/64] MKMIDCODESFE src/+midcodesfecoh
+[15/64] CLINK bootstrap/+cowfe
+[16/64] CC bootstrap/+cowwrap/bootstrap/cowwrap.bootstrap.c
+[17/64] COPY src/cowfe/+arch-cgen
+[18/64] CC bootstrap/+cowbe/bootstrap/cowbe-cgen.bootstrap.c
+[19/64] NEWGEN-PREPROCESS src/cowbe/+src/cowbe/+gen-cgen/preprocessed
+[20/64] CLINK tools/newgen/+newgen
+[21/64] CLINK bootstrap/+cowbe
+[22/64] CLINK bootstrap/+cowwrap
+[23/64] CC bootstrap/+cowlink/bootstrap/cowlink-cgen.bootstrap.c
+[24/64] NEWGEN src/cowbe/+gen-cgen
+[25/64] MKMIDCODESBE src/+midcodesbecoh
+[26/64] COWFE-NCGEN src/cowfe/+src/cowfe/+src/cowfe/+cowfe-for-cgen-with-ncgen/main/cowfe
+[27/64] MKCOBIN src/+cobincoh
+[28/64] COWWRAP-NCGEN rt/cgen/+cowgolcoo
+[29/64] CLINK bootstrap/+cowlink
+[30/64] COWFE-NCGEN src/cowbe/+src/cowbe/+src/cowbe/+cowbe-for-cgen-with-ncgen/main/cowfe
+[31/64] COWBE-NCGEN src/cowfe/+src/cowfe/+cowfe-for-cgen-with-ncgen/main
+[32/64] COPY src/cowlink/+arch-cgen
+[33/64] COWLINK-NCGEN src/cowfe/+src/cowfe/+cowfe-for-cgen-with-ncgen/cowlink
+[34/64] COWBE-NCGEN src/cowbe/+src/cowbe/+cowbe-for-cgen-with-ncgen/main
+[35/64] COWFE-NCGEN src/cowlink/+src/cowlink/+src/cowlink/+cowlink-for-cgen-with-ncgen/main/cowfe
+[36/64] COWLINK-NCGEN src/cowbe/+src/cowbe/+cowbe-for-cgen-with-ncgen/cowlink
+[37/64] COWBE-NCGEN src/cowlink/+src/cowlink/+cowlink-for-cgen-with-ncgen/main
+[38/64] CC src/cowfe/+cowfe-for-cgen-with-ncgen/src/cowfe/+src/cowfe/+cowfe-for-cgen-with-ncgen/cowlink/cowfe-for-cgen-with-ncgen.c
+[39/64] CC src/cowbe/+cowbe-for-cgen-with-ncgen/src/cowbe/+src/cowbe/+cowbe-for-cgen-with-ncgen/cowlink/cowbe-for-cgen-with-ncgen.c
+[40/64] CLINK src/cowfe/+cowfe-for-cgen-with-ncgen
+[41/64] COWLINK-NCGEN src/cowlink/+src/cowlink/+cowlink-for-cgen-with-ncgen/cowlink
+[42/64] CLINK src/cowbe/+cowbe-for-cgen-with-ncgen
+[43/64] CC src/cowlink/+cowlink-for-cgen-with-ncgen/src/cowlink/+src/cowlink/+cowlink-for-cgen-with-ncgen/cowlink/cowlink-for-cgen-with-ncgen.c
+[44/64] COWFE-NNCGEN src/cowfe/+src/cowfe/+src/cowfe/+cowfe-for-cgen-with-nncgen/main/cowfe
+[45/64] COWFE-NNCGEN src/cowbe/+src/cowbe/+src/cowbe/+cowbe-for-cgen-with-nncgen/main/cowfe
+[46/64] COWFE-NNCGEN src/cowlink/+src/cowlink/+src/cowlink/+cowlink-for-cgen-with-nncgen/main/cowfe
+[47/64] COWFE-NNCGEN src/cowwrap/+src/cowwrap/+src/cowwrap/+cowwrap-with-nncgen/main/cowfe
+[48/64] CLINK src/cowlink/+cowlink-for-cgen-with-ncgen
+[49/64] COWBE-NNCGEN src/cowfe/+src/cowfe/+cowfe-for-cgen-with-nncgen/main
+[50/64] COWBE-NNCGEN src/cowbe/+src/cowbe/+cowbe-for-cgen-with-nncgen/main
+[51/64] COWBE-NNCGEN src/cowlink/+src/cowlink/+cowlink-for-cgen-with-nncgen/main
+[52/64] COWBE-NNCGEN src/cowwrap/+src/cowwrap/+cowwrap-with-nncgen/main
+[53/64] COWLINK-NNCGEN src/cowbe/+src/cowbe/+cowbe-for-cgen-with-nncgen/cowlink
+[54/64] COWLINK-NNCGEN src/cowfe/+src/cowfe/+cowfe-for-cgen-with-nncgen/cowlink
+[55/64] COWLINK-NNCGEN src/cowwrap/+src/cowwrap/+cowwrap-with-nncgen/cowlink
+[56/64] COWLINK-NNCGEN src/cowlink/+src/cowlink/+cowlink-for-cgen-with-nncgen/cowlink
+[57/64] CC src/cowbe/+cowbe-for-cgen-with-nncgen/src/cowbe/+src/cowbe/+cowbe-for-cgen-with-nncgen/cowlink/cowbe-for-cgen-with-nncgen.c
+[58/64] CC src/cowfe/+cowfe-for-cgen-with-nncgen/src/cowfe/+src/cowfe/+cowfe-for-cgen-with-nncgen/cowlink/cowfe-for-cgen-with-nncgen.c
+[59/64] CC src/cowlink/+cowlink-for-cgen-with-nncgen/src/cowlink/+src/cowlink/+cowlink-for-cgen-with-nncgen/cowlink/cowlink-for-cgen-with-nncgen.c
+[60/64] CC src/cowwrap/+cowwrap-with-nncgen/src/cowwrap/+src/cowwrap/+cowwrap-with-nncgen/cowlink/cowwrap-with-nncgen.c
+[61/64] CLINK src/cowfe/+cowfe-for-cgen-with-nncgen
+[62/64] CLINK src/cowbe/+cowbe-for-cgen-with-nncgen
+[63/64] CLINK src/cowlink/+cowlink-for-cgen-with-nncgen
+[64/64] CLINK src/cowwrap/+cowwrap-with-nncgen

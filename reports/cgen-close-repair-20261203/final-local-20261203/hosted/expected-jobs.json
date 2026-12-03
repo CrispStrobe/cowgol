@@ -1,0 +1,464 @@
+{
+  "head": "928a6aa5c0268895cbd9d91d886852db5acff850",
+  "base": "4737f60d9bdb94f4f327dc59a61d391e324a98e4",
+  "preview": "7ea6af05344dd691c2627f88d1cd4f61faf67b67",
+  "expected_tree": "19f1bbffa824b3afbba0f71ad2cbd14bf23d8ea5",
+  "expected_actual_jobs": [
+    {
+      "workflow": "ACK EM backends",
+      "workflow_file": ".github/workflows/ack-em.yml",
+      "job": "em44",
+      "name": "em44",
+      "matrix": {},
+      "needs": null
+    },
+    {
+      "workflow": "Brickwright C bridge",
+      "workflow_file": ".github/workflows/brickwright.yml",
+      "job": "cgen-host",
+      "name": "cgen-host",
+      "matrix": {},
+      "needs": null
+    },
+    {
+      "workflow": "C/C++ CI",
+      "workflow_file": ".github/workflows/ccpp.yml",
+      "job": "build-linux",
+      "name": "build-linux",
+      "matrix": {},
+      "needs": null
+    },
+    {
+      "workflow": "Cowgol isolated core and bootstrap",
+      "workflow_file": ".github/workflows/core-build.yml",
+      "job": "isolated-core",
+      "name": "isolated-core",
+      "matrix": {},
+      "needs": null
+    },
+    {
+      "workflow": "Cowgol isolated core and bootstrap",
+      "workflow_file": ".github/workflows/core-build.yml",
+      "job": "selected-targets",
+      "name": "selected-targets",
+      "matrix": {},
+      "needs": null
+    },
+    {
+      "workflow": "Owned native Z80 assembler",
+      "workflow_file": ".github/workflows/cowasm-z80.yml",
+      "job": "native-opcodes",
+      "name": "Native opcode and failure oracles / ubuntu-24.04",
+      "matrix": {
+        "os": "ubuntu-24.04"
+      },
+      "needs": null
+    },
+    {
+      "workflow": "Owned native Z80 assembler",
+      "workflow_file": ".github/workflows/cowasm-z80.yml",
+      "job": "native-opcodes",
+      "name": "Native opcode and failure oracles / macos-15-intel",
+      "matrix": {
+        "os": "macos-15-intel"
+      },
+      "needs": null
+    },
+    {
+      "workflow": "CP/M WebAssembly reference emulator",
+      "workflow_file": ".github/workflows/cpmemu-wasm.yml",
+      "job": "build",
+      "name": "Fresh SDK build and native comparison",
+      "matrix": {},
+      "needs": null
+    },
+    {
+      "workflow": "CP/M WebAssembly reference emulator",
+      "workflow_file": ".github/workflows/cpmemu-wasm.yml",
+      "job": "node",
+      "name": "Node 22 / ubuntu-24.04",
+      "matrix": {
+        "os": "ubuntu-24.04"
+      },
+      "needs": "build"
+    },
+    {
+      "workflow": "CP/M WebAssembly reference emulator",
+      "workflow_file": ".github/workflows/cpmemu-wasm.yml",
+      "job": "node",
+      "name": "Node 22 / windows-latest",
+      "matrix": {
+        "os": "windows-latest"
+      },
+      "needs": "build"
+    },
+    {
+      "workflow": "CP/M WebAssembly reference emulator",
+      "workflow_file": ".github/workflows/cpmemu-wasm.yml",
+      "job": "node",
+      "name": "Node 22 / macos-15-intel",
+      "matrix": {
+        "os": "macos-15-intel"
+      },
+      "needs": "build"
+    },
+    {
+      "workflow": "CP/M WebAssembly reference emulator",
+      "workflow_file": ".github/workflows/cpmemu-wasm.yml",
+      "job": "browser",
+      "name": "Page and worker / chromium",
+      "matrix": {
+        "browser": "chromium"
+      },
+      "needs": "build"
+    },
+    {
+      "workflow": "CP/M WebAssembly reference emulator",
+      "workflow_file": ".github/workflows/cpmemu-wasm.yml",
+      "job": "browser",
+      "name": "Page and worker / firefox",
+      "matrix": {
+        "browser": "firefox"
+      },
+      "needs": "build"
+    },
+    {
+      "workflow": "CP/M WebAssembly reference emulator",
+      "workflow_file": ".github/workflows/cpmemu-wasm.yml",
+      "job": "browser",
+      "name": "Page and worker / webkit",
+      "matrix": {
+        "browser": "webkit"
+      },
+      "needs": "build"
+    },
+    {
+      "workflow": "Linux i386 LLVM provider",
+      "workflow_file": ".github/workflows/lx386-llvm.yml",
+      "job": "linux-i386",
+      "name": "linux-i386",
+      "matrix": {},
+      "needs": null
+    },
+    {
+      "workflow": "Linux ARM/Thumb-2 LLVM provider",
+      "workflow_file": ".github/workflows/lxthumb2-llvm.yml",
+      "job": "linux-arm",
+      "name": "linux-arm",
+      "matrix": {},
+      "needs": null
+    },
+    {
+      "workflow": "Direct native tools and static musl outputs",
+      "workflow_file": ".github/workflows/permissive-native.yml",
+      "job": "linux-native",
+      "name": "linux-native",
+      "matrix": {},
+      "needs": null
+    },
+    {
+      "workflow": "Original-source compiler reproducibility",
+      "workflow_file": ".github/workflows/source-reproducibility.yml",
+      "job": "build",
+      "name": "Two original-source builds / ubuntu-24.04",
+      "matrix": {
+        "os": "ubuntu-24.04"
+      },
+      "needs": null
+    },
+    {
+      "workflow": "Original-source compiler reproducibility",
+      "workflow_file": ".github/workflows/source-reproducibility.yml",
+      "job": "build",
+      "name": "Two original-source builds / macos-15-intel",
+      "matrix": {
+        "os": "macos-15-intel"
+      },
+      "needs": null
+    },
+    {
+      "workflow": "Original-source compiler reproducibility",
+      "workflow_file": ".github/workflows/source-reproducibility.yml",
+      "job": "compare-hosts",
+      "name": "Compare original-source Linux and macOS packages",
+      "matrix": {},
+      "needs": "build"
+    },
+    {
+      "workflow": "WASM application host",
+      "workflow_file": ".github/workflows/wasm-application-host.yml",
+      "job": "fresh-applications",
+      "name": "Fresh application bundles with pinned Emscripten",
+      "matrix": {},
+      "needs": null
+    },
+    {
+      "workflow": "WASM application host",
+      "workflow_file": ".github/workflows/wasm-application-host.yml",
+      "job": "node",
+      "name": "Node 22 on ubuntu-24.04",
+      "matrix": {
+        "os": "ubuntu-24.04"
+      },
+      "needs": "fresh-applications"
+    },
+    {
+      "workflow": "WASM application host",
+      "workflow_file": ".github/workflows/wasm-application-host.yml",
+      "job": "node",
+      "name": "Node 22 on windows-latest",
+      "matrix": {
+        "os": "windows-latest"
+      },
+      "needs": "fresh-applications"
+    },
+    {
+      "workflow": "WASM application host",
+      "workflow_file": ".github/workflows/wasm-application-host.yml",
+      "job": "node",
+      "name": "Node 22 on macos-15-intel",
+      "matrix": {
+        "os": "macos-15-intel"
+      },
+      "needs": "fresh-applications"
+    },
+    {
+      "workflow": "WASM application host",
+      "workflow_file": ".github/workflows/wasm-application-host.yml",
+      "job": "browser",
+      "name": "Browser and worker on chromium",
+      "matrix": {
+        "browser": "chromium"
+      },
+      "needs": "fresh-applications"
+    },
+    {
+      "workflow": "WASM application host",
+      "workflow_file": ".github/workflows/wasm-application-host.yml",
+      "job": "browser",
+      "name": "Browser and worker on firefox",
+      "matrix": {
+        "browser": "firefox"
+      },
+      "needs": "fresh-applications"
+    },
+    {
+      "workflow": "WASM application host",
+      "workflow_file": ".github/workflows/wasm-application-host.yml",
+      "job": "browser",
+      "name": "Browser and worker on webkit",
+      "matrix": {
+        "browser": "webkit"
+      },
+      "needs": "fresh-applications"
+    },
+    {
+      "workflow": "Portable C compiler profiles",
+      "workflow_file": ".github/workflows/wasm-cgen-profiles.yml",
+      "job": "build",
+      "name": "Fresh C compiler profiles and native parity",
+      "matrix": {},
+      "needs": null
+    },
+    {
+      "workflow": "Portable C compiler profiles",
+      "workflow_file": ".github/workflows/wasm-cgen-profiles.yml",
+      "job": "node",
+      "name": "C profiles Node 22 / ubuntu-24.04",
+      "matrix": {
+        "os": "ubuntu-24.04"
+      },
+      "needs": "build"
+    },
+    {
+      "workflow": "Portable C compiler profiles",
+      "workflow_file": ".github/workflows/wasm-cgen-profiles.yml",
+      "job": "node",
+      "name": "C profiles Node 22 / windows-latest",
+      "matrix": {
+        "os": "windows-latest"
+      },
+      "needs": "build"
+    },
+    {
+      "workflow": "Portable C compiler profiles",
+      "workflow_file": ".github/workflows/wasm-cgen-profiles.yml",
+      "job": "node",
+      "name": "C profiles Node 22 / macos-15-intel",
+      "matrix": {
+        "os": "macos-15-intel"
+      },
+      "needs": "build"
+    },
+    {
+      "workflow": "Portable C compiler profiles",
+      "workflow_file": ".github/workflows/wasm-cgen-profiles.yml",
+      "job": "browser",
+      "name": "C profiles page and worker / chromium",
+      "matrix": {
+        "browser": "chromium"
+      },
+      "needs": "build"
+    },
+    {
+      "workflow": "Portable C compiler profiles",
+      "workflow_file": ".github/workflows/wasm-cgen-profiles.yml",
+      "job": "browser",
+      "name": "C profiles page and worker / firefox",
+      "matrix": {
+        "browser": "firefox"
+      },
+      "needs": "build"
+    },
+    {
+      "workflow": "Portable C compiler profiles",
+      "workflow_file": ".github/workflows/wasm-cgen-profiles.yml",
+      "job": "browser",
+      "name": "C profiles page and worker / webkit",
+      "matrix": {
+        "browser": "webkit"
+      },
+      "needs": "build"
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "workflow_file": ".github/workflows/wasm-cpm-board.yml",
+      "job": "build",
+      "name": "Fresh compiler build and native COM comparison",
+      "matrix": {},
+      "needs": null
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "workflow_file": ".github/workflows/wasm-cpm-board.yml",
+      "job": "node",
+      "name": "Node 22 / ubuntu-24.04",
+      "matrix": {
+        "os": "ubuntu-24.04"
+      },
+      "needs": "build"
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "workflow_file": ".github/workflows/wasm-cpm-board.yml",
+      "job": "node",
+      "name": "Node 22 / windows-latest",
+      "matrix": {
+        "os": "windows-latest"
+      },
+      "needs": "build"
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "workflow_file": ".github/workflows/wasm-cpm-board.yml",
+      "job": "node",
+      "name": "Node 22 / macos-15-intel",
+      "matrix": {
+        "os": "macos-15-intel"
+      },
+      "needs": "build"
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "workflow_file": ".github/workflows/wasm-cpm-board.yml",
+      "job": "browser",
+      "name": "Browser page and worker / chromium",
+      "matrix": {
+        "browser": "chromium"
+      },
+      "needs": "build"
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "workflow_file": ".github/workflows/wasm-cpm-board.yml",
+      "job": "browser",
+      "name": "Browser page and worker / firefox",
+      "matrix": {
+        "browser": "firefox"
+      },
+      "needs": "build"
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "workflow_file": ".github/workflows/wasm-cpm-board.yml",
+      "job": "browser",
+      "name": "Browser page and worker / webkit",
+      "matrix": {
+        "browser": "webkit"
+      },
+      "needs": "build"
+    }
+  ],
+  "optional_exclusions": [
+    {
+      "workflow": "Optional native assembler oracles",
+      "job": "sjasmplus",
+      "reason": "github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'ci:assembler-oracles')"
+    },
+    {
+      "workflow": "Optional native assembler oracles",
+      "job": "uz80as",
+      "reason": "github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'ci:assembler-oracles')"
+    },
+    {
+      "workflow": "Brickwright 8051",
+      "job": "stc89c52rc",
+      "reason": "${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:compiler')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:compiler')) }}"
+    },
+    {
+      "workflow": "Brickwright embedded boards",
+      "job": "plan",
+      "reason": "${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:compiler')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:compiler')) }}"
+    },
+    {
+      "workflow": "Brickwright embedded boards",
+      "job": "build",
+      "reason": "${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:compiler')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:compiler')) }}"
+    },
+    {
+      "workflow": "Brickwright CP-M and DOS",
+      "job": "native-retro",
+      "reason": "${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:compiler')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:compiler')) }}"
+    },
+    {
+      "workflow": "Brickwright RV32 console",
+      "job": "riscv32-console",
+      "reason": "${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:compiler')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:compiler')) }}"
+    },
+    {
+      "workflow": "Brickwright RP2040 SRAM",
+      "job": "rp2040-sram",
+      "reason": "${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:compiler')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:compiler')) }}"
+    },
+    {
+      "workflow": "Brickwright target artifacts",
+      "job": "plan",
+      "reason": "${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:compiler')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:compiler')) }}"
+    },
+    {
+      "workflow": "Brickwright target artifacts",
+      "job": "build",
+      "reason": "${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:compiler')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:compiler')) }}"
+    },
+    {
+      "workflow": "Brickwright WebAssembly",
+      "job": "wasm32",
+      "reason": "${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:compiler')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:compiler')) }}"
+    },
+    {
+      "workflow": "Brickwright WebAssembly",
+      "job": "compiler-tools",
+      "reason": "${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:compiler')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:compiler')) }}"
+    },
+    {
+      "workflow": "Brickwright C bridge",
+      "job": "eater6502-rom",
+      "reason": "${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:compiler')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:compiler')) }}"
+    },
+    {
+      "workflow": "Brickwright C bridge",
+      "job": "avr-profiles",
+      "reason": "${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:compiler')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:compiler')) }}"
+    }
+  ]
+}

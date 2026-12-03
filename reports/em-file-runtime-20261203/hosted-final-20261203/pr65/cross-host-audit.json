@@ -1,0 +1,29 @@
+{
+  "head": "30cba7b2b523594956c456afeb18e86330a31fec",
+  "testMerge": "b0eda1c08ef12e15d9f0320fbf9b02b3e3d6cc47",
+  "runId": 47100089983,
+  "jobId": 144251933594,
+  "artifactId": 15721027358,
+  "artifactBytes": 2372,
+  "artifactSha256": "fd91b83e3f9e7f14bb69fbd90c7fa7791f6ab64bb8663984afa0c3d01c4d502a",
+  "receiptSha256": "72720ed3e8169341234493af6328f9ab621c9da9a9ba9d9998c0221bfe78874d",
+  "logBytes": 41027,
+  "logSha256": "6f3df72433c595b6b34f2b717dbb28c60b24c16286fb30af52a68e4b09f57d91",
+  "sourceBindings": 654,
+  "comparedHosts": [
+    "Linux/x86_64",
+    "Darwin/x86_64"
+  ],
+  "independentBuildsPerHost": 2,
+  "identicalPackageMembers": 26,
+  "identicalPreparedInputs": 20,
+  "identicalRuntimeObjects": 2,
+  "identicalBootstrapFixedPointTools": 4,
+  "linuxPackageId": 15715449563,
+  "macPackageId": 15720190425,
+  "linuxPackageSha256": "3c3f712b7d68ff6188557aeb331cab54ab5d39d7c736248e4b20b553d3e86815",
+  "macPackageSha256": "c03f36864eeb32befec724bf1750f794732bbc16dc85ea4164dac3dadeb06bb1",
+  "limitations": [
+    "Linux package bytes were independently downloaded and checked; Mac package bytes are bound by the exact hosted download and successful cross-host comparison, supplemented by independently downloaded Mac receipts."
+  ]
+}

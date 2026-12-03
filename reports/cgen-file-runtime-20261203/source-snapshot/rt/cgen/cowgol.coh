@@ -1,0 +1,42 @@
+var LOMEM: [uint8];
+@asm LOMEM, "= (i8)(intptr_t) __lomem;";
+
+var HIMEM: [uint8];
+@asm HIMEM, "= (i8)(intptr_t) __himem;";
+
+sub AlignUp(in: intptr): (out: intptr) is
+	out := (in + 7) & ~7;
+end sub;
+
+sub Exit() is
+	@asm "exit(0);";
+end sub;
+
+sub ExitWithError() is
+	@asm "exit(1);";
+end sub;
+
+sub MemSet(buf: [uint8], byte: uint8, len: intptr) is
+	@asm "memset((void*)(intptr_t)", buf, ", ", byte, ", ", len, ");";
+end sub;
+
+sub get_char(): (c: uint8) is
+	@asm c, " = getchar();";
+end sub;
+
+sub print_char(c: uint8) is
+	@asm "putchar(", c, ");";
+end sub;
+
+sub divmodu32(lhs: uint32, rhs: uint32): (quot: uint32, rem: uint32) is
+	@asm quot, " = ", lhs, " / ", rhs, ";";
+	@asm rem, " = ", lhs, " % ", rhs, ";";
+end sub;
+
+sub divmods32(lhs: int32, rhs: int32): (quot: int32, rem: int32) is
+	quot := lhs / rhs;
+	rem := lhs % rhs;
+end sub;
+
+include "common.coh";
+

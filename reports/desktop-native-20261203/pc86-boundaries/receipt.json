@@ -1,0 +1,43 @@
+{
+  "reviewedPrHead": "735d1472037310b56fb03170562af0b015df8f88",
+  "runnerRepair": "b275cf641f0ea4b22865b30741fb4af608398310",
+  "imageRepair": "571dbef0bdcb6541e41791d0bb150100f74d7b6b",
+  "repairTree": "da44d0111723b3fe374064fab9ca68b684ac38ab",
+  "sourceSha256": {
+    "scripts/em_image.py": "644c4e2c81d05744de5ca1c9d55cd149517ad498f198ee5c03c4561acbed6a21",
+    "tests/em/check.py": "2183e37d17b6253c753eba84cc430b4ced1cdcc86ee59a3559ca3a415f6c240d",
+    "tests/em/test_image.py": "b536e71c0b861959d7a73ae4ecc1930e392fd1f4187839d4641774911fae690e",
+    "tests/em/test_pc86_runner.py": "1938906967af69dc3331b966917ac2a098e6cde7e1ca51334cbc5a408c4b717c",
+    "doc/ack-em22-backend.md": "6a761d9bbcf3c0179007a248326bb8563bb31a7fbcaa2784f51425ee5e3c4242"
+  },
+  "ackSource": "13eee468bcae3f8374efb3413ed8f4cd4b340a1b",
+  "ackBootSourceSha256": "f07dd0d237a8f975f052841988b984699cc32f8990313ab2b7b9f931b08931e1",
+  "focusedMethods": {
+    "runner": 9,
+    "image": 18,
+    "errors": 0,
+    "skipped": 0
+  },
+  "baselineNegativeControl": {
+    "methods": 6,
+    "expectedAssertionFailures": 10,
+    "errors": 0,
+    "skipped": 0
+  },
+  "liveLoaderProbe": {
+    "passingFileBytes": [
+      64512,
+      65022
+    ],
+    "nonBootingFileBytes": [
+      65024,
+      65026
+    ],
+    "oddPaddingRequest": {
+      "requested": 65023,
+      "produced": 65024,
+      "boots": false
+    }
+  },
+  "scope": "Observation-boundary and image-publication repair only; full compiled Cowgol cohorts and hosted gates are root-owned."
+}

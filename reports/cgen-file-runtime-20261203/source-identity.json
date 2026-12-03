@@ -1,0 +1,40 @@
+{
+  "revision": "30cba7b2b523594956c456afeb18e86330a31fec",
+  "paths": {
+    "rt/cgen/file.coh": "f435dddf802330571e8ce39a32523470928d630596951313b126eae2bfa71a58",
+    "rt/fileio.coh": "9d8f18c0c2959ffaa709da3c22a941f1a61471981328cc5eee4bd514d2bbea20",
+    "rt/cgen/cowgol.h": "eabb40181fdccbb3bb66218671b64dd5c64c3de8105005cca1143e0398e3423b",
+    "scripts/compile.py": "fe05972153d2c17c6689d1ce5007a36f9b29410db18eafecb02acc9d17c1280a",
+    "scripts/host-cc.py": "00c55a286e18832a6388d70fad16c3925f50e34658ca95275abe1b815300756d",
+    "bootstrap/cowfe-cgen.bootstrap.c": "910df1196d40718113575d05a71cc4f3627d0d4f9b078935220960f05a757da8",
+    "bootstrap/cowbe-cgen.bootstrap.c": "4050d9164284019ebd3c427fa38905bb6fd900e67914e16eb364a7ef5850672e",
+    "bootstrap/cowlink-cgen.bootstrap.c": "24b474794a26aaa2605b6426bb9661c68d5ebdc928462a8f15900770327a0332",
+    "bootstrap/cowwrap.bootstrap.c": "e4cc7fffb8ba9df68511a821c1a6ad9ae72b58b04d38993649122aa0df9d1aff",
+    "tests/em/fixtures/file-short-write.cow": "2ad4051b461d863688d1eddfb37fe05e3d9d26a3c2bc1eaf394e916a2d21fd8b",
+    "tests/em/fixtures/file-recovery.cow": "aeca94f2ced511b6f40b688f88cda533d51f7d1ef2bc9499d82ca69867ad04d6",
+    "rt/cgen/cowgol.coh": "b0eb53c0129a8b212ee0314c0fb098e8f80f29120ad3661257d00570c40c9425",
+    "rt/common.coh": "a4ae20c8872543dd99c8136e3547d10ad021059bb21805bbfd6e785e995f2d4a",
+    "rt/common-file.coh": "10f38cc9a1204a06eecf043e364dffe444dc0088585cb140bb20a4947a03816d",
+    "scripts/provider_identity.py": "5f85cbb98c248788697cfc9ad2fb70137641ca4be67e2f4f5765de459d45420d",
+    "COPYING": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+  },
+  "originalSourcesCopiedUnchanged": true,
+  "sourceBytesStillMatchAfterReproduction": {
+    "rt/cgen/file.coh": true,
+    "rt/fileio.coh": true,
+    "rt/cgen/cowgol.h": true,
+    "scripts/compile.py": true,
+    "scripts/host-cc.py": true,
+    "bootstrap/cowfe-cgen.bootstrap.c": true,
+    "bootstrap/cowbe-cgen.bootstrap.c": true,
+    "bootstrap/cowlink-cgen.bootstrap.c": true,
+    "bootstrap/cowwrap.bootstrap.c": true,
+    "tests/em/fixtures/file-short-write.cow": true,
+    "tests/em/fixtures/file-recovery.cow": true,
+    "rt/cgen/cowgol.coh": true,
+    "rt/common.coh": true,
+    "rt/common-file.coh": true,
+    "scripts/provider_identity.py": true,
+    "COPYING": true
+  }
+}

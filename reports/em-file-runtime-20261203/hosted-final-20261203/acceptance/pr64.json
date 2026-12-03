@@ -1,0 +1,66 @@
+{
+  "head": "b356c8738c4668f3df19d8996ea6aa765d4b7bd7",
+  "checkout": "1da2159ba24cea42649284a2db9ecbc35b62f3f8",
+  "tree": "2af171f4ee730ae949205613327b2cc37b5acb2b",
+  "actualPassedJobs": 3,
+  "scope": "All three routine job logs check out the exact synthetic tree. No integration into the temporary base is authorized by this report.",
+  "jobs": [
+    {
+      "job": 144226329865,
+      "name": "cgen-host",
+      "run": 47098665762,
+      "source": [
+        "2026-12-03T11:55:03.7750161Z HEAD is now at 1da2159 Merge b356c8738c4668f3df19d8996ea6aa765d4b7bd7 into f27bff83d0aa391d3a6f68c8a2f89e14b2e90153"
+      ],
+      "results": [
+        "2026-12-03T11:55:37.0966607Z Ran 13 tests in 0.761s",
+        "2026-12-03T11:55:37.1445732Z Ran 3 tests in 0.007s",
+        "2026-12-03T11:55:37.2297225Z Ran 8 tests in 0.019s",
+        "2026-12-03T11:55:37.2950467Z Ran 5 tests in 0.010s",
+        "2026-12-03T11:55:37.9906058Z Ran 2 tests in 0.654s",
+        "2026-12-03T11:55:48.5763523Z Ran 11 tests in 10.537s",
+        "2026-12-03T11:55:48.8129924Z Ran 12 tests in 0.195s",
+        "2026-12-03T11:55:52.0257866Z Ran 9 tests in 3.165s"
+      ],
+      "exactExpectedCheckoutPresent": true
+    },
+    {
+      "job": 144226328333,
+      "name": "build-linux",
+      "run": 47098665522,
+      "source": [
+        "2026-12-03T12:02:49.9313527Z HEAD is now at 1da2159 Merge b356c8738c4668f3df19d8996ea6aa765d4b7bd7 into f27bff83d0aa391d3a6f68c8a2f89e14b2e90153"
+      ],
+      "results": [
+        "2026-12-03T12:09:33.6315416Z Ran 6 tests in 0.518s",
+        "2026-12-03T12:09:37.9840122Z Ran 33 tests in 4.277s",
+        "2026-12-03T12:09:39.1856605Z Ran 33 tests in 1.144s",
+        "2026-12-03T12:09:41.2492434Z Ran 57 tests in 1.991s",
+        "2026-12-03T12:09:42.7529249Z Ran 57 tests in 1.446s",
+        "2026-12-03T12:09:53.6528122Z Ran 26 tests in 0.249s",
+        "2026-12-03T12:09:54.0800957Z Ran 2 tests in 0.381s",
+        "2026-12-03T12:10:01.8025157Z Ran 4 tests in 7.630s"
+      ],
+      "exactExpectedCheckoutPresent": true
+    },
+    {
+      "job": 144226048284,
+      "name": "linux-native",
+      "run": 47098588112,
+      "source": [
+        "2026-12-03T11:52:23.8999970Z HEAD is now at 1da2159 Merge b356c8738c4668f3df19d8996ea6aa765d4b7bd7 into f27bff83d0aa391d3a6f68c8a2f89e14b2e90153"
+      ],
+      "results": [
+        "2026-12-03T11:52:56.7586156Z Ran 10 tests in 4.207s",
+        "2026-12-03T11:52:57.1031957Z Ran 5 tests in 0.274s",
+        "2026-12-03T11:52:59.0640904Z Ran 25 tests in 1.718s",
+        "2026-12-03T12:06:21.9178140Z Ran 5 tests in 802.777s",
+        "2026-12-03T12:07:08.9749563Z Ran 25 tests in 46.976s",
+        "2026-12-03T12:07:22.4250070Z Ran 6 tests in 13.397s",
+        "2026-12-03T12:07:23.0303995Z Ran 6 tests in 0.554s",
+        "2026-12-03T12:07:31.9060798Z Ran 9 tests in 8.811s"
+      ],
+      "exactExpectedCheckoutPresent": true
+    }
+  ]
+}

@@ -32,7 +32,7 @@ For the complete manuals, start with the [documentation index](doc/README.md).
 | Build board firmware | [Target catalog](doc/brickwright-targets.json) and [artifact guide](doc/brickwright-builds.md) | Target-specific images and metadata; external compiler/SDK prerequisites vary. |
 | Run a compiled application in Node or a browser | [WASM applications](#webassembly-applications) | A standalone WASM command module, reusable host and owned worker lifecycle. |
 | Run the compiler in a browser | [WASM compiler](#run-the-cowgol-compiler-in-webassembly) | Generated C; the separate [CP/M route](#compile-native-cpm-programs-entirely-in-a-browser) produces complete COM images. |
-| Emit or execute ACK EM | [EM44 backend guide](doc/ack-em-backend.md) | Readable EM, an image for ACK's full interpreter, or Linux i386 output through the selected ACK toolchain. |
+| Emit or execute ACK EM | [EM44](doc/ack-em-backend.md) and [EM22](doc/ack-em22-backend.md) backend guides | Readable EM, full-interpreter images, Linux i386, 8080 CP/M or 8086 pc86 boot images through the selected ACK toolchain. Each model and destination has its own runtime and qualification boundary. |
 
 The catalog's 23 paths describe different stages and runtime contracts. A
 browser-hosted compiler that returns C still needs a final C compiler/linker;
@@ -44,8 +44,11 @@ Current work and planned capabilities live in [PLAN](PLAN.md) and the
 ## Quick start
 
 The normal native route uses Python 3, Clang, LLD, LLVM compiler-rt and musl
-on Linux x86_64/aarch64. The executed local qualification is Linux x86_64;
-other hosts retain explicit compiler selections. On Debian/Ubuntu:
+on Linux x86_64/aarch64. Linux x86_64 has execution evidence; the maintained
+workflow now configures the same native gate on Linux AArch64 and records its
+actual host/provider identity. Consult the current [host qualification](doc/native-host-build.md#native-linux-architecture-gates)
+before treating a configured gate as a pass. Other hosts retain explicit
+compiler selections. On Debian/Ubuntu:
 
 ```sh
 sudo apt-get install git python3 clang lld libclang-rt-dev musl-dev
@@ -126,7 +129,7 @@ compiler host and application target may differ.
 | Platform | Current route and delivery boundary |
 | --- | --- |
 | Linux x86-64 | Normal native compiler/application builds use Clang, LLD, static musl and compiler-rt, with execution evidence. |
-| Linux AArch64 | Implemented normal host profile; a dedicated native build/run/package cohort remains to be qualified. |
+| Linux AArch64 | Implemented normal host profile and dedicated native CI build/run gate; current-source execution and extracted/relocated package qualification remain required. |
 | macOS Intel x64 | Explicit system-compiler Cgen route with native compiler/bootstrap and application-test evidence. |
 | macOS ARM64 / Apple Silicon | Planned qualification of the same Cgen route with native Apple Clang and its SDK/runtime. |
 | Windows x64 | Existing Node/Wasm packages run on the Windows test host; a native compiler/application `.exe` route and distribution need separate work. |

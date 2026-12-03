@@ -12,9 +12,28 @@ static musl. LLVM `ar`, Lua and the repository's original Newgen lexer,
 preprocessor and small build helpers complete the native build route.
 Normal artifact metadata reads use pinned Dulwich under its Apache-2.0 option.
 
-The implementation supports Linux x86_64/aarch64. Local execution evidence is
-Linux x86_64; an architecture declaration is not an executed qualification.
-Other hosts keep explicit compiler overrides. No target ID is removed.
+The implementation supports Linux x86_64/aarch64. The normal native workflow
+now configures separate x86_64 and AArch64 build/run cohorts; the AArch64 gate
+must actually pass before it establishes host qualification. Existing local
+execution evidence is Linux x86_64. Other hosts keep explicit compiler
+overrides. No target ID is removed.
+
+### Buffered output failures
+
+The Cgen file runtime checks the full `pwrite` result and reports a retained
+buffered-write failure from `FCBClose`, even when closing the descriptor
+succeeds. The descriptor is still closed, and a real host close errno takes
+priority. The shared buffer remains marked failed; opening a fresh FCB provides
+recovery. Bytes already written to the filesystem are not rolled back.
+
+All four checked-in compiler bootstraps include this runtime repair. The
+[source-bound continuation](../reports/cgen-close-repair-20261203/README.md)
+records actual three-byte truncated outputs rejected by the frontend, backend,
+linker and wrapper, independent service faults, recovery and fixed-point
+regeneration. Run the required POSIX regression with
+`python3 tests/test_cgen_file_runtime.py -v`; it uses the normal host provider
+unless `HOSTCC` explicitly selects a reference compiler. This direct-stage
+contract is separate from the drivers' existing staged publication guarantees.
 
 ## Desktop host and application matrix
 
@@ -28,7 +47,7 @@ SC/EM/W64 IDs. No published native desktop release matrix is claimed here.
 | Host | Native Cowgol tools and Cgen applications | Cowgol EM execution on this host | Portable Wasm evidence | Delivery work |
 | --- | --- | --- | --- | --- |
 | Linux x86-64 | Normal Clang/LLD/static-musl route is implemented and executed in CI. | EM44 full interpreter and Linux i386 under QEMU are exercised; the i386 program is a 32-bit target output. | Node and desktop-browser page/worker cohorts exist. | Package the qualified tools, runtime and runner; extract, relocate and compile/run a sample from the released bytes. |
-| Linux AArch64 | `host-cc.py` declares the architecture; the current normal workflow runs on x86-64. | No dedicated Cowgol EM host cohort recorded here. | A passing x86-64 package does not qualify this host. | Add an actual native build/run/package cohort before announcing AArch64 binaries. |
+| Linux AArch64 | `host-cc.py` declares the architecture; `linux-native-arm64` now configures the same normal-provider build/run gate on `ubuntu-24.04-arm`. Its current-source execution result remains required. | No dedicated Cowgol EM host cohort recorded here. | A passing x86-64 package does not qualify this host. | Complete the native gate, then qualify an extracted/relocated package before announcing AArch64 binaries. |
 | macOS Intel x64 | Explicit `CC=cc`/`HOSTCC=cc` compatibility builds run compiler/bootstrap and generated native C tests. | No dedicated Cowgol EM host cohort recorded here. | Node on `macos-15-intel` is exercised. | Preserve existing execution; qualify extracted/relocated SDK and application distributions with the selected SDK/runtime. |
 | macOS ARM64 / Apple Silicon | Cgen reuse with native Apple Clang is the planned first route; Intel evidence does not qualify it. | Planned host qualification. | No Apple Silicon/Safari device qualification inferred from Linux WebKit or Intel Node. | Add real ARM64 compile/run, Mach-O/runtime and package gates. |
 | Windows x64 | A native Cgen provider/runtime/PE route needs separate implementation and qualification. | Planned host qualification; portable interpreter work has its own ABI/services. | Node on `windows-latest` is exercised for existing Wasm packages. | Qualify native tools and output, paths/binary I/O/process cleanup, then extraction/installation and sample execution. |
@@ -41,6 +60,26 @@ Source contracts: [host compiler](../scripts/host-cc.py),
 [application host](../.github/workflows/wasm-application-host.yml). The
 [EM44 guide](ack-em-backend.md) defines its actual model and native output.
 Exact receipts remain authoritative for the source and host they exercised.
+
+### Native Linux architecture gates
+
+The normal workflow retains the `linux-native` x86_64 check and adds
+`linux-native-arm64` on the native `ubuntu-24.04-arm` runner. Both execute
+the same provider/generator controls, isolated production build, host fixtures,
+application/artifact tests, bootstrap publication and Cgen file-error tests.
+The configured architecture must match the observed Linux machine, Actions
+runner architecture and selected Clang/LLD/static-musl provider. A wrong host
+fails before qualification; configuring the runner alone supplies no pass.
+
+Artifacts are named `direct-native-linux-x86_64-evidence` and
+`direct-native-linux-aarch64-evidence`. They retain `native-host.json` with
+the source commit, actual host and content-bound provider/runtime description,
+and the integration receipt repeats host/provider identities alongside the
+copied-source inventories, command logs and per-cohort toolchain records.
+Each architecture needs its own successful source-bound result. These are
+build/run receipts; desktop SDK extraction, relocation and release publication
+remain separate delivery gates. Apple Silicon remains a separate planned
+native Cgen cohort.
 
 ### Desktop delivery sequence and acceptance
 

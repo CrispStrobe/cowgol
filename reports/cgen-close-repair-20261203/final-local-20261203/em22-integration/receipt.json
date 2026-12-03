@@ -1,0 +1,1044 @@
+{
+  "schemaVersion": 1,
+  "repository": "CrispStrobe/cowgol",
+  "pullRequest": 66,
+  "pr": {
+    "url": "https://github.com/CrispStrobe/cowgol/pull/66",
+    "number": 66,
+    "state": "closed",
+    "merged": true,
+    "mergeable": false,
+    "draft": false,
+    "title": "Add an ACK EM22 backend for the EM interpreter and 8080 CP/M",
+    "base": "main",
+    "base_sha": "9adbc890fddaafd7df02c9853de48aa5bb22fbb1",
+    "head": "work/em22-backend-20261203",
+    "head_sha": "9ca5c2e8e08ca03a70cdb7033c6dddc6a9fe069c",
+    "head_repo_id": 1475321133,
+    "head_repo_full_name": "CrispStrobe/cowgol",
+    "merge_commit_sha": "4737f60d9bdb94f4f327dc59a61d391e324a98e4",
+    "user": {
+      "login": "CrispStrobe",
+      "name": "CrispStrobe",
+      "email": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/154636388?v=4",
+      "id": 154636388
+    },
+    "requested_reviewers": null,
+    "requested_team_reviewers": null,
+    "diff": null,
+    "comments": null,
+    "created_at": "2026-12-03T12:17:15Z",
+    "updated_at": "2026-12-03T13:40:12Z",
+    "closed_at": "2026-12-03T13:40:12Z",
+    "merged_at": "2026-12-03T13:40:12Z",
+    "commits": 2,
+    "changed_files": 24,
+    "additions": 1510,
+    "deletions": 91,
+    "display_url": "https://github.com/CrispStrobe/cowgol/pull/66",
+    "display_title": "Add an ACK EM22 backend for the EM interpreter and 8080 CP/M"
+  },
+  "jobs": [
+    {
+      "job_id": 144266699510,
+      "name": "linux-arm",
+      "run_id": 47110222003,
+      "status": "completed",
+      "conclusion": "success",
+      "log_characters": 61378,
+      "checkouts": [
+        "7b91935dfe63491a93c4671bf15bd7decb9621bf"
+      ],
+      "excerpts": [
+        "2026-12-03T12:57:46.3247203Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +7b91935dfe63491a93c4671bf15bd7decb9621bf:refs/remotes/pull/66/merge",
+        "2026-12-03T12:57:55.1177173Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/66/merge",
+        "2026-12-03T12:57:55.5438322Z Note: switching to 'refs/remotes/pull/66/merge'.",
+        "2026-12-03T12:57:55.5443605Z HEAD is now at 7b91935 Merge 9ca5c2e8e08ca03a70cdb7033c6dddc6a9fe069c into a0092d40c57f3fdef2f40e3147d309269b9e9418",
+        "2026-12-03T12:57:55.5524965Z [command]/usr/bin/git log -1 --format=%H",
+        "2026-12-03T12:57:55.5552377Z 7b91935dfe63491a93c4671bf15bd7decb9621bf"
+      ],
+      "savedLog": {
+        "path": "logs/job-144266699510.log",
+        "bytes": 61460,
+        "sha256": "3ca525c4ea349df3088df2a0dfebf78d3fe4ad540b26403c3f7f24a731e9efa4"
+      }
+    },
+    {
+      "job_id": 144266698673,
+      "name": "Native opcode and failure oracles / ubuntu-24.04",
+      "run_id": 47110221822,
+      "status": "completed",
+      "conclusion": "success",
+      "log_characters": 39539,
+      "checkouts": [
+        "7b91935dfe63491a93c4671bf15bd7decb9621bf"
+      ],
+      "excerpts": [
+        "2026-12-03T13:15:07.1904372Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +7b91935dfe63491a93c4671bf15bd7decb9621bf:refs/remotes/pull/66/merge",
+        "2026-12-03T13:15:11.3255717Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/66/merge",
+        "2026-12-03T13:15:11.7565247Z Note: switching to 'refs/remotes/pull/66/merge'.",
+        "2026-12-03T13:15:11.7570535Z HEAD is now at 7b91935 Merge 9ca5c2e8e08ca03a70cdb7033c6dddc6a9fe069c into a0092d40c57f3fdef2f40e3147d309269b9e9418",
+        "2026-12-03T13:15:11.7640691Z [command]/usr/bin/git log -1 --format=%H",
+        "2026-12-03T13:15:11.7662622Z 7b91935dfe63491a93c4671bf15bd7decb9621bf"
+      ],
+      "savedLog": {
+        "path": "logs/job-144266698673.log",
+        "bytes": 39693,
+        "sha256": "3ad3845c55f4b37d9ba300c74c1c17868ba07e07175695100390282c517c9a9b"
+      }
+    },
+    {
+      "job_id": 144266699597,
+      "name": "Native opcode and failure oracles / macos-15-intel",
+      "run_id": 47110221822,
+      "status": "completed",
+      "conclusion": "success",
+      "log_characters": 44347,
+      "checkouts": [
+        "7b91935dfe63491a93c4671bf15bd7decb9621bf"
+      ],
+      "excerpts": [
+        "2026-12-03T13:17:54.8469690Z [command]/usr/local/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +7b91935dfe63491a93c4671bf15bd7decb9621bf:refs/remotes/pull/66/merge",
+        "2026-12-03T13:18:00.0455450Z [command]/usr/local/bin/git checkout --progress --force refs/remotes/pull/66/merge",
+        "2026-12-03T13:18:03.9426590Z HEAD is now at 7b91935 Merge 9ca5c2e8e08ca03a70cdb7033c6dddc6a9fe069c into a0092d40c57f3fdef2f40e3147d309269b9e9418",
+        "2026-12-03T13:18:03.9459640Z [command]/usr/local/bin/git log -1 --format=%H",
+        "2026-12-03T13:18:03.9462750Z 7b91935dfe63491a93c4671bf15bd7decb9621bf"
+      ],
+      "savedLog": {
+        "path": "logs/job-144266699597.log",
+        "bytes": 44429,
+        "sha256": "47695a793bab19645eb00e524e014cb2cc38a10ed0d7f42f30582182a38ab8ac"
+      }
+    },
+    {
+      "job_id": 144266872651,
+      "name": "selected-targets",
+      "run_id": 47110221635,
+      "status": "completed",
+      "conclusion": "success",
+      "log_characters": 38071,
+      "checkouts": [
+        "7b91935dfe63491a93c4671bf15bd7decb9621bf"
+      ],
+      "excerpts": [
+        "2026-12-03T13:06:50.0755658Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +7b91935dfe63491a93c4671bf15bd7decb9621bf:refs/remotes/pull/66/merge",
+        "2026-12-03T13:06:52.5791077Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/66/merge",
+        "2026-12-03T13:06:53.0082722Z Note: switching to 'refs/remotes/pull/66/merge'.",
+        "2026-12-03T13:06:53.0087410Z HEAD is now at 7b91935 Merge 9ca5c2e8e08ca03a70cdb7033c6dddc6a9fe069c into a0092d40c57f3fdef2f40e3147d309269b9e9418",
+        "2026-12-03T13:06:53.0165756Z [command]/usr/bin/git log -1 --format=%H",
+        "2026-12-03T13:06:53.0186689Z 7b91935dfe63491a93c4671bf15bd7decb9621bf"
+      ],
+      "savedLog": {
+        "path": "logs/job-144266872651.log",
+        "bytes": 38225,
+        "sha256": "73c001778d1832b4013b43cdaa79ebc092c7793c20449e0430b57c56f3a3625b"
+      }
+    },
+    {
+      "job_id": 144266872944,
+      "name": "isolated-core",
+      "run_id": 47110221635,
+      "status": "completed",
+      "conclusion": "success",
+      "log_characters": 41099,
+      "checkouts": [
+        "7b91935dfe63491a93c4671bf15bd7decb9621bf"
+      ],
+      "excerpts": [
+        "2026-12-03T13:17:16.9341809Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +7b91935dfe63491a93c4671bf15bd7decb9621bf:refs/remotes/pull/66/merge",
+        "2026-12-03T13:17:21.0310318Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/66/merge",
+        "2026-12-03T13:17:21.4764877Z Note: switching to 'refs/remotes/pull/66/merge'.",
+        "2026-12-03T13:17:21.4770854Z HEAD is now at 7b91935 Merge 9ca5c2e8e08ca03a70cdb7033c6dddc6a9fe069c into a0092d40c57f3fdef2f40e3147d309269b9e9418",
+        "2026-12-03T13:17:21.5926276Z [command]/usr/bin/git log -1 --format=%H",
+        "2026-12-03T13:17:21.5959573Z 7b91935dfe63491a93c4671bf15bd7decb9621bf"
+      ],
+      "savedLog": {
+        "path": "logs/job-144266872944.log",
+        "bytes": 41255,
+        "sha256": "ff3a2e591f5d48ca434d765c58562f4fa61d48579de1458ff8c6f36019300fd4"
+      }
+    },
+    {
+      "job_id": 144266697421,
+      "name": "build-linux",
+      "run_id": 47110221563,
+      "status": "completed",
+      "conclusion": "success",
+      "log_characters": 1099442,
+      "checkouts": [
+        "7b91935dfe63491a93c4671bf15bd7decb9621bf"
+      ],
+      "excerpts": [
+        "2026-12-03T13:02:14.7649473Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +7b91935dfe63491a93c4671bf15bd7decb9621bf:refs/remotes/pull/66/merge",
+        "2026-12-03T13:02:17.9094535Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/66/merge",
+        "2026-12-03T13:02:18.4205982Z Note: switching to 'refs/remotes/pull/66/merge'.",
+        "2026-12-03T13:02:18.4213518Z HEAD is now at 7b91935 Merge 9ca5c2e8e08ca03a70cdb7033c6dddc6a9fe069c into a0092d40c57f3fdef2f40e3147d309269b9e9418",
+        "2026-12-03T13:02:18.4317378Z [command]/usr/bin/git log -1 --format=%H",
+        "2026-12-03T13:02:18.4356779Z 7b91935dfe63491a93c4671bf15bd7decb9621bf"
+      ],
+      "savedLog": {
+        "path": "logs/job-144266697421.log",
+        "bytes": 1099644,
+        "sha256": "6ec806fb39874fd145ff601619a8d6d13b1e18ef06f2595b564409a6d760685c"
+      }
+    },
+    {
+      "job_id": 144266878599,
+      "name": "linux-native",
+      "run_id": 47110221940,
+      "status": "completed",
+      "conclusion": "success",
+      "log_characters": 64123,
+      "checkouts": [
+        "7b91935dfe63491a93c4671bf15bd7decb9621bf"
+      ],
+      "excerpts": [
+        "2026-12-03T12:57:23.7201445Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +7b91935dfe63491a93c4671bf15bd7decb9621bf:refs/remotes/pull/66/merge",
+        "2026-12-03T12:57:28.4934074Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/66/merge",
+        "2026-12-03T12:57:28.9364430Z Note: switching to 'refs/remotes/pull/66/merge'.",
+        "2026-12-03T12:57:28.9370368Z HEAD is now at 7b91935 Merge 9ca5c2e8e08ca03a70cdb7033c6dddc6a9fe069c into a0092d40c57f3fdef2f40e3147d309269b9e9418",
+        "2026-12-03T12:57:28.9469962Z [command]/usr/bin/git log -1 --format=%H",
+        "2026-12-03T12:57:28.9501868Z 7b91935dfe63491a93c4671bf15bd7decb9621bf"
+      ],
+      "savedLog": {
+        "path": "logs/job-144266878599.log",
+        "bytes": 64205,
+        "sha256": "1b6b5a3ec8faeed25cace75ee19783f9e96a0e72aa2e2bc2c3cbb67b7798df78"
+      }
+    },
+    {
+      "job_id": 144266699042,
+      "name": "linux-i386",
+      "run_id": 47110221966,
+      "status": "completed",
+      "conclusion": "success",
+      "log_characters": 60684,
+      "checkouts": [
+        "7b91935dfe63491a93c4671bf15bd7decb9621bf"
+      ],
+      "excerpts": [
+        "2026-12-03T13:11:35.8384659Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +7b91935dfe63491a93c4671bf15bd7decb9621bf:refs/remotes/pull/66/merge",
+        "2026-12-03T13:11:38.2462098Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/66/merge",
+        "2026-12-03T13:11:38.6773278Z Note: switching to 'refs/remotes/pull/66/merge'.",
+        "2026-12-03T13:11:38.6779333Z HEAD is now at 7b91935 Merge 9ca5c2e8e08ca03a70cdb7033c6dddc6a9fe069c into a0092d40c57f3fdef2f40e3147d309269b9e9418",
+        "2026-12-03T13:11:38.6848363Z [command]/usr/bin/git log -1 --format=%H",
+        "2026-12-03T13:11:38.6868876Z 7b91935dfe63491a93c4671bf15bd7decb9621bf"
+      ],
+      "savedLog": {
+        "path": "logs/job-144266699042.log",
+        "bytes": 60766,
+        "sha256": "4de7a21070da36b305b6e89702559e93a66a176fea137d20fb6a93ba44f4d5ce"
+      }
+    },
+    {
+      "job_id": 144266698557,
+      "name": "cgen-host",
+      "run_id": 47110221858,
+      "status": "completed",
+      "conclusion": "success",
+      "log_characters": 34724,
+      "checkouts": [
+        "7b91935dfe63491a93c4671bf15bd7decb9621bf"
+      ],
+      "excerpts": [
+        "2026-12-03T13:05:59.7494524Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +7b91935dfe63491a93c4671bf15bd7decb9621bf:refs/remotes/pull/66/merge",
+        "2026-12-03T13:06:04.1456112Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/66/merge",
+        "2026-12-03T13:06:04.5664410Z Note: switching to 'refs/remotes/pull/66/merge'.",
+        "2026-12-03T13:06:04.5669806Z HEAD is now at 7b91935 Merge 9ca5c2e8e08ca03a70cdb7033c6dddc6a9fe069c into a0092d40c57f3fdef2f40e3147d309269b9e9418",
+        "2026-12-03T13:06:04.5760240Z [command]/usr/bin/git log -1 --format=%H",
+        "2026-12-03T13:06:04.5791139Z 7b91935dfe63491a93c4671bf15bd7decb9621bf"
+      ],
+      "savedLog": {
+        "path": "logs/job-144266698557.log",
+        "bytes": 34878,
+        "sha256": "7b57ca728d3130d9b4d8936b53bd3b120fee93d728b9740d670e072ff53ac13a"
+      }
+    },
+    {
+      "job_id": 144266814819,
+      "name": "em44",
+      "run_id": 47110221790,
+      "status": "completed",
+      "conclusion": "success",
+      "log_characters": 2635665,
+      "checkouts": [
+        "7b91935dfe63491a93c4671bf15bd7decb9621bf"
+      ],
+      "excerpts": [
+        "2026-12-03T13:32:50.3515365Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +7b91935dfe63491a93c4671bf15bd7decb9621bf:refs/remotes/pull/66/merge",
+        "2026-12-03T13:32:54.3150269Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/66/merge",
+        "2026-12-03T13:32:54.7478195Z Note: switching to 'refs/remotes/pull/66/merge'.",
+        "2026-12-03T13:32:54.7482975Z HEAD is now at 7b91935 Merge 9ca5c2e8e08ca03a70cdb7033c6dddc6a9fe069c into a0092d40c57f3fdef2f40e3147d309269b9e9418",
+        "2026-12-03T13:32:54.7568580Z [command]/usr/bin/git log -1 --format=%H",
+        "2026-12-03T13:32:54.7588874Z 7b91935dfe63491a93c4671bf15bd7decb9621bf"
+      ],
+      "savedLog": {
+        "path": "logs/job-144266814819.log",
+        "bytes": 2645429,
+        "sha256": "504d969b219ff8aa6817520a736df50d10eda1da59efb53cc00ac20a73472787"
+      }
+    },
+    {
+      "job_id": 144266697879,
+      "name": "Two original-source builds / macos-15-intel",
+      "run_id": 47110221604,
+      "status": "completed",
+      "conclusion": "success",
+      "log_characters": 134356,
+      "checkouts": [
+        "7b91935dfe63491a93c4671bf15bd7decb9621bf"
+      ],
+      "excerpts": [
+        "2026-12-03T12:57:46.9999180Z [command]/usr/local/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +7b91935dfe63491a93c4671bf15bd7decb9621bf:refs/remotes/pull/66/merge",
+        "2026-12-03T12:57:53.7277900Z [command]/usr/local/bin/git checkout --progress --force refs/remotes/pull/66/merge",
+        "2026-12-03T12:57:55.8355560Z HEAD is now at 7b91935 Merge 9ca5c2e8e08ca03a70cdb7033c6dddc6a9fe069c into a0092d40c57f3fdef2f40e3147d309269b9e9418",
+        "2026-12-03T12:57:55.8546630Z [command]/usr/local/bin/git log -1 --format=%H",
+        "2026-12-03T12:57:55.8669020Z 7b91935dfe63491a93c4671bf15bd7decb9621bf",
+        "2026-12-03T12:58:03.1720610Z HEAD is now at 0b3bcbc 3.1.64 (#1426)",
+        "2026-12-03T12:58:03.1865700Z [command]/usr/local/bin/git log -1 --format=%H",
+        "2026-12-03T12:58:03.1963320Z 0b3bcbc3b005cbb811d48e497eabcc6846d43001"
+      ],
+      "savedLog": {
+        "path": "logs/job-144266697879.log",
+        "bytes": 134508,
+        "sha256": "da6d609567ba367c005fafd579d7b36ca1e65a37aab74b560c4e87315b7392c6"
+      }
+    },
+    {
+      "job_id": 144266698698,
+      "name": "Two original-source builds / ubuntu-24.04",
+      "run_id": 47110221604,
+      "status": "completed",
+      "conclusion": "success",
+      "log_characters": 120027,
+      "checkouts": [
+        "7b91935dfe63491a93c4671bf15bd7decb9621bf"
+      ],
+      "excerpts": [
+        "2026-12-03T13:07:59.5864294Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +7b91935dfe63491a93c4671bf15bd7decb9621bf:refs/remotes/pull/66/merge",
+        "2026-12-03T13:08:02.6505434Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/66/merge",
+        "2026-12-03T13:08:03.0795548Z Note: switching to 'refs/remotes/pull/66/merge'.",
+        "2026-12-03T13:08:03.0800627Z HEAD is now at 7b91935 Merge 9ca5c2e8e08ca03a70cdb7033c6dddc6a9fe069c into a0092d40c57f3fdef2f40e3147d309269b9e9418",
+        "2026-12-03T13:08:03.0867161Z [command]/usr/bin/git log -1 --format=%H",
+        "2026-12-03T13:08:03.0888647Z 7b91935dfe63491a93c4671bf15bd7decb9621bf",
+        "2026-12-03T13:08:08.6030392Z HEAD is now at 0b3bcbc 3.1.64 (#1426)",
+        "2026-12-03T13:08:08.6056858Z [command]/usr/bin/git log -1 --format=%H",
+        "2026-12-03T13:08:08.6074368Z 0b3bcbc3b005cbb811d48e497eabcc6846d43001"
+      ],
+      "savedLog": {
+        "path": "logs/job-144266698698.log",
+        "bytes": 120186,
+        "sha256": "a98046770f2ce04712f14b43dc3565086f166d6d976e635f17e024b482047cd7"
+      }
+    },
+    {
+      "job_id": 144276043210,
+      "name": "Compare original-source Linux and macOS packages",
+      "run_id": 47110221604,
+      "status": "completed",
+      "conclusion": "success",
+      "log_characters": 40871,
+      "checkouts": [
+        "7b91935dfe63491a93c4671bf15bd7decb9621bf"
+      ],
+      "excerpts": [
+        "2026-12-03T13:35:08.3689671Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +7b91935dfe63491a93c4671bf15bd7decb9621bf:refs/remotes/pull/66/merge",
+        "2026-12-03T13:35:12.5794139Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/66/merge",
+        "2026-12-03T13:35:12.9959375Z Note: switching to 'refs/remotes/pull/66/merge'.",
+        "2026-12-03T13:35:12.9967505Z HEAD is now at 7b91935 Merge 9ca5c2e8e08ca03a70cdb7033c6dddc6a9fe069c into a0092d40c57f3fdef2f40e3147d309269b9e9418",
+        "2026-12-03T13:35:13.0045685Z [command]/usr/bin/git log -1 --format=%H",
+        "2026-12-03T13:35:13.0075148Z 7b91935dfe63491a93c4671bf15bd7decb9621bf"
+      ],
+      "savedLog": {
+        "path": "logs/job-144276043210.log",
+        "bytes": 41027,
+        "sha256": "37017c5275f130849f4d5b8359650f02d8cd0f9b9a944115692d1d2a8564c9e6"
+      }
+    },
+    {
+      "job_id": 144266717093,
+      "name": "Fresh compiler build and native COM comparison",
+      "run_id": 47110222067,
+      "status": "completed",
+      "conclusion": "success",
+      "log_characters": 138908,
+      "checkouts": [
+        "7b91935dfe63491a93c4671bf15bd7decb9621bf"
+      ],
+      "excerpts": [
+        "2026-12-03T13:12:05.5193589Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +7b91935dfe63491a93c4671bf15bd7decb9621bf:refs/remotes/pull/66/merge",
+        "2026-12-03T13:12:07.9209468Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/66/merge",
+        "2026-12-03T13:12:08.3505715Z Note: switching to 'refs/remotes/pull/66/merge'.",
+        "2026-12-03T13:12:08.3511610Z HEAD is now at 7b91935 Merge 9ca5c2e8e08ca03a70cdb7033c6dddc6a9fe069c into a0092d40c57f3fdef2f40e3147d309269b9e9418",
+        "2026-12-03T13:12:08.3583581Z [command]/usr/bin/git log -1 --format=%H",
+        "2026-12-03T13:12:08.3603274Z 7b91935dfe63491a93c4671bf15bd7decb9621bf",
+        "2026-12-03T13:12:15.0759210Z HEAD is now at 7ae919f Merge pull request #817 from CrispStrobe/fix/part-bound-controller-video-signal",
+        "2026-12-03T13:12:15.0828945Z [command]/usr/bin/git log -1 --format=%H",
+        "2026-12-03T13:12:15.0852746Z 7ae919fdd9c88901617d0379bb537152154868de",
+        "2026-12-03T13:12:15.4557322Z HEAD is now at 0b3bcbc 3.1.64 (#1426)",
+        "2026-12-03T13:12:15.4585695Z [command]/usr/bin/git log -1 --format=%H",
+        "2026-12-03T13:12:15.4606456Z 0b3bcbc3b005cbb811d48e497eabcc6846d43001"
+      ],
+      "savedLog": {
+        "path": "logs/job-144266717093.log",
+        "bytes": 139062,
+        "sha256": "b47f7e993a251fc6ad4ab2a370e12c959bffa82ad426efa5ae899e80cbf3da25"
+      }
+    },
+    {
+      "job_id": 144278947621,
+      "name": "Node 22 / macos-15-intel",
+      "run_id": 47110222067,
+      "status": "completed",
+      "conclusion": "success",
+      "log_characters": 78744,
+      "checkouts": [
+        "7b91935dfe63491a93c4671bf15bd7decb9621bf"
+      ],
+      "excerpts": [
+        "2026-12-03T13:29:30.7182300Z [command]/usr/local/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +7b91935dfe63491a93c4671bf15bd7decb9621bf:refs/remotes/pull/66/merge",
+        "2026-12-03T13:29:36.2005260Z [command]/usr/local/bin/git checkout --progress --force refs/remotes/pull/66/merge",
+        "2026-12-03T13:29:39.6717360Z HEAD is now at 7b91935 Merge 9ca5c2e8e08ca03a70cdb7033c6dddc6a9fe069c into a0092d40c57f3fdef2f40e3147d309269b9e9418",
+        "2026-12-03T13:29:39.7012920Z [command]/usr/local/bin/git log -1 --format=%H",
+        "2026-12-03T13:29:39.7189330Z 7b91935dfe63491a93c4671bf15bd7decb9621bf",
+        "2026-12-03T13:30:00.9243010Z HEAD is now at 7ae919f Merge pull request #817 from CrispStrobe/fix/part-bound-controller-video-signal",
+        "2026-12-03T13:30:00.9689210Z [command]/usr/local/bin/git log -1 --format=%H",
+        "2026-12-03T13:30:00.9895120Z 7ae919fdd9c88901617d0379bb537152154868de"
+      ],
+      "savedLog": {
+        "path": "logs/job-144278947621.log",
+        "bytes": 78826,
+        "sha256": "c49b74b6b7b86ae6be3931f05b6474c0eac306452ae569504af69be530712514"
+      }
+    },
+    {
+      "job_id": 144278947626,
+      "name": "Node 22 / ubuntu-24.04",
+      "run_id": 47110222067,
+      "status": "completed",
+      "conclusion": "success",
+      "log_characters": 70692,
+      "checkouts": [
+        "7b91935dfe63491a93c4671bf15bd7decb9621bf"
+      ],
+      "excerpts": [
+        "2026-12-03T13:29:37.1625861Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +7b91935dfe63491a93c4671bf15bd7decb9621bf:refs/remotes/pull/66/merge",
+        "2026-12-03T13:29:40.0615402Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/66/merge",
+        "2026-12-03T13:29:40.5610427Z Note: switching to 'refs/remotes/pull/66/merge'.",
+        "2026-12-03T13:29:40.5617109Z HEAD is now at 7b91935 Merge 9ca5c2e8e08ca03a70cdb7033c6dddc6a9fe069c into a0092d40c57f3fdef2f40e3147d309269b9e9418",
+        "2026-12-03T13:29:40.5718513Z [command]/usr/bin/git log -1 --format=%H",
+        "2026-12-03T13:29:40.5752801Z 7b91935dfe63491a93c4671bf15bd7decb9621bf",
+        "2026-12-03T13:29:48.0074104Z HEAD is now at 7ae919f Merge pull request #817 from CrispStrobe/fix/part-bound-controller-video-signal",
+        "2026-12-03T13:29:48.0211209Z [command]/usr/bin/git log -1 --format=%H",
+        "2026-12-03T13:29:48.0245850Z 7ae919fdd9c88901617d0379bb537152154868de"
+      ],
+      "savedLog": {
+        "path": "logs/job-144278947626.log",
+        "bytes": 70846,
+        "sha256": "f998189d2499f8e918ff02037618259cc5a10bfee6dfa0811a5c16ceda42b3d7"
+      }
+    },
+    {
+      "job_id": 144278947693,
+      "name": "Browser page and worker / firefox",
+      "run_id": 47110222067,
+      "status": "completed",
+      "conclusion": "success",
+      "log_characters": 83409,
+      "checkouts": [
+        "7b91935dfe63491a93c4671bf15bd7decb9621bf"
+      ],
+      "excerpts": [
+        "2026-12-03T13:22:07.9771928Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +7b91935dfe63491a93c4671bf15bd7decb9621bf:refs/remotes/pull/66/merge",
+        "2026-12-03T13:22:11.1913042Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/66/merge",
+        "2026-12-03T13:22:11.6170577Z Note: switching to 'refs/remotes/pull/66/merge'.",
+        "2026-12-03T13:22:11.6174897Z HEAD is now at 7b91935 Merge 9ca5c2e8e08ca03a70cdb7033c6dddc6a9fe069c into a0092d40c57f3fdef2f40e3147d309269b9e9418",
+        "2026-12-03T13:22:11.6244325Z [command]/usr/bin/git log -1 --format=%H",
+        "2026-12-03T13:22:11.6264140Z 7b91935dfe63491a93c4671bf15bd7decb9621bf",
+        "2026-12-03T13:22:19.9652274Z HEAD is now at 7ae919f Merge pull request #817 from CrispStrobe/fix/part-bound-controller-video-signal",
+        "2026-12-03T13:22:19.9719068Z [command]/usr/bin/git log -1 --format=%H",
+        "2026-12-03T13:22:19.9738497Z 7ae919fdd9c88901617d0379bb537152154868de"
+      ],
+      "savedLog": {
+        "path": "logs/job-144278947693.log",
+        "bytes": 85483,
+        "sha256": "f96b550786a3d3524163263978b995395c43d99ff51d2bfe0e3fd1a8f5e07937"
+      }
+    },
+    {
+      "job_id": 144278947749,
+      "name": "Browser page and worker / webkit",
+      "run_id": 47110222067,
+      "status": "completed",
+      "conclusion": "success",
+      "log_characters": 164671,
+      "checkouts": [
+        "7b91935dfe63491a93c4671bf15bd7decb9621bf"
+      ],
+      "excerpts": [
+        "2026-12-03T13:36:45.6332742Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +7b91935dfe63491a93c4671bf15bd7decb9621bf:refs/remotes/pull/66/merge",
+        "2026-12-03T13:36:48.9936696Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/66/merge",
+        "2026-12-03T13:36:49.4100590Z Note: switching to 'refs/remotes/pull/66/merge'.",
+        "2026-12-03T13:36:49.4106247Z HEAD is now at 7b91935 Merge 9ca5c2e8e08ca03a70cdb7033c6dddc6a9fe069c into a0092d40c57f3fdef2f40e3147d309269b9e9418",
+        "2026-12-03T13:36:49.4186335Z [command]/usr/bin/git log -1 --format=%H",
+        "2026-12-03T13:36:49.4215082Z 7b91935dfe63491a93c4671bf15bd7decb9621bf",
+        "2026-12-03T13:36:56.6502909Z HEAD is now at 7ae919f Merge pull request #817 from CrispStrobe/fix/part-bound-controller-video-signal",
+        "2026-12-03T13:36:56.6618072Z [command]/usr/bin/git log -1 --format=%H",
+        "2026-12-03T13:36:56.6647329Z 7ae919fdd9c88901617d0379bb537152154868de"
+      ],
+      "savedLog": {
+        "path": "logs/job-144278947749.log",
+        "bytes": 166749,
+        "sha256": "85897f4c577694e03b4e0950024ad45e72ffdabaaef4e073ec7c932e9a0fe775"
+      }
+    },
+    {
+      "job_id": 144278947762,
+      "name": "Browser page and worker / chromium",
+      "run_id": 47110222067,
+      "status": "completed",
+      "conclusion": "success",
+      "log_characters": 69359,
+      "checkouts": [
+        "7b91935dfe63491a93c4671bf15bd7decb9621bf"
+      ],
+      "excerpts": [
+        "2026-12-03T13:32:12.8821639Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +7b91935dfe63491a93c4671bf15bd7decb9621bf:refs/remotes/pull/66/merge",
+        "2026-12-03T13:32:17.5976887Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/66/merge",
+        "2026-12-03T13:32:18.0289825Z Note: switching to 'refs/remotes/pull/66/merge'.",
+        "2026-12-03T13:32:18.0295780Z HEAD is now at 7b91935 Merge 9ca5c2e8e08ca03a70cdb7033c6dddc6a9fe069c into a0092d40c57f3fdef2f40e3147d309269b9e9418",
+        "2026-12-03T13:32:18.0404259Z [command]/usr/bin/git log -1 --format=%H",
+        "2026-12-03T13:32:18.0439454Z 7b91935dfe63491a93c4671bf15bd7decb9621bf",
+        "2026-12-03T13:32:26.5041923Z HEAD is now at 7ae919f Merge pull request #817 from CrispStrobe/fix/part-bound-controller-video-signal",
+        "2026-12-03T13:32:26.5164300Z [command]/usr/bin/git log -1 --format=%H",
+        "2026-12-03T13:32:26.5197405Z 7ae919fdd9c88901617d0379bb537152154868de"
+      ],
+      "savedLog": {
+        "path": "logs/job-144278947762.log",
+        "bytes": 72315,
+        "sha256": "79db0ebc67489d38ad9a349d900e88d1c1bb728ae97ddd8772ef6f39f929e9f9"
+      }
+    },
+    {
+      "job_id": 144278947805,
+      "name": "Node 22 / windows-latest",
+      "run_id": 47110222067,
+      "status": "completed",
+      "conclusion": "success",
+      "log_characters": 75947,
+      "checkouts": [
+        "7b91935dfe63491a93c4671bf15bd7decb9621bf"
+      ],
+      "excerpts": [
+        "2026-12-03T13:17:40.4854235Z [command]\"C:\\Program Files\\Git\\bin\\git.exe\" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +7b91935dfe63491a93c4671bf15bd7decb9621bf:refs/remotes/pull/66/merge\r",
+        "2026-12-03T13:17:44.3721081Z [command]\"C:\\Program Files\\Git\\bin\\git.exe\" checkout --progress --force refs/remotes/pull/66/merge\r",
+        "2026-12-03T13:17:45.5860272Z Note: switching to 'refs/remotes/pull/66/merge'.\r",
+        "2026-12-03T13:17:45.5865663Z HEAD is now at 7b91935 Merge 9ca5c2e8e08ca03a70cdb7033c6dddc6a9fe069c into a0092d40c57f3fdef2f40e3147d309269b9e9418\r",
+        "2026-12-03T13:18:03.2313420Z HEAD is now at 7ae919f Merge pull request #817 from CrispStrobe/fix/part-bound-controller-video-signal\r"
+      ],
+      "savedLog": {
+        "path": "logs/job-144278947805.log",
+        "bytes": 74914,
+        "sha256": "2044508910a17ee29dbbab52091e11c3b03c916d0e8236a665cdc794fc212d24"
+      }
+    }
+  ],
+  "skippedJobCount": 14,
+  "workflowRuns": [
+    {
+      "id": 47110221633,
+      "name": "Brickwright RP2040 SRAM",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 398,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47110221633/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47110221633/logs",
+      "workflow_id": 434008352
+    },
+    {
+      "id": 47110221928,
+      "name": "Brickwright CP-M and DOS",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 399,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47110221928/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47110221928/logs",
+      "workflow_id": 434006953
+    },
+    {
+      "id": 47110221610,
+      "name": "Brickwright RV32 console",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 422,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47110221610/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47110221610/logs",
+      "workflow_id": 433934443
+    },
+    {
+      "id": 47110221960,
+      "name": "Brickwright target artifacts",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 412,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47110221960/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47110221960/logs",
+      "workflow_id": 433934375
+    },
+    {
+      "id": 47110221912,
+      "name": "Brickwright 8051",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 390,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47110221912/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47110221912/logs",
+      "workflow_id": 434026668
+    },
+    {
+      "id": 47110222019,
+      "name": "Brickwright embedded boards",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 390,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47110222019/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47110222019/logs",
+      "workflow_id": 434026667
+    },
+    {
+      "id": 47110221797,
+      "name": "Optional native assembler oracles",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 45,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47110221797/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47110221797/logs",
+      "workflow_id": 437234991
+    },
+    {
+      "id": 47110221631,
+      "name": "Brickwright WebAssembly",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 423,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47110221631/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47110221631/logs",
+      "workflow_id": 433933453
+    },
+    {
+      "id": 47110222003,
+      "name": "Linux ARM/Thumb-2 LLVM provider",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 21,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47110222003/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47110222003/logs",
+      "workflow_id": 439221124
+    },
+    {
+      "id": 47110221822,
+      "name": "Owned native Z80 assembler",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 42,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47110221822/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47110221822/logs",
+      "workflow_id": 436808533
+    },
+    {
+      "id": 47110221635,
+      "name": "Cowgol isolated core and bootstrap",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 102,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47110221635/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47110221635/logs",
+      "workflow_id": 436185721
+    },
+    {
+      "id": 47110221563,
+      "name": "C/C++ CI",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 455,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47110221563/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47110221563/logs",
+      "workflow_id": 433514585
+    },
+    {
+      "id": 47110221940,
+      "name": "Direct native tools and static musl outputs",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 62,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47110221940/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47110221940/logs",
+      "workflow_id": 438800785
+    },
+    {
+      "id": 47110221966,
+      "name": "Linux i386 LLVM provider",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 26,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47110221966/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47110221966/logs",
+      "workflow_id": 439168260
+    },
+    {
+      "id": 47110221858,
+      "name": "Brickwright C bridge",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 455,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47110221858/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47110221858/logs",
+      "workflow_id": 433514584
+    },
+    {
+      "id": 47110221790,
+      "name": "ACK EM backends",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 15,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47110221790/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47110221790/logs",
+      "workflow_id": 439349154
+    },
+    {
+      "id": 47110221604,
+      "name": "Original-source compiler reproducibility",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 119,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47110221604/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47110221604/logs",
+      "workflow_id": 436178548
+    },
+    {
+      "id": 47110222067,
+      "name": "Cowgol CP/M WASM and bw-board",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 151,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47110222067/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47110222067/logs",
+      "workflow_id": 435894698
+    }
+  ],
+  "postMergeWorkflowObservation": [
+    {
+      "id": 47118132302,
+      "name": "Brickwright 8051",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 396,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47118132302/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47118132302/logs",
+      "workflow_id": 434026668
+    },
+    {
+      "id": 47118131416,
+      "name": "Brickwright target artifacts",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 418,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47118131416/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47118131416/logs",
+      "workflow_id": 433934375
+    },
+    {
+      "id": 47118131779,
+      "name": "Brickwright RV32 console",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 428,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47118131779/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47118131779/logs",
+      "workflow_id": 433934443
+    },
+    {
+      "id": 47118131415,
+      "name": "Owned native Z80 assembler",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 45,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47118131415/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47118131415/logs",
+      "workflow_id": 436808533
+    },
+    {
+      "id": 47118131908,
+      "name": "Cowgol isolated core and bootstrap",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 105,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47118131908/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47118131908/logs",
+      "workflow_id": 436185721
+    },
+    {
+      "id": 47118132528,
+      "name": "Original-source compiler reproducibility",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 122,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47118132528/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47118132528/logs",
+      "workflow_id": 436178548
+    },
+    {
+      "id": 47118132551,
+      "name": "ACK EM backends",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 18,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47118132551/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47118132551/logs",
+      "workflow_id": 439349154
+    },
+    {
+      "id": 47118131258,
+      "name": "Brickwright RP2040 SRAM",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 404,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47118131258/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47118131258/logs",
+      "workflow_id": 434008352
+    },
+    {
+      "id": 47118132224,
+      "name": "Brickwright CP-M and DOS",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 405,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47118132224/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47118132224/logs",
+      "workflow_id": 434006953
+    },
+    {
+      "id": 47118131476,
+      "name": "Brickwright C bridge",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 461,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47118131476/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47118131476/logs",
+      "workflow_id": 433514584
+    },
+    {
+      "id": 47118131605,
+      "name": "Direct native tools and static musl outputs",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 68,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47118131605/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47118131605/logs",
+      "workflow_id": 438800785
+    },
+    {
+      "id": 47118131876,
+      "name": "Brickwright WebAssembly",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 429,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47118131876/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47118131876/logs",
+      "workflow_id": 433933453
+    },
+    {
+      "id": 47118131976,
+      "name": "Brickwright embedded boards",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 396,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47118131976/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47118131976/logs",
+      "workflow_id": 434026667
+    },
+    {
+      "id": 47118131511,
+      "name": "Linux ARM/Thumb-2 LLVM provider",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 24,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47118131511/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47118131511/logs",
+      "workflow_id": 439221124
+    },
+    {
+      "id": 47118131744,
+      "name": "Cowgol CP/M WASM and bw-board",
+      "status": "in_progress",
+      "conclusion": null,
+      "run_number": 154,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47118131744/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47118131744/logs",
+      "workflow_id": 435894698
+    },
+    {
+      "id": 47118131638,
+      "name": "C/C++ CI",
+      "status": "in_progress",
+      "conclusion": null,
+      "run_number": 461,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47118131638/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47118131638/logs",
+      "workflow_id": 433514585
+    },
+    {
+      "id": 47118131688,
+      "name": "Linux i386 LLVM provider",
+      "status": "in_progress",
+      "conclusion": null,
+      "run_number": 29,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47118131688/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47118131688/logs",
+      "workflow_id": 439168260
+    }
+  ],
+  "emQualification": {
+    "jobId": 144266814819,
+    "runId": 47110221790,
+    "ackRevision": "13eee468bcae3f8374efb3413ed8f4cd4b340a1b",
+    "focusedMethods": 49,
+    "focusedSkips": 0,
+    "em44": {
+      "static": 7,
+      "live": 144,
+      "failed": 0
+    },
+    "em22": {
+      "static": 9,
+      "live": 144,
+      "failed": 0
+    },
+    "witnesses": [
+      "2026-12-03T13:33:36.8559385Z Cache not found for input keys: ack-em44-linux386-em22-cpm-13eee468bcae3f8374efb3413ed8f4cd4b340a1b-ubuntu-24.04",
+      "2026-12-03T13:33:36.8643876Z \u001b[36;1mgit checkout -q --detach FETCH_HEAD\u001b[0m",
+      "2026-12-03T13:33:36.8644177Z \u001b[36;1mtest \"$(git rev-parse HEAD)\" = \"$ACK_REVISION\"\u001b[0m",
+      "2026-12-03T13:35:00.0300487Z Ran 49 tests in 4.014s",
+      "2026-12-03T13:35:03.6446686Z PASS interop em44 ",
+      "2026-12-03T13:35:03.6446905Z PASS interop linux386 ",
+      "2026-12-03T13:35:03.6447149Z PASS interop linux386-O ",
+      "2026-12-03T13:35:03.6447435Z cowgol-em em44: 7 static, 144 live, 0 failed",
+      "2026-12-03T13:35:07.6916141Z PASS interop22 em22 ",
+      "2026-12-03T13:35:07.6916364Z PASS interop22 cpm ",
+      "2026-12-03T13:35:07.6916571Z PASS interop22 cpm-O ",
+      "2026-12-03T13:35:07.6916835Z cowgol-em em22: 9 static, 144 live, 0 failed"
+    ]
+  },
+  "notes": [
+    "All twenty full original job logs were fetched and checkout identities inspected.",
+    "This is a read-only follow-up audit; no implementation, test-source, remote comment, or reference changes were made.",
+    "Decoded logs are retained as UTF-8 text with a terminal newline; these are not the original compressed GitHub log archives.",
+    "Post-merge statuses are a dated observation only; queued or in-progress jobs are not passes."
+  ],
+  "observedAtUtc": "2026-12-03T13:45:36.495038+00:00",
+  "testedCommit": {
+    "sha": "7b91935dfe63491a93c4671bf15bd7decb9621bf",
+    "tree": "0b911111c052ff0768fcdefa82651339785bd928",
+    "parents": [
+      "a0092d40c57f3fdef2f40e3147d309269b9e9418",
+      "9ca5c2e8e08ca03a70cdb7033c6dddc6a9fe069c"
+    ],
+    "subject": "Merge 9ca5c2e8e08ca03a70cdb7033c6dddc6a9fe069c into a0092d40c57f3fdef2f40e3147d309269b9e9418"
+  },
+  "integratedCommit": {
+    "sha": "4737f60d9bdb94f4f327dc59a61d391e324a98e4",
+    "tree": "79d968a28ca41331db8e4c1df925c0c11bdfd2ee",
+    "parents": [
+      "0d6d861b9696ac4a5bc3b7a27cf3cc51c9d1e95f",
+      "9ca5c2e8e08ca03a70cdb7033c6dddc6a9fe069c"
+    ],
+    "subject": "Merge pull request #66 from CrispStrobe/work/em22-backend-20261203"
+  },
+  "exactTreeEqual": false,
+  "testedToIntegratedChangedPaths": [
+    "M\tPLAN.md",
+    "M\tREADME.md",
+    "M\tdoc/README.md",
+    "M\tdoc/ack-em-backend.md",
+    "M\tdoc/ack-em-roadmap.md",
+    "M\tdoc/native-host-build.md",
+    "M\tdoc/portability.md",
+    "M\tdoc/production-dependencies.md",
+    "M\tdoc/wasm-portability-roadmap.md",
+    "A\treports/em-file-runtime-20261203/README.md",
+    "A\treports/em-file-runtime-20261203/SHA256SUMS",
+    "A\treports/em-file-runtime-20261203/baseline-and-mutations.json",
+    "A\treports/em-file-runtime-20261203/focused-a4f77716.log",
+    "A\treports/em-file-runtime-20261203/independent-review.md",
+    "A\treports/em-file-runtime-20261203/mutation-source-identities.json",
+    "A\treports/em-file-runtime-20261203/posix-gate-followup.json",
+    "A\treports/em-file-runtime-20261203/posix-gate-followup.log",
+    "A\treports/em-file-runtime-20261203/posix-gate-followup.patch",
+    "A\treports/em-file-runtime-20261203/qualification-a4f77716.json",
+    "A\treports/em-file-runtime-20261203/semantic-a4f77716.json",
+    "A\treports/em-file-runtime-20261203/semantic-a4f77716.log",
+    "A\treports/em-file-runtime-20261203/source-comparison.json",
+    "M\trt/em/file.coh",
+    "A\ttests/em/fixtures/file-faults.c",
+    "A\ttests/em/fixtures/file-faults.cow",
+    "A\ttests/em/fixtures/file-recovery.cow",
+    "A\ttests/em/fixtures/file-short-write.cow",
+    "A\ttests/em/test_file_runtime.py"
+  ],
+  "integratedRuntimeSources": [
+    {
+      "path": "rt/em/file.coh",
+      "blobSha1": "7e1f1d738db4b13717a3b4298045611cc0970311",
+      "bytes": 3076,
+      "sha256": "04eb70a6e725b85e27fd7b51c15f0d0e1a19843b2f305185322dec2f05e5a4a4"
+    },
+    {
+      "path": "rt/em22/file.coh",
+      "blobSha1": "a952cb7ccb5d4b44fd15fd3cf6ce164d89ae53f3",
+      "bytes": 2873,
+      "sha256": "48bb56f2feee1ff79e69b6ac3b3718bf388f6c986359e83976a9c97bcc84fd2d"
+    },
+    {
+      "path": "rt/fileio.coh",
+      "blobSha1": "cf299d2cc038afdd2e38abef9e398e6c6146bf50",
+      "bytes": 2769,
+      "sha256": "9d8f18c0c2959ffaa709da3c22a941f1a61471981328cc5eee4bd514d2bbea20"
+    },
+    {
+      "path": "tests/em/test_file_runtime.py",
+      "blobSha1": "5ece3a99e8fbb0d641beeeade4806246cac50932",
+      "bytes": 4070,
+      "sha256": "4238dd16c218e6877d2a42b94d18ef23dac1e4dff396e3a830460e6db089dd92"
+    }
+  ],
+  "em22RuntimeUnchangedFromTested": true,
+  "actualJobCount": 20,
+  "remainingRuntimeGaps": [
+    {
+      "id": "EM22-short-write",
+      "path": "rt/em22/file.coh",
+      "line": 66,
+      "evidence": "FCBRawWrite tests i < 0 rather than the complete requested write length.",
+      "impact": "A positive short write or zero progress on a nonempty buffer is accepted, so shared FCBFlush discards unwritten buffered bytes.",
+      "requiredFollowup": "Require complete length and qualify positive short, zero-progress, negative and impossible counts against the actual EM22 ABI."
+    },
+    {
+      "id": "EM22-close-flush",
+      "path": "rt/em22/file.coh",
+      "line": 126,
+      "evidence": "FCBClose resets errno := 0 after FCBFlush and only checks the close result.",
+      "impact": "A successful descriptor close hides a preceding buffered write or seek failure.",
+      "requiredFollowup": "Preserve the flush error while closing once, with independent service-fault and real file-size-limit recovery controls."
+    },
+    {
+      "id": "EM22-runtime-test-coverage",
+      "path": "tests/em/test_file_runtime.py",
+      "line": 40,
+      "evidence": "routes only selects em44 and linux386, with the latter at both optimization settings.",
+      "impact": "The merged #65 regression suite supplies no EM22 file-fault qualification.",
+      "requiredFollowup": "Use EM22 two-byte integer/pointer wrappers and four-byte offsets; qualify interpreter failures and CP/M-specific observable outcomes without assuming an OS exit status."
+    }
+  ],
+  "qualificationBoundary": "All twenty #66 PR jobs passed on 7b91935d/tree 0b911111 before #65 and #67 were included. Actual integration 4737f60d/tree 79d968a2 differs in runtime, regression and documentation files. Historical green jobs do not establish exact-tree qualification of the integration; post-merge gates remain separately observable."
+}
