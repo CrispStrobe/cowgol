@@ -1,0 +1,40 @@
+[
+  {
+    "commit": "ed7ba7e5b5a5087ea5d204488daf9baaacfeedc2",
+    "tree": "1f10614467ace62a827ff13c56f9e5658ec4e786",
+    "parents": [
+      "218361ef8ed89b32e2aa2938e9571a676980ca8c",
+      "6ebaaa292ffb0454f400f927b204b759df913246"
+    ],
+    "rawBody": "tree 1f10614467ace62a827ff13c56f9e5658ec4e786\nparent 218361ef8ed89b32e2aa2938e9571a676980ca8c\nparent 6ebaaa292ffb0454f400f927b204b759df913246\nauthor CrispStrobe <154636388+CrispStrobe@users.noreply.github.com> 1796314712 +0100\ncommitter GitHub <noreply@github.com> 1796314712 +0100\ngpgsig -----BEGIN PGP SIGNATURE-----\n \n wsFcBAABCAAQBQJrEZZYCRC1aQ7uu5UhlAAAmBAQAEIVxWcY5aI2kaZ5hmfNL+yl\n 2r99taYowX5Cm4+RQWaatTTvWoJ9O7pFuJ7aQ+32AzjBPwypN7Rh+YAOXnBo1gw+\n bGyiRCJvkleT3oFA/hwpbj4CCBLFqaGikib5e7feaIPy0P+6Z+dhXt4KCTOq5XLf\n l4SeMMYznB5cCW9B2TtZDdb/KWTTEseMpz4vr9ab5D+ni8MzQxhWJ7+vuB/rBnFm\n fhZWb8heVxwAL32eoA8M4tlOtSo9nVD6rey7mZAt2TkUD+evZKgCMrTfnS4y+Hm5\n ZvFMjorROJwGXEQzvhr88nCqRPrQenhK8zMxlEHvQpuYJJ4lyg+hpZqRqw7pAoJU\n lm6orD2KjPmCVkQn/jpEQueSdswN4SE0freKhh5RocAaIXMOY99lrt2HNu8LQidD\n pZa/CseqmXNDmWiVr3tC4fZeumZzpTc47WHMN5yl2zpFMUXTUJ+/cUyFrXSr0GRC\n V/G87NGFLQrcgObpa3Gn/Vw9o0soT3fRRipyKjU9oQLyNB0fOsBqOeScQOXDl2bB\n le3FJtn6gajDixo7hta0IW6crjQuGz/t/9TrQLQy2Nx61y2g2PHLZTV7MaHAVcYY\n 53lKfDzkpiCPOORSk0UCzf5jAAUNODllMZS8p9Q8kQzPbYcQweQinh3Ng8X8LFP+\n M9jjfQMPfR4xRI1APhoO\n =aRCe\n -----END PGP SIGNATURE-----\n \n\nMerge pull request #71 from CrispStrobe/work/desktop-native-continuation-20261203\n\nIntegrate pc86 process-observation and loader-bound repairs with native Linux AArch64 qualification.\n\nAll 42 required jobs across 13 selected workflows passed. The current prospective merge tree matches the frozen tested tree 1f10614467ace62a827ff13c56f9e5658ec4e786; original producer identities and deep native/EM/reproducibility audits are preserved.",
+    "sha1Verified": true
+  },
+  {
+    "commit": "852248485abb1dc00dccbdae85480c3ac66202aa",
+    "tree": "a4ad63ebfe6a88db30b0e5d0b24436f98be1569b",
+    "parents": [
+      "763de7918a01054b5dde24d0c0bb388bbff0391d"
+    ],
+    "rawBody": "tree a4ad63ebfe6a88db30b0e5d0b24436f98be1569b\nparent 763de7918a01054b5dde24d0c0bb388bbff0391d\nauthor CrispStrobe <154636388+CrispStrobe@users.noreply.github.com> 1796314301 +0100\ncommitter CrispStrobe <154636388+CrispStrobe@users.noreply.github.com> 1796314301 +0100\n\nKeep qualification snapshots distinct from live integration state",
+    "sha1Verified": true
+  },
+  {
+    "commit": "b581e8586c72f2eaa09bf9db35513aaa1c6e2bd7",
+    "tree": "a4ad63ebfe6a88db30b0e5d0b24436f98be1569b",
+    "parents": [
+      "6ebaaa292ffb0454f400f927b204b759df913246",
+      "852248485abb1dc00dccbdae85480c3ac66202aa"
+    ],
+    "rawBody": "tree a4ad63ebfe6a88db30b0e5d0b24436f98be1569b\nparent 6ebaaa292ffb0454f400f927b204b759df913246\nparent 852248485abb1dc00dccbdae85480c3ac66202aa\nauthor CrispStrobe <154636388+CrispStrobe@users.noreply.github.com> 1796314352 +0100\ncommitter GitHub <noreply@github.com> 1796314352 +0100\ngpgsig -----BEGIN PGP SIGNATURE-----\n \n wsFcBAABCAAQBQJrEZTwCRC1aQ7uu5UhlAAAXjgQAJF09t939uM7uraegQygSDW2\n JvnstzHBIgy9jyGLcjCMA1O5ScD1vz2Xey35VHdnrEGyQOUng1u2Luk9SK/LJwjN\n OMB/smcXzu4M602BKAap7iU5xR26SmWDG7Mp/uNDli6WwgqeAOv67TU3HJKqWAzZ\n P7urD8JtYtffy2AzrdnJueW9t4eORaH6Z4rdO5CyzjiaiCgAi7WL/DFBnbMU4Gbd\n NJexIHGu/iGcFy+o7x6BfbHRzcti/8cU0bBaadzfmyMljrfy31O62iL/Xcx9Hatb\n 7jkEDAMAhUaofv3sBbQz49rXpV55jLaEhfPIryJPwSYf8f9uJHHpSedcPTYhxlMz\n 1Rmf/B2htNEDU6E9ILylN+F6Uu1lCG75H/aPMaxVECvWB6YRtaxbemOK7Js5C2Gw\n HrHJqdkfU5DRY48HFrayqWVobXIxXuQb/Dw96Kdatijjhrv+TMtNcZxbNpW8E1wC\n D9GveTYhkCHamkS824lCt5jq6xema4aWttGFYusnp6Pl5OfPY5/jtVQOQTBXxU+7\n lNLvYM309xfHz+cn2IM8OpVe/ns3J05AXzB8Ga3E9PaabT/v6sBoXaKO0+P13w++\n 3vMIMw7hqwIhc+yP6mGlK8tMWvuo1Y3Tib48tNmZmJZ1NRpJinZunzVvsJkZNxig\n SANv2zlq1Se44egS+MIV\n =O3fP\n -----END PGP SIGNATURE-----\n \n\nMerge 852248485abb1dc00dccbdae85480c3ac66202aa into 6ebaaa292ffb0454f400f927b204b759df913246\n",
+    "sha1Verified": true
+  },
+  {
+    "commit": "a48a0512eeb31f1fddcaf8f1a13b384fcf4c953e",
+    "tree": "30c13156b1968c9d48c41654b9475363d5d3d024",
+    "parents": [
+      "352c835a6847cd46657741d4220f5887707ee6b0"
+    ],
+    "rawBody": "tree 30c13156b1968c9d48c41654b9475363d5d3d024\nparent 352c835a6847cd46657741d4220f5887707ee6b0\nauthor CrispStrobe <154636388+CrispStrobe@users.noreply.github.com> 1796315571 +0100\ncommitter CrispStrobe <154636388+CrispStrobe@users.noreply.github.com> 1796315571 +0100\n\nPreserve documentation gate infrastructure failure and retry history",
+    "sha1Verified": true
+  }
+]
