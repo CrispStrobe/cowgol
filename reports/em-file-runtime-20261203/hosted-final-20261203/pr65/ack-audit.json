@@ -1,0 +1,36 @@
+{
+  "head": "30cba7b2b523594956c456afeb18e86330a31fec",
+  "testMerge": "b0eda1c08ef12e15d9f0320fbf9b02b3e3d6cc47",
+  "sourceTree": "32365493182a983060ef87edecea8b441d0411e6",
+  "runId": 47100090617,
+  "jobId": 144231257955,
+  "artifactId": 15720616487,
+  "artifactBytes": 2600,
+  "artifactSha256": "effc9429e688808cd1c110997d0d2636825915c2001cdd701e79aa0ab2b9869d",
+  "reportSha256": "1282a4e13edd635480c032d6ddb55857d24716fa0e099f68d396759f6ae05c38",
+  "logBytes": 66026,
+  "logSha256": "d9b94d04e1cf833f99ffc13df7291f4cbfe95287ad95eb4f92f63de5dc285f0b",
+  "ackRevisionSelected": "13eee468bcae3f8374efb3413ed8f4cd4b340a1b",
+  "cacheRestored": true,
+  "freshCompilerBuildLastAction": "[53/53] EXPORT src/cowfe/+cowfe/bin/cowfe-for-em-with-ncgen",
+  "freshCompilerBuildActions": 53,
+  "freshCompilerStages": [
+    "cowfe-for-em-with-ncgen",
+    "cowbe-for-em-with-ncgen",
+    "cowlink-for-em-with-ncgen",
+    "cowwrap-with-ncgen"
+  ],
+  "focusedMethods": 48,
+  "focusedSkipped": 0,
+  "staticChecks": 7,
+  "semanticPrograms": 48,
+  "semanticExecutions": 144,
+  "newFileRuntimeMethodsWithinFocusedCount": 2,
+  "newFileRuntimeExecutionsAdditionalToSemanticCount": 9,
+  "limitations": [
+    "The semantic artifact has no embedded source commit or tree; binding uses the current run head and full job checkout/build log.",
+    "The artifact records 48 EM module digests but does not archive module bytes.",
+    "The 9 new file runtime executions are proven by successful named methods and their frozen source; they are outside the 144 semantic report rows.",
+    "A restored ACK cache is the pinned dependency selection, not evidence that ACK itself was rebuilt in this job."
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "repository": "CrispStrobe/cowgol",
+  "recordedAtUtc": "2026-12-03T13:03:06.478748+00:00",
+  "kind": "final-hosted-acceptance-and-integration",
+  "finalCommit": "628df0a6196914718f9de444e3e188999bd77b26",
+  "finalTree": "32365493182a983060ef87edecea8b441d0411e6",
+  "finalBranches": {
+    "main": "628df0a6196914718f9de444e3e188999bd77b26",
+    "master": "628df0a6196914718f9de444e3e188999bd77b26"
+  },
+  "branchConfirmation": "Root agent confirmed remote main/master alignment and clean final checkout during packaging; this note adds no new ref update.",
+  "integrations": [
+    {
+      "pr": 63,
+      "head": "f27bff83d0aa391d3a6f68c8a2f89e14b2e90153",
+      "qualifiedTree": "650ef0316695c135212c8175c2fbe5fefc8be95b",
+      "syntheticCheckout": "91c21d477e47209e87ed25aa4edf476e29fd12d1",
+      "integrationCommit": "9adbc890fddaafd7df02c9853de48aa5bb22fbb1",
+      "integrationTree": "650ef0316695c135212c8175c2fbe5fefc8be95b",
+      "integrationParents": [
+        "5afb28f2d0026ecffe168f8c82fea37bd75d9cca",
+        "f27bff83d0aa391d3a6f68c8a2f89e14b2e90153"
+      ],
+      "candidateSyntheticAndIntegrationTreesEqual": true,
+      "actualPassedJobs": 18,
+      "acceptanceRecord": "acceptance/pr63.json",
+      "logArchive": "logs/pr63-job-logs.tar.gz"
+    },
+    {
+      "pr": 64,
+      "head": "b356c8738c4668f3df19d8996ea6aa765d4b7bd7",
+      "qualifiedTree": "2af171f4ee730ae949205613327b2cc37b5acb2b",
+      "syntheticCheckout": "1da2159ba24cea42649284a2db9ecbc35b62f3f8",
+      "integrationCommit": "54f8cdf244be00068d028ebaffd14bb469bde806",
+      "integrationTree": "2af171f4ee730ae949205613327b2cc37b5acb2b",
+      "integrationParents": [
+        "9adbc890fddaafd7df02c9853de48aa5bb22fbb1",
+        "b356c8738c4668f3df19d8996ea6aa765d4b7bd7"
+      ],
+      "candidateSyntheticAndIntegrationTreesEqual": true,
+      "actualPassedJobs": 3,
+      "acceptanceRecord": "acceptance/pr64.json",
+      "logArchive": "logs/pr64-job-logs.tar.gz"
+    },
+    {
+      "pr": 58,
+      "head": "65d445ca23f9bff25fe38fae1e4d3024dc4b895b",
+      "qualifiedTree": "ca25be961c15ca63b1b62d068fec76b2e43f0800",
+      "syntheticCheckout": "05c855f00fb7b4924e16b6e6fc9e610d46b2af1f",
+      "integrationCommit": "a0092d40c57f3fdef2f40e3147d309269b9e9418",
+      "integrationTree": "ca25be961c15ca63b1b62d068fec76b2e43f0800",
+      "integrationParents": [
+        "54f8cdf244be00068d028ebaffd14bb469bde806",
+        "65d445ca23f9bff25fe38fae1e4d3024dc4b895b"
+      ],
+      "candidateSyntheticAndIntegrationTreesEqual": true,
+      "actualPassedJobs": 3,
+      "acceptanceRecord": "acceptance/pr58.json",
+      "logArchive": "logs/pr58-job-logs.tar.gz"
+    },
+    {
+      "pr": 65,
+      "head": "30cba7b2b523594956c456afeb18e86330a31fec",
+      "qualifiedTree": "32365493182a983060ef87edecea8b441d0411e6",
+      "syntheticCheckout": "b0eda1c08ef12e15d9f0320fbf9b02b3e3d6cc47",
+      "integrationCommit": "628df0a6196914718f9de444e3e188999bd77b26",
+      "integrationTree": "32365493182a983060ef87edecea8b441d0411e6",
+      "integrationParents": [
+        "a0092d40c57f3fdef2f40e3147d309269b9e9418",
+        "30cba7b2b523594956c456afeb18e86330a31fec"
+      ],
+      "candidateSyntheticAndIntegrationTreesEqual": true,
+      "actualPassedJobs": 20,
+      "acceptanceRecord": "acceptance/pr65.json",
+      "logArchive": "logs/pr65-job-logs.tar.gz"
+    }
+  ],
+  "totalPassedJobsWithPreservedFullLogs": 44,
+  "pr65Counts": {
+    "focusedMethods": 48,
+    "focusedSkipped": 0,
+    "staticChecks": 7,
+    "semanticPrograms": 48,
+    "semanticExecutions": 144,
+    "newFileRuntimeMethodsWithinFocusedCount": 2,
+    "newFileRuntimeExecutionsAdditionalToSemanticCount": 9,
+    "freshCowgolBuildActions": 53,
+    "ackRevisionSelected": "13eee468bcae3f8374efb3413ed8f4cd4b340a1b",
+    "ackRestoredFromCache": true,
+    "ackRebuiltInJob": false
+  },
+  "preservedArtifacts": [
+    {
+      "artifactId": 15720616487,
+      "path": "artifacts/ack-em44-report-15720616487.zip",
+      "sizeBytes": 2600,
+      "sha256": "effc9429e688808cd1c110997d0d2636825915c2001cdd701e79aa0ab2b9869d",
+      "regularMembers": 1,
+      "member": "report.json",
+      "memberSha256": "1282a4e13edd635480c032d6ddb55857d24716fa0e099f68d396759f6ae05c38",
+      "originalArchivePreserved": true
+    },
+    {
+      "artifactId": 15721027358,
+      "path": "artifacts/original-source-cross-host-comparison-15721027358.zip",
+      "sizeBytes": 2372,
+      "sha256": "fd91b83e3f9e7f14bb69fbd90c7fa7791f6ab64bb8663984afa0c3d01c4d502a",
+      "regularMembers": 1,
+      "member": "cross-host-comparison.json",
+      "memberSha256": "72720ed3e8169341234493af6328f9ab621c9da9a9ba9d9998c0221bfe78874d",
+      "originalArchivePreserved": true
+    }
+  ],
+  "preservedInputFiles": {
+    "acceptance/pr63.json": {
+      "originalPath": "/workspace/scratch/29b47588783a/audit-pr63/f27-final/current-source-acceptance.json",
+      "sizeBytes": 16792,
+      "sha256": "285a8826735b939efb8fa5a92c955fe27613eaf7d7b7712aa368b8830c0111e9",
+      "copiedWithoutModification": true
+    },
+    "acceptance/pr64.json": {
+      "originalPath": "/workspace/scratch/29b47588783a/audit-pr63/combined-current/pr64-acceptance.json",
+      "sizeBytes": 2900,
+      "sha256": "73ae3fd2bc3312e57877c6d69002b492456f759d8002ec9517c6f8964496ac62",
+      "copiedWithoutModification": true
+    },
+    "acceptance/pr58.json": {
+      "originalPath": "/workspace/scratch/29b47588783a/audit-pr63/combined-current/pr58-acceptance.json",
+      "sizeBytes": 2099,
+      "sha256": "9d62a10fffcccb7cf446ecc7c0ba6fac4741c4f33d17eb66fc0c820be974f4d9",
+      "copiedWithoutModification": true
+    },
+    "acceptance/pr65.json": {
+      "originalPath": "/workspace/scratch/29b47588783a/audit-pr65/current-source-acceptance.json",
+      "sizeBytes": 26660,
+      "sha256": "ea8de25cfc223b97f9fba9fe29fbe99554824dd73c72548ff9912366bdc5ab3d",
+      "copiedWithoutModification": true
+    },
+    "logs/pr63-job-logs.tar.gz": {
+      "originalPath": "/tmp/cowgol-f27-audit/pr63-job-logs.tar.gz",
+      "sizeBytes": 420803,
+      "sha256": "b9bf97f04014e34bb119fadf29d06a36c057c8daeab33eb562afcd7d42573d11",
+      "copiedWithoutModification": true,
+      "regularLogMembers": 18,
+      "uncompressedLogBytes": 2444914,
+      "membersMatchedExistingDigestRecords": 18
+    },
+    "logs/pr64-job-logs.tar.gz": {
+      "originalPath": "/workspace/scratch/29b47588783a/audit-pr63/combined-current/pr64-job-logs.tar.gz",
+      "sizeBytes": 168097,
+      "sha256": "8758ec8d62af169c1df12ad44ae1c848d9de4c433c2682d0520cd639da18ec6d",
+      "copiedWithoutModification": true,
+      "regularLogMembers": 3,
+      "uncompressedLogBytes": 1196328,
+      "membersMatchedExistingDigestRecords": 0
+    },
+    "logs/pr58-job-logs.tar.gz": {
+      "originalPath": "/tmp/cowgol-f27-audit/pr58-job-logs.tar.gz",
+      "sizeBytes": 167226,
+      "sha256": "343a6d3db4721c3ee6c4e917aaa50cc363ef116a5839fa89a12bb2781d73af0d",
+      "copiedWithoutModification": true,
+      "regularLogMembers": 3,
+      "uncompressedLogBytes": 1192577,
+      "membersMatchedExistingDigestRecords": 3
+    },
+    "logs/pr65-job-logs.tar.gz": {
+      "originalPath": "/tmp/cowgol-pr65-gate-audit/pr65-job-logs.tar.gz",
+      "sizeBytes": 438638,
+      "sha256": "1e12d2459bd665d05ebc5f20f6b2cbe3aef04df4c5e70a08f6b861bbf5040fa1",
+      "copiedWithoutModification": true,
+      "regularLogMembers": 20,
+      "uncompressedLogBytes": 2535758,
+      "membersMatchedExistingDigestRecords": 20
+    },
+    "pr65/available-audit.json": {
+      "originalPath": "/tmp/cowgol-pr65-hosted-audit/available-audit.json",
+      "sizeBytes": 5929,
+      "sha256": "3dbf5f95b4c4afecb9cb18dcaf6b62df90d26e7a715d4a7e6110ef84201fcbfc",
+      "copiedWithoutModification": true
+    },
+    "pr65/ack-audit.json": {
+      "originalPath": "/tmp/cowgol-pr65-hosted-audit/ack-audit.json",
+      "sizeBytes": 1676,
+      "sha256": "5fbdf3352c6852f6a607ee6b041b05b42c3881cfdfd8da5524e707ea5893f272",
+      "copiedWithoutModification": true
+    },
+    "pr65/cross-host-audit.json": {
+      "originalPath": "/tmp/cowgol-pr65-hosted-audit/cross-host-audit.json",
+      "sizeBytes": 1251,
+      "sha256": "2d6750de2d198c19b9b632230339b82d2089e0f07bd807e7f237c5f2410d3148",
+      "copiedWithoutModification": true
+    },
+    "artifacts/ack-em44-report-15720616487.zip": {
+      "originalPath": "/tmp/cowgol-pr65-hosted-audit/ack-em44-report.zip",
+      "sizeBytes": 2600,
+      "sha256": "effc9429e688808cd1c110997d0d2636825915c2001cdd701e79aa0ab2b9869d",
+      "copiedWithoutModification": true
+    },
+    "artifacts/original-source-cross-host-comparison-15721027358.zip": {
+      "originalPath": "/tmp/cowgol-pr65-hosted-audit/original-source-cross-host-comparison.zip",
+      "sizeBytes": 2372,
+      "sha256": "fd91b83e3f9e7f14bb69fbd90c7fa7791f6ab64bb8663984afa0c3d01c4d502a",
+      "copiedWithoutModification": true
+    }
+  },
+  "packagingValidation": "Original bytes copied unchanged; archive member counts and available recorded archive/member hashes verified. No compiler/build/execution tests or new artifact replays ran during packaging.",
+  "artifactScope": "Four full-job-log archives and two small original artifact ZIPs are preserved. Other package/output ZIPs are represented by their original hash/source audits, not duplicated here. Original partial-audit timestamps/limits are unchanged.",
+  "separateCgenFollowup": {
+    "commit": "169fe5328659a5f627c7f3fd1dda4ef1322a3adf",
+    "url": "https://github.com/CrispStrobe/cowgol/blob/169fe5328659a5f627c7f3fd1dda4ef1322a3adf/reports/cgen-file-runtime-20261203/README.md",
+    "status": "Observed defect, no Cgen runtime repair in this integration."
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "head": "30cba7b2b523594956c456afeb18e86330a31fec",
+  "testMerge": "b0eda1c08ef12e15d9f0320fbf9b02b3e3d6cc47",
+  "tree": "32365493182a983060ef87edecea8b441d0411e6",
+  "archives": [
+    {
+      "name": "cowgol-cpm-wasm-tools",
+      "id": 15717036525,
+      "runId": 47100090202,
+      "bytes": 865032,
+      "sha256": "7c02741e360f9dfb6a61040495830e9bc83e52adf0db5b8d163cc73d868ace20",
+      "members": 26
+    },
+    {
+      "name": "cowgol-cpm-wasm-reference",
+      "id": 15716960967,
+      "runId": 47100090202,
+      "bytes": 1083797,
+      "sha256": "86fe8720bfb1782bfe3412d72628be7ff212c904e924b42f8f101c4570234409",
+      "members": 33
+    },
+    {
+      "name": "cowgol-cpm-native-references",
+      "id": 15716536518,
+      "runId": 47100090202,
+      "bytes": 16686,
+      "sha256": "776ebe7e9498e50fa7b43c0a8776fd2f60afb48dffbb5a0b6f2c07863d94a537",
+      "members": 21
+    },
+    {
+      "name": "cowgol-cpm-fresh-node-receipt",
+      "id": 15716321916,
+      "runId": 47100090202,
+      "bytes": 31483,
+      "sha256": "36b372a62e522be28c34c3f159cdcf0390d3e11b44268c7dec3b2b193644ea83",
+      "members": 5
+    },
+    {
+      "name": "lx386-llvm-linux-evidence",
+      "id": 15716985467,
+      "runId": 47100090163,
+      "bytes": 933612,
+      "sha256": "ec05eea4d8ece864ecaaf8baeccc602fbc00584b39291feb0c5aecaf3b8c75b1",
+      "members": 785
+    },
+    {
+      "name": "direct-native-linux-evidence",
+      "id": 15717860993,
+      "runId": 47100090347,
+      "bytes": 286992,
+      "sha256": "504017ee13319758716633e93aa9e76825c2d6ec38bef721c4f77681a5871d57",
+      "members": 74
+    },
+    {
+      "name": "original-source-receipts-ubuntu-24.04",
+      "id": 15717835227,
+      "runId": 47100089983,
+      "bytes": 3387,
+      "sha256": "f2dfbc717684152aeae41730ee5a2a314a411a643fd7827fb0aa7aa84041de7a",
+      "members": 3
+    },
+    {
+      "name": "original-source-package-ubuntu-24.04",
+      "id": 15715449563,
+      "runId": 47100089983,
+      "bytes": 865032,
+      "sha256": "3c3f712b7d68ff6188557aeb331cab54ab5d39d7c736248e4b20b553d3e86815",
+      "members": 26
+    }
+  ],
+  "packages": {
+    "cowgol-cpm-wasm-tools": {
+      "sourceBindings": 654,
+      "payloadFiles": 25,
+      "generatedInputs": 20,
+      "runtimeFiles": 16,
+      "manifestSha256": "5c8a1071811baf67418b7f9e449cfc6a9beacd776362c079acfb981563cce93c",
+      "variant": "production",
+      "defaultPayloadPolicySatisfied": false,
+      "fixedEmRuntimeSha256": "04eb70a6e725b85e27fd7b51c15f0d0e1a19843b2f305185322dec2f05e5a4a4"
+    },
+    "cowgol-cpm-wasm-reference": {
+      "sourceBindings": 670,
+      "payloadFiles": 32,
+      "generatedInputs": 31,
+      "runtimeFiles": 16,
+      "manifestSha256": "f368c4dd203e084d6c3c149750875ea5549b074b6c59d6056fd54f3090b5a911",
+      "variant": "reference",
+      "defaultPayloadPolicySatisfied": false,
+      "fixedEmRuntimeSha256": "04eb70a6e725b85e27fd7b51c15f0d0e1a19843b2f305185322dec2f05e5a4a4"
+    },
+    "original-source-package-ubuntu-24.04": {
+      "sourceBindings": 654,
+      "payloadFiles": 25,
+      "generatedInputs": 20,
+      "runtimeFiles": 16,
+      "manifestSha256": "5c8a1071811baf67418b7f9e449cfc6a9beacd776362c079acfb981563cce93c",
+      "variant": "production",
+      "defaultPayloadPolicySatisfied": false,
+      "fixedEmRuntimeSha256": "04eb70a6e725b85e27fd7b51c15f0d0e1a19843b2f305185322dec2f05e5a4a4"
+    }
+  },
+  "receipts": {
+    "originalLinuxEqualsProducer": {
+      "identicalMembers": 26,
+      "includesManifestAndPreparedArchive": true
+    },
+    "nativeCpmReferences": {
+      "images": 20,
+      "sourceCases": 11,
+      "loopCases": 1
+    },
+    "cpm-wasm": {
+      "reconstructedPayloads": 24,
+      "mainExecutions": 26,
+      "workerExecutions": 26,
+      "freshWorkerPassed": true,
+      "producerDefaultLoadingPassed": false
+    },
+    "cpm-reference": {
+      "reconstructedPayloads": 31,
+      "mainExecutions": 29,
+      "workerExecutions": 29,
+      "freshWorkerPassed": true,
+      "producerDefaultLoadingPassed": false
+    },
+    "native8080": {
+      "cases": 7,
+      "sourceTree": "32365493182a983060ef87edecea8b441d0411e6"
+    },
+    "originalLinux": {
+      "independentBuilds": 2,
+      "identicalFiles": 26,
+      "bootstrapFixedPointTools": 4
+    },
+    "lx386-llvm-linux-evidence": {
+      "checks": {
+        "isolated_default_target_fixtures_and_provider_recovery": {
+          "sourceFiles": 725,
+          "commands": 198
+        },
+        "unrelated_profiles_do_not_require_lx386_providers": {
+          "sourceFiles": 725,
+          "commands": 4
+        }
+      },
+      "sourceBindings": 1450,
+      "commands": 202,
+      "expectedFailures": 3,
+      "hashedCommandStreams": 404
+    },
+    "direct-native-linux-evidence": {
+      "checks": {
+        "core_and_cpm_package_inputs_use_the_direct_host_route": {
+          "sourceFiles": 725,
+          "commands": 10
+        },
+        "explicit_compiler_bytes_invalidate_prior_success": {
+          "sourceFiles": 725,
+          "commands": 6
+        },
+        "nasm_selection_and_bytes_invalidate_dos_images": {
+          "sourceFiles": 725,
+          "commands": 10
+        },
+        "production_images_survive_graph_failures_and_same_timestamp_edits": {
+          "sourceFiles": 725,
+          "commands": 25
+        },
+        "profile_selection_and_invalid_requests": {
+          "sourceFiles": 725,
+          "commands": 12
+        }
+      },
+      "sourceBindings": 3625,
+      "commands": 63,
+      "expectedFailures": 12,
+      "hashedCommandStreams": 0
+    }
+  },
+  "uniqueGitBlobsChecked": 743,
+  "limitations": [
+    "ACK job and other incomplete hosted jobs are outside this partial audit.",
+    "The archived metadata reports executions; this audit validates source and payload bindings without rerunning builds.",
+    "CP/M producer direct-load receipts do not assert default loading, and component manifest policy remains explicitly unresolved."
+  ]
+}

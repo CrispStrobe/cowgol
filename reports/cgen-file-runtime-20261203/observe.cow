@@ -1,0 +1,10 @@
+include "cowgol.coh";
+include "file.coh";
+var f: FCB;
+if FCBOpenOut(&f, "result.bin") != 0 then ExitWithError(); end if;
+FCBPutChar(&f, 0); FCBPutChar(&f, 127); FCBPutChar(&f, 128); FCBPutChar(&f, 255);
+var e := FCBClose(&f);
+print("close="); print_i8(e);
+print(" error="); print_i8(FCBError(&f));
+print(" pos="); print_i32(f.pos);
+print(" index="); print_i16(f.index); print_nl();

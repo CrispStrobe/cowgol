@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "kind": "read-only-observation",
+  "sourceRevision": "30cba7b2b523594956c456afeb18e86330a31fec",
+  "relatedPullRequest": "https://github.com/CrispStrobe/cowgol/pull/65",
+  "intendedBranch": "work/cgen-close-observation-20261203",
+  "intendedRepositoryPath": "reports/cgen-file-runtime-20261203",
+  "runtimeChanges": false,
+  "newTestsOrReplaysDuringPackaging": false,
+  "rawCopies": [
+    {
+      "path": "results.json",
+      "originalPath": "/tmp/cowgol-cgen-close-observation/results.json",
+      "sizeBytes": 981,
+      "sha256": "11fcde8177bbc7021faeaff55db4cf3e5919f778e2ffa8f577979ecc7fca16e5",
+      "copiedWithoutModification": true
+    },
+    {
+      "path": "frontend-results.json",
+      "originalPath": "/tmp/cowgol-cgen-close-observation/frontend-results.json",
+      "sizeBytes": 2731,
+      "sha256": "e0d10c544f174f8140188c394c2fef100f9f6af0e0ceab7b238983222d8e56ee",
+      "copiedWithoutModification": true
+    },
+    {
+      "path": "host-provider.json",
+      "originalPath": "/tmp/cowgol-cgen-close-observation/host-provider.json",
+      "sizeBytes": 2708,
+      "sha256": "660c4c1fcbce8ddad9c09d7a25675334e48f8981f6f0b186255616f6ef205aa3",
+      "copiedWithoutModification": true
+    },
+    {
+      "path": "source-identity.json",
+      "originalPath": "/tmp/cowgol-cgen-close-observation/source-identity.json",
+      "sizeBytes": 2340,
+      "sha256": "a0d9732b0f8d248d64252a79ade5df8e630875455f09968f0d31f1119a60cc21",
+      "copiedWithoutModification": true
+    },
+    {
+      "path": "bootstrap-close-comparison.json",
+      "originalPath": "/tmp/cowgol-cgen-close-observation/bootstrap-close-comparison.json",
+      "sizeBytes": 3621,
+      "sha256": "aa38576e2c91329e65a1b29a662a9b68e0283a09797f3cd35386b712008aee92",
+      "copiedWithoutModification": true
+    },
+    {
+      "path": "observe.cow",
+      "originalPath": "/tmp/cowgol-cgen-close-observation/observe.cow",
+      "sizeBytes": 382,
+      "sha256": "0a70fac8912150d9ff2aeb59cea96f293f04f199dcf5744c5bf05d8eb64381c4",
+      "copiedWithoutModification": true
+    },
+    {
+      "path": "short-write.cow",
+      "originalPath": "/tmp/cowgol-cgen-close-observation/short-write.cow",
+      "sizeBytes": 502,
+      "sha256": "2ad4051b461d863688d1eddfb37fe05e3d9d26a3c2bc1eaf394e916a2d21fd8b",
+      "copiedWithoutModification": true
+    },
+    {
+      "path": "recovery.cow",
+      "originalPath": "/tmp/cowgol-cgen-close-observation/recovery.cow",
+      "sizeBytes": 741,
+      "sha256": "aeca94f2ced511b6f40b688f88cda533d51f7d1ef2bc9499d82ca69867ad04d6",
+      "copiedWithoutModification": true
+    },
+    {
+      "path": "observe.stdout",
+      "originalPath": "/tmp/cowgol-cgen-close-observation/observe.stdout",
+      "sizeBytes": 30,
+      "sha256": "1bdc552671ff9847a7c2777775825a6a70dc466ce817e62de3df3adbfb1a94e6",
+      "copiedWithoutModification": true
+    },
+    {
+      "path": "observe.stderr",
+      "originalPath": "/tmp/cowgol-cgen-close-observation/observe.stderr",
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "copiedWithoutModification": true
+    },
+    {
+      "path": "short-write.stdout",
+      "originalPath": "/tmp/cowgol-cgen-close-observation/short-write.stdout",
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "copiedWithoutModification": true
+    },
+    {
+      "path": "short-write.stderr",
+      "originalPath": "/tmp/cowgol-cgen-close-observation/short-write.stderr",
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "copiedWithoutModification": true
+    },
+    {
+      "path": "recovery.stdout",
+      "originalPath": "/tmp/cowgol-cgen-close-observation/recovery.stdout",
+      "sizeBytes": 21,
+      "sha256": "596f2abfdff802be77d2da006acc21a2cea016a36c2d5985c6d2d3a5dae25fee",
+      "copiedWithoutModification": true
+    },
+    {
+      "path": "recovery.stderr",
+      "originalPath": "/tmp/cowgol-cgen-close-observation/recovery.stderr",
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "copiedWithoutModification": true
+    }
+  ],
+  "includedSourceSnapshots": [
+    {
+      "path": "source-snapshot/rt/cgen/file.coh",
+      "originalRepositoryPath": "rt/cgen/file.coh",
+      "sha256": "f435dddf802330571e8ce39a32523470928d630596951313b126eae2bfa71a58"
+    },
+    {
+      "path": "source-snapshot/rt/fileio.coh",
+      "originalRepositoryPath": "rt/fileio.coh",
+      "sha256": "9d8f18c0c2959ffaa709da3c22a941f1a61471981328cc5eee4bd514d2bbea20"
+    },
+    {
+      "path": "source-snapshot/rt/cgen/cowgol.h",
+      "originalRepositoryPath": "rt/cgen/cowgol.h",
+      "sha256": "eabb40181fdccbb3bb66218671b64dd5c64c3de8105005cca1143e0398e3423b"
+    },
+    {
+      "path": "source-snapshot/scripts/compile.py",
+      "originalRepositoryPath": "scripts/compile.py",
+      "sha256": "fe05972153d2c17c6689d1ce5007a36f9b29410db18eafecb02acc9d17c1280a"
+    },
+    {
+      "path": "source-snapshot/scripts/host-cc.py",
+      "originalRepositoryPath": "scripts/host-cc.py",
+      "sha256": "00c55a286e18832a6388d70fad16c3925f50e34658ca95275abe1b815300756d"
+    },
+    {
+      "path": "source-snapshot/tests/em/fixtures/file-short-write.cow",
+      "originalRepositoryPath": "tests/em/fixtures/file-short-write.cow",
+      "sha256": "2ad4051b461d863688d1eddfb37fe05e3d9d26a3c2bc1eaf394e916a2d21fd8b"
+    },
+    {
+      "path": "source-snapshot/tests/em/fixtures/file-recovery.cow",
+      "originalRepositoryPath": "tests/em/fixtures/file-recovery.cow",
+      "sha256": "aeca94f2ced511b6f40b688f88cda533d51f7d1ef2bc9499d82ca69867ad04d6"
+    },
+    {
+      "path": "source-snapshot/rt/cgen/cowgol.coh",
+      "originalRepositoryPath": "rt/cgen/cowgol.coh",
+      "sha256": "b0eb53c0129a8b212ee0314c0fb098e8f80f29120ad3661257d00570c40c9425"
+    },
+    {
+      "path": "source-snapshot/rt/common.coh",
+      "originalRepositoryPath": "rt/common.coh",
+      "sha256": "a4ae20c8872543dd99c8136e3547d10ad021059bb21805bbfd6e785e995f2d4a"
+    },
+    {
+      "path": "source-snapshot/rt/common-file.coh",
+      "originalRepositoryPath": "rt/common-file.coh",
+      "sha256": "10f38cc9a1204a06eecf043e364dffe444dc0088585cb140bb20a4947a03816d"
+    },
+    {
+      "path": "source-snapshot/scripts/provider_identity.py",
+      "originalRepositoryPath": "scripts/provider_identity.py",
+      "sha256": "5f85cbb98c248788697cfc9ad2fb70137641ca4be67e2f4f5765de459d45420d"
+    },
+    {
+      "path": "source-snapshot/COPYING",
+      "originalRepositoryPath": "COPYING",
+      "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+    }
+  ],
+  "omittedFullBootstrapSnapshots": [
+    {
+      "path": "bootstrap/cowfe-cgen.bootstrap.c",
+      "sha256": "910df1196d40718113575d05a71cc4f3627d0d4f9b078935220960f05a757da8",
+      "sourceUrl": "https://github.com/CrispStrobe/cowgol/blob/30cba7b2b523594956c456afeb18e86330a31fec/bootstrap/cowfe-cgen.bootstrap.c",
+      "reason": "Full source is already retained at the pinned repository revision; the exact close bodies and full-source hashes are included in bootstrap-close-comparison.json."
+    },
+    {
+      "path": "bootstrap/cowbe-cgen.bootstrap.c",
+      "sha256": "4050d9164284019ebd3c427fa38905bb6fd900e67914e16eb364a7ef5850672e",
+      "sourceUrl": "https://github.com/CrispStrobe/cowgol/blob/30cba7b2b523594956c456afeb18e86330a31fec/bootstrap/cowbe-cgen.bootstrap.c",
+      "reason": "Full source is already retained at the pinned repository revision; the exact close bodies and full-source hashes are included in bootstrap-close-comparison.json."
+    },
+    {
+      "path": "bootstrap/cowlink-cgen.bootstrap.c",
+      "sha256": "24b474794a26aaa2605b6426bb9661c68d5ebdc928462a8f15900770327a0332",
+      "sourceUrl": "https://github.com/CrispStrobe/cowgol/blob/30cba7b2b523594956c456afeb18e86330a31fec/bootstrap/cowlink-cgen.bootstrap.c",
+      "reason": "Full source is already retained at the pinned repository revision; the exact close bodies and full-source hashes are included in bootstrap-close-comparison.json."
+    },
+    {
+      "path": "bootstrap/cowwrap.bootstrap.c",
+      "sha256": "e4cc7fffb8ba9df68511a821c1a6ad9ae72b58b04d38993649122aa0df9d1aff",
+      "sourceUrl": "https://github.com/CrispStrobe/cowgol/blob/30cba7b2b523594956c456afeb18e86330a31fec/bootstrap/cowwrap.bootstrap.c",
+      "reason": "Full source is already retained at the pinned repository revision; the exact close bodies and full-source hashes are included in bootstrap-close-comparison.json."
+    }
+  ],
+  "replayScript": {
+    "path": "reproduce.sh",
+    "reviewedIssueBodySha256": "e3859f1872ddfea9000e3fb6bd72a236ce34e62c4356c2be2ee694779e11ed67",
+    "sha256": "ffead7c16321af94173eec8ecac3c0c44d530db49f3815bfff6a1fcabb06541f",
+    "source": "First sh fenced block in the reviewed issue body, plus a replay-status comment.",
+    "combinedScriptRerun": false
+  },
+  "readme": {
+    "path": "README.md",
+    "source": "Reviewed issue body, prefixed with packaging/PR65 relationship and evidence mapping.",
+    "sha256": "501de4fe39d7dd669d7111e47ca24afe795fa0092f70711faa3c5dcdfc5e0a86"
+  }
+}
