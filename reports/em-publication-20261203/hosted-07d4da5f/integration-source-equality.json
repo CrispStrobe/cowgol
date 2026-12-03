@@ -1,0 +1,77 @@
+{
+  "historicalProducer": "07d4da5f9685dd24ec078570253216a14853fe27",
+  "historicalTree": "acfad81979c01766190adaec6d5d634ddeeb65e1",
+  "reconciledProducer": "f27bff83d0aa391d3a6f68c8a2f89e14b2e90153",
+  "reconciledTree": "650ef0316695c135212c8175c2fbe5fefc8be95b",
+  "incorporatedIntegrationHeads": [
+    "6b3572c5aad95b3b40b75408f25034a8e2a463f2",
+    "5afb28f2d0026ecffe168f8c82fea37bd75d9cca"
+  ],
+  "beforeTrackedEntries": 2460,
+  "afterTrackedEntries": 2461,
+  "unchangedEntries": 2456,
+  "changedFiles": [
+    {
+      "path": "PLAN.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "90320c0c9154224d3dd9786e5dec034891d83ca8"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "ed8cb24a5caac4e4b36da9e53041a87cf2f0c8be"
+      }
+    },
+    {
+      "path": "README.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "8b4a722eb9935b554245368abe48c4afb25eb31e"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "d80e151718450f2be34b8a8a9412f9c7d3c79263"
+      }
+    },
+    {
+      "path": "doc/README.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "8a9d2e935d2653bcb4978399d676d540163fc720"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "af9dcdef270472ddd4e3b83168294d062ae0084c"
+      }
+    },
+    {
+      "path": "doc/ack-em-roadmap.md",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "dbe430f9234b48d4fa1146a6e0b4f879aa421abc"
+      }
+    },
+    {
+      "path": "doc/wasm-portability-roadmap.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "1d5768726d7e64826280f912168def0a125503cd"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "d0a5eeacbff4f72885ac2d93ef0d277dbdbdddad"
+      }
+    }
+  ],
+  "scope": "All production, build, test, configuration and workflow entries match the frozen producer. The five Markdown changes alter the whole tree; the historical hosted results remain bound to the historical producer. Fresh selected jobs for the reconciled producer remain a separate required gate."
+}

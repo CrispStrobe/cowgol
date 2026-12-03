@@ -1,0 +1,93 @@
+{
+  "producerHead": "07d4da5f9685dd24ec078570253216a14853fe27",
+  "testedCheckout": "bde9d676f27a0a8f5e9faa1571207bff191b309b",
+  "testedTree": "acfad81979c01766190adaec6d5d634ddeeb65e1",
+  "actualPassedJobs": 18,
+  "archivesVerified": 23,
+  "archiveMembersCrcChecked": 4202,
+  "sourceRecordComparisons": 9091,
+  "distinctSourceFiles": 737,
+  "packagesChecked": 4,
+  "packagePayloadHashesChecked": 107,
+  "crossHostIdenticalPackageFiles": 26,
+  "emStaticChecks": 7,
+  "emPrograms": 48,
+  "emLiveExecutions": 144,
+  "focusedMethods": 46,
+  "hostedEmReportEqualsFrozenLocalReport": true,
+  "sourceBoundReceipts": [
+    {
+      "artifact": 15711796601,
+      "name": "cowasmz80-qualification/receipt.json"
+    },
+    {
+      "artifact": 15709664501,
+      "name": "amigacpm-image-test/receipt.json"
+    },
+    {
+      "artifact": 15709664501,
+      "name": "amigacpm-build-test/receipt.json"
+    },
+    {
+      "artifact": 15710762218,
+      "name": "receipt.json"
+    },
+    {
+      "artifact": 15708172077,
+      "name": "receipt.json"
+    },
+    {
+      "artifact": 15707824281,
+      "name": "receipt.json"
+    },
+    {
+      "artifact": 15708821485,
+      "name": "selected-build-test/receipt.json"
+    },
+    {
+      "artifact": 15708821485,
+      "name": "production-build-test/receipt.json"
+    },
+    {
+      "artifact": 15707459725,
+      "name": "receipt.json"
+    },
+    {
+      "artifact": 15707567917,
+      "name": "cowasm8080-native-receipt.json"
+    }
+  ],
+  "browserRecoveryReceipts": [
+    {
+      "artifact": 15712146445,
+      "name": "cpm-wasm-browser.json",
+      "browser": "webkit"
+    },
+    {
+      "artifact": 15712146445,
+      "name": "cpm-reference-browser.json",
+      "browser": "webkit"
+    },
+    {
+      "artifact": 15710014824,
+      "name": "cpm-wasm-browser.json",
+      "browser": "chromium"
+    },
+    {
+      "artifact": 15710014824,
+      "name": "cpm-reference-browser.json",
+      "browser": "chromium"
+    },
+    {
+      "artifact": 15709988802,
+      "name": "cpm-wasm-browser.json",
+      "browser": "firefox"
+    },
+    {
+      "artifact": 15709988802,
+      "name": "cpm-reference-browser.json",
+      "browser": "firefox"
+    }
+  ],
+  "scope": "Qualification of the frozen historical producer only; no claim about a different prospective merge tree."
+}

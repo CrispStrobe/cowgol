@@ -1,0 +1,41 @@
+# Cowgol <-> ANSI C in one EM44 program (linked by ACK with tests/em/interop.c).
+# Calls into C use explicit wrappers with the C convention; C calls back into
+# Cowgol through a registered procedure identifier and workspace variables.
+include "cowgol.coh";
+include "tests/_framework.coh";
+
+sub CScale(x: int32): (r: int32) is
+	@asm "loe ", x;
+	@asm "cal $c_scale";
+	@asm "asp 4";
+	@asm "lfr 4";
+	@asm "ste ", r;
+end sub;
+
+var square_in: int32;
+var square_out: int32;
+sub Square() is
+	square_out := square_in * square_in;
+end sub;
+
+sub CFourthPower(v: int32): (r: int32) is
+	@asm "loe ", v;
+	@asm "cal $c_fourth_power";
+	@asm "asp 4";
+	@asm "lfr 4";
+	@asm "ste ", r;
+end sub;
+
+@asm "lae ", square_out;
+@asm "lae ", square_in;
+@asm "lpi ", Square;
+@asm "cal $c_register";
+@asm "asp 12";
+
+var r: int32 := CScale(14);
+print("cowgol->c"); if r == 43 then yes(); else no(); end if;
+r := CScale(-5);
+print("cowgol->c negative"); if r == -14 then yes(); else no(); end if;
+r := CFourthPower(3);
+print("c->cowgol callback"); if r == 81 then yes(); else no(); end if;
+print("workspace after callback"); if square_out == 81 then yes(); else no(); end if;

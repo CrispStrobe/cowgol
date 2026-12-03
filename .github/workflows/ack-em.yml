@@ -1,0 +1,109 @@
+name: ACK EM44 backend
+
+# One job, only for changes to the EM route. The ACK toolchain is an explicit
+# external dependency, built at a pinned revision and cached by that revision.
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - '.github/workflows/ack-em.yml'
+      - 'src/cowfe/archem.coh'
+      - 'src/cowbe/archem.cow.ng'
+      - 'src/cowlink/archem.coh'
+      - 'src/cowfe/build.py'
+      - 'src/cowbe/build.py'
+      - 'src/cowlink/build.py'
+      - 'rt/em/**'
+      - 'rt/common.coh'
+      - 'rt/fileio.coh'
+      - 'rt/common-file.coh'
+      - 'rt/strings.coh'
+      - 'rt/malloc.coh'
+      - 'scripts/build-em.py'
+      - 'scripts/em_image.py'
+      - 'tests/em/**'
+  pull_request:
+    paths:
+      - '.github/workflows/ack-em.yml'
+      - 'src/cowfe/archem.coh'
+      - 'src/cowbe/archem.cow.ng'
+      - 'src/cowlink/archem.coh'
+      - 'src/cowfe/build.py'
+      - 'src/cowbe/build.py'
+      - 'src/cowlink/build.py'
+      - 'rt/em/**'
+      - 'rt/common.coh'
+      - 'rt/fileio.coh'
+      - 'rt/common-file.coh'
+      - 'rt/strings.coh'
+      - 'rt/malloc.coh'
+      - 'scripts/build-em.py'
+      - 'scripts/em_image.py'
+      - 'tests/em/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  ACK_REPOSITORY: CrispStrobe/ack
+  ACK_REVISION: 13eee468bcae3f8374efb3413ed8f4cd4b340a1b
+
+jobs:
+  em44:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: ./.github/actions/build-metadata
+      - name: Install Cowgol host providers, ACK build tools and qemu-i386
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang lld llvm libclang-rt-dev musl-dev ninja-build lua5.4 nasm \
+            bison flex lua5.3 libconfig-dev pkg-config qemu-user
+      - name: Restore the pinned ACK toolchain
+        id: ack-cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/ack/.obj/staging
+          key: ack-em44-linux386-${{ env.ACK_REVISION }}-ubuntu-24.04
+      - name: Build ACK with the em44 and linux386 platforms
+        if: steps.ack-cache.outputs.cache-hit != 'true'
+        run: |
+          git init -q "$RUNNER_TEMP/ack"
+          cd "$RUNNER_TEMP/ack"
+          git fetch -q --depth 1 "https://github.com/$ACK_REPOSITORY.git" "$ACK_REVISION"
+          git checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$ACK_REVISION"
+          # ACK selects platforms by editing PLATS in its Makefile.
+          sed -i 's/^PLATS = all$/PLATS = em44 linux386/' Makefile
+          grep -qx 'PLATS = em44 linux386' Makefile
+          make -j"$(nproc)" AB_SANDBOX=no +compiler +em-interpreter
+      - name: Build the host EM compiler stages
+        run: >-
+          python3 scripts/build-native.py -j"$(nproc)"
+          bin/cowfe-for-em-with-ncgen bin/cowbe-for-em-with-ncgen
+          bin/cowlink-for-em-with-ncgen bin/cowwrap-with-ncgen
+      - name: Check image validation and output preservation
+        run: >-
+          COWGOL_TEST_ACK="$RUNNER_TEMP/ack/.obj/staging/bin/ack"
+          COWGOL_TEST_BINDIR="$GITHUB_WORKSPACE/bin"
+          python3 -m unittest discover -s tests/em -p 'test_*.py' -v
+      - name: Qualify EM output on the EM interpreter and linux386
+        run: >-
+          python3 tests/em/check.py --ack "$RUNNER_TEMP/ack/.obj/staging/bin/ack"
+          --runner "$(command -v qemu-i386)" --output .obj/em-check
+      - name: Preserve the EM qualification report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ack-em44-report
+          path: .obj/em-check/report.json
+          if-no-files-found: warn

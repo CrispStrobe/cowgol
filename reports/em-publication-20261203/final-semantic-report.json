@@ -1,0 +1,906 @@
+{
+ "static": [
+  {
+   "name": "narrow-add-wraps",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "word-signed-division-uses-wrapping-helper",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "negation-avoids-trapping-ngi",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "signed-byte-compare-sign-extends",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "workspace-call-has-no-em-arguments",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "strings-are-read-only-data",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "case-selector-uses-a-local",
+   "pass": true,
+   "detail": ""
+  }
+ ],
+ "live": [
+  {
+   "name": "addsub-16bit",
+   "results": {
+    "em44": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386-O": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "523673ee343eec96f21801a29850373d6c96ed76b3243cd94d4270c2a0a0d34a"
+  },
+  {
+   "name": "addsub-32bit",
+   "results": {
+    "em44": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386-O": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "05ced1ce7061175d0adf10e8888cf0c007e395c9a548957bc6a554e4b8f44e71"
+  },
+  {
+   "name": "addsub-8bit",
+   "results": {
+    "em44": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386-O": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "ffe97be45e2d5b19d192738152a09e7b87ce154de06d26020e09df2946dd2f1e"
+  },
+  {
+   "name": "atoi",
+   "results": {
+    "em44": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386-O": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "462dad41521ca40625fdcd74571574f76c358dce8ebc61176ab81f65bd4216a2"
+  },
+  {
+   "name": "arrayinitialisers",
+   "results": {
+    "em44": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386-O": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "ff1ae71fe83ee00e1123b54e7ab9d757668bd7640155c9e2190740c47e7635d7"
+  },
+  {
+   "name": "case",
+   "results": {
+    "em44": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386-O": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "ba4a80bd61539afc5e5f8be2ee3fcf9e68b8b2b0e0826bedb5a9d565f2e134b3"
+  },
+  {
+   "name": "case-boundaries",
+   "results": {
+    "em44": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386-O": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "746da28d8359d92ae84f678617bc4dc62eda28f9045fddd4c43916b904eabd98"
+  },
+  {
+   "name": "casts",
+   "results": {
+    "em44": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386-O": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "d89fc885bd5dd6fdbe40433df3d7c8c22259685a2c9af91d0c665c118dcb6978"
+  },
+  {
+   "name": "conditionals",
+   "results": {
+    "em44": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386-O": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "8cafde607665588e4377d2c90d31e9038555db61bb0b7a58041542dff58fd639"
+  },
+  {
+   "name": "divrem-16bit-s",
+   "results": {
+    "em44": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386-O": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "6af9f60b762a22a0e9edc91a7137921dd24ce309a2de51c601546c52177671fd"
+  },
+  {
+   "name": "divrem-16bit-u",
+   "results": {
+    "em44": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386-O": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "6912b3e4ed87c0a3bf52678bb4d634a5879296af53ce20e17ca1b56434843ea7"
+  },
+  {
+   "name": "divrem-32bit-s",
+   "results": {
+    "em44": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386-O": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "1a4c87ce4f2f745d0a3d65c89d49e1b0728a39dd97bf95e6eb653b2fc75535e1"
+  },
+  {
+   "name": "divrem-32bit-u",
+   "results": {
+    "em44": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386-O": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "d40d7e9ede9cb715a5a470425fca558dbd4ad56225f1c2c41f127477dacf0fa7"
+  },
+  {
+   "name": "divrem-8bit-s",
+   "results": {
+    "em44": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386-O": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "f6fe5910aac1d52d36722e6a5eb5cae7c7270a1c5f0edb693fff511f4671d96d"
+  },
+  {
+   "name": "divrem-8bit-u",
+   "results": {
+    "em44": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386-O": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "cdc7cf32a40420b6fca56535dc14c89bc1822bce9ed9945ddf1801ea53962c92"
+  },
+  {
+   "name": "fileio",
+   "results": {
+    "em44": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386-O": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "b1e4fe92ab422fa79c9b01e6229a71b747ac7f46ba4f56518fa330eca64c42bc"
+  },
+  {
+   "name": "folding",
+   "results": {
+    "em44": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386-O": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "3b2caa67eb75f6dd46a7f04cd05cdeccc4cc68edb639e2796f6fcb2832696a76"
+  },
+  {
+   "name": "forwards",
+   "results": {
+    "em44": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386-O": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "0f1d663ee0f00a14bcde7ba94234b2a2a449000d5ba0aa95a44eed991bb2fbf2"
+  },
+  {
+   "name": "inputparams",
+   "results": {
+    "em44": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386-O": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "1d145acf120f606432fa2e8abf25b093da37287957c76a0b80f9cfdf12986149"
+  },
+  {
+   "name": "interfaces",
+   "results": {
+    "em44": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386-O": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "de59ae307ebd4924c9f421f956105fb1c56386fd0176ca163a296424547e820c"
+  },
+  {
+   "name": "itoa",
+   "results": {
+    "em44": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386-O": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "58f302dd5cadc908475748c9eb63b4bd6f3a81cc072a5d8d16106517a709d867"
+  },
+  {
+   "name": "logic-16bit",
+   "results": {
+    "em44": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386-O": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "232f8e8c4289e4eb8c0a85ddc07a4635b0b614d1aed5ab445afb170ce79f2272"
+  },
+  {
+   "name": "logic-32bit",
+   "results": {
+    "em44": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386-O": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "84c4b9b1da40e610f3018a3087e7115aaf599bea7008132961081ba05fb9ca18"
+  },
+  {
+   "name": "logic-8bit",
+   "results": {
+    "em44": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386-O": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "d561ad13e46825db0369a0abff94f7ccf7b2ac6d0c14d3386e6d71f4d0c2b72c"
+  },
+  {
+   "name": "loops",
+   "results": {
+    "em44": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386-O": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "7393592f8a292efcac2c5ce6fcc39b7d90c11f84bf918351c7d5544ae1140aec"
+  },
+  {
+   "name": "lvalues",
+   "results": {
+    "em44": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386-O": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "97f6b0cd4267766bc60d61ab047e6efb92ba2c1a42c0768292e1aa187ca223d3"
+  },
+  {
+   "name": "malloc",
+   "results": {
+    "em44": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386-O": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "758da97e9cd92dcdb02786ca578eabc7cb20b5e2e3fa1d4fdf4c46efc41252b2"
+  },
+  {
+   "name": "mul-16bit-s",
+   "results": {
+    "em44": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386-O": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "a3ab207d7e878a0b33e897ed5cb8f33e55c40fe6ac907fb701d2f1cbde2d488f"
+  },
+  {
+   "name": "mul-16bit-u",
+   "results": {
+    "em44": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386-O": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "947daf74b2f706cbfd736b7d7355c5e9d06fb1a4516bb66ff824080fa48e9984"
+  },
+  {
+   "name": "mul-32bit-s",
+   "results": {
+    "em44": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386-O": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "2010ba8fb29938ccfedef53e02e3c9322b7b0f57b08456230e4b7501d0bbeb00"
+  },
+  {
+   "name": "mul-32bit-u",
+   "results": {
+    "em44": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386-O": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "da5cc028b25ca2454729d116efa618da8884623a32e75fc32a797e67106f95da"
+  },
+  {
+   "name": "mul-8bit-s",
+   "results": {
+    "em44": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386-O": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "a1002a27d6cb68e27e687e56253308dc82297a4b31c697e19d4570326449a408"
+  },
+  {
+   "name": "mul-8bit-u",
+   "results": {
+    "em44": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386-O": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "f3182a21f6ac4183569e7bbb19c138eae6d385065454f177378f6dc0feda7db1"
+  },
+  {
+   "name": "nested-calls",
+   "results": {
+    "em44": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386-O": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "58a42fbb2cfbc50e3a03ae6f5e9eda200f53fa9c228806f1dc6281017cf2e7b9"
+  },
+  {
+   "name": "null",
+   "results": {
+    "em44": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386-O": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "270b37689f66e41a24bddf9eac0bcbeb5c4e493716c59a10a3948f4cc0fc868b"
+  },
+  {
+   "name": "outputparams",
+   "results": {
+    "em44": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386-O": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "a67f4d56e8a0d8070a1821886bfea9c6dfbf033506efb0170ff5a7008bda1e76"
+  },
+  {
+   "name": "pointers",
+   "results": {
+    "em44": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386-O": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "6fb31de127c06b1652fa159bdd698af977267cb9d09e0d0f1cbbf283d05431b4"
+  },
+  {
+   "name": "rangetypes",
+   "results": {
+    "em44": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386-O": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "9db7006b89b64056ebcfc14dc4b3134af158f438f5a66dba16253b3a80625923"
+  },
+  {
+   "name": "recordinitialisers",
+   "results": {
+    "em44": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386-O": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "d4188f54ac95fb4139430f5005e2cfba505ca99a87c283d88de14e3811a11307"
+  },
+  {
+   "name": "records",
+   "results": {
+    "em44": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386-O": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "4077bec8a11652f6de051c097a9829bfbdbb822512a2a4ca65a5ec70fea35a7c"
+  },
+  {
+   "name": "regalloc",
+   "results": {
+    "em44": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386-O": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "6be8932e0f6d98c7e13afa7cc90abf964c5ab20771058366bf8a60c56bf164f0"
+  },
+  {
+   "name": "regcache",
+   "results": {
+    "em44": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386-O": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "c121fd2217daaccc424589cab05913eee7f4565823d4bb0db5586d9b5a54c634"
+  },
+  {
+   "name": "shifts-16bit",
+   "results": {
+    "em44": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386-O": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "5e3b9e1ee455a63d0e42ce2de0bdd00d5d326827f9e4efb3706419490b1f0099"
+  },
+  {
+   "name": "shifts-32bit",
+   "results": {
+    "em44": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386-O": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "27637f2d824fc8c69c12dce1240de41e16a2ffb82e67b9a500412d8a029823da"
+  },
+  {
+   "name": "shifts-8bit",
+   "results": {
+    "em44": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386-O": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "1ab2ffe13e0298419c8df93e293d4f4757e9c60bc0b0551ee4d9985a617d7833"
+  },
+  {
+   "name": "unions",
+   "results": {
+    "em44": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386-O": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "02313259a4230a5043239e8697f6cdb3e57065e277e38a7ae96dd8ef1c361db4"
+  },
+  {
+   "name": "edges",
+   "results": {
+    "em44": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386-O": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "ce3133b970fea3c9335b91bcdbd5ee73db5f85e58c285ea60cac2ec1eac460af"
+  },
+  {
+   "name": "interop",
+   "results": {
+    "em44": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386": {
+     "pass": true,
+     "detail": ""
+    },
+    "linux386-O": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "1db9cc448cb135a692235200aef6c4c4c1831a1ee33609edaf27addb4901c8e8"
+  }
+ ],
+ "failures": []
+}
