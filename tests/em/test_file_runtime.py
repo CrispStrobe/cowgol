@@ -3,6 +3,9 @@
 Set COWGOL_TEST_ACK and COWGOL_TEST_BINDIR to select the real compiler gate.
 The selected gate also requires qemu-i386 (or COWGOL_TEST_I386_RUNNER) for
 the two native runs; missing required tools are failures, not skipped rows.
+The EM22 class runs the same contracts on ACK's EM22 interpreter. CP/M is not
+a route here: it has no exit status for the fault fixture, its console also
+goes through the replaced write(), and its files are whole 128-byte records.
 """
 import importlib.util
 import os
@@ -28,6 +31,9 @@ SPEC.loader.exec_module(BUILD)
 
 @unittest.skipUnless(os.environ.get("COWGOL_TEST_ACK"), "real ACK runtime gate not selected")
 class FileRuntimeTests(unittest.TestCase):
+    model = "em44"
+    faults = "file-faults"
+
     @classmethod
     def setUpClass(cls):
         if resource is None:
@@ -48,7 +54,7 @@ class FileRuntimeTests(unittest.TestCase):
 
     def compile(self, name):
         module = self.work / (name + "-cowgol.e")
-        BUILD.compile_em(FIXTURES / (name + ".cow"), module, self.bindir)
+        BUILD.compile_em(FIXTURES / (name + ".cow"), module, self.bindir, model=self.model)
         return module
 
     def image(self, module, target, optimize, extra=()):
@@ -65,7 +71,7 @@ class FileRuntimeTests(unittest.TestCase):
         self.assertEqual(result.stderr, b"")
 
     def test_write_and_close_fault_contracts(self):
-        module = self.compile("file-faults")
+        module = self.compile(self.faults)
         for target, optimize, runner in self.routes:
             with self.subTest(target=target, optimize=optimize):
                 image = self.image(module, target, optimize, [FIXTURES / "file-faults.c"])
@@ -87,6 +93,19 @@ class FileRuntimeTests(unittest.TestCase):
                 self.assertEqual((self.work / "result.bin").read_bytes(), bytes([0, 127, 128]))
                 self.execute(runner, recovery, b"file write recovered\n")
                 self.assertEqual((self.work / "result.bin").read_bytes(), bytes([0, 127, 128, 255]))
+
+
+class FileRuntimeEM22Tests(FileRuntimeTests):
+    model = "em22"
+    faults = "file-faults22"
+
+    @classmethod
+    def setUpClass(cls):
+        if resource is None:
+            raise RuntimeError("selected EM file-runtime gate requires POSIX file-size limits")
+        cls.ack = Path(os.environ["COWGOL_TEST_ACK"]).resolve()
+        cls.bindir = Path(os.environ.get("COWGOL_TEST_BINDIR", ROOT / "bin")).resolve()
+        cls.routes = (("em22", False, BUILD.interpreter_for(cls.ack)),)
 
 
 if __name__ == "__main__":
