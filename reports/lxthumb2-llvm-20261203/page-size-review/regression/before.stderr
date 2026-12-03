@@ -1,0 +1,15 @@
+test_rejects_former_4k_only_load_layout (__main__.ImageValidationTests.test_rejects_former_4k_only_load_layout) ... FAIL
+
+======================================================================
+FAIL: test_rejects_former_4k_only_load_layout (__main__.ImageValidationTests.test_rejects_former_4k_only_load_layout)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/c4f925c06368/cowgol/tests/test_lxthumb2_image.py", line 135, in test_rejects_former_4k_only_load_layout
+    with self.assertRaisesRegex(ValueError, "64 KiB"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
