@@ -30,9 +30,10 @@ CP/M runtime-object hashes agree across local x86-64, hosted x86-64 and hosted
 AArch64; this remains a byte comparison rather than another execution cohort.
 
 Documentation/evidence [PR #72](https://github.com/CrispStrobe/cowgol/pull/72)
-is a separate frozen follow-up at `85224848`, tree `a4ad63eb`, and now targets
-main. Its required four-job gate is distinct from #71's completed gate. The
-first legacy-build attempt failed on a Launchpad HTTP 503 before compilation;
-that failed job was retried without source or workflow changes. Current
-follow-up completion and integration are recorded on that PR. This report
-branch preserves later receipts without moving either qualified PR head.
+has also merged after all four latest selected jobs passed. Its frozen head
+`85224848` and actual integrated commit `009f1426` retain tree `a4ad63eb`.
+Main and default master are aligned at that accepted commit. The
+[follow-up gate and integration record](../documentation-followup/README.md)
+retains the original Launchpad HTTP 503, superseded queued retry, successful
+latest jobs and exact old-preview/current-main distinction. This report branch
+preserves later receipts without moving either qualified PR head.

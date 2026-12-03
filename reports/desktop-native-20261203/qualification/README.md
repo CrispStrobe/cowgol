@@ -47,6 +47,9 @@ errors because that staging tree lacked the EM22 descriptor. The
 integrated tree is unchanged. The [aggregate gate and integration record](final-integration/README.md)
 retains the independent preflight, actual merge response and default-branch
 fast-forward, with optional skips and historical producers kept explicit.
+The [documentation/evidence follow-up](documentation-followup/README.md) also
+passed all four latest required jobs and merged; main and default master now
+point to `009f142671e9c45aab8bb97e9d215f0379c9a0a1`.
 
 [The native Linux ARM64 audit](arm64-hosted/audit.json) records successful job
 `144368737988` in run `47138930394`. The actual host is Linux `aarch64`, the
