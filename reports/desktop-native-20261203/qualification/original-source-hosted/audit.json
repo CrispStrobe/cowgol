@@ -1,0 +1,581 @@
+{
+  "repository": "CrispStrobe/cowgol",
+  "pullRequest": 71,
+  "runId": 47138930093,
+  "frozenHead": "6ebaaa292ffb0454f400f927b204b759df913246",
+  "testedPreviewCommit": "fd9005777fd9e0a3210c81d480536f4bd178fe22",
+  "sourceTree": "1f10614467ace62a827ff13c56f9e5658ec4e786",
+  "sourceBinding": "Both full logs name the original preview and head/base merge. Each fixed-point and same-host package receipt names the same original preview. Prior retained GitHub comparison establishes that preview has no file changes relative to the frozen head/tree.",
+  "producers": {
+    "144368737491": {
+      "name": "Two original-source builds / ubuntu-24.04",
+      "runner": "ubuntu-24.04",
+      "conclusion": "success",
+      "testedSourceCommit": "fd9005777fd9e0a3210c81d480536f4bd178fe22",
+      "sourceTree": "1f10614467ace62a827ff13c56f9e5658ec4e786",
+      "host": {
+        "system": "Linux",
+        "architecture": "x86_64"
+      },
+      "compilerVersion": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.64 (a1fe3902bf73a3802eae0357d273d0e37ea79898)",
+      "bootstrapFixedPoint": [
+        {
+          "tool": "cowfe",
+          "bytes": 759571,
+          "sha256": "cd779f195d6482864feda53502d91e08577201d0057b0253619e6eef9d6a94fc"
+        },
+        {
+          "tool": "cowbe",
+          "bytes": 466835,
+          "sha256": "95dd0589bfc1bc4bfc1c74faf3d77d30ef593e1e99557a07c065577b5433b8d1"
+        },
+        {
+          "tool": "cowlink",
+          "bytes": 168457,
+          "sha256": "da37750e146c460b64550ddeab2ac1bfdf7ae00964f0681ebeb494a829195fcb"
+        },
+        {
+          "tool": "cowwrap",
+          "bytes": 102636,
+          "sha256": "f322f4f869439de2e7ef2f89d45db483fea43be6cb8daa01c8593eb3378adb6d"
+        }
+      ],
+      "unitMethodsPassed": 13,
+      "unitMethodsSkipped": 0,
+      "unitClasses": {
+        "__main__.GeneratorOrderingTests": 4,
+        "__main__.NewgenOrderingTests": 2,
+        "__main__.CgenFileRuntimeTests": 3,
+        "__main__.BuildComparisonTests": 4
+      },
+      "nativeFixtureExecutions": 46,
+      "nativeFixtureNamesMatchFrozenSource": true,
+      "independentPackages": 2,
+      "sourceInputs": 674,
+      "generatedInputsCompared": 20,
+      "runtimeObjectsCompared": 2,
+      "packageFilesCompared": 26,
+      "artifactUploads": [
+        {
+          "name": "original-source-package-ubuntu-24.04",
+          "artifactId": 15744662999,
+          "bytesLogged": 867390,
+          "sha256Logged": "6ec09bdaa1c6789188e19d63920b9b26d86952d5669b19c2dca325949564217e"
+        },
+        {
+          "name": "original-source-receipts-ubuntu-24.04",
+          "artifactId": 15743498182,
+          "bytesLogged": 3384,
+          "sha256Logged": "5cb02fadd2df00b1fdbcc55d6909a7df1e91b439c2ff11c2a08b2d0981d35726"
+        }
+      ],
+      "log": {
+        "name": "job-144368737491.log",
+        "bytes": 121133,
+        "sha256": "26b861987c55cbaae773bbb1d71f0a5577195859779fba0e31935f9ff7f868d7",
+        "lines": 1482,
+        "signedUrlsFound": 0,
+        "format": "Complete connector-decoded text retained as UTF-8."
+      },
+      "excludedJobStep": "Install macOS generator prerequisites"
+    },
+    "144368737987": {
+      "name": "Two original-source builds / macos-15-intel",
+      "runner": "macos-15-intel",
+      "conclusion": "success",
+      "testedSourceCommit": "fd9005777fd9e0a3210c81d480536f4bd178fe22",
+      "sourceTree": "1f10614467ace62a827ff13c56f9e5658ec4e786",
+      "host": {
+        "system": "Darwin",
+        "architecture": "x86_64"
+      },
+      "compilerVersion": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.64 (a1fe3902bf73a3802eae0357d273d0e37ea79898)",
+      "bootstrapFixedPoint": [
+        {
+          "tool": "cowfe",
+          "bytes": 759571,
+          "sha256": "cd779f195d6482864feda53502d91e08577201d0057b0253619e6eef9d6a94fc"
+        },
+        {
+          "tool": "cowbe",
+          "bytes": 466835,
+          "sha256": "95dd0589bfc1bc4bfc1c74faf3d77d30ef593e1e99557a07c065577b5433b8d1"
+        },
+        {
+          "tool": "cowlink",
+          "bytes": 168457,
+          "sha256": "da37750e146c460b64550ddeab2ac1bfdf7ae00964f0681ebeb494a829195fcb"
+        },
+        {
+          "tool": "cowwrap",
+          "bytes": 102636,
+          "sha256": "f322f4f869439de2e7ef2f89d45db483fea43be6cb8daa01c8593eb3378adb6d"
+        }
+      ],
+      "unitMethodsPassed": 13,
+      "unitMethodsSkipped": 0,
+      "unitClasses": {
+        "__main__.GeneratorOrderingTests": 4,
+        "__main__.NewgenOrderingTests": 2,
+        "__main__.CgenFileRuntimeTests": 3,
+        "__main__.BuildComparisonTests": 4
+      },
+      "nativeFixtureExecutions": 46,
+      "nativeFixtureNamesMatchFrozenSource": true,
+      "independentPackages": 2,
+      "sourceInputs": 674,
+      "generatedInputsCompared": 20,
+      "runtimeObjectsCompared": 2,
+      "packageFilesCompared": 26,
+      "artifactUploads": [
+        {
+          "name": "original-source-package-macos-15-intel",
+          "artifactId": 15745056822,
+          "bytesLogged": 867390,
+          "sha256Logged": "9151b4fc1d4d533f3fae8df8bdbf5eda551bad41e72c1e0d9f4f142d24e63ffa"
+        },
+        {
+          "name": "original-source-receipts-macos-15-intel",
+          "artifactId": 15744466969,
+          "bytesLogged": 3382,
+          "sha256Logged": "5177c5235fc66341f23712a386183017412a6d9aa32af1ff235ccd9187d43769"
+        }
+      ],
+      "log": {
+        "name": "job-144368737987.log",
+        "bytes": 136223,
+        "sha256": "bf77947b9cf69494c8a82251765ca45e0629507dd17a6e4d179e2f48ff0e70fc",
+        "lines": 1643,
+        "signedUrlsFound": 0,
+        "format": "Complete connector-decoded text retained as UTF-8."
+      },
+      "excludedJobStep": "Install Linux generator prerequisites"
+    }
+  },
+  "acrossHostLoggedHashes": {
+    "fourFixedPointsEqual": true,
+    "sameHostPackageReceiptObjectsEqual": true,
+    "sourceInputs": 674,
+    "generatedInputs": 20,
+    "runtimeObjects": 2,
+    "packageFiles": 26,
+    "files": [
+      {
+        "path": "COPYING",
+        "size": 1301,
+        "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+      },
+      {
+        "path": "COPYING.brickwright",
+        "size": 1698,
+        "sha256": "35f59742bfd31757a93484a451a1a6594f33b5bbd159024710023ed80e75c77e"
+      },
+      {
+        "path": "COPYING.compiler-rt",
+        "size": 16708,
+        "sha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d"
+      },
+      {
+        "path": "COPYING.emscripten",
+        "size": 5093,
+        "sha256": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86"
+      },
+      {
+        "path": "COPYING.libcxx",
+        "size": 16703,
+        "sha256": "539dd7aed86e8a4f12cbdd0e6c50c189c7d74847e4fecc64ce2c6ee3a01da38b"
+      },
+      {
+        "path": "COPYING.libcxxabi",
+        "size": 16706,
+        "sha256": "e2b35be49f7284a45b7baca8fc7b3ab7440e7902392b2528a457816b5bb2a15c"
+      },
+      {
+        "path": "COPYING.musl",
+        "size": 6204,
+        "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af"
+      },
+      {
+        "path": "board-host.mjs",
+        "size": 14925,
+        "sha256": "370bd1f712225e9746e1b637a3510e0af5196bd46b4489430c4fce51e1eb5b12"
+      },
+      {
+        "path": "cowasm-8080.mjs",
+        "size": 60917,
+        "sha256": "02d8cb665e8d753477f9882c542b919de416ce6cd1c787949893fef6bff3ca53"
+      },
+      {
+        "path": "cowasm-8080.wasm",
+        "size": 51993,
+        "sha256": "947f090343f0709fa7138f5284fdae85ea7e22f8632615791c2c81fddbd56ab4"
+      },
+      {
+        "path": "cowasm-z80.mjs",
+        "size": 60915,
+        "sha256": "e06d11b45902aa6eccb291c93f8c6d7b3477b79edbce309958e184eefd7ddeb2"
+      },
+      {
+        "path": "cowasm-z80.wasm",
+        "size": 69144,
+        "sha256": "e6c316daf46098ee21fbd7d51daa62ba4a8a2ad48fbf90efff47f5ccc58abb6b"
+      },
+      {
+        "path": "cowbe-8080.mjs",
+        "size": 60915,
+        "sha256": "cc9242effb89d6402cd2fcefab9ecba8773c54762f0acb4ae602c37fe09f777a"
+      },
+      {
+        "path": "cowbe-8080.wasm",
+        "size": 103652,
+        "sha256": "5cd32f022cc56bb3446fabbfd2d381f3a0d7663fe065e87ee90ca7f8c3277f92"
+      },
+      {
+        "path": "cowbe-z80.mjs",
+        "size": 60913,
+        "sha256": "043d1e2354dc688e8d85ab5182dcb5ff645b103b08911c1149a4791b2733da51"
+      },
+      {
+        "path": "cowbe-z80.wasm",
+        "size": 120061,
+        "sha256": "79f5a57d843ef0374f8366252fad7c77fa1195b9719ee7fd58239d55c2425b34"
+      },
+      {
+        "path": "cowfe-16bit.mjs",
+        "size": 60917,
+        "sha256": "dddd863b54538849d8a3451106e325a8afaed0d6042621fa5780fc586949dc40"
+      },
+      {
+        "path": "cowfe-16bit.wasm",
+        "size": 130668,
+        "sha256": "cff672a2a088f2acc0c60b9aa4e4348cea3b8d411fe62a9f29037f1cefba1bcc"
+      },
+      {
+        "path": "cowgol-cpm.mjs",
+        "size": 29406,
+        "sha256": "d0118335a33f954730511cf82d8b26a489b940ce4756681299107302d79e737b"
+      },
+      {
+        "path": "cowlink-ncpm.mjs",
+        "size": 60919,
+        "sha256": "952b69257ddc7775efbb6fdf2c0e29c5c59d7bf6e7c3edf2e5be9fd349414a7b"
+      },
+      {
+        "path": "cowlink-ncpm.wasm",
+        "size": 33093,
+        "sha256": "fff9aadf65372680aed3459c148b3d8eec17e097ef03552e6878b4cf7bb77fad"
+      },
+      {
+        "path": "cowlink-ncpmz.mjs",
+        "size": 60921,
+        "sha256": "15736af92abf4c530f8a76a8118ff8cec3d4ac1df2fa18ed68920e04071cd0d7"
+      },
+      {
+        "path": "cowlink-ncpmz.wasm",
+        "size": 33093,
+        "sha256": "d5370b658854ddeb47497644bda4d3e0810537c5b0a2da512e1907eb9dd1289a"
+      },
+      {
+        "path": "manifest.json",
+        "size": 159604,
+        "sha256": "185708b115c007e528fb246d7299b5bfe773d3210b879329db0207b82af01dc0"
+      },
+      {
+        "path": "runtime.json",
+        "size": 69910,
+        "sha256": "a343025cb23019ba30c9809e86d983ed4c018ee9549b0baf316ada0774e59032"
+      },
+      {
+        "path": "sources.tar.gz",
+        "size": 516146,
+        "sha256": "61460a6577bf991e9d23217e09b24caec236c93241ba7e74fccf55da7d3481ba"
+      }
+    ]
+  },
+  "dependentComparison": {
+    "id": 144382020008,
+    "name": "Compare original-source Linux and macOS packages",
+    "status": "completed",
+    "conclusion": "success",
+    "run_id": 47138930093,
+    "logs_url": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Run ./.github/actions/build-metadata",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Run actions/download-artifact@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Run actions/download-artifact@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Require exact sources, runtime objects, payloads and archives",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      },
+      {
+        "name": "Run actions/upload-artifact@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Post Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 15
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 16
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 17
+      }
+    ],
+    "observedAtUtc": "2026-12-03 16:02:37 UTC"
+  },
+  "dependentComparisonAudit": {
+    "jobId": 144382020008,
+    "conclusion": "success",
+    "testedPreviewCommit": "fd9005777fd9e0a3210c81d480536f4bd178fe22",
+    "sourceTree": "1f10614467ace62a827ff13c56f9e5658ec4e786",
+    "allStepsSuccessful": 11,
+    "skippedSteps": 0,
+    "sourceInputs": 674,
+    "generatedInputs": 20,
+    "runtimeObjects": 2,
+    "packageFiles": 26,
+    "completeReceiptEqualsBothProducerReceipts": true,
+    "downloadedPackageIdentitiesMatchIndependentArtifactAudit": true,
+    "log": {
+      "name": "job-144382020008.log",
+      "bytes": 41026,
+      "sha256": "4617c3db2614ce3630337dba44f65adb76e9653f175a5cf04885d9e536945a9c",
+      "lines": 583,
+      "signedUrlsFound": 0,
+      "format": "Complete connector-decoded text retained as UTF-8."
+    }
+  },
+  "independentArtifactAudit": {
+    "runId": 47138930093,
+    "testedPreviewCommit": "fd9005777fd9e0a3210c81d480536f4bd178fe22",
+    "frozenHead": "6ebaaa292ffb0454f400f927b204b759df913246",
+    "sourceTree": "1f10614467ace62a827ff13c56f9e5658ec4e786",
+    "artifacts": [
+      {
+        "name": "pr71-original-source-linux.zip",
+        "artifactId": 15744662999,
+        "bytes": 867390,
+        "sha256": "6ec09bdaa1c6789188e19d63920b9b26d86952d5669b19c2dca325949564217e",
+        "matchesHostedUploadDigest": true,
+        "members": 26
+      },
+      {
+        "name": "pr71-original-source-macos.zip",
+        "artifactId": 15745056822,
+        "bytes": 867390,
+        "sha256": "9151b4fc1d4d533f3fae8df8bdbf5eda551bad41e72c1e0d9f4f142d24e63ffa",
+        "matchesHostedUploadDigest": true,
+        "members": 26
+      }
+    ],
+    "byteIdenticalPackageMembersAcrossHosts": 26,
+    "originalSourceBindingsAgainstImmutableGitBlobs": 674,
+    "sourceDirty": false,
+    "sourceChangedDuringBuild": false,
+    "verifiedPreparedArchiveMembers": 20,
+    "verifiedRuntimeObjects": 2,
+    "runtimeFiles": 16,
+    "defaultPayloadPolicySatisfied": false,
+    "files": [
+      {
+        "path": "COPYING",
+        "size": 1301,
+        "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+      },
+      {
+        "path": "COPYING.brickwright",
+        "size": 1698,
+        "sha256": "35f59742bfd31757a93484a451a1a6594f33b5bbd159024710023ed80e75c77e"
+      },
+      {
+        "path": "COPYING.compiler-rt",
+        "size": 16708,
+        "sha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d"
+      },
+      {
+        "path": "COPYING.emscripten",
+        "size": 5093,
+        "sha256": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86"
+      },
+      {
+        "path": "COPYING.libcxx",
+        "size": 16703,
+        "sha256": "539dd7aed86e8a4f12cbdd0e6c50c189c7d74847e4fecc64ce2c6ee3a01da38b"
+      },
+      {
+        "path": "COPYING.libcxxabi",
+        "size": 16706,
+        "sha256": "e2b35be49f7284a45b7baca8fc7b3ab7440e7902392b2528a457816b5bb2a15c"
+      },
+      {
+        "path": "COPYING.musl",
+        "size": 6204,
+        "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af"
+      },
+      {
+        "path": "board-host.mjs",
+        "size": 14925,
+        "sha256": "370bd1f712225e9746e1b637a3510e0af5196bd46b4489430c4fce51e1eb5b12"
+      },
+      {
+        "path": "cowasm-8080.mjs",
+        "size": 60917,
+        "sha256": "02d8cb665e8d753477f9882c542b919de416ce6cd1c787949893fef6bff3ca53"
+      },
+      {
+        "path": "cowasm-8080.wasm",
+        "size": 51993,
+        "sha256": "947f090343f0709fa7138f5284fdae85ea7e22f8632615791c2c81fddbd56ab4"
+      },
+      {
+        "path": "cowasm-z80.mjs",
+        "size": 60915,
+        "sha256": "e06d11b45902aa6eccb291c93f8c6d7b3477b79edbce309958e184eefd7ddeb2"
+      },
+      {
+        "path": "cowasm-z80.wasm",
+        "size": 69144,
+        "sha256": "e6c316daf46098ee21fbd7d51daa62ba4a8a2ad48fbf90efff47f5ccc58abb6b"
+      },
+      {
+        "path": "cowbe-8080.mjs",
+        "size": 60915,
+        "sha256": "cc9242effb89d6402cd2fcefab9ecba8773c54762f0acb4ae602c37fe09f777a"
+      },
+      {
+        "path": "cowbe-8080.wasm",
+        "size": 103652,
+        "sha256": "5cd32f022cc56bb3446fabbfd2d381f3a0d7663fe065e87ee90ca7f8c3277f92"
+      },
+      {
+        "path": "cowbe-z80.mjs",
+        "size": 60913,
+        "sha256": "043d1e2354dc688e8d85ab5182dcb5ff645b103b08911c1149a4791b2733da51"
+      },
+      {
+        "path": "cowbe-z80.wasm",
+        "size": 120061,
+        "sha256": "79f5a57d843ef0374f8366252fad7c77fa1195b9719ee7fd58239d55c2425b34"
+      },
+      {
+        "path": "cowfe-16bit.mjs",
+        "size": 60917,
+        "sha256": "dddd863b54538849d8a3451106e325a8afaed0d6042621fa5780fc586949dc40"
+      },
+      {
+        "path": "cowfe-16bit.wasm",
+        "size": 130668,
+        "sha256": "cff672a2a088f2acc0c60b9aa4e4348cea3b8d411fe62a9f29037f1cefba1bcc"
+      },
+      {
+        "path": "cowgol-cpm.mjs",
+        "size": 29406,
+        "sha256": "d0118335a33f954730511cf82d8b26a489b940ce4756681299107302d79e737b"
+      },
+      {
+        "path": "cowlink-ncpm.mjs",
+        "size": 60919,
+        "sha256": "952b69257ddc7775efbb6fdf2c0e29c5c59d7bf6e7c3edf2e5be9fd349414a7b"
+      },
+      {
+        "path": "cowlink-ncpm.wasm",
+        "size": 33093,
+        "sha256": "fff9aadf65372680aed3459c148b3d8eec17e097ef03552e6878b4cf7bb77fad"
+      },
+      {
+        "path": "cowlink-ncpmz.mjs",
+        "size": 60921,
+        "sha256": "15736af92abf4c530f8a76a8118ff8cec3d4ac1df2fa18ed68920e04071cd0d7"
+      },
+      {
+        "path": "cowlink-ncpmz.wasm",
+        "size": 33093,
+        "sha256": "d5370b658854ddeb47497644bda4d3e0810537c5b0a2da512e1907eb9dd1289a"
+      },
+      {
+        "path": "manifest.json",
+        "size": 159604,
+        "sha256": "185708b115c007e528fb246d7299b5bfe773d3210b879329db0207b82af01dc0"
+      },
+      {
+        "path": "runtime.json",
+        "size": 69910,
+        "sha256": "a343025cb23019ba30c9809e86d983ed4c018ee9549b0baf316ada0774e59032"
+      },
+      {
+        "path": "sources.tar.gz",
+        "size": 516146,
+        "sha256": "61460a6577bf991e9d23217e09b24caec236c93241ba7e74fccf55da7d3481ba"
+      }
+    ],
+    "limitations": [
+      "No downloaded program was executed; this is a byte/hash/source-binding audit.",
+      "This independent comparison does not change the hosted dependent job status.",
+      "Both artifacts belong to original preview fd900577, not a later preview.",
+      "Artifact ZIP containers have different hashes; their 26 extracted file contents are identical."
+    ]
+  },
+  "jobLogsArchive": {
+    "name": "original-source-job-logs.tar.gz",
+    "bytes": 60348,
+    "sha256": "87f1b9e575cef5e4a69fccd0714907783d15f2aad7ec8ef077468b33ca55162e",
+    "decompressedMembersMatchFullLogs": true,
+    "members": [
+      "job-144368737491.log",
+      "job-144368737987.log",
+      "job-144382020008.log"
+    ]
+  },
+  "limitations": [
+    "All results belong to old preview fd900577. No new preview or changed integration is qualified here.",
+    "The independent artifact audit, when attached, verifies current package bytes and source bindings; the dependent hosted package-byte comparison still has its own reported status.",
+    "macOS stdout JSON is interleaved with a subsequent unittest stderr line. Extraction removes only standalone test verdict lines; full originals are preserved.",
+    "Original-source cohorts deliberately select HOSTCC=cc and are separate from permissive direct-native qualification."
+  ]
+}

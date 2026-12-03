@@ -63,6 +63,14 @@ exactly the expected 63 focused methods, 7/147 EM44 static/live results and
 SDK, both reference emulators and Cowgol's EM compiler stages. The report ZIP
 was not downloaded; its upload identity is a log observation only.
 
+[All three original-source jobs](original-source-hosted/README.md) also pass:
+Linux and Intel macOS each reproduce all four generated-C fixed points, run
+46 native fixtures and pass 13 focused methods, then the dependent job
+compares their portable CP/M/Wasm compiler packages. Independent ZIP audits
+bind 674 source inputs, 20 prepared inputs, two runtime objects and 26
+byte-identical package files to the frozen source. The original ZIPs, all
+three complete logs and repeatable static audits are retained.
+
 Both jobs actually checked out preview `fd9005777fd9e0a3210c81d480536f4bd178fe22`,
 whose tree is identical to implementation `6ebaaa29`. Neither result is
 attributed to a different producer commit. Compressed complete logs, audit
