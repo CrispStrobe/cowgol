@@ -1,0 +1,29 @@
+{
+  "sourceCommit": "628df0a6196914718f9de444e3e188999bd77b26",
+  "files": [
+    {
+      "path": "rt/cgen/file.coh",
+      "sha256": "f435dddf802330571e8ce39a32523470928d630596951313b126eae2bfa71a58"
+    },
+    {
+      "path": "rt/cgen/cowgol.h",
+      "sha256": "eabb40181fdccbb3bb66218671b64dd5c64c3de8105005cca1143e0398e3423b"
+    },
+    {
+      "path": "bootstrap/cowfe-cgen.bootstrap.c",
+      "sha256": "910df1196d40718113575d05a71cc4f3627d0d4f9b078935220960f05a757da8"
+    },
+    {
+      "path": "bootstrap/cowbe-cgen.bootstrap.c",
+      "sha256": "4050d9164284019ebd3c427fa38905bb6fd900e67914e16eb364a7ef5850672e"
+    },
+    {
+      "path": "bootstrap/cowlink-cgen.bootstrap.c",
+      "sha256": "24b474794a26aaa2605b6426bb9661c68d5ebdc928462a8f15900770327a0332"
+    },
+    {
+      "path": "bootstrap/cowwrap.bootstrap.c",
+      "sha256": "e4cc7fffb8ba9df68511a821c1a6ad9ae72b58b04d38993649122aa0df9d1aff"
+    }
+  ]
+}

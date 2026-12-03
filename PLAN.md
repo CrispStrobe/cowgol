@@ -1,5 +1,31 @@
 # Cowgol development plan
 
+## Cgen buffered-close integrity continuation — 3 December 2026
+
+The continuation reconciles all 146 starting remote heads. Desktop/EM roadmap
+[PR #67](https://github.com/CrispStrobe/cowgol/pull/67) is integrated at
+`0d6d861b` after all three actual jobs passed with exact tree `15ed63ab`;
+main/master were fast-forward aligned. The saved Cgen failure observation and
+completed EM hosted audit are retained as parents of checkpoint `5f3403b6`.
+EM22 [#66](https://github.com/CrispStrobe/cowgol/pull/66) remains separate:
+its new file runtime still needs the two #65 repairs and fresh qualification.
+
+Implementation checkpoint `c0f6bffd` repairs `rt/cgen/file.coh`: a successful
+descriptor close now reports a retained buffered-write failure, while a real
+close errno keeps priority. All four checked-in bootstrap C files are
+regenerated through the maintained native provider and reach a byte-identical
+ncgen/nncgen fixed point. Shared FCB semantics and the existing read-error-only
+close contract are preserved.
+
+The [continuation record](reports/cgen-close-repair-20261203/README.md) keeps
+independent service faults, actual three-byte file limits, fresh recovery and
+all four compiler-stage exit-status controls. The original source produces
+eight expected assertion failures; the repaired normal and explicit reference
+cohorts each pass all three methods without skips. Routine host, normal native
+and Linux/macOS original-source workflows now run the new regression.
+Hosted acceptance and integration belong to the exact candidate being tested;
+desktop packages, additional hosts and full EM22/browser delivery remain open.
+
 ## Next milestone: integrated EM44 and desktop delivery — 3 December 2026
 
 The approved next work extends the existing SC/EM/W64 tasks with usable

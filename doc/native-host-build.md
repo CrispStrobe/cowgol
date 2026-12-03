@@ -16,6 +16,23 @@ The implementation supports Linux x86_64/aarch64. Local execution evidence is
 Linux x86_64; an architecture declaration is not an executed qualification.
 Other hosts keep explicit compiler overrides. No target ID is removed.
 
+### Buffered output failures
+
+The Cgen file runtime checks the full `pwrite` result and reports a retained
+buffered-write failure from `FCBClose`, even when closing the descriptor
+succeeds. The descriptor is still closed, and a real host close errno takes
+priority. The shared buffer remains marked failed; opening a fresh FCB provides
+recovery. Bytes already written to the filesystem are not rolled back.
+
+All four checked-in compiler bootstraps include this runtime repair. The
+[source-bound continuation](../reports/cgen-close-repair-20261203/README.md)
+records actual three-byte truncated outputs rejected by the frontend, backend,
+linker and wrapper, independent service faults, recovery and fixed-point
+regeneration. Run the required POSIX regression with
+`python3 tests/test_cgen_file_runtime.py -v`; it uses the normal host provider
+unless `HOSTCC` explicitly selects a reference compiler. This direct-stage
+contract is separate from the drivers' existing staged publication guarantees.
+
 ## Desktop host and application matrix
 
 The following is the 3 December 2026 delivery baseline. A native Cowgol

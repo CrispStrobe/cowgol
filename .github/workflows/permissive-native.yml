@@ -43,6 +43,7 @@ jobs:
           python3 tests/test_brickwright.py -v
           python3 tests/test_brickwright_build.py -v
           python3 tests/test_bootstrap_publication.py -v
+          python3 tests/test_cgen_file_runtime.py -v
           python3 tests/test_cpm_wasm_tools_build.py -v
       - name: Preserve source-bound build and execution receipts
         if: always()

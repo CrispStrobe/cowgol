@@ -154,6 +154,12 @@ Wasm use recorded independently.
       exit-status regressions. Apply the existing native/reproducibility/portable
       gates. The observation does not establish full-pipeline acceptance of a
       truncated intermediate, and #65's EM fix does not repair Cgen.
+      Implementation `c0f6bffd` now repairs the owning Cgen runtime and all four
+      generated bootstraps. The [continuation record](../reports/cgen-close-repair-20261203/README.md)
+      binds passing local service/real-file/stage controls and the original
+      eight failing assertions to their sources. Complete the candidate's
+      hosted native, original-source and portable-consumer gates before
+      integration; the remaining desktop delivery items are unchanged.
 - [ ] Keep Linux x86-64 passing; add actual Linux AArch64 and macOS ARM64
       build/run/package cohorts, retaining the existing Intel macOS cohort.
       On macOS qualify the selected native C compiler/SDK, runtime and Mach-O

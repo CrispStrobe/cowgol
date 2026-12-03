@@ -21,6 +21,9 @@ on:
       - 'tests/test_generator_ordering.py'
       - 'tests/test_newgen_ordering.py'
       - 'tests/verify_bootstrap_fixed_point.py'
+      - 'tests/test_cgen_file_runtime.py'
+      - 'tests/cgen/**'
+      - 'tests/em/fixtures/file-*.cow'
       - 'tests/cpm-wasm/**'
   pull_request:
     paths:
@@ -41,6 +44,9 @@ on:
       - 'tests/test_generator_ordering.py'
       - 'tests/test_newgen_ordering.py'
       - 'tests/verify_bootstrap_fixed_point.py'
+      - 'tests/test_cgen_file_runtime.py'
+      - 'tests/cgen/**'
+      - 'tests/em/fixtures/file-*.cow'
       - 'tests/cpm-wasm/**'
   workflow_dispatch:
 
@@ -114,6 +120,7 @@ jobs:
           python3 tests/test_generator_ordering.py -v
           python3 tests/test_newgen_ordering.py -v
           python3 tests/verify_bootstrap_fixed_point.py --output .obj/bootstrap-fixed-point.json
+          python3 tests/test_cgen_file_runtime.py -v
           "${MAKE:-make}" tests/+tests-nncgen
       - name: Independently regenerate and build two complete packages
         shell: bash
