@@ -152,7 +152,7 @@ def verify_native(path, system, arch):
                 if size != 24 or entry is not None:
                     raise SDKError("invalid native Mach-O entry command")
                 entry = struct.unpack_from("<Q", data, offset + 8)[0]
-            elif command in (0xC, 0x80000018, 0x8000001f, 0x80000023):
+            elif command in (0xC, 0x80000018, 0x8000001f, 0x20, 0x80000023):
                 if size < 24:
                     raise SDKError("truncated native Mach-O library command")
                 name_offset = struct.unpack_from("<I", data, offset + 8)[0]

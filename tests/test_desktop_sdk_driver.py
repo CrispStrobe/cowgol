@@ -257,6 +257,23 @@ class SDKDriverTests(unittest.TestCase):
             with self.subTest(bytes=len(content)), self.assertRaises(SDK.SDKError):
                 SDK.verify_native(path, "Darwin", "arm64")
 
+    def test_macho_rejects_foreign_lazy_dependency_alongside_system_runtime(self):
+        # Keep the valid system runtime and executable entry. An optional lazy
+        # load must not disappear from the runtime-contract inspection.
+        content = bytearray(macho())
+        count, command_bytes = struct.unpack_from("<II", content, 16)
+        lazy = bytearray(struct.pack("<IIIIII", 0x20, 0, 24, 0, 0, 0) +
+                         b"/tmp/foreign-lazy.dylib\0")
+        lazy += b"\0" * (-len(lazy) % 8)
+        struct.pack_into("<I", lazy, 4, len(lazy))
+        content[32 + command_bytes:32 + command_bytes + len(lazy)] = lazy
+        struct.pack_into("<II", content, 16, count + 1, command_bytes + len(lazy))
+        path = self.work / "foreign lazy dependency"
+        path.write_bytes(content)
+        path.chmod(0o755)
+        with self.assertRaisesRegex(SDK.SDKError, "non-system runtime dependency"):
+            SDK.verify_native(path, "Darwin", "arm64")
+
     def test_sdk_source_symlink_and_hardlink_outputs_are_rejected_before_execution(self):
         for target in (self.source, self.package / "rt/common.coh"):
             with self.subTest(target=target), mock.patch.object(SDK, "run") as called:

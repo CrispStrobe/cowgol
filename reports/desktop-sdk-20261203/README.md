@@ -56,6 +56,13 @@ graph spelling, consistently for all four stages and both generations.
 This is a build invocation repair; fixed-point and consumer checks remain
 unchanged. The corrected candidate requires a fresh complete execution.
 
+Independent image review also found that the standalone consumer omitted
+`LC_LAZY_LOAD_DYLIB` from its macOS dependency checks. The repair accounts for
+that command alongside normal, weak, re-exported and upward dylib loads. A
+separate synthetic image retains the valid system library and entry point,
+adds a foreign lazy dependency, and verifies refusal. This is a rejection
+control, not evidence of execution on a Mac.
+
 The initial path-based gate review selects 18 existing actual jobs across
 eight workflows, plus the four new desktop jobs. Recompute the final source
 diff before integration. Keep queued/cancelled/skipped jobs distinct from
