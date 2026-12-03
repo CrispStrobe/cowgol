@@ -89,6 +89,41 @@ names intermediate files after them.
 
 ## Qualification
 
+### Output publication
+
+The driver builds in private temporary directories. ACK's basename-derived
+intermediates never share the directory containing published output. Readable
+EM must carry the EM44 profile header; final EM images are checked against the
+complete loader format, and Linux i386 output against ACK's static ELF layout.
+Validation preserves ACK's optional ELF symbols and sections. These structural
+checks do not establish that arbitrary machine instructions execute correctly.
+
+Only successful, validated output is staged beside each destination and then
+replaced atomically. With `--emit-em`, both files finish compilation, validation
+and staging before either destination changes. Ordinary rename errors trigger
+rollback of files already published. Each rename is atomic; the pair is not a
+crash-atomic transaction across files or volumes. A failed rollback retains
+the previous bytes in a recovery file and reports its path. Compilation,
+validation and staging failures leave both older files
+intact, and failed builds do not leave partial new output.
+
+Destinations must be regular files without symlink or hardlink aliases. The
+driver rejects overlap with explicit source/link inputs, selected providers,
+its runtime/driver files, and the other requested output before running tools.
+The frontend's complete opened-file trace additionally protects actual Cowgol
+include files before publication, including names with nonstandard extensions.
+ACK inputs still require distinct basenames. Relative paths and paths containing
+spaces are accepted; destination control characters are rejected because the
+frontend's file trace is line based. `--link` and `--emit-em` require `--ack`. Tool startup and
+timeout errors produce a `build-em:` diagnostic and failure status.
+
+### Regression gates
+
+The dedicated EM workflow runs `tests/em/test_image.py` and
+`tests/em/test_publication.py`, including controlled partial output, invalid
+images, aliases, side-file isolation, paired publication and fresh recovery.
+These boundary checks supplement the real semantic suite below.
+
 `tests/em/check.py` compiles small programs and checks the code the backend
 chose (wrap masks, no trapping signed operations, helper calls, sign
 extension, workspace calls, read-only strings, case locals). Its live part

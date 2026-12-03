@@ -18,6 +18,24 @@ aggregate. Implementation and qualification proceed on
 source identities, results and remaining gates. Full browser packaging,
 installed host-tool runtime closure and D03 attribution remain open.
 
+## ACK EM output publication continuation — 3 December 2026
+
+Reconciled all 139 remote heads before this bounded SC04 follow-up. The ARM
+LLVM implementation (#57/#60) and direct EM44 backend (#61) are integrated;
+this continuation preserves open #62's extra ACK inputs and bidirectional
+Cowgol/C fixture. The shared roadmap in #59 is reviewed rather than recreated,
+and the older supplementary ARM evidence #58 remains separate.
+
+The [continuation record](reports/em-publication-20261203/README.md) preserves
+eight independently reproduced publication failures and incremental remote
+checkpoints on `work/em-safe-publication-20261203`. Private tool workspaces,
+complete EM44/static i386 validation, protected input paths and staged output
+publication repair the demonstrated loss of previous outputs and unrelated
+ACK intermediate-name collisions. Include-closure and recovery controls,
+real interpreter/i386 regressions, and current hosted gates must qualify the
+final candidate before integration. Provider/package reproducibility, browser
+EM ingress, wide-integer adoption and broader dependency closure remain open.
+
 ## Native Linux i386 LLVM continuation — 3 December 2026
 
 The [starting reconciliation](reports/lx386-llvm-20261203/remote-start.json)

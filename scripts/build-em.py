@@ -45,13 +45,16 @@ def tool(bindir, name):
     return path
 
 
-def run(argv, cwd=ROOT, env=None, timeout=300):
+def run(argv, cwd=ROOT, env=None, timeout=300, stdout_observer=None):
     command = [str(x) for x in argv]
     try:
         # A broken provider must not fill an unbounded in-memory pipe.
         with tempfile.TemporaryFile() as stdout, tempfile.TemporaryFile() as stderr:
             result = subprocess.run(command, cwd=cwd, env=env, stdout=stdout,
                                     stderr=stderr, timeout=timeout)
+            if result.returncode == 0 and stdout_observer is not None:
+                stdout.seek(0)
+                stdout_observer(stdout)
             stdout.seek(0)
             stderr.seek(0)
             result.stdout = stdout.read(MAX_DIAGNOSTIC_BYTES)
@@ -85,6 +88,8 @@ def protected_files(bindir):
 def check_destination(output, inputs):
     # Keep the leaf path: resolve() here would turn a symlink into its victim.
     output = Path(output).absolute()
+    if any(ord(character) < 32 for character in str(output)):
+        raise BuildError("output paths must not contain control characters")
     if output.is_symlink() or output.exists() and (
             not output.is_file() or output.stat().st_nlink != 1):
         raise BuildError("output must be a regular file without symlink or hardlink aliases: %s" % output)
@@ -105,12 +110,13 @@ def publish(outputs, inputs):
     destinations = [Path(destination).absolute() for _, destination, _ in outputs]
     with ExitStack() as cleanup:
         prepared = []
+        retained = set()
         for index, (source, destination, mode) in enumerate(outputs):
             protected = list(inputs) + destinations[:index] + destinations[index + 1:]
             destination = check_destination(destination, protected)
             destination.parent.mkdir(parents=True, exist_ok=True)
-            stage = Path(cleanup.enter_context(tempfile.TemporaryDirectory(
-                prefix=".cowgol-em-publish-", dir=destination.parent)))
+            stage = Path(tempfile.mkdtemp(prefix=".cowgol-em-publish-", dir=destination.parent))
+            cleanup.callback(lambda path=stage: None if path in retained else shutil.rmtree(path))
             candidate = stage / "candidate"
             shutil.copyfile(source, candidate)
             candidate.chmod(mode)
@@ -138,7 +144,11 @@ def publish(outputs, inputs):
                     else:
                         previous.replace(destination)
                 except OSError as restore_error:
-                    failures.append("%s: %s" % (destination, restore_error))
+                    recovery = ""
+                    if previous is not None:
+                        retained.add(previous.parent)
+                        recovery = "; previous bytes retained at %s" % previous
+                    failures.append("%s: %s%s" % (destination, restore_error, recovery))
             if failures:
                 raise BuildError("publication failed (%s); rollback failed: %s" %
                                  (error, "; ".join(failures))) from error
@@ -156,7 +166,7 @@ def validate_module(path):
             raise BuildError("cowlink did not produce an EM44 module")
 
 
-def compile_em(source, output, bindir, includes=(), work=None):
+def compile_em(source, output, bindir, includes=(), work=None, dependencies=None):
     """Compile one Cowgol program (plus the EM runtime) to readable EM."""
     source = input_file(source)
     inputs = [source] + protected_files(bindir)
@@ -167,7 +177,30 @@ def compile_em(source, output, bindir, includes=(), work=None):
         dirs = [source.parent, ROOT / "rt", RUNTIME] + [Path(d).resolve() for d in includes]
         flags = ["-I%s/" % d for d in dict.fromkeys(dirs)]
         cob, coo, rtcoo = scratch / "main.cob", scratch / "main.coo", scratch / "cowgol.coo"
-        run([tool(bindir, "cowfe-for-em")] + flags + [source, cob])
+        opened = []
+
+        def observe_inputs(stdout):
+            # LexerIncludeFile prints the actual opened paths. Use its complete
+            # trace instead of guessing Cowgol include syntax/search precedence.
+            # The diagnostic excerpt may be truncated; this stream is not.
+            while True:
+                line = stdout.readline(MAX_DIAGNOSTIC_BYTES + 1)
+                if not line:
+                    break
+                if len(line) > MAX_DIAGNOSTIC_BYTES:
+                    raise BuildError("Cowgol input trace line exceeds the diagnostic limit")
+                line = line.lstrip(b" ")
+                if line.startswith(b"> "):
+                    name = Path(os.fsdecode(line[2:].rstrip(b"\r\n")))
+                    opened.append(input_file(name if name.is_absolute() else ROOT / name))
+            if source not in opened:
+                raise BuildError("Cowgol frontend did not report its opened source files")
+
+        run([tool(bindir, "cowfe-for-em")] + flags + [source, cob], stdout_observer=observe_inputs)
+        inputs.extend(opened)
+        check_destination(output, inputs)
+        if dependencies is not None:
+            dependencies.extend(opened)
         run([tool(bindir, "cowbe-for-em"), cob, coo])
         run([tool(bindir, "cowwrap"), RUNTIME / "cowgol.cos", rtcoo])
         run([tool(bindir, "cowlink-for-em"), "-o", module, coo, rtcoo])
@@ -242,7 +275,9 @@ def main(argv=None):
             return 0
         with tempfile.TemporaryDirectory() as scratch:
             module = Path(scratch) / "program.e"
-            compile_em(args.source, module, args.bindir, args.includes)
+            compile_em(args.source, module, args.bindir, args.includes, dependencies=inputs)
+            for index, output in enumerate(outputs):
+                check_destination(output, inputs + outputs[:index] + outputs[index + 1:])
             image = Path(scratch) / "image"
             ack_build(args.ack, module, image, args.target, args.optimize, args.link)
             pending = []
