@@ -116,6 +116,12 @@ silently become resumable. Acceptance includes real guest entry, parent
 responsiveness, stale-result suppression, exact bytes and a successful next
 run on native/Node/browser workers. Unsupported APIs fail explicitly.
 
+Include ownership and cleanup controls: snapshot caller-owned source/input
+before asynchronous work, copy guest-backed values before host retention,
+and invalidate disposed instance views. Failure, trap, cancellation and
+partial initialization must release the resources owned by that session;
+check a fresh run for leaked handles, stale callbacks and reused guest state.
+
 ### SC03
 
 **Semantic regression catalogue and comparable benchmarks.** Owners:
@@ -130,6 +136,17 @@ vectors are applicable only to profiles that implement those semantics.
 Cross-language vectors include a semantic precondition or explicit expected
 difference. Preserve Cowgol wrapping and minimum/-1 behavior; agreement with
 an implementation is supplementary to an independent expected result.
+
+Share constrained-memory fixtures with ACK's small-board work. Verify static
+workspace liveness/overlay, complete call-graph paths and worst-case main
+stack separately from interrupt stacks/reservations on targets exposing
+interrupts. Include nested-call and main/interrupt overlap counterexamples,
+canaries/dirty-memory observations and expected rejection at capacity.
+An image that fits flash or matches console output does not prove that live
+arguments survive an interrupt. Preserve each target's actual memory/ABI
+contract; lack of interrupt support is an explicit capability, not a skipped
+proof. Test ownership/lifetime and cleanup of allocated resources at runtime
+boundaries without promising language-level unwinding where none exists.
 
 Measure compilation time, peak memory, payload/runtime/code size and execution
 cost on identical inputs, target/runtime contracts and host configurations.
@@ -360,6 +377,9 @@ close general EM44, firmware, application-WASM or native64 delivery.
 backend/runtime; Cowgol frontend/ABI adapters.
 Dependencies: EM01/EM02; SC03; W64-3 for native64 outputs.
 
+The existing-width EM06 pilot precedes W64-3. Its later native64 acceptance
+consumes W64-3; these are ordered sub-gates, not a circular prerequisite.
+
 Qualify target-by-target startup, image/loader, calling convention, memory,
 console/files/exit and image bounds. Start with one common 32-bit route,
 then actual 16-bit/legacy targets without assuming every ACK backend handles
@@ -418,7 +438,8 @@ or a JS number can represent every declared address.
 ### W64-3
 
 **Native 64-bit backends and OS/runtime delivery.** Owner: ACK.
-Dependencies: W64-1/W64-2, EM06 and per-platform runtime work.
+Dependencies: W64-1/W64-2, the existing-width EM06 pilot, and per-platform
+runtime work. The native64 EM06 sub-gates follow these backend implementations.
 
 Initial targets are Linux x86_64 and Linux AArch64, with independently
 specified ABI, object/executable format, startup, stack, helpers, library and
