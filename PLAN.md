@@ -2,7 +2,7 @@
 
 ## Shared toolchain and ACK EM programme — 3 December 2026
 
-**Approved scope; new implementation remains planned.** The current task
+**Approved scope.** The current task
 programme covers the earlier ACK/Cowgol/CrispBASIC comparison, Cowgol and
 CrispBASIC output through ACK EM, exact 64-bit integers in ACK, separately
 specified 64-bit machine models and native 64-bit backends. The detailed
@@ -10,13 +10,12 @@ specified 64-bit machine models and native 64-bit backends. The detailed
 dependencies, source entry points and acceptance; it complements the
 [existing portability roadmap](doc/wasm-portability-roadmap.md).
 
-At this planning checkpoint, main/master are
-`967d2cd42d8f3afe20ab582e8c6c1451bfbd35e5`. PRs #55/#56 are integrated.
-ARM/Thumb-2 implementation [#57](https://github.com/CrispStrobe/cowgol/pull/57)
-and evidence [#58](https://github.com/CrispStrobe/cowgol/pull/58) are open;
-reconcile their current heads/gates before overlapping work. Existing
-production defaults, target IDs and source-bound qualification are preserved.
-The dated progress notes below retain their original observations.
+Main and master include the ARM/Thumb-2 implementation from
+[#57](https://github.com/CrispStrobe/cowgol/pull/57) at `43c9e6fc`.
+[#58](https://github.com/CrispStrobe/cowgol/pull/58) preserves supplementary evidence.
+The native EM44 pilot in [#61](https://github.com/CrispStrobe/cowgol/pull/61)
+requires its remaining hosted gates before integration. Keep the existing
+production defaults, target IDs and source-bound qualification.
 
 ### New task ownership and acceptance
 
@@ -54,6 +53,25 @@ builds and references retained. Complete browser compilation, native
 execution, package reconstruction, consumer adoption and physical-device
 testing have separate gates. This planning change creates none of those
 passes; existing package-wide `defaultPayloadPolicySatisfied` remains false.
+
+## Native Linux ARM/Thumb-2 LLVM continuation — 3 December 2026
+
+The [starting reconciliation](reports/lxthumb2-llvm-20261203/remote-start.json)
+accounts for all 133 remote heads. PR #55 is integrated at `6c50cbb7` on
+main/master. Evidence-only PR #56 remains separate until its three current
+routine checks finish. Earlier experimental branches and checkpoints remain
+preserved; none supplies an unintegrated ARM provider implementation.
+
+The next bounded L05-TH prerequisite is a checked LLVM assembler/linker
+provider for the existing native `lxthumb2` target, with an explicit GNU
+reference selection. Preserve the A32 entry and Thumb-2 Linux syscall runtime,
+the 46 unchanged native fixture expectations, and the normal eight-target
+aggregate. Nineteen applicable hosted checks passed on the reconciled
+candidate `381e5e9e`. Main and master adopted the exact qualified tree at
+`43c9e6fc`. The
+[continuation report](reports/lxthumb2-llvm-20261203/README.md) records actual
+source identities, results and remaining gates. Full browser packaging,
+installed host-tool runtime closure and D03 attribution remain open.
 
 ## Native Linux i386 LLVM continuation — 3 December 2026
 

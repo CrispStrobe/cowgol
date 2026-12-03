@@ -35,7 +35,19 @@ def buildgasimpl(self, prefix, flags="", lflags="", deps=[]):
 
 @Rule
 def buildgasarm(self, name, srcs: Targets = None):
-    buildgasimpl(self, "arm-linux-gnueabihf")
+    if config.lxthumb2_provider == "gnu":
+        buildgasimpl(self, "arm-linux-gnueabihf")
+        return
+    if len(srcs) != 1:
+        raise ValueError("Linux ARM assembly requires exactly one source")
+    simplerule(
+        replaces=self,
+        ins=[srcs[0], "scripts/link-lxthumb2.py"],
+        outs=["=" + self.localname + ".elf"],
+        commands=["$(PYTHON) $[ins[1]] $[ins[0]] -o $[outs[0]]"],
+        deps=host_toolchain_inputs(),
+        label="ASM-LLVM-ARM",
+    )
 
 
 @Rule

@@ -1138,6 +1138,16 @@ Retain credits/history; do not contact upstream without authorization.
 
 ### L05
 
+**Native L05-TH prerequisite (3 December 2026): IMPLEMENTATION IN PROGRESS.**
+The [ARM/Thumb-2 continuation](../reports/lxthumb2-llvm-20261203/README.md)
+adds a checked Clang integrated-assembler and LLD provider for explicitly
+selected native `lxthumb2` builds, with `COWGOL_LXTHUMB2_PROVIDER=gnu` for
+references. The [contract](lxthumb2-llvm.md) preserves A32-to-Thumb interworking,
+the Linux syscall runtime and original fixture expectations. Source-bound
+local/hosted results and current integration state belong to the continuation
+record. Full L05-TH browser packaging, D03 and installed host-tool runtime
+closure remain open; the normal aggregate is unchanged.
+
 **Native L05-386 prerequisite (3 December 2026): QUALIFIED AND INTEGRATED.** The
 [LLVM continuation](../reports/lx386-llvm-20261203/README.md) replaces the
 explicitly selected native i386 final-stage default with a checked Clang/LLD
