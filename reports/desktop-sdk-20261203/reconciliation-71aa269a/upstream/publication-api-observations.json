@@ -1,0 +1,42 @@
+[
+  {
+    "url": "https://api.launchpad.net/1.0/~vriviere/+archive/ubuntu/ppa/+binarypub/209809590",
+    "observedAt": "2026-12-03T20:58:09.850905+00:00",
+    "status": 200,
+    "data": {
+      "self_link": "https://api.launchpad.net/1.0/~vriviere/+archive/ubuntu/ppa/+binarypub/209809590",
+      "resource_type_link": "https://api.launchpad.net/1.0/#binary_package_publishing_history",
+      "display_name": "binutils-m68k-atari-mint 2.30-mint-20180703-2ppa20240511101559~noble in noble amd64",
+      "component_name": "main",
+      "section_name": "devel",
+      "source_package_name": "binutils-m68k-atari-mint",
+      "source_package_version": "2.30-mint-20180703-2ppa20240511101559~noble",
+      "distro_arch_series_link": "https://api.launchpad.net/1.0/ubuntu/noble/amd64",
+      "phased_update_percentage": null,
+      "date_published": "2024-05-11T10:33:04.305566+00:00",
+      "scheduled_deletion_date": null,
+      "status": "Published",
+      "pocket": "Release",
+      "creator_link": null,
+      "date_created": "2024-05-11T10:25:11.545424+00:00",
+      "date_superseded": null,
+      "date_made_pending": null,
+      "date_removed": null,
+      "archive_link": "https://api.launchpad.net/1.0/~vriviere/+archive/ubuntu/ppa",
+      "copied_from_archive_link": null,
+      "removed_by_link": null,
+      "removal_comment": null,
+      "binary_package_name": "binutils-m68k-atari-mint",
+      "binary_package_version": "2.30-mint-20180703-2ppa20240511101559~noble",
+      "build_link": "https://api.launchpad.net/1.0/~vriviere/+archive/ubuntu/ppa/+build/28438717",
+      "architecture_specific": true,
+      "priority_name": "OPTIONAL",
+      "http_etag": "\"c25d192b31120e6f96ed44dba89902542d46c0f2-dffbf72dab1311e066c1344ef148d208fd6b4757\""
+    }
+  },
+  {
+    "url": "https://api.launchpad.net/1.0/~vriviere/+archive/ubuntu/ppa/+binarypub/209809590?ws.op=binaryFileUrls&include_meta=true",
+    "observedAt": "2026-12-03T20:58:15.367833+00:00",
+    "error": "HTTP Error 400: Bad Request"
+  }
+]

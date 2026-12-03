@@ -1,0 +1,94 @@
+{
+  "root": "/home/agent/cowgol-sdk-evidence-20261203",
+  "parent": "6d446d9402279d966b1993221328ff0e635e40cf",
+  "additionalParents": [
+    "71aa269a619744eb1392bc564a9854133b87d4e6"
+  ],
+  "baseTree": "cdb48500c6f189764ca256335b14008244988517",
+  "localHead": "eb70878b34368e3c9f15b58d5f676c565e156b1b",
+  "tree": "3d4b2e58bddb0f8a0275da7b0d8f4bf1ea7350ae",
+  "message": "Align evidence continuation with the reconciled SDK candidate\n\nPreserve all historical report appendices while bringing the evidence branch to the current SDK and integrated main source. All paths outside reports/ now match exact candidate 71aa269a. This branch reconciliation makes no new hosted qualification claim.",
+  "entries": [
+    {
+      "path": ".github/workflows/ack-em.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "795f3c712d251cf8367e6017b10510831f8c7c49"
+    },
+    {
+      "path": ".github/workflows/ccpp.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "672b430108356e0195c8c52f6198213e489cd3f3"
+    },
+    {
+      "path": ".github/workflows/desktop-cgen.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2af68bd311c4cf43687e6332da79d944780f3e34"
+    },
+    {
+      "path": "doc/ack-em22-backend.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ddab40d33b0f5723e53a33ac8c42e76894bc975f"
+    },
+    {
+      "path": "doc/desktop-sdk.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "92ab9e70ae251f1497ca31359fa2f0ced02e1c0e"
+    },
+    {
+      "path": "reports/desktop-sdk-20261203/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d9984fb37d4434ecccf67f6cd6e0bc0debbe3d98"
+    },
+    {
+      "path": "scripts/build-em.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "075f06a7bdccabc168630bf48c108100b3f282bd"
+    },
+    {
+      "path": "scripts/desktop-sdk-driver.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d0f78ae460ad3eef2b7322eac3583e997ad928e2"
+    },
+    {
+      "path": "scripts/em_image.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5e6ad93e93fb22aa0853ed8da540d668751fd24d"
+    },
+    {
+      "path": "scripts/install-atari-mint-binutils.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "8ffbc8b93c1b52e1349263eebcaeece896329b0d"
+    },
+    {
+      "path": "tests/em/check.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e059c61f2a8afa600aa389921aa9eb3cf269469"
+    },
+    {
+      "path": "tests/em/test_image.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "741d370650e27adb11993eb52d7e15a6e16ebe2e"
+    },
+    {
+      "path": "tests/test_desktop_sdk_driver.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aeb5a8abb2de2052d8a15ac06df24bb26077a2b9"
+    }
+  ],
+  "nonReportTreeMatches": "71aa269a619744eb1392bc564a9854133b87d4e6",
+  "reportOnlyDeltaPaths": 189,
+  "remoteHead": "296067f4a16c4914c76adfc28f50444b856a00e2"
+}
