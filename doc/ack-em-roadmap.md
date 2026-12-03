@@ -17,6 +17,16 @@ delivery, wider models and native64 adoption remain open. Publication safety
 handling [#65](https://github.com/CrispStrobe/cowgol/pull/65) have their own
 source-bound qualification and integration gates.
 
+The approved delivery extension below turns those increments into a usable
+desktop and browser toolchain. [PLAN](../PLAN.md#next-milestone-integrated-em44-and-desktop-delivery--3-december-2026)
+records the dated branch/PR state, including the separate EM22 proposal #66.
+Its implementation is not part of this document's #65 source baseline.
+ACK already supplies public EM44 Wasm ingress and a runner through
+[#133](https://github.com/CrispStrobe/ack/pull/133) and
+[#135](https://github.com/CrispStrobe/ack/pull/135), with Node execution
+evidence. Cowgol still needs its portable EM producer and complete packaged
+browser execution; supplier API availability alone does not close EM05.
+
 The initial planning observation inspected Cowgol base
 `967d2cd42d8f3afe20ab582e8c6c1451bfbd35e5`, with main/master aligned.
 Native i386 LLVM implementation [#55](https://github.com/CrispStrobe/cowgol/pull/55)
@@ -74,6 +84,161 @@ Do not merge the parsers or force one internal IR. Reuse an assembler, runtime
 helper or validator only after qualifying its input dialect, object/image
 format, ABI, licensing and diagnostic behavior. An owned raw CP/M assembler
 is not automatically an ACK relocatable-object assembler.
+
+## Integrated EM44 and desktop delivery
+
+This is the next delivery milestone within the existing shared IDs. ACK owns
+the [canonical programme](https://github.com/CrispStrobe/ack/blob/docs/shared-em-64bit-roadmap-20261203/doc/SHARED-TOOLCHAIN-ROADMAP.md);
+Cowgol owns its compiler stages, language/runtime semantics, packages and
+consumer acceptance below. Each implementation increment names an owner and
+reviewer and records the applicable supplier and consumer revisions.
+
+### Preserve one qualified implementation baseline
+
+**Owners: Cowgol build/runtime maintainers; IDs EM02/EM06, SC03/SC04/SC07.**
+
+- [ ] Reconcile the main/master histories and the recorded #63 → #64 → #58 →
+      #65 sequence. Preserve the frozen implementation producers and original
+      artifacts; run gates on the actual prospective integration tree. Publish
+      the resulting current documentation on the repository's default branch.
+- [ ] Preserve the EM44 baseline of 46 normal programs, edge cases and the
+      Cowgol/C fixture: 48 programs and 144 executions across the full EM
+      interpreter, Linux i386 and optimized Linux i386. Keep expected bytes
+      and successful completion independent of the emitter under test.
+- [ ] Reconcile EM22 proposal #66 with that combined baseline. Extend the
+      staged-output/image/dependency controls to its model and CP/M images;
+      port incomplete-write and close/flush-error behavior to `rt/em22`.
+      Retain EM44 foreign-call coverage, then qualify EM22 wrappers separately.
+- [ ] Preserve EM22's bounded heap, case-slot frame sizing and actual CP/M
+      stack/address-space checks. Declare 8.3 filenames, record-rounded file
+      lengths and console newline rules as target behavior. Record the
+      ineffective 16-bit division-guard mutation; add a discriminating control
+      before advertising that guard on another target. Do not equate full
+      EM22 execution with compact EMVM acceptance.
+
+Completion requires the reconciled source, actual current gates, original
+negative controls, remaining limits and documentation to agree. A local
+report from the earlier 47-program baseline does not close interoperability
+or publication/runtime regressions added later.
+
+### Deliver desktop tools and applications through Cgen
+
+**Owners: Cowgol host/build/release maintainers; IDs SC01/SC04/SC05/SC07/SC08.**
+
+Use the existing Cgen language implementation for the first modern desktop
+deliverables. Linux x86-64 native tools/applications and Intel macOS's explicit
+system-compiler route already have execution evidence. The normal Linux
+driver declares AArch64; Apple Silicon and Windows require their own gates.
+The [host matrix](native-host-build.md#desktop-host-and-application-matrix)
+is the local contract, with compiler host, native output, interpreter and
+Wasm use recorded independently.
+
+- [ ] Keep Linux x86-64 passing; add actual Linux AArch64 and macOS ARM64
+      build/run/package cohorts, retaining the existing Intel macOS cohort.
+      On macOS qualify the selected native C compiler/SDK, runtime and Mach-O
+      output; a passing Intel job does not qualify Apple Silicon.
+- [ ] Add Windows x64 as an explicit native host/provider route. Check the
+      generated C/runtime, executable naming and PE ABI, subprocess argument
+      boundaries, paths with spaces/Unicode, binary I/O, filesystem errors and
+      cleanup. Select and inventory its C toolchain/runtime before choosing
+      package format. Windows ARM64 follows with its own native execution gate.
+- [ ] Execute the existing semantic and compiler/bootstrap fixtures with the
+      selected provider, build a user's sample program with the extracted SDK,
+      run its native output, and repeat after relocation without the source
+      checkout/build directory. Test missing/mismatched runtime and provider
+      failures while preserving published outputs.
+- [ ] Declare source builds, CI artifacts and published binary packages
+      separately. Keep architecture/OS, compiler host, generated application
+      ABI and supported runtime services in SC01; do not infer one from a
+      shared CPU name or from a Node/Wasm test.
+
+Cgen desktop delivery is independent of W64-3's new ACK native backends.
+Cowgol can use a qualified 64-bit host C compiler to build a desktop
+application while its EM route retains a narrower model. Wider EM arithmetic,
+pointers and addressability remain W64-4 work with their own acceptance.
+
+### Package the full EM runner and reference
+
+**Owners: ACK runner/API maintainers and Cowgol integration maintainers;
+IDs EM01/EM05, SC02/SC03/SC06/SC07.**
+
+The full interpreter is already useful as an executable backend reference:
+the same Cowgol EM module is compared with native output, and the shared
+runtime/call contract can be tested before another native backend is ready.
+The next product is a versioned native/Wasm runner package with a declared
+EM image/profile/runtime contract and a stable session interface.
+
+- [ ] Specify load/validate/start, byte stdin/stdout/stderr, arguments/files,
+      exit/trap diagnostics, cancellation/limits, restart and dispose. Use
+      SC02 ownership and fresh-state rules; bind source maps and artifacts to
+      the active session. Qualify each native host and browser package from
+      the actual shipped assets.
+- [ ] Add a deterministic instruction budget and resumable interpreter hooks
+      for yielding, pausing and stepping, with exact budget-exhaustion and
+      fresh-recovery fixtures. Current deadline/cancellation by worker
+      termination is a different control; do not describe it as an
+      instruction counter or resumable execution. Preserve the same guest
+      results with instrumentation enabled and disabled.
+- [ ] Preserve a full-interpreter reference mode with explicit diagnostics,
+      trap and instruction coverage. Compare interpreter/native and
+      optimized/unoptimized behavior using SC03; benchmark startup, steady
+      execution, memory and download/package size without promising a speed
+      improvement from interpretation.
+- [ ] Implement SC06 source locations, breakpoints, pause/continue,
+      step-in/over/out and typed workspace inspection through supplier hooks.
+      Map static workspace reuse to the live Cowgol routine; reject stale maps
+      and out-of-lifetime values. A trace or worker cancellation is not a
+      source stepper. Native and browser UI adapters need their own tests.
+- [ ] Keep the compact integer-only EMVM distinct in names, images, admitted
+      operations, memory limits, runtime and qualification. Choose it for a
+      measured constrained-runtime use case; full-EM tests do not qualify it.
+
+### Complete and publish the actual products
+
+**Owners: Cowgol packaging, ACK stage/runner packaging and each consumer;
+IDs EM05, SC04/SC05/SC07/SC08.**
+
+- [ ] Package portable Cowgol frontend/backend/linker/runtime stages for the
+      selected EM model and connect the complete browser source → EM → ACK
+      encode/link → full-interpreter chain. Execute programs from the shipped
+      offline bundle in Node and declared browser engines; a hidden native
+      compiler/service does not satisfy this route. Keep C02 final application
+      Wasm and X02 DOS production as separately tested deliverables.
+- [ ] Publish immutable versioned compiler/tool SDKs, native/Wasm full-EM
+      runner packages and sample application outputs with explicit product
+      identities. Include runtime archives/headers, required stage files,
+      manifests, source provenance, notices, digests and usage examples.
+      An SDK must build the sample; an application artifact must execute;
+      neither is established by uploading generated C/EM.
+- [ ] Reconstruct packages from frozen inputs and compare declared payloads;
+      validate extraction, permissions, executable discovery, offline assets
+      and relocation. Prove the released bytes work after hiding producer
+      staging paths. Retain source-bound receipts durably with a version/tag;
+      expiring CI artifacts alone do not complete release delivery.
+- [ ] Inventory ACK's selected driver/stages, startup, C/runtime helpers and
+      runner along with Cowgol's providers. Preserve actual licence notices;
+      qualify the normal permissive production closure and keep GPL/copyleft
+      reference or legacy build choices explicit and optional. Installed
+      host/SDK and OS-runtime boundaries remain declared until reviewed.
+- [ ] Promote the exact supplier package in Brickwright/other consumers only
+      after end-to-end execution, lifecycle/failure controls and offline
+      extraction pass. Generate current status from these receipts through
+      SC08 rather than calling a working branch or a CI upload a release.
+
+### Add further platforms selectively
+
+**Owners: the proposing platform maintainer and its consumer; IDs SC01/SC03/
+SC05/SC07, EM06 and W64-4 when applicable.**
+
+After the desktop milestone, Linux RV64, FreeBSD and RP2350 are candidates
+for separately scoped follow-ons. Each proposal names a real workload,
+runtime/services, provider/licence closure, maintenance owner and measurable
+acceptance before adding a catalog entry. Linux RV64 needs its ELF/ABI and
+execution route; FreeBSD needs its OS ABI, startup, files/console and package
+integration; RP2350 needs explicit CPU/core mode, SDK or owned startup,
+flash/RAM/interrupt/peripheral contracts and board evidence. RP2040 SRAM-only
+results do not qualify RP2350. Stage build, CPU/OS execution and physical
+hardware claims separately. Broad platform counts are not an exit criterion.
 
 ## Shared work packages
 
@@ -365,9 +530,12 @@ and runtime packages; consumer for application integration.
 Dependencies: EM01/EM02, SC02/SC05/SC07.
 
 Build the real Cowgol EM frontend/backend/linker/runtime stages for portable
-use, add an explicit ACK EM-source entry and runtime/profile selector, then
-run the complete advertised chain in a worker. The current general ACK
-source-language facade must not be assumed to accept arbitrary EM input.
+use, pin ACK's implemented public EM44 ingress/runner and its supported
+runtime/profile selector, then run the complete advertised chain in a worker.
+ACK's #133/#135 Node evidence is a supplier starting point; Cowgol browser
+producer, asset closure, actual browser execution and consumer adoption still
+need their own receipts. Additional models or source-language entry points
+must be negotiated explicitly rather than inferred from the EM44 API.
 Full interpreter and compact EMVM have different instruction/runtime scopes;
 declare which is used. A returned EM file is not an application WASM module.
 
@@ -455,8 +623,10 @@ runtime work. The native64 EM06 sub-gates follow these backend implementations.
 
 Initial targets are Linux x86_64 and Linux AArch64, with independently
 specified ABI, object/executable format, startup, stack, helpers, library and
-syscall contracts. macOS and Windows require their own ABI/object/startup/
-runtime/signing/distribution qualification; CPU support is not OS support.
+syscall contracts. Follow with macOS ARM64 and Intel x64, then Windows x64
+and Windows ARM64; each requires its own ABI/object/startup/runtime/signing/
+distribution qualification. CPU support is not OS support. This ACK backend
+sequence is independent of the earlier Cgen desktop delivery milestone.
 Cowgol contributes original-source programs and wrapper/memory tests.
 Require actual emitted native image execution and reproducible/relocatable
 distribution evidence; host-running-64-bit compiler tests are insufficient.

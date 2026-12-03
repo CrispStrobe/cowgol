@@ -2,10 +2,33 @@
 
 ## Current programme — 3 December 2026
 
+The approved next milestone is
+[integrated EM44 and desktop delivery](ack-em-roadmap.md#integrated-em44-and-desktop-delivery).
+It extends the existing task IDs with Cgen desktop qualification/distribution,
+versioned full-EM native/Wasm runner and debugger contracts, complete browser
+Cowgol EM compilation and durable source-bound releases. The
+[current PLAN checkpoint](../PLAN.md#next-milestone-integrated-em44-and-desktop-delivery--3-december-2026)
+records the open integration stack and EM22 proposal; implementations and
+earlier receipts keep their own qualification boundaries.
+
+| Existing task | Next milestone responsibility |
+| --- | --- |
+| T01, C01, D02, P02 | SC01/SC04/SC07/SC08 desktop matrix, native Cgen tools/applications and extracted/relocated SDK execution. Qualify Linux AArch64 and Apple Silicon, retain Linux x86-64/Intel macOS, then scope Windows x64/ARM64 separately. |
+| P04 and typed host callbacks | SC02/SC06 native/Wasm full-EM session, ownership, failure/recovery and source-debugger conformance. The compact EMVM remains a separate profile. |
+| T02, P03, D01-D03 | SC03/SC04/SC05 exact semantic baselines, reproducibility, ACK dependency inventory and durable releases with actual notices and source/artifact identities. |
+| C02, X02, L05 and other portable target cards | EM05 completes the actual Cowgol/ACK browser compiler and runner chain. It does not replace application-Wasm, DOS image or native platform finishing/execution requirements. |
+
+The native EM44 subset and basic interoperability are implemented; the shared
+delivery milestone remains open. EM22 proposal #66 must preserve the newer
+48-program EM44 baseline and inherit output/file-runtime repairs. Cgen
+desktop binaries do not wait for ACK W64-3; wide EM values, address models
+and native64 adoption remain separately gated. Linux RV64, FreeBSD and
+RP2350 follow only a named workload and independently scoped platform gates.
+
 The [ACK EM and shared toolchain roadmap](ack-em-roadmap.md) adds the approved
 cross-project work without replacing the task cards below. All new SC, EM
-and W64 items are planned until their own implementation, artifact and
-execution evidence is recorded. Read the current [PLAN](../PLAN.md) before
+and W64 completion claims require their own implementation, artifact and
+execution evidence. Read the current [PLAN](../PLAN.md) before
 choosing work; its new index links each shared ID and owning acceptance card.
 
 The inspected default/main source is
