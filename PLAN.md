@@ -24,12 +24,19 @@ All 98 images pass independent 4/16/64 KiB mapping checks, and all 1,400
 copied source-file bindings match the frozen Git tree. Actual execution is
 QEMU on a 4 KiB host; larger-page kernel execution is not claimed.
 
-Reconciliation `1c65ff54` incorporates PR #56's reviewed i386 evidence;
-its source-equality receipt confirms that only PLAN, the roadmap and prior
-i386 reports changed. The final code review records no outstanding concrete
-defect. Current-head hosted jobs and the prospective merge tree remain
-integration gates. The separate evidence branch preserves exact sources,
-raw receipts and earlier results without moving the implementation producer.
+Reconciliation `1c65ff54` incorporates PR #56's reviewed i386 evidence.
+A subsequent hosted failure exposed Ubuntu GNU's 4 KiB reference layout;
+PR #60 corrected that reference-only requirement while retaining LLVM's
+strict 4/16/64 KiB gate. Final candidate `381e5e9e`, hosted checkout
+`eea910d4` and PR #57 integration `43c9e6fc` all share tree `172c1402`.
+All **19 actual hosted jobs** passed; 14 skipped placeholders are excluded.
+The [completed hosted audit](reports/lxthumb2-llvm-20261203/hosted-381e5e9e/README.md)
+retains all successful logs, the original failed ARM log and the independently
+verified ARM archive: 1,400 source bindings, 201 command records, 46 LLVM and
+46 GNU executions, 52 LLVM images satisfying all three page sizes and 46 GNU
+images satisfying the 4 KiB execution contract. Earlier local results retain
+their original source identities. Native L05-TH is qualified and integrated;
+evidence PR #58 has its own routine and integration gates.
 Full L05-TH browser packaging, installed host-tool runtime closure and D03
 attribution remain open; package-wide policy satisfaction remains false.
 

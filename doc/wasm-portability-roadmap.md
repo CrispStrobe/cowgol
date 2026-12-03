@@ -1091,16 +1091,21 @@ Retain credits/history; do not contact upstream without authorization.
 
 ### L05
 
-**Native L05-TH prerequisite (3 December 2026): IMPLEMENTED AND LOCALLY QUALIFIED.**
+**Native L05-TH prerequisite (3 December 2026): QUALIFIED AND INTEGRATED.**
 The [ARM/Thumb-2 continuation](../reports/lxthumb2-llvm-20261203/README.md)
 adds a checked Clang integrated-assembler and LLD provider for explicitly
 selected native `lxthumb2` builds, with `COWGOL_LXTHUMB2_PROVIDER=gnu` for
 references. The [contract](lxthumb2-llvm.md) preserves A32-to-Thumb interworking,
 the Linux syscall runtime and original fixture expectations. Source-bound
 local/hosted results and current integration state belong to the continuation
-record. Final clean `df6ae4a6` passes 66 focused methods and both isolated
-ARM methods, including 46 LLVM and 46 GNU fixture executions and independent
-4/16/64 KiB load geometry. Current-head hosted and integration gates remain.
+record. Final implementation `381e5e9e` passed all 19 actual hosted jobs and
+merged through PR #57 at `43c9e6fc` with exact tree `172c1402`. The
+[completed audit](../reports/lxthumb2-llvm-20261203/hosted-381e5e9e/README.md)
+preserves the original GNU reference failure, all final logs and the checked
+ARM archive: 46 LLVM and 46 GNU fixture executions, strict 4/16/64 KiB LLVM
+geometry and the host-default GNU 4 KiB reference contract. Prior local
+results retain producer `df6ae4a6`. Evidence PR #58 has its own current-tree
+routine and integration gates.
 Full L05-TH browser packaging, D03 and installed host-tool runtime
 closure remain open; the normal aggregate is unchanged.
 

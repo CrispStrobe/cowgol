@@ -107,7 +107,36 @@ are retained. The final correction is ARM-specific; the earlier full i386
 integration replay is not relabeled as a later-source run. Current hosted
 qualification includes its own i386 preservation gate.
 
-## Remaining gates and limits
+## Completed hosted qualification and implementation integration
+
+The subsequent hosted run exposed a narrower reference-only mismatch:
+Ubuntu's GNU output qualified for 4 KiB execution, while the initial test
+also required its 16/64 KiB geometry. PR #60 corrected that reference contract
+without changing production LLVM's strict three-page-size requirement.
+Its final candidate `381e5e9e`, hosted checkout `eea910d4` and PR #57 merge
+`43c9e6fc` all have exact tree `172c1402`.
+
+All **19 actual jobs in nine workflows passed**, with **14 skipped placeholders**
+excluded. The [completed audit](hosted-381e5e9e/README.md) preserves all 19
+successful decoded logs and the original failed ARM log. It independently
+verifies the critical ARM archive's GitHub digest, 1,400 exact-source bindings,
+201 command stream/status records, 46 LLVM and 46 GNU fixture executions,
+52 LLVM image geometries and 46 GNU 4 KiB geometries. Its scope is explicit:
+other workflow job/log identities are checked, but their unrelated archives
+have not all been independently re-audited here.
+
+The native L05-TH prerequisite is qualified and integrated. Evidence PR #58
+still needs reconciliation with the current integration branch, its own
+routine checks and an unchanged prospective tree. Full browser packaging,
+installed host-tool runtime closure and D03 attribution remain open.
+Larger-page kernel and physical-device execution remain unqualified;
+package-wide policy satisfaction remains false.
+
+## Historical pending observation at 06:22 UTC
+
+The following is the preserved earlier handoff, before the hosted failure,
+reference repair and completed integration recorded above. Its pending state
+is historical and does not describe the current implementation.
 
 The [final code review](final-review.md) records no outstanding concrete defect
 on exact candidate `df6ae4a6`. The [earlier hosted snapshot](hosted-df6ae4a6-pending.json)

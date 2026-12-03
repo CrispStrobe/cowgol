@@ -1,0 +1,25 @@
+{
+  "implementation": "381e5e9e3887326c4cd9f0bedf0d9e173ea9bd07",
+  "tree": "172c140266771b837d68af4e53afa131ae38a960",
+  "hostedCheckout": "eea910d415f927e342dd69c35543cfdee17d3daa",
+  "integration": "43c9e6fc2631b5f6e65b137211770a0c8ed492b7",
+  "artifactSha256": "63c39c85da034c8bd66e86426eaf19bdebc5b85470dbfc6ada2f926312f90d37",
+  "artifactBytes": 1032333,
+  "artifactFiles": 783,
+  "successfulHostedJobs": 19,
+  "excludedSkippedJobs": 14,
+  "decodedLogsVerified": 20,
+  "sourceBindingsVerified": 1400,
+  "commandsVerified": 201,
+  "expectedFailedCommands": 3,
+  "llvmFixtureExecutions": 46,
+  "gnuReferenceExecutions": 46,
+  "llvmImagesPassingAllThreePageSizes": 52,
+  "gnuImagesPassing4KiB": 46,
+  "gnuLargerPageFailures": {
+    "16384": 46,
+    "65536": 46
+  },
+  "largerPageKernelExecutionQualified": false,
+  "scope": "Archived data and exact-source audit; no fresh guest execution."
+}
