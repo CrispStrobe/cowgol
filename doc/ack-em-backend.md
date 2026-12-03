@@ -70,12 +70,30 @@ returns 0. Runtime services call `write`, `read`, `open`, `creat`, `lseek`,
 `bss` block. File creation uses `creat` and reopens for update, because the
 V7-style `open` in ACK's EM library cannot create files.
 
+## Calling C and being called from C
+
+Cowgol's own `@extern` links Cowgol modules to each other; foreign code uses
+explicit wrappers. `scripts/build-em.py --link file.c` (or any other ACK
+input) links further modules into the same EM44 program.
+
+* **Cowgol to C:** a small Cowgol subroutine pushes its workspace values with
+  the C convention and calls the C function in inline EM
+  (`loe x`, `cal $c_scale`, `asp 4`, `lfr 4`, `ste r`).
+* **C to Cowgol:** Cowgol passes a procedure identifier (`lpi Square`) and the
+  addresses of the workspace variables that carry its inputs and outputs; C
+  stores the inputs, calls through the function pointer and reads the outputs.
+
+`tests/em/interop.test.cow` with `tests/em/interop.c` checks both directions
+on the interpreter and linux386. Inputs need distinct basenames, because ACK
+names intermediate files after them.
+
 ## Qualification
 
 `tests/em/check.py` compiles small programs and checks the code the backend
 chose (wrap masks, no trapping signed operations, helper calls, sign
 extension, workspace calls, read-only strings, case locals). Its live part
-builds every program of the normal test suite (`tests/build.py` `TESTS`) to
+builds every program of the normal test suite (`tests/build.py` `TESTS`) and
+the EM-specific programs in `tests/em` (edge cases and C interoperability) to
 EM and requires the exact `.good` output on ACK's EM interpreter and on
 linux386 (`qemu-i386`, with and without ACK's `-O`), all from the same EM
 module.
