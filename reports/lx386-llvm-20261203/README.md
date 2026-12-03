@@ -3,11 +3,17 @@
 ## Current outcome
 
 The checked LLVM provider is implemented in [PR #55](https://github.com/CrispStrobe/cowgol/pull/55)
-and cleanly qualified locally at commit
+and its initial local qualification belongs to commit
 `702efd87db0057fcda946d4c2a857b0fc8397759`, tree
 `c97beecaa13bbcdd5188873d933b7e9f92c29f76`. The implementation is saved
-remotely. Its hosted acceptance and integration remain pending in this
-checkpoint; local results are not substituted for hosted passes.
+remotely. The initial hosted i386 job **failed** when the maintained division
+consumer could not find a compiler executable in the clean selected-target
+build. The earlier local consumer run had prior core exports and did not
+exercise that discovery boundary. The failing job and its passing earlier
+steps are preserved below; hosted acceptance and integration remain pending.
+The compatibility job also failed its Amiga component-record check because
+two shared build-input hashes still described the baseline source. Neither
+failed job is accepted as a passing gate.
 
 The implementation selects Clang's integrated assembler and ELF LLD for
 explicit native `lx386` builds, preserves the existing Cowgol backend and
@@ -50,12 +56,12 @@ implementation:
   invoked filenames, retaining LLVM's driver-mode basename. Both final test
   providers use relative paths containing spaces.
 
-The independent final review found no further important concrete defect in
-this bounded scope. It also checked the actual inventory defaults and the
+The independent pre-hosted review found no further important concrete defect
+at that point. It also checked the actual inventory defaults and the
 new workflow's eligibility. Native LLVM adoption does not reinterpret any
 separately pinned private-corpus GNU results as LLVM evidence.
 
-## Clean local qualification
+## Initial local qualification at 702efd87
 
 [Machine-readable summary](local-qualification.json),
 [complete integration receipt](local-receipt.json),
@@ -87,6 +93,10 @@ GNU comparison was explicitly required for this replay, so missing tools
 could not silently skip that gate. The 46 GNU and LLVM ELF files are **not
 byte-identical**: their independent layouts differ. The successful equality
 claim is the unchanged source/expected behavior, with exact exit statuses.
+The focused console/division commands used a populated root build; their
+passes are retained but are not clean selected-target discovery evidence.
+The two integration cohorts were source-isolated and clean, but did not yet
+run these consumer commands. The hosted failure exposed that coverage gap.
 
 The separate [arithmetic receipt](arithmetic-receipt.json) uses the existing
 public division helper for each of 8, 16 and 32 bits. Each width produces all
@@ -121,6 +131,41 @@ The preliminary run remains bound to **dirty** `d1b86730`, tree `13887ec5`,
 and used absolute provider wrappers. It passed two methods in 140.635 seconds
 but is not relabeled as the later clean producer or as relative-path evidence.
 Its full source inventory records that historical working state.
+
+## Preserved initial hosted failure
+
+The [failed i386 job](https://github.com/CrispStrobe/cowgol/actions/runs/47037059265/job/144015786381)
+used checkout `818f03e7`, whose tree equals candidate `702efd87` exactly.
+Its 18 image checks, 24 inventory checks, both isolated integration methods
+and two console methods passed. The division consumer failed before running
+its program: its helper checked exported `bin` tools and internal `.exe`
+names, while the selected native build produced extensionless internal tools.
+
+The [failure receipt](hosted-failure-702efd87.json) binds the unchanged
+[GitHub archive](hosted-failure-702efd87.zip),
+[member manifest](hosted-failure-702efd87.zip.members.json),
+[complete job log](hosted-failure-702efd87.log), and
+[independent audit](hosted-failure-702efd87-audit.json). The downloaded archive
+matches GitHub's 928,793-byte size and SHA-256 digest; all 781 entries pass CRC
+and member hashing. The audit verifies both 695-file inventories against
+frozen Git bytes, all 200 command-log pairs, 52 images and all 46 unchanged
+fixture/reference comparisons. These checks qualify the passing steps only;
+the complete hosted job remains failed. The repair must run the maintained
+consumers inside a source-isolated selected-only build on a fresh candidate.
+
+The [compatibility job](https://github.com/CrispStrobe/cowgol/actions/runs/47037835277/job/144018526366)
+completed its full native build, then the Amiga isolated gate rejected stale
+component hashes for `src/toolchains.py` and `native_targets.py`. No isolated
+Amiga build command had run when this assertion failed. Its
+[failure receipt](hosted-compat-failure-702efd87.json),
+[unchanged artifact](hosted-compat-failure-702efd87.zip),
+[member manifest](hosted-compat-failure-702efd87.zip.members.json),
+[full log archive](hosted-compat-failure-702efd87-logs.zip), and
+[independent audit](hosted-compat-failure-702efd87-audit.json) preserve that
+attempt separately. The artifact matches GitHub's 152,249-byte size and
+SHA-256 digest; its 464 entries pass CRC and member hashing. Refreshing the
+two hashes requires review of unchanged Amiga-specific behavior followed by
+a fresh hosted gate; a record repair alone does not qualify execution.
 
 ## Hosted and integration gates
 

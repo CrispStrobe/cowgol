@@ -19,7 +19,15 @@ provider/input failure-preservation and recovery controls. All 695 copied
 source files in each of two cohorts match the frozen Git tree. The
 [continuation report](reports/lx386-llvm-20261203/README.md) preserves the
 source-bound archives, arithmetic checks, independent review and current
-hosted/integration state. Hosted gates remain separate from local passes. This is a native prerequisite
+hosted/integration state. The first hosted i386 job passed its image,
+inventory, isolated integration and console steps, then failed because the
+division test did not discover extensionless tools in a clean selected-target
+build. The unchanged failing archive/log and scope of its passing steps are
+preserved. Repair that lookup and include these consumers in the isolated
+gate before accepting a new candidate. Hosted gates remain separate from
+local passes. The compatibility job also rejected two stale shared-input
+hashes in the Amiga component record before isolated execution; preserve
+that failure and refresh the reviewed source identities. This is a native prerequisite
 for L05-386; full browser packaging, installed host-tool runtime closure,
 other target providers and D03 SDK attribution remain open. The normal
 aggregate remains eight targets and package-wide policy satisfaction is false.

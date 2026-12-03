@@ -1,0 +1,30 @@
+{
+  "candidate": "702efd87db0057fcda946d4c2a857b0fc8397759",
+  "checkout": "818f03e7e1fc38e824d74a777fecd2dfeaebbbf9",
+  "tree": "c97beecaa13bbcdd5188873d933b7e9f92c29f76",
+  "runId": 47037835277,
+  "jobId": 144018526366,
+  "jobConclusion": "failure",
+  "artifactId": 15687971464,
+  "archiveBytes": 152249,
+  "archiveSha256": "285f6786808de5fb2550b3a957c20a8a52c0874de2682c78c86ef3ec7f599738",
+  "archiveEntries": 464,
+  "zipCrcPassed": true,
+  "failure": "Amiga source-isolation gate rejects stale component source hashes before any build command.",
+  "sourceHashMismatchesVerifiedAgainstFrozenGit": [
+    {
+      "path": "src/toolchains.py",
+      "recordedSha256": "42ce1586774abdd871c24766f8b8b367d3d941e1202ce34f311edbc80f316de2",
+      "actualSha256": "2b9c2e37b53a9d435eb302c46740a327b3c6834ba3f28773d2d70caa07dde845"
+    },
+    {
+      "path": "native_targets.py",
+      "recordedSha256": "84b75d313839d1947562e57d5a5a2618d65bf52fdd75b8945003fcef421eee6e",
+      "actualSha256": "bd2a8c4da45f5595cc2d9ad9e4230f47257d4ba24814c21ebb50822b32aebec5"
+    }
+  ],
+  "isolatedBuildCommands": 0,
+  "isolatedBuildChecks": {},
+  "earlierImageCheckCountReported": 75,
+  "earlierImageChecksAllReportedPassed": true
+}
