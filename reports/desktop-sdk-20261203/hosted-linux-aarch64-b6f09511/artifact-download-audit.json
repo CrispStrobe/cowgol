@@ -1,0 +1,40 @@
+{
+  "artifactId": 15765032252,
+  "name": "desktop-sdk-linux-aarch64-evidence",
+  "workflowRunId": 47185085454,
+  "jobId": 144534715648,
+  "jobConclusion": "success",
+  "head": "b6f0951188ecd6ca52b7c9b35bdfedc9299471f3",
+  "bytes": 1667282,
+  "sha256": "8795f1bc5fcb70de440feee6172cc7f1f071b9113cb2549d6167b7c1102f806c",
+  "githubDigestMatches": true,
+  "originalArchive": "artifacts/15765032252-original.zip",
+  "innerArchiveDigests": {
+    "sdk-a.zip": "ae4f9032afd2c56b54dce293708334c36170ca6b1f41dbb2a549dbd107f323a4",
+    "sdk-b.zip": "ae4f9032afd2c56b54dce293708334c36170ca6b1f41dbb2a549dbd107f323a4"
+  },
+  "receipt": {
+    "path": "artifacts/15765032252-extracted/receipt.json",
+    "scope": "extracted and relocated native Cgen SDK",
+    "passed": true,
+    "sourceCommit": "a97a731963c29822adfaa33318379e9234b9e6aa",
+    "fixtures": 51,
+    "controls": 10,
+    "commands": 116,
+    "archive": {
+      "bytes": 758508,
+      "sha256": "ae4f9032afd2c56b54dce293708334c36170ca6b1f41dbb2a549dbd107f323a4",
+      "secondSha256": "ae4f9032afd2c56b54dce293708334c36170ca6b1f41dbb2a549dbd107f323a4",
+      "byteIdenticalRebuild": true
+    },
+    "host": {
+      "system": "Linux",
+      "architecture": "aarch64",
+      "runnerArchitecture": "ARM64"
+    },
+    "producerHiddenBeforeConsumption": true,
+    "relocated": true,
+    "producerStillHidden": true
+  },
+  "scope": "Original successful SDK artifact retained and archive bytes checked; independent payload/provider audit separate."
+}

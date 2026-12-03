@@ -1,0 +1,55 @@
+{
+  "artifactId": 15763599153,
+  "name": "desktop-cgen-macos-x86_64-evidence",
+  "workflowRunId": 47185085454,
+  "jobId": 144534715745,
+  "jobConclusion": "success",
+  "head": "b6f0951188ecd6ca52b7c9b35bdfedc9299471f3",
+  "bytes": 1762691,
+  "sha256": "06be5cce94ca0b1faf960d9949f56752df8b9eb3a7f19f68c5f45aa533f7c4b2",
+  "githubDigestMatches": true,
+  "originalArchive": "artifacts/15763599153-original.zip",
+  "receipts": [
+    {
+      "path": "artifacts/15763599153-extracted/_temp/cowgol-desktop-sdk-qualification/receipt.json",
+      "scope": "extracted and relocated native Cgen SDK",
+      "passed": true,
+      "sourceCommit": "a97a731963c29822adfaa33318379e9234b9e6aa",
+      "fixtures": 51,
+      "controls": 10,
+      "commands": 116,
+      "fixedPoints": 0,
+      "compilerImages": 0,
+      "archive": {
+        "bytes": 321698,
+        "sha256": "49b612bdcebe306bd14af27e22b66f0cdd83fe683553ecd006a257c9305ae60f",
+        "secondSha256": "49b612bdcebe306bd14af27e22b66f0cdd83fe683553ecd006a257c9305ae60f",
+        "byteIdenticalRebuild": true
+      },
+      "innerArchiveDigests": {
+        "sdk-a.zip": "49b612bdcebe306bd14af27e22b66f0cdd83fe683553ecd006a257c9305ae60f",
+        "sdk-b.zip": "49b612bdcebe306bd14af27e22b66f0cdd83fe683553ecd006a257c9305ae60f"
+      },
+      "host": {
+        "system": "Darwin",
+        "architecture": "x86_64",
+        "runnerArchitecture": "X64"
+      },
+      "producerHiddenBeforeConsumption": true,
+      "relocated": true,
+      "producerStillHidden": true
+    },
+    {
+      "path": "artifacts/15763599153-extracted/cowgol/cowgol/.obj/desktop-apple-evidence/receipt.json",
+      "scope": "native Apple Cgen original-source build and execution",
+      "passed": true,
+      "sourceCommit": "a97a731963c29822adfaa33318379e9234b9e6aa",
+      "fixtures": 46,
+      "controls": 0,
+      "commands": 231,
+      "fixedPoints": 4,
+      "compilerImages": 8
+    }
+  ],
+  "scope": "Original successful Intel macOS artifact retained and archive bytes checked; independent payload/provider audit separate."
+}
