@@ -79,14 +79,16 @@ compact reports. This establishes native Linux AArch64 build and execution;
 relocated SDKs, versioned releases and the other desktop hosts remain separate
 acceptance tasks.
 
-## Remaining integration gates
+## Hosted gate and integration history
 
-PR #71 requires 42 actual hosted jobs across 13 selected workflows. The
+PR #71's required gate comprises 42 actual hosted jobs across 13 selected workflows. The
 [15:54:13 UTC observation](hosted-jobs-20261203T155413Z.json) contains 20 passed,
 2 running and 20 queued required jobs; two optional C-bridge jobs were skipped
-and do not count as passes. Later snapshots must establish completion before
-promotion. Current reviews and equality of the prospective integration tree
-remain required, including after any concurrent base-branch advance.
+and do not count as passes. That snapshot is historical. The
+[implementation PR](https://github.com/CrispStrobe/cowgol/pull/71) records the
+latest aggregate completion and integration state. Promotion requires actual
+completion, current reviews and equality of the prospective integration tree,
+including after any concurrent base-branch advance.
 
 [The 15:55:57 UTC integration audit](integration-155557Z/README.md) records
 concurrent PR #70 integration, current main `218361ef`, and regenerated

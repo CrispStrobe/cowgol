@@ -22,9 +22,10 @@ the branch inventory, completed #68 audit and independent failure controls.
 [The completed qualification record](reports/desktop-native-20261203/qualification/README.md)
 preserves the full local five-method native pass, hosted ARM64 artifact audit,
 63 focused EM methods, 147 EM44 and 243 EM22 live executions, and the original
-producer identities. Implementation PR #71 remains frozen at `6ebaaa29` while
-its 42 applicable hosted jobs complete. Evidence is saved separately so it
-does not restart those gates. Concurrent PR #70 integration advanced `main`
+producer identities. Implementation [PR #71](https://github.com/CrispStrobe/cowgol/pull/71)
+is recorded at frozen `6ebaaa29`, with 42 applicable hosted jobs. Its current
+completion and integration status is recorded on that PR. Evidence is saved
+separately so it does not restart those gates. Concurrent PR #70 integration advanced `main`
 to `218361ef`; its history was already included, and the independently computed
 new merge preview retains the same `1f106144` tested tree. Read live refs and
 job states again before promotion.
