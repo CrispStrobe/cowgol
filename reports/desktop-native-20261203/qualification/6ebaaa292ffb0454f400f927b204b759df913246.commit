@@ -1,0 +1,12 @@
+tree 1f10614467ace62a827ff13c56f9e5658ec4e786
+parent a198edd7560d48ad0ccd93809285cb869be4e6fd
+author CrispStrobe <154636388+CrispStrobe@users.noreply.github.com> 1796311656 +0100
+committer CrispStrobe <154636388+CrispStrobe@users.noreply.github.com> 1796311656 +0100
+
+Enforce the real pc86 boot bound and preserve desktop qualification evidence
+
+Require the whole pc86 image to be shorter than 0xfe00 after real pinned-ACK
+loader probes reproduce the sector-pointer wrap. Preserve original runner
+failure controls, #68's completed 41-job audit and Linux ARM64 gate controls.
+Refresh the current plan, README and shared roadmap without relabeling
+historical source-bound results or claiming completed desktop packages.

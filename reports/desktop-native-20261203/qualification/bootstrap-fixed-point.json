@@ -1,0 +1,90 @@
+{
+  "sourceCommit": "6ebaaa292ffb0454f400f927b204b759df913246",
+  "scope": "existing full native core cohort; all four ncgen/nncgen generated C outputs compared with exact frozen checked-in C files",
+  "tools": [
+    {
+      "tool": "cowfe",
+      "identities": [
+        {
+          "stage": "ncgen",
+          "bytes": 759571,
+          "sha256": "cd779f195d6482864feda53502d91e08577201d0057b0253619e6eef9d6a94fc"
+        },
+        {
+          "stage": "nncgen",
+          "bytes": 759571,
+          "sha256": "cd779f195d6482864feda53502d91e08577201d0057b0253619e6eef9d6a94fc"
+        },
+        {
+          "stage": "checked-in",
+          "bytes": 759571,
+          "sha256": "cd779f195d6482864feda53502d91e08577201d0057b0253619e6eef9d6a94fc"
+        }
+      ],
+      "identical": true
+    },
+    {
+      "tool": "cowbe",
+      "identities": [
+        {
+          "stage": "ncgen",
+          "bytes": 466835,
+          "sha256": "95dd0589bfc1bc4bfc1c74faf3d77d30ef593e1e99557a07c065577b5433b8d1"
+        },
+        {
+          "stage": "nncgen",
+          "bytes": 466835,
+          "sha256": "95dd0589bfc1bc4bfc1c74faf3d77d30ef593e1e99557a07c065577b5433b8d1"
+        },
+        {
+          "stage": "checked-in",
+          "bytes": 466835,
+          "sha256": "95dd0589bfc1bc4bfc1c74faf3d77d30ef593e1e99557a07c065577b5433b8d1"
+        }
+      ],
+      "identical": true
+    },
+    {
+      "tool": "cowlink",
+      "identities": [
+        {
+          "stage": "ncgen",
+          "bytes": 168457,
+          "sha256": "da37750e146c460b64550ddeab2ac1bfdf7ae00964f0681ebeb494a829195fcb"
+        },
+        {
+          "stage": "nncgen",
+          "bytes": 168457,
+          "sha256": "da37750e146c460b64550ddeab2ac1bfdf7ae00964f0681ebeb494a829195fcb"
+        },
+        {
+          "stage": "checked-in",
+          "bytes": 168457,
+          "sha256": "da37750e146c460b64550ddeab2ac1bfdf7ae00964f0681ebeb494a829195fcb"
+        }
+      ],
+      "identical": true
+    },
+    {
+      "tool": "cowwrap",
+      "identities": [
+        {
+          "stage": "ncgen",
+          "bytes": 102636,
+          "sha256": "f322f4f869439de2e7ef2f89d45db483fea43be6cb8daa01c8593eb3378adb6d"
+        },
+        {
+          "stage": "nncgen",
+          "bytes": 102636,
+          "sha256": "f322f4f869439de2e7ef2f89d45db483fea43be6cb8daa01c8593eb3378adb6d"
+        },
+        {
+          "stage": "checked-in",
+          "bytes": 102636,
+          "sha256": "f322f4f869439de2e7ef2f89d45db483fea43be6cb8daa01c8593eb3378adb6d"
+        }
+      ],
+      "identical": true
+    }
+  ]
+}
