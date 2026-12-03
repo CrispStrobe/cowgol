@@ -241,6 +241,9 @@ class PermissiveNativeBuildTests(unittest.TestCase):
                            failedGraphPreservesImages=True, recovery=True)
 
     def test_core_and_cpm_package_inputs_use_the_direct_host_route(self):
+        # An unrelated, unavailable DOS provider must not become a prerequisite
+        # or cache input of either real compiler-source route.
+        self.environment["NASM"] = str(self.case / "missing DOS assembler")
         log = self.build("core", "core")
         self.assertEqual(log.count("] TEST tests/+tests/+tests-nncgen/"), 46)
         self.assertIn("TEST-NATIVE-EXECUTION", log)
@@ -257,9 +260,12 @@ class PermissiveNativeBuildTests(unittest.TestCase):
             self.assertGreater((self.source / relative).stat().st_size, 0, relative)
             stages[relative] = digest(self.source / relative)
         self.assertFalse((self.source / "bin/zmac").exists())
+        receipt = json.loads((self.source / ".obj/host-toolchain.json").read_text())
+        self.assertNotIn("nasm", receipt)
+        self.assertNotIn("nasm", {item["role"] for item in receipt["buildToolInputs"]})
         self.record.update(passed=True, hostFixtureExecutions=46,
                            bootstrapCandidatesBuilt=True, cpmPackageInputsSha256=stages,
-                           inspectedStaticCompilerStages=7)
+                           inspectedStaticCompilerStages=7, unavailableNasmNotRequired=True)
 
     def test_explicit_compiler_bytes_invalidate_prior_success(self):
         # Use the real normal compiler through a selected wrapper. CC/HOSTCC
@@ -315,6 +321,96 @@ class PermissiveNativeBuildTests(unittest.TestCase):
         self.record.update(passed=True, selectedCompilerRoles=["cc", "hostcc", "cxx", "hostcxx"],
                            sameSizeTimestampProviderMutation=True, failedBuildPreservesImage=True,
                            providerPathsContainSpaces=True, recovery=True, unchangedBuildsAreNoOps=True)
+
+    def test_nasm_selection_and_bytes_invalidate_dos_images(self):
+        real_nasm = shutil.which("nasm")
+        providers = self.case / "selected tools with spaces"
+        providers.mkdir()
+        provider = providers / "DOS assembler"
+        invocation_log = self.case / "nasm-invocations.jsonl"
+        provider.write_text(
+            f"#!{sys.executable}\nimport json,os,sys\nFAIL = 0\n"
+            f"with open({str(invocation_log)!r}, 'a') as log:\n"
+            "    log.write(json.dumps(sys.argv) + '\\n')\n"
+            "if FAIL:\n"
+            "    sys.stderr.write('changed NASM provider invoked\\n')\n"
+            "    raise SystemExit(91)\n"
+            f"os.execv({real_nasm!r}, [{real_nasm!r}, *sys.argv[1:]])\n")
+        provider.chmod(0o755)
+        # Only the required native tools and refusal witnesses are discoverable;
+        # there is deliberately no command named nasm on this PATH.
+        for name in ("clang", "ld.lld", "llvm-ar", "ninja", "lua"):
+            (providers / name).symlink_to(shutil.which(name))
+        self.environment["PATH"] = str(self.case / "forbidden-tools") + os.pathsep + str(providers)
+        self.environment["NASM"] = str(provider)
+        self.assertIsNone(shutil.which("nasm", path=self.environment["PATH"]))
+        self.build("nasm-explicit-aggregate", generate=True)
+        self.build("nasm-explicit-selected", "target/msdos")
+        images = {name: digest(self.source / f"bin/targets/msdos/{name}.exe") for name in PROGRAMS}
+        self.assertEqual(len(invocation_log.read_text().splitlines()), len(PROGRAMS))
+        receipt_path = self.source / ".obj/host-toolchain.json"
+
+        def verify_provider(path):
+            receipt = json.loads(receipt_path.read_text())
+            self.assertEqual(receipt["nasm"], str(path))
+            inputs = [item for item in receipt["buildToolInputs"] if item["role"] == "nasm"]
+            self.assertEqual(len(inputs), 1)
+            self.assertEqual(inputs[0]["path"], str(path.resolve()))
+            self.assertEqual(inputs[0]["sha256"], digest(path))
+
+        def preserved():
+            self.assertEqual({name: digest(self.source / f"bin/targets/msdos/{name}.exe")
+                              for name in PROGRAMS}, images)
+
+        verify_provider(provider)
+        self.assertIn("ninja: no work to do.", self.build("nasm-explicit-unchanged", "target/msdos"))
+        original, stamp = provider.read_bytes(), provider.stat()
+        changed = original.replace(b"FAIL = 0", b"FAIL = 1", 1)
+        self.assertNotEqual(original, changed)
+        self.assertEqual(len(original), len(changed))
+        provider.write_bytes(changed)
+        os.utime(provider, ns=(stamp.st_atime_ns, stamp.st_mtime_ns))
+        self.build("nasm-explicit-replaced", "target/msdos", failure="changed NASM provider invoked")
+        verify_provider(provider)
+        preserved()
+        provider.write_bytes(original)
+        os.utime(provider, ns=(stamp.st_atime_ns, stamp.st_mtime_ns))
+        self.build("nasm-explicit-recovered", "target/msdos")
+        preserved()
+
+        # Change selection to a different PATH provider. This repeats the
+        # original stale-success witness without an explicit NASM override.
+        default_provider = providers / "nasm"
+        default_provider.write_bytes(changed)
+        default_provider.chmod(0o755)
+        self.environment.pop("NASM")
+        self.build("nasm-path-replaced", "target/msdos", failure="changed NASM provider invoked")
+        verify_provider(default_provider)
+        preserved()
+        default_stamp = default_provider.stat()
+        default_provider.write_bytes(original)
+        os.utime(default_provider, ns=(default_stamp.st_atime_ns, default_stamp.st_mtime_ns))
+        self.build("nasm-path-recovered", "target/msdos")
+        preserved()
+        verify_provider(default_provider)
+        self.assertIn("ninja: no work to do.", self.build("nasm-path-unchanged", "target/msdos"))
+
+        # Raw goals use the production graph without requiring its unrelated
+        # assembler. Conversely, a raw DOS image goal retains the dependency.
+        self.environment["NASM"] = str(provider)
+        self.build("nasm-raw-image", "examples/+helloworld-for-msdos")
+        verify_provider(provider)
+        self.environment["NASM"] = str(providers / "missing assembler")
+        self.build("nasm-free-raw-stage", "third_party/lemon/+lemon")
+        receipt = json.loads(receipt_path.read_text())
+        self.assertNotIn("nasm", receipt)
+        self.assertNotIn("nasm", {item["role"] for item in receipt["buildToolInputs"]})
+        self.record.update(passed=True, dosImages=6, dosImageSha256=images,
+                           explicitProviderOutsidePath=True, providerPathsContainSpaces=True,
+                           defaultPathSelectionInvalidates=True, sameSizeTimestampProviderMutation=True,
+                           failedBuildPreservesImages=True, recovery=True,
+                           rawDosGoalBindsProvider=True, rawCompilerStageDoesNotRequireNasm=True,
+                           unchangedBuildsAreNoOps=True)
 
 
 if __name__ == "__main__":

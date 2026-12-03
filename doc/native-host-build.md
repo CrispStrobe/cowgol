@@ -64,8 +64,8 @@ The cached C bootstrap used by `scripts/compile.py` and the target drivers
 uses the same executable/file-argument identities. `HOSTCC` or
 `--bootstrap-cc` selects that provider; `CC`/`--cc` still selects the final
 application compiler independently. Changed or missing bootstrap providers
-must be invoked again and fail normally, preserving prior bootstrap programs
-and their successful stamps. An unchanged provider keeps the cached programs.
+invalidate the cached success. A failing replacement preserves prior bootstrap
+programs and their successful stamps; an unchanged provider keeps the cache.
 
 ## Explicit compatibility and reference routes
 

@@ -2,6 +2,7 @@
 from pathlib import Path
 import os
 import shlex
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -349,6 +350,140 @@ class CompilerTests(unittest.TestCase):
         result = self.compile(source, "--emit", "c", "-o", self.work / "too-large.c", success=False)
         self.assertIn("combined static workspace exceeds", result.stderr)
         self.assertFalse((self.work / "too-large.c").exists())
+
+
+class BootstrapProviderIdentityTests(unittest.TestCase):
+    """Real bootstrap builds must not reuse successes from replaced providers."""
+
+    @classmethod
+    def setUpClass(cls):
+        # Normal CI exercises the static-musl provider. Existing explicit
+        # HOSTCC compatibility jobs retain their selected real compiler.
+        cls.real_compiler = shlex.split(os.environ.get(
+            "HOSTCC", shlex.join([sys.executable, str(ROOT / "scripts/host-cc.py")])))
+        if not cls.real_compiler or not shutil.which(cls.real_compiler[0]):
+            raise RuntimeError("bootstrap provider qualification requires its selected C compiler")
+        cls.real_compiler[0] = os.path.abspath(shutil.which(cls.real_compiler[0]))
+
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory(prefix="cowgol bootstrap identity ")
+        self.addCleanup(temporary.cleanup)
+        self.work = Path(temporary.name)
+        self.build = self.work / "build output"
+        self.log = self.work / "provider calls.log"
+
+    def invoke(self, options, environment, *, success=True):
+        result = subprocess.run([sys.executable, str(DRIVER), "--build-dir", str(self.build), *options],
+                                env=environment, capture_output=True, text=True, timeout=120)
+        if success:
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        else:
+            self.assertNotEqual(result.returncode, 0, "reused a stale successful bootstrap")
+        return result
+
+    def cache_snapshot(self):
+        directory = self.build / "bootstrap"
+        self.assertEqual({path.name for path in directory.iterdir()},
+                         {name + suffix for name in ("cowfe", "cowbe", "cowlink") for suffix in ("", ".sha256")})
+        return {path.name: (path.read_bytes(), path.stat().st_mtime_ns) for path in directory.iterdir()}
+
+    def check_replaced_provider(self, *, executable):
+        tools = self.work / "selected tools"
+        tools.mkdir()
+        provider = tools / "bootstrap provider"
+        original = (f"#!{sys.executable}\nimport os,sys\nfrom pathlib import Path\nMODE = 0\n"
+                    f"with Path({str(self.log)!r}).open('a') as log: log.write('called\\n')\n"
+                    "if sys.argv[1] != 'literal argument with spaces': raise SystemExit(75)\n"
+                    "if MODE == 1:\n"
+                    "    sys.stderr.write('changed bootstrap provider invoked\\n')\n"
+                    "    raise SystemExit(73)\n"
+                    f"os.execv({self.real_compiler[0]!r}, {self.real_compiler!r} + sys.argv[2:])\n").encode()
+        provider.write_bytes(original)
+        provider.chmod(0o755)
+        selected = ([provider.name] if executable else [sys.executable, str(provider)])
+        selected.append("literal argument with spaces")
+        environment = dict(os.environ, PATH=str(tools) + os.pathsep + os.environ.get("PATH", ""),
+                           CC="cowgol-final-compiler-must-not-run")
+        if executable:
+            environment["HOSTCC"] = shlex.join(selected)
+            selection = []
+        else:
+            environment["HOSTCC"] = "cowgol-environment-compiler-must-not-run"
+            selection = ["--bootstrap-cc", shlex.join(selected)]
+        options = [*selection, "--bootstrap-only", "--cc", "cowgol-final-compiler-must-not-run"]
+        self.invoke(options, environment)
+        self.assertEqual(self.log.read_text().splitlines(), ["called"] * 3)
+        before = self.cache_snapshot()
+        self.invoke(options, environment)
+        self.assertEqual(self.cache_snapshot(), before)
+        self.assertEqual(self.log.read_text().splitlines(), ["called"] * 3)
+
+        stamp = provider.stat()
+        broken = original.replace(b"MODE = 0", b"MODE = 1", 1)
+        self.assertEqual(len(broken), len(original))
+        provider.write_bytes(broken)
+        os.utime(provider, ns=(stamp.st_atime_ns, stamp.st_mtime_ns))
+        result = self.invoke(options, environment, success=False)
+        self.assertIn("changed bootstrap provider invoked", result.stderr)
+        self.assertIn("73", result.stderr)
+        self.assertEqual(self.log.read_text().splitlines(), ["called"] * 4)
+        self.assertEqual(self.cache_snapshot(), before)
+
+        # Restoring the previous provider makes the still-valid cache usable.
+        provider.write_bytes(original)
+        os.utime(provider, ns=(stamp.st_atime_ns, stamp.st_mtime_ns))
+        self.invoke(options, environment)
+        self.assertEqual(self.log.read_text().splitlines(), ["called"] * 4)
+        self.assertEqual(self.cache_snapshot(), before)
+
+        # A different successful provider must rebuild and then become a no-op.
+        recovered = original.replace(b"MODE = 0", b"MODE = 2", 1)
+        provider.write_bytes(recovered)
+        os.utime(provider, ns=(stamp.st_atime_ns, stamp.st_mtime_ns))
+        self.invoke(options, environment)
+        self.assertEqual(self.log.read_text().splitlines(), ["called"] * 7)
+        after = self.cache_snapshot()
+        for name in ("cowfe", "cowbe", "cowlink"):
+            self.assertNotEqual(before[name + ".sha256"][0], after[name + ".sha256"][0])
+        self.invoke(options, environment)
+        self.assertEqual(self.log.read_text().splitlines(), ["called"] * 7)
+        self.assertEqual(self.cache_snapshot(), after)
+
+        # These are working current bootstraps, not placeholder output files.
+        program = self.work / "hello program"
+        self.invoke([*selection, str(ROOT / "examples/helloworld.cow"), "-o", str(program),
+                     "--cc", shlex.join(self.real_compiler)], environment)
+        executed = subprocess.run([str(program)], capture_output=True, text=True, timeout=10)
+        self.assertEqual((executed.returncode, executed.stdout), (0, "Hello, world!\n"))
+        self.assertEqual(self.log.read_text().splitlines(), ["called"] * 7)
+
+        # A cached success cannot hide the selected compiler disappearing.
+        provider.unlink()
+        self.invoke(options, environment, success=False)
+        self.assertEqual(self.cache_snapshot(), after)
+        provider.write_bytes(recovered)
+        provider.chmod(0o755)
+        self.invoke(options, environment)
+        self.assertEqual(self.log.read_text().splitlines(), ["called"] * 7)
+        self.assertEqual(self.cache_snapshot(), after)
+
+        if executable:
+            # PATH resolution is also part of a named executable's identity.
+            alternate = self.work / "alternate tools"
+            alternate.mkdir()
+            replacement = alternate / provider.name
+            replacement.write_bytes(broken)
+            replacement.chmod(0o755)
+            changed_path = dict(environment, PATH=str(alternate) + os.pathsep + environment["PATH"])
+            result = self.invoke(options, changed_path, success=False)
+            self.assertIn("changed bootstrap provider invoked", result.stderr)
+            self.assertEqual(self.cache_snapshot(), after)
+
+    def test_explicit_bootstrap_wrapper_replacement_invalidates_cache(self):
+        self.check_replaced_provider(executable=False)
+
+    def test_environment_bootstrap_executable_replacement_invalidates_cache(self):
+        self.check_replaced_provider(executable=True)
 
 
 if __name__ == "__main__":
