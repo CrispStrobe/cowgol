@@ -24,6 +24,7 @@ on:
       - 'rt/strings.coh'
       - 'rt/malloc.coh'
       - 'scripts/build-em.py'
+      - 'scripts/em_image.py'
       - 'tests/em/**'
   pull_request:
     paths:
@@ -45,6 +46,7 @@ on:
       - 'rt/strings.coh'
       - 'rt/malloc.coh'
       - 'scripts/build-em.py'
+      - 'scripts/em_image.py'
       - 'tests/em/**'
   workflow_dispatch:
 
@@ -101,6 +103,11 @@ jobs:
           bin/cowlink-for-em-with-ncgen bin/cowfe-for-em22-with-ncgen
           bin/cowbe-for-em22-with-ncgen bin/cowlink-for-em22-with-ncgen
           bin/cowwrap-with-ncgen
+      - name: Check image validation and output preservation
+        run: >-
+          COWGOL_TEST_ACK="$RUNNER_TEMP/ack/.obj/staging/bin/ack"
+          COWGOL_TEST_BINDIR="$GITHUB_WORKSPACE/bin"
+          python3 -m unittest discover -s tests/em -p 'test_*.py' -v
       - name: Qualify EM44 output on the EM interpreter and linux386
         run: >-
           python3 tests/em/check.py --ack "$RUNNER_TEMP/ack/.obj/staging/bin/ack"

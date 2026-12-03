@@ -109,6 +109,8 @@ STATIC22 = {
 }
 # model -> (static checks, interpreter target, native target)
 MODEL_CHECKS = {"em44": (STATIC, "em44", "linux386"), "em22": (STATIC22, "em22", "cpm")}
+# tests/em programs whose inline EM and C ABI belong to one model.
+MODEL_PROGRAMS = {"interop": "em44", "interop22": "em22"}
 
 
 def static_checks(bindir, work, report, model="em44"):
@@ -139,11 +141,17 @@ def live_checks(args, work, report):
         targets.append((native_target, [args.runner.resolve()]))
     programs = [(name, ROOT / "tests") for name in suite()]
     programs += [(path.name[:-len(".test.cow")], HERE) for path in sorted(HERE.glob("*.test.cow"))]
+    for name, _ in programs:
+        if MODEL_PROGRAMS.get(name, args.model) != args.model:
+            report["skipped"].append({"name": name, "model": MODEL_PROGRAMS[name]})
+    programs = [item for item in programs if MODEL_PROGRAMS.get(item[0], args.model) == args.model]
     if args.only:
         programs = [item for item in programs if item[0] in args.only]
     for name, directory in programs:
         source = directory / (name + ".test.cow")
-        module = work / (name + ".e")
+        module = work / (name + "-cowgol.e")
+        # A sibling C module is linked in by ACK (mixed-language programs).
+        extra = [path for path in [directory / (name + ".c")] if path.exists()]
         entry = {"name": name, "results": {}}
         report["live"].append(entry)
         try:
@@ -166,7 +174,7 @@ def live_checks(args, work, report):
                 key = target + ("-O" if optimize else "")
                 image = work / ("%s.%s" % (name, key))
                 try:
-                    build_em.ack_build(args.ack, module, image, target, optimize)
+                    build_em.ack_build(args.ack, module, image, target, optimize, extra)
                     result = subprocess.run([str(x) for x in runner + [image]], cwd=work,
                                             capture_output=True, timeout=60, stdin=subprocess.DEVNULL)
                     ok = result.returncode == 0 and result.stdout == expected
@@ -192,7 +200,7 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
-    report = {"model": args.model, "static": [], "live": []}
+    report = {"model": args.model, "static": [], "live": [], "skipped": []}
     with tempfile.TemporaryDirectory(dir=args.output) as work:
         work = Path(work)
         failures = static_checks(args.bindir, work, report, args.model)

@@ -71,12 +71,76 @@ returns 0. Runtime services call `write`, `read`, `open`, `creat`, `lseek`,
 `bss` block. File creation uses `creat` and reopens for update, because the
 V7-style `open` in ACK's EM library cannot create files.
 
+## Calling C and being called from C
+
+Cowgol's own `@extern` links Cowgol modules to each other; foreign code uses
+explicit wrappers. `scripts/build-em.py --link file.c` (or any other ACK
+input) links further modules into the same EM44 program.
+
+* **Cowgol to C:** a small Cowgol subroutine pushes its workspace values with
+  the C convention and calls the C function in inline EM
+  (`loe x`, `cal $c_scale`, `asp 4`, `lfr 4`, `ste r`).
+* **C to Cowgol:** Cowgol passes a procedure identifier (`lpi Square`) and the
+  addresses of the workspace variables that carry its inputs and outputs; C
+  stores the inputs, calls through the function pointer and reads the outputs.
+
+`tests/em/interop.test.cow` with `tests/em/interop.c` checks both directions
+on the interpreter and linux386. Inputs need distinct basenames, because ACK
+names intermediate files after them.
+
 ## Qualification
+
+### Output publication
+
+The driver builds in private temporary directories. ACK's basename-derived
+intermediates never share the directory containing published output. Readable
+EM must carry the EM44 profile header; final EM images are checked against the
+complete loader format, and Linux i386 output against ACK's static ELF layout.
+Validation preserves ACK's optional ELF symbols and sections. These structural
+checks do not establish that arbitrary machine instructions execute correctly.
+
+Only successful, validated output is staged beside each destination and then
+replaced atomically. With `--emit-em`, both files finish compilation, validation
+and staging before either destination changes. Ordinary rename errors trigger
+rollback of files already published. Each rename is atomic; the pair is not a
+crash-atomic transaction across files or volumes. A failed rollback retains
+the previous bytes in a recovery file and reports its path. Compilation,
+validation and staging failures leave both older files
+intact, and failed builds do not leave partial new output.
+
+Destinations must be regular files without symlink or hardlink aliases. The
+driver rejects overlap with explicit source/link inputs, selected providers,
+its runtime/driver files, and the other requested output before running tools.
+The frontend's complete opened-file trace additionally protects actual Cowgol
+include files before publication, including names with nonstandard extensions.
+For ANSI C and conditionally preprocessed readable EM, ACK compiles each unit
+once to its supported compact `.k` boundary and records the actual resolved
+includes. Final linking consumes those exact compact bytes. Macro-selected and
+transitive includes are protected without parsing C or rereading headers for a
+second compilation. The selected `ACKDIR` installation, or ACK's default staging
+root when it is unset, is also protected from output replacement.
+ACK inputs still require distinct basenames. Relative paths and paths containing
+spaces are accepted; destination control characters are rejected because the
+frontend's file trace is line based. `--link` and `--emit-em` require `--ack`. Tool startup and
+timeout errors produce a `build-em:` diagnostic and failure status.
+
+Source ingress is qualified for `.c` and `.e`; already compiled `.k`, `.m`,
+`.o` and `.a` inputs remain available. Other source-language suffixes are rejected
+until they have an explicit dependency/publication contract. The readable EM
+preprocessor is selected by ACK only when the file's first byte is `#`.
+
+### Regression gates
+
+The dedicated EM workflow runs `tests/em/test_image.py` and
+`tests/em/test_publication.py`, including controlled partial output, invalid
+images, aliases, side-file isolation, paired publication and fresh recovery.
+These boundary checks supplement the real semantic suite below.
 
 `tests/em/check.py` compiles small programs and checks the code the backend
 chose (wrap masks, no trapping signed operations, helper calls, sign
 extension, workspace calls, read-only strings, case locals). Its live part
-builds every program of the normal test suite (`tests/build.py` `TESTS`) to
+builds every program of the normal test suite (`tests/build.py` `TESTS`) and
+the EM-specific programs in `tests/em` (edge cases and C interoperability) to
 EM and requires the exact `.good` output on ACK's EM interpreter and on
 linux386 (`qemu-i386`, with and without ACK's `-O`), all from the same EM
 module.
