@@ -12,20 +12,21 @@ qualification result.
 
 ### Observed source and integration boundaries
 
-**Publication preflight, 3 December 2026 at 13:55 CET.** `main` is now
-[`a0092d40c57f3fdef2f40e3147d309269b9e9418`](https://github.com/CrispStrobe/cowgol/commit/a0092d40c57f3fdef2f40e3147d309269b9e9418),
-tree `ca25be961c15ca63b1b62d068fec76b2e43f0800`. The combined implementation,
-shared documentation, publication repair and supplementary evidence are
-integrated there. Main now includes both #59 and #62. Default `master`
-remains at `6b3572c5aad95b3b40b75408f25034a8e2a463f2`; exposing the integrated
-source and documents on the default branch remains a separate next action.
+**Publication preflight, 3 December 2026 at 14:01 CET.** `main` and default
+`master` are now aligned at
+[`628df0a6196914718f9de444e3e188999bd77b26`](https://github.com/CrispStrobe/cowgol/commit/628df0a6196914718f9de444e3e188999bd77b26),
+tree `32365493182a983060ef87edecea8b441d0411e6`. The combined implementation,
+shared documentation, publication repair, supplementary evidence and EM
+file-runtime fix are integrated. The merge retains #65's qualified tree;
+this documentation follow-up adds no new execution result.
 
 | Scope | Current source state | Remaining gate |
 | --- | --- | --- |
 | Combined history and publication repair | [#63](https://github.com/CrispStrobe/cowgol/pull/63) merged at `9adbc890fddaafd7df02c9853de48aa5bb22fbb1` at 13:49 CET. | Preserve its integrated #59/#61/#62 history, publication controls and source-bound receipts; no new execution result follows from this status update. |
 | Supplementary evidence | [#64](https://github.com/CrispStrobe/cowgol/pull/64) merged at `54f8cdf244be00068d028ebaffd14bb469bde806` at 13:50 CET; [#58](https://github.com/CrispStrobe/cowgol/pull/58) merged at `a0092d40c57f3fdef2f40e3147d309269b9e9418` at 13:51 CET. | Retain every original tested source, result and report; integration does not requalify a changed implementation. |
-| File runtime | [#65](https://github.com/CrispStrobe/cowgol/pull/65) remains open at unchanged head `30cba7b2b523594956c456afeb18e86330a31fec`, now based on `main`. | Complete its current-head/current-base and prospective-tree gates before integration. This documentation follow-up preserves that candidate. |
-| EM22 proposal | [#66](https://github.com/CrispStrobe/cowgol/pull/66) remains separate from the integrated main and #65 repairs. Its recorded head `fb09f2a7b4e54502be2aa142bec13918101e2953` starts from the earlier `5afb28f2` main. | Reconcile the integrated baseline and qualified file-runtime fixes, preserve all 48 EM44 programs/144 executions, then qualify EM22 publication, I/O and wrappers separately. |
+| File runtime and default branch | [#65](https://github.com/CrispStrobe/cowgol/pull/65) merged at `628df0a6` at 13:56 CET after its 20-job gate; `master` was fast-forwarded to the same commit. | Preserve tested checkout `b0eda1c08ef12e15d9f0320fbf9b02b3e3d6cc47`, its exact tree and the original source-bound reports. Requalify subsequent implementation changes. |
+| EM22 proposal | [#66](https://github.com/CrispStrobe/cowgol/pull/66) is open at `9ca5c2e8e08ca03a70cdb7033c6dddc6a9fe069c`. It now includes #62/#63 and an EM22 interop fixture, but diverges from current main at `9adbc890` and does not include #65 by ancestry. | Reconcile the current baseline and qualified file-runtime fixes, preserve all 48 EM44 programs/144 executions, then qualify the new model's publication, I/O and wrappers on the actual integrated source. |
+| Cgen file-runtime follow-up | The separate [saved observation](https://github.com/CrispStrobe/cowgol/blob/169fe5328659a5f627c7f3fd1dda4ef1322a3adf/reports/cgen-file-runtime-20261203/README.md) records a buffered-close error hidden by the Cgen runtime, including false success at the direct frontend boundary. | Repair and qualify the owning source and regenerated bootstraps before desktop delivery; the full driver pipeline was not tested by that observation. |
 
 #### Earlier intake snapshot (historical)
 
@@ -57,7 +58,7 @@ cancelled and skipped jobs are not passed gates.
 
 | Existing task ownership | Deliverable and completion boundary |
 | --- | --- |
-| EM02/EM06, SC03/SC04/SC07 | Finish #65's file-runtime integration on the combined main baseline, align the default branch, and separately qualify EM22. Preserve language arithmetic, no recursion/static workspace, mixed-language wrappers, real failure controls and destination-specific file/console behavior. |
+| EM02/EM06, SC03/SC04/SC07 | Preserve the integrated EM44 baseline and separately qualify EM22 against it. Preserve language arithmetic, no recursion/static workspace, mixed-language wrappers, real failure controls and destination-specific file/console behavior. |
 | SC01/SC04/SC05/SC07/SC08 | Produce a maintained desktop host/output matrix and durable versioned tool/SDK/application distributions. Qualify Linux AArch64 and Apple Silicon through Cgen first, retain Linux x86-64 and Intel macOS, then add a deliberate Windows x64 route and a separate Windows ARM64 gate. Cgen desktop delivery does not wait for ACK native64 backends. |
 | EM01/EM05, SC02/SC03/SC06 | Package the full EM interpreter as a native/Wasm reference and application runner with a versioned session contract, diagnostics and source-stepper hooks. The compact integer-only EMVM remains a separately measured profile. |
 | EM05, SC04/SC07 | Complete browser Cowgol source → portable Cowgol EM stages → ACK encode/link/runtime → full-EM runner, using the shipped package offline. Preserve separate C02 application-Wasm and X02 DOS-image obligations. |

@@ -13,13 +13,12 @@ outputs and explicit Cowgol/C wrappers from PRs
 [#61](https://github.com/CrispStrobe/cowgol/pull/61) and
 [#62](https://github.com/CrispStrobe/cowgol/pull/62). Complete EM22/browser
 delivery, wider models and native64 adoption remain open. Publication safety
-[#63](https://github.com/CrispStrobe/cowgol/pull/63) and evidence #64/#58 are
-integrated in `main` at the 13:55 CET publication preflight, whose head is
-`a0092d40c57f3fdef2f40e3147d309269b9e9418`. File-write error handling
-[#65](https://github.com/CrispStrobe/cowgol/pull/65) remains an open candidate
-at `30cba7b2b523594956c456afeb18e86330a31fec`, now based on main, with its own
-current-source and prospective-tree gates. Default `master` still requires
-alignment with the integrated implementation and documentation.
+[#63](https://github.com/CrispStrobe/cowgol/pull/63), evidence #64/#58 and
+file-write error handling [#65](https://github.com/CrispStrobe/cowgol/pull/65)
+are integrated at the 14:01 CET publication preflight. Both `main` and default
+`master` point to `628df0a6196914718f9de444e3e188999bd77b26`, retaining
+the exact qualified #65 tree. The separate EM22 candidate and Cgen close-error
+follow-up still require their own current-source acceptance gates.
 
 The approved delivery extension below turns those increments into a usable
 desktop and browser toolchain. [PLAN](../PLAN.md#next-milestone-integrated-em44-and-desktop-delivery--3-december-2026)
@@ -101,23 +100,24 @@ reviewer and records the applicable supplier and consumer revisions.
 
 **Owners: Cowgol build/runtime maintainers; IDs EM02/EM06, SC03/SC04/SC07.**
 
-- [x] Integrate the combined main/master histories and publication repair
-      through #63, followed by evidence #64 and #58. The 13:55 CET preflight
-      records main `a0092d40`; [PLAN](../PLAN.md#observed-source-and-integration-boundaries)
+- [x] Integrate the combined histories and publication repair through #63,
+      followed by evidence #64/#58. [PLAN](../PLAN.md#observed-source-and-integration-boundaries)
       preserves the full merge identities and earlier intake snapshot.
-- [ ] Complete #65's file-runtime integration against current main. Preserve
-      the frozen implementation producers and original artifacts; run gates
-      on the actual current head/base and prospective integration tree. Align
-      the default branch with the resulting implementation and documentation.
+- [x] Integrate #65's qualified file-runtime tree and align default `master`
+      with `main` at `628df0a6`. Preserve the original producer, artifacts and
+      completed 20-job gate; these results do not qualify later code changes.
 - [ ] Preserve the EM44 baseline of 46 normal programs, edge cases and the
       Cowgol/C fixture: 48 programs and 144 executions across the full EM
       interpreter, Linux i386 and optimized Linux i386. Keep expected bytes
       and successful completion independent of the emitter under test.
-- [ ] Reconcile EM22 proposal #66 with integrated main and the qualified #65
-      file-runtime fixes. Extend the
-      staged-output/image/dependency controls to its model and CP/M images;
-      port incomplete-write and close/flush-error behavior to `rt/em22`.
-      Retain EM44 foreign-call coverage, then qualify EM22 wrappers separately.
+- [ ] Reconcile EM22 proposal #66 (`9ca5c2e8`, now containing #62/#63 and an
+      EM22 interop fixture) with current main and the qualified #65 file-runtime
+      fixes. Preserve and qualify its implemented model-aware protected inputs,
+      staged output and EM22/CP-M image checks; inherit the corrected EM44
+      file runtime and port incomplete-write and close/flush-error behavior
+      to `rt/em22`.
+      Retain EM44 foreign-call coverage and qualify the new EM22 wrappers
+      separately on the resulting source.
 - [ ] Preserve EM22's bounded heap, case-slot frame sizing and actual CP/M
       stack/address-space checks. Declare 8.3 filenames, record-rounded file
       lengths and console newline rules as target behavior. Record the
@@ -128,7 +128,9 @@ reviewer and records the applicable supplier and consumer revisions.
 Completion requires the reconciled source, actual current gates, original
 negative controls, remaining limits and documentation to agree. A local
 report from the earlier 47-program baseline does not close interoperability
-or publication/runtime regressions added later.
+or publication/runtime regressions added later. The new #66 harness configures
+48 programs/144 executions per model; configured coverage is not a passing
+receipt for its current source.
 
 ### Deliver desktop tools and applications through Cgen
 
@@ -142,6 +144,14 @@ The [host matrix](native-host-build.md#desktop-host-and-application-matrix)
 is the local contract, with compiler host, native output, interpreter and
 Wasm use recorded independently.
 
+- [ ] Resolve the [recorded Cgen buffered-close defect](https://github.com/CrispStrobe/cowgol/blob/169fe5328659a5f627c7f3fd1dda4ef1322a3adf/reports/cgen-file-runtime-20261203/README.md)
+      in `rt/cgen/file.coh`: propagate failed writes while still closing the
+      descriptor and preserving real close errors. Regenerate all four checked-in
+      bootstraps, verify the maintained fixed point, and retain independent
+      service faults, real file-size-limit, normal recovery and direct-stage
+      exit-status regressions. Apply the existing native/reproducibility/portable
+      gates. The observation does not establish full-pipeline acceptance of a
+      truncated intermediate, and #65's EM fix does not repair Cgen.
 - [ ] Keep Linux x86-64 passing; add actual Linux AArch64 and macOS ARM64
       build/run/package cohorts, retaining the existing Intel macOS cohort.
       On macOS qualify the selected native C compiler/SDK, runtime and Mach-O

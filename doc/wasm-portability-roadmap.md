@@ -8,8 +8,8 @@ It extends the existing task IDs with Cgen desktop qualification/distribution,
 versioned full-EM native/Wasm runner and debugger contracts, complete browser
 Cowgol EM compilation and durable source-bound releases. The
 [current PLAN checkpoint](../PLAN.md#next-milestone-integrated-em44-and-desktop-delivery--3-december-2026)
-records the integrated #63/#64/#58 history, remaining #65 file-runtime gate,
-separate EM22 proposal and default-branch alignment. Implementations and
+records integrated #63/#64/#58/#65 and aligned main/master, the separate EM22
+proposal and the Cgen buffered-close follow-up. Implementations and
 earlier receipts keep their own qualification boundaries.
 
 | Existing task | Next milestone responsibility |
@@ -20,11 +20,12 @@ earlier receipts keep their own qualification boundaries.
 | C02, X02, L05 and other portable target cards | EM05 completes the actual Cowgol/ACK browser compiler and runner chain. It does not replace application-Wasm, DOS image or native platform finishing/execution requirements. |
 
 The native EM44 subset and basic interoperability are implemented. At the
-13:55 CET publication preflight, `main` at `a0092d40` includes the combined
-history, publication repair #63 and evidence #64/#58; #65 remains open at
-unchanged head `30cba7b2` against main. Default `master` still needs alignment.
-The shared delivery milestone remains open. EM22 proposal #66 must preserve
-the newer 48-program EM44 baseline and inherit output/file-runtime repairs. Cgen
+14:01 CET publication preflight, `main` and default `master` are aligned at
+`628df0a6`, including publication repair #63, evidence #64/#58 and qualified
+file-runtime fix #65. The shared delivery milestone remains open. EM22
+proposal #66 now includes #62/#63 and an interop fixture, but still needs the
+current baseline and #65 file-runtime repairs. Preserve the 48-program EM44
+baseline and qualify each model separately. Cgen
 desktop binaries do not wait for ACK W64-3; wide EM values, address models
 and native64 adoption remain separately gated. Linux RV64, FreeBSD and
 RP2350 follow only a named workload and independently scoped platform gates.
