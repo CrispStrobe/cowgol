@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "candidate": "702efd87db0057fcda946d4c2a857b0fc8397759",
+  "checkout": "818f03e7e1fc38e824d74a777fecd2dfeaebbbf9",
+  "tree": "c97beecaa13bbcdd5188873d933b7e9f92c29f76",
+  "runUrl": "https://github.com/CrispStrobe/cowgol/actions/runs/47037059265",
+  "jobId": 144015786381,
+  "jobConclusion": "failure",
+  "artifactId": 15687002124,
+  "archive": {
+    "file": "hosted-failure-702efd87.zip",
+    "size": 928793,
+    "sha256": "cc829f08774851e862453daf0f68d3cf0686fa6b1499087c53438a8f2b94289d",
+    "members": 781,
+    "memberManifest": "hosted-failure-702efd87.zip.members.json",
+    "memberManifestSha256": "74c931bf6003e113a4654774c5bf63c5a9d68ae5d7fe725f09497721c7ed35cb"
+  },
+  "log": {
+    "file": "hosted-failure-702efd87.log",
+    "size": 65114,
+    "sha256": "ab9fb21cc739e8a5c6b3e511f0e47e4d5147d6caac4bd9833a94ce75dcc0ade1",
+    "encoding": "UTF-8 exact decoded connector log text"
+  },
+  "audit": "hosted-failure-702efd87-audit.json",
+  "passingSteps": [
+    "18 image/publication methods",
+    "24 inventory methods",
+    "2 isolated integration methods with all 46 LLVM/GNU fixture executions",
+    "2 console methods"
+  ],
+  "failingStep": "Maintained i386 divmods32 consumer failed before execution: native_tool() omitted extensionless compiler executable names.",
+  "localCoverageLimit": "The root local checkout had prior core compiler exports; the corresponding local consumer pass did not establish clean selected-target discovery.",
+  "disposition": "Keep this attempt as a failure. Repair discovery and run consumers inside a source-isolated selected-only build on a fresh candidate. No old-head rerun or relabeling."
+}

@@ -1,0 +1,2062 @@
+[
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/default-check.ninja",
+    "size": 2956606,
+    "sha256": "8f6c02f8e843a109dcb0d2af4f2e2e21ec1e92b919acb0b5356b145b83c4ce69"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/default-fixtures.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/default-fixtures.stdout",
+    "size": 16501,
+    "sha256": "757c9402f0ba37a297338908a0821367304811bc7f254a35c89a8ac4dabfeae9"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/default-target-unchanged.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/default-target-unchanged.stdout",
+    "size": 22,
+    "sha256": "8c35b1682f73592d30612d7b0fabdb384fcfff35cb5a076cb48b85b1368aa794"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/default-target.ninja",
+    "size": 2393189,
+    "sha256": "2f99a8d5757cc8274ddf6b55db16c855c85b3455bbba69ca5763abcee43b6116"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/default-target.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/default-target.stdout",
+    "size": 8406,
+    "sha256": "3a5ebc4bff6c9a9b79121474c9772a9dd933aa0781265aea91e47159a431c68e"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/default-toolchain.json",
+    "size": 19882,
+    "sha256": "de1d4a5ba2d452833f15ad2d7ec59fd14f0f23f9ad45153a17a4736fb11d1f7b"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/explicit-gnu-graph.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/explicit-gnu-graph.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/missing-runtime.stderr",
+    "size": 123,
+    "sha256": "fd2655c6cc5f18c56ac63fe94a62482da27e67608c2154fb2c2c8d0dc19c0af9"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/missing-runtime.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-addsub-16bit.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-addsub-16bit.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-addsub-32bit.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-addsub-32bit.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-addsub-8bit.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-addsub-8bit.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-arrayinitialisers.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-arrayinitialisers.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-atoi.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-atoi.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-case-boundaries.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-case-boundaries.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-case.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-case.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-casts.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-casts.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-conditionals.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-conditionals.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-divrem-16bit-s.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-divrem-16bit-s.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-divrem-16bit-u.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-divrem-16bit-u.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-divrem-32bit-s.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-divrem-32bit-s.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-divrem-32bit-u.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-divrem-32bit-u.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-divrem-8bit-s.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-divrem-8bit-s.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-divrem-8bit-u.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-divrem-8bit-u.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-fileio.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-fileio.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-folding.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-folding.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-forwards.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-forwards.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-inputparams.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-inputparams.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-interfaces.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-interfaces.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-itoa.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-itoa.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-logic-16bit.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-logic-16bit.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-logic-32bit.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-logic-32bit.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-logic-8bit.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-logic-8bit.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-loops.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-loops.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-lvalues.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-lvalues.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-malloc.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-malloc.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-mul-16bit-s.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-mul-16bit-s.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-mul-16bit-u.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-mul-16bit-u.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-mul-32bit-s.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-mul-32bit-s.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-mul-32bit-u.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-mul-32bit-u.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-mul-8bit-s.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-mul-8bit-s.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-mul-8bit-u.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-mul-8bit-u.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-nested-calls.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-nested-calls.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-null.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-null.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-outputparams.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-outputparams.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-pointers.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-pointers.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-rangetypes.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-rangetypes.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-recordinitialisers.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-recordinitialisers.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-records.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-records.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-regalloc.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-regalloc.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-regcache.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-regcache.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-shifts-16bit.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-shifts-16bit.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-shifts-32bit.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-shifts-32bit.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-shifts-8bit.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-shifts-8bit.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-unions.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/oracle-unions.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/provider-invocations.jsonl",
+    "size": 157641,
+    "sha256": "80e9fd7c2b9b5b18a03b42ba674a460c3386f47452d7ae242bce57111db2de18"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/qemu-executions.jsonl",
+    "size": 31608,
+    "sha256": "08a04cb94b4def1c988c7dc2b14d1c031923255059b29130a12207acb2fd6365"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/recovered-clang-toolchain.json",
+    "size": 19882,
+    "sha256": "de1d4a5ba2d452833f15ad2d7ec59fd14f0f23f9ad45153a17a4736fb11d1f7b"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/recovered-clang.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/recovered-clang.stdout",
+    "size": 8406,
+    "sha256": "3712b7c516cb44e7392ce9fd29881dda0f12151cee06a81aa5200a2a3e27c0d9"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/recovered-lld-toolchain.json",
+    "size": 19882,
+    "sha256": "de1d4a5ba2d452833f15ad2d7ec59fd14f0f23f9ad45153a17a4736fb11d1f7b"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/recovered-lld.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/recovered-lld.stdout",
+    "size": 8406,
+    "sha256": "bb6a9289fab7f73878e42b23d1dd2a63d5230a5207d7fa22cfa5fd00ec4af4b1"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-addsub-16bit.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-addsub-16bit.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-addsub-32bit.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-addsub-32bit.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-addsub-8bit.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-addsub-8bit.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-arrayinitialisers.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-arrayinitialisers.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-atoi.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-atoi.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-case-boundaries.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-case-boundaries.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-case.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-case.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-casts.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-casts.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-conditionals.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-conditionals.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-divrem-16bit-s.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-divrem-16bit-s.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-divrem-16bit-u.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-divrem-16bit-u.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-divrem-32bit-s.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-divrem-32bit-s.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-divrem-32bit-u.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-divrem-32bit-u.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-divrem-8bit-s.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-divrem-8bit-s.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-divrem-8bit-u.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-divrem-8bit-u.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-fileio.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-fileio.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-folding.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-folding.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-forwards.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-forwards.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-inputparams.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-inputparams.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-interfaces.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-interfaces.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-itoa.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-itoa.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-logic-16bit.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-logic-16bit.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-logic-32bit.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-logic-32bit.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-logic-8bit.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-logic-8bit.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-loops.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-loops.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-lvalues.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-lvalues.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-malloc.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-malloc.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-mul-16bit-s.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-mul-16bit-s.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-mul-16bit-u.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-mul-16bit-u.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-mul-32bit-s.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-mul-32bit-s.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-mul-32bit-u.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-mul-32bit-u.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-mul-8bit-s.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-mul-8bit-s.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-mul-8bit-u.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-mul-8bit-u.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-nested-calls.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-nested-calls.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-null.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-null.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-outputparams.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-outputparams.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-pointers.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-pointers.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-rangetypes.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-rangetypes.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-recordinitialisers.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-recordinitialisers.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-records.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-records.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-regalloc.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-regalloc.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-regcache.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-regcache.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-shifts-16bit.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-shifts-16bit.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-shifts-32bit.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-shifts-32bit.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-shifts-8bit.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-shifts-8bit.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-unions.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-as-unions.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-addsub-16bit.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-addsub-16bit.stdout",
+    "size": 789,
+    "sha256": "68e8e9712d2624cc4e754611cb8fde2fff107d11f445a706b74547a67cc57417"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-addsub-32bit.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-addsub-32bit.stdout",
+    "size": 736,
+    "sha256": "dc2b644999ce78b24ad26400adeb3dbacfe6cb1fb658698a402943850fe0bf6e"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-addsub-8bit.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-addsub-8bit.stdout",
+    "size": 617,
+    "sha256": "87c2a0cdd01e27c3644bf666891508a990df7ce826b7601d671e253309f75217"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-arrayinitialisers.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-arrayinitialisers.stdout",
+    "size": 204,
+    "sha256": "69f654e75b1b0c18a91a958a97b74ef5bb6c109d0213f8551113e911f6c508ea"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-atoi.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-atoi.stdout",
+    "size": 539,
+    "sha256": "46f116ab9d80ae516e8b904c6cdd0517c4d02038eac32d279217c2d7b2c9d033"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-case-boundaries.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-case-boundaries.stdout",
+    "size": 19,
+    "sha256": "368f3f31fd1953216bce793eeb19c0520fef83e05639bcbc9a02cc5d81cfd49e"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-case.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-case.stdout",
+    "size": 785,
+    "sha256": "d6675c7edcbb2a786f45b6d9989b385ddbd28c8baaedf78c32f7613c57e71583"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-casts.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-casts.stdout",
+    "size": 1138,
+    "sha256": "af1c778fdd0f618f11740439e3887d40eeae78c299fb9ad83bc4e55ef1bb1bcc"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-conditionals.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-conditionals.stdout",
+    "size": 1128,
+    "sha256": "21e4986eb5145b1298c216a468f85bb8ef6ef5b53997d045db6292495b0768a2"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-divrem-16bit-s.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-divrem-16bit-s.stdout",
+    "size": 492,
+    "sha256": "a89dc34178f0594a9275d67a4d0cb09a0724264f77b209ad5cd594e3e6581a3f"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-divrem-16bit-u.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-divrem-16bit-u.stdout",
+    "size": 621,
+    "sha256": "bba23de95d89e352add750b94ac77dca03a282e352e4a5f5d938699ba37b653e"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-divrem-32bit-s.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-divrem-32bit-s.stdout",
+    "size": 435,
+    "sha256": "2840e388d43c591a802d1bdd2b2befca9623baa1f7f63a73d8f9de5d6cbbeb1b"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-divrem-32bit-u.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-divrem-32bit-u.stdout",
+    "size": 325,
+    "sha256": "f7ad572775182af4b1d609a1656b3e86716f4e711ebc674a537291baf19f4637"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-divrem-8bit-s.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-divrem-8bit-s.stdout",
+    "size": 426,
+    "sha256": "935f7c1e40c764788ccfaa713ca276b5ee72e1330e315a8cbcbcbf7fae9d500f"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-divrem-8bit-u.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-divrem-8bit-u.stdout",
+    "size": 555,
+    "sha256": "ab412970c6fcda74276fb6898f3a392285271cca5677d93744a347c2798f639b"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-fileio.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-fileio.stdout",
+    "size": 1931,
+    "sha256": "c1c58c707e8d6bf023830bc006d29f69b88fcc1e34f9b254bfe0ed567c77130c"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-folding.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-folding.stdout",
+    "size": 595,
+    "sha256": "27692607ea755a8dd2975c95a64e4d6412ad33f55728d8c7dfbe55f75a536e47"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-forwards.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-forwards.stdout",
+    "size": 52,
+    "sha256": "3ad6c948f1f878658c131d3346f32e64f0adc2d43e65774cffa6bd50f2bdbe07"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-inputparams.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-inputparams.stdout",
+    "size": 157,
+    "sha256": "0d72668f7be0c8c65d83c68a3057e2822ae02cd67ac6e062ccb98e3e93b3c2da"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-interfaces.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-interfaces.stdout",
+    "size": 69,
+    "sha256": "c1444bfa63160b3feb5a118b3d67ce60444e9e4fb4a19714039ebfa0895e0ce0"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-itoa.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-itoa.stdout",
+    "size": 596,
+    "sha256": "ff61b8ef35f6550675097c5713f4c97cd513ab186f6fe622f694662463d3db76"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-logic-16bit.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-logic-16bit.stdout",
+    "size": 176,
+    "sha256": "00f139532266bff90b62472c1d55ef499a64cae0f53cb4ddfa867c770f3f3149"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-logic-32bit.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-logic-32bit.stdout",
+    "size": 117,
+    "sha256": "efa21a93695cee98e1a450d4cd9b6f159a6f639dead373db1eef872b6b22a407"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-logic-8bit.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-logic-8bit.stdout",
+    "size": 155,
+    "sha256": "67435e7f1f8eca3295b836393ecc0841022eac80c9248affe8154dad569b60dc"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-loops.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-loops.stdout",
+    "size": 71,
+    "sha256": "2f4ea0b64108e64f06c0316a10fe14452c44fde89695d64a92aa5e3fabc72b89"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-lvalues.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-lvalues.stdout",
+    "size": 76,
+    "sha256": "e4f3f31cacf467000d9351b35be585d874660f2cd5aac8eef8c502054da92927"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-malloc.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-malloc.stdout",
+    "size": 15,
+    "sha256": "2506a4ecbb4e57110f561c133183f7a7b27f1c9223b189b81a324d627e15bac8"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-mul-16bit-s.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-mul-16bit-s.stdout",
+    "size": 121,
+    "sha256": "6e1725e8e2ef4b4da9f6d115c60c28e56dce06629664cdd06389b355df7c7e72"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-mul-16bit-u.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-mul-16bit-u.stdout",
+    "size": 128,
+    "sha256": "706be915417fe1da95f0da3b894a97dc24ffaa605795861f916dfbc373c6b301"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-mul-32bit-s.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-mul-32bit-s.stdout",
+    "size": 121,
+    "sha256": "6e1725e8e2ef4b4da9f6d115c60c28e56dce06629664cdd06389b355df7c7e72"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-mul-32bit-u.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-mul-32bit-u.stdout",
+    "size": 87,
+    "sha256": "f31102e495b4366fe1cbc653e2a78ba901acc43ae4c4fb5514d26cb9be5ccefb"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-mul-8bit-s.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-mul-8bit-s.stdout",
+    "size": 116,
+    "sha256": "1bad88252de219dd6530818bae787b66c6ea26a5755fbcd449f99367c1316dd2"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-mul-8bit-u.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-mul-8bit-u.stdout",
+    "size": 106,
+    "sha256": "b0ea0bb42d9d98ed9542ea4b8e584ff7e5aa012d4dd03116eaf414fdbc622670"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-nested-calls.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-nested-calls.stdout",
+    "size": 15,
+    "sha256": "4eb4eaa532c2e5c4db4d14f1ecce122fd2aa263f4d5989b411c05abe786123bb"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-null.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-null.stdout",
+    "size": 26,
+    "sha256": "d0a2d91f98b1b1e43bbb2b55af7a2e3e5db30f9a7e3abc92b2ed6a9afce2be77"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-outputparams.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-outputparams.stdout",
+    "size": 133,
+    "sha256": "261803fad85d42105769778e44cd8c04f5532b115411abd4a5a847ddffb5216a"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-pointers.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-pointers.stdout",
+    "size": 113,
+    "sha256": "62d540beadfb30f29f3a88ebfb809f87ef5d6cf9ae36b33b055e34dd342f381c"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-rangetypes.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-rangetypes.stdout",
+    "size": 28,
+    "sha256": "e9e0033659bc275894b77b32adf6801f6a6579744247b68de3f0ddd2b68bafa4"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-recordinitialisers.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-recordinitialisers.stdout",
+    "size": 438,
+    "sha256": "e61d567afc4d9f3ca1aedd4e6364c0385503f72ec89634557e06cc83a922ea70"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-records.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-records.stdout",
+    "size": 429,
+    "sha256": "fae89286f443a7c7aa126e495500be78b0c437d19080b827c066640edc2cd374"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-regalloc.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-regalloc.stdout",
+    "size": 12,
+    "sha256": "fd350415c268d09970d47bac200271e53cb614ce824fc5780838850fbfe959f4"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-regcache.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-regcache.stdout",
+    "size": 932,
+    "sha256": "2097922da1c610880e1cea2efe24a599aa1ffef00ef35e42f97cea3b17c00139"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-shifts-16bit.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-shifts-16bit.stdout",
+    "size": 300,
+    "sha256": "90a41f8dd69b8f75f72160c2e9654e25a82ba5bfb71bcfae1a3a8afb86d71a05"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-shifts-32bit.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-shifts-32bit.stdout",
+    "size": 1057,
+    "sha256": "83f60955a6b2fa029b7845477296b4a81c5b5c0f7051dae59b5e187633b49358"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-shifts-8bit.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-shifts-8bit.stdout",
+    "size": 436,
+    "sha256": "92b3bc013c64eb0c3f703c8184fa8b59879258db404e355e5ab7a6e18fdea456"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-unions.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-execute-unions.stdout",
+    "size": 34,
+    "sha256": "eba466e8343845c04be06cc17420087158eac69d5af87071cb73645709c3c65a"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-addsub-16bit.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-addsub-16bit.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-addsub-32bit.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-addsub-32bit.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-addsub-8bit.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-addsub-8bit.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-arrayinitialisers.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-arrayinitialisers.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-atoi.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-atoi.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-case-boundaries.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-case-boundaries.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-case.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-case.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-casts.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-casts.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-conditionals.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-conditionals.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-divrem-16bit-s.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-divrem-16bit-s.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-divrem-16bit-u.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-divrem-16bit-u.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-divrem-32bit-s.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-divrem-32bit-s.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-divrem-32bit-u.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-divrem-32bit-u.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-divrem-8bit-s.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-divrem-8bit-s.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-divrem-8bit-u.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-divrem-8bit-u.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-fileio.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-fileio.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-folding.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-folding.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-forwards.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-forwards.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-inputparams.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-inputparams.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-interfaces.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-interfaces.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-itoa.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-itoa.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-logic-16bit.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-logic-16bit.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-logic-32bit.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-logic-32bit.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-logic-8bit.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-logic-8bit.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-loops.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-loops.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-lvalues.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-lvalues.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-malloc.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-malloc.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-mul-16bit-s.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-mul-16bit-s.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-mul-16bit-u.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-mul-16bit-u.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-mul-32bit-s.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-mul-32bit-s.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-mul-32bit-u.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-mul-32bit-u.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-mul-8bit-s.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-mul-8bit-s.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-mul-8bit-u.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-mul-8bit-u.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-nested-calls.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-nested-calls.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-null.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-null.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-outputparams.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-outputparams.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-pointers.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-pointers.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-rangetypes.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-rangetypes.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-recordinitialisers.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-recordinitialisers.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-records.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-records.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-regalloc.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-regalloc.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-regcache.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-regcache.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-shifts-16bit.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-shifts-16bit.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-shifts-32bit.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-shifts-32bit.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-shifts-8bit.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-shifts-8bit.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-unions.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/reference-ld-unions.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/replaced-clang-toolchain.json",
+    "size": 19882,
+    "sha256": "8ffbc9423d801ff994cf66de648213aff4315d258d9e70904ada78d325b3dad4"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/replaced-clang.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/replaced-clang.stdout",
+    "size": 10669,
+    "sha256": "e9c7dda4900b2567b51446bc033d12f960c304da5e692e892a3f27413f47007e"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/replaced-lld-toolchain.json",
+    "size": 19882,
+    "sha256": "2298725a64ff3415c63d3da97c2ee6144f1f17f7095e75b257f79ec788e73e06"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/replaced-lld.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/replaced-lld.stdout",
+    "size": 10661,
+    "sha256": "c2d03d771789e3983c422c4f762d9f1eb8f7851803ddb12021b6ccfd1bed1d44"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/restored-runtime.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/restored-runtime.stdout",
+    "size": 22,
+    "sha256": "8c35b1682f73592d30612d7b0fabdb384fcfff35cb5a076cb48b85b1368aa794"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/source-inputs.json",
+    "size": 103732,
+    "sha256": "5dcbc5642fc9eec0634840a01490cbc800609d49b028cc6f8bc4f3b421d7b0f9"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/unchanged-after-clang.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/unchanged-after-clang.stdout",
+    "size": 22,
+    "sha256": "8c35b1682f73592d30612d7b0fabdb384fcfff35cb5a076cb48b85b1368aa794"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/unchanged-after-lld.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "isolated_default_target_fixtures_and_provider_recovery/unchanged-after-lld.stdout",
+    "size": 22,
+    "sha256": "8c35b1682f73592d30612d7b0fabdb384fcfff35cb5a076cb48b85b1368aa794"
+  },
+  {
+    "path": "receipt.json",
+    "size": 295633,
+    "sha256": "9b1dcb86991695b4e1dd32f7ace70d9a0476808855aa34c90c2e6fdd8c27af8a"
+  },
+  {
+    "path": "unrelated_profiles_do_not_require_lx386_providers/aggregate-without-i386-tools.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "unrelated_profiles_do_not_require_lx386_providers/aggregate-without-i386-tools.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "unrelated_profiles_do_not_require_lx386_providers/core-without-i386-tools.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "unrelated_profiles_do_not_require_lx386_providers/core-without-i386-tools.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "unrelated_profiles_do_not_require_lx386_providers/cpm-without-i386-tools.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "unrelated_profiles_do_not_require_lx386_providers/cpm-without-i386-tools.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "unrelated_profiles_do_not_require_lx386_providers/package-without-i386-tools.stderr",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "unrelated_profiles_do_not_require_lx386_providers/package-without-i386-tools.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "unrelated_profiles_do_not_require_lx386_providers/source-inputs.json",
+    "size": 103732,
+    "sha256": "9482c44df5dfd393b0872e6de8ddfb7febbd0a1a9f62141774f7c831fb8c0dd3"
+  }
+]

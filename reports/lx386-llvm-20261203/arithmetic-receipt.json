@@ -1,0 +1,53 @@
+{
+  "sourceCommit": "702efd87db0057fcda946d4c2a857b0fc8397759",
+  "sourceTree": "c97beecaa13bbcdd5188873d933b7e9f92c29f76",
+  "dirty": false,
+  "cases": [
+    {
+      "test": "signed-boundaries",
+      "width": 8,
+      "exitStatus": 0,
+      "lines": 119,
+      "imageSha256": "af781c8ce6f9f2eaac1f56a1e9924b6d25b317d169396c567ad4b42ee7da3d10",
+      "stdoutSha256": "a7b52164b935994a0b1b6a439bb96e666e3228120447e02efbd7d610251b2079"
+    },
+    {
+      "test": "hardware-divide-zero",
+      "width": 8,
+      "exitStatus": -8,
+      "stdout": "before\n",
+      "stderr": "qemu: uncaught target signal 8 (Floating point exception) - core dumped\n"
+    },
+    {
+      "test": "signed-boundaries",
+      "width": 16,
+      "exitStatus": 0,
+      "lines": 119,
+      "imageSha256": "c3256f9292015eefc48a3e678b01a9d9ee9ee43c2d74142eff3fd6210bb97ea8",
+      "stdoutSha256": "4980225591bf40b28b92256ebc2abcfe775a76ebbae142bba487a33617b526df"
+    },
+    {
+      "test": "hardware-divide-zero",
+      "width": 16,
+      "exitStatus": -8,
+      "stdout": "before\n",
+      "stderr": "qemu: uncaught target signal 8 (Floating point exception) - core dumped\n"
+    },
+    {
+      "test": "signed-boundaries",
+      "width": 32,
+      "exitStatus": 0,
+      "lines": 119,
+      "imageSha256": "5dc4f004e0c729414b9810102a3151705fac4cc35fe12b33c7d81270b8cf10e0",
+      "stdoutSha256": "7b4127152eb56429b98099d29a71f70d7a81e1aa50077561aa735516bfa0445b"
+    },
+    {
+      "test": "hardware-divide-zero",
+      "width": 32,
+      "exitStatus": -8,
+      "stdout": "before\n",
+      "stderr": "qemu: uncaught target signal 8 (Floating point exception) - core dumped\n"
+    }
+  ],
+  "scope": "Existing public test_x86_division helpers, selected lx386 target only; direct LLVM image production and QEMU execution."
+}

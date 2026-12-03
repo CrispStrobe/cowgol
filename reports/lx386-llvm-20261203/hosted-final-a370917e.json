@@ -1,0 +1,510 @@
+{
+  "observedAt": "2026-12-03T05:32:05.503Z",
+  "candidate": "a370917e1a4fa39c5b2e2c83f6d4f7161a9b6227",
+  "checkout": "e9a186c6a79d4840e14e1688384fb48eac3caa6f",
+  "tree": "c824d0deb6200af819605fc610e83bfbb907bab1",
+  "actualJobCount": 18,
+  "applicableWorkflowCount": 8,
+  "counts": {
+    "success": 18,
+    "failure": 0,
+    "pending": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "workflows": [
+    {
+      "name": "Brickwright C bridge",
+      "runId": 47040011328,
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47040011328",
+      "actualJobs": 1,
+      "successes": 1
+    },
+    {
+      "name": "C/C++ CI",
+      "runId": 47040011447,
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47040011447",
+      "actualJobs": 1,
+      "successes": 1
+    },
+    {
+      "name": "Cowgol CP/M WASM and bw-board",
+      "runId": 47040011550,
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47040011550",
+      "actualJobs": 7,
+      "successes": 7
+    },
+    {
+      "name": "Cowgol isolated core and bootstrap",
+      "runId": 47040011636,
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47040011636",
+      "actualJobs": 2,
+      "successes": 2
+    },
+    {
+      "name": "Direct native tools and static musl outputs",
+      "runId": 47040011681,
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47040011681",
+      "actualJobs": 1,
+      "successes": 1
+    },
+    {
+      "name": "Linux i386 LLVM provider",
+      "runId": 47040011488,
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47040011488",
+      "actualJobs": 1,
+      "successes": 1
+    },
+    {
+      "name": "Musashi 68000 dependency isolation",
+      "runId": 47040011359,
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47040011359",
+      "actualJobs": 2,
+      "successes": 2
+    },
+    {
+      "name": "Original-source compiler reproducibility",
+      "runId": 47040011655,
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47040011655",
+      "actualJobs": 3,
+      "successes": 3
+    }
+  ],
+  "jobs": [
+    {
+      "workflow": "Brickwright C bridge",
+      "runId": 47040011328,
+      "jobId": 144025688867,
+      "name": "cgen-host",
+      "head": "a370917e1a4fa39c5b2e2c83f6d4f7161a9b6227",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47040011328/job/144025688867",
+      "startedAt": "2026-12-03T05:07:45Z",
+      "completedAt": "2026-12-03T05:08:48Z",
+      "log": {
+        "file": "job-144025688867.log",
+        "bytes": 34878,
+        "characters": 34724,
+        "sha256": "240c49e3356fdd47eb80f08ee04acd6016395b1b2b3b5c7eadb1c4e34a65cb3f",
+        "checkoutWitness": "e9a186c6a79d4840e14e1688384fb48eac3caa6f"
+      }
+    },
+    {
+      "workflow": "C/C++ CI",
+      "runId": 47040011447,
+      "jobId": 144025689366,
+      "name": "build-linux",
+      "head": "a370917e1a4fa39c5b2e2c83f6d4f7161a9b6227",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47040011447/job/144025689366",
+      "startedAt": "2026-12-03T05:07:58Z",
+      "completedAt": "2026-12-03T05:14:05Z",
+      "log": {
+        "file": "job-144025689366.log",
+        "bytes": 1090075,
+        "characters": 1089873,
+        "sha256": "412db54cf22f132325130b21075cc30330054aa9d3c79a66880621b32199e6dc",
+        "checkoutWitness": "e9a186c6a79d4840e14e1688384fb48eac3caa6f"
+      }
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "runId": 47040011550,
+      "jobId": 144029656840,
+      "name": "Browser page and worker / chromium",
+      "head": "a370917e1a4fa39c5b2e2c83f6d4f7161a9b6227",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47040011550/job/144029656840",
+      "startedAt": "2026-12-03T05:27:01Z",
+      "completedAt": "2026-12-03T05:28:41Z",
+      "log": {
+        "file": "job-144029656840.log",
+        "bytes": 71781,
+        "characters": 68827,
+        "sha256": "c8cc0a8c2a61729fed2b014e3d2951d38d47c94fe74a26a009b0d20ec4a9f05e",
+        "checkoutWitness": "e9a186c6a79d4840e14e1688384fb48eac3caa6f"
+      }
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "runId": 47040011550,
+      "jobId": 144029656880,
+      "name": "Browser page and worker / firefox",
+      "head": "a370917e1a4fa39c5b2e2c83f6d4f7161a9b6227",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47040011550/job/144029656880",
+      "startedAt": "2026-12-03T05:28:43Z",
+      "completedAt": "2026-12-03T05:29:46Z",
+      "log": {
+        "file": "job-144029656880.log",
+        "bytes": 86737,
+        "characters": 84663,
+        "sha256": "e8430a75e5a4b5535f4965651c8fafe18a857e12d84ed1ce1d558092778e3b20",
+        "checkoutWitness": "e9a186c6a79d4840e14e1688384fb48eac3caa6f"
+      }
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "runId": 47040011550,
+      "jobId": 144029656773,
+      "name": "Browser page and worker / webkit",
+      "head": "a370917e1a4fa39c5b2e2c83f6d4f7161a9b6227",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47040011550/job/144029656773",
+      "startedAt": "2026-12-03T05:29:53Z",
+      "completedAt": "2026-12-03T05:31:09Z",
+      "log": {
+        "file": "job-144029656773.log",
+        "bytes": 167586,
+        "characters": 165510,
+        "sha256": "9d1c0641a40c24f1ec07a342410e056c794eb4a5fac9bd4b587194257f4f37ea",
+        "checkoutWitness": "e9a186c6a79d4840e14e1688384fb48eac3caa6f"
+      }
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "runId": 47040011550,
+      "jobId": 144025697035,
+      "name": "Fresh compiler build and native COM comparison",
+      "head": "a370917e1a4fa39c5b2e2c83f6d4f7161a9b6227",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47040011550/job/144025697035",
+      "startedAt": "2026-12-03T05:11:42Z",
+      "completedAt": "2026-12-03T05:15:04Z",
+      "log": {
+        "file": "job-144025697035.log",
+        "bytes": 139509,
+        "characters": 139355,
+        "sha256": "3adeafe19644da885c5766bf852f8ca4770fd28f6479f8d0d21ae94810f4f9da",
+        "checkoutWitness": "e9a186c6a79d4840e14e1688384fb48eac3caa6f"
+      }
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "runId": 47040011550,
+      "jobId": 144029656883,
+      "name": "Node 22 / macos-15-intel",
+      "head": "a370917e1a4fa39c5b2e2c83f6d4f7161a9b6227",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47040011550/job/144029656883",
+      "startedAt": "2026-12-03T05:15:16Z",
+      "completedAt": "2026-12-03T05:16:56Z",
+      "log": {
+        "file": "job-144029656883.log",
+        "bytes": 78789,
+        "characters": 78707,
+        "sha256": "bd4b65575580e670ea0917e0102bbf7feff8275ffab2d50bc0e9b132a2c03ac0",
+        "checkoutWitness": "e9a186c6a79d4840e14e1688384fb48eac3caa6f"
+      }
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "runId": 47040011550,
+      "jobId": 144029656897,
+      "name": "Node 22 / ubuntu-24.04",
+      "head": "a370917e1a4fa39c5b2e2c83f6d4f7161a9b6227",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47040011550/job/144029656897",
+      "startedAt": "2026-12-03T05:21:27Z",
+      "completedAt": "2026-12-03T05:22:04Z",
+      "log": {
+        "file": "job-144029656897.log",
+        "bytes": 69307,
+        "characters": 69153,
+        "sha256": "00d4729af83f92f6766012ad4a308d5d34575be63cec252e69d947e2996024fe",
+        "checkoutWitness": "e9a186c6a79d4840e14e1688384fb48eac3caa6f"
+      }
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "runId": 47040011550,
+      "jobId": 144029656785,
+      "name": "Node 22 / windows-latest",
+      "head": "a370917e1a4fa39c5b2e2c83f6d4f7161a9b6227",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47040011550/job/144029656785",
+      "startedAt": "2026-12-03T05:23:56Z",
+      "completedAt": "2026-12-03T05:25:05Z",
+      "log": {
+        "file": "job-144029656785.log",
+        "bytes": 72974,
+        "characters": 72972,
+        "sha256": "73d281ef6c5a88489a497f3374a67d6ca9b790f1d9d6dee84108ecdc313afd87",
+        "checkoutWitness": "e9a186c6a79d4840e14e1688384fb48eac3caa6f"
+      }
+    },
+    {
+      "workflow": "Cowgol isolated core and bootstrap",
+      "runId": 47040011636,
+      "jobId": 144025689986,
+      "name": "isolated-core",
+      "head": "a370917e1a4fa39c5b2e2c83f6d4f7161a9b6227",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47040011636/job/144025689986",
+      "startedAt": "2026-12-03T05:27:57Z",
+      "completedAt": "2026-12-03T05:30:21Z",
+      "log": {
+        "file": "job-144025689986.log",
+        "bytes": 41274,
+        "characters": 41120,
+        "sha256": "06693745797522814400cf01de98d644a1df537f250a5cd44fbf10057c7945a6",
+        "checkoutWitness": "e9a186c6a79d4840e14e1688384fb48eac3caa6f"
+      }
+    },
+    {
+      "workflow": "Cowgol isolated core and bootstrap",
+      "runId": 47040011636,
+      "jobId": 144025689623,
+      "name": "selected-targets",
+      "head": "a370917e1a4fa39c5b2e2c83f6d4f7161a9b6227",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47040011636/job/144025689623",
+      "startedAt": "2026-12-03T05:17:04Z",
+      "completedAt": "2026-12-03T05:21:25Z",
+      "log": {
+        "file": "job-144025689623.log",
+        "bytes": 38092,
+        "characters": 37938,
+        "sha256": "670ceb1467d049c1549208b3ba9a886899cf5cca593c585105847c744fea37c1",
+        "checkoutWitness": "e9a186c6a79d4840e14e1688384fb48eac3caa6f"
+      }
+    },
+    {
+      "workflow": "Direct native tools and static musl outputs",
+      "runId": 47040011681,
+      "jobId": 144025689817,
+      "name": "linux-native",
+      "head": "a370917e1a4fa39c5b2e2c83f6d4f7161a9b6227",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47040011681/job/144025689817",
+      "startedAt": "2026-12-03T05:14:38Z",
+      "completedAt": "2026-12-03T05:30:05Z",
+      "log": {
+        "file": "job-144025689817.log",
+        "bytes": 64017,
+        "characters": 63935,
+        "sha256": "e6b6224e1561e55d51ef023301e0c29b826e287f408f30a1d5fcb7f53c581345",
+        "checkoutWitness": "e9a186c6a79d4840e14e1688384fb48eac3caa6f"
+      }
+    },
+    {
+      "workflow": "Linux i386 LLVM provider",
+      "runId": 47040011488,
+      "jobId": 144025689800,
+      "name": "linux-i386",
+      "head": "a370917e1a4fa39c5b2e2c83f6d4f7161a9b6227",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47040011488/job/144025689800",
+      "startedAt": "2026-12-03T05:09:01Z",
+      "completedAt": "2026-12-03T05:11:49Z",
+      "log": {
+        "file": "job-144025689800.log",
+        "bytes": 64292,
+        "characters": 64210,
+        "sha256": "512f4eb80ce9c13ca40881aee9062665e0f0037eb4a9acd56d67e03b88f0a13c",
+        "checkoutWitness": "e9a186c6a79d4840e14e1688384fb48eac3caa6f"
+      }
+    },
+    {
+      "workflow": "Musashi 68000 dependency isolation",
+      "runId": 47040011359,
+      "jobId": 144025689075,
+      "name": "68000 hosts and retained 68040 / macos-15-intel",
+      "head": "a370917e1a4fa39c5b2e2c83f6d4f7161a9b6227",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47040011359/job/144025689075",
+      "startedAt": "2026-12-03T05:10:57Z",
+      "completedAt": "2026-12-03T05:11:40Z",
+      "log": {
+        "file": "job-144025689075.log",
+        "bytes": 29969,
+        "characters": 29887,
+        "sha256": "4464b060c53921a191624f6334dc30074a0c4d96ff2a4a141add87a04a91278e",
+        "checkoutWitness": "e9a186c6a79d4840e14e1688384fb48eac3caa6f"
+      }
+    },
+    {
+      "workflow": "Musashi 68000 dependency isolation",
+      "runId": 47040011359,
+      "jobId": 144025689452,
+      "name": "68000 hosts and retained 68040 / ubuntu-24.04",
+      "head": "a370917e1a4fa39c5b2e2c83f6d4f7161a9b6227",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47040011359/job/144025689452",
+      "startedAt": "2026-12-03T05:12:13Z",
+      "completedAt": "2026-12-03T05:13:00Z",
+      "log": {
+        "file": "job-144025689452.log",
+        "bytes": 26084,
+        "characters": 25930,
+        "sha256": "13076f94bbba669ee681fa11d0e98f7343a1a871be6b4f73088a65c993543a85",
+        "checkoutWitness": "e9a186c6a79d4840e14e1688384fb48eac3caa6f"
+      }
+    },
+    {
+      "workflow": "Original-source compiler reproducibility",
+      "runId": 47040011655,
+      "jobId": 144029439255,
+      "name": "Compare original-source Linux and macOS packages",
+      "head": "a370917e1a4fa39c5b2e2c83f6d4f7161a9b6227",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47040011655/job/144029439255",
+      "startedAt": "2026-12-03T05:15:55Z",
+      "completedAt": "2026-12-03T05:16:23Z",
+      "log": {
+        "file": "job-144029439255.log",
+        "bytes": 41025,
+        "characters": 40871,
+        "sha256": "1fab73ec8235e3247d95306ea16b425a4bcf425339899f3651df5daf7d953aad",
+        "checkoutWitness": "e9a186c6a79d4840e14e1688384fb48eac3caa6f"
+      }
+    },
+    {
+      "workflow": "Original-source compiler reproducibility",
+      "runId": 47040011655,
+      "jobId": 144025689881,
+      "name": "Two original-source builds / macos-15-intel",
+      "head": "a370917e1a4fa39c5b2e2c83f6d4f7161a9b6227",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47040011655/job/144025689881",
+      "startedAt": "2026-12-03T05:10:24Z",
+      "completedAt": "2026-12-03T05:14:32Z",
+      "log": {
+        "file": "job-144025689881.log",
+        "bytes": 130360,
+        "characters": 130201,
+        "sha256": "43b44f5f34fa8bb4fd096da6d38703780ce2c6732058d515def2849f51b796c0",
+        "checkoutWitness": "e9a186c6a79d4840e14e1688384fb48eac3caa6f"
+      }
+    },
+    {
+      "workflow": "Original-source compiler reproducibility",
+      "runId": 47040011655,
+      "jobId": 144025690230,
+      "name": "Two original-source builds / ubuntu-24.04",
+      "head": "a370917e1a4fa39c5b2e2c83f6d4f7161a9b6227",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47040011655/job/144025690230",
+      "startedAt": "2026-12-03T05:09:08Z",
+      "completedAt": "2026-12-03T05:11:17Z",
+      "log": {
+        "file": "job-144025690230.log",
+        "bytes": 120319,
+        "characters": 120160,
+        "sha256": "87ec65eb3173897e8fc13747bf48d08c86ff32080956b648a09e50973e3c4370",
+        "checkoutWitness": "e9a186c6a79d4840e14e1688384fb48eac3caa6f"
+      }
+    }
+  ],
+  "excludedJobPlaceholders": [
+    {
+      "jobId": 144025690958,
+      "name": "eater6502-rom",
+      "conclusion": "skipped"
+    },
+    {
+      "jobId": 144025691684,
+      "name": "avr-profiles",
+      "conclusion": "skipped"
+    }
+  ],
+  "excludedWorkflowPlaceholders": [
+    {
+      "id": 47040011346,
+      "name": "Brickwright WebAssembly",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 47040011364,
+      "name": "Brickwright RP2040 SRAM",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 47040011377,
+      "name": "Brickwright RV32 console",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 47040011356,
+      "name": "Optional native assembler oracles",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 47040011435,
+      "name": "Brickwright CP-M and DOS",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 47040011638,
+      "name": "Brickwright 8051",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 47040011348,
+      "name": "Brickwright embedded boards",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 47040011337,
+      "name": "Brickwright target artifacts",
+      "conclusion": "skipped"
+    }
+  ],
+  "independentlyAuditedArtifacts": [
+    {
+      "auditFile": "i386-artifact-audit.json",
+      "auditSha256": "b3dabde842977db475199ad715b08f7dce13edb1257ee21b0c4845a04c451a68",
+      "artifactId": 15687633901,
+      "archiveFile": "lx386-llvm-linux-a370917e.zip",
+      "archiveBytes": 930782,
+      "archiveSha256": "c241c9e76f80364623cdae693c09491561356b0ed6e19fb43adf459cdb294ca6",
+      "verificationMethod": "Frozen source inventories and command-log hashes; candidate driver applied to archived ELF bytes; source-bound oracle and reference-output checks; required selected-consumer logs."
+    },
+    {
+      "auditFile": "ccpp-amiga-artifact-audit.json",
+      "auditSha256": "1a0ec10cad2e34946b7fa11f231c193168b2d1e53cbc6421539e8c941ea2b43f",
+      "artifactId": 15688273393,
+      "archiveFile": "ccpp-amiga-a370917e.zip",
+      "archiveBytes": 608963,
+      "archiveSha256": "fd9f67abd52602b23fb943e96a279fdc03538e63aa419acb126f3c3f02b1c6dc",
+      "verificationMethod": "Frozen source inventories including declared links; component hashes; archived command outcomes and log identities; independent diff -u -w against frozen oracles; owned/reference fixture byte equality."
+    }
+  ],
+  "artifactMetadataCount": 23,
+  "artifactScope": "Only the two listed affected artifacts were downloaded and independently audited here; other artifacts have metadata retained without content-verification claims.",
+  "historicalAttempt": "Prior head 702efd87 ended with 13 successes, 2 failures and 3 cancellations; its full separate evidence remains in the parent audit directory.",
+  "mergeObservation": {
+    "merged": true,
+    "state": "closed",
+    "commit": "6c50cbb71a1d06813c8eb0a1098c5043a5cd9787",
+    "tree": "c824d0deb6200af819605fc610e83bfbb907bab1",
+    "parents": [
+      "939b90d340ecc2e3f29662457124f70c87f45a6e",
+      "a370917e1a4fa39c5b2e2c83f6d4f7161a9b6227"
+    ],
+    "mergedAt": "2026-12-03T05:31:42Z",
+    "actionByThisAuditor": "None. Only read APIs, artifact downloads, and scratch-file writes were performed."
+  },
+  "rawJobsSnapshot": {
+    "file": "final-raw-jobs.json",
+    "sha256": "e5ebb516504b5e12e22960fc839a82838c406558e8728d9a7a3c2d84c2c1efd5"
+  }
+}

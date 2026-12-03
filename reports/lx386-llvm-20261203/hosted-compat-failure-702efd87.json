@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "candidate": "702efd87db0057fcda946d4c2a857b0fc8397759",
+  "checkout": "818f03e7e1fc38e824d74a777fecd2dfeaebbbf9",
+  "tree": "c97beecaa13bbcdd5188873d933b7e9f92c29f76",
+  "runUrl": "https://github.com/CrispStrobe/cowgol/actions/runs/47037835277",
+  "jobId": 144018526366,
+  "jobConclusion": "failure",
+  "artifactId": 15687971464,
+  "archive": {
+    "file": "hosted-compat-failure-702efd87.zip",
+    "size": 152249,
+    "sha256": "285f6786808de5fb2550b3a957c20a8a52c0874de2682c78c86ef3ec7f599738",
+    "members": 464,
+    "memberManifest": "hosted-compat-failure-702efd87.zip.members.json",
+    "memberManifestSha256": "d46e26554052d7a22086615f49cd7dff4ea4f1cab73a792bac46971f892b212b"
+  },
+  "logs": {
+    "file": "hosted-compat-failure-702efd87-logs.zip",
+    "size": 140354,
+    "sha256": "5f44bb641b3b39fb3ba5314bf98fb346b8ca2ef08cee019f23b8088ac1815131",
+    "members": 1,
+    "memberManifest": "hosted-compat-failure-702efd87-logs.zip.members.json",
+    "memberManifestSha256": "45ef4731b910dabf9e48f36a88054e0108d1d3a4c188b8620a8833a63d3bed33",
+    "encoding": "ZIP of UTF-8 exact decoded connector log text"
+  },
+  "audit": "hosted-compat-failure-702efd87-audit.json",
+  "failingStep": "Amiga isolated build gate rejected stale component hashes for src/toolchains.py and native_targets.py before any isolated build commands.",
+  "disposition": "Keep this attempt as a failure. Review unchanged Amiga-specific selection and rules, refresh exact live source hashes, and require a new current-head hosted gate."
+}
