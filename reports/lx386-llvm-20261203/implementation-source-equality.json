@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-03T05:35:38.166083+00:00",
+  "pullRequest": 55,
+  "candidate": "a370917e1a4fa39c5b2e2c83f6d4f7161a9b6227",
+  "candidateTree": "c824d0deb6200af819605fc610e83bfbb907bab1",
+  "testedCheckout": "e9a186c6a79d4840e14e1688384fb48eac3caa6f",
+  "testedCheckoutTree": "c824d0deb6200af819605fc610e83bfbb907bab1",
+  "integrationMerge": "6c50cbb71a1d06813c8eb0a1098c5043a5cd9787",
+  "integrationMergeTree": "c824d0deb6200af819605fc610e83bfbb907bab1",
+  "integrationParents": [
+    "939b90d340ecc2e3f29662457124f70c87f45a6e",
+    "a370917e1a4fa39c5b2e2c83f6d4f7161a9b6227"
+  ],
+  "exactTreeEquality": true,
+  "mainAtObservation": "6c50cbb71a1d06813c8eb0a1098c5043a5cd9787",
+  "masterAtObservation": "6c50cbb71a1d06813c8eb0a1098c5043a5cd9787",
+  "acceptedActualJobs": 18,
+  "acceptedWorkflows": 8,
+  "acceptanceRecord": "hosted-final-a370917e.json",
+  "reviewCountAtFinalCheck": 0,
+  "reviewCommentsAtFinalCheck": 0,
+  "discussionCommentsAtFinalCheck": 0,
+  "sourcePreflight": "source-preflight-a370917e.json",
+  "scope": "Implementation integration verified after observing the completed merge. The separate evidence PR56 is based on main and retains its own routine gates. Historical producer identities are unchanged."
+}

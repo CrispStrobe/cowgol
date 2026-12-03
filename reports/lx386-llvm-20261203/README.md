@@ -8,8 +8,11 @@ The repaired candidate is `a370917e1a4fa39c5b2e2c83f6d4f7161a9b6227`, tree
 locally with 53 focused methods and both isolated integration methods. Its
 clean selected-only build now executes all four maintained consumer methods
 before fixture compilation, with no full-build compiler exports present.
-The current Linux i386 and full compatibility hosted jobs also pass. Broader hosted
-acceptance and integration remain pending at this checkpoint.
+All 18 applicable hosted jobs across eight workflows pass. PR #55 is
+integrated at `6c50cbb71a1d06813c8eb0a1098c5043a5cd9787`; its tree equals
+the tested tree exactly, and main/master are aligned at that merge at this
+observation. The [source-equality receipt](implementation-source-equality.json)
+records actual parents, accepted gates and unchanged producer identities.
 
 Initial candidate `702efd87` has two preserved hosted failures: division-test
 compiler discovery in a clean selected build, and stale Amiga component hashes
@@ -227,6 +230,25 @@ a fresh hosted gate; a record repair alone does not qualify execution.
 
 ## Hosted and integration gates
 
+The [final acceptance record](hosted-final-a370917e.json) accounts for all
+18 actual successful jobs. The [complete log bundle](hosted-final-a370917e.zip)
+and [archive identity](hosted-final-a370917e-archive.json) retain 25 verified
+members, including all 18 exact decoded job logs, the full raw job snapshot,
+artifact metadata and both affected artifact audits. Every completed log
+witnesses checkout `e9a186c6`. Inapplicable workflow/job placeholders remain
+explicit exclusions, not passes.
+
+| Accepted workflow | Actual successful jobs |
+| --- | ---: |
+| Linux i386 LLVM provider | 1 |
+| Full native/reference C/C++ | 1 |
+| Direct native tools and static musl outputs | 1 |
+| Isolated core and selected targets | 2 |
+| Original-source reproducibility | 3 |
+| CP/M WASM producer, three Node hosts and three browsers | 7 |
+| Musashi dependency isolation | 2 |
+| C bridge | 1 |
+
 The [current Linux i386 job](https://github.com/CrispStrobe/cowgol/actions/runs/47040011488/job/144025689800)
 passes in full at synthetic checkout `e9a186c6`, whose tree equals frozen
 candidate `a370917e` exactly. The [hosted receipt](hosted-i386-a370917e.json)
@@ -260,22 +282,21 @@ archived outputs are checked; all 46 owned/legacy image pairs are byte-equal.
 Other compatibility artifacts are listed in GitHub metadata without a claim
 that their contents were independently downloaded and audited here.
 
-PR #55's current-head workflows are authoritative. The required applicable
-gates are the new Linux i386 workflow, direct-native build, core/selected
-builds, native full/reference compilation, C bridge, CP/M compiler/board,
-original-source reconstruction and the affected Musashi isolation workflow.
-Skipped opt-in placeholders are exclusions. Superseded ready-for-review
-cancellation races are separate from implementation failures.
+The [source preflight](source-preflight-a370917e.json) independently verifies
+the prospective main merge tree, absence of unrelated source differences,
+and 250 relative file/fragment links. The actual merged tree equals
+`c824d0deb6200af819605fc610e83bfbb907bab1`, as recorded in the
+[integration receipt](implementation-source-equality.json).
 
-Complete those hosted gates and compare the prospective main merge tree with
-`c824d0deb6200af819605fc610e83bfbb907bab1` before integrating the implementation.
-This evidence branch retains a separate routine gate; evidence commits do not
-become compiler/image producers. The earlier saved source and test results
-retain their original identities after integration.
+[PR #56](https://github.com/CrispStrobe/cowgol/pull/56) is now based on main
+and carries these reports and tracker updates. Its separate current-head
+routine checks remain authoritative for that documentation/evidence change;
+its later commits do not become compiler/image producers. Original producer
+identities and both failed attempts remain unchanged after integration.
 
 ## Remaining roadmap
 
-This completes the implemented, locally qualified native provider prerequisite
+This completes the implemented, locally and hosted-qualified native provider prerequisite
 for **L05-386**. Its browser compiler package, portable final assembler/linker,
 execution host, downstream corpus/application adoption and per-package source
 and notice work remain separate. Installed host-tool transitive runtime

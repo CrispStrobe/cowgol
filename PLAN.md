@@ -11,8 +11,11 @@ Cowgol backend/runtime preserves Linux i386 syscalls; an explicit GNU provider
 remains available. The [image contract](doc/lx386-llvm.md) defines static ELF32
 validation, staged publication and selected-provider cache identity.
 
-Repaired candidate `a370917e`, tree `c824d0de`, is saved in
-[PR #55](https://github.com/CrispStrobe/cowgol/pull/55). Its clean local replay
+Repaired candidate `a370917e`, tree `c824d0de`, is integrated through
+[PR #55](https://github.com/CrispStrobe/cowgol/pull/55) at `6c50cbb7`, with exact
+tested-tree equality. All 18 applicable hosted jobs across eight workflows
+pass, and main/master are aligned at that merge at the recorded observation.
+Its clean local replay
 passes 53 focused methods and both isolated integration methods: six examples,
 46 unchanged fixture executions, 46 independent GNU comparisons and all
 provider/input failure-preservation and recovery controls. Four maintained
@@ -24,8 +27,9 @@ The [continuation report](reports/lx386-llvm-20261203/README.md) preserves the
 initial `702efd87` results and both original hosted failures. The repair adds
 extensionless compiler discovery and refreshes two reviewed shared-input
 hashes in the Amiga component record. No earlier failure is relabeled as a
-pass; fresh current-head hosted gates and prospective merge-tree equality
-remain required before integration. This is a native prerequisite for
+pass. The final acceptance log bundle and source-equality receipt are saved
+with the reports; [PR #56](https://github.com/CrispStrobe/cowgol/pull/56) carries
+the separate evidence/tracker change against main. This completes the native prerequisite for
 L05-386; full browser packaging, installed host-tool runtime closure, other
 target providers and D03 SDK attribution remain open. The normal aggregate
 remains eight targets and package-wide policy satisfaction is false.

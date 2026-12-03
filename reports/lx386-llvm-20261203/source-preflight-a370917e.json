@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-03T05:22:18.628955+00:00",
+  "scope": "Read-only source/tree/link preflight; no execution tests or archive verification repeated. Live refs and current hosted/review gates must be reread immediately before merging.",
+  "base": {
+    "ref": "origin/main",
+    "commit": "939b90d340ecc2e3f29662457124f70c87f45a6e"
+  },
+  "implementation": {
+    "commit": "a370917e1a4fa39c5b2e2c83f6d4f7161a9b6227",
+    "tree": "c824d0deb6200af819605fc610e83bfbb907bab1",
+    "worktreeClean": true,
+    "remoteTrackingRefMatches": true,
+    "prospectiveMainMergeTree": "c824d0deb6200af819605fc610e83bfbb907bab1",
+    "prospectiveTreeMatches": true,
+    "changedPathCount": 22,
+    "changedPaths": [
+      ".github/workflows/ccpp.yml",
+      ".github/workflows/lx386-llvm.yml",
+      "PLAN.md",
+      "config.py",
+      "doc/amigacpm-image-components.json",
+      "doc/lx386-llvm.md",
+      "doc/native-host-build.md",
+      "doc/production-dependencies.json",
+      "doc/production-dependencies.md",
+      "doc/wasm-portability-roadmap.md",
+      "native_targets.py",
+      "reports/lx386-llvm-20261203/README.md",
+      "reports/lx386-llvm-20261203/remote-start.json",
+      "scripts/build-native.py",
+      "scripts/link-lx386.py",
+      "scripts/verify-production-dependencies.py",
+      "src/toolchains.py",
+      "tests/test_console_input.py",
+      "tests/test_lx386_build.py",
+      "tests/test_lx386_image.py",
+      "tests/test_production_dependencies.py",
+      "tests/test_x86_division.py"
+    ],
+    "unrelatedPaths": []
+  },
+  "evidence": {
+    "commit": "1d5920f562c68b9d9ab83d7a85841bb651f62f22",
+    "tree": "e65986f20a8ee4c8cfd1e01b4396825b29d9b686",
+    "worktreeClean": true,
+    "remoteTrackingRefMatches": true,
+    "implementationFilesIdentical": true,
+    "evidenceChangedPathCount": 53,
+    "allowedChanges": [
+      "PLAN.md",
+      "doc/wasm-portability-roadmap.md",
+      "reports/lx386-llvm-20261203/"
+    ],
+    "unrelatedPaths": []
+  },
+  "links": {
+    "documents": [
+      "PLAN.md",
+      "doc/lx386-llvm.md",
+      "doc/native-host-build.md",
+      "doc/production-dependencies.md",
+      "doc/wasm-portability-roadmap.md",
+      "reports/lx386-llvm-20261203/README.md"
+    ],
+    "relativeFileAndFragmentLinks": 250,
+    "localHeadingFragments": 37,
+    "perDocument": {
+      "PLAN.md": 91,
+      "doc/lx386-llvm.md": 2,
+      "doc/native-host-build.md": 2,
+      "doc/production-dependencies.md": 39,
+      "doc/wasm-portability-roadmap.md": 70,
+      "reports/lx386-llvm-20261203/README.md": 46
+    },
+    "broken": [],
+    "externalLinksNotRequeried": 65
+  },
+  "passed": true
+}
