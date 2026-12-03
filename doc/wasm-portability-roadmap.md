@@ -1101,13 +1101,20 @@ local/hosted results and current integration state belong to the continuation
 record. Full L05-TH browser packaging, D03 and installed host-tool runtime
 closure remain open; the normal aggregate is unchanged.
 
-**Native L05-386 prerequisite (3 December 2026): IN PROGRESS.** The
+**Native L05-386 prerequisite (3 December 2026): QUALIFIED AND INTEGRATED.** The
 [LLVM continuation](../reports/lx386-llvm-20261203/README.md) replaces the
 explicitly selected native i386 final-stage default with a checked Clang/LLD
 producer while retaining `COWGOL_LX386_PROVIDER=gnu` for references.
 The [contract](lx386-llvm.md) keeps ELF32 publication, provider identity and
 actual fixture execution separate from full browser packaging. This bounded
 increment does not close L05-386, D03 or installed host-tool runtime closure.
+Candidate `a370917e` repairs clean selected-target compiler discovery and
+refreshes two reviewed Amiga component hashes. Its 53 focused methods and
+both isolated methods pass, including four actual selected-build consumer
+methods before fixture compilation. All 18 applicable hosted jobs pass;
+PR #55 integrates at `6c50cbb7` with exact tested-tree equality. Both earlier
+hosted failures remain preserved. The full browser/package child task below
+and broader dependency closure remain open.
 
 **Package remaining native backends for portable compilation.**
 Owner: one target/ABI maintainer per child task.

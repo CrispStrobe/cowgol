@@ -1,0 +1,154 @@
+{
+  "artifacts": {
+    "artifacts": [
+      {
+        "id": 15688387762,
+        "name": "cowasm-z80-native-qualification",
+        "size_in_bytes": 1716229,
+        "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15688387762",
+        "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15688387762/zip",
+        "expired": false,
+        "created_at": "2026-12-03T05:13:54Z",
+        "expires_at": "2027-03-03T05:05:26Z",
+        "updated_at": "2026-12-03T05:13:54Z",
+        "digest": "sha256:d956440817ca1b3d7b9e2c0cfef100ed29d642b062697f36dd5fcfb7ca30a489",
+        "workflow_run": {
+          "id": 47040011447,
+          "repository_id": 1475321133,
+          "head_repository_id": 1475321133,
+          "head_branch": "work/lx386-llvm-20261203",
+          "head_sha": "a370917e1a4fa39c5b2e2c83f6d4f7161a9b6227"
+        }
+      },
+      {
+        "id": 15688273393,
+        "name": "amigacpm-image-qualification",
+        "size_in_bytes": 608963,
+        "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15688273393",
+        "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15688273393/zip",
+        "expired": false,
+        "created_at": "2026-12-03T05:13:39Z",
+        "expires_at": "2027-03-03T05:05:26Z",
+        "updated_at": "2026-12-03T05:13:39Z",
+        "digest": "sha256:fd9f67abd52602b23fb943e96a279fdc03538e63aa419acb126f3c3f02b1c6dc",
+        "workflow_run": {
+          "id": 47040011447,
+          "repository_id": 1475321133,
+          "head_repository_id": 1475321133,
+          "head_branch": "work/lx386-llvm-20261203",
+          "head_sha": "a370917e1a4fa39c5b2e2c83f6d4f7161a9b6227"
+        }
+      }
+    ]
+  },
+  "jobs": {
+    "jobs": [
+      {
+        "id": 144025689366,
+        "name": "build-linux",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 47040011447,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run ./.github/actions/build-metadata",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "apt update",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "add-apt-repository",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "apt",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Build all native compilers and explicitly run reference regressions",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Verify owned Amiga CP/M image layout",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Preserve Amiga image qualification",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Verify bootstrap publication",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Verify owned 8080 assembler",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Verify explicit owned native Z80 pilot",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          },
+          {
+            "name": "Verify legacy console input",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 28
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 29
+          }
+        ]
+      }
+    ]
+  }
+}

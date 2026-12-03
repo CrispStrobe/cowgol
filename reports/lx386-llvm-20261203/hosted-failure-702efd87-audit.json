@@ -1,0 +1,30 @@
+{
+  "candidate": "702efd87db0057fcda946d4c2a857b0fc8397759",
+  "checkout": "818f03e7e1fc38e824d74a777fecd2dfeaebbbf9",
+  "tree": "c97beecaa13bbcdd5188873d933b7e9f92c29f76",
+  "jobId": 144015786381,
+  "jobConclusion": "failure",
+  "failure": "Maintained signed-division consumer did not find extensionless native compiler path; image and integration steps passed.",
+  "artifactId": 15687002124,
+  "archiveBytes": 928793,
+  "archiveSha256": "cc829f08774851e862453daf0f68d3cf0686fa6b1499087c53438a8f2b94289d",
+  "archiveEntries": 781,
+  "zipCrcPassed": true,
+  "checks": {
+    "isolated_default_target_fixtures_and_provider_recovery": {
+      "sourcePathsVerifiedAgainstCandidate": 695,
+      "commandLogPairsVerified": 196,
+      "expectedFailures": 3,
+      "imagesHashAndStructureVerified": 52,
+      "fixtureOraclesAndReferenceOutputsVerified": 46
+    },
+    "unrelated_profiles_do_not_require_lx386_providers": {
+      "sourcePathsVerifiedAgainstCandidate": 695,
+      "commandLogPairsVerified": 4,
+      "expectedFailures": 0,
+      "imagesHashAndStructureVerified": 0,
+      "fixtureOraclesAndReferenceOutputsVerified": 0
+    }
+  },
+  "uniqueSourcePathsVerified": 695
+}

@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "reviewScope": "Bounded static review of continuation claims, counts, links, archived failure preservation and report-only source delta; no new execution tests",
+  "reviewedLocalCommit": "fce8734ee15c3c48c52818b631064df598228c8b",
+  "reviewedTree": "a31656fe469907732fbeaf74c604196c0a126720",
+  "parentReportedRemoteEquivalentCommitPrefix": "eb00e643",
+  "frozenImplementationCommit": "a370917e1a4fa39c5b2e2c83f6d4f7161a9b6227",
+  "frozenImplementationTree": "c824d0deb6200af819605fc610e83bfbb907bab1",
+  "reviewedDocuments": [
+    {
+      "path": "PLAN.md",
+      "sha256": "7d5119a6ce646fbcfd126d7561e15961d35ee5531dd123020b0c587e9147f37a"
+    },
+    {
+      "path": "doc/wasm-portability-roadmap.md",
+      "sha256": "e936d8ec53ce6d229d30d54ae91c4814233300d29a37cdfe56b213ffbf1cc903"
+    },
+    {
+      "path": "reports/lx386-llvm-20261203/README.md",
+      "sha256": "dd0039d9796e28c8bf3bbb0d133b23ce8fe8aad86f2d4b7340f7d2e23861d866"
+    }
+  ],
+  "sourceScope": {
+    "changedPathCount": 38,
+    "changedPaths": [
+      "PLAN.md",
+      "doc/wasm-portability-roadmap.md",
+      "reports/lx386-llvm-20261203/README.md",
+      "reports/lx386-llvm-20261203/amiga-manifest-repair-review.json",
+      "reports/lx386-llvm-20261203/arithmetic-receipt.json",
+      "reports/lx386-llvm-20261203/focused-receipt-a370917e.json",
+      "reports/lx386-llvm-20261203/hosted-compat-failure-702efd87-audit.json",
+      "reports/lx386-llvm-20261203/hosted-compat-failure-702efd87-logs.zip",
+      "reports/lx386-llvm-20261203/hosted-compat-failure-702efd87-logs.zip.members.json",
+      "reports/lx386-llvm-20261203/hosted-compat-failure-702efd87.json",
+      "reports/lx386-llvm-20261203/hosted-compat-failure-702efd87.zip",
+      "reports/lx386-llvm-20261203/hosted-compat-failure-702efd87.zip.members.json",
+      "reports/lx386-llvm-20261203/hosted-failure-702efd87-audit.json",
+      "reports/lx386-llvm-20261203/hosted-failure-702efd87.json",
+      "reports/lx386-llvm-20261203/hosted-failure-702efd87.log",
+      "reports/lx386-llvm-20261203/hosted-failure-702efd87.zip",
+      "reports/lx386-llvm-20261203/hosted-failure-702efd87.zip.members.json",
+      "reports/lx386-llvm-20261203/local-clean-702efd87.zip",
+      "reports/lx386-llvm-20261203/local-clean-702efd87.zip.members.json",
+      "reports/lx386-llvm-20261203/local-clean-a370917e.zip",
+      "reports/lx386-llvm-20261203/local-clean-a370917e.zip.members.json",
+      "reports/lx386-llvm-20261203/local-preliminary-absolute.zip",
+      "reports/lx386-llvm-20261203/local-preliminary-absolute.zip.members.json",
+      "reports/lx386-llvm-20261203/local-qualification-a370917e.json",
+      "reports/lx386-llvm-20261203/local-qualification.json",
+      "reports/lx386-llvm-20261203/local-receipt-a370917e.json",
+      "reports/lx386-llvm-20261203/local-receipt.json",
+      "reports/lx386-llvm-20261203/local-replay-summary-a370917e.json",
+      "reports/lx386-llvm-20261203/local-replay-summary.json",
+      "reports/lx386-llvm-20261203/local-source-tree-verification-a370917e.json",
+      "reports/lx386-llvm-20261203/local-source-tree-verification.json",
+      "reports/lx386-llvm-20261203/prepare-lx386-repair-evidence.py",
+      "reports/lx386-llvm-20261203/qualify-arithmetic.py",
+      "reports/lx386-llvm-20261203/runtime-702efd87.zip",
+      "reports/lx386-llvm-20261203/runtime-702efd87.zip.members.json",
+      "reports/lx386-llvm-20261203/runtime-a370917e.zip",
+      "reports/lx386-llvm-20261203/runtime-a370917e.zip.members.json",
+      "reports/lx386-llvm-20261203/toolchain-inputs.json"
+    ],
+    "allowedPathsOnly": true,
+    "productionCodeChangedByEvidence": false
+  },
+  "claimsAndCounts": {
+    "focusedMethods": 53,
+    "focusedSuiteMethodCounts": [
+      18,
+      24,
+      2,
+      2,
+      7
+    ],
+    "allFiveFocusedLogHashesAndMethodCountsVerified": true,
+    "isolatedIntegrationMethods": 2,
+    "isolatedSeconds": 134.701,
+    "recordedCommands": 202,
+    "successfulCommands": 199,
+    "requiredFailedCommands": [
+      {
+        "label": "missing-runtime",
+        "exitStatus": 1
+      },
+      {
+        "label": "replaced-clang",
+        "exitStatus": 1
+      },
+      {
+        "label": "replaced-lld",
+        "exitStatus": 1
+      }
+    ],
+    "cleanSelectedConsumerMethodCounts": [
+      2,
+      2
+    ],
+    "cleanSelectedConsumerLogResults": [
+      "OK",
+      "OK"
+    ],
+    "exampleImagesBuiltAndElfValidated": 6,
+    "exampleExecutionClaimSupported": false,
+    "llvmFixtureExecutions": 46,
+    "gnuReferenceExecutions": 46,
+    "preservedImageCount": 52,
+    "sourceFilesPerCohort": [
+      695,
+      695
+    ],
+    "sourceAndProviderPreservationRecorded": true,
+    "arithmeticRemainsHistorical702Evidence": true,
+    "fullAmigaExecutionAndCurrentHostedAcceptanceRemainPending": true,
+    "normalAggregateTargets": 8,
+    "fullBrowserPackageAndHostToolRuntimeClosureNotClaimed": true
+  },
+  "newArchives": [
+    {
+      "file": "local-clean-a370917e.zip",
+      "sha256": "69d86497e6f9fa4f92332a1ec454acfff05a2a015cb9405590cac0712fa3ac84",
+      "size": 1568260,
+      "members": 693,
+      "memberManifest": "local-clean-a370917e.zip.members.json",
+      "memberManifestSha256": "64341318264a3b35aeb06e372cf61d7896f7cfcd08a060f9027c8433af5af317",
+      "archiveSizeAndSha256Verified": true,
+      "memberCountVerified": true,
+      "memberManifestSha256Verified": true,
+      "zipCrcPassed": true
+    },
+    {
+      "file": "runtime-a370917e.zip",
+      "sha256": "674b3037e53b07fe4214a3912f9ed182c0911c7af237d75fe3dfa6a9835e8ae4",
+      "size": 3118,
+      "members": 6,
+      "memberManifest": "runtime-a370917e.zip.members.json",
+      "memberManifestSha256": "4b715979809b9b8639b4f8dfc893024dbdd773f6c995265d4f9a5161652efb45",
+      "archiveSizeAndSha256Verified": true,
+      "memberCountVerified": true,
+      "memberManifestSha256Verified": true,
+      "zipCrcPassed": true
+    }
+  ],
+  "newArchiveMemberTotal": 699,
+  "links": {
+    "localMarkdownLinksChecked": 37,
+    "scope": "complete continuation README, PLAN continuation section and roadmap L05 continuation paragraph",
+    "allTargetsExist": true
+  },
+  "historicalEvidence": {
+    "unchangedComparedWithCommit": "d1c4c65d",
+    "originalLocalArtifactCount": 13,
+    "originalLocalArtifacts": [
+      "arithmetic-receipt.json",
+      "local-qualification.json",
+      "local-receipt.json",
+      "local-replay-summary.json",
+      "local-source-tree-verification.json",
+      "qualify-arithmetic.py",
+      "toolchain-inputs.json",
+      "local-clean-702efd87.zip",
+      "local-clean-702efd87.zip.members.json",
+      "runtime-702efd87.zip",
+      "runtime-702efd87.zip.members.json",
+      "local-preliminary-absolute.zip",
+      "local-preliminary-absolute.zip.members.json"
+    ],
+    "allByteIdentical": true,
+    "hostedFailures": [
+      {
+        "jobId": 144015786381,
+        "conclusion": "failure",
+        "archiveAndLogIdentitiesMatch": true
+      },
+      {
+        "jobId": 144018526366,
+        "conclusion": "failure",
+        "archiveAndLogIdentitiesMatch": true
+      }
+    ],
+    "failureReceiptsRetainOriginalSourceAndLimits": true
+  },
+  "findings": [
+    {
+      "severity": "report-scope precision",
+      "path": "reports/lx386-llvm-20261203/README.md",
+      "location": "current a370 qualification table, Compiler behavior row",
+      "issue": "Reviewed row grouped six unexecuted examples with fixture output/status oracles. Examples were built and ELF-validated only.",
+      "requiredCorrection": "Six examples build and pass ELF validation; all 46 LLVM fixture executions and 46 GNU reference executions match the unchanged expected outputs/statuses.",
+      "status": "Observed corrected in working tree; next evidence checkpoint pending. Reviewed commit and hashes above remain the original reviewed checkpoint.",
+      "observedWorkingTreeRow": "| Compiler behavior | Six examples build and pass ELF validation; all 46 LLVM fixture executions and 46 independently built GNU reference executions match the unchanged expected outputs/statuses |"
+    }
+  ],
+  "disposition": "Report/source-scope checks passed apart from the identified wording correction, now observed in working tree and pending its next saved checkpoint. No additional implementation defect found in this bounded review.",
+  "repositoryFilesEditedByReviewer": false,
+  "newExecutionTestsPerformed": false,
+  "hostedQualificationClaimedByThisReview": false
+}

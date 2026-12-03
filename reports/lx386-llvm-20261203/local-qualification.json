@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-03T04:46:36.981225+00:00",
+  "sourceCommit": "702efd87db0057fcda946d4c2a857b0fc8397759",
+  "sourceTree": "c97beecaa13bbcdd5188873d933b7e9f92c29f76",
+  "sourceDirty": false,
+  "integration": {
+    "schemaVersion": 1,
+    "sourceCommit": "702efd87db0057fcda946d4c2a857b0fc8397759",
+    "sourceTree": "c97beecaa13bbcdd5188873d933b7e9f92c29f76",
+    "sourceDirty": false,
+    "unittestMethods": 2,
+    "runnerExitStatus": 0,
+    "runnerSeconds": 153.722,
+    "runnerObservation": "exec session 75156 completed with OK and exit status 0",
+    "commandCount": 200,
+    "expectedFailures": [
+      {
+        "label": "missing-runtime",
+        "exitStatus": 1
+      },
+      {
+        "label": "replaced-clang",
+        "exitStatus": 1
+      },
+      {
+        "label": "replaced-lld",
+        "exitStatus": 1
+      }
+    ],
+    "exampleImages": 6,
+    "llvmFixtureExecutions": 46,
+    "gnuReferenceExecutions": 46,
+    "preservedImages": 52,
+    "copiedSourceFilesPerCohort": {
+      "isolated_default_target_fixtures_and_provider_recovery": 695,
+      "unrelated_profiles_do_not_require_lx386_providers": 695
+    },
+    "relativeProviderPaths": true,
+    "sameSizeTimestampProviderMutations": 2,
+    "referenceOutputEqualityCount": 46,
+    "wholeImageEqualityCount": 0,
+    "unrelatedGeneratedProfiles": 4,
+    "forbiddenInvocationLogs": 0,
+    "receiptSha256": "cd5b142bcc4055f579b70597f6041e0cd95b2563032be568cdb3fe18811f100a",
+    "sourceTreeVerificationSha256": "5e6b37ab0d5fd4ebd9d728e809d1efbde8896366ec7d56a3a233eacf151cd6c9"
+  },
+  "focusedSuites": [
+    {
+      "log": "image-tests.log",
+      "command": [
+        "COWGOL_REQUIRE_LX386=1",
+        "python3",
+        "tests/test_lx386_image.py",
+        "-v"
+      ],
+      "methods": 18,
+      "seconds": 2.805,
+      "result": "passed",
+      "skips": 0,
+      "sha256": "9131a0236523d6962a15349ffa4c1162845145c60dbcf858855ced9268098838"
+    },
+    {
+      "log": "inventory-tests.log",
+      "command": [
+        "python3",
+        "tests/test_production_dependencies.py",
+        "-v"
+      ],
+      "methods": 24,
+      "seconds": 1.244,
+      "result": "passed",
+      "skips": 0,
+      "sha256": "25a17369764131b3bd4615158d5d6a1ffade6cbef3da7bfa884592ff3755f17b"
+    },
+    {
+      "log": "console-tests.log",
+      "command": [
+        "COWGOL_REQUIRE_NATIVE_TESTS=1",
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_console_input.py",
+        "-k",
+        "lx386",
+        "-v"
+      ],
+      "methods": 2,
+      "seconds": 0.217,
+      "result": "passed",
+      "skips": 0,
+      "sha256": "466455899b6d3c2aba8f4ec3a1d9451536c1fe2e5d01c7687a37fd861eb7c2e0"
+    },
+    {
+      "log": "divmod-tests.log",
+      "command": [
+        "COWGOL_REQUIRE_NATIVE_TESTS=1",
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_x86_division.py",
+        "-k",
+        "i386_divmods32",
+        "-v"
+      ],
+      "methods": 1,
+      "seconds": 0.211,
+      "result": "passed",
+      "skips": 0,
+      "sha256": "30436509006133b5f90e20a60f253586ca4f2eaa1d6013f6fd499dd80a02cc8d"
+    },
+    {
+      "log": "native-execution-tests.log",
+      "command": [
+        "python3",
+        "tests/test_native_execution.py",
+        "-v"
+      ],
+      "methods": 7,
+      "seconds": 51.466,
+      "result": "passed",
+      "skips": 0,
+      "sha256": "c5b5ebb0e447e4315726497b4ca48fd6e1e05b3ad35a9d4e77c63f64bd0a0ef1"
+    }
+  ],
+  "focusedMethods": 52,
+  "arithmeticReceipt": "arithmetic-receipt.json",
+  "archives": [
+    {
+      "file": "local-clean-702efd87.zip",
+      "sha256": "c405dda622de733f293e56916cac13dc3bb29747915d4f21a9a556343d5d7a28",
+      "size": 994455,
+      "members": 654,
+      "memberManifest": "local-clean-702efd87.zip.members.json",
+      "memberManifestSha256": "d012fa299beea2e171a80d1ba2560188007d6df41632b7aeb38ada3662734daa"
+    },
+    {
+      "file": "local-preliminary-absolute.zip",
+      "sha256": "f3beb408f584e370b3bd813207e0f4baab25234c519799053c2920a3ed6344f1",
+      "size": 416945,
+      "members": 412,
+      "memberManifest": "local-preliminary-absolute.zip.members.json",
+      "memberManifestSha256": "fd1cfca4ce2eab961e3c943b78f7b7ebfe857eae503dd866df6538de501240d5"
+    },
+    {
+      "file": "runtime-702efd87.zip",
+      "sha256": "26ab2a5bc3223c31e67e19e40da5cb4c236dbc5e01a52de5a5027f327aa3f8b4",
+      "size": 14994,
+      "members": 30,
+      "memberManifest": "runtime-702efd87.zip.members.json",
+      "memberManifestSha256": "d36437f962e78b0677fe8d9f4464dfe310189b7df98cb27db7d9bc40db2712cd"
+    }
+  ],
+  "qualificationScope": "Linux x86_64 host; static Linux i386 LLVM images executed in QEMU; explicit GNU comparisons are independent references. Browser/physical hardware and installed tool runtime closure are not qualified."
+}
