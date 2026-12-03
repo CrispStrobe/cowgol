@@ -1,0 +1,21 @@
+{
+  "probeCaseCount": 8,
+  "sourceCommit": "07d4da5f9685dd24ec078570253216a14853fe27",
+  "sourceTree": "acfad81979c01766190adaec6d5d634ddeeb65e1",
+  "ackPin": "13eee468bcae3f8374efb3413ed8f4cd4b340a1b",
+  "historicalProbeUnmodified": true,
+  "fullAckControls": [
+    "fake_ack_nonzero",
+    "fake_ack_invalid_image",
+    "fake_ack_truncated_header",
+    "real_ack_valid_c",
+    "real_ack_unresolved_external"
+  ],
+  "historicalFakeCompilerControls": [
+    "fake_cowlink_nonzero",
+    "fake_cowlink_invalid_module",
+    "cli_ack_failure_after_emit_em"
+  ],
+  "historicalFakeCompilerLimitation": "The original fake frontend does not implement the now-required opened-source trace. These three historical controls stop with \"Cowgol frontend did not report its opened source files\" before cowlink/ACK. They confirm early rejection and preservation only; they do not replay their originally named later-stage failures. The 32 current publication test methods separately exercise current-stage failure and CLI publication paths.",
+  "observed": "Each expected failure preserves earlier destination bytes; every ACK case preserves unrelated program.k. The real successful C input publishes a new validated EM44 image."
+}

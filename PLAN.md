@@ -31,9 +31,18 @@ eight independently reproduced publication failures and incremental remote
 checkpoints on `work/em-safe-publication-20261203`. Private tool workspaces,
 complete EM44/static i386 validation, protected input paths and staged output
 publication repair the demonstrated loss of previous outputs and unrelated
-ACK intermediate-name collisions. Include-closure and recovery controls,
-real interpreter/i386 regressions, and current hosted gates must qualify the
-final candidate before integration. Provider/package reproducibility, browser
+ACK intermediate-name collisions. Frozen candidate `07d4da5f`, tree `acfad819`,
+passes a fresh four-stage build, all 46 focused methods with zero skips and
+7 static checks plus 144 real executions. All 48 emitted EM module hashes and
+runtime results match the #62 baseline. All 2,460 tracked source blobs match
+before and after the clean replay; exact supplier/tool identities, full logs,
+historical failures and archive hashes are preserved in the report.
+
+Implementation [PR #63](https://github.com/CrispStrobe/cowgol/pull/63) remains
+behind #62 and its 18 actual hosted-job gates. Retarget only after the qualified
+prerequisite integrates, preserve #59 and verify the resulting merge tree.
+The evidence/tracker branch retains its own routine gates. Local acceptance
+does not turn queued or skipped jobs into hosted passes. Provider/package reproducibility, browser
 EM ingress, wide-integer adoption and broader dependency closure remain open.
 
 ## Native Linux i386 LLVM continuation — 3 December 2026

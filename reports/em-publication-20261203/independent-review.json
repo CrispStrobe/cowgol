@@ -1,0 +1,22 @@
+{
+  "scope": "Independent publication review, not a hosted CI result",
+  "sourceCommit": "07d4da5f9685dd24ec078570253216a14853fe27",
+  "reviewResult": "No remaining blocker in the scoped publication changes",
+  "focusedReviewMethods": 10,
+  "focusedReviewSkips": 0,
+  "reviewedFiles": {
+    "scripts/build-em.py": "f8c9515c163241881cc84ce5fd83bdf6f31f85bed6090281803dc456e7fde1b5",
+    "scripts/em_image.py": "68a9152710e3e2b0aeff7e2a74fea34a7c1584ce8f4efbee4399cae62287bc16",
+    "tests/em/test_publication.py": "4fe5a3b2638f96ca1b48d23503aab5c52f12496eb2e907961397ae9abd000fa6",
+    "tests/em/test_image.py": "3674a9c4dad07ac69ea0da0a3877875d92a45c16fd772be241403722389bdb55"
+  },
+  "reviewedControls": [
+    "actual Cowgol, C and preprocessed EM include aliases",
+    "multiple C unit dependency union",
+    "both CLI publication destinations",
+    "direct and resolved path aliases",
+    "selected and default ACK runtime tree protection",
+    "ordinary paired-output rollback",
+    "retained recovery bytes after rollback failure"
+  ]
+}

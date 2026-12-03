@@ -1,0 +1,824 @@
+{
+  "schemaVersion": 1,
+  "repository": "CrispStrobe/cowgol",
+  "observedAt": "2026-12-03T09:44:09Z",
+  "collection": "Single read-only audit; no polling or remote mutation. UTC timestamps; 10:44:09 Europe/Berlin.",
+  "candidate": {
+    "pr": 63,
+    "headSha": "07d4da5f9685dd24ec078570253216a14853fe27",
+    "headTree": "acfad81979c01766190adaec6d5d634ddeeb65e1",
+    "headParents": [
+      "dfa8a9641337795aee19f371028593ac9a7abb74"
+    ],
+    "syntheticMergeSha": "bde9d676f27a0a8f5e9faa1571207bff191b309b",
+    "syntheticMergeTree": "acfad81979c01766190adaec6d5d634ddeeb65e1",
+    "headEqualsSyntheticMergeTree": true,
+    "workflowDeclarationsReadFromCommit": "07d4da5f9685dd24ec078570253216a14853fe27"
+  },
+  "integrationRefs": {
+    "main": {
+      "sha": "f4311ec3e44eba392c9f7efa3bf5f76f9961c5a8",
+      "protected": false
+    },
+    "master": {
+      "sha": "f4311ec3e44eba392c9f7efa3bf5f76f9961c5a8",
+      "protected": false
+    },
+    "armImplementationBranch": {
+      "ref": "refs/heads/work/lxthumb2-llvm-20261203",
+      "sha": "381e5e9e3887326c4cd9f0bedf0d9e173ea9bd07"
+    }
+  },
+  "pullRequests": [
+    {
+      "number": 63,
+      "url": "https://github.com/CrispStrobe/cowgol/pull/63",
+      "title": "Preserve published EM outputs and source files across failed builds",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "mergeable": true,
+      "mergeableState": "unstable",
+      "head": {
+        "ref": "work/em-safe-publication-20261203",
+        "sha": "07d4da5f9685dd24ec078570253216a14853fe27"
+      },
+      "baseSnapshot": {
+        "ref": "work/em-interop-20261203",
+        "sha": "2f9e77d99e1a20bd4722832bc336762b46370e64"
+      },
+      "updatedAt": "2026-12-03T09:41:04Z",
+      "syntheticMerge": {
+        "sha": "bde9d676f27a0a8f5e9faa1571207bff191b309b",
+        "tree": "acfad81979c01766190adaec6d5d634ddeeb65e1",
+        "parents": [
+          "2f9e77d99e1a20bd4722832bc336762b46370e64",
+          "07d4da5f9685dd24ec078570253216a14853fe27"
+        ]
+      },
+      "relativeToMain": {
+        "baseSha": "f4311ec3e44eba392c9f7efa3bf5f76f9961c5a8",
+        "status": "ahead",
+        "ahead": 5,
+        "behind": 0,
+        "mergeBase": "f4311ec3e44eba392c9f7efa3bf5f76f9961c5a8",
+        "changedFileCount": 15,
+        "changedPaths": [
+          ".github/workflows/ack-em.yml",
+          "PLAN.md",
+          "doc/ack-em-backend.md",
+          "reports/em-publication-20261203/README.md",
+          "reports/em-publication-20261203/before.json",
+          "reports/em-publication-20261203/remote-start.json",
+          "reports/em-publication-20261203/reproduce.py",
+          "scripts/build-em.py",
+          "scripts/em_image.py",
+          "tests/em/check.py",
+          "tests/em/interop.c",
+          "tests/em/interop.good",
+          "tests/em/interop.test.cow",
+          "tests/em/test_image.py",
+          "tests/em/test_publication.py"
+        ]
+      },
+      "runs": {
+        "count": 17,
+        "selected": [
+          {
+            "id": 47078466796,
+            "name": "ACK EM44 backend",
+            "path": ".github/workflows/ack-em.yml",
+            "status": "queued",
+            "conclusion": null,
+            "headSha": "07d4da5f9685dd24ec078570253216a14853fe27",
+            "attempt": 1,
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47078466796"
+          },
+          {
+            "id": 47078467189,
+            "name": "Linux i386 LLVM provider",
+            "path": ".github/workflows/lx386-llvm.yml",
+            "status": "queued",
+            "conclusion": null,
+            "headSha": "07d4da5f9685dd24ec078570253216a14853fe27",
+            "attempt": 1,
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47078467189"
+          },
+          {
+            "id": 47078466981,
+            "name": "Original-source compiler reproducibility",
+            "path": ".github/workflows/source-reproducibility.yml",
+            "status": "queued",
+            "conclusion": null,
+            "headSha": "07d4da5f9685dd24ec078570253216a14853fe27",
+            "attempt": 1,
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47078466981"
+          },
+          {
+            "id": 47078467025,
+            "name": "Direct native tools and static musl outputs",
+            "path": ".github/workflows/permissive-native.yml",
+            "status": "queued",
+            "conclusion": null,
+            "headSha": "07d4da5f9685dd24ec078570253216a14853fe27",
+            "attempt": 1,
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47078467025"
+          },
+          {
+            "id": 47078467040,
+            "name": "Cowgol isolated core and bootstrap",
+            "path": ".github/workflows/core-build.yml",
+            "status": "queued",
+            "conclusion": null,
+            "headSha": "07d4da5f9685dd24ec078570253216a14853fe27",
+            "attempt": 1,
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47078467040"
+          },
+          {
+            "id": 47078466900,
+            "name": "Linux ARM/Thumb-2 LLVM provider",
+            "path": ".github/workflows/lxthumb2-llvm.yml",
+            "status": "queued",
+            "conclusion": null,
+            "headSha": "07d4da5f9685dd24ec078570253216a14853fe27",
+            "attempt": 1,
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47078466900"
+          },
+          {
+            "id": 47078467046,
+            "name": "C/C++ CI",
+            "path": ".github/workflows/ccpp.yml",
+            "status": "queued",
+            "conclusion": null,
+            "headSha": "07d4da5f9685dd24ec078570253216a14853fe27",
+            "attempt": 1,
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47078467046"
+          },
+          {
+            "id": 47078466824,
+            "name": "Cowgol CP/M WASM and bw-board",
+            "path": ".github/workflows/wasm-cpm-board.yml",
+            "status": "queued",
+            "conclusion": null,
+            "headSha": "07d4da5f9685dd24ec078570253216a14853fe27",
+            "attempt": 1,
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47078466824"
+          },
+          {
+            "id": 47078466827,
+            "name": "Brickwright C bridge",
+            "path": ".github/workflows/brickwright.yml",
+            "status": "queued",
+            "conclusion": null,
+            "headSha": "07d4da5f9685dd24ec078570253216a14853fe27",
+            "attempt": 1,
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47078466827"
+          }
+        ],
+        "skippedWorkflowCount": 8
+      }
+    },
+    {
+      "number": 62,
+      "url": "https://github.com/CrispStrobe/cowgol/pull/62",
+      "title": "Check Cowgol/C interoperability in one ACK EM44 program",
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "mergeable": true,
+      "mergeableState": "unstable",
+      "head": {
+        "ref": "work/em-interop-20261203",
+        "sha": "2f9e77d99e1a20bd4722832bc336762b46370e64"
+      },
+      "baseSnapshot": {
+        "ref": "master",
+        "sha": "f4311ec3e44eba392c9f7efa3bf5f76f9961c5a8"
+      },
+      "updatedAt": "2026-12-03T09:15:31Z",
+      "syntheticMerge": {
+        "sha": "cd766d7084c21fa8e7db4f23c675547542bc973a",
+        "tree": "9ab3bd483c2365fa89efbda64a21dc9c8beb8f98",
+        "parents": [
+          "f4311ec3e44eba392c9f7efa3bf5f76f9961c5a8",
+          "2f9e77d99e1a20bd4722832bc336762b46370e64"
+        ]
+      },
+      "relativeToMain": {
+        "baseSha": "f4311ec3e44eba392c9f7efa3bf5f76f9961c5a8",
+        "status": "ahead",
+        "ahead": 1,
+        "behind": 0,
+        "mergeBase": "f4311ec3e44eba392c9f7efa3bf5f76f9961c5a8",
+        "changedFileCount": 6,
+        "changedPaths": [
+          "doc/ack-em-backend.md",
+          "scripts/build-em.py",
+          "tests/em/check.py",
+          "tests/em/interop.c",
+          "tests/em/interop.good",
+          "tests/em/interop.test.cow"
+        ]
+      },
+      "runs": {
+        "count": 17,
+        "selected": [
+          {
+            "id": 47074248964,
+            "name": "Direct native tools and static musl outputs",
+            "path": ".github/workflows/permissive-native.yml",
+            "status": "queued",
+            "conclusion": null,
+            "headSha": "2f9e77d99e1a20bd4722832bc336762b46370e64",
+            "attempt": 1,
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47074248964"
+          },
+          {
+            "id": 47074248811,
+            "name": "Brickwright C bridge",
+            "path": ".github/workflows/brickwright.yml",
+            "status": "queued",
+            "conclusion": null,
+            "headSha": "2f9e77d99e1a20bd4722832bc336762b46370e64",
+            "attempt": 1,
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47074248811"
+          },
+          {
+            "id": 47074248862,
+            "name": "C/C++ CI",
+            "path": ".github/workflows/ccpp.yml",
+            "status": "queued",
+            "conclusion": null,
+            "headSha": "2f9e77d99e1a20bd4722832bc336762b46370e64",
+            "attempt": 1,
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47074248862"
+          },
+          {
+            "id": 47074248936,
+            "name": "Linux ARM/Thumb-2 LLVM provider",
+            "path": ".github/workflows/lxthumb2-llvm.yml",
+            "status": "completed",
+            "conclusion": "success",
+            "headSha": "2f9e77d99e1a20bd4722832bc336762b46370e64",
+            "attempt": 1,
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47074248936"
+          },
+          {
+            "id": 47074248627,
+            "name": "Cowgol isolated core and bootstrap",
+            "path": ".github/workflows/core-build.yml",
+            "status": "queued",
+            "conclusion": null,
+            "headSha": "2f9e77d99e1a20bd4722832bc336762b46370e64",
+            "attempt": 1,
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47074248627"
+          },
+          {
+            "id": 47074248596,
+            "name": "Cowgol CP/M WASM and bw-board",
+            "path": ".github/workflows/wasm-cpm-board.yml",
+            "status": "queued",
+            "conclusion": null,
+            "headSha": "2f9e77d99e1a20bd4722832bc336762b46370e64",
+            "attempt": 1,
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47074248596"
+          },
+          {
+            "id": 47074248711,
+            "name": "Linux i386 LLVM provider",
+            "path": ".github/workflows/lx386-llvm.yml",
+            "status": "queued",
+            "conclusion": null,
+            "headSha": "2f9e77d99e1a20bd4722832bc336762b46370e64",
+            "attempt": 1,
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47074248711"
+          },
+          {
+            "id": 47074248587,
+            "name": "Original-source compiler reproducibility",
+            "path": ".github/workflows/source-reproducibility.yml",
+            "status": "queued",
+            "conclusion": null,
+            "headSha": "2f9e77d99e1a20bd4722832bc336762b46370e64",
+            "attempt": 1,
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47074248587"
+          },
+          {
+            "id": 47074248597,
+            "name": "ACK EM44 backend",
+            "path": ".github/workflows/ack-em.yml",
+            "status": "completed",
+            "conclusion": "success",
+            "headSha": "2f9e77d99e1a20bd4722832bc336762b46370e64",
+            "attempt": 1,
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47074248597"
+          }
+        ],
+        "skippedWorkflowCount": 8
+      }
+    },
+    {
+      "number": 59,
+      "url": "https://github.com/CrispStrobe/cowgol/pull/59",
+      "title": "Scope shared toolchain, ACK EM and 64-bit adoption; refresh README",
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "mergeable": true,
+      "mergeableState": "unstable",
+      "head": {
+        "ref": "work/shared-em-64bit-roadmap-20261203",
+        "sha": "365afbd3462d66cd458ea56d3755d7f44425c67c"
+      },
+      "baseSnapshot": {
+        "ref": "main",
+        "sha": "f4311ec3e44eba392c9f7efa3bf5f76f9961c5a8"
+      },
+      "updatedAt": "2026-12-03T09:21:03Z",
+      "syntheticMerge": {
+        "sha": "9666000f32ca5df09395b77db3b835e1859a18a0",
+        "tree": "369f983b1076ec44793e8251754d188f43549be0",
+        "parents": [
+          "f4311ec3e44eba392c9f7efa3bf5f76f9961c5a8",
+          "365afbd3462d66cd458ea56d3755d7f44425c67c"
+        ]
+      },
+      "relativeToMain": {
+        "baseSha": "f4311ec3e44eba392c9f7efa3bf5f76f9961c5a8",
+        "status": "ahead",
+        "ahead": 7,
+        "behind": 0,
+        "mergeBase": "f4311ec3e44eba392c9f7efa3bf5f76f9961c5a8",
+        "changedFileCount": 5,
+        "changedPaths": [
+          "PLAN.md",
+          "README.md",
+          "doc/README.md",
+          "doc/ack-em-roadmap.md",
+          "doc/wasm-portability-roadmap.md"
+        ]
+      },
+      "runs": {
+        "count": 10,
+        "selected": [
+          {
+            "id": 47075153577,
+            "name": "Direct native tools and static musl outputs",
+            "path": ".github/workflows/permissive-native.yml",
+            "status": "queued",
+            "conclusion": null,
+            "headSha": "365afbd3462d66cd458ea56d3755d7f44425c67c",
+            "attempt": 1,
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47075153577"
+          },
+          {
+            "id": 47075153631,
+            "name": "Brickwright C bridge",
+            "path": ".github/workflows/brickwright.yml",
+            "status": "queued",
+            "conclusion": null,
+            "headSha": "365afbd3462d66cd458ea56d3755d7f44425c67c",
+            "attempt": 1,
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47075153631"
+          },
+          {
+            "id": 47075153767,
+            "name": "C/C++ CI",
+            "path": ".github/workflows/ccpp.yml",
+            "status": "queued",
+            "conclusion": null,
+            "headSha": "365afbd3462d66cd458ea56d3755d7f44425c67c",
+            "attempt": 1,
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47075153767"
+          }
+        ],
+        "skippedWorkflowCount": 7
+      }
+    },
+    {
+      "number": 58,
+      "url": "https://github.com/CrispStrobe/cowgol/pull/58",
+      "title": "Record ARM LLVM qualification and page-layout regression evidence",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "mergeable": true,
+      "mergeableState": "clean",
+      "head": {
+        "ref": "work/lxthumb2-evidence-20261203",
+        "sha": "c91ceacef6e065d98a71ca98583e6b49911a080f"
+      },
+      "baseSnapshot": {
+        "ref": "work/lxthumb2-llvm-20261203",
+        "sha": "1c65ff54b1b5a7e1744ac8e2bf360391e270e4b8"
+      },
+      "updatedAt": "2026-12-03T06:24:19Z",
+      "syntheticMerge": {
+        "sha": "909ad4b7b71cd53b8fec27c84e5d4efdb03ed74e",
+        "tree": "23947356dd5ff27bbf09161d6f26901f0970a552",
+        "parents": [
+          "1c65ff54b1b5a7e1744ac8e2bf360391e270e4b8",
+          "c91ceacef6e065d98a71ca98583e6b49911a080f"
+        ]
+      },
+      "relativeToMain": {
+        "baseSha": "f4311ec3e44eba392c9f7efa3bf5f76f9961c5a8",
+        "status": "diverged",
+        "ahead": 5,
+        "behind": 6,
+        "mergeBase": "1c65ff54b1b5a7e1744ac8e2bf360391e270e4b8",
+        "changedFileCount": 80,
+        "changedPaths": [
+          "PLAN.md",
+          "doc/wasm-portability-roadmap.md"
+        ]
+      },
+      "runs": {
+        "count": 10,
+        "selected": [
+          {
+            "id": 47049628926,
+            "name": "C/C++ CI",
+            "path": ".github/workflows/ccpp.yml",
+            "status": "completed",
+            "conclusion": "success",
+            "headSha": "c91ceacef6e065d98a71ca98583e6b49911a080f",
+            "attempt": 1,
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47049628926"
+          },
+          {
+            "id": 47049628920,
+            "name": "Brickwright C bridge",
+            "path": ".github/workflows/brickwright.yml",
+            "status": "completed",
+            "conclusion": "success",
+            "headSha": "c91ceacef6e065d98a71ca98583e6b49911a080f",
+            "attempt": 1,
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47049628920"
+          },
+          {
+            "id": 47049628938,
+            "name": "Direct native tools and static musl outputs",
+            "path": ".github/workflows/permissive-native.yml",
+            "status": "completed",
+            "conclusion": "success",
+            "headSha": "c91ceacef6e065d98a71ca98583e6b49911a080f",
+            "attempt": 1,
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47049628938"
+          }
+        ],
+        "skippedWorkflowCount": 7
+      }
+    }
+  ],
+  "pr63RequiredGates": {
+    "expectedActualJobs": 18,
+    "selectedWorkflows": 9,
+    "observedActualJobs": 11,
+    "observedActualJobsQueued": 11,
+    "observedActualJobsPassed": 0,
+    "expectedDependentJobsNotMaterialized": 7,
+    "observedSkippedPlaceholders": 14,
+    "totalObservedCheckRuns": 25,
+    "notMaterializedMeaning": "These seven required jobs depend on queued producer jobs. They are required future jobs, not skipped passes and not yet assigned observable job IDs.",
+    "jobs": [
+      {
+        "workflow": ".github/workflows/ack-em.yml",
+        "name": "em44",
+        "needs": [],
+        "runId": 47078466796,
+        "runUrl": "https://github.com/CrispStrobe/cowgol/actions/runs/47078466796",
+        "jobId": 144155823509,
+        "status": "queued",
+        "conclusion": null,
+        "jobUrl": "https://github.com/CrispStrobe/cowgol/actions/runs/47078466796/job/144155823509"
+      },
+      {
+        "workflow": ".github/workflows/ccpp.yml",
+        "name": "build-linux",
+        "needs": [],
+        "runId": 47078467046,
+        "runUrl": "https://github.com/CrispStrobe/cowgol/actions/runs/47078467046",
+        "jobId": 144155823569,
+        "status": "queued",
+        "conclusion": null,
+        "jobUrl": "https://github.com/CrispStrobe/cowgol/actions/runs/47078467046/job/144155823569"
+      },
+      {
+        "workflow": ".github/workflows/brickwright.yml",
+        "name": "cgen-host",
+        "needs": [],
+        "runId": 47078466827,
+        "runUrl": "https://github.com/CrispStrobe/cowgol/actions/runs/47078466827",
+        "jobId": 144155825597,
+        "status": "queued",
+        "conclusion": null,
+        "jobUrl": "https://github.com/CrispStrobe/cowgol/actions/runs/47078466827/job/144155825597"
+      },
+      {
+        "workflow": ".github/workflows/core-build.yml",
+        "name": "isolated-core",
+        "needs": [],
+        "runId": 47078467040,
+        "runUrl": "https://github.com/CrispStrobe/cowgol/actions/runs/47078467040",
+        "jobId": 144155826151,
+        "status": "queued",
+        "conclusion": null,
+        "jobUrl": "https://github.com/CrispStrobe/cowgol/actions/runs/47078467040/job/144155826151"
+      },
+      {
+        "workflow": ".github/workflows/core-build.yml",
+        "name": "selected-targets",
+        "needs": [],
+        "runId": 47078467040,
+        "runUrl": "https://github.com/CrispStrobe/cowgol/actions/runs/47078467040",
+        "jobId": 144155825529,
+        "status": "queued",
+        "conclusion": null,
+        "jobUrl": "https://github.com/CrispStrobe/cowgol/actions/runs/47078467040/job/144155825529"
+      },
+      {
+        "workflow": ".github/workflows/permissive-native.yml",
+        "name": "linux-native",
+        "needs": [],
+        "runId": 47078467025,
+        "runUrl": "https://github.com/CrispStrobe/cowgol/actions/runs/47078467025",
+        "jobId": 144155823658,
+        "status": "queued",
+        "conclusion": null,
+        "jobUrl": "https://github.com/CrispStrobe/cowgol/actions/runs/47078467025/job/144155823658"
+      },
+      {
+        "workflow": ".github/workflows/lx386-llvm.yml",
+        "name": "linux-i386",
+        "needs": [],
+        "runId": 47078467189,
+        "runUrl": "https://github.com/CrispStrobe/cowgol/actions/runs/47078467189",
+        "jobId": 144155827548,
+        "status": "queued",
+        "conclusion": null,
+        "jobUrl": "https://github.com/CrispStrobe/cowgol/actions/runs/47078467189/job/144155827548"
+      },
+      {
+        "workflow": ".github/workflows/lxthumb2-llvm.yml",
+        "name": "linux-arm",
+        "needs": [],
+        "runId": 47078466900,
+        "runUrl": "https://github.com/CrispStrobe/cowgol/actions/runs/47078466900",
+        "jobId": 144155824898,
+        "status": "queued",
+        "conclusion": null,
+        "jobUrl": "https://github.com/CrispStrobe/cowgol/actions/runs/47078466900/job/144155824898"
+      },
+      {
+        "workflow": ".github/workflows/source-reproducibility.yml",
+        "name": "Two original-source builds / ubuntu-24.04",
+        "needs": [],
+        "runId": 47078466981,
+        "runUrl": "https://github.com/CrispStrobe/cowgol/actions/runs/47078466981",
+        "jobId": 144155826059,
+        "status": "queued",
+        "conclusion": null,
+        "jobUrl": "https://github.com/CrispStrobe/cowgol/actions/runs/47078466981/job/144155826059"
+      },
+      {
+        "workflow": ".github/workflows/source-reproducibility.yml",
+        "name": "Two original-source builds / macos-15-intel",
+        "needs": [],
+        "runId": 47078466981,
+        "runUrl": "https://github.com/CrispStrobe/cowgol/actions/runs/47078466981",
+        "jobId": 144155826457,
+        "status": "queued",
+        "conclusion": null,
+        "jobUrl": "https://github.com/CrispStrobe/cowgol/actions/runs/47078466981/job/144155826457"
+      },
+      {
+        "workflow": ".github/workflows/source-reproducibility.yml",
+        "name": "Compare original-source Linux and macOS packages",
+        "needs": [
+          "build"
+        ],
+        "runId": 47078466981,
+        "runUrl": "https://github.com/CrispStrobe/cowgol/actions/runs/47078466981",
+        "jobId": null,
+        "status": "not-yet-materialized",
+        "conclusion": null,
+        "jobUrl": null
+      },
+      {
+        "workflow": ".github/workflows/wasm-cpm-board.yml",
+        "name": "Fresh compiler build and native COM comparison",
+        "needs": [],
+        "runId": 47078466824,
+        "runUrl": "https://github.com/CrispStrobe/cowgol/actions/runs/47078466824",
+        "jobId": 144155825497,
+        "status": "queued",
+        "conclusion": null,
+        "jobUrl": "https://github.com/CrispStrobe/cowgol/actions/runs/47078466824/job/144155825497"
+      },
+      {
+        "workflow": ".github/workflows/wasm-cpm-board.yml",
+        "name": "Node 22 / ubuntu-24.04",
+        "needs": [
+          "build"
+        ],
+        "runId": 47078466824,
+        "runUrl": "https://github.com/CrispStrobe/cowgol/actions/runs/47078466824",
+        "jobId": null,
+        "status": "not-yet-materialized",
+        "conclusion": null,
+        "jobUrl": null
+      },
+      {
+        "workflow": ".github/workflows/wasm-cpm-board.yml",
+        "name": "Node 22 / windows-latest",
+        "needs": [
+          "build"
+        ],
+        "runId": 47078466824,
+        "runUrl": "https://github.com/CrispStrobe/cowgol/actions/runs/47078466824",
+        "jobId": null,
+        "status": "not-yet-materialized",
+        "conclusion": null,
+        "jobUrl": null
+      },
+      {
+        "workflow": ".github/workflows/wasm-cpm-board.yml",
+        "name": "Node 22 / macos-15-intel",
+        "needs": [
+          "build"
+        ],
+        "runId": 47078466824,
+        "runUrl": "https://github.com/CrispStrobe/cowgol/actions/runs/47078466824",
+        "jobId": null,
+        "status": "not-yet-materialized",
+        "conclusion": null,
+        "jobUrl": null
+      },
+      {
+        "workflow": ".github/workflows/wasm-cpm-board.yml",
+        "name": "Browser page and worker / chromium",
+        "needs": [
+          "build"
+        ],
+        "runId": 47078466824,
+        "runUrl": "https://github.com/CrispStrobe/cowgol/actions/runs/47078466824",
+        "jobId": null,
+        "status": "not-yet-materialized",
+        "conclusion": null,
+        "jobUrl": null
+      },
+      {
+        "workflow": ".github/workflows/wasm-cpm-board.yml",
+        "name": "Browser page and worker / firefox",
+        "needs": [
+          "build"
+        ],
+        "runId": 47078466824,
+        "runUrl": "https://github.com/CrispStrobe/cowgol/actions/runs/47078466824",
+        "jobId": null,
+        "status": "not-yet-materialized",
+        "conclusion": null,
+        "jobUrl": null
+      },
+      {
+        "workflow": ".github/workflows/wasm-cpm-board.yml",
+        "name": "Browser page and worker / webkit",
+        "needs": [
+          "build"
+        ],
+        "runId": 47078466824,
+        "runUrl": "https://github.com/CrispStrobe/cowgol/actions/runs/47078466824",
+        "jobId": null,
+        "status": "not-yet-materialized",
+        "conclusion": null,
+        "jobUrl": null
+      }
+    ],
+    "skipped": [
+      {
+        "id": 144155903314,
+        "name": "uz80as native 8080 and Z80 oracle / ${{ matrix.os }}",
+        "status": "completed",
+        "conclusion": "skipped",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47078467134/job/144155903314"
+      },
+      {
+        "id": 144155896065,
+        "name": "artifact / ${{ matrix.target }}",
+        "status": "completed",
+        "conclusion": "skipped",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47078466963/job/144155896065"
+      },
+      {
+        "id": 144155893693,
+        "name": "firmware / ${{ matrix.target }}",
+        "status": "completed",
+        "conclusion": "skipped",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47078466752/job/144155893693"
+      },
+      {
+        "id": 144155871113,
+        "name": "rp2040-sram",
+        "status": "completed",
+        "conclusion": "skipped",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47078467130/job/144155871113"
+      },
+      {
+        "id": 144155869948,
+        "name": "SjASMPlus native Z80 oracle / ${{ matrix.os }}",
+        "status": "completed",
+        "conclusion": "skipped",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47078467134/job/144155869948"
+      },
+      {
+        "id": 144155828210,
+        "name": "avr-profiles",
+        "status": "completed",
+        "conclusion": "skipped",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47078466827/job/144155828210"
+      },
+      {
+        "id": 144155827402,
+        "name": "eater6502-rom",
+        "status": "completed",
+        "conclusion": "skipped",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47078466827/job/144155827402"
+      },
+      {
+        "id": 144155820817,
+        "name": "riscv32-console",
+        "status": "completed",
+        "conclusion": "skipped",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47078467036/job/144155820817"
+      },
+      {
+        "id": 144155820724,
+        "name": "wasm32",
+        "status": "completed",
+        "conclusion": "skipped",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47078466869/job/144155820724"
+      },
+      {
+        "id": 144155820401,
+        "name": "stc89c52rc",
+        "status": "completed",
+        "conclusion": "skipped",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47078467055/job/144155820401"
+      },
+      {
+        "id": 144155820300,
+        "name": "plan",
+        "status": "completed",
+        "conclusion": "skipped",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47078466752/job/144155820300"
+      },
+      {
+        "id": 144155819868,
+        "name": "retro / ${{ matrix.target }}",
+        "status": "completed",
+        "conclusion": "skipped",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47078467031/job/144155819868"
+      },
+      {
+        "id": 144155819741,
+        "name": "compiler-tools",
+        "status": "completed",
+        "conclusion": "skipped",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47078466869/job/144155819741"
+      },
+      {
+        "id": 144155819609,
+        "name": "plan",
+        "status": "completed",
+        "conclusion": "skipped",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47078466963/job/144155819609"
+      }
+    ]
+  },
+  "dedicatedEmJob": {
+    "workflow": ".github/workflows/ack-em.yml",
+    "supplierRepository": "CrispStrobe/ack",
+    "supplierSha": "13eee468bcae3f8374efb3413ed8f4cd4b340a1b",
+    "qualificationCommands": [
+      "python3 -m unittest discover -s tests/em -p 'test_*.py' -v",
+      "python3 tests/em/check.py --ack \"$RUNNER_TEMP/ack/.obj/staging/bin/ack\" --runner \"$(command -v qemu-i386)\" --output .obj/em-check"
+    ],
+    "requiredEnvironment": [
+      "COWGOL_TEST_ACK=$RUNNER_TEMP/ack/.obj/staging/bin/ack",
+      "COWGOL_TEST_BINDIR=$GITHUB_WORKSPACE/bin"
+    ],
+    "reportArtifact": "ack-em44-report",
+    "reportPath": ".obj/em-check/report.json"
+  },
+  "constraints": [
+    "PR #63 is stacked on PR #62. Integrate qualified #62 into master/main first, then retarget #63 to the integration branch; do not merge #63 into its temporary work/em-interop-20261203 base.",
+    "PR #62 currently has successful ACK EM44 and ARM LLVM workflows; its other selected workflows remain queued. This is not a complete hosted acceptance.",
+    "PR #63 has zero passed actual hosted jobs at this observation. Require all 18 selected jobs, including seven downstream jobs absent from the current API list, and inspect required source-bound artifacts before integration.",
+    "Re-read refs and PR heads immediately before any mutation. This snapshot is evidence, not a ref-update lease.",
+    "PR #59 remains concurrent docs-only work at 365afbd3462d66cd458ea56d3755d7f44425c67c; its three actual routine workflows remain queued. Preserve it when reconciling PLAN.md/README/roadmaps and qualify any changed combined tree.",
+    "PR #58 remains draft and diverged from current main. Its three routine passes belong to c91ceacef6e065d98a71ca98583e6b49911a080f / synthetic tree 23947356dd5ff27bbf09161d6f26901f0970a552 on base snapshot 1c65ff54. Actual ARM task branch now points to 381e5e9e; reconcile/retarget before any integration and preserve historical receipts.",
+    "Existing green results for other heads and skipped placeholders do not qualify candidate 07d4da5f or a later combined tree.",
+    "Source comparison proves #63's current synthetic merge tree equals its implementation tree. After retargeting or incorporating concurrent changes, recompute prospective merge-tree equality and satisfy fresh affected gates if it changes."
+  ]
+}
