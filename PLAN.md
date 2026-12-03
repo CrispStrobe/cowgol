@@ -80,19 +80,34 @@ installed host-tool runtime closure and D03 attribution remain open.
 
 Reconciled all 139 remote heads before this bounded SC04 follow-up. The ARM
 LLVM implementation (#57/#60) and direct EM44 backend (#61) are integrated;
-this continuation preserves open #62's extra ACK inputs and bidirectional
-Cowgol/C fixture. The shared roadmap in #59 is reviewed rather than recreated,
-and the older supplementary ARM evidence #58 remains separate.
+this continuation preserves #62's extra ACK inputs and bidirectional
+Cowgol/C fixture, integrated into master at `6b3572c5`. The shared roadmap #59
+integrated into main at `5afb28f2`; both histories are preserved in reconciled
+candidate `f27bff83`. Older supplementary ARM evidence #58 remains separate.
 
 The [continuation record](reports/em-publication-20261203/README.md) preserves
 eight independently reproduced publication failures and incremental remote
 checkpoints on `work/em-safe-publication-20261203`. Private tool workspaces,
 complete EM44/static i386 validation, protected input paths and staged output
 publication repair the demonstrated loss of previous outputs and unrelated
-ACK intermediate-name collisions. Include-closure and recovery controls,
-real interpreter/i386 regressions, and current hosted gates must qualify the
-final candidate before integration. Provider/package reproducibility, browser
-EM ingress, wide-integer adoption and broader dependency closure remain open.
+ACK intermediate-name collisions. Frozen candidate `07d4da5f`, tree `acfad819`,
+passes a fresh four-stage build, all 46 focused methods with zero skips and
+7 static checks plus 144 real executions. All 48 emitted EM module hashes and
+runtime results match the #62 baseline. All 2,460 tracked source blobs match
+before and after the clean replay; exact supplier/tool identities, full logs,
+historical failures and archive hashes are preserved in the report.
+
+The [completed hosted audit](reports/em-publication-20261203/hosted-07d4da5f/README.md)
+verifies all 18 actual selected jobs and 23 original archives for frozen
+`07d4da5f`: 9,091 source-record comparisons, 107 package payload hashes and exact
+equality between the hosted and frozen local EM reports. Implementation
+[PR #63](https://github.com/CrispStrobe/cowgol/pull/63) is retargeted to main.
+Reconciled `f27bff83`, tree `650ef031`, changes only five Markdown files from
+that audited producer, but its fresh 18-job gate and prospective-tree check
+remain required. The evidence/tracker branch retains its own routine gates.
+Queued and skipped jobs are not passes. Provider/package reproducibility,
+browser EM ingress, wide-integer adoption and broader dependency closure
+remain open.
 
 ## Native Linux i386 LLVM continuation — 3 December 2026
 
