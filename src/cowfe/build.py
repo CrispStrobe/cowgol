@@ -14,8 +14,8 @@ ARCHS = [
     "32bita",
 ]
 
-# Built only for the host (ncgen) toolchain: ACK EM44 output, see doc/ack-em-backend.md.
-HOST_ARCHS = ["em"]
+# Built only for the host (ncgen) toolchain: ACK EM44 and EM22 output, see doc/ack-em-backend.md.
+HOST_ARCHS = ["em", "em22"]
 
 lemoncowgol(name="parser", src="src/cowfe/parser.y")
 

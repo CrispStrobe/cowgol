@@ -33,6 +33,7 @@ var q16: int16;
 var r16: int16;
 (q16, r16) := divs16(-32768, -1);
 print("i16 min/-1"); if q16 == -32768 then yes(); else no(); end if;
+print("i16 min%-1"); if r16 == 0 then yes(); else no(); end if;
 
 var fcb: FCB;
 var e: uint8 := FCBOpenOut(&fcb, "em-edges.tmp");
@@ -43,12 +44,14 @@ print("close written"); if e == 0 then yes(); else no(); end if;
 e := FCBOpenIn(&fcb, "em-edges.tmp");
 print("reopen"); if e == 0 then yes(); else no(); end if;
 var length: uint32 := FCBExt(&fcb);
-print("length"); if length == 11 then yes(); else no(); end if;
+# CP/M files have 128-byte record granularity (edges.cpm.good).
+print("length: "); print_i32(length); print_nl();
 var c: uint8 := FCBGetChar(&fcb);
 print("first byte"); if c == 'h' then yes(); else no(); end if;
 FCBSeek(&fcb, 7);
 c := FCBGetChar(&fcb);
 print("seek byte"); if c == 'f' then yes(); else no(); end if;
 e := FCBClose(&fcb);
-e := FCBOpenIn(&fcb, "em-edges-missing.tmp");
+# The name stays distinct when CP/M truncates it to 8.3.
+e := FCBOpenIn(&fcb, "emnofile.tmp");
 print("missing file"); if e != 0 then yes(); else no(); end if;

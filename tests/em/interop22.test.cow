@@ -1,0 +1,53 @@
+# Cowgol <-> ANSI C in one EM22 program (linked by ACK with tests/em/interop22.c).
+# EM22's C int is one word and long two words; pointers are one word. Calls
+# into C use explicit wrappers with the C convention; C calls back into
+# Cowgol through a registered procedure identifier and workspace variables.
+include "cowgol.coh";
+include "tests/_framework.coh";
+
+sub CScale(x: int32): (r: int32) is
+	@asm "lde ", x;
+	@asm "cal $c_scale";
+	@asm "asp 4";
+	@asm "lfr 4";
+	@asm "sde ", r;
+end sub;
+
+sub CSub16(a: int16, b: int16): (r: int16) is
+	@asm "loe ", b;
+	@asm "loe ", a;
+	@asm "cal $c_sub16";
+	@asm "asp 4";
+	@asm "lfr 2";
+	@asm "ste ", r;
+end sub;
+
+var square_in: int32;
+var square_out: int32;
+sub Square() is
+	square_out := square_in * square_in;
+end sub;
+
+sub CFourthPower(v: int32): (r: int32) is
+	@asm "lde ", v;
+	@asm "cal $c_fourth_power";
+	@asm "asp 4";
+	@asm "lfr 4";
+	@asm "sde ", r;
+end sub;
+
+@asm "lae ", square_out;
+@asm "lae ", square_in;
+@asm "lpi ", Square;
+@asm "cal $c_register";
+@asm "asp 6";
+
+var r: int32 := CScale(100000);
+print("cowgol->c long"); if r == 300001 then yes(); else no(); end if;
+r := CScale(-5);
+print("cowgol->c negative"); if r == -14 then yes(); else no(); end if;
+var s: int16 := CSub16(1000, 3000);
+print("cowgol->c int"); if s == -2000 then yes(); else no(); end if;
+r := CFourthPower(30);
+print("c->cowgol callback"); if r == 810000 then yes(); else no(); end if;
+print("workspace after callback"); if square_out == 810000 then yes(); else no(); end if;

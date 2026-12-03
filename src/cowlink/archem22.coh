@@ -1,0 +1,74 @@
+# ACK EM22 link adapter: emits one readable EM22 module (.e) for ACK's
+# external-EM ingress with the C runtime (see ACK doc/EXTERNAL-EM.md). The
+# whole program, data and stack share a 64 KiB address space.
+
+const STACK_SIZE := 128;
+const HEAP_SIZE := 8192;
+
+var workspaceSize: Size[NUM_WORKSPACES];
+
+sub ArchAlignUp(value: Size, alignment: uint8): (newvalue: Size) is
+	var a := (alignment-1) as Size;
+	newvalue := (value+a) & ~a;
+end sub;
+
+sub E_nl() is
+	E_b8('\n');
+end sub;
+
+# Procedure names; the backend adds EM's '$' where a procedure is meant.
+sub ArchEmitSubRef(subr: [Subroutine]) is
+	E_b8('f');
+	E_u16(subr.id);
+	E_b8('_');
+	E(subr.name);
+end sub;
+
+sub ArchEmitWSRef(wid: uint8, address: Size) is
+	E("cws+");
+	E_u32(address as uint32);
+end sub;
+
+sub ArchEmitHeader(coo: [Coo]) is
+	E(" mes 2,2,2\n");
+	E(" exp $main\n");
+	var workspace_bytes := ArchAlignUp(workspaceSize[0], 2);
+	if workspace_bytes == 0 then
+		workspace_bytes := 2;
+	end if;
+	E("cws\n bss ");
+	E_u32(workspace_bytes as uint32);
+	E(",0,0\n");
+	E("cowargv\n bss 2,0,0\n");
+	E("cowheap\n bss ");
+	E_u32(HEAP_SIZE);
+	E(",0,0\n");
+end sub;
+
+sub ArchEmitFooter(coo: [Coo]) is
+	# C-runtime entry: main(argc, argv) runs each module's top-level code.
+	E(" pro $main,0\n");
+	E(" lol 2\n ste cowargv\n");
+	while coo != nil loop
+		var main := coo.index.subroutines[0];
+		if main != nil then
+			E(" cal $");
+			ArchEmitSubRef(main);
+			E_nl();
+		end if;
+		coo := coo.next;
+	end loop;
+	E(" loc 0\n ret 2\n end 0\n");
+
+	# Signed division with Cowgol's wrapping MIN / -1 rule, for one-word and
+	# two-word values. Called with the dividend and divisor on the stack:
+	# parameter 0 is the divisor.
+	E(" pro $cow_dvs2,0\n lol 0\n loc -1\n bne *1\n loc 0\n lol 2\n sbu 2\n ret 2\n");
+	E("1\n lol 2\n lol 0\n dvi 2\n ret 2\n end 0\n");
+	E(" pro $cow_rms2,0\n lol 0\n loc -1\n bne *1\n loc 0\n ret 2\n");
+	E("1\n lol 2\n lol 0\n rmi 2\n ret 2\n end 0\n");
+	E(" pro $cow_dvs4,0\n ldl 0\n ldc -1\n cmu 4\n zne *1\n ldc 0\n ldl 4\n sbu 4\n ret 4\n");
+	E("1\n ldl 4\n ldl 0\n dvi 4\n ret 4\n end 0\n");
+	E(" pro $cow_rms4,0\n ldl 0\n ldc -1\n cmu 4\n zne *1\n ldc 0\n ret 4\n");
+	E("1\n ldl 4\n ldl 0\n rmi 4\n ret 4\n end 0\n");
+end sub;
