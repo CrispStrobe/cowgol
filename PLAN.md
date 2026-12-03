@@ -1,6 +1,30 @@
 # Cowgol development plan
 
-## Current continuation: pc86 integrity and Linux ARM64 — 3 December 2026
+## Current continuation: native desktop SDKs — 3 December 2026
+
+The [153-head intake](reports/desktop-sdk-20261203/intake.json) starts from
+aligned main/master `009f1426`, after #71's complete 42-job gate and #72's
+four-job evidence gate. There are no open public PRs at intake. Supplementary
+final evidence `2bcbaee2` is preserved through normal merge checkpoint
+`bda13a93`; its original source identities and failure/retry history remain
+unchanged. Historical experiments and superseded checkpoints remain separate.
+
+The next SC04/SC05/SC07 increment implements a [native Cgen SDK](doc/desktop-sdk.md)
+containing rebuilt compiler stages, runtime headers, sample, notices and
+source/provider manifests. It requires all four maintained bootstrap fixed
+points, safe staged publication and actual extraction/relocation consumers.
+Separate native Apple Silicon and Intel macOS cohorts add actual-host,
+Mach-O/runtime and complete existing-fixture checks. Linux x86-64/AArch64
+retain the maintained Clang/LLD/static-musl provider.
+
+The [continuation record](reports/desktop-sdk-20261203/README.md) distinguishes
+implementation, exploratory local builds and pending exact-source hosted
+qualification. No Apple or SDK execution pass is inferred from configuration.
+Durable versioned releases follow qualified package bytes. Windows native
+hosts, full-EM/browser delivery, installed-tool dependency closure and actual
+consumer adoption remain separate milestones.
+
+## Prior continuation: pc86 integrity and Linux ARM64 — 3 December 2026
 
 The latest intake preserves the existing Cgen, EM22 and desktop work before
 adding another implementation. At intake, EM22 backend #66 and its file-runtime
