@@ -14,9 +14,12 @@ ARCHS = [
     "32bita",
 ]
 
+# Built only for the host (ncgen) toolchain: ACK EM44 output, see doc/ack-em-backend.md.
+HOST_ARCHS = ["em"]
+
 lemoncowgol(name="parser", src="src/cowfe/parser.y")
 
-for arch in ARCHS:
+for arch in ARCHS + HOST_ARCHS:
     simplerule(
         name="arch-" + arch,
         ins=["./arch" + arch + ".coh"],
@@ -27,7 +30,7 @@ for arch in ARCHS:
 
 items = {}
 for toolchain in TOOLCHAINS:
-    for arch in ARCHS:
+    for arch in ARCHS + (HOST_ARCHS if toolchain.localname == "ncgen" else []):
         name = "cowfe-for-" + arch + "-with-" + toolchain.localname
         items["bin/" + name] = cowgol(
             name="cowfe-for-" + arch + "-with-" + toolchain.localname,

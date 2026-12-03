@@ -1,0 +1,597 @@
+%{
+	# ACK EM backend (EM44: 4-byte words and pointers).
+	#
+	# Cowgol's stacked virtual registers map directly onto EM's evaluation
+	# stack: every value occupies one word, in the same order the C backend
+	# pops its named temporaries. 1- and 2-byte values are kept zero-extended
+	# inside their word; operations that can set higher bits mask the result
+	# again. Only unsigned EM arithmetic is used for wrapping operations, so
+	# nothing depends on ACK's overflow trap mask.
+	#
+	# Case selectors live in procedure locals rather than on the stack, so
+	# the stack is empty at every Cowgol label. Signed division and remainder
+	# of words call the $cow_dvs4/$cow_rms4 helpers emitted by cowlink, which
+	# implement Cowgol's wrapping MIN / -1 rule without extra labels.
+
+	const MAX_CASE_DEPTH := 16;
+	var case_depth: uint8 := 0;
+
+	sub ArchAlignUp(value: Size, alignment: uint8): (newvalue: Size) is
+		var a := (alignment-1) as Size;
+		newvalue := (value+a) & ~a;
+	end sub;
+
+	sub ArchEndInstruction() is
+	end sub;
+
+	sub ArchEndGroup() is
+	end sub;
+
+	sub ArchBeginComment() is
+		E(" # ");
+	end sub;
+
+	sub ArchEndComment() is
+		E_nl();
+	end sub;
+
+	# All registers are the EM stack itself; no moves are ever needed.
+	sub ArchEmitMove(src: RegId, dest: RegId) is
+	end sub;
+
+	# Plain signed decimal, without the '+' the shared emitter adds.
+	sub E_dec(value: int32) is
+		if value < 0 then
+			E_b8('-');
+			E_u32((-value) as uint32);
+		else
+			E_u32(value as uint32);
+		end if;
+	end sub;
+
+	sub Ins(text: string) is
+		E_space();
+		E(text);
+		E_nl();
+	end sub;
+
+	sub InsN(text: string, value: int32) is
+		E_space();
+		E(text);
+		E_space();
+		E_dec(value);
+		E_nl();
+	end sub;
+
+	sub E_label(labelid: uint16) is
+		# EM instruction labels are positive numbers local to a procedure.
+		E_u32((labelid as uint32) + 1);
+	end sub;
+
+	sub InsLabel(text: string, labelid: uint16) is
+		E_space();
+		E(text);
+		E(" *");
+		E_label(labelid);
+		E_nl();
+	end sub;
+
+	sub E_symref(sym: [Symbol], off: Size) is
+		if sym.wsid == WSID_STATIC then
+			E_wsref(sym.subr.id, sym.wsid, sym.off);
+			if off != 0 then
+				E_b8('+');
+				E_u32(off as uint32);
+			end if;
+		else
+			E_wsref(sym.subr.id, sym.wsid, sym.off + off);
+		end if;
+	end sub;
+
+	sub InsSym(text: string, sym: [Symbol], off: Size) is
+		E_space();
+		E(text);
+		E_space();
+		E_symref(sym, off);
+		E_nl();
+	end sub;
+
+	sub InsSub(text: string, subr: [Subroutine]) is
+		E_space();
+		E(text);
+		E(" $");
+		E_subref(subr);
+		E_nl();
+	end sub;
+
+	sub WidthMask(width: uint8): (mask: int32) is
+		case width is
+			when 1: mask := 0xff;
+			when 2: mask := 0xffff;
+			when else: mask := 0;
+		end case;
+	end sub;
+
+	# Keep a narrow value zero-extended after an operation that may carry.
+	sub Narrow(width: uint8) is
+		var mask := WidthMask(width);
+		if mask != 0 then
+			InsN("loc", mask);
+			Ins("and 4");
+		end if;
+	end sub;
+
+	sub SignBit(width: uint8): (bit: int32) is
+		case width is
+			when 1: bit := 0x80;
+			when 2: bit := 0x8000;
+			when else: bit := 0;
+		end case;
+	end sub;
+
+	# Sign-extend the zero-extended narrow value on top of the stack to a
+	# word: (x ^ s) - s, which cannot overflow for 1- and 2-byte values.
+	sub SignExtendTop(width: uint8) is
+		var bit := SignBit(width);
+		if bit != 0 then
+			InsN("loc", bit);
+			Ins("xor 4");
+			InsN("loc", bit);
+			Ins("sbi 4");
+		end if;
+	end sub;
+
+	# Sign-extend the second value on the stack (the left operand).
+	sub SignExtendSecond(width: uint8) is
+		if SignBit(width) != 0 then
+			Ins("exg 4");
+			SignExtendTop(width);
+			Ins("exg 4");
+		end if;
+	end sub;
+
+	sub NormaliseConstant(width: uint8, value: Arith): (result: int32) is
+		result := value as int32;
+		var mask := WidthMask(width);
+		if mask != 0 then
+			result := result & mask;
+		end if;
+	end sub;
+%}
+
+wordsize uint32;
+
+register v1 v2 v4 param;
+
+regdata v1 stacked;
+regdata v2 stacked;
+regdata v4 stacked;
+regdata param;
+
+// --- Core things ----------------------------------------------------------
+
+gen STARTFILE();
+gen ENDFILE();
+
+gen LABEL():b
+{
+	E_label($b.label);
+	E_nl();
+}
+
+gen JUMP():j
+{
+	InsLabel("bra", $j.label);
+}
+
+gen RETURN()
+{
+	Ins("ret 0");
+}
+
+// --- Subroutines ----------------------------------------------------------
+
+gen STARTSUB():s
+{
+	EmitterOpenStream(current_subr);
+	case_depth := 0;
+	E(" pro $");
+	E_subref(current_subr);
+	E_comma();
+	E_u8(MAX_CASE_DEPTH * 4);
+	E_nl();
+}
+
+gen ENDSUB()
+{
+	Ins("ret 0");
+	E(" end ");
+	E_u8(MAX_CASE_DEPTH * 4);
+	E_nl();
+	EmitterCloseStream();
+}
+
+// The callee is a procedure identifier on top of the stack. Cowgol passes
+// parameters through the callee's static workspace, so EM sees no arguments.
+gen CALL(param, v4) { Ins("cai"); }
+
+gen param := END();
+gen param := ARG1(param, v1):a { InsSym("lae", &$a.sym, 0); Ins("sti 1"); }
+gen param := ARG2(param, v2):a { InsSym("lae", &$a.sym, 0); Ins("sti 2"); }
+gen param := ARG4(param, v4):a { InsSym("lae", &$a.sym, 0); Ins("sti 4"); }
+
+gen v1 := POPARG1():a { InsSym("lae", &$a.sym, 0); Ins("loi 1"); }
+gen v2 := POPARG2():a { InsSym("lae", &$a.sym, 0); Ins("loi 2"); }
+gen v4 := POPARG4():a { InsSym("lae", &$a.sym, 0); Ins("loi 4"); }
+
+// --- Core conversions --------------------------------------------------
+
+gen v1 := CONSTANT():c { InsN("loc", NormaliseConstant(1, $c.value)); }
+gen v2 := CONSTANT():c { InsN("loc", NormaliseConstant(2, $c.value)); }
+gen v4 := CONSTANT():c { InsN("loc", NormaliseConstant(4, $c.value)); }
+
+gen v4 := ADDRESS():a { InsSym("lae", &$a.sym, $a.off); }
+gen v4 := SUBREF():a { InsSub("lpi", $a.subr); }
+
+// --- Loads and stores -----------------------------------------------------
+
+gen STORE1(v1:val, DEREF1(v4:addr)) { Ins("sti 1"); }
+gen STORE2(v2:val, DEREF2(v4:addr)) { Ins("sti 2"); }
+gen STORE4(v4:val, DEREF4(v4:addr)) { Ins("sti 4"); }
+
+gen v1 := DEREF1(v4:addr) { Ins("loi 1"); }
+gen v2 := DEREF2(v4:addr) { Ins("loi 2"); }
+gen v4 := DEREF4(v4:addr) { Ins("loi 4"); }
+
+// --- Maths ----------------------------------------------------------------
+
+%{
+	sub Op2(width: uint8, op: string) is
+		Ins(op);
+		Narrow(width);
+	end sub;
+
+	sub DivS(width: uint8, op: string, helper: string) is
+		if width == 4 then
+			# Cowgol wraps MIN / -1; dvi/rmi would trap or be undefined.
+			E(" cal $");
+			E(helper);
+			E_nl();
+			Ins("asp 8");
+			Ins("lfr 4");
+		else
+			# Narrow operands cannot overflow a word.
+			SignExtendTop(width);
+			SignExtendSecond(width);
+			Ins(op);
+			Narrow(width);
+		end if;
+	end sub;
+%}
+
+gen v1 := ADD1(v1, v1) { Op2(1, "adu 4"); }
+gen v2 := ADD2(v2, v2) { Op2(2, "adu 4"); }
+gen v4 := ADD4(v4, v4) { Op2(4, "adu 4"); }
+
+gen v1 := SUB1(v1, v1) { Op2(1, "sbu 4"); }
+gen v2 := SUB2(v2, v2) { Op2(2, "sbu 4"); }
+gen v4 := SUB4(v4, v4) { Op2(4, "sbu 4"); }
+
+gen v1 := MUL1(v1, v1) { Op2(1, "mlu 4"); }
+gen v2 := MUL2(v2, v2) { Op2(2, "mlu 4"); }
+gen v4 := MUL4(v4, v4) { Op2(4, "mlu 4"); }
+
+gen v1 := DIVU1(v1, v1) { Ins("dvu 4"); }
+gen v2 := DIVU2(v2, v2) { Ins("dvu 4"); }
+gen v4 := DIVU4(v4, v4) { Ins("dvu 4"); }
+
+gen v1 := REMU1(v1, v1) { Ins("rmu 4"); }
+gen v2 := REMU2(v2, v2) { Ins("rmu 4"); }
+gen v4 := REMU4(v4, v4) { Ins("rmu 4"); }
+
+gen v1 := DIVS1(v1, v1) { DivS(1, "dvi 4", ""); }
+gen v2 := DIVS2(v2, v2) { DivS(2, "dvi 4", ""); }
+gen v4 := DIVS4(v4, v4) { DivS(4, "", "cow_dvs4"); }
+
+gen v1 := REMS1(v1, v1) { DivS(1, "rmi 4", ""); }
+gen v2 := REMS2(v2, v2) { DivS(2, "rmi 4", ""); }
+gen v4 := REMS4(v4, v4) { DivS(4, "", "cow_rms4"); }
+
+gen v1 := AND1(v1, v1) { Ins("and 4"); }
+gen v2 := AND2(v2, v2) { Ins("and 4"); }
+gen v4 := AND4(v4, v4) { Ins("and 4"); }
+
+gen v1 := OR1(v1, v1) { Ins("ior 4"); }
+gen v2 := OR2(v2, v2) { Ins("ior 4"); }
+gen v4 := OR4(v4, v4) { Ins("ior 4"); }
+
+gen v1 := EOR1(v1, v1) { Ins("xor 4"); }
+gen v2 := EOR2(v2, v2) { Ins("xor 4"); }
+gen v4 := EOR4(v4, v4) { Ins("xor 4"); }
+
+%{
+	sub Negate(width: uint8) is
+		# 0 - x with unsigned wrap-around; ngi would trap on MIN.
+		InsN("loc", 0);
+		Ins("exg 4");
+		Ins("sbu 4");
+		Narrow(width);
+	end sub;
+%}
+
+gen v1 := NEG1(v1) { Negate(1); }
+gen v2 := NEG2(v2) { Negate(2); }
+gen v4 := NEG4(v4) { Negate(4); }
+gen v1 := NOT1(v1) { Ins("com 4"); Narrow(1); }
+gen v2 := NOT2(v2) { Ins("com 4"); Narrow(2); }
+gen v4 := NOT4(v4) { Ins("com 4"); }
+
+// --- Shifts ---------------------------------------------------------------
+
+%{
+	sub ShiftRightSigned(width: uint8) is
+		SignExtendSecond(width);
+		Ins("sri 4");
+		Narrow(width);
+	end sub;
+%}
+
+gen v1 := LSHIFT1(v1, v1)  { Op2(1, "slu 4"); }
+gen v2 := LSHIFT2(v2, v1)  { Op2(2, "slu 4"); }
+gen v4 := LSHIFT4(v4, v1)  { Op2(4, "slu 4"); }
+gen v1 := RSHIFTU1(v1, v1) { Ins("sru 4"); }
+gen v2 := RSHIFTU2(v2, v1) { Ins("sru 4"); }
+gen v4 := RSHIFTU4(v4, v1) { Ins("sru 4"); }
+gen v1 := RSHIFTS1(v1, v1) { ShiftRightSigned(1); }
+gen v2 := RSHIFTS2(v2, v1) { ShiftRightSigned(2); }
+gen v4 := RSHIFTS4(v4, v1) { ShiftRightSigned(4); }
+
+// --- Branches -------------------------------------------------------------
+
+%{
+	sub BranchTo(node: [Node], test: string) is
+		InsLabel(test, node.beq.truelabel);
+		InsLabel("bra", node.beq.falselabel);
+	end sub;
+
+	sub BranchUnsigned(node: [Node]) is
+		Ins("cmu 4");
+		BranchTo(node, "zlt");
+	end sub;
+
+	sub BranchSigned(node: [Node], width: uint8) is
+		SignExtendTop(width);
+		SignExtendSecond(width);
+		BranchTo(node, "blt");
+	end sub;
+
+	sub BranchConstant(node: [Node], lhs: Arith, rhs: Arith) is
+		if lhs == rhs then
+			InsLabel("bra", node.beq.truelabel);
+		else
+			InsLabel("bra", node.beq.falselabel);
+		end if;
+	end sub;
+%}
+
+gen BEQ0(CONSTANT():c1, CONSTANT():c2):b { BranchConstant(self.n[0], $c1.value, $c2.value); }
+
+gen BEQ1(v1, v1):b { BranchTo(self.n[0], "beq"); }
+gen BEQ2(v2, v2):b { BranchTo(self.n[0], "beq"); }
+gen BEQ4(v4, v4):b { BranchTo(self.n[0], "beq"); }
+
+gen BLTU1(v1, v1):b { BranchUnsigned(self.n[0]); }
+gen BLTU2(v2, v2):b { BranchUnsigned(self.n[0]); }
+gen BLTU4(v4, v4):b { BranchUnsigned(self.n[0]); }
+
+gen BLTS1(v1, v1):b { BranchSigned(self.n[0], 1); }
+gen BLTS2(v2, v2):b { BranchSigned(self.n[0], 2); }
+gen BLTS4(v4, v4):b { BranchSigned(self.n[0], 4); }
+
+// --- Case -----------------------------------------------------------------
+
+%{
+	sub CaseSlot(): (offset: int32) is
+		offset := -((case_depth as int32) * 4);
+	end sub;
+
+	sub StartCase() is
+		if case_depth == MAX_CASE_DEPTH then
+			SimpleError("case statements nested too deeply for the EM backend");
+		end if;
+		case_depth := case_depth + 1;
+		InsN("stl", CaseSlot());
+	end sub;
+
+	sub Whencase(width: uint8, value: Arith, falselabel: LabelRef) is
+		InsN("lol", CaseSlot());
+		InsN("loc", NormaliseConstant(width, value));
+		InsLabel("bne", falselabel);
+	end sub;
+
+	sub EndCase() is
+		case_depth := case_depth - 1;
+	end sub;
+%}
+
+gen STARTCASE1(v1) { StartCase(); }
+gen STARTCASE2(v2) { StartCase(); }
+gen STARTCASE4(v4) { StartCase(); }
+
+gen WHENCASE1():c { Whencase(1, $c.value, $c.falselabel); }
+gen WHENCASE2():c { Whencase(2, $c.value, $c.falselabel); }
+gen WHENCASE4():c { Whencase(4, $c.value, $c.falselabel); }
+
+gen ENDCASE1() { EndCase(); }
+gen ENDCASE2() { EndCase(); }
+gen ENDCASE4() { EndCase(); }
+
+// --- Casts ----------------------------------------------------------------
+
+%{
+	sub Cast(src: uint8, dest: uint8, sext: uint8) is
+		if (dest > src) and (sext != 0) then
+			SignExtendTop(src);
+		end if;
+		Narrow(dest);
+	end sub;
+%}
+
+gen v2 := CAST12(v1):c { Cast(1, 2, $c.sext); }
+gen v4 := CAST14(v1):c { Cast(1, 4, $c.sext); }
+gen v1 := CAST21(v2):c { Cast(2, 1, $c.sext); }
+gen v4 := CAST24(v2):c { Cast(2, 4, $c.sext); }
+gen v1 := CAST41(v4):c { Cast(4, 1, $c.sext); }
+gen v2 := CAST42(v4):c { Cast(4, 2, $c.sext); }
+
+// --- Strings --------------------------------------------------------------
+
+%{
+	var current_string_id: uint16 := 0;
+
+	sub E_stringlabel(sid: uint16) is
+		E_b8(COO_ESCAPE_THISCOO);
+		E_b8('s');
+		E_h16(sid);
+	end sub;
+
+	# Readable EM string: printable bytes verbatim, the rest as octal.
+	sub E_emstring(text: string) is
+		E_b8('\'');
+		loop
+			var c := [text];
+			if c == 0 then
+				break;
+			end if;
+			text := text + 1;
+			if (c >= 32) and (c < 127) and (c != '\'') and (c != '\\') then
+				E_b8(c);
+			else
+				E_b8('\\');
+				E_b8('0' + ((c >> 6) & 7));
+				E_b8('0' + ((c >> 3) & 7));
+				E_b8('0' + (c & 7));
+			end if;
+		end loop;
+		E("\\000'");
+	end sub;
+
+	sub E_string(text: string): (sid: uint16) is
+		sid := current_string_id;
+		current_string_id := current_string_id + 1;
+
+		EmitterOpenStream(current_subr);
+		E_stringlabel(sid);
+		E("\n rom ");
+		E_emstring(text);
+		E_nl();
+		EmitterCloseStream();
+	end sub;
+%}
+
+gen v4 := STRING():s
+{
+	var sid := E_string($s.text);
+	E(" lae ");
+	E_stringlabel(sid);
+	E_nl();
+}
+
+// --- Array initialisers ------------------------------------------------
+
+%{
+	var initialiser_any: uint8 := 0;
+
+	sub InitInteger(value: Arith, width: uint8) is
+		initialiser_any := 1;
+		E(" con ");
+		E_u32((NormaliseConstant(width, value) as uint32));
+		E_b8('U');
+		E_u8(width);
+		E_nl();
+	end sub;
+%}
+
+gen STARTINIT():s
+{
+	EmitterOpenStream(current_subr);
+	E_wsref($s.sym.subr.id, $s.sym.wsid, $s.sym.off);
+	E_nl();
+	initialiser_any := 0;
+}
+
+gen INIT1():c { InitInteger($c.value, 1); }
+gen INIT2():c { InitInteger($c.value, 2); }
+gen INIT4():c { InitInteger($c.value, 4); }
+
+gen INITSUBREF():a
+{
+	initialiser_any := 1;
+	E(" con $");
+	E_subref($a.subr);
+	E_nl();
+}
+
+gen INITADDRESS():a
+{
+	initialiser_any := 1;
+	E(" con ");
+	E_symref(&$a.sym, $a.off);
+	E_nl();
+}
+
+gen INITSTRING():s
+{
+	initialiser_any := 1;
+	var sid := E_string($s.text);
+	E(" con ");
+	E_stringlabel(sid);
+	E_nl();
+}
+
+gen ENDINIT()
+{
+	if initialiser_any == 0 then
+		# A label needs storage; an empty initialiser is unreachable data.
+		E(" con 0U1\n");
+	end if;
+	EmitterCloseStream();
+}
+
+// --- Inline assembly ------------------------------------------------------
+
+gen ASMGROUPSTART();
+gen ASMGROUPEND();
+
+gen ASMSTART()
+{
+	E_space();
+}
+
+gen ASMTEXT():t
+{
+	E($t.text);
+}
+
+// A symbol operand is the EM data expression for its address, usable with
+// lae/loe/ste/lde/sde and con.
+gen ASMSYMBOL():s
+{
+	E_symref(&$s.sym, 0);
+}
+
+gen ASMSUBREF():s
+{
+	E_b8('$');
+	E_subref($s.subr);
+}
+
+gen ASMVALUE():c
+{
+	E_dec($c.value);
+}
+
+gen ASMEND()
+{
+	E_nl();
+}
