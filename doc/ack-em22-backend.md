@@ -2,7 +2,8 @@
 
 The EM22 backend is the 16-bit counterpart of the [EM44 backend](ack-em-backend.md).
 It emits ACK EM for ACK's EM22 model (2-byte words and pointers), which ACK
-builds for its full EM interpreter or as a native 8080 CP/M program. It is a
+builds for its full EM interpreter, as a native 8080 CP/M program or as an
+8086 `pc86` boot floppy image. It is a
 separate model, not a reinterpretation of EM44 output, and follows ACK's
 [external-EM contract](https://github.com/CrispStrobe/ack/blob/main/doc/EXTERNAL-EM.md)
 for `em22`.
@@ -14,10 +15,11 @@ python3 scripts/build-em.py --model em22 -o hello.e hello.cow                # r
 python3 scripts/build-em.py --model em22 --ack ACK/bin/ack -o hello.em hello.cow
 ACK/lib/ack/em_int hello.em
 python3 scripts/build-em.py --model em22 --target cpm --ack ACK/bin/ack -O -o hello.com hello.cow
+python3 scripts/build-em.py --model em22 --target pc86 --ack ACK/bin/ack -O -o hello.img hello.cow
 ```
 
-`ACK` is a staging tree of the CrispStrobe ACK fork with the `em22` and `cpm`
-platforms. Like EM44, the Cowgol stages are built only for the host (`ncgen`)
+`ACK` is a staging tree of the CrispStrobe ACK fork with the `em22`, `cpm`
+and `pc86` platforms. Like EM44, the Cowgol stages are built only for the host (`ncgen`)
 toolchain.
 
 ## Pieces
@@ -65,10 +67,24 @@ The 8080 route runs on CP/M, whose conventions show through ACK's C library:
 * There is no process exit status; programs that must report a result print it.
 * `\n` reaches the console as CR LF.
 * File names are 8.3 and file lengths are whole 128-byte records. The EM
-  edge test therefore uses an 8.3-distinct name for its missing file and
-  declares CP/M's file length in `tests/em/edges.cpm.good`.
+  file test therefore uses an 8.3-distinct name for its missing file and
+  declares CP/M's file length in `tests/em/files.cpm.good`.
 * The program, its data, the heap and the stack share the 64 KiB address
   space; the heap is a fixed 8 KiB.
+
+## pc86 behaviour
+
+`pc86` is a bare 8086 boot floppy image, run in the checks by ACK's
+`plat/pc86/emu`:
+
+* The console shows ACK's boot banner (`ACKBOOT`, one dot per loaded sector,
+  `Running.`), then the program's output with `\n` written as LF CR, then
+  `Halted.` and a terminal loop. The checks require that exact frame and stop
+  the emulator at the halt marker. There is no exit status.
+* There is no file system, so `tests/em/files.test.cow` is not run there.
+* CPU faults are real: 8086 `idiv` raises a divide error on `MIN / -1`, which
+  ends the run before `Halted.`. This is the destination that qualifies the
+  16-bit division guards (below).
 
 ## File runtime
 
@@ -82,15 +98,15 @@ independent C service doubles (`fixtures/file-faults22.cow` with
 followed by fresh recovery. Disabling either rule fails both tests. CP/M is
 not a route for these checks: it has no exit status for the fault fixture,
 its console output also goes through the replaced `write`, and its files are
-whole 128-byte records.
+whole 128-byte records. `pc86` has no file system at all.
 
 ## Qualification
 
 `scripts/em_image.py` validates every published image before replacing an
 output: the EM22 load image layout (2-byte pointer-sized header, data and
-procedure-table fields, as `em_int` reads them) and a bounded raw CP/M
-program. `tests/em/test_image.py` holds independently authored EM22 and
-CP/M specimens and corruptions.
+procedure-table fields, as `em_int` reads them) a bounded raw CP/M
+program and a `pc86` boot image (boot-sector signature, one segment). `tests/em/test_image.py` holds independently authored EM22, CP/M and
+`pc86` specimens and corruptions.
 
 `tests/em/check.py --model em22` runs nine static checks of the generated
 code (byte wrap masks, two-word values, one-word pointers, the wrapping
@@ -98,17 +114,18 @@ division helpers, no `ngi`, sign extension, `cmi 4` for signed 32-bit
 comparison, overflow-free narrowing and frame sizing). Its live part builds
 every program of the normal suite plus `tests/em/*.test.cow` (except the
 EM44-only `interop`; `interop22` is EM22-only) and requires the
-exact expected output on ACK's EM interpreter and on CP/M with and without
-ACK's `-O`. A `<name>.cpm.good` file, where present, declares CP/M's own
-result.
+exact expected output on ACK's EM interpreter, and on CP/M and `pc86` with
+and without ACK's `-O`. A `<name>.cpm.good` file, where present, declares
+CP/M's own result; programs a destination cannot run are reported as skipped.
 
 ```sh
 python3 tests/em/check.py --model em22 --ack ACK/bin/ack \
-    --runner ACK-BUILD/.obj/plat/cpm/emu/+emu/emu --output .obj/em22-check
+    --runner ACK-BUILD/.obj/plat/cpm/emu/+emu/emu \
+    --pc86-runner ACK-BUILD/.obj/plat/pc86/emu/+emu/emu --output .obj/em22-check
 ```
 
-The runner is the CP/M emulator built in the ACK tree
-(`make plat/cpm/emu/+emu`).
+The runners are the CP/M and pc86 emulators built in the ACK tree
+(`make plat/cpm/emu/+emu plat/pc86/emu/+emu`).
 
 Mutation checks of the backend caught the following:
 
@@ -116,14 +133,14 @@ Mutation checks of the backend caught the following:
 * comparing signed 32-bit values with `cmu`;
 * restoring fixed 64-byte frames;
 * disabling the 32-bit `MIN / -1` guards;
+* disabling the 16-bit guards in `$cow_dvs2`/`$cow_rms2`, on `pc86` only
+  (an 8086 divide error ends the `edges` run);
 * swapping the C argument order in `interop22`.
 
-Disabling the 16-bit guards in `$cow_dvs2`/`$cow_rms2` was **not** detected.
-ACK's EM interpreter and its 8080 runtime both wrap a 2-byte `MIN / -1`
-without trapping. The guards stay because EM leaves that overflow to the
-trap mask and 8086 `idiv` faults on it; they are not qualified by these
-destinations.
+The 16-bit guard mutations pass on the EM interpreter and on CP/M, which
+both wrap a 2-byte `MIN / -1` without trapping; `pc86` is the destination
+that observes them.
 
-Limits: EM22 only (no EM24), the EM interpreter and CP/M are the only
-qualified destinations (not `pc86`/`msdos86`), no browser route, no 64-bit
-integers.
+Limits: EM22 only (no EM24); the EM interpreter, CP/M and `pc86` are the
+only qualified destinations (not `msdos86`); no browser route from Cowgol;
+no 64-bit integers; no files on `pc86`.

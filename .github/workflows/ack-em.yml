@@ -83,8 +83,9 @@ jobs:
           path: |
             ${{ runner.temp }}/ack/.obj/staging
             ${{ runner.temp }}/ack/.obj/plat/cpm/emu/+emu/emu
-          key: ack-em44-linux386-em22-cpm-${{ env.ACK_REVISION }}-ubuntu-24.04
-      - name: Build ACK with the em44, linux386, em22 and cpm platforms
+            ${{ runner.temp }}/ack/.obj/plat/pc86/emu/+emu/emu
+          key: ack-em44-linux386-em22-cpm-pc86-${{ env.ACK_REVISION }}-ubuntu-24.04
+      - name: Build ACK with the em44, linux386, em22, cpm and pc86 platforms
         if: steps.ack-cache.outputs.cache-hit != 'true'
         run: |
           git init -q "$RUNNER_TEMP/ack"
@@ -93,9 +94,10 @@ jobs:
           git checkout -q --detach FETCH_HEAD
           test "$(git rev-parse HEAD)" = "$ACK_REVISION"
           # ACK selects platforms by editing PLATS in its Makefile.
-          sed -i 's/^PLATS = all$/PLATS = em44 linux386 em22 cpm/' Makefile
-          grep -qx 'PLATS = em44 linux386 em22 cpm' Makefile
-          make -j"$(nproc)" AB_SANDBOX=no +compiler +em-interpreter plat/cpm/emu/+emu
+          sed -i 's/^PLATS = all$/PLATS = em44 linux386 em22 cpm pc86/' Makefile
+          grep -qx 'PLATS = em44 linux386 em22 cpm pc86' Makefile
+          make -j"$(nproc)" AB_SANDBOX=no +compiler +em-interpreter
+          make -j"$(nproc)" AB_SANDBOX=no plat/cpm/emu/+emu plat/pc86/emu/+emu
       - name: Build the host EM compiler stages
         run: >-
           python3 scripts/build-native.py -j"$(nproc)"
@@ -112,11 +114,12 @@ jobs:
         run: >-
           python3 tests/em/check.py --ack "$RUNNER_TEMP/ack/.obj/staging/bin/ack"
           --runner "$(command -v qemu-i386)" --output .obj/em-check
-      - name: Qualify EM22 output on the EM interpreter and 8080 CP/M
+      - name: Qualify EM22 output on the EM interpreter, 8080 CP/M and 8086 pc86
         if: success() || failure()
         run: >-
           python3 tests/em/check.py --model em22 --ack "$RUNNER_TEMP/ack/.obj/staging/bin/ack"
-          --runner "$RUNNER_TEMP/ack/.obj/plat/cpm/emu/+emu/emu" --output .obj/em22-check
+          --runner "$RUNNER_TEMP/ack/.obj/plat/cpm/emu/+emu/emu"
+          --pc86-runner "$RUNNER_TEMP/ack/.obj/plat/pc86/emu/+emu/emu" --output .obj/em22-check
       - name: Preserve the EM qualification reports
         if: always()
         uses: actions/upload-artifact@v4
