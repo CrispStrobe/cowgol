@@ -1,0 +1,78 @@
+{
+  "captureConvention": "Exact structuredContent.content returned by github_fetch_workflow_job_logs, encoded as UTF-8 without adding a newline. SHA-256 is intentionally not claimed in this API-only checkpoint.",
+  "sourceHead": "71aa269a619744eb1392bc564a9854133b87d4e6",
+  "actualCheckout": "5534738ee28d4a86f6fc94ae1e361c88c1d6dbfe",
+  "testedTree": "2f98ed322efcd55cf3c81fd030b0984b093b574b",
+  "logs": [
+    {
+      "jobId": 144609763429,
+      "workflow": "Original-source compiler reproducibility",
+      "name": "Two original-source builds / ubuntu-24.04",
+      "runId": 47205872978,
+      "status": "completed",
+      "conclusion": "success",
+      "runAttempt": 1,
+      "startedAt": "2026-12-03T21:33:06Z",
+      "completedAt": "2026-12-03T21:35:11Z",
+      "runnerId": 1000547156,
+      "checkoutCommits": [
+        {
+          "commandLine": 129,
+          "sha": "5534738ee28d4a86f6fc94ae1e361c88c1d6dbfe"
+        },
+        {
+          "commandLine": 265,
+          "sha": "0b3bcbc3b005cbb811d48e497eabcc6846d43001"
+        }
+      ],
+      "firstCheckoutMatchesPreview": true,
+      "testedTree": "2f98ed322efcd55cf3c81fd030b0984b093b574b",
+      "logPath": "job-logs/144609763429.log",
+      "decodedUtf8Bytes": 121401
+    },
+    {
+      "jobId": 144609760649,
+      "workflow": "Cowgol isolated core and bootstrap",
+      "name": "selected-targets",
+      "runId": 47205872963,
+      "status": "completed",
+      "conclusion": "success",
+      "runAttempt": 1,
+      "startedAt": "2026-12-03T21:33:56Z",
+      "completedAt": "2026-12-03T21:39:20Z",
+      "runnerId": 1000547159,
+      "checkoutCommits": [
+        {
+          "commandLine": 128,
+          "sha": "5534738ee28d4a86f6fc94ae1e361c88c1d6dbfe"
+        }
+      ],
+      "firstCheckoutMatchesPreview": true,
+      "testedTree": "2f98ed322efcd55cf3c81fd030b0984b093b574b",
+      "logPath": "job-logs/144609760649.log",
+      "decodedUtf8Bytes": 38247
+    },
+    {
+      "jobId": 144609764959,
+      "workflow": "Native desktop Cgen SDKs",
+      "name": "desktop-sdk-linux-aarch64",
+      "runId": 47205873031,
+      "status": "completed",
+      "conclusion": "success",
+      "runAttempt": 1,
+      "startedAt": "2026-12-03T21:41:35Z",
+      "completedAt": "2026-12-03T21:42:39Z",
+      "runnerId": 1000547177,
+      "checkoutCommits": [
+        {
+          "commandLine": 122,
+          "sha": "5534738ee28d4a86f6fc94ae1e361c88c1d6dbfe"
+        }
+      ],
+      "firstCheckoutMatchesPreview": true,
+      "testedTree": "2f98ed322efcd55cf3c81fd030b0984b093b574b",
+      "logPath": "job-logs/144609764959.log",
+      "decodedUtf8Bytes": 40773
+    }
+  ]
+}
