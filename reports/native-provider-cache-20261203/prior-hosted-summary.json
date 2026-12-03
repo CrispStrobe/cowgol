@@ -1,0 +1,616 @@
+{
+  "schemaVersion": 1,
+  "scope": "Independent verification of original public GitHub Actions evidence, not fresh execution",
+  "pullRequests": {
+    "51": {
+      "head": "208c85ba40a662aa1f92780b233797628660d371",
+      "hostedCheckout": "80a0fd09fb1967b86122883f7d2a60173791bb3f",
+      "successfulActualJobs": 40,
+      "skippedJobs": 14,
+      "logsWithMatchingCheckout": 40,
+      "archives": [
+        {
+          "id": 15664885100,
+          "name": "cowgol-wasm-application-host-webkit",
+          "bytes": 596,
+          "sha256": "9a2dd26074dca89c39c359c9bb1416e1e297b306f24d0ff2aa0a867bd0871d4f",
+          "files": 1,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15664570342,
+          "name": "cowgol-wasm-application-host-firefox",
+          "bytes": 600,
+          "sha256": "2dc513b8d5c00038f57cf3b73fc616b71e4bb2605cd6b6256a2f0996bc36d97b",
+          "files": 1,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15664382036,
+          "name": "cowgol-wasm-application-host-chromium",
+          "bytes": 611,
+          "sha256": "f83b4dadb9197413b4545c26e6a3406c9f433c4c5cdc01543b9e556a8a852717",
+          "files": 1,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15662158124,
+          "name": "cowgol-wasm-applications-with-host",
+          "bytes": 23838,
+          "sha256": "fc5cf698b37905a39ad8a186eeebac5fbfb537864958050c1af259d20e13ffe2",
+          "files": 10,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15663731421,
+          "name": "cowasm-z80-native-macos-15-intel",
+          "bytes": 3398,
+          "sha256": "0c3c5e5b161a51f276059abde4222b9224951a060d709634ee318598529c4e53",
+          "files": 3,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15663479353,
+          "name": "cowasm-z80-native-ubuntu-24.04",
+          "bytes": 3225,
+          "sha256": "9e481328d1ed41549398b489b46dad73839c17eb72beb9e1bbe9b08f5cd96488",
+          "files": 3,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15664347252,
+          "name": "cowgol-isolated-core-evidence",
+          "bytes": 13029,
+          "sha256": "635913d35f0a2a148400f4b2cffa858ca305c42f589abf454e78ac9193e96c84",
+          "files": 7,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15663052087,
+          "name": "cowgol-selected-target-evidence",
+          "bytes": 71317,
+          "sha256": "62767d62a601059a9c47b05b5d220a4744398d17f7afb1478c961bef4a1ccdfe",
+          "files": 41,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15665466999,
+          "name": "cowgol-cpm-browser-webkit",
+          "bytes": 25792,
+          "sha256": "5c4990f9d7c63e73ea674426b3a0c0f2c3885054888617df3adb18f52271ec16",
+          "files": 2,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15665020759,
+          "name": "cowgol-cpm-node-ubuntu-24.04",
+          "bytes": 24836,
+          "sha256": "d8278a6d8b7889fecba8807447eb3f5aacc9ca744c25efbddc677a277c1b82fd",
+          "files": 2,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15664646554,
+          "name": "cowgol-cpm-browser-firefox",
+          "bytes": 25793,
+          "sha256": "9743fad379acf0fafbad5368c75fc1debd1e48e407a62bcb1bc3923e8de549e4",
+          "files": 2,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15663511834,
+          "name": "cowgol-cpm-native-references",
+          "bytes": 16687,
+          "sha256": "dbb504e107924d05b2bc3f34c9ea87ef0b33440b9eec4f388581258b83a286ea",
+          "files": 21,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15662883194,
+          "name": "cowgol-cpm-browser-chromium",
+          "bytes": 25807,
+          "sha256": "b2c0aaf666339535c9e7f18f0539d58b3addb943ad327494dddef608862e13ad",
+          "files": 2,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15662597451,
+          "name": "cowgol-cpm-wasm-tools",
+          "bytes": 863619,
+          "sha256": "78566b7ab0debfe54cb9a0036a99b5539bc780856ddbb7703459c4f32e5e2c62",
+          "files": 26,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15662349967,
+          "name": "cowgol-cpm-node-macos-15-intel",
+          "bytes": 24836,
+          "sha256": "110da516a3a5e0fb6f368b4e4648ae4af0b4b72727a340a4b67e668cef9a5d34",
+          "files": 2,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15661997857,
+          "name": "cowgol-cpm-fresh-node-receipt",
+          "bytes": 31485,
+          "sha256": "5e3c480b9c6c79c4996a146419e1bd11871eb9d5f455d8bfed7b3317a1a1f3e4",
+          "files": 5,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15661957901,
+          "name": "cowgol-cpm-wasm-reference",
+          "bytes": 1079134,
+          "sha256": "b23f387847699688dca74acd357ebfe7d7d8918d0ec4ccc85390d62b1776e5d8",
+          "files": 33,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15661949429,
+          "name": "cowgol-cpm-node-windows-latest",
+          "bytes": 24832,
+          "sha256": "f8ca9bc30943ceac4b1f22f68afcae3616f3302863a2bbc74c8e17a9c1b94f0a",
+          "files": 2,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15666155140,
+          "name": "cowgol-cgen-profile-node-ubuntu-24.04",
+          "bytes": 31752,
+          "sha256": "c07490542fa90c3db46471c37f8a4a32106012023e104b6868b0d6ebcce7f13e",
+          "files": 11,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15664841853,
+          "name": "cowgol-cgen-profile-browser-firefox",
+          "bytes": 31261,
+          "sha256": "d74c46751c0f7e7baff857a8276aedc1c21434246c23d02210f84716628c2d9f",
+          "files": 11,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15664475086,
+          "name": "cowgol-cgen-profile-node-windows-latest",
+          "bytes": 31752,
+          "sha256": "244da567bdf486f82b8dd0eaac5d6d7be4e840801a5b0dc0c017d50eb4341768",
+          "files": 11,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15664226799,
+          "name": "cowgol-cgen-profile-reference",
+          "bytes": 31752,
+          "sha256": "d1a2b98f2ab7362415a1e7ed4b13ba4b827c4ed4b62e8863767234d84547efd9",
+          "files": 11,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15663601736,
+          "name": "cowgol-cgen-profile-tools",
+          "bytes": 128322,
+          "sha256": "825c66b5f6e96970e7fdee86ddcdec9322be2454a1d376c213338a0ffbb624e7",
+          "files": 10,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15662809452,
+          "name": "cowgol-cgen-profile-browser-chromium",
+          "bytes": 31267,
+          "sha256": "1fc0826f11a407fa8b69b3a461e9fd99bcac59f3f9d926dfc5fc229b21d4b916",
+          "files": 11,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15662703515,
+          "name": "cowgol-cgen-profile-browser-webkit",
+          "bytes": 31259,
+          "sha256": "fd27586e1fb679578beecf0e34c2cd2a14c8ea21008caf03057111d28110e6ba",
+          "files": 11,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15662408701,
+          "name": "cowgol-cgen-profile-node-macos-15-intel",
+          "bytes": 31752,
+          "sha256": "47743575e765ae47203f6d2f5602455d082573248e65fbc8a26689913fdde250",
+          "files": 11,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15664881052,
+          "name": "cpmemu-wasm-node-windows-latest",
+          "bytes": 5467,
+          "sha256": "7ada2974cf7096f1ecda65d4f1f398327b46f9a5e4112496dcb823fdc2024d04",
+          "files": 1,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15664423516,
+          "name": "cpmemu-wasm-node-macos-15-intel",
+          "bytes": 5467,
+          "sha256": "935938cf8fa8ec650165fa8dc4b607004035a1ee631b43b1a1a226f12eb247d2",
+          "files": 1,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15664421998,
+          "name": "cpmemu-wasm-fresh-evidence",
+          "bytes": 5469,
+          "sha256": "a1b0d229f2cdd17331e5c712dcb833c16804877019d36cfdc0797245a6c2ea19",
+          "files": 1,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15664187599,
+          "name": "cpmemu-wasm-bundle",
+          "bytes": 420932,
+          "sha256": "86a2e9a8fcaa99958ef70caee4886aa87debd750709988b419c38215fe41ea82",
+          "files": 10,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15663834576,
+          "name": "cpmemu-wasm-browser-webkit",
+          "bytes": 10460,
+          "sha256": "f288e76ffe6d3d74b432d8c1783c93c612d8d1d6cd6c6ce80c9e2dcb6d5107e6",
+          "files": 1,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15663634475,
+          "name": "cpmemu-wasm-browser-chromium",
+          "bytes": 10470,
+          "sha256": "0baf335fee1220814d8de56ee504690dc9662e63ee973179985a262fd3ac8da9",
+          "files": 1,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15663327228,
+          "name": "cpmemu-wasm-public-fixtures",
+          "bytes": 61463,
+          "sha256": "4dd9c7b22607b3ac003039f6ef23d6d0e366cf63b64c89cdecac434146b92ddc",
+          "files": 101,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15663108137,
+          "name": "cpmemu-wasm-node-ubuntu-24.04",
+          "bytes": 5467,
+          "sha256": "34127953c04f40e6d5212b195036f5c1d87812d4c7497caaff71c52e14a1be12",
+          "files": 1,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15662549686,
+          "name": "cpmemu-wasm-browser-firefox",
+          "bytes": 10462,
+          "sha256": "297cd7d01f37fb3eec16f4c6869406c6698a00133e52a1eac5a4617c3896eacf",
+          "files": 1,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15663808555,
+          "name": "cowasm-z80-native-qualification",
+          "bytes": 1716210,
+          "sha256": "2361db6bfe14dfd157a3a439b6b6c690872b5180f920390fe1b3a4352460c9f2",
+          "files": 1186,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15661893479,
+          "name": "amigacpm-image-qualification",
+          "bytes": 608756,
+          "sha256": "9dcfad3095c62f5bf637fb2d7ee8da2fa6605d970d5e578077244379ac343aeb",
+          "files": 1169,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15664416273,
+          "name": "original-source-receipts-macos-15-intel",
+          "bytes": 3389,
+          "sha256": "09009b60e95f06d0ddeaf7b25c41ecaf54b1d6da7cb70c7f11e9a49927e2041c",
+          "files": 3,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15663606656,
+          "name": "original-source-package-macos-15-intel",
+          "bytes": 863619,
+          "sha256": "378495b801a059dc3046f433271e7028668bf2b1a7650e6d7de502a38be9fc5a",
+          "files": 26,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15663460971,
+          "name": "original-source-package-ubuntu-24.04",
+          "bytes": 863619,
+          "sha256": "a41619156eb87e84aad2e0acd80dd5829a3ddeec8b50d6d73e748da95b679cff",
+          "files": 26,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15662387460,
+          "name": "original-source-cross-host-comparison",
+          "bytes": 2376,
+          "sha256": "2624159c255bbbe053ef9715bc5e7d95d83a45379ac3a931d13c7f2f497a6950",
+          "files": 1,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15661802057,
+          "name": "original-source-receipts-ubuntu-24.04",
+          "bytes": 3389,
+          "sha256": "e6e64ee3c54c7e29ead37092ca223e300806cd5a6534e16122ee176c63ee24f7",
+          "files": 3,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15663402845,
+          "name": "direct-native-linux-evidence",
+          "bytes": 192492,
+          "sha256": "e6d68ea05127d43f7db97140fec3f63f5934a8a6eee3aa0a22bacb02c2b43c26",
+          "files": 54,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15664256502,
+          "name": "musashi-68000-macos-15-intel",
+          "bytes": 275505,
+          "sha256": "d572ab5e4bf14136fa41424129d8c81889f7a5085678e18fd84e5954328e5672",
+          "files": 387,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15662471934,
+          "name": "musashi-68000-ubuntu-24.04",
+          "bytes": 191938,
+          "sha256": "5161c644f67f9f6a19cb0e0a8c1edd5855dd92e37f835da52cf1231269ef8273",
+          "files": 387,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        }
+      ]
+    },
+    "52": {
+      "head": "a72b7d21334e9da5526d28df13d588cf766ec51f",
+      "hostedCheckout": "52f811d06ae71579997f8d9acec04af0d6783334",
+      "successfulActualJobs": 15,
+      "skippedJobs": 14,
+      "logsWithMatchingCheckout": 15,
+      "archives": [
+        {
+          "id": 15665376917,
+          "name": "original-source-receipts-macos-15-intel",
+          "bytes": 3384,
+          "sha256": "d4f8b3663e286f4b55e442f9af855f1cdbf96873802ff447d0cf71307344040c",
+          "files": 3,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15665336974,
+          "name": "original-source-package-macos-15-intel",
+          "bytes": 863625,
+          "sha256": "6779b69a9d2453610fdf70b8cef153cbe77ab26a8f2322c37d9bc40c1471a157",
+          "files": 26,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15663973600,
+          "name": "original-source-receipts-ubuntu-24.04",
+          "bytes": 3385,
+          "sha256": "efeffebc7fb773202ac8c8df3eb013edab68c3130f9e5e8f32604d2031225b58",
+          "files": 3,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15662804584,
+          "name": "original-source-cross-host-comparison",
+          "bytes": 2371,
+          "sha256": "f2f2748d3dee1560adfa56018173937f362978e74b526098ac7acda0b1188875",
+          "files": 1,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15662114868,
+          "name": "original-source-package-ubuntu-24.04",
+          "bytes": 863625,
+          "sha256": "58cefb8a001d078d42630e60de11b2952d605b635c6233d6f15be3efb750c025",
+          "files": 26,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15665101396,
+          "name": "amigacpm-image-qualification",
+          "bytes": 608747,
+          "sha256": "24f8336dc883bf9e1c265930255f002c70058b0914ee60cf0010e587e58bf4a9",
+          "files": 1169,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15664523493,
+          "name": "cowasm-z80-native-qualification",
+          "bytes": 1716264,
+          "sha256": "465abf8c5e9152ef0cc50a807d45460ba79b5f2f4119bfe5d280a15135378bf6",
+          "files": 1186,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15665171680,
+          "name": "cowgol-selected-target-evidence",
+          "bytes": 71305,
+          "sha256": "53b7b498145d344323060ccdd4a14cba443e839a9d357ae3c0c082f9c86d53ee",
+          "files": 41,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15662059551,
+          "name": "cowgol-isolated-core-evidence",
+          "bytes": 13044,
+          "sha256": "a67d8b3b56e1f62ebff2327fa69137d7ac087cada45679dabd03cd954098b665",
+          "files": 7,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15665116911,
+          "name": "direct-native-linux-evidence",
+          "bytes": 230143,
+          "sha256": "b5b77319789202a3e5f0c6b361a32e881037ab06e37f4446a571ecd57a74fbdd",
+          "files": 62,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15665520793,
+          "name": "cowgol-cpm-node-windows-latest",
+          "bytes": 24831,
+          "sha256": "caf2bde222451c0bcbc3bbf600d1e4561d9d4676818435b30938a011b774be2d",
+          "files": 2,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15665288798,
+          "name": "cowgol-cpm-browser-webkit",
+          "bytes": 25792,
+          "sha256": "9316ebc7928c040534587d1c7beafd15e4de3ac1964750e41171257eb171e117",
+          "files": 2,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15665148761,
+          "name": "cowgol-cpm-node-macos-15-intel",
+          "bytes": 24836,
+          "sha256": "426685f3d68daf40dfd404b6291c30e439af69c9c3fb97f45f74154151a16f89",
+          "files": 2,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15664876192,
+          "name": "cowgol-cpm-browser-firefox",
+          "bytes": 25791,
+          "sha256": "0ee3abf67b3b121ff8fbac580dc4c0aa828109fcfd9992a6b970ae826b9d7248",
+          "files": 2,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15664782308,
+          "name": "cowgol-cpm-browser-chromium",
+          "bytes": 25806,
+          "sha256": "2cb72ebc9b2a90bedcf24610d53926255ea1ee84f697a417d5e28e321b04accf",
+          "files": 2,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15664509226,
+          "name": "cowgol-cpm-node-ubuntu-24.04",
+          "bytes": 24834,
+          "sha256": "5938a3997af58bac8abfba38bec836ec8e44acd2ab51283e1abaee192fcc4aba",
+          "files": 2,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15663344003,
+          "name": "cowgol-cpm-wasm-tools",
+          "bytes": 863625,
+          "sha256": "179e19e76e46be8a1b11d3eeac8d9b1a0d5559c404fab6e6316e2998e49d3021",
+          "files": 26,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15662694364,
+          "name": "cowgol-cpm-native-references",
+          "bytes": 16686,
+          "sha256": "4c6f1bde63a9b33c5043b3ffa9187afb06fb7a6c205b42dd478320ebc675c8ac",
+          "files": 21,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15662134812,
+          "name": "cowgol-cpm-fresh-node-receipt",
+          "bytes": 31480,
+          "sha256": "42e565b7e4f1823000d11ce3d433a34237ff45805395f4cf0211f3e57d364e0c",
+          "files": 5,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        },
+        {
+          "id": 15661904958,
+          "name": "cowgol-cpm-wasm-reference",
+          "bytes": 1079133,
+          "sha256": "1713c90f12b929ccd12b94977fe824e75befacf4dcf08483579896dc69646fb4",
+          "files": 33,
+          "githubDigestMatches": true,
+          "zipCrcPassed": true
+        }
+      ]
+    }
+  },
+  "archiveCount": 65,
+  "archiveBytes": 14384209,
+  "limitations": [
+    "Three PR51 application/C-profile manifests retain sourceDirty=true; the dirty cause is not independently established.",
+    "Original results retain their hosted source and do not qualify PR53.",
+    "Only public artifact identities and verified outcomes are retained here; raw logs are not republished."
+  ]
+}

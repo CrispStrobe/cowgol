@@ -183,15 +183,18 @@ DoD:
 
 ### D02
 
-**Provider cache follow-up (3 December 2026): IN PROGRESS.** The direct host
+**Provider cache follow-up (3 December 2026): IMPLEMENTED AND LOCALLY QUALIFIED.** The direct host
 and native boundary increments are integrated through PRs #51/#52 at
 `400f4295`/`a115c60b`, with their exact candidate trees retained. The
 [bounded continuation](../reports/native-provider-cache-20261203/README.md)
 binds cached bootstrap compilers and owned DOS builds to the actual selected
 provider files, preserves failed outputs/recovery and migrates source archive
-consumers of the shared helper. Focused component checks pass; combined-tree
-and current-head hosted qualification remain integration gates. This does not
-close the transitive installed-tool runtime or broader D02/D03 tasks.
+consumers of the shared helper. Candidate `f283c030`, tree `8211dcdf`, passes
+97 combined-source local tests and all five direct-native integration methods.
+[PR #53](https://github.com/CrispStrobe/cowgol/pull/53) records the current
+38-job hosted gate and exact integration state; historical queue snapshots
+remain dated observations. This does not close the transitive installed-tool
+runtime or broader D02/D03 tasks.
 
 **Host continuation (2 December 2026): IN PROGRESS.** PR #50's normal
 production selections are integrated at `49974bcf`. Saved host/generator work

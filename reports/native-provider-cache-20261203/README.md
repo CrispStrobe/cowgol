@@ -1,5 +1,39 @@
 # Native provider cache continuation — 3 December 2026
 
+## Combined implementation and local qualification
+
+The saved implementation is [PR #53](https://github.com/CrispStrobe/cowgol/pull/53),
+head `f283c03097234762d1e7f45991cfb713aea0f7cb`, tree
+`8211dcdfa87817dc6565bf3b79a4af2f0f3e17f9`. Both the actual hosted prospective
+merge `70e6831c2e27bddcda0a3603efdc71e9a907b68b` and the candidate have that
+same tree. The PR's live hosted/merge record supplies the current acceptance
+state; this report preserves the exact implementation and local evidence.
+
+| Combined-source gate | Actual result | Receipt |
+| --- | --- | --- |
+| Driver, artifact, publication, source-package, dependency and host-wrapper suites | 97 tests passed across seven suites; zero skips | [Local suites](combined-local-suites.json) |
+| Full direct-native integration | All five methods passed; 63 commands including 12 intended failures | [Native qualification](combined-native-qualification.json) |
+| Production and consumers | 48 production images, six DOS recovery images, 46 executed compiler fixtures, seven CP/M compiler stages | [Native qualification](combined-native-qualification.json) |
+| Independent static output inspections | 20 static ELF outputs inspected | [Native qualification](combined-native-qualification.json) |
+| Source/tool isolation | 691 source files in each of five cohorts match frozen Git; final copied bytes and installed tool bytes unchanged; zero invocations of 40 forbidden witnesses per cohort | [Public source hashes](source-inputs.json) |
+| Independent helper-consumer review | Prior failing publication and inventory controls pass; both copied builders run and reject deliberate helper removal; five workflow filters track the helper | [Review](helper-propagation-review.json) |
+
+The source checkout stayed clean before and after the combined runs. The
+native gate took 548.1 seconds on the recorded Linux x86_64 environment.
+Normal C outputs remain static musl/compiler-rt. The selected tools' own
+shared libraries are outside this executable-byte inventory and remain an
+explicit policy boundary.
+
+Current-head hosted acceptance comprises 38 actual jobs: direct-native (1),
+native (1), bridge (1), core (2), original-source (3), owned Z80 (2), production
+CP/M (7), reference emulator (7), application-host (7) and C profiles (7).
+Fourteen opt-in jobs are intentionally skipped and never counted as passes.
+Use the live [PR qualification record](https://github.com/CrispStrobe/cowgol/pull/53)
+for completion and integration; do not treat an earlier queue snapshot as a
+current blocker or relabel it as a pass. Raw local environment and reproduction
+logs are not republished here; these receipts retain normalized commands,
+public source/tool hashes and checked outcomes.
+
 ## Reconciliation and scope
 
 Read `PLAN.md`, the shared roadmap definition of done and the qualification
@@ -21,6 +55,8 @@ payload/source inventories and recorded execution/recovery outcomes. Fresh
 CP/M packages matched both Linux and Intel macOS original-source packages
 across all 26 files for each PR. This is verification of existing hosted
 evidence, not a new execution or qualification of the follow-up below.
+The [public archive identity summary](prior-hosted-summary.json) retains all
+65 artifact IDs, names, SHA-256 digests and audited outcomes.
 
 Three #51 application/C-profile manifests retain `sourceDirty=true`.
 Their workflows acquire an SDK under an unignored dependency directory, but
@@ -69,11 +105,12 @@ Five source-filtered workflows also track future helper-only changes.
 | Component tree `122e4927` | Two normal-provider bootstrap regressions and the existing direct compiler replacement regression pass; explicit `cc` compatibility passes separately |
 | Component source `6d134344` | Three native methods pass: 32 commands including seven intended failures, six DOS images, 46 compiler fixtures and seven static compiler stages |
 
-Component results retain their original producing source. The root combined
-tree includes the source-archive integration repairs and requires its own
-fresh qualification. Current-head direct-native, native/bridge, core,
-original-source and affected package/consumer hosted jobs are required before
-normal integration. Pending or skipped jobs are not passed checks.
+Component results retain their original producing source. The combined local
+qualification above includes the source-archive integration repairs and
+supersedes these component runs for the saved combined tree. Current-head
+direct-native, native/bridge, core, original-source and affected
+package/consumer hosted jobs remain the required acceptance gate recorded in
+PR #53. Pending or skipped jobs are not passed checks.
 
 The installed tools' transitive runtime dependencies, other host defaults,
 SDK attribution and broader package disposition remain open. The optional

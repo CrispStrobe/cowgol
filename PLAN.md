@@ -19,13 +19,19 @@ CP/M and unrelated raw compiler stages retain no NASM dependency. Source-copy
 consumers, reference package source contracts and affected CI filters include
 the new shared helper.
 
-Implementation checkpoints `d5f2d787` and `6174be82` are saved remotely. Real
-focused bootstrap and DOS replacement/preservation/recovery regressions pass
-on their recorded component trees. The [continuation report](reports/native-provider-cache-20261203/README.md)
-keeps those identities separate from the pending combined-tree and hosted
-acceptance. Complete those gates before integration. Installed host-tool
-runtime closure, other hosts, SDK attribution and broader package disposition
-remain open; package-wide policy satisfaction remains false.
+Implementation checkpoints `d5f2d787`, `6174be82` and final candidate `f283c030`
+are saved remotely in [PR #53](https://github.com/CrispStrobe/cowgol/pull/53).
+The exact combined tree `8211dcdf` passes 97 local tests plus all five native
+integration methods: 63 commands, 12 intended failures, 48 production images,
+six DOS recovery images, 46 compiler fixtures and 20 static ELF inspections.
+All 691 source paths match the frozen Git tree in each of five cohorts; the
+checkout and installed tool bytes stayed unchanged. The
+[continuation report](reports/native-provider-cache-20261203/README.md)
+links the source-bound receipts, independent review and current hosted/merge
+record. PR #53's 38 actual hosted jobs remain the required integration gate;
+its live status is authoritative over historical queue snapshots. Installed
+host-tool runtime closure, other hosts, SDK attribution and broader package
+disposition remain open; package-wide policy satisfaction remains false.
 
 ## Native build boundary continuation — 2 December 2026
 

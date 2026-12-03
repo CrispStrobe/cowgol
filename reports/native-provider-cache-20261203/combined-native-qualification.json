@@ -1,0 +1,150 @@
+{
+  "sourceCommit": "f283c03097234762d1e7f45991cfb713aea0f7cb",
+  "sourceTree": "8211dcdfa87817dc6565bf3b79a4af2f0f3e17f9",
+  "sourceCleanBeforeAndAfter": true,
+  "testMethods": 5,
+  "allMethodsPassed": true,
+  "commandCount": 63,
+  "expectedFailureCount": 12,
+  "copiedSourceFilesPerCohort": 691,
+  "copiedSourceHashComparisons": 3455,
+  "uniqueSourcePaths": 691,
+  "installedToolBytesUnchanged": true,
+  "forbiddenWitnessCountPerCohort": 40,
+  "forbiddenWitnessInvocations": 0,
+  "staticElfInspectionCount": 20,
+  "elapsedSeconds": 548.0722218350002,
+  "checks": {
+    "core_and_cpm_package_inputs_use_the_direct_host_route": {
+      "passed": true,
+      "sourceInventory": "source-inputs.json",
+      "sourceInventorySha256": "a8bd25b054f2948431b17e86980062ad56a7d4b5177ba727f21c83e4bc045f21",
+      "sourceFileCount": 691,
+      "hostFixtureExecutions": 46,
+      "bootstrapCandidatesBuilt": true,
+      "inspectedStaticCompilerStages": 7,
+      "unavailableNasmNotRequired": true,
+      "commandCount": 10,
+      "expectedFailureCount": 0,
+      "sourceHashesMatchFrozenGit": true,
+      "finalCopiedSourceHashesMatch": true
+    },
+    "explicit_compiler_bytes_invalidate_prior_success": {
+      "passed": true,
+      "sourceInventory": "source-inputs.json",
+      "sourceInventorySha256": "a8bd25b054f2948431b17e86980062ad56a7d4b5177ba727f21c83e4bc045f21",
+      "sourceFileCount": 691,
+      "selectedCompilerRoles": [
+        "cc",
+        "hostcc",
+        "cxx",
+        "hostcxx"
+      ],
+      "sameSizeTimestampProviderMutation": true,
+      "failedBuildPreservesImage": true,
+      "providerPathsContainSpaces": true,
+      "recovery": true,
+      "unchangedBuildsAreNoOps": true,
+      "commandCount": 6,
+      "expectedFailureCount": 1,
+      "sourceHashesMatchFrozenGit": true,
+      "finalCopiedSourceHashesMatch": true
+    },
+    "nasm_selection_and_bytes_invalidate_dos_images": {
+      "passed": true,
+      "sourceInventory": "source-inputs.json",
+      "sourceInventorySha256": "a8bd25b054f2948431b17e86980062ad56a7d4b5177ba727f21c83e4bc045f21",
+      "sourceFileCount": 691,
+      "dosImages": 6,
+      "explicitProviderOutsidePath": true,
+      "providerPathsContainSpaces": true,
+      "defaultPathSelectionInvalidates": true,
+      "sameSizeTimestampProviderMutation": true,
+      "failedBuildPreservesImages": true,
+      "recovery": true,
+      "rawDosGoalBindsProvider": true,
+      "rawCompilerStageDoesNotRequireNasm": true,
+      "unchangedBuildsAreNoOps": true,
+      "commandCount": 10,
+      "expectedFailureCount": 2,
+      "sourceHashesMatchFrozenGit": true,
+      "finalCopiedSourceHashesMatch": true
+    },
+    "production_images_survive_graph_failures_and_same_timestamp_edits": {
+      "passed": true,
+      "sourceInventory": "source-inputs.json",
+      "sourceInventorySha256": "a8bd25b054f2948431b17e86980062ad56a7d4b5177ba727f21c83e4bc045f21",
+      "sourceFileCount": 691,
+      "productionImages": 48,
+      "executedHostTargets": [
+        "ncgen",
+        "nncgen"
+      ],
+      "inspectedStaticHostImages": 12,
+      "sameSizeTimestampMetadataMutations": 2,
+      "aliasesPreserveImages": true,
+      "failedGraphPreservesImages": true,
+      "recovery": true,
+      "commandCount": 25,
+      "expectedFailureCount": 4,
+      "sourceHashesMatchFrozenGit": true,
+      "finalCopiedSourceHashesMatch": true
+    },
+    "profile_selection_and_invalid_requests": {
+      "passed": true,
+      "sourceInventory": "source-inputs.json",
+      "sourceInventorySha256": "a8bd25b054f2948431b17e86980062ad56a7d4b5177ba727f21c83e4bc045f21",
+      "sourceFileCount": 691,
+      "generateOnlyProfiles": 6,
+      "rejectedRequests": 5,
+      "alternateObjectDirectory": true,
+      "explicitBuildVariable": true,
+      "commandCount": 12,
+      "expectedFailureCount": 5,
+      "sourceHashesMatchFrozenGit": true,
+      "finalCopiedSourceHashesMatch": true
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "Full direct native integration on Linux x86_64; executable identity and static output checks do not close transitive tool runtime licensing.",
+  "command": [
+    "python3",
+    "tests/test_permissive_native_build.py",
+    "-v"
+  ],
+  "installedToolInputs": [
+    {
+      "role": "clang",
+      "sha256": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a"
+    },
+    {
+      "role": "ld.lld",
+      "sha256": "7a2fd87d82662beac4371a1a21067b37cd4b7d43777aa61c089d85c45f772f6e"
+    },
+    {
+      "role": "llvm-ar",
+      "sha256": "e15ccf58a2db49c1d9589a515bebc191abee12db35c809f092a70ed8e1ea2f8e"
+    },
+    {
+      "role": "llvm-readobj",
+      "sha256": "e513bd45eb2b0f4d3740dfa312416a250c2e95c5dd5d4713c0e04d253c89b4eb"
+    },
+    {
+      "role": "ninja",
+      "sha256": "e8e646527e23aa7a66d0f04b86b89f1bb2f25edcc1c5e402a0989e5364c8779b"
+    },
+    {
+      "role": "lua",
+      "sha256": "f895ac4a6d717f76e709a88e6c9b5b49272f0d07436edd235569afd9ed791307"
+    },
+    {
+      "role": "nasm",
+      "sha256": "b0e9b463a6f800117de60c0a55507b7880dfa0d4dbf15f47e1350e23c54c0128"
+    },
+    {
+      "role": "python",
+      "sha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5",
+      "version": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]"
+    }
+  ]
+}
