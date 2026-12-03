@@ -1,0 +1,33 @@
+{
+  "scope": "Test-only red/green canonical SDK path regression; synthetic Apple controls, not native Apple execution",
+  "baseSourceCommit": "2aee6396f4ab462b080ed3ae7838b05692cbe29e",
+  "productionDriverSha256": "2fb8dc6960f088fecd2a5935cba85b38dcad3fb7414534b622950beaa83fe221",
+  "red": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "tests/test_desktop_sdk_driver.py",
+      "SDKDriverTests.test_apple_native_output_selects_installed_sdk_with_spaces_and_ignores_ambient_sdkroot",
+      "-v"
+    ],
+    "returncode": 1,
+    "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderrSha256": "a56437cf6cc7e23ad3fddae5317837342543d0313885bcd034ccfc0fd42eee94",
+    "expectedFailure": "Unresolved SDK alias expectation rejects the driver canonical path",
+    "testSourceSha256": "8a199252349670835d09e2ce1479330a0895bfa6c0beeb533dff4c42faefdcde"
+  },
+  "green": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "tests/test_desktop_sdk_driver.py",
+      "-v"
+    ],
+    "returncode": 0,
+    "methods": 26,
+    "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderrSha256": "5dad12729f0c6a242fd3a86eef6f19849beb3210207e6fc7b441148a76dd5a29",
+    "testSourceSha256": "b2beb59218d2ea60e4463543aff4723944423bcaef923e2baf932fc647ecfd02",
+    "productionDriverUnchanged": true,
+    "sdkSelectionStillCanonical": true,
+    "mockXcrunStillReturnsAliasPath": true
+  }
+}

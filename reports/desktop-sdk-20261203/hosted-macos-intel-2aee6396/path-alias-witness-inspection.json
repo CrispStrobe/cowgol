@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "scope": "Synthetic test-only canonical SDK path red/green witness; no native Apple execution claimed",
+  "verifiedUtc": "2026-12-03 19:29:08 UTC",
+  "baseSourceCommit": "2aee6396f4ab462b080ed3ae7838b05692cbe29e",
+  "publicTestFixCommit": "b6f0951188ecd6ca52b7c9b35bdfedc9299471f3",
+  "publicTestFixTree": "bb512d66368bed3f42ea075525b5ae8d64a8867e",
+  "filesChangedBetweenBaseAndFix": [
+    "reports/desktop-sdk-20261203/README.md",
+    "tests/test_desktop_sdk_driver.py"
+  ],
+  "productionDriverUnchanged": true,
+  "productionDriverSha256": "2fb8dc6960f088fecd2a5935cba85b38dcad3fb7414534b622950beaa83fe221",
+  "red": {
+    "returncode": 1,
+    "methodsRun": 1,
+    "expectedAssertionFailure": true,
+    "testSourceSha256": "8a199252349670835d09e2ce1479330a0895bfa6c0beeb533dff4c42faefdcde",
+    "derivation": "Public fixed test source with only the mock expected -isysroot string reverted to its unresolved spelling; added symlink-parent witness retained."
+  },
+  "green": {
+    "returncode": 0,
+    "methodsRun": 26,
+    "testSourceSha256": "b2beb59218d2ea60e4463543aff4723944423bcaef923e2baf932fc647ecfd02",
+    "testSourceMatchesPublicFixCommit": true
+  },
+  "allOriginalLogHashesVerified": true,
+  "testOnlyPatchMatchesExactGitDiff": true,
+  "hostedFailureRemainsFailed": true,
+  "nativeAppleExecutionClaimed": false,
+  "newCompleteLocalSDKRunClaimed": false,
+  "limits": [
+    "This witness simulates an xcrun SDK path containing a symlinked parent on Linux.",
+    "The original failed hosted 2aee job is unchanged; a successful future hosted run requires separate evidence.",
+    "The complete local 51-execution proof remains bound to 2aee; this test-only change is not a new SDK qualification."
+  ]
+}
