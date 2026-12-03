@@ -47,29 +47,44 @@ def source_copy(destination, snapshot):
     """Use a detached index and local object alternate; never copy credentials."""
     from dulwich.repo import Repo
     destination.mkdir()
-    for name in snapshot["trackedFiles"]:
-        if name.startswith("reports/"):
-            continue
-        source = ROOT / name
-        if source.is_symlink() or not source.is_file():
-            raise ValueError(f"non-regular source input: {name}")
-        target = destination / name
-        target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(source, target)
-    with META["open_repository"](ROOT) as original, Repo.init(destination) as copied:
-        objects = (Path(original.commondir()) / "objects").resolve()
-        (Path(copied.controldir()) / "objects/info/alternates").write_text(str(objects) + "\n")
-        (Path(copied.controldir()) / "HEAD").write_bytes(original.head() + b"\n")
-        shutil.copyfile(original.index_path(), copied.index_path())
-        index = copied.open_index()
-        for name in index:
-            # Historical qualification archives are not producer source inputs.
-            # Excluding them must not turn a full Actions checkout into a dirty copy.
-            index[name].set_skip_worktree(name.startswith(b"reports/"))
-        index.write()
+    links = []
+    with META["open_repository"](ROOT) as original:
+        tree = original[original[original.head()].tree]
+        for name in snapshot["trackedFiles"]:
+            if name.startswith("reports/"):
+                continue
+            source = ROOT / name
+            target = destination / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            if source.is_symlink():
+                link = os.readlink(source)
+                data = os.fsencode(link)
+                mode, blob = tree.lookup_path(original.__getitem__, name.encode())
+                if (not stat.S_ISLNK(mode) or original[blob].data != data or Path(link).is_absolute()
+                        or not source.resolve().is_relative_to(ROOT.resolve())):
+                    raise ValueError(f"unbound or outward source symlink: {name}")
+                target.symlink_to(link)
+                links.append({"path": name, "target": link, "gitBlob": blob.decode(),
+                              "sha256": hashlib.sha256(data).hexdigest()})
+            elif source.is_file():
+                shutil.copy2(source, target)
+            else:
+                raise ValueError(f"non-regular source input: {name}")
+        with Repo.init(destination) as copied:
+            objects = (Path(original.commondir()) / "objects").resolve()
+            (Path(copied.controldir()) / "objects/info/alternates").write_text(str(objects) + "\n")
+            (Path(copied.controldir()) / "HEAD").write_bytes(original.head() + b"\n")
+            shutil.copyfile(original.index_path(), copied.index_path())
+            index = copied.open_index()
+            for name in index:
+                # Historical qualification archives are not producer source inputs.
+                # Excluding them must not turn a full Actions checkout into a dirty copy.
+                index[name].set_skip_worktree(name.startswith(b"reports/"))
+            index.write()
     state = META["snapshot"](destination)
     if state["commit"] != snapshot["commit"] or state["dirty"]:
         raise ValueError("copied producer does not retain the clean source identity")
+    return {"sourceCommit": state["commit"], "sourceDirty": False, "trackedSymlinks": links}
 
 
 def fixture_names():
@@ -180,7 +195,7 @@ def qualify(args):
 
     try:
         producer = work / "producer source"
-        source_copy(producer, source)
+        record["producerCopy"] = source_copy(producer, source)
         names = fixture_names()
         inputs = work / "consumer inputs Grüße"
         (inputs / "tests").mkdir(parents=True)

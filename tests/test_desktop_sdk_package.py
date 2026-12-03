@@ -15,6 +15,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import stat
 import subprocess
 import tempfile
 import unittest
@@ -26,6 +27,9 @@ ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location("desktop_sdk_package", ROOT / "scripts/package-desktop-sdk.py")
 PRODUCER = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(PRODUCER)
+QUALIFIER_SPEC = importlib.util.spec_from_file_location("desktop_sdk_qualifier", ROOT / "tests/qualify_desktop_sdk.py")
+QUALIFIER = importlib.util.module_from_spec(QUALIFIER_SPEC)
+QUALIFIER_SPEC.loader.exec_module(QUALIFIER)
 
 
 class DesktopSDKPackageTests(unittest.TestCase):
@@ -116,6 +120,90 @@ class DesktopSDKPackageTests(unittest.TestCase):
 
     def assert_previous_archive(self):
         self.assertEqual(self.output.read_bytes(), b"previous archive")
+
+    def commit_fixture(self, message):
+        self.real_run(["git", "add", "-A"], cwd=self.source, check=True, capture_output=True)
+        self.real_run(["git", "-c", "user.name=SDK test", "-c", "user.email=sdk-test@example.invalid",
+                       "commit", "-qm", message], cwd=self.source, check=True, capture_output=True)
+
+    def tracked_link(self, target="../../rt/common.coh"):
+        link = self.source / "third_party/reference/runtime-link.coh"
+        link.parent.mkdir(parents=True, exist_ok=True)
+        if link.is_symlink() or link.exists():
+            link.unlink()
+        link.symlink_to(target)
+        self.commit_fixture("Track a source link fixture")
+        return link
+
+    def test_safe_tracked_relative_symlink_binds_literal_target_and_survives_source_copy(self):
+        target = "../../rt/common.coh"
+        link = self.tracked_link(target)
+        source, files = PRODUCER.source_snapshot()
+        row = next(item for item in files if item["path"] == link.relative_to(self.source).as_posix())
+        text = os.fsencode(target)
+        self.assertEqual(row["type"], "symlink")
+        self.assertEqual(row["linkTarget"], target)
+        self.assertEqual(row["size"], len(text))
+        self.assertEqual(row["sha256"], hashlib.sha256(text).hexdigest())
+        self.assertEqual(row["gitBlob"], hashlib.sha1(b"blob " + str(len(text)).encode() + b"\0" + text).hexdigest())
+        self.assertNotEqual(row["sha256"], hashlib.sha256(link.read_bytes()).hexdigest())
+        copied = self.work / "detached producer copy"
+        with mock.patch.object(QUALIFIER, "ROOT", self.source):
+            snapshot = QUALIFIER.META["snapshot"](self.source)
+            result = QUALIFIER.source_copy(copied, snapshot)
+        copied_link = copied / row["path"]
+        self.assertTrue(copied_link.is_symlink())
+        self.assertEqual(os.readlink(copied_link), target)
+        self.assertEqual(copied_link.read_bytes(), link.read_bytes())
+        self.assertEqual(result["sourceCommit"], source["commit"])
+        self.assertFalse(result["sourceDirty"])
+        self.assertEqual(result["trackedSymlinks"], [{"path": row["path"], "target": target,
+                                                    "gitBlob": row["gitBlob"], "sha256": row["sha256"]}])
+        self.package()
+        with zipfile.ZipFile(self.output) as archive:
+            record = json.loads(archive.read("BUILD.json"))
+            self.assertEqual(next(item for item in record["sourceFiles"] if item["path"] == row["path"]), row)
+            self.assertNotIn(row["path"], archive.namelist())
+            self.assertTrue(all(stat.S_ISREG(info.external_attr >> 16) for info in archive.infolist()))
+
+    def test_committed_absolute_or_escaping_source_links_reject_before_build_or_copy(self):
+        (self.work / "outside.coh").write_bytes(b"outside source must stay untouched")
+        targets = ("../../../outside.coh", str(self.source / "rt/common.coh"), str(self.external))
+        for index, target in enumerate(targets):
+            with self.subTest(target=target):
+                self.tracked_link(target)
+                with self.assertRaisesRegex(ValueError, "symlink|checkout"):
+                    self.package()
+                with mock.patch.object(QUALIFIER, "ROOT", self.source):
+                    snapshot = QUALIFIER.META["snapshot"](self.source)
+                    with self.assertRaisesRegex(ValueError, "symlink"):
+                        QUALIFIER.source_copy(self.work / ("rejected copy " + str(index)), snapshot)
+                self.assertEqual(self.build_calls, 0)
+                self.assert_previous_archive()
+        self.assertEqual((self.work / "outside.coh").read_bytes(), b"outside source must stay untouched")
+
+    def test_tracked_source_link_edits_reject_snapshot_and_preserve_archive(self):
+        link = self.tracked_link()
+        before = link.lstat()
+        link.unlink()
+        link.symlink_to("../../rt/malloc.coh")
+        os.utime(link, ns=(before.st_atime_ns, before.st_mtime_ns), follow_symlinks=False)
+        with self.assertRaisesRegex(ValueError, "source|clean committed"):
+            PRODUCER.source_snapshot()
+        with self.assertRaisesRegex(ValueError, "source|clean committed"):
+            self.package()
+        self.assertEqual(self.build_calls, 0)
+        self.assert_previous_archive()
+        link.unlink()
+        link.symlink_to("../../rt/common.coh")
+        def change_during_build():
+            link.unlink()
+            link.symlink_to("../../rt/malloc.coh")
+        self.build_hook = change_during_build
+        with self.assertRaisesRegex(ValueError, "source|clean committed"):
+            self.package()
+        self.assertEqual(self.build_calls, 1)
+        self.assert_previous_archive()
 
     def test_failed_build_preserves_previous_archive(self):
         def fail():

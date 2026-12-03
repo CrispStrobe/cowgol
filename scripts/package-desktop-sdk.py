@@ -48,15 +48,27 @@ def source_snapshot():
             # checkout may legitimately leave that historical directory absent.
             if name.startswith("reports/"):
                 continue
-            if path.is_symlink() or not path.is_file():
-                raise ValueError(f"source input must be a regular file: {name}")
             mode, blob = repo[commit.tree].lookup_path(repo.__getitem__, name.encode())
-            data = path.read_bytes()
+            details = {}
+            if stat.S_ISLNK(mode):
+                if not path.is_symlink():
+                    raise ValueError(f"committed source symlink was replaced: {name}")
+                target = os.readlink(path)
+                if Path(target).is_absolute() or not path.resolve(strict=True).is_relative_to(ROOT):
+                    raise ValueError(f"source symlink must stay within the checkout: {name}")
+                # Git stores the literal link target, not its referent bytes.
+                # Optional retained sources include eight such internal links.
+                data = os.fsencode(target)
+                details = {"type": "symlink", "linkTarget": target}
+            else:
+                if path.is_symlink() or not path.is_file():
+                    raise ValueError(f"source input must be a regular file: {name}")
+                data = path.read_bytes()
             digest = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
-            if digest != blob.decode() or stat.S_ISLNK(mode):
+            if digest != blob.decode():
                 raise ValueError(f"source input differs from committed bytes: {name}")
             files.append({"path": name, "size": len(data), "sha256": hashlib.sha256(data).hexdigest(),
-                          "gitBlob": digest})
+                          "gitBlob": digest, **details})
         return {"commit": state["commit"], "tree": commit.tree.decode(), "dirty": False}, files
 
 

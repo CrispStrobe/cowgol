@@ -27,6 +27,23 @@ the package implementation was frozen. This exploratory result is not the
 final SDK or hosted qualification. Package and Apple execution results remain
 pending until their source-bound receipts are recorded.
 
+### First real source-copy failure
+
+The [first local receipt](initial-source-copy-failure.json) and
+[diagnostic](initial-source-copy-failure.log) bind an early refusal to public
+producer `8ae366202b6451b27bf1bc5071ea717808dd8211`. No compiler build or
+consumer execution occurred: the all-regular-source assumption rejected the
+retained `third_party/musashi/example/m68k.h` symlink. That directory has eight
+tracked relative links to retained in-repository Musashi sources.
+
+The repair preserves literal Git symlink blobs and modes in the source
+inventory and copied checkout, verifies their targets remain inside the
+checkout, and retains link-edit/escape failure controls. It does not remove
+optional sources or admit links into the distributed SDK payload. All payload
+files remain regular and independently hashed. The corrected candidate needs
+its own complete local and hosted qualification; the first refusal is not
+relabeled as a successful run.
+
 The initial path-based gate review selects 18 existing actual jobs across
 eight workflows, plus the four new desktop jobs. Recompute the final source
 diff before integration. Keep queued/cancelled/skipped jobs distinct from
