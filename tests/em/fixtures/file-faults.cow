@@ -1,0 +1,99 @@
+# EM file-runtime contract checked against independent C service doubles.
+include "cowgol.coh";
+include "file.coh";
+
+sub Begin(mode: uint32, length: uint32) is
+	@asm "loe ", length;
+	@asm "loe ", mode;
+	@asm "cal $file_fault_begin";
+	@asm "asp 8";
+end sub;
+
+sub Calls(phase: uint32): (ok: uint32) is
+	@asm "loe ", phase;
+	@asm "cal $file_fault_check";
+	@asm "asp 4";
+	@asm "lfr 4";
+	@asm "ste ", ok;
+end sub;
+
+sub Fail(code: uint32) is
+	@asm "loe ", code;
+	@asm "cal $_exit";
+end sub;
+
+sub Prepare(f: [FCB], mode: uint32, length: uint32) is
+	Begin(mode, length);
+	_fcb_init(f);
+	f.fd := 197;
+	f.pos := 19;
+	FCBPutChar(f, 0);
+	FCBPutChar(f, 127);
+	FCBPutChar(f, 128);
+	FCBPutChar(f, 255);
+	if length == 0 then
+		# A seek to the start of the pending buffer makes a zero-length write.
+		FCBSeek(f, 19);
+	end if;
+end sub;
+
+sub CheckFlush(mode: uint32, length: uint32, expected_error: uint8) is
+	var f: FCB;
+	Prepare(&f, mode, length);
+	FCBFlush(&f);
+	if FCBError(&f) != expected_error then Fail(11); end if;
+	if expected_error != 0 then
+		# Failure keeps all pending data and its original file position.
+		if (f.pos != 19) or (f.index != 4) then Fail(12); end if;
+		if (f.flags & FCB_FLAG_WRITE) == 0 then Fail(13); end if;
+		if (f.buffer[0] != 0) or (f.buffer[1] != 127) or
+			(f.buffer[2] != 128) or (f.buffer[3] != 255) then Fail(14); end if;
+	else
+		if f.pos != 19 + length then Fail(15); end if;
+		if (f.index != 0) or (f.flags != 0) then Fail(16); end if;
+	end if;
+	if Calls(1) != 1 then Fail(17); end if;
+end sub;
+
+sub CheckClose(mode: uint32, length: uint32, expected_error: uint8) is
+	var f: FCB;
+	Prepare(&f, mode, length);
+	var e := FCBClose(&f);
+	if e != expected_error then Fail(21); end if;
+	# Even a failed flush must close the descriptor exactly once.
+	if Calls(2) != 1 then Fail(22); end if;
+end sub;
+
+CheckFlush(0, 4, 0);
+CheckFlush(1, 4, 1);
+CheckFlush(2, 4, 1);
+CheckFlush(3, 4, 1);
+CheckFlush(4, 4, 1);
+CheckFlush(5, 4, 0);
+CheckFlush(6, 4, 1);
+CheckFlush(0, 0, 0);
+
+CheckClose(0, 4, 0);
+CheckClose(1, 4, 1);
+CheckClose(2, 4, 1);
+CheckClose(3, 4, 1);
+CheckClose(4, 4, 1);
+CheckClose(5, 4, 1);
+CheckClose(6, 4, 1);
+CheckClose(0, 0, 0);
+
+# Preserve the existing read-error close contract. With no pending write,
+# shared FCBFlush clears read state; a successful close still returns zero.
+var f: FCB;
+Begin(0, 4);
+_fcb_init(&f);
+f.fd := 197;
+f.pos := 19;
+f.index := 2;
+f.flags := FCB_FLAG_READ | FCB_FLAG_ERROR;
+if FCBClose(&f) != 0 then Fail(31); end if;
+if (f.pos != 21) or (f.index != 0) or (f.flags != 0) then Fail(32); end if;
+if Calls(3) != 1 then Fail(33); end if;
+
+# Reinitializing the FCB for a new file operation recovers after failure.
+CheckClose(0, 4, 0);
