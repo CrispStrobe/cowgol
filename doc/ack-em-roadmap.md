@@ -13,11 +13,15 @@ outputs and explicit Cowgol/C wrappers from PRs
 [#61](https://github.com/CrispStrobe/cowgol/pull/61) and
 [#62](https://github.com/CrispStrobe/cowgol/pull/62). The [EM22 guide](ack-em22-backend.md)
 describes the interpreter/8080 CP/M route from #66 and file-error repair #69,
-now integrated at `22204bb6` on both `main` and default `master`. The current
-continuation combines Cgen close repair #68, pc86 proposal #70 and their saved
-evidence, repairs pc86 observation/image-boundary defects, and adds a native
-Linux ARM64 gate. Its combined source needs its own hosted acceptance; #68's
-completed 41-job gate remains evidence for its original `19f1bbff` tree.
+integrated through `22204bb6`. Cgen close repair #68, pc86 proposal #70,
+pc86 observation/image-boundary repairs and the native Linux ARM64 gate are
+subsequently integrated through #71 at `ed7ba7e5`, after all 42 applicable
+jobs passed. Evidence #72 integrated at `009f1426` after its four-job gate;
+main and default master are aligned at that baseline. Historical #68's
+41-job gate remains evidence for its original `19f1bbff` tree. The next
+[desktop SDK increment](desktop-sdk.md) packages rebuilt native stages and
+adds extracted/relocated consumers and explicit Apple host cohorts. Its new
+source/package results require their own gates.
 Complete browser delivery, released desktop packages, wider models and
 native64 adoption remain open.
 
@@ -147,7 +151,7 @@ The [host matrix](native-host-build.md#desktop-host-and-application-matrix)
 is the local contract, with compiler host, native output, interpreter and
 Wasm use recorded independently.
 
-- [ ] Resolve the [recorded Cgen buffered-close defect](https://github.com/CrispStrobe/cowgol/blob/169fe5328659a5f627c7f3fd1dda4ef1322a3adf/reports/cgen-file-runtime-20261203/README.md)
+- [x] Resolve the [recorded Cgen buffered-close defect](https://github.com/CrispStrobe/cowgol/blob/169fe5328659a5f627c7f3fd1dda4ef1322a3adf/reports/cgen-file-runtime-20261203/README.md)
       in `rt/cgen/file.coh`: propagate failed writes while still closing the
       descriptor and preserving real close errors. Regenerate all four checked-in
       bootstraps, verify the maintained fixed point, and retain independent
@@ -158,16 +162,17 @@ Wasm use recorded independently.
       Implementation `c0f6bffd` now repairs the owning Cgen runtime and all four
       generated bootstraps. The [continuation record](../reports/cgen-close-repair-20261203/README.md)
       binds passing local service/real-file/stage controls and the original
-      eight failing assertions to their sources. Complete the candidate's
-      hosted native, original-source and portable-consumer gates before
-      integration. #68 now has all 41 original hosted jobs passed; preserve
-      its completed audit and qualify the current combined source separately.
+      eight failing assertions to their sources. #68 passed all 41 original
+      hosted jobs; the combined source subsequently passed #71's 42-job gate
+      and integrated at `ed7ba7e5`. Preserve both original producer identities.
       The remaining desktop delivery items are unchanged.
 - [ ] Keep Linux x86-64 passing; add actual Linux AArch64 and macOS ARM64
       build/run/package cohorts, retaining the existing Intel macOS cohort.
       The current continuation adds `linux-native-arm64` with strict actual
       host/provider checks and architecture-specific receipts. Its real ARM64
-      execution remains a gate, and SDK extraction/relocation is still separate.
+      execution passed on the actual native runner; SDK extraction/relocation
+      is separately implemented in the desktop SDK workflow and needs its
+      own receipt. Apple Silicon has a dedicated native Apple Clang cohort.
       On macOS qualify the selected native C compiler/SDK, runtime and Mach-O
       output; a passing Intel job does not qualify Apple Silicon.
 - [ ] Add Windows x64 as an explicit native host/provider route. Check the
