@@ -101,7 +101,9 @@ def live_checks(args, work, report):
         source = directory / (name + ".test.cow")
         # Some .good files use CRLF; the other testers compare text lines too.
         expected = (directory / (name + ".good")).read_bytes().replace(b"\r\n", b"\n")
-        module = work / (name + ".e")
+        module = work / (name + "-cowgol.e")
+        # A sibling C module is linked in by ACK (mixed-language programs).
+        extra = [path for path in [directory / (name + ".c")] if path.exists()]
         entry = {"name": name, "results": {}}
         report["live"].append(entry)
         try:
@@ -116,7 +118,7 @@ def live_checks(args, work, report):
                 key = target + ("-O" if optimize else "")
                 image = work / ("%s.%s" % (name, key))
                 try:
-                    build_em.ack_build(args.ack, module, image, target, optimize)
+                    build_em.ack_build(args.ack, module, image, target, optimize, extra)
                     result = subprocess.run([str(x) for x in runner + [image]], cwd=work,
                                             capture_output=True, timeout=60, stdin=subprocess.DEVNULL)
                     ok = result.returncode == 0 and result.stdout == expected

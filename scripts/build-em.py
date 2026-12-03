@@ -66,16 +66,25 @@ def compile_em(source, output, bindir, includes=(), work=None):
     return output
 
 
-def ack_build(ack, module, output, target="em44", optimize=False):
-    """Build readable EM through ACK's external-EM ingress with the C runtime."""
+def ack_build(ack, module, output, target="em44", optimize=False, extra=()):
+    """Build readable EM through ACK's external-EM ingress with the C runtime.
+
+    ``extra`` names further ACK inputs (for example ANSI C modules) linked into
+    the same program; calls between them need explicit C-convention wrappers.
+    """
     if target not in TARGETS:
         raise BuildError("target %r is not qualified (%s)" % (target, ", ".join(TARGETS)))
     ack = Path(ack).resolve()
+    stems = [Path(x).stem for x in [module, *extra]]
+    if len(set(stems)) != len(stems):
+        # ACK names intermediates by basename; equal stems overwrite each other.
+        raise BuildError("ACK inputs need distinct basenames: %s" % ", ".join(map(str, [module, *extra])))
     env = dict(os.environ)
     env.setdefault("ACKDIR", str(ack.parents[1]))
     # ACK writes intermediate files to its working directory.
     output = Path(output).resolve()
-    run([ack, "-m" + target, "-.c"] + (["-O"] if optimize else []) + [Path(module).resolve(), "-o", output],
+    run([ack, "-m" + target, "-.c"] + (["-O"] if optimize else []) + [Path(module).resolve()]
+        + [Path(x).resolve() for x in extra] + ["-o", output],
         cwd=output.parent, env=env)
     if target == "em44":
         data = Path(output).read_bytes()
@@ -96,6 +105,8 @@ def main(argv=None):
     parser.add_argument("--target", choices=TARGETS, default="em44")
     parser.add_argument("-O", dest="optimize", action="store_true")
     parser.add_argument("-I", dest="includes", action="append", default=[])
+    parser.add_argument("--link", type=Path, action="append", default=[],
+                        help="extra ACK input linked into the program, e.g. an ANSI C module")
     parser.add_argument("--emit-em", type=Path, help="also keep the readable EM module here")
     parser.add_argument("-o", dest="output", type=Path, required=True)
     parser.add_argument("source", type=Path)
@@ -109,7 +120,7 @@ def main(argv=None):
             compile_em(args.source, module, args.bindir, args.includes)
             if args.emit_em:
                 shutil.copyfile(module, args.emit_em)
-            ack_build(args.ack, module, args.output, args.target, args.optimize)
+            ack_build(args.ack, module, args.output, args.target, args.optimize, args.link)
     except BuildError as error:
         print("build-em: %s" % error, file=sys.stderr)
         return 1
