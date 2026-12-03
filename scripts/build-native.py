@@ -37,7 +37,8 @@ VARIABLES = {"OBJ", "CC", "CXX", "AR", "HOSTCC", "HOSTCXX", "HOSTAR", "CFLAGS",
              "NINJA", "NINJAFLAGS", "LUA", "PYTHON", "NASM", "PKG_CONFIG", "HOST_PKG_CONFIG",
              "AB_SANDBOX", "V", "VERBOSE", "COWGOL_INCLUDE_ZMAC_REFERENCE",
              "COWGOL_NEWGEN_LEXER", "COWGOL_NG_PREPROCESSOR",
-             "COWGOL_LX386_PROVIDER", "COWGOL_LX386_CLANG", "COWGOL_LX386_LLD"}
+             "COWGOL_LX386_PROVIDER", "COWGOL_LX386_CLANG", "COWGOL_LX386_LLD",
+             "COWGOL_LXTHUMB2_PROVIDER", "COWGOL_LXTHUMB2_CLANG", "COWGOL_LXTHUMB2_LLD"}
 
 
 def default_providers(python=None):
@@ -244,23 +245,27 @@ def build(args):
                 raise ValueError("DOS image production requires the selected NASM executable")
             description["nasm"] = nasm
             description["buildToolInputs"].extend(command_file_inputs("nasm", shlex.join([nasm])))
-        if "scripts/link-lx386.py" in selected_commands:
+        for target, label, prefix in (("lx386", "Linux i386", "COWGOL_LX386"),
+                                      ("lxthumb2", "Linux ARM", "COWGOL_LXTHUMB2")):
+            driver = f"scripts/link-{target}.py"
+            if driver not in selected_commands:
+                continue
             # AB executes image commands from per-rule sandbox directories.
             # Resolve the selected invoked filenames while still in ROOT,
             # including relative paths/PATH entries, without resolving away
             # symlink basenames that select LLVM's driver mode.
-            for selector, fallback in (("COWGOL_LX386_CLANG", "clang"),
-                                       ("COWGOL_LX386_LLD", "ld.lld")):
+            for selector, fallback in ((prefix + "_CLANG", "clang"),
+                                       (prefix + "_LLD", "ld.lld")):
                 selected = environment.get(selector, fallback)
                 found = shutil.which(selected, path=environment.get("PATH"))
                 if found is None:
-                    raise ValueError(f"Linux i386 requires the selected LLVM provider: {selected!r}")
+                    raise ValueError(f"{label} requires the selected LLVM provider: {selected!r}")
                 environment[selector] = os.path.abspath(found)
-            result = subprocess.run([*python, str(ROOT / "scripts/link-lx386.py"), "--describe"],
+            result = subprocess.run([*python, str(ROOT / driver), "--describe"],
                                     env=environment, capture_output=True, text=True, check=True)
-            description["lx386"] = json.loads(result.stdout)
-            for role, selector, fallback in (("lx386-clang", "COWGOL_LX386_CLANG", "clang"),
-                                             ("lx386-lld", "COWGOL_LX386_LLD", "ld.lld")):
+            description[target] = json.loads(result.stdout)
+            for role, selector, fallback in ((target + "-clang", prefix + "_CLANG", "clang"),
+                                             (target + "-lld", prefix + "_LLD", "ld.lld")):
                 selected = environment.get(selector, fallback)
                 description["buildToolInputs"].extend(command_file_inputs(role, shlex.join([selected])))
         for name in ("build.ninja", "build.targets", "compile_commands.json"):

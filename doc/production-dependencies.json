@@ -640,9 +640,10 @@
         "scripts/build-native.py",
         "rt/cgen-host/COPYING.compiler-rt",
         "https://llvm.org/LICENSE.txt",
-        "scripts/link-lx386.py"
+        "scripts/link-lx386.py",
+        "scripts/link-lxthumb2.py"
       ],
-      "notes": "Normal C compiler/linker/archive providers and native Linux i386 final assembly/linking. The i386 output links only the Cowgol syscall runtime, without a C library. The LLVM project licence does not clear glibc, libstdc++ or libgcc dynamically linked into a particular installed LLVM executable; record those separately.",
+      "notes": "Normal C compiler/linker/archive providers and native Linux i386 and ARM/Thumb-2 final assembly/linking. These outputs link only the Cowgol syscall runtime, without a C library. The LLVM project licence does not clear glibc, libstdc++ or libgcc dynamically linked into a particular installed LLVM executable; record those separately.",
       "pin": null
     },
     "musl-host": {
@@ -1102,11 +1103,13 @@
         "declaration": {
           "runtime": "rt/lxthumb2",
           "assembler": {
-            "name": "GNU ARM assembler/linker",
-            "sources": [],
+            "name": "LLVM ARM assembler/linker",
+            "sources": [
+              "scripts/link-lxthumb2.py"
+            ],
             "commands": [
-              "arm-linux-gnueabihf-as",
-              "arm-linux-gnueabihf-ld"
+              "clang",
+              "ld.lld"
             ],
             "commandVariables": {}
           },
@@ -1121,13 +1124,14 @@
         },
         "productionComponents": [
           "cowgol",
-          "gnu-binutils"
+          "llvm-host"
         ],
         "referenceComponents": [
+          "gnu-binutils",
           "qemu"
         ],
         "normalAggregate": false,
-        "selection": "explicit target/check/full legacy route; excluded from normal aggregate"
+        "selection": "explicit target/check/full route; defaults to checked LLVM assembly/linking, with GNU selected only by COWGOL_LXTHUMB2_PROVIDER=gnu; excluded from normal aggregate"
       },
       "msdos": {
         "declaration": {
@@ -2444,6 +2448,40 @@
         "qemu"
       ],
       "scope": "Native Linux i386 final assembly/link provider. GNU is explicit through COWGOL_LX386_PROVIDER=gnu; full browser packaging and installed LLVM runtime closure remain open."
+    },
+    "lxthumb2": {
+      "default": "llvm",
+      "providers": {
+        "llvm": {
+          "name": "LLVM ARM assembler/linker",
+          "sources": [
+            "scripts/link-lxthumb2.py"
+          ],
+          "commands": [
+            "clang",
+            "ld.lld"
+          ],
+          "commandVariables": {}
+        },
+        "gnu": {
+          "name": "GNU ARM assembler/linker",
+          "sources": [],
+          "commands": [
+            "arm-linux-gnueabihf-as",
+            "arm-linux-gnueabihf-ld"
+          ],
+          "commandVariables": {}
+        }
+      },
+      "productionComponents": [
+        "cowgol",
+        "llvm-host"
+      ],
+      "referenceComponents": [
+        "gnu-binutils",
+        "qemu"
+      ],
+      "scope": "Native Linux ARM/Thumb-2 final assembly/link provider. GNU is explicit through COWGOL_LXTHUMB2_PROVIDER=gnu; full browser packaging and installed LLVM runtime closure remain open."
     }
   }
 }

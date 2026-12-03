@@ -1,0 +1,98 @@
+name: Linux ARM/Thumb-2 LLVM provider
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - '.github/workflows/lxthumb2-llvm.yml'
+      - 'build.py'
+      - 'config.py'
+      - 'native_targets.py'
+      - 'bootstrap/**'
+      - 'build/**'
+      - 'src/**'
+      - 'rt/**'
+      - 'include/**'
+      - 'tools/newgen/**'
+      - 'third_party/lemon/**'
+      - 'examples/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'doc/production-dependencies.json'
+  pull_request:
+    paths:
+      - '.github/workflows/lxthumb2-llvm.yml'
+      - 'build.py'
+      - 'config.py'
+      - 'native_targets.py'
+      - 'bootstrap/**'
+      - 'build/**'
+      - 'src/**'
+      - 'rt/**'
+      - 'include/**'
+      - 'tools/newgen/**'
+      - 'third_party/lemon/**'
+      - 'examples/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'doc/production-dependencies.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux-arm:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: ./.github/actions/build-metadata
+      - name: Install LLVM production tools and explicit execution/comparison references
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang lld llvm libclang-rt-dev musl-dev ninja-build lua5.4 nasm qemu-user binutils-arm-linux-gnueabihf
+      - name: Check static image validation and publication
+        env:
+          COWGOL_REQUIRE_LXTHUMB2: '1'
+        run: |
+          python3 scripts/link-lxthumb2.py --describe
+          python3 tests/test_lxthumb2_image.py -v
+          python3 scripts/verify-production-dependencies.py
+          python3 tests/test_production_dependencies.py -v
+      - name: Qualify compiler fixtures, provider replacement and source isolation
+        env:
+          COWGOL_REQUIRE_LXTHUMB2_REFERENCE: '1'
+        run: python3 tests/test_lxthumb2_build.py -v
+      - name: Check the maintained Linux ARM console-input consumers
+        env:
+          COWGOL_REQUIRE_NATIVE_TESTS: '1'
+        run: |
+          python3 scripts/build-native.py -j2 target/lxthumb2
+          python3 -m unittest discover -s tests -p test_console_input.py -k lxthumb2 -v
+      - name: Preserve source-bound image and execution evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lxthumb2-llvm-linux-evidence
+          path: |
+            .obj/lxthumb2-build-test/receipt.json
+            .obj/lxthumb2-build-test/*/source-inputs.json
+            .obj/lxthumb2-build-test/*/*.stdout
+            .obj/lxthumb2-build-test/*/*.stderr
+            .obj/lxthumb2-build-test/*/*.jsonl
+            .obj/lxthumb2-build-test/*/reference/
+            .obj/lxthumb2-build-test/*/source/.obj/host-toolchain.json
+            .obj/lxthumb2-build-test/*/source/.obj/tests/**/*.elf
+            .obj/lxthumb2-build-test/*/source/.obj/tests/**/*.s
+            .obj/lxthumb2-build-test/*/source/.obj/tests/**/*.bad
+            .obj/lxthumb2-build-test/*/source/bin/targets/lxthumb2/
+          include-hidden-files: true
+          if-no-files-found: error

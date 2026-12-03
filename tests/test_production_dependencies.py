@@ -83,6 +83,19 @@ class ProductionDependencyCoverageTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Linux i386 default/reference component mapping"):
             VERIFY.validate(ROOT, inventory)
 
+    def test_linux_arm_default_provider_and_components_are_bound(self):
+        for field, value in (("default", "gnu"), ("productionComponents", ["cowgol", "gnu-binutils"]),
+                             ("referenceComponents", ["qemu"])):
+            with self.subTest(field=field):
+                inventory = self.changed()
+                inventory["nativeProviderSelections"]["lxthumb2"][field] = value
+                with self.assertRaisesRegex(ValueError, "Linux ARM"):
+                    VERIFY.validate(ROOT, inventory)
+        inventory = self.changed()
+        inventory["coverage"]["nativeTargets"]["lxthumb2"]["productionComponents"].append("gnu-binutils")
+        with self.assertRaisesRegex(ValueError, "Linux ARM default/reference component mapping"):
+            VERIFY.validate(ROOT, inventory)
+
     def test_stale_driver_or_profile_is_rejected(self):
         inventory = self.changed()
         inventory["coverage"]["buildTargets"]["cpmz80"]["selector"]["profile"] = "unreviewed-provider"

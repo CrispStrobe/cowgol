@@ -23,6 +23,7 @@ env:
   HOSTCXX: c++
   MAKE: make
   COWGOL_LX386_PROVIDER: gnu
+  COWGOL_LXTHUMB2_PROVIDER: gnu
 
 jobs:
   build-linux:
