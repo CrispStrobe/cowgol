@@ -1,12 +1,15 @@
 name: ACK EM backends
 
-# One job, only for changes to the EM route. The ACK toolchain is an explicit
-# external dependency, built at a pinned revision and cached by that revision.
+# Include the bootstrap and Cgen host runtime used to build the EM stages.
+# The ACK toolchain is an explicit external dependency, built at a pinned
+# revision and cached by that revision.
 on:
   push:
     branches: [main, master]
     paths:
       - '.github/workflows/ack-em.yml'
+      - 'bootstrap/**'
+      - 'rt/cgen/**'
       - 'src/cowfe/archem.coh'
       - 'src/cowbe/archem.cow.ng'
       - 'src/cowlink/archem.coh'
@@ -29,6 +32,8 @@ on:
   pull_request:
     paths:
       - '.github/workflows/ack-em.yml'
+      - 'bootstrap/**'
+      - 'rt/cgen/**'
       - 'src/cowfe/archem.coh'
       - 'src/cowbe/archem.cow.ng'
       - 'src/cowlink/archem.coh'
