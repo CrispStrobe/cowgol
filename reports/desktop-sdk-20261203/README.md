@@ -63,6 +63,21 @@ separate synthetic image retains the valid system library and entry point,
 adds a foreign lazy dependency, and verifies refusal. This is a rejection
 control, not evidence of execution on a Mac.
 
+### First extracted-suite reference failure
+
+The [third local receipt](initial-reference-newline-failure.json) binds the
+first complete package builds to `c54e7b9ebb2ac3ea5a957bbcf5b0e756c5881ffe`.
+All four bootstrap fixed points matched; both 737,255-byte archives have
+SHA-256 `95145d4cdf5b1b94370f677ba85ea9b0998b5e67bda089bca13f36e940586185`.
+After extraction and producer hiding, Hello and 33 suite fixtures passed.
+`nested-calls` then returned zero, empty stderr and `result=10: yes` with
+LF; its retained `.good` is the only suite reference using CRLF. The owning
+native suite compares with `diff -u -w`, and the EM harness already converts
+reference CRLF to LF. The two new native harnesses now apply only that
+reference conversion, record raw and expected hashes, and retain exact
+actual stdout, zero status and empty stderr checks. The original failed
+receipt remains a partial run; controls and relocation were not reached.
+
 The initial path-based gate review selects 18 existing actual jobs across
 eight workflows, plus the four new desktop jobs. Recompute the final source
 diff before integration. Keep queued/cancelled/skipped jobs distinct from

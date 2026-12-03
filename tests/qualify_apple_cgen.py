@@ -64,7 +64,9 @@ def qualify(args):
     record = {"schemaVersion": 1, "scope": "native Apple Cgen original-source build and execution",
               "sourceCommit": source["commit"], "sourceDirty": False, "sourceInputs": inputs,
               "provider": provider, "commands": [], "fixedPoints": [], "compilerImages": [],
-              "fixtures": [], "passed": False}
+              "fixtures": [], "passed": False,
+              "fixtureOutputPolicy": {"stdout": "exact", "referenceNewlines": "CRLF to LF",
+                                      "exitStatus": 0, "stderr": "empty"}}
     environment = dict(os.environ)
     for key in ("MAKE", "CXX", "HOSTCXX", "COWGOL_BUILD_PROFILE", "COWGOL_BUILD_TARGETS", "COWGOL_CHECK_TARGETS"):
         environment.pop(key, None)
@@ -122,9 +124,13 @@ def qualify(args):
             run(name + "-cc", [*provider["compiler"], "-std=gnu99", "-O2", "-fno-strict-aliasing", "-fwrapv",
                                "-I", ROOT / "rt/cgen", cfile, "-o", binary])
             image = APPLE["inspect_macho"](binary, args.architecture)
-            expected = (ROOT / "tests" / (name + ".good")).read_bytes()
+            reference = (ROOT / "tests" / (name + ".good")).read_bytes()
+            # The owning tests compare text; one retained .good uses CRLF.
+            # Normalize only the reference, preserving exact native output.
+            expected = reference.replace(b"\r\n", b"\n")
             run(name + "-execute", [binary], cwd=case, timeout=10, expected=expected)
-            record["fixtures"].append({"name": name, "expectedSha256": hashlib.sha256(expected).hexdigest(),
+            record["fixtures"].append({"name": name, "referenceSha256": hashlib.sha256(reference).hexdigest(),
+                                        "expectedSha256": hashlib.sha256(expected).hexdigest(),
                                         "generatedCSha256": APPLE["digest"](cfile), "image": image, "passed": True})
         current = METADATA["snapshot"](ROOT)
         if current["commit"] != source["commit"] or current["dirty"] or source_inputs(current) != inputs:

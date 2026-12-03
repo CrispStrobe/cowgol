@@ -150,6 +150,8 @@ def qualify(args):
     record = {"schemaVersion": 1, "scope": "extracted and relocated native Cgen SDK",
               "sourceCommit": source["commit"], "host": observed, "commands": [],
               "fixtures": [], "controls": [], "passed": False,
+              "fixtureOutputPolicy": {"stdout": "exact", "referenceNewlines": "CRLF to LF",
+                                      "exitStatus": 0, "stderr": "empty"},
               "limits": ["No release publication", "External C provider and OS SDK remain prerequisites",
                          "No complete SDK or installed-tool licence closure"]}
 
@@ -249,8 +251,12 @@ def qualify(args):
 
         hello = compile_run("hello-extracted", sdk / "examples/helloworld.cow", b"Hello, world!\n")
         for name in names:
+            reference = (inputs / "tests" / (name + ".good")).read_bytes()
+            # Match the owning suite's text-reference convention without
+            # ignoring any byte of the actual native program output.
             compile_run("suite-" + name, inputs / "tests" / (name + ".test.cow"),
-                        (inputs / "tests" / (name + ".good")).read_bytes(), includes=[inputs])
+                        reference.replace(b"\r\n", b"\n"), includes=[inputs])
+            record["fixtures"][-1]["referenceSha256"] = hashlib.sha256(reference).hexdigest()
         cfile = output / "standalone.c"
         empty_path = work / "empty tools"
         empty_path.mkdir()
@@ -334,7 +340,7 @@ def qualify(args):
         run("verify-relocated", [sys.executable, sdk / "bin/cowgol", "--verify"])
         compile_run("hello-relocated-recovery", sdk / "examples/helloworld.cow", b"Hello, world!\n")
         compile_run("arithmetic-relocated", inputs / "tests/divrem-32bit-s.test.cow",
-                    (inputs / "tests/divrem-32bit-s.good").read_bytes(), includes=[inputs])
+                    (inputs / "tests/divrem-32bit-s.good").read_bytes().replace(b"\r\n", b"\n"), includes=[inputs])
         compile_run("argv-relocated", inputs / "examples/argv.cow", "00: 'two words'\n01: 'Grüße'\nDone.\n".encode(), arguments=["two words", "Grüße"])
         recovery = compile_run("files-relocated", inputs / "tests/em/fixtures/file-recovery.cow", b"file write recovered\n")
         if (recovery.parent / "result.bin").read_bytes() != bytes([0, 127, 128, 255]):
