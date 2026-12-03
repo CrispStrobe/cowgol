@@ -1,0 +1,116 @@
+{
+  "id": 144609764959,
+  "run_id": 47205873031,
+  "workflow_name": "Native desktop Cgen SDKs",
+  "head_branch": "work/desktop-sdk-20261203",
+  "run_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47205873031",
+  "run_attempt": 1,
+  "node_id": "CR_kwDOV--dLc8AAAAhq2nmXw",
+  "head_sha": "71aa269a619744eb1392bc564a9854133b87d4e6",
+  "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/jobs/144609764959",
+  "html_url": "https://github.com/CrispStrobe/cowgol/actions/runs/47205873031/job/144609764959",
+  "status": "completed",
+  "conclusion": "success",
+  "created_at": "2026-12-03T21:22:10Z",
+  "started_at": "2026-12-03T21:41:35Z",
+  "completed_at": "2026-12-03T21:42:39Z",
+  "name": "desktop-sdk-linux-aarch64",
+  "steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1,
+      "started_at": "2026-12-03T21:41:36Z",
+      "completed_at": "2026-12-03T21:41:36Z"
+    },
+    {
+      "name": "Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2,
+      "started_at": "2026-12-03T21:41:36Z",
+      "completed_at": "2026-12-03T21:41:41Z"
+    },
+    {
+      "name": "Run actions/setup-python@v5",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3,
+      "started_at": "2026-12-03T21:41:41Z",
+      "completed_at": "2026-12-03T21:41:41Z"
+    },
+    {
+      "name": "Run ./.github/actions/build-metadata",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4,
+      "started_at": "2026-12-03T21:41:41Z",
+      "completed_at": "2026-12-03T21:41:44Z"
+    },
+    {
+      "name": "Install the declared native provider and owned build prerequisites",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5,
+      "started_at": "2026-12-03T21:41:44Z",
+      "completed_at": "2026-12-03T21:41:55Z"
+    },
+    {
+      "name": "Check package publication and consumer refusal boundaries",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6,
+      "started_at": "2026-12-03T21:41:55Z",
+      "completed_at": "2026-12-03T21:41:57Z"
+    },
+    {
+      "name": "Build, extract, relocate and execute the SDK without its producer",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7,
+      "started_at": "2026-12-03T21:41:57Z",
+      "completed_at": "2026-12-03T21:42:37Z"
+    },
+    {
+      "name": "Preserve the SDK and source-bound consumer evidence",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 8,
+      "started_at": "2026-12-03T21:42:37Z",
+      "completed_at": "2026-12-03T21:42:38Z"
+    },
+    {
+      "name": "Post Run actions/setup-python@v5",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 15,
+      "started_at": "2026-12-03T21:42:38Z",
+      "completed_at": "2026-12-03T21:42:38Z"
+    },
+    {
+      "name": "Post Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 16,
+      "started_at": "2026-12-03T21:42:38Z",
+      "completed_at": "2026-12-03T21:42:38Z"
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 17,
+      "started_at": "2026-12-03T21:42:38Z",
+      "completed_at": "2026-12-03T21:42:38Z"
+    }
+  ],
+  "check_run_url": "https://api.github.com/repos/CrispStrobe/cowgol/check-runs/144609764959",
+  "labels": [
+    "ubuntu-24.04-arm"
+  ],
+  "runner_id": 1000547177,
+  "runner_name": "GitHub Actions 1000547177",
+  "runner_group_id": 0,
+  "runner_group_name": "GitHub Actions"
+}
