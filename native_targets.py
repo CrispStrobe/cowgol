@@ -24,6 +24,13 @@ LX386_PROVIDERS = {
     "gnu": inputs("GNU i386 assembler/linker",
                   commands=("i686-linux-gnu-as", "i686-linux-gnu-ld")),
 }
+DEFAULT_LXTHUMB2_PROVIDER = "llvm"
+LXTHUMB2_PROVIDERS = {
+    "llvm": inputs("LLVM ARM assembler/linker", ("scripts/link-lxthumb2.py",),
+                   ("clang", "ld.lld")),
+    "gnu": inputs("GNU ARM assembler/linker",
+                  commands=("arm-linux-gnueabihf-as", "arm-linux-gnueabihf-ld")),
+}
 
 
 def target(runtime, assembler, executor=None):
@@ -40,8 +47,7 @@ NATIVE_TARGETS = {
     "bk10dx": target("rt/bk10dx", inputs("cowasm-pdp11", ("src/cowasm",))),
     "fuzix6303": target("rt/fuzix6303", inputs("cowasm-6303", ("src/cowasm",)),
                          inputs("fuzix6303emu", ("tools/fuzix6303emu", "third_party/rc2014emu"))),
-    "lxthumb2": target("rt/lxthumb2", inputs("GNU ARM assembler/linker",
-                          commands=("arm-linux-gnueabihf-as", "arm-linux-gnueabihf-ld")),
+    "lxthumb2": target("rt/lxthumb2", LXTHUMB2_PROVIDERS[DEFAULT_LXTHUMB2_PROVIDER],
                         inputs("qemu-arm", commands=("qemu-arm",))),
     "lx386": target("rt/lx386", LX386_PROVIDERS[DEFAULT_LX386_PROVIDER],
                      inputs("qemu-i386", commands=("qemu-i386",))),

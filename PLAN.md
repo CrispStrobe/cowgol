@@ -1,5 +1,23 @@
 # Cowgol development plan
 
+## Native Linux ARM/Thumb-2 LLVM continuation — 3 December 2026
+
+The [starting reconciliation](reports/lxthumb2-llvm-20261203/remote-start.json)
+accounts for all 133 remote heads. PR #55 is integrated at `6c50cbb7` on
+main/master. Evidence-only PR #56 remains separate until its three current
+routine checks finish. Earlier experimental branches and checkpoints remain
+preserved; none supplies an unintegrated ARM provider implementation.
+
+The next bounded L05-TH prerequisite is a checked LLVM assembler/linker
+provider for the existing native `lxthumb2` target, with an explicit GNU
+reference selection. Preserve the A32 entry and Thumb-2 Linux syscall runtime,
+the 46 unchanged native fixture expectations, and the normal eight-target
+aggregate. Implementation and qualification proceed on
+`work/lxthumb2-llvm-20261203`; the
+[continuation report](reports/lxthumb2-llvm-20261203/README.md) records actual
+source identities, results and remaining gates. Full browser packaging,
+installed host-tool runtime closure and D03 attribution remain open.
+
 ## Native Linux i386 LLVM continuation — 3 December 2026
 
 The [starting reconciliation](reports/lx386-llvm-20261203/remote-start.json)

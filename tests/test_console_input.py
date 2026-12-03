@@ -4,8 +4,9 @@
 Run after building the native frontend/backend/linker binaries and runtime COO
 files, for example with the repository's normal native build. Missing native
 tools or external cross assemblers/emulators are reported as explicit skips.
-The i386 binary uses the checked LLVM assembler/linker driver by default and
-can run directly on an x86 Linux host. Set COWGOL_LX386_PROVIDER=gnu for the
+The i386 and ARM binaries use checked LLVM assembler/linker drivers by default.
+The i386 binary can run directly on an x86 Linux host. Set
+COWGOL_LX386_PROVIDER=gnu or COWGOL_LXTHUMB2_PROVIDER=gnu for the respective
 explicit GNU assembler/linker comparison route.
 
     python3 tests/test_console_input.py -v
@@ -129,19 +130,20 @@ class ConsoleInputTests(unittest.TestCase):
 
     def executable(self, target, asm):
         binary = asm.with_suffix(".bin")
-        if target == "lx386":
-            provider = os.environ.get("COWGOL_LX386_PROVIDER", "llvm")
+        if target in ("lx386", "lxthumb2"):
+            prefix = "COWGOL_" + target.upper()
+            provider = os.environ.get(prefix + "_PROVIDER", "llvm")
             self.assertIn(provider, ("llvm", "gnu"),
-                          "COWGOL_LX386_PROVIDER must be llvm or gnu")
+                          prefix + "_PROVIDER must be llvm or gnu")
             if provider == "llvm":
-                driver = ROOT / "scripts/link-lx386.py"
+                driver = ROOT / f"scripts/link-{target}.py"
                 if not driver.is_file():
-                    self.missing_prerequisite("checked i386 LLVM image driver not available")
-                for variable, default in (("COWGOL_LX386_CLANG", "clang"),
-                                          ("COWGOL_LX386_LLD", "ld.lld")):
+                    self.missing_prerequisite(f"checked {target} LLVM image driver not available")
+                for variable, default in ((prefix + "_CLANG", "clang"),
+                                          (prefix + "_LLD", "ld.lld")):
                     selected = os.environ.get(variable, default)
                     if not shutil.which(selected):
-                        self.missing_prerequisite(f"i386 LLVM provider {variable} not available: {selected!r}")
+                        self.missing_prerequisite(f"{target} LLVM provider {variable} not available: {selected!r}")
                 self.command([sys.executable, driver, asm, "-o", binary])
                 self.assertGreater(binary.stat().st_size, 0)
                 return binary

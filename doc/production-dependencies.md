@@ -43,7 +43,8 @@ result. It does not turn a prior build into evidence for a later source tree.
 | PDP-11 and Fuzix 6303 image production | Owned assemblers and Cowgol runtime | Preserve. Apout and the GPL 6303 emulator are execution references, not image-production inputs. |
 | Amiga CP/M image layout | Owned BSD layout and checked driver; external GNU MiNT assembler/linker | Historical unlicensed layout is already out of production. GNU target is excluded from the normal aggregate and remains explicit. |
 | Linux i386 | Clang integrated assembler and LLD, followed by checked static ELF32 publication | Explicit target/check/full route; no C library in generated executables. `COWGOL_LX386_PROVIDER=gnu` retains the GNU reference. The [provider contract](lx386-llvm.md) separates native qualification from browser packaging and installed LLVM runtime closure. |
-| Linux ARM/m68k/PPC and Atari/MiNT paths | External GNU assembler/linker | These routes are explicit through target/check/full requests, excluded from the normal aggregate. Permissive replacements are not claimed. |
+| Linux ARM/Thumb-2 | Clang integrated assembler and LLD, followed by checked static ARM EABI5 publication | Explicit target/check/full route, with the existing A32 entry and Thumb-2 syscall runtime. `COWGOL_LXTHUMB2_PROVIDER=gnu` retains the GNU reference. The [provider contract](lxthumb2-llvm.md) keeps native qualification, browser packaging and installed LLVM runtime closure separate. |
+| Linux m68k/PPC and Atari/MiNT paths | External GNU assembler/linker | These routes are explicit through target/check/full requests, excluded from the normal aggregate. Permissive replacements are not claimed. |
 | BBC Tube and Eater image production | External 64tass | This is an actual GPL-family assembler dependency, distinct from the permissive CPU reference. Keep an explicit legacy path until a replacement is qualified. |
 | AVR, RV32 and RP2040 | External GNU compiler/binutils; support runtime and startup | Tool and linked-runtime terms are separate. Runtime exceptions do not turn GCC into a permissive compiler. |
 | STC89C52RC | External SDCC suite and selected runtime | Separate the GPL compiler/assembler/linker from runtime linking exceptions; no replacement is claimed. |
@@ -258,7 +259,7 @@ Dulwich reader's version requirement and the pinned dependency file. It also
 verifies the retained licence-evidence digests. It rejects unmapped targets,
 missing components, stale declarations, SDK selection or package drift, and
 copyleft/reference providers inserted into a normal native component list.
-Its 23 methods include omitted native/artifact rows, an LGPL core hidden from
+Its 25 methods include omitted native/artifact rows, an LGPL core hidden from
 firmware, a legacy target falsely labelled normal, a prepared reference source
 inserted into production, changed real provider source defaults, lost musl or
 compiler-rt mappings, stale metadata pins and an installed runtime closure

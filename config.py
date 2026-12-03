@@ -1,7 +1,8 @@
 import os
 import shlex
 import shutil
-from native_targets import NATIVE_TARGETS, DEFAULT_LX386_PROVIDER, LX386_PROVIDERS
+from native_targets import (NATIVE_TARGETS, DEFAULT_LX386_PROVIDER, LX386_PROVIDERS,
+                            DEFAULT_LXTHUMB2_PROVIDER, LXTHUMB2_PROVIDERS)
 
 build_profile = os.environ.get("COWGOL_BUILD_PROFILE", "full")
 if build_profile not in ("core", "selected", "production", "cpm-package", "full"):
@@ -24,6 +25,9 @@ checked_targets = set(os.environ.get("COWGOL_CHECK_TARGETS", "").split()) if sel
 lx386_provider = os.environ.get("COWGOL_LX386_PROVIDER", DEFAULT_LX386_PROVIDER)
 if lx386_provider not in LX386_PROVIDERS:
     raise ValueError("COWGOL_LX386_PROVIDER must be llvm or gnu")
+lxthumb2_provider = os.environ.get("COWGOL_LXTHUMB2_PROVIDER", DEFAULT_LXTHUMB2_PROVIDER)
+if lxthumb2_provider not in LXTHUMB2_PROVIDERS:
+    raise ValueError("COWGOL_LXTHUMB2_PROVIDER must be llvm or gnu")
 
 
 def lx386_commands():
@@ -32,6 +36,13 @@ def lx386_commands():
         return (os.environ.get("COWGOL_LX386_CLANG", "clang"),
                 os.environ.get("COWGOL_LX386_LLD", "ld.lld"))
     return LX386_PROVIDERS["gnu"]["commands"]
+
+
+def lxthumb2_commands():
+    if lxthumb2_provider == "llvm":
+        return (os.environ.get("COWGOL_LXTHUMB2_CLANG", "clang"),
+                os.environ.get("COWGOL_LXTHUMB2_LLD", "ld.lld"))
+    return LXTHUMB2_PROVIDERS["gnu"]["commands"]
 
 
 def include_toolchain(name, available=True):
@@ -52,7 +63,8 @@ if selected_build:
         raise ValueError("checked targets must also be selected")
     for name in sorted(selected_targets):
         declaration = NATIVE_TARGETS[name]
-        groups = [LX386_PROVIDERS[lx386_provider] if name == "lx386" else declaration["assembler"]]
+        groups = [{"lx386": LX386_PROVIDERS[lx386_provider],
+                   "lxthumb2": LXTHUMB2_PROVIDERS[lxthumb2_provider]}.get(name, declaration["assembler"])]
         if name in checked_targets:
             if declaration["executor"] is None:
                 raise ValueError(f"check/{name} has no qualified reference executor; use target/{name} for build-only output")
@@ -71,6 +83,8 @@ if selected_build:
                         for command in group["commands"]]
             if name == "lx386" and group is LX386_PROVIDERS[lx386_provider]:
                 commands = list(lx386_commands())
+            if name == "lxthumb2" and group is LXTHUMB2_PROVIDERS[lxthumb2_provider]:
+                commands = list(lxthumb2_commands())
             for variable, default in group.get("commandVariables", {}).items():
                 words = shlex.split(os.environ.get(variable, default))
                 if not words:
@@ -91,7 +105,7 @@ has_gccataritos = enable_if("m68k-atari-mint-as")
 has_nasm = enable_if(os.environ.get("NASM", "nasm"))
 has_lx386_tools = all(enable_if(command) for command in lx386_commands())
 has_gcc68k = enable_if("m68k-linux-gnu-as")
-has_gccthumb2 = enable_if("arm-linux-gnueabihf-as")
+has_lxthumb2_tools = all(enable_if(command) for command in lxthumb2_commands())
 has_gccpowerpc = enable_if("powerpc-linux-gnu-as")
 has_tass64 = enable_if("64tass")
 has_qemuarm = enable_if("qemu-arm")
@@ -103,7 +117,7 @@ has_ataritos = include_toolchain("ataritos", has_gccataritos)
 has_amigacpm = include_toolchain("amigacpm", has_gccataritos)
 has_msdos = include_toolchain("msdos", has_nasm)
 has_lx386 = include_toolchain("lx386", has_lx386_tools)
-has_lxthumb2 = include_toolchain("lxthumb2", has_gccthumb2)
+has_lxthumb2 = include_toolchain("lxthumb2", has_lxthumb2_tools)
 has_lx68k = include_toolchain("lx68k", has_gcc68k)
 has_lxppc = include_toolchain("lxppc", has_gccpowerpc)
 has_bbct = include_toolchain("bbct", has_tass64)
