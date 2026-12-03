@@ -120,6 +120,7 @@ jobs:
           echo "HOSTCC=$(xcrun --find clang)" >> "$GITHUB_ENV"
           echo "AR=$(xcrun --find ar)" >> "$GITHUB_ENV"
           echo "HOSTAR=$(xcrun --find ar)" >> "$GITHUB_ENV"
+          echo "SDKROOT=$(xcrun --sdk macosx --show-sdk-path)" >> "$GITHUB_ENV"
       - name: Check host and image rejection controls
         run: |
           python3 tests/test_apple_cgen_host.py -v
@@ -131,6 +132,8 @@ jobs:
             --architecture '${{ matrix.architecture }}' --require-runner \
             --cc "$CC" --source-commit "$GITHUB_SHA" \
             --output .obj/desktop-apple-evidence
+      - name: Check native Cgen file failure and recovery behavior
+        run: |
           python3 tests/test_cgen_file_runtime.py -v
       - name: Build and execute the extracted SDK after hiding and relocating its producer
         run: |

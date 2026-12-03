@@ -66,6 +66,14 @@ compiler, malformed image, missing payload, changed runtime or output alias
 does not replace an earlier output. The driver also protects the actual
 included source files reported by the frontend and the SDK's own files.
 
+For native macOS output the consumer asks `/usr/bin/xcrun` for the installed
+`macosx` SDK and passes its resolved path explicitly with `-isysroot`. It
+ignores an inherited `SDKROOT`, protects the selected SDK directory from
+output aliases, and rechecks the selected path, version and settings before
+publishing the result. `--emit c` and package verification need no installed
+C provider or macOS SDK. This selection check covers SDK settings identity,
+not a complete inventory of the SDK headers and libraries.
+
 ## Source, provider and distribution boundaries
 
 `manifest.json` binds the product, host, source commit/tree, selected provider

@@ -78,6 +78,50 @@ reference conversion, record raw and expected hashes, and retain exact
 actual stdout, zero status and empty stderr checks. The original failed
 receipt remains a partial run; controls and relocation were not reached.
 
+### First hosted Intel source result and SDK selection failure
+
+The complete local Linux cohort then passed on `f0d6fe41`: 39 focused
+methods, 51 native executions, all 46 suite fixtures, ten controls and
+extraction/relocation with the producer hidden. The
+[original archive and complete evidence](https://github.com/CrispStrobe/cowgol/tree/1367dc3a441f046c79c20b08b9bfb8645cb0f096/reports/desktop-sdk-20261203/evidence)
+remain bound to that source.
+
+The [first Intel macOS desktop job](https://github.com/CrispStrobe/cowgol/actions/runs/47174042989/job/144494920779)
+tested merge preview `bd39429589459c7e322b3b094ad345795d1ad1b1`, whose tree
+equals `f0d6fe41`'s `af8b94c346d2ae3291ecf653167587430f0746d0`. Its actual
+Apple source cohort passed all four bootstrap fixed points and 46 native
+fixtures. The subsequent existing file-runtime test setup failed before any
+method ran: the selected absolute Xcode Clang path could not find `stdlib.h`
+without the macOS SDK path. The source harness had supplied `SDKROOT` only
+inside its child environment. No extracted SDK consumer ran in that job.
+
+The workflow now exports the selected SDK for those existing runtime tests,
+and gives that test cohort its own step. The standalone consumer separately
+selects and protects its installed macOS SDK, supplies `-isysroot` explicitly,
+and rechecks its settings before publication. It continues to ignore ambient
+`SDKROOT`; C emission and package verification need no C provider or SDK.
+The failed overall job remains a failure despite its successful source
+cohort. The corrected candidate requires complete fresh qualification.
+
+### Hosted test-path portability failure
+
+The repaired `2aee6396` candidate passed the complete local Linux SDK cohort
+and 43 focused methods. Its [Intel macOS control job](https://github.com/CrispStrobe/cowgol/actions/runs/47180565553/job/144518350728)
+then exposed a test expectation error: the fake Apple compiler compared the
+literal SDK path under `/var` with the driver's correctly resolved path
+under `/private/var`. Five Apple and 12 producer methods passed; the driver
+suite ran 26 methods with four assertion failures across two methods. The
+source, runtime and extracted SDK stages were not reached, and no artifact
+was uploaded. The full job log and exact source/preview identities are kept
+separately with the failed-attempt evidence.
+
+Only the fake compiler's expected path changes to its resolved spelling.
+The existing positive test now returns an SDK path through a symlinked
+parent, reproducing the distinction on Linux as well. That witness fails
+with the old expectation; all 26 driver methods pass after the correction.
+The production driver remains byte-identical to `2aee6396`. The new source
+still requires its own complete hosted gate.
+
 The initial path-based gate review selects 18 existing actual jobs across
 eight workflows, plus the four new desktop jobs. Recompute the final source
 diff before integration. Keep queued/cancelled/skipped jobs distinct from

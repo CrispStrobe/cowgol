@@ -207,6 +207,19 @@ def live_checks(args, work, report):
         if args.model != "em22":
             raise SystemExit("--pc86-runner applies to the em22 model")
         targets.append(("pc86", [args.pc86_runner.resolve()]))
+    dos = None
+    if args.dosbox:
+        if args.model != "em22" or not args.ack_source:
+            raise SystemExit("--dosbox applies to the em22 model and needs --ack-source")
+        # ACK's shared DOS harness: the INT 21h launcher records the actual DOS
+        # termination word; stdout and stderr go to separate checked files.
+        spec = importlib.util.spec_from_file_location(
+            "ack_dos_execution", args.ack_source.resolve() / "scripts/dos_execution.py")
+        dos = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(dos)
+        dos_runner = dos.prepare_dos86_runner(args.ack.resolve(), args.dosbox.resolve(), "dosbox-x",
+                                              work / "dos-runner", 60)
+        targets.append(("msdos86", [args.dosbox.resolve()]))
     programs = [(name, ROOT / "tests") for name in suite()]
     programs += [(path.name[:-len(".test.cow")], HERE) for path in sorted(HERE.glob("*.test.cow"))]
     for name, _ in programs:
@@ -248,7 +261,14 @@ def live_checks(args, work, report):
                 image = work / ("%s.%s" % (name, key))
                 try:
                     build_em.ack_build(args.ack, module, image, target, optimize, extra)
-                    if target == "pc86":
+                    if target == "msdos86":
+                        executed = dos.execute_dos86_artifact(
+                            image, expected.decode(), dos_runner, work / ("%s.%s-dos" % (name, key)), 60)
+                        ok = executed["status"] == "passed"
+                        detail = "" if ok else "DOS result %s: %s %s" % (
+                            executed.get("dosResultHex"), "; ".join(executed["errors"]),
+                            (executed.get("stdout") or "")[-400:])
+                    elif target == "pc86":
                         body, raw = run_pc86(runner[0], image, work)
                         ok = body == expected
                         detail = "" if ok else ("no banner/halt: " if body is None else "") + \
@@ -275,6 +295,10 @@ def main():
                         "(em44 and linux386, or em22 and cpm)")
     parser.add_argument("--runner", type=Path, help="native runner: qemu-i386 for em44, "
                         "a CP/M emulator such as ACK's plat/cpm/emu for em22")
+    parser.add_argument("--dosbox", type=Path, help="em22 only: ACK's hash-pinned DOSBox-X "
+                        "(scripts/fetch-dos-test-deps.py), which runs each program as an MS-DOS .COM")
+    parser.add_argument("--ack-source", type=Path, help="ACK source tree providing "
+                        "scripts/dos_execution.py and its launcher (with --dosbox)")
     parser.add_argument("--pc86-runner", type=Path, help="em22 only: ACK's plat/pc86/emu, which "
                         "boots each program as an 8086 floppy image")
     parser.add_argument("--only", action="append", help="run only these suite programs")
