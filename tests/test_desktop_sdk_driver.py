@@ -185,7 +185,7 @@ class SDKDriverTests(unittest.TestCase):
         if Path(words[0]).name in ("cowfe", "cowbe", "cowlink"):
             return self.fake_run(command, cwd=cwd)
         self.assertIn("--no-default-config", words)
-        self.assertEqual(words[words.index("-isysroot") + 1], str(installed))
+        self.assertEqual(words[words.index("-isysroot") + 1], str(installed.resolve()))
         output = Path(words[words.index("-o") + 1])
         output.write_bytes(macho(cpu=0x1000007))
         output.chmod(0o755)
@@ -403,8 +403,14 @@ class SDKDriverTests(unittest.TestCase):
 
     def test_apple_native_output_selects_installed_sdk_with_spaces_and_ignores_ambient_sdkroot(self):
         installed = self.apple_fixture()
+        parent_alias = self.work / "selected SDK parent alias"
+        parent_alias.symlink_to(installed.parent, target_is_directory=True)
+        selected_sdk = parent_alias / installed.name
+        self.assertNotEqual(str(selected_sdk), str(installed.resolve()))
         def selected_run(command, **kwargs):
-            return self.apple_run(installed, command, **kwargs)
+            # xcrun may report a path containing a symlinked parent, as with
+            # macOS /var versus /private/var. The driver must canonicalize it.
+            return self.apple_run(selected_sdk, command, **kwargs)
         with mock.patch.dict(os.environ, {"SDKROOT": str(self.work / "hostile ambient SDK")}), \
                 mock.patch.object(SDK, "run", side_effect=selected_run) as called:
             self.assertNotIn("SDKROOT", SDK.process_environment())

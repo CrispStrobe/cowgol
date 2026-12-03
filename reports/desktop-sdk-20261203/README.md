@@ -103,6 +103,25 @@ and rechecks its settings before publication. It continues to ignore ambient
 The failed overall job remains a failure despite its successful source
 cohort. The corrected candidate requires complete fresh qualification.
 
+### Hosted test-path portability failure
+
+The repaired `2aee6396` candidate passed the complete local Linux SDK cohort
+and 43 focused methods. Its [Intel macOS control job](https://github.com/CrispStrobe/cowgol/actions/runs/47180565553/job/144518350728)
+then exposed a test expectation error: the fake Apple compiler compared the
+literal SDK path under `/var` with the driver's correctly resolved path
+under `/private/var`. Five Apple and 12 producer methods passed; the driver
+suite ran 26 methods with four assertion failures across two methods. The
+source, runtime and extracted SDK stages were not reached, and no artifact
+was uploaded. The full job log and exact source/preview identities are kept
+separately with the failed-attempt evidence.
+
+Only the fake compiler's expected path changes to its resolved spelling.
+The existing positive test now returns an SDK path through a symlinked
+parent, reproducing the distinction on Linux as well. That witness fails
+with the old expectation; all 26 driver methods pass after the correction.
+The production driver remains byte-identical to `2aee6396`. The new source
+still requires its own complete hosted gate.
+
 The initial path-based gate review selects 18 existing actual jobs across
 eight workflows, plus the four new desktop jobs. Recompute the final source
 diff before integration. Keep queued/cancelled/skipped jobs distinct from
