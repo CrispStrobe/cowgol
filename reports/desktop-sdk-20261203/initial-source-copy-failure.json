@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "scope": "extracted and relocated native Cgen SDK",
+  "sourceCommit": "8ae366202b6451b27bf1bc5071ea717808dd8211",
+  "host": {
+    "system": "Linux",
+    "architecture": "x86_64",
+    "runnerArchitecture": null
+  },
+  "commands": [],
+  "fixtures": [],
+  "controls": [],
+  "passed": false,
+  "limits": [
+    "No release publication",
+    "External C provider and OS SDK remain prerequisites",
+    "No complete SDK or installed-tool licence closure"
+  ],
+  "failure": "non-regular source input: third_party/musashi/example/m68k.h"
+}

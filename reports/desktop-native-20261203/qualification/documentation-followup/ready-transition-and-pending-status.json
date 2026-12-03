@@ -1,0 +1,71 @@
+{
+  "observedUtc": "2026-12-03T16:31:37Z",
+  "sourceHead": "852248485abb1dc00dccbdae85480c3ac66202aa",
+  "sourceTree": "a4ad63ebfe6a88db30b0e5d0b24436f98be1569b",
+  "pullRequest": {
+    "base": "main",
+    "base_sha": "ed7ba7e5b5a5087ea5d204488daf9baaacfeedc2",
+    "created_at": "2026-12-03T16:12:30Z",
+    "draft": false,
+    "head": "work/desktop-native-evidence-20261203",
+    "head_sha": "852248485abb1dc00dccbdae85480c3ac66202aa",
+    "merge_commit_sha": "b581e8586c72f2eaa09bf9db35513aaa1c6e2bd7",
+    "merged": false,
+    "merged_at": null,
+    "number": 72,
+    "state": "open",
+    "updated_at": "2026-12-03T16:27:46Z",
+    "url": "https://github.com/CrispStrobe/cowgol/pull/72"
+  },
+  "requiredJobs": [
+    {
+      "conclusion": null,
+      "inProgressSteps": [],
+      "job": "build-linux",
+      "jobId": 144411612515,
+      "kind": "required",
+      "runId": 47150860164,
+      "status": "queued",
+      "workflow": "C/C++ CI"
+    },
+    {
+      "conclusion": null,
+      "inProgressSteps": [],
+      "job": "cgen-host",
+      "jobId": 144411684732,
+      "kind": "required",
+      "runId": 47150860604,
+      "status": "queued",
+      "workflow": "Brickwright C bridge"
+    },
+    {
+      "conclusion": null,
+      "inProgressSteps": [
+        "Build with forbidden-tool witnesses and reference sources absent"
+      ],
+      "job": "linux-native",
+      "jobId": 144400687452,
+      "kind": "required",
+      "runId": 47147836256,
+      "status": "in_progress",
+      "workflow": "Direct native tools and static musl outputs"
+    },
+    {
+      "conclusion": null,
+      "inProgressSteps": [
+        "Build with forbidden-tool witnesses and reference sources absent"
+      ],
+      "job": "linux-native-arm64",
+      "jobId": 144400687965,
+      "kind": "required",
+      "runId": 47147836256,
+      "status": "in_progress",
+      "workflow": "Direct native tools and static musl outputs"
+    }
+  ],
+  "alerts": [],
+  "firstFailureLogSha256": "1dc3eabcf5470660f6d6b1e38ae1c151aae38cb9b71db6c8d9e963a401922933",
+  "firstFailureLogBytes": 27723,
+  "readyForReviewAtUtc": "2026-12-03T16:27:47Z",
+  "retryThenReadyTransition": "Retried failed job144400686288 via GitHub API. Ready-for-review selected new C/C++ and C-bridge workflow runs, automatically cancelling the earlier queued retry144406550276 without executing steps. The new actual jobs must pass; older successful or failed attempts remain historical."
+}

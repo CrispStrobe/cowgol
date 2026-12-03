@@ -1,0 +1,119 @@
+# Native desktop Cgen SDK
+
+The desktop SDK packages the native Cowgol frontend, C backend, linker and
+wrapper, the Cgen runtime, a sample, licence notices and source/provider
+records. The compiler stages are rebuilt from the current Cowgol sources;
+all four generated-C files must match both compiler generations and the
+checked-in bootstrap before the archive is published.
+
+This is the SC04/SC05/SC07 desktop delivery increment. Its source and consumer
+checks are implemented; each host's actual result belongs to the corresponding
+workflow receipt. A produced archive is not a versioned release. The existing
+Linux production provider and explicit macOS compatibility route remain the
+provider contracts described in [native host builds](native-host-build.md).
+
+## Build a package
+
+Use a clean committed checkout and the pinned metadata dependencies in
+`requirements-build.txt`. The Linux producer uses Python, Ninja, Lua, LLVM
+Clang/LLD/compiler-rt and musl development files. The macOS producer uses
+Python, Ninja, Lua and explicitly selected Apple Clang and Apple `ar`.
+
+```sh
+# Native Linux x86-64 or AArch64: use the maintained static-musl provider.
+python3 scripts/package-desktop-sdk.py --output /tmp/cowgol-sdk.zip
+
+# Native macOS Intel or Apple Silicon: select the actual Apple provider.
+python3 scripts/package-desktop-sdk.py --provider apple-clang \
+  --cc /usr/bin/clang --output /tmp/cowgol-sdk.zip
+```
+
+The output is a ZIP whose root contains `bin/`, `libexec/`, `rt/`,
+`examples/`, `COPYING`, `README.txt`, `BUILD.json` and `manifest.json`.
+Linux packages also include the musl and compiler-rt notices. All executable
+modes are recorded in the archive and must be preserved during extraction.
+The output is staged and replaced only after the complete package verifies.
+Dirty sources, changed providers, failed fixed points and destination aliases
+are errors; an existing package remains intact.
+
+## Use the extracted SDK
+
+The package can be moved to another directory. It does not need the Cowgol
+source checkout, bootstrap C sources, Ninja, Lua, Git or Dulwich to compile an
+application. Python 3.10 or later is required. Native output additionally needs
+the declared installed C provider; the SDK does not redistribute LLVM, Python
+or an Apple SDK.
+
+From the extracted package root:
+
+```sh
+python3 bin/cowgol --verify
+python3 bin/cowgol --describe
+python3 bin/cowgol examples/helloworld.cow -o /tmp/cowgol-hello
+/tmp/cowgol-hello
+
+# On macOS select the installed Apple compiler explicitly.
+python3 bin/cowgol examples/helloworld.cow -o /tmp/cowgol-hello --cc /usr/bin/clang
+
+# C emission uses the prebuilt Cowgol tools and needs no final C compiler.
+python3 bin/cowgol examples/helloworld.cow --emit c -o /tmp/hello.c
+```
+
+Source-local includes take precedence, followed by explicit `-I` directories,
+the Cgen target runtime and the common runtime. Native results must match the
+package's operating system, CPU architecture and runtime contract. A failed
+compiler, malformed image, missing payload, changed runtime or output alias
+does not replace an earlier output. The driver also protects the actual
+included source files reported by the frontend and the SDK's own files.
+
+For native macOS output the consumer asks `/usr/bin/xcrun` for the installed
+`macosx` SDK and passes its resolved path explicitly with `-isysroot`. It
+ignores an inherited `SDKROOT`, protects the selected SDK directory from
+output aliases, and rechecks the selected path, version and settings before
+publishing the result. `--emit c` and package verification need no installed
+C provider or macOS SDK. This selection check covers SDK settings identity,
+not a complete inventory of the SDK headers and libraries.
+
+## Source, provider and distribution boundaries
+
+`manifest.json` binds the product, host, source commit/tree, selected provider
+and every payload's size, SHA-256 and executable mode. `BUILD.json` retains the
+committed input inventory, native build-tool identities, provider/runtime
+inputs and four fixed-point hashes. Package verification detects inconsistent
+bytes; it does not authenticate a publisher or replace checking an externally
+trusted checksum/source identity.
+
+Linux tools use the existing static-musl/compiler-rt contract and retain those
+components' notices. macOS tools use the native operating-system dyld and
+libSystem runtime; Apple Clang/SDK identities are recorded as external
+prerequisites. The Apple record covers the selected SDK version and settings,
+not every SDK byte. Installed tool transitive dependencies and broader SDK
+attribution remain open, and `defaultPayloadPolicySatisfied` remains false.
+
+The package implements the host Cgen profile. Firmware/retro cross compilers,
+Wasm compiler packages, full-EM runners, Windows native executables and
+physical-device support have their own contracts and are not added by this
+archive.
+
+## Qualification and publication
+
+[The desktop workflow](../.github/workflows/desktop-cgen.yml) has separate
+Linux x86-64, Linux AArch64, Intel macOS and Apple Silicon cohorts. The Apple
+cohorts first check the actual native host, reject Rosetta execution, rebuild
+all four stages through both compiler generations, inspect native Mach-O
+runtime dependencies and execute all fixtures declared in `tests/build.py`.
+
+`tests/qualify_desktop_sdk.py` builds from a copied clean source, creates and
+compares repeated archives, hides that producer, then extracts and uses the
+SDK in paths containing spaces and Unicode. It compiles/runs the owning native
+fixtures, relocates the package and repeats representative executions. Failure
+controls cover missing/wrong providers, invalid native output, corrupt/missing
+runtime, malformed source, included-source aliases and recovery. Each receipt
+retains the archive hash, source/provider identity, command outcomes and exact
+execution scope. Missing prerequisites and skipped work are not passes.
+
+Keep the original receipts and actual uploaded SDK bytes together. Durable
+versioned GitHub release publication and downstream adoption remain subsequent
+gates after each relevant host/package result passes. The
+[continuation record](../reports/desktop-sdk-20261203/README.md) records current
+qualification state and the reconciliation preceding this increment.
