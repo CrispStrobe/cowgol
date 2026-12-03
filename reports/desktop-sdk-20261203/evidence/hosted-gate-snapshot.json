@@ -1,0 +1,339 @@
+{
+  "schemaVersion": 1,
+  "observedUtc": "2026-12-03 18:31:54 UTC",
+  "head": "f0d6fe41343336e9ff7bbb88af9fbf660b9ff5a6",
+  "expectedTree": "af8b94c346d2ae3291ecf653167587430f0746d0",
+  "requiredJobs": 22,
+  "selectedWorkflows": 9,
+  "allRequiredApiJobsPassed": false,
+  "currentPullRequestHeadMatches": true,
+  "counts": {
+    "queued": 15,
+    "not_created": 7
+  },
+  "jobs": [
+    {
+      "workflow": "Brickwright C bridge",
+      "runId": 47174043027,
+      "jobId": 144494915817,
+      "name": "cgen-host",
+      "status": "queued",
+      "conclusion": null,
+      "stepFailures": [],
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47174043027/job/144494915817"
+    },
+    {
+      "workflow": "C/C++ CI",
+      "runId": 47174042988,
+      "jobId": 144494916194,
+      "name": "build-linux",
+      "status": "queued",
+      "conclusion": null,
+      "stepFailures": [],
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47174042988/job/144494916194"
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "name": "Browser page and worker / chromium",
+      "status": "not_created",
+      "conclusion": null,
+      "runId": null,
+      "jobId": null,
+      "stepFailures": []
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "name": "Browser page and worker / firefox",
+      "status": "not_created",
+      "conclusion": null,
+      "runId": null,
+      "jobId": null,
+      "stepFailures": []
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "name": "Browser page and worker / webkit",
+      "status": "not_created",
+      "conclusion": null,
+      "runId": null,
+      "jobId": null,
+      "stepFailures": []
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "runId": 47174042949,
+      "jobId": 144494918470,
+      "name": "Fresh compiler build and native COM comparison",
+      "status": "queued",
+      "conclusion": null,
+      "stepFailures": [],
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47174042949/job/144494918470"
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "name": "Node 22 / macos-15-intel",
+      "status": "not_created",
+      "conclusion": null,
+      "runId": null,
+      "jobId": null,
+      "stepFailures": []
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "name": "Node 22 / ubuntu-24.04",
+      "status": "not_created",
+      "conclusion": null,
+      "runId": null,
+      "jobId": null,
+      "stepFailures": []
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "name": "Node 22 / windows-latest",
+      "status": "not_created",
+      "conclusion": null,
+      "runId": null,
+      "jobId": null,
+      "stepFailures": []
+    },
+    {
+      "workflow": "Cowgol isolated core and bootstrap",
+      "runId": 47174043093,
+      "jobId": 144494915757,
+      "name": "isolated-core",
+      "status": "queued",
+      "conclusion": null,
+      "stepFailures": [],
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47174043093/job/144494915757"
+    },
+    {
+      "workflow": "Cowgol isolated core and bootstrap",
+      "runId": 47174043093,
+      "jobId": 144494915108,
+      "name": "selected-targets",
+      "status": "queued",
+      "conclusion": null,
+      "stepFailures": [],
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47174043093/job/144494915108"
+    },
+    {
+      "workflow": "Direct native tools and static musl outputs",
+      "runId": 47174043065,
+      "jobId": 144494917708,
+      "name": "linux-native",
+      "status": "queued",
+      "conclusion": null,
+      "stepFailures": [],
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47174043065/job/144494917708"
+    },
+    {
+      "workflow": "Direct native tools and static musl outputs",
+      "runId": 47174043065,
+      "jobId": 144494917146,
+      "name": "linux-native-arm64",
+      "status": "queued",
+      "conclusion": null,
+      "stepFailures": [],
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47174043065/job/144494917146"
+    },
+    {
+      "workflow": "Linux ARM/Thumb-2 LLVM provider",
+      "runId": 47174043176,
+      "jobId": 144494919687,
+      "name": "linux-arm",
+      "status": "queued",
+      "conclusion": null,
+      "stepFailures": [],
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47174043176/job/144494919687"
+    },
+    {
+      "workflow": "Linux i386 LLVM provider",
+      "runId": 47174042911,
+      "jobId": 144494917084,
+      "name": "linux-i386",
+      "status": "queued",
+      "conclusion": null,
+      "stepFailures": [],
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47174042911/job/144494917084"
+    },
+    {
+      "workflow": "Native desktop Cgen SDKs",
+      "runId": 47174042989,
+      "jobId": 144494921903,
+      "name": "desktop-cgen-macos-arm64",
+      "status": "queued",
+      "conclusion": null,
+      "stepFailures": [],
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47174042989/job/144494921903"
+    },
+    {
+      "workflow": "Native desktop Cgen SDKs",
+      "runId": 47174042989,
+      "jobId": 144494920779,
+      "name": "desktop-cgen-macos-x86_64",
+      "status": "queued",
+      "conclusion": null,
+      "stepFailures": [],
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47174042989/job/144494920779"
+    },
+    {
+      "workflow": "Native desktop Cgen SDKs",
+      "runId": 47174042989,
+      "jobId": 144494921547,
+      "name": "desktop-sdk-linux-aarch64",
+      "status": "queued",
+      "conclusion": null,
+      "stepFailures": [],
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47174042989/job/144494921547"
+    },
+    {
+      "workflow": "Native desktop Cgen SDKs",
+      "runId": 47174042989,
+      "jobId": 144494921715,
+      "name": "desktop-sdk-linux-x86_64",
+      "status": "queued",
+      "conclusion": null,
+      "stepFailures": [],
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47174042989/job/144494921715"
+    },
+    {
+      "workflow": "Original-source compiler reproducibility",
+      "name": "Compare original-source Linux and macOS packages",
+      "status": "not_created",
+      "conclusion": null,
+      "runId": null,
+      "jobId": null,
+      "stepFailures": []
+    },
+    {
+      "workflow": "Original-source compiler reproducibility",
+      "runId": 47174042958,
+      "jobId": 144494920083,
+      "name": "Two original-source builds / macos-15-intel",
+      "status": "queued",
+      "conclusion": null,
+      "stepFailures": [],
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47174042958/job/144494920083"
+    },
+    {
+      "workflow": "Original-source compiler reproducibility",
+      "runId": 47174042958,
+      "jobId": 144494919670,
+      "name": "Two original-source builds / ubuntu-24.04",
+      "status": "queued",
+      "conclusion": null,
+      "stepFailures": [],
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47174042958/job/144494919670"
+    }
+  ],
+  "jobFailures": [],
+  "workflowErrors": [],
+  "unexpectedJobsOrErrors": [],
+  "excludedOptionalWorkflows": [
+    {
+      "id": 47174043001,
+      "name": "Brickwright WebAssembly",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 450,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47174043001/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47174043001/logs",
+      "workflow_id": 433933453
+    },
+    {
+      "id": 47174043075,
+      "name": "Brickwright 8051",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 417,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47174043075/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47174043075/logs",
+      "workflow_id": 434026668
+    },
+    {
+      "id": 47174043005,
+      "name": "Brickwright RP2040 SRAM",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 425,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47174043005/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47174043005/logs",
+      "workflow_id": 434008352
+    },
+    {
+      "id": 47174042698,
+      "name": "Brickwright embedded boards",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 417,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47174042698/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47174042698/logs",
+      "workflow_id": 434026667
+    },
+    {
+      "id": 47174042723,
+      "name": "Brickwright target artifacts",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 439,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47174042723/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47174042723/logs",
+      "workflow_id": 433934375
+    },
+    {
+      "id": 47174042776,
+      "name": "Brickwright CP-M and DOS",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 426,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47174042776/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47174042776/logs",
+      "workflow_id": 434006953
+    },
+    {
+      "id": 47174042701,
+      "name": "Brickwright RV32 console",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 449,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47174042701/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47174042701/logs",
+      "workflow_id": 433934443
+    },
+    {
+      "id": 47174042944,
+      "name": "Optional native assembler oracles",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_number": 57,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47174042944/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47174042944/logs",
+      "workflow_id": 437234991
+    }
+  ],
+  "unexpectedExcludedWorkflows": [],
+  "excludedCBridgePlaceholders": [
+    {
+      "workflow": "Brickwright C bridge",
+      "id": 144494918248,
+      "name": "avr-profiles",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 47174043027,
+      "logs_url": null,
+      "steps": null
+    },
+    {
+      "workflow": "Brickwright C bridge",
+      "id": 144494994807,
+      "name": "eater6502-rom",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 47174043027,
+      "logs_url": null,
+      "steps": null
+    }
+  ],
+  "sourceSnapshot": "snapshots/20261203183154.json",
+  "scope": "Latest selected GitHub API job-state accounting. Full checkout-log identity and artifact audits are separate requirements; no integration decision or mutation occurs."
+}

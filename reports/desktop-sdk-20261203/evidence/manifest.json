@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "scope": "All evidence files except manifest.json itself",
+  "qualifiedSource": {
+    "commit": "f0d6fe41343336e9ff7bbb88af9fbf660b9ff5a6",
+    "tree": "af8b94c346d2ae3291ecf653167587430f0746d0",
+    "dirty": false
+  },
+  "localLinuxX8664QualificationPassed": true,
+  "hostedGatePassedAtSnapshot": false,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 6189,
+      "sha256": "8e9809d447913fee279fbe7918027c65c72a08c803127f78ccef00ffbc1304a2"
+    },
+    {
+      "path": "cowgol-sdk-linux-x86_64-f0d6fe41.zip",
+      "bytes": 737338,
+      "sha256": "6f952dbc1cf64d3dbbc475cd6eea8c6275e9d425e1ca018f3a9eda83418e9b29"
+    },
+    {
+      "path": "diagnostic-only-c54e7b9e-continuation.zip",
+      "bytes": 345903,
+      "sha256": "9bd9656a393e2209ba6adf4a6436334dedb2ba620ffd946833cfbe1d6d613722"
+    },
+    {
+      "path": "failed-local-linux-x86_64-c54e7b9e.zip",
+      "bytes": 1410092,
+      "sha256": "a3b2ced8e8d894e3e4c29da5a3b47614a4ad064abe298663ee772b5a3916a2af"
+    },
+    {
+      "path": "focused-controls-f0d6fe41-logs.zip",
+      "bytes": 3877,
+      "sha256": "66c4b1247fa5c3d78eca52af2784bcea1e54dd86d1e16e16fc40b764b3b5c640"
+    },
+    {
+      "path": "focused-controls-f0d6fe41-receipt.json",
+      "bytes": 534,
+      "sha256": "a674fe541bdd8192e40de85e38b177aa4fd9a87f17919d285c9332015785dc99"
+    },
+    {
+      "path": "historical-focused-controls.zip",
+      "bytes": 6730,
+      "sha256": "0b34cfd8d9e10519e1143900f23e2633e0d438712ba097f1bdc4ee1b73822bbe"
+    },
+    {
+      "path": "hosted-api-snapshot.json",
+      "bytes": 27537,
+      "sha256": "9516418059b1e4c50c06069803535efb6d0c4028bfb1134cec65314525d2d6ea"
+    },
+    {
+      "path": "hosted-expected-jobs.json",
+      "bytes": 5118,
+      "sha256": "7ae6306e63f9d5e81f5adda36789678b36b4e3cd3976a1d619d59242b24f2bc8"
+    },
+    {
+      "path": "hosted-gate-snapshot.json",
+      "bytes": 11138,
+      "sha256": "0ef1a744561e842e7510f2774e9c636552b78cf79d484a152eb07c22255848c8"
+    },
+    {
+      "path": "local-linux-x86_64-f0d6fe41-execution.zip",
+      "bytes": 943849,
+      "sha256": "6db42586cce0d0bebc38b3f5e8e71a89f38a680a92c809e4e92e0fc4f37255ce"
+    },
+    {
+      "path": "local-linux-x86_64-f0d6fe41-independent-audit.json",
+      "bytes": 5838,
+      "sha256": "e816e00dd35792a7daddf3e41fa373b05f9f2436c6a25d3cae1f9762211b6a1b"
+    },
+    {
+      "path": "local-linux-x86_64-f0d6fe41-receipt.json",
+      "bytes": 378844,
+      "sha256": "eaec80c7cd861b61083ac343e628a238ab4af4c7aef5c8d6ad422debacc43b69"
+    },
+    {
+      "path": "source-preview-identity.json",
+      "bytes": 1017,
+      "sha256": "e4f6eb8886d9bd845601b85823558fe47519ff1b2848154fc0b9d49827fb40ff"
+    }
+  ]
+}
