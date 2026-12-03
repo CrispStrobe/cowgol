@@ -22,6 +22,9 @@ ARCHS = [
     "z80",
 ]
 
+# Built only for the host (ncgen) toolchain: ACK EM44 output, see doc/ack-em-backend.md.
+HOST_ARCHS = ["em"]
+
 extras = {
     "65c02": ["src/cowbe/arch6502.cow.ng"],
     "65c02-rom": ["src/cowbe/arch6502.cow.ng"],
@@ -29,7 +32,7 @@ extras = {
     "pdp11-rt11": ["src/cowbe/archpdp11.cow.ng"],
 }
 
-for arch in ARCHS:
+for arch in ARCHS + HOST_ARCHS:
     newgencowgol(
         name="gen-" + arch,
         srcs=["src/cowbe/arch" + arch + ".cow.ng"] + extras.get(arch, []),
@@ -37,7 +40,7 @@ for arch in ARCHS:
 
 items = {}
 for toolchain in TOOLCHAINS:
-    for arch in ARCHS:
+    for arch in ARCHS + (HOST_ARCHS if toolchain.localname == "ncgen" else []):
         name = "cowbe-for-" + arch + "-with-" + toolchain.localname
         items["bin/" + name] = cowgol(
             name=name,
