@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "scope": "Amiga component-record hash repair; no local full Amiga execution claim",
+  "baselineCommit": "939b90d340ecc2e3f29662457124f70c87f45a6e",
+  "baselineTree": "56e214770e89bee1de32759c659e4780ef203387",
+  "repairedCommit": "a370917e1a4fa39c5b2e2c83f6d4f7161a9b6227",
+  "repairedTree": "c824d0deb6200af819605fc610e83bfbb907bab1",
+  "workingTreeClean": true,
+  "workingTreeStatusPorcelain": "",
+  "componentRecord": "doc/amigacpm-image-components.json",
+  "componentRecordSha256": "a905a6b837a13735bd00c3142497aa8f1619ca118dc506ed5ccd686a8456b0e5",
+  "pinnedInputs": [
+    {
+      "path": "rt/amigacpm/image.ld",
+      "pinnedSha256": "fd305c4fc3bb1601b0d23c6cf24f511a91fc148e08eefc309587f17557cbf9c3",
+      "actualSha256": "fd305c4fc3bb1601b0d23c6cf24f511a91fc148e08eefc309587f17557cbf9c3",
+      "matches": true
+    },
+    {
+      "path": "scripts/link-amigacpm.py",
+      "pinnedSha256": "ae370bc3f34d7447b22c763cbef2e12588f320011fcbbc08fe8c2ebb51743991",
+      "actualSha256": "ae370bc3f34d7447b22c763cbef2e12588f320011fcbbc08fe8c2ebb51743991",
+      "matches": true
+    },
+    {
+      "path": "src/toolchains.py",
+      "pinnedSha256": "2b9c2e37b53a9d435eb302c46740a327b3c6834ba3f28773d2d70caa07dde845",
+      "actualSha256": "2b9c2e37b53a9d435eb302c46740a327b3c6834ba3f28773d2d70caa07dde845",
+      "matches": true
+    },
+    {
+      "path": "native_targets.py",
+      "pinnedSha256": "bd2a8c4da45f5595cc2d9ad9e4230f47257d4ba24814c21ebb50822b32aebec5",
+      "actualSha256": "bd2a8c4da45f5595cc2d9ad9e4230f47257d4ba24814c21ebb50822b32aebec5",
+      "matches": true
+    },
+    {
+      "path": "src/cowlink/archamigacpm.coh",
+      "pinnedSha256": "cb5febba71c7e932f89e264850bb7ed5b17c6dfb56c648e6e8c022ad50fe277d",
+      "actualSha256": "cb5febba71c7e932f89e264850bb7ed5b17c6dfb56c648e6e8c022ad50fe277d",
+      "matches": true
+    },
+    {
+      "path": "rt/amigacpm/cowgol.coh",
+      "pinnedSha256": "f353609f05cd7da012aa871a01e1a3888fb57d0e9cb7281e05529e125915a44c",
+      "actualSha256": "f353609f05cd7da012aa871a01e1a3888fb57d0e9cb7281e05529e125915a44c",
+      "matches": true
+    },
+    {
+      "path": "tools/amigacpmemu/sim.c",
+      "pinnedSha256": "d39de58ea1f75de7a33ecb72609821475e628be08182554753da284202353417",
+      "actualSha256": "d39de58ea1f75de7a33ecb72609821475e628be08182554753da284202353417",
+      "matches": true
+    }
+  ],
+  "allSevenPinnedHashesMatch": true,
+  "hashFieldDeltas": [
+    {
+      "jsonPointer": "/inputs/2/sha256",
+      "path": "src/toolchains.py",
+      "before": "42ce1586774abdd871c24766f8b8b367d3d941e1202ce34f311edbc80f316de2",
+      "after": "2b9c2e37b53a9d435eb302c46740a327b3c6834ba3f28773d2d70caa07dde845"
+    },
+    {
+      "jsonPointer": "/inputs/3/sha256",
+      "path": "native_targets.py",
+      "before": "84b75d313839d1947562e57d5a5a2618d65bf52fdd75b8945003fcef421eee6e",
+      "after": "bd2a8c4da45f5595cc2d9ad9e4230f47257d4ba24814c21ebb50822b32aebec5"
+    }
+  ],
+  "exactlyTwoHashFieldDelta": true,
+  "allOtherManifestMetadataUnchanged": true,
+  "sourceAstChecks": {
+    "src/toolchains.py:buildgasamigacpm": {
+      "kind": "function",
+      "baselineAstSha256": "4802d6e55df2ce43c05281f513f395b0b0638516b491cb647077e71c9d34759a",
+      "repairedAstSha256": "4802d6e55df2ce43c05281f513f395b0b0638516b491cb647077e71c9d34759a",
+      "unchanged": true
+    },
+    "src/toolchains.py:buildgasimpl": {
+      "kind": "function",
+      "baselineAstSha256": "bfad301274851ab7e9c950f861d03b1a2ec762d3258a3e4e5d8eecdd002fa068",
+      "repairedAstSha256": "bfad301274851ab7e9c950f861d03b1a2ec762d3258a3e4e5d8eecdd002fa068",
+      "unchanged": true
+    },
+    "config.py:has_gccataritos": {
+      "kind": "assignment",
+      "baselineAstSha256": "43908ff4e4bb2d398e906fd0e74c57cd52b57358f06ba9b8318ad1a344eb8dc5",
+      "repairedAstSha256": "43908ff4e4bb2d398e906fd0e74c57cd52b57358f06ba9b8318ad1a344eb8dc5",
+      "unchanged": true
+    },
+    "config.py:has_amigacpm": {
+      "kind": "assignment",
+      "baselineAstSha256": "8f4bd1b9e0aa134052a66dab152e5efea774607dcc4ed577d7201f42ec73329e",
+      "repairedAstSha256": "8f4bd1b9e0aa134052a66dab152e5efea774607dcc4ed577d7201f42ec73329e",
+      "unchanged": true
+    }
+  },
+  "nativeTargetChecks": {
+    "allTargetNamesUnchanged": true,
+    "unchangedNonLx386Targets": [
+      "amigacpm",
+      "ataritos",
+      "bbct",
+      "bbct6502",
+      "bbctiny",
+      "bk10dx",
+      "fuzix6303",
+      "lx68k",
+      "lxppc",
+      "lxthumb2",
+      "msdos",
+      "ncpm",
+      "ncpmz",
+      "nncgen",
+      "unixv7"
+    ],
+    "amigacpmDeclarationUnchanged": true,
+    "amigacpm": {
+      "runtime": "rt/amigacpm",
+      "assembler": {
+        "name": "GNU MiNT tools and owned image layout",
+        "sources": [
+          "rt/amigacpm",
+          "scripts"
+        ],
+        "commands": [
+          "m68k-atari-mint-as",
+          "m68k-atari-mint-ld"
+        ],
+        "commandVariables": {}
+      },
+      "executor": {
+        "name": "amigacpmemu",
+        "sources": [
+          "tools/amigacpmemu",
+          "third_party/musashi"
+        ],
+        "commands": [],
+        "commandVariables": {}
+      }
+    }
+  },
+  "baselineDigestReferenceAudit": {
+    "changedPaths": [
+      ".github/workflows/ccpp.yml",
+      ".github/workflows/lx386-llvm.yml",
+      "PLAN.md",
+      "config.py",
+      "doc/amigacpm-image-components.json",
+      "doc/lx386-llvm.md",
+      "doc/native-host-build.md",
+      "doc/production-dependencies.json",
+      "doc/production-dependencies.md",
+      "doc/wasm-portability-roadmap.md",
+      "native_targets.py",
+      "reports/lx386-llvm-20261203/README.md",
+      "reports/lx386-llvm-20261203/remote-start.json",
+      "scripts/build-native.py",
+      "scripts/link-lx386.py",
+      "scripts/verify-production-dependencies.py",
+      "src/toolchains.py",
+      "tests/test_console_input.py",
+      "tests/test_lx386_build.py",
+      "tests/test_lx386_image.py",
+      "tests/test_production_dependencies.py",
+      "tests/test_x86_division.py"
+    ],
+    "searched": "all current tracked readable text files outside reports/",
+    "remainingReferences": [],
+    "passed": true
+  },
+  "canonicalGeneratorFound": false,
+  "fullAmigaExecution": {
+    "performedLocally": false,
+    "reason": "MiNT assembler/linker absent; parent requested no extra installation",
+    "requiredNextEvidence": "fresh hosted C/C++ full Amiga qualification"
+  },
+  "historicalReportsAndFailureLogsModified": false,
+  "passed": true,
+  "reproduction": {
+    "usage": "Run from the repaired clean repository: python3 -c 'import json,sys; a=json.load(open(sys.argv[1])); exec(a[\"reproduction\"][\"python\"]); print(json.dumps(review(\".\"),indent=2))' /path/to/amiga-manifest-repair-review.json",
+    "python": "import ast,copy,hashlib,json,pathlib,subprocess\nBASELINE = \"939b90d340ecc2e3f29662457124f70c87f45a6e\"\nREPAIRED = \"a370917e1a4fa39c5b2e2c83f6d4f7161a9b6227\"\nTREE = \"c824d0deb6200af819605fc610e83bfbb907bab1\"\ndef review(repo):\n    repo = pathlib.Path(repo)\n    def git(*args):\n        return subprocess.check_output([\"git\", \"-C\", str(repo), *args])\n    def blob(commit, path):\n        return git(\"show\", commit + \":\" + path)\n    def digest(raw):\n        return hashlib.sha256(raw).hexdigest()\n    head = git(\"rev-parse\", \"HEAD\").decode().strip()\n    tree = git(\"rev-parse\", \"HEAD^{tree}\").decode().strip()\n    status = git(\"status\", \"--porcelain=v1\").decode()\n    assert (head, tree, status) == (REPAIRED, TREE, \"\")\n    name = \"doc/amigacpm-image-components.json\"\n    old = json.loads(blob(BASELINE, name))\n    new = json.loads(blob(REPAIRED, name))\n    refreshed = copy.deepcopy(old)\n    inputs, deltas = [], []\n    for i, row in enumerate(refreshed[\"inputs\"]):\n        actual = digest(blob(REPAIRED, row[\"path\"]))\n        assert (repo / row[\"path\"]).read_bytes() == blob(REPAIRED, row[\"path\"])\n        pin = new[\"inputs\"][i][\"sha256\"]\n        assert actual == pin\n        inputs.append({\"path\": row[\"path\"], \"pinnedSha256\": pin,\n                       \"actualSha256\": actual, \"matches\": True})\n        if actual != row[\"sha256\"]:\n            deltas.append({\"jsonPointer\": \"/inputs/\" + str(i) + \"/sha256\",\n                           \"path\": row[\"path\"], \"before\": row[\"sha256\"], \"after\": actual})\n        row[\"sha256\"] = actual\n    assert len(inputs) == 7\n    assert [row[\"path\"] for row in deltas] == [\"src/toolchains.py\", \"native_targets.py\"]\n    assert refreshed == new\n    checks = {}\n    def ast_hash(commit, path, kind, name):\n        tree = ast.parse(blob(commit, path))\n        if kind == \"function\":\n            node = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == name)\n        else:\n            node = next(n for n in tree.body if isinstance(n, ast.Assign)\n                        and any(isinstance(t, ast.Name) and t.id == name for t in n.targets))\n        return digest(ast.dump(node, include_attributes=False).encode())\n    for path, kind, names in (\n        (\"src/toolchains.py\", \"function\", (\"buildgasamigacpm\", \"buildgasimpl\")),\n        (\"config.py\", \"assignment\", (\"has_gccataritos\", \"has_amigacpm\"))):\n        for name in names:\n            before = ast_hash(BASELINE, path, kind, name)\n            after = ast_hash(REPAIRED, path, kind, name)\n            assert before == after\n            checks[path + \":\" + name] = {\"kind\": kind, \"baselineAstSha256\": before,\n                                        \"repairedAstSha256\": after, \"unchanged\": True}\n    target_tables = []\n    for commit in (BASELINE, REPAIRED):\n        namespace = {}\n        exec(compile(blob(commit, \"native_targets.py\"), commit + \":native_targets.py\", \"exec\"), namespace)\n        target_tables.append(namespace[\"NATIVE_TARGETS\"])\n    before, after = target_tables\n    assert set(before) == set(after)\n    unchanged = sorted(name for name in before if name != \"lx386\")\n    assert all(before[name] == after[name] for name in unchanged)\n    changed = git(\"diff\", \"--name-only\", BASELINE, REPAIRED).decode().splitlines()\n    old_hashes = {}\n    for path in changed:\n        result = subprocess.run([\"git\", \"-C\", str(repo), \"show\", BASELINE + \":\" + path],\n                                stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)\n        if result.returncode == 0:\n            old_hashes[digest(result.stdout)] = path\n    stale = []\n    paths = git(\"ls-files\", \"-z\").decode().split(\"\\0\")\n    for path in paths:\n        if not path or path.startswith(\"reports/\") or not (repo / path).is_file():\n            continue\n        try:\n            text = (repo / path).read_text()\n        except UnicodeDecodeError:\n            continue\n        for value, changed_path in old_hashes.items():\n            if value in text:\n                stale.append({\"file\": path, \"baselineInput\": changed_path, \"sha256\": value})\n    assert not stale\n    return {\n        \"schemaVersion\": 1,\n        \"scope\": \"Amiga component-record hash repair; no local full Amiga execution claim\",\n        \"baselineCommit\": BASELINE,\n        \"baselineTree\": git(\"rev-parse\", BASELINE + \"^{tree}\").decode().strip(),\n        \"repairedCommit\": head, \"repairedTree\": tree,\n        \"workingTreeClean\": True, \"workingTreeStatusPorcelain\": status,\n        \"componentRecord\": \"doc/amigacpm-image-components.json\",\n        \"componentRecordSha256\": digest(blob(REPAIRED, \"doc/amigacpm-image-components.json\")),\n        \"pinnedInputs\": inputs, \"allSevenPinnedHashesMatch\": True,\n        \"hashFieldDeltas\": deltas, \"exactlyTwoHashFieldDelta\": True,\n        \"allOtherManifestMetadataUnchanged\": True,\n        \"sourceAstChecks\": checks,\n        \"nativeTargetChecks\": {\"allTargetNamesUnchanged\": True,\n            \"unchangedNonLx386Targets\": unchanged,\n            \"amigacpmDeclarationUnchanged\": True, \"amigacpm\": after[\"amigacpm\"]},\n        \"baselineDigestReferenceAudit\": {\"changedPaths\": changed,\n            \"searched\": \"all current tracked readable text files outside reports/\",\n            \"remainingReferences\": stale, \"passed\": True},\n        \"canonicalGeneratorFound\": False,\n        \"fullAmigaExecution\": {\"performedLocally\": False,\n            \"reason\": \"MiNT assembler/linker absent; parent requested no extra installation\",\n            \"requiredNextEvidence\": \"fresh hosted C/C++ full Amiga qualification\"},\n        \"historicalReportsAndFailureLogsModified\": False,\n        \"passed\": True}\n"
+  }
+}

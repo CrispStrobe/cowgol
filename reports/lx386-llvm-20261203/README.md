@@ -2,18 +2,19 @@
 
 ## Current outcome
 
-The checked LLVM provider is implemented in [PR #55](https://github.com/CrispStrobe/cowgol/pull/55)
-and its initial local qualification belongs to commit
-`702efd87db0057fcda946d4c2a857b0fc8397759`, tree
-`c97beecaa13bbcdd5188873d933b7e9f92c29f76`. The implementation is saved
-remotely. The initial hosted i386 job **failed** when the maintained division
-consumer could not find a compiler executable in the clean selected-target
-build. The earlier local consumer run had prior core exports and did not
-exercise that discovery boundary. The failing job and its passing earlier
-steps are preserved below; hosted acceptance and integration remain pending.
-The compatibility job also failed its Amiga component-record check because
-two shared build-input hashes still described the baseline source. Neither
-failed job is accepted as a passing gate.
+The checked LLVM provider is implemented in [PR #55](https://github.com/CrispStrobe/cowgol/pull/55).
+The repaired candidate is `a370917e1a4fa39c5b2e2c83f6d4f7161a9b6227`, tree
+`c824d0deb6200af819605fc610e83bfbb907bab1`, saved remotely and qualified
+locally with 53 focused methods and both isolated integration methods. Its
+clean selected-only build now executes all four maintained consumer methods
+before fixture compilation, with no full-build compiler exports present.
+Fresh hosted acceptance and integration remain pending at this checkpoint.
+
+Initial candidate `702efd87` has two preserved hosted failures: division-test
+compiler discovery in a clean selected build, and stale Amiga component hashes
+for two shared build inputs. The earlier populated-checkout consumer passes
+did not establish clean selected-target discovery. The repair and stronger
+isolated gate address that gap; neither failed job is relabeled as passing.
 
 The implementation selects Clang's integrated assembler and ELF LLD for
 explicit native `lx386` builds, preserves the existing Cowgol backend and
@@ -32,7 +33,10 @@ no public PR was open. PRs #49–54 were already integrated. No pending feature
 was recreated and no historical branch was deleted or overwritten.
 
 Checkpoint `d1b867304e3fecc85236ccdce5ceed790c40c385` saves the initial scope
-and reconciliation. The implementation is `702efd87` above. GitHub objects
+and reconciliation. Initial implementation `702efd87` is followed by repair
+`a370917e`. Evidence checkpoint `d1c4c65d` preserves both original failures;
+normal merge `42432429` retains the repair as a parent of the evidence branch.
+GitHub objects
 were compared with the locally prepared Git tree before each ref update.
 
 ## Implementation and independent review
@@ -61,6 +65,51 @@ at that point. It also checked the actual inventory defaults and the
 new workflow's eligibility. Native LLVM adoption does not reinterpret any
 separately pinned private-corpus GNU results as LLVM evidence.
 
+## Repair and clean local qualification at a370917e
+
+[Qualification summary](local-qualification-a370917e.json),
+[complete integration receipt](local-receipt-a370917e.json),
+[replay summary](local-replay-summary-a370917e.json), and
+[frozen-source verification](local-source-tree-verification-a370917e.json).
+
+The division consumer now checks the same executable locations as the
+console consumer: the canonical export, extensionless internal stage, and
+the internal `.exe` alternative. Its new filesystem regression failed for
+all three stages with the old lookup and passes with the repair. The whole
+integration gate also executes the actual consumers immediately after the
+fresh selected-target build; it asserts canonical exports and `.exe`
+fallbacks are absent, requires the named methods and rejects skips.
+
+The [Amiga component-record review](amiga-manifest-repair-review.json)
+refreshes exactly two digest fields.
+All seven inputs match their source bytes. The Amiga rule and shared helper,
+non-i386 target declarations and Amiga/MiNT selection expressions remain
+unchanged. Full Amiga execution still requires the new hosted compatibility
+gate; this source review alone does not establish that result.
+
+| Gate on clean a370917e | Observed result |
+| --- | --- |
+| Focused controls | 53 methods pass: 18 image/publication, 24 inventory, two console, two division and seven execution-harness methods; no skips |
+| Isolated integration | Two methods pass in 134.701 seconds; 202 recorded commands, 199 successful commands and three required failures |
+| Clean selected consumers | Two console and two division methods pass before fixtures, without canonical or `.exe` compiler exports |
+| Compiler behavior | Six examples, 46 LLVM fixture executions and 46 independently built GNU reference executions retain the unchanged expected outputs/statuses |
+| Failure and recovery | Missing runtime input and both same-size/preserved-mtime provider replacements preserve all 52 prior images, then recover |
+| Source and tool identity | All 695 copied files in each of two cohorts match exact frozen Git blobs; no forbidden GNU witness runs; copied source and installed provider bytes remain unchanged |
+
+The [new clean archive](local-clean-a370917e.zip) and its
+[member manifest](local-clean-a370917e.zip.members.json) preserve full command
+logs, source/provider receipts, fixture inputs/images/results, all three
+compiler stages used by the clean consumer check, and the independent source
+verification. The [focused archive](runtime-a370917e.zip) and its
+[manifest](runtime-a370917e.zip.members.json) preserve the five focused suite
+logs and source-bound receipt. The
+[verifier and packer](prepare-lx386-repair-evidence.py) checks raw local
+evidence against frozen Git blobs and reads back every archive member.
+Consumer tests clean their temporary program
+images; their full logs, frozen source and retained compiler-stage identities
+remain available. The broader arithmetic replay below remains historical
+`702efd87` evidence and is not claimed as a new replay.
+
 ## Initial local qualification at 702efd87
 
 [Machine-readable summary](local-qualification.json),
@@ -68,7 +117,7 @@ separately pinned private-corpus GNU results as LLVM evidence.
 [concise replay receipt](local-replay-summary.json), and
 [frozen-Git source verification](local-source-tree-verification.json).
 
-The final replay used **clean** `702efd87` and preserved the checkout and
+The initial replay used **clean** `702efd87` and preserved the checkout and
 installed tool bytes. All **695 copied files in each of two cohorts** match
 their exact frozen Git blobs: **1,390 independent content/size/hash bindings**.
 The copied source was not merely compared with itself before and after the
@@ -177,7 +226,7 @@ Skipped opt-in placeholders are exclusions. Superseded ready-for-review
 cancellation races are separate from implementation failures.
 
 Complete those hosted gates and compare the prospective main merge tree with
-`c97beecaa13bbcdd5188873d933b7e9f92c29f76` before integrating the implementation.
+`c824d0deb6200af819605fc610e83bfbb907bab1` before integrating the implementation.
 This evidence branch retains a separate routine gate; evidence commits do not
 become compiler/image producers. The earlier saved source and test results
 retain their original identities after integration.

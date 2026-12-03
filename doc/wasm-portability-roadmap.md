@@ -1091,16 +1091,18 @@ Retain credits/history; do not contact upstream without authorization.
 
 ### L05
 
-**Native L05-386 prerequisite (3 December 2026): IMPLEMENTED; HOSTED REPAIR IN PROGRESS.** The
+**Native L05-386 prerequisite (3 December 2026): REPAIRED AND LOCALLY QUALIFIED; HOSTED GATES PENDING.** The
 [LLVM continuation](../reports/lx386-llvm-20261203/README.md) replaces the
 explicitly selected native i386 final-stage default with a checked Clang/LLD
 producer while retaining `COWGOL_LX386_PROVIDER=gnu` for references.
 The [contract](lx386-llvm.md) keeps ELF32 publication, provider identity and
 actual fixture execution separate from full browser packaging. This bounded
 increment does not close L05-386, D03 or installed host-tool runtime closure.
-The first hosted job passed its isolated compiler/provider checks but failed
-the division consumer's clean selected-target compiler discovery. Preserve
-that attempt and qualify the lookup repair with isolated consumer execution.
+Candidate `a370917e` repairs clean selected-target compiler discovery and
+refreshes two reviewed Amiga component hashes. Its 53 focused methods and
+both isolated methods pass, including four actual selected-build consumer
+methods before fixture compilation. Both earlier hosted failures remain
+preserved. Require the fresh hosted gates before integration.
 
 **Package remaining native backends for portable compilation.**
 Owner: one target/ABI maintainer per child task.

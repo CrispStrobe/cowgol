@@ -11,26 +11,24 @@ Cowgol backend/runtime preserves Linux i386 syscalls; an explicit GNU provider
 remains available. The [image contract](doc/lx386-llvm.md) defines static ELF32
 validation, staged publication and selected-provider cache identity.
 
-Implementation `702efd87`, tree `c97beeca`, is saved in
+Repaired candidate `a370917e`, tree `c824d0de`, is saved in
 [PR #55](https://github.com/CrispStrobe/cowgol/pull/55). Its clean local replay
-passes 52 focused methods and both isolated integration methods: six examples,
+passes 53 focused methods and both isolated integration methods: six examples,
 46 unchanged fixture executions, 46 independent GNU comparisons and all
-provider/input failure-preservation and recovery controls. All 695 copied
-source files in each of two cohorts match the frozen Git tree. The
-[continuation report](reports/lx386-llvm-20261203/README.md) preserves the
-source-bound archives, arithmetic checks, independent review and current
-hosted/integration state. The first hosted i386 job passed its image,
-inventory, isolated integration and console steps, then failed because the
-division test did not discover extensionless tools in a clean selected-target
-build. The unchanged failing archive/log and scope of its passing steps are
-preserved. Repair that lookup and include these consumers in the isolated
-gate before accepting a new candidate. Hosted gates remain separate from
-local passes. The compatibility job also rejected two stale shared-input
-hashes in the Amiga component record before isolated execution; preserve
-that failure and refresh the reviewed source identities. This is a native prerequisite
-for L05-386; full browser packaging, installed host-tool runtime closure,
-other target providers and D03 SDK attribution remain open. The normal
-aggregate remains eight targets and package-wide policy satisfaction is false.
+provider/input failure-preservation and recovery controls. Four maintained
+consumer methods run immediately after a clean selected-target build, before
+fixtures, with no canonical full-build compiler exports present. All 695
+copied source files in each of two cohorts match the frozen Git tree.
+
+The [continuation report](reports/lx386-llvm-20261203/README.md) preserves the
+initial `702efd87` results and both original hosted failures. The repair adds
+extensionless compiler discovery and refreshes two reviewed shared-input
+hashes in the Amiga component record. No earlier failure is relabeled as a
+pass; fresh current-head hosted gates and prospective merge-tree equality
+remain required before integration. This is a native prerequisite for
+L05-386; full browser packaging, installed host-tool runtime closure, other
+target providers and D03 SDK attribution remain open. The normal aggregate
+remains eight targets and package-wide policy satisfaction is false.
 
 ## Native provider cache continuation — 3 December 2026
 
