@@ -14,6 +14,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,8 +22,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def native_tool(name):
     kind = name.split("-", 1)[0]
-    for path in (ROOT / "bin" / name,
-                 ROOT / ".obj/src" / kind / ("+" + name) / (name + ".exe")):
+    folder = ROOT / ".obj/src" / kind / ("+" + name)
+    for path in (ROOT / "bin" / name, folder / name, folder / (name + ".exe")):
         if path.is_file() and os.access(path, os.X_OK):
             return path
     return None
@@ -153,6 +154,27 @@ class X86DivisionTests(unittest.TestCase):
         binary = self.compile("lx386", program)
         result = self.execute("lx386", binary)
         self.assertEqual(result.stdout, expected)
+
+    def test_i386_divmods32_discovers_internal_stages_without_exports(self):
+        # A selected target builds these stage executables internally without
+        # the bin/ exports supplied by core/full. Recreate that filesystem
+        # contract independently of any existing build in the real checkout.
+        names = ("cowfe-for-80386-with-nncgen", "cowbe-for-80386-with-ncgen",
+                 "cowlink-for-lx386-with-ncgen")
+        with mock.patch.dict(globals(), {"ROOT": self.work}):
+            self.assertFalse((ROOT / "bin").exists())
+            for name in names:
+                with self.subTest(stage=name):
+                    stage = ROOT / ".obj/src" / name.split("-", 1)[0] / ("+" + name) / name
+                    stage.parent.mkdir(parents=True)
+                    stage.write_text(f"#!{sys.executable}\nprint({name!r})\n")
+                    stage.chmod(0o644)
+                    self.assertIsNone(native_tool(name), "non-executable stage was selected")
+                    stage.chmod(0o755)
+                    selected = native_tool(name)
+                    self.assertIsNotNone(selected, "selected-target stage needs no bin export")
+                    result = self.command([selected])
+                    self.assertEqual(result.stdout, name + "\n")
 
     def test_hardware_divide_by_zero_does_not_take_the_minus_one_shortcut(self):
         for target, widths in (("lx386", (8, 16, 32)), ("msdos", (8, 16))):

@@ -16,6 +16,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -228,9 +229,59 @@ class Lx386BuildTests(unittest.TestCase):
         for relative, expected in images.items():
             self.assertEqual(digest(self.source / relative), expected, relative)
 
+    def selected_consumers(self):
+        # A selected-only build has its own exports and extensionless internal
+        # compiler stages. A prior full/core build used to hide a broken
+        # consumer lookup by supplying the canonical bin/ filenames instead.
+        names = ("cowfe-for-80386-with-nncgen", "cowbe-for-80386-with-ncgen",
+                 "cowlink-for-lx386-with-ncgen")
+        inputs = {}
+        for name in names:
+            self.assertFalse((self.source / "bin" / name).exists(),
+                             "canonical full-build export would mask selected-only tool discovery")
+            kind = name.split("-", 1)[0]
+            folder = self.source / ".obj/src" / kind / ("+" + name)
+            self.assertFalse((folder / (name + ".exe")).exists(),
+                             "extension-suffixed compiler would mask extensionless tool discovery")
+            stage = folder / name
+            self.assertTrue(stage.is_file() and os.access(stage, os.X_OK), str(stage))
+            inputs[name] = file_identity(stage)
+        self.record["cleanSelectedCompilerInputs"] = inputs
+        self.record["canonicalCompilerExportsAbsent"] = list(names)
+        previous = self.environment.get("COWGOL_REQUIRE_NATIVE_TESTS")
+        self.environment["COWGOL_REQUIRE_NATIVE_TESTS"] = "1"
+        suites = []
+        try:
+            for label, filename, selected, required in (
+                    ("selected-console-consumers", "test_console_input.py", "lx386",
+                     ("test_codegen_lx386", "test_input_lx386")),
+                    ("selected-divmod-consumer", "test_x86_division.py", "i386_divmods32",
+                     ("test_i386_divmods32_runtime_helper",
+                      "test_i386_divmods32_discovers_internal_stages_without_exports"))):
+                result = self.command(label, [sys.executable, "-m", "unittest", "discover", "-s", "tests",
+                                              "-p", filename, "-k", selected, "-v"])
+                output = result.stdout + result.stderr
+                count = re.search(rb"\nRan (\d+) tests? in ", output)
+                self.assertIsNotNone(count, output.decode(errors="replace"))
+                methods = int(count.group(1))
+                self.assertGreaterEqual(methods, len(required), output.decode(errors="replace"))
+                for name in required:
+                    self.assertIn((name + " (").encode(), output)
+                self.assertIn(b"\nOK\n", output)
+                self.assertNotIn(b"skipped", output.lower())
+                suites.append({"file": filename, "filter": selected, "methods": methods,
+                               "exitStatus": result.returncode, "skips": 0})
+        finally:
+            if previous is None:
+                self.environment.pop("COWGOL_REQUIRE_NATIVE_TESTS")
+            else:
+                self.environment["COWGOL_REQUIRE_NATIVE_TESTS"] = previous
+        self.record.update(cleanSelectedConsumerMethods=sum(suite["methods"] for suite in suites),
+                           cleanSelectedConsumerSuites=suites)
+        self.save_receipt()
+
     def test_isolated_default_target_fixtures_and_provider_recovery(self):
         providers = self.selected_wrappers()
-        self.qemu_wrapper()
         driver = load_module("isolated_lx386_image", self.source / "scripts/link-lx386.py")
         self.build("default-target", "target/lx386")
         graph = (self.source / ".obj/build.ninja").read_text()
@@ -251,6 +302,10 @@ class Lx386BuildTests(unittest.TestCase):
         initial_receipt = self.check_receipt(providers, "default-toolchain")
         self.assertIn(b"ninja: no work to do.", self.build("default-target-unchanged", "target/lx386").stdout)
 
+        self.selected_consumers()
+        # The logger below records the fixture cohort only. The selected
+        # consumer suites retain their separate real execution/test logs.
+        self.qemu_wrapper()
         result = self.build("default-fixtures", "check/lx386")
         shutil.copyfile(self.source / ".obj/build.ninja", self.case / "default-check.ninja")
         self.assertEqual(result.stdout.count(b"] TEST tests/+tests/+tests-lx386/"), 46)
