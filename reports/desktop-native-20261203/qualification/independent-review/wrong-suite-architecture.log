@@ -1,0 +1,14 @@
+setUpClass (__main__.PermissiveNativeBuildTests) ... ERROR
+
+======================================================================
+ERROR: setUpClass (__main__.PermissiveNativeBuildTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cowgol-pr71-review-9rsf00v6/tests/test_permissive_native_build.py", line 49, in setUpClass
+    raise RuntimeError(f"direct native gate requires Linux/{expected}; "
+RuntimeError: direct native gate requires Linux/aarch64; observed Linux/x86_64
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.001s
+
+FAILED (errors=1)

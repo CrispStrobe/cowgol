@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "scope": "ncgen versus nncgen generated C fixed point",
+  "sourceCommit": "fd9005777fd9e0a3210c81d480536f4bd178fe22",
+  "host": {
+    "system": "Linux",
+    "architecture": "x86_64"
+  },
+  "tools": [
+    {
+      "tool": "cowfe",
+      "bytes": 759571,
+      "sha256": "cd779f195d6482864feda53502d91e08577201d0057b0253619e6eef9d6a94fc"
+    },
+    {
+      "tool": "cowbe",
+      "bytes": 466835,
+      "sha256": "95dd0589bfc1bc4bfc1c74faf3d77d30ef593e1e99557a07c065577b5433b8d1"
+    },
+    {
+      "tool": "cowlink",
+      "bytes": 168457,
+      "sha256": "da37750e146c460b64550ddeab2ac1bfdf7ae00964f0681ebeb494a829195fcb"
+    },
+    {
+      "tool": "cowwrap",
+      "bytes": 102636,
+      "sha256": "f322f4f869439de2e7ef2f89d45db483fea43be6cb8daa01c8593eb3378adb6d"
+    }
+  ]
+}
