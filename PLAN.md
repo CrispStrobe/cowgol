@@ -14,8 +14,11 @@ Main and master include the ARM/Thumb-2 implementation from
 [#57](https://github.com/CrispStrobe/cowgol/pull/57) at `43c9e6fc`.
 [#58](https://github.com/CrispStrobe/cowgol/pull/58) preserves supplementary evidence.
 The native EM44 pilot in [#61](https://github.com/CrispStrobe/cowgol/pull/61)
-requires its remaining hosted gates before integration. Keep the existing
-production defaults, target IDs and source-bound qualification.
+is on main and master at `f4311ec3`. Its hosted gate ran the interpreter and
+Linux i386, with 7 static checks and 141 live comparisons. The external EM44
+ingress is now on [ACK main](https://github.com/CrispStrobe/ack/pull/130).
+Brickwright adoption still needs a qualified package and execution receipt.
+Keep the existing production defaults and target IDs until that receipt exists.
 
 ### New task ownership and acceptance
 
