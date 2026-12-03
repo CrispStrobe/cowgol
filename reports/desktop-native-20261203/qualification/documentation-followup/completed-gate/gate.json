@@ -1,0 +1,378 @@
+{
+  "actualCheckoutCommit": "b581e8586c72f2eaa09bf9db35513aaa1c6e2bd7",
+  "alerts": [],
+  "allFourLatestCheckoutSourcesVerified": true,
+  "allFourLatestJobsPassed": true,
+  "artifactPayloadDeepAuditRepeated": false,
+  "baseAtObservation": {
+    "commit": "ed7ba7e5b5a5087ea5d204488daf9baaacfeedc2",
+    "name": "main"
+  },
+  "counts": {
+    "historicalWorkflowRuns": 9,
+    "permittedSkipped": 12,
+    "requiredJobs": 4,
+    "requiredPending": 0,
+    "requiredSuccess": 4,
+    "selectedWorkflowRuns": 10,
+    "workflowRuns": 19
+  },
+  "expectedTree": "a4ad63ebfe6a88db30b0e5d0b24436f98be1569b",
+  "history": {
+    "cancelledQueuedRetry": {
+      "conclusion": "cancelled",
+      "executionClaim": null,
+      "jobId": 144406550276,
+      "record": "history/superseded-retry-144406550276.json",
+      "reportedSteps": null,
+      "runId": 47147836227
+    },
+    "originalFailure": {
+      "classification": "Launchpad PPA HTTP503, then apt exit100 before compilation",
+      "completeLog": {
+        "archiveMember": "logs/job-144400686288.log",
+        "bytes": 27723,
+        "decodedUtf16CodeUnits": 27569,
+        "file": "job-144400686288.log",
+        "jobId": 144400686288,
+        "scope": "historical completed attempt",
+        "sha256": "1dc3eabcf5470660f6d6b1e38ae1c151aae38cb9b71db6c8d9e963a401922933",
+        "transportVerified": true,
+        "utf16RunningSum32": 2272075627,
+        "utf16Sum32": 2844603
+      },
+      "conclusion": "failure",
+      "jobId": 144400686288,
+      "record": "history/failure-144400686288.json",
+      "runId": 47147836227
+    },
+    "supersededCgenSuccess": {
+      "completeLog": {
+        "archiveMember": "logs/job-144400687320.log",
+        "bytes": 35692,
+        "decodedUtf16CodeUnits": 35538,
+        "file": "job-144400687320.log",
+        "jobId": 144400687320,
+        "scope": "historical completed attempt",
+        "sha256": "0864f791e3b8d51731fc04feb150260922d4ac225e2c9cc319adc194b7cda7c4",
+        "transportVerified": true,
+        "utf16RunningSum32": 592663036,
+        "utf16Sum32": 3680225
+      },
+      "conclusion": "success",
+      "countedTowardCurrentGate": false,
+      "jobId": 144400687320,
+      "runId": 47147836291
+    }
+  },
+  "latestRequiredJobs": [
+    {
+      "allReportedStepsSuccessful": true,
+      "checkoutCommit": "b581e8586c72f2eaa09bf9db35513aaa1c6e2bd7",
+      "checkoutLogExcerpts": [
+        "2026-12-03T16:36:28.2840097Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +b581e8586c72f2eaa09bf9db35513aaa1c6e2bd7:refs/remotes/pull/72/merge",
+        "2026-12-03T16:36:35.4167270Z HEAD is now at b581e85 Merge 852248485abb1dc00dccbdae85480c3ac66202aa into 6ebaaa292ffb0454f400f927b204b759df913246",
+        "2026-12-03T16:36:35.4312447Z b581e8586c72f2eaa09bf9db35513aaa1c6e2bd7"
+      ],
+      "checkoutTree": "a4ad63ebfe6a88db30b0e5d0b24436f98be1569b",
+      "completeLog": {
+        "archiveMember": "logs/job-144411612515.log",
+        "bytes": 1096049,
+        "decodedUtf16CodeUnits": 1095847,
+        "file": "job-144411612515.log",
+        "jobId": 144411612515,
+        "scope": "current required job",
+        "sha256": "28045afbba3d6bac9ee0f65bb204aedea39e1828952c548f59c11e0b74c57f75",
+        "transportVerified": true,
+        "utf16RunningSum32": 1469284616,
+        "utf16Sum32": 83217268
+      },
+      "conclusion": "success",
+      "elapsedLogSeconds": 622.619,
+      "firstLogTimestamp": "2026-12-03T16:36:26.8193899Z",
+      "inProgressSteps": [],
+      "job": "build-linux",
+      "jobId": 144411612515,
+      "kind": "required",
+      "lastLogTimestamp": "2026-12-03T16:46:49.4386971Z",
+      "receiptSourceCommits": [],
+      "reportedStepCount": 16,
+      "runId": 47150860164,
+      "status": "completed",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47150860164/job/144411612515",
+      "workflow": "C/C++ CI"
+    },
+    {
+      "allReportedStepsSuccessful": true,
+      "checkoutCommit": "b581e8586c72f2eaa09bf9db35513aaa1c6e2bd7",
+      "checkoutLogExcerpts": [
+        "2026-12-03T16:51:37.3548083Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +b581e8586c72f2eaa09bf9db35513aaa1c6e2bd7:refs/remotes/pull/72/merge",
+        "2026-12-03T16:51:42.0575764Z HEAD is now at b581e85 Merge 852248485abb1dc00dccbdae85480c3ac66202aa into 6ebaaa292ffb0454f400f927b204b759df913246",
+        "2026-12-03T16:51:42.0668436Z b581e8586c72f2eaa09bf9db35513aaa1c6e2bd7"
+      ],
+      "checkoutTree": "a4ad63ebfe6a88db30b0e5d0b24436f98be1569b",
+      "completeLog": {
+        "archiveMember": "logs/job-144411684732.log",
+        "bytes": 35699,
+        "decodedUtf16CodeUnits": 35545,
+        "file": "job-144411684732.log",
+        "jobId": 144411684732,
+        "scope": "current required job",
+        "sha256": "67035b46121be352650dac3b07412517c112f84bbe637c74e47a4057a93b12a6",
+        "transportVerified": true,
+        "utf16RunningSum32": 662149572,
+        "utf16Sum32": 3682928
+      },
+      "conclusion": "success",
+      "elapsedLogSeconds": 73.649,
+      "firstLogTimestamp": "2026-12-03T16:51:36.0608362Z",
+      "inProgressSteps": [],
+      "job": "cgen-host",
+      "jobId": 144411684732,
+      "kind": "required",
+      "lastLogTimestamp": "2026-12-03T16:52:49.7099119Z",
+      "receiptSourceCommits": [],
+      "reportedStepCount": 6,
+      "runId": 47150860604,
+      "status": "completed",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47150860604/job/144411684732",
+      "workflow": "Brickwright C bridge"
+    },
+    {
+      "allReportedStepsSuccessful": true,
+      "checkoutCommit": "b581e8586c72f2eaa09bf9db35513aaa1c6e2bd7",
+      "checkoutLogExcerpts": [
+        "2026-12-03T16:14:48.7057153Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +b581e8586c72f2eaa09bf9db35513aaa1c6e2bd7:refs/remotes/pull/72/merge",
+        "2026-12-03T16:14:52.8034559Z HEAD is now at b581e85 Merge 852248485abb1dc00dccbdae85480c3ac66202aa into 6ebaaa292ffb0454f400f927b204b759df913246",
+        "2026-12-03T16:14:52.8088094Z b581e8586c72f2eaa09bf9db35513aaa1c6e2bd7",
+        "2026-12-03T16:15:09.8250138Z   \"sourceCommit\": \"b581e8586c72f2eaa09bf9db35513aaa1c6e2bd7\","
+      ],
+      "checkoutTree": "a4ad63ebfe6a88db30b0e5d0b24436f98be1569b",
+      "completeLog": {
+        "archiveMember": "logs/job-144400687452.log",
+        "bytes": 68911,
+        "decodedUtf16CodeUnits": 68829,
+        "file": "job-144400687452.log",
+        "jobId": 144400687452,
+        "scope": "current required job",
+        "sha256": "f1447a8a904ffa3a675ac030958241082220ba72c845a62faaf83679dff75e6d",
+        "transportVerified": true,
+        "utf16RunningSum32": 3933146756,
+        "utf16Sum32": 5864644
+      },
+      "conclusion": "success",
+      "elapsedLogSeconds": 1181.496,
+      "firstLogTimestamp": "2026-12-03T16:14:47.2331467Z",
+      "inProgressSteps": [],
+      "job": "linux-native",
+      "jobId": 144400687452,
+      "kind": "required",
+      "lastLogTimestamp": "2026-12-03T16:34:28.7292444Z",
+      "receiptSourceCommits": [
+        "b581e8586c72f2eaa09bf9db35513aaa1c6e2bd7"
+      ],
+      "reportedStepCount": 12,
+      "runId": 47147836256,
+      "status": "completed",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47147836256/job/144400687452",
+      "workflow": "Direct native tools and static musl outputs"
+    },
+    {
+      "allReportedStepsSuccessful": true,
+      "checkoutCommit": "b581e8586c72f2eaa09bf9db35513aaa1c6e2bd7",
+      "checkoutLogExcerpts": [
+        "2026-12-03T16:12:59.5805359Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +b581e8586c72f2eaa09bf9db35513aaa1c6e2bd7:refs/remotes/pull/72/merge",
+        "2026-12-03T16:13:04.4045411Z HEAD is now at b581e85 Merge 852248485abb1dc00dccbdae85480c3ac66202aa into 6ebaaa292ffb0454f400f927b204b759df913246",
+        "2026-12-03T16:13:04.4147209Z b581e8586c72f2eaa09bf9db35513aaa1c6e2bd7",
+        "2026-12-03T16:13:39.0807701Z   \"sourceCommit\": \"b581e8586c72f2eaa09bf9db35513aaa1c6e2bd7\","
+      ],
+      "checkoutTree": "a4ad63ebfe6a88db30b0e5d0b24436f98be1569b",
+      "completeLog": {
+        "archiveMember": "logs/job-144400687965.log",
+        "bytes": 68698,
+        "decodedUtf16CodeUnits": 68616,
+        "file": "job-144400687965.log",
+        "jobId": 144400687965,
+        "scope": "current required job",
+        "sha256": "faa4284168d0cd2af2340b84761bc46f1401e50dcad905cf3154318aa2dd54e7",
+        "transportVerified": true,
+        "utf16RunningSum32": 2862908004,
+        "utf16Sum32": 5852730
+      },
+      "conclusion": "success",
+      "elapsedLogSeconds": 1278.533,
+      "firstLogTimestamp": "2026-12-03T16:12:58.2692992Z",
+      "inProgressSteps": [],
+      "job": "linux-native-arm64",
+      "jobId": 144400687965,
+      "kind": "required",
+      "lastLogTimestamp": "2026-12-03T16:34:16.8024386Z",
+      "receiptSourceCommits": [
+        "b581e8586c72f2eaa09bf9db35513aaa1c6e2bd7"
+      ],
+      "reportedStepCount": 12,
+      "runId": 47147836256,
+      "status": "completed",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47147836256/job/144400687965",
+      "workflow": "Direct native tools and static musl outputs"
+    }
+  ],
+  "observationScope": "Pre-merge hosted gate snapshot; later integration receipts are separate.",
+  "observedUtc": "2026-12-03T16:54:20Z",
+  "permittedSkippedJobs": [
+    {
+      "conclusion": "skipped",
+      "inProgressSteps": [],
+      "job": "retro / ${{ matrix.target }}",
+      "jobId": 144411603456,
+      "kind": "permitted-label-skip",
+      "runId": 47150860250,
+      "status": "completed",
+      "workflow": "Brickwright CP-M and DOS"
+    },
+    {
+      "conclusion": "skipped",
+      "inProgressSteps": [],
+      "job": "stc89c52rc",
+      "jobId": 144411674261,
+      "kind": "permitted-label-skip",
+      "runId": 47150860480,
+      "status": "completed",
+      "workflow": "Brickwright 8051"
+    },
+    {
+      "conclusion": "skipped",
+      "inProgressSteps": [],
+      "job": "riscv32-console",
+      "jobId": 144411717445,
+      "kind": "permitted-label-skip",
+      "runId": 47150860276,
+      "status": "completed",
+      "workflow": "Brickwright RV32 console"
+    },
+    {
+      "conclusion": "skipped",
+      "inProgressSteps": [],
+      "job": "compiler-tools",
+      "jobId": 144411603709,
+      "kind": "permitted-label-skip",
+      "runId": 47150860070,
+      "status": "completed",
+      "workflow": "Brickwright WebAssembly"
+    },
+    {
+      "conclusion": "skipped",
+      "inProgressSteps": [],
+      "job": "wasm32",
+      "jobId": 144411672096,
+      "kind": "permitted-label-skip",
+      "runId": 47150860070,
+      "status": "completed",
+      "workflow": "Brickwright WebAssembly"
+    },
+    {
+      "conclusion": "skipped",
+      "inProgressSteps": [],
+      "job": "plan",
+      "jobId": 144411604522,
+      "kind": "permitted-label-skip",
+      "runId": 47150860283,
+      "status": "completed",
+      "workflow": "Brickwright target artifacts"
+    },
+    {
+      "conclusion": "skipped",
+      "inProgressSteps": [],
+      "job": "artifact / ${{ matrix.target }}",
+      "jobId": 144411688987,
+      "kind": "permitted-label-skip",
+      "runId": 47150860283,
+      "status": "completed",
+      "workflow": "Brickwright target artifacts"
+    },
+    {
+      "conclusion": "skipped",
+      "inProgressSteps": [],
+      "job": "rp2040-sram",
+      "jobId": 144411603000,
+      "kind": "permitted-label-skip",
+      "runId": 47150860034,
+      "status": "completed",
+      "workflow": "Brickwright RP2040 SRAM"
+    },
+    {
+      "conclusion": "skipped",
+      "inProgressSteps": [],
+      "job": "firmware / ${{ matrix.target }}",
+      "jobId": 144411604525,
+      "kind": "permitted-label-skip",
+      "runId": 47150860023,
+      "status": "completed",
+      "workflow": "Brickwright embedded boards"
+    },
+    {
+      "conclusion": "skipped",
+      "inProgressSteps": [],
+      "job": "plan",
+      "jobId": 144411712642,
+      "kind": "permitted-label-skip",
+      "runId": 47150860023,
+      "status": "completed",
+      "workflow": "Brickwright embedded boards"
+    },
+    {
+      "conclusion": "skipped",
+      "inProgressSteps": [],
+      "job": "eater6502-rom",
+      "jobId": 144411604734,
+      "kind": "permitted-label-skip",
+      "runId": 47150860604,
+      "status": "completed",
+      "workflow": "Brickwright C bridge"
+    },
+    {
+      "conclusion": "skipped",
+      "inProgressSteps": [],
+      "job": "avr-profiles",
+      "jobId": 144411604964,
+      "kind": "permitted-label-skip",
+      "runId": 47150860604,
+      "status": "completed",
+      "workflow": "Brickwright C bridge"
+    }
+  ],
+  "pullRequest": 72,
+  "pullRequestHead": "852248485abb1dc00dccbdae85480c3ac66202aa",
+  "repository": "CrispStrobe/cowgol",
+  "repositoryOrRemoteMutationPerformedByMonitor": false,
+  "requiredWorkflowsRefreshed": 3,
+  "schemaVersion": 1,
+  "sourceTreeEqualityProof": {
+    "headToCheckoutComparison": {
+      "ahead_by": 1,
+      "base": "852248485abb1dc00dccbdae85480c3ac66202aa",
+      "base_commit": {
+        "html_url": "https://github.com/CrispStrobe/cowgol/commit/852248485abb1dc00dccbdae85480c3ac66202aa",
+        "sha": "852248485abb1dc00dccbdae85480c3ac66202aa",
+        "url": "https://api.github.com/repos/CrispStrobe/cowgol/commits/852248485abb1dc00dccbdae85480c3ac66202aa"
+      },
+      "behind_by": 0,
+      "files": [],
+      "head": "b581e8586c72f2eaa09bf9db35513aaa1c6e2bd7",
+      "merge_base_commit": {
+        "html_url": "https://github.com/CrispStrobe/cowgol/commit/852248485abb1dc00dccbdae85480c3ac66202aa",
+        "sha": "852248485abb1dc00dccbdae85480c3ac66202aa",
+        "url": "https://api.github.com/repos/CrispStrobe/cowgol/commits/852248485abb1dc00dccbdae85480c3ac66202aa"
+      },
+      "repository_full_name": "CrispStrobe/cowgol",
+      "status": "ahead",
+      "too_large": null,
+      "total_commits": 1
+    },
+    "headTreeCheck": {
+      "command": "git -C /tmp/cowgol-continue-20261203 rev-parse 852248485abb1dc00dccbdae85480c3ac66202aa^{tree}",
+      "exitCode": 0,
+      "output": "a4ad63ebfe6a88db30b0e5d0b24436f98be1569b"
+    }
+  }
+}
