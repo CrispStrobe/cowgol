@@ -14,6 +14,8 @@ with the em44 and linux386 platforms).
 """
 
 import argparse
+from contextlib import ExitStack
+import importlib.util
 import os
 from pathlib import Path
 import shutil
@@ -24,7 +26,12 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 RUNTIME = ROOT / "rt/em"
 TARGETS = ("em44", "linux386")
-EOUT_MAGIC = 0x0EAD
+ACK_INPUT_SUFFIXES = (".c", ".e", ".k", ".m", ".o", ".a")
+MAX_DIAGNOSTIC_BYTES = 64 * 1024
+MAX_MODULE_BYTES = 64 * 1024 * 1024
+_image_spec = importlib.util.spec_from_file_location("cowgol_em_image", ROOT / "scripts/em_image.py")
+_image = importlib.util.module_from_spec(_image_spec)
+_image_spec.loader.exec_module(_image)
 
 
 class BuildError(RuntimeError):
@@ -32,15 +39,29 @@ class BuildError(RuntimeError):
 
 
 def tool(bindir, name):
-    path = Path(bindir) / (name + "-with-ncgen")
+    path = Path(bindir).resolve() / (name + "-with-ncgen")
     if not path.is_file():
         raise BuildError("missing Cowgol stage %s (build it with scripts/build-native.py %s)"
                          % (path, "bin/" + path.name))
     return path
 
 
-def run(argv, cwd=ROOT, env=None, timeout=300):
-    result = subprocess.run([str(x) for x in argv], cwd=cwd, env=env, capture_output=True, timeout=timeout)
+def run(argv, cwd=ROOT, env=None, timeout=300, stdout_observer=None):
+    command = [str(x) for x in argv]
+    try:
+        # A broken provider must not fill an unbounded in-memory pipe.
+        with tempfile.TemporaryFile() as stdout, tempfile.TemporaryFile() as stderr:
+            result = subprocess.run(command, cwd=cwd, env=env, stdout=stdout,
+                                    stderr=stderr, timeout=timeout)
+            if result.returncode == 0 and stdout_observer is not None:
+                stdout.seek(0)
+                stdout_observer(stdout)
+            stdout.seek(0)
+            stderr.seek(0)
+            result.stdout = stdout.read(MAX_DIAGNOSTIC_BYTES)
+            result.stderr = stderr.read(MAX_DIAGNOSTIC_BYTES)
+    except (OSError, subprocess.SubprocessError) as error:
+        raise BuildError("%s could not complete: %s" % (Path(command[0]).name, error)) from error
     if result.returncode != 0:
         raise BuildError("%s failed (%d):\n%s%s" % (Path(str(argv[0])).name, result.returncode,
                                                    result.stdout.decode(errors="replace"),
@@ -48,40 +69,226 @@ def run(argv, cwd=ROOT, env=None, timeout=300):
     return result
 
 
-def compile_em(source, output, bindir, includes=(), work=None):
-    """Compile one Cowgol program (plus the EM runtime) to readable EM."""
-    source = Path(source).resolve()
-    with tempfile.TemporaryDirectory(dir=work) as scratch:
-        scratch = Path(scratch)
-        dirs = [source.parent, ROOT / "rt", RUNTIME] + [Path(d).resolve() for d in includes]
-        flags = ["-I%s/" % d for d in dict.fromkeys(dirs)]
-        cob, coo, rtcoo = scratch / "main.cob", scratch / "main.coo", scratch / "cowgol.coo"
-        run([tool(bindir, "cowfe-for-em")] + flags + [source, cob])
-        run([tool(bindir, "cowbe-for-em"), cob, coo])
-        run([Path(bindir) / "cowwrap-with-ncgen", RUNTIME / "cowgol.cos", rtcoo])
-        run([tool(bindir, "cowlink-for-em"), "-o", output, coo, rtcoo])
-    text = Path(output).read_bytes()
-    if not text.startswith(b" mes 2,4,4\n"):
-        raise BuildError("cowlink did not produce an EM44 module")
+def input_file(path):
+    try:
+        path = Path(path).resolve(strict=True)
+    except OSError as error:
+        raise BuildError("cannot read input %s: %s" % (path, error)) from error
+    if not path.is_file():
+        raise BuildError("input must be a regular file: %s" % path)
+    return path
+
+
+def protected_files(bindir):
+    """Explicit compiler/runtime inputs that publication must never replace."""
+    stages = [tool(bindir, name) for name in
+              ("cowfe-for-em", "cowbe-for-em", "cowlink-for-em", "cowwrap")]
+    return stages + [Path(__file__).resolve(), ROOT / "scripts/em_image.py"] + list(RUNTIME.glob("*"))
+
+
+def check_destination(output, inputs):
+    # Keep the leaf path: resolve() here would turn a symlink into its victim.
+    output = Path(output).absolute()
+    if any(ord(character) < 32 for path in (output, output.resolve()) for character in str(path)):
+        raise BuildError("output paths must not contain control characters")
+    if output.is_symlink() or output.exists() and (
+            not output.is_file() or output.stat().st_nlink != 1):
+        raise BuildError("output must be a regular file without symlink or hardlink aliases: %s" % output)
+    for original in inputs:
+        original = Path(original)
+        if (output.resolve() == original.resolve() or
+                original.is_dir() and output.resolve().is_relative_to(original.resolve()) or
+                output.exists() and original.exists() and output.samefile(original)):
+            raise BuildError("output must not overwrite an input, provider or another output: %s" % output)
     return output
 
 
-def ack_build(ack, module, output, target="em44", optimize=False):
-    """Build readable EM through ACK's external-EM ingress with the C runtime."""
+def publish(outputs, inputs):
+    """Stage every file before replacing any destination; roll back rename errors.
+
+    Each replacement is atomic. The pair is not a crash-atomic transaction;
+    ordinary publication errors restore earlier files while this process lives.
+    """
+    destinations = [Path(destination).absolute() for _, destination, _ in outputs]
+    with ExitStack() as cleanup:
+        prepared = []
+        retained = set()
+        for index, (source, destination, mode) in enumerate(outputs):
+            protected = list(inputs) + destinations[:index] + destinations[index + 1:]
+            destination = check_destination(destination, protected)
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            stage = Path(tempfile.mkdtemp(prefix=".cowgol-em-publish-", dir=destination.parent))
+            cleanup.callback(lambda path=stage: None if path in retained else shutil.rmtree(path))
+            candidate = stage / "candidate"
+            shutil.copyfile(source, candidate)
+            candidate.chmod(mode)
+            previous = None
+            if destination.exists():
+                previous = stage / "previous"
+                shutil.copy2(destination, previous)
+            prepared.append((candidate, destination, previous, protected))
+        # Copying either new file or either backup may fail. Neither output has
+        # been touched at this point, even when they live on different volumes.
+        for _, destination, _, protected in prepared:
+            check_destination(destination, protected)
+        completed = []
+        try:
+            for candidate, destination, previous, protected in prepared:
+                check_destination(destination, protected)
+                candidate.replace(destination)
+                completed.append((destination, previous))
+        except (OSError, BuildError) as error:
+            failures = []
+            for destination, previous in reversed(completed):
+                try:
+                    if previous is None:
+                        destination.unlink()
+                    else:
+                        previous.replace(destination)
+                except OSError as restore_error:
+                    recovery = ""
+                    if previous is not None:
+                        retained.add(previous.parent)
+                        recovery = "; previous bytes retained at %s" % previous
+                    failures.append("%s: %s%s" % (destination, restore_error, recovery))
+            if failures:
+                raise BuildError("publication failed (%s); rollback failed: %s" %
+                                 (error, "; ".join(failures))) from error
+            raise
+
+
+def validate_module(path):
+    if (path.is_symlink() or not path.is_file() or
+            path.stat().st_nlink != 1 or not 11 <= path.stat().st_size <= MAX_MODULE_BYTES):
+        raise BuildError("cowlink did not produce a bounded regular EM44 module")
+    with path.open("rb") as stream:
+        if stream.read(10) != b" mes 2,4,4":
+            raise BuildError("cowlink did not produce an EM44 module")
+        if stream.read(1) != b"\n":
+            raise BuildError("cowlink did not produce an EM44 module")
+
+
+def compile_em(source, output, bindir, includes=(), work=None, dependencies=None):
+    """Compile one Cowgol program (plus the EM runtime) to readable EM."""
+    source = input_file(source)
+    inputs = [source] + protected_files(bindir)
+    output = check_destination(output, inputs)
+    with tempfile.TemporaryDirectory(dir=work) as scratch:
+        scratch = Path(scratch)
+        module = scratch / "program.e"
+        dirs = [source.parent, ROOT / "rt", RUNTIME] + [Path(d).resolve() for d in includes]
+        flags = ["-I%s/" % d for d in dict.fromkeys(dirs)]
+        cob, coo, rtcoo = scratch / "main.cob", scratch / "main.coo", scratch / "cowgol.coo"
+        opened = []
+
+        def observe_inputs(stdout):
+            # LexerIncludeFile prints the actual opened paths. Use its complete
+            # trace instead of guessing Cowgol include syntax/search precedence.
+            # The diagnostic excerpt may be truncated; this stream is not.
+            while True:
+                line = stdout.readline(MAX_DIAGNOSTIC_BYTES + 1)
+                if not line:
+                    break
+                if len(line) > MAX_DIAGNOSTIC_BYTES:
+                    raise BuildError("Cowgol input trace line exceeds the diagnostic limit")
+                line = line.lstrip(b" ")
+                if line.startswith(b"> "):
+                    name = Path(os.fsdecode(line[2:].rstrip(b"\r\n")))
+                    opened.append(input_file(name if name.is_absolute() else ROOT / name))
+            if source not in opened:
+                raise BuildError("Cowgol frontend did not report its opened source files")
+
+        run([tool(bindir, "cowfe-for-em")] + flags + [source, cob], stdout_observer=observe_inputs)
+        inputs.extend(opened)
+        check_destination(output, inputs)
+        if dependencies is not None:
+            dependencies.extend(opened)
+        run([tool(bindir, "cowbe-for-em"), cob, coo])
+        run([tool(bindir, "cowwrap"), RUNTIME / "cowgol.cos", rtcoo])
+        run([tool(bindir, "cowlink-for-em"), "-o", module, coo, rtcoo])
+        validate_module(module)
+        publish([(module, output, 0o644)], inputs)
+    return output
+
+
+def ack_environment(ack):
+    environment = dict(os.environ)
+    directory = Path(environment.get("ACKDIR") or Path(ack).parents[1]).resolve()
+    environment["ACKDIR"] = str(directory)
+    return environment, directory
+
+
+def ack_build(ack, module, output, target="em44", optimize=False, extra=(), dependencies=None):
+    """Build readable EM through ACK's external-EM ingress with the C runtime.
+
+    ``extra`` names further ACK inputs (for example ANSI C modules) linked into
+    the same program; calls between them need explicit C-convention wrappers.
+    """
     if target not in TARGETS:
         raise BuildError("target %r is not qualified (%s)" % (target, ", ".join(TARGETS)))
-    ack = Path(ack).resolve()
-    env = dict(os.environ)
-    env.setdefault("ACKDIR", str(ack.parents[1]))
-    # ACK writes intermediate files to its working directory.
-    output = Path(output).resolve()
-    run([ack, "-m" + target, "-.c"] + (["-O"] if optimize else []) + [Path(module).resolve(), "-o", output],
-        cwd=output.parent, env=env)
-    if target == "em44":
-        data = Path(output).read_bytes()
-        if (len(data) < 12 or int.from_bytes(data[0:2], "little") != EOUT_MAGIC
-                or data[8:12] != bytes([4, 0, 4, 0])):
-            raise BuildError("ACK did not produce an EM44 load image")
+    ack = input_file(ack)
+    module, *extra = [input_file(path) for path in [module, *extra]]
+    for source in [module, *extra]:
+        if source.suffix not in ACK_INPUT_SUFFIXES:
+            raise BuildError("ACK input must be C/EM source or a compiled ACK input (%s): %s" %
+                             (", ".join(ACK_INPUT_SUFFIXES), source))
+    stems = [path.stem for path in [module, *extra]]
+    if len(set(stems)) != len(stems):
+        # ACK names intermediates by basename; equal stems overwrite each other.
+        raise BuildError("ACK inputs need distinct basenames: %s" % ", ".join(map(str, [module, *extra])))
+    env, sdk = ack_environment(ack)
+    inputs = [ack, sdk, module, *extra, Path(__file__).resolve(), ROOT / "scripts/em_image.py"]
+    output = check_destination(output, inputs)
+    with tempfile.TemporaryDirectory(prefix="cowgol-ack-") as temporary:
+        temporary = Path(temporary)
+        work = temporary / "work"
+        work.mkdir()
+        image = temporary / "image"
+        flags = ["-m" + target, "-.c"] + (["-O"] if optimize else [])
+        prepared = []
+        for index, source in enumerate([module, *extra]):
+            # ACK's readable-EM encoder conditionally invokes cpp when the
+            # very first byte is '#'; plain generated EM has no preprocessing.
+            with source.open("rb") as stream:
+                preprocessed_em = source.suffix == ".e" and stream.read(1) == b"#"
+            if source.suffix != ".c" and not preprocessed_em:
+                prepared.append(source)
+                continue
+            unit = temporary / ("unit-%d" % index)
+            unit.mkdir()
+            compact, dependency_file = unit / (source.stem + ".k"), unit / "inputs.txt"
+            # ACK's supported compact-EM boundary compiles each source once.
+            # Its own preprocessor records actual macro-selected includes;
+            # final linking consumes .k and never re-reads those include files.
+            run([ack] + flags + ["-c.k", "-Rcpp-d" + str(dependency_file),
+                                "-o", compact, source], cwd=work, env=env)
+            for generated in (compact, dependency_file):
+                if (generated.is_symlink() or not generated.is_file() or
+                        generated.stat().st_nlink != 1 or generated.stat().st_size > MAX_MODULE_BYTES):
+                    raise BuildError("ACK did not produce regular intermediate/dependency files")
+            with dependency_file.open("rb") as stream:
+                while True:
+                    line = stream.readline(MAX_DIAGNOSTIC_BYTES + 1)
+                    if not line:
+                        break
+                    if len(line) > MAX_DIAGNOSTIC_BYTES:
+                        raise BuildError("ACK input trace line exceeds the diagnostic limit")
+                    name = Path(os.fsdecode(line.rstrip(b"\r\n")))
+                    if not str(name) or name == Path("."):
+                        raise BuildError("ACK reported an empty input dependency")
+                    inputs.append(input_file(name if name.is_absolute() else work / name))
+            prepared.append(compact)
+        check_destination(output, inputs)
+        if dependencies is not None:
+            dependencies.extend(inputs)
+        # ACK writes intermediates by basename. Neither those files nor its
+        # final output share a directory with any published artifact.
+        run([ack] + flags + prepared + ["-o", image], cwd=work, env=env)
+        try:
+            _image.validate_image(image, target)
+        except ValueError as error:
+            raise BuildError("ACK produced an invalid %s image: %s" % (target, error)) from error
+        publish([(image, output, 0o755 if target == "linux386" else 0o644)], inputs)
     return output
 
 
@@ -96,21 +303,38 @@ def main(argv=None):
     parser.add_argument("--target", choices=TARGETS, default="em44")
     parser.add_argument("-O", dest="optimize", action="store_true")
     parser.add_argument("-I", dest="includes", action="append", default=[])
+    parser.add_argument("--link", type=Path, action="append", default=[],
+                        help="additional C/EM source or compiled ACK input linked into the program")
     parser.add_argument("--emit-em", type=Path, help="also keep the readable EM module here")
     parser.add_argument("-o", dest="output", type=Path, required=True)
     parser.add_argument("source", type=Path)
     args = parser.parse_args(argv)
     try:
+        if not args.ack and (args.link or args.emit_em):
+            raise BuildError("--link and --emit-em require --ack")
+        inputs = [input_file(args.source)] + [input_file(path) for path in args.link] + protected_files(args.bindir)
+        if args.ack:
+            inputs.append(input_file(args.ack))
+            inputs.append(ack_environment(inputs[-1])[1])
+        outputs = [args.output] + ([args.emit_em] if args.emit_em else [])
+        for index, output in enumerate(outputs):
+            check_destination(output, inputs + outputs[:index] + outputs[index + 1:])
         if not args.ack:
             compile_em(args.source, args.output, args.bindir, args.includes)
             return 0
         with tempfile.TemporaryDirectory() as scratch:
             module = Path(scratch) / "program.e"
-            compile_em(args.source, module, args.bindir, args.includes)
+            compile_em(args.source, module, args.bindir, args.includes, dependencies=inputs)
+            for index, output in enumerate(outputs):
+                check_destination(output, inputs + outputs[:index] + outputs[index + 1:])
+            image = Path(scratch) / "image"
+            ack_build(args.ack, module, image, args.target, args.optimize, args.link, dependencies=inputs)
+            pending = []
             if args.emit_em:
-                shutil.copyfile(module, args.emit_em)
-            ack_build(args.ack, module, args.output, args.target, args.optimize)
-    except BuildError as error:
+                pending.append((module, args.emit_em, 0o644))
+            pending.append((image, args.output, 0o755 if args.target == "linux386" else 0o644))
+            publish(pending, inputs)
+    except (BuildError, OSError, subprocess.SubprocessError) as error:
         print("build-em: %s" % error, file=sys.stderr)
         return 1
     return 0

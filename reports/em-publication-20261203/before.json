@@ -1,0 +1,65 @@
+{
+  "producer": "2f9e77d99e1a20bd4722832bc336762b46370e64",
+  "tree": "9ab3bd483c2365fa89efbda64a21dc9c8beb8f98",
+  "driverSha256": "56384994bca441faf5523580b0ee249458153d20257878648987d0a6d095a293",
+  "scope": "Independent failure/publication characterization; no compiler semantic qualification.",
+  "cases": [
+    {
+      "name": "fake_ack_nonzero",
+      "error": "BuildError: ack failed (7):\n",
+      "outputPreserved": false,
+      "unrelatedFilePreserved": false
+    },
+    {
+      "name": "fake_ack_invalid_image",
+      "error": "BuildError: ACK did not produce an EM44 load image",
+      "outputPreserved": false,
+      "unrelatedFilePreserved": false
+    },
+    {
+      "name": "fake_ack_truncated_header",
+      "error": null,
+      "outputPreserved": false,
+      "unrelatedFilePreserved": false
+    },
+    {
+      "name": "real_ack_valid_c",
+      "sourceText": "int main(void) { return 0; }\n",
+      "error": null,
+      "scope": "ANSI C primary input accepted by the current ack_build API, em44 C runtime.",
+      "outputExists": true,
+      "outputPreserved": false,
+      "unrelatedFilePreserved": false
+    },
+    {
+      "name": "real_ack_unresolved_external",
+      "sourceText": "extern int missing(void); int main(void) { return missing(); }\n",
+      "error": "BuildError: ack failed (1):\nUnresolved references\n  Procedures:\n    missing\n  Data:\n",
+      "scope": "ANSI C primary input accepted by the current ack_build API, em44 C runtime.",
+      "outputExists": false,
+      "outputPreserved": false,
+      "unrelatedFilePreserved": false
+    },
+    {
+      "name": "fake_cowlink_nonzero",
+      "error": "BuildError: cowlink-for-em-with-ncgen failed (7):\n",
+      "outputPreserved": false
+    },
+    {
+      "name": "fake_cowlink_invalid_module",
+      "error": "BuildError: cowlink did not produce an EM44 module",
+      "outputPreserved": false
+    },
+    {
+      "name": "cli_ack_failure_after_emit_em",
+      "status": 1,
+      "emPreserved": false,
+      "outputPreserved": false
+    }
+  ],
+  "realAck": {
+    "path": "/workspace/scratch/c6ef72d47d2f/ack/.obj/wasm/native/staging/bin/ack",
+    "sha256": "b3430a41243ec65b48d5f7198d6c4a085784b1fcf8397f29e30b3b7016b79cd5",
+    "qualification": "Existing installed tool; current Git checkout is not asserted as its producer."
+  }
+}
