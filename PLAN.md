@@ -11,9 +11,15 @@ Cowgol backend/runtime preserves Linux i386 syscalls; an explicit GNU provider
 remains available. The [image contract](doc/lx386-llvm.md) defines static ELF32
 validation, staged publication and selected-provider cache identity.
 
-Implementation and qualification are in progress on
-`work/lx386-llvm-20261203`. The [continuation report](reports/lx386-llvm-20261203/README.md)
-owns exact source identities and observed gates. This is a native prerequisite
+Implementation `702efd87`, tree `c97beeca`, is saved in
+[PR #55](https://github.com/CrispStrobe/cowgol/pull/55). Its clean local replay
+passes 52 focused methods and both isolated integration methods: six examples,
+46 unchanged fixture executions, 46 independent GNU comparisons and all
+provider/input failure-preservation and recovery controls. All 695 copied
+source files in each of two cohorts match the frozen Git tree. The
+[continuation report](reports/lx386-llvm-20261203/README.md) preserves the
+source-bound archives, arithmetic checks, independent review and current
+hosted/integration state. Hosted gates remain separate from local passes. This is a native prerequisite
 for L05-386; full browser packaging, installed host-tool runtime closure,
 other target providers and D03 SDK attribution remain open. The normal
 aggregate remains eight targets and package-wide policy satisfaction is false.

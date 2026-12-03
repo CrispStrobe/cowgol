@@ -1091,7 +1091,7 @@ Retain credits/history; do not contact upstream without authorization.
 
 ### L05
 
-**Native L05-386 prerequisite (3 December 2026): IN PROGRESS.** The
+**Native L05-386 prerequisite (3 December 2026): IMPLEMENTED AND LOCALLY QUALIFIED.** The
 [LLVM continuation](../reports/lx386-llvm-20261203/README.md) replaces the
 explicitly selected native i386 final-stage default with a checked Clang/LLD
 producer while retaining `COWGOL_LX386_PROVIDER=gnu` for references.

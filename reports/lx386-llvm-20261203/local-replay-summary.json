@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "702efd87db0057fcda946d4c2a857b0fc8397759",
+  "sourceTree": "c97beecaa13bbcdd5188873d933b7e9f92c29f76",
+  "sourceDirty": false,
+  "unittestMethods": 2,
+  "runnerExitStatus": 0,
+  "runnerSeconds": 153.722,
+  "runnerObservation": "exec session 75156 completed with OK and exit status 0",
+  "commandCount": 200,
+  "expectedFailures": [
+    {
+      "label": "missing-runtime",
+      "exitStatus": 1
+    },
+    {
+      "label": "replaced-clang",
+      "exitStatus": 1
+    },
+    {
+      "label": "replaced-lld",
+      "exitStatus": 1
+    }
+  ],
+  "exampleImages": 6,
+  "llvmFixtureExecutions": 46,
+  "gnuReferenceExecutions": 46,
+  "preservedImages": 52,
+  "copiedSourceFilesPerCohort": {
+    "isolated_default_target_fixtures_and_provider_recovery": 695,
+    "unrelated_profiles_do_not_require_lx386_providers": 695
+  },
+  "relativeProviderPaths": true,
+  "sameSizeTimestampProviderMutations": 2,
+  "referenceOutputEqualityCount": 46,
+  "wholeImageEqualityCount": 0,
+  "unrelatedGeneratedProfiles": 4,
+  "forbiddenInvocationLogs": 0,
+  "receiptSha256": "cd5b142bcc4055f579b70597f6041e0cd95b2563032be568cdb3fe18811f100a",
+  "sourceTreeVerificationSha256": "5e6b37ab0d5fd4ebd9d728e809d1efbde8896366ec7d56a3a233eacf151cd6c9"
+}
