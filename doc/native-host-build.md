@@ -16,6 +16,63 @@ The implementation supports Linux x86_64/aarch64. Local execution evidence is
 Linux x86_64; an architecture declaration is not an executed qualification.
 Other hosts keep explicit compiler overrides. No target ID is removed.
 
+## Desktop host and application matrix
+
+The following is the 3 December 2026 delivery baseline. A native Cowgol
+compiler host, a generated native Cgen application, a full-EM interpreter
+running a Cowgol image, and a Wasm-hosted compiler/application are separate
+products. The [approved delivery milestone](ack-em-roadmap.md#integrated-em44-and-desktop-delivery)
+owns their remaining implementation and package gates under the existing
+SC/EM/W64 IDs. No published native desktop release matrix is claimed here.
+
+| Host | Native Cowgol tools and Cgen applications | Cowgol EM execution on this host | Portable Wasm evidence | Delivery work |
+| --- | --- | --- | --- | --- |
+| Linux x86-64 | Normal Clang/LLD/static-musl route is implemented and executed in CI. | EM44 full interpreter and Linux i386 under QEMU are exercised; the i386 program is a 32-bit target output. | Node and desktop-browser page/worker cohorts exist. | Package the qualified tools, runtime and runner; extract, relocate and compile/run a sample from the released bytes. |
+| Linux AArch64 | `host-cc.py` declares the architecture; the current normal workflow runs on x86-64. | No dedicated Cowgol EM host cohort recorded here. | A passing x86-64 package does not qualify this host. | Add an actual native build/run/package cohort before announcing AArch64 binaries. |
+| macOS Intel x64 | Explicit `CC=cc`/`HOSTCC=cc` compatibility builds run compiler/bootstrap and generated native C tests. | No dedicated Cowgol EM host cohort recorded here. | Node on `macos-15-intel` is exercised. | Preserve existing execution; qualify extracted/relocated SDK and application distributions with the selected SDK/runtime. |
+| macOS ARM64 / Apple Silicon | Cgen reuse with native Apple Clang is the planned first route; Intel evidence does not qualify it. | Planned host qualification. | No Apple Silicon/Safari device qualification inferred from Linux WebKit or Intel Node. | Add real ARM64 compile/run, Mach-O/runtime and package gates. |
+| Windows x64 | A native Cgen provider/runtime/PE route needs separate implementation and qualification. | Planned host qualification; portable interpreter work has its own ABI/services. | Node on `windows-latest` is exercised for existing Wasm packages. | Qualify native tools and output, paths/binary I/O/process cleanup, then extraction/installation and sample execution. |
+| Windows ARM64 | Separate native provider/ABI/runtime work; x64 or emulated tests do not establish native support. | Planned host qualification. | No ARM64 result inferred from the current Windows runner. | Follow Windows x64 with an actual ARM64 package and native execution cohort. |
+
+Source contracts: [host compiler](../scripts/host-cc.py),
+[normal native CI](../.github/workflows/permissive-native.yml),
+[Linux/Intel macOS compiler reproduction](../.github/workflows/source-reproducibility.yml),
+[portable CP/M package](../.github/workflows/wasm-cpm-board.yml) and
+[application host](../.github/workflows/wasm-application-host.yml). The
+[EM44 guide](ack-em-backend.md) defines its actual model and native output.
+Exact receipts remain authoritative for the source and host they exercised.
+
+### Desktop delivery sequence and acceptance
+
+This work extends SC01/SC04/SC05/SC07/SC08; it does not introduce another
+backend or replace the current language runtime.
+
+1. Keep Linux x86-64 and Intel macOS passing. Qualify Linux AArch64 and
+   Apple Silicon using the existing Cgen frontend/backend and a named native
+   C provider. The normal wrapper remains Linux-only until another provider
+   contract is implemented; explicit compatibility commands retain their
+   actual dependency terms.
+2. Select a Windows x64 C compiler/SDK/runtime contract and test the actual
+   generated C, executable ABI, filesystem/console behavior and process
+   boundaries. Windows ARM64 is a later separate gate. A `.wasm` application
+   running in Node does not satisfy native `.exe` delivery.
+3. Package the compiler tools/headers/runtime and useful sample sources;
+   build and execute samples with the extracted SDK after hiding the original
+   checkout and staging directories. Repeat after relocation and exercise
+   missing/wrong providers, runtime mismatch and failed-output preservation.
+4. Publish durable, immutable versioned artifacts with source/provider/runtime
+   identities, checksums, actual licences/notices, host prerequisites and
+   extraction/install instructions. Record compiler SDKs, sample native
+   applications, full-EM runners and Wasm payloads separately. CI uploads
+   remain evidence until the release bytes pass those product gates.
+
+Cgen can already produce a native 64-bit application through a suitable host
+C compiler. These desktop releases therefore do not wait for ACK's W64-3
+backends. Exact integer semantics, EM word/pointer/address models, operating
+system ABI and native instruction set remain distinct qualifications.
+Follow-on Linux RV64, FreeBSD or RP2350 work needs a named workload and the
+[platform acceptance scope](ack-em-roadmap.md#add-further-platforms-selectively).
+
 ## Prerequisites and entry points
 
 For a Debian/Ubuntu installation, the direct build uses `python3`, `clang`,

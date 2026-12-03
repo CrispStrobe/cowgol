@@ -6,6 +6,13 @@ interpreter or for native Linux i386. This is the EM02 pilot of the
 [shared-toolchain roadmap](ack-em-roadmap.md): an additive route, not a
 replacement for any existing target.
 
+For the next package and platform steps, see the
+[integrated EM44 and desktop delivery scope](ack-em-roadmap.md#integrated-em44-and-desktop-delivery).
+It preserves this implemented pilot while qualifying the combined repairs,
+separate EM22 profile, portable Cowgol producer and versioned full-EM runner.
+The full interpreter, compact EMVM and native outputs retain distinct
+capability and execution gates; current integration status belongs in [PLAN](../PLAN.md).
+
 ```sh
 python3 scripts/build-native.py -j2 bin/cowfe-for-em-with-ncgen \
     bin/cowbe-for-em-with-ncgen bin/cowlink-for-em-with-ncgen bin/cowwrap-with-ncgen
