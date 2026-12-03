@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "scope": "Closed hosted Linux x86_64 artifact appendix. Includes every file except this manifest. Original artifact, SDK, receipt, API captures and job log are unchanged.",
+  "candidate": "71aa269a619744eb1392bc564a9854133b87d4e6",
+  "preview": "5534738ee28d4a86f6fc94ae1e361c88c1d6dbfe",
+  "tree": "2f98ed322efcd55cf3c81fd030b0984b093b574b",
+  "artifactId": 15777640481,
+  "jobId": 144609764759,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 6714,
+      "sha256": "ec8fd927bda7e3a5648c75ec46329e186cf4c94a44db9089749935786409cf2f",
+      "gitBlobSha1": "9eb4b8a6d355d1c0f6b6aa1d7f87870afd186501"
+    },
+    {
+      "path": "artifact-api-metadata.json",
+      "bytes": 753,
+      "sha256": "bb61dd860ba90047dc1fefc5f8f93ba58a40a5b16c9b386ad3ad03cc8468b57b",
+      "gitBlobSha1": "9f30b3119bfd97d380438ebe9b5e2336be918d5a"
+    },
+    {
+      "path": "artifact-download-audit.json",
+      "bytes": 601,
+      "sha256": "55d5e2b0a83ecb0003c21bbfba27d3bcc592e61702c786162946c71af1df9bbd",
+      "gitBlobSha1": "b05984ad6c55903fc3d15bef23f416615d9ef69f"
+    },
+    {
+      "path": "audit-script.py",
+      "bytes": 18160,
+      "sha256": "61299e4b8c3eca5d54008a21acd5375afc6b23cf9f744334b68a12c94a6ad4f0",
+      "gitBlobSha1": "e2b13aa7f3f3c2794f8a01b1d4ca495b66486f33"
+    },
+    {
+      "path": "cowgol-sdk-linux-x86_64-71aa269a.zip",
+      "bytes": 737251,
+      "sha256": "e2691b6f5278e97fbe02395e12ab7a5ccb90277817fea22083621de6d063d717",
+      "gitBlobSha1": "5138c21de042f771baa58809abce878d79df1abf"
+    },
+    {
+      "path": "full-job-144609764759.log",
+      "bytes": 41265,
+      "sha256": "f9b48bd9b306048a1ae76377ebba9af4be0882dc7fcb3b382b644f681d60fc0f",
+      "gitBlobSha1": "386ad0cb689c46ef9cf095c56f42b2a0db250cb7"
+    },
+    {
+      "path": "independent-audit.json",
+      "bytes": 7129,
+      "sha256": "193358fd4a0079ff9756c84612cd3f25658bba7d3aba4cda050827a634115a08",
+      "gitBlobSha1": "6806437d8fd302cee098ff7bab798896a6359479"
+    },
+    {
+      "path": "job-api-and-checkout-identity.json",
+      "bytes": 12360,
+      "sha256": "f0fa5aebb29e91313a96a7231e9c7865db89a2d3a8ba67f43293788343294a5a",
+      "gitBlobSha1": "33456379e26fd96910e4beec21d7484f5650f3dd"
+    },
+    {
+      "path": "job-api.json",
+      "bytes": 3633,
+      "sha256": "5d691498bf670b0c6f12200988266dcfa448970c5fc3beeed1ca635251b5a47a",
+      "gitBlobSha1": "956ddb6fd7b1ae9bc2d0dc06b9b993d667282642"
+    },
+    {
+      "path": "original-artifact-15777640481.zip",
+      "bytes": 1624009,
+      "sha256": "c1650dd69aa350876af3e4e2b0bd778190a16c2df43bc82684d7b1d9011787e7",
+      "gitBlobSha1": "eb280748197918cc6dc1108330969ce6c7e1defe"
+    },
+    {
+      "path": "receipt.json",
+      "bytes": 380406,
+      "sha256": "b82b7e86bca9cb99ec2f61eec47bda445fbfb769fa6e98852addf7ce0c534257",
+      "gitBlobSha1": "ce718808eae7fd63b31e323fc266719b31c3ac81"
+    }
+  ]
+}
