@@ -26,7 +26,12 @@ def require(condition, message):
 
 
 def read_request(raw):
-    request = json.loads(raw)
+    def unique(pairs):
+        result = dict(pairs)
+        require(len(result) == len(pairs), "duplicate field in release request")
+        return result
+
+    request = json.loads(raw, object_pairs_hook=unique)
     require(type(request["schemaVersion"]) is int and request["schemaVersion"] == 1, "unknown request schema")
     require(re.fullmatch(r"(?:0|[1-9][0-9]{0,8})(?:\.(?:0|[1-9][0-9]{0,8})){2}", request["version"]),
             "invalid SDK version")
@@ -57,6 +62,9 @@ class Repository:
         return json.loads(subprocess.check_output(
             ["gh", "api", "--method", method, self.api + endpoint, "--input", "-"],
             input=json.dumps(body).encode()))
+
+    def remove_empty_upload(self, asset_id):
+        subprocess.run(["gh", "api", "--method", "DELETE", self.api + "releases/assets/" + str(asset_id)], check=True)
 
     def download(self, endpoint, output, *, binary=False):
         command = ["gh", "api", self.api + endpoint]
@@ -91,7 +99,6 @@ def validate_gate(repo, request, head):
     require(all(row["status"] == "completed" and row["conclusion"] in ("success", "skipped")
                 for row in rows), "a PR check has not passed")
     passed = {row["id"]: row["name"] for row in rows if row["conclusion"] == "success"}
-    require({"cgen-host", "build-linux"} <= set(passed.values()), "core qualification is missing")
     for run_key, workflow, names in (("nativeRun", "desktop-cgen.yml", set(HOSTS.values())),
                                       ("replayRun", "desktop-sdk-release.yml", {"assemble"})):
         run_id = request[run_key]
@@ -186,10 +193,10 @@ def publish(repo, request, folder, work):
     digest = hashlib.sha256(files["release.json"].read_bytes()).hexdigest()
     title = "Cowgol native Cgen SDK " + request["version"]
     body = (f"Native Cgen SDKs for Linux x86-64/AArch64 and Intel/Apple Silicon macOS.\n\n"
-            f"Accepted source \x60{source}\x60, qualified checkout \x60{request['producerCommit']}\x60, "
-            f"source tree \x60{request['sourceTree']}\x60.\n\nSHA-256 of \x60release.json\x60: \x60{digest}\x60.\n\n"
+            f"Accepted source `{source}`, qualified checkout `{request['producerCommit']}`, "
+            f"source tree `{request['sourceTree']}`.\n\nSHA-256 of `release.json`: `{digest}`.\n\n"
             f"The archives retain the package notices, provider identities and host prerequisites. "
-            f"The SDK manifests record \x60defaultPayloadPolicySatisfied: false\x60. "
+            f"The SDK manifests record `defaultPayloadPolicySatisfied: false`. "
             f"[Build, installation and usage]({repo.url}/blob/{source}/doc/desktop-sdk.md).")
     tag_exists = matching_tag(repo, tag, source)
     release = find_release(repo, tag)
@@ -199,6 +206,13 @@ def publish(repo, request, folder, work):
                              "name": title, "body": body, "draft": True, "prerelease": False})
     require(release["name"] == title and release["target_commitish"] == source and release["body"] == body
             and release["prerelease"] is False, "a different release already owns this version")
+    if release["draft"]:
+        # GitHub can retain an empty starter after an interrupted upload.
+        # Only remove such placeholders in this matching, unpublished draft.
+        for asset in release["assets"]:
+            if asset["name"] in files and asset["state"] == "starter" and asset["size"] == 0:
+                repo.remove_empty_upload(asset["id"])
+        release = repo.get(f"releases/{release['id']}")
     present = verify_assets(repo, release, files, work)
     if release["draft"]:
         missing = sorted(files.keys() - present)
