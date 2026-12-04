@@ -149,14 +149,23 @@ export function runBbcTube(Cpu, image, {
 
     for (let steps = 1; steps <= maxSteps; steps++) {
         const address = cpu.pc;
+        const stack = cpu.s;
+        let opcode = ram[address];
         if (address >= MOS_BASE) {
             service(address);
-            // Let the selected CPU pop the actual caller's return address.
-            ram[address] = RTS;
+            // Execute a return on the real CPU without leaving an instruction
+            // in guest data. The service itself may have written this byte.
+            const guestByte = ram[address];
+            opcode = RTS;
+            ram[address] = opcode;
+            try {
+                cpu.step();
+            } finally {
+                ram[address] = guestByte;
+            }
+        } else {
+            cpu.step();
         }
-        const opcode = ram[address];
-        const stack = cpu.s;
-        cpu.step();
         if (opcode === 0) {
             // The CPU took BRK. Its stacked return address skips the opcode
             // and MOS error number, pointing to the inline, NUL-ended text.

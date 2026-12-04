@@ -52,6 +52,21 @@ test('CPU modes retain their indirect JMP page-boundary semantics', () => {
 });
 
 for (const [name, core] of [['NMOS6502', NMOS6502], ['W65C02', W65C02]]) {
+    test(`${name} leaves MOS entry bytes intact when returning from a service`, () => {
+        const image = new Uint8Array(0xa5);
+        const readWrch = [0xad, 0xee, 0xff];
+        image.set(sequence(
+            readWrch, wrch, readWrch, wrch,                // initial RAM at OSWRCH
+            [0xa9, 0xa7, 0x8d, 0xee, 0xff],               // STA OSWRCH
+            readWrch, wrch, readWrch, wrch,
+            [0xa9, 0, 0xa2, 0xa0, 0xa0, 4], osword,       // input to OSWORD's own address
+            [0xad, 0xf1, 0xff], wrch, rts,
+        ));
+        image.set([0xf1, 0xff, 1, 0, 255], 0xa0);
+        assert.deepEqual(stdout(core, image, {input: bytes(0x9d, 13)}),
+            bytes(0x55, 0x55, 0xa7, 0xa7, 0x9d));
+    });
+
     test(`${name} loads writable code at $0400 and initializes the Tube output vector`, () => {
         // Patch the immediate operand, then take the MOS WRCHV vector via nested calls.
         const image = sequence(
