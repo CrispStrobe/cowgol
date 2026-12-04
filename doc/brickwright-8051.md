@@ -84,6 +84,10 @@ SDCC route. The ACK provider is currently a native-host CLI option. The
 include exact model runs, flash and RAM measurements, and the inputs used
 to build the firmware.
 
+The [browser compiler](ack-em-wasm.md#compile-the-stc89c52rc-catalog-source)
+can also produce the readable STC89 EM module. Native ACK supplies the board
+link and Intel HEX output for that route.
+
 ## Hardware and language interface
 
 The console uses **9600 baud, 8 data bits, no parity, 1 stop bit**, with TX on

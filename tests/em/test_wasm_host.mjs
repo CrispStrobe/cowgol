@@ -37,9 +37,13 @@ export default async function create(settings) {
       wasmBinary: settings.wasmBinary });
     if (behaviour === 'fail') { settings.printErr('stub failure'); return 3; }
     if (behaviour === 'silent') return 0;
-    if (behaviour === 'board-headers' || behaviour === 'shadow-heap') {
+    if (['board-headers', 'generic-headers', 'inline-heap', 'shadow-heap'].includes(behaviour)) {
       settings.print('    > /cowgol/rt/em22/cowgol.coh');
-      settings.print('      > ' + (behaviour === 'shadow-heap' ? '/work/' : '/cowgol/rt/em22-stc89/') + 'em22-heap.coh');
+      if (behaviour !== 'inline-heap') {
+        const directory = { 'shadow-heap': '/work/', 'board-headers': '/cowgol/rt/em22-stc89/',
+          'generic-headers': '/cowgol/rt/em22/' }[behaviour];
+        settings.print('      > ' + directory + 'em22-heap.coh');
+      }
     }
     const output = ${JSON.stringify(stage)} === 'cowlink' ? '/out/program.e' : args[args.length - 1];
     const text = ${JSON.stringify(stage)} === 'cowlink'
@@ -225,4 +229,13 @@ test('a shadowed heap header or a generic EM22 layout is refused, and a fresh ge
   const result = await compile({ model: 'em22', target: 'cpm' });
   assert.equal(new TextDecoder().decode(result.em), HEADERS.em22 + ' exp $main\n');
   assert.equal(calls[2].stage, 'cowlink-em22');
+});
+
+test('generic EM22 binds its separately packaged heap and still accepts older inline runtime bundles', async () => {
+  const bundle = runtime();
+  bundle.files['/cowgol/rt/em22/em22-heap.coh'] = 'const CowgolEMHeapBytes := 8192;';
+  await assert.rejects(compile({ model: 'em22', runtime: bundle }, { cowfe: 'shadow-heap' }),
+    /heap header was shadowed/);
+  await compile({ model: 'em22', runtime: bundle }, { cowfe: 'generic-headers' });
+  await compile({ model: 'em22', runtime: runtime() }, { cowfe: 'inline-heap' });
 });

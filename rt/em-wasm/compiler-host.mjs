@@ -171,12 +171,16 @@ export async function compileCowgolEm(source, options = {}) {
     const status = instance.callMain([...args]);
     allDiagnostics.push(...diagnostics.map(line => name + ': ' + line));
     if (status !== 0) throw new CowgolCompileError(name, status, diagnostics);
-    if (stc89 && stage === 'cowfe') {
+    if (model === 'em22' && stage === 'cowfe') {
       // The current source directory is also searched by cowfe. Check the
-      // actual opened headers before pairing the runtime with the board linker.
-      const opened = diagnostics.map(line => line.trimStart());
-      if (opened.includes('> ' + runtimeDirectory + '/cowgol.coh') &&
-          !opened.includes('> ' + STC89_DIRECTORY + '/em22-heap.coh')) {
+      // actual opened headers before pairing the runtime with its linker.
+      const opened = diagnostics.map(line => line.trimStart()).filter(line => line.startsWith('> '));
+      const heap = (stc89 ? STC89_DIRECTORY : runtimeDirectory) + '/em22-heap.coh';
+      // Older generic runtime bundles define their heap inline and open no header.
+      const separateHeap = stc89 || Object.hasOwn(runtime.files, heap) ||
+          opened.some(line => /(?: |\/)em22-heap\.coh$/.test(line));
+      if (separateHeap && opened.includes('> ' + runtimeDirectory + '/cowgol.coh') &&
+          !opened.includes('> ' + heap)) {
         throw new CowgolCompileError(name, status, ['the selected EM22 runtime heap header was shadowed']);
       }
     }
