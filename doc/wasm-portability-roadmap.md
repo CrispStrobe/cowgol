@@ -1276,17 +1276,19 @@ complete address. Self-modifying return operands have public equates, and
 writable code is part of this target's contract. The Eater ROM layout,
 write protection and hardware vectors belong to B01.
 
-**Native selector increment, 4 December 2026.** Keep 64tass as the default.
-Select ca65/ld65 explicitly for the three BBC application targets with
-`COWGOL_BBC_PROVIDER=ca65`. Both the Make and direct native entry points
-must detect provider changes, report a missing tool and exercise the selected
-application and check graphs without 64tass installed. Publish the selected
-build receipts and keep the self-hosted DFS distribution separately scoped.
+**Native selected provider, 4 December 2026.** `COWGOL_BBC_PROVIDER=ca65`
+selects ca65/ld65 for `target/bbct`, `target/bbctiny`, `target/bbct6502`
+and their `check/` counterparts. The historical default is 64tass. Each
+fresh Make and direct native build produced all 18 reference-identical
+applications with 64tass absent, then passed 46 independently expected
+Cowgol programs per CPU variant through Tube/MOS, 138 per build entry
+point. The [native selector record](../reports/bbc-ca65-20261204/native-selector.json)
+lists the exact application hashes. The native workflow exercises both
+build modes; its separate differential job compares every byte and label
+with the contemporary 64tass build.
 
-The native production selector still uses 64tass. Promote the probe into
-an optional selected-target provider, fail early for missing ca65/ld65,
-and test a clean graph without 64tass. Then qualify the full target suite
-and the separate DFS packaging before changing a default. Retain the MIT
+The separately built self-host DFS disk still needs its own compiler and
+packaging qualification before a default change. Retain the MIT
 [X11 lib6502 CPU](../third_party/lib6502/COPYING.lib6502) as a Tube/MOS
 reference. The ca65/ld65 [upstream Zlib license](https://github.com/cc65/cc65/blob/555282497c3ecf8b313d87d5973093af19c35bd5/LICENSE)
 covers the alternate host tools. Browser compiler/worker packaging and
