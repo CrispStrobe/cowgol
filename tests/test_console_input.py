@@ -216,6 +216,57 @@ class ConsoleInputTests(unittest.TestCase):
         result = self.command(command, input=b"")
         self.assertEqual(result.stdout, b"ffffffffffff")
 
+    def bbct_example_command(self, example):
+        runner = emulator("tubeemu")
+        if not runner:
+            self.missing_prerequisite("BBC Tube emulator not built")
+        source = (ROOT / "examples" / (example + ".cow")).read_text()
+        binary = self.executable("bbct", self.compile_assembly("bbct", source))
+        return [runner, "-l", "0x400", "-e", "0x400", "-f", binary]
+
+    def test_bbct_command_tail(self):
+        command = self.bbct_example_command("argv")
+        self.assertEqual(self.command(command).stdout, b"Done.\n")
+        result = self.command([*command, "-c", "FIRST second"])
+        self.assertEqual(result.stdout, b"00: 'FIRST'\n01: 'second'\nDone.\n")
+        self.assertEqual(self.command([*command, "-c", "x" * 255]).stdout,
+                         b"00: '" + b"x" * 255 + b"'\nDone.\n")
+        for invalid in ("x" * 256, "a\rb", "a\nb"):
+            result = self.command([*command, "-c", invalid], expected_status=1)
+            self.assertIn(b"invalid MOS command tail", result.stderr)
+
+    def test_bbct_mos_buffered_file(self):
+        command = self.bbct_example_command("filetester")
+        result = self.command(command, expected_status=1)
+        self.assertIn(b"OSFIND requires a directory", result.stderr)
+        with tempfile.TemporaryDirectory(dir=self.work) as directory:
+            path = Path(directory) / "tmpfile"
+            path.write_bytes(b"old" * 1000)
+            result = self.command([*command, "-d", directory])
+            self.assertEqual(result.stdout, b"output size: 2000\ninput size: 2000\n")
+            self.assertEqual(path.read_bytes(), bytes(i % 256 for i in range(2000)))
+
+    def test_bbct_mos_dfs_names(self):
+        command = self.bbct_example_command("file")
+        with tempfile.TemporaryDirectory(dir=self.work) as directory:
+            root = Path(directory)
+            sample = bytes(range(256)) * 3
+            (root / "w.input").write_bytes(sample)
+            output = root / ":1.b.copy"
+            args = [*command, "-d", root, "-c"]
+            result = self.command([*args, ":0.W.INPUT :1.B.COPY"])
+            self.assertIn(b"Output file length: 0x000002ff\n", result.stdout)
+            # The existing file example stops before the last byte.
+            self.assertEqual(output.read_bytes(), sample[:-1])
+            (root / "alias").symlink_to(output)
+            for bad in ("../copy", "alias", "longerthanseven", "absent"):
+                result = self.command([*args, bad + " :1.b.copy"])
+                self.assertIn(b"Failed to open input file!", result.stdout)
+                self.assertEqual(output.read_bytes(), sample[:-1])
+            result = self.command([*args, "w.input alias"])
+            self.assertIn(b"Failed to open output file!", result.stdout)
+            self.assertEqual(output.read_bytes(), sample[:-1])
+
     def test_fuzix_exit_codes(self):
         for function, status in (("Exit", 0), ("ExitWithError", 1)):
             with self.subTest(function=function):
