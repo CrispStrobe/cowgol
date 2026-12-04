@@ -1,0 +1,16 @@
+include "cowgol.coh";
+include "brickwright.coh";
+var u: uint64 := 0x12345678;
+var s: int64 := -1234567;
+var d: uint64 := 97;
+var i: uint8 := 0;
+u := (u << 32) | 0x0abcdef0;
+s := s * 100000 + 7;
+while i < 3 loop
+    bw_print_number((u / d) as int32);
+    bw_print_number((u % d) as int32);
+    bw_print_number((s / (d as int64)) as int32);
+    bw_print_number((s % (d as int64)) as int32);
+    d := d + (i as uint64) + 1;
+    i := i + 1;
+end loop;

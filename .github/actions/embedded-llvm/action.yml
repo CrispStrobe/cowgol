@@ -1,0 +1,45 @@
+name: Qualify the freestanding LLVM firmware provider
+description: Build pinned compiler-rt and execute the existing machine suite.
+inputs:
+  target:
+    description: Cowgol compiler-rt target
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: actions/checkout@v4
+      with:
+        repository: llvm/llvm-project
+        ref: cd708029e0b2869e80abe31ddb175f7c35361f90 # llvmorg-19.1.7
+        path: .obj/llvm-source
+        persist-credentials: false
+        sparse-checkout: |
+          cmake
+          llvm/cmake
+          compiler-rt/cmake
+          compiler-rt/lib/builtins
+    - shell: bash
+      env:
+        TARGET: ${{ inputs.target }}
+        BW_BOARD_ROOT: test-deps/bw-board
+      run: |
+        case "$TARGET" in
+          riscv32) suite=riscv; example=examples/brickwright/embedded-console.cow ;;
+          rp2040) suite=rp2040; example=tests/brickwright-rp2040/gpio-console.cow ;;
+          *) exit 2 ;;
+        esac
+        sudo apt-get install -y --no-install-recommends clang-19 lld-19 llvm-19 cmake ninja-build
+        export PATH="/usr/lib/llvm-19/bin:$PATH"
+        export COWGOL_TEST_LLVM_RUNTIME="$PWD/.obj/llvm-runtime"
+        python3 scripts/embedded_llvm.py "$TARGET" --source .obj/llvm-source -o "$COWGOL_TEST_LLVM_RUNTIME"
+        python3 -m unittest discover -s "tests/brickwright-$suite" -p "test_$suite.py" -v
+        mkdir -p .obj/llvm-example
+        python3 "scripts/compile-$suite.py" "$example" --llvm-runtime "$COWGOL_TEST_LLVM_RUNTIME" \
+          -o .obj/llvm-example/program.elf --image-json .obj/llvm-example/program.image.json
+        cp COPYING "$COWGOL_TEST_LLVM_RUNTIME"/{COPYING.compiler-rt,runtime.json} .obj/llvm-example/
+        if [[ "$TARGET" = riscv32 ]]; then cp rt/riscv32/LICENSE.startup .obj/llvm-example/; fi
+    - uses: actions/upload-artifact@v4
+      with:
+        name: cowgol-${{ inputs.target }}-llvm-example
+        path: .obj/llvm-example/
+        if-no-files-found: error
