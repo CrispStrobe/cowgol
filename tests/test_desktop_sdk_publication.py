@@ -4,10 +4,13 @@ import copy
 import importlib.util
 import io
 import json
+import subprocess
 from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
+
+from test_desktop_sdk_release import artifact_fixture, digest
 
 spec = importlib.util.spec_from_file_location(
     "publication", Path(__file__).resolve().parents[1] / "scripts/publish-desktop-sdk.py")
@@ -174,6 +177,38 @@ class PublicationTests(unittest.TestCase):
                     repo.data["actions/runs/7/artifacts?per_page=100"] = {
                         "total_count": len(records), "artifacts": [{**records[0], field: wrong}, *records[1:]]}
                     pub.assembled_assets(repo, data, Path(temporary))
+
+    def test_retained_assembly_preserves_original_sdks_and_refuses_occupied_output(self):
+        repo, data = GitHub(), request()
+        source = {"commit": PRODUCER, "tree": TREE, "dirty": False}
+        records, downloads, expected = [], {}, {}
+        for host, job in pub.HOSTS.items():
+            outer, inner = artifact_fixture(host, source)
+            item = data["artifacts"][host]
+            item["sha256"] = "sha256:" + digest(outer)
+            downloads[f"actions/artifacts/{item['id']}/zip"] = outer
+            records.append(dict(name=job + "-evidence", digest=item["sha256"], id=item["id"],
+                                expired=False, size_in_bytes=len(outer)))
+            expected[f"cowgol-sdk-{data['version']}-{host}.zip"] = inner
+        repo.data["actions/runs/7/artifacts?per_page=100"] = {"total_count": 4, "artifacts": records}
+        repo.download = lambda path, dest: dest.write_bytes(downloads[path])
+
+        retained = self.work / "retained"
+        with tempfile.TemporaryDirectory() as stage:
+            self.assertEqual(pub.assembled_assets(repo, data, Path(stage), retained), retained)
+        for name, content in expected.items():
+            self.assertEqual((retained / name).read_bytes(), content)
+        sums = (retained / "SHA256SUMS").read_bytes()
+        link = self.work / "dangling"
+        missing = self.work / "absent"
+        link.symlink_to(missing, target_is_directory=True)
+        for occupied in (retained, link):
+            with self.subTest(output=occupied), tempfile.TemporaryDirectory() as stage:
+                with self.assertRaises(subprocess.CalledProcessError):
+                    pub.assembled_assets(repo, data, Path(stage), occupied)
+        self.assertEqual((retained / "SHA256SUMS").read_bytes(), sums)
+        self.assertTrue(link.is_symlink())
+        self.assertFalse(missing.exists())
 
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()

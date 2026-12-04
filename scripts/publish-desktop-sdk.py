@@ -144,7 +144,7 @@ def assembled_assets(repo, request, work, output=None):
         inputs.append({"host": host, "path": original.name, "sha256": expectation["sha256"]})
     index = work / "inputs.json"
     index.write_text(json.dumps({"schemaVersion": 1, "artifacts": inputs}))
-    output = work / "release" if output is None else output.resolve()
+    output = work / "release" if output is None else output
     subprocess.run([sys.executable, str(ROOT / "scripts/assemble-desktop-sdk-release.py"),
                     "--version", request["version"], "--source-commit", request["producerCommit"],
                     "--source-tree", request["sourceTree"], "--input-index", str(index),
