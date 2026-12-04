@@ -585,6 +585,27 @@ the released general package as the default until a source-addressed reduced
 archive is published and its distribution hash is verified. The mixed-C
 consumer remains a separate qualification and uses a general ACK package.
 
+The current browser probe and receipt checker require `INSTRUCTION_LIMIT`,
+exit status 152 and the exact guest stderr
+`em_int: instruction limit of N exceeded\n`.
+[ACK #166](https://github.com/CrispStrobe/ack/pull/166) proposes
+`em_int: instruction limit of N exceeded (N executed, next EM PC P)\n`
+and returns `instructionsExecuted` and `nextPC` on the error. Keep the
+existing strict legacy check for the current pin. When a release implements
+the new contract, check the structured count equals the requested budget,
+the byte offset is a nonnegative safe integer, and both numbers match the
+diagnostic. Require the original guest output and status, the failure at
+the minimum passing budget minus one, and the fresh successful run at that
+budget in both pages and module workers. An older interpreter callback can
+supply no structured values. Do not synthesize its count or next PC.
+
+[ACK #165](https://github.com/CrispStrobe/ack/pull/165) separately qualifies
+actual optimizer dispatch. On a supplier release containing it, verify the
+optional EM optimizer runs only at level one on linked EM22/EM44 images and
+compare default, explicit zero and level one against independent native
+oracles. Record the exact source revision, original release ZIP and manifest
+hashes that passed both sets of controls before updating the production pin.
+
 Keep X02's complete browser DOS pipeline and C02's complete source-to-
 application-WASM pipeline as explicit deliverables. An EM route can satisfy
 a final-stage prerequisite only after the actual ACK backend/linker/runtime
