@@ -1,0 +1,204 @@
+{
+  "mixedStackBlurb": "Reachable recursive C helper retains an eight-byte volatile local in each frame. Cowgol reads one byte and rejects depth >96. The same linked image is run fresh for each input. Normal depth 7 returns the sum 28. On exhaustion, no return marker appears: ACK i51 libem/frame.s raises ESTACK (16), boot.s sends the fatal 0xed status.",
+  "cowgolSource": "include \"cowgol.coh\";\nsub descend(depth: int16): (result: int16) is\n    @asm \"loe \", depth; @asm \"cal $descend\"; @asm \"asp 2\";\n    @asm \"lfr 2\"; @asm \"ste \", result;\nend sub;\nprint_char(33);\nvar depth := get_char();\nif depth > 96 then ExitWithError(); end if;\nprint_char(descend(depth as int16) as uint8);\nprint_char(63);\n",
+  "cSource": "int descend(int depth) {\n    volatile unsigned char local[8];\n    local[0]=depth;\n    if (!depth) return 0;\n    return descend(depth - 1) + local[0];\n}\n",
+  "flashSource": "include \"cowgol.coh\"; followed by N repetitions of print_char(65);",
+  "cohorts": [
+    {
+      "requestedOptions": [],
+      "mixedImage": {
+        "loadedBytes": 1107,
+        "highestAddress": 1106,
+        "workspaceBytes": 12,
+        "imageSha256": "2a3dfd1e45cfa2a6587592e5f80019a6960d1e569b0180cceda5a62352fc411f",
+        "moduleSha256": "20322c4babedeb1dd51688fd8ddf05485b79300c57f47335c9d99a8b8fef4f45"
+      },
+      "mixedRuns": [
+        {
+          "depth": 2,
+          "exitCode": 0,
+          "uartBytes": 4,
+          "uartSha256": "e57116922a29353940dd44eb440059d84b39b0add0d32e167796cff6739ae7f8",
+          "stderr": "rx 1 bytes at cycles 90048\ncycles 117568\n",
+          "uartHex": "21033f00"
+        },
+        {
+          "depth": 7,
+          "exitCode": 0,
+          "uartBytes": 4,
+          "uartSha256": "f1f5f70924bf50a57f39674a030a7538bdbd2357e59624c91997104af8d7a7d3",
+          "stderr": "rx 1 bytes at cycles 90048\ncycles 140160\n",
+          "uartHex": "211c3f00"
+        },
+        {
+          "depth": 8,
+          "exitCode": 0,
+          "uartBytes": 3,
+          "uartSha256": "e83fa12001f9e299b3be4873143c27522bae47c852eb2f754eca12744e535869",
+          "stderr": "rx 1 bytes at cycles 90048\ncycles 116416\n",
+          "uartHex": "2110ed"
+        },
+        {
+          "depth": 96,
+          "exitCode": 0,
+          "uartBytes": 3,
+          "uartSha256": "e83fa12001f9e299b3be4873143c27522bae47c852eb2f754eca12744e535869",
+          "stderr": "rx 1 bytes at cycles 90048\ncycles 116416\n",
+          "uartHex": "2110ed"
+        },
+        {
+          "depth": 2,
+          "exitCode": 0,
+          "uartBytes": 4,
+          "uartSha256": "e57116922a29353940dd44eb440059d84b39b0add0d32e167796cff6739ae7f8",
+          "stderr": "rx 1 bytes at cycles 90048\ncycles 117568\n",
+          "uartHex": "21033f00"
+        }
+      ],
+      "flash": {
+        "1277": {
+          "loadedBytes": 8190,
+          "highestAddress": 8189,
+          "workspaceBytes": 10,
+          "imageSha256": "ec29f923c1cd254d27984c894bcbc20375c3e9312ce1c21ed8eca8f2e432b0fc",
+          "moduleSha256": "18e32261848a82d95c30c619f65b6ef52e793a1057bdbcc7e410523d45910308",
+          "exitCode": 0,
+          "uartBytes": 1278,
+          "uartSha256": "110778b4f9f1d7d7923c31c26c489740de84903e56e45075bfd1a2f90d00d317",
+          "stderr": "cycles 5484800\n",
+          "matchedAll1277WritesAndZeroStatus": true
+        },
+        "1278": {
+          "exitCode": 1,
+          "diagnostic": "build-em: ack failed (1):\n<ACKDIR>/bin/aslod: image is 8196 bytes; the limit is 8192.",
+          "retainedBothHashes": true,
+          "retainedImageRun": {
+            "exitCode": 0,
+            "uartBytes": 1278,
+            "uartSha256": "110778b4f9f1d7d7923c31c26c489740de84903e56e45075bfd1a2f90d00d317",
+            "stderr": "cycles 5484800\n",
+            "matchedAll1277WritesAndZeroStatus": true
+          }
+        },
+        "2400": {
+          "exitCode": 1,
+          "diagnostic": "build-em: ack failed (1):\n<ACKDIR>/bin/aslod: image is 14928 bytes; the limit is 8192.",
+          "retainedBothHashes": true,
+          "retainedImageRun": {
+            "exitCode": 0,
+            "uartBytes": 1278,
+            "uartSha256": "110778b4f9f1d7d7923c31c26c489740de84903e56e45075bfd1a2f90d00d317",
+            "stderr": "cycles 5484800\n",
+            "matchedAll1277WritesAndZeroStatus": true
+          }
+        },
+        "freshHello": {
+          "exitCode": 0,
+          "uartBytes": 15,
+          "uartSha256": "ea0283ed5c7d578fe229ca383def3d08c8d2bebb164671371ecb35279993be5e",
+          "stderr": "cycles 99328\n",
+          "uartHex": "48656c6c6f2c20776f726c64210a00"
+        }
+      }
+    },
+    {
+      "requestedOptions": [
+        "-O"
+      ],
+      "mixedImage": {
+        "loadedBytes": 1107,
+        "highestAddress": 1106,
+        "workspaceBytes": 12,
+        "imageSha256": "2a3dfd1e45cfa2a6587592e5f80019a6960d1e569b0180cceda5a62352fc411f",
+        "moduleSha256": "20322c4babedeb1dd51688fd8ddf05485b79300c57f47335c9d99a8b8fef4f45"
+      },
+      "mixedRuns": [
+        {
+          "depth": 2,
+          "exitCode": 0,
+          "uartBytes": 4,
+          "uartSha256": "e57116922a29353940dd44eb440059d84b39b0add0d32e167796cff6739ae7f8",
+          "stderr": "rx 1 bytes at cycles 90048\ncycles 117568\n",
+          "uartHex": "21033f00"
+        },
+        {
+          "depth": 7,
+          "exitCode": 0,
+          "uartBytes": 4,
+          "uartSha256": "f1f5f70924bf50a57f39674a030a7538bdbd2357e59624c91997104af8d7a7d3",
+          "stderr": "rx 1 bytes at cycles 90048\ncycles 140160\n",
+          "uartHex": "211c3f00"
+        },
+        {
+          "depth": 8,
+          "exitCode": 0,
+          "uartBytes": 3,
+          "uartSha256": "e83fa12001f9e299b3be4873143c27522bae47c852eb2f754eca12744e535869",
+          "stderr": "rx 1 bytes at cycles 90048\ncycles 116416\n",
+          "uartHex": "2110ed"
+        },
+        {
+          "depth": 96,
+          "exitCode": 0,
+          "uartBytes": 3,
+          "uartSha256": "e83fa12001f9e299b3be4873143c27522bae47c852eb2f754eca12744e535869",
+          "stderr": "rx 1 bytes at cycles 90048\ncycles 116416\n",
+          "uartHex": "2110ed"
+        },
+        {
+          "depth": 2,
+          "exitCode": 0,
+          "uartBytes": 4,
+          "uartSha256": "e57116922a29353940dd44eb440059d84b39b0add0d32e167796cff6739ae7f8",
+          "stderr": "rx 1 bytes at cycles 90048\ncycles 117568\n",
+          "uartHex": "21033f00"
+        }
+      ],
+      "flash": {
+        "1277": {
+          "loadedBytes": 8190,
+          "highestAddress": 8189,
+          "workspaceBytes": 10,
+          "imageSha256": "ec29f923c1cd254d27984c894bcbc20375c3e9312ce1c21ed8eca8f2e432b0fc",
+          "moduleSha256": "18e32261848a82d95c30c619f65b6ef52e793a1057bdbcc7e410523d45910308",
+          "exitCode": 0,
+          "uartBytes": 1278,
+          "uartSha256": "110778b4f9f1d7d7923c31c26c489740de84903e56e45075bfd1a2f90d00d317",
+          "stderr": "cycles 5484800\n",
+          "matchedAll1277WritesAndZeroStatus": true
+        },
+        "1278": {
+          "exitCode": 1,
+          "diagnostic": "build-em: ack failed (1):\n<ACKDIR>/bin/aslod: image is 8196 bytes; the limit is 8192.",
+          "retainedBothHashes": true,
+          "retainedImageRun": {
+            "exitCode": 0,
+            "uartBytes": 1278,
+            "uartSha256": "110778b4f9f1d7d7923c31c26c489740de84903e56e45075bfd1a2f90d00d317",
+            "stderr": "cycles 5484800\n",
+            "matchedAll1277WritesAndZeroStatus": true
+          }
+        },
+        "2400": {
+          "exitCode": 1,
+          "diagnostic": "build-em: ack failed (1):\n<ACKDIR>/bin/aslod: image is 14928 bytes; the limit is 8192.",
+          "retainedBothHashes": true,
+          "retainedImageRun": {
+            "exitCode": 0,
+            "uartBytes": 1278,
+            "uartSha256": "110778b4f9f1d7d7923c31c26c489740de84903e56e45075bfd1a2f90d00d317",
+            "stderr": "cycles 5484800\n",
+            "matchedAll1277WritesAndZeroStatus": true
+          }
+        },
+        "freshHello": {
+          "exitCode": 0,
+          "uartBytes": 15,
+          "uartSha256": "ea0283ed5c7d578fe229ca383def3d08c8d2bebb164671371ecb35279993be5e",
+          "stderr": "cycles 99328\n",
+          "uartHex": "48656c6c6f2c20776f726c64210a00"
+        }
+      }
+    }
+  ]
+}

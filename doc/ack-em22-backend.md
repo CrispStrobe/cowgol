@@ -3,7 +3,8 @@
 The EM22 backend is the 16-bit counterpart of the [EM44 backend](ack-em-backend.md).
 It emits ACK EM for ACK's EM22 model (2-byte words and pointers), which ACK
 builds for its full EM interpreter, as a native 8080 CP/M program, as an
-8086 `pc86` boot floppy image or as an 8086 MS-DOS `.COM` program. It is a
+8086 `pc86` boot floppy image, an 8086 MS-DOS `.COM` program, or a native-build
+STC89C52RC Intel HEX image with the [board memory profile](brickwright-8051.md#build-with-the-native-ack-em22-provider). It is a
 separate model, not a reinterpretation of EM44 output, and follows ACK's
 [external-EM contract](https://github.com/CrispStrobe/ack/blob/main/doc/EXTERNAL-EM.md)
 for `em22`.

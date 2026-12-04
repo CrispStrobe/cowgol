@@ -2,20 +2,24 @@
 
 ## STC89C52RC with the EM22 compiler — 4 December 2026
 
-The [earlier capacity experiment](reports/stc89-ack-20261204/stc89-ack-em22-feasibility.md)
-ran hello on the STC89C52RC model after two manual changes to readable EM.
-This continuation gives the board its own opt-in memory profile. The compiler
-must derive the reserved heap and its accessible upper bound from one size.
-The default EM22 targets retain their 8 KiB arena. The existing SDCC firmware
-route continues to supply the catalog board API.
+The opt-in native ACK provider now compiles the unchanged STC89C52RC catalog
+program through EM22. Both the archived SDK and a fresh ACK source build
+produced the same 2,995-byte firmware payload. The board model printed
+`1` and `42`, exercised P1 GPIO and Timer 0, and returned status zero.
+The [build instructions](doc/brickwright-8051.md#build-with-the-native-ack-em22-provider)
+and [qualified download](reports/stc89-ack-20261204/native-profile/README.md)
+replace the manual EM edits used in the first capacity experiment.
 
-Acceptance covers unchanged Cowgol input, validated Intel HEX, execution on
-ACK's STC89 model, the exact heap boundary, and preservation of prior output
-when the board's data budget is exceeded. Board GPIO, timing, the full catalog
-example, and physical hardware each need their own evidence. The starting
-revision is `9f4ce8e5` on [PR #99](https://github.com/CrispStrobe/cowgol/pull/99),
-which contains the earlier 8051 assessment and the desktop, browser and
-embedded implementation branches.
+A board-specific linker and the runtime use the same 32-byte heap definition.
+Exhaustion tests uncovered two shared allocator bugs. Freeing the final
+allocated block now restores the free list, and requests that overflow during
+alignment are refused. Five larger test programs still exceed the board's
+data budget. The SDCC catalog provider remains the default. Physical hardware,
+broader capacity comparisons and browser compilation remain open.
+
+The branch starts at `9f4ce8e5` on [PR #99](https://github.com/CrispStrobe/cowgol/pull/99).
+The intake counted 197 remote heads and verified that the folded provider and
+SDK work was present in that batch.
 
 ## BBC Tube self-host compiler disk — 4 December 2026
 
