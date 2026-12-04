@@ -104,6 +104,8 @@ The following table retains the existing routes and their actual providers.
 | Explicit legacy host entry points | Make retains `CC=gcc`, `CXX=g++`, `AR=ar` | These defaults and explicit alternate compiler providers remain recorded and independently checked. |
 | Application/general compiler WASM | Emscripten/LLVM plus runtime material | The three catalog packages carry pinned notices and per-module link inventories. The 40 SDK input mappings and exact sample selections are checked against SDK 3.1.64; custom applications have their own link selections. |
 
+The [four-host SDK download inspection](../reports/desktop-sdk-linkage-20261204/README.md) checked all 16 actual tool executables in the original #76 rehearsal. The eight Linux executables are static. The eight macOS executables load only the system libSystem via dyld. Python and the final C compiler are external prerequisites.
+
 The source for this table is the actual
 [native declarations](../native_targets.py),
 [catalog](brickwright-targets.json),
