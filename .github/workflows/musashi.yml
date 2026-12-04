@@ -2,7 +2,7 @@ name: Musashi 68000 dependency isolation
 
 on:
   push:
-    branches: [main, master]
+    branches: [master]
     paths:
       - 'third_party/musashi/**'
       - 'tools/amigacpmemu/**'

@@ -2,7 +2,7 @@ name: WASM application host
 
 on:
   push:
-    branches: [main, master, 'work/wasm-portable-host-*', 'work/wasm-cpm-replay-*']
+    branches: [master, 'work/wasm-portable-host-*', 'work/wasm-cpm-replay-*']
     paths:
       - '.gitattributes'
       - '.github/workflows/wasm-application-host.yml'

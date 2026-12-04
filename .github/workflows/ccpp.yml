@@ -2,7 +2,7 @@ name: C/C++ CI
 
 on:
   push:
-    branches: [main, master]
+    branches: [master]
     paths:
       # Everything except prose, recorded evidence and the EM-only files
       # that ack-em.yml qualifies.

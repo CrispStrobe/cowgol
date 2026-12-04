@@ -2,7 +2,7 @@ name: Linux i386 LLVM provider
 
 on:
   push:
-    branches: [main, master]
+    branches: [master]
     paths:
       - '.github/workflows/lx386-llvm.yml'
       - 'build.py'

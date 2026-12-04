@@ -2,7 +2,7 @@ name: Linux ARM/Thumb-2 LLVM provider
 
 on:
   push:
-    branches: [main, master]
+    branches: [master]
     paths:
       - '.github/workflows/lxthumb2-llvm.yml'
       - 'build.py'
