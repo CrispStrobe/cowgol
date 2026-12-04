@@ -20,6 +20,8 @@ Host ca65 and ld65 converted the guest-produced assembly into an 804-byte applic
 
 The fresh Make checkout ran with ca65 and ld65 on PATH and 64tass absent during the candidate build. It built the 18 existing applications and passed 46 regression programs on each of the three BBC variants. All 13 BBC MOS methods, six disk and branch tests, six writer and publication tests and the Make tool-replacement test passed. The separate 64tass comparison covered 1,990 application/fixture addresses, 6,281 compiler addresses and 15 reference executions. The shared assembler helper also passed all 13 Eater board integration methods in differential mode. The earlier independent direct-driver disk build reproduced the same historical SSD.
 
+The final direct-driver checkout built all 18 applications. The build host disconnected during its regression run, with 432 of 698 build steps observed. Completion of that final direct-driver replay and the upload of the locally generated SSD could not be confirmed. One separate CP/M selected-build method also reported a failure before its trace could be recovered. The [qualification summary](qualification.json) records the scope of each result.
+
 ## Reproduce and obtain the image
 
 Follow the [build instructions](https://github.com/CrispStrobe/cowgol/blob/bddfb05c7e59d913fe7c2cc569c652d13e453161/doc/core-build.md#build-the-bbc-tube-compiler-disk) at the qualified source. Each successful hosted Make and direct-driver job uploads the SSD and its execution record under `bbc-disk-make` or `bbc-disk-direct`. [C/C++ CI for this revision](https://github.com/CrispStrobe/cowgol/actions/runs/47374245133)
