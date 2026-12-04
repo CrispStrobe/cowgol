@@ -26,3 +26,9 @@ python3 scripts/verify-brickwright-artifacts.py /downloads/cowgol-wasm32-targets
 ```
 
 The original Actions upload and a versioned release have separate identities.
+
+Both ZIPs were downloaded again from immutable GitHub evidence commit
+`3c41164c74081fc48db929833b5ee9a2c25e8e54`. Their SHA-256 values matched.
+The downloaded bundles passed complete catalog verification. After extraction
+into a fresh location containing spaces, both compiled applications ran again,
+and the downloaded compiler modules produced and ran the two reference programs.
