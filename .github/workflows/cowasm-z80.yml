@@ -52,7 +52,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, macos-15-intel]
+        # Pull requests run Ubuntu only; pushes to main, manual runs and PRs
+        # labelled ci:cross-host run every host (free-tier macOS is scarce).
+        os: ${{ fromJSON((github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'ci:cross-host')) && '["ubuntu-24.04","macos-15-intel"]' || '["ubuntu-24.04"]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 8
     steps:
