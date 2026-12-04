@@ -1,0 +1,261 @@
+{
+  "packageProducer": {
+    "sourceCommit": "830c2084bbd821422e683f171dd6284e67d3952b",
+    "sourceDirty": false,
+    "compilerVersion": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.64 (a1fe3902bf73a3802eae0357d273d0e37ea79898)"
+  },
+  "manifestSha256": "995cd0cbe3aa8b3c8fd4e7e910a373d8d418f25798ff0babe1277aa454d1d463",
+  "packageFileCount": 20,
+  "programs": {
+    "catalog": {
+      "path": "examples/brickwright/stc89c52rc.cow",
+      "model": "em22",
+      "target": "stc89",
+      "sourceSha256": "2546ceac2ad1a148ff27332464053bf4eed23a97e0a6894c21b64ee93af38cc5",
+      "emBytes": 2381,
+      "emSha256": "32e7b84057d79b12b7549f07fb667378cab2f23a21f4ed2caa45e2b99a1f7b52"
+    },
+    "heap-ends": {
+      "path": "tests/em/fixtures/stc89-heap.cow",
+      "model": "em22",
+      "target": "stc89",
+      "sourceSha256": "0581b02e41ea3d9d1bb5b9f49c2b771f7ac2a76e4a38c38c9e0d6045b492240b",
+      "emBytes": 1232,
+      "emSha256": "ebadb39fa8f5344b49b946747ca2739d2b7f9a051778f4ea81ddf682839dfb2e"
+    },
+    "allocator": {
+      "path": "tests/em/fixtures/stc89-allocator.cow",
+      "model": "em22",
+      "target": "stc89",
+      "sourceSha256": "e4b2600459d236043e990c22b8572fb94ace50c5a8cda1184b0cccb4f2c61174",
+      "emBytes": 7240,
+      "emSha256": "1c864962d3caecbe596228d0910791ff10f9836c27590b28d0f3bae30255f5c0"
+    },
+    "board-hello": {
+      "path": "examples/helloworld.cow",
+      "model": "em22",
+      "target": "stc89",
+      "sourceSha256": "987c7002211fe8da7d3275b8baa5902fad608053fd7d5785c13c80809f96b2ba",
+      "emBytes": 1132,
+      "emSha256": "096183b12015f5f075a7a7af33f1f873dabe55e9ef9423bd2122ce9fbdcccb5e"
+    },
+    "em22-hello": {
+      "path": "examples/helloworld.cow",
+      "model": "em22",
+      "target": null,
+      "sourceSha256": "987c7002211fe8da7d3275b8baa5902fad608053fd7d5785c13c80809f96b2ba",
+      "emBytes": 1136,
+      "emSha256": "9aacc0299552a34b09135f6406b1577999503790e51f7ea4f7f47c8f91732189"
+    },
+    "em44-hello": {
+      "path": "examples/helloworld.cow",
+      "model": "em44",
+      "target": null,
+      "sourceSha256": "987c7002211fe8da7d3275b8baa5902fad608053fd7d5785c13c80809f96b2ba",
+      "emBytes": 881,
+      "emSha256": "b667f8e754dc63ba674409e080a48fcdad3d156aa8cda7debc20ef6b0cd5a8e8"
+    }
+  },
+  "nodeVersion": "v24.22.3",
+  "comparedInNode": [
+    "catalog",
+    "heap-ends",
+    "allocator",
+    "board-hello",
+    "em22-hello",
+    "em44-hello"
+  ],
+  "refusalAndRecovery": [
+    {
+      "name": "EM44 with STC89",
+      "stages": [],
+      "recovery": "board-hello"
+    },
+    {
+      "name": "unknown EM22 destination",
+      "stages": [],
+      "recovery": "board-hello"
+    },
+    {
+      "name": "missing board em22-heap.coh",
+      "stages": [],
+      "recovery": "board-hello"
+    },
+    {
+      "name": "missing board brickwright.coh",
+      "stages": [],
+      "recovery": "board-hello"
+    },
+    {
+      "name": "generic linker supplied for board",
+      "stages": [
+        "cowfe-em22",
+        "cowbe-em22",
+        "cowlink-stc89"
+      ],
+      "recovery": "board-hello"
+    },
+    {
+      "name": "project heap shadows board header",
+      "stages": [
+        "cowfe-em22"
+      ],
+      "recovery": "board-hello"
+    },
+    {
+      "name": "project heap shadows generic header",
+      "stages": [
+        "cowfe-em22"
+      ],
+      "recovery": "em22-hello"
+    }
+  ],
+  "browsers": {
+    "chromium": {
+      "version": "151.0.7922.34",
+      "comparedInPage": [
+        "catalog",
+        "heap-ends",
+        "allocator",
+        "board-hello",
+        "em22-hello",
+        "em44-hello"
+      ],
+      "comparedInWorker": [
+        "catalog",
+        "heap-ends",
+        "allocator",
+        "board-hello",
+        "em22-hello",
+        "em44-hello"
+      ]
+    },
+    "firefox": {
+      "version": "153.0",
+      "comparedInPage": [
+        "catalog",
+        "heap-ends",
+        "allocator",
+        "board-hello",
+        "em22-hello",
+        "em44-hello"
+      ],
+      "comparedInWorker": [
+        "catalog",
+        "heap-ends",
+        "allocator",
+        "board-hello",
+        "em22-hello",
+        "em44-hello"
+      ]
+    },
+    "webkit": {
+      "version": "26.5",
+      "comparedInPage": [
+        "catalog",
+        "heap-ends",
+        "allocator",
+        "board-hello",
+        "em22-hello",
+        "em44-hello"
+      ],
+      "comparedInWorker": [
+        "catalog",
+        "heap-ends",
+        "allocator",
+        "board-hello",
+        "em22-hello",
+        "em44-hello"
+      ]
+    }
+  },
+  "boardLinkInput": "WebKit dedicated module worker",
+  "nativeAckDriverSha256": "f3ef57ed7fbb9086257679be2317d2c1fba533c1b0b4ebe7dd4e3b8646231729",
+  "boardRunnerSha256": "846754c9900cee4932418b28605098605928f6be801f429f14e9cb06c3b2644e",
+  "nativeBoardRuns": [
+    {
+      "case": "catalog",
+      "optimize": false,
+      "hexFileBytes": 8258,
+      "hexSha256": "5b3150130526df194125d7a1e70a05999973bc76ea7ae999e0d9387db570eff5",
+      "uartHex": "436f77676f6c206f6e20535443383943353252430a310a34320a00",
+      "gpio": [
+        "310912 P1.0 0 0",
+        "373312 P1.0 1 0"
+      ]
+    },
+    {
+      "case": "catalog",
+      "optimize": true,
+      "hexFileBytes": 8258,
+      "hexSha256": "5b3150130526df194125d7a1e70a05999973bc76ea7ae999e0d9387db570eff5",
+      "uartHex": "436f77676f6c206f6e20535443383943353252430a310a34320a00",
+      "gpio": [
+        "310912 P1.0 0 0",
+        "373312 P1.0 1 0"
+      ]
+    },
+    {
+      "case": "heap-ends",
+      "optimize": false,
+      "hexFileBytes": 2240,
+      "hexSha256": "4d6c8b6424b7fcb68ebe27fd4c3b6c0d539742001226ad7ff4514ae003872518",
+      "uartHex": "4800",
+      "gpio": []
+    },
+    {
+      "case": "heap-ends",
+      "optimize": true,
+      "hexFileBytes": 2240,
+      "hexSha256": "4d6c8b6424b7fcb68ebe27fd4c3b6c0d539742001226ad7ff4514ae003872518",
+      "uartHex": "4800",
+      "gpio": []
+    },
+    {
+      "case": "allocator",
+      "optimize": false,
+      "hexFileBytes": 7092,
+      "hexSha256": "fa91a23df3f6444e5996ccae1de4ed7b8f98fbac7ce2df3a60327b705066d8c7",
+      "uartHex": "4100",
+      "gpio": []
+    },
+    {
+      "case": "allocator",
+      "optimize": true,
+      "hexFileBytes": 7092,
+      "hexSha256": "fa91a23df3f6444e5996ccae1de4ed7b8f98fbac7ce2df3a60327b705066d8c7",
+      "uartHex": "4100",
+      "gpio": []
+    },
+    {
+      "case": "board-hello",
+      "optimize": false,
+      "hexFileBytes": 2102,
+      "hexSha256": "94c2dbef9ee3fc8dd498abf364e6d452da294f27a55b6239a28c65c65dc63f91",
+      "uartHex": "48656c6c6f2c20776f726c64210a00",
+      "gpio": []
+    },
+    {
+      "case": "board-hello",
+      "optimize": true,
+      "hexFileBytes": 2102,
+      "hexSha256": "94c2dbef9ee3fc8dd498abf364e6d452da294f27a55b6239a28c65c65dc63f91",
+      "uartHex": "48656c6c6f2c20776f726c64210a00",
+      "gpio": []
+    }
+  ],
+  "packageArchive": {
+    "file": "cowgol-em-wasm-tools.zip",
+    "bytes": 274176,
+    "sha256": "096473f6a8ad9e832397c408d00f25c014e2602e3836b23a828b672f95897caf"
+  },
+  "nativeAckSourceCommit": "6a41c1831e5ef7e131631cef1f0bfed50eb09b43",
+  "boardRunnerSourceCommit": "df59238dbd557083b1270a1f8d615099431b722a",
+  "hostNativeCowgolProvider": {
+    "CC": "gcc (Debian 14.2.0-19) 14.2.0",
+    "AR": "GNU ar",
+    "LUA": "Lua 5.4",
+    "buildTool": "Ninja",
+    "commit": "830c2084bbd821422e683f171dd6284e67d3952b"
+  }
+}
