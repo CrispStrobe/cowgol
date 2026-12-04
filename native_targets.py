@@ -16,6 +16,13 @@ ZMAC = inputs("zmac", ("third_party/zmac",), ("bison",))
 # Z80Ex remains a separately selected execution dependency.
 CPM = inputs("cpmemu", ("tools/cpmemu", "third_party/z80ex", "src/cowasm"))
 TASS = inputs("64tass", commands=("64tass",))
+DEFAULT_BBC_PROVIDER = "64tass"
+BBC_TARGETS = ("bbct", "bbctiny", "bbct6502")
+BBC_PROVIDERS = {
+    "64tass": TASS,
+    "ca65": inputs("ca65/ld65 BBC Tube", ("scripts/bbc6502_ca65.py", "scripts/eater6502_ca65.py"),
+                   ("ca65", "ld65")),
+}
 TUBE = inputs("tubeemu", ("tools/tubeemu", "third_party/lib6502"))
 DEFAULT_LX386_PROVIDER = "llvm"
 LX386_PROVIDERS = {

@@ -2,7 +2,8 @@ import os
 import shlex
 import shutil
 from native_targets import (NATIVE_TARGETS, DEFAULT_LX386_PROVIDER, LX386_PROVIDERS,
-                            DEFAULT_LXTHUMB2_PROVIDER, LXTHUMB2_PROVIDERS)
+                            DEFAULT_LXTHUMB2_PROVIDER, LXTHUMB2_PROVIDERS,
+                            BBC_TARGETS, DEFAULT_BBC_PROVIDER, BBC_PROVIDERS)
 
 build_profile = os.environ.get("COWGOL_BUILD_PROFILE", "full")
 if build_profile not in ("core", "selected", "production", "cpm-package", "full"):
@@ -28,6 +29,12 @@ if lx386_provider not in LX386_PROVIDERS:
 lxthumb2_provider = os.environ.get("COWGOL_LXTHUMB2_PROVIDER", DEFAULT_LXTHUMB2_PROVIDER)
 if lxthumb2_provider not in LXTHUMB2_PROVIDERS:
     raise ValueError("COWGOL_LXTHUMB2_PROVIDER must be llvm or gnu")
+
+
+# The DFS self-host distribution and full oracle keep their historical assembler.
+bbc_provider = os.environ.get("COWGOL_BBC_PROVIDER", DEFAULT_BBC_PROVIDER) if selected_build else DEFAULT_BBC_PROVIDER
+if bbc_provider not in BBC_PROVIDERS:
+    raise ValueError("COWGOL_BBC_PROVIDER must be 64tass or ca65")
 
 
 def lx386_commands():
@@ -65,6 +72,8 @@ if selected_build:
         declaration = NATIVE_TARGETS[name]
         groups = [{"lx386": LX386_PROVIDERS[lx386_provider],
                    "lxthumb2": LXTHUMB2_PROVIDERS[lxthumb2_provider]}.get(name, declaration["assembler"])]
+        if name in BBC_TARGETS:
+            groups = [BBC_PROVIDERS[bbc_provider]]
         if name in checked_targets:
             if declaration["executor"] is None:
                 raise ValueError(f"check/{name} has no qualified reference executor; use target/{name} for build-only output")
@@ -85,6 +94,8 @@ if selected_build:
                 commands = list(lx386_commands())
             if name == "lxthumb2" and group is LXTHUMB2_PROVIDERS[lxthumb2_provider]:
                 commands = list(lxthumb2_commands())
+            if name in BBC_TARGETS and group is BBC_PROVIDERS["ca65"]:
+                commands = [os.environ.get("CA65", "ca65"), os.environ.get("LD65", "ld65")]
             for variable, default in group.get("commandVariables", {}).items():
                 words = shlex.split(os.environ.get(variable, default))
                 if not words:

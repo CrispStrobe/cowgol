@@ -8,6 +8,7 @@ from build.ab import (
     filenameof,
 )
 from build.c import cprogram, host_toolchain_inputs
+from functools import partial
 from os.path import *
 from types import SimpleNamespace
 from build.tass64 import tass64
@@ -98,6 +99,22 @@ def buildgasamigacpm(self, name, srcs: Targets = None):
 @Rule
 def buildtass64(self, name, srcs: Targets = None):
     tass64(replaces=self, srcs=srcs)
+
+
+@Rule
+def buildbbcca65(self, name, target, srcs: Targets = None):
+    simplerule(
+        replaces=self,
+        ins=[*srcs, "scripts/bbc6502_ca65.py", "scripts/eater6502_ca65.py"],
+        outs=["=" + self.localname + ".bin"],
+        commands=["$(PYTHON) $[ins[1]] --target " + target + " $[ins[0]] -o $[outs[0]]"],
+        deps=host_toolchain_inputs(),
+        label="ASM-CA65-BBC",
+    )
+
+
+def bbc_assembler(target):
+    return partial(buildbbcca65, target=target) if config.bbc_provider == "ca65" else buildtass64
 
 
 def buildcowasmimpl(self, asm):
@@ -475,7 +492,7 @@ if config.has_bbct:
             runtime="rt/bbct",
             asmext=".asm",
             binext=".bin",
-            assembler=buildtass64,
+            assembler=bbc_assembler("bbct"),
             tester=tubeemutest,
         )
     )
@@ -491,7 +508,7 @@ if config.has_bbctiny:
             runtime="rt/bbct",
             asmext=".asm",
             binext=".bin",
-            assembler=buildtass64,
+            assembler=bbc_assembler("bbctiny"),
             tester=tubeemutest,
         )
     )
@@ -507,7 +524,7 @@ if config.has_bbct6502:
             runtime="rt/bbct",
             asmext=".asm",
             binext=".bin",
-            assembler=buildtass64,
+            assembler=bbc_assembler("bbct6502"),
             tester=tubeemutest,
         )
     )

@@ -9,7 +9,6 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
-import re
 import shutil
 import subprocess
 import sys
@@ -20,13 +19,9 @@ import test_console_input as console
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from eater6502_ca65 import HEADER, SYMBOL, assemble_with_branches, program_line
+from bbc6502_ca65 import MODELS, assemble
 
-MODELS = {"bbct": "65C02", "bbctiny": "65C02", "bbct6502": "6502"}
 EXAMPLES = ("argv", "file", "filetester", "helloworld", "icando", "mandel")
-CONFIG = """MEMORY { RAM: start = $0400, size = $F400, file = %O; }
-SEGMENTS { CODE: load = RAM, type = rw; BSS: load = RAM, type = bss; }
-"""
 
 
 def digest(data):
@@ -39,29 +34,7 @@ def compare(model, assembly, work, exported=None):
     names, debug = work / "reference.labels", work / "candidate.labels"
     subprocess.run(["64tass", "--quiet", "--long-branch", "--ascii", "--case-sensitive",
                     "--nostart", "--labels", names, "-o", reference, assembly], check=True)
-    source = assembly.read_text().splitlines()
-    header = [HEADER[0], "* = $400", *HEADER[2:]]
-    if [line.strip() for line in source[:len(header)]] != header or source[-1] != ".end":
-        raise ValueError("unrecognised BBC Tube header or footer")
-    body = source[len(header):-1]
-    if len(body) < 4 or not re.fullmatch(r"sp: \.fill 1\nws0: \.fill \d+\nws2: \.fill \d+\nLOMEM:",
-                                         "\n".join(body[-4:])):
-        raise ValueError("unrecognised BBC Tube uninitialized workspace")
-    lines = [f'.setcpu "{MODELS[model]}"', ".feature labels_without_colons", '.segment "CODE"']
-    for match in re.finditer(r"^\s*(" + SYMBOL + r")\s*[:=]", "\n".join(body), re.M):
-        lines.append(".export " + match[1])
-    for line in body:
-        if line == "sp: .fill 1":
-            lines.append('.segment "BSS"')
-        # BBC MOS callers take the low/high byte of the complete workspace address.
-        part = re.fullmatch(r"(\s*[a-z]+\s+)#([<>])\s+(" + SYMBOL + r"(?:[+-]\d+)?)\s*", line)
-        if part:
-            line = part[1] + ("#.lobyte(" if part[2] == "<" else "#.hibyte(") + part[3] + ")"
-        lines.extend(program_line(line))
-    config, obj = work / "flat.cfg", work / "program.o"
-    config.write_text(CONFIG)
-    assemble_with_branches("ca65", lines, work / "program.s", obj, False)
-    subprocess.run(["ld65", "-C", config, "-o", candidate, "-Ln", debug, obj], check=True)
+    assemble(assembly, candidate, debug, model, work)
     expected = {}
     for line in names.read_text().splitlines():
         name, value = line.split("=")
