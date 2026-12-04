@@ -27,3 +27,22 @@ stdout, file and wrapper-object hashes also matched those from the
 Linux Clang/LLD/static-musl control. The [build instructions](../../doc/native-host-build.md#windows-x64-cgen-bootstrap)
 describe the source-checkout route. Windows SDK packaging, full Windows
 self-host regeneration and an actual Windows ARM64 host retain separate gates.
+
+## Combined Windows, STC89 and BBC checkout
+
+[Windows job 145414365656](https://github.com/CrispStrobe/cowgol/actions/runs/47439838068/job/145414365656)
+repeated the qualification on PR #100's checkout `9c17f287`. Its tree
+`2c8cac8500efd45b3c857316d20d1a9262d1682a` matches the
+[combined implementation](https://github.com/CrispStrobe/cowgol/commit/67ddc9253028baa8257218855c3334e22a9d4edd).
+The [downloaded receipt](windows-cgen-combined-x64.json) came from artifact
+`15897856067` (837 bytes, ZIP SHA-256
+`2a6355dc8ced2ca86e5cc46605dc5b2d39443e7a2b7d395dc46d38bb4a12b4a8`).
+
+Windows 10.0.20348 and Clang 19.1.5 again executed the four AMD64 PE32+
+stages. The application passed twice, including after the earlier invalid
+source had been corrected. Its stdout, 523-byte file and the wrapper's object
+all matched the three hashes in the first receipt. The repaired build had a
+different executable digest from its original successful build on this run.
+The check verifies that failed compilation preserves the prior executable,
+and tests the recovered program's behavior. Reproducible Windows PE files
+require a separate comparison of the actual binaries and their link inputs.
