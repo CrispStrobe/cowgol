@@ -1,10 +1,12 @@
 #define _XOPEN_SOURCE 700
+#include <ctype.h>
 #include <errno.h>
 #include <signal.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <strings.h>
 #include <sys/stat.h>
 #include <unistd.h>
 
@@ -62,6 +64,24 @@ static struct catalogue_entry* add_file(const char* filename)
     leaf = leaf ? leaf + 1 : filename;
     set_name(file, leaf, strcspn(leaf, "."));
     return file;
+}
+
+/* Compare the actual DFS catalogue names after truncation and -n overrides. */
+static void check_names(void)
+{
+    for (size_t i = 0; i < file_count; ++i)
+    {
+        const struct catalogue_entry* file = &catalogue[i];
+        if (memcmp(file->name, "       ", sizeof(file->name)) == 0)
+            fail("blank DFS catalogue name");
+        for (size_t j = 0; j < i; ++j)
+        {
+            const struct catalogue_entry* other = &catalogue[j];
+            if (tolower((unsigned char)file->directory) == tolower((unsigned char)other->directory)
+                && strncasecmp(file->name, other->name, sizeof(file->name)) == 0)
+                fail("duplicate DFS catalogue name");
+        }
+    }
 }
 
 static size_t read_file(const char* filename, uint8_t* dest, size_t capacity)
@@ -242,6 +262,7 @@ int main(int argc, char* const argv[])
     }
     if (optind != argc)
         fail("unexpected argument");
+    check_names();
     write_disk();
     return 0;
 }

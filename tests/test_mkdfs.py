@@ -101,6 +101,18 @@ class TestMkdfs(unittest.TestCase):
         subprocess.run(args, cwd=self.work, capture_output=True, check=True)
         self.assertEqual(self.disk.read_bytes(), b"completed image")
 
+    def test_truncated_and_case_folded_names_allow_explicit_aliases(self):
+        self.disk.write_bytes(b"keep")
+        for filename in ("LONGNAMEA.coh", "longnameB.coh"):
+            (self.work / filename).write_bytes(filename.encode())
+        files = ["-f", "LONGNAMEA.coh", "-f", "longnameB.coh"]
+        for args in (files, ["-f", "longnameB.coh", "-n", "H."]):
+            self.assertNotEqual(self.invoke(*args).returncode, 0)
+            self.assertEqual(self.disk.read_bytes(), b"keep")
+        run = self.invoke(*files, "-n", "h.longnam")
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertEqual(self.disk.read_bytes()[8:24], b"longnamhLONGNAM$")
+
     def test_invalid_options_preserve_existing_output(self):
         self.disk.write_bytes(b"keep")
         for args in (("-S1",), ("-S1024",), ("-S2x",), ("-B4",), ("-n", "x"),
