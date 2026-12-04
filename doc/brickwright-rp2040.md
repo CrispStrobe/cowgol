@@ -180,3 +180,12 @@ by that pinned adapter and its
 independently authored under Cowgol's BSD-2-Clause license. The bounded
 allocator is adapted from this repository's RV32 runtime under the same
 license. Neither emulator is bundled into application artifacts.
+
+### Freestanding LLVM provider qualification
+
+Use the board's SRAM linker script and exception-vector startup with
+Clang, LLD and a Thumbv6-M soft-float compiler-rt build. Record archive and
+member digests for EABI helpers selected by actual applications. Run the
+existing cold boot, ELF and raw BIN, UART input/output, GPIO transition,
+tick/delay, allocator and stack reservation controls under the pinned RP2040
+machine. Keep the SRAM loader and flash boot facilities explicitly distinct.
