@@ -95,6 +95,9 @@ class CoreBuildTests(unittest.TestCase):
                         for name in BOOTSTRAP}
             if stage == 1:
                 first = snapshot
+                checked_in = {name: hashlib.sha256((ROOT / "bootstrap" / name).read_bytes()).hexdigest()
+                              for name in BOOTSTRAP}
+                self.assertEqual(first, checked_in, "regenerate the maintained bootstraps with ./update-bootstrap.sh")
             else:
                 self.assertEqual(snapshot, first)
         (self.source / ".obj/core-program.cow").write_text(

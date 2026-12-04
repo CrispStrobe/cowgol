@@ -2,25 +2,29 @@
 
 ## Browser compiler for the STC89C52RC — 4 December 2026
 
-The clean [seven-stage Wasm compiler](reports/stc89-ack-20261204/wasm/README.md)
-in [PR #100](https://github.com/CrispStrobe/cowgol/pull/100) produces the
-STC89C52RC board module in Node, browser pages and dedicated module workers.
-Six program/profile combinations matched native Cowgol byte-for-byte in seven
-contexts. Native ACK linked the four board modules returned by the WebKit
-worker at two optimization settings. All eight firmware images matched the
-native path and passed their UART and guest-status checks on the board model.
+[PR #100](https://github.com/CrispStrobe/cowgol/pull/100) extends the native
+STC89 provider with a browser compiler for the board's readable EM22 module.
+The [clean package and replay at `830c2084`](https://github.com/CrispStrobe/cowgol/tree/7715217ef62895f90ca419002fe13fae43be4bf1/reports/stc89-ack-20261204/wasm)
+matched native Cowgol for six programs or target selections in Node and both
+realms of Chromium, Firefox and WebKit. Native ACK linked the WebKit worker's
+four board modules at two optimization settings. All eight Intel HEX images
+matched the native references and passed on the board model.
 
-For browser-only HEX delivery, qualify the STC89 destination in ACK's
-external-EM interface, including mixed EM and the board C services. The
-current browser supplier supports six general destinations. Physical board
-qualification, catalog promotion and downstream adoption remain open.
+The cross-host desktop SDK check exposed an effect of the shared allocator
+repair on the compiler itself. The checked-in Cgen bootstraps and the two
+self-compiled generations must agree byte-for-byte on all four stages.
+The catalog check also requires the clean-source verifier flag on the three
+general Wasm packages. The [final board compiler and replay](reports/stc89-ack-20261204/wasm/README.md)
+match the native modules at repaired source `1dc67ba3`. The
+[desktop SDK checks](reports/stc89-ack-20261204/bootstrap/README.md) and
+[general Wasm rebuild](reports/batch-wasm-20261204/clean-source/README.md)
+measure the effect of regenerating the four Cgen bootstraps.
 
-At the start of this increment, the fork had 198 branch heads and two open
-PRs. The fifteen topic PRs folded into [#99](https://github.com/CrispStrobe/cowgol/pull/99)
-were already represented in that batch. #100 starts from its `9f4ce8e5` head.
-Both integration branches pointed to `5ce58e2f`. The [execution record](reports/stc89-ack-20261204/wasm/qualification.json)
-identifies the actual compiler, references and programs. Hosted acceptance
-is tracked on the current PR heads.
+For browser-only Intel HEX, ACK must accept the STC89 destination and its
+board C services through the browser external-EM interface. The current
+supplier exposes six general EM destinations. Physical board qualification
+and downstream adoption remain open. [PR #99](https://github.com/CrispStrobe/cowgol/pull/99)
+contains the prerequisite toolchain batch.
 
 ## STC89C52RC with the EM22 compiler — 4 December 2026
 

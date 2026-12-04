@@ -1,0 +1,69 @@
+{
+  "source": {
+    "commit": "1dc67ba3c908d3519555a25143e28dd43ba7bca2",
+    "dirty": false,
+    "tree": "9e032b4236c7a696624d5b0f4e37e9dc097d3d14"
+  },
+  "host": {
+    "system": "Linux",
+    "architecture": "x86_64",
+    "runnerArchitecture": null
+  },
+  "provider": "clang-lld-static-musl",
+  "bootstrapFixedPoints": [
+    {
+      "ncgenEqualsNncgenEqualsBootstrap": true,
+      "sha256": "d9a11369b0ef6d9ff77c50a862c2afcb51c8d5690649b0e27f9b5dbe2cf78480",
+      "stage": "cowfe"
+    },
+    {
+      "ncgenEqualsNncgenEqualsBootstrap": true,
+      "sha256": "7c38c6c52f672b916b3190be04236869d83db388d280e6a497bb20297fab96e9",
+      "stage": "cowbe"
+    },
+    {
+      "ncgenEqualsNncgenEqualsBootstrap": true,
+      "sha256": "8ee669e3a8cee28dd378a17e5b6d0aa290266be352d29ee6852cb051e3977736",
+      "stage": "cowlink"
+    },
+    {
+      "ncgenEqualsNncgenEqualsBootstrap": true,
+      "sha256": "179b5b0b9a66b3b2197b7d34a55c50bee74378f15a56e29c307f2db002fc55d7",
+      "stage": "cowwrap"
+    }
+  ],
+  "archive": {
+    "bytes": 746526,
+    "sha256": "950b6697c44f19ee85ba962a3eb6f63d03c1826f77a0f60c0899ba4663f4c3c3",
+    "secondSha256": "950b6697c44f19ee85ba962a3eb6f63d03c1826f77a0f60c0899ba4663f4c3c3",
+    "byteIdenticalRebuild": true
+  },
+  "relocated": true,
+  "producerHidden": true,
+  "nativeSuiteExecutions": 46,
+  "successfulSdkExecutions": 51,
+  "fixtureCount": 51,
+  "passedControls": [
+    "emit-c-without-provider",
+    "missing-final-provider",
+    "invalid-cowgol",
+    "included-source-alias",
+    "failing-final-provider",
+    "false-success-nonnative",
+    "false-success-wrong-architecture",
+    "corrupt-runtime",
+    "missing-runtime",
+    "wrong-host-manifest"
+  ],
+  "packageUnitTests": 12,
+  "driverUnitTests": 26,
+  "receiptSha256": "07100c929b175e282bb5380bc92dbd77202ac1de2c59c8df1485f41185539e83",
+  "passed": true,
+  "allocatorControl": {
+    "source": "830c2084bbd821422e683f171dd6284e67d3952b",
+    "replacedFile": "rt/malloc.coh",
+    "replacementFrom": "9f4ce8e59661b9434f220e94f16cd2abfe889419",
+    "cleanRebuild": "sh update-bootstrap.sh -j4",
+    "allFourMatchOldCheckedIn": true
+  }
+}

@@ -2,13 +2,17 @@
 
 [Download the Cowgol compiler ZIP](cowgol-em-wasm-tools.zip).
 The seven-stage package was built from clean Cowgol
-[`830c2084`](https://github.com/CrispStrobe/cowgol/commit/830c2084bbd821422e683f171dd6284e67d3952b)
-using Emscripten 3.1.64. Its 274,176-byte ZIP has SHA-256
-`096473f6a8ad9e832397c408d00f25c014e2602e3836b23a828b672f95897caf`.
+[`1dc67ba3`](https://github.com/CrispStrobe/cowgol/commit/1dc67ba3c908d3519555a25143e28dd43ba7bca2)
+using Emscripten 3.1.64. Its 274,177-byte ZIP has SHA-256
+`b1182bacc5ea0c19dc8bb4aef6f29c3d490561d657a5affb972f55d7bb35f152`.
 The copy downloaded back from GitHub passed that digest check and produced the
 native catalog module after extraction into a fresh directory. The archive
 contains the runtime, host, compiler modules, four notices and the manifest.
-The manifest accounts for all 20 payload files.
+The manifest accounts for all 20 payload files. All 20 match the
+[earlier clean package](https://github.com/CrispStrobe/cowgol/tree/7715217ef62895f90ca419002fe13fae43be4bf1/reports/stc89-ack-20261204/wasm)
+byte-for-byte after the Cgen bootstrap regeneration. The updated manifest
+identifies the new source commit. The [batch qualification record](pr99-integration.json)
+retains the 46 successful jobs and integration result for the prerequisite PR.
 
 ## Compile and run results
 
@@ -46,7 +50,7 @@ Use a clean checkout of the producer commit above. Build the compiler stages
 with `scripts/build-em-wasm-tools.py`, or use `scripts/build-native.py` to build
 the EM44 and EM22 frontends, backends and linkers, the STC89 linker and
 `cowwrap-with-ncgen`. The [native board guide](../../../doc/brickwright-8051.md)
-and the [workflow at the producer commit](https://github.com/CrispStrobe/cowgol/blob/830c2084bbd821422e683f171dd6284e67d3952b/.github/workflows/ack-em.yml)
+and the [workflow at the producer commit](https://github.com/CrispStrobe/cowgol/blob/1dc67ba3c908d3519555a25143e28dd43ba7bca2/.github/workflows/ack-em.yml)
 give the ACK and emulator build steps. Install Node and Python Playwright
 with its Chromium, Firefox and WebKit engines. Extract the compiler archive
 outside the clean checkout.

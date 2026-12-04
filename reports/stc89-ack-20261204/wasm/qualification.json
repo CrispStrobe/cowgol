@@ -1,10 +1,10 @@
 {
   "packageProducer": {
-    "sourceCommit": "830c2084bbd821422e683f171dd6284e67d3952b",
+    "sourceCommit": "1dc67ba3c908d3519555a25143e28dd43ba7bca2",
     "sourceDirty": false,
     "compilerVersion": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.64 (a1fe3902bf73a3802eae0357d273d0e37ea79898)"
   },
-  "manifestSha256": "995cd0cbe3aa8b3c8fd4e7e910a373d8d418f25798ff0babe1277aa454d1d463",
+  "manifestSha256": "8e3512d3e71b31be56fb77b9960fd1e0848b2ab2b471debf9d32b2e25851a7fe",
   "packageFileCount": 20,
   "programs": {
     "catalog": {
@@ -170,7 +170,7 @@
     }
   },
   "boardLinkInput": "WebKit dedicated module worker",
-  "nativeAckDriverSha256": "f3ef57ed7fbb9086257679be2317d2c1fba533c1b0b4ebe7dd4e3b8646231729",
+  "nativeAckDriverSha256": "b6c8ad1de41ffec86862b3cc6329132e3c18492b9338978deda7fcd2b9dd1dce",
   "boardRunnerSha256": "846754c9900cee4932418b28605098605928f6be801f429f14e9cb06c3b2644e",
   "nativeBoardRuns": [
     {
@@ -246,16 +246,30 @@
   ],
   "packageArchive": {
     "file": "cowgol-em-wasm-tools.zip",
-    "bytes": 274176,
-    "sha256": "096473f6a8ad9e832397c408d00f25c014e2602e3836b23a828b672f95897caf"
+    "bytes": 274177,
+    "sha256": "b1182bacc5ea0c19dc8bb4aef6f29c3d490561d657a5affb972f55d7bb35f152"
+  },
+  "comparisonTo830c2084": {
+    "sourceCommit": "830c2084bbd821422e683f171dd6284e67d3952b",
+    "zipSha256": "096473f6a8ad9e832397c408d00f25c014e2602e3836b23a828b672f95897caf",
+    "comparedMembers": 21,
+    "changedMembers": [
+      "manifest.json"
+    ],
+    "identicalGeneratedCSourceEntries": true
   },
   "nativeAckSourceCommit": "6a41c1831e5ef7e131631cef1f0bfed50eb09b43",
+  "nativeAckSdk": {
+    "artifactId": 15852300990,
+    "artifactSha256": "1b78b053609f67f9aa23f2709a1c911695682441ed50f2cc2671e4b53bd72ba5",
+    "tarSha256": "ab7af157091275fb2057f622b470f986e6e3ece3d1fdfc0f812c4470071ca11b"
+  },
   "boardRunnerSourceCommit": "df59238dbd557083b1270a1f8d615099431b722a",
   "hostNativeCowgolProvider": {
     "CC": "gcc (Debian 14.2.0-19) 14.2.0",
     "AR": "GNU ar",
-    "LUA": "Lua 5.4",
-    "buildTool": "Ninja",
-    "commit": "830c2084bbd821422e683f171dd6284e67d3952b"
+    "LUA": "Lua 5.3.6",
+    "buildTool": "Ninja 1.12.1",
+    "commit": "1dc67ba3c908d3519555a25143e28dd43ba7bca2"
   }
 }

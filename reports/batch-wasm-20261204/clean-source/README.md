@@ -1,5 +1,24 @@
 # Clean source provenance for the general Wasm packages
 
+## After regenerating the Cgen bootstraps
+
+On clean `1dc67ba3`, the [two application bundles](wasm32-targets-1dc67ba3.zip)
+reproduced all 18 payload files. The [Cgen compiler package](wasm-compiler-tools-1dc67ba3.zip)
+reads the checked-in bootstrap C files directly. Regenerating them changed
+the compiler stages below and their three SHA-256 entries in
+`wasm-link-inputs.json`. A second build reproduced every compiler payload
+and its manifest. The [final execution and per-file comparisons](after-bootstrap.json)
+record 28 identical payloads out of 32 across the three packages. Both
+applications and the compiler passed the Node and three-browser replays.
+
+| Wasm stage | Bytes at `830c2084` | Bytes at `1dc67ba3` |
+| --- | ---: | ---: |
+| `cowfe.wasm` | 131,598 | 131,665 |
+| `cowbe.wasm` | 98,036 | 98,103 |
+| `cowlink.wasm` | 32,675 | 32,743 |
+
+## Before regenerating the Cgen bootstraps
+
 The [qualification record](qualification.json) binds the two Wasm application
 bundles and the Cgen compiler tools to Cowgol
 [`830c2084`](https://github.com/CrispStrobe/cowgol/commit/830c2084bbd821422e683f171dd6284e67d3952b).

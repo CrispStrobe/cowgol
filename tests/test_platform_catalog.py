@@ -94,6 +94,7 @@ class PlatformCatalogTests(unittest.TestCase):
         parser.add_argument("directory", nargs="+")
         parser.add_argument("--target", required=True)
         parser.add_argument("--source-commit", required=True)
+        parser.add_argument("--require-clean-source", action="store_true")
         entries = CATALOG["buildTargets"]
         for workflow in {entry["ciWorkflow"] for entry in entries}:
             with self.subTest(workflow=workflow):
@@ -126,6 +127,8 @@ class PlatformCatalogTests(unittest.TestCase):
                         self.assertNotRegex(step, r"(?m)^\s+if:")
                         self.assertNotRegex(step, r"continue-on-error:\s*true")
                         targets = matrix if args.target == MATRIX_TARGET else {args.target}
+                        if any(entry["id"] in targets and entry["kind"] in ("wasm", "wasm-tools") for entry in entries):
+                            self.assertTrue(args.require_clean_source, f"{job} must verify clean Wasm packages")
                         verified.setdefault(job, set()).update(targets)
                     if "uses: actions/upload-artifact@" in step:
                         targets = set()
