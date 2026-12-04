@@ -1043,20 +1043,23 @@ Read ../tools/tubeemu/bbctube.c, ../third_party/lib6502/,
 ../rt/bbct/ and the bbct/bbctiny/bbct6502 entries in ../src/toolchains.py.
 lib6502 is MIT; there is no license-driven urgency to remove it.
 
-First qualify console applications at $0400 on the pinned bw-board CPUs.
-Use W65C02 for bbct and bbctiny, and NMOS6502 for bbct6502. Exercise
-command tails, byte input, repeated EOF, output, nested returns and MOS
-errors. For each target, run the maintained compiler regression binaries
-on the selected bw-board core and the native lib6502 host, and check each transcript against the fixture's expected bytes.
-Exercise the portable module in a browser page and a dedicated worker.
+The optional [BBC Tube host](bbc-tube-host.md) runs the real flat binaries
+at $0400 on the pinned bw-board W65C02 (bbct and bbctiny) and NMOS6502
+(bbct6502). For each target the 46 compiler regressions, six example
+cases and four additional compiled input/exit cases ran on both the
+portable host and native lib6502. Independent expected bytes cover
+binary input, nested exits and all 2,440 Mandelbrot output bytes.
 
-The native [Tube host](../tools/tubeemu/bbctube.c) now supports the
-OSFIND, OSGBPB and OSARGS operations used by the compiler disk with a
-projected DFS directory. OSFILE remains unsupported. Qualifying the
-compiler stages on bw-board requires those file operations and a replay
-of the [disk workload](#bbc-tube-self-host-disk). Preserve the native MIT
-reference for comparison. Qualify a distributed package and downstream
-consumer before changing the default executor.
+The in-memory volume implements the OSFIND, OSGBPB and OSARGS operations
+used by the disk compiler. The guest stages ran in Node and in a page and
+dedicated module worker in Chromium, Firefox and WebKit. Invalid input,
+fresh compilation over the partial file, byte-identical intermediates
+and execution of the final NMOS program are recorded in the
+[qualification](../reports/bbc-tube-host-20261204/README.md).
+The native MIT lib6502 host remains the comparison and default reference.
+L05-BBC retains final assembly in the browser, package distribution and
+consumer adoption. General MOS emulation and physical autoboot have their
+own hardware and software requirements.
 
 ### L02
 
@@ -1293,8 +1296,8 @@ with the contemporary 64tass build.
 The self-host disk has a separate native qualification below. Retain the MIT
 [X11 lib6502 CPU](../third_party/lib6502/COPYING.lib6502) as a Tube/MOS
 reference. The ca65/ld65 [upstream Zlib license](https://github.com/cc65/cc65/blob/555282497c3ecf8b313d87d5973093af19c35bd5/LICENSE)
-covers the alternate host tools. Browser compiler/worker packaging and
-L01's owned MOS-capable executor remain open.
+covers the alternate host tools. [L01](#l01) now executes the guest compiler stages and applications on the
+owned cores. Browser final assembly and compiler package delivery remain open.
 
 Reproduce with `make target/bbct target/bbctiny target/bbct6502`, then
 `make bin/tubeemu` and `python3 tests/qualify_bbc_ca65.py --output bbc-results.json`.

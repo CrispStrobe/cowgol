@@ -8,6 +8,12 @@ already contains the ca65 application provider. This continuation starts at its
 history, `main` and `master` agreed at `5ce58e2f`, and #99 was the only
 open PR among 195 remote heads.
 
+The [portable BBC Tube host](doc/bbc-tube-host.md) now executes applications
+from all three backends and the disk's original compiler stages on the
+Brickwright CPUs. The [L01 qualification](reports/bbc-tube-host-20261204/README.md)
+covers the full native comparison and browser pages and workers. The
+remaining browser build step is final assembly with a packaged ca65/ld65.
+
 The new `bbc-disk` target produces a 204,800-byte DFS disk with ca65/ld65.
 The three compiler stages and the complete disk match the original
 64tass distribution. The extracted guest stages compiled the included
@@ -1012,7 +1018,7 @@ target IDs proposed in a card do not exist until implemented.
 | [F01](doc/wasm-portability-roadmap.md#f01) | Separate RP2040 flash startup and UF2 target | Native first; B04 for browser production |
 | [B05](doc/wasm-portability-roadmap.md#b05) | Browser STC89C52RC/MCS-51 firmware pipeline | C01, D03; explicit toolchain licensing |
 | [B06 child tasks](doc/wasm-portability-roadmap.md#b06) | Seven separate SDK-board compiler packages | C01, D03; STM32 pilot then one board per task |
-| [L01](doc/wasm-portability-roadmap.md#l01) | Owned 6502 core with complete BBC Tube host contract | Ready; optional MIT lib6502 retention acceptable |
+| [L01](doc/wasm-portability-roadmap.md#l01) | Owned 6502 core with complete BBC Tube host contract | [Application and compiler-disk execution qualified](doc/bbc-tube-host.md); distribution and downstream adoption open |
 | [L02](doc/wasm-portability-roadmap.md#l02) | Permissive 6303/Fuzix executor | D02 reference isolation; D03 package |
 | [L03](doc/wasm-portability-roadmap.md#l03) | Separate 68000 CPU from legacy SoftFloat/FPU closure | Bounded L03a integrated through #44 at `e39beb6e`; six jobs/five archives verified; retained FPU and D03 distribution disposition remain open |
 | [L04](doc/wasm-portability-roadmap.md#l04) | Resolve/replace Amiga CP/M linker-script provenance | Native scope integrated: L04a through #46 at `cd3a20ce`, evidence #47 at `7dc9821e`, and L04b through #48 at `303f8ea8` with exact tree `8e06fec7` after 18 actual jobs/22 archives verified; broader D03 and portable distribution remain separate |

@@ -124,6 +124,8 @@ executable files. Applications are flat writable binaries under
 `bin/targets/<target>/`, with load and entry at $0400. The selected build
 requires only its own final assembly provider. The full reference build uses 64tass.
 See the [application qualification](../reports/bbc-ca65-20261204/native-selector.json).
+To execute the resulting images in Node or a browser, use the
+[Brickwright CPU and BBC Tube host](bbc-tube-host.md).
 
 ### Build the BBC Tube compiler disk
 
