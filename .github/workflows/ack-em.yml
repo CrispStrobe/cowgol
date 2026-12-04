@@ -101,12 +101,14 @@ jobs:
           ref: ${{ env.ACK_STC89_REVISION }}
           path: .obj/ack-stc89
           persist-credentials: false
-      - uses: actions/checkout@v4
-        with:
-          repository: CrispStrobe/emu8051-stc
-          ref: ${{ env.STC_EMULATOR_REVISION }}
-          path: .obj/emu8051-stc
-          persist-credentials: false
+      - name: Check out the pinned STC89 model sources
+        run: |
+          # This revision has a corpus gitlink without a .gitmodules entry.
+          # The model build only uses the emulator sources in the root.
+          git init -q .obj/emu8051-stc
+          git -C .obj/emu8051-stc fetch --depth=1 --no-recurse-submodules \
+            https://github.com/CrispStrobe/emu8051-stc.git "$STC_EMULATOR_REVISION"
+          git -C .obj/emu8051-stc checkout --detach "$STC_EMULATOR_REVISION"
       - name: Install build dependencies
         run: |
           sudo apt-get update
