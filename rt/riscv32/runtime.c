@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: BSD-2-Clause
  *
  * Only the machine's documented ECALL write(64) and exit(93) are used.
- * This runtime needs GCC's libgcc arithmetic helpers, not a hosted C library.
+ * The selected target toolchain supplies freestanding arithmetic helpers.
  */
 #include "runtime.h"
 
