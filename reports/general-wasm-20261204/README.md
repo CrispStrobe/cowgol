@@ -63,3 +63,12 @@ and the minifier's rewrites have no per-byte source map in this report.
 The separate Cowgol compiler host and both application host/worker pairs
 are copied directly from the repository; their paths and package SHA-256
 values are recorded in [the host comparison](cowgol-hosts.json).
+
+
+The [combined producer replay](official-release-replay.json) rebuilt all three
+packages at clean Cowgol source `e4a7af9f13c61ca5c15f8c269361f6a3a89ec5e0`
+with the official activated 3.1.64 SDK. All five Wasm files and three generated
+JavaScript loaders matched the retained download bytes. The host executed both
+applications, the three compiler stages compiled the greeting and array examples
+and the emitted programs produced their expected output. The source trace also
+matched the saved inventory using the SDK's original configuration.
