@@ -1,0 +1,24 @@
+include "cowgol.coh";
+include "strings.coh";
+include "malloc.coh";
+
+# A two-byte header leaves 30 user bytes in the 32-byte board arena.
+sub expect_refusal(length: intptr) is
+    if RawAlloc(length) != nil then ExitWithError(); end if;
+end sub;
+expect_refusal(31);
+expect_refusal(65528);
+expect_refusal(65534);
+expect_refusal(65535);
+
+var block := RawAlloc(30);
+if block == nil then ExitWithError(); end if;
+[block + 29] := 42;
+expect_refusal(1);
+Free(block);
+var again := RawAlloc(30);
+if again != block then ExitWithError(); end if;
+if [again + 29] != 0 then ExitWithError(); end if;
+Free(again);
+if GetFreeMemory() != 32 then ExitWithError(); end if;
+print_char('A');
