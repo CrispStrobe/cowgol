@@ -1,0 +1,141 @@
+{
+  "imageBytes": 204800,
+  "imageSha256": "10e64d610bd1886ad4a6323f75690f08ada9a8855310d490bb2905e0ccf7ca41",
+  "bootOption": 3,
+  "sectors": 800,
+  "members": {
+    "w.source": {
+      "startSector": 469,
+      "bytes": 1506,
+      "sha256": "ebfd85b8e99cc7d318d50dad76d4411821751ed6b63b4c3d326ef22fba4dd005"
+    },
+    "h.common": {
+      "startSector": 456,
+      "bytes": 3241,
+      "sha256": "46d617a26f5e533a9b1bf074e87a9561e20dde120a1b5a899708cd59937c7cac"
+    },
+    "h.cowgol": {
+      "startSector": 447,
+      "bytes": 2099,
+      "sha256": "139c244a57679409d4f60cde5e457e6a770f19b56d6c8d221daa32d0c362d9a8"
+    },
+    "o.cowgol": {
+      "startSector": 407,
+      "bytes": 10055,
+      "sha256": "8ad76b08f69fa2beb7362739f80c299bd7acc615e81bfed7eb2b7e1da4332871"
+    },
+    "cowlink": {
+      "startSector": 363,
+      "bytes": 11094,
+      "sha256": "f7d57139e6377627d1200a67b633820b6c9fc278d79d1e20900ef129808456e0"
+    },
+    "cowbe": {
+      "startSector": 184,
+      "bytes": 45578,
+      "sha256": "8fc7d96abb564e52fd39ce87bb2b5fb146371d3a7dab8afebd26a00a0f50f449"
+    },
+    "cowfe": {
+      "startSector": 4,
+      "bytes": 45880,
+      "sha256": "13b5f319ee82016ae9cf9d14874507cfd5505e13e826916ab9cb5bbb352b71b1"
+    },
+    "!boot": {
+      "startSector": 2,
+      "bytes": 307,
+      "sha256": "fbb430d254901b6a554a02870e08c71511eb197e3c2a1be4ea2f9b3c51145d14"
+    }
+  },
+  "guestExecution": {
+    "tools": {
+      "tubeemu": {
+        "bytes": 191872,
+        "sha256": "74cd512dd79cf1c4bd5fddc9c06130a212282bea9df500d3576ed5b459daa953"
+      },
+      "bbc6502_ca65.py": {
+        "bytes": 3896,
+        "sha256": "f3efe4f7fe734217246ecbc1a7a608e83c782b4ad10fb858a27d8d9e1c5a5487"
+      },
+      "ca65": {
+        "bytes": 272200,
+        "sha256": "73d5aea73edb92b4d5e9afd3fbe1ec44b01c0b0a85c88d52d30c06c21d4497ea"
+      },
+      "ld65": {
+        "bytes": 154056,
+        "sha256": "59cbfaf0af49867ccd2be9156e502a31a44a4992c8272d976f800cda72cc2133"
+      }
+    },
+    "runs": [
+      {
+        "stage": "cowfe",
+        "arguments": "w.bad :1.b.test",
+        "exit": 1,
+        "stdout": {
+          "bytes": 2043,
+          "sha256": "3a871ed68b56fbdf3ea86c23076f2e5b0b68f25ada372410ba8f3d2b3ce11d33"
+        }
+      },
+      {
+        "stage": "cowfe",
+        "arguments": "w.source :1.b.test",
+        "exit": 0,
+        "stdout": {
+          "bytes": 106,
+          "sha256": "2fc56b6a2035b773df1df8def4b44bdfa9333836b7843c0b72a2e7dfd9b0b975"
+        }
+      },
+      {
+        "stage": "cowbe",
+        "arguments": ":1.b.test o.test",
+        "exit": 0,
+        "stdout": {
+          "bytes": 228,
+          "sha256": "678dbb630ad717cc8f32feeaa17e3541d7dfd4c2f0ed075619901960beaf97e7"
+        }
+      },
+      {
+        "stage": "cowlink",
+        "arguments": "o.cowgol o.test -o :1.s.test",
+        "exit": 0,
+        "stdout": {
+          "bytes": 275,
+          "sha256": "927f07f74e06e598b489c82fc8adb9cd1ceda2de032a2fa72e6f3ee473e4bac1"
+        }
+      },
+      {
+        "stage": "out",
+        "arguments": "",
+        "exit": 0,
+        "stdout": {
+          "bytes": 2440,
+          "sha256": "7f5e57a3cc42bae4b70c282112c516dfc596484cad4475b6919e1450eafee53b"
+        }
+      }
+    ],
+    "failedParseIntermediate": {
+      "bytes": 4318,
+      "sha256": "57dd2c0283ad753ea8c4fbf97c40444e19176ff1800bfa874369d35eac059e52"
+    },
+    "files": {
+      ":1.b.test": {
+        "bytes": 5429,
+        "sha256": "16f3dbe5fe496df5304ce82e3dbbc31944477da817b5bda338f0c9aa0ad31ba5"
+      },
+      "o.test": {
+        "bytes": 12727,
+        "sha256": "790bec0606cd074485e62d853187619ea71e645e360e6d2927714f54fbd674bb"
+      },
+      ":1.s.test": {
+        "bytes": 5349,
+        "sha256": "677c087b4b1c6ce5e8f01893f782a0346919e139ed9c4011d59f39dcef78a8b9"
+      },
+      "out": {
+        "bytes": 804,
+        "sha256": "3b4ef0728b3f98c619056ca4c9ae8346039fe85b9f4b9fc949d5c2d734c4da7d"
+      }
+    },
+    "mandelbrotOutput": {
+      "bytes": 2440,
+      "sha256": "7f5e57a3cc42bae4b70c282112c516dfc596484cad4475b6919e1450eafee53b"
+    }
+  }
+}
