@@ -1,0 +1,66 @@
+{
+  "recordedAt": "2026-12-03 16:22:06 UTC",
+  "pullRequest": 71,
+  "mergeResult": {
+    "sha": "ed7ba7e5b5a5087ea5d204488daf9baaacfeedc2",
+    "merged": true,
+    "message": "Pull Request successfully merged"
+  },
+  "postMergeVerification": {
+    "main": "ed7ba7e5b5a5087ea5d204488daf9baaacfeedc2",
+    "mainTree": "1f10614467ace62a827ff13c56f9e5658ec4e786",
+    "parents": [
+      "218361ef8ed89b32e2aa2938e9571a676980ca8c",
+      "6ebaaa292ffb0454f400f927b204b759df913246"
+    ],
+    "evidenceProspectiveTree": "a4ad63ebfe6a88db30b0e5d0b24436f98be1569b",
+    "implementationTreePreserved": true,
+    "evidenceTreePreserved": true
+  },
+  "defaultBranchFastForward": {
+    "branch": "master",
+    "expectedPrevious": "22204bb6e8a3c0590780bb56f2b40b8851bf8fe7",
+    "newHead": "ed7ba7e5b5a5087ea5d204488daf9baaacfeedc2",
+    "force": false,
+    "result": {
+      "success": true
+    }
+  },
+  "incorporatedPullRequests": [
+    {
+      "number": 68,
+      "head": "928a6aa5c0268895cbd9d91d886852db5acff850",
+      "state": "closed",
+      "merged": true,
+      "mergeCommit": "c5b434bbe3e6ed4f769472b84200d1b272038302",
+      "mergedAt": "2026-12-03T16:18:36Z"
+    },
+    {
+      "number": 70,
+      "head": "735d1472037310b56fb03170562af0b015df8f88",
+      "state": "closed",
+      "merged": true,
+      "mergeCommit": "218361ef8ed89b32e2aa2938e9571a676980ca8c",
+      "mergedAt": "2026-12-03T15:48:35Z"
+    },
+    {
+      "number": 71,
+      "head": "6ebaaa292ffb0454f400f927b204b759df913246",
+      "state": "closed",
+      "merged": true,
+      "mergeCommit": "ed7ba7e5b5a5087ea5d204488daf9baaacfeedc2",
+      "mergedAt": "2026-12-03T16:18:33Z"
+    }
+  ],
+  "evidenceFollowup": {
+    "pullRequest": 72,
+    "head": "852248485abb1dc00dccbdae85480c3ac66202aa",
+    "base": "main",
+    "tree": "a4ad63ebfe6a88db30b0e5d0b24436f98be1569b",
+    "firstLegacyJobFailure": "Atari MiNT Launchpad Packages download returned HTTP 503; package installation failed before compilation.",
+    "failedJob": 144400686288,
+    "retry": {
+      "success": true
+    }
+  }
+}

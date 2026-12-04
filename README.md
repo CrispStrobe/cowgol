@@ -27,6 +27,7 @@ For the complete manuals, start with the [documentation index](doc/README.md).
 | Goal | Start here | What the route delivers |
 | --- | --- | --- |
 | Write a native console program | [Quick start](#quick-start) | A host executable through Cowgol's C backend and the selected C toolchain/runtime. |
+| Use native compiler tools without a source checkout | [Desktop Cgen SDK](doc/desktop-sdk.md) | Rebuilt native stages, runtime headers and a verified relocatable archive; host qualification and versioned publication remain explicit gates. |
 | Change the compiler or build native machine images | [Direct native build](doc/native-host-build.md) | Rebuilt compiler stages and explicitly selected native targets; the normal aggregate contains eight targets. |
 | Embed Cowgol in another program or simulator | [C export](#export-c-or-embed-a-program-in-a-c-application) and [host interface](doc/brickwright.md) | Generated C and typed callbacks with an explicit runtime profile. |
 | Build board firmware | [Target catalog](doc/brickwright-targets.json) and [artifact guide](doc/brickwright-builds.md) | Target-specific images and metadata; external compiler/SDK prerequisites vary. |
@@ -44,10 +45,9 @@ Current work and planned capabilities live in [PLAN](PLAN.md) and the
 ## Quick start
 
 The normal native route uses Python 3, Clang, LLD, LLVM compiler-rt and musl
-on Linux x86_64/aarch64. Linux x86_64 has execution evidence; the maintained
-workflow now configures the same native gate on Linux AArch64 and records its
-actual host/provider identity. Consult the current [host qualification](doc/native-host-build.md#native-linux-architecture-gates)
-before treating a configured gate as a pass. Other hosts retain explicit
+on Linux x86_64/aarch64. Both architectures have source-bound native execution
+evidence in the maintained workflow. Consult the current [host qualification](doc/native-host-build.md#native-linux-architecture-gates)
+for the tested source/provider identity. Other hosts retain explicit
 compiler selections. On Debian/Ubuntu:
 
 ```sh
@@ -129,14 +129,17 @@ compiler host and application target may differ.
 | Platform | Current route and delivery boundary |
 | --- | --- |
 | Linux x86-64 | Normal native compiler/application builds use Clang, LLD, static musl and compiler-rt, with execution evidence. |
-| Linux AArch64 | Implemented normal host profile and dedicated native CI build/run gate; current-source execution and extracted/relocated package qualification remain required. |
+| Linux AArch64 | Normal native compiler/application builds have an actual AArch64 build/run result; the desktop SDK has its separate extraction/relocation gate. |
 | macOS Intel x64 | Explicit system-compiler Cgen route with native compiler/bootstrap and application-test evidence. |
-| macOS ARM64 / Apple Silicon | Planned qualification of the same Cgen route with native Apple Clang and its SDK/runtime. |
+| macOS ARM64 / Apple Silicon | Dedicated native Apple Clang cohort checks the actual host, original-source bootstrap fixed points, native fixtures and Mach-O/runtime. Its source-bound hosted result determines qualification. |
 | Windows x64 | Existing Node/Wasm packages run on the Windows test host; a native compiler/application `.exe` route and distribution need separate work. |
 | Windows ARM64 | Separate native provider, ABI, runtime and execution/package qualification is planned. |
 
-Use the source-build commands above for the implemented routes. Versioned
-desktop SDKs, sample application binaries and full-EM runner distributions
+The [desktop SDK producer](doc/desktop-sdk.md) builds a ZIP with prebuilt
+native compiler stages, headers, sample, notices and manifests. Its consumer
+works without the original source/build directory; each host must pass the
+extracted/relocated compile/run checks. Durable versioned desktop SDKs,
+sample application binaries and full-EM runner distributions
 are part of the [delivery milestone](doc/ack-em-roadmap.md#integrated-em44-and-desktop-delivery).
 The [host guide](doc/native-host-build.md#desktop-host-and-application-matrix)
 records detailed evidence and limits. A passing Wasm package does not establish

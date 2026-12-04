@@ -1,0 +1,28 @@
+{
+  "observedUtc": "2026-12-03T16:41:12.526018+00:00",
+  "baselineHeads": 152,
+  "liveHeads": 153,
+  "added": [
+    {
+      "work/desktop-native-final-evidence-20261203": "a48a0512eeb31f1fddcaf8f1a13b384fcf4c953e"
+    }
+  ],
+  "deleted": [],
+  "changed": [
+    {
+      "branch": "main",
+      "before": "218361ef8ed89b32e2aa2938e9571a676980ca8c",
+      "after": "ed7ba7e5b5a5087ea5d204488daf9baaacfeedc2"
+    },
+    {
+      "branch": "master",
+      "before": "22204bb6e8a3c0590780bb56f2b40b8851bf8fe7",
+      "after": "ed7ba7e5b5a5087ea5d204488daf9baaacfeedc2"
+    },
+    {
+      "branch": "work/desktop-native-evidence-20261203",
+      "before": "4af6e4c9409d405056d62a54e049ca3ea173e55b",
+      "after": "852248485abb1dc00dccbdae85480c3ac66202aa"
+    }
+  ]
+}
