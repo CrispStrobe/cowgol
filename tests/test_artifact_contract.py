@@ -29,6 +29,41 @@ TARGETS = {entry["id"]: entry for entry in CATALOG["buildTargets"]}
 REVISION = "0123456789abcdef0123456789abcdef01234567"
 
 
+def avr_fixture(entry, payloads):
+    """Model a minimal GNU map and its matching receipt for the schema matrix."""
+    mcu = {"arduino-uno": "atmega328p", "arduino-nano": "atmega328p",
+           "arduino-mega": "atmega2560", "atmega168p": "atmega168p"}[entry["profile"]]
+    startup = f"crt{mcu}.o"
+    for src, name in entry["copyFiles"].items():
+        payloads[name] = (ROOT / src).read_bytes()
+    payloads["program.map"] = (f"Linker script and memory map\nLOAD {startup}\n"
+                               "LOAD application.o\nLOAD libgcc.a\n.text\n"
+                               "  0x0000 0x2 libgcc.a(_exit.o)\n").encode()
+
+    def digest(data):
+        return hashlib.sha256(data).hexdigest()
+
+    artifacts = {name: digest(payloads[name]) for name in
+                 ("application.o", "program.c", "program.elf", "program.hex", "program.map")}
+    notices = {}
+    for package in ("avr-libc", "gcc-avr"):
+        name = "NOTICE." + package
+        notices[package] = {"notice": name, "sha256": digest(payloads[name])}
+    inputs = [
+        {"mapPath": startup, "provider": "avr-libc", "sha256": digest(b"fixture startup"),
+         "retainedSectionBytes": {}},
+        {"mapPath": "application.o", "provider": "cowgol", "sha256": artifacts["application.o"],
+         "retainedSectionBytes": {}},
+        {"mapPath": "libgcc.a", "provider": "gcc-avr", "sha256": digest(b"fixture archive"),
+         "selectedMembers": [{"name": "_exit.o", "sha256": digest(b"fixture member"),
+                              "retainedSectionBytes": {".text": 2}}]},
+    ]
+    receipt = {"schemaVersion": 1, "mcu": mcu, "avrConsole": entry["avrConsole"],
+               "artifacts": artifacts, "distributorNotices": notices, "linkInputs": inputs,
+               "compiledHeaders": [{"file": "fixture/device.h", "sha256": digest(b"fixture header")}]}
+    payloads["avr-runtime.json"] = json.dumps(receipt).encode()
+
+
 class ArtifactContractTests(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory(prefix="cowgol artifact contract ")
@@ -45,6 +80,8 @@ class ArtifactContractTests(unittest.TestCase):
             "files": [],
         }
         payloads = {name: f"fixture payload for {target}/{name}\n".encode() for name in entry["files"]}
+        if entry["kind"] == "avr":
+            avr_fixture(entry, payloads)
         if entry["kind"] in ("wasm", "wasm-tools"):
             sdk = verifier.SDK
             for name in (*sdk.NOTICES, sdk.ALLOCATOR_NOTICE):
