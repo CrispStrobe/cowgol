@@ -1,0 +1,38 @@
+# SDK reconciliation after the EM operator increment — 4 December 2026
+
+[PR #74](https://github.com/CrispStrobe/cowgol/pull/74) continues the existing
+desktop SDK implementation. All [161 starting branch heads](branch-intake.json)
+were checked before editing. Main already contains the MS-DOS EM22 work
+([#73](https://github.com/CrispStrobe/cowgol/pull/73)) and the operator probe
+and 8086 signed-division repair ([#75](https://github.com/CrispStrobe/cowgol/pull/75)).
+Default master was an ancestor at 009f1426. The saved historical SDK previews and
+the previous evidence branch at 1c3e76b4 remain intact.
+
+| Identity | Git object |
+| --- | --- |
+| Prior SDK implementation | 71aa269a619744eb1392bc564a9854133b87d4e6 |
+| Integrated main parent | 8879575e15cb4313b99487f7c0a280fc94ac1fde |
+| [Reconciled SDK implementation](https://github.com/CrispStrobe/cowgol/commit/ed295e700efdbdda202e9a24933da4400e856221) | ed295e700efdbdda202e9a24933da4400e856221 |
+| Combined source tree | f1fbb13411ba262a55e6afaacdefec4c10fafc25 |
+| [PR checkout](https://github.com/CrispStrobe/cowgol/commit/f117140d1210c9ea22fea2fb5cf2e3873a71d2cb) | f117140d1210c9ea22fea2fb5cf2e3873a71d2cb (same tree) |
+
+The earlier [71aa269a gate](prior-gate.json) ended with 21 of 22 applicable
+jobs passing. The [Apple Silicon job](https://github.com/CrispStrobe/cowgol/actions/runs/47205873031/job/144609764656)
+was cancelled with no runner and no steps. No compiler outcome or cancellation
+cause can be inferred. Three native SDK archives and their original receipts
+are preserved in the [earlier report directory](../desktop-sdk-20261203).
+A separate [review of the earlier Linux package](prior-packaged-stage-review.json)
+checked seven filename cases, three include search levels, refusal to overwrite
+included source, preservation of output after invalid source, and C emission
+after relocation. That archive's actual producer was 5534738e. These checks
+exercise packaged compiler stages; they do not compile a new native executable.
+
+On a clean checkout of ed295e70, the [12 producer](test_desktop_sdk_package.py.log),
+[26 consumer](test_desktop_sdk_driver.py.log) and [five Apple host
+controls](test_apple_cgen_host.py.log) passed without skips. Both [operator
+generator tests](test_generated_ops.py.log) from #75 passed. These are focused
+controls, not four-host SDK qualification. The current [desktop workflow](https://github.com/CrispStrobe/cowgol/actions/runs/47275610682)
+must bind new artifacts to the combined source. Merge requires all 22 applicable
+jobs, original desktop artifact/receipt inspection, clear reviews and a prospective
+tree identical to the tested one. Versioned release and Windows support remain
+separate work.
