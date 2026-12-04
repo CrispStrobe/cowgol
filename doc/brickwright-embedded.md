@@ -286,3 +286,63 @@ waveforms, external GPIO, and watchdog behavior require board testing.
 SDK and toolchain components retain their own licenses. The exported source
 project is intended to remain rebuildable/relinkable; see its `THIRD_PARTY.md`
 and the component sources for redistribution terms.
+
+## Direct STM32F103C8 pilot
+
+The first Arduino-free board provider targets the 64 KiB Blue Pill. Its
+acceptance contract uses the existing STM32 public pin numbers, reserved
+USART1 pins PA9/PA10, 115200 baud, 20 KiB SRAM, a 2 KiB default arena and
+a 4 KiB stack reservation. It is a separate, explicitly selected provider.
+
+- Build a Cowgol console program through the checked-in Cgen bootstrap,
+  freestanding Cortex-M3 Clang, and LLD. Produce a flash image at
+  `0x08000000`, its ELF, link map, source and notices. Identify which inputs
+  supply reset, vectors, the runtime and link layout.
+- Start from reset on the 8 MHz HSI clock, initialize data/BSS, and exercise
+  USART1, GPIO input/output/pull-up, monotonic millisecond ticks, and halt
+  status. Check an invalid pin and verify that failed builds preserve an
+  earlier result.
+- Record separately the link/image checks, CPU emulation with modeled
+  peripherals, and physical board tests. Hardware acceptance needs a real
+  Blue Pill, a 3.3 V UART, and observed GPIO and timing.
+
+
+### Build and run the direct pilot
+
+With Clang, LLD and llvm-objcopy on the path, compile an ordinary Cowgol
+source file with the direct provider:
+
+```sh
+python3 scripts/compile-embedded.py examples/brickwright/embedded-console.cow \
+  --board stm32 --provider direct-llvm -o .obj/stm32-direct
+```
+
+The producer uses the usual host Cgen bootstrap. The target linker consumes
+only `application.o` (generated Cowgol C and the existing BSD arena runtime)
+and `board.o` (the direct reset, interrupt and I/O code). The map names the
+input sections. The Clang builtin headers supply the integer and size types.
+The linker reports an undefined symbol if a program needs an additional
+compiler helper, for example wide integer division. Such operations need
+a separately inventoried implementation before this pilot can support them.
+
+The output directory contains `program.elf`, `program.bin`, `program.c`,
+`program.map`, `board.json` and Cowgol's `COPYING`. The receipt records the
+provider versions, board bounds, reset values and source/artifact hashes.
+The driver compares the flat image to the ELF flash load data, including
+the initializer for SRAM. It checks the initial stack, Thumb reset vector
+and reserved stack space. `--emit c` writes the C translation unit for
+the same runtime. Use a separate directory for PlatformIO project exports.
+
+The direct runtime assumes the chip's power-on reset clock tree (8 MHz HSI),
+maps USART1 to PA9/PA10 and configures SysTick for one tick per millisecond.
+The board's public pin allowlist applies to GPIO, including PC13 at pin 45.
+The reset handler executes the program once and leaves the final status
+in `cowgol_embedded_status`. The [STM32F1 reference manual](https://www.st.com/resource/en/reference_manual/rm0008-stm32f101-stm32f102-stm32f103-stm32f105-and-stm32f107-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)
+describes the clock, GPIO and USART registers.
+
+To repeat the CPU tests, install `unicorn==2.1.4` and `pyelftools==0.33`
+in a test environment and run `python3 tests/stm32-direct/qualify.py -v`.
+The test starts at the raw flash reset vector with dirty SRAM, observes UART
+TX/RX, models GPIO register effects, and dispatches the linked SysTick handler.
+The emulator models peripheral behavior at register level. Physical UART
+baud accuracy, GPIO voltage and wall-clock timing still require board tests.
