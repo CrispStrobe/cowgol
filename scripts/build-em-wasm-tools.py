@@ -173,7 +173,9 @@ def main(argv=None):
         run([sys.executable, ROOT / "scripts/build-native.py", f"-j{args.jobs}", *args.build_var, *NATIVE_GOALS],
             verbose=args.verbose)
         output.parent.mkdir(parents=True, exist_ok=True)
-        with tempfile.TemporaryDirectory(prefix="cowgol-em-wasm-", dir=output.parent) as temporary:
+        # Staging inside the checkout would count this build's own files as
+        # untracked source when the second repository snapshot runs.
+        with tempfile.TemporaryDirectory(prefix="cowgol-em-wasm-") as temporary:
             work = Path(temporary)
             inputs = []
             for tool, (_, target) in STAGES.items():

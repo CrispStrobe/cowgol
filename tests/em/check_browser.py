@@ -18,6 +18,14 @@ class PackageHandler(SimpleHTTPRequestHandler):
     extensions_map = {**SimpleHTTPRequestHandler.extensions_map, ".mjs": "text/javascript",
                       ".wasm": "application/wasm"}
 
+    def end_headers(self):
+        # Apply to the page and every worker script. ACK imports verified local
+        # interpreter glue from a Blob; package fetches must stay on loopback.
+        self.send_header("Content-Security-Policy",
+                         "default-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval'; "
+                         "worker-src 'self'; connect-src 'self'")
+        super().end_headers()
+
     def log_message(self, *args):
         pass
 
@@ -94,12 +102,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cowgol-package", type=Path, required=True)
     parser.add_argument("--ack-package", type=Path, required=True)
+    parser.add_argument("--cowgol-revision", help="require a clean package built from this commit")
+    parser.add_argument("--ack-revision", help="require a clean package built from this commit")
     parser.add_argument("--browser", choices=("chromium", "firefox", "webkit"), required=True)
     parser.add_argument("--executable", help="use an installed browser executable")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     packages = {"cowgol": args.cowgol_package.resolve(), "ack": args.ack_package.resolve()}
     identities = {name: package_identity(path, name) for name, path in packages.items()}
+    for name, expected in (("cowgol", args.cowgol_revision), ("ack", args.ack_revision)):
+        if expected and (identities[name]["sourceCommit"] != expected or identities[name]["sourceDirty"] is not False):
+            parser.error(f"{name}: expected a clean package built from {expected}")
     with tempfile.TemporaryDirectory(prefix="cowgol-em-browser-") as temporary:
         root = Path(temporary)
         for name, path in packages.items():
