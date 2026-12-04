@@ -1,0 +1,47 @@
+# ACK EM22 calls pass int32 as a four-byte C long and pointers as one word.
+# Push arguments last-first, then release their bytes after the call.
+sub bw_print_text(text: [uint8]) is
+    @asm "loe ", text;
+    @asm "cal $cowgol_stc89_print_text";
+    @asm "asp 2";
+end sub;
+
+sub bw_print_number(value: int32) is
+    @asm "lde ", value;
+    @asm "cal $cowgol_stc89_print_number";
+    @asm "asp 4";
+end sub;
+
+sub bw_pin_mode(pin: int32, mode: int32) is
+    @asm "lde ", mode;
+    @asm "lde ", pin;
+    @asm "cal $cowgol_stc89_pin_mode";
+    @asm "asp 8";
+end sub;
+
+sub bw_digital_write(pin: int32, value: int32) is
+    @asm "lde ", value;
+    @asm "lde ", pin;
+    @asm "cal $cowgol_stc89_digital_write";
+    @asm "asp 8";
+end sub;
+
+sub bw_digital_read(pin: int32): (result: int32) is
+    @asm "lde ", pin;
+    @asm "cal $cowgol_stc89_digital_read";
+    @asm "asp 4";
+    @asm "lfr 4";
+    @asm "sde ", result;
+end sub;
+
+sub bw_digital_toggle(pin: int32) is
+    @asm "lde ", pin;
+    @asm "cal $cowgol_stc89_digital_toggle";
+    @asm "asp 4";
+end sub;
+
+sub bw_delay(milliseconds: int32) is
+    @asm "lde ", milliseconds;
+    @asm "cal $cowgol_stc89_delay";
+    @asm "asp 4";
+end sub;

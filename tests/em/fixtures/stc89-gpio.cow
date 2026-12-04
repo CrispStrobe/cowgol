@@ -1,0 +1,14 @@
+include "cowgol.coh";
+include "brickwright.coh";
+var pin: int32 := 0;
+while pin < 8 loop
+    bw_digital_write(pin, 0);
+    bw_pin_mode(pin, 1);
+    if bw_digital_read(pin) != 0 then ExitWithError(); end if;
+    bw_digital_toggle(pin);
+    if bw_digital_read(pin) != 1 then ExitWithError(); end if;
+    bw_digital_write(pin, 0);
+    bw_pin_mode(pin, 0);
+    if bw_digital_read(pin) != 1 then ExitWithError(); end if;
+    pin := pin + 1;
+end loop;
