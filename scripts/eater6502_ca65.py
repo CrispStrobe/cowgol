@@ -132,12 +132,17 @@ def assemble_with_branches(ca65, lines, source, obj, verbose):
             index = int(error[1]) - 1
             if not 0 <= index < len(lines):
                 raise RuntimeError(result.stderr.rstrip())
-            branch = re.fullmatch(r"\s*(bra|bpl|bmi|bne|beq|bcc|bcs|bvs|bvc)\s+(" + SYMBOL + r")\s*(?:;.*)?",
-                                  lines[index], re.I)
+            branch = re.fullmatch(r"\s*(?:(" + SYMBOL + r"):\s*)?"
+                                  r"(bra|bpl|bmi|bne|beq|bcc|bcs|bvs|bvc)\s+("
+                                  + SYMBOL + r")\s*(?:;.*)?", lines[index], re.I)
             if not branch:
                 raise RuntimeError(result.stderr.rstrip())
-            op, target = branch[1].lower(), branch[2]
-            changes[index] = (["    " + INVERSE[op] + " *+5"] if op != "bra" else []) + ["    jmp " + target]
+            label, op, target = branch[1], branch[2].lower(), branch[3]
+            expanded = [label + ":"] if label else []
+            if op != "bra":
+                expanded.append("    " + INVERSE[op] + " *+5")
+            expanded.append("    jmp " + target)
+            changes[index] = expanded
         if not changes:
             raise RuntimeError("ca65 failed without branch diagnostics")
         lines = [new for index, line in enumerate(lines) for new in changes.get(index, [line])]

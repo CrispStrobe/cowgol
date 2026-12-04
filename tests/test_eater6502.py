@@ -198,7 +198,7 @@ bw_print_number((32767 % [Pick(1)]) as int32);
     def test_branch_distances_and_cascading_promotion(self):
         # The second branch grows by three bytes, moving the first from +127
         # to +130. Keep an exact-boundary short BRA and a +128 long BRA too.
-        lines = ["bne edge", "bne distant", ".fill 125, $ea", "edge:",
+        lines = ["first_branch: bne edge", "bne distant", ".fill 125, $ea", "edge:",
                  ".fill 3, $ea", "distant:", "bra short_target", ".fill 127, $ea",
                  "short_target:", "bra long_target", ".fill 128, $ea", "long_target:"]
         code = 'include "cowgol.coh";\n' + '\n'.join(f'@asm "{line}";' for line in lines)
@@ -206,6 +206,8 @@ bw_print_number((32767 % [Pick(1)]) as int32);
         symbols = self.labels(labels)
         image = output.read_bytes()
         tail = symbols["short_target"] - 0x8000
+        first = symbols["first_branch"] - 0x8000
+        self.assertEqual(image[first:first+3], bytes((0xf0, 3, 0x4c)))
         self.assertEqual(image[tail-129:tail-127], bytes((0x80, 127)))
         self.assertEqual(image[tail:tail+3], bytes((0x4c,)) + symbols["long_target"].to_bytes(2, "little"))
         self.assertEqual(self.execute(output)["runs"][0]["status"], 0)
