@@ -1,0 +1,1074 @@
+u8 add 00
+u8 sub fe
+u8 mul ff
+u8 div ff
+u8 rem 00
+u8 and 01
+u8 or ff
+u8 xor fe
+u8 not 00
+u8 shl fe
+u8 shr 7f
+u8 eq 0
+u8 ne 1
+u8 lt 0
+u8 le 0
+u8 gt 1
+u8 ge 1
+u8 as s8 ff
+u8 as u16 00ff
+u8 as s16 00ff
+u8 as u32 000000ff
+u8 as s32 000000ff
+u8 add fe
+u8 sub 00
+u8 mul 01
+u8 div 01
+u8 rem 00
+u8 and ff
+u8 or ff
+u8 xor 00
+u8 not 00
+u8 shl 80
+u8 shr 01
+u8 eq 1
+u8 ne 0
+u8 lt 0
+u8 le 1
+u8 gt 0
+u8 ge 1
+u8 as s8 ff
+u8 as u16 00ff
+u8 as s16 00ff
+u8 as u32 000000ff
+u8 as s32 000000ff
+u8 add 09
+u8 sub 05
+u8 mul 0e
+u8 div 03
+u8 rem 01
+u8 and 02
+u8 or 07
+u8 xor 05
+u8 not f8
+u8 shl 1c
+u8 shr 01
+u8 eq 0
+u8 ne 1
+u8 lt 0
+u8 le 0
+u8 gt 1
+u8 ge 1
+u8 as s8 07
+u8 as u16 0007
+u8 as s16 0007
+u8 as u32 00000007
+u8 as s32 00000007
+u8 add 03
+u8 sub fd
+u8 mul 00
+u8 div 00
+u8 rem 00
+u8 and 00
+u8 or 03
+u8 xor 03
+u8 not ff
+u8 shl 00
+u8 shr 00
+u8 eq 0
+u8 ne 1
+u8 lt 1
+u8 le 1
+u8 gt 0
+u8 ge 0
+u8 as s8 00
+u8 as u16 0000
+u8 as s16 0000
+u8 as u32 00000000
+u8 as s32 00000000
+u8 add 82
+u8 sub 7e
+u8 mul 00
+u8 div 40
+u8 rem 00
+u8 and 00
+u8 or 82
+u8 xor 82
+u8 not 7f
+u8 shl 00
+u8 shr 40
+u8 eq 0
+u8 ne 1
+u8 lt 0
+u8 le 0
+u8 gt 1
+u8 ge 1
+u8 as s8 80
+u8 as u16 0080
+u8 as s16 0080
+u8 as u32 00000080
+u8 as s32 00000080
+u8 add ff
+u8 sub ff
+u8 mul 00
+u8 and 00
+u8 or ff
+u8 xor ff
+u8 not 00
+u8 shl f8
+u8 shr 1f
+u8 eq 0
+u8 ne 1
+u8 lt 0
+u8 le 0
+u8 gt 1
+u8 ge 1
+u8 as s8 ff
+u8 as u16 00ff
+u8 as s16 00ff
+u8 as u32 000000ff
+u8 as s32 000000ff
+u8 add 6b
+u8 sub 5d
+u8 mul bc
+u8 div 0e
+u8 rem 02
+u8 and 04
+u8 or 67
+u8 xor 63
+u8 not 9b
+u8 shl 00
+u8 shr 01
+u8 eq 0
+u8 ne 1
+u8 lt 0
+u8 le 0
+u8 gt 1
+u8 ge 1
+u8 as s8 64
+u8 as u16 0064
+u8 as s16 0064
+u8 as u32 00000064
+u8 as s32 00000064
+u8 add 00
+u8 sub 02
+u8 mul ff
+u8 div 00
+u8 rem 01
+u8 and 01
+u8 or ff
+u8 xor fe
+u8 not fe
+u8 shl 10
+u8 shr 00
+u8 eq 0
+u8 ne 1
+u8 lt 1
+u8 le 1
+u8 gt 0
+u8 ge 0
+u8 as s8 01
+u8 as u16 0001
+u8 as s16 0001
+u8 as u32 00000001
+u8 as s32 00000001
+s8 add 7f
+s8 sub 81
+s8 mul 80
+s8 div 80
+s8 rem 00
+s8 and 80
+s8 or ff
+s8 xor 7f
+s8 not 7f
+s8 neg 80
+s8 shl 00
+s8 shr c0
+s8 eq 0
+s8 ne 1
+s8 lt 1
+s8 le 1
+s8 gt 0
+s8 ge 0
+s8 as u8 80
+s8 as u16 ff80
+s8 as s16 ff80
+s8 as u32 ffffff80
+s8 as s32 ffffff80
+s8 add 81
+s8 sub 7f
+s8 mul 80
+s8 div 80
+s8 rem 00
+s8 and 00
+s8 or 81
+s8 xor 81
+s8 not 7f
+s8 neg 80
+s8 shl 00
+s8 shr ff
+s8 eq 0
+s8 ne 1
+s8 lt 1
+s8 le 1
+s8 gt 0
+s8 ge 0
+s8 as u8 80
+s8 as u16 ff80
+s8 as s16 ff80
+s8 as u32 ffffff80
+s8 as s32 ffffff80
+s8 add fb
+s8 sub f7
+s8 mul f2
+s8 div fd
+s8 rem ff
+s8 and 00
+s8 or fb
+s8 xor fb
+s8 not 06
+s8 neg 07
+s8 shl f2
+s8 shr fc
+s8 eq 0
+s8 ne 1
+s8 lt 1
+s8 le 1
+s8 gt 0
+s8 ge 0
+s8 as u8 f9
+s8 as u16 fff9
+s8 as s16 fff9
+s8 as u32 fffffff9
+s8 as s32 fffffff9
+s8 add 05
+s8 sub 09
+s8 mul f2
+s8 div fd
+s8 rem 01
+s8 and 06
+s8 or ff
+s8 xor f9
+s8 not f8
+s8 neg f9
+s8 shl 1c
+s8 shr 01
+s8 eq 0
+s8 ne 1
+s8 lt 0
+s8 le 0
+s8 gt 1
+s8 ge 1
+s8 as u8 07
+s8 as u16 0007
+s8 as s16 0007
+s8 as u32 00000007
+s8 as s32 00000007
+s8 add fe
+s8 sub 00
+s8 mul 01
+s8 div 01
+s8 rem 00
+s8 and 7f
+s8 or 7f
+s8 xor 00
+s8 not 80
+s8 neg 81
+s8 shl 7f
+s8 shr 7f
+s8 eq 1
+s8 ne 0
+s8 lt 0
+s8 le 1
+s8 gt 0
+s8 ge 1
+s8 as u8 7f
+s8 as u16 007f
+s8 as s16 007f
+s8 as u32 0000007f
+s8 as s32 0000007f
+s8 add fe
+s8 sub 00
+s8 mul 01
+s8 div 01
+s8 rem 00
+s8 and ff
+s8 or ff
+s8 xor 00
+s8 not 00
+s8 neg 01
+s8 shl 80
+s8 shr ff
+s8 eq 1
+s8 ne 0
+s8 lt 0
+s8 le 1
+s8 gt 0
+s8 ge 1
+s8 as u8 ff
+s8 as u16 ffff
+s8 as s16 ffff
+s8 as u32 ffffffff
+s8 as s32 ffffffff
+s8 add ff
+s8 sub ff
+s8 mul 80
+s8 div 00
+s8 rem 7f
+s8 and 00
+s8 or ff
+s8 xor ff
+s8 not 80
+s8 neg 81
+s8 shl f8
+s8 shr 0f
+s8 eq 0
+s8 ne 1
+s8 lt 0
+s8 le 0
+s8 gt 1
+s8 ge 1
+s8 as u8 7f
+s8 as u16 007f
+s8 as s16 007f
+s8 as u32 0000007f
+s8 as s32 0000007f
+s8 add 05
+s8 sub fb
+s8 mul 00
+s8 div 00
+s8 rem 00
+s8 and 00
+s8 or 05
+s8 xor 05
+s8 not ff
+s8 neg 00
+s8 shl 00
+s8 shr 00
+s8 eq 0
+s8 ne 1
+s8 lt 1
+s8 le 1
+s8 gt 0
+s8 ge 0
+s8 as u8 00
+s8 as u16 0000
+s8 as s16 0000
+s8 as u32 00000000
+s8 as s32 00000000
+u16 add 0000
+u16 sub fffe
+u16 mul ffff
+u16 div ffff
+u16 rem 0000
+u16 and 0001
+u16 or ffff
+u16 xor fffe
+u16 not 0000
+u16 shl fffe
+u16 shr 7fff
+u16 eq 0
+u16 ne 1
+u16 lt 0
+u16 le 0
+u16 gt 1
+u16 ge 1
+u16 as u8 ff
+u16 as s8 ff
+u16 as s16 ffff
+u16 as u32 0000ffff
+u16 as s32 0000ffff
+u16 add fffe
+u16 sub 0000
+u16 mul 0001
+u16 div 0001
+u16 rem 0000
+u16 and ffff
+u16 or ffff
+u16 xor 0000
+u16 not 0000
+u16 shl 8000
+u16 shr 0001
+u16 eq 1
+u16 ne 0
+u16 lt 0
+u16 le 1
+u16 gt 0
+u16 ge 1
+u16 as u8 ff
+u16 as s8 ff
+u16 as s16 ffff
+u16 as u32 0000ffff
+u16 as s32 0000ffff
+u16 add 0009
+u16 sub 0005
+u16 mul 000e
+u16 div 0003
+u16 rem 0001
+u16 and 0002
+u16 or 0007
+u16 xor 0005
+u16 not fff8
+u16 shl 001c
+u16 shr 0001
+u16 eq 0
+u16 ne 1
+u16 lt 0
+u16 le 0
+u16 gt 1
+u16 ge 1
+u16 as u8 07
+u16 as s8 07
+u16 as s16 0007
+u16 as u32 00000007
+u16 as s32 00000007
+u16 add 0003
+u16 sub fffd
+u16 mul 0000
+u16 div 0000
+u16 rem 0000
+u16 and 0000
+u16 or 0003
+u16 xor 0003
+u16 not ffff
+u16 shl 0000
+u16 shr 0000
+u16 eq 0
+u16 ne 1
+u16 lt 1
+u16 le 1
+u16 gt 0
+u16 ge 0
+u16 as u8 00
+u16 as s8 00
+u16 as s16 0000
+u16 as u32 00000000
+u16 as s32 00000000
+u16 add 8002
+u16 sub 7ffe
+u16 mul 0000
+u16 div 4000
+u16 rem 0000
+u16 and 0000
+u16 or 8002
+u16 xor 8002
+u16 not 7fff
+u16 shl 0000
+u16 shr 4000
+u16 eq 0
+u16 ne 1
+u16 lt 0
+u16 le 0
+u16 gt 1
+u16 ge 1
+u16 as u8 00
+u16 as s8 00
+u16 as s16 8000
+u16 as u32 00008000
+u16 as s32 00008000
+u16 add ffff
+u16 sub ffff
+u16 mul 0000
+u16 and 0000
+u16 or ffff
+u16 xor ffff
+u16 not 0000
+u16 shl fff8
+u16 shr 1fff
+u16 eq 0
+u16 ne 1
+u16 lt 0
+u16 le 0
+u16 gt 1
+u16 ge 1
+u16 as u8 ff
+u16 as s8 ff
+u16 as s16 ffff
+u16 as u32 0000ffff
+u16 as s32 0000ffff
+u16 add 006b
+u16 sub 005d
+u16 mul 02bc
+u16 div 000e
+u16 rem 0002
+u16 and 0004
+u16 or 0067
+u16 xor 0063
+u16 not ff9b
+u16 shl 0000
+u16 shr 0000
+u16 eq 0
+u16 ne 1
+u16 lt 0
+u16 le 0
+u16 gt 1
+u16 ge 1
+u16 as u8 64
+u16 as s8 64
+u16 as s16 0064
+u16 as u32 00000064
+u16 as s32 00000064
+u16 add 0000
+u16 sub 0002
+u16 mul ffff
+u16 div 0000
+u16 rem 0001
+u16 and 0001
+u16 or ffff
+u16 xor fffe
+u16 not fffe
+u16 shl 0010
+u16 shr 0000
+u16 eq 0
+u16 ne 1
+u16 lt 1
+u16 le 1
+u16 gt 0
+u16 ge 0
+u16 as u8 01
+u16 as s8 01
+u16 as s16 0001
+u16 as u32 00000001
+u16 as s32 00000001
+s16 add 7fff
+s16 sub 8001
+s16 mul 8000
+s16 div 8000
+s16 rem 0000
+s16 and 8000
+s16 or ffff
+s16 xor 7fff
+s16 not 7fff
+s16 neg 8000
+s16 shl 0000
+s16 shr c000
+s16 eq 0
+s16 ne 1
+s16 lt 1
+s16 le 1
+s16 gt 0
+s16 ge 0
+s16 as u8 00
+s16 as s8 00
+s16 as u16 8000
+s16 as u32 ffff8000
+s16 as s32 ffff8000
+s16 add 8001
+s16 sub 7fff
+s16 mul 8000
+s16 div 8000
+s16 rem 0000
+s16 and 0000
+s16 or 8001
+s16 xor 8001
+s16 not 7fff
+s16 neg 8000
+s16 shl 0000
+s16 shr ffff
+s16 eq 0
+s16 ne 1
+s16 lt 1
+s16 le 1
+s16 gt 0
+s16 ge 0
+s16 as u8 00
+s16 as s8 00
+s16 as u16 8000
+s16 as u32 ffff8000
+s16 as s32 ffff8000
+s16 add fffb
+s16 sub fff7
+s16 mul fff2
+s16 div fffd
+s16 rem ffff
+s16 and 0000
+s16 or fffb
+s16 xor fffb
+s16 not 0006
+s16 neg 0007
+s16 shl fff2
+s16 shr fffc
+s16 eq 0
+s16 ne 1
+s16 lt 1
+s16 le 1
+s16 gt 0
+s16 ge 0
+s16 as u8 f9
+s16 as s8 f9
+s16 as u16 fff9
+s16 as u32 fffffff9
+s16 as s32 fffffff9
+s16 add 0005
+s16 sub 0009
+s16 mul fff2
+s16 div fffd
+s16 rem 0001
+s16 and 0006
+s16 or ffff
+s16 xor fff9
+s16 not fff8
+s16 neg fff9
+s16 shl 001c
+s16 shr 0001
+s16 eq 0
+s16 ne 1
+s16 lt 0
+s16 le 0
+s16 gt 1
+s16 ge 1
+s16 as u8 07
+s16 as s8 07
+s16 as u16 0007
+s16 as u32 00000007
+s16 as s32 00000007
+s16 add fffe
+s16 sub 0000
+s16 mul 0001
+s16 div 0001
+s16 rem 0000
+s16 and 7fff
+s16 or 7fff
+s16 xor 0000
+s16 not 8000
+s16 neg 8001
+s16 shl 7fff
+s16 shr 7fff
+s16 eq 1
+s16 ne 0
+s16 lt 0
+s16 le 1
+s16 gt 0
+s16 ge 1
+s16 as u8 ff
+s16 as s8 ff
+s16 as u16 7fff
+s16 as u32 00007fff
+s16 as s32 00007fff
+s16 add fffe
+s16 sub 0000
+s16 mul 0001
+s16 div 0001
+s16 rem 0000
+s16 and ffff
+s16 or ffff
+s16 xor 0000
+s16 not 0000
+s16 neg 0001
+s16 shl 8000
+s16 shr ffff
+s16 eq 1
+s16 ne 0
+s16 lt 0
+s16 le 1
+s16 gt 0
+s16 ge 1
+s16 as u8 ff
+s16 as s8 ff
+s16 as u16 ffff
+s16 as u32 ffffffff
+s16 as s32 ffffffff
+s16 add ffff
+s16 sub ffff
+s16 mul 8000
+s16 div 0000
+s16 rem 7fff
+s16 and 0000
+s16 or ffff
+s16 xor ffff
+s16 not 8000
+s16 neg 8001
+s16 shl fff8
+s16 shr 0fff
+s16 eq 0
+s16 ne 1
+s16 lt 0
+s16 le 0
+s16 gt 1
+s16 ge 1
+s16 as u8 ff
+s16 as s8 ff
+s16 as u16 7fff
+s16 as u32 00007fff
+s16 as s32 00007fff
+s16 add 0005
+s16 sub fffb
+s16 mul 0000
+s16 div 0000
+s16 rem 0000
+s16 and 0000
+s16 or 0005
+s16 xor 0005
+s16 not ffff
+s16 neg 0000
+s16 shl 0000
+s16 shr 0000
+s16 eq 0
+s16 ne 1
+s16 lt 1
+s16 le 1
+s16 gt 0
+s16 ge 0
+s16 as u8 00
+s16 as s8 00
+s16 as u16 0000
+s16 as u32 00000000
+s16 as s32 00000000
+u32 add 00000000
+u32 sub fffffffe
+u32 mul ffffffff
+u32 div ffffffff
+u32 rem 00000000
+u32 and 00000001
+u32 or ffffffff
+u32 xor fffffffe
+u32 not 00000000
+u32 shl fffffffe
+u32 shr 7fffffff
+u32 eq 0
+u32 ne 1
+u32 lt 0
+u32 le 0
+u32 gt 1
+u32 ge 1
+u32 as u8 ff
+u32 as s8 ff
+u32 as u16 ffff
+u32 as s16 ffff
+u32 as s32 ffffffff
+u32 add fffffffe
+u32 sub 00000000
+u32 mul 00000001
+u32 div 00000001
+u32 rem 00000000
+u32 and ffffffff
+u32 or ffffffff
+u32 xor 00000000
+u32 not 00000000
+u32 shl 80000000
+u32 shr 00000001
+u32 eq 1
+u32 ne 0
+u32 lt 0
+u32 le 1
+u32 gt 0
+u32 ge 1
+u32 as u8 ff
+u32 as s8 ff
+u32 as u16 ffff
+u32 as s16 ffff
+u32 as s32 ffffffff
+u32 add 00000009
+u32 sub 00000005
+u32 mul 0000000e
+u32 div 00000003
+u32 rem 00000001
+u32 and 00000002
+u32 or 00000007
+u32 xor 00000005
+u32 not fffffff8
+u32 shl 0000001c
+u32 shr 00000001
+u32 eq 0
+u32 ne 1
+u32 lt 0
+u32 le 0
+u32 gt 1
+u32 ge 1
+u32 as u8 07
+u32 as s8 07
+u32 as u16 0007
+u32 as s16 0007
+u32 as s32 00000007
+u32 add 00000003
+u32 sub fffffffd
+u32 mul 00000000
+u32 div 00000000
+u32 rem 00000000
+u32 and 00000000
+u32 or 00000003
+u32 xor 00000003
+u32 not ffffffff
+u32 shl 00000000
+u32 shr 00000000
+u32 eq 0
+u32 ne 1
+u32 lt 1
+u32 le 1
+u32 gt 0
+u32 ge 0
+u32 as u8 00
+u32 as s8 00
+u32 as u16 0000
+u32 as s16 0000
+u32 as s32 00000000
+u32 add 80000002
+u32 sub 7ffffffe
+u32 mul 00000000
+u32 div 40000000
+u32 rem 00000000
+u32 and 00000000
+u32 or 80000002
+u32 xor 80000002
+u32 not 7fffffff
+u32 shl 00000000
+u32 shr 40000000
+u32 eq 0
+u32 ne 1
+u32 lt 0
+u32 le 0
+u32 gt 1
+u32 ge 1
+u32 as u8 00
+u32 as s8 00
+u32 as u16 0000
+u32 as s16 0000
+u32 as s32 80000000
+u32 add ffffffff
+u32 sub ffffffff
+u32 mul 00000000
+u32 and 00000000
+u32 or ffffffff
+u32 xor ffffffff
+u32 not 00000000
+u32 shl fffffff8
+u32 shr 1fffffff
+u32 eq 0
+u32 ne 1
+u32 lt 0
+u32 le 0
+u32 gt 1
+u32 ge 1
+u32 as u8 ff
+u32 as s8 ff
+u32 as u16 ffff
+u32 as s16 ffff
+u32 as s32 ffffffff
+u32 add 0000006b
+u32 sub 0000005d
+u32 mul 000002bc
+u32 div 0000000e
+u32 rem 00000002
+u32 and 00000004
+u32 or 00000067
+u32 xor 00000063
+u32 not ffffff9b
+u32 shl 00000000
+u32 shr 00000000
+u32 eq 0
+u32 ne 1
+u32 lt 0
+u32 le 0
+u32 gt 1
+u32 ge 1
+u32 as u8 64
+u32 as s8 64
+u32 as u16 0064
+u32 as s16 0064
+u32 as s32 00000064
+u32 add 00000000
+u32 sub 00000002
+u32 mul ffffffff
+u32 div 00000000
+u32 rem 00000001
+u32 and 00000001
+u32 or ffffffff
+u32 xor fffffffe
+u32 not fffffffe
+u32 shl 00000010
+u32 shr 00000000
+u32 eq 0
+u32 ne 1
+u32 lt 1
+u32 le 1
+u32 gt 0
+u32 ge 0
+u32 as u8 01
+u32 as s8 01
+u32 as u16 0001
+u32 as s16 0001
+u32 as s32 00000001
+s32 add 7fffffff
+s32 sub 80000001
+s32 mul 80000000
+s32 div 80000000
+s32 rem 00000000
+s32 and 80000000
+s32 or ffffffff
+s32 xor 7fffffff
+s32 not 7fffffff
+s32 neg 80000000
+s32 shl 00000000
+s32 shr c0000000
+s32 eq 0
+s32 ne 1
+s32 lt 1
+s32 le 1
+s32 gt 0
+s32 ge 0
+s32 as u8 00
+s32 as s8 00
+s32 as u16 0000
+s32 as s16 0000
+s32 as u32 80000000
+s32 add 80000001
+s32 sub 7fffffff
+s32 mul 80000000
+s32 div 80000000
+s32 rem 00000000
+s32 and 00000000
+s32 or 80000001
+s32 xor 80000001
+s32 not 7fffffff
+s32 neg 80000000
+s32 shl 00000000
+s32 shr ffffffff
+s32 eq 0
+s32 ne 1
+s32 lt 1
+s32 le 1
+s32 gt 0
+s32 ge 0
+s32 as u8 00
+s32 as s8 00
+s32 as u16 0000
+s32 as s16 0000
+s32 as u32 80000000
+s32 add fffffffb
+s32 sub fffffff7
+s32 mul fffffff2
+s32 div fffffffd
+s32 rem ffffffff
+s32 and 00000000
+s32 or fffffffb
+s32 xor fffffffb
+s32 not 00000006
+s32 neg 00000007
+s32 shl fffffff2
+s32 shr fffffffc
+s32 eq 0
+s32 ne 1
+s32 lt 1
+s32 le 1
+s32 gt 0
+s32 ge 0
+s32 as u8 f9
+s32 as s8 f9
+s32 as u16 fff9
+s32 as s16 fff9
+s32 as u32 fffffff9
+s32 add 00000005
+s32 sub 00000009
+s32 mul fffffff2
+s32 div fffffffd
+s32 rem 00000001
+s32 and 00000006
+s32 or ffffffff
+s32 xor fffffff9
+s32 not fffffff8
+s32 neg fffffff9
+s32 shl 0000001c
+s32 shr 00000001
+s32 eq 0
+s32 ne 1
+s32 lt 0
+s32 le 0
+s32 gt 1
+s32 ge 1
+s32 as u8 07
+s32 as s8 07
+s32 as u16 0007
+s32 as s16 0007
+s32 as u32 00000007
+s32 add fffffffe
+s32 sub 00000000
+s32 mul 00000001
+s32 div 00000001
+s32 rem 00000000
+s32 and 7fffffff
+s32 or 7fffffff
+s32 xor 00000000
+s32 not 80000000
+s32 neg 80000001
+s32 shl 7fffffff
+s32 shr 7fffffff
+s32 eq 1
+s32 ne 0
+s32 lt 0
+s32 le 1
+s32 gt 0
+s32 ge 1
+s32 as u8 ff
+s32 as s8 ff
+s32 as u16 ffff
+s32 as s16 ffff
+s32 as u32 7fffffff
+s32 add fffffffe
+s32 sub 00000000
+s32 mul 00000001
+s32 div 00000001
+s32 rem 00000000
+s32 and ffffffff
+s32 or ffffffff
+s32 xor 00000000
+s32 not 00000000
+s32 neg 00000001
+s32 shl 80000000
+s32 shr ffffffff
+s32 eq 1
+s32 ne 0
+s32 lt 0
+s32 le 1
+s32 gt 0
+s32 ge 1
+s32 as u8 ff
+s32 as s8 ff
+s32 as u16 ffff
+s32 as s16 ffff
+s32 as u32 ffffffff
+s32 add ffffffff
+s32 sub ffffffff
+s32 mul 80000000
+s32 div 00000000
+s32 rem 7fffffff
+s32 and 00000000
+s32 or ffffffff
+s32 xor ffffffff
+s32 not 80000000
+s32 neg 80000001
+s32 shl fffffff8
+s32 shr 0fffffff
+s32 eq 0
+s32 ne 1
+s32 lt 0
+s32 le 0
+s32 gt 1
+s32 ge 1
+s32 as u8 ff
+s32 as s8 ff
+s32 as u16 ffff
+s32 as s16 ffff
+s32 as u32 7fffffff
+s32 add 00000005
+s32 sub fffffffb
+s32 mul 00000000
+s32 div 00000000
+s32 rem 00000000
+s32 and 00000000
+s32 or 00000005
+s32 xor 00000005
+s32 not ffffffff
+s32 neg 00000000
+s32 shl 00000000
+s32 shr 00000000
+s32 eq 0
+s32 ne 1
+s32 lt 1
+s32 le 1
+s32 gt 0
+s32 ge 0
+s32 as u8 00
+s32 as s8 00
+s32 as u16 0000
+s32 as s16 0000
+s32 as u32 00000000
