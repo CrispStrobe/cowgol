@@ -1043,17 +1043,20 @@ Read ../tools/tubeemu/bbctube.c, ../third_party/lib6502/,
 ../rt/bbct/ and the bbct/bbctiny/bbct6502 entries in ../src/toolchains.py.
 lib6502 is MIT; there is no license-driven urgency to remove it.
 
-DoD: reproduce the loader at 0x400, currently implemented Tube/MOS calls,
-console, empty-command-line behavior, unsupported-call failures, termination
-and required NMOS/65C02 behavior using the existing owned core. Run all three
-target regressions and already-qualified bootstrap cases with independent
-results plus lib6502 comparisons. Preserve timing/interrupt semantics
-actually used. The existing OSFILE handler rejects every operation; this
-task must not claim filesystem or on-target compiler execution from a CPU
-swap. A fuller MOS filesystem/self-hosting contract requires separate scoped
-work. Migrate consumers only after parity; keeping the small MIT reference
-as an optional oracle remains acceptable. B01's Eater ROM boot does not
-test this OS contract.
+First qualify console applications at $0400 on the pinned bw-board CPUs.
+Use W65C02 for bbct and bbctiny, and NMOS6502 for bbct6502. Exercise
+command tails, byte input, repeated EOF, output, nested returns and MOS
+errors. For each target, run the maintained compiler regression binaries
+on the selected bw-board core and the native lib6502 host, and check each transcript against the fixture's expected bytes.
+Exercise the portable module in a browser page and a dedicated worker.
+
+The native [Tube host](../tools/tubeemu/bbctube.c) now supports the
+OSFIND, OSGBPB and OSARGS operations used by the compiler disk with a
+projected DFS directory. OSFILE remains unsupported. Qualifying the
+compiler stages on bw-board requires those file operations and a replay
+of the [disk workload](#bbc-tube-self-host-disk). Preserve the native MIT
+reference for comparison. Qualify a distributed package and downstream
+consumer before changing the default executor.
 
 ### L02
 
