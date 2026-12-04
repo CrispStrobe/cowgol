@@ -45,7 +45,7 @@ def assemble(assembly, candidate, debug, model, work):
         lines.extend(program_line(line))
     config, obj = work / "flat.cfg", work / "program.o"
     config.write_text(CONFIG)
-    assemble_with_branches(ca65, lines, work / "program.s", obj, False)
+    assemble_with_branches(ca65, lines, work / "program.s", obj, False, reuse_jumps=True)
     subprocess.run([ld65, "-C", config, "-o", candidate, "-Ln", debug, obj], check=True)
 
     if not candidate.stat().st_size:

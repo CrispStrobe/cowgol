@@ -113,39 +113,83 @@ def translate(text):
     return result + ['.segment "VECTORS"', tail[-2]]
 
 
-def assemble_with_branches(ca65, lines, source, obj, verbose):
-    # Begin with the shortest forms. ca65 computes the actual displacements,
-    # including forward labels. Expand only branches it proves out of range.
-    # Each pass removes at least one branch that can ever need promotion.
+def branch_aliases(lines):
+    """Group adjacent labels sharing the same instruction address."""
+    aliases = {}
+    first = None
+    for line in lines:
+        statement = line.partition(";")[0].strip()
+        if statement:
+            label = re.fullmatch("(" + SYMBOL + "):", statement)
+            if label:
+                first = first or label[1]
+                aliases[label[1]] = first
+            else:
+                first = None
+    return aliases
+
+
+def long_branch(op, target):
+    skip = [] if op == "bra" else ["    " + INVERSE[op] + " *+5"]
+    return [*skip, "    jmp " + target]
+
+
+def assemble_with_branches(ca65, lines, source, obj, verbose, reuse_jumps=False):
+    # Begin with the shortest forms. Each pass promotes only branches for
+    # which the actual assembler reports an out-of-range displacement.
+    aliases = branch_aliases(lines) if reuse_jumps else {}
+    promoted = {}
+    prefix = "__cowgol_far_jump_"
+    while any(prefix in line for line in lines):
+        prefix += "_"
     while True:
-        source.write_text("\n".join(lines) + "\n")
+        generated, source_indices = [], []
+        last_jump = {}
+        for index, line in enumerate(lines):
+            expanded = [line]
+            if index in promoted:
+                label, op, target = promoted[index]
+                expanded = long_branch(op, target)
+                if reuse_jumps and op != "bra":
+                    # 64tass may route a later far branch through an earlier
+                    # JMP to the same label. On the backwards branch the PC
+                    # used for the displacement is two bytes past the opcode.
+                    name = prefix + str(index)
+                    expanded[-1] = name + ": jmp " + target
+                    destination = aliases.get(target, target)
+                    if destination in last_jump:
+                        previous = last_jump[destination]
+                        expanded = [".if * - " + previous + " <= 126",
+                                    "    " + op + " " + previous, name + " = " + previous,
+                                    ".else", *expanded, ".endif"]
+                    last_jump[destination] = name
+                if label:
+                    expanded.insert(0, label + ":")
+            generated.extend(expanded)
+            source_indices.extend([index] * len(expanded))
+        source.write_text("\n".join(generated) + "\n")
         result = subprocess.run([ca65, "-g", "-o", obj, source], text=True, capture_output=True)
         if not result.returncode:
             if verbose and result.stderr:
                 sys.stderr.write(result.stderr)
             return
-        changes = {}
+        old_count = len(promoted)
         for message in result.stderr.splitlines():
             error = re.fullmatch(re.escape(str(source)) + r"\((\d+)\): Error: Range error(?: \(.*\))?", message)
             if not error:
                 raise RuntimeError(result.stderr.rstrip())
-            index = int(error[1]) - 1
-            if not 0 <= index < len(lines):
+            position = int(error[1]) - 1
+            if not 0 <= position < len(source_indices):
                 raise RuntimeError(result.stderr.rstrip())
+            index = source_indices[position]
             branch = re.fullmatch(r"\s*(?:(" + SYMBOL + r"):\s*)?"
                                   r"(bra|bpl|bmi|bne|beq|bcc|bcs|bvs|bvc)\s+("
                                   + SYMBOL + r")\s*(?:;.*)?", lines[index], re.I)
             if not branch:
                 raise RuntimeError(result.stderr.rstrip())
-            label, op, target = branch[1], branch[2].lower(), branch[3]
-            expanded = [label + ":"] if label else []
-            if op != "bra":
-                expanded.append("    " + INVERSE[op] + " *+5")
-            expanded.append("    jmp " + target)
-            changes[index] = expanded
-        if not changes:
-            raise RuntimeError("ca65 failed without branch diagnostics")
-        lines = [new for index, line in enumerate(lines) for new in changes.get(index, [line])]
+            promoted[index] = (branch[1], branch[2].lower(), branch[3])
+        if len(promoted) == old_count:
+            raise RuntimeError(result.stderr.rstrip())
 
 
 def assemble(assembly, rom, labels, ca65, ld65, run, verbose=False):
