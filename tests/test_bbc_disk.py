@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """BBC DFS image and ca65 conditional long-branch regression controls."""
+import hashlib
+import json
 import os
 from pathlib import Path
 import shutil
@@ -43,6 +45,49 @@ class CatalogueTests(unittest.TestCase):
             (folder / "cowfe.com").write_bytes(b"X")
             with self.assertRaisesRegex(ValueError, "cowfe differs"):
                 qualify(disk, folder)
+
+    def test_download_cli_checks_trusted_digest_without_exports(self):
+        folder = ROOT / "reports/bbc-ca65-20261204/download"
+        original = (folder / "bbct.ssd").read_bytes()
+        receipt = json.loads((folder / "bbc-disk.json").read_bytes())
+        with tempfile.TemporaryDirectory() as tmp:
+            disk = Path(tmp) / "download.ssd"
+            disk.write_bytes(original)
+            command = [sys.executable, ROOT / "tests/qualify_bbc_disk.py", disk]
+            ordinary = subprocess.run(command, capture_output=True, text=True)
+            self.assertNotEqual(ordinary.returncode, 0)
+            self.assertIn("mandel.cow", ordinary.stderr)
+
+            command += ["--expected-sha256", receipt["imageSha256"].upper()]
+            observed = json.loads(subprocess.check_output(command))
+            self.assertEqual(observed, {key: value for key, value in receipt.items()
+                                        if key != "guestExecution"})
+
+            # Change a real file byte while retaining valid catalogue and padding.
+            modified = bytearray(original)
+            start, _ = read_catalogue(original)["w.source"]
+            modified[start * SECTOR] ^= 1
+            disk.write_bytes(modified)
+            read_catalogue(modified)
+            # The digest gate runs before any guest execution.
+            failed = subprocess.run(command + ["--tubeemu", "absent-emulator"],
+                                    capture_output=True, text=True)
+            self.assertNotEqual(failed.returncode, 0)
+            self.assertIn("SHA-256 differs", failed.stderr)
+
+    def test_explicit_exports_and_digest_are_both_checked(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            disk = folder / "test.ssd"
+            disk.write_bytes(self.image)
+            for name, (_, data) in read_catalogue(self.image).items():
+                (folder / MEMBERS[name]).write_bytes(data)
+            digest = hashlib.sha256(self.image).hexdigest()
+            with self.assertRaisesRegex(ValueError, "64 hexadecimal"):
+                qualify(disk, expected_sha256="123")
+            (folder / "cowfe.com").write_bytes(b"X")
+            with self.assertRaisesRegex(ValueError, "cowfe differs"):
+                qualify(disk, folder, expected_sha256=digest)
 
     def test_reject_corrupt_catalogue_or_padding(self):
         for offset, value, error in ((261, 0, "count"), (262, 3, "boot"), (8, 90, "filename"),

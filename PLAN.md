@@ -15,6 +15,7 @@ Mandelbrot program under Tube MOS. Host ca65/ld65 assembled its output,
 and the resulting guest executable printed all 2,440 expected bytes.
 Physical autoboot and the external BBC assembler used by `!BOOT` remain open.
 
+[Download the verified disk](https://raw.githubusercontent.com/CrispStrobe/cowgol/671be6312c9dbb8a49eaae64382c7b75f7cf175f/reports/bbc-ca65-20261204/download/bbct.ssd) ·
 [Build and run the disk](doc/core-build.md#build-the-bbc-tube-compiler-disk) ·
 [L05-BBC qualification](doc/wasm-portability-roadmap.md#bbc-tube-self-host-disk)
 
