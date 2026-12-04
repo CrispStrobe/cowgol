@@ -14,7 +14,8 @@ avr-objcopy -j .text -j .data -O ihex .obj/mega.elf .obj/mega.hex
 ```
 
 The public build publishes `program.elf`, `program.hex`, standalone `program.c`,
-`COPYING`, and the common source-revision/hash manifest under
+the application object, link map, [runtime notices and attribution](avr-firmware-attribution.md),
+and the common source-revision/hash manifest under
 `dist/brickwright/arduino-mega/`. Dependencies are AVR GCC, AVR binutils,
 avr-libc, Python 3, and a host C compiler for the checked-in bootstrap.
 
