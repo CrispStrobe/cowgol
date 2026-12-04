@@ -29,9 +29,8 @@ HOSTS = {"linux-x86_64": ("Linux", "x86_64", "X64"), "linux-aarch64": ("Linux", 
 CONTROLS = {"emit-c-without-provider", "missing-final-provider", "invalid-cowgol", "included-source-alias",
             "failing-final-provider", "false-success-nonnative", "false-success-wrong-architecture",
             "corrupt-runtime", "missing-runtime", "wrong-host-manifest"}
-SPECIAL_CASES = {"hello-extracted", "hello-relocated-recovery", "arithmetic-relocated", "argv-relocated", "files-relocated"}
 OUTPUT_POLICY = {"stdout": "exact", "referenceNewlines": "CRLF to LF", "exitStatus": 0, "stderr": "empty"}
-APPLE_RECEIPT = "cowgol/cowgol/.obj/desktop-apple-evidence/receipt.json"
+APPLE_LOGS = "cowgol/cowgol/.obj/desktop-apple-evidence/"
 APPLE_SDK = "_temp/cowgol-desktop-sdk-qualification/"
 MIB = 1024 * 1024
 HASH = re.compile(r"[0-9a-f]{64}")
@@ -92,16 +91,45 @@ def receipt(data, scope, source):
     return r
 
 
-def executions(r, expected, digest_field, *, sdk):
+def expected_executions():
+    suite = {}
+    for name in QUALIFY["fixture_names"]():
+        raw = (ROOT / "tests" / (name + ".good")).read_bytes()
+        suite[name] = (raw.replace(b"\r\n", b"\n"), sha(raw))
+    sdk = {"suite-" + name: case for name, case in suite.items()}
+    # These five executions have no referenceSha256 field in the producer receipt.
+    sdk.update({
+        "hello-extracted": (b"Hello, world!\n", None),
+        "hello-relocated-recovery": (b"Hello, world!\n", None),
+        "arithmetic-relocated": (suite["divrem-32bit-s"][0], None),
+        "argv-relocated": ("00: 'two words'\n01: 'Grüße'\nDone.\n".encode(), None),
+        "files-relocated": (b"file write recovered\n", None),
+    })
+    return suite, sdk
+
+
+def check_log(archive, name, expected):
+    info = archive.getinfo(name)
+    require(info.file_size == len(expected) and archive.read(info) == expected,
+            f"archived execution output differs: {name}")
+
+
+def executions(r, expected, digest_field, archive, log_dir, *, sdk):
     fixtures, commands = indexed(r["fixtures"], "name"), indexed(r["commands"], "label")
-    require(fixtures.keys() == expected and all(f.get("passed") is True for f in fixtures.values()),
+    require(fixtures.keys() == expected.keys() and all(f.get("passed") is True for f in fixtures.values()),
             "fixture membership or result differs from the qualification suite")
     for name, f in fixtures.items():
-        command = commands[name + "-execute"]
+        label = name + "-execute"
+        command = commands[label]
+        stdout, reference_sha = expected[name]
+        require(reference_sha is None or f.get("referenceSha256") == reference_sha,
+                f"fixture reference differs: {name}")
+        check_log(archive, log_dir + label + ".stdout", stdout)
+        check_log(archive, log_dir + label + ".stderr", b"")
         require(type(command["returncode"]) is int and command["returncode"] == 0
                 and (not sdk or command["timedOut"] is False)
-                and command["stderrSha256"] == EMPTY_HASH and HASH.fullmatch(f[digest_field])
-                and command["stdoutSha256"] == f[digest_field], f"fixture execution differs: {name}")
+                and command["stderrSha256"] == EMPTY_HASH
+                and command["stdoutSha256"] == f[digest_field] == sha(stdout), f"fixture execution differs: {name}")
     return commands
 
 
@@ -121,17 +149,15 @@ def verify_sdk(data, scratch, source, host):
     return manifest, json_object((pkg / "BUILD.json").read_bytes())
 
 
-def inspect_artifact(data, host_id, source, scratch, suite):
+def inspect_artifact(archive, host_id, source, scratch, suite, sdk_cases):
     host = HOSTS[host_id]
     apple = host[0] == "Darwin"
     base = APPLE_SDK if apple else ""
-    with zipfile.ZipFile(io.BytesIO(data)) as z:
-        names = z.namelist()
-        require(len(names) <= 8192 and len(set(names)) == len(names), "duplicate or excessive artifact members")
-        sdk_bytes = member(z, base + "archives/sdk-a.zip", 32*MIB)
-        require(sdk_bytes == member(z, base + "archives/sdk-b.zip", 32*MIB), "repeat SDK archives differ")
-        raw = member(z, base + "receipt.json", 8*MIB)
-        apple_raw = member(z, APPLE_RECEIPT, 8*MIB) if apple else None
+    names = archive.namelist()
+    require(len(names) <= 8192 and len(set(names)) == len(names), "duplicate or excessive artifact members")
+    sdk_bytes = member(archive, base + "archives/sdk-a.zip", 32*MIB)
+    require(sdk_bytes == member(archive, base + "archives/sdk-b.zip", 32*MIB), "repeat SDK archives differ")
+    raw = member(archive, base + "receipt.json", 8*MIB)
     manifest, build = verify_sdk(sdk_bytes, scratch, source, host)
     digest = sha(sdk_bytes)
     r = receipt(raw, "extracted and relocated native Cgen SDK", source)
@@ -143,8 +169,7 @@ def inspect_artifact(data, host_id, source, scratch, suite):
             and all(r[key] is True for key in ("producerHiddenBeforeConsumption", "relocated", "producerStillHidden"))
             and r["host"] == dict(zip(("system", "architecture", "runnerArchitecture"), host)),
             "SDK receipt does not bind this archive, host, relocation or source")
-    expected = {"suite-" + name for name in suite} | SPECIAL_CASES
-    commands = executions(r, expected, "stdoutSha256", sdk=True)
+    commands = executions(r, sdk_cases, "stdoutSha256", archive, base + "logs/", sdk=True)
     controls = indexed(r["controls"], "name")
     require(controls.keys() == CONTROLS, "incomplete SDK qualification controls")
     for name, control in controls.items():
@@ -154,18 +179,19 @@ def inspect_artifact(data, host_id, source, scratch, suite):
                 and command["timedOut"] is False and type(command["returncode"]) is int
                 and ((command["returncode"] == 0) if success else (command["returncode"] > 0)),
                 f"SDK qualification control failed: {name}")
-    result = {"host": host_id, "sha256": digest, "size": len(sdk_bytes), "artifactSha256": sha(data),
+    result = {"host": host_id, "sha256": digest, "size": len(sdk_bytes),
               "sdkReceiptSha256": sha(raw), "provider": manifest["provider"]["profile"],
-              "sdkExecutions": len(expected), "controls": len(controls),
+              "sdkExecutions": len(sdk_cases), "controls": len(controls),
               "sourceInventorySha256": records_digest(build["sourceFiles"], "path"),
               "bootstrapFixedPointsSha256": records_digest(build["bootstrapFixedPoints"], "stage")}
     if apple:
+        apple_raw = member(archive, APPLE_LOGS + "receipt.json", 8*MIB)
         a = receipt(apple_raw, "native Apple Cgen original-source build and execution", source)
         observed = a["provider"]["host"]
         require(a["sourceDirty"] is False and a["provider"] == manifest["provider"]
                 and observed["translated"] in ("", "0") and all(observed.get(k) == v for k, v in r["host"].items()),
                 "Apple provider/source or native host mismatch")
-        executions(a, suite, "expectedSha256", sdk=False)
+        executions(a, suite, "expectedSha256", archive, APPLE_LOGS, sdk=False)
         points = indexed(a["fixedPoints"], "tool")
         require(set(points) == set(SDK["TOOLS"]) and all(
             points[p["stage"]]["checkedInBootstrapMatches"] is True and points[p["stage"]]["sha256"] == p["sha256"]
@@ -187,7 +213,7 @@ def assemble(args):
     require(rows.keys() == HOSTS.keys(), "index must select each of the four desktop hosts exactly once")
     output = args.output.absolute()
     require(not os.path.lexists(output) and output.parent.is_dir(), "output must be new with an existing parent")
-    suite = set(QUALIFY["fixture_names"]())
+    suite, sdk_cases = expected_executions()
     index_dir = index_path.parent.resolve()
     assets = []
     with tempfile.TemporaryDirectory(prefix=".cowgol-release-", dir=output.parent) as directory:
@@ -204,10 +230,11 @@ def assemble(args):
             require(HASH.fullmatch(trusted) and sha(data) == trusted, f"artifact SHA-256 mismatch: {host}")
             host_work = Path(directory) / host
             host_work.mkdir()
-            sdk, asset = inspect_artifact(data, host, source, host_work, suite)
+            with zipfile.ZipFile(io.BytesIO(data)) as archive:
+                sdk, asset = inspect_artifact(archive, host, source, host_work, suite, sdk_cases)
             filename = f"cowgol-sdk-{args.version}-{host}.zip"
             (staging / filename).write_bytes(sdk)
-            assets.append(dict(asset, filename=filename))
+            assets.append(dict(asset, filename=filename, artifactSha256=trusted))
         for key in ("sourceInventorySha256", "bootstrapFixedPointsSha256"):
             require(len({asset[key] for asset in assets}) == 1, f"hosts disagree on {key} for the selected source tree")
         release = {"schemaVersion": 1, "product": SDK["PRODUCT"], "version": args.version,

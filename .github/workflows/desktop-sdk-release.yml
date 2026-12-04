@@ -11,6 +11,7 @@ on:
       - 'scripts/package-desktop-sdk.py'
       - 'scripts/repository_metadata.py'
       - 'tests/build.py'
+      - 'tests/*.good'
       - 'tests/qualify_desktop_sdk.py'
       - 'tests/qualify_apple_cgen.py'
       - 'tests/test_desktop_sdk_driver.py'

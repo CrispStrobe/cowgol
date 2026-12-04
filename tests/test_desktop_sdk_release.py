@@ -32,8 +32,6 @@ CONTROLS = (
     "false-success-wrong-architecture", "corrupt-runtime", "missing-runtime", "wrong-host-manifest",
 )
 OUTPUT_POLICY = {"stdout": "exact", "referenceNewlines": "CRLF to LF", "exitStatus": 0, "stderr": "empty"}
-PROBES = ("hello-extracted", "hello-relocated-recovery", "arithmetic-relocated",
-          "argv-relocated", "files-relocated")
 
 
 def digest(data):
@@ -117,12 +115,23 @@ def artifact_fixture(host_id, source, edit=None, inventory_extra=None):
     native = elf(62 if x64 else 183) if linux else macho(cpu=0x1000007 if x64 else 0x100000c)
     sdk, build, payload_count = sdk_fixture(host, source, native, provider, inventory_extra=inventory_extra)
     names = suite_names()
+    refs = {name: (ROOT / "tests" / (name + ".good")).read_bytes() for name in names}
+    stdout = {name: ref.replace(b"\r\n", b"\n") for name, ref in refs.items()}
+    sdk_output = {
+        "hello-extracted": b"Hello, world!\n",
+        "hello-relocated-recovery": b"Hello, world!\n",
+        "arithmetic-relocated": stdout["divrem-32bit-s"],
+        "argv-relocated": "00: 'two words'\n01: 'Grüße'\nDone.\n".encode(),
+        "files-relocated": b"file write recovered\n",
+        **{"suite-" + name: data for name, data in stdout.items()},
+    }
     fixtures = []
-    for name in [*PROBES, *("suite-" + s for s in names)]:
-        row = {"name": name, "passed": True, "imageSha256": digest(native), "stdoutSha256": digest(name.encode())}
+    for name, data in sdk_output.items():
+        row = {"name": name, "passed": True, "imageSha256": digest(native), "stdoutSha256": digest(data)}
         if name.startswith("suite-"):
-            row["referenceSha256"] = row["stdoutSha256"]
+            row["referenceSha256"] = digest(refs[name.removeprefix("suite-")])
         fixtures.append(row)
+
     def command(label, stdout, returncode=0):
         return {"label": label, "returncode": returncode, "stdoutSha256": stdout,
                 "stderrSha256": digest(b"" if not returncode else b"expected refusal"), "timedOut": False}
@@ -145,16 +154,24 @@ def artifact_fixture(host_id, source, edit=None, inventory_extra=None):
     }
     prefix = "" if linux else "_temp/cowgol-desktop-sdk-qualification/"
     members = {prefix + "archives/sdk-a.zip": sdk, prefix + "archives/sdk-b.zip": sdk}
+    def add_logs(directory, outputs):
+        for name, data in outputs.items():
+            members[directory + name + "-execute.stdout"] = data
+            members[directory + name + "-execute.stderr"] = b""
+
+    add_logs(prefix + "logs/", sdk_output)
     apple = None
     if not linux:
+        add_logs("cowgol/cowgol/.obj/desktop-apple-evidence/", stdout)
         apple = {
             "schemaVersion": 1, "scope": "native Apple Cgen original-source build and execution", "passed": True,
             "sourceCommit": source["commit"], "sourceDirty": False, "provider": provider,
             "fixedPoints": [{"tool": r["stage"], "bytes": len(r["stage"]) + 1, "sha256": r["sha256"],
                              "checkedInBootstrapMatches": True} for r in build["bootstrapFixedPoints"]],
             "fixtureOutputPolicy": OUTPUT_POLICY,
-            "fixtures": [{"name": name, "expectedSha256": digest(name.encode()), "passed": True} for name in names],
-            "commands": [command(name + "-execute", digest(name.encode())) for name in names],
+            "fixtures": [{"name": name, "expectedSha256": digest(stdout[name]),
+                          "referenceSha256": digest(refs[name]), "passed": True} for name in names],
+            "commands": [command(name + "-execute", digest(stdout[name])) for name in names],
         }
     if edit:
         edit(receipt, apple, members)
@@ -266,6 +283,53 @@ class DesktopSDKReleaseTests(unittest.TestCase):
         for index, mutation in enumerate(cases):
             with self.subTest(index=index):
                 self.artifact(HOSTS[-1], edit=mutation)
+                self.assert_refused()
+
+    def test_agreeing_receipt_and_log_still_need_trusted_stdout(self):
+        def wrong_execution(scope, name):
+            def edit(receipt, apple, members):
+                if scope == "apple":
+                    record, field = apple, "expectedSha256"
+                    directory = "cowgol/cowgol/.obj/desktop-apple-evidence/"
+                else:
+                    record, field = receipt, "stdoutSha256"
+                    directory = "logs/"
+                wrong = b"plausible but incorrect output\n"
+                next(f for f in record["fixtures"] if f["name"] == name)[field] = digest(wrong)
+                next(c for c in record["commands"] if c["label"] == name + "-execute")["stdoutSha256"] = digest(wrong)
+                members[directory + name + "-execute.stdout"] = wrong
+            return edit
+
+        for host, scope, name in [(HOSTS[0], "sdk", "suite-nested-calls"),
+                                  (HOSTS[0], "sdk", "argv-relocated"),
+                                  (HOSTS[-1], "apple", "nested-calls")]:
+            with self.subTest(scope=scope, name=name):
+                self.output = self.root / f"output-{scope}-{name}"
+                self.artifact(host, edit=wrong_execution(scope, name))
+                try:
+                    self.assert_refused()
+                finally:
+                    self.artifact(host)
+
+    def test_log_bytes_and_original_reference_digest_are_required(self):
+        path = "logs/suite-nested-calls-execute"
+        def change_receipt_only(receipt, apple, members):
+            wrong = digest(b"different bytes")
+            next(f for f in receipt["fixtures"] if f["name"] == "suite-nested-calls")["stdoutSha256"] = wrong
+            next(c for c in receipt["commands"] if c["label"] == "suite-nested-calls-execute")["stdoutSha256"] = wrong
+
+        changes = [
+            change_receipt_only,
+            lambda r, a, m: m.pop(path + ".stdout"),
+            lambda r, a, m: m.update({path + ".stderr": b"warning"}),
+            lambda r, a, m: m.update({path + ".stdout": (ROOT / "tests/nested-calls.good").read_bytes()}),
+            lambda r, a, m: next(f for f in r["fixtures"] if f["name"] == "suite-nested-calls").update(
+                referenceSha256=digest(m[path + ".stdout"])),
+        ]
+        for index, change in enumerate(changes):
+            with self.subTest(index=index):
+                self.output = self.root / f"output-{index}"
+                self.artifact(HOSTS[0], edit=change)
                 self.assert_refused()
 
     def test_both_inner_archives_match_receipt_but_payload_disagrees_with_manifest(self):

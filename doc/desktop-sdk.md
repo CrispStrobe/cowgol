@@ -154,8 +154,11 @@ This produces four unchanged SDK ZIPs named `cowgol-sdk-VERSION-HOST.zip`,
 a `release.json` identifying the producer and each host's evidence, and
 `SHA256SUMS` for those five files. On macOS use `shasum -a 256 -c SHA256SUMS`.
 The assembler checks the repeated archive bytes, package contents, ELF/Mach-O
-architectures, published fixture and refusal receipts, and the Apple
-source-build receipts. No code from the input archives is executed. A missing
+architectures, fixture and refusal receipts, and the Apple source-build
+receipts. For every SDK and Apple source execution, it compares archived
+stdout and stderr with the expected bytes from the trusted checkout and
+verifies the receipt digests. The native suite normalizes CRLF in the
+reference files only. Use a checkout with the matching fixture expectations. No code from the input archives is executed. A missing
 host, mixed checkout or failed receipt leaves the output unpublished.
 
 The release operator still needs to verify that the full required gate passed
