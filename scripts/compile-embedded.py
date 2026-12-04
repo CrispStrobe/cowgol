@@ -35,7 +35,7 @@ def command(value, default=None):
     return result
 
 
-def target_c(generated, heap_size):
+def target_c(generated, heap_size, host="the exported Arduino host.cpp"):
     prefix = '#include "cowgol.h"\n'
     if not generated.startswith(prefix):
         raise ValueError("unexpected C backend output")
@@ -43,7 +43,7 @@ def target_c(generated, heap_size):
     header = (RUNTIME / "runtime.h").read_text()
     types = (RUNTIME / "cowgol.h").read_text().replace('#include "runtime.h"', "")
     runtime = (RUNTIME / "runtime.c").read_text().replace('#include "runtime.h"', "")
-    return ("/* Cowgol target C; link with the exported Arduino host.cpp.\n"
+    return (f"/* Cowgol target C; link with {host}.\n"
             + notice + "\n*/\n" + f"#define COWGOL_RAM_SIZE {heap_size}\n"
             + header + "\n" + types + "\n" + runtime + "\n" + generated[len(prefix):])
 
@@ -244,10 +244,98 @@ def publish_tree(source, destination):
     CGEN.publish_outputs((item, destination / item.relative_to(source)) for item in files)
 
 
+def validate_stm32_flash(elf, image, board):
+    """Check objcopy output against each file-backed PT_LOAD, including RAM's initializer."""
+    validate_elf(elf, board)
+    origin = board["flashOrigin"]
+    if not 236 <= len(image) <= board["flash"]:
+        raise ValueError("STM32 flash image exceeds its board bounds or lacks vectors")
+    sp, reset = struct.unpack_from("<II", image)
+    entry, phoff = struct.unpack_from("<II", elf, 24)
+    if (sp != 0x20000000 + board["ram"] or reset != entry or not reset & 1 or
+            not origin + 236 <= (reset & ~1) < origin + len(image)):
+        raise ValueError("STM32 initial stack or Thumb reset vector is invalid")
+    expected = bytearray(len(image))
+    extents = []
+    count, = struct.unpack_from("<H", elf, 44)
+    for index in range(count):
+        kind, offset, vma, paddr, size, memsz, flags, _ = struct.unpack_from("<8I", elf, phoff + index * 32)
+        if kind != 1 or not memsz:
+            continue
+        in_flash = origin <= vma and vma + memsz <= origin + board["flash"]
+        in_ram = 0x20000000 <= vma and vma + memsz <= sp - board["stackReservation"]
+        if not ((in_flash and paddr == vma and not flags & 2) or (in_ram and not flags & 1)):
+            raise ValueError("STM32 ELF segment outside the permitted flash/static RAM")
+        if not size:
+            continue
+        start, end = paddr - origin, paddr + size - origin
+        if not 0 <= start < end <= len(image) or any(start < b and a < end for a, b in extents):
+            raise ValueError("STM32 ELF has overlapping or out-of-range flash data")
+        expected[start:end] = elf[offset:offset + size]
+        extents.append((start, end))
+    if not extents or min(a for a, b in extents) != 0 or max(b for a, b in extents) != len(image) or expected != image:
+        raise ValueError("STM32 BIN differs from ELF load bytes")
+    return sp, reset
+
+
+def build_direct_stm32(work, board, text, verbose):
+    """Link two freestanding objects and extract the actual flash load image."""
+    direct = ROOT / "rt/stm32f103"
+    clang = shutil.which("clang")
+    lld = shutil.which("ld.lld")
+    objcopy = shutil.which("llvm-objcopy")
+    if not all((clang, lld, objcopy)):
+        raise ValueError("direct-llvm requires clang, ld.lld and llvm-objcopy on PATH")
+    export = work / "firmware"
+    export.mkdir()
+    (export / "program.c").write_text(text)
+    masks = []
+    for key, name in (("inputPins", "input_pins"), ("outputPins", "output_pins")):
+        values = [sum(1 << (pin % 16) for pin in board[key] if pin // 16 == port) for port in range(3)]
+        masks.append(f"static const uint16_t {name}[3] = {{" + ", ".join(map(hex, values)) + "};")
+    (work / "direct-pins.h").write_text("\n".join(masks) + "\n")
+    headers = Path(subprocess.check_output([clang, "-print-resource-dir"], text=True).strip()) / "include"
+    flags = ["--target=arm-none-eabi", "-mcpu=cortex-m3", "-mthumb", "-std=gnu11", "-Oz",
+             "-ffreestanding", "-fno-builtin", "-fno-strict-aliasing", "-fwrapv",
+             "-ffunction-sections", "-fdata-sections", "-Werror=implicit-function-declaration",
+             "-nostdinc", "-isystem", headers, "-I", direct, "-I", RUNTIME, "-I", work]
+    for src, obj in ((export / "program.c", "application.o"), (direct / "board.c", "board.o")):
+        CGEN.run([clang, *flags, "-c", src, "-o", work / obj], verbose)
+    subprocess.run([lld, "-T", direct / "flash.ld", "--gc-sections", "--no-undefined",
+                    "--defsym", f"_stack_reservation={board['stackReservation']}",
+                    "-Map=firmware/program.map", "application.o", "board.o", "-o", "firmware/program.elf"],
+                   cwd=work, check=True)
+    elf = (export / "program.elf").read_bytes()
+    CGEN.run([objcopy, "-O", "binary", export / "program.elf", export / "program.bin"], verbose)
+    image = (export / "program.bin").read_bytes()
+    origin = board["flashOrigin"]
+    sp, reset = validate_stm32_flash(elf, image, board)
+    (export / "COPYING").write_bytes((ROOT / "COPYING").read_bytes())
+    def digest(path):
+        return hashlib.sha256(path.read_bytes()).hexdigest()
+    receipt = {
+        "board": board["board"], "mcu": board["mcu"], "provider": "direct-llvm",
+        "console": board["console"], "baud": board["baud"], "resetClockHz": 8000000,
+        "flashOrigin": origin, "flashBytes": board["flash"], "ramBytes": board["ram"],
+        "initialStack": sp, "resetVector": reset, "arenaBytes": board["heapSize"],
+        "stackReservation": board["stackReservation"],
+        "tools": {Path(tool).name: subprocess.check_output([tool, "--version"], text=True).splitlines()[0]
+                  for tool in (clang, lld, objcopy)},
+        "inputs": {str(path.relative_to(ROOT)): digest(path) for path in
+                   (direct / "board.c", direct / "flash.ld", direct / "string.h", RUNTIME / "boards.json",
+                    RUNTIME / "runtime.h", RUNTIME / "runtime.c", RUNTIME / "cowgol.h")},
+        "pinHeaderSha256": digest(work / "direct-pins.h"),
+        "artifacts": {path.name: digest(path) for path in sorted(export.iterdir())},
+    }
+    (export / "board.json").write_text(json.dumps(receipt, indent=2) + "\n")
+    return export
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("--board", choices=BOARDS, required=True)
+    parser.add_argument("--provider", choices=("arduino", "direct-llvm"), default="arduino")
     parser.add_argument("-o", "--output", type=Path, required=True)
     parser.add_argument("--emit", choices=("firmware", "project", "c"), default="firmware")
     parser.add_argument("--build-dir", type=Path, default=ROOT / ".obj/brickwright")
@@ -257,6 +345,11 @@ def main(argv=None):
     parser.add_argument("-I", "--include", type=Path, action="append", default=[])
     parser.add_argument("--verbose", action="store_true")
     args = parser.parse_args(argv)
+    direct = args.provider == "direct-llvm"
+    if direct and (args.board != "stm32" or args.emit == "project"):
+        parser.error("direct-llvm supports --board stm32 with --emit firmware or c")
+    if direct and args.output.is_symlink():
+        parser.error("direct output must not be a symlink")
     source, output = args.source.resolve(), args.output.resolve()
     if CGEN.same_path(source, output) or (args.emit != "c" and source.is_relative_to(output)):
         parser.error("output must not overwrite or contain the Cowgol source")
@@ -268,7 +361,7 @@ def main(argv=None):
     try:
         binaries = CGEN.build_bootstrap(args.build_dir.resolve(), command(args.bootstrap_cc), args.verbose)
         generated = CGEN.generated_c(source, binaries, [*args.include, RUNTIME], args.verbose)
-        text = target_c(generated, board["heapSize"])
+        text = target_c(generated, board["heapSize"], "rt/stm32f103/board.c" if direct else "the exported Arduino host.cpp")
         output.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(prefix="cowgol-embedded-", dir=output.parent) as temporary:
             work = Path(temporary)
@@ -276,6 +369,15 @@ def main(argv=None):
                 candidate = work / "program.c"
                 candidate.write_text(text)
                 candidate.replace(output)
+                return 0
+            if direct:
+                built = build_direct_stm32(work, board, text, args.verbose)
+                for path in built.iterdir():
+                    if (output / path.name).is_symlink():
+                        raise ValueError(f"direct artifact must not replace a symlink: {path.name}")
+                if any((output / name).exists() for name in ("project.zip", "firmware.zip")):
+                    raise ValueError("select a separate output directory for direct and Arduino firmware")
+                CGEN.publish_outputs((path, output / path.name) for path in sorted(built.iterdir()))
                 return 0
             project = work / "project"
             write_project(project, text, board)
@@ -302,7 +404,7 @@ def main(argv=None):
             zip_files(export / "project.zip", project_files)
             publish_tree(export, output)
         return 0
-    except (OSError, ValueError, RuntimeError, KeyError, struct.error, zipfile.BadZipFile) as error:
+    except (OSError, ValueError, RuntimeError, KeyError, struct.error, subprocess.CalledProcessError, zipfile.BadZipFile) as error:
         print(f"cowgol-embedded: {error}", file=sys.stderr)
         return 1
 
