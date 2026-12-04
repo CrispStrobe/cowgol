@@ -216,16 +216,15 @@ class ConsoleInputTests(unittest.TestCase):
         result = self.command(command, input=b"")
         self.assertEqual(result.stdout, b"ffffffffffff")
 
-    def bbct_example_command(self, example):
+    def bbct_program_command(self, source):
         runner = emulator("tubeemu")
         if not runner:
             self.missing_prerequisite("BBC Tube emulator not built")
-        source = (ROOT / "examples" / (example + ".cow")).read_text()
         binary = self.executable("bbct", self.compile_assembly("bbct", source))
         return [runner, "-l", "0x400", "-e", "0x400", "-f", binary]
 
     def test_bbct_command_tail(self):
-        command = self.bbct_example_command("argv")
+        command = self.bbct_program_command((ROOT / "examples/argv.cow").read_text())
         self.assertEqual(self.command(command).stdout, b"Done.\n")
         result = self.command([*command, "-c", "FIRST second"])
         self.assertEqual(result.stdout, b"00: 'FIRST'\n01: 'second'\nDone.\n")
@@ -236,7 +235,7 @@ class ConsoleInputTests(unittest.TestCase):
             self.assertIn(b"invalid MOS command tail", result.stderr)
 
     def test_bbct_mos_buffered_file(self):
-        command = self.bbct_example_command("filetester")
+        command = self.bbct_program_command((ROOT / "examples/filetester.cow").read_text())
         result = self.command(command, expected_status=1)
         self.assertIn(b"OSFIND requires a directory", result.stderr)
         with tempfile.TemporaryDirectory(dir=self.work) as directory:
@@ -246,8 +245,30 @@ class ConsoleInputTests(unittest.TestCase):
             self.assertEqual(result.stdout, b"output size: 2000\ninput size: 2000\n")
             self.assertEqual(path.read_bytes(), bytes(i % 256 for i in range(2000)))
 
+    def test_bbct_mos_update_at_wide_offset(self):
+        command = self.bbct_program_command('''include "cowgol.coh";
+include "file.coh";
+var fcb: FCB;
+if FCBOpenUp(&fcb, "R.data") != 0 then ExitWithError(); end if;
+FCBSeek(&fcb, 65537);
+print_hex_i8(FCBGetChar(&fcb));
+FCBPutChar(&fcb, 0xa5);
+FCBSeek(&fcb, 65537);
+print_hex_i8(FCBGetChar(&fcb));
+print_hex_i8(FCBGetChar(&fcb));
+print_hex_i32(FCBExt(&fcb));
+if FCBClose(&fcb) != 0 then ExitWithError(); end if;
+''')
+        with tempfile.TemporaryDirectory(dir=self.work) as directory:
+            path = Path(directory) / "r.data"
+            original = bytes(range(256)) * 257
+            path.write_bytes(original)
+            result = self.command([*command, "-d", directory])
+            self.assertEqual(result.stdout, b"0101a500010100")
+            self.assertEqual(path.read_bytes(), original[:65538] + b"\xa5" + original[65539:])
+
     def test_bbct_mos_dfs_names(self):
-        command = self.bbct_example_command("file")
+        command = self.bbct_program_command((ROOT / "examples/file.cow").read_text())
         with tempfile.TemporaryDirectory(dir=self.work) as directory:
             root = Path(directory)
             sample = bytes(range(256)) * 3
