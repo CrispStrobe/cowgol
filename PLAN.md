@@ -747,7 +747,7 @@ below. Full A03 and P02 consumer adoption remain open.
 
 ## Commercial toolchain distribution — 4 December 2026
 
-The [delivery and provider tasks](doc/ack-em-roadmap.md#commercial-distribution-work) cover the browser packages, native SDK releases and firmware providers. Start with the current EM and SDK integration PRs, the notices in the actual Cgen downloads and the reduced ACK package. STM32F103 is the first Arduino-free firmware pilot. Keep the existing optional providers available while each new route is qualified.
+The [delivery and provider tasks](doc/ack-em-roadmap.md#commercial-distribution-work) cover the browser packages, native SDK releases and firmware providers. Start with the current EM and SDK integration PRs, the notices in the actual Cgen downloads and the reduced ACK package. STM32F103 is the first Arduino-free firmware pilot. Keep the existing optional providers available while each new route is qualified. The [implementation and evidence table](doc/ack-em-roadmap.md#implementation-and-evidence-from-4-december-2026) links every published review branch, the actual package runs and the remaining release or hardware gate.
 
 ## Task index
 

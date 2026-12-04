@@ -35,6 +35,8 @@ result. It does not turn a prior build into evidence for a later source tree.
 
 ## Production and distribution findings
 
+The [December 4 provider and qualification table](ack-em-roadmap.md#implementation-and-evidence-from-4-december-2026) records the actual files shipped by each proposed provider and the remaining default-selection gates. The machine-readable inventory describes the accepted baseline. Reconcile its normal and optional selections when each corresponding change lands.
+
 ### ACK EM and desktop delivery inventory extension
 
 **Approved SC05 work; the machine-readable inventory is not yet extended.**
