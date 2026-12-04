@@ -1,0 +1,71 @@
+{
+  "releaseUrl": "https://github.com/CrispStrobe/cowgol/releases/tag/cowgol-sdk-v0.1.0",
+  "releaseId": 469818539,
+  "tag": "cowgol-sdk-v0.1.0",
+  "publishedAt": "2026-12-04T23:07:26Z",
+  "tagCommit": "8883be66ef1f85386b89f2cb732c1a6e02d5f6ea",
+  "producerCommit": "e699d17b26dfe23da59eb78a57e31073d060ffd7",
+  "sourceTree": "7db865b4ad8b5c94ea076ee9066be632ef9285a6",
+  "assets": [
+    {
+      "name": "SHA256SUMS",
+      "id": 834358390,
+      "url": "https://github.com/CrispStrobe/cowgol/releases/download/cowgol-sdk-v0.1.0/SHA256SUMS",
+      "bytes": 479,
+      "sha256": "89f03ccaedd82c4c321b7d282adaa69f3e66b834d3be6f65ce1c5f7e927f4474"
+    },
+    {
+      "name": "cowgol-sdk-0.1.0-linux-aarch64.zip",
+      "id": 834358391,
+      "url": "https://github.com/CrispStrobe/cowgol/releases/download/cowgol-sdk-v0.1.0/cowgol-sdk-0.1.0-linux-aarch64.zip",
+      "bytes": 763807,
+      "sha256": "5801c08138570f7b7240782c6dd00667e12de9ccf8990307c76fda3af13f7ba4"
+    },
+    {
+      "name": "cowgol-sdk-0.1.0-linux-x86_64.zip",
+      "id": 834358392,
+      "url": "https://github.com/CrispStrobe/cowgol/releases/download/cowgol-sdk-v0.1.0/cowgol-sdk-0.1.0-linux-x86_64.zip",
+      "bytes": 742443,
+      "sha256": "44c51aa85db8c1b27f0a56e9d44f857a1eaf15faa02d5e0df110210b85412cbc"
+    },
+    {
+      "name": "cowgol-sdk-0.1.0-macos-arm64.zip",
+      "id": 834358394,
+      "url": "https://github.com/CrispStrobe/cowgol/releases/download/cowgol-sdk-v0.1.0/cowgol-sdk-0.1.0-macos-arm64.zip",
+      "bytes": 346213,
+      "sha256": "858385cd28a79ffc737f93721ecec7910db618c36e1beee2462d03a05a20e696"
+    },
+    {
+      "name": "cowgol-sdk-0.1.0-macos-x86_64.zip",
+      "id": 834358393,
+      "url": "https://github.com/CrispStrobe/cowgol/releases/download/cowgol-sdk-v0.1.0/cowgol-sdk-0.1.0-macos-x86_64.zip",
+      "bytes": 326966,
+      "sha256": "c198628b4dc4d43bd49bfb2051441a1366036b0aa01d850eb7e9b675b99f769d"
+    },
+    {
+      "name": "release.json",
+      "id": 834358430,
+      "url": "https://github.com/CrispStrobe/cowgol/releases/download/cowgol-sdk-v0.1.0/release.json",
+      "bytes": 3649,
+      "sha256": "897b1686c2b5a02defd2e5d9dbaec230db15f3b7ee415a82f3f89613be709131"
+    }
+  ],
+  "publication": {
+    "mergeCommit": "5127956a0c592976d30e704ac68cce1ba20ee63f",
+    "workflowRun": "https://github.com/CrispStrobe/cowgol/actions/runs/47438286595",
+    "publisherJob": 145416708102
+  },
+  "localPublicConsumer": {
+    "version": "0.1.0",
+    "host": "linux-x86_64",
+    "source": {
+      "commit": "e699d17b26dfe23da59eb78a57e31073d060ffd7",
+      "dirty": false,
+      "tree": "7db865b4ad8b5c94ea076ee9066be632ef9285a6"
+    },
+    "manifestSha256": "897b1686c2b5a02defd2e5d9dbaec230db15f3b7ee415a82f3f89613be709131",
+    "sdkSha256": "44c51aa85db8c1b27f0a56e9d44f857a1eaf15faa02d5e0df110210b85412cbc",
+    "programSha256": "3bef75c0da2c994f97430ebe9e0914c3caba6113545f2d142c0d3e60d9620f6f",
+    "stdout": "Hello, world!\n"
+  }
+}

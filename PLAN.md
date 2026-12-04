@@ -25,17 +25,18 @@ Physical autoboot and the external BBC assembler used by `!BOOT` remain open.
 [Build and run the disk](doc/core-build.md#build-the-bbc-tube-compiler-disk) ·
 [L05-BBC qualification](doc/wasm-portability-roadmap.md#bbc-tube-self-host-disk)
 
-## Native desktop SDK 0.1.0 release request — 4 December 2026
+## Native desktop SDK 0.1.0 published — 5 December 2026
 
-[PR #99](https://github.com/CrispStrobe/cowgol/pull/99) merged on `master`
-at `8883be66`, also mirrored to `main`. The [0.1.0 request](releases/desktop-sdk/request.json)
-uses the four original SDK uploads from its qualified checkout `e699d17b`.
-Both commits have the same parents and tree. All 46 selected jobs passed.
-The [release replay](reports/desktop-sdk-20261204/release-0.1.0/README.md)
-verified all four downloads and ran 50 native executions on a fresh Linux
-x86-64 consumer. The release workflow exercises the preview on four native
-hosts. Merging the request starts publication and a fresh public-download
-sample on each host. Browser SDKs have a separate release path.
+[Download SDK 0.1.0 for Linux and macOS](https://github.com/CrispStrobe/cowgol/releases/tag/cowgol-sdk-v0.1.0).
+[PR #102](https://github.com/CrispStrobe/cowgol/pull/102) fulfilled the
+[release request](releases/desktop-sdk/request.json) using the four original
+uploads from qualified checkout `e699d17b`. The tag points to the accepted
+[#99](https://github.com/CrispStrobe/cowgol/pull/99) merge `8883be66`,
+which has the same source tree and parents. All six public assets matched
+the [assembled candidate](reports/desktop-sdk-20261204/release-0.1.0/README.md)
+byte for byte. The [public verification record](reports/desktop-sdk-20261204/release-0.1.0/public-downloads.json)
+includes a fresh Linux x86-64 sample execution. Browser SDKs follow their
+separate release path.
 
 ## Prior continuation: versioned desktop SDK assembly — 4 December 2026
 
