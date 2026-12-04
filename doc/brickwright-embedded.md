@@ -286,3 +286,22 @@ waveforms, external GPIO, and watchdog behavior require board testing.
 SDK and toolchain components retain their own licenses. The exported source
 project is intended to remain rebuildable/relinkable; see its `THIRD_PARTY.md`
 and the component sources for redistribution terms.
+
+## Direct STM32F103C8 pilot
+
+The first Arduino-free board provider targets the 64 KiB Blue Pill. Its
+acceptance contract uses the existing STM32 public pin numbers, reserved
+USART1 pins PA9/PA10, 115200 baud, 20 KiB SRAM, a 2 KiB default arena and
+a 4 KiB stack reservation. It is a separate, explicitly selected provider.
+
+- Build a Cowgol console program through the checked-in Cgen bootstrap,
+  freestanding Cortex-M3 Clang, and LLD. Produce a flash image at
+  `0x08000000`, its ELF, link map, source and notices. Identify which inputs
+  supply reset, vectors, the runtime and link layout.
+- Start from reset on the 8 MHz HSI clock, initialize data/BSS, and exercise
+  USART1, GPIO input/output/pull-up, monotonic millisecond ticks, and halt
+  status. Check an invalid pin and verify that failed builds preserve an
+  earlier result.
+- Record separately the link/image checks, CPU emulation with modeled
+  peripherals, and physical board tests. Hardware acceptance needs a real
+  Blue Pill, a 3.3 V UART, and observed GPIO and timing.
