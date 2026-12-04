@@ -1,0 +1,257 @@
+#!/usr/bin/env python3
+"""Exercise four-host release assembly without downloads or installed C providers.
+
+The native image specimens and qualification rows below are synthetic. They
+test the release command's data contract and never execute a packaged program.
+"""
+
+import ast
+import hashlib
+from io import BytesIO
+import json
+from pathlib import Path
+import stat
+import subprocess
+import sys
+import tempfile
+import unittest
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+
+from test_desktop_sdk_driver import BASE_FILES, elf, macho
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPT = ROOT / "scripts/assemble-desktop-sdk-release.py"
+HOSTS = ("linux-x86_64", "linux-aarch64", "macos-x86_64", "macos-arm64")
+COMMIT, TREE = "1" * 40, "2" * 40
+VERSION = "1.2.3"
+STAGES = ("cowfe", "cowbe", "cowlink", "cowwrap")
+CONTROLS = (
+    "emit-c-without-provider", "missing-final-provider", "invalid-cowgol",
+    "included-source-alias", "failing-final-provider", "false-success-nonnative",
+    "false-success-wrong-architecture", "corrupt-runtime", "missing-runtime", "wrong-host-manifest",
+)
+PROBES = ("hello-extracted", "hello-relocated-recovery", "arithmetic-relocated",
+          "argv-relocated", "files-relocated")
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def encoded(value):
+    return json.dumps(value, sort_keys=True).encode()
+
+
+def zipped(members, executables=()):
+    data = BytesIO()
+    with ZipFile(data, "w") as archive:
+        for name, content in members.items():
+            info = ZipInfo(name)
+            info.create_system = 3
+            mode = 0o755 if name in executables else 0o644
+            info.external_attr = (stat.S_IFREG | mode) << 16
+            archive.writestr(info, content, compress_type=ZIP_DEFLATED)
+    return data.getvalue()
+
+
+def source_record(name, content):
+    header = f"blob {len(content)}".encode() + b"\0"
+    return {"path": name, "size": len(content), "sha256": digest(content),
+            "gitBlob": hashlib.sha1(header + content).hexdigest()}
+
+
+def suite_names():
+    for node in ast.parse((ROOT / "tests/build.py").read_text()).body:
+        if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "TESTS" for t in node.targets):
+            return ast.literal_eval(node.value)
+    raise AssertionError("missing native suite declaration")
+
+
+def sdk_fixture(host, source, native, provider):
+    linux = host["system"] == "Linux"
+    copied = {"bin/cowgol": "scripts/desktop-sdk-driver.py", "examples/helloworld.cow": "examples/helloworld.cow",
+              "COPYING": "COPYING"}
+    copied.update({path: path for path in BASE_FILES if path.startswith("rt/")})
+    if linux:
+        copied.update({"libexec/host-cc.py": "scripts/host-cc.py", "licenses/COPYING.musl": "rt/cgen-host/COPYING.musl",
+                       "licenses/COPYING.compiler-rt": "rt/cgen-host/COPYING.compiler-rt"})
+    members = {path: (original + "\n").encode() for path, original in copied.items()}
+    sources = [source_record(original, members[path]) for path, original in copied.items()]
+    points = []
+    for stage in STAGES:
+        name = "bootstrap/" + (stage if stage == "cowwrap" else stage + "-cgen") + ".bootstrap.c"
+        record = source_record(name, (stage + "\n").encode())
+        sources.append(record)
+        points.append({"stage": stage, "sha256": record["sha256"], "ncgenEqualsNncgenEqualsBootstrap": True})
+        members["libexec/" + stage] = native
+    build = {"schemaVersion": 1, "source": source, "provider": provider,
+             "sourceFiles": sources, "bootstrapFixedPoints": points}
+    members["BUILD.json"] = encoded(build)
+    members["README.txt"] = b"Synthetic desktop SDK\n"
+    executables = {"bin/cowgol"} | {"libexec/" + stage for stage in STAGES}
+    rows = [{"path": path, "size": len(content), "sha256": digest(content), "executable": path in executables}
+            for path, content in sorted(members.items())]
+    members["manifest.json"] = encoded({"schemaVersion": 1, "product": "cowgol-desktop-cgen-sdk", "host": host,
+                                        "source": source, "provider": provider, "files": rows,
+                                        "defaultPayloadPolicySatisfied": False, "sample": "examples/helloworld.cow",
+                                        "externalPrerequisites": ["Python 3.10+", provider["profile"]]})
+    return zipped(members, executables), build, len(rows)
+
+
+def artifact_fixture(host_id, source, edit=None):
+    os_name, arch = host_id.split("-", 1)
+    linux = os_name == "linux"
+    system = "Linux" if linux else "Darwin"
+    x64 = arch == "x86_64"
+    host = {"system": system, "architecture": arch}
+    observed = {**host, "runnerArchitecture": "X64" if x64 else "ARM64"}
+    provider = {"profile": "clang-lld-static-musl" if linux else "apple-clang", "architecture": arch}
+    if not linux:
+        provider["host"] = {**observed, "translated": "0"}
+    native = elf(62 if x64 else 183) if linux else macho(cpu=0x1000007 if x64 else 0x100000c)
+    sdk, build, payload_count = sdk_fixture(host, source, native, provider)
+    names = suite_names()
+    fixtures = []
+    for name in [*PROBES, *("suite-" + s for s in names)]:
+        row = {"name": name, "passed": True, "imageSha256": digest(native), "stdoutSha256": digest(name.encode())}
+        if name.startswith("suite-"):
+            row["referenceSha256"] = row["stdoutSha256"]
+        fixtures.append(row)
+    receipt = {
+        "schemaVersion": 1, "scope": "extracted and relocated native Cgen SDK", "passed": True,
+        "sourceCommit": source["commit"], "archiveSource": source, "host": observed, "producer": build,
+        "producerCopy": {"sourceCommit": source["commit"], "sourceDirty": False},
+        "producerHiddenBeforeConsumption": True, "producerStillHidden": True, "relocated": True,
+        "nativeSuiteExecutions": len(names), "payloadFiles": payload_count, "fixtures": fixtures,
+        "controls": [{"name": name, "passed": True} for name in CONTROLS],
+        "archive": {"sha256": digest(sdk), "secondSha256": digest(sdk), "bytes": len(sdk), "byteIdenticalRebuild": True},
+    }
+    prefix = "" if linux else "_temp/cowgol-desktop-sdk-qualification/"
+    members = {prefix + "archives/sdk-a.zip": sdk, prefix + "archives/sdk-b.zip": sdk}
+    apple = None
+    if not linux:
+        apple = {
+            "schemaVersion": 1, "scope": "native Apple Cgen original-source build and execution", "passed": True,
+            "sourceCommit": source["commit"], "sourceDirty": False, "provider": provider,
+            "fixedPoints": [{"tool": r["stage"], "bytes": len(r["stage"]) + 1, "sha256": r["sha256"],
+                             "checkedInBootstrapMatches": True} for r in build["bootstrapFixedPoints"]],
+            "fixtures": [{"name": name, "passed": True} for name in names],
+        }
+    if edit:
+        edit(receipt, apple, members)
+    if apple is not None:
+        members["cowgol/cowgol/.obj/desktop-apple-evidence/receipt.json"] = encoded(apple)
+    members[prefix + "receipt.json"] = encoded(receipt)
+    return zipped(members), sdk
+
+
+class DesktopSDKReleaseTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory(prefix="Cowgol SDK release ")
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.output = self.root / "output"
+        self.index = self.root / "inputs.json"
+        self.rows = []
+        self.sdks = {}
+        for host in HOSTS:
+            self.artifact(host)
+
+    def artifact(self, host, *, commit=COMMIT, tree=TREE, edit=None):
+        outer, self.sdks[host] = artifact_fixture(host, {"commit": commit, "tree": tree, "dirty": False}, edit)
+        path = self.root / (host + ".zip")
+        path.write_bytes(outer)
+        row = {"host": host, "path": path.name, "sha256": digest(outer)}
+        self.rows = [item for item in self.rows if item["host"] != host] + [row]
+
+    def invoke(self, *extra, output=None):
+        self.index.write_bytes(encoded({"schemaVersion": 1, "artifacts": self.rows}))
+        return subprocess.run([sys.executable, SCRIPT, "--version", VERSION, "--source-commit", COMMIT,
+                               "--source-tree", TREE, "--input-index", self.index, "--output", output or self.output,
+                               *extra], cwd=self.root, capture_output=True, text=True, timeout=60)
+
+    def assert_refused(self, *extra):
+        snapshot = set(self.root.iterdir()) | {self.index}
+        result = self.invoke(*extra)
+        self.assertNotEqual(0, result.returncode, result.stdout)
+        self.assertNotIn("Traceback", result.stderr)
+        self.assertEqual(snapshot, set(self.root.iterdir()), result.stderr)
+
+    def test_complete_set_preserves_exact_zip_bytes_and_hashes(self):
+        result = self.invoke()
+        self.assertEqual(0, result.returncode, result.stderr)
+        expected = {"release.json", "SHA256SUMS"} | {f"cowgol-sdk-{VERSION}-{host}.zip" for host in HOSTS}
+        self.assertEqual(expected, {path.name for path in self.output.iterdir()})
+        release = json.loads((self.output / "release.json").read_text())
+        self.assertEqual(VERSION, release["version"])
+        self.assertEqual({"commit": COMMIT, "tree": TREE, "dirty": False}, release["source"])
+        by_host = {row["host"]: row for row in release["assets"]}
+        self.assertEqual(set(by_host), set(HOSTS))
+        for row in self.rows:
+            host = row["host"]
+            name = f"cowgol-sdk-{VERSION}-{host}.zip"
+            self.assertEqual(self.sdks[host], (self.output / name).read_bytes())
+            self.assertEqual(row["sha256"], by_host[host]["artifactSha256"])
+            self.assertEqual(digest(self.sdks[host]), by_host[host]["sha256"])
+        sums = (self.output / "SHA256SUMS").read_text().splitlines()
+        self.assertEqual(sorted(digest((self.output / n).read_bytes()) + "  " + n for n in expected - {"SHA256SUMS"}),
+                         sorted(sums))
+
+        # Download filenames, directory names, and index order are local details.
+        self.rows.reverse()
+        for row in self.rows:
+            path = self.root / row["path"]
+            row["path"] = "renamed " + row["path"]
+            path.rename(self.root / row["path"])
+        repeat = self.root / "second directory"
+        result = self.invoke(output=repeat)
+        self.assertEqual(0, result.returncode, result.stderr)
+        for name in expected:
+            self.assertEqual((self.output / name).read_bytes(), (repeat / name).read_bytes())
+
+    def test_late_wrong_artifact_digest_leaves_no_output(self):
+        self.rows[-1]["sha256"] = "f" * 64
+        self.assert_refused()
+
+    def test_missing_duplicate_or_mislabeled_host(self):
+        original = self.rows.copy()
+        for replacement in (original[:-1], original[:-1] + [original[0]],
+                            [dict(original[0], host=original[1]["host"]), dict(original[1], host=original[0]["host"]),
+                             *original[2:]]):
+            with self.subTest(hosts=[row["host"] for row in replacement]):
+                self.rows = replacement
+                self.assert_refused()
+
+    def test_otherwise_valid_host_with_different_checkout_or_tree(self):
+        for change in ({"commit": "3" * 40}, {"tree": "4" * 40}):
+            with self.subTest(change=change):
+                self.artifact(HOSTS[-1], **change)
+                self.assert_refused()
+
+    def test_failing_receipt_or_missing_coverage_preserves_destination(self):
+        cases = (
+            lambda r, a, m: r.update(passed=False),
+            lambda r, a, m: r["controls"].pop(),
+            lambda r, a, m: r["fixtures"][0].update(passed=False),
+            lambda r, a, m: a.update(passed=False),
+            lambda r, a, m: a.update(sourceCommit="7" * 40),
+            lambda r, a, m: m.update({"_temp/cowgol-desktop-sdk-qualification/archives/sdk-b.zip": b"other zip"}),
+        )
+        for index, mutation in enumerate(cases):
+            with self.subTest(index=index):
+                self.artifact(HOSTS[-1], edit=mutation)
+                self.assert_refused()
+
+    def test_existing_output_directory_preserves_each_file(self):
+        self.output.mkdir()
+        sentinel = self.output / "existing"
+        sentinel.write_bytes(b"prior release\0")
+        result = self.invoke()
+        self.assertNotEqual(0, result.returncode, result.stdout)
+        self.assertEqual([sentinel], list(self.output.iterdir()))
+        self.assertEqual(b"prior release\0", sentinel.read_bytes())
+
+
+if __name__ == "__main__":
+    unittest.main()
