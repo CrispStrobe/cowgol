@@ -1294,6 +1294,20 @@ reference. The ca65/ld65 [upstream Zlib license](https://github.com/cc65/cc65/bl
 covers the alternate host tools. Browser compiler/worker packaging and
 L01's owned MOS-capable executor remain open.
 
+#### BBC Tube self-host disk
+
+- Build the distribution with the selected ca65/ld65 provider. Verify the
+  three 6502 compiler binaries, the runtime object, BBC-format source and
+  headers, and the boot script inside the actual DFS image. Compare the disk
+  with a build using the reference assembler.
+- Exercise the extracted tools with command-line arguments and writable
+  guest files. Run a compiled sample and compare observable output. Record
+  any external assembler or MOS functionality still required to execute
+  the original boot sequence.
+- Check that an unsuccessful disk build reports failure and preserves a
+  previously published image. Qualify the on-disk length and catalogue
+  boundaries alongside the normal distribution.
+
 Reproduce with `make target/bbct target/bbctiny target/bbct6502`, then
 `make bin/tubeemu` and `python3 tests/qualify_bbc_ca65.py --output bbc-results.json`.
 The output captures assembly and binary digests, symbol counts, high-water

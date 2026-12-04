@@ -1,6 +1,20 @@
 # Cowgol development plan
 
-## Current continuation: versioned desktop SDK assembly — 4 December 2026
+## BBC Tube self-host compiler disk — 4 December 2026
+
+The [combined qualification in #99](https://github.com/CrispStrobe/cowgol/pull/99)
+already contains the ca65 application provider. This continuation starts at its
+`a012da44` checkpoint. At intake, all 15 folded topic heads were in that
+history, `main` and `master` agreed at `5ce58e2f`, and #99 was the only
+open PR among 195 remote heads.
+
+Follow the [L05-BBC disk qualification](doc/wasm-portability-roadmap.md#bbc-tube-self-host-disk).
+Build the disk through the normal entry point, check the DFS catalogue and
+payloads, and exercise the extracted compiler stages on a guest program.
+Record which stages run on the emulated Tube and which software the original
+boot script expects on a BBC system.
+
+## Prior continuation: versioned desktop SDK assembly — 4 December 2026
 
 [Desktop delivery PR #76](https://github.com/CrispStrobe/cowgol/pull/76)
 targets `master`. Its merge checkpoint `b6843152` brings together the SDK
