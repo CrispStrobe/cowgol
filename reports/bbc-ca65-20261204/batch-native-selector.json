@@ -1,0 +1,97 @@
+{
+  "source": "e4a7af9f13c61ca5c15f8c269361f6a3a89ec5e0",
+  "board": "d21d6d8b819263eb08231134b7556efa82289a90",
+  "normalEntryPoints": {
+    "make": {
+      "freshOutputs": true,
+      "64tassOnPATH": false,
+      "selectedApplicationsComparedWithOracle": 18,
+      "tubeTestsPassed": {
+        "bbct": 46,
+        "bbctiny": 46,
+        "bbct6502": 46
+      },
+      "additionalConsoleTestsPassed": 9
+    },
+    "direct": {
+      "freshOutputs": true,
+      "64tassOnPATH": false,
+      "selectedApplicationsComparedWithOracle": 18,
+      "tubeTestsPassed": {
+        "bbct": 46,
+        "bbctiny": 46,
+        "bbct6502": 46
+      },
+      "additionalConsoleTestsPassed": 9
+    }
+  },
+  "bbcDifferential": {
+    "matchesPublishedReceiptFor": [
+      "tools",
+      "examples",
+      "consoleImages",
+      "executions"
+    ],
+    "selectedImages": 18,
+    "consoleImages": 9,
+    "symbolValues": 1990,
+    "expectedExecutions": 15
+  },
+  "selectorChecks": [
+    {
+      "case": "return-to-oracle",
+      "exit": 0,
+      "expectedMarker": "TASS64"
+    },
+    {
+      "case": "relative-tool-paths",
+      "exit": 0,
+      "expectedMarker": "ASM-CA65-BBC"
+    },
+    {
+      "case": "switch-back-to-oracle",
+      "exit": 0,
+      "expectedMarker": "TASS64"
+    },
+    {
+      "case": "make-missing-ld65",
+      "exit": 2,
+      "expectedMarker": "requires ca65/ld65 BBC Tube command"
+    },
+    {
+      "case": "make-unknown-provider",
+      "exit": 2,
+      "expectedMarker": "COWGOL_BBC_PROVIDER must be 64tass or ca65"
+    },
+    {
+      "case": "direct-missing-ld65",
+      "exit": 1,
+      "expectedMarker": "requires ca65/ld65 BBC Tube command"
+    },
+    {
+      "case": "direct-unknown-provider",
+      "exit": 1,
+      "expectedMarker": "COWGOL_BBC_PROVIDER must be 64tass or ca65"
+    },
+    {
+      "case": "failed-assembly-preserves-prior",
+      "exit": 1,
+      "expectedMarker": "unrecognised BBC Tube header"
+    }
+  ],
+  "eater": {
+    "normalMethodsPassed": 11,
+    "defaultMethodsSkipped": 2,
+    "alternateMethodsPassed": 13,
+    "cleanNo64tassExampleSha256": "77c115f2841884f6d1c83291f560f4e86687e25542eaa6a2136946320f5646a2",
+    "publicLabels": 107,
+    "cleanRun": {
+      "stopped": true,
+      "status": 0,
+      "steps": 111068,
+      "text": "Cowgol embedded console\n-2147483648\n2147483647\n21\nno arguments\n"
+    },
+    "cleanRomWrites": 0
+  },
+  "inventoryVerified": true
+}

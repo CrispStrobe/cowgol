@@ -135,7 +135,12 @@ def main():
         clone, outputs = work / "emscripten", work / "outputs"
         prepare(sdk, clone)
         command = shlex.join([sys.executable, str(Path(__file__).resolve()), "--capture-emcc"])
-        env = dict(os.environ, COWGOL_GLUE_EMCC=str(clone / "emcc.py"), COWGOL_GLUE_TRACES=str(work))
+        # The activated release SDK can discover its config relative to its
+        # installation. The temporary producer needs that same original path.
+        config = subprocess.check_output([sys.executable, sdk / "em-config.py", "EM_CONFIG"],
+                                         text=True).strip()
+        env = dict(os.environ, EM_CONFIG=str(Path(config).expanduser().resolve()),
+                   COWGOL_GLUE_EMCC=str(clone / "emcc.py"), COWGOL_GLUE_TRACES=str(work))
         subprocess.run([sys.executable, ROOT / "scripts/build-wasm-tools.py", "--emcc", command,
                         "--output-dir", outputs], env=env, check=True)
         result = {"sdkSourceRevision": REVISION, "traceProducer": {
