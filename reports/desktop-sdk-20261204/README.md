@@ -60,6 +60,12 @@ Run `python3 gate/verify-capture.py` from this directory to verify the capture.
 The [live SDK workflow](https://github.com/CrispStrobe/cowgol/actions/runs/47275610682)
 is authoritative for later job results.
 
+At [06:36 UTC](gate/status-0636-utc.json), 18 of 22 required jobs had passed.
+The first repository checkout in every successful job's full log matched
+`f117140d`. Four jobs were queued: the Apple Silicon SDK, Firefox, Chromium,
+and the cross-host original-source comparison. The PR had no submitted reviews
+or review threads at this observation.
+
 The separate [release-set replay](release-assembly-replay/README.md) verified
 four historical SDKs without changing their bytes. See [PR #76](https://github.com/CrispStrobe/cowgol/pull/76)
 for the new assembler and its current CI. The replay covers the historical four-host set. The three current artifact
