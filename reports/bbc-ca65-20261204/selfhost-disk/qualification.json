@@ -1,0 +1,102 @@
+{
+  "source": {
+    "commit": "bddfb05c7e59d913fe7c2cc569c652d13e453161",
+    "tree": "8eeca48cbd344d0744941aea0e351136a632dc2f"
+  },
+  "reference": {
+    "commit": "a012da44ea5b422e28db71081e99f2a75a5d71c8",
+    "build": "NINJA='ninja -j3' make bin/bindiff dist/bbct/+bbct",
+    "provider": "64tass"
+  },
+  "localMake": {
+    "source": "bddfb05c7e59d913fe7c2cc569c652d13e453161",
+    "candidateProvider": "ca65/ld65",
+    "disk": {
+      "bytes": 204800,
+      "sectors": 800,
+      "catalogueFiles": 8,
+      "bootOption": 3,
+      "sha256": "10e64d610bd1886ad4a6323f75690f08ada9a8855310d490bb2905e0ccf7ca41",
+      "matchedHistoricalImage": true
+    },
+    "stageComparisons": {
+      "cowfe": {
+        "bytes": 45880,
+        "publicLabels": 2556,
+        "sha256": "13b5f319ee82016ae9cf9d14874507cfd5505e13e826916ab9cb5bbb352b71b1"
+      },
+      "cowbe": {
+        "bytes": 45578,
+        "publicLabels": 2961,
+        "sha256": "8fc7d96abb564e52fd39ce87bb2b5fb146371d3a7dab8afebd26a00a0f50f449"
+      },
+      "cowlink": {
+        "bytes": 11094,
+        "publicLabels": 764,
+        "sha256": "f7d57139e6377627d1200a67b633820b6c9fc278d79d1e20900ef129808456e0"
+      }
+    },
+    "existingApplications": 18,
+    "languageRegressions": {
+      "bbct": 46,
+      "bbctiny": 46,
+      "bbct6502": 46
+    },
+    "applicationAndFixtureLabels": 1990,
+    "differentialExecutions": 15,
+    "methods": {
+      "mos": 13,
+      "writerAndPublication": 6,
+      "catalogueAndBranching": 6,
+      "makeProviderIdentity": 1,
+      "eaterBoardDifferential": 13
+    }
+  },
+  "guest": {
+    "frontendFailureExit": 1,
+    "frontendFailure": "parser diagnostic and ABEND",
+    "partialIntermediateBytes": 4318,
+    "freshCompile": {
+      "intermediateBytes": 5429,
+      "objectBytes": 12727,
+      "assemblyBytes": 5349
+    },
+    "hostAssembly": "ca65/ld65",
+    "finalImage": {
+      "bytes": 804,
+      "sha256": "3b4ef0728b3f98c619056ca4c9ae8346039fe85b9f4b9fc949d5c2d734c4da7d"
+    },
+    "stdout": {
+      "bytes": 2440,
+      "sha256": "7f5e57a3cc42bae4b70c282112c516dfc596484cad4475b6919e1450eafee53b",
+      "matchedExpected": true
+    }
+  },
+  "direct": {
+    "earlierDiskComparison": "matched full historical image",
+    "finalSource": "bddfb05c7e59d913fe7c2cc569c652d13e453161",
+    "finalTargetBuild": "185 steps, 18 applications, 64tass absent",
+    "lastObservedCheckBuildStep": 432,
+    "totalCheckBuildSteps": 698,
+    "finalReplay": "completion unverified after runner disconnected"
+  },
+  "otherLocalChecks": {
+    "passingMethods": {
+      "productionDependencyInventory": 26,
+      "bootstrapPublication": 6,
+      "generatorOrder": 4,
+      "platformCatalog": 3
+    },
+    "selectedProfile": "one CP/M build/reference method reported failure; the separate CP/M package method passed. The trace could not be recovered before disconnection.",
+    "isolatedCore": "local preflight ended before compilation without the reference MAKE=make setting and without llvm-ar on its PATH",
+    "productionAggregate": "completion unverified"
+  },
+  "delivery": {
+    "hostedRun": 47374245133,
+    "artifactNames": [
+      "bbc-disk-make",
+      "bbc-disk-direct"
+    ],
+    "localSsdUpload": "not confirmed"
+  }
+}
