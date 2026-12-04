@@ -26,7 +26,9 @@ def digest(data):
 def check_compiler(command):
     revision = json.loads(POLICY.read_text())["noticeSourceCommit"]
     result = subprocess.run(shlex.split(command) + ["--version"], capture_output=True, text=True)
-    if result.returncode or f"3.1.64-git ({revision})" not in result.stdout.split("\n", 1)[0]:
+    banner = result.stdout.partition("\n")[0].rstrip()
+    version = rf"(?<!\S)3\.1\.64(?:-git)? \({re.escape(revision)}\)$"
+    if result.returncode or not re.search(version, banner):
         raise ValueError(f"packaging requires Emscripten 3.1.64 at {revision}")
 
 
