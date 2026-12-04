@@ -1822,7 +1822,7 @@ void f40_FCBRawRead(void) {
 
 	
 *(i4*)(intptr_t)(ws+4240) 
-=pread( 
+=cowgol_fcb_pread( 
 *(i4*)(intptr_t)(ws+4224) 
 , (void*)(intptr_t) 
 *(i8*)(intptr_t)(ws+4232) 
@@ -1887,7 +1887,7 @@ void f41_FCBRawWrite(void) {
 
 	
 *(i4*)(intptr_t)(ws+4456) 
-=pwrite( 
+=cowgol_fcb_pwrite( 
 *(i4*)(intptr_t)(ws+4440) 
 , (void*)(intptr_t) 
 *(i8*)(intptr_t)(ws+4448) 
@@ -1942,7 +1942,7 @@ errno = 0;
 
 	
 *(i4*)(intptr_t)(ws+4056) 
- = open((char*)(intptr_t) 
+ = cowgol_fcb_open((char*)(intptr_t) 
 *(i8*)(intptr_t)(ws+4040) 
 , ( 
 *(i4*)(intptr_t)(ws+4048) 
@@ -2064,7 +2064,7 @@ errno = 0;
 
 
 	
-close( 
+cowgol_fcb_close( 
 *(i4*)(intptr_t)(ws+4012) 
 ); 
 

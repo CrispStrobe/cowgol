@@ -11,7 +11,7 @@ include "fileio.coh";
 	var fd := fcb.fd;
 	var dma := &fcb.buffer[0];
 	var i: int32;
-	@asm i, "=pread(", fd, ", (void*)(intptr_t)", dma, ", ", len, ", ", pos, ");";
+	@asm i, "=cowgol_fcb_pread(", fd, ", (void*)(intptr_t)", dma, ", ", len, ", ", pos, ");";
 	if i == -1 then
 		amount := 0;
 		fcb.flags := fcb.flags | FCB_FLAG_ERROR;
@@ -24,7 +24,7 @@ end sub;
 	var fd := fcb.fd;
 	var dma := &fcb.buffer[0];
 	var i: int32;
-	@asm i, "=pwrite(", fd, ", (void*)(intptr_t)", dma, ", ", len, ", ", pos, ");";
+	@asm i, "=cowgol_fcb_pwrite(", fd, ", (void*)(intptr_t)", dma, ", ", len, ", ", pos, ");";
 	if i != (len as int32) then
 		fcb.flags := fcb.flags | FCB_FLAG_ERROR;
 	end if;
@@ -41,7 +41,7 @@ sub fcb_i_open(fcb: [FCB], filename: [uint8], mode: uint32): (errno: uint8) is
 
 	@asm "errno = 0;";
 	var fd: int32;
-	@asm fd, " = open((char*)(intptr_t)", filename,
+	@asm fd, " = cowgol_fcb_open((char*)(intptr_t)", filename,
         ", (", mode, " == 0 ? O_RDONLY : (", mode,
         " == 1 ? O_RDWR : (O_RDWR | O_CREAT | O_TRUNC))), ", 0o666, ");";
 	fcb.fd := fd as uint32;
@@ -69,7 +69,7 @@ sub FCBClose(fcb: [FCB]): (errno: uint8) is
 
 	var fd := fcb.fd;
 	@asm "errno = 0;";
-	@asm "close(", fd, ");";
+	@asm "cowgol_fcb_close(", fd, ");";
 	@asm errno, " = errno;";
 	# Preserve the host close error when present. A successful descriptor
 	# close must still report a failed buffered write from FCBFlush.
@@ -82,7 +82,7 @@ sub FCBExt(fcb: [FCB]): (len: uint32) is
 	FCBFlush(fcb);
 
 	var fd := fcb.fd;
-	@asm len, " = lseek(", fd, ", 0, SEEK_END);";
+	@asm len, " = cowgol_fcb_lseek(", fd, ", 0, SEEK_END);";
 end sub;
 
 include "common-file.coh";
