@@ -1,0 +1,59 @@
+name: Reproduce the STC89 Cgen bootstrap repair
+
+on:
+  push:
+    branches: [evidence/stc89-bootstrap-rebuild-20261204]
+    paths: ['.github/workflows/stc89-bootstrap-rebuild.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 830c2084bbd821422e683f171dd6284e67d3952b
+          persist-credentials: false
+      - name: Install the native build prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang lld llvm libclang-rt-dev musl-dev ninja-build lua5.4
+      - name: Regenerate twice from the original compiler and check all four stages
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = 830c2084bbd821422e683f171dd6284e67d3952b
+          cat > "$RUNNER_TEMP/bootstrap.sha256" <<'CHECKSUMS'
+          7c38c6c52f672b916b3190be04236869d83db388d280e6a497bb20297fab96e9  bootstrap/cowbe-cgen.bootstrap.c
+          d9a11369b0ef6d9ff77c50a862c2afcb51c8d5690649b0e27f9b5dbe2cf78480  bootstrap/cowfe-cgen.bootstrap.c
+          8ee669e3a8cee28dd378a17e5b6d0aa290266be352d29ee6852cb051e3977736  bootstrap/cowlink-cgen.bootstrap.c
+          179b5b0b9a66b3b2197b7d34a55c50bee74378f15a56e29c307f2db002fc55d7  bootstrap/cowwrap.bootstrap.c
+          CHECKSUMS
+          for pass in 1 2; do
+            sh update-bootstrap.sh -j4
+            sha256sum -c "$RUNNER_TEMP/bootstrap.sha256"
+          done
+      - name: Save the verified C source objects for the integration commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import base64, json, os, pathlib, subprocess
+          root = pathlib.Path("bootstrap")
+          for f in sorted(root.glob("*.bootstrap.c")):
+              data = {"content": base64.b64encode(f.read_bytes()).decode(), "encoding": "base64"}
+              command = ["gh", "api", "--method", "POST", "repos/" + os.environ["GITHUB_REPOSITORY"] + "/git/blobs", "--input", "-"]
+              response = json.loads(subprocess.check_output(command, input=json.dumps(data).encode()))
+              expected = subprocess.check_output(["git", "hash-object", f], text=True).strip()
+              if response["sha"] != expected:
+                  raise SystemExit("Git object mismatch for " + str(f))
+              print("VERIFIED_BLOB", f, expected)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stc89-regenerated-cgen-bootstrap
+          path: bootstrap/*.bootstrap.c
+          if-no-files-found: error
