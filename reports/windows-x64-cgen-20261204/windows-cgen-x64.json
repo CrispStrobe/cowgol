@@ -1,0 +1,23 @@
+{
+  "source": "a9a11bc829bf53ffd014018f3cb795c490db3c29",
+  "windows": "10.0.20348",
+  "hostMachine": "AMD64",
+  "clang": "clang version 19.1.5",
+  "target": "x86_64-pc-windows-msvc",
+  "clangSha256": "c5d3d309c036d1666d50500e87be514dc9916adc427e7aec267c95178bec14ff",
+  "pe32PlusAmd64": {
+    "cowfe": "78de272b46e88e1d01b313e2c772fca656aaccde44e729e0b1267270e2dab3ce",
+    "cowbe": "c2bb1e7d70c47155eaa8d5991c2f4ef51bcee85e702832a4aa1a51c45cf4d614",
+    "cowlink": "e7f4070af3a138d4976df54a56597d141dffe1c1c807ebcee4781ab1641dcd00",
+    "application": "5924931c5e81e975db89fc72eebc3b3445ac1f51912485b949ffe211a94bb536",
+    "recoveredApplication": "5924931c5e81e975db89fc72eebc3b3445ac1f51912485b949ffe211a94bb536",
+    "cowwrap": "5d510ef2cd0f445d6e249dc49d2e526f2087058d7baacc013ceaf3514744d354",
+    "relocatedApplication": "86f5092c24e7c182e0ec8dbda97d82573dc00a428e99f0623364dcfaf9e1448f"
+  },
+  "application": {
+    "runs": 2,
+    "stdoutSha256": "7e3dfe775553bcfdcbfbf053982680eb7562702f1a9cc7c69bcd8657a6ba3682",
+    "fileSha256": "db9d748ee30704c4af16e1cf5e275b86a729cb29e9f38458a8803bfa7dbff4ed"
+  },
+  "cowwrapObjectSha256": "3154f0a2eb1ece0e14e3fcff39538a23c1d1238707c5f7a75b6fc22dd26fae7b"
+}
