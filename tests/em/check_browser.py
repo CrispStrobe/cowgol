@@ -53,13 +53,22 @@ def package_identity(directory, name):
     return {"sourceCommit": source, "sourceDirty": dirty, "manifestSha256": hashlib.sha256(manifest).hexdigest()}
 
 
-def check_refusal(refusal, limit):
+def check_refusal(refusal, limit, counted=False):
+    diagnostic = f"em_int: instruction limit of {limit} exceeded"
+    if counted:
+        count, pc, size = (refusal.get(field) for field in ("instructionsExecuted", "nextPC", "textBytes"))
+        if (type(count) is not int or count != limit or type(pc) is not int or type(size) is not int
+                or not 0 <= pc < size):
+            raise ValueError(f"invalid counted stop at {limit}")
+        diagnostic += f" ({count} executed, next EM PC {pc})"
+    elif any(field in refusal for field in ("instructionsExecuted", "nextPC", "textBytes")):
+        raise ValueError("unexpected legacy diagnostic fields")
     if (refusal["limit"] != limit or refusal["code"] != "INSTRUCTION_LIMIT" or refusal["exitCode"] != 152
-            or refusal["stderr"] != f"em_int: instruction limit of {limit} exceeded\n"):
+            or refusal["stderr"] != diagnostic + "\n"):
         raise ValueError(f"expected a full EM instruction-limit refusal at {limit}")
 
 
-def check_receipt(receipt, model, realm, stdout):
+def check_receipt(receipt, model, realm, stdout, counted=False, require_optimizer=False):
     stdout_sha256 = hashlib.sha256(stdout.encode()).hexdigest()
     if (receipt["realm"] != realm or receipt["model"] != model or receipt["refusedStage"] != "cowfe-" + model
             or not re.fullmatch("[0-9a-f]{64}", receipt["emSha256"])
@@ -69,6 +78,14 @@ def check_receipt(receipt, model, realm, stdout):
     executions = receipt["executions"]
     if [run["optimize"] for run in executions] != [0, 1]:
         raise ValueError(f"{realm}/{model}: expected one -O0 and one -O1 execution")
+    if require_optimizer:
+        zero, one = executions
+        if (type(receipt.get("defaultOptimizerStages")) is not int or receipt["defaultOptimizerStages"] != 0
+                or type(zero.get("optimizerStages")) is not int or zero["optimizerStages"] != 0
+                or type(one.get("optimizerStages")) is not int or one["optimizerStages"] < 1
+                or receipt.get("defaultImageSha256") != zero["imageSha256"]
+                or zero["imageSha256"] == one["imageSha256"]):
+            raise ValueError(f"{realm}/{model}: incorrect optimizer-stage evidence")
     for run in executions:
         if (run["exitCode"] != 0 or run["stdoutSha256"] != stdout_sha256
                 or not re.fullmatch("[0-9a-f]{64}", run["imageSha256"])
@@ -81,8 +98,8 @@ def check_receipt(receipt, model, realm, stdout):
                 or recovery["stdoutSha256"] != stdout_sha256 or run["loopLimit"]["stdout"] != "started\n"
                 or not stdout.startswith(run["belowMinimum"]["stdout"])):
             raise ValueError(f"{realm}/{model}: wrong instruction budget, partial output or recovery")
-        check_refusal(run["loopLimit"], 10000)
-        check_refusal(run["belowMinimum"], limit - 1)
+        check_refusal(run["loopLimit"], 10000, counted)
+        check_refusal(run["belowMinimum"], limit - 1, counted)
 
 
 async def qualify(args, url):
@@ -90,6 +107,7 @@ async def qualify(args, url):
 
     fixture = {"source": (HERE / "edges.test.cow").read_text(), "stdout": (HERE / "edges.good").read_text(),
                "files": {"tests/_framework.coh": (HERE.parent / "_framework.coh").read_text()}}
+    fixture.update(counted=args.require_counted_stops, requireOptimizer=args.require_optimizer_stages)
     fixture["loopSource"] = (HERE / "instruction-limit.cow").read_text()
     async with async_playwright() as playwright:
         browser = await getattr(playwright, args.browser).launch(executable_path=args.executable)
@@ -105,7 +123,8 @@ async def qualify(args, url):
                     case = {"worker": name == "worker", "fixture": {**fixture, "model": model}}
                     receipt = await asyncio.wait_for(page.evaluate(
                         "async input => (await import('/browser-chain.mjs')).runInContext(input)", case), 120)
-                    check_receipt(receipt, model, name, fixture["stdout"])
+                    check_receipt(receipt, model, name, fixture["stdout"], args.require_counted_stops,
+                                  args.require_optimizer_stages)
                     del receipt["realm"]  # Validated above. Compare the portable fields below.
                     receipts.append(receipt)
                 runs[name] = receipts
@@ -123,6 +142,10 @@ def main():
     parser.add_argument("--ack-package", type=Path, required=True)
     parser.add_argument("--cowgol-revision", help="require a clean package built from this commit")
     parser.add_argument("--ack-revision", help="require a clean package built from this commit")
+    parser.add_argument("--require-optimizer-stages", action="store_true",
+                        help="require genuine omitted/explicit O0 and positive O1 stage traces")
+    parser.add_argument("--require-counted-stops", action="store_true",
+                        help="require instruction counts, in-range next PCs and exact guest diagnostics")
     parser.add_argument("--browser", choices=("chromium", "firefox", "webkit"), required=True)
     parser.add_argument("--executable", help="use an installed browser executable")
     parser.add_argument("--output", type=Path, required=True)

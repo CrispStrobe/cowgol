@@ -1,0 +1,72 @@
+{
+  "dateUtc": "2026-12-04",
+  "cleanCowgolProducer": "e4a7af9f13c61ca5c15f8c269361f6a3a89ec5e0",
+  "sdk": "3.1.64",
+  "sdkSource": "a1fe3902bf73a3802eae0357d273d0e37ea79898",
+  "packages": {
+    "wasm-tools": {
+      "contractMembers": 14,
+      "manifestSha256": "4b90873ea3b2596bbc391c57fb3d2e517a666162db8e5cac1447728b5562a858",
+      "retainedPayloadSha256": {
+        "cowfe.mjs": "804c60e78e28350963bce666b7e065db01089d3d99f5f58441745e71df01dc06",
+        "cowbe.mjs": "dde3e633dd518fd1d8632709c23e29ee76bcfacb344c211583cc608c3631d115",
+        "cowlink.mjs": "f82155cadd05c0f3cc4d21783b1cf138e20ce97bbafa18ab8918696480a32fc1",
+        "cowfe.wasm": "0cd52e03a486bbd88fa2801b9b39042cd53f36e7e318768c3cc03709d4b4c22a",
+        "cowbe.wasm": "512aa8e8f73dc66791942948424bb895da8b33fc6e95dd2ea29dba034dbc42aa",
+        "cowlink.wasm": "b0a06462083c98b8e36ac0a730648158efd9297a52935b911d7f99c6c7db8420"
+      }
+    },
+    "wasm32-wasi": {
+      "contractMembers": 9,
+      "manifestSha256": "89a070989eb3fb5ca9ec79623c2c4ad6a442b9f97cab4989e6e78b648538c9e1",
+      "retainedPayloadSha256": {
+        "program.wasm": "ed68613602eae554cf6ab15aa77402a04683e23c60e1c181ccdeae11180f46cb"
+      }
+    },
+    "wasm32-brickwright": {
+      "contractMembers": 9,
+      "manifestSha256": "174238a15155b821da2acbf7b61406c90289265b1a6e790e006e0b39d822a4a9",
+      "retainedPayloadSha256": {
+        "program.wasm": "995c56e3c1d17e3e540f2ee0fcbd6e2723e20a972c2e7d61a2f55e77d332a894"
+      }
+    }
+  },
+  "applications": {
+    "sourceCommits": [
+      "e4a7af9f13c61ca5c15f8c269361f6a3a89ec5e0",
+      "e4a7af9f13c61ca5c15f8c269361f6a3a89ec5e0"
+    ],
+    "programs": 2,
+    "portableRuns": 6,
+    "independentNodeWasiRuns": 2,
+    "results": [
+      {
+        "target": "wasm32-wasi",
+        "status": 0,
+        "stdout": "Cowgol embedded console\n-2147483648\n2147483647\n21\nno arguments\n",
+        "stderrBytes": 0,
+        "memorySize": 16777216,
+        "callbackEvents": 0
+      },
+      {
+        "target": "wasm32-brickwright",
+        "status": 0,
+        "stdout": "",
+        "stderrBytes": 0,
+        "memorySize": 16777216,
+        "callbackEvents": 32
+      }
+    ]
+  },
+  "compilerExamples": {
+    "hello": "Hello from WASM compiler!\n",
+    "array": "42\n"
+  },
+  "compilerFailureRecovery": true,
+  "sdkInputMappingsVerified": 40,
+  "jsTraceSha256": "e015456354a1abec64c402ebdd6ce5000be982e1c3e231b8f5f7ce9d4ef83897",
+  "unitTests": {
+    "wasmApplicationDriver": 10,
+    "driverOutputs": 9
+  }
+}

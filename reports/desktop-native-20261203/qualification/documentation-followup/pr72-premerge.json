@@ -1,0 +1,416 @@
+{
+  "observedAt": "2026-12-03 16:53:55 UTC",
+  "requiredSuccessful": 4,
+  "head": "852248485abb1dc00dccbdae85480c3ac66202aa",
+  "tree": "a4ad63ebfe6a88db30b0e5d0b24436f98be1569b",
+  "actualTestedPreview": "b581e8586c72f2eaa09bf9db35513aaa1c6e2bd7",
+  "base": "ed7ba7e5b5a5087ea5d204488daf9baaacfeedc2",
+  "runs": [
+    {
+      "run": 47150860164,
+      "workflow": "C/C++ CI",
+      "jobs": [
+        {
+          "id": 144411612515,
+          "name": "build-linux",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 47150860164,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run ./.github/actions/build-metadata",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "apt update",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "add-apt-repository",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "apt",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Build all native compilers and explicitly run reference regressions",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Verify owned Amiga CP/M image layout",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Preserve Amiga image qualification",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Verify bootstrap publication",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Verify owned 8080 assembler",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            },
+            {
+              "name": "Verify explicit owned native Z80 pilot",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            },
+            {
+              "name": "Verify legacy console input",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 28
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 29
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 47150860604,
+      "workflow": "Brickwright C bridge",
+      "jobs": [
+        {
+          "id": 144411604734,
+          "name": "eater6502-rom",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_id": 47150860604,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 144411604964,
+          "name": "avr-profiles",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_id": 47150860604,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 144411684732,
+          "name": "cgen-host",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 47150860604,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run ./.github/actions/build-metadata",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Compile and execute the Cowgol host bridge tests",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 47147836256,
+      "workflow": "Direct native tools and static musl outputs",
+      "jobs": [
+        {
+          "id": 144400687452,
+          "name": "linux-native",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 47147836256,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run ./.github/actions/build-metadata",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Install declared native tools and explicit lexer comparison",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Verify host compiler and original generator contracts",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Build with forbidden-tool witnesses and reference sources absent",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Qualify the normal application and artifact drivers",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Preserve source-bound build and execution receipts",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 17
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 18
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 19
+            }
+          ]
+        },
+        {
+          "id": 144400687965,
+          "name": "linux-native-arm64",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 47147836256,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run ./.github/actions/build-metadata",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Install declared native tools and explicit lexer comparison",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Verify host compiler and original generator contracts",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Build with forbidden-tool witnesses and reference sources absent",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Qualify the normal application and artifact drivers",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Preserve source-bound build and execution receipts",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 17
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 18
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 19
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewPreflight": {
+    "pr": {
+      "url": "https://github.com/CrispStrobe/cowgol/pull/72",
+      "number": 72,
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "draft": false,
+      "body": "## Purpose\n\nPreserve the completed source-bound qualification for implementation #71 and update PLAN.md and the native-host guide with actual Linux AArch64 execution evidence. This change contains documentation and reports only; it does not change the compiler, runtime, runner, build scripts or workflows.\n\n## Preserved evidence\n\n- Local native x86-64: all five integration methods, 63 commands including 12 expected failures, 46 fixtures, 48 production-image hashes, 20 static ELF inspections, and all four generated-C fixed points.\n- Hosted native Linux AArch64: all 127 unittest methods, the five native cohorts and all 3,730 source-hash bindings, plus the original hash-verified artifact ZIP.\n- Current hosted and local EM qualification: 63 focused methods, 7/147 EM44 static/live results and 9/243 EM22 results; original failure controls and exclusions remain explicit.\n- Linux/Intel macOS original-source reproducibility: both producers and the cross-host comparison pass. Original artifact ZIPs and complete logs bind 674 source inputs, 20 prepared inputs, two runtime objects and 26 identical extracted package files.\n- All 36 non-host-native production-image hashes agree between the local x86-64 and hosted AArch64 cohorts; this is a static byte comparison, not another target-execution claim.\n- Exact local/public producer mappings, old/new merge-preview tree equality, historical API snapshots and the pc86 binary specimens' supplier notice.\n\nAudit procedures and checksums accompany the original evidence. The two original-source audit procedures were replayed after making their repository path configurable; both regenerated identical audit JSON. Independent review found no implementation drift, broken checked links or unsupported receipt claims.\n\n## Integration order and validation\n\nImplementation #71 has merged into main at `ed7ba7e5` after all 42 required jobs passed. This follow-up now targets main and is ready for review while its own four selected jobs complete. Its original qualification preview `b581e858` and the independently calculated prospective tree against current main both have tree `a4ad63ebfe6a88db30b0e5d0b24436f98be1569b`. Retargeting preserves the exact documentation/evidence content.\n\nExisting workflow rules select four actual jobs for this documentation/report-only diff: build-linux, cgen-host, linux-native and linux-native-arm64. No labels, filters, test expectations or workflow conditions are changed.\n\nThe evidence records historical producers `5bddeee3`, `6ebaaa29` and tested preview `fd900577` explicitly. It does not relabel old executions as this documentation commit. Live implementation gate/merge status remains linked from #71. Desktop SDK extraction/relocation, releases, Apple Silicon, Windows native hosts and full-EM browser delivery remain separate work.\n",
+      "title": "Preserve native ARM64 and EM qualification evidence",
+      "base": "main",
+      "base_sha": "ed7ba7e5b5a5087ea5d204488daf9baaacfeedc2",
+      "head": "work/desktop-native-evidence-20261203",
+      "head_sha": "852248485abb1dc00dccbdae85480c3ac66202aa",
+      "head_repo_id": 1475321133,
+      "head_repo_full_name": "CrispStrobe/cowgol",
+      "merge_commit_sha": "b581e8586c72f2eaa09bf9db35513aaa1c6e2bd7",
+      "user": {
+        "login": "CrispStrobe",
+        "name": "CrispStrobe",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/154636388?v=4",
+        "id": 154636388
+      },
+      "requested_reviewers": null,
+      "requested_team_reviewers": null,
+      "diff": null,
+      "comments": null,
+      "created_at": "2026-12-03T16:12:30Z",
+      "updated_at": "2026-12-03T16:27:46Z",
+      "closed_at": null,
+      "merged_at": null,
+      "commits": 4,
+      "changed_files": 76,
+      "additions": 12026,
+      "deletions": 10,
+      "display_url": "https://github.com/CrispStrobe/cowgol/pull/72",
+      "display_title": "Preserve native ARM64 and EM qualification evidence"
+    },
+    "reviews": {
+      "reviews": []
+    },
+    "threads": {
+      "review_threads": []
+    },
+    "liveAndTree": {
+      "chunk_id": "bc78c1",
+      "wall_time_seconds": 0.000093947,
+      "exit_code": 0,
+      "original_token_count": 102,
+      "output": "ed7ba7e5b5a5087ea5d204488daf9baaacfeedc2\trefs/heads/main\ned7ba7e5b5a5087ea5d204488daf9baaacfeedc2\trefs/heads/master\n852248485abb1dc00dccbdae85480c3ac66202aa\trefs/heads/work/desktop-native-evidence-20261203\nb581e8586c72f2eaa09bf9db35513aaa1c6e2bd7\trefs/pull/72/merge\n{\"localObservedBase\": \"ed7ba7e5b5a5087ea5d204488daf9baaacfeedc2\", \"independentProspectiveTree\": \"a4ad63ebfe6a88db30b0e5d0b24436f98be1569b\"}\n"
+    },
+    "observedAt": "2026-12-03 16:53:02 UTC"
+  }
+}

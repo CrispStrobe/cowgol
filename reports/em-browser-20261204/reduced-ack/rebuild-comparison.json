@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "changedPaths": [],
+    "dirty": false,
+    "repository": "https://github.com/CrispStrobe/ack",
+    "revision": "0f28e67c3b9b44fa718d50a11f4ef2149806db7a",
+    "sourceFileCount": 9782,
+    "sourceTreeSha256": "c66c7edf1dfcc233f7fcf60d36dfcf6207a1d24c2cee92b24f2e2660e54312a6"
+  },
+  "emcc": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 4.0.23-git (7a5d93b50f6a3a35e85a0d2fc9e667b8498e6aed)",
+  "archives": [
+    {
+      "bytes": 1412103,
+      "sha256": "8c2f3d75b1b216cbaf331187beaad817c28ece8fe033d9f5defad1d001b8247f",
+      "manifestSha256": "c8e1b09101bc4f6bda1e5f0eded65a217609137dfb528b316e0e833b4109db2a"
+    },
+    {
+      "bytes": 1412106,
+      "sha256": "cb6f48753d0745c1a730095735ec9a8bcb82d9eaa5f2fc4bcbccd0ca9ca72bcc",
+      "manifestSha256": "ad85576e5479554722829c55d8fadffd0686ee2943e70c0fa76edbd6a0927723"
+    }
+  ],
+  "memberCount": 55,
+  "identicalMembers": [
+    "8080-NOTICE.txt",
+    "ACK-Copyright.txt",
+    "Emscripten-LICENSE.txt",
+    "Joypace-NOTICE.txt",
+    "ack-driver.mjs",
+    "ack-driver.wasm",
+    "ack.mjs",
+    "compiler-rt-LICENSE.txt",
+    "cpm-runtime.mjs",
+    "cpm-worker.mjs",
+    "cpm.mjs",
+    "cpmemu.mjs",
+    "cpmemu.wasm",
+    "em-runtime.mjs",
+    "em-worker.mjs",
+    "em.mjs",
+    "filesystem.json",
+    "libcxxabi-LICENSE.txt",
+    "libunwind-LICENSE.txt",
+    "musl-COPYRIGHT.txt",
+    "runtime.mjs",
+    "stage-as.mjs",
+    "stage-as.wasm",
+    "stage-aslod.mjs",
+    "stage-aslod.wasm",
+    "stage-bin-aelflod.mjs",
+    "stage-bin-aelflod.wasm",
+    "stage-em-int.mjs",
+    "stage-em-int.wasm",
+    "stage-encode.mjs",
+    "stage-encode.wasm",
+    "stage-led.mjs",
+    "stage-led.wasm",
+    "stage-lib-ack-em_ass.mjs",
+    "stage-lib-ack-em_ass.wasm",
+    "stage-lib-ack-linux386-as.mjs",
+    "stage-lib-ack-linux386-as.wasm",
+    "stage-lib-ack-linux386-ncg.mjs",
+    "stage-lib-ack-linux386-ncg.wasm",
+    "stage-lib-ack-msdos86-as.mjs",
+    "stage-lib-ack-msdos86-as.wasm",
+    "stage-lib-ack-msdos86-ncg.mjs",
+    "stage-lib-ack-msdos86-ncg.wasm",
+    "stage-lib-ack-pc86-as.mjs",
+    "stage-lib-ack-pc86-as.wasm",
+    "stage-lib-ack-pc86-ncg.mjs",
+    "stage-lib-ack-pc86-ncg.wasm",
+    "stage-ncg.mjs",
+    "stage-ncg.wasm",
+    "stage-opt.mjs",
+    "stage-opt.wasm",
+    "stage-top.mjs",
+    "stage-top.wasm",
+    "worker.mjs"
+  ],
+  "differentMembers": [
+    "manifest.json"
+  ],
+  "nativeFingerprintDifferences": {
+    "ackSha256": {
+      "first": "787076aa80a533c46f0ac7aab95ef5a1cb58e90f1fb074fd4e0e2efac00a99d5",
+      "second": "e45b40602350774290828e03ef07d9c064d79145232661d3ad3933d55046486c"
+    },
+    "emuSha256": {
+      "first": "6796baaaeedd47a701cb7d744cfdd8c37e0c8b269feb60d970fdfc0b3d482760",
+      "second": "2cb6ae05ad2367e35c19616046f18a18e3bf504c0275e72bddfa8070fb09cb36"
+    },
+    "toolchainSha256": {
+      "first": "56872a57153c35b31cff481e26b1fd227ff5df61ae56eec88a2dc53b52333c0f",
+      "second": "a0efbb736ab1fa8f31dccbf983d6716fba5c1d852dfdf0e7d6b727b365d318d4"
+    }
+  },
+  "filesystemInventoryNativeSha256Differences": [
+    {
+      "path": "/ack/share/ack/cpm/libc.a",
+      "first": "51851de4a4d1d68b02db053986921c8ee98a3aac3fddc525a234742f091e79de",
+      "second": "8bc7518bdc5148eee982f9944651a2d75c2d374b1c9c7ab139d2580e9d4ad619"
+    },
+    {
+      "path": "/ack/share/ack/cpm/libem.a",
+      "first": "3cf8f1386c5dbd91d271005b4b452253a035f7f88a2b877b62e0a6549fcde694",
+      "second": "06f4e00ba657f60a12bfb6dc3075eee0567c042c9daa58c37c094299bc15decb"
+    },
+    {
+      "path": "/ack/share/ack/cpm/libend.a",
+      "first": "35c5a47aa45ecd7d4b7c7933784ac669c765d0ece2aa70d7a0e1eee99c9f986c",
+      "second": "db90fbbc9859180aebc86acc7816e332d292ba07333a6ed63a86523acf752971"
+    },
+    {
+      "path": "/ack/share/ack/cpm/libsys.a",
+      "first": "f743cdfcb0d7385d9b87243216cc86d55e3c65c9f89043f67fbb23e17e0051ab",
+      "second": "a8c817dcde39114a290c8ed164e6a750f706eda75d69c7c8c26f69147b583078"
+    },
+    {
+      "path": "/ack/share/ack/em22/libc.a",
+      "first": "2431949e838a3ef0c5521e907143b57cf1998534c6eaea4c822996c66bd83377",
+      "second": "162dfb7dcf0f12e589faf6d4c354083c42d01da49ce083e50408cd064e87480b"
+    },
+    {
+      "path": "/ack/share/ack/em22/libend.a",
+      "first": "d2ba2b79adaa81504ffac38bcfafebd155a5289b58964c4ae2aa00627b8d7a70",
+      "second": "811096d252e46f67e662895d01d039caba953f16633f95bfbcfbfba8b428bdc2"
+    },
+    {
+      "path": "/ack/share/ack/em22/libsys.a",
+      "first": "3d80d413b6de6073c049b9aadcf0cd5ccb559feceb73802632206734d2c3987f",
+      "second": "98e1ff71b87b97a0fa578c15af34c705dc16af07f4586fe3450fd6249813db98"
+    },
+    {
+      "path": "/ack/share/ack/em44/libc.a",
+      "first": "431ce9c23c6094158bda71fcb2073a1ae05b1c0ef69a762c8a0b49d1964a3f35",
+      "second": "3244962c95985567d780a9b40b3e6fa8e882a31798f57b11a4716e4cc778d3b7"
+    },
+    {
+      "path": "/ack/share/ack/em44/libend.a",
+      "first": "e34e8050e0b9499a0ef0882ec206bd26253243702a86070741ccec255ccb6f02",
+      "second": "e2de6ed74254bc9d3e726fc22bb916187c92db32b3ca1ec9a79084e417aaac40"
+    },
+    {
+      "path": "/ack/share/ack/em44/libsys.a",
+      "first": "ffad200b5f070d2fb4a6cd2f8354e97315e2c8ff619ffc40c995da41f07c0e97",
+      "second": "20b56923c51e5ffbb979994d1f03966fdaee06f5ac75591e1f91191aa6cd741e"
+    },
+    {
+      "path": "/ack/share/ack/linux386/libc.a",
+      "first": "cc8451587ea0071ab66dc61fddc6e945da590ca5c00e536fb870f3f59531f845",
+      "second": "38ab9ef2f4deadbdfd092b9bc3eb3daa982e44f023bffd6cd44d492dcffc868d"
+    },
+    {
+      "path": "/ack/share/ack/linux386/libem.a",
+      "first": "d978725c732e683deff34d85680fa50ef41f5bda18b6743bc203ddffa7ccf72d",
+      "second": "3ef890d4da28436503fc8a52a0ec10decdd55571d2d32e498225ae259aebf39f"
+    },
+    {
+      "path": "/ack/share/ack/linux386/libend.a",
+      "first": "8f734bd0f63a122ec1af4fa8227e5161a89ba0682cfd92b873df551222263877",
+      "second": "60d18558908e57f904f6db1cf5058985ddd8d20c3d9e099c256f9e2a6e8dc8e4"
+    },
+    {
+      "path": "/ack/share/ack/linux386/libsys.a",
+      "first": "d3a921918502025431fa1ee1a84f84114db810d765bad6de51a11e210779e5ad",
+      "second": "94dd56f5ba40f64a61c2d85cc28d74871834c6a6f582c4e0363381df897b26b8"
+    },
+    {
+      "path": "/ack/share/ack/msdos86/libc.a",
+      "first": "e6950cd954b5aab6e94a7caa65f313a758f907ee3a7583e6eff21dcbb0fad0aa",
+      "second": "e8ffb1bf0028270035fe44d41a704235ef1e74c6bca3c239d064f63891bd98c8"
+    },
+    {
+      "path": "/ack/share/ack/msdos86/libem.a",
+      "first": "341761b33b36983a898eb29953eb2879b0022f7666d43cacda6105b0098e055b",
+      "second": "5d0a21c85670e0d3a47e65564c0261f86202e92fac193090ba32e0cb6c82ac3e"
+    },
+    {
+      "path": "/ack/share/ack/msdos86/libend.a",
+      "first": "06bd1748cc6c5ba31f38090e62e4de62054017d95c4d8cbf0f3d74baa9de4be8",
+      "second": "d548354a262c786a4c159eb31d6b3a4148f7896ce90840f62cc2cf825ee8d3cc"
+    },
+    {
+      "path": "/ack/share/ack/msdos86/libsys.a",
+      "first": "92bb31b0ae1e897976414f713dfe925bec2c84db225601dd01a075e50c9283a4",
+      "second": "bdfc45066ed17c832e0f73c055dd1538a32bbbc831515b383784ab0da996149d"
+    },
+    {
+      "path": "/ack/share/ack/pc86/libc.a",
+      "first": "2c7f75a38931a640fc9b7cbb4a043355ed5176703a87d2ad770bcaeb8140151e",
+      "second": "4f4cdb2bb01579704cff0bdce56f15f35c10622375c10c64f3a5c30e7cf67601"
+    },
+    {
+      "path": "/ack/share/ack/pc86/libem.a",
+      "first": "e908015c477a6932a637905e7e8fa2196e0ee063b4ac93e9d1620a3d64d46067",
+      "second": "b7e39ff47c9671f6f250fbf775c9d014a59ac678513070d30c6d7f48e6c3a14f"
+    },
+    {
+      "path": "/ack/share/ack/pc86/libend.a",
+      "first": "e8605003084aa3e5dc7d8f3ea6314f657d4b8a607f32a25699fe11a805f5b878",
+      "second": "9983356687427f69b288c884549ef89b414c90fe0816c5f744d996ba8ea81ee8"
+    },
+    {
+      "path": "/ack/share/ack/pc86/libsys.a",
+      "first": "cb7591881863cdea7f7e15e8759fd5779db751b0d7d5a81c4dcda7b1c1bfe900",
+      "second": "e3d9240def065995c4bc3b2afa070d2b0e14c150ec3acbbc2dcb70765a4dfc93"
+    }
+  ]
+}

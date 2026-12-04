@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "scope": "Original successful hosted Linux AArch64 SDK artifact for historical candidate 2aee6396",
+  "candidateHead": "2aee6396f4ab462b080ed3ae7838b05692cbe29e",
+  "actualCheckout": "ff17e00444117dd8e4c00a148f4146b7baf04932",
+  "sourceTree": "55e8c8634b8b4a58027b042ca694337be8a0b80e",
+  "countsAsCurrentCandidateGate": false,
+  "githubArtifactId": 15763572638,
+  "githubWorkflowRunId": 47180565553,
+  "githubJobId": 144518350310,
+  "files": [
+    {
+      "path": "README.md",
+      "size": 5810,
+      "sha256": "cfda6c7e9d8f763daee5c56de0a24df24ef05d0d65441f0c7fd9da68579c8f08"
+    },
+    {
+      "path": "artifact-api-metadata.json",
+      "size": 1216,
+      "sha256": "a176dd8df17fd147448571a95748a2dc534d3874bbe9bfbb122497f941505331"
+    },
+    {
+      "path": "artifact-download-audit.json",
+      "size": 1231,
+      "sha256": "b32aa05db4b340a08ab442948c7840da74109910e8eb3711082d668ed266bb73"
+    },
+    {
+      "path": "audit-hosted-aarch64.py",
+      "size": 17895,
+      "sha256": "5ebc3f28f067e8b18d0c07bb0246a2ca0ca60bb2812d81708325d8d141721431"
+    },
+    {
+      "path": "full-job-144518350310.log",
+      "size": 40775,
+      "sha256": "f04964936ba2071110e05abd09766b7c139af6593f1e6db8ca2993badf73e95e"
+    },
+    {
+      "path": "independent-audit.json",
+      "size": 6218,
+      "sha256": "712c5d61d0f6a72bce1907b439b06d49c2825ccb0bcb670f32cb7022338c11dc"
+    },
+    {
+      "path": "job-api-snapshot.json",
+      "size": 2110,
+      "sha256": "dcf82b215cd3b993fcb2e6f37555368c4df0f187c175a89a126f88dc1daf214e"
+    },
+    {
+      "path": "original-artifact-15763572638.zip",
+      "size": 1667291,
+      "sha256": "3e9c6a303446b6ac77813c3cceec2b19fd68ba9717a2c4d68d19123476575525"
+    },
+    {
+      "path": "sdk-receipt.json",
+      "size": 380348,
+      "sha256": "88b1e0285379f50dabb55c4f803b22d4be3ff8d280853113e479aa3a0ef913b0"
+    }
+  ]
+}

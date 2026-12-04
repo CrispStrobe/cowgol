@@ -13,11 +13,23 @@ outputs and explicit Cowgol/C wrappers from PRs
 [#61](https://github.com/CrispStrobe/cowgol/pull/61) and
 [#62](https://github.com/CrispStrobe/cowgol/pull/62). The [EM22 guide](ack-em22-backend.md)
 describes the interpreter/8080 CP/M route from #66 and file-error repair #69,
-now integrated at `22204bb6` on both `main` and default `master`. The current
-continuation combines Cgen close repair #68, pc86 proposal #70 and their saved
-evidence, repairs pc86 observation/image-boundary defects, and adds a native
-Linux ARM64 gate. Its combined source needs its own hosted acceptance; #68's
-completed 41-job gate remains evidence for its original `19f1bbff` tree.
+integrated through `22204bb6`. Cgen close repair #68, pc86 proposal #70,
+pc86 observation/image-boundary repairs and the native Linux ARM64 gate are
+subsequently integrated through #71 at `ed7ba7e5`, after all 42 applicable
+jobs passed. Evidence #72 integrated at `009f1426` after its four-job gate.
+[#73](https://github.com/CrispStrobe/cowgol/pull/73) then qualified 8086 MS-DOS
+`.COM` output with real DOS file and exit-status checks.
+[#75](https://github.com/CrispStrobe/cowgol/pull/75) added integer operator
+coverage and corrected signed 16-bit minimum division and remainder by one on
+the 8086. At integrated commit `8879575e`, EM44 passed 7 static checks and
+150 live executions, and EM22 passed 9 static checks and 348 live executions.
+[Main qualification log](https://github.com/CrispStrobe/cowgol/actions/runs/47224117191/job/144673747375)
+
+Historical #68's 41-job gate remains evidence for its original `19f1bbff`
+tree. The next
+[desktop SDK increment](desktop-sdk.md) packages rebuilt native stages and
+adds extracted/relocated consumers and explicit Apple host cohorts. Its new
+source/package results require their own gates.
 Complete browser delivery, released desktop packages, wider models and
 native64 adoption remain open.
 
@@ -109,16 +121,16 @@ reviewer and records the applicable supplier and consumer revisions.
 - [x] Integrate #65's qualified file-runtime tree and align default `master`
       with `main` at `628df0a6`. Preserve the original producer, artifacts and
       completed 20-job gate; these results do not qualify later code changes.
-- [ ] Preserve the EM44 baseline of 46 normal programs, edge cases and the
-      Cowgol/C fixture: 48 programs and 144 executions across the full EM
-      interpreter, Linux i386 and optimized Linux i386. Keep expected bytes
+- [x] Preserve the historical 48-program EM44 baseline of 144 executions
+      across the full interpreter, Linux i386 and optimized Linux i386.
+      The expanded suite passed 150 executions at `8879575e`. Keep expected bytes
       and successful completion independent of the emitter under test.
 - [x] Integrate EM22 #66 and port incomplete-write and close/flush-error
       handling through #69 at `22204bb6`, preserving #65's EM44 runtime and
       model-specific interpreter failure controls. Keep protected inputs,
-      staged output and EM22/CP-M image checks. The new combined #68/#70 tree
-      must rerun both models, foreign-call wrappers and file-runtime gates.
-- [ ] Preserve EM22's bounded heap, case-slot frame sizing and actual CP/M
+      staged output and EM22/CP-M image checks. The combined qualification
+      through #71 reran both models and their foreign-call and file-runtime checks.
+- [x] Preserve EM22's bounded heap, case-slot frame sizing and actual CP/M
       stack/address-space checks. Declare 8.3 filenames, record-rounded file
       lengths and console newline rules as target behavior. Record the
       ineffective interpreter/CP-M 16-bit division-guard mutation and #70's
@@ -127,12 +139,12 @@ reviewer and records the applicable supplier and consumer revisions.
       sector pointer. Do not equate full EM22 execution with compact EMVM
       acceptance.
 
-Completion requires the reconciled source, actual current gates, original
-negative controls, remaining limits and documentation to agree. A local
-report from the earlier 47-program baseline does not close interoperability
-or publication/runtime regressions added later. The new #66 harness configures
-48 programs/144 executions per model; configured coverage is not a passing
-receipt for its current source.
+The initial #66 harness configured 48 programs and 144 executions per model.
+The current EM22 cohort runs the full interpreter, 8080 CP/M, 8086 pc86 and
+8086 MS-DOS, with optimized and unoptimized native builds. The pc86 boot
+environment provides console output. The MS-DOS harness also checks file
+behavior and captures the program's termination status. See the
+[EM22 destination contracts](ack-em22-backend.md).
 
 ### Deliver desktop tools and applications through Cgen
 
@@ -146,7 +158,7 @@ The [host matrix](native-host-build.md#desktop-host-and-application-matrix)
 is the local contract, with compiler host, native output, interpreter and
 Wasm use recorded independently.
 
-- [ ] Resolve the [recorded Cgen buffered-close defect](https://github.com/CrispStrobe/cowgol/blob/169fe5328659a5f627c7f3fd1dda4ef1322a3adf/reports/cgen-file-runtime-20261203/README.md)
+- [x] Resolve the [recorded Cgen buffered-close defect](https://github.com/CrispStrobe/cowgol/blob/169fe5328659a5f627c7f3fd1dda4ef1322a3adf/reports/cgen-file-runtime-20261203/README.md)
       in `rt/cgen/file.coh`: propagate failed writes while still closing the
       descriptor and preserving real close errors. Regenerate all four checked-in
       bootstraps, verify the maintained fixed point, and retain independent
@@ -157,16 +169,17 @@ Wasm use recorded independently.
       Implementation `c0f6bffd` now repairs the owning Cgen runtime and all four
       generated bootstraps. The [continuation record](../reports/cgen-close-repair-20261203/README.md)
       binds passing local service/real-file/stage controls and the original
-      eight failing assertions to their sources. Complete the candidate's
-      hosted native, original-source and portable-consumer gates before
-      integration. #68 now has all 41 original hosted jobs passed; preserve
-      its completed audit and qualify the current combined source separately.
+      eight failing assertions to their sources. #68 passed all 41 original
+      hosted jobs; the combined source subsequently passed #71's 42-job gate
+      and integrated at `ed7ba7e5`. Preserve both original producer identities.
       The remaining desktop delivery items are unchanged.
 - [ ] Keep Linux x86-64 passing; add actual Linux AArch64 and macOS ARM64
       build/run/package cohorts, retaining the existing Intel macOS cohort.
       The current continuation adds `linux-native-arm64` with strict actual
       host/provider checks and architecture-specific receipts. Its real ARM64
-      execution remains a gate, and SDK extraction/relocation is still separate.
+      execution passed on the actual native runner; SDK extraction/relocation
+      is separately implemented in the desktop SDK workflow and needs its
+      own receipt. Apple Silicon has a dedicated native Apple Clang cohort.
       On macOS qualify the selected native C compiler/SDK, runtime and Mach-O
       output; a passing Intel job does not qualify Apple Silicon.
 - [ ] Add Windows x64 as an explicit native host/provider route. Check the
@@ -188,6 +201,12 @@ Cgen desktop delivery is independent of W64-3's new ACK native backends.
 Cowgol can use a qualified 64-bit host C compiler to build a desktop
 application while its EM route retains a narrower model. Wider EM arithmetic,
 pointers and addressability remain W64-4 work with their own acceptance.
+
+The [offline release assembler](desktop-sdk.md#assemble-versioned-downloads-from-a-completed-native-run)
+implements the staging step for the four Linux/macOS SDKs. It collects the
+qualified archives from one producer checkout and carries their identities and
+checksums into the versioned set. Publishing the accepted set and downloading
+it from a durable release URL remain separate acceptance steps.
 
 ### Package the full EM runner and reference
 
@@ -468,11 +487,12 @@ working quick starts and credits rather than becoming a sequence of PR logs.
 
 ## ACK EM implementation
 
-The initial native EM44 subset of EM01/EM02 and the EM06 Linux i386 and
-mixed-language pilot are implemented. The broader task contracts below remain
-open, including separately qualified EM22, browser delivery and additional
-native outputs. ACK owns its format/profile/runtime contract; Cowgol owns its
-language lowering and runtime adaptation.
+The native EM44 and EM22 compiler stages are implemented and qualified for
+the destinations listed above. EM06 includes Linux i386 output and mixed
+Cowgol/C calls. Portable Cowgol EM stages, end-to-end browser delivery,
+compact EMVM compatibility and further native destinations remain open. ACK
+owns its format, profiles and runtime contract; Cowgol owns its language
+lowering and runtime adaptation.
 
 ### EM01
 
@@ -500,11 +520,15 @@ Use the current pipeline:
 The native EM44 pilot implements the EM instruction-rule emitter and link
 output with matching frontend layout/runtime/toolchain registration in
 `src/cowbe/archem.cow.ng`, `src/cowlink/archem.coh` and `rt/em/`.
-Further profiles and portable packages need their own implementations and
-qualification; the existing files do not establish that wider scope.
+EM22 has its own 16-bit word and pointer layout, instruction rules, link
+adapter and runtime under `src/cowfe/archem22.coh`, `src/cowbe/archem22.cow.ng`,
+`src/cowlink/archem22.coh` and `rt/em22/`. Both models support 8/16/32-bit
+integers. The native EM stages and their destination-specific execution
+contracts are documented in the [EM22](ack-em22-backend.md) and
+[EM44](ack-em-backend.md) guides.
 
-Start with an explicit EM44 32-bit pointer/layout profile and 8/16/32-bit
-integer language surface. Reuse typed midcodes, separate compilation,
+Preserve the EM44 32-bit pointer layout and the EM22 16-bit pointer layout.
+Reuse typed midcodes, separate compilation,
 reachability/external resolution and workspace placement. Stacked virtual
 registers can map to EM evaluation stacks; verify operand order, stack shape
 at branches and narrow-width normalization. Keep Cowgol's internal
@@ -530,8 +554,9 @@ console/status/state. Cover loops/branches, arrays/records, casts, signed and
 unsigned arithmetic, direct/nested/interface calls, multiple outputs,
 static initializers, multiple units and workspace overflow. Compare existing
 Cowgol outputs semantically, not necessarily byte-for-byte. Preserve all
-current backends and bootstrap regressions. Add a separately qualified
-EM22 profile before claiming compact browser EMVM compatibility.
+current backends and bootstrap regressions. The native EM22 checks use ACK's
+full interpreter. Compact browser EMVM compatibility requires independent
+execution with that runtime and its supported instruction set.
 
 ### EM03
 
@@ -574,6 +599,43 @@ release remain open. Additional models and source-language entry points
 require their own supplier support and qualification.
 Full interpreter and compact EMVM have different instruction/runtime scopes;
 declare which is used. A returned EM file is not an application WASM module.
+
+**Cowgol consumption of the reduced ACK package, 4 December.** Exercise the
+pure-EM path from [Cowgol #82](https://github.com/CrispStrobe/cowgol/pull/82)
+with the producer-selected archive from [ACK #167](https://github.com/CrispStrobe/ack/pull/167).
+Pin the test to both ZIP hashes and source identities. Record Cowgol-generated
+programs and their outcomes across EM22, EM44, CP/M, pc86, MS-DOS and Linux
+i386, including guest execution and failure/recovery where applicable. Keep
+the released general package as the default until a source-addressed reduced
+archive is published and its distribution hash is verified. The mixed-C
+consumer remains a separate qualification and uses a general ACK package.
+
+The [reduced-package consumer receipts](../reports/em-browser-20261204/reduced-ack/README.md)
+record 586 successful destination executions, 98 native Cowgol EM comparisons,
+and both browser contexts in Chromium, Firefox and WebKit. The two source-matched
+supplier builds have distinct archive digests. Record the original release
+ZIP digest for adoption.
+
+The current browser probe and receipt checker require `INSTRUCTION_LIMIT`,
+exit status 152 and the exact guest stderr
+`em_int: instruction limit of N exceeded\n`.
+[ACK #166](https://github.com/CrispStrobe/ack/pull/166) proposes
+`em_int: instruction limit of N exceeded (N executed, next EM PC P)\n`
+and returns `instructionsExecuted` and `nextPC` on the error. Keep the
+existing strict legacy check for the current pin. When a release implements
+the new contract, check the structured count equals the requested budget,
+the byte offset is a nonnegative safe integer, and both numbers match the
+diagnostic. Require the original guest output and status, the failure at
+the minimum passing budget minus one, and the fresh successful run at that
+budget in both pages and module workers. An older interpreter callback can
+supply no structured values. Do not synthesize its count or next PC.
+
+[ACK #165](https://github.com/CrispStrobe/ack/pull/165) separately qualifies
+actual optimizer dispatch. On a supplier release containing it, verify the
+optional EM optimizer runs only at level one on linked EM22/EM44 images and
+compare default, explicit zero and level one against independent native
+oracles. Record the exact source revision, original release ZIP and manifest
+hashes that passed both sets of controls before updating the production pin.
 
 Keep X02's complete browser DOS pipeline and C02's complete source-to-
 application-WASM pipeline as explicit deliverables. An EM route can satisfy
@@ -697,8 +759,8 @@ package through SC07.
 2. Develop ACK W64-1 and the Cowgol EM02 32-bit pilot independently, with
    explicit dependencies. CrispBASIC's EM03/EM04 own separate compiler work.
    SC02/SC04/SC05 can transfer existing mechanisms without waiting for EM.
-3. Qualify Cowgol native full-EM and one ACK native output, then EM22 and
-   actual browser ingress/consumer integration. Continue X02 and C02 to
+3. Preserve the qualified native EM44 and EM22 destinations and complete
+   browser ingress and consumer execution. Continue X02 and C02 to
    complete image/application production; do not close them with EM text.
 4. Adopt W64-1 helpers in Cowgol, then ratified W64-2 profiles and W64-3
    native64 routes. Preserve old profiles; qualify each runtime/OS separately.
@@ -712,3 +774,53 @@ exclusions, artifact/source reconstruction and the next dependency. Save
 small implementation checkpoints remotely and separate evidence-only updates
 from producing sources. Apply the existing qualification policy rather than
 duplicating old task implementations or changing earlier receipts.
+
+
+## Commercial distribution work
+
+### Implementation and evidence from 4 December 2026
+
+[PR #99](https://github.com/CrispStrobe/cowgol/pull/99) is the integration and hosted qualification for these review lanes. Original topic links identify the producing source and its evidence. Use the checks on the accepted batch revision to decide release and default promotion.
+
+| Work | Result and next acceptance point |
+| --- | --- |
+| Native and browser releases | [Cowgol #82](https://github.com/CrispStrobe/cowgol/pull/82) merged at [5ce58e2f](https://github.com/CrispStrobe/cowgol/commit/5ce58e2fdeb5c579fc8ee22c49e64ffa4df7f361) after six selected hosted checks passed. Both master and main accepted that commit. The maintainers folded [desktop SDK #76](https://github.com/CrispStrobe/cowgol/pull/76) and [release publisher #90](https://github.com/CrispStrobe/cowgol/pull/90) into [the combined qualification in #99](https://github.com/CrispStrobe/cowgol/pull/99). Use the final batch source and its original four host uploads for release. Four original Linux and macOS SDK producer archives have been downloaded, hash-checked and assembled in a release rehearsal. The [16-tool binary inspection](../reports/desktop-sdk-linkage-20261204/README.md) found static Linux stages and only libSystem via dyld on macOS. [#90](https://github.com/CrispStrobe/cowgol/pull/90) checks the accepted source and downloads both draft and public release assets. A versioned release needs the final producer's original assets and a release marker on master. |
+| General Wasm SDK notices | [#86](https://github.com/CrispStrobe/cowgol/pull/86) records 40 distinct linker input identities across five modules. Both [clean producer ZIPs](../reports/general-wasm-20261204/README.md) were fetched back from their immutable GitHub commit, verified and executed after relocation. Each selected module carries its own member list. The [generated-loader trace](../reports/general-wasm-20261204/README.md#source-selection-in-the-shipped-javascript) identifies 57 selected symbols and 27 SDK sources per loader. Release-channel promotion remains open. |
+| Reduced ACK and browser consumer | [ACK #167](https://github.com/CrispStrobe/ack/pull/167) and [Cowgol #88](https://github.com/CrispStrobe/cowgol/pull/88) exercise 586 destination executions, 98 native EM comparisons and both models in Chromium, Firefox and WebKit. The reduced package omits unrelated frontends and retains the upstream Joypace notice. [Consumer receipts](https://github.com/CrispStrobe/cowgol/blob/7644d1acf0050e340e3d027a92bfbfbfe5e5b7e9/reports/em-browser-20261204/reduced-ack/README.md). Pin the original published asset and record its digest for Brickwright. [Two clean builds](https://github.com/CrispStrobe/cowgol/blob/31c3a9f2b02dd0c7883e66f63bae475c9b553157/reports/em-browser-20261204/reduced-ack/rebuild-comparison.json) produced identical bytes for all 54 payload files. The outer ZIPs differed in manifest fingerprints for 22 native libraries and three build tools. The full package's ALGOL 68S licensing remains open. |
+| Mixed Cowgol/C modules | [#89](https://github.com/CrispStrobe/cowgol/pull/89) consumes the general ACK release containing [ACK #160](https://github.com/CrispStrobe/ack/pull/160). Both callbacks ran at two requested settings on six destinations, with byte-identical native and Wasm-produced EM on both models. [Twelve recorded executions](https://github.com/CrispStrobe/cowgol/blob/6e273528c491e3987b2e8434a19fa3a5e5f213b3/reports/em-mixed-wasm-20261204/qualification.json). Both options yielded the same image on each target. The reduced external-EM supplier has a separate purpose. Keep the mixed-language release and its C frontend under separate review. |
+| Optimizer and interpreter budgets | [#95](https://github.com/CrispStrobe/cowgol/pull/95) tested the combined [ACK #165](https://github.com/CrispStrobe/ack/pull/165) and [#166](https://github.com/CrispStrobe/ack/pull/166) review build in a page and worker in three browsers. The first passing unoptimized/optimized budgets on the arithmetic fixture were 7,613/6,669 for EM44 and 7,618/6,661 for EM22. Native ACK reproduced all four executable images. [Counted-stop and native results](https://github.com/CrispStrobe/cowgol/blob/e5e0d69ad0c27b6ed1b2f93d5ed3a7624641fbd6/reports/em-counted-budget-20261204/README.md). The [December 4 general ACK release](https://github.com/CrispStrobe/cowgol/tree/76a75d54112ef9ddaab2c0fcb66fd301810167a6/reports/em-browser-20261204/ack-1f76d460-options) still invoked the optimizer twice for omitted and explicit zero on its mixed fixture. [ACK #168](https://github.com/CrispStrobe/ack/pull/168) is the supplier integration for real level zero and the reduced package. Recheck the qualifying versioned download before promotion. |
+| STM32F103C8 | [#85](https://github.com/CrispStrobe/cowgol/pull/85) builds a 1,168-byte flash image from two owned objects with no linked archive. Real Thumb instructions exercised startup, USART1, GPIO and SysTick in a register model. Physical Blue Pill qualification remains open, as do the six other SDK boards. |
+| AVR catalog firmware | [#91](https://github.com/CrispStrobe/cowgol/pull/91) identifies the linked objects, source headers and notices for Uno, Nano, Mega and ATmega168P. All four ELF/HEX pairs matched the previous producer and ran twice on the pinned emulator. [#93](https://github.com/CrispStrobe/cowgol/pull/93) removed precisely `fputc.o` and `iob.o` from the catalog images. It saved 170–196 flash bytes and 20 static RAM bytes per board. All 55 bridge tests passed on each console route. [Per-board results](https://github.com/CrispStrobe/cowgol/blob/7c930b77d14c96493bd38beabccafc5209a21826/doc/avr-direct-usart.md). The [owned allocator trial in #96](https://github.com/CrispStrobe/cowgol/pull/96) increased flash by 172 bytes, cut live one-byte allocations from 128 to 32 and broke cross-language free. Retain the shared avr-libc allocator pending an AVR-specific replacement with equivalent behavior. |
+| RV32IMAC and RP2040 | [#92](https://github.com/CrispStrobe/cowgol/pull/92) supplies opt-in Clang/LLD/compiler-rt routes with original notices and selected source/member hashes. Local LLVM suites passed 14 RV32 and 19 RP2040 checks. The GNU references passed their 13 and 19 applicable checks. The ordinary RV32 console selects no support member. A real 64-bit division fixture selects five. Physical RP2040 and catalog-default promotion remain separate acceptance decisions. |
+| Eater and BBC Tube | [#94](https://github.com/CrispStrobe/cowgol/pull/94) adds the ca65/ld65 provider. All 20 successful 32 KiB ROMs and every exported address matched the reference. The board model completed 22 reset runs. A clean embedded-console build succeeded without 64tass. [Qualification record](https://github.com/CrispStrobe/cowgol/blob/684291578a9e08d41ce033eaab261ed709fc7d97/reports/eater-ca65-20261204/qualification.json). [BBC #98](https://github.com/CrispStrobe/cowgol/pull/98) independently tested 27 flat binaries and 1,990 symbol addresses on three CPU backends. Its [native evidence](https://github.com/CrispStrobe/cowgol/blob/e2af6a25ebc7997d580e4b930b50d1e7236ba852/reports/bbc-ca65-20261204/qualification.json) includes 15 Tube MOS executions. With `COWGOL_BBC_PROVIDER=ca65`, Make and the direct driver each built the 18 catalog examples in a clean tree without 64tass, then each executed 46 regression programs on each of three variants. [Both normal native entry points](../reports/bbc-ca65-20261204/native-selector.json) and the [combined-source replay](../reports/bbc-ca65-20261204/batch-native-selector.json). The [self-host disk qualification](wasm-portability-roadmap.md#bbc-tube-self-host-disk) matches the historical SSD and runs all three extracted compiler stages. |
+| STC89C52RC / 8051 | ACK's board assembler, linker, Intel HEX writer and executor are operational. With a 32-byte heap substituted in scratch EM22 output, a 757-byte hello image ran on the exact board model. Five larger fixtures exceeded the RAM ceiling. Next implement a target-owned EM22 memory profile, UART/GPIO/delay and completion ABI. The current SDCC C runtime also needs wider integers and pointers than ACK supplies here. [Source identities, commands and capacity measurements](../reports/stc89-ack-20261204/stc89-ack-em22-feasibility.md). |
+| Reference notices | [#87](https://github.com/CrispStrobe/cowgol/pull/87) restores the supplier's complete GPLv3 text for RC2014 and traces the two imported files. The original importer omitted the exact checkout and did not establish permission for a later GPL version. |
+
+### Releases and browser packages
+
+- [ ] **Cowgol integration and releases (SC04/SC07/SC08).** EM [#82](https://github.com/CrispStrobe/cowgol/pull/82) is integrated. Desktop [#76](https://github.com/CrispStrobe/cowgol/pull/76) includes the master-only push policy in both new SDK workflows. The original standalone producer stopped when #76 was folded into [#99](https://github.com/CrispStrobe/cowgol/pull/99). Verify the four host producers and release assembly on the final batch head. Verify the source tree and selected hosted jobs, then fast-forward the main mirror. Publish qualified four-host SDKs and browser packages under versioned identities. From clean downloads verify the release manifest and digests, then compile and execute a sample after relocation.
+- [ ] **Cowgol Cgen and application notices (SC05).** Cover the general three-stage browser compiler and the standalone WASI and Brickwright application bundles. Identify the actual per-output linked SDK archive members, bind them to their archives and notice sources, retain the original notice bytes and verify the finished download against the trusted package contract. Test omitted, altered and unexpected files. Keep the plain single-module compile interface usable.
+  - [x] Ship the original three pinned SDK notices, the allocator attribution and a link inventory in all three catalog packages. Rebuilt and executed the five modules with SDK 3.1.64. Checked all 40 input identities against SDK library recipes and source bytes.
+  - [x] Add exact profile membership, notice and digest checks for both Actions ZIP layouts. Cover changed and omitted contents and successful recovery in local regression tests.
+  - [ ] Record the original Actions download receipts from the accepted source and include them in the versioned release. Carry the SHA-bound generated JavaScript source selections into the accepted release and complete the separate CP/M, EM and ACK distribution reviews.
+- [ ] **ACK supplier and Cowgol consumer (SC05/EM05).** Build an external-EM distribution containing the selected stages, target libraries, full interpreter and required runners. Exclude unrelated language frontends and embedded filesystem assets, including ALGOL 68S. Record its separate copyright grant as unresolved in the full distribution. Carry the original Joypace notice wherever the termcap member ships. Verify both the outer archive and decoded virtual filesystem. Qualify the six Cowgol destinations against the exact released package. The local six-target and two-model qualifications are indexed above. Track versioned mixed C/EM ingress from [ACK #160](https://github.com/CrispStrobe/ack/pull/160) and actual optimizer selection from [ACK #165](https://github.com/CrispStrobe/ack/pull/165). Confirm optimizer invocation with a stage-sensitive control, execute bidirectional mixed-language fixtures on EM22 and EM44, and remeasure instruction budgets for the resulting images. Coordinate the pin and offline use with [Brickwright #2216](https://github.com/CrispStrobe/brickwright/pull/2216).
+  - [x] Exercise the reduced supplier on all six destinations and compare the compiler's readable EM on 98 native cases. Preserve original package and tool identities in #88.
+  - [x] Exercise bidirectional C callbacks on six destinations using the general supplier in #89. Distinguish its two optimization requests from actual optimizer-stage selection.
+  - [x] Verify omitted and explicit zero, level one, counted refusals and native image parity against the combined review supplier in #95.
+  - [ ] Rebuild and publish the accepted supplier, download its release bytes, verify its digest and rerun the applicable consumers. Adopt the reduced supplier in Cowgol and Brickwright once its actual release has passed.
+
+### Firmware and retro providers
+
+| Owner and target | Implementation and evidence needed for promotion |
+| --- | --- |
+| Cowgol STM32F103, then the other six Arduino-based board profiles | Add an explicit direct Blue Pill runtime covering startup, USART1 PA9/PA10, GPIO, delay, millis and completion. Record the startup and linked objects, verify the reset vector and flash/RAM limits, and exercise the advertised I/O. Record physical-board results separately. Preserve the Arduino profile for compatibility. Evaluate micro:bit v2, PyBadge and the four ESP profiles individually with their actual console, watchdog, USB and vendor components. |
+| Cowgol RV32 and RP2040 | Add explicit freestanding Clang/LLD/llvm-objcopy routes. Audit every arithmetic/ABI helper that replaces libgcc, compare execution and validate boot, memory layout, GPIO and UART. Preserve RP2040's existing SRAM scope. |
+| Cowgol Eater and BBC Tube | Evaluate ca65/ld65 using the existing stc-compiler Eater route and its zlib license. Port emitted syntax and long branches, qualify zero page, ROM vectors, labels and both machine outputs. Eater has reached byte and label parity in #94. BBC Tube has three compiler backends, a flat writable binary at $0400 and a separate DFS disk packaging step. The application selector has passed both native entry points. The self-host disk matches the reference with both native drivers. Physical autoboot and the guest assembler used by `!BOOT` remain open. Keep 64tass for reference. |
+| Cowgol STC89 with ACK i51 | Compare the existing SDCC large-model ABI and three-byte pointers, arithmetic, xdata usage and image capacity against ACK and the actual emulator. Keep the SDCC route until equivalent supported programs execute. |
+| Cowgol legacy and reference maintenance | Keep GNU m68k/PPC/MiNT and Amiga providers explicit. The verified RC2014 notice and provenance are in [#87](https://github.com/CrispStrobe/cowgol/pull/87). Integrate the correction, retaining the unresolved original checkout. Keep optional emulators and assembler oracles separate. |
+
+### Independent delivery milestones
+
+- [ ] **ACK and Cowgol debugger (SC06, using the SC02 runner).** Demonstrate pause, frame/location inspection, step and resume on an EM44 source fixture. Bind source maps to the image and live routine. Cover EM22 before integrating the contract with the Brickwright Code tab. Instruction-limit termination has separate evidence.
+- [ ] **Cowgol Windows hosts (SC04).** Produce Windows x64 PE tools first and qualify native ARM64 separately. Port the positional reads and writes in `rt/cgen/file.coh` and its generated bootstraps. Preserve partial reads, short-write errors and the existing open modes. Test Unicode paths and arguments, binary I/O, process cleanup, relocation and native sample execution.
+- [ ] **Cowgol final application Wasm (C02).** Compile an unchanged sample entirely offline in the browser to a standalone application module, then execute it through its documented import contract. Keep the browser DOS and embedded final-stage work under their existing target tasks.

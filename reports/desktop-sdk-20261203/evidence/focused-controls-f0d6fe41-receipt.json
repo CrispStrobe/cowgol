@@ -1,0 +1,25 @@
+{
+  "sourceCommit": "f0d6fe41343336e9ff7bbb88af9fbf660b9ff5a6",
+  "sourceTree": "af8b94c346d2ae3291ecf653167587430f0746d0",
+  "sourceDirty": false,
+  "suites": [
+    {
+      "suite": "test_desktop_sdk_package.py",
+      "returncode": 0,
+      "methods": 12
+    },
+    {
+      "suite": "test_desktop_sdk_driver.py",
+      "returncode": 0,
+      "methods": 22
+    },
+    {
+      "suite": "test_apple_cgen_host.py",
+      "returncode": 0,
+      "methods": 5
+    }
+  ],
+  "totalMethods": 39,
+  "sourceUnchanged": true,
+  "passed": true
+}

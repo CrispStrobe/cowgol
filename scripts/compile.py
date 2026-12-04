@@ -178,10 +178,12 @@ def standalone_c(text, args):
     header = (ROOT / "rt/cgen/cowgol.h").read_text()
     if args.with_brickwright:
         header += "\n" + (ROOT / "rt/cgen/brickwright.h").read_text()
+    if args.profile in AVR_PROFILES:
+        if args.avr_console == "usart0":
+            definitions.append("#define COWGOL_AVR_DIRECT_USART0 1")
+        header += "\n" + (ROOT / "rt/cgen/brickwright-avr.h").read_text()
     if args.profile == "embedded-console" or args.profile in AVR_PROFILES:
         header += "\n" + (ROOT / "rt/cgen/brickwright-console.h").read_text()
-    if args.profile in AVR_PROFILES:
-        header += "\n" + (ROOT / "rt/cgen/brickwright-avr.h").read_text()
     if not text.startswith('#include "cowgol.h"\n'):
         raise RuntimeError("unexpected cgen output: missing runtime include")
     license_text = (ROOT / "COPYING").read_text().replace("*/", "* /")
@@ -203,6 +205,8 @@ def parse_args(argv=None):
     parser.add_argument("-I", "--include", action="append", type=Path, default=[])
     parser.add_argument("--host-source", action="append", type=Path, default=[])
     parser.add_argument("--cflag", action="append", default=[], help="additional C option (use --cflag=-DNAME)")
+    parser.add_argument("--avr-console", choices=("stdio", "usart0"),
+                        help="AVR console route (default: stdio; usart0 uses direct byte I/O)")
     parser.add_argument("--with-brickwright", action="store_true", help="declare the canvas and circuit host callbacks")
     parser.add_argument("--profile", choices=("host", "embedded-console", *AVR_PROFILES), default="host",
                         help="embedded-console: portable print callbacks; AVR profiles: 16 MHz UART/GPIO/delays with fixed MCU memory contracts")
@@ -219,6 +223,8 @@ def parse_args(argv=None):
             args.cc = "avr-gcc"
         else:
             args.cc = default_host_cc()
+    if args.avr_console and args.profile not in AVR_PROFILES:
+        parser.error("--avr-console requires an AVR profile")
     if args.profile == "embedded-console":
         args.with_brickwright = True
         args.no_posix = True

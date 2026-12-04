@@ -9,6 +9,7 @@ Cowgol is a small-system language and compiler toolchain spanning historical com
 | Follow a build recipe for C, firmware, or WebAssembly | [Compilation workflows](compilation-workflows.md) |
 | Compile a first program or export standalone C | [Getting started](../README.md#quick-start), [portable compilation and target selection](portability.md) |
 | Choose a desktop compiler host and native application route | [Desktop host/application matrix](native-host-build.md#desktop-host-and-application-matrix), [desktop delivery gates](ack-em-roadmap.md#deliver-desktop-tools-and-applications-through-cgen) |
+| Build, verify or use a relocatable native compiler SDK | [Desktop Cgen SDK](desktop-sdk.md) |
 | Learn the language | [Language reference](language.md), [FAQ](faq.md), [examples](../examples) |
 | Embed Cowgol in a C application or implement the typed host callbacks | [C driver and host interface](brickwright.md) |
 | Build compiler tools from the self-hosted sources | [Normal native build](native-host-build.md), [compatibility builds](building.md), [compiler internals](toolchain.md), [object file format](coofile.md) |

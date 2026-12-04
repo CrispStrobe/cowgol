@@ -34,25 +34,45 @@ volatile uint8_t cowgol_avr_halted;
 volatile uint8_t cowgol_avr_status;
 static uint8_t cowgol_avr_transmitted;
 
+static uint8_t cowgol_avr_write_byte(uint8_t value)
+{
+    while (!(UCSR0A & _BV(UDRE0))) {}
+    UCSR0A = _BV(TXC0);
+    UDR0 = value;
+    cowgol_avr_transmitted = 1;
+    return value;
+}
+
+static uint8_t cowgol_avr_read_byte(void)
+{
+    while (!(UCSR0A & _BV(RXC0))) {}
+    return UDR0;
+}
+
+#ifdef COWGOL_AVR_DIRECT_USART0
+/* avr-libc defines these as standard-stream macros. In this generated AVR
+ * translation unit both Cowgol's byte I/O and its console use USART0. */
+#undef putchar
+#undef getchar
+#define putchar(value) cowgol_avr_write_byte((uint8_t)(value))
+#define getchar() cowgol_avr_read_byte()
+#else
 static int cowgol_avr_putchar(char value, FILE *stream)
 {
     (void)stream;
-    while (!(UCSR0A & _BV(UDRE0))) {}
-    UCSR0A = _BV(TXC0);
-    UDR0 = (uint8_t)value;
-    cowgol_avr_transmitted = 1;
-    return 0;
+    cowgol_avr_write_byte((uint8_t)value);
+    return 0; /* avr-libc's stream callback reports success with zero. */
 }
 
 static int cowgol_avr_getchar(FILE *stream)
 {
     (void)stream;
-    while (!(UCSR0A & _BV(RXC0))) {}
-    return UDR0;
+    return cowgol_avr_read_byte();
 }
 
 static FILE cowgol_avr_console = FDEV_SETUP_STREAM(
     cowgol_avr_putchar, cowgol_avr_getchar, _FDEV_SETUP_RW);
+#endif
 
 __attribute__((noreturn)) void cowgol_avr_exit(int status)
 {
@@ -204,7 +224,9 @@ int main(void)
     UCSR0A = 0;
     UCSR0B = _BV(RXEN0) | _BV(TXEN0);
     UCSR0C = _BV(UCSZ01) | _BV(UCSZ00);
+#ifndef COWGOL_AVR_DIRECT_USART0
     stdin = stdout = stderr = &cowgol_avr_console;
+#endif
     /* avr-libc's allocator stays in this static arena, never in the gap
      * below SP. The linker independently reserves the profile's stack area. */
     __malloc_heap_start = (char *)ram;

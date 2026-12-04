@@ -38,6 +38,8 @@ elif config.core_build:
               "src/cowlink+cowlink-for-cgen-with-nncgen",
               "src/cowwrap+cowwrap-with-nncgen"],
     )
+elif config.bbc_disk_build:
+    export(name="bbc-disk", deps=["dist/bbct"])
 elif config.selected_build:
     from src.toolchains import TOOLCHAINS
 

@@ -154,3 +154,34 @@ stdio structure while preserving the machine's write and exit ABI.
 `console.ld` and both runtime licenses. `manifest.json` records the source
 revision and hashes. The RV32 workflow builds this same path after execution
 tests and uploads it as `cowgol-riscv32`.
+
+### Freestanding LLVM provider qualification
+
+The first provider comparison covers the RV32IMAC ECALL machine. Build a
+soft-float ILP32 compiler-rt archive from pinned LLVM source, then link the
+unchanged Cowgol startup, runtime and generated application with Clang and LLD.
+Record every selected runtime member and archive digest, account for the
+compiler-rt notice, and execute ELF and flat images through the same board
+oracle as the GNU build. Exercise signed and unsigned wide arithmetic,
+allocation, memory bounds and ECALL console/status. A failed link must
+preserve the last good image. The RP2040 needs its own ARMv6-M EABI helper,
+boot, UART and GPIO evidence before it can use the same release policy.
+
+Use LLVM 19, LLD, llvm-ar, llvm-ranlib, llvm-objcopy, CMake and Ninja on PATH.
+Install the repository's pinned build metadata requirements. The runtime
+builder checks that the upstream LLVM checkout is clean at `llvmorg-19.1.7`
+(`cd708029e0b2869e80abe31ddb175f7c35361f90`) and checks the original notice.
+A sparse checkout needs `cmake`, `llvm/cmake`, `compiler-rt/cmake` and
+`compiler-rt/lib/builtins` together with their parent files.
+
+```sh
+python3 scripts/embedded_llvm.py riscv32 --source /path/to/llvm-project -o .obj/riscv32-builtins
+python3 scripts/compile-riscv.py examples/brickwright/embedded-console.cow \
+    --llvm-runtime .obj/riscv32-builtins -o program.elf --image-json program.image.json
+```
+
+The image JSON records the ELF digest and compiler-rt archive digest, the
+object and source hashes for the members LLD selected, and the LLVM notice.
+Keep the Cowgol, startup and compiler-rt notices with distributed firmware.
+The catalog continues to select its existing GNU provider. The workflow
+exercises both providers independently and uploads a separate LLVM example.

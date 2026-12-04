@@ -1,5 +1,6 @@
-"""Real Cowgol -> ARM GCC -> pinned Brickwright CPU qualification."""
+"""Qualify real Cowgol firmware from ARM GCC or the selected LLVM runtime on the pinned CPU."""
 import base64
+import hashlib
 import importlib.util
 import json
 import os
@@ -24,13 +25,18 @@ class RP2040Tests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         # Required tools are a gate, not a silently skipped qualification.
-        for command in ("cc", "arm-none-eabi-gcc", "arm-none-eabi-objcopy", "node"):
+        runtime = os.environ.get("COWGOL_TEST_LLVM_RUNTIME")
+        cls.llvm_runtime = Path(runtime).resolve() if runtime else None
+        cls.provider_args = ["--llvm-runtime", str(cls.llvm_runtime)] if runtime else []
+        cross_tools = ("clang", "ld.lld", "llvm-ar", "llvm-objcopy") if runtime else (
+            "arm-none-eabi-gcc", "arm-none-eabi-objcopy")
+        for command in ("cc", "node", *cross_tools):
             if not shutil.which(command):
                 raise RuntimeError("required RP2040 test tool missing: " + command)
         board = os.environ.get("BW_BOARD_ROOT")
         if not board or not (Path(board) / "src/rp2040js-adapter.js").is_file():
             raise RuntimeError("BW_BOARD_ROOT must name the workflow-pinned bw-board checkout")
-        subprocess.run([sys.executable, str(DRIVER), "--bootstrap-only", "--build-dir", str(BUILD)],
+        subprocess.run([sys.executable, str(DRIVER), "--bootstrap-only", "--build-dir", str(BUILD), *cls.provider_args],
                        check=True, capture_output=True, text=True)
 
     def setUp(self):
@@ -42,7 +48,7 @@ class RP2040Tests(unittest.TestCase):
         output = output or self.work / "program.elf"
         result = subprocess.run(
             [sys.executable, str(DRIVER), str(source), "--build-dir", str(BUILD),
-             "-I", str(ROOT), *map(str, flags), "-o", str(output)],
+             "-I", str(ROOT), *self.provider_args, *map(str, flags), "-o", str(output)],
             capture_output=True, text=True, timeout=60)
         if success:
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
@@ -162,6 +168,43 @@ class RP2040Tests(unittest.TestCase):
                 artifact, _ = self.compile(ROOT / f"tests/{name}.test.cow")
                 self.assertEqual(self.execute(artifact), (ROOT / f"tests/{name}.good").read_text())
 
+    def test_uart_operands_drive_signed_and_unsigned_64_bit_division(self):
+        program = self.source('''include "cowgol.coh";
+sub emit(value: uint64) is
+    print_hex_i32((value >> 32) as uint32);
+    print_hex_i32(value as uint32);
+    print_nl();
+end sub;
+var high := get_char() as uint64;
+var divisor := get_char() as uint64;
+var numerator: uint64 := (high << 40) + 12345;
+var negative: int64 := -(numerator as int64);
+emit(numerator / divisor);
+emit(numerator % divisor);
+emit((negative / (divisor as int64)) as uint64);
+emit((negative % (divisor as int64)) as uint64);
+''')
+        manifest = self.work / "wide.json"
+        artifact, _ = self.compile(program, "--image-json", manifest)
+        quotient, remainder = divmod((ord("A") << 40) + 12345, ord("%"))
+        expected = "".join(f"{v & ((1 << 64) - 1):016x}\n" for v in
+                           (quotient, remainder, -quotient, -remainder))
+        self.assertEqual(self.execute(artifact, flags=("--rx", "A%")), expected)
+        if self.llvm_runtime:
+            receipt = json.loads(manifest.read_text())["compilerRuntime"]
+            self.assertEqual(receipt["provider"], "clang-lld-compiler-rt")
+            self.assertEqual(receipt["elfSha256"], hashlib.sha256(artifact.read_bytes()).hexdigest())
+            self.assertEqual(receipt["notice"].encode(), (self.llvm_runtime / "COPYING.compiler-rt").read_bytes())
+            members = receipt["members"]
+            self.assertTrue({"aeabi_ldivmod.S.obj", "aeabi_uldivmod.S.obj"} <= members.keys(), members)
+            archive = self.llvm_runtime / "builtins.a"
+            self.assertEqual(receipt["archiveSha256"], hashlib.sha256(archive.read_bytes()).hexdigest())
+            for name, item in members.items():
+                with self.subTest(member=name):
+                    obj = subprocess.check_output(["llvm-ar", "p", str(archive), name])
+                    self.assertTrue(obj)
+                    self.assertEqual(item["objectSha256"], hashlib.sha256(obj).hexdigest())
+
     def test_stack_reservation_overflow_is_a_link_error_and_preserves_outputs(self):
         output = self.work / "preserved.elf"
         manifest = self.work / "preserved.json"
@@ -223,11 +266,13 @@ class RP2040Tests(unittest.TestCase):
         exported = self.work / "exported.c"
         source.rename(exported)
         artifact = self.work / "exported.elf"
+        cc = ["clang", "--target=armv6m-none-eabi", "-fuse-ld=lld"] if self.llvm_runtime else ["arm-none-eabi-gcc"]
+        runtime = str(self.llvm_runtime / "builtins.a") if self.llvm_runtime else "-lgcc"
         result = subprocess.run([
-            "arm-none-eabi-gcc", "-std=gnu99", "-Os", "-mcpu=cortex-m0plus", "-mthumb", "-mfloat-abi=soft",
+            *cc, "-std=gnu99", "-Os", "-mcpu=cortex-m0plus", "-mthumb", "-mfloat-abi=soft",
             "-ffreestanding", "-fno-builtin", "-fno-strict-aliasing", "-fwrapv",
             "-nostdlib", "-static", "-T", str(ROOT / "rt/rp2040/sram.ld"),
-            str(ROOT / "rt/rp2040/start.S"), str(exported), "-lgcc", "-o", str(artifact)
+            str(ROOT / "rt/rp2040/start.S"), str(exported), runtime, "-o", str(artifact)
         ], capture_output=True, text=True, timeout=30)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(self.execute(artifact), "Hello, world!\n")

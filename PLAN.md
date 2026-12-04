@@ -1,6 +1,71 @@
 # Cowgol development plan
 
-## Current continuation: pc86 integrity and Linux ARM64 — 3 December 2026
+## BBC Tube self-host compiler disk — 4 December 2026
+
+The [combined qualification in #99](https://github.com/CrispStrobe/cowgol/pull/99)
+already contains the ca65 application provider. This continuation starts at its
+`a012da44` checkpoint. At intake, all 15 folded topic heads were in that
+history, `main` and `master` agreed at `5ce58e2f`, and #99 was the only
+open PR among 195 remote heads.
+
+The new `bbc-disk` target produces a 204,800-byte DFS disk with ca65/ld65.
+The three compiler stages and the complete disk match the original
+64tass distribution. The extracted guest stages compiled the included
+Mandelbrot program under Tube MOS. Host ca65/ld65 assembled its output,
+and the resulting guest executable printed all 2,440 expected bytes.
+Physical autoboot and the external BBC assembler used by `!BOOT` remain open.
+
+[Build and run the disk](doc/core-build.md#build-the-bbc-tube-compiler-disk) ·
+[L05-BBC qualification](doc/wasm-portability-roadmap.md#bbc-tube-self-host-disk)
+
+## Prior continuation: versioned desktop SDK assembly — 4 December 2026
+
+[Desktop delivery PR #76](https://github.com/CrispStrobe/cowgol/pull/76)
+targets `master`. Its merge checkpoint `b6843152` brings together the SDK
+implementation from #74, versioned assembly and the complete #77 evidence
+history. The [four-host audit](reports/desktop-sdk-20261204/macos-arm64/README.md)
+binds 22 successful jobs to producer `f117140d` and preserves the original
+Linux x86-64, Linux AArch64, Intel macOS and Apple Silicon archives.
+
+The [release assembler](doc/desktop-sdk.md#assemble-versioned-downloads-from-a-completed-native-run)
+checks raw stdout and stderr from 51 SDK executions per host and 46 additional
+source-build executions on each Mac. Expected output comes from the checkout's
+fixture references and the extraction and relocation probes. Both archived
+four-host sets (`a97a7319`, `f117140d`) reproduce their original SDK bytes.
+Publication still requires an accepted source tree, matching four-host
+artifacts and verification of fresh downloads from the versioned release.
+
+[PR #82](https://github.com/CrispStrobe/cowgol/pull/82) carries the EM Wasm
+compiler stages, offline browser runner qualification and MS-DOS guest
+execution. Its branch includes #81's reorganized compilation guides. Windows
+native SDK delivery and the full installed-tool dependency inventory remain
+open.
+
+## Prior continuation: native desktop SDKs — 3 December 2026
+
+The [153-head intake](reports/desktop-sdk-20261203/intake.json) starts from
+aligned main/master `009f1426`, after #71's complete 42-job gate and #72's
+four-job evidence gate. There are no open public PRs at intake. Supplementary
+final evidence `2bcbaee2` is preserved through normal merge checkpoint
+`bda13a93`; its original source identities and failure/retry history remain
+unchanged. Historical experiments and superseded checkpoints remain separate.
+
+The next SC04/SC05/SC07 increment implements a [native Cgen SDK](doc/desktop-sdk.md)
+containing rebuilt compiler stages, runtime headers, sample, notices and
+source/provider manifests. It requires all four maintained bootstrap fixed
+points, safe staged publication and actual extraction/relocation consumers.
+Separate native Apple Silicon and Intel macOS cohorts add actual-host,
+Mach-O/runtime and complete existing-fixture checks. Linux x86-64/AArch64
+retain the maintained Clang/LLD/static-musl provider.
+
+The [continuation record](reports/desktop-sdk-20261203/README.md) distinguishes
+implementation, exploratory local builds and pending exact-source hosted
+qualification. No Apple or SDK execution pass is inferred from configuration.
+Durable versioned releases follow qualified package bytes. Windows native
+hosts, full-EM/browser delivery, installed-tool dependency closure and actual
+consumer adoption remain separate milestones.
+
+## Prior continuation: pc86 integrity and Linux ARM64 — 3 December 2026
 
 The latest intake preserves the existing Cgen, EM22 and desktop work before
 adding another implementation. At intake, EM22 backend #66 and its file-runtime
@@ -758,6 +823,10 @@ in [PR #34](https://github.com/CrispStrobe/cowgol/pull/34) preserves exact sourc
 identities, failed attempts, receipts and scope.
 That pilot left production and portable adoption to the separate continuation
 below. Full A03 and P02 consumer adoption remain open.
+
+## Commercial toolchain distribution — 4 December 2026
+
+The [delivery and provider tasks](doc/ack-em-roadmap.md#commercial-distribution-work) cover the browser packages, native SDK releases and firmware providers. The EM browser baseline is integrated at [5ce58e2f](https://github.com/CrispStrobe/cowgol/commit/5ce58e2fdeb5c579fc8ee22c49e64ffa4df7f361). [Combined PR #99](https://github.com/CrispStrobe/cowgol/pull/99) now qualifies the four-host SDK and provider changes against that baseline. The notice and reduced ACK reviews now carry actual package and execution evidence. STM32F103 is the first Arduino-free firmware pilot. Keep the existing optional providers available while each new route is qualified. The [implementation and evidence table](doc/ack-em-roadmap.md#implementation-and-evidence-from-4-december-2026) links every published review branch, the actual package runs and the remaining release or hardware gate.
 
 ## Task index
 

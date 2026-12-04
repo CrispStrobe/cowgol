@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-04",
+  "cowgolSource": "5daeeb6d78a271c46d91c8ff7b4e707980965353",
+  "cowgolToolCheckout": "183c33cc338c280e2bea13643631dbe1a2cc23e7",
+  "cowgolToolSha256": {
+    "cowfe-for-em22-with-ncgen": "2c6564ea6b52c0d613d07cd23c8c4e88408a2330447a52d3979f055762e77e36",
+    "cowbe-for-em22-with-ncgen": "84b10de8e876a655088861831e48bea2639fb68ee77644d57ec19b97ed3cd323",
+    "cowlink-for-em22-with-ncgen": "d0d81a610c6dfc9771a09cb1d5de06e5d2fa492906bcd5ca80ae5edda1b5658f",
+    "cowwrap-with-ncgen": "2aab75580637d2595381c5f1c61a4801fada2784773196f5affdd2230f2d0146"
+  },
+  "ack": {
+    "sdkRevision": "6a41c1831e5ef7e131631cef1f0bfed50eb09b43",
+    "sdkArtifactId": 15852300990,
+    "sdkArtifactSha256": "1b78b053609f67f9aa23f2709a1c911695682441ed50f2cc2671e4b53bd72ba5",
+    "sdkTarSha256": "ab7af157091275fb2057f622b470f986e6e3ece3d1fdfc0f812c4470071ca11b",
+    "driverSha256": "b6c8ad1de41ffec86862b3cc6329132e3c18492b9338978deda7fcd2b9dd1dce"
+  },
+  "runner": {
+    "emulatorRevision": "df59238dbd557083b1270a1f8d615099431b722a",
+    "ackRunnerSource": "ef95f1f1e092f2700339b171aa474db5e7d28e6e",
+    "sha256": "846754c9900cee4932418b28605098605928f6be801f429f14e9cb06c3b2644e",
+    "part": 2,
+    "maxCycles": 10000000
+  },
+  "files": {
+    "positive.c": "07c4566ca7f60eca596a7f2b7c9418d2f5ede8aa6ff17c093361e76c1ada2be2",
+    "cowgol-catalog.c": "f5060915ed71c7b535e4b40da3e61a8ef21a9ef2d842ad9e26ff38671ffcef11",
+    "cowgol-hello.e": "9aacc0299552a34b09135f6406b1577999503790e51f7ea4f7f47c8f91732189",
+    "cowgol-32.e": "096183b12015f5f075a7a7af33f1f873dabe55e9ef9423bd2122ce9fbdcccb5e"
+  },
+  "inputBytes": {
+    "positive.c": "#include <stdio.h>\nint main(void){puts(\"ACK STC89\");return 0;}\n"
+  },
+  "successfulImages": {
+    "positive": {
+      "ihexSha256": "4217f44074bcbc538b3add6346116b56b107a173ac94e44f55bc51dba1ae3af8",
+      "fileBytes": 2688,
+      "occupiedFlashBytes": 972,
+      "exitCode": 0,
+      "stdoutHex": "41434b2053544338390a00",
+      "stderrHex": ""
+    },
+    "cowgol-32": {
+      "ihexSha256": "94c2dbef9ee3fc8dd498abf364e6d452da294f27a55b6239a28c65c65dc63f91",
+      "fileBytes": 2102,
+      "occupiedFlashBytes": 757,
+      "exitCode": 0,
+      "stdoutHex": "48656c6c6f2c20776f726c64210a00",
+      "stderrHex": ""
+    }
+  },
+  "ramLimit": 176,
+  "capacityEnds": {
+    "helloDefault": 8233,
+    "pointers": 588,
+    "records": 376,
+    "arrayinitialisers": 262,
+    "divrem-32bit-s": 408,
+    "divrem-32bit-u": 356
+  },
+  "abiProbes": {
+    "i64": {
+      "c": "typedef unsigned long long u64; typedef char eight_byte_integer[sizeof(u64)==8?1:-1];\nint main(void){return 0;}\n",
+      "exit": 1,
+      "diagnostic": "\"i64.c\", line 1: no long long for this machine\n\"i64.c\", line 1: unsigned with illegal type\n\"i64.c\", line 1: array size is negative"
+    },
+    "pointer": {
+      "c": "typedef char three_byte_pointer[sizeof(void*)==3?1:-1];\nint main(void){return 0;}\n",
+      "exit": 1,
+      "diagnostic": "\"pointer.c\", line 1: array size is negative"
+    }
+  }
+}

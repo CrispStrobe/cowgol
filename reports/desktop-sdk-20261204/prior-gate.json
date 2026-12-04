@@ -1,0 +1,19 @@
+{
+  "head": "71aa269a619744eb1392bc564a9854133b87d4e6",
+  "sourceTree": "2f98ed322efcd55cf3c81fd030b0984b093b574b",
+  "reportedBase": "409f5d9c2e1fbad4b3beace4f071c2b5613f13e0",
+  "actualMain": "8879575e15cb4313b99487f7c0a280fc94ac1fde",
+  "actualMainTree": "92f31aaaf4f2c532f0e491cd0f2969d24e15d6bb",
+  "preview": "5534738ee28d4a86f6fc94ae1e361c88c1d6dbfe",
+  "applicableJobs": 22,
+  "passed": 21,
+  "cancelled": 1,
+  "cancelledJob": 144609764656,
+  "reviews": 0,
+  "reviewThreads": 0,
+  "mergeReady": false,
+  "reasons": [
+    "Apple Silicon job cancelled with no runner assigned or steps; no log blob exists. Reason for cancellation not established.",
+    "Main advanced with PR #75, so existing preview has stale base and cannot qualify current integration."
+  ]
+}

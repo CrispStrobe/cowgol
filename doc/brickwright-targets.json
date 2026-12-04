@@ -720,12 +720,29 @@
         "program.elf",
         "program.hex",
         "program.c",
-        "COPYING"
+        "COPYING",
+        "program.map",
+        "avr-runtime.json",
+        "NOTICE.avr-headers",
+        "NOTICE.gcc-avr",
+        "NOTICE.avr-libc",
+        "COPYING.avr-libc",
+        "COPYING.gcc-runtime",
+        "COPYING.gcc-exception",
+        "application.o",
+        "NOTICE.avr-runtime-sources"
       ],
       "buildPath": "brickwright/arduino-uno",
       "artifactDirectory": "dist/brickwright/arduino-uno",
       "ciGroup": "avr",
-      "ciWorkflow": ".github/workflows/brickwright-targets.yml"
+      "ciWorkflow": ".github/workflows/brickwright-targets.yml",
+      "copyFiles": {
+        "rt/cgen-avr/COPYING.avr-libc": "COPYING.avr-libc",
+        "rt/cgen-avr/COPYING.gcc-runtime": "COPYING.gcc-runtime",
+        "rt/cgen-avr/COPYING.gcc-exception": "COPYING.gcc-exception",
+        "rt/cgen-avr/NOTICE.avr-runtime-sources": "NOTICE.avr-runtime-sources"
+      },
+      "avrConsole": "usart0"
     },
     {
       "id": "arduino-nano",
@@ -737,12 +754,29 @@
         "program.elf",
         "program.hex",
         "program.c",
-        "COPYING"
+        "COPYING",
+        "program.map",
+        "avr-runtime.json",
+        "NOTICE.avr-headers",
+        "NOTICE.gcc-avr",
+        "NOTICE.avr-libc",
+        "COPYING.avr-libc",
+        "COPYING.gcc-runtime",
+        "COPYING.gcc-exception",
+        "application.o",
+        "NOTICE.avr-runtime-sources"
       ],
       "buildPath": "brickwright/arduino-nano",
       "artifactDirectory": "dist/brickwright/arduino-nano",
       "ciGroup": "avr",
-      "ciWorkflow": ".github/workflows/brickwright-targets.yml"
+      "ciWorkflow": ".github/workflows/brickwright-targets.yml",
+      "copyFiles": {
+        "rt/cgen-avr/COPYING.avr-libc": "COPYING.avr-libc",
+        "rt/cgen-avr/COPYING.gcc-runtime": "COPYING.gcc-runtime",
+        "rt/cgen-avr/COPYING.gcc-exception": "COPYING.gcc-exception",
+        "rt/cgen-avr/NOTICE.avr-runtime-sources": "NOTICE.avr-runtime-sources"
+      },
+      "avrConsole": "usart0"
     },
     {
       "id": "atmega168p",
@@ -754,12 +788,29 @@
         "program.elf",
         "program.hex",
         "program.c",
-        "COPYING"
+        "COPYING",
+        "program.map",
+        "avr-runtime.json",
+        "NOTICE.avr-headers",
+        "NOTICE.gcc-avr",
+        "NOTICE.avr-libc",
+        "COPYING.avr-libc",
+        "COPYING.gcc-runtime",
+        "COPYING.gcc-exception",
+        "application.o",
+        "NOTICE.avr-runtime-sources"
       ],
       "buildPath": "brickwright/atmega168p",
       "artifactDirectory": "dist/brickwright/atmega168p",
       "ciGroup": "avr",
-      "ciWorkflow": ".github/workflows/brickwright-targets.yml"
+      "ciWorkflow": ".github/workflows/brickwright-targets.yml",
+      "copyFiles": {
+        "rt/cgen-avr/COPYING.avr-libc": "COPYING.avr-libc",
+        "rt/cgen-avr/COPYING.gcc-runtime": "COPYING.gcc-runtime",
+        "rt/cgen-avr/COPYING.gcc-exception": "COPYING.gcc-exception",
+        "rt/cgen-avr/NOTICE.avr-runtime-sources": "NOTICE.avr-runtime-sources"
+      },
+      "avrConsole": "usart0"
     },
     {
       "id": "eater6502",
@@ -814,11 +865,20 @@
         "program.wasm",
         "application-host.mjs",
         "application-worker.mjs",
-        "COPYING"
+        "COPYING",
+        "COPYING.emscripten",
+        "COPYING.musl",
+        "COPYING.compiler-rt",
+        "wasm-link-inputs.json",
+        "NOTICE.dlmalloc"
       ],
       "copyFiles": {
         "rt/cgen-wasm/application-host.mjs": "application-host.mjs",
-        "rt/cgen-wasm/application-worker.mjs": "application-worker.mjs"
+        "rt/cgen-wasm/application-worker.mjs": "application-worker.mjs",
+        "doc/dependency-notices/emscripten-3.1.64/COPYING.emscripten": "COPYING.emscripten",
+        "doc/dependency-notices/emscripten-3.1.64/COPYING.musl": "COPYING.musl",
+        "doc/dependency-notices/emscripten-3.1.64/COPYING.compiler-rt": "COPYING.compiler-rt",
+        "doc/dependency-notices/emscripten-3.1.64/NOTICE.dlmalloc": "NOTICE.dlmalloc"
       },
       "ciGroup": "wasm",
       "ciWorkflow": ".github/workflows/brickwright-wasm.yml",
@@ -835,11 +895,20 @@
         "program.wasm",
         "application-host.mjs",
         "application-worker.mjs",
-        "COPYING"
+        "COPYING",
+        "COPYING.emscripten",
+        "COPYING.musl",
+        "COPYING.compiler-rt",
+        "wasm-link-inputs.json",
+        "NOTICE.dlmalloc"
       ],
       "copyFiles": {
         "rt/cgen-wasm/application-host.mjs": "application-host.mjs",
-        "rt/cgen-wasm/application-worker.mjs": "application-worker.mjs"
+        "rt/cgen-wasm/application-worker.mjs": "application-worker.mjs",
+        "doc/dependency-notices/emscripten-3.1.64/COPYING.emscripten": "COPYING.emscripten",
+        "doc/dependency-notices/emscripten-3.1.64/COPYING.musl": "COPYING.musl",
+        "doc/dependency-notices/emscripten-3.1.64/COPYING.compiler-rt": "COPYING.compiler-rt",
+        "doc/dependency-notices/emscripten-3.1.64/NOTICE.dlmalloc": "NOTICE.dlmalloc"
       },
       "ciGroup": "wasm",
       "ciWorkflow": ".github/workflows/brickwright-wasm.yml",
@@ -866,7 +935,12 @@
         "cowlink.wasm",
         "cowgol.mjs",
         "runtime.json",
-        "COPYING"
+        "COPYING",
+        "COPYING.emscripten",
+        "COPYING.musl",
+        "COPYING.compiler-rt",
+        "wasm-link-inputs.json",
+        "NOTICE.dlmalloc"
       ],
       "ciGroup": "wasm-tools",
       "ciWorkflow": ".github/workflows/brickwright-wasm.yml",
@@ -883,12 +957,29 @@
         "program.elf",
         "program.hex",
         "program.c",
-        "COPYING"
+        "COPYING",
+        "program.map",
+        "avr-runtime.json",
+        "NOTICE.avr-headers",
+        "NOTICE.gcc-avr",
+        "NOTICE.avr-libc",
+        "COPYING.avr-libc",
+        "COPYING.gcc-runtime",
+        "COPYING.gcc-exception",
+        "application.o",
+        "NOTICE.avr-runtime-sources"
       ],
       "ciGroup": "avr",
       "ciWorkflow": ".github/workflows/brickwright-targets.yml",
       "buildPath": "brickwright/arduino-mega",
-      "artifactDirectory": "dist/brickwright/arduino-mega"
+      "artifactDirectory": "dist/brickwright/arduino-mega",
+      "copyFiles": {
+        "rt/cgen-avr/COPYING.avr-libc": "COPYING.avr-libc",
+        "rt/cgen-avr/COPYING.gcc-runtime": "COPYING.gcc-runtime",
+        "rt/cgen-avr/COPYING.gcc-exception": "COPYING.gcc-exception",
+        "rt/cgen-avr/NOTICE.avr-runtime-sources": "NOTICE.avr-runtime-sources"
+      },
+      "avrConsole": "usart0"
     },
     {
       "id": "cpm8080",
@@ -1116,6 +1207,7 @@
     }
   ],
   "drivers": {
+    "8051": "scripts/compile-8051.py",
     "cgen": "scripts/compile.py",
     "eater6502": "scripts/compile-eater6502.py",
     "riscv32": "scripts/compile-riscv.py",
@@ -1123,7 +1215,6 @@
     "wasmTools": "scripts/build-wasm-tools.py",
     "retro": "scripts/compile-retro.py",
     "rp2040": "scripts/compile-rp2040.py",
-    "embedded": "scripts/compile-embedded.py",
-    "8051": "scripts/compile-8051.py"
+    "embedded": "scripts/compile-embedded.py"
   }
 }

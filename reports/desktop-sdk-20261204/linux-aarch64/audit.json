@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "scope": "Exact-candidate hosted native Linux AArch64 SDK qualification for ed295e70",
+  "auditPassed": true,
+  "countsAsCurrentCandidateGate": true,
+  "gateJob": "desktop-sdk-linux-aarch64",
+  "candidateHead": "ed295e700efdbdda202e9a24933da4400e856221",
+  "actualCheckout": "f117140d1210c9ea22fea2fb5cf2e3873a71d2cb",
+  "sourceTree": "f1fbb13411ba262a55e6afaacdefec4c10fafc25",
+  "sourceBinding": {
+    "mergeParents": [
+      "8879575e15cb4313b99487f7c0a280fc94ac1fde",
+      "ed295e700efdbdda202e9a24933da4400e856221"
+    ],
+    "headAndPreviewTreesEqual": true,
+    "nonReportSourceRecords": 1022,
+    "allSourceRowsMatchGitBlobBytes": true,
+    "internalSymlinks": 8,
+    "copiedPayloadsMatchGit": 18
+  },
+  "github": {
+    "artifactId": 15812134713,
+    "workflowRunId": 47275610682,
+    "jobId": 144848506457,
+    "jobConclusion": "success",
+    "artifactBytes": 1668449,
+    "artifactSha256": "ae707178aa1f06c7722fdfb152bf0761434f3b7300cddbc4bb88545c23b1a657",
+    "githubDigestMatches": true,
+    "runnerImage": "ubuntu-24.04-arm",
+    "host": {
+      "system": "Linux",
+      "architecture": "aarch64",
+      "runnerArchitecture": "ARM64"
+    },
+    "fullJobLogSha256": "6c30939fcd9c4bddac23d803dd7dc6d322514a088ec7e76d578ca24c08ddfefa"
+  },
+  "sdkArchive": {
+    "bytesEach": 758918,
+    "sha256": "d93e50968ae8488ca7a3542ae06371d70f37c28f640d50f07342a1bd23812799",
+    "sameProducerByteIdentical": true,
+    "members": 25,
+    "payloads": 24,
+    "mandatoryMembershipBytesModesAndTimesVerified": true,
+    "noticesMatchCommittedSources": true,
+    "defaultPayloadPolicySatisfied": false
+  },
+  "nativeStages": [
+    {
+      "stage": "cowfe",
+      "bytes": 761440,
+      "sha256": "5f781229c0accd26f31ee9b38764f77d461aadd043def004c2918c3a79eaa35f",
+      "format": "ELF64 little-endian",
+      "machine": 183,
+      "type": "ET_EXEC",
+      "executableEntryValidated": true,
+      "noDynamicOrInterpreterSegment": true
+    },
+    {
+      "stage": "cowbe",
+      "bytes": 504000,
+      "sha256": "decbacb3306a56ec0f60206323cf8e667562975561a8aaab04204f5719eecd90",
+      "format": "ELF64 little-endian",
+      "machine": 183,
+      "type": "ET_EXEC",
+      "executableEntryValidated": true,
+      "noDynamicOrInterpreterSegment": true
+    },
+    {
+      "stage": "cowlink",
+      "bytes": 212368,
+      "sha256": "c8e8858971bc64321b9810da9cd16fd5b592d7a6ba5e72f65cabacceeded6ee7",
+      "format": "ELF64 little-endian",
+      "machine": 183,
+      "type": "ET_EXEC",
+      "executableEntryValidated": true,
+      "noDynamicOrInterpreterSegment": true
+    },
+    {
+      "stage": "cowwrap",
+      "bytes": 141056,
+      "sha256": "5e16881855fa268516525337075514adf38e33154b54321c5e26b45d5107ed88",
+      "format": "ELF64 little-endian",
+      "machine": 183,
+      "type": "ET_EXEC",
+      "executableEntryValidated": true,
+      "noDynamicOrInterpreterSegment": true
+    }
+  ],
+  "bootstrapFixedPoints": {
+    "fourRecordsBindCommittedBootstrapHashes": true,
+    "bothSuccessfulProducerLogsBindSameRecords": true,
+    "records": [
+      {
+        "ncgenEqualsNncgenEqualsBootstrap": true,
+        "sha256": "cd779f195d6482864feda53502d91e08577201d0057b0253619e6eef9d6a94fc",
+        "stage": "cowfe"
+      },
+      {
+        "ncgenEqualsNncgenEqualsBootstrap": true,
+        "sha256": "95dd0589bfc1bc4bfc1c74faf3d77d30ef593e1e99557a07c065577b5433b8d1",
+        "stage": "cowbe"
+      },
+      {
+        "ncgenEqualsNncgenEqualsBootstrap": true,
+        "sha256": "da37750e146c460b64550ddeab2ac1bfdf7ae00964f0681ebeb494a829195fcb",
+        "stage": "cowlink"
+      },
+      {
+        "ncgenEqualsNncgenEqualsBootstrap": true,
+        "sha256": "f322f4f869439de2e7ef2f89d45db483fea43be6cb8daa01c8593eb3378adb6d",
+        "stage": "cowwrap"
+      }
+    ],
+    "generatedCFilesUploadedForIndependentThreeWayRecomparison": false
+  },
+  "provider": {
+    "profile": "clang-lld-static-musl",
+    "compilerVersion": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+    "linkerVersion": "Ubuntu LLD 18.1.3 (compatible with GNU linkers)",
+    "providerRuntimeAndHeaderIdentityInventoriesConsistent": true,
+    "hostedProviderFilesAvailableForRehash": false
+  },
+  "qualification": {
+    "passed": true,
+    "receiptSha256": "30cd6d9d3f46bfd44d65ffc5075474f1ff92300eb107b88cd58f305436a7fa9b",
+    "commands": 116,
+    "fullCommandLogFilesRehashed": 232,
+    "nativeExecutionsWithExactLogs": 51,
+    "owningNativeFixtures": 46,
+    "allNativeExecutionsExitZeroExactStdoutEmptyStderr": true,
+    "consumerInputHashRecordsBoundToGit": 95,
+    "rawReferenceHashesVerified": 46,
+    "referenceCRLFCanonicalizedCases": [
+      "nested-calls"
+    ],
+    "controls": [
+      "corrupt-runtime",
+      "emit-c-without-provider",
+      "failing-final-provider",
+      "false-success-nonnative",
+      "false-success-wrong-architecture",
+      "included-source-alias",
+      "invalid-cowgol",
+      "missing-final-provider",
+      "missing-runtime",
+      "wrong-host-manifest"
+    ],
+    "controlRefusalsAndPreservationHashesVerified": true,
+    "producerHiddenAndRelocationRecorded": true,
+    "allConsumerBinariesAvailableForIndependentRehash": false,
+    "wrongArchitectureControlImageHeaderVerified": true,
+    "reversingKnownCpuMutationMatchesOriginalHelloReceiptHash": true
+  },
+  "focusedControls": {
+    "methodsInFullJobLog": 38,
+    "producer": 12,
+    "driver": 26,
+    "scope": "Exact candidate's Linux control suites"
+  },
+  "limitations": [
+    "This audit qualifies only the Linux AArch64 desktop job for exact ed295e70/f1fbb134; other platform jobs and the complete PR gate require their separate evidence.",
+    "The uploaded artifact contains four packaged compiler binaries but not all generated consumer binaries, raw three-generation C outputs, installed provider files, or the final consumer result.bin; those unavailable bytes were not independently rehashed.",
+    "Actual native execution, relocation, preserved outputs, standalone C emission and the binary round trip are supported by the exact-source harness receipt and complete hashed command logs; no emulator replay was performed.",
+    "Source and package hashes establish byte consistency, not publisher authenticity, a complete toolchain license audit or cross-host reproducibility."
+  ]
+}

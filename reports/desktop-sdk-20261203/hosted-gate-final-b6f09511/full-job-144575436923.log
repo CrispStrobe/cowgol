@@ -1,0 +1,359 @@
+﻿2026-12-03T20:51:53.4733541Z Current runner version: '2.338.2'
+2026-12-03T20:51:53.4770459Z ##[group]Runner Image Provisioner
+2026-12-03T20:51:53.4772069Z Hosted Compute Agent
+2026-12-03T20:51:53.4773126Z Version: 20261111.635
+2026-12-03T20:51:53.4774505Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-03T20:51:53.4775793Z Build Date: 2026-11-11T01:49:01Z
+2026-12-03T20:51:53.4777120Z Worker ID: {dc84b8cf-f5f2-4cc7-8d3e-ab466cc6fe2f}
+2026-12-03T20:51:53.4778445Z Region: eastus
+2026-12-03T20:51:53.4779412Z Cloud: Azure
+2026-12-03T20:51:53.4780815Z ##[endgroup]
+2026-12-03T20:51:53.4783462Z ##[group]Operating System
+2026-12-03T20:51:53.4784835Z Ubuntu
+2026-12-03T20:51:53.4785838Z 24.04.5
+2026-12-03T20:51:53.4786814Z LTS
+2026-12-03T20:51:53.4787682Z ##[endgroup]
+2026-12-03T20:51:53.4788756Z ##[group]Runner Image
+2026-12-03T20:51:53.4790113Z Image: ubuntu-24.04
+2026-12-03T20:51:53.4791199Z Version: 20261129.29.1
+2026-12-03T20:51:53.4793669Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-03T20:51:53.4796766Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-03T20:51:53.4798777Z ##[endgroup]
+2026-12-03T20:51:53.4800964Z ##[group]GITHUB_TOKEN Permissions
+2026-12-03T20:51:53.4804077Z Contents: read
+2026-12-03T20:51:53.4805054Z Metadata: read
+2026-12-03T20:51:53.4806163Z ##[endgroup]
+2026-12-03T20:51:53.4809969Z Secret source: Actions
+2026-12-03T20:51:53.4811809Z Cache mode: write
+2026-12-03T20:51:53.4813509Z Prepare workflow directory
+2026-12-03T20:51:53.5408943Z Prepare all required actions
+2026-12-03T20:51:53.5483792Z Getting action download info
+2026-12-03T20:51:53.8758019Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-03T20:51:54.0200918Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-03T20:51:54.2272452Z Complete job name: build-linux
+2026-12-03T20:51:54.3275647Z ##[group]Run actions/checkout@v4
+2026-12-03T20:51:54.3276629Z with:
+2026-12-03T20:51:54.3277108Z   repository: CrispStrobe/cowgol
+2026-12-03T20:51:54.3281698Z   token: ***
+2026-12-03T20:51:54.3282175Z   ssh-strict: true
+2026-12-03T20:51:54.3282642Z   ssh-user: git
+2026-12-03T20:51:54.3283112Z   persist-credentials: true
+2026-12-03T20:51:54.3283630Z   clean: true
+2026-12-03T20:51:54.3284109Z   sparse-checkout-cone-mode: true
+2026-12-03T20:51:54.3284670Z   fetch-depth: 1
+2026-12-03T20:51:54.3285135Z   fetch-tags: false
+2026-12-03T20:51:54.3285607Z   show-progress: true
+2026-12-03T20:51:54.3286093Z   lfs: false
+2026-12-03T20:51:54.3286532Z   submodules: false
+2026-12-03T20:51:54.3287011Z   set-safe-directory: true
+2026-12-03T20:51:54.3287552Z   allow-unsafe-pr-checkout: false
+2026-12-03T20:51:54.3288526Z env:
+2026-12-03T20:51:54.3288974Z   CC: cc
+2026-12-03T20:51:54.3289402Z   HOSTCC: cc
+2026-12-03T20:51:54.3289982Z   CXX: c++
+2026-12-03T20:51:54.3290413Z   HOSTCXX: c++
+2026-12-03T20:51:54.3290907Z   MAKE: make
+2026-12-03T20:51:54.3291379Z   COWGOL_LX386_PROVIDER: gnu
+2026-12-03T20:51:54.3291923Z   COWGOL_LXTHUMB2_PROVIDER: gnu
+2026-12-03T20:51:54.3292469Z ##[endgroup]
+2026-12-03T20:51:54.6019495Z Syncing repository: CrispStrobe/cowgol
+2026-12-03T20:51:54.6022326Z ##[group]Getting Git version info
+2026-12-03T20:51:54.6023410Z Working directory is '/home/runner/work/cowgol/cowgol'
+2026-12-03T20:51:54.6024677Z [command]/usr/bin/git version
+2026-12-03T20:51:54.6112815Z git version 2.56.1
+2026-12-03T20:51:54.6136497Z ##[endgroup]
+2026-12-03T20:51:54.6153748Z Temporarily overriding HOME='/home/runner/work/_temp/5eab314e-116b-446a-8f68-f4bb6ebb43b8' before making global git config changes
+2026-12-03T20:51:54.6156606Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T20:51:54.6162404Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cowgol/cowgol
+2026-12-03T20:51:54.6220528Z Deleting the contents of '/home/runner/work/cowgol/cowgol'
+2026-12-03T20:51:54.6225307Z ##[group]Initializing the repository
+2026-12-03T20:51:54.6230874Z [command]/usr/bin/git init /home/runner/work/cowgol/cowgol
+2026-12-03T20:51:54.6367381Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-03T20:51:54.6369426Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-03T20:51:54.6371591Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-03T20:51:54.6373269Z hint: call:
+2026-12-03T20:51:54.6375390Z hint:
+2026-12-03T20:51:54.6378350Z hint: 	git config --global init.defaultBranch <name>
+2026-12-03T20:51:54.6381446Z hint:
+2026-12-03T20:51:54.6383933Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-03T20:51:54.6387306Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-03T20:51:54.6391392Z hint:
+2026-12-03T20:51:54.6392593Z hint: 	git branch -m <name>
+2026-12-03T20:51:54.6393881Z hint:
+2026-12-03T20:51:54.6395438Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-03T20:51:54.6396953Z Initialized empty Git repository in /home/runner/work/cowgol/cowgol/.git/
+2026-12-03T20:51:54.6400593Z [command]/usr/bin/git remote add origin https://github.com/CrispStrobe/cowgol
+2026-12-03T20:51:54.6456255Z ##[endgroup]
+2026-12-03T20:51:54.6457581Z ##[group]Disabling automatic garbage collection
+2026-12-03T20:51:54.6459005Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-03T20:51:54.6510060Z ##[endgroup]
+2026-12-03T20:51:54.6511360Z ##[group]Setting up auth
+2026-12-03T20:51:54.6518181Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T20:51:54.6564632Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T20:51:54.7014473Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T20:51:54.7063391Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T20:51:54.7304634Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T20:51:54.7432241Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T20:51:54.7608546Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-03T20:51:54.7660027Z ##[endgroup]
+2026-12-03T20:51:54.7672678Z ##[group]Fetching the repository
+2026-12-03T20:51:54.7674441Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +a97a731963c29822adfaa33318379e9234b9e6aa:refs/remotes/pull/74/merge
+2026-12-03T20:51:58.4289471Z From https://github.com/CrispStrobe/cowgol
+2026-12-03T20:51:58.4292293Z  * [new ref]         a97a731963c29822adfaa33318379e9234b9e6aa -> pull/74/merge
+2026-12-03T20:51:58.4295487Z ##[endgroup]
+2026-12-03T20:51:58.4296137Z ##[group]Determining the checkout info
+2026-12-03T20:51:58.4297863Z ##[endgroup]
+2026-12-03T20:51:58.4304880Z [command]/usr/bin/git sparse-checkout disable
+2026-12-03T20:51:58.4378215Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-03T20:51:58.4418085Z ##[group]Checking out the ref
+2026-12-03T20:51:58.4422294Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/74/merge
+2026-12-03T20:51:58.9837790Z Note: switching to 'refs/remotes/pull/74/merge'.
+2026-12-03T20:51:58.9838389Z 
+2026-12-03T20:51:58.9839294Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-03T20:51:58.9840622Z changes and commit them, and you can discard any commits you make in this
+2026-12-03T20:51:58.9841852Z state without impacting any branches by switching back to a branch.
+2026-12-03T20:51:58.9843084Z 
+2026-12-03T20:51:58.9843619Z If you want to create a new branch to retain commits you create, you may
+2026-12-03T20:51:58.9844758Z do so (now or later) by using -c with the switch command. Example:
+2026-12-03T20:51:58.9845664Z 
+2026-12-03T20:51:58.9845934Z   git switch -c <new-branch-name>
+2026-12-03T20:51:58.9846427Z 
+2026-12-03T20:51:58.9846702Z Or undo this operation with:
+2026-12-03T20:51:58.9847090Z 
+2026-12-03T20:51:58.9847356Z   git switch -
+2026-12-03T20:51:58.9847702Z 
+2026-12-03T20:51:58.9848306Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-03T20:51:58.9849090Z 
+2026-12-03T20:51:58.9850132Z HEAD is now at a97a731 Merge b6f0951188ecd6ca52b7c9b35bdfedc9299471f3 into 009f142671e9c45aab8bb97e9d215f0379c9a0a1
+2026-12-03T20:51:58.9887431Z ##[endgroup]
+2026-12-03T20:51:58.9943830Z [command]/usr/bin/git log -1 --format=%H
+2026-12-03T20:51:58.9978715Z a97a731963c29822adfaa33318379e9234b9e6aa
+2026-12-03T20:51:59.0266872Z Prepare all required actions
+2026-12-03T20:51:59.0318210Z ##[group]Run ./.github/actions/build-metadata
+2026-12-03T20:51:59.0318542Z env:
+2026-12-03T20:51:59.0318750Z   CC: cc
+2026-12-03T20:51:59.0318944Z   HOSTCC: cc
+2026-12-03T20:51:59.0319144Z   CXX: c++
+2026-12-03T20:51:59.0319335Z   HOSTCXX: c++
+2026-12-03T20:51:59.0319827Z   MAKE: make
+2026-12-03T20:51:59.0320115Z   COWGOL_LX386_PROVIDER: gnu
+2026-12-03T20:51:59.0320382Z   COWGOL_LXTHUMB2_PROVIDER: gnu
+2026-12-03T20:51:59.0320638Z ##[endgroup]
+2026-12-03T20:51:59.0376101Z ##[start-action display=Run python -m pip install --disable-pip-version-check --target "$RUNNER_TEMP/cowgol-build-metadata" -r requirements-build.txt;id=__self.__run]
+2026-12-03T20:51:59.0468248Z ##[group]Run python -m pip install --disable-pip-version-check --target "$RUNNER_TEMP/cowgol-build-metadata" -r requirements-build.txt
+2026-12-03T20:51:59.0469412Z [36;1mpython -m pip install --disable-pip-version-check --target "$RUNNER_TEMP/cowgol-build-metadata" -r requirements-build.txt[0m
+2026-12-03T20:51:59.0470211Z [36;1mpython - <<'PY'[0m
+2026-12-03T20:51:59.0470465Z [36;1mimport os[0m
+2026-12-03T20:51:59.0470711Z [36;1mfrom pathlib import Path[0m
+2026-12-03T20:51:59.0471118Z [36;1mprefix = str(Path(os.environ['RUNNER_TEMP']) / 'cowgol-build-metadata')[0m
+2026-12-03T20:51:59.0471586Z [36;1mprevious = os.environ.get('PYTHONPATH')[0m
+2026-12-03T20:51:59.0471996Z [36;1mvalue = prefix + (os.pathsep + previous if previous else '')[0m
+2026-12-03T20:51:59.0472500Z [36;1mwith open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as stream:[0m
+2026-12-03T20:51:59.0472944Z [36;1m    stream.write('PYTHONPATH=' + value + '\n')[0m
+2026-12-03T20:51:59.0473262Z [36;1mPY[0m
+2026-12-03T20:51:59.0522398Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-03T20:51:59.0522771Z env:
+2026-12-03T20:51:59.0522965Z   CC: cc
+2026-12-03T20:51:59.0523149Z   HOSTCC: cc
+2026-12-03T20:51:59.0523342Z   CXX: c++
+2026-12-03T20:51:59.0523530Z   HOSTCXX: c++
+2026-12-03T20:51:59.0523746Z   MAKE: make
+2026-12-03T20:51:59.0523963Z   COWGOL_LX386_PROVIDER: gnu
+2026-12-03T20:51:59.0524222Z   COWGOL_LXTHUMB2_PROVIDER: gnu
+2026-12-03T20:51:59.0524487Z ##[endgroup]
+2026-12-03T20:52:00.6108733Z Ignoring typing_extensions: markers 'python_version < "3.12"' don't match your environment
+2026-12-03T20:52:00.8690319Z Collecting dulwich==1.2.22 (from -r requirements-build.txt (line 4))
+2026-12-03T20:52:00.9000344Z   Downloading dulwich-1.2.22-py3-none-any.whl (763 kB)
+2026-12-03T20:52:00.9455102Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 763.6/763.6 kB 17.6 MB/s eta 0:00:00
+2026-12-03T20:52:00.9787888Z Collecting urllib3==2.8.0 (from -r requirements-build.txt (line 5))
+2026-12-03T20:52:00.9833669Z   Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+2026-12-03T20:52:00.9887188Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 135.7/135.7 kB 37.4 MB/s eta 0:00:00
+2026-12-03T20:52:01.2861646Z Installing collected packages: urllib3, dulwich
+2026-12-03T20:52:01.7877634Z Successfully installed dulwich-1.2.22 urllib3-2.8.0
+2026-12-03T20:52:01.8795082Z ##[end-action id=__self.__run;outcome=success;conclusion=success;duration_ms=2841]
+2026-12-03T20:52:01.8833590Z ##[group]Run sudo apt update
+2026-12-03T20:52:01.8833897Z [36;1msudo apt update[0m
+2026-12-03T20:52:01.8875443Z shell: /usr/bin/bash -e {0}
+2026-12-03T20:52:01.8875699Z env:
+2026-12-03T20:52:01.8875880Z   CC: cc
+2026-12-03T20:52:01.8876068Z   HOSTCC: cc
+2026-12-03T20:52:01.8876256Z   CXX: c++
+2026-12-03T20:52:01.8876437Z   HOSTCXX: c++
+2026-12-03T20:52:01.8876626Z   MAKE: make
+2026-12-03T20:52:01.8876819Z   COWGOL_LX386_PROVIDER: gnu
+2026-12-03T20:52:01.8877079Z   COWGOL_LXTHUMB2_PROVIDER: gnu
+2026-12-03T20:52:01.8877417Z   PYTHONPATH: /home/runner/work/_temp/cowgol-build-metadata
+2026-12-03T20:52:01.8877760Z ##[endgroup]
+2026-12-03T20:52:01.9247852Z 
+2026-12-03T20:52:01.9248629Z WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+2026-12-03T20:52:01.9249184Z 
+2026-12-03T20:52:01.9895676Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-03T20:52:02.0224893Z Hit:2 http://azure.archive.ubuntu.com/ubuntu noble InRelease
+2026-12-03T20:52:02.0240780Z Get:6 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease [3600 B]
+2026-12-03T20:52:02.0250692Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+2026-12-03T20:52:02.0280749Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+2026-12-03T20:52:02.0336655Z Get:5 http://azure.archive.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+2026-12-03T20:52:02.1676180Z Get:7 https://packages.microsoft.com/ubuntu/24.04/prod noble/main arm64 Packages [811 kB]
+2026-12-03T20:52:02.1921032Z Get:8 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 Packages [888 kB]
+2026-12-03T20:52:02.2165990Z Get:9 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1510 kB]
+2026-12-03T20:52:02.2238333Z Get:10 http://azure.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [323 kB]
+2026-12-03T20:52:02.2262663Z Get:11 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1728 kB]
+2026-12-03T20:52:02.2355765Z Get:12 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [348 kB]
+2026-12-03T20:52:02.2370877Z Get:13 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2010 kB]
+2026-12-03T20:52:02.2530929Z Get:14 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [455 kB]
+2026-12-03T20:52:02.2576446Z Get:15 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [59.6 kB]
+2026-12-03T20:52:02.2578141Z Get:16 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en [15.1 kB]
+2026-12-03T20:52:02.2951312Z Get:17 http://azure.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [31.2 kB]
+2026-12-03T20:52:02.3488314Z Get:18 http://azure.archive.ubuntu.com/ubuntu noble-security/main amd64 Packages [1263 kB]
+2026-12-03T20:52:02.3984396Z Get:19 http://azure.archive.ubuntu.com/ubuntu noble-security/main Translation-en [250 kB]
+2026-12-03T20:52:02.3987720Z Get:20 http://azure.archive.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1256 kB]
+2026-12-03T20:52:02.4051105Z Get:21 http://azure.archive.ubuntu.com/ubuntu noble-security/universe Translation-en [256 kB]
+2026-12-03T20:52:02.4062712Z Get:22 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1916 kB]
+2026-12-03T20:52:02.4149882Z Get:23 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted Translation-en [435 kB]
+2026-12-03T20:52:02.4190841Z Get:24 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [54.3 kB]
+2026-12-03T20:52:02.4193210Z Get:25 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse Translation-en [13.2 kB]
+2026-12-03T20:52:07.0737122Z Fetched 14.0 MB in 1s (10.1 MB/s)
+2026-12-03T20:52:08.4809260Z Reading package lists...
+2026-12-03T20:52:08.7778269Z Building dependency tree...
+2026-12-03T20:52:08.7785372Z Reading state information...
+2026-12-03T20:52:08.8023679Z 53 packages can be upgraded. Run 'apt list --upgradable' to see them.
+2026-12-03T20:52:08.8100535Z ##[group]Run sudo add-apt-repository ppa:vriviere/ppa -y
+2026-12-03T20:52:08.8101015Z [36;1msudo add-apt-repository ppa:vriviere/ppa -y[0m
+2026-12-03T20:52:08.8142109Z shell: /usr/bin/bash -e {0}
+2026-12-03T20:52:08.8142382Z env:
+2026-12-03T20:52:08.8142566Z   CC: cc
+2026-12-03T20:52:08.8142749Z   HOSTCC: cc
+2026-12-03T20:52:08.8142936Z   CXX: c++
+2026-12-03T20:52:08.8143115Z   HOSTCXX: c++
+2026-12-03T20:52:08.8143303Z   MAKE: make
+2026-12-03T20:52:08.8143498Z   COWGOL_LX386_PROVIDER: gnu
+2026-12-03T20:52:08.8143745Z   COWGOL_LXTHUMB2_PROVIDER: gnu
+2026-12-03T20:52:08.8144078Z   PYTHONPATH: /home/runner/work/_temp/cowgol-build-metadata
+2026-12-03T20:52:08.8144420Z ##[endgroup]
+2026-12-03T20:52:12.1207951Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-03T20:52:12.1554014Z Hit:6 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease
+2026-12-03T20:52:12.1557380Z Hit:2 http://azure.archive.ubuntu.com/ubuntu noble InRelease
+2026-12-03T20:52:12.1571816Z Hit:3 http://azure.archive.ubuntu.com/ubuntu noble-updates InRelease
+2026-12-03T20:52:12.1592786Z Hit:4 http://azure.archive.ubuntu.com/ubuntu noble-backports InRelease
+2026-12-03T20:52:12.1593984Z Hit:5 http://azure.archive.ubuntu.com/ubuntu noble-security InRelease
+2026-12-03T20:52:17.6575010Z Ign:7 https://ppa.launchpadcontent.net/vriviere/ppa/ubuntu noble InRelease
+2026-12-03T20:52:28.9916283Z Err:7 https://ppa.launchpadcontent.net/vriviere/ppa/ubuntu noble InRelease
+2026-12-03T20:52:28.9917074Z   503  Service Unavailable [IP: 185.125.189.188 443]
+2026-12-03T20:52:33.2988277Z Reading package lists...
+2026-12-03T20:52:33.3154916Z W: Failed to fetch https://ppa.launchpadcontent.net/vriviere/ppa/ubuntu/dists/noble/InRelease  503  Service Unavailable [IP: 185.125.189.188 443]
+2026-12-03T20:52:33.3156351Z W: Some index files failed to download. They have been ignored, or old ones used instead.
+2026-12-03T20:52:33.3167538Z Repository: 'Types: deb
+2026-12-03T20:52:33.3167970Z URIs: https://ppa.launchpadcontent.net/vriviere/ppa/ubuntu/
+2026-12-03T20:52:33.3168327Z Suites: noble
+2026-12-03T20:52:33.3168534Z Components: main
+2026-12-03T20:52:33.3168737Z '
+2026-12-03T20:52:33.3168919Z Description:
+2026-12-03T20:52:33.3169161Z PPA for the m68k-atari-mint cross-tools.
+2026-12-03T20:52:33.3169879Z See http://vincent.riviere.free.fr/soft/m68k-atari-mint/ubuntu.php for instructions.
+2026-12-03T20:52:33.3170520Z More info: https://launchpad.net/~vriviere/+archive/ubuntu/ppa
+2026-12-03T20:52:33.3170864Z Adding repository.
+2026-12-03T20:52:33.3832583Z ##[group]Run sudo apt install -y moreutils lua5.1 libz80ex-dev flex libbsd-dev libreadline-dev bison binutils-arm-linux-gnueabihf binutils-i686-linux-gnu binutils-powerpc-linux-gnu binutils-m68k-atari-mint binutils-m68k-linux-gnu qemu-user gpp 64tass libfl-dev nasm
+2026-12-03T20:52:33.3834557Z [36;1msudo apt install -y moreutils lua5.1 libz80ex-dev flex libbsd-dev libreadline-dev bison binutils-arm-linux-gnueabihf binutils-i686-linux-gnu binutils-powerpc-linux-gnu binutils-m68k-atari-mint binutils-m68k-linux-gnu qemu-user gpp 64tass libfl-dev nasm[0m
+2026-12-03T20:52:33.3877543Z shell: /usr/bin/bash -e {0}
+2026-12-03T20:52:33.3877801Z env:
+2026-12-03T20:52:33.3877988Z   CC: cc
+2026-12-03T20:52:33.3878181Z   HOSTCC: cc
+2026-12-03T20:52:33.3878376Z   CXX: c++
+2026-12-03T20:52:33.3878556Z   HOSTCXX: c++
+2026-12-03T20:52:33.3878749Z   MAKE: make
+2026-12-03T20:52:33.3878948Z   COWGOL_LX386_PROVIDER: gnu
+2026-12-03T20:52:33.3879204Z   COWGOL_LXTHUMB2_PROVIDER: gnu
+2026-12-03T20:52:33.3879756Z   PYTHONPATH: /home/runner/work/_temp/cowgol-build-metadata
+2026-12-03T20:52:33.3880116Z ##[endgroup]
+2026-12-03T20:52:33.4042514Z 
+2026-12-03T20:52:33.4043237Z WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+2026-12-03T20:52:33.4043849Z 
+2026-12-03T20:52:33.4152287Z Reading package lists...
+2026-12-03T20:52:33.7407692Z Building dependency tree...
+2026-12-03T20:52:33.7415818Z Reading state information...
+2026-12-03T20:52:33.8773464Z E: Unable to locate package binutils-m68k-atari-mint
+2026-12-03T20:52:33.8804854Z ##[error]Process completed with exit code 100.
+2026-12-03T20:52:33.8913666Z ##[group]Run actions/upload-artifact@v4
+2026-12-03T20:52:33.8913961Z with:
+2026-12-03T20:52:33.8914172Z   name: amigacpm-image-qualification
+2026-12-03T20:52:33.8915473Z   path: .obj/amigacpm-image-test/receipt.json
+.obj/amigacpm-image-test/*.stdout
+.obj/amigacpm-image-test/*.stderr
+.obj/amigacpm-image-test/*.68k
+.obj/amigacpm-image-test/*.s
+.obj/amigacpm-build-test/receipt.json
+.obj/amigacpm-build-test/*.log
+.obj/amigacpm-build-test/*.stdout
+.obj/amigacpm-build-test/*.stderr
+.obj/amigacpm-build-test/reference/
+
+2026-12-03T20:52:33.8916790Z   include-hidden-files: true
+2026-12-03T20:52:33.8917037Z   if-no-files-found: error
+2026-12-03T20:52:33.8917272Z   compression-level: 6
+2026-12-03T20:52:33.8917489Z   overwrite: false
+2026-12-03T20:52:33.8917690Z env:
+2026-12-03T20:52:33.8917869Z   CC: cc
+2026-12-03T20:52:33.8918063Z   HOSTCC: cc
+2026-12-03T20:52:33.8918248Z   CXX: c++
+2026-12-03T20:52:33.8918428Z   HOSTCXX: c++
+2026-12-03T20:52:33.8918616Z   MAKE: make
+2026-12-03T20:52:33.8918844Z   COWGOL_LX386_PROVIDER: gnu
+2026-12-03T20:52:33.8919138Z   COWGOL_LXTHUMB2_PROVIDER: gnu
+2026-12-03T20:52:33.8919456Z   PYTHONPATH: /home/runner/work/_temp/cowgol-build-metadata
+2026-12-03T20:52:33.8920056Z ##[endgroup]
+2026-12-03T20:52:34.0709076Z (node:3112) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T20:52:34.0710177Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T20:52:34.0763627Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-03T20:52:34.0776730Z The least common ancestor is /home/runner/work/cowgol/cowgol/.obj. This will be the root directory of the artifact
+2026-12-03T20:52:34.0797587Z ##[error]No files were found with the provided path: .obj/amigacpm-image-test/receipt.json
+.obj/amigacpm-image-test/*.stdout
+.obj/amigacpm-image-test/*.stderr
+.obj/amigacpm-image-test/*.68k
+.obj/amigacpm-image-test/*.s
+.obj/amigacpm-build-test/receipt.json
+.obj/amigacpm-build-test/*.log
+.obj/amigacpm-build-test/*.stdout
+.obj/amigacpm-build-test/*.stderr
+.obj/amigacpm-build-test/reference/. No artifacts will be uploaded.
+2026-12-03T20:52:34.0983200Z ##[group]Run actions/upload-artifact@v4
+2026-12-03T20:52:34.0983506Z with:
+2026-12-03T20:52:34.0983730Z   name: cowasm-z80-native-qualification
+2026-12-03T20:52:34.0984082Z   path: .obj/cowasmz80-qualification/
+.obj/cowasmz80-hosted/
+
+2026-12-03T20:52:34.0984427Z   if-no-files-found: warn
+2026-12-03T20:52:34.0984666Z   compression-level: 6
+2026-12-03T20:52:34.0984896Z   overwrite: false
+2026-12-03T20:52:34.0985118Z   include-hidden-files: false
+2026-12-03T20:52:34.0985348Z env:
+2026-12-03T20:52:34.0985528Z   CC: cc
+2026-12-03T20:52:34.0985708Z   HOSTCC: cc
+2026-12-03T20:52:34.0985894Z   CXX: c++
+2026-12-03T20:52:34.0986078Z   HOSTCXX: c++
+2026-12-03T20:52:34.0986301Z   MAKE: make
+2026-12-03T20:52:34.0986502Z   COWGOL_LX386_PROVIDER: gnu
+2026-12-03T20:52:34.0986745Z   COWGOL_LXTHUMB2_PROVIDER: gnu
+2026-12-03T20:52:34.0987075Z   PYTHONPATH: /home/runner/work/_temp/cowgol-build-metadata
+2026-12-03T20:52:34.0987415Z ##[endgroup]
+2026-12-03T20:52:34.2904308Z (node:3125) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T20:52:34.2905082Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T20:52:34.2947413Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-03T20:52:34.2955301Z The least common ancestor is /home/runner/work/cowgol/cowgol/.obj. This will be the root directory of the artifact
+2026-12-03T20:52:34.2960315Z ##[warning]No files were found with the provided path: .obj/cowasmz80-qualification/
+.obj/cowasmz80-hosted/. No artifacts will be uploaded.
+2026-12-03T20:52:34.3160064Z Post job cleanup.
+2026-12-03T20:52:34.4224336Z [command]/usr/bin/git version
+2026-12-03T20:52:34.4277791Z git version 2.56.1
+2026-12-03T20:52:34.4319791Z Temporarily overriding HOME='/home/runner/work/_temp/bd27f942-c914-4298-837c-410a2be0f141' before making global git config changes
+2026-12-03T20:52:34.4321161Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T20:52:34.4325658Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cowgol/cowgol
+2026-12-03T20:52:34.4373228Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T20:52:34.4416516Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T20:52:34.4743081Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T20:52:34.4782002Z http.https://github.com/.extraheader
+2026-12-03T20:52:34.4794938Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-03T20:52:34.4854454Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T20:52:34.5318938Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T20:52:34.5372724Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T20:52:34.5890657Z Cleaning up orphan processes
+2026-12-03T20:52:34.6256168Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

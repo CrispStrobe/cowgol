@@ -1,0 +1,44 @@
+{
+  "observedUtc": "2026-12-03T16:41:48.967016+00:00",
+  "currentMain": "ed7ba7e5b5a5087ea5d204488daf9baaacfeedc2",
+  "currentMaster": "ed7ba7e5b5a5087ea5d204488daf9baaacfeedc2",
+  "onlyOpenPullRequest": 72,
+  "pullRequest72": {
+    "head": "852248485abb1dc00dccbdae85480c3ac66202aa",
+    "base": "ed7ba7e5b5a5087ea5d204488daf9baaacfeedc2",
+    "preview": "b581e8586c72f2eaa09bf9db35513aaa1c6e2bd7",
+    "tree": "a4ad63ebfe6a88db30b0e5d0b24436f98be1569b",
+    "state": "open",
+    "draft": false,
+    "mergeable": true,
+    "reviews": 0,
+    "reviewThreads": 0,
+    "previewFirstParent": "6ebaaa292ffb0454f400f927b204b759df913246"
+  },
+  "prospectiveMerge": {
+    "returncode": 0,
+    "tree": "a4ad63ebfe6a88db30b0e5d0b24436f98be1569b",
+    "equalsFrozenEvidenceHeadTree": true,
+    "equalsCurrentPreviewTree": true,
+    "sourceConflict": false
+  },
+  "integratedPullRequests": [
+    68,
+    70,
+    71
+  ],
+  "integratedImplementationAncestorsVerified": true,
+  "finalEvidenceBranch": {
+    "name": "work/desktop-native-final-evidence-20261203",
+    "head": "a48a0512eeb31f1fddcaf8f1a13b384fcf4c953e",
+    "tree": "30c13156b1968c9d48c41654b9475363d5d3d024"
+  },
+  "branchCounts": {
+    "before": 152,
+    "after": 153
+  },
+  "otherConcurrentWorkObserved": false,
+  "scope": "Live refs, GitHub PR/review state and static Git-object/merge-tree reconciliation only. Does not claim PR72 hosted gate completion or perform any remote mutation.",
+  "finalRefsObservedUtc": "2026-12-03T16:42:40.553545+00:00",
+  "previewAttribution": "The live refs/pull/72/merge and connector preview remain b581e858 from the former stacked base6ebaaa29. PR metadata is retargeted to main ated7ba7e5. The independently calculated prospective merge with actual main is still the exacta4ad63eb tree, so this is a source-identity distinction, not a content conflict."
+}

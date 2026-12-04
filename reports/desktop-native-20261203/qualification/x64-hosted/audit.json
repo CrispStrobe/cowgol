@@ -1,0 +1,270 @@
+{
+  "repository": "CrispStrobe/cowgol",
+  "pullRequest": 71,
+  "runId": 47138930394,
+  "jobId": 144368738732,
+  "conclusion": "success",
+  "head": "6ebaaa292ffb0454f400f927b204b759df913246",
+  "testedPreview": "fd9005777fd9e0a3210c81d480536f4bd178fe22",
+  "qualifiedTree": "1f10614467ace62a827ff13c56f9e5658ec4e786",
+  "host": {
+    "system": "Linux",
+    "release": "7.0.0-1020-azure",
+    "architecture": "x86_64",
+    "runnerArchitecture": "X64"
+  },
+  "provider": {
+    "schemaVersion": 1,
+    "profile": "clang-lld-static-musl",
+    "architecture": "x86_64",
+    "compiler": [
+      "/usr/bin/clang"
+    ],
+    "compilerVersion": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+    "linker": "/usr/bin/ld.lld",
+    "linkerVersion": "Ubuntu LLD 18.1.3 (compatible with GNU linkers)",
+    "muslInclude": "/usr/include/x86_64-linux-musl",
+    "providerInputs": [
+      {
+        "name": "clang",
+        "path": "/usr/lib/llvm-18/bin/clang",
+        "size": 140592,
+        "sha256": "8ef402d453d1ba4902e4ee0f0f847f6cfa01400c95aa43c24e97818b9c0e3f45"
+      },
+      {
+        "name": "lld",
+        "path": "/usr/lib/llvm-18/bin/lld",
+        "size": 5195712,
+        "sha256": "7ad9a0e8fe6d0e79b71172d731e33872c0274e49fceb7b516d774876d5a58ade"
+      }
+    ],
+    "headerTrees": [
+      {
+        "name": "musl",
+        "path": "/usr/include/x86_64-linux-musl",
+        "fileCount": 218,
+        "sha256": "2b02b76c4d67a86506eb382182165c5ce9ce51728d2fb7ecc09a2de77d032be0"
+      },
+      {
+        "name": "clang",
+        "path": "/usr/lib/llvm-18/lib/clang/18/include",
+        "fileCount": 254,
+        "sha256": "229634055847ed2ab617fabef8e18e51d186e1545ddf8512ae2f4d56c3d1fc56"
+      }
+    ],
+    "runtimeInputs": [
+      {
+        "name": "crt1.o",
+        "path": "/usr/lib/x86_64-linux-musl/crt1.o",
+        "size": 5376,
+        "sha256": "cd9d980a578167aa114f94272814608d6868eb7417fb4c6014166f8d3080b203"
+      },
+      {
+        "name": "crti.o",
+        "path": "/usr/lib/x86_64-linux-musl/crti.o",
+        "size": 2632,
+        "sha256": "d92d0ca1f8ae3c6fa11ae848e93da11dac9f090981bb831d60c86ae99a9aff13"
+      },
+      {
+        "name": "libc.a",
+        "path": "/usr/lib/x86_64-linux-musl/libc.a",
+        "size": 2604238,
+        "sha256": "657e951f4c1d02ecac4e424222034c84a189f361b090f1284f255b3ac4480d5c"
+      },
+      {
+        "name": "crtn.o",
+        "path": "/usr/lib/x86_64-linux-musl/crtn.o",
+        "size": 2576,
+        "sha256": "6152eb43c1a39390a105eb459701e2606c4f7c3c4b17b8b2cad83cb690cb5670"
+      },
+      {
+        "name": "compiler-rt",
+        "path": "/usr/lib/llvm-18/lib/clang/18/lib/linux/libclang_rt.builtins-x86_64.a",
+        "size": 261892,
+        "sha256": "52f850cf79b9cda0b00b78aa2fed86bae6947e596cc7cafb52dba4fd88acb07d"
+      }
+    ]
+  },
+  "fullLogTestMethodCounts": [
+    19,
+    14,
+    10,
+    5,
+    25,
+    5,
+    25,
+    6,
+    6,
+    3,
+    9
+  ],
+  "fullLogTestMethodsTotal": 127,
+  "unexpectedSkips": 0,
+  "integrationMethods": 5,
+  "copiedSourceBindings": 3730,
+  "distinctCopiedSources": 746,
+  "independentStaticX86_64ElfInspections": 20,
+  "providerDescriptionsAgree": true,
+  "cases": {
+    "core_and_cpm_package_inputs_use_the_direct_host_route": {
+      "passed": true,
+      "sourceInventory": "source-inputs.json",
+      "sourceInventorySha256": "7ecef4e98d1b784b3d1e760b8f78c761ac1383aafd7790a3c086dc40e7e9db5a",
+      "sourceFileCount": 746,
+      "hostFixtureExecutions": 46,
+      "bootstrapCandidatesBuilt": true,
+      "cpmPackageInputsSha256": {
+        "bin/cowfe-for-16bit-with-nncgen": "3f28bd29b65d4a7e81b800934c27a27da9c411f9d439751541577b2e8beef96a",
+        "bin/cowbe-for-8080-with-ncgen": "a897b1bf2113d3ec85f4b8e56256a8866115dd797a18fd37930dcd9e6ba8caf8",
+        "bin/cowbe-for-z80-with-ncgen": "7fcdb69035964098722f2098596fb99a3d2d1fe7a548fd6096d668900723eea6",
+        "bin/cowlink-for-ncpm-with-ncgen": "bf2010c5b4641e76060ddfa3a640315dcedc4b3e72afa6062c86f4b63c2e836b",
+        "bin/cowlink-for-ncpmz-with-ncgen": "3e8df10cbd95efa2598c5b401c164508706f53cdd076585ea6d7e0b1600f2769",
+        "bin/cowasm-for-8080-with-nncgen": "dde3e119f12ad025dc0e659df7e555afb7db88e49f2c1779c00441adb8713646",
+        "bin/cowasm-for-z80-with-nncgen": "f07f050c00e8d6121edec8b2934655dea78cf3dfeafd1cafc9bfc05314fcd0b2",
+        ".obj/rt/cpm/+cowgolcoo/cowgol.coo": "9a399442cb2c81fe69364464bb6c1a2daea6061484a54c607292e6b3d71cfc65",
+        ".obj/rt/cpmz/+cowgolcoo/cowgol.coo": "f875590c436c6f6897ea1d2aade261a11831074f865a3042acb85b5084c9f85e"
+      },
+      "inspectedStaticCompilerStages": 7,
+      "unavailableNasmNotRequired": true,
+      "commandCount": 10
+    },
+    "explicit_compiler_bytes_invalidate_prior_success": {
+      "passed": true,
+      "sourceInventory": "source-inputs.json",
+      "sourceInventorySha256": "7ecef4e98d1b784b3d1e760b8f78c761ac1383aafd7790a3c086dc40e7e9db5a",
+      "sourceFileCount": 746,
+      "selectedCompilerRoles": [
+        "cc",
+        "hostcc",
+        "cxx",
+        "hostcxx"
+      ],
+      "sameSizeTimestampProviderMutation": true,
+      "failedBuildPreservesImage": true,
+      "providerPathsContainSpaces": true,
+      "recovery": true,
+      "unchangedBuildsAreNoOps": true,
+      "commandCount": 6
+    },
+    "nasm_selection_and_bytes_invalidate_dos_images": {
+      "passed": true,
+      "sourceInventory": "source-inputs.json",
+      "sourceInventorySha256": "7ecef4e98d1b784b3d1e760b8f78c761ac1383aafd7790a3c086dc40e7e9db5a",
+      "sourceFileCount": 746,
+      "dosImages": 6,
+      "dosImageSha256": {
+        "argv": "259aeb4031b2a09048932e642cdb56b462e9d855bd9086199ad721809714d8ea",
+        "file": "f44b4c720d4ae1301c5034f4a61dfbd4015509878f93f6fd2127cb66639cc976",
+        "filetester": "cee52d446a759c1bd150aeb994f2f18bbb19bde90dd5844b0c0d999aa69b7598",
+        "helloworld": "9d0afd9d4e005a5ac4a6144da91d4c4540f5427f74007fb35daef74f558fe289",
+        "icando": "24064a450c3704d4c3d97d06dc20cdae0ac60a12b7b0e4af4b274fe9de1d8435",
+        "mandel": "914e9c3d71312760a420935794baffa55ba5f1178824e0b0e23753a3650b9f28"
+      },
+      "explicitProviderOutsidePath": true,
+      "providerPathsContainSpaces": true,
+      "defaultPathSelectionInvalidates": true,
+      "sameSizeTimestampProviderMutation": true,
+      "failedBuildPreservesImages": true,
+      "recovery": true,
+      "rawDosGoalBindsProvider": true,
+      "rawCompilerStageDoesNotRequireNasm": true,
+      "unchangedBuildsAreNoOps": true,
+      "commandCount": 10
+    },
+    "production_images_survive_graph_failures_and_same_timestamp_edits": {
+      "passed": true,
+      "sourceInventory": "source-inputs.json",
+      "sourceInventorySha256": "7ecef4e98d1b784b3d1e760b8f78c761ac1383aafd7790a3c086dc40e7e9db5a",
+      "sourceFileCount": 746,
+      "productionImages": 48,
+      "imageSha256": {
+        "bin/examples/argv-for-ncgen.exe": "a9005887def82f2e9940a049a6f6171cb37de5c6cece73cce47bbec01b4feea6",
+        "bin/examples/file-for-ncgen.exe": "df181c70e6ac30e1a8301fe7eac28f38069b964ff5e13d689014e34f901a368f",
+        "bin/examples/filetester-for-ncgen.exe": "04b8bde6d95caba7ff0e18d547f077af88fc11fd0df88014a953f3c3ac435185",
+        "bin/examples/helloworld-for-ncgen.exe": "14487da17cd13941b6c518119488b7dde36d4ceb827413c4495f2211a6600586",
+        "bin/examples/icando-for-ncgen.exe": "6473f868bf7ff9fb1347fde96b280ed1d938a6b60363bce43cfa6bf63b985200",
+        "bin/examples/mandel-for-ncgen.exe": "e3bc7f8db71d3ecb3d6874e02807658d47d212de05cd5243322058cc90303bef",
+        "bin/examples/argv-for-nncgen.exe": "b1eb63c52b577fa3a67c11066998373cbec724eb6da2617564cda7177de53ca3",
+        "bin/examples/file-for-nncgen.exe": "18e506a498dc4b285217f7d335c2f6c9096ee1790fa455b0dcd2a23f5f863cae",
+        "bin/examples/filetester-for-nncgen.exe": "e67b984f6312cea6b4eff5d72fe7108a6650d02b00873c08b6f9f99deee6fb93",
+        "bin/examples/helloworld-for-nncgen.exe": "d7a7bd9323eefcab5fdae85e33dfd03e21bfc5491a34a910a09c5c9039bcfd95",
+        "bin/examples/icando-for-nncgen.exe": "141b747c962f401061a7a3a9fcc1355b298d3813986e7741bc48ac3d6f850284",
+        "bin/examples/mandel-for-nncgen.exe": "cda88d9ee318a2799bbefcf4b845bb2e595568b42865cca294c7151a533f77db",
+        "bin/examples/argv-for-ncpm.com": "47952a26796587fbb33ce1708e956d8d1ba5786e64ace4345e10d9c93c41255a",
+        "bin/examples/file-for-ncpm.com": "b5a93f1cf755092c79a4479de40feaebe99b177ab968d4d6f7f93df25a92a6f8",
+        "bin/examples/filetester-for-ncpm.com": "518728f83c2f48d51facc81a40cc53ada3298c69e6b5090a5948bcac8dad4e33",
+        "bin/examples/helloworld-for-ncpm.com": "db7578c8865e5ceb0a04fe7bd6f6f8c67151e121b7220ef1fe810551c7aae7fb",
+        "bin/examples/icando-for-ncpm.com": "54463c87b63331d0fb6844f3213364884f9404d89fa3152f2e1ca15baf2b8fa4",
+        "bin/examples/mandel-for-ncpm.com": "8a4bd9dad12778b9f10f050ba8798409f4f6ae3ec6359a854316d5ce27abeb7b",
+        "bin/examples/argv-for-ncpmz.com": "53d1d9a7c1b1feeb9afc848b3ff7efae5d5c4bfa83bd74588eb3d08a7d2453bb",
+        "bin/examples/file-for-ncpmz.com": "14a48905eb8b0b479aae72ecc62266273eb0cf5bca56327738b9052197023030",
+        "bin/examples/filetester-for-ncpmz.com": "e536629096e7740a3cbac7820301a9dd6575f1b03788a85bc50aa4d5504f0924",
+        "bin/examples/helloworld-for-ncpmz.com": "1350115d2f9837f2c52290ab16778e044b575733b70716e28e30ebfd3675da34",
+        "bin/examples/icando-for-ncpmz.com": "dbd02ba9a40abba7f1cc79e4e20cb32bd357048e6b6729544ed56c9dcbc3823d",
+        "bin/examples/mandel-for-ncpmz.com": "a5340d496dc3ec2a7c99eace50ccd2bb081898ef2b30f09543be9b6be92afdbc",
+        "bin/examples/argv-for-unixv7.exe": "7c499ac2661ac35dccc5141d52036c9b6e23533482cd6a644c0e7f4c097793ae",
+        "bin/examples/file-for-unixv7.exe": "04171b55c85eecdde00dfa50b301606e92edc04eb6cfd18b8474804ec0499831",
+        "bin/examples/filetester-for-unixv7.exe": "26cac48fe7da3697fb632302efe354f1ca0c2a118a72464e7fe0b61e80268c45",
+        "bin/examples/helloworld-for-unixv7.exe": "9e0206fdee77966b38b7b0d6a1fdce80d0d175d2257170ad2891705a8dfd2ac0",
+        "bin/examples/icando-for-unixv7.exe": "c5494d804dc9d811652988d6f168075bc3c398c43ad21e71a2141c5c86a405c5",
+        "bin/examples/mandel-for-unixv7.exe": "1bb9189bcac9e3a7a85a176c02d88b8aa49063f834c8c2be303863551243c461",
+        "bin/examples/argv-for-bk10dx.exe": "a5a03091e3981060283f71226e73dd9c88c093eae27df69c61120964e6f67f1d",
+        "bin/examples/file-for-bk10dx.exe": "9dd7aaf14ada82c94c0d3e117f20eff6afd9acafb1060c631002337aff26b617",
+        "bin/examples/filetester-for-bk10dx.exe": "b52fa5742c9a919828ec661e6052a8a76fde05c679ec15f4694ae01278ab5cca",
+        "bin/examples/helloworld-for-bk10dx.exe": "e0542820f4389fd618d988cfeb9990205cabc8bcc79ce74b79577e46e15108a2",
+        "bin/examples/icando-for-bk10dx.exe": "0ef3f86a264333371613e682cd268d7f547794e90f7189338842dd7cd43d7f19",
+        "bin/examples/mandel-for-bk10dx.exe": "71d2e3a51f9d1dbb56a6f5b590f6f23eb47f59dec87127be490743536f0ddab8",
+        "bin/examples/argv-for-fuzix6303.exe": "192b7ba7d91ab76044a284941901e8a32cbba2e1d58673d48ff9c34bb664124c",
+        "bin/examples/file-for-fuzix6303.exe": "6ef4e2a9a6fd8fe6ec47bc4b15fa705ff14f8201b010104e77e3b5fa0fb5b8cc",
+        "bin/examples/filetester-for-fuzix6303.exe": "07103791fc2bc09155b996cc4c8828a5bb859da35f65b9f5e893dbcfcd18c579",
+        "bin/examples/helloworld-for-fuzix6303.exe": "8b58354a6d71bb43e27d2dc69a9338faa19c3497ff00aae200b45d9820bc4c65",
+        "bin/examples/icando-for-fuzix6303.exe": "789cfdfeca28def047c978331f5c01ae6a17fbd0a0c97aa32baef61351ef16f3",
+        "bin/examples/mandel-for-fuzix6303.exe": "cf0d3c8d362559dd41fdfd27adf4184fffcece95195a26dc272143861bb06b0e",
+        "bin/examples/argv-for-msdos.exe": "259aeb4031b2a09048932e642cdb56b462e9d855bd9086199ad721809714d8ea",
+        "bin/examples/file-for-msdos.exe": "f44b4c720d4ae1301c5034f4a61dfbd4015509878f93f6fd2127cb66639cc976",
+        "bin/examples/filetester-for-msdos.exe": "cee52d446a759c1bd150aeb994f2f18bbb19bde90dd5844b0c0d999aa69b7598",
+        "bin/examples/helloworld-for-msdos.exe": "9d0afd9d4e005a5ac4a6144da91d4c4540f5427f74007fb35daef74f558fe289",
+        "bin/examples/icando-for-msdos.exe": "24064a450c3704d4c3d97d06dc20cdae0ac60a12b7b0e4af4b274fe9de1d8435",
+        "bin/examples/mandel-for-msdos.exe": "914e9c3d71312760a420935794baffa55ba5f1178824e0b0e23753a3650b9f28"
+      },
+      "executedHostTargets": [
+        "ncgen",
+        "nncgen"
+      ],
+      "inspectedStaticHostImages": 12,
+      "sameSizeTimestampMetadataMutations": 2,
+      "aliasesPreserveImages": true,
+      "failedGraphPreservesImages": true,
+      "recovery": true,
+      "commandCount": 25
+    },
+    "profile_selection_and_invalid_requests": {
+      "passed": true,
+      "sourceInventory": "source-inputs.json",
+      "sourceInventorySha256": "7ecef4e98d1b784b3d1e760b8f78c761ac1383aafd7790a3c086dc40e7e9db5a",
+      "sourceFileCount": 746,
+      "generateOnlyProfiles": 6,
+      "rejectedRequests": 5,
+      "alternateObjectDirectory": true,
+      "explicitBuildVariable": true,
+      "commandCount": 12
+    }
+  },
+  "headPreviewComparison": "One merge commit ahead, no changed files, not truncated",
+  "hostFixtureExecutionsVerifiedInCoreLog": 46,
+  "productionImagesWithRecordedHashes": 48,
+  "integrationCommands": 63,
+  "expectedFailedCommands": 12,
+  "archive": {
+    "path": "cowgol-linux-x86_64-6ebaaa29.zip",
+    "bytes": 298148,
+    "sha256": "3c68bc1d1b0dec52e1c51b0a446fe39b983d03a4103636846e35e0be0ec39ee3",
+    "files": 75
+  },
+  "jobLog": {
+    "path": "job-144368738732.log",
+    "bytes": 68910,
+    "sha256": "4189bef1d470148b1a40d96044d47100fe2704a7ec8b214b38cd0b98089ab04a"
+  },
+  "scope": "Hosted native Linux x86-64 normal-provider build and execution; no desktop SDK/release qualification inferred."
+}

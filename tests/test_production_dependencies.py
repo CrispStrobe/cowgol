@@ -227,6 +227,22 @@ class ProductionDependencyCoverageTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "licence evidence changed: COPYING"):
             VERIFY.validate(ROOT, inventory)
 
+    def test_rc2014_supplier_notice_and_import_record_are_bound(self):
+        # The supplier's GPLv3 COPYING file was added in EmulatorKit 735a348.
+        supplier_sha256 = "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+        notice = "third_party/rc2014emu/COPYING"
+        provenance = "third_party/rc2014emu/UPSTREAM.md"
+        records = {record["path"]: record["sha256"] for record in self.inventory["licenseEvidenceFiles"]}
+        self.assertEqual(records[notice], supplier_sha256)
+        self.assertIn(provenance, records)
+        self.assertTrue({notice, provenance}.issubset(self.inventory["components"]["rc2014emu"]["evidence"]))
+        inventory = self.changed()
+        for record in inventory["licenseEvidenceFiles"]:
+            if record["path"] == notice:
+                record["sha256"] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "licence evidence changed: third_party/rc2014emu/COPYING"):
+            VERIFY.validate(ROOT, inventory)
+
     def test_duplicate_json_keys_are_rejected(self):
         with self.assertRaisesRegex(ValueError, "duplicate JSON member: policy"):
             VERIFY.json.loads('{"policy": false, "policy": true}',

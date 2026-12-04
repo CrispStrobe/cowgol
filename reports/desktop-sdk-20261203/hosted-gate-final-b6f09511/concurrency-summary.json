@@ -1,0 +1,85 @@
+{
+  "recordedAt": "2026-12-03T20:55:06.097315+00:00",
+  "workflowId": 433514585,
+  "workflowName": "C/C++ CI",
+  "configuredGroup": "${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}",
+  "actualPullRequestGroup": "C/C++ CI-74",
+  "cancelInProgress": true,
+  "statusTotals": {
+    "in-progress": 0,
+    "queued": 1,
+    "waiting": 0,
+    "pending": 0
+  },
+  "queuedRuns": [
+    {
+      "id": 46919258713,
+      "head_branch": "work/l04b-qualification-20261202",
+      "head_sha": "1f66767ee4e1fb2e0e6e60f133d7c10da26e155e",
+      "status": "queued",
+      "conclusion": null,
+      "event": "pull_request",
+      "pull_requests": []
+    }
+  ],
+  "supersededDesktopRunsInLatest100": [
+    {
+      "id": 47183088740,
+      "head_sha": "2aee6396f4ab462b080ed3ae7838b05692cbe29e",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "created_at": "2026-12-03T19:16:05Z",
+      "updated_at": "2026-12-03T19:26:53Z"
+    },
+    {
+      "id": 47180565624,
+      "head_sha": "2aee6396f4ab462b080ed3ae7838b05692cbe29e",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "created_at": "2026-12-03T19:02:27Z",
+      "updated_at": "2026-12-03T19:16:07Z"
+    },
+    {
+      "id": 47174042988,
+      "head_sha": "f0d6fe41343336e9ff7bbb88af9fbf660b9ff5a6",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "created_at": "2026-12-03T18:27:43Z",
+      "updated_at": "2026-12-03T19:02:30Z"
+    },
+    {
+      "id": 47173247311,
+      "head_sha": "c54e7b9ebb2ac3ea5a957bbcf5b0e756c5881ffe",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "created_at": "2026-12-03T18:23:30Z",
+      "updated_at": "2026-12-03T18:27:44Z"
+    },
+    {
+      "id": 47172949029,
+      "head_sha": "f6a0c57d3b58e046bfae7dc6de245d6d32fa95fe",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "created_at": "2026-12-03T18:21:56Z",
+      "updated_at": "2026-12-03T18:23:31Z"
+    },
+    {
+      "id": 47171332556,
+      "head_sha": "38145101bc9c3b001fc88a8bfa2bd8b078d48d93",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "created_at": "2026-12-03T18:13:28Z",
+      "updated_at": "2026-12-03T18:22:02Z"
+    },
+    {
+      "id": 47170686207,
+      "head_sha": "8ae366202b6451b27bf1bc5071ea717808dd8211",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "created_at": "2026-12-03T18:10:04Z",
+      "updated_at": "2026-12-03T18:13:29Z"
+    }
+  ],
+  "interpretation": "No currently active superseded PR74 run is observable in these listings. The current job acquired a runner after 23 minutes 10 seconds and failed package installation. These observations do not establish the scheduler cause of the earlier queue; no concurrency cleanup is justified by the captured active-run listings.",
+  "rawEvidenceArchiveMember": "cpp-workflow-concurrency-triage.json"
+}

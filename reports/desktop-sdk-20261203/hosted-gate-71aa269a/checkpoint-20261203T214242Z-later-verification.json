@@ -1,0 +1,76 @@
+{
+  "recordedAt": "2026-12-03T21:46:25.430601+00:00",
+  "checkpointObservedUtc": "2026-12-03 21:42:42 UTC",
+  "localVerificationExecuted": true,
+  "allReturnedGitBlobShasAndUtf8SizesMatch": true,
+  "files": [
+    {
+      "path": "README.md",
+      "gitBlobSha": "76a26830f2662cc18b012bc009903347a3b07c14",
+      "sha256": "35e17d8d305a25074975b7cd655e35b2e7fea308baa804c83b112c23f17cd088",
+      "bytes": 4386
+    },
+    {
+      "path": "job-logs/144609763429.log",
+      "gitBlobSha": "d7811af5fb837df8091085d623b45c58b8ad56f9",
+      "sha256": "f60991dcc6865ef935d9fe6f8883bb9ba929ed3bafc032947b9ac184c9e2556c",
+      "bytes": 121401
+    },
+    {
+      "path": "job-logs/144609760649.log",
+      "gitBlobSha": "9c9f6165adcced983923f34579dd7447654e9c21",
+      "sha256": "c2c610c38e61c57a82aa4a61b98de901c052c1a7723e5d7aa3e137fa54fafd0e",
+      "bytes": 38247
+    },
+    {
+      "path": "job-logs/144609764959.log",
+      "gitBlobSha": "2d32f744548b43b3c1448438343e5e394be8ffc0",
+      "sha256": "4bf7c63b654c07f9a0abaac7dc0d85210eba29c1f16def0fc520e489d0a7a5fd",
+      "bytes": 40773
+    },
+    {
+      "path": "api-snapshot.json",
+      "gitBlobSha": "3b6bf4cb5709d85f85b9c49a04237a3b94172485",
+      "sha256": "2e2df071c4e6e56cfcc07e5f7df9ea5857b65f7fa2a8b902184d2e5cbe0435d8",
+      "bytes": 82278
+    },
+    {
+      "path": "matrix.json",
+      "gitBlobSha": "4d5af1ccf5a6517ac5353045198236ed8e156f90",
+      "sha256": "dde2e2bb0318f3ebb2ec3fa3057d19dd4a2560e1b1d69c7705243024b6060a1c",
+      "bytes": 7242
+    },
+    {
+      "path": "expected-jobs.json",
+      "gitBlobSha": "e8e99bcd5f03832ada6152f05ba630367faec70a",
+      "sha256": "9f2f2efbb3a762932a83a5f60c87a2866595dbf95e5e7ef843545d2846f6c7fb",
+      "bytes": 3027
+    },
+    {
+      "path": "source-binding.json",
+      "gitBlobSha": "b972cf3f1df462e9df18ed7a11cb2b748563f60c",
+      "sha256": "ea28a3449c3f98f7f485b5638702ec0cb7ac3d854eee8dc0143af2f69d8253e2",
+      "bytes": 6909
+    },
+    {
+      "path": "successful-log-bindings.json",
+      "gitBlobSha": "691a1764883658a4bd771b1a70baabb8bf85dae3",
+      "sha256": "3aa8ed8ea6208e78144ae8f4e90ac8c12d07881357b2681b2abfdbce91b83e15",
+      "bytes": 2632
+    },
+    {
+      "path": "artifact-metadata.json",
+      "gitBlobSha": "cb2956a2fc98cdbfbb2f31f2709df9bbc839b7bc",
+      "sha256": "eaf945e83dcffae1efa41625589b877259cecffe7d68ef2816eb0cfa41f33b05",
+      "bytes": 1457
+    },
+    {
+      "path": "manifest.json",
+      "gitBlobSha": "4d013117d087aac46013c826abd61c088218058c",
+      "sha256": "e64497bd2bf1ac1d5a28590f2fc2d6626ab798ab3c5788e14dbf91bfba4be29a",
+      "bytes": 2085
+    }
+  ],
+  "qualificationPassed": false,
+  "explanation": "API-only checkpoint preserved unchanged; later execution recovery permits independent file hashes and original artifact download, but complete gate and SDK byte audit remain pending."
+}

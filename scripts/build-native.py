@@ -23,7 +23,9 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 # Read the shared helper by filename; isolated checkouts must not reuse a
 # helper imported from another checkout or a stale timestamp-based .pyc.
-command_file_inputs = runpy.run_path(str(ROOT / "scripts/provider_identity.py"))["command_file_inputs"]
+identity_helpers = runpy.run_path(str(ROOT / "scripts/provider_identity.py"))
+command_file_inputs = identity_helpers["command_file_inputs"]
+write_changed = identity_helpers["write_changed"]
 REFERENCE_TOOLS = {"amigacpmemu", "apout", "ataritosemu", "cpmemu", "emu2",
                    "fuzix6303emu", "lx68kemu", "obpemu", "tubeemu", "zmac",
                    "djlink", "objdump", "bindiff"}
@@ -37,6 +39,7 @@ VARIABLES = {"OBJ", "CC", "CXX", "AR", "HOSTCC", "HOSTCXX", "HOSTAR", "CFLAGS",
              "NINJA", "NINJAFLAGS", "LUA", "PYTHON", "NASM", "PKG_CONFIG", "HOST_PKG_CONFIG",
              "AB_SANDBOX", "V", "VERBOSE", "COWGOL_INCLUDE_ZMAC_REFERENCE",
              "COWGOL_NEWGEN_LEXER", "COWGOL_NG_PREPROCESSOR",
+             "COWGOL_BBC_PROVIDER", "CA65", "LD65",
              "COWGOL_LX386_PROVIDER", "COWGOL_LX386_CLANG", "COWGOL_LX386_LLD",
              "COWGOL_LXTHUMB2_PROVIDER", "COWGOL_LXTHUMB2_CLANG", "COWGOL_LXTHUMB2_LLD"}
 
@@ -50,6 +53,10 @@ def default_providers(python=None):
 
 
 def select_profile(goals):
+    if "bbc-disk" in goals:
+        if len(goals) != 1:
+            raise ValueError("invoke bbc-disk separately from other build profiles")
+        return "bbc-disk", ["bbct"], [], ["+bbc-disk"]
     core = [goal for goal in goals if goal in ("core", "bootstrap-candidates")]
     package = [goal for goal in goals if goal == "cpm-package-inputs"]
     selected = [goal for goal in goals if goal.startswith(("target/", "check/"))]
@@ -94,19 +101,6 @@ def graph_sources():
                 if name == "build.py" or (dirname == "build" and name.endswith(".py")):
                     paths.add(Path(directory) / name)
     return sorted(path for path in paths if path.is_file())
-
-
-def write_changed(path, data):
-    if path.is_file() and path.read_bytes() == data:
-        return
-    with tempfile.NamedTemporaryFile(prefix=".cowgol-", dir=path.parent, delete=False) as stream:
-        temporary = Path(stream.name)
-        try:
-            stream.write(data)
-            stream.close()
-            temporary.replace(path)
-        finally:
-            temporary.unlink(missing_ok=True)
 
 
 def arguments(argv=None):
@@ -245,6 +239,14 @@ def build(args):
                 raise ValueError("DOS image production requires the selected NASM executable")
             description["nasm"] = nasm
             description["buildToolInputs"].extend(command_file_inputs("nasm", shlex.join([nasm])))
+        if "scripts/bbc6502_ca65.py" in selected_commands:
+            for selector, fallback in (("CA65", "ca65"), ("LD65", "ld65")):
+                selected = environment.get(selector, fallback)
+                found = shutil.which(selected, path=environment.get("PATH"))
+                if found is None:
+                    raise ValueError(f"BBC Tube requires {selector} executable {selected!r}")
+                environment[selector] = os.path.abspath(found)
+                description["buildToolInputs"].extend(command_file_inputs(fallback, shlex.join([os.path.abspath(found)])))
         for target, label, prefix in (("lx386", "Linux i386", "COWGOL_LX386"),
                                       ("lxthumb2", "Linux ARM", "COWGOL_LXTHUMB2")):
             driver = f"scripts/link-{target}.py"

@@ -47,10 +47,10 @@ array defines IDs, sources, drivers, make paths, output filenames and CI workflo
 | --- | --- | --- | --- |
 | `brickwright/cgen-host` | `dist/brickwright/cgen-host/` | `hello`, `hello.c` | Python 3, C compiler |
 | `brickwright/cgen-console` | `dist/brickwright/cgen-console/` | `console`, `console.c` | Python 3, C compiler |
-| `brickwright/arduino-uno` | `dist/brickwright/arduino-uno/` | `program.elf`, `program.hex`, `program.c` | AVR GCC, avr-libc, AVR binutils |
-| `brickwright/arduino-nano` | `dist/brickwright/arduino-nano/` | `program.elf`, `program.hex`, `program.c` | AVR GCC, avr-libc, AVR binutils |
-| `brickwright/arduino-mega` | `dist/brickwright/arduino-mega/` | `program.elf`, `program.hex`, `program.c` | AVR GCC, avr-libc, AVR binutils |
-| `brickwright/atmega168p` | `dist/brickwright/atmega168p/` | `program.elf`, `program.hex`, `program.c` | AVR GCC, avr-libc, AVR binutils |
+| `brickwright/arduino-uno` | `dist/brickwright/arduino-uno/` | ELF, HEX, C and [runtime attribution](avr-firmware-attribution.md) | AVR GCC, avr-libc, AVR binutils |
+| `brickwright/arduino-nano` | `dist/brickwright/arduino-nano/` | ELF, HEX, C and [runtime attribution](avr-firmware-attribution.md) | AVR GCC, avr-libc, AVR binutils |
+| `brickwright/arduino-mega` | `dist/brickwright/arduino-mega/` | ELF, HEX, C and [runtime attribution](avr-firmware-attribution.md) | AVR GCC, avr-libc, AVR binutils |
+| `brickwright/atmega168p` | `dist/brickwright/atmega168p/` | ELF, HEX, C and [runtime attribution](avr-firmware-attribution.md) | AVR GCC, avr-libc, AVR binutils |
 | `brickwright/eater6502` | `dist/brickwright/eater6502/` | `program.bin`, `program.asm`, `program.labels` | Native Cowgol build dependencies and 64tass |
 | `brickwright/cpm8080` | `dist/brickwright/cpm8080/` | `program.com`, `program.asm` | Native Cowgol build dependencies; owned 8080 assembler |
 | `brickwright/cpmz80` | `dist/brickwright/cpmz80/` | `program.com`, `program.asm` | Native Cowgol build dependencies; owned Z80 assembler |

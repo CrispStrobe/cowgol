@@ -159,10 +159,12 @@
       ],
       "evidence": [
         "third_party/rc2014emu/UPSTREAM.md",
+        "third_party/rc2014emu/COPYING",
         "third_party/rc2014emu/6800.c",
+        "third_party/rc2014emu/6800.h",
         "native_targets.py"
       ],
-      "notes": "Fuzix production assembler is owned. Existing COPYING is a captured GitHub HTML page and UPSTREAM.md names absent COPYING.md; reference-notice repair remains open."
+      "notes": "The Fuzix assembler is owned. The reference core retains the original GPL3 declaration, matched upstream sources and verbatim supplier GPLv3 text. A later-version grant is unconfirmed."
     },
     "lib6502": {
       "name": "lib6502 BBC Tube CPU",
@@ -289,9 +291,12 @@
       "evidence": [
         "scripts/compile-riscv.py",
         "scripts/compile-rp2040.py",
-        "https://www.gnu.org/licenses/gcc-exception-3.1.html"
+        "https://www.gnu.org/licenses/gcc-exception-3.1.html",
+        "doc/avr-firmware-attribution.md",
+        "rt/cgen-avr/COPYING.gcc-runtime",
+        "rt/cgen-avr/COPYING.gcc-exception"
       ],
-      "notes": "RV32/RP2040 drivers explicitly link -lgcc; installed host tools can also dynamically link libgcc/libstdc++. The normal Cowgol native C output uses compiler-rt instead. Exact selected archive members and system-library terms remain separately auditable."
+      "notes": "RV32/RP2040 drivers explicitly link -lgcc; installed host tools can also dynamically link libgcc/libstdc++. The normal Cowgol native C output uses compiler-rt instead. Exact selected archive members and system-library terms remain separately auditable. The four AVR bundles identify selected libgcc members, source family and the GCC exception."
     },
     "64tass": {
       "name": "64tass 65xx assembler",
@@ -344,9 +349,13 @@
       ],
       "evidence": [
         "rt/cgen/brickwright-avr.h",
-        "https://github.com/avrdudes/avr-libc/blob/main/LICENSE"
+        "https://github.com/avrdudes/avr-libc/blob/main/LICENSE",
+        "doc/avr-firmware-attribution.md",
+        "doc/avr-direct-usart.md",
+        "rt/cgen-avr/COPYING.avr-libc",
+        "rt/cgen-avr/NOTICE.avr-runtime-sources"
       ],
-      "notes": "AVR profiles use direct AVR runtime code, not the Arduino SDK cores selected by the seven SDK-board routes.",
+      "notes": "The four direct AVR catalog bundles retain the startup object identity, selected archive members, header notices and distributor terms. Object-to-source evidence is qualified for the documented Noble packages.",
       "pin": null
     },
     "emscripten": {
@@ -788,6 +797,23 @@
         "https://www.gnu.org/software/m4/"
       ],
       "notes": "The owned Newgen lexer removes normal Flex/m4 generation. COWGOL_NEWGEN_LEXER=flex is explicit reference work and retains the actual Flex prerequisite.",
+      "pin": null
+    },
+    "cc65-tools": {
+      "name": "cc65 ca65 assembler and ld65 linker",
+      "licenseEvidence": "Zlib upstream V2.19; ca65/ld65 main source notices credit Ullrich von Bassewitz",
+      "category": "permissive",
+      "roles": [
+        "external-production-tool"
+      ],
+      "evidence": [
+        "scripts/bbc6502_ca65.py",
+        "scripts/eater6502_ca65.py",
+        "https://github.com/cc65/cc65/blob/555282497c3ecf8b313d87d5973093af19c35bd5/LICENSE",
+        "https://github.com/cc65/cc65/blob/555282497c3ecf8b313d87d5973093af19c35bd5/src/ca65/main.c",
+        "https://github.com/cc65/cc65/blob/555282497c3ecf8b313d87d5973093af19c35bd5/src/ld65/main.c"
+      ],
+      "notes": "External assembly tools only. The optional BBC and Eater providers link Cowgol runtime and application bytes. The native qualification records the actual Debian tool executables.",
       "pin": null
     }
   },
@@ -2208,7 +2234,11 @@
     },
     {
       "path": "third_party/rc2014emu/UPSTREAM.md",
-      "sha256": "738afc3291eba4b068d15bc508f324214df0c41fa861fb60bf1c93d45ab0a50a"
+      "sha256": "023c0451dad71a359a8693d57dfa8a910c3c0c7377e0eab71643d10413f7a4e8"
+    },
+    {
+      "path": "third_party/rc2014emu/COPYING",
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
     },
     {
       "path": "third_party/zmac/NOTICE.zmac",
@@ -2273,6 +2303,22 @@
     {
       "path": "doc/dependency-notices/typing_extensions-4.15.0.COPYING",
       "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+    },
+    {
+      "path": "rt/cgen-avr/COPYING.avr-libc",
+      "sha256": "5637a1aea5eb9c3a379611c6380b49653f68f9ffe0e1df0b7f5d6f12ecf278ef"
+    },
+    {
+      "path": "rt/cgen-avr/COPYING.gcc-runtime",
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    {
+      "path": "rt/cgen-avr/COPYING.gcc-exception",
+      "sha256": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74"
+    },
+    {
+      "path": "rt/cgen-avr/NOTICE.avr-runtime-sources",
+      "sha256": "90110bcc37c9880f9bac0db7b742c22e29db120636953dd934a0ec7ea22d0622"
     }
   ],
   "knownLimits": [
@@ -2482,6 +2528,48 @@
         "qemu"
       ],
       "scope": "Native Linux ARM/Thumb-2 final assembly/link provider. GNU is explicit through COWGOL_LXTHUMB2_PROVIDER=gnu; full browser packaging and installed LLVM runtime closure remain open."
+    },
+    "bbc": {
+      "default": "64tass",
+      "targets": [
+        "bbct",
+        "bbctiny",
+        "bbct6502"
+      ],
+      "providers": {
+        "64tass": {
+          "name": "64tass",
+          "sources": [],
+          "commands": [
+            "64tass"
+          ],
+          "commandVariables": {}
+        },
+        "ca65": {
+          "name": "ca65/ld65 BBC Tube",
+          "sources": [
+            "scripts/bbc6502_ca65.py",
+            "scripts/eater6502_ca65.py"
+          ],
+          "commands": [
+            "ca65",
+            "ld65"
+          ],
+          "commandVariables": {}
+        }
+      },
+      "productionComponents": [
+        "cowgol",
+        "64tass"
+      ],
+      "alternateProductionComponents": [
+        "cowgol",
+        "cc65-tools"
+      ],
+      "referenceComponents": [
+        "lib6502"
+      ],
+      "scope": "COWGOL_BBC_PROVIDER=ca65 selects the external Zlib tools for native BBC application target/ and check/ graphs. The aggregate/full route and self-host DFS packaging use the existing assembler."
     }
   }
 }

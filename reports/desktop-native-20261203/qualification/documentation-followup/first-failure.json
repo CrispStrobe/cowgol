@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "observedUtc": "2026-12-03T16:18:36Z",
+  "runId": 47147836227,
+  "jobId": 144400686288,
+  "job": "build-linux",
+  "conclusion": "failure",
+  "checkout": "b581e8586c72f2eaa09bf9db35513aaa1c6e2bd7",
+  "tree": "a4ad63ebfe6a88db30b0e5d0b24436f98be1569b",
+  "classification": "dependency-download-failure-before-build",
+  "failedPrerequisite": "apt could not locate binutils-m68k-atari-mint after Launchpad PPA package-index HTTP503 responses",
+  "aptExitCode": 100,
+  "downstreamQualification": "skipped because prerequisite failed",
+  "secondaryFailure": "Required Amiga qualification upload found no build artifacts",
+  "actionTaken": "Saved observed failure and alerted parent; no rerun, workflow change, or gate waiver.",
+  "fullLog": {
+    "file": "job-144400686288-failure.log",
+    "sha256": "1dc3eabcf5470660f6d6b1e38ae1c151aae38cb9b71db6c8d9e963a401922933",
+    "bytes": 27723
+  }
+}

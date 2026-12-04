@@ -116,7 +116,7 @@ compile_commands.json: $(OBJ)/build.ninja
 	+$(hide) $(NINJA) -f $(OBJ)/build.ninja -t compdb > $@
 
 export PYTHONHASHSEED = 1
-$(OBJ)/build.ninja $(OBJ)/build.targets &:
+$(OBJ)/build.ninja $(OBJ)/build.targets &: $(COWGOL_BBC_TOOLCHAIN_FILE)
 	@echo "AB"
 	$(hide) $(PYTHON) -X pycache_prefix=$(OBJ)/__pycache__/$(firstword $(build-file-timestamps)) build/ab.py \
 		-o $(OBJ) build.py \

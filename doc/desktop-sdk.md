@@ -1,0 +1,197 @@
+# Native desktop Cgen SDK
+
+The desktop SDK packages the native Cowgol frontend, C backend, linker and
+wrapper, the Cgen runtime, a sample, licence notices and source/provider
+records. The compiler stages are rebuilt from the current Cowgol sources;
+all four generated-C files must match both compiler generations and the
+checked-in bootstrap before the archive is published.
+
+This is the SC04/SC05/SC07 desktop delivery increment. Its source and consumer
+checks are implemented; each host's actual result belongs to the corresponding
+workflow receipt. A produced archive is not a versioned release. The existing
+Linux production provider and explicit macOS compatibility route remain the
+provider contracts described in [native host builds](native-host-build.md).
+
+## Build a package
+
+Use a clean committed checkout and the pinned metadata dependencies in
+`requirements-build.txt`. The Linux producer uses Python, Ninja, Lua, LLVM
+Clang/LLD/compiler-rt and musl development files. The macOS producer uses
+Python, Ninja, Lua and explicitly selected Apple Clang and Apple `ar`.
+
+```sh
+# Native Linux x86-64 or AArch64: use the maintained static-musl provider.
+python3 scripts/package-desktop-sdk.py --output /tmp/cowgol-sdk.zip
+
+# Native macOS Intel or Apple Silicon: select the actual Apple provider.
+python3 scripts/package-desktop-sdk.py --provider apple-clang \
+  --cc /usr/bin/clang --output /tmp/cowgol-sdk.zip
+```
+
+The output is a ZIP whose root contains `bin/`, `libexec/`, `rt/`,
+`examples/`, `COPYING`, `README.txt`, `BUILD.json` and `manifest.json`.
+Linux packages also include the musl and compiler-rt notices. All executable
+modes are recorded in the archive and must be preserved during extraction.
+The output is staged and replaced only after the complete package verifies.
+Dirty sources, changed providers, failed fixed points and destination aliases
+are errors; an existing package remains intact.
+
+## Use the extracted SDK
+
+The package can be moved to another directory. It does not need the Cowgol
+source checkout, bootstrap C sources, Ninja, Lua, Git or Dulwich to compile an
+application. Python 3.10 or later is required. Native output additionally needs
+the declared installed C provider; the SDK does not redistribute LLVM, Python
+or an Apple SDK.
+
+From the extracted package root:
+
+```sh
+python3 bin/cowgol --verify
+python3 bin/cowgol --describe
+
+# Native Linux x86-64 or AArch64: use the installed static-musl provider.
+python3 bin/cowgol examples/helloworld.cow -o /tmp/cowgol-hello
+/tmp/cowgol-hello
+
+# On macOS select the installed Apple compiler explicitly.
+python3 bin/cowgol examples/helloworld.cow -o /tmp/cowgol-hello --cc /usr/bin/clang
+/tmp/cowgol-hello
+
+# C emission uses the prebuilt Cowgol tools and needs no final C compiler.
+python3 bin/cowgol examples/helloworld.cow --emit c -o /tmp/hello.c
+```
+
+Keep your own project files and outputs outside the extracted SDK. Verification
+requires the exact packaged inventory and rejects additional files. `--describe`
+prints the validated package manifest and its recorded provider identity; it
+does not probe the availability of the currently installed C provider.
+
+Source-local includes take precedence, followed by explicit `-I` directories,
+the Cgen target runtime and the common runtime. Native results must match the
+package's operating system, CPU architecture and runtime contract. A failed
+compiler, malformed image, missing payload, changed runtime or output alias
+does not replace an earlier output. The driver also protects the actual
+included source files reported by the frontend and the SDK's own files.
+
+For native macOS output the consumer asks `/usr/bin/xcrun` for the installed
+`macosx` SDK and passes its resolved path explicitly with `-isysroot`. It
+ignores an inherited `SDKROOT`, protects the selected SDK directory from
+output aliases, and rechecks the selected path, version and settings before
+publishing the result. `--emit c` and package verification need no installed
+C provider or macOS SDK. This selection check covers SDK settings identity,
+not a complete inventory of the SDK headers and libraries.
+
+## Source, provider and distribution boundaries
+
+`manifest.json` binds the product, host, source commit/tree, selected provider
+and every payload's size, SHA-256 and executable mode. `BUILD.json` retains the
+committed input inventory, native build-tool identities, provider/runtime
+inputs and four fixed-point hashes. Package verification detects inconsistent
+bytes; it does not authenticate a publisher or replace checking an externally
+trusted checksum/source identity.
+
+Linux tools use the existing static-musl/compiler-rt contract and retain those
+components' notices. macOS tools use the native operating-system dyld and
+libSystem runtime; Apple Clang/SDK identities are recorded as external
+prerequisites. The Apple record covers the selected SDK version and settings,
+not every SDK byte. Installed tool transitive dependencies and broader SDK
+attribution remain open, and `defaultPayloadPolicySatisfied` remains false.
+
+The package implements the host Cgen profile. Firmware/retro cross compilers,
+Wasm compiler packages, full-EM runners, Windows native executables and
+physical-device support have their own contracts and are not added by this
+archive.
+
+## Qualification and publication
+
+[The desktop workflow](../.github/workflows/desktop-cgen.yml) has separate
+Linux x86-64, Linux AArch64, Intel macOS and Apple Silicon cohorts. On a
+pull request that changes SDK inputs, the `ci:cross-host` or `ci:full` label
+selects the four native hosts and the offline release replay for their
+respective paths. Eligible pushes to `master` run automatically.
+Both workflows also support manual dispatch. The Apple
+cohorts first check the actual native host, reject Rosetta execution, rebuild
+all four stages through both compiler generations, inspect native Mach-O
+runtime dependencies and execute all fixtures declared in `tests/build.py`.
+
+`tests/qualify_desktop_sdk.py` builds from a copied clean source, creates and
+compares repeated archives, hides that producer, then extracts and uses the
+SDK in paths containing spaces and Unicode. It compiles/runs the owning native
+fixtures, relocates the package and repeats representative executions. Failure
+controls cover missing/wrong providers, invalid native output, corrupt/missing
+runtime, malformed source, included-source aliases and recovery. Each receipt
+retains the archive hash, source/provider identity, command outcomes and exact
+execution scope. Missing prerequisites and skipped work are not passes.
+
+Keep the original receipts and actual uploaded SDK bytes together. Durable
+versioned GitHub release publication and downstream adoption remain subsequent
+gates after each relevant host/package result passes. The
+[continuation record](../reports/desktop-sdk-20261203/README.md) records current
+qualification state and the reconciliation preceding this increment.
+
+### Assemble versioned downloads from a completed native run
+
+From a trusted source checkout on Linux or macOS, use
+[`assemble-desktop-sdk-release.py`](../scripts/assemble-desktop-sdk-release.py)
+to prepare the four SDK downloads without rebuilding them. For each host, save
+the **original Actions evidence ZIP** (including both SDK builds and receipts).
+An already extracted SDK, or a directory re-zipped after download, has a
+different identity. Obtain the four outer SHA-256 values from trusted artifact
+metadata and the producer commit/tree from the successful checkout. In a PR
+workflow the producer can be GitHub's merge preview, which differs from the PR
+head even when both point to the same source tree.
+
+Place a JSON index alongside those downloads. The
+[working four-host example](../tests/desktop-sdk-release/historical-inputs.json)
+shows the complete format. Use the matching paths and digests for your run.
+Paths are relative to the index; the output directory must not exist.
+
+```sh
+python3 scripts/assemble-desktop-sdk-release.py \
+  --version "$VERSION" --source-commit "$PRODUCER_COMMIT" --source-tree "$PRODUCER_TREE" \
+  --input-index downloads/inputs.json --output "cowgol-sdk-$VERSION"
+(cd "cowgol-sdk-$VERSION" && sha256sum --check SHA256SUMS)
+```
+
+This produces four unchanged SDK ZIPs named `cowgol-sdk-VERSION-HOST.zip`,
+a `release.json` identifying the producer and each host's evidence, and
+`SHA256SUMS` for those five files. On macOS use `shasum -a 256 -c SHA256SUMS`.
+The assembler checks the repeated archive bytes, package contents, ELF/Mach-O
+architectures, fixture and refusal receipts, and the Apple source-build
+receipts. For every SDK and Apple source execution, it compares archived
+stdout and stderr with the expected bytes from the trusted checkout and
+verifies the receipt digests. The native suite normalizes CRLF in the
+reference files only. Use a checkout with the matching fixture expectations.
+The assembler reads the archived bytes without executing them. A missing host, mixed checkout or failed receipt leaves the output unpublished.
+
+The release operator still needs to verify that the full required gate passed
+on the accepted tree before tagging and publishing. The assembler validates
+the supplied evidence offline; it cannot authenticate the original publisher,
+query GitHub's gate status, or create a GitHub Release. The
+[CI replay](../.github/workflows/desktop-sdk-release.yml) uses `0.0.0` solely
+as a test version and compares all four resulting SDK ZIPs with archived,
+independently recorded digests.
+
+### Publish and verify the accepted SDK release
+
+A maintainer requests a version by changing `releases/desktop-sdk/request.json` in a reviewed pull request. A push of that file to `master` starts the [publication workflow](../.github/workflows/desktop-sdk-publish.yml). A manual dispatch on `master` retries the current request. A pull request runs the publisher tests with read-only access. When the release request changes, that check also downloads the four original native archives and assembles the proposed release before the PR can publish anything.
+
+| Request field | Value |
+| --- | --- |
+| `schemaVersion`, `version` | Schema 1 and a numeric SDK version such as `0.1.0`. The product tag is `cowgol-sdk-v0.1.0`. |
+| `pullRequest`, `sourceCommit` | The merged SDK PR number and its full accepted merge SHA on `master`. |
+| `producerCommit`, `sourceTree` | The actual native PR checkout SHA and the Git tree shared by the producer and accepted merge. Their base and head parents must also agree. |
+| `nativeRun`, `replayRun` | Successful Actions run IDs for the four native host jobs and the release assembly job on the reviewed head. |
+| `artifacts` | An object keyed by `linux-x86_64`, `linux-aarch64`, `macos-x86_64` and `macos-arm64`. Each entry supplies the integer Actions artifact `id` and its original outer `sha256` value including the `sha256:` prefix. |
+
+The publisher checks the current PR checks and the five named job identities, downloads the original evidence ZIPs, and runs the existing release assembler. It creates a draft at the accepted source. Before making the release public it downloads the four SDKs, `release.json` and `SHA256SUMS` from the draft and compares every byte. It then checks the resolved Git tag and downloads all six public assets again. While the original Actions evidence remains available, a retry resumes a matching draft and verifies an already-published matching version. The released SDKs, manifest and checksums remain downloadable from the versioned release after the Actions evidence expires. A different tag target, asset or release description stops publication.
+
+To repeat the source checks and assembly from a trusted checkout with read access:
+
+```sh
+GITHUB_REPOSITORY=CrispStrobe/cowgol python3 scripts/publish-desktop-sdk.py \
+  --verify-only releases/desktop-sdk/request.json
+```
+
+The workflow uses GitHub CLI authentication scoped to the release job. Only the four standalone Cgen SDKs are published by this request. The SDK manifests retain their independently recorded runtime and provider boundaries.

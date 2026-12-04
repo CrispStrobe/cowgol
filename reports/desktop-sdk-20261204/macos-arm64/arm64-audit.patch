@@ -1,0 +1,38 @@
+--- original-audit.py
++++ audit-arm64.py
+@@ -18,7 +18,7 @@
+-HEAD = "b6f0951188ecd6ca52b7c9b35bdfedc9299471f3"
+-PREVIEW = "a97a731963c29822adfaa33318379e9234b9e6aa"
+-BASE = "009f142671e9c45aab8bb97e9d215f0379c9a0a1"
+-TREE = "bb512d66368bed3f42ea075525b5ae8d64a8867e"
+-ARTIFACT = 15768873628
+-RUN = 47185085454
+-JOB = 144554128594
++HEAD = "ed295e700efdbdda202e9a24933da4400e856221"
++PREVIEW = "f117140d1210c9ea22fea2fb5cf2e3873a71d2cb"
++BASE = "8879575e15cb4313b99487f7c0a280fc94ac1fde"
++TREE = "f1fbb13411ba262a55e6afaacdefec4c10fafc25"
++ARTIFACT = 15816522337
++RUN = 47275610682
++JOB = 144848506513
+@@ -125 +125 @@
+-    assert len(rows) == len(receipt["sourceInputs"]) == 652 and set(rows) == expected_sources
++    assert len(rows) == len(receipt["sourceInputs"]) == 657 and set(rows) == expected_sources
+@@ -204 +204 @@
+-    api = metadata["githubArtifact"]
++    api = metadata
+@@ -210,0 +211 @@
++    assert job_api["job"]["name"] == "desktop-cgen-macos-arm64" and job_api["job"]["head_sha"] == HEAD
+@@ -213,2 +214,2 @@
+-    assert "Image: macos-15-arm64" in log and PREVIEW in log
+-    assert "HEAD is now at a97a731 Merge " + HEAD + " into " + BASE in log
++    assert "Image: macos-15-arm64" in log and re.search(r"git log -1 --format=%H[^\n]*\n[^\n]*? " + PREVIEW + r"\s", log)
++    assert "HEAD is now at f117140 Merge " + HEAD + " into " + BASE in log
+@@ -351,2 +352,2 @@
+-    result = {"schemaVersion": 1, "scope": "Exact-candidate hosted Apple Silicon macOS source and SDK qualification for b6f09511",
+-        "auditPassed": True, "countsAsCurrentCandidateGate": True, "gateJob": "desktop-cgen-macos-arm64", "candidateHead": HEAD, "actualCheckout": PREVIEW, "sourceTree": TREE,
++    result = {"schemaVersion": 1, "scope": "Historical hosted Apple Silicon macOS source and SDK qualification for ed295e70",
++        "auditPassed": True, "countsAsCurrentCandidateGate": False, "gateJob": "desktop-cgen-macos-arm64", "candidateHead": HEAD, "actualCheckout": PREVIEW, "sourceTree": TREE,
+@@ -376 +377 @@
+-        "limitations": ["This audit qualifies only the Apple Silicon macOS desktop job for exact b6f09511/bb512d66; other platform jobs and the complete PR gate require their separate evidence.",
++        "limitations": ["This audit qualifies only the Apple Silicon macOS desktop job for exact ed295e70/f1fbb134; other platform jobs and the complete PR gate require their separate evidence.",

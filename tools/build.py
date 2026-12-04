@@ -24,7 +24,7 @@ def tocpm(self, name, src: Target = None):
 
 
 @Rule
-def mkdfs(self, name, flags=[]):
+def mkdfs(self, name, flags=[], output=None):
     srcs = []
     cmdline = ["$[ins[0]]", "-O", "$[outs]"]
     for f in flatten(flags):
@@ -37,7 +37,7 @@ def mkdfs(self, name, flags=[]):
     simplerule(
         replaces=self,
         ins=["tools+mkdfs"] + srcs,
-        outs=["=" + self.localname + ".ssd"],
+        outs=[output or "=" + self.localname + ".ssd"],
         commands=[" ".join(cmdline)],
         label="MKDFS",
     )

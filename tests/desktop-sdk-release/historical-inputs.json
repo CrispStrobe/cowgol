@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "artifacts": [
+    {
+      "host": "linux-aarch64",
+      "path": "original-artifact-15765032252.zip",
+      "sha256": "sha256:8795f1bc5fcb70de440feee6172cc7f1f071b9113cb2549d6167b7c1102f806c"
+    },
+    {
+      "host": "linux-x86_64",
+      "path": "original-artifact-15764949249.zip",
+      "sha256": "sha256:20e9fc9b1ef3258a0ee9b51cb51c29c091619035beead6eeb643aea32ef0a359"
+    },
+    {
+      "host": "macos-arm64",
+      "path": "original-artifact-15768873628.zip",
+      "sha256": "sha256:1ef3a3983820a8cd602a0fa73b4a9b861ff8dd9d23c1b2ce2e50f93a002a24bf"
+    },
+    {
+      "host": "macos-x86_64",
+      "path": "original-artifact-15763599153.zip",
+      "sha256": "sha256:06be5cce94ca0b1faf960d9949f56752df8b9eb3a7f19f68c5f45aa533f7c4b2"
+    }
+  ]
+}

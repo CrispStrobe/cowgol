@@ -35,6 +35,8 @@ result. It does not turn a prior build into evidence for a later source tree.
 
 ## Production and distribution findings
 
+The [December 4 provider and qualification table](ack-em-roadmap.md#implementation-and-evidence-from-4-december-2026) records the actual files shipped by each proposed provider and the remaining default-selection gates. The machine-readable inventory describes the accepted baseline. Reconcile its normal and optional selections when each corresponding change lands.
+
 ### ACK EM and desktop delivery inventory extension
 
 **Approved SC05 work; the machine-readable inventory is not yet extended.**
@@ -77,6 +79,8 @@ SC04/SC05/SC07 acceptance for the
       `defaultPayloadPolicySatisfied` true merely because ACK, LLVM or Cowgol
       supplies a permissive top-level notice.
 
+The [commercial distribution work](ack-em-roadmap.md#commercial-distribution-work) tracks the general Cgen Wasm notice repair, the reduced external-EM package, and board-specific provider replacements. Audit the shipped SDK archives and the particular objects selected in a final application separately.
+
 ### Existing production routes
 
 The following table retains the existing routes and their actual providers.
@@ -91,14 +95,16 @@ The following table retains the existing routes and their actual providers.
 | Linux i386 | Clang integrated assembler and LLD, followed by checked static ELF32 publication | Explicit target/check/full route; no C library in generated executables. `COWGOL_LX386_PROVIDER=gnu` retains the GNU reference. The [provider contract](lx386-llvm.md) separates native qualification from browser packaging and installed LLVM runtime closure. |
 | Linux ARM/Thumb-2 | Clang integrated assembler and LLD, followed by checked static ARM EABI5 publication | Explicit target/check/full route, with the existing A32 entry and Thumb-2 syscall runtime. `COWGOL_LXTHUMB2_PROVIDER=gnu` retains the GNU reference. The [provider contract](lxthumb2-llvm.md) keeps native qualification, browser packaging and installed LLVM runtime closure separate. |
 | Linux m68k/PPC and Atari/MiNT paths | External GNU assembler/linker | These routes are explicit through target/check/full requests, excluded from the normal aggregate. Permissive replacements are not claimed. |
-| BBC Tube and Eater image production | External 64tass | This is an actual GPL-family assembler dependency, distinct from the permissive CPU reference. Keep an explicit legacy path until a replacement is qualified. |
-| AVR, RV32 and RP2040 | External GNU compiler/binutils; support runtime and startup | Tool and linked-runtime terms are separate. Runtime exceptions do not turn GCC into a permissive compiler. |
-| STC89C52RC | External SDCC suite and selected runtime | Separate the GPL compiler/assembler/linker from runtime linking exceptions; no replacement is claimed. |
-| Seven SDK boards | Arduino framework cores and other board SDK inputs | These explicit board routes still link LGPL cores. They remain legacy SDK choices, with notices and source/relinking material; no permissive firmware closure is claimed. |
+| BBC Tube and Eater image production | External 64tass | The current master selects this GPL-family assembler. [Eater #94](https://github.com/CrispStrobe/cowgol/pull/94) qualifies an explicit zlib-licensed ca65/ld65 route. [BBC #98](https://github.com/CrispStrobe/cowgol/pull/98) covers three distinct flat-binary backends. The [BBC disk target](core-build.md#build-the-bbc-tube-compiler-disk) now qualifies the opt-in ca65/ld65 route for the whole DFS image. The full reference build retains 64tass. The physical boot script also calls an external guest assembler. |
+| AVR, RV32 and RP2040 | External GNU compiler/binutils; support runtime and startup | The [Noble AVR firmware bundles](avr-firmware-attribution.md) carry the map, object and member hashes, header and distributor notices, GPLv3 and the GCC runtime exception. The AVR catalog [identifies each selected runtime member](https://github.com/CrispStrobe/cowgol/pull/91). [#93](https://github.com/CrispStrobe/cowgol/pull/93) removes two console objects. [#96](https://github.com/CrispStrobe/cowgol/pull/96) documents the shared-heap requirement that retains the Uno/Nano allocator. [#92](https://github.com/CrispStrobe/cowgol/pull/92) qualifies explicit LLVM/compiler-rt paths for RV32 and RP2040. |
+| STC89C52RC | External SDCC suite and selected runtime | SDCC remains the maintained catalog provider. The [ACK EM22 probe](../reports/stc89-ack-20261204/stc89-ack-em22-feasibility.md) reached the exact board model with a reduced heap. The production board ABI, capacity and peripheral runtime are still open. |
+| Seven SDK boards | Arduino framework cores and other board SDK inputs | The core-based selections retain their notices and source/relinking material. [#85](https://github.com/CrispStrobe/cowgol/pull/85) adds a direct Blue Pill profile with no runtime archive. Physical-board qualification and six other board implementations remain open. |
 | Normal C host/bootstrap and C artifacts | `scripts/build-native.py` and `scripts/compile.py` select `host-cc.py`: Clang, LLD, static musl and compiler-rt; the direct graph selects `llvm-ar` | Bounded Linux x86_64/aarch64 profile; actual execution evidence is host-specific. Explicit compiler overrides retain their real provider/runtime terms. |
 | Installed host-tool runtime | Python/Ninja/LLVM/Lua and the POSIX shell still use their installed distribution libraries | The qualified Debian tools include dynamic glibc/libstdc++/libgcc dependencies. Replacing the selected compiler executable does not establish a permissive transitive host-tool runtime closure. |
 | Explicit legacy host entry points | Make retains `CC=gcc`, `CXX=g++`, `AR=ar` | These defaults and explicit alternate compiler providers remain recorded and independently checked. |
-| Application/general compiler WASM | Emscripten/LLVM plus runtime material | Preserve the pinned toolchain and notices; complete per-object SDK attribution remains open. |
+| Application/general compiler WASM | Emscripten/LLVM plus runtime material | The three catalog packages carry pinned notices and per-module link inventories. The 40 SDK input mappings and exact sample selections are checked against SDK 3.1.64; custom applications have their own link selections. |
+
+The [four-host SDK download inspection](../reports/desktop-sdk-linkage-20261204/README.md) checked all 16 actual tool executables in the original #76 rehearsal. The eight Linux executables are static. The eight macOS executables load only the system libSystem via dyld. Python and the final C compiler are external prerequisites.
 
 The source for this table is the actual
 [native declarations](../native_targets.py),
@@ -174,10 +180,11 @@ these Arduino SDK cores.
 | General Musashi 68040/FPU/PMMU | [Legacy SoftFloat terms](../third_party/musashi/softfloat/README.txt) and [PMMU attribution](../third_party/musashi/m68kmmu.h) | Separate optional reference; excluded from the maintained 68000 source profile |
 | SjASMPlus and uz80as | [Pinned source assessment](assembler-oracles-20261201.md) | Qualified external native oracles; neither is a production-provider replacement |
 
-The RC2014 reference notice needs a separate repair: `COPYING` contains a
-captured GitHub HTML page, while `UPSTREAM.md` points to missing `COPYING.md`.
-The GPL3 declaration is retained; the malformed copy must not be used to
-claim missing licence obligations or permission to relicense the core.
+The [RC2014 provenance record](../third_party/rc2014emu/UPSTREAM.md) links
+the matched 6800 sources, the original Cowgol GPL3 declaration and Cowgol's
+later corrections. The reference carries EmulatorKit's [verbatim GPLv3
+text](../third_party/rc2014emu/COPYING). The inventory checks both notice
+files by digest.
 
 Historical qualification archives under `reports/` retain their original
 sources, binaries, notices and producing revisions. They are evidence/reference
@@ -216,6 +223,28 @@ notices to Emscripten source commit
 `a1fe3902bf73a3802eae0357d273d0e37ea79898`. Notice hashes are not a complete
 linked-object source audit. Removing a reference assembler must not silently
 change this remaining limit into blanket package clearance.
+
+The general Cgen tool bundle and the two catalog applications now ship the
+Emscripten, musl and compiler-rt notices, the allocator attribution and the
+Cowgol notice. The [pinned source map](../rt/cgen-wasm/sdk-link-sources.json)
+records the upstream path, digest and applicable package notices for each
+of the 40 distinct archive/member or startup-object identities across five
+modules. In the pinned build each compiler stage selects 27 archive members.
+The WASI console selects 31 plus `crt1.o`. The Brickwright canvas sample
+selects three plus `crt1.o`. dlmalloc appears in the compiler stages and
+the console sample. Neither application selects a C++ library member.
+
+The package's `wasm-link-inputs.json` binds each module digest to the archives,
+their selected members, startup objects and source records. The
+[SDK check](../tests/brickwright-wasm/check_sdk_sources.py) resolves each member
+through its upstream library recipe and checks the source bytes. These counts
+describe linker selection, including inputs whose code may subsequently be
+optimized away. The [generated JavaScript selection](../reports/general-wasm-20261204/README.md#source-selection-in-the-shipped-javascript)
+binds all three shipped loader hashes to 57 selected library symbols, their 11
+source files and 16 top-level or included template inputs. Of these 27 files,
+26 have an explicit MIT header. For the remaining modularized postamble,
+retain the shipped SDK licence. The trace precedes minification. Separate
+CP/M, EM and ACK products require their own source and notice inventories.
 
 **Source snapshots and payload archives:** `sourceInputs` records original
 source while `sources.tar.gz` contains prepared compiler inputs. The normal

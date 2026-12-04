@@ -105,10 +105,63 @@ fuzix6303emu, remain real build prerequisites and failures are not suppressed.
 | `bk10dx` | Owned PDP-11 assembler | None; `check/bk10dx` rejects the request |
 | `fuzix6303` | Owned 6303 assembler | Fuzix host + rc2014emu |
 | `lx386`, `lxthumb2`, `lx68k`, `lxppc` | Matching GNU assembler/linker | Matching QEMU user-mode executor |
-| `bbct`, `bbctiny`, `bbct6502` | 64tass | BBC Tube host + lib6502 |
+| `bbct`, `bbctiny`, `bbct6502` | 64tass by default, optional ca65 and ld65 | BBC Tube host + lib6502 |
 | `msdos` | NASM + owned MZ image producer | emu2; djlink remains an optional assembly/linking reference |
 | `ataritos` | MiNT assembler/linker | Existing TOS host + Musashi |
 | `amigacpm` | MiNT assembler/linker; [owned layout and checked image driver](amigacpm-image.md) | Existing CP/M-68k host + Musashi |
+
+Set `COWGOL_BBC_PROVIDER=ca65` for a native BBC Tube application build.
+Both `make` and `python3 scripts/build-native.py` accept the same target
+and check goals. For example:
+
+```sh
+COWGOL_BBC_PROVIDER=ca65 make target/bbct target/bbctiny target/bbct6502
+COWGOL_BBC_PROVIDER=ca65 make check/bbct check/bbctiny check/bbct6502
+```
+
+Install ca65 and ld65 from cc65. `CA65` and `LD65` can select explicit
+executable files. Applications are flat writable binaries under
+`bin/targets/<target>/`, with load and entry at $0400. The selected build
+requires only its own final assembly provider. The full reference build uses 64tass.
+See the [application qualification](../reports/bbc-ca65-20261204/native-selector.json).
+
+### Build the BBC Tube compiler disk
+
+With the native build prerequisites and the cc65 package installed, run
+either build command from the root of the checkout.
+
+```sh
+COWGOL_BBC_PROVIDER=ca65 make bbc-disk
+# Direct driver
+COWGOL_BBC_PROVIDER=ca65 python3 scripts/build-native.py bbc-disk
+```
+
+Both write `bin/dist/bbct.ssd`, an 800-sector DFS disk. It contains the
+frontend, backend and linker for execution on the Tube, a runtime object,
+two headers, the Mandelbrot source and `!BOOT`. The exported inputs are
+in `bin/dist/bbct/`. With ca65 and ld65 on PATH, exercise the disk as follows.
+
+```sh
+make bin/tubeemu
+python3 tests/qualify_bbc_disk.py bin/dist/bbct.ssd --tubeemu bin/tubeemu
+```
+
+The verifier reads the directory and files from the image and compares each
+member against its exported input. It runs an invalid source through the
+guest frontend, then reuses the same intermediate filename to compile
+`W.SOURCE`. The guest frontend, backend and linker run at `$0400`. Host
+ca65/ld65 assemble the linker's output. The finished 6502 program runs on
+the Tube emulator and must print the expected 40 rows of Mandelbrot output.
+
+For a reference build, set `COWGOL_BBC_PROVIDER=64tass` and save a copy of
+the SSD. Pass that copy via `--reference` when checking the ca65 build.
+Both drivers track changes in the selected ca65 and ld65 executables.
+
+On a BBC system the original `!BOOT` script uses a writable drive 1 and
+invokes a guest `assemble` command. Supply a compatible assembler to follow
+that sequence. Physical autoboot and that guest assembler still require
+qualification. The [disk qualification](wasm-portability-roadmap.md#bbc-tube-self-host-disk)
+records the results for the host-assisted path.
 
 These are the existing native toolchain names, not new catalog target IDs.
 Board/SDK artifacts still use `make brickwright/<target>` and their existing

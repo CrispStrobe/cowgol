@@ -1,0 +1,46 @@
+include "cowgol.coh";
+include "brickwright.coh";
+include "malloc.coh";
+
+var a := Alloc(80);
+var b := Alloc(120);
+var c := Alloc(240);
+[a] := 21;
+[b] := 42;
+[c] := 84;
+Free(b);
+Free(a);
+var joined := Alloc(176);
+if [joined] != 0 then ExitWithError(); end if;
+if [c] != 84 then ExitWithError(); end if;
+Free(joined);
+Free(c);
+var large := Alloc(500);
+if [large] != 0 then ExitWithError(); end if;
+if RawAlloc(16) != nil then ExitWithError(); end if;
+Free(large);
+if RawAlloc(65544) != nil then ExitWithError(); end if;
+var huge: intptr := 65536;
+huge := huge * huge;
+if RawAlloc(huge) != nil then ExitWithError(); end if;
+var text := StrDup("Cowgol");
+if text == nil then ExitWithError(); end if;
+if [text] != 'C' then ExitWithError(); end if;
+Free(text);
+Free(nil);
+bw_print_text("reuse, zero fill, coalescing, exhaustion and strdup passed");
+
+var limit: intptr := 512;
+var found := RawAlloc(limit);
+while found == nil loop
+    limit := limit - 1;
+    found := RawAlloc(limit);
+end loop;
+bw_print_number(limit as int32);
+Free(found);
+var count: uint16 := 0;
+while RawAlloc(1) != nil loop
+    count := count + 1;
+    if count > 512 then ExitWithError(); end if;
+end loop;
+bw_print_number(count as int32);

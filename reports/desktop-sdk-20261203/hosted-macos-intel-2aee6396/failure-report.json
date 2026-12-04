@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "observedUtc": "2026-12-03 19:20:48 UTC",
+  "head": "2aee6396f4ab462b080ed3ae7838b05692cbe29e",
+  "expectedTree": "55e8c8634b8b4a58027b042ca694337be8a0b80e",
+  "run": {
+    "id": 47180565553,
+    "name": "Native desktop Cgen SDKs",
+    "status": "queued",
+    "conclusion": null,
+    "run_number": 6,
+    "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47180565553/jobs",
+    "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47180565553/logs",
+    "workflow_id": 439967482
+  },
+  "job": {
+    "id": 144518350728,
+    "name": "desktop-cgen-macos-x86_64",
+    "status": "completed",
+    "conclusion": "failure",
+    "run_id": 47180565553,
+    "logs_url": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Run ./.github/actions/build-metadata",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Install native build tools and select the explicit Apple provider",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Check host and image rejection controls",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 6
+      },
+      {
+        "name": "Require actual native host, original-source fixed points and every fixture",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 7
+      },
+      {
+        "name": "Check native Cgen file failure and recovery behavior",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 8
+      },
+      {
+        "name": "Build and execute the extracted SDK after hiding and relocating its producer",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 9
+      },
+      {
+        "name": "Preserve source-bound Apple and SDK receipts",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 10
+      },
+      {
+        "name": "Post Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 19
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 20
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 21
+      }
+    ]
+  },
+  "artifactResponse": {
+    "artifacts": []
+  },
+  "logPath": "job-logs/144518350728.log",
+  "scope": "Failed focused controls before source build or package qualification; no hosted native SDK evidence produced on this attempt.",
+  "diagnosis": {
+    "location": "tests/test_desktop_sdk_driver.py:188",
+    "failure": "Mock expected the /var spelling of the installed test SDK, while the driver passed its canonical /private/var path to -isysroot.",
+    "driverMethodsRun": 26,
+    "failedAssertions": 4,
+    "distinctFailingMethods": 2,
+    "appleIdentityMethodsPassed": 5,
+    "producerMethodsPassed": 12,
+    "sourceBuildReached": false,
+    "artifactUploadFailure": "No receipt or SDK files existed because focused controls failed first."
+  },
+  "accounting": "Failure remains a failed required job. Earlier f0 native source or AArch64 success does not qualify this candidate."
+}

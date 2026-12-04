@@ -58,6 +58,13 @@ jobs:
           sudo apt-get install -y build-essential ninja-build lua5.4 bison flex gpp moreutils libfl-dev libreadline-dev 64tass
       - name: Build the published target path
         run: make brickwright/${{ matrix.target }}
+      - name: Verify AVR notices, linked inputs and the published HEX in avr8js
+        if: matrix.group == 'avr'
+        env:
+          AVR8JS_ROOT: ${{ runner.temp }}/avr-oracle/node_modules/avr8js
+        run: |
+          npm install --prefix "$RUNNER_TEMP/avr-oracle" --no-package-lock --ignore-scripts --no-audit --no-fund avr8js@0.21.1
+          python3 tests/verify_avr_catalog.py dist/brickwright/${{ matrix.target }} ${{ matrix.target }}
       - name: Execute host artifacts
         if: matrix.group == 'host'
         run: |

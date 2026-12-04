@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "baseline": "009f142671e9c45aab8bb97e9d215f0379c9a0a1",
+  "requiredActualJobs": 22,
+  "selectedWorkflows": 9,
+  "expectedActualJobs": [
+    {
+      "workflow": "C/C++ CI",
+      "path": ".github/workflows/ccpp.yml",
+      "name": "build-linux"
+    },
+    {
+      "workflow": "Brickwright C bridge",
+      "path": ".github/workflows/brickwright.yml",
+      "name": "cgen-host"
+    },
+    {
+      "workflow": "Direct native tools and static musl outputs",
+      "path": ".github/workflows/permissive-native.yml",
+      "name": "linux-native"
+    },
+    {
+      "workflow": "Direct native tools and static musl outputs",
+      "path": ".github/workflows/permissive-native.yml",
+      "name": "linux-native-arm64"
+    },
+    {
+      "workflow": "Cowgol isolated core and bootstrap",
+      "path": ".github/workflows/core-build.yml",
+      "name": "isolated-core"
+    },
+    {
+      "workflow": "Cowgol isolated core and bootstrap",
+      "path": ".github/workflows/core-build.yml",
+      "name": "selected-targets"
+    },
+    {
+      "workflow": "Linux i386 LLVM provider",
+      "path": ".github/workflows/lx386-llvm.yml",
+      "name": "linux-i386"
+    },
+    {
+      "workflow": "Linux ARM/Thumb-2 LLVM provider",
+      "path": ".github/workflows/lxthumb2-llvm.yml",
+      "name": "linux-arm"
+    },
+    {
+      "workflow": "Original-source compiler reproducibility",
+      "path": ".github/workflows/source-reproducibility.yml",
+      "name": "Two original-source builds / ubuntu-24.04"
+    },
+    {
+      "workflow": "Original-source compiler reproducibility",
+      "path": ".github/workflows/source-reproducibility.yml",
+      "name": "Two original-source builds / macos-15-intel"
+    },
+    {
+      "workflow": "Original-source compiler reproducibility",
+      "path": ".github/workflows/source-reproducibility.yml",
+      "name": "Compare original-source Linux and macOS packages"
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "path": ".github/workflows/wasm-cpm-board.yml",
+      "name": "Fresh compiler build and native COM comparison"
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "path": ".github/workflows/wasm-cpm-board.yml",
+      "name": "Node 22 / ubuntu-24.04"
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "path": ".github/workflows/wasm-cpm-board.yml",
+      "name": "Node 22 / windows-latest"
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "path": ".github/workflows/wasm-cpm-board.yml",
+      "name": "Node 22 / macos-15-intel"
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "path": ".github/workflows/wasm-cpm-board.yml",
+      "name": "Browser page and worker / chromium"
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "path": ".github/workflows/wasm-cpm-board.yml",
+      "name": "Browser page and worker / firefox"
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "path": ".github/workflows/wasm-cpm-board.yml",
+      "name": "Browser page and worker / webkit"
+    },
+    {
+      "workflow": "Native desktop Cgen SDKs",
+      "path": ".github/workflows/desktop-cgen.yml",
+      "name": "desktop-sdk-linux-x86_64"
+    },
+    {
+      "workflow": "Native desktop Cgen SDKs",
+      "path": ".github/workflows/desktop-cgen.yml",
+      "name": "desktop-sdk-linux-aarch64"
+    },
+    {
+      "workflow": "Native desktop Cgen SDKs",
+      "path": ".github/workflows/desktop-cgen.yml",
+      "name": "desktop-cgen-macos-arm64"
+    },
+    {
+      "workflow": "Native desktop Cgen SDKs",
+      "path": ".github/workflows/desktop-cgen.yml",
+      "name": "desktop-cgen-macos-x86_64"
+    }
+  ],
+  "scope": "New desktop SDK producer, consumer, helpers/tests and workflow; retained report/docs changes. Recompute if compiler/runtime/provider source changes.",
+  "requiredChecks": [
+    "Exact head and expected Git tree recorded before collection.",
+    "Fetch pull_request workflow runs for exact head; select most recent relevant attempt for each selected workflow; retain prior failures/cancellations.",
+    "Require all 22 named actual jobs to exist, completed/success, and every reported step success/skipped only when appropriate.",
+    "Require each selected workflow run completed/success; pending dependent jobs remain missing, not passes.",
+    "Retain full job logs and actual checkout SHA, then use Git object tree to prove checkout equals frozen candidate tree.",
+    "For 4 desktop jobs download original ZIP artifact, verify archive SHA and inner package digests/source/provider/native image format/receipt/execution counts.",
+    "Refresh current head/base, reviews/threads and prospective merge; source tree must remain identical to qualified candidate.",
+    "After integration retain actual merge parents/tree and checked main/master fast-forward receipt."
+  ],
+  "optionalExclusions": [
+    "Four assembler-oracle jobs selected by tests/** remain label/dispatch gated.",
+    "Expanded target workflows and C bridge eater6502-rom/avr-profiles remain label gated; skipped status supplies no pass."
+  ]
+}

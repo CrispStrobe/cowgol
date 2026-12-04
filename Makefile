@@ -20,7 +20,12 @@ reference-paths := third_party/apout% third_party/djlink% third_party/emu2% \
     third_party/z80ex% third_party/zmac% tools/amigacpmemu% tools/ataritosemu% \
     tools/cpmemu% tools/fuzix6303emu% tools/lx68kemu% tools/obpemu% tools/tubeemu%
 reference-goals := $(filter full references tests% +tests% $(reference-tools) $(reference-paths),$(MAKECMDGOALS))
-ifneq ($(strip $(cpm-package-goals)),)
+ifneq ($(filter bbc-disk,$(MAKECMDGOALS)),)
+ifneq ($(words $(MAKECMDGOALS)),1)
+$(error Invoke bbc-disk separately from other build profiles)
+endif
+override export COWGOL_BUILD_PROFILE := bbc-disk
+else ifneq ($(strip $(cpm-package-goals)),)
 ifneq ($(words $(cpm-package-goals)),$(words $(MAKECMDGOALS)))
 $(error Invoke cpm-package-inputs separately from other build profiles)
 endif
@@ -52,8 +57,9 @@ export CFLAGS = -g -O0
 export LDFLAGS = -g
 export NINJAFLAGS =
 
-.PHONY: all production full references core bootstrap-candidates cpm-package-inputs
+.PHONY: all production full references core bootstrap-candidates cpm-package-inputs bbc-disk
 all: +all
+bbc-disk: +bbc-disk
 production: +all
 full: +all
 references: +all
@@ -63,6 +69,17 @@ cpm-package-inputs: +cpm-package-inputs
 
 $(filter target/%,$(selected-goals)): target/%: +target-%
 $(filter check/%,$(selected-goals)): check/%: +check-%
+
+# Make retains its generated Ninja graph across invocations. A replacement
+# assembler or linker at the same path must rebuild the BBC assembly edges.
+ifeq ($(COWGOL_BBC_PROVIDER),ca65)
+ifneq ($(filter bbc-disk target/bbct% check/bbct%,$(MAKECMDGOALS)),)
+COWGOL_BBC_TOOLCHAIN_FILE := $(OBJ)/bbc-ca65-tools.json
+.PHONY: check-bbc-ca65-tools
+$(COWGOL_BBC_TOOLCHAIN_FILE): check-bbc-ca65-tools
+	$(hide) $(PYTHON) scripts/record-bbc-tools.py "$@"
+endif
+endif
 
 TARGETS = +all
 include build/ab.mk

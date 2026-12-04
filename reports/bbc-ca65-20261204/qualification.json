@@ -1,0 +1,320 @@
+{
+  "sourceRevision": "1936810fe6f51263b6fda9fd04b7714edad52260",
+  "date": "2026-12-04",
+  "command": "python3 tests/qualify_bbc_ca65.py --output bbc-results.json",
+  "normalSuite": {
+    "command": "COWGOL_REQUIRE_NATIVE_TESTS=1 python3 tests/test_console_input.py -v -k bbct",
+    "passed": 9
+  },
+  "loadAddress": 1024,
+  "entryAddress": 1024,
+  "memoryCeiling": 63488,
+  "cpuModes": {
+    "bbct": "65C02",
+    "bbctiny": "65C02",
+    "bbct6502": "6502"
+  },
+  "upstreamCc65Source": "555282497c3ecf8b313d87d5973093af19c35bd5",
+  "tools": {
+    "64tass": {
+      "version": "64tass Turbo Assembler Macro V1.59.3120",
+      "sha256": "311758eab607d17d189290405ad6b207129638394ed71b64e39c8f6b97402ca6"
+    },
+    "ca65": {
+      "version": "ca65 V2.18 - Debian 2.19-2",
+      "sha256": "5a0069522114382df37845e1aa4ea5e5c5f41587884a4766930514bb6aa093de"
+    },
+    "ld65": {
+      "version": "ld65 V2.18 - Debian 2.19-2",
+      "sha256": "1515ac684f2dc271d645e5a8915838c917a7cf0ecce9a89e460e1d3aab07d6fa"
+    }
+  },
+  "examples": {
+    "bbct": {
+      "argv": {
+        "bytes": 423,
+        "sha256": "eab0c294ded2a8cfcf6e53e1873702729149ae73794065a87992e93df14d0162",
+        "publicLabels": 70,
+        "assemblySha256": "9319101d2853cf2d6c70b86009a9429742b67f4e44f0b38ca998adff910712b7",
+        "firstFreeAddress": 1448
+      },
+      "file": {
+        "bytes": 2304,
+        "sha256": "5ad5885f6779fcff7882d5a37d79631b8f427a7c2e0a985917fd2709041d1d3a",
+        "publicLabels": 191,
+        "assemblySha256": "4d28b92cb1a4e734c29262162e6e2da98224b015dd2b9aa257b9d6a8d2fae212",
+        "firstFreeAddress": 3893
+      },
+      "filetester": {
+        "bytes": 2550,
+        "sha256": "ad029003d050e89d181e2ebb20c9f87c7703783941623812083b639ca146d5c7",
+        "publicLabels": 191,
+        "assemblySha256": "4d349efdc843bfbdab065771bc58a961e113506ce35102f8d3b69610c032b807",
+        "firstFreeAddress": 3882
+      },
+      "helloworld": {
+        "bytes": 181,
+        "sha256": "81a27606240e91a27825f54f9ff7e60c1ec181b2f06f6769e471c7326a203a8a",
+        "publicLabels": 25,
+        "assemblySha256": "db333843840f0eec57be92cd6e582ba26fa030025bf962f7a1a29178fe3c1c64",
+        "firstFreeAddress": 1206
+      },
+      "icando": {
+        "bytes": 639,
+        "sha256": "dc7f9ddc52e96a022ee3a6614515ebe7d0ec19eec736ddade186d1461222d44d",
+        "publicLabels": 73,
+        "assemblySha256": "152c3bda3091c2504c10bbeab780823d7433018b792bdc01a5b2542f388b3bd8",
+        "firstFreeAddress": 1692
+      },
+      "mandel": {
+        "bytes": 697,
+        "sha256": "a855d6a7f918bd07197529fb60ce51d59f34459ad90a1816dc517da811f0de92",
+        "publicLabels": 48,
+        "assemblySha256": "6ca14187dd664dd823ca087733f9475b046e749d95d99820631b41d78c5789d8",
+        "firstFreeAddress": 1740
+      }
+    },
+    "bbctiny": {
+      "argv": {
+        "bytes": 539,
+        "sha256": "1f0530ac835235fa8edd75a7168b0ab21d814a3e8138ba52aa70b3a334dff925",
+        "publicLabels": 64,
+        "assemblySha256": "94c8c1557a4d7f1c7084e9c38d94e516ef1de476ccfaaf3a38afae3643b4eab1",
+        "firstFreeAddress": 1566
+      },
+      "file": {
+        "bytes": 2962,
+        "sha256": "5de72fe068a020155821f1b9bda886b6e20c46ddce7f2f2061f79e0c961e92ab",
+        "publicLabels": 198,
+        "assemblySha256": "ba3f7101434750e765c9095634fbaa52a3b267951d468108c10832bf09d02182",
+        "firstFreeAddress": 4558
+      },
+      "filetester": {
+        "bytes": 3130,
+        "sha256": "ca0fe650d2fbd3dc9c5b17ecd3bdf25bfade3ed595f3673084de906af145ce8e",
+        "publicLabels": 187,
+        "assemblySha256": "e454f47d27c4f1e12f7009e09c50a3ea7731b37c32fb84f066ccf1f2fb5695d7",
+        "firstFreeAddress": 4466
+      },
+      "helloworld": {
+        "bytes": 241,
+        "sha256": "5a97312bcc5f0bd3310f0ec9ce6669bd87679840c5bd50e90ab8634c6b3b0fd6",
+        "publicLabels": 22,
+        "assemblySha256": "7ef77c081cb75c3747f02a654e049bc1314a8bfaeacd34249945a4d9eb252a7d",
+        "firstFreeAddress": 1268
+      },
+      "icando": {
+        "bytes": 746,
+        "sha256": "b31b50af47e8e80cd1b1554a9e9a995e59afc9dc1cd7453b0562fa48a4d51a4d",
+        "publicLabels": 67,
+        "assemblySha256": "e016470ff63fc8de860b02b6f5445a19c2dab81195c65527e4723bcc097146ba",
+        "firstFreeAddress": 1799
+      },
+      "mandel": {
+        "bytes": 799,
+        "sha256": "555c6e58713270f9eb9bd7785d369e142c96a3839aee25c34534b495a53812f2",
+        "publicLabels": 46,
+        "assemblySha256": "d0986b6a85ecf0245c291da2192f02119ed921efeabc2165e701fdaf29bc89f8",
+        "firstFreeAddress": 1842
+      }
+    },
+    "bbct6502": {
+      "argv": {
+        "bytes": 458,
+        "sha256": "aeae06bf1e84026a77cb10fe352421a91e78a49cf4e9b67a555744cd06872ea3",
+        "publicLabels": 70,
+        "assemblySha256": "184ac840f84c06a35f25bc4eb669d58204a87472c2eea2905f25b842a6ca54d0",
+        "firstFreeAddress": 1483
+      },
+      "file": {
+        "bytes": 2434,
+        "sha256": "c6bf63bdb4f8110caec4426c63e482bbba75cb7a4b6e2c31172f26ad0b6e207c",
+        "publicLabels": 191,
+        "assemblySha256": "50c0e1aae2c367aaa745a9548bdada89544bebd2e03e7808791a7b216e49aff1",
+        "firstFreeAddress": 4023
+      },
+      "filetester": {
+        "bytes": 2680,
+        "sha256": "02d9a11f965bd3077e55138076a2511999d5e850e5dfbec412bf7c75ec626168",
+        "publicLabels": 191,
+        "assemblySha256": "cee872a719c543321a1a613868e3c6671ce589885351faa23952d2a5ee01facc",
+        "firstFreeAddress": 4012
+      },
+      "helloworld": {
+        "bytes": 190,
+        "sha256": "05165cb5775af2a400640c9c9a3dc03300189c5916c363fcaba9e754cdfbbd3c",
+        "publicLabels": 25,
+        "assemblySha256": "a9b27415a50ed77311334f1e3804b84a96d9ca92fb2bba0bae8c7195accb8903",
+        "firstFreeAddress": 1215
+      },
+      "icando": {
+        "bytes": 663,
+        "sha256": "951671e4ce94dec19a9e6fcee3587a4f7906eae3765d770491f224f2f64f43a7",
+        "publicLabels": 73,
+        "assemblySha256": "cd246b787cfff0283838824b37034628042313b4e4854964e3f67e6edaa2ab6e",
+        "firstFreeAddress": 1716
+      },
+      "mandel": {
+        "bytes": 711,
+        "sha256": "9c74323fc1c3ebb65af53f98139f9a2e2b8f5bb20b3159bc20bed058a5ca6e47",
+        "publicLabels": 48,
+        "assemblySha256": "545a608af9daff06d7a3006f163bfa67ba961a558345d3823eabeb3f94f6dfc1",
+        "firstFreeAddress": 1754
+      }
+    }
+  },
+  "consoleImages": {
+    "bbct-bbct-048c5244": {
+      "bytes": 238,
+      "sha256": "6d994514de288b656de671532c15df9cc2dd8baa266f3428314d82425c0a6ce8",
+      "publicLabels": 34,
+      "assemblySha256": "ba0da51f22f5d6b9b7fb30c6505507b94bf93f8d4a99cec3afffe4e4b3195552",
+      "firstFreeAddress": 1263
+    },
+    "bbct-bbct-022ed750": {
+      "bytes": 161,
+      "sha256": "5a4bd5978f534436ba0566637507aa3d5f804bffdd12484121188101369b422a",
+      "publicLabels": 19,
+      "assemblySha256": "9c826c7053b6d8b86b6d030a0a96f0bd2b546c73c0a55c2d1911d0b9271229b0",
+      "firstFreeAddress": 1186
+    },
+    "bbct-bbct-be379ef9": {
+      "bytes": 164,
+      "sha256": "2ee5423d9c71c347315a6727c8e134ac47ed90ee6efbd541e202a09dca5dfd46",
+      "publicLabels": 19,
+      "assemblySha256": "e853f2d71dcac48786c5895f4970d2b4fa61501e2afbd7ce463afadaf4bde511",
+      "firstFreeAddress": 1189
+    },
+    "bbctiny-bbctiny-048c5244": {
+      "bytes": 297,
+      "sha256": "3d835c038e25ce9d50783d111e59a77c606915b0d3f62ab5aa3152dbc3644b7b",
+      "publicLabels": 32,
+      "assemblySha256": "68d7356e6dfac083d13d848ca1b295f02c7f9943622f352058e6effdff19f12c",
+      "firstFreeAddress": 1324
+    },
+    "bbctiny-bbctiny-022ed750": {
+      "bytes": 209,
+      "sha256": "2ee670af45b4c9442fcb5cbc913d64bc4ee689424d864ce775039508ef4d3d5d",
+      "publicLabels": 17,
+      "assemblySha256": "e47f949c9d46bd823ba10383ac82237aab3ae87090a205a591be4b5bceb18730",
+      "firstFreeAddress": 1236
+    },
+    "bbctiny-bbctiny-be379ef9": {
+      "bytes": 212,
+      "sha256": "d55d63631eb5fc744fe83a5754bc840a0dd8e5354ba237e8da31dc293f8ca23f",
+      "publicLabels": 17,
+      "assemblySha256": "b9848838fdb49311f9fb9627cb5218c1d7b8b8ee948b92c49b67ce5463919fb1",
+      "firstFreeAddress": 1239
+    },
+    "bbct6502-bbct6502-048c5244": {
+      "bytes": 250,
+      "sha256": "b28ff9556bb3ae78c233d1a2a44ffc7a886ad128acbf151fc5fb8c4c07b9f45c",
+      "publicLabels": 34,
+      "assemblySha256": "a4022becdc49e7b72667488ae56bba07cef9b432f4520e34548c5af3c3655d0d",
+      "firstFreeAddress": 1275
+    },
+    "bbct6502-bbct6502-022ed750": {
+      "bytes": 167,
+      "sha256": "2c8ee66d76a2b5167e9d33a9d7d66bb7019322004001f3c024e3c6e6e7959b20",
+      "publicLabels": 19,
+      "assemblySha256": "46e3cf7bb9048b9535b43474417386bce9fb522f109a6dc6d76b92cba124d099",
+      "firstFreeAddress": 1192
+    },
+    "bbct6502-bbct6502-be379ef9": {
+      "bytes": 170,
+      "sha256": "d1603d8f7921b019324defaa67f60880d2bbcebc0a252f6e8ecf3effbf36eb2d",
+      "publicLabels": 19,
+      "assemblySha256": "bc32cdf7d41ea3be6c6322c7f93db6b25050405c08cd6613e49c1e20f07fc6f8",
+      "firstFreeAddress": 1195
+    }
+  },
+  "executions": [
+    {
+      "test": "helloworld-for-bbct",
+      "exit": 0,
+      "stdoutSha256": "d9014c4624844aa5bac314773d6b689ad467fa4e1d1a50a1b8a99d5a95f72ff5"
+    },
+    {
+      "test": "helloworld-for-bbctiny",
+      "exit": 0,
+      "stdoutSha256": "d9014c4624844aa5bac314773d6b689ad467fa4e1d1a50a1b8a99d5a95f72ff5"
+    },
+    {
+      "test": "helloworld-for-bbct6502",
+      "exit": 0,
+      "stdoutSha256": "d9014c4624844aa5bac314773d6b689ad467fa4e1d1a50a1b8a99d5a95f72ff5"
+    },
+    {
+      "test": "test_input_bbct",
+      "exit": 0,
+      "stdinHex": "410080ff",
+      "stdoutSha256": "194126d38fa9fe77ead2c368a91049e243215c2c9d6425bb9c5b472ee8eec1eb"
+    },
+    {
+      "test": "test_input_bbct",
+      "exit": 0,
+      "stdinHex": "",
+      "stdoutSha256": "aada78153eebcd57a5f2bb70064da66636df01e521e427a0af3183ae33024044"
+    },
+    {
+      "test": "test_exit_bbct",
+      "exit": 0,
+      "stdinHex": "",
+      "stdoutSha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd"
+    },
+    {
+      "test": "test_exit_bbct",
+      "exit": 1,
+      "stdinHex": "",
+      "stdoutSha256": "ff96fac0fc6c6ff18dce37cd9f82ed6908dbd68f61847acd0b3eb10dbb0a62a3"
+    },
+    {
+      "test": "test_input_bbctiny",
+      "exit": 0,
+      "stdinHex": "410080ff",
+      "stdoutSha256": "194126d38fa9fe77ead2c368a91049e243215c2c9d6425bb9c5b472ee8eec1eb"
+    },
+    {
+      "test": "test_input_bbctiny",
+      "exit": 0,
+      "stdinHex": "",
+      "stdoutSha256": "aada78153eebcd57a5f2bb70064da66636df01e521e427a0af3183ae33024044"
+    },
+    {
+      "test": "test_exit_bbctiny",
+      "exit": 0,
+      "stdinHex": "",
+      "stdoutSha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd"
+    },
+    {
+      "test": "test_exit_bbctiny",
+      "exit": 1,
+      "stdinHex": "",
+      "stdoutSha256": "3013084c2789d30df1bc4e59c322223fee8d6ce5db7bcdd271b42e6ed9e57170"
+    },
+    {
+      "test": "test_input_bbct6502",
+      "exit": 0,
+      "stdinHex": "410080ff",
+      "stdoutSha256": "194126d38fa9fe77ead2c368a91049e243215c2c9d6425bb9c5b472ee8eec1eb"
+    },
+    {
+      "test": "test_input_bbct6502",
+      "exit": 0,
+      "stdinHex": "",
+      "stdoutSha256": "aada78153eebcd57a5f2bb70064da66636df01e521e427a0af3183ae33024044"
+    },
+    {
+      "test": "test_exit_bbct6502",
+      "exit": 0,
+      "stdinHex": "",
+      "stdoutSha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd"
+    },
+    {
+      "test": "test_exit_bbct6502",
+      "exit": 1,
+      "stdinHex": "",
+      "stdoutSha256": "ea4eeb273b858ea17c79e582abb860a238654eb1b502af388869c37938235da5"
+    }
+  ]
+}

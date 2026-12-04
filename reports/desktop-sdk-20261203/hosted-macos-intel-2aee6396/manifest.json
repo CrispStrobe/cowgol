@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "scope": "All files recursively in this failed hosted control appendix except manifest.json itself",
+  "candidateCommit": "2aee6396f4ab462b080ed3ae7838b05692cbe29e",
+  "executedPreviewCommit": "ff17e00444117dd8e4c00a148f4146b7baf04932",
+  "tree": "55e8c8634b8b4a58027b042ca694337be8a0b80e",
+  "overallJobPassed": false,
+  "sourceBuildReached": false,
+  "sdkConsumerReached": false,
+  "artifactCount": 0,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 4435,
+      "sha256": "7c7994796b44711ee6930d0d0c089553e57e70738d4a19fc5e8ce0dca721001b"
+    },
+    {
+      "path": "api-snapshot.json",
+      "bytes": 39076,
+      "sha256": "633801af02f7abcd1943e3f21ed499d4720470fb06e8c4d67cf0b0eb9295fd2f"
+    },
+    {
+      "path": "failure-report.json",
+      "bytes": 3741,
+      "sha256": "128fd645f63122f9680cc7de32fd405f2babc3fe7a943396b7d1f5e5e24f0126"
+    },
+    {
+      "path": "full-job-144518350728.log",
+      "bytes": 48756,
+      "sha256": "449be70dd4f1cc3cc71a80c91e1ef7fa666fb8d889482c93ff77dd893819e655"
+    },
+    {
+      "path": "initial-preview-identity.json",
+      "bytes": 397,
+      "sha256": "573817864fa383a2cc6e671f4681980185695d863794a1ee0764f719ed4ff428"
+    },
+    {
+      "path": "inspection.json",
+      "bytes": 2824,
+      "sha256": "f7e3339646f3e607c378425c264187508a52f36cdebfb0605b453b320ab52489"
+    },
+    {
+      "path": "job-log-audit.json",
+      "bytes": 1595,
+      "sha256": "2ae84607d0c09d2120d88924c1aa6418a012a6c133f2cb2a4d10bfdadca35d37"
+    },
+    {
+      "path": "path-alias-witness/green-canonical-expectation.stderr",
+      "bytes": 4336,
+      "sha256": "5dad12729f0c6a242fd3a86eef6f19849beb3210207e6fc7b441148a76dd5a29"
+    },
+    {
+      "path": "path-alias-witness/green-canonical-expectation.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "path-alias-witness/receipt.json",
+      "bytes": 1559,
+      "sha256": "4a1490c13cd3661bdf3008e0880960d40416668a7b1abbc02b074267914dd4bb"
+    },
+    {
+      "path": "path-alias-witness/red-old-expectation.stderr",
+      "bytes": 2619,
+      "sha256": "a56437cf6cc7e23ad3fddae5317837342543d0313885bcd034ccfc0fd42eee94"
+    },
+    {
+      "path": "path-alias-witness/red-old-expectation.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "path-alias-witness/test-only-repair.patch",
+      "bytes": 1788,
+      "sha256": "f8f36e294f81e040ef907d37b0eba008c4f120cb2ff03f7d2f58d9cf40a18f5b"
+    },
+    {
+      "path": "path-alias-witness-inspection.json",
+      "bytes": 1737,
+      "sha256": "e23335a02abe4d04731784a43f4b6746723f58c37527a2e4e4b1196c306fc8c9"
+    }
+  ],
+  "testOnlyWitness": {
+    "baseSourceCommit": "2aee6396f4ab462b080ed3ae7838b05692cbe29e",
+    "publicFixCommit": "b6f0951188ecd6ca52b7c9b35bdfedc9299471f3",
+    "productionCodeUnchanged": true,
+    "nativeAppleExecutionClaimed": false
+  }
+}

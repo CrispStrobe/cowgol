@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "artifactId": 15768873628,
+  "name": "desktop-cgen-macos-arm64-evidence",
+  "workflowRunId": 47185085454,
+  "workflowAttempt": 2,
+  "jobId": 144554128594,
+  "jobConclusion": "success",
+  "head": "b6f0951188ecd6ca52b7c9b35bdfedc9299471f3",
+  "actualCheckout": "a97a731963c29822adfaa33318379e9234b9e6aa",
+  "sourceTree": "bb512d66368bed3f42ea075525b5ae8d64a8867e",
+  "bytes": 1783433,
+  "sha256": "1ef3a3983820a8cd602a0fa73b4a9b861ff8dd9d23c1b2ce2e50f93a002a24bf",
+  "githubDigestMatches": true,
+  "originalArchive": "original-artifact-15768873628.zip",
+  "downloadMethod": "GitHub MCP download_workflow_artifact; retained returned file reference then materialized original ZIP after workspace recovery. Signed URL and session-specific file reference excluded.",
+  "downloadedBytesIndependentlyRehashed": true,
+  "retainedZIPRepacked": false,
+  "auditCompletedUTC": "2026-12-03T20:32:32.052528+00:00",
+  "sdkArchive": {
+    "bytesEach": 340958,
+    "sha256": "df5e77faf9546e90a9a797fa97ac9daec5aae56d5235a1ba80cc680ac5daeff0",
+    "sameProducerByteIdentical": true,
+    "members": 22,
+    "payloads": 21,
+    "mandatoryMembershipBytesModesAndTimesVerified": true,
+    "noticesMatchCommittedSources": true,
+    "defaultPayloadPolicySatisfied": false
+  },
+  "sourceReceiptSha256": "e1fce9823d31636ad170a7d7a1fca77fe91368deb671f5464f6a08bdb9a4d3ab",
+  "sdkReceiptSha256": "ec73c85d4b05ef8e2ab8c13cf26e713ecf715e4308421aba7da55502a1049642",
+  "scope": "Original successful Apple Silicon artifact retained and independently audited against exact source objects, available native images and complete uploaded logs."
+}

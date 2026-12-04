@@ -13,6 +13,7 @@ concurrency:
 
 permissions:
   contents: read
+  actions: read
 
 # Explicit compatibility/reference cohorts retain their established providers.
 # The separate permissive-native workflow qualifies the normal direct driver.
@@ -64,12 +65,23 @@ jobs:
       - name: Run freshly compiled applications with the packaged portable host
         run: node tests/brickwright-wasm/test_application_programs.mjs dist/brickwright
       - uses: actions/upload-artifact@v4
+        id: upload
         with:
           name: cowgol-wasm32-targets
           path: |
             dist/brickwright/wasm32-wasi/
             dist/brickwright/wasm32-brickwright/
           if-no-files-found: error
+      - name: Verify the downloaded Actions ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ steps.upload.outputs.artifact-id }}
+          ARCHIVE_DIGEST: ${{ steps.upload.outputs.artifact-digest }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" > "$RUNNER_TEMP/download.zip"
+          echo "${ARCHIVE_DIGEST#sha256:}  $RUNNER_TEMP/download.zip" | sha256sum --check
+          python3 scripts/verify-brickwright-artifacts.py "$RUNNER_TEMP/download.zip" \
+            --source-commit "$(git rev-parse HEAD)" --target wasm32-wasi --target wasm32-brickwright
 
   compiler-tools:
     if: ${{ github.event_name != 'pull_request' || ((contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:compiler')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:compiler')) }}
@@ -94,6 +106,7 @@ jobs:
         shell: bash
         run: |
           source .deps/emsdk/emsdk_env.sh
+          python3 tests/brickwright-wasm/check_sdk_sources.py .deps/emsdk/upstream/emscripten
           make brickwright/wasm-tools
       - name: Compile through WASM virtual filesystems and execute generated programs
         run: |
@@ -104,7 +117,18 @@ jobs:
           python3 scripts/verify-brickwright-artifacts.py dist/brickwright/wasm-tools \
             --target wasm-tools --source-commit "$(git rev-parse HEAD)"
       - uses: actions/upload-artifact@v4
+        id: upload
         with:
           name: cowgol-wasm-compiler-tools
           path: dist/brickwright/wasm-tools/
           if-no-files-found: error
+      - name: Verify the downloaded Actions ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ steps.upload.outputs.artifact-id }}
+          ARCHIVE_DIGEST: ${{ steps.upload.outputs.artifact-digest }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" > "$RUNNER_TEMP/download.zip"
+          echo "${ARCHIVE_DIGEST#sha256:}  $RUNNER_TEMP/download.zip" | sha256sum --check
+          python3 scripts/verify-brickwright-artifacts.py "$RUNNER_TEMP/download.zip" \
+            --source-commit "$(git rev-parse HEAD)" --target wasm-tools

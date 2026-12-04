@@ -1,0 +1,115 @@
+{
+  "observedUtc": "2026-12-03 19:32:48 UTC",
+  "candidateHead": "b6f0951188ecd6ca52b7c9b35bdfedc9299471f3",
+  "expectedTree": "bb512d66368bed3f42ea075525b5ae8d64a8867e",
+  "workflowRun": {
+    "id": 47185085454,
+    "name": "Native desktop Cgen SDKs",
+    "status": "queued",
+    "conclusion": null,
+    "run_number": 7,
+    "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47185085454/jobs",
+    "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47185085454/logs",
+    "workflow_id": 439967482
+  },
+  "job": {
+    "id": 144534715620,
+    "name": "desktop-sdk-linux-x86_64",
+    "status": "completed",
+    "conclusion": "success",
+    "run_id": 47185085454,
+    "logs_url": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Run ./.github/actions/build-metadata",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Install the declared native provider and owned build prerequisites",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Check package publication and consumer refusal boundaries",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Build, extract, relocate and execute the SDK without its producer",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      },
+      {
+        "name": "Preserve the SDK and source-bound consumer evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Post Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 15
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 16
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 17
+      }
+    ]
+  },
+  "fullLogIdentity": {
+    "jobId": 144534715620,
+    "runId": 47185085454,
+    "workflow": "Native desktop Cgen SDKs",
+    "name": "desktop-sdk-linux-x86_64",
+    "conclusion": "success",
+    "currentAttemptJob": true,
+    "path": "job-logs/144534715620.log",
+    "bytes": 41026,
+    "sha256": "8205b4db1092be8e85a7f56e447bd9cb2ac4e8355da1a2b93fa9b3d02ec83dcd",
+    "initialCheckoutCommit": "a97a731963c29822adfaa33318379e9234b9e6aa",
+    "initialCheckoutTree": "bb512d66368bed3f42ea075525b5ae8d64a8867e",
+    "allLoggedCheckoutCommits": [
+      "a97a731963c29822adfaa33318379e9234b9e6aa"
+    ]
+  },
+  "preview": {
+    "commit": "a97a731963c29822adfaa33318379e9234b9e6aa",
+    "tree": "bb512d66368bed3f42ea075525b5ae8d64a8867e",
+    "parents": [
+      "009f142671e9c45aab8bb97e9d215f0379c9a0a1",
+      "b6f0951188ecd6ca52b7c9b35bdfedc9299471f3"
+    ]
+  }
+}

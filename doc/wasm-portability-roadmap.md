@@ -861,6 +861,29 @@ Dependencies: D03; no dependency on C01's C backend.
 Entry points: ../scripts/compile-eater6502.py, ../rt/eater6502/,
 ../tests/test_eater6502.py and ../tests/eater6502-run.mjs.
 
+**4 December 2026 — Eater native assembler pilot.** Qualify an optional ca65
+and ld65 provider against the existing 64tass path before selecting a final
+assembler for the browser. Start with actual Eater-generated assembly and
+the same ROM linker, target runtime and board. Compare the complete 32 KiB
+image and public labels, exercise zero-page addressing, conditional and
+unconditional long branches, writable initialized data with separate ROM
+load/RAM execution addresses, NMI/reset/IRQ vectors, memory limits and
+failed-output preservation. Boot the candidate images on the pinned W65C02
+machine. Record the actual assembler versions and distribution notices.
+Keep 64tass as the default and oracle during this native pilot. The BBC Tube
+and browser-worker deliverables have distinct test and packaging gates.
+
+The native pilot is available through `--assembler-provider ca65`. Twenty
+positive fixtures matched every ROM byte and public label. The pinned board
+executed 22 resets, including three expected GPIO failures, without a ROM
+write. Both providers rejected eight invalid programs, and a missing ld65
+left both previous outputs intact. A fresh compiler and example build with
+64tass absent produced the same embedded-console ROM and 107 label addresses.
+The checked [qualification record](../reports/eater-ca65-20261204/qualification.json)
+records tool digests, fixture digests, machine outputs and the fresh build.
+B01 still needs a browser ca65/ld65 package, Worker/API tests and an audit of
+the Wasm link closure before selecting the shipping browser provider.
+
 DoD:
 
 - Package the 6502 frontend, ROM backend/linker and final assembler in the
@@ -1224,6 +1247,80 @@ For every row read its ../src/toolchains.py entry, ../src/cowbe/ backend,
 | L05-68 | lx68k | ../rt/lx68k/ | Linux m68k ABI; native reference uses QEMU. |
 | L05-PPC | lxppc | ../rt/lxppc/ | Linux PowerPC endianness/ABI and existing division regressions. |
 | L05-BBC | bbct, bbctiny, bbct6502 | ../rt/bbct/ | Three separately reported variants; L01 is executor adoption, not compiler packaging. |
+
+**L05-BBC native ca65 feasibility, 4 December 2026.** Check the normal
+selected build for bbct (65C02), bbctiny (compact 65C02), and bbct6502
+(NMOS 6502) before choosing the final browser assembler. Compare actual
+linked Cowgol programs against 64tass, with load and entry at $0400, the
+BBC MOS calls, writable code/data, and the Tube emulator in scope. Check
+each backend with its matching CPU mode. The separate self-hosted DFS
+disk image and L01 browser host require their own evidence.
+
+The native [comparison probe](../tests/qualify_bbc_ca65.py) matched all
+18 selected example binaries (six per backend), plus nine console fixtures,
+byte for byte and at all 1,990 public label addresses checked across the images.
+It passed 15 Tube executions with independent expected results for hello,
+input bytes, repeated EOF, and nested success/error exits. The three hello
+images were 181, 241 and 190 bytes respectively. The existing nine BBC
+console tests passed on the normal 64tass route. See the
+[per-target evidence](../reports/bbc-ca65-20261204/qualification.json).
+
+The selected route (`make target/bbct target/bbctiny target/bbct6502`)
+assembles a flat writable binary at $0400. The in-tree Tube host loads and
+enters that address. The separately constructed self-host distribution
+writes a [DFS disk image](../dist/bbct/build.py). ca65 can assemble all
+three dialects, including the NMOS backend in strict `6502` CPU mode.
+ld65 must reserve trailing workspace as BSS without adding file bytes.
+MOS pointer expressions such as `#< ws0+546` take the low byte of the
+complete address. Self-modifying return operands have public equates, and
+writable code is part of this target's contract. The Eater ROM layout,
+write protection and hardware vectors belong to B01.
+
+**Native selected provider, 4 December 2026.** `COWGOL_BBC_PROVIDER=ca65`
+selects ca65/ld65 for `target/bbct`, `target/bbctiny`, `target/bbct6502`
+and their `check/` counterparts. The historical default is 64tass. Each
+fresh Make and direct native build produced all 18 reference-identical
+applications with 64tass absent, then passed 46 independently expected
+Cowgol programs per CPU variant through Tube/MOS, 138 per build entry
+point. The [native selector record](../reports/bbc-ca65-20261204/native-selector.json)
+lists the exact application hashes. The native workflow exercises both
+build modes; its separate differential job compares every byte and label
+with the contemporary 64tass build.
+
+The self-host disk has a separate native qualification below. Retain the MIT
+[X11 lib6502 CPU](../third_party/lib6502/COPYING.lib6502) as a Tube/MOS
+reference. The ca65/ld65 [upstream Zlib license](https://github.com/cc65/cc65/blob/555282497c3ecf8b313d87d5973093af19c35bd5/LICENSE)
+covers the alternate host tools. Browser compiler/worker packaging and
+L01's owned MOS-capable executor remain open.
+
+Reproduce with `make target/bbct target/bbctiny target/bbct6502`, then
+`make bin/tubeemu` and `python3 tests/qualify_bbc_ca65.py --output bbc-results.json`.
+The output captures assembly and binary digests, symbol counts, high-water
+addresses and execution results separately for each variant.
+
+#### BBC Tube self-host disk
+
+[Download the qualified image and execution records](https://github.com/CrispStrobe/cowgol/tree/evidence/bbc-selfhost-dfs-20261204/reports/bbc-ca65-20261204/selfhost-disk).
+
+The [native disk target](core-build.md#build-the-bbc-tube-compiler-disk) builds
+the same 204,800-byte disk as the original full 64tass build at `a012da44`.
+The branch translator now shares a reachable long jump when multiple BBC
+conditional branches target the same address. The resulting frontend
+(45,880 bytes), backend (45,578 bytes) and linker (11,094 bytes) match
+across providers. All 6,281 public addresses agree in these three binaries.
+
+The disk verifier checks the geometry, boot option, addresses, extents,
+padding and all eight member contents. It executes the three extracted
+stages with MOS arguments and file I/O. The frontend reports a syntax
+error on the invalid input and can replace its partial intermediate on a
+fresh compile. Host ca65/ld65 assemble the linked example into 804 bytes.
+The guest executable prints 2,440 bytes checked against an independent
+fixed-point Mandelbrot implementation.
+
+A native BBC boot, the `assemble` utility called by the historical boot
+script, and the browser compiler package remain open. The opt-in native
+provider keeps its own assembler selection and the full build retains its
+64tass reference.
 
 Per-row DoD: build the real frontend/backend/linker and final assembler/
 image stage for browser/worker use; preserve exact native ABI, image and

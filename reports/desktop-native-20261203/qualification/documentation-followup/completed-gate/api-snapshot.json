@@ -1,0 +1,1090 @@
+{
+  "historicalWorkflowJobs": [
+    {
+      "jobs": [
+        {
+          "conclusion": "skipped",
+          "id": 144400689818,
+          "logs_url": null,
+          "name": "rp2040-sram",
+          "run_id": 47147836216,
+          "status": "completed",
+          "steps": null
+        }
+      ],
+      "runId": 47147836216,
+      "workflow": "Brickwright RP2040 SRAM"
+    },
+    {
+      "jobs": [
+        {
+          "conclusion": "skipped",
+          "id": 144400691090,
+          "logs_url": null,
+          "name": "plan",
+          "run_id": 47147836099,
+          "status": "completed",
+          "steps": null
+        },
+        {
+          "conclusion": "skipped",
+          "id": 144400691450,
+          "logs_url": null,
+          "name": "firmware / ${{ matrix.target }}",
+          "run_id": 47147836099,
+          "status": "completed",
+          "steps": null
+        }
+      ],
+      "runId": 47147836099,
+      "workflow": "Brickwright embedded boards"
+    },
+    {
+      "jobs": [
+        {
+          "conclusion": "skipped",
+          "id": 144400695347,
+          "logs_url": null,
+          "name": "plan",
+          "run_id": 47147836114,
+          "status": "completed",
+          "steps": null
+        },
+        {
+          "conclusion": "skipped",
+          "id": 144400699451,
+          "logs_url": null,
+          "name": "artifact / ${{ matrix.target }}",
+          "run_id": 47147836114,
+          "status": "completed",
+          "steps": null
+        }
+      ],
+      "runId": 47147836114,
+      "workflow": "Brickwright target artifacts"
+    },
+    {
+      "jobs": [
+        {
+          "conclusion": "success",
+          "id": 144400687320,
+          "logs_url": null,
+          "name": "cgen-host",
+          "run_id": 47147836291,
+          "status": "completed",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/checkout@v4",
+              "number": 2,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run ./.github/actions/build-metadata",
+              "number": 3,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Compile and execute the Cowgol host bridge tests",
+              "number": 4,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v4",
+              "number": 8,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 9,
+              "status": "completed"
+            }
+          ]
+        },
+        {
+          "conclusion": "skipped",
+          "id": 144400690830,
+          "logs_url": null,
+          "name": "avr-profiles",
+          "run_id": 47147836291,
+          "status": "completed",
+          "steps": null
+        },
+        {
+          "conclusion": "skipped",
+          "id": 144400691683,
+          "logs_url": null,
+          "name": "eater6502-rom",
+          "run_id": 47147836291,
+          "status": "completed",
+          "steps": null
+        }
+      ],
+      "runId": 47147836291,
+      "workflow": "Brickwright C bridge"
+    },
+    {
+      "jobs": [
+        {
+          "conclusion": "skipped",
+          "id": 144400689891,
+          "logs_url": null,
+          "name": "retro / ${{ matrix.target }}",
+          "run_id": 47147836308,
+          "status": "completed",
+          "steps": null
+        }
+      ],
+      "runId": 47147836308,
+      "workflow": "Brickwright CP-M and DOS"
+    },
+    {
+      "jobs": [
+        {
+          "conclusion": "skipped",
+          "id": 144400690829,
+          "logs_url": null,
+          "name": "riscv32-console",
+          "run_id": 47147836286,
+          "status": "completed",
+          "steps": null
+        }
+      ],
+      "runId": 47147836286,
+      "workflow": "Brickwright RV32 console"
+    },
+    {
+      "jobs": [
+        {
+          "conclusion": "skipped",
+          "id": 144400691981,
+          "logs_url": null,
+          "name": "stc89c52rc",
+          "run_id": 47147836420,
+          "status": "completed",
+          "steps": null
+        }
+      ],
+      "runId": 47147836420,
+      "workflow": "Brickwright 8051"
+    },
+    {
+      "jobs": [
+        {
+          "conclusion": "skipped",
+          "id": 144400691043,
+          "logs_url": null,
+          "name": "compiler-tools",
+          "run_id": 47147836536,
+          "status": "completed",
+          "steps": null
+        },
+        {
+          "conclusion": "skipped",
+          "id": 144400799082,
+          "logs_url": null,
+          "name": "wasm32",
+          "run_id": 47147836536,
+          "status": "completed",
+          "steps": null
+        }
+      ],
+      "runId": 47147836536,
+      "workflow": "Brickwright WebAssembly"
+    },
+    {
+      "jobs": [
+        {
+          "conclusion": "cancelled",
+          "id": 144406550276,
+          "logs_url": null,
+          "name": "build-linux",
+          "run_id": 47147836227,
+          "status": "completed",
+          "steps": null
+        }
+      ],
+      "runId": 47147836227,
+      "workflow": "C/C++ CI"
+    }
+  ],
+  "monitorNotes": [
+    {
+      "kind": "one-poll-parser-error",
+      "note": "A single polling call could not iterate its workflow-runs payload. No snapshot was published by that failed poll. Immediate retry returned the expected ten workflow runs; current CI states were unchanged. Payload validation was added to the monitor. This is a monitor issue, not a workflow conclusion.",
+      "observedUtc": "2026-12-03T16:26:13Z"
+    }
+  ],
+  "observedUtc": "2026-12-03T16:54:20Z",
+  "pullRequest": {
+    "base": "main",
+    "base_sha": "ed7ba7e5b5a5087ea5d204488daf9baaacfeedc2",
+    "created_at": "2026-12-03T16:12:30Z",
+    "draft": false,
+    "head": "work/desktop-native-evidence-20261203",
+    "head_sha": "852248485abb1dc00dccbdae85480c3ac66202aa",
+    "merge_commit_sha": "b581e8586c72f2eaa09bf9db35513aaa1c6e2bd7",
+    "merged": false,
+    "merged_at": null,
+    "number": 72,
+    "state": "open",
+    "updated_at": "2026-12-03T16:27:46Z",
+    "url": "https://github.com/CrispStrobe/cowgol/pull/72"
+  },
+  "selectedLatestRunIds": [
+    47150860250,
+    47150860480,
+    47150860276,
+    47150860070,
+    47150860283,
+    47150860034,
+    47150860023,
+    47150860164,
+    47150860604,
+    47147836256
+  ],
+  "sourceVerification": {
+    "completedJobs": [
+      {
+        "checkoutShas": [
+          "b581e8586c72f2eaa09bf9db35513aaa1c6e2bd7"
+        ],
+        "checkoutTreeMatchesExpected": true,
+        "conclusion": "success",
+        "decodedUtf16CodeUnits": 35538,
+        "elapsedLogSeconds": 66.864,
+        "firstLogTimestamp": "2026-12-03T16:13:04.1786022Z",
+        "job": "cgen-host",
+        "jobId": 144400687320,
+        "lastLogTimestamp": "2026-12-03T16:14:11.0427767Z",
+        "lineCount": 355,
+        "note": "Actual full decoded log inspected for checkout identity; artifact payloads and unchanged implementation were not re-audited.",
+        "observedUtc": "2026-12-03T16:17:34Z",
+        "receiptSourceShas": [],
+        "runId": 47147836291,
+        "sourceLogExcerpts": [
+          "2026-12-03T16:13:05.4633549Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +b581e8586c72f2eaa09bf9db35513aaa1c6e2bd7:refs/remotes/pull/72/merge",
+          "2026-12-03T16:13:10.8634929Z HEAD is now at b581e85 Merge 852248485abb1dc00dccbdae85480c3ac66202aa into 6ebaaa292ffb0454f400f927b204b759df913246",
+          "2026-12-03T16:13:10.8745760Z b581e8586c72f2eaa09bf9db35513aaa1c6e2bd7"
+        ],
+        "workflow": "Brickwright C bridge"
+      },
+      {
+        "checkoutShas": [
+          "b581e8586c72f2eaa09bf9db35513aaa1c6e2bd7"
+        ],
+        "checkoutTreeMatchesExpected": true,
+        "conclusion": "failure",
+        "decodedUtf16CodeUnits": 27569,
+        "elapsedLogSeconds": 109.617,
+        "firstLogTimestamp": "2026-12-03T16:15:54.8403455Z",
+        "job": "build-linux",
+        "jobId": 144400686288,
+        "lastLogTimestamp": "2026-12-03T16:17:44.4579901Z",
+        "lineCount": 368,
+        "note": "Actual full decoded log inspected for checkout identity; artifact payloads and unchanged implementation were not re-audited.",
+        "observedUtc": "2026-12-03T16:18:36Z",
+        "receiptSourceShas": [],
+        "runId": 47147836227,
+        "sourceLogExcerpts": [
+          "2026-12-03T16:15:56.1110577Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +b581e8586c72f2eaa09bf9db35513aaa1c6e2bd7:refs/remotes/pull/72/merge",
+          "2026-12-03T16:16:01.0673020Z HEAD is now at b581e85 Merge 852248485abb1dc00dccbdae85480c3ac66202aa into 6ebaaa292ffb0454f400f927b204b759df913246",
+          "2026-12-03T16:16:01.0823882Z b581e8586c72f2eaa09bf9db35513aaa1c6e2bd7"
+        ],
+        "workflow": "C/C++ CI"
+      },
+      {
+        "checkoutShas": [
+          "b581e8586c72f2eaa09bf9db35513aaa1c6e2bd7"
+        ],
+        "checkoutTreeMatchesExpected": true,
+        "conclusion": "success",
+        "decodedUtf16CodeUnits": 68829,
+        "elapsedLogSeconds": 1181.496,
+        "firstLogTimestamp": "2026-12-03T16:14:47.2331467Z",
+        "job": "linux-native",
+        "jobId": 144400687452,
+        "lastLogTimestamp": "2026-12-03T16:34:28.7292444Z",
+        "lineCount": 735,
+        "note": "Actual full decoded log inspected for checkout identity; artifact payloads and unchanged implementation were not re-audited.",
+        "observedUtc": "2026-12-03T16:35:03Z",
+        "receiptSourceShas": [
+          "b581e8586c72f2eaa09bf9db35513aaa1c6e2bd7"
+        ],
+        "runId": 47147836256,
+        "sourceLogExcerpts": [
+          "2026-12-03T16:14:48.7057153Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +b581e8586c72f2eaa09bf9db35513aaa1c6e2bd7:refs/remotes/pull/72/merge",
+          "2026-12-03T16:14:52.8034559Z HEAD is now at b581e85 Merge 852248485abb1dc00dccbdae85480c3ac66202aa into 6ebaaa292ffb0454f400f927b204b759df913246",
+          "2026-12-03T16:14:52.8088094Z b581e8586c72f2eaa09bf9db35513aaa1c6e2bd7",
+          "2026-12-03T16:15:09.8250138Z   \"sourceCommit\": \"b581e8586c72f2eaa09bf9db35513aaa1c6e2bd7\","
+        ],
+        "workflow": "Direct native tools and static musl outputs"
+      },
+      {
+        "checkoutShas": [
+          "b581e8586c72f2eaa09bf9db35513aaa1c6e2bd7"
+        ],
+        "checkoutTreeMatchesExpected": true,
+        "conclusion": "success",
+        "decodedUtf16CodeUnits": 68616,
+        "elapsedLogSeconds": 1278.533,
+        "firstLogTimestamp": "2026-12-03T16:12:58.2692992Z",
+        "job": "linux-native-arm64",
+        "jobId": 144400687965,
+        "lastLogTimestamp": "2026-12-03T16:34:16.8024386Z",
+        "lineCount": 732,
+        "note": "Actual full decoded log inspected for checkout identity; artifact payloads and unchanged implementation were not re-audited.",
+        "observedUtc": "2026-12-03T16:35:03Z",
+        "receiptSourceShas": [
+          "b581e8586c72f2eaa09bf9db35513aaa1c6e2bd7"
+        ],
+        "runId": 47147836256,
+        "sourceLogExcerpts": [
+          "2026-12-03T16:12:59.5805359Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +b581e8586c72f2eaa09bf9db35513aaa1c6e2bd7:refs/remotes/pull/72/merge",
+          "2026-12-03T16:13:04.4045411Z HEAD is now at b581e85 Merge 852248485abb1dc00dccbdae85480c3ac66202aa into 6ebaaa292ffb0454f400f927b204b759df913246",
+          "2026-12-03T16:13:04.4147209Z b581e8586c72f2eaa09bf9db35513aaa1c6e2bd7",
+          "2026-12-03T16:13:39.0807701Z   \"sourceCommit\": \"b581e8586c72f2eaa09bf9db35513aaa1c6e2bd7\","
+        ],
+        "workflow": "Direct native tools and static musl outputs"
+      },
+      {
+        "checkoutShas": [
+          "b581e8586c72f2eaa09bf9db35513aaa1c6e2bd7"
+        ],
+        "checkoutTreeMatchesExpected": true,
+        "conclusion": "success",
+        "decodedUtf16CodeUnits": 1095847,
+        "elapsedLogSeconds": 622.619,
+        "firstLogTimestamp": "2026-12-03T16:36:26.8193899Z",
+        "job": "build-linux",
+        "jobId": 144411612515,
+        "lastLogTimestamp": "2026-12-03T16:46:49.4386971Z",
+        "lineCount": 11136,
+        "note": "Actual full decoded log inspected for checkout identity; artifact payloads and unchanged implementation were not re-audited.",
+        "observedUtc": "2026-12-03T16:47:42Z",
+        "receiptSourceShas": [],
+        "runId": 47150860164,
+        "sourceLogExcerpts": [
+          "2026-12-03T16:36:28.2840097Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +b581e8586c72f2eaa09bf9db35513aaa1c6e2bd7:refs/remotes/pull/72/merge",
+          "2026-12-03T16:36:35.4167270Z HEAD is now at b581e85 Merge 852248485abb1dc00dccbdae85480c3ac66202aa into 6ebaaa292ffb0454f400f927b204b759df913246",
+          "2026-12-03T16:36:35.4312447Z b581e8586c72f2eaa09bf9db35513aaa1c6e2bd7"
+        ],
+        "workflow": "C/C++ CI"
+      },
+      {
+        "checkoutShas": [
+          "b581e8586c72f2eaa09bf9db35513aaa1c6e2bd7"
+        ],
+        "checkoutTreeMatchesExpected": true,
+        "conclusion": "success",
+        "decodedUtf16CodeUnits": 35545,
+        "elapsedLogSeconds": 73.649,
+        "firstLogTimestamp": "2026-12-03T16:51:36.0608362Z",
+        "job": "cgen-host",
+        "jobId": 144411684732,
+        "lastLogTimestamp": "2026-12-03T16:52:49.7099119Z",
+        "lineCount": 355,
+        "note": "Actual full decoded log inspected for checkout identity; artifact payloads and unchanged implementation were not re-audited.",
+        "observedUtc": "2026-12-03T16:54:16Z",
+        "receiptSourceShas": [],
+        "runId": 47150860604,
+        "sourceLogExcerpts": [
+          "2026-12-03T16:51:37.3548083Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +b581e8586c72f2eaa09bf9db35513aaa1c6e2bd7:refs/remotes/pull/72/merge",
+          "2026-12-03T16:51:42.0575764Z HEAD is now at b581e85 Merge 852248485abb1dc00dccbdae85480c3ac66202aa into 6ebaaa292ffb0454f400f927b204b759df913246",
+          "2026-12-03T16:51:42.0668436Z b581e8586c72f2eaa09bf9db35513aaa1c6e2bd7"
+        ],
+        "workflow": "Brickwright C bridge"
+      }
+    ],
+    "currentPreview": "b581e8586c72f2eaa09bf9db35513aaa1c6e2bd7",
+    "currentPreviewMatchesExpectedTree": true
+  },
+  "workflowJobs": [
+    {
+      "jobs": [
+        {
+          "conclusion": "skipped",
+          "id": 144411603456,
+          "logs_url": null,
+          "name": "retro / ${{ matrix.target }}",
+          "run_id": 47150860250,
+          "status": "completed",
+          "steps": null
+        }
+      ],
+      "runId": 47150860250,
+      "workflow": "Brickwright CP-M and DOS"
+    },
+    {
+      "jobs": [
+        {
+          "conclusion": "skipped",
+          "id": 144411674261,
+          "logs_url": null,
+          "name": "stc89c52rc",
+          "run_id": 47150860480,
+          "status": "completed",
+          "steps": null
+        }
+      ],
+      "runId": 47150860480,
+      "workflow": "Brickwright 8051"
+    },
+    {
+      "jobs": [
+        {
+          "conclusion": "skipped",
+          "id": 144411717445,
+          "logs_url": null,
+          "name": "riscv32-console",
+          "run_id": 47150860276,
+          "status": "completed",
+          "steps": null
+        }
+      ],
+      "runId": 47150860276,
+      "workflow": "Brickwright RV32 console"
+    },
+    {
+      "jobs": [
+        {
+          "conclusion": "skipped",
+          "id": 144411603709,
+          "logs_url": null,
+          "name": "compiler-tools",
+          "run_id": 47150860070,
+          "status": "completed",
+          "steps": null
+        },
+        {
+          "conclusion": "skipped",
+          "id": 144411672096,
+          "logs_url": null,
+          "name": "wasm32",
+          "run_id": 47150860070,
+          "status": "completed",
+          "steps": null
+        }
+      ],
+      "runId": 47150860070,
+      "workflow": "Brickwright WebAssembly"
+    },
+    {
+      "jobs": [
+        {
+          "conclusion": "skipped",
+          "id": 144411604522,
+          "logs_url": null,
+          "name": "plan",
+          "run_id": 47150860283,
+          "status": "completed",
+          "steps": null
+        },
+        {
+          "conclusion": "skipped",
+          "id": 144411688987,
+          "logs_url": null,
+          "name": "artifact / ${{ matrix.target }}",
+          "run_id": 47150860283,
+          "status": "completed",
+          "steps": null
+        }
+      ],
+      "runId": 47150860283,
+      "workflow": "Brickwright target artifacts"
+    },
+    {
+      "jobs": [
+        {
+          "conclusion": "skipped",
+          "id": 144411603000,
+          "logs_url": null,
+          "name": "rp2040-sram",
+          "run_id": 47150860034,
+          "status": "completed",
+          "steps": null
+        }
+      ],
+      "runId": 47150860034,
+      "workflow": "Brickwright RP2040 SRAM"
+    },
+    {
+      "jobs": [
+        {
+          "conclusion": "skipped",
+          "id": 144411604525,
+          "logs_url": null,
+          "name": "firmware / ${{ matrix.target }}",
+          "run_id": 47150860023,
+          "status": "completed",
+          "steps": null
+        },
+        {
+          "conclusion": "skipped",
+          "id": 144411712642,
+          "logs_url": null,
+          "name": "plan",
+          "run_id": 47150860023,
+          "status": "completed",
+          "steps": null
+        }
+      ],
+      "runId": 47150860023,
+      "workflow": "Brickwright embedded boards"
+    },
+    {
+      "jobs": [
+        {
+          "conclusion": "success",
+          "id": 144411612515,
+          "logs_url": null,
+          "name": "build-linux",
+          "run_id": 47150860164,
+          "status": "completed",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/checkout@v4",
+              "number": 2,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run ./.github/actions/build-metadata",
+              "number": 3,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "apt update",
+              "number": 4,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "add-apt-repository",
+              "number": 5,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "apt",
+              "number": 6,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Build all native compilers and explicitly run reference regressions",
+              "number": 7,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Verify owned Amiga CP/M image layout",
+              "number": 8,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Preserve Amiga image qualification",
+              "number": 9,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Verify bootstrap publication",
+              "number": 10,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Verify owned 8080 assembler",
+              "number": 11,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Verify explicit owned native Z80 pilot",
+              "number": 12,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/upload-artifact@v4",
+              "number": 13,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Verify legacy console input",
+              "number": 14,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v4",
+              "number": 28,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 29,
+              "status": "completed"
+            }
+          ]
+        }
+      ],
+      "runId": 47150860164,
+      "workflow": "C/C++ CI"
+    },
+    {
+      "jobs": [
+        {
+          "conclusion": "skipped",
+          "id": 144411604734,
+          "logs_url": null,
+          "name": "eater6502-rom",
+          "run_id": 47150860604,
+          "status": "completed",
+          "steps": null
+        },
+        {
+          "conclusion": "skipped",
+          "id": 144411604964,
+          "logs_url": null,
+          "name": "avr-profiles",
+          "run_id": 47150860604,
+          "status": "completed",
+          "steps": null
+        },
+        {
+          "conclusion": "success",
+          "id": 144411684732,
+          "logs_url": null,
+          "name": "cgen-host",
+          "run_id": 47150860604,
+          "status": "completed",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/checkout@v4",
+              "number": 2,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run ./.github/actions/build-metadata",
+              "number": 3,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Compile and execute the Cowgol host bridge tests",
+              "number": 4,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v4",
+              "number": 8,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 9,
+              "status": "completed"
+            }
+          ]
+        }
+      ],
+      "runId": 47150860604,
+      "workflow": "Brickwright C bridge"
+    },
+    {
+      "jobs": [
+        {
+          "conclusion": "success",
+          "id": 144400687452,
+          "logs_url": null,
+          "name": "linux-native",
+          "run_id": 47147836256,
+          "status": "completed",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/checkout@v4",
+              "number": 2,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/setup-python@v5",
+              "number": 3,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run ./.github/actions/build-metadata",
+              "number": 4,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Install declared native tools and explicit lexer comparison",
+              "number": 5,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Verify host compiler and original generator contracts",
+              "number": 6,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Build with forbidden-tool witnesses and reference sources absent",
+              "number": 7,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Qualify the normal application and artifact drivers",
+              "number": 8,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Preserve source-bound build and execution receipts",
+              "number": 9,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Run actions/setup-python@v5",
+              "number": 17,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v4",
+              "number": 18,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 19,
+              "status": "completed"
+            }
+          ]
+        },
+        {
+          "conclusion": "success",
+          "id": 144400687965,
+          "logs_url": null,
+          "name": "linux-native-arm64",
+          "run_id": 47147836256,
+          "status": "completed",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/checkout@v4",
+              "number": 2,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/setup-python@v5",
+              "number": 3,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run ./.github/actions/build-metadata",
+              "number": 4,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Install declared native tools and explicit lexer comparison",
+              "number": 5,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Verify host compiler and original generator contracts",
+              "number": 6,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Build with forbidden-tool witnesses and reference sources absent",
+              "number": 7,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Qualify the normal application and artifact drivers",
+              "number": 8,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Preserve source-bound build and execution receipts",
+              "number": 9,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Run actions/setup-python@v5",
+              "number": 17,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v4",
+              "number": 18,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 19,
+              "status": "completed"
+            }
+          ]
+        }
+      ],
+      "runId": 47147836256,
+      "workflow": "Direct native tools and static musl outputs"
+    }
+  ],
+  "workflowRuns": [
+    {
+      "conclusion": "skipped",
+      "id": 47150860250,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47150860250/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47150860250/logs",
+      "name": "Brickwright CP-M and DOS",
+      "run_number": 418,
+      "status": "completed",
+      "workflow_id": 434006953
+    },
+    {
+      "conclusion": "skipped",
+      "id": 47150860480,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47150860480/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47150860480/logs",
+      "name": "Brickwright 8051",
+      "run_number": 409,
+      "status": "completed",
+      "workflow_id": 434026668
+    },
+    {
+      "conclusion": "skipped",
+      "id": 47150860276,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47150860276/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47150860276/logs",
+      "name": "Brickwright RV32 console",
+      "run_number": 441,
+      "status": "completed",
+      "workflow_id": 433934443
+    },
+    {
+      "conclusion": "skipped",
+      "id": 47150860070,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47150860070/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47150860070/logs",
+      "name": "Brickwright WebAssembly",
+      "run_number": 442,
+      "status": "completed",
+      "workflow_id": 433933453
+    },
+    {
+      "conclusion": "skipped",
+      "id": 47150860283,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47150860283/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47150860283/logs",
+      "name": "Brickwright target artifacts",
+      "run_number": 431,
+      "status": "completed",
+      "workflow_id": 433934375
+    },
+    {
+      "conclusion": "skipped",
+      "id": 47150860034,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47150860034/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47150860034/logs",
+      "name": "Brickwright RP2040 SRAM",
+      "run_number": 417,
+      "status": "completed",
+      "workflow_id": 434008352
+    },
+    {
+      "conclusion": "skipped",
+      "id": 47150860023,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47150860023/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47150860023/logs",
+      "name": "Brickwright embedded boards",
+      "run_number": 409,
+      "status": "completed",
+      "workflow_id": 434026667
+    },
+    {
+      "conclusion": "success",
+      "id": 47150860164,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47150860164/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47150860164/logs",
+      "name": "C/C++ CI",
+      "run_number": 474,
+      "status": "completed",
+      "workflow_id": 433514585
+    },
+    {
+      "conclusion": "success",
+      "id": 47150860604,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47150860604/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47150860604/logs",
+      "name": "Brickwright C bridge",
+      "run_number": 474,
+      "status": "completed",
+      "workflow_id": 433514584
+    },
+    {
+      "conclusion": "skipped",
+      "id": 47147836216,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47147836216/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47147836216/logs",
+      "name": "Brickwright RP2040 SRAM",
+      "run_number": 414,
+      "status": "completed",
+      "workflow_id": 434008352
+    },
+    {
+      "conclusion": "skipped",
+      "id": 47147836099,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47147836099/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47147836099/logs",
+      "name": "Brickwright embedded boards",
+      "run_number": 406,
+      "status": "completed",
+      "workflow_id": 434026667
+    },
+    {
+      "conclusion": "skipped",
+      "id": 47147836114,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47147836114/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47147836114/logs",
+      "name": "Brickwright target artifacts",
+      "run_number": 428,
+      "status": "completed",
+      "workflow_id": 433934375
+    },
+    {
+      "conclusion": "success",
+      "id": 47147836291,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47147836291/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47147836291/logs",
+      "name": "Brickwright C bridge",
+      "run_number": 471,
+      "status": "completed",
+      "workflow_id": 433514584
+    },
+    {
+      "conclusion": "skipped",
+      "id": 47147836308,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47147836308/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47147836308/logs",
+      "name": "Brickwright CP-M and DOS",
+      "run_number": 415,
+      "status": "completed",
+      "workflow_id": 434006953
+    },
+    {
+      "conclusion": "skipped",
+      "id": 47147836286,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47147836286/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47147836286/logs",
+      "name": "Brickwright RV32 console",
+      "run_number": 438,
+      "status": "completed",
+      "workflow_id": 433934443
+    },
+    {
+      "conclusion": "skipped",
+      "id": 47147836420,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47147836420/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47147836420/logs",
+      "name": "Brickwright 8051",
+      "run_number": 406,
+      "status": "completed",
+      "workflow_id": 434026668
+    },
+    {
+      "conclusion": "skipped",
+      "id": 47147836536,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47147836536/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47147836536/logs",
+      "name": "Brickwright WebAssembly",
+      "run_number": 439,
+      "status": "completed",
+      "workflow_id": 433933453
+    },
+    {
+      "conclusion": "cancelled",
+      "id": 47147836227,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47147836227/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47147836227/logs",
+      "name": "C/C++ CI",
+      "run_number": 471,
+      "status": "completed",
+      "workflow_id": 433514585
+    },
+    {
+      "conclusion": "success",
+      "id": 47147836256,
+      "jobs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47147836256/jobs",
+      "logs_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47147836256/logs",
+      "name": "Direct native tools and static musl outputs",
+      "run_number": 78,
+      "status": "completed",
+      "workflow_id": 438800785
+    }
+  ]
+}

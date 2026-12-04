@@ -1,0 +1,35 @@
+{
+  "artifactId": 15762547920,
+  "workflowRunId": 47174042989,
+  "jobId": 144494921547,
+  "jobConclusion": "success",
+  "head": "f0d6fe41343336e9ff7bbb88af9fbf660b9ff5a6",
+  "bytes": 1666429,
+  "sha256": "bc8cb45608bfd65fb19d9d089bdf9eb7d3ff4657a53ec47755f280ff771df23f",
+  "githubDigestMatches": true,
+  "originalArchive": "artifacts/15762547920-original.zip",
+  "receipt": {
+    "path": "artifacts/15762547920-extracted/receipt.json",
+    "scope": "extracted and relocated native Cgen SDK",
+    "passed": true,
+    "sourceCommit": "bd39429589459c7e322b3b094ad345795d1ad1b1",
+    "fixtures": 51,
+    "controls": 10,
+    "commands": 116,
+    "archive": {
+      "bytes": 758108,
+      "sha256": "873c3ea0ce6f858cde228433ea95a2dc5a0035afd0c9d7ab686c161a4510509c",
+      "secondSha256": "873c3ea0ce6f858cde228433ea95a2dc5a0035afd0c9d7ab686c161a4510509c",
+      "byteIdenticalRebuild": true
+    },
+    "host": {
+      "system": "Linux",
+      "architecture": "aarch64",
+      "runnerArchitecture": "ARM64"
+    },
+    "producerHiddenBeforeConsumption": true,
+    "relocated": true,
+    "producerStillHidden": true
+  },
+  "scope": "Original successful Linux AArch64 SDK artifact retained; independent payload and provider audit still required."
+}

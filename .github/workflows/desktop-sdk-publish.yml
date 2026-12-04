@@ -1,0 +1,65 @@
+name: Publish a native desktop SDK release
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/desktop-sdk-publish.yml'
+      - 'scripts/publish-desktop-sdk.py'
+      - 'tests/test_desktop_sdk_publication.py'
+      - 'releases/desktop-sdk/request.json'
+  push:
+    branches: [master]
+    paths: ['releases/desktop-sdk/request.json']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      checks: read
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check release source, gate, tag and download handling
+        run: python3 tests/test_desktop_sdk_publication.py -v
+      - name: Replay a proposed release request with read-only credentials
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          request=releases/desktop-sdk/request.json
+          changed=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/files" --jq '.[].filename')
+          if grep -Fxq "$request" <<< "$changed"; then
+            python3 scripts/publish-desktop-sdk.py --verify-only "$request"
+          fi
+
+  publish:
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    permissions:
+      actions: read
+      checks: read
+      contents: write
+      pull-requests: read
+    concurrency:
+      group: cowgol-desktop-sdk-publication
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Assemble four qualified SDKs and verify their published bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/publish-desktop-sdk.py releases/desktop-sdk/request.json

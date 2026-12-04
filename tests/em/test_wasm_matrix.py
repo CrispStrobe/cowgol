@@ -25,7 +25,7 @@ class WasmMatrix(unittest.TestCase):
         self.addCleanup(temporary.cleanup)
         self.work = Path(temporary.name)
         self.args = argparse.Namespace(cowgol_package=self.work, ack_package=self.work, only=["edges"],
-                                       native_bindir=None, pc86_runner=None, linux386_runner=None)
+                                       with_c_modules=False, native_bindir=None, pc86_runner=None, linux386_runner=None)
         self.plan = CHECK.make_plan(self.args, "em44", self.work)[0]["programs"]
 
     def file(self, name):
@@ -59,6 +59,21 @@ class WasmMatrix(unittest.TestCase):
                 expected = {(target, level) for target in targets for level in (False, True)}
                 actual = [(t["target"], t["optimize"]) for t in entry["targets"]]
                 self.assertCountEqual(actual, expected)
+
+    def test_mixed_requests_add_only_the_model_matched_translation_unit(self):
+        self.args.only = ["interop", "interop22"]
+        for model, fixture in (("em44", "interop"), ("em22", "interop22")):
+            plan, skipped = CHECK.make_plan(self.args, model, self.work)
+            self.assertFalse(plan["programs"])
+            self.assertEqual([row["name"] for row in skipped], [fixture])
+            self.args.with_c_modules = True
+            plan, _ = CHECK.make_plan(self.args, model, self.work)
+            self.assertEqual(len(plan["programs"]), 1)
+            entry, directory = plan["programs"][0]
+            self.assertEqual(entry["name"], fixture)
+            self.assertEqual(entry["cModule"], {"name": fixture + ".c",
+                                                "source": (directory / (fixture + ".c")).read_text()})
+            self.args.with_c_modules = False
 
     def test_exact_rows_and_destinations_required(self):
         row = self.receipt()

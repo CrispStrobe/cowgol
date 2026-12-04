@@ -9,6 +9,7 @@ import hashlib
 from pathlib import Path
 import shlex
 import shutil
+import tempfile
 
 
 def command_file_inputs(role, value):
@@ -30,3 +31,16 @@ def command_file_inputs(role, value):
             inputs[str(path)] = {"role": role, "path": str(path),
                                  "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
     return list(inputs.values())
+
+
+def write_changed(path, data):
+    if path.is_file() and path.read_bytes() == data:
+        return
+    with tempfile.NamedTemporaryFile(prefix=".cowgol-", dir=path.parent, delete=False) as stream:
+        temporary = Path(stream.name)
+        try:
+            stream.write(data)
+            stream.close()
+            temporary.replace(path)
+        finally:
+            temporary.unlink(missing_ok=True)

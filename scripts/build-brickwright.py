@@ -9,6 +9,7 @@ import hashlib
 import importlib.util
 import json
 import os
+import runpy
 from pathlib import Path
 import shlex
 import subprocess
@@ -63,12 +64,18 @@ def build(entry, output_root):
             command.append(source)
         if kind in ("cgen", "avr"):
             command += ["--profile", entry["profile"]]
+            if kind == "avr":
+                command += ["--avr-console", entry["avrConsole"]]
             c_name = next(name for name in entry["files"] if name.endswith(".c"))
             run(command + ["--emit", "c", "-o", work / c_name])
             if kind == "avr":
-                run(command + ["--cc", os.environ.get("AVR_GCC", "avr-gcc"), "-o", work / "program.elf"])
-                run([os.environ.get("AVR_OBJCOPY", "avr-objcopy"), "-j", ".text", "-j", ".data",
-                     "-O", "ihex", work / "program.elf", work / "program.hex"])
+                compiler = os.environ.get("AVR_GCC", "avr-gcc")
+                options = CGEN.parse_args([str(source), "--profile", entry["profile"], "--cc", compiler,
+                                           "-o", str(work / "program.elf")])
+                runtime = runpy.run_path(str(ROOT / "scripts/avr_runtime.py"))
+                runtime["build"](work, CGEN.AVR_PROFILES[entry["profile"]], entry["avrConsole"], compiler,
+                                 [*CGEN.C_FLAGS, *options.cflag], ROOT / "rt/cgen",
+                                 os.environ.get("AVR_OBJCOPY", "avr-objcopy"))
             else:
                 binary = next(name for name in entry["files"] if not name.endswith(".c"))
                 run(command + ["-o", work / binary])
@@ -89,7 +96,8 @@ def build(entry, output_root):
         elif kind == "8051":
             run(command + ["--profile", entry["profile"], "-o", work])
         elif kind == "wasm":
-            run(command + ["--profile", entry["profile"], "-o", work / "program.wasm"])
+            run(command + ["--profile", entry["profile"], "-o", work / "program.wasm",
+                           "--link-inventory", work / "wasm-link-inputs.json"])
         elif kind == "wasm-tools":
             run(command + ["--output-dir", work])
         else:
@@ -114,6 +122,9 @@ def build(entry, output_root):
             metadata["files"].append({"path": name, "size": len(data),
                                       "sha256": hashlib.sha256(data).hexdigest()})
         (work / "manifest.json").write_text(json.dumps(metadata, indent=2) + "\n")
+        if kind in ("wasm", "wasm-tools"):
+            run([sys.executable, ROOT / "scripts/verify-brickwright-artifacts.py", work,
+                 "--target", entry["id"], "--source-commit", source_state["commit"]])
         # Compilation and all format checks finish before touching old outputs.
         # The manifest is published last, so consumers can validate the whole set.
         CGEN.publish_outputs((work / name, destination / name) for name in names)
