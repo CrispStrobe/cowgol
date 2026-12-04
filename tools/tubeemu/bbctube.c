@@ -1,5 +1,7 @@
-#define _XOPEN_SOURCE
+#define _XOPEN_SOURCE 700
 #include <stdio.h>
+#include <ctype.h>
+#include <errno.h>
 #include <stdint.h>
 #include <stdlib.h>
 #include <sys/types.h>
@@ -43,6 +45,163 @@ static int rts(void)
 	return pc + 1; /* jsr pushes next instruction -1 */
 }
 
+/* The optional file projection serves the DFS names used by the Cowgol
+ * stages. Drive 0 maps to unprefixed filenames; drives 1–3 keep the prefix. */
+static int file_root = -1;
+static int channels[256]; /* stored as fd + 1, zero denotes closed */
+static const char *command_tail = "";
+static size_t command_length;
+enum { command_address = 0x2ff };
+
+static void mos_error(const char *message)
+{
+	fprintf(stderr, "tubeemu: %s\n", message);
+	exit(1);
+}
+
+static int channel_fd(uint8_t channel)
+{
+	if (!channel || !channels[channel])
+		mos_error("invalid MOS file handle");
+	return channels[channel] - 1;
+}
+
+static int dfs_name(uint16_t address, char *name)
+{
+	char raw[13]; /* optional :d. plus one directory, dot and 7-char leaf */
+	size_t i = 0;
+	while ((size_t)address + i < sizeof(ram) && ram[address+i] != 13)
+	{
+		if (i == sizeof(raw)-1 || ram[address+i] < 33 || ram[address+i] > 126)
+			return 0;
+		raw[i] = (char)tolower(ram[address+i]);
+		i++;
+	}
+	if ((size_t)address + i == sizeof(ram))
+		return 0;
+	raw[i] = 0;
+	char *leaf = raw;
+	if (*leaf == ':')
+	{
+		if (!(leaf[1] >= '0' && leaf[1] <= '3' && leaf[2] == '.'))
+			return 0;
+		if (leaf[1] != '0')
+		{
+			memcpy(name, leaf, 3);
+			name += 3;
+		}
+		leaf += 3;
+	}
+	if (leaf[0] && leaf[1] == '.')
+	{
+		if (!isalnum((unsigned char)leaf[0]) && leaf[0] != '$')
+			return 0;
+		if (leaf[0] != '$')
+		{
+			*name++ = leaf[0];
+			*name++ = '.';
+		}
+		leaf += 2;
+	}
+	if (!*leaf || strlen(leaf) > 7)
+		return 0;
+	for (; *leaf; ++leaf)
+	{
+		if (!isalnum((unsigned char)*leaf) && !strchr("!-_", *leaf))
+			return 0;
+		*name++ = *leaf;
+	}
+	*name = 0;
+	return 1;
+}
+
+static void close_channel(uint8_t channel)
+{
+	if (close(channel_fd(channel)) < 0)
+		mos_error("MOS file close failed");
+	channels[channel] = 0;
+}
+
+static void osfind(void)
+{
+	uint8_t mode = cpu->registers->a;
+	if (file_root == -1)
+		mos_error("OSFIND requires a directory supplied with -d");
+	if (!mode)
+	{
+		uint8_t handle = cpu->registers->y;
+		if (handle)
+			close_channel(handle);
+		else
+			for (int i = 1; i < 256; i++)
+				if (channels[i])
+						close_channel(i);
+		return;
+	}
+	int flags;
+	switch (mode)
+	{
+		case 0x40: flags = O_RDONLY; break;
+		case 0x80: flags = O_RDWR | O_CREAT; break;
+		case 0xc0: flags = O_RDWR; break;
+		default: mos_error("unsupported OSFIND mode"); return;
+	}
+	uint16_t address = cpu->registers->x | ((uint16_t)cpu->registers->y << 8);
+	char name[13];
+	cpu->registers->a = 0;
+	if (!dfs_name(address, name))
+		return;
+	for (int handle = 1; handle < 256; handle++)
+	{
+		if (channels[handle])
+			continue;
+		int fd = openat(file_root, name, flags | O_NOFOLLOW | O_NONBLOCK, 0600);
+		if (fd < 0)
+			return;
+		struct stat st;
+		if (fstat(fd, &st) < 0 || !S_ISREG(st.st_mode) ||
+			(mode != 0x40 && st.st_nlink > 1) ||
+			(mode == 0x80 && ftruncate(fd, 0) < 0))
+		{
+			close(fd);
+			return;
+		}
+		channels[handle] = fd + 1;
+		cpu->registers->a = handle;
+		return;
+	}
+}
+
+static void osgbpb(void)
+{
+	uint8_t reason = cpu->registers->a;
+	if (reason != 1 && reason != 3)
+		mos_error("unsupported OSGBPB reason");
+	uint16_t block = cpu->registers->x | ((uint16_t)cpu->registers->y << 8);
+	if ((size_t)block + 13 > sizeof(ram))
+		mos_error("OSGBPB block crosses memory boundary");
+	int fd = channel_fd(ram[block]);
+	uint32_t address = read32(block + 1);
+	uint32_t count = read32(block + 5);
+	uint32_t position = read32(block + 9);
+	if (address > sizeof(ram) || count > sizeof(ram) - address || count > UINT32_MAX - position)
+		mos_error("OSGBPB request outside supported range");
+	ssize_t transferred;
+	do
+	{
+		if (reason == 3)
+			transferred = pread(fd, ram + address, count, position);
+		else
+			transferred = pwrite(fd, ram + address, count, position);
+	} while (transferred < 0 && errno == EINTR);
+	if (transferred < 0 || (reason == 1 && (uint32_t)transferred != count))
+		mos_error("MOS file transfer failed");
+	write32(block + 1, address + transferred);
+	write32(block + 5, count - transferred);
+	write32(block + 9, position + transferred);
+	cpu->registers->p = (cpu->registers->p & ~1) | ((uint32_t)transferred != count);
+}
+
 static void osargs(void)
 {
 	uint8_t fd = cpu->registers->y;
@@ -53,7 +212,7 @@ static void osargs(void)
 		switch (cpu->registers->a)
 		{
 			case 0x01: /* get address of command line */
-				write32(block, 0x2ff);
+				write32(block, command_address);
 				break;
 
 			default:
@@ -65,6 +224,15 @@ static void osargs(void)
 	{
 		switch (cpu->registers->a)
 		{
+			case 2: /* read extent */
+			{
+				struct stat st;
+				if (fstat(channel_fd(fd), &st) < 0 || st.st_size < 0 ||
+					(uint64_t)st.st_size > UINT32_MAX)
+					mos_error("unsupported MOS file extent");
+				write32(block, (uint32_t)st.st_size);
+				break;
+			}
 			default:
 				printf("unknown OSARGS y!=0 0x%02x\n", cpu->registers->a);
 				exit(1);
@@ -146,8 +314,15 @@ static void osword(void)
 			{
 				case 0xf2:   ram[block+4] = 0x00; break;
 				case 0xf3:   ram[block+4] = 0x02; break;
-				case 0x02ff: ram[block+4] = '\r'; break; /* command line */
-				default:     ram[block+4] = 0x00; break;
+				default:
+					if (ioaddr >= command_address && ioaddr - command_address <= command_length)
+					{
+						char c = command_tail[ioaddr - command_address];
+						ram[block+4] = c ? c : '\r';
+					}
+					else
+						ram[block+4] = 0;
+					break;
 			}
 			break;
 		}
@@ -192,6 +367,8 @@ static int systemcall(M6502* cpu, uint16_t address, uint8_t data)
 {
 	switch (address)
 	{
+		case 0xffce: osfind(); break;
+		case 0xffd1: osgbpb(); break;
 		case 0xffda: osargs(); break;
 		case 0xffdd: osfile(); break;
 		case 0xffe0: osrdch(); break;
@@ -259,11 +436,29 @@ int main(int argc, char* const argv[])
 
 	for (;;)
 	{
-		int opt = getopt(argc, argv, "l:e:f:");
+		int opt = getopt(argc, argv, "l:e:f:d:c:");
 		switch (opt)
 		{
 			case -1:
 				goto end_of_opts;
+
+			case 'd':
+				if (file_root != -1)
+					mos_error("multiple MOS directories supplied");
+				file_root = open(optarg, O_RDONLY | O_DIRECTORY);
+				if (file_root < 0)
+					mos_error("cannot open MOS file directory");
+				break;
+
+			case 'c':
+				command_length = strlen(optarg);
+				if (command_length > 255 || strpbrk(optarg, "\r\n"))
+					mos_error("invalid MOS command tail");
+				command_tail = optarg;
+				break;
+
+			case '?':
+				return 1;
 
 			case 'l':
 				load_address = strtoul(optarg, NULL, 0);
