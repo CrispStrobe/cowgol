@@ -720,12 +720,25 @@
         "program.elf",
         "program.hex",
         "program.c",
-        "COPYING"
+        "COPYING",
+        "program.map",
+        "avr-runtime.json",
+        "NOTICE.avr-headers",
+        "NOTICE.gcc-avr",
+        "NOTICE.avr-libc",
+        "COPYING.avr-libc",
+        "COPYING.gcc-runtime",
+        "COPYING.gcc-exception"
       ],
       "buildPath": "brickwright/arduino-uno",
       "artifactDirectory": "dist/brickwright/arduino-uno",
       "ciGroup": "avr",
-      "ciWorkflow": ".github/workflows/brickwright-targets.yml"
+      "ciWorkflow": ".github/workflows/brickwright-targets.yml",
+      "copyFiles": {
+        "rt/cgen-avr/COPYING.avr-libc": "COPYING.avr-libc",
+        "rt/cgen-avr/COPYING.gcc-runtime": "COPYING.gcc-runtime",
+        "rt/cgen-avr/COPYING.gcc-exception": "COPYING.gcc-exception"
+      }
     },
     {
       "id": "arduino-nano",
@@ -737,12 +750,25 @@
         "program.elf",
         "program.hex",
         "program.c",
-        "COPYING"
+        "COPYING",
+        "program.map",
+        "avr-runtime.json",
+        "NOTICE.avr-headers",
+        "NOTICE.gcc-avr",
+        "NOTICE.avr-libc",
+        "COPYING.avr-libc",
+        "COPYING.gcc-runtime",
+        "COPYING.gcc-exception"
       ],
       "buildPath": "brickwright/arduino-nano",
       "artifactDirectory": "dist/brickwright/arduino-nano",
       "ciGroup": "avr",
-      "ciWorkflow": ".github/workflows/brickwright-targets.yml"
+      "ciWorkflow": ".github/workflows/brickwright-targets.yml",
+      "copyFiles": {
+        "rt/cgen-avr/COPYING.avr-libc": "COPYING.avr-libc",
+        "rt/cgen-avr/COPYING.gcc-runtime": "COPYING.gcc-runtime",
+        "rt/cgen-avr/COPYING.gcc-exception": "COPYING.gcc-exception"
+      }
     },
     {
       "id": "atmega168p",
@@ -754,12 +780,25 @@
         "program.elf",
         "program.hex",
         "program.c",
-        "COPYING"
+        "COPYING",
+        "program.map",
+        "avr-runtime.json",
+        "NOTICE.avr-headers",
+        "NOTICE.gcc-avr",
+        "NOTICE.avr-libc",
+        "COPYING.avr-libc",
+        "COPYING.gcc-runtime",
+        "COPYING.gcc-exception"
       ],
       "buildPath": "brickwright/atmega168p",
       "artifactDirectory": "dist/brickwright/atmega168p",
       "ciGroup": "avr",
-      "ciWorkflow": ".github/workflows/brickwright-targets.yml"
+      "ciWorkflow": ".github/workflows/brickwright-targets.yml",
+      "copyFiles": {
+        "rt/cgen-avr/COPYING.avr-libc": "COPYING.avr-libc",
+        "rt/cgen-avr/COPYING.gcc-runtime": "COPYING.gcc-runtime",
+        "rt/cgen-avr/COPYING.gcc-exception": "COPYING.gcc-exception"
+      }
     },
     {
       "id": "eater6502",
@@ -883,12 +922,25 @@
         "program.elf",
         "program.hex",
         "program.c",
-        "COPYING"
+        "COPYING",
+        "program.map",
+        "avr-runtime.json",
+        "NOTICE.avr-headers",
+        "NOTICE.gcc-avr",
+        "NOTICE.avr-libc",
+        "COPYING.avr-libc",
+        "COPYING.gcc-runtime",
+        "COPYING.gcc-exception"
       ],
       "ciGroup": "avr",
       "ciWorkflow": ".github/workflows/brickwright-targets.yml",
       "buildPath": "brickwright/arduino-mega",
-      "artifactDirectory": "dist/brickwright/arduino-mega"
+      "artifactDirectory": "dist/brickwright/arduino-mega",
+      "copyFiles": {
+        "rt/cgen-avr/COPYING.avr-libc": "COPYING.avr-libc",
+        "rt/cgen-avr/COPYING.gcc-runtime": "COPYING.gcc-runtime",
+        "rt/cgen-avr/COPYING.gcc-exception": "COPYING.gcc-exception"
+      }
     },
     {
       "id": "cpm8080",
@@ -1116,6 +1168,7 @@
     }
   ],
   "drivers": {
+    "8051": "scripts/compile-8051.py",
     "cgen": "scripts/compile.py",
     "eater6502": "scripts/compile-eater6502.py",
     "riscv32": "scripts/compile-riscv.py",
@@ -1123,7 +1176,6 @@
     "wasmTools": "scripts/build-wasm-tools.py",
     "retro": "scripts/compile-retro.py",
     "rp2040": "scripts/compile-rp2040.py",
-    "embedded": "scripts/compile-embedded.py",
-    "8051": "scripts/compile-8051.py"
+    "embedded": "scripts/compile-embedded.py"
   }
 }

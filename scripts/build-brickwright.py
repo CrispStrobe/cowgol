@@ -9,6 +9,7 @@ import hashlib
 import importlib.util
 import json
 import os
+import runpy
 from pathlib import Path
 import shlex
 import subprocess
@@ -66,9 +67,13 @@ def build(entry, output_root):
             c_name = next(name for name in entry["files"] if name.endswith(".c"))
             run(command + ["--emit", "c", "-o", work / c_name])
             if kind == "avr":
-                run(command + ["--cc", os.environ.get("AVR_GCC", "avr-gcc"), "-o", work / "program.elf"])
-                run([os.environ.get("AVR_OBJCOPY", "avr-objcopy"), "-j", ".text", "-j", ".data",
-                     "-O", "ihex", work / "program.elf", work / "program.hex"])
+                compiler = os.environ.get("AVR_GCC", "avr-gcc")
+                options = CGEN.parse_args([str(source), "--profile", entry["profile"], "--cc", compiler,
+                                           "-o", str(work / "program.elf")])
+                runtime = runpy.run_path(str(ROOT / "scripts/avr_runtime.py"))
+                runtime["build"](work, CGEN.AVR_PROFILES[entry["profile"]], compiler,
+                                 [*CGEN.C_FLAGS, *options.cflag], ROOT / "rt/cgen",
+                                 os.environ.get("AVR_OBJCOPY", "avr-objcopy"))
             else:
                 binary = next(name for name in entry["files"] if not name.endswith(".c"))
                 run(command + ["-o", work / binary])
