@@ -103,12 +103,14 @@ def verify(directory, *, expected_target=None, expected_source_commit=None):
             raise ValueError(f"artifact size/hash mismatch: {name}")
         if name in policy:
             SDK.verify_notice(name, data, policy)
+        if wasm_package and name == SDK.ALLOCATOR_NOTICE:
+            SDK.verify_allocator(data)
         if wasm_package and name == "COPYING" and data != (ROOT / "COPYING").read_bytes():
             raise ValueError("Cowgol notice differs from source")
     if wasm_package:
         modules = {record["path"]: record["sha256"] for record in files if record["path"].endswith(".wasm")}
         SDK.verify_inventory(json.loads((directory / SDK.INVENTORY).read_text(),
-                                        object_pairs_hook=unique_object), modules)
+                                        object_pairs_hook=unique_object), modules, contract["profile"])
     print(f"Verified {target}: {len(seen)} catalog files at {revision}")
     return target
 

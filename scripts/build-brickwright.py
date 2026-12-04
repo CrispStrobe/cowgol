@@ -115,6 +115,9 @@ def build(entry, output_root):
             metadata["files"].append({"path": name, "size": len(data),
                                       "sha256": hashlib.sha256(data).hexdigest()})
         (work / "manifest.json").write_text(json.dumps(metadata, indent=2) + "\n")
+        if kind in ("wasm", "wasm-tools"):
+            run([sys.executable, ROOT / "scripts/verify-brickwright-artifacts.py", work,
+                 "--target", entry["id"], "--source-commit", source_state["commit"]])
         # Compilation and all format checks finish before touching old outputs.
         # The manifest is published last, so consumers can validate the whole set.
         CGEN.publish_outputs((work / name, destination / name) for name in names)

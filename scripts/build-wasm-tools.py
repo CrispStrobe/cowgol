@@ -23,7 +23,7 @@ SDK = importlib.util.module_from_spec(SDK_SPEC)
 SDK_SPEC.loader.exec_module(SDK)
 TOOLS = ("cowfe", "cowbe", "cowlink")
 FILES = tuple(f"{tool}.{extension}" for tool in TOOLS for extension in ("mjs", "wasm")) + (
-    "runtime.json", "cowgol.mjs", "COPYING", SDK.INVENTORY, *SDK.NOTICES)
+    "runtime.json", "cowgol.mjs", "COPYING", SDK.INVENTORY, SDK.ALLOCATOR_NOTICE, *SDK.NOTICES)
 SPEC = importlib.util.spec_from_file_location("cowgol_compile", ROOT / "scripts/compile.py")
 CGEN = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(CGEN)

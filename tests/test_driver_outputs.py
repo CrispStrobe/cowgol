@@ -165,10 +165,15 @@ class OutputPublicationTests(unittest.TestCase):
         def compile_fixture(command, **kwargs):
             # Only publication is under test. These are deliberately minimal
             # file fixtures, not executable compiler modules or WASM evidence.
+            if "--version" in command:
+                return mock.Mock(returncode=0, stdout="emcc 3.1.64-git (a1fe3902bf73a3802eae0357d273d0e37ea79898)")
             module = Path(command[command.index("-o") + 1])
             module.write_text("export default {};\n")
             module.with_suffix(".wasm").write_bytes(b"\0asm\x01\0\0\0")
-            return mock.Mock(returncode=0, stdout="", stderr="")
+            archive = self.work / "sysroot/lib/wasm32-emscripten/libc.a"
+            archive.parent.mkdir(parents=True, exist_ok=True)
+            archive.write_bytes(b"fixture archive")
+            return mock.Mock(returncode=0, stdout=f"compiler_0.o\n{archive}(strlen.o)\n", stderr="")
 
         copy_file = WASM_TOOLS.CGEN.shutil.copy2
 

@@ -10,6 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 POLICY = ROOT / "rt/cpm-wasm/sdk-notice-policy.json"
 NOTICE_DIR = ROOT / "doc/dependency-notices/emscripten-3.1.64"
 NOTICES = ("COPYING.emscripten", "COPYING.musl", "COPYING.compiler-rt")
+ALLOCATOR_NOTICE = "NOTICE.dlmalloc"
+SOURCE_POLICY = ROOT / "rt/cgen-wasm/sdk-link-sources.json"
 INVENTORY = "wasm-link-inputs.json"
 LIBDIR = "sysroot/lib/wasm32-emscripten/"
 HEX = re.compile(r"[0-9a-f]{64}")
@@ -46,11 +48,20 @@ def copy_notices(directory):
         data = (NOTICE_DIR / name).read_bytes()
         verify_notice(name, data, policy)
         (directory / name).write_bytes(data)
+    allocator = (NOTICE_DIR / ALLOCATOR_NOTICE).read_bytes()
+    verify_allocator(allocator)
+    (directory / ALLOCATOR_NOTICE).write_bytes(allocator)
+
+
+def verify_allocator(data):
+    if digest(data) != json.loads(SOURCE_POLICY.read_text())["allocatorNoticeSha256"]:
+        raise ValueError("dlmalloc attribution differs from reviewed notice")
 
 
 def link_inputs(trace, wasm):
     """Record actual SDK archive selections and startup objects from wasm-ld --trace."""
     archives, objects = {}, {}
+    program_objects = 0
     for line in trace.splitlines():
         line = line.strip().replace("\\", "/")
         if not line:
@@ -64,6 +75,8 @@ def link_inputs(trace, wasm):
         if "/" + LIBDIR not in path:
             if member or path.endswith(".a"):
                 raise ValueError(f"unexpected non-SDK archive in wasm-ld trace: {line}")
+            if path.endswith(".o"):
+                program_objects += 1
             continue
         name = path.rsplit("/" + LIBDIR, 1)[1]
         if member and ARCHIVE.fullmatch(name) and OBJECT.fullmatch(member):
@@ -74,6 +87,8 @@ def link_inputs(trace, wasm):
             objects[name] = digest(Path(path).read_bytes())
         else:
             raise ValueError(f"unrecognized wasm-ld SDK input: {line}")
+    if program_objects != 1:
+        raise ValueError("wasm-ld trace must identify exactly one non-SDK program object")
     if not archives:
         raise ValueError("wasm-ld did not report any selected SDK archive members")
     for entry in archives.values():
@@ -81,12 +96,26 @@ def link_inputs(trace, wasm):
     return {"wasmSha256": digest(wasm.read_bytes()), "archives": archives, "objects": objects}
 
 
+def distribution_sources(modules):
+    policy = json.loads(SOURCE_POLICY.read_text())
+    selected = set()
+    for module in modules.values():
+        selected.update(module["objects"])
+        for archive, record in module["archives"].items():
+            selected.update(f"{archive}/{member}" for member in record["members"])
+    missing = selected.difference(policy["inputs"])
+    if missing:
+        raise ValueError(f"SDK link inputs require source and notice review: {sorted(missing)}")
+    return {"sdkSourceCommit": policy["sdkSourceCommit"],
+            "sources": {name: policy["inputs"][name] for name in sorted(selected)}}
+
+
 def write_inventory(path, modules):
-    path.write_text(json.dumps({"schemaVersion": 1, "modules": modules},
+    path.write_text(json.dumps({"schemaVersion": 1, "modules": modules, **distribution_sources(modules)},
                                indent=2, sort_keys=True) + "\n")
 
 
-def verify_inventory(inventory, modules):
+def verify_inventory(inventory, modules, profile):
     if not isinstance(inventory, dict) or type(inventory.get("schemaVersion")) is not int or inventory["schemaVersion"] != 1:
         raise ValueError("unsupported Wasm link inventory")
     records = inventory.get("modules")
@@ -109,3 +138,11 @@ def verify_inventory(inventory, modules):
         for obj, sha in objects.items():
             if not OBJECT.fullmatch(obj) or not isinstance(sha, str) or not HEX.fullmatch(sha):
                 raise ValueError(f"invalid SDK startup object: {obj}")
+    expected_inputs = json.loads(SOURCE_POLICY.read_text())["profiles"][profile]
+    for name, record in records.items():
+        selected = sorted(distribution_sources({name: record})["sources"])
+        if selected != expected_inputs:
+            raise ValueError(f"Wasm link inputs differ from reviewed {profile} selections: {name}")
+    for key, expected in distribution_sources(records).items():
+        if inventory.get(key) != expected:
+            raise ValueError(f"Wasm link inventory differs from pinned {key}")

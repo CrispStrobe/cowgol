@@ -100,7 +100,7 @@ The following table retains the existing routes and their actual providers.
 | Normal C host/bootstrap and C artifacts | `scripts/build-native.py` and `scripts/compile.py` select `host-cc.py`: Clang, LLD, static musl and compiler-rt; the direct graph selects `llvm-ar` | Bounded Linux x86_64/aarch64 profile; actual execution evidence is host-specific. Explicit compiler overrides retain their real provider/runtime terms. |
 | Installed host-tool runtime | Python/Ninja/LLVM/Lua and the POSIX shell still use their installed distribution libraries | The qualified Debian tools include dynamic glibc/libstdc++/libgcc dependencies. Replacing the selected compiler executable does not establish a permissive transitive host-tool runtime closure. |
 | Explicit legacy host entry points | Make retains `CC=gcc`, `CXX=g++`, `AR=ar` | These defaults and explicit alternate compiler providers remain recorded and independently checked. |
-| Application/general compiler WASM | Emscripten/LLVM plus runtime material | Preserve the pinned toolchain and notices; complete per-object SDK attribution remains open. |
+| Application/general compiler WASM | Emscripten/LLVM plus runtime material | The three catalog packages carry pinned notices and per-module link inventories. The 40 SDK input mappings and exact sample selections are checked against SDK 3.1.64; custom applications have their own link selections. |
 
 The source for this table is the actual
 [native declarations](../native_targets.py),
@@ -218,6 +218,25 @@ notices to Emscripten source commit
 `a1fe3902bf73a3802eae0357d273d0e37ea79898`. Notice hashes are not a complete
 linked-object source audit. Removing a reference assembler must not silently
 change this remaining limit into blanket package clearance.
+
+The general Cgen tool bundle and the two catalog applications now ship the
+Emscripten, musl and compiler-rt notices, the allocator attribution and the
+Cowgol notice. The [pinned source map](../rt/cgen-wasm/sdk-link-sources.json)
+records the upstream path, digest and applicable package notices for each
+of the 40 distinct archive/member or startup-object identities across five
+modules. In the pinned build each compiler stage selects 27 archive members.
+The WASI console selects 31 plus `crt1.o`. The Brickwright canvas sample
+selects three plus `crt1.o`. dlmalloc appears in the compiler stages and
+the console sample. Neither application selects a C++ library member.
+
+The package's `wasm-link-inputs.json` binds each module digest to the archives,
+their selected members, startup objects and source records. The
+[SDK check](../tests/brickwright-wasm/check_sdk_sources.py) resolves each member
+through its upstream library recipe and checks the source bytes. These counts
+describe linker selection, including inputs whose code may subsequently be
+optimized away. Emscripten-generated JavaScript remains covered by the
+umbrella SDK notice. A per-fragment inventory of that generated glue and a
+separate inventory for the CP/M, EM and ACK products remain distinct tasks.
 
 **Source snapshots and payload archives:** `sourceInputs` records original
 source while `sources.tar.gz` contains prepared compiler inputs. The normal

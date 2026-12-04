@@ -113,6 +113,9 @@ class PlatformCatalogTests(unittest.TestCase):
                             continue
                         tokens = shlex.split(line)
                         script = tokens.index("scripts/verify-brickwright-artifacts.py")
+                        if tokens[script + 1].endswith(".zip"):
+                            # A consumer check after upload does not qualify the producer's directory.
+                            continue
                         self.assertEqual(tokens[script - 1], "python3")
                         args = parser.parse_args(tokens[script + 1:])
                         self.assertRegex(args.source_commit, r"^\$\(\s*git\s+rev-parse\s+HEAD\s*\)$")

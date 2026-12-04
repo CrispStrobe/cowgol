@@ -391,4 +391,23 @@ The common artifact builder provides `make brickwright/wasm32-wasi`,
 Application outputs are `dist/brickwright/<target>/program.wasm`; compiler
 tool outputs are under `dist/brickwright/wasm-tools/`. Every directory includes
 `manifest.json` with the source revision and hashes plus the Cowgol license.
-The WebAssembly workflow invokes these same paths after the relevant checks.
+All three packages also include the pinned SDK notices and `wasm-link-inputs.json`.
+Each module has its own archive/member selection, source hashes, startup
+objects and Wasm digest. The shared notice set includes the allocator
+attribution. The source list tells consumers which modules select it.
+
+The workflow downloads the two Actions ZIPs, checks each outer digest and
+verifies their complete contents. Use the producing checkout and its full
+commit ID to repeat the checks on the original downloads.
+
+```sh
+python3 scripts/verify-brickwright-artifacts.py cowgol-wasm-compiler-tools.zip \
+    --target wasm-tools --source-commit "$COWGOL_PRODUCER_COMMIT"
+python3 scripts/verify-brickwright-artifacts.py cowgol-wasm32-targets.zip \
+    --target wasm32-wasi --target wasm32-brickwright --source-commit "$COWGOL_PRODUCER_COMMIT"
+```
+
+A plain `scripts/compile-wasm.py source.cow -o program.wasm` still produces a
+single module. Its optional `--link-inventory FILE` records a source-reviewed
+module using the pinned SDK. New SDK inputs require source and notice review
+before they can enter a catalog package.

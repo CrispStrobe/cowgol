@@ -16,6 +16,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import zipfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -43,8 +44,25 @@ class ArtifactContractTests(unittest.TestCase):
             **{key: entry[key] for key in ("buildPath", "source", "profile")},
             "files": [],
         }
-        for name in entry["files"]:
-            data = f"fixture payload for {target}/{name}\n".encode()
+        payloads = {name: f"fixture payload for {target}/{name}\n".encode() for name in entry["files"]}
+        if entry["kind"] in ("wasm", "wasm-tools"):
+            sdk = verifier.SDK
+            for name in (*sdk.NOTICES, sdk.ALLOCATOR_NOTICE):
+                payloads[name] = (sdk.NOTICE_DIR / name).read_bytes()
+            payloads["COPYING"] = (ROOT / "COPYING").read_bytes()
+            selections = json.loads(sdk.SOURCE_POLICY.read_text())["profiles"][entry["profile"]]
+            archives, objects = {}, {}
+            for selection in selections:
+                archive, _, member = selection.partition("/")
+                if member:
+                    archives.setdefault(archive, {"sha256": "a" * 64, "members": []})["members"].append(member)
+                else:
+                    objects[archive] = "b" * 64
+            modules = {name: {"wasmSha256": sdk.digest(data), "objects": objects, "archives": archives}
+                       for name, data in payloads.items() if name.endswith(".wasm")}
+            sdk.write_inventory(directory / sdk.INVENTORY, modules)
+            payloads[sdk.INVENTORY] = (directory / sdk.INVENTORY).read_bytes()
+        for name, data in payloads.items():
             (directory / name).write_bytes(data)
             manifest["files"].append({"path": name, "size": len(data),
                                       "sha256": hashlib.sha256(data).hexdigest()})
@@ -241,6 +259,53 @@ class ArtifactContractTests(unittest.TestCase):
                 process = subprocess.run([sys.executable, VERIFIER, *map(str, arguments)],
                                          capture_output=True, text=True, timeout=10)
                 self.assertEqual(process.returncode, expected, process.stdout + process.stderr)
+
+    def test_rehashed_tampering_fails_independent_wasm_policy(self):
+        for name in ("COPYING", *verifier.SDK.NOTICES, verifier.SDK.ALLOCATOR_NOTICE, verifier.SDK.INVENTORY):
+            with self.subTest(name=name):
+                directory, manifest = self.bundle("wasm-tools")
+                path = directory / name
+                if name == verifier.SDK.INVENTORY:
+                    inventory = json.loads(path.read_text())
+                    inventory["sources"] = {}
+                    path.write_text(json.dumps(inventory))
+                else:
+                    path.write_text("different notice bytes")
+                entry = next(e for e in manifest["files"] if e["path"] == name)
+                entry.update(size=path.stat().st_size, sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+                self.save(directory, manifest)
+                with self.assertRaises(ValueError):
+                    self.verify(directory)
+
+    def test_omitting_link_evidence_is_rejected_after_rehashing(self):
+        directory, manifest = self.bundle("wasm-tools")
+        path = directory / verifier.SDK.INVENTORY
+        record = json.loads(path.read_text())["modules"]
+        record["cowfe.wasm"]["archives"]["libc.a"]["members"].pop()
+        verifier.SDK.write_inventory(path, record)
+        item = next(e for e in manifest["files"] if e["path"] == path.name)
+        item.update(size=path.stat().st_size, sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+        self.save(directory, manifest)
+        with self.assertRaisesRegex(ValueError, "differ from reviewed"):
+            self.verify(directory)
+
+    def test_flat_and_grouped_downloads_require_the_complete_package_set(self):
+        archive = self.work / "download.zip"
+        targets = ["wasm32-wasi", "wasm32-brickwright"]
+        for grouped, expected in ((False, ["wasm-tools"]), (True, targets)):
+            with zipfile.ZipFile(archive, "w") as output:
+                for target in expected:
+                    directory, _ = self.bundle(target)
+                    for file in directory.iterdir():
+                        output.write(file, target + "/" + file.name if grouped else file.name)
+            with contextlib.redirect_stdout(io.StringIO()):
+                verifier.verify_zip(archive, expected_targets=expected, expected_source_commit=REVISION)
+                with self.assertRaisesRegex(ValueError, "targets differ"):
+                    verifier.verify_zip(archive, expected_targets=["cgen-host"])
+            with zipfile.ZipFile(archive, "a") as output:
+                output.writestr("../unexpected.txt", "unlisted")
+            with self.assertRaisesRegex(ValueError, "ZIP member"):
+                verifier.verify_zip(archive)
 
     def test_actual_host_build_passes_catalog_verification(self):
         process = subprocess.run(
