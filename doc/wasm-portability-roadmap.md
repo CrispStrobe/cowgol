@@ -1248,6 +1248,14 @@ For every row read its ../src/toolchains.py entry, ../src/cowbe/ backend,
 | L05-PPC | lxppc | ../rt/lxppc/ | Linux PowerPC endianness/ABI and existing division regressions. |
 | L05-BBC | bbct, bbctiny, bbct6502 | ../rt/bbct/ | Three separately reported variants; L01 is executor adoption, not compiler packaging. |
 
+**L05-BBC native ca65 feasibility, 4 December 2026.** Check the normal
+selected build for bbct (65C02), bbctiny (compact 65C02), and bbct6502
+(NMOS 6502) before choosing the final browser assembler. Compare actual
+linked Cowgol programs against 64tass, with load and entry at $0400, the
+BBC MOS calls, writable code/data, and the Tube emulator in scope. Check
+each backend with its matching CPU mode. The separate self-hosted DFS
+disk image and L01 browser host require their own evidence.
+
 Per-row DoD: build the real frontend/backend/linker and final assembler/
 image stage for browser/worker use; preserve exact native ABI, image and
 memory checks; compare independently expected program behavior and native
