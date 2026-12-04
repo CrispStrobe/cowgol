@@ -1,0 +1,181 @@
+{
+  "releaseUrl": "https://github.com/CrispStrobe/cowgol/releases/tag/cowgol-sdk-v0.1.0",
+  "releaseId": 469818539,
+  "tag": "cowgol-sdk-v0.1.0",
+  "publishedAt": "2026-12-04T23:07:26Z",
+  "tagCommit": "8883be66ef1f85386b89f2cb732c1a6e02d5f6ea",
+  "producerCommit": "e699d17b26dfe23da59eb78a57e31073d060ffd7",
+  "sourceTree": "7db865b4ad8b5c94ea076ee9066be632ef9285a6",
+  "assets": [
+    {
+      "name": "SHA256SUMS",
+      "id": 834358390,
+      "url": "https://github.com/CrispStrobe/cowgol/releases/download/cowgol-sdk-v0.1.0/SHA256SUMS",
+      "bytes": 479,
+      "sha256": "89f03ccaedd82c4c321b7d282adaa69f3e66b834d3be6f65ce1c5f7e927f4474"
+    },
+    {
+      "name": "cowgol-sdk-0.1.0-linux-aarch64.zip",
+      "id": 834358391,
+      "url": "https://github.com/CrispStrobe/cowgol/releases/download/cowgol-sdk-v0.1.0/cowgol-sdk-0.1.0-linux-aarch64.zip",
+      "bytes": 763807,
+      "sha256": "5801c08138570f7b7240782c6dd00667e12de9ccf8990307c76fda3af13f7ba4"
+    },
+    {
+      "name": "cowgol-sdk-0.1.0-linux-x86_64.zip",
+      "id": 834358392,
+      "url": "https://github.com/CrispStrobe/cowgol/releases/download/cowgol-sdk-v0.1.0/cowgol-sdk-0.1.0-linux-x86_64.zip",
+      "bytes": 742443,
+      "sha256": "44c51aa85db8c1b27f0a56e9d44f857a1eaf15faa02d5e0df110210b85412cbc"
+    },
+    {
+      "name": "cowgol-sdk-0.1.0-macos-arm64.zip",
+      "id": 834358394,
+      "url": "https://github.com/CrispStrobe/cowgol/releases/download/cowgol-sdk-v0.1.0/cowgol-sdk-0.1.0-macos-arm64.zip",
+      "bytes": 346213,
+      "sha256": "858385cd28a79ffc737f93721ecec7910db618c36e1beee2462d03a05a20e696"
+    },
+    {
+      "name": "cowgol-sdk-0.1.0-macos-x86_64.zip",
+      "id": 834358393,
+      "url": "https://github.com/CrispStrobe/cowgol/releases/download/cowgol-sdk-v0.1.0/cowgol-sdk-0.1.0-macos-x86_64.zip",
+      "bytes": 326966,
+      "sha256": "c198628b4dc4d43bd49bfb2051441a1366036b0aa01d850eb7e9b675b99f769d"
+    },
+    {
+      "name": "release.json",
+      "id": 834358430,
+      "url": "https://github.com/CrispStrobe/cowgol/releases/download/cowgol-sdk-v0.1.0/release.json",
+      "bytes": 3649,
+      "sha256": "897b1686c2b5a02defd2e5d9dbaec230db15f3b7ee415a82f3f89613be709131"
+    }
+  ],
+  "publication": {
+    "mergeCommit": "5127956a0c592976d30e704ac68cce1ba20ee63f",
+    "workflowRun": "https://github.com/CrispStrobe/cowgol/actions/runs/47438286595",
+    "publisherJob": 145416708102,
+    "runAttempt": 1,
+    "conclusion": "success"
+  },
+  "localPublicConsumer": {
+    "version": "0.1.0",
+    "host": "linux-x86_64",
+    "source": {
+      "commit": "e699d17b26dfe23da59eb78a57e31073d060ffd7",
+      "dirty": false,
+      "tree": "7db865b4ad8b5c94ea076ee9066be632ef9285a6"
+    },
+    "manifestSha256": "897b1686c2b5a02defd2e5d9dbaec230db15f3b7ee415a82f3f89613be709131",
+    "sdkSha256": "44c51aa85db8c1b27f0a56e9d44f857a1eaf15faa02d5e0df110210b85412cbc",
+    "programSha256": "3bef75c0da2c994f97430ebe9e0914c3caba6113545f2d142c0d3e60d9620f6f",
+    "stdout": "Hello, world!\n"
+  },
+  "localLinuxSuite": {
+    "host": "linux-x86_64",
+    "sdkSha256": "44c51aa85db8c1b27f0a56e9d44f857a1eaf15faa02d5e0df110210b85412cbc",
+    "sourceCommit": "8883be66ef1f85386b89f2cb732c1a6e02d5f6ea",
+    "fixturesMatched": 46,
+    "originalFixtureResults": "linux-x86_64.json",
+    "originalResultsSha256": "955336bafc65a9fa6a57521ffb86a4d73688b25e57b375836316d7eaf6a7c473",
+    "matchingFields": [
+      "name",
+      "sourceSha256",
+      "stdoutBytes",
+      "stdoutSha256",
+      "binarySha256"
+    ]
+  },
+  "portableIOFixture": {
+    "fixtureCommit": "67ddc9253028baa8257218855c3334e22a9d4edd",
+    "fixturePath": "tests/qualify_windows_cgen.py",
+    "host": "linux-x86_64",
+    "sdkSha256": "44c51aa85db8c1b27f0a56e9d44f857a1eaf15faa02d5e0df110210b85412cbc",
+    "cowgolSourceSha256": "43cc69b24257e4f3b105054276e283994f52bcb3b8b3797b3cbd722910ca0396",
+    "programSha256": "7591df2a310d57aa963c0d99f5ef604633ba2dd53080e7c27fd298035ea4e351",
+    "runs": 2,
+    "stdoutSha256": "7e3dfe775553bcfdcbfbf053982680eb7562702f1a9cc7c69bcd8657a6ba3682",
+    "fileSha256": "db9d748ee30704c4af16e1cf5e275b86a729cb29e9f38458a8803bfa7dbff4ed"
+  },
+  "hostedPublicConsumers": [
+    {
+      "runnerLabel": "ubuntu-24.04-arm",
+      "job": "https://github.com/CrispStrobe/cowgol/actions/runs/47438286595/job/145429077571",
+      "completedAt": "2026-12-04T23:42:29Z",
+      "artifactId": 15899969935,
+      "artifactDigest": "sha256:491ea4aacc41dda4b9167c60086ed6bd1034b96da615427bd4dcb8b8a56bf102",
+      "receipt": {
+        "version": "0.1.0",
+        "host": "linux-aarch64",
+        "source": {
+          "commit": "e699d17b26dfe23da59eb78a57e31073d060ffd7",
+          "dirty": false,
+          "tree": "7db865b4ad8b5c94ea076ee9066be632ef9285a6"
+        },
+        "manifestSha256": "897b1686c2b5a02defd2e5d9dbaec230db15f3b7ee415a82f3f89613be709131",
+        "sdkSha256": "5801c08138570f7b7240782c6dd00667e12de9ccf8990307c76fda3af13f7ba4",
+        "programSha256": "9554fcff5087c5798520a12c39a3d250aa257ec910061db967257169ba03f0f2",
+        "stdout": "Hello, world!\n"
+      }
+    },
+    {
+      "runnerLabel": "ubuntu-24.04",
+      "job": "https://github.com/CrispStrobe/cowgol/actions/runs/47438286595/job/145429077505",
+      "completedAt": "2026-12-04T23:41:47Z",
+      "artifactId": 15900927157,
+      "artifactDigest": "sha256:b0a74c00d7f3f56b2accb87a0a10462a5764e224a275ea640d019f1c54319fb5",
+      "receipt": {
+        "version": "0.1.0",
+        "host": "linux-x86_64",
+        "source": {
+          "commit": "e699d17b26dfe23da59eb78a57e31073d060ffd7",
+          "dirty": false,
+          "tree": "7db865b4ad8b5c94ea076ee9066be632ef9285a6"
+        },
+        "manifestSha256": "897b1686c2b5a02defd2e5d9dbaec230db15f3b7ee415a82f3f89613be709131",
+        "sdkSha256": "44c51aa85db8c1b27f0a56e9d44f857a1eaf15faa02d5e0df110210b85412cbc",
+        "programSha256": "46a2d8154784d6292adde35742f1250bfcf9d29a83757b5f1c40e2ced7e2f207",
+        "stdout": "Hello, world!\n"
+      }
+    },
+    {
+      "runnerLabel": "macos-15",
+      "job": "https://github.com/CrispStrobe/cowgol/actions/runs/47438286595/job/145429077587",
+      "completedAt": "2026-12-04T23:36:55Z",
+      "artifactId": 15901347664,
+      "artifactDigest": "sha256:a990a9d6b4c29c4d3e44689368ed7e57363cb1bea3f289301601bd32efa3cd7b",
+      "receipt": {
+        "version": "0.1.0",
+        "host": "macos-arm64",
+        "source": {
+          "commit": "e699d17b26dfe23da59eb78a57e31073d060ffd7",
+          "dirty": false,
+          "tree": "7db865b4ad8b5c94ea076ee9066be632ef9285a6"
+        },
+        "manifestSha256": "897b1686c2b5a02defd2e5d9dbaec230db15f3b7ee415a82f3f89613be709131",
+        "sdkSha256": "858385cd28a79ffc737f93721ecec7910db618c36e1beee2462d03a05a20e696",
+        "programSha256": "fd063ed8043f0e9fdc95960484594279c478afd02f86d9738a16f2fe52f8c73b",
+        "stdout": "Hello, world!\n"
+      }
+    },
+    {
+      "runnerLabel": "macos-15-intel",
+      "job": "https://github.com/CrispStrobe/cowgol/actions/runs/47438286595/job/145429077534",
+      "completedAt": "2026-12-04T23:39:05Z",
+      "artifactId": 15899889562,
+      "artifactDigest": "sha256:bd74bbd00732ebc2a2f025f0148a01726e82c3bc04afa759cc2d2929eb9574bd",
+      "receipt": {
+        "version": "0.1.0",
+        "host": "macos-x86_64",
+        "source": {
+          "commit": "e699d17b26dfe23da59eb78a57e31073d060ffd7",
+          "dirty": false,
+          "tree": "7db865b4ad8b5c94ea076ee9066be632ef9285a6"
+        },
+        "manifestSha256": "897b1686c2b5a02defd2e5d9dbaec230db15f3b7ee415a82f3f89613be709131",
+        "sdkSha256": "c198628b4dc4d43bd49bfb2051441a1366036b0aa01d850eb7e9b675b99f769d",
+        "programSha256": "52f0477ccc88a31163c0b15cd91c754d8ffba6cb193be656f81623098424209a",
+        "stdout": "Hello, world!\n"
+      }
+    }
+  ]
+}

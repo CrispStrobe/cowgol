@@ -6,11 +6,16 @@ records. The compiler stages are rebuilt from the current Cowgol sources;
 all four generated-C files must match both compiler generations and the
 checked-in bootstrap before the archive is published.
 
-This is the SC04/SC05/SC07 desktop delivery increment. Its source and consumer
-checks are implemented; each host's actual result belongs to the corresponding
-workflow receipt. A produced archive is not a versioned release. The existing
-Linux production provider and explicit macOS compatibility route remain the
-provider contracts described in [native host builds](native-host-build.md).
+[Download Cowgol native Cgen SDK 0.1.0](https://github.com/CrispStrobe/cowgol/releases/tag/cowgol-sdk-v0.1.0)
+for Linux x86-64 or AArch64, Intel macOS, or Apple Silicon. Choose the ZIP
+for your OS and CPU, verify it with the release's `SHA256SUMS`, then follow
+[Use the extracted SDK](#use-the-extracted-sdk). The release also includes
+`release.json`. Its SHA-256 is
+`897b1686c2b5a02defd2e5d9dbaec230db15f3b7ee415a82f3f89613be709131`.
+The [public download receipt](../reports/desktop-sdk-20261204/release-0.1.0/public-downloads.json)
+records the published bytes, the accepted source and all four successful
+native sample runs from relocated public downloads. See the
+[native host guide](native-host-build.md) for external C provider prerequisites.
 
 ## Build a package
 
@@ -124,11 +129,10 @@ runtime, malformed source, included-source aliases and recovery. Each receipt
 retains the archive hash, source/provider identity, command outcomes and exact
 execution scope. Missing prerequisites and skipped work are not passes.
 
-Keep the original receipts and actual uploaded SDK bytes together. Durable
-versioned GitHub release publication and downstream adoption remain subsequent
-gates after each relevant host/package result passes. The
-[continuation record](../reports/desktop-sdk-20261203/README.md) records current
-qualification state and the reconciliation preceding this increment.
+Keep the original receipts and uploaded SDK bytes together. For a new version,
+publish the qualified archives and verify the public downloads on each host.
+The [original qualification record](../reports/desktop-sdk-20261203/README.md)
+documents the work leading up to the first release.
 
 ### Assemble versioned downloads from a completed native run
 
