@@ -1,5 +1,22 @@
 # Cowgol development plan
 
+## STC89C52RC with the EM22 compiler — 4 December 2026
+
+The [earlier capacity experiment](reports/stc89-ack-20261204/stc89-ack-em22-feasibility.md)
+ran hello on the STC89C52RC model after two manual changes to readable EM.
+This continuation gives the board its own opt-in memory profile. The compiler
+must derive the reserved heap and its accessible upper bound from one size.
+The default EM22 targets retain their 8 KiB arena. The existing SDCC firmware
+route continues to supply the catalog board API.
+
+Acceptance covers unchanged Cowgol input, validated Intel HEX, execution on
+ACK's STC89 model, the exact heap boundary, and preservation of prior output
+when the board's data budget is exceeded. Board GPIO, timing, the full catalog
+example, and physical hardware each need their own evidence. The starting
+revision is `9f4ce8e5` on [PR #99](https://github.com/CrispStrobe/cowgol/pull/99),
+which contains the earlier 8051 assessment and the desktop, browser and
+embedded implementation branches.
+
 ## BBC Tube self-host compiler disk — 4 December 2026
 
 The [combined qualification in #99](https://github.com/CrispStrobe/cowgol/pull/99)
