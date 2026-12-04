@@ -243,6 +243,29 @@ class DesktopSDKReleaseTests(unittest.TestCase):
                 self.artifact(HOSTS[-1], edit=mutation)
                 self.assert_refused()
 
+    def test_both_inner_archives_match_receipt_but_payload_disagrees_with_manifest(self):
+        # Keep both outer trust and the repeated SDK digests internally consistent.
+        # Only the SDK's own payload verification can detect this edit.
+        def corrupt(receipt, apple, members):
+            with ZipFile(BytesIO(members["archives/sdk-a.zip"])) as original:
+                contents = {name: original.read(name) for name in original.namelist()}
+                executables = {i.filename for i in original.infolist() if (i.external_attr >> 16) & 0o111}
+            contents["rt/cgen/cowgol.h"] += b"/* changed header */"
+            changed = zipped(contents, executables)
+            for name in ("archives/sdk-a.zip", "archives/sdk-b.zip"):
+                members[name] = changed
+            receipt["archive"].update(bytes=len(changed), sha256=digest(changed), secondSha256=digest(changed))
+
+        self.artifact(HOSTS[0], edit=corrupt)
+        self.assert_refused()
+
+    def test_existing_empty_directory_is_retained(self):
+        self.output.mkdir()
+        result = self.invoke()
+        self.assertNotEqual(0, result.returncode, result.stdout)
+        self.assertTrue(self.output.is_dir())
+        self.assertEqual([], list(self.output.iterdir()))
+
     def test_existing_output_directory_preserves_each_file(self):
         self.output.mkdir()
         sentinel = self.output / "existing"
