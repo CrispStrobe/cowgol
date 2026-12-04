@@ -575,6 +575,16 @@ require their own supplier support and qualification.
 Full interpreter and compact EMVM have different instruction/runtime scopes;
 declare which is used. A returned EM file is not an application WASM module.
 
+**Cowgol consumption of the reduced ACK package, 4 December.** Exercise the
+pure-EM path from [Cowgol #82](https://github.com/CrispStrobe/cowgol/pull/82)
+with the producer-selected archive from [ACK #167](https://github.com/CrispStrobe/ack/pull/167).
+Pin the test to both ZIP hashes and source identities. Record Cowgol-generated
+programs and their outcomes across EM22, EM44, CP/M, pc86, MS-DOS and Linux
+i386, including guest execution and failure/recovery where applicable. Keep
+the released general package as the default until a source-addressed reduced
+archive is published and its distribution hash is verified. The mixed-C
+consumer remains a separate qualification and uses a general ACK package.
+
 Keep X02's complete browser DOS pipeline and C02's complete source-to-
 application-WASM pipeline as explicit deliverables. An EM route can satisfy
 a final-stage prerequisite only after the actual ACK backend/linker/runtime
