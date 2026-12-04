@@ -1,6 +1,7 @@
 """Real Cowgol -> RV32 GCC -> pinned Brickwright CPU qualification."""
 import base64
 import importlib.util
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -24,7 +25,10 @@ class RiscVTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         # Required tools are a gate, not a silently skipped qualification.
-        for command in ("cc", "riscv64-unknown-elf-gcc", "riscv64-unknown-elf-objcopy", "node"):
+        cls.llvm_runtime = os.environ.get("COWGOL_TEST_LLVM_RUNTIME")
+        tools = (("clang", "ld.lld", "llvm-objcopy", "llvm-ar") if cls.llvm_runtime
+                 else ("riscv64-unknown-elf-gcc", "riscv64-unknown-elf-objcopy"))
+        for command in ("cc", "node", *tools):
             if not shutil.which(command):
                 raise RuntimeError("required RV32 test tool missing: " + command)
         board = os.environ.get("BW_BOARD_ROOT")
@@ -42,7 +46,7 @@ class RiscVTests(unittest.TestCase):
         output = output or self.work / "program.elf"
         result = subprocess.run(
             [sys.executable, str(DRIVER), str(source), "--build-dir", str(BUILD),
-             "-I", str(ROOT), *map(str, flags), "-o", str(output)],
+             "-I", str(ROOT), *(["--llvm-runtime", self.llvm_runtime] if self.llvm_runtime else []), *map(str, flags), "-o", str(output)],
             capture_output=True, text=True, timeout=60)
         if success:
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
@@ -144,14 +148,50 @@ class RiscVTests(unittest.TestCase):
         exported = self.work / "exported.c"
         source.rename(exported)
         artifact = self.work / "exported.elf"
+        cc = ["clang", "--target=riscv32-unknown-elf", "-fuse-ld=lld"] if self.llvm_runtime else ["riscv64-unknown-elf-gcc"]
+        runtime = str(Path(self.llvm_runtime) / "builtins.a") if self.llvm_runtime else "-lgcc"
         result = subprocess.run([
-            "riscv64-unknown-elf-gcc", "-std=gnu99", "-Os", "-march=rv32imac", "-mabi=ilp32",
+            *cc, "-std=gnu99", "-Os", "-march=rv32imac", "-mabi=ilp32",
             "-ffreestanding", "-fno-builtin", "-fno-strict-aliasing", "-fwrapv",
             "-nostdlib", "-static", "-T", str(ROOT / "rt/riscv32/console.ld"),
-            str(ROOT / "rt/riscv32/start.S"), str(exported), "-lgcc", "-o", str(artifact)
+            str(ROOT / "rt/riscv32/start.S"), str(exported), runtime, "-o", str(artifact)
         ], capture_output=True, text=True, timeout=30)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(self.execute(artifact), "Hello, world!\n")
+
+    def test_signed_and_unsigned_wide_arithmetic_and_linked_helpers(self):
+        fixture = ROOT / "tests/brickwright-riscv/wide-arithmetic.cow"
+        manifest = self.work / "image.json"
+        image, _ = self.compile(fixture, "--image-json", manifest)
+        self.assertEqual(self.execute(image), fixture.with_suffix(".good").read_text())
+        if self.llvm_runtime:
+            runtime = json.loads(manifest.read_text())["compilerRuntime"]
+            self.assertEqual(set(runtime["members"]), {"divdi3.c.obj", "moddi3.c.obj", "udivdi3.c.obj",
+                                                       "udivmoddi4.c.obj", "umoddi3.c.obj"})
+            for member, receipt in runtime["members"].items():
+                data = subprocess.check_output(["llvm-ar", "p", Path(self.llvm_runtime) / "builtins.a", member])
+                self.assertEqual(hashlib.sha256(data).hexdigest(), receipt["objectSha256"])
+            self.assertEqual(runtime["elfSha256"], hashlib.sha256(image.read_bytes()).hexdigest())
+
+    @unittest.skipUnless(os.environ.get("COWGOL_TEST_LLVM_RUNTIME"), "requires the LLVM runtime package")
+    def test_wrong_runtime_or_notice_preserves_prior_image(self):
+        runtime = self.work / "runtime"
+        shutil.copytree(self.llvm_runtime, runtime)
+        output = self.work / "prior.elf"
+        output.write_bytes(b"known good image")
+        record = runtime / "runtime.json"
+        before = record.read_bytes()
+        metadata = json.loads(before)
+        metadata["target"] = "rp2040"
+        record.write_text(json.dumps(metadata))
+        for name in ("metadata", "notice"):
+            if name == "notice":
+                record.write_bytes(before)
+                (runtime / "COPYING.compiler-rt").write_text("different notice")
+            _, result = self.compile(ROOT / "examples/helloworld.cow", "--llvm-runtime", runtime,
+                                     output=output, success=False)
+            self.assertIn("target, identity or hashes differ", result.stderr)
+            self.assertEqual(output.read_bytes(), b"known good image")
 
     def test_actual_elf_validator_rejects_wrong_target_and_truncated_or_overlapping_ranges(self):
         artifact, _ = self.compile(ROOT / "examples/helloworld.cow")

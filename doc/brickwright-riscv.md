@@ -166,3 +166,22 @@ oracle as the GNU build. Exercise signed and unsigned wide arithmetic,
 allocation, memory bounds and ECALL console/status. A failed link must
 preserve the last good image. The RP2040 needs its own ARMv6-M EABI helper,
 boot, UART and GPIO evidence before it can use the same release policy.
+
+Use LLVM 19, LLD, llvm-ar, llvm-ranlib, llvm-objcopy, CMake and Ninja on PATH.
+Install the repository's pinned build metadata requirements. The runtime
+builder checks that the upstream LLVM checkout is clean at `llvmorg-19.1.7`
+(`cd708029e0b2869e80abe31ddb175f7c35361f90`) and checks the original notice.
+A sparse checkout needs `cmake`, `llvm/cmake`, `compiler-rt/cmake` and
+`compiler-rt/lib/builtins` together with their parent files.
+
+```sh
+python3 scripts/embedded_llvm.py riscv32 --source /path/to/llvm-project -o .obj/riscv32-builtins
+python3 scripts/compile-riscv.py examples/brickwright/embedded-console.cow \
+    --llvm-runtime .obj/riscv32-builtins -o program.elf --image-json program.image.json
+```
+
+The image JSON records the ELF digest and compiler-rt archive digest, the
+object and source hashes for the members LLD selected, and the LLVM notice.
+Keep the Cowgol, startup and compiler-rt notices with distributed firmware.
+The catalog continues to select its existing GNU provider. The workflow
+exercises both providers independently and uploads a separate LLVM example.

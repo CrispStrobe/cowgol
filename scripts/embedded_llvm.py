@@ -39,6 +39,14 @@ def command_output(command):
     return proc.stdout
 
 
+def tool_record(executable):
+    path = shutil.which(executable)
+    if path is None:
+        raise ValueError(f"missing LLVM tool: {executable}")
+    return {"name": Path(path).name, "sha256": sha(Path(path).read_bytes()),
+            "version": command_output([path, "--version"]).decode().splitlines()[0]}
+
+
 def prepare(target, source, destination, jobs):
     metadata = local_module("cowgol_repository_metadata", "repository_metadata.py")
     identity = metadata.snapshot(source)
@@ -48,7 +56,10 @@ def prepare(target, source, destination, jobs):
     if sha(notice) != NOTICE_HASH:
         raise ValueError("compiler-rt notice differs from the pinned source")
     cgen = local_module("cowgol_cgen", "compile.py")
-    cgen.validate_output_files(destination / name for name in FILES)
+    outputs = [destination / name for name in FILES]
+    if any(path.is_symlink() for path in outputs):
+        raise ValueError("compiler-rt output must be a regular file")
+    cgen.validate_output_files(outputs)
     arch, triple, flags = TARGETS[target]
     destination.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="cowgol-compiler-rt-", dir=destination.parent) as temp:
@@ -83,7 +94,7 @@ def prepare(target, source, destination, jobs):
             raise ValueError("compiler-rt archive members do not match their build inputs")
         record = {"schemaVersion": 1, "target": target, "sourceCommit": REVISION,
                   "archiveSha256": sha(archive.read_bytes()), "noticeSha256": sha(notice),
-                  "clang": command_output(["clang", "--version"]).decode().splitlines()[0], "members": sources}
+                  "compiler": tool_record("clang"), "archiver": tool_record("llvm-ar"), "members": sources}
         (work / "COPYING.compiler-rt").write_bytes(notice)
         (work / "runtime.json").write_text(json.dumps(record, indent=2, sort_keys=True) + "\n")
         cgen.publish_outputs([(archive, destination / "builtins.a"),
@@ -100,7 +111,11 @@ def link(runtime, target, cc, flags, startup, source, elf, verbose):
             or record.get("archiveSha256") != sha(archive.read_bytes())
             or record.get("noticeSha256") != NOTICE_HASH or sha(notice) != NOTICE_HASH):
         raise ValueError("compiler-rt bundle target, identity or hashes differ")
-    command = [*cc, "--target=" + TARGETS[target][1], "-fuse-ld=lld", *flags, "-Wl,--trace",
+    linker = shutil.which("ld.lld")
+    if linker is None:
+        raise ValueError("missing LLVM linker: ld.lld")
+    command = [*cc, "--target=" + TARGETS[target][1], "-fuse-ld=lld", "--ld-path=" + linker,
+               *flags, "-Wl,--trace",
                str(startup), str(source), str(archive), "-o", str(elf)]
     if verbose:
         print("+", shlex.join(command), file=sys.stderr)
@@ -118,7 +133,7 @@ def link(runtime, target, cc, flags, startup, source, elf, verbose):
         selected[member] = {**record["members"][member],
                             "objectSha256": sha(command_output(["llvm-ar", "p", str(archive), member]))}
     return {"provider": "clang-lld-compiler-rt", "sourceCommit": REVISION, "archiveSha256": record["archiveSha256"],
-            "members": selected, "noticeSha256": NOTICE_HASH, "notice": notice.decode(),
+            "members": selected, "linker": tool_record(linker), "noticeSha256": NOTICE_HASH, "notice": notice.decode(),
             "elfSha256": sha(elf.read_bytes())}
 
 

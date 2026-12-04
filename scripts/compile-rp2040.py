@@ -122,15 +122,19 @@ def parse_args(argv=None):
     parser.add_argument("--verbose", action="store_true")
     args = parser.parse_args(argv)
     if args.llvm_runtime:
-        args.cc = args.cc or "clang"
-        args.objcopy = args.objcopy or "llvm-objcopy"
+        if args.cc is None:
+            args.cc = "clang"
+        if args.objcopy is None:
+            args.objcopy = "llvm-objcopy"
         if any(path and (path.resolve().is_relative_to(args.llvm_runtime.resolve())
                          or any(CGEN.same_path(path, args.llvm_runtime / name) for name in LLVM.FILES))
                for path in (args.output, args.image_json)):
             parser.error("outputs must be separate from the compiler-rt bundle")
     else:
-        args.cc = args.cc or (os.environ.get("ARM_CC", "arm-none-eabi-gcc"))
-        args.objcopy = args.objcopy or (os.environ.get("ARM_OBJCOPY", "arm-none-eabi-objcopy"))
+        if args.cc is None:
+            args.cc = os.environ.get("ARM_CC", "arm-none-eabi-gcc")
+        if args.objcopy is None:
+            args.objcopy = os.environ.get("ARM_OBJCOPY", "arm-none-eabi-objcopy")
     if not args.bootstrap_only and (args.source is None or args.output is None):
         parser.error("source and --output are required unless --bootstrap-only is used")
     if args.ram_size < 32 or args.ram_size % 8 or args.ram_size > STATIC_END - ORIGIN:

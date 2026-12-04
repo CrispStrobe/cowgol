@@ -28,7 +28,7 @@ jobs:
   riscv32-console:
     if: ${{ github.event_name != 'pull_request' || ((contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:compiler')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:compiler')) }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/build-metadata
@@ -50,6 +50,9 @@ jobs:
         env:
           BW_BOARD_ROOT: test-deps/bw-board
         run: python3 -m unittest discover -s tests/brickwright-riscv -p test_riscv.py -v
+      - uses: ./.github/actions/embedded-llvm
+        with:
+          target: riscv32
       - name: Build the published RV32 target path
         run: make brickwright/riscv32
       - name: Verify published artifact contract

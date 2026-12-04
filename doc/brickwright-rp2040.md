@@ -189,3 +189,22 @@ member digests for EABI helpers selected by actual applications. Run the
 existing cold boot, ELF and raw BIN, UART input/output, GPIO transition,
 tick/delay, allocator and stack reservation controls under the pinned RP2040
 machine. Keep the SRAM loader and flash boot facilities explicitly distinct.
+
+Use LLVM 19, LLD, llvm-ar, llvm-ranlib, llvm-objcopy, CMake and Ninja on PATH.
+Install the repository's pinned build metadata requirements. The runtime
+builder checks that the upstream LLVM checkout is clean at `llvmorg-19.1.7`
+(`cd708029e0b2869e80abe31ddb175f7c35361f90`) and checks the original notice.
+A sparse checkout needs `cmake`, `llvm/cmake`, `compiler-rt/cmake` and
+`compiler-rt/lib/builtins` together with their parent files.
+
+```sh
+python3 scripts/embedded_llvm.py rp2040 --source /path/to/llvm-project -o .obj/rp2040-builtins
+python3 scripts/compile-rp2040.py tests/brickwright-rp2040/gpio-console.cow \
+    --llvm-runtime .obj/rp2040-builtins -o program.elf --image-json program.image.json
+```
+
+The image JSON records the ELF digest and compiler-rt archive digest, the
+object and source hashes for the members LLD selected, and the LLVM notice.
+Keep the Cowgol, startup and compiler-rt notices with distributed firmware.
+The catalog continues to select its existing GNU provider. The workflow
+exercises both providers independently and uploads a separate LLVM example.
