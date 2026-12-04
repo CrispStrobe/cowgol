@@ -11,7 +11,7 @@ byte. pc86 images run on --pc86-runner, linux386 executables on
 With --dosbox the emitted msdos86 images also execute in ACK's DOS harness.
 
 Programs linked with a C module (interop, interop22) need ACK's C compiler
-beside the EM and are reported as skipped here.
+beside the EM. Enable --with-c-modules with a supplier supporting mixed EM/C entrypoints.
 """
 
 import argparse
@@ -68,12 +68,15 @@ def make_plan(args, model, work):
             continue
         if check.MODEL_PROGRAMS.get(name, model) != model:
             continue
-        if (directory / (name + ".c")).exists():
+        c_module = directory / (name + ".c")
+        if c_module.is_file() and not args.with_c_modules:
             skipped.append({"name": name, "model": model, "reason": "linked with a C module"})
             continue
         source = directory / (name + ".test.cow")
         entry = {"name": name, "model": model, "filename": source.relative_to(ROOT).as_posix(),
                  "source": source.read_text(), "files": files, "includePaths": ["tests", "."], "targets": []}
+        if c_module.is_file():
+            entry["cModule"] = {"name": c_module.name, "source": c_module.read_text()}
         for target in targets:
             if name in check.TARGET_EXCLUSIONS.get(target, ()):
                 skipped.append({"name": name, "target": target, "reason": "destination exclusion"})
@@ -108,13 +111,18 @@ def verify_matrix(model, plan, results, work):
         name = row.get("name")
         if not isinstance(name, str) or name not in pending:
             raise ValueError(f"unexpected or duplicate program: {name!r}")
-        targets = pending.pop(name)["targets"]
+        program = pending.pop(name)
+        targets = program["targets"]
         cells = row.get("results")
         if not isinstance(cells, dict):
             raise ValueError(f"{name}: missing result map")
         compile_error = cells.get("compile")
         if set(cells) == {"compile"} and isinstance(compile_error, dict) and compile_error.get("pass") is False:
             continue  # The frontend failure itself is recorded by finish().
+        if "cModule" in program:
+            source_digest = hashlib.sha256(program["cModule"]["source"].encode()).hexdigest()
+            if row.get("cModuleSha256") != source_digest or row.get("missingCModule") != "INVALID_REQUEST":
+                raise ValueError(f"{name}: missing C source identity or missing-input control")
         expected = {target["target"] + ("-O" if target["optimize"] else ""): target["expected"] for target in targets}
         if cells.keys() != expected.keys():
             raise ValueError(f"{name}: missing {sorted(expected.keys() - cells.keys())}, "
@@ -206,6 +214,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--cowgol-package", type=Path, required=True, help="scripts/build-em-wasm-tools.py output")
     parser.add_argument("--ack-package", type=Path, required=True, help="ACK's extracted WASM package")
+    parser.add_argument("--with-c-modules", action="store_true",
+                        help="include named C translation units with a mixed-ingress ACK supplier")
     parser.add_argument("--model", choices=sorted(TARGETS) + ["all"], default="all")
     parser.add_argument("--native-bindir", type=Path, help="native stages: require byte-identical EM")
     parser.add_argument("--pc86-runner", type=Path, help="ACK's plat/pc86/emu emulator")
