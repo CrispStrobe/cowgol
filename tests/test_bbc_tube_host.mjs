@@ -133,6 +133,33 @@ test('limits stop loops and output; failure does not share RAM or input with the
         bytes(0x55, 255));
 });
 
+test('instruction counts include MOS service returns, with exact boundary acceptance', () => {
+    const image = sequence([0xa9, 65], wrch, rts); // LDA, JSR, MOS return, outer RTS
+    const options = {maxSteps: 4, maxOutputBytes: 1};
+    assert.equal(runBbcTube(W65C02, image, options).steps, 4);
+    assert.throws(() => runBbcTube(W65C02, image, {...options, maxSteps: 3}), /instruction limit/i);
+    assert.deepEqual(stdout(W65C02, bytes(rts), {maxSteps: 1, maxOutputBytes: 0}), bytes());
+    assert.throws(() => runBbcTube(W65C02, bytes(rts), {maxSteps: 0}), /instruction limit/i);
+});
+
+test('abnormal control transfers and invalid images never count as guest exit', () => {
+    for (const opcode of [0xdb, 0xcb]) { // W65C02 STP and WAI
+        assert.throws(() => runBbcTube(W65C02, bytes(opcode)), /stopped|waiting/i);
+    }
+    assert.throws(() => runBbcTube(W65C02, bytes(0x4c, 0xfd, 1)), /outer RTS/i);
+    assert.throws(() => runBbcTube(W65C02, bytes()), /image/i);
+    const capacity = 0xfe00 - 0x0400;
+    const fullImage = new Uint8Array(capacity);
+    fullImage[0] = rts;
+    assert.deepEqual(stdout(W65C02, fullImage), bytes());
+    assert.throws(() => runBbcTube(W65C02, new Uint8Array(capacity + 1)), /image/i);
+    for (const invalid of [-1, 1.5, Infinity, NaN, '4']) {
+        for (const name of ['maxSteps', 'maxOutputBytes']) {
+            assert.throws(() => runBbcTube(W65C02, bytes(rts), {[name]: invalid}), /integer/i);
+        }
+    }
+});
+
 test('unsupported MOS calls fail explicitly and a fresh guest still runs', () => {
     for (const [address, service] of [[0xffce, /OSFIND/i], [0xffd1, /OSGBPB/i],
         [0xffdd, /OSFILE/i], [0xffda, /OSARGS/i], [0xfff1, /OSWORD/i], [0xfff4, /OSBYTE/i]]) {

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: BSD-2-Clause
 // BBC Tube console services for the Cowgol bbct, bbctiny and bbct6502 targets.
 // Select W65C02 for the first two or NMOS6502 for the third from bw-board.
 const LOAD_ADDRESS = 0x0400;
@@ -31,7 +32,7 @@ function checkRange(address, length, service) {
  * limits, unavailable services and abnormal CPU stops throw.
  */
 export function runBbcTube(Cpu, image, {
-    commandTail = '', input = new Uint8Array(), maxSteps = 10_000_000,
+    commandTail = '', input = new Uint8Array(), maxSteps = 20_000_000,
     maxOutputBytes = 1_048_576
 } = {}) {
     if (typeof Cpu !== 'function') throw new TypeError('a bw-board CPU constructor is required');

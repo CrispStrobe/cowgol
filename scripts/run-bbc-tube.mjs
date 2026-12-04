@@ -8,7 +8,7 @@ import {runBbcTube} from '../rt/bbct/tube-host.mjs';
 const usage = `Usage: node scripts/run-bbc-tube.mjs [options] image
   --target bbct|bbctiny|bbct6502  Compiler target that produced the image (default: bbct)
   --command-tail TEXT            BBC command tail (default: empty)
-  --max-steps COUNT              Maximum guest instructions and MOS dispatches
+  --max-steps COUNT              Guest instruction budget, including MOS returns (default: 20000000)
   --max-output-bytes COUNT       Maximum guest output in bytes
   --help                         Show this help
 
