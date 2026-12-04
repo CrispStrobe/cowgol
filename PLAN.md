@@ -145,13 +145,27 @@ checksums/notices and failure/recovery controls. Record compiler SDKs, full-EM
 runner packages, application binaries and browser payloads as separate
 products. CI artifact retention alone is not durable release delivery.
 
-ACK's public EM44 Wasm ingress/runner in
-[#133](https://github.com/CrispStrobe/ack/pull/133)/
-[#135](https://github.com/CrispStrobe/ack/pull/135) already has Node evidence.
-Consume and qualify that supplier contract instead of recreating it; Cowgol's
-portable EM compiler and actual browser chain remain unfinished. Deterministic
-EM instruction budgets and resumable stepper hooks are planned separately
-from existing wall-clock deadlines and worker termination.
+The 4 December EM05 continuation builds on the portable EM44/EM22 stages in
+[PR #78](https://github.com/CrispStrobe/cowgol/pull/78). The
+[browser qualification record](reports/em-browser-20261204/README.md) binds
+the extracted Cowgol package and pinned ACK release to actual Chromium,
+Firefox and WebKit runs, in pages and dedicated module workers at both
+requested optimization levels. The Node corpus separately compares native EM
+and executes the broader destination matrix. The [MS-DOS execution record](reports/em-browser-20261204/msdos86/README.md)
+covers the same 98 Wasm-produced COM images previously checked for format.
+Each of the 49 eligible EM22 programs ran in DOSBox-X at both optimization
+settings, including the filesystem fixture. CI uses the pinned ACK guest-status
+launcher to compare output and verify normal guest termination. Mixed Cowgol/C
+browser linking, versioned publication, source stepping and downstream
+adoption remain open.
+
+### Browser EM instruction limits and runtime model selection — 4 December 2026
+
+The browser compiler uses the portable stages from [#82](https://github.com/CrispStrobe/cowgol/pull/82) and the full interpreter from the pinned ACK Wasm release. For EM44 and EM22, the host now checks a supplied runtime's directory and header against the selected compiler before starting the frontend. Previously the real compiler would accept the sibling runtime directory and return a different module with the requested model's header.
+
+The [three-browser execution record](reports/em-browser-20261204/instruction-limit/README.md) qualifies deterministic instruction limits for Cowgol programs in pages and module workers. It records the last failing and first passing counts for the signed-arithmetic fixture, output from a nonterminating guest, and a successful fresh run on the same runner. The [EM roadmap](doc/ack-em-roadmap.md#package-the-full-em-runner-and-reference) retains resumable stepping and source mapping as separate open work.
+
+The desktop SDKs and their versioned release assembler are tracked in [#76](https://github.com/CrispStrobe/cowgol/pull/76). The CI policy from [#83](https://github.com/CrispStrobe/cowgol/pull/83) selects the full EM producer and browser checks with `ci:ack`.
 
 SC05 must inventory the newly selected ACK stages, startup/libraries, build
 tools and runners. The normal route retains qualified permissive providers;

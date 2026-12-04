@@ -30,7 +30,7 @@ your own source or export C.
 | Build a native machine program or microcontroller firmware | [Machine and board workflows](doc/compilation-workflows.md#programming-hardware-and-machines) |
 | Generate EM for ACK to link | [EM22 backend](doc/ack-em22-backend.md) and [EM44 backend](doc/ack-em-backend.md) |
 | Compile a Cowgol application to WebAssembly | [WebAssembly application workflows](doc/compilation-workflows.md#webassembly-applications) |
-| Run the Cowgol compiler in a browser | [Wasm compiler workflows](doc/compilation-workflows.md#run-the-cowgol-compiler-in-webassembly) |
+| Compile Cowgol in a browser | [Generate C](doc/compilation-workflows.md#run-the-cowgol-compiler-in-webassembly) or [build and run an EM22 or EM44 program](doc/ack-em-wasm.md) |
 | Use Cowgol in Brickwright or reproduce its compiler assets | [Brickwright integration](doc/brickwright.md) and [artifact builds](doc/brickwright-builds.md) |
 | Check the evidence for a particular target | [Target guides and qualification](doc/README.md#target-guides) |
 

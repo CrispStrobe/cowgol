@@ -1,0 +1,42 @@
+{
+  "checkedImplementationTree": "78ac72f591112fff1b62f73a5149ce44246646c7",
+  "result": "pass",
+  "modelProgramPairs": 98,
+  "targetExecutions": 586,
+  "targetExecutionsByMode": {
+    "em22": {
+      "cpm": 49,
+      "cpm-O": 49,
+      "em22": 49,
+      "em22-O": 49,
+      "msdos86": 49,
+      "msdos86-O": 49,
+      "pc86": 48,
+      "pc86-O": 48
+    },
+    "em44": {
+      "em44": 49,
+      "em44-O": 49,
+      "linux386": 49,
+      "linux386-O": 49
+    }
+  },
+  "nativeEmComparisons": {
+    "em22": 49,
+    "em44": 49
+  },
+  "previousIdenticalEmFiles": 98,
+  "previousIdenticalTargetImages": 586,
+  "msdosGuestExecutions": 98,
+  "msdosGuestFilesRechecked": 490,
+  "rawDosZipSha256": "aa08bbff8e440c403eb822e8d41783874e1ed23d7b657d57358d37890045482d",
+  "allGuestStatusesHex": "0000",
+  "hostExits": [
+    0
+  ],
+  "timeouts": 0,
+  "guestStderrBytes": 0,
+  "stdoutNormalization": "CRLF to LF only",
+  "distinctDosImageDigests": 49,
+  "failures": []
+}

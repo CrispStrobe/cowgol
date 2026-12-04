@@ -1,0 +1,114 @@
+{
+  "cowgol": {
+    "sourceCommit": "a5d3f6013aa7fe2cfa1761563de622dad2ce7fa1",
+    "sourceDirty": false,
+    "manifestSha256": "bdc1d02cfa69f9901341ae5662cee452e071554d9dc747f689e8bed852aaebcb",
+    "manifestFilesVerified": 18,
+    "tools": [
+      "cowfe-em44",
+      "cowbe-em44",
+      "cowlink-em44",
+      "cowfe-em22",
+      "cowbe-em22",
+      "cowlink-em22"
+    ],
+    "nativeCompiler": "14.2.0",
+    "wasmCompiler": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.64 (a1fe3902bf73a3802eae0357d273d0e37ea79898)",
+    "generatedInputs": [
+      {
+        "path": ".obj/src/cowfe/+src/cowfe/+cowfe-for-em-with-ncgen/cowlink/cowfe-for-em-with-ncgen.c",
+        "size": 758190,
+        "sha256": "8154d1079a7e3870993efa2bbe67d67e234d029ac8d1e8858c37ce8db6f3dd94"
+      },
+      {
+        "path": ".obj/src/cowbe/+src/cowbe/+cowbe-for-em-with-ncgen/cowlink/cowbe-for-em-with-ncgen.c",
+        "size": 379178,
+        "sha256": "48da93526b33d2aea5ffcb791cc96432dd0aae87c4950b892a3cdb0c0f5dbd31"
+      },
+      {
+        "path": ".obj/src/cowlink/+src/cowlink/+cowlink-for-em-with-ncgen/cowlink/cowlink-for-em-with-ncgen.c",
+        "size": 171282,
+        "sha256": "8dae8c62e4d0d06954767f80c377c5ebf44bb556b6c493fc478d1c6a9b373c62"
+      },
+      {
+        "path": ".obj/src/cowfe/+src/cowfe/+cowfe-for-em22-with-ncgen/cowlink/cowfe-for-em22-with-ncgen.c",
+        "size": 758190,
+        "sha256": "def4a742d7e010df0c1e5198f6a37ac9538cb6a641954e6fb92316ba5aad994d"
+      },
+      {
+        "path": ".obj/src/cowbe/+src/cowbe/+cowbe-for-em22-with-ncgen/cowlink/cowbe-for-em22-with-ncgen.c",
+        "size": 387793,
+        "sha256": "47dc9547535c1f2fbd6b78b28b3b46e5cd1887604f0b0e02aae6cc017ffffc83"
+      },
+      {
+        "path": ".obj/src/cowlink/+src/cowlink/+cowlink-for-em22-with-ncgen/cowlink/cowlink-for-em22-with-ncgen.c",
+        "size": 173816,
+        "sha256": "efdc6c6af79bc66ae39a662243de7823885add9885732253e7dde2bcddd47d84"
+      }
+    ],
+    "nativeGeneratorStages": [
+      {
+        "filename": "cowbe-for-em-with-ncgen",
+        "bytes": 371912,
+        "sha256": "05a30b11c138db0724ba2392bbd584950d6bbc59864a63cf702140ef2dc3537d"
+      },
+      {
+        "filename": "cowbe-for-em22-with-ncgen",
+        "bytes": 381792,
+        "sha256": "09505fc8efea1b5462546b5c438285f61e39e9bd6c72bdabd380b75448b18420"
+      },
+      {
+        "filename": "cowfe-for-em-with-ncgen",
+        "bytes": 687232,
+        "sha256": "114041f9d0f78f09328b45cbd08ca577f6468288d5d8e4345be07c0d6be4a3fb"
+      },
+      {
+        "filename": "cowfe-for-em22-with-ncgen",
+        "bytes": 687256,
+        "sha256": "b5eae7b3374005df8feeb5dc5300aa62749aec7d0791adc4958995d75012e047"
+      },
+      {
+        "filename": "cowlink-for-em-with-ncgen",
+        "bytes": 181128,
+        "sha256": "3b398bb4ca478069dfc6cb6630ac150b40d36968cf6b4fcab1fc608fd6e56b43"
+      },
+      {
+        "filename": "cowlink-for-em22-with-ncgen",
+        "bytes": 181928,
+        "sha256": "4aee83ee344ce9c80cd3c614d2213274f3463524daabe6d6d624329ce96fa24b"
+      },
+      {
+        "filename": "cowwrap-with-ncgen",
+        "bytes": 115000,
+        "sha256": "fe43d799cf0ab5f5f77a708aa8bdb68ae74e3acbb4f56eaf2bd4f698dca92ca2"
+      }
+    ]
+  },
+  "ack": {
+    "release": "brickwright-wasm-5c3397562c445045bc0b906ef22dd87c2696dc59",
+    "asset": "ack-wasm.zip",
+    "size": 13665316,
+    "sha256": "d771df54b729323ff66ff60f0c8a6478c58b7c3dfe46df85f41c8a82e53b6306"
+  },
+  "externalRunners": {
+    "pc86": {
+      "sourceCommit": "566b073d5025aff825ed30fa6d0ed08dcf3e4bff",
+      "sourceDir": "plat/pc86/emu",
+      "compilerFlags": "-O2 -DDEBUG -I x86emu",
+      "sha256": "6904b68e17e0db6e0b2ba2968af9be425c5fe4da88fdde569533847eaf0d7274"
+    },
+    "linux386": {
+      "version": "qemu-i386 version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+      "sha256": "3378bb95493e33dc6cb215a8d89c4aeb58d12201b817413a4c0449ffa5abb443"
+    }
+  },
+  "node": "v24.22.3",
+  "python": "3.12.16",
+  "checker": {
+    "commit": "a5d3f6013aa7fe2cfa1761563de622dad2ce7fa1",
+    "files": {
+      "tests/em/check_wasm.py": "d8a99a3441196529b27a99e5ee51f35069ec9150658cc29b9c7f690bbd935e15",
+      "tests/em/wasm-chain.mjs": "363c0557898a5e7f66110369f250b37c9b0f4cd2286abeaee8b6411537fcc2ae"
+    }
+  }
+}

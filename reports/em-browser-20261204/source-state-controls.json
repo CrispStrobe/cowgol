@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "producer": "scripts/build-em-wasm-tools.py",
+  "fixedCommit": "a5d3f6013aa7fe2cfa1761563de622dad2ce7fa1",
+  "compilerVersion": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.64 (a1fe3902bf73a3802eae0357d273d0e37ea79898)",
+  "nativeBuildOverrides": {
+    "CC": "gcc",
+    "AR": "ar",
+    "NINJA": "ninja 1.12.1",
+    "LUA": "lua 5.3.6"
+  },
+  "builds": {
+    "oldExternal": {
+      "manifestSha256": "a46621d2229de2cd3681b9345353284445a9ad552a29924d0a0f1683c80e6a3d",
+      "sourceCommit": "873f341be0202efb73f0f8c35366721792118b0b",
+      "sourceDirty": false
+    },
+    "oldDefault": {
+      "manifestSha256": "2e7df5c23b588c28d26b334b6ad3c76957d61259fc62948fd83a364bb74d3ae1",
+      "sourceCommit": "873f341be0202efb73f0f8c35366721792118b0b",
+      "sourceDirty": true
+    },
+    "fixedFirstDefault": {
+      "manifestSha256": "bdc1d02cfa69f9901341ae5662cee452e071554d9dc747f689e8bed852aaebcb",
+      "sourceCommit": "a5d3f6013aa7fe2cfa1761563de622dad2ce7fa1",
+      "sourceDirty": false
+    },
+    "fixedRepeatDefault": {
+      "manifestSha256": "bdc1d02cfa69f9901341ae5662cee452e071554d9dc747f689e8bed852aaebcb",
+      "sourceCommit": "a5d3f6013aa7fe2cfa1761563de622dad2ce7fa1",
+      "sourceDirty": false
+    },
+    "fixedDirtyDefault": {
+      "manifestSha256": "200bea127eca60c4006944ea96cc564fe66d7c437ce6f3a9053e8077457636f1",
+      "sourceCommit": "a5d3f6013aa7fe2cfa1761563de622dad2ce7fa1",
+      "sourceDirty": true
+    }
+  },
+  "oldDefaultUntrackedDuringBuild": [
+    "?? dist/cowgol-em-wasm-dhj0ihz1/cowbe-em44.mjs",
+    "?? dist/cowgol-em-wasm-dhj0ihz1/cowbe-em44.wasm",
+    "?? dist/cowgol-em-wasm-dhj0ihz1/cowfe-em22.mjs",
+    "?? dist/cowgol-em-wasm-dhj0ihz1/cowfe-em22.wasm",
+    "?? dist/cowgol-em-wasm-dhj0ihz1/cowfe-em44.mjs",
+    "?? dist/cowgol-em-wasm-dhj0ihz1/cowfe-em44.wasm",
+    "?? dist/cowgol-em-wasm-dhj0ihz1/cowlink-em44.mjs",
+    "?? dist/cowgol-em-wasm-dhj0ihz1/cowlink-em44.wasm"
+  ],
+  "oldDefaultUntrackedAfterBuild": [
+    "?? dist/em-wasm-tools/COPYING",
+    "?? dist/em-wasm-tools/COPYING.compiler-rt",
+    "?? dist/em-wasm-tools/COPYING.emscripten",
+    "?? dist/em-wasm-tools/COPYING.musl",
+    "?? dist/em-wasm-tools/cowbe-em22.mjs",
+    "?? dist/em-wasm-tools/cowbe-em22.wasm",
+    "?? dist/em-wasm-tools/cowbe-em44.mjs",
+    "?? dist/em-wasm-tools/cowbe-em44.wasm",
+    "?? dist/em-wasm-tools/cowfe-em22.mjs",
+    "?? dist/em-wasm-tools/cowfe-em22.wasm",
+    "?? dist/em-wasm-tools/cowfe-em44.mjs",
+    "?? dist/em-wasm-tools/cowfe-em44.wasm",
+    "?? dist/em-wasm-tools/cowgol-em.mjs",
+    "?? dist/em-wasm-tools/cowlink-em22.mjs",
+    "?? dist/em-wasm-tools/cowlink-em22.wasm",
+    "?? dist/em-wasm-tools/cowlink-em44.mjs",
+    "?? dist/em-wasm-tools/cowlink-em44.wasm",
+    "?? dist/em-wasm-tools/manifest.json",
+    "?? dist/em-wasm-tools/runtime.json"
+  ],
+  "oldDefaultGitStatusCleanBeforeBuild": true,
+  "fixedDefaultGitStatusCleanBeforeAndAfterBothBuilds": true,
+  "fixedDefaultRepeatManifestByteIdentical": true,
+  "originalAndFixedCleanPayloadFilesChecked": 18,
+  "originalAndFixedCleanPayloadsByteIdentical": true,
+  "allSixGeneratedInputRecordsIdenticalAcrossBuilds": true,
+  "fixedDirtyControl": {
+    "trackedInputChange": " M rt/em-wasm/compiler-host.mjs",
+    "change": "appended a JavaScript comment",
+    "changedPayloads": [
+      "cowgol-em.mjs"
+    ],
+    "detectedDirtySource": true,
+    "cleanWorktreeRestored": true
+  }
+}

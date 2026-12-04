@@ -196,6 +196,17 @@ def static_checks(bindir, work, report, model="em44"):
     return failures
 
 
+def prepare_dos86(ack_source, ack, dosbox, directory, dependency_receipt=None):
+    """Load the selected ACK harness and build its guest-status launcher once."""
+    spec = importlib.util.spec_from_file_location(
+        "ack_dos_execution", ack_source.resolve() / "scripts/dos_execution.py")
+    dos = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(dos)
+    runner = dos.prepare_dos86_runner(ack.resolve(), dosbox.resolve(), "dosbox-x", directory, 60,
+                                      dependency_receipt=dependency_receipt)
+    return dos, runner
+
+
 def live_checks(args, work, report):
     failures = []
     interpreter = build_em.interpreter_for(args.ack)
@@ -211,14 +222,7 @@ def live_checks(args, work, report):
     if args.dosbox:
         if args.model != "em22" or not args.ack_source:
             raise SystemExit("--dosbox applies to the em22 model and needs --ack-source")
-        # ACK's shared DOS harness: the INT 21h launcher records the actual DOS
-        # termination word; stdout and stderr go to separate checked files.
-        spec = importlib.util.spec_from_file_location(
-            "ack_dos_execution", args.ack_source.resolve() / "scripts/dos_execution.py")
-        dos = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(dos)
-        dos_runner = dos.prepare_dos86_runner(args.ack.resolve(), args.dosbox.resolve(), "dosbox-x",
-                                              work / "dos-runner", 60)
+        dos, dos_runner = prepare_dos86(args.ack_source, args.ack, args.dosbox, work / "dos-runner")
         targets.append(("msdos86", [args.dosbox.resolve()]))
     programs = [(name, ROOT / "tests") for name in suite()]
     programs += [(path.name[:-len(".test.cow")], HERE) for path in sorted(HERE.glob("*.test.cow"))]
