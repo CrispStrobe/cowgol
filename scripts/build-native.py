@@ -23,7 +23,9 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 # Read the shared helper by filename; isolated checkouts must not reuse a
 # helper imported from another checkout or a stale timestamp-based .pyc.
-command_file_inputs = runpy.run_path(str(ROOT / "scripts/provider_identity.py"))["command_file_inputs"]
+identity_helpers = runpy.run_path(str(ROOT / "scripts/provider_identity.py"))
+command_file_inputs = identity_helpers["command_file_inputs"]
+write_changed = identity_helpers["write_changed"]
 REFERENCE_TOOLS = {"amigacpmemu", "apout", "ataritosemu", "cpmemu", "emu2",
                    "fuzix6303emu", "lx68kemu", "obpemu", "tubeemu", "zmac",
                    "djlink", "objdump", "bindiff"}
@@ -99,19 +101,6 @@ def graph_sources():
                 if name == "build.py" or (dirname == "build" and name.endswith(".py")):
                     paths.add(Path(directory) / name)
     return sorted(path for path in paths if path.is_file())
-
-
-def write_changed(path, data):
-    if path.is_file() and path.read_bytes() == data:
-        return
-    with tempfile.NamedTemporaryFile(prefix=".cowgol-", dir=path.parent, delete=False) as stream:
-        temporary = Path(stream.name)
-        try:
-            stream.write(data)
-            stream.close()
-            temporary.replace(path)
-        finally:
-            temporary.unlink(missing_ok=True)
 
 
 def arguments(argv=None):

@@ -70,6 +70,17 @@ cpm-package-inputs: +cpm-package-inputs
 $(filter target/%,$(selected-goals)): target/%: +target-%
 $(filter check/%,$(selected-goals)): check/%: +check-%
 
+# Make retains its generated Ninja graph across invocations. A replacement
+# assembler or linker at the same path must rebuild the BBC assembly edges.
+ifeq ($(COWGOL_BBC_PROVIDER),ca65)
+ifneq ($(filter bbc-disk target/bbct% check/bbct%,$(MAKECMDGOALS)),)
+COWGOL_BBC_TOOLCHAIN_FILE := $(OBJ)/bbc-ca65-tools.json
+.PHONY: check-bbc-ca65-tools
+$(COWGOL_BBC_TOOLCHAIN_FILE): check-bbc-ca65-tools
+	$(hide) $(PYTHON) scripts/record-bbc-tools.py "$@"
+endif
+endif
+
 TARGETS = +all
 include build/ab.mk
 

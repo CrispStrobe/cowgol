@@ -1,4 +1,5 @@
 from build.ab import (
+    G,
     Rule,
     Target,
     Targets,
@@ -111,12 +112,16 @@ def buildbbcca65(self, name, target, srcs: Targets = None):
     tools = [os.path.abspath(shutil.which(os.environ.get(name, fallback)))
              for name, fallback in (("CA65", "ca65"), ("LD65", "ld65"))]
     environment = shlex.join(["env", "CA65=" + tools[0], "LD65=" + tools[1]])
+    provider_inputs = host_toolchain_inputs()
+    make_receipt = getattr(G, "COWGOL_BBC_TOOLCHAIN_FILE", "")
+    if make_receipt:
+        provider_inputs.append(make_receipt)
     simplerule(
         replaces=self,
         ins=[*srcs, "scripts/bbc6502_ca65.py", "scripts/eater6502_ca65.py"],
         outs=["=" + self.localname + ".bin"],
         commands=[environment + " $(PYTHON) $[ins[1]] --target " + target + " $[ins[0]] -o $[outs[0]]"],
-        deps=host_toolchain_inputs(),
+        deps=provider_inputs,
         label="ASM-CA65-BBC",
     )
 
