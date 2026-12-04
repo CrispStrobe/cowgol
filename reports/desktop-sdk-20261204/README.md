@@ -36,3 +36,16 @@ must bind new artifacts to the combined source. Merge requires all 22 applicable
 jobs, original desktop artifact/receipt inspection, clear reviews and a prospective
 tree identical to the tested one. Versioned release and Windows support remain
 separate work.
+
+## Current native result and release-set replay
+
+[Linux AArch64](linux-aarch64/README.md) passed on the combined checkout.
+The original artifact, complete job log, extracted SDK, receipt, and replayable
+audit accompany it. The four stage binaries are static AArch64 ELF images;
+all 1,022 source entries, 51 consumer executions and ten controls were checked.
+This is one host's current result.
+
+The separate [release-set replay](release-assembly-replay/README.md) verified
+four historical SDKs without changing their bytes. See [PR #76](https://github.com/CrispStrobe/cowgol/pull/76)
+for the new assembler and its current CI. Neither the historical four-host
+replay nor one current native job is a qualified new four-host release.

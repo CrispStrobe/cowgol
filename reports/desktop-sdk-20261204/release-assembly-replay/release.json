@@ -1,0 +1,71 @@
+{
+  "assets": [
+    {
+      "artifactSha256": "8795f1bc5fcb70de440feee6172cc7f1f071b9113cb2549d6167b7c1102f806c",
+      "bootstrapFixedPointsSha256": "4f2f3f3b9e95f8addf56930c40406732a95a172cfd7291640a89fcf3ce20156e",
+      "controls": 10,
+      "filename": "cowgol-sdk-0.0.0-linux-aarch64.zip",
+      "host": "linux-aarch64",
+      "provider": "clang-lld-static-musl",
+      "sdkExecutions": 51,
+      "sdkReceiptSha256": "3dac42ec322d68ace7346f0451a6294c4fc71006f71286ce3f9c6e618c4d5c8c",
+      "sha256": "ae4f9032afd2c56b54dce293708334c36170ca6b1f41dbb2a549dbd107f323a4",
+      "size": 758508,
+      "sourceInventorySha256": "9b4f92730ca012c9560982b03bc37c77ffc3ca976f55443424bf1299a77a88b0"
+    },
+    {
+      "artifactSha256": "20e9fc9b1ef3258a0ee9b51cb51c29c091619035beead6eeb643aea32ef0a359",
+      "bootstrapFixedPointsSha256": "4f2f3f3b9e95f8addf56930c40406732a95a172cfd7291640a89fcf3ce20156e",
+      "controls": 10,
+      "filename": "cowgol-sdk-0.0.0-linux-x86_64.zip",
+      "host": "linux-x86_64",
+      "provider": "clang-lld-static-musl",
+      "sdkExecutions": 51,
+      "sdkReceiptSha256": "10dd5d4486879dba77fa4fc130786522bfc125aa767edc1d72219b76116c0c33",
+      "sha256": "c20b587fb97a50072e60e00d5d963729abc5a100f417932cfe4e22d9b0484e05",
+      "size": 737148,
+      "sourceInventorySha256": "9b4f92730ca012c9560982b03bc37c77ffc3ca976f55443424bf1299a77a88b0"
+    },
+    {
+      "appleSourceExecutions": 46,
+      "appleSourceReceiptSha256": "e1fce9823d31636ad170a7d7a1fca77fe91368deb671f5464f6a08bdb9a4d3ab",
+      "artifactSha256": "1ef3a3983820a8cd602a0fa73b4a9b861ff8dd9d23c1b2ce2e50f93a002a24bf",
+      "bootstrapFixedPointsSha256": "4f2f3f3b9e95f8addf56930c40406732a95a172cfd7291640a89fcf3ce20156e",
+      "controls": 10,
+      "filename": "cowgol-sdk-0.0.0-macos-arm64.zip",
+      "host": "macos-arm64",
+      "provider": "apple-clang",
+      "sdkExecutions": 51,
+      "sdkReceiptSha256": "ec73c85d4b05ef8e2ab8c13cf26e713ecf715e4308421aba7da55502a1049642",
+      "sha256": "df5e77faf9546e90a9a797fa97ac9daec5aae56d5235a1ba80cc680ac5daeff0",
+      "size": 340958,
+      "sourceInventorySha256": "9b4f92730ca012c9560982b03bc37c77ffc3ca976f55443424bf1299a77a88b0"
+    },
+    {
+      "appleSourceExecutions": 46,
+      "appleSourceReceiptSha256": "58f8f81a00457be4ab3e2b87824d3cbeaa56ae33bdab93077795d412abece6d6",
+      "artifactSha256": "06be5cce94ca0b1faf960d9949f56752df8b9eb3a7f19f68c5f45aa533f7c4b2",
+      "bootstrapFixedPointsSha256": "4f2f3f3b9e95f8addf56930c40406732a95a172cfd7291640a89fcf3ce20156e",
+      "controls": 10,
+      "filename": "cowgol-sdk-0.0.0-macos-x86_64.zip",
+      "host": "macos-x86_64",
+      "provider": "apple-clang",
+      "sdkExecutions": 51,
+      "sdkReceiptSha256": "8d5f4da1283c2643f00040dbb3d4418d71e6db30f4fc5616f3a6f617ed555262",
+      "sha256": "49b612bdcebe306bd14af27e22b66f0cdd83fe683553ecd006a257c9305ae60f",
+      "size": 321698,
+      "sourceInventorySha256": "9b4f92730ca012c9560982b03bc37c77ffc3ca976f55443424bf1299a77a88b0"
+    }
+  ],
+  "defaultPayloadPolicySatisfied": false,
+  "product": "cowgol-desktop-cgen-sdk",
+  "schemaVersion": 1,
+  "scope": "Offline assembly of SDK bytes verified against their desktop qualification receipts. The version names this set; no tag or remote release was created.",
+  "source": {
+    "commit": "a97a731963c29822adfaa33318379e9234b9e6aa",
+    "dirty": false,
+    "tree": "bb512d66368bed3f42ea075525b5ae8d64a8867e"
+  },
+  "trust": "Outer artifact checksums and checkout identity must come from a trusted source. Receipts report their original executions; assembly does not rerun them or authenticate a publisher.",
+  "version": "0.0.0"
+}

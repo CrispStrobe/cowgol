@@ -1,0 +1,11 @@
+# Four-host release-set replay
+
+The release assembler at [0ad3149a](https://github.com/CrispStrobe/cowgol/commit/0ad3149a53a3e9eda2ff58c85adc01ee4686ee3e)
+was replayed from its clean checkout after all nine focused CLI methods passed.
+Input: the four immutable [historical Actions artifacts](../../desktop-sdk-20261203/FOUR-HOSTS-b6f09511.md)
+from producer a97a7319, tree bb512d66. The [exact release manifest](release.json)
+and [checksum file](SHA256SUMS) are the actual local output. All five checksums
+passed, and the four ZIPs matched the four independently retained SDK hashes.
+No new host execution is claimed; 0.0.0 is the qualification version, not a tag.
+[PR #76](https://github.com/CrispStrobe/cowgol/pull/76) carries the assembler,
+tests and CI replay as a separate change on top of #74.
