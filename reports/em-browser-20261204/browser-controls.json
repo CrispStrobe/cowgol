@@ -1,0 +1,27 @@
+[
+  {
+    "change": "worker replaced by page",
+    "diagnostic": "worker/em44: wrong execution context, model, refusal or EM digest"
+  },
+  {
+    "change": "one optimization omitted",
+    "diagnostic": "worker/em44: expected one -O0 and one -O1 execution"
+  },
+  {
+    "change": "stdout digest changed",
+    "diagnostic": "worker/em44: unexpected image, exit or stdout at -O0"
+  },
+  {
+    "change": "wrong model",
+    "diagnostic": "worker/em44: wrong execution context, model, refusal or EM digest"
+  },
+  {
+    "change": "one byte changed in packaged linker",
+    "diagnostic": "cowgol: package member differs from manifest: cowlink-em22.wasm"
+  },
+  {
+    "change": "wrong clean Cowgol producer requested",
+    "exitCode": 2,
+    "diagnostic": "check_browser.py: error: cowgol: expected a clean package built from 0000000000000000000000000000000000000000"
+  }
+]

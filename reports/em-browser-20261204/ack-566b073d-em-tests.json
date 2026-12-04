@@ -1,0 +1,52 @@
+{
+  "cowgol": {
+    "commit": "a5d3f6013aa7fe2cfa1761563de622dad2ce7fa1",
+    "tree": "ac87093c4f7983e9571c178e942fb61d6d6e1fa1",
+    "clean": true
+  },
+  "ack": {
+    "commit": "566b073d5025aff825ed30fa6d0ed08dcf3e4bff",
+    "tree": "6fe3dd3b7d500f90053dc5b2289d1c25ff35f103",
+    "clean": true
+  },
+  "ackPlatforms": [
+    "em22",
+    "em44",
+    "linux386"
+  ],
+  "ackBuildGoals": [
+    "+compiler",
+    "+em-interpreter"
+  ],
+  "ackDriverSha256": "90779179663fb040ebe79413f1d9349d7a5adc694c0c8c443a8032ee37525152",
+  "ackInterpreterSha256": "4f61b5ed49d1d93931b01dac15146275682f578a3bae1da1bc61fd3d5b09d766",
+  "cowgolNativeStageDigests": {
+    "cowbe-for-em-with-ncgen": "05a30b11c138db0724ba2392bbd584950d6bbc59864a63cf702140ef2dc3537d",
+    "cowbe-for-em22-with-ncgen": "09505fc8efea1b5462546b5c438285f61e39e9bd6c72bdabd380b75448b18420",
+    "cowfe-for-em-with-ncgen": "114041f9d0f78f09328b45cbd08ca577f6468288d5d8e4345be07c0d6be4a3fb",
+    "cowfe-for-em22-with-ncgen": "b5eae7b3374005df8feeb5dc5300aa62749aec7d0791adc4958995d75012e047",
+    "cowlink-for-em-with-ncgen": "3b398bb4ca478069dfc6cb6630ac150b40d36968cf6b4fcab1fc608fd6e56b43",
+    "cowlink-for-em22-with-ncgen": "4aee83ee344ce9c80cd3c614d2213274f3463524daabe6d6d624329ce96fa24b",
+    "cowwrap-with-ncgen": "fe43d799cf0ab5f5f77a708aa8bdb68ae74e3acbb4f56eaf2bd4f698dca92ca2"
+  },
+  "i386Runner": {
+    "version": "qemu-i386 version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+    "sha256": "3378bb95493e33dc6cb215a8d89c4aeb58d12201b817413a4c0449ffa5abb443"
+  },
+  "unittest": {
+    "arguments": [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests/em",
+      "-p",
+      "test_*.py",
+      "-v"
+    ],
+    "passed": 77,
+    "skipped": 0,
+    "exitCode": 0,
+    "logSha256": "e2cf1e3a00d11ccf588a7d7704b593fb515a3a61cba250e9370ba233e24e7b73"
+  }
+}

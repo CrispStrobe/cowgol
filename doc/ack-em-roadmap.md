@@ -237,6 +237,10 @@ IDs EM05, SC04/SC05/SC07/SC08.**
       offline bundle in Node and declared browser engines; a hidden native
       compiler/service does not satisfy this route. Keep C02 final application
       Wasm and X02 DOS production as separately tested deliverables.
+      The [4 December EM05 record](../reports/em-browser-20261204/README.md)
+      includes the portable EM44/EM22 package, full-interpreter executions in
+      three real browser engines, and the separate Node corpus. Versioned
+      delivery and downstream integration are tracked below.
 - [ ] Publish immutable versioned compiler/tool SDKs, native/Wasm full-EM
       runner packages and sample application outputs with explicit product
       identities. Include runtime archives/headers, required stage files,

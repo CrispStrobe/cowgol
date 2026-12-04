@@ -1,0 +1,17 @@
+✔ models and their ACK destinations (9.57661ms)
+✔ em44 runs its own three stages in order with the native include order (1.69494ms)
+✔ em22 runs its own three stages in order with the native include order (1.348559ms)
+✔ the default model is em44 and default filename program.cow (0.309887ms)
+✔ rejects unknown models, traversal and malformed options (1.246045ms)
+✔ rejects foreign or incomplete runtime bundles (0.501865ms)
+✔ a failing stage reports its name, status and diagnostics (0.552121ms)
+✔ output for another model is refused (0.419241ms)
+✔ loadWasm supplies each stage binary by name (0.575055ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 124.912686

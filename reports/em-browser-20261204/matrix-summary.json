@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "a5d3f6013aa7fe2cfa1761563de622dad2ce7fa1",
+  "cowgolManifestSha256": "bdc1d02cfa69f9901341ae5662cee452e071554d9dc747f689e8bed852aaebcb",
+  "ackArchiveSha256": "d771df54b729323ff66ff60f0c8a6478c58b7c3dfe46df85f41c8a82e53b6306",
+  "models": {
+    "em22": {
+      "programs": 49,
+      "counts": {
+        "executed": 292,
+        "builtOnly": 98,
+        "nativeEmEqual": 49
+      },
+      "perTargetMode": {
+        "em22": 49,
+        "em22-O": 49,
+        "cpm": 49,
+        "cpm-O": 49,
+        "pc86": 48,
+        "pc86-O": 48,
+        "msdos86": 49,
+        "msdos86-O": 49,
+        "native-em": 49
+      },
+      "skipped": [
+        {
+          "name": "files",
+          "target": "pc86",
+          "reason": "destination exclusion"
+        },
+        {
+          "name": "interop22",
+          "model": "em22",
+          "reason": "linked with a C module"
+        }
+      ],
+      "failures": [],
+      "reportSha256": "50094a292c8d101164614604638897df575d5f615c6728843003701118458b65",
+      "logSha256": "ddca3cfd26b73a67e8495bb09d5f0a32128a5f084f1c1c79187da303ef8e294e",
+      "allFixtureAndImageHashesAndOutcomesEqualToOriginalProducerReplay": true
+    },
+    "em44": {
+      "programs": 49,
+      "counts": {
+        "executed": 196,
+        "nativeEmEqual": 49
+      },
+      "perTargetMode": {
+        "em44": 49,
+        "em44-O": 49,
+        "linux386": 49,
+        "linux386-O": 49,
+        "native-em": 49
+      },
+      "skipped": [
+        {
+          "name": "interop",
+          "model": "em44",
+          "reason": "linked with a C module"
+        }
+      ],
+      "failures": [],
+      "reportSha256": "769071c829d1f2e60020895fbfc0e2ae61768bc7f3308b91b8a0ba74d6b787e0",
+      "logSha256": "93179b41b53f8635f70d137c02f127ee28227ec72d58318b143326cb9c42ac54",
+      "allFixtureAndImageHashesAndOutcomesEqualToOriginalProducerReplay": true
+    }
+  }
+}

@@ -9,14 +9,31 @@ encoding, linking and running the EM belong to ACK's own WebAssembly
 package, through its external-EM ingress (ACK `doc/EXTERNAL-EM.md`).
 
 ```js
-import { compileCowgolEm } from './cowgol-em.mjs';
-const { em } = await compileCowgolEm(source, { model: 'em22' });
+import { compileCowgolEm } from './cowgol/cowgol-em.mjs';
+import { createCompiler } from './ack/ack.mjs';
+import { createEmRunner } from './ack/em.mjs';
 
-// ACK's WASM package (ack.mjs, em.mjs):
-const compiler = createCompiler({ baseURL: ackPackage });
-const { artifact } = await compiler.compile({
-  language: 'em', model: 'em22', runtime: 'c', target: 'cpm', files: { 'program.e': em } });
+const source = 'include "cowgol.coh"; print("Hello, world!\\n");';
+const { em } = await compileCowgolEm(source, { model: 'em22' });
+const compiler = createCompiler();
+const runner = createEmRunner();
+try {
+  const { artifact } = await compiler.compile({
+    language: 'em', model: 'em22', runtime: 'c', target: 'em22',
+    files: { 'program.e': em },
+  });
+  const { exitCode, stdout } = await runner.run({ artifact });
+  console.log(exitCode, new TextDecoder().decode(stdout));
+} finally {
+  compiler.dispose();
+  runner.dispose();
+}
 ```
+
+Serve the extracted Cowgol and ACK packages under sibling `cowgol/` and
+`ack/` directories on localhost or HTTPS. Serve `.mjs` as JavaScript and
+`.wasm` as `application/wasm`. The default loaders resolve every compiler
+stage, runtime and interpreter relative to its own package URL.
 
 ## Building
 
@@ -63,16 +80,16 @@ raises `CowgolCompileError` with the stage, status and diagnostics.
 
 ## Qualification
 
-`tests/em/check_wasm.py` runs every live program of `tests/em/check.py`
-through the browser path in Node (`tests/em/wasm-chain.mjs`): the packaged
-stages compile it, ACK's WebAssembly compiler builds each destination at
-`-O0` and `-O1`, and ACK's WebAssembly EM interpreter and CP/M runner
-execute the `em44`, `em22` and `cpm` images against the expected output.
-The other images are checked by `scripts/em_image.py` and, given a runner,
-executed: `pc86` on ACK's emulator, `linux386` under `qemu-i386`. MS-DOS
-images are built and checked only; `tests/em/check.py --dosbox` runs the
-same EM natively. With `--native-bindir`, every program's EM must equal
-the native stages' output byte for byte.
+The Node corpus and the real-browser fixture use the same public package APIs.
+`tests/em/check_wasm.py` compiles each eligible program for EM44 and EM22,
+requests both ACK optimization levels for every eligible destination, and
+checks the returned program, model, destination, mode and file hashes against
+its plan. With `--native-bindir` it compares readable EM with the native
+compiler byte for byte. The ACK Wasm interpreter runs EM44 and EM22, its
+CP/M runner executes COM images, and external runners execute pc86 and
+Linux i386 when selected. The suite validates the MS-DOS image format.
+Mixed Cowgol/C fixtures require a separate link path. The pc86 BIOS target
+also omits the filesystem fixture.
 
 ```sh
 python3 tests/em/check_wasm.py --cowgol-package dist/em-wasm-tools \
@@ -81,11 +98,25 @@ python3 tests/em/check_wasm.py --cowgol-package dist/em-wasm-tools \
 node --test tests/em/test_wasm_host.mjs
 ```
 
-`ACK_WASM` is an extracted `ack-wasm.zip` from an ACK
-`brickwright-wasm-<revision>` release. The `ack-em` workflow pins the
-revision and the archive's SHA-256 in `ACK_WASM_REVISION` and
-`ACK_WASM_SHA256`.
+`tests/em/check_browser.py` serves the two packages from loopback with a
+same-origin fetch policy. In a fresh page context and a fresh module-worker
+context it requests a missing include, checks the frontend diagnostic, then
+compiles the signed-arithmetic fixture and runs it on the full EM interpreter.
+It checks the execution realm, model, both optimization requests, expected
+console bytes and exit status. The page and worker must agree on the readable
+EM and executable-image digests. CI runs this check on Chromium, Firefox and
+WebKit using the artifact from the producer job and checks both source revisions.
 
-Limits: the mixed-language programs (`interop`, `interop22`) link a C
-module and are not run on this path. No EM24 and no 64-bit integers.
-The package compiles to EM only; it does not include ACK.
+```sh
+python3 -m pip install playwright==1.62.0
+python3 -m playwright install chromium
+python3 tests/em/check_browser.py --browser chromium --cowgol-package dist/em-wasm-tools \
+    --ack-package ACK_WASM --output em-browser-chromium.json
+```
+
+`ACK_WASM` is the extracted `ack-wasm.zip` from the release selected by
+`ACK_WASM_REVISION` and `ACK_WASM_SHA256` in the ACK EM workflow. The
+[qualification record](../reports/em-browser-20261204/README.md) includes the
+exact Cowgol package, ACK release, three browser receipts and per-model corpus
+results. The versioned product release and downstream Brickwright adoption
+remain open.

@@ -145,13 +145,14 @@ checksums/notices and failure/recovery controls. Record compiler SDKs, full-EM
 runner packages, application binaries and browser payloads as separate
 products. CI artifact retention alone is not durable release delivery.
 
-ACK's public EM44 Wasm ingress/runner in
-[#133](https://github.com/CrispStrobe/ack/pull/133)/
-[#135](https://github.com/CrispStrobe/ack/pull/135) already has Node evidence.
-Consume and qualify that supplier contract instead of recreating it; Cowgol's
-portable EM compiler and actual browser chain remain unfinished. Deterministic
-EM instruction budgets and resumable stepper hooks are planned separately
-from existing wall-clock deadlines and worker termination.
+The 4 December EM05 continuation builds on the portable EM44/EM22 stages in
+[PR #78](https://github.com/CrispStrobe/cowgol/pull/78). The
+[browser qualification record](reports/em-browser-20261204/README.md) binds
+the extracted Cowgol package and pinned ACK release to actual Chromium,
+Firefox and WebKit runs, in pages and dedicated module workers at both
+requested optimization levels. The Node corpus separately compares native EM
+and executes the broader destination matrix. Mixed Cowgol/C browser linking,
+versioned publication, source stepping and downstream adoption remain open.
 
 SC05 must inventory the newly selected ACK stages, startup/libraries, build
 tools and runners. The normal route retains qualified permissive providers;
