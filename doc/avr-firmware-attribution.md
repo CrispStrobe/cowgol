@@ -24,3 +24,17 @@ The compiler, assembler and linker are external build tools. The firmware
 input inventory concerns objects, archive members and included runtime
 material that contribute to the distributed image. The catalog's other
 board frameworks have their own dependency records.
+
+## Retained upstream terms
+
+| Local file | Source | Git blob |
+| --- | --- | --- |
+| [COPYING.avr-libc](../rt/cgen-avr/COPYING.avr-libc) | [avr-libc 2.0.0 licence](https://github.com/avrdudes/avr-libc/blob/avr-libc-2_0_0-release/LICENSE) | `2519dc29ad91a463e10ba0255a8c365c6c5c0463` |
+| [COPYING.gcc-runtime](../rt/cgen-avr/COPYING.gcc-runtime) | [GCC 7.3.0 GPLv3](https://github.com/gcc-mirror/gcc/blob/releases/gcc-7.3.0/COPYING3) | `94a9ed024d3859793618152ea559a168bbcbb5e2` |
+| [COPYING.gcc-exception](../rt/cgen-avr/COPYING.gcc-exception) | [GCC 7.3.0 runtime exception](https://github.com/gcc-mirror/gcc/blob/releases/gcc-7.3.0/COPYING.RUNTIME) | `e1b3c69c179dfaff5744ea4bf853e6b0d90c9ef9` |
+
+Ubuntu Noble packages Atmel's 3.7.0 toolchain revision. Its [avr-libc source
+package](https://packages.ubuntu.com/source/noble/avr-libc) and [gcc-avr
+source package](https://packages.ubuntu.com/source/noble/gcc-avr) include
+distribution patches and copyright records. The upstream terms supplement
+the notices from the distribution that supplied the actual runtime objects.
