@@ -159,10 +159,12 @@
       ],
       "evidence": [
         "third_party/rc2014emu/UPSTREAM.md",
+        "third_party/rc2014emu/COPYING",
         "third_party/rc2014emu/6800.c",
+        "third_party/rc2014emu/6800.h",
         "native_targets.py"
       ],
-      "notes": "Fuzix production assembler is owned. Existing COPYING is a captured GitHub HTML page and UPSTREAM.md names absent COPYING.md; reference-notice repair remains open."
+      "notes": "The Fuzix assembler is owned. The reference core retains the original GPL3 declaration, matched upstream sources and verbatim supplier GPLv3 text. A later-version grant is unconfirmed."
     },
     "lib6502": {
       "name": "lib6502 BBC Tube CPU",
@@ -2208,7 +2210,11 @@
     },
     {
       "path": "third_party/rc2014emu/UPSTREAM.md",
-      "sha256": "738afc3291eba4b068d15bc508f324214df0c41fa861fb60bf1c93d45ab0a50a"
+      "sha256": "023c0451dad71a359a8693d57dfa8a910c3c0c7377e0eab71643d10413f7a4e8"
+    },
+    {
+      "path": "third_party/rc2014emu/COPYING",
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
     },
     {
       "path": "third_party/zmac/NOTICE.zmac",

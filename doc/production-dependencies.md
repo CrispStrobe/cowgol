@@ -176,10 +176,11 @@ these Arduino SDK cores.
 | General Musashi 68040/FPU/PMMU | [Legacy SoftFloat terms](../third_party/musashi/softfloat/README.txt) and [PMMU attribution](../third_party/musashi/m68kmmu.h) | Separate optional reference; excluded from the maintained 68000 source profile |
 | SjASMPlus and uz80as | [Pinned source assessment](assembler-oracles-20261201.md) | Qualified external native oracles; neither is a production-provider replacement |
 
-The RC2014 reference notice needs a separate repair: `COPYING` contains a
-captured GitHub HTML page, while `UPSTREAM.md` points to missing `COPYING.md`.
-The GPL3 declaration is retained; the malformed copy must not be used to
-claim missing licence obligations or permission to relicense the core.
+The [RC2014 provenance record](../third_party/rc2014emu/UPSTREAM.md) links
+the matched 6800 sources, the original Cowgol GPL3 declaration and Cowgol's
+later corrections. The reference carries EmulatorKit's [verbatim GPLv3
+text](../third_party/rc2014emu/COPYING). The inventory checks both notice
+files by digest.
 
 Historical qualification archives under `reports/` retain their original
 sources, binaries, notices and producing revisions. They are evidence/reference
