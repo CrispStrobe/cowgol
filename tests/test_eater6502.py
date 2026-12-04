@@ -4,6 +4,7 @@ Requires the upstream build dependencies, 64tass, Node, and BW_BOARD_ROOT
 pointing at the bw-board revision pinned by .github/workflows/brickwright.yml.
 """
 import json
+import re
 import os
 from pathlib import Path
 import shutil
@@ -16,6 +17,9 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 DRIVER = ROOT / "scripts/compile-eater6502.py"
 AVAILABLE = os.environ.get("BW_BOARD_ROOT") and shutil.which("64tass") and shutil.which("node")
+COMPARE_CA65 = os.environ.get("COWGOL_EATER_COMPARE_CA65") == "1"
+if COMPARE_CA65 and not all(shutil.which(tool) for tool in ("64tass", "ca65", "ld65")):
+    raise RuntimeError("Eater differential qualification requires 64tass, ca65 and ld65")
 if os.environ.get("COWGOL_REQUIRE_PLATFORM_TESTS") == "1" and not AVAILABLE:
     raise RuntimeError("Eater qualification requires 64tass, Node and BW_BOARD_ROOT")
 
@@ -33,16 +37,36 @@ class Eater6502Tests(unittest.TestCase):
         self.addCleanup(self.directory.cleanup)
         self.work = Path(self.directory.name)
 
+    @staticmethod
+    def labels(path):
+        symbols = {}
+        for line in path.read_text().splitlines():
+            match = re.fullmatch(r"([^=\s]+)\s*=\s*(\$[0-9a-fA-F]+|[0-9]+)\s*", line)
+            if not match or match[1] in symbols:
+                raise ValueError(f"Invalid or duplicate Eater label: {line}")
+            symbols[match[1]] = int(match[2].replace("$", "0x"), 0)
+        return symbols
+
     def compile(self, code, success=True):
         source, output, labels = [self.work / f"main.{ext}" for ext in ("cow", "bin", "labels")]
         source.write_text(code)
-        result = subprocess.run([sys.executable, str(DRIVER), str(source), "--no-build",
-                                 "--labels", str(labels), "-I", str(ROOT), "-o", str(output)],
-                                capture_output=True, text=True, timeout=30)
-        if success:
-            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        def build(image, names, *options):
+            result = subprocess.run([sys.executable, str(DRIVER), str(source), "--no-build",
+                                     "--labels", str(names), "-I", str(ROOT), "-o", str(image), *options],
+                                    capture_output=True, text=True, timeout=30)
+            self.assertEqual(result.returncode == 0, success, result.stdout + result.stderr)
+            return result
+
+        if COMPARE_CA65:
+            oracle, oracle_labels = self.work / "64tass.bin", self.work / "64tass.labels"
+            build(oracle, oracle_labels)
+            result = build(output, labels, "--assembler-provider", "ca65")
+            if success:
+                self.assertEqual(len(output.read_bytes()), 32768)
+                self.assertEqual(output.read_bytes(), oracle.read_bytes())
+                self.assertEqual(self.labels(labels), self.labels(oracle_labels))
         else:
-            self.assertNotEqual(result.returncode, 0)
+            result = build(output, labels)
         return output, labels, result
 
     def execute(self, output, **options):
@@ -169,6 +193,39 @@ bw_print_number((32767 % [Pick(1)]) as int32);
                 result = self.execute(output)
                 self.assertEqual(result["runs"][0]["status"], 1)
                 self.assertIn("EATER6502", result["runs"][0]["text"])
+
+    @unittest.skipUnless(COMPARE_CA65, "requires the alternate Eater assembler")
+    def test_branch_distances_and_cascading_promotion(self):
+        # The second branch grows by three bytes, moving the first from +127
+        # to +130. Keep an exact-boundary short BRA and a +128 long BRA too.
+        lines = ["first_branch: bne edge", "bne distant", ".fill 125, $ea", "edge:",
+                 ".fill 3, $ea", "distant:", "bra short_target", ".fill 127, $ea",
+                 "short_target:", "bra long_target", ".fill 128, $ea", "long_target:"]
+        code = 'include "cowgol.coh";\n' + '\n'.join(f'@asm "{line}";' for line in lines)
+        output, labels, _ = self.compile(code)
+        symbols = self.labels(labels)
+        image = output.read_bytes()
+        tail = symbols["short_target"] - 0x8000
+        first = symbols["first_branch"] - 0x8000
+        self.assertEqual(image[first:first+3], bytes((0xf0, 3, 0x4c)))
+        self.assertEqual(image[tail-129:tail-127], bytes((0x80, 127)))
+        self.assertEqual(image[tail:tail+3], bytes((0x4c,)) + symbols["long_target"].to_bytes(2, "little"))
+        self.assertEqual(self.execute(output)["runs"][0]["status"], 0)
+
+    @unittest.skipUnless(COMPARE_CA65, "requires the alternate Eater assembler")
+    def test_failed_alternate_link_preserves_rom_and_labels(self):
+        source = self.work / "main.cow"
+        source.write_text('include "cowgol.coh"; print_nl();')
+        output, labels = self.work / "main.bin", self.work / "main.labels"
+        output.write_bytes(b"previous ROM")
+        labels.write_text("previous labels")
+        result = subprocess.run([sys.executable, str(DRIVER), str(source), "--no-build",
+                                 "--assembler-provider", "ca65", "--ld65", str(self.work / "missing-ld65"),
+                                 "--labels", str(labels), "-o", str(output)], capture_output=True, text=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("missing-ld65", result.stderr)
+        self.assertEqual(output.read_bytes(), b"previous ROM")
+        self.assertEqual(labels.read_text(), "previous labels")
 
     def test_workspace_and_initialised_data_overflow_are_refused(self):
         cases = (

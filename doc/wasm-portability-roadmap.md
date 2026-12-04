@@ -861,6 +861,29 @@ Dependencies: D03; no dependency on C01's C backend.
 Entry points: ../scripts/compile-eater6502.py, ../rt/eater6502/,
 ../tests/test_eater6502.py and ../tests/eater6502-run.mjs.
 
+**4 December 2026 — Eater native assembler pilot.** Qualify an optional ca65
+and ld65 provider against the existing 64tass path before selecting a final
+assembler for the browser. Start with actual Eater-generated assembly and
+the same ROM linker, target runtime and board. Compare the complete 32 KiB
+image and public labels, exercise zero-page addressing, conditional and
+unconditional long branches, writable initialized data with separate ROM
+load/RAM execution addresses, NMI/reset/IRQ vectors, memory limits and
+failed-output preservation. Boot the candidate images on the pinned W65C02
+machine. Record the actual assembler versions and distribution notices.
+Keep 64tass as the default and oracle during this native pilot. The BBC Tube
+and browser-worker deliverables have distinct test and packaging gates.
+
+The native pilot is available through `--assembler-provider ca65`. Twenty
+positive fixtures matched every ROM byte and public label. The pinned board
+executed 22 resets, including three expected GPIO failures, without a ROM
+write. Both providers rejected eight invalid programs, and a missing ld65
+left both previous outputs intact. A fresh compiler and example build with
+64tass absent produced the same embedded-console ROM and 107 label addresses.
+The checked [qualification record](../reports/eater-ca65-20261204/qualification.json)
+records tool digests, fixture digests, machine outputs and the fresh build.
+B01 still needs a browser ca65/ld65 package, Worker/API tests and an audit of
+the Wasm link closure before selecting the shipping browser provider.
+
 DoD:
 
 - Package the 6502 frontend, ROM backend/linker and final assembler in the

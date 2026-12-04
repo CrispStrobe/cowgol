@@ -62,10 +62,16 @@ jobs:
       - name: Install the native 65C02 cross-compiler dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential ninja-build lua5.4 bison flex gpp moreutils libfl-dev libreadline-dev 64tass
+          sudo apt-get install -y build-essential ninja-build lua5.4 bison flex gpp moreutils libfl-dev libreadline-dev 64tass cc65
       - name: Compile and execute actual Eater ROMs
         env:
           COWGOL_REQUIRE_PLATFORM_TESTS: '1'
+          BW_BOARD_ROOT: ${{ github.workspace }}/test-deps/bw-board
+        run: python3 -m unittest discover -s tests -p test_eater6502.py -v
+      - name: Compare ca65 and ld65 ROMs and labels with 64tass and boot the alternative
+        env:
+          COWGOL_REQUIRE_PLATFORM_TESTS: '1'
+          COWGOL_EATER_COMPARE_CA65: '1'
           BW_BOARD_ROOT: ${{ github.workspace }}/test-deps/bw-board
         run: python3 -m unittest discover -s tests -p test_eater6502.py -v
   avr-profiles:

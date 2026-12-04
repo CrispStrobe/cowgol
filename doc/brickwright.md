@@ -309,9 +309,11 @@ with the [`eater6502` linker](../src/cowlink/archeater6502.coh) and
 no filesystem on which to run the compiler itself.
 
 Install a C compiler, Make, Ninja, Python 3, Lua, Bison, Flex, gpp, moreutils
-(`chronic`) and 64tass. On Ubuntu the target's CI uses `build-essential`,
+(`chronic`) and a final assembler. The default is 64tass. The optional native
+provider uses the ca65 assembler and ld65 linker from cc65. On Ubuntu the
+target's differential CI uses `build-essential`,
 `ninja-build`, `lua5.4`, `bison`, `flex`, `gpp`, `moreutils`, `libfl-dev`,
-`libreadline-dev` and `64tass`.
+`libreadline-dev`, `64tass` and `cc65`.
 
 ```sh
 # Build the compiler tools once, without compiling an application.
@@ -321,10 +323,33 @@ python3 scripts/compile-eater6502.py --build-only
 python3 scripts/compile-eater6502.py examples/brickwright/embedded-console.cow \
   --no-build --labels .obj/eater.labels -o .obj/eater.bin
 
-# Inspect assembly without assembling a ROM.
+# Use ca65 and ld65 for the same native ROM and public symbol addresses.
+python3 scripts/compile-eater6502.py examples/brickwright/embedded-console.cow \
+  --no-build --assembler-provider ca65 --labels .obj/eater-ca65.labels -o .obj/eater-ca65.bin
+
+# Inspect the Cowgol linker's canonical assembly for either provider.
 python3 scripts/compile-eater6502.py examples/helloworld.cow \
   --no-build --emit asm -o .obj/eater.asm
 ```
+
+The optional provider accepts the Eater linker's emitted 65C02 instructions,
+zero-page operands, data declarations, generated branches and board layout.
+It computes the displacement of each branch with ca65, expands out-of-range
+branches and places writable data in RAM with its initialization bytes in ROM.
+Inline assembly using a 64tass-specific macro, expression or directive can
+require a port. Use `CA65` and `LD65` or `--assembler` and `--ld65` to
+select executables. For 64tass the existing `TASS64` override remains available.
+Both providers publish a ROM and numeric label map only after a successful link.
+
+The externally installed ca65 and ld65 come from cc65. Its upstream release
+V2.19 uses the Zlib license and the tool sources credit Ullrich von Bassewitz.
+See the [upstream license](https://github.com/cc65/cc65/blob/555282497c3ecf8b313d87d5973093af19c35bd5/LICENSE),
+[ca65](https://github.com/cc65/cc65/blob/555282497c3ecf8b313d87d5973093af19c35bd5/src/ca65/main.c)
+and [ld65](https://github.com/cc65/cc65/blob/555282497c3ecf8b313d87d5973093af19c35bd5/src/ld65/main.c).
+This route invokes the two tools directly and links only the Cowgol Eater
+runtime and application. The default 64tass assembler has a GPL-2.0-or-later
+project notice and additional per-file notices in its
+[distribution copyright record](https://metadata.ftp-master.debian.org/changelogs/main/6/64tass/64tass_1.59.3120-2_copyright).
 
 The driver emits exactly 32768 bytes, for loading at `$8000`. The reset vector
 is `$8000`; NMI and IRQ point to an `RTI` handler. Startup disables interrupts,
