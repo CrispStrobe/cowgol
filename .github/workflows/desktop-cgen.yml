@@ -20,6 +20,7 @@ on:
       - 'third_party/lemon/**'
       - 'requirements-build.txt'
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, labeled]
     paths:
       - '.github/workflows/desktop-cgen.yml'
       - '.github/actions/build-metadata/**'
@@ -42,11 +43,17 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}-${{ github.event.action == 'labeled' && format('label-{0}', github.event.label.name) || 'code' }}
   cancel-in-progress: true
 
 jobs:
   linux-sdk:
+    if: >-
+      github.event_name != 'pull_request' ||
+      ((contains(github.event.pull_request.labels.*.name, 'ci:cross-host') ||
+        contains(github.event.pull_request.labels.*.name, 'ci:full')) &&
+       (github.event.action != 'labeled' || github.event.label.name == 'ci:cross-host' ||
+        github.event.label.name == 'ci:full'))
     name: ${{ matrix.name }}
     strategy:
       fail-fast: false
@@ -93,6 +100,12 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
   apple-cgen:
+    if: >-
+      github.event_name != 'pull_request' ||
+      ((contains(github.event.pull_request.labels.*.name, 'ci:cross-host') ||
+        contains(github.event.pull_request.labels.*.name, 'ci:full')) &&
+       (github.event.action != 'labeled' || github.event.label.name == 'ci:cross-host' ||
+        github.event.label.name == 'ci:full'))
     name: ${{ matrix.name }}
     strategy:
       fail-fast: false

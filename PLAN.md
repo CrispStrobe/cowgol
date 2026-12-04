@@ -2,19 +2,26 @@
 
 ## Current continuation: versioned desktop SDK assembly — 4 December 2026
 
-[SDK PR #74](https://github.com/CrispStrobe/cowgol/pull/74) incorporates integrated
-EM22 MS-DOS support (#73) and the integer-operator / 8086 division repair (#75)
-at `ed295e70`. The [161-head intake and qualification record](https://github.com/CrispStrobe/cowgol/blob/1372bb1e139dfa979d272b33086b2f76ffb0964f/reports/desktop-sdk-20261204/README.md)
-preserves the prior gate and the combined-source checks. Consult the PR for live
-hosted results. Older package receipts retain their actual producer identities.
+[Desktop delivery PR #76](https://github.com/CrispStrobe/cowgol/pull/76)
+targets `master`. Its merge checkpoint `b6843152` brings together the SDK
+implementation from #74, versioned assembly and the complete #77 evidence
+history. The [four-host audit](reports/desktop-sdk-20261204/macos-arm64/README.md)
+binds 22 successful jobs to producer `f117140d` and preserves the original
+Linux x86-64, Linux AArch64, Intel macOS and Apple Silicon archives.
 
-The next SC04/SC07 increment [assembles versioned SDK downloads](doc/desktop-sdk.md#assemble-versioned-downloads-from-a-completed-native-run)
-from original Linux x86-64/AArch64 and Intel/Apple Silicon macOS artifacts.
-The same four archived SDK byte streams survived a complete offline replay.
-This milestone prepares the files to publish. A tagged release requires the
-accepted tree, matching originals from all four hosts, trusted hashes and a
-fresh download check after publication. Windows native hosts and full EM/browser
-delivery retain their separate roadmap gates.
+The [release assembler](doc/desktop-sdk.md#assemble-versioned-downloads-from-a-completed-native-run)
+checks raw stdout and stderr from 51 SDK executions per host and 46 additional
+source-build executions on each Mac. Expected output comes from the checkout's
+fixture references and the extraction and relocation probes. Both archived
+four-host sets (`a97a7319`, `f117140d`) reproduce their original SDK bytes.
+Publication still requires an accepted source tree, matching four-host
+artifacts and verification of fresh downloads from the versioned release.
+
+[PR #82](https://github.com/CrispStrobe/cowgol/pull/82) carries the EM Wasm
+compiler stages, offline browser runner qualification and MS-DOS guest
+execution. Its branch includes #81's reorganized compilation guides. Windows
+native SDK delivery and the full installed-tool dependency inventory remain
+open.
 
 ## Prior continuation: native desktop SDKs — 3 December 2026
 

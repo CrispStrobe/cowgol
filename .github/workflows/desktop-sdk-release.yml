@@ -2,6 +2,7 @@ name: Desktop SDK release assembly
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, labeled]
     paths: &assembly-paths
       - '.github/workflows/desktop-sdk-release.yml'
       - '.github/workflows/desktop-cgen.yml'
@@ -26,11 +27,17 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}-${{ github.event.action == 'labeled' && format('label-{0}', github.event.label.name) || 'code' }}
   cancel-in-progress: true
 
 jobs:
   assemble:
+    if: >-
+      github.event_name != 'pull_request' ||
+      ((contains(github.event.pull_request.labels.*.name, 'ci:cross-host') ||
+        contains(github.event.pull_request.labels.*.name, 'ci:full')) &&
+       (github.event.action != 'labeled' || github.event.label.name == 'ci:cross-host' ||
+        github.event.label.name == 'ci:full'))
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:

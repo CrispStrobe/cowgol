@@ -106,7 +106,11 @@ archive.
 ## Qualification and publication
 
 [The desktop workflow](../.github/workflows/desktop-cgen.yml) has separate
-Linux x86-64, Linux AArch64, Intel macOS and Apple Silicon cohorts. The Apple
+Linux x86-64, Linux AArch64, Intel macOS and Apple Silicon cohorts. On a
+pull request that changes SDK inputs, the `ci:cross-host` or `ci:full` label
+selects the four native hosts and the offline release replay for their
+respective paths. Eligible pushes to `master` and `main` run automatically.
+Both workflows also support manual dispatch. The Apple
 cohorts first check the actual native host, reject Rosetta execution, rebuild
 all four stages through both compiler generations, inspect native Mach-O
 runtime dependencies and execute all fixtures declared in `tests/build.py`.
@@ -158,8 +162,8 @@ architectures, fixture and refusal receipts, and the Apple source-build
 receipts. For every SDK and Apple source execution, it compares archived
 stdout and stderr with the expected bytes from the trusted checkout and
 verifies the receipt digests. The native suite normalizes CRLF in the
-reference files only. Use a checkout with the matching fixture expectations. No code from the input archives is executed. A missing
-host, mixed checkout or failed receipt leaves the output unpublished.
+reference files only. Use a checkout with the matching fixture expectations.
+The assembler reads the archived bytes without executing them. A missing host, mixed checkout or failed receipt leaves the output unpublished.
 
 The release operator still needs to verify that the full required gate passed
 on the accepted tree before tagging and publishing. The assembler validates
