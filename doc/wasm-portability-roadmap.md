@@ -1306,7 +1306,7 @@ addresses and execution results separately for each variant.
 
 #### BBC Tube self-host disk
 
-[Download the qualified image and execution records](https://github.com/CrispStrobe/cowgol/tree/evidence/bbc-selfhost-dfs-20261204/reports/bbc-ca65-20261204/selfhost-disk).
+[Download the verified SSD](https://raw.githubusercontent.com/CrispStrobe/cowgol/671be6312c9dbb8a49eaae64382c7b75f7cf175f/reports/bbc-ca65-20261204/download/bbct.ssd) · [Hosted receipt and provenance](../reports/bbc-ca65-20261204/download/README.md) · [Earlier qualification record](https://github.com/CrispStrobe/cowgol/tree/evidence/bbc-selfhost-dfs-20261204/reports/bbc-ca65-20261204/selfhost-disk).
 
 The [native disk target](core-build.md#build-the-bbc-tube-compiler-disk) builds
 the same 204,800-byte disk as the original full 64tass build at `a012da44`.

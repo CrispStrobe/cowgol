@@ -129,6 +129,23 @@ To execute the resulting images in Node or a browser, use the
 
 ### Build the BBC Tube compiler disk
 
+[Download the BBC Tube disk image](https://raw.githubusercontent.com/CrispStrobe/cowgol/671be6312c9dbb8a49eaae64382c7b75f7cf175f/reports/bbc-ca65-20261204/download/bbct.ssd) and keep its
+[BSD notice](../reports/bbc-ca65-20261204/download/COPYING) with it when
+redistributing the image. The [hosted execution receipt and provenance](../reports/bbc-ca65-20261204/download/README.md)
+identify the original producer and each of the eight files on disk.
+
+From the Cowgol checkout, validate the downloaded `bbct.ssd` without rebuilding
+the compiler stages. This command needs Python and the downloaded image.
+
+```sh
+python3 tests/qualify_bbc_disk.py bbct.ssd \
+  --expected-sha256 10e64d610bd1886ad4a6323f75690f08ada9a8855310d490bb2905e0ccf7ca41
+```
+
+For a full replay, build the Tube emulator with `make bin/tubeemu`, put ca65
+and ld65 on PATH, and append `--tubeemu bin/tubeemu` to that command. It
+checks the SHA-256 before executing the guest compiler stages.
+
 With the native build prerequisites and the cc65 package installed, run
 either build command from the root of the checkout.
 

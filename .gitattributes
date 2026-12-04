@@ -12,3 +12,7 @@ third_party/zmac/COPYING.bison -text
 # Fresh application bundles compare these helpers byte-for-byte to the checkout.
 rt/cgen-wasm/application-host.mjs -text
 rt/cgen-wasm/application-worker.mjs -text
+
+# Preserve the hosted BBC disk and original execution receipt.
+reports/bbc-ca65-20261204/download/bbct.ssd binary
+reports/bbc-ca65-20261204/download/bbc-disk.json -text
