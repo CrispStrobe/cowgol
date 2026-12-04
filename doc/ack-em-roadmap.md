@@ -737,3 +737,31 @@ exclusions, artifact/source reconstruction and the next dependency. Save
 small implementation checkpoints remotely and separate evidence-only updates
 from producing sources. Apply the existing qualification policy rather than
 duplicating old task implementations or changing earlier receipts.
+
+
+## Commercial distribution work
+
+### Releases and browser packages
+
+- [ ] **Cowgol integration and releases (SC04/SC07/SC08).** Reconcile EM [#82](https://github.com/CrispStrobe/cowgol/pull/82) first, then desktop [#76](https://github.com/CrispStrobe/cowgol/pull/76) against accepted master. Apply the master-only push policy to the two new SDK workflows. Verify the source tree and selected hosted jobs, then fast-forward the main mirror. Publish qualified four-host SDKs and browser packages under versioned identities. From clean downloads verify the release manifest and digests, then compile and execute a sample after relocation.
+- [ ] **Cowgol Cgen and application notices (SC05).** Cover the general three-stage browser compiler and the standalone WASI and Brickwright application bundles. Identify the actual per-output linked SDK archive members, bind them to their archives and notice sources, retain the original notice bytes and verify the finished download against the trusted package contract. Test omitted, altered and unexpected files. Keep the plain single-module compile interface usable.
+  - [x] Ship the original three pinned SDK notices, the allocator attribution and a link inventory in all three catalog packages. Rebuilt and executed the five modules with SDK 3.1.64. Checked all 40 input identities against SDK library recipes and source bytes.
+  - [x] Add exact profile membership, notice and digest checks for both Actions ZIP layouts. Cover changed and omitted contents and successful recovery in local regression tests.
+  - [ ] Record the original Actions download receipts from the accepted source and include them in the versioned release. Finish separate generated-JavaScript and consumer-specific distribution reviews.
+- [ ] **ACK supplier and Cowgol consumer (SC05/EM05).** Build an external-EM distribution containing the selected stages, target libraries, full interpreter and required runners. Exclude unrelated language frontends and embedded filesystem assets, including ALGOL 68S. Record its separate copyright grant as unresolved in the full distribution. Carry the original Joypace notice wherever the termcap member ships. Verify both the outer archive and decoded virtual filesystem. Qualify the six Cowgol destinations against the exact released package. Track mixed C/EM ingress from [ACK #160](https://github.com/CrispStrobe/ack/pull/160) and actual optimizer selection from [ACK #165](https://github.com/CrispStrobe/ack/pull/165). Confirm optimizer invocation with a stage-sensitive control, execute bidirectional mixed-language fixtures on EM22 and EM44, and remeasure instruction budgets for the resulting images. Coordinate the pin and offline use with [Brickwright #2216](https://github.com/CrispStrobe/brickwright/pull/2216).
+
+### Firmware and retro providers
+
+| Owner and target | Implementation and evidence needed for promotion |
+| --- | --- |
+| Cowgol STM32F103, then the other six Arduino-based board profiles | Add an explicit direct Blue Pill runtime covering startup, USART1 PA9/PA10, GPIO, delay, millis and completion. Record the startup and linked objects, verify the reset vector and flash/RAM limits, and exercise the advertised I/O. Record physical-board results separately. Preserve the Arduino profile for compatibility. Evaluate micro:bit v2, PyBadge and the four ESP profiles individually with their actual console, watchdog, USB and vendor components. |
+| Cowgol RV32 and RP2040 | Add explicit freestanding Clang/LLD/llvm-objcopy routes. Audit every arithmetic/ABI helper that replaces libgcc, compare execution and validate boot, memory layout, GPIO and UART. Preserve RP2040's existing SRAM scope. |
+| Cowgol Eater and BBC Tube | Evaluate ca65/ld65 using the existing stc-compiler Eater route and its zlib license. Port emitted syntax and long branches, qualify zero page, ROM vectors, labels and both machine outputs. Keep 64tass for reference. |
+| Cowgol STC89 with ACK i51 | Compare the existing SDCC large-model ABI and three-byte pointers, arithmetic, xdata usage and image capacity against ACK and the actual emulator. Keep the SDCC route until equivalent supported programs execute. |
+| Cowgol legacy and reference maintenance | Keep GNU m68k/PPC/MiNT and Amiga providers explicit. Repair the retained RC2014 GPL notice and provenance link from a verified upstream source. Keep optional emulators and assembler oracles separate. |
+
+### Independent delivery milestones
+
+- [ ] **ACK and Cowgol debugger (SC02).** Demonstrate pause, frame/location inspection, step and resume on an EM44 source fixture. Bind source maps to the image and live routine. Cover EM22 before integrating the contract with the Brickwright Code tab. Instruction-limit termination has separate evidence.
+- [ ] **Cowgol Windows hosts (SC04).** Produce Windows x64 PE tools first and qualify native ARM64 separately. Test Unicode paths and arguments, binary I/O, process cleanup, relocation and native sample execution.
+- [ ] **Cowgol final application Wasm (C02).** Compile an unchanged sample entirely offline in the browser to a standalone application module, then execute it through its documented import contract. Keep the browser DOS and embedded final-stage work under their existing target tasks.

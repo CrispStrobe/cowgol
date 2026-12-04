@@ -25,6 +25,19 @@ WASM_TOOLS = load_driver("build-wasm-tools.py")
 
 
 class OutputPublicationTests(unittest.TestCase):
+    def test_wasm_sdk_release_and_source_banners_require_the_same_exact_revision(self):
+        revision = "a1fe3902bf73a3802eae0357d273d0e37ea79898"
+        for tag in ("3.1.64", "3.1.64-git"):
+            with self.subTest(tag=tag), mock.patch.object(WASM_TOOLS.subprocess, "run") as compiler:
+                compiler.return_value = mock.Mock(returncode=0, stdout=f"emcc (Emscripten) {tag} ({revision})\n")
+                WASM_TOOLS.SDK.check_compiler("emcc")
+        for banner in (f"emcc 3.1.65 ({revision})", "emcc 3.1.64", "emcc 3.1.64 (" + "f" * 40 + ")",
+                       f"emcc 13.1.64 ({revision})", f"emcc 3.1.64 ({revision})-dirty"):
+            with self.subTest(banner=banner), mock.patch.object(WASM_TOOLS.subprocess, "run") as compiler:
+                compiler.return_value = mock.Mock(returncode=0, stdout=banner)
+                with self.assertRaisesRegex(ValueError, "packaging requires Emscripten"):
+                    WASM_TOOLS.SDK.check_compiler("emcc")
+
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory(prefix="cowgol publication ")
         self.addCleanup(self.temporary.cleanup)
@@ -165,10 +178,15 @@ class OutputPublicationTests(unittest.TestCase):
         def compile_fixture(command, **kwargs):
             # Only publication is under test. These are deliberately minimal
             # file fixtures, not executable compiler modules or WASM evidence.
+            if "--version" in command:
+                return mock.Mock(returncode=0, stdout="emcc 3.1.64-git (a1fe3902bf73a3802eae0357d273d0e37ea79898)")
             module = Path(command[command.index("-o") + 1])
             module.write_text("export default {};\n")
             module.with_suffix(".wasm").write_bytes(b"\0asm\x01\0\0\0")
-            return mock.Mock(returncode=0, stdout="", stderr="")
+            archive = self.work / "sysroot/lib/wasm32-emscripten/libc.a"
+            archive.parent.mkdir(parents=True, exist_ok=True)
+            archive.write_bytes(b"fixture archive")
+            return mock.Mock(returncode=0, stdout=f"compiler_0.o\n{archive}(strlen.o)\n", stderr="")
 
         copy_file = WASM_TOOLS.CGEN.shutil.copy2
 

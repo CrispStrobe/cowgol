@@ -1,0 +1,9 @@
+The selected allocator comes from Emscripten system/lib/dlmalloc.c at
+a1fe3902bf73a3802eae0357d273d0e37ea79898. The SDK source gives this attribution:
+
+ This is a version (aka dlmalloc) of malloc/free/realloc written by
+ Doug Lea and released to the public domain, as explained at
+ http://creativecommons.org/publicdomain/zero/1.0/ Send questions,
+ comments, complaints, performance data, etc to dl@cs.oswego.edu
+
+ * Version 2.8.6 Wed Aug 29 06:57:58 2012  Doug Lea

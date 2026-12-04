@@ -814,11 +814,20 @@
         "program.wasm",
         "application-host.mjs",
         "application-worker.mjs",
-        "COPYING"
+        "COPYING",
+        "COPYING.emscripten",
+        "COPYING.musl",
+        "COPYING.compiler-rt",
+        "wasm-link-inputs.json",
+        "NOTICE.dlmalloc"
       ],
       "copyFiles": {
         "rt/cgen-wasm/application-host.mjs": "application-host.mjs",
-        "rt/cgen-wasm/application-worker.mjs": "application-worker.mjs"
+        "rt/cgen-wasm/application-worker.mjs": "application-worker.mjs",
+        "doc/dependency-notices/emscripten-3.1.64/COPYING.emscripten": "COPYING.emscripten",
+        "doc/dependency-notices/emscripten-3.1.64/COPYING.musl": "COPYING.musl",
+        "doc/dependency-notices/emscripten-3.1.64/COPYING.compiler-rt": "COPYING.compiler-rt",
+        "doc/dependency-notices/emscripten-3.1.64/NOTICE.dlmalloc": "NOTICE.dlmalloc"
       },
       "ciGroup": "wasm",
       "ciWorkflow": ".github/workflows/brickwright-wasm.yml",
@@ -835,11 +844,20 @@
         "program.wasm",
         "application-host.mjs",
         "application-worker.mjs",
-        "COPYING"
+        "COPYING",
+        "COPYING.emscripten",
+        "COPYING.musl",
+        "COPYING.compiler-rt",
+        "wasm-link-inputs.json",
+        "NOTICE.dlmalloc"
       ],
       "copyFiles": {
         "rt/cgen-wasm/application-host.mjs": "application-host.mjs",
-        "rt/cgen-wasm/application-worker.mjs": "application-worker.mjs"
+        "rt/cgen-wasm/application-worker.mjs": "application-worker.mjs",
+        "doc/dependency-notices/emscripten-3.1.64/COPYING.emscripten": "COPYING.emscripten",
+        "doc/dependency-notices/emscripten-3.1.64/COPYING.musl": "COPYING.musl",
+        "doc/dependency-notices/emscripten-3.1.64/COPYING.compiler-rt": "COPYING.compiler-rt",
+        "doc/dependency-notices/emscripten-3.1.64/NOTICE.dlmalloc": "NOTICE.dlmalloc"
       },
       "ciGroup": "wasm",
       "ciWorkflow": ".github/workflows/brickwright-wasm.yml",
@@ -866,7 +884,12 @@
         "cowlink.wasm",
         "cowgol.mjs",
         "runtime.json",
-        "COPYING"
+        "COPYING",
+        "COPYING.emscripten",
+        "COPYING.musl",
+        "COPYING.compiler-rt",
+        "wasm-link-inputs.json",
+        "NOTICE.dlmalloc"
       ],
       "ciGroup": "wasm-tools",
       "ciWorkflow": ".github/workflows/brickwright-wasm.yml",
