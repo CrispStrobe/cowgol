@@ -86,15 +86,29 @@ requests both ACK optimization levels for every eligible destination, and
 checks the returned program, model, destination, mode and file hashes against
 its plan. With `--native-bindir` it compares readable EM with the native
 compiler byte for byte. The ACK Wasm interpreter runs EM44 and EM22, its
-CP/M runner executes COM images, and external runners execute pc86 and
-Linux i386 when selected. The suite validates the MS-DOS image format.
+CP/M runner executes CP/M COM images, and external runners execute pc86 and
+Linux i386 when selected. For MS-DOS the Node chain emits a COM image.
+With `--dosbox`, the Python check executes that same image in DOSBox-X using
+ACK's DOS harness. It compares the guest file's SHA-256 to the Wasm compiler
+output and requires a zero host exit, normal guest termination with exit code
+zero (`00 00`), empty guest stderr, and the expected stdout with only CRLF
+folded to LF. The JSON report records the digest of the original stdout
+bytes, the termination word and the runner inputs. Omitting the DOS options
+keeps MS-DOS as an image-format check. Both optimization settings include
+the DOS filesystem fixture.
+
 Mixed Cowgol/C fixtures require a separate link path. The pc86 BIOS target
 also omits the filesystem fixture.
 
 ```sh
+# DOS_DEPS is the output directory of ACK's scripts/fetch-dos-test-deps.py.
+# ACK_SOURCE and the native ACK staging directory use the workflow's ACK_REVISION.
+source "$DOS_DEPS/env.sh"
 python3 tests/em/check_wasm.py --cowgol-package dist/em-wasm-tools \
     --ack-package ACK_WASM --native-bindir bin \
-    --pc86-runner ACK/.obj/plat/pc86/emu/+emu/emu --linux386-runner "$(command -v qemu-i386)"
+    --pc86-runner ACK/.obj/plat/pc86/emu/+emu/emu --linux386-runner "$(command -v qemu-i386)" \
+    --dosbox "$ACK_DOSBOX" --ack ACK/.obj/staging/bin/ack --ack-source "$ACK_SOURCE" \
+    --dos-dependency-receipt "$DOS_DEPS/provisioning.json"
 node --test tests/em/test_wasm_host.mjs
 ```
 

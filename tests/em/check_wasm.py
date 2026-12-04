@@ -140,7 +140,7 @@ def verify_matrix(model, plan, results, work):
 def execute_msdos(dos, runner, image, expected, result):
     directory = image.with_name(image.name + "-dos")
     record = dos.execute_dos86_artifact(image, expected.decode("utf-8"), runner, directory, 60)
-    result["executed"] = "runnerProcess" in record
+    result["executed"] = record.get("runnerProcess", {}).get("exitCode") is not None
     if record["status"] != "passed":
         raise ValueError("; ".join(record["errors"]) or "DOS execution failed")
     dos.verify_dos86_execution(record, directory)
