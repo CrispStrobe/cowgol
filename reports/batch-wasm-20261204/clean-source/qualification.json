@@ -1,0 +1,352 @@
+{
+  "source": {
+    "repository": "CrispStrobe/cowgol",
+    "commit": "830c2084bbd821422e683f171dd6284e67d3952b",
+    "tree": "a385bd4c24de70fb10d87d56c504770271cdc68a",
+    "sourceDirtyBefore": false,
+    "sourceDirtyAfter": false,
+    "trackedFiles": 3367
+  },
+  "toolchain": {
+    "emscripten": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.64 (a1fe3902bf73a3802eae0357d273d0e37ea79898)",
+    "verifiedSdkInputMappings": 40,
+    "sdkCheck": "Verified 40 SDK input mappings against installed recipes and source bytes",
+    "node": "v24.22.3",
+    "metadataProvider": "Dulwich 1.2.22"
+  },
+  "originalWorkflow": {
+    "runId": 47392270414,
+    "headCommit": "7d15c71eef7c8cba71adda1e13e54e99ee1aa68e",
+    "mergeCheckout": "123e4beb3d49b7f16316af0e864c3a667afa86c2"
+  },
+  "originalDownloads": [
+    {
+      "id": 15871427130,
+      "name": "cowgol-wasm32-targets",
+      "sha256": "fa96b74946c28db31a1d221543856b42b2f36d423a2bc6e92018c17311a7c5f2",
+      "size": 49666,
+      "archiveContract": "pass",
+      "requireCleanSource": "rejected recorded dirty source"
+    },
+    {
+      "id": 15872625827,
+      "name": "cowgol-wasm-compiler-tools",
+      "sha256": "dce77a6a7f7568b7bfc450f5a9a71f5076cfe3df6fe8e13723bdc82e3c20d355",
+      "size": 142060,
+      "archiveContract": "pass",
+      "requireCleanSource": "rejected recorded dirty source"
+    }
+  ],
+  "packages": {
+    "wasm32-wasi": {
+      "artifactId": 15871427130,
+      "sourceDirty": false,
+      "originalSourceDirty": true,
+      "manifestSha256": "5cc23bac37b1217fd6d8a14aa8dec4c60a064d831791599a32302c7cb05ffe14",
+      "originalManifestSha256": "a798d0303f739c0bec9351da14dd0d357aadff106f339c500baab2f18b1fe220",
+      "byteIdenticalPayloads": [
+        {
+          "path": "program.wasm",
+          "size": 2145,
+          "sha256": "ed68613602eae554cf6ab15aa77402a04683e23c60e1c181ccdeae11180f46cb"
+        },
+        {
+          "path": "application-host.mjs",
+          "size": 18019,
+          "sha256": "c7f07eee7034874f02e9b2facb1a7f3ed8241045da5dda3514e0ab57d4e7178f"
+        },
+        {
+          "path": "application-worker.mjs",
+          "size": 9442,
+          "sha256": "d4f5cb52f064fdad8f2d8a3efdbbeb7ed9771e9cc9a3ad7972847fcd2153caa4"
+        },
+        {
+          "path": "COPYING",
+          "size": 1301,
+          "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+        },
+        {
+          "path": "COPYING.emscripten",
+          "size": 5093,
+          "sha256": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86"
+        },
+        {
+          "path": "COPYING.musl",
+          "size": 6204,
+          "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af"
+        },
+        {
+          "path": "COPYING.compiler-rt",
+          "size": 16708,
+          "sha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d"
+        },
+        {
+          "path": "wasm-link-inputs.json",
+          "size": 10213,
+          "sha256": "a61e8cb8111e45e250137fa774a0becc55a834b018ac2dd6a4c1c443f9fbb8bf"
+        },
+        {
+          "path": "NOTICE.dlmalloc",
+          "size": 466,
+          "sha256": "9c8230f5eb29081a841e7bf689b3eadaf941e4e67dc0a3b269d256021394e1d2"
+        }
+      ]
+    },
+    "wasm32-brickwright": {
+      "artifactId": 15871427130,
+      "sourceDirty": false,
+      "originalSourceDirty": true,
+      "manifestSha256": "a1c7d2c9c8c5e63475e3439e1e5a59e4dd2a968911a2a313151e2ee4ca4e2895",
+      "originalManifestSha256": "7723bbd454cdfd741abd7fd6b7da9ddff3cfb6a4922a9a05d018d4e9cbb676d5",
+      "byteIdenticalPayloads": [
+        {
+          "path": "program.wasm",
+          "size": 1952,
+          "sha256": "995c56e3c1d17e3e540f2ee0fcbd6e2723e20a972c2e7d61a2f55e77d332a894"
+        },
+        {
+          "path": "application-host.mjs",
+          "size": 18019,
+          "sha256": "c7f07eee7034874f02e9b2facb1a7f3ed8241045da5dda3514e0ab57d4e7178f"
+        },
+        {
+          "path": "application-worker.mjs",
+          "size": 9442,
+          "sha256": "d4f5cb52f064fdad8f2d8a3efdbbeb7ed9771e9cc9a3ad7972847fcd2153caa4"
+        },
+        {
+          "path": "COPYING",
+          "size": 1301,
+          "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+        },
+        {
+          "path": "COPYING.emscripten",
+          "size": 5093,
+          "sha256": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86"
+        },
+        {
+          "path": "COPYING.musl",
+          "size": 6204,
+          "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af"
+        },
+        {
+          "path": "COPYING.compiler-rt",
+          "size": 16708,
+          "sha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d"
+        },
+        {
+          "path": "wasm-link-inputs.json",
+          "size": 1945,
+          "sha256": "a3fa6949d612c1fd4ae43f3594a77df72e729cb30327009b5548ef9090f1737e"
+        },
+        {
+          "path": "NOTICE.dlmalloc",
+          "size": 466,
+          "sha256": "9c8230f5eb29081a841e7bf689b3eadaf941e4e67dc0a3b269d256021394e1d2"
+        }
+      ]
+    },
+    "wasm-tools": {
+      "artifactId": 15872625827,
+      "sourceDirty": false,
+      "originalSourceDirty": true,
+      "manifestSha256": "c01071ba38fd74e9daa59499383f86e002929c62dd95ecbc69b8091971bda89c",
+      "originalManifestSha256": "2d6be7d3a797c141e2966224336cc21915ce6230b53a765559c8de827b02a2db",
+      "byteIdenticalPayloads": [
+        {
+          "path": "cowfe.mjs",
+          "size": 60806,
+          "sha256": "804c60e78e28350963bce666b7e065db01089d3d99f5f58441745e71df01dc06"
+        },
+        {
+          "path": "cowfe.wasm",
+          "size": 131598,
+          "sha256": "0cd52e03a486bbd88fa2801b9b39042cd53f36e7e318768c3cc03709d4b4c22a"
+        },
+        {
+          "path": "cowbe.mjs",
+          "size": 60806,
+          "sha256": "dde3e633dd518fd1d8632709c23e29ee76bcfacb344c211583cc608c3631d115"
+        },
+        {
+          "path": "cowbe.wasm",
+          "size": 98036,
+          "sha256": "512aa8e8f73dc66791942948424bb895da8b33fc6e95dd2ea29dba034dbc42aa"
+        },
+        {
+          "path": "cowlink.mjs",
+          "size": 60810,
+          "sha256": "f82155cadd05c0f3cc4d21783b1cf138e20ce97bbafa18ab8918696480a32fc1"
+        },
+        {
+          "path": "cowlink.wasm",
+          "size": 32675,
+          "sha256": "b0a06462083c98b8e36ac0a730648158efd9297a52935b911d7f99c6c7db8420"
+        },
+        {
+          "path": "cowgol.mjs",
+          "size": 11954,
+          "sha256": "a5de1da6ea76c069b8eb716c8caa58c4ee8a2d0000eb39f4265ec8205933fdc4"
+        },
+        {
+          "path": "runtime.json",
+          "size": 31505,
+          "sha256": "18ce28c3567d57265f4b2d2c7fc6f624c014fee7c8c892ffeb2328f2fa80c237"
+        },
+        {
+          "path": "COPYING",
+          "size": 1301,
+          "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+        },
+        {
+          "path": "COPYING.emscripten",
+          "size": 5093,
+          "sha256": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86"
+        },
+        {
+          "path": "COPYING.musl",
+          "size": 6204,
+          "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af"
+        },
+        {
+          "path": "COPYING.compiler-rt",
+          "size": 16708,
+          "sha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d"
+        },
+        {
+          "path": "wasm-link-inputs.json",
+          "size": 11738,
+          "sha256": "c453df49a4ba93cafb2acf9f604f5ffb277acf26d63d70b4122ed59f08192e0a"
+        },
+        {
+          "path": "NOTICE.dlmalloc",
+          "size": 466,
+          "sha256": "9c8230f5eb29081a841e7bf689b3eadaf941e4e67dc0a3b269d256021394e1d2"
+        }
+      ]
+    }
+  },
+  "qualification": {
+    "byteIdenticalPayloadCount": 32,
+    "artifactContractTestMethods": 17,
+    "wasmApplicationTestMethods": 10,
+    "nodeApplications": {
+      "sourceCommits": [
+        "830c2084bbd821422e683f171dd6284e67d3952b",
+        "830c2084bbd821422e683f171dd6284e67d3952b"
+      ],
+      "programs": 2,
+      "portableRuns": 6,
+      "independentNodeWasiRuns": 2,
+      "results": [
+        {
+          "target": "wasm32-wasi",
+          "status": 0,
+          "stdout": "Cowgol embedded console\n-2147483648\n2147483647\n21\nno arguments\n",
+          "stderrBytes": 0,
+          "memorySize": 16777216,
+          "callbackEvents": 0
+        },
+        {
+          "target": "wasm32-brickwright",
+          "status": 0,
+          "stdout": "",
+          "stderrBytes": 0,
+          "memorySize": 16777216,
+          "callbackEvents": 32
+        }
+      ]
+    },
+    "nodeCompilerTools": [
+      "WASM cowfe -> cowbe -> cowlink passed, including MEMFS includes and failure recovery",
+      "Programs compiled by WASM cowfe/cowbe/cowlink execute correctly"
+    ],
+    "nodeCompilerProfiles": {
+      "node": "v24.22.3",
+      "platform": "linux",
+      "architecture": "x64",
+      "main": {
+        "profileCases": 9,
+        "rejectedConfigurations": 17,
+        "snapshottedInputs": 7,
+        "includeFailureAndRecovery": true,
+        "compileFailureAndRecovery": true,
+        "legacyCompatible": true
+      },
+      "worker": {
+        "profileCases": 9,
+        "rejectedConfigurations": 17,
+        "snapshottedInputs": 7,
+        "includeFailureAndRecovery": true,
+        "compileFailureAndRecovery": true,
+        "legacyCompatible": true
+      }
+    },
+    "nativeCComparison": {
+      "nativeParity": 9,
+      "executed": [
+        "host-arithmetic",
+        "host-allocator",
+        "host-args-input",
+        "source-include-first",
+        "user-include-order",
+        "console",
+        "host-callbacks",
+        "host-entry"
+      ],
+      "rejectedLink": [
+        "missing-callback"
+      ]
+    },
+    "browsers": [
+      {
+        "browser": "chromium",
+        "version": "151.0.7922.34",
+        "pageRuns": 6,
+        "workerRuns": 6,
+        "callbackEvents": 32,
+        "mainThreadResponsive": true,
+        "infiniteWorkerTerminated": true,
+        "freshWorkerPassed": true,
+        "compilerProfilesPerContext": 9,
+        "invalidConfigurationsPerContext": 17,
+        "includeAndCompileRecovery": true,
+        "nativeCComparisons": 9,
+        "executedGeneratedPrograms": 8,
+        "refusedMissingCallbackLink": true
+      },
+      {
+        "browser": "firefox",
+        "version": "153.0",
+        "pageRuns": 6,
+        "workerRuns": 6,
+        "callbackEvents": 32,
+        "mainThreadResponsive": true,
+        "infiniteWorkerTerminated": true,
+        "freshWorkerPassed": true,
+        "compilerProfilesPerContext": 9,
+        "invalidConfigurationsPerContext": 17,
+        "includeAndCompileRecovery": true,
+        "nativeCComparisons": 9,
+        "executedGeneratedPrograms": 8,
+        "refusedMissingCallbackLink": true
+      },
+      {
+        "browser": "webkit",
+        "version": "26.5",
+        "pageRuns": 6,
+        "workerRuns": 6,
+        "callbackEvents": 32,
+        "mainThreadResponsive": true,
+        "infiniteWorkerTerminated": true,
+        "freshWorkerPassed": true,
+        "compilerProfilesPerContext": 9,
+        "invalidConfigurationsPerContext": 17,
+        "includeAndCompileRecovery": true,
+        "nativeCComparisons": 9,
+        "executedGeneratedPrograms": 8,
+        "refusedMissingCallbackLink": true
+      }
+    ]
+  }
+}
