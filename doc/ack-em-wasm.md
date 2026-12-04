@@ -170,3 +170,15 @@ python3 tests/em/check_browser.py --browser chromium --cowgol-package dist/em-wa
 exact Cowgol package, ACK release, three browser receipts and per-model corpus
 results. The versioned product release and downstream Brickwright adoption
 remain open.
+
+### Qualification of optimizer stages and counted stops
+
+For suppliers that contain ACK #165, check the stage trace for an omitted
+option, explicit zero and level one. Record the two finite-program image
+hashes, prove omitted and explicit zero agree, and execute each actual image.
+For ACK #166, cross-check the interpreter's reported instruction count and
+next EM text offset against the guest diagnostic. The last refusing budget
+and first successful budget must be adjacent, and the same runner must
+recover on the next request. Check both models in a page and a module worker.
+A source-addressed review archive can qualify this protocol before the
+versioned supplier release is available. Keep both package identities explicit.
