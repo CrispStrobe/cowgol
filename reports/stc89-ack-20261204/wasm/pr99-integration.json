@@ -1,0 +1,349 @@
+{
+  "repository": "CrispStrobe/cowgol",
+  "pr": 99,
+  "head": "9f4ce8e59661b9434f220e94f16cd2abfe889419",
+  "baseAtMerge": "5ce58e2fdeb5c579fc8ee22c49e64ffa4df7f361",
+  "mergePreview": "e699d17b26dfe23da59eb78a57e31073d060ffd7",
+  "mergedCommit": "8883be66ef1f85386b89f2cb732c1a6e02d5f6ea",
+  "mergedAt": "2026-12-04T19:25:40Z",
+  "sourceComparisons": {
+    "headToMergePreviewFilesChanged": 0,
+    "headToIntegrationFilesChanged": 0,
+    "mainMirroredFrom": "5ce58e2fdeb5c579fc8ee22c49e64ffa4df7f361",
+    "mainAndMasterAfterMerge": "8883be66ef1f85386b89f2cb732c1a6e02d5f6ea"
+  },
+  "qualificationLabels": [
+    "ci:compiler",
+    "ci:ack",
+    "ci:cross-host"
+  ],
+  "successfulJobs": 46,
+  "appleSilicon": {
+    "cancelledBeforeRunnerAcquisition": 145231645024,
+    "retry": 145290030584
+  },
+  "jobs": [
+    {
+      "workflow": "Cowgol isolated core and bootstrap",
+      "run": 47387488004,
+      "name": "isolated-core",
+      "id": 145231643438,
+      "state": "success"
+    },
+    {
+      "workflow": "Cowgol isolated core and bootstrap",
+      "run": 47387488004,
+      "name": "selected-targets",
+      "id": 145231643977,
+      "state": "success"
+    },
+    {
+      "workflow": "Publish a native desktop SDK release",
+      "run": 47387488365,
+      "name": "check",
+      "id": 145231631975,
+      "state": "success"
+    },
+    {
+      "workflow": "Cowgol with the reduced ACK EM supplier",
+      "run": 47387488245,
+      "name": "corpus",
+      "id": 145231641931,
+      "state": "success"
+    },
+    {
+      "workflow": "Brickwright WebAssembly",
+      "run": 47387487889,
+      "name": "compiler-tools",
+      "id": 145231642893,
+      "state": "success"
+    },
+    {
+      "workflow": "Brickwright WebAssembly",
+      "run": 47387487889,
+      "name": "wasm32",
+      "id": 145231642900,
+      "state": "success"
+    },
+    {
+      "workflow": "C/C++ CI",
+      "run": 47387487838,
+      "name": "build-linux",
+      "id": 145231641041,
+      "state": "success"
+    },
+    {
+      "workflow": "C/C++ CI",
+      "run": 47387487838,
+      "name": "bbc-ca65-applications (make)",
+      "id": 145231641774,
+      "state": "success"
+    },
+    {
+      "workflow": "C/C++ CI",
+      "run": 47387487838,
+      "name": "bbc-ca65-applications (direct)",
+      "id": 145231642006,
+      "state": "success"
+    },
+    {
+      "workflow": "Brickwright RP2040 SRAM",
+      "run": 47387488359,
+      "name": "rp2040-sram",
+      "id": 145231643445,
+      "state": "success"
+    },
+    {
+      "workflow": "Brickwright C bridge",
+      "run": 47387488331,
+      "name": "eater6502-rom",
+      "id": 145231644188,
+      "state": "success"
+    },
+    {
+      "workflow": "Brickwright C bridge",
+      "run": 47387488331,
+      "name": "cgen-host",
+      "id": 145231644623,
+      "state": "success"
+    },
+    {
+      "workflow": "Brickwright C bridge",
+      "run": 47387488331,
+      "name": "avr-profiles",
+      "id": 145231644677,
+      "state": "success"
+    },
+    {
+      "workflow": "Brickwright C bridge",
+      "run": 47387488331,
+      "name": "avr-profiles (usart0)",
+      "id": 145231644738,
+      "state": "success"
+    },
+    {
+      "workflow": "Desktop SDK release assembly",
+      "run": 47387488500,
+      "name": "assemble",
+      "id": 145231643069,
+      "state": "success"
+    },
+    {
+      "workflow": "Brickwright 8051",
+      "run": 47387487877,
+      "name": "stc89c52rc",
+      "id": 145231640894,
+      "state": "success"
+    },
+    {
+      "workflow": "Brickwright RV32 console",
+      "run": 47387488372,
+      "name": "riscv32-console",
+      "id": 145231639642,
+      "state": "success"
+    },
+    {
+      "workflow": "Direct native tools and static musl outputs",
+      "run": 47387487845,
+      "name": "linux-native-arm64",
+      "id": 145231639368,
+      "state": "success"
+    },
+    {
+      "workflow": "Direct native tools and static musl outputs",
+      "run": 47387487845,
+      "name": "linux-native",
+      "id": 145231639641,
+      "state": "success"
+    },
+    {
+      "workflow": "ACK EM backends",
+      "run": 47387487866,
+      "name": "em44",
+      "id": 145231643429,
+      "state": "success"
+    },
+    {
+      "workflow": "ACK EM backends",
+      "run": 47387487866,
+      "name": "Full EM in page and worker / firefox",
+      "id": 145242631471,
+      "state": "success"
+    },
+    {
+      "workflow": "ACK EM backends",
+      "run": 47387487866,
+      "name": "Full EM in page and worker / webkit",
+      "id": 145242631576,
+      "state": "success"
+    },
+    {
+      "workflow": "ACK EM backends",
+      "run": 47387487866,
+      "name": "Full EM in page and worker / chromium",
+      "id": 145242631577,
+      "state": "success"
+    },
+    {
+      "workflow": "Brickwright embedded boards",
+      "run": 47387487844,
+      "name": "plan",
+      "id": 145231655013,
+      "state": "success"
+    },
+    {
+      "workflow": "Brickwright embedded boards",
+      "run": 47387487844,
+      "name": "firmware / esp32",
+      "id": 145232660192,
+      "state": "success"
+    },
+    {
+      "workflow": "Brickwright embedded boards",
+      "run": 47387487844,
+      "name": "firmware / stm32",
+      "id": 145232660211,
+      "state": "success"
+    },
+    {
+      "workflow": "Brickwright embedded boards",
+      "run": 47387487844,
+      "name": "firmware / pybadge",
+      "id": 145232660279,
+      "state": "success"
+    },
+    {
+      "workflow": "Brickwright embedded boards",
+      "run": 47387487844,
+      "name": "firmware / esp8266",
+      "id": 145232660327,
+      "state": "success"
+    },
+    {
+      "workflow": "Brickwright embedded boards",
+      "run": 47387487844,
+      "name": "firmware / microbit-v2",
+      "id": 145232660531,
+      "state": "success"
+    },
+    {
+      "workflow": "Brickwright embedded boards",
+      "run": 47387487844,
+      "name": "firmware / esp32-s3",
+      "id": 145232660666,
+      "state": "success"
+    },
+    {
+      "workflow": "Brickwright embedded boards",
+      "run": 47387487844,
+      "name": "firmware / esp32-c3",
+      "id": 145232662002,
+      "state": "success"
+    },
+    {
+      "workflow": "Brickwright target artifacts",
+      "run": 47387487975,
+      "name": "plan",
+      "id": 145231642403,
+      "state": "success"
+    },
+    {
+      "workflow": "Brickwright target artifacts",
+      "run": 47387487975,
+      "name": "artifact / cgen-console",
+      "id": 145241146715,
+      "state": "success"
+    },
+    {
+      "workflow": "Brickwright target artifacts",
+      "run": 47387487975,
+      "name": "artifact / arduino-mega",
+      "id": 145241146733,
+      "state": "success"
+    },
+    {
+      "workflow": "Brickwright target artifacts",
+      "run": 47387487975,
+      "name": "artifact / atmega168p",
+      "id": 145241146752,
+      "state": "success"
+    },
+    {
+      "workflow": "Brickwright target artifacts",
+      "run": 47387487975,
+      "name": "artifact / eater6502",
+      "id": 145241146778,
+      "state": "success"
+    },
+    {
+      "workflow": "Brickwright target artifacts",
+      "run": 47387487975,
+      "name": "artifact / arduino-nano",
+      "id": 145241146811,
+      "state": "success"
+    },
+    {
+      "workflow": "Brickwright target artifacts",
+      "run": 47387487975,
+      "name": "artifact / arduino-uno",
+      "id": 145241146897,
+      "state": "success"
+    },
+    {
+      "workflow": "Brickwright target artifacts",
+      "run": 47387487975,
+      "name": "artifact / cgen-host",
+      "id": 145241147038,
+      "state": "success"
+    },
+    {
+      "workflow": "Brickwright CP-M and DOS",
+      "run": 47387487826,
+      "name": "retro / cpm8080",
+      "id": 145231640638,
+      "state": "success"
+    },
+    {
+      "workflow": "Brickwright CP-M and DOS",
+      "run": 47387487826,
+      "name": "retro / msdos",
+      "id": 145231641135,
+      "state": "success"
+    },
+    {
+      "workflow": "Brickwright CP-M and DOS",
+      "run": 47387487826,
+      "name": "retro / cpmz80",
+      "id": 145231641600,
+      "state": "success"
+    },
+    {
+      "workflow": "Native desktop Cgen SDKs",
+      "run": 47387488374,
+      "name": "desktop-cgen-macos-arm64",
+      "id": 145290030584,
+      "state": "success"
+    },
+    {
+      "workflow": "Native desktop Cgen SDKs",
+      "run": 47387488374,
+      "name": "desktop-sdk-linux-x86_64",
+      "id": 145290032724,
+      "state": "success"
+    },
+    {
+      "workflow": "Native desktop Cgen SDKs",
+      "run": 47387488374,
+      "name": "desktop-cgen-macos-x86_64",
+      "id": 145290033299,
+      "state": "success"
+    },
+    {
+      "workflow": "Native desktop Cgen SDKs",
+      "run": 47387488374,
+      "name": "desktop-sdk-linux-aarch64",
+      "id": 145290034592,
+      "state": "success"
+    }
+  ]
+}
