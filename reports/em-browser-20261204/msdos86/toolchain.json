@@ -1,0 +1,94 @@
+{
+  "receiptVersion": 1,
+  "checkedTree": "78ac72f591112fff1b62f73a5149ce44246646c7",
+  "pythonVersion": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "nodeVersion": "v24.22.3",
+  "tools": [
+    {
+      "file": "/tmp/cg-msdos/native-cow/bin/cowbe-for-em-with-ncgen",
+      "sha256": "9e7c867744b1e5587f52924c94955ed86ad9499cae8d77a0afaaaed01fa874ca",
+      "bytes": 371896
+    },
+    {
+      "file": "/tmp/cg-msdos/native-cow/bin/cowbe-for-em22-with-ncgen",
+      "sha256": "9101c4981b58a76690975af4c3aa1c3eea71ad612c1fb3087ae416dfa2e88907",
+      "bytes": 381776
+    },
+    {
+      "file": "/tmp/cg-msdos/native-cow/bin/cowfe-for-em-with-ncgen",
+      "sha256": "508e7d6da4b5242651cc94e716a73d8819647efbf31bf9023c6de504966acadd",
+      "bytes": 687216
+    },
+    {
+      "file": "/tmp/cg-msdos/native-cow/bin/cowfe-for-em22-with-ncgen",
+      "sha256": "a37e6e2fc739f4ab59c5d8a934129cf9bf0a82e2f727fb4298bff92f46dec8c7",
+      "bytes": 687240
+    },
+    {
+      "file": "/tmp/cg-msdos/native-cow/bin/cowlink-for-em-with-ncgen",
+      "sha256": "6b0254d59a013b5531cf9d113951a4ac320ab51fc85d9437ee7528cd0c8b6377",
+      "bytes": 181120
+    },
+    {
+      "file": "/tmp/cg-msdos/native-cow/bin/cowlink-for-em22-with-ncgen",
+      "sha256": "59a0e78c663d00f0f3f8861a090bec0683f4393bd99ff9b2d1f2a4cab14dfb94",
+      "bytes": 181912
+    },
+    {
+      "file": "/tmp/cg-msdos/native-cow/bin/cowwrap-with-ncgen",
+      "sha256": "47f79e1696ce7e71fe04f3ddc677837154a27e6940efff9a06fb185a4251b80b",
+      "bytes": 114984
+    },
+    {
+      "file": "/tmp/cg-msdos/pc86/emu",
+      "sha256": "0704253441ca69614582c165a1588ceba24c90cff7f284ce025f2a0414a4663b",
+      "bytes": 262432
+    },
+    {
+      "file": "/workspace/scratch/2df2fc8233ab/native32-checks/pkg/usr/bin/qemu-i386",
+      "sha256": "3378bb95493e33dc6cb215a8d89c4aeb58d12201b817413a4c0449ffa5abb443",
+      "bytes": 14087856
+    },
+    {
+      "file": "/tmp/cowgol-dos-ack-src/.obj/staging/bin/ack",
+      "sha256": "f2438f55be39f73f700066b253f5fcfb0c666c0bf047a56ca1cf7fb832060fc3",
+      "bytes": 114616
+    },
+    {
+      "file": "/tmp/cowgol-dos-deps/provisioning.json",
+      "sha256": "cb097e7a0aca4e7ebc8df9c03609a5b5d485eaa28300bba8ddbbce98e85b420e",
+      "bytes": 17431
+    },
+    {
+      "file": "/tmp/cg-msdos/cowpkg/manifest.json",
+      "sha256": "bdc1d02cfa69f9901341ae5662cee452e071554d9dc747f689e8bed852aaebcb",
+      "bytes": 4994
+    },
+    {
+      "file": "/tmp/cg-msdos/ackpkg/manifest.json",
+      "sha256": "00780bc147858c5daba17ef872b72e961c51e6428c612525dc4d69821341ff76",
+      "bytes": 209923
+    },
+    {
+      "file": "/tmp/cg-msdos/ack-wasm.zip",
+      "sha256": "d771df54b729323ff66ff60f0c8a6478c58b7c3dfe46df85f41c8a82e53b6306",
+      "bytes": 13665316
+    }
+  ],
+  "runnerSources": {
+    "nativeAck": "566b073d5025aff825ed30fa6d0ed08dcf3e4bff",
+    "wasmAck": "5c3397562c445045bc0b906ef22dd87c2696dc59",
+    "wasmCowgol": "a5d3f6013aa7fe2cfa1761563de622dad2ce7fa1",
+    "nativeCowgol": "a5d3f6013aa7fe2cfa1761563de622dad2ce7fa1"
+  },
+  "cowgolZipSha256": "246c191388a895826580f00549da50f4b551021d26ff756e2996034842114e76",
+  "harnessCommit": "e3b717cab6e4bc3397ae7a8c49f628537eaa3b99",
+  "nativeCowgolBuild": {
+    "CC": "gcc",
+    "HOSTCC": "gcc",
+    "AR": "ar",
+    "HOSTAR": "ar",
+    "compilerVersion": "14.2.0",
+    "generatedC": "All six generated inputs match the hashes in ../toolchain.json."
+  }
+}

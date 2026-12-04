@@ -1,0 +1,87 @@
+{
+  "harnessRevision": "566b073d5025aff825ed30fa6d0ed08dcf3e4bff",
+  "emulatorSha256": "bbd53de9caa572c3712b5578476e26b20f4003a171e068f965aede2c456f9d9c",
+  "launcherSha256": "8b1a021589d0cd33ae38ec117e009bad3e81e524d1093c7a365ec351af17d24f",
+  "cases": {
+    "unexpected_guest_status": {
+      "programHex": "b8074ccd21",
+      "sha256": "41f99c45e501f4a3c107d4b458ae28d22dcdba938ad334d57afba3e4f139543f",
+      "expectedStdoutHex": "",
+      "detail": "DOS termination word must be exactly 00 00",
+      "cell": {
+        "artifactSha256": "41f99c45e501f4a3c107d4b458ae28d22dcdba938ad334d57afba3e4f139543f",
+        "executed": true
+      },
+      "guestStatus": "0700",
+      "guestStderrHex": "",
+      "guestStdoutHex": "",
+      "hostExit": 0,
+      "timedOut": false
+    },
+    "unexpected_guest_stdout": {
+      "programHex": "ba0c01b409cd21b8004ccd214f4b24",
+      "sha256": "c8c17e0cbfd0a8ab533554a7a4e92c6ca234fddd79331e75a2b183447786f7ed",
+      "expectedStdoutHex": "",
+      "detail": "DOS stdout does not exactly match the expected output",
+      "cell": {
+        "artifactSha256": "c8c17e0cbfd0a8ab533554a7a4e92c6ca234fddd79331e75a2b183447786f7ed",
+        "executed": true
+      },
+      "guestStatus": "0000",
+      "guestStderrHex": "",
+      "guestStdoutHex": "4f4b",
+      "hostExit": 0,
+      "timedOut": false
+    },
+    "unexpected_guest_stderr": {
+      "programHex": "bb0200b90100ba1201b440cd21b8004ccd2158",
+      "sha256": "dec6f770aa35ee886ad303b975aa0502a736b91917434c3261c3d03b9e32b599",
+      "expectedStdoutHex": "",
+      "detail": "DOS stderr must exist and be empty",
+      "cell": {
+        "artifactSha256": "dec6f770aa35ee886ad303b975aa0502a736b91917434c3261c3d03b9e32b599",
+        "executed": true
+      },
+      "guestStatus": "0000",
+      "guestStderrHex": "58",
+      "guestStdoutHex": "",
+      "hostExit": 0,
+      "timedOut": false
+    },
+    "good_stdout_wrong_digest": {
+      "programHex": "ba0c01b409cd21b8004ccd214f4b24",
+      "sha256": "c8c17e0cbfd0a8ab533554a7a4e92c6ca234fddd79331e75a2b183447786f7ed",
+      "expectedStdoutHex": "4f4b",
+      "detail": "DOS guest image differs from the Wasm compiler output",
+      "cell": {
+        "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "executed": true
+      },
+      "guestStatus": "0000",
+      "guestStderrHex": "",
+      "guestStdoutHex": "4f4b",
+      "hostExit": 0,
+      "timedOut": false
+    },
+    "fresh_success": {
+      "programHex": "ba0c01b409cd21b8004ccd214f4b24",
+      "sha256": "c8c17e0cbfd0a8ab533554a7a4e92c6ca234fddd79331e75a2b183447786f7ed",
+      "expectedStdoutHex": "4f4b",
+      "detail": null,
+      "cell": {
+        "artifactSha256": "c8c17e0cbfd0a8ab533554a7a4e92c6ca234fddd79331e75a2b183447786f7ed",
+        "executed": true,
+        "dosResultHex": "0000",
+        "stderrHex": "",
+        "stdoutSha256": "565339bc4d33d72817b583024112eb7f5cdf3e5eef0252d6ec1b9c9a94e12bb3",
+        "hostExitCode": 0,
+        "timedOut": false
+      },
+      "guestStatus": "0000",
+      "guestStderrHex": "",
+      "guestStdoutHex": "4f4b",
+      "hostExit": 0,
+      "timedOut": false
+    }
+  }
+}
