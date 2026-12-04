@@ -64,8 +64,8 @@ The paths to temporary EM files inside the JSON identify the original run.
 
 The Wasm path excludes the two fixtures that link an additional C module.
 The pc86 BIOS target excludes filesystem I/O. The MS-DOS rows establish
-build and image-format validation. Execution of these particular Wasm-built
-MS-DOS images remains open.
+build and image-format validation. The [subsequent DOSBox-X run](msdos86/README.md)
+records execution of these same images and retains the guest outputs.
 
 The [focused Python suite](ack-566b073d-em-tests.log.gz) passed all 77 methods
 with zero skips. It used a fresh build of the workflow's native ACK revision,

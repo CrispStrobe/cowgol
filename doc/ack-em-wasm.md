@@ -94,8 +94,8 @@ output and requires a zero host exit, normal guest termination with exit code
 zero (`00 00`), empty guest stderr, and the expected stdout with only CRLF
 folded to LF. The JSON report records the digest of the original stdout
 bytes, the termination word and the runner inputs. Omitting the DOS options
-keeps MS-DOS as an image-format check. Both optimization settings include
-the DOS filesystem fixture.
+keeps MS-DOS as an image-format check. The [MS-DOS execution record](../reports/em-browser-20261204/msdos86/README.md)
+covers all 49 eligible programs at both settings, including the filesystem fixture.
 
 Mixed Cowgol/C fixtures require a separate link path. The pc86 BIOS target
 also omits the filesystem fixture.

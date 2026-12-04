@@ -151,8 +151,13 @@ The 4 December EM05 continuation builds on the portable EM44/EM22 stages in
 the extracted Cowgol package and pinned ACK release to actual Chromium,
 Firefox and WebKit runs, in pages and dedicated module workers at both
 requested optimization levels. The Node corpus separately compares native EM
-and executes the broader destination matrix. Mixed Cowgol/C browser linking,
-versioned publication, source stepping and downstream adoption remain open.
+and executes the broader destination matrix. The [MS-DOS execution record](reports/em-browser-20261204/msdos86/README.md)
+covers the same 98 Wasm-produced COM images previously checked for format.
+Each of the 49 eligible EM22 programs ran in DOSBox-X at both optimization
+settings, including the filesystem fixture. CI uses the pinned ACK guest-status
+launcher to compare output and verify normal guest termination. Mixed Cowgol/C
+browser linking, versioned publication, source stepping and downstream
+adoption remain open.
 
 SC05 must inventory the newly selected ACK stages, startup/libraries, build
 tools and runners. The normal route retains qualified permissive providers;
