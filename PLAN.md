@@ -25,6 +25,18 @@ Physical autoboot and the external BBC assembler used by `!BOOT` remain open.
 [Build and run the disk](doc/core-build.md#build-the-bbc-tube-compiler-disk) ·
 [L05-BBC qualification](doc/wasm-portability-roadmap.md#bbc-tube-self-host-disk)
 
+## Native desktop SDK 0.1.0 release request — 4 December 2026
+
+[PR #99](https://github.com/CrispStrobe/cowgol/pull/99) merged on `master`
+at `8883be66`, also mirrored to `main`. The [0.1.0 request](releases/desktop-sdk/request.json)
+uses the four original SDK uploads from its qualified checkout `e699d17b`.
+Both commits have the same parents and tree. All 46 selected jobs passed.
+The [release replay](reports/desktop-sdk-20261204/release-0.1.0/README.md)
+verified all four downloads and ran 50 native executions on a fresh Linux
+x86-64 consumer. The release workflow exercises the preview on four native
+hosts. Merging the request starts publication and a fresh public-download
+sample on each host. Browser SDKs have a separate release path.
+
 ## Prior continuation: versioned desktop SDK assembly — 4 December 2026
 
 [Desktop delivery PR #76](https://github.com/CrispStrobe/cowgol/pull/76)
