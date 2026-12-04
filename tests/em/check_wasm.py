@@ -15,6 +15,7 @@ beside the EM and are reported as skipped here.
 """
 
 import argparse
+import hashlib
 import importlib.util
 import json
 from pathlib import Path
@@ -78,11 +79,62 @@ def make_plan(args, model, work):
                 skipped.append({"name": name, "target": target, "reason": "destination exclusion"})
                 continue
             expected = expected_output(directory, name, target)
-            for optimize in (False, True) if target != model else (False,):
+            for optimize in (False, True):
                 entry["targets"].append({"target": target, "optimize": optimize,
                                          "expected": expected.decode("latin1") if target in executed else None})
         plan["programs"].append((entry, directory))
     return plan, skipped
+
+
+def verify_file(path, reported, digest):
+    if reported != str(path):
+        raise ValueError(f"missing or unexpected output path for {path.name}")
+    actual = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(65536), b""):
+            actual.update(chunk)
+    if actual.hexdigest() != digest:
+        raise ValueError(f"SHA-256 mismatch for {path.name}")
+
+
+def verify_matrix(model, plan, results, work):
+    """Check the Node report against the Python plan before accepting results."""
+    pending = {entry["name"]: entry for entry, _ in plan}
+    if not pending or not isinstance(results, list):
+        raise ValueError("expected a nonempty program plan and a result list")
+    for row in results:
+        if not isinstance(row, dict) or row.get("model") != model:
+            raise ValueError(f"unexpected program receipt for {model}")
+        name = row.get("name")
+        if not isinstance(name, str) or name not in pending:
+            raise ValueError(f"unexpected or duplicate program: {name!r}")
+        targets = pending.pop(name)["targets"]
+        cells = row.get("results")
+        if not isinstance(cells, dict):
+            raise ValueError(f"{name}: missing result map")
+        compile_error = cells.get("compile")
+        if set(cells) == {"compile"} and isinstance(compile_error, dict) and compile_error.get("pass") is False:
+            continue  # The frontend failure itself is recorded by finish().
+        expected = {target["target"] + ("-O" if target["optimize"] else ""): target["expected"] for target in targets}
+        if cells.keys() != expected.keys():
+            raise ValueError(f"{name}: missing {sorted(expected.keys() - cells.keys())}, "
+                             f"unexpected {sorted(cells.keys() - expected.keys())}")
+        verify_file(work / f"{name}-{model}.e", row.get("emFile"), row.get("emSha256"))
+        for key, stdout in expected.items():
+            cell = cells[key]
+            if not isinstance(cell, dict) or type(cell.get("pass")) is not bool:
+                raise ValueError(f"{name}:{key}: missing boolean result")
+            if not cell["pass"]:
+                continue
+            verify_file(work / f"{name}.{key}", cell.get("file"), cell.get("artifactSha256"))
+            if stdout is None:
+                if cell.get("built") is not True or cell.get("executed"):
+                    raise ValueError(f"{name}:{key}: expected an image for external validation")
+            elif (cell.get("executed") is not True or
+                  cell.get("stdoutSha256") != hashlib.sha256(stdout.encode("latin1")).hexdigest()):
+                raise ValueError(f"{name}:{key}: missing execution or incorrect stdout digest")
+    if pending:
+        raise ValueError(f"missing programs: {sorted(pending)}")
 
 
 def finish(args, model, plan, results):
@@ -91,7 +143,7 @@ def finish(args, model, plan, results):
     directories = {entry["name"]: directory for entry, directory in plan}
     for entry in results:
         name, directory = entry["name"], directories[entry["name"]]
-        if args.native_bindir and "emFile" in entry:
+        if args.native_bindir and "compile" not in entry["results"]:
             native = Path(entry["emFile"]).with_suffix(".native.e")
             try:
                 build_em.compile_em(directory / (name + ".test.cow"), native, args.native_bindir,
@@ -102,7 +154,7 @@ def finish(args, model, plan, results):
                 entry["results"]["native-em"] = {"pass": False, "detail": str(error)[-800:]}
         for key, result in entry["results"].items():
             target = key.removesuffix("-O")
-            if not result.get("built"):
+            if not result["pass"] or not result.get("built"):
                 continue
             image = Path(result["file"])
             try:
@@ -146,12 +198,21 @@ def main():
     report = {"live": [], "skipped": []}
     failures = []
     with tempfile.TemporaryDirectory(prefix="cowgol-em-wasm-check-") as temporary:
-        for model in sorted(TARGETS) if args.model == "all" else [args.model]:
+        models = sorted(TARGETS) if args.model == "all" else [args.model]
+        plans = {model: make_plan(args, model, Path(temporary) / model) for model in models}
+        scheduled = {entry["name"] for plan, _ in plans.values() for entry, _ in plan["programs"]}
+        omitted = set(args.only or []) - scheduled
+        if omitted:
+            parser.error("no runnable case for the selected model(s): " + ", ".join(sorted(omitted)))
+        if not scheduled:
+            parser.error("no runnable programs")
+        for model, (plan, skipped) in plans.items():
             work = Path(temporary) / model
-            work.mkdir()
-            plan, skipped = make_plan(args, model, work)
             report["skipped"] += skipped
             entries = plan.pop("programs")
+            if not entries and args.only:
+                continue
+            work.mkdir()
             plan["programs"] = [entry for entry, _ in entries]
             (work / "plan.json").write_text(json.dumps(plan))
             node = subprocess.run([args.node, str(HERE / "wasm-chain.mjs"), str(work / "plan.json"),
@@ -160,7 +221,12 @@ def main():
                 sys.stderr.write(node.stdout[-4000:] + node.stderr[-4000:])
                 failures.append(model + ":wasm-chain")
                 continue
-            results = json.loads((work / "results.json").read_text())
+            try:
+                results = json.loads((work / "results.json").read_text())
+                verify_matrix(model, entries, results, work)
+            except (OSError, ValueError) as error:
+                failures.append(f"{model}: incomplete or invalid WASM results: {error}")
+                continue
             failures += finish(args, model, entries, results)
             for entry in results:
                 for result in entry["results"].values():
@@ -175,6 +241,9 @@ def main():
                 print("  " + result["detail"].replace("\n", "\n  "))
     for item in report["skipped"]:
         print("SKIP %s %s %s" % (item["name"], item.get("model", item.get("target")), item["reason"]))
+    report["failures"] = failures
+    for failure in failures:
+        print("FAIL " + failure, file=sys.stderr)
     if args.output:
         args.output.write_text(json.dumps(report, indent=2) + "\n")
     print("%d failure(s)" % len(failures))
