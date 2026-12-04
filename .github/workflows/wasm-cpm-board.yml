@@ -25,6 +25,11 @@ on:
       - 'tests/test_cowasm8080.py'
       - 'tests/cowasmz80/**'
       - 'tests/test_cowasmz80.py'
+      # EM-only paths are qualified by ack-em.yml.
+      - '!rt/em-wasm/**'
+      - '!scripts/build-em.py'
+      - '!scripts/build-em-wasm-tools.py'
+      - '!scripts/em_image.py'
   pull_request:
     paths:
       - '.github/workflows/wasm-cpm-board.yml'
@@ -48,6 +53,11 @@ on:
       - 'tests/test_cowasm8080.py'
       - 'tests/cowasmz80/**'
       - 'tests/test_cowasmz80.py'
+      # EM-only paths are qualified by ack-em.yml.
+      - '!rt/em-wasm/**'
+      - '!scripts/build-em.py'
+      - '!scripts/build-em-wasm-tools.py'
+      - '!scripts/em_image.py'
   workflow_dispatch:
 
 concurrency:

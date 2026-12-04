@@ -19,6 +19,13 @@ on:
       - 'scripts/**'
       - 'tests/**'
       - 'doc/production-dependencies.json'
+      # EM-only paths are qualified by ack-em.yml.
+      - '!tests/em/**'
+      - 'tests/em/fixtures/**'
+      - '!rt/em-wasm/**'
+      - '!scripts/build-em.py'
+      - '!scripts/build-em-wasm-tools.py'
+      - '!scripts/em_image.py'
   pull_request:
     paths:
       - '.github/workflows/lx386-llvm.yml'
@@ -36,6 +43,13 @@ on:
       - 'scripts/**'
       - 'tests/**'
       - 'doc/production-dependencies.json'
+      # EM-only paths are qualified by ack-em.yml.
+      - '!tests/em/**'
+      - 'tests/em/fixtures/**'
+      - '!rt/em-wasm/**'
+      - '!scripts/build-em.py'
+      - '!scripts/build-em-wasm-tools.py'
+      - '!scripts/em_image.py'
   workflow_dispatch:
 
 permissions:
