@@ -2,7 +2,7 @@ name: CP/M WebAssembly reference emulator
 
 on:
   push:
-    branches: [main, master, 'work/wasm-cpm-replay-*']
+    branches: [master, 'work/wasm-cpm-replay-*']
     paths:
       - '.github/workflows/cpmemu-wasm.yml'
       - '.gitignore'

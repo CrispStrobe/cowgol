@@ -2,7 +2,7 @@ name: Cowgol CP/M WASM and bw-board
 
 on:
   push:
-    branches: [main, master]
+    branches: [master]
     paths:
       - '.github/workflows/wasm-cpm-board.yml'
       - 'Makefile'

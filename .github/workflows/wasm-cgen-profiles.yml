@@ -2,7 +2,7 @@ name: Portable C compiler profiles
 
 on:
   push:
-    branches: [main, master]
+    branches: [master]
     paths:
       - '.github/workflows/wasm-cgen-profiles.yml'
       - '.gitattributes'
