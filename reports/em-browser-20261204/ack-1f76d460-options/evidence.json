@@ -1,0 +1,88 @@
+{
+  "sourceCommit": "1f76d460effc490250c2af273e36cae031c06471",
+  "release": "https://github.com/CrispStrobe/ack/releases/tag/brickwright-wasm-1f76d460effc490250c2af273e36cae031c06471",
+  "archiveBytes": 13653299,
+  "archiveSha256": "eed9ddd19cc378295676ab2d8e80c87228c8d95db0665fea5611932859214366",
+  "manifestSha256": "c1bee239dbbeabd33a9b6cb4361141a61965a179bf7173e0441e10c3c260ccd5",
+  "node": "v24.22.3",
+  "fixtureSha256": {
+    "mixed22.e": "d882621f2299c35010e8dd4587895884fdd10b987d08f2a0949954c68cb1b2fc",
+    "mixed44.e": "3e5cc137caf185eadf17b5044d3fddea3cf39f03382eb17cf65e08d0c3d6cc67",
+    "mixed_c.c": "72326153ccb9d314be6b2b85724da0c694fc2ab25cf544b8a05679d8854fd9f8",
+    "mixed.stdout": "e445d9315c9e40e2159160d7d8331a4d7936d802cc11bfd3b2bbcff589a53e9b"
+  },
+  "runs": [
+    {
+      "model": "em22",
+      "requested": "omitted",
+      "optimizerPrograms": [
+        "/ack/lib/ack/em_opt",
+        "/ack/lib/ack/em_opt"
+      ],
+      "imageSha256": "79f27fa349d7abd7a58cc601018acd761d2565ec6542f8c2866325d255db2603",
+      "guestExit": 42,
+      "stdout": "mixed from C\n",
+      "stderr": ""
+    },
+    {
+      "model": "em22",
+      "requested": 0,
+      "optimizerPrograms": [
+        "/ack/lib/ack/em_opt",
+        "/ack/lib/ack/em_opt"
+      ],
+      "imageSha256": "79f27fa349d7abd7a58cc601018acd761d2565ec6542f8c2866325d255db2603",
+      "guestExit": 42,
+      "stdout": "mixed from C\n",
+      "stderr": ""
+    },
+    {
+      "model": "em22",
+      "requested": 1,
+      "optimizerPrograms": [
+        "/ack/lib/ack/em_opt",
+        "/ack/lib/ack/em_opt"
+      ],
+      "imageSha256": "79f27fa349d7abd7a58cc601018acd761d2565ec6542f8c2866325d255db2603",
+      "guestExit": 42,
+      "stdout": "mixed from C\n",
+      "stderr": ""
+    },
+    {
+      "model": "em44",
+      "requested": "omitted",
+      "optimizerPrograms": [
+        "/ack/lib/ack/em_opt",
+        "/ack/lib/ack/em_opt"
+      ],
+      "imageSha256": "055936230af9b6bf8dd9336957790fedbd9bee88bff6febdf9c1184a9449495a",
+      "guestExit": 42,
+      "stdout": "mixed from C\n",
+      "stderr": ""
+    },
+    {
+      "model": "em44",
+      "requested": 0,
+      "optimizerPrograms": [
+        "/ack/lib/ack/em_opt",
+        "/ack/lib/ack/em_opt"
+      ],
+      "imageSha256": "055936230af9b6bf8dd9336957790fedbd9bee88bff6febdf9c1184a9449495a",
+      "guestExit": 42,
+      "stdout": "mixed from C\n",
+      "stderr": ""
+    },
+    {
+      "model": "em44",
+      "requested": 1,
+      "optimizerPrograms": [
+        "/ack/lib/ack/em_opt",
+        "/ack/lib/ack/em_opt"
+      ],
+      "imageSha256": "055936230af9b6bf8dd9336957790fedbd9bee88bff6febdf9c1184a9449495a",
+      "guestExit": 42,
+      "stdout": "mixed from C\n",
+      "stderr": ""
+    }
+  ]
+}
