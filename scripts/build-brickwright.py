@@ -64,6 +64,8 @@ def build(entry, output_root):
             command.append(source)
         if kind in ("cgen", "avr"):
             command += ["--profile", entry["profile"]]
+            if kind == "avr":
+                command += ["--avr-console", entry["avrConsole"]]
             c_name = next(name for name in entry["files"] if name.endswith(".c"))
             run(command + ["--emit", "c", "-o", work / c_name])
             if kind == "avr":
@@ -71,7 +73,7 @@ def build(entry, output_root):
                 options = CGEN.parse_args([str(source), "--profile", entry["profile"], "--cc", compiler,
                                            "-o", str(work / "program.elf")])
                 runtime = runpy.run_path(str(ROOT / "scripts/avr_runtime.py"))
-                runtime["build"](work, CGEN.AVR_PROFILES[entry["profile"]], compiler,
+                runtime["build"](work, CGEN.AVR_PROFILES[entry["profile"]], entry["avrConsole"], compiler,
                                  [*CGEN.C_FLAGS, *options.cflag], ROOT / "rt/cgen",
                                  os.environ.get("AVR_OBJCOPY", "avr-objcopy"))
             else:

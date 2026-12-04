@@ -741,7 +741,8 @@
         "rt/cgen-avr/COPYING.gcc-runtime": "COPYING.gcc-runtime",
         "rt/cgen-avr/COPYING.gcc-exception": "COPYING.gcc-exception",
         "rt/cgen-avr/NOTICE.avr-runtime-sources": "NOTICE.avr-runtime-sources"
-      }
+      },
+      "avrConsole": "usart0"
     },
     {
       "id": "arduino-nano",
@@ -774,7 +775,8 @@
         "rt/cgen-avr/COPYING.gcc-runtime": "COPYING.gcc-runtime",
         "rt/cgen-avr/COPYING.gcc-exception": "COPYING.gcc-exception",
         "rt/cgen-avr/NOTICE.avr-runtime-sources": "NOTICE.avr-runtime-sources"
-      }
+      },
+      "avrConsole": "usart0"
     },
     {
       "id": "atmega168p",
@@ -807,7 +809,8 @@
         "rt/cgen-avr/COPYING.gcc-runtime": "COPYING.gcc-runtime",
         "rt/cgen-avr/COPYING.gcc-exception": "COPYING.gcc-exception",
         "rt/cgen-avr/NOTICE.avr-runtime-sources": "NOTICE.avr-runtime-sources"
-      }
+      },
+      "avrConsole": "usart0"
     },
     {
       "id": "eater6502",
@@ -952,7 +955,8 @@
         "rt/cgen-avr/COPYING.gcc-runtime": "COPYING.gcc-runtime",
         "rt/cgen-avr/COPYING.gcc-exception": "COPYING.gcc-exception",
         "rt/cgen-avr/NOTICE.avr-runtime-sources": "NOTICE.avr-runtime-sources"
-      }
+      },
+      "avrConsole": "usart0"
     },
     {
       "id": "cpm8080",

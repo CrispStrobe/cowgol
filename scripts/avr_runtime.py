@@ -148,7 +148,7 @@ def distributor_notices(work, override, packages):
     return records
 
 
-def build(work, profile, compiler, flags, include, objcopy):
+def build(work, profile, console, compiler, flags, include, objcopy):
     work = work.resolve()
     cc = shlex.split(compiler)
     if not cc:
@@ -163,7 +163,7 @@ def build(work, profile, compiler, flags, include, objcopy):
                    cwd=work, check=True)
     archiver = output([*cc, "-print-prog-name=ar"], work).decode().strip()
     receipt = {
-        "schemaVersion": 1, "mcu": profile["mcu"],
+        "schemaVersion": 1, "mcu": profile["mcu"], "avrConsole": console,
         "compiler": output([*cc, "--version"], work).decode().splitlines()[0],
         "archiver": output([archiver, "--version"], work).decode().splitlines()[0],
         "objcopy": output([objcopy, "--version"], work).decode().splitlines()[0],
@@ -182,6 +182,8 @@ def verify_bundle(directory, contract, receipt):
            "arduino-mega": "atmega2560", "atmega168p": "atmega168p"}[contract["profile"]]
     if receipt["schemaVersion"] != 1 or receipt["mcu"] != mcu:
         raise ValueError("AVR attribution does not identify this MCU")
+    if receipt.get("avrConsole") != contract["avrConsole"]:
+        raise ValueError("AVR console route differs from the catalog")
     for name in ("application.o", "program.c", "program.elf", "program.hex", "program.map"):
         if receipt["artifacts"][name] != digest((directory / name).read_bytes()):
             raise ValueError(f"AVR evidence does not match {name}")
