@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Assemble a selected BBC Tube Cowgol program into a flat $0400 image.
 
-The raw image contains writable code and initialized data. Trailing zero-page
-and static workspace labels retain their addresses without increasing its size.
+The raw image contains writable code and initialized data. Trailing static
+workspace retains its address without increasing the file size.
 SPDX-License-Identifier: BSD-2-Clause
 """
 import argparse
