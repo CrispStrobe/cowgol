@@ -6,6 +6,7 @@ Cowgol is a small-system language and compiler toolchain spanning historical com
 
 | Task | Guide |
 | --- | --- |
+| Follow a build recipe for C, firmware, or WebAssembly | [Compilation workflows](compilation-workflows.md) |
 | Compile a first program or export standalone C | [Getting started](../README.md#quick-start), [portable compilation and target selection](portability.md) |
 | Choose a desktop compiler host and native application route | [Desktop host/application matrix](native-host-build.md#desktop-host-and-application-matrix), [desktop delivery gates](ack-em-roadmap.md#deliver-desktop-tools-and-applications-through-cgen) |
 | Learn the language | [Language reference](language.md), [FAQ](faq.md), [examples](../examples) |
@@ -59,6 +60,6 @@ The `brickwright/` make namespace and many guide filenames retain their historic
 
 ## Contributing
 
-Start from [the repository map and contribution guide](../README.md#repository-map-and-contributing). Changes to the compiler must account for the original Cowgol sources and the generated C bootstrap. Changes to ports must define runtime/ABI, startup, memory and loader contracts, declare the artifacts and add meaningful execution or explicitly scoped build/host checks. Use public, minimized regression fixtures rather than redistributing application-corpus files with uncertain licensing.
+Start from [the repository map and contribution guide](compilation-workflows.md#repository-map-and-contributing). Changes to the compiler must account for the original Cowgol sources and the generated C bootstrap. Changes to ports must define runtime/ABI, startup, memory and loader contracts, declare the artifacts and add meaningful execution or explicitly scoped build/host checks. Use public, minimized regression fixtures rather than redistributing application-corpus files with uncertain licensing.
 
-The [upstream language and compiler](https://github.com/davidgiven/cowgol) are the foundation. Consult [COPYING](../COPYING) and the component notices described in [credits and licenses](../README.md#credits-and-licenses) when distributing artifacts.
+The [upstream language and compiler](https://github.com/davidgiven/cowgol) are the foundation. Consult [COPYING](../COPYING) and the component notices described in [credits and licenses](credits-and-licenses.md) when distributing artifacts.
