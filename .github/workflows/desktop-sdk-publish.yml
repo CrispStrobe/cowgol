@@ -6,6 +6,8 @@ on:
       - '.github/workflows/desktop-sdk-publish.yml'
       - 'scripts/publish-desktop-sdk.py'
       - 'tests/test_desktop_sdk_publication.py'
+      - 'tests/qualify_desktop_sdk_download.py'
+      - 'tests/test_desktop_sdk_download.py'
       - 'releases/desktop-sdk/request.json'
   push:
     branches: [master]
@@ -17,6 +19,9 @@ permissions:
 
 jobs:
   check:
+    outputs:
+      preview: ${{ steps.replay.outputs.preview }}
+      manifest: ${{ steps.replay.outputs.manifest }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -29,8 +34,11 @@ jobs:
         with:
           persist-credentials: false
       - name: Check release source, gate, tag and download handling
-        run: python3 tests/test_desktop_sdk_publication.py -v
+        run: |
+          python3 tests/test_desktop_sdk_publication.py -v
+          python3 tests/test_desktop_sdk_download.py -v
       - name: Replay a proposed release request with read-only credentials
+        id: replay
         if: github.event_name == 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -39,10 +47,22 @@ jobs:
           request=releases/desktop-sdk/request.json
           changed=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/files" --jq '.[].filename')
           if grep -Fxq "$request" <<< "$changed"; then
-            python3 scripts/publish-desktop-sdk.py --verify-only "$request"
+            output="$RUNNER_TEMP/sdk-preview"
+            python3 scripts/publish-desktop-sdk.py --verify-only "$request" --output "$output"
+            echo "preview=sdk-preview-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+            echo "manifest=$(sha256sum "$output/release.json" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
           fi
+      - name: Share the verified candidate archives with the native runners
+        if: steps.replay.outputs.preview != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.replay.outputs.preview }}
+          path: ${{ runner.temp }}/sdk-preview/
+          if-no-files-found: error
 
   publish:
+    outputs:
+      manifest: ${{ steps.release.outputs.manifest }}
     needs: check
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
     permissions:
@@ -60,6 +80,70 @@ jobs:
         with:
           persist-credentials: false
       - name: Assemble four qualified SDKs and verify their published bytes
+        id: release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/publish-desktop-sdk.py releases/desktop-sdk/request.json
+        run: |
+          output="$RUNNER_TEMP/sdk-release"
+          python3 scripts/publish-desktop-sdk.py releases/desktop-sdk/request.json --output "$output"
+          echo "manifest=$(sha256sum "$output/release.json" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+
+  exercise-download:
+    needs: [check, publish]
+    if: >-
+      !cancelled() && needs.check.result == 'success' &&
+      ((github.event_name == 'pull_request' && needs.check.outputs.preview != '') ||
+       needs.publish.result == 'success')
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { host: linux-x86_64, runner: ubuntu-24.04 }
+          - { host: linux-aarch64, runner: ubuntu-24.04-arm }
+          - { host: macos-x86_64, runner: macos-15-intel }
+          - { host: macos-arm64, runner: macos-15 }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 12
+    env:
+      SDK_HOST: ${{ matrix.host }}
+      MANIFEST_SHA256: ${{ needs.publish.outputs.manifest || needs.check.outputs.manifest }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the external Linux C provider
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang lld libclang-rt-dev musl-dev
+      - name: Fetch the verified release preview
+        if: github.event_name == 'pull_request'
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.check.outputs.preview }}
+          path: ${{ runner.temp }}/download
+      - name: Fetch public assets from the versioned release
+        if: github.event_name != 'pull_request'
+        shell: bash
+        run: |
+          version=$(jq -er .version releases/desktop-sdk/request.json)
+          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/cowgol-sdk-v$version"
+          mkdir "$RUNNER_TEMP/download"
+          cd "$RUNNER_TEMP/download"
+          for file in release.json "cowgol-sdk-$version-$SDK_HOST.zip"; do
+            curl -fsSL --retry 3 -o "$file" "$url/$file"
+          done
+      - name: Compile and run the bundled sample with the relocated download
+        shell: bash
+        run: |
+          python3 tests/qualify_desktop_sdk_download.py "$RUNNER_TEMP/download" \
+            --host "$SDK_HOST" --manifest-sha256 "$MANIFEST_SHA256" > "$RUNNER_TEMP/consumer.json"
+          cat "$RUNNER_TEMP/consumer.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sdk-consumer-${{ matrix.host }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/consumer.json
+          if-no-files-found: error
