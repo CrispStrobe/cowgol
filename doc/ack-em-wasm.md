@@ -171,6 +171,23 @@ exact Cowgol package, ACK release, three browser receipts and per-model corpus
 results. The versioned product release and downstream Brickwright adoption
 remain open.
 
+### Qualification of optimizer stages and counted stops
+
+For suppliers that contain ACK #165, check the stage trace for an omitted
+option, explicit zero and level one. Record the two finite-program image
+hashes, prove omitted and explicit zero agree, and execute each actual image.
+For ACK #166, cross-check the interpreter's reported instruction count and
+next EM text offset against the guest diagnostic. The last refusing budget
+and first successful budget must be adjacent, and the same runner must
+recover on the next request. Check both models in a page and a module worker.
+A source-addressed review archive can qualify this protocol before the
+versioned supplier release is available. Keep both package identities explicit.
+
+The [three-browser and native results](../reports/em-counted-budget-20261204/README.md)
+record the actual images and fixture-specific instruction budgets on the combined
+ACK review build. Pass `--require-optimizer-stages --require-counted-stops` to
+`tests/em/check_browser.py` with a supplier that implements both contracts.
+
 
 ### EM05 mixed C and Cowgol execution
 
