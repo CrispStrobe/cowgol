@@ -1,0 +1,96 @@
+name: Cowgol with the reduced ACK EM supplier
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, labeled]
+    paths:
+      - '.github/workflows/ack-em-profile.yml'
+permissions:
+  contents: read
+concurrency:
+  group: ack-em-profile-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+env:
+  ACK_PROFILE_REVISION: 0f28e67c3b9b44fa718d50a11f4ef2149806db7a
+jobs:
+  corpus:
+    if: ${{ github.event_name == 'workflow_dispatch' || ((contains(github.event.pull_request.labels.*.name, 'ci:ack') || contains(github.event.pull_request.labels.*.name, 'ci:full')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:ack' || github.event.label.name == 'ci:full')) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: ./.github/actions/build-metadata
+      - uses: actions/checkout@v4
+        with:
+          repository: CrispStrobe/ack
+          ref: ${{ env.ACK_PROFILE_REVISION }}
+          path: .obj/ack-supplier
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: emscripten-core/emsdk
+          ref: 7e1b0f258bba6269d03a505fb448f9eb91aa31ab
+          path: .obj/emsdk
+      - name: Install host and guest-test prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang lld llvm libclang-rt-dev musl-dev ninja-build lua5.4 nasm \
+            bison flex lua5.3 libconfig-dev pkg-config qemu-user \
+            $(python3 .obj/ack-supplier/scripts/fetch-dos-test-deps.py --apt-dependencies)
+          python3 -m pip install libconf==2.0.1
+          python3 .obj/ack-supplier/scripts/fetch-dos-test-deps.py --output "$RUNNER_TEMP/dos-deps"
+      - name: Build and verify the supplier archive
+        run: |
+          .obj/emsdk/emsdk install 4.0.23
+          .obj/emsdk/emsdk activate 4.0.23
+          source .obj/emsdk/emsdk_env.sh
+          cd .obj/ack-supplier
+          test "$(git rev-parse HEAD)" = "$ACK_PROFILE_REVISION"
+          profile=.obj/wasm/profiles/external-em
+          python3 scripts/build-wasm.py --profile external-em
+          python3 tests/wasm/external-em-package.py "$profile/ack-external-em-wasm.zip"
+          test "$(jq -er '.source | select(.dirty == false) | .revision' "$profile/build-receipt.json")" = "$ACK_PROFILE_REVISION"
+          test "$(jq -er .archive.sha256 "$profile/build-receipt.json")" = "$(sha256sum "$profile/ack-external-em-wasm.zip" | cut -d' ' -f1)"
+          python3 -m zipfile -e "$profile/ack-external-em-wasm.zip" "$RUNNER_TEMP/ack-wasm"
+          make AB_SANDBOX=no plat/pc86/emu/+emu
+      - name: Build Cowgol and execute its eligible corpus on six destinations
+        run: |
+          .obj/emsdk/emsdk install 3.1.64
+          .obj/emsdk/emsdk activate 3.1.64
+          source .obj/emsdk/emsdk_env.sh
+          python3 scripts/build-em-wasm-tools.py --jobs "$(nproc)" -o dist/em-wasm-tools
+          source "$RUNNER_TEMP/dos-deps/env.sh"
+          ack_source="$PWD/.obj/ack-supplier"
+          python3 tests/em/check_wasm.py --cowgol-package dist/em-wasm-tools \
+            --ack-package "$RUNNER_TEMP/ack-wasm" --native-bindir bin \
+            --pc86-runner "$ack_source/.obj/plat/pc86/emu/+emu/emu" --linux386-runner "$(command -v qemu-i386)" \
+            --dosbox "$ACK_DOSBOX" --ack "$ack_source/.obj/wasm/profiles/external-em/native/staging/bin/ack" \
+            --ack-source "$ack_source" --dos-dependency-receipt "$RUNNER_TEMP/dos-deps/provisioning.json" \
+            --output .obj/em-profile-corpus.json
+      - name: Check the extracted package pair in real pages and workers
+        run: |
+          python3 -m pip install playwright==1.62.0
+          python3 -m playwright install --with-deps chromium firefox webkit
+          for engine in chromium firefox webkit; do
+            python3 tests/em/check_browser.py --browser "$engine" --ack-package "$RUNNER_TEMP/ack-wasm" \
+              --cowgol-package dist/em-wasm-tools --cowgol-revision "$(git rev-parse HEAD)" \
+              --ack-revision "$ACK_PROFILE_REVISION" --output ".obj/em-profile-$engine.json"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cowgol-external-em-profile-${{ github.sha }}
+          path: |
+            .obj/ack-supplier/.obj/wasm/profiles/external-em/ack-external-em-wasm.zip
+            .obj/ack-supplier/.obj/wasm/profiles/external-em/build-receipt.json
+            .obj/em-profile-*.json
+            dist/em-wasm-tools.zip
+            dist/em-wasm-tools/manifest.json
+          include-hidden-files: true
+          if-no-files-found: error
