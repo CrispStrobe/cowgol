@@ -1,0 +1,253 @@
+{
+  "producerRun": 47308764833,
+  "packages": [
+    {
+      "host": {
+        "architecture": "arm64",
+        "system": "Darwin"
+      },
+      "source": {
+        "commit": "6f41aa07194bb17e39d04606629bfb963e0d96f1",
+        "dirty": false,
+        "tree": "6efa18e3cca0de7ebca8242484368cf1c98c5fab"
+      },
+      "actionsArtifactId": 15836868990,
+      "outerSha256": "224bea86de5720c8b374bcb7814986c09df891202a6a27ac80f46c0fe03bd56d",
+      "sdkSha256": "ab57b74c6a613f144de912280b38bd7aa7bbf91324b41f240241285cfed49563",
+      "externalPrerequisites": [
+        "Python 3.10+",
+        "apple-clang"
+      ],
+      "notices": {
+        "COPYING": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+      },
+      "executables": {
+        "libexec/cowbe": {
+          "bytes": 253240,
+          "sha256": "55285ff1874686c47a463cef944f859e52e80e0bb91ad119f5d723a1300b2ec6",
+          "format": "Mach-O 64-bit",
+          "dynamicLoader": [
+            "/usr/lib/dyld"
+          ],
+          "loadDylibs": [
+            "/usr/lib/libSystem.B.dylib"
+          ]
+        },
+        "libexec/cowfe": {
+          "bytes": 327144,
+          "sha256": "a790c376c8761331457d1a43eab580c6734b0f950b839f8ab69f86b6fe123fe8",
+          "format": "Mach-O 64-bit",
+          "dynamicLoader": [
+            "/usr/lib/dyld"
+          ],
+          "loadDylibs": [
+            "/usr/lib/libSystem.B.dylib"
+          ]
+        },
+        "libexec/cowlink": {
+          "bytes": 114576,
+          "sha256": "9c43c1bbe01825f24dbfbf801d0c0f1daf9e70d77a1d150cc16b4cdf4ba59936",
+          "format": "Mach-O 64-bit",
+          "dynamicLoader": [
+            "/usr/lib/dyld"
+          ],
+          "loadDylibs": [
+            "/usr/lib/libSystem.B.dylib"
+          ]
+        },
+        "libexec/cowwrap": {
+          "bytes": 93184,
+          "sha256": "ca3b7373886b758963cb799d90f2e950d4842f2d47928c59647320de3e3fd922",
+          "format": "Mach-O 64-bit",
+          "dynamicLoader": [
+            "/usr/lib/dyld"
+          ],
+          "loadDylibs": [
+            "/usr/lib/libSystem.B.dylib"
+          ]
+        }
+      }
+    },
+    {
+      "host": {
+        "architecture": "x86_64",
+        "system": "Darwin"
+      },
+      "source": {
+        "commit": "6f41aa07194bb17e39d04606629bfb963e0d96f1",
+        "dirty": false,
+        "tree": "6efa18e3cca0de7ebca8242484368cf1c98c5fab"
+      },
+      "actionsArtifactId": 15832774579,
+      "outerSha256": "5fd2782c77474d140aa2b8fa43d0fa435e9ac04349e25071e3b0abfa658bbdad",
+      "sdkSha256": "ad89530b994f46b340556308c564b3da84454264c39dad48f18a88c61457902e",
+      "externalPrerequisites": [
+        "Python 3.10+",
+        "apple-clang"
+      ],
+      "notices": {
+        "COPYING": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+      },
+      "executables": {
+        "libexec/cowbe": {
+          "bytes": 226416,
+          "sha256": "a70b46a0ffa352339207c1ae360aef4a905c6de41a1f255cc517b1ec3b8befaf",
+          "format": "Mach-O 64-bit",
+          "dynamicLoader": [
+            "/usr/lib/dyld"
+          ],
+          "loadDylibs": [
+            "/usr/lib/libSystem.B.dylib"
+          ]
+        },
+        "libexec/cowfe": {
+          "bytes": 324472,
+          "sha256": "f175e036a408807a5358361cbd8c0211fe99a441ad99b667119407b79de73d19",
+          "format": "Mach-O 64-bit",
+          "dynamicLoader": [
+            "/usr/lib/dyld"
+          ],
+          "loadDylibs": [
+            "/usr/lib/libSystem.B.dylib"
+          ]
+        },
+        "libexec/cowlink": {
+          "bytes": 88968,
+          "sha256": "9ec0f5213f28e8428261bb4f568e8bf75e151bf8b32df35433118760f1d4cdb6",
+          "format": "Mach-O 64-bit",
+          "dynamicLoader": [
+            "/usr/lib/dyld"
+          ],
+          "loadDylibs": [
+            "/usr/lib/libSystem.B.dylib"
+          ]
+        },
+        "libexec/cowwrap": {
+          "bytes": 59552,
+          "sha256": "77be086ebbba379007e24370588e998d49f690ce34e38dbe6c9a0256a35e542a",
+          "format": "Mach-O 64-bit",
+          "dynamicLoader": [
+            "/usr/lib/dyld"
+          ],
+          "loadDylibs": [
+            "/usr/lib/libSystem.B.dylib"
+          ]
+        }
+      }
+    },
+    {
+      "host": {
+        "architecture": "aarch64",
+        "system": "Linux"
+      },
+      "source": {
+        "commit": "6f41aa07194bb17e39d04606629bfb963e0d96f1",
+        "dirty": false,
+        "tree": "6efa18e3cca0de7ebca8242484368cf1c98c5fab"
+      },
+      "actionsArtifactId": 15833375810,
+      "outerSha256": "beae2bb9e74742830b6cbd3721ac1e42a83cbff25e78af783b62a45241e71000",
+      "sdkSha256": "cee324eaa977b7635cd1d833acc737a74cb7b5492bd1642fbf2234dd67a92980",
+      "externalPrerequisites": [
+        "Python 3.10+",
+        "clang-lld-static-musl"
+      ],
+      "notices": {
+        "COPYING": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4",
+        "licenses/COPYING.compiler-rt": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d",
+        "licenses/COPYING.musl": "8d51fb83b8860aca6362ccf2b4eaa71362e7c2ca54c09cdaa5da18e419ef4a91"
+      },
+      "executables": {
+        "libexec/cowbe": {
+          "bytes": 504000,
+          "sha256": "decbacb3306a56ec0f60206323cf8e667562975561a8aaab04204f5719eecd90",
+          "format": "ELF64",
+          "interpreterSegment": false,
+          "dynamicSegment": false,
+          "needed": []
+        },
+        "libexec/cowfe": {
+          "bytes": 761440,
+          "sha256": "5f781229c0accd26f31ee9b38764f77d461aadd043def004c2918c3a79eaa35f",
+          "format": "ELF64",
+          "interpreterSegment": false,
+          "dynamicSegment": false,
+          "needed": []
+        },
+        "libexec/cowlink": {
+          "bytes": 212368,
+          "sha256": "c8e8858971bc64321b9810da9cd16fd5b592d7a6ba5e72f65cabacceeded6ee7",
+          "format": "ELF64",
+          "interpreterSegment": false,
+          "dynamicSegment": false,
+          "needed": []
+        },
+        "libexec/cowwrap": {
+          "bytes": 141056,
+          "sha256": "5e16881855fa268516525337075514adf38e33154b54321c5e26b45d5107ed88",
+          "format": "ELF64",
+          "interpreterSegment": false,
+          "dynamicSegment": false,
+          "needed": []
+        }
+      }
+    },
+    {
+      "host": {
+        "architecture": "x86_64",
+        "system": "Linux"
+      },
+      "source": {
+        "commit": "6f41aa07194bb17e39d04606629bfb963e0d96f1",
+        "dirty": false,
+        "tree": "6efa18e3cca0de7ebca8242484368cf1c98c5fab"
+      },
+      "actionsArtifactId": 15833171391,
+      "outerSha256": "44cdd6a923c18dd4cf2770a9e441ae26d60a7934075facc37ed5c15f4696d6ed",
+      "sdkSha256": "309b2e3686ef0b7cd96c56095f77b2d600c5dd82f3838abeffc9a5e1bb5f6bc8",
+      "externalPrerequisites": [
+        "Python 3.10+",
+        "clang-lld-static-musl"
+      ],
+      "notices": {
+        "COPYING": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4",
+        "licenses/COPYING.compiler-rt": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d",
+        "licenses/COPYING.musl": "8d51fb83b8860aca6362ccf2b4eaa71362e7c2ca54c09cdaa5da18e419ef4a91"
+      },
+      "executables": {
+        "libexec/cowbe": {
+          "bytes": 500312,
+          "sha256": "7d8d2e902f8c284ad587f8a9a05f9810cd4578d9f91003c6ee1f1438329ce65f",
+          "format": "ELF64",
+          "interpreterSegment": false,
+          "dynamicSegment": false,
+          "needed": []
+        },
+        "libexec/cowfe": {
+          "bytes": 787112,
+          "sha256": "46712a567cab0c30533b9005e2fd70bedfd68dbe5ccd844534b935b15dee7bd5",
+          "format": "ELF64",
+          "interpreterSegment": false,
+          "dynamicSegment": false,
+          "needed": []
+        },
+        "libexec/cowlink": {
+          "bytes": 218600,
+          "sha256": "e71d69ea415159deafdc46adb251e223385c699046e5364c3d5d6bd63853761d",
+          "format": "ELF64",
+          "interpreterSegment": false,
+          "dynamicSegment": false,
+          "needed": []
+        },
+        "libexec/cowwrap": {
+          "bytes": 141800,
+          "sha256": "effa47d2dadcae15dc99030813482ffceb22bb620910655a4ec41700e2f89e27",
+          "format": "ELF64",
+          "interpreterSegment": false,
+          "dynamicSegment": false,
+          "needed": []
+        }
+      }
+    }
+  ]
+}
