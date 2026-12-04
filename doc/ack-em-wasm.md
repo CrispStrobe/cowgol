@@ -170,3 +170,21 @@ python3 tests/em/check_browser.py --browser chromium --cowgol-package dist/em-wa
 exact Cowgol package, ACK release, three browser receipts and per-model corpus
 results. The versioned product release and downstream Brickwright adoption
 remain open.
+
+
+### EM05 mixed C and Cowgol execution
+
+The interoperable path uses ACK's general Wasm release at
+`0845a65928d171aa2c0480eec968028fe7c8a7da`, which accepts named C and
+external EM entry points in one request. The reduced external-EM package
+has a different capability contract. Its six-destination qualification uses
+Cowgol-generated EM and the target runtime.
+
+The scoped acceptance work runs the repository's existing `interop` and
+`interop22` fixtures with their actual C translation units. Check calls from
+Cowgol into C with positive and negative values, the EM22 int/long boundary,
+C callbacks into Cowgol, and workspace contents after the callback. Require
+the recorded stdout and exit status on both interpreters, preserve the native
+EM byte comparison, and retain a rejection control for the missing C module.
+Record the producer digest in the resulting receipt. Record optimizer option
+values separately from actual optimizer-stage evidence under ACK #165.
