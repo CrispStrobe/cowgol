@@ -25,6 +25,19 @@ WASM_TOOLS = load_driver("build-wasm-tools.py")
 
 
 class OutputPublicationTests(unittest.TestCase):
+    def test_wasm_sdk_release_and_source_banners_require_the_same_exact_revision(self):
+        revision = "a1fe3902bf73a3802eae0357d273d0e37ea79898"
+        for tag in ("3.1.64", "3.1.64-git"):
+            with self.subTest(tag=tag), mock.patch.object(WASM_TOOLS.subprocess, "run") as compiler:
+                compiler.return_value = mock.Mock(returncode=0, stdout=f"emcc (Emscripten) {tag} ({revision})\n")
+                WASM_TOOLS.SDK.check_compiler("emcc")
+        for banner in (f"emcc 3.1.65 ({revision})", "emcc 3.1.64", "emcc 3.1.64 (" + "f" * 40 + ")",
+                       f"emcc 13.1.64 ({revision})", f"emcc 3.1.64 ({revision})-dirty"):
+            with self.subTest(banner=banner), mock.patch.object(WASM_TOOLS.subprocess, "run") as compiler:
+                compiler.return_value = mock.Mock(returncode=0, stdout=banner)
+                with self.assertRaisesRegex(ValueError, "packaging requires Emscripten"):
+                    WASM_TOOLS.SDK.check_compiler("emcc")
+
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory(prefix="cowgol publication ")
         self.addCleanup(self.temporary.cleanup)
