@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "version": "0.1.0",
+  "pullRequest": 99,
+  "sourceCommit": "8883be66ef1f85386b89f2cb732c1a6e02d5f6ea",
+  "producerCommit": "e699d17b26dfe23da59eb78a57e31073d060ffd7",
+  "sourceTree": "7db865b4ad8b5c94ea076ee9066be632ef9285a6",
+  "nativeRun": 47387488374,
+  "replayRun": 47387488500,
+  "artifacts": {
+    "macos-arm64": {
+      "id": 15881155233,
+      "sha256": "sha256:4369139c32aae367e3f779691c4b997b44899c84ada8a43bb5aecf6b6bf656ac"
+    },
+    "macos-x86_64": {
+      "id": 15869910601,
+      "sha256": "sha256:4d80d1623a4143f01c66f0a2c0afef584ff98c57f4cad9ee04a733219c7c7ed3"
+    },
+    "linux-aarch64": {
+      "id": 15868513105,
+      "sha256": "sha256:b638651afd33d7ca84a8c06431a0a738e159b16e40d9b207930b8b61499c0cc1"
+    },
+    "linux-x86_64": {
+      "id": 15868002930,
+      "sha256": "sha256:977beda9e66020ce21101ea98c10ad2eeb5493532bd054077e702fb344cf25c8"
+    }
+  }
+}
