@@ -69,7 +69,7 @@ env:
 
 jobs:
   build:
-    if: ${{ github.event_name != 'pull_request' || ((contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:repro')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:repro')) }}
+    if: ${{ github.event_name != 'pull_request' || ((contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:repro')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:repro' || github.event.label.name == 'ci:cross-host')) }}
     name: Two original-source builds / ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -171,7 +171,6 @@ jobs:
           if-no-files-found: warn
 
   compare-hosts:
-    if: ${{ github.event_name != 'pull_request' || ((contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:repro')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:repro')) }}
     name: Compare original-source Linux and macOS packages
     needs: build
     if: ${{ github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'ci:cross-host') }}

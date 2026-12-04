@@ -30,7 +30,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}-${{ (github.event.action == 'labeled' || github.event.action == 'unlabeled') && format('label-{0}', github.event.label.name) || 'code' }}
   cancel-in-progress: true
 
 # Explicit compatibility/reference cohorts retain their established providers.
@@ -44,7 +44,11 @@ env:
 
 jobs:
   sjasmplus:
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'ci:assembler-oracles')
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (contains(github.event.pull_request.labels.*.name, 'ci:assembler-oracles') &&
+       (github.event.action != 'labeled' || github.event.label.name == 'ci:assembler-oracles' ||
+        github.event.label.name == 'ci:cross-host'))
     name: SjASMPlus native Z80 oracle / ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -118,7 +122,11 @@ jobs:
           if-no-files-found: error
 
   uz80as:
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'ci:assembler-oracles')
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (contains(github.event.pull_request.labels.*.name, 'ci:assembler-oracles') &&
+       (github.event.action != 'labeled' || github.event.label.name == 'ci:assembler-oracles' ||
+        github.event.label.name == 'ci:cross-host'))
     name: uz80as native 8080 and Z80 oracle / ${{ matrix.os }}
     strategy:
       fail-fast: false

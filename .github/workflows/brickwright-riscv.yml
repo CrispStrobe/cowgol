@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: rv32-${{ github.workflow }}-${{ github.ref }}
+  group: rv32-${{ github.workflow }}-${{ github.ref }}-${{ (github.event.action == 'labeled' || github.event.action == 'unlabeled') && format('label-{0}', github.event.label.name) || 'code' }}
   cancel-in-progress: true
 
 # Explicit compatibility/reference cohorts retain their established providers.
@@ -27,7 +27,7 @@ env:
 
 jobs:
   riscv32-console:
-    if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:compiler')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:compiler')) }}
+    if: ${{ github.event_name != 'pull_request' || ((contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:compiler')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:compiler')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:

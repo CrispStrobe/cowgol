@@ -57,7 +57,7 @@ env:
 
 jobs:
   build:
-    if: ${{ github.event_name != 'pull_request' || ((contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:wasm')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:wasm')) }}
+    if: ${{ github.event_name != 'pull_request' || ((contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:wasm')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:wasm' || github.event.label.name == 'ci:cross-host')) }}
     name: Fresh SDK build and native comparison
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -119,7 +119,7 @@ jobs:
           if-no-files-found: warn
 
   node:
-    if: ${{ github.event_name != 'pull_request' || ((contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:wasm')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:wasm')) }}
+    if: ${{ github.event_name != 'pull_request' || ((contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:wasm')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:wasm' || github.event.label.name == 'ci:cross-host')) }}
     name: Node 22 / ${{ matrix.os }}
     needs: build
     runs-on: ${{ matrix.os }}

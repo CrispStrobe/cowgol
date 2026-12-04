@@ -17,7 +17,7 @@ on:
       - '!scripts/build-em-wasm-tools.py'
       - '!scripts/em_image.py'
   pull_request:
-    types: [opened, synchronize, reopened, ready_for_review, labeled]
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       # Everything except prose, recorded evidence and the EM-only files
       # that ack-em.yml qualifies.
@@ -53,7 +53,6 @@ env:
 
 jobs:
   build-linux:
-    if: ${{ github.event.action != 'labeled' }}
     # The Atari MiNT PPA publishes binutils for Noble, not every new LTS.
     # https://ppa.launchpadcontent.net/vriviere/ppa/ubuntu/dists/noble/
     runs-on: ubuntu-24.04

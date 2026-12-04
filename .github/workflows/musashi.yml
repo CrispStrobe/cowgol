@@ -61,7 +61,7 @@ env:
 
 jobs:
   native:
-    if: ${{ github.event_name != 'pull_request' || ((contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:m68k')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:m68k')) }}
+    if: ${{ github.event_name != 'pull_request' || ((contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:m68k')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:m68k' || github.event.label.name == 'ci:cross-host')) }}
     name: 68000 hosts and retained 68040 / ${{ matrix.os }}
     strategy:
       fail-fast: false

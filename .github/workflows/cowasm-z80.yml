@@ -49,7 +49,7 @@ env:
 
 jobs:
   native-opcodes:
-    if: ${{ github.event_name != 'pull_request' || ((contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:z80')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:z80')) }}
+    if: ${{ github.event_name != 'pull_request' || ((contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:z80')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:z80' || github.event.label.name == 'ci:cross-host')) }}
     name: Native opcode and failure oracles / ${{ matrix.os }}
     strategy:
       fail-fast: false

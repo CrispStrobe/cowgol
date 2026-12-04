@@ -1,32 +1,37 @@
-# CI policy: critical by default, everything else on demand
+# Pull-request CI and on-demand qualification
 
-All CrispStrobe repositories share one GitHub Actions runner pool, so a pull
-request runs only what must hold before merge:
+Cowgol shares a GitHub Actions runner pool with the other CrispStrobe
+repositories. The automatic pull-request checks are:
 
-- `C/C++ CI` → `build-linux`
-- `Cowgol isolated core and bootstrap`
-- `Brickwright C bridge` → `cgen-host` (the C output Brickwright consumes)
+- `C/C++ CI` → `build-linux`, for changes covered by its path filters
+- `Cowgol isolated core and bootstrap`, for changes covered by its path filters
+- `Brickwright C bridge` → `cgen-host`
 
-Everything else runs on `master`/`main` after merge and, on a pull request,
-on demand:
+For additional qualification, apply a label to the pull request. Workflow
+path filters still apply. The selected jobs also run on later code pushes.
 
-| Label | Workflows |
+| Label | Requested qualification |
 | --- | --- |
-| `ci:full` | everything |
-| `ci:compiler` | Brickwright target workflows (8051, embedded, retro, RV32, RP2040, targets, WASM, 6502/AVR) |
+| `ci:full` | All routine areas below, using their normal pull-request host matrices |
+| `ci:compiler` | Direct native tools on Linux x86-64 and AArch64, plus Brickwright 8051, embedded, retro, RV32, RP2040, WASM, 6502/AVR and target artifacts |
 | `ci:wasm` | CP/M WebAssembly emulator, WASM application host, portable C profiles, CP/M WASM and bw-board |
 | `ci:llvm` | Linux i386 and ARM/Thumb-2 LLVM providers |
 | `ci:m68k` | Musashi 68000 dependency isolation |
 | `ci:z80` | Owned native Z80 assembler |
 | `ci:ack` | ACK EM backends |
 | `ci:repro` | Original-source compiler reproducibility |
-| `ci:assembler-oracles`, `ci:cross-host` | as before |
+| `ci:assembler-oracles` | Optional external assembler comparisons |
+| `ci:cross-host` | Expand selected cross-host matrices to their supported hosts |
 
-Adding a label runs that workflow for the current head and for later pushes,
-without restarting the others. `workflow_dispatch` runs any of them.
+Apply the area label and `ci:cross-host` in either order. When a host
+expansion needs an artifact, its producer runs in the same workflow run.
+An unrelated label leaves the active code run and other area runs alone.
+The optional external assembler comparisons require their own label or a
+manual dispatch. A manual dispatch also runs the complete host matrix.
 
-**Batch merges.** Every merge to the default branch runs all workflows; merge
-related PRs together through one integration PR per area.
+**Batch merges.** Pushes to `master` and `main` run the routine
+qualification workflows matching the changed paths. Merge related work
+through one integration PR per area.
 
 **Fold PRs.** Before opening a PR, check for an open PR in the same area and
 push onto it. When folding, merge the default branch into the integration
