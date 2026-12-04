@@ -141,6 +141,28 @@ class PublicationTests(unittest.TestCase):
             with self.subTest(field=field), self.assertRaises(ValueError):
                 pub.validate_gate(repo, data, HEAD)
 
+    def test_source_checks_span_all_pages_and_detect_repeated_or_missing_rows(self):
+        data = request()
+        repo = GitHub()
+        path = f"commits/{HEAD}/check-runs?filter=latest&per_page=100"
+        qualified = repo.data[path]["check_runs"]
+        extras = [dict(id=1000 + i, name="other", status="completed", conclusion="skipped") for i in range(149)]
+        rows = extras + qualified
+        repo.data[path] = dict(total_count=155, check_runs=rows[:100])
+        repo.data[path + "&page=2"] = dict(total_count=155, check_runs=rows[100:])
+        self.assertEqual(len(pub.check_inventory(repo, HEAD)), 155)
+        pub.validate_gate(repo, data, HEAD)
+        for last in (dict(total_count=155, check_runs=rows[101:]),
+                     dict(total_count=155, check_runs=rows[99:154]),
+                     dict(total_count=154, check_runs=rows[100:])):
+            with self.subTest(last_count=last["total_count"]), self.assertRaises(ValueError):
+                repo.data[path + "&page=2"] = last
+                pub.validate_gate(repo, data, HEAD)
+        repo.data[path + "&page=2"] = dict(total_count=155, check_runs=[
+            *rows[100:-1], {**rows[-1], "status": "in_progress", "conclusion": None}])
+        with self.assertRaisesRegex(ValueError, "not passed"):
+            pub.validate_gate(repo, data, HEAD)
+
     def test_unexpected_outer_artifact_stops_before_downloading(self):
         repo, data = GitHub(), request()
         records = [dict(name=job + "-evidence", digest=data["artifacts"][host]["sha256"],
