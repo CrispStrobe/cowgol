@@ -10,6 +10,11 @@ the compiler stages below and their three SHA-256 entries in
 and its manifest. The [final execution and per-file comparisons](after-bootstrap.json)
 record 28 identical payloads out of 32 across the three packages. Both
 applications and the compiler passed the Node and three-browser replays.
+Both final ZIPs were downloaded from GitHub again, checked against the
+recorded digest and extracted. The applications ran six times in the
+portable host and twice under independent Node/WASI. The downloaded
+compiler executed both compiled examples and passed its missing-include
+and recovery checks.
 
 | Wasm stage | Bytes at `830c2084` | Bytes at `1dc67ba3` |
 | --- | ---: | ---: |

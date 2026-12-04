@@ -1,0 +1,15 @@
+test_bootstrap_publication_reaches_fixed_point_without_optional_sources (__main__.CoreBuildTests.test_bootstrap_publication_reaches_fixed_point_without_optional_sources) ... FAIL
+
+======================================================================
+FAIL: test_bootstrap_publication_reaches_fixed_point_without_optional_sources (__main__.CoreBuildTests.test_bootstrap_publication_reaches_fixed_point_without_optional_sources)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/dev/shm/cow-435-stale-guard/tests/test_core_build.py", line 100, in test_bootstrap_publication_reaches_fixed_point_without_optional_sources
+    self.assertEqual(first, checked_in, "regenerate the maintained bootstraps with ./update-bootstrap.sh")
+AssertionError: {'cow[18 chars]c': 'd9a11369b0ef6d9ff77c50a862c2afcb51c8d5690[301 chars]5d7'} != {'cow[18 chars]c': 'cd779f195d6482864feda53502d91e08577201d00[301 chars]b6d'}
+Diff is 774 characters long. Set self.maxDiff to None to see it. : regenerate the maintained bootstraps with ./update-bootstrap.sh
+
+----------------------------------------------------------------------
+Ran 1 test in 4.372s
+
+FAILED (failures=1)

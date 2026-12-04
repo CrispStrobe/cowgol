@@ -15,6 +15,12 @@ generated temporary numbers accounts for most of the textual diff.
 The [corrected implementation](https://github.com/CrispStrobe/cowgol/commit/1dc67ba3c908d3519555a25143e28dd43ba7bca2)
 compares the first regenerated C files with the maintained bootstrap in the
 ordinary core test, then compares the second generation with the first.
+The [isolated core run](isolated-core.json) passed both generations and all
+46 fixtures, and the newly compiled sample printed `42`. Backporting just
+the check to the earlier checkout [reproduced the intended refusal](stale-bootstrap-control.log).
+An [independent GitHub Actions regeneration](https://github.com/CrispStrobe/cowgol/actions/runs/47407558636/job/145302059779)
+began at the original source, ran two generations and returned the same four
+Git blobs committed in the repair.
 
 | Generated file | Repaired SHA-256 |
 | --- | --- |

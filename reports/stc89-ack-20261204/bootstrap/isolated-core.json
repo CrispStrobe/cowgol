@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "1dc67ba3c908d3519555a25143e28dd43ba7bca2",
+  "omittedDirectories": [
+    "third_party/amigacpm",
+    "third_party/apout",
+    "third_party/djlink",
+    "third_party/emu2",
+    "third_party/lib6502",
+    "third_party/musashi",
+    "third_party/rc2014emu",
+    "third_party/z80ex",
+    "third_party/zmac",
+    "tools/amigacpmemu",
+    "tools/ataritosemu",
+    "tools/cpmemu",
+    "tools/fuzix6303emu",
+    "tools/lx68kemu",
+    "tools/obpemu",
+    "tools/tubeemu"
+  ],
+  "checks": {
+    "bootstrap": {
+      "passed": true,
+      "sha256": {
+        "cowfe-cgen.bootstrap.c": "d9a11369b0ef6d9ff77c50a862c2afcb51c8d5690649b0e27f9b5dbe2cf78480",
+        "cowbe-cgen.bootstrap.c": "7c38c6c52f672b916b3190be04236869d83db388d280e6a497bb20297fab96e9",
+        "cowlink-cgen.bootstrap.c": "8ee669e3a8cee28dd378a17e5b6d0aa290266be352d29ee6852cb051e3977736",
+        "cowwrap.bootstrap.c": "179b5b0b9a66b3b2197b7d34a55c50bee74378f15a56e29c307f2db002fc55d7"
+      },
+      "publishedBootstrapExecution": "42\n"
+    },
+    "core": {
+      "passed": true,
+      "hostFixtureExecutions": 46,
+      "missingFullInputsRejected": true
+    }
+  }
+}
