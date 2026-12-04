@@ -2,14 +2,18 @@
 
 ## Windows x64 Cgen compiler stages
 
-The [Windows host task](doc/ack-em-roadmap.md#independent-delivery-milestones)
-starts with the checked-in Cgen bootstrap. Build the four stages as x64 PE
-executables, then use the frontend, backend and linker to compile and run a
-Cowgol program through the normal host driver. Qualify UTF-8 arguments and
-paths, binary file contents, positional reads and writes, file open modes,
-failure and recovery on native Windows. Keep this qualification independent
-of the four-host SDK release. A relocatable Windows SDK, full original-source
-fixed points and native ARM64 each have their own acceptance work.
+On Windows 10.0.20348 x64, Clang 19.1.5 built all four checked-in
+Cgen stages as AMD64 PE32+ executables. At `a9a11bc8` the driver compiled
+and ran a Cowgol program with Unicode paths and arguments, recovered after
+a failed compilation and verified binary and positional file I/O. A second
+program compiled and ran after the stages were relocated.
+[PR #104](https://github.com/CrispStrobe/cowgol/pull/104) · [Original Windows receipt](https://github.com/CrispStrobe/cowgol/blob/ac0478ba5299c377caabf6fc5a51f8b047453197/reports/windows-x64-cgen-20261204/windows-cgen-x64.json)
+
+The Linux rehearsal with STC89 PR #100 reproduced all four compiler fixed
+points and all eight board firmware and UART results. Native Windows
+execution of the combined source has its own gate. A downloadable Windows
+SDK, original-source regeneration on Windows and native ARM64 qualification
+remain open. [Combined-source report](https://github.com/CrispStrobe/cowgol/blob/1dab2037d732960a1f9bb6fdc62e3cea5814ac51/reports/windows-x64-cgen-20261204/stc89-rehearsal.md)
 
 ## Browser compiler for the STC89C52RC — 4 December 2026
 
@@ -63,6 +67,12 @@ already contains the ca65 application provider. This continuation starts at its
 history, `main` and `master` agreed at `5ce58e2f`, and #99 was the only
 open PR among 195 remote heads.
 
+The [portable BBC Tube host](doc/bbc-tube-host.md) now executes applications
+from all three backends and the disk's original compiler stages on the
+Brickwright CPUs. The [L01 qualification](reports/bbc-tube-host-20261204/README.md)
+covers the full native comparison and browser pages and workers. The
+remaining browser build step is final assembly with a packaged ca65/ld65.
+
 The new `bbc-disk` target produces a 204,800-byte DFS disk with ca65/ld65.
 The three compiler stages and the complete disk match the original
 64tass distribution. The extracted guest stages compiled the included
@@ -73,6 +83,18 @@ Physical autoboot and the external BBC assembler used by `!BOOT` remain open.
 [Download the verified disk](https://raw.githubusercontent.com/CrispStrobe/cowgol/671be6312c9dbb8a49eaae64382c7b75f7cf175f/reports/bbc-ca65-20261204/download/bbct.ssd) ·
 [Build and run the disk](doc/core-build.md#build-the-bbc-tube-compiler-disk) ·
 [L05-BBC qualification](doc/wasm-portability-roadmap.md#bbc-tube-self-host-disk)
+
+## Native desktop SDK 0.1.0 release request — 4 December 2026
+
+[PR #99](https://github.com/CrispStrobe/cowgol/pull/99) merged on `master`
+at `8883be66`, also mirrored to `main`. The [0.1.0 request](releases/desktop-sdk/request.json)
+uses the four original SDK uploads from its qualified checkout `e699d17b`.
+Both commits have the same parents and tree. All 46 selected jobs passed.
+The [release replay](reports/desktop-sdk-20261204/release-0.1.0/README.md)
+verified all four downloads and ran 50 native executions on a fresh Linux
+x86-64 consumer. The release workflow exercises the preview on four native
+hosts. Merging the request starts publication and a fresh public-download
+sample on each host. Browser SDKs have a separate release path.
 
 ## Prior continuation: versioned desktop SDK assembly — 4 December 2026
 
@@ -1068,7 +1090,7 @@ target IDs proposed in a card do not exist until implemented.
 | [F01](doc/wasm-portability-roadmap.md#f01) | Separate RP2040 flash startup and UF2 target | Native first; B04 for browser production |
 | [B05](doc/wasm-portability-roadmap.md#b05) | Browser STC89C52RC/MCS-51 firmware pipeline | C01, D03; explicit toolchain licensing |
 | [B06 child tasks](doc/wasm-portability-roadmap.md#b06) | Seven separate SDK-board compiler packages | C01, D03; STM32 pilot then one board per task |
-| [L01](doc/wasm-portability-roadmap.md#l01) | Owned 6502 core with complete BBC Tube host contract | Ready; optional MIT lib6502 retention acceptable |
+| [L01](doc/wasm-portability-roadmap.md#l01) | Owned 6502 core with complete BBC Tube host contract | [Application and compiler-disk execution qualified](doc/bbc-tube-host.md); distribution and downstream adoption open |
 | [L02](doc/wasm-portability-roadmap.md#l02) | Permissive 6303/Fuzix executor | D02 reference isolation; D03 package |
 | [L03](doc/wasm-portability-roadmap.md#l03) | Separate 68000 CPU from legacy SoftFloat/FPU closure | Bounded L03a integrated through #44 at `e39beb6e`; six jobs/five archives verified; retained FPU and D03 distribution disposition remain open |
 | [L04](doc/wasm-portability-roadmap.md#l04) | Resolve/replace Amiga CP/M linker-script provenance | Native scope integrated: L04a through #46 at `cd3a20ce`, evidence #47 at `7dc9821e`, and L04b through #48 at `303f8ea8` with exact tree `8e06fec7` after 18 actual jobs/22 archives verified; broader D03 and portable distribution remain separate |

@@ -125,7 +125,7 @@ def validate_gate(repo, request, head):
                 f"{workflow} is missing a successful current job")
 
 
-def assembled_assets(repo, request, work):
+def assembled_assets(repo, request, work, output=None):
     data = repo.get(f"actions/runs/{request['nativeRun']}/artifacts?per_page=100")
     records = data["artifacts"]
     by_name = {record["name"]: record for record in records}
@@ -144,7 +144,7 @@ def assembled_assets(repo, request, work):
         inputs.append({"host": host, "path": original.name, "sha256": expectation["sha256"]})
     index = work / "inputs.json"
     index.write_text(json.dumps({"schemaVersion": 1, "artifacts": inputs}))
-    output = work / "release"
+    output = work / "release" if output is None else output
     subprocess.run([sys.executable, str(ROOT / "scripts/assemble-desktop-sdk-release.py"),
                     "--version", request["version"], "--source-commit", request["producerCommit"],
                     "--source-tree", request["sourceTree"], "--input-index", str(index),
@@ -244,13 +244,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("request", type=Path)
     parser.add_argument("--verify-only", action="store_true", help="assemble without creating a GitHub release")
+    parser.add_argument("--output", type=Path, help="retain the six assembled assets in a new directory")
     args = parser.parse_args()
     repo = Repository(os.environ["GITHUB_REPOSITORY"])
     request = read_request(args.request.read_text())
     validate_gate(repo, request, validate_source(repo, request))
     with tempfile.TemporaryDirectory(prefix="cowgol-sdk-publication-") as temp:
         work = Path(temp)
-        assets = assembled_assets(repo, request, work)
+        assets = assembled_assets(repo, request, work, args.output)
         if not args.verify_only:
             publish(repo, request, assets, work)
 

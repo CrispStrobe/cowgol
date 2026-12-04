@@ -40,7 +40,7 @@ def mandel_reference():
     return bytes(text)
 
 
-def run_guest(tubeemu: Path, extracted: Path):
+def run_guest(tubeemu: Path, extracted: Path, observe=None):
     """Compile the shipped W.SOURCE after an intentional failed compilation."""
     tubeemu = tubeemu.resolve(strict=True)
     extracted = extracted.resolve(strict=True)
@@ -56,6 +56,8 @@ def run_guest(tubeemu: Path, extracted: Path):
                              + (result.stdout + result.stderr).decode(errors="replace"))
         runs.append({"stage": stage, "arguments": tail, "exit": result.returncode,
                      "stdout": fingerprint(result.stdout)})
+        if observe is not None:
+            observe(stage, tail, result)
         return result.stdout
 
     (extracted / "w.bad").write_bytes(b'include "h.cowgol";\rvar ;\r')

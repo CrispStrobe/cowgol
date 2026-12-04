@@ -194,4 +194,25 @@ GITHUB_REPOSITORY=CrispStrobe/cowgol python3 scripts/publish-desktop-sdk.py \
   --verify-only releases/desktop-sdk/request.json
 ```
 
+Add `--output DIRECTORY` to retain the six verified files in a new directory.
+The release-request PR uses these files for its four native consumer jobs.
+After publication, each host downloads `release.json` and its SDK ZIP from the
+versioned public URLs. The jobs compare the downloaded manifest against the
+publisher's SHA-256 and the ZIP against that manifest, then extract and move
+the SDK, compile its bundled sample and check for exactly `Hello, world!\n`
+and an empty error stream. A successful run saves the sample executable's
+digest alongside the manifest and SDK digests. The independent [0.1.0
+assembly and Linux replay](../reports/desktop-sdk-20261204/release-0.1.0/README.md)
+provides the expected manifest digest for that candidate.
+
+To exercise a downloaded SDK locally, put its ZIP beside the matching
+`release.json` and supply the manifest SHA-256 from the release publisher
+or from your independently verified assembly. Use the system and architecture
+of the machine doing the build.
+
+```sh
+python3 tests/qualify_desktop_sdk_download.py downloads/ \
+  --host linux-x86_64 --manifest-sha256 "$MANIFEST_SHA256"
+```
+
 The workflow uses GitHub CLI authentication scoped to the release job. Only the four standalone Cgen SDKs are published by this request. The SDK manifests retain their independently recorded runtime and provider boundaries.

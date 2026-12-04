@@ -1,0 +1,461 @@
+{
+  "scope": "Local detached merge and execution. No hosted or publication result is represented.",
+  "base": "8883be66ef1f85386b89f2cb732c1a6e02d5f6ea",
+  "pullRequestHeads": {
+    "100": "1dc67ba3c908d3519555a25143e28dd43ba7bca2",
+    "101": "b48c51665cc1ac230b4c52a63f0979065badf120",
+    "102": "0cf7d099a42118229713f75439644cd7585fd1c7",
+    "103": "2cf6c1c21f98935064200d2eec504693a493ad0e"
+  },
+  "mergeOrder": [
+    100,
+    101,
+    102,
+    103
+  ],
+  "tree": "b31bd3186f434d772e082ce09589c05a1d4c2ec4",
+  "mergeConflicts": false,
+  "bootstrapInputs": {
+    "cowbe-cgen.bootstrap.c": "821969bb01df87bb253d07915b21f5fa5f290b40",
+    "cowfe-cgen.bootstrap.c": "76cc9d7e0ea193820dfcee69248810a3f0ad16db",
+    "cowlink-cgen.bootstrap.c": "369602a37b47da64d7f67a18f49531febc3479e0",
+    "cowwrap.bootstrap.c": "53847bfbec38be5a1b1c0cb49324d4356efc16f0"
+  },
+  "commands": [
+    "COWGOL_BBC_PROVIDER=ca65 python3 scripts/build-native.py -j6 bbc-disk",
+    "python3 scripts/build-native.py -j6 bin/tubeemu",
+    "python3 tests/qualify_bbc_tube_disk.py <newly built and historical SSD, separately> --output receipt.json",
+    "python3 tests/qualify_bbc_disk.py reports/bbc-ca65-20261204/download/bbct.ssd --expected-sha256 <historical digest> --tubeemu bin/tubeemu --output receipt.json"
+  ],
+  "qualifiedDisk": {
+    "historical": {
+      "bytes": 204800,
+      "sha256": "10e64d610bd1886ad4a6323f75690f08ada9a8855310d490bb2905e0ccf7ca41"
+    },
+    "rebuilt": {
+      "bytes": 204800,
+      "sha256": "8e039001a3090f02df7afda3aab4f4675683d2a335ec44053d3fc8f4027dde3c"
+    },
+    "identical": false,
+    "catalogueMembers": {
+      "w.source": {
+        "startSector": 469,
+        "sameBytes": true,
+        "historical": {
+          "bytes": 1506,
+          "sha256": "ebfd85b8e99cc7d318d50dad76d4411821751ed6b63b4c3d326ef22fba4dd005"
+        },
+        "rebuilt": {
+          "bytes": 1506,
+          "sha256": "ebfd85b8e99cc7d318d50dad76d4411821751ed6b63b4c3d326ef22fba4dd005"
+        }
+      },
+      "h.common": {
+        "startSector": 456,
+        "sameBytes": true,
+        "historical": {
+          "bytes": 3241,
+          "sha256": "46d617a26f5e533a9b1bf074e87a9561e20dde120a1b5a899708cd59937c7cac"
+        },
+        "rebuilt": {
+          "bytes": 3241,
+          "sha256": "46d617a26f5e533a9b1bf074e87a9561e20dde120a1b5a899708cd59937c7cac"
+        }
+      },
+      "h.cowgol": {
+        "startSector": 447,
+        "sameBytes": true,
+        "historical": {
+          "bytes": 2099,
+          "sha256": "139c244a57679409d4f60cde5e457e6a770f19b56d6c8d221daa32d0c362d9a8"
+        },
+        "rebuilt": {
+          "bytes": 2099,
+          "sha256": "139c244a57679409d4f60cde5e457e6a770f19b56d6c8d221daa32d0c362d9a8"
+        }
+      },
+      "o.cowgol": {
+        "startSector": 407,
+        "sameBytes": true,
+        "historical": {
+          "bytes": 10055,
+          "sha256": "8ad76b08f69fa2beb7362739f80c299bd7acc615e81bfed7eb2b7e1da4332871"
+        },
+        "rebuilt": {
+          "bytes": 10055,
+          "sha256": "8ad76b08f69fa2beb7362739f80c299bd7acc615e81bfed7eb2b7e1da4332871"
+        }
+      },
+      "cowlink": {
+        "startSector": 363,
+        "sameBytes": false,
+        "historical": {
+          "bytes": 11094,
+          "sha256": "f7d57139e6377627d1200a67b633820b6c9fc278d79d1e20900ef129808456e0"
+        },
+        "rebuilt": {
+          "bytes": 11165,
+          "sha256": "0f43b857a5ab9a02d3075df48d30655b26af394b7da3386821a6847f9b7ce545"
+        }
+      },
+      "cowbe": {
+        "startSector": 184,
+        "sameBytes": false,
+        "historical": {
+          "bytes": 45578,
+          "sha256": "8fc7d96abb564e52fd39ce87bb2b5fb146371d3a7dab8afebd26a00a0f50f449"
+        },
+        "rebuilt": {
+          "bytes": 45649,
+          "sha256": "a0c18cf81465bea9378879fb66f4b1d9587e3d22b73d3c6695f237540165b71d"
+        }
+      },
+      "cowfe": {
+        "startSector": 4,
+        "sameBytes": false,
+        "historical": {
+          "bytes": 45880,
+          "sha256": "13b5f319ee82016ae9cf9d14874507cfd5505e13e826916ab9cb5bbb352b71b1"
+        },
+        "rebuilt": {
+          "bytes": 45951,
+          "sha256": "fa3e397d5f6595b503bb87cc12448b9c71ee634c4e7e6b21afb11177ead38e77"
+        }
+      },
+      "!boot": {
+        "startSector": 2,
+        "sameBytes": true,
+        "historical": {
+          "bytes": 307,
+          "sha256": "fbb430d254901b6a554a02870e08c71511eb197e3c2a1be4ea2f9b3c51145d14"
+        },
+        "rebuilt": {
+          "bytes": 307,
+          "sha256": "fbb430d254901b6a554a02870e08c71511eb197e3c2a1be4ea2f9b3c51145d14"
+        }
+      }
+    },
+    "historicalPinRejectsNewBuild": {
+      "exitStatus": 1,
+      "stderr": "BBC DFS qualification failed: disk SHA-256 differs from expected value (got 8e039001a3090f02df7afda3aab4f4675683d2a335ec44053d3fc8f4027dde3c)"
+    }
+  },
+  "allocatorControl": {
+    "base": "8883be66ef1f85386b89f2cb732c1a6e02d5f6ea",
+    "onlyChangedPath": "rt/malloc.coh",
+    "replacementGitBlob": "836f57dd49944a4cb563c8aff541b3dfacb03334",
+    "tree": "ca2b3ce452be0ba9a22073b5602f517ce4ae55bd",
+    "command": "COWGOL_BBC_PROVIDER=ca65 python3 scripts/build-native.py -j6 bbc-disk",
+    "disk": {
+      "bytes": 204800,
+      "sha256": "8e039001a3090f02df7afda3aab4f4675683d2a335ec44053d3fc8f4027dde3c"
+    },
+    "identicalBytesToCombinedDisk": true
+  },
+  "nativeAndNode": {
+    "stagesFromEachDisk": [
+      "failed frontend",
+      "fresh frontend",
+      "backend",
+      "linker"
+    ],
+    "hostAssembler": "ca65/ld65, target bbct6502",
+    "board": {
+      "commit": "d21d6d8b819263eb08231134b7556efa82289a90",
+      "sha256": {
+        "src/w65c02.js": "6a4582af2bcc7feb7a3807a1061d387d2216f113b726c5020788232a076b5340",
+        "src/nmos6502.js": "8fe97022e6289f2468714c564abccfacdf563a3a062cda7d838512e6a947acb7"
+      }
+    },
+    "node": "v24.22.3",
+    "nativeTools": {
+      "tubeemu": {
+        "bytes": 199136,
+        "sha256": "89678b4a60a154fadc77dae4b3c872266830975473bf7f1ca8fd1360d8980d3c"
+      },
+      "bbc6502_ca65.py": {
+        "bytes": 3896,
+        "sha256": "f3efe4f7fe734217246ecbc1a7a608e83c782b4ad10fb858a27d8d9e1c5a5487"
+      },
+      "ca65": {
+        "bytes": 301288,
+        "sha256": "ee78d8b071702d0ac26e78e9c692f3d44d9e240b950ab4f31f75190a98595829"
+      },
+      "ld65": {
+        "bytes": 173704,
+        "sha256": "9fb6171c59a15a2ddaa2657b615feadbfa2e63003717933ffa743e624456d26c"
+      }
+    },
+    "bootstrappedPrograms": {
+      "failed-bytecode": {
+        "bytes": 4318,
+        "sha256": "57dd2c0283ad753ea8c4fbf97c40444e19176ff1800bfa874369d35eac059e52"
+      },
+      ":1.b.test": {
+        "bytes": 5429,
+        "sha256": "16f3dbe5fe496df5304ce82e3dbbc31944477da817b5bda338f0c9aa0ad31ba5"
+      },
+      "o.test": {
+        "bytes": 12727,
+        "sha256": "790bec0606cd074485e62d853187619ea71e645e360e6d2927714f54fbd674bb"
+      },
+      ":1.s.test": {
+        "bytes": 5349,
+        "sha256": "677c087b4b1c6ce5e8f01893f782a0346919e139ed9c4011d59f39dcef78a8b9"
+      },
+      "out": {
+        "bytes": 804,
+        "sha256": "3b4ef0728b3f98c619056ca4c9ae8346039fe85b9f4b9fc949d5c2d734c4da7d"
+      }
+    },
+    "mandelbrotOutput": {
+      "bytes": 2440,
+      "sha256": "7f5e57a3cc42bae4b70c282112c516dfc596484cad4475b6919e1450eafee53b"
+    },
+    "historicalStageExecution": [
+      {
+        "name": "cowfe",
+        "tail": "w.bad :1.b.test",
+        "exit": 1,
+        "steps": 4560986,
+        "errorNumber": 0,
+        "diagnostic": "ABEND",
+        "stdout": {
+          "bytes": 122,
+          "sha256": "b2f473bd512e14bd287985ccd153721378313b3bfdb8894709811af82f1e4cbd"
+        }
+      },
+      {
+        "name": "cowfe",
+        "tail": "w.source :1.b.test",
+        "exit": 0,
+        "steps": 5762583,
+        "stdout": {
+          "bytes": 106,
+          "sha256": "2fc56b6a2035b773df1df8def4b44bdfa9333836b7843c0b72a2e7dfd9b0b975"
+        }
+      },
+      {
+        "name": "cowbe",
+        "tail": ":1.b.test o.test",
+        "exit": 0,
+        "steps": 40547834,
+        "stdout": {
+          "bytes": 228,
+          "sha256": "678dbb630ad717cc8f32feeaa17e3541d7dfd4c2f0ed075619901960beaf97e7"
+        }
+      },
+      {
+        "name": "cowlink",
+        "tail": "o.cowgol o.test -o :1.s.test",
+        "exit": 0,
+        "steps": 3717555,
+        "stdout": {
+          "bytes": 275,
+          "sha256": "927f07f74e06e598b489c82fc8adb9cd1ceda2de032a2fa72e6f3ee473e4bac1"
+        }
+      }
+    ],
+    "combinedStageExecution": [
+      {
+        "name": "cowfe",
+        "tail": "w.bad :1.b.test",
+        "exit": 1,
+        "steps": 4575468,
+        "errorNumber": 0,
+        "diagnostic": "ABEND",
+        "stdout": {
+          "bytes": 122,
+          "sha256": "b2f473bd512e14bd287985ccd153721378313b3bfdb8894709811af82f1e4cbd"
+        }
+      },
+      {
+        "name": "cowfe",
+        "tail": "w.source :1.b.test",
+        "exit": 0,
+        "steps": 5780573,
+        "stdout": {
+          "bytes": 106,
+          "sha256": "2fc56b6a2035b773df1df8def4b44bdfa9333836b7843c0b72a2e7dfd9b0b975"
+        }
+      },
+      {
+        "name": "cowbe",
+        "tail": ":1.b.test o.test",
+        "exit": 0,
+        "steps": 40554167,
+        "stdout": {
+          "bytes": 228,
+          "sha256": "678dbb630ad717cc8f32feeaa17e3541d7dfd4c2f0ed075619901960beaf97e7"
+        }
+      },
+      {
+        "name": "cowlink",
+        "tail": "o.cowgol o.test -o :1.s.test",
+        "exit": 0,
+        "steps": 3721997,
+        "stdout": {
+          "bytes": 275,
+          "sha256": "927f07f74e06e598b489c82fc8adb9cd1ceda2de032a2fa72e6f3ee473e4bac1"
+        }
+      }
+    ]
+  },
+  "passingTestMethods": {
+    "sdk-release": 11,
+    "sdk-publication": 8,
+    "sdk-download": 4,
+    "bbc-unit": 8,
+    "mkdfs": 6,
+    "line": 4,
+    "node": 30
+  },
+  "receiptDigests": {
+    "compat-built-selfhost.json": {
+      "sha256": "b3ebd131043daa89a6d8781362439c439942d588ff6b6ecfa28ff4a0653f2732"
+    },
+    "compat-downloaded-selfhost.json": {
+      "sha256": "344028894f04e7e3f3741195ed7b5d3339f0761084b59e45542e801db2f12901"
+    },
+    "compat-downloaded-native.json": {
+      "sha256": "c08aa24e99020497180f25a9dce5c9c30eca891431deaa60d2af2e3baa6cf74b"
+    }
+  },
+  "finalImplementationReplay": {
+    "priorAggregateTree": "b31bd3186f434d772e082ce09589c05a1d4c2ec4",
+    "pullRequestHeads": {
+      "100": "1dc67ba3c908d3519555a25143e28dd43ba7bca2",
+      "101": "b48c51665cc1ac230b4c52a63f0979065badf120",
+      "102": "0cf7d099a42118229713f75439644cd7585fd1c7",
+      "103": "bca7314f01996175e0a82d6a77f8c162553cf9f0"
+    },
+    "combinedTree": "3505d23878191baf7a2ba6d961a8ab03f90e4b01",
+    "sourceChangesSincePreviousReplay": [
+      "rt/bbct/tube-files.mjs",
+      "rt/bbct/tube-host.mjs",
+      "tests/qualify_bbc_tube_browser.py",
+      "tests/test_bbc_tube_files.mjs",
+      "tests/test_bbc_tube_host.mjs"
+    ],
+    "mergeConflicts": false,
+    "images": "Reused the previously built aggregate disk and the original PR 101 disk. The five source changes only affect the JS host and its checks. Reran both sets of real guest executions.",
+    "passingTestMethods": {
+      "sdk-release": 11,
+      "sdk-publication": 8,
+      "sdk-download": 4,
+      "bbc-unit": 8,
+      "mkdfs": 6,
+      "line": 4,
+      "node": 33
+    },
+    "totalPassingTestMethods": 74,
+    "node": "v24.22.3",
+    "portableSources": {
+      "rt/bbct/tube-host.mjs": {
+        "bytes": 8328,
+        "sha256": "894fe2a37caa6111835060b120c8cba1c8dba6b2ed4e2ddda7bb9137c1fddac8"
+      },
+      "rt/bbct/tube-files.mjs": {
+        "bytes": 7464,
+        "sha256": "b22b00becf3c93d81b19597ae2f3622bf074586127bac0e3ada3e94b379d5d0c"
+      },
+      "tests/bbc_tube_disk.mjs": {
+        "bytes": 1733,
+        "sha256": "93f211cc0293f7277223f321153ef3c56f73fcc9e6b1321c94c0c4003713ed6d"
+      }
+    },
+    "perDisk": {
+      "built": {
+        "ssd": {
+          "bytes": 204800,
+          "sha256": "8e039001a3090f02df7afda3aab4f4675683d2a335ec44053d3fc8f4027dde3c"
+        },
+        "passes": [
+          "native DFS CLI with full self-host replay",
+          "native and Node byte-for-byte differential, including failed frontend intermediate",
+          "NMOS run against independent 2440-byte Mandelbrot reference"
+        ],
+        "frontendFailure": {
+          "number": 0,
+          "diagnostic": "ABEND"
+        },
+        "steps": [
+          4575468,
+          5780573,
+          40554167,
+          3721997
+        ]
+      },
+      "original": {
+        "ssd": {
+          "bytes": 204800,
+          "sha256": "10e64d610bd1886ad4a6323f75690f08ada9a8855310d490bb2905e0ccf7ca41"
+        },
+        "passes": [
+          "native DFS CLI with full self-host replay",
+          "native and Node byte-for-byte differential, including failed frontend intermediate",
+          "NMOS run against independent 2440-byte Mandelbrot reference"
+        ],
+        "frontendFailure": {
+          "number": 0,
+          "diagnostic": "ABEND"
+        },
+        "steps": [
+          4560986,
+          5762583,
+          40547834,
+          3717555
+        ]
+      }
+    },
+    "identicalProductsOnBothHostsAndDiskImages": {
+      "failed-bytecode": {
+        "bytes": 4318,
+        "sha256": "57dd2c0283ad753ea8c4fbf97c40444e19176ff1800bfa874369d35eac059e52"
+      },
+      ":1.b.test": {
+        "bytes": 5429,
+        "sha256": "16f3dbe5fe496df5304ce82e3dbbc31944477da817b5bda338f0c9aa0ad31ba5"
+      },
+      "o.test": {
+        "bytes": 12727,
+        "sha256": "790bec0606cd074485e62d853187619ea71e645e360e6d2927714f54fbd674bb"
+      },
+      ":1.s.test": {
+        "bytes": 5349,
+        "sha256": "677c087b4b1c6ce5e8f01893f782a0346919e139ed9c4011d59f39dcef78a8b9"
+      },
+      "out": {
+        "bytes": 804,
+        "sha256": "3b4ef0728b3f98c619056ca4c9ae8346039fe85b9f4b9fc949d5c2d734c4da7d"
+      }
+    },
+    "mandelbrotOutput": {
+      "bytes": 2440,
+      "sha256": "7f5e57a3cc42bae4b70c282112c516dfc596484cad4475b6919e1450eafee53b"
+    },
+    "historicalPinRejectsNewBuild": {
+      "exitStatus": 1,
+      "diagnostic": "BBC DFS qualification failed: disk SHA-256 differs from expected value (got 8e039001a3090f02df7afda3aab4f4675683d2a335ec44053d3fc8f4027dde3c)"
+    },
+    "receiptDigests": {
+      "compat-final-built-selfhost.json": {
+        "bytes": 5415,
+        "sha256": "3e33bb163afbc49250b06943cfa55f8e366f66b6f930b39c4df6b99cf986872d"
+      },
+      "compat-final-built-native.json": {
+        "bytes": 4080,
+        "sha256": "1e9e31981a790e5ee4cd529a83e2946984b24f05f6f7a290656a1c5af49fa213"
+      },
+      "compat-final-original-selfhost.json": {
+        "bytes": 5415,
+        "sha256": "4746babaf3a74094021e2baeae427550ee1a3d9ab632a1513a2b16c72353b225"
+      },
+      "compat-final-original-native.json": {
+        "bytes": 4080,
+        "sha256": "c08aa24e99020497180f25a9dce5c9c30eca891431deaa60d2af2e3baa6cf74b"
+      }
+    },
+    "receiptNote": "Filenames identify local replay transcripts by digest. This record embeds the source and image identities, counts, file comparisons, and execution results."
+  }
+}
