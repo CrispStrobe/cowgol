@@ -4,6 +4,7 @@ import os
 import resource
 import shlex
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -86,6 +87,19 @@ class TestMkdfs(unittest.TestCase):
         self.assertEqual(run.returncode, 0, run.stderr)
         self.assertEqual(len(self.disk.read_bytes()), 512)
         self.assertEqual(self.disk.stat().st_mode & 0o777, 0o640)
+
+    def test_missing_staged_disk_preserves_export_and_recovers(self):
+        self.disk.write_bytes(b"previous image")
+        stage = self.work / "stage"
+        stage.mkdir()
+        args = [sys.executable, ROOT / "build/_sandbox.py", "--export", "-s", stage,
+                self.disk.name]
+        failed = subprocess.run(args, cwd=self.work, capture_output=True)
+        self.assertNotEqual(failed.returncode, 0)
+        self.assertEqual(self.disk.read_bytes(), b"previous image")
+        (stage / self.disk.name).write_bytes(b"completed image")
+        subprocess.run(args, cwd=self.work, capture_output=True, check=True)
+        self.assertEqual(self.disk.read_bytes(), b"completed image")
 
     def test_invalid_options_preserve_existing_output(self):
         self.disk.write_bytes(b"keep")

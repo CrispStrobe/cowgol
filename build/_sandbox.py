@@ -39,11 +39,7 @@ def main():
             if df:
                 os.makedirs(df, exist_ok=True)
 
-            try:
-                os.remove(f)
-            except FileNotFoundError:
-                pass
-            os.rename(sf, f)
+            os.replace(sf, f)
 
 
 main()

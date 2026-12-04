@@ -21,6 +21,7 @@ bbcify(name="commoncoh", src="rt/common.coh")
 
 mkdfs(
     name="ssd",
+    output="bin/dist/bbct.ssd",
     flags=[
         ["-f", targetof("./!boot")],
         [
@@ -54,6 +55,7 @@ mkdfs(
 
 export(
     name="bbct",
+    deps=[".+ssd"],
     items={
         "bin/dist/bbct/!boot": "./!boot",
         "bin/dist/bbct/mandel.cow": ".+mandelcow",
@@ -63,6 +65,5 @@ export(
         "bin/dist/bbct/cowfe.com": "src/cowfe+cowfe-for-16bit-with-bbct",
         "bin/dist/bbct/cowbe.com": "src/cowbe+cowbe-for-6502-with-bbct",
         "bin/dist/bbct/cowlink.com": "src/cowlink+cowlink-for-bbct-with-bbct",
-        "bin/dist/bbct.ssd": ".+ssd",
     },
 )
