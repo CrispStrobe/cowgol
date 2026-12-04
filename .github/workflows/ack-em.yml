@@ -21,6 +21,7 @@ on:
       - 'src/cowlink/build.py'
       - 'rt/em/**'
       - 'rt/em22/**'
+      - 'rt/em22-stc89/**'
       - 'rt/common.coh'
       - 'rt/fileio.coh'
       - 'rt/common-file.coh'
@@ -28,6 +29,8 @@ on:
       - 'rt/malloc.coh'
       - 'scripts/build-em.py'
       - 'scripts/em_image.py'
+      - 'scripts/stc89_ihex.py'
+      - 'examples/brickwright/stc89c52rc.cow'
       - 'scripts/build-em-wasm-tools.py'
       - 'rt/em-wasm/**'
       - 'tests/em/**'
@@ -48,6 +51,7 @@ on:
       - 'src/cowlink/build.py'
       - 'rt/em/**'
       - 'rt/em22/**'
+      - 'rt/em22-stc89/**'
       - 'rt/common.coh'
       - 'rt/fileio.coh'
       - 'rt/common-file.coh'
@@ -55,6 +59,8 @@ on:
       - 'rt/malloc.coh'
       - 'scripts/build-em.py'
       - 'scripts/em_image.py'
+      - 'scripts/stc89_ihex.py'
+      - 'examples/brickwright/stc89c52rc.cow'
       - 'scripts/build-em-wasm-tools.py'
       - 'rt/em-wasm/**'
       - 'tests/em/**'
@@ -76,6 +82,59 @@ env:
   ACK_WASM_SHA256: d771df54b729323ff66ff60f0c8a6478c58b7c3dfe46df85f41c8a82e53b6306
 
 jobs:
+  stc89:
+    if: ${{ github.event_name != 'pull_request' || ((contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:ack')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:ack')) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      ACK_STC89_REVISION: 6a41c1831e5ef7e131631cef1f0bfed50eb09b43
+      STC_EMULATOR_REVISION: df59238dbd557083b1270a1f8d615099431b722a
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: ./.github/actions/build-metadata
+      - uses: actions/checkout@v4
+        with:
+          repository: CrispStrobe/ack
+          ref: ${{ env.ACK_STC89_REVISION }}
+          path: .obj/ack-stc89
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: CrispStrobe/emu8051-stc
+          ref: ${{ env.STC_EMULATOR_REVISION }}
+          path: .obj/emu8051-stc
+          persist-credentials: false
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang lld llvm libclang-rt-dev musl-dev ninja-build lua5.4 lua5.3 nasm bison flex libconfig-dev pkg-config
+      - name: Build the STC89 platform and its model runner
+        shell: bash
+        run: |
+          cd .obj/ack-stc89
+          sed -i 's/^PLATS = all$/PLATS = stc89/' Makefile
+          grep -qx 'PLATS = stc89' Makefile
+          make -j"$(nproc)" LUA=lua5.3 AB_SANDBOX=no +compiler
+          cc -O2 -Iscripts/stc12-run -I../emu8051-stc scripts/stc12-run/emu8051-run.c \
+            ../emu8051-stc/{wasm_api,core,opcodes,disasm,stc12,debug,checkpoint}.c -lm -o "$RUNNER_TEMP/emu8051-run"
+      - name: Build Cowgol's EM22 tools and board linker
+        run: >-
+          python3 scripts/build-native.py -j"$(nproc)"
+          bin/cowfe-for-em22-with-ncgen bin/cowbe-for-em22-with-ncgen
+          bin/cowlink-for-em22-with-ncgen bin/cowlink-for-stc89-with-ncgen bin/cowwrap-with-ncgen
+      - name: Compile and execute Cowgol on the STC89C52RC model
+        env:
+          COWGOL_TEST_ACK: ${{ github.workspace }}/.obj/ack-stc89/.obj/staging/bin/ack
+          COWGOL_TEST_BINDIR: ${{ github.workspace }}/bin
+          COWGOL_TEST_STC89_RUNNER: ${{ runner.temp }}/emu8051-run
+        run: |
+          python3 -m unittest discover -s tests/em -p 'test_stc89*.py' -v
+          python3 -m unittest discover -s tests/em -p test_image.py -v
+          python3 -m unittest discover -s tests -p test_8051.py -v
+
   em44:
     if: ${{ github.event_name != 'pull_request' || ((contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:ack')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:ack')) }}
     runs-on: ubuntu-24.04

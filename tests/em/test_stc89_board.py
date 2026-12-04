@@ -57,6 +57,33 @@ class BoardServiceTests(unittest.TestCase):
         self.assertEqual([event[1:] for event in pins],
                          [(f"P1.{bit}", level, 0) for bit in range(8) for level in (0, 1, 0, 1)])
 
+    def test_unused_board_header_preserves_em_and_firmware(self):
+        module = self.directory / "program.e"
+        body = "print_char(33);"
+        source = self.source(body)
+        self.build(source, "--emit-em", module)
+        with_header = (module.read_bytes(), self.image.read_bytes())
+        source.write_text('include "cowgol.coh";\n' + body + '\n')
+        self.build(source, "--emit-em", module)
+        self.assertEqual((module.read_bytes(), self.image.read_bytes()), with_header)
+        self.run_image(b"!\x00")
+
+    def test_blocking_uart_receive_and_echo(self):
+        self.build(self.source("print_char(33); print_char(get_char());"))
+        # Deliver after ACK startup has initialized the UART. A missing byte
+        # leaves the guest waiting with just its ready marker on the console.
+        command = [RUNNER, "-p", "2", "-n", "300000", "-R", "90000", "-c", self.image]
+        waiting = subprocess.run(command, input=b"", capture_output=True, timeout=25)
+        self.assertEqual(waiting.returncode, 2, waiting.stderr)
+        self.assertRegex(waiting.stderr, rb"cycle budget exhausted at pc [0-9a-f]+")
+        self.assertEqual(waiting.stdout, b"!")
+        for value in (0x00, 0x83, 0xff):
+            with self.subTest(value=value):
+                received = subprocess.run(command, input=bytes([value]), capture_output=True, timeout=25)
+                self.assertEqual(received.returncode, 0, received.stderr)
+                self.assertRegex(received.stderr, rb"^rx 1 bytes at cycles 90048\ncycles [0-9]+\n$")
+                self.assertEqual(received.stdout, bytes([33, value, 0]))
+
     def test_numeric_limits(self):
         self.build(self.source('bw_print_number(-2147483648); bw_print_number(0); '
                                'bw_print_number(2147483647);'))
@@ -69,7 +96,7 @@ class BoardServiceTests(unittest.TestCase):
                 self.build(self.source("print_char(33); " + call + "; print_char(63);"))
                 self.assertEqual(self.run_image(b"!\x04"), [])
 
-    def test_timer0_delay_in_machine_cycles(self):
+    def test_timer0_delay_in_oscillator_ticks(self):
         spans = []
         for duration in (0, 2, 5):
             self.build(self.source(f"bw_digital_write(0, 0); bw_delay({duration}); "
@@ -77,10 +104,11 @@ class BoardServiceTests(unittest.TestCase):
             pins = self.run_image(b"\x00")
             self.assertEqual([event[1:] for event in pins], [("P1.0", 0, 0), ("P1.0", 1, 0)])
             spans.append(pins[1][0] - pins[0][0])
-        # The runner reports port callbacks in blocks of 64 cycles. Compare
-        # equal wrappers for different delays to remove call and GPIO overhead.
+        # On part 2, one emulator tick is an oscillator clock. Timer 0
+        # increments every 12 ticks; the runner batches pin callbacks in 64s.
+        # Differences between spans include polling and loop overhead.
         for delta, milliseconds in ((spans[1] - spans[0], 2), (spans[2] - spans[1], 3)):
-            self.assertGreaterEqual(delta, 922 * milliseconds - 128)
+            self.assertGreaterEqual(delta, 922 * 12 * milliseconds - 128)
 
 
 if __name__ == "__main__":
