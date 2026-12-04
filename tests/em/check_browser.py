@@ -53,17 +53,36 @@ def package_identity(directory, name):
     return {"sourceCommit": source, "sourceDirty": dirty, "manifestSha256": hashlib.sha256(manifest).hexdigest()}
 
 
-def check_receipt(receipt, model, realm, stdout_sha256):
+def check_refusal(refusal, limit):
+    if (refusal["limit"] != limit or refusal["code"] != "INSTRUCTION_LIMIT" or refusal["exitCode"] != 152
+            or refusal["stderr"] != f"em_int: instruction limit of {limit} exceeded\n"):
+        raise ValueError(f"expected a full EM instruction-limit refusal at {limit}")
+
+
+def check_receipt(receipt, model, realm, stdout):
+    stdout_sha256 = hashlib.sha256(stdout.encode()).hexdigest()
     if (receipt["realm"] != realm or receipt["model"] != model or receipt["refusedStage"] != "cowfe-" + model
-            or not re.fullmatch("[0-9a-f]{64}", receipt["emSha256"])):
+            or not re.fullmatch("[0-9a-f]{64}", receipt["emSha256"])
+            or not re.fullmatch("[0-9a-f]{64}", receipt["loopEmSha256"])
+            or receipt["emSha256"] == receipt["loopEmSha256"]):
         raise ValueError(f"{realm}/{model}: wrong execution context, model, refusal or EM digest")
     executions = receipt["executions"]
     if [run["optimize"] for run in executions] != [0, 1]:
         raise ValueError(f"{realm}/{model}: expected one -O0 and one -O1 execution")
     for run in executions:
         if (run["exitCode"] != 0 or run["stdoutSha256"] != stdout_sha256
-                or not re.fullmatch("[0-9a-f]{64}", run["imageSha256"])):
+                or not re.fullmatch("[0-9a-f]{64}", run["imageSha256"])
+                or not re.fullmatch("[0-9a-f]{64}", run["loopImageSha256"])
+                or run["imageSha256"] == run["loopImageSha256"]):
             raise ValueError(f"{realm}/{model}: unexpected image, exit or stdout at -O{run['optimize']}")
+        recovery = run["recovery"]
+        limit = recovery["limit"]
+        if (type(limit) is not int or not 1 < limit <= 65536 or recovery["exitCode"] != 0
+                or recovery["stdoutSha256"] != stdout_sha256 or run["loopLimit"]["stdout"] != "started\n"
+                or not stdout.startswith(run["belowMinimum"]["stdout"])):
+            raise ValueError(f"{realm}/{model}: wrong instruction budget, partial output or recovery")
+        check_refusal(run["loopLimit"], 10000)
+        check_refusal(run["belowMinimum"], limit - 1)
 
 
 async def qualify(args, url):
@@ -71,7 +90,7 @@ async def qualify(args, url):
 
     fixture = {"source": (HERE / "edges.test.cow").read_text(), "stdout": (HERE / "edges.good").read_text(),
                "files": {"tests/_framework.coh": (HERE.parent / "_framework.coh").read_text()}}
-    stdout_sha256 = hashlib.sha256(fixture["stdout"].encode()).hexdigest()
+    fixture["loopSource"] = (HERE / "instruction-limit.cow").read_text()
     async with async_playwright() as playwright:
         browser = await getattr(playwright, args.browser).launch(executable_path=args.executable)
         try:
@@ -86,7 +105,7 @@ async def qualify(args, url):
                     case = {"worker": name == "worker", "fixture": {**fixture, "model": model}}
                     receipt = await asyncio.wait_for(page.evaluate(
                         "async input => (await import('/browser-chain.mjs')).runInContext(input)", case), 120)
-                    check_receipt(receipt, model, name, stdout_sha256)
+                    check_receipt(receipt, model, name, fixture["stdout"])
                     del receipt["realm"]  # Validated above. Compare the portable fields below.
                     receipts.append(receipt)
                 runs[name] = receipts
@@ -129,7 +148,7 @@ def main():
                 server.shutdown()
                 thread.join()
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps({"schemaVersion": 1, "packages": identities, **result}, indent=2) + "\n")
+    args.output.write_text(json.dumps({"schemaVersion": 2, "packages": identities, **result}, indent=2) + "\n")
     print(f"{args.browser} {result['version']}: EM44 and EM22 passed in the page and module worker")
 
 

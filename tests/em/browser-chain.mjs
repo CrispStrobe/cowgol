@@ -8,7 +8,46 @@ async function sha256(bytes) {
   return Array.from(digest, byte => byte.toString(16).padStart(2, '0')).join('');
 }
 
-async function qualify({ model, source, files, stdout }) {
+// The interpreter's instruction counter and the runner's wall-clock deadline
+// are independent. Only an interpreter refusal can establish a count boundary.
+const decoder = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true });
+const searchCeiling = 65536;
+
+function verifyFinite(result, model, stdout) {
+  if (result.model !== model || result.exitCode !== 0 || result.stderr.length !== 0 ||
+      decoder.decode(result.stdout) !== stdout) throw new Error(model + ': wrong finite execution');
+  return result;
+}
+
+async function probe(runner, artifact, limit) {
+  try {
+    return { result: await runner.run({ artifact, instructionLimit: limit }) };
+  } catch (error) {
+    if (error.code !== 'INSTRUCTION_LIMIT' || error.exitCode !== 152 ||
+        !(error.stdout instanceof Uint8Array) || !(error.stderr instanceof Uint8Array) ||
+        decoder.decode(error.stderr) !== `em_int: instruction limit of ${limit} exceeded\n`) throw error;
+    return { refusal: { limit, code: error.code, exitCode: error.exitCode,
+      stdout: decoder.decode(error.stdout), stderr: decoder.decode(error.stderr) } };
+  }
+}
+
+async function finiteBoundary(runner, artifact, model, stdout) {
+  let low = 1, high = searchCeiling;
+  while (low < high) {
+    const middle = Math.floor((low + high) / 2);
+    const { result, refusal } = await probe(runner, artifact, middle);
+    if (refusal) {
+      if (!stdout.startsWith(refusal.stdout)) throw new Error('unexpected output before instruction limit');
+      low = middle + 1;
+    } else {
+      verifyFinite(result, model, stdout);
+      high = middle;
+    }
+  }
+  return low;
+}
+
+async function qualify({ model, source, files, stdout, loopSource }) {
   let refusedStage;
   try {
     await compileCowgolEm('include "absent-browser-header.coh";', { model });
@@ -22,28 +61,42 @@ async function qualify({ model, source, files, stdout }) {
   const { em } = await compileCowgolEm(source, {
     model, filename: 'tests/em/edges.test.cow', files, includePaths: ['.'],
   });
+  const loop = await compileCowgolEm(loopSource, { model });
   const compiler = createCompiler();
-  const runner = createEmRunner();
+  const runner = createEmRunner({ timeoutMs: 15000 });
+  const counts = new Map();
+  const link = (em, optimize) => compiler.compile({
+    language: 'em', model, target: model, runtime: 'c', optimize, files: { 'program.e': em },
+  });
   const executions = [];
   try {
     for (const optimize of [0, 1]) {
-      const { artifact } = await compiler.compile({
-        language: 'em', model, target: model, runtime: 'c', optimize, files: { 'program.e': em },
-      });
-      const result = await runner.run({ artifact });
-      const output = new TextDecoder().decode(result.stdout);
-      if (result.model !== model || result.exitCode !== 0 || output !== stdout) {
-        throw new Error(model + ' -O' + optimize + ' exit ' + result.exitCode + ': ' + output);
-      }
-      executions.push({ optimize, imageSha256: await sha256(artifact),
-        stdoutSha256: await sha256(result.stdout), exitCode: result.exitCode });
+      const { artifact } = await link(em, optimize);
+      const imageSha256 = await sha256(artifact);
+      const baseline = verifyFinite(await runner.run({ artifact }), model, stdout);
+      const loopImage = (await link(loop.em, optimize)).artifact;
+      const { refusal: loopLimit } = await probe(runner, loopImage, 10000);
+      if (loopLimit?.stdout !== 'started\n') throw new Error('loop did not print and reach its instruction limit');
+
+      // Identical images share a search. Explicit N-1 refusal and N recovery
+      // are run afresh for each optimization request on the same runner.
+      const limit = counts.get(imageSha256) ?? await finiteBoundary(runner, artifact, model, stdout);
+      counts.set(imageSha256, limit);
+      const { refusal: belowMinimum } = await probe(runner, artifact, limit - 1);
+      if (!belowMinimum || !stdout.startsWith(belowMinimum.stdout)) throw new Error('wrong N-1 execution');
+      const { result: recovery } = await probe(runner, artifact, limit);
+      if (!recovery) throw new Error('finite program exceeded the search ceiling');
+      verifyFinite(recovery, model, stdout);
+      executions.push({ optimize, imageSha256, stdoutSha256: await sha256(baseline.stdout),
+        exitCode: baseline.exitCode, loopImageSha256: await sha256(loopImage), loopLimit, belowMinimum,
+        recovery: { limit, exitCode: recovery.exitCode, stdoutSha256: await sha256(recovery.stdout) } });
     }
   } finally {
     compiler.dispose();
     runner.dispose();
   }
   const realm = typeof document === 'undefined' ? 'worker' : 'page';
-  return { realm, model, refusedStage, emSha256: await sha256(em), executions };
+  return { realm, model, refusedStage, emSha256: await sha256(em), loopEmSha256: await sha256(loop.em), executions };
 }
 
 export async function runInContext({ worker, fixture }) {

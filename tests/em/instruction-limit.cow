@@ -1,0 +1,5 @@
+# Preserve an observable prefix before the full EM interpreter stops this loop.
+include "cowgol.coh";
+print("started\n");
+loop
+end loop;
