@@ -77,6 +77,8 @@ SC04/SC05/SC07 acceptance for the
       `defaultPayloadPolicySatisfied` true merely because ACK, LLVM or Cowgol
       supplies a permissive top-level notice.
 
+The [commercial distribution work](ack-em-roadmap.md#commercial-distribution-work) tracks the general Cgen Wasm notice repair, the reduced external-EM package, and board-specific provider replacements. Audit the shipped SDK archives and the particular objects selected in a final application separately.
+
 ### Existing production routes
 
 The following table retains the existing routes and their actual providers.
