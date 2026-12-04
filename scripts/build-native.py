@@ -51,6 +51,10 @@ def default_providers(python=None):
 
 
 def select_profile(goals):
+    if "bbc-disk" in goals:
+        if len(goals) != 1:
+            raise ValueError("invoke bbc-disk separately from other build profiles")
+        return "bbc-disk", ["bbct"], [], ["+bbc-disk"]
     core = [goal for goal in goals if goal in ("core", "bootstrap-candidates")]
     package = [goal for goal in goals if goal == "cpm-package-inputs"]
     selected = [goal for goal in goals if goal.startswith(("target/", "check/"))]

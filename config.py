@@ -6,11 +6,12 @@ from native_targets import (NATIVE_TARGETS, DEFAULT_LX386_PROVIDER, LX386_PROVID
                             BBC_TARGETS, DEFAULT_BBC_PROVIDER, BBC_PROVIDERS)
 
 build_profile = os.environ.get("COWGOL_BUILD_PROFILE", "full")
-if build_profile not in ("core", "selected", "production", "cpm-package", "full"):
-    raise ValueError("COWGOL_BUILD_PROFILE must be core, selected, production, cpm-package or full")
+if build_profile not in ("core", "selected", "bbc-disk", "production", "cpm-package", "full"):
+    raise ValueError("COWGOL_BUILD_PROFILE must be core, selected, bbc-disk, production, cpm-package or full")
 cpm_package_build = build_profile == "cpm-package"
 core_build = build_profile in ("core", "cpm-package")
-selected_build = build_profile == "selected"
+bbc_disk_build = build_profile == "bbc-disk"
+selected_build = build_profile == "selected" or bbc_disk_build
 production_build = build_profile == "production"
 include_zmac_reference = os.environ.get("COWGOL_INCLUDE_ZMAC_REFERENCE", "0")
 if cpm_package_build and include_zmac_reference not in ("0", "1"):
@@ -23,6 +24,8 @@ PRODUCTION_TARGETS = frozenset(("ncgen", "nncgen", "ncpm", "ncpmz", "unixv7",
                                 "bk10dx", "fuzix6303", "msdos"))
 selected_targets = set(os.environ.get("COWGOL_BUILD_TARGETS", "").split()) if selected_build else set()
 checked_targets = set(os.environ.get("COWGOL_CHECK_TARGETS", "").split()) if selected_build else set()
+if bbc_disk_build:
+    selected_targets, checked_targets = {"bbct"}, set()
 lx386_provider = os.environ.get("COWGOL_LX386_PROVIDER", DEFAULT_LX386_PROVIDER)
 if lx386_provider not in LX386_PROVIDERS:
     raise ValueError("COWGOL_LX386_PROVIDER must be llvm or gnu")
@@ -31,7 +34,7 @@ if lxthumb2_provider not in LXTHUMB2_PROVIDERS:
     raise ValueError("COWGOL_LXTHUMB2_PROVIDER must be llvm or gnu")
 
 
-# The DFS self-host distribution and full oracle keep their historical assembler.
+# Explicit BBC goals accept either assembler. The aggregate reference keeps its historical provider.
 bbc_provider = os.environ.get("COWGOL_BBC_PROVIDER", DEFAULT_BBC_PROVIDER) if selected_build else DEFAULT_BBC_PROVIDER
 if bbc_provider not in BBC_PROVIDERS:
     raise ValueError("COWGOL_BBC_PROVIDER must be 64tass or ca65")
