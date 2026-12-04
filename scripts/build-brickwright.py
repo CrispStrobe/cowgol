@@ -89,7 +89,8 @@ def build(entry, output_root):
         elif kind == "8051":
             run(command + ["--profile", entry["profile"], "-o", work])
         elif kind == "wasm":
-            run(command + ["--profile", entry["profile"], "-o", work / "program.wasm"])
+            run(command + ["--profile", entry["profile"], "-o", work / "program.wasm",
+                           "--link-inventory", work / "wasm-link-inputs.json"])
         elif kind == "wasm-tools":
             run(command + ["--output-dir", work])
         else:

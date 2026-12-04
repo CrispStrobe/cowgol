@@ -18,9 +18,12 @@ import tempfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
+SDK_SPEC = importlib.util.spec_from_file_location("wasm_sdk", ROOT / "scripts/wasm_sdk.py")
+SDK = importlib.util.module_from_spec(SDK_SPEC)
+SDK_SPEC.loader.exec_module(SDK)
 TOOLS = ("cowfe", "cowbe", "cowlink")
 FILES = tuple(f"{tool}.{extension}" for tool in TOOLS for extension in ("mjs", "wasm")) + (
-    "runtime.json", "cowgol.mjs", "COPYING")
+    "runtime.json", "cowgol.mjs", "COPYING", SDK.INVENTORY, *SDK.NOTICES)
 SPEC = importlib.util.spec_from_file_location("cowgol_compile", ROOT / "scripts/compile.py")
 CGEN = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(CGEN)
@@ -67,9 +70,12 @@ def main(argv=None):
         output.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(prefix="cowgol-wasm-tools-", dir=output.parent) as temporary:
             work = Path(temporary)
+            modules = {}
+            SDK.check_compiler(args.emcc)
+            SDK.copy_notices(work)
             for tool in TOOLS:
                 command = shlex.split(args.emcc) + [
-                    "-std=gnu99", "-O2", "-fno-strict-aliasing", "-fwrapv",
+                    "-std=gnu99", "-O2", "-Wl,--trace", "-fno-strict-aliasing", "-fwrapv",
                     "-I", str(ROOT / "rt/cgen"),
                     str(ROOT / f"bootstrap/{tool}-cgen.bootstrap.c"),
                     "-sMODULARIZE=1", "-sEXPORT_ES6=1", "-sENVIRONMENT=web,worker,node",
@@ -87,6 +93,8 @@ def main(argv=None):
                     raise RuntimeError(f"{tool} WebAssembly compilation failed with status {result.returncode}")
                 if not (work / f"{tool}.mjs").is_file() or (work / f"{tool}.wasm").read_bytes()[:8] != b"\0asm\x01\0\0\0":
                     raise ValueError(f"{tool} did not produce its ES module and WebAssembly binary")
+                modules[tool + ".wasm"] = SDK.link_inputs(result.stdout, work / (tool + ".wasm"))
+            SDK.write_inventory(work / SDK.INVENTORY, modules)
             (work / "runtime.json").write_text(json.dumps(runtime_bundle(), indent=2) + "\n")
             (work / "cowgol.mjs").write_bytes((ROOT / "rt/cgen-wasm/compiler-host.mjs").read_bytes())
             (work / "COPYING").write_bytes((ROOT / "COPYING").read_bytes())

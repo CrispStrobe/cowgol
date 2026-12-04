@@ -7,6 +7,7 @@ errors leave an existing output untouched.
 """
 
 import argparse
+import importlib.util
 import os
 from pathlib import Path
 import shlex
@@ -16,6 +17,9 @@ import tempfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
+SDK_SPEC = importlib.util.spec_from_file_location("wasm_sdk", ROOT / "scripts/wasm_sdk.py")
+SDK = importlib.util.module_from_spec(SDK_SPEC)
+SDK_SPEC.loader.exec_module(SDK)
 PAGE_SIZE = 65536
 WASI_IMPORTS = {
     "args_get", "args_sizes_get", "environ_get", "environ_sizes_get",
@@ -43,6 +47,8 @@ def run(command, verbose=False):
         sys.stderr.write(result.stderr)
     if result.returncode:
         raise RuntimeError(f"{Path(command[0]).name} exited with status {result.returncode}")
+
+    return result.stdout
 
 
 class Reader:
@@ -132,6 +138,7 @@ def parse_args(argv=None):
     parser.add_argument("-o", "--output", type=Path, required=True)
     parser.add_argument("--profile", choices=("wasi", "brickwright"), default="wasi",
                         help="wasi: portable console; brickwright: typed host imports")
+    parser.add_argument("--link-inventory", type=Path, help="record SDK archive members used for this module")
     parser.add_argument("--emcc", default=os.environ.get("EMCC", "emcc"))
     parser.add_argument("--bootstrap-cc", default=os.environ.get("HOSTCC", shlex.join([sys.executable, str(ROOT / "scripts/host-cc.py")])))
     parser.add_argument("--build-dir", type=Path, default=ROOT / ".obj/brickwright")
@@ -156,6 +163,11 @@ def parse_args(argv=None):
     if args.output.resolve() == args.source.resolve() or (
             args.output.exists() and args.source.exists() and args.output.samefile(args.source)):
         parser.error("output must not overwrite the Cowgol source")
+    if args.link_inventory:
+        for path in (args.source, args.output):
+            if (args.link_inventory.is_symlink() or args.link_inventory.resolve() == path.resolve()
+                    or (args.link_inventory.exists() and path.exists() and args.link_inventory.samefile(path))):
+                parser.error("--link-inventory must be separate from source and output")
     return args
 
 
@@ -192,10 +204,21 @@ def main(argv=None):
                     "-DCOWGOL_WASM_BRICKWRIGHT=1",
                     "-sERROR_ON_UNDEFINED_SYMBOLS=0", "-sWARN_ON_UNDEFINED_SYMBOLS=0",
                 ]
+            if args.link_inventory:
+                SDK.check_compiler(args.emcc)
+                command.append("-Wl,--trace")
             command += [str(generated), "-o", str(wasm)]
-            run(command, args.verbose)
+            trace = run(command, args.verbose)
             validate_module(wasm.read_bytes(), args.profile, args.memory_size)
-            wasm.replace(output)
+            if args.link_inventory:
+                inventory = work / SDK.INVENTORY
+                SDK.write_inventory(inventory, {output.name: SDK.link_inputs(trace, wasm)})
+                spec = importlib.util.spec_from_file_location("cowgol_compile", ROOT / "scripts/compile.py")
+                cgen = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(cgen)
+                cgen.publish_outputs([(wasm, output), (inventory, args.link_inventory)])
+            else:
+                wasm.replace(output)
         return 0
     except (OSError, RuntimeError, ValueError) as error:
         print(f"cowgol wasm: {error}", file=sys.stderr)
