@@ -50,5 +50,21 @@
       "stdout": "42\n"
     }
   },
-  "verifiedSdkSourceMappings": 40
+  "verifiedSdkSourceMappings": 40,
+  "githubDownloadReplay": {
+    "evidenceCommit": "7bea0c079199b41db616423e20cc0c2fc2bc7f1d",
+    "outerDigestsMatched": true,
+    "verifiedPackageFiles": {
+      "wasm-tools": 14,
+      "wasm32-wasi": 9,
+      "wasm32-brickwright": 9
+    },
+    "directoryContainedSpaces": true,
+    "compilerFixtureStdout": {
+      "hello": "Hello from WASM compiler!\n",
+      "array": "42\n"
+    },
+    "portableRuns": 6,
+    "independentNodeWasiRuns": 2
+  }
 }

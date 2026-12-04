@@ -27,3 +27,5 @@ python3 scripts/verify-brickwright-artifacts.py cowgol-wasm-compiler-tools.zip \
 python3 scripts/verify-brickwright-artifacts.py cowgol-wasm32-targets.zip \
     --target wasm32-wasi --target wasm32-brickwright --source-commit "$rev"
 ```
+
+Both archives were fetched back from their [immutable GitHub commit](https://github.com/CrispStrobe/cowgol/tree/7bea0c079199b41db616423e20cc0c2fc2bc7f1d/reports/batch-wasm-20261204). Both outer digests and the 14/9/9 file contracts matched. The extracted packages compiled and ran the two compiler fixtures and completed all eight application runs from a fresh path containing spaces.
