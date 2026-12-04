@@ -172,3 +172,26 @@ query GitHub's gate status, or create a GitHub Release. The
 [CI replay](../.github/workflows/desktop-sdk-release.yml) uses `0.0.0` solely
 as a test version and compares all four resulting SDK ZIPs with archived,
 independently recorded digests.
+
+### Publish and verify the accepted SDK release
+
+A maintainer requests a version by changing `releases/desktop-sdk/request.json` in a reviewed pull request. A push of that file to `master` starts the [publication workflow](../.github/workflows/desktop-sdk-publish.yml). A manual dispatch on `master` retries the current request. A pull request runs the offline publisher tests with read-only access.
+
+| Request field | Value |
+| --- | --- |
+| `schemaVersion`, `version` | Schema 1 and a numeric SDK version such as `0.1.0`. The product tag is `cowgol-sdk-v0.1.0`. |
+| `pullRequest`, `sourceCommit` | The merged SDK PR number and its full accepted merge SHA on `master`. |
+| `producerCommit`, `sourceTree` | The actual native PR checkout SHA and the Git tree shared by the producer and accepted merge. Their base and head parents must also agree. |
+| `nativeRun`, `replayRun` | Successful Actions run IDs for the four native host jobs and the release assembly job on the reviewed head. |
+| `artifacts` | An object keyed by `linux-x86_64`, `linux-aarch64`, `macos-x86_64` and `macos-arm64`. Each entry supplies the integer Actions artifact `id` and its original outer `sha256` value including the `sha256:` prefix. |
+
+The publisher checks the current PR checks and the five named job identities, downloads the original evidence ZIPs, and runs the existing release assembler. It creates a draft at the accepted source. Before making the release public it downloads the four SDKs, `release.json` and `SHA256SUMS` from the draft and compares every byte. It then checks the resolved Git tag and downloads all six public assets again. A retry resumes a matching draft and verifies an already-published matching version. A different tag target, asset or release description stops publication.
+
+To repeat the source checks and assembly from a trusted checkout with read access:
+
+```sh
+GITHUB_REPOSITORY=CrispStrobe/cowgol python3 scripts/publish-desktop-sdk.py \
+  --verify-only releases/desktop-sdk/request.json
+```
+
+The workflow uses GitHub CLI authentication scoped to the release job. Only the four standalone Cgen SDKs are published by this request. The SDK manifests retain their independently recorded runtime and provider boundaries.
