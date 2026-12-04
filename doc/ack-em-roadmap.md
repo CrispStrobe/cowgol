@@ -585,6 +585,12 @@ the released general package as the default until a source-addressed reduced
 archive is published and its distribution hash is verified. The mixed-C
 consumer remains a separate qualification and uses a general ACK package.
 
+The [reduced-package consumer receipts](../reports/em-browser-20261204/reduced-ack/README.md)
+record 586 successful destination executions, 98 native Cowgol EM comparisons,
+and both browser contexts in Chromium, Firefox and WebKit. The two source-matched
+supplier builds have distinct archive digests. Record the original release
+ZIP digest for adoption.
+
 The current browser probe and receipt checker require `INSTRUCTION_LIMIT`,
 exit status 152 and the exact guest stderr
 `em_int: instruction limit of N exceeded\n`.
