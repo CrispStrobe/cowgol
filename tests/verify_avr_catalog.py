@@ -30,6 +30,8 @@ def sha(data):
 def check(directory, target):
     mcu, flash_limit, expected = PROFILES[target]
     receipt = json.loads((directory / "avr-runtime.json").read_text())
+    if receipt.get("avrConsole") != "usart0":
+        raise ValueError("expected the direct USART0 catalog console")
     for package in ("avr-libc", "gcc-avr"):
         path = Path("/usr/share/doc") / package / "copyright"
         version = checked(["dpkg-query", "-W", "-f=${Version}", package]).decode()
@@ -47,6 +49,12 @@ def check(directory, target):
             obj = checked(["avr-ar", "p", str(path), member["name"]])
             if not obj or sha(obj) != member["sha256"]:
                 raise ValueError(f"installed AVR archive member differs: {path}({member['name']})")
+        if path.name == "libc.a":
+            members = {m["name"] for m in item["selectedMembers"]}
+            if members & {"fgetc.o", "fputc.o", "iob.o"}:
+                raise ValueError(f"direct USART0 unexpectedly links FILE support: {sorted(members)}")
+            if "malloc.o" not in members:
+                raise ValueError("expected the existing AVR heap provider")
         print(path.name, *[m["name"] for m in item.get("selectedMembers", [])])
 
     # Rebuild the transport image from the distributed ELF, then run the distributed HEX.

@@ -45,9 +45,11 @@ class AVRTests(unittest.TestCase):
     def compile(self, code, success=True, extra=()):
         source, output = self.work / "program.cow", self.work / "program.elf"
         source.write_text(code)
+        provider = os.environ.get("COWGOL_TEST_AVR_CONSOLE")
+        selection = ["--avr-console", provider] if provider and "--avr-console" not in extra else []
         process = subprocess.run([sys.executable, str(ROOT / "scripts/compile.py"), str(source),
                                   "--profile", self.profile, "--cc", GCC,
-                                  "-I", str(ROOT), "-o", str(output), *map(str, extra)],
+                                  "-I", str(ROOT), "-o", str(output), *selection, *map(str, extra)],
                                  capture_output=True, text=True, timeout=60)
         if not success:
             self.assertNotEqual(process.returncode, 0)
@@ -119,6 +121,26 @@ bw_digital_toggle(19); bw_pin_mode(19, 1); bw_print_number(bw_digital_read(19));
                            'ArgvInit(); if ArgvNext() != nil then ExitWithError(); end if;\n'
                            'print(">"); print_char(get_char()); print_nl();', input="Z")[0]
         self.assertEqual((run["status"], run["text"]), (0, ">Z\n"))
+
+    def test_direct_usart_byte_input_and_output(self):
+        image = self.compile('include "cowgol.coh"; print_char(get_char()); '
+                             'print_char(get_char()); print_char(255);',
+                             extra=("--avr-console", "usart0"))
+        for run in self.observe(*image, input="é", runs=2):
+            self.assertTrue(run["stopped"])
+            self.assertEqual(run["status"], 0)
+            self.assertEqual([event["value"] for event in run["output"]], [0xc3, 0xa9, 0xff])
+
+    def test_file_backed_c_extension_uses_all_three_streams(self):
+        extension = self.work / "stream.c"
+        extension.write_text('#include <stdio.h>\nvoid test_stream(void) {'
+                             'int c = fgetc(stdin); fputs("FILE:", stdout); fputc(c, stderr); }\n')
+        image = self.compile('include "cowgol.coh"; '
+                             '@asm "extern void test_stream(void); test_stream();"; print_nl();',
+                             extra=("--avr-console", "stdio", "--host-source", extension))
+        for run in self.observe(*image, input="Q", runs=2):
+            self.assertTrue(run["stopped"])
+            self.assertEqual((run["status"], run["text"]), (0, "FILE:Q\n"))
 
     def test_blocking_delays_hold_gpio_for_real_cpu_cycles(self):
         run = self.execute('''include "cowgol.coh"; include "brickwright.coh";
