@@ -5,7 +5,9 @@ desktop SDK implementation. All [161 starting branch heads](branch-intake.json)
 were checked before editing. Main already contains the MS-DOS EM22 work
 ([#73](https://github.com/CrispStrobe/cowgol/pull/73)) and the operator probe
 and 8086 signed-division repair ([#75](https://github.com/CrispStrobe/cowgol/pull/75)).
-Default master was an ancestor at 009f1426. The saved historical SDK previews and
+Default master was an ancestor at 009f1426. After confirming 19 actual passing
+jobs on main (including 150 EM44 and 348 EM22 live executions), it was
+[fast-forwarded to the already-merged 8879575e](master-alignment.json). The saved historical SDK previews and
 the previous evidence branch at 1c3e76b4 remain intact.
 
 | Identity | Git object |

@@ -9,3 +9,8 @@ passed, and the four ZIPs matched the four independently retained SDK hashes.
 No new host execution is claimed; 0.0.0 is the qualification version, not a tag.
 [PR #76](https://github.com/CrispStrobe/cowgol/pull/76) carries the assembler,
 tests and CI replay as a separate change on top of #74.
+
+An [independent sparse-checkout replay](sparse-checkout-replay.json) used
+the two checkout layouts and the shell step declared by CI. All nine tests
+passed; all generated checksums and all four original ZIP digests passed
+without a native compiler on PATH.
