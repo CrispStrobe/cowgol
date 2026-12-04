@@ -2,19 +2,26 @@
 
 ## Browser compiler for the STC89C52RC — 4 December 2026
 
-The next EM05 increment builds on the native STC89 provider in
-[PR #100](https://github.com/CrispStrobe/cowgol/pull/100) and the combined
-toolchain changes in [PR #99](https://github.com/CrispStrobe/cowgol/pull/99).
-Cowgol owns the first step, compiling the catalog source into a readable EM22
-module using the board's headers, 32-byte heap and board-specific linker.
-Compare the module from the packaged Wasm stages in Node, a browser page and
-a dedicated worker against the native compiler's output. Then link those bytes
-with native ACK and run the resulting firmware on the STC89C52RC model.
+[PR #100](https://github.com/CrispStrobe/cowgol/pull/100) extends the native
+STC89 provider with a browser compiler for the board's readable EM22 module.
+The [clean package and replay at `830c2084`](https://github.com/CrispStrobe/cowgol/tree/7715217ef62895f90ca419002fe13fae43be4bf1/reports/stc89-ack-20261204/wasm)
+matched native Cowgol for six programs or target selections in Node and both
+realms of Chromium, Firefox and WebKit. Native ACK linked the WebKit worker's
+four board modules at two optimization settings. All eight Intel HEX images
+matched the native references and passed on the board model.
 
-A browser-only HEX build also needs ACK's external-EM interface to accept
-the STC89 destination and board C services. The current supplier exposes six
-general EM destinations. The native provider and firmware measurements below
-supply the comparison for this increment.
+The cross-host desktop SDK check exposed an effect of the shared allocator
+repair on the compiler itself. The checked-in Cgen bootstraps and the two
+self-compiled generations must agree byte-for-byte on all four stages.
+The catalog check also requires the clean-source verifier flag on the three
+general Wasm packages. The original downloadable evidence stays bound to
+its producer.
+
+For browser-only Intel HEX, ACK must accept the STC89 destination and its
+board C services through the browser external-EM interface. The current
+supplier exposes six general EM destinations. Physical board qualification
+and downstream adoption remain open. [PR #99](https://github.com/CrispStrobe/cowgol/pull/99)
+contains the prerequisite toolchain batch.
 
 ## STC89C52RC with the EM22 compiler — 4 December 2026
 
@@ -31,7 +38,7 @@ Exhaustion tests uncovered two shared allocator bugs. Freeing the final
 allocated block now restores the free list, and requests that overflow during
 alignment are refused. Five larger test programs still exceed the board's
 data budget. The SDCC catalog provider remains the default. Physical hardware,
-broader capacity comparisons and browser compilation remain open.
+broader capacity comparisons and a browser-only HEX link remain open.
 
 The branch starts at `9f4ce8e5` on [PR #99](https://github.com/CrispStrobe/cowgol/pull/99).
 The intake counted 197 remote heads and verified that the folded provider and
