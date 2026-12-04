@@ -128,6 +128,9 @@ class DirectBluePill(unittest.TestCase):
     def test_reset_console_and_inventory(self):
         self.build(ROOT / "examples/brickwright/embedded-console.cow")
         board = json.loads((self.output / "board.json").read_text())
+        self.assertEqual(set(board["linkInputs"]), {"application.o", "board.o"})
+        self.assertEqual(board["linkedArchives"], [])
+        self.assertEqual(board["licenseFile"], "COPYING")
         for name, expected in board["artifacts"].items():
             self.assertEqual(hashlib.sha256((self.output / name).read_bytes()).hexdigest(), expected)
         guest = Firmware(self.output)

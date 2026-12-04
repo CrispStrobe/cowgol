@@ -319,8 +319,11 @@ def build_direct_stm32(work, board, text, verbose):
         "flashOrigin": origin, "flashBytes": board["flash"], "ramBytes": board["ram"],
         "initialStack": sp, "resetVector": reset, "arenaBytes": board["heapSize"],
         "stackReservation": board["stackReservation"],
-        "tools": {Path(tool).name: subprocess.check_output([tool, "--version"], text=True).splitlines()[0]
+        "tools": {Path(tool).name: {"version": subprocess.check_output([tool, "--version"], text=True).strip(),
+                                   "sha256": digest(Path(tool))}
                   for tool in (clang, lld, objcopy)},
+        "linkInputs": {name: digest(work / name) for name in ("application.o", "board.o")},
+        "linkedArchives": [], "licenseFile": "COPYING",
         "inputs": {str(path.relative_to(ROOT)): digest(path) for path in
                    (direct / "board.c", direct / "flash.ld", direct / "string.h", RUNTIME / "boards.json",
                     RUNTIME / "runtime.h", RUNTIME / "runtime.c", RUNTIME / "cowgol.h")},
@@ -372,12 +375,9 @@ def main(argv=None):
                 return 0
             if direct:
                 built = build_direct_stm32(work, board, text, args.verbose)
-                for path in built.iterdir():
-                    if (output / path.name).is_symlink():
-                        raise ValueError(f"direct artifact must not replace a symlink: {path.name}")
                 if any((output / name).exists() for name in ("project.zip", "firmware.zip")):
                     raise ValueError("select a separate output directory for direct and Arduino firmware")
-                CGEN.publish_outputs((path, output / path.name) for path in sorted(built.iterdir()))
+                publish_tree(built, output)
                 return 0
             project = work / "project"
             write_project(project, text, board)
