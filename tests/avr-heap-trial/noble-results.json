@@ -1,0 +1,582 @@
+{
+  "arduino-uno": {
+    "catalog": {
+      "avr-libc": {
+        "flash": 3426,
+        "data": 244,
+        "bss": 615,
+        "stack": 42,
+        "cycles": 4658437,
+        "status": 0,
+        "output": "Cowgol on Arduino Uno\n21\n42\n-2147483648\n",
+        "hexSha256": "dbe13ed0ac3853f9ea96b88b6d22ced4082692db915c89e506ef50b9058f3849",
+        "archiveMembers": {
+          "libgcc.a": {
+            "_adddi3_s8.o": {
+              ".text": 24
+            },
+            "_clear_bss.o": {
+              ".text": 16
+            },
+            "_cmpdi2_s8.o": {
+              ".text": 24
+            },
+            "_copy_data.o": {
+              ".text": 22
+            },
+            "_divmodsi4.o": {
+              ".text": 46
+            },
+            "_exit.o": {
+              ".text": 4
+            },
+            "_negsi2.o": {
+              ".text": 16
+            },
+            "_udivmodsi4.o": {
+              ".text": 68
+            }
+          },
+          "libc.a": {
+            "calloc.o": {
+              ".text": 56
+            },
+            "malloc.o": {
+              ".text": 586,
+              ".data": 6,
+              ".bss": 4
+            },
+            "memset.o": {
+              ".text": 14
+            }
+          }
+        }
+      },
+      "embedded": {
+        "flash": 3598,
+        "data": 238,
+        "bss": 615,
+        "stack": 48,
+        "cycles": 4658369,
+        "status": 0,
+        "output": "Cowgol on Arduino Uno\n21\n42\n-2147483648\n",
+        "hexSha256": "f2568dd8fedd7ef018a0f44b1cf82d4640bf989e35e982999cc10d2647ad3d1e",
+        "archiveMembers": {
+          "libgcc.a": {
+            "_adddi3.o": {},
+            "_adddi3_s8.o": {
+              ".text": 24
+            },
+            "_clear_bss.o": {
+              ".text": 16
+            },
+            "_cmpdi2_s8.o": {
+              ".text": 24
+            },
+            "_copy_data.o": {
+              ".text": 22
+            },
+            "_divmodsi4.o": {
+              ".text": 46
+            },
+            "_exit.o": {
+              ".text": 4
+            },
+            "_negsi2.o": {
+              ".text": 16
+            },
+            "_udivmodsi4.o": {
+              ".text": 68
+            }
+          },
+          "libc.a": {
+            "memcpy.o": {},
+            "memset.o": {
+              ".text": 14
+            }
+          }
+        }
+      }
+    },
+    "allocator": {
+      "avr-libc": {
+        "flash": 4544,
+        "data": 90,
+        "bss": 759,
+        "stack": 47,
+        "cycles": 1154988,
+        "status": 0,
+        "output": "reuse, zero fill, coalescing, exhaustion and strdup passed\n510\n128\n",
+        "hexSha256": "2700e9814a46c330196eb05ce998b988b0f9a897a50a05bc02427da24cb19a68",
+        "archiveMembers": {
+          "libgcc.a": {
+            "_adddi3_s8.o": {
+              ".text": 24
+            },
+            "_clear_bss.o": {
+              ".text": 16
+            },
+            "_cmpdi2_s8.o": {
+              ".text": 24
+            },
+            "_copy_data.o": {
+              ".text": 22
+            },
+            "_exit.o": {
+              ".text": 4
+            },
+            "_udivmodsi4.o": {
+              ".text": 68
+            }
+          },
+          "libc.a": {
+            "calloc.o": {
+              ".text": 56
+            },
+            "malloc.o": {
+              ".text": 586,
+              ".data": 6,
+              ".bss": 4
+            },
+            "memset.o": {
+              ".text": 14
+            },
+            "strcpy.o": {
+              ".text": 14
+            },
+            "strdup.o": {
+              ".text": 52
+            }
+          }
+        }
+      },
+      "embedded": {
+        "flash": 4834,
+        "data": 84,
+        "bss": 759,
+        "stack": 60,
+        "cycles": 1189448,
+        "status": 0,
+        "output": "reuse, zero fill, coalescing, exhaustion and strdup passed\n504\n32\n",
+        "hexSha256": "c8de0fe4c36e17f60353924933e84b623def677575cb42107961f35bb453948f",
+        "archiveMembers": {
+          "libgcc.a": {
+            "_adddi3.o": {},
+            "_adddi3_s8.o": {
+              ".text": 24
+            },
+            "_clear_bss.o": {
+              ".text": 16
+            },
+            "_cmpdi2_s8.o": {
+              ".text": 24
+            },
+            "_copy_data.o": {
+              ".text": 22
+            },
+            "_exit.o": {
+              ".text": 4
+            },
+            "_udivmodsi4.o": {
+              ".text": 68
+            }
+          },
+          "libc.a": {
+            "memcpy.o": {
+              ".text": 18
+            },
+            "memset.o": {
+              ".text": 14
+            }
+          }
+        }
+      }
+    },
+    "extension": {
+      "avr-libc": {
+        "flash": 2496,
+        "data": 116,
+        "bss": 615,
+        "stack": 50,
+        "cycles": 1520691,
+        "status": 0,
+        "output": "C writes Cowgol storage\nC and Cowgol live blocks\nCowgol freed C block\nC freed Cowgol block\n",
+        "hexSha256": "8c8acbe526ba2781451e9ef72fda8887ee2b656073654eea36c0091bad0eea27",
+        "archiveMembers": {
+          "libgcc.a": {
+            "_adddi3_s8.o": {
+              ".text": 24
+            },
+            "_clear_bss.o": {
+              ".text": 16
+            },
+            "_cmpdi2.o": {
+              ".text": 18
+            },
+            "_cmpdi2_s8.o": {
+              ".text": 24
+            },
+            "_copy_data.o": {
+              ".text": 22
+            },
+            "_exit.o": {
+              ".text": 4
+            },
+            "_udivmodsi4.o": {}
+          },
+          "libc.a": {
+            "calloc.o": {
+              ".text": 56
+            },
+            "malloc.o": {
+              ".text": 586,
+              ".data": 6,
+              ".bss": 4
+            },
+            "memset.o": {
+              ".text": 14
+            }
+          }
+        }
+      },
+      "embedded": {
+        "flash": 3316,
+        "data": 116,
+        "bss": 619,
+        "stack": 68,
+        "cycles": 821695,
+        "status": 1,
+        "output": "C writes Cowgol storage\nC and Cowgol live blocks\n",
+        "hexSha256": "03fcec70e120d21fa8f3a035196c8b7769eb7a33c335d054cc23f4bdedb6698f",
+        "archiveMembers": {
+          "libgcc.a": {
+            "_adddi3.o": {},
+            "_adddi3_s8.o": {
+              ".text": 24
+            },
+            "_clear_bss.o": {
+              ".text": 16
+            },
+            "_cmpdi2.o": {
+              ".text": 18
+            },
+            "_cmpdi2_s8.o": {
+              ".text": 24
+            },
+            "_copy_data.o": {
+              ".text": 22
+            },
+            "_exit.o": {
+              ".text": 4
+            },
+            "_udivmodsi4.o": {}
+          },
+          "libc.a": {
+            "calloc.o": {
+              ".text": 56
+            },
+            "malloc.o": {
+              ".text": 586,
+              ".data": 6,
+              ".bss": 4
+            },
+            "memcpy.o": {},
+            "memset.o": {
+              ".text": 14
+            }
+          }
+        }
+      }
+    }
+  },
+  "arduino-nano": {
+    "catalog": {
+      "avr-libc": {
+        "flash": 3426,
+        "data": 244,
+        "bss": 615,
+        "stack": 42,
+        "cycles": 4675084,
+        "status": 0,
+        "output": "Cowgol on Arduino Nano\n21\n42\n-2147483648\n",
+        "hexSha256": "30a2d48c53207d4cb08702c54b67e19407bd19fd8409b004b0d4b439631bbf6e",
+        "archiveMembers": {
+          "libgcc.a": {
+            "_adddi3_s8.o": {
+              ".text": 24
+            },
+            "_clear_bss.o": {
+              ".text": 16
+            },
+            "_cmpdi2_s8.o": {
+              ".text": 24
+            },
+            "_copy_data.o": {
+              ".text": 22
+            },
+            "_divmodsi4.o": {
+              ".text": 46
+            },
+            "_exit.o": {
+              ".text": 4
+            },
+            "_negsi2.o": {
+              ".text": 16
+            },
+            "_udivmodsi4.o": {
+              ".text": 68
+            }
+          },
+          "libc.a": {
+            "calloc.o": {
+              ".text": 56
+            },
+            "malloc.o": {
+              ".text": 586,
+              ".data": 6,
+              ".bss": 4
+            },
+            "memset.o": {
+              ".text": 14
+            }
+          }
+        }
+      },
+      "embedded": {
+        "flash": 3598,
+        "data": 238,
+        "bss": 615,
+        "stack": 48,
+        "cycles": 4675016,
+        "status": 0,
+        "output": "Cowgol on Arduino Nano\n21\n42\n-2147483648\n",
+        "hexSha256": "81c9f9085746ee98ba4a4a718dd5bb988b1e23367d8353a3e3d10eb1bac832f9",
+        "archiveMembers": {
+          "libgcc.a": {
+            "_adddi3.o": {},
+            "_adddi3_s8.o": {
+              ".text": 24
+            },
+            "_clear_bss.o": {
+              ".text": 16
+            },
+            "_cmpdi2_s8.o": {
+              ".text": 24
+            },
+            "_copy_data.o": {
+              ".text": 22
+            },
+            "_divmodsi4.o": {
+              ".text": 46
+            },
+            "_exit.o": {
+              ".text": 4
+            },
+            "_negsi2.o": {
+              ".text": 16
+            },
+            "_udivmodsi4.o": {
+              ".text": 68
+            }
+          },
+          "libc.a": {
+            "memcpy.o": {},
+            "memset.o": {
+              ".text": 14
+            }
+          }
+        }
+      }
+    },
+    "allocator": {
+      "avr-libc": {
+        "flash": 4544,
+        "data": 90,
+        "bss": 759,
+        "stack": 47,
+        "cycles": 1154988,
+        "status": 0,
+        "output": "reuse, zero fill, coalescing, exhaustion and strdup passed\n510\n128\n",
+        "hexSha256": "2700e9814a46c330196eb05ce998b988b0f9a897a50a05bc02427da24cb19a68",
+        "archiveMembers": {
+          "libgcc.a": {
+            "_adddi3_s8.o": {
+              ".text": 24
+            },
+            "_clear_bss.o": {
+              ".text": 16
+            },
+            "_cmpdi2_s8.o": {
+              ".text": 24
+            },
+            "_copy_data.o": {
+              ".text": 22
+            },
+            "_exit.o": {
+              ".text": 4
+            },
+            "_udivmodsi4.o": {
+              ".text": 68
+            }
+          },
+          "libc.a": {
+            "calloc.o": {
+              ".text": 56
+            },
+            "malloc.o": {
+              ".text": 586,
+              ".data": 6,
+              ".bss": 4
+            },
+            "memset.o": {
+              ".text": 14
+            },
+            "strcpy.o": {
+              ".text": 14
+            },
+            "strdup.o": {
+              ".text": 52
+            }
+          }
+        }
+      },
+      "embedded": {
+        "flash": 4834,
+        "data": 84,
+        "bss": 759,
+        "stack": 60,
+        "cycles": 1189448,
+        "status": 0,
+        "output": "reuse, zero fill, coalescing, exhaustion and strdup passed\n504\n32\n",
+        "hexSha256": "c8de0fe4c36e17f60353924933e84b623def677575cb42107961f35bb453948f",
+        "archiveMembers": {
+          "libgcc.a": {
+            "_adddi3.o": {},
+            "_adddi3_s8.o": {
+              ".text": 24
+            },
+            "_clear_bss.o": {
+              ".text": 16
+            },
+            "_cmpdi2_s8.o": {
+              ".text": 24
+            },
+            "_copy_data.o": {
+              ".text": 22
+            },
+            "_exit.o": {
+              ".text": 4
+            },
+            "_udivmodsi4.o": {
+              ".text": 68
+            }
+          },
+          "libc.a": {
+            "memcpy.o": {
+              ".text": 18
+            },
+            "memset.o": {
+              ".text": 14
+            }
+          }
+        }
+      }
+    },
+    "extension": {
+      "avr-libc": {
+        "flash": 2496,
+        "data": 116,
+        "bss": 615,
+        "stack": 50,
+        "cycles": 1520691,
+        "status": 0,
+        "output": "C writes Cowgol storage\nC and Cowgol live blocks\nCowgol freed C block\nC freed Cowgol block\n",
+        "hexSha256": "8c8acbe526ba2781451e9ef72fda8887ee2b656073654eea36c0091bad0eea27",
+        "archiveMembers": {
+          "libgcc.a": {
+            "_adddi3_s8.o": {
+              ".text": 24
+            },
+            "_clear_bss.o": {
+              ".text": 16
+            },
+            "_cmpdi2.o": {
+              ".text": 18
+            },
+            "_cmpdi2_s8.o": {
+              ".text": 24
+            },
+            "_copy_data.o": {
+              ".text": 22
+            },
+            "_exit.o": {
+              ".text": 4
+            },
+            "_udivmodsi4.o": {}
+          },
+          "libc.a": {
+            "calloc.o": {
+              ".text": 56
+            },
+            "malloc.o": {
+              ".text": 586,
+              ".data": 6,
+              ".bss": 4
+            },
+            "memset.o": {
+              ".text": 14
+            }
+          }
+        }
+      },
+      "embedded": {
+        "flash": 3316,
+        "data": 116,
+        "bss": 619,
+        "stack": 68,
+        "cycles": 821695,
+        "status": 1,
+        "output": "C writes Cowgol storage\nC and Cowgol live blocks\n",
+        "hexSha256": "03fcec70e120d21fa8f3a035196c8b7769eb7a33c335d054cc23f4bdedb6698f",
+        "archiveMembers": {
+          "libgcc.a": {
+            "_adddi3.o": {},
+            "_adddi3_s8.o": {
+              ".text": 24
+            },
+            "_clear_bss.o": {
+              ".text": 16
+            },
+            "_cmpdi2.o": {
+              ".text": 18
+            },
+            "_cmpdi2_s8.o": {
+              ".text": 24
+            },
+            "_copy_data.o": {
+              ".text": 22
+            },
+            "_exit.o": {
+              ".text": 4
+            },
+            "_udivmodsi4.o": {}
+          },
+          "libc.a": {
+            "calloc.o": {
+              ".text": 56
+            },
+            "malloc.o": {
+              ".text": 586,
+              ".data": 6,
+              ".bss": 4
+            },
+            "memcpy.o": {},
+            "memset.o": {
+              ".text": 14
+            }
+          }
+        }
+      }
+    }
+  }
+}

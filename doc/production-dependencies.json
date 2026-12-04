@@ -291,9 +291,12 @@
       "evidence": [
         "scripts/compile-riscv.py",
         "scripts/compile-rp2040.py",
-        "https://www.gnu.org/licenses/gcc-exception-3.1.html"
+        "https://www.gnu.org/licenses/gcc-exception-3.1.html",
+        "doc/avr-firmware-attribution.md",
+        "rt/cgen-avr/COPYING.gcc-runtime",
+        "rt/cgen-avr/COPYING.gcc-exception"
       ],
-      "notes": "RV32/RP2040 drivers explicitly link -lgcc; installed host tools can also dynamically link libgcc/libstdc++. The normal Cowgol native C output uses compiler-rt instead. Exact selected archive members and system-library terms remain separately auditable."
+      "notes": "RV32/RP2040 drivers explicitly link -lgcc; installed host tools can also dynamically link libgcc/libstdc++. The normal Cowgol native C output uses compiler-rt instead. Exact selected archive members and system-library terms remain separately auditable. The four AVR bundles identify selected libgcc members, source family and the GCC exception."
     },
     "64tass": {
       "name": "64tass 65xx assembler",
@@ -346,9 +349,13 @@
       ],
       "evidence": [
         "rt/cgen/brickwright-avr.h",
-        "https://github.com/avrdudes/avr-libc/blob/main/LICENSE"
+        "https://github.com/avrdudes/avr-libc/blob/main/LICENSE",
+        "doc/avr-firmware-attribution.md",
+        "doc/avr-direct-usart.md",
+        "rt/cgen-avr/COPYING.avr-libc",
+        "rt/cgen-avr/NOTICE.avr-runtime-sources"
       ],
-      "notes": "AVR profiles use direct AVR runtime code, not the Arduino SDK cores selected by the seven SDK-board routes.",
+      "notes": "The four direct AVR catalog bundles retain the startup object identity, selected archive members, header notices and distributor terms. Object-to-source evidence is qualified for the documented Noble packages.",
       "pin": null
     },
     "emscripten": {
@@ -2296,6 +2303,22 @@
     {
       "path": "doc/dependency-notices/typing_extensions-4.15.0.COPYING",
       "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+    },
+    {
+      "path": "rt/cgen-avr/COPYING.avr-libc",
+      "sha256": "5637a1aea5eb9c3a379611c6380b49653f68f9ffe0e1df0b7f5d6f12ecf278ef"
+    },
+    {
+      "path": "rt/cgen-avr/COPYING.gcc-runtime",
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    {
+      "path": "rt/cgen-avr/COPYING.gcc-exception",
+      "sha256": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74"
+    },
+    {
+      "path": "rt/cgen-avr/NOTICE.avr-runtime-sources",
+      "sha256": "90110bcc37c9880f9bac0db7b742c22e29db120636953dd934a0ec7ea22d0622"
     }
   ],
   "knownLimits": [

@@ -6,6 +6,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import runpy
 import sys
 import stat
 import zipfile
@@ -111,6 +112,13 @@ def verify(directory, *, expected_target=None, expected_source_commit=None):
         modules = {record["path"]: record["sha256"] for record in files if record["path"].endswith(".wasm")}
         SDK.verify_inventory(json.loads((directory / SDK.INVENTORY).read_text(),
                                         object_pairs_hook=unique_object), modules, contract["profile"])
+    if contract["kind"] == "avr":
+        for source, notice in contract["copyFiles"].items():
+            if (directory / notice).read_bytes() != (ROOT / source).read_bytes():
+                raise ValueError(f"AVR upstream terms differ from source: {notice}")
+        runtime = runpy.run_path(str(ROOT / "scripts/avr_runtime.py"))
+        receipt = json.loads((directory / "avr-runtime.json").read_text(), object_pairs_hook=unique_object)
+        runtime["verify_bundle"](directory, contract, receipt)
     print(f"Verified {target}: {len(seen)} catalog files at {revision}")
     return target
 
