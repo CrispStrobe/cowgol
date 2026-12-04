@@ -1043,17 +1043,23 @@ Read ../tools/tubeemu/bbctube.c, ../third_party/lib6502/,
 ../rt/bbct/ and the bbct/bbctiny/bbct6502 entries in ../src/toolchains.py.
 lib6502 is MIT; there is no license-driven urgency to remove it.
 
-DoD: reproduce the loader at 0x400, currently implemented Tube/MOS calls,
-console, empty-command-line behavior, unsupported-call failures, termination
-and required NMOS/65C02 behavior using the existing owned core. Run all three
-target regressions and already-qualified bootstrap cases with independent
-results plus lib6502 comparisons. Preserve timing/interrupt semantics
-actually used. The existing OSFILE handler rejects every operation; this
-task must not claim filesystem or on-target compiler execution from a CPU
-swap. A fuller MOS filesystem/self-hosting contract requires separate scoped
-work. Migrate consumers only after parity; keeping the small MIT reference
-as an optional oracle remains acceptable. B01's Eater ROM boot does not
-test this OS contract.
+The optional [BBC Tube host](bbc-tube-host.md) runs the real flat binaries
+at $0400 on the pinned bw-board W65C02 (bbct and bbctiny) and NMOS6502
+(bbct6502). For each target the 46 compiler regressions, six example
+cases and four additional compiled input/exit cases ran on both the
+portable host and native lib6502. Independent expected bytes cover
+binary input, nested exits and all 2,440 Mandelbrot output bytes.
+
+The in-memory volume implements the OSFIND, OSGBPB and OSARGS operations
+used by the disk compiler. The guest stages ran in Node and in a page and
+dedicated module worker in Chromium, Firefox and WebKit. Invalid input,
+fresh compilation over the partial file, byte-identical intermediates
+and execution of the final NMOS program are recorded in the
+[qualification](../reports/bbc-tube-host-20261204/README.md).
+The native MIT lib6502 host remains the comparison and default reference.
+L05-BBC retains final assembly in the browser, package distribution and
+consumer adoption. General MOS emulation and physical autoboot have their
+own hardware and software requirements.
 
 ### L02
 
@@ -1290,8 +1296,8 @@ with the contemporary 64tass build.
 The self-host disk has a separate native qualification below. Retain the MIT
 [X11 lib6502 CPU](../third_party/lib6502/COPYING.lib6502) as a Tube/MOS
 reference. The ca65/ld65 [upstream Zlib license](https://github.com/cc65/cc65/blob/555282497c3ecf8b313d87d5973093af19c35bd5/LICENSE)
-covers the alternate host tools. Browser compiler/worker packaging and
-L01's owned MOS-capable executor remain open.
+covers the alternate host tools. [L01](#l01) now executes the guest compiler stages and applications on the
+owned cores. Browser final assembly and compiler package delivery remain open.
 
 Reproduce with `make target/bbct target/bbctiny target/bbct6502`, then
 `make bin/tubeemu` and `python3 tests/qualify_bbc_ca65.py --output bbc-results.json`.

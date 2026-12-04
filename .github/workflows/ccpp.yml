@@ -86,6 +86,47 @@ jobs:
     - name: Verify Make rebuilds the disk after a provider changes in place
       if: matrix.driver == 'make'
       run: python3 tests/qualify_bbc_make_tools.py -v
+    - name: Fetch the Brickwright 6502 cores
+      if: matrix.driver == 'direct'
+      uses: actions/checkout@v4
+      with:
+        repository: CrispStrobe/bw-board
+        ref: d21d6d8b819263eb08231134b7556efa82289a90
+        path: test-deps/bw-board
+    - uses: actions/setup-node@v4
+      if: matrix.driver == 'direct'
+      with:
+        node-version: '20'
+    - name: Compare all three BBC targets on native Tube and Brickwright
+      if: matrix.driver == 'direct'
+      env:
+        BW_BOARD_ROOT: ${{ github.workspace }}/test-deps/bw-board
+      run: |
+        node --test tests/test_bbc_tube_host.mjs tests/test_bbc_tube_files.mjs
+        python3 tests/test_tube_line_input.py -v
+        python3 tests/qualify_bbc_tube_host.py --output bbc-tube-host.json
+        python3 tests/qualify_bbc_tube_disk.py bin/dist/bbct.ssd --output bbc-tube-disk.json
+    - name: Compile and run the BBC disk in browser pages and workers
+      if: matrix.driver == 'direct'
+      env:
+        BW_BOARD_ROOT: ${{ github.workspace }}/test-deps/bw-board
+      run: |
+        python3 -m pip install playwright==1.62.0
+        python3 -m playwright install --with-deps chromium firefox webkit
+        for browser in chromium firefox webkit; do
+          python3 tests/qualify_bbc_tube_browser.py --browser "$browser" --output "bbc-tube-$browser.json"
+        done
+    - uses: actions/upload-artifact@v4
+      if: matrix.driver == 'direct'
+      with:
+        name: bbc-tube-host
+        path: |
+          bbc-tube-host.json
+          bbc-tube-chromium.json
+          bbc-tube-firefox.json
+          bbc-tube-webkit.json
+          bbc-tube-disk.json
+        if-no-files-found: error
     - uses: actions/upload-artifact@v4
       with:
         name: bbc-disk-${{ matrix.driver }}

@@ -285,14 +285,36 @@ static void osword(void)
 	{
 		case 0x00: /* read line */
 		{
+			if ((size_t)block + 5 > sizeof(ram))
+				mos_error("OSWORD 0 block crosses the guest memory boundary");
 			uint16_t bufaddr = read16(block+0);
 			uint8_t max = ram[block+2];
 			uint8_t count = 0;
+			int saw_input = 0;
+			if ((size_t)bufaddr + max > sizeof(ram))
+				mos_error("OSWORD 0 line buffer crosses the guest memory boundary");
 
 			for (;;)
 			{
 				uint8_t c;
-				read(0, &c, 1);
+				ssize_t n = read(STDIN_FILENO, &c, 1);
+				if (n < 0)
+				{
+					if (errno == EINTR)
+						continue;
+					mos_error("OSWORD 0 input read failed");
+				}
+				if (n == 0)
+				{
+					if (!saw_input)
+					{
+						cpu->registers->p |= 1; /* No further line. */
+						cpu->registers->y = 0;
+						return;
+					}
+					c = 13; /* Finish the last partial line. */
+				}
+				saw_input = 1;
 				if (c == 10)
 					c = 13;
 
@@ -302,7 +324,7 @@ static void osword(void)
 					break;
 
 			}
-			cpu->registers->p = 0;
+			cpu->registers->p &= ~1;
 			cpu->registers->y = count;
 			break;
 		}

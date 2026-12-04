@@ -1,0 +1,301 @@
+{
+  "browser": "firefox",
+  "version": "153.0",
+  "disk": {
+    "bytes": 204800,
+    "sha256": "10e64d610bd1886ad4a6323f75690f08ada9a8855310d490bb2905e0ccf7ca41"
+  },
+  "board": {
+    "commit": "d21d6d8b819263eb08231134b7556efa82289a90",
+    "sha256": {
+      "src/w65c02.js": "6a4582af2bcc7feb7a3807a1061d387d2216f113b726c5020788232a076b5340",
+      "src/nmos6502.js": "8fe97022e6289f2468714c564abccfacdf563a3a062cda7d838512e6a947acb7"
+    }
+  },
+  "page": {
+    "applications": {
+      "bbct": {
+        "helloworld": {
+          "steps": 627,
+          "stdoutBytes": 14,
+          "stdoutSha256": "d9014c4624844aa5bac314773d6b689ad467fa4e1d1a50a1b8a99d5a95f72ff5"
+        },
+        "argv": {
+          "steps": 1430,
+          "stdoutBytes": 31,
+          "stdoutSha256": "2ca04063e6e9daa76bf2df1f22f9985b1e5904fe4540492c0a1aaf15566bbd24"
+        },
+        "mandel": {
+          "steps": 15426207,
+          "stdoutBytes": 2440,
+          "stdoutSha256": "7f5e57a3cc42bae4b70c282112c516dfc596484cad4475b6919e1450eafee53b"
+        },
+        "afterLimit": {
+          "steps": 5,
+          "stdoutBytes": 1,
+          "stdoutSha256": "76be8b528d0075f7aae98d6fa57a6d3c83ae480a8469e668d7b0af968995ac71"
+        }
+      },
+      "bbctiny": {
+        "helloworld": {
+          "steps": 1060,
+          "stdoutBytes": 14,
+          "stdoutSha256": "d9014c4624844aa5bac314773d6b689ad467fa4e1d1a50a1b8a99d5a95f72ff5"
+        },
+        "argv": {
+          "steps": 2113,
+          "stdoutBytes": 31,
+          "stdoutSha256": "2ca04063e6e9daa76bf2df1f22f9985b1e5904fe4540492c0a1aaf15566bbd24"
+        },
+        "mandel": {
+          "steps": 15663658,
+          "stdoutBytes": 2440,
+          "stdoutSha256": "7f5e57a3cc42bae4b70c282112c516dfc596484cad4475b6919e1450eafee53b"
+        },
+        "afterLimit": {
+          "steps": 5,
+          "stdoutBytes": 1,
+          "stdoutSha256": "76be8b528d0075f7aae98d6fa57a6d3c83ae480a8469e668d7b0af968995ac71"
+        }
+      },
+      "bbct6502": {
+        "helloworld": {
+          "steps": 679,
+          "stdoutBytes": 14,
+          "stdoutSha256": "d9014c4624844aa5bac314773d6b689ad467fa4e1d1a50a1b8a99d5a95f72ff5"
+        },
+        "argv": {
+          "steps": 1525,
+          "stdoutBytes": 31,
+          "stdoutSha256": "2ca04063e6e9daa76bf2df1f22f9985b1e5904fe4540492c0a1aaf15566bbd24"
+        },
+        "mandel": {
+          "steps": 15466537,
+          "stdoutBytes": 2440,
+          "stdoutSha256": "7f5e57a3cc42bae4b70c282112c516dfc596484cad4475b6919e1450eafee53b"
+        },
+        "afterLimit": {
+          "steps": 5,
+          "stdoutBytes": 1,
+          "stdoutSha256": "76be8b528d0075f7aae98d6fa57a6d3c83ae480a8469e668d7b0af968995ac71"
+        }
+      }
+    },
+    "compilation": {
+      "stages": [
+        {
+          "name": "cowfe",
+          "tail": "w.bad :1.b.test",
+          "exit": 1,
+          "steps": 4560986,
+          "output": {
+            "bytes": 122,
+            "sha256": "b2f473bd512e14bd287985ccd153721378313b3bfdb8894709811af82f1e4cbd"
+          },
+          "errorNumber": 0,
+          "diagnostic": "ABEND"
+        },
+        {
+          "name": "cowfe",
+          "tail": "w.source :1.b.test",
+          "exit": 0,
+          "steps": 5762583,
+          "output": {
+            "bytes": 106,
+            "sha256": "2fc56b6a2035b773df1df8def4b44bdfa9333836b7843c0b72a2e7dfd9b0b975"
+          }
+        },
+        {
+          "name": "cowbe",
+          "tail": ":1.b.test o.test",
+          "exit": 0,
+          "steps": 40547834,
+          "output": {
+            "bytes": 228,
+            "sha256": "678dbb630ad717cc8f32feeaa17e3541d7dfd4c2f0ed075619901960beaf97e7"
+          }
+        },
+        {
+          "name": "cowlink",
+          "tail": "o.cowgol o.test -o :1.s.test",
+          "exit": 0,
+          "steps": 3717555,
+          "output": {
+            "bytes": 275,
+            "sha256": "927f07f74e06e598b489c82fc8adb9cd1ceda2de032a2fa72e6f3ee473e4bac1"
+          }
+        }
+      ],
+      "files": {
+        "failed-bytecode": {
+          "bytes": 4318,
+          "sha256": "57dd2c0283ad753ea8c4fbf97c40444e19176ff1800bfa874369d35eac059e52"
+        },
+        ":1.b.test": {
+          "bytes": 5429,
+          "sha256": "16f3dbe5fe496df5304ce82e3dbbc31944477da817b5bda338f0c9aa0ad31ba5"
+        },
+        "o.test": {
+          "bytes": 12727,
+          "sha256": "790bec0606cd074485e62d853187619ea71e645e360e6d2927714f54fbd674bb"
+        },
+        ":1.s.test": {
+          "bytes": 5349,
+          "sha256": "677c087b4b1c6ce5e8f01893f782a0346919e139ed9c4011d59f39dcef78a8b9"
+        }
+      },
+      "assembledImage": {
+        "bytes": 804,
+        "sha256": "3b4ef0728b3f98c619056ca4c9ae8346039fe85b9f4b9fc949d5c2d734c4da7d"
+      },
+      "mandelbrot": {
+        "steps": 15470961,
+        "bytes": 2440,
+        "sha256": "7f5e57a3cc42bae4b70c282112c516dfc596484cad4475b6919e1450eafee53b"
+      }
+    }
+  },
+  "worker": {
+    "applications": {
+      "bbct": {
+        "helloworld": {
+          "steps": 627,
+          "stdoutBytes": 14,
+          "stdoutSha256": "d9014c4624844aa5bac314773d6b689ad467fa4e1d1a50a1b8a99d5a95f72ff5"
+        },
+        "argv": {
+          "steps": 1430,
+          "stdoutBytes": 31,
+          "stdoutSha256": "2ca04063e6e9daa76bf2df1f22f9985b1e5904fe4540492c0a1aaf15566bbd24"
+        },
+        "mandel": {
+          "steps": 15426207,
+          "stdoutBytes": 2440,
+          "stdoutSha256": "7f5e57a3cc42bae4b70c282112c516dfc596484cad4475b6919e1450eafee53b"
+        },
+        "afterLimit": {
+          "steps": 5,
+          "stdoutBytes": 1,
+          "stdoutSha256": "76be8b528d0075f7aae98d6fa57a6d3c83ae480a8469e668d7b0af968995ac71"
+        }
+      },
+      "bbctiny": {
+        "helloworld": {
+          "steps": 1060,
+          "stdoutBytes": 14,
+          "stdoutSha256": "d9014c4624844aa5bac314773d6b689ad467fa4e1d1a50a1b8a99d5a95f72ff5"
+        },
+        "argv": {
+          "steps": 2113,
+          "stdoutBytes": 31,
+          "stdoutSha256": "2ca04063e6e9daa76bf2df1f22f9985b1e5904fe4540492c0a1aaf15566bbd24"
+        },
+        "mandel": {
+          "steps": 15663658,
+          "stdoutBytes": 2440,
+          "stdoutSha256": "7f5e57a3cc42bae4b70c282112c516dfc596484cad4475b6919e1450eafee53b"
+        },
+        "afterLimit": {
+          "steps": 5,
+          "stdoutBytes": 1,
+          "stdoutSha256": "76be8b528d0075f7aae98d6fa57a6d3c83ae480a8469e668d7b0af968995ac71"
+        }
+      },
+      "bbct6502": {
+        "helloworld": {
+          "steps": 679,
+          "stdoutBytes": 14,
+          "stdoutSha256": "d9014c4624844aa5bac314773d6b689ad467fa4e1d1a50a1b8a99d5a95f72ff5"
+        },
+        "argv": {
+          "steps": 1525,
+          "stdoutBytes": 31,
+          "stdoutSha256": "2ca04063e6e9daa76bf2df1f22f9985b1e5904fe4540492c0a1aaf15566bbd24"
+        },
+        "mandel": {
+          "steps": 15466537,
+          "stdoutBytes": 2440,
+          "stdoutSha256": "7f5e57a3cc42bae4b70c282112c516dfc596484cad4475b6919e1450eafee53b"
+        },
+        "afterLimit": {
+          "steps": 5,
+          "stdoutBytes": 1,
+          "stdoutSha256": "76be8b528d0075f7aae98d6fa57a6d3c83ae480a8469e668d7b0af968995ac71"
+        }
+      }
+    },
+    "compilation": {
+      "stages": [
+        {
+          "name": "cowfe",
+          "tail": "w.bad :1.b.test",
+          "exit": 1,
+          "steps": 4560986,
+          "output": {
+            "bytes": 122,
+            "sha256": "b2f473bd512e14bd287985ccd153721378313b3bfdb8894709811af82f1e4cbd"
+          },
+          "errorNumber": 0,
+          "diagnostic": "ABEND"
+        },
+        {
+          "name": "cowfe",
+          "tail": "w.source :1.b.test",
+          "exit": 0,
+          "steps": 5762583,
+          "output": {
+            "bytes": 106,
+            "sha256": "2fc56b6a2035b773df1df8def4b44bdfa9333836b7843c0b72a2e7dfd9b0b975"
+          }
+        },
+        {
+          "name": "cowbe",
+          "tail": ":1.b.test o.test",
+          "exit": 0,
+          "steps": 40547834,
+          "output": {
+            "bytes": 228,
+            "sha256": "678dbb630ad717cc8f32feeaa17e3541d7dfd4c2f0ed075619901960beaf97e7"
+          }
+        },
+        {
+          "name": "cowlink",
+          "tail": "o.cowgol o.test -o :1.s.test",
+          "exit": 0,
+          "steps": 3717555,
+          "output": {
+            "bytes": 275,
+            "sha256": "927f07f74e06e598b489c82fc8adb9cd1ceda2de032a2fa72e6f3ee473e4bac1"
+          }
+        }
+      ],
+      "files": {
+        "failed-bytecode": {
+          "bytes": 4318,
+          "sha256": "57dd2c0283ad753ea8c4fbf97c40444e19176ff1800bfa874369d35eac059e52"
+        },
+        ":1.b.test": {
+          "bytes": 5429,
+          "sha256": "16f3dbe5fe496df5304ce82e3dbbc31944477da817b5bda338f0c9aa0ad31ba5"
+        },
+        "o.test": {
+          "bytes": 12727,
+          "sha256": "790bec0606cd074485e62d853187619ea71e645e360e6d2927714f54fbd674bb"
+        },
+        ":1.s.test": {
+          "bytes": 5349,
+          "sha256": "677c087b4b1c6ce5e8f01893f782a0346919e139ed9c4011d59f39dcef78a8b9"
+        }
+      },
+      "assembledImage": {
+        "bytes": 804,
+        "sha256": "3b4ef0728b3f98c619056ca4c9ae8346039fe85b9f4b9fc949d5c2d734c4da7d"
+      },
+      "mandelbrot": {
+        "steps": 15470961,
+        "bytes": 2440,
+        "sha256": "7f5e57a3cc42bae4b70c282112c516dfc596484cad4475b6919e1450eafee53b"
+      }
+    }
+  }
+}
