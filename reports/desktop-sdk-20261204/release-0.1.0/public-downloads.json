@@ -67,5 +67,31 @@
     "sdkSha256": "44c51aa85db8c1b27f0a56e9d44f857a1eaf15faa02d5e0df110210b85412cbc",
     "programSha256": "3bef75c0da2c994f97430ebe9e0914c3caba6113545f2d142c0d3e60d9620f6f",
     "stdout": "Hello, world!\n"
+  },
+  "localLinuxSuite": {
+    "host": "linux-x86_64",
+    "sdkSha256": "44c51aa85db8c1b27f0a56e9d44f857a1eaf15faa02d5e0df110210b85412cbc",
+    "sourceCommit": "8883be66ef1f85386b89f2cb732c1a6e02d5f6ea",
+    "fixturesMatched": 46,
+    "originalFixtureResults": "linux-x86_64.json",
+    "originalResultsSha256": "955336bafc65a9fa6a57521ffb86a4d73688b25e57b375836316d7eaf6a7c473",
+    "matchingFields": [
+      "name",
+      "sourceSha256",
+      "stdoutBytes",
+      "stdoutSha256",
+      "binarySha256"
+    ]
+  },
+  "portableIOFixture": {
+    "fixtureCommit": "67ddc9253028baa8257218855c3334e22a9d4edd",
+    "fixturePath": "tests/qualify_windows_cgen.py",
+    "host": "linux-x86_64",
+    "sdkSha256": "44c51aa85db8c1b27f0a56e9d44f857a1eaf15faa02d5e0df110210b85412cbc",
+    "cowgolSourceSha256": "43cc69b24257e4f3b105054276e283994f52bcb3b8b3797b3cbd722910ca0396",
+    "programSha256": "7591df2a310d57aa963c0d99f5ef604633ba2dd53080e7c27fd298035ea4e351",
+    "runs": 2,
+    "stdoutSha256": "7e3dfe775553bcfdcbfbf053982680eb7562702f1a9cc7c69bcd8657a6ba3682",
+    "fileSha256": "db9d748ee30704c4af16e1cf5e275b86a729cb29e9f38458a8803bfa7dbff4ed"
   }
 }
