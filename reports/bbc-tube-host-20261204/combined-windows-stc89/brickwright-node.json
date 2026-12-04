@@ -1,0 +1,191 @@
+{
+  "disk": {
+    "bytes": 204800,
+    "sha256": "8e039001a3090f02df7afda3aab4f4675683d2a335ec44053d3fc8f4027dde3c"
+  },
+  "board": {
+    "commit": "d21d6d8b819263eb08231134b7556efa82289a90",
+    "sha256": {
+      "src/w65c02.js": "6a4582af2bcc7feb7a3807a1061d387d2216f113b726c5020788232a076b5340",
+      "src/nmos6502.js": "8fe97022e6289f2468714c564abccfacdf563a3a062cda7d838512e6a947acb7"
+    }
+  },
+  "native": {
+    "tools": {
+      "tubeemu": {
+        "bytes": 199176,
+        "sha256": "e33a1dbfd2358366d9f9fc9247e9c55451e5931e7d7c952e571842a2c096fdb0"
+      },
+      "bbc6502_ca65.py": {
+        "bytes": 3896,
+        "sha256": "f3efe4f7fe734217246ecbc1a7a608e83c782b4ad10fb858a27d8d9e1c5a5487"
+      },
+      "ca65": {
+        "bytes": 301288,
+        "sha256": "ee78d8b071702d0ac26e78e9c692f3d44d9e240b950ab4f31f75190a98595829"
+      },
+      "ld65": {
+        "bytes": 173704,
+        "sha256": "9fb6171c59a15a2ddaa2657b615feadbfa2e63003717933ffa743e624456d26c"
+      }
+    },
+    "runs": [
+      {
+        "stage": "cowfe",
+        "arguments": "w.bad :1.b.test",
+        "exit": 1,
+        "stdout": {
+          "bytes": 2043,
+          "sha256": "b369da4824a780e6b405efc094ca16cc31afa8ab07fc4097d8374472096c2163"
+        }
+      },
+      {
+        "stage": "cowfe",
+        "arguments": "w.source :1.b.test",
+        "exit": 0,
+        "stdout": {
+          "bytes": 106,
+          "sha256": "2fc56b6a2035b773df1df8def4b44bdfa9333836b7843c0b72a2e7dfd9b0b975"
+        }
+      },
+      {
+        "stage": "cowbe",
+        "arguments": ":1.b.test o.test",
+        "exit": 0,
+        "stdout": {
+          "bytes": 228,
+          "sha256": "678dbb630ad717cc8f32feeaa17e3541d7dfd4c2f0ed075619901960beaf97e7"
+        }
+      },
+      {
+        "stage": "cowlink",
+        "arguments": "o.cowgol o.test -o :1.s.test",
+        "exit": 0,
+        "stdout": {
+          "bytes": 275,
+          "sha256": "927f07f74e06e598b489c82fc8adb9cd1ceda2de032a2fa72e6f3ee473e4bac1"
+        }
+      },
+      {
+        "stage": "out",
+        "arguments": "",
+        "exit": 0,
+        "stdout": {
+          "bytes": 2440,
+          "sha256": "7f5e57a3cc42bae4b70c282112c516dfc596484cad4475b6919e1450eafee53b"
+        }
+      }
+    ],
+    "failedParseIntermediate": {
+      "bytes": 4318,
+      "sha256": "57dd2c0283ad753ea8c4fbf97c40444e19176ff1800bfa874369d35eac059e52"
+    },
+    "files": {
+      ":1.b.test": {
+        "bytes": 5429,
+        "sha256": "16f3dbe5fe496df5304ce82e3dbbc31944477da817b5bda338f0c9aa0ad31ba5"
+      },
+      "o.test": {
+        "bytes": 12727,
+        "sha256": "790bec0606cd074485e62d853187619ea71e645e360e6d2927714f54fbd674bb"
+      },
+      ":1.s.test": {
+        "bytes": 5349,
+        "sha256": "677c087b4b1c6ce5e8f01893f782a0346919e139ed9c4011d59f39dcef78a8b9"
+      },
+      "out": {
+        "bytes": 804,
+        "sha256": "3b4ef0728b3f98c619056ca4c9ae8346039fe85b9f4b9fc949d5c2d734c4da7d"
+      }
+    },
+    "mandelbrotOutput": {
+      "bytes": 2440,
+      "sha256": "7f5e57a3cc42bae4b70c282112c516dfc596484cad4475b6919e1450eafee53b"
+    }
+  },
+  "node": "v24.22.3",
+  "portableSources": {
+    "rt/bbct/tube-host.mjs": {
+      "bytes": 8328,
+      "sha256": "894fe2a37caa6111835060b120c8cba1c8dba6b2ed4e2ddda7bb9137c1fddac8"
+    },
+    "rt/bbct/tube-files.mjs": {
+      "bytes": 7464,
+      "sha256": "b22b00becf3c93d81b19597ae2f3622bf074586127bac0e3ada3e94b379d5d0c"
+    },
+    "tests/bbc_tube_disk.mjs": {
+      "bytes": 1733,
+      "sha256": "93f211cc0293f7277223f321153ef3c56f73fcc9e6b1321c94c0c4003713ed6d"
+    }
+  },
+  "stages": [
+    {
+      "name": "cowfe",
+      "tail": "w.bad :1.b.test",
+      "exit": 1,
+      "steps": 4575468,
+      "errorNumber": 0,
+      "diagnostic": "ABEND",
+      "stdout": {
+        "bytes": 122,
+        "sha256": "b2f473bd512e14bd287985ccd153721378313b3bfdb8894709811af82f1e4cbd"
+      }
+    },
+    {
+      "name": "cowfe",
+      "tail": "w.source :1.b.test",
+      "exit": 0,
+      "steps": 5780573,
+      "stdout": {
+        "bytes": 106,
+        "sha256": "2fc56b6a2035b773df1df8def4b44bdfa9333836b7843c0b72a2e7dfd9b0b975"
+      }
+    },
+    {
+      "name": "cowbe",
+      "tail": ":1.b.test o.test",
+      "exit": 0,
+      "steps": 40554167,
+      "stdout": {
+        "bytes": 228,
+        "sha256": "678dbb630ad717cc8f32feeaa17e3541d7dfd4c2f0ed075619901960beaf97e7"
+      }
+    },
+    {
+      "name": "cowlink",
+      "tail": "o.cowgol o.test -o :1.s.test",
+      "exit": 0,
+      "steps": 3721997,
+      "stdout": {
+        "bytes": 275,
+        "sha256": "927f07f74e06e598b489c82fc8adb9cd1ceda2de032a2fa72e6f3ee473e4bac1"
+      }
+    }
+  ],
+  "products": {
+    "failed-bytecode": {
+      "bytes": 4318,
+      "sha256": "57dd2c0283ad753ea8c4fbf97c40444e19176ff1800bfa874369d35eac059e52"
+    },
+    ":1.b.test": {
+      "bytes": 5429,
+      "sha256": "16f3dbe5fe496df5304ce82e3dbbc31944477da817b5bda338f0c9aa0ad31ba5"
+    },
+    "o.test": {
+      "bytes": 12727,
+      "sha256": "790bec0606cd074485e62d853187619ea71e645e360e6d2927714f54fbd674bb"
+    },
+    ":1.s.test": {
+      "bytes": 5349,
+      "sha256": "677c087b4b1c6ce5e8f01893f782a0346919e139ed9c4011d59f39dcef78a8b9"
+    },
+    "out": {
+      "bytes": 804,
+      "sha256": "3b4ef0728b3f98c619056ca4c9ae8346039fe85b9f4b9fc949d5c2d734c4da7d"
+    }
+  },
+  "mandelbrotOutput": {
+    "bytes": 2440,
+    "sha256": "7f5e57a3cc42bae4b70c282112c516dfc596484cad4475b6919e1450eafee53b"
+  }
+}
