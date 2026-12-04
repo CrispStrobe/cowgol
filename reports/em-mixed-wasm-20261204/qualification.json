@@ -1,0 +1,152 @@
+{
+  "live": [
+    {
+      "name": "interop22",
+      "model": "em22",
+      "results": {
+        "em22": {
+          "pass": true,
+          "executed": true,
+          "artifactSha256": "2bd8edc99f236a0d6a88c03bbfd60e21d5e4f393d6d4053b8422c4c18d50fed7",
+          "stdoutSha256": "daf6c2854f84a9d85b40e64d20c26316a4122efe20b1938a9b590654625be00c",
+          "detail": ""
+        },
+        "em22-O": {
+          "pass": true,
+          "executed": true,
+          "artifactSha256": "2bd8edc99f236a0d6a88c03bbfd60e21d5e4f393d6d4053b8422c4c18d50fed7",
+          "stdoutSha256": "daf6c2854f84a9d85b40e64d20c26316a4122efe20b1938a9b590654625be00c",
+          "detail": ""
+        },
+        "cpm": {
+          "pass": true,
+          "executed": true,
+          "artifactSha256": "e4e99ffc5961907833fd7ff345220eca4ead35c00aaca4660600d3e4b2fb5ef1",
+          "stdoutSha256": "a4fa5fced1d745df96321f16ef324bfc1146cde86f935732cf7cb4e3af2614e9",
+          "detail": ""
+        },
+        "cpm-O": {
+          "pass": true,
+          "executed": true,
+          "artifactSha256": "e4e99ffc5961907833fd7ff345220eca4ead35c00aaca4660600d3e4b2fb5ef1",
+          "stdoutSha256": "a4fa5fced1d745df96321f16ef324bfc1146cde86f935732cf7cb4e3af2614e9",
+          "detail": ""
+        },
+        "pc86": {
+          "pass": true,
+          "built": true,
+          "artifactSha256": "7a7d5f563f9310c110947d534ffedc612bbbdc40dc9e735f725be10ee2747b5f",
+          "executed": true,
+          "detail": ""
+        },
+        "pc86-O": {
+          "pass": true,
+          "built": true,
+          "artifactSha256": "7a7d5f563f9310c110947d534ffedc612bbbdc40dc9e735f725be10ee2747b5f",
+          "executed": true,
+          "detail": ""
+        },
+        "msdos86": {
+          "pass": true,
+          "built": true,
+          "artifactSha256": "601aa2725cdd783c4b610cbdf8313ae6af5e861113d46e7252251ede18420814",
+          "executed": true,
+          "dosResultHex": "0000",
+          "stderrHex": "",
+          "stdoutSha256": "a4fa5fced1d745df96321f16ef324bfc1146cde86f935732cf7cb4e3af2614e9",
+          "hostExitCode": 0,
+          "timedOut": false
+        },
+        "msdos86-O": {
+          "pass": true,
+          "built": true,
+          "artifactSha256": "601aa2725cdd783c4b610cbdf8313ae6af5e861113d46e7252251ede18420814",
+          "executed": true,
+          "dosResultHex": "0000",
+          "stderrHex": "",
+          "stdoutSha256": "a4fa5fced1d745df96321f16ef324bfc1146cde86f935732cf7cb4e3af2614e9",
+          "hostExitCode": 0,
+          "timedOut": false
+        },
+        "native-em": {
+          "pass": true,
+          "detail": ""
+        }
+      },
+      "emSha256": "7efb350a6143fddf0d5097263342bc55b0d3b436c9a1573fc5fb6d4448efd0af",
+      "cModuleSha256": "6c63df472d99aabf69b3b7a53cfa63471f51d1b8725f965d7d54a75e69bb435f",
+      "missingCModule": "INVALID_REQUEST"
+    },
+    {
+      "name": "interop",
+      "model": "em44",
+      "results": {
+        "em44": {
+          "pass": true,
+          "executed": true,
+          "artifactSha256": "064224d6a247d91cfb960569798fade2e7fad2229c528f7a1c09ca20c20978d4",
+          "stdoutSha256": "915149cab9bd10fe487f52881e77b445554da037d9334a94d781619addbf14ef",
+          "detail": ""
+        },
+        "em44-O": {
+          "pass": true,
+          "executed": true,
+          "artifactSha256": "064224d6a247d91cfb960569798fade2e7fad2229c528f7a1c09ca20c20978d4",
+          "stdoutSha256": "915149cab9bd10fe487f52881e77b445554da037d9334a94d781619addbf14ef",
+          "detail": ""
+        },
+        "linux386": {
+          "pass": true,
+          "built": true,
+          "artifactSha256": "80f60e35511a057ec7f6c598dc2ce82396ccc3249c9723f80fab377040a99c4b",
+          "executed": true,
+          "detail": ""
+        },
+        "linux386-O": {
+          "pass": true,
+          "built": true,
+          "artifactSha256": "80f60e35511a057ec7f6c598dc2ce82396ccc3249c9723f80fab377040a99c4b",
+          "executed": true,
+          "detail": ""
+        },
+        "native-em": {
+          "pass": true,
+          "detail": ""
+        }
+      },
+      "emSha256": "1db9cc448cb135a692235200aef6c4c4c1831a1ee33609edaf27addb4901c8e8",
+      "cModuleSha256": "d799c62b93e8def8ba3128f8370bb17ef2dab3749da6d894acb81cad5a4fbf82",
+      "missingCModule": "INVALID_REQUEST"
+    }
+  ],
+  "skipped": [],
+  "dosRunner": {
+    "sourceRevision": "0f28e67c3b9b44fa718d50a11f4ef2149806db7a",
+    "emulatorSha256": "bbd53de9caa572c3712b5578476e26b20f4003a171e068f965aede2c456f9d9c",
+    "inputs": {
+      "compiler": "787076aa80a533c46f0ac7aab95ef5a1cb58e90f1fb074fd4e0e2efac00a99d5",
+      "emulator": "bbd53de9caa572c3712b5578476e26b20f4003a171e068f965aede2c456f9d9c",
+      "launcherSource": "626379ad73219473d29d3af83e7f189d1c0773a45245983816f506a1e9db3a43",
+      "configuration": "89fd409f9a1c9e2fdcb1609b65f0a45bd385fda9da73395558e27a57a9d95a47",
+      "adapter": "b2c27672315f4e4e53696b8cc2c6b37b7ee5524885258fd66b0c457aa76fb736",
+      "dependencyReceipt": "110210cf5a217c33c8323b3dd894f1d05d294a960f136aae65fa9c8ddd8bcbab",
+      "dependencyManifest": "8a5c0a31ea5d27b7d195714757c5e0479f2541390b0de22c7f7e032acaa9e151",
+      "dependencyFetcher": "66417dfcb86a00c1fac884ab621c949b7d9ade8b1a9607601fcc04ae21ed78ae",
+      "launcher": "8b1a021589d0cd33ae38ec117e009bad3e81e524d1093c7a365ec351af17d24f"
+    }
+  },
+  "failures": [],
+  "schemaVersion": 1,
+  "qualificationSource": "26fba7585c5925d2889d1f0513a57a18463366c4",
+  "cowgol": {
+    "actionsArtifact": 15848944149,
+    "zipSha256": "2a83e010d9650961d8c6829bf69a994c718ad45ae26fbe37137e3c17214d91a2",
+    "manifestSha256": "7d74ab06e59920a28453fd176b52b2c2eee65765955a89a0183c9ca56907662f",
+    "sourceCommit": "981f4fdf669b0d450cce0c3df240756d9cad21a7"
+  },
+  "ack": {
+    "release": "brickwright-wasm-0845a65928d171aa2c0480eec968028fe7c8a7da",
+    "zipSha256": "18ff9b1c97aa0cd1278da714e0f469fa2bfe03d81962a1fdab938ef4eba70726"
+  },
+  "optimizerQualification": "The two input settings exercise the released driver. Genuine level-zero stage selection remains under ACK #165."
+}
