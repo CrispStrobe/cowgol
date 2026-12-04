@@ -9,7 +9,9 @@ The receipts record the SHA-256 of both CPU source files.
 
 ## Applications
 
-The direct native driver built all three targets and their check suites with
+A fresh checkout used Clang/LLD 19.1.7, Ninja 1.12.1, Python 3.12.16,
+Node 24.22.3 and ca65/ld65 from cc65 commit `555282497`. The direct
+native driver built all three targets and their check suites with
 ca65/ld65 and the Clang/LLD/static-musl host provider. The
 [application receipt](applications.json) covers 46 compiler regressions,
 six example cases and four additional input/exit cases for each target.
@@ -20,7 +22,8 @@ separately from the native emulator's register dump.
 The native emulator previously stalled on EOF during OSWORD 0 line input.
 Four independent line-input tests now exercise the byte and status-flag
 contract on native lib6502 and both portable cores. The focused Node tests
-cover 33 cases, including MOS memory visibility, NMOS/CMOS differences,
+passed all 33 cases. All 13 existing native BBC console tests also passed.
+The focused checks cover MOS memory visibility, NMOS/CMOS differences,
 guest termination, unsupported calls, file handles, sparse files and quotas.
 
 ## Compiler disk
@@ -60,7 +63,8 @@ The fork had 203 remote branches at intake. Master and main pointed to
 and [the versioned four-host SDK](https://github.com/CrispStrobe/cowgol/pull/102).
 
 The [local composition record](compatibility.json) identifies every tested
-head. A rebuild with #100 produces a disk with SHA-256
+head. The final combined implementation tree `3505d238` passed 74 focused
+methods with zero skips, including 23 SDK publication and download tests. A rebuild with #100 produces a disk with SHA-256
 `8e039001a3090f02df7afda3aab4f4675683d2a335ec44053d3fc8f4027dde3c`.
 Changing only the shared allocator on the original baseline reproduced the
 whole new image. Each of the three compiler stages grew by 71 bytes. The
