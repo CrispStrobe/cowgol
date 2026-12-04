@@ -22,6 +22,7 @@ on:
       - 'scripts/provider_identity.py'
       - 'scripts/compile-wasm.py'
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, labeled]
     paths:
       - '.gitattributes'
       - '.github/workflows/wasm-application-host.yml'
@@ -43,7 +44,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}-${{ (github.event.action == 'labeled' || github.event.action == 'unlabeled') && format('label-{0}', github.event.label.name) || 'code' }}
   cancel-in-progress: true
 
 permissions:
@@ -60,6 +61,7 @@ env:
 
 jobs:
   fresh-applications:
+    if: ${{ github.event_name != 'pull_request' || ((contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:wasm')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:wasm')) }}
     name: Fresh application bundles with pinned Emscripten
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -99,6 +101,7 @@ jobs:
           if-no-files-found: error
 
   node:
+    if: ${{ github.event_name != 'pull_request' || ((contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:wasm')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:wasm')) }}
     name: Node 22 on ${{ matrix.os }}
     needs: fresh-applications
     runs-on: ${{ matrix.os }}
@@ -125,6 +128,7 @@ jobs:
         run: node --no-warnings tests/brickwright-wasm/test_application_programs.mjs .obj/fresh-applications
 
   browser:
+    if: ${{ github.event_name != 'pull_request' || ((contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:wasm')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:wasm')) }}
     name: Browser and worker on ${{ matrix.browser }}
     needs: fresh-applications
     runs-on: ubuntu-24.04

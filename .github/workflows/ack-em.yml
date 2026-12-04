@@ -30,6 +30,7 @@ on:
       - 'scripts/em_image.py'
       - 'tests/em/**'
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, labeled]
     paths:
       - '.github/workflows/ack-em.yml'
       - 'bootstrap/**'
@@ -59,7 +60,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}-${{ (github.event.action == 'labeled' || github.event.action == 'unlabeled') && format('label-{0}', github.event.label.name) || 'code' }}
   cancel-in-progress: true
 
 env:
@@ -68,6 +69,7 @@ env:
 
 jobs:
   em44:
+    if: ${{ github.event_name != 'pull_request' || ((contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:ack')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:ack')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:

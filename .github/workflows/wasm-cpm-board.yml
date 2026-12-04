@@ -26,6 +26,7 @@ on:
       - 'tests/cowasmz80/**'
       - 'tests/test_cowasmz80.py'
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, labeled]
     paths:
       - '.github/workflows/wasm-cpm-board.yml'
       - 'Makefile'
@@ -51,7 +52,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}-${{ (github.event.action == 'labeled' || github.event.action == 'unlabeled') && format('label-{0}', github.event.label.name) || 'code' }}
   cancel-in-progress: true
 
 permissions:
@@ -68,6 +69,7 @@ env:
 
 jobs:
   build:
+    if: ${{ github.event_name != 'pull_request' || ((contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:wasm')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:wasm')) }}
     name: Fresh compiler build and native COM comparison
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -166,6 +168,7 @@ jobs:
           if-no-files-found: warn
 
   node:
+    if: ${{ github.event_name != 'pull_request' || ((contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:wasm')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:wasm')) }}
     name: Node 22 / ${{ matrix.os }}
     needs: build
     timeout-minutes: 10
@@ -224,6 +227,7 @@ jobs:
           if-no-files-found: warn
 
   browser:
+    if: ${{ github.event_name != 'pull_request' || ((contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:wasm')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:wasm')) }}
     name: Browser page and worker / ${{ matrix.browser }}
     needs: build
     runs-on: ubuntu-24.04

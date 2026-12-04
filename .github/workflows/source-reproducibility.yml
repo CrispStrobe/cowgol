@@ -26,6 +26,7 @@ on:
       - 'tests/em/fixtures/file-*.cow'
       - 'tests/cpm-wasm/**'
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, labeled]
     paths:
       - '.github/workflows/source-reproducibility.yml'
       - 'Makefile'
@@ -51,7 +52,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}-${{ (github.event.action == 'labeled' || github.event.action == 'unlabeled') && format('label-{0}', github.event.label.name) || 'code' }}
   cancel-in-progress: true
 
 permissions:
@@ -68,6 +69,7 @@ env:
 
 jobs:
   build:
+    if: ${{ github.event_name != 'pull_request' || ((contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:repro')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:repro')) }}
     name: Two original-source builds / ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -167,6 +169,7 @@ jobs:
           if-no-files-found: warn
 
   compare-hosts:
+    if: ${{ github.event_name != 'pull_request' || ((contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:repro')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:repro')) }}
     name: Compare original-source Linux and macOS packages
     needs: build
     runs-on: ubuntu-24.04
