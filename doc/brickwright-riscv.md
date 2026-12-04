@@ -154,3 +154,15 @@ stdio structure while preserving the machine's write and exit ABI.
 `console.ld` and both runtime licenses. `manifest.json` records the source
 revision and hashes. The RV32 workflow builds this same path after execution
 tests and uploads it as `cowgol-riscv32`.
+
+### Freestanding LLVM provider qualification
+
+The first provider comparison covers the RV32IMAC ECALL machine. Build a
+soft-float ILP32 compiler-rt archive from pinned LLVM source, then link the
+unchanged Cowgol startup, runtime and generated application with Clang and LLD.
+Record every selected runtime member and archive digest, account for the
+compiler-rt notice, and execute ELF and flat images through the same board
+oracle as the GNU build. Exercise signed and unsigned wide arithmetic,
+allocation, memory bounds and ECALL console/status. A failed link must
+preserve the last good image. The RP2040 needs its own ARMv6-M EABI helper,
+boot, UART and GPIO evidence before it can use the same release policy.
