@@ -78,6 +78,21 @@ jobs:
         "${command[@]}" target/bbct target/bbctiny target/bbct6502
         "${command[@]}" check/bbct check/bbctiny check/bbct6502
         python3 tests/test_console_input.py -v -k bbct
+        "${command[@]}" bbc-disk
+        "${command[@]}" bin/tubeemu
+        python3 tests/test_mkdfs.py -v
+        python3 tests/test_bbc_disk.py -v
+        python3 tests/qualify_bbc_disk.py bin/dist/bbct.ssd --tubeemu bin/tubeemu --output bbc-disk.json
+    - name: Verify Make rebuilds the disk after a provider changes in place
+      if: matrix.driver == 'make'
+      run: python3 tests/qualify_bbc_make_tools.py -v
+    - uses: actions/upload-artifact@v4
+      with:
+        name: bbc-disk-${{ matrix.driver }}
+        path: |
+          bin/dist/bbct.ssd
+          bbc-disk.json
+        if-no-files-found: error
 
   build-linux:
     # The Atari MiNT PPA publishes binutils for Noble, not every new LTS.
@@ -154,11 +169,17 @@ jobs:
     - name: Compare native BBC Tube binaries and MOS behavior with ca65 and ld65
       run: |
         make target/bbct target/bbctiny target/bbct6502
-        python3 tests/qualify_bbc_ca65.py --output .obj/bbc-ca65-qualification.json
+        COWGOL_BBC_PROVIDER=64tass make bbc-disk
+        cp bin/dist/bbct.ssd .obj/bbc-reference.ssd
+        COWGOL_BBC_PROVIDER=ca65 make bbc-disk
+        python3 tests/qualify_bbc_ca65.py --selfhost-disk --output .obj/bbc-ca65-qualification.json
+        python3 tests/qualify_bbc_disk.py bin/dist/bbct.ssd --reference .obj/bbc-reference.ssd --tubeemu bin/tubeemu --output .obj/bbc-disk-comparison.json
     - uses: actions/upload-artifact@v4
       with:
         name: bbc-ca65-qualification
-        path: .obj/bbc-ca65-qualification.json
+        path: |
+          .obj/bbc-ca65-qualification.json
+          .obj/bbc-disk-comparison.json
         include-hidden-files: true
         if-no-files-found: error
 
