@@ -15,7 +15,11 @@ import createLinker22 from './cowlink-em22.mjs';
 const factories = {
   'cowfe-em44': createFrontend44, 'cowbe-em44': createBackend44, 'cowlink-em44': createLinker44,
   'cowfe-em22': createFrontend22, 'cowbe-em22': createBackend22, 'cowlink-em22': createLinker22,
+  'cowlink-stc89': async settings => (await import('./cowlink-stc89.mjs')).default(settings),
 };
+const STC89_DIRECTORY = '/cowgol/rt/em22-stc89';
+// Match the native driver's bounded layout check after the model header.
+const STC89_LAYOUT = /^ exp \$main\ncws\n bss [0-9]{1,5},0,0\ncowargv\n bss 2,0,0\ncowheap\n bss 32,0,0\n/;
 const MAX_MODULE_BYTES = 64 * 1024 * 1024;
 
 export class CowgolCompileError extends Error {
@@ -96,6 +100,8 @@ export const cowgolEmModels = Object.freeze({
  * Compile Cowgol source to readable EM using fresh WebAssembly instances.
  *
  * model: 'em44' (default) or 'em22'.
+ * target: optional model-compatible destination. 'stc89' selects the EM22
+ * board linker and its headers and returns a readable module for native ACK.
  * filename: relative source path, default program.cow.
  * files: further source/include files, keyed by relative project path.
  * includePaths: relative project directories searched after the source
@@ -111,6 +117,11 @@ export async function compileCowgolEm(source, options = {}) {
   const model = options.model ?? 'em44';
   if (typeof model !== 'string' || !Object.hasOwn(cowgolEmModels, model)) {
     throw new TypeError('unsupported Cowgol EM model: ' + String(model));
+  }
+  const target = options.target ?? model;
+  const stc89 = target === 'stc89' && model === 'em22';
+  if (!stc89 && !cowgolEmModels[model].ackTargets.includes(target)) {
+    throw new TypeError('unsupported Cowgol EM target for ' + model + ': ' + String(target));
   }
   const includes = options.includePaths ?? [];
   if (!Array.isArray(includes)) throw new TypeError('includePaths must be an array');
@@ -129,10 +140,17 @@ export async function compileCowgolEm(source, options = {}) {
   }
   const runtimeObject = runtime.files[runtimeDirectory + '/cowgol.coo'];
   if (!(runtimeObject instanceof Uint8Array)) throw new TypeError('runtime bundle is missing the ' + model + ' object');
+  if (stc89) {
+    for (const header of ['brickwright.coh', 'em22-heap.coh']) {
+      if (typeof runtime.files[STC89_DIRECTORY + '/' + header] !== 'string') {
+        throw new TypeError('runtime bundle is missing the STC89 ' + header);
+      }
+    }
+  }
   const allDiagnostics = [];
 
   async function tool(stage, args, inputs, resultName, directory = '/work') {
-    const name = stage + '-' + model;
+    const name = stage + '-' + (stc89 && stage === 'cowlink' ? 'stc89' : model);
     const diagnostics = [];
     const settings = { noInitialRun: true, print: text => diagnostics.push(String(text)),
                        printErr: text => diagnostics.push(String(text)),
@@ -153,6 +171,15 @@ export async function compileCowgolEm(source, options = {}) {
     const status = instance.callMain([...args]);
     allDiagnostics.push(...diagnostics.map(line => name + ': ' + line));
     if (status !== 0) throw new CowgolCompileError(name, status, diagnostics);
+    if (stc89 && stage === 'cowfe') {
+      // The current source directory is also searched by cowfe. Check the
+      // actual opened headers before pairing the runtime with the board linker.
+      const opened = diagnostics.map(line => line.trimStart());
+      if (opened.includes('> ' + runtimeDirectory + '/cowgol.coh') &&
+          !opened.includes('> ' + STC89_DIRECTORY + '/em22-heap.coh')) {
+        throw new CowgolCompileError(name, status, ['the selected EM22 runtime heap header was shadowed']);
+      }
+    }
     try {
       return instance.FS.readFile(resultName);
     } catch (error) {
@@ -164,6 +191,9 @@ export async function compileCowgolEm(source, options = {}) {
   // common runtime, the model runtime, then the caller's directories.
   const sourceDirectory = filename.slice(0, filename.lastIndexOf('/') + 1);
   const directories = [...new Set([sourceDirectory, '/cowgol/rt/', runtimeDirectory + '/', ...includeDirectories])];
+  // cowfe tries the last -I first. Give the board header the same precedence
+  // that scripts/build-em.py uses for the board-specific heap and services.
+  if (stc89) directories.push(STC89_DIRECTORY + '/');
   // cowfe also searches its current directory; bind it to the source
   // directory so an undeclared project-root file cannot shadow the runtime.
   const cob = await tool('cowfe', [...directories.map(path => '-I' + path), filename, '/out/program.cob'],
@@ -175,7 +205,11 @@ export async function compileCowgolEm(source, options = {}) {
   const header = new TextEncoder().encode(modelHeader + '\n');
   if (em.length > MAX_MODULE_BYTES || em.length < header.length ||
       header.some((byte, index) => em[index] !== byte)) {
-    throw new CowgolCompileError('cowlink-' + model, 0, ['cowlink did not produce an ' + model.toUpperCase() + ' module']);
+    throw new CowgolCompileError('cowlink-' + (stc89 ? 'stc89' : model), 0,
+      ['cowlink did not produce an ' + model.toUpperCase() + ' module']);
+  }
+  if (stc89 && !STC89_LAYOUT.test(new TextDecoder().decode(em.subarray(header.length, header.length + 96)))) {
+    throw new CowgolCompileError('cowlink-stc89', 0, ['cowlink did not produce the STC89 memory profile']);
   }
   return { em: Uint8Array.from(em), model, diagnostics: allDiagnostics, includeOrder: directories };
 }

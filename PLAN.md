@@ -1,5 +1,21 @@
 # Cowgol development plan
 
+## Browser compiler for the STC89C52RC — 4 December 2026
+
+The next EM05 increment builds on the native STC89 provider in
+[PR #100](https://github.com/CrispStrobe/cowgol/pull/100) and the combined
+toolchain changes in [PR #99](https://github.com/CrispStrobe/cowgol/pull/99).
+Cowgol owns the first step, compiling the catalog source into a readable EM22
+module using the board's headers, 32-byte heap and board-specific linker.
+Compare the module from the packaged Wasm stages in Node, a browser page and
+a dedicated worker against the native compiler's output. Then link those bytes
+with native ACK and run the resulting firmware on the STC89C52RC model.
+
+A browser-only HEX build also needs ACK's external-EM interface to accept
+the STC89 destination and board C services. The current supplier exposes six
+general EM destinations. The native provider and firmware measurements below
+supply the comparison for this increment.
+
 ## STC89C52RC with the EM22 compiler — 4 December 2026
 
 The opt-in native ACK provider now compiles the unchanged STC89C52RC catalog
