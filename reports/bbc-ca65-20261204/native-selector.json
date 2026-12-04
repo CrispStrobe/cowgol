@@ -1,0 +1,99 @@
+{
+  "implementationRevision": "00e34bf0ee2372a397e3d488bc46a83a4d2392f4",
+  "date": "2026-12-04",
+  "environment": {
+    "selector": "COWGOL_BBC_PROVIDER=ca65",
+    "referenceTool": "64tass absent from PATH",
+    "initialConditions": "Two independent source directories, each initially without bin or .obj",
+    "tools": {
+      "64tass": {
+        "version": "64tass Turbo Assembler Macro V1.59.3120",
+        "sha256": "311758eab607d17d189290405ad6b207129638394ed71b64e39c8f6b97402ca6"
+      },
+      "ca65": {
+        "version": "ca65 V2.18 - Debian 2.19-2",
+        "sha256": "5a0069522114382df37845e1aa4ea5e5c5f41587884a4766930514bb6aa093de"
+      },
+      "ld65": {
+        "version": "ld65 V2.18 - Debian 2.19-2",
+        "sha256": "1515ac684f2dc271d645e5a8915838c917a7cf0ecce9a89e460e1d3aab07d6fa"
+      }
+    }
+  },
+  "selectedExamples": {
+    "bbct": {
+      "argv": "eab0c294ded2a8cfcf6e53e1873702729149ae73794065a87992e93df14d0162",
+      "file": "5ad5885f6779fcff7882d5a37d79631b8f427a7c2e0a985917fd2709041d1d3a",
+      "filetester": "ad029003d050e89d181e2ebb20c9f87c7703783941623812083b639ca146d5c7",
+      "helloworld": "81a27606240e91a27825f54f9ff7e60c1ec181b2f06f6769e471c7326a203a8a",
+      "icando": "dc7f9ddc52e96a022ee3a6614515ebe7d0ec19eec736ddade186d1461222d44d",
+      "mandel": "a855d6a7f918bd07197529fb60ce51d59f34459ad90a1816dc517da811f0de92"
+    },
+    "bbctiny": {
+      "argv": "1f0530ac835235fa8edd75a7168b0ab21d814a3e8138ba52aa70b3a334dff925",
+      "file": "5de72fe068a020155821f1b9bda886b6e20c46ddce7f2f2061f79e0c961e92ab",
+      "filetester": "ca0fe650d2fbd3dc9c5b17ecd3bdf25bfade3ed595f3673084de906af145ce8e",
+      "helloworld": "5a97312bcc5f0bd3310f0ec9ce6669bd87679840c5bd50e90ab8634c6b3b0fd6",
+      "icando": "b31b50af47e8e80cd1b1554a9e9a995e59afc9dc1cd7453b0562fa48a4d51a4d",
+      "mandel": "555c6e58713270f9eb9bd7785d369e142c96a3839aee25c34534b495a53812f2"
+    },
+    "bbct6502": {
+      "argv": "aeae06bf1e84026a77cb10fe352421a91e78a49cf4e9b67a555744cd06872ea3",
+      "file": "c6bf63bdb4f8110caec4426c63e482bbba75cb7a4b6e2c31172f26ad0b6e207c",
+      "filetester": "02d9a11f965bd3077e55138076a2511999d5e850e5dfbec412bf7c75ec626168",
+      "helloworld": "05165cb5775af2a400640c9c9a3dc03300189c5916c363fcaba9e754cdfbbd3c",
+      "icando": "951671e4ce94dec19a9e6fcee3587a4f7906eae3765d770491f224f2f64f43a7",
+      "mandel": "9c74323fc1c3ebb65af53f98139f9a2e2b8f5bb20b3159bc20bed058a5ca6e47"
+    }
+  },
+  "builds": [
+    {
+      "driver": "GNU Make",
+      "goals": [
+        "target/bbct",
+        "target/bbctiny",
+        "target/bbct6502"
+      ],
+      "applicationHashesEqualTo64tass": 18,
+      "checks": [
+        "check/bbct",
+        "check/bbctiny",
+        "check/bbct6502"
+      ],
+      "tubeRegressionPasses": {
+        "bbct": 46,
+        "bbctiny": 46,
+        "bbct6502": 46
+      },
+      "additionalConsoleSuite": {
+        "command": "COWGOL_REQUIRE_NATIVE_TESTS=1 python3 tests/test_console_input.py -v -k bbct",
+        "passed": 9
+      }
+    },
+    {
+      "driver": "scripts/build-native.py",
+      "arguments": [
+        "-j3",
+        "CC=gcc",
+        "AR=llvm-ar"
+      ],
+      "goals": [
+        "target/bbct",
+        "target/bbctiny",
+        "target/bbct6502"
+      ],
+      "applicationHashesEqualTo64tass": 18,
+      "checks": [
+        "check/bbct",
+        "check/bbctiny",
+        "check/bbct6502"
+      ],
+      "tubeRegressionPasses": {
+        "bbct": 46,
+        "bbctiny": 46,
+        "bbct6502": 46
+      }
+    }
+  ],
+  "scope": "Native user application build/check. The DFS self-host distribution, browser tool packages and L01 host are separate."
+}
