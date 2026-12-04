@@ -74,7 +74,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, macos-15-intel]
+        # Pull requests run Ubuntu only; pushes to main, manual runs and PRs
+        # labelled ci:cross-host run every host (free-tier macOS is scarce).
+        os: ${{ fromJSON((github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'ci:cross-host')) && '["ubuntu-24.04","macos-15-intel"]' || '["ubuntu-24.04"]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 25
     steps:
@@ -172,6 +174,7 @@ jobs:
     if: ${{ github.event_name != 'pull_request' || ((contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:repro')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:repro')) }}
     name: Compare original-source Linux and macOS packages
     needs: build
+    if: ${{ github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'ci:cross-host') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
