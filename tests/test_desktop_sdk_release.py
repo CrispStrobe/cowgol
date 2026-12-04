@@ -31,6 +31,7 @@ CONTROLS = (
     "included-source-alias", "failing-final-provider", "false-success-nonnative",
     "false-success-wrong-architecture", "corrupt-runtime", "missing-runtime", "wrong-host-manifest",
 )
+OUTPUT_POLICY = {"stdout": "exact", "referenceNewlines": "CRLF to LF", "exitStatus": 0, "stderr": "empty"}
 PROBES = ("hello-extracted", "hello-relocated-recovery", "arithmetic-relocated",
           "argv-relocated", "files-relocated")
 
@@ -68,16 +69,20 @@ def suite_names():
     raise AssertionError("missing native suite declaration")
 
 
-def sdk_fixture(host, source, native, provider):
+def sdk_fixture(host, source, native, provider, *, inventory_extra):
     linux = host["system"] == "Linux"
     copied = {"bin/cowgol": "scripts/desktop-sdk-driver.py", "examples/helloworld.cow": "examples/helloworld.cow",
               "COPYING": "COPYING"}
     copied.update({path: path for path in BASE_FILES if path.startswith("rt/")})
+    linux_only = {"libexec/host-cc.py": "scripts/host-cc.py", "licenses/COPYING.musl": "rt/cgen-host/COPYING.musl",
+                  "licenses/COPYING.compiler-rt": "rt/cgen-host/COPYING.compiler-rt"}
+    originals = {**copied, **linux_only}
+    sources = [source_record(name, (name + "\n").encode()) for name in originals.values()]
+    if inventory_extra:
+        sources.append(source_record(*inventory_extra))
     if linux:
-        copied.update({"libexec/host-cc.py": "scripts/host-cc.py", "licenses/COPYING.musl": "rt/cgen-host/COPYING.musl",
-                       "licenses/COPYING.compiler-rt": "rt/cgen-host/COPYING.compiler-rt"})
+        copied.update(linux_only)
     members = {path: (original + "\n").encode() for path, original in copied.items()}
-    sources = [source_record(original, members[path]) for path, original in copied.items()]
     points = []
     for stage in STAGES:
         name = "bootstrap/" + (stage if stage == "cowwrap" else stage + "-cgen") + ".bootstrap.c"
@@ -99,7 +104,7 @@ def sdk_fixture(host, source, native, provider):
     return zipped(members, executables), build, len(rows)
 
 
-def artifact_fixture(host_id, source, edit=None):
+def artifact_fixture(host_id, source, edit=None, inventory_extra=None):
     os_name, arch = host_id.split("-", 1)
     linux = os_name == "linux"
     system = "Linux" if linux else "Darwin"
@@ -110,7 +115,7 @@ def artifact_fixture(host_id, source, edit=None):
     if not linux:
         provider["host"] = {**observed, "translated": "0"}
     native = elf(62 if x64 else 183) if linux else macho(cpu=0x1000007 if x64 else 0x100000c)
-    sdk, build, payload_count = sdk_fixture(host, source, native, provider)
+    sdk, build, payload_count = sdk_fixture(host, source, native, provider, inventory_extra=inventory_extra)
     names = suite_names()
     fixtures = []
     for name in [*PROBES, *("suite-" + s for s in names)]:
@@ -118,13 +123,24 @@ def artifact_fixture(host_id, source, edit=None):
         if name.startswith("suite-"):
             row["referenceSha256"] = row["stdoutSha256"]
         fixtures.append(row)
+    def command(label, stdout, returncode=0):
+        return {"label": label, "returncode": returncode, "stdoutSha256": stdout,
+                "stderrSha256": digest(b"" if not returncode else b"expected refusal"), "timedOut": False}
+
+    commands = [command(row["name"] + "-execute", row["stdoutSha256"]) for row in fixtures]
+    controls = []
+    for name in CONTROLS:
+        succeeds = name == "emit-c-without-provider"
+        controls.append({"name": name, "passed": True,
+                         ("sha256" if succeeds else "preservedSha256"): digest(name.encode())})
+        commands.append(command(name, digest(b""), 0 if succeeds else 1))
     receipt = {
         "schemaVersion": 1, "scope": "extracted and relocated native Cgen SDK", "passed": True,
         "sourceCommit": source["commit"], "archiveSource": source, "host": observed, "producer": build,
         "producerCopy": {"sourceCommit": source["commit"], "sourceDirty": False},
         "producerHiddenBeforeConsumption": True, "producerStillHidden": True, "relocated": True,
         "nativeSuiteExecutions": len(names), "payloadFiles": payload_count, "fixtures": fixtures,
-        "controls": [{"name": name, "passed": True} for name in CONTROLS],
+        "fixtureOutputPolicy": OUTPUT_POLICY, "controls": controls, "commands": commands,
         "archive": {"sha256": digest(sdk), "secondSha256": digest(sdk), "bytes": len(sdk), "byteIdenticalRebuild": True},
     }
     prefix = "" if linux else "_temp/cowgol-desktop-sdk-qualification/"
@@ -136,7 +152,9 @@ def artifact_fixture(host_id, source, edit=None):
             "sourceCommit": source["commit"], "sourceDirty": False, "provider": provider,
             "fixedPoints": [{"tool": r["stage"], "bytes": len(r["stage"]) + 1, "sha256": r["sha256"],
                              "checkedInBootstrapMatches": True} for r in build["bootstrapFixedPoints"]],
-            "fixtures": [{"name": name, "passed": True} for name in names],
+            "fixtureOutputPolicy": OUTPUT_POLICY,
+            "fixtures": [{"name": name, "expectedSha256": digest(name.encode()), "passed": True} for name in names],
+            "commands": [command(name + "-execute", digest(name.encode())) for name in names],
         }
     if edit:
         edit(receipt, apple, members)
@@ -158,8 +176,8 @@ class DesktopSDKReleaseTests(unittest.TestCase):
         for host in HOSTS:
             self.artifact(host)
 
-    def artifact(self, host, *, commit=COMMIT, tree=TREE, edit=None):
-        outer, self.sdks[host] = artifact_fixture(host, {"commit": commit, "tree": tree, "dirty": False}, edit)
+    def artifact(self, host, *, commit=COMMIT, tree=TREE, edit=None, inventory_extra=None):
+        outer, self.sdks[host] = artifact_fixture(host, {"commit": commit, "tree": tree, "dirty": False}, edit, inventory_extra)
         path = self.root / (host + ".zip")
         path.write_bytes(outer)
         row = {"host": host, "path": path.name, "sha256": digest(outer)}
@@ -229,11 +247,18 @@ class DesktopSDKReleaseTests(unittest.TestCase):
                 self.artifact(HOSTS[-1], **change)
                 self.assert_refused()
 
+    def test_one_valid_host_carries_a_different_source_inventory(self):
+        self.artifact(HOSTS[-1], inventory_extra=("src/only-in-this-checkout.coh", b"different input"))
+        self.assert_refused()
+
     def test_failing_receipt_or_missing_coverage_preserves_destination(self):
         cases = (
             lambda r, a, m: r.update(passed=False),
             lambda r, a, m: r["controls"].pop(),
             lambda r, a, m: r["fixtures"][0].update(passed=False),
+            lambda r, a, m: r["commands"][0].update(returncode=7),
+            lambda r, a, m: r["commands"][1].update(stderrSha256=digest(b"unexpected stderr")),
+            lambda r, a, m: next(c for c in r["commands"] if c["label"] == "missing-final-provider").update(returncode=0),
             lambda r, a, m: a.update(passed=False),
             lambda r, a, m: a.update(sourceCommit="7" * 40),
             lambda r, a, m: m.update({"_temp/cowgol-desktop-sdk-qualification/archives/sdk-b.zip": b"other zip"}),

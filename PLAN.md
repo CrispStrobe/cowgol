@@ -1,6 +1,22 @@
 # Cowgol development plan
 
-## Current continuation: native desktop SDKs — 3 December 2026
+## Current continuation: versioned desktop SDK assembly — 4 December 2026
+
+[SDK PR #74](https://github.com/CrispStrobe/cowgol/pull/74) incorporates integrated
+EM22 MS-DOS support (#73) and the integer-operator / 8086 division repair (#75)
+at `ed295e70`. The [161-head intake and qualification record](https://github.com/CrispStrobe/cowgol/blob/1372bb1e139dfa979d272b33086b2f76ffb0964f/reports/desktop-sdk-20261204/README.md)
+preserves the prior gate and the combined-source checks. Consult the PR for live
+hosted results. Older package receipts retain their actual producer identities.
+
+The next SC04/SC07 increment [assembles versioned SDK downloads](doc/desktop-sdk.md#assemble-versioned-downloads-from-a-completed-native-run)
+from original Linux x86-64/AArch64 and Intel/Apple Silicon macOS artifacts.
+The same four archived SDK byte streams survived a complete offline replay.
+This milestone prepares the files to publish. A tagged release requires the
+accepted tree, matching originals from all four hosts, trusted hashes and a
+fresh download check after publication. Windows native hosts and full EM/browser
+delivery retain their separate roadmap gates.
+
+## Prior continuation: native desktop SDKs — 3 December 2026
 
 The [153-head intake](reports/desktop-sdk-20261203/intake.json) starts from
 aligned main/master `009f1426`, after #71's complete 42-job gate and #72's

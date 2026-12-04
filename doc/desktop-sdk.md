@@ -117,3 +117,43 @@ versioned GitHub release publication and downstream adoption remain subsequent
 gates after each relevant host/package result passes. The
 [continuation record](../reports/desktop-sdk-20261203/README.md) records current
 qualification state and the reconciliation preceding this increment.
+
+### Assemble versioned downloads from a completed native run
+
+From a trusted source checkout on Linux or macOS, use
+[`assemble-desktop-sdk-release.py`](../scripts/assemble-desktop-sdk-release.py)
+to prepare the four SDK downloads without rebuilding them. For each host, save
+the **original Actions evidence ZIP** (including both SDK builds and receipts).
+An already extracted SDK, or a directory re-zipped after download, has a
+different identity. Obtain the four outer SHA-256 values from trusted artifact
+metadata and the producer commit/tree from the successful checkout. In a PR
+workflow the producer can be GitHub's merge preview, which differs from the PR
+head even when both point to the same source tree.
+
+Place a JSON index alongside those downloads. The
+[working four-host example](../tests/desktop-sdk-release/historical-inputs.json)
+shows the complete format. Use the matching paths and digests for your run.
+Paths are relative to the index; the output directory must not exist.
+
+```sh
+python3 scripts/assemble-desktop-sdk-release.py \
+  --version "$VERSION" --source-commit "$PRODUCER_COMMIT" --source-tree "$PRODUCER_TREE" \
+  --input-index downloads/inputs.json --output "cowgol-sdk-$VERSION"
+(cd "cowgol-sdk-$VERSION" && sha256sum --check SHA256SUMS)
+```
+
+This produces four unchanged SDK ZIPs named `cowgol-sdk-VERSION-HOST.zip`,
+a `release.json` identifying the producer and each host's evidence, and
+`SHA256SUMS` for those five files. On macOS use `shasum -a 256 -c SHA256SUMS`.
+The assembler checks the repeated archive bytes, package contents, ELF/Mach-O
+architectures, published fixture and refusal receipts, and the Apple
+source-build receipts. No code from the input archives is executed. A missing
+host, mixed checkout or failed receipt leaves the output unpublished.
+
+The release operator still needs to verify that the full required gate passed
+on the accepted tree before tagging and publishing. The assembler validates
+the supplied evidence offline; it cannot authenticate the original publisher,
+query GitHub's gate status, or create a GitHub Release. The
+[CI replay](../.github/workflows/desktop-sdk-release.yml) uses `0.0.0` solely
+as a test version and compares all four resulting SDK ZIPs with archived,
+independently recorded digests.

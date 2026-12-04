@@ -27,7 +27,7 @@ For the complete manuals, start with the [documentation index](doc/README.md).
 | Goal | Start here | What the route delivers |
 | --- | --- | --- |
 | Write a native console program | [Quick start](#quick-start) | A host executable through Cowgol's C backend and the selected C toolchain/runtime. |
-| Use native compiler tools without a source checkout | [Desktop Cgen SDK](doc/desktop-sdk.md) | Rebuilt native stages, runtime headers and a verified relocatable archive; host qualification and versioned publication remain explicit gates. |
+| Use native compiler tools without a source checkout | [Desktop Cgen SDK](doc/desktop-sdk.md) | Rebuilt native stages, runtime headers and a relocatable archive. Maintainers can [assemble versioned downloads](doc/desktop-sdk.md#assemble-versioned-downloads-from-a-completed-native-run) from the four native qualification runs. |
 | Change the compiler or build native machine images | [Direct native build](doc/native-host-build.md) | Rebuilt compiler stages and explicitly selected native targets; the normal aggregate contains eight targets. |
 | Embed Cowgol in another program or simulator | [C export](#export-c-or-embed-a-program-in-a-c-application) and [host interface](doc/brickwright.md) | Generated C and typed callbacks with an explicit runtime profile. |
 | Build board firmware | [Target catalog](doc/brickwright-targets.json) and [artifact guide](doc/brickwright-builds.md) | Target-specific images and metadata; external compiler/SDK prerequisites vary. |

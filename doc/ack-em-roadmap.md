@@ -195,6 +195,12 @@ Cowgol can use a qualified 64-bit host C compiler to build a desktop
 application while its EM route retains a narrower model. Wider EM arithmetic,
 pointers and addressability remain W64-4 work with their own acceptance.
 
+The [offline release assembler](desktop-sdk.md#assemble-versioned-downloads-from-a-completed-native-run)
+implements the staging step for the four Linux/macOS SDKs. It collects the
+qualified archives from one producer checkout and carries their identities and
+checksums into the versioned set. Publishing the accepted set and downloading
+it from a durable release URL remain separate acceptance steps.
+
 ### Package the full EM runner and reference
 
 **Owners: ACK runner/API maintainers and Cowgol integration maintainers;

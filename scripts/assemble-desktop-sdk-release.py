@@ -47,6 +47,12 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def records_digest(rows, key):
+    """Hash decoded, ordered records independent of JSON layout or host ordering."""
+    ordered = sorted(rows, key=lambda row: row[key])
+    return sha(json.dumps(ordered, sort_keys=True, separators=(",", ":")).encode())
+
+
 def json_object(data):
     value = json.loads(data, object_pairs_hook=SDK["no_duplicate_members"])
     require(isinstance(value, dict), "expected a JSON object")
@@ -150,11 +156,15 @@ def inspect_artifact(data, host_id, source, scratch, suite):
                 f"SDK qualification control failed: {name}")
     result = {"host": host_id, "sha256": digest, "size": len(sdk_bytes), "artifactSha256": sha(data),
               "sdkReceiptSha256": sha(raw), "provider": manifest["provider"]["profile"],
-              "sdkExecutions": len(expected), "controls": len(controls)}
+              "sdkExecutions": len(expected), "controls": len(controls),
+              "sourceInventorySha256": records_digest(build["sourceFiles"], "path"),
+              "bootstrapFixedPointsSha256": records_digest(build["bootstrapFixedPoints"], "stage")}
     if apple:
         a = receipt(apple_raw, "native Apple Cgen original-source build and execution", source)
+        observed = a["provider"]["host"]
         require(a["sourceDirty"] is False and a["provider"] == manifest["provider"]
-                and a["provider"]["host"]["translated"] in ("", "0"), "Apple provider/source mismatch")
+                and observed["translated"] in ("", "0") and all(observed.get(k) == v for k, v in r["host"].items()),
+                "Apple provider/source or native host mismatch")
         executions(a, suite, "expectedSha256", sdk=False)
         points = indexed(a["fixedPoints"], "tool")
         require(set(points) == set(SDK["TOOLS"]) and all(
@@ -198,9 +208,11 @@ def assemble(args):
             filename = f"cowgol-sdk-{args.version}-{host}.zip"
             (staging / filename).write_bytes(sdk)
             assets.append(dict(asset, filename=filename))
+        for key in ("sourceInventorySha256", "bootstrapFixedPointsSha256"):
+            require(len({asset[key] for asset in assets}) == 1, f"hosts disagree on {key} for the selected source tree")
         release = {"schemaVersion": 1, "product": SDK["PRODUCT"], "version": args.version,
                    "source": source, "assets": assets, "defaultPayloadPolicySatisfied": False,
-                   "scope": "Offline assembly of exact qualified SDK bytes. The version names this set; no tag or remote release was created.",
+                   "scope": "Offline assembly of SDK bytes verified against their desktop qualification receipts. The version names this set; no tag or remote release was created.",
                    "trust": "Outer artifact checksums and checkout identity must come from a trusted source. Receipts report their original executions; assembly does not rerun them or authenticate a publisher."}
         metadata = (json.dumps(release, sort_keys=True, indent=2) + "\n").encode()
         (staging / "release.json").write_bytes(metadata)
