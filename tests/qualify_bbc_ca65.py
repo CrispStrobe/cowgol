@@ -2,7 +2,8 @@
 """Compare native BBC Tube binaries and MOS behavior with a ca65/ld65 pilot.
 
 Build `make target/bbct target/bbctiny target/bbct6502` and `make bin/tubeemu`
-first. Install ca65, ld65 and 64tass. See L05-BBC in the portability roadmap.
+first. For --selfhost-disk also build `make bbc-disk`. Install ca65, ld65 and
+64tass. See L05-BBC in the portability roadmap.
 SPDX-License-Identifier: BSD-2-Clause
 """
 import argparse
@@ -55,6 +56,8 @@ def compare(model, assembly, work, exported=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--selfhost-disk", action="store_true",
+                        help="compare the three compiler stage binaries and public symbols from make bbc-disk")
     args = parser.parse_args()
     result = {"tools": {}, "examples": {}, "consoleImages": {}, "executions": []}
     for tool in ("64tass", "ca65", "ld65"):
@@ -64,6 +67,14 @@ def main():
                                  "sha256": digest(path.read_bytes())}
     with tempfile.TemporaryDirectory(prefix="cowgol-bbc-ca65-") as temp:
         scratch = Path(temp)
+        if args.selfhost_disk:
+            stages = {}
+            for name, arch in (("cowfe", "16bit"), ("cowbe", "6502"), ("cowlink", "bbct")):
+                stem = f"{name}-for-{arch}-with-bbct"
+                assembly = ROOT / ".obj/src" / name / "+src" / name / ("+" + stem) / "cowlink" / (stem + ".asm")
+                exported = ROOT / "bin/dist/bbct" / (name + ".com")
+                _, stages[name] = compare("bbct", assembly, scratch / stem, exported)
+            result["selfHostStages"] = stages
         for model in MODELS:
             result["examples"][model] = {}
             for name in EXAMPLES:
