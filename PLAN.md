@@ -1,5 +1,16 @@
 # Cowgol development plan
 
+## Windows x64 Cgen compiler stages
+
+The [Windows host task](doc/ack-em-roadmap.md#independent-delivery-milestones)
+starts with the checked-in Cgen bootstrap. Build the four stages as x64 PE
+executables, then use the frontend, backend and linker to compile and run a
+Cowgol program through the normal host driver. Qualify UTF-8 arguments and
+paths, binary file contents, positional reads and writes, file open modes,
+failure and recovery on native Windows. Keep this qualification independent
+of the four-host SDK release. A relocatable Windows SDK, full original-source
+fixed points and native ARM64 each have their own acceptance work.
+
 ## BBC Tube self-host compiler disk — 4 December 2026
 
 The [combined qualification in #99](https://github.com/CrispStrobe/cowgol/pull/99)
