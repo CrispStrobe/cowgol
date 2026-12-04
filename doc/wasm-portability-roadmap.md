@@ -1276,6 +1276,13 @@ complete address. Self-modifying return operands have public equates, and
 writable code is part of this target's contract. The Eater ROM layout,
 write protection and hardware vectors belong to B01.
 
+**Native selector increment, 4 December 2026.** Keep 64tass as the default.
+Select ca65/ld65 explicitly for the three BBC application targets with
+`COWGOL_BBC_PROVIDER=ca65`. Both the Make and direct native entry points
+must detect provider changes, report a missing tool and exercise the selected
+application and check graphs without 64tass installed. Publish the selected
+build receipts and keep the self-hosted DFS distribution separately scoped.
+
 The native production selector still uses 64tass. Promote the probe into
 an optional selected-target provider, fail early for missing ca65/ld65,
 and test a clean graph without 64tass. Then qualify the full target suite
