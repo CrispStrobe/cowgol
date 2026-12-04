@@ -102,24 +102,30 @@ jobs:
       env:
         BW_BOARD_ROOT: ${{ github.workspace }}/test-deps/bw-board
       run: |
-        node --test tests/test_bbc_tube_host.mjs
+        node --test tests/test_bbc_tube_host.mjs tests/test_bbc_tube_files.mjs
         python3 tests/test_tube_line_input.py -v
         python3 tests/qualify_bbc_tube_host.py --output bbc-tube-host.json
-    - name: Run BBC applications in Chromium pages and workers
+        python3 tests/qualify_bbc_tube_disk.py bin/dist/bbct.ssd --output bbc-tube-disk.json
+    - name: Compile and run the BBC disk in browser pages and workers
       if: matrix.driver == 'direct'
       env:
         BW_BOARD_ROOT: ${{ github.workspace }}/test-deps/bw-board
       run: |
         python3 -m pip install playwright==1.62.0
-        python3 -m playwright install --with-deps chromium
-        python3 tests/qualify_bbc_tube_browser.py --browser chromium --output bbc-tube-browser.json
+        python3 -m playwright install --with-deps chromium firefox webkit
+        for browser in chromium firefox webkit; do
+          python3 tests/qualify_bbc_tube_browser.py --browser "$browser" --output "bbc-tube-$browser.json"
+        done
     - uses: actions/upload-artifact@v4
       if: matrix.driver == 'direct'
       with:
         name: bbc-tube-host
         path: |
           bbc-tube-host.json
-          bbc-tube-browser.json
+          bbc-tube-chromium.json
+          bbc-tube-firefox.json
+          bbc-tube-webkit.json
+          bbc-tube-disk.json
         if-no-files-found: error
     - uses: actions/upload-artifact@v4
       with:
