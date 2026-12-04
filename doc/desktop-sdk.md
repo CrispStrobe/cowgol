@@ -13,7 +13,8 @@ for your OS and CPU, verify it with the release's `SHA256SUMS`, then follow
 `release.json`. Its SHA-256 is
 `897b1686c2b5a02defd2e5d9dbaec230db15f3b7ee415a82f3f89613be709131`.
 The [public download receipt](../reports/desktop-sdk-20261204/release-0.1.0/public-downloads.json)
-records the published bytes and the accepted source. See the
+records the published bytes, the accepted source and all four successful
+native sample runs from relocated public downloads. See the
 [native host guide](native-host-build.md) for external C provider prerequisites.
 
 ## Build a package

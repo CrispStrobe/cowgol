@@ -35,7 +35,10 @@ uploads from qualified checkout `e699d17b`. The tag points to the accepted
 which has the same source tree and parents. All six public assets matched
 the [assembled candidate](reports/desktop-sdk-20261204/release-0.1.0/README.md)
 byte for byte. The [public verification record](reports/desktop-sdk-20261204/release-0.1.0/public-downloads.json)
-includes a fresh Linux x86-64 sample execution. Browser SDKs follow their
+records a fresh public download, relocation, sample build and execution on
+each of the four native hosts. On Linux x86-64 all 46 regression programs also
+matched their original executables and expected output. The public SDK passed
+the binary I/O and Unicode argument probe twice. Browser SDKs follow their
 separate release path.
 
 ## Prior continuation: versioned desktop SDK assembly — 4 December 2026
