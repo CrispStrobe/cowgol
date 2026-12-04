@@ -1,5 +1,7 @@
 """Cross-host checks for Windows command selection, cache names and staging."""
+import contextlib
 import importlib.util
+import io
 import os
 from pathlib import Path
 import shlex
@@ -30,6 +32,13 @@ class DriverTests(unittest.TestCase):
         self.assertEqual(DRIVER.compiler_command(command), words)
         self.assertEqual(DRIVER.compiler_command(DRIVER.default_host_cc()),
                          [sys.executable, str(ROOT / "scripts/host-cc.py")])
+
+    def test_stage_diagnostics_preserve_utf8_filenames(self):
+        name = "entrée 東京.cow"
+        command = [sys.executable, "-c", "import sys; sys.stderr.buffer.write(sys.argv[1].encode())", name]
+        with contextlib.redirect_stderr(io.StringIO()) as captured:
+            DRIVER.run(command, verbose=True)
+        self.assertEqual(captured.getvalue(), name)
 
     def test_bootstrap_uses_exe_candidates_and_independent_stamps(self):
         compiled = []

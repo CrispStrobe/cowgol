@@ -133,7 +133,8 @@ def publish_outputs(pairs):
 
 def run(command, verbose=False):
     result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                            text=True, errors="replace")
+                            text=True, encoding="utf-8" if os.name == "nt" else None,
+                            errors="replace")
     if verbose or result.returncode:
         sys.stderr.write(result.stdout)
         sys.stderr.write(result.stderr)
