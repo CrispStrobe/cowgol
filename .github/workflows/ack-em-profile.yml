@@ -65,9 +65,12 @@ jobs:
           .obj/emsdk/emsdk activate 3.1.64
           source .obj/emsdk/emsdk_env.sh
           python3 scripts/build-em-wasm-tools.py --jobs "$(nproc)" -o dist/em-wasm-tools
+          (cd dist/em-wasm-tools && python3 -m zipfile -c ../cowgol-em-wasm-tools.zip *)
+          python3 -m zipfile -e dist/cowgol-em-wasm-tools.zip "$RUNNER_TEMP/cowgol-wasm"
+          sha256sum dist/cowgol-em-wasm-tools.zip .obj/ack-supplier/.obj/wasm/profiles/external-em/ack-external-em-wasm.zip > .obj/em-profile-checksums.txt
           source "$RUNNER_TEMP/dos-deps/env.sh"
           ack_source="$PWD/.obj/ack-supplier"
-          python3 tests/em/check_wasm.py --cowgol-package dist/em-wasm-tools \
+          python3 tests/em/check_wasm.py --cowgol-package "$RUNNER_TEMP/cowgol-wasm" \
             --ack-package "$RUNNER_TEMP/ack-wasm" --native-bindir bin \
             --pc86-runner "$ack_source/.obj/plat/pc86/emu/+emu/emu" --linux386-runner "$(command -v qemu-i386)" \
             --dosbox "$ACK_DOSBOX" --ack "$ack_source/.obj/wasm/profiles/external-em/native/staging/bin/ack" \
@@ -79,7 +82,7 @@ jobs:
           python3 -m playwright install --with-deps chromium firefox webkit
           for engine in chromium firefox webkit; do
             python3 tests/em/check_browser.py --browser "$engine" --ack-package "$RUNNER_TEMP/ack-wasm" \
-              --cowgol-package dist/em-wasm-tools --cowgol-revision "$(git rev-parse HEAD)" \
+              --cowgol-package "$RUNNER_TEMP/cowgol-wasm" --cowgol-revision "$(git rev-parse HEAD)" \
               --ack-revision "$ACK_PROFILE_REVISION" --output ".obj/em-profile-$engine.json"
           done
       - uses: actions/upload-artifact@v4
@@ -90,7 +93,8 @@ jobs:
             .obj/ack-supplier/.obj/wasm/profiles/external-em/ack-external-em-wasm.zip
             .obj/ack-supplier/.obj/wasm/profiles/external-em/build-receipt.json
             .obj/em-profile-*.json
-            dist/em-wasm-tools.zip
+            .obj/em-profile-checksums.txt
+            dist/cowgol-em-wasm-tools.zip
             dist/em-wasm-tools/manifest.json
           include-hidden-files: true
           if-no-files-found: error
