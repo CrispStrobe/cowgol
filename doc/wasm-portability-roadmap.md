@@ -1287,31 +1287,40 @@ lists the exact application hashes. The native workflow exercises both
 build modes; its separate differential job compares every byte and label
 with the contemporary 64tass build.
 
-The separately built self-host DFS disk still needs its own compiler and
-packaging qualification before a default change. Retain the MIT
+The self-host disk has a separate native qualification below. Retain the MIT
 [X11 lib6502 CPU](../third_party/lib6502/COPYING.lib6502) as a Tube/MOS
 reference. The ca65/ld65 [upstream Zlib license](https://github.com/cc65/cc65/blob/555282497c3ecf8b313d87d5973093af19c35bd5/LICENSE)
 covers the alternate host tools. Browser compiler/worker packaging and
 L01's owned MOS-capable executor remain open.
 
-#### BBC Tube self-host disk
-
-- Build the distribution with the selected ca65/ld65 provider. Verify the
-  three 6502 compiler binaries, the runtime object, BBC-format source and
-  headers, and the boot script inside the actual DFS image. Compare the disk
-  with a build using the reference assembler.
-- Exercise the extracted tools with command-line arguments and writable
-  guest files. Run a compiled sample and compare observable output. Record
-  any external assembler or MOS functionality still required to execute
-  the original boot sequence.
-- Check that an unsuccessful disk build reports failure and preserves a
-  previously published image. Qualify the on-disk length and catalogue
-  boundaries alongside the normal distribution.
-
 Reproduce with `make target/bbct target/bbctiny target/bbct6502`, then
 `make bin/tubeemu` and `python3 tests/qualify_bbc_ca65.py --output bbc-results.json`.
 The output captures assembly and binary digests, symbol counts, high-water
 addresses and execution results separately for each variant.
+
+#### BBC Tube self-host disk
+
+[Download the qualified image and execution records](https://github.com/CrispStrobe/cowgol/tree/evidence/bbc-selfhost-dfs-20261204/reports/bbc-ca65-20261204/selfhost-disk).
+
+The [native disk target](core-build.md#build-the-bbc-tube-compiler-disk) builds
+the same 204,800-byte disk as the original full 64tass build at `a012da44`.
+The branch translator now shares a reachable long jump when multiple BBC
+conditional branches target the same address. The resulting frontend
+(45,880 bytes), backend (45,578 bytes) and linker (11,094 bytes) match
+across providers. All 6,281 public addresses agree in these three binaries.
+
+The disk verifier checks the geometry, boot option, addresses, extents,
+padding and all eight member contents. It executes the three extracted
+stages with MOS arguments and file I/O. The frontend reports a syntax
+error on the invalid input and can replace its partial intermediate on a
+fresh compile. Host ca65/ld65 assemble the linked example into 804 bytes.
+The guest executable prints 2,440 bytes checked against an independent
+fixed-point Mandelbrot implementation.
+
+A native BBC boot, the `assemble` utility called by the historical boot
+script, and the browser compiler package remain open. The opt-in native
+provider keeps its own assembler selection and the full build retains its
+64tass reference.
 
 Per-row DoD: build the real frontend/backend/linker and final assembler/
 image stage for browser/worker use; preserve exact native ABI, image and

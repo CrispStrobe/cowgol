@@ -8,11 +8,15 @@ already contains the ca65 application provider. This continuation starts at its
 history, `main` and `master` agreed at `5ce58e2f`, and #99 was the only
 open PR among 195 remote heads.
 
-Follow the [L05-BBC disk qualification](doc/wasm-portability-roadmap.md#bbc-tube-self-host-disk).
-Build the disk through the normal entry point, check the DFS catalogue and
-payloads, and exercise the extracted compiler stages on a guest program.
-Record which stages run on the emulated Tube and which software the original
-boot script expects on a BBC system.
+The new `bbc-disk` target produces a 204,800-byte DFS disk with ca65/ld65.
+The three compiler stages and the complete disk match the original
+64tass distribution. The extracted guest stages compiled the included
+Mandelbrot program under Tube MOS. Host ca65/ld65 assembled its output,
+and the resulting guest executable printed all 2,440 expected bytes.
+Physical autoboot and the external BBC assembler used by `!BOOT` remain open.
+
+[Build and run the disk](doc/core-build.md#build-the-bbc-tube-compiler-disk) ·
+[L05-BBC qualification](doc/wasm-portability-roadmap.md#bbc-tube-self-host-disk)
 
 ## Prior continuation: versioned desktop SDK assembly — 4 December 2026
 
