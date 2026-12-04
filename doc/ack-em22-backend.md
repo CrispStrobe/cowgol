@@ -1,13 +1,12 @@
 # ACK EM22 backend
 
 The EM22 backend is the 16-bit counterpart of the [EM44 backend](ack-em-backend.md).
-It emits ACK EM for ACK's EM22 model (2-byte words and pointers), which ACK
-builds for its full EM interpreter, as a native 8080 CP/M program, as an
-8086 `pc86` boot floppy image, an 8086 MS-DOS `.COM` program, or a native-build
-STC89C52RC Intel HEX image with the [board memory profile](brickwright-8051.md#build-with-the-native-ack-em22-provider). It is a
-separate model, not a reinterpretation of EM44 output, and follows ACK's
-[external-EM contract](https://github.com/CrispStrobe/ack/blob/main/doc/EXTERNAL-EM.md)
-for `em22`.
+EM22 uses two-byte words and pointers and supports 8-, 16- and 32-bit integers.
+The native driver builds programs for the ACK interpreter, 8080 CP/M, bare
+8086 pc86, 8086 MS-DOS and the STC89C52RC. The board uses a separate
+[32-byte heap profile](brickwright-8051.md#build-with-the-native-ack-em22-provider)
+and produces Intel HEX. All five use ACK's
+[external-EM contract](https://github.com/CrispStrobe/ack/blob/main/doc/EXTERNAL-EM.md).
 
 ```sh
 python3 scripts/build-native.py -j2 bin/cowfe-for-em22-with-ncgen \
@@ -30,8 +29,9 @@ toolchain.
 | --- | --- |
 | `src/cowfe/archem22.coh` | Type model: 8/16/32-bit integers, 16-bit `intptr`, at most 2-byte alignment, no 64-bit types. |
 | `src/cowbe/archem22.cow.ng` | Instruction selection to EM22. |
-| `src/cowlink/archem22.coh` | Link adapter: EM22 header, workspace, an 8 KiB heap, `$main` entry, division helpers. |
-| `rt/em22/` | Runtime: console, exit, heap bounds and files through ACK's C library. |
+| `src/cowlink/archem22.coh` | Emits the EM22 header, workspace, target heap reservation, `$main` entry and division helpers. |
+| `rt/em22/` | Default 8 KiB heap, console, exit and files through ACK's C library. |
+| `rt/em22-stc89/` | 32-byte heap definition shared by the board linker and runtime, plus the Cowgol and ACK C board services. |
 
 ## Code generation model
 
@@ -195,6 +195,8 @@ The 16-bit guard mutations pass on the EM interpreter and on CP/M, which
 both wrap a 2-byte `MIN / -1` without trapping; the two 8086 destinations
 observe them.
 
-Limits: EM22 only (no EM24); the EM interpreter, CP/M, `pc86` and MS-DOS
-are the only qualified destinations; no 64-bit integers; no files on
-`pc86`. The browser route is in [ack-em-wasm.md](ack-em-wasm.md).
+EM24 and 64-bit integers remain outside this backend's type model. The pc86
+runtime has no filesystem. The [STC89 board record](../reports/stc89-ack-20261204/native-profile/README.md)
+covers the board's separate RAM, flash, peripheral and execution limits. The
+[browser build](ack-em-wasm.md) supports the EM interpreter, CP/M, pc86 and
+MS-DOS destinations for EM22.
