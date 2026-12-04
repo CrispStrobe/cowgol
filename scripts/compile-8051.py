@@ -12,6 +12,7 @@ import json
 import os
 from pathlib import Path
 import re
+import runpy
 import shlex
 import subprocess
 import sys
@@ -23,7 +24,9 @@ SPEC = importlib.util.spec_from_file_location("cowgol_mcs51_cgen", ROOT / "scrip
 CGEN = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(CGEN)
 PROFILE = "stc89c52rc"
-FLASH_SIZE = 8192
+_ihex = runpy.run_path(str(ROOT / "scripts/stc89_ihex.py"))
+FLASH_SIZE = _ihex["FLASH_SIZE"]
+read_ihex = _ihex["read_ihex"]
 XRAM_START = 8  # Keep address zero as NULL, with eight-byte alignment.
 XRAM_SIZE = 256 - XRAM_START
 IRAM_SIZE = 256
@@ -50,41 +53,6 @@ def generated_target_c(text):
     notice = (ROOT / "COPYING").read_text().replace("*/", "* /")
     return ("/* Cowgol STC89C52RC C. Bundled runtime license:\n" + notice + "\n*/\n"
             + (RUNTIME / "cowgol.h").read_text() + "\n" + text)
-
-
-def read_ihex(text):
-    """Verify checksums, bounds and overlaps before publishing the firmware."""
-    memory = {}
-    ended = False
-    for number, line in enumerate(text.splitlines(), 1):
-        if not line.strip():
-            continue
-        if ended or not line.startswith(":"):
-            raise ValueError(f"invalid Intel HEX record at line {number}")
-        try:
-            record = bytes.fromhex(line[1:])
-        except ValueError as error:
-            raise ValueError(f"invalid Intel HEX bytes at line {number}") from error
-        if len(record) < 5 or len(record) != record[0] + 5 or sum(record) & 255:
-            raise ValueError(f"invalid Intel HEX length/checksum at line {number}")
-        count, high, low, kind = record[:4]
-        address = high * 256 + low
-        if kind == 1:
-            if count or address:
-                raise ValueError("invalid Intel HEX end record")
-            ended = True
-        elif kind == 0:
-            if address + count > FLASH_SIZE:
-                raise ValueError("Intel HEX exceeds STC89C52RC 8192-byte flash")
-            for offset, value in enumerate(record[4:-1], address):
-                if offset in memory:
-                    raise ValueError("Intel HEX contains overlapping data")
-                memory[offset] = value
-        else:
-            raise ValueError("unsupported Intel HEX address/record type for STC89C52RC")
-    if not ended or not memory or memory.get(0) != 0x02:
-        raise ValueError("Intel HEX must have EOF and an 8051 LJMP reset vector at zero")
-    return {"loadedBytes": len(memory), "highestAddress": max(memory)}
 
 
 def read_memory_report(text):
