@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Execute BBC console applications in a real page and dedicated module worker.
 
-Set BW_BOARD_ROOT to the pinned checkout and build the three BBC targets first.
+Set BW_BOARD_ROOT to the pinned checkout. Build the three BBC targets,
+bbc-disk and bin/tubeemu, and put ca65 and ld65 on PATH.
 SPDX-License-Identifier: BSD-2-Clause
 """
 import argparse
@@ -107,17 +108,18 @@ def check_disk(send, native):
     if bytes(final["output"]) != mandel_reference():
         raise ValueError("wrong compiled Mandelbrot output in browser")
     return {"stages": [{**stage, "output": fingerprint(bytes(stage["output"]))} for stage in stages],
-            "files": {name: fingerprint(data) for name, data in products.items()}, "assembledImage": fingerprint(image),
+            "files": {name: fingerprint(data) for name, data in products.items()},
+            "assembledImage": fingerprint(image),
             "mandelbrot": {"steps": final["steps"], **fingerprint(bytes(final["output"]))}}
 
 
 PAGE = "async msg => (await import('./bbc_tube_browser.mjs')).dispatch(msg)"
 WORKER = """msg => new Promise((resolve, reject) => {
-    const worker = new Worker('./bbc_tube_browser.mjs', {type: 'module'});
+    const worker = window.bbcTubeWorker;
     const timer = setTimeout(() => finish(reject, 'worker timed out'), 90000);
     function finish(callback, value) {
         clearTimeout(timer);
-        worker.terminate();
+        worker.onmessage = worker.onerror = null;
         callback(value);
     }
     worker.onerror = event => finish(reject, event.message);
@@ -142,6 +144,7 @@ def qualify(browser_name, executable):
                 browser = getattr(pw, browser_name).launch(executable_path=executable)
                 page = browser.new_page()
                 page.goto(f"http://127.0.0.1:{server.server_port}/index.html")
+                page.evaluate("() => { window.bbcTubeWorker = new Worker('./bbc_tube_browser.mjs', {type: 'module'}); }")
                 result = {"browser": browser_name, "version": browser.version, "disk": disk, "board": identity}
                 for context, entry in (("page", PAGE), ("worker", WORKER)):
                     send = partial(page.evaluate, entry)
@@ -149,6 +152,7 @@ def qualify(browser_name, executable):
                                        "compilation": check_disk(send, reference)}
                 if result["page"] != result["worker"]:
                     raise ValueError("page and worker disagree on output or instruction counts")
+                page.evaluate("() => window.bbcTubeWorker.terminate()")
                 browser.close()
                 return result
             finally:
