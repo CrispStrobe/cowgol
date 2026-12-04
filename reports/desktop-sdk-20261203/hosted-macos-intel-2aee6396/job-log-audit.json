@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "head": "2aee6396f4ab462b080ed3ae7838b05692cbe29e",
+  "expectedTree": "55e8c8634b8b4a58027b042ca694337be8a0b80e",
+  "jobLogs": [
+    {
+      "jobId": 144518339654,
+      "runId": 47180565622,
+      "workflow": "Linux ARM/Thumb-2 LLVM provider",
+      "name": "linux-arm",
+      "conclusion": "success",
+      "currentAttemptJob": true,
+      "path": "job-logs/144518339654.log",
+      "bytes": 61590,
+      "sha256": "0dfcbe973973ccb86c393bfaa56490bc0f92016821ef18dce77bc241db225637",
+      "initialCheckoutCommit": "ff17e00444117dd8e4c00a148f4146b7baf04932",
+      "initialCheckoutTree": "55e8c8634b8b4a58027b042ca694337be8a0b80e",
+      "allLoggedCheckoutCommits": [
+        "ff17e00444117dd8e4c00a148f4146b7baf04932"
+      ]
+    },
+    {
+      "jobId": 144518350728,
+      "runId": 47180565553,
+      "workflow": "Native desktop Cgen SDKs",
+      "name": "desktop-cgen-macos-x86_64",
+      "conclusion": "failure",
+      "currentAttemptJob": true,
+      "path": "job-logs/144518350728.log",
+      "bytes": 48756,
+      "sha256": "449be70dd4f1cc3cc71a80c91e1ef7fa666fb8d889482c93ff77dd893819e655",
+      "initialCheckoutCommit": "ff17e00444117dd8e4c00a148f4146b7baf04932",
+      "initialCheckoutTree": "55e8c8634b8b4a58027b042ca694337be8a0b80e",
+      "allLoggedCheckoutCommits": [
+        "ff17e00444117dd8e4c00a148f4146b7baf04932"
+      ]
+    }
+  ],
+  "requiredJobs": 22,
+  "allRequiredSuccessfulLogsBound": false,
+  "scope": "Full decoded job logs retained; initial checkout tree equals frozen candidate. API/step state and native artifact audits are separate."
+}

@@ -1,0 +1,261 @@
+{
+  "observedUtc": "2026-12-03 21:42:42 UTC",
+  "head": "71aa269a619744eb1392bc564a9854133b87d4e6",
+  "previewCommit": "5534738ee28d4a86f6fc94ae1e361c88c1d6dbfe",
+  "tree": "2f98ed322efcd55cf3c81fd030b0984b093b574b",
+  "base": "409f5d9c2e1fbad4b3beace4f071c2b5613f13e0",
+  "qualificationPassed": false,
+  "counts": {
+    "queued": 11,
+    "not_created": 7,
+    "success": 3,
+    "in_progress": 1
+  },
+  "expectedJobCount": 22,
+  "workflowCount": 9,
+  "rows": [
+    {
+      "workflow": "Brickwright C bridge",
+      "name": "cgen-host",
+      "runId": 47205873000,
+      "jobId": 144609758692,
+      "status": "queued",
+      "conclusion": null,
+      "startedAt": "2026-12-03T21:22:09Z",
+      "completedAt": null,
+      "runnerId": 0,
+      "stepFailures": []
+    },
+    {
+      "workflow": "C/C++ CI",
+      "name": "build-linux",
+      "runId": 47205873047,
+      "jobId": 144609761977,
+      "status": "queued",
+      "conclusion": null,
+      "startedAt": "2026-12-03T21:22:10Z",
+      "completedAt": null,
+      "runnerId": 0,
+      "stepFailures": []
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "name": "Browser page and worker / chromium",
+      "runId": 47205872962,
+      "jobId": null,
+      "status": "not_created",
+      "conclusion": null,
+      "stepFailures": []
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "name": "Browser page and worker / firefox",
+      "runId": 47205872962,
+      "jobId": null,
+      "status": "not_created",
+      "conclusion": null,
+      "stepFailures": []
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "name": "Browser page and worker / webkit",
+      "runId": 47205872962,
+      "jobId": null,
+      "status": "not_created",
+      "conclusion": null,
+      "stepFailures": []
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "name": "Fresh compiler build and native COM comparison",
+      "runId": 47205872962,
+      "jobId": 144609763114,
+      "status": "queued",
+      "conclusion": null,
+      "startedAt": "2026-12-03T21:22:10Z",
+      "completedAt": null,
+      "runnerId": 0,
+      "stepFailures": []
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "name": "Node 22 / macos-15-intel",
+      "runId": 47205872962,
+      "jobId": null,
+      "status": "not_created",
+      "conclusion": null,
+      "stepFailures": []
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "name": "Node 22 / ubuntu-24.04",
+      "runId": 47205872962,
+      "jobId": null,
+      "status": "not_created",
+      "conclusion": null,
+      "stepFailures": []
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "name": "Node 22 / windows-latest",
+      "runId": 47205872962,
+      "jobId": null,
+      "status": "not_created",
+      "conclusion": null,
+      "stepFailures": []
+    },
+    {
+      "workflow": "Cowgol isolated core and bootstrap",
+      "name": "isolated-core",
+      "runId": 47205872963,
+      "jobId": 144609760943,
+      "status": "queued",
+      "conclusion": null,
+      "startedAt": "2026-12-03T21:22:10Z",
+      "completedAt": null,
+      "runnerId": 0,
+      "stepFailures": []
+    },
+    {
+      "workflow": "Cowgol isolated core and bootstrap",
+      "name": "selected-targets",
+      "runId": 47205872963,
+      "jobId": 144609760649,
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-03T21:33:56Z",
+      "completedAt": "2026-12-03T21:39:20Z",
+      "runnerId": 1000547159,
+      "stepFailures": []
+    },
+    {
+      "workflow": "Direct native tools and static musl outputs",
+      "name": "linux-native",
+      "runId": 47205872974,
+      "jobId": 144609760386,
+      "status": "queued",
+      "conclusion": null,
+      "startedAt": "2026-12-03T21:22:09Z",
+      "completedAt": null,
+      "runnerId": 0,
+      "stepFailures": []
+    },
+    {
+      "workflow": "Direct native tools and static musl outputs",
+      "name": "linux-native-arm64",
+      "runId": 47205872974,
+      "jobId": 144609759796,
+      "status": "in_progress",
+      "conclusion": null,
+      "startedAt": "2026-12-03T21:41:22Z",
+      "completedAt": null,
+      "runnerId": 1000547176,
+      "stepFailures": []
+    },
+    {
+      "workflow": "Linux ARM/Thumb-2 LLVM provider",
+      "name": "linux-arm",
+      "runId": 47205872933,
+      "jobId": 144609760296,
+      "status": "queued",
+      "conclusion": null,
+      "startedAt": "2026-12-03T21:22:09Z",
+      "completedAt": null,
+      "runnerId": 0,
+      "stepFailures": []
+    },
+    {
+      "workflow": "Linux i386 LLVM provider",
+      "name": "linux-i386",
+      "runId": 47205872957,
+      "jobId": 144609763023,
+      "status": "queued",
+      "conclusion": null,
+      "startedAt": "2026-12-03T21:22:10Z",
+      "completedAt": null,
+      "runnerId": 0,
+      "stepFailures": []
+    },
+    {
+      "workflow": "Native desktop Cgen SDKs",
+      "name": "desktop-cgen-macos-arm64",
+      "runId": 47205873031,
+      "jobId": 144609764656,
+      "status": "queued",
+      "conclusion": null,
+      "startedAt": "2026-12-03T21:22:10Z",
+      "completedAt": null,
+      "runnerId": 0,
+      "stepFailures": []
+    },
+    {
+      "workflow": "Native desktop Cgen SDKs",
+      "name": "desktop-cgen-macos-x86_64",
+      "runId": 47205873031,
+      "jobId": 144609764151,
+      "status": "queued",
+      "conclusion": null,
+      "startedAt": "2026-12-03T21:22:10Z",
+      "completedAt": null,
+      "runnerId": 0,
+      "stepFailures": []
+    },
+    {
+      "workflow": "Native desktop Cgen SDKs",
+      "name": "desktop-sdk-linux-aarch64",
+      "runId": 47205873031,
+      "jobId": 144609764959,
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-03T21:41:35Z",
+      "completedAt": "2026-12-03T21:42:39Z",
+      "runnerId": 1000547177,
+      "stepFailures": []
+    },
+    {
+      "workflow": "Native desktop Cgen SDKs",
+      "name": "desktop-sdk-linux-x86_64",
+      "runId": 47205873031,
+      "jobId": 144609764759,
+      "status": "queued",
+      "conclusion": null,
+      "startedAt": "2026-12-03T21:22:10Z",
+      "completedAt": null,
+      "runnerId": 0,
+      "stepFailures": []
+    },
+    {
+      "workflow": "Original-source compiler reproducibility",
+      "name": "Compare original-source Linux and macOS packages",
+      "runId": 47205872978,
+      "jobId": null,
+      "status": "not_created",
+      "conclusion": null,
+      "stepFailures": []
+    },
+    {
+      "workflow": "Original-source compiler reproducibility",
+      "name": "Two original-source builds / macos-15-intel",
+      "runId": 47205872978,
+      "jobId": 144609764034,
+      "status": "queued",
+      "conclusion": null,
+      "startedAt": "2026-12-03T21:22:10Z",
+      "completedAt": null,
+      "runnerId": 0,
+      "stepFailures": []
+    },
+    {
+      "workflow": "Original-source compiler reproducibility",
+      "name": "Two original-source builds / ubuntu-24.04",
+      "runId": 47205872978,
+      "jobId": 144609763429,
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-03T21:33:06Z",
+      "completedAt": "2026-12-03T21:35:11Z",
+      "runnerId": 1000547156,
+      "stepFailures": []
+    }
+  ]
+}

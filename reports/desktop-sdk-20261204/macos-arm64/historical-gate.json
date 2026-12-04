@@ -1,0 +1,207 @@
+{
+  "pullRequest": 74,
+  "head": "ed295e700efdbdda202e9a24933da4400e856221",
+  "checkout": "f117140d1210c9ea22fea2fb5cf2e3873a71d2cb",
+  "tree": "f1fbb13411ba262a55e6afaacdefec4c10fafc25",
+  "applicableJobs": 22,
+  "results": [
+    {
+      "workflow": "Direct native tools and static musl outputs",
+      "workflowRunId": 47275610610,
+      "jobId": 144848505559,
+      "jobName": "linux-native",
+      "conclusion": "success",
+      "checkoutCommand": "2026-12-04T05:56:59.1837435Z [command]/usr/bin/git log -1 --format=%H",
+      "checkoutResult": "2026-12-04T05:56:59.1871623Z f117140d1210c9ea22fea2fb5cf2e3873a71d2cb"
+    },
+    {
+      "workflow": "Cowgol isolated core and bootstrap",
+      "workflowRunId": 47275610677,
+      "jobId": 144848505564,
+      "jobName": "isolated-core",
+      "conclusion": "success",
+      "checkoutCommand": "2026-12-04T05:46:11.6939890Z [command]/usr/bin/git log -1 --format=%H",
+      "checkoutResult": "2026-12-04T05:46:11.6960663Z f117140d1210c9ea22fea2fb5cf2e3873a71d2cb"
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "workflowRunId": 47275610629,
+      "jobId": 144848505632,
+      "jobName": "Fresh compiler build and native COM comparison",
+      "conclusion": "success",
+      "checkoutCommand": "2026-12-04T05:47:11.6470814Z [command]/usr/bin/git log -1 --format=%H",
+      "checkoutResult": "2026-12-04T05:47:11.6499784Z f117140d1210c9ea22fea2fb5cf2e3873a71d2cb"
+    },
+    {
+      "workflow": "Original-source compiler reproducibility",
+      "workflowRunId": 47275610655,
+      "jobId": 144848505661,
+      "jobName": "Two original-source builds / macos-15-intel",
+      "conclusion": "success",
+      "checkoutCommand": "2026-12-04T05:42:53.8907040Z [command]/usr/local/bin/git log -1 --format=%H",
+      "checkoutResult": "2026-12-04T05:42:53.8909460Z f117140d1210c9ea22fea2fb5cf2e3873a71d2cb"
+    },
+    {
+      "workflow": "Brickwright C bridge",
+      "workflowRunId": 47275610762,
+      "jobId": 144848505665,
+      "jobName": "cgen-host",
+      "conclusion": "success",
+      "checkoutCommand": "2026-12-04T06:33:29.7621024Z [command]/usr/bin/git log -1 --format=%H",
+      "checkoutResult": "2026-12-04T06:33:29.7650702Z f117140d1210c9ea22fea2fb5cf2e3873a71d2cb"
+    },
+    {
+      "workflow": "Direct native tools and static musl outputs",
+      "workflowRunId": 47275610610,
+      "jobId": 144848505829,
+      "jobName": "linux-native-arm64",
+      "conclusion": "success",
+      "checkoutCommand": "2026-12-04T05:57:45.8672957Z [command]/usr/bin/git log -1 --format=%H",
+      "checkoutResult": "2026-12-04T05:57:45.8697038Z f117140d1210c9ea22fea2fb5cf2e3873a71d2cb"
+    },
+    {
+      "workflow": "Cowgol isolated core and bootstrap",
+      "workflowRunId": 47275610677,
+      "jobId": 144848505846,
+      "jobName": "selected-targets",
+      "conclusion": "success",
+      "checkoutCommand": "2026-12-04T06:22:14.7813264Z [command]/usr/bin/git log -1 --format=%H",
+      "checkoutResult": "2026-12-04T06:22:14.7850538Z f117140d1210c9ea22fea2fb5cf2e3873a71d2cb"
+    },
+    {
+      "workflow": "Linux ARM/Thumb-2 LLVM provider",
+      "workflowRunId": 47275610669,
+      "jobId": 144848505974,
+      "jobName": "linux-arm",
+      "conclusion": "success",
+      "checkoutCommand": "2026-12-04T06:04:03.4459822Z [command]/usr/bin/git log -1 --format=%H",
+      "checkoutResult": "2026-12-04T06:04:03.4479319Z f117140d1210c9ea22fea2fb5cf2e3873a71d2cb"
+    },
+    {
+      "workflow": "C/C++ CI",
+      "workflowRunId": 47275610731,
+      "jobId": 144848505995,
+      "jobName": "build-linux",
+      "conclusion": "success",
+      "checkoutCommand": "2026-12-04T06:18:52.2245717Z [command]/usr/bin/git log -1 --format=%H",
+      "checkoutResult": "2026-12-04T06:18:52.2268011Z f117140d1210c9ea22fea2fb5cf2e3873a71d2cb"
+    },
+    {
+      "workflow": "Linux i386 LLVM provider",
+      "workflowRunId": 47275610695,
+      "jobId": 144848506076,
+      "jobName": "linux-i386",
+      "conclusion": "success",
+      "checkoutCommand": "2026-12-04T06:26:06.2743757Z [command]/usr/bin/git log -1 --format=%H",
+      "checkoutResult": "2026-12-04T06:26:06.2778320Z f117140d1210c9ea22fea2fb5cf2e3873a71d2cb"
+    },
+    {
+      "workflow": "Native desktop Cgen SDKs",
+      "workflowRunId": 47275610682,
+      "jobId": 144848506277,
+      "jobName": "desktop-cgen-macos-x86_64",
+      "conclusion": "success",
+      "checkoutCommand": "2026-12-04T05:50:04.5238550Z [command]/usr/local/bin/git log -1 --format=%H",
+      "checkoutResult": "2026-12-04T05:50:04.5249390Z f117140d1210c9ea22fea2fb5cf2e3873a71d2cb"
+    },
+    {
+      "workflow": "Original-source compiler reproducibility",
+      "workflowRunId": 47275610655,
+      "jobId": 144848506438,
+      "jobName": "Two original-source builds / ubuntu-24.04",
+      "conclusion": "success",
+      "checkoutCommand": "2026-12-04T06:18:20.8877057Z [command]/usr/bin/git log -1 --format=%H",
+      "checkoutResult": "2026-12-04T06:18:20.8908051Z f117140d1210c9ea22fea2fb5cf2e3873a71d2cb"
+    },
+    {
+      "workflow": "Native desktop Cgen SDKs",
+      "workflowRunId": 47275610682,
+      "jobId": 144848506457,
+      "jobName": "desktop-sdk-linux-aarch64",
+      "conclusion": "success",
+      "checkoutCommand": "2026-12-04T05:41:19.9706363Z [command]/usr/bin/git log -1 --format=%H",
+      "checkoutResult": "2026-12-04T05:41:19.9731712Z f117140d1210c9ea22fea2fb5cf2e3873a71d2cb"
+    },
+    {
+      "workflow": "Native desktop Cgen SDKs",
+      "workflowRunId": 47275610682,
+      "jobId": 144848506513,
+      "jobName": "desktop-cgen-macos-arm64",
+      "conclusion": "success",
+      "checkoutCommand": "2026-12-04T06:50:54.1363940Z [command]/opt/homebrew/bin/git log -1 --format=%H",
+      "checkoutResult": "2026-12-04T06:50:54.1451610Z f117140d1210c9ea22fea2fb5cf2e3873a71d2cb"
+    },
+    {
+      "workflow": "Native desktop Cgen SDKs",
+      "workflowRunId": 47275610682,
+      "jobId": 144848506552,
+      "jobName": "desktop-sdk-linux-x86_64",
+      "conclusion": "success",
+      "checkoutCommand": "2026-12-04T06:26:50.4321760Z [command]/usr/bin/git log -1 --format=%H",
+      "checkoutResult": "2026-12-04T06:26:50.4331533Z f117140d1210c9ea22fea2fb5cf2e3873a71d2cb"
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "workflowRunId": 47275610629,
+      "jobId": 144852322540,
+      "jobName": "Node 22 / ubuntu-24.04",
+      "conclusion": "success",
+      "checkoutCommand": "2026-12-04T06:17:00.4212558Z [command]/usr/bin/git log -1 --format=%H",
+      "checkoutResult": "2026-12-04T06:17:00.4241207Z f117140d1210c9ea22fea2fb5cf2e3873a71d2cb"
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "workflowRunId": 47275610629,
+      "jobId": 144852322565,
+      "jobName": "Node 22 / macos-15-intel",
+      "conclusion": "success",
+      "checkoutCommand": "2026-12-04T06:31:32.0724500Z [command]/usr/local/bin/git log -1 --format=%H",
+      "checkoutResult": "2026-12-04T06:31:32.0888770Z f117140d1210c9ea22fea2fb5cf2e3873a71d2cb"
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "workflowRunId": 47275610629,
+      "jobId": 144852322609,
+      "jobName": "Browser page and worker / webkit",
+      "conclusion": "success",
+      "checkoutCommand": "2026-12-04T06:22:42.7109669Z [command]/usr/bin/git log -1 --format=%H",
+      "checkoutResult": "2026-12-04T06:22:42.7138205Z f117140d1210c9ea22fea2fb5cf2e3873a71d2cb"
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "workflowRunId": 47275610629,
+      "jobId": 144852322615,
+      "jobName": "Browser page and worker / firefox",
+      "conclusion": "success",
+      "checkoutCommand": "2026-12-04T06:42:56.8632141Z [command]/usr/bin/git log -1 --format=%H",
+      "checkoutResult": "2026-12-04T06:42:56.8652815Z f117140d1210c9ea22fea2fb5cf2e3873a71d2cb"
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "workflowRunId": 47275610629,
+      "jobId": 144852322624,
+      "jobName": "Node 22 / windows-latest",
+      "conclusion": "success",
+      "checkoutCommand": "2026-12-04T05:55:58.1627287Z [command]\"C:\\Program Files\\Git\\bin\\git.exe\" log -1 --format=%H",
+      "checkoutResult": "2026-12-04T05:55:58.1896680Z f117140d1210c9ea22fea2fb5cf2e3873a71d2cb"
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "workflowRunId": 47275610629,
+      "jobId": 144852322634,
+      "jobName": "Browser page and worker / chromium",
+      "conclusion": "success",
+      "checkoutCommand": "2026-12-04T06:37:50.1469296Z [command]/usr/bin/git log -1 --format=%H",
+      "checkoutResult": "2026-12-04T06:37:50.1502131Z f117140d1210c9ea22fea2fb5cf2e3873a71d2cb"
+    },
+    {
+      "workflow": "Original-source compiler reproducibility",
+      "workflowRunId": 47275610655,
+      "jobId": 144864890822,
+      "jobName": "Compare original-source Linux and macOS packages",
+      "conclusion": "success",
+      "checkoutCommand": "2026-12-04T06:57:12.7823433Z [command]/usr/bin/git log -1 --format=%H",
+      "checkoutResult": "2026-12-04T06:57:12.7844856Z f117140d1210c9ea22fea2fb5cf2e3873a71d2cb"
+    }
+  ]
+}

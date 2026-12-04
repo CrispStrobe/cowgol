@@ -1,0 +1,120 @@
+{
+  "head": "ed295e700efdbdda202e9a24933da4400e856221",
+  "expectedTree": "f1fbb13411ba262a55e6afaacdefec4c10fafc25",
+  "job": {
+    "id": 144848506457,
+    "run_id": 47275610682,
+    "workflow_name": "Native desktop Cgen SDKs",
+    "head_branch": "work/desktop-sdk-20261203",
+    "run_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47275610682",
+    "run_attempt": 1,
+    "node_id": "CR_kwDOV--dLc8AAAAhuaTOWQ",
+    "head_sha": "ed295e700efdbdda202e9a24933da4400e856221",
+    "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/jobs/144848506457",
+    "html_url": "https://github.com/CrispStrobe/cowgol/actions/runs/47275610682/job/144848506457",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-04T05:40:33Z",
+    "started_at": "2026-12-04T05:41:13Z",
+    "completed_at": "2026-12-04T05:42:38Z",
+    "name": "desktop-sdk-linux-aarch64",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-04T05:41:14Z",
+        "completed_at": "2026-12-04T05:41:15Z"
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-04T05:41:15Z",
+        "completed_at": "2026-12-04T05:41:19Z"
+      },
+      {
+        "name": "Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-04T05:41:19Z",
+        "completed_at": "2026-12-04T05:41:20Z"
+      },
+      {
+        "name": "Run ./.github/actions/build-metadata",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-04T05:41:20Z",
+        "completed_at": "2026-12-04T05:41:24Z"
+      },
+      {
+        "name": "Install the declared native provider and owned build prerequisites",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-04T05:41:24Z",
+        "completed_at": "2026-12-04T05:41:37Z"
+      },
+      {
+        "name": "Check package publication and consumer refusal boundaries",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-04T05:41:37Z",
+        "completed_at": "2026-12-04T05:41:39Z"
+      },
+      {
+        "name": "Build, extract, relocate and execute the SDK without its producer",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-12-04T05:41:39Z",
+        "completed_at": "2026-12-04T05:42:34Z"
+      },
+      {
+        "name": "Preserve the SDK and source-bound consumer evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8,
+        "started_at": "2026-12-04T05:42:34Z",
+        "completed_at": "2026-12-04T05:42:36Z"
+      },
+      {
+        "name": "Post Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 15,
+        "started_at": "2026-12-04T05:42:36Z",
+        "completed_at": "2026-12-04T05:42:36Z"
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 16,
+        "started_at": "2026-12-04T05:42:36Z",
+        "completed_at": "2026-12-04T05:42:36Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 17,
+        "started_at": "2026-12-04T05:42:36Z",
+        "completed_at": "2026-12-04T05:42:36Z"
+      }
+    ],
+    "check_run_url": "https://api.github.com/repos/CrispStrobe/cowgol/check-runs/144848506457",
+    "labels": [
+      "ubuntu-24.04-arm"
+    ],
+    "runner_id": 1000548885,
+    "runner_name": "GitHub Actions 1000548885",
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions"
+  }
+}

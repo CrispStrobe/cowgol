@@ -1,0 +1,734 @@
+{
+  "schemaVersion": 1,
+  "scope": "Independent inspection of original Intel macOS source-cohort artifact from a failed desktop SDK job",
+  "auditedUtc": "2026-12-03 19:00:53 UTC",
+  "source": {
+    "candidateCommit": "f0d6fe41343336e9ff7bbb88af9fbf660b9ff5a6",
+    "candidateTree": "af8b94c346d2ae3291ecf653167587430f0746d0",
+    "executedPreviewCommit": "bd39429589459c7e322b3b094ad345795d1ad1b1",
+    "executedPreviewTree": "af8b94c346d2ae3291ecf653167587430f0746d0",
+    "previewParents": [
+      "009f142671e9c45aab8bb97e9d215f0379c9a0a1",
+      "f0d6fe41343336e9ff7bbb88af9fbf660b9ff5a6"
+    ],
+    "sourceDirty": false
+  },
+  "github": {
+    "repository": "CrispStrobe/cowgol",
+    "pullRequest": 74,
+    "runId": 47174042989,
+    "jobId": 144494920779,
+    "jobName": "desktop-cgen-macos-x86_64",
+    "jobConclusion": "failure",
+    "artifactId": 15762725945
+  },
+  "artifact": {
+    "bytes": 965893,
+    "sha256": "f021d5edefb257adf074024b686a174989965b828ee0d24104c3cd623185bc0b",
+    "members": 648,
+    "uncompressedBytes": 3953828,
+    "githubApiDigestSizeAndSourceMatch": true,
+    "allCrcChecksPassed": true,
+    "allExtractedBytesMatchOriginal": true
+  },
+  "sourceCohortEvidenceAuditPassed": true,
+  "sourceCohortReceiptPassed": true,
+  "overallDesktopJobPassed": false,
+  "sdkConsumerQualificationReached": false,
+  "sourceInventory": {
+    "declaredSourceRecords": 652,
+    "allRecordsMatchExactGitBlobBytes": true,
+    "declaredSelectionComplete": true,
+    "graphSourceRecords": 76,
+    "graphRecordsMatchExactGitBlobBytes": true
+  },
+  "provider": {
+    "profile": "apple-clang",
+    "host": {
+      "system": "Darwin",
+      "architecture": "x86_64",
+      "release": "24.6.0",
+      "runnerArchitecture": "X64",
+      "translated": "",
+      "osVersion": "15.7.9",
+      "osBuild": "24G830"
+    },
+    "compilerVersion": "Apple clang version 17.0.0 (clang-1700.0.13.5)\nTarget: x86_64-apple-darwin24.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin",
+    "compilerTarget": "x86_64-apple-darwin24.6.0",
+    "compiler": [
+      "/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+      "--no-default-config"
+    ],
+    "sdk": {
+      "path": "/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk",
+      "version": "15.5",
+      "settings": [
+        {
+          "name": "SDKSettings.json",
+          "sha256": "58a133735f0a55a624a1703067059f6e78925e51725ec6e1f966072e142c9c42"
+        },
+        {
+          "name": "SDKSettings.plist",
+          "sha256": "30bf3c8ef32f46d43f68eb91a85eded3e1763edc752a6fd71633eecac4909b28"
+        }
+      ]
+    },
+    "recordedToolIdentitiesConsistentWithHostToolchain": true,
+    "providerExecutablesAndSDKNotPresentForIndependentRehash": true
+  },
+  "sourceBuild": {
+    "recordedActionsCompleted": 77,
+    "commandReturncode": 0,
+    "recordedCompilerImages": 8,
+    "compilerImageBytesPresentInArtifact": 0,
+    "fixedPoints": [
+      {
+        "tool": "cowfe",
+        "sourceBootstrapBytes": 759571,
+        "sha256": "cd779f195d6482864feda53502d91e08577201d0057b0253619e6eef9d6a94fc",
+        "reportedThreeWayFixedPoint": true,
+        "generatedCompilerCBytesPresentInArtifact": false
+      },
+      {
+        "tool": "cowbe",
+        "sourceBootstrapBytes": 466835,
+        "sha256": "95dd0589bfc1bc4bfc1c74faf3d77d30ef593e1e99557a07c065577b5433b8d1",
+        "reportedThreeWayFixedPoint": true,
+        "generatedCompilerCBytesPresentInArtifact": false
+      },
+      {
+        "tool": "cowlink",
+        "sourceBootstrapBytes": 168457,
+        "sha256": "da37750e146c460b64550ddeab2ac1bfdf7ae00964f0681ebeb494a829195fcb",
+        "reportedThreeWayFixedPoint": true,
+        "generatedCompilerCBytesPresentInArtifact": false
+      },
+      {
+        "tool": "cowwrap",
+        "sourceBootstrapBytes": 102636,
+        "sha256": "f322f4f869439de2e7ef2f89d45db483fea43be6cb8daa01c8593eb3378adb6d",
+        "reportedThreeWayFixedPoint": true,
+        "generatedCompilerCBytesPresentInArtifact": false
+      }
+    ],
+    "compilerImageRecords": [
+      {
+        "path": "bin/cowfe-for-cgen-with-ncgen",
+        "bytes": 324408,
+        "sha256": "3b8114db5a10ddab1f6811d834ef0443e0c79107b1a333e346449368ae450718",
+        "format": "Mach-O 64",
+        "architecture": "x86_64",
+        "cpuSubtype": 3,
+        "fileType": "MH_EXECUTE",
+        "libraries": [
+          "/usr/lib/libSystem.B.dylib"
+        ],
+        "dynamicLinker": "/usr/lib/dyld",
+        "buildVersion": {
+          "command": "LC_BUILD_VERSION",
+          "minimumOs": 983040,
+          "sdk": 984320
+        }
+      },
+      {
+        "path": "bin/cowfe-for-cgen-with-nncgen",
+        "bytes": 324424,
+        "sha256": "4a8d6f54a58656626bc1c73178ad4dcc131712b8d3071ed3a9f9307d9482f8d1",
+        "format": "Mach-O 64",
+        "architecture": "x86_64",
+        "cpuSubtype": 3,
+        "fileType": "MH_EXECUTE",
+        "libraries": [
+          "/usr/lib/libSystem.B.dylib"
+        ],
+        "dynamicLinker": "/usr/lib/dyld",
+        "buildVersion": {
+          "command": "LC_BUILD_VERSION",
+          "minimumOs": 983040,
+          "sdk": 984320
+        }
+      },
+      {
+        "path": "bin/cowbe-for-cgen-with-ncgen",
+        "bytes": 226352,
+        "sha256": "eabe56b1c480d8d058eebeb24b1206ece271dec62eb3815446d816daa5141384",
+        "format": "Mach-O 64",
+        "architecture": "x86_64",
+        "cpuSubtype": 3,
+        "fileType": "MH_EXECUTE",
+        "libraries": [
+          "/usr/lib/libSystem.B.dylib"
+        ],
+        "dynamicLinker": "/usr/lib/dyld",
+        "buildVersion": {
+          "command": "LC_BUILD_VERSION",
+          "minimumOs": 983040,
+          "sdk": 984320
+        }
+      },
+      {
+        "path": "bin/cowbe-for-cgen-with-nncgen",
+        "bytes": 226360,
+        "sha256": "e7807c2496e959b1a1935cb31b091379be425aa7a4aec95ceef92b8df87574d0",
+        "format": "Mach-O 64",
+        "architecture": "x86_64",
+        "cpuSubtype": 3,
+        "fileType": "MH_EXECUTE",
+        "libraries": [
+          "/usr/lib/libSystem.B.dylib"
+        ],
+        "dynamicLinker": "/usr/lib/dyld",
+        "buildVersion": {
+          "command": "LC_BUILD_VERSION",
+          "minimumOs": 983040,
+          "sdk": 984320
+        }
+      },
+      {
+        "path": "bin/cowlink-for-cgen-with-ncgen",
+        "bytes": 88904,
+        "sha256": "9cd2a980c19fa5f87311bbba23399b1be332da5313b8670c0e58b6489ea37fc8",
+        "format": "Mach-O 64",
+        "architecture": "x86_64",
+        "cpuSubtype": 3,
+        "fileType": "MH_EXECUTE",
+        "libraries": [
+          "/usr/lib/libSystem.B.dylib"
+        ],
+        "dynamicLinker": "/usr/lib/dyld",
+        "buildVersion": {
+          "command": "LC_BUILD_VERSION",
+          "minimumOs": 983040,
+          "sdk": 984320
+        }
+      },
+      {
+        "path": "bin/cowlink-for-cgen-with-nncgen",
+        "bytes": 88912,
+        "sha256": "c81c9404c8192f97fa26a643f3fd7894c30130737f62280621610128fd9c61e5",
+        "format": "Mach-O 64",
+        "architecture": "x86_64",
+        "cpuSubtype": 3,
+        "fileType": "MH_EXECUTE",
+        "libraries": [
+          "/usr/lib/libSystem.B.dylib"
+        ],
+        "dynamicLinker": "/usr/lib/dyld",
+        "buildVersion": {
+          "command": "LC_BUILD_VERSION",
+          "minimumOs": 983040,
+          "sdk": 984320
+        }
+      },
+      {
+        "path": "bin/cowwrap-with-ncgen",
+        "bytes": 59488,
+        "sha256": "4e7dcc83596abbd2af4b154b2dad3d5ffdf28fb934e13400e24609b408052be3",
+        "format": "Mach-O 64",
+        "architecture": "x86_64",
+        "cpuSubtype": 3,
+        "fileType": "MH_EXECUTE",
+        "libraries": [
+          "/usr/lib/libSystem.B.dylib"
+        ],
+        "dynamicLinker": "/usr/lib/dyld",
+        "buildVersion": {
+          "command": "LC_BUILD_VERSION",
+          "minimumOs": 983040,
+          "sdk": 984320
+        }
+      },
+      {
+        "path": "bin/cowwrap-with-nncgen",
+        "bytes": 59504,
+        "sha256": "78d86d1c8af2016ec42810d3186f62e4f0a7ed439a425a48dafd6ddd2645169c",
+        "format": "Mach-O 64",
+        "architecture": "x86_64",
+        "cpuSubtype": 3,
+        "fileType": "MH_EXECUTE",
+        "libraries": [
+          "/usr/lib/libSystem.B.dylib"
+        ],
+        "dynamicLinker": "/usr/lib/dyld",
+        "buildVersion": {
+          "command": "LC_BUILD_VERSION",
+          "minimumOs": 983040,
+          "sdk": 984320
+        }
+      }
+    ]
+  },
+  "actualFixtureEvidence": {
+    "executions": 46,
+    "programImagesIndependentlyParsed": 46,
+    "generatedCHashesChecked": 46,
+    "commandRecords": 231,
+    "rawCommandLogFiles": 462,
+    "allLogHashesMatchReceipt": true,
+    "allRecordedCommandsExitedZero": true,
+    "allFixtureStdoutExactAndStderrEmpty": true,
+    "allImagesThinNativeX8664MachOExecutables": true,
+    "allEntriesWithinExecutableFileSegments": true,
+    "libraries": [
+      "/usr/lib/libSystem.B.dylib"
+    ],
+    "dynamicLinker": "/usr/lib/dyld",
+    "referencePolicy": {
+      "stdout": "exact",
+      "referenceNewlines": "CRLF to LF",
+      "exitStatus": 0,
+      "stderr": "empty"
+    },
+    "expectedOnlyCRLFCanonicalized": [
+      "nested-calls"
+    ],
+    "fixtures": [
+      {
+        "name": "addsub-16bit",
+        "imageSha256": "22ce50235239b709b22cac649917a0e0bb5130c32ac1aebbe48d71de24dcaebe",
+        "imageBytes": 18800,
+        "entryFileOffset": 1456,
+        "stdoutSha256": "68e8e9712d2624cc4e754611cb8fde2fff107d11f445a706b74547a67cc57417",
+        "referenceSha256": "68e8e9712d2624cc4e754611cb8fde2fff107d11f445a706b74547a67cc57417",
+        "generatedCSha256": "b5002b952a2bef4c4bc5f6743a9740d2c09ffd77cea2528f00c8dc280df6e91e"
+      },
+      {
+        "name": "addsub-32bit",
+        "imageSha256": "0a0673f179b980b7d6df0356cc9152912be48f0597bf7c4e3686a8c9c4cd20a8",
+        "imageBytes": 23128,
+        "entryFileOffset": 1456,
+        "stdoutSha256": "dc2b644999ce78b24ad26400adeb3dbacfe6cb1fb658698a402943850fe0bf6e",
+        "referenceSha256": "dc2b644999ce78b24ad26400adeb3dbacfe6cb1fb658698a402943850fe0bf6e",
+        "generatedCSha256": "bcefc279d349a5fcefb5fd9e5ac26c3d5edfffe13e9b4ec3a0eefb2ab905dfc0"
+      },
+      {
+        "name": "addsub-8bit",
+        "imageSha256": "407db6b57c3b285b927d70e8a5e2f81f57a5449ef1b31acc59172cd54d020b3b",
+        "imageBytes": 18392,
+        "entryFileOffset": 1456,
+        "stdoutSha256": "87c2a0cdd01e27c3644bf666891508a990df7ce826b7601d671e253309f75217",
+        "referenceSha256": "87c2a0cdd01e27c3644bf666891508a990df7ce826b7601d671e253309f75217",
+        "generatedCSha256": "a586be7a84e8c8fea26146fa7e4b9f3fc3ce2f256a19b76716eb2fa7121c4808"
+      },
+      {
+        "name": "atoi",
+        "imageSha256": "a767de5c9dd0ba4b3a2b47ebcf885e16f872690f4d3f4857eb5de5588107727e",
+        "imageBytes": 14160,
+        "entryFileOffset": 1456,
+        "stdoutSha256": "46f116ab9d80ae516e8b904c6cdd0517c4d02038eac32d279217c2d7b2c9d033",
+        "referenceSha256": "46f116ab9d80ae516e8b904c6cdd0517c4d02038eac32d279217c2d7b2c9d033",
+        "generatedCSha256": "1e30c8fe5790fb6f3c2e52b4f821a03384f9d64860bef8ce61a2d8f6abf21d23"
+      },
+      {
+        "name": "arrayinitialisers",
+        "imageSha256": "be0c94313d1dc267acb89f3d779d5cc28ffca92d3191fe771c8f7038fa7d7ca7",
+        "imageBytes": 18000,
+        "entryFileOffset": 1456,
+        "stdoutSha256": "69f654e75b1b0c18a91a958a97b74ef5bb6c109d0213f8551113e911f6c508ea",
+        "referenceSha256": "69f654e75b1b0c18a91a958a97b74ef5bb6c109d0213f8551113e911f6c508ea",
+        "generatedCSha256": "a9bc62d66d09f8f5e8a3d332e66f2e6fd88d21a48d326ebc8fb687af39b86d34"
+      },
+      {
+        "name": "case",
+        "imageSha256": "e166a646ff8515fd68572fa218c6fd225cd75a0ac8156150ff814362f8313613",
+        "imageBytes": 23712,
+        "entryFileOffset": 1456,
+        "stdoutSha256": "d6675c7edcbb2a786f45b6d9989b385ddbd28c8baaedf78c32f7613c57e71583",
+        "referenceSha256": "d6675c7edcbb2a786f45b6d9989b385ddbd28c8baaedf78c32f7613c57e71583",
+        "generatedCSha256": "99058e2dfb0381fa11d78271d1f0793564d06894086849fefb8d5e8da1a3fa75"
+      },
+      {
+        "name": "case-boundaries",
+        "imageSha256": "3c0ed876ecdc4a73da85330d64252d3a199e644f5b40556c06c9f521e70b84f3",
+        "imageBytes": 13480,
+        "entryFileOffset": 1456,
+        "stdoutSha256": "368f3f31fd1953216bce793eeb19c0520fef83e05639bcbc9a02cc5d81cfd49e",
+        "referenceSha256": "368f3f31fd1953216bce793eeb19c0520fef83e05639bcbc9a02cc5d81cfd49e",
+        "generatedCSha256": "09232dfeb28890b6aeea4f933ed931d8f07cd2fbe78e4caff7bfcb12ae2e0226"
+      },
+      {
+        "name": "casts",
+        "imageSha256": "ba503889318956221063124ee3babb332a4fa3e3f51404b1245200aef34148c6",
+        "imageBytes": 32128,
+        "entryFileOffset": 1456,
+        "stdoutSha256": "af1c778fdd0f618f11740439e3887d40eeae78c299fb9ad83bc4e55ef1bb1bcc",
+        "referenceSha256": "af1c778fdd0f618f11740439e3887d40eeae78c299fb9ad83bc4e55ef1bb1bcc",
+        "generatedCSha256": "0dd96ff94c8b25ee4bc89b1941e1fe9851ee111d84105467ac19434699a68848"
+      },
+      {
+        "name": "conditionals",
+        "imageSha256": "ca31d0cc88ffb59fbd41f25ff578860140e89f33b0e464b381807ec271a0f011",
+        "imageBytes": 32680,
+        "entryFileOffset": 1456,
+        "stdoutSha256": "21e4986eb5145b1298c216a468f85bb8ef6ef5b53997d045db6292495b0768a2",
+        "referenceSha256": "21e4986eb5145b1298c216a468f85bb8ef6ef5b53997d045db6292495b0768a2",
+        "generatedCSha256": "2e8dac150c784685ef5dda7830c49f7c4856d54ad399625ed413174782d4e2bb"
+      },
+      {
+        "name": "divrem-16bit-s",
+        "imageSha256": "7db2bebbac72701731d5c63a190594f6de12c521595dedb25e5ca116af90e89c",
+        "imageBytes": 18432,
+        "entryFileOffset": 1456,
+        "stdoutSha256": "a89dc34178f0594a9275d67a4d0cb09a0724264f77b209ad5cd594e3e6581a3f",
+        "referenceSha256": "a89dc34178f0594a9275d67a4d0cb09a0724264f77b209ad5cd594e3e6581a3f",
+        "generatedCSha256": "22ee2d1b99031db80cfe0670d8e918fe24f41e3c7855cdefa38547fd056145f0"
+      },
+      {
+        "name": "divrem-16bit-u",
+        "imageSha256": "a485556b88207cf03b8ad0e9b0029bfe4de3068ca4ccaa9445324542b87749a9",
+        "imageBytes": 18472,
+        "entryFileOffset": 1456,
+        "stdoutSha256": "bba23de95d89e352add750b94ac77dca03a282e352e4a5f5d938699ba37b653e",
+        "referenceSha256": "bba23de95d89e352add750b94ac77dca03a282e352e4a5f5d938699ba37b653e",
+        "generatedCSha256": "dcc3da0a15533a6838e0aed4487d375cff4cc2caa9cbcfc57c79d77094dd3400"
+      },
+      {
+        "name": "divrem-32bit-s",
+        "imageSha256": "76f4ea8c3730c2abe7c3e0309385f1e41a0c175306230f3fae790e04b1f2082c",
+        "imageBytes": 18248,
+        "entryFileOffset": 1456,
+        "stdoutSha256": "2840e388d43c591a802d1bdd2b2befca9623baa1f7f63a73d8f9de5d6cbbeb1b",
+        "referenceSha256": "2840e388d43c591a802d1bdd2b2befca9623baa1f7f63a73d8f9de5d6cbbeb1b",
+        "generatedCSha256": "9f3afe9a56c7dc8f8a6c7eab0d3b3b2a1ef936c16e4630bef8751c4f980345c8"
+      },
+      {
+        "name": "divrem-32bit-u",
+        "imageSha256": "3e9305c12a1223968d7e588f43d086e56566c7f355eff1bcd06e4ea495df302b",
+        "imageBytes": 17888,
+        "entryFileOffset": 1456,
+        "stdoutSha256": "f7ad572775182af4b1d609a1656b3e86716f4e711ebc674a537291baf19f4637",
+        "referenceSha256": "f7ad572775182af4b1d609a1656b3e86716f4e711ebc674a537291baf19f4637",
+        "generatedCSha256": "a8e82a73bafc7b3a8b4de994b74e14904aa95f0bf94befd98d4b48f9b2c0344d"
+      },
+      {
+        "name": "divrem-8bit-s",
+        "imageSha256": "c2fa9acb620d08d53a4c93cef06e802f531c1b889dd6adadddd86e5fe559d473",
+        "imageBytes": 18280,
+        "entryFileOffset": 1456,
+        "stdoutSha256": "935f7c1e40c764788ccfaa713ca276b5ee72e1330e315a8cbcbcbf7fae9d500f",
+        "referenceSha256": "935f7c1e40c764788ccfaa713ca276b5ee72e1330e315a8cbcbcbf7fae9d500f",
+        "generatedCSha256": "47c123993912ad64791dcd52dcb1a384335450454f2989830bc94a3a0bfc0e4e"
+      },
+      {
+        "name": "divrem-8bit-u",
+        "imageSha256": "41c29623a9f7b52fbc91cba4c965d28b29a2ae91ba3bf4fe316e6f7fd809c467",
+        "imageBytes": 18392,
+        "entryFileOffset": 1456,
+        "stdoutSha256": "ab412970c6fcda74276fb6898f3a392285271cca5677d93744a347c2798f639b",
+        "referenceSha256": "ab412970c6fcda74276fb6898f3a392285271cca5677d93744a347c2798f639b",
+        "generatedCSha256": "b95106e3f1e381ad401b58a9d58e13908a9419f3d6108901aef9a3110116ad38"
+      },
+      {
+        "name": "fileio",
+        "imageSha256": "83e281c57abfb5de7dd21bfbc653280c5263c4d3cc4dd689b3562308f5a768d6",
+        "imageBytes": 28176,
+        "entryFileOffset": 1456,
+        "stdoutSha256": "c1c58c707e8d6bf023830bc006d29f69b88fcc1e34f9b254bfe0ed567c77130c",
+        "referenceSha256": "c1c58c707e8d6bf023830bc006d29f69b88fcc1e34f9b254bfe0ed567c77130c",
+        "generatedCSha256": "be73c1bbca66ccfef834941afc21abadf46bc1e594704e494fc0ba931e4ac9f2"
+      },
+      {
+        "name": "folding",
+        "imageSha256": "ba370bbf4684d260bf64dcd91a085b89286ca1044c8cb7986348dfc1ee5255e8",
+        "imageBytes": 18736,
+        "entryFileOffset": 1456,
+        "stdoutSha256": "27692607ea755a8dd2975c95a64e4d6412ad33f55728d8c7dfbe55f75a536e47",
+        "referenceSha256": "27692607ea755a8dd2975c95a64e4d6412ad33f55728d8c7dfbe55f75a536e47",
+        "generatedCSha256": "e55706ea36fb91f52840b75db764288f8fd17d1f90680bd44d3e60ba300b3d61"
+      },
+      {
+        "name": "forwards",
+        "imageSha256": "5f1ed51b3f8d9ca90fb4c6f569a3e7c57326fd9fa9c348ff0b1f064e93f1f2e1",
+        "imageBytes": 13528,
+        "entryFileOffset": 1456,
+        "stdoutSha256": "3ad6c948f1f878658c131d3346f32e64f0adc2d43e65774cffa6bd50f2bdbe07",
+        "referenceSha256": "3ad6c948f1f878658c131d3346f32e64f0adc2d43e65774cffa6bd50f2bdbe07",
+        "generatedCSha256": "4dbc24eeacb4bcd40839684bb378c7003269a58094e304867dde25587c500750"
+      },
+      {
+        "name": "inputparams",
+        "imageSha256": "130df3cf49e95f47cc739bf40e4e5177d6fee96b3a665c2736094dcb15e2e806",
+        "imageBytes": 18176,
+        "entryFileOffset": 1456,
+        "stdoutSha256": "0d72668f7be0c8c65d83c68a3057e2822ae02cd67ac6e062ccb98e3e93b3c2da",
+        "referenceSha256": "0d72668f7be0c8c65d83c68a3057e2822ae02cd67ac6e062ccb98e3e93b3c2da",
+        "generatedCSha256": "fab249555fecc8c290615245ebf052a1fa76129887f52765c030d8c2ade5f302"
+      },
+      {
+        "name": "interfaces",
+        "imageSha256": "52697bb05586fdcd57e2709f9ea0f1350311ae86d35593e71df80bd9de89fb9f",
+        "imageBytes": 13648,
+        "entryFileOffset": 1456,
+        "stdoutSha256": "c1444bfa63160b3feb5a118b3d67ce60444e9e4fb4a19714039ebfa0895e0ce0",
+        "referenceSha256": "c1444bfa63160b3feb5a118b3d67ce60444e9e4fb4a19714039ebfa0895e0ce0",
+        "generatedCSha256": "579b75f498b87597cbf1cdcb3943bc9bc484dfb8869dfb26093cf67f89bbeea9"
+      },
+      {
+        "name": "itoa",
+        "imageSha256": "3eed5186bb76f3b2e638c3bc842e4c6fb7ea822153c37607bf384de44b3d656e",
+        "imageBytes": 18824,
+        "entryFileOffset": 1456,
+        "stdoutSha256": "ff61b8ef35f6550675097c5713f4c97cd513ab186f6fe622f694662463d3db76",
+        "referenceSha256": "ff61b8ef35f6550675097c5713f4c97cd513ab186f6fe622f694662463d3db76",
+        "generatedCSha256": "9af1f4e7e4da26b8cdb2c82b9bee1cf56125269c2e799d13cd569fa2de089c24"
+      },
+      {
+        "name": "logic-16bit",
+        "imageSha256": "b695efa5d8532d357fa7c78435fa5e8ecfe4a0e15da8261c2410c47a8e6c3d2a",
+        "imageBytes": 13528,
+        "entryFileOffset": 1456,
+        "stdoutSha256": "00f139532266bff90b62472c1d55ef499a64cae0f53cb4ddfa867c770f3f3149",
+        "referenceSha256": "00f139532266bff90b62472c1d55ef499a64cae0f53cb4ddfa867c770f3f3149",
+        "generatedCSha256": "2febbf0addb44a501def631e3c7b3fb86fba9eeb6192313a75ff604e24b9964e"
+      },
+      {
+        "name": "logic-32bit",
+        "imageSha256": "8fdc36679231b0f873c574b36c9b8000ef9f6ccbcb8eea1844ad8ec6e751e37b",
+        "imageBytes": 13424,
+        "entryFileOffset": 1456,
+        "stdoutSha256": "efa21a93695cee98e1a450d4cd9b6f159a6f639dead373db1eef872b6b22a407",
+        "referenceSha256": "efa21a93695cee98e1a450d4cd9b6f159a6f639dead373db1eef872b6b22a407",
+        "generatedCSha256": "57d731985dda63a4d785e4418bfc0a0d94338b142102c084ae7b572911145e07"
+      },
+      {
+        "name": "logic-8bit",
+        "imageSha256": "5fb93fc8efa65640097053199367fa2b51aaa83ac1931cf5809288620f30a62e",
+        "imageBytes": 13496,
+        "entryFileOffset": 1456,
+        "stdoutSha256": "67435e7f1f8eca3295b836393ecc0841022eac80c9248affe8154dad569b60dc",
+        "referenceSha256": "67435e7f1f8eca3295b836393ecc0841022eac80c9248affe8154dad569b60dc",
+        "generatedCSha256": "9b613e66fd33708139f769dc5f84cf9a63866b74b59a3c646a17846ca6cb7545"
+      },
+      {
+        "name": "loops",
+        "imageSha256": "7ad3a6255e49ae09cde45c14378e9f477644e79e83f70453f037878098899092",
+        "imageBytes": 13616,
+        "entryFileOffset": 1456,
+        "stdoutSha256": "2f4ea0b64108e64f06c0316a10fe14452c44fde89695d64a92aa5e3fabc72b89",
+        "referenceSha256": "2f4ea0b64108e64f06c0316a10fe14452c44fde89695d64a92aa5e3fabc72b89",
+        "generatedCSha256": "1a45d8897a86540e9a87589518575251c8924f075e48faac06c64abe4db4134f"
+      },
+      {
+        "name": "lvalues",
+        "imageSha256": "d634e40124969e2b43d89acad9a41791731b777f4bcebea4b21d3127eff03251",
+        "imageBytes": 13752,
+        "entryFileOffset": 1456,
+        "stdoutSha256": "e4f3f31cacf467000d9351b35be585d874660f2cd5aac8eef8c502054da92927",
+        "referenceSha256": "e4f3f31cacf467000d9351b35be585d874660f2cd5aac8eef8c502054da92927",
+        "generatedCSha256": "d99f3b0be23df29748a98b82ec9dcc2ce6886adbfc56a01e0f76e5543e31dcab"
+      },
+      {
+        "name": "malloc",
+        "imageSha256": "2c70b36db5ab72bb536c9eb77be08ca52dcdf17486763a12bbed81a68714d0fb",
+        "imageBytes": 13592,
+        "entryFileOffset": 1456,
+        "stdoutSha256": "2506a4ecbb4e57110f561c133183f7a7b27f1c9223b189b81a324d627e15bac8",
+        "referenceSha256": "2506a4ecbb4e57110f561c133183f7a7b27f1c9223b189b81a324d627e15bac8",
+        "generatedCSha256": "2b7b062637ff9b5b1fc32dc3927f23f5709115e4fd67379c6da7174c517465ce"
+      },
+      {
+        "name": "mul-16bit-s",
+        "imageSha256": "f4f4615b063c6b88886112468628c73fcc2e58107449978176b41a1f21662860",
+        "imageBytes": 13424,
+        "entryFileOffset": 1456,
+        "stdoutSha256": "6e1725e8e2ef4b4da9f6d115c60c28e56dce06629664cdd06389b355df7c7e72",
+        "referenceSha256": "6e1725e8e2ef4b4da9f6d115c60c28e56dce06629664cdd06389b355df7c7e72",
+        "generatedCSha256": "1ec83f370599e24e46d8efdb64b33ab937b8052c8e51806bc2acc59a8f2e6521"
+      },
+      {
+        "name": "mul-16bit-u",
+        "imageSha256": "48a662d907464c79aad30e009588a7fa4a4c95f1ed4a4a9aebabf2d5d119b6ab",
+        "imageBytes": 13424,
+        "entryFileOffset": 1456,
+        "stdoutSha256": "706be915417fe1da95f0da3b894a97dc24ffaa605795861f916dfbc373c6b301",
+        "referenceSha256": "706be915417fe1da95f0da3b894a97dc24ffaa605795861f916dfbc373c6b301",
+        "generatedCSha256": "a2dc944cb9f45bfb466720b81076a28f3691cbdf31dffc2a88054cf91e391143"
+      },
+      {
+        "name": "mul-32bit-s",
+        "imageSha256": "f4f4615b063c6b88886112468628c73fcc2e58107449978176b41a1f21662860",
+        "imageBytes": 13424,
+        "entryFileOffset": 1456,
+        "stdoutSha256": "6e1725e8e2ef4b4da9f6d115c60c28e56dce06629664cdd06389b355df7c7e72",
+        "referenceSha256": "6e1725e8e2ef4b4da9f6d115c60c28e56dce06629664cdd06389b355df7c7e72",
+        "generatedCSha256": "4c1d569df04a04a7181f4ec70baca08ac9ee606c678de41f61764b34834c14b6"
+      },
+      {
+        "name": "mul-32bit-u",
+        "imageSha256": "be6319148318512a2624cc54cd8a3c903bd3caa570d0eca8288bcb1afd69ba1f",
+        "imageBytes": 13352,
+        "entryFileOffset": 1456,
+        "stdoutSha256": "f31102e495b4366fe1cbc653e2a78ba901acc43ae4c4fb5514d26cb9be5ccefb",
+        "referenceSha256": "f31102e495b4366fe1cbc653e2a78ba901acc43ae4c4fb5514d26cb9be5ccefb",
+        "generatedCSha256": "d7c1ea023ef206a1c141b6eeb2d35d26a2e735d14526912eb6b7f48aceab49d3"
+      },
+      {
+        "name": "mul-8bit-s",
+        "imageSha256": "ab54a0fffc9bf38924d67cf4988e22c629b11fb891b29cc7d9e7e5c790949083",
+        "imageBytes": 13464,
+        "entryFileOffset": 1456,
+        "stdoutSha256": "1bad88252de219dd6530818bae787b66c6ea26a5755fbcd449f99367c1316dd2",
+        "referenceSha256": "1bad88252de219dd6530818bae787b66c6ea26a5755fbcd449f99367c1316dd2",
+        "generatedCSha256": "8d1ef76242dafe71a69109a96d4f892c30f60935964de77233262e518ee88c2b"
+      },
+      {
+        "name": "mul-8bit-u",
+        "imageSha256": "60c2c0f6f820d729f704b007db4f8818ef50dfd3062152d1a48821f97a93f1ec",
+        "imageBytes": 13424,
+        "entryFileOffset": 1456,
+        "stdoutSha256": "b0ea0bb42d9d98ed9542ea4b8e584ff7e5aa012d4dd03116eaf414fdbc622670",
+        "referenceSha256": "b0ea0bb42d9d98ed9542ea4b8e584ff7e5aa012d4dd03116eaf414fdbc622670",
+        "generatedCSha256": "d6893b1b3f841e764834699fa79d38ee5103e277d5815b724a5f70d99f58cae9"
+      },
+      {
+        "name": "nested-calls",
+        "imageSha256": "c54f24ebe17f06b25cbf0e824283e6d3d4ac7e855d88d6eb02369e98436532f6",
+        "imageBytes": 13256,
+        "entryFileOffset": 1456,
+        "stdoutSha256": "4eb4eaa532c2e5c4db4d14f1ecce122fd2aa263f4d5989b411c05abe786123bb",
+        "referenceSha256": "6155769d765533b5f224b960da235f8537f4b13ef4c78ceca0f83fc896c38c57",
+        "generatedCSha256": "f5f9293a94e5cc1a79db36b9fe1ce9b4bda133ba62a094f4bcfe876356eefc48"
+      },
+      {
+        "name": "null",
+        "imageSha256": "c241b4b28a2c6cfdd3136d77a413a1e908fb0809fc784259aef390fb7459534a",
+        "imageBytes": 13280,
+        "entryFileOffset": 1456,
+        "stdoutSha256": "d0a2d91f98b1b1e43bbb2b55af7a2e3e5db30f9a7e3abc92b2ed6a9afce2be77",
+        "referenceSha256": "d0a2d91f98b1b1e43bbb2b55af7a2e3e5db30f9a7e3abc92b2ed6a9afce2be77",
+        "generatedCSha256": "fbd16676d277285c7233dbf054db2a1571d41b95a8a26a3b35784d4d0f9773ea"
+      },
+      {
+        "name": "outputparams",
+        "imageSha256": "29a3f33fe62c97646f2e4e8bfea379bea2458e044ffa4091f57bba74ba39c21a",
+        "imageBytes": 18136,
+        "entryFileOffset": 1456,
+        "stdoutSha256": "261803fad85d42105769778e44cd8c04f5532b115411abd4a5a847ddffb5216a",
+        "referenceSha256": "261803fad85d42105769778e44cd8c04f5532b115411abd4a5a847ddffb5216a",
+        "generatedCSha256": "953257231ec2f77913595d7c7c3b0fa4599ea8442233c5eb75e633c5f5f898d2"
+      },
+      {
+        "name": "pointers",
+        "imageSha256": "662bd3184205d9327920fef3dcec6812bf29a084416d411722bc4050ddcf2dda",
+        "imageBytes": 17888,
+        "entryFileOffset": 1456,
+        "stdoutSha256": "62d540beadfb30f29f3a88ebfb809f87ef5d6cf9ae36b33b055e34dd342f381c",
+        "referenceSha256": "62d540beadfb30f29f3a88ebfb809f87ef5d6cf9ae36b33b055e34dd342f381c",
+        "generatedCSha256": "1b58a3ed287990a8ecd200659e82745a0082395e6fae6f884eb5bd958e38032a"
+      },
+      {
+        "name": "rangetypes",
+        "imageSha256": "518f33b26e4518451f1acacfe2d2996e74cd6b36d0a5e769887a57085bc7d387",
+        "imageBytes": 13280,
+        "entryFileOffset": 1456,
+        "stdoutSha256": "e9e0033659bc275894b77b32adf6801f6a6579744247b68de3f0ddd2b68bafa4",
+        "referenceSha256": "e9e0033659bc275894b77b32adf6801f6a6579744247b68de3f0ddd2b68bafa4",
+        "generatedCSha256": "afe9347413d795f9d9ddeaaf103d87e85a089744d36b8482799f51bdae282221"
+      },
+      {
+        "name": "recordinitialisers",
+        "imageSha256": "dfebe7bed97027f26607283f80f8d7b8048e42fc793e7a58fa2d25f375d31d38",
+        "imageBytes": 18392,
+        "entryFileOffset": 1456,
+        "stdoutSha256": "e61d567afc4d9f3ca1aedd4e6364c0385503f72ec89634557e06cc83a922ea70",
+        "referenceSha256": "e61d567afc4d9f3ca1aedd4e6364c0385503f72ec89634557e06cc83a922ea70",
+        "generatedCSha256": "1d5440dbc5cfa55c4df3268da767f4f516c1be42bfb6a8420b77334d9e25f23e"
+      },
+      {
+        "name": "records",
+        "imageSha256": "807b7acaa53867bc4f5ba08657a68c1ab5f8bd8abf4775b76de1aace000c7e88",
+        "imageBytes": 22864,
+        "entryFileOffset": 1456,
+        "stdoutSha256": "fae89286f443a7c7aa126e495500be78b0c437d19080b827c066640edc2cd374",
+        "referenceSha256": "fae89286f443a7c7aa126e495500be78b0c437d19080b827c066640edc2cd374",
+        "generatedCSha256": "a7381eda045ad7c36ff32059523ab699cc35cffd9d72553e2c815fb65525e28f"
+      },
+      {
+        "name": "regalloc",
+        "imageSha256": "745a64dbf44a689712de22512aca8014046da56319ba5134dd10baa097df9387",
+        "imageBytes": 13208,
+        "entryFileOffset": 1456,
+        "stdoutSha256": "fd350415c268d09970d47bac200271e53cb614ce824fc5780838850fbfe959f4",
+        "referenceSha256": "fd350415c268d09970d47bac200271e53cb614ce824fc5780838850fbfe959f4",
+        "generatedCSha256": "8107e356ad02a23d73b30745a9a97ef27df14e614c410833728c0f66ccf592d9"
+      },
+      {
+        "name": "regcache",
+        "imageSha256": "ea2359a51b4ee24e65fe9a36d7a842bbdc12acfb5ba9b87d45ed1cbf6788cd91",
+        "imageBytes": 29184,
+        "entryFileOffset": 1456,
+        "stdoutSha256": "2097922da1c610880e1cea2efe24a599aa1ffef00ef35e42f97cea3b17c00139",
+        "referenceSha256": "2097922da1c610880e1cea2efe24a599aa1ffef00ef35e42f97cea3b17c00139",
+        "generatedCSha256": "eed5e8dea31206150ee177b4f677b9e3ede23059fd917bb2982b367f9bd96168"
+      },
+      {
+        "name": "shifts-16bit",
+        "imageSha256": "f40df5e045ef2171f4c3a45b6fed72661a1969322ddbfc5b966bbb18e6f56d9e",
+        "imageBytes": 18080,
+        "entryFileOffset": 1456,
+        "stdoutSha256": "90a41f8dd69b8f75f72160c2e9654e25a82ba5bfb71bcfae1a3a8afb86d71a05",
+        "referenceSha256": "90a41f8dd69b8f75f72160c2e9654e25a82ba5bfb71bcfae1a3a8afb86d71a05",
+        "generatedCSha256": "c76d0eaa48a0ae6bb355903f3fea794bd3b655953480d56e1fc2832c90f05e4f"
+      },
+      {
+        "name": "shifts-32bit",
+        "imageSha256": "2d19c48525260c2bdb56bc741d4be68801e88fecf28bb361f0e99e0b3c3bb4fa",
+        "imageBytes": 22808,
+        "entryFileOffset": 1456,
+        "stdoutSha256": "83f60955a6b2fa029b7845477296b4a81c5b5c0f7051dae59b5e187633b49358",
+        "referenceSha256": "83f60955a6b2fa029b7845477296b4a81c5b5c0f7051dae59b5e187633b49358",
+        "generatedCSha256": "52aebd566315b8604e4224453cddae2480cc6d90d74a99a4a60a19a57ae2ad7a"
+      },
+      {
+        "name": "shifts-8bit",
+        "imageSha256": "8ab3dda3f4dae0bcd5e4978c09c814715d48c85e0a719ac3bd9b855da23eea96",
+        "imageBytes": 18208,
+        "entryFileOffset": 1456,
+        "stdoutSha256": "92b3bc013c64eb0c3f703c8184fa8b59879258db404e355e5ab7a6e18fdea456",
+        "referenceSha256": "92b3bc013c64eb0c3f703c8184fa8b59879258db404e355e5ab7a6e18fdea456",
+        "generatedCSha256": "e1368caf606d6ea83f6defde4a1b0a8ee9298efdfe0e69fbd0ea500a7bf32f04"
+      },
+      {
+        "name": "unions",
+        "imageSha256": "63671d652c1049a2b24235dc67b595be517dc4a2b23254b44258506adcf6989a",
+        "imageBytes": 13344,
+        "entryFileOffset": 1456,
+        "stdoutSha256": "eba466e8343845c04be06cc17420087158eac69d5af87071cb73645709c3c65a",
+        "referenceSha256": "eba466e8343845c04be06cc17420087158eac69d5af87071cb73645709c3c65a",
+        "generatedCSha256": "2d1f03ffdd065b0fd85749ef61bd74e01d31893282e987345dffc8094cc3edae"
+      }
+    ]
+  },
+  "subsequentFailure": {
+    "test": "tests/test_cgen_file_runtime.py",
+    "stage": "setUpClass while compiling checked-in frontend bootstrap",
+    "diagnostic": "fatal error: 'stdlib.h' file not found",
+    "runtimeTestMethodsExecuted": 0,
+    "workflowStepExitCode": 5,
+    "sdkStepConclusion": "skipped",
+    "sourceCohortCompletionPrecededFailure": true,
+    "sdkRootDiagnosis": "Workflow step exposes selected Xcode clang without SDKROOT; source harness supplies SDKROOT only to its own subprocess environment.",
+    "diagnosisKind": "Inference from exact workflow/source code and full job log; this artifact does not include a successful corrected run."
+  },
+  "evidence": {
+    "receipt": {
+      "bytes": 291491,
+      "sha256": "f22afd445d313b21fc3f0d06417255694af766a366fa165d0f3e67e218a90ca7"
+    },
+    "hostToolchain": {
+      "bytes": 15535,
+      "sha256": "967ab734efc1ffac0fb6473fb5a03ec6fcf3c295fc5c5e2753a89a33f564dbbf"
+    },
+    "fullJobLog": {
+      "bytes": 39528,
+      "sha256": "d719301fe659b40bce40556781c6201f7c7efb4bc8cc12b8d7b132c4f1108558"
+    }
+  },
+  "limitations": [
+    "Overall job failed; no native desktop SDK archive or extraction/relocation cohort was produced by this job.",
+    "The eight compiler images and generated compiler fixed-point C files were not uploaded; their records are source-bound and build-log-corroborated, not independently rehashed from this artifact.",
+    "The 46 fixture images and their outputs were independently inspected on the downloaded artifact; no macOS executable was run on this Linux auditor.",
+    "Apple compiler/archiver/SDK identity records were checked for consistency, but their external installed bytes are absent and were not independently rehashed.",
+    "This is Intel macOS evidence only; it does not establish Apple Silicon, other platform cohorts, a completed 22-job gate, release publication or complete dependency closure."
+  ]
+}

@@ -1,0 +1,1166 @@
+{
+  "schemaVersion": 1,
+  "observedUtc": "2026-12-03T21:24:06.283850+00:00",
+  "scope": "Read-only reconciliation proof: exact prior local controls, original PR73 fallback attribution, integrated main source and the new SDK candidate. No hosted execution pass is asserted.",
+  "repository": "CrispStrobe/cowgol",
+  "pullRequest": 74,
+  "previousPublishedEvidence": "6d446d9402279d966b1993221328ff0e635e40cf",
+  "candidate": {
+    "commit": "71aa269a619744eb1392bc564a9854133b87d4e6",
+    "tree": "2f98ed322efcd55cf3c81fd030b0984b093b574b",
+    "parents": [
+      "31dfa754158f1587c1e5eb7301819526b5474ed0",
+      "409f5d9c2e1fbad4b3beace4f071c2b5613f13e0"
+    ],
+    "worktreeStatusPorcelain": "",
+    "checkpointDescriptor": "checkpoint11.json"
+  },
+  "historicalPriorCandidate": {
+    "commit": "31dfa754158f1587c1e5eb7301819526b5474ed0",
+    "tree": "eaa38437cf19a718b5abedcf16724e6672aa1d9c",
+    "preview": "39ef83cd72d7523260487a90e9fa3c4d6b339131",
+    "previewBase": "009f142671e9c45aab8bb97e9d215f0379c9a0a1"
+  },
+  "attribution": {
+    "originalPullRequest": 73,
+    "originalFallbackCommit": "c5a57c604952c70fe9cde09c45e5b6f6151612cc",
+    "currentSourceRetainsIntegratedMainParent": "409f5d9c2e1fbad4b3beace4f071c2b5613f13e0",
+    "localDescriptorPreparationCommit": "0e1270b16337553c133b0bd25f979136f8dbc5ee",
+    "preparationCommitIsNotThePublishedCandidate": true
+  },
+  "sourceDiffFrom31df": [
+    {
+      "path": ".github/workflows/ack-em.yml",
+      "prior31df": {
+        "gitBlob": "34f2b16296c4a71d44f9e6c4ee41042920b1698e",
+        "bytes": 5041,
+        "sha256": "79e374f4442e4d3e3442d416bc46ad2e7cd6b2cbfdaa079f97d4b83951d6f4a3",
+        "mode": "100644"
+      },
+      "integratedMain409f": {
+        "gitBlob": "795f3c712d251cf8367e6017b10510831f8c7c49",
+        "bytes": 6374,
+        "sha256": "3f8e7e711c67dd25b7d0316a3cdc56b96fd8afeb96088df0a2002a878500ec64",
+        "mode": "100644"
+      },
+      "current71aa": {
+        "gitBlob": "795f3c712d251cf8367e6017b10510831f8c7c49",
+        "bytes": 6374,
+        "sha256": "3f8e7e711c67dd25b7d0316a3cdc56b96fd8afeb96088df0a2002a878500ec64",
+        "mode": "100644"
+      },
+      "currentExactlyEqualsIntegratedMain": true
+    },
+    {
+      "path": "doc/ack-em22-backend.md",
+      "prior31df": {
+        "gitBlob": "6e975175d0c45fe60af228a19751f7796fe8840f",
+        "bytes": 8456,
+        "sha256": "6a761d9bbcf3c0179007a248326bb8563bb31a7fbcaa2784f51425ee5e3c4242",
+        "mode": "100644"
+      },
+      "integratedMain409f": {
+        "gitBlob": "ddab40d33b0f5723e53a33ac8c42e76894bc975f",
+        "bytes": 9558,
+        "sha256": "e8b0fc9d3edd5189c59945c2d4aa0f8a63158e832be3edb036c9993fc4b18b30",
+        "mode": "100644"
+      },
+      "current71aa": {
+        "gitBlob": "ddab40d33b0f5723e53a33ac8c42e76894bc975f",
+        "bytes": 9558,
+        "sha256": "e8b0fc9d3edd5189c59945c2d4aa0f8a63158e832be3edb036c9993fc4b18b30",
+        "mode": "100644"
+      },
+      "currentExactlyEqualsIntegratedMain": true
+    },
+    {
+      "path": "scripts/build-em.py",
+      "prior31df": {
+        "gitBlob": "ff671e910a1d67a37825925ec431148412aa0ad2",
+        "bytes": 18019,
+        "sha256": "61cdbb4dd039c61d6ff1a933a0a116152b32c424999869f13a56589813eb2b19",
+        "mode": "100644"
+      },
+      "integratedMain409f": {
+        "gitBlob": "075f06a7bdccabc168630bf48c108100b3f282bd",
+        "bytes": 18089,
+        "sha256": "13d52cb1d83628f1df1be7e737a11ba39cf58d77b04a415a1bcc889617d0d396",
+        "mode": "100644"
+      },
+      "current71aa": {
+        "gitBlob": "075f06a7bdccabc168630bf48c108100b3f282bd",
+        "bytes": 18089,
+        "sha256": "13d52cb1d83628f1df1be7e737a11ba39cf58d77b04a415a1bcc889617d0d396",
+        "mode": "100644"
+      },
+      "currentExactlyEqualsIntegratedMain": true
+    },
+    {
+      "path": "scripts/em_image.py",
+      "prior31df": {
+        "gitBlob": "bc259520288ac84d0cfaeb427147fabedb88f2dd",
+        "bytes": 12293,
+        "sha256": "644c4e2c81d05744de5ca1c9d55cd149517ad498f198ee5c03c4561acbed6a21",
+        "mode": "100644"
+      },
+      "integratedMain409f": {
+        "gitBlob": "5e6ad93e93fb22aa0853ed8da540d668751fd24d",
+        "bytes": 12790,
+        "sha256": "154054ba2ff80a236d2483ba35b5b80a4f73e37fb98e0952c4fa82d164e00fd2",
+        "mode": "100644"
+      },
+      "current71aa": {
+        "gitBlob": "5e6ad93e93fb22aa0853ed8da540d668751fd24d",
+        "bytes": 12790,
+        "sha256": "154054ba2ff80a236d2483ba35b5b80a4f73e37fb98e0952c4fa82d164e00fd2",
+        "mode": "100644"
+      },
+      "currentExactlyEqualsIntegratedMain": true
+    },
+    {
+      "path": "tests/em/check.py",
+      "prior31df": {
+        "gitBlob": "10760272a77342436931cb326ed10f91d5caacef",
+        "bytes": 15714,
+        "sha256": "2183e37d17b6253c753eba84cc430b4ced1cdcc86ee59a3559ca3a415f6c240d",
+        "mode": "100644"
+      },
+      "integratedMain409f": {
+        "gitBlob": "6e059c61f2a8afa600aa389921aa9eb3cf269469",
+        "bytes": 17388,
+        "sha256": "3d38b3ffff3d0a8d765d1592932cecaba6a78c4381c82d00fa4638e57e5ffbc9",
+        "mode": "100644"
+      },
+      "current71aa": {
+        "gitBlob": "6e059c61f2a8afa600aa389921aa9eb3cf269469",
+        "bytes": 17388,
+        "sha256": "3d38b3ffff3d0a8d765d1592932cecaba6a78c4381c82d00fa4638e57e5ffbc9",
+        "mode": "100644"
+      },
+      "currentExactlyEqualsIntegratedMain": true
+    },
+    {
+      "path": "tests/em/test_image.py",
+      "prior31df": {
+        "gitBlob": "e0f4211a37e8644ff4d74c2747ab6a79b0648601",
+        "bytes": 13483,
+        "sha256": "b536e71c0b861959d7a73ae4ecc1930e392fd1f4187839d4641774911fae690e",
+        "mode": "100644"
+      },
+      "integratedMain409f": {
+        "gitBlob": "741d370650e27adb11993eb52d7e15a6e16ebe2e",
+        "bytes": 13980,
+        "sha256": "b530043a30febed84bb33d65438ec8429e44f8282cef9d8d0e524071c498eee8",
+        "mode": "100644"
+      },
+      "current71aa": {
+        "gitBlob": "741d370650e27adb11993eb52d7e15a6e16ebe2e",
+        "bytes": 13980,
+        "sha256": "b530043a30febed84bb33d65438ec8429e44f8282cef9d8d0e524071c498eee8",
+        "mode": "100644"
+      },
+      "currentExactlyEqualsIntegratedMain": true
+    }
+  ],
+  "exactRetainedFallbackFiles": [
+    {
+      "path": ".github/workflows/ccpp.yml",
+      "originalPR73": {
+        "gitBlob": "672b430108356e0195c8c52f6198213e489cd3f3",
+        "bytes": 4035,
+        "sha256": "e395adcc4769c364c4e671869e833e32834973be7814fcf942e5bca5e02b4758",
+        "mode": "100644"
+      },
+      "prior31df": {
+        "gitBlob": "672b430108356e0195c8c52f6198213e489cd3f3",
+        "bytes": 4035,
+        "sha256": "e395adcc4769c364c4e671869e833e32834973be7814fcf942e5bca5e02b4758",
+        "mode": "100644"
+      },
+      "integratedMain409f": {
+        "gitBlob": "672b430108356e0195c8c52f6198213e489cd3f3",
+        "bytes": 4035,
+        "sha256": "e395adcc4769c364c4e671869e833e32834973be7814fcf942e5bca5e02b4758",
+        "mode": "100644"
+      },
+      "current71aa": {
+        "gitBlob": "672b430108356e0195c8c52f6198213e489cd3f3",
+        "bytes": 4035,
+        "sha256": "e395adcc4769c364c4e671869e833e32834973be7814fcf942e5bca5e02b4758",
+        "mode": "100644"
+      },
+      "allFourSourceIdentitiesEqual": true
+    },
+    {
+      "path": "scripts/install-atari-mint-binutils.sh",
+      "originalPR73": {
+        "gitBlob": "8ffbc8b93c1b52e1349263eebcaeece896329b0d",
+        "bytes": 1212,
+        "sha256": "856ac82c0cd4e9cac06e00eef6fb68fd1aacace454d38cb7c299bbf822b3074c",
+        "mode": "100755"
+      },
+      "prior31df": {
+        "gitBlob": "8ffbc8b93c1b52e1349263eebcaeece896329b0d",
+        "bytes": 1212,
+        "sha256": "856ac82c0cd4e9cac06e00eef6fb68fd1aacace454d38cb7c299bbf822b3074c",
+        "mode": "100755"
+      },
+      "integratedMain409f": {
+        "gitBlob": "8ffbc8b93c1b52e1349263eebcaeece896329b0d",
+        "bytes": 1212,
+        "sha256": "856ac82c0cd4e9cac06e00eef6fb68fd1aacace454d38cb7c299bbf822b3074c",
+        "mode": "100755"
+      },
+      "current71aa": {
+        "gitBlob": "8ffbc8b93c1b52e1349263eebcaeece896329b0d",
+        "bytes": 1212,
+        "sha256": "856ac82c0cd4e9cac06e00eef6fb68fd1aacace454d38cb7c299bbf822b3074c",
+        "mode": "100755"
+      },
+      "allFourSourceIdentitiesEqual": true
+    }
+  ],
+  "unchangedSdkAndQualificationFiles": [
+    {
+      "path": "scripts/desktop-sdk-driver.py",
+      "priorB6": {
+        "gitBlob": "d0f78ae460ad3eef2b7322eac3583e997ad928e2",
+        "bytes": 33163,
+        "sha256": "2fb8dc6960f088fecd2a5935cba85b38dcad3fb7414534b622950beaa83fe221",
+        "mode": "100644"
+      },
+      "prior31df": {
+        "gitBlob": "d0f78ae460ad3eef2b7322eac3583e997ad928e2",
+        "bytes": 33163,
+        "sha256": "2fb8dc6960f088fecd2a5935cba85b38dcad3fb7414534b622950beaa83fe221",
+        "mode": "100644"
+      },
+      "current71aa": {
+        "gitBlob": "d0f78ae460ad3eef2b7322eac3583e997ad928e2",
+        "bytes": 33163,
+        "sha256": "2fb8dc6960f088fecd2a5935cba85b38dcad3fb7414534b622950beaa83fe221",
+        "mode": "100644"
+      },
+      "allThreeSourceIdentitiesEqual": true
+    },
+    {
+      "path": "scripts/package-desktop-sdk.py",
+      "priorB6": {
+        "gitBlob": "7d98f829a955c03d636077f16cd6fa683c8a5088",
+        "bytes": 16398,
+        "sha256": "86da2690eb6d58f7c0a0d8176380295dcd2bc0dd104ffe5feb7a0a4b55e713cd",
+        "mode": "100644"
+      },
+      "prior31df": {
+        "gitBlob": "7d98f829a955c03d636077f16cd6fa683c8a5088",
+        "bytes": 16398,
+        "sha256": "86da2690eb6d58f7c0a0d8176380295dcd2bc0dd104ffe5feb7a0a4b55e713cd",
+        "mode": "100644"
+      },
+      "current71aa": {
+        "gitBlob": "7d98f829a955c03d636077f16cd6fa683c8a5088",
+        "bytes": 16398,
+        "sha256": "86da2690eb6d58f7c0a0d8176380295dcd2bc0dd104ffe5feb7a0a4b55e713cd",
+        "mode": "100644"
+      },
+      "allThreeSourceIdentitiesEqual": true
+    },
+    {
+      "path": "scripts/apple_cgen_host.py",
+      "priorB6": {
+        "gitBlob": "1dc64d61eed78f156683fbb30e2f50eadf800041",
+        "bytes": 7481,
+        "sha256": "33a5eb94269425bbd1aa9e218eeea41289a3b65784afb8777543e5e469e75f70",
+        "mode": "100644"
+      },
+      "prior31df": {
+        "gitBlob": "1dc64d61eed78f156683fbb30e2f50eadf800041",
+        "bytes": 7481,
+        "sha256": "33a5eb94269425bbd1aa9e218eeea41289a3b65784afb8777543e5e469e75f70",
+        "mode": "100644"
+      },
+      "current71aa": {
+        "gitBlob": "1dc64d61eed78f156683fbb30e2f50eadf800041",
+        "bytes": 7481,
+        "sha256": "33a5eb94269425bbd1aa9e218eeea41289a3b65784afb8777543e5e469e75f70",
+        "mode": "100644"
+      },
+      "allThreeSourceIdentitiesEqual": true
+    },
+    {
+      "path": "tests/qualify_desktop_sdk.py",
+      "priorB6": {
+        "gitBlob": "295769fce32b9a45203c1c9cf09c949803a5a47f",
+        "bytes": 21101,
+        "sha256": "e0704563e7e48553d3e8b745b5deac42d9cb6e799f58877b08971216162f3772",
+        "mode": "100644"
+      },
+      "prior31df": {
+        "gitBlob": "295769fce32b9a45203c1c9cf09c949803a5a47f",
+        "bytes": 21101,
+        "sha256": "e0704563e7e48553d3e8b745b5deac42d9cb6e799f58877b08971216162f3772",
+        "mode": "100644"
+      },
+      "current71aa": {
+        "gitBlob": "295769fce32b9a45203c1c9cf09c949803a5a47f",
+        "bytes": 21101,
+        "sha256": "e0704563e7e48553d3e8b745b5deac42d9cb6e799f58877b08971216162f3772",
+        "mode": "100644"
+      },
+      "allThreeSourceIdentitiesEqual": true
+    },
+    {
+      "path": "tests/qualify_apple_cgen.py",
+      "priorB6": {
+        "gitBlob": "c25371bddc3869d3f0951edc97b3e5a3da3cb417",
+        "bytes": 9577,
+        "sha256": "0c0a10927b845fa5faf1caf2cb3e1614fd4108e747abe4e676db959ce2dfcabd",
+        "mode": "100644"
+      },
+      "prior31df": {
+        "gitBlob": "c25371bddc3869d3f0951edc97b3e5a3da3cb417",
+        "bytes": 9577,
+        "sha256": "0c0a10927b845fa5faf1caf2cb3e1614fd4108e747abe4e676db959ce2dfcabd",
+        "mode": "100644"
+      },
+      "current71aa": {
+        "gitBlob": "c25371bddc3869d3f0951edc97b3e5a3da3cb417",
+        "bytes": 9577,
+        "sha256": "0c0a10927b845fa5faf1caf2cb3e1614fd4108e747abe4e676db959ce2dfcabd",
+        "mode": "100644"
+      },
+      "allThreeSourceIdentitiesEqual": true
+    },
+    {
+      "path": "tests/test_desktop_sdk_package.py",
+      "priorB6": {
+        "gitBlob": "a82c6d748822d10c56770a56a65ad976f1d2ca16",
+        "bytes": 15513,
+        "sha256": "f1bc90e677f304f8fcdd3a46057e947c970f763621b18bcb0035148c95b41616",
+        "mode": "100644"
+      },
+      "prior31df": {
+        "gitBlob": "a82c6d748822d10c56770a56a65ad976f1d2ca16",
+        "bytes": 15513,
+        "sha256": "f1bc90e677f304f8fcdd3a46057e947c970f763621b18bcb0035148c95b41616",
+        "mode": "100644"
+      },
+      "current71aa": {
+        "gitBlob": "a82c6d748822d10c56770a56a65ad976f1d2ca16",
+        "bytes": 15513,
+        "sha256": "f1bc90e677f304f8fcdd3a46057e947c970f763621b18bcb0035148c95b41616",
+        "mode": "100644"
+      },
+      "allThreeSourceIdentitiesEqual": true
+    },
+    {
+      "path": "tests/test_desktop_sdk_driver.py",
+      "priorB6": {
+        "gitBlob": "aeb5a8abb2de2052d8a15ac06df24bb26077a2b9",
+        "bytes": 29472,
+        "sha256": "b2beb59218d2ea60e4463543aff4723944423bcaef923e2baf932fc647ecfd02",
+        "mode": "100644"
+      },
+      "prior31df": {
+        "gitBlob": "aeb5a8abb2de2052d8a15ac06df24bb26077a2b9",
+        "bytes": 29472,
+        "sha256": "b2beb59218d2ea60e4463543aff4723944423bcaef923e2baf932fc647ecfd02",
+        "mode": "100644"
+      },
+      "current71aa": {
+        "gitBlob": "aeb5a8abb2de2052d8a15ac06df24bb26077a2b9",
+        "bytes": 29472,
+        "sha256": "b2beb59218d2ea60e4463543aff4723944423bcaef923e2baf932fc647ecfd02",
+        "mode": "100644"
+      },
+      "allThreeSourceIdentitiesEqual": true
+    },
+    {
+      "path": "tests/test_apple_cgen_host.py",
+      "priorB6": {
+        "gitBlob": "e20cb2ae34f4a8572c5307825054caef8217b2f7",
+        "bytes": 3665,
+        "sha256": "ef00f78725398ab3c316a7298c8125632760b84a9f4fbf98d1e0556bea0e90f5",
+        "mode": "100644"
+      },
+      "prior31df": {
+        "gitBlob": "e20cb2ae34f4a8572c5307825054caef8217b2f7",
+        "bytes": 3665,
+        "sha256": "ef00f78725398ab3c316a7298c8125632760b84a9f4fbf98d1e0556bea0e90f5",
+        "mode": "100644"
+      },
+      "current71aa": {
+        "gitBlob": "e20cb2ae34f4a8572c5307825054caef8217b2f7",
+        "bytes": 3665,
+        "sha256": "ef00f78725398ab3c316a7298c8125632760b84a9f4fbf98d1e0556bea0e90f5",
+        "mode": "100644"
+      },
+      "allThreeSourceIdentitiesEqual": true
+    },
+    {
+      "path": ".github/workflows/desktop-cgen.yml",
+      "priorB6": {
+        "gitBlob": "2af68bd311c4cf43687e6332da79d944780f3e34",
+        "bytes": 5790,
+        "sha256": "c339d5e7e8fc2a63ad4f09568f960f3ea3064f3ff92fc7624554e9972e96a58a",
+        "mode": "100644"
+      },
+      "prior31df": {
+        "gitBlob": "2af68bd311c4cf43687e6332da79d944780f3e34",
+        "bytes": 5790,
+        "sha256": "c339d5e7e8fc2a63ad4f09568f960f3ea3064f3ff92fc7624554e9972e96a58a",
+        "mode": "100644"
+      },
+      "current71aa": {
+        "gitBlob": "2af68bd311c4cf43687e6332da79d944780f3e34",
+        "bytes": 5790,
+        "sha256": "c339d5e7e8fc2a63ad4f09568f960f3ea3064f3ff92fc7624554e9972e96a58a",
+        "mode": "100644"
+      },
+      "allThreeSourceIdentitiesEqual": true
+    }
+  ],
+  "focusedControls": {
+    "sourceCommit": "31dfa754158f1587c1e5eb7301819526b5474ed0",
+    "sourceTree": "eaa38437cf19a718b5abedcf16724e6672aa1d9c",
+    "methods": 43,
+    "suiteMethods": [
+      12,
+      26,
+      5
+    ],
+    "allSixLogSizesAndHashesVerified": true,
+    "cleanBeforeAndAfterVerified": true,
+    "scope": "Historical exact-31df local refusal/parser methods only; not a 71aa execution and not native Apple execution."
+  },
+  "officialPackageDownloadRecheck": {
+    "bytes": 1387778,
+    "sha256": "1a61ddf9ff5d41b1b5b3d60822a4797915827614b57ea68fa9c34d48f8155ceb",
+    "arMagicMatches": true,
+    "retainedPackageBytes": false,
+    "scope": "Read-only rehash of the official package download against the pinned digest. This does not claim installation or execution."
+  },
+  "copiedOriginalEvidence": [
+    {
+      "path": "focused-controls-31dfa754/apple-host.stderr.log",
+      "bytes": 733,
+      "sha256": "cfc4542abfc31b2cd667cbb34f12c0e0b2f93e392a65670c165d17afdfd79e78"
+    },
+    {
+      "path": "focused-controls-31dfa754/apple-host.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "focused-controls-31dfa754/driver.stderr.log",
+      "bytes": 4336,
+      "sha256": "db0b699b6cd1a6bf28e6ec94b2b3450fd9d41da2412c9840c2928a78f91274d3"
+    },
+    {
+      "path": "focused-controls-31dfa754/driver.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "focused-controls-31dfa754/producer.stderr.log",
+      "bytes": 2039,
+      "sha256": "93978d358a3a078fb99709dac869b861f28f3e9aeb6f436c6da1a9f0577b8e0f"
+    },
+    {
+      "path": "focused-controls-31dfa754/producer.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "focused-controls-31dfa754/receipt.json",
+      "bytes": 4630,
+      "sha256": "29d9bc43fbd3cbe32e4bc4f33566f7201b6c314a1bceddf6551a4dc931de77f2"
+    },
+    {
+      "path": "focused-controls-31dfa754/source-after.json",
+      "bytes": 206,
+      "sha256": "94d78d0645ae8cd6360ba807f92b533ea622c3ce8460816dd66c6ab2e6165807"
+    },
+    {
+      "path": "focused-controls-31dfa754/source-before.json",
+      "bytes": 206,
+      "sha256": "94d78d0645ae8cd6360ba807f92b533ea622c3ce8460816dd66c6ab2e6165807"
+    },
+    {
+      "path": "upstream/official-package-verification.json",
+      "bytes": 874,
+      "sha256": "a46ce70d0c75cdbe92f2ede40c6572b90d4458fc81ac7a8c68c9bb4437834405"
+    },
+    {
+      "path": "upstream/publication-api-observations.json",
+      "bytes": 2006,
+      "sha256": "ecf352c3668acbdb2c4432f794852026b65ef5ff031216452024f27ddeb69540"
+    },
+    {
+      "path": "upstream/initial-binary-file-url-error.json",
+      "bytes": 211,
+      "sha256": "c8bd86320705820ecb92175d65cfd357c5e13289ae0faf2c137e37c90c17b4f4"
+    },
+    {
+      "path": "initial-source-proof-31dfa754.json",
+      "bytes": 18611,
+      "sha256": "29078ba42527fe79bce083f9612197c7e7c10d97014394a9acbe9dca2d9071b9"
+    },
+    {
+      "path": "base-movement-20261203211726.json",
+      "bytes": 52891,
+      "sha256": "17959320426ae93d39b9db8f13976c4f27f390725d0f892a54bf9e84e7c6b95d"
+    },
+    {
+      "path": "checkpoint11.json",
+      "bytes": 1844,
+      "sha256": "242c6009db1dbf8bb4cc7c7e9b1b28d344f8439038720a7dcbf8d52f50344ef5"
+    },
+    {
+      "path": "focused-controls-71aa269a/apple-host.stderr.log",
+      "bytes": 733,
+      "sha256": "22e9698becab87c46511af40260764699d7ede7f019317318a40dbb5d4a21fdf"
+    },
+    {
+      "path": "focused-controls-71aa269a/apple-host.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "focused-controls-71aa269a/driver.stderr.log",
+      "bytes": 4336,
+      "sha256": "8d8fe78a6f50a8737682bb10ecac9e3ef14f0811d7dadcb9414b0338d67b0d25"
+    },
+    {
+      "path": "focused-controls-71aa269a/driver.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "focused-controls-71aa269a/producer.stderr.log",
+      "bytes": 2039,
+      "sha256": "94807a139d4b4d23b81e5ef74c60dc34168ca6b6e9fc3dfe6b036703185996b7"
+    },
+    {
+      "path": "focused-controls-71aa269a/producer.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "focused-controls-71aa269a/receipt.json",
+      "bytes": 4957,
+      "sha256": "5f0d3e69117145133d26558919cb23ccac03a016bd2e3a924c93e37f9931b25c"
+    },
+    {
+      "path": "focused-controls-71aa269a/source-after.json",
+      "bytes": 206,
+      "sha256": "960c04922c88c7a17898e97131cfbdc679b88e5e588311f3aabac5199ccc0b37"
+    },
+    {
+      "path": "focused-controls-71aa269a/source-before.json",
+      "bytes": 206,
+      "sha256": "960c04922c88c7a17898e97131cfbdc679b88e5e588311f3aabac5199ccc0b37"
+    },
+    {
+      "path": "initial-source-proof-71aa269a.json",
+      "bytes": 14301,
+      "sha256": "ec2c3dad651ca5a4c2498bae786c8073c73f7fea28be3381b5beab624a799664"
+    },
+    {
+      "path": "evidence-reconcile-publication.json",
+      "bytes": 2949,
+      "sha256": "84b1a4c8cae570c35982958c98df547bd08945f9f8dc7eabb9952ac4df83cd61"
+    }
+  ],
+  "limits": [
+    "The earlier b6 candidate has four successful SDK cohorts but its full gate terminated at21/22; those results remain bound to b6/a97.",
+    "The31df local43 receipt remains bound to31df/eaa; unchanged SDK file hashes do not relabel it as a71aa execution.",
+    "The old39ef preview has old009f base and is retained only as historical source proof.",
+    "The new71aa combined source requires its own applicable hosted gate and artifact audits.",
+    "The standalone audit template was not run and is not qualification evidence."
+  ],
+  "currentPreview": {
+    "commit": "5534738ee28d4a86f6fc94ae1e361c88c1d6dbfe",
+    "tree": "2f98ed322efcd55cf3c81fd030b0984b093b574b",
+    "parents": [
+      "409f5d9c2e1fbad4b3beace4f071c2b5613f13e0",
+      "71aa269a619744eb1392bc564a9854133b87d4e6"
+    ],
+    "initialApiObservedUtc": "2026-12-03 21:24:08 UTC",
+    "initialApiProof": "initial-source-proof-71aa269a.json",
+    "preservedRef": "refs/heads/evidence/desktop-sdk-preview-71aa269a",
+    "preservedRefObservation": "preserved-preview-ref.json",
+    "qualificationPassImplied": false
+  },
+  "currentFocusedControls": {
+    "sourceCommit": "71aa269a619744eb1392bc564a9854133b87d4e6",
+    "sourceTree": "2f98ed322efcd55cf3c81fd030b0984b093b574b",
+    "methods": 43,
+    "suiteMethods": [
+      12,
+      26,
+      5
+    ],
+    "receipt": "focused-controls-71aa269a/receipt.json",
+    "receiptSha256": "5f0d3e69117145133d26558919cb23ccac03a016bd2e3a924c93e37f9931b25c",
+    "allSixLogSizesAndHashesVerified": true,
+    "cleanBeforeAndAfterVerified": true,
+    "scope": "Separate exact-71aa local refusal/parser methods. No local full SDK build or native Apple execution is claimed."
+  },
+  "nativeGraphInteraction": {
+    "referenceCandidate": "b6f0951188ecd6ca52b7c9b35bdfedc9299471f3",
+    "referenceSdkPath": "../hosted-linux-x86_64-b6f09511/cowgol-sdk-linux-x86_64-b6f09511.zip",
+    "referenceSdkSha256": "c20b587fb97a50072e60e00d5d963729abc5a100f417932cfe4e22d9b0484e05",
+    "recordedGraphInputs": 76,
+    "allRecordedGraphSourceBytesUnchanged": true,
+    "recordedGraphSourceIdentities": [
+      {
+        "path": "bootstrap/build.py",
+        "gitBlob": "4a6ddf6eac1665235d6f06afb7bfd1d29f9dbc37",
+        "sha256": "5372978c54f2bdb938cabf8b0eefeaaf0488bccea357990e567244a8f226c197",
+        "mode": "100644"
+      },
+      {
+        "path": "build/_manifest.py",
+        "gitBlob": "b00ca321130b525cdf30b8a14ed871034658fea8",
+        "sha256": "9078f4c98c9237b093eea2e63d3e6ba234b18e4633b8e23d5f23fc5b3b9a4bf3",
+        "mode": "100644"
+      },
+      {
+        "path": "build/_objectify.py",
+        "gitBlob": "171489541db2e816be6ceb33a65f4e870146a116",
+        "sha256": "5f8f302ee9d94db6c786f5c90ac7e0027e5f408db2d5164afe95896e78109c07",
+        "mode": "100644"
+      },
+      {
+        "path": "build/_sandbox.py",
+        "gitBlob": "f7667a68705bea71841d8cb1b1b4ab05a6a8869f",
+        "sha256": "0fef59e7abe9330e89b3c9ce3c4a9b7937df0a741158d3abe6315c088856e3fa",
+        "mode": "100644"
+      },
+      {
+        "path": "build/ab.ninja",
+        "gitBlob": "98599f85ffda74114c6727829e8e39ca7443d7b0",
+        "sha256": "d229abfe2af042c11736e8fef7054c5432eec0ff230319edc1d0c59b1fc6a03f",
+        "mode": "100644"
+      },
+      {
+        "path": "build/ab.py",
+        "gitBlob": "06711e3c65a039ae545277fc7971225fc6b461e1",
+        "sha256": "60d2371aed36be8a9ae2181161ad9c42be70631f6509ff395a1d1ceffdb366ce",
+        "mode": "100644"
+      },
+      {
+        "path": "build/c.py",
+        "gitBlob": "6adab9c0b3549f9c62218c5410e967fc79608a45",
+        "sha256": "666db038c5a9d9ff47125615aed5f21d95ee359a2ae08b59f33fe79c7d3a2370",
+        "mode": "100644"
+      },
+      {
+        "path": "build/gpp.py",
+        "gitBlob": "80d2946393ba734797b1589fdf1785998d89025f",
+        "sha256": "ca51ac15c46bd0443a7193cdc7e7a84ecbc131427a3b08ea239a81d2cba442b1",
+        "mode": "100644"
+      },
+      {
+        "path": "build/nasm.py",
+        "gitBlob": "ff5c99bf73f9cee6641e2752b0c82bca64b535f5",
+        "sha256": "3d6054cf803d48996175bd35825c8a5acf1b37569db11e2982503021d7c1bb1e",
+        "mode": "100644"
+      },
+      {
+        "path": "build/pkg.py",
+        "gitBlob": "e1adec5375ad98e66ed519c6b0764215d76a5966",
+        "sha256": "0e7d13f29999f98e20e9a4ffdcd45b06cf8f01d8f805da879909dc369b861323",
+        "mode": "100644"
+      },
+      {
+        "path": "build/tass64.py",
+        "gitBlob": "f774aedb197c0f5e1c99396857db2b821c804a7b",
+        "sha256": "38554ab2df444ba979ac3bd0b58e420f228d60e99d2838d779f7efea9970c38d",
+        "mode": "100644"
+      },
+      {
+        "path": "build/toolchain.py",
+        "gitBlob": "e728ef87d93ab33b35f0d4bf7b7534f58e1e297f",
+        "sha256": "15a49ca865bcdb1dcb7707c544c46ba0b510d8bc73126dd479744167573a4a00",
+        "mode": "100644"
+      },
+      {
+        "path": "build/utils.py",
+        "gitBlob": "7c5542529d892e9626cfd1a87be2a1d3549cdd76",
+        "sha256": "511681a9fc546d5f5bb0f3ce615427e0ed8bd4cf8020fc6c6e5c22549b42b0f8",
+        "mode": "100644"
+      },
+      {
+        "path": "build/yacc.py",
+        "gitBlob": "afcf7bf76f46e189be8da92c77468128659a0685",
+        "sha256": "c41f6dd88b844dd0f13c944d122dd5fc593027509bf131103d08ad15f90e344c",
+        "mode": "100644"
+      },
+      {
+        "path": "build/zip.py",
+        "gitBlob": "2b631c6947d8ea2792a55ea05a76996454a89478",
+        "sha256": "b7976f9f80d1f2c37ca22ef73c5a3c03269ffbba9ad3262417c12b78ff098b8a",
+        "mode": "100644"
+      },
+      {
+        "path": "build.py",
+        "gitBlob": "4707ca7b03af1f65f7fe84b4c088f6063b127027",
+        "sha256": "4a6f055b303ad6a7b4cbdc1106cc3be90c1d65903a3e1213f961244a1309734e",
+        "mode": "100644"
+      },
+      {
+        "path": "config.py",
+        "gitBlob": "571127029b90da5f36f7b2115b865e3d63c55763",
+        "sha256": "a906d984267374bf2957b11ddca18e137a4f5b6ecb3cdaa8a385e05dc93037e8",
+        "mode": "100644"
+      },
+      {
+        "path": "dist/amigacpm/build.py",
+        "gitBlob": "ea216cb64d3a3789d14d9efffaefe1cd6e05f07f",
+        "sha256": "90c7f90c7f31eb10c7e562107f1add53edf36805aa8323589655fa0749de195e",
+        "mode": "100644"
+      },
+      {
+        "path": "dist/ataritos/build.py",
+        "gitBlob": "bd6304216149530f5c9febe00a12042814b12dbf",
+        "sha256": "49ad09e9dafb4cc18c5a9343b3015c70b9b2d9f36e0d8600c0d57caf5d335eaa",
+        "mode": "100644"
+      },
+      {
+        "path": "dist/bbct/build.py",
+        "gitBlob": "777e8a1c69edca9fa9b49114b5107fe370d28e4f",
+        "sha256": "537f9911945d350b09a4b412b8557bdf57fc1a082b8c3eb7ce80d67dbeb620c9",
+        "mode": "100644"
+      },
+      {
+        "path": "dist/cpm/build.py",
+        "gitBlob": "25a01ed5a541a77c75a71ed8c3bac152b5ec33ff",
+        "sha256": "947e233106b1612cce9e9246adb2317aed5407f66b2981bed653523572212fdf",
+        "mode": "100644"
+      },
+      {
+        "path": "dist/cpmz/build.py",
+        "gitBlob": "1d5eb03920cf1c3c070f1f5e644dd5a17dbfd890",
+        "sha256": "012614e29f03c29c17fd17dc66a96a74ce8b01a271a0ac84e1d9a0ca64275f67",
+        "mode": "100644"
+      },
+      {
+        "path": "dist/msdos/build.py",
+        "gitBlob": "af8cdabe62246f33777e5941147c6662065f362b",
+        "sha256": "4c7d0e69bc1228ec54927af11081080b7317bf55c002c783edc14cda1c81ba44",
+        "mode": "100644"
+      },
+      {
+        "path": "examples/build.py",
+        "gitBlob": "22d18b0f773ace80eef42c2e31755c36b96d9356",
+        "sha256": "3678cb8773cdff75df782f6756ef996f507a3cd18d84ce70a26a6ffa6a7a8645",
+        "mode": "100644"
+      },
+      {
+        "path": "native_targets.py",
+        "gitBlob": "51fd6f80688235b3459899d08aafd12ba2e01d7c",
+        "sha256": "1d90297fdf90aa4daf2b507ee42081bdf19d9cea9b9678d6dcb0a99b899bf70e",
+        "mode": "100644"
+      },
+      {
+        "path": "rt/amigacpm/build.py",
+        "gitBlob": "1bedc025f1dfa9c9f7f39cd2bce44b1e84692a7d",
+        "sha256": "374c428de40662f153bb7187ef2496ea125b14c682fd29b47cc41d8768b73045",
+        "mode": "100644"
+      },
+      {
+        "path": "rt/ataritos/build.py",
+        "gitBlob": "1bedc025f1dfa9c9f7f39cd2bce44b1e84692a7d",
+        "sha256": "374c428de40662f153bb7187ef2496ea125b14c682fd29b47cc41d8768b73045",
+        "mode": "100644"
+      },
+      {
+        "path": "rt/bbct/build.py",
+        "gitBlob": "b7594b3b918fc6ed2a86d793285b363fb0fbdb66",
+        "sha256": "e23fd6f863e171525431792ae29154c77bafffed35eafaf7d004ed42a54b6800",
+        "mode": "100644"
+      },
+      {
+        "path": "rt/bk10/build.py",
+        "gitBlob": "b7594b3b918fc6ed2a86d793285b363fb0fbdb66",
+        "sha256": "e23fd6f863e171525431792ae29154c77bafffed35eafaf7d004ed42a54b6800",
+        "mode": "100644"
+      },
+      {
+        "path": "rt/bk10dx/build.py",
+        "gitBlob": "b7594b3b918fc6ed2a86d793285b363fb0fbdb66",
+        "sha256": "e23fd6f863e171525431792ae29154c77bafffed35eafaf7d004ed42a54b6800",
+        "mode": "100644"
+      },
+      {
+        "path": "rt/cgen/build.py",
+        "gitBlob": "b7594b3b918fc6ed2a86d793285b363fb0fbdb66",
+        "sha256": "e23fd6f863e171525431792ae29154c77bafffed35eafaf7d004ed42a54b6800",
+        "mode": "100644"
+      },
+      {
+        "path": "rt/cpm/build.py",
+        "gitBlob": "b7594b3b918fc6ed2a86d793285b363fb0fbdb66",
+        "sha256": "e23fd6f863e171525431792ae29154c77bafffed35eafaf7d004ed42a54b6800",
+        "mode": "100644"
+      },
+      {
+        "path": "rt/cpmz/build.py",
+        "gitBlob": "b7594b3b918fc6ed2a86d793285b363fb0fbdb66",
+        "sha256": "e23fd6f863e171525431792ae29154c77bafffed35eafaf7d004ed42a54b6800",
+        "mode": "100644"
+      },
+      {
+        "path": "rt/eater6502/build.py",
+        "gitBlob": "827f19ff0e2caf369c6002a690e2db8366077164",
+        "sha256": "0d0e8a4b25784d1becb5604e195f99151e82c8a5573c5be4de295647eff494ab",
+        "mode": "100644"
+      },
+      {
+        "path": "rt/em/build.py",
+        "gitBlob": "b7594b3b918fc6ed2a86d793285b363fb0fbdb66",
+        "sha256": "e23fd6f863e171525431792ae29154c77bafffed35eafaf7d004ed42a54b6800",
+        "mode": "100644"
+      },
+      {
+        "path": "rt/em22/build.py",
+        "gitBlob": "b7594b3b918fc6ed2a86d793285b363fb0fbdb66",
+        "sha256": "e23fd6f863e171525431792ae29154c77bafffed35eafaf7d004ed42a54b6800",
+        "mode": "100644"
+      },
+      {
+        "path": "rt/fuzix6303/build.py",
+        "gitBlob": "b7594b3b918fc6ed2a86d793285b363fb0fbdb66",
+        "sha256": "e23fd6f863e171525431792ae29154c77bafffed35eafaf7d004ed42a54b6800",
+        "mode": "100644"
+      },
+      {
+        "path": "rt/lx386/build.py",
+        "gitBlob": "b7594b3b918fc6ed2a86d793285b363fb0fbdb66",
+        "sha256": "e23fd6f863e171525431792ae29154c77bafffed35eafaf7d004ed42a54b6800",
+        "mode": "100644"
+      },
+      {
+        "path": "rt/lx68k/build.py",
+        "gitBlob": "1bedc025f1dfa9c9f7f39cd2bce44b1e84692a7d",
+        "sha256": "374c428de40662f153bb7187ef2496ea125b14c682fd29b47cc41d8768b73045",
+        "mode": "100644"
+      },
+      {
+        "path": "rt/lxppc/build.py",
+        "gitBlob": "b7594b3b918fc6ed2a86d793285b363fb0fbdb66",
+        "sha256": "e23fd6f863e171525431792ae29154c77bafffed35eafaf7d004ed42a54b6800",
+        "mode": "100644"
+      },
+      {
+        "path": "rt/lxthumb2/build.py",
+        "gitBlob": "b7594b3b918fc6ed2a86d793285b363fb0fbdb66",
+        "sha256": "e23fd6f863e171525431792ae29154c77bafffed35eafaf7d004ed42a54b6800",
+        "mode": "100644"
+      },
+      {
+        "path": "rt/msdos/build.py",
+        "gitBlob": "b7594b3b918fc6ed2a86d793285b363fb0fbdb66",
+        "sha256": "e23fd6f863e171525431792ae29154c77bafffed35eafaf7d004ed42a54b6800",
+        "mode": "100644"
+      },
+      {
+        "path": "rt/rt11/build.py",
+        "gitBlob": "b7594b3b918fc6ed2a86d793285b363fb0fbdb66",
+        "sha256": "e23fd6f863e171525431792ae29154c77bafffed35eafaf7d004ed42a54b6800",
+        "mode": "100644"
+      },
+      {
+        "path": "rt/unixv7/build.py",
+        "gitBlob": "b7594b3b918fc6ed2a86d793285b363fb0fbdb66",
+        "sha256": "e23fd6f863e171525431792ae29154c77bafffed35eafaf7d004ed42a54b6800",
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/build-host-tools.py",
+        "gitBlob": "7c5792003e78a1de5e33f7a705291c0ad92e98fd",
+        "sha256": "2ac9ce3cdebe286ab062890c771444c03d91c5e72607e387dbec6a6275df6193",
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/build-native.py",
+        "gitBlob": "03bd58f36c4d5ea74ec1f7e7c449462420fe9732",
+        "sha256": "1cdf32bfd890f9516d1f270b76ede6257311cf7e28f0e653a8596daf0e7b852d",
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/provider_identity.py",
+        "gitBlob": "a545b7ee2f77a8b5a702ae23704196a5dc8a8c0c",
+        "sha256": "5f85cbb98c248788697cfc9ad2fb70137641ca4be67e2f4f5765de459d45420d",
+        "mode": "100644"
+      },
+      {
+        "path": "src/build.py",
+        "gitBlob": "cee8e878b3fce711e34efcde4140ef78333830ed",
+        "sha256": "f8f1df38763d7eb9867b6dc0fb820226f79c29c34a89df323733f7a8365ba809",
+        "mode": "100644"
+      },
+      {
+        "path": "src/cowasm/build.py",
+        "gitBlob": "80d6f63a2393bba65d16d4178a134bc4a7656494",
+        "sha256": "192d80841490cbe4a925e65c0f564dedf3b587adbf7f436c8532050215ef43e5",
+        "mode": "100644"
+      },
+      {
+        "path": "src/cowbdmp/build.py",
+        "gitBlob": "e119c526ec67c03bfef199fb8a562b0d721db804",
+        "sha256": "5a1a39ae0ef9e69a8fbf1ebfd1956a1b8e765ab00844798fd9bf2e752a647ac8",
+        "mode": "100644"
+      },
+      {
+        "path": "src/cowbe/build.py",
+        "gitBlob": "fef4da89a5bac023e488d47821e0bbef8a6d80de",
+        "sha256": "8eec4cbbf98acf72b838e3e55b8f43fa2a7ed29880799525f4209b6f57f1fab6",
+        "mode": "100644"
+      },
+      {
+        "path": "src/cowdis/build.py",
+        "gitBlob": "5e27bb1f1cfde84298f084435994f62a49552d70",
+        "sha256": "113cb7488d0aecc61e28db0816c1012db80dea2f22a6058250c8c97197571d96",
+        "mode": "100644"
+      },
+      {
+        "path": "src/cowfe/build.py",
+        "gitBlob": "e23fb06425e0a838ad644f2bf51eedff0f8d9ff7",
+        "sha256": "92c642f7e5f92487fe5c41c6322f68b16a30098ad4d9fbc1609260630edcb0a1",
+        "mode": "100644"
+      },
+      {
+        "path": "src/cowlink/build.py",
+        "gitBlob": "8ab18b78496390363054e43f50f4b8aa8fe4241b",
+        "sha256": "b9efe8fa8f8b8c5a2f2191289db9a0c8ee2cacd94811c6ec995afe81dd267b34",
+        "mode": "100644"
+      },
+      {
+        "path": "src/cowwrap/build.py",
+        "gitBlob": "e281bdc80770f45caec38618bbecd835928c6c5c",
+        "sha256": "350ce641ce551e6f215f58113ef870b8eb2eb09b938ff498caee8c6156ce662a",
+        "mode": "100644"
+      },
+      {
+        "path": "src/misc/build.py",
+        "gitBlob": "cefc469b7b89f14d4ce189e3a299ae3a2ce3e897",
+        "sha256": "dee52b8be7941cf9c64f3cd746b6a7a751ca6ad3c7b0d541c760c351e41aa6ef",
+        "mode": "100644"
+      },
+      {
+        "path": "src/toolchains.py",
+        "gitBlob": "4a185084f6f0114ca4899ab0cd8fb884aa44439b",
+        "sha256": "0eb3d8a0ca6ad26fc8eb66fba87ab6e28531d77cd02e41cdeb2bd1fb619b63b0",
+        "mode": "100644"
+      },
+      {
+        "path": "tests/build.py",
+        "gitBlob": "d085cdbf1edaa2de317795bfa2deadbc1d04b7f9",
+        "sha256": "b6d8fe409a0059449cd474d43713859e2a218b8e64e7b31767f975a67fbe0282",
+        "mode": "100644"
+      },
+      {
+        "path": "third_party/apout/build.py",
+        "gitBlob": "45964030e515de57492de93ab9d19f5109d154b8",
+        "sha256": "b07b8807d7a48cf3c451df6142e8d9a9ffe11e8b48632aa691e718bb153689c9",
+        "mode": "100644"
+      },
+      {
+        "path": "third_party/djlink/build.py",
+        "gitBlob": "b28204690410107b646a52bf94b984307d948173",
+        "sha256": "ca282b38251ce5a7900b5a0c91860fda56433d438ddc63e9c1ebb875d9809c8a",
+        "mode": "100644"
+      },
+      {
+        "path": "third_party/emu2/build.py",
+        "gitBlob": "77ef3b5c729054953982e644c2c706c0eb8aaebb",
+        "sha256": "f75bbcc82b6d14e093cad0289182031b23284b46b202a791b57ae870e76caed7",
+        "mode": "100644"
+      },
+      {
+        "path": "third_party/lemon/build.py",
+        "gitBlob": "0281b0fc9acccded3a9cc89941f06e4d437a20ee",
+        "sha256": "fb074e53fb126d3b242557978e551c3d83d780480c234833dc01707fc05abbee",
+        "mode": "100644"
+      },
+      {
+        "path": "third_party/lib6502/build.py",
+        "gitBlob": "95c372e4b2ef8a424562bcdbeedba5e3bacb976e",
+        "sha256": "da93462993ae5fda83f14bae62a33408a81f3fb078f9d31a83a12e7a61da3798",
+        "mode": "100644"
+      },
+      {
+        "path": "third_party/musashi/build.py",
+        "gitBlob": "5300a1d780548f8bb47c5b400ffd4f125a66bf8a",
+        "sha256": "6c87b55a48631d2e3b0bf1c973a1939890b7d091df3a1c645f6a061deb362bbe",
+        "mode": "100644"
+      },
+      {
+        "path": "third_party/rc2014emu/build.py",
+        "gitBlob": "9e9634f1b7ef1053d2df36bb61134f1c9e556ee2",
+        "sha256": "a00d4120afb7ffdb39a54326bdc1b6880cce3202b77768ba19999f72fb8ecb33",
+        "mode": "100644"
+      },
+      {
+        "path": "third_party/z80ex/build.py",
+        "gitBlob": "f4c7970f33d93e3e3d0ab26f96592196defcc182",
+        "sha256": "77cdcae0b77b4be8bf8d311d6c5079bb17f0d0054d2d4bfd9150938135e3340e",
+        "mode": "100644"
+      },
+      {
+        "path": "third_party/zmac/build.py",
+        "gitBlob": "a0449d5d6cb9521cbf990c21fdad52b01125cf86",
+        "sha256": "33dad62b4f4ef5e40c5a3b5b24fde786b7f47f29d72bbc7a8f945c680b06f45d",
+        "mode": "100644"
+      },
+      {
+        "path": "tools/amigacpmemu/build.py",
+        "gitBlob": "f3639ddbe5def74e8697d895a9110f4b16d9ee64",
+        "sha256": "f3898813d475a191f2f9004132c2a3780c8b6246007f966640d9061247dfff24",
+        "mode": "100644"
+      },
+      {
+        "path": "tools/ataritosemu/build.py",
+        "gitBlob": "379ff0601baae1fc44aac388705d862810a5a300",
+        "sha256": "b377a07394102cee3188bbbdf6376e905114fa13e8bb62cff12cbecd96c7e26f",
+        "mode": "100644"
+      },
+      {
+        "path": "tools/build.py",
+        "gitBlob": "1ccb86b2dccce7f6d6acd3570f6d067d718f2ee2",
+        "sha256": "a66d14f50b16d79b87336fe26241f2817356196042495234657cc85e52f82dcf",
+        "mode": "100644"
+      },
+      {
+        "path": "tools/cpmemu/build.py",
+        "gitBlob": "10f5f98fe8b1b4a2138091e29849306773a8e867",
+        "sha256": "805bd4c49274f11619a7102cf0dd88bc6376f03b739cc93db5946f06c14e0e60",
+        "mode": "100644"
+      },
+      {
+        "path": "tools/fuzix6303emu/build.py",
+        "gitBlob": "a70e102fed98a47756d5121fca6ecc2271515c82",
+        "sha256": "06641f6a03b4ccf352d52cd65c09afe1cd0560c460c4653d491910910d2ba401",
+        "mode": "100644"
+      },
+      {
+        "path": "tools/lx68kemu/build.py",
+        "gitBlob": "99a05cc2a3b4afa9be121cc29d221c52a19add86",
+        "sha256": "e29836cf0e2d30f5bff7b8e10a4401a73304d37f7bf08a709d3238901a2e245e",
+        "mode": "100644"
+      },
+      {
+        "path": "tools/newgen/build.py",
+        "gitBlob": "98a8a20d15e09c7e315fc79d5498afb3a49de290",
+        "sha256": "feb23cd1125abbcf5ea14de2043ee1b9329006b5b26136d00f8c3bd7031473c3",
+        "mode": "100644"
+      },
+      {
+        "path": "tools/obpemu/build.py",
+        "gitBlob": "f6b13b9e293d4a96ba4e0a2d10538e0e86cb5b70",
+        "sha256": "e5d05596f63412c11f25e71c8fbf8d26f640cc57c5c9858102282e5768b7c9e4",
+        "mode": "100644"
+      },
+      {
+        "path": "tools/tubeemu/build.py",
+        "gitBlob": "fee3995f01b72462f9ca3f4d209bf077a1dbd72f",
+        "sha256": "56838cfb6baaa1683f6657f515d7f295401405e84ce5e1cd60a5f8663c4d523b",
+        "mode": "100644"
+      }
+    ],
+    "symlinks": [
+      {
+        "path": "third_party/musashi/example/m68k.h",
+        "mode": "120000",
+        "gitBlob": "1ca6bd3d8aaa6c0fd952e20138a56a54f6c7f602",
+        "sha256": "3febf4059f6f0b3a92c34612375e33082a8c3fadf2ae97aaf6b519507a444c11",
+        "target": "../m68k.h"
+      },
+      {
+        "path": "third_party/musashi/example/m68k_in.c",
+        "mode": "120000",
+        "gitBlob": "faeffd9a1887c2fd08c7b8b106b17cc55fa0c23d",
+        "sha256": "19d2880fdcf77e3e0ed3f1a98a014a0d47d858e4173d23fbb31a46222607464f",
+        "target": "../m68k_in.c"
+      },
+      {
+        "path": "third_party/musashi/example/m68kcpu.c",
+        "mode": "120000",
+        "gitBlob": "b07102e809e18909b864c01c0a068c6d3df70f7e",
+        "sha256": "3b346c954ac689dfc0e7a0bc9a56f9bed7046165817a59edc2989ecb5b329677",
+        "target": "../m68kcpu.c"
+      },
+      {
+        "path": "third_party/musashi/example/m68kcpu.h",
+        "mode": "120000",
+        "gitBlob": "bfe2ed2e423c5bb90c5544c3c3b883f9ea81a237",
+        "sha256": "5ea9d849fa558e5591f6e8ffd9e71d56378a9f4746b1fd794b1ff70e7634d5cb",
+        "target": "../m68kcpu.h"
+      },
+      {
+        "path": "third_party/musashi/example/m68kdasm.c",
+        "mode": "120000",
+        "gitBlob": "c17dfc31ca341bf04820eee75da338c28f8c5c13",
+        "sha256": "3293521d8763d19eac5586f57339c369ef61fcac6e1a6540f11ade8486eca49d",
+        "target": "../m68kdasm.c"
+      },
+      {
+        "path": "third_party/musashi/example/m68kfpu.c",
+        "mode": "120000",
+        "gitBlob": "ee8a010285b3347c56a8e23e400845ebd6495056",
+        "sha256": "d9aee4c5ff38c0b46922f3484437b8755d84ee811dc5b430e286a57845db135c",
+        "target": "../m68kfpu.c"
+      },
+      {
+        "path": "third_party/musashi/example/m68kmake.c",
+        "mode": "120000",
+        "gitBlob": "81816fbc01b0a8cf1241a4ef64d9cd2ee3af52fd",
+        "sha256": "f5521b34720f7df90563a1b76973348cca6504b27a429d406ff8329439451be8",
+        "target": "../m68kmake.c"
+      },
+      {
+        "path": "third_party/musashi/example/m68kmmu.h",
+        "mode": "120000",
+        "gitBlob": "032b33f31e71b2a667b0a1994aafa10bfdc11350",
+        "sha256": "c9669045bf742e15440c7e3e96aebe2b0dccc5bd1df79d10c2a3a266e74e4d12",
+        "target": "../m68kmmu.h"
+      }
+    ],
+    "allEightSymlinkBytesUnchanged": true,
+    "scope": "Read-only comparison with the 76 graph source records in the earlier SDK. No new source build or provider execution is inferred."
+  },
+  "currentSourceInventoryCounts": {
+    "nonReportFiles": 1018,
+    "appleSourceInputs": 653,
+    "appleSelectorParsedFromExactGitSource": true,
+    "sourceCommit": "71aa269a619744eb1392bc564a9854133b87d4e6"
+  },
+  "finalizedUtc": "2026-12-03T21:28:49.526474+00:00",
+  "evidencePublicationBase": {
+    "commit": "296067f4a16c4914c76adfc28f50444b856a00e2",
+    "tree": "3d4b2e58bddb0f8a0275da7b0d8f4bf1ea7350ae",
+    "parents": [
+      "6d446d9402279d966b1993221328ff0e635e40cf",
+      "71aa269a619744eb1392bc564a9854133b87d4e6"
+    ],
+    "descriptor": "evidence-reconcile-publication.json",
+    "descriptorSha256": "84b1a4c8cae570c35982958c98df547bd08945f9f8dc7eabb9952ac4df83cd61",
+    "allNonReportPathModesAndBlobsMatchCandidate": true,
+    "reportOnlyDeltaFromCandidate": 189,
+    "existingDesktopReportFilesCompared": 196,
+    "existingDesktopReportFilesUnchanged": 195,
+    "allExistingClosedDesktopAppendicesUnchanged": true,
+    "changedTopLevelReportFiles": [
+      {
+        "path": "reports/desktop-sdk-20261203/README.md",
+        "oldModeTypeBlob": "100644 blob 540c6dbe72364cbbeb17e1ba972bce0a1df03f37",
+        "newModeTypeBlob": "100644 blob d9984fb37d4434ecccf67f6cd6e0bc0debbe3d98",
+        "matchesCandidate": true
+      }
+    ],
+    "scope": "Normal merge of source histories into the evidence branch. The top-level source report README adopts the current candidate; closed appendices remain unchanged. No new hosted qualification result."
+  }
+}

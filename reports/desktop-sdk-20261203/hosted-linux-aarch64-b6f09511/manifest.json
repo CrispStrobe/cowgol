@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "scope": "Original successful hosted Linux AArch64 SDK artifact for exact candidate b6f09511",
+  "candidateHead": "b6f0951188ecd6ca52b7c9b35bdfedc9299471f3",
+  "actualCheckout": "a97a731963c29822adfaa33318379e9234b9e6aa",
+  "sourceTree": "bb512d66368bed3f42ea075525b5ae8d64a8867e",
+  "countsAsCurrentCandidateGate": true,
+  "gateJob": "desktop-sdk-linux-aarch64",
+  "githubArtifactId": 15765032252,
+  "githubWorkflowRunId": 47185085454,
+  "githubJobId": 144534715648,
+  "files": [
+    {
+      "path": "README.md",
+      "size": 7578,
+      "sha256": "db937caba98f7554e2940811a1faa7fe79f24b6eb2bafd56272008989c1d97aa"
+    },
+    {
+      "path": "artifact-api-metadata.json",
+      "size": 1103,
+      "sha256": "4f94d67cbf0037c494ecbb85d80f15f1c1c1e7ec3810846f753c5747caf92513"
+    },
+    {
+      "path": "artifact-download-audit.json",
+      "size": 1492,
+      "sha256": "3ea337d2ff907583e799298d14ef5ed46aa50af163c2643ceca0adb50ac55da8"
+    },
+    {
+      "path": "audit-hosted-aarch64.py",
+      "size": 17926,
+      "sha256": "a37e9c51156906eeda19721a9461f3cd19da8eab5010f8d411262c2a37c91e6a"
+    },
+    {
+      "path": "cowgol-sdk-linux-aarch64-b6f09511.zip",
+      "size": 758508,
+      "sha256": "ae4f9032afd2c56b54dce293708334c36170ca6b1f41dbb2a549dbd107f323a4"
+    },
+    {
+      "path": "full-job-144534715648.log",
+      "size": 40774,
+      "sha256": "ab7188a1a69c31b5a43be978822aee5eb6405d3a7132c2e50db611c8e3effe25"
+    },
+    {
+      "path": "independent-audit.json",
+      "size": 6281,
+      "sha256": "cedeb04dc06d89b1da4a9e9a51cf497619a29f1e31e1ec48381f9a8f3ad161e1"
+    },
+    {
+      "path": "job-api-snapshot.json",
+      "size": 2110,
+      "sha256": "21d76eed75c2c41d4d9fa182e58e6135c024622e9d7136a1146d84f05ec5b947"
+    },
+    {
+      "path": "original-artifact-15765032252.zip",
+      "size": 1667282,
+      "sha256": "8795f1bc5fcb70de440feee6172cc7f1f071b9113cb2549d6167b7c1102f806c"
+    },
+    {
+      "path": "sdk-receipt.json",
+      "size": 380348,
+      "sha256": "3dac42ec322d68ace7346f0451a6294c4fc71006f71286ce3f9c6e618c4d5c8c"
+    }
+  ],
+  "directSdkDownload": {
+    "path": "cowgol-sdk-linux-aarch64-b6f09511.zip",
+    "bytes": 758508,
+    "sha256": "ae4f9032afd2c56b54dce293708334c36170ca6b1f41dbb2a549dbd107f323a4",
+    "originalArtifact": "original-artifact-15765032252.zip",
+    "originalMember": "archives/sdk-a.zip",
+    "unchangedOriginalBytes": true,
+    "candidateCommit": "b6f0951188ecd6ca52b7c9b35bdfedc9299471f3",
+    "manifestSourceCommit": "a97a731963c29822adfaa33318379e9234b9e6aa",
+    "sourceTree": "bb512d66368bed3f42ea075525b5ae8d64a8867e"
+  }
+}

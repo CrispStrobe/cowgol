@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "head": "b6f0951188ecd6ca52b7c9b35bdfedc9299471f3",
+  "runId": 47185085672,
+  "qualificationPassed": false,
+  "attempts": [
+    {
+      "jobId": 144534715131,
+      "attempt": 1,
+      "apiFile": "cpp-attempt1-api.json",
+      "log": "job-logs/144534715131.log",
+      "expectedHttpFailure": 503,
+      "lines": [
+        "2026-12-03T19:28:02.6026919Z W: Failed to fetch https://ppa.launchpadcontent.net/vriviere/ppa/ubuntu/dists/noble/InRelease  503  Service Unavailable [IP: 185.125.189.186 443]",
+        "2026-12-03T19:28:03.1122366Z E: Unable to locate package binutils-m68k-atari-mint",
+        "2026-12-03T19:28:03.1153315Z ##[error]Process completed with exit code 100."
+      ]
+    },
+    {
+      "jobId": 144536875532,
+      "attempt": 2,
+      "apiFile": "cpp-attempt2-api.json",
+      "log": "job-logs/144536875532.log",
+      "expectedHttpFailure": 502,
+      "lines": [
+        "2026-12-03T19:36:10.2996961Z W: Failed to fetch https://ppa.launchpadcontent.net/vriviere/ppa/ubuntu/dists/noble/InRelease  502  Bad Gateway [IP: 185.125.189.186 443]",
+        "2026-12-03T19:36:10.7199228Z E: Unable to locate package binutils-m68k-atari-mint",
+        "2026-12-03T19:36:10.7219997Z ##[error]Process completed with exit code 100."
+      ]
+    }
+  ],
+  "interpretation": "Both attempts failed to obtain the PPA index and then failed apt package installation before native compiler/reference regressions. The subsequent Preserve Amiga image qualification step also failed because its build output was absent. These are failed required jobs, not compiler passes or an integration waiver.",
+  "probes": "ppa-availability-observations.json",
+  "noFurtherRetryAtCheckpoint": true
+}

@@ -1,0 +1,281 @@
+{
+  "auditedUtc": "2026-12-03 21:54:20 UTC",
+  "candidateHead": "71aa269a619744eb1392bc564a9854133b87d4e6",
+  "expectedTree": "2f98ed322efcd55cf3c81fd030b0984b093b574b",
+  "workflowRun": {
+    "id": 47205873031,
+    "repository_id": 1475321133,
+    "head_repository_id": 1475321133,
+    "head_branch": "work/desktop-sdk-20261203",
+    "head_sha": "71aa269a619744eb1392bc564a9854133b87d4e6"
+  },
+  "job": {
+    "id": 144609764759,
+    "run_id": 47205873031,
+    "workflow_name": "Native desktop Cgen SDKs",
+    "head_branch": "work/desktop-sdk-20261203",
+    "run_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47205873031",
+    "run_attempt": 1,
+    "node_id": "CR_kwDOV--dLc8AAAAhq2nllw",
+    "head_sha": "71aa269a619744eb1392bc564a9854133b87d4e6",
+    "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/jobs/144609764759",
+    "html_url": "https://github.com/CrispStrobe/cowgol/actions/runs/47205873031/job/144609764759",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-03T21:22:10Z",
+    "started_at": "2026-12-03T21:49:45Z",
+    "completed_at": "2026-12-03T21:51:34Z",
+    "name": "desktop-sdk-linux-x86_64",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-03T21:49:46Z",
+        "completed_at": "2026-12-03T21:49:49Z"
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-03T21:49:49Z",
+        "completed_at": "2026-12-03T21:49:58Z"
+      },
+      {
+        "name": "Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-03T21:49:58Z",
+        "completed_at": "2026-12-03T21:49:59Z"
+      },
+      {
+        "name": "Run ./.github/actions/build-metadata",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-03T21:49:59Z",
+        "completed_at": "2026-12-03T21:50:05Z"
+      },
+      {
+        "name": "Install the declared native provider and owned build prerequisites",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-03T21:50:05Z",
+        "completed_at": "2026-12-03T21:50:36Z"
+      },
+      {
+        "name": "Check package publication and consumer refusal boundaries",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-03T21:50:36Z",
+        "completed_at": "2026-12-03T21:50:37Z"
+      },
+      {
+        "name": "Build, extract, relocate and execute the SDK without its producer",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-12-03T21:50:37Z",
+        "completed_at": "2026-12-03T21:51:29Z"
+      },
+      {
+        "name": "Preserve the SDK and source-bound consumer evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8,
+        "started_at": "2026-12-03T21:51:29Z",
+        "completed_at": "2026-12-03T21:51:31Z"
+      },
+      {
+        "name": "Post Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 15,
+        "started_at": "2026-12-03T21:51:31Z",
+        "completed_at": "2026-12-03T21:51:32Z"
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 16,
+        "started_at": "2026-12-03T21:51:32Z",
+        "completed_at": "2026-12-03T21:51:32Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 17,
+        "started_at": "2026-12-03T21:51:32Z",
+        "completed_at": "2026-12-03T21:51:32Z"
+      }
+    ],
+    "check_run_url": "https://api.github.com/repos/CrispStrobe/cowgol/check-runs/144609764759",
+    "labels": [
+      "ubuntu-24.04"
+    ],
+    "runner_id": 1000547201,
+    "runner_name": "GitHub Actions 1000547201",
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions"
+  },
+  "fullLogIdentity": {
+    "jobId": 144609764759,
+    "runId": 47205873031,
+    "name": "desktop-sdk-linux-x86_64",
+    "conclusion": "success",
+    "path": "full-job-144609764759.log",
+    "bytes": 41265,
+    "sha256": "f9b48bd9b306048a1ae76377ebba9af4be0882dc7fcb3b382b644f681d60fc0f",
+    "initialCheckoutCommit": "5534738ee28d4a86f6fc94ae1e361c88c1d6dbfe",
+    "initialCheckoutTree": "2f98ed322efcd55cf3c81fd030b0984b093b574b",
+    "allLoggedFullCommitLines": [
+      "5534738ee28d4a86f6fc94ae1e361c88c1d6dbfe"
+    ],
+    "capture": "Exact MCP decoded UTF-8 job log payload; preserved BOM and terminal newline, no appended newline."
+  },
+  "sourceApiCheckpoint": {
+    "checkpointObservedUtc": "2026-12-03 21:42:42 UTC",
+    "qualificationPassed": false,
+    "immutableGitCommitDocumentsRetrievedEarlierThisSession": {
+      "head": {
+        "sha": "71aa269a619744eb1392bc564a9854133b87d4e6",
+        "node_id": "C_kwDOV--dLdoAKDcxYWEyNjlhNjE5NzQ0ZWIxMzkyYmM1NjRhOTg1NDEzM2I4N2Q0ZTY",
+        "url": "https://api.github.com/repos/CrispStrobe/cowgol/git/commits/71aa269a619744eb1392bc564a9854133b87d4e6",
+        "html_url": "https://github.com/CrispStrobe/cowgol/commit/71aa269a619744eb1392bc564a9854133b87d4e6",
+        "author": {
+          "name": "CrispStrobe",
+          "email": "154636388+CrispStrobe@users.noreply.github.com",
+          "date": "2026-12-03T21:21:56Z"
+        },
+        "committer": {
+          "name": "CrispStrobe",
+          "email": "154636388+CrispStrobe@users.noreply.github.com",
+          "date": "2026-12-03T21:21:56Z"
+        },
+        "tree": {
+          "sha": "2f98ed322efcd55cf3c81fd030b0984b093b574b",
+          "url": "https://api.github.com/repos/CrispStrobe/cowgol/git/trees/2f98ed322efcd55cf3c81fd030b0984b093b574b"
+        },
+        "message": "Reconcile integrated EM22 MS-DOS work before SDK qualification\n\nPreserve main merge 409f5d9c and all of PR #73, including its already-reused unchanged Atari MiNT prerequisite fallback. Qualify the combined SDK and integrated EM22 source on a fresh exact-candidate hosted gate; previous results retain their original source identities.",
+        "parents": [
+          {
+            "sha": "31dfa754158f1587c1e5eb7301819526b5474ed0",
+            "url": "https://api.github.com/repos/CrispStrobe/cowgol/git/commits/31dfa754158f1587c1e5eb7301819526b5474ed0",
+            "html_url": "https://github.com/CrispStrobe/cowgol/commit/31dfa754158f1587c1e5eb7301819526b5474ed0"
+          },
+          {
+            "sha": "409f5d9c2e1fbad4b3beace4f071c2b5613f13e0",
+            "url": "https://api.github.com/repos/CrispStrobe/cowgol/git/commits/409f5d9c2e1fbad4b3beace4f071c2b5613f13e0",
+            "html_url": "https://github.com/CrispStrobe/cowgol/commit/409f5d9c2e1fbad4b3beace4f071c2b5613f13e0"
+          }
+        ],
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "preview": {
+        "sha": "5534738ee28d4a86f6fc94ae1e361c88c1d6dbfe",
+        "node_id": "C_kwDOV--dLdoAKDU1MzQ3MzhlZTI4ZDRhODZmNmZjOTRhZTFlMzYxYzg4YzFkNmRiZmU",
+        "url": "https://api.github.com/repos/CrispStrobe/cowgol/git/commits/5534738ee28d4a86f6fc94ae1e361c88c1d6dbfe",
+        "html_url": "https://github.com/CrispStrobe/cowgol/commit/5534738ee28d4a86f6fc94ae1e361c88c1d6dbfe",
+        "author": {
+          "name": "CrispStrobe",
+          "email": "154636388+CrispStrobe@users.noreply.github.com",
+          "date": "2026-12-03T21:22:05Z"
+        },
+        "committer": {
+          "name": "GitHub",
+          "email": "noreply@github.com",
+          "date": "2026-12-03T21:22:05Z"
+        },
+        "tree": {
+          "sha": "2f98ed322efcd55cf3c81fd030b0984b093b574b",
+          "url": "https://api.github.com/repos/CrispStrobe/cowgol/git/trees/2f98ed322efcd55cf3c81fd030b0984b093b574b"
+        },
+        "message": "Merge 71aa269a619744eb1392bc564a9854133b87d4e6 into 409f5d9c2e1fbad4b3beace4f071c2b5613f13e0",
+        "parents": [
+          {
+            "sha": "409f5d9c2e1fbad4b3beace4f071c2b5613f13e0",
+            "url": "https://api.github.com/repos/CrispStrobe/cowgol/git/commits/409f5d9c2e1fbad4b3beace4f071c2b5613f13e0",
+            "html_url": "https://github.com/CrispStrobe/cowgol/commit/409f5d9c2e1fbad4b3beace4f071c2b5613f13e0"
+          },
+          {
+            "sha": "71aa269a619744eb1392bc564a9854133b87d4e6",
+            "url": "https://api.github.com/repos/CrispStrobe/cowgol/git/commits/71aa269a619744eb1392bc564a9854133b87d4e6",
+            "html_url": "https://github.com/CrispStrobe/cowgol/commit/71aa269a619744eb1392bc564a9854133b87d4e6"
+          }
+        ],
+        "verification": {
+          "verified": true,
+          "reason": "valid",
+          "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrEd19CRC1aQ7uu5UhlAAAcO4QAG10EmRdfVe6J1pwBF1ZrfBl\n2t3Db57DqhOkD5qfEZxUEFn2S/3EhP6rKPd35J63hJ91viBeZoFTPA64+IQR9a4a\n9VcUda3pJTzQe02AwQH41p/CuDNgshuDiQZwxhLDMF5UNEjBKihvu6OYXDy+f+dr\nRw39NJbkPBUwBs1sTdfqWWjyowpaB7K20SfTblboC7R4WYyjNsdI1Jv2OZwMBs1T\nuBRv0rxcj5VGAuS46JSR5ABS1c8PutWrZLj9XasMr+RCKdY3nLhJg/wV1AaLO9aH\nplSOZ/gqDkR0HiMG+/R4b7g+1eGvZQeLIcD93SmPDlmHEY+FbHMAKu0eoS1JuXUx\naouSI3PSOTpKlDi9ahLP9C9EeqBqtazrlfO1/QME2p89mJ28wmpTbAIRg0OaZqWI\nqdU8SDWKLMRdg6vt5u/4kro07SFtXtLNlIbuHiDLrP9G2KgP5BMjBFXi8r28aCU7\nOc7JuIqmsKRIuAqVci3XltJORXIFl3k7dIP6zRlPfnXNQ1OBPXoqiCEskHSPeQBT\n/1afifk+1Bwn/pJz+SsfZxCMxSowcdUVDB3sblAgPtpzTqX0cN2sGEu/Bxz9LOFN\n9ajdt4kvCZQMECl6npQYKAFIHthG+ok9inO9YdjLm4sH62z5GBxT3gPZ7Pa0Wlsf\nc+crm7wXbdUnFQQ6i1Oa\n=e/L2\n-----END PGP SIGNATURE-----\n",
+          "payload": "tree 2f98ed322efcd55cf3c81fd030b0984b093b574b\nparent 409f5d9c2e1fbad4b3beace4f071c2b5613f13e0\nparent 71aa269a619744eb1392bc564a9854133b87d4e6\nauthor CrispStrobe <154636388+CrispStrobe@users.noreply.github.com> 1796332925 +0000\ncommitter GitHub <noreply@github.com> 1796332925 +0000\n\nMerge 71aa269a619744eb1392bc564a9854133b87d4e6 into 409f5d9c2e1fbad4b3beace4f071c2b5613f13e0\n",
+          "verified_at": "2026-12-03T21:22:06Z"
+        }
+      }
+    },
+    "currentPrSourceAtCheckpoint": {
+      "head": "71aa269a619744eb1392bc564a9854133b87d4e6",
+      "base": "409f5d9c2e1fbad4b3beace4f071c2b5613f13e0",
+      "mergeCommit": "5534738ee28d4a86f6fc94ae1e361c88c1d6dbfe",
+      "draft": false,
+      "state": "open"
+    },
+    "mainRef": {
+      "ref": "refs/heads/main",
+      "node_id": "REF_kwDOV--dLa9yZWZzL2hlYWRzL21haW4",
+      "url": "https://api.github.com/repos/CrispStrobe/cowgol/git/refs/heads/main",
+      "object": {
+        "sha": "409f5d9c2e1fbad4b3beace4f071c2b5613f13e0",
+        "type": "commit",
+        "url": "https://api.github.com/repos/CrispStrobe/cowgol/git/commits/409f5d9c2e1fbad4b3beace4f071c2b5613f13e0"
+      }
+    },
+    "masterRef": {
+      "ref": "refs/heads/master",
+      "node_id": "REF_kwDOV--dLbFyZWZzL2hlYWRzL21hc3Rlcg",
+      "url": "https://api.github.com/repos/CrispStrobe/cowgol/git/refs/heads/master",
+      "object": {
+        "sha": "009f142671e9c45aab8bb97e9d215f0379c9a0a1",
+        "type": "commit",
+        "url": "https://api.github.com/repos/CrispStrobe/cowgol/git/commits/009f142671e9c45aab8bb97e9d215f0379c9a0a1"
+      }
+    },
+    "reviews": {
+      "reviews": []
+    },
+    "reviewThreads": {
+      "review_threads": []
+    },
+    "checks": {
+      "headTreeEqualsPreviewTree": true,
+      "previewParentsEqualBaseThenHead": true,
+      "mainEqualsPrBase": true,
+      "headEqualsExpected": true
+    },
+    "preservedPreviewRef": {
+      "name": "evidence/desktop-sdk-preview-71aa269a",
+      "expectedSha": "5534738ee28d4a86f6fc94ae1e361c88c1d6dbfe",
+      "verification": "Root reported create-and-fetch verification before this checkpoint; this file does not claim a new read of that ref."
+    }
+  },
+  "preview": {
+    "commit": "5534738ee28d4a86f6fc94ae1e361c88c1d6dbfe",
+    "tree": "2f98ed322efcd55cf3c81fd030b0984b093b574b",
+    "parents": [
+      "409f5d9c2e1fbad4b3beace4f071c2b5613f13e0",
+      "71aa269a619744eb1392bc564a9854133b87d4e6"
+    ]
+  }
+}

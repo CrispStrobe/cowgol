@@ -1,0 +1,52 @@
+{
+  "root": "/home/agent/cowgol-desktop-sdk-20261203",
+  "parent": "31dfa754158f1587c1e5eb7301819526b5474ed0",
+  "additionalParents": [
+    "409f5d9c2e1fbad4b3beace4f071c2b5613f13e0"
+  ],
+  "baseTree": "eaa38437cf19a718b5abedcf16724e6672aa1d9c",
+  "localHead": "0e1270b16337553c133b0bd25f979136f8dbc5ee",
+  "tree": "2f98ed322efcd55cf3c81fd030b0984b093b574b",
+  "message": "Reconcile integrated EM22 MS-DOS work before SDK qualification\n\nPreserve main merge 409f5d9c and all of PR #73, including its already-reused unchanged Atari MiNT prerequisite fallback. Qualify the combined SDK and integrated EM22 source on a fresh exact-candidate hosted gate; previous results retain their original source identities.",
+  "entries": [
+    {
+      "path": ".github/workflows/ack-em.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "795f3c712d251cf8367e6017b10510831f8c7c49"
+    },
+    {
+      "path": "doc/ack-em22-backend.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ddab40d33b0f5723e53a33ac8c42e76894bc975f"
+    },
+    {
+      "path": "scripts/build-em.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "075f06a7bdccabc168630bf48c108100b3f282bd"
+    },
+    {
+      "path": "scripts/em_image.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5e6ad93e93fb22aa0853ed8da540d668751fd24d"
+    },
+    {
+      "path": "tests/em/check.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e059c61f2a8afa600aa389921aa9eb3cf269469"
+    },
+    {
+      "path": "tests/em/test_image.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "741d370650e27adb11993eb52d7e15a6e16ebe2e"
+    }
+  ],
+  "remoteHead": "71aa269a619744eb1392bc564a9854133b87d4e6",
+  "verifiedMain": "409f5d9c2e1fbad4b3beace4f071c2b5613f13e0",
+  "verifiedMaster": "009f142671e9c45aab8bb97e9d215f0379c9a0a1"
+}

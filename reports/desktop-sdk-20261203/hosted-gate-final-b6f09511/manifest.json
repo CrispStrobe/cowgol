@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "head": "b6f0951188ecd6ca52b7c9b35bdfedc9299471f3",
+  "expectedTree": "bb512d66368bed3f42ea075525b5ae8d64a8867e",
+  "qualificationPassed": false,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 9972,
+      "sha256": "92c613bee3da71973a7b6ad03d3a0cdb40e89a992574e123f0c4b16e1b2c980c",
+      "gitBlob": "c4000f47e98514d6785670a7bf01178298e34353"
+    },
+    {
+      "path": "apple-direct-download-verification.json",
+      "bytes": 413,
+      "sha256": "65546bc1fcb4e4b6ca168974379888bb30ea3c835284d2f561a02775cd714849",
+      "gitBlob": "3248950a50de7e9f89a59b1325c73a8918919398"
+    },
+    {
+      "path": "checkpoint-api.json",
+      "bytes": 106567,
+      "sha256": "748b44f8046aebc67f259f21d826bcc2bae1e9b5ea3b336c0096b90feadc443b",
+      "gitBlob": "4eac65359aa0de5f7354db8d9a047bd64c230deb"
+    },
+    {
+      "path": "concurrency-summary.json",
+      "bytes": 2870,
+      "sha256": "1d3190e1875cedb17febed0d7aaee08f7b36a0c1467f922e8154ae27c0e57628",
+      "gitBlob": "abf9bc2be242bd16361f0c74f9f5a20faa77d7ad"
+    },
+    {
+      "path": "cpp-attempt3-annotations.json",
+      "bytes": 14041,
+      "sha256": "8c200450ca4cc1cc6266d5079d725627e3a93b7d86dd2987abdc474cd154d686",
+      "gitBlob": "302078fe527ae4baa6584134570f57aecb341436"
+    },
+    {
+      "path": "cpp-attempt3-original-capture.json",
+      "bytes": 575,
+      "sha256": "b933f2e2aa2ea44dd24d5a8a66d0acbd4dda3e6c04d3ec9bc713876982a5df87",
+      "gitBlob": "68e9fe3f9dd29f6525792bbe4d6685c0d5b169d4"
+    },
+    {
+      "path": "expected-jobs.json",
+      "bytes": 2734,
+      "sha256": "f162beada705ca60d9c6a8c0984aaa9b1cd28aee00734860393a873375ccdde8",
+      "gitBlob": "8ce229d2b1b59555cd13b38e7f59a6a51b77b9f2"
+    },
+    {
+      "path": "full-job-144575436923.log",
+      "bytes": 26778,
+      "sha256": "af89e22a4a5831b61ba5bd2524b3b470d21f472d109cd716a96531f5a9c0f7d0",
+      "gitBlob": "c9f07496d310532e18e07d8cc45d984463fc0e1c"
+    },
+    {
+      "path": "job-log-audit.json",
+      "bytes": 18062,
+      "sha256": "d2d76a47a4c0a260698f838db45beea1edb1d3b1fb502cfc3326bf713a80878a",
+      "gitBlob": "001614081395c2b2787bb271ac7e9743636e2041"
+    },
+    {
+      "path": "matrix.json",
+      "bytes": 16768,
+      "sha256": "cf35c36cc5b33a1f34b771382c2d604752139854fde2fda38a28a299622b690e",
+      "gitBlob": "3a60ce1e0cb90df52d34f4a171006ad265a3a925"
+    },
+    {
+      "path": "raw-api-and-queue-history.zip",
+      "bytes": 85985,
+      "sha256": "0cddf1247a686dad08e111fcadf72b680afd68806b01f7f7ea09fa3679c4cd48",
+      "gitBlob": "92dc52aa3dac125cc738c76c095c7f3cc9cb83ce"
+    },
+    {
+      "path": "raw-api-archive-members.json",
+      "bytes": 3807,
+      "sha256": "c2f9015b042cdf5bb2abf06967a4ec08da5a710970a947334f9ce9a4c79b419d",
+      "gitBlob": "3a869b83b3afa6f8575f85df4c80c9d565a07aa7"
+    },
+    {
+      "path": "recovery-probe.json",
+      "bytes": 460,
+      "sha256": "48a684dbf5c0b456a9c35677d4b94d4453b1f75139b4e5730739f61a21c3d28a",
+      "gitBlob": "0324c31fa57596bd1b503cedad8b3a6abba3c065"
+    },
+    {
+      "path": "retry-request.json",
+      "bytes": 1013,
+      "sha256": "2ee4899e073b1bfd6473150a326161d2f016fdbb91c258a6ae10a47aa6164810",
+      "gitBlob": "de34dd4eb552bf001f3f8171c721d0d986a005d5"
+    },
+    {
+      "path": "source-review-proof.json",
+      "bytes": 18049,
+      "sha256": "7d530e2a39cea47e55c95427356d43399eb4f9cc24407e7652b73a7354ca0b84",
+      "gitBlob": "fa96569efadc7eba0a733ae095b8925d5fffcc9e"
+    },
+    {
+      "path": "verify.py",
+      "bytes": 4654,
+      "sha256": "2d7b452d3bd8ce84b235ccf909d5379525e676d6a61845781615f97077fa40f5",
+      "gitBlob": "c3a08921cb07205254920ea506c92ce0fa0f4aa4"
+    }
+  ],
+  "verification": {
+    "startedAt": "2026-12-03T21:02:48.813565+00:00",
+    "completedAt": "2026-12-03T21:02:48.931138+00:00",
+    "command": [
+      "python3",
+      "verify.py"
+    ],
+    "exitCode": 0,
+    "result": {
+      "captureIntegrityPassed": true,
+      "counts": {
+        "failure": 1,
+        "success": 21
+      },
+      "qualificationPassed": false,
+      "requiredLogsBound": 22
+    },
+    "stderr": ""
+  }
+}

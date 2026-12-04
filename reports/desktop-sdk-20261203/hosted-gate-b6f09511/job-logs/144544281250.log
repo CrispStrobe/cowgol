@@ -1,0 +1,583 @@
+﻿2026-12-03T19:43:26.8254524Z Current runner version: '2.338.2'
+2026-12-03T19:43:26.8274158Z ##[group]Runner Image Provisioner
+2026-12-03T19:43:26.8274874Z Hosted Compute Agent
+2026-12-03T19:43:26.8275316Z Version: 20261111.635
+2026-12-03T19:43:26.8275776Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-03T19:43:26.8276304Z Build Date: 2026-11-11T01:49:01Z
+2026-12-03T19:43:26.8276793Z Worker ID: {c8b189b2-6ac1-4b3c-9caf-2bc147ca95e6}
+2026-12-03T19:43:26.8277324Z Region: us-east-1
+2026-12-03T19:43:26.8277705Z Cloud: AWS
+2026-12-03T19:43:26.8278063Z ##[endgroup]
+2026-12-03T19:43:26.8279190Z ##[group]Operating System
+2026-12-03T19:43:26.8279640Z Ubuntu
+2026-12-03T19:43:26.8280032Z 24.04.5
+2026-12-03T19:43:26.8280408Z LTS
+2026-12-03T19:43:26.8280789Z ##[endgroup]
+2026-12-03T19:43:26.8281206Z ##[group]Runner Image
+2026-12-03T19:43:26.8281618Z Image: ubuntu-24.04
+2026-12-03T19:43:26.8282034Z Version: 20261129.29.1
+2026-12-03T19:43:26.8283023Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-03T19:43:26.8284372Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-03T19:43:26.8285045Z ##[endgroup]
+2026-12-03T19:43:26.8285884Z ##[group]GITHUB_TOKEN Permissions
+2026-12-03T19:43:26.8287664Z Contents: read
+2026-12-03T19:43:26.8288072Z Metadata: read
+2026-12-03T19:43:26.8288471Z ##[endgroup]
+2026-12-03T19:43:26.8290008Z Secret source: Actions
+2026-12-03T19:43:26.8290679Z Cache mode: write
+2026-12-03T19:43:26.8291273Z Prepare workflow directory
+2026-12-03T19:43:26.8564628Z Prepare all required actions
+2026-12-03T19:43:26.8601335Z Getting action download info
+2026-12-03T19:43:27.1520369Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-03T19:43:28.4508627Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-03T19:43:28.5412997Z Download action repository 'actions/download-artifact@v4' (SHA:d3f86a106a0bac45b974a628896c90dbdf5c8093)
+2026-12-03T19:43:28.6737868Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-03T19:43:28.9244244Z Complete job name: Compare original-source Linux and macOS packages
+2026-12-03T19:43:29.0080691Z ##[group]Run actions/checkout@v4
+2026-12-03T19:43:29.0081868Z with:
+2026-12-03T19:43:29.0082683Z   repository: CrispStrobe/cowgol
+2026-12-03T19:43:29.0090154Z   token: ***
+2026-12-03T19:43:29.0090913Z   ssh-strict: true
+2026-12-03T19:43:29.0091649Z   ssh-user: git
+2026-12-03T19:43:29.0092398Z   persist-credentials: true
+2026-12-03T19:43:29.0093273Z   clean: true
+2026-12-03T19:43:29.0094168Z   sparse-checkout-cone-mode: true
+2026-12-03T19:43:29.0095036Z   fetch-depth: 1
+2026-12-03T19:43:29.0095764Z   fetch-tags: false
+2026-12-03T19:43:29.0096540Z   show-progress: true
+2026-12-03T19:43:29.0097292Z   lfs: false
+2026-12-03T19:43:29.0097984Z   submodules: false
+2026-12-03T19:43:29.0098752Z   set-safe-directory: true
+2026-12-03T19:43:29.0099611Z   allow-unsafe-pr-checkout: false
+2026-12-03T19:43:29.0100635Z env:
+2026-12-03T19:43:29.0101320Z   CC: cc
+2026-12-03T19:43:29.0102071Z   HOSTCC: cc
+2026-12-03T19:43:29.0102758Z   CXX: c++
+2026-12-03T19:43:29.0103551Z   HOSTCXX: c++
+2026-12-03T19:43:29.0104377Z   MAKE: make
+2026-12-03T19:43:29.0105080Z ##[endgroup]
+2026-12-03T19:43:31.3702888Z Syncing repository: CrispStrobe/cowgol
+2026-12-03T19:43:31.3704414Z ##[group]Getting Git version info
+2026-12-03T19:43:31.3704837Z Working directory is '/home/runner/work/cowgol/cowgol'
+2026-12-03T19:43:31.3705497Z [command]/usr/bin/git version
+2026-12-03T19:43:31.6080336Z git version 2.56.1
+2026-12-03T19:43:31.6095058Z ##[endgroup]
+2026-12-03T19:43:31.6106179Z Temporarily overriding HOME='/home/runner/work/_temp/0e411e06-0144-4385-b9bc-db35543c6c98' before making global git config changes
+2026-12-03T19:43:31.6106843Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T19:43:31.6110776Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cowgol/cowgol
+2026-12-03T19:43:31.6647250Z Deleting the contents of '/home/runner/work/cowgol/cowgol'
+2026-12-03T19:43:31.6651415Z ##[group]Initializing the repository
+2026-12-03T19:43:31.6655170Z [command]/usr/bin/git init /home/runner/work/cowgol/cowgol
+2026-12-03T19:43:31.7206785Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-03T19:43:31.7207349Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-03T19:43:31.7208124Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-03T19:43:31.7208521Z hint: call:
+2026-12-03T19:43:31.7208766Z hint:
+2026-12-03T19:43:31.7209079Z hint: 	git config --global init.defaultBranch <name>
+2026-12-03T19:43:31.7209380Z hint:
+2026-12-03T19:43:31.7209670Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-03T19:43:31.7210112Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-03T19:43:31.7210574Z hint:
+2026-12-03T19:43:31.7210905Z hint: 	git branch -m <name>
+2026-12-03T19:43:31.7211225Z hint:
+2026-12-03T19:43:31.7211618Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-03T19:43:31.7212215Z Initialized empty Git repository in /home/runner/work/cowgol/cowgol/.git/
+2026-12-03T19:43:31.7221241Z [command]/usr/bin/git remote add origin https://github.com/CrispStrobe/cowgol
+2026-12-03T19:43:31.7267373Z ##[endgroup]
+2026-12-03T19:43:31.7268050Z ##[group]Disabling automatic garbage collection
+2026-12-03T19:43:31.7270489Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-03T19:43:31.7294465Z ##[endgroup]
+2026-12-03T19:43:31.7294996Z ##[group]Setting up auth
+2026-12-03T19:43:31.7299723Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T19:43:31.7327286Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T19:43:32.0590120Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T19:43:32.0616852Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T19:43:32.0765418Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T19:43:32.0790005Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T19:43:32.0940462Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-03T19:43:32.0966703Z ##[endgroup]
+2026-12-03T19:43:32.0967208Z ##[group]Fetching the repository
+2026-12-03T19:43:32.0977728Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +a97a731963c29822adfaa33318379e9234b9e6aa:refs/remotes/pull/74/merge
+2026-12-03T19:43:35.4452431Z From https://github.com/CrispStrobe/cowgol
+2026-12-03T19:43:35.4453070Z  * [new ref]         a97a731963c29822adfaa33318379e9234b9e6aa -> pull/74/merge
+2026-12-03T19:43:35.4456084Z ##[endgroup]
+2026-12-03T19:43:35.4456538Z ##[group]Determining the checkout info
+2026-12-03T19:43:35.4458405Z ##[endgroup]
+2026-12-03T19:43:35.4463752Z [command]/usr/bin/git sparse-checkout disable
+2026-12-03T19:43:35.4534324Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-03T19:43:35.4555030Z ##[group]Checking out the ref
+2026-12-03T19:43:35.4557593Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/74/merge
+2026-12-03T19:43:35.9110247Z Note: switching to 'refs/remotes/pull/74/merge'.
+2026-12-03T19:43:35.9110600Z 
+2026-12-03T19:43:35.9110812Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-03T19:43:35.9111548Z changes and commit them, and you can discard any commits you make in this
+2026-12-03T19:43:35.9112383Z state without impacting any branches by switching back to a branch.
+2026-12-03T19:43:35.9112681Z 
+2026-12-03T19:43:35.9112964Z If you want to create a new branch to retain commits you create, you may
+2026-12-03T19:43:35.9113628Z do so (now or later) by using -c with the switch command. Example:
+2026-12-03T19:43:35.9113907Z 
+2026-12-03T19:43:35.9114050Z   git switch -c <new-branch-name>
+2026-12-03T19:43:35.9114305Z 
+2026-12-03T19:43:35.9114421Z Or undo this operation with:
+2026-12-03T19:43:35.9114624Z 
+2026-12-03T19:43:35.9114720Z   git switch -
+2026-12-03T19:43:35.9114874Z 
+2026-12-03T19:43:35.9115110Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-03T19:43:35.9115463Z 
+2026-12-03T19:43:35.9115804Z HEAD is now at a97a731 Merge b6f0951188ecd6ca52b7c9b35bdfedc9299471f3 into 009f142671e9c45aab8bb97e9d215f0379c9a0a1
+2026-12-03T19:43:35.9142177Z ##[endgroup]
+2026-12-03T19:43:35.9186950Z [command]/usr/bin/git log -1 --format=%H
+2026-12-03T19:43:35.9215409Z a97a731963c29822adfaa33318379e9234b9e6aa
+2026-12-03T19:43:35.9414902Z Prepare all required actions
+2026-12-03T19:43:35.9453107Z ##[group]Run ./.github/actions/build-metadata
+2026-12-03T19:43:35.9453702Z env:
+2026-12-03T19:43:35.9453908Z   CC: cc
+2026-12-03T19:43:35.9454149Z   HOSTCC: cc
+2026-12-03T19:43:35.9454350Z   CXX: c++
+2026-12-03T19:43:35.9454591Z   HOSTCXX: c++
+2026-12-03T19:43:35.9454797Z   MAKE: make
+2026-12-03T19:43:35.9454987Z ##[endgroup]
+2026-12-03T19:43:35.9500446Z ##[start-action display=Run python -m pip install --disable-pip-version-check --target "$RUNNER_TEMP/cowgol-build-metadata" -r requirements-build.txt;id=__self.__run]
+2026-12-03T19:43:35.9540226Z ##[group]Run python -m pip install --disable-pip-version-check --target "$RUNNER_TEMP/cowgol-build-metadata" -r requirements-build.txt
+2026-12-03T19:43:35.9540981Z [36;1mpython -m pip install --disable-pip-version-check --target "$RUNNER_TEMP/cowgol-build-metadata" -r requirements-build.txt[0m
+2026-12-03T19:43:35.9541549Z [36;1mpython - <<'PY'[0m
+2026-12-03T19:43:35.9541879Z [36;1mimport os[0m
+2026-12-03T19:43:35.9542137Z [36;1mfrom pathlib import Path[0m
+2026-12-03T19:43:35.9542482Z [36;1mprefix = str(Path(os.environ['RUNNER_TEMP']) / 'cowgol-build-metadata')[0m
+2026-12-03T19:43:35.9542902Z [36;1mprevious = os.environ.get('PYTHONPATH')[0m
+2026-12-03T19:43:35.9543239Z [36;1mvalue = prefix + (os.pathsep + previous if previous else '')[0m
+2026-12-03T19:43:35.9543859Z [36;1mwith open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as stream:[0m
+2026-12-03T19:43:35.9544331Z [36;1m    stream.write('PYTHONPATH=' + value + '\n')[0m
+2026-12-03T19:43:35.9544649Z [36;1mPY[0m
+2026-12-03T19:43:36.4113020Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-03T19:43:36.4113643Z env:
+2026-12-03T19:43:36.4113941Z   CC: cc
+2026-12-03T19:43:36.4114182Z   HOSTCC: cc
+2026-12-03T19:43:36.4114387Z   CXX: c++
+2026-12-03T19:43:36.4114605Z   HOSTCXX: c++
+2026-12-03T19:43:36.4114830Z   MAKE: make
+2026-12-03T19:43:36.4115017Z ##[endgroup]
+2026-12-03T19:43:39.1370673Z Ignoring typing_extensions: markers 'python_version < "3.12"' don't match your environment
+2026-12-03T19:43:39.3341212Z Collecting dulwich==1.2.22 (from -r requirements-build.txt (line 4))
+2026-12-03T19:43:39.3674428Z   Downloading dulwich-1.2.22-py3-none-any.whl (763 kB)
+2026-12-03T19:43:39.4037018Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 763.6/763.6 kB 22.0 MB/s eta 0:00:00
+2026-12-03T19:43:39.4345134Z Collecting urllib3==2.8.0 (from -r requirements-build.txt (line 5))
+2026-12-03T19:43:39.4385690Z   Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+2026-12-03T19:43:39.4440201Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 135.7/135.7 kB 32.7 MB/s eta 0:00:00
+2026-12-03T19:43:39.6955645Z Installing collected packages: urllib3, dulwich
+2026-12-03T19:43:40.0818018Z Successfully installed dulwich-1.2.22 urllib3-2.8.0
+2026-12-03T19:43:40.1807885Z ##[end-action id=__self.__run;outcome=success;conclusion=success;duration_ms=4230]
+2026-12-03T19:43:40.1895574Z ##[group]Run actions/setup-python@v5
+2026-12-03T19:43:40.1895873Z with:
+2026-12-03T19:43:40.1896091Z   python-version: 3.12
+2026-12-03T19:43:40.1896318Z   check-latest: false
+2026-12-03T19:43:40.1898310Z   token: ***
+2026-12-03T19:43:40.1898522Z   update-environment: true
+2026-12-03T19:43:40.1898781Z   allow-prereleases: false
+2026-12-03T19:43:40.1899018Z   freethreaded: false
+2026-12-03T19:43:40.1899233Z env:
+2026-12-03T19:43:40.1899441Z   CC: cc
+2026-12-03T19:43:40.1899660Z   HOSTCC: cc
+2026-12-03T19:43:40.1899876Z   CXX: c++
+2026-12-03T19:43:40.1900075Z   HOSTCXX: c++
+2026-12-03T19:43:40.1900288Z   MAKE: make
+2026-12-03T19:43:40.1900550Z   PYTHONPATH: /home/runner/work/_temp/cowgol-build-metadata
+2026-12-03T19:43:40.1900844Z ##[endgroup]
+2026-12-03T19:43:40.2927395Z ##[group]Installed versions
+2026-12-03T19:43:40.3692233Z (node:2168) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T19:43:40.3693286Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T19:43:40.3693891Z Successfully set up CPython (3.12.16)
+2026-12-03T19:43:40.3694640Z ##[endgroup]
+2026-12-03T19:43:40.3821981Z ##[group]Run actions/download-artifact@v4
+2026-12-03T19:43:40.3822389Z with:
+2026-12-03T19:43:40.3822795Z   name: original-source-package-ubuntu-24.04
+2026-12-03T19:43:40.3823187Z   path: .obj/linux
+2026-12-03T19:43:40.3823724Z   merge-multiple: false
+2026-12-03T19:43:40.3824071Z   repository: CrispStrobe/cowgol
+2026-12-03T19:43:40.3824414Z   run-id: 47185085458
+2026-12-03T19:43:40.3824740Z env:
+2026-12-03T19:43:40.3825002Z   CC: cc
+2026-12-03T19:43:40.3825252Z   HOSTCC: cc
+2026-12-03T19:43:40.3825550Z   CXX: c++
+2026-12-03T19:43:40.3825813Z   HOSTCXX: c++
+2026-12-03T19:43:40.3826157Z   MAKE: make
+2026-12-03T19:43:40.3826521Z   PYTHONPATH: /home/runner/work/_temp/cowgol-build-metadata
+2026-12-03T19:43:40.3827032Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T19:43:40.3827649Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-03T19:43:40.3828205Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T19:43:40.3828880Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T19:43:40.3829383Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T19:43:40.3829894Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-03T19:43:40.3830330Z ##[endgroup]
+2026-12-03T19:43:40.5292589Z Downloading single artifact
+2026-12-03T19:43:40.5786605Z (node:2177) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T19:43:40.5787436Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T19:43:40.7538766Z Preparing to download the following artifacts:
+2026-12-03T19:43:40.7539776Z - original-source-package-ubuntu-24.04 (ID: 15765153601, Size: 867824, Expected Digest: sha256:406b9c6f9f6aab7989c2d76bffc68751c977bb5b3cc3f1fa20b1edf040b164cc)
+2026-12-03T19:43:41.0358878Z Redirecting to blob download url: https://productionresultssa31.blob.core.windows.net/actions-results/79690c2d-75e3-845b-bf7f-b07958a93ee8/workflow-job-run-cff165e3-ae14-5480-aada-05ae7a85f8f1/artifacts/b6a4083dfca1031d64761535f020196995475d68bbf1a750c6ec2f5c8c102a85.zip
+2026-12-03T19:43:41.0360311Z Starting download of artifact to: /home/runner/work/cowgol/cowgol/.obj/linux
+2026-12-03T19:43:41.1012056Z (node:2177) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-03T19:43:41.1433700Z SHA256 digest of downloaded artifact is 406b9c6f9f6aab7989c2d76bffc68751c977bb5b3cc3f1fa20b1edf040b164cc
+2026-12-03T19:43:41.1434195Z Artifact download completed successfully.
+2026-12-03T19:43:41.1434606Z Total of 1 artifact(s) downloaded
+2026-12-03T19:43:41.1438357Z Download artifact has finished successfully
+2026-12-03T19:43:41.1553823Z ##[group]Run actions/download-artifact@v4
+2026-12-03T19:43:41.1554115Z with:
+2026-12-03T19:43:41.1554393Z   name: original-source-package-macos-15-intel
+2026-12-03T19:43:41.1554681Z   path: .obj/macos
+2026-12-03T19:43:41.1554948Z   merge-multiple: false
+2026-12-03T19:43:41.1555212Z   repository: CrispStrobe/cowgol
+2026-12-03T19:43:41.1555454Z   run-id: 47185085458
+2026-12-03T19:43:41.1555697Z env:
+2026-12-03T19:43:41.1555927Z   CC: cc
+2026-12-03T19:43:41.1556146Z   HOSTCC: cc
+2026-12-03T19:43:41.1556365Z   CXX: c++
+2026-12-03T19:43:41.1556564Z   HOSTCXX: c++
+2026-12-03T19:43:41.1556847Z   MAKE: make
+2026-12-03T19:43:41.1557144Z   PYTHONPATH: /home/runner/work/_temp/cowgol-build-metadata
+2026-12-03T19:43:41.1557516Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T19:43:41.1557897Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-03T19:43:41.1558298Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T19:43:41.1558838Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T19:43:41.1559238Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T19:43:41.1559642Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-03T19:43:41.1559965Z ##[endgroup]
+2026-12-03T19:43:41.2711791Z Downloading single artifact
+2026-12-03T19:43:41.2824061Z (node:2190) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T19:43:41.3908167Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T19:43:41.3922000Z Preparing to download the following artifacts:
+2026-12-03T19:43:41.3922775Z - original-source-package-macos-15-intel (ID: 15766915195, Size: 867824, Expected Digest: sha256:f2605fd3617f37349b231650c73117c5d43281547d7085dc8010ac7d187373dd)
+2026-12-03T19:43:41.6098968Z Redirecting to blob download url: https://productionresultssa31.blob.core.windows.net/actions-results/79690c2d-75e3-845b-bf7f-b07958a93ee8/workflow-job-run-5a96489a-59b2-5733-988e-6b396b362749/artifacts/e264f1c75cdc2c000490ce375cb7269d0139964d3b773aea55c0a0d73e25ee3f.zip
+2026-12-03T19:43:41.6100320Z Starting download of artifact to: /home/runner/work/cowgol/cowgol/.obj/macos
+2026-12-03T19:43:41.6733075Z (node:2190) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-03T19:43:41.7247534Z SHA256 digest of downloaded artifact is f2605fd3617f37349b231650c73117c5d43281547d7085dc8010ac7d187373dd
+2026-12-03T19:43:41.7248023Z Artifact download completed successfully.
+2026-12-03T19:43:41.7248471Z Total of 1 artifact(s) downloaded
+2026-12-03T19:43:41.7250810Z Download artifact has finished successfully
+2026-12-03T19:43:41.7344990Z ##[group]Run python3 tests/cpm-wasm/compare-builds.py .obj/linux .obj/macos \
+2026-12-03T19:43:41.7345492Z [36;1mpython3 tests/cpm-wasm/compare-builds.py .obj/linux .obj/macos \[0m
+2026-12-03T19:43:41.7345994Z [36;1m  --source-commit "$GITHUB_SHA" --output .obj/cross-host-comparison.json[0m
+2026-12-03T19:43:41.7765277Z shell: /usr/bin/bash -e {0}
+2026-12-03T19:43:41.7765843Z env:
+2026-12-03T19:43:41.7766112Z   CC: cc
+2026-12-03T19:43:41.7766332Z   HOSTCC: cc
+2026-12-03T19:43:41.7766592Z   CXX: c++
+2026-12-03T19:43:41.7766801Z   HOSTCXX: c++
+2026-12-03T19:43:41.7767088Z   MAKE: make
+2026-12-03T19:43:41.7767397Z   PYTHONPATH: /home/runner/work/_temp/cowgol-build-metadata
+2026-12-03T19:43:41.7767796Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T19:43:41.7768214Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-03T19:43:41.7768602Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T19:43:41.7769094Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T19:43:41.7769481Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T19:43:41.7769837Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-03T19:43:41.7770323Z ##[endgroup]
+2026-12-03T19:43:43.0081359Z {
+2026-12-03T19:43:43.0081914Z   "schemaVersion": 1,
+2026-12-03T19:43:43.0082342Z   "scope": "byte-identical independent original-source builds",
+2026-12-03T19:43:43.0082822Z   "sourceCommit": "a97a731963c29822adfaa33318379e9234b9e6aa",
+2026-12-03T19:43:43.0083660Z   "compilerVersion": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.64 (a1fe3902bf73a3802eae0357d273d0e37ea79898)",
+2026-12-03T19:43:43.0084160Z   "comparedBuilds": 2,
+2026-12-03T19:43:43.0084464Z   "sourceInputs": 682,
+2026-12-03T19:43:43.0084702Z   "generatedInputs": [
+2026-12-03T19:43:43.0084976Z     {
+2026-12-03T19:43:43.0085201Z       "path": "COPYING",
+2026-12-03T19:43:43.0085437Z       "size": 1301,
+2026-12-03T19:43:43.0085843Z       "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+2026-12-03T19:43:43.0086178Z     },
+2026-12-03T19:43:43.0086445Z     {
+2026-12-03T19:43:43.0086672Z       "path": "COPYING.brickwright",
+2026-12-03T19:43:43.0086963Z       "size": 1698,
+2026-12-03T19:43:43.0087295Z       "sha256": "35f59742bfd31757a93484a451a1a6594f33b5bbd159024710023ed80e75c77e"
+2026-12-03T19:43:43.0087639Z     },
+2026-12-03T19:43:43.0087850Z     {
+2026-12-03T19:43:43.0088086Z       "path": "COPYING.compiler-rt",
+2026-12-03T19:43:43.0088366Z       "size": 16708,
+2026-12-03T19:43:43.0088707Z       "sha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d"
+2026-12-03T19:43:43.0089063Z     },
+2026-12-03T19:43:43.0089255Z     {
+2026-12-03T19:43:43.0089495Z       "path": "COPYING.emscripten",
+2026-12-03T19:43:43.0089752Z       "size": 5093,
+2026-12-03T19:43:43.0090093Z       "sha256": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86"
+2026-12-03T19:43:43.0090459Z     },
+2026-12-03T19:43:43.0090658Z     {
+2026-12-03T19:43:43.0090914Z       "path": "COPYING.libcxx",
+2026-12-03T19:43:43.0091156Z       "size": 16703,
+2026-12-03T19:43:43.0091513Z       "sha256": "539dd7aed86e8a4f12cbdd0e6c50c189c7d74847e4fecc64ce2c6ee3a01da38b"
+2026-12-03T19:43:43.0091858Z     },
+2026-12-03T19:43:43.0092052Z     {
+2026-12-03T19:43:43.0092308Z       "path": "COPYING.libcxxabi",
+2026-12-03T19:43:43.0092564Z       "size": 16706,
+2026-12-03T19:43:43.0092892Z       "sha256": "e2b35be49f7284a45b7baca8fc7b3ab7440e7902392b2528a457816b5bb2a15c"
+2026-12-03T19:43:43.0093258Z     },
+2026-12-03T19:43:43.0093608Z     {
+2026-12-03T19:43:43.0093874Z       "path": "COPYING.musl",
+2026-12-03T19:43:43.0094159Z       "size": 6204,
+2026-12-03T19:43:43.0094476Z       "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af"
+2026-12-03T19:43:43.0094836Z     },
+2026-12-03T19:43:43.0095527Z     {
+2026-12-03T19:43:43.0095795Z       "path": "board-host.mjs",
+2026-12-03T19:43:43.0096263Z       "size": 14925,
+2026-12-03T19:43:43.0096601Z       "sha256": "370bd1f712225e9746e1b637a3510e0af5196bd46b4489430c4fce51e1eb5b12"
+2026-12-03T19:43:43.0097005Z     },
+2026-12-03T19:43:43.0097223Z     {
+2026-12-03T19:43:43.0097478Z       "path": "build.json",
+2026-12-03T19:43:43.0097726Z       "size": 885,
+2026-12-03T19:43:43.0098047Z       "sha256": "e2659bcb253b75c3c526e6d9da878e8ce7400b1a78fbdc40831a5749bdf95c07"
+2026-12-03T19:43:43.0098392Z     },
+2026-12-03T19:43:43.0098622Z     {
+2026-12-03T19:43:43.0098832Z       "path": "cowasm-8080.c",
+2026-12-03T19:43:43.0099113Z       "size": 285867,
+2026-12-03T19:43:43.0099435Z       "sha256": "bb381b99da4c8b3b04a859a1aad5f60745e1be7fb5d8cd1cdc7ce42bd5465bca"
+2026-12-03T19:43:43.0099795Z     },
+2026-12-03T19:43:43.0100013Z     {
+2026-12-03T19:43:43.0100217Z       "path": "cowasm-z80.c",
+2026-12-03T19:43:43.0100489Z       "size": 424110,
+2026-12-03T19:43:43.0100796Z       "sha256": "986f7b515922145ed3e81b20f283a21b18d4c4bbf48ada8716c3229399b9ba45"
+2026-12-03T19:43:43.0101181Z     },
+2026-12-03T19:43:43.0101376Z     {
+2026-12-03T19:43:43.0101572Z       "path": "cowbe-8080.c",
+2026-12-03T19:43:43.0101955Z       "size": 528341,
+2026-12-03T19:43:43.0102269Z       "sha256": "2de0984fc273150a6f08d872e1199e5722f7e46256013b4ca1a24200e4f95464"
+2026-12-03T19:43:43.0102734Z     },
+2026-12-03T19:43:43.0102929Z     {
+2026-12-03T19:43:43.0103170Z       "path": "cowbe-z80.c",
+2026-12-03T19:43:43.0103662Z       "size": 628385,
+2026-12-03T19:43:43.0103965Z       "sha256": "8ac7a370eeaba58731743235310eea72f63a06af50db8da078a00546c6d112fc"
+2026-12-03T19:43:43.0104397Z     },
+2026-12-03T19:43:43.0104592Z     {
+2026-12-03T19:43:43.0104835Z       "path": "cowfe-16bit.c",
+2026-12-03T19:43:43.0105073Z       "size": 756250,
+2026-12-03T19:43:43.0105400Z       "sha256": "bc6ff8ddee97e4725da2a28625e3e724bdca822f2c1322d806c79be2bcfb6862"
+2026-12-03T19:43:43.0105775Z     },
+2026-12-03T19:43:43.0105980Z     {
+2026-12-03T19:43:43.0106211Z       "path": "cowgol-cpm.mjs",
+2026-12-03T19:43:43.0106498Z       "size": 29406,
+2026-12-03T19:43:43.0106815Z       "sha256": "d0118335a33f954730511cf82d8b26a489b940ce4756681299107302d79e737b"
+2026-12-03T19:43:43.0107169Z     },
+2026-12-03T19:43:43.0107421Z     {
+2026-12-03T19:43:43.0107634Z       "path": "cowgol.h",
+2026-12-03T19:43:43.0107898Z       "size": 2337,
+2026-12-03T19:43:43.0108228Z       "sha256": "eabb40181fdccbb3bb66218671b64dd5c64c3de8105005cca1143e0398e3423b"
+2026-12-03T19:43:43.0108581Z     },
+2026-12-03T19:43:43.0108786Z     {
+2026-12-03T19:43:43.0108992Z       "path": "cowlink-ncpm.c",
+2026-12-03T19:43:43.0109279Z       "size": 167966,
+2026-12-03T19:43:43.0109596Z       "sha256": "39c95031ace183627de2027d567f7d2186ea8886c13a894b1bcfc1ff0626caaf"
+2026-12-03T19:43:43.0109935Z     },
+2026-12-03T19:43:43.0110156Z     {
+2026-12-03T19:43:43.0110385Z       "path": "cowlink-ncpmz.c",
+2026-12-03T19:43:43.0110667Z       "size": 167961,
+2026-12-03T19:43:43.0110967Z       "sha256": "8ec52f5864b76cc1bad3efa4a21901fac537309211db662c46e10c51b3021d7d"
+2026-12-03T19:43:43.0111329Z     },
+2026-12-03T19:43:43.0111532Z     {
+2026-12-03T19:43:43.0111757Z       "path": "rebuild.py",
+2026-12-03T19:43:43.0112028Z       "size": 4717,
+2026-12-03T19:43:43.0112327Z       "sha256": "43cbef0031d58a5f10cb83025a8d5700a0450754a522db324f137424123963a4"
+2026-12-03T19:43:43.0112656Z     },
+2026-12-03T19:43:43.0112898Z     {
+2026-12-03T19:43:43.0113097Z       "path": "runtime.json",
+2026-12-03T19:43:43.0113517Z       "size": 69910,
+2026-12-03T19:43:43.0113836Z       "sha256": "a343025cb23019ba30c9809e86d983ed4c018ee9549b0baf316ada0774e59032"
+2026-12-03T19:43:43.0114185Z     }
+2026-12-03T19:43:43.0114429Z   ],
+2026-12-03T19:43:43.0114645Z   "runtimeObjects": [
+2026-12-03T19:43:43.0114900Z     {
+2026-12-03T19:43:43.0115111Z       "path": "/cowgol/rt/cpm/cowgol.coo",
+2026-12-03T19:43:43.0115399Z       "size": 15692,
+2026-12-03T19:43:43.0115747Z       "sha256": "9a399442cb2c81fe69364464bb6c1a2daea6061484a54c607292e6b3d71cfc65"
+2026-12-03T19:43:43.0116084Z     },
+2026-12-03T19:43:43.0116276Z     {
+2026-12-03T19:43:43.0116639Z       "path": "/cowgol/rt/cpmz/cowgol.coo",
+2026-12-03T19:43:43.0116933Z       "size": 8406,
+2026-12-03T19:43:43.0117264Z       "sha256": "f875590c436c6f6897ea1d2aade261a11831074f865a3042acb85b5084c9f85e"
+2026-12-03T19:43:43.0117621Z     }
+2026-12-03T19:43:43.0117852Z   ],
+2026-12-03T19:43:43.0118119Z   "files": [
+2026-12-03T19:43:43.0118327Z     {
+2026-12-03T19:43:43.0118564Z       "path": "COPYING",
+2026-12-03T19:43:43.0118906Z       "size": 1301,
+2026-12-03T19:43:43.0119217Z       "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+2026-12-03T19:43:43.0119607Z     },
+2026-12-03T19:43:43.0119798Z     {
+2026-12-03T19:43:43.0120013Z       "path": "COPYING.brickwright",
+2026-12-03T19:43:43.0120304Z       "size": 1698,
+2026-12-03T19:43:43.0120586Z       "sha256": "35f59742bfd31757a93484a451a1a6594f33b5bbd159024710023ed80e75c77e"
+2026-12-03T19:43:43.0120972Z     },
+2026-12-03T19:43:43.0121166Z     {
+2026-12-03T19:43:43.0121393Z       "path": "COPYING.compiler-rt",
+2026-12-03T19:43:43.0121677Z       "size": 16708,
+2026-12-03T19:43:43.0122004Z       "sha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d"
+2026-12-03T19:43:43.0122365Z     },
+2026-12-03T19:43:43.0122547Z     {
+2026-12-03T19:43:43.0122852Z       "path": "COPYING.emscripten",
+2026-12-03T19:43:43.0123147Z       "size": 5093,
+2026-12-03T19:43:43.0123637Z       "sha256": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86"
+2026-12-03T19:43:43.0124010Z     },
+2026-12-03T19:43:43.0124217Z     {
+2026-12-03T19:43:43.0124439Z       "path": "COPYING.libcxx",
+2026-12-03T19:43:43.0124722Z       "size": 16703,
+2026-12-03T19:43:43.0125054Z       "sha256": "539dd7aed86e8a4f12cbdd0e6c50c189c7d74847e4fecc64ce2c6ee3a01da38b"
+2026-12-03T19:43:43.0125383Z     },
+2026-12-03T19:43:43.0125613Z     {
+2026-12-03T19:43:43.0125824Z       "path": "COPYING.libcxxabi",
+2026-12-03T19:43:43.0126120Z       "size": 16706,
+2026-12-03T19:43:43.0126438Z       "sha256": "e2b35be49f7284a45b7baca8fc7b3ab7440e7902392b2528a457816b5bb2a15c"
+2026-12-03T19:43:43.0126766Z     },
+2026-12-03T19:43:43.0126994Z     {
+2026-12-03T19:43:43.0127219Z       "path": "COPYING.musl",
+2026-12-03T19:43:43.0127502Z       "size": 6204,
+2026-12-03T19:43:43.0127801Z       "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af"
+2026-12-03T19:43:43.0128117Z     },
+2026-12-03T19:43:43.0128352Z     {
+2026-12-03T19:43:43.0128620Z       "path": "board-host.mjs",
+2026-12-03T19:43:43.0128907Z       "size": 14925,
+2026-12-03T19:43:43.0129215Z       "sha256": "370bd1f712225e9746e1b637a3510e0af5196bd46b4489430c4fce51e1eb5b12"
+2026-12-03T19:43:43.0129539Z     },
+2026-12-03T19:43:43.0129786Z     {
+2026-12-03T19:43:43.0129985Z       "path": "cowasm-8080.mjs",
+2026-12-03T19:43:43.0130257Z       "size": 60917,
+2026-12-03T19:43:43.0130586Z       "sha256": "02d8cb665e8d753477f9882c542b919de416ce6cd1c787949893fef6bff3ca53"
+2026-12-03T19:43:43.0130923Z     },
+2026-12-03T19:43:43.0131162Z     {
+2026-12-03T19:43:43.0131378Z       "path": "cowasm-8080.wasm",
+2026-12-03T19:43:43.0131632Z       "size": 51993,
+2026-12-03T19:43:43.0131946Z       "sha256": "947f090343f0709fa7138f5284fdae85ea7e22f8632615791c2c81fddbd56ab4"
+2026-12-03T19:43:43.0132305Z     },
+2026-12-03T19:43:43.0132533Z     {
+2026-12-03T19:43:43.0132750Z       "path": "cowasm-z80.mjs",
+2026-12-03T19:43:43.0132984Z       "size": 60915,
+2026-12-03T19:43:43.0133457Z       "sha256": "e06d11b45902aa6eccb291c93f8c6d7b3477b79edbce309958e184eefd7ddeb2"
+2026-12-03T19:43:43.0133827Z     },
+2026-12-03T19:43:43.0134039Z     {
+2026-12-03T19:43:43.0134277Z       "path": "cowasm-z80.wasm",
+2026-12-03T19:43:43.0134523Z       "size": 69144,
+2026-12-03T19:43:43.0134890Z       "sha256": "e6c316daf46098ee21fbd7d51daa62ba4a8a2ad48fbf90efff47f5ccc58abb6b"
+2026-12-03T19:43:43.0135225Z     },
+2026-12-03T19:43:43.0135405Z     {
+2026-12-03T19:43:43.0135663Z       "path": "cowbe-8080.mjs",
+2026-12-03T19:43:43.0135906Z       "size": 60915,
+2026-12-03T19:43:43.0136347Z       "sha256": "cc9242effb89d6402cd2fcefab9ecba8773c54762f0acb4ae602c37fe09f777a"
+2026-12-03T19:43:43.0136689Z     },
+2026-12-03T19:43:43.0136891Z     {
+2026-12-03T19:43:43.0137134Z       "path": "cowbe-8080.wasm",
+2026-12-03T19:43:43.0137367Z       "size": 103652,
+2026-12-03T19:43:43.0137756Z       "sha256": "5cd32f022cc56bb3446fabbfd2d381f3a0d7663fe065e87ee90ca7f8c3277f92"
+2026-12-03T19:43:43.0138088Z     },
+2026-12-03T19:43:43.0138292Z     {
+2026-12-03T19:43:43.0138568Z       "path": "cowbe-z80.mjs",
+2026-12-03T19:43:43.0138936Z       "size": 60913,
+2026-12-03T19:43:43.0139298Z       "sha256": "043d1e2354dc688e8d85ab5182dcb5ff645b103b08911c1149a4791b2733da51"
+2026-12-03T19:43:43.0139611Z     },
+2026-12-03T19:43:43.0139852Z     {
+2026-12-03T19:43:43.0140077Z       "path": "cowbe-z80.wasm",
+2026-12-03T19:43:43.0140347Z       "size": 120061,
+2026-12-03T19:43:43.0140650Z       "sha256": "79f5a57d843ef0374f8366252fad7c77fa1195b9719ee7fd58239d55c2425b34"
+2026-12-03T19:43:43.0140971Z     },
+2026-12-03T19:43:43.0141200Z     {
+2026-12-03T19:43:43.0141415Z       "path": "cowfe-16bit.mjs",
+2026-12-03T19:43:43.0141707Z       "size": 60917,
+2026-12-03T19:43:43.0142011Z       "sha256": "dddd863b54538849d8a3451106e325a8afaed0d6042621fa5780fc586949dc40"
+2026-12-03T19:43:43.0142344Z     },
+2026-12-03T19:43:43.0142637Z     {
+2026-12-03T19:43:43.0142849Z       "path": "cowfe-16bit.wasm",
+2026-12-03T19:43:43.0143105Z       "size": 130668,
+2026-12-03T19:43:43.0143574Z       "sha256": "cff672a2a088f2acc0c60b9aa4e4348cea3b8d411fe62a9f29037f1cefba1bcc"
+2026-12-03T19:43:43.0143943Z     },
+2026-12-03T19:43:43.0144180Z     {
+2026-12-03T19:43:43.0144403Z       "path": "cowgol-cpm.mjs",
+2026-12-03T19:43:43.0144644Z       "size": 29406,
+2026-12-03T19:43:43.0144965Z       "sha256": "d0118335a33f954730511cf82d8b26a489b940ce4756681299107302d79e737b"
+2026-12-03T19:43:43.0145317Z     },
+2026-12-03T19:43:43.0145525Z     {
+2026-12-03T19:43:43.0145761Z       "path": "cowlink-ncpm.mjs",
+2026-12-03T19:43:43.0146011Z       "size": 60919,
+2026-12-03T19:43:43.0146366Z       "sha256": "952b69257ddc7775efbb6fdf2c0e29c5c59d7bf6e7c3edf2e5be9fd349414a7b"
+2026-12-03T19:43:43.0146712Z     },
+2026-12-03T19:43:43.0146934Z     {
+2026-12-03T19:43:43.0147151Z       "path": "cowlink-ncpm.wasm",
+2026-12-03T19:43:43.0147405Z       "size": 33093,
+2026-12-03T19:43:43.0147769Z       "sha256": "fff9aadf65372680aed3459c148b3d8eec17e097ef03552e6878b4cf7bb77fad"
+2026-12-03T19:43:43.0148105Z     },
+2026-12-03T19:43:43.0148336Z     {
+2026-12-03T19:43:43.0148547Z       "path": "cowlink-ncpmz.mjs",
+2026-12-03T19:43:43.0148785Z       "size": 60921,
+2026-12-03T19:43:43.0149162Z       "sha256": "15736af92abf4c530f8a76a8118ff8cec3d4ac1df2fa18ed68920e04071cd0d7"
+2026-12-03T19:43:43.0149495Z     },
+2026-12-03T19:43:43.0149698Z     {
+2026-12-03T19:43:43.0149937Z       "path": "cowlink-ncpmz.wasm",
+2026-12-03T19:43:43.0150191Z       "size": 33093,
+2026-12-03T19:43:43.0150540Z       "sha256": "d5370b658854ddeb47497644bda4d3e0810537c5b0a2da512e1907eb9dd1289a"
+2026-12-03T19:43:43.0150855Z     },
+2026-12-03T19:43:43.0151063Z     {
+2026-12-03T19:43:43.0151302Z       "path": "manifest.json",
+2026-12-03T19:43:43.0151573Z       "size": 160915,
+2026-12-03T19:43:43.0151906Z       "sha256": "03236b4020d72acf9142a03d958c5461ba87c1f7a0d4bd0be5ec3a4e5e629ac5"
+2026-12-03T19:43:43.0152245Z     },
+2026-12-03T19:43:43.0152446Z     {
+2026-12-03T19:43:43.0152672Z       "path": "runtime.json",
+2026-12-03T19:43:43.0152951Z       "size": 69910,
+2026-12-03T19:43:43.0153256Z       "sha256": "a343025cb23019ba30c9809e86d983ed4c018ee9549b0baf316ada0774e59032"
+2026-12-03T19:43:43.0153765Z     },
+2026-12-03T19:43:43.0153962Z     {
+2026-12-03T19:43:43.0154219Z       "path": "sources.tar.gz",
+2026-12-03T19:43:43.0154478Z       "size": 516145,
+2026-12-03T19:43:43.0154814Z       "sha256": "b750a41461b06a7b7c347a2ff832ff9ac15c03e0b1f5d0a526ec2e8e88147b1b"
+2026-12-03T19:43:43.0155182Z     }
+2026-12-03T19:43:43.0155379Z   ]
+2026-12-03T19:43:43.0155624Z }
+2026-12-03T19:43:43.0278831Z ##[group]Run actions/upload-artifact@v4
+2026-12-03T19:43:43.0279152Z with:
+2026-12-03T19:43:43.0279417Z   name: original-source-cross-host-comparison
+2026-12-03T19:43:43.0279775Z   path: .obj/cross-host-comparison.json
+2026-12-03T19:43:43.0280081Z   if-no-files-found: error
+2026-12-03T19:43:43.0280336Z   compression-level: 6
+2026-12-03T19:43:43.0280633Z   overwrite: false
+2026-12-03T19:43:43.0280862Z   include-hidden-files: false
+2026-12-03T19:43:43.0281172Z env:
+2026-12-03T19:43:43.0281383Z   CC: cc
+2026-12-03T19:43:43.0281607Z   HOSTCC: cc
+2026-12-03T19:43:43.0281847Z   CXX: c++
+2026-12-03T19:43:43.0282055Z   HOSTCXX: c++
+2026-12-03T19:43:43.0282295Z   MAKE: make
+2026-12-03T19:43:43.0282589Z   PYTHONPATH: /home/runner/work/_temp/cowgol-build-metadata
+2026-12-03T19:43:43.0282996Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T19:43:43.0283605Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-03T19:43:43.0284136Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T19:43:43.0284496Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T19:43:43.0285030Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T19:43:43.0285389Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-03T19:43:43.0285756Z ##[endgroup]
+2026-12-03T19:43:43.1561665Z (node:2204) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T19:43:43.1562529Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T19:43:43.1596082Z With the provided path, there will be 1 file uploaded
+2026-12-03T19:43:43.1599485Z Artifact name is valid!
+2026-12-03T19:43:43.1600070Z Root directory input is valid!
+2026-12-03T19:43:43.4204266Z Beginning upload of artifact content to blob storage
+2026-12-03T19:43:43.4811106Z (node:2204) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-03T19:43:43.5228685Z Uploaded bytes 2369
+2026-12-03T19:43:43.5397356Z Finished uploading artifact content to blob storage!
+2026-12-03T19:43:43.5398141Z SHA256 digest of uploaded artifact zip is ff0252e43ede015365d702ee83c775bb0bed1233ec252f660de2572eccc1b113
+2026-12-03T19:43:43.5399053Z Finalizing artifact upload
+2026-12-03T19:43:43.9808000Z Artifact original-source-cross-host-comparison.zip successfully finalized. Artifact ID 15766915796
+2026-12-03T19:43:43.9808892Z Artifact original-source-cross-host-comparison has been successfully uploaded! Final size is 2369 bytes. Artifact ID is 15766915796
+2026-12-03T19:43:43.9814434Z Artifact download URL: https://github.com/CrispStrobe/cowgol/actions/runs/47185085458/artifacts/15766915796
+2026-12-03T19:43:43.9939683Z Post job cleanup.
+2026-12-03T19:43:44.0856934Z (node:2218) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T19:43:44.0857474Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T19:43:44.0984738Z Post job cleanup.
+2026-12-03T19:43:44.1672319Z [command]/usr/bin/git version
+2026-12-03T19:43:44.1706434Z git version 2.56.1
+2026-12-03T19:43:44.1737675Z Temporarily overriding HOME='/home/runner/work/_temp/bd6caa67-6bd0-4f12-ab97-5376f7499daf' before making global git config changes
+2026-12-03T19:43:44.1738572Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T19:43:44.1742625Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cowgol/cowgol
+2026-12-03T19:43:44.1775846Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T19:43:44.1800975Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T19:43:44.1976420Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T19:43:44.2000143Z http.https://github.com/.extraheader
+2026-12-03T19:43:44.2009040Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-03T19:43:44.2048717Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T19:43:44.2234980Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T19:43:44.2259611Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T19:43:44.2548060Z Cleaning up orphan processes
+2026-12-03T19:43:44.2799335Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/download-artifact@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

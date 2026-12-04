@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "scope": "Independent audit of the successful current-candidate hosted Linux x86_64 desktop SDK artifact and complete command logs",
+  "auditedUtc": "2026-12-03 19:35:37 UTC",
+  "source": {
+    "candidateCommit": "b6f0951188ecd6ca52b7c9b35bdfedc9299471f3",
+    "executedPreviewCommit": "a97a731963c29822adfaa33318379e9234b9e6aa",
+    "tree": "bb512d66368bed3f42ea075525b5ae8d64a8867e",
+    "previewParents": [
+      "009f142671e9c45aab8bb97e9d215f0379c9a0a1",
+      "b6f0951188ecd6ca52b7c9b35bdfedc9299471f3"
+    ],
+    "dirty": false
+  },
+  "github": {
+    "repository": "CrispStrobe/cowgol",
+    "pullRequest": 74,
+    "runId": 47185085454,
+    "jobId": 144534715620,
+    "jobName": "desktop-sdk-linux-x86_64",
+    "conclusion": "success",
+    "artifactId": 15764949249
+  },
+  "originalArtifact": {
+    "bytes": 1623711,
+    "sha256": "20e9fc9b1ef3258a0ee9b51cb51c29c091619035beead6eeb643aea32ef0a359",
+    "members": 239,
+    "githubApiDigestSizeAndSourceMatch": true,
+    "allCrcAndExtractedBytesChecked": true
+  },
+  "archiveAuditPassed": true,
+  "hostedQualificationEvidenceAuditPassed": true,
+  "innerSdkArchives": {
+    "bytesEach": 737148,
+    "sha256": "c20b587fb97a50072e60e00d5d963729abc5a100f417932cfe4e22d9b0484e05",
+    "byteIdentical": true,
+    "payloadFiles": 24,
+    "members": 25,
+    "allMemberBytesSizesModesAndDatesVerified": true
+  },
+  "sourceBinding": {
+    "nonReportSourceRecords": 1017,
+    "allInventoryRecordsMatchExactGitBlobBytes": true,
+    "copiedPayloadFilesBoundToGit": 18,
+    "graphSourceRecordsVerified": 76,
+    "consumerInputHashRecordsBoundToGit": 95,
+    "actualConsumerInputFilesUploaded": false,
+    "internalSymlinkRecordsBoundToGit": 8
+  },
+  "nativePackagedStages": [
+    {
+      "stage": "cowfe",
+      "architecture": "x86_64",
+      "format": "ELF64 little-endian",
+      "machine": 62,
+      "type": "ET_EXEC",
+      "bytes": 787112,
+      "sha256": "46712a567cab0c30533b9005e2fd70bedfd68dbe5ccd844534b935b15dee7bd5",
+      "noDynamicOrInterpreterSegment": true,
+      "executableEntryValidated": true
+    },
+    {
+      "stage": "cowbe",
+      "architecture": "x86_64",
+      "format": "ELF64 little-endian",
+      "machine": 62,
+      "type": "ET_EXEC",
+      "bytes": 500312,
+      "sha256": "7d8d2e902f8c284ad587f8a9a05f9810cd4578d9f91003c6ee1f1438329ce65f",
+      "noDynamicOrInterpreterSegment": true,
+      "executableEntryValidated": true
+    },
+    {
+      "stage": "cowlink",
+      "architecture": "x86_64",
+      "format": "ELF64 little-endian",
+      "machine": 62,
+      "type": "ET_EXEC",
+      "bytes": 218600,
+      "sha256": "e71d69ea415159deafdc46adb251e223385c699046e5364c3d5d6bd63853761d",
+      "noDynamicOrInterpreterSegment": true,
+      "executableEntryValidated": true
+    },
+    {
+      "stage": "cowwrap",
+      "architecture": "x86_64",
+      "format": "ELF64 little-endian",
+      "machine": 62,
+      "type": "ET_EXEC",
+      "bytes": 141800,
+      "sha256": "effa47d2dadcae15dc99030813482ffceb22bb620910655a4ec41700e2f89e27",
+      "noDynamicOrInterpreterSegment": true,
+      "executableEntryValidated": true
+    }
+  ],
+  "fixedPointRecords": [
+    {
+      "stage": "cowfe",
+      "sha256": "cd779f195d6482864feda53502d91e08577201d0057b0253619e6eef9d6a94fc",
+      "recordMatchesExactGitBootstrap": true,
+      "threeGeneratedSourceBytesPresent": false
+    },
+    {
+      "stage": "cowbe",
+      "sha256": "95dd0589bfc1bc4bfc1c74faf3d77d30ef593e1e99557a07c065577b5433b8d1",
+      "recordMatchesExactGitBootstrap": true,
+      "threeGeneratedSourceBytesPresent": false
+    },
+    {
+      "stage": "cowlink",
+      "sha256": "da37750e146c460b64550ddeab2ac1bfdf7ae00964f0681ebeb494a829195fcb",
+      "recordMatchesExactGitBootstrap": true,
+      "threeGeneratedSourceBytesPresent": false
+    },
+    {
+      "stage": "cowwrap",
+      "sha256": "f322f4f869439de2e7ef2f89d45db483fea43be6cb8daa01c8593eb3378adb6d",
+      "recordMatchesExactGitBootstrap": true,
+      "threeGeneratedSourceBytesPresent": false
+    }
+  ],
+  "provider": {
+    "profile": "clang-lld-static-musl",
+    "architecture": "x86_64",
+    "compilerVersion": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+    "linkerVersion": "Ubuntu LLD 18.1.3 (compatible with GNU linkers)",
+    "providerRuntimeAndHeaderIdentitiesRecorded": true,
+    "remoteInstalledBytesAvailableForIndependentRehash": false
+  },
+  "executionEvidence": {
+    "receiptSha256": "10dd5d4486879dba77fa4fc130786522bfc125aa767edc1d72219b76116c0c33",
+    "host": {
+      "system": "Linux",
+      "architecture": "x86_64",
+      "runnerArchitecture": "X64"
+    },
+    "recordedNativeExecutions": 51,
+    "owningSuiteFixtures": 46,
+    "commandRecords": 116,
+    "rawLogFilesHashed": 232,
+    "allRecordedExecutionsExitZeroExactStdoutEmptyStderr": true,
+    "actualConsumerProgramImagesUploaded": false,
+    "referencePolicy": {
+      "stdout": "exact",
+      "referenceNewlines": "CRLF to LF",
+      "exitStatus": 0,
+      "stderr": "empty"
+    },
+    "rawReferenceHashesVerified": 46,
+    "expectedOnlyCRLFCanonicalized": [
+      "nested-calls"
+    ],
+    "controlsPassed": 10,
+    "controlFailureDiagnosticsVerified": 9,
+    "preservedOutputHashRecordsMatchKnownSentinels": true,
+    "actualPreservedOutputBytesUploaded": false,
+    "wrongArchitectureSpecimen": {
+      "format": "ELF64 little-endian",
+      "machine": 183,
+      "type": "ET_EXEC",
+      "bytes": 23848,
+      "sha256": "893c2786a07ca6a1361f811391b44b25a7b5d748859e3d30784878bd72f4e78e",
+      "noDynamicOrInterpreterSegment": true,
+      "executableEntryValidated": true
+    },
+    "producerHiddenAndRelocatedRecorded": true,
+    "relocatedCommandPathsVerified": true,
+    "binaryFileRoundTripAssertedByCompletedSourceBoundHarness": true,
+    "binaryResultBytesUploaded": false,
+    "sameSourceBuildActions": 69
+  },
+  "focusedLocalControls": {
+    "scope": "Separate local synthetic/refusal controls on the exact public candidate; not hosted native Apple execution",
+    "sourceCommit": "b6f0951188ecd6ca52b7c9b35bdfedc9299471f3",
+    "sourceTree": "bb512d66368bed3f42ea075525b5ae8d64a8867e",
+    "methods": 43,
+    "suites": [
+      {
+        "suite": "test_desktop_sdk_package.py",
+        "returncode": 0,
+        "methods": 12
+      },
+      {
+        "suite": "test_desktop_sdk_driver.py",
+        "returncode": 0,
+        "methods": 26
+      },
+      {
+        "suite": "test_apple_cgen_host.py",
+        "returncode": 0,
+        "methods": 5
+      }
+    ],
+    "completeSuiteLogsChecked": true
+  },
+  "fullJobLog": {
+    "bytes": 41026,
+    "sha256": "8205b4db1092be8e85a7f56e447bd9cb2ac4e8355da1a2b93fa9b3d02ec83dcd"
+  },
+  "jobApiObservedUtc": "2026-12-03 19:32:48 UTC",
+  "limits": [
+    "The four packaged compiler images are present and independently parsed; ordinary consumer executables, emitted C and file outputs were not uploaded and cannot be rehashed here.",
+    "The four fixed-point records bind to exact Git bootstrap bytes; generated ncgen/nncgen C files were not uploaded for an independent three-way byte comparison.",
+    "The source inventory and consumer input hash records match Git objects; only the 18 copied source payloads are physically present inside the SDK.",
+    "Remote provider executables, runtime archives and header trees are not present on this auditor; their declared identities are retained without independent rehash claims.",
+    "Recorded source hiding, output preservation and binary-file checks are supported by the exact harness source and completed receipt; the remote filesystem is unavailable for independent inspection.",
+    "This successful current Linux x86_64 job does not by itself complete the 22-job gate or establish another platform, release publication or full dependency closure."
+  ]
+}

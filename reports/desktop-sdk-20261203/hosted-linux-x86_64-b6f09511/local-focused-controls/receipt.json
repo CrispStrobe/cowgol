@@ -1,0 +1,30 @@
+{
+  "sourceCommit": "b6f0951188ecd6ca52b7c9b35bdfedc9299471f3",
+  "sourceTree": "bb512d66368bed3f42ea075525b5ae8d64a8867e",
+  "sourceDirty": false,
+  "productionIdenticalTo": "2aee6396f4ab462b080ed3ae7838b05692cbe29e",
+  "changedPathsFromProductionCandidate": [
+    "reports/desktop-sdk-20261203/README.md",
+    "tests/test_desktop_sdk_driver.py"
+  ],
+  "suites": [
+    {
+      "suite": "test_desktop_sdk_package.py",
+      "returncode": 0,
+      "methods": 12
+    },
+    {
+      "suite": "test_desktop_sdk_driver.py",
+      "returncode": 0,
+      "methods": 26
+    },
+    {
+      "suite": "test_apple_cgen_host.py",
+      "returncode": 0,
+      "methods": 5
+    }
+  ],
+  "totalMethods": 43,
+  "sourceUnchanged": true,
+  "passed": true
+}

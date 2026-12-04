@@ -1,0 +1,23 @@
+{
+  "producer": "5534738ee28d4a86f6fc94ae1e361c88c1d6dbfe",
+  "tree": "2f98ed322efcd55cf3c81fd030b0984b093b574b",
+  "sdkSha256": "e2691b6f5278e97fbe02395e12ab7a5ccb90277817fea22083621de6d063d717",
+  "scope": "Independent real SDK driver review; C generation, not final native C execution",
+  "sourcePathCases": 7,
+  "includePrecedenceCases": 3,
+  "includedSourceAlias": {
+    "rc": 1,
+    "stderr": "cowgol SDK: output must not overwrite an input or provider: /workspace/scratch/f6e16d52676c/sdk-review/alias/header.coh\n",
+    "bytesPreserved": true
+  },
+  "invalidSourcePreservesOutput": {
+    "rc": 1,
+    "stderr": "COWFE: 4096kB free\n  > /workspace/scratch/f6e16d52676c/sdk-review/alias/example.cow\nerror: /workspace/scratch/f6e16d52676c/sdk-review/alias/example.cow: 1: unexpected NOT\ncowgol SDK: cowfe exited with status 1\n",
+    "bytesPreserved": true
+  },
+  "relocatedRecovery": {
+    "rc": 0,
+    "stderr": "",
+    "bytes": 5172
+  }
+}

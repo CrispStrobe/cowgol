@@ -1,0 +1,17 @@
+test_changed_provider_during_build_preserves_previous_archive (__main__.DesktopSDKPackageTests.test_changed_provider_during_build_preserves_previous_archive) ... ok
+test_changed_source_during_build_preserves_previous_archive (__main__.DesktopSDKPackageTests.test_changed_source_during_build_preserves_previous_archive) ... ok
+test_committed_absolute_or_escaping_source_links_reject_before_build_or_copy (__main__.DesktopSDKPackageTests.test_committed_absolute_or_escaping_source_links_reject_before_build_or_copy) ... ok
+test_each_of_four_fixed_points_is_required_before_publication (__main__.DesktopSDKPackageTests.test_each_of_four_fixed_points_is_required_before_publication) ... ok
+test_external_provider_cannot_be_replaced_by_archive (__main__.DesktopSDKPackageTests.test_external_provider_cannot_be_replaced_by_archive) ... ok
+test_failed_build_preserves_previous_archive (__main__.DesktopSDKPackageTests.test_failed_build_preserves_previous_archive) ... ok
+test_safe_tracked_relative_symlink_binds_literal_target_and_survives_source_copy (__main__.DesktopSDKPackageTests.test_safe_tracked_relative_symlink_binds_literal_target_and_survives_source_copy) ... ok
+test_same_producer_has_repeatable_archive_members_and_bytes (__main__.DesktopSDKPackageTests.test_same_producer_has_repeatable_archive_members_and_bytes) ... ok
+test_source_destination_is_rejected_before_build (__main__.DesktopSDKPackageTests.test_source_destination_is_rejected_before_build) ... ok
+test_symlink_and_hardlink_destinations_preserve_referent (__main__.DesktopSDKPackageTests.test_symlink_and_hardlink_destinations_preserve_referent) ... ok
+test_tracked_historical_report_cannot_be_replaced (__main__.DesktopSDKPackageTests.test_tracked_historical_report_cannot_be_replaced) ... ok
+test_tracked_source_link_edits_reject_snapshot_and_preserve_archive (__main__.DesktopSDKPackageTests.test_tracked_source_link_edits_reject_snapshot_and_preserve_archive) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.761s
+
+OK

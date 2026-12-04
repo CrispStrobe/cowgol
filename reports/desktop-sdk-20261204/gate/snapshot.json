@@ -1,0 +1,387 @@
+{
+  "observedAt": "2026-12-04 05:54:06 UTC",
+  "pr": 74,
+  "head": "ed295e700efdbdda202e9a24933da4400e856221",
+  "tree": "f1fbb13411ba262a55e6afaacdefec4c10fafc25",
+  "base": "8879575e15cb4313b99487f7c0a280fc94ac1fde",
+  "preview": "f117140d1210c9ea22fea2fb5cf2e3873a71d2cb",
+  "expectedJobs": 22,
+  "states": {
+    "counts": {
+      "queued": 16,
+      "success": 5
+    },
+    "missing": 1,
+    "adverse": [],
+    "running": []
+  },
+  "jobs": [
+    {
+      "name": "linux-arm",
+      "workflow": "Linux ARM/Thumb-2 LLVM provider",
+      "id": 144848505974,
+      "run_id": 47275610669,
+      "status": "queued",
+      "conclusion": null,
+      "head_sha": "ed295e700efdbdda202e9a24933da4400e856221",
+      "runner": "",
+      "runnerId": 0
+    },
+    {
+      "name": "desktop-cgen-macos-x86_64",
+      "workflow": "Native desktop Cgen SDKs",
+      "id": 144848506277,
+      "run_id": 47275610682,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "ed295e700efdbdda202e9a24933da4400e856221",
+      "runner": "GitHub Actions 1000548907",
+      "runnerId": 1000548907
+    },
+    {
+      "name": "desktop-sdk-linux-aarch64",
+      "workflow": "Native desktop Cgen SDKs",
+      "id": 144848506457,
+      "run_id": 47275610682,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "ed295e700efdbdda202e9a24933da4400e856221",
+      "runner": "GitHub Actions 1000548885",
+      "runnerId": 1000548885
+    },
+    {
+      "name": "desktop-cgen-macos-arm64",
+      "workflow": "Native desktop Cgen SDKs",
+      "id": 144848506513,
+      "run_id": 47275610682,
+      "status": "queued",
+      "conclusion": null,
+      "head_sha": "ed295e700efdbdda202e9a24933da4400e856221",
+      "runner": "",
+      "runnerId": 0
+    },
+    {
+      "name": "desktop-sdk-linux-x86_64",
+      "workflow": "Native desktop Cgen SDKs",
+      "id": 144848506552,
+      "run_id": 47275610682,
+      "status": "queued",
+      "conclusion": null,
+      "head_sha": "ed295e700efdbdda202e9a24933da4400e856221",
+      "runner": "",
+      "runnerId": 0
+    },
+    {
+      "name": "cgen-host",
+      "workflow": "Brickwright C bridge",
+      "id": 144848505665,
+      "run_id": 47275610762,
+      "status": "queued",
+      "conclusion": null,
+      "head_sha": "ed295e700efdbdda202e9a24933da4400e856221",
+      "runner": "",
+      "runnerId": 0
+    },
+    {
+      "name": "isolated-core",
+      "workflow": "Cowgol isolated core and bootstrap",
+      "id": 144848505564,
+      "run_id": 47275610677,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "ed295e700efdbdda202e9a24933da4400e856221",
+      "runner": "GitHub Actions 1000548892",
+      "runnerId": 1000548892
+    },
+    {
+      "name": "selected-targets",
+      "workflow": "Cowgol isolated core and bootstrap",
+      "id": 144848505846,
+      "run_id": 47275610677,
+      "status": "queued",
+      "conclusion": null,
+      "head_sha": "ed295e700efdbdda202e9a24933da4400e856221",
+      "runner": "",
+      "runnerId": 0
+    },
+    {
+      "name": "linux-native",
+      "workflow": "Direct native tools and static musl outputs",
+      "id": 144848505559,
+      "run_id": 47275610610,
+      "status": "queued",
+      "conclusion": null,
+      "head_sha": "ed295e700efdbdda202e9a24933da4400e856221",
+      "runner": "",
+      "runnerId": 0
+    },
+    {
+      "name": "linux-native-arm64",
+      "workflow": "Direct native tools and static musl outputs",
+      "id": 144848505829,
+      "run_id": 47275610610,
+      "status": "queued",
+      "conclusion": null,
+      "head_sha": "ed295e700efdbdda202e9a24933da4400e856221",
+      "runner": "",
+      "runnerId": 0
+    },
+    {
+      "name": "linux-i386",
+      "workflow": "Linux i386 LLVM provider",
+      "id": 144848506076,
+      "run_id": 47275610695,
+      "status": "queued",
+      "conclusion": null,
+      "head_sha": "ed295e700efdbdda202e9a24933da4400e856221",
+      "runner": "",
+      "runnerId": 0
+    },
+    {
+      "name": "Fresh compiler build and native COM comparison",
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "id": 144848505632,
+      "run_id": 47275610629,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "ed295e700efdbdda202e9a24933da4400e856221",
+      "runner": "GitHub Actions 1000548898",
+      "runnerId": 1000548898
+    },
+    {
+      "name": "Node 22 / ubuntu-24.04",
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "id": 144852322540,
+      "run_id": 47275610629,
+      "status": "queued",
+      "conclusion": null,
+      "head_sha": "ed295e700efdbdda202e9a24933da4400e856221",
+      "runner": "",
+      "runnerId": 0
+    },
+    {
+      "name": "Node 22 / macos-15-intel",
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "id": 144852322565,
+      "run_id": 47275610629,
+      "status": "queued",
+      "conclusion": null,
+      "head_sha": "ed295e700efdbdda202e9a24933da4400e856221",
+      "runner": "",
+      "runnerId": 0
+    },
+    {
+      "name": "Browser page and worker / webkit",
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "id": 144852322609,
+      "run_id": 47275610629,
+      "status": "queued",
+      "conclusion": null,
+      "head_sha": "ed295e700efdbdda202e9a24933da4400e856221",
+      "runner": "",
+      "runnerId": 0
+    },
+    {
+      "name": "Browser page and worker / firefox",
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "id": 144852322615,
+      "run_id": 47275610629,
+      "status": "queued",
+      "conclusion": null,
+      "head_sha": "ed295e700efdbdda202e9a24933da4400e856221",
+      "runner": "",
+      "runnerId": 0
+    },
+    {
+      "name": "Node 22 / windows-latest",
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "id": 144852322624,
+      "run_id": 47275610629,
+      "status": "queued",
+      "conclusion": null,
+      "head_sha": "ed295e700efdbdda202e9a24933da4400e856221",
+      "runner": "",
+      "runnerId": 0
+    },
+    {
+      "name": "Browser page and worker / chromium",
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "id": 144852322634,
+      "run_id": 47275610629,
+      "status": "queued",
+      "conclusion": null,
+      "head_sha": "ed295e700efdbdda202e9a24933da4400e856221",
+      "runner": "",
+      "runnerId": 0
+    },
+    {
+      "name": "Two original-source builds / macos-15-intel",
+      "workflow": "Original-source compiler reproducibility",
+      "id": 144848505661,
+      "run_id": 47275610655,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "ed295e700efdbdda202e9a24933da4400e856221",
+      "runner": "GitHub Actions 1000548887",
+      "runnerId": 1000548887
+    },
+    {
+      "name": "Two original-source builds / ubuntu-24.04",
+      "workflow": "Original-source compiler reproducibility",
+      "id": 144848506438,
+      "run_id": 47275610655,
+      "status": "queued",
+      "conclusion": null,
+      "head_sha": "ed295e700efdbdda202e9a24933da4400e856221",
+      "runner": "",
+      "runnerId": 0
+    },
+    {
+      "name": "build-linux",
+      "workflow": "C/C++ CI",
+      "id": 144848505995,
+      "run_id": 47275610731,
+      "status": "queued",
+      "conclusion": null,
+      "head_sha": "ed295e700efdbdda202e9a24933da4400e856221",
+      "runner": "",
+      "runnerId": 0
+    }
+  ],
+  "checkoutProofs": [
+    {
+      "workflow": "Native desktop Cgen SDKs",
+      "job": "desktop-cgen-macos-x86_64",
+      "id": 144848506277,
+      "runId": 47275610682,
+      "conclusion": "success",
+      "consumedPreview": true,
+      "checkoutObservations": [
+        {
+          "command": "2026-12-04T05:50:04.5238550Z [command]/usr/local/bin/git log -1 --format=%H",
+          "output": "2026-12-04T05:50:04.5249390Z f117140d1210c9ea22fea2fb5cf2e3873a71d2cb",
+          "sha": "f117140d1210c9ea22fea2fb5cf2e3873a71d2cb"
+        }
+      ],
+      "mergeRecords": [
+        "2026-12-04T05:50:04.4876690Z HEAD is now at f117140 Merge ed295e700efdbdda202e9a24933da4400e856221 into 8879575e15cb4313b99487f7c0a280fc94ac1fde"
+      ],
+      "originalLog": "https://github.com/CrispStrobe/cowgol/actions/runs/47275610682/job/144848506277",
+      "decodedLogChars": 42859,
+      "bytes": 42951,
+      "sha256": "c2a3b8ca8b35bdc756620640e426fa9d6946355e98468a0c6d643d45a45c6ad9",
+      "savedLog": "logs/job-144848506277.log"
+    },
+    {
+      "workflow": "Native desktop Cgen SDKs",
+      "job": "desktop-sdk-linux-aarch64",
+      "id": 144848506457,
+      "runId": 47275610682,
+      "conclusion": "success",
+      "consumedPreview": true,
+      "checkoutObservations": [
+        {
+          "command": "2026-12-04T05:41:19.9706363Z [command]/usr/bin/git log -1 --format=%H",
+          "output": "2026-12-04T05:41:19.9731712Z f117140d1210c9ea22fea2fb5cf2e3873a71d2cb",
+          "sha": "f117140d1210c9ea22fea2fb5cf2e3873a71d2cb"
+        }
+      ],
+      "mergeRecords": [
+        "2026-12-04T05:41:19.9633252Z HEAD is now at f117140 Merge ed295e700efdbdda202e9a24933da4400e856221 into 8879575e15cb4313b99487f7c0a280fc94ac1fde"
+      ],
+      "originalLog": "https://github.com/CrispStrobe/cowgol/actions/runs/47275610682/job/144848506457",
+      "decodedLogChars": 40699,
+      "bytes": 40781,
+      "sha256": "6c30939fcd9c4bddac23d803dd7dc6d322514a088ec7e76d578ca24c08ddfefa",
+      "savedLog": "logs/job-144848506457.log"
+    },
+    {
+      "workflow": "Cowgol isolated core and bootstrap",
+      "job": "isolated-core",
+      "id": 144848505564,
+      "runId": 47275610677,
+      "conclusion": "success",
+      "consumedPreview": true,
+      "checkoutObservations": [
+        {
+          "command": "2026-12-04T05:46:11.6939890Z [command]/usr/bin/git log -1 --format=%H",
+          "output": "2026-12-04T05:46:11.6960663Z f117140d1210c9ea22fea2fb5cf2e3873a71d2cb",
+          "sha": "f117140d1210c9ea22fea2fb5cf2e3873a71d2cb"
+        }
+      ],
+      "mergeRecords": [
+        "2026-12-04T05:46:11.6874527Z HEAD is now at f117140 Merge ed295e700efdbdda202e9a24933da4400e856221 into 8879575e15cb4313b99487f7c0a280fc94ac1fde"
+      ],
+      "originalLog": "https://github.com/CrispStrobe/cowgol/actions/runs/47275610677/job/144848505564",
+      "decodedLogChars": 41582,
+      "bytes": 41736,
+      "sha256": "858d08c36f2baa741ddd7327aef69ed21676a18a4c45d9099c03de2aaa9001cd",
+      "savedLog": "logs/job-144848505564.log"
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "job": "Fresh compiler build and native COM comparison",
+      "id": 144848505632,
+      "runId": 47275610629,
+      "conclusion": "success",
+      "consumedPreview": true,
+      "checkoutObservations": [
+        {
+          "command": "2026-12-04T05:47:11.6470814Z [command]/usr/bin/git log -1 --format=%H",
+          "output": "2026-12-04T05:47:11.6499784Z f117140d1210c9ea22fea2fb5cf2e3873a71d2cb",
+          "sha": "f117140d1210c9ea22fea2fb5cf2e3873a71d2cb"
+        },
+        {
+          "command": "2026-12-04T05:47:22.0295369Z [command]/usr/bin/git log -1 --format=%H",
+          "output": "2026-12-04T05:47:22.0323526Z 7ae919fdd9c88901617d0379bb537152154868de",
+          "sha": "7ae919fdd9c88901617d0379bb537152154868de"
+        },
+        {
+          "command": "2026-12-04T05:47:22.7004271Z [command]/usr/bin/git log -1 --format=%H",
+          "output": "2026-12-04T05:47:22.7032120Z 0b3bcbc3b005cbb811d48e497eabcc6846d43001",
+          "sha": "0b3bcbc3b005cbb811d48e497eabcc6846d43001"
+        }
+      ],
+      "mergeRecords": [
+        "2026-12-04T05:47:11.6384062Z HEAD is now at f117140 Merge ed295e700efdbdda202e9a24933da4400e856221 into 8879575e15cb4313b99487f7c0a280fc94ac1fde"
+      ],
+      "originalLog": "https://github.com/CrispStrobe/cowgol/actions/runs/47275610629/job/144848505632",
+      "decodedLogChars": 139606,
+      "bytes": 139760,
+      "sha256": "a1be09e1d4d8010fb7e2ce79f8a7d229c5fe4b9c78a2ff24e475cfa958a74e0d",
+      "savedLog": "logs/job-144848505632.log"
+    },
+    {
+      "workflow": "Original-source compiler reproducibility",
+      "job": "Two original-source builds / macos-15-intel",
+      "id": 144848505661,
+      "runId": 47275610655,
+      "conclusion": "success",
+      "consumedPreview": true,
+      "checkoutObservations": [
+        {
+          "command": "2026-12-04T05:42:53.8907040Z [command]/usr/local/bin/git log -1 --format=%H",
+          "output": "2026-12-04T05:42:53.8909460Z f117140d1210c9ea22fea2fb5cf2e3873a71d2cb",
+          "sha": "f117140d1210c9ea22fea2fb5cf2e3873a71d2cb"
+        },
+        {
+          "command": "2026-12-04T05:43:00.6878890Z [command]/usr/local/bin/git log -1 --format=%H",
+          "output": "2026-12-04T05:43:00.6992020Z 0b3bcbc3b005cbb811d48e497eabcc6846d43001",
+          "sha": "0b3bcbc3b005cbb811d48e497eabcc6846d43001"
+        }
+      ],
+      "mergeRecords": [
+        "2026-12-04T05:42:53.8788310Z HEAD is now at f117140 Merge ed295e700efdbdda202e9a24933da4400e856221 into 8879575e15cb4313b99487f7c0a280fc94ac1fde"
+      ],
+      "originalLog": "https://github.com/CrispStrobe/cowgol/actions/runs/47275610655/job/144848505661",
+      "decodedLogChars": 130941,
+      "bytes": 131093,
+      "sha256": "1872a1be73f1be5ed9275b501ed8d063d18bbe62e97199d30fa6acfcfb5910a4",
+      "savedLog": "logs/job-144848505661.log"
+    }
+  ],
+  "successfulIndependentCohorts": [
+    "macos-x86_64",
+    "linux-aarch64"
+  ]
+}

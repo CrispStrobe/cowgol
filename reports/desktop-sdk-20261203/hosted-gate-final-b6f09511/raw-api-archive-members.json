@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "archive": "raw-api-and-queue-history.zip",
+  "files": [
+    {
+      "path": "20261203203245.json",
+      "bytes": 99833,
+      "sha256": "0ddf71204a56040057d80a776fcbc26cb483ca72e09770a41620680d033db1a2",
+      "gitBlob": "8e1869e824f88320d1c8fba849bad42bbe53a21b"
+    },
+    {
+      "path": "cpp-20261203203428.json",
+      "bytes": 1122,
+      "sha256": "05889bf04883033447faef2ae04eadf224a650af641febd22395db970bd9ce49",
+      "gitBlob": "fd7ca280b17515e317f0319ed617094e1faa2158"
+    },
+    {
+      "path": "cpp-20261203203635.json",
+      "bytes": 13515,
+      "sha256": "13424677eeed46e61c9033b79ed75f04a0897777df19457a91981ba045b969cd",
+      "gitBlob": "f3ae1f3dd0456e1e82e564609914323288003229"
+    },
+    {
+      "path": "cpp-20261203203758.json",
+      "bytes": 1122,
+      "sha256": "8ca0a676c24a19e58896ed17e33e9a8e00c1d462718cba3c4b9d5694f77d6d15",
+      "gitBlob": "1f7b17748c1163f8dc683fae2a489b4c5358cafa"
+    },
+    {
+      "path": "cpp-20261203203903.json",
+      "bytes": 19794,
+      "sha256": "006fa32978b470bde337e030e57ac9624531ab153269f8e1c12e19ff1ce4d959",
+      "gitBlob": "d78600dc9639cc49e3d3cb41418c7d6f93525c8d"
+    },
+    {
+      "path": "cpp-20261203204027.json",
+      "bytes": 1122,
+      "sha256": "288177ec08f09cf217ab3a4a5ec7489e16f2559e8ffeb5c5d1fc3fb875b0e3bc",
+      "gitBlob": "888921911df5f83aac98c2c5dc1c180bcff9a3cf"
+    },
+    {
+      "path": "cpp-20261203204225.json",
+      "bytes": 1122,
+      "sha256": "c55a7bdf64a98a34b2238c2139fa546a49247bc0298ff25889eb503852a83384",
+      "gitBlob": "17689e3db6d62c49d2bb51b93b7bc82f02cf8650"
+    },
+    {
+      "path": "cpp-20261203204610.json",
+      "bytes": 14533,
+      "sha256": "45f36fa64f2fed26e36430d1fb63b0922e67aaa1c1234695eedce3422d8eb9ec",
+      "gitBlob": "c9ce5d813d3fd3ec18d2668cbedf64698cafb60d"
+    },
+    {
+      "path": "cpp-20261203204829.json",
+      "bytes": 1122,
+      "sha256": "2ffd2369634897d9210ee4516fee2406b3432c65a05d37014a7f8b971dec8443",
+      "gitBlob": "1b2230e012b19d9d6ec74f1c2e73b1726189ea22"
+    },
+    {
+      "path": "cpp-20261203205124.json",
+      "bytes": 1122,
+      "sha256": "cf3c275320221c7c0bcaf621227cc2e3e470dd4a208fe8ba02e63252cc00ef6d",
+      "gitBlob": "16f01225e9b8a496077699c3cffd0895bb9f9414"
+    },
+    {
+      "path": "cpp-attempt3-annotations.json",
+      "bytes": 14041,
+      "sha256": "8c200450ca4cc1cc6266d5079d725627e3a93b7d86dd2987abdc474cd154d686",
+      "gitBlob": "302078fe527ae4baa6584134570f57aecb341436"
+    },
+    {
+      "path": "cpp-attempt3-full-log-audit.json",
+      "bytes": 575,
+      "sha256": "b933f2e2aa2ea44dd24d5a8a66d0acbd4dda3e6c04d3ec9bc713876982a5df87",
+      "gitBlob": "68e9fe3f9dd29f6525792bbe4d6685c0d5b169d4"
+    },
+    {
+      "path": "cpp-workflow-concurrency-triage.json",
+      "bytes": 1622980,
+      "sha256": "695b287a2e6ea4d9401e040253138d4ef8c1b8987ea72b1de9c274a8d465968d",
+      "gitBlob": "bbe807eece081116184a51634a54fb52a2976ae7"
+    },
+    {
+      "path": "pr73-c5a57c6-concurrent-change.json",
+      "bytes": 12325,
+      "sha256": "29d8072ebcf0085cca723915dce3916be36b12cf7f4c07a87e6d0154086ba2e7",
+      "gitBlob": "715d94763b002173cd4aa9d38a32d50900d69435"
+    },
+    {
+      "path": "queue-triage-20261203205406.json",
+      "bytes": 62467,
+      "sha256": "ece370c27f733a91e8d470e82ea944d6826bd358746c6ab37859e15fdcb57d67",
+      "gitBlob": "3ea783d3b43df2a603ccf344c0b3b516f83b9773"
+    },
+    {
+      "path": "source-20261203205221.json",
+      "bytes": 13467,
+      "sha256": "e7f3a2d661499a30fc75aff9d1cd4c273d602ece8fde06908595aa42f03e6756",
+      "gitBlob": "8cc4c083ee901b46c3a5122911fc47d5f1cea1e5"
+    }
+  ],
+  "scope": "Exact retained post-recovery API snapshots and queue/concurrency observations. Earlier unavailable local polling history is not reconstructed."
+}

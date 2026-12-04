@@ -1,0 +1,1336 @@
+{
+  "schemaVersion": 1,
+  "kind": "desktop-attempt2-success-provenance",
+  "repository": "CrispStrobe/cowgol",
+  "pullRequest": 74,
+  "observedLogAndArtifactCaptureCompletedUtc": "2026-12-03 20:13:11 UTC",
+  "analysisCompletedUtc": "2026-12-03 20:18:44 UTC",
+  "runId": 47185085454,
+  "candidate": "b6f0951188ecd6ca52b7c9b35bdfedc9299471f3",
+  "candidateTree": "bb512d66368bed3f42ea075525b5ae8d64a8867e",
+  "executedPreview": "a97a731963c29822adfaa33318379e9234b9e6aa",
+  "executedPreviewTree": "bb512d66368bed3f42ea075525b5ae8d64a8867e",
+  "previewCommitApi": "https://api.github.com/repos/CrispStrobe/cowgol/git/commits/a97a731963c29822adfaa33318379e9234b9e6aa",
+  "previewCommitRaw": {
+    "sha": "a97a731963c29822adfaa33318379e9234b9e6aa",
+    "node_id": "C_kwDOV--dLdoAKGE5N2E3MzE5NjNjMjk4MjJhZGZhYTMzMzE4Mzc5ZTkyMzRiOWU2YWE",
+    "url": "https://api.github.com/repos/CrispStrobe/cowgol/git/commits/a97a731963c29822adfaa33318379e9234b9e6aa",
+    "html_url": "https://github.com/CrispStrobe/cowgol/commit/a97a731963c29822adfaa33318379e9234b9e6aa",
+    "author": {
+      "name": "CrispStrobe",
+      "email": "154636388+CrispStrobe@users.noreply.github.com",
+      "date": "2026-12-03T19:26:50Z"
+    },
+    "committer": {
+      "name": "GitHub",
+      "email": "noreply@github.com",
+      "date": "2026-12-03T19:26:50Z"
+    },
+    "tree": {
+      "sha": "bb512d66368bed3f42ea075525b5ae8d64a8867e",
+      "url": "https://api.github.com/repos/CrispStrobe/cowgol/git/trees/bb512d66368bed3f42ea075525b5ae8d64a8867e"
+    },
+    "message": "Merge b6f0951188ecd6ca52b7c9b35bdfedc9299471f3 into 009f142671e9c45aab8bb97e9d215f0379c9a0a1",
+    "parents": [
+      {
+        "sha": "009f142671e9c45aab8bb97e9d215f0379c9a0a1",
+        "url": "https://api.github.com/repos/CrispStrobe/cowgol/git/commits/009f142671e9c45aab8bb97e9d215f0379c9a0a1",
+        "html_url": "https://github.com/CrispStrobe/cowgol/commit/009f142671e9c45aab8bb97e9d215f0379c9a0a1"
+      },
+      {
+        "sha": "b6f0951188ecd6ca52b7c9b35bdfedc9299471f3",
+        "url": "https://api.github.com/repos/CrispStrobe/cowgol/git/commits/b6f0951188ecd6ca52b7c9b35bdfedc9299471f3",
+        "html_url": "https://github.com/CrispStrobe/cowgol/commit/b6f0951188ecd6ca52b7c9b35bdfedc9299471f3"
+      }
+    ],
+    "verification": {
+      "verified": true,
+      "reason": "valid",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrEcJ6CRC1aQ7uu5UhlAAAbZsQAHWFybtj+VYz+8CvpjcNiRWC\nBwvPRllud4YBKfPZGCsTFeqwtojBMtRdCBX/j3LKoR+CA7HTS5vqENNS7NpBQAX8\ncwBJ6IruaBcNabLikWXMw9b6dTjnH39Yu9VKHPwNg6Ks3Ne1TJxtMcuGTnXyxfU+\nMCocb1NQoBLEvTpnUrp9CeNSbCOFt+WeMaaC6omsOPxd6cNcrgzikHzPtC6mYTHV\n5CM5S3+WVe/jAipF7pPxvvIVZZ58JBBScbKixT/GUaoS3kMnejp4ld2PfqId9Ck4\nMPkO9wWIl0wZ2kShh6JcrJ+Nug/VajLf59skxKa3+c+4eKPd4AILxSC9Z2Medl/G\nwd/JbEANTAZ+dxwWJIjCyhlszhAbCsiZmGU9tDIqNUlyw9gjG+hbnPJLTjfHp/R5\nvuk8dMKBeKGlsp3IntEySr5IXal6mV0+ssuMbGAseu9qAx8aUjpqRJp4DLb0Zoy8\nquuPk7gw6cRyeD4XNhKFCH1fs+uUuNcQPvv4HkDLuqEuynxs2+C3hpo/HX8ycnIc\n6e3fB1U3IBzoFb51b5+VXuYiaZ+QbczyTOHYe8YeDM8bcGZimW+7NcpvjDC+GzDV\nvXPd0niUeNN81Ark4CkCE+Omq47LRoXXtSU3hRHVnuzxGbij23rWxofHFlvo3zaY\ngg05hmbFyb0T2csW9c0c\n=v7At\n-----END PGP SIGNATURE-----\n",
+      "payload": "tree bb512d66368bed3f42ea075525b5ae8d64a8867e\nparent 009f142671e9c45aab8bb97e9d215f0379c9a0a1\nparent b6f0951188ecd6ca52b7c9b35bdfedc9299471f3\nauthor CrispStrobe <154636388+CrispStrobe@users.noreply.github.com> 1796326010 +0000\ncommitter GitHub <noreply@github.com> 1796326010 +0000\n\nMerge b6f0951188ecd6ca52b7c9b35bdfedc9299471f3 into 009f142671e9c45aab8bb97e9d215f0379c9a0a1\n",
+      "verified_at": "2026-12-03T19:26:50Z"
+    }
+  },
+  "sourceScope": "The job API head_sha identifies the candidate. Initial checkout and SDK sourceCommit log lines identify the merge preview. The candidate and preview have the same Git tree; neither source identity is replaced.",
+  "method": {
+    "rawJobSources": [
+      "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47185085454/attempts/1/jobs?per_page=100",
+      "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47185085454/attempts/2/jobs?per_page=100"
+    ],
+    "rawRunSource": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47185085454",
+    "artifactSource": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47185085454/artifacts",
+    "rawApiCapture": "The complete job objects below were parsed from GitHub REST responses returned through github_fetch. Every top-level field and complete step array was compared.",
+    "logCapture": "Exact structuredContent.content strings from github_fetch_workflow_job_logs, encoded as UTF-8 without newline edits or BOM removal. This audits the connector's decoded text payload, not an independently downloaded compressed transport archive.",
+    "hashes": "SHA-256 and typed Git blob SHA-1 were computed in memory; implementations checked against the empty and abc vectors, and SHA-1 additionally against Git's empty blob.",
+    "artifactComparison": "This provenance pass compares API identity, creation/update timestamps, bytes and digest with each original upload log. It does not repeat the already preserved SDK archive/binary audits."
+  },
+  "runSnapshot": {
+    "id": 47185085454,
+    "run_attempt": 2,
+    "status": "queued",
+    "conclusion": null,
+    "head_sha": "b6f0951188ecd6ca52b7c9b35bdfedc9299471f3",
+    "created_at": "2026-12-03T19:26:52Z",
+    "updated_at": "2026-12-03T19:56:09Z",
+    "run_started_at": "2026-12-03T19:56:08Z",
+    "head_commit": {
+      "id": "b6f0951188ecd6ca52b7c9b35bdfedc9299471f3",
+      "tree_id": "bb512d66368bed3f42ea075525b5ae8d64a8867e",
+      "message": "Exercise canonical Apple SDK paths through a portable symlink witness",
+      "timestamp": "2026-12-03T19:26:44Z",
+      "author": {
+        "name": "CrispStrobe",
+        "email": "154636388+CrispStrobe@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "CrispStrobe",
+        "email": "154636388+CrispStrobe@users.noreply.github.com"
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "platform": "macos-x86_64",
+      "originalJobId": 144534715745,
+      "attempt2JobId": 144554130747,
+      "supportedFinding": "The attempt-2 success record carries forward the attempt-1 execution. No new execution is evidenced by these records.",
+      "interpretation": "Inference from identical complete steps, execution timestamps, runner identity and decoded log bytes, with execution and artifact upload preceding creation of the attempt-2 record.",
+      "checks": {
+        "sameRunAndCandidate": true,
+        "attemptsOneAndTwo": true,
+        "bothCompletedSuccess": true,
+        "sameExecutionStartAndEnd": true,
+        "originalExecutionEndsBeforeAliasCreated": true,
+        "originalExecutionEndsBeforeAttempt2RunStart": true,
+        "sameRunnerIdAndName": true,
+        "sameLabelsAndRunnerGroupName": true,
+        "identicalCompleteStepArrays": true,
+        "identicalDecodedLogStrings": true,
+        "identicalEncodedLogSha256": true,
+        "allTimestampedLogLinesBeforeAliasCreation": true,
+        "logContainsExactPreviewCommit": true,
+        "logContainsArtifactId": true,
+        "logContainsArtifactDigest": true,
+        "artifactPredatesAliasCreation": true,
+        "candidateAndPreviewSameTree": true
+      },
+      "apiFieldDifferences": [
+        {
+          "field": "id",
+          "original": 144534715745,
+          "attempt2": 144554130747
+        },
+        {
+          "field": "run_attempt",
+          "original": 1,
+          "attempt2": 2
+        },
+        {
+          "field": "node_id",
+          "original": "CR_kwDOV--dLc8AAAAhpvC9YQ",
+          "attempt2": "CR_kwDOV--dLc8AAAAhqBj9Ow"
+        },
+        {
+          "field": "url",
+          "original": "https://api.github.com/repos/CrispStrobe/cowgol/actions/jobs/144534715745",
+          "attempt2": "https://api.github.com/repos/CrispStrobe/cowgol/actions/jobs/144554130747"
+        },
+        {
+          "field": "html_url",
+          "original": "https://github.com/CrispStrobe/cowgol/actions/runs/47185085454/job/144534715745",
+          "attempt2": "https://github.com/CrispStrobe/cowgol/actions/runs/47185085454/job/144554130747"
+        },
+        {
+          "field": "created_at",
+          "original": "2026-12-03T19:26:53Z",
+          "attempt2": "2026-12-03T19:56:10Z"
+        },
+        {
+          "field": "check_run_url",
+          "original": "https://api.github.com/repos/CrispStrobe/cowgol/check-runs/144534715745",
+          "attempt2": "https://api.github.com/repos/CrispStrobe/cowgol/check-runs/144554130747"
+        },
+        {
+          "field": "runner_group_id",
+          "original": 0,
+          "attempt2": null
+        }
+      ],
+      "originalRawJob": {
+        "id": 144534715745,
+        "run_id": 47185085454,
+        "workflow_name": "Native desktop Cgen SDKs",
+        "head_branch": "work/desktop-sdk-20261203",
+        "run_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47185085454",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOV--dLc8AAAAhpvC9YQ",
+        "head_sha": "b6f0951188ecd6ca52b7c9b35bdfedc9299471f3",
+        "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/jobs/144534715745",
+        "html_url": "https://github.com/CrispStrobe/cowgol/actions/runs/47185085454/job/144534715745",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-03T19:26:53Z",
+        "started_at": "2026-12-03T19:27:30Z",
+        "completed_at": "2026-12-03T19:33:19Z",
+        "name": "desktop-cgen-macos-x86_64",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-03T19:27:32Z",
+            "completed_at": "2026-12-03T19:27:34Z"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-03T19:27:34Z",
+            "completed_at": "2026-12-03T19:27:50Z"
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-03T19:27:50Z",
+            "completed_at": "2026-12-03T19:27:51Z"
+          },
+          {
+            "name": "Run ./.github/actions/build-metadata",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-03T19:27:51Z",
+            "completed_at": "2026-12-03T19:27:58Z"
+          },
+          {
+            "name": "Install native build tools and select the explicit Apple provider",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-03T19:27:58Z",
+            "completed_at": "2026-12-03T19:28:14Z"
+          },
+          {
+            "name": "Check host and image rejection controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-03T19:28:14Z",
+            "completed_at": "2026-12-03T19:28:25Z"
+          },
+          {
+            "name": "Require actual native host, original-source fixed points and every fixture",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-03T19:28:25Z",
+            "completed_at": "2026-12-03T19:29:33Z"
+          },
+          {
+            "name": "Check native Cgen file failure and recovery behavior",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-03T19:29:33Z",
+            "completed_at": "2026-12-03T19:29:41Z"
+          },
+          {
+            "name": "Build and execute the extracted SDK after hiding and relocating its producer",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-03T19:29:41Z",
+            "completed_at": "2026-12-03T19:33:11Z"
+          },
+          {
+            "name": "Preserve source-bound Apple and SDK receipts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10,
+            "started_at": "2026-12-03T19:33:11Z",
+            "completed_at": "2026-12-03T19:33:14Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 19,
+            "started_at": "2026-12-03T19:33:14Z",
+            "completed_at": "2026-12-03T19:33:14Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 20,
+            "started_at": "2026-12-03T19:33:14Z",
+            "completed_at": "2026-12-03T19:33:15Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 21,
+            "started_at": "2026-12-03T19:33:15Z",
+            "completed_at": "2026-12-03T19:33:15Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/CrispStrobe/cowgol/check-runs/144534715745",
+        "labels": [
+          "macos-15-intel"
+        ],
+        "runner_id": 1000546593,
+        "runner_name": "GitHub Actions 1000546593",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      "attempt2RawJob": {
+        "id": 144554130747,
+        "run_id": 47185085454,
+        "workflow_name": "Native desktop Cgen SDKs",
+        "head_branch": "work/desktop-sdk-20261203",
+        "run_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47185085454",
+        "run_attempt": 2,
+        "node_id": "CR_kwDOV--dLc8AAAAhqBj9Ow",
+        "head_sha": "b6f0951188ecd6ca52b7c9b35bdfedc9299471f3",
+        "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/jobs/144554130747",
+        "html_url": "https://github.com/CrispStrobe/cowgol/actions/runs/47185085454/job/144554130747",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-03T19:56:10Z",
+        "started_at": "2026-12-03T19:27:30Z",
+        "completed_at": "2026-12-03T19:33:19Z",
+        "name": "desktop-cgen-macos-x86_64",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-03T19:27:32Z",
+            "completed_at": "2026-12-03T19:27:34Z"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-03T19:27:34Z",
+            "completed_at": "2026-12-03T19:27:50Z"
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-03T19:27:50Z",
+            "completed_at": "2026-12-03T19:27:51Z"
+          },
+          {
+            "name": "Run ./.github/actions/build-metadata",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-03T19:27:51Z",
+            "completed_at": "2026-12-03T19:27:58Z"
+          },
+          {
+            "name": "Install native build tools and select the explicit Apple provider",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-03T19:27:58Z",
+            "completed_at": "2026-12-03T19:28:14Z"
+          },
+          {
+            "name": "Check host and image rejection controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-03T19:28:14Z",
+            "completed_at": "2026-12-03T19:28:25Z"
+          },
+          {
+            "name": "Require actual native host, original-source fixed points and every fixture",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-03T19:28:25Z",
+            "completed_at": "2026-12-03T19:29:33Z"
+          },
+          {
+            "name": "Check native Cgen file failure and recovery behavior",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-03T19:29:33Z",
+            "completed_at": "2026-12-03T19:29:41Z"
+          },
+          {
+            "name": "Build and execute the extracted SDK after hiding and relocating its producer",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-03T19:29:41Z",
+            "completed_at": "2026-12-03T19:33:11Z"
+          },
+          {
+            "name": "Preserve source-bound Apple and SDK receipts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10,
+            "started_at": "2026-12-03T19:33:11Z",
+            "completed_at": "2026-12-03T19:33:14Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 19,
+            "started_at": "2026-12-03T19:33:14Z",
+            "completed_at": "2026-12-03T19:33:14Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 20,
+            "started_at": "2026-12-03T19:33:14Z",
+            "completed_at": "2026-12-03T19:33:15Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 21,
+            "started_at": "2026-12-03T19:33:15Z",
+            "completed_at": "2026-12-03T19:33:15Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/CrispStrobe/cowgol/check-runs/144554130747",
+        "labels": [
+          "macos-15-intel"
+        ],
+        "runner_id": 1000546593,
+        "runner_name": "GitHub Actions 1000546593",
+        "runner_group_id": null,
+        "runner_group_name": "GitHub Actions"
+      },
+      "logs": {
+        "originalApi": "https://api.github.com/repos/CrispStrobe/cowgol/actions/jobs/144534715745/logs",
+        "attempt2Api": "https://api.github.com/repos/CrispStrobe/cowgol/actions/jobs/144554130747/logs",
+        "originalEvidencePath": "reports/desktop-sdk-20261203/hosted-gate-b6f09511/job-logs/144534715745.log",
+        "attempt2EvidencePath": "reports/desktop-sdk-20261203/hosted-gate-b6f09511/attempt2-provenance/job-logs/144554130747.log",
+        "original": {
+          "sizeBytes": 44782,
+          "sha256": "36d1305639d586da7ab9a261806e79bc404b90e7243b0fa30cc04c8d89093155",
+          "gitBlobSha1": "106e701b3aa983b305f24d411554bea2373779e5"
+        },
+        "attempt2": {
+          "sizeBytes": 44782,
+          "sha256": "36d1305639d586da7ab9a261806e79bc404b90e7243b0fa30cc04c8d89093155",
+          "gitBlobSha1": "106e701b3aa983b305f24d411554bea2373779e5"
+        },
+        "exactDecodedStringsEqual": true,
+        "utf8ByteSequencesEqual": true,
+        "preservedLeadingBom": true,
+        "preservedTerminalLF": true,
+        "timestampedLineCount": 497,
+        "firstTimestamp": "2026-12-03T19:27:32.0907700Z",
+        "lastTimestamp": "2026-12-03T19:33:15.7281490Z",
+        "sourceAndUploadLines": [
+          "2026-12-03T19:27:36.9477080Z [command]/usr/local/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +a97a731963c29822adfaa33318379e9234b9e6aa:refs/remotes/pull/74/merge",
+          "2026-12-03T19:27:45.0353110Z  * [new ref]         a97a731963c29822adfaa33318379e9234b9e6aa -> pull/74/merge",
+          "2026-12-03T19:27:50.5969720Z HEAD is now at a97a731 Merge b6f0951188ecd6ca52b7c9b35bdfedc9299471f3 into 009f142671e9c45aab8bb97e9d215f0379c9a0a1",
+          "2026-12-03T19:27:50.6136330Z a97a731963c29822adfaa33318379e9234b9e6aa",
+          "2026-12-03T19:33:10.9557130Z   \"sourceCommit\": \"a97a731963c29822adfaa33318379e9234b9e6aa\",",
+          "2026-12-03T19:33:13.7444720Z SHA256 digest of uploaded artifact zip is 06be5cce94ca0b1faf960d9949f56752df8b9eb3a7f19f68c5f45aa533f7c4b2",
+          "2026-12-03T19:33:14.0690440Z Artifact desktop-cgen-macos-x86_64-evidence.zip successfully finalized. Artifact ID 15763599153",
+          "2026-12-03T19:33:14.0693450Z Artifact desktop-cgen-macos-x86_64-evidence has been successfully uploaded! Final size is 1762691 bytes. Artifact ID is 15763599153"
+        ]
+      },
+      "artifact": {
+        "id": 15763599153,
+        "name": "desktop-cgen-macos-x86_64-evidence",
+        "size_in_bytes": 1762691,
+        "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15763599153",
+        "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15763599153/zip",
+        "expired": false,
+        "created_at": "2026-12-03T19:33:14Z",
+        "expires_at": "2027-03-03T19:26:52Z",
+        "updated_at": "2026-12-03T19:33:14Z",
+        "digest": "sha256:06be5cce94ca0b1faf960d9949f56752df8b9eb3a7f19f68c5f45aa533f7c4b2",
+        "workflow_run": {
+          "id": 47185085454,
+          "repository_id": 1475321133,
+          "head_repository_id": 1475321133,
+          "head_branch": "work/desktop-sdk-20261203",
+          "head_sha": "b6f0951188ecd6ca52b7c9b35bdfedc9299471f3"
+        }
+      }
+    },
+    {
+      "platform": "linux-x86_64",
+      "originalJobId": 144534715620,
+      "attempt2JobId": 144554132233,
+      "supportedFinding": "The attempt-2 success record carries forward the attempt-1 execution. No new execution is evidenced by these records.",
+      "interpretation": "Inference from identical complete steps, execution timestamps, runner identity and decoded log bytes, with execution and artifact upload preceding creation of the attempt-2 record.",
+      "checks": {
+        "sameRunAndCandidate": true,
+        "attemptsOneAndTwo": true,
+        "bothCompletedSuccess": true,
+        "sameExecutionStartAndEnd": true,
+        "originalExecutionEndsBeforeAliasCreated": true,
+        "originalExecutionEndsBeforeAttempt2RunStart": true,
+        "sameRunnerIdAndName": true,
+        "sameLabelsAndRunnerGroupName": true,
+        "identicalCompleteStepArrays": true,
+        "identicalDecodedLogStrings": true,
+        "identicalEncodedLogSha256": true,
+        "allTimestampedLogLinesBeforeAliasCreation": true,
+        "logContainsExactPreviewCommit": true,
+        "logContainsArtifactId": true,
+        "logContainsArtifactDigest": true,
+        "artifactPredatesAliasCreation": true,
+        "candidateAndPreviewSameTree": true
+      },
+      "apiFieldDifferences": [
+        {
+          "field": "id",
+          "original": 144534715620,
+          "attempt2": 144554132233
+        },
+        {
+          "field": "run_attempt",
+          "original": 1,
+          "attempt2": 2
+        },
+        {
+          "field": "node_id",
+          "original": "CR_kwDOV--dLc8AAAAhpvC85A",
+          "attempt2": "CR_kwDOV--dLc8AAAAhqBkDCQ"
+        },
+        {
+          "field": "url",
+          "original": "https://api.github.com/repos/CrispStrobe/cowgol/actions/jobs/144534715620",
+          "attempt2": "https://api.github.com/repos/CrispStrobe/cowgol/actions/jobs/144554132233"
+        },
+        {
+          "field": "html_url",
+          "original": "https://github.com/CrispStrobe/cowgol/actions/runs/47185085454/job/144534715620",
+          "attempt2": "https://github.com/CrispStrobe/cowgol/actions/runs/47185085454/job/144554132233"
+        },
+        {
+          "field": "created_at",
+          "original": "2026-12-03T19:26:53Z",
+          "attempt2": "2026-12-03T19:56:10Z"
+        },
+        {
+          "field": "check_run_url",
+          "original": "https://api.github.com/repos/CrispStrobe/cowgol/check-runs/144534715620",
+          "attempt2": "https://api.github.com/repos/CrispStrobe/cowgol/check-runs/144554132233"
+        },
+        {
+          "field": "runner_group_id",
+          "original": 0,
+          "attempt2": null
+        }
+      ],
+      "originalRawJob": {
+        "id": 144534715620,
+        "run_id": 47185085454,
+        "workflow_name": "Native desktop Cgen SDKs",
+        "head_branch": "work/desktop-sdk-20261203",
+        "run_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47185085454",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOV--dLc8AAAAhpvC85A",
+        "head_sha": "b6f0951188ecd6ca52b7c9b35bdfedc9299471f3",
+        "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/jobs/144534715620",
+        "html_url": "https://github.com/CrispStrobe/cowgol/actions/runs/47185085454/job/144534715620",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-03T19:26:53Z",
+        "started_at": "2026-12-03T19:27:52Z",
+        "completed_at": "2026-12-03T19:29:28Z",
+        "name": "desktop-sdk-linux-x86_64",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-03T19:27:53Z",
+            "completed_at": "2026-12-03T19:27:54Z"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-03T19:27:54Z",
+            "completed_at": "2026-12-03T19:27:59Z"
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-03T19:27:59Z",
+            "completed_at": "2026-12-03T19:27:59Z"
+          },
+          {
+            "name": "Run ./.github/actions/build-metadata",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-03T19:27:59Z",
+            "completed_at": "2026-12-03T19:28:01Z"
+          },
+          {
+            "name": "Install the declared native provider and owned build prerequisites",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-03T19:28:01Z",
+            "completed_at": "2026-12-03T19:28:12Z"
+          },
+          {
+            "name": "Check package publication and consumer refusal boundaries",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-03T19:28:12Z",
+            "completed_at": "2026-12-03T19:28:14Z"
+          },
+          {
+            "name": "Build, extract, relocate and execute the SDK without its producer",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-03T19:28:14Z",
+            "completed_at": "2026-12-03T19:29:25Z"
+          },
+          {
+            "name": "Preserve the SDK and source-bound consumer evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-03T19:29:25Z",
+            "completed_at": "2026-12-03T19:29:26Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-03T19:29:26Z",
+            "completed_at": "2026-12-03T19:29:26Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-03T19:29:26Z",
+            "completed_at": "2026-12-03T19:29:26Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-03T19:29:26Z",
+            "completed_at": "2026-12-03T19:29:26Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/CrispStrobe/cowgol/check-runs/144534715620",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 1000546597,
+        "runner_name": "GitHub Actions 1000546597",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      "attempt2RawJob": {
+        "id": 144554132233,
+        "run_id": 47185085454,
+        "workflow_name": "Native desktop Cgen SDKs",
+        "head_branch": "work/desktop-sdk-20261203",
+        "run_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47185085454",
+        "run_attempt": 2,
+        "node_id": "CR_kwDOV--dLc8AAAAhqBkDCQ",
+        "head_sha": "b6f0951188ecd6ca52b7c9b35bdfedc9299471f3",
+        "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/jobs/144554132233",
+        "html_url": "https://github.com/CrispStrobe/cowgol/actions/runs/47185085454/job/144554132233",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-03T19:56:10Z",
+        "started_at": "2026-12-03T19:27:52Z",
+        "completed_at": "2026-12-03T19:29:28Z",
+        "name": "desktop-sdk-linux-x86_64",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-03T19:27:53Z",
+            "completed_at": "2026-12-03T19:27:54Z"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-03T19:27:54Z",
+            "completed_at": "2026-12-03T19:27:59Z"
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-03T19:27:59Z",
+            "completed_at": "2026-12-03T19:27:59Z"
+          },
+          {
+            "name": "Run ./.github/actions/build-metadata",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-03T19:27:59Z",
+            "completed_at": "2026-12-03T19:28:01Z"
+          },
+          {
+            "name": "Install the declared native provider and owned build prerequisites",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-03T19:28:01Z",
+            "completed_at": "2026-12-03T19:28:12Z"
+          },
+          {
+            "name": "Check package publication and consumer refusal boundaries",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-03T19:28:12Z",
+            "completed_at": "2026-12-03T19:28:14Z"
+          },
+          {
+            "name": "Build, extract, relocate and execute the SDK without its producer",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-03T19:28:14Z",
+            "completed_at": "2026-12-03T19:29:25Z"
+          },
+          {
+            "name": "Preserve the SDK and source-bound consumer evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-03T19:29:25Z",
+            "completed_at": "2026-12-03T19:29:26Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-03T19:29:26Z",
+            "completed_at": "2026-12-03T19:29:26Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-03T19:29:26Z",
+            "completed_at": "2026-12-03T19:29:26Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-03T19:29:26Z",
+            "completed_at": "2026-12-03T19:29:26Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/CrispStrobe/cowgol/check-runs/144554132233",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 1000546597,
+        "runner_name": "GitHub Actions 1000546597",
+        "runner_group_id": null,
+        "runner_group_name": "GitHub Actions"
+      },
+      "logs": {
+        "originalApi": "https://api.github.com/repos/CrispStrobe/cowgol/actions/jobs/144534715620/logs",
+        "attempt2Api": "https://api.github.com/repos/CrispStrobe/cowgol/actions/jobs/144554132233/logs",
+        "originalEvidencePath": "reports/desktop-sdk-20261203/hosted-gate-b6f09511/job-logs/144534715620.log",
+        "attempt2EvidencePath": "reports/desktop-sdk-20261203/hosted-gate-b6f09511/attempt2-provenance/job-logs/144554132233.log",
+        "original": {
+          "sizeBytes": 41025,
+          "sha256": "3c219edc50788863ab81a674d19ae9f4a00b925d297d1bf3cf2126966059ab8a",
+          "gitBlobSha1": "6ad74a65ff07b87d2ad016cd2e458efd9305e3a6"
+        },
+        "attempt2": {
+          "sizeBytes": 41025,
+          "sha256": "3c219edc50788863ab81a674d19ae9f4a00b925d297d1bf3cf2126966059ab8a",
+          "gitBlobSha1": "6ad74a65ff07b87d2ad016cd2e458efd9305e3a6"
+        },
+        "exactDecodedStringsEqual": true,
+        "utf8ByteSequencesEqual": true,
+        "preservedLeadingBom": true,
+        "preservedTerminalLF": true,
+        "timestampedLineCount": 452,
+        "firstTimestamp": "2026-12-03T19:27:53.5715752Z",
+        "lastTimestamp": "2026-12-03T19:29:26.7371836Z",
+        "sourceAndUploadLines": [
+          "2026-12-03T19:27:55.0034662Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +a97a731963c29822adfaa33318379e9234b9e6aa:refs/remotes/pull/74/merge",
+          "2026-12-03T19:27:58.9602793Z  * [new ref]         a97a731963c29822adfaa33318379e9234b9e6aa -> pull/74/merge",
+          "2026-12-03T19:27:59.5319537Z HEAD is now at a97a731 Merge b6f0951188ecd6ca52b7c9b35bdfedc9299471f3 into 009f142671e9c45aab8bb97e9d215f0379c9a0a1",
+          "2026-12-03T19:27:59.5383988Z a97a731963c29822adfaa33318379e9234b9e6aa",
+          "2026-12-03T19:29:25.1056573Z   \"sourceCommit\": \"a97a731963c29822adfaa33318379e9234b9e6aa\",",
+          "2026-12-03T19:29:25.9083541Z SHA256 digest of uploaded artifact zip is 20e9fc9b1ef3258a0ee9b51cb51c29c091619035beead6eeb643aea32ef0a359",
+          "2026-12-03T19:29:26.2765176Z Artifact desktop-sdk-linux-x86_64-evidence.zip successfully finalized. Artifact ID 15764949249",
+          "2026-12-03T19:29:26.2766962Z Artifact desktop-sdk-linux-x86_64-evidence has been successfully uploaded! Final size is 1623711 bytes. Artifact ID is 15764949249"
+        ]
+      },
+      "artifact": {
+        "id": 15764949249,
+        "name": "desktop-sdk-linux-x86_64-evidence",
+        "size_in_bytes": 1623711,
+        "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15764949249",
+        "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15764949249/zip",
+        "expired": false,
+        "created_at": "2026-12-03T19:29:26Z",
+        "expires_at": "2027-03-03T19:26:52Z",
+        "updated_at": "2026-12-03T19:29:26Z",
+        "digest": "sha256:20e9fc9b1ef3258a0ee9b51cb51c29c091619035beead6eeb643aea32ef0a359",
+        "workflow_run": {
+          "id": 47185085454,
+          "repository_id": 1475321133,
+          "head_repository_id": 1475321133,
+          "head_branch": "work/desktop-sdk-20261203",
+          "head_sha": "b6f0951188ecd6ca52b7c9b35bdfedc9299471f3"
+        }
+      }
+    },
+    {
+      "platform": "linux-aarch64",
+      "originalJobId": 144534715648,
+      "attempt2JobId": 144554198149,
+      "supportedFinding": "The attempt-2 success record carries forward the attempt-1 execution. No new execution is evidenced by these records.",
+      "interpretation": "Inference from identical complete steps, execution timestamps, runner identity and decoded log bytes, with execution and artifact upload preceding creation of the attempt-2 record.",
+      "checks": {
+        "sameRunAndCandidate": true,
+        "attemptsOneAndTwo": true,
+        "bothCompletedSuccess": true,
+        "sameExecutionStartAndEnd": true,
+        "originalExecutionEndsBeforeAliasCreated": true,
+        "originalExecutionEndsBeforeAttempt2RunStart": true,
+        "sameRunnerIdAndName": true,
+        "sameLabelsAndRunnerGroupName": true,
+        "identicalCompleteStepArrays": true,
+        "identicalDecodedLogStrings": true,
+        "identicalEncodedLogSha256": true,
+        "allTimestampedLogLinesBeforeAliasCreation": true,
+        "logContainsExactPreviewCommit": true,
+        "logContainsArtifactId": true,
+        "logContainsArtifactDigest": true,
+        "artifactPredatesAliasCreation": true,
+        "candidateAndPreviewSameTree": true
+      },
+      "apiFieldDifferences": [
+        {
+          "field": "id",
+          "original": 144534715648,
+          "attempt2": 144554198149
+        },
+        {
+          "field": "run_attempt",
+          "original": 1,
+          "attempt2": 2
+        },
+        {
+          "field": "node_id",
+          "original": "CR_kwDOV--dLc8AAAAhpvC9AA",
+          "attempt2": "CR_kwDOV--dLc8AAAAhqBoEhQ"
+        },
+        {
+          "field": "url",
+          "original": "https://api.github.com/repos/CrispStrobe/cowgol/actions/jobs/144534715648",
+          "attempt2": "https://api.github.com/repos/CrispStrobe/cowgol/actions/jobs/144554198149"
+        },
+        {
+          "field": "html_url",
+          "original": "https://github.com/CrispStrobe/cowgol/actions/runs/47185085454/job/144534715648",
+          "attempt2": "https://github.com/CrispStrobe/cowgol/actions/runs/47185085454/job/144554198149"
+        },
+        {
+          "field": "created_at",
+          "original": "2026-12-03T19:26:53Z",
+          "attempt2": "2026-12-03T19:56:17Z"
+        },
+        {
+          "field": "check_run_url",
+          "original": "https://api.github.com/repos/CrispStrobe/cowgol/check-runs/144534715648",
+          "attempt2": "https://api.github.com/repos/CrispStrobe/cowgol/check-runs/144554198149"
+        },
+        {
+          "field": "runner_group_id",
+          "original": 0,
+          "attempt2": null
+        }
+      ],
+      "originalRawJob": {
+        "id": 144534715648,
+        "run_id": 47185085454,
+        "workflow_name": "Native desktop Cgen SDKs",
+        "head_branch": "work/desktop-sdk-20261203",
+        "run_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47185085454",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOV--dLc8AAAAhpvC9AA",
+        "head_sha": "b6f0951188ecd6ca52b7c9b35bdfedc9299471f3",
+        "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/jobs/144534715648",
+        "html_url": "https://github.com/CrispStrobe/cowgol/actions/runs/47185085454/job/144534715648",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-03T19:26:53Z",
+        "started_at": "2026-12-03T19:28:18Z",
+        "completed_at": "2026-12-03T19:30:48Z",
+        "name": "desktop-sdk-linux-aarch64",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-03T19:28:19Z",
+            "completed_at": "2026-12-03T19:28:21Z"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-03T19:28:21Z",
+            "completed_at": "2026-12-03T19:28:27Z"
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-03T19:28:27Z",
+            "completed_at": "2026-12-03T19:28:27Z"
+          },
+          {
+            "name": "Run ./.github/actions/build-metadata",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-03T19:28:27Z",
+            "completed_at": "2026-12-03T19:28:38Z"
+          },
+          {
+            "name": "Install the declared native provider and owned build prerequisites",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-03T19:28:38Z",
+            "completed_at": "2026-12-03T19:29:08Z"
+          },
+          {
+            "name": "Check package publication and consumer refusal boundaries",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-03T19:29:08Z",
+            "completed_at": "2026-12-03T19:29:11Z"
+          },
+          {
+            "name": "Build, extract, relocate and execute the SDK without its producer",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-03T19:29:11Z",
+            "completed_at": "2026-12-03T19:30:25Z"
+          },
+          {
+            "name": "Preserve the SDK and source-bound consumer evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-03T19:30:25Z",
+            "completed_at": "2026-12-03T19:30:27Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-03T19:30:27Z",
+            "completed_at": "2026-12-03T19:30:27Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-03T19:30:27Z",
+            "completed_at": "2026-12-03T19:30:27Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-03T19:30:27Z",
+            "completed_at": "2026-12-03T19:30:28Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/CrispStrobe/cowgol/check-runs/144534715648",
+        "labels": [
+          "ubuntu-24.04-arm"
+        ],
+        "runner_id": 1000546600,
+        "runner_name": "GitHub Actions 1000546600",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      "attempt2RawJob": {
+        "id": 144554198149,
+        "run_id": 47185085454,
+        "workflow_name": "Native desktop Cgen SDKs",
+        "head_branch": "work/desktop-sdk-20261203",
+        "run_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47185085454",
+        "run_attempt": 2,
+        "node_id": "CR_kwDOV--dLc8AAAAhqBoEhQ",
+        "head_sha": "b6f0951188ecd6ca52b7c9b35bdfedc9299471f3",
+        "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/jobs/144554198149",
+        "html_url": "https://github.com/CrispStrobe/cowgol/actions/runs/47185085454/job/144554198149",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-03T19:56:17Z",
+        "started_at": "2026-12-03T19:28:18Z",
+        "completed_at": "2026-12-03T19:30:48Z",
+        "name": "desktop-sdk-linux-aarch64",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-03T19:28:19Z",
+            "completed_at": "2026-12-03T19:28:21Z"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-03T19:28:21Z",
+            "completed_at": "2026-12-03T19:28:27Z"
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-03T19:28:27Z",
+            "completed_at": "2026-12-03T19:28:27Z"
+          },
+          {
+            "name": "Run ./.github/actions/build-metadata",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-03T19:28:27Z",
+            "completed_at": "2026-12-03T19:28:38Z"
+          },
+          {
+            "name": "Install the declared native provider and owned build prerequisites",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-03T19:28:38Z",
+            "completed_at": "2026-12-03T19:29:08Z"
+          },
+          {
+            "name": "Check package publication and consumer refusal boundaries",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-03T19:29:08Z",
+            "completed_at": "2026-12-03T19:29:11Z"
+          },
+          {
+            "name": "Build, extract, relocate and execute the SDK without its producer",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-03T19:29:11Z",
+            "completed_at": "2026-12-03T19:30:25Z"
+          },
+          {
+            "name": "Preserve the SDK and source-bound consumer evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-03T19:30:25Z",
+            "completed_at": "2026-12-03T19:30:27Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-03T19:30:27Z",
+            "completed_at": "2026-12-03T19:30:27Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-03T19:30:27Z",
+            "completed_at": "2026-12-03T19:30:27Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-03T19:30:27Z",
+            "completed_at": "2026-12-03T19:30:28Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/CrispStrobe/cowgol/check-runs/144554198149",
+        "labels": [
+          "ubuntu-24.04-arm"
+        ],
+        "runner_id": 1000546600,
+        "runner_name": "GitHub Actions 1000546600",
+        "runner_group_id": null,
+        "runner_group_name": "GitHub Actions"
+      },
+      "logs": {
+        "originalApi": "https://api.github.com/repos/CrispStrobe/cowgol/actions/jobs/144534715648/logs",
+        "attempt2Api": "https://api.github.com/repos/CrispStrobe/cowgol/actions/jobs/144554198149/logs",
+        "originalEvidencePath": "reports/desktop-sdk-20261203/hosted-gate-b6f09511/job-logs/144534715648.log",
+        "attempt2EvidencePath": "reports/desktop-sdk-20261203/hosted-gate-b6f09511/attempt2-provenance/job-logs/144554198149.log",
+        "original": {
+          "sizeBytes": 40773,
+          "sha256": "6220f3da897cba3fca1074bdf9b08e035e43bbd6cc13daca9d0d743291b7d89d",
+          "gitBlobSha1": "fc8f6b79e868dfaaba758dfb0133547a9c1dd134"
+        },
+        "attempt2": {
+          "sizeBytes": 40773,
+          "sha256": "6220f3da897cba3fca1074bdf9b08e035e43bbd6cc13daca9d0d743291b7d89d",
+          "gitBlobSha1": "fc8f6b79e868dfaaba758dfb0133547a9c1dd134"
+        },
+        "exactDecodedStringsEqual": true,
+        "utf8ByteSequencesEqual": true,
+        "preservedLeadingBom": true,
+        "preservedTerminalLF": true,
+        "timestampedLineCount": 449,
+        "firstTimestamp": "2026-12-03T19:28:19.9300606Z",
+        "lastTimestamp": "2026-12-03T19:30:28.0075374Z",
+        "sourceAndUploadLines": [
+          "2026-12-03T19:28:21.3846753Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +a97a731963c29822adfaa33318379e9234b9e6aa:refs/remotes/pull/74/merge",
+          "2026-12-03T19:28:27.2279513Z  * [new ref]         a97a731963c29822adfaa33318379e9234b9e6aa -> pull/74/merge",
+          "2026-12-03T19:28:27.6865079Z HEAD is now at a97a731 Merge b6f0951188ecd6ca52b7c9b35bdfedc9299471f3 into 009f142671e9c45aab8bb97e9d215f0379c9a0a1",
+          "2026-12-03T19:28:27.6976549Z a97a731963c29822adfaa33318379e9234b9e6aa",
+          "2026-12-03T19:30:25.4653685Z   \"sourceCommit\": \"a97a731963c29822adfaa33318379e9234b9e6aa\",",
+          "2026-12-03T19:30:27.1567978Z SHA256 digest of uploaded artifact zip is 8795f1bc5fcb70de440feee6172cc7f1f071b9113cb2549d6167b7c1102f806c",
+          "2026-12-03T19:30:27.5649305Z Artifact desktop-sdk-linux-aarch64-evidence.zip successfully finalized. Artifact ID 15765032252",
+          "2026-12-03T19:30:27.5650778Z Artifact desktop-sdk-linux-aarch64-evidence has been successfully uploaded! Final size is 1667282 bytes. Artifact ID is 15765032252"
+        ]
+      },
+      "artifact": {
+        "id": 15765032252,
+        "name": "desktop-sdk-linux-aarch64-evidence",
+        "size_in_bytes": 1667282,
+        "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15765032252",
+        "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15765032252/zip",
+        "expired": false,
+        "created_at": "2026-12-03T19:30:27Z",
+        "expires_at": "2027-03-03T19:26:52Z",
+        "updated_at": "2026-12-03T19:30:27Z",
+        "digest": "sha256:8795f1bc5fcb70de440feee6172cc7f1f071b9113cb2549d6167b7c1102f806c",
+        "workflow_run": {
+          "id": 47185085454,
+          "repository_id": 1475321133,
+          "head_repository_id": 1475321133,
+          "head_branch": "work/desktop-sdk-20261203",
+          "head_sha": "b6f0951188ecd6ca52b7c9b35bdfedc9299471f3"
+        }
+      }
+    }
+  ],
+  "artifactSnapshot": [
+    {
+      "id": 15765032252,
+      "name": "desktop-sdk-linux-aarch64-evidence",
+      "size_in_bytes": 1667282,
+      "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15765032252",
+      "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15765032252/zip",
+      "expired": false,
+      "created_at": "2026-12-03T19:30:27Z",
+      "expires_at": "2027-03-03T19:26:52Z",
+      "updated_at": "2026-12-03T19:30:27Z",
+      "digest": "sha256:8795f1bc5fcb70de440feee6172cc7f1f071b9113cb2549d6167b7c1102f806c",
+      "workflow_run": {
+        "id": 47185085454,
+        "repository_id": 1475321133,
+        "head_repository_id": 1475321133,
+        "head_branch": "work/desktop-sdk-20261203",
+        "head_sha": "b6f0951188ecd6ca52b7c9b35bdfedc9299471f3"
+      }
+    },
+    {
+      "id": 15764949249,
+      "name": "desktop-sdk-linux-x86_64-evidence",
+      "size_in_bytes": 1623711,
+      "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15764949249",
+      "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15764949249/zip",
+      "expired": false,
+      "created_at": "2026-12-03T19:29:26Z",
+      "expires_at": "2027-03-03T19:26:52Z",
+      "updated_at": "2026-12-03T19:29:26Z",
+      "digest": "sha256:20e9fc9b1ef3258a0ee9b51cb51c29c091619035beead6eeb643aea32ef0a359",
+      "workflow_run": {
+        "id": 47185085454,
+        "repository_id": 1475321133,
+        "head_repository_id": 1475321133,
+        "head_branch": "work/desktop-sdk-20261203",
+        "head_sha": "b6f0951188ecd6ca52b7c9b35bdfedc9299471f3"
+      }
+    },
+    {
+      "id": 15763599153,
+      "name": "desktop-cgen-macos-x86_64-evidence",
+      "size_in_bytes": 1762691,
+      "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15763599153",
+      "archive_download_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15763599153/zip",
+      "expired": false,
+      "created_at": "2026-12-03T19:33:14Z",
+      "expires_at": "2027-03-03T19:26:52Z",
+      "updated_at": "2026-12-03T19:33:14Z",
+      "digest": "sha256:06be5cce94ca0b1faf960d9949f56752df8b9eb3a7f19f68c5f45aa533f7c4b2",
+      "workflow_run": {
+        "id": 47185085454,
+        "repository_id": 1475321133,
+        "head_repository_id": 1475321133,
+        "head_branch": "work/desktop-sdk-20261203",
+        "head_sha": "b6f0951188ecd6ca52b7c9b35bdfedc9299471f3"
+      }
+    }
+  ],
+  "appleRetrySeparate": {
+    "originalRawJob": {
+      "id": 144534715080,
+      "run_id": 47185085454,
+      "workflow_name": "Native desktop Cgen SDKs",
+      "head_branch": "work/desktop-sdk-20261203",
+      "run_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47185085454",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV--dLc8AAAAhpvC6yA",
+      "head_sha": "b6f0951188ecd6ca52b7c9b35bdfedc9299471f3",
+      "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/jobs/144534715080",
+      "html_url": "https://github.com/CrispStrobe/cowgol/actions/runs/47185085454/job/144534715080",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "created_at": "2026-12-03T19:26:53Z",
+      "started_at": "2026-12-03T19:26:53Z",
+      "completed_at": "2026-12-03T19:49:21Z",
+      "name": "desktop-cgen-macos-arm64",
+      "steps": [],
+      "check_run_url": "https://api.github.com/repos/CrispStrobe/cowgol/check-runs/144534715080",
+      "labels": [
+        "macos-15"
+      ],
+      "runner_id": 0,
+      "runner_name": "",
+      "runner_group_id": 0,
+      "runner_group_name": ""
+    },
+    "attempt2RawJob": {
+      "id": 144554128594,
+      "run_id": 47185085454,
+      "workflow_name": "Native desktop Cgen SDKs",
+      "head_branch": "work/desktop-sdk-20261203",
+      "run_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47185085454",
+      "run_attempt": 2,
+      "node_id": "CR_kwDOV--dLc8AAAAhqBj00g",
+      "head_sha": "b6f0951188ecd6ca52b7c9b35bdfedc9299471f3",
+      "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/jobs/144554128594",
+      "html_url": "https://github.com/CrispStrobe/cowgol/actions/runs/47185085454/job/144554128594",
+      "status": "queued",
+      "conclusion": null,
+      "created_at": "2026-12-03T19:56:10Z",
+      "started_at": "2026-12-03T19:56:10Z",
+      "completed_at": null,
+      "name": "desktop-cgen-macos-arm64",
+      "steps": [],
+      "check_run_url": "https://api.github.com/repos/CrispStrobe/cowgol/check-runs/144554128594",
+      "labels": [
+        "macos-15"
+      ],
+      "runner_id": 0,
+      "runner_name": "",
+      "runner_group_id": 0,
+      "runner_group_name": ""
+    },
+    "scope": "This is the targeted Apple Silicon retry. Its queued state and empty steps at this snapshot supply no successful native execution evidence."
+  },
+  "logRepresentationCompatibility": {
+    "currentConvention": "Both original and alias captures in hosted-gate-b6f09511 use the exact decoded MCP UTF-8 payload, preserving BOM and its existing final LF.",
+    "previouslyPreservedX64Log": {
+      "sizeBytes": 41026,
+      "sha256": "8205b4db1092be8e85a7f56e447bd9cb2ac4e8355da1a2b93fa9b3d02ec83dcd"
+    },
+    "exactPayloadPlusOneAdditionalLF": {
+      "sizeBytes": 41026,
+      "sha256": "8205b4db1092be8e85a7f56e447bd9cb2ac4e8355da1a2b93fa9b3d02ec83dcd",
+      "matchesPreviouslyRecordedFile": true
+    },
+    "scope": "The prior x64 file's recorded size and hash are exactly reproduced by adding one LF to the fresh decoded payload. Its original bytes and audit remain unchanged. Old Intel/ARM on-disk captures were unavailable during this pass; their prior hashes are not reverified here."
+  },
+  "conclusion": {
+    "result": "All three attempt-2 success IDs refer to the previously executed attempt-1 success evidence.",
+    "gateAccounting": "Count each platform success once. Retain the original job IDs as execution provenance and map the new IDs to them. Do not count the alias records as new SDK executions, new package builds, or new reproducibility trials.",
+    "unknowns": "The internal GitHub implementation that creates these records is not observable here. This finding is based on the raw API, decoded log payloads and artifact metadata available at the stated snapshot.",
+    "limits": "No source, receipts, archives, earlier evidence, refs or commits were changed by this provenance audit. The filesystem executor was unavailable; immutable evidence blobs were prepared directly from in-memory connector responses. Parent publication of those blobs remains separate."
+  },
+  "evidenceFiles": [
+    {
+      "path": "reports/desktop-sdk-20261203/hosted-gate-b6f09511/attempt2-provenance/job-logs/144554130747.log",
+      "sizeBytes": 44782,
+      "sha256": "36d1305639d586da7ab9a261806e79bc404b90e7243b0fa30cc04c8d89093155",
+      "gitBlobSha1": "106e701b3aa983b305f24d411554bea2373779e5"
+    },
+    {
+      "path": "reports/desktop-sdk-20261203/hosted-gate-b6f09511/attempt2-provenance/job-logs/144554132233.log",
+      "sizeBytes": 41025,
+      "sha256": "3c219edc50788863ab81a674d19ae9f4a00b925d297d1bf3cf2126966059ab8a",
+      "gitBlobSha1": "6ad74a65ff07b87d2ad016cd2e458efd9305e3a6"
+    },
+    {
+      "path": "reports/desktop-sdk-20261203/hosted-gate-b6f09511/attempt2-provenance/job-logs/144554198149.log",
+      "sizeBytes": 40773,
+      "sha256": "6220f3da897cba3fca1074bdf9b08e035e43bbd6cc13daca9d0d743291b7d89d",
+      "gitBlobSha1": "fc8f6b79e868dfaaba758dfb0133547a9c1dd134"
+    }
+  ]
+}

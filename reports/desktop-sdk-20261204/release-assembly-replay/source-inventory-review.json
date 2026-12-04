@@ -1,0 +1,23 @@
+{
+  "source": "a97a731963c29822adfaa33318379e9234b9e6aa",
+  "tree": "bb512d66368bed3f42ea075525b5ae8d64a8867e",
+  "hosts": {
+    "linux-aarch64": {
+      "trackedProducerRowsCompared": 1017,
+      "literalSymlinkBlobs": 8
+    },
+    "linux-x86_64": {
+      "trackedProducerRowsCompared": 1017,
+      "literalSymlinkBlobs": 8
+    },
+    "macos-arm64": {
+      "trackedProducerRowsCompared": 1017,
+      "literalSymlinkBlobs": 8
+    },
+    "macos-x86_64": {
+      "trackedProducerRowsCompared": 1017,
+      "literalSymlinkBlobs": 8
+    }
+  },
+  "scope": "Independently compared complete non-report source row membership, Git object ID, byte length, SHA-256 and literal symlink values with the actual producer tree. The assembler itself compares the recorded inventory across hosts and verifies packaged runtime/source bindings."
+}

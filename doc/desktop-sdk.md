@@ -49,15 +49,23 @@ From the extracted package root:
 ```sh
 python3 bin/cowgol --verify
 python3 bin/cowgol --describe
+
+# Native Linux x86-64 or AArch64: use the installed static-musl provider.
 python3 bin/cowgol examples/helloworld.cow -o /tmp/cowgol-hello
 /tmp/cowgol-hello
 
 # On macOS select the installed Apple compiler explicitly.
 python3 bin/cowgol examples/helloworld.cow -o /tmp/cowgol-hello --cc /usr/bin/clang
+/tmp/cowgol-hello
 
 # C emission uses the prebuilt Cowgol tools and needs no final C compiler.
 python3 bin/cowgol examples/helloworld.cow --emit c -o /tmp/hello.c
 ```
+
+Keep your own project files and outputs outside the extracted SDK. Verification
+requires the exact packaged inventory and rejects additional files. `--describe`
+prints the validated package manifest and its recorded provider identity; it
+does not probe the availability of the currently installed C provider.
 
 Source-local includes take precedence, followed by explicit `-I` directories,
 the Cgen target runtime and the common runtime. Native results must match the

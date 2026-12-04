@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "observedUtc": "2026-12-03 18:33:25 UTC",
+  "sourceCommit": "f0d6fe41343336e9ff7bbb88af9fbf660b9ff5a6",
+  "sourceTree": "af8b94c346d2ae3291ecf653167587430f0746d0",
+  "sourceDirty": false,
+  "pullRequest": 74,
+  "previewCommit": "bd39429589459c7e322b3b094ad345795d1ad1b1",
+  "previewTree": "af8b94c346d2ae3291ecf653167587430f0746d0",
+  "previewParents": [
+    "009f142671e9c45aab8bb97e9d215f0379c9a0a1",
+    "f0d6fe41343336e9ff7bbb88af9fbf660b9ff5a6"
+  ],
+  "previewTreeEqualsQualifiedSourceTree": true,
+  "inspection": "git --git-dir=<monitor>/preview.git show -s --format=%H %T %P FETCH_HEAD",
+  "hostedObservationUtc": "2026-12-03 18:31:54 UTC",
+  "hostedRequiredJobs": 22,
+  "hostedCounts": {
+    "queued": 15,
+    "not_created": 7
+  },
+  "allRequiredApiJobsPassed": false,
+  "limitations": [
+    "Matching preview tree alone does not authorize integration.",
+    "Full exact-candidate hosted jobs, checkout identities, original artifacts and current review state remain required."
+  ]
+}

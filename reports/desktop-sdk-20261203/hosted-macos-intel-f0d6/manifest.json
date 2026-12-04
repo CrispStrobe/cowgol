@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "scope": "Hosted Intel macOS failed-job appendix; all files in this directory except this manifest",
+  "candidateCommit": "f0d6fe41343336e9ff7bbb88af9fbf660b9ff5a6",
+  "executedPreviewCommit": "bd39429589459c7e322b3b094ad345795d1ad1b1",
+  "tree": "af8b94c346d2ae3291ecf653167587430f0746d0",
+  "sourceOnlyCohortPassed": true,
+  "overallDesktopJobPassed": false,
+  "sdkConsumerQualificationReached": false,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 3730,
+      "sha256": "36ef28393385b1749589652a9099284d03173a724b878c287d18755d8df7a3f1"
+    },
+    {
+      "path": "macos-intel-artifact-api-metadata.json",
+      "bytes": 1292,
+      "sha256": "bb41de5e37779df95feed252a25234a8a204577f61a58afcf136bff92e5c9eeb"
+    },
+    {
+      "path": "macos-intel-artifact-download-audit.json",
+      "bytes": 915,
+      "sha256": "ee0e921649b1f0ba9fbef538e67f90b38cd0447f69960d79c1e7b6c438bf9719"
+    },
+    {
+      "path": "macos-intel-audit-script.py",
+      "bytes": 16094,
+      "sha256": "ef112f833230772ccc9464fd1dc64c2c43195eb3e6421f27186d032f2861d836"
+    },
+    {
+      "path": "macos-intel-full-job-144494920779.log",
+      "bytes": 39528,
+      "sha256": "d719301fe659b40bce40556781c6201f7c7efb4bc8cc12b8d7b132c4f1108558"
+    },
+    {
+      "path": "macos-intel-independent-audit.json",
+      "bytes": 33438,
+      "sha256": "73791feb78da60b1353175028442337f1df304b395e1cfb294d83a29224f6ef2"
+    },
+    {
+      "path": "macos-intel-job-api-snapshot.json",
+      "bytes": 2678,
+      "sha256": "e34f291cff24cdece9771643ee61e4992da0b4a0597dcc9c4f92431f6dee35d4"
+    },
+    {
+      "path": "macos-intel-original-artifact-15762725945.zip",
+      "bytes": 965893,
+      "sha256": "f021d5edefb257adf074024b686a174989965b828ee0d24104c3cd623185bc0b"
+    },
+    {
+      "path": "macos-intel-source-receipt.json",
+      "bytes": 291491,
+      "sha256": "f22afd445d313b21fc3f0d06417255694af766a366fa165d0f3e67e218a90ca7"
+    }
+  ]
+}

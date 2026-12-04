@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "observedUtc": "2026-12-03 21:42:42 UTC",
+  "qualificationPassed": false,
+  "head": "71aa269a619744eb1392bc564a9854133b87d4e6",
+  "preview": "5534738ee28d4a86f6fc94ae1e361c88c1d6dbfe",
+  "tree": "2f98ed322efcd55cf3c81fd030b0984b093b574b",
+  "counts": {
+    "queued": 11,
+    "not_created": 7,
+    "success": 3,
+    "in_progress": 1
+  },
+  "payloadFiles": [
+    {
+      "path": "README.md",
+      "gitBlobSha": "76a26830f2662cc18b012bc009903347a3b07c14",
+      "utf8Bytes": 4386
+    },
+    {
+      "path": "job-logs/144609763429.log",
+      "gitBlobSha": "d7811af5fb837df8091085d623b45c58b8ad56f9",
+      "utf8Bytes": 121401
+    },
+    {
+      "path": "job-logs/144609760649.log",
+      "gitBlobSha": "9c9f6165adcced983923f34579dd7447654e9c21",
+      "utf8Bytes": 38247
+    },
+    {
+      "path": "job-logs/144609764959.log",
+      "gitBlobSha": "2d32f744548b43b3c1448438343e5e394be8ffc0",
+      "utf8Bytes": 40773
+    },
+    {
+      "path": "api-snapshot.json",
+      "gitBlobSha": "3b6bf4cb5709d85f85b9c49a04237a3b94172485",
+      "utf8Bytes": 82278
+    },
+    {
+      "path": "matrix.json",
+      "gitBlobSha": "4d5af1ccf5a6517ac5353045198236ed8e156f90",
+      "utf8Bytes": 7242
+    },
+    {
+      "path": "expected-jobs.json",
+      "gitBlobSha": "e8e99bcd5f03832ada6152f05ba630367faec70a",
+      "utf8Bytes": 3027
+    },
+    {
+      "path": "source-binding.json",
+      "gitBlobSha": "b972cf3f1df462e9df18ed7a11cb2b748563f60c",
+      "utf8Bytes": 6909
+    },
+    {
+      "path": "successful-log-bindings.json",
+      "gitBlobSha": "691a1764883658a4bd771b1a70baabb8bf85dae3",
+      "utf8Bytes": 2632
+    },
+    {
+      "path": "artifact-metadata.json",
+      "gitBlobSha": "cb2956a2fc98cdbfbb2f31f2709df9bbc839b7bc",
+      "utf8Bytes": 1457
+    }
+  ],
+  "manifestSelfExcluded": true,
+  "digestScope": "Returned Git blob IDs bind complete UTF-8 file contents. Actual UTF-8 sizes calculated from original decoded strings. Independent SHA-256 not yet supplied.",
+  "independentArtifactAudit": "pending",
+  "executionEnvironmentAtObservation": "unavailable"
+}
