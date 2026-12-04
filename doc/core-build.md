@@ -105,10 +105,25 @@ fuzix6303emu, remain real build prerequisites and failures are not suppressed.
 | `bk10dx` | Owned PDP-11 assembler | None; `check/bk10dx` rejects the request |
 | `fuzix6303` | Owned 6303 assembler | Fuzix host + rc2014emu |
 | `lx386`, `lxthumb2`, `lx68k`, `lxppc` | Matching GNU assembler/linker | Matching QEMU user-mode executor |
-| `bbct`, `bbctiny`, `bbct6502` | 64tass | BBC Tube host + lib6502 |
+| `bbct`, `bbctiny`, `bbct6502` | 64tass by default, optional ca65 and ld65 | BBC Tube host + lib6502 |
 | `msdos` | NASM + owned MZ image producer | emu2; djlink remains an optional assembly/linking reference |
 | `ataritos` | MiNT assembler/linker | Existing TOS host + Musashi |
 | `amigacpm` | MiNT assembler/linker; [owned layout and checked image driver](amigacpm-image.md) | Existing CP/M-68k host + Musashi |
+
+Set `COWGOL_BBC_PROVIDER=ca65` for a native BBC Tube application build.
+Both `make` and `python3 scripts/build-native.py` accept the same target
+and check goals. For example:
+
+```sh
+COWGOL_BBC_PROVIDER=ca65 make target/bbct target/bbctiny target/bbct6502
+COWGOL_BBC_PROVIDER=ca65 make check/bbct check/bbctiny check/bbct6502
+```
+
+Install ca65 and ld65 from cc65. `CA65` and `LD65` can select explicit
+executable files. Applications are flat writable binaries under
+`bin/targets/<target>/`, with load and entry at $0400. The selected build
+requires only its own final assembly provider. The normal full/self-host
+DFS path retains 64tass. See the [per-provider qualification](../reports/bbc-ca65-20261204/native-selector.json).
 
 These are the existing native toolchain names, not new catalog target IDs.
 Board/SDK artifacts still use `make brickwright/<target>` and their existing
