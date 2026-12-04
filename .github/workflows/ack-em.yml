@@ -28,6 +28,8 @@ on:
       - 'rt/malloc.coh'
       - 'scripts/build-em.py'
       - 'scripts/em_image.py'
+      - 'scripts/build-em-wasm-tools.py'
+      - 'rt/em-wasm/**'
       - 'tests/em/**'
   pull_request:
     paths:
@@ -52,6 +54,8 @@ on:
       - 'rt/malloc.coh'
       - 'scripts/build-em.py'
       - 'scripts/em_image.py'
+      - 'scripts/build-em-wasm-tools.py'
+      - 'rt/em-wasm/**'
       - 'tests/em/**'
   workflow_dispatch:
 
@@ -65,6 +69,10 @@ concurrency:
 env:
   ACK_REPOSITORY: CrispStrobe/ack
   ACK_REVISION: 566b073d5025aff825ed30fa6d0ed08dcf3e4bff
+  # ACK's published WASM package for the browser path. The first release
+  # with MS-DOS EM22 output is later than ACK_REVISION.
+  ACK_WASM_REVISION: 5c3397562c445045bc0b906ef22dd87c2696dc59
+  ACK_WASM_SHA256: d771df54b729323ff66ff60f0c8a6478c58b7c3dfe46df85f41c8a82e53b6306
 
 jobs:
   em44:
@@ -146,6 +154,48 @@ jobs:
             --runner "$RUNNER_TEMP/ack/.obj/plat/cpm/emu/+emu/emu" \
             --pc86-runner "$RUNNER_TEMP/ack/.obj/plat/pc86/emu/+emu/emu" \
             --dosbox "$ACK_DOSBOX" --ack-source "$RUNNER_TEMP/ack-src" --output .obj/em22-check
+      - uses: actions/checkout@v4
+        with:
+          repository: emscripten-core/emsdk
+          ref: 0b3bcbc3b005cbb811d48e497eabcc6846d43001 # 3.1.64
+          path: .deps/emsdk
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned Emscripten SDK
+        run: |
+          .deps/emsdk/emsdk install 3.1.64
+          .deps/emsdk/emsdk activate 3.1.64
+      - name: Fetch ACK's hash-checked WASM package
+        run: |
+          mkdir -p "$RUNNER_TEMP/ack-wasm-download" "$RUNNER_TEMP/ack-wasm"
+          gh release download "brickwright-wasm-$ACK_WASM_REVISION" --repo "$ACK_REPOSITORY" \
+            --pattern ack-wasm.zip --dir "$RUNNER_TEMP/ack-wasm-download"
+          echo "$ACK_WASM_SHA256  $RUNNER_TEMP/ack-wasm-download/ack-wasm.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/ack-wasm-download/ack-wasm.zip" -d "$RUNNER_TEMP/ack-wasm"
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Check the EM WASM compiler host
+        run: node --test tests/em/test_wasm_host.mjs
+      - name: Build the EM WASM compiler package
+        shell: bash
+        run: |
+          source .deps/emsdk/emsdk_env.sh
+          python3 scripts/build-em-wasm-tools.py --jobs "$(nproc)" -o dist/em-wasm-tools
+      - name: Qualify the browser path with ACK's WASM compiler and runners
+        if: success() || failure()
+        run: >-
+          python3 tests/em/check_wasm.py --cowgol-package dist/em-wasm-tools
+          --ack-package "$RUNNER_TEMP/ack-wasm" --native-bindir bin
+          --pc86-runner "$RUNNER_TEMP/ack/.obj/plat/pc86/emu/+emu/emu"
+          --linux386-runner "$(command -v qemu-i386)" --output .obj/em-wasm-check.json
+      - name: Preserve the EM WASM compiler package
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cowgol-em-wasm-tools
+          path: dist/em-wasm-tools
+          if-no-files-found: error
       - name: Preserve the EM qualification reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -154,4 +204,5 @@ jobs:
           path: |
             .obj/em-check/report.json
             .obj/em22-check/report.json
+            .obj/em-wasm-check.json
           if-no-files-found: warn

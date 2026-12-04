@@ -1,0 +1,159 @@
+// Contract of rt/em-wasm/compiler-host.mjs against stub compiler stages, so
+// it runs without Emscripten: argument checks, include order, runtime
+// decoding, header validation and stage failures. The packaged stages are
+// qualified by tests/em/check_wasm.py.
+//   node --test tests/em/test_wasm_host.mjs
+import assert from 'node:assert/strict';
+import { copyFile, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { after, before, test } from 'node:test';
+import { pathToFileURL } from 'node:url';
+
+const host = new URL('../../rt/em-wasm/compiler-host.mjs', import.meta.url);
+const HEADERS = { em44: ' mes 2,4,4\n', em22: ' mes 2,2,2\n' };
+let directory;
+let api;
+
+// A stub stage records its arguments and visible files in globalThis.calls
+// and writes its output: cowlink emits the model header unless told otherwise.
+function stub(stage, model) {
+  return `
+export default async function create(settings) {
+  const files = new Map();
+  let cwd = '/';
+  const FS = {
+    mkdirTree() {},
+    writeFile(path, content) { files.set(path, content); },
+    readFile(path) { if (!files.has(path)) throw new Error('ENOENT'); return files.get(path); },
+    chdir(path) { cwd = path; },
+  };
+  return { FS, callMain(args) {
+    const behaviour = globalThis.stubBehaviour?.[${JSON.stringify(stage)}] ?? 'ok';
+    globalThis.calls.push({ stage: ${JSON.stringify(stage + '-' + model)}, args, cwd, files: [...files.keys()],
+      wasmBinary: settings.wasmBinary });
+    if (behaviour === 'fail') { settings.printErr('stub failure'); return 3; }
+    if (behaviour === 'silent') return 0;
+    const output = ${JSON.stringify(stage)} === 'cowlink' ? '/out/program.e' : args[args.length - 1];
+    const text = ${JSON.stringify(stage)} === 'cowlink'
+      ? (behaviour === 'wrong-header' ? ' mes 2,9,9\\n' : ${JSON.stringify(HEADERS[model])}) + ' exp $main\\n'
+      : 'stub';
+    files.set(output, new TextEncoder().encode(text));
+    return 0;
+  } };
+}
+`;
+}
+
+function runtime() {
+  const object = model => ({ encoding: 'base64', content: Buffer.from('object-' + model).toString('base64') });
+  return {
+    schemaVersion: 1, backend: 'cowgol-ack-em',
+    models: {
+      em44: { runtime: '/cowgol/rt/em', header: ' mes 2,4,4', stages: [] },
+      em22: { runtime: '/cowgol/rt/em22', header: ' mes 2,2,2', stages: [] },
+    },
+    files: { '/cowgol/rt/common.coh': '# common', '/cowgol/rt/em/cowgol.coh': '# em44',
+             '/cowgol/rt/em22/cowgol.coh': '# em22', '/cowgol/rt/em/cowgol.coo': object('em44'),
+             '/cowgol/rt/em22/cowgol.coo': object('em22') },
+  };
+}
+
+before(async () => {
+  directory = await mkdtemp(join(tmpdir(), 'cowgol-em-host-'));
+  await copyFile(host, join(directory, 'cowgol-em.mjs'));
+  for (const model of ['em44', 'em22']) {
+    for (const stage of ['cowfe', 'cowbe', 'cowlink']) {
+      await writeFile(join(directory, `${stage}-${model}.mjs`), stub(stage, model));
+    }
+  }
+  api = await import(pathToFileURL(join(directory, 'cowgol-em.mjs')));
+});
+after(() => rm(directory, { recursive: true, force: true }));
+
+async function compile(options = {}, behaviour = {}) {
+  globalThis.calls = [];
+  globalThis.stubBehaviour = behaviour;
+  return api.compileCowgolEm('var x: uint8 := 1;\n', { runtime: runtime(), ...options });
+}
+
+test('models and their ACK destinations', () => {
+  assert.deepEqual(Object.keys(api.cowgolEmModels), ['em44', 'em22']);
+  assert.deepEqual(api.cowgolEmModels.em22.ackTargets, ['em22', 'cpm', 'pc86', 'msdos86']);
+  assert.deepEqual(api.cowgolEmModels.em44.ackTargets, ['em44', 'linux386']);
+  assert.ok(Object.isFrozen(api.cowgolEmModels.em22.ackTargets));
+});
+
+for (const model of ['em44', 'em22']) {
+  test(`${model} runs its own three stages in order with the native include order`, async () => {
+    const result = await compile({ model, filename: 'src/main.cow', files: { 'lib/x.coh': '#' },
+      includePaths: ['lib', '.'] });
+    assert.equal(result.model, model);
+    assert.equal(new TextDecoder().decode(result.em), HEADERS[model] + ' exp $main\n');
+    assert.deepEqual(calls.map(call => call.stage), ['cowfe', 'cowbe', 'cowlink'].map(stage => `${stage}-${model}`));
+    const runtimeDirectory = model === 'em44' ? '/cowgol/rt/em/' : '/cowgol/rt/em22/';
+    assert.deepEqual(result.includeOrder, ['/work/src/', '/cowgol/rt/', runtimeDirectory, '/work/lib/', '/work/']);
+    assert.deepEqual(calls[0].args, [...result.includeOrder.map(path => '-I' + path), '/work/src/main.cow',
+      '/out/program.cob']);
+    assert.equal(calls[0].cwd, '/work/src');
+    assert.ok(calls[0].files.includes('/work/lib/x.coh'));
+    // cowlink links the model's runtime object, decoded from base64.
+    assert.deepEqual(calls[2].args, ['-o', '/out/program.e', '/out/program.coo', '/out/cowgol.coo']);
+    assert.ok(calls[2].files.includes('/out/cowgol.coo'));
+  });
+}
+
+test('the default model is em44 and default filename program.cow', async () => {
+  const result = await compile();
+  assert.equal(result.model, 'em44');
+  assert.ok(calls[0].args.includes('/work/program.cow'));
+});
+
+test('rejects unknown models, traversal and malformed options', async () => {
+  await assert.rejects(compile({ model: 'em24' }), /unsupported Cowgol EM model/);
+  await assert.rejects(compile({ model: 'constructor' }), /unsupported Cowgol EM model/);
+  for (const filename of ['../x.cow', '/abs.cow', 'a/./b.cow', 'a\\b.cow', '']) {
+    await assert.rejects(compile({ filename }), TypeError, filename);
+  }
+  await assert.rejects(compile({ files: { '../escape.coh': '' } }), TypeError);
+  await assert.rejects(compile({ includePaths: 'lib' }), /includePaths/);
+  await assert.rejects(compile({ files: { 'a.coh': 7 } }), /file contents/);
+  await assert.rejects(compile({ loadWasm: 'no' }), /loadWasm/);
+  await assert.rejects(api.compileCowgolEm(7, { runtime: runtime() }), /source must be a string/);
+});
+
+test('rejects foreign or incomplete runtime bundles', async () => {
+  const bundle = runtime();
+  bundle.backend = 'checked-in-cgen-bootstrap';
+  await assert.rejects(compile({ runtime: bundle }), /unsupported Cowgol EM runtime/);
+  const missing = runtime();
+  delete missing.files['/cowgol/rt/em22/cowgol.coo'];
+  await assert.rejects(compile({ runtime: missing, model: 'em22' }), /missing the em22 object/);
+  const escaping = runtime();
+  escaping.files['/cowgol/../etc/x'] = '';
+  await assert.rejects(compile({ runtime: escaping }), /outside \/cowgol/);
+  const encoded = runtime();
+  encoded.files['/cowgol/rt/x.coh'] = { encoding: 'hex', content: '00' };
+  await assert.rejects(compile({ runtime: encoded }), /unsupported runtime member encoding/);
+});
+
+test('a failing stage reports its name, status and diagnostics', async () => {
+  await assert.rejects(compile({ model: 'em22' }, { cowbe: 'fail' }), error =>
+    error.name === 'CowgolCompileError' && error.stage === 'cowbe-em22' && error.status === 3 &&
+    error.diagnostics.includes('stub failure'));
+  await assert.rejects(compile({}, { cowfe: 'silent' }), error =>
+    error.stage === 'cowfe-em44' && /did not produce \/out\/program.cob/.test(error.message));
+});
+
+test('output for another model is refused', async () => {
+  await assert.rejects(compile({ model: 'em22' }, { cowlink: 'wrong-header' }), error =>
+    error.stage === 'cowlink-em22' && /did not produce an EM22 module/.test(error.message));
+});
+
+test('loadWasm supplies each stage binary by name', async () => {
+  const names = [];
+  await compile({ model: 'em22', loadWasm: async name => { names.push(name); return new Uint8Array([name.length]); } });
+  assert.deepEqual(names, ['cowfe-em22', 'cowbe-em22', 'cowlink-em22']);
+  assert.deepEqual([...calls[1].wasmBinary], ['cowbe-em22'.length]);
+  await assert.rejects(compile({ loadWasm: async () => 'bytes' }), /Uint8Array/);
+});

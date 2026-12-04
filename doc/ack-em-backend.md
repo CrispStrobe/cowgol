@@ -188,6 +188,7 @@ python3 tests/em/check.py --ack ACK/bin/ack --runner "$(command -v qemu-i386)" \
 
 Limits of this pilot: EM44 here, EM22 in its [own guide](ack-em22-backend.md),
 no EM24, no 64-bit integers, the interpreter and linux386 are the only
-qualified destinations, and browser ingestion of EM is ACK's separate EM05
-work. Division by zero traps in ACK rather than following any host C
+qualified native destinations. The browser path, Cowgol's stages as
+WebAssembly feeding ACK's WebAssembly package, is described in
+[ack-em-wasm.md](ack-em-wasm.md). Division by zero traps in ACK rather than following any host C
 behaviour.
