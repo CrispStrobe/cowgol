@@ -5,7 +5,6 @@ import os
 from pathlib import Path
 import re
 import shlex
-import shutil
 import subprocess
 
 
@@ -34,20 +33,50 @@ def map_inputs(text):
         if path not in inputs:
             raise ValueError(f"AVR map names an archive without a LOAD record: {library}")
         inputs[path].add(member)
-    return inputs
+    # Record nonzero contributions to the two flashed sections and to reserved SRAM.
+    # A selected member can still lose all of its sections to --gc-sections.
+    sections = {}
+    current = ""
+    for line in layout.splitlines():
+        if line.startswith("."):
+            current = line.split()[0]
+        if current not in (".text", ".data", ".bss", ".noinit"):
+            continue
+        row = re.search(r"0x[0-9a-fA-F]+\s+(0x[0-9a-fA-F]+)\s+(.+?)\s*$", line)
+        if not row:
+            continue
+        size, filename = int(row[1], 16), row[2]
+        if not size or not (filename.endswith(".o") or filename.endswith(".o)")):
+            continue
+        library, _, member = filename.partition("(")
+        key = (os.path.normpath(library), member.rstrip(")"))
+        byte_counts = sections.setdefault(key, {})
+        byte_counts[current] = byte_counts.get(current, 0) + size
+    return inputs, sections
 
 
-def owner(path):
-    """The package database must identify the actual runtime file under review."""
-    rows = subprocess.check_output(["dpkg-query", "-S", str(path)], text=True).splitlines()
-    owners = {row.rsplit(": ", 1)[0] for row in rows if row.endswith(": " + str(path))}
-    if len(owners) != 1:
-        raise ValueError(f"ambiguous AVR runtime package owner: {path}")
-    return owners.pop()
+def installed_packages():
+    """Read Debian's installed records without introducing another host executable."""
+    database = Path("/var/lib/dpkg")
+    packages = {}
+    for paragraph in (database / "status").read_text().split("\n\n"):
+        fields = dict(line.split(": ", 1) for line in paragraph.splitlines()
+                      if line and not line[0].isspace() and ": " in line)
+        name = fields.get("Package")
+        if name in ("avr-libc", "gcc-avr") and fields.get("Status") == "install ok installed":
+            listings = [p for p in (database / "info" / (name + ".list"),
+                                    database / "info" / (name + ":" + fields["Architecture"] + ".list"))
+                        if p.is_file()]
+            if len(listings) != 1:
+                raise ValueError(f"cannot identify installed AVR files for {name}")
+            packages[name] = (fields["Version"], set(listings[0].read_text().splitlines()))
+    if set(packages) != {"avr-libc", "gcc-avr"}:
+        raise ValueError("set AVR_RUNTIME_NOTICE_DIR to your toolchain distributor's runtime notices")
+    return packages
 
 
-def firmware_inputs(work, mcu, archiver, supplied_notices):
-    inputs = map_inputs((work / "program.map").read_text())
+def firmware_inputs(work, mcu, archiver, packages):
+    inputs, sections = map_inputs((work / "program.map").read_text())
     startup = "crt" + mcu + ".o"
     if not {startup, "application.o", "libgcc.a"} <= {Path(p).name for p in inputs}:
         raise ValueError(f"AVR map lacks the application, {startup} or libgcc")
@@ -59,16 +88,17 @@ def firmware_inputs(work, mcu, archiver, supplied_notices):
             name = path.name
         else:
             provider = "gcc-avr" if path.name == "libgcc.a" else "avr-libc"
-            if not supplied_notices:
-                package = owner(path)
-                if package.split(":")[0] != provider:
-                    raise ValueError(f"unexpected runtime owner for {path}: {package}")
+            if packages and str(path) not in packages[provider][1]:
+                raise ValueError(f"installed {provider} does not own AVR input {path}")
             name = str(path)
         record = {"file": name, "mapPath": map_name, "provider": provider, "sha256": digest(path.read_bytes())}
         if path.suffix == ".a":
             record["selectedMembers"] = [
-                {"name": member, "sha256": digest(output([archiver, "p", str(path), member], work))}
+                {"name": member, "sha256": digest(output([archiver, "p", str(path), member], work)),
+                 "retainedSectionBytes": sections.get((map_name, member), {})}
                 for member in sorted(members)]
+        else:
+            record["retainedSectionBytes"] = sections.get((map_name, ""), {})
         records.append(record)
     return records
 
@@ -100,7 +130,7 @@ def included_headers(work):
     return records
 
 
-def distributor_notices(work, override):
+def distributor_notices(work, override, packages):
     records = {}
     for name in ("avr-libc", "gcc-avr"):
         if override:
@@ -108,7 +138,7 @@ def distributor_notices(work, override):
             version = None
         else:
             source = Path("/usr/share/doc") / name / "copyright"
-            version = output(["dpkg-query", "-W", "-f=${Version}", name], work).decode()
+            version = packages[name][0]
         data = source.read_bytes()
         if not data.strip():
             raise ValueError(f"empty AVR distributor notice: {source}")
@@ -124,8 +154,7 @@ def build(work, profile, compiler, flags, include, objcopy):
     if not cc:
         raise ValueError("empty AVR compiler command")
     notice_dir = os.environ.get("AVR_RUNTIME_NOTICE_DIR")
-    if not notice_dir and not shutil.which("dpkg-query"):
-        raise ValueError("set AVR_RUNTIME_NOTICE_DIR to your toolchain distributor's runtime notices")
+    packages = {} if notice_dir else installed_packages()
     subprocess.run([*cc, *flags, "-I", str(include), "-MD", "-MF", "program.d",
                     "-c", "program.c", "-o", "application.o"], cwd=work, check=True)
     subprocess.run([*cc, *flags, "application.o", "-Wl,-Map,program.map", "-o", "program.elf"],
@@ -138,8 +167,8 @@ def build(work, profile, compiler, flags, include, objcopy):
         "compiler": output([*cc, "--version"], work).decode().splitlines()[0],
         "archiver": output([archiver, "--version"], work).decode().splitlines()[0],
         "objcopy": output([objcopy, "--version"], work).decode().splitlines()[0],
-        "distributorNotices": distributor_notices(work, notice_dir),
-        "linkInputs": firmware_inputs(work, profile["mcu"], archiver, notice_dir),
+        "distributorNotices": distributor_notices(work, notice_dir, packages),
+        "linkInputs": firmware_inputs(work, profile["mcu"], archiver, packages),
         "compiledHeaders": included_headers(work),
         "artifacts": {name: digest((work / name).read_bytes())
                       for name in ("application.o", "program.c", "program.elf", "program.hex", "program.map")},
@@ -161,7 +190,7 @@ def verify_bundle(directory, contract, receipt):
         record = receipt["distributorNotices"][package]
         if record["notice"] != notice or record["sha256"] != digest((directory / notice).read_bytes()):
             raise ValueError(f"AVR distributor notice differs for {package}")
-    archives = map_inputs((directory / "program.map").read_text())
+    archives, sections = map_inputs((directory / "program.map").read_text())
     linked = {record["mapPath"]: record for record in receipt["linkInputs"]}
     if len(linked) != len(receipt["linkInputs"]) or linked.keys() != archives.keys():
         raise ValueError("AVR link inputs differ from the published map")
@@ -175,8 +204,11 @@ def verify_bundle(directory, contract, receipt):
         if filename.endswith(".a"):
             selected = entry["selectedMembers"]
             if (len(selected) != len(members) or {m["name"] for m in selected} != members or
-                    any(not re.fullmatch("[0-9a-f]{64}", m["sha256"]) for m in selected)):
+                    any(not re.fullmatch("[0-9a-f]{64}", m["sha256"]) or
+                        m["retainedSectionBytes"] != sections.get((name, m["name"]), {}) for m in selected)):
                 raise ValueError(f"AVR archive members differ from the map for {filename}")
+        elif entry["retainedSectionBytes"] != sections.get((name, ""), {}):
+            raise ValueError(f"AVR linked object sections differ for {filename}")
         if filename == "application.o" and entry["sha256"] != receipt["artifacts"][filename]:
             raise ValueError("AVR linked application differs from the packaged object")
     if (providers.get("crt" + mcu + ".o") != "avr-libc" or providers.get("application.o") != "cowgol" or
