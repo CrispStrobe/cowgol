@@ -17,9 +17,8 @@ def output(command, work):
     return subprocess.check_output(command, cwd=work)
 
 
-def linked_inputs(work):
+def map_inputs(text):
     """Resolve the actual GNU map LOAD entries and archive selection records."""
-    text = (work / "program.map").read_text()
     _, marker, layout = text.partition("Linker script and memory map")
     if not marker:
         raise ValueError("AVR linker did not produce a GNU memory map")
@@ -29,10 +28,9 @@ def linked_inputs(work):
             name = line[5:].strip()
             if name == "linker stubs":
                 continue
-            path = (work / name).resolve(strict=True)
-            inputs[path] = set()
+            inputs[os.path.normpath(name)] = set()
     for library, member in re.findall(r"(\S+\.a)\(([^()\s]+)\)", text):
-        path = (work / library).resolve()
+        path = os.path.normpath(library)
         if path not in inputs:
             raise ValueError(f"AVR map names an archive without a LOAD record: {library}")
         inputs[path].add(member)
@@ -49,12 +47,13 @@ def owner(path):
 
 
 def firmware_inputs(work, mcu, archiver, supplied_notices):
-    inputs = linked_inputs(work)
+    inputs = map_inputs((work / "program.map").read_text())
     startup = "crt" + mcu + ".o"
-    if not {startup, "application.o", "libgcc.a"} <= {p.name for p in inputs}:
+    if not {startup, "application.o", "libgcc.a"} <= {Path(p).name for p in inputs}:
         raise ValueError(f"AVR map lacks the application, {startup} or libgcc")
     records = []
-    for path, members in sorted(inputs.items(), key=lambda pair: str(pair[0])):
+    for map_name, members in sorted(inputs.items()):
+        path = (work / map_name).resolve(strict=True)
         if path == work / "application.o":
             provider = "cowgol"
             name = path.name
@@ -65,7 +64,7 @@ def firmware_inputs(work, mcu, archiver, supplied_notices):
                 if package.split(":")[0] != provider:
                     raise ValueError(f"unexpected runtime owner for {path}: {package}")
             name = str(path)
-        record = {"file": name, "provider": provider, "sha256": digest(path.read_bytes())}
+        record = {"file": name, "mapPath": map_name, "provider": provider, "sha256": digest(path.read_bytes())}
         if path.suffix == ".a":
             record["selectedMembers"] = [
                 {"name": member, "sha256": digest(output([archiver, "p", str(path), member], work))}
@@ -143,6 +142,45 @@ def build(work, profile, compiler, flags, include, objcopy):
         "linkInputs": firmware_inputs(work, profile["mcu"], archiver, notice_dir),
         "compiledHeaders": included_headers(work),
         "artifacts": {name: digest((work / name).read_bytes())
-                      for name in ("program.c", "program.elf", "program.hex", "program.map")},
+                      for name in ("application.o", "program.c", "program.elf", "program.hex", "program.map")},
     }
     (work / "avr-runtime.json").write_text(json.dumps(receipt, indent=2) + "\n")
+
+
+def verify_bundle(directory, contract, receipt):
+    """Validate downloaded firmware using only the manifest, map and packaged bytes."""
+    mcu = {"arduino-uno": "atmega328p", "arduino-nano": "atmega328p",
+           "arduino-mega": "atmega2560", "atmega168p": "atmega168p"}[contract["profile"]]
+    if receipt["schemaVersion"] != 1 or receipt["mcu"] != mcu:
+        raise ValueError("AVR attribution does not identify this MCU")
+    for name in ("application.o", "program.c", "program.elf", "program.hex", "program.map"):
+        if receipt["artifacts"][name] != digest((directory / name).read_bytes()):
+            raise ValueError(f"AVR evidence does not match {name}")
+    for package in ("avr-libc", "gcc-avr"):
+        notice = "NOTICE." + package
+        record = receipt["distributorNotices"][package]
+        if record["notice"] != notice or record["sha256"] != digest((directory / notice).read_bytes()):
+            raise ValueError(f"AVR distributor notice differs for {package}")
+    archives = map_inputs((directory / "program.map").read_text())
+    linked = {record["mapPath"]: record for record in receipt["linkInputs"]}
+    if len(linked) != len(receipt["linkInputs"]) or linked.keys() != archives.keys():
+        raise ValueError("AVR link inputs differ from the published map")
+    providers = {}
+    for name, members in archives.items():
+        entry = linked[name]
+        filename = Path(name).name
+        providers[filename] = entry["provider"]
+        if not re.fullmatch("[0-9a-f]{64}", entry["sha256"]):
+            raise ValueError("invalid AVR input digest")
+        if filename.endswith(".a"):
+            selected = entry["selectedMembers"]
+            if (len(selected) != len(members) or {m["name"] for m in selected} != members or
+                    any(not re.fullmatch("[0-9a-f]{64}", m["sha256"]) for m in selected)):
+                raise ValueError(f"AVR archive members differ from the map for {filename}")
+        if filename == "application.o" and entry["sha256"] != receipt["artifacts"][filename]:
+            raise ValueError("AVR linked application differs from the packaged object")
+    if (providers.get("crt" + mcu + ".o") != "avr-libc" or providers.get("application.o") != "cowgol" or
+            providers.get("libgcc.a") != "gcc-avr"):
+        raise ValueError("missing AVR startup, application or compiler support")
+    if not receipt["compiledHeaders"] or not (directory / "NOTICE.avr-headers").read_bytes().strip():
+        raise ValueError("missing AVR header evidence")

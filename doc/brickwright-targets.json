@@ -728,7 +728,9 @@
         "NOTICE.avr-libc",
         "COPYING.avr-libc",
         "COPYING.gcc-runtime",
-        "COPYING.gcc-exception"
+        "COPYING.gcc-exception",
+        "application.o",
+        "NOTICE.avr-runtime-sources"
       ],
       "buildPath": "brickwright/arduino-uno",
       "artifactDirectory": "dist/brickwright/arduino-uno",
@@ -737,7 +739,8 @@
       "copyFiles": {
         "rt/cgen-avr/COPYING.avr-libc": "COPYING.avr-libc",
         "rt/cgen-avr/COPYING.gcc-runtime": "COPYING.gcc-runtime",
-        "rt/cgen-avr/COPYING.gcc-exception": "COPYING.gcc-exception"
+        "rt/cgen-avr/COPYING.gcc-exception": "COPYING.gcc-exception",
+        "rt/cgen-avr/NOTICE.avr-runtime-sources": "NOTICE.avr-runtime-sources"
       }
     },
     {
@@ -758,7 +761,9 @@
         "NOTICE.avr-libc",
         "COPYING.avr-libc",
         "COPYING.gcc-runtime",
-        "COPYING.gcc-exception"
+        "COPYING.gcc-exception",
+        "application.o",
+        "NOTICE.avr-runtime-sources"
       ],
       "buildPath": "brickwright/arduino-nano",
       "artifactDirectory": "dist/brickwright/arduino-nano",
@@ -767,7 +772,8 @@
       "copyFiles": {
         "rt/cgen-avr/COPYING.avr-libc": "COPYING.avr-libc",
         "rt/cgen-avr/COPYING.gcc-runtime": "COPYING.gcc-runtime",
-        "rt/cgen-avr/COPYING.gcc-exception": "COPYING.gcc-exception"
+        "rt/cgen-avr/COPYING.gcc-exception": "COPYING.gcc-exception",
+        "rt/cgen-avr/NOTICE.avr-runtime-sources": "NOTICE.avr-runtime-sources"
       }
     },
     {
@@ -788,7 +794,9 @@
         "NOTICE.avr-libc",
         "COPYING.avr-libc",
         "COPYING.gcc-runtime",
-        "COPYING.gcc-exception"
+        "COPYING.gcc-exception",
+        "application.o",
+        "NOTICE.avr-runtime-sources"
       ],
       "buildPath": "brickwright/atmega168p",
       "artifactDirectory": "dist/brickwright/atmega168p",
@@ -797,7 +805,8 @@
       "copyFiles": {
         "rt/cgen-avr/COPYING.avr-libc": "COPYING.avr-libc",
         "rt/cgen-avr/COPYING.gcc-runtime": "COPYING.gcc-runtime",
-        "rt/cgen-avr/COPYING.gcc-exception": "COPYING.gcc-exception"
+        "rt/cgen-avr/COPYING.gcc-exception": "COPYING.gcc-exception",
+        "rt/cgen-avr/NOTICE.avr-runtime-sources": "NOTICE.avr-runtime-sources"
       }
     },
     {
@@ -930,7 +939,9 @@
         "NOTICE.avr-libc",
         "COPYING.avr-libc",
         "COPYING.gcc-runtime",
-        "COPYING.gcc-exception"
+        "COPYING.gcc-exception",
+        "application.o",
+        "NOTICE.avr-runtime-sources"
       ],
       "ciGroup": "avr",
       "ciWorkflow": ".github/workflows/brickwright-targets.yml",
@@ -939,7 +950,8 @@
       "copyFiles": {
         "rt/cgen-avr/COPYING.avr-libc": "COPYING.avr-libc",
         "rt/cgen-avr/COPYING.gcc-runtime": "COPYING.gcc-runtime",
-        "rt/cgen-avr/COPYING.gcc-exception": "COPYING.gcc-exception"
+        "rt/cgen-avr/COPYING.gcc-exception": "COPYING.gcc-exception",
+        "rt/cgen-avr/NOTICE.avr-runtime-sources": "NOTICE.avr-runtime-sources"
       }
     },
     {

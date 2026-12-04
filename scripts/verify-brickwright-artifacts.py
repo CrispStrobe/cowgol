@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import runpy
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -87,6 +88,13 @@ def verify(directory, *, expected_target=None, expected_source_commit=None):
         data = path.read_bytes()
         if not data or len(data) != entry["size"] or hashlib.sha256(data).hexdigest() != entry["sha256"]:
             raise ValueError(f"artifact size/hash mismatch: {name}")
+    if contract["kind"] == "avr":
+        for source, notice in contract["copyFiles"].items():
+            if (directory / notice).read_bytes() != (ROOT / source).read_bytes():
+                raise ValueError(f"AVR upstream terms differ from source: {notice}")
+        runtime = runpy.run_path(str(ROOT / "scripts/avr_runtime.py"))
+        receipt = json.loads((directory / "avr-runtime.json").read_text(), object_pairs_hook=unique_object)
+        runtime["verify_bundle"](directory, contract, receipt)
     print(f"Verified {target}: {len(seen)} catalog files at {revision}")
 
 
