@@ -32,10 +32,12 @@ class PackageContract(unittest.TestCase):
             self.assertEqual(arch, native_arch)
             self.assertEqual(ROOT / directory, Path(runtime).resolve())
             self.assertEqual((header + "\n").encode(), native_header)
-            # The host advertises exactly the native driver's ACK destinations.
+            # STC89 uses a native-only board linker and runtime.
             match = re.search(r"%s: Object\.freeze\(\{[^}]*ackTargets: Object\.freeze\(\[([^\]]*)\]\)" % model, HOST)
             self.assertIsNotNone(match, model)
-            self.assertEqual(re.findall(r"'([^']+)'", match.group(1)), list(targets))
+            portable = re.findall(r"'([^']+)'", match.group(1))
+            self.assertNotIn("stc89", portable)
+            self.assertEqual(list(targets), portable + (["stc89"] if model == "em22" else []))
 
     def test_every_stage_is_a_registered_host_build(self):
         for tool, (area, target) in TOOLS.STAGES.items():

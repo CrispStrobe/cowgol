@@ -1,0 +1,2 @@
+# STC89C52RC shares 256 bytes of XDATA with static workspace and ACK's stack.
+const CowgolEMHeapBytes := 32;

@@ -8,7 +8,7 @@ Pipeline (doc/ack-em-backend.md, doc/ack-em22-backend.md), for model em44
   ACK external-EM ingress (runtime c)              .e to an EM load image for ACK's
                                                   interpreter, or to a native target
                                                   (em44: linux386; em22: cpm, pc86,
-                                                  msdos86)
+                                                  msdos86, stc89)
 
 The Cowgol stages are the host (ncgen) compilers built by
 ``scripts/build-native.py`` (goals bin/cowfe-for-em-with-ncgen, ...). ACK is an
@@ -20,6 +20,7 @@ import argparse
 from contextlib import ExitStack
 import importlib.util
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -29,11 +30,18 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 RUNTIME = ROOT / "rt/em"
 TARGETS = ("em44", "linux386")
-# model -> Cowgol architecture, runtime, module header, ACK targets
+# model -> Cowgol architecture, runtime, module header, native ACK targets
 MODELS = {
     "em44": ("em", RUNTIME, b" mes 2,4,4\n", TARGETS),
-    "em22": ("em22", ROOT / "rt/em22", b" mes 2,2,2\n", ("em22", "cpm", "pc86", "msdos86")),
+    "em22": ("em22", ROOT / "rt/em22", b" mes 2,2,2\n", ("em22", "cpm", "pc86", "msdos86", "stc89")),
 }
+STC89_RUNTIME = ROOT / "rt/em22-stc89"
+STC89_IMAGE_PARSER = ROOT / "scripts/stc89_ihex.py"
+# A generic EM22 linker has the same module header. Check the board ABI
+# before publishing readable EM, including builds that stop before ACK.
+STC89_LAYOUT = re.compile(
+    rb" exp \$main\ncws\n bss [0-9]{1,5},0,0\ncowargv\n bss 2,0,0\ncowheap\n bss 32,0,0\n"
+)
 ACK_INPUT_SUFFIXES = (".c", ".e", ".k", ".m", ".o", ".a")
 MAX_DIAGNOSTIC_BYTES = 64 * 1024
 MAX_MODULE_BYTES = 64 * 1024 * 1024
@@ -95,11 +103,19 @@ def model_of(target):
                      (target, ", ".join(t for spec in MODELS.values() for t in spec[3])))
 
 
-def protected_files(bindir, model="em44"):
+def linker_arch(model, target):
+    if target is not None and model_of(target) != model:
+        raise BuildError("target %r is not qualified for %s" % (target, model))
+    return "stc89" if target == "stc89" else MODELS[model][0]
+
+
+def protected_files(bindir, model="em44", target=None):
     """Explicit compiler/runtime inputs that publication must never replace."""
     arch, runtime = MODELS[model][:2]
     stages = [tool(bindir, name) for name in
-              ("cowfe-for-" + arch, "cowbe-for-" + arch, "cowlink-for-" + arch, "cowwrap")]
+              ("cowfe-for-" + arch, "cowbe-for-" + arch, "cowlink-for-" + linker_arch(model, target), "cowwrap")]
+    if target == "stc89":
+        stages.extend([STC89_RUNTIME, STC89_IMAGE_PARSER])
     return stages + [Path(__file__).resolve(), ROOT / "scripts/em_image.py"] + list(runtime.glob("*"))
 
 
@@ -174,7 +190,7 @@ def publish(outputs, inputs):
             raise
 
 
-def validate_module(path, model="em44"):
+def validate_module(path, model="em44", target=None):
     header = MODELS[model][2]
     if (path.is_symlink() or not path.is_file() or
             path.stat().st_nlink != 1 or not len(header) <= path.stat().st_size <= MAX_MODULE_BYTES):
@@ -182,18 +198,24 @@ def validate_module(path, model="em44"):
     with path.open("rb") as stream:
         if stream.read(len(header)) != header:
             raise BuildError("cowlink did not produce an %s module" % model.upper())
+        if target == "stc89" and not STC89_LAYOUT.match(stream.read(96)):
+            raise BuildError("cowlink did not produce the STC89 memory profile")
 
 
-def compile_em(source, output, bindir, includes=(), work=None, dependencies=None, model="em44"):
+def compile_em(source, output, bindir, includes=(), work=None, dependencies=None, model="em44", target=None):
     """Compile one Cowgol program (plus the EM runtime) to readable EM."""
     arch, runtime = MODELS[model][:2]
     source = input_file(source)
-    inputs = [source] + protected_files(bindir, model)
+    inputs = [source] + protected_files(bindir, model, target)
     output = check_destination(output, inputs)
     with tempfile.TemporaryDirectory(dir=work) as scratch:
         scratch = Path(scratch)
         module = scratch / "program.e"
         dirs = [source.parent, ROOT / "rt", runtime] + [Path(d).resolve() for d in includes]
+        if target == "stc89":
+            # cowfe searches the last -I first. Pair this board header with
+            # the linker compiled from the very same memory profile.
+            dirs = [directory for directory in dirs if directory != STC89_RUNTIME] + [STC89_RUNTIME]
         flags = ["-I%s/" % d for d in dict.fromkeys(dirs)]
         cob, coo, rtcoo = scratch / "main.cob", scratch / "main.coo", scratch / "cowgol.coo"
         opened = []
@@ -216,14 +238,18 @@ def compile_em(source, output, bindir, includes=(), work=None, dependencies=None
                 raise BuildError("Cowgol frontend did not report its opened source files")
 
         run([tool(bindir, "cowfe-for-" + arch)] + flags + [source, cob], stdout_observer=observe_inputs)
+        if model == "em22" and runtime / "cowgol.coh" in opened:
+            heap_dir = STC89_RUNTIME if target == "stc89" else runtime
+            if heap_dir / "em22-heap.coh" not in opened:
+                raise BuildError("the selected EM22 runtime heap header was shadowed")
         inputs.extend(opened)
         check_destination(output, inputs)
         if dependencies is not None:
             dependencies.extend(opened)
         run([tool(bindir, "cowbe-for-" + arch), cob, coo])
         run([tool(bindir, "cowwrap"), runtime / "cowgol.cos", rtcoo])
-        run([tool(bindir, "cowlink-for-" + arch), "-o", module, coo, rtcoo])
-        validate_module(module, model)
+        run([tool(bindir, "cowlink-for-" + linker_arch(model, target)), "-o", module, coo, rtcoo])
+        validate_module(module, model, target)
         publish([(module, output, 0o644)], inputs)
     return output
 
@@ -254,6 +280,8 @@ def ack_build(ack, module, output, target="em44", optimize=False, extra=(), depe
         raise BuildError("ACK inputs need distinct basenames: %s" % ", ".join(map(str, [module, *extra])))
     env, sdk = ack_environment(ack)
     inputs = [ack, sdk, module, *extra, Path(__file__).resolve(), ROOT / "scripts/em_image.py"]
+    if target == "stc89":
+        inputs.extend([STC89_IMAGE_PARSER, STC89_RUNTIME])
     output = check_destination(output, inputs)
     with tempfile.TemporaryDirectory(prefix="cowgol-ack-") as temporary:
         temporary = Path(temporary)
@@ -328,11 +356,11 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         target = args.target or args.model
-        if target not in MODELS[args.model][3]:
+        if model_of(target) != args.model:
             raise BuildError("target %r is not qualified for %s" % (target, args.model))
         if not args.ack and (args.link or args.emit_em):
             raise BuildError("--link and --emit-em require --ack")
-        inputs = [input_file(args.source)] + [input_file(path) for path in args.link] + protected_files(args.bindir, args.model)
+        inputs = [input_file(args.source)] + [input_file(path) for path in args.link] + protected_files(args.bindir, args.model, target)
         if args.ack:
             inputs.append(input_file(args.ack))
             inputs.append(ack_environment(inputs[-1])[1])
@@ -340,16 +368,25 @@ def main(argv=None):
         for index, output in enumerate(outputs):
             check_destination(output, inputs + outputs[:index] + outputs[index + 1:])
         if not args.ack:
-            compile_em(args.source, args.output, args.bindir, args.includes, model=args.model)
+            compile_em(args.source, args.output, args.bindir, args.includes, model=args.model, target=target)
             return 0
         with tempfile.TemporaryDirectory() as scratch:
             module = Path(scratch) / "program.e"
             compile_em(args.source, module, args.bindir, args.includes, dependencies=inputs,
-                       model=args.model)
+                       model=args.model, target=target)
             for index, output in enumerate(outputs):
                 check_destination(output, inputs + outputs[:index] + outputs[index + 1:])
             image = Path(scratch) / "image"
-            ack_build(args.ack, module, image, target, args.optimize, args.link, dependencies=inputs)
+            extra = list(args.link)
+            if target == "stc89" and STC89_RUNTIME / "brickwright.coh" in inputs:
+                # cowlink drops unused subroutines. Link the board services
+                # only when an emitted wrapper actually calls them.
+                with module.open("rb") as program:
+                    needs_board = any(line.startswith(b" cal $cowgol_stc89_") for line in program)
+                board = STC89_RUNTIME / "board.c"
+                if needs_board and board not in (path.resolve() for path in extra):
+                    extra.append(board)
+            ack_build(args.ack, module, image, target, args.optimize, extra, dependencies=inputs)
             pending = []
             if args.emit_em:
                 pending.append((module, args.emit_em, 0o644))
