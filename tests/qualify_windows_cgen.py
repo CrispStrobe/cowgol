@@ -15,6 +15,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 STAGES = ("cowfe", "cowbe", "cowlink")
 ARGUMENT = 'Musik 𝄞 東京 "quoted" tail\\'
+STREAM_BYTES = bytes([13, 10, 26, 0, 255, 128])
 PROGRAM = r'''
 include "cowgol.coh";
 include "file.coh";
@@ -66,11 +67,16 @@ if FCBGetChar(&f) != 0 then ExitWithError(); end if;
 if FCBClose(&f) != 0 then ExitWithError(); end if;
 print(local_message);
 print(arg);
+var n: uint8 := 0;
+while n != 6 loop
+    print_char(get_char());
+    n := n + 1;
+end loop;
 '''
 
 
-def run(command, directory, *, success=True):
-    proc = subprocess.run(command, cwd=directory, capture_output=True, timeout=180)
+def run(command, directory, *, success=True, input_bytes=None):
+    proc = subprocess.run(command, cwd=directory, input=input_bytes, capture_output=True, timeout=180)
     if (proc.returncode == 0) != success:
         raise RuntimeError(f"{command[0]} returned {proc.returncode}\n"
                            + (proc.stdout + proc.stderr).decode("utf-8", errors="replace"))
@@ -100,8 +106,8 @@ def exercise_application(application, directory):
     expected[2], expected[513] = 26, 255
     for _ in range(2):
         target.write_bytes(b"must truncate" * 100)
-        result = run([application, target, missing, ARGUMENT, ""], directory)
-        if result.stderr or result.stdout != ("OK " + ARGUMENT).encode():
+        result = run([application, target, missing, ARGUMENT, ""], directory, input_bytes=STREAM_BYTES)
+        if result.stderr or result.stdout != ("OK " + ARGUMENT).encode() + STREAM_BYTES:
             raise ValueError(f"unexpected application output: {result.stdout!r} / {result.stderr!r}")
         if target.read_bytes() != expected or missing.exists():
             raise ValueError("binary I/O or missing-file open mode differs")
@@ -115,13 +121,15 @@ def exercise_wrap(tool, directory):
     failure = run([tool, source, output], directory, success=False)
     if b"cannot open input file" not in failure.stdout or output.exists():
         raise ValueError("cowwrap accepted or misdiagnosed a missing input")
-    source.write_bytes(b"&S @\r\nX\r\n")
-    run([tool, source, output], directory)
     # The main subroutine has ID zero. Its fragment contains the start marker,
     # the little-endian subroutine ID and the source line with a single LF.
     expected = b"F\x05\x00\x80\x00\x00X\nE\x00\x00"
-    if output.read_bytes() != expected:
-        raise ValueError(f"unexpected cowwrap COO: {output.read_bytes()!r}")
+    for newline in (b"\n", b"\r\n"):
+        source.write_bytes(b"&S @" + newline + b"X" + newline)
+        run([tool, source, output], directory)
+        if output.read_bytes() != expected:
+            raise ValueError(f"unexpected cowwrap COO: {output.read_bytes()!r}")
+        output.unlink()
     return digest(expected)
 
 
