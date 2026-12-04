@@ -68,5 +68,9 @@ or review threads at this observation.
 
 The separate [release-set replay](release-assembly-replay/README.md) verified
 four historical SDKs without changing their bytes. See [PR #76](https://github.com/CrispStrobe/cowgol/pull/76)
-for the new assembler and its current CI. The replay covers the historical four-host set. The three current artifact
-audits are bound to the newer checkout.
+for the new assembler and its current CI. That replay used checkout `a97a7319`.
+
+The [Apple Silicon audit and four-host replay for `f117140d`](macos-arm64/README.md)
+complete the later set. All four archives matched GitHub’s original digests.
+All [22 applicable hosted jobs](macos-arm64/historical-gate.json) on this
+checkout succeeded. The earlier snapshots above record progress during that run.
