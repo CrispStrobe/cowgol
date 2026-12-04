@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "recordedUtc": "2026-12-03 20:19:14 UTC",
+  "observedBeforeCheckpointUtc": "2026-12-03 20:11:19 UTC",
+  "condition": "Execution environment reported unavailable; exec-server transport disconnected and recovery timed out after 45 seconds.",
+  "effect": "The planned deterministic ZIP of original local polling snapshots could not be assembled. All 20 original successful execution logs and both C/C++ failed logs were freshly retrieved through GitHub, source-bound, hashed and uploaded as individual immutable UTF-8 Git blobs. The exact 20:11 checkpoint API data survived in tool state and is included.",
+  "captureRepresentation": "Complete structuredContent.content strings from GitHub decoded-log tool, encoded as UTF-8 without newline edits. Earlier on-disk capture files can include one extra terminal LF; their already published hashes and original SDK artifact bytes remain unchanged.",
+  "unavailableLocalOnlyItems": [
+    "Earlier timestamped queued polling snapshots not already published",
+    "Original local readiness/retry request receipt files not already published",
+    "The newly prepared raw per-job provenance file, superseded here by fresh remote attempt API reads"
+  ],
+  "alreadyDurableEvidenceCommit": "f247a84ceaacbd6c58aa154f08cfb132deac849c",
+  "gateStateNotPromoted": true
+}

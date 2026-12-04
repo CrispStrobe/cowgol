@@ -1,0 +1,34 @@
+test_apple_native_output_selects_installed_sdk_with_spaces_and_ignores_ambient_sdkroot (__main__.SDKDriverTests.test_apple_native_output_selects_installed_sdk_with_spaces_and_ignores_ambient_sdkroot) ... FAIL
+
+======================================================================
+FAIL: test_apple_native_output_selects_installed_sdk_with_spaces_and_ignores_ambient_sdkroot (__main__.SDKDriverTests.test_apple_native_output_selects_installed_sdk_with_spaces_and_ignores_ambient_sdkroot)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/agent/cowgol-desktop-sdk-20261203/tests/test_desktop_sdk_driver.py", line 417, in test_apple_native_output_selects_installed_sdk_with_spaces_and_ignores_ambient_sdkroot
+    SDK.compile_source(self.package, self.manifest, self.source, self.output, cc=sys.executable)
+  File "/home/agent/cowgol-desktop-sdk-20261203/scripts/desktop-sdk-driver.py", line 579, in compile_source
+    run([*selected, *C_FLAGS, generated, "-o", candidate], cwd=work)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py", line 1139, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py", line 1143, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py", line 1204, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agent/cowgol-desktop-sdk-20261203/tests/test_desktop_sdk_driver.py", line 413, in selected_run
+    return self.apple_run(selected_sdk, command, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agent/cowgol-desktop-sdk-20261203/tests/test_desktop_sdk_driver.py", line 188, in apple_run
+    self.assertEqual(words[words.index("-isysroot") + 1], str(installed))
+AssertionError: '/tmp[26 chars]d3ud/installed macOS SDK with spaces.sdk' != '/tmp[26 chars]d3ud/selected SDK parent alias/installed macOS[16 chars].sdk'
+- /tmp/desktop SDK controls r536d3ud/installed macOS SDK with spaces.sdk
++ /tmp/desktop SDK controls r536d3ud/selected SDK parent alias/installed macOS SDK with spaces.sdk
+?                                   ++++++++++++++++++++++++++
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.170s
+
+FAILED (failures=1)

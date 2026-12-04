@@ -1,0 +1,21 @@
+[
+  {
+    "url": "https://api.launchpad.net/devel/~vriviere/+archive/ubuntu/ppa/+binarypub/209809590?ws.op=binaryFileUrls",
+    "observedAt": "2026-12-03T21:05:48.285970+00:00",
+    "status": 200,
+    "bytes": 141,
+    "sha256": "596977b76e5219c08e1a715e24bfbeee306c3e026a670997a6604d3a3e09cfd4",
+    "data": [
+      "https://launchpad.net/~vriviere/+archive/ubuntu/ppa/+files/binutils-m68k-atari-mint_2.30-mint-20180703-2ppa20240511101559~noble_amd64.deb"
+    ]
+  },
+  {
+    "url": "https://launchpad.net/~vriviere/+archive/ubuntu/ppa/+files/binutils-m68k-atari-mint_2.30-mint-20180703-2ppa20240511101559~noble_amd64.deb",
+    "observedAt": "2026-12-03T21:05:48.287019+00:00",
+    "status": 200,
+    "bytes": 1387778,
+    "sha256": "1a61ddf9ff5d41b1b5b3d60822a4797915827614b57ea68fa9c34d48f8155ceb",
+    "archiveMagicMatches": true,
+    "expectedDigestMatches": true
+  }
+]

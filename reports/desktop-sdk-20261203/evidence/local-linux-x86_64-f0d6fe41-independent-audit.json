@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "scope": "Independent audit of actual Linux x86_64 SDK ZIPs and completed consumer qualification",
+  "source": {
+    "commit": "f0d6fe41343336e9ff7bbb88af9fbf660b9ff5a6",
+    "tree": "af8b94c346d2ae3291ecf653167587430f0746d0",
+    "dirty": false
+  },
+  "archiveAuditPassed": true,
+  "qualificationPassed": true,
+  "limitations": [
+    "This audit proves local Linux x86_64 results only; hosted platform cohorts remain separate",
+    "No publisher authenticity or package-wide dependency closure claimed",
+    "Same-producer archive repeatability is not cross-host or cross-directory reproducibility"
+  ],
+  "archives": {
+    "bytesEach": 737338,
+    "sha256": "6f952dbc1cf64d3dbbc475cd6eea8c6275e9d425e1ca018f3a9eda83418e9b29",
+    "sameProducerByteIdentical": true
+  },
+  "inventory": {
+    "archiveMembers": 25,
+    "payloadFiles": 24,
+    "allMemberBytesSizesModesAndTimesVerified": true,
+    "mandatoryPayloadsVerified": true,
+    "copiedPayloadsBoundToGit": 18,
+    "nonReportSourceRecords": 1017,
+    "allSourceRecordsBoundToExactGitTreeAndBlobBytes": true,
+    "trackedInternalSymlinks": [
+      "third_party/musashi/example/m68k.h",
+      "third_party/musashi/example/m68k_in.c",
+      "third_party/musashi/example/m68kcpu.c",
+      "third_party/musashi/example/m68kcpu.h",
+      "third_party/musashi/example/m68kdasm.c",
+      "third_party/musashi/example/m68kfpu.c",
+      "third_party/musashi/example/m68kmake.c",
+      "third_party/musashi/example/m68kmmu.h"
+    ],
+    "noticeFiles": [
+      "COPYING",
+      "licenses/COPYING.musl",
+      "licenses/COPYING.compiler-rt"
+    ]
+  },
+  "nativeStages": [
+    {
+      "stage": "cowfe",
+      "format": "ELF64 little-endian",
+      "architecture": "x86_64",
+      "type": "ET_EXEC",
+      "bytes": 781704,
+      "sha256": "ebeccba44f6137c3605ba9a7ee44ab37629047f1c67785ede29023492c1b1ba0",
+      "noDynamicOrInterpreterSegment": true,
+      "executableEntryValidated": true
+    },
+    {
+      "stage": "cowbe",
+      "format": "ELF64 little-endian",
+      "architecture": "x86_64",
+      "type": "ET_EXEC",
+      "bytes": 498168,
+      "sha256": "bc2fc3637024c0e336ff45f207b0c0b487ecc4fed492759203d053229ec9f507",
+      "noDynamicOrInterpreterSegment": true,
+      "executableEntryValidated": true
+    },
+    {
+      "stage": "cowlink",
+      "format": "ELF64 little-endian",
+      "architecture": "x86_64",
+      "type": "ET_EXEC",
+      "bytes": 217376,
+      "sha256": "cdc62b4fb7a7cbf6d74d9895d1a5e2c8dcc32f1cd4be335f85d0dcbc8ac9348b",
+      "noDynamicOrInterpreterSegment": true,
+      "executableEntryValidated": true
+    },
+    {
+      "stage": "cowwrap",
+      "format": "ELF64 little-endian",
+      "architecture": "x86_64",
+      "type": "ET_EXEC",
+      "bytes": 140912,
+      "sha256": "3846e6ec4a20d468fe8e9f83557e15bfb443fd9275345ce7d847164c211ee733",
+      "noDynamicOrInterpreterSegment": true,
+      "executableEntryValidated": true
+    }
+  ],
+  "fixedPoints": [
+    {
+      "stage": "cowfe",
+      "sha256": "cd779f195d6482864feda53502d91e08577201d0057b0253619e6eef9d6a94fc",
+      "threeActualFilesByteEqual": true,
+      "packagedStageEqualsSecondGenerationImage": true
+    },
+    {
+      "stage": "cowbe",
+      "sha256": "95dd0589bfc1bc4bfc1c74faf3d77d30ef593e1e99557a07c065577b5433b8d1",
+      "threeActualFilesByteEqual": true,
+      "packagedStageEqualsSecondGenerationImage": true
+    },
+    {
+      "stage": "cowlink",
+      "sha256": "da37750e146c460b64550ddeab2ac1bfdf7ae00964f0681ebeb494a829195fcb",
+      "threeActualFilesByteEqual": true,
+      "packagedStageEqualsSecondGenerationImage": true
+    },
+    {
+      "stage": "cowwrap",
+      "sha256": "f322f4f869439de2e7ef2f89d45db483fea43be6cb8daa01c8593eb3378adb6d",
+      "threeActualFilesByteEqual": true,
+      "packagedStageEqualsSecondGenerationImage": true
+    }
+  ],
+  "provider": {
+    "profile": "clang-lld-static-musl",
+    "compilerVersion": "Debian clang version 19.1.7 (3+b1)",
+    "linkerVersion": "Debian LLD 19.1.7 (compatible with GNU linkers)",
+    "liveProviderAndRuntimeFilesRehashed": 7,
+    "headerTreeIdentityRecordedButNotIndependentlyRecomputed": true
+  },
+  "qualification": {
+    "passed": true,
+    "receiptSha256": "eaec80c7cd861b61083ac343e628a238ab4af4c7aef5c8d6ad422debacc43b69",
+    "commandLogsHashed": 116,
+    "nativeExecutions": 51,
+    "owningNativeFixtures": 46,
+    "allExecutedImagesIndependentlyInspected": true,
+    "allExecutionsExitZeroExactStdoutEmptyStderr": true,
+    "controls": [
+      "corrupt-runtime",
+      "emit-c-without-provider",
+      "failing-final-provider",
+      "false-success-nonnative",
+      "false-success-wrong-architecture",
+      "included-source-alias",
+      "invalid-cowgol",
+      "missing-final-provider",
+      "missing-runtime",
+      "wrong-host-manifest"
+    ],
+    "completedControls": 10,
+    "referencePolicy": {
+      "stdout": "exact",
+      "referenceNewlines": "CRLF to LF",
+      "exitStatus": 0,
+      "stderr": "empty"
+    },
+    "rawReferenceHashesVerified": 46,
+    "referenceCRLFCanonicalizedCases": [
+      "nested-calls"
+    ],
+    "relocated": true,
+    "producerAndOldSDKPathsAbsent": true,
+    "relocatedSDKStillMatchesOriginalArchive": true,
+    "binaryFileRoundTripHex": "007f80ff",
+    "allConsumerInputHashesBoundToGit": 95
+  },
+  "focusedControls": {
+    "exactSourceUnitReceiptVerified": true,
+    "methods": 39,
+    "suites": [
+      {
+        "suite": "test_desktop_sdk_package.py",
+        "returncode": 0,
+        "methods": 12
+      },
+      {
+        "suite": "test_desktop_sdk_driver.py",
+        "returncode": 0,
+        "methods": 22
+      },
+      {
+        "suite": "test_apple_cgen_host.py",
+        "returncode": 0,
+        "methods": 5
+      }
+    ],
+    "scope": "Synthetic refusal/parser controls, distinct from actual native execution evidence"
+  }
+}

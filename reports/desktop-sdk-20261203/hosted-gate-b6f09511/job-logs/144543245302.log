@@ -1,0 +1,838 @@
+﻿2026-12-03T19:53:29.2112405Z Current runner version: '2.338.2'
+2026-12-03T19:53:29.2131026Z ##[group]Runner Image Provisioner
+2026-12-03T19:53:29.2131651Z Hosted Compute Agent
+2026-12-03T19:53:29.2132074Z Version: 20261111.635
+2026-12-03T19:53:29.2132552Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-03T19:53:29.2133063Z Build Date: 2026-11-11T01:49:01Z
+2026-12-03T19:53:29.2133611Z Worker ID: {2e35da47-f212-403a-9f82-c4eb517f4253}
+2026-12-03T19:53:29.2134127Z Region: us-east-1
+2026-12-03T19:53:29.2134893Z Cloud: AWS
+2026-12-03T19:53:29.2135330Z ##[endgroup]
+2026-12-03T19:53:29.2136400Z ##[group]Operating System
+2026-12-03T19:53:29.2136832Z Ubuntu
+2026-12-03T19:53:29.2137207Z 24.04.5
+2026-12-03T19:53:29.2137584Z LTS
+2026-12-03T19:53:29.2137958Z ##[endgroup]
+2026-12-03T19:53:29.2138336Z ##[group]Runner Image
+2026-12-03T19:53:29.2138749Z Image: ubuntu-24.04
+2026-12-03T19:53:29.2139162Z Version: 20261129.29.1
+2026-12-03T19:53:29.2140074Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-03T19:53:29.2141188Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-03T19:53:29.2141851Z ##[endgroup]
+2026-12-03T19:53:29.2142681Z ##[group]GITHUB_TOKEN Permissions
+2026-12-03T19:53:29.2144763Z Contents: read
+2026-12-03T19:53:29.2145233Z Metadata: read
+2026-12-03T19:53:29.2145622Z ##[endgroup]
+2026-12-03T19:53:29.2147202Z Secret source: Actions
+2026-12-03T19:53:29.2147851Z Cache mode: write
+2026-12-03T19:53:29.2148488Z Prepare workflow directory
+2026-12-03T19:53:29.2417911Z Prepare all required actions
+2026-12-03T19:53:29.2455961Z Getting action download info
+2026-12-03T19:53:29.5743193Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-03T19:53:30.8063075Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-03T19:53:30.9287384Z Download action repository 'actions/download-artifact@v4' (SHA:d3f86a106a0bac45b974a628896c90dbdf5c8093)
+2026-12-03T19:53:31.0762938Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-03T19:53:31.3778759Z Complete job name: Browser page and worker / chromium
+2026-12-03T19:53:31.4511955Z ##[group]Run actions/checkout@v4
+2026-12-03T19:53:31.4513021Z with:
+2026-12-03T19:53:31.4513594Z   repository: CrispStrobe/cowgol
+2026-12-03T19:53:31.4517501Z   token: ***
+2026-12-03T19:53:31.4518039Z   ssh-strict: true
+2026-12-03T19:53:31.4518578Z   ssh-user: git
+2026-12-03T19:53:31.4519134Z   persist-credentials: true
+2026-12-03T19:53:31.4519707Z   clean: true
+2026-12-03T19:53:31.4520317Z   sparse-checkout-cone-mode: true
+2026-12-03T19:53:31.4520918Z   fetch-depth: 1
+2026-12-03T19:53:31.4521458Z   fetch-tags: false
+2026-12-03T19:53:31.4522016Z   show-progress: true
+2026-12-03T19:53:31.4522551Z   lfs: false
+2026-12-03T19:53:31.4523095Z   submodules: false
+2026-12-03T19:53:31.4523630Z   set-safe-directory: true
+2026-12-03T19:53:31.4524207Z   allow-unsafe-pr-checkout: false
+2026-12-03T19:53:31.4525166Z env:
+2026-12-03T19:53:31.4525662Z   CC: cc
+2026-12-03T19:53:31.4526210Z   HOSTCC: cc
+2026-12-03T19:53:31.4526717Z   CXX: c++
+2026-12-03T19:53:31.4527198Z   HOSTCXX: c++
+2026-12-03T19:53:31.4527822Z   MAKE: make
+2026-12-03T19:53:31.4528316Z ##[endgroup]
+2026-12-03T19:53:33.4705317Z Syncing repository: CrispStrobe/cowgol
+2026-12-03T19:53:33.4706965Z ##[group]Getting Git version info
+2026-12-03T19:53:33.4707428Z Working directory is '/home/runner/work/cowgol/cowgol'
+2026-12-03T19:53:33.4708129Z [command]/usr/bin/git version
+2026-12-03T19:53:33.7533282Z git version 2.56.1
+2026-12-03T19:53:33.7547169Z ##[endgroup]
+2026-12-03T19:53:33.7560003Z Temporarily overriding HOME='/home/runner/work/_temp/0ea77305-cd54-4719-be7d-789bf140281a' before making global git config changes
+2026-12-03T19:53:33.7561070Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T19:53:33.7565206Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cowgol/cowgol
+2026-12-03T19:53:33.7996464Z Deleting the contents of '/home/runner/work/cowgol/cowgol'
+2026-12-03T19:53:33.7999407Z ##[group]Initializing the repository
+2026-12-03T19:53:33.8002602Z [command]/usr/bin/git init /home/runner/work/cowgol/cowgol
+2026-12-03T19:53:33.8453516Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-03T19:53:33.8454176Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-03T19:53:33.8454900Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-03T19:53:33.8455334Z hint: call:
+2026-12-03T19:53:33.8455553Z hint:
+2026-12-03T19:53:33.8455926Z hint: 	git config --global init.defaultBranch <name>
+2026-12-03T19:53:33.8456327Z hint:
+2026-12-03T19:53:33.8456721Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-03T19:53:33.8457247Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-03T19:53:33.8457795Z hint:
+2026-12-03T19:53:33.8458064Z hint: 	git branch -m <name>
+2026-12-03T19:53:33.8458366Z hint:
+2026-12-03T19:53:33.8458709Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-03T19:53:33.8459211Z Initialized empty Git repository in /home/runner/work/cowgol/cowgol/.git/
+2026-12-03T19:53:33.8467088Z [command]/usr/bin/git remote add origin https://github.com/CrispStrobe/cowgol
+2026-12-03T19:53:33.8502582Z ##[endgroup]
+2026-12-03T19:53:33.8503264Z ##[group]Disabling automatic garbage collection
+2026-12-03T19:53:33.8506585Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-03T19:53:33.8529675Z ##[endgroup]
+2026-12-03T19:53:33.8530175Z ##[group]Setting up auth
+2026-12-03T19:53:33.8534080Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T19:53:33.8559329Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T19:53:34.1841979Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T19:53:34.1870992Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T19:53:34.2025773Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T19:53:34.2049436Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T19:53:34.2215671Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-03T19:53:34.2228863Z ##[endgroup]
+2026-12-03T19:53:34.2229480Z ##[group]Fetching the repository
+2026-12-03T19:53:34.2239877Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +a97a731963c29822adfaa33318379e9234b9e6aa:refs/remotes/pull/74/merge
+2026-12-03T19:53:37.4817244Z From https://github.com/CrispStrobe/cowgol
+2026-12-03T19:53:37.4817883Z  * [new ref]         a97a731963c29822adfaa33318379e9234b9e6aa -> pull/74/merge
+2026-12-03T19:53:37.4821262Z ##[endgroup]
+2026-12-03T19:53:37.4821808Z ##[group]Determining the checkout info
+2026-12-03T19:53:37.4822784Z ##[endgroup]
+2026-12-03T19:53:37.4827261Z [command]/usr/bin/git sparse-checkout disable
+2026-12-03T19:53:37.4906417Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-03T19:53:37.4908721Z ##[group]Checking out the ref
+2026-12-03T19:53:37.4909560Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/74/merge
+2026-12-03T19:53:37.9469563Z Note: switching to 'refs/remotes/pull/74/merge'.
+2026-12-03T19:53:37.9469859Z 
+2026-12-03T19:53:37.9470063Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-03T19:53:37.9470500Z changes and commit them, and you can discard any commits you make in this
+2026-12-03T19:53:37.9471183Z state without impacting any branches by switching back to a branch.
+2026-12-03T19:53:37.9471458Z 
+2026-12-03T19:53:37.9471653Z If you want to create a new branch to retain commits you create, you may
+2026-12-03T19:53:37.9472141Z do so (now or later) by using -c with the switch command. Example:
+2026-12-03T19:53:37.9472385Z 
+2026-12-03T19:53:37.9472543Z   git switch -c <new-branch-name>
+2026-12-03T19:53:37.9472724Z 
+2026-12-03T19:53:37.9472823Z Or undo this operation with:
+2026-12-03T19:53:37.9473059Z 
+2026-12-03T19:53:37.9473150Z   git switch -
+2026-12-03T19:53:37.9473284Z 
+2026-12-03T19:53:37.9473458Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-03T19:53:37.9473745Z 
+2026-12-03T19:53:37.9474040Z HEAD is now at a97a731 Merge b6f0951188ecd6ca52b7c9b35bdfedc9299471f3 into 009f142671e9c45aab8bb97e9d215f0379c9a0a1
+2026-12-03T19:53:37.9506226Z ##[endgroup]
+2026-12-03T19:53:37.9545323Z [command]/usr/bin/git log -1 --format=%H
+2026-12-03T19:53:37.9565422Z a97a731963c29822adfaa33318379e9234b9e6aa
+2026-12-03T19:53:37.9755521Z Prepare all required actions
+2026-12-03T19:53:37.9793256Z ##[group]Run ./.github/actions/build-metadata
+2026-12-03T19:53:37.9793543Z env:
+2026-12-03T19:53:37.9793749Z   CC: cc
+2026-12-03T19:53:37.9793976Z   HOSTCC: cc
+2026-12-03T19:53:37.9794185Z   CXX: c++
+2026-12-03T19:53:37.9794676Z   HOSTCXX: c++
+2026-12-03T19:53:37.9794886Z   MAKE: make
+2026-12-03T19:53:37.9795089Z ##[endgroup]
+2026-12-03T19:53:37.9840161Z ##[start-action display=Run python -m pip install --disable-pip-version-check --target "$RUNNER_TEMP/cowgol-build-metadata" -r requirements-build.txt;id=__self.__run]
+2026-12-03T19:53:37.9879041Z ##[group]Run python -m pip install --disable-pip-version-check --target "$RUNNER_TEMP/cowgol-build-metadata" -r requirements-build.txt
+2026-12-03T19:53:37.9879851Z [36;1mpython -m pip install --disable-pip-version-check --target "$RUNNER_TEMP/cowgol-build-metadata" -r requirements-build.txt[0m
+2026-12-03T19:53:37.9880371Z [36;1mpython - <<'PY'[0m
+2026-12-03T19:53:37.9880755Z [36;1mimport os[0m
+2026-12-03T19:53:37.9880987Z [36;1mfrom pathlib import Path[0m
+2026-12-03T19:53:37.9881332Z [36;1mprefix = str(Path(os.environ['RUNNER_TEMP']) / 'cowgol-build-metadata')[0m
+2026-12-03T19:53:37.9881752Z [36;1mprevious = os.environ.get('PYTHONPATH')[0m
+2026-12-03T19:53:37.9882095Z [36;1mvalue = prefix + (os.pathsep + previous if previous else '')[0m
+2026-12-03T19:53:37.9882491Z [36;1mwith open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as stream:[0m
+2026-12-03T19:53:37.9882862Z [36;1m    stream.write('PYTHONPATH=' + value + '\n')[0m
+2026-12-03T19:53:37.9883141Z [36;1mPY[0m
+2026-12-03T19:53:38.4429364Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-03T19:53:38.4429739Z env:
+2026-12-03T19:53:38.4429956Z   CC: cc
+2026-12-03T19:53:38.4430197Z   HOSTCC: cc
+2026-12-03T19:53:38.4430412Z   CXX: c++
+2026-12-03T19:53:38.4430612Z   HOSTCXX: c++
+2026-12-03T19:53:38.4430954Z   MAKE: make
+2026-12-03T19:53:38.4431157Z ##[endgroup]
+2026-12-03T19:53:40.6685966Z Ignoring typing_extensions: markers 'python_version < "3.12"' don't match your environment
+2026-12-03T19:53:40.8520742Z Collecting dulwich==1.2.22 (from -r requirements-build.txt (line 4))
+2026-12-03T19:53:40.8852948Z   Downloading dulwich-1.2.22-py3-none-any.whl (763 kB)
+2026-12-03T19:53:40.9203461Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 763.6/763.6 kB 22.9 MB/s eta 0:00:00
+2026-12-03T19:53:40.9441334Z Collecting urllib3==2.8.0 (from -r requirements-build.txt (line 5))
+2026-12-03T19:53:40.9511494Z   Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+2026-12-03T19:53:40.9568367Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 135.7/135.7 kB 31.7 MB/s eta 0:00:00
+2026-12-03T19:53:41.1531694Z Installing collected packages: urllib3, dulwich
+2026-12-03T19:53:41.5326038Z Successfully installed dulwich-1.2.22 urllib3-2.8.0
+2026-12-03T19:53:41.6244810Z ##[end-action id=__self.__run;outcome=success;conclusion=success;duration_ms=3640]
+2026-12-03T19:53:41.6334869Z ##[group]Run actions/checkout@v4
+2026-12-03T19:53:41.6335175Z with:
+2026-12-03T19:53:41.6335430Z   repository: CrispStrobe/bw-board
+2026-12-03T19:53:41.6335702Z   ref: 7ae919fdd9c88901617d0379bb537152154868de
+2026-12-03T19:53:41.6336008Z   path: .obj/bw-board
+2026-12-03T19:53:41.6338007Z   token: ***
+2026-12-03T19:53:41.6338241Z   ssh-strict: true
+2026-12-03T19:53:41.6338454Z   ssh-user: git
+2026-12-03T19:53:41.6338739Z   persist-credentials: true
+2026-12-03T19:53:41.6339000Z   clean: true
+2026-12-03T19:53:41.6339220Z   sparse-checkout-cone-mode: true
+2026-12-03T19:53:41.6339528Z   fetch-depth: 1
+2026-12-03T19:53:41.6339733Z   fetch-tags: false
+2026-12-03T19:53:41.6339940Z   show-progress: true
+2026-12-03T19:53:41.6340174Z   lfs: false
+2026-12-03T19:53:41.6340567Z   submodules: false
+2026-12-03T19:53:41.6340803Z   set-safe-directory: true
+2026-12-03T19:53:41.6341078Z   allow-unsafe-pr-checkout: false
+2026-12-03T19:53:41.6341325Z env:
+2026-12-03T19:53:41.6341537Z   CC: cc
+2026-12-03T19:53:41.6341845Z   HOSTCC: cc
+2026-12-03T19:53:41.6342069Z   CXX: c++
+2026-12-03T19:53:41.6342267Z   HOSTCXX: c++
+2026-12-03T19:53:41.6342498Z   MAKE: make
+2026-12-03T19:53:41.6342774Z   PYTHONPATH: /home/runner/work/_temp/cowgol-build-metadata
+2026-12-03T19:53:41.6343081Z ##[endgroup]
+2026-12-03T19:53:41.6988301Z Syncing repository: CrispStrobe/bw-board
+2026-12-03T19:53:41.6992806Z ##[group]Getting Git version info
+2026-12-03T19:53:41.6993443Z Working directory is '/home/runner/work/cowgol/cowgol/.obj/bw-board'
+2026-12-03T19:53:41.7022194Z [command]/usr/bin/git version
+2026-12-03T19:53:41.7051934Z git version 2.56.1
+2026-12-03T19:53:41.7064665Z ##[endgroup]
+2026-12-03T19:53:41.7074642Z Temporarily overriding HOME='/home/runner/work/_temp/c3a4129f-2db8-4c25-ac71-7d066f2e3f0c' before making global git config changes
+2026-12-03T19:53:41.7075689Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T19:53:41.7078416Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cowgol/cowgol/.obj/bw-board
+2026-12-03T19:53:41.7106666Z ##[group]Initializing the repository
+2026-12-03T19:53:41.7110998Z [command]/usr/bin/git init /home/runner/work/cowgol/cowgol/.obj/bw-board
+2026-12-03T19:53:41.7139686Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-03T19:53:41.7140145Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-03T19:53:41.7140681Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-03T19:53:41.7141214Z hint: call:
+2026-12-03T19:53:41.7141414Z hint:
+2026-12-03T19:53:41.7141770Z hint: 	git config --global init.defaultBranch <name>
+2026-12-03T19:53:41.7142116Z hint:
+2026-12-03T19:53:41.7142442Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-03T19:53:41.7142989Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-03T19:53:41.7143400Z hint:
+2026-12-03T19:53:41.7143678Z hint: 	git branch -m <name>
+2026-12-03T19:53:41.7143957Z hint:
+2026-12-03T19:53:41.7144468Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-03T19:53:41.7145131Z Initialized empty Git repository in /home/runner/work/cowgol/cowgol/.obj/bw-board/.git/
+2026-12-03T19:53:41.7147465Z [command]/usr/bin/git remote add origin https://github.com/CrispStrobe/bw-board
+2026-12-03T19:53:41.7171544Z ##[endgroup]
+2026-12-03T19:53:41.7172055Z ##[group]Disabling automatic garbage collection
+2026-12-03T19:53:41.7175852Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-03T19:53:41.7198213Z ##[endgroup]
+2026-12-03T19:53:41.7198692Z ##[group]Setting up auth
+2026-12-03T19:53:41.7203539Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T19:53:41.7226578Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T19:53:41.7410636Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T19:53:41.7456688Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T19:53:41.7616853Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T19:53:41.7639639Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T19:53:41.7796299Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-03T19:53:41.7822938Z ##[endgroup]
+2026-12-03T19:53:41.7823441Z ##[group]Fetching the repository
+2026-12-03T19:53:41.7829262Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 7ae919fdd9c88901617d0379bb537152154868de
+2026-12-03T19:53:43.8216300Z From https://github.com/CrispStrobe/bw-board
+2026-12-03T19:53:43.8216912Z  * branch            7ae919fdd9c88901617d0379bb537152154868de -> FETCH_HEAD
+2026-12-03T19:53:43.8219978Z ##[endgroup]
+2026-12-03T19:53:43.8220366Z ##[group]Determining the checkout info
+2026-12-03T19:53:43.8221756Z ##[endgroup]
+2026-12-03T19:53:43.8226260Z [command]/usr/bin/git sparse-checkout disable
+2026-12-03T19:53:43.8264058Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-03T19:53:43.8286549Z ##[group]Checking out the ref
+2026-12-03T19:53:43.8289789Z [command]/usr/bin/git checkout --progress --force 7ae919fdd9c88901617d0379bb537152154868de
+2026-12-03T19:53:44.7846386Z Note: switching to '7ae919fdd9c88901617d0379bb537152154868de'.
+2026-12-03T19:53:44.7846865Z 
+2026-12-03T19:53:44.7847054Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-03T19:53:44.7847503Z changes and commit them, and you can discard any commits you make in this
+2026-12-03T19:53:44.7847957Z state without impacting any branches by switching back to a branch.
+2026-12-03T19:53:44.7848202Z 
+2026-12-03T19:53:44.7848380Z If you want to create a new branch to retain commits you create, you may
+2026-12-03T19:53:44.7848766Z do so (now or later) by using -c with the switch command. Example:
+2026-12-03T19:53:44.7849006Z 
+2026-12-03T19:53:44.7849118Z   git switch -c <new-branch-name>
+2026-12-03T19:53:44.7849331Z 
+2026-12-03T19:53:44.7849425Z Or undo this operation with:
+2026-12-03T19:53:44.7849584Z 
+2026-12-03T19:53:44.7849655Z   git switch -
+2026-12-03T19:53:44.7849834Z 
+2026-12-03T19:53:44.7850027Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-03T19:53:44.7850257Z 
+2026-12-03T19:53:44.7850510Z HEAD is now at 7ae919f Merge pull request #817 from CrispStrobe/fix/part-bound-controller-video-signal
+2026-12-03T19:53:44.7883573Z ##[endgroup]
+2026-12-03T19:53:44.7920199Z [command]/usr/bin/git log -1 --format=%H
+2026-12-03T19:53:44.7942644Z 7ae919fdd9c88901617d0379bb537152154868de
+2026-12-03T19:53:44.8073909Z ##[group]Run actions/setup-python@v5
+2026-12-03T19:53:44.8074192Z with:
+2026-12-03T19:53:44.8074671Z   python-version: 3.12
+2026-12-03T19:53:44.8074910Z   check-latest: false
+2026-12-03T19:53:44.8076943Z   token: ***
+2026-12-03T19:53:44.8077196Z   update-environment: true
+2026-12-03T19:53:44.8077446Z   allow-prereleases: false
+2026-12-03T19:53:44.8077699Z   freethreaded: false
+2026-12-03T19:53:44.8077914Z env:
+2026-12-03T19:53:44.8078099Z   CC: cc
+2026-12-03T19:53:44.8078334Z   HOSTCC: cc
+2026-12-03T19:53:44.8078536Z   CXX: c++
+2026-12-03T19:53:44.8078776Z   HOSTCXX: c++
+2026-12-03T19:53:44.8078982Z   MAKE: make
+2026-12-03T19:53:44.8079237Z   PYTHONPATH: /home/runner/work/_temp/cowgol-build-metadata
+2026-12-03T19:53:44.8079582Z ##[endgroup]
+2026-12-03T19:53:44.9069182Z ##[group]Installed versions
+2026-12-03T19:53:45.0945885Z (node:2282) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T19:53:45.0947339Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T19:53:45.0947772Z Successfully set up CPython (3.12.16)
+2026-12-03T19:53:45.0948461Z ##[endgroup]
+2026-12-03T19:53:45.1065344Z ##[group]Run actions/download-artifact@v4
+2026-12-03T19:53:45.1065639Z with:
+2026-12-03T19:53:45.1065894Z   name: cowgol-cpm-wasm-tools
+2026-12-03T19:53:45.1066196Z   path: dist/cpm-wasm-tools
+2026-12-03T19:53:45.1066484Z   merge-multiple: false
+2026-12-03T19:53:45.1066750Z   repository: CrispStrobe/cowgol
+2026-12-03T19:53:45.1067012Z   run-id: 47185085572
+2026-12-03T19:53:45.1067224Z env:
+2026-12-03T19:53:45.1067434Z   CC: cc
+2026-12-03T19:53:45.1067635Z   HOSTCC: cc
+2026-12-03T19:53:45.1067854Z   CXX: c++
+2026-12-03T19:53:45.1068054Z   HOSTCXX: c++
+2026-12-03T19:53:45.1068267Z   MAKE: make
+2026-12-03T19:53:45.1068560Z   PYTHONPATH: /home/runner/work/_temp/cowgol-build-metadata
+2026-12-03T19:53:45.1068951Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T19:53:45.1069369Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-03T19:53:45.1069766Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T19:53:45.1070213Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T19:53:45.1070562Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T19:53:45.1070901Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-03T19:53:45.1071219Z ##[endgroup]
+2026-12-03T19:53:45.2766539Z Downloading single artifact
+2026-12-03T19:53:45.2968475Z (node:2290) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T19:53:45.2969098Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T19:53:45.4034775Z Preparing to download the following artifacts:
+2026-12-03T19:53:45.4035516Z - cowgol-cpm-wasm-tools (ID: 15766910121, Size: 867824, Expected Digest: sha256:475292680083a4ccdfda95cdac3542bb28f5468ccd9991b8e4b1f90d6d87ff9c)
+2026-12-03T19:53:45.6338982Z Redirecting to blob download url: https://productionresultssa16.blob.core.windows.net/actions-results/f7df7a17-b19d-8d29-b7bb-4c54c4c34d37/workflow-job-run-fac9b9b6-89c1-5571-a107-d953788113f9/artifacts/cc2eb4705618822ea58c67438f956202c296b5962294f8cd2ca9bd5bd83c86a4.zip
+2026-12-03T19:53:45.6340649Z Starting download of artifact to: /home/runner/work/cowgol/cowgol/dist/cpm-wasm-tools
+2026-12-03T19:53:45.7079739Z (node:2290) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-03T19:53:45.7537379Z SHA256 digest of downloaded artifact is 475292680083a4ccdfda95cdac3542bb28f5468ccd9991b8e4b1f90d6d87ff9c
+2026-12-03T19:53:45.7538028Z Artifact download completed successfully.
+2026-12-03T19:53:45.7538450Z Total of 1 artifact(s) downloaded
+2026-12-03T19:53:45.7540812Z Download artifact has finished successfully
+2026-12-03T19:53:45.7651954Z ##[group]Run actions/download-artifact@v4
+2026-12-03T19:53:45.7652263Z with:
+2026-12-03T19:53:45.7652874Z   name: cowgol-cpm-wasm-reference
+2026-12-03T19:53:45.7653155Z   path: dist/cpm-wasm-reference
+2026-12-03T19:53:45.7653409Z   merge-multiple: false
+2026-12-03T19:53:45.7653682Z   repository: CrispStrobe/cowgol
+2026-12-03T19:53:45.7653980Z   run-id: 47185085572
+2026-12-03T19:53:45.7654208Z env:
+2026-12-03T19:53:45.7654659Z   CC: cc
+2026-12-03T19:53:45.7654875Z   HOSTCC: cc
+2026-12-03T19:53:45.7655164Z   CXX: c++
+2026-12-03T19:53:45.7655370Z   HOSTCXX: c++
+2026-12-03T19:53:45.7655597Z   MAKE: make
+2026-12-03T19:53:45.7655873Z   PYTHONPATH: /home/runner/work/_temp/cowgol-build-metadata
+2026-12-03T19:53:45.7656280Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T19:53:45.7656677Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-03T19:53:45.7657045Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T19:53:45.7657599Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T19:53:45.7657939Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T19:53:45.7658358Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-03T19:53:45.7658655Z ##[endgroup]
+2026-12-03T19:53:45.8749077Z Downloading single artifact
+2026-12-03T19:53:45.8862529Z (node:2302) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T19:53:45.8863126Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T19:53:46.0045669Z Preparing to download the following artifacts:
+2026-12-03T19:53:46.0046533Z - cowgol-cpm-wasm-reference (ID: 15766332123, Size: 1086696, Expected Digest: sha256:3f2dcd22bc9e33a0807003af2a54cefab189ca33d09e6dc2c6a913afe467b791)
+2026-12-03T19:53:46.1626526Z Redirecting to blob download url: https://productionresultssa16.blob.core.windows.net/actions-results/f7df7a17-b19d-8d29-b7bb-4c54c4c34d37/workflow-job-run-fac9b9b6-89c1-5571-a107-d953788113f9/artifacts/0fba6e06656fc3b7e73edb01db7e69e1f7a4473f465e1ca8eba4af26915f3e49.zip
+2026-12-03T19:53:46.1628121Z Starting download of artifact to: /home/runner/work/cowgol/cowgol/dist/cpm-wasm-reference
+2026-12-03T19:53:46.2311166Z (node:2302) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-03T19:53:46.2836391Z SHA256 digest of downloaded artifact is 3f2dcd22bc9e33a0807003af2a54cefab189ca33d09e6dc2c6a913afe467b791
+2026-12-03T19:53:46.2837016Z Artifact download completed successfully.
+2026-12-03T19:53:46.2837355Z Total of 1 artifact(s) downloaded
+2026-12-03T19:53:46.2840693Z Download artifact has finished successfully
+2026-12-03T19:53:46.2945471Z ##[group]Run actions/download-artifact@v4
+2026-12-03T19:53:46.2945787Z with:
+2026-12-03T19:53:46.2946038Z   name: cowgol-cpm-native-references
+2026-12-03T19:53:46.2946344Z   path: .obj/cpm-wasm-native
+2026-12-03T19:53:46.2946618Z   merge-multiple: false
+2026-12-03T19:53:46.2946921Z   repository: CrispStrobe/cowgol
+2026-12-03T19:53:46.2947180Z   run-id: 47185085572
+2026-12-03T19:53:46.2947419Z env:
+2026-12-03T19:53:46.2947633Z   CC: cc
+2026-12-03T19:53:46.2947862Z   HOSTCC: cc
+2026-12-03T19:53:46.2948113Z   CXX: c++
+2026-12-03T19:53:46.2948319Z   HOSTCXX: c++
+2026-12-03T19:53:46.2948527Z   MAKE: make
+2026-12-03T19:53:46.2948834Z   PYTHONPATH: /home/runner/work/_temp/cowgol-build-metadata
+2026-12-03T19:53:46.2949203Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T19:53:46.2949628Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-03T19:53:46.2950003Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T19:53:46.2950446Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T19:53:46.2950806Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T19:53:46.2951192Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-03T19:53:46.2951523Z ##[endgroup]
+2026-12-03T19:53:46.4117108Z Downloading single artifact
+2026-12-03T19:53:46.4231700Z (node:2314) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T19:53:46.4232853Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T19:53:46.7223557Z Preparing to download the following artifacts:
+2026-12-03T19:53:46.7224642Z - cowgol-cpm-native-references (ID: 15764094869, Size: 16686, Expected Digest: sha256:36353bf0f955b4a85d28542f73199f7ec279c851ff78cef89a5693c83d9d67bc)
+2026-12-03T19:53:46.9707040Z Redirecting to blob download url: https://productionresultssa16.blob.core.windows.net/actions-results/f7df7a17-b19d-8d29-b7bb-4c54c4c34d37/workflow-job-run-fac9b9b6-89c1-5571-a107-d953788113f9/artifacts/d362e67cad59ab0ac2940d3dd5c02d073e1f917d06814a45f2d523e0e9bc256d.zip
+2026-12-03T19:53:46.9708556Z Starting download of artifact to: /home/runner/work/cowgol/cowgol/.obj/cpm-wasm-native
+2026-12-03T19:53:47.0135386Z (node:2314) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-03T19:53:47.0226742Z SHA256 digest of downloaded artifact is 36353bf0f955b4a85d28542f73199f7ec279c851ff78cef89a5693c83d9d67bc
+2026-12-03T19:53:47.0227673Z Artifact download completed successfully.
+2026-12-03T19:53:47.0228350Z Total of 1 artifact(s) downloaded
+2026-12-03T19:53:47.0231844Z Download artifact has finished successfully
+2026-12-03T19:53:47.0338888Z ##[group]Run python tests/cpm-wasm/verify-bundle.py dist/cpm-wasm-tools --source-commit "$GITHUB_SHA"
+2026-12-03T19:53:47.0339530Z [36;1mpython tests/cpm-wasm/verify-bundle.py dist/cpm-wasm-tools --source-commit "$GITHUB_SHA"[0m
+2026-12-03T19:53:47.0340153Z [36;1mpython tests/cpm-wasm/verify-bundle.py dist/cpm-wasm-reference --package-variant reference --source-commit "$GITHUB_SHA"[0m
+2026-12-03T19:53:47.0340721Z [36;1mpython -m pip install playwright==1.62.0[0m
+2026-12-03T19:53:47.0341079Z [36;1mpython -m playwright install --with-deps chromium[0m
+2026-12-03T19:53:47.0742889Z shell: /usr/bin/bash -e {0}
+2026-12-03T19:53:47.0743425Z env:
+2026-12-03T19:53:47.0743661Z   CC: cc
+2026-12-03T19:53:47.0743920Z   HOSTCC: cc
+2026-12-03T19:53:47.0744164Z   CXX: c++
+2026-12-03T19:53:47.0744518Z   HOSTCXX: c++
+2026-12-03T19:53:47.0744784Z   MAKE: make
+2026-12-03T19:53:47.0745082Z   PYTHONPATH: /home/runner/work/_temp/cowgol-build-metadata
+2026-12-03T19:53:47.0745591Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T19:53:47.0746028Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-03T19:53:47.0746441Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T19:53:47.0746801Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T19:53:47.0747195Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T19:53:47.0747553Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-03T19:53:47.0747929Z ##[endgroup]
+2026-12-03T19:53:48.9221903Z {
+2026-12-03T19:53:48.9222876Z   "target": "cowgol-cpm-wasm-tools",
+2026-12-03T19:53:48.9223428Z   "sourceCommit": "a97a731963c29822adfaa33318379e9234b9e6aa",
+2026-12-03T19:53:48.9223887Z   "sourceDirty": false,
+2026-12-03T19:53:48.9225054Z   "payloads": 25,
+2026-12-03T19:53:48.9225791Z   "packageVariant": "production",
+2026-12-03T19:53:48.9227031Z   "compilerVersion": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.64 (a1fe3902bf73a3802eae0357d273d0e37ea79898)",
+2026-12-03T19:53:48.9228262Z   "assemblerSelection": {
+2026-12-03T19:53:48.9228622Z     "cpm8080": {
+2026-12-03T19:53:48.9228916Z       "default": "cowasm8080",
+2026-12-03T19:53:48.9229332Z       "alternatives": [],
+2026-12-03T19:53:48.9229656Z       "defaultTool": "cowasm-8080",
+2026-12-03T19:53:48.9230055Z       "layout": "cowasm-layout-v1"
+2026-12-03T19:53:48.9230395Z     },
+2026-12-03T19:53:48.9230721Z     "cpmz80": {
+2026-12-03T19:53:48.9231001Z       "default": "cowasmz80",
+2026-12-03T19:53:48.9231348Z       "alternatives": [],
+2026-12-03T19:53:48.9231653Z       "defaultTool": "cowasm-z80",
+2026-12-03T19:53:48.9232019Z       "layout": "cowasm-layout-v1"
+2026-12-03T19:53:48.9232531Z     }
+2026-12-03T19:53:48.9232820Z   },
+2026-12-03T19:53:48.9233095Z   "components": 7,
+2026-12-03T19:53:48.9233418Z   "runtimeMembers": 16,
+2026-12-03T19:53:48.9233779Z   "defaultPayloadPolicySatisfied": false
+2026-12-03T19:53:48.9234162Z }
+2026-12-03T19:53:49.0493393Z {
+2026-12-03T19:53:49.0493794Z   "target": "cowgol-cpm-wasm-tools",
+2026-12-03T19:53:49.0494576Z   "sourceCommit": "a97a731963c29822adfaa33318379e9234b9e6aa",
+2026-12-03T19:53:49.0494985Z   "sourceDirty": false,
+2026-12-03T19:53:49.0495251Z   "payloads": 32,
+2026-12-03T19:53:49.0495520Z   "packageVariant": "reference",
+2026-12-03T19:53:49.0496041Z   "compilerVersion": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.64 (a1fe3902bf73a3802eae0357d273d0e37ea79898)",
+2026-12-03T19:53:49.0496876Z   "assemblerSelection": {
+2026-12-03T19:53:49.0497110Z     "cpm8080": {
+2026-12-03T19:53:49.0497398Z       "default": "cowasm8080",
+2026-12-03T19:53:49.0497667Z       "alternatives": [
+2026-12-03T19:53:49.0497932Z         "zmac"
+2026-12-03T19:53:49.0498172Z       ],
+2026-12-03T19:53:49.0498410Z       "defaultTool": "cowasm-8080",
+2026-12-03T19:53:49.0498711Z       "layout": "cowasm-layout-v1"
+2026-12-03T19:53:49.0498968Z     },
+2026-12-03T19:53:49.0499224Z     "cpmz80": {
+2026-12-03T19:53:49.0499591Z       "default": "cowasmz80",
+2026-12-03T19:53:49.0499898Z       "alternatives": [
+2026-12-03T19:53:49.0500133Z         "zmac"
+2026-12-03T19:53:49.0500395Z       ],
+2026-12-03T19:53:49.0500617Z       "defaultTool": "cowasm-z80",
+2026-12-03T19:53:49.0500913Z       "layout": "cowasm-layout-v1"
+2026-12-03T19:53:49.0501155Z     }
+2026-12-03T19:53:49.0501394Z   },
+2026-12-03T19:53:49.0501606Z   "components": 9,
+2026-12-03T19:53:49.0501859Z   "runtimeMembers": 16,
+2026-12-03T19:53:49.0502139Z   "defaultPayloadPolicySatisfied": false
+2026-12-03T19:53:49.0502450Z }
+2026-12-03T19:53:51.1051130Z Collecting playwright==1.62.0
+2026-12-03T19:53:51.1463183Z   Downloading playwright-1.62.0-py3-none-manylinux1_x86_64.whl.metadata (3.3 kB)
+2026-12-03T19:53:51.1581391Z Collecting pyee<14,>=13 (from playwright==1.62.0)
+2026-12-03T19:53:51.1625787Z   Downloading pyee-13.0.1-py3-none-any.whl.metadata (3.0 kB)
+2026-12-03T19:53:51.2629690Z Collecting greenlet<4.0.0,>=3.1.1 (from playwright==1.62.0)
+2026-12-03T19:53:51.2670577Z   Downloading greenlet-3.5.6-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+2026-12-03T19:53:51.2797813Z Collecting typing-extensions (from pyee<14,>=13->playwright==1.62.0)
+2026-12-03T19:53:51.2853287Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-03T19:53:51.2924133Z Downloading playwright-1.62.0-py3-none-manylinux1_x86_64.whl (47.7 MB)
+2026-12-03T19:53:51.5838573Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 47.7/47.7 MB 173.6 MB/s  0:00:00
+2026-12-03T19:53:51.5880933Z Downloading greenlet-3.5.6-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (621 kB)
+2026-12-03T19:53:51.5920997Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 621.4/621.4 kB 173.6 MB/s  0:00:00
+2026-12-03T19:53:51.5962701Z Downloading pyee-13.0.1-py3-none-any.whl (15 kB)
+2026-12-03T19:53:51.6021335Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-03T19:53:51.8335682Z Installing collected packages: typing-extensions, greenlet, pyee, playwright
+2026-12-03T19:53:52.5658283Z 
+2026-12-03T19:53:52.5667293Z Successfully installed greenlet-3.5.6 playwright-1.62.0 pyee-13.0.1 typing-extensions-4.16.0
+2026-12-03T19:53:52.8719479Z Installing dependencies...
+2026-12-03T19:53:52.8770475Z Switching to root user to install dependencies...
+2026-12-03T19:53:52.9355157Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [152 B]
+2026-12-03T19:53:52.9572714Z Hit:2 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble InRelease
+2026-12-03T19:53:52.9604724Z Get:3 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+2026-12-03T19:53:52.9621629Z Get:6 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease [3600 B]
+2026-12-03T19:53:52.9660947Z Get:4 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+2026-12-03T19:53:52.9728525Z Get:5 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+2026-12-03T19:53:53.1045442Z Get:7 https://packages.microsoft.com/ubuntu/24.04/prod noble/main arm64 Packages [811 kB]
+2026-12-03T19:53:53.1345901Z Get:8 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 Packages [888 kB]
+2026-12-03T19:53:53.1385539Z Get:9 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1510 kB]
+2026-12-03T19:53:53.1603733Z Get:10 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [323 kB]
+2026-12-03T19:53:53.1657992Z Get:11 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1728 kB]
+2026-12-03T19:53:53.1798066Z Get:12 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [348 kB]
+2026-12-03T19:53:53.1837853Z Get:13 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2010 kB]
+2026-12-03T19:53:53.2078198Z Get:14 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [455 kB]
+2026-12-03T19:53:53.2118105Z Get:15 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [59.6 kB]
+2026-12-03T19:53:53.2149398Z Get:16 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en [15.1 kB]
+2026-12-03T19:53:53.2171573Z Get:17 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [31.2 kB]
+2026-12-03T19:53:53.2201950Z Get:18 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/main amd64 Packages [1263 kB]
+2026-12-03T19:53:53.2292662Z Get:19 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/main Translation-en [250 kB]
+2026-12-03T19:53:53.2327330Z Get:20 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1256 kB]
+2026-12-03T19:53:53.2408559Z Get:21 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/universe Translation-en [256 kB]
+2026-12-03T19:53:53.2450437Z Get:22 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1916 kB]
+2026-12-03T19:53:53.2575242Z Get:23 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/restricted Translation-en [435 kB]
+2026-12-03T19:53:53.2611950Z Get:24 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [54.3 kB]
+2026-12-03T19:53:53.2641222Z Get:25 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/multiverse Translation-en [13.2 kB]
+2026-12-03T19:54:04.2473494Z Fetched 14.0 MB in 1s (11.6 MB/s)
+2026-12-03T19:54:05.3090782Z Reading package lists...
+2026-12-03T19:54:05.3342587Z Reading package lists...
+2026-12-03T19:54:05.5584842Z Building dependency tree...
+2026-12-03T19:54:05.5590664Z Reading state information...
+2026-12-03T19:54:05.7040565Z libatk-bridge2.0-0t64 is already the newest version (2.52.0-1build1).
+2026-12-03T19:54:05.7041280Z libatk-bridge2.0-0t64 set to manually installed.
+2026-12-03T19:54:05.7041660Z libatk1.0-0t64 is already the newest version (2.52.0-1build1).
+2026-12-03T19:54:05.7042038Z libatk1.0-0t64 set to manually installed.
+2026-12-03T19:54:05.7042490Z libatspi2.0-0t64 is already the newest version (2.52.0-1build1).
+2026-12-03T19:54:05.7042869Z libatspi2.0-0t64 set to manually installed.
+2026-12-03T19:54:05.7043216Z libcairo2 is already the newest version (1.18.0-3build1).
+2026-12-03T19:54:05.7043567Z libcairo2 set to manually installed.
+2026-12-03T19:54:05.7043922Z libcups2t64 is already the newest version (2.4.7-1.2ubuntu7.14).
+2026-12-03T19:54:05.7044551Z libcups2t64 set to manually installed.
+2026-12-03T19:54:05.7045031Z libdbus-1-3 is already the newest version (1.14.10-4ubuntu4.1).
+2026-12-03T19:54:05.7045492Z libdbus-1-3 set to manually installed.
+2026-12-03T19:54:05.7045828Z libdrm2 is already the newest version (2.4.125-1ubuntu0.1~24.04.2).
+2026-12-03T19:54:05.7046183Z libdrm2 set to manually installed.
+2026-12-03T19:54:05.7046531Z libgbm1 is already the newest version (25.2.8-0ubuntu0.24.04.5).
+2026-12-03T19:54:05.7046872Z libgbm1 set to manually installed.
+2026-12-03T19:54:05.7047231Z libglib2.0-0t64 is already the newest version (2.80.0-6ubuntu3.10).
+2026-12-03T19:54:05.7047611Z libglib2.0-0t64 set to manually installed.
+2026-12-03T19:54:05.7047963Z libnspr4 is already the newest version (2:4.35-1.1build1).
+2026-12-03T19:54:05.7048312Z libnspr4 set to manually installed.
+2026-12-03T19:54:05.7048613Z libnss3 is already the newest version (2:3.98-1ubuntu0.3).
+2026-12-03T19:54:05.7048964Z libnss3 set to manually installed.
+2026-12-03T19:54:05.7049327Z libpango-1.0-0 is already the newest version (1.52.1+ds-1build1).
+2026-12-03T19:54:05.7050019Z libpango-1.0-0 set to manually installed.
+2026-12-03T19:54:05.7050363Z libx11-6 is already the newest version (2:1.8.7-1ubuntu0.1).
+2026-12-03T19:54:05.7050707Z libx11-6 set to manually installed.
+2026-12-03T19:54:05.7051058Z libxcb1 is already the newest version (1.15-1ubuntu2).
+2026-12-03T19:54:05.7051448Z libxcb1 set to manually installed.
+2026-12-03T19:54:05.7051799Z libxcomposite1 is already the newest version (1:0.4.5-1build3).
+2026-12-03T19:54:05.7052135Z libxcomposite1 set to manually installed.
+2026-12-03T19:54:05.7052608Z libxdamage1 is already the newest version (1:1.1.6-1build1).
+2026-12-03T19:54:05.7052946Z libxdamage1 set to manually installed.
+2026-12-03T19:54:05.7053312Z libxext6 is already the newest version (2:1.3.4-1build2).
+2026-12-03T19:54:05.7053623Z libxext6 set to manually installed.
+2026-12-03T19:54:05.7054002Z libxfixes3 is already the newest version (1:6.0.0-2build1).
+2026-12-03T19:54:05.7054584Z libxfixes3 set to manually installed.
+2026-12-03T19:54:05.7054971Z libxkbcommon0 is already the newest version (1.6.0-1build1).
+2026-12-03T19:54:05.7055331Z libxkbcommon0 set to manually installed.
+2026-12-03T19:54:05.7055656Z libxrandr2 is already the newest version (2:1.5.2-2build1).
+2026-12-03T19:54:05.7056079Z libxrandr2 set to manually installed.
+2026-12-03T19:54:05.7056384Z xvfb is already the newest version (2:21.1.12-1ubuntu1.9).
+2026-12-03T19:54:05.7056834Z fonts-noto-color-emoji is already the newest version (2.047-0ubuntu0.24.04.1).
+2026-12-03T19:54:05.7057252Z libfontconfig1 is already the newest version (2.15.0-1.1ubuntu2).
+2026-12-03T19:54:05.7057632Z libfontconfig1 set to manually installed.
+2026-12-03T19:54:05.7057989Z libfreetype6 is already the newest version (2.13.2+dfsg-1ubuntu0.2).
+2026-12-03T19:54:05.7058376Z libfreetype6 set to manually installed.
+2026-12-03T19:54:05.7058735Z fonts-liberation is already the newest version (1:2.1.5-3).
+2026-12-03T19:54:05.7059072Z fonts-liberation set to manually installed.
+2026-12-03T19:54:05.7059456Z The following additional packages will be installed:
+2026-12-03T19:54:05.7059797Z   libasound2-data xfonts-encodings xfonts-utils
+2026-12-03T19:54:05.7060146Z Suggested packages:
+2026-12-03T19:54:05.7060399Z   alsa-utils libasound2-plugins
+2026-12-03T19:54:05.7060723Z Recommended packages:
+2026-12-03T19:54:05.7061052Z   fonts-ipafont-mincho fonts-tlwg-loma alsa-ucm-conf alsa-topology-conf
+2026-12-03T19:54:05.8417320Z The following NEW packages will be installed:
+2026-12-03T19:54:05.8417982Z   fonts-freefont-ttf fonts-ipafont-gothic fonts-tlwg-loma-otf fonts-unifont
+2026-12-03T19:54:05.8427413Z   fonts-wqy-zenhei xfonts-cyrillic xfonts-encodings xfonts-scalable
+2026-12-03T19:54:05.8427835Z   xfonts-utils
+2026-12-03T19:54:05.8431642Z The following packages will be upgraded:
+2026-12-03T19:54:05.8437581Z   libasound2-data libasound2t64
+2026-12-03T19:54:05.8590553Z 2 upgraded, 9 newly installed, 0 to remove and 52 not upgraded.
+2026-12-03T19:54:05.8590944Z Need to get 21.5 MB of archives.
+2026-12-03T19:54:05.8591412Z After this operation, 79.5 MB of additional disk space will be used.
+2026-12-03T19:54:05.8591833Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [152 B]
+2026-12-03T19:54:05.8855463Z Get:2 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-ipafont-gothic all 00303-21ubuntu1 [3513 kB]
+2026-12-03T19:54:05.9852634Z Get:3 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 fonts-freefont-ttf all 20211204+svn4273-2 [5641 kB]
+2026-12-03T19:54:06.0954217Z Get:4 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-tlwg-loma-otf all 1:0.7.3-1 [107 kB]
+2026-12-03T19:54:06.1132478Z Get:5 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-unifont all 1:15.1.01-1build1 [2993 kB]
+2026-12-03T19:54:06.1750407Z Get:6 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-wqy-zenhei all 0.9.45-8 [7472 kB]
+2026-12-03T19:54:06.3016097Z Get:7 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libasound2t64 amd64 1.2.11-1ubuntu0.6 [397 kB]
+2026-12-03T19:54:06.3362733Z Get:8 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libasound2-data all 1.2.11-1ubuntu0.6 [21.8 kB]
+2026-12-03T19:54:06.3521013Z Get:9 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-encodings all 1:1.0.5-0ubuntu2 [578 kB]
+2026-12-03T19:54:06.3835302Z Get:10 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-utils amd64 1:7.7+6build3 [94.4 kB]
+2026-12-03T19:54:06.4020445Z Get:11 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/universe amd64 xfonts-cyrillic all 1:1.0.5+nmu1 [384 kB]
+2026-12-03T19:54:06.4234096Z Get:12 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-scalable all 1:1.0.3-1.3 [304 kB]
+2026-12-03T19:54:07.2151490Z Fetched 21.5 MB in 1s (36.5 MB/s)
+2026-12-03T19:54:07.2588012Z Selecting previously unselected package fonts-ipafont-gothic.
+2026-12-03T19:54:07.4469705Z (Reading database ... 
+2026-12-03T19:54:07.4470302Z (Reading database ... 5%
+2026-12-03T19:54:07.4470615Z (Reading database ... 10%
+2026-12-03T19:54:07.4470906Z (Reading database ... 15%
+2026-12-03T19:54:07.4471183Z (Reading database ... 20%
+2026-12-03T19:54:07.4471455Z (Reading database ... 25%
+2026-12-03T19:54:07.4471761Z (Reading database ... 30%
+2026-12-03T19:54:07.4472001Z (Reading database ... 35%
+2026-12-03T19:54:07.4472279Z (Reading database ... 40%
+2026-12-03T19:54:07.4472657Z (Reading database ... 45%
+2026-12-03T19:54:07.4472957Z (Reading database ... 50%
+2026-12-03T19:54:07.5266967Z (Reading database ... 55%
+2026-12-03T19:54:07.7144070Z (Reading database ... 60%
+2026-12-03T19:54:07.8379801Z (Reading database ... 65%
+2026-12-03T19:54:07.9120641Z (Reading database ... 70%
+2026-12-03T19:54:07.9484218Z (Reading database ... 75%
+2026-12-03T19:54:08.4338127Z (Reading database ... 80%
+2026-12-03T19:54:09.2098371Z (Reading database ... 85%
+2026-12-03T19:54:10.6617918Z (Reading database ... 90%
+2026-12-03T19:54:11.8125010Z (Reading database ... 95%
+2026-12-03T19:54:11.8126392Z (Reading database ... 100%
+2026-12-03T19:54:11.8126843Z (Reading database ... 216822 files and directories currently installed.)
+2026-12-03T19:54:11.8167734Z Preparing to unpack .../00-fonts-ipafont-gothic_00303-21ubuntu1_all.deb ...
+2026-12-03T19:54:11.8256892Z Unpacking fonts-ipafont-gothic (00303-21ubuntu1) ...
+2026-12-03T19:54:12.0213483Z Selecting previously unselected package fonts-freefont-ttf.
+2026-12-03T19:54:12.0316433Z Preparing to unpack .../01-fonts-freefont-ttf_20211204+svn4273-2_all.deb ...
+2026-12-03T19:54:12.0319930Z Unpacking fonts-freefont-ttf (20211204+svn4273-2) ...
+2026-12-03T19:54:12.1339730Z Selecting previously unselected package fonts-tlwg-loma-otf.
+2026-12-03T19:54:12.1441846Z Preparing to unpack .../02-fonts-tlwg-loma-otf_1%3a0.7.3-1_all.deb ...
+2026-12-03T19:54:12.1446752Z Unpacking fonts-tlwg-loma-otf (1:0.7.3-1) ...
+2026-12-03T19:54:12.1600967Z Selecting previously unselected package fonts-unifont.
+2026-12-03T19:54:12.1702394Z Preparing to unpack .../03-fonts-unifont_1%3a15.1.01-1build1_all.deb ...
+2026-12-03T19:54:12.1709513Z Unpacking fonts-unifont (1:15.1.01-1build1) ...
+2026-12-03T19:54:12.2667902Z Selecting previously unselected package fonts-wqy-zenhei.
+2026-12-03T19:54:12.2771766Z Preparing to unpack .../04-fonts-wqy-zenhei_0.9.45-8_all.deb ...
+2026-12-03T19:54:12.2849824Z Unpacking fonts-wqy-zenhei (0.9.45-8) ...
+2026-12-03T19:54:12.7024535Z Preparing to unpack .../05-libasound2t64_1.2.11-1ubuntu0.6_amd64.deb ...
+2026-12-03T19:54:12.7045307Z Unpacking libasound2t64:amd64 (1.2.11-1ubuntu0.6) over (1.2.11-1ubuntu0.5) ...
+2026-12-03T19:54:12.7832210Z Preparing to unpack .../06-libasound2-data_1.2.11-1ubuntu0.6_all.deb ...
+2026-12-03T19:54:12.7842983Z Unpacking libasound2-data (1.2.11-1ubuntu0.6) over (1.2.11-1ubuntu0.5) ...
+2026-12-03T19:54:12.8048642Z Selecting previously unselected package xfonts-encodings.
+2026-12-03T19:54:12.8149531Z Preparing to unpack .../07-xfonts-encodings_1%3a1.0.5-0ubuntu2_all.deb ...
+2026-12-03T19:54:12.8154177Z Unpacking xfonts-encodings (1:1.0.5-0ubuntu2) ...
+2026-12-03T19:54:12.8330160Z Selecting previously unselected package xfonts-utils.
+2026-12-03T19:54:12.8429768Z Preparing to unpack .../08-xfonts-utils_1%3a7.7+6build3_amd64.deb ...
+2026-12-03T19:54:12.8433750Z Unpacking xfonts-utils (1:7.7+6build3) ...
+2026-12-03T19:54:12.9038178Z Selecting previously unselected package xfonts-cyrillic.
+2026-12-03T19:54:12.9140091Z Preparing to unpack .../09-xfonts-cyrillic_1%3a1.0.5+nmu1_all.deb ...
+2026-12-03T19:54:12.9144640Z Unpacking xfonts-cyrillic (1:1.0.5+nmu1) ...
+2026-12-03T19:54:12.9350330Z Selecting previously unselected package xfonts-scalable.
+2026-12-03T19:54:12.9452444Z Preparing to unpack .../10-xfonts-scalable_1%3a1.0.3-1.3_all.deb ...
+2026-12-03T19:54:12.9456232Z Unpacking xfonts-scalable (1:1.0.3-1.3) ...
+2026-12-03T19:54:12.9733149Z Setting up fonts-wqy-zenhei (0.9.45-8) ...
+2026-12-03T19:54:12.9811560Z Setting up fonts-freefont-ttf (20211204+svn4273-2) ...
+2026-12-03T19:54:12.9823503Z Setting up libasound2-data (1.2.11-1ubuntu0.6) ...
+2026-12-03T19:54:12.9835009Z Setting up libasound2t64:amd64 (1.2.11-1ubuntu0.6) ...
+2026-12-03T19:54:12.9845812Z Setting up fonts-tlwg-loma-otf (1:0.7.3-1) ...
+2026-12-03T19:54:12.9854443Z Setting up xfonts-encodings (1:1.0.5-0ubuntu2) ...
+2026-12-03T19:54:12.9864150Z Setting up fonts-ipafont-gothic (00303-21ubuntu1) ...
+2026-12-03T19:54:12.9905586Z update-alternatives: using /usr/share/fonts/opentype/ipafont-gothic/ipag.ttf to provide /usr/share/fonts/truetype/fonts-japanese-gothic.ttf (fonts-japanese-gothic.ttf) in auto mode
+2026-12-03T19:54:12.9915093Z Setting up fonts-unifont (1:15.1.01-1build1) ...
+2026-12-03T19:54:12.9927654Z Setting up xfonts-utils (1:7.7+6build3) ...
+2026-12-03T19:54:12.9954450Z Setting up xfonts-cyrillic (1:1.0.5+nmu1) ...
+2026-12-03T19:54:13.0177872Z Setting up xfonts-scalable (1:1.0.3-1.3) ...
+2026-12-03T19:54:13.0363979Z Processing triggers for libc-bin (2.39-0ubuntu8.12) ...
+2026-12-03T19:54:18.2002652Z Processing triggers for man-db (2.12.0-4build2) ...
+2026-12-03T19:54:18.2026546Z Not building database; man-db/auto-update is not 'true'.
+2026-12-03T19:54:18.2038230Z Processing triggers for fontconfig (2.15.0-1.1ubuntu2) ...
+2026-12-03T19:54:18.9423629Z 
+2026-12-03T19:54:18.9424705Z Running kernel seems to be up-to-date.
+2026-12-03T19:54:18.9425185Z 
+2026-12-03T19:54:18.9425609Z No services need to be restarted.
+2026-12-03T19:54:18.9425849Z 
+2026-12-03T19:54:18.9425992Z No containers need to be restarted.
+2026-12-03T19:54:18.9426264Z 
+2026-12-03T19:54:18.9426475Z No user sessions are running outdated binaries.
+2026-12-03T19:54:18.9426784Z 
+2026-12-03T19:54:18.9427137Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-03T19:54:19.8857283Z Downloading Chrome for Testing 151.0.7922.34 (playwright chromium v1234) from https://cdn.playwright.dev/builds/cft/151.0.7922.34/linux64/chrome-linux64.zip
+2026-12-03T19:54:20.7872191Z |                                                                                |   0% of 184.3 MiB
+2026-12-03T19:54:31.2144464Z |■■■■■■■■                                                                        |  10% of 184.3 MiB
+2026-12-03T19:54:31.3973705Z |■■■■■■■■■■■■■■■■                                                                |  20% of 184.3 MiB
+2026-12-03T19:54:31.4710534Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 184.3 MiB
+2026-12-03T19:54:31.5219840Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 184.3 MiB
+2026-12-03T19:54:31.5743153Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 184.3 MiB
+2026-12-03T19:54:31.6314578Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 184.3 MiB
+2026-12-03T19:54:31.6806513Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 184.3 MiB
+2026-12-03T19:54:31.7385847Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 184.3 MiB
+2026-12-03T19:54:31.7930312Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 184.3 MiB
+2026-12-03T19:54:31.8481501Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 184.3 MiB
+2026-12-03T19:54:34.0091982Z Chrome for Testing 151.0.7922.34 (playwright chromium v1234) downloaded to /home/runner/.cache/ms-playwright/chromium-1234
+2026-12-03T19:54:34.0093802Z Downloading FFmpeg (playwright ffmpeg v1011) from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-linux.zip
+2026-12-03T19:54:34.8827197Z |                                                                                |   0% of 2.3 MiB
+2026-12-03T19:54:34.8864942Z |■■■■■■■■                                                                        |  10% of 2.3 MiB
+2026-12-03T19:54:34.8895990Z |■■■■■■■■■■■■■■■■                                                                |  20% of 2.3 MiB
+2026-12-03T19:54:34.8950699Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 2.3 MiB
+2026-12-03T19:54:34.8966804Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 2.3 MiB
+2026-12-03T19:54:34.8990693Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 2.3 MiB
+2026-12-03T19:54:34.9091358Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 2.3 MiB
+2026-12-03T19:54:34.9106181Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 2.3 MiB
+2026-12-03T19:54:34.9116657Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 2.3 MiB
+2026-12-03T19:54:34.9128435Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 2.3 MiB
+2026-12-03T19:54:34.9145080Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 2.3 MiB
+2026-12-03T19:54:34.9569646Z FFmpeg (playwright ffmpeg v1011) downloaded to /home/runner/.cache/ms-playwright/ffmpeg-1011
+2026-12-03T19:54:34.9571094Z Downloading Chrome Headless Shell 151.0.7922.34 (playwright chromium-headless-shell v1234) from https://cdn.playwright.dev/builds/cft/151.0.7922.34/linux64/chrome-headless-shell-linux64.zip
+2026-12-03T19:54:37.4363720Z |                                                                                |   0% of 114.7 MiB
+2026-12-03T19:54:43.9733485Z |■■■■■■■■                                                                        |  10% of 114.7 MiB
+2026-12-03T19:54:44.5467404Z |■■■■■■■■■■■■■■■■                                                                |  20% of 114.7 MiB
+2026-12-03T19:54:44.8780348Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 114.7 MiB
+2026-12-03T19:54:45.1075297Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 114.7 MiB
+2026-12-03T19:54:45.4122918Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 114.7 MiB
+2026-12-03T19:54:45.6580579Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 114.7 MiB
+2026-12-03T19:54:45.9557511Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 114.7 MiB
+2026-12-03T19:54:46.2056501Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 114.7 MiB
+2026-12-03T19:54:46.5507271Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 114.7 MiB
+2026-12-03T19:54:46.7992101Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 114.7 MiB
+2026-12-03T19:54:48.7619705Z Chrome Headless Shell 151.0.7922.34 (playwright chromium-headless-shell v1234) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1234
+2026-12-03T19:54:48.8100018Z ##[group]Run timeout --signal=TERM --kill-after=5s 150s python tests/cpm-wasm/qualify-browser.py --bundle dist/cpm-wasm-tools --board .obj/bw-board --manifest .obj/cpm-wasm-native/manifest.json --browser chromium --output .obj/cpm-wasm-browser.json
+2026-12-03T19:54:48.8101226Z [36;1mtimeout --signal=TERM --kill-after=5s 150s python tests/cpm-wasm/qualify-browser.py --bundle dist/cpm-wasm-tools --board .obj/bw-board --manifest .obj/cpm-wasm-native/manifest.json --browser chromium --output .obj/cpm-wasm-browser.json[0m
+2026-12-03T19:54:48.8129303Z shell: /usr/bin/bash -e {0}
+2026-12-03T19:54:48.8129515Z env:
+2026-12-03T19:54:48.8129666Z   CC: cc
+2026-12-03T19:54:48.8129810Z   HOSTCC: cc
+2026-12-03T19:54:48.8129968Z   CXX: c++
+2026-12-03T19:54:48.8130112Z   HOSTCXX: c++
+2026-12-03T19:54:48.8130265Z   MAKE: make
+2026-12-03T19:54:48.8130482Z   PYTHONPATH: /home/runner/work/_temp/cowgol-build-metadata
+2026-12-03T19:54:48.8130839Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T19:54:48.8131168Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-03T19:54:48.8131491Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T19:54:48.8131790Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T19:54:48.8132087Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T19:54:48.8132385Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-03T19:54:48.8132644Z ##[endgroup]
+2026-12-03T19:54:53.8662137Z {
+2026-12-03T19:54:53.8662426Z   "schemaVersion": 1,
+2026-12-03T19:54:53.8662705Z   "environment": "browser",
+2026-12-03T19:54:53.8662913Z   "browser": "chromium",
+2026-12-03T19:54:53.8663106Z   "version": "151.0.7922.34",
+2026-12-03T19:54:53.8663298Z   "pageRuns": 28,
+2026-12-03T19:54:53.8663472Z   "workerRuns": 28,
+2026-12-03T19:54:53.8663659Z   "pageWorkerReceiptsEqual": true,
+2026-12-03T19:54:53.8663886Z   "parentResponsive": true,
+2026-12-03T19:54:53.8664121Z   "heartbeatTicks": 12,
+2026-12-03T19:54:53.8664499Z   "guestEnteredLoop": true,
+2026-12-03T19:54:53.8664706Z   "workerTerminated": true,
+2026-12-03T19:54:53.8664913Z   "freshWorkerPassed": true
+2026-12-03T19:54:53.8665424Z }
+2026-12-03T19:54:53.8937649Z ##[group]Run timeout --signal=TERM --kill-after=5s 150s python tests/cpm-wasm/qualify-browser.py --bundle dist/cpm-wasm-reference --package-variant reference --board .obj/bw-board --manifest .obj/cpm-wasm-native/manifest.json --browser chromium --output .obj/cpm-reference-browser.json
+2026-12-03T19:54:53.8939118Z [36;1mtimeout --signal=TERM --kill-after=5s 150s python tests/cpm-wasm/qualify-browser.py --bundle dist/cpm-wasm-reference --package-variant reference --board .obj/bw-board --manifest .obj/cpm-wasm-native/manifest.json --browser chromium --output .obj/cpm-reference-browser.json[0m
+2026-12-03T19:54:53.8968414Z shell: /usr/bin/bash -e {0}
+2026-12-03T19:54:53.8968636Z env:
+2026-12-03T19:54:53.8968798Z   CC: cc
+2026-12-03T19:54:53.8968956Z   HOSTCC: cc
+2026-12-03T19:54:53.8969111Z   CXX: c++
+2026-12-03T19:54:53.8969269Z   HOSTCXX: c++
+2026-12-03T19:54:53.8969423Z   MAKE: make
+2026-12-03T19:54:53.8969649Z   PYTHONPATH: /home/runner/work/_temp/cowgol-build-metadata
+2026-12-03T19:54:53.8970042Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T19:54:53.8970377Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-03T19:54:53.8970708Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T19:54:53.8971015Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T19:54:53.8971309Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T19:54:53.8971612Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-03T19:54:53.8971891Z ##[endgroup]
+2026-12-03T19:54:57.1305747Z {
+2026-12-03T19:54:57.1306214Z   "schemaVersion": 1,
+2026-12-03T19:54:57.1306659Z   "environment": "browser",
+2026-12-03T19:54:57.1307104Z   "browser": "chromium",
+2026-12-03T19:54:57.1307523Z   "version": "151.0.7922.34",
+2026-12-03T19:54:57.1307955Z   "pageRuns": 31,
+2026-12-03T19:54:57.1308341Z   "workerRuns": 31,
+2026-12-03T19:54:57.1308754Z   "pageWorkerReceiptsEqual": true,
+2026-12-03T19:54:57.1309326Z   "parentResponsive": true,
+2026-12-03T19:54:57.1309767Z   "heartbeatTicks": 12,
+2026-12-03T19:54:57.1310202Z   "guestEnteredLoop": true,
+2026-12-03T19:54:57.1310639Z   "workerTerminated": true,
+2026-12-03T19:54:57.1311086Z   "freshWorkerPassed": true
+2026-12-03T19:54:57.1311489Z }
+2026-12-03T19:54:57.1603238Z ##[group]Run actions/upload-artifact@v4
+2026-12-03T19:54:57.1603476Z with:
+2026-12-03T19:54:57.1603668Z   name: cowgol-cpm-browser-chromium
+2026-12-03T19:54:57.1603962Z   path: .obj/cpm-wasm-browser.json
+.obj/cpm-reference-browser.json
+
+2026-12-03T19:54:57.1604263Z   if-no-files-found: warn
+2026-12-03T19:54:57.1604696Z   compression-level: 6
+2026-12-03T19:54:57.1604894Z   overwrite: false
+2026-12-03T19:54:57.1605081Z   include-hidden-files: false
+2026-12-03T19:54:57.1605281Z env:
+2026-12-03T19:54:57.1605433Z   CC: cc
+2026-12-03T19:54:57.1605620Z   HOSTCC: cc
+2026-12-03T19:54:57.1605781Z   CXX: c++
+2026-12-03T19:54:57.1605933Z   HOSTCXX: c++
+2026-12-03T19:54:57.1606094Z   MAKE: make
+2026-12-03T19:54:57.1606332Z   PYTHONPATH: /home/runner/work/_temp/cowgol-build-metadata
+2026-12-03T19:54:57.1606661Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T19:54:57.1606994Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-03T19:54:57.1607375Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T19:54:57.1607679Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T19:54:57.1607988Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T19:54:57.1608289Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-03T19:54:57.1608553Z ##[endgroup]
+2026-12-03T19:54:57.2886458Z (node:3852) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T19:54:57.2887005Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T19:54:57.2924661Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-03T19:54:57.2939813Z The least common ancestor is /home/runner/work/cowgol/cowgol/.obj. This will be the root directory of the artifact
+2026-12-03T19:54:57.2940396Z With the provided path, there will be 2 files uploaded
+2026-12-03T19:54:57.2940903Z Artifact name is valid!
+2026-12-03T19:54:57.2941188Z Root directory input is valid!
+2026-12-03T19:54:57.5000291Z Beginning upload of artifact content to blob storage
+2026-12-03T19:54:57.5875870Z (node:3852) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-03T19:54:57.6361756Z Uploaded bytes 25810
+2026-12-03T19:54:57.6545344Z Finished uploading artifact content to blob storage!
+2026-12-03T19:54:57.6545990Z SHA256 digest of uploaded artifact zip is a9512dba837e96fd3bd8225ef6515a1db336b5e39d4be6b2e4a0d6f77e371940
+2026-12-03T19:54:57.6547590Z Finalizing artifact upload
+2026-12-03T19:54:58.0113790Z Artifact cowgol-cpm-browser-chromium.zip successfully finalized. Artifact ID 15766942458
+2026-12-03T19:54:58.0114709Z Artifact cowgol-cpm-browser-chromium has been successfully uploaded! Final size is 25810 bytes. Artifact ID is 15766942458
+2026-12-03T19:54:58.0120204Z Artifact download URL: https://github.com/CrispStrobe/cowgol/actions/runs/47185085572/artifacts/15766942458
+2026-12-03T19:54:58.0256363Z Post job cleanup.
+2026-12-03T19:54:58.1147276Z (node:3866) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T19:54:58.1147933Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T19:54:58.1243415Z Post job cleanup.
+2026-12-03T19:54:58.1952767Z [command]/usr/bin/git version
+2026-12-03T19:54:58.1989689Z git version 2.56.1
+2026-12-03T19:54:58.2021679Z Temporarily overriding HOME='/home/runner/work/_temp/73ad03ef-dd68-4299-9863-d7eb35e33928' before making global git config changes
+2026-12-03T19:54:58.2022354Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T19:54:58.2026933Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cowgol/cowgol/.obj/bw-board
+2026-12-03T19:54:58.2058859Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T19:54:58.2084566Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T19:54:58.2329547Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T19:54:58.2355279Z http.https://github.com/.extraheader
+2026-12-03T19:54:58.2365026Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-03T19:54:58.2398185Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T19:54:58.2655743Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T19:54:58.2699815Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T19:54:58.3026193Z Post job cleanup.
+2026-12-03T19:54:58.3654968Z [command]/usr/bin/git version
+2026-12-03T19:54:58.3684754Z git version 2.56.1
+2026-12-03T19:54:58.3708346Z Temporarily overriding HOME='/home/runner/work/_temp/d2c4a48f-417d-4e90-8f1a-6be1f6d2fd37' before making global git config changes
+2026-12-03T19:54:58.3709251Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T19:54:58.3712218Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cowgol/cowgol
+2026-12-03T19:54:58.3739788Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T19:54:58.3763957Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T19:54:58.3932843Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T19:54:58.3949303Z http.https://github.com/.extraheader
+2026-12-03T19:54:58.3960147Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-03T19:54:58.3986771Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T19:54:58.4166164Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T19:54:58.4206726Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T19:54:58.4491098Z Cleaning up orphan processes
+2026-12-03T19:54:58.4735460Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/download-artifact@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

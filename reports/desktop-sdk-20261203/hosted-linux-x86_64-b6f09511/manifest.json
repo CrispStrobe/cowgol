@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "scope": "All files recursively in this hosted Linux x86_64 appendix except manifest.json itself",
+  "candidateCommit": "b6f0951188ecd6ca52b7c9b35bdfedc9299471f3",
+  "executedPreviewCommit": "a97a731963c29822adfaa33318379e9234b9e6aa",
+  "tree": "bb512d66368bed3f42ea075525b5ae8d64a8867e",
+  "hostedJobPassed": true,
+  "hostedSdkExecutions": 51,
+  "hostedControls": 10,
+  "separateLocalFocusedMethods": 43,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 7220,
+      "sha256": "6d58974539b2f00abad39a397aad92e351cf86053c700b30db72bcb7aff0523a"
+    },
+    {
+      "path": "artifact-api-metadata.json",
+      "bytes": 1101,
+      "sha256": "541bf9ac7ecb0fcbdf219bd5c111ddee9ecddc225b4657029c62a2a0a50fdff9"
+    },
+    {
+      "path": "artifact-download-audit.json",
+      "bytes": 1488,
+      "sha256": "e03aa63a79573c1d2eecd2eb9519f7e307b36a21ad50c28515e495e98afba1f0"
+    },
+    {
+      "path": "audit-script.py",
+      "bytes": 17434,
+      "sha256": "5618710bd915ddec9e4e5449e982b9f3188d65016f8b50babc8bd16f309a9d23"
+    },
+    {
+      "path": "cowgol-sdk-linux-x86_64-b6f09511.zip",
+      "bytes": 737148,
+      "sha256": "c20b587fb97a50072e60e00d5d963729abc5a100f417932cfe4e22d9b0484e05"
+    },
+    {
+      "path": "full-job-144534715620.log",
+      "bytes": 41026,
+      "sha256": "8205b4db1092be8e85a7f56e447bd9cb2ac4e8355da1a2b93fa9b3d02ec83dcd"
+    },
+    {
+      "path": "independent-audit.json",
+      "bytes": 7759,
+      "sha256": "7b79a86240e7b9b3b90a8265f684b60a6078b8dd10ea2bda43487640ccd1c716"
+    },
+    {
+      "path": "job-api-and-checkout-identity.json",
+      "bytes": 3354,
+      "sha256": "3bcceb7c999bb3fda5aa4b1a0def1d5d786ef5d53e59682f8143bc1269041353"
+    },
+    {
+      "path": "local-focused-controls/receipt.json",
+      "bytes": 738,
+      "sha256": "55774949d7b571b44e7b864119314e864173dc2fc6fc005514fe57e37a950c35"
+    },
+    {
+      "path": "local-focused-controls/test_apple_cgen_host.py.stderr",
+      "bytes": 733,
+      "sha256": "22e9698becab87c46511af40260764699d7ede7f019317318a40dbb5d4a21fdf"
+    },
+    {
+      "path": "local-focused-controls/test_apple_cgen_host.py.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "local-focused-controls/test_desktop_sdk_driver.py.stderr",
+      "bytes": 4336,
+      "sha256": "a5d6b6789ef7b9ce040b9f1b2768f9d19bd8d8c2e94c026c99e764870e9d05e4"
+    },
+    {
+      "path": "local-focused-controls/test_desktop_sdk_driver.py.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "local-focused-controls/test_desktop_sdk_package.py.stderr",
+      "bytes": 2039,
+      "sha256": "7e93826b45284d1eab0b166e9bd418293e350c5c4290ef60ea09d9488a884bde"
+    },
+    {
+      "path": "local-focused-controls/test_desktop_sdk_package.py.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-artifact-15764949249.zip",
+      "bytes": 1623711,
+      "sha256": "20e9fc9b1ef3258a0ee9b51cb51c29c091619035beead6eeb643aea32ef0a359"
+    },
+    {
+      "path": "receipt.json",
+      "bytes": 380161,
+      "sha256": "10dd5d4486879dba77fa4fc130786522bfc125aa767edc1d72219b76116c0c33"
+    }
+  ],
+  "directSdkDownload": {
+    "path": "cowgol-sdk-linux-x86_64-b6f09511.zip",
+    "bytes": 737148,
+    "sha256": "c20b587fb97a50072e60e00d5d963729abc5a100f417932cfe4e22d9b0484e05",
+    "originalArtifact": "original-artifact-15764949249.zip",
+    "originalMember": "archives/sdk-a.zip",
+    "unchangedOriginalBytes": true,
+    "candidateCommit": "b6f0951188ecd6ca52b7c9b35bdfedc9299471f3",
+    "manifestSourceCommit": "a97a731963c29822adfaa33318379e9234b9e6aa",
+    "sourceTree": "bb512d66368bed3f42ea075525b5ae8d64a8867e"
+  }
+}

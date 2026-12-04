@@ -1,0 +1,522 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-04T05:50:22.140Z",
+  "purpose": "Assess fast-forward of default master to already-integrated main",
+  "from": "009f142671e9c45aab8bb97e9d215f0379c9a0a1",
+  "to": "8879575e15cb4313b99487f7c0a280fc94ac1fde",
+  "toTree": "92f31aaaf4f2c532f0e491cd0f2969d24e15d6bb",
+  "remoteRefsVerifiedVia": "git ls-remote origin refs/heads/master refs/heads/main",
+  "revList": {
+    "masterOnly": 0,
+    "mainOnly": 7
+  },
+  "exclusiveFirstParentMerges": [
+    {
+      "pr": 73,
+      "merge": "409f5d9c2e1fbad4b3beace4f071c2b5613f13e0",
+      "url": "https://github.com/CrispStrobe/cowgol/pull/73"
+    },
+    {
+      "pr": 75,
+      "merge": "8879575e15cb4313b99487f7c0a280fc94ac1fde",
+      "url": "https://github.com/CrispStrobe/cowgol/pull/75"
+    }
+  ],
+  "pullRequest": {
+    "number": 75,
+    "state": "closed",
+    "merged": true,
+    "mergedAt": "2026-12-03T23:05:58Z",
+    "head": "b65fb88604c97f6e149b98fe2c66e6247df4c70f",
+    "base": "409f5d9c2e1fbad4b3beace4f071c2b5613f13e0",
+    "mergeCommit": "8879575e15cb4313b99487f7c0a280fc94ac1fde",
+    "reviews": 0,
+    "reviewThreads": 0,
+    "url": "https://github.com/CrispStrobe/cowgol/pull/75",
+    "prRuns": [
+      {
+        "name": "Brickwright CP-M and DOS",
+        "id": 47209159179,
+        "conclusion": "skipped",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47209159179"
+      },
+      {
+        "name": "Brickwright target artifacts",
+        "id": 47209158728,
+        "conclusion": "skipped",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47209158728"
+      },
+      {
+        "name": "Brickwright embedded boards",
+        "id": 47209158810,
+        "conclusion": "skipped",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47209158810"
+      },
+      {
+        "name": "Optional native assembler oracles",
+        "id": 47209158678,
+        "conclusion": "skipped",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47209158678"
+      },
+      {
+        "name": "Brickwright RV32 console",
+        "id": 47209158983,
+        "conclusion": "skipped",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47209158983"
+      },
+      {
+        "name": "Brickwright 8051",
+        "id": 47209158872,
+        "conclusion": "skipped",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47209158872"
+      },
+      {
+        "name": "Brickwright WebAssembly",
+        "id": 47209158880,
+        "conclusion": "skipped",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47209158880"
+      },
+      {
+        "name": "Brickwright RP2040 SRAM",
+        "id": 47209158749,
+        "conclusion": "skipped",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47209158749"
+      },
+      {
+        "name": "Brickwright C bridge",
+        "id": 47209158708,
+        "conclusion": "success",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47209158708"
+      },
+      {
+        "name": "Linux i386 LLVM provider",
+        "id": 47209158832,
+        "conclusion": "success",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47209158832"
+      },
+      {
+        "name": "ACK EM backends",
+        "id": 47209158936,
+        "conclusion": "success",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47209158936"
+      },
+      {
+        "name": "Linux ARM/Thumb-2 LLVM provider",
+        "id": 47209158962,
+        "conclusion": "success",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47209158962"
+      },
+      {
+        "name": "Cowgol isolated core and bootstrap",
+        "id": 47209158799,
+        "conclusion": "success",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47209158799"
+      },
+      {
+        "name": "Direct native tools and static musl outputs",
+        "id": 47209159015,
+        "conclusion": "success",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47209159015"
+      },
+      {
+        "name": "C/C++ CI",
+        "id": 47209158876,
+        "conclusion": "success",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47209158876"
+      },
+      {
+        "name": "Cowgol CP/M WASM and bw-board",
+        "id": 47209158858,
+        "conclusion": "success",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47209158858"
+      },
+      {
+        "name": "Original-source compiler reproducibility",
+        "id": 47209158963,
+        "conclusion": "success",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47209158963"
+      }
+    ]
+  },
+  "mainPush": {
+    "event": "push",
+    "head": "8879575e15cb4313b99487f7c0a280fc94ac1fde",
+    "actualSuccessfulJobs": 19,
+    "skippedJobs": 12,
+    "otherJobs": 0,
+    "successWorkflows": 9,
+    "skippedWorkflows": 7,
+    "runs": [
+      {
+        "name": "Brickwright CP-M and DOS",
+        "id": 47224117527,
+        "conclusion": "skipped",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47224117527",
+        "jobs": [
+          {
+            "id": 144673752093,
+            "name": "retro / ${{ matrix.target }}",
+            "status": "completed",
+            "conclusion": "skipped",
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47224117527/job/144673752093"
+          }
+        ]
+      },
+      {
+        "name": "Cowgol CP/M WASM and bw-board",
+        "id": 47224117509,
+        "conclusion": "success",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47224117509",
+        "jobs": [
+          {
+            "id": 144673748433,
+            "name": "Fresh compiler build and native COM comparison",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47224117509/job/144673748433"
+          },
+          {
+            "id": 144692636912,
+            "name": "Node 22 / ubuntu-24.04",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47224117509/job/144692636912"
+          },
+          {
+            "id": 144692636913,
+            "name": "Browser page and worker / webkit",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47224117509/job/144692636913"
+          },
+          {
+            "id": 144692636948,
+            "name": "Node 22 / macos-15-intel",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47224117509/job/144692636948"
+          },
+          {
+            "id": 144692636963,
+            "name": "Browser page and worker / chromium",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47224117509/job/144692636963"
+          },
+          {
+            "id": 144692637010,
+            "name": "Node 22 / windows-latest",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47224117509/job/144692637010"
+          },
+          {
+            "id": 144692637094,
+            "name": "Browser page and worker / firefox",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47224117509/job/144692637094"
+          }
+        ]
+      },
+      {
+        "name": "C/C++ CI",
+        "id": 47224117463,
+        "conclusion": "success",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47224117463",
+        "jobs": [
+          {
+            "id": 144673748570,
+            "name": "build-linux",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47224117463/job/144673748570"
+          }
+        ]
+      },
+      {
+        "name": "Brickwright target artifacts",
+        "id": 47224117404,
+        "conclusion": "skipped",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47224117404",
+        "jobs": [
+          {
+            "id": 144673753278,
+            "name": "artifact / ${{ matrix.target }}",
+            "status": "completed",
+            "conclusion": "skipped",
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47224117404/job/144673753278"
+          },
+          {
+            "id": 144673846836,
+            "name": "plan",
+            "status": "completed",
+            "conclusion": "skipped",
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47224117404/job/144673846836"
+          }
+        ]
+      },
+      {
+        "name": "Brickwright embedded boards",
+        "id": 47224117186,
+        "conclusion": "skipped",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47224117186",
+        "jobs": [
+          {
+            "id": 144673750565,
+            "name": "plan",
+            "status": "completed",
+            "conclusion": "skipped",
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47224117186/job/144673750565"
+          },
+          {
+            "id": 144673751602,
+            "name": "firmware / ${{ matrix.target }}",
+            "status": "completed",
+            "conclusion": "skipped",
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47224117186/job/144673751602"
+          }
+        ]
+      },
+      {
+        "name": "Brickwright RV32 console",
+        "id": 47224117287,
+        "conclusion": "skipped",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47224117287",
+        "jobs": [
+          {
+            "id": 144673751651,
+            "name": "riscv32-console",
+            "status": "completed",
+            "conclusion": "skipped",
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47224117287/job/144673751651"
+          }
+        ]
+      },
+      {
+        "name": "Brickwright WebAssembly",
+        "id": 47224117409,
+        "conclusion": "skipped",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47224117409",
+        "jobs": [
+          {
+            "id": 144673809307,
+            "name": "compiler-tools",
+            "status": "completed",
+            "conclusion": "skipped",
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47224117409/job/144673809307"
+          },
+          {
+            "id": 144673845128,
+            "name": "wasm32",
+            "status": "completed",
+            "conclusion": "skipped",
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47224117409/job/144673845128"
+          }
+        ]
+      },
+      {
+        "name": "Brickwright RP2040 SRAM",
+        "id": 47224117318,
+        "conclusion": "skipped",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47224117318",
+        "jobs": [
+          {
+            "id": 144673833893,
+            "name": "rp2040-sram",
+            "status": "completed",
+            "conclusion": "skipped",
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47224117318/job/144673833893"
+          }
+        ]
+      },
+      {
+        "name": "Brickwright 8051",
+        "id": 47224117177,
+        "conclusion": "skipped",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47224117177",
+        "jobs": [
+          {
+            "id": 144673748680,
+            "name": "stc89c52rc",
+            "status": "completed",
+            "conclusion": "skipped",
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47224117177/job/144673748680"
+          }
+        ]
+      },
+      {
+        "name": "Cowgol isolated core and bootstrap",
+        "id": 47224117358,
+        "conclusion": "success",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47224117358",
+        "jobs": [
+          {
+            "id": 144673747782,
+            "name": "isolated-core",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47224117358/job/144673747782"
+          },
+          {
+            "id": 144673748170,
+            "name": "selected-targets",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47224117358/job/144673748170"
+          }
+        ]
+      },
+      {
+        "name": "Original-source compiler reproducibility",
+        "id": 47224117220,
+        "conclusion": "success",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47224117220",
+        "jobs": [
+          {
+            "id": 144673747171,
+            "name": "Two original-source builds / ubuntu-24.04",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47224117220/job/144673747171"
+          },
+          {
+            "id": 144673747699,
+            "name": "Two original-source builds / macos-15-intel",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47224117220/job/144673747699"
+          },
+          {
+            "id": 144691202934,
+            "name": "Compare original-source Linux and macOS packages",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47224117220/job/144691202934"
+          }
+        ]
+      },
+      {
+        "name": "Linux i386 LLVM provider",
+        "id": 47224117339,
+        "conclusion": "success",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47224117339",
+        "jobs": [
+          {
+            "id": 144673748202,
+            "name": "linux-i386",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47224117339/job/144673748202"
+          }
+        ]
+      },
+      {
+        "name": "ACK EM backends",
+        "id": 47224117191,
+        "conclusion": "success",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47224117191",
+        "jobs": [
+          {
+            "id": 144673747375,
+            "name": "em44",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47224117191/job/144673747375"
+          }
+        ]
+      },
+      {
+        "name": "Brickwright C bridge",
+        "id": 47224117362,
+        "conclusion": "success",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47224117362",
+        "jobs": [
+          {
+            "id": 144673748686,
+            "name": "cgen-host",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47224117362/job/144673748686"
+          },
+          {
+            "id": 144673750941,
+            "name": "avr-profiles",
+            "status": "completed",
+            "conclusion": "skipped",
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47224117362/job/144673750941"
+          },
+          {
+            "id": 144673751230,
+            "name": "eater6502-rom",
+            "status": "completed",
+            "conclusion": "skipped",
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47224117362/job/144673751230"
+          }
+        ]
+      },
+      {
+        "name": "Linux ARM/Thumb-2 LLVM provider",
+        "id": 47224117473,
+        "conclusion": "success",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47224117473",
+        "jobs": [
+          {
+            "id": 144673749316,
+            "name": "linux-arm",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47224117473/job/144673749316"
+          }
+        ]
+      },
+      {
+        "name": "Direct native tools and static musl outputs",
+        "id": 47224117291,
+        "conclusion": "success",
+        "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47224117291",
+        "jobs": [
+          {
+            "id": 144673747837,
+            "name": "linux-native-arm64",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47224117291/job/144673747837"
+          },
+          {
+            "id": 144673748343,
+            "name": "linux-native",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/CrispStrobe/cowgol/actions/runs/47224117291/job/144673748343"
+          }
+        ]
+      }
+    ]
+  },
+  "em": {
+    "jobUrl": "https://github.com/CrispStrobe/cowgol/actions/runs/47224117191/job/144673747375",
+    "logExcerpts": [
+      "2026-12-03T23:27:19.9917154Z 8879575e15cb4313b99487f7c0a280fc94ac1fde",
+      "2026-12-03T23:28:33.0600739Z Ran 66 tests in 4.599s",
+      "2026-12-03T23:28:33.0601106Z OK",
+      "2026-12-03T23:28:36.8326991Z cowgol-em em44: 7 static, 150 live, 0 failed",
+      "2026-12-03T23:29:01.1790925Z cowgol-em em22: 9 static, 348 live, 0 failed"
+    ],
+    "em44": {
+      "static": 7,
+      "live": 150,
+      "failed": 0
+    },
+    "em22": {
+      "static": 9,
+      "live": 348,
+      "failed": 0
+    }
+  },
+  "recommendation": "Fast-forward master only if its old value and main still match these identities. This observation does not qualify the separate SDK branches.",
+  "verifiedAfterFastForward": {
+    "refs/heads/main": "8879575e15cb4313b99487f7c0a280fc94ac1fde",
+    "refs/heads/master": "8879575e15cb4313b99487f7c0a280fc94ac1fde"
+  }
+}

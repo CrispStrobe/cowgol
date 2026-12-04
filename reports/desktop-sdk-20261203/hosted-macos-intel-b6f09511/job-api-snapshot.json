@@ -1,0 +1,93 @@
+{
+  "observedUtc": "2026-12-03 19:35:59 UTC",
+  "head": "b6f0951188ecd6ca52b7c9b35bdfedc9299471f3",
+  "expectedTree": "bb512d66368bed3f42ea075525b5ae8d64a8867e",
+  "job": {
+    "id": 144534715745,
+    "name": "desktop-cgen-macos-x86_64",
+    "status": "completed",
+    "conclusion": "success",
+    "run_id": 47185085454,
+    "logs_url": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Run ./.github/actions/build-metadata",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Install native build tools and select the explicit Apple provider",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Check host and image rejection controls",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Require actual native host, original-source fixed points and every fixture",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      },
+      {
+        "name": "Check native Cgen file failure and recovery behavior",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Build and execute the extracted SDK after hiding and relocating its producer",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9
+      },
+      {
+        "name": "Preserve source-bound Apple and SDK receipts",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10
+      },
+      {
+        "name": "Post Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 19
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 20
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 21
+      }
+    ]
+  }
+}

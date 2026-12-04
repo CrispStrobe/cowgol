@@ -86,6 +86,17 @@ target compiler and a matching runtime. Consult the
 [desktop host and application matrix](native-host-build.md#desktop-host-and-application-matrix)
 for available toolchains and qualification.
 
+The [desktop Cgen SDK](desktop-sdk.md) packages the rebuilt compiler stages,
+runtime headers and a sample for Linux x86-64, Linux AArch64, Intel macOS or
+Apple Silicon. After extracting the archive for your host, run
+`python3 bin/cowgol --verify` from the package root. The
+[SDK walkthrough](desktop-sdk.md#use-the-extracted-sdk) shows how to compile
+the sample or emit C without a source checkout. Native compilation uses the
+host's installed C toolchain. The [qualification record](desktop-sdk.md#qualification-and-publication)
+lists the per-host relocation checks and publication requirements. Maintainers can
+[assemble versioned downloads](desktop-sdk.md#assemble-versioned-downloads-from-a-completed-native-run)
+from the four SDK archives produced by one completed native workflow run.
+
 ## How the compilation routes fit together
 
 | Route | Implementation | Result |

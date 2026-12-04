@@ -1,0 +1,60 @@
+{
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 1509,
+      "sha256": "326a5400457ca9287c2cc11eaae3944bf36d5cedef2aae8d02ae84a1bab7f6f3"
+    },
+    {
+      "path": "artifact-metadata.json",
+      "bytes": 871,
+      "sha256": "90368331a0db5d887a2e3dd1c047617bdbf5a0b4b84a3928893e1231cd6f0c37"
+    },
+    {
+      "path": "audit.json",
+      "bytes": 13721,
+      "sha256": "b1aaa8ff21bdfa955ec07272ae4315f3fd109564dbf38c3f35f4fcbee749c41c"
+    },
+    {
+      "path": "audit.py",
+      "bytes": 7432,
+      "sha256": "952ba84bb51bf4050aee7d59149faa631c665ffe50519c2b093d89d7d57dd77a"
+    },
+    {
+      "path": "completed-job.json",
+      "bytes": 1921,
+      "sha256": "2ac2a57f439b6a184e172af8bdb95a16a398f50e59469e5a4ac4d7a28ea852fa"
+    },
+    {
+      "path": "cowgol-linux-x86_64-6ebaaa29.zip",
+      "bytes": 298148,
+      "sha256": "3c68bc1d1b0dec52e1c51b0a446fe39b983d03a4103636846e35e0be0ec39ee3"
+    },
+    {
+      "path": "cross-host-output-comparison.json",
+      "bytes": 16414,
+      "sha256": "3fa6430967a745dbdb04001a57418bc99a1c1e68e78560bda63b3900da232b0d"
+    },
+    {
+      "path": "head-preview-compare.json",
+      "bytes": 867,
+      "sha256": "badd4c6a09768787c5c1b91adbfc074fbfefd38aff30d1e427d19e90fe1a01e7"
+    },
+    {
+      "path": "initial-observation.json",
+      "bytes": 2142,
+      "sha256": "5e29f12b5ccac084a0eb5ea257ce55cbc24d388ebd01f9dbf15931c3e1b7f77b"
+    },
+    {
+      "path": "job-144368738732.log.gz",
+      "bytes": 15954,
+      "sha256": "ae6166935fa8d6e620526f72b7e20e0060b292dbfe3206783b1790e9c3f20093"
+    },
+    {
+      "path": "preview-metadata.json",
+      "bytes": 436,
+      "sha256": "cc50c5e0f1bd19bc81cf4a7419aca8c33b4fc06e14208eacf3af9e6b52e1e857"
+    }
+  ],
+  "scope": "Exact publication subset; original ZIP and audit preserved, full log compressed losslessly."
+}

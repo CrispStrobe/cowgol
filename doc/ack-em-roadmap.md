@@ -13,11 +13,23 @@ outputs and explicit Cowgol/C wrappers from PRs
 [#61](https://github.com/CrispStrobe/cowgol/pull/61) and
 [#62](https://github.com/CrispStrobe/cowgol/pull/62). The [EM22 guide](ack-em22-backend.md)
 describes the interpreter/8080 CP/M route from #66 and file-error repair #69,
-now integrated at `22204bb6` on both `main` and default `master`. The current
-continuation combines Cgen close repair #68, pc86 proposal #70 and their saved
-evidence, repairs pc86 observation/image-boundary defects, and adds a native
-Linux ARM64 gate. Its combined source needs its own hosted acceptance; #68's
-completed 41-job gate remains evidence for its original `19f1bbff` tree.
+integrated through `22204bb6`. Cgen close repair #68, pc86 proposal #70,
+pc86 observation/image-boundary repairs and the native Linux ARM64 gate are
+subsequently integrated through #71 at `ed7ba7e5`, after all 42 applicable
+jobs passed. Evidence #72 integrated at `009f1426` after its four-job gate.
+[#73](https://github.com/CrispStrobe/cowgol/pull/73) then qualified 8086 MS-DOS
+`.COM` output with real DOS file and exit-status checks.
+[#75](https://github.com/CrispStrobe/cowgol/pull/75) added integer operator
+coverage and corrected signed 16-bit minimum division and remainder by one on
+the 8086. At integrated commit `8879575e`, EM44 passed 7 static checks and
+150 live executions, and EM22 passed 9 static checks and 348 live executions.
+[Main qualification log](https://github.com/CrispStrobe/cowgol/actions/runs/47224117191/job/144673747375)
+
+Historical #68's 41-job gate remains evidence for its original `19f1bbff`
+tree. The next
+[desktop SDK increment](desktop-sdk.md) packages rebuilt native stages and
+adds extracted/relocated consumers and explicit Apple host cohorts. Its new
+source/package results require their own gates.
 Complete browser delivery, released desktop packages, wider models and
 native64 adoption remain open.
 
@@ -109,16 +121,16 @@ reviewer and records the applicable supplier and consumer revisions.
 - [x] Integrate #65's qualified file-runtime tree and align default `master`
       with `main` at `628df0a6`. Preserve the original producer, artifacts and
       completed 20-job gate; these results do not qualify later code changes.
-- [ ] Preserve the EM44 baseline of 46 normal programs, edge cases and the
-      Cowgol/C fixture: 48 programs and 144 executions across the full EM
-      interpreter, Linux i386 and optimized Linux i386. Keep expected bytes
+- [x] Preserve the historical 48-program EM44 baseline of 144 executions
+      across the full interpreter, Linux i386 and optimized Linux i386.
+      The expanded suite passed 150 executions at `8879575e`. Keep expected bytes
       and successful completion independent of the emitter under test.
 - [x] Integrate EM22 #66 and port incomplete-write and close/flush-error
       handling through #69 at `22204bb6`, preserving #65's EM44 runtime and
       model-specific interpreter failure controls. Keep protected inputs,
-      staged output and EM22/CP-M image checks. The new combined #68/#70 tree
-      must rerun both models, foreign-call wrappers and file-runtime gates.
-- [ ] Preserve EM22's bounded heap, case-slot frame sizing and actual CP/M
+      staged output and EM22/CP-M image checks. The combined qualification
+      through #71 reran both models and their foreign-call and file-runtime checks.
+- [x] Preserve EM22's bounded heap, case-slot frame sizing and actual CP/M
       stack/address-space checks. Declare 8.3 filenames, record-rounded file
       lengths and console newline rules as target behavior. Record the
       ineffective interpreter/CP-M 16-bit division-guard mutation and #70's
@@ -127,12 +139,12 @@ reviewer and records the applicable supplier and consumer revisions.
       sector pointer. Do not equate full EM22 execution with compact EMVM
       acceptance.
 
-Completion requires the reconciled source, actual current gates, original
-negative controls, remaining limits and documentation to agree. A local
-report from the earlier 47-program baseline does not close interoperability
-or publication/runtime regressions added later. The new #66 harness configures
-48 programs/144 executions per model; configured coverage is not a passing
-receipt for its current source.
+The initial #66 harness configured 48 programs and 144 executions per model.
+The current EM22 cohort runs the full interpreter, 8080 CP/M, 8086 pc86 and
+8086 MS-DOS, with optimized and unoptimized native builds. The pc86 boot
+environment provides console output. The MS-DOS harness also checks file
+behavior and captures the program's termination status. See the
+[EM22 destination contracts](ack-em22-backend.md).
 
 ### Deliver desktop tools and applications through Cgen
 
@@ -146,7 +158,7 @@ The [host matrix](native-host-build.md#desktop-host-and-application-matrix)
 is the local contract, with compiler host, native output, interpreter and
 Wasm use recorded independently.
 
-- [ ] Resolve the [recorded Cgen buffered-close defect](https://github.com/CrispStrobe/cowgol/blob/169fe5328659a5f627c7f3fd1dda4ef1322a3adf/reports/cgen-file-runtime-20261203/README.md)
+- [x] Resolve the [recorded Cgen buffered-close defect](https://github.com/CrispStrobe/cowgol/blob/169fe5328659a5f627c7f3fd1dda4ef1322a3adf/reports/cgen-file-runtime-20261203/README.md)
       in `rt/cgen/file.coh`: propagate failed writes while still closing the
       descriptor and preserving real close errors. Regenerate all four checked-in
       bootstraps, verify the maintained fixed point, and retain independent
@@ -157,16 +169,17 @@ Wasm use recorded independently.
       Implementation `c0f6bffd` now repairs the owning Cgen runtime and all four
       generated bootstraps. The [continuation record](../reports/cgen-close-repair-20261203/README.md)
       binds passing local service/real-file/stage controls and the original
-      eight failing assertions to their sources. Complete the candidate's
-      hosted native, original-source and portable-consumer gates before
-      integration. #68 now has all 41 original hosted jobs passed; preserve
-      its completed audit and qualify the current combined source separately.
+      eight failing assertions to their sources. #68 passed all 41 original
+      hosted jobs; the combined source subsequently passed #71's 42-job gate
+      and integrated at `ed7ba7e5`. Preserve both original producer identities.
       The remaining desktop delivery items are unchanged.
 - [ ] Keep Linux x86-64 passing; add actual Linux AArch64 and macOS ARM64
       build/run/package cohorts, retaining the existing Intel macOS cohort.
       The current continuation adds `linux-native-arm64` with strict actual
       host/provider checks and architecture-specific receipts. Its real ARM64
-      execution remains a gate, and SDK extraction/relocation is still separate.
+      execution passed on the actual native runner; SDK extraction/relocation
+      is separately implemented in the desktop SDK workflow and needs its
+      own receipt. Apple Silicon has a dedicated native Apple Clang cohort.
       On macOS qualify the selected native C compiler/SDK, runtime and Mach-O
       output; a passing Intel job does not qualify Apple Silicon.
 - [ ] Add Windows x64 as an explicit native host/provider route. Check the
@@ -188,6 +201,12 @@ Cgen desktop delivery is independent of W64-3's new ACK native backends.
 Cowgol can use a qualified 64-bit host C compiler to build a desktop
 application while its EM route retains a narrower model. Wider EM arithmetic,
 pointers and addressability remain W64-4 work with their own acceptance.
+
+The [offline release assembler](desktop-sdk.md#assemble-versioned-downloads-from-a-completed-native-run)
+implements the staging step for the four Linux/macOS SDKs. It collects the
+qualified archives from one producer checkout and carries their identities and
+checksums into the versioned set. Publishing the accepted set and downloading
+it from a durable release URL remain separate acceptance steps.
 
 ### Package the full EM runner and reference
 
@@ -468,11 +487,12 @@ working quick starts and credits rather than becoming a sequence of PR logs.
 
 ## ACK EM implementation
 
-The initial native EM44 subset of EM01/EM02 and the EM06 Linux i386 and
-mixed-language pilot are implemented. The broader task contracts below remain
-open, including separately qualified EM22, browser delivery and additional
-native outputs. ACK owns its format/profile/runtime contract; Cowgol owns its
-language lowering and runtime adaptation.
+The native EM44 and EM22 compiler stages are implemented and qualified for
+the destinations listed above. EM06 includes Linux i386 output and mixed
+Cowgol/C calls. Portable Cowgol EM stages, end-to-end browser delivery,
+compact EMVM compatibility and further native destinations remain open. ACK
+owns its format, profiles and runtime contract; Cowgol owns its language
+lowering and runtime adaptation.
 
 ### EM01
 
@@ -500,11 +520,15 @@ Use the current pipeline:
 The native EM44 pilot implements the EM instruction-rule emitter and link
 output with matching frontend layout/runtime/toolchain registration in
 `src/cowbe/archem.cow.ng`, `src/cowlink/archem.coh` and `rt/em/`.
-Further profiles and portable packages need their own implementations and
-qualification; the existing files do not establish that wider scope.
+EM22 has its own 16-bit word and pointer layout, instruction rules, link
+adapter and runtime under `src/cowfe/archem22.coh`, `src/cowbe/archem22.cow.ng`,
+`src/cowlink/archem22.coh` and `rt/em22/`. Both models support 8/16/32-bit
+integers. The native EM stages and their destination-specific execution
+contracts are documented in the [EM22](ack-em22-backend.md) and
+[EM44](ack-em-backend.md) guides.
 
-Start with an explicit EM44 32-bit pointer/layout profile and 8/16/32-bit
-integer language surface. Reuse typed midcodes, separate compilation,
+Preserve the EM44 32-bit pointer layout and the EM22 16-bit pointer layout.
+Reuse typed midcodes, separate compilation,
 reachability/external resolution and workspace placement. Stacked virtual
 registers can map to EM evaluation stacks; verify operand order, stack shape
 at branches and narrow-width normalization. Keep Cowgol's internal
@@ -530,8 +554,9 @@ console/status/state. Cover loops/branches, arrays/records, casts, signed and
 unsigned arithmetic, direct/nested/interface calls, multiple outputs,
 static initializers, multiple units and workspace overflow. Compare existing
 Cowgol outputs semantically, not necessarily byte-for-byte. Preserve all
-current backends and bootstrap regressions. Add a separately qualified
-EM22 profile before claiming compact browser EMVM compatibility.
+current backends and bootstrap regressions. The native EM22 checks use ACK's
+full interpreter. Compact browser EMVM compatibility requires independent
+execution with that runtime and its supported instruction set.
 
 ### EM03
 
@@ -697,8 +722,8 @@ package through SC07.
 2. Develop ACK W64-1 and the Cowgol EM02 32-bit pilot independently, with
    explicit dependencies. CrispBASIC's EM03/EM04 own separate compiler work.
    SC02/SC04/SC05 can transfer existing mechanisms without waiting for EM.
-3. Qualify Cowgol native full-EM and one ACK native output, then EM22 and
-   actual browser ingress/consumer integration. Continue X02 and C02 to
+3. Preserve the qualified native EM44 and EM22 destinations and complete
+   browser ingress and consumer execution. Continue X02 and C02 to
    complete image/application production; do not close them with EM text.
 4. Adopt W64-1 helpers in Cowgol, then ratified W64-2 profiles and W64-3
    native64 routes. Preserve old profiles; qualify each runtime/OS separately.

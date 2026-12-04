@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-03T20:24:51.160138+00:00",
+  "completedAt": "2026-12-03T20:24:51.207575+00:00",
+  "command": [
+    "python3",
+    "verify.py"
+  ],
+  "exitCode": 0,
+  "result": {
+    "captureIntegrityPassed": true,
+    "counts": {
+      "failure": 1,
+      "queued": 1,
+      "success": 20
+    },
+    "failedExecutionLogs": 2,
+    "qualificationPassed": false,
+    "successfulExecutionLogs": 20
+  },
+  "stderr": "",
+  "verifierSHA256": "6d9c080fff58d39eaf65efda0a7a30b9bc45fdcccd888c9bfdeeeea7877d8be8",
+  "scope": "Executed the exact evidence verifier after environment recovery. The original 20:11:19 checkpoint matrix and API observations remain unchanged. This verifies capture integrity and does not promote the incomplete qualification gate."
+}

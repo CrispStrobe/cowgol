@@ -1,0 +1,1584 @@
+{
+  "schemaVersion": 1,
+  "scope": "Exact-candidate hosted Intel macOS source and SDK qualification for 71aa269a",
+  "auditPassed": true,
+  "countsAsCurrentCandidateGate": true,
+  "gateJob": "desktop-cgen-macos-x86_64",
+  "candidateHead": "71aa269a619744eb1392bc564a9854133b87d4e6",
+  "actualCheckout": "5534738ee28d4a86f6fc94ae1e361c88c1d6dbfe",
+  "sourceTree": "2f98ed322efcd55cf3c81fd030b0984b093b574b",
+  "sourceBinding": {
+    "mergeParents": [
+      "409f5d9c2e1fbad4b3beace4f071c2b5613f13e0",
+      "71aa269a619744eb1392bc564a9854133b87d4e6"
+    ],
+    "headAndPreviewTreesEqual": true,
+    "nonReportSourceRecords": 1018,
+    "allSourceRowsMatchGitBlobBytes": true,
+    "internalSymlinks": 8,
+    "copiedPayloadsMatchGit": 15
+  },
+  "github": {
+    "artifactId": 15774314789,
+    "workflowRunId": 47205873031,
+    "jobId": 144609764151,
+    "jobConclusion": "success",
+    "artifactBytes": 1762978,
+    "artifactSha256": "4fc46efeb961c8414b112afa10300fd6b901558c3b3599eb7ee2488858288aa2",
+    "githubDigestMatches": true,
+    "declaredRunnerLabel": "macos-15-intel",
+    "observedRunnerImageName": "macos-15",
+    "host": {
+      "system": "Darwin",
+      "architecture": "x86_64",
+      "runnerArchitecture": "X64"
+    },
+    "fullJobLogSha256": "a992bdf311ebac36277c597b1ce03ffcd99bf849e832f6bacbdfa4cd0964802b"
+  },
+  "sdkArchive": {
+    "bytesEach": 321807,
+    "sha256": "78cce020a8139d69ac5c4d9f3904a9ecf527dff0f6e1c3a09fc07859f9e8234e",
+    "sameProducerByteIdentical": true,
+    "members": 22,
+    "payloads": 21,
+    "mandatoryMembershipBytesModesAndTimesVerified": true,
+    "noticesMatchCommittedSources": true,
+    "defaultPayloadPolicySatisfied": false
+  },
+  "nativeStages": [
+    {
+      "stage": "cowfe",
+      "bytes": 324472,
+      "sha256": "63ebc59c9cc97e3edc853ded8c15d5ca0c37f26580f2d17069345a4bc826012a",
+      "format": "Mach-O 64",
+      "architecture": "x86_64",
+      "cpuSubtype": 3,
+      "fileType": "MH_EXECUTE",
+      "libraries": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "dynamicLinker": "/usr/lib/dyld",
+      "buildVersion": {
+        "command": "LC_BUILD_VERSION",
+        "minimumOs": 983040,
+        "sdk": 984320
+      },
+      "entryFileOffset": 1456,
+      "executableEntryValidated": true
+    },
+    {
+      "stage": "cowbe",
+      "bytes": 226416,
+      "sha256": "7239eaf948ee0bde442cd5bab018f0e5898b0c6e344a3557e76973d2547cb352",
+      "format": "Mach-O 64",
+      "architecture": "x86_64",
+      "cpuSubtype": 3,
+      "fileType": "MH_EXECUTE",
+      "libraries": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "dynamicLinker": "/usr/lib/dyld",
+      "buildVersion": {
+        "command": "LC_BUILD_VERSION",
+        "minimumOs": 983040,
+        "sdk": 984320
+      },
+      "entryFileOffset": 1456,
+      "executableEntryValidated": true
+    },
+    {
+      "stage": "cowlink",
+      "bytes": 88968,
+      "sha256": "e240101e0a9fb6b23b90c595d70c8e1d93ffaadf910ae40182c3aae950da24f7",
+      "format": "Mach-O 64",
+      "architecture": "x86_64",
+      "cpuSubtype": 3,
+      "fileType": "MH_EXECUTE",
+      "libraries": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "dynamicLinker": "/usr/lib/dyld",
+      "buildVersion": {
+        "command": "LC_BUILD_VERSION",
+        "minimumOs": 983040,
+        "sdk": 984320
+      },
+      "entryFileOffset": 1456,
+      "executableEntryValidated": true
+    },
+    {
+      "stage": "cowwrap",
+      "bytes": 59552,
+      "sha256": "18e9f400bdba81c3ade5e36c4233a90b1d4055c29b5ce0ff9ea6441beb40a172",
+      "format": "Mach-O 64",
+      "architecture": "x86_64",
+      "cpuSubtype": 3,
+      "fileType": "MH_EXECUTE",
+      "libraries": [
+        "/usr/lib/libSystem.B.dylib"
+      ],
+      "dynamicLinker": "/usr/lib/dyld",
+      "buildVersion": {
+        "command": "LC_BUILD_VERSION",
+        "minimumOs": 983040,
+        "sdk": 984320
+      },
+      "entryFileOffset": 1456,
+      "executableEntryValidated": true
+    }
+  ],
+  "bootstrapFixedPoints": {
+    "fourRecordsBindCommittedBootstrapHashes": true,
+    "bothSuccessfulProducerLogsBindSameRecords": true,
+    "records": [
+      {
+        "ncgenEqualsNncgenEqualsBootstrap": true,
+        "sha256": "cd779f195d6482864feda53502d91e08577201d0057b0253619e6eef9d6a94fc",
+        "stage": "cowfe"
+      },
+      {
+        "ncgenEqualsNncgenEqualsBootstrap": true,
+        "sha256": "95dd0589bfc1bc4bfc1c74faf3d77d30ef593e1e99557a07c065577b5433b8d1",
+        "stage": "cowbe"
+      },
+      {
+        "ncgenEqualsNncgenEqualsBootstrap": true,
+        "sha256": "da37750e146c460b64550ddeab2ac1bfdf7ae00964f0681ebeb494a829195fcb",
+        "stage": "cowlink"
+      },
+      {
+        "ncgenEqualsNncgenEqualsBootstrap": true,
+        "sha256": "f322f4f869439de2e7ef2f89d45db483fea43be6cb8daa01c8593eb3378adb6d",
+        "stage": "cowwrap"
+      }
+    ],
+    "generatedCFilesUploadedForIndependentThreeWayRecomparison": false
+  },
+  "provider": {
+    "profile": "apple-clang",
+    "host": {
+      "architecture": "x86_64",
+      "osBuild": "24G830",
+      "osVersion": "15.7.9",
+      "release": "24.6.0",
+      "runnerArchitecture": "X64",
+      "system": "Darwin",
+      "translated": ""
+    },
+    "compilerVersion": "Apple clang version 17.0.0 (clang-1700.0.13.5)\nTarget: x86_64-apple-darwin24.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin",
+    "sdk": {
+      "path": "/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk",
+      "settings": [
+        {
+          "name": "SDKSettings.json",
+          "sha256": "58a133735f0a55a624a1703067059f6e78925e51725ec6e1f966072e142c9c42"
+        },
+        {
+          "name": "SDKSettings.plist",
+          "sha256": "30bf3c8ef32f46d43f68eb91a85eded3e1763edc752a6fd71633eecac4909b28"
+        }
+      ],
+      "version": "15.5"
+    },
+    "providerAndSDKIdentityInventoriesConsistent": true,
+    "hostedProviderFilesAvailableForRehash": false
+  },
+  "qualification": {
+    "passed": true,
+    "receiptSha256": "d9a1440761643742ee795104acf855e29a8a0dffa739b284fbc7756866957d27",
+    "commands": 116,
+    "fullCommandLogFilesRehashed": 232,
+    "nativeExecutionsWithExactLogs": 51,
+    "owningNativeFixtures": 46,
+    "allNativeExecutionsExitZeroExactStdoutEmptyStderr": true,
+    "consumerInputHashRecordsBoundToGit": 95,
+    "rawReferenceHashesVerified": 46,
+    "referenceCRLFCanonicalizedCases": [
+      "nested-calls"
+    ],
+    "controls": [
+      "corrupt-runtime",
+      "emit-c-without-provider",
+      "failing-final-provider",
+      "false-success-nonnative",
+      "false-success-wrong-architecture",
+      "included-source-alias",
+      "invalid-cowgol",
+      "missing-final-provider",
+      "missing-runtime",
+      "wrong-host-manifest"
+    ],
+    "controlRefusalsAndPreservationHashesVerified": true,
+    "producerHiddenAndRelocationRecorded": true,
+    "allConsumerBinariesAvailableForIndependentRehash": false,
+    "wrongArchitectureControlImageHeaderVerified": true,
+    "reversingKnownCpuMutationMatchesOriginalHelloReceiptHash": true
+  },
+  "sourceCohort": {
+    "passed": true,
+    "receiptSha256": "eb98d6d3eaf40ad1ba75d444ad25dfda75b52b203257ff3c242c7288e63cd7a8",
+    "hostToolchainSha256": "967ab734efc1ffac0fb6473fb5a03ec6fcf3c295fc5c5e2753a89a33f564dbbf",
+    "sourceInputRecordsBoundToGit": 653,
+    "sourceInputSelectionComplete": true,
+    "sourceBuildGraphRecordsBoundToGit": 76,
+    "sdkBuildGraphRecordsBoundToGit": 76,
+    "sourceAndSDKProviderRecordsEqual": true,
+    "bothHostToolchainProviderInventoriesConsistent": true,
+    "sourceBuildActionsCompleted": 77,
+    "fixedPoints": [
+      {
+        "tool": "cowfe",
+        "bytes": 759571,
+        "sha256": "cd779f195d6482864feda53502d91e08577201d0057b0253619e6eef9d6a94fc",
+        "checkedInBootstrapMatches": true
+      },
+      {
+        "tool": "cowbe",
+        "bytes": 466835,
+        "sha256": "95dd0589bfc1bc4bfc1c74faf3d77d30ef593e1e99557a07c065577b5433b8d1",
+        "checkedInBootstrapMatches": true
+      },
+      {
+        "tool": "cowlink",
+        "bytes": 168457,
+        "sha256": "da37750e146c460b64550ddeab2ac1bfdf7ae00964f0681ebeb494a829195fcb",
+        "checkedInBootstrapMatches": true
+      },
+      {
+        "tool": "cowwrap",
+        "bytes": 102636,
+        "sha256": "f322f4f869439de2e7ef2f89d45db483fea43be6cb8daa01c8593eb3378adb6d",
+        "checkedInBootstrapMatches": true
+      }
+    ],
+    "recordedCompilerImages": [
+      {
+        "path": "bin/cowfe-for-cgen-with-ncgen",
+        "bytes": 324408,
+        "sha256": "156709df8b061a7888fb8f5d52a4ff8bf95bf73396bf2a4cd0e33df6669aee4a",
+        "format": "Mach-O 64",
+        "architecture": "x86_64",
+        "cpuSubtype": 3,
+        "fileType": "MH_EXECUTE",
+        "libraries": [
+          "/usr/lib/libSystem.B.dylib"
+        ],
+        "dynamicLinker": "/usr/lib/dyld",
+        "buildVersion": {
+          "command": "LC_BUILD_VERSION",
+          "minimumOs": 983040,
+          "sdk": 984320
+        }
+      },
+      {
+        "path": "bin/cowfe-for-cgen-with-nncgen",
+        "bytes": 324424,
+        "sha256": "21384fc865bded6fb1619c34f1a334f8a218d859b8abb65ec2f2168e8bdf112f",
+        "format": "Mach-O 64",
+        "architecture": "x86_64",
+        "cpuSubtype": 3,
+        "fileType": "MH_EXECUTE",
+        "libraries": [
+          "/usr/lib/libSystem.B.dylib"
+        ],
+        "dynamicLinker": "/usr/lib/dyld",
+        "buildVersion": {
+          "command": "LC_BUILD_VERSION",
+          "minimumOs": 983040,
+          "sdk": 984320
+        }
+      },
+      {
+        "path": "bin/cowbe-for-cgen-with-ncgen",
+        "bytes": 226352,
+        "sha256": "f93fcf503914ff02375460177f94d9fece6b0a43b389acc52f2c19f6801f99cd",
+        "format": "Mach-O 64",
+        "architecture": "x86_64",
+        "cpuSubtype": 3,
+        "fileType": "MH_EXECUTE",
+        "libraries": [
+          "/usr/lib/libSystem.B.dylib"
+        ],
+        "dynamicLinker": "/usr/lib/dyld",
+        "buildVersion": {
+          "command": "LC_BUILD_VERSION",
+          "minimumOs": 983040,
+          "sdk": 984320
+        }
+      },
+      {
+        "path": "bin/cowbe-for-cgen-with-nncgen",
+        "bytes": 226360,
+        "sha256": "4ee89453200f65435963bac1fd523f64ca2069f9895b4d1bcd773ef3f7f39768",
+        "format": "Mach-O 64",
+        "architecture": "x86_64",
+        "cpuSubtype": 3,
+        "fileType": "MH_EXECUTE",
+        "libraries": [
+          "/usr/lib/libSystem.B.dylib"
+        ],
+        "dynamicLinker": "/usr/lib/dyld",
+        "buildVersion": {
+          "command": "LC_BUILD_VERSION",
+          "minimumOs": 983040,
+          "sdk": 984320
+        }
+      },
+      {
+        "path": "bin/cowlink-for-cgen-with-ncgen",
+        "bytes": 88904,
+        "sha256": "4852db0053455a13e0c78dae9922c47cee5b122f0e21e977dccb27181e3d694a",
+        "format": "Mach-O 64",
+        "architecture": "x86_64",
+        "cpuSubtype": 3,
+        "fileType": "MH_EXECUTE",
+        "libraries": [
+          "/usr/lib/libSystem.B.dylib"
+        ],
+        "dynamicLinker": "/usr/lib/dyld",
+        "buildVersion": {
+          "command": "LC_BUILD_VERSION",
+          "minimumOs": 983040,
+          "sdk": 984320
+        }
+      },
+      {
+        "path": "bin/cowlink-for-cgen-with-nncgen",
+        "bytes": 88912,
+        "sha256": "15bf750c6b213e143fadbf2420040e36d587353fa03aa411c1d386225ed2dcab",
+        "format": "Mach-O 64",
+        "architecture": "x86_64",
+        "cpuSubtype": 3,
+        "fileType": "MH_EXECUTE",
+        "libraries": [
+          "/usr/lib/libSystem.B.dylib"
+        ],
+        "dynamicLinker": "/usr/lib/dyld",
+        "buildVersion": {
+          "command": "LC_BUILD_VERSION",
+          "minimumOs": 983040,
+          "sdk": 984320
+        }
+      },
+      {
+        "path": "bin/cowwrap-with-ncgen",
+        "bytes": 59488,
+        "sha256": "a8c84f627d2c0fc5e1b534732bb0396e9550b66328236c717dcb84c12247f839",
+        "format": "Mach-O 64",
+        "architecture": "x86_64",
+        "cpuSubtype": 3,
+        "fileType": "MH_EXECUTE",
+        "libraries": [
+          "/usr/lib/libSystem.B.dylib"
+        ],
+        "dynamicLinker": "/usr/lib/dyld",
+        "buildVersion": {
+          "command": "LC_BUILD_VERSION",
+          "minimumOs": 983040,
+          "sdk": 984320
+        }
+      },
+      {
+        "path": "bin/cowwrap-with-nncgen",
+        "bytes": 59504,
+        "sha256": "6b32ed3b2410bc797cff3360038d3d77bc6999e3c8e2d5b819cefbfa3b5830e5",
+        "format": "Mach-O 64",
+        "architecture": "x86_64",
+        "cpuSubtype": 3,
+        "fileType": "MH_EXECUTE",
+        "libraries": [
+          "/usr/lib/libSystem.B.dylib"
+        ],
+        "dynamicLinker": "/usr/lib/dyld",
+        "buildVersion": {
+          "command": "LC_BUILD_VERSION",
+          "minimumOs": 983040,
+          "sdk": 984320
+        }
+      }
+    ],
+    "rawCompilerImagesUploadedForIndependentRehash": false,
+    "rawCompilerFixedPointCFilesUploaded": false,
+    "commandRecords": 231,
+    "commandLogFilesIndependentlyRehashed": 462,
+    "actualFixtureImagesIndependentlyParsed": 46,
+    "actualGeneratedCFilesRehashed": 46,
+    "allCommandsExitZero": true,
+    "allFixtureStdoutExactStderrEmpty": true,
+    "referenceCRLFCanonicalizedCases": [
+      "nested-calls"
+    ],
+    "fixtures": [
+      {
+        "name": "addsub-16bit",
+        "image": {
+          "bytes": 18800,
+          "sha256": "22ce50235239b709b22cac649917a0e0bb5130c32ac1aebbe48d71de24dcaebe",
+          "format": "Mach-O 64",
+          "architecture": "x86_64",
+          "cpuSubtype": 3,
+          "fileType": "MH_EXECUTE",
+          "libraries": [
+            "/usr/lib/libSystem.B.dylib"
+          ],
+          "dynamicLinker": "/usr/lib/dyld",
+          "buildVersion": {
+            "command": "LC_BUILD_VERSION",
+            "minimumOs": 983040,
+            "sdk": 984320
+          },
+          "entryFileOffset": 1456,
+          "executableEntryValidated": true
+        },
+        "generatedCSha256": "b5002b952a2bef4c4bc5f6743a9740d2c09ffd77cea2528f00c8dc280df6e91e",
+        "referenceSha256": "68e8e9712d2624cc4e754611cb8fde2fff107d11f445a706b74547a67cc57417",
+        "stdoutSha256": "68e8e9712d2624cc4e754611cb8fde2fff107d11f445a706b74547a67cc57417"
+      },
+      {
+        "name": "addsub-32bit",
+        "image": {
+          "bytes": 23128,
+          "sha256": "0a0673f179b980b7d6df0356cc9152912be48f0597bf7c4e3686a8c9c4cd20a8",
+          "format": "Mach-O 64",
+          "architecture": "x86_64",
+          "cpuSubtype": 3,
+          "fileType": "MH_EXECUTE",
+          "libraries": [
+            "/usr/lib/libSystem.B.dylib"
+          ],
+          "dynamicLinker": "/usr/lib/dyld",
+          "buildVersion": {
+            "command": "LC_BUILD_VERSION",
+            "minimumOs": 983040,
+            "sdk": 984320
+          },
+          "entryFileOffset": 1456,
+          "executableEntryValidated": true
+        },
+        "generatedCSha256": "bcefc279d349a5fcefb5fd9e5ac26c3d5edfffe13e9b4ec3a0eefb2ab905dfc0",
+        "referenceSha256": "dc2b644999ce78b24ad26400adeb3dbacfe6cb1fb658698a402943850fe0bf6e",
+        "stdoutSha256": "dc2b644999ce78b24ad26400adeb3dbacfe6cb1fb658698a402943850fe0bf6e"
+      },
+      {
+        "name": "addsub-8bit",
+        "image": {
+          "bytes": 18392,
+          "sha256": "407db6b57c3b285b927d70e8a5e2f81f57a5449ef1b31acc59172cd54d020b3b",
+          "format": "Mach-O 64",
+          "architecture": "x86_64",
+          "cpuSubtype": 3,
+          "fileType": "MH_EXECUTE",
+          "libraries": [
+            "/usr/lib/libSystem.B.dylib"
+          ],
+          "dynamicLinker": "/usr/lib/dyld",
+          "buildVersion": {
+            "command": "LC_BUILD_VERSION",
+            "minimumOs": 983040,
+            "sdk": 984320
+          },
+          "entryFileOffset": 1456,
+          "executableEntryValidated": true
+        },
+        "generatedCSha256": "a586be7a84e8c8fea26146fa7e4b9f3fc3ce2f256a19b76716eb2fa7121c4808",
+        "referenceSha256": "87c2a0cdd01e27c3644bf666891508a990df7ce826b7601d671e253309f75217",
+        "stdoutSha256": "87c2a0cdd01e27c3644bf666891508a990df7ce826b7601d671e253309f75217"
+      },
+      {
+        "name": "atoi",
+        "image": {
+          "bytes": 14160,
+          "sha256": "a767de5c9dd0ba4b3a2b47ebcf885e16f872690f4d3f4857eb5de5588107727e",
+          "format": "Mach-O 64",
+          "architecture": "x86_64",
+          "cpuSubtype": 3,
+          "fileType": "MH_EXECUTE",
+          "libraries": [
+            "/usr/lib/libSystem.B.dylib"
+          ],
+          "dynamicLinker": "/usr/lib/dyld",
+          "buildVersion": {
+            "command": "LC_BUILD_VERSION",
+            "minimumOs": 983040,
+            "sdk": 984320
+          },
+          "entryFileOffset": 1456,
+          "executableEntryValidated": true
+        },
+        "generatedCSha256": "1e30c8fe5790fb6f3c2e52b4f821a03384f9d64860bef8ce61a2d8f6abf21d23",
+        "referenceSha256": "46f116ab9d80ae516e8b904c6cdd0517c4d02038eac32d279217c2d7b2c9d033",
+        "stdoutSha256": "46f116ab9d80ae516e8b904c6cdd0517c4d02038eac32d279217c2d7b2c9d033"
+      },
+      {
+        "name": "arrayinitialisers",
+        "image": {
+          "bytes": 18000,
+          "sha256": "be0c94313d1dc267acb89f3d779d5cc28ffca92d3191fe771c8f7038fa7d7ca7",
+          "format": "Mach-O 64",
+          "architecture": "x86_64",
+          "cpuSubtype": 3,
+          "fileType": "MH_EXECUTE",
+          "libraries": [
+            "/usr/lib/libSystem.B.dylib"
+          ],
+          "dynamicLinker": "/usr/lib/dyld",
+          "buildVersion": {
+            "command": "LC_BUILD_VERSION",
+            "minimumOs": 983040,
+            "sdk": 984320
+          },
+          "entryFileOffset": 1456,
+          "executableEntryValidated": true
+        },
+        "generatedCSha256": "a9bc62d66d09f8f5e8a3d332e66f2e6fd88d21a48d326ebc8fb687af39b86d34",
+        "referenceSha256": "69f654e75b1b0c18a91a958a97b74ef5bb6c109d0213f8551113e911f6c508ea",
+        "stdoutSha256": "69f654e75b1b0c18a91a958a97b74ef5bb6c109d0213f8551113e911f6c508ea"
+      },
+      {
+        "name": "case",
+        "image": {
+          "bytes": 23712,
+          "sha256": "e166a646ff8515fd68572fa218c6fd225cd75a0ac8156150ff814362f8313613",
+          "format": "Mach-O 64",
+          "architecture": "x86_64",
+          "cpuSubtype": 3,
+          "fileType": "MH_EXECUTE",
+          "libraries": [
+            "/usr/lib/libSystem.B.dylib"
+          ],
+          "dynamicLinker": "/usr/lib/dyld",
+          "buildVersion": {
+            "command": "LC_BUILD_VERSION",
+            "minimumOs": 983040,
+            "sdk": 984320
+          },
+          "entryFileOffset": 1456,
+          "executableEntryValidated": true
+        },
+        "generatedCSha256": "99058e2dfb0381fa11d78271d1f0793564d06894086849fefb8d5e8da1a3fa75",
+        "referenceSha256": "d6675c7edcbb2a786f45b6d9989b385ddbd28c8baaedf78c32f7613c57e71583",
+        "stdoutSha256": "d6675c7edcbb2a786f45b6d9989b385ddbd28c8baaedf78c32f7613c57e71583"
+      },
+      {
+        "name": "case-boundaries",
+        "image": {
+          "bytes": 13480,
+          "sha256": "3c0ed876ecdc4a73da85330d64252d3a199e644f5b40556c06c9f521e70b84f3",
+          "format": "Mach-O 64",
+          "architecture": "x86_64",
+          "cpuSubtype": 3,
+          "fileType": "MH_EXECUTE",
+          "libraries": [
+            "/usr/lib/libSystem.B.dylib"
+          ],
+          "dynamicLinker": "/usr/lib/dyld",
+          "buildVersion": {
+            "command": "LC_BUILD_VERSION",
+            "minimumOs": 983040,
+            "sdk": 984320
+          },
+          "entryFileOffset": 1456,
+          "executableEntryValidated": true
+        },
+        "generatedCSha256": "09232dfeb28890b6aeea4f933ed931d8f07cd2fbe78e4caff7bfcb12ae2e0226",
+        "referenceSha256": "368f3f31fd1953216bce793eeb19c0520fef83e05639bcbc9a02cc5d81cfd49e",
+        "stdoutSha256": "368f3f31fd1953216bce793eeb19c0520fef83e05639bcbc9a02cc5d81cfd49e"
+      },
+      {
+        "name": "casts",
+        "image": {
+          "bytes": 32128,
+          "sha256": "ba503889318956221063124ee3babb332a4fa3e3f51404b1245200aef34148c6",
+          "format": "Mach-O 64",
+          "architecture": "x86_64",
+          "cpuSubtype": 3,
+          "fileType": "MH_EXECUTE",
+          "libraries": [
+            "/usr/lib/libSystem.B.dylib"
+          ],
+          "dynamicLinker": "/usr/lib/dyld",
+          "buildVersion": {
+            "command": "LC_BUILD_VERSION",
+            "minimumOs": 983040,
+            "sdk": 984320
+          },
+          "entryFileOffset": 1456,
+          "executableEntryValidated": true
+        },
+        "generatedCSha256": "0dd96ff94c8b25ee4bc89b1941e1fe9851ee111d84105467ac19434699a68848",
+        "referenceSha256": "af1c778fdd0f618f11740439e3887d40eeae78c299fb9ad83bc4e55ef1bb1bcc",
+        "stdoutSha256": "af1c778fdd0f618f11740439e3887d40eeae78c299fb9ad83bc4e55ef1bb1bcc"
+      },
+      {
+        "name": "conditionals",
+        "image": {
+          "bytes": 32680,
+          "sha256": "ca31d0cc88ffb59fbd41f25ff578860140e89f33b0e464b381807ec271a0f011",
+          "format": "Mach-O 64",
+          "architecture": "x86_64",
+          "cpuSubtype": 3,
+          "fileType": "MH_EXECUTE",
+          "libraries": [
+            "/usr/lib/libSystem.B.dylib"
+          ],
+          "dynamicLinker": "/usr/lib/dyld",
+          "buildVersion": {
+            "command": "LC_BUILD_VERSION",
+            "minimumOs": 983040,
+            "sdk": 984320
+          },
+          "entryFileOffset": 1456,
+          "executableEntryValidated": true
+        },
+        "generatedCSha256": "2e8dac150c784685ef5dda7830c49f7c4856d54ad399625ed413174782d4e2bb",
+        "referenceSha256": "21e4986eb5145b1298c216a468f85bb8ef6ef5b53997d045db6292495b0768a2",
+        "stdoutSha256": "21e4986eb5145b1298c216a468f85bb8ef6ef5b53997d045db6292495b0768a2"
+      },
+      {
+        "name": "divrem-16bit-s",
+        "image": {
+          "bytes": 18432,
+          "sha256": "7db2bebbac72701731d5c63a190594f6de12c521595dedb25e5ca116af90e89c",
+          "format": "Mach-O 64",
+          "architecture": "x86_64",
+          "cpuSubtype": 3,
+          "fileType": "MH_EXECUTE",
+          "libraries": [
+            "/usr/lib/libSystem.B.dylib"
+          ],
+          "dynamicLinker": "/usr/lib/dyld",
+          "buildVersion": {
+            "command": "LC_BUILD_VERSION",
+            "minimumOs": 983040,
+            "sdk": 984320
+          },
+          "entryFileOffset": 1456,
+          "executableEntryValidated": true
+        },
+        "generatedCSha256": "22ee2d1b99031db80cfe0670d8e918fe24f41e3c7855cdefa38547fd056145f0",
+        "referenceSha256": "a89dc34178f0594a9275d67a4d0cb09a0724264f77b209ad5cd594e3e6581a3f",
+        "stdoutSha256": "a89dc34178f0594a9275d67a4d0cb09a0724264f77b209ad5cd594e3e6581a3f"
+      },
+      {
+        "name": "divrem-16bit-u",
+        "image": {
+          "bytes": 18472,
+          "sha256": "a485556b88207cf03b8ad0e9b0029bfe4de3068ca4ccaa9445324542b87749a9",
+          "format": "Mach-O 64",
+          "architecture": "x86_64",
+          "cpuSubtype": 3,
+          "fileType": "MH_EXECUTE",
+          "libraries": [
+            "/usr/lib/libSystem.B.dylib"
+          ],
+          "dynamicLinker": "/usr/lib/dyld",
+          "buildVersion": {
+            "command": "LC_BUILD_VERSION",
+            "minimumOs": 983040,
+            "sdk": 984320
+          },
+          "entryFileOffset": 1456,
+          "executableEntryValidated": true
+        },
+        "generatedCSha256": "dcc3da0a15533a6838e0aed4487d375cff4cc2caa9cbcfc57c79d77094dd3400",
+        "referenceSha256": "bba23de95d89e352add750b94ac77dca03a282e352e4a5f5d938699ba37b653e",
+        "stdoutSha256": "bba23de95d89e352add750b94ac77dca03a282e352e4a5f5d938699ba37b653e"
+      },
+      {
+        "name": "divrem-32bit-s",
+        "image": {
+          "bytes": 18248,
+          "sha256": "76f4ea8c3730c2abe7c3e0309385f1e41a0c175306230f3fae790e04b1f2082c",
+          "format": "Mach-O 64",
+          "architecture": "x86_64",
+          "cpuSubtype": 3,
+          "fileType": "MH_EXECUTE",
+          "libraries": [
+            "/usr/lib/libSystem.B.dylib"
+          ],
+          "dynamicLinker": "/usr/lib/dyld",
+          "buildVersion": {
+            "command": "LC_BUILD_VERSION",
+            "minimumOs": 983040,
+            "sdk": 984320
+          },
+          "entryFileOffset": 1456,
+          "executableEntryValidated": true
+        },
+        "generatedCSha256": "9f3afe9a56c7dc8f8a6c7eab0d3b3b2a1ef936c16e4630bef8751c4f980345c8",
+        "referenceSha256": "2840e388d43c591a802d1bdd2b2befca9623baa1f7f63a73d8f9de5d6cbbeb1b",
+        "stdoutSha256": "2840e388d43c591a802d1bdd2b2befca9623baa1f7f63a73d8f9de5d6cbbeb1b"
+      },
+      {
+        "name": "divrem-32bit-u",
+        "image": {
+          "bytes": 17888,
+          "sha256": "3e9305c12a1223968d7e588f43d086e56566c7f355eff1bcd06e4ea495df302b",
+          "format": "Mach-O 64",
+          "architecture": "x86_64",
+          "cpuSubtype": 3,
+          "fileType": "MH_EXECUTE",
+          "libraries": [
+            "/usr/lib/libSystem.B.dylib"
+          ],
+          "dynamicLinker": "/usr/lib/dyld",
+          "buildVersion": {
+            "command": "LC_BUILD_VERSION",
+            "minimumOs": 983040,
+            "sdk": 984320
+          },
+          "entryFileOffset": 1456,
+          "executableEntryValidated": true
+        },
+        "generatedCSha256": "a8e82a73bafc7b3a8b4de994b74e14904aa95f0bf94befd98d4b48f9b2c0344d",
+        "referenceSha256": "f7ad572775182af4b1d609a1656b3e86716f4e711ebc674a537291baf19f4637",
+        "stdoutSha256": "f7ad572775182af4b1d609a1656b3e86716f4e711ebc674a537291baf19f4637"
+      },
+      {
+        "name": "divrem-8bit-s",
+        "image": {
+          "bytes": 18280,
+          "sha256": "c2fa9acb620d08d53a4c93cef06e802f531c1b889dd6adadddd86e5fe559d473",
+          "format": "Mach-O 64",
+          "architecture": "x86_64",
+          "cpuSubtype": 3,
+          "fileType": "MH_EXECUTE",
+          "libraries": [
+            "/usr/lib/libSystem.B.dylib"
+          ],
+          "dynamicLinker": "/usr/lib/dyld",
+          "buildVersion": {
+            "command": "LC_BUILD_VERSION",
+            "minimumOs": 983040,
+            "sdk": 984320
+          },
+          "entryFileOffset": 1456,
+          "executableEntryValidated": true
+        },
+        "generatedCSha256": "47c123993912ad64791dcd52dcb1a384335450454f2989830bc94a3a0bfc0e4e",
+        "referenceSha256": "935f7c1e40c764788ccfaa713ca276b5ee72e1330e315a8cbcbcbf7fae9d500f",
+        "stdoutSha256": "935f7c1e40c764788ccfaa713ca276b5ee72e1330e315a8cbcbcbf7fae9d500f"
+      },
+      {
+        "name": "divrem-8bit-u",
+        "image": {
+          "bytes": 18392,
+          "sha256": "41c29623a9f7b52fbc91cba4c965d28b29a2ae91ba3bf4fe316e6f7fd809c467",
+          "format": "Mach-O 64",
+          "architecture": "x86_64",
+          "cpuSubtype": 3,
+          "fileType": "MH_EXECUTE",
+          "libraries": [
+            "/usr/lib/libSystem.B.dylib"
+          ],
+          "dynamicLinker": "/usr/lib/dyld",
+          "buildVersion": {
+            "command": "LC_BUILD_VERSION",
+            "minimumOs": 983040,
+            "sdk": 984320
+          },
+          "entryFileOffset": 1456,
+          "executableEntryValidated": true
+        },
+        "generatedCSha256": "b95106e3f1e381ad401b58a9d58e13908a9419f3d6108901aef9a3110116ad38",
+        "referenceSha256": "ab412970c6fcda74276fb6898f3a392285271cca5677d93744a347c2798f639b",
+        "stdoutSha256": "ab412970c6fcda74276fb6898f3a392285271cca5677d93744a347c2798f639b"
+      },
+      {
+        "name": "fileio",
+        "image": {
+          "bytes": 28176,
+          "sha256": "83e281c57abfb5de7dd21bfbc653280c5263c4d3cc4dd689b3562308f5a768d6",
+          "format": "Mach-O 64",
+          "architecture": "x86_64",
+          "cpuSubtype": 3,
+          "fileType": "MH_EXECUTE",
+          "libraries": [
+            "/usr/lib/libSystem.B.dylib"
+          ],
+          "dynamicLinker": "/usr/lib/dyld",
+          "buildVersion": {
+            "command": "LC_BUILD_VERSION",
+            "minimumOs": 983040,
+            "sdk": 984320
+          },
+          "entryFileOffset": 1456,
+          "executableEntryValidated": true
+        },
+        "generatedCSha256": "be73c1bbca66ccfef834941afc21abadf46bc1e594704e494fc0ba931e4ac9f2",
+        "referenceSha256": "c1c58c707e8d6bf023830bc006d29f69b88fcc1e34f9b254bfe0ed567c77130c",
+        "stdoutSha256": "c1c58c707e8d6bf023830bc006d29f69b88fcc1e34f9b254bfe0ed567c77130c"
+      },
+      {
+        "name": "folding",
+        "image": {
+          "bytes": 18736,
+          "sha256": "ba370bbf4684d260bf64dcd91a085b89286ca1044c8cb7986348dfc1ee5255e8",
+          "format": "Mach-O 64",
+          "architecture": "x86_64",
+          "cpuSubtype": 3,
+          "fileType": "MH_EXECUTE",
+          "libraries": [
+            "/usr/lib/libSystem.B.dylib"
+          ],
+          "dynamicLinker": "/usr/lib/dyld",
+          "buildVersion": {
+            "command": "LC_BUILD_VERSION",
+            "minimumOs": 983040,
+            "sdk": 984320
+          },
+          "entryFileOffset": 1456,
+          "executableEntryValidated": true
+        },
+        "generatedCSha256": "e55706ea36fb91f52840b75db764288f8fd17d1f90680bd44d3e60ba300b3d61",
+        "referenceSha256": "27692607ea755a8dd2975c95a64e4d6412ad33f55728d8c7dfbe55f75a536e47",
+        "stdoutSha256": "27692607ea755a8dd2975c95a64e4d6412ad33f55728d8c7dfbe55f75a536e47"
+      },
+      {
+        "name": "forwards",
+        "image": {
+          "bytes": 13528,
+          "sha256": "5f1ed51b3f8d9ca90fb4c6f569a3e7c57326fd9fa9c348ff0b1f064e93f1f2e1",
+          "format": "Mach-O 64",
+          "architecture": "x86_64",
+          "cpuSubtype": 3,
+          "fileType": "MH_EXECUTE",
+          "libraries": [
+            "/usr/lib/libSystem.B.dylib"
+          ],
+          "dynamicLinker": "/usr/lib/dyld",
+          "buildVersion": {
+            "command": "LC_BUILD_VERSION",
+            "minimumOs": 983040,
+            "sdk": 984320
+          },
+          "entryFileOffset": 1456,
+          "executableEntryValidated": true
+        },
+        "generatedCSha256": "4dbc24eeacb4bcd40839684bb378c7003269a58094e304867dde25587c500750",
+        "referenceSha256": "3ad6c948f1f878658c131d3346f32e64f0adc2d43e65774cffa6bd50f2bdbe07",
+        "stdoutSha256": "3ad6c948f1f878658c131d3346f32e64f0adc2d43e65774cffa6bd50f2bdbe07"
+      },
+      {
+        "name": "inputparams",
+        "image": {
+          "bytes": 18176,
+          "sha256": "130df3cf49e95f47cc739bf40e4e5177d6fee96b3a665c2736094dcb15e2e806",
+          "format": "Mach-O 64",
+          "architecture": "x86_64",
+          "cpuSubtype": 3,
+          "fileType": "MH_EXECUTE",
+          "libraries": [
+            "/usr/lib/libSystem.B.dylib"
+          ],
+          "dynamicLinker": "/usr/lib/dyld",
+          "buildVersion": {
+            "command": "LC_BUILD_VERSION",
+            "minimumOs": 983040,
+            "sdk": 984320
+          },
+          "entryFileOffset": 1456,
+          "executableEntryValidated": true
+        },
+        "generatedCSha256": "fab249555fecc8c290615245ebf052a1fa76129887f52765c030d8c2ade5f302",
+        "referenceSha256": "0d72668f7be0c8c65d83c68a3057e2822ae02cd67ac6e062ccb98e3e93b3c2da",
+        "stdoutSha256": "0d72668f7be0c8c65d83c68a3057e2822ae02cd67ac6e062ccb98e3e93b3c2da"
+      },
+      {
+        "name": "interfaces",
+        "image": {
+          "bytes": 13648,
+          "sha256": "52697bb05586fdcd57e2709f9ea0f1350311ae86d35593e71df80bd9de89fb9f",
+          "format": "Mach-O 64",
+          "architecture": "x86_64",
+          "cpuSubtype": 3,
+          "fileType": "MH_EXECUTE",
+          "libraries": [
+            "/usr/lib/libSystem.B.dylib"
+          ],
+          "dynamicLinker": "/usr/lib/dyld",
+          "buildVersion": {
+            "command": "LC_BUILD_VERSION",
+            "minimumOs": 983040,
+            "sdk": 984320
+          },
+          "entryFileOffset": 1456,
+          "executableEntryValidated": true
+        },
+        "generatedCSha256": "579b75f498b87597cbf1cdcb3943bc9bc484dfb8869dfb26093cf67f89bbeea9",
+        "referenceSha256": "c1444bfa63160b3feb5a118b3d67ce60444e9e4fb4a19714039ebfa0895e0ce0",
+        "stdoutSha256": "c1444bfa63160b3feb5a118b3d67ce60444e9e4fb4a19714039ebfa0895e0ce0"
+      },
+      {
+        "name": "itoa",
+        "image": {
+          "bytes": 18824,
+          "sha256": "3eed5186bb76f3b2e638c3bc842e4c6fb7ea822153c37607bf384de44b3d656e",
+          "format": "Mach-O 64",
+          "architecture": "x86_64",
+          "cpuSubtype": 3,
+          "fileType": "MH_EXECUTE",
+          "libraries": [
+            "/usr/lib/libSystem.B.dylib"
+          ],
+          "dynamicLinker": "/usr/lib/dyld",
+          "buildVersion": {
+            "command": "LC_BUILD_VERSION",
+            "minimumOs": 983040,
+            "sdk": 984320
+          },
+          "entryFileOffset": 1456,
+          "executableEntryValidated": true
+        },
+        "generatedCSha256": "9af1f4e7e4da26b8cdb2c82b9bee1cf56125269c2e799d13cd569fa2de089c24",
+        "referenceSha256": "ff61b8ef35f6550675097c5713f4c97cd513ab186f6fe622f694662463d3db76",
+        "stdoutSha256": "ff61b8ef35f6550675097c5713f4c97cd513ab186f6fe622f694662463d3db76"
+      },
+      {
+        "name": "logic-16bit",
+        "image": {
+          "bytes": 13528,
+          "sha256": "b695efa5d8532d357fa7c78435fa5e8ecfe4a0e15da8261c2410c47a8e6c3d2a",
+          "format": "Mach-O 64",
+          "architecture": "x86_64",
+          "cpuSubtype": 3,
+          "fileType": "MH_EXECUTE",
+          "libraries": [
+            "/usr/lib/libSystem.B.dylib"
+          ],
+          "dynamicLinker": "/usr/lib/dyld",
+          "buildVersion": {
+            "command": "LC_BUILD_VERSION",
+            "minimumOs": 983040,
+            "sdk": 984320
+          },
+          "entryFileOffset": 1456,
+          "executableEntryValidated": true
+        },
+        "generatedCSha256": "2febbf0addb44a501def631e3c7b3fb86fba9eeb6192313a75ff604e24b9964e",
+        "referenceSha256": "00f139532266bff90b62472c1d55ef499a64cae0f53cb4ddfa867c770f3f3149",
+        "stdoutSha256": "00f139532266bff90b62472c1d55ef499a64cae0f53cb4ddfa867c770f3f3149"
+      },
+      {
+        "name": "logic-32bit",
+        "image": {
+          "bytes": 13424,
+          "sha256": "8fdc36679231b0f873c574b36c9b8000ef9f6ccbcb8eea1844ad8ec6e751e37b",
+          "format": "Mach-O 64",
+          "architecture": "x86_64",
+          "cpuSubtype": 3,
+          "fileType": "MH_EXECUTE",
+          "libraries": [
+            "/usr/lib/libSystem.B.dylib"
+          ],
+          "dynamicLinker": "/usr/lib/dyld",
+          "buildVersion": {
+            "command": "LC_BUILD_VERSION",
+            "minimumOs": 983040,
+            "sdk": 984320
+          },
+          "entryFileOffset": 1456,
+          "executableEntryValidated": true
+        },
+        "generatedCSha256": "57d731985dda63a4d785e4418bfc0a0d94338b142102c084ae7b572911145e07",
+        "referenceSha256": "efa21a93695cee98e1a450d4cd9b6f159a6f639dead373db1eef872b6b22a407",
+        "stdoutSha256": "efa21a93695cee98e1a450d4cd9b6f159a6f639dead373db1eef872b6b22a407"
+      },
+      {
+        "name": "logic-8bit",
+        "image": {
+          "bytes": 13496,
+          "sha256": "5fb93fc8efa65640097053199367fa2b51aaa83ac1931cf5809288620f30a62e",
+          "format": "Mach-O 64",
+          "architecture": "x86_64",
+          "cpuSubtype": 3,
+          "fileType": "MH_EXECUTE",
+          "libraries": [
+            "/usr/lib/libSystem.B.dylib"
+          ],
+          "dynamicLinker": "/usr/lib/dyld",
+          "buildVersion": {
+            "command": "LC_BUILD_VERSION",
+            "minimumOs": 983040,
+            "sdk": 984320
+          },
+          "entryFileOffset": 1456,
+          "executableEntryValidated": true
+        },
+        "generatedCSha256": "9b613e66fd33708139f769dc5f84cf9a63866b74b59a3c646a17846ca6cb7545",
+        "referenceSha256": "67435e7f1f8eca3295b836393ecc0841022eac80c9248affe8154dad569b60dc",
+        "stdoutSha256": "67435e7f1f8eca3295b836393ecc0841022eac80c9248affe8154dad569b60dc"
+      },
+      {
+        "name": "loops",
+        "image": {
+          "bytes": 13616,
+          "sha256": "7ad3a6255e49ae09cde45c14378e9f477644e79e83f70453f037878098899092",
+          "format": "Mach-O 64",
+          "architecture": "x86_64",
+          "cpuSubtype": 3,
+          "fileType": "MH_EXECUTE",
+          "libraries": [
+            "/usr/lib/libSystem.B.dylib"
+          ],
+          "dynamicLinker": "/usr/lib/dyld",
+          "buildVersion": {
+            "command": "LC_BUILD_VERSION",
+            "minimumOs": 983040,
+            "sdk": 984320
+          },
+          "entryFileOffset": 1456,
+          "executableEntryValidated": true
+        },
+        "generatedCSha256": "1a45d8897a86540e9a87589518575251c8924f075e48faac06c64abe4db4134f",
+        "referenceSha256": "2f4ea0b64108e64f06c0316a10fe14452c44fde89695d64a92aa5e3fabc72b89",
+        "stdoutSha256": "2f4ea0b64108e64f06c0316a10fe14452c44fde89695d64a92aa5e3fabc72b89"
+      },
+      {
+        "name": "lvalues",
+        "image": {
+          "bytes": 13752,
+          "sha256": "d634e40124969e2b43d89acad9a41791731b777f4bcebea4b21d3127eff03251",
+          "format": "Mach-O 64",
+          "architecture": "x86_64",
+          "cpuSubtype": 3,
+          "fileType": "MH_EXECUTE",
+          "libraries": [
+            "/usr/lib/libSystem.B.dylib"
+          ],
+          "dynamicLinker": "/usr/lib/dyld",
+          "buildVersion": {
+            "command": "LC_BUILD_VERSION",
+            "minimumOs": 983040,
+            "sdk": 984320
+          },
+          "entryFileOffset": 1456,
+          "executableEntryValidated": true
+        },
+        "generatedCSha256": "d99f3b0be23df29748a98b82ec9dcc2ce6886adbfc56a01e0f76e5543e31dcab",
+        "referenceSha256": "e4f3f31cacf467000d9351b35be585d874660f2cd5aac8eef8c502054da92927",
+        "stdoutSha256": "e4f3f31cacf467000d9351b35be585d874660f2cd5aac8eef8c502054da92927"
+      },
+      {
+        "name": "malloc",
+        "image": {
+          "bytes": 13592,
+          "sha256": "2c70b36db5ab72bb536c9eb77be08ca52dcdf17486763a12bbed81a68714d0fb",
+          "format": "Mach-O 64",
+          "architecture": "x86_64",
+          "cpuSubtype": 3,
+          "fileType": "MH_EXECUTE",
+          "libraries": [
+            "/usr/lib/libSystem.B.dylib"
+          ],
+          "dynamicLinker": "/usr/lib/dyld",
+          "buildVersion": {
+            "command": "LC_BUILD_VERSION",
+            "minimumOs": 983040,
+            "sdk": 984320
+          },
+          "entryFileOffset": 1456,
+          "executableEntryValidated": true
+        },
+        "generatedCSha256": "2b7b062637ff9b5b1fc32dc3927f23f5709115e4fd67379c6da7174c517465ce",
+        "referenceSha256": "2506a4ecbb4e57110f561c133183f7a7b27f1c9223b189b81a324d627e15bac8",
+        "stdoutSha256": "2506a4ecbb4e57110f561c133183f7a7b27f1c9223b189b81a324d627e15bac8"
+      },
+      {
+        "name": "mul-16bit-s",
+        "image": {
+          "bytes": 13424,
+          "sha256": "f4f4615b063c6b88886112468628c73fcc2e58107449978176b41a1f21662860",
+          "format": "Mach-O 64",
+          "architecture": "x86_64",
+          "cpuSubtype": 3,
+          "fileType": "MH_EXECUTE",
+          "libraries": [
+            "/usr/lib/libSystem.B.dylib"
+          ],
+          "dynamicLinker": "/usr/lib/dyld",
+          "buildVersion": {
+            "command": "LC_BUILD_VERSION",
+            "minimumOs": 983040,
+            "sdk": 984320
+          },
+          "entryFileOffset": 1456,
+          "executableEntryValidated": true
+        },
+        "generatedCSha256": "1ec83f370599e24e46d8efdb64b33ab937b8052c8e51806bc2acc59a8f2e6521",
+        "referenceSha256": "6e1725e8e2ef4b4da9f6d115c60c28e56dce06629664cdd06389b355df7c7e72",
+        "stdoutSha256": "6e1725e8e2ef4b4da9f6d115c60c28e56dce06629664cdd06389b355df7c7e72"
+      },
+      {
+        "name": "mul-16bit-u",
+        "image": {
+          "bytes": 13424,
+          "sha256": "48a662d907464c79aad30e009588a7fa4a4c95f1ed4a4a9aebabf2d5d119b6ab",
+          "format": "Mach-O 64",
+          "architecture": "x86_64",
+          "cpuSubtype": 3,
+          "fileType": "MH_EXECUTE",
+          "libraries": [
+            "/usr/lib/libSystem.B.dylib"
+          ],
+          "dynamicLinker": "/usr/lib/dyld",
+          "buildVersion": {
+            "command": "LC_BUILD_VERSION",
+            "minimumOs": 983040,
+            "sdk": 984320
+          },
+          "entryFileOffset": 1456,
+          "executableEntryValidated": true
+        },
+        "generatedCSha256": "a2dc944cb9f45bfb466720b81076a28f3691cbdf31dffc2a88054cf91e391143",
+        "referenceSha256": "706be915417fe1da95f0da3b894a97dc24ffaa605795861f916dfbc373c6b301",
+        "stdoutSha256": "706be915417fe1da95f0da3b894a97dc24ffaa605795861f916dfbc373c6b301"
+      },
+      {
+        "name": "mul-32bit-s",
+        "image": {
+          "bytes": 13424,
+          "sha256": "f4f4615b063c6b88886112468628c73fcc2e58107449978176b41a1f21662860",
+          "format": "Mach-O 64",
+          "architecture": "x86_64",
+          "cpuSubtype": 3,
+          "fileType": "MH_EXECUTE",
+          "libraries": [
+            "/usr/lib/libSystem.B.dylib"
+          ],
+          "dynamicLinker": "/usr/lib/dyld",
+          "buildVersion": {
+            "command": "LC_BUILD_VERSION",
+            "minimumOs": 983040,
+            "sdk": 984320
+          },
+          "entryFileOffset": 1456,
+          "executableEntryValidated": true
+        },
+        "generatedCSha256": "4c1d569df04a04a7181f4ec70baca08ac9ee606c678de41f61764b34834c14b6",
+        "referenceSha256": "6e1725e8e2ef4b4da9f6d115c60c28e56dce06629664cdd06389b355df7c7e72",
+        "stdoutSha256": "6e1725e8e2ef4b4da9f6d115c60c28e56dce06629664cdd06389b355df7c7e72"
+      },
+      {
+        "name": "mul-32bit-u",
+        "image": {
+          "bytes": 13352,
+          "sha256": "be6319148318512a2624cc54cd8a3c903bd3caa570d0eca8288bcb1afd69ba1f",
+          "format": "Mach-O 64",
+          "architecture": "x86_64",
+          "cpuSubtype": 3,
+          "fileType": "MH_EXECUTE",
+          "libraries": [
+            "/usr/lib/libSystem.B.dylib"
+          ],
+          "dynamicLinker": "/usr/lib/dyld",
+          "buildVersion": {
+            "command": "LC_BUILD_VERSION",
+            "minimumOs": 983040,
+            "sdk": 984320
+          },
+          "entryFileOffset": 1456,
+          "executableEntryValidated": true
+        },
+        "generatedCSha256": "d7c1ea023ef206a1c141b6eeb2d35d26a2e735d14526912eb6b7f48aceab49d3",
+        "referenceSha256": "f31102e495b4366fe1cbc653e2a78ba901acc43ae4c4fb5514d26cb9be5ccefb",
+        "stdoutSha256": "f31102e495b4366fe1cbc653e2a78ba901acc43ae4c4fb5514d26cb9be5ccefb"
+      },
+      {
+        "name": "mul-8bit-s",
+        "image": {
+          "bytes": 13464,
+          "sha256": "ab54a0fffc9bf38924d67cf4988e22c629b11fb891b29cc7d9e7e5c790949083",
+          "format": "Mach-O 64",
+          "architecture": "x86_64",
+          "cpuSubtype": 3,
+          "fileType": "MH_EXECUTE",
+          "libraries": [
+            "/usr/lib/libSystem.B.dylib"
+          ],
+          "dynamicLinker": "/usr/lib/dyld",
+          "buildVersion": {
+            "command": "LC_BUILD_VERSION",
+            "minimumOs": 983040,
+            "sdk": 984320
+          },
+          "entryFileOffset": 1456,
+          "executableEntryValidated": true
+        },
+        "generatedCSha256": "8d1ef76242dafe71a69109a96d4f892c30f60935964de77233262e518ee88c2b",
+        "referenceSha256": "1bad88252de219dd6530818bae787b66c6ea26a5755fbcd449f99367c1316dd2",
+        "stdoutSha256": "1bad88252de219dd6530818bae787b66c6ea26a5755fbcd449f99367c1316dd2"
+      },
+      {
+        "name": "mul-8bit-u",
+        "image": {
+          "bytes": 13424,
+          "sha256": "60c2c0f6f820d729f704b007db4f8818ef50dfd3062152d1a48821f97a93f1ec",
+          "format": "Mach-O 64",
+          "architecture": "x86_64",
+          "cpuSubtype": 3,
+          "fileType": "MH_EXECUTE",
+          "libraries": [
+            "/usr/lib/libSystem.B.dylib"
+          ],
+          "dynamicLinker": "/usr/lib/dyld",
+          "buildVersion": {
+            "command": "LC_BUILD_VERSION",
+            "minimumOs": 983040,
+            "sdk": 984320
+          },
+          "entryFileOffset": 1456,
+          "executableEntryValidated": true
+        },
+        "generatedCSha256": "d6893b1b3f841e764834699fa79d38ee5103e277d5815b724a5f70d99f58cae9",
+        "referenceSha256": "b0ea0bb42d9d98ed9542ea4b8e584ff7e5aa012d4dd03116eaf414fdbc622670",
+        "stdoutSha256": "b0ea0bb42d9d98ed9542ea4b8e584ff7e5aa012d4dd03116eaf414fdbc622670"
+      },
+      {
+        "name": "nested-calls",
+        "image": {
+          "bytes": 13256,
+          "sha256": "c54f24ebe17f06b25cbf0e824283e6d3d4ac7e855d88d6eb02369e98436532f6",
+          "format": "Mach-O 64",
+          "architecture": "x86_64",
+          "cpuSubtype": 3,
+          "fileType": "MH_EXECUTE",
+          "libraries": [
+            "/usr/lib/libSystem.B.dylib"
+          ],
+          "dynamicLinker": "/usr/lib/dyld",
+          "buildVersion": {
+            "command": "LC_BUILD_VERSION",
+            "minimumOs": 983040,
+            "sdk": 984320
+          },
+          "entryFileOffset": 1456,
+          "executableEntryValidated": true
+        },
+        "generatedCSha256": "f5f9293a94e5cc1a79db36b9fe1ce9b4bda133ba62a094f4bcfe876356eefc48",
+        "referenceSha256": "6155769d765533b5f224b960da235f8537f4b13ef4c78ceca0f83fc896c38c57",
+        "stdoutSha256": "4eb4eaa532c2e5c4db4d14f1ecce122fd2aa263f4d5989b411c05abe786123bb"
+      },
+      {
+        "name": "null",
+        "image": {
+          "bytes": 13280,
+          "sha256": "c241b4b28a2c6cfdd3136d77a413a1e908fb0809fc784259aef390fb7459534a",
+          "format": "Mach-O 64",
+          "architecture": "x86_64",
+          "cpuSubtype": 3,
+          "fileType": "MH_EXECUTE",
+          "libraries": [
+            "/usr/lib/libSystem.B.dylib"
+          ],
+          "dynamicLinker": "/usr/lib/dyld",
+          "buildVersion": {
+            "command": "LC_BUILD_VERSION",
+            "minimumOs": 983040,
+            "sdk": 984320
+          },
+          "entryFileOffset": 1456,
+          "executableEntryValidated": true
+        },
+        "generatedCSha256": "fbd16676d277285c7233dbf054db2a1571d41b95a8a26a3b35784d4d0f9773ea",
+        "referenceSha256": "d0a2d91f98b1b1e43bbb2b55af7a2e3e5db30f9a7e3abc92b2ed6a9afce2be77",
+        "stdoutSha256": "d0a2d91f98b1b1e43bbb2b55af7a2e3e5db30f9a7e3abc92b2ed6a9afce2be77"
+      },
+      {
+        "name": "outputparams",
+        "image": {
+          "bytes": 18136,
+          "sha256": "29a3f33fe62c97646f2e4e8bfea379bea2458e044ffa4091f57bba74ba39c21a",
+          "format": "Mach-O 64",
+          "architecture": "x86_64",
+          "cpuSubtype": 3,
+          "fileType": "MH_EXECUTE",
+          "libraries": [
+            "/usr/lib/libSystem.B.dylib"
+          ],
+          "dynamicLinker": "/usr/lib/dyld",
+          "buildVersion": {
+            "command": "LC_BUILD_VERSION",
+            "minimumOs": 983040,
+            "sdk": 984320
+          },
+          "entryFileOffset": 1456,
+          "executableEntryValidated": true
+        },
+        "generatedCSha256": "953257231ec2f77913595d7c7c3b0fa4599ea8442233c5eb75e633c5f5f898d2",
+        "referenceSha256": "261803fad85d42105769778e44cd8c04f5532b115411abd4a5a847ddffb5216a",
+        "stdoutSha256": "261803fad85d42105769778e44cd8c04f5532b115411abd4a5a847ddffb5216a"
+      },
+      {
+        "name": "pointers",
+        "image": {
+          "bytes": 17888,
+          "sha256": "662bd3184205d9327920fef3dcec6812bf29a084416d411722bc4050ddcf2dda",
+          "format": "Mach-O 64",
+          "architecture": "x86_64",
+          "cpuSubtype": 3,
+          "fileType": "MH_EXECUTE",
+          "libraries": [
+            "/usr/lib/libSystem.B.dylib"
+          ],
+          "dynamicLinker": "/usr/lib/dyld",
+          "buildVersion": {
+            "command": "LC_BUILD_VERSION",
+            "minimumOs": 983040,
+            "sdk": 984320
+          },
+          "entryFileOffset": 1456,
+          "executableEntryValidated": true
+        },
+        "generatedCSha256": "1b58a3ed287990a8ecd200659e82745a0082395e6fae6f884eb5bd958e38032a",
+        "referenceSha256": "62d540beadfb30f29f3a88ebfb809f87ef5d6cf9ae36b33b055e34dd342f381c",
+        "stdoutSha256": "62d540beadfb30f29f3a88ebfb809f87ef5d6cf9ae36b33b055e34dd342f381c"
+      },
+      {
+        "name": "rangetypes",
+        "image": {
+          "bytes": 13280,
+          "sha256": "518f33b26e4518451f1acacfe2d2996e74cd6b36d0a5e769887a57085bc7d387",
+          "format": "Mach-O 64",
+          "architecture": "x86_64",
+          "cpuSubtype": 3,
+          "fileType": "MH_EXECUTE",
+          "libraries": [
+            "/usr/lib/libSystem.B.dylib"
+          ],
+          "dynamicLinker": "/usr/lib/dyld",
+          "buildVersion": {
+            "command": "LC_BUILD_VERSION",
+            "minimumOs": 983040,
+            "sdk": 984320
+          },
+          "entryFileOffset": 1456,
+          "executableEntryValidated": true
+        },
+        "generatedCSha256": "afe9347413d795f9d9ddeaaf103d87e85a089744d36b8482799f51bdae282221",
+        "referenceSha256": "e9e0033659bc275894b77b32adf6801f6a6579744247b68de3f0ddd2b68bafa4",
+        "stdoutSha256": "e9e0033659bc275894b77b32adf6801f6a6579744247b68de3f0ddd2b68bafa4"
+      },
+      {
+        "name": "recordinitialisers",
+        "image": {
+          "bytes": 18392,
+          "sha256": "dfebe7bed97027f26607283f80f8d7b8048e42fc793e7a58fa2d25f375d31d38",
+          "format": "Mach-O 64",
+          "architecture": "x86_64",
+          "cpuSubtype": 3,
+          "fileType": "MH_EXECUTE",
+          "libraries": [
+            "/usr/lib/libSystem.B.dylib"
+          ],
+          "dynamicLinker": "/usr/lib/dyld",
+          "buildVersion": {
+            "command": "LC_BUILD_VERSION",
+            "minimumOs": 983040,
+            "sdk": 984320
+          },
+          "entryFileOffset": 1456,
+          "executableEntryValidated": true
+        },
+        "generatedCSha256": "1d5440dbc5cfa55c4df3268da767f4f516c1be42bfb6a8420b77334d9e25f23e",
+        "referenceSha256": "e61d567afc4d9f3ca1aedd4e6364c0385503f72ec89634557e06cc83a922ea70",
+        "stdoutSha256": "e61d567afc4d9f3ca1aedd4e6364c0385503f72ec89634557e06cc83a922ea70"
+      },
+      {
+        "name": "records",
+        "image": {
+          "bytes": 22864,
+          "sha256": "807b7acaa53867bc4f5ba08657a68c1ab5f8bd8abf4775b76de1aace000c7e88",
+          "format": "Mach-O 64",
+          "architecture": "x86_64",
+          "cpuSubtype": 3,
+          "fileType": "MH_EXECUTE",
+          "libraries": [
+            "/usr/lib/libSystem.B.dylib"
+          ],
+          "dynamicLinker": "/usr/lib/dyld",
+          "buildVersion": {
+            "command": "LC_BUILD_VERSION",
+            "minimumOs": 983040,
+            "sdk": 984320
+          },
+          "entryFileOffset": 1456,
+          "executableEntryValidated": true
+        },
+        "generatedCSha256": "a7381eda045ad7c36ff32059523ab699cc35cffd9d72553e2c815fb65525e28f",
+        "referenceSha256": "fae89286f443a7c7aa126e495500be78b0c437d19080b827c066640edc2cd374",
+        "stdoutSha256": "fae89286f443a7c7aa126e495500be78b0c437d19080b827c066640edc2cd374"
+      },
+      {
+        "name": "regalloc",
+        "image": {
+          "bytes": 13208,
+          "sha256": "745a64dbf44a689712de22512aca8014046da56319ba5134dd10baa097df9387",
+          "format": "Mach-O 64",
+          "architecture": "x86_64",
+          "cpuSubtype": 3,
+          "fileType": "MH_EXECUTE",
+          "libraries": [
+            "/usr/lib/libSystem.B.dylib"
+          ],
+          "dynamicLinker": "/usr/lib/dyld",
+          "buildVersion": {
+            "command": "LC_BUILD_VERSION",
+            "minimumOs": 983040,
+            "sdk": 984320
+          },
+          "entryFileOffset": 1456,
+          "executableEntryValidated": true
+        },
+        "generatedCSha256": "8107e356ad02a23d73b30745a9a97ef27df14e614c410833728c0f66ccf592d9",
+        "referenceSha256": "fd350415c268d09970d47bac200271e53cb614ce824fc5780838850fbfe959f4",
+        "stdoutSha256": "fd350415c268d09970d47bac200271e53cb614ce824fc5780838850fbfe959f4"
+      },
+      {
+        "name": "regcache",
+        "image": {
+          "bytes": 29184,
+          "sha256": "ea2359a51b4ee24e65fe9a36d7a842bbdc12acfb5ba9b87d45ed1cbf6788cd91",
+          "format": "Mach-O 64",
+          "architecture": "x86_64",
+          "cpuSubtype": 3,
+          "fileType": "MH_EXECUTE",
+          "libraries": [
+            "/usr/lib/libSystem.B.dylib"
+          ],
+          "dynamicLinker": "/usr/lib/dyld",
+          "buildVersion": {
+            "command": "LC_BUILD_VERSION",
+            "minimumOs": 983040,
+            "sdk": 984320
+          },
+          "entryFileOffset": 1456,
+          "executableEntryValidated": true
+        },
+        "generatedCSha256": "eed5e8dea31206150ee177b4f677b9e3ede23059fd917bb2982b367f9bd96168",
+        "referenceSha256": "2097922da1c610880e1cea2efe24a599aa1ffef00ef35e42f97cea3b17c00139",
+        "stdoutSha256": "2097922da1c610880e1cea2efe24a599aa1ffef00ef35e42f97cea3b17c00139"
+      },
+      {
+        "name": "shifts-16bit",
+        "image": {
+          "bytes": 18080,
+          "sha256": "f40df5e045ef2171f4c3a45b6fed72661a1969322ddbfc5b966bbb18e6f56d9e",
+          "format": "Mach-O 64",
+          "architecture": "x86_64",
+          "cpuSubtype": 3,
+          "fileType": "MH_EXECUTE",
+          "libraries": [
+            "/usr/lib/libSystem.B.dylib"
+          ],
+          "dynamicLinker": "/usr/lib/dyld",
+          "buildVersion": {
+            "command": "LC_BUILD_VERSION",
+            "minimumOs": 983040,
+            "sdk": 984320
+          },
+          "entryFileOffset": 1456,
+          "executableEntryValidated": true
+        },
+        "generatedCSha256": "c76d0eaa48a0ae6bb355903f3fea794bd3b655953480d56e1fc2832c90f05e4f",
+        "referenceSha256": "90a41f8dd69b8f75f72160c2e9654e25a82ba5bfb71bcfae1a3a8afb86d71a05",
+        "stdoutSha256": "90a41f8dd69b8f75f72160c2e9654e25a82ba5bfb71bcfae1a3a8afb86d71a05"
+      },
+      {
+        "name": "shifts-32bit",
+        "image": {
+          "bytes": 22808,
+          "sha256": "2d19c48525260c2bdb56bc741d4be68801e88fecf28bb361f0e99e0b3c3bb4fa",
+          "format": "Mach-O 64",
+          "architecture": "x86_64",
+          "cpuSubtype": 3,
+          "fileType": "MH_EXECUTE",
+          "libraries": [
+            "/usr/lib/libSystem.B.dylib"
+          ],
+          "dynamicLinker": "/usr/lib/dyld",
+          "buildVersion": {
+            "command": "LC_BUILD_VERSION",
+            "minimumOs": 983040,
+            "sdk": 984320
+          },
+          "entryFileOffset": 1456,
+          "executableEntryValidated": true
+        },
+        "generatedCSha256": "52aebd566315b8604e4224453cddae2480cc6d90d74a99a4a60a19a57ae2ad7a",
+        "referenceSha256": "83f60955a6b2fa029b7845477296b4a81c5b5c0f7051dae59b5e187633b49358",
+        "stdoutSha256": "83f60955a6b2fa029b7845477296b4a81c5b5c0f7051dae59b5e187633b49358"
+      },
+      {
+        "name": "shifts-8bit",
+        "image": {
+          "bytes": 18208,
+          "sha256": "8ab3dda3f4dae0bcd5e4978c09c814715d48c85e0a719ac3bd9b855da23eea96",
+          "format": "Mach-O 64",
+          "architecture": "x86_64",
+          "cpuSubtype": 3,
+          "fileType": "MH_EXECUTE",
+          "libraries": [
+            "/usr/lib/libSystem.B.dylib"
+          ],
+          "dynamicLinker": "/usr/lib/dyld",
+          "buildVersion": {
+            "command": "LC_BUILD_VERSION",
+            "minimumOs": 983040,
+            "sdk": 984320
+          },
+          "entryFileOffset": 1456,
+          "executableEntryValidated": true
+        },
+        "generatedCSha256": "e1368caf606d6ea83f6defde4a1b0a8ee9298efdfe0e69fbd0ea500a7bf32f04",
+        "referenceSha256": "92b3bc013c64eb0c3f703c8184fa8b59879258db404e355e5ab7a6e18fdea456",
+        "stdoutSha256": "92b3bc013c64eb0c3f703c8184fa8b59879258db404e355e5ab7a6e18fdea456"
+      },
+      {
+        "name": "unions",
+        "image": {
+          "bytes": 13344,
+          "sha256": "63671d652c1049a2b24235dc67b595be517dc4a2b23254b44258506adcf6989a",
+          "format": "Mach-O 64",
+          "architecture": "x86_64",
+          "cpuSubtype": 3,
+          "fileType": "MH_EXECUTE",
+          "libraries": [
+            "/usr/lib/libSystem.B.dylib"
+          ],
+          "dynamicLinker": "/usr/lib/dyld",
+          "buildVersion": {
+            "command": "LC_BUILD_VERSION",
+            "minimumOs": 983040,
+            "sdk": 984320
+          },
+          "entryFileOffset": 1456,
+          "executableEntryValidated": true
+        },
+        "generatedCSha256": "2d1f03ffdd065b0fd85749ef61bd74e01d31893282e987345dffc8094cc3edae",
+        "referenceSha256": "eba466e8343845c04be06cc17420087158eac69d5af87071cb73645709c3c65a",
+        "stdoutSha256": "eba466e8343845c04be06cc17420087158eac69d5af87071cb73645709c3c65a"
+      }
+    ],
+    "crossBuildRootNativeBinaryEqualityRequiredOrClaimed": false
+  },
+  "focusedControls": {
+    "methodsInFullJobLog": 43,
+    "appleHost": 5,
+    "producer": 12,
+    "driver": 26,
+    "scope": "Exact candidate's focused control suites"
+  },
+  "fileRuntimeRegression": {
+    "methodsInFullJobLog": 3,
+    "passed": true,
+    "scope": "Actual native Cgen file-runtime regression"
+  },
+  "limitations": [
+    "This audit qualifies only the Intel macOS desktop job for exact 71aa269a/2f98ed32; other platform jobs and the complete PR gate require their separate evidence.",
+    "The uploaded artifact contains 46 source-cohort fixture binaries and four packaged compiler binaries, but not the eight source-build compiler binaries, raw compiler fixed-point C outputs, all SDK consumer binaries, installed provider files or final SDK-consumer result.bin; unavailable bytes were not independently rehashed.",
+    "The source cohort and SDK producer use separate build roots. No cross-root native-binary equality is required or claimed; their fixed-point records bind the same committed bootstrap C hashes.",
+    "Actual native execution, relocation, preserved outputs, standalone C emission and the binary round trip are supported by the exact-source harness receipt and complete hashed command logs; no emulator replay was performed.",
+    "Source and package hashes establish byte consistency, not publisher authenticity, a complete toolchain license audit or cross-host reproducibility."
+  ]
+}

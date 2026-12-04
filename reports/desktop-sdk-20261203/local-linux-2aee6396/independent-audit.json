@@ -1,0 +1,493 @@
+{
+  "schemaVersion": 1,
+  "scope": "Independent static audit of actual local Linux x86_64 SDK ZIPs, source objects, native images and complete execution evidence",
+  "auditedUtc": "2026-12-03 19:15:11 UTC",
+  "source": {
+    "commit": "2aee6396f4ab462b080ed3ae7838b05692cbe29e",
+    "tree": "55e8c8634b8b4a58027b042ca694337be8a0b80e",
+    "dirty": false
+  },
+  "archiveAuditPassed": true,
+  "qualificationPassed": true,
+  "archives": {
+    "bytesEach": 737810,
+    "sha256": "e8ea3b9acba8d2eb88e66d2cce207e7aefd09aca3bbcbc05543c4770dce83e85",
+    "sameProducerByteIdentical": true
+  },
+  "inventory": {
+    "archiveMembers": 25,
+    "payloadFiles": 24,
+    "allMemberBytesSizesModesAndTimesVerified": true,
+    "mandatoryPayloadsVerified": true,
+    "copiedPayloadsBoundToGit": 18,
+    "nonReportSourceRecords": 1017,
+    "allSourceRecordsBoundToExactGitTreeAndBlobBytes": true,
+    "trackedInternalSymlinks": [
+      "third_party/musashi/example/m68k.h",
+      "third_party/musashi/example/m68k_in.c",
+      "third_party/musashi/example/m68kcpu.c",
+      "third_party/musashi/example/m68kcpu.h",
+      "third_party/musashi/example/m68kdasm.c",
+      "third_party/musashi/example/m68kfpu.c",
+      "third_party/musashi/example/m68kmake.c",
+      "third_party/musashi/example/m68kmmu.h"
+    ],
+    "noticeFiles": [
+      "COPYING",
+      "licenses/COPYING.musl",
+      "licenses/COPYING.compiler-rt"
+    ]
+  },
+  "nativeStages": [
+    {
+      "stage": "cowfe",
+      "format": "ELF64 little-endian",
+      "architecture": "x86_64",
+      "type": "ET_EXEC",
+      "bytes": 781704,
+      "sha256": "e0db0bf556df372b389ceac7575a7cb426abf86be6664d8c2c95403d1272f7ed",
+      "noDynamicOrInterpreterSegment": true,
+      "executableEntryValidated": true
+    },
+    {
+      "stage": "cowbe",
+      "format": "ELF64 little-endian",
+      "architecture": "x86_64",
+      "type": "ET_EXEC",
+      "bytes": 498168,
+      "sha256": "e149bb2175141fcb2b568e6e390e958b81bce201a4ab3808473bce8ab85f32d6",
+      "noDynamicOrInterpreterSegment": true,
+      "executableEntryValidated": true
+    },
+    {
+      "stage": "cowlink",
+      "format": "ELF64 little-endian",
+      "architecture": "x86_64",
+      "type": "ET_EXEC",
+      "bytes": 217376,
+      "sha256": "e3f210e2760218e49ad5f6e6f7b01ed4e14faa1afaa01378ec523ba4af407a8f",
+      "noDynamicOrInterpreterSegment": true,
+      "executableEntryValidated": true
+    },
+    {
+      "stage": "cowwrap",
+      "format": "ELF64 little-endian",
+      "architecture": "x86_64",
+      "type": "ET_EXEC",
+      "bytes": 140912,
+      "sha256": "bd7a904827039904c0402600954e2a2de18f054e1c57d2b90332e8a71b0a2d07",
+      "noDynamicOrInterpreterSegment": true,
+      "executableEntryValidated": true
+    }
+  ],
+  "fixedPoints": [
+    {
+      "stage": "cowfe",
+      "sha256": "cd779f195d6482864feda53502d91e08577201d0057b0253619e6eef9d6a94fc",
+      "threeActualFilesByteEqual": true,
+      "packagedStageEqualsSecondGenerationImage": true
+    },
+    {
+      "stage": "cowbe",
+      "sha256": "95dd0589bfc1bc4bfc1c74faf3d77d30ef593e1e99557a07c065577b5433b8d1",
+      "threeActualFilesByteEqual": true,
+      "packagedStageEqualsSecondGenerationImage": true
+    },
+    {
+      "stage": "cowlink",
+      "sha256": "da37750e146c460b64550ddeab2ac1bfdf7ae00964f0681ebeb494a829195fcb",
+      "threeActualFilesByteEqual": true,
+      "packagedStageEqualsSecondGenerationImage": true
+    },
+    {
+      "stage": "cowwrap",
+      "sha256": "f322f4f869439de2e7ef2f89d45db483fea43be6cb8daa01c8593eb3378adb6d",
+      "threeActualFilesByteEqual": true,
+      "packagedStageEqualsSecondGenerationImage": true
+    }
+  ],
+  "provider": {
+    "profile": "clang-lld-static-musl",
+    "compilerVersion": "Debian clang version 19.1.7 (3+b1)",
+    "linkerVersion": "Debian LLD 19.1.7 (compatible with GNU linkers)",
+    "liveProviderAndRuntimeFilesRehashed": 7,
+    "headerTreeIdentityRecordedButNotIndependentlyRecomputed": true
+  },
+  "qualification": {
+    "passed": true,
+    "receiptSha256": "234e9c98a0c2c026199ca4cf764f66c2a36199d559f85a29fc9a4bd83bd18b41",
+    "commandLogsHashed": 116,
+    "rawLogFiles": 232,
+    "nativeExecutions": 51,
+    "owningNativeFixtures": 46,
+    "allExecutedImagesIndependentlyInspected": true,
+    "allExecutionsExitZeroExactStdoutEmptyStderr": true,
+    "controls": [
+      "corrupt-runtime",
+      "emit-c-without-provider",
+      "failing-final-provider",
+      "false-success-nonnative",
+      "false-success-wrong-architecture",
+      "included-source-alias",
+      "invalid-cowgol",
+      "missing-final-provider",
+      "missing-runtime",
+      "wrong-host-manifest"
+    ],
+    "completedControls": 10,
+    "allControlFailureDiagnosticsAndPreservedOutputsChecked": true,
+    "referencePolicy": {
+      "stdout": "exact",
+      "referenceNewlines": "CRLF to LF",
+      "exitStatus": 0,
+      "stderr": "empty"
+    },
+    "rawReferenceHashesVerified": 46,
+    "referenceCRLFCanonicalizedCases": [
+      "nested-calls"
+    ],
+    "relocated": true,
+    "producerAndOldSDKPathsAbsent": true,
+    "relocatedSDKStillMatchesOriginalArchive": true,
+    "binaryFileRoundTripHex": "007f80ff",
+    "allConsumerInputHashesBoundToGit": 95,
+    "fixtures": [
+      {
+        "name": "hello-extracted",
+        "imageSha256": "3bef75c0da2c994f97430ebe9e0914c3caba6113545f2d142c0d3e60d9620f6f",
+        "bytes": 24024,
+        "stdoutSha256": "d9014c4624844aa5bac314773d6b689ad467fa4e1d1a50a1b8a99d5a95f72ff5"
+      },
+      {
+        "name": "suite-addsub-16bit",
+        "imageSha256": "e2848ad7d922564108688440d9f85726cdbb7c82ceb26d871d6ba1aaf24351ec",
+        "bytes": 31408,
+        "stdoutSha256": "68e8e9712d2624cc4e754611cb8fde2fff107d11f445a706b74547a67cc57417"
+      },
+      {
+        "name": "suite-addsub-32bit",
+        "imageSha256": "66d1a441b7d2098fa059401c1e671a0abca76f576f697a8f24a7054360f086f1",
+        "bytes": 34296,
+        "stdoutSha256": "dc2b644999ce78b24ad26400adeb3dbacfe6cb1fb658698a402943850fe0bf6e"
+      },
+      {
+        "name": "suite-addsub-8bit",
+        "imageSha256": "4d4710cbd3ffc5cbbdb46ccef64d381efa8ad8b76df63dbaa8b84963de70d049",
+        "bytes": 29624,
+        "stdoutSha256": "87c2a0cdd01e27c3644bf666891508a990df7ce826b7601d671e253309f75217"
+      },
+      {
+        "name": "suite-atoi",
+        "imageSha256": "80e53de3d0d0f024880ba347b29a5ed3ffa9278bea9c81426834af203a3779b9",
+        "bytes": 27000,
+        "stdoutSha256": "46f116ab9d80ae516e8b904c6cdd0517c4d02038eac32d279217c2d7b2c9d033"
+      },
+      {
+        "name": "suite-arrayinitialisers",
+        "imageSha256": "f67a024ff0b211603965de237c77104f7c6b70d30ec3bf6f43b8579ce29c7f6b",
+        "bytes": 27224,
+        "stdoutSha256": "69f654e75b1b0c18a91a958a97b74ef5bb6c109d0213f8551113e911f6c508ea"
+      },
+      {
+        "name": "suite-case",
+        "imageSha256": "17b325e8565de77c3367849eeacaefb6faa4956fed1ee474789ea0b1827370ab",
+        "bytes": 33680,
+        "stdoutSha256": "d6675c7edcbb2a786f45b6d9989b385ddbd28c8baaedf78c32f7613c57e71583"
+      },
+      {
+        "name": "suite-case-boundaries",
+        "imageSha256": "cb2578dfe082b1834e7c13dea3cbdefc7b200c0778c178bcfc94eb7a5aaefded",
+        "bytes": 25104,
+        "stdoutSha256": "368f3f31fd1953216bce793eeb19c0520fef83e05639bcbc9a02cc5d81cfd49e"
+      },
+      {
+        "name": "suite-casts",
+        "imageSha256": "aff2a13ad56ad7345b2c80af86873a115b2225e030ed1200820b739164492e9b",
+        "bytes": 41704,
+        "stdoutSha256": "af1c778fdd0f618f11740439e3887d40eeae78c299fb9ad83bc4e55ef1bb1bcc"
+      },
+      {
+        "name": "suite-conditionals",
+        "imageSha256": "0ce860f0efd6856e1afc28f4bcd0576047a3309e00b8c0e9793b1f562dca45ea",
+        "bytes": 42552,
+        "stdoutSha256": "21e4986eb5145b1298c216a468f85bb8ef6ef5b53997d045db6292495b0768a2"
+      },
+      {
+        "name": "suite-divrem-16bit-s",
+        "imageSha256": "92b0629f6245db3a2471457efdd702e2e2e38448ff9653ead094188b544a1080",
+        "bytes": 29536,
+        "stdoutSha256": "a89dc34178f0594a9275d67a4d0cb09a0724264f77b209ad5cd594e3e6581a3f"
+      },
+      {
+        "name": "suite-divrem-16bit-u",
+        "imageSha256": "1b86e2511d91cce6a161c1367bbd50002fb7e08237b4ac77b1a6da8e7096f16e",
+        "bytes": 29824,
+        "stdoutSha256": "bba23de95d89e352add750b94ac77dca03a282e352e4a5f5d938699ba37b653e"
+      },
+      {
+        "name": "suite-divrem-32bit-s",
+        "imageSha256": "77138dc0c7bdab8ddfe1a97b9feebe574b02faf6d7fe53fa9c188ef5c4606d59",
+        "bytes": 28720,
+        "stdoutSha256": "2840e388d43c591a802d1bdd2b2befca9623baa1f7f63a73d8f9de5d6cbbeb1b"
+      },
+      {
+        "name": "suite-divrem-32bit-u",
+        "imageSha256": "b5837e50e7b8ecb6f880f845e66d1ccdb934be3beb089bc1561b65703e2e4e43",
+        "bytes": 27040,
+        "stdoutSha256": "f7ad572775182af4b1d609a1656b3e86716f4e711ebc674a537291baf19f4637"
+      },
+      {
+        "name": "suite-divrem-8bit-s",
+        "imageSha256": "78ccd4c3563cd8bdde2cb599f2cac0acbcdd1a80c4cd8a42c7b1d16899896497",
+        "bytes": 28888,
+        "stdoutSha256": "935f7c1e40c764788ccfaa713ca276b5ee72e1330e315a8cbcbcbf7fae9d500f"
+      },
+      {
+        "name": "suite-divrem-8bit-u",
+        "imageSha256": "f6c4d4915a92ef0b56afc0f083bbcee6ecbc615b4cf5a3e7e32d0f668e6a827d",
+        "bytes": 29432,
+        "stdoutSha256": "ab412970c6fcda74276fb6898f3a392285271cca5677d93744a347c2798f639b"
+      },
+      {
+        "name": "suite-fileio",
+        "imageSha256": "f1e5f7f31a564d9f2794220207e1dbf031e42d7fbe6a055e4c0e03d073818884",
+        "bytes": 40120,
+        "stdoutSha256": "c1c58c707e8d6bf023830bc006d29f69b88fcc1e34f9b254bfe0ed567c77130c"
+      },
+      {
+        "name": "suite-folding",
+        "imageSha256": "9c7faec024283581c25575f5f419509fd688ed7e52b66e3afbab7340578123eb",
+        "bytes": 31392,
+        "stdoutSha256": "27692607ea755a8dd2975c95a64e4d6412ad33f55728d8c7dfbe55f75a536e47"
+      },
+      {
+        "name": "suite-forwards",
+        "imageSha256": "9c07ca965bd2b7844dbc31f4ab24c65ac1566eb70fd47137cd025a0b99c9bf66",
+        "bytes": 25808,
+        "stdoutSha256": "3ad6c948f1f878658c131d3346f32e64f0adc2d43e65774cffa6bd50f2bdbe07"
+      },
+      {
+        "name": "suite-inputparams",
+        "imageSha256": "33287d2fb7d366ce27efa36d81ebc69bdf4dbab5088560dc971fac766cddf90c",
+        "bytes": 28160,
+        "stdoutSha256": "0d72668f7be0c8c65d83c68a3057e2822ae02cd67ac6e062ccb98e3e93b3c2da"
+      },
+      {
+        "name": "suite-interfaces",
+        "imageSha256": "804c4b53969f8ce5d92b620caa0ac1a4c7d8b089dc26325333cb3bb02404b0f2",
+        "bytes": 25648,
+        "stdoutSha256": "c1444bfa63160b3feb5a118b3d67ce60444e9e4fb4a19714039ebfa0895e0ce0"
+      },
+      {
+        "name": "suite-itoa",
+        "imageSha256": "fa8156b4359ba69406ebf8ad26f6dcf3e59596da2acd50c68bbeaaa454816de1",
+        "bytes": 28944,
+        "stdoutSha256": "ff61b8ef35f6550675097c5713f4c97cd513ab186f6fe622f694662463d3db76"
+      },
+      {
+        "name": "suite-logic-16bit",
+        "imageSha256": "709ae0abef914a88f09bde0b384e773214fc0c9ad54f6e27af27a975ecc4962a",
+        "bytes": 25776,
+        "stdoutSha256": "00f139532266bff90b62472c1d55ef499a64cae0f53cb4ddfa867c770f3f3149"
+      },
+      {
+        "name": "suite-logic-32bit",
+        "imageSha256": "8bf468511242f0fa8036e1c560b6f51bc222143f8a6bf86bc7638b2f72ea053c",
+        "bytes": 25224,
+        "stdoutSha256": "efa21a93695cee98e1a450d4cd9b6f159a6f639dead373db1eef872b6b22a407"
+      },
+      {
+        "name": "suite-logic-8bit",
+        "imageSha256": "52529667e075048bb6ac4e47fbdd0851851de7d85300fa2ed5f1a477bcfa3d50",
+        "bytes": 25616,
+        "stdoutSha256": "67435e7f1f8eca3295b836393ecc0841022eac80c9248affe8154dad569b60dc"
+      },
+      {
+        "name": "suite-loops",
+        "imageSha256": "6304a5fe118809bd06874dc768c1e1be6592d25c36bf0d9bbebdad0a30fa88cc",
+        "bytes": 25536,
+        "stdoutSha256": "2f4ea0b64108e64f06c0316a10fe14452c44fde89695d64a92aa5e3fabc72b89"
+      },
+      {
+        "name": "suite-lvalues",
+        "imageSha256": "9c7e193aef12bd5eb551cdaf036777e85efb19118bbefe7f57c4e9640c7d6cd7",
+        "bytes": 26080,
+        "stdoutSha256": "e4f3f31cacf467000d9351b35be585d874660f2cd5aac8eef8c502054da92927"
+      },
+      {
+        "name": "suite-malloc",
+        "imageSha256": "2b1a5f292a2adba9136c3465cde3d52ab244b2eea911aac3cc270acc0b2f885c",
+        "bytes": 25528,
+        "stdoutSha256": "2506a4ecbb4e57110f561c133183f7a7b27f1c9223b189b81a324d627e15bac8"
+      },
+      {
+        "name": "suite-mul-16bit-s",
+        "imageSha256": "16c793f27bd4d9390e0f5e23c0e851f1e888276f5623c4f663dff33e8f6e9fc5",
+        "bytes": 25288,
+        "stdoutSha256": "6e1725e8e2ef4b4da9f6d115c60c28e56dce06629664cdd06389b355df7c7e72"
+      },
+      {
+        "name": "suite-mul-16bit-u",
+        "imageSha256": "013c7d84e0b6f4364c4b6f503f8b0be5f8b548486edd0bebab0662e4e48a4300",
+        "bytes": 25288,
+        "stdoutSha256": "706be915417fe1da95f0da3b894a97dc24ffaa605795861f916dfbc373c6b301"
+      },
+      {
+        "name": "suite-mul-32bit-s",
+        "imageSha256": "16c793f27bd4d9390e0f5e23c0e851f1e888276f5623c4f663dff33e8f6e9fc5",
+        "bytes": 25288,
+        "stdoutSha256": "6e1725e8e2ef4b4da9f6d115c60c28e56dce06629664cdd06389b355df7c7e72"
+      },
+      {
+        "name": "suite-mul-32bit-u",
+        "imageSha256": "25fad4f928513b8b9b5234875c8df822184bc091b741d321fdd3f50075c77d42",
+        "bytes": 24904,
+        "stdoutSha256": "f31102e495b4366fe1cbc653e2a78ba901acc43ae4c4fb5514d26cb9be5ccefb"
+      },
+      {
+        "name": "suite-mul-8bit-s",
+        "imageSha256": "a1b952de939b84550a55f0b121bd39482c78e2db8209434d0fe2c0e2590ef253",
+        "bytes": 25384,
+        "stdoutSha256": "1bad88252de219dd6530818bae787b66c6ea26a5755fbcd449f99367c1316dd2"
+      },
+      {
+        "name": "suite-mul-8bit-u",
+        "imageSha256": "1f26c1f031a6e4d4ac6e99d8a1a818daa246378f8f59ec5c4a5271ab18d1c22b",
+        "bytes": 25224,
+        "stdoutSha256": "b0ea0bb42d9d98ed9542ea4b8e584ff7e5aa012d4dd03116eaf414fdbc622670"
+      },
+      {
+        "name": "suite-nested-calls",
+        "imageSha256": "bfa0b7d8b4c7d927a344eabcd90fe3726e25ba0075b85ae9270e7a474eb559fb",
+        "bytes": 24856,
+        "stdoutSha256": "4eb4eaa532c2e5c4db4d14f1ecce122fd2aa263f4d5989b411c05abe786123bb"
+      },
+      {
+        "name": "suite-null",
+        "imageSha256": "db65bb8c8f87d45bec06fcab8f19ff71424555ea468f44ec27c8a4b15d526d30",
+        "bytes": 24512,
+        "stdoutSha256": "d0a2d91f98b1b1e43bbb2b55af7a2e3e5db30f9a7e3abc92b2ed6a9afce2be77"
+      },
+      {
+        "name": "suite-outputparams",
+        "imageSha256": "0d5ced6a0e211c74918f362c5f14bcde702fbb09dd71db4be6ffdb0a51f087bc",
+        "bytes": 27496,
+        "stdoutSha256": "261803fad85d42105769778e44cd8c04f5532b115411abd4a5a847ddffb5216a"
+      },
+      {
+        "name": "suite-pointers",
+        "imageSha256": "46d73a65dd5097458abf277ef1d2d52c036f8f6a1a865e0977e6522b2b30aa2d",
+        "bytes": 27616,
+        "stdoutSha256": "62d540beadfb30f29f3a88ebfb809f87ef5d6cf9ae36b33b055e34dd342f381c"
+      },
+      {
+        "name": "suite-rangetypes",
+        "imageSha256": "e4d9d452f00e547f15e0412037b0490d85fba59099d1b23ce8b36652fed30a05",
+        "bytes": 24512,
+        "stdoutSha256": "e9e0033659bc275894b77b32adf6801f6a6579744247b68de3f0ddd2b68bafa4"
+      },
+      {
+        "name": "suite-recordinitialisers",
+        "imageSha256": "fd99737d0d523ccf02aa85a9db63a5bc123e7e80e3583f9d386c1476944fcce8",
+        "bytes": 28456,
+        "stdoutSha256": "e61d567afc4d9f3ca1aedd4e6364c0385503f72ec89634557e06cc83a922ea70"
+      },
+      {
+        "name": "suite-records",
+        "imageSha256": "4cfafb4bd5e60d34f57ee3fc20125ed4f14cbe46d1f1b1fcd3b500f92832bca0",
+        "bytes": 33040,
+        "stdoutSha256": "fae89286f443a7c7aa126e495500be78b0c437d19080b827c066640edc2cd374"
+      },
+      {
+        "name": "suite-regalloc",
+        "imageSha256": "f46c1e48db9d871f72a3f3cd02e7caeb7a77470234377d2d7a0c975d6cfdf4b8",
+        "bytes": 24440,
+        "stdoutSha256": "fd350415c268d09970d47bac200271e53cb614ce824fc5780838850fbfe959f4"
+      },
+      {
+        "name": "suite-regcache",
+        "imageSha256": "4c8906fde3cf794e7b04e1a2ddc69a7bec3c9b59903baed325e11f5eb7b7d852",
+        "bytes": 40584,
+        "stdoutSha256": "2097922da1c610880e1cea2efe24a599aa1ffef00ef35e42f97cea3b17c00139"
+      },
+      {
+        "name": "suite-shifts-16bit",
+        "imageSha256": "88ce72523096aab9b6f469a40b8fd439f5de3dfaa4f83b4621652baf870041a3",
+        "bytes": 28216,
+        "stdoutSha256": "90a41f8dd69b8f75f72160c2e9654e25a82ba5bfb71bcfae1a3a8afb86d71a05"
+      },
+      {
+        "name": "suite-shifts-32bit",
+        "imageSha256": "833f23e762e9fa24887cbc242045bea170e223d6fb4a88dbf437e53707a76f9c",
+        "bytes": 34304,
+        "stdoutSha256": "83f60955a6b2fa029b7845477296b4a81c5b5c0f7051dae59b5e187633b49358"
+      },
+      {
+        "name": "suite-shifts-8bit",
+        "imageSha256": "938bb2fbd335d9903de0c216ce58ac908bbfb16ae315f49ca93d4c3d7dd225e7",
+        "bytes": 29272,
+        "stdoutSha256": "92b3bc013c64eb0c3f703c8184fa8b59879258db404e355e5ab7a6e18fdea456"
+      },
+      {
+        "name": "suite-unions",
+        "imageSha256": "ba7885e45fb5d9200960464ff000965ef70000fa23962be97c95f54e9169468e",
+        "bytes": 24904,
+        "stdoutSha256": "eba466e8343845c04be06cc17420087158eac69d5af87071cb73645709c3c65a"
+      },
+      {
+        "name": "hello-relocated-recovery",
+        "imageSha256": "3bef75c0da2c994f97430ebe9e0914c3caba6113545f2d142c0d3e60d9620f6f",
+        "bytes": 24024,
+        "stdoutSha256": "d9014c4624844aa5bac314773d6b689ad467fa4e1d1a50a1b8a99d5a95f72ff5"
+      },
+      {
+        "name": "arithmetic-relocated",
+        "imageSha256": "77138dc0c7bdab8ddfe1a97b9feebe574b02faf6d7fe53fa9c188ef5c4606d59",
+        "bytes": 28720,
+        "stdoutSha256": "2840e388d43c591a802d1bdd2b2befca9623baa1f7f63a73d8f9de5d6cbbeb1b"
+      },
+      {
+        "name": "argv-relocated",
+        "imageSha256": "4f145bfc8cdaa3033c02c097a98896d008ae9a77d1bfc3204bb85a664c1afac1",
+        "bytes": 24880,
+        "stdoutSha256": "c51b36b97fa00aba2502e42bc3498770eb805747da8596dc2c1b2a924b95ccbd"
+      },
+      {
+        "name": "files-relocated",
+        "imageSha256": "6fa6c9f2b54982178dfad052776b88d4f5ec1f330b36596cdfb34d120256635e",
+        "bytes": 29072,
+        "stdoutSha256": "596f2abfdff802be77d2da006acc21a2cea016a36c2d5985c6d2d3a5dae25fee"
+      }
+    ]
+  },
+  "focusedControls": {
+    "exactSourceUnitReceiptVerified": true,
+    "methods": 43,
+    "suites": [
+      {
+        "suite": "test_desktop_sdk_package.py",
+        "returncode": 0,
+        "methods": 12
+      },
+      {
+        "suite": "test_desktop_sdk_driver.py",
+        "returncode": 0,
+        "methods": 26
+      },
+      {
+        "suite": "test_apple_cgen_host.py",
+        "returncode": 0,
+        "methods": 5
+      }
+    ],
+    "allSuiteResultLogsChecked": true,
+    "scope": "Synthetic refusal/parser controls, distinct from actual native executions"
+  },
+  "limitations": [
+    "This is a read-only audit of the actual local Linux x86_64 evidence; it does not establish any hosted platform result.",
+    "Native program execution is evidenced by the original source-bound harness receipts and complete captured logs; this audit does not rerun those programs.",
+    "No publisher authenticity or complete dependency/licence closure is claimed; defaultPayloadPolicySatisfied remains false.",
+    "Same-producer ZIP repeatability does not establish cross-directory or cross-host native byte reproducibility.",
+    "Seven recorded provider/runtime files were rehashed; recorded header-tree identities were not independently recomputed."
+  ]
+}

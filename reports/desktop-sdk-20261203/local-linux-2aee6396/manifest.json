@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "scope": "All files in this exact local cohort directory except manifest.json itself",
+  "source": {
+    "commit": "2aee6396f4ab462b080ed3ae7838b05692cbe29e",
+    "tree": "55e8c8634b8b4a58027b042ca694337be8a0b80e",
+    "dirty": false
+  },
+  "localLinuxX8664QualificationPassed": true,
+  "hostedGatePassedAtSnapshot": false,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 4154,
+      "sha256": "d09c3cd3ea706c89d34c3b272d043c7255363c527f3376c3cb237b3514844fd4"
+    },
+    {
+      "path": "audit-script.py",
+      "bytes": 15657,
+      "sha256": "b4f6cb3c3f1935cb91e8deee46d40ad967c87b7d6bc4e721e72a998505a9f09b"
+    },
+    {
+      "path": "cowgol-sdk-linux-x86_64-2aee6396.zip",
+      "bytes": 737810,
+      "sha256": "e8ea3b9acba8d2eb88e66d2cce207e7aefd09aca3bbcbc05543c4770dce83e85"
+    },
+    {
+      "path": "execution.zip",
+      "bytes": 943813,
+      "sha256": "cb15dc808ebf6a39bd0e3c47c70a7aa3a042d4eb8480486e99ae5d829e3ad2ce"
+    },
+    {
+      "path": "focused-controls-logs.zip",
+      "bytes": 4019,
+      "sha256": "fcd5c0ef54411ee30f722663e7ca65f01ec7af1d4ae2ec2c4323fc97521c384e"
+    },
+    {
+      "path": "focused-controls-receipt.json",
+      "bytes": 534,
+      "sha256": "ac10b474f87c833094d0bee5f5f530ce7dc673e7e00508cb446366dadaa95122"
+    },
+    {
+      "path": "hosted-gate-snapshot.json",
+      "bytes": 10567,
+      "sha256": "d3a5af4e3bfc5d41ac35068760019c93aa24746bc799ad5227ae553796ddaf22"
+    },
+    {
+      "path": "independent-audit.json",
+      "bytes": 19676,
+      "sha256": "df0cca30e624b06367b6bf37000e5ec78e54b4f2f056a3fc0dec0bae146625cc"
+    },
+    {
+      "path": "receipt.json",
+      "bytes": 378844,
+      "sha256": "234e9c98a0c2c026199ca4cf764f66c2a36199d559f85a29fc9a4bd83bd18b41"
+    }
+  ]
+}

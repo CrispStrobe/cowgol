@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "scope": "Read-only audit of failed hosted Intel macOS focused-control attempt; no native source or SDK cohort reached",
+  "auditedUtc": "2026-12-03 19:25:02 UTC",
+  "candidateCommit": "2aee6396f4ab462b080ed3ae7838b05692cbe29e",
+  "executedPreviewCommit": "ff17e00444117dd8e4c00a148f4146b7baf04932",
+  "tree": "55e8c8634b8b4a58027b042ca694337be8a0b80e",
+  "previewParents": [
+    "009f142671e9c45aab8bb97e9d215f0379c9a0a1",
+    "2aee6396f4ab462b080ed3ae7838b05692cbe29e"
+  ],
+  "runId": 47180565553,
+  "jobId": 144518350728,
+  "jobName": "desktop-cgen-macos-x86_64",
+  "overallJobPassed": false,
+  "log": {
+    "bytes": 48756,
+    "sha256": "449be70dd4f1cc3cc71a80c91e1ef7fa666fb8d889482c93ff77dd893819e655",
+    "checkoutIdentityVerified": true
+  },
+  "focusedControls": {
+    "appleIdentityMethodsPassed": 5,
+    "producerMethodsPassed": 12,
+    "driverMethodsRun": 26,
+    "failedAssertions": 4,
+    "distinctFailingMethods": [
+      "test_apple_native_output_selects_installed_sdk_with_spaces_and_ignores_ambient_sdkroot",
+      "test_apple_sdk_settings_version_or_selection_changes_prevent_publication"
+    ],
+    "scope": "Four assertion failures in two test methods; no successful hosted SDK qualification"
+  },
+  "failure": {
+    "actualArgumentPrefix": "/private/var/",
+    "expectedMockArgumentPrefix": "/var/",
+    "diagnosis": "The test mock compared its original temporary SDK path spelling with the driver's resolved -isysroot path.",
+    "diagnosisEvidence": "Four complete assertion tracebacks, exact test/driver source identity, and job-step state.",
+    "runtimeFailureClaimed": false
+  },
+  "sourceFiles": {
+    "tests/test_desktop_sdk_driver.py": {
+      "gitBlob": "866f75f63d02d75a02d52543075ba3cd0f9be422",
+      "sha256": "ea7f3dadb12d6e98dadd522fe87998da9c1c285fe69f26fde4517acf1d3cc44a",
+      "bytes": 29038
+    },
+    "scripts/desktop-sdk-driver.py": {
+      "gitBlob": "d0f78ae460ad3eef2b7322eac3583e997ad928e2",
+      "sha256": "2fb8dc6960f088fecd2a5935cba85b38dcad3fb7414534b622950beaa83fe221",
+      "bytes": 33163
+    },
+    ".github/workflows/desktop-cgen.yml": {
+      "gitBlob": "2af68bd311c4cf43687e6332da79d944780f3e34",
+      "sha256": "c339d5e7e8fc2a63ad4f09568f960f3ea3064f3ff92fc7624554e9972e96a58a",
+      "bytes": 5790
+    }
+  },
+  "sourceBuildReached": false,
+  "runtimeBehaviorTestsReached": false,
+  "sdkConsumerReached": false,
+  "artifactsReturnedByApi": 0,
+  "artifactUploadFailedBecauseNoEvidenceFilesExisted": true,
+  "limitations": [
+    "This failed required job remains a failed gate result.",
+    "Neither older f0 native source/AArch64 results nor local 2aee Linux results establish success for this hosted attempt.",
+    "The appendix preserves the original failure and does not claim that a proposed correction has passed on macOS."
+  ]
+}

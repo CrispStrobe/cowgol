@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "scope": "Original successful hosted Intel macOS source and SDK artifact for exact candidate b6f09511",
+  "candidateHead": "b6f0951188ecd6ca52b7c9b35bdfedc9299471f3",
+  "actualCheckout": "a97a731963c29822adfaa33318379e9234b9e6aa",
+  "sourceTree": "bb512d66368bed3f42ea075525b5ae8d64a8867e",
+  "countsAsCurrentCandidateGate": true,
+  "gateJob": "desktop-cgen-macos-x86_64",
+  "githubArtifactId": 15763599153,
+  "githubWorkflowRunId": 47185085454,
+  "githubJobId": 144534715745,
+  "files": [
+    {
+      "path": "README.md",
+      "size": 9430,
+      "sha256": "edd63ddebb3aa31837ffe3e8d646d22e404399c943f45473fa717e2e51f991a3"
+    },
+    {
+      "path": "artifact-api-metadata.json",
+      "size": 1090,
+      "sha256": "c4ee5d9d320d997ec39e86152426211ee1e341c27431622745fdf1da0482cd02"
+    },
+    {
+      "path": "artifact-download-audit.json",
+      "size": 2052,
+      "sha256": "3a7144ae60ca1ce7ae67b74280337897ff67fa89efa7158b41b36ef1b6159134"
+    },
+    {
+      "path": "audit-hosted-macos.py",
+      "size": 27953,
+      "sha256": "860137fb0678da97ca687188e6aefdb04a3d9930526a846cbf375f39e98a06c1"
+    },
+    {
+      "path": "cowgol-sdk-macos-x86_64-b6f09511.zip",
+      "size": 321698,
+      "sha256": "49b612bdcebe306bd14af27e22b66f0cdd83fe683553ecd006a257c9305ae60f"
+    },
+    {
+      "path": "full-job-144534715745.log",
+      "size": 44783,
+      "sha256": "8fa6d6dd69440564263a1a54c0ea1dda8073275fea77c8058b6bb69bcc7d7e51"
+    },
+    {
+      "path": "independent-audit.json",
+      "size": 58467,
+      "sha256": "b042c782578691cf35922e11bd60fb5092aee281b3298e39921cfa730c5f8661"
+    },
+    {
+      "path": "job-api-snapshot.json",
+      "size": 2464,
+      "sha256": "25fb94663ae079155111c20d653d5a9a3fcb908e83a1098cd770ea9fabeb5c2c"
+    },
+    {
+      "path": "original-artifact-15763599153.zip",
+      "size": 1762691,
+      "sha256": "06be5cce94ca0b1faf960d9949f56752df8b9eb3a7f19f68c5f45aa533f7c4b2"
+    },
+    {
+      "path": "sdk-receipt.json",
+      "size": 385967,
+      "sha256": "8d5f4da1283c2643f00040dbb3d4418d71e6db30f4fc5616f3a6f617ed555262"
+    },
+    {
+      "path": "source-host-toolchain.json",
+      "size": 15535,
+      "sha256": "967ab734efc1ffac0fb6473fb5a03ec6fcf3c295fc5c5e2753a89a33f564dbbf"
+    },
+    {
+      "path": "source-receipt.json",
+      "size": 291491,
+      "sha256": "58f8f81a00457be4ab3e2b87824d3cbeaa56ae33bdab93077795d412abece6d6"
+    }
+  ],
+  "directSdkDownload": {
+    "path": "cowgol-sdk-macos-x86_64-b6f09511.zip",
+    "bytes": 321698,
+    "sha256": "49b612bdcebe306bd14af27e22b66f0cdd83fe683553ecd006a257c9305ae60f",
+    "originalArtifact": "original-artifact-15763599153.zip",
+    "originalMember": "_temp/cowgol-desktop-sdk-qualification/archives/sdk-a.zip",
+    "unchangedOriginalBytes": true,
+    "candidateCommit": "b6f0951188ecd6ca52b7c9b35bdfedc9299471f3",
+    "manifestSourceCommit": "a97a731963c29822adfaa33318379e9234b9e6aa",
+    "sourceTree": "bb512d66368bed3f42ea075525b5ae8d64a8867e"
+  }
+}

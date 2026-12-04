@@ -1,0 +1,483 @@
+﻿2026-12-03T21:33:57.3981073Z Current runner version: '2.338.2'
+2026-12-03T21:33:57.4003695Z ##[group]Runner Image Provisioner
+2026-12-03T21:33:57.4004485Z Hosted Compute Agent
+2026-12-03T21:33:57.4004972Z Version: 20261111.635
+2026-12-03T21:33:57.4005798Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-03T21:33:57.4006434Z Build Date: 2026-11-11T01:49:01Z
+2026-12-03T21:33:57.4007053Z Worker ID: {d29cb476-ebd2-4647-b242-bf50354bd679}
+2026-12-03T21:33:57.4007688Z Region: eastus2
+2026-12-03T21:33:57.4008160Z Cloud: Azure
+2026-12-03T21:33:57.4008674Z ##[endgroup]
+2026-12-03T21:33:57.4009835Z ##[group]Operating System
+2026-12-03T21:33:57.4010491Z Ubuntu
+2026-12-03T21:33:57.4010986Z 24.04.5
+2026-12-03T21:33:57.4011470Z LTS
+2026-12-03T21:33:57.4011968Z ##[endgroup]
+2026-12-03T21:33:57.4012441Z ##[group]Runner Image
+2026-12-03T21:33:57.4012947Z Image: ubuntu-24.04
+2026-12-03T21:33:57.4013522Z Version: 20261129.29.1
+2026-12-03T21:33:57.4014550Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-03T21:33:57.4016174Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-03T21:33:57.4016988Z ##[endgroup]
+2026-12-03T21:33:57.4018040Z ##[group]GITHUB_TOKEN Permissions
+2026-12-03T21:33:57.4019620Z Contents: read
+2026-12-03T21:33:57.4020257Z Metadata: read
+2026-12-03T21:33:57.4020743Z ##[endgroup]
+2026-12-03T21:33:57.4022898Z Secret source: Actions
+2026-12-03T21:33:57.4023948Z Cache mode: write
+2026-12-03T21:33:57.4024562Z Prepare workflow directory
+2026-12-03T21:33:57.4366577Z Prepare all required actions
+2026-12-03T21:33:57.4409297Z Getting action download info
+2026-12-03T21:33:57.7304409Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-03T21:33:57.8880744Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-03T21:33:57.9957153Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-03T21:33:58.2553035Z Complete job name: selected-targets
+2026-12-03T21:33:58.3438856Z ##[group]Run actions/checkout@v4
+2026-12-03T21:33:58.3439889Z with:
+2026-12-03T21:33:58.3440532Z   repository: CrispStrobe/cowgol
+2026-12-03T21:33:58.3447353Z   token: ***
+2026-12-03T21:33:58.3447998Z   ssh-strict: true
+2026-12-03T21:33:58.3448647Z   ssh-user: git
+2026-12-03T21:33:58.3449298Z   persist-credentials: true
+2026-12-03T21:33:58.3450015Z   clean: true
+2026-12-03T21:33:58.3450667Z   sparse-checkout-cone-mode: true
+2026-12-03T21:33:58.3451442Z   fetch-depth: 1
+2026-12-03T21:33:58.3452068Z   fetch-tags: false
+2026-12-03T21:33:58.3452721Z   show-progress: true
+2026-12-03T21:33:58.3453398Z   lfs: false
+2026-12-03T21:33:58.3454021Z   submodules: false
+2026-12-03T21:33:58.3454699Z   set-safe-directory: true
+2026-12-03T21:33:58.3455644Z   allow-unsafe-pr-checkout: false
+2026-12-03T21:33:58.3456678Z env:
+2026-12-03T21:33:58.3457242Z   CC: cc
+2026-12-03T21:33:58.3457818Z   HOSTCC: cc
+2026-12-03T21:33:58.3458442Z   CXX: c++
+2026-12-03T21:33:58.3459024Z   HOSTCXX: c++
+2026-12-03T21:33:58.3459668Z   MAKE: make
+2026-12-03T21:33:58.3460264Z ##[endgroup]
+2026-12-03T21:33:59.4888698Z Syncing repository: CrispStrobe/cowgol
+2026-12-03T21:33:59.4891108Z ##[group]Getting Git version info
+2026-12-03T21:33:59.4891551Z Working directory is '/home/runner/work/cowgol/cowgol'
+2026-12-03T21:33:59.4892243Z [command]/usr/bin/git version
+2026-12-03T21:33:59.4985555Z git version 2.56.1
+2026-12-03T21:33:59.5005041Z ##[endgroup]
+2026-12-03T21:33:59.5014534Z Temporarily overriding HOME='/home/runner/work/_temp/e224915f-de2e-4c95-8589-b58aaf43eb66' before making global git config changes
+2026-12-03T21:33:59.5016327Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T21:33:59.5020374Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cowgol/cowgol
+2026-12-03T21:33:59.5810436Z Deleting the contents of '/home/runner/work/cowgol/cowgol'
+2026-12-03T21:33:59.5814132Z ##[group]Initializing the repository
+2026-12-03T21:33:59.5818188Z [command]/usr/bin/git init /home/runner/work/cowgol/cowgol
+2026-12-03T21:33:59.6498199Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-03T21:33:59.6499249Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-03T21:33:59.6500200Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-03T21:33:59.6500937Z hint: call:
+2026-12-03T21:33:59.6501305Z hint:
+2026-12-03T21:33:59.6501757Z hint: 	git config --global init.defaultBranch <name>
+2026-12-03T21:33:59.6502231Z hint:
+2026-12-03T21:33:59.6502695Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-03T21:33:59.6503373Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-03T21:33:59.6503914Z hint:
+2026-12-03T21:33:59.6504295Z hint: 	git branch -m <name>
+2026-12-03T21:33:59.6504698Z hint:
+2026-12-03T21:33:59.6505200Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-03T21:33:59.6506478Z Initialized empty Git repository in /home/runner/work/cowgol/cowgol/.git/
+2026-12-03T21:33:59.6517884Z [command]/usr/bin/git remote add origin https://github.com/CrispStrobe/cowgol
+2026-12-03T21:33:59.6608684Z ##[endgroup]
+2026-12-03T21:33:59.6609537Z ##[group]Disabling automatic garbage collection
+2026-12-03T21:33:59.6612162Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-03T21:33:59.6647621Z ##[endgroup]
+2026-12-03T21:33:59.6648526Z ##[group]Setting up auth
+2026-12-03T21:33:59.6653412Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T21:33:59.6692487Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T21:33:59.7901169Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T21:33:59.7944351Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T21:33:59.8189874Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T21:33:59.8241686Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T21:33:59.8484438Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-03T21:33:59.8534415Z ##[endgroup]
+2026-12-03T21:33:59.8535038Z ##[group]Fetching the repository
+2026-12-03T21:33:59.8546509Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +5534738ee28d4a86f6fc94ae1e361c88c1d6dbfe:refs/remotes/pull/74/merge
+2026-12-03T21:34:03.9138853Z From https://github.com/CrispStrobe/cowgol
+2026-12-03T21:34:03.9139467Z  * [new ref]         5534738ee28d4a86f6fc94ae1e361c88c1d6dbfe -> pull/74/merge
+2026-12-03T21:34:03.9150483Z ##[endgroup]
+2026-12-03T21:34:03.9150810Z ##[group]Determining the checkout info
+2026-12-03T21:34:03.9151140Z ##[endgroup]
+2026-12-03T21:34:03.9231883Z [command]/usr/bin/git sparse-checkout disable
+2026-12-03T21:34:03.9246314Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-03T21:34:03.9258766Z ##[group]Checking out the ref
+2026-12-03T21:34:03.9262237Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/74/merge
+2026-12-03T21:34:04.3973040Z Note: switching to 'refs/remotes/pull/74/merge'.
+2026-12-03T21:34:04.3973385Z 
+2026-12-03T21:34:04.3973650Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-03T21:34:04.3974296Z changes and commit them, and you can discard any commits you make in this
+2026-12-03T21:34:04.3974846Z state without impacting any branches by switching back to a branch.
+2026-12-03T21:34:04.3975732Z 
+2026-12-03T21:34:04.3975993Z If you want to create a new branch to retain commits you create, you may
+2026-12-03T21:34:04.3976529Z do so (now or later) by using -c with the switch command. Example:
+2026-12-03T21:34:04.3976827Z 
+2026-12-03T21:34:04.3976959Z   git switch -c <new-branch-name>
+2026-12-03T21:34:04.3977147Z 
+2026-12-03T21:34:04.3977282Z Or undo this operation with:
+2026-12-03T21:34:04.3977465Z 
+2026-12-03T21:34:04.3977573Z   git switch -
+2026-12-03T21:34:04.3977714Z 
+2026-12-03T21:34:04.3977971Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-03T21:34:04.3978331Z 
+2026-12-03T21:34:04.3978709Z HEAD is now at 5534738 Merge 71aa269a619744eb1392bc564a9854133b87d4e6 into 409f5d9c2e1fbad4b3beace4f071c2b5613f13e0
+2026-12-03T21:34:04.4016952Z ##[endgroup]
+2026-12-03T21:34:04.4070563Z [command]/usr/bin/git log -1 --format=%H
+2026-12-03T21:34:04.4098991Z 5534738ee28d4a86f6fc94ae1e361c88c1d6dbfe
+2026-12-03T21:34:04.4326388Z Prepare all required actions
+2026-12-03T21:34:04.4364025Z ##[group]Run ./.github/actions/build-metadata
+2026-12-03T21:34:04.4364275Z env:
+2026-12-03T21:34:04.4364431Z   CC: cc
+2026-12-03T21:34:04.4364582Z   HOSTCC: cc
+2026-12-03T21:34:04.4364736Z   CXX: c++
+2026-12-03T21:34:04.4364890Z   HOSTCXX: c++
+2026-12-03T21:34:04.4365080Z   MAKE: make
+2026-12-03T21:34:04.4365234Z ##[endgroup]
+2026-12-03T21:34:04.4414804Z ##[start-action display=Run python -m pip install --disable-pip-version-check --target "$RUNNER_TEMP/cowgol-build-metadata" -r requirements-build.txt;id=__self.__run]
+2026-12-03T21:34:04.4455018Z ##[group]Run python -m pip install --disable-pip-version-check --target "$RUNNER_TEMP/cowgol-build-metadata" -r requirements-build.txt
+2026-12-03T21:34:04.4456123Z [36;1mpython -m pip install --disable-pip-version-check --target "$RUNNER_TEMP/cowgol-build-metadata" -r requirements-build.txt[0m
+2026-12-03T21:34:04.4456601Z [36;1mpython - <<'PY'[0m
+2026-12-03T21:34:04.4456854Z [36;1mimport os[0m
+2026-12-03T21:34:04.4457040Z [36;1mfrom pathlib import Path[0m
+2026-12-03T21:34:04.4457361Z [36;1mprefix = str(Path(os.environ['RUNNER_TEMP']) / 'cowgol-build-metadata')[0m
+2026-12-03T21:34:04.4457692Z [36;1mprevious = os.environ.get('PYTHONPATH')[0m
+2026-12-03T21:34:04.4457995Z [36;1mvalue = prefix + (os.pathsep + previous if previous else '')[0m
+2026-12-03T21:34:04.4458360Z [36;1mwith open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as stream:[0m
+2026-12-03T21:34:04.4458788Z [36;1m    stream.write('PYTHONPATH=' + value + '\n')[0m
+2026-12-03T21:34:04.4459063Z [36;1mPY[0m
+2026-12-03T21:34:04.4503225Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-03T21:34:04.4503531Z env:
+2026-12-03T21:34:04.4503706Z   CC: cc
+2026-12-03T21:34:04.4503857Z   HOSTCC: cc
+2026-12-03T21:34:04.4504012Z   CXX: c++
+2026-12-03T21:34:04.4504156Z   HOSTCXX: c++
+2026-12-03T21:34:04.4504316Z   MAKE: make
+2026-12-03T21:34:04.4504473Z ##[endgroup]
+2026-12-03T21:34:06.2810091Z Ignoring typing_extensions: markers 'python_version < "3.12"' don't match your environment
+2026-12-03T21:34:06.5270838Z Collecting dulwich==1.2.22 (from -r requirements-build.txt (line 4))
+2026-12-03T21:34:06.5683824Z   Downloading dulwich-1.2.22-py3-none-any.whl (763 kB)
+2026-12-03T21:34:06.6078109Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 763.6/763.6 kB 20.3 MB/s eta 0:00:00
+2026-12-03T21:34:06.6367383Z Collecting urllib3==2.8.0 (from -r requirements-build.txt (line 5))
+2026-12-03T21:34:06.6439832Z   Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+2026-12-03T21:34:06.6776176Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 135.7/135.7 kB 3.9 MB/s eta 0:00:00
+2026-12-03T21:34:06.9096257Z Installing collected packages: urllib3, dulwich
+2026-12-03T21:34:07.3242861Z Successfully installed dulwich-1.2.22 urllib3-2.8.0
+2026-12-03T21:34:07.4138024Z ##[end-action id=__self.__run;outcome=success;conclusion=success;duration_ms=2972]
+2026-12-03T21:34:07.4219439Z ##[group]Run actions/setup-python@v5
+2026-12-03T21:34:07.4219677Z with:
+2026-12-03T21:34:07.4219842Z   python-version: 3.12
+2026-12-03T21:34:07.4220202Z   check-latest: false
+2026-12-03T21:34:07.4222075Z   token: ***
+2026-12-03T21:34:07.4222258Z   update-environment: true
+2026-12-03T21:34:07.4222457Z   allow-prereleases: false
+2026-12-03T21:34:07.4222642Z   freethreaded: false
+2026-12-03T21:34:07.4222809Z env:
+2026-12-03T21:34:07.4222959Z   CC: cc
+2026-12-03T21:34:07.4223105Z   HOSTCC: cc
+2026-12-03T21:34:07.4223259Z   CXX: c++
+2026-12-03T21:34:07.4223407Z   HOSTCXX: c++
+2026-12-03T21:34:07.4223571Z   MAKE: make
+2026-12-03T21:34:07.4223797Z   PYTHONPATH: /home/runner/work/_temp/cowgol-build-metadata
+2026-12-03T21:34:07.4224060Z ##[endgroup]
+2026-12-03T21:34:07.5337344Z ##[group]Installed versions
+2026-12-03T21:34:07.5446861Z (node:2165) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T21:34:07.5447746Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T21:34:07.5448269Z Successfully set up CPython (3.12.16)
+2026-12-03T21:34:07.5448720Z ##[endgroup]
+2026-12-03T21:34:07.5576116Z ##[group]Run sudo apt-get update
+2026-12-03T21:34:07.5576501Z [36;1msudo apt-get update[0m
+2026-12-03T21:34:07.5577134Z [36;1msudo apt-get install -y build-essential bison flex gpp lua5.4 ninja-build moreutils nasm libreadline-dev[0m
+2026-12-03T21:34:07.5647040Z shell: /usr/bin/bash -e {0}
+2026-12-03T21:34:07.5647362Z env:
+2026-12-03T21:34:07.5647592Z   CC: cc
+2026-12-03T21:34:07.5647823Z   HOSTCC: cc
+2026-12-03T21:34:07.5648057Z   CXX: c++
+2026-12-03T21:34:07.5648286Z   HOSTCXX: c++
+2026-12-03T21:34:07.5648524Z   MAKE: make
+2026-12-03T21:34:07.5648887Z   PYTHONPATH: /home/runner/work/_temp/cowgol-build-metadata
+2026-12-03T21:34:07.5649374Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T21:34:07.5649878Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-03T21:34:07.5650364Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T21:34:07.5650839Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T21:34:07.5651389Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T21:34:07.5651901Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-03T21:34:07.5652305Z ##[endgroup]
+2026-12-03T21:34:07.6486600Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-03T21:34:07.6750574Z Hit:2 http://azure.archive.ubuntu.com/ubuntu noble InRelease
+2026-12-03T21:34:07.6762068Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+2026-12-03T21:34:07.6797184Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+2026-12-03T21:34:07.6823998Z Get:5 http://azure.archive.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+2026-12-03T21:34:07.7039059Z Get:6 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease [3600 B]
+2026-12-03T21:34:07.7875563Z Get:7 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1510 kB]
+2026-12-03T21:34:07.8234441Z Get:8 http://azure.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [323 kB]
+2026-12-03T21:34:07.8256262Z Get:9 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1728 kB]
+2026-12-03T21:34:07.8426202Z Get:10 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [348 kB]
+2026-12-03T21:34:07.8456363Z Get:11 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2010 kB]
+2026-12-03T21:34:07.8487124Z Get:12 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [455 kB]
+2026-12-03T21:34:07.8510518Z Get:13 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [59.6 kB]
+2026-12-03T21:34:07.8556992Z Get:14 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en [15.1 kB]
+2026-12-03T21:34:07.8598235Z Get:15 http://azure.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [31.2 kB]
+2026-12-03T21:34:07.9017258Z Get:16 http://azure.archive.ubuntu.com/ubuntu noble-security/main amd64 Packages [1263 kB]
+2026-12-03T21:34:07.9476597Z Get:17 http://azure.archive.ubuntu.com/ubuntu noble-security/main Translation-en [250 kB]
+2026-12-03T21:34:07.9497645Z Get:18 http://azure.archive.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1256 kB]
+2026-12-03T21:34:07.9554756Z Get:19 http://azure.archive.ubuntu.com/ubuntu noble-security/universe Translation-en [256 kB]
+2026-12-03T21:34:07.9567543Z Get:24 https://packages.microsoft.com/ubuntu/24.04/prod noble/main arm64 Packages [811 kB]
+2026-12-03T21:34:07.9577558Z Get:20 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1916 kB]
+2026-12-03T21:34:07.9664762Z Get:21 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted Translation-en [435 kB]
+2026-12-03T21:34:07.9680407Z Get:25 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 Packages [888 kB]
+2026-12-03T21:34:07.9714004Z Get:22 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [54.3 kB]
+2026-12-03T21:34:07.9723756Z Get:23 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse Translation-en [13.2 kB]
+2026-12-03T21:34:12.0610847Z Fetched 14.0 MB in 1s (12.0 MB/s)
+2026-12-03T21:34:13.1801709Z Reading package lists...
+2026-12-03T21:34:13.2160667Z Reading package lists...
+2026-12-03T21:34:13.4620077Z Building dependency tree...
+2026-12-03T21:34:13.4626434Z Reading state information...
+2026-12-03T21:34:13.5943944Z bison is already the newest version (2:3.8.2+dfsg-1ubuntu0.24.04.1).
+2026-12-03T21:34:13.5944534Z flex is already the newest version (2.6.4-8.2build1).
+2026-12-03T21:34:13.5944988Z The following additional packages will be installed:
+2026-12-03T21:34:13.5948134Z   libio-pty-perl libipc-run-perl libtime-duration-perl
+2026-12-03T21:34:13.5952368Z Suggested packages:
+2026-12-03T21:34:13.5952598Z   readline-doc
+2026-12-03T21:34:13.6129444Z The following NEW packages will be installed:
+2026-12-03T21:34:13.6132793Z   build-essential gpp libio-pty-perl libipc-run-perl libreadline-dev
+2026-12-03T21:34:13.6134980Z   libtime-duration-perl lua5.4 moreutils nasm ninja-build
+2026-12-03T21:34:13.6308705Z 0 upgraded, 10 newly installed, 0 to remove and 53 not upgraded.
+2026-12-03T21:34:13.6309182Z Need to get 1195 kB of archives.
+2026-12-03T21:34:13.6309600Z After this operation, 5899 kB of additional disk space will be used.
+2026-12-03T21:34:13.6310104Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-03T21:34:13.6473410Z Get:2 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 build-essential amd64 12.10ubuntu1 [4928 B]
+2026-12-03T21:34:13.6507297Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 gpp amd64 2.28-1 [84.1 kB]
+2026-12-03T21:34:13.6728830Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 libio-pty-perl amd64 1:1.20-1build2 [31.2 kB]
+2026-12-03T21:34:13.6815092Z Get:5 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 libipc-run-perl all 20231003.0-1 [92.1 kB]
+2026-12-03T21:34:13.7027654Z Get:6 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 libreadline-dev amd64 8.2-4build1 [167 kB]
+2026-12-03T21:34:13.7381504Z Get:7 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 libtime-duration-perl all 1.21-2 [12.3 kB]
+2026-12-03T21:34:13.7426607Z Get:8 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 lua5.4 amd64 5.4.6-3build2 [159 kB]
+2026-12-03T21:34:13.7775754Z Get:9 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 moreutils amd64 0.69-1 [56.4 kB]
+2026-12-03T21:34:13.7904033Z Get:10 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 nasm amd64 2.16.01-1build1 [459 kB]
+2026-12-03T21:34:13.8779274Z Get:11 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 ninja-build amd64 1.11.1-2 [129 kB]
+2026-12-03T21:34:14.1386444Z Fetched 1195 kB in 0s (4215 kB/s)
+2026-12-03T21:34:14.1595274Z Selecting previously unselected package build-essential.
+2026-12-03T21:34:14.1846495Z (Reading database ... 
+2026-12-03T21:34:14.1846956Z (Reading database ... 5%
+2026-12-03T21:34:14.1847253Z (Reading database ... 10%
+2026-12-03T21:34:14.1847857Z (Reading database ... 15%
+2026-12-03T21:34:14.1848130Z (Reading database ... 20%
+2026-12-03T21:34:14.1848429Z (Reading database ... 25%
+2026-12-03T21:34:14.1848691Z (Reading database ... 30%
+2026-12-03T21:34:14.1848957Z (Reading database ... 35%
+2026-12-03T21:34:14.1849129Z (Reading database ... 40%
+2026-12-03T21:34:14.1849309Z (Reading database ... 45%
+2026-12-03T21:34:14.1849506Z (Reading database ... 50%
+2026-12-03T21:34:14.1910591Z (Reading database ... 55%
+2026-12-03T21:34:14.3269078Z (Reading database ... 60%
+2026-12-03T21:34:14.4453643Z (Reading database ... 65%
+2026-12-03T21:34:14.5875864Z (Reading database ... 70%
+2026-12-03T21:34:14.9465481Z (Reading database ... 75%
+2026-12-03T21:34:15.2541690Z (Reading database ... 80%
+2026-12-03T21:34:15.5061881Z (Reading database ... 85%
+2026-12-03T21:34:15.5537151Z (Reading database ... 90%
+2026-12-03T21:34:15.7021179Z (Reading database ... 95%
+2026-12-03T21:34:15.7021464Z (Reading database ... 100%
+2026-12-03T21:34:15.7022090Z (Reading database ... 217194 files and directories currently installed.)
+2026-12-03T21:34:15.7065203Z Preparing to unpack .../0-build-essential_12.10ubuntu1_amd64.deb ...
+2026-12-03T21:34:15.7083878Z Unpacking build-essential (12.10ubuntu1) ...
+2026-12-03T21:34:15.7394313Z Selecting previously unselected package gpp.
+2026-12-03T21:34:15.7514945Z Preparing to unpack .../1-gpp_2.28-1_amd64.deb ...
+2026-12-03T21:34:15.7521862Z Unpacking gpp (2.28-1) ...
+2026-12-03T21:34:15.7750568Z Selecting previously unselected package libio-pty-perl.
+2026-12-03T21:34:15.7869442Z Preparing to unpack .../2-libio-pty-perl_1%3a1.20-1build2_amd64.deb ...
+2026-12-03T21:34:15.7876243Z Unpacking libio-pty-perl (1:1.20-1build2) ...
+2026-12-03T21:34:15.8101240Z Selecting previously unselected package libipc-run-perl.
+2026-12-03T21:34:15.8217920Z Preparing to unpack .../3-libipc-run-perl_20231003.0-1_all.deb ...
+2026-12-03T21:34:15.8362654Z Unpacking libipc-run-perl (20231003.0-1) ...
+2026-12-03T21:34:15.8618953Z Selecting previously unselected package libreadline-dev:amd64.
+2026-12-03T21:34:15.8740133Z Preparing to unpack .../4-libreadline-dev_8.2-4build1_amd64.deb ...
+2026-12-03T21:34:15.8748142Z Unpacking libreadline-dev:amd64 (8.2-4build1) ...
+2026-12-03T21:34:15.9001577Z Selecting previously unselected package libtime-duration-perl.
+2026-12-03T21:34:15.9123054Z Preparing to unpack .../5-libtime-duration-perl_1.21-2_all.deb ...
+2026-12-03T21:34:15.9413569Z Unpacking libtime-duration-perl (1.21-2) ...
+2026-12-03T21:34:15.9793825Z Selecting previously unselected package lua5.4.
+2026-12-03T21:34:15.9917442Z Preparing to unpack .../6-lua5.4_5.4.6-3build2_amd64.deb ...
+2026-12-03T21:34:15.9924056Z Unpacking lua5.4 (5.4.6-3build2) ...
+2026-12-03T21:34:16.0153097Z Selecting previously unselected package moreutils.
+2026-12-03T21:34:16.0271951Z Preparing to unpack .../7-moreutils_0.69-1_amd64.deb ...
+2026-12-03T21:34:16.0279438Z Unpacking moreutils (0.69-1) ...
+2026-12-03T21:34:16.0576222Z Selecting previously unselected package nasm.
+2026-12-03T21:34:16.0698407Z Preparing to unpack .../8-nasm_2.16.01-1build1_amd64.deb ...
+2026-12-03T21:34:16.0705087Z Unpacking nasm (2.16.01-1build1) ...
+2026-12-03T21:34:16.1154196Z Selecting previously unselected package ninja-build.
+2026-12-03T21:34:16.1276771Z Preparing to unpack .../9-ninja-build_1.11.1-2_amd64.deb ...
+2026-12-03T21:34:16.1356720Z Unpacking ninja-build (1.11.1-2) ...
+2026-12-03T21:34:16.2156672Z Setting up lua5.4 (5.4.6-3build2) ...
+2026-12-03T21:34:16.2212020Z update-alternatives: using /usr/bin/lua5.4 to provide /usr/bin/lua (lua-interpreter) in auto mode
+2026-12-03T21:34:16.2251608Z update-alternatives: using /usr/bin/luac5.4 to provide /usr/bin/luac (lua-compiler) in auto mode
+2026-12-03T21:34:16.2269774Z Setting up libio-pty-perl (1:1.20-1build2) ...
+2026-12-03T21:34:16.2292032Z Setting up libreadline-dev:amd64 (8.2-4build1) ...
+2026-12-03T21:34:16.2317937Z Setting up ninja-build (1.11.1-2) ...
+2026-12-03T21:34:16.2358661Z Setting up libipc-run-perl (20231003.0-1) ...
+2026-12-03T21:34:16.2400163Z Setting up nasm (2.16.01-1build1) ...
+2026-12-03T21:34:16.2427465Z Setting up libtime-duration-perl (1.21-2) ...
+2026-12-03T21:34:16.2476075Z Setting up gpp (2.28-1) ...
+2026-12-03T21:34:16.2495913Z Setting up build-essential (12.10ubuntu1) ...
+2026-12-03T21:34:16.2517429Z Setting up moreutils (0.69-1) ...
+2026-12-03T21:34:16.2540294Z Processing triggers for install-info (7.1-3build2) ...
+2026-12-03T21:34:16.3528329Z Processing triggers for man-db (2.12.0-4build2) ...
+2026-12-03T21:34:16.3548974Z Not building database; man-db/auto-update is not 'true'.
+2026-12-03T21:34:16.9929588Z 
+2026-12-03T21:34:16.9930147Z Running kernel seems to be up-to-date.
+2026-12-03T21:34:16.9930453Z 
+2026-12-03T21:34:16.9930583Z No services need to be restarted.
+2026-12-03T21:34:16.9930801Z 
+2026-12-03T21:34:16.9930918Z No containers need to be restarted.
+2026-12-03T21:34:16.9931133Z 
+2026-12-03T21:34:16.9931280Z No user sessions are running outdated binaries.
+2026-12-03T21:34:16.9931534Z 
+2026-12-03T21:34:16.9932110Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-03T21:34:18.0053342Z ##[group]Run python3 tests/test_production_build.py -v
+2026-12-03T21:34:18.0053682Z [36;1mpython3 tests/test_production_build.py -v[0m
+2026-12-03T21:34:18.0091444Z shell: /usr/bin/bash -e {0}
+2026-12-03T21:34:18.0091653Z env:
+2026-12-03T21:34:18.0091810Z   CC: cc
+2026-12-03T21:34:18.0091966Z   HOSTCC: cc
+2026-12-03T21:34:18.0092126Z   CXX: c++
+2026-12-03T21:34:18.0092273Z   HOSTCXX: c++
+2026-12-03T21:34:18.0092423Z   MAKE: make
+2026-12-03T21:34:18.0092639Z   PYTHONPATH: /home/runner/work/_temp/cowgol-build-metadata
+2026-12-03T21:34:18.0092965Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T21:34:18.0093302Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-03T21:34:18.0093628Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T21:34:18.0093924Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T21:34:18.0094222Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T21:34:18.0094541Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-03T21:34:18.0094798Z ##[endgroup]
+2026-12-03T21:37:10.8608533Z test_normal_aggregate_builds_without_reference_or_optional_cross_inputs (__main__.ProductionBuildTests.test_normal_aggregate_builds_without_reference_or_optional_cross_inputs) ... ok
+2026-12-03T21:37:10.8610165Z 
+2026-12-03T21:37:10.8610436Z ----------------------------------------------------------------------
+2026-12-03T21:37:10.8610842Z Ran 1 test in 172.600s
+2026-12-03T21:37:10.8610988Z 
+2026-12-03T21:37:10.8611184Z OK
+2026-12-03T21:37:10.8731707Z ##[group]Run make --version
+2026-12-03T21:37:10.8731961Z [36;1mmake --version[0m
+2026-12-03T21:37:10.8732181Z [36;1mpython3 tests/test_selected_build.py -v[0m
+2026-12-03T21:37:10.8769743Z shell: /usr/bin/bash -e {0}
+2026-12-03T21:37:10.8769954Z env:
+2026-12-03T21:37:10.8770107Z   CC: cc
+2026-12-03T21:37:10.8770261Z   HOSTCC: cc
+2026-12-03T21:37:10.8770436Z   CXX: c++
+2026-12-03T21:37:10.8770583Z   HOSTCXX: c++
+2026-12-03T21:37:10.8770738Z   MAKE: make
+2026-12-03T21:37:10.8770955Z   PYTHONPATH: /home/runner/work/_temp/cowgol-build-metadata
+2026-12-03T21:37:10.8771277Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T21:37:10.8771611Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-03T21:37:10.8771946Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T21:37:10.8772237Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T21:37:10.8772555Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T21:37:10.8772847Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-03T21:37:10.8773100Z ##[endgroup]
+2026-12-03T21:37:10.8834252Z GNU Make 4.3
+2026-12-03T21:37:10.8834541Z Built for x86_64-pc-linux-gnu
+2026-12-03T21:37:10.8834939Z Copyright (C) 1988-2020 Free Software Foundation, Inc.
+2026-12-03T21:37:10.8835548Z License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+2026-12-03T21:37:10.8836169Z This is free software: you are free to change and redistribute it.
+2026-12-03T21:37:10.8836483Z There is NO WARRANTY, to the extent permitted by law.
+2026-12-03T21:37:59.2159426Z test_cpm_build_does_not_require_the_reference_executor (__main__.SelectedBuildTests.test_cpm_build_does_not_require_the_reference_executor) ... ok
+2026-12-03T21:38:12.9392071Z test_cpm_package_inputs_exclude_references_and_match_native_stages (__main__.SelectedBuildTests.test_cpm_package_inputs_exclude_references_and_match_native_stages) ... ok
+2026-12-03T21:38:31.1068452Z test_dos_production_linker_is_separate_from_reference_executor (__main__.SelectedBuildTests.test_dos_production_linker_is_separate_from_reference_executor) ... ok
+2026-12-03T21:38:31.1342796Z test_every_existing_native_profile_has_inputs_and_missing_tools_fail (__main__.SelectedBuildTests.test_every_existing_native_profile_has_inputs_and_missing_tools_fail) ... ok
+2026-12-03T21:38:49.7433486Z test_fuzix_build_does_not_require_the_gpl_reference (__main__.SelectedBuildTests.test_fuzix_build_does_not_require_the_gpl_reference) ... ok
+2026-12-03T21:39:11.1923546Z test_pdp11_build_and_check_without_production_retro_tools (__main__.SelectedBuildTests.test_pdp11_build_and_check_without_production_retro_tools) ... ok
+2026-12-03T21:39:17.8962646Z test_selected_c_host_honors_cc_with_no_gcc_command (__main__.SelectedBuildTests.test_selected_c_host_honors_cc_with_no_gcc_command) ... ok
+2026-12-03T21:39:17.8964669Z 
+2026-12-03T21:39:17.8964927Z ----------------------------------------------------------------------
+2026-12-03T21:39:17.8965496Z Ran 7 tests in 126.967s
+2026-12-03T21:39:17.8965656Z 
+2026-12-03T21:39:17.8965757Z OK
+2026-12-03T21:39:17.9088099Z ##[group]Run python3 tests/test_platform_catalog.py -v
+2026-12-03T21:39:17.9088443Z [36;1mpython3 tests/test_platform_catalog.py -v[0m
+2026-12-03T21:39:17.9125194Z shell: /usr/bin/bash -e {0}
+2026-12-03T21:39:17.9125675Z env:
+2026-12-03T21:39:17.9125853Z   CC: cc
+2026-12-03T21:39:17.9126006Z   HOSTCC: cc
+2026-12-03T21:39:17.9126161Z   CXX: c++
+2026-12-03T21:39:17.9126314Z   HOSTCXX: c++
+2026-12-03T21:39:17.9126482Z   MAKE: make
+2026-12-03T21:39:17.9126705Z   PYTHONPATH: /home/runner/work/_temp/cowgol-build-metadata
+2026-12-03T21:39:17.9127029Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T21:39:17.9127361Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-03T21:39:17.9127687Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T21:39:17.9127979Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T21:39:17.9128267Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T21:39:17.9128599Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-03T21:39:17.9128853Z ##[endgroup]
+2026-12-03T21:39:17.9603405Z test_every_artifact_target_is_built_by_its_declared_workflow (__main__.PlatformCatalogTests.test_every_artifact_target_is_built_by_its_declared_workflow) ... ok
+2026-12-03T21:39:17.9633790Z test_every_artifact_upload_follows_identity_verification (__main__.PlatformCatalogTests.test_every_artifact_upload_follows_identity_verification) ... ok
+2026-12-03T21:39:17.9679958Z test_native_qualification_matches_every_configured_toolchain (__main__.PlatformCatalogTests.test_native_qualification_matches_every_configured_toolchain) ... ok
+2026-12-03T21:39:17.9680435Z 
+2026-12-03T21:39:17.9680571Z ----------------------------------------------------------------------
+2026-12-03T21:39:17.9680854Z Ran 3 tests in 0.009s
+2026-12-03T21:39:17.9680975Z 
+2026-12-03T21:39:17.9681040Z OK
+2026-12-03T21:39:17.9789476Z ##[group]Run actions/upload-artifact@v4
+2026-12-03T21:39:17.9789713Z with:
+2026-12-03T21:39:17.9789891Z   name: cowgol-selected-target-evidence
+2026-12-03T21:39:17.9790590Z   path: .obj/selected-build-test/*.log
+.obj/selected-build-test/receipt.json
+.obj/production-build-test/*.log
+.obj/production-build-test/receipt.json
+
+2026-12-03T21:39:17.9791112Z   if-no-files-found: warn
+2026-12-03T21:39:17.9791478Z   compression-level: 6
+2026-12-03T21:39:17.9791657Z   overwrite: false
+2026-12-03T21:39:17.9791831Z   include-hidden-files: false
+2026-12-03T21:39:17.9792019Z env:
+2026-12-03T21:39:17.9792167Z   CC: cc
+2026-12-03T21:39:17.9792313Z   HOSTCC: cc
+2026-12-03T21:39:17.9792471Z   CXX: c++
+2026-12-03T21:39:17.9792634Z   HOSTCXX: c++
+2026-12-03T21:39:17.9792788Z   MAKE: make
+2026-12-03T21:39:17.9793003Z   PYTHONPATH: /home/runner/work/_temp/cowgol-build-metadata
+2026-12-03T21:39:17.9793314Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T21:39:17.9793658Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-03T21:39:17.9793989Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T21:39:17.9794277Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T21:39:17.9794556Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-03T21:39:17.9794845Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-03T21:39:17.9795101Z ##[endgroup]
+2026-12-03T21:39:18.1211617Z (node:38334) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T21:39:18.1212177Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T21:39:18.1346114Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-03T21:39:18.1348393Z The least common ancestor is /home/runner/work/cowgol/cowgol/.obj. This will be the root directory of the artifact
+2026-12-03T21:39:18.1349122Z With the provided path, there will be 41 files uploaded
+2026-12-03T21:39:18.1354099Z Artifact name is valid!
+2026-12-03T21:39:18.1354511Z Root directory input is valid!
+2026-12-03T21:39:18.3718563Z Beginning upload of artifact content to blob storage
+2026-12-03T21:39:18.4366269Z (node:38334) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-03T21:39:18.4614100Z Uploaded bytes 71606
+2026-12-03T21:39:18.4742810Z Finished uploading artifact content to blob storage!
+2026-12-03T21:39:18.4743829Z SHA256 digest of uploaded artifact zip is 4f5ccde2da339305e557157f73c98d58b5f9e088e61d071abf00188842c51c8d
+2026-12-03T21:39:18.4744881Z Finalizing artifact upload
+2026-12-03T21:39:18.8364176Z Artifact cowgol-selected-target-evidence.zip successfully finalized. Artifact ID 15774668078
+2026-12-03T21:39:18.8365234Z Artifact cowgol-selected-target-evidence has been successfully uploaded! Final size is 71606 bytes. Artifact ID is 15774668078
+2026-12-03T21:39:18.8369877Z Artifact download URL: https://github.com/CrispStrobe/cowgol/actions/runs/47205872963/artifacts/15774668078
+2026-12-03T21:39:18.8551193Z Post job cleanup.
+2026-12-03T21:39:18.9516736Z (node:38347) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T21:39:18.9517627Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T21:39:18.9660722Z Post job cleanup.
+2026-12-03T21:39:19.0424877Z [command]/usr/bin/git version
+2026-12-03T21:39:19.0466488Z git version 2.56.1
+2026-12-03T21:39:19.0499895Z Temporarily overriding HOME='/home/runner/work/_temp/fd8e107b-bf31-4982-a5a9-1e9df74771d4' before making global git config changes
+2026-12-03T21:39:19.0500865Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T21:39:19.0504763Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cowgol/cowgol
+2026-12-03T21:39:19.0543375Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T21:39:19.0575268Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T21:39:19.0812801Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T21:39:19.0847779Z http.https://github.com/.extraheader
+2026-12-03T21:39:19.0862957Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-03T21:39:19.0890672Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T21:39:19.1131303Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T21:39:19.1171297Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T21:39:19.1528872Z Cleaning up orphan processes
+2026-12-03T21:39:19.1837567Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

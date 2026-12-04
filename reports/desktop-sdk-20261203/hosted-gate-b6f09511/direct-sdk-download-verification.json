@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "evidenceCommit": "f247a84ceaacbd6c58aa154f08cfb132deac849c",
+  "implementationHead": "b6f0951188ecd6ca52b7c9b35bdfedc9299471f3",
+  "method": "Read-only unauthenticated public GitHub raw downloads, rehashed against original audited SDK bytes",
+  "allPassed": true,
+  "downloads": [
+    {
+      "url": "https://github.com/CrispStrobe/cowgol/raw/f247a84ceaacbd6c58aa154f08cfb132deac849c/reports/desktop-sdk-20261203/hosted-linux-x86_64-b6f09511/cowgol-sdk-linux-x86_64-b6f09511.zip",
+      "expectedBytes": 737148,
+      "expectedSHA256": "c20b587fb97a50072e60e00d5d963729abc5a100f417932cfe4e22d9b0484e05",
+      "observedAt": "2026-12-03T20:05:48.959429+00:00",
+      "status": 200,
+      "bytes": 737148,
+      "sha256": "c20b587fb97a50072e60e00d5d963729abc5a100f417932cfe4e22d9b0484e05",
+      "contentType": "application/zip",
+      "passed": true
+    },
+    {
+      "url": "https://github.com/CrispStrobe/cowgol/raw/f247a84ceaacbd6c58aa154f08cfb132deac849c/reports/desktop-sdk-20261203/hosted-linux-aarch64-b6f09511/cowgol-sdk-linux-aarch64-b6f09511.zip",
+      "expectedBytes": 758508,
+      "expectedSHA256": "ae4f9032afd2c56b54dce293708334c36170ca6b1f41dbb2a549dbd107f323a4",
+      "observedAt": "2026-12-03T20:05:48.960302+00:00",
+      "status": 200,
+      "bytes": 758508,
+      "sha256": "ae4f9032afd2c56b54dce293708334c36170ca6b1f41dbb2a549dbd107f323a4",
+      "contentType": "application/zip",
+      "passed": true
+    },
+    {
+      "url": "https://github.com/CrispStrobe/cowgol/raw/f247a84ceaacbd6c58aa154f08cfb132deac849c/reports/desktop-sdk-20261203/hosted-macos-intel-b6f09511/cowgol-sdk-macos-x86_64-b6f09511.zip",
+      "expectedBytes": 321698,
+      "expectedSHA256": "49b612bdcebe306bd14af27e22b66f0cdd83fe683553ecd006a257c9305ae60f",
+      "observedAt": "2026-12-03T20:05:48.961368+00:00",
+      "status": 200,
+      "bytes": 321698,
+      "sha256": "49b612bdcebe306bd14af27e22b66f0cdd83fe683553ecd006a257c9305ae60f",
+      "contentType": "application/zip",
+      "passed": true
+    }
+  ],
+  "recordPreservation": "These successful observations were completed and returned before the execution environment became unavailable; this remote record preserves their observed values."
+}

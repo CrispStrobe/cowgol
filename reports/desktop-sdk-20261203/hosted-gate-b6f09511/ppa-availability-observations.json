@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-03T20:08:34.368188+00:00",
+  "url": "https://ppa.launchpadcontent.net/vriviere/ppa/ubuntu/dists/noble/InRelease",
+  "method": "read-only GET",
+  "purpose": "Spaced recovery check after two CI prerequisite failures; no further workflow retry while the official repository endpoint remains unavailable.",
+  "status": 503,
+  "reason": "Service Unavailable",
+  "earlierObservations": [
+    {
+      "observedAt": "2026-12-03T19:58:35.314800+00:00",
+      "status": 503,
+      "reason": "Service Unavailable"
+    },
+    {
+      "observedAt": "2026-12-03T19:41:05Z",
+      "status": 503,
+      "precision": "Summary retained to whole seconds"
+    }
+  ],
+  "recordPreservation": "Observed tool outcomes retained after local execution transport became unavailable. This record does not claim a general Launchpad service outage."
+}

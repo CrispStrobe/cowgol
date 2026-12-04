@@ -1,0 +1,10 @@
+test_both_native_executable_architectures (__main__.AppleCgenHostTests.test_both_native_executable_architectures) ... ok
+test_invalid_load_command_bounds_rejected (__main__.AppleCgenHostTests.test_invalid_load_command_bounds_rejected) ... ok
+test_native_host_runner_and_translation_controls (__main__.AppleCgenHostTests.test_native_host_runner_and_translation_controls) ... ok
+test_runtime_substitution_or_search_path_rejected (__main__.AppleCgenHostTests.test_runtime_substitution_or_search_path_rejected) ... ok
+test_wrong_abi_or_non_executable_rejected (__main__.AppleCgenHostTests.test_wrong_abi_or_non_executable_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.003s
+
+OK

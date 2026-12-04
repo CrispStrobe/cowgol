@@ -1,0 +1,78 @@
+name: Desktop SDK release assembly
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, labeled]
+    paths: &assembly-paths
+      - '.github/workflows/desktop-sdk-release.yml'
+      - '.github/workflows/desktop-cgen.yml'
+      - 'scripts/assemble-desktop-sdk-release.py'
+      - 'scripts/build-sjasmplus-oracle.py'
+      - 'scripts/desktop-sdk-driver.py'
+      - 'scripts/package-desktop-sdk.py'
+      - 'scripts/repository_metadata.py'
+      - 'tests/build.py'
+      - 'tests/*.good'
+      - 'tests/qualify_desktop_sdk.py'
+      - 'tests/qualify_apple_cgen.py'
+      - 'tests/test_desktop_sdk_driver.py'
+      - 'tests/test_desktop_sdk_release.py'
+      - 'tests/desktop-sdk-release/**'
+  push:
+    branches: [master]
+    paths: *assembly-paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}-${{ github.event.action == 'labeled' && format('label-{0}', github.event.label.name) || 'code' }}
+  cancel-in-progress: true
+
+jobs:
+  assemble:
+    if: >-
+      github.event_name != 'pull_request' ||
+      ((contains(github.event.pull_request.labels.*.name, 'ci:cross-host') ||
+        contains(github.event.pull_request.labels.*.name, 'ci:full')) &&
+       (github.event.action != 'labeled' || github.event.label.name == 'ci:cross-host' ||
+        github.event.label.name == 'ci:full'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            tests
+      - name: Exercise four-host assembly and refusal cases
+        run: python3 tests/test_desktop_sdk_release.py -v
+      # Retain the original, already-audited archive bytes even after Actions expires them.
+      - name: Fetch only the four original archived evidence files
+        uses: actions/checkout@v4
+        with:
+          ref: 1c3e76b4ddceada36bdf7e1b4d7efded62695c6e
+          path: reference-sdk
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /reports/desktop-sdk-20261203/hosted-linux-aarch64-b6f09511/original-artifact-15765032252.zip
+            /reports/desktop-sdk-20261203/hosted-linux-x86_64-b6f09511/original-artifact-15764949249.zip
+            /reports/desktop-sdk-20261203/hosted-macos-arm64-b6f09511/original-artifact-15768873628.zip
+            /reports/desktop-sdk-20261203/hosted-macos-intel-b6f09511/original-artifact-15763599153.zip
+      - name: Replay original producer archives and compare the four SDKs byte for byte
+        shell: bash
+        run: |
+          set -euo pipefail
+          inputs="$RUNNER_TEMP/inputs"
+          out="$RUNNER_TEMP/assembled"
+          mkdir "$inputs"
+          cp reference-sdk/reports/desktop-sdk-20261203/hosted-*-b6f09511/original-artifact-*.zip "$inputs/"
+          cp tests/desktop-sdk-release/historical-inputs.json "$inputs/inputs.json"
+          python3 scripts/assemble-desktop-sdk-release.py --version 0.0.0 \
+            --source-commit a97a731963c29822adfaa33318379e9234b9e6aa \
+            --source-tree bb512d66368bed3f42ea075525b5ae8d64a8867e \
+            --input-index "$inputs/inputs.json" --output "$out"
+          (cd "$out" && sha256sum --check SHA256SUMS && sha256sum --check "$GITHUB_WORKSPACE/tests/desktop-sdk-release/original-sdk.sha256")

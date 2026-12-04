@@ -1,0 +1,137 @@
+{
+  "head": "ed295e700efdbdda202e9a24933da4400e856221",
+  "expectedTree": "f1fbb13411ba262a55e6afaacdefec4c10fafc25",
+  "job": {
+    "id": 144848506277,
+    "run_id": 47275610682,
+    "workflow_name": "Native desktop Cgen SDKs",
+    "head_branch": "work/desktop-sdk-20261203",
+    "run_url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/runs/47275610682",
+    "run_attempt": 1,
+    "node_id": "CR_kwDOV--dLc8AAAAhuaTNpQ",
+    "head_sha": "ed295e700efdbdda202e9a24933da4400e856221",
+    "url": "https://api.github.com/repos/CrispStrobe/cowgol/actions/jobs/144848506277",
+    "html_url": "https://github.com/CrispStrobe/cowgol/actions/runs/47275610682/job/144848506277",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-04T05:40:33Z",
+    "started_at": "2026-12-04T05:49:53Z",
+    "completed_at": "2026-12-04T05:53:56Z",
+    "name": "desktop-cgen-macos-x86_64",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-04T05:49:54Z",
+        "completed_at": "2026-12-04T05:49:56Z"
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-04T05:49:56Z",
+        "completed_at": "2026-12-04T05:50:04Z"
+      },
+      {
+        "name": "Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-04T05:50:04Z",
+        "completed_at": "2026-12-04T05:50:04Z"
+      },
+      {
+        "name": "Run ./.github/actions/build-metadata",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-04T05:50:04Z",
+        "completed_at": "2026-12-04T05:50:08Z"
+      },
+      {
+        "name": "Install native build tools and select the explicit Apple provider",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-04T05:50:08Z",
+        "completed_at": "2026-12-04T05:50:18Z"
+      },
+      {
+        "name": "Check host and image rejection controls",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-04T05:50:18Z",
+        "completed_at": "2026-12-04T05:50:24Z"
+      },
+      {
+        "name": "Require actual native host, original-source fixed points and every fixture",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-12-04T05:50:24Z",
+        "completed_at": "2026-12-04T05:51:15Z"
+      },
+      {
+        "name": "Check native Cgen file failure and recovery behavior",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8,
+        "started_at": "2026-12-04T05:51:15Z",
+        "completed_at": "2026-12-04T05:51:20Z"
+      },
+      {
+        "name": "Build and execute the extracted SDK after hiding and relocating its producer",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9,
+        "started_at": "2026-12-04T05:51:20Z",
+        "completed_at": "2026-12-04T05:53:47Z"
+      },
+      {
+        "name": "Preserve source-bound Apple and SDK receipts",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10,
+        "started_at": "2026-12-04T05:53:47Z",
+        "completed_at": "2026-12-04T05:53:50Z"
+      },
+      {
+        "name": "Post Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 19,
+        "started_at": "2026-12-04T05:53:50Z",
+        "completed_at": "2026-12-04T05:53:51Z"
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 20,
+        "started_at": "2026-12-04T05:53:51Z",
+        "completed_at": "2026-12-04T05:53:52Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 21,
+        "started_at": "2026-12-04T05:53:52Z",
+        "completed_at": "2026-12-04T05:53:52Z"
+      }
+    ],
+    "check_run_url": "https://api.github.com/repos/CrispStrobe/cowgol/check-runs/144848506277",
+    "labels": [
+      "macos-15-intel"
+    ],
+    "runner_id": 1000548907,
+    "runner_name": "GitHub Actions 1000548907",
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions",
+    "workflow": "Native desktop Cgen SDKs"
+  }
+}

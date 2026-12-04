@@ -29,8 +29,8 @@ An unrelated label leaves the active code run and other area runs alone.
 The optional external assembler comparisons require their own label or a
 manual dispatch. A manual dispatch also runs the complete host matrix.
 
-**Batch merges.** Pushes to `master` and `main` run the routine
-qualification workflows matching the changed paths. Merge related work
+**Batch merges.** Pushes to `master` run the routine qualification workflows
+matching the changed paths. The `main` mirror skips push qualification. Merge related work
 through one integration PR per area.
 
 **Fold PRs.** Before opening a PR, check for an open PR in the same area and
