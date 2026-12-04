@@ -26,11 +26,10 @@ desktop and browser toolchain. [PLAN](../PLAN.md#next-milestone-integrated-em44-
 records dated branch/PR state and links the current continuation above its
 retained historical snapshots. Publication safety #63, evidence #64/#58 and
 EM44 file-write handling #65 remain part of the integrated baseline.
-ACK already supplies public EM44 Wasm ingress and a runner through
-[#133](https://github.com/CrispStrobe/ack/pull/133) and
-[#135](https://github.com/CrispStrobe/ack/pull/135), with Node execution
-evidence. Cowgol still needs its portable EM producer and complete packaged
-browser execution; supplier API availability alone does not close EM05.
+Cowgol's [portable EM compiler](ack-em-wasm.md) feeds both EM44 and EM22
+into ACK's Wasm linker and full interpreter. The [browser qualification](../reports/em-browser-20261204/README.md)
+records the extracted packages and executions in three browser engines.
+EM05 still requires versioned delivery and downstream consumer integration.
 
 The initial planning observation inspected Cowgol base
 `967d2cd42d8f3afe20ab582e8c6c1451bfbd35e5`, with main/master aligned.
@@ -566,13 +565,12 @@ EM-source facade/encoding/linking/execution stages; Cowgol for portable emitter
 and runtime packages; consumer for application integration.
 Dependencies: EM01/EM02, SC02/SC05/SC07.
 
-Build the real Cowgol EM frontend/backend/linker/runtime stages for portable
-use, pin ACK's implemented public EM44 ingress/runner and its supported
-runtime/profile selector, then run the complete advertised chain in a worker.
-ACK's #133/#135 Node evidence is a supplier starting point; Cowgol browser
-producer, asset closure, actual browser execution and consumer adoption still
-need their own receipts. Additional models or source-language entry points
-must be negotiated explicitly rather than inferred from the EM44 API.
+The [packaged EM44/EM22 route](ack-em-wasm.md) ships a frontend, backend,
+linker and runtime for each model. Page and worker tests run the signed
+arithmetic fixture through the pinned ACK compiler and full interpreter.
+Mixed Cowgol/C browser linking, consumer adoption and the versioned product
+release remain open. Additional models and source-language entry points
+require their own supplier support and qualification.
 Full interpreter and compact EMVM have different instruction/runtime scopes;
 declare which is used. A returned EM file is not an application WASM module.
 

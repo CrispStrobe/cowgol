@@ -14,10 +14,11 @@ Cowgol is a small-system language and compiler toolchain spanning historical com
 | Build compiler tools from the self-hosted sources | [Normal native build](native-host-build.md), [compatibility builds](building.md), [compiler internals](toolchain.md), [object file format](coofile.md) |
 | Rebuild the C-hosted compiler and bootstrap without optional target tools | [Isolated core and bootstrap builds](core-build.md) |
 | Discover target IDs, prerequisites and output formats | [Build and artifact catalog](brickwright-builds.md), [machine-readable catalog](brickwright-targets.json) |
+| Compile and run EM22 or EM44 in a browser page or worker | [Cowgol and ACK Wasm packages](ack-em-wasm.md), [browser qualification](../reports/em-browser-20261204/README.md) |
 | Compile or run the compiler in a browser | [WebAssembly applications and compiler tools](brickwright-wasm.md) |
 | Compile native CP/M entirely in a browser and execute on the existing Z80 machine | [Portable CP/M compiler and bw-board](wasm-cpm-board.md) |
 | Replay native COM programs in Node, a browser, or a worker | [CP/M WASM reference emulator](cpmemu-wasm.md) — separate GPL v2 tool with exact file/console replay |
-| Emit readable EM or run a Cowgol EM44 program | [Current ACK EM44 backend](ack-em-backend.md), [planned versioned full-EM runner and reference](ack-em-roadmap.md#package-the-full-em-runner-and-reference) |
+| Emit readable EM or run a Cowgol EM program | [EM44 destinations](ack-em-backend.md), [EM22 destinations](ack-em22-backend.md), [full-EM runner and reference roadmap](ack-em-roadmap.md#package-the-full-em-runner-and-reference) |
 
 ## Target guides
 
@@ -43,9 +44,9 @@ The `brickwright/` make namespace and many guide filenames retain their historic
 
 - [Qualification and regression workflow](qualification.md): what a passing check establishes, local execution commands, CI selection, corpus-driven fixes and artifact verification.
 - [Development plan](../PLAN.md): prioritized task index and completed portable-compiler foundation.
-- [ACK EM44 backend](ack-em-backend.md): direct EM output, full-interpreter and Linux i386 builds, mixed Cowgol/C calls and checked file/output behavior.
-- [ACK EM and shared toolchain roadmap](ack-em-roadmap.md): the implemented EM44 pilot and planned compact/portable profiles, exact 64-bit values, wider machine models and native64 adoption, plus shared host, debugging, build and qualification work.
-- [Integrated EM44 and desktop delivery](ack-em-roadmap.md#integrated-em44-and-desktop-delivery): combined-source acceptance, EM22 reconciliation, Cgen desktop SDKs/applications, complete browser EM production and durable releases. Linux RV64, FreeBSD and RP2350 remain use-case-gated follow-ons.
+- The [EM44](ack-em-backend.md) and [EM22](ack-em22-backend.md) guides cover the interpreter, native destinations, mixed Cowgol/C calls and destination-specific I/O.
+- The [shared toolchain roadmap](ack-em-roadmap.md) covers portable EM22/EM44 toolchains, exact 64-bit values, wider machine models and native64 outputs.
+- The [EM and desktop delivery milestones](ack-em-roadmap.md#integrated-em44-and-desktop-delivery) cover Cgen desktop SDKs, browser EM production and versioned releases. Linux RV64, FreeBSD and RP2350 remain use-case-gated follow-ons.
 - [Production and reference dependencies](production-dependencies.md): current provider roles, package contents and remaining dependency work.
 - [Source reproducibility](source-reproducibility.md): deterministic generation, source reconstruction and bootstrap checks.
 - [WASM, target and dependency roadmap](wasm-portability-roadmap.md): scoped implementation tasks, code entry points, dependencies and definitions of done for all target families.
