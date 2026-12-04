@@ -3,7 +3,7 @@
 // scripts/build-em-wasm-tools.py.
 //
 // The result is readable ACK EM, the same bytes scripts/build-em.py produces
-// natively. Encode, link and run it with ACK's WASM package:
+// natively. For a target in ackTargets, use ACK's Wasm package:
 //   compiler.compile({language: 'em', model, runtime: 'c', target, files: {'program.e': em}})
 import createFrontend44 from './cowfe-em44.mjs';
 import createBackend44 from './cowbe-em44.mjs';
@@ -109,8 +109,8 @@ export const cowgolEmModels = Object.freeze({
  * runtime: parsed runtime.json; omitted in browsers to fetch the sibling file.
  * loadWasm(name): optional async provider of Uint8Array bytes for a stage.
  *
- * Returns {em: Uint8Array, model, diagnostics, includeOrder}. This is EM
- * text, not an executable: pass it to ACK's externalEm ingress.
+ * Returns {em: Uint8Array, model, target, diagnostics, includeOrder}.
+ * The selected target identifies the linker profile of the readable EM.
  */
 export async function compileCowgolEm(source, options = {}) {
   if (typeof source !== 'string') throw new TypeError('source must be a string');
@@ -215,5 +215,5 @@ export async function compileCowgolEm(source, options = {}) {
   if (stc89 && !STC89_LAYOUT.test(new TextDecoder().decode(em.subarray(header.length, header.length + 96)))) {
     throw new CowgolCompileError('cowlink-stc89', 0, ['cowlink did not produce the STC89 memory profile']);
   }
-  return { em: Uint8Array.from(em), model, diagnostics: allDiagnostics, includeOrder: directories };
+  return { em: Uint8Array.from(em), model, target, diagnostics: allDiagnostics, includeOrder: directories };
 }

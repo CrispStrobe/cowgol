@@ -4,9 +4,9 @@
 stages (`cowfe`, `cowbe` and `cowlink` for each model, plus an STC89 board linker) as WebAssembly
 modules, with a host module, `cowgol-em.mjs`, that runs them in a browser,
 a worker or Node. The package turns Cowgol source into readable ACK EM,
-the same bytes `scripts/build-em.py` writes natively. It stops there:
-encoding, linking and running the EM belong to ACK's own WebAssembly
-package, through its external-EM ingress (ACK `doc/EXTERNAL-EM.md`).
+the same bytes `scripts/build-em.py` writes natively. ACK's WebAssembly package
+encodes and links the six general destinations through its external-EM
+ingress (ACK `doc/EXTERNAL-EM.md`). Native ACK links the STC89 board module.
 
 ```js
 import { compileCowgolEm } from './cowgol/cowgol-em.mjs';
@@ -60,7 +60,7 @@ compiles each stage's generated C with `emcc`, and wraps each model's
 
 ## Host
 
-`compileCowgolEm(source, options)` returns `{em, model, diagnostics,
+`compileCowgolEm(source, options)` returns `{em, model, target, diagnostics,
 includeOrder}`; `em` is a `Uint8Array`. Options:
 
 * `model`: `em44` (default) or `em22`.

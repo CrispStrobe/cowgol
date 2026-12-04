@@ -109,6 +109,7 @@ for (const model of ['em44', 'em22']) {
     const result = await compile({ model, filename: 'src/main.cow', files: { 'lib/x.coh': '#' },
       includePaths: ['lib', '.'] });
     assert.equal(result.model, model);
+    assert.equal(result.target, model);
     assert.equal(new TextDecoder().decode(result.em), HEADERS[model] + ' exp $main\n');
     assert.deepEqual(calls.map(call => call.stage), ['cowfe', 'cowbe', 'cowlink'].map(stage => `${stage}-${model}`));
     const runtimeDirectory = model === 'em44' ? '/cowgol/rt/em/' : '/cowgol/rt/em22/';
@@ -198,6 +199,7 @@ test('the STC89 profile selects one board linker, the shared EM22 stages and the
   const result = await compile({ model: 'em22', target: 'stc89', runtime: boardRuntime(),
     includePaths: ['custom'], loadWasm: async name => { names.push(name); return new Uint8Array([0]); } },
     { cowfe: 'board-headers' });
+  assert.equal(result.target, 'stc89');
   assert.deepEqual(names, ['cowfe-em22', 'cowbe-em22', 'cowlink-stc89']);
   assert.deepEqual(calls.map(call => call.stage), names);
   assert.deepEqual(result.includeOrder, ['/work/', '/cowgol/rt/', '/cowgol/rt/em22/',

@@ -203,7 +203,7 @@ def main(argv=None):
             after = REPOSITORY.snapshot(ROOT)
             manifest = {
                 "schemaVersion": 1, "target": "cowgol-em-wasm-tools", "models": list(MODELS),
-                "output": "readable ACK EM; encode, link and run it with ACK's WASM package (externalEm)",
+                "output": "readable ACK EM for the selected target",
                 "readableEmProfiles": {"stc89": {"model": "em22", "linker": "cowlink-stc89",
                                                    "includeDirectory": "/cowgol/" + STC89_RUNTIME}},
                 "ackInvocation": {"language": "em", "runtime": "c",

@@ -246,6 +246,16 @@ jobs:
         run: |
           source .obj/emsdk/emsdk_env.sh
           python3 scripts/build-em-wasm-tools.py --jobs "$(nproc)" -o dist/em-wasm-tools
+      - name: Compare the STC89 catalog module from the packaged Wasm and native stages
+        run: |
+          python3 scripts/build-em.py --model em22 --target stc89 -o "$RUNNER_TEMP/stc89-native.e" examples/brickwright/stc89c52rc.cow
+          node tests/em/compare-stc89-wasm.mjs dist/em-wasm-tools examples/brickwright/stc89c52rc.cow "$RUNNER_TEMP/stc89-native.e"
+      - name: Preserve the native STC89 module for browser comparisons
+        uses: actions/upload-artifact@v4
+        with:
+          name: stc89-native-em
+          path: ${{ runner.temp }}/stc89-native.e
+          if-no-files-found: error
       - name: Qualify the browser path with ACK's WASM compiler and runners
         if: success() || failure()
         run: |
@@ -320,6 +330,10 @@ jobs:
         with:
           name: cowgol-em-wasm-tools
           path: dist/em-wasm-tools
+      - uses: actions/download-artifact@v4
+        with:
+          name: stc89-native-em
+          path: .obj/stc89-reference
       - *fetch-ack-wasm
       - name: Install the browser
         run: |
@@ -330,6 +344,7 @@ jobs:
           python tests/em/check_browser.py --browser ${{ matrix.browser }}
           --cowgol-package dist/em-wasm-tools --ack-package "$RUNNER_TEMP/ack-wasm"
           --cowgol-revision "$GITHUB_SHA" --ack-revision "$ACK_WASM_REVISION"
+          --stc89-reference .obj/stc89-reference/stc89-native.e
           --output .obj/em-browser-${{ matrix.browser }}.json
       - uses: actions/upload-artifact@v4
         with:
