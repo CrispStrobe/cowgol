@@ -150,6 +150,21 @@ test('output for another model is refused', async () => {
     error.stage === 'cowlink-em22' && /did not produce an EM22 module/.test(error.message));
 });
 
+for (const [model, other] of [['em44', 'em22'], ['em22', 'em44']]) {
+  test(`${model} binds the runtime directory and EM header to its compiler stages`, async () => {
+    for (const field of ['runtime', 'header']) {
+      const bundle = runtime();
+      bundle.models[model][field] = bundle.models[other][field];
+      await assert.rejects(compile({ model, runtime: bundle }), {
+        name: 'TypeError', message: 'runtime bundle does not match model ' + model,
+      });
+      assert.deepEqual(calls, []);
+    }
+    const result = await compile({ model });
+    assert.ok(new TextDecoder().decode(result.em).startsWith(HEADERS[model]));
+  });
+}
+
 test('loadWasm supplies each stage binary by name', async () => {
   const names = [];
   await compile({ model: 'em22', loadWasm: async name => { names.push(name); return new Uint8Array([name.length]); } });

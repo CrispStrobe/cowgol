@@ -109,7 +109,9 @@ export const cowgolEmModels = Object.freeze({
 export async function compileCowgolEm(source, options = {}) {
   if (typeof source !== 'string') throw new TypeError('source must be a string');
   const model = options.model ?? 'em44';
-  if (!Object.hasOwn(cowgolEmModels, model)) throw new TypeError('unsupported Cowgol EM model: ' + model);
+  if (typeof model !== 'string' || !Object.hasOwn(cowgolEmModels, model)) {
+    throw new TypeError('unsupported Cowgol EM model: ' + String(model));
+  }
   const includes = options.includePaths ?? [];
   if (!Array.isArray(includes)) throw new TypeError('includePaths must be an array');
   const loadWasm = options.loadWasm;
@@ -119,10 +121,13 @@ export async function compileCowgolEm(source, options = {}) {
   const includeDirectories = includes.map(includeDirectory);
   const runtime = await loadRuntime(options);
   const contract = runtime.models[model];
-  if (!contract || typeof contract.runtime !== 'string' || typeof contract.header !== 'string') {
-    throw new TypeError('runtime bundle does not describe model ' + model);
+  const runtimeDirectory = model === 'em44' ? '/cowgol/rt/em' : '/cowgol/rt/em22';
+  const { word, pointer } = cowgolEmModels[model];
+  const modelHeader = ` mes 2,${word},${pointer}`;
+  if (contract?.runtime !== runtimeDirectory || contract.header !== modelHeader) {
+    throw new TypeError('runtime bundle does not match model ' + model);
   }
-  const runtimeObject = runtime.files[contract.runtime + '/cowgol.coo'];
+  const runtimeObject = runtime.files[runtimeDirectory + '/cowgol.coo'];
   if (!(runtimeObject instanceof Uint8Array)) throw new TypeError('runtime bundle is missing the ' + model + ' object');
   const allDiagnostics = [];
 
@@ -158,7 +163,7 @@ export async function compileCowgolEm(source, options = {}) {
   // The include order of scripts/build-em.py: the source directory, the
   // common runtime, the model runtime, then the caller's directories.
   const sourceDirectory = filename.slice(0, filename.lastIndexOf('/') + 1);
-  const directories = [...new Set([sourceDirectory, '/cowgol/rt/', contract.runtime + '/', ...includeDirectories])];
+  const directories = [...new Set([sourceDirectory, '/cowgol/rt/', runtimeDirectory + '/', ...includeDirectories])];
   // cowfe also searches its current directory; bind it to the source
   // directory so an undeclared project-root file cannot shadow the runtime.
   const cob = await tool('cowfe', [...directories.map(path => '-I' + path), filename, '/out/program.cob'],
@@ -167,7 +172,7 @@ export async function compileCowgolEm(source, options = {}) {
     [['/out/program.cob', cob]], '/out/program.coo');
   const em = await tool('cowlink', ['-o', '/out/program.e', '/out/program.coo', '/out/cowgol.coo'],
     [['/out/program.coo', coo], ['/out/cowgol.coo', runtimeObject]], '/out/program.e');
-  const header = new TextEncoder().encode(contract.header + '\n');
+  const header = new TextEncoder().encode(modelHeader + '\n');
   if (em.length > MAX_MODULE_BYTES || em.length < header.length ||
       header.some((byte, index) => em[index] !== byte)) {
     throw new CowgolCompileError('cowlink-' + model, 0, ['cowlink did not produce an ' + model.toUpperCase() + ' module']);
