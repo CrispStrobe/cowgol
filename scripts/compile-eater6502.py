@@ -2,7 +2,7 @@
 """Compile a Cowgol program to the canonical Brickwright EATER6502 ROM.
 
 This is the real 65C02 backend and board-specific linker/runtime. Building
-the tools requires the upstream build dependencies plus 64tass; see
+the tools requires the upstream build dependencies and a final assembler; see
 doc/brickwright.md. A failed build leaves an existing output untouched.
 """
 
@@ -41,7 +41,11 @@ def parse_args(argv=None):
     parser.add_argument("-o", "--output", type=Path)
     parser.add_argument("--emit", choices=("rom", "asm"), default="rom")
     parser.add_argument("-I", "--include", action="append", type=Path, default=[])
-    parser.add_argument("--assembler", default=os.environ.get("TASS64", "64tass"))
+    parser.add_argument("--assembler-provider", choices=("64tass", "ca65"), default="64tass",
+                        help="final ROM assembly provider (default: 64tass)")
+    parser.add_argument("--assembler", help="override the selected provider's assembler executable")
+    parser.add_argument("--ld65", default=os.environ.get("LD65", "ld65"),
+                        help="linker for --assembler-provider ca65")
     parser.add_argument("--build-only", action="store_true")
     parser.add_argument("--no-build", action="store_true", help="use previously built compiler tools")
     parser.add_argument("--labels", type=Path, help="also save assembler labels for a ROM build")
@@ -86,8 +90,14 @@ def main(argv=None):
             if args.emit == "asm":
                 assembly.replace(output)
                 return 0
-            run([args.assembler, "--quiet", "--long-branch", "--ascii", "--case-sensitive",
-                 "--nostart", "--labels", labels, "-o", rom, assembly], args.verbose)
+            if args.assembler_provider == "ca65":
+                from eater6502_ca65 import assemble
+                assemble(assembly, rom, labels, args.assembler or os.environ.get("CA65", "ca65"),
+                         args.ld65, run, args.verbose)
+            else:
+                run([args.assembler or os.environ.get("TASS64", "64tass"), "--quiet", "--long-branch",
+                     "--ascii", "--case-sensitive", "--nostart", "--labels", labels, "-o", rom, assembly],
+                    args.verbose)
             data = rom.read_bytes()
             if len(data) != 32768 or int.from_bytes(data[-4:-2], "little") != 0x8000:
                 raise ValueError("EATER6502 compiler did not produce a 32 KiB ROM with reset at $8000")
