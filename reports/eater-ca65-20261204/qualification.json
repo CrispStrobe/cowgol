@@ -1,6 +1,6 @@
 {
   "date": "2026-12-04",
-  "sourceRevision": "ed6f1b215236b4affddc5b6b61598d7dc3354da6",
+  "sourceRevision": "4d5e37c7d8fd51e02f77b6088a24bc5931b2b684",
   "boardRevision": "d21d6d8b819263eb08231134b7556efa82289a90",
   "tools": {
     "64tass": {
@@ -18,8 +18,8 @@
   },
   "sourceChecksums": {
     "scripts/compile-eater6502.py": "ba0fec32184a23605a58a5b8a2dacd5d4c88b2b823e2711cb9d796ffbd555a8c",
-    "scripts/eater6502_ca65.py": "454f65bb5987e9c82f30567d0b7f1d78532df9552a8401a6cbd98deaeb66812f",
-    "tests/test_eater6502.py": "6a4f3f7cb8bd5f3db2d5bf2398205929b62ab6e5b217f58355f6552a3b7e20ac",
+    "scripts/eater6502_ca65.py": "8a2f98c90323c1fe9c1658350597d0a2142a5720de4b5ac16121ca2c18e9f553",
+    "tests/test_eater6502.py": "a78c6c2fa6ad4604c5f9b270ca28541e0cb85f1661bbbece1bd16674a582ec45",
     "tests/eater6502-run.mjs": "6fad79c3478282f230babeef8264b02006daaeed51c5686e461bfb8f8dea2dcc"
   },
   "commands": [
@@ -39,12 +39,12 @@
   "programs": [
     {
       "test": "test_branch_distances_and_cascading_promotion",
-      "sourceSha256": "d2bb1a4402155d43b502fd234d14da541b808f8e2a28e40ec0e4233a7937101c",
+      "sourceSha256": "4f67533380b6d442ca91a78e9128aca08b443d8c89a9edbcb405456c9962be4b",
       "acceptedByBoth": true,
       "romBytes": 32768,
       "romSha256": "69c83a9ee4f164a277c5655ddfb90cb0d5e0a9422312ee7ee4ee373f543f9fae",
       "referenceRomSha256": "69c83a9ee4f164a277c5655ddfb90cb0d5e0a9422312ee7ee4ee373f543f9fae",
-      "labelCount": 23,
+      "labelCount": 24,
       "labelAddressesIdentical": true,
       "vectorBytes": "2f8100802f81",
       "machine": {
