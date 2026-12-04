@@ -2,19 +2,25 @@
 
 ## Browser compiler for the STC89C52RC — 4 December 2026
 
-The next EM05 increment builds on the native STC89 provider in
-[PR #100](https://github.com/CrispStrobe/cowgol/pull/100) and the combined
-toolchain changes in [PR #99](https://github.com/CrispStrobe/cowgol/pull/99).
-Cowgol owns the first step, compiling the catalog source into a readable EM22
-module using the board's headers, 32-byte heap and board-specific linker.
-Compare the module from the packaged Wasm stages in Node, a browser page and
-a dedicated worker against the native compiler's output. Then link those bytes
-with native ACK and run the resulting firmware on the STC89C52RC model.
+The clean [seven-stage Wasm compiler](reports/stc89-ack-20261204/wasm/README.md)
+in [PR #100](https://github.com/CrispStrobe/cowgol/pull/100) produces the
+STC89C52RC board module in Node, browser pages and dedicated module workers.
+Six program/profile combinations matched native Cowgol byte-for-byte in seven
+contexts. Native ACK linked the four board modules returned by the WebKit
+worker at two optimization settings. All eight firmware images matched the
+native path and passed their UART and guest-status checks on the board model.
 
-A browser-only HEX build also needs ACK's external-EM interface to accept
-the STC89 destination and board C services. The current supplier exposes six
-general EM destinations. The native provider and firmware measurements below
-supply the comparison for this increment.
+For browser-only HEX delivery, qualify the STC89 destination in ACK's
+external-EM interface, including mixed EM and the board C services. The
+current browser supplier supports six general destinations. Physical board
+qualification, catalog promotion and downstream adoption remain open.
+
+At the start of this increment, the fork had 198 branch heads and two open
+PRs. The fifteen topic PRs folded into [#99](https://github.com/CrispStrobe/cowgol/pull/99)
+were already represented in that batch. #100 starts from its `9f4ce8e5` head.
+Both integration branches pointed to `5ce58e2f`. The [execution record](reports/stc89-ack-20261204/wasm/qualification.json)
+identifies the actual compiler, references and programs. Hosted acceptance
+is tracked on the current PR heads.
 
 ## STC89C52RC with the EM22 compiler — 4 December 2026
 
@@ -31,7 +37,7 @@ Exhaustion tests uncovered two shared allocator bugs. Freeing the final
 allocated block now restores the free list, and requests that overflow during
 alignment are refused. Five larger test programs still exceed the board's
 data budget. The SDCC catalog provider remains the default. Physical hardware,
-broader capacity comparisons and browser compilation remain open.
+broader capacity comparisons and a browser-only HEX link remain open.
 
 The branch starts at `9f4ce8e5` on [PR #99](https://github.com/CrispStrobe/cowgol/pull/99).
 The intake counted 197 remote heads and verified that the folded provider and
