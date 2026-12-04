@@ -45,8 +45,15 @@ def assemble(assembly, candidate, debug, model, work):
         lines.extend(program_line(line))
     config, obj = work / "flat.cfg", work / "program.o"
     config.write_text(CONFIG)
-    assemble_with_branches(ca65, lines, work / "program.s", obj, False, reuse_jumps=True)
+    private = assemble_with_branches(ca65, lines, work / "program.s", obj, False, reuse_jumps=True)
     subprocess.run([ld65, "-C", config, "-o", candidate, "-Ln", debug, obj], check=True)
+
+    # ld65's debug map includes bare source labels as well as exported names.
+    # Drop only labels allocated by this translation. The collision-free
+    # prefix preserves identically spelled user labels from other sources.
+    if private:
+        symbols = debug.read_text().splitlines(keepends=True)
+        debug.write_text("".join(line for line in symbols if line.split()[-1].removeprefix(".") not in private))
 
     if not candidate.stat().st_size:
         raise ValueError("ld65 emitted an empty BBC Tube binary")

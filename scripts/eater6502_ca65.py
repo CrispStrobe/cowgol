@@ -134,7 +134,7 @@ def long_branch(op, target):
     return [*skip, "    jmp " + target]
 
 
-def assemble_with_branches(ca65, lines, source, obj, verbose, reuse_jumps=False):
+def assemble_with_branches(ca65, lines, source, obj, verbose, *, reuse_jumps=False):
     # Begin with the shortest forms. Each pass promotes only branches for
     # which the actual assembler reports an out-of-range displacement.
     aliases = branch_aliases(lines) if reuse_jumps else {}
@@ -172,7 +172,8 @@ def assemble_with_branches(ca65, lines, source, obj, verbose, reuse_jumps=False)
         if not result.returncode:
             if verbose and result.stderr:
                 sys.stderr.write(result.stderr)
-            return
+            return {prefix + str(index) for index, (_, op, _) in promoted.items()
+                    if reuse_jumps and op != "bra"}
         old_count = len(promoted)
         for message in result.stderr.splitlines():
             error = re.fullmatch(re.escape(str(source)) + r"\((\d+)\): Error: Range error(?: \(.*\))?", message)
