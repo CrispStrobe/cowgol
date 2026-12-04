@@ -198,7 +198,7 @@ def validate(root, inventory):
     native_module = module(root / "native_targets.py", "cowgol_dependency_native")
     native = native_module.NATIVE_TARGETS
     provider_labels = {"lx386": "Linux i386", "lxthumb2": "Linux ARM"}
-    same_keys("native provider selections", inventory["nativeProviderSelections"], provider_labels)
+    same_keys("native provider selections", inventory["nativeProviderSelections"], {*provider_labels, "bbc"})
     for name, label in provider_labels.items():
         provider = inventory["nativeProviderSelections"][name]
         if (provider["default"] != getattr(native_module, f"DEFAULT_{name.upper()}_PROVIDER") or
@@ -213,6 +213,20 @@ def validate(root, inventory):
             if (literal_call_default(root / f"scripts/link-{name}.py", selector) != expected or
                     literal_call_default(root / "config.py", selector) != expected):
                 raise ValueError(f"{label} provider executable defaults changed")
+    bbc = inventory["nativeProviderSelections"]["bbc"]
+    if (bbc["default"] != native_module.DEFAULT_BBC_PROVIDER or
+            bbc["providers"] != normalize(native_module.BBC_PROVIDERS) or
+            bbc["targets"] != list(native_module.BBC_TARGETS)):
+        raise ValueError("BBC Tube provider selection changed; review its component mapping")
+    if (bbc["default"] != "64tass" or bbc["productionComponents"] != ["cowgol", "64tass"] or
+            bbc["alternateProductionComponents"] != ["cowgol", "cc65-tools"] or
+            bbc["referenceComponents"] != ["lib6502"]):
+        raise ValueError("BBC Tube production, alternate or reference components changed")
+    component_ids("BBC optional native provider", bbc["alternateProductionComponents"], nonempty=True)
+    for suffix, expected in (("CA65", "ca65"), ("LD65", "ld65")):
+        if (literal_call_default(root / "scripts/bbc6502_ca65.py", suffix) != expected or
+                literal_call_default(root / "config.py", suffix) != expected):
+            raise ValueError("BBC Tube provider executable defaults changed")
     normal = inventory["normalBuild"]
     production_targets = declared_production_targets(root)
     if normal["configuredTargets"] != sorted(production_targets):

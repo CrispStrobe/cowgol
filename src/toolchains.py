@@ -8,6 +8,10 @@ from build.ab import (
     filenameof,
 )
 from build.c import cprogram, host_toolchain_inputs
+from functools import partial
+import os
+import shlex
+import shutil
 from os.path import *
 from types import SimpleNamespace
 from build.tass64 import tass64
@@ -98,6 +102,27 @@ def buildgasamigacpm(self, name, srcs: Targets = None):
 @Rule
 def buildtass64(self, name, srcs: Targets = None):
     tass64(replaces=self, srcs=srcs)
+
+
+@Rule
+def buildbbcca65(self, name, target, srcs: Targets = None):
+    # Ninja must see a changed executable selection. Resolve it here while
+    # relative paths and PATH entries still refer to the invocation directory.
+    tools = [os.path.abspath(shutil.which(os.environ.get(name, fallback)))
+             for name, fallback in (("CA65", "ca65"), ("LD65", "ld65"))]
+    environment = shlex.join(["env", "CA65=" + tools[0], "LD65=" + tools[1]])
+    simplerule(
+        replaces=self,
+        ins=[*srcs, "scripts/bbc6502_ca65.py", "scripts/eater6502_ca65.py"],
+        outs=["=" + self.localname + ".bin"],
+        commands=[environment + " $(PYTHON) $[ins[1]] --target " + target + " $[ins[0]] -o $[outs[0]]"],
+        deps=host_toolchain_inputs(),
+        label="ASM-CA65-BBC",
+    )
+
+
+def bbc_assembler(target):
+    return partial(buildbbcca65, target=target) if config.bbc_provider == "ca65" else buildtass64
 
 
 def buildcowasmimpl(self, asm):
@@ -475,7 +500,7 @@ if config.has_bbct:
             runtime="rt/bbct",
             asmext=".asm",
             binext=".bin",
-            assembler=buildtass64,
+            assembler=bbc_assembler("bbct"),
             tester=tubeemutest,
         )
     )
@@ -491,7 +516,7 @@ if config.has_bbctiny:
             runtime="rt/bbct",
             asmext=".asm",
             binext=".bin",
-            assembler=buildtass64,
+            assembler=bbc_assembler("bbctiny"),
             tester=tubeemutest,
         )
     )
@@ -507,7 +532,7 @@ if config.has_bbct6502:
             runtime="rt/bbct",
             asmext=".asm",
             binext=".bin",
-            assembler=buildtass64,
+            assembler=bbc_assembler("bbct6502"),
             tester=tubeemutest,
         )
     )

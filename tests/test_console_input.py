@@ -154,6 +154,13 @@ class ConsoleInputTests(unittest.TestCase):
                 self.missing_prerequisite(f"native {arch} assembler not built")
             self.command([assembler, "-o", binary, asm])
         elif target.startswith("bbct"):
+            provider = os.environ.get("COWGOL_BBC_PROVIDER", "64tass")
+            if provider not in ("64tass", "ca65"):
+                self.fail("COWGOL_BBC_PROVIDER must be 64tass or ca65")
+            if provider == "ca65":
+                self.command([sys.executable, ROOT / "scripts/bbc6502_ca65.py",
+                              "--target", target, asm, "-o", binary])
+                return binary
             assembler = shutil.which("64tass")
             if not assembler:
                 self.missing_prerequisite("64tass not installed")

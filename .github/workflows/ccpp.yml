@@ -52,6 +52,33 @@ env:
   COWGOL_LXTHUMB2_PROVIDER: gnu
 
 jobs:
+  bbc-ca65-applications:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        driver: [make, direct]
+    env:
+      COWGOL_BBC_PROVIDER: ca65
+      COWGOL_REQUIRE_NATIVE_TESTS: '1'
+    steps:
+    - uses: actions/checkout@v4
+    - uses: ./.github/actions/build-metadata
+    - name: Install the native BBC application tools
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y build-essential ninja-build lua5.4 bison flex gpp moreutils libfl-dev libreadline-dev cc65
+    - name: Build selected applications and run the three Tube regression suites
+      run: |
+        if command -v 64tass; then exit 1; fi
+        if [ "${{ matrix.driver }}" = direct ]; then
+          command=(python3 scripts/build-native.py -j2 CC=gcc AR=ar)
+        else
+          command=(make)
+        fi
+        "${command[@]}" target/bbct target/bbctiny target/bbct6502
+        "${command[@]}" check/bbct check/bbctiny check/bbct6502
+        python3 tests/test_console_input.py -v -k bbct
+
   build-linux:
     # The Atari MiNT PPA publishes binutils for Noble, not every new LTS.
     # https://ppa.launchpadcontent.net/vriviere/ppa/ubuntu/dists/noble/
@@ -66,7 +93,7 @@ jobs:
       # A Launchpad outage must not hide the verified fallback below.
       run: sudo add-apt-repository ppa:vriviere/ppa -y || echo "::warning::could not add ppa:vriviere/ppa"
     - name: apt
-      run: sudo apt install -y moreutils lua5.1 libz80ex-dev flex libbsd-dev libreadline-dev bison binutils-arm-linux-gnueabihf binutils-i686-linux-gnu binutils-powerpc-linux-gnu binutils-m68k-linux-gnu qemu-user gpp 64tass libfl-dev nasm
+      run: sudo apt install -y moreutils lua5.1 libz80ex-dev flex libbsd-dev libreadline-dev bison binutils-arm-linux-gnueabihf binutils-i686-linux-gnu binutils-powerpc-linux-gnu binutils-m68k-linux-gnu qemu-user gpp 64tass cc65 libfl-dev nasm
     - name: Install Atari MiNT binutils (PPA, or the same published .deb from Launchpad)
       run: sh scripts/install-atari-mint-binutils.sh
     - name: Build all native compilers and explicitly run reference regressions
@@ -124,4 +151,14 @@ jobs:
         python3 tests/test_console_input.py -v
         python3 tests/test_powerpc_division.py -v
         python3 tests/test_x86_division.py -v
+    - name: Compare native BBC Tube binaries and MOS behavior with ca65 and ld65
+      run: |
+        make target/bbct target/bbctiny target/bbct6502
+        python3 tests/qualify_bbc_ca65.py --output .obj/bbc-ca65-qualification.json
+    - uses: actions/upload-artifact@v4
+      with:
+        name: bbc-ca65-qualification
+        path: .obj/bbc-ca65-qualification.json
+        include-hidden-files: true
+        if-no-files-found: error
 

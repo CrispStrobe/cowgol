@@ -791,6 +791,23 @@
       ],
       "notes": "The owned Newgen lexer removes normal Flex/m4 generation. COWGOL_NEWGEN_LEXER=flex is explicit reference work and retains the actual Flex prerequisite.",
       "pin": null
+    },
+    "cc65-tools": {
+      "name": "cc65 ca65 assembler and ld65 linker",
+      "licenseEvidence": "Zlib upstream V2.19; ca65/ld65 main source notices credit Ullrich von Bassewitz",
+      "category": "permissive",
+      "roles": [
+        "external-production-tool"
+      ],
+      "evidence": [
+        "scripts/bbc6502_ca65.py",
+        "scripts/eater6502_ca65.py",
+        "https://github.com/cc65/cc65/blob/555282497c3ecf8b313d87d5973093af19c35bd5/LICENSE",
+        "https://github.com/cc65/cc65/blob/555282497c3ecf8b313d87d5973093af19c35bd5/src/ca65/main.c",
+        "https://github.com/cc65/cc65/blob/555282497c3ecf8b313d87d5973093af19c35bd5/src/ld65/main.c"
+      ],
+      "notes": "External assembly tools only. The optional BBC and Eater providers link Cowgol runtime and application bytes. The native qualification records the actual Debian tool executables.",
+      "pin": null
     }
   },
   "coverage": {
@@ -2488,6 +2505,48 @@
         "qemu"
       ],
       "scope": "Native Linux ARM/Thumb-2 final assembly/link provider. GNU is explicit through COWGOL_LXTHUMB2_PROVIDER=gnu; full browser packaging and installed LLVM runtime closure remain open."
+    },
+    "bbc": {
+      "default": "64tass",
+      "targets": [
+        "bbct",
+        "bbctiny",
+        "bbct6502"
+      ],
+      "providers": {
+        "64tass": {
+          "name": "64tass",
+          "sources": [],
+          "commands": [
+            "64tass"
+          ],
+          "commandVariables": {}
+        },
+        "ca65": {
+          "name": "ca65/ld65 BBC Tube",
+          "sources": [
+            "scripts/bbc6502_ca65.py",
+            "scripts/eater6502_ca65.py"
+          ],
+          "commands": [
+            "ca65",
+            "ld65"
+          ],
+          "commandVariables": {}
+        }
+      },
+      "productionComponents": [
+        "cowgol",
+        "64tass"
+      ],
+      "alternateProductionComponents": [
+        "cowgol",
+        "cc65-tools"
+      ],
+      "referenceComponents": [
+        "lib6502"
+      ],
+      "scope": "COWGOL_BBC_PROVIDER=ca65 selects the external Zlib tools for native BBC application target/ and check/ graphs. The aggregate/full route and self-host DFS packaging use the existing assembler."
     }
   }
 }

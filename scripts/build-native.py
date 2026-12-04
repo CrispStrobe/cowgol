@@ -37,6 +37,7 @@ VARIABLES = {"OBJ", "CC", "CXX", "AR", "HOSTCC", "HOSTCXX", "HOSTAR", "CFLAGS",
              "NINJA", "NINJAFLAGS", "LUA", "PYTHON", "NASM", "PKG_CONFIG", "HOST_PKG_CONFIG",
              "AB_SANDBOX", "V", "VERBOSE", "COWGOL_INCLUDE_ZMAC_REFERENCE",
              "COWGOL_NEWGEN_LEXER", "COWGOL_NG_PREPROCESSOR",
+             "COWGOL_BBC_PROVIDER", "CA65", "LD65",
              "COWGOL_LX386_PROVIDER", "COWGOL_LX386_CLANG", "COWGOL_LX386_LLD",
              "COWGOL_LXTHUMB2_PROVIDER", "COWGOL_LXTHUMB2_CLANG", "COWGOL_LXTHUMB2_LLD"}
 
@@ -245,6 +246,14 @@ def build(args):
                 raise ValueError("DOS image production requires the selected NASM executable")
             description["nasm"] = nasm
             description["buildToolInputs"].extend(command_file_inputs("nasm", shlex.join([nasm])))
+        if "scripts/bbc6502_ca65.py" in selected_commands:
+            for selector, fallback in (("CA65", "ca65"), ("LD65", "ld65")):
+                selected = environment.get(selector, fallback)
+                found = shutil.which(selected, path=environment.get("PATH"))
+                if found is None:
+                    raise ValueError(f"BBC Tube requires {selector} executable {selected!r}")
+                environment[selector] = os.path.abspath(found)
+                description["buildToolInputs"].extend(command_file_inputs(fallback, shlex.join([os.path.abspath(found)])))
         for target, label, prefix in (("lx386", "Linux i386", "COWGOL_LX386"),
                                       ("lxthumb2", "Linux ARM", "COWGOL_LXTHUMB2")):
             driver = f"scripts/link-{target}.py"
