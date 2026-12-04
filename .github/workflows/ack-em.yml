@@ -185,11 +185,14 @@ jobs:
           python3 scripts/build-em-wasm-tools.py --jobs "$(nproc)" -o dist/em-wasm-tools
       - name: Qualify the browser path with ACK's WASM compiler and runners
         if: success() || failure()
-        run: >-
-          python3 tests/em/check_wasm.py --cowgol-package dist/em-wasm-tools
-          --ack-package "$RUNNER_TEMP/ack-wasm" --native-bindir bin
-          --pc86-runner "$RUNNER_TEMP/ack/.obj/plat/pc86/emu/+emu/emu"
-          --linux386-runner "$(command -v qemu-i386)" --output .obj/em-wasm-check.json
+        run: |
+          source "$RUNNER_TEMP/dos-deps/env.sh"
+          python3 tests/em/check_wasm.py --cowgol-package dist/em-wasm-tools \
+            --ack-package "$RUNNER_TEMP/ack-wasm" --native-bindir bin \
+            --pc86-runner "$RUNNER_TEMP/ack/.obj/plat/pc86/emu/+emu/emu" \
+            --linux386-runner "$(command -v qemu-i386)" --output .obj/em-wasm-check.json \
+            --dosbox "$ACK_DOSBOX" --ack "$RUNNER_TEMP/ack/.obj/staging/bin/ack" \
+            --ack-source "$RUNNER_TEMP/ack-src" --dos-dependency-receipt "$RUNNER_TEMP/dos-deps/provisioning.json"
       - name: Preserve the EM WASM compiler package
         if: success()
         uses: actions/upload-artifact@v4

@@ -8,7 +8,7 @@ interpreter (em44, em22) and CP/M runner (cpm), all in Node (wasm-chain.mjs).
 With --native-bindir the EM must equal the native stages' output byte for
 byte. pc86 images run on --pc86-runner, linux386 executables on
 --linux386-runner; without a runner their images are only built and checked.
-msdos86 images are built and checked; tests/em/check.py --dosbox runs them.
+With --dosbox the emitted msdos86 images also execute in ACK's DOS harness.
 
 Programs linked with a C module (interop, interop22) need ACK's C compiler
 beside the EM and are reported as skipped here.
@@ -137,7 +137,21 @@ def verify_matrix(model, plan, results, work):
         raise ValueError(f"missing programs: {sorted(pending)}")
 
 
-def finish(args, model, plan, results):
+def execute_msdos(dos, runner, image, expected, result):
+    directory = image.with_name(image.name + "-dos")
+    record = dos.execute_dos86_artifact(image, expected.decode("utf-8"), runner, directory, 60)
+    result["executed"] = "runnerProcess" in record
+    if record["status"] != "passed":
+        raise ValueError("; ".join(record["errors"]) or "DOS execution failed")
+    dos.verify_dos86_execution(record, directory)
+    if record["files"]["TEST.COM"]["sha256"] != result["artifactSha256"]:
+        raise ValueError("DOS guest image differs from the Wasm compiler output")
+    result.update(dosResultHex=record["dosResultHex"], stderrHex=record["stderrHex"],
+                  stdoutSha256=hashlib.sha256(bytes.fromhex(record["stdoutHex"])).hexdigest(),
+                  hostExitCode=record["exitCode"], timedOut=record["timedOut"])
+
+
+def finish(args, model, plan, results, dos=None, dos_runner=None):
     """Native EM equality, image validation and the external runners."""
     failures = []
     directories = {entry["name"]: directory for entry, directory in plan}
@@ -169,6 +183,11 @@ def finish(args, model, plan, results):
                 result["executed"] = True
                 result["detail"] = "" if result["pass"] else ("no banner/halt: " if body is None else "") + \
                     raw.decode(errors="replace")[-600:]
+            elif target == "msdos86" and dos is not None:
+                try:
+                    execute_msdos(dos, dos_runner, image, expected, result)
+                except (OSError, ValueError, RuntimeError) as error:
+                    result.update({"pass": False, "detail": str(error)})
             elif target == "linux386" and args.linux386_runner:
                 image.chmod(0o755)
                 run = subprocess.run([str(args.linux386_runner.resolve()), str(image)], cwd=image.parent,
@@ -191,10 +210,17 @@ def main():
     parser.add_argument("--native-bindir", type=Path, help="native stages: require byte-identical EM")
     parser.add_argument("--pc86-runner", type=Path, help="ACK's plat/pc86/emu emulator")
     parser.add_argument("--linux386-runner", type=Path, help="for example qemu-i386")
+    parser.add_argument("--dosbox", type=Path, help="run EM22 MS-DOS images using DOSBox-X")
+    parser.add_argument("--ack", type=Path, help="native ACK used to build the DOS test launcher")
+    parser.add_argument("--ack-source", type=Path, help="ACK source checkout containing the DOS harness")
+    parser.add_argument("--dos-dependency-receipt", type=Path, help="verify ACK's DOSBox-X provisioning receipt")
     parser.add_argument("--node", default="node")
     parser.add_argument("--output", type=Path, help="JSON report")
     parser.add_argument("--only", action="append", help="run only the named programs")
     args = parser.parse_args()
+    if any((args.dosbox, args.ack, args.ack_source, args.dos_dependency_receipt)):
+        if args.model == "em44" or not all((args.dosbox, args.ack, args.ack_source)):
+            parser.error("DOS execution requires EM22 and --dosbox, --ack and --ack-source together")
     report = {"live": [], "skipped": []}
     failures = []
     with tempfile.TemporaryDirectory(prefix="cowgol-em-wasm-check-") as temporary:
@@ -213,6 +239,18 @@ def main():
             if not entries and args.only:
                 continue
             work.mkdir()
+            dos = dos_runner = None
+            if model == "em22" and args.dosbox:
+                try:
+                    dos, dos_runner = check.prepare_dos86(args.ack_source, args.ack, args.dosbox,
+                                                          work / "dos-runner", args.dos_dependency_receipt)
+                except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
+                    failures.append(f"{model}: DOS runner preparation failed: {error}")
+                    continue
+                report["dosRunner"] = {
+                    "sourceRevision": dos_runner["sourceRevision"], "emulatorSha256": dos_runner["sha256"],
+                    "inputs": {k: v["sha256"] for k, v in dos_runner["immutableFiles"].items()},
+                }
             plan["programs"] = [entry for entry, _ in entries]
             (work / "plan.json").write_text(json.dumps(plan))
             node = subprocess.run([args.node, str(HERE / "wasm-chain.mjs"), str(work / "plan.json"),
@@ -227,7 +265,12 @@ def main():
             except (OSError, ValueError) as error:
                 failures.append(f"{model}: incomplete or invalid WASM results: {error}")
                 continue
-            failures += finish(args, model, entries, results)
+            failures += finish(args, model, entries, results, dos, dos_runner)
+            if dos is not None:
+                try:
+                    dos.verify_dos86_runner(dos_runner)
+                except (OSError, ValueError, RuntimeError) as error:
+                    failures.append(f"{model}: DOS runner verification failed: {error}")
             for entry in results:
                 for result in entry["results"].values():
                     result.pop("file", None)
