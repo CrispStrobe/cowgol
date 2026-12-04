@@ -109,6 +109,10 @@ async def qualify(args, url):
                "files": {"tests/_framework.coh": (HERE.parent / "_framework.coh").read_text()}}
     fixture.update(counted=args.require_counted_stops, requireOptimizer=args.require_optimizer_stages)
     fixture["loopSource"] = (HERE / "instruction-limit.cow").read_text()
+    if args.stc89_reference:
+        catalog = HERE.parents[1] / "examples/brickwright/stc89c52rc.cow"
+        fixture["stc89Source"] = catalog.read_text()
+        native_sha256 = hashlib.sha256(args.stc89_reference.read_bytes()).hexdigest()
     async with async_playwright() as playwright:
         browser = await getattr(playwright, args.browser).launch(executable_path=args.executable)
         try:
@@ -125,6 +129,8 @@ async def qualify(args, url):
                         "async input => (await import('/browser-chain.mjs')).runInContext(input)", case), 120)
                     check_receipt(receipt, model, name, fixture["stdout"], args.require_counted_stops,
                                   args.require_optimizer_stages)
+                    if model == "em22" and args.stc89_reference and receipt.get("stc89EmSha256") != native_sha256:
+                        raise ValueError(f"{name}: STC89 catalog EM differs from the native compiler")
                     del receipt["realm"]  # Validated above. Compare the portable fields below.
                     receipts.append(receipt)
                 runs[name] = receipts
@@ -146,6 +152,8 @@ def main():
                         help="require genuine omitted/explicit O0 and positive O1 stage traces")
     parser.add_argument("--require-counted-stops", action="store_true",
                         help="require instruction counts, in-range next PCs and exact guest diagnostics")
+    parser.add_argument("--stc89-reference", type=Path,
+                        help="compare the Wasm STC89 catalog module with this native build-em.py output")
     parser.add_argument("--browser", choices=("chromium", "firefox", "webkit"), required=True)
     parser.add_argument("--executable", help="use an installed browser executable")
     parser.add_argument("--output", type=Path, required=True)

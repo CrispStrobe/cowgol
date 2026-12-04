@@ -168,6 +168,22 @@ class ArtifactContractTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "revision mismatch"):
             self.verify(directory, expected_source_commit="f" * 40)
 
+    def test_clean_source_is_an_opt_in_for_published_artifacts(self):
+        directory, manifest = self.bundle("wasm-tools")
+        for reported in (None, True, 0, "false"):
+            with self.subTest(reported=reported):
+                if reported is not None:
+                    manifest["sourceDirty"] = reported
+                self.save(directory, manifest)
+                with self.assertRaisesRegex(ValueError, "sourceDirty=false"):
+                    self.verify(directory, require_clean_source=True)
+        manifest["sourceDirty"] = True
+        self.save(directory, manifest)
+        self.verify(directory)
+        manifest["sourceDirty"] = False
+        self.save(directory, manifest)
+        self.verify(directory, require_clean_source=True)
+
     def test_extra_and_duplicate_manifest_payloads_are_rejected(self):
         directory, original = self.bundle()
         for name in (original["files"][0]["path"], "undeclared.bin"):
@@ -332,11 +348,18 @@ class ArtifactContractTests(unittest.TestCase):
         for grouped, expected in ((False, ["wasm-tools"]), (True, targets)):
             with zipfile.ZipFile(archive, "w") as output:
                 for target in expected:
-                    directory, _ = self.bundle(target)
+                    directory, manifest = self.bundle(target)
+                    manifest["sourceDirty"] = target == "wasm32-wasi"
+                    self.save(directory, manifest)
                     for file in directory.iterdir():
                         output.write(file, target + "/" + file.name if grouped else file.name)
             with contextlib.redirect_stdout(io.StringIO()):
                 verifier.verify_zip(archive, expected_targets=expected, expected_source_commit=REVISION)
+                if grouped:
+                    with self.assertRaisesRegex(ValueError, "sourceDirty=false"):
+                        verifier.verify_zip(archive, require_clean_source=True)
+                else:
+                    verifier.verify_zip(archive, require_clean_source=True)
                 with self.assertRaisesRegex(ValueError, "targets differ"):
                     verifier.verify_zip(archive, expected_targets=["cgen-host"])
             with zipfile.ZipFile(archive, "a") as output:

@@ -43,6 +43,10 @@ MODELS = {
 }
 STAGES = {f"{tool}-{model}": (tool, f"{tool}-for-{arch}-with-ncgen")
           for model, (arch, _, _) in MODELS.items() for tool in ("cowfe", "cowbe", "cowlink")}
+# This board changes Cowgol's linked workspace/heap layout. Its frontend,
+# backend and wrapped runtime object are shared with standard EM22.
+STC89_RUNTIME = "rt/em22-stc89"
+STAGES["cowlink-stc89"] = ("cowlink", "cowlink-for-stc89-with-ncgen")
 TOOLS = tuple(STAGES)
 NATIVE_GOALS = [f"bin/{target}" for _, target in STAGES.values()] + ["bin/cowwrap-with-ncgen"]
 # Only C is linked, so the C++ library notices do not apply.
@@ -124,6 +128,7 @@ def runtime_sources(root=ROOT):
     paths = list((root / "rt").glob("*.coh"))
     for _, directory, _ in MODELS.values():
         paths.extend((root / directory).glob("*.coh"))
+    paths.extend((root / STC89_RUNTIME).glob("*.coh"))
     return sorted(paths)
 
 
@@ -198,7 +203,9 @@ def main(argv=None):
             after = REPOSITORY.snapshot(ROOT)
             manifest = {
                 "schemaVersion": 1, "target": "cowgol-em-wasm-tools", "models": list(MODELS),
-                "output": "readable ACK EM; encode, link and run it with ACK's WASM package (externalEm)",
+                "output": "readable ACK EM for the selected target",
+                "readableEmProfiles": {"stc89": {"model": "em22", "linker": "cowlink-stc89",
+                                                   "includeDirectory": "/cowgol/" + STC89_RUNTIME}},
                 "ackInvocation": {"language": "em", "runtime": "c",
                                   "targets": {"em44": ["em44", "linux386"],
                                               "em22": ["em22", "cpm", "pc86", "msdos86"]}},

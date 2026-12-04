@@ -62,7 +62,7 @@ async function finiteBoundary(runner, artifact, model, stdout, counted) {
   return low;
 }
 
-async function qualify({ model, source, files, stdout, loopSource, counted, requireOptimizer }) {
+async function qualify({ model, source, files, stdout, loopSource, counted, requireOptimizer, stc89Source }) {
   let refusedStage;
   try {
     await compileCowgolEm('include "absent-browser-header.coh";', { model });
@@ -128,7 +128,12 @@ async function qualify({ model, source, files, stdout, loopSource, counted, requ
     runner.dispose();
   }
   const realm = typeof document === 'undefined' ? 'worker' : 'page';
-  return { realm, model, refusedStage, ...optimizer, emSha256: await sha256(em), loopEmSha256: await sha256(loop.em), executions };
+  const board = {};
+  if (stc89Source !== undefined && model === 'em22') {
+    const catalog = await compileCowgolEm(stc89Source, { model, target: 'stc89', filename: 'stc89c52rc.cow' });
+    board.stc89EmSha256 = await sha256(catalog.em);
+  }
+  return { realm, model, refusedStage, ...board, ...optimizer, emSha256: await sha256(em), loopEmSha256: await sha256(loop.em), executions };
 }
 
 export async function runInContext({ worker, fixture }) {

@@ -35,7 +35,7 @@ def regular(path):
     return path.is_file()
 
 
-def verify(directory, *, expected_target=None, expected_source_commit=None):
+def verify(directory, *, expected_target=None, expected_source_commit=None, require_clean_source=False):
     manifest_path = directory / "manifest.json"
     if not regular(manifest_path):
         raise ValueError("manifest is missing or is not a regular file")
@@ -49,6 +49,9 @@ def verify(directory, *, expected_target=None, expected_source_commit=None):
         raise ValueError("source revision must be a full Git commit ID")
     if expected_source_commit is not None and revision != expected_source_commit:
         raise ValueError(f"source revision mismatch: expected {expected_source_commit}, got {revision}")
+
+    if require_clean_source and manifest.get("sourceDirty") is not False:
+        raise ValueError("manifest must record sourceDirty=false for a clean-source build")
 
     catalog = json.loads(CATALOG.read_text(), object_pairs_hook=unique_object)
     entries = {entry["id"]: entry for entry in catalog["buildTargets"]}
@@ -123,7 +126,7 @@ def verify(directory, *, expected_target=None, expected_source_commit=None):
     return target
 
 
-def verify_zip(path, *, expected_targets=None, expected_source_commit=None):
+def verify_zip(path, *, expected_targets=None, expected_source_commit=None, require_clean_source=False):
     """Verify the actual Actions ZIP, including every sibling target in grouped uploads."""
     with zipfile.ZipFile(path) as archive:
         seen, folders = set(), set()
@@ -150,7 +153,7 @@ def verify_zip(path, *, expected_targets=None, expected_source_commit=None):
         for folder in sorted(folders):
             directory = root / folder if folder else root
             target = verify(directory, expected_target=folder or None,
-                            expected_source_commit=expected_source_commit)
+                            expected_source_commit=expected_source_commit, require_clean_source=require_clean_source)
             actual.add(target)
         if expected_targets and set(expected_targets) != actual:
             raise ValueError(f"ZIP targets differ: expected {sorted(expected_targets)}, found {sorted(actual)}")
@@ -161,6 +164,8 @@ def main():
     parser.add_argument("directory", type=Path, nargs="+")
     parser.add_argument("--target", action="append", help="require these target IDs for a single directory or ZIP")
     parser.add_argument("--source-commit", help="require the full commit ID from the producing build")
+    parser.add_argument("--require-clean-source", action="store_true",
+                        help="require every manifest to record a clean source checkout")
     args = parser.parse_args()
     if args.target and len(args.directory) != 1:
         parser.error("--target requires exactly one artifact directory")
@@ -169,12 +174,13 @@ def main():
     try:
         for directory in args.directory:
             if directory.is_file():
-                verify_zip(directory, expected_targets=args.target, expected_source_commit=args.source_commit)
+                verify_zip(directory, expected_targets=args.target, expected_source_commit=args.source_commit,
+                           require_clean_source=args.require_clean_source)
             elif args.target and len(args.target) != 1:
                 raise ValueError("a directory can only contain one target")
             else:
                 verify(directory, expected_target=args.target[0] if args.target else None,
-                       expected_source_commit=args.source_commit)
+                       expected_source_commit=args.source_commit, require_clean_source=args.require_clean_source)
         return 0
     except (OSError, ValueError, KeyError, TypeError, zipfile.BadZipFile) as error:
         print(f"cowgol artifacts: {error}", file=sys.stderr)

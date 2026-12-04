@@ -11,6 +11,50 @@ failure and recovery on native Windows. Keep this qualification independent
 of the four-host SDK release. A relocatable Windows SDK, full original-source
 fixed points and native ARM64 each have their own acceptance work.
 
+## Browser compiler for the STC89C52RC — 4 December 2026
+
+[PR #100](https://github.com/CrispStrobe/cowgol/pull/100) extends the native
+STC89 provider with a browser compiler for the board's readable EM22 module.
+The [clean package and replay at `830c2084`](https://github.com/CrispStrobe/cowgol/tree/7715217ef62895f90ca419002fe13fae43be4bf1/reports/stc89-ack-20261204/wasm)
+matched native Cowgol for six programs or target selections in Node and both
+realms of Chromium, Firefox and WebKit. Native ACK linked the WebKit worker's
+four board modules at two optimization settings. All eight Intel HEX images
+matched the native references and passed on the board model.
+
+The cross-host desktop SDK check exposed an effect of the shared allocator
+repair on the compiler itself. The checked-in Cgen bootstraps and the two
+self-compiled generations must agree byte-for-byte on all four stages.
+The catalog check also requires the clean-source verifier flag on the three
+general Wasm packages. The original downloadable evidence stays bound to
+its producer.
+
+For browser-only Intel HEX, ACK must accept the STC89 destination and its
+board C services through the browser external-EM interface. The current
+supplier exposes six general EM destinations. Physical board qualification
+and downstream adoption remain open. [PR #99](https://github.com/CrispStrobe/cowgol/pull/99)
+contains the prerequisite toolchain batch.
+
+## STC89C52RC with the EM22 compiler — 4 December 2026
+
+The opt-in native ACK provider now compiles the unchanged STC89C52RC catalog
+program through EM22. Both the archived SDK and a fresh ACK source build
+produced the same 2,995-byte firmware payload. The board model printed
+`1` and `42`, exercised P1 GPIO and Timer 0, and returned status zero.
+The [build instructions](doc/brickwright-8051.md#build-with-the-native-ack-em22-provider)
+and [qualified download](reports/stc89-ack-20261204/native-profile/README.md)
+replace the manual EM edits used in the first capacity experiment.
+
+A board-specific linker and the runtime use the same 32-byte heap definition.
+Exhaustion tests uncovered two shared allocator bugs. Freeing the final
+allocated block now restores the free list, and requests that overflow during
+alignment are refused. Five larger test programs still exceed the board's
+data budget. The SDCC catalog provider remains the default. Physical hardware,
+broader capacity comparisons and a browser-only HEX link remain open.
+
+The branch starts at `9f4ce8e5` on [PR #99](https://github.com/CrispStrobe/cowgol/pull/99).
+The intake counted 197 remote heads and verified that the folded provider and
+SDK work was present in that batch.
+
 ## BBC Tube self-host compiler disk — 4 December 2026
 
 The [combined qualification in #99](https://github.com/CrispStrobe/cowgol/pull/99)
@@ -26,6 +70,7 @@ Mandelbrot program under Tube MOS. Host ca65/ld65 assembled its output,
 and the resulting guest executable printed all 2,440 expected bytes.
 Physical autoboot and the external BBC assembler used by `!BOOT` remain open.
 
+[Download the verified disk](https://raw.githubusercontent.com/CrispStrobe/cowgol/671be6312c9dbb8a49eaae64382c7b75f7cf175f/reports/bbc-ca65-20261204/download/bbct.ssd) ·
 [Build and run the disk](doc/core-build.md#build-the-bbc-tube-compiler-disk) ·
 [L05-BBC qualification](doc/wasm-portability-roadmap.md#bbc-tube-self-host-disk)
 

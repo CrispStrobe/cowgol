@@ -14,6 +14,7 @@ SPDX-License-Identifier: BSD-2-Clause
 
 import os
 from pathlib import Path
+import runpy
 import stat
 import struct
 
@@ -207,6 +208,15 @@ def _dos_com(image):
     return {"format": "ack-msdos86-com", "fileBytes": len(image)}
 
 
+def _stc89(image):
+    read_ihex = runpy.run_path(str(Path(__file__).with_name("stc89_ihex.py")))["read_ihex"]
+    try:
+        layout = read_ihex(image.decode("ascii"), require_loaded_entry=True)
+    except ValueError as error:
+        raise ImageError(str(error)) from error
+    return {"format": "ack-stc89-ihex", "fileBytes": len(image), **layout}
+
+
 def validate_image(path, target):
     """Read and validate a regular staged file, returning format metadata.
 
@@ -214,26 +224,28 @@ def validate_image(path, target):
     File size is bounded before reading; symlink/hardlink aliases and special
     files cannot be published as compiler-produced images.
     """
-    if target not in ("em44", "linux386", "em22", "cpm", "pc86", "msdos86"):
+    if target not in ("em44", "linux386", "em22", "cpm", "pc86", "msdos86", "stc89"):
         raise ImageError("unsupported ACK image target: %r" % target)
+    # Even a one-byte record per flash address fits within this text bound.
+    size_limit = 16 * 8192 + 32 if target == "stc89" else MAX_IMAGE_BYTES
     path = Path(path)
     try:
         before = path.lstat()
         _require(stat.S_ISREG(before.st_mode) and before.st_nlink == 1,
                  "ACK output must be a regular file without link aliases")
-        _require(before.st_size <= MAX_IMAGE_BYTES, "ACK output exceeds the image size limit")
+        _require(before.st_size <= size_limit, "ACK output exceeds the image size limit")
         flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
         with os.fdopen(os.open(path, flags), "rb") as stream:
             opened = os.fstat(stream.fileno())
             _require(stat.S_ISREG(opened.st_mode) and opened.st_nlink == 1
                      and (before.st_dev, before.st_ino) == (opened.st_dev, opened.st_ino),
                      "ACK output changed before validation")
-            image = stream.read(MAX_IMAGE_BYTES + 1)
+            image = stream.read(size_limit + 1)
             after = os.fstat(stream.fileno())
         _require(len(image) == before.st_size == after.st_size
-                 and len(image) <= MAX_IMAGE_BYTES, "ACK output changed size during validation")
+                 and len(image) <= size_limit, "ACK output changed size during validation")
     except OSError as error:
         raise ImageError("cannot read ACK output: %s" % error) from error
     return {"em44": _em44, "linux386": _linux386,
             "em22": lambda data: _em(data, 2), "cpm": _cpm, "pc86": _pc86,
-            "msdos86": _dos_com}[target](image)
+            "msdos86": _dos_com, "stc89": _stc89}[target](image)

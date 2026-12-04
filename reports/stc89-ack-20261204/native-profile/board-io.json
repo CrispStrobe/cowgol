@@ -1,0 +1,191 @@
+{
+  "catalog": {
+    "loadedBytes": 2995,
+    "highestAddress": 2994,
+    "imageSha256": "5b3150130526df194125d7a1e70a05999973bc76ea7ae999e0d9387db570eff5",
+    "moduleSha256": "32e7b84057d79b12b7549f07fb667378cab2f23a21f4ed2caa45e2b99a1f7b52",
+    "workspaceBytes": 24,
+    "cycleCounter": 612928,
+    "uartHex": "436f77676f6c206f6e20535443383943353252430a310a34320a00",
+    "pins": [
+      "310912 P1.0 0 0",
+      "373312 P1.0 1 0"
+    ]
+  },
+  "catalog-O": {
+    "loadedBytes": 2995,
+    "highestAddress": 2994,
+    "imageSha256": "5b3150130526df194125d7a1e70a05999973bc76ea7ae999e0d9387db570eff5",
+    "moduleSha256": "32e7b84057d79b12b7549f07fb667378cab2f23a21f4ed2caa45e2b99a1f7b52",
+    "workspaceBytes": 24,
+    "cycleCounter": 612928,
+    "uartHex": "436f77676f6c206f6e20535443383943353252430a310a34320a00",
+    "pins": [
+      "310912 P1.0 0 0",
+      "373312 P1.0 1 0"
+    ]
+  },
+  "all-pins": {
+    "loadedBytes": 2907,
+    "highestAddress": 2906,
+    "imageSha256": "85db0aa5eb2be0bfed774c5b4b56b0c26255648faaf4a656cd0627a87fb9019b",
+    "moduleSha256": "00b046db90dc6060f3ab507e6cee15978d09766a56f585e6ebad9e3a37b574c2",
+    "workspaceBytes": 32,
+    "cycleCounter": 1092672,
+    "uartHex": "00",
+    "pins": [
+      "39168 P1.0 0 0",
+      "85056 P1.0 1 0",
+      "117440 P1.0 0 0",
+      "133824 P1.0 1 0",
+      "169472 P1.1 0 0",
+      "215808 P1.1 1 0",
+      "248384 P1.1 0 0",
+      "264896 P1.1 1 0",
+      "300800 P1.2 0 0",
+      "347392 P1.2 1 0",
+      "380224 P1.2 0 0",
+      "396800 P1.2 1 0",
+      "432960 P1.3 0 0",
+      "479936 P1.3 1 0",
+      "512960 P1.3 0 0",
+      "529664 P1.3 1 0",
+      "566016 P1.4 0 0",
+      "613248 P1.4 1 0",
+      "646528 P1.4 0 0",
+      "663296 P1.4 1 0",
+      "699904 P1.5 0 0",
+      "747456 P1.5 1 0",
+      "780928 P1.5 0 0",
+      "797888 P1.5 1 0",
+      "834624 P1.6 0 0",
+      "882560 P1.6 1 0",
+      "916224 P1.6 0 0",
+      "933248 P1.6 1 0",
+      "970368 P1.7 0 0",
+      "1018816 P1.7 1 0",
+      "1052864 P1.7 0 0",
+      "1070016 P1.7 1 0"
+    ]
+  },
+  "delay0": {
+    "loadedBytes": 2661,
+    "highestAddress": 2660,
+    "imageSha256": "c6a9fcf3028083248022283da19e565b250e8b352ec20e506742e7070d1fc5e8",
+    "moduleSha256": "9047ee5efad45b0df97bc7046a1c7604a2a6d73663e23b34fbd0bdf4f20b55c8",
+    "workspaceBytes": 16,
+    "cycleCounter": 59840,
+    "uartHex": "00",
+    "pins": [
+      "35840 P1.0 0 0",
+      "57408 P1.0 1 0"
+    ]
+  },
+  "delay2": {
+    "loadedBytes": 2663,
+    "highestAddress": 2662,
+    "imageSha256": "da21e18fda5aadaa954e8a3e75f4c72ae761bbb1eddfab2f231c0928e7d45db8",
+    "moduleSha256": "b44f14fc0b37e3660a0a2b87d9a34914bb069667320ec95202e4240ea70bc377",
+    "workspaceBytes": 16,
+    "cycleCounter": 103296,
+    "uartHex": "00",
+    "pins": [
+      "35840 P1.0 0 0",
+      "100800 P1.0 1 0"
+    ]
+  },
+  "delay5": {
+    "loadedBytes": 2663,
+    "highestAddress": 2662,
+    "imageSha256": "fd9d9b1b3265c3252255617041d6a16c51d705749d7ddd54b82682108c30ef65",
+    "moduleSha256": "72ba80c4c44cb637add7788c11fcb0a28edbe1cf33228cace0d48616182b5d22",
+    "workspaceBytes": 16,
+    "cycleCounter": 157888,
+    "uartHex": "00",
+    "pins": [
+      "35840 P1.0 0 0",
+      "155456 P1.0 1 0"
+    ]
+  },
+  "cycleCounterUnit": "emu8051 STC89 oscillator tick; Timer 0 increments once per 12 ticks. The native runner reports pin events in batches of 64 ticks.",
+  "suppressedTimerWaitControl": {
+    "edit": "Removed only while (!GETB(TF0)) {} from the scratch C provider.",
+    "pinLowSpanTicks": {
+      "0ms": 21568,
+      "2ms": 42624,
+      "5ms": 63808
+    },
+    "requiredMinimum2msDifferenceTicks": 22000,
+    "requiredMinimum3msDifferenceTicks": 33064,
+    "observed2msDifferenceTicks": 21056,
+    "observed3msDifferenceTicks": 21184
+  },
+  "unusedApi": {
+    "e": "10ad9f0350f76e9c1eda9c16758ef0aaa8894d2d963dcb7b3042f7d2b02bf446",
+    "ihx": "98acaef538e5060f0cb3845d8daf82337a31a6b9d155a4e4439085089851e854",
+    "sourceWithHeader": "include \"cowgol.coh\"; include \"brickwright.coh\"; print_char(33);",
+    "sourceWithoutHeader": "include \"cowgol.coh\"; print_char(33);"
+  },
+  "uartReceive": {
+    "source": "include \"cowgol.coh\";\nprint_char(33);\nprint_char(get_char());\n",
+    "imageSha256": "53904a80b22e79ba678ff68ca3d22dcd55ea58856aaa1cc7940f1ea9f353a575",
+    "injectionFlag": [
+      "-R",
+      "90000"
+    ],
+    "runnerBudget": 300000,
+    "cases": [
+      {
+        "rxHex": "00",
+        "exitStatus": 0,
+        "uartHex": "210000",
+        "stderr": "rx 1 bytes at cycles 90048\ncycles 97152\n"
+      },
+      {
+        "rxHex": "83",
+        "exitStatus": 0,
+        "uartHex": "218300",
+        "stderr": "rx 1 bytes at cycles 90048\ncycles 97152\n"
+      },
+      {
+        "rxHex": "ff",
+        "exitStatus": 0,
+        "uartHex": "21ff00",
+        "stderr": "rx 1 bytes at cycles 90048\ncycles 97152\n"
+      },
+      {
+        "rxHex": "",
+        "exitStatus": 2,
+        "uartHex": "21",
+        "stderr": "emu8051-run: cycle budget exhausted at pc 0265\n"
+      }
+    ]
+  },
+  "externalP1": {
+    "source": "include \"cowgol.coh\";\ninclude \"brickwright.coh\";\nbw_pin_mode(0, 0);\nbw_digital_write(1, 0);\nprint_char('0' + bw_digital_read(0) as uint8);\n",
+    "imageSha256": "698bc8bf24c60aaed593aa7038a35ba0705f787c0d9068368dbe4c2b51bc98b6",
+    "providerCheckout": "df59238dbd557083b1270a1f8d615099431b722a",
+    "bundledBuildSourceAsRecorded": "a6f4f2a",
+    "emulatorWasmSha256": "013f7498fee877751be39ebe82129609916b1a57d39660905794bd392a3b0c7f",
+    "emulatorJsSha256": "99d371302bac871c8b269d503635bcf9a245a8892f7c4da6677595ed9e21f64b",
+    "method": "Create a fresh instance of the checked-in emu8051.js plus emu8051.wasm for each level. Initialize STC mode, select part 2, load the identical HEX, call emu_set_pin_input(1,0,level) then emu_run(1000000). Inspect emu_serial_read_buf and emu_serial_read_idx, emu_get_pin_drive, emu_get_pc and emu_get_code.",
+    "cases": [
+      {
+        "level": 0,
+        "uartHex": "3000",
+        "P1.0Latch": 1,
+        "P1.1Latch": 0,
+        "pc": 65,
+        "opcodeHex": "80fe"
+      },
+      {
+        "level": 1,
+        "uartHex": "3100",
+        "P1.0Latch": 1,
+        "P1.1Latch": 0,
+        "pc": 65,
+        "opcodeHex": "80fe"
+      }
+    ]
+  }
+}

@@ -53,6 +53,41 @@ places the same firmware under `dist/brickwright/stc89c52rc/` and adds the share
 artifact manifest and license. GitHub Actions runs that named build path and
 publishes its files.
 
+## Build with the native ACK EM22 provider
+
+To build the same catalog example through ACK, use a Linux host with Cowgol's
+[native build prerequisites](native-host-build.md) and an ACK SDK containing
+the `stc89` platform. The board linker shares a 32-byte arena definition with
+the EM22 runtime. The board uses two-byte EM pointers. GPIO and timer calls
+use the layout of the ACK board header and its startup configures the UART.
+
+```sh
+python3 scripts/build-native.py -j4 \
+    bin/cowfe-for-em22-with-ncgen bin/cowbe-for-em22-with-ncgen \
+    bin/cowlink-for-stc89-with-ncgen bin/cowwrap-with-ncgen
+python3 scripts/build-em.py --model em22 --target stc89 --ack "$ACKDIR/bin/ack" \
+    --emit-em catalog.e -o catalog.ihx examples/brickwright/stc89c52rc.cow
+```
+
+Set `ACKDIR` to the extracted SDK prefix. Omit `--ack` and `--emit-em` and use
+`-o catalog.e` to inspect the readable EM alone. The driver selects the
+board C services when a reachable Cowgol wrapper calls them. Hello needs
+only 757 bytes of flash. The complete example uses 2,995 bytes, including
+the startup and linked runtime. The board status byte follows the text on
+UART, with zero for normal completion and four for an invalid board call.
+
+ACK puts the end of static data and BSS at or below `0xb0` to leave room for
+its software stack. Check the link result for each program. Both the XDATA
+limit and the two-byte pointer model matter when moving programs from the
+SDCC route. The ACK provider is currently a native-host CLI option. The
+[qualification and downloadable example](../reports/stc89-ack-20261204/native-profile/README.md)
+include exact model runs, flash and RAM measurements, and the inputs used
+to build the firmware.
+
+The [browser compiler](ack-em-wasm.md#compile-the-stc89c52rc-catalog-source)
+can also produce the readable STC89 EM module. Native ACK supplies the board
+link and Intel HEX output for that route.
+
 ## Hardware and language interface
 
 The console uses **9600 baud, 8 data bits, no parity, 1 stop bit**, with TX on

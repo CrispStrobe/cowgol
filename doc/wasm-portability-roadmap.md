@@ -983,6 +983,14 @@ Dependencies: C01 and D03.
 Read ../scripts/compile-8051.py, ../rt/mcs51/, ../tests/test_8051.py and
 ../tests/8051/test_8051_execution.py.
 
+**Native prerequisite, 4 December 2026.** The opt-in ACK EM22 route now
+builds the unchanged catalog example and runs it on the STC89C52RC model.
+It has its own two-byte pointer ABI, 32-byte heap and scoped flash/stack
+checks. The [board record](../reports/stc89-ack-20261204/native-profile/README.md)
+contains the downloadable HEX, linked runtime inventory and capacity evidence.
+B05 still requires in-worker compilation and qualification of the selected
+browser provider. The SDCC catalog route uses its separate tagged-pointer ABI.
+
 DoD: compile actual Intel HEX in the browser with the intended 8051 memory
 model, tagged code/data/function pointers and startup. Preserve UART, GPIO,
 timer, dirty-memory, allocator and overflow cases from the s51 execution
@@ -1300,7 +1308,7 @@ addresses and execution results separately for each variant.
 
 #### BBC Tube self-host disk
 
-[Download the qualified image and execution records](https://github.com/CrispStrobe/cowgol/tree/evidence/bbc-selfhost-dfs-20261204/reports/bbc-ca65-20261204/selfhost-disk).
+[Download the verified SSD](https://raw.githubusercontent.com/CrispStrobe/cowgol/671be6312c9dbb8a49eaae64382c7b75f7cf175f/reports/bbc-ca65-20261204/download/bbct.ssd) · [Hosted receipt and provenance](../reports/bbc-ca65-20261204/download/README.md) · [Earlier qualification record](https://github.com/CrispStrobe/cowgol/tree/evidence/bbc-selfhost-dfs-20261204/reports/bbc-ca65-20261204/selfhost-disk).
 
 The [native disk target](core-build.md#build-the-bbc-tube-compiler-disk) builds
 the same 204,800-byte disk as the original full 64tass build at `a012da44`.

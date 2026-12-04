@@ -72,25 +72,25 @@ jobs:
         with:
           repository: emscripten-core/emsdk
           ref: 0b3bcbc3b005cbb811d48e497eabcc6846d43001 # 3.1.64
-          path: .deps/emsdk
+          path: .obj/emsdk
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - name: Install pinned Emscripten SDK
         run: |
-          .deps/emsdk/emsdk install 3.1.64
-          .deps/emsdk/emsdk activate 3.1.64
+          .obj/emsdk/emsdk install 3.1.64
+          .obj/emsdk/emsdk activate 3.1.64
       - name: Build, verify and execute the application bundles
         shell: bash
         run: |
           NODE22=$(command -v node)
-          source .deps/emsdk/emsdk_env.sh
+          source .obj/emsdk/emsdk_env.sh
           export PATH="$(dirname "$NODE22"):$PATH"
           make brickwright/wasm32-wasi brickwright/wasm32-brickwright
           python3 scripts/verify-brickwright-artifacts.py dist/brickwright/wasm32-wasi \
-            --target wasm32-wasi --source-commit "$(git rev-parse HEAD)"
+            --target wasm32-wasi --require-clean-source --source-commit "$(git rev-parse HEAD)"
           python3 scripts/verify-brickwright-artifacts.py dist/brickwright/wasm32-brickwright \
-            --target wasm32-brickwright --source-commit "$(git rev-parse HEAD)"
+            --target wasm32-brickwright --require-clean-source --source-commit "$(git rev-parse HEAD)"
           node tests/brickwright-wasm/test_application_programs.mjs dist/brickwright
       - uses: actions/upload-artifact@v4
         with:
@@ -113,6 +113,8 @@ jobs:
         # labelled ci:cross-host run every host (free-tier macOS is scarce).
         os: ${{ fromJSON((github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'ci:cross-host')) && '["ubuntu-24.04","windows-latest","macos-15-intel"]' || '["ubuntu-24.04"]') }}
     steps:
+      - if: runner.os == 'Windows'
+        run: git config --global core.autocrlf false
       - uses: actions/checkout@v4
       - uses: ./.github/actions/build-metadata
       - uses: actions/setup-node@v4
@@ -122,6 +124,11 @@ jobs:
         with:
           name: cowgol-wasm-applications-with-host
           path: .obj/fresh-applications
+      - name: Verify the downloaded application packages
+        run: >-
+          python scripts/verify-brickwright-artifacts.py
+          .obj/fresh-applications/wasm32-wasi .obj/fresh-applications/wasm32-brickwright
+          --require-clean-source --source-commit "${{ github.sha }}"
       - name: Verify the console ABI, isolation and worker cancellation
         env:
           COWGOL_APPLICATION_RUNTIME_ROOT: .obj/fresh-applications/wasm32-wasi
@@ -152,6 +159,11 @@ jobs:
         with:
           name: cowgol-wasm-applications-with-host
           path: .obj/fresh-applications
+      - name: Verify the downloaded application packages
+        run: >-
+          python scripts/verify-brickwright-artifacts.py
+          .obj/fresh-applications/wasm32-wasi .obj/fresh-applications/wasm32-brickwright
+          --require-clean-source --source-commit "${{ github.sha }}"
       - name: Verify pinned fixture hashes and independent execution
         run: node --no-warnings tests/brickwright-wasm/test_application_programs.mjs .obj/fresh-applications
       - name: Install the pinned browser qualification harness

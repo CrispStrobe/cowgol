@@ -1,0 +1,829 @@
+{
+  "ackRevision": "6a41c1831e5ef7e131631cef1f0bfed50eb09b43",
+  "ackSourceTree": "68901540024a4a19b34e27b05e90c1eb4bef9e57",
+  "sdkTarGzSha256": "ab7af157091275fb2057f622b470f986e6e3ece3d1fdfc0f812c4470071ca11b",
+  "target": "stc89",
+  "sample": "examples/brickwright/stc89c52rc.cow",
+  "rawInputs": [
+    {
+      "path": "examples/brickwright/stc89c52rc.cow",
+      "bytes": 593,
+      "sha256": "2546ceac2ad1a148ff27332464053bf4eed23a97e0a6894c21b64ee93af38cc5"
+    },
+    {
+      "path": "rt/em22-stc89/brickwright.coh",
+      "bytes": 1181,
+      "sha256": "f0d6d3a8c0705542c85cb9b27ed74ab2e52ec18bee5ca22dc98bc83c3e85469b"
+    },
+    {
+      "path": "rt/em22-stc89/board.c",
+      "bytes": 2061,
+      "sha256": "7d225082b78fabea3e52ea1cd344f35b7e7cb26fe390314b8e74cec79d205faa"
+    }
+  ],
+  "inputEm": {
+    "bytes": 2381,
+    "sha256": "32e7b84057d79b12b7549f07fb667378cab2f23a21f4ed2caa45e2b99a1f7b52"
+  },
+  "firmware": {
+    "bytes": 8258,
+    "sha256": "5b3150130526df194125d7a1e70a05999973bc76ea7ae999e0d9387db570eff5"
+  },
+  "linkObservation": "ACK external EM ingress and board.c; -Rled-v emits the archive member names for resolved undefined symbols. Replayed Intel HEX must match the native driver output.",
+  "startupObjects": [
+    {
+      "name": "boot.o",
+      "source": "plat/stc89/boot.s",
+      "bytes": 1249,
+      "sha256": "eed6729b9ed2c983e2f9c5f04295ca09062cb027758d5bcb97fcf7fb158c5792",
+      "rebuiltIdentically": true
+    },
+    {
+      "name": "c-ansi.o",
+      "source": "lang/cem/libcc.ansi/head_i51.s",
+      "bytes": 520,
+      "sha256": "b67a3e23bdfa89fd69f9a56f57f0e9f2614db0cfefac0204c13fe616a0553f85",
+      "rebuiltIdentically": true
+    }
+  ],
+  "archives": {
+    "libc.a": {
+      "bytes": 561420,
+      "sha256": "55e2b8c7ce4083cbf257100ffb88ad52fabac4b30f01cd4c46ccdaff0ec9188a",
+      "members": [
+        {
+          "name": "puts.o",
+          "source": "lang/cem/libcc.ansi/core/stdio/puts.c",
+          "sha256": "cef1971cd61c503d38432edea14472db07353c177984caf9e5dacebd190dcc3b",
+          "bytes": 1846,
+          "rebuiltIdentically": true,
+          "requestedSymbol": "_puts"
+        },
+        {
+          "name": "flushbuf.o",
+          "source": "lang/cem/libcc.ansi/sys/stdio/flushbuf.c",
+          "sha256": "2a68110d91ab052b38663fe98294aaf50ca562967bcd7d63bfc96517f77f622f",
+          "bytes": 1935,
+          "rebuiltIdentically": true,
+          "requestedSymbol": "___flushbuf"
+        },
+        {
+          "name": "stdout.o",
+          "source": "lang/cem/libcc.ansi/sys/stdio/stdout.c",
+          "sha256": "4ed6562bba87ac9b60474e38e3f7161ee24a414c34dc3136d20496fd334b372e",
+          "bytes": 318,
+          "rebuiltIdentically": true,
+          "requestedSymbol": "___stdout"
+        }
+      ]
+    },
+    "libem.a": {
+      "bytes": 289462,
+      "sha256": "d537b159dd8d29f107bb1fad92b923eb068e66387c22fa562b56934bb4d4fb09",
+      "members": [
+        {
+          "name": "isr_int0.o",
+          "source": "mach/i51/libem/make_isr.sh",
+          "sha256": "6e62e01dc19ee80215fba6a03c609fc164de0083e5e36b4f6b2cf2af7ef6c2d5",
+          "bytes": 197,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".vec_isr_int0"
+        },
+        {
+          "name": "isr_timer0.o",
+          "source": "mach/i51/libem/make_isr.sh",
+          "sha256": "8a995116c28abaf1ad0c36d1a4dc41c041001ed0d81ebd74ed6d8f590f6079ff",
+          "bytes": 199,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".vec_isr_timer0"
+        },
+        {
+          "name": "isr_int1.o",
+          "source": "mach/i51/libem/make_isr.sh",
+          "sha256": "1ae6140835d64fcaebe45a53518172af2202986763d5b81bbcd181d043abd99d",
+          "bytes": 197,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".vec_isr_int1"
+        },
+        {
+          "name": "isr_timer1.o",
+          "source": "mach/i51/libem/make_isr.sh",
+          "sha256": "9abb99286b37b7ed57e5b0b5ab0a07e6e13739efbf5e2d1d979bc0c3c5a693ea",
+          "bytes": 199,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".vec_isr_timer1"
+        },
+        {
+          "name": "isr_uart.o",
+          "source": "mach/i51/libem/make_isr.sh",
+          "sha256": "e70e164ba7f656bc9502faa268e563a14911a28964cf3f68a5c1be1bc6a18e67",
+          "bytes": 197,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".vec_isr_uart"
+        },
+        {
+          "name": "isr_int2.o",
+          "source": "mach/i51/libem/make_isr.sh",
+          "sha256": "07f6b14aefb4b92d8e2427243aaa7287e8b003fd1a8a23b37b59dd763c645e3e",
+          "bytes": 197,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".vec_isr_int2"
+        },
+        {
+          "name": "isr_int3.o",
+          "source": "mach/i51/libem/make_isr.sh",
+          "sha256": "e116e55ac8b2627cb5da711a1aeaa4517c7726259d1b1a4dc286579e74b04aa3",
+          "bytes": 197,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".vec_isr_int3"
+        },
+        {
+          "name": "isr_timer2.o",
+          "source": "mach/i51/libem/make_isr.sh",
+          "sha256": "34a5d0560542dc492de34f9142fcb1ce6fbf96fbe871d6393f7e08df4f650d1a",
+          "bytes": 199,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".vec_isr_timer2"
+        },
+        {
+          "name": "arith2_14.o",
+          "source": "mach/i51/libem/arith2.s",
+          "sha256": "1b08bd15fd6198ef7d92acf967a32e85690c155827a0144bd4562c42715555a3",
+          "bytes": 1111,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".sli2"
+        },
+        {
+          "name": "arith4_3.o",
+          "source": "mach/i51/libem/arith4.s",
+          "sha256": "d358f3dc99d995122cc0272ebace5762ca1b82c8940fdb9b2927f213e9ef6ad3",
+          "bytes": 1099,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".adi4s"
+        },
+        {
+          "name": "arith4_4.o",
+          "source": "mach/i51/libem/arith4.s",
+          "sha256": "29247ec9abea6c24e51869f14d0b17a1de09155cce127d76e705e303bac49dc6",
+          "bytes": 1099,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".adi4r"
+        },
+        {
+          "name": "arith4_6.o",
+          "source": "mach/i51/libem/arith4.s",
+          "sha256": "fc3fd8b4c40b337fc5530cd26dfd2fb8352d345f62d8578a123f3b935245520a",
+          "bytes": 1052,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".add32"
+        },
+        {
+          "name": "arith4_7.o",
+          "source": "mach/i51/libem/arith4.s",
+          "sha256": "5012614efeddffd085ba8b590c7b1f0520ca8f11cde6b0b477147c92bac7ec1a",
+          "bytes": 1099,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".sbi4s"
+        },
+        {
+          "name": "arith4_10.o",
+          "source": "mach/i51/libem/arith4.s",
+          "sha256": "031e9cf81962061996fe6b7116a8aa060a101174ad8e3715e41a5059e50be360",
+          "bytes": 1053,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".sub32"
+        },
+        {
+          "name": "arith4_18.o",
+          "source": "mach/i51/libem/arith4.s",
+          "sha256": "d14726af012be007f3f12fcc5b6acf3610ee1236d316787bb233b4cead6bfda6",
+          "bytes": 1100,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".dvu4r"
+        },
+        {
+          "name": "arith4_20.o",
+          "source": "mach/i51/libem/arith4.s",
+          "sha256": "86955965311b90674575a347703e5299a6713180234a76558722529e4aa2e4b3",
+          "bytes": 1182,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".rmu4r"
+        },
+        {
+          "name": "cwin_0.o",
+          "source": "mach/i51/libem/cwin.s",
+          "sha256": "bdc43c295b947c81a9c340e51176a17eca50fca10d5a564d6b9ecdff3f34edcd",
+          "bytes": 1143,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".cwchk"
+        },
+        {
+          "name": "cmp_6.o",
+          "source": "mach/i51/libem/cmp.s",
+          "sha256": "44685e116dd99a626322ca61c40827f8281cb3797765cec80f8b8f6aad55ea53",
+          "bytes": 1173,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".cmi4r"
+        },
+        {
+          "name": "cmp_7.o",
+          "source": "mach/i51/libem/cmp.s",
+          "sha256": "0e7a3a72b04c6c78ecd3eba505173aaf1ad87b8866f04029f293586f8b8e7f59",
+          "bytes": 1224,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".cmp4c"
+        },
+        {
+          "name": "cmp_8.o",
+          "source": "mach/i51/libem/cmp.s",
+          "sha256": "ac9fd72cb05d5fe5aca696f07dfb218c661f24725c52f40bb419d6aba86e284c",
+          "bytes": 1078,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".cms4s"
+        },
+        {
+          "name": "cmp_9.o",
+          "source": "mach/i51/libem/cmp.s",
+          "sha256": "90e1d9dc1f9b826dd7c1f44db48446733a1301069b7ee4c97992142f46cad264",
+          "bytes": 1189,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".cmp32"
+        },
+        {
+          "name": "copy_6.o",
+          "source": "mach/i51/libem/copy.s",
+          "sha256": "41bd484a45f8cdb87c0670bc8b43bd7f4a4122197ec77e1a37d94c23f9d2bafa",
+          "bytes": 1172,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".dup4"
+        },
+        {
+          "name": "frame_0.o",
+          "source": "mach/i51/libem/frame.s",
+          "sha256": "eab739c94e9158b0c808c1012abd607d1275a05994a34c35ac012869673b8170",
+          "bytes": 1211,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".pro"
+        },
+        {
+          "name": "frame_1.o",
+          "source": "mach/i51/libem/frame.s",
+          "sha256": "72fff98a62408fa6544a5cbcf7e795c4fb90d79e1402b9d48089bd20b0afdb98",
+          "bytes": 1061,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".unwind"
+        },
+        {
+          "name": "frame_4.o",
+          "source": "mach/i51/libem/frame.s",
+          "sha256": "a92874eaf9129f651f76e20fcb78b97de74a4ef774079d551cb84943bdf75705",
+          "bytes": 1100,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".unwp"
+        },
+        {
+          "name": "frame_5.o",
+          "source": "mach/i51/libem/frame.s",
+          "sha256": "7eea5e6c83697d4e5a6f4f8bbd8dde7fa36479c5edc4230a917d86f801dd9a4b",
+          "bytes": 1077,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".poolld"
+        },
+        {
+          "name": "frame_8.o",
+          "source": "mach/i51/libem/frame.s",
+          "sha256": "93feae59fe596f1b185fde85d8e80833e388a53316096896d03eb388c002491c",
+          "bytes": 1068,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".ldi4"
+        },
+        {
+          "name": "frame_10.o",
+          "source": "mach/i51/libem/frame.s",
+          "sha256": "385b1b7447014b43c065d5c1e2075b5428dc2fb0487e0b9e1bb701200cef24b2",
+          "bytes": 1097,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".ldlr"
+        },
+        {
+          "name": "frame_11.o",
+          "source": "mach/i51/libem/frame.s",
+          "sha256": "861f145a7fe6c275cb4bd9c2e07377bb7fbc28b34ac6b1cba67476a91c016874",
+          "bytes": 1097,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".sdlr"
+        },
+        {
+          "name": "frame_14.o",
+          "source": "mach/i51/libem/frame.s",
+          "sha256": "5364b60db4743bae7c6f9000e68716a67f4a6b8b3bfe4fd83661b268615d0d20",
+          "bytes": 1043,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".frar"
+        },
+        {
+          "name": "frame_15.o",
+          "source": "mach/i51/libem/frame.s",
+          "sha256": "7e44d26e890941a404fa679c3ca736c555d7620735c17259d8deeb1b6dadc9c1",
+          "bytes": 1043,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".lfrr"
+        },
+        {
+          "name": "frame_17.o",
+          "source": "mach/i51/libem/frame.s",
+          "sha256": "a14dd6338366418cc3cef87af1aed8b72a045f561e3a1f7f6274711b9dc60cca",
+          "bytes": 1103,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".ldin"
+        },
+        {
+          "name": "frame_18.o",
+          "source": "mach/i51/libem/frame.s",
+          "sha256": "6c1cd413cee6efa21f7a6e29f7a046d9168ca2fa3f67910f47f09d5a5906f32a",
+          "bytes": 1067,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".asp6"
+        },
+        {
+          "name": "frame_19.o",
+          "source": "mach/i51/libem/frame.s",
+          "sha256": "c94dd56a7fa8fba1b122eb6bf6eb4795f4300680eef16221cf0a3106e5a477f0",
+          "bytes": 1085,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".asp2"
+        },
+        {
+          "name": "frame_23.o",
+          "source": "mach/i51/libem/frame.s",
+          "sha256": "5c948505d8d580bd751ad0b1a57730e5797bbefd02f5f19e6e94d7c9d9bc2d91",
+          "bytes": 1146,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".ldl"
+        },
+        {
+          "name": "frame_50.o",
+          "source": "mach/i51/libem/frame.s",
+          "sha256": "53ac8af332949421641a52ea80b6660d3c3698a29017101ea8907632893a1643",
+          "bytes": 1091,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".cai"
+        },
+        {
+          "name": "mon_4.o",
+          "source": "mach/i51/libem/mon.s",
+          "sha256": "3fc4ccc3abe47a44628c17df385f35d4bd4cb8cd7090fa46271518b536691b67",
+          "bytes": 1140,
+          "rebuiltIdentically": true,
+          "requestedSymbol": "_write"
+        },
+        {
+          "name": "mon_6.o",
+          "source": "mach/i51/libem/mon.s",
+          "sha256": "7db7a697043d35efed33d07726e4a61ac26fbce6a8d1509c5504e52d41c54859",
+          "bytes": 1073,
+          "rebuiltIdentically": true,
+          "requestedSymbol": "__exit"
+        },
+        {
+          "name": "stack_0.o",
+          "source": "mach/i51/libem/stack.s",
+          "sha256": "572564914ce6fdc9a0bb711dadf7468c584431e550a77322cfa9bcde54ca617d",
+          "bytes": 1085,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".pushd"
+        },
+        {
+          "name": "stack_1.o",
+          "source": "mach/i51/libem/stack.s",
+          "sha256": "09953599ad267aec76808912038d90ba90153494d22888b75fd8b5829c15fa51",
+          "bytes": 1058,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".pop16"
+        },
+        {
+          "name": "stack_4.o",
+          "source": "mach/i51/libem/stack.s",
+          "sha256": "6293f4cf69b097d757be02f8a2002b4db8583e8989a778dd44d23576b701ce70",
+          "bytes": 1074,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".popdptr"
+        },
+        {
+          "name": "stack_5.o",
+          "source": "mach/i51/libem/stack.s",
+          "sha256": "6242175665a607cffded9f8f6f74e3ed44c7a0812f19db6c94616b54307b0f6e",
+          "bytes": 1084,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".push32"
+        },
+        {
+          "name": "stack_8.o",
+          "source": "mach/i51/libem/stack.s",
+          "sha256": "5d13bb7bc14310f3a70ff1dda70fb36c5866b7c218c822c392d50e9868a89580",
+          "bytes": 1081,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".pop32b"
+        },
+        {
+          "name": "stack_11.o",
+          "source": "mach/i51/libem/stack.s",
+          "sha256": "8c7c39a8d655b2b44ce59e4e3faee2d6cf585cfe123fee16bc292be4aa7ae7e2",
+          "bytes": 1071,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".ld32"
+        },
+        {
+          "name": "stack_12.o",
+          "source": "mach/i51/libem/stack.s",
+          "sha256": "a913f64ac9afcc02a8889c031c7b8b2894219f6817a50bb532c75fee8c895cf5",
+          "bytes": 1071,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".st32"
+        },
+        {
+          "name": "stack_13.o",
+          "source": "mach/i51/libem/stack.s",
+          "sha256": "31d059a6aec1ba2af61f128f3d1f446c4c37214ebe0eef4a44ba9c979b4dc55b",
+          "bytes": 1048,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".ld32b"
+        },
+        {
+          "name": "stack_15.o",
+          "source": "mach/i51/libem/stack.s",
+          "sha256": "3fc9443e6b8ccb41e527c06771d51fa87e2ee5a93a5b6d0322725e19b5586bcd",
+          "bytes": 1048,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".lbadd"
+        },
+        {
+          "name": "stack_16.o",
+          "source": "mach/i51/libem/stack.s",
+          "sha256": "82f233270d75bde3b0ce21d15e1d8bdb387b7957ed32575b4dc27aa714aff118",
+          "bytes": 1061,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".pushab"
+        },
+        {
+          "name": "stack_18.o",
+          "source": "mach/i51/libem/stack.s",
+          "sha256": "34cfa918e5cb6453848005926b8e12ca06f342c1e338bd6688e45ba04c005d60",
+          "bytes": 1106,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".dptrwin"
+        },
+        {
+          "name": "start_0.o",
+          "source": "mach/i51/libem/start.s",
+          "sha256": "dfa794e6facf03791336d9cda75d3e6622f4c1d505d6fb216dcb46c3bc203754",
+          "bytes": 1745,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".start"
+        },
+        {
+          "name": "trap_1.o",
+          "source": "mach/i51/libem/trap.s",
+          "sha256": "bb8b742f1fb9de8896d33f437dcab9c46e8a3f2ee0ccbc83fd4e18e99ac492d7",
+          "bytes": 1123,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".trapu"
+        },
+        {
+          "name": "arith2_13.o",
+          "source": "mach/i51/libem/arith2.s",
+          "sha256": "570c32a5cc722a434472e5b06058f7915a9cbd9aeff7c5a4642e1bfb22546bc6",
+          "bytes": 1102,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".shift2"
+        },
+        {
+          "name": "arith4_1.o",
+          "source": "mach/i51/libem/arith4.s",
+          "sha256": "6cdabe1375127cdee853316ca7b35d4a2c9086d4880a59399b4b6e62c69eca88",
+          "bytes": 1052,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".bin4s"
+        },
+        {
+          "name": "arith4_2.o",
+          "source": "mach/i51/libem/arith4.s",
+          "sha256": "d89139d8124a3442a26238cef3946a9107c651acbb4119a8f821016fd172cf61",
+          "bytes": 1044,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".bin4r"
+        },
+        {
+          "name": "arith4_15.o",
+          "source": "mach/i51/libem/arith4.s",
+          "sha256": "405b7ffcb2b430de34cfb28f80acd7e4dcdb396a5fba5d5196e0a232be733e16",
+          "bytes": 1190,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".udiv32"
+        },
+        {
+          "name": "cwin_1.o",
+          "source": "mach/i51/libem/cwin.s",
+          "sha256": "49555ffeacf33b266bf8ba2c3ccf1163d72c16edf4767ecca92b380e97327bf4",
+          "bytes": 1049,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".rdb"
+        },
+        {
+          "name": "cmp_0.o",
+          "source": "mach/i51/libem/cmp.s",
+          "sha256": "bd00bdd34d2adeb29371e45c5cd71ed6f4e683935fbc1977381344c86b862e2b",
+          "bytes": 1078,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".tst"
+        },
+        {
+          "name": "cmp_2.o",
+          "source": "mach/i51/libem/cmp.s",
+          "sha256": "5949c3a3421796f25ca540d15635898905307ddb110f033538fadb9d4490df5d",
+          "bytes": 1043,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".worda"
+        },
+        {
+          "name": "copy_0.o",
+          "source": "mach/i51/libem/copy.s",
+          "sha256": "f9895274df6c3138a369bfd5859d8a2e6d424914ead89c9cfc01ef3222d81276",
+          "bytes": 1096,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".xcopy"
+        },
+        {
+          "name": "copy_2.o",
+          "source": "mach/i51/libem/copy.s",
+          "sha256": "ee8199f967619f5e11c3e2f547f02fd8b6b702ce33af41f80ecdee96f1d5a05a",
+          "bytes": 1071,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".spsub"
+        },
+        {
+          "name": "stack_9.o",
+          "source": "mach/i51/libem/stack.s",
+          "sha256": "2cfaea61ae86d1b9eae890d9c8a440304f2479d641a57c51731506790cf7b106",
+          "bytes": 1041,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".ld16"
+        },
+        {
+          "name": "stack_10.o",
+          "source": "mach/i51/libem/stack.s",
+          "sha256": "18121a7b04f7ed9d65c151edad928fedddf8b96c6073e4675d245a72f93d34e8",
+          "bytes": 1041,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".st16"
+        },
+        {
+          "name": "start_1.o",
+          "source": "mach/i51/libem/start.s",
+          "sha256": "dabd2cc274b6c9a23d69dee3f432cd9d6d98fa6aa85e327f169c6e9ece54d2d7",
+          "bytes": 1239,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".fatal"
+        },
+        {
+          "name": "trap_0.o",
+          "source": "mach/i51/libem/trap.s",
+          "sha256": "e2d05fc8f58f4f7e4e3a4ebc3e6356b63874417ddc3b7005ca0ef868cb61984e",
+          "bytes": 1096,
+          "rebuiltIdentically": true,
+          "requestedSymbol": ".trap"
+        }
+      ]
+    },
+    "libsys.a": {
+      "bytes": 48618,
+      "sha256": "7421fee3aaf2fbe369f09abc4cae690694aeb9573024f97a77a042ab81a9716f",
+      "members": []
+    },
+    "libend.a": {
+      "bytes": 1318,
+      "sha256": "b85cb687a014d131d5e421dd3ad2effb03cd594a6cba135fca32d145d48afd4c",
+      "members": [
+        {
+          "name": "em_end.o",
+          "source": "mach/i51/libend/em_end.s",
+          "sha256": "95e730f1020e83b0e22a84662020a793589e4a172814d63b1980097e819fc62e",
+          "bytes": 421,
+          "rebuiltIdentically": true,
+          "requestedSymbol": "endrom"
+        }
+      ]
+    }
+  },
+  "sdkNotice": {
+    "path": "share/doc/ack/Copyright",
+    "bytes": 1649,
+    "sha256": "9cd72a06dabcb75ce3a80d255ba37c507d43fa781e84780467e5c0b7d57eab02"
+  },
+  "sourceNotice": {
+    "path": "Copyright",
+    "bytes": 1649,
+    "sha256": "9cd72a06dabcb75ce3a80d255ba37c507d43fa781e84780467e5c0b7d57eab02"
+  },
+  "installedSourceRecord": {
+    "path": "share/doc/ack/SOURCE.txt",
+    "bytes": 337,
+    "sha256": "1dda79927945d187df848ab5c23f3ca0d23681dd75706fef2e3aa05651c5592e"
+  },
+  "ackSourceFiles": [
+    {
+      "path": "lang/cem/libcc.ansi/build.py",
+      "bytes": 9678,
+      "sha256": "b7754166c1bf230f3d77ed764e122cc86948a9f01a3487368391425d1a62313a"
+    },
+    {
+      "path": "lang/cem/libcc.ansi/core/stdio/puts.c",
+      "bytes": 331,
+      "sha256": "3457d5cea4e97b4449f97913a28643250a25b7c9709f080da150bb148d2fab9a"
+    },
+    {
+      "path": "lang/cem/libcc.ansi/head_i51.s",
+      "bytes": 1498,
+      "sha256": "2b010eed7a3b90ef9c0b234cb4e4f2ce11c4d76fb4040c0adadd62ae21a7170a"
+    },
+    {
+      "path": "lang/cem/libcc.ansi/sys/stdio/flushbuf.c",
+      "bytes": 3425,
+      "sha256": "337df371fa0a6b65ead294ca17475f1cc06fd0ace8155c0af914c3600406c7a2"
+    },
+    {
+      "path": "lang/cem/libcc.ansi/sys/stdio/stdout.c",
+      "bytes": 287,
+      "sha256": "779ec15d82ac5e73f3b0889c6723f82a841b5ab2037483d02e7d5b1c4747847e"
+    },
+    {
+      "path": "mach/i51/libem/arith2.s",
+      "bytes": 4994,
+      "sha256": "2bde20890a44153079e43f4f113b4f88823afe761adaf0201080822b4f34120a"
+    },
+    {
+      "path": "mach/i51/libem/arith4.s",
+      "bytes": 6330,
+      "sha256": "204b4eda1bc9b199ec444ec22a75dcd8389a6edc6f5c0aee29c5800ae89bc654"
+    },
+    {
+      "path": "mach/i51/libem/build.py",
+      "bytes": 1520,
+      "sha256": "1a7eeecfca2c9818222f461651330c9f6f4d28376adb849c0dc5db3aaf3b8f3a"
+    },
+    {
+      "path": "mach/i51/libem/cmp.s",
+      "bytes": 2764,
+      "sha256": "5c4dd135485e13d041ca1739399890b2cd800b8e8837659abbd9c27272b0b1cd"
+    },
+    {
+      "path": "mach/i51/libem/copy.s",
+      "bytes": 5343,
+      "sha256": "d45176b5342c7abf464e3de0ae551947c173730c611cfd49156f73e18611a9e8"
+    },
+    {
+      "path": "mach/i51/libem/cwin.s",
+      "bytes": 2658,
+      "sha256": "a6f8cd2ddb1df799c0b51d41be6c25dc775f50ab2360b20878dfde948f1d11a4"
+    },
+    {
+      "path": "mach/i51/libem/frame.s",
+      "bytes": 8497,
+      "sha256": "8494e984e7169dbc6219f9b163ab85baa7a8351d8a540248dbd6f1012f1dd155"
+    },
+    {
+      "path": "mach/i51/libem/i51.h",
+      "bytes": 1990,
+      "sha256": "913e412f0e39b9768cb4e744740e9da2e2b0a395be367680f90a227365c814dd"
+    },
+    {
+      "path": "mach/i51/libem/make_isr.sh",
+      "bytes": 392,
+      "sha256": "b4fa75a30ff661b91eb0441c7c943348a1a091bc8a10771706c1790bd9dd4303"
+    },
+    {
+      "path": "mach/i51/libem/mon.s",
+      "bytes": 3948,
+      "sha256": "a549028612d47d321e49035103b14ea4c45a32abf8ab472bff005273ad82ad59"
+    },
+    {
+      "path": "mach/i51/libem/split.py",
+      "bytes": 6577,
+      "sha256": "f5a1e8edd7ec2212ea8ad31fb2213cd003c9d32f94c29e11becd6feb10a20af8"
+    },
+    {
+      "path": "mach/i51/libem/stack.s",
+      "bytes": 3986,
+      "sha256": "5076d52fe7d1766f3202bef094ab7b442d76eabb525587adff8c879b6e4b2cfb"
+    },
+    {
+      "path": "mach/i51/libem/start.s",
+      "bytes": 5399,
+      "sha256": "bbabc1f30b683f890b33df56935c6868139e049dafc6d3784e635805af297556"
+    },
+    {
+      "path": "mach/i51/libem/trap.s",
+      "bytes": 1707,
+      "sha256": "a04d6fc0054796974969c5e221259280661297ad664a09ce88479b0e0e0ae306"
+    },
+    {
+      "path": "mach/i51/libend/build.py",
+      "bytes": 273,
+      "sha256": "d891dc9e3ffd20a6fa1c3d74940168a5a624e298e2baa46780f1a733358ceb3b"
+    },
+    {
+      "path": "mach/i51/libend/em_end.s",
+      "bytes": 471,
+      "sha256": "9f92ac00834a0cf406043f2a1af344663f586baba92e3ba976baa9fe9f76477d"
+    },
+    {
+      "path": "plat/stc89/boot.s",
+      "bytes": 2605,
+      "sha256": "8d4d550c9a45deedb730892394f3fc453f63e23cef3e9466a7dac02ec1fbf6a8"
+    },
+    {
+      "path": "plat/stc89/build.py",
+      "bytes": 741,
+      "sha256": "29f148bc34a529e68a06b6dcf93ac3ef72f9f41713db516986d75afb09377c26"
+    },
+    {
+      "path": "plat/stc89/descr",
+      "bytes": 3157,
+      "sha256": "b4daee77990b84aa31981a7158bc5a9612a28cc2d27addc472a060bc0e0af8eb"
+    }
+  ],
+  "tools": [
+    {
+      "path": "bin/ack",
+      "bytes": 123256,
+      "sha256": "b6c8ad1de41ffec86862b3cc6329132e3c18492b9338978deda7fcd2b9dd1dce"
+    },
+    {
+      "path": "lib/ack/em_led",
+      "bytes": 216192,
+      "sha256": "86dd4bd05e16da145bc8fbca8279281373e7ede1228ec4882d10999c97595b89"
+    },
+    {
+      "path": "lib/ack/stc89/as",
+      "bytes": 199016,
+      "sha256": "ab672fefd99cd8c7843f8f736d3b044ffaecf0ffd57b7d053102dde2fa27f46c"
+    },
+    {
+      "path": "lib/ack/stc89/be",
+      "bytes": 471920,
+      "sha256": "746b3b9c64897aaf83f1415c735540d0d47d7096cf2edcfd54f1a599bae4eea6"
+    },
+    {
+      "path": "bin/aslod",
+      "bytes": 33672,
+      "sha256": "7a1f66fa1c3367dc784c8e9e031fe05aa79c1d968df080fb4eecddb3116d6f21"
+    },
+    {
+      "path": "bin/aal",
+      "bytes": 90160,
+      "sha256": "34c6130655da3e8ac64815ab8eaca98e5529445268c09b96aeb9dc712a4f4f1e"
+    }
+  ],
+  "framePlanning": {
+    "observedMembers": 70,
+    "additionalInputMembers": [
+      {
+        "archive": "libem.a",
+        "name": "frame_6.o",
+        "source": "mach/i51/libem/frame.s",
+        "sha256": "f943ae404da58eed808deabd1010dd18dabb39e90c84ffebdd056a1c2c54aa89",
+        "bytes": 1049,
+        "rebuiltIdentically": true
+      },
+      {
+        "archive": "libem.a",
+        "name": "frame_7.o",
+        "source": "mach/i51/libem/frame.s",
+        "sha256": "f1ed6d8e386a2664f7cf8e9dda4507ed2f2eebfc1cbec53da51d672a084ea9c7",
+        "bytes": 1068,
+        "rebuiltIdentically": true
+      }
+    ],
+    "observation": "On the original SDK em_led binary, observed calls to fseek during frame planning (caller 0x4466, util/led/ovl.c:277 in read_arch) and final selection (0x1e72, util/led/archive.c:125). Decoded each archive header at that offset. The 68 final selections also match native -v diagnostics. The added planner inputs were independently rebuilt and used in the archive-only relink below."
+  },
+  "selectedSourceRelink": {
+    "runtimeInputs": "Rebuilt the two startup objects and all 70 members used across the two linker passes from the exact SDK source. Packed the members into new libc, libem, and libend archives in original member order. Supplied these archives and the two rebuilt startup objects with the two program objects to the original em_led, then aslod. Omitted libsys.a entirely.",
+    "negativeControl": "Repacking only the 68 final members made em_led fail with undefined .sfargi before conversion.",
+    "objects": [
+      {
+        "name": "program.o",
+        "bytes": 3359,
+        "sha256": "c046ab2c7f99c405e6dcd55012fe8668bd3ed8ecf8db7b70a5fcbfa610c1ef93"
+      },
+      {
+        "name": "board.o",
+        "bytes": 8508,
+        "sha256": "5b9d1b6ec73a36660e1dc8696d279512ffc13ca06f97f9209e8bda11eb355d92"
+      }
+    ],
+    "replayedFirmware": {
+      "bytes": 8258,
+      "sha256": "5b3150130526df194125d7a1e70a05999973bc76ea7ae999e0d9387db570eff5"
+    }
+  }
+}

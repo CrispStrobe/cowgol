@@ -8,6 +8,7 @@ SPDX-License-Identifier: BSD-2-Clause
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
 import struct
 import tempfile
@@ -72,13 +73,21 @@ def read_catalogue(image):
     return members
 
 
-def qualify(disk, exports, reference=None, tubeemu=None):
+def qualify(disk, exports=None, reference=None, tubeemu=None, *, expected_sha256=None):
     image = disk.read_bytes()
+    digest = sha256(image)
+    if expected_sha256 is not None:
+        if not re.fullmatch(r"[0-9a-fA-F]{64}", expected_sha256):
+            raise ValueError("expected SHA-256 must contain 64 hexadecimal digits")
+        if digest != expected_sha256.lower():
+            raise ValueError(f"disk SHA-256 differs from expected value (got {digest})")
+    elif exports is None:
+        exports = disk.with_suffix("")
     members = read_catalogue(image)
-    receipt = {"imageBytes": len(image), "imageSha256": sha256(image),
+    receipt = {"imageBytes": len(image), "imageSha256": digest,
                "bootOption": 3, "sectors": SECTORS, "members": {}}
     for name, (start, data) in members.items():
-        if data != (exports / MEMBERS[name]).read_bytes():
+        if exports is not None and data != (exports / MEMBERS[name]).read_bytes():
             raise ValueError(f"DFS member {name} differs from its exported input")
         receipt["members"][name] = {"startSector": start, "bytes": len(data), "sha256": sha256(data)}
     if reference is not None:
@@ -99,13 +108,15 @@ def qualify(disk, exports, reference=None, tubeemu=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("disk", type=Path)
-    parser.add_argument("--exports", type=Path, help="defaults to the sibling directory named after the disk")
+    parser.add_argument("--exports", type=Path, help="compare exported inputs (defaults to the sibling disk directory unless a digest is supplied)")
+    parser.add_argument("--expected-sha256", help="verify a downloaded disk using a trusted SHA-256")
     parser.add_argument("--reference", type=Path, help="require byte equality with this independent build")
     parser.add_argument("--tubeemu", type=Path, help="compile and run the packaged Mandelbrot from extracted files")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     try:
-        result = qualify(args.disk, args.exports or args.disk.with_suffix(""), args.reference, args.tubeemu)
+        result = qualify(args.disk, args.exports, args.reference, args.tubeemu,
+                         expected_sha256=args.expected_sha256)
         receipt = json.dumps(result, indent=2) + "\n"
         if args.output:
             args.output.write_text(receipt)
