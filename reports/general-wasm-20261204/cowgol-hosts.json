@@ -1,0 +1,28 @@
+{
+  "wasm-tools": {
+    "cowgol.mjs": {
+      "cowgolSource": "rt/cgen-wasm/compiler-host.mjs",
+      "sha256": "a5de1da6ea76c069b8eb716c8caa58c4ee8a2d0000eb39f4265ec8205933fdc4"
+    }
+  },
+  "wasm32-wasi": {
+    "application-host.mjs": {
+      "cowgolSource": "rt/cgen-wasm/application-host.mjs",
+      "sha256": "c7f07eee7034874f02e9b2facb1a7f3ed8241045da5dda3514e0ab57d4e7178f"
+    },
+    "application-worker.mjs": {
+      "cowgolSource": "rt/cgen-wasm/application-worker.mjs",
+      "sha256": "d4f5cb52f064fdad8f2d8a3efdbbeb7ed9771e9cc9a3ad7972847fcd2153caa4"
+    }
+  },
+  "wasm32-brickwright": {
+    "application-host.mjs": {
+      "cowgolSource": "rt/cgen-wasm/application-host.mjs",
+      "sha256": "c7f07eee7034874f02e9b2facb1a7f3ed8241045da5dda3514e0ab57d4e7178f"
+    },
+    "application-worker.mjs": {
+      "cowgolSource": "rt/cgen-wasm/application-worker.mjs",
+      "sha256": "d4f5cb52f064fdad8f2d8a3efdbbeb7ed9771e9cc9a3ad7972847fcd2153caa4"
+    }
+  }
+}

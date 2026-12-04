@@ -32,3 +32,34 @@ Both ZIPs were downloaded again from immutable GitHub evidence commit
 The downloaded bundles passed complete catalog verification. After extraction
 into a fresh location containing spaces, both compiled applications ran again,
 and the downloaded compiler modules produced and ran the two reference programs.
+
+## Source selection in the shipped JavaScript
+
+Each of the three generated compiler loaders selected the same 57 JavaScript
+library symbols from 11 SDK source files. The emitter read four top-level
+templates and 12 additional files through active include directives in those
+templates or selected libraries. This gives 27 distinct SDK source files.
+Twenty-six carry an explicit MIT header. For `postamble_modularize.js` the
+record refers to the original SDK licence shipped as `COPYING.emscripten`.
+The [per-loader inventory](js-glue.json) lists the symbol owners, include
+edges, paths, SHA-256 and Git blob IDs, and all six final JS/Wasm hashes.
+All 27 source files and the three traced compiler modules matched the Git
+blobs in [Emscripten 3.1.64](https://github.com/emscripten-core/emscripten/tree/a1fe3902bf73a3802eae0357d273d0e37ea79898/src).
+
+The replay observes SDK registration, emission and preprocessing in a temporary
+copy. It rebuilds the three stages through the normal Cowgol producer and
+requires all six resulting files to be byte-identical to the extracted
+compiler ZIP. It also verifies the complete result against the saved inventory.
+
+```sh
+python3 reports/general-wasm-20261204/trace-js-glue.py \
+    --emscripten "$EMSDK/upstream/emscripten" \
+    --compiler-package "$EXTRACTED_COMPILER_PACKAGE" --output /tmp/cowgol-js-glue.json
+```
+
+The selection is recorded before JavaScript optimization. An active include
+may contribute comments or code subsequently removed. Generated wrappers
+and the minifier's rewrites have no per-byte source map in this report.
+The separate Cowgol compiler host and both application host/worker pairs
+are copied directly from the repository; their paths and package SHA-256
+values are recorded in [the host comparison](cowgol-hosts.json).

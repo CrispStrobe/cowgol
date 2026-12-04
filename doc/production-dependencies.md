@@ -236,9 +236,12 @@ their selected members, startup objects and source records. The
 [SDK check](../tests/brickwright-wasm/check_sdk_sources.py) resolves each member
 through its upstream library recipe and checks the source bytes. These counts
 describe linker selection, including inputs whose code may subsequently be
-optimized away. Emscripten-generated JavaScript remains covered by the
-umbrella SDK notice. A per-fragment inventory of that generated glue and a
-separate inventory for the CP/M, EM and ACK products remain distinct tasks.
+optimized away. The [generated JavaScript selection](../reports/general-wasm-20261204/README.md#source-selection-in-the-shipped-javascript)
+binds all three shipped loader hashes to 57 selected library symbols, their 11
+source files and 16 top-level or included template inputs. Of these 27 files,
+26 have an explicit MIT header. For the remaining modularized postamble,
+retain the shipped SDK licence. The trace precedes minification. Separate
+CP/M, EM and ACK products require their own source and notice inventories.
 
 **Source snapshots and payload archives:** `sourceInputs` records original
 source while `sources.tar.gz` contains prepared compiler inputs. The normal

@@ -1,0 +1,429 @@
+{
+  "sdkSourceRevision": "a1fe3902bf73a3802eae0357d273d0e37ea79898",
+  "traceProducer": {
+    "jsifier.mjs": {
+      "sha256": "67a2654585fb3b6ffce853ae777b9980ef983d17ca7c373eb292ddf62f422a8e",
+      "gitBlob": "15270ce00511be7ea05f79c895b1e7e34845fa80"
+    },
+    "modules.mjs": {
+      "sha256": "8b2be2c94d71afe02bf00a6b10d971037516aad0daa03b997bc3479e41ccf295",
+      "gitBlob": "825cca9c24268d81b2b45f08f373bdd71ec239f1"
+    },
+    "parseTools.mjs": {
+      "sha256": "6801298d7ab6bb378826b91179869adda0d0567e29c000ae9f41943dd36140b7",
+      "gitBlob": "a22dd55a350ab6defc2bbfa8ab29ef4815d059e1"
+    }
+  },
+  "modules": {
+    "cowfe": {
+      "payloadSha256": {
+        "cowfe.mjs": "804c60e78e28350963bce666b7e065db01089d3d99f5f58441745e71df01dc06",
+        "cowfe.wasm": "0cd52e03a486bbd88fa2801b9b39042cd53f36e7e318768c3cc03709d4b4c22a"
+      },
+      "librarySymbols": {
+        "$ExitStatus": "library_wasi.js",
+        "$FS": "library_fs.js",
+        "$FS_createDataFile": "library_fs.js",
+        "$FS_createDevice": "library_fs_shared.js",
+        "$FS_createLazyFile": "library_fs.js",
+        "$FS_createPath": "library_fs_shared.js",
+        "$FS_createPreloadedFile": "library_fs_shared.js",
+        "$FS_getMode": "library_fs_shared.js",
+        "$FS_handledByPreloadPlugin": "library_fs_shared.js",
+        "$FS_modeStringToFlags": "library_fs_shared.js",
+        "$FS_stdin_getChar": "library_fs_shared.js",
+        "$FS_stdin_getChar_buffer": "library_fs_shared.js",
+        "$FS_unlink": "library_fs.js",
+        "$MEMFS": "library_memfs.js",
+        "$PATH": "library_path.js",
+        "$PATH_FS": "library_path.js",
+        "$SYSCALLS": "library_syscall.js",
+        "$TTY": "library_tty.js",
+        "$UTF8ArrayToString": "library_strings.js",
+        "$UTF8Decoder": "library_strings.js",
+        "$UTF8ToString": "library_strings.js",
+        "$alignMemory": "library.js",
+        "$asyncLoad": "library.js",
+        "$callRuntimeCallbacks": "library.js",
+        "$convertI32PairToI53Checked": "library_int53.js",
+        "$doReadv": "library_wasi.js",
+        "$doWritev": "library_wasi.js",
+        "$exitJS": "library.js",
+        "$getHeapMax": "library.js",
+        "$getValue": "library_getvalue.js",
+        "$handleException": "library.js",
+        "$initRandomFill": "library.js",
+        "$intArrayFromString": "library_strings.js",
+        "$keepRuntimeAlive": "library.js",
+        "$lengthBytesUTF8": "library_strings.js",
+        "$mmapAlloc": "library.js",
+        "$noExitRuntime": "library.js",
+        "$preloadPlugins": "library_fs_shared.js",
+        "$randomFill": "library.js",
+        "$runtimeKeepaliveCounter": "library.js",
+        "$setValue": "library_getvalue.js",
+        "$stackAlloc": "library.js",
+        "$stackRestore": "library.js",
+        "$stackSave": "library.js",
+        "$stringToUTF8": "library_strings.js",
+        "$stringToUTF8Array": "library_strings.js",
+        "$stringToUTF8OnStack": "library_strings.js",
+        "$syscallGetVarargI": "library_syscall.js",
+        "$zeroMemory": "library.js",
+        "__syscall_openat": "library_syscall.js",
+        "emscripten_resize_heap": "library.js",
+        "exit": "library.js",
+        "fd_close": "library_wasi.js",
+        "fd_pread": "library_wasi.js",
+        "fd_pwrite": "library_wasi.js",
+        "fd_write": "library_wasi.js",
+        "proc_exit": "library_wasi.js"
+      },
+      "rootTemplates": [
+        "postamble.js",
+        "postamble_modularize.js",
+        "preamble.js",
+        "shell.js"
+      ],
+      "nestedIncludes": {
+        "library_strings.js": [
+          "arrayUtils.js"
+        ],
+        "preamble.js": [
+          "URIUtils.js",
+          "base64Utils.js",
+          "memoryprofiler.js",
+          "runtime_assertions.js",
+          "runtime_debug.js",
+          "runtime_exceptions.js",
+          "runtime_math.js",
+          "runtime_shared.js",
+          "runtime_stack_check.js"
+        ],
+        "shell.js": [
+          "node_shell_read.js",
+          "web_or_worker_shell_read.js"
+        ]
+      }
+    },
+    "cowbe": {
+      "payloadSha256": {
+        "cowbe.mjs": "dde3e633dd518fd1d8632709c23e29ee76bcfacb344c211583cc608c3631d115",
+        "cowbe.wasm": "512aa8e8f73dc66791942948424bb895da8b33fc6e95dd2ea29dba034dbc42aa"
+      },
+      "librarySymbols": {
+        "$ExitStatus": "library_wasi.js",
+        "$FS": "library_fs.js",
+        "$FS_createDataFile": "library_fs.js",
+        "$FS_createDevice": "library_fs_shared.js",
+        "$FS_createLazyFile": "library_fs.js",
+        "$FS_createPath": "library_fs_shared.js",
+        "$FS_createPreloadedFile": "library_fs_shared.js",
+        "$FS_getMode": "library_fs_shared.js",
+        "$FS_handledByPreloadPlugin": "library_fs_shared.js",
+        "$FS_modeStringToFlags": "library_fs_shared.js",
+        "$FS_stdin_getChar": "library_fs_shared.js",
+        "$FS_stdin_getChar_buffer": "library_fs_shared.js",
+        "$FS_unlink": "library_fs.js",
+        "$MEMFS": "library_memfs.js",
+        "$PATH": "library_path.js",
+        "$PATH_FS": "library_path.js",
+        "$SYSCALLS": "library_syscall.js",
+        "$TTY": "library_tty.js",
+        "$UTF8ArrayToString": "library_strings.js",
+        "$UTF8Decoder": "library_strings.js",
+        "$UTF8ToString": "library_strings.js",
+        "$alignMemory": "library.js",
+        "$asyncLoad": "library.js",
+        "$callRuntimeCallbacks": "library.js",
+        "$convertI32PairToI53Checked": "library_int53.js",
+        "$doReadv": "library_wasi.js",
+        "$doWritev": "library_wasi.js",
+        "$exitJS": "library.js",
+        "$getHeapMax": "library.js",
+        "$getValue": "library_getvalue.js",
+        "$handleException": "library.js",
+        "$initRandomFill": "library.js",
+        "$intArrayFromString": "library_strings.js",
+        "$keepRuntimeAlive": "library.js",
+        "$lengthBytesUTF8": "library_strings.js",
+        "$mmapAlloc": "library.js",
+        "$noExitRuntime": "library.js",
+        "$preloadPlugins": "library_fs_shared.js",
+        "$randomFill": "library.js",
+        "$runtimeKeepaliveCounter": "library.js",
+        "$setValue": "library_getvalue.js",
+        "$stackAlloc": "library.js",
+        "$stackRestore": "library.js",
+        "$stackSave": "library.js",
+        "$stringToUTF8": "library_strings.js",
+        "$stringToUTF8Array": "library_strings.js",
+        "$stringToUTF8OnStack": "library_strings.js",
+        "$syscallGetVarargI": "library_syscall.js",
+        "$zeroMemory": "library.js",
+        "__syscall_openat": "library_syscall.js",
+        "emscripten_resize_heap": "library.js",
+        "exit": "library.js",
+        "fd_close": "library_wasi.js",
+        "fd_pread": "library_wasi.js",
+        "fd_pwrite": "library_wasi.js",
+        "fd_write": "library_wasi.js",
+        "proc_exit": "library_wasi.js"
+      },
+      "rootTemplates": [
+        "postamble.js",
+        "postamble_modularize.js",
+        "preamble.js",
+        "shell.js"
+      ],
+      "nestedIncludes": {
+        "library_strings.js": [
+          "arrayUtils.js"
+        ],
+        "preamble.js": [
+          "URIUtils.js",
+          "base64Utils.js",
+          "memoryprofiler.js",
+          "runtime_assertions.js",
+          "runtime_debug.js",
+          "runtime_exceptions.js",
+          "runtime_math.js",
+          "runtime_shared.js",
+          "runtime_stack_check.js"
+        ],
+        "shell.js": [
+          "node_shell_read.js",
+          "web_or_worker_shell_read.js"
+        ]
+      }
+    },
+    "cowlink": {
+      "payloadSha256": {
+        "cowlink.mjs": "f82155cadd05c0f3cc4d21783b1cf138e20ce97bbafa18ab8918696480a32fc1",
+        "cowlink.wasm": "b0a06462083c98b8e36ac0a730648158efd9297a52935b911d7f99c6c7db8420"
+      },
+      "librarySymbols": {
+        "$ExitStatus": "library_wasi.js",
+        "$FS": "library_fs.js",
+        "$FS_createDataFile": "library_fs.js",
+        "$FS_createDevice": "library_fs_shared.js",
+        "$FS_createLazyFile": "library_fs.js",
+        "$FS_createPath": "library_fs_shared.js",
+        "$FS_createPreloadedFile": "library_fs_shared.js",
+        "$FS_getMode": "library_fs_shared.js",
+        "$FS_handledByPreloadPlugin": "library_fs_shared.js",
+        "$FS_modeStringToFlags": "library_fs_shared.js",
+        "$FS_stdin_getChar": "library_fs_shared.js",
+        "$FS_stdin_getChar_buffer": "library_fs_shared.js",
+        "$FS_unlink": "library_fs.js",
+        "$MEMFS": "library_memfs.js",
+        "$PATH": "library_path.js",
+        "$PATH_FS": "library_path.js",
+        "$SYSCALLS": "library_syscall.js",
+        "$TTY": "library_tty.js",
+        "$UTF8ArrayToString": "library_strings.js",
+        "$UTF8Decoder": "library_strings.js",
+        "$UTF8ToString": "library_strings.js",
+        "$alignMemory": "library.js",
+        "$asyncLoad": "library.js",
+        "$callRuntimeCallbacks": "library.js",
+        "$convertI32PairToI53Checked": "library_int53.js",
+        "$doReadv": "library_wasi.js",
+        "$doWritev": "library_wasi.js",
+        "$exitJS": "library.js",
+        "$getHeapMax": "library.js",
+        "$getValue": "library_getvalue.js",
+        "$handleException": "library.js",
+        "$initRandomFill": "library.js",
+        "$intArrayFromString": "library_strings.js",
+        "$keepRuntimeAlive": "library.js",
+        "$lengthBytesUTF8": "library_strings.js",
+        "$mmapAlloc": "library.js",
+        "$noExitRuntime": "library.js",
+        "$preloadPlugins": "library_fs_shared.js",
+        "$randomFill": "library.js",
+        "$runtimeKeepaliveCounter": "library.js",
+        "$setValue": "library_getvalue.js",
+        "$stackAlloc": "library.js",
+        "$stackRestore": "library.js",
+        "$stackSave": "library.js",
+        "$stringToUTF8": "library_strings.js",
+        "$stringToUTF8Array": "library_strings.js",
+        "$stringToUTF8OnStack": "library_strings.js",
+        "$syscallGetVarargI": "library_syscall.js",
+        "$zeroMemory": "library.js",
+        "__syscall_openat": "library_syscall.js",
+        "emscripten_resize_heap": "library.js",
+        "exit": "library.js",
+        "fd_close": "library_wasi.js",
+        "fd_pread": "library_wasi.js",
+        "fd_pwrite": "library_wasi.js",
+        "fd_write": "library_wasi.js",
+        "proc_exit": "library_wasi.js"
+      },
+      "rootTemplates": [
+        "postamble.js",
+        "postamble_modularize.js",
+        "preamble.js",
+        "shell.js"
+      ],
+      "nestedIncludes": {
+        "library_strings.js": [
+          "arrayUtils.js"
+        ],
+        "preamble.js": [
+          "URIUtils.js",
+          "base64Utils.js",
+          "memoryprofiler.js",
+          "runtime_assertions.js",
+          "runtime_debug.js",
+          "runtime_exceptions.js",
+          "runtime_math.js",
+          "runtime_shared.js",
+          "runtime_stack_check.js"
+        ],
+        "shell.js": [
+          "node_shell_read.js",
+          "web_or_worker_shell_read.js"
+        ]
+      }
+    }
+  },
+  "sources": {
+    "URIUtils.js": {
+      "sha256": "fbe95c1282263e4c09b52bcd36e6ed125b38374a7ed0b6971136f70d0df7d743",
+      "gitBlob": "6f098fcf9f269c1a44f916255d567957098a0e95",
+      "headerSpdx": "MIT"
+    },
+    "arrayUtils.js": {
+      "sha256": "57497f4ad11879de70778c52c8136eecda37fb8c1e545373ef20c945d5fd1691",
+      "gitBlob": "a5f7449078f7d67e66ba1287e6a010fbaeb3da2d",
+      "headerSpdx": "MIT"
+    },
+    "base64Utils.js": {
+      "sha256": "5cb913cf590baf9c5ef7ac47ad7e20cefd2f863122fe6ef3019dd3977861de35",
+      "gitBlob": "20ab91b154adabe9bcb4ff9adf0e413012348f85",
+      "headerSpdx": "MIT"
+    },
+    "library.js": {
+      "sha256": "a8dcb09c37bcead844869a1e7e119254a7a0dc512958923ac2c3b2b28029fc2b",
+      "gitBlob": "9ef9bc0dec76f888861bba13470e1111d433c53a",
+      "headerSpdx": "MIT"
+    },
+    "library_fs.js": {
+      "sha256": "01b95791338971c5193255c7b07cd44254dbc44c1f5453e58896c85890a68108",
+      "gitBlob": "d6744ace3c348203e5bba685a312bc6a83886687",
+      "headerSpdx": "MIT"
+    },
+    "library_fs_shared.js": {
+      "sha256": "522ab47914efe2c2b09b7cc55e75a17a8d3825046ae7fa9fdc5db233ecbcf615",
+      "gitBlob": "6f92f1f77a8139440eaba542480126d8f1011763",
+      "headerSpdx": "MIT"
+    },
+    "library_getvalue.js": {
+      "sha256": "0e809441c2fe0ec1cbe591311d1c9d9772ab33aa7fe3c292f7d2fcb162a05728",
+      "gitBlob": "061b797c83a2d9a69e6a26d6f23f28d68aaa091c",
+      "headerSpdx": "MIT"
+    },
+    "library_int53.js": {
+      "sha256": "ebdbd1b20e44b5e737325c2cf6aa2bc4d94b4c0abc559b376c04dd2ff6a3a7c1",
+      "gitBlob": "0e9b54d264330dd9121afe6187bf82c00caafb63",
+      "headerSpdx": "MIT"
+    },
+    "library_memfs.js": {
+      "sha256": "6a8b30232cd788fe76edf6d8e46319ebefa1f6fcc9b828e6b1a61c154c37257d",
+      "gitBlob": "1c2c05904dca1d1af5846860837c54b80ea0f195",
+      "headerSpdx": "MIT"
+    },
+    "library_path.js": {
+      "sha256": "ef1e1f5014d4a32d7a8918407551918ed2fffedeab1af251a7b79aca88fc060d",
+      "gitBlob": "ab3112503a202f287976e7dc99d505d0e356dd7c",
+      "headerSpdx": "MIT"
+    },
+    "library_strings.js": {
+      "sha256": "4559afcd51c0f04a2f36f301007e97fd03f3ec7e84a34f737b35fd13a68d204d",
+      "gitBlob": "72e61a7fe6442f4811773fa89946538c149091fd",
+      "headerSpdx": "MIT"
+    },
+    "library_syscall.js": {
+      "sha256": "953dae4266fd652488f4e2d19c6f396454a14fd037e1c8cda95e069d2774c066",
+      "gitBlob": "0f963a81f9f703d9f8ac0c0f82142b36ff06fd3f",
+      "headerSpdx": "MIT"
+    },
+    "library_tty.js": {
+      "sha256": "eb872dd0cb64873f207c8ee469d46dae2c98c62d1847fc4eba78031730928155",
+      "gitBlob": "ed619cc838d8154fe3cb4fb8c07f6894e550107e",
+      "headerSpdx": "MIT"
+    },
+    "library_wasi.js": {
+      "sha256": "26685c74692aed8c45436edc932f898974020078589bef33506f465142e06581",
+      "gitBlob": "5f3081611decc0a05b1a2d685c9589c57255e03b",
+      "headerSpdx": "MIT"
+    },
+    "memoryprofiler.js": {
+      "sha256": "c9b34c9e410f659aa44b64a8fc96315765898811fc900e598085f2259bfb88ea",
+      "gitBlob": "50a097ce5dc7ca67c7e11e8764ad15180dcb843f",
+      "headerSpdx": "MIT"
+    },
+    "node_shell_read.js": {
+      "sha256": "c00f694c26230ddc519b974928869d8f304aa129569d1734237eabb69f362487",
+      "gitBlob": "46a736659bae479fea8699d5ea9c9f4df31ff881",
+      "headerSpdx": "MIT"
+    },
+    "postamble.js": {
+      "sha256": "88af296bf37bbca3f747debd211f37340fb1b308231a6c1126a6275b63f4233a",
+      "gitBlob": "4239bcbc5d912bdc6a814c93f77009a15882b72a",
+      "headerSpdx": "MIT"
+    },
+    "postamble_modularize.js": {
+      "sha256": "7bc5ed03143325a0e7efa5f07f65963b71ecf1472c5515ade2224fc0033acace",
+      "gitBlob": "d8d3a59a4671e69ac2075fc2391c8f964794210c",
+      "headerSpdx": null
+    },
+    "preamble.js": {
+      "sha256": "eecf4277ed281de0c843d80c6afd63494968c170f0e7993479495595cbed2f02",
+      "gitBlob": "50db7db23bca3c975e5c0163f3052631a578fabe",
+      "headerSpdx": "MIT"
+    },
+    "runtime_assertions.js": {
+      "sha256": "8ea4a027aded02588afe22dac0fa7f86c9af830f7ef915af627b6c0ec780a689",
+      "gitBlob": "8968e0bbc2d5c9624883e1c5953869fc47ec279d",
+      "headerSpdx": "MIT"
+    },
+    "runtime_debug.js": {
+      "sha256": "75c8e4af6720fc16ef597c4993493178aa97423dd26029e3334e3ca58f15344f",
+      "gitBlob": "03227ba08fc07b05660f5400c0a91289f0653aab",
+      "headerSpdx": "MIT"
+    },
+    "runtime_exceptions.js": {
+      "sha256": "1e3b36335d609d89f2b09106b7486fe79aa496ed81f43bc26fc7fd06e07cb17e",
+      "gitBlob": "1446b27dd20020b72ed63ccd96eddca95daf5842",
+      "headerSpdx": "MIT"
+    },
+    "runtime_math.js": {
+      "sha256": "9cadcb2c5195dbc49b0c21f12e638bc6a5cc66321626a99251f61ae5de304dfa",
+      "gitBlob": "999255167fae61dc9af9b6c6662d610235ce5a7b",
+      "headerSpdx": "MIT"
+    },
+    "runtime_shared.js": {
+      "sha256": "52a432aeca6ac1f480e9e100552b6e0b494fb8b09deb5f20dd12f195e0f28a47",
+      "gitBlob": "4d8f42053ebacb8ff6c705a85ce693015e3ab9fe",
+      "headerSpdx": "MIT"
+    },
+    "runtime_stack_check.js": {
+      "sha256": "5e4324b93e2879886e51a22055d0bcede81e099e0667ef1337be89bf165818e9",
+      "gitBlob": "cb4972055888223f8f44f118f0f40535e184db37",
+      "headerSpdx": "MIT"
+    },
+    "shell.js": {
+      "sha256": "e2d7ef3b72af1802a6773ba9b4670b93fb13ec0789af60fdd05f7349eeb24bdd",
+      "gitBlob": "bb50bb8206f18ac19133bbba4200f2bf4be14a4c",
+      "headerSpdx": "MIT"
+    },
+    "web_or_worker_shell_read.js": {
+      "sha256": "1c0d9e42fdc821400ad07ede2e48bd949b48f438f507ff68aa9d7604d0090390",
+      "gitBlob": "4f041ab07ec819a1a0ceebe833cd9e561e9c03e9",
+      "headerSpdx": "MIT"
+    }
+  }
+}
