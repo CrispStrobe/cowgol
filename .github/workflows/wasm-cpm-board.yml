@@ -25,7 +25,13 @@ on:
       - 'tests/test_cowasm8080.py'
       - 'tests/cowasmz80/**'
       - 'tests/test_cowasmz80.py'
+      # EM-only paths are qualified by ack-em.yml.
+      - '!rt/em-wasm/**'
+      - '!scripts/build-em.py'
+      - '!scripts/build-em-wasm-tools.py'
+      - '!scripts/em_image.py'
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, labeled]
     paths:
       - '.github/workflows/wasm-cpm-board.yml'
       - 'Makefile'
@@ -48,10 +54,15 @@ on:
       - 'tests/test_cowasm8080.py'
       - 'tests/cowasmz80/**'
       - 'tests/test_cowasmz80.py'
+      # EM-only paths are qualified by ack-em.yml.
+      - '!rt/em-wasm/**'
+      - '!scripts/build-em.py'
+      - '!scripts/build-em-wasm-tools.py'
+      - '!scripts/em_image.py'
   workflow_dispatch:
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}-${{ (github.event.action == 'labeled' || github.event.action == 'unlabeled') && format('label-{0}', github.event.label.name) || 'code' }}
   cancel-in-progress: true
 
 permissions:
@@ -68,6 +79,7 @@ env:
 
 jobs:
   build:
+    if: ${{ github.event_name != 'pull_request' || ((contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:wasm')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:wasm' || github.event.label.name == 'ci:cross-host')) }}
     name: Fresh compiler build and native COM comparison
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -166,13 +178,16 @@ jobs:
           if-no-files-found: warn
 
   node:
+    if: ${{ github.event_name != 'pull_request' || ((contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:wasm')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:wasm' || github.event.label.name == 'ci:cross-host')) }}
     name: Node 22 / ${{ matrix.os }}
     needs: build
     timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, windows-latest, macos-15-intel]
+        # Pull requests run Ubuntu only; pushes to main, manual runs and PRs
+        # labelled ci:cross-host run every host (free-tier macOS is scarce).
+        os: ${{ fromJSON((github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'ci:cross-host')) && '["ubuntu-24.04","windows-latest","macos-15-intel"]' || '["ubuntu-24.04"]') }}
     runs-on: ${{ matrix.os }}
     steps:
       - name: Preserve source bytes when verifying cross-platform hashes
@@ -224,6 +239,7 @@ jobs:
           if-no-files-found: warn
 
   browser:
+    if: ${{ github.event_name != 'pull_request' || ((contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:wasm')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:wasm')) }}
     name: Browser page and worker / ${{ matrix.browser }}
     needs: build
     runs-on: ubuntu-24.04

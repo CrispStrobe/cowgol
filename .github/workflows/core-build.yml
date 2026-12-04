@@ -21,6 +21,13 @@ on:
       - 'examples/**'
       - 'scripts/**'
       - 'tests/**'
+      # EM-only paths are qualified by ack-em.yml.
+      - '!tests/em/**'
+      - 'tests/em/fixtures/**'
+      - '!rt/em-wasm/**'
+      - '!scripts/build-em.py'
+      - '!scripts/build-em-wasm-tools.py'
+      - '!scripts/em_image.py'
   pull_request:
     paths:
       - '.github/workflows/core-build.yml'
@@ -40,6 +47,13 @@ on:
       - 'examples/**'
       - 'scripts/**'
       - 'tests/**'
+      # EM-only paths are qualified by ack-em.yml.
+      - '!tests/em/**'
+      - 'tests/em/fixtures/**'
+      - '!rt/em-wasm/**'
+      - '!scripts/build-em.py'
+      - '!scripts/build-em-wasm-tools.py'
+      - '!scripts/em_image.py'
   workflow_dispatch:
 
 permissions:
