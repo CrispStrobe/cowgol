@@ -1,0 +1,425 @@
+{
+  "implementation": "697a266ef8aa2fab8c64c42e041be26603f14e06",
+  "qualificationSource": "9f9bfba514e60cef7ac4c02ce4dbd5bba096af5c",
+  "sdkSource": "6a41c1831e5ef7e131631cef1f0bfed50eb09b43",
+  "emulatorSource": "df59238dbd557083b1270a1f8d615099431b722a",
+  "part": 2,
+  "maxTicks": 10000000,
+  "cowgolStages": {
+    "cowbe-for-em22-with-ncgen": "06760d190fcce3aa092ac2b2371769a799ebef373efc5c6d4c99f71bce1a9ebc",
+    "cowfe-for-em22-with-ncgen": "63962602e77c6a6ef441b824df343cd1297b17719f801a8db29db1db3c57e971",
+    "cowlink-for-em22-with-ncgen": "313ba7c0419e28d29d68fb4cae8430ed4571bf6712565b70900cc862632c3809",
+    "cowlink-for-stc89-with-ncgen": "2ae2eb122316ee52e3ad0f17defe9c83d6ba9bb4b53ef9398f8e2228de4da269",
+    "cowwrap-with-ncgen": "38edfe8ab36d97655cde72bc3407aa2e5a05ece69eff1682cc22003b9bdf0d4e"
+  },
+  "providers": {
+    "archivedSdk": {
+      "ackDriverSha256": "b6c8ad1de41ffec86862b3cc6329132e3c18492b9338978deda7fcd2b9dd1dce",
+      "runnerSha256": "846754c9900cee4932418b28605098605928f6be801f429f14e9cb06c3b2644e",
+      "builds": [
+        {
+          "source": "examples/helloworld.cow",
+          "sourceSha256": "987c7002211fe8da7d3275b8baa5902fad608053fd7d5785c13c80809f96b2ba",
+          "optimizeFlag": false,
+          "moduleSha256": "096183b12015f5f075a7a7af33f1f873dabe55e9ef9423bd2122ce9fbdcccb5e",
+          "imageSha256": "94c2dbef9ee3fc8dd498abf364e6d452da294f27a55b6239a28c65c65dc63f91",
+          "format": "ack-stc89-ihex",
+          "fileBytes": 2102,
+          "loadedBytes": 757,
+          "highestAddress": 756,
+          "runnerExit": 0,
+          "uartHex": "48656c6c6f2c20776f726c64210a00",
+          "oscillatorTicks": 99328,
+          "pinTransitions": []
+        },
+        {
+          "source": "examples/helloworld.cow",
+          "sourceSha256": "987c7002211fe8da7d3275b8baa5902fad608053fd7d5785c13c80809f96b2ba",
+          "optimizeFlag": true,
+          "moduleSha256": "096183b12015f5f075a7a7af33f1f873dabe55e9ef9423bd2122ce9fbdcccb5e",
+          "imageSha256": "94c2dbef9ee3fc8dd498abf364e6d452da294f27a55b6239a28c65c65dc63f91",
+          "format": "ack-stc89-ihex",
+          "fileBytes": 2102,
+          "loadedBytes": 757,
+          "highestAddress": 756,
+          "runnerExit": 0,
+          "uartHex": "48656c6c6f2c20776f726c64210a00",
+          "oscillatorTicks": 99328,
+          "pinTransitions": []
+        },
+        {
+          "source": "examples/brickwright/stc89c52rc.cow",
+          "sourceSha256": "2546ceac2ad1a148ff27332464053bf4eed23a97e0a6894c21b64ee93af38cc5",
+          "optimizeFlag": false,
+          "moduleSha256": "32e7b84057d79b12b7549f07fb667378cab2f23a21f4ed2caa45e2b99a1f7b52",
+          "imageSha256": "5b3150130526df194125d7a1e70a05999973bc76ea7ae999e0d9387db570eff5",
+          "format": "ack-stc89-ihex",
+          "fileBytes": 8258,
+          "loadedBytes": 2995,
+          "highestAddress": 2994,
+          "runnerExit": 0,
+          "uartHex": "436f77676f6c206f6e20535443383943353252430a310a34320a00",
+          "oscillatorTicks": 612928,
+          "pinTransitions": [
+            "310912 P1.0 0 0",
+            "373312 P1.0 1 0"
+          ]
+        },
+        {
+          "source": "examples/brickwright/stc89c52rc.cow",
+          "sourceSha256": "2546ceac2ad1a148ff27332464053bf4eed23a97e0a6894c21b64ee93af38cc5",
+          "optimizeFlag": true,
+          "moduleSha256": "32e7b84057d79b12b7549f07fb667378cab2f23a21f4ed2caa45e2b99a1f7b52",
+          "imageSha256": "5b3150130526df194125d7a1e70a05999973bc76ea7ae999e0d9387db570eff5",
+          "format": "ack-stc89-ihex",
+          "fileBytes": 8258,
+          "loadedBytes": 2995,
+          "highestAddress": 2994,
+          "runnerExit": 0,
+          "uartHex": "436f77676f6c206f6e20535443383943353252430a310a34320a00",
+          "oscillatorTicks": 612928,
+          "pinTransitions": [
+            "310912 P1.0 0 0",
+            "373312 P1.0 1 0"
+          ]
+        },
+        {
+          "source": "tests/em/fixtures/stc89-allocator.cow",
+          "sourceSha256": "e4b2600459d236043e990c22b8572fb94ace50c5a8cda1184b0cccb4f2c61174",
+          "optimizeFlag": false,
+          "moduleSha256": "1c864962d3caecbe596228d0910791ff10f9836c27590b28d0f3bae30255f5c0",
+          "imageSha256": "fa91a23df3f6444e5996ccae1de4ed7b8f98fbac7ce2df3a60327b705066d8c7",
+          "format": "ack-stc89-ihex",
+          "fileBytes": 7092,
+          "loadedBytes": 2574,
+          "highestAddress": 2573,
+          "runnerExit": 0,
+          "uartHex": "4100",
+          "oscillatorTicks": 380992,
+          "pinTransitions": []
+        },
+        {
+          "source": "tests/em/fixtures/stc89-allocator.cow",
+          "sourceSha256": "e4b2600459d236043e990c22b8572fb94ace50c5a8cda1184b0cccb4f2c61174",
+          "optimizeFlag": true,
+          "moduleSha256": "1c864962d3caecbe596228d0910791ff10f9836c27590b28d0f3bae30255f5c0",
+          "imageSha256": "fa91a23df3f6444e5996ccae1de4ed7b8f98fbac7ce2df3a60327b705066d8c7",
+          "format": "ack-stc89-ihex",
+          "fileBytes": 7092,
+          "loadedBytes": 2574,
+          "highestAddress": 2573,
+          "runnerExit": 0,
+          "uartHex": "4100",
+          "oscillatorTicks": 380992,
+          "pinTransitions": []
+        },
+        {
+          "source": "tests/em/fixtures/stc89-heap.cow",
+          "sourceSha256": "0581b02e41ea3d9d1bb5b9f49c2b771f7ac2a76e4a38c38c9e0d6045b492240b",
+          "optimizeFlag": false,
+          "moduleSha256": "ebadb39fa8f5344b49b946747ca2739d2b7f9a051778f4ea81ddf682839dfb2e",
+          "imageSha256": "4d6c8b6424b7fcb68ebe27fd4c3b6c0d539742001226ad7ff4514ae003872518",
+          "format": "ack-stc89-ihex",
+          "fileBytes": 2240,
+          "loadedBytes": 808,
+          "highestAddress": 807,
+          "runnerExit": 0,
+          "uartHex": "4800",
+          "oscillatorTicks": 20608,
+          "pinTransitions": []
+        },
+        {
+          "source": "tests/em/fixtures/stc89-heap.cow",
+          "sourceSha256": "0581b02e41ea3d9d1bb5b9f49c2b771f7ac2a76e4a38c38c9e0d6045b492240b",
+          "optimizeFlag": true,
+          "moduleSha256": "ebadb39fa8f5344b49b946747ca2739d2b7f9a051778f4ea81ddf682839dfb2e",
+          "imageSha256": "4d6c8b6424b7fcb68ebe27fd4c3b6c0d539742001226ad7ff4514ae003872518",
+          "format": "ack-stc89-ihex",
+          "fileBytes": 2240,
+          "loadedBytes": 808,
+          "highestAddress": 807,
+          "runnerExit": 0,
+          "uartHex": "4800",
+          "oscillatorTicks": 20608,
+          "pinTransitions": []
+        }
+      ],
+      "rejections": [
+        {
+          "fixture": "pointers",
+          "optimizeFlag": false,
+          "dataEnd": "0x24c",
+          "dataLimit": "0xb0",
+          "previousCatalogPairPreserved": true
+        },
+        {
+          "fixture": "pointers",
+          "optimizeFlag": true,
+          "dataEnd": "0x24c",
+          "dataLimit": "0xb0",
+          "previousCatalogPairPreserved": true
+        },
+        {
+          "fixture": "records",
+          "optimizeFlag": false,
+          "dataEnd": "0x178",
+          "dataLimit": "0xb0",
+          "previousCatalogPairPreserved": true
+        },
+        {
+          "fixture": "records",
+          "optimizeFlag": true,
+          "dataEnd": "0x178",
+          "dataLimit": "0xb0",
+          "previousCatalogPairPreserved": true
+        },
+        {
+          "fixture": "arrayinitialisers",
+          "optimizeFlag": false,
+          "dataEnd": "0x106",
+          "dataLimit": "0xb0",
+          "previousCatalogPairPreserved": true
+        },
+        {
+          "fixture": "arrayinitialisers",
+          "optimizeFlag": true,
+          "dataEnd": "0x106",
+          "dataLimit": "0xb0",
+          "previousCatalogPairPreserved": true
+        },
+        {
+          "fixture": "divrem-32bit-s",
+          "optimizeFlag": false,
+          "dataEnd": "0x198",
+          "dataLimit": "0xb0",
+          "previousCatalogPairPreserved": true
+        },
+        {
+          "fixture": "divrem-32bit-s",
+          "optimizeFlag": true,
+          "dataEnd": "0x198",
+          "dataLimit": "0xb0",
+          "previousCatalogPairPreserved": true
+        },
+        {
+          "fixture": "divrem-32bit-u",
+          "optimizeFlag": false,
+          "dataEnd": "0x164",
+          "dataLimit": "0xb0",
+          "previousCatalogPairPreserved": true
+        },
+        {
+          "fixture": "divrem-32bit-u",
+          "optimizeFlag": true,
+          "dataEnd": "0x164",
+          "dataLimit": "0xb0",
+          "previousCatalogPairPreserved": true
+        }
+      ]
+    },
+    "sourceBuild": {
+      "ackDriverSha256": "f3ef57ed7fbb9086257679be2317d2c1fba533c1b0b4ebe7dd4e3b8646231729",
+      "runnerSha256": "846754c9900cee4932418b28605098605928f6be801f429f14e9cb06c3b2644e",
+      "builds": [
+        {
+          "source": "examples/helloworld.cow",
+          "sourceSha256": "987c7002211fe8da7d3275b8baa5902fad608053fd7d5785c13c80809f96b2ba",
+          "optimizeFlag": false,
+          "moduleSha256": "096183b12015f5f075a7a7af33f1f873dabe55e9ef9423bd2122ce9fbdcccb5e",
+          "imageSha256": "94c2dbef9ee3fc8dd498abf364e6d452da294f27a55b6239a28c65c65dc63f91",
+          "format": "ack-stc89-ihex",
+          "fileBytes": 2102,
+          "loadedBytes": 757,
+          "highestAddress": 756,
+          "runnerExit": 0,
+          "uartHex": "48656c6c6f2c20776f726c64210a00",
+          "oscillatorTicks": 99328,
+          "pinTransitions": []
+        },
+        {
+          "source": "examples/helloworld.cow",
+          "sourceSha256": "987c7002211fe8da7d3275b8baa5902fad608053fd7d5785c13c80809f96b2ba",
+          "optimizeFlag": true,
+          "moduleSha256": "096183b12015f5f075a7a7af33f1f873dabe55e9ef9423bd2122ce9fbdcccb5e",
+          "imageSha256": "94c2dbef9ee3fc8dd498abf364e6d452da294f27a55b6239a28c65c65dc63f91",
+          "format": "ack-stc89-ihex",
+          "fileBytes": 2102,
+          "loadedBytes": 757,
+          "highestAddress": 756,
+          "runnerExit": 0,
+          "uartHex": "48656c6c6f2c20776f726c64210a00",
+          "oscillatorTicks": 99328,
+          "pinTransitions": []
+        },
+        {
+          "source": "examples/brickwright/stc89c52rc.cow",
+          "sourceSha256": "2546ceac2ad1a148ff27332464053bf4eed23a97e0a6894c21b64ee93af38cc5",
+          "optimizeFlag": false,
+          "moduleSha256": "32e7b84057d79b12b7549f07fb667378cab2f23a21f4ed2caa45e2b99a1f7b52",
+          "imageSha256": "5b3150130526df194125d7a1e70a05999973bc76ea7ae999e0d9387db570eff5",
+          "format": "ack-stc89-ihex",
+          "fileBytes": 8258,
+          "loadedBytes": 2995,
+          "highestAddress": 2994,
+          "runnerExit": 0,
+          "uartHex": "436f77676f6c206f6e20535443383943353252430a310a34320a00",
+          "oscillatorTicks": 612928,
+          "pinTransitions": [
+            "310912 P1.0 0 0",
+            "373312 P1.0 1 0"
+          ]
+        },
+        {
+          "source": "examples/brickwright/stc89c52rc.cow",
+          "sourceSha256": "2546ceac2ad1a148ff27332464053bf4eed23a97e0a6894c21b64ee93af38cc5",
+          "optimizeFlag": true,
+          "moduleSha256": "32e7b84057d79b12b7549f07fb667378cab2f23a21f4ed2caa45e2b99a1f7b52",
+          "imageSha256": "5b3150130526df194125d7a1e70a05999973bc76ea7ae999e0d9387db570eff5",
+          "format": "ack-stc89-ihex",
+          "fileBytes": 8258,
+          "loadedBytes": 2995,
+          "highestAddress": 2994,
+          "runnerExit": 0,
+          "uartHex": "436f77676f6c206f6e20535443383943353252430a310a34320a00",
+          "oscillatorTicks": 612928,
+          "pinTransitions": [
+            "310912 P1.0 0 0",
+            "373312 P1.0 1 0"
+          ]
+        },
+        {
+          "source": "tests/em/fixtures/stc89-allocator.cow",
+          "sourceSha256": "e4b2600459d236043e990c22b8572fb94ace50c5a8cda1184b0cccb4f2c61174",
+          "optimizeFlag": false,
+          "moduleSha256": "1c864962d3caecbe596228d0910791ff10f9836c27590b28d0f3bae30255f5c0",
+          "imageSha256": "fa91a23df3f6444e5996ccae1de4ed7b8f98fbac7ce2df3a60327b705066d8c7",
+          "format": "ack-stc89-ihex",
+          "fileBytes": 7092,
+          "loadedBytes": 2574,
+          "highestAddress": 2573,
+          "runnerExit": 0,
+          "uartHex": "4100",
+          "oscillatorTicks": 380992,
+          "pinTransitions": []
+        },
+        {
+          "source": "tests/em/fixtures/stc89-allocator.cow",
+          "sourceSha256": "e4b2600459d236043e990c22b8572fb94ace50c5a8cda1184b0cccb4f2c61174",
+          "optimizeFlag": true,
+          "moduleSha256": "1c864962d3caecbe596228d0910791ff10f9836c27590b28d0f3bae30255f5c0",
+          "imageSha256": "fa91a23df3f6444e5996ccae1de4ed7b8f98fbac7ce2df3a60327b705066d8c7",
+          "format": "ack-stc89-ihex",
+          "fileBytes": 7092,
+          "loadedBytes": 2574,
+          "highestAddress": 2573,
+          "runnerExit": 0,
+          "uartHex": "4100",
+          "oscillatorTicks": 380992,
+          "pinTransitions": []
+        },
+        {
+          "source": "tests/em/fixtures/stc89-heap.cow",
+          "sourceSha256": "0581b02e41ea3d9d1bb5b9f49c2b771f7ac2a76e4a38c38c9e0d6045b492240b",
+          "optimizeFlag": false,
+          "moduleSha256": "ebadb39fa8f5344b49b946747ca2739d2b7f9a051778f4ea81ddf682839dfb2e",
+          "imageSha256": "4d6c8b6424b7fcb68ebe27fd4c3b6c0d539742001226ad7ff4514ae003872518",
+          "format": "ack-stc89-ihex",
+          "fileBytes": 2240,
+          "loadedBytes": 808,
+          "highestAddress": 807,
+          "runnerExit": 0,
+          "uartHex": "4800",
+          "oscillatorTicks": 20608,
+          "pinTransitions": []
+        },
+        {
+          "source": "tests/em/fixtures/stc89-heap.cow",
+          "sourceSha256": "0581b02e41ea3d9d1bb5b9f49c2b771f7ac2a76e4a38c38c9e0d6045b492240b",
+          "optimizeFlag": true,
+          "moduleSha256": "ebadb39fa8f5344b49b946747ca2739d2b7f9a051778f4ea81ddf682839dfb2e",
+          "imageSha256": "4d6c8b6424b7fcb68ebe27fd4c3b6c0d539742001226ad7ff4514ae003872518",
+          "format": "ack-stc89-ihex",
+          "fileBytes": 2240,
+          "loadedBytes": 808,
+          "highestAddress": 807,
+          "runnerExit": 0,
+          "uartHex": "4800",
+          "oscillatorTicks": 20608,
+          "pinTransitions": []
+        }
+      ],
+      "rejections": [
+        {
+          "fixture": "pointers",
+          "optimizeFlag": false,
+          "dataEnd": "0x24c",
+          "dataLimit": "0xb0",
+          "previousCatalogPairPreserved": true
+        },
+        {
+          "fixture": "pointers",
+          "optimizeFlag": true,
+          "dataEnd": "0x24c",
+          "dataLimit": "0xb0",
+          "previousCatalogPairPreserved": true
+        },
+        {
+          "fixture": "records",
+          "optimizeFlag": false,
+          "dataEnd": "0x178",
+          "dataLimit": "0xb0",
+          "previousCatalogPairPreserved": true
+        },
+        {
+          "fixture": "records",
+          "optimizeFlag": true,
+          "dataEnd": "0x178",
+          "dataLimit": "0xb0",
+          "previousCatalogPairPreserved": true
+        },
+        {
+          "fixture": "arrayinitialisers",
+          "optimizeFlag": false,
+          "dataEnd": "0x106",
+          "dataLimit": "0xb0",
+          "previousCatalogPairPreserved": true
+        },
+        {
+          "fixture": "arrayinitialisers",
+          "optimizeFlag": true,
+          "dataEnd": "0x106",
+          "dataLimit": "0xb0",
+          "previousCatalogPairPreserved": true
+        },
+        {
+          "fixture": "divrem-32bit-s",
+          "optimizeFlag": false,
+          "dataEnd": "0x198",
+          "dataLimit": "0xb0",
+          "previousCatalogPairPreserved": true
+        },
+        {
+          "fixture": "divrem-32bit-s",
+          "optimizeFlag": true,
+          "dataEnd": "0x198",
+          "dataLimit": "0xb0",
+          "previousCatalogPairPreserved": true
+        },
+        {
+          "fixture": "divrem-32bit-u",
+          "optimizeFlag": false,
+          "dataEnd": "0x164",
+          "dataLimit": "0xb0",
+          "previousCatalogPairPreserved": true
+        },
+        {
+          "fixture": "divrem-32bit-u",
+          "optimizeFlag": true,
+          "dataEnd": "0x164",
+          "dataLimit": "0xb0",
+          "previousCatalogPairPreserved": true
+        }
+      ]
+    }
+  }
+}

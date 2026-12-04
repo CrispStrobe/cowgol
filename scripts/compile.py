@@ -26,6 +26,7 @@ ROOT = Path(__file__).resolve().parents[1]
 command_file_inputs = runpy.run_path(str(ROOT / "scripts/provider_identity.py"))["command_file_inputs"]
 C_FLAGS = ["-std=gnu99", "-O2", "-fno-strict-aliasing", "-fwrapv"]
 TOOLS = ("cowfe", "cowbe", "cowlink")
+HOST_EXE_SUFFIX = ".exe" if os.name == "nt" else ""
 AVR_PROFILES = {
     "arduino-uno": {"mcu": "atmega328p", "heap": 512, "flash": 32256, "static": 1536},
     # Classic Nano with the 2 KiB serial bootloader, not the Uno Optiboot limit.
@@ -42,6 +43,35 @@ AVR_PROFILES = {
 def default_host_cc():
     """The normal native C route; legacy/system compilers remain explicit."""
     return shlex.join([sys.executable, str(ROOT / "scripts/host-cc.py")])
+
+
+def compiler_command(value):
+    """Accept a literal executable path or a command in the host's quoting syntax."""
+    if value == default_host_cc():
+        return [sys.executable, str(ROOT / "scripts/host-cc.py")]
+    if os.path.isfile(value):
+        return [value]
+    if os.name != "nt":
+        return shlex.split(value)
+
+    import ctypes
+    from ctypes import wintypes
+    split = ctypes.windll.shell32.CommandLineToArgvW
+    split.argtypes = [wintypes.LPCWSTR, ctypes.POINTER(ctypes.c_int)]
+    split.restype = ctypes.POINTER(wintypes.LPWSTR)
+    free = ctypes.windll.kernel32.LocalFree
+    free.argtypes = [wintypes.HLOCAL]
+    free.restype = wintypes.HLOCAL
+    count = ctypes.c_int()
+    # argv[0] has special parsing rules. Parse every user-supplied word as
+    # an ordinary argument, including a quoted path ending in a backslash.
+    words = split("cowgol " + value, ctypes.byref(count))
+    if not words:
+        raise ctypes.WinError()
+    try:
+        return words[1:count.value]
+    finally:
+        free(words)
 
 
 def native_build_command(legacy_make=None):
@@ -103,7 +133,8 @@ def publish_outputs(pairs):
 
 def run(command, verbose=False):
     result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                            text=True, errors="replace")
+                            text=True, encoding="utf-8" if os.name == "nt" else None,
+                            errors="replace")
     if verbose or result.returncode:
         sys.stderr.write(result.stdout)
         sys.stderr.write(result.stderr)
@@ -118,8 +149,8 @@ def build_bootstrap(build_dir, compiler, verbose=False):
     provider_inputs = json.dumps(command_file_inputs("bootstrap-cc", compiler), sort_keys=True).encode()
     for tool in TOOLS:
         source = ROOT / "bootstrap" / f"{tool}-cgen.bootstrap.c"
-        binary = directory / tool
-        stamp = directory / f"{tool}.sha256"
+        binary = directory / (tool + HOST_EXE_SUFFIX)
+        stamp = directory / (binary.name + ".sha256")
         digest = hashlib.sha256()
         # A command's spelling is not its identity: explicit wrappers and
         # executables may be replaced without changing size or timestamps.
@@ -140,7 +171,7 @@ def build_bootstrap(build_dir, compiler, verbose=False):
             # Publish a complete executable atomically. Concurrent build requests
             # may do duplicate work but cannot execute a half-written compiler.
             with tempfile.TemporaryDirectory(prefix=f"{tool}-", dir=directory) as temporary:
-                candidate = Path(temporary) / tool
+                candidate = Path(temporary) / binary.name
                 run(compiler + C_FLAGS + ["-I", str(ROOT / "rt/cgen"),
                     str(source), "-o", str(candidate)], verbose)
                 candidate.replace(binary)
@@ -158,11 +189,11 @@ def generated_c(source, binaries, includes, verbose=False):
         directories = [source.parent] + includes + [ROOT / "rt/cgen", ROOT / "rt"]
         # cowfe prepends include paths: pass these backwards so local and user
         # headers take precedence over target and common runtime headers.
-        flags = [f"-I{directory.resolve()}/" for directory in reversed(directories)]
+        flags = [f"-I{directory.resolve().as_posix()}/" for directory in reversed(directories)]
         run([binaries["cowfe"]] + flags + [str(source), str(cob)], verbose)
         run([binaries["cowbe"], str(cob), str(coo)], verbose)
         run([binaries["cowlink"], "-o", str(output), str(coo)], verbose)
-        return output.read_text()
+        return output.read_text(encoding="utf-8")
 
 
 def standalone_c(text, args):
@@ -175,18 +206,18 @@ def standalone_c(text, args):
         definitions.append("#define COWGOL_NO_ARGS 1")
     if args.ram_size is not None:
         definitions.append(f"#define COWGOL_RAM_SIZE {args.ram_size}")
-    header = (ROOT / "rt/cgen/cowgol.h").read_text()
+    header = (ROOT / "rt/cgen/cowgol.h").read_text(encoding="utf-8")
     if args.with_brickwright:
-        header += "\n" + (ROOT / "rt/cgen/brickwright.h").read_text()
+        header += "\n" + (ROOT / "rt/cgen/brickwright.h").read_text(encoding="utf-8")
     if args.profile in AVR_PROFILES:
         if args.avr_console == "usart0":
             definitions.append("#define COWGOL_AVR_DIRECT_USART0 1")
-        header += "\n" + (ROOT / "rt/cgen/brickwright-avr.h").read_text()
+        header += "\n" + (ROOT / "rt/cgen/brickwright-avr.h").read_text(encoding="utf-8")
     if args.profile == "embedded-console" or args.profile in AVR_PROFILES:
-        header += "\n" + (ROOT / "rt/cgen/brickwright-console.h").read_text()
+        header += "\n" + (ROOT / "rt/cgen/brickwright-console.h").read_text(encoding="utf-8")
     if not text.startswith('#include "cowgol.h"\n'):
         raise RuntimeError("unexpected cgen output: missing runtime include")
-    license_text = (ROOT / "COPYING").read_text().replace("*/", "* /")
+    license_text = (ROOT / "COPYING").read_text(encoding="utf-8").replace("*/", "* /")
     return ("/* Generated by the Cowgol cgen bootstrap. Bundled runtime license:\n"
             + license_text + "\n*/\n"
             + "\n".join(definitions) + "\n" + header + "\n"
@@ -260,7 +291,7 @@ def parse_args(argv=None):
 def main(argv=None):
     args = parse_args(argv)
     try:
-        compiler = shlex.split(args.bootstrap_cc)
+        compiler = compiler_command(args.bootstrap_cc)
         if not compiler:
             raise ValueError("--bootstrap-cc must name a C compiler")
         binaries = build_bootstrap(args.build_dir.resolve(), compiler, args.verbose)
@@ -272,14 +303,15 @@ def main(argv=None):
         with tempfile.TemporaryDirectory(prefix="cowgol-output-", dir=output.parent) as temporary:
             temporary = Path(temporary)
             source = temporary / "program.c"
-            source.write_text(text)
+            source.write_bytes(text.encode("utf-8"))
             if args.emit == "c":
                 source.replace(output)
             else:
-                compiler = shlex.split(args.cc)
+                compiler = compiler_command(args.cc)
                 if not compiler:
                     raise ValueError("--cc must name a C compiler")
-                binary = temporary / "program"
+                suffix = "" if args.profile in AVR_PROFILES else HOST_EXE_SUFFIX
+                binary = temporary / ("program" + suffix)
                 run(compiler + C_FLAGS + args.cflag + ["-I", str(ROOT / "rt/cgen"), str(source)]
                     + [str(path.resolve()) for path in args.host_source] + ["-o", str(binary)], args.verbose)
                 binary.replace(output)

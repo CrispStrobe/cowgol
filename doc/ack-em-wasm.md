@@ -1,12 +1,12 @@
 # Cowgol to ACK EM in the browser
 
 `scripts/build-em-wasm-tools.py` packages the EM44 and EM22 compiler
-stages (`cowfe`, `cowbe` and `cowlink` for each model) as WebAssembly
+stages (`cowfe`, `cowbe` and `cowlink` for each model, plus an STC89 board linker) as WebAssembly
 modules, with a host module, `cowgol-em.mjs`, that runs them in a browser,
 a worker or Node. The package turns Cowgol source into readable ACK EM,
-the same bytes `scripts/build-em.py` writes natively. It stops there:
-encoding, linking and running the EM belong to ACK's own WebAssembly
-package, through its external-EM ingress (ACK `doc/EXTERNAL-EM.md`).
+the same bytes `scripts/build-em.py` writes natively. ACK's WebAssembly package
+encodes and links the six general destinations through its external-EM
+ingress (ACK `doc/EXTERNAL-EM.md`). Native ACK links the STC89 board module.
 
 ```js
 import { compileCowgolEm } from './cowgol/cowgol-em.mjs';
@@ -52,17 +52,19 @@ compiles each stage's generated C with `emcc`, and wraps each model's
 |---|---|
 | `cowfe-em44`, `cowbe-em44`, `cowlink-em44` (`.mjs`, `.wasm`) | EM44 stages |
 | `cowfe-em22`, `cowbe-em22`, `cowlink-em22` (`.mjs`, `.wasm`) | EM22 stages |
+| `cowlink-stc89.mjs`, `cowlink-stc89.wasm` | STC89C52RC linker, loaded when the board is selected |
 | `cowgol-em.mjs` | host, from `rt/em-wasm/compiler-host.mjs` |
-| `runtime.json` | `rt/*.coh`, both model runtimes' headers and wrapped `cowgol.coo` objects |
+| `runtime.json` | `rt/*.coh`, model and STC89 headers, and a wrapped `cowgol.coo` object per model |
 | `manifest.json` | source commit, compiler version and the size and SHA-256 of every file |
 | `COPYING`, `COPYING.emscripten`, `COPYING.musl`, `COPYING.compiler-rt` | licences |
 
 ## Host
 
-`compileCowgolEm(source, options)` returns `{em, model, diagnostics,
+`compileCowgolEm(source, options)` returns `{em, model, target, diagnostics,
 includeOrder}`; `em` is a `Uint8Array`. Options:
 
 * `model`: `em44` (default) or `em22`.
+* `target` selects the destination. It defaults to the model. Set `model: 'em22', target: 'stc89'` for the STC89C52RC memory layout.
 * `filename`: the source's relative project path (default `program.cow`).
 * `files`: further sources and headers, keyed by relative project path.
 * `includePaths`: relative project directories (`.` is the root).
@@ -79,6 +81,37 @@ raises `CowgolCompileError` with the stage, status and diagnostics.
 
 `cowgolEmModels` lists the ACK destinations of each model: `em44` and
 `linux386` for EM44; `em22`, `cpm`, `pc86` and `msdos86` for EM22.
+
+## Compile the STC89C52RC catalog source
+
+Pass the board selection explicitly when compiling code that uses its
+`brickwright.coh` services or 32-byte heap. In a page or a dedicated module
+worker, this produces the bytes to save as `catalog.e`.
+
+```js
+import { compileCowgolEm } from './cowgol/cowgol-em.mjs';
+
+const response = await fetch('./examples/brickwright/stc89c52rc.cow');
+if (!response.ok) throw new Error(`Catalog source returned HTTP ${response.status}`);
+const { em } = await compileCowgolEm(await response.text(), {
+  model: 'em22',
+  target: 'stc89',
+  filename: 'stc89c52rc.cow',
+});
+```
+
+Serve the catalog source at the URL used above. The Cowgol package supplies the
+board headers and linker. The frontend and backend are the ordinary EM22
+stages. The linker reserves 32 bytes for the heap, and the frontend checks the
+heap declaration it actually opened when compiling the standard runtime.
+The package manifest lists this board under `readableEmProfiles`.
+
+Native ACK can link this module and the catalog's
+`rt/em22-stc89/board.c` services into Intel HEX. ACK's current browser
+external-EM interface accepts the six general destinations listed above.
+Browser-only HEX delivery depends on that interface gaining the STC89 board
+ABI. The [native board guide](brickwright-8051.md#build-with-the-native-ack-em22-provider)
+documents firmware construction, memory limits and execution on the board model.
 
 ## Bound the full EM interpreter
 

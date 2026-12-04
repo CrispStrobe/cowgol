@@ -270,6 +270,38 @@ class ImageTests(unittest.TestCase):
                 with self.assertRaises(IMAGE.ImageError):
                     IMAGE.validate_image(self.output, "pc86")
 
+    def test_stc89_sparse_flash_at_limit_and_record_rejections(self):
+        # The reset instruction jumps to the final occupied byte. Generate
+        # records here independently of both the ACK encoder and the parser.
+        def record(address, kind, data=b""):
+            body = bytes((len(data), address >> 8, address & 255, kind)) + data
+            return b":" + (body + bytes((-sum(body) & 255,))).hex().upper().encode() + b"\n"
+
+        reset = record(0, 0, b"\x02\x1f\xff")
+        last = record(0x1fff, 0, b"\x22")
+        eof = record(0, 1)
+        image = reset + last + eof
+        self.assertEqual(self.validate(image, "stc89")["fileBytes"], len(image))
+        for name, invalid in (
+            ("missing reset", last + eof),
+            ("wrong reset", record(0, 0, bytes(3)) + last + eof),
+            ("truncated reset", record(0, 0, b"\x02\x1f") + last + eof),
+            ("reset targets unloaded flash", reset + eof),
+            ("flash beyond part", reset + record(0x1fff, 0, bytes(2)) + eof),
+            ("duplicate address", reset + last + last + eof),
+            ("checksum", reset + last[:-3] + b"00\n" + eof),
+            ("truncated record", reset + last[:-4] + b"\n" + eof),
+            ("unrecognized record", reset + record(0, 6) + last + eof),
+            ("nonzero EOF address", reset + last + record(1, 1)),
+            ("record after EOF", image + last),
+            ("missing EOF", reset + last),
+        ):
+            with self.subTest(name=name):
+                self.output.write_bytes(invalid)
+                with self.assertRaises(IMAGE.ImageError):
+                    IMAGE.validate_image(self.output, "stc89")
+                self.assertEqual(self.output.read_bytes(), invalid)
+
     def test_dos_com_program_bounds(self):
         self.output.write_bytes(b"\xb4\x4c\xcd\x21")
         self.assertEqual(IMAGE.validate_image(self.output, "msdos86")["format"], "ack-msdos86-com")

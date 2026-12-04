@@ -2,8 +2,9 @@
 # external-EM ingress with the C runtime (see ACK doc/EXTERNAL-EM.md). The
 # whole program, data and stack share a 64 KiB address space.
 
+include "em22-heap.coh";
+
 const STACK_SIZE := 128;
-const HEAP_SIZE := 8192;
 
 var workspaceSize: Size[NUM_WORKSPACES];
 
@@ -41,7 +42,7 @@ sub ArchEmitHeader(coo: [Coo]) is
 	E(",0,0\n");
 	E("cowargv\n bss 2,0,0\n");
 	E("cowheap\n bss ");
-	E_u32(HEAP_SIZE);
+	E_u32(CowgolEMHeapBytes);
 	E(",0,0\n");
 end sub;
 

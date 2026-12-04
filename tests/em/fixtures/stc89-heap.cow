@@ -1,0 +1,12 @@
+include "cowgol.coh";
+
+if HIMEM - LOMEM != 32 then
+    ExitWithError();
+end if;
+
+[LOMEM] := 0x35;
+[HIMEM - 1] := 0x72;
+if ([LOMEM] != 0x35) or ([LOMEM + 31] != 0x72) then
+    ExitWithError();
+end if;
+print_char('H');

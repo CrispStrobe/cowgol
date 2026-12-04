@@ -1,0 +1,61 @@
+name: Windows x64 Cgen bootstrap
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, labeled]
+    paths: &qualification-paths
+      - '.github/workflows/windows-cgen.yml'
+      - 'bootstrap/**'
+      - 'rt/**'
+      - 'scripts/compile.py'
+      - 'scripts/provider_identity.py'
+      - 'tests/qualify_windows_cgen.py'
+      - 'tests/test_windows_cgen_driver.py'
+  push:
+    branches: [master]
+    paths: *qualification-paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}-${{ github.event.action == 'labeled' && format('label-{0}', github.event.label.name) || 'code' }}
+  cancel-in-progress: true
+
+jobs:
+  qualify:
+    name: windows-x64-cgen-runtime
+    if: >-
+      github.event_name != 'pull_request' ||
+      ((contains(github.event.pull_request.labels.*.name, 'ci:cross-host') ||
+        contains(github.event.pull_request.labels.*.name, 'ci:full')) &&
+       (github.event.action != 'labeled' || github.event.label.name == 'ci:cross-host' ||
+        github.event.label.name == 'ci:full'))
+    runs-on: windows-2022
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Check bootstrap cache and driver behavior
+        run: python tests/test_windows_cgen_driver.py -v
+      - name: Compile and execute the four Windows x64 Cgen bootstrap stages
+        shell: pwsh
+        env:
+          PYTHONUTF8: '1'
+        run: |
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $vs = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (!$vs) { throw 'Visual Studio x64 development tools are required' }
+          Import-Module "$vs\Common7\Tools\Microsoft.VisualStudio.DevShell.dll"
+          Enter-VsDevShell -VsInstallPath $vs -SkipAutomaticLocation -DevCmdArguments '-arch=x64 -host_arch=x64'
+          python tests/qualify_windows_cgen.py --output "$env:RUNNER_TEMP/windows-cgen-x64.json"
+          exit $LASTEXITCODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-x64-cgen-runtime
+          path: ${{ runner.temp }}/windows-cgen-x64.json
+          if-no-files-found: error

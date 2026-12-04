@@ -54,7 +54,7 @@ SC/EM/W64 IDs. No published native desktop release matrix is claimed here.
 | Linux AArch64 | Native `linux-native-arm64` passed on `ubuntu-24.04-arm` for frozen tree `1f106144`; the downloaded source/provider-bound artifact passes independent audit. | No dedicated Cowgol EM host cohort recorded here. | Native AArch64 execution is established; portable-host packages retain their own gates. | Qualify an extracted/relocated SDK, then publish versioned AArch64 binaries. |
 | macOS Intel x64 | Explicit `CC=cc`/`HOSTCC=cc` compatibility builds run compiler/bootstrap and generated native C tests. | No dedicated Cowgol EM host cohort recorded here. | Node on `macos-15-intel` is exercised. | Preserve existing execution; qualify extracted/relocated SDK and application distributions with the selected SDK/runtime. |
 | macOS ARM64 / Apple Silicon | Dedicated native Apple Clang Cgen cohort checks actual host, four fixed points, all native fixtures and Mach-O/runtime; qualification requires its actual receipt. | Planned EM host qualification. | No Apple Silicon/Safari device qualification inferred from Linux WebKit or Intel Node. | Complete the native ARM64 and extracted/relocated SDK gates, then versioned publication. |
-| Windows x64 | A native Cgen provider/runtime/PE route needs separate implementation and qualification. | Planned host qualification; portable interpreter work has its own ABI/services. | Node on `windows-latest` is exercised for existing Wasm packages. | Qualify native tools and output, paths/binary I/O/process cleanup, then extraction/installation and sample execution. |
+| Windows x64 | Clang 19.1.5 built and ran four AMD64 PE32+ stages on Windows 10.0.20348 at `a9a11bc8`, including compilation after relocation. [Native receipt](https://github.com/CrispStrobe/cowgol/blob/ac0478ba5299c377caabf6fc5a51f8b047453197/reports/windows-x64-cgen-20261204/windows-cgen-x64.json) | Planned EM host qualification. | Node on `windows-latest` is exercised for existing Wasm packages. | Qualify the combined STC89 source on Windows, then original-source regeneration and a downloadable Windows SDK. Native ARM64 has a separate gate. [STC89 rehearsal](https://github.com/CrispStrobe/cowgol/blob/1dab2037d732960a1f9bb6fdc62e3cea5814ac51/reports/windows-x64-cgen-20261204/stc89-rehearsal.md) |
 | Windows ARM64 | Separate native provider/ABI/runtime work; x64 or emulated tests do not establish native support. | Planned host qualification. | No ARM64 result inferred from the current Windows runner. | Follow Windows x64 with an actual ARM64 package and native execution cohort. |
 
 Source contracts: [host compiler](../scripts/host-cc.py),
@@ -247,3 +247,40 @@ runtime for every developer tool. Linked SDK attribution, optional target
 providers, full portable package disposition, macOS/default-host replacement,
 other host architectures and physical-device qualification remain separate.
 The repository's package-wide `defaultPayloadPolicySatisfied` remains false.
+
+
+## Windows x64 Cgen bootstrap
+
+Use an x64 Visual Studio developer shell with the Windows SDK, Universal CRT,
+MSVC-target LLVM Clang on PATH, and Python 3. From the repository root:
+
+```powershell
+python scripts/compile.py --bootstrap-cc clang --cc clang examples/helloworld.cow -o hello.exe
+.\hello.exe
+```
+
+The driver builds `cowfe.exe`, `cowbe.exe` and `cowlink.exe` in its bootstrap
+cache and uses them to compile the supplied Cowgol source. Supply
+`--build-dir` to select a different cache. The separate wrapper
+`cowwrap.exe` builds from `bootstrap/cowwrap.bootstrap.c` with the same
+compiler flags and the `rt/cgen` include directory.
+
+Windows startup converts wide arguments to UTF-8. File paths use the
+Unicode Windows API. Read and update modes require an existing file, and
+output mode creates or truncates it. Each buffered transfer carries its own
+unsigned 32-bit file offset and returns the actual byte count. The runtime
+preserves LF, Ctrl-Z and high bytes in files and redirected standard streams.
+The wrapper accepts both LF and CRLF source lines.
+
+Run the native check in that same shell:
+
+```powershell
+python tests/qualify_windows_cgen.py --output windows-x64.json
+```
+
+The check inspects the PE headers, exercises the compiler and file-error
+paths, removes the original build directory, and compiles and runs a second
+program with the relocated stages. The receipt identifies the actual Windows
+host, compiler and executables. Original-source compiler regeneration on
+Windows, a packaged Windows SDK and native ARM64 execution belong to the
+[desktop roadmap](ack-em-roadmap.md#independent-delivery-milestones).

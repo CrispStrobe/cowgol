@@ -1,5 +1,64 @@
 # Cowgol development plan
 
+## Windows x64 Cgen compiler stages
+
+On Windows 10.0.20348 x64, Clang 19.1.5 built all four checked-in
+Cgen stages as AMD64 PE32+ executables. At `a9a11bc8` the driver compiled
+and ran a Cowgol program with Unicode paths and arguments, recovered after
+a failed compilation and verified binary and positional file I/O. A second
+program compiled and ran after the stages were relocated.
+[PR #104](https://github.com/CrispStrobe/cowgol/pull/104) · [Original Windows receipt](https://github.com/CrispStrobe/cowgol/blob/ac0478ba5299c377caabf6fc5a51f8b047453197/reports/windows-x64-cgen-20261204/windows-cgen-x64.json)
+
+The Linux rehearsal with STC89 PR #100 reproduced all four compiler fixed
+points and all eight board firmware and UART results. Native Windows
+execution of the combined source has its own gate. A downloadable Windows
+SDK, original-source regeneration on Windows and native ARM64 qualification
+remain open. [Combined-source report](https://github.com/CrispStrobe/cowgol/blob/1dab2037d732960a1f9bb6fdc62e3cea5814ac51/reports/windows-x64-cgen-20261204/stc89-rehearsal.md)
+
+## Browser compiler for the STC89C52RC — 4 December 2026
+
+[PR #100](https://github.com/CrispStrobe/cowgol/pull/100) extends the native
+STC89 provider with a browser compiler for the board's readable EM22 module.
+The [clean package and replay at `830c2084`](https://github.com/CrispStrobe/cowgol/tree/7715217ef62895f90ca419002fe13fae43be4bf1/reports/stc89-ack-20261204/wasm)
+matched native Cowgol for six programs or target selections in Node and both
+realms of Chromium, Firefox and WebKit. Native ACK linked the WebKit worker's
+four board modules at two optimization settings. All eight Intel HEX images
+matched the native references and passed on the board model.
+
+The cross-host desktop SDK check exposed an effect of the shared allocator
+repair on the compiler itself. The checked-in Cgen bootstraps and the two
+self-compiled generations must agree byte-for-byte on all four stages.
+The catalog check also requires the clean-source verifier flag on the three
+general Wasm packages. The original downloadable evidence stays bound to
+its producer.
+
+For browser-only Intel HEX, ACK must accept the STC89 destination and its
+board C services through the browser external-EM interface. The current
+supplier exposes six general EM destinations. Physical board qualification
+and downstream adoption remain open. [PR #99](https://github.com/CrispStrobe/cowgol/pull/99)
+contains the prerequisite toolchain batch.
+
+## STC89C52RC with the EM22 compiler — 4 December 2026
+
+The opt-in native ACK provider now compiles the unchanged STC89C52RC catalog
+program through EM22. Both the archived SDK and a fresh ACK source build
+produced the same 2,995-byte firmware payload. The board model printed
+`1` and `42`, exercised P1 GPIO and Timer 0, and returned status zero.
+The [build instructions](doc/brickwright-8051.md#build-with-the-native-ack-em22-provider)
+and [qualified download](reports/stc89-ack-20261204/native-profile/README.md)
+replace the manual EM edits used in the first capacity experiment.
+
+A board-specific linker and the runtime use the same 32-byte heap definition.
+Exhaustion tests uncovered two shared allocator bugs. Freeing the final
+allocated block now restores the free list, and requests that overflow during
+alignment are refused. Five larger test programs still exceed the board's
+data budget. The SDCC catalog provider remains the default. Physical hardware,
+broader capacity comparisons and a browser-only HEX link remain open.
+
+The branch starts at `9f4ce8e5` on [PR #99](https://github.com/CrispStrobe/cowgol/pull/99).
+The intake counted 197 remote heads and verified that the folded provider and
+SDK work was present in that batch.
+
 ## BBC Tube self-host compiler disk — 4 December 2026
 
 The [combined qualification in #99](https://github.com/CrispStrobe/cowgol/pull/99)

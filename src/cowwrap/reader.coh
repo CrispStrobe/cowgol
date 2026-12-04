@@ -207,6 +207,8 @@ sub ProcessFile() is
 					E_b8(c);
 					GetC();
 				end if;
+			else
+				GetC();
 			end if;
 		end loop;
 		E_b8(10);
