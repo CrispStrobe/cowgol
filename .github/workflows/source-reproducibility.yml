@@ -2,7 +2,7 @@ name: Original-source compiler reproducibility
 
 on:
   push:
-    branches: [main, master]
+    branches: [master]
     paths:
       - '.github/workflows/source-reproducibility.yml'
       - 'Makefile'

@@ -2,7 +2,7 @@ name: Cowgol isolated core and bootstrap
 
 on:
   push:
-    branches: [main, master]
+    branches: [master]
     paths:
       - '.github/workflows/core-build.yml'
       - 'Makefile'

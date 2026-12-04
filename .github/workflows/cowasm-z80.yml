@@ -2,7 +2,7 @@ name: Owned native Z80 assembler
 
 on:
   push:
-    branches: [main, master]
+    branches: [master]
     paths:
       - '.github/workflows/cowasm-z80.yml'
       - 'bootstrap/**'
