@@ -29,11 +29,12 @@ function checkRange(address, length, service) {
  * input and image are bytes. commandTail is a one-byte string without NUL,
  * CR or LF. Each CPU instruction counts once, including the return from a
  * MOS service. A guest BRK returns its MOS error number and message; host
- * limits, unavailable services and abnormal CPU stops throw.
+ * limits, unavailable services and abnormal CPU stops throw. Supply a
+ * BbcTubeVolume to retain files across runs with independent MOS handles.
  */
 export function runBbcTube(Cpu, image, {
     commandTail = '', input = new Uint8Array(), maxSteps = 20_000_000,
-    maxOutputBytes = 1_048_576
+    maxOutputBytes = 1_048_576, volume
 } = {}) {
     if (typeof Cpu !== 'function') throw new TypeError('a bw-board CPU constructor is required');
     if (!(image instanceof Uint8Array) || !image.length || image.length > MOS_BASE - LOAD_ADDRESS) {
@@ -48,6 +49,7 @@ export function runBbcTube(Cpu, image, {
     checkLimit(maxOutputBytes, 'maxOutputBytes');
 
     const ram = new Uint8Array(0x10000).fill(0x55);
+    const fileService = volume === undefined ? undefined : volume.openSession(ram);
     ram.set(image, LOAD_ADDRESS);
     // The native Tube host enters with a caller frame and an OSWRCH vector.
     ram[0x01fb] = (RETURN_ADDRESS - 1) & 0xff;
@@ -110,6 +112,7 @@ export function runBbcTube(Cpu, image, {
     }
 
     function service(address) {
+        if (fileService && fileService(address, cpu)) return;
         switch (address) {
             case 0xffda: // OSARGS
                 if (cpu.y !== 0) throw new Error('OSARGS file handles require filesystem support');
