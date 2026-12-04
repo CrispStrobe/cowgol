@@ -129,8 +129,8 @@ static const uintptr_t vectors[16 + 43] = {
 void Reset_Handler(void)
 {
     const uint32_t *src = &_sidata;
-    for (volatile uint32_t *p = &_sdata; p < &_edata;) *p++ = *src++;
-    for (volatile uint32_t *p = &_sbss; p < &_ebss;) *p++ = 0;
+    for (volatile uint32_t *p = &_sdata; (uintptr_t)p < (uintptr_t)&_edata;) *p++ = *src++;
+    for (volatile uint32_t *p = &_sbss; (uintptr_t)p < (uintptr_t)&_ebss;) *p++ = 0;
     SCB_VTOR = (uintptr_t)vectors;
     RCC_APB2ENR |= (7u << 2) | (1u << 14); /* GPIO A/B/C and USART1 */
     (void)RCC_APB2ENR; /* ensure APB clock write takes effect */
