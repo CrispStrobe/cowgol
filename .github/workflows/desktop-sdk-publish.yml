@@ -18,13 +18,29 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      checks: read
+      contents: read
+      pull-requests: read
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - name: Check release source, gate, tag and download handling
         run: python3 tests/test_desktop_sdk_publication.py -v
+      - name: Replay a proposed release request with read-only credentials
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          request=releases/desktop-sdk/request.json
+          changed=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/files" --jq '.[].filename')
+          if grep -Fxq "$request" <<< "$changed"; then
+            python3 scripts/publish-desktop-sdk.py --verify-only "$request"
+          fi
 
   publish:
     needs: check

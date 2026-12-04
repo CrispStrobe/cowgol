@@ -92,10 +92,21 @@ def validate_source(repo, request):
     return pr["head"]["sha"]
 
 
+def check_inventory(repo, head):
+    endpoint = f"commits/{head}/check-runs?filter=latest&per_page=100"
+    first = repo.get(endpoint)
+    total = first["total_count"]
+    rows = list(first["check_runs"])
+    for page in range(2, (total + 99) // 100 + 1):
+        part = repo.get(f"{endpoint}&page={page}")
+        require(part["total_count"] == total, "PR check inventory changed during pagination")
+        rows.extend(part["check_runs"])
+    require(total == len(rows) == len({r["id"] for r in rows}) and rows, "incomplete PR check inventory")
+    return rows
+
+
 def validate_gate(repo, request, head):
-    checks = repo.get(f"commits/{head}/check-runs?filter=latest&per_page=100")
-    rows = checks["check_runs"]
-    require(checks["total_count"] == len(rows) and rows, "incomplete PR check inventory")
+    rows = check_inventory(repo, head)
     require(all(row["status"] == "completed" and row["conclusion"] in ("success", "skipped")
                 for row in rows), "a PR check has not passed")
     passed = {row["id"]: row["name"] for row in rows if row["conclusion"] == "success"}
