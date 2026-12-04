@@ -64,20 +64,20 @@ jobs:
         with:
           repository: emscripten-core/emsdk
           ref: 0b3bcbc3b005cbb811d48e497eabcc6846d43001 # 3.1.64
-          path: .deps/emsdk
+          path: .obj/emsdk
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - name: Install pinned Emscripten SDK
         run: |
-          .deps/emsdk/emsdk install 3.1.64
-          .deps/emsdk/emsdk activate 3.1.64
+          .obj/emsdk/emsdk install 3.1.64
+          .obj/emsdk/emsdk activate 3.1.64
       - name: Build and verify the actual compiler package
         shell: bash
         run: |
-          source .deps/emsdk/emsdk_env.sh
+          source .obj/emsdk/emsdk_env.sh
           make brickwright/wasm-tools
-          python3 scripts/verify-brickwright-artifacts.py dist/brickwright/wasm-tools --target wasm-tools --source-commit "$GITHUB_SHA"
+          python3 scripts/verify-brickwright-artifacts.py dist/brickwright/wasm-tools --target wasm-tools --require-clean-source --source-commit "$GITHUB_SHA"
       - name: Compile through fresh instances, execute C and compare native-driver bytes
         run: |
           python3 tests/brickwright-wasm/test_compiler_profile_verifier.py -v
@@ -128,7 +128,7 @@ jobs:
           path: dist/cgen-profile-reference
       - name: Verify the same payload and require exact portable C on this host
         run: |
-          python3 scripts/verify-brickwright-artifacts.py dist/brickwright/wasm-tools --target wasm-tools --source-commit "${{ github.sha }}"
+          python3 scripts/verify-brickwright-artifacts.py dist/brickwright/wasm-tools --target wasm-tools --require-clean-source --source-commit "${{ github.sha }}"
           node tests/brickwright-wasm/test_compiler_profiles.mjs dist/brickwright/wasm-tools dist/cgen-profile-result dist/cgen-profile-reference
       - name: Compile and execute POSIX host C and portable console C
         if: runner.os != 'Windows'
@@ -168,7 +168,7 @@ jobs:
           python3 -m playwright install --with-deps ${{ matrix.browser }}
       - name: Compile in the actual page and worker and execute the generated C
         run: |
-          python3 scripts/verify-brickwright-artifacts.py dist/brickwright/wasm-tools --target wasm-tools --source-commit "$GITHUB_SHA"
+          python3 scripts/verify-brickwright-artifacts.py dist/brickwright/wasm-tools --target wasm-tools --require-clean-source --source-commit "$GITHUB_SHA"
           python3 tests/brickwright-wasm/test_compiler_profiles_browser.py dist/brickwright/wasm-tools --browser ${{ matrix.browser }} --output dist/cgen-profile-result
           python3 tests/brickwright-wasm/verify_compiler_profile_outputs.py dist/cgen-profile-result
       - uses: actions/upload-artifact@v4
