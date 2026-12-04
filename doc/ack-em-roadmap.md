@@ -205,12 +205,13 @@ EM image/profile/runtime contract and a stable session interface.
       SC02 ownership and fresh-state rules; bind source maps and artifacts to
       the active session. Qualify each native host and browser package from
       the actual shipped assets.
-- [ ] Add a deterministic instruction budget and resumable interpreter hooks
-      for yielding, pausing and stepping, with exact budget-exhaustion and
-      fresh-recovery fixtures. Current deadline/cancellation by worker
-      termination is a different control; do not describe it as an
-      instruction counter or resumable execution. Preserve the same guest
-      results with instrumentation enabled and disabled.
+- [x] Qualify ACK's deterministic instruction budget for Cowgol-produced EM22
+      and EM44 images in browser pages and module workers. The [three-browser
+      record](../reports/em-browser-20261204/instruction-limit/README.md)
+      covers partial output, exact stopping boundaries at both optimization
+      levels and fresh execution on the same runner.
+- [ ] Add resumable interpreter hooks for yielding, pausing and stepping.
+      Preserve guest results across instrumented and uninstrumented runs.
 - [ ] Preserve a full-interpreter reference mode with explicit diagnostics,
       trap and instruction coverage. Compare interpreter/native and
       optimized/unoptimized behavior using SC03; benchmark startup, steady

@@ -1,5 +1,13 @@
 # Cowgol development plan
 
+## Browser EM instruction limits and runtime model selection — 4 December 2026
+
+The browser compiler uses the portable stages from [#82](https://github.com/CrispStrobe/cowgol/pull/82) and the full interpreter from the pinned ACK Wasm release. For EM44 and EM22, the host now checks a supplied runtime's directory and header against the selected compiler before starting the frontend. Previously the real compiler would accept the sibling runtime directory and return a different module with the requested model's header.
+
+The [three-browser execution record](reports/em-browser-20261204/instruction-limit/README.md) qualifies deterministic instruction limits for Cowgol programs in pages and module workers. It records the last failing and first passing counts for the signed-arithmetic fixture, output from a nonterminating guest, and a successful fresh run on the same runner. The [EM roadmap](doc/ack-em-roadmap.md#package-the-full-em-runner-and-reference) retains resumable stepping and source mapping as separate open work.
+
+The desktop SDKs and their versioned release assembler are tracked in [#76](https://github.com/CrispStrobe/cowgol/pull/76). The CI policy from [#83](https://github.com/CrispStrobe/cowgol/pull/83) selects the full EM producer and browser checks with `ci:ack`.
+
 ## Current continuation: pc86 integrity and Linux ARM64 — 3 December 2026
 
 The latest intake preserves the existing Cgen, EM22 and desktop work before

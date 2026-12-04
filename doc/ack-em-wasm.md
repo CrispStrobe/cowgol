@@ -72,11 +72,41 @@ includeOrder}`; `em` is a `Uint8Array`. Options:
 The include order is the native driver's: the source directory, `rt/`,
 the model runtime, then `includePaths`. Every stage runs in a fresh
 instance. Paths that are absolute or contain `..` are refused, and the
-result must start with the model's `mes 2,W,P` header. A stage failure
+host checks the supplied runtime directory and header against the selected
+compiler model before starting any stage. It independently verifies that the
+emitted module begins with the model's `mes 2,W,P` header. A stage failure
 raises `CowgolCompileError` with the stage, status and diagnostics.
 
 `cowgolEmModels` lists the ACK destinations of each model: `em44` and
 `linux386` for EM44; `em22`, `cpm`, `pc86` and `msdos86` for EM22.
+
+## Bound the full EM interpreter
+
+Pass `instructionLimit` on an EM22 or EM44 run request. The accepted range
+is 1 through 1,000,000,000,000. Omitting it allows the guest to run until
+completion or another runner limit. Pass the wall-clock deadline in the
+second argument. It also covers worker startup and package loading.
+
+```js
+const runner = createEmRunner();
+try {
+  const result = await runner.run({ artifact, instructionLimit: 10000 }, { timeoutMs: 15000 });
+  console.log(result.exitCode, new TextDecoder().decode(result.stdout));
+} catch (error) {
+  if (error.code !== 'INSTRUCTION_LIMIT') throw error;
+  console.log(new TextDecoder().decode(error.stdout)); // Guest output up to exhaustion.
+  console.error(new TextDecoder().decode(error.stderr));
+} finally {
+  runner.dispose();
+}
+```
+
+At budget exhaustion the run rejects with `code === 'INSTRUCTION_LIMIT'`
+and `exitCode === 152`. A wall-clock deadline rejects with `TIMEOUT`.
+A normal guest exit returns a result. The caller can reuse a live runner
+after exhaustion, and each run starts the supplied image in a fresh worker.
+The budget counts EM instructions across runtime and application code.
+Source-level stepping still requires resumable interpreter hooks and source maps.
 
 ## Qualification
 
@@ -118,7 +148,13 @@ context it requests a missing include, checks the frontend diagnostic, then
 compiles the signed-arithmetic fixture and runs it on the full EM interpreter.
 It checks the execution realm, model, both optimization requests, expected
 console bytes and exit status. The page and worker must agree on the readable
-EM and executable-image digests. CI runs this check on Chromium, Firefox and
+EM and executable-image digests. Each context also executes a Cowgol loop that
+prints once and reaches its instruction limit, then measures the smallest
+passing budget for the signed-arithmetic fixture. It verifies the failure
+one instruction below that boundary and reruns at the boundary on the same
+runner. The [browser receipts](../reports/em-browser-20261204/instruction-limit/README.md)
+give the limits and partial output for the recorded package pair.
+CI runs this check on Chromium, Firefox and
 WebKit using the artifact from the producer job and checks both source revisions.
 
 ```sh
