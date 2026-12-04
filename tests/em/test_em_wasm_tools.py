@@ -32,7 +32,8 @@ class PackageContract(unittest.TestCase):
             self.assertEqual(arch, native_arch)
             self.assertEqual(ROOT / directory, Path(runtime).resolve())
             self.assertEqual((header + "\n").encode(), native_header)
-            # STC89 uses a native-only board linker and runtime.
+            # The browser produces board-specific readable EM. ACK Wasm
+            # accepts only the six generic external-EM destinations.
             match = re.search(r"%s: Object\.freeze\(\{[^}]*ackTargets: Object\.freeze\(\[([^\]]*)\]\)" % model, HOST)
             self.assertIsNotNone(match, model)
             portable = re.findall(r"'([^']+)'", match.group(1))
@@ -45,10 +46,13 @@ class PackageContract(unittest.TestCase):
             source = (ROOT / "src" / area / "build.py").read_text()
             self.assertRegex(source, r'HOST_ARCHS = \[[^\]]*"%s"' % arch, tool)
             self.assertEqual(TOOLS.generated_c(target).name, target + ".c")
-        self.assertEqual(len(TOOLS.STAGES), 3 * len(TOOLS.MODELS))
+        generic = {f"{tool}-{model}" for tool in ("cowfe", "cowbe", "cowlink") for model in TOOLS.MODELS}
+        self.assertEqual(set(TOOLS.STAGES) - generic, {"cowlink-stc89"})
+        self.assertEqual(TOOLS.STAGES["cowlink-stc89"], ("cowlink", "cowlink-for-stc89-with-ncgen"))
+        self.assertTrue(generic <= set(TOOLS.STAGES))
 
     def test_host_imports_exactly_the_packaged_stages(self):
-        imports = re.findall(r"from '\./([^']+)\.mjs';", HOST)
+        imports = re.findall(r"(?:from |import\()'\./([^']+)\.mjs'", HOST)
         self.assertEqual(sorted(imports), sorted(TOOLS.TOOLS))
         for tool in TOOLS.TOOLS:
             self.assertIn("%s.mjs" % tool, TOOLS.FILES)
@@ -68,6 +72,9 @@ class PackageContract(unittest.TestCase):
             self.assertEqual(bundle["models"][model]["header"], header)
             self.assertIn("/cowgol/%s/cowgol.coh" % directory, sources)
         self.assertIn("/cowgol/rt/common.coh", sources)
+        self.assertEqual(ROOT / TOOLS.STC89_RUNTIME, BUILD_EM.STC89_RUNTIME)
+        for name in ("brickwright.coh", "em22-heap.coh"):
+            self.assertIn("/cowgol/rt/em22-stc89/" + name, sources)
         for path in sources:
             self.assertEqual(bundle["files"][path], (ROOT / path.removeprefix("/cowgol/")).read_text())
         # Only headers and the wrapped objects; no .cos source and no other model.
