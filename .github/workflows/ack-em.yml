@@ -195,6 +195,33 @@ jobs:
             --linux386-runner "$(command -v qemu-i386)" --output .obj/em-wasm-check.json \
             --dosbox "$ACK_DOSBOX" --ack "$RUNNER_TEMP/ack/.obj/staging/bin/ack" \
             --ack-source "$RUNNER_TEMP/ack-src" --dos-dependency-receipt "$RUNNER_TEMP/dos-deps/provisioning.json"
+      - name: Link and execute the Cowgol/C callback fixtures with the mixed-capable supplier
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MIXED_REVISION: 0845a65928d171aa2c0480eec968028fe7c8a7da
+          MIXED_SHA256: 18ff9b1c97aa0cd1278da714e0f469fa2bfe03d81962a1fdab938ef4eba70726
+        run: |
+          directory="$RUNNER_TEMP/ack-mixed-wasm"
+          mkdir -p "$directory/package"
+          gh release download "brickwright-wasm-$MIXED_REVISION" --repo "$ACK_REPOSITORY" \
+            --pattern ack-wasm.zip --dir "$directory"
+          echo "$MIXED_SHA256  $directory/ack-wasm.zip" | sha256sum --check
+          unzip -q "$directory/ack-wasm.zip" -d "$directory/package"
+          source "$RUNNER_TEMP/dos-deps/env.sh"
+          python3 tests/em/check_wasm.py --cowgol-package dist/em-wasm-tools \
+            --ack-package "$directory/package" --with-c-modules --only interop --only interop22 \
+            --native-bindir bin --pc86-runner "$RUNNER_TEMP/ack/.obj/plat/pc86/emu/+emu/emu" \
+            --linux386-runner "$(command -v qemu-i386)" --dosbox "$ACK_DOSBOX" \
+            --ack "$RUNNER_TEMP/ack/.obj/staging/bin/ack" --ack-source "$RUNNER_TEMP/ack-src" \
+            --dos-dependency-receipt "$RUNNER_TEMP/dos-deps/provisioning.json" --output .obj/em-mixed-check.json
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          path = Path(".obj/em-mixed-check.json")
+          report = json.loads(path.read_text())
+          report["supplier"] = {"sourceCommit": os.environ["MIXED_REVISION"], "zipSha256": os.environ["MIXED_SHA256"]}
+          path.write_text(json.dumps(report, indent=2) + "\n")
+          PY
       - name: Preserve the EM WASM compiler package
         if: success()
         uses: actions/upload-artifact@v4
@@ -211,6 +238,7 @@ jobs:
             .obj/em-check/report.json
             .obj/em22-check/report.json
             .obj/em-wasm-check.json
+            .obj/em-mixed-check.json
           if-no-files-found: warn
 
   browser:

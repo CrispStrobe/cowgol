@@ -28,15 +28,31 @@ const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const latin1 = bytes => Buffer.from(bytes).toString('latin1');
 const results = [];
 
-async function ack(em, model, target, optimize) {
+async function ack(em, model, target, optimize, cModule) {
   const compiler = createCompiler({ baseURL: ackURL, timeoutMs: 120000 });
   try {
+    const files = { 'program.e': em };
+    if (cModule) files[cModule.name] = cModule.source;
     const result = await compiler.compile({ language: 'em', model, runtime: 'c', target,
-      optimize: optimize ? 1 : 0, files: { 'program.e': em } });
+      optimize: optimize ? 1 : 0, files, entrypoints: Object.keys(files) });
     return result.artifact;
   } finally {
     compiler.dispose();
   }
+}
+
+async function missingCModule(em, model, cModule) {
+  const compiler = createCompiler({ baseURL: ackURL, timeoutMs: 120000 });
+  try {
+    await compiler.compile({ language: 'em', model, runtime: 'c', target: model,
+      files: { 'program.e': em }, entrypoints: ['program.e', cModule.name] });
+  } catch (error) {
+    if (error.code === 'INVALID_REQUEST' && /entrypoints.*supplied/i.test(error.message)) return error.code;
+    throw error;
+  } finally {
+    compiler.dispose();
+  }
+  throw new Error('ACK accepted a missing C translation unit');
 }
 
 for (const program of plan.programs) {
@@ -49,6 +65,10 @@ for (const program of plan.programs) {
     entry.emFile = resolve(plan.output, `${program.name}-${program.model}.e`);
     entry.emSha256 = sha(em);
     await writeFile(entry.emFile, em);
+    if (program.cModule) {
+      entry.cModuleSha256 = sha(program.cModule.source);
+      entry.missingCModule = await missingCModule(em, program.model, program.cModule);
+    }
   } catch (error) {
     entry.results.compile = { pass: false, detail: String(error.message).slice(-800) };
     continue;
@@ -59,7 +79,7 @@ for (const program of plan.programs) {
       if (!cowgolEmModels[program.model].ackTargets.includes(target)) {
         throw new Error(`${target} is not an ACK target for ${program.model}`);
       }
-      const artifact = await ack(em, program.model, target, optimize);
+      const artifact = await ack(em, program.model, target, optimize, program.cModule);
       const file = resolve(plan.output, `${program.name}.${key}`);
       await writeFile(file, artifact);
       const detail = { file, artifactSha256: sha(artifact) };
