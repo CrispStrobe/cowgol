@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "head": "ed295e700efdbdda202e9a24933da4400e856221",
+  "requiredJobs": 22,
+  "selectedWorkflows": 9,
+  "expectedActualJobs": [
+    {
+      "workflow": "Brickwright C bridge",
+      "name": "cgen-host"
+    },
+    {
+      "workflow": "C/C++ CI",
+      "name": "build-linux"
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "name": "Browser page and worker / chromium"
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "name": "Browser page and worker / firefox"
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "name": "Browser page and worker / webkit"
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "name": "Fresh compiler build and native COM comparison"
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "name": "Node 22 / macos-15-intel"
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "name": "Node 22 / ubuntu-24.04"
+    },
+    {
+      "workflow": "Cowgol CP/M WASM and bw-board",
+      "name": "Node 22 / windows-latest"
+    },
+    {
+      "workflow": "Cowgol isolated core and bootstrap",
+      "name": "isolated-core"
+    },
+    {
+      "workflow": "Cowgol isolated core and bootstrap",
+      "name": "selected-targets"
+    },
+    {
+      "workflow": "Direct native tools and static musl outputs",
+      "name": "linux-native"
+    },
+    {
+      "workflow": "Direct native tools and static musl outputs",
+      "name": "linux-native-arm64"
+    },
+    {
+      "workflow": "Linux ARM/Thumb-2 LLVM provider",
+      "name": "linux-arm"
+    },
+    {
+      "workflow": "Linux i386 LLVM provider",
+      "name": "linux-i386"
+    },
+    {
+      "workflow": "Native desktop Cgen SDKs",
+      "name": "desktop-cgen-macos-arm64"
+    },
+    {
+      "workflow": "Native desktop Cgen SDKs",
+      "name": "desktop-cgen-macos-x86_64"
+    },
+    {
+      "workflow": "Native desktop Cgen SDKs",
+      "name": "desktop-sdk-linux-aarch64"
+    },
+    {
+      "workflow": "Native desktop Cgen SDKs",
+      "name": "desktop-sdk-linux-x86_64"
+    },
+    {
+      "workflow": "Original-source compiler reproducibility",
+      "name": "Compare original-source Linux and macOS packages"
+    },
+    {
+      "workflow": "Original-source compiler reproducibility",
+      "name": "Two original-source builds / macos-15-intel"
+    },
+    {
+      "workflow": "Original-source compiler reproducibility",
+      "name": "Two original-source builds / ubuntu-24.04"
+    }
+  ],
+  "scope": "Expected selected workflow jobs for PR #74 against base 8879575e. Optional skipped workflows and C-bridge placeholders excluded. Match workflow names and job names exactly."
+}

@@ -45,9 +45,19 @@ separate work.
 The original artifact, complete job log, extracted SDK, receipt, and replayable
 audit accompany it. The four stage binaries are static AArch64 ELF images;
 all 1,022 source entries, 51 consumer executions and ten controls were checked.
-This is one host's current result.
+[Intel macOS](macos-x86_64/README.md) has also passed. Its original
+archive reproduces a 322,113-byte SDK; the audit covers 46 source-built Mach-O
+fixtures and generated C, the four native stages, 51 SDK executions and ten controls.
+Both hosts used the same 1,022 source inputs and the same checkout.
+
+The [05:54 UTC gate snapshot](gate/snapshot.json) records five of 22 required
+jobs passed, sixteen queued, and one downstream job not yet instantiated.
+The source checkout was verified from the logs of all five completed jobs.
+Run `python3 gate/verify-capture.py` from this directory to verify the capture.
+The [live SDK workflow](https://github.com/CrispStrobe/cowgol/actions/runs/47275610682)
+is authoritative for later job results.
 
 The separate [release-set replay](release-assembly-replay/README.md) verified
 four historical SDKs without changing their bytes. See [PR #76](https://github.com/CrispStrobe/cowgol/pull/76)
 for the new assembler and its current CI. Neither the historical four-host
-replay nor one current native job is a qualified new four-host release.
+replay nor two current native jobs is a qualified new four-host release.

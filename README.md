@@ -33,7 +33,7 @@ For the complete manuals, start with the [documentation index](doc/README.md).
 | Build board firmware | [Target catalog](doc/brickwright-targets.json) and [artifact guide](doc/brickwright-builds.md) | Target-specific images and metadata; external compiler/SDK prerequisites vary. |
 | Run a compiled application in Node or a browser | [WASM applications](#webassembly-applications) | A standalone WASM command module, reusable host and owned worker lifecycle. |
 | Run the compiler in a browser | [WASM compiler](#run-the-cowgol-compiler-in-webassembly) | Generated C; the separate [CP/M route](#compile-native-cpm-programs-entirely-in-a-browser) produces complete COM images. |
-| Emit or execute ACK EM | [EM44](doc/ack-em-backend.md) and [EM22](doc/ack-em22-backend.md) backend guides | Readable EM, full-interpreter images, Linux i386, 8080 CP/M or 8086 pc86 boot images through the selected ACK toolchain. Each model and destination has its own runtime and qualification boundary. |
+| Emit or execute ACK EM | [EM44](doc/ack-em-backend.md) and [EM22](doc/ack-em22-backend.md) backend guides | Readable EM, full-interpreter images, Linux i386 executables, 8080 CP/M programs, 8086 pc86 boot images or MS-DOS .COM programs through the selected ACK toolchain. Each model and destination has its own runtime and qualification boundary. |
 
 The catalog's 23 paths describe different stages and runtime contracts. A
 browser-hosted compiler that returns C still needs a final C compiler/linker;
@@ -156,22 +156,26 @@ route, can reuse Cgen without waiting for ACK's new native64 backends.
 | Native targets including Eater, CP/M and DOS | Rebuilt Cowgol frontend, native backend and linker generate target assembly; target assembler/linker produces the image | Native ROM or operating-system executable |
 | WASM-hosted compiler tools | C bootstrap tools built to WASM and driven through isolated virtual filesystems | Generated C and compiler diagnostics |
 | WASM-hosted native CP/M compiler | Rebuilt 16-bit frontend, Z80/8080 backend, native linker and selected assembler run in WASM (owned 8080 and Z80; explicit zmac reference choice) | Complete COM, assembly, memory layout and diagnostics |
-| ACK EM44 | Rebuilt Cowgol EM frontend, backend and linker emit readable EM; an explicitly selected ACK toolchain encodes and links it | EM44 load image for ACK's full interpreter, or a Linux i386 executable |
+| ACK EM44 | Cowgol emits readable EM with 32-bit words and pointers. ACK encodes and links it. | Full-interpreter image or Linux i386 executable |
+| ACK EM22 | Cowgol emits readable EM with 16-bit words and pointers. ACK encodes and links it for the selected destination. | Full-interpreter image, 8080 CP/M program, 8086 pc86 boot image or 8086 MS-DOS `.COM` program |
 
 The convenience driver builds the checked-in C bootstrap, not the current Cowgol source compiler from scratch. To develop compiler internals or use native code generators, follow [the full native build](doc/building.md) and [toolchain guide](doc/toolchain.md).
 
 A CPU backend alone is not a board port. Each runnable target also needs its own runtime, memory layout, ABI and loader or operating system.
 
-The additive [ACK EM44 route](doc/ack-em-backend.md) supports 8/16/32-bit
-integers with 32-bit words and pointers, preserving Cowgol's static workspace
-and no-recursion model. Its interpreter and Linux i386 routes include explicit
-Cowgol/C ABI wrappers and real file I/O. The full interpreter is useful both
-for running these programs and for comparing the same EM module with native
-output. Complete Cowgol EM22/browser delivery and wider integer/model
-adoption remain [planned](doc/ack-em-roadmap.md). ACK supplies public EM44
-Wasm ingress/runner APIs; Cowgol still needs its portable EM producer and
-qualified end-to-end browser package. The compact integer-only EMVM is a
-separate runtime profile.
+Both EM models support 8/16/32-bit integers and preserve Cowgol's static
+workspace and no-recursion model. The full interpreter supplies a reference
+for the native outputs. At commit `8879575e`, 150 EM44 and 348 EM22 executions
+passed across the destinations above, including optimized native builds.
+The backend guides document the Cowgol/C wrappers and each destination's
+console and file semantics. [EM44](doc/ack-em-backend.md) ·
+[EM22](doc/ack-em22-backend.md) ·
+[Qualification run](https://github.com/CrispStrobe/cowgol/actions/runs/47224117191/job/144673747375)
+
+ACK supplies public EM44 Wasm ingress and runner APIs. Cowgol still needs a
+portable EM compiler and a qualified end-to-end browser package. The compact
+integer-only EMVM and wider integer models each need separate qualification,
+as described in the [roadmap](doc/ack-em-roadmap.md).
 The current C99 output and 64-bit Cgen pointer representation are not a
 drop-in input to ACK's C frontend.
 
@@ -476,15 +480,14 @@ See [the FAQ](doc/faq.md), [artifact guide](doc/brickwright-builds.md), [languag
 
 The [shared-toolchain roadmap](doc/ack-em-roadmap.md) scopes the approved next
 work with [ACK](https://github.com/CrispStrobe/ack) and
-[CrispBASIC](https://github.com/CrispStrobe/crispbasic). The EM44 interpreter
-and Linux i386 pilot is implemented; the extensions below remain planned,
-with implementation and acceptance tracked in the linked cards. Existing
-native, C and WASM routes remain the starting point.
+[CrispBASIC](https://github.com/CrispStrobe/crispbasic). The native Cowgol compiler already builds
+EM44 and EM22 programs for the destinations listed above. The linked cards track portable toolchains,
+additional outputs and distribution.
 
 | Work | Intended result |
 | --- | --- |
 | [Desktop SDK and application delivery](doc/ack-em-roadmap.md#deliver-desktop-tools-and-applications-through-cgen) | Qualify Linux AArch64 and Apple Silicon through Cgen, retain Linux x86-64/Intel macOS, then add Windows x64/ARM64 with their own runtime and package gates. |
-| [Direct ACK EM output](doc/ack-em-roadmap.md#em02) | Extend the implemented EM44 emitter, link adapter and runtime with separately qualified compact/portable profiles and further native output routes. |
+| [Direct ACK EM output](doc/ack-em-roadmap.md#em02) | Package the EM44 and EM22 compiler stages for portable hosts and qualify further native destinations and compact runtime profiles. |
 | [Full-EM runner and reference](doc/ack-em-roadmap.md#package-the-full-em-runner-and-reference) | Versioned native/Wasm runner packages, stable sessions, diagnostics and source-stepper hooks; deterministic instruction budgets remain separate from deadline/worker termination. |
 | [Exact wide values and machine models](doc/ack-em-roadmap.md#w64-1) | Consume ACK's exact 64-bit integers/helpers, then independently specified word/pointer models and native64 backends. Integer width does not silently change Cowgol workspace limits or its no-recursion rule. |
 | [Capabilities and current status](doc/ack-em-roadmap.md#sc01) | Comparable target/profile records and generated status tied to actual artifacts and executed stages. |

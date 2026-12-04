@@ -14,3 +14,9 @@ An [independent sparse-checkout replay](sparse-checkout-replay.json) used
 the two checkout layouts and the shell step declared by CI. All nine tests
 passed; all generated checksums and all four original ZIP digests passed
 without a native compiler on PATH.
+
+The [source inventory review](source-inventory-review.json) also compared
+all 1,017 non-report Git inputs in each of the original four SDKs with the
+actual producer tree, including the literal bytes of eight symlinks. The
+release assembler checks agreement between inventories; the independent
+replay additionally established the historical inventories' Git identity.
