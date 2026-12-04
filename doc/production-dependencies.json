@@ -349,6 +349,7 @@
         "rt/cgen/brickwright-avr.h",
         "https://github.com/avrdudes/avr-libc/blob/main/LICENSE",
         "doc/avr-firmware-attribution.md",
+        "doc/avr-direct-usart.md",
         "rt/cgen-avr/COPYING.avr-libc",
         "rt/cgen-avr/NOTICE.avr-runtime-sources"
       ],
@@ -2294,7 +2295,7 @@
     },
     {
       "path": "rt/cgen-avr/NOTICE.avr-runtime-sources",
-      "sha256": "b57c63e4e4bb17fba89f1de8a024c248f6e0fbf494a065afa5afd7924d58bd72"
+      "sha256": "90110bcc37c9880f9bac0db7b742c22e29db120636953dd934a0ec7ea22d0622"
     }
   ],
   "knownLimits": [

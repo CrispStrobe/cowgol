@@ -41,6 +41,10 @@ the notices from the distribution that supplied the actual runtime objects.
 
 ## Firmware qualification
 
+This section records the FILE-backed baseline. The four catalog examples now
+select the [direct USART0 console](avr-direct-usart.md), which records the
+revised firmware hashes, memory use, executed output and archive-member delta.
+
 At [the source under test](https://github.com/CrispStrobe/cowgol/commit/a02c0130616a5ee59365447323ddd57a2a092c75), the
 four catalog entry points produced these firmware images. Each ELF and HEX
 matched the existing direct driver byte for byte. The exact published HEX

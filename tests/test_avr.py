@@ -135,9 +135,12 @@ bw_digital_toggle(19); bw_pin_mode(19, 1); bw_print_number(bw_digital_read(19));
         extension = self.work / "stream.c"
         extension.write_text('#include <stdio.h>\nvoid test_stream(void) {'
                              'int c = fgetc(stdin); fputs("FILE:", stdout); fputc(c, stderr); }\n')
+        # Cover the untouched default in the normal suite and explicit FILE
+        # selection when the surrounding suite uses the direct console.
+        selection = ("--avr-console", "stdio") if os.environ.get("COWGOL_TEST_AVR_CONSOLE") else ()
         image = self.compile('include "cowgol.coh"; '
                              '@asm "extern void test_stream(void); test_stream();"; print_nl();',
-                             extra=("--avr-console", "stdio", "--host-source", extension))
+                             extra=(*selection, "--host-source", extension))
         for run in self.observe(*image, input="Q", runs=2):
             self.assertTrue(run["stopped"])
             self.assertEqual((run["status"], run["text"]), (0, "FILE:Q\n"))
