@@ -138,10 +138,19 @@ export class BbcTubeVolume {
                 // A zero-length positioned write leaves the extent unchanged.
                 if (count && end > data.length) {
                     this.#checkSize(key, end);
-                    const grown = new Uint8Array(end);
-                    grown.set(data);
-                    this.#replace(key, grown);
-                    data = grown;
+                    // The view length is the MOS extent; its private backing store
+                    // doubles on growth. Spare bytes stay zero until exposed, and
+                    // truncation replaces the whole store. Retained capacity is
+                    // at most twice the logical bytes across all files.
+                    let backing = data.buffer;
+                    if (end > backing.byteLength) {
+                        const capacity = Math.min(this.#maxBytes, Math.max(end, 2 * backing.byteLength));
+                        const grown = new Uint8Array(capacity);
+                        grown.set(data);
+                        backing = grown.buffer;
+                    }
+                    data = new Uint8Array(backing, 0, end);
+                    this.#replace(key, data);
                 }
                 if (count) data.set(ram.subarray(address, address + count), position);
             }

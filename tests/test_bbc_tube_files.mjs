@@ -207,3 +207,21 @@ test('invalid guest file-service requests stop before changing the volume', () =
     assert.deepEqual(volume.readFile('unit'), bytes(1, 2));
     assert.deepEqual(stdout(volume, guest([open(0x40), wrch, 0x60])), bytes(1));
 });
+
+test('spare backing capacity is invisible to file reads, extents and volume quotas', () => {
+    const volume = new BbcTubeVolume([['unit', bytes(1, 2, 3, 4)]], {maxBytes: 10});
+    const appendAt = position => guest([open(0xc0), transfer(1), extent(1), printBytes(0x40, 4), 0x60],
+        {block: controlBlock({count: 1, position}), buffer: bytes(0xef)});
+    assert.deepEqual(stdout(volume, appendAt(4)), bytes(5, 0, 0, 0));
+    assert.deepEqual(volume.readFile('unit'), bytes(1, 2, 3, 4, 0xef));
+    // The first file has five logical bytes. A second five-byte file fits.
+    volume.writeFile('second', new Uint8Array(5));
+    assert.throws(() => stdout(volume, appendAt(6)), /byte limit/i);
+    const read = guest([open(0x40), transfer(3), printCarry, printBytes(BUFFER, 2), 0x60],
+        {block: controlBlock({count: 2, position: 5}), buffer: bytes(91, 92)});
+    assert.deepEqual(stdout(volume, read), bytes(1, 91, 92));
+    // Reclaim quota, then extend within reserved storage leaving a zero hole.
+    volume.writeFile('second', bytes());
+    assert.deepEqual(stdout(volume, appendAt(6)), bytes(7, 0, 0, 0));
+    assert.deepEqual(volume.readFile('unit'), bytes(1, 2, 3, 4, 0xef, 0, 0xef));
+});
