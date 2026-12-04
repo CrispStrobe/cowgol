@@ -48,7 +48,10 @@ all 1,022 source entries, 51 consumer executions and ten controls were checked.
 [Intel macOS](macos-x86_64/README.md) has also passed. Its original
 archive reproduces a 322,113-byte SDK; the audit covers 46 source-built Mach-O
 fixtures and generated C, the four native stages, 51 SDK executions and ten controls.
-Both hosts used the same 1,022 source inputs and the same checkout.
+[Linux x86-64](linux-x86_64/README.md) produced a 737,548-byte SDK twice.
+The independent audit checked four static ELF stages, 51 recorded native
+executions, ten controls and all 232 command logs. All three hosts used the
+same 1,022 source inputs and the same checkout.
 
 The [05:54 UTC gate snapshot](gate/snapshot.json) records five of 22 required
 jobs passed, sixteen queued, and one downstream job not yet instantiated.
@@ -59,5 +62,5 @@ is authoritative for later job results.
 
 The separate [release-set replay](release-assembly-replay/README.md) verified
 four historical SDKs without changing their bytes. See [PR #76](https://github.com/CrispStrobe/cowgol/pull/76)
-for the new assembler and its current CI. Neither the historical four-host
-replay nor two current native jobs is a qualified new four-host release.
+for the new assembler and its current CI. The replay covers the historical four-host set. The three current artifact
+audits are bound to the newer checkout.
