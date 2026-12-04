@@ -92,11 +92,51 @@ static int cowgol_fcb_open(const char *path, int flags, int permissions)
     return fd;
 }
 
+/* An invalid descriptor is an FCB error. UCRT calls its parameter handler
+ * before it returns EBADF. Override that handler only on the calling
+ * thread and only for the CRT call which validates the descriptor. */
+#ifdef __MINGW32__
+/* mingw-w64 provides the UCRT import but omits its declaration. */
+__declspec(dllimport) _invalid_parameter_handler __cdecl
+_set_thread_local_invalid_parameter_handler(_invalid_parameter_handler);
+#endif
+static void __cdecl cowgol_win_invalid_fd(const wchar_t *expression,
+    const wchar_t *function, const wchar_t *file, unsigned line, uintptr_t reserved)
+{
+    (void)expression; (void)function; (void)file; (void)line; (void)reserved;
+}
+
+static HANDLE cowgol_win_handle(int fd)
+{
+    _invalid_parameter_handler previous =
+        _set_thread_local_invalid_parameter_handler(cowgol_win_invalid_fd);
+    intptr_t handle = _get_osfhandle(fd);
+    _set_thread_local_invalid_parameter_handler(previous);
+    return (HANDLE)handle;
+}
+
+static int cowgol_fcb_close(int fd)
+{
+    _invalid_parameter_handler previous =
+        _set_thread_local_invalid_parameter_handler(cowgol_win_invalid_fd);
+    int status = _close(fd);
+    _set_thread_local_invalid_parameter_handler(previous);
+    return status;
+}
+
+static int64_t cowgol_fcb_extent(int fd)
+{
+    HANDLE file = cowgol_win_handle(fd);
+    if (file == INVALID_HANDLE_VALUE) return -1;
+    LARGE_INTEGER size;
+    if (!GetFileSizeEx(file, &size)) return cowgol_win_file_error(GetLastError());
+    return size.QuadPart;
+}
+
 static int cowgol_win_transfer(int fd, void *buffer, uint32_t len, uint32_t pos,
                                int writing)
 {
-    if (fd < 0) { errno = EBADF; return -1; }
-    HANDLE file = (HANDLE)_get_osfhandle(fd);
+    HANDLE file = cowgol_win_handle(fd);
     if (file == INVALID_HANDLE_VALUE) return -1;
     OVERLAPPED operation = {0};
     operation.Offset = pos;
@@ -119,14 +159,12 @@ static int cowgol_win_transfer(int fd, void *buffer, uint32_t len, uint32_t pos,
 
 #define cowgol_fcb_pread(fd, buf, len, pos) cowgol_win_transfer(fd, buf, len, pos, 0)
 #define cowgol_fcb_pwrite(fd, buf, len, pos) cowgol_win_transfer(fd, buf, len, pos, 1)
-#define cowgol_fcb_close _close
-#define cowgol_fcb_lseek _lseeki64
 #else
 #define cowgol_fcb_open open
 #define cowgol_fcb_pread pread
 #define cowgol_fcb_pwrite pwrite
 #define cowgol_fcb_close close
-#define cowgol_fcb_lseek lseek
+#define cowgol_fcb_extent(fd) lseek(fd, 0, SEEK_END)
 #endif
 
 typedef uint8_t i1;

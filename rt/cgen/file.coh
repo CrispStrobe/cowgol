@@ -82,7 +82,7 @@ sub FCBExt(fcb: [FCB]): (len: uint32) is
 	FCBFlush(fcb);
 
 	var fd := fcb.fd;
-	@asm len, " = cowgol_fcb_lseek(", fd, ", 0, SEEK_END);";
+	@asm len, " = cowgol_fcb_extent(", fd, ");";
 end sub;
 
 include "common-file.coh";

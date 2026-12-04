@@ -32,6 +32,7 @@ if ([empty] != 0) or (ArgvNext() != nil) then ExitWithError(); end if;
 
 var f: FCB;
 if FCBOpenIn(&f, missing) == 0 then ExitWithError(); end if;
+if FCBClose(&f) == 0 then ExitWithError(); end if;
 if FCBOpenUp(&f, missing) == 0 then ExitWithError(); end if;
 if FCBOpenOut(&f, path) != 0 then ExitWithError(); end if;
 if FCBExt(&f) != 0 then ExitWithError(); end if;
@@ -42,6 +43,8 @@ while i != 523 loop
 end loop;
 if FCBClose(&f) != 0 then ExitWithError(); end if;
 
+if FCBClose(&f) == 0 then ExitWithError(); end if;
+if FCBExt(&f) != 0xffffffff then ExitWithError(); end if;
 if FCBOpenUp(&f, path) != 0 then ExitWithError(); end if;
 if FCBExt(&f) != 523 then ExitWithError(); end if;
 FCBSeek(&f, 513);
