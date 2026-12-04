@@ -113,6 +113,61 @@ class BoardProfileTests(unittest.TestCase):
         self.board(FIXTURES / "stc89-heap.cow")
         self.execute(b"H\x00")
 
+    @unittest.skipUnless(RUNNER, "real STC89 execution gate not selected")
+    def test_live_dynamic_stack_overflow_and_fresh_run(self):
+        # Cowgol itself uses static workspaces. A bounded recursive C helper
+        # exercises the separately linked ACK software stack in the same image.
+        helper = self.work / "stack.c"
+        helper.write_text("""int descend(int depth) {
+    volatile unsigned char local[8];
+    local[0] = depth;
+    if (!depth) return 0;
+    return descend(depth - 1) + local[0];
+}
+""")
+        source = self.work / "depth.cow"
+        source.write_text('''include "cowgol.coh";
+sub descend(depth: int16): (result: int16) is
+    @asm "loe ", depth; @asm "cal $descend"; @asm "asp 2";
+    @asm "lfr 2"; @asm "ste ", result;
+end sub;
+print_char(33);
+var depth := get_char();
+if depth > 96 then ExitWithError(); end if;
+print_char(descend(depth as int16) as uint8);
+print_char(63);
+''')
+        for options in ((), ("-O",)):
+            self.board(source, "--link", helper, *options)
+            for depth, expected in ((2, b"!\x03?\x00"), (96, b"!\x10\xed"), (2, b"!\x03?\x00")):
+                with self.subTest(options=options, depth=depth):
+                    result = subprocess.run([RUNNER, "-p", "2", "-n", "1000000", "-R", "90000", self.output],
+                                            input=bytes([depth]), capture_output=True, timeout=25)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertEqual(result.stderr, b"")
+                    self.assertEqual(result.stdout, expected)
+
+    @unittest.skipUnless(RUNNER, "real STC89 execution gate not selected")
+    def test_live_flash_overflow_preserves_firmware_and_module(self):
+        source = self.work / "large.cow"
+        header = 'include "cowgol.coh";\n'
+        emit = "print_char(65);\n"
+        # Repeated calls grow executable code while retaining the same small
+        # workspace. Leave a margin in the rejected case for codegen improvements.
+        for options in ((), ("-O",)):
+            with self.subTest(options=options):
+                source.write_text(header + emit * 1277)
+                self.board(source, *options)
+                near_limit = (self.module.read_bytes(), self.output.read_bytes())
+                self.execute(b"A" * 1277 + b"\x00")
+                source.write_text(header + emit * 2400)
+                failure = self.board(source, *options, success=False)
+                self.assertRegex(failure.stderr, rb"image is [0-9]+ bytes; the limit is 8192")
+                self.assertEqual((self.module.read_bytes(), self.output.read_bytes()), near_limit)
+                self.execute(b"A" * 1277 + b"\x00")
+                self.board(HELLO, *options)
+                self.execute(b"Hello, world!\n\x00")
+
 
 if __name__ == "__main__":
     unittest.main()
