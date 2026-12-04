@@ -1,0 +1,54 @@
+{
+  "cleanCowgolSource": "a012da44ea5b422e28db71081e99f2a75a5d71c8",
+  "sdkVersion": "3.1.64",
+  "sdkRevision": "a1fe3902bf73a3802eae0357d273d0e37ea79898",
+  "archives": {
+    "cowgol-wasm-compiler-tools.zip": {
+      "size": 140657,
+      "sha256": "27322892f79f67541ff9d73e0fe1b48c4ef43a01630476800b770cecd691a215"
+    },
+    "cowgol-wasm32-targets.zip": {
+      "size": 49527,
+      "sha256": "72e2fb07bc05eb38b0ea6a1fde3f62d97b60e2bd513a4554be17a4513388aa09"
+    }
+  },
+  "applications": {
+    "sourceCommits": [
+      "a012da44ea5b422e28db71081e99f2a75a5d71c8",
+      "a012da44ea5b422e28db71081e99f2a75a5d71c8"
+    ],
+    "programs": 2,
+    "portableRuns": 6,
+    "independentNodeWasiRuns": 2,
+    "results": [
+      {
+        "target": "wasm32-wasi",
+        "status": 0,
+        "stdout": "Cowgol embedded console\n-2147483648\n2147483647\n21\nno arguments\n",
+        "stderrBytes": 0,
+        "memorySize": 16777216,
+        "callbackEvents": 0
+      },
+      {
+        "target": "wasm32-brickwright",
+        "status": 0,
+        "stdout": "",
+        "stderrBytes": 0,
+        "memorySize": 16777216,
+        "callbackEvents": 32
+      }
+    ]
+  },
+  "sourceTraceSha256": "e015456354a1abec64c402ebdd6ce5000be982e1c3e231b8f5f7ce9d4ef83897",
+  "compilerExamples": {
+    "hello": {
+      "cSha256": "0c7fa563c67642a08375526ab62f1ac558e721ce85e9eacc43c9ed2f2fb67b13",
+      "stdout": "Hello from WASM compiler!\n"
+    },
+    "array": {
+      "cSha256": "f054b0abb3de7bf8e18e4fd7b5b33ac0123924037c045a905a82ac1c99dece9f",
+      "stdout": "42\n"
+    }
+  },
+  "verifiedSdkSourceMappings": 40
+}
