@@ -2,7 +2,7 @@ name: Native desktop Cgen SDKs
 
 on:
   push:
-    branches: [main, master]
+    branches: [master]
     paths:
       - '.github/workflows/desktop-cgen.yml'
       - '.github/actions/build-metadata/**'

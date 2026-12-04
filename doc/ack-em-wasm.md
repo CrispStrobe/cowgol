@@ -1,0 +1,172 @@
+# Cowgol to ACK EM in the browser
+
+`scripts/build-em-wasm-tools.py` packages the EM44 and EM22 compiler
+stages (`cowfe`, `cowbe` and `cowlink` for each model) as WebAssembly
+modules, with a host module, `cowgol-em.mjs`, that runs them in a browser,
+a worker or Node. The package turns Cowgol source into readable ACK EM,
+the same bytes `scripts/build-em.py` writes natively. It stops there:
+encoding, linking and running the EM belong to ACK's own WebAssembly
+package, through its external-EM ingress (ACK `doc/EXTERNAL-EM.md`).
+
+```js
+import { compileCowgolEm } from './cowgol/cowgol-em.mjs';
+import { createCompiler } from './ack/ack.mjs';
+import { createEmRunner } from './ack/em.mjs';
+
+const source = 'include "cowgol.coh"; print("Hello, world!\\n");';
+const { em } = await compileCowgolEm(source, { model: 'em22' });
+const compiler = createCompiler();
+const runner = createEmRunner();
+try {
+  const { artifact } = await compiler.compile({
+    language: 'em', model: 'em22', runtime: 'c', target: 'em22',
+    files: { 'program.e': em },
+  });
+  const { exitCode, stdout } = await runner.run({ artifact });
+  console.log(exitCode, new TextDecoder().decode(stdout));
+} finally {
+  compiler.dispose();
+  runner.dispose();
+}
+```
+
+Serve the extracted Cowgol and ACK packages under sibling `cowgol/` and
+`ack/` directories on localhost or HTTPS. Serve `.mjs` as JavaScript and
+`.wasm` as `application/wasm`. The default loaders resolve every compiler
+stage, runtime and interpreter relative to its own package URL.
+
+## Building
+
+```sh
+source emsdk/emsdk_env.sh   # CI pins Emscripten 3.1.64
+python3 scripts/build-em-wasm-tools.py -o dist/em-wasm-tools
+```
+
+The driver builds the host (ncgen) stages with `scripts/build-native.py`,
+compiles each stage's generated C with `emcc`, and wraps each model's
+`cowgol.cos` with the native `cowwrap`. `--build-var NAME=VALUE` passes
+`CC`, `AR` and other variables to the native build. Source metadata needs
+`requirements-build.txt`, as for the other packages.
+
+| File | Contents |
+|---|---|
+| `cowfe-em44`, `cowbe-em44`, `cowlink-em44` (`.mjs`, `.wasm`) | EM44 stages |
+| `cowfe-em22`, `cowbe-em22`, `cowlink-em22` (`.mjs`, `.wasm`) | EM22 stages |
+| `cowgol-em.mjs` | host, from `rt/em-wasm/compiler-host.mjs` |
+| `runtime.json` | `rt/*.coh`, both model runtimes' headers and wrapped `cowgol.coo` objects |
+| `manifest.json` | source commit, compiler version and the size and SHA-256 of every file |
+| `COPYING`, `COPYING.emscripten`, `COPYING.musl`, `COPYING.compiler-rt` | licences |
+
+## Host
+
+`compileCowgolEm(source, options)` returns `{em, model, diagnostics,
+includeOrder}`; `em` is a `Uint8Array`. Options:
+
+* `model`: `em44` (default) or `em22`.
+* `filename`: the source's relative project path (default `program.cow`).
+* `files`: further sources and headers, keyed by relative project path.
+* `includePaths`: relative project directories (`.` is the root).
+* `runtime`: the parsed `runtime.json`; browsers fetch the sibling file.
+* `loadWasm(name)`: optional provider of a stage's bytes.
+
+The include order is the native driver's: the source directory, `rt/`,
+the model runtime, then `includePaths`. Every stage runs in a fresh
+instance. Paths that are absolute or contain `..` are refused, and the
+host checks the supplied runtime directory and header against the selected
+compiler model before starting any stage. It independently verifies that the
+emitted module begins with the model's `mes 2,W,P` header. A stage failure
+raises `CowgolCompileError` with the stage, status and diagnostics.
+
+`cowgolEmModels` lists the ACK destinations of each model: `em44` and
+`linux386` for EM44; `em22`, `cpm`, `pc86` and `msdos86` for EM22.
+
+## Bound the full EM interpreter
+
+Pass `instructionLimit` on an EM22 or EM44 run request. The accepted range
+is 1 through 1,000,000,000,000. Omitting it allows the guest to run until
+completion or another runner limit. Pass the wall-clock deadline in the
+second argument. It also covers worker startup and package loading.
+
+```js
+const runner = createEmRunner();
+try {
+  const result = await runner.run({ artifact, instructionLimit: 10000 }, { timeoutMs: 15000 });
+  console.log(result.exitCode, new TextDecoder().decode(result.stdout));
+} catch (error) {
+  if (error.code !== 'INSTRUCTION_LIMIT') throw error;
+  console.log(new TextDecoder().decode(error.stdout)); // Guest output up to exhaustion.
+  console.error(new TextDecoder().decode(error.stderr));
+} finally {
+  runner.dispose();
+}
+```
+
+At budget exhaustion the run rejects with `code === 'INSTRUCTION_LIMIT'`
+and `exitCode === 152`. A wall-clock deadline rejects with `TIMEOUT`.
+A normal guest exit returns a result. The caller can reuse a live runner
+after exhaustion, and each run starts the supplied image in a fresh worker.
+The budget counts EM instructions across runtime and application code.
+Source-level stepping still requires resumable interpreter hooks and source maps.
+
+## Qualification
+
+The Node corpus and the real-browser fixture use the same public package APIs.
+`tests/em/check_wasm.py` compiles each eligible program for EM44 and EM22,
+requests both ACK optimization levels for every eligible destination, and
+checks the returned program, model, destination, mode and file hashes against
+its plan. With `--native-bindir` it compares readable EM with the native
+compiler byte for byte. The ACK Wasm interpreter runs EM44 and EM22, its
+CP/M runner executes CP/M COM images, and external runners execute pc86 and
+Linux i386 when selected. For MS-DOS the Node chain emits a COM image.
+With `--dosbox`, the Python check executes that same image in DOSBox-X using
+ACK's DOS harness. It compares the guest file's SHA-256 to the Wasm compiler
+output and requires a zero host exit, normal guest termination with exit code
+zero (`00 00`), empty guest stderr, and the expected stdout with only CRLF
+folded to LF. The JSON report records the digest of the original stdout
+bytes, the termination word and the runner inputs. Omitting the DOS options
+keeps MS-DOS as an image-format check. The [MS-DOS execution record](../reports/em-browser-20261204/msdos86/README.md)
+covers all 49 eligible programs at both settings, including the filesystem fixture.
+
+Mixed Cowgol/C fixtures require a separate link path. The pc86 BIOS target
+also omits the filesystem fixture.
+
+```sh
+# DOS_DEPS is the output directory of ACK's scripts/fetch-dos-test-deps.py.
+# ACK_SOURCE and the native ACK staging directory use the workflow's ACK_REVISION.
+source "$DOS_DEPS/env.sh"
+python3 tests/em/check_wasm.py --cowgol-package dist/em-wasm-tools \
+    --ack-package ACK_WASM --native-bindir bin \
+    --pc86-runner ACK/.obj/plat/pc86/emu/+emu/emu --linux386-runner "$(command -v qemu-i386)" \
+    --dosbox "$ACK_DOSBOX" --ack ACK/.obj/staging/bin/ack --ack-source "$ACK_SOURCE" \
+    --dos-dependency-receipt "$DOS_DEPS/provisioning.json"
+node --test tests/em/test_wasm_host.mjs
+```
+
+`tests/em/check_browser.py` serves the two packages from loopback with a
+same-origin fetch policy. In a fresh page context and a fresh module-worker
+context it requests a missing include, checks the frontend diagnostic, then
+compiles the signed-arithmetic fixture and runs it on the full EM interpreter.
+It checks the execution realm, model, both optimization requests, expected
+console bytes and exit status. The page and worker must agree on the readable
+EM and executable-image digests. Each context also executes a Cowgol loop that
+prints once and reaches its instruction limit, then measures the smallest
+passing budget for the signed-arithmetic fixture. It verifies the failure
+one instruction below that boundary and reruns at the boundary on the same
+runner. The [browser receipts](../reports/em-browser-20261204/instruction-limit/README.md)
+give the limits and partial output for the recorded package pair.
+CI runs this check on Chromium, Firefox and
+WebKit using the artifact from the producer job and checks both source revisions.
+
+```sh
+python3 -m pip install playwright==1.62.0
+python3 -m playwright install chromium
+python3 tests/em/check_browser.py --browser chromium --cowgol-package dist/em-wasm-tools \
+    --ack-package ACK_WASM --output em-browser-chromium.json
+```
+
+`ACK_WASM` is the extracted `ack-wasm.zip` from the release selected by
+`ACK_WASM_REVISION` and `ACK_WASM_SHA256` in the ACK EM workflow. The
+[qualification record](../reports/em-browser-20261204/README.md) includes the
+exact Cowgol package, ACK release, three browser receipts and per-model corpus
+results. The versioned product release and downstream Brickwright adoption
+remain open.

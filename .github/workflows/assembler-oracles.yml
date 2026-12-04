@@ -17,13 +17,20 @@ on:
       - 'examples/**'
       - 'tools/cpmemu/biosbdos.z80'
       - 'reports/a03-z80-adoption-20261201/cowgol-cpm-wasm-tools.zip'
+      # EM-only paths are qualified by ack-em.yml.
+      - '!tests/em/**'
+      - 'tests/em/fixtures/**'
+      - '!rt/em-wasm/**'
+      - '!scripts/build-em.py'
+      - '!scripts/build-em-wasm-tools.py'
+      - '!scripts/em_image.py'
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}-${{ (github.event.action == 'labeled' || github.event.action == 'unlabeled') && format('label-{0}', github.event.label.name) || 'code' }}
   cancel-in-progress: true
 
 # Explicit compatibility/reference cohorts retain their established providers.
@@ -37,12 +44,18 @@ env:
 
 jobs:
   sjasmplus:
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'ci:assembler-oracles')
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (contains(github.event.pull_request.labels.*.name, 'ci:assembler-oracles') &&
+       (github.event.action != 'labeled' || github.event.label.name == 'ci:assembler-oracles' ||
+        github.event.label.name == 'ci:cross-host'))
     name: SjASMPlus native Z80 oracle / ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, macos-15-intel]
+        # Pull requests run Ubuntu only; pushes to main, manual runs and PRs
+        # labelled ci:cross-host run every host (free-tier macOS is scarce).
+        os: ${{ fromJSON((github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'ci:cross-host')) && '["ubuntu-24.04","macos-15-intel"]' || '["ubuntu-24.04"]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 12
     steps:
@@ -109,12 +122,18 @@ jobs:
           if-no-files-found: error
 
   uz80as:
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'ci:assembler-oracles')
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (contains(github.event.pull_request.labels.*.name, 'ci:assembler-oracles') &&
+       (github.event.action != 'labeled' || github.event.label.name == 'ci:assembler-oracles' ||
+        github.event.label.name == 'ci:cross-host'))
     name: uz80as native 8080 and Z80 oracle / ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, macos-15-intel]
+        # Pull requests run Ubuntu only; pushes to main, manual runs and PRs
+        # labelled ci:cross-host run every host (free-tier macOS is scarce).
+        os: ${{ fromJSON((github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'ci:cross-host')) && '["ubuntu-24.04","macos-15-intel"]' || '["ubuntu-24.04"]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 12
     steps:

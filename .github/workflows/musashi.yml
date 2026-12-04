@@ -2,7 +2,7 @@ name: Musashi 68000 dependency isolation
 
 on:
   push:
-    branches: [main, master]
+    branches: [master]
     paths:
       - 'third_party/musashi/**'
       - 'tools/amigacpmemu/**'
@@ -22,6 +22,7 @@ on:
       - 'tests/amigacpm_loader_probe.c'
       - '.github/workflows/musashi.yml'
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, labeled]
     paths:
       - 'third_party/musashi/**'
       - 'tools/amigacpmemu/**'
@@ -46,7 +47,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}-${{ (github.event.action == 'labeled' || github.event.action == 'unlabeled') && format('label-{0}', github.event.label.name) || 'code' }}
   cancel-in-progress: true
 
 # Explicit compatibility/reference cohorts retain their established providers.
@@ -60,11 +61,14 @@ env:
 
 jobs:
   native:
+    if: ${{ github.event_name != 'pull_request' || ((contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:m68k')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:m68k' || github.event.label.name == 'ci:cross-host')) }}
     name: 68000 hosts and retained 68040 / ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, macos-15-intel]
+        # Pull requests run Ubuntu only; pushes to main, manual runs and PRs
+        # labelled ci:cross-host run every host (free-tier macOS is scarce).
+        os: ${{ fromJSON((github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'ci:cross-host')) && '["ubuntu-24.04","macos-15-intel"]' || '["ubuntu-24.04"]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     steps:

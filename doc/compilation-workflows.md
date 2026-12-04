@@ -290,6 +290,15 @@ For standalone host or embedded-console C output, use the qualified
 selection does not supply a browser-hosted final C compiler or enable every
 board profile.
 
+### Compile and run EM22 or EM44 in a browser
+
+Use the [Cowgol EM Wasm guide](ack-em-wasm.md) to compile a program to readable
+EM, link it with ACK and run it in the full interpreter. The guide includes
+the package layout and a runnable example. Both models ran in pages and
+module workers in [Chromium, Firefox and WebKit](../reports/em-browser-20261204/README.md).
+The broader [destination matrix](../reports/em-browser-20261204/msdos86/README.md)
+records which images ran in Node and which used an external emulator.
+
 ### Compile native CP/M programs entirely in a browser
 
 The additional `compileCowgolCpm` API produces complete `cpmz80` or `cpm8080`

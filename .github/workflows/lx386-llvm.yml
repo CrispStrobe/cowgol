@@ -2,7 +2,7 @@ name: Linux i386 LLVM provider
 
 on:
   push:
-    branches: [main, master]
+    branches: [master]
     paths:
       - '.github/workflows/lx386-llvm.yml'
       - 'build.py'
@@ -19,7 +19,15 @@ on:
       - 'scripts/**'
       - 'tests/**'
       - 'doc/production-dependencies.json'
+      # EM-only paths are qualified by ack-em.yml.
+      - '!tests/em/**'
+      - 'tests/em/fixtures/**'
+      - '!rt/em-wasm/**'
+      - '!scripts/build-em.py'
+      - '!scripts/build-em-wasm-tools.py'
+      - '!scripts/em_image.py'
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, labeled]
     paths:
       - '.github/workflows/lx386-llvm.yml'
       - 'build.py'
@@ -36,17 +44,25 @@ on:
       - 'scripts/**'
       - 'tests/**'
       - 'doc/production-dependencies.json'
+      # EM-only paths are qualified by ack-em.yml.
+      - '!tests/em/**'
+      - 'tests/em/fixtures/**'
+      - '!rt/em-wasm/**'
+      - '!scripts/build-em.py'
+      - '!scripts/build-em-wasm-tools.py'
+      - '!scripts/em_image.py'
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}-${{ (github.event.action == 'labeled' || github.event.action == 'unlabeled') && format('label-{0}', github.event.label.name) || 'code' }}
   cancel-in-progress: true
 
 jobs:
   linux-i386:
+    if: ${{ github.event_name != 'pull_request' || ((contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:llvm')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:llvm')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:

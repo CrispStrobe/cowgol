@@ -19,7 +19,7 @@ on:
       - 'tests/test_desktop_sdk_release.py'
       - 'tests/desktop-sdk-release/**'
   push:
-    branches: [main, master]
+    branches: [master]
     paths: *assembly-paths
   workflow_dispatch:
 

@@ -195,5 +195,5 @@ both wrap a 2-byte `MIN / -1` without trapping; the two 8086 destinations
 observe them.
 
 Limits: EM22 only (no EM24); the EM interpreter, CP/M, `pc86` and MS-DOS
-are the only qualified destinations; no browser route from Cowgol; no
-64-bit integers; no files on `pc86`.
+are the only qualified destinations; no 64-bit integers; no files on
+`pc86`. The browser route is in [ack-em-wasm.md](ack-em-wasm.md).

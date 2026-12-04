@@ -38,11 +38,10 @@ desktop and browser toolchain. [PLAN](../PLAN.md#next-milestone-integrated-em44-
 records dated branch/PR state and links the current continuation above its
 retained historical snapshots. Publication safety #63, evidence #64/#58 and
 EM44 file-write handling #65 remain part of the integrated baseline.
-ACK already supplies public EM44 Wasm ingress and a runner through
-[#133](https://github.com/CrispStrobe/ack/pull/133) and
-[#135](https://github.com/CrispStrobe/ack/pull/135), with Node execution
-evidence. Cowgol still needs its portable EM producer and complete packaged
-browser execution; supplier API availability alone does not close EM05.
+Cowgol's [portable EM compiler](ack-em-wasm.md) feeds both EM44 and EM22
+into ACK's Wasm linker and full interpreter. The [browser qualification](../reports/em-browser-20261204/README.md)
+records the extracted packages and executions in three browser engines.
+EM05 still requires versioned delivery and downstream consumer integration.
 
 The initial planning observation inspected Cowgol base
 `967d2cd42d8f3afe20ab582e8c6c1451bfbd35e5`, with main/master aligned.
@@ -225,12 +224,13 @@ EM image/profile/runtime contract and a stable session interface.
       SC02 ownership and fresh-state rules; bind source maps and artifacts to
       the active session. Qualify each native host and browser package from
       the actual shipped assets.
-- [ ] Add a deterministic instruction budget and resumable interpreter hooks
-      for yielding, pausing and stepping, with exact budget-exhaustion and
-      fresh-recovery fixtures. Current deadline/cancellation by worker
-      termination is a different control; do not describe it as an
-      instruction counter or resumable execution. Preserve the same guest
-      results with instrumentation enabled and disabled.
+- [x] Qualify ACK's deterministic instruction budget for Cowgol-produced EM22
+      and EM44 images in browser pages and module workers. The [three-browser
+      record](../reports/em-browser-20261204/instruction-limit/README.md)
+      covers partial output, exact stopping boundaries at both optimization
+      levels and fresh execution on the same runner.
+- [ ] Add resumable interpreter hooks for yielding, pausing and stepping.
+      Preserve guest results across instrumented and uninstrumented runs.
 - [ ] Preserve a full-interpreter reference mode with explicit diagnostics,
       trap and instruction coverage. Compare interpreter/native and
       optimized/unoptimized behavior using SC03; benchmark startup, steady
@@ -256,6 +256,10 @@ IDs EM05, SC04/SC05/SC07/SC08.**
       offline bundle in Node and declared browser engines; a hidden native
       compiler/service does not satisfy this route. Keep C02 final application
       Wasm and X02 DOS production as separately tested deliverables.
+      The [4 December EM05 record](../reports/em-browser-20261204/README.md)
+      includes the portable EM44/EM22 package, full-interpreter executions in
+      three real browser engines, and the separate Node corpus. Versioned
+      delivery and downstream integration are tracked below.
 - [ ] Publish immutable versioned compiler/tool SDKs, native/Wasm full-EM
       runner packages and sample application outputs with explicit product
       identities. Include runtime archives/headers, required stage files,
@@ -587,13 +591,12 @@ EM-source facade/encoding/linking/execution stages; Cowgol for portable emitter
 and runtime packages; consumer for application integration.
 Dependencies: EM01/EM02, SC02/SC05/SC07.
 
-Build the real Cowgol EM frontend/backend/linker/runtime stages for portable
-use, pin ACK's implemented public EM44 ingress/runner and its supported
-runtime/profile selector, then run the complete advertised chain in a worker.
-ACK's #133/#135 Node evidence is a supplier starting point; Cowgol browser
-producer, asset closure, actual browser execution and consumer adoption still
-need their own receipts. Additional models or source-language entry points
-must be negotiated explicitly rather than inferred from the EM44 API.
+The [packaged EM44/EM22 route](ack-em-wasm.md) ships a frontend, backend,
+linker and runtime for each model. Page and worker tests run the signed
+arithmetic fixture through the pinned ACK compiler and full interpreter.
+Mixed Cowgol/C browser linking, consumer adoption and the versioned product
+release remain open. Additional models and source-language entry points
+require their own supplier support and qualification.
 Full interpreter and compact EMVM have different instruction/runtime scopes;
 declare which is used. A returned EM file is not an application WASM module.
 

@@ -2,7 +2,7 @@ name: WASM application host
 
 on:
   push:
-    branches: [main, master, 'work/wasm-portable-host-*', 'work/wasm-cpm-replay-*']
+    branches: [master, 'work/wasm-portable-host-*', 'work/wasm-cpm-replay-*']
     paths:
       - '.gitattributes'
       - '.github/workflows/wasm-application-host.yml'
@@ -22,6 +22,7 @@ on:
       - 'scripts/provider_identity.py'
       - 'scripts/compile-wasm.py'
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, labeled]
     paths:
       - '.gitattributes'
       - '.github/workflows/wasm-application-host.yml'
@@ -43,7 +44,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}-${{ (github.event.action == 'labeled' || github.event.action == 'unlabeled') && format('label-{0}', github.event.label.name) || 'code' }}
   cancel-in-progress: true
 
 permissions:
@@ -60,6 +61,7 @@ env:
 
 jobs:
   fresh-applications:
+    if: ${{ github.event_name != 'pull_request' || ((contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:wasm')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:wasm' || github.event.label.name == 'ci:cross-host')) }}
     name: Fresh application bundles with pinned Emscripten
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -99,6 +101,7 @@ jobs:
           if-no-files-found: error
 
   node:
+    if: ${{ github.event_name != 'pull_request' || ((contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:wasm')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:wasm' || github.event.label.name == 'ci:cross-host')) }}
     name: Node 22 on ${{ matrix.os }}
     needs: fresh-applications
     runs-on: ${{ matrix.os }}
@@ -106,7 +109,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, windows-latest, macos-15-intel]
+        # Pull requests run Ubuntu only; pushes to main, manual runs and PRs
+        # labelled ci:cross-host run every host (free-tier macOS is scarce).
+        os: ${{ fromJSON((github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'ci:cross-host')) && '["ubuntu-24.04","windows-latest","macos-15-intel"]' || '["ubuntu-24.04"]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/build-metadata
@@ -125,6 +130,7 @@ jobs:
         run: node --no-warnings tests/brickwright-wasm/test_application_programs.mjs .obj/fresh-applications
 
   browser:
+    if: ${{ github.event_name != 'pull_request' || ((contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:wasm')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:wasm')) }}
     name: Browser and worker on ${{ matrix.browser }}
     needs: fresh-applications
     runs-on: ubuntu-24.04

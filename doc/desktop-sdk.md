@@ -109,7 +109,7 @@ archive.
 Linux x86-64, Linux AArch64, Intel macOS and Apple Silicon cohorts. On a
 pull request that changes SDK inputs, the `ci:cross-host` or `ci:full` label
 selects the four native hosts and the offline release replay for their
-respective paths. Eligible pushes to `master` and `main` run automatically.
+respective paths. Eligible pushes to `master` run automatically.
 Both workflows also support manual dispatch. The Apple
 cohorts first check the actual native host, reject Rosetta execution, rebuild
 all four stages through both compiler generations, inspect native Mach-O

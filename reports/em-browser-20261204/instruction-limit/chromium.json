@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 2,
+  "packages": {
+    "cowgol": {
+      "sourceCommit": "a5d3f6013aa7fe2cfa1761563de622dad2ce7fa1",
+      "sourceDirty": false,
+      "manifestSha256": "bdc1d02cfa69f9901341ae5662cee452e071554d9dc747f689e8bed852aaebcb"
+    },
+    "ack": {
+      "sourceCommit": "5c3397562c445045bc0b906ef22dd87c2696dc59",
+      "sourceDirty": false,
+      "manifestSha256": "00780bc147858c5daba17ef872b72e961c51e6428c612525dc4d69821341ff76"
+    }
+  },
+  "browser": "chromium",
+  "version": "151.0.7922.34",
+  "page": [
+    {
+      "model": "em44",
+      "refusedStage": "cowfe-em44",
+      "emSha256": "bf89ed0b8dc727af7e3fd86ff71ce5001d24c3cb54d1f9c6198506552894d02c",
+      "loopEmSha256": "e0ddc0df168df4cda75b550de341338422c089321fd23735e2d224896d105165",
+      "executions": [
+        {
+          "optimize": 0,
+          "imageSha256": "0baf1645ee737516ac911fae878731068ebbfa9b0458ac9fc96788e982411b5f",
+          "stdoutSha256": "2e173fd709a1c0978d5490db08d089c5b36ba50f51f84f93480a6359aefc5b2e",
+          "exitCode": 0,
+          "loopImageSha256": "48e06aca314f2796a08056483819ed3db43ac2a428ea4e74fa9c4ee92652538a",
+          "loopLimit": {
+            "limit": 10000,
+            "code": "INSTRUCTION_LIMIT",
+            "exitCode": 152,
+            "stdout": "started\n",
+            "stderr": "em_int: instruction limit of 10000 exceeded\n"
+          },
+          "belowMinimum": {
+            "limit": 6668,
+            "code": "INSTRUCTION_LIMIT",
+            "exitCode": 152,
+            "stdout": "i32 min/-1: yes\ni32 min%-1: yes\ni32 -7/2: yes\ni32 -7%2: yes\ni32 7/-2: yes\ni32 7%-2: yes\ni32 -min: yes\ni8 min/-1: yes\ni8 min%-1: yes\ni16 min/-1: yes\ni16 min%-1: yes\n",
+            "stderr": "em_int: instruction limit of 6668 exceeded\n"
+          },
+          "recovery": {
+            "limit": 6669,
+            "exitCode": 0,
+            "stdoutSha256": "2e173fd709a1c0978d5490db08d089c5b36ba50f51f84f93480a6359aefc5b2e"
+          }
+        },
+        {
+          "optimize": 1,
+          "imageSha256": "0baf1645ee737516ac911fae878731068ebbfa9b0458ac9fc96788e982411b5f",
+          "stdoutSha256": "2e173fd709a1c0978d5490db08d089c5b36ba50f51f84f93480a6359aefc5b2e",
+          "exitCode": 0,
+          "loopImageSha256": "48e06aca314f2796a08056483819ed3db43ac2a428ea4e74fa9c4ee92652538a",
+          "loopLimit": {
+            "limit": 10000,
+            "code": "INSTRUCTION_LIMIT",
+            "exitCode": 152,
+            "stdout": "started\n",
+            "stderr": "em_int: instruction limit of 10000 exceeded\n"
+          },
+          "belowMinimum": {
+            "limit": 6668,
+            "code": "INSTRUCTION_LIMIT",
+            "exitCode": 152,
+            "stdout": "i32 min/-1: yes\ni32 min%-1: yes\ni32 -7/2: yes\ni32 -7%2: yes\ni32 7/-2: yes\ni32 7%-2: yes\ni32 -min: yes\ni8 min/-1: yes\ni8 min%-1: yes\ni16 min/-1: yes\ni16 min%-1: yes\n",
+            "stderr": "em_int: instruction limit of 6668 exceeded\n"
+          },
+          "recovery": {
+            "limit": 6669,
+            "exitCode": 0,
+            "stdoutSha256": "2e173fd709a1c0978d5490db08d089c5b36ba50f51f84f93480a6359aefc5b2e"
+          }
+        }
+      ]
+    },
+    {
+      "model": "em22",
+      "refusedStage": "cowfe-em22",
+      "emSha256": "944472b30d44b2971361bb4f14eb046e417676d05837182b97f145e0740c4709",
+      "loopEmSha256": "a8add362b70a7ba507b8e8b7f8c28286847c4a5381b7dc843d3e42dcc1e8a414",
+      "executions": [
+        {
+          "optimize": 0,
+          "imageSha256": "e96814823297bd90575d4c6db54bbde640d82799a3807b40e604f0f5d588d6d2",
+          "stdoutSha256": "2e173fd709a1c0978d5490db08d089c5b36ba50f51f84f93480a6359aefc5b2e",
+          "exitCode": 0,
+          "loopImageSha256": "484c45e2727f1106a5af34d4597f935ebeba0f347961354f9cd638aecc3c88e7",
+          "loopLimit": {
+            "limit": 10000,
+            "code": "INSTRUCTION_LIMIT",
+            "exitCode": 152,
+            "stdout": "started\n",
+            "stderr": "em_int: instruction limit of 10000 exceeded\n"
+          },
+          "belowMinimum": {
+            "limit": 6660,
+            "code": "INSTRUCTION_LIMIT",
+            "exitCode": 152,
+            "stdout": "i32 min/-1: yes\ni32 min%-1: yes\ni32 -7/2: yes\ni32 -7%2: yes\ni32 7/-2: yes\ni32 7%-2: yes\ni32 -min: yes\ni8 min/-1: yes\ni8 min%-1: yes\ni16 min/-1: yes\ni16 min%-1: yes\n",
+            "stderr": "em_int: instruction limit of 6660 exceeded\n"
+          },
+          "recovery": {
+            "limit": 6661,
+            "exitCode": 0,
+            "stdoutSha256": "2e173fd709a1c0978d5490db08d089c5b36ba50f51f84f93480a6359aefc5b2e"
+          }
+        },
+        {
+          "optimize": 1,
+          "imageSha256": "e96814823297bd90575d4c6db54bbde640d82799a3807b40e604f0f5d588d6d2",
+          "stdoutSha256": "2e173fd709a1c0978d5490db08d089c5b36ba50f51f84f93480a6359aefc5b2e",
+          "exitCode": 0,
+          "loopImageSha256": "484c45e2727f1106a5af34d4597f935ebeba0f347961354f9cd638aecc3c88e7",
+          "loopLimit": {
+            "limit": 10000,
+            "code": "INSTRUCTION_LIMIT",
+            "exitCode": 152,
+            "stdout": "started\n",
+            "stderr": "em_int: instruction limit of 10000 exceeded\n"
+          },
+          "belowMinimum": {
+            "limit": 6660,
+            "code": "INSTRUCTION_LIMIT",
+            "exitCode": 152,
+            "stdout": "i32 min/-1: yes\ni32 min%-1: yes\ni32 -7/2: yes\ni32 -7%2: yes\ni32 7/-2: yes\ni32 7%-2: yes\ni32 -min: yes\ni8 min/-1: yes\ni8 min%-1: yes\ni16 min/-1: yes\ni16 min%-1: yes\n",
+            "stderr": "em_int: instruction limit of 6660 exceeded\n"
+          },
+          "recovery": {
+            "limit": 6661,
+            "exitCode": 0,
+            "stdoutSha256": "2e173fd709a1c0978d5490db08d089c5b36ba50f51f84f93480a6359aefc5b2e"
+          }
+        }
+      ]
+    }
+  ],
+  "worker": [
+    {
+      "model": "em44",
+      "refusedStage": "cowfe-em44",
+      "emSha256": "bf89ed0b8dc727af7e3fd86ff71ce5001d24c3cb54d1f9c6198506552894d02c",
+      "loopEmSha256": "e0ddc0df168df4cda75b550de341338422c089321fd23735e2d224896d105165",
+      "executions": [
+        {
+          "optimize": 0,
+          "imageSha256": "0baf1645ee737516ac911fae878731068ebbfa9b0458ac9fc96788e982411b5f",
+          "stdoutSha256": "2e173fd709a1c0978d5490db08d089c5b36ba50f51f84f93480a6359aefc5b2e",
+          "exitCode": 0,
+          "loopImageSha256": "48e06aca314f2796a08056483819ed3db43ac2a428ea4e74fa9c4ee92652538a",
+          "loopLimit": {
+            "limit": 10000,
+            "code": "INSTRUCTION_LIMIT",
+            "exitCode": 152,
+            "stdout": "started\n",
+            "stderr": "em_int: instruction limit of 10000 exceeded\n"
+          },
+          "belowMinimum": {
+            "limit": 6668,
+            "code": "INSTRUCTION_LIMIT",
+            "exitCode": 152,
+            "stdout": "i32 min/-1: yes\ni32 min%-1: yes\ni32 -7/2: yes\ni32 -7%2: yes\ni32 7/-2: yes\ni32 7%-2: yes\ni32 -min: yes\ni8 min/-1: yes\ni8 min%-1: yes\ni16 min/-1: yes\ni16 min%-1: yes\n",
+            "stderr": "em_int: instruction limit of 6668 exceeded\n"
+          },
+          "recovery": {
+            "limit": 6669,
+            "exitCode": 0,
+            "stdoutSha256": "2e173fd709a1c0978d5490db08d089c5b36ba50f51f84f93480a6359aefc5b2e"
+          }
+        },
+        {
+          "optimize": 1,
+          "imageSha256": "0baf1645ee737516ac911fae878731068ebbfa9b0458ac9fc96788e982411b5f",
+          "stdoutSha256": "2e173fd709a1c0978d5490db08d089c5b36ba50f51f84f93480a6359aefc5b2e",
+          "exitCode": 0,
+          "loopImageSha256": "48e06aca314f2796a08056483819ed3db43ac2a428ea4e74fa9c4ee92652538a",
+          "loopLimit": {
+            "limit": 10000,
+            "code": "INSTRUCTION_LIMIT",
+            "exitCode": 152,
+            "stdout": "started\n",
+            "stderr": "em_int: instruction limit of 10000 exceeded\n"
+          },
+          "belowMinimum": {
+            "limit": 6668,
+            "code": "INSTRUCTION_LIMIT",
+            "exitCode": 152,
+            "stdout": "i32 min/-1: yes\ni32 min%-1: yes\ni32 -7/2: yes\ni32 -7%2: yes\ni32 7/-2: yes\ni32 7%-2: yes\ni32 -min: yes\ni8 min/-1: yes\ni8 min%-1: yes\ni16 min/-1: yes\ni16 min%-1: yes\n",
+            "stderr": "em_int: instruction limit of 6668 exceeded\n"
+          },
+          "recovery": {
+            "limit": 6669,
+            "exitCode": 0,
+            "stdoutSha256": "2e173fd709a1c0978d5490db08d089c5b36ba50f51f84f93480a6359aefc5b2e"
+          }
+        }
+      ]
+    },
+    {
+      "model": "em22",
+      "refusedStage": "cowfe-em22",
+      "emSha256": "944472b30d44b2971361bb4f14eb046e417676d05837182b97f145e0740c4709",
+      "loopEmSha256": "a8add362b70a7ba507b8e8b7f8c28286847c4a5381b7dc843d3e42dcc1e8a414",
+      "executions": [
+        {
+          "optimize": 0,
+          "imageSha256": "e96814823297bd90575d4c6db54bbde640d82799a3807b40e604f0f5d588d6d2",
+          "stdoutSha256": "2e173fd709a1c0978d5490db08d089c5b36ba50f51f84f93480a6359aefc5b2e",
+          "exitCode": 0,
+          "loopImageSha256": "484c45e2727f1106a5af34d4597f935ebeba0f347961354f9cd638aecc3c88e7",
+          "loopLimit": {
+            "limit": 10000,
+            "code": "INSTRUCTION_LIMIT",
+            "exitCode": 152,
+            "stdout": "started\n",
+            "stderr": "em_int: instruction limit of 10000 exceeded\n"
+          },
+          "belowMinimum": {
+            "limit": 6660,
+            "code": "INSTRUCTION_LIMIT",
+            "exitCode": 152,
+            "stdout": "i32 min/-1: yes\ni32 min%-1: yes\ni32 -7/2: yes\ni32 -7%2: yes\ni32 7/-2: yes\ni32 7%-2: yes\ni32 -min: yes\ni8 min/-1: yes\ni8 min%-1: yes\ni16 min/-1: yes\ni16 min%-1: yes\n",
+            "stderr": "em_int: instruction limit of 6660 exceeded\n"
+          },
+          "recovery": {
+            "limit": 6661,
+            "exitCode": 0,
+            "stdoutSha256": "2e173fd709a1c0978d5490db08d089c5b36ba50f51f84f93480a6359aefc5b2e"
+          }
+        },
+        {
+          "optimize": 1,
+          "imageSha256": "e96814823297bd90575d4c6db54bbde640d82799a3807b40e604f0f5d588d6d2",
+          "stdoutSha256": "2e173fd709a1c0978d5490db08d089c5b36ba50f51f84f93480a6359aefc5b2e",
+          "exitCode": 0,
+          "loopImageSha256": "484c45e2727f1106a5af34d4597f935ebeba0f347961354f9cd638aecc3c88e7",
+          "loopLimit": {
+            "limit": 10000,
+            "code": "INSTRUCTION_LIMIT",
+            "exitCode": 152,
+            "stdout": "started\n",
+            "stderr": "em_int: instruction limit of 10000 exceeded\n"
+          },
+          "belowMinimum": {
+            "limit": 6660,
+            "code": "INSTRUCTION_LIMIT",
+            "exitCode": 152,
+            "stdout": "i32 min/-1: yes\ni32 min%-1: yes\ni32 -7/2: yes\ni32 -7%2: yes\ni32 7/-2: yes\ni32 7%-2: yes\ni32 -min: yes\ni8 min/-1: yes\ni8 min%-1: yes\ni16 min/-1: yes\ni16 min%-1: yes\n",
+            "stderr": "em_int: instruction limit of 6660 exceeded\n"
+          },
+          "recovery": {
+            "limit": 6661,
+            "exitCode": 0,
+            "stdoutSha256": "2e173fd709a1c0978d5490db08d089c5b36ba50f51f84f93480a6359aefc5b2e"
+          }
+        }
+      ]
+    }
+  ]
+}

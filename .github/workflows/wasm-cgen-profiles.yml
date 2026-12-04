@@ -2,7 +2,7 @@ name: Portable C compiler profiles
 
 on:
   push:
-    branches: [main, master]
+    branches: [master]
     paths:
       - '.github/workflows/wasm-cgen-profiles.yml'
       - '.gitattributes'
@@ -18,6 +18,7 @@ on:
       - 'doc/brickwright-targets.json'
       - 'tests/brickwright-wasm/*compiler*'
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, labeled]
     paths:
       - '.github/workflows/wasm-cgen-profiles.yml'
       - '.gitattributes'
@@ -35,7 +36,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}-${{ (github.event.action == 'labeled' || github.event.action == 'unlabeled') && format('label-{0}', github.event.label.name) || 'code' }}
   cancel-in-progress: true
 
 permissions:
@@ -52,6 +53,7 @@ env:
 
 jobs:
   build:
+    if: ${{ github.event_name != 'pull_request' || ((contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:wasm')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:wasm' || github.event.label.name == 'ci:cross-host')) }}
     name: Fresh C compiler profiles and native parity
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -95,13 +97,16 @@ jobs:
           if-no-files-found: error
 
   node:
+    if: ${{ github.event_name != 'pull_request' || ((contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:wasm')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:wasm' || github.event.label.name == 'ci:cross-host')) }}
     name: C profiles Node 22 / ${{ matrix.os }}
     needs: build
     timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, windows-latest, macos-15-intel]
+        # Pull requests run Ubuntu only; pushes to main, manual runs and PRs
+        # labelled ci:cross-host run every host (free-tier macOS is scarce).
+        os: ${{ fromJSON((github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'ci:cross-host')) && '["ubuntu-24.04","windows-latest","macos-15-intel"]' || '["ubuntu-24.04"]') }}
     runs-on: ${{ matrix.os }}
     steps:
       - run: git config --global core.autocrlf false
@@ -135,6 +140,7 @@ jobs:
           if-no-files-found: error
 
   browser:
+    if: ${{ github.event_name != 'pull_request' || ((contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:wasm')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:wasm')) }}
     name: C profiles page and worker / ${{ matrix.browser }}
     needs: build
     runs-on: ubuntu-24.04
