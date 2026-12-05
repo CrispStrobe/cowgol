@@ -118,3 +118,23 @@ executions and ten failure controls. Both builds produced a 753,488-byte ZIP
 with SHA-256 `acefa11d46d3dccb004595b646148273b64e1d3e3c9dffefb3663dfd35f452e2`.
 The [native Windows workflow for this source](https://github.com/CrispStrobe/cowgol/actions/runs/47535570909)
 qualifies the Microsoft toolchain and the two consumer links separately.
+
+### Runtime inputs and redistribution review
+
+The archived 394,535-byte SDK contains four compiler executables and zero
+standalone LIB or DLL files. All four executables import KERNEL32.dll.
+Microsoft's static runtime can contribute object code inside the PE without
+appearing in its DLL table. Review each observed archive against its installed
+product and path. The two sample applications are consumer outputs and have
+their own link records.
+
+| Origin of a reported archive | Review evidence |
+| --- | --- |
+| Windows Kits, public SDK version, `Lib/<version>/um/x64` or `Lib/<version>/ucrt/x64` | Microsoft's [Windows SDK REDIST list](https://learn.microsoft.com/en-us/legal/windows-sdk/redist#static-lib-files) identifies these directories for unmodified libraries linked into a program under the applicable SDK terms. Record the SDK version and the path and hash observed for that PE. |
+| Visual Studio, `VC/Tools/MSVC/<version>/lib/x64` | Microsoft's [CRT library tables](https://learn.microsoft.com/en-us/cpp/c-runtime-library/crt-library-features?view=msvc-170) identify the roles of the native startup and VCRuntime archives. Record the toolset version and match the actual contribution to the applicable [Visual Studio 2022 terms](https://visualstudio.microsoft.com/license-terms/vs2022-ga-proenterprise/) and [redistribution list](https://learn.microsoft.com/en-us/visualstudio/releases/2022/redistribution#visual-c-runtime-files). The runtime-files section lists the separate `VC/Redist` tree. The installed toolset archive disposition remains open. |
+
+The failed cowfe trace records search paths in both products. A disposition
+for a particular executable requires its successful byte-identical link and
+member evidence. With map-only evidence, members without mapped symbols
+remain unresolved. The archived manifest records `defaultPayloadPolicySatisfied`
+as false.
