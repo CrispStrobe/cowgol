@@ -3,6 +3,9 @@
 [PR #110](https://github.com/CrispStrobe/cowgol/pull/110) continues the
 [relocatable SDK qualification](../windows-sdk-20261205/README.md).
 
+For the inventory carried in an audited SDK ZIP, see the
+[packaging and compatibility results](link-audit/packaged-inventory.md).
+
 ## Comparison with the earlier SDK
 
 The [archived SDK inspection](previous-sdk-imports.json) binds the executable
