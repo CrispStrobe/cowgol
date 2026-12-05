@@ -173,6 +173,8 @@ def qualify(work):
     if b"not-a-real-header" not in failure.stderr or pe_x64(application) != images["application"]:
         raise ValueError("missing-include failure did not preserve output or its diagnostic")
     source.write_bytes(PROGRAM.encode())
+    # Require a fresh image after verifying preservation on the failed build.
+    application.unlink()
     run(driver, producer)
     images["recoveredApplication"] = pe_x64(application)
     if images["recoveredApplication"] != images["application"]:

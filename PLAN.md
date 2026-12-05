@@ -13,9 +13,10 @@ different SHA-256 digests.
 | --- | --- |
 | Repeatable Windows x64 PE output | Build the four stages from separate generations with the same native toolchain. Compare the complete PE bytes for each stage and compare the packaged sample before and after moving the SDK. Execute the resulting programs on the native x64 runner. |
 | Direct runtime imports | Record ordinary and delay-loaded DLL names and the image digest for every packaged stage and the applications exercised by the SDK consumer. Check the inventory reader independently against the retained Windows archive. |
+| Selected runtime archives | Repeat all four final stage links and the two consumer program links with Microsoft LINK library tracing. Require an identical executable, retain the linker and selected archive hashes, and list the member names reported as loaded. |
 
-Attribution of statically linked runtime objects, qualification of a versioned
-Windows download, and Windows ARM64 are separate open tasks.
+Redistribution review for the selected runtime inputs, qualification of a
+versioned Windows download, and Windows ARM64 are separate open tasks.
 
 ## Windows x64 SDK packaging and relocation — 5 December 2026
 

@@ -16,6 +16,7 @@ import tempfile
 from cgen_pe import WINDOWS_PE_FLAGS, pe_x64
 from cgen_source_headers import generate_headers
 from package_windows_sdk import publish_archive, staged_package
+from windows_link_inputs import audit_stage_link
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -155,6 +156,9 @@ def qualify(args, work, receipt):
             if native_windows and current[name].read_bytes() != previous[name].read_bytes():
                 raise ValueError(f"generation {number} {name} PE differs from the preceding build: "
                                  f"{row['executableSha256']} != {digest(previous[name])}")
+            if number == 2 and args.audit_link_inputs:
+                row["linkInputs"] = audit_stage_link(cc, (*C_FLAGS, *WINDOWS_PE_FLAGS, "-I", "rt/cgen"),
+                                                     generated, current[name], ROOT)
         previous = current
     if native_windows:
         receipt["stagePEsIdenticalAcrossGenerations"] = True
@@ -200,7 +204,11 @@ def main(argv=None):
     parser.add_argument("--lua", default="lua", help="Lua executable for source generators")
     parser.add_argument("--rehearse", action="store_true",
                         help="test the same generation pipeline without claiming native Windows x64 qualification")
+    parser.add_argument("--audit-link-inputs", action="store_true",
+                        help="record the MSVC archives and members selected for the four packaged stages")
     args = parser.parse_args(argv)
+    if args.rehearse and args.audit_link_inputs:
+        parser.error("--audit-link-inputs requires native Windows x64 qualification")
     if args.sdk_output is not None:
         if args.rehearse:
             parser.error("--sdk-output requires native Windows x64 qualification")

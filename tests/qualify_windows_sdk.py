@@ -18,6 +18,7 @@ from qualify_windows_cgen import PROGRAM, exercise_application, run
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from cgen_pe import WINDOWS_PE_FLAGS, pe_imports
+from windows_link_inputs import audit_stage_link
 from qualify_cgen_fixed_points import C_FLAGS, STAGES, digest, require_native_win64, require_tool
 
 DRIVER = runpy.run_path(str(ROOT / "scripts/desktop-sdk-driver.py"))
@@ -146,6 +147,10 @@ def qualify(args, work, record):
     if args.require_reproducible and not record["standaloneC"]["matchesPackagedSample"]:
         raise ValueError("standalone C and packaged hello executables differ")
 
+    if args.audit_link_inputs:
+        record["standaloneC"]["linkInputs"] = audit_stage_link(
+            compiler, ("--no-default-config", *C_FLAGS, *flags), cfile, standalone, project)
+
     # Compile a bad input over an existing output, then recover by compiling
     # and running the source gate's binary I/O and Unicode argv program.
     output = project / "hello.exe"
@@ -163,6 +168,11 @@ def qualify(args, work, record):
     record["recovery"] = {"failureExitCode": failure.returncode, "preservedSha256": preserved,
                           "recoveredImageSha256": recovered["sha256"], "image": recovered,
                           "execution": exercise_application(output, project)}
+    if args.audit_link_inputs:
+        recovered_c = project / "recovered.c"
+        run([*driver, probe, "--emit", "c", "-o", recovered_c], project)
+        record["recovery"]["linkInputs"] = audit_stage_link(
+            compiler, ("--no-default-config", *C_FLAGS, *flags), recovered_c, output, project)
     run([*driver, "--verify"], project)
     if digest(archive) != record["archive"]["sha256"]:
         raise ValueError("input archive changed during qualification")
@@ -177,7 +187,11 @@ def main(argv=None):
     parser.add_argument("--fixed-points", type=Path, help="compare every shipped stage with its regeneration receipt")
     parser.add_argument("--require-reproducible", action="store_true",
                         help="require identical native stages and sample executables across independent builds")
+    parser.add_argument("--audit-link-inputs", action="store_true",
+                        help="record the selected Microsoft linker libraries and members for the consumer programs")
     args = parser.parse_args(argv)
+    if args.audit_link_inputs and not args.require_reproducible:
+        parser.error("--audit-link-inputs requires --require-reproducible")
     if args.require_reproducible and not args.fixed_points:
         parser.error("--require-reproducible requires the producer receipt via --fixed-points")
     if os.path.lexists(args.output) or not args.output.parent.is_dir():
