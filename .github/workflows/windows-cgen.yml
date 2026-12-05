@@ -19,6 +19,8 @@ on:
       - 'scripts/desktop-sdk-driver.py'
       - 'scripts/package_windows_sdk.py'
       - 'scripts/cgen_pe.py'
+      - 'scripts/windows_link_inputs.py'
+      - 'scripts/windows_link_map.py'
       - 'scripts/cgen_source_headers.py'
       - 'scripts/qualify_cgen_fixed_points.py'
       - 'scripts/preprocess-newgen.py'
@@ -76,6 +78,7 @@ jobs:
         shell: pwsh
         env:
           PYTHONUTF8: '1'
+          COWGOL_LINK_DIAGNOSTICS: ${{ runner.temp }}/cowgol-link-diagnostics
         run: |
           $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
           $vs = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
@@ -98,11 +101,11 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $sdk = Join-Path $env:RUNNER_TEMP 'cowgol-sdk-windows-x86_64.zip'
           $points = Join-Path $env:RUNNER_TEMP 'windows-fixed-points.json'
-          python scripts/qualify_cgen_fixed_points.py --lua "$lua" --output "$points" --sdk-output "$sdk"
+          python scripts/qualify_cgen_fixed_points.py --audit-link-inputs --lua "$lua" --output "$points" --sdk-output "$sdk"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $source = git rev-parse HEAD
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python tests/qualify_windows_sdk.py --archive "$sdk" --fixed-points "$points" --source-commit "$source" --output "$env:RUNNER_TEMP/windows-sdk-consumer.json"
+          python tests/qualify_windows_sdk.py --audit-link-inputs --require-reproducible --archive "$sdk" --fixed-points "$points" --source-commit "$source" --output "$env:RUNNER_TEMP/windows-sdk-consumer.json"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           'sdk_checked=true' >> $env:GITHUB_OUTPUT
       - uses: actions/upload-artifact@v4
@@ -132,3 +135,9 @@ jobs:
             ${{ runner.temp }}/windows-sdk-consumer.json
             ${{ runner.temp }}/windows-fixed-points.json
           if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: windows-x64-link-diagnostics
+          path: ${{ runner.temp }}/cowgol-link-diagnostics
+          if-no-files-found: ignore

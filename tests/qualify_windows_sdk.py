@@ -3,20 +3,23 @@
 import argparse
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import platform
+import re
 import runpy
 import stat
 import subprocess
 import sys
 import tempfile
+import time
 import zipfile
 
 from qualify_windows_cgen import PROGRAM, exercise_application, run
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from cgen_pe import pe_x64
+from cgen_pe import WINDOWS_PE_FLAGS, pe_imports
+from windows_link_inputs import audit_stage_link
 from qualify_cgen_fixed_points import C_FLAGS, STAGES, digest, require_native_win64, require_tool
 
 DRIVER = runpy.run_path(str(ROOT / "scripts/desktop-sdk-driver.py"))
@@ -42,7 +45,53 @@ def extract_sdk(archive, destination):
             target.write_bytes(stream.read(entry))
 
 
-def compare_fixed_points(path, source, stages, archive):
+def valid_sha256(value):
+    return isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value) is not None
+
+
+def stage_link_evidence(stage, image_hash, inputs):
+    """Bind the producer's observed archive members to this packaged PE."""
+    if not isinstance(inputs, dict) or inputs.get("executableSha256") != image_hash:
+        raise ValueError(f"{stage}: missing link audit or audited PE differs from the packaged stage")
+    linker = inputs.get("linker")
+    if not isinstance(linker, dict):
+        raise ValueError(f"{stage}: missing Microsoft LINK identity")
+    linker_path = PureWindowsPath(linker.get("path") or "")
+    version = linker.get("version")
+    if (not linker_path.is_absolute() or linker_path.name.lower() != "link.exe"
+            or not isinstance(version, str)
+            or not re.fullmatch(r"Microsoft \(R\) Incremental Linker Version \d+(?:\.\d+)+", version, re.I)
+            or not valid_sha256(linker.get("sha256"))):
+        raise ValueError(f"{stage}: invalid Microsoft LINK identity")
+    if not all(valid_sha256(inputs.get(key)) for key in ("traceSha256", "mapSha256")):
+        raise ValueError(f"{stage}: missing link trace or map digest")
+    archives = inputs.get("libraries")
+    if not isinstance(archives, list) or not archives:
+        raise ValueError(f"{stage}: missing audited libraries")
+    observations = set()
+    paths = set()
+    for archive in archives:
+        if not isinstance(archive, dict):
+            raise ValueError(f"{stage}: invalid audited library")
+        path = PureWindowsPath(archive.get("path") or "")
+        keys = archive.keys() & {"loadedMembers", "mappedMembers"}
+        if (not path.is_absolute() or path.suffix.lower() not in (".lib", ".a") or path in paths
+                or not valid_sha256(archive.get("sha256")) or len(keys) != 1):
+            raise ValueError(f"{stage}: invalid audited library identity or observation kind")
+        paths.add(path)
+        kind, = keys
+        members = archive[kind]
+        if not isinstance(members, list) or not members or not all(isinstance(m, str) and m.strip() for m in members):
+            raise ValueError(f"{stage}: empty or invalid {kind} for {path}")
+        observations.add(kind)
+    coverage = inputs.get("coverage")
+    if len(observations) != 1 or not isinstance(coverage, str) or not coverage.strip():
+        raise ValueError(f"{stage}: missing or inconsistent member coverage")
+    kind, = observations
+    return {"linkerSha256": linker["sha256"], "libraryCount": len(paths), "memberEvidence": kind}
+
+
+def compare_fixed_points(path, source, stages, archive, *, require_reproducible=False, audit_link_inputs=False):
     receipt = json.loads(path.read_bytes())
     if (receipt.get("mode") != "windows-x64" or receipt.get("status") != "passed"
             or receipt.get("verifiedImageFormat") != "AMD64 PE32+ executable"
@@ -57,15 +106,24 @@ def compare_fixed_points(path, source, stages, archive):
     observed = {name: row["executableSha256"] for name, row in generations[1]["stages"].items()}
     if observed != stages:
         raise ValueError("packaged executables differ from the qualified second generation")
-    return {"receiptSha256": digest(path), "generation": 2, "stageSha256": observed}
+    if require_reproducible:
+        for label, records in (("seed", receipt["seed"]), ("first generation", generations[0]["stages"])):
+            if {name: row["executableSha256"] for name, row in records.items()} != stages:
+                raise ValueError(f"packaged executables differ from the {label}")
+    result = {"receiptSha256": digest(path), "generation": 2, "stageSha256": observed}
+    if audit_link_inputs:
+        result["stageLinkInputs"] = {
+            name: stage_link_evidence(name, stages[name], row.get("linkInputs"))
+            for name, row in generations[1]["stages"].items()}
+    return result
 
 
 def hello_run(binary, cwd):
-    image = pe_x64(binary)
+    image = pe_imports(binary)
     result = run([binary], cwd)
     if result.stdout != HELLO or result.stderr:
         raise ValueError(f"unexpected sample output: {result.stdout!r}, stderr={result.stderr!r}")
-    return {"sha256": image, "stdout": result.stdout.decode(), "stderr": "", "exitCode": result.returncode}
+    return {**image, "stdout": result.stdout.decode(), "stderr": "", "exitCode": result.returncode}
 
 
 def sample(sdk, project, compiler):
@@ -100,23 +158,32 @@ def qualify(args, work, record):
         raise ValueError("SDK source differs from the requested commit")
     record["source"] = source
     record["payloadFiles"] = len(manifest["files"])
-    stages = {name: pe_x64(sdk / "libexec" / (name + ".exe")) for name in STAGES}
+    record["stageImports"] = {name: pe_imports(sdk / "libexec" / (name + ".exe")) for name in STAGES}
+    stages = {name: image["sha256"] for name, image in record["stageImports"].items()}
     record["stageSha256"] = stages
     if args.fixed_points:
-        record["fixedPoints"] = compare_fixed_points(args.fixed_points, source, stages, record["archive"])
+        record["fixedPoints"] = compare_fixed_points(
+            args.fixed_points, source, stages, record["archive"], require_reproducible=args.require_reproducible,
+            audit_link_inputs=args.audit_link_inputs)
 
     project = work / "programme séparé 東京"
     project.mkdir()
     record["extracted"] = sample(sdk, project, compiler)
     # The second build must publish a new executable, even if a failed driver
     # erroneously reports success and leaves its output untouched.
+    first_image = (project / "hello.exe").read_bytes()
     (project / "hello.exe").unlink()
+    if args.require_reproducible:
+        # A timestamp-based linker can produce equal binaries within one second.
+        time.sleep(1.1)
     moved = work / "移動 SDK"
     sdk.rename(moved)
     if sdk.exists():
         raise ValueError("previous SDK path still exists after relocation")
     record["relocated"] = sample(moved, project, compiler)
-    record["sampleImagesIdentical"] = record["extracted"]["sha256"] == record["relocated"]["sha256"]
+    record["sampleImagesIdentical"] = first_image == (project / "hello.exe").read_bytes()
+    if args.require_reproducible and not record["sampleImagesIdentical"]:
+        raise ValueError("packaged hello executable changed after SDK relocation")
 
     driver = [sys.executable, moved / "bin/cowgol"]
     cfile = project / "standalone.c"
@@ -125,8 +192,17 @@ def qualify(args, work, record):
     if (moved / "COPYING").read_bytes().replace(b"*/", b"* /") not in emitted:
         raise ValueError("standalone C output omitted the Cowgol runtime notice")
     standalone = project / "standalone.exe"
-    run([compiler, *C_FLAGS, cfile, "-o", standalone], project)
+    flags = WINDOWS_PE_FLAGS if args.require_reproducible else ()
+    run([compiler, "--no-default-config", *C_FLAGS, *flags, cfile, "-o", standalone], project)
     record["standaloneC"] = {"sourceSha256": digest(cfile), "execution": hello_run(standalone, project)}
+
+    record["standaloneC"]["matchesPackagedSample"] = standalone.read_bytes() == first_image
+    if args.require_reproducible and not record["standaloneC"]["matchesPackagedSample"]:
+        raise ValueError("standalone C and packaged hello executables differ")
+
+    if args.audit_link_inputs:
+        record["standaloneC"]["linkInputs"] = audit_stage_link(
+            compiler, ("--no-default-config", *C_FLAGS, *flags), cfile, standalone, project)
 
     # Compile a bad input over an existing output, then recover by compiling
     # and running the source gate's binary I/O and Unicode argv program.
@@ -141,8 +217,15 @@ def qualify(args, work, record):
     (project / "local.coh").write_bytes(b'var local_message: [uint8] := "OK ";\n')
     probe.write_bytes(PROGRAM.encode())
     run(command, project)
+    recovered = pe_imports(output)
     record["recovery"] = {"failureExitCode": failure.returncode, "preservedSha256": preserved,
-                          "recoveredImageSha256": pe_x64(output), "execution": exercise_application(output, project)}
+                          "recoveredImageSha256": recovered["sha256"], "image": recovered,
+                          "execution": exercise_application(output, project)}
+    if args.audit_link_inputs:
+        recovered_c = project / "recovered.c"
+        run([*driver, probe, "--emit", "c", "-o", recovered_c], project)
+        record["recovery"]["linkInputs"] = audit_stage_link(
+            compiler, ("--no-default-config", *C_FLAGS, *flags), recovered_c, output, project)
     run([*driver, "--verify"], project)
     if digest(archive) != record["archive"]["sha256"]:
         raise ValueError("input archive changed during qualification")
@@ -155,7 +238,15 @@ def main(argv=None):
     parser.add_argument("--cc", default="clang")
     parser.add_argument("--source-commit", help="require the exact SDK producer commit")
     parser.add_argument("--fixed-points", type=Path, help="compare every shipped stage with its regeneration receipt")
+    parser.add_argument("--require-reproducible", action="store_true",
+                        help="require identical native stages and sample executables across independent builds")
+    parser.add_argument("--audit-link-inputs", action="store_true",
+                        help="require producer link evidence for each packaged stage and audit both consumer programs")
     args = parser.parse_args(argv)
+    if args.audit_link_inputs and not args.require_reproducible:
+        parser.error("--audit-link-inputs requires --require-reproducible")
+    if args.require_reproducible and not args.fixed_points:
+        parser.error("--require-reproducible requires the producer receipt via --fixed-points")
     if os.path.lexists(args.output) or not args.output.parent.is_dir():
         parser.error("--output must be a new file in an existing directory")
     record = {"schemaVersion": 1, "scope": "Windows x64 extracted and relocated Cgen SDK", "status": "failed"}

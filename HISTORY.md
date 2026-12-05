@@ -1,6 +1,20 @@
 # Cowgol development history
 
-Archived record of completed work, dated qualifications and superseded plans. This is the pre-rewrite PLAN.md from 5 December 2026, preserved verbatim below. For current work, see [PLAN.md](PLAN.md).
+Archived record of completed work, dated qualifications and superseded plans. It includes the pre-rewrite PLAN.md from 5 December 2026, preserved verbatim below. For current work, see [PLAN.md](PLAN.md).
+
+---
+
+## Windows x64 PE reproducibility and runtime imports — 5 December 2026
+
+[PR #111](https://github.com/CrispStrobe/cowgol/pull/111) (including folded #110)
+reproduced all four compiler PEs across the seed and both source generations.
+Four independent sample builds and the three downloaded SDK artifacts matched by
+digest; all 22 packaged files matched the SDK manifest. Every inspected stage and
+application imported only KERNEL32.dll with an empty delay-load directory. The
+Linux SDK replay passed 51 executions and ten controls, including relocation, and
+reproduced two identical 753,556-byte archives. The verified
+394,535-byte Windows ZIP is retained with its receipts in
+`reports/windows-pe-20261205/initial-windows/`.
 
 ---
 

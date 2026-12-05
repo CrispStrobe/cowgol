@@ -18,12 +18,13 @@ Latest verified integration: `master` `ae019e89` (PR #109). Read live `main` and
 | --- | --- |
 | Compiler and native targets | Cgen bootstraps reach byte-identical fixed points on Linux, macOS and Windows x64. The normal native aggregate and the portability matrix remain green. |
 | Desktop SDK | 0.1.0 is published for Linux x86-64, Linux AArch64, Intel macOS and Apple Silicon. Fresh public downloads extract, relocate, build and run the sample on all four hosts. |
-| Windows | Windows x64 regenerates the committed compiler C and has a qualified 393,081-byte relocatable SDK ZIP. Versioned public release, runtime inventory and Windows ARM64 remain open. |
+| Windows | Windows x64 reproduces the four compiler PEs across the seed and both source generations. Four sample builds produced identical PEs, and all 22 files in the archived 394,535-byte SDK matched its manifest; stages and applications import only KERNEL32.dll with no delay-load entries. Versioned release, runtime redistribution review and Windows ARM64 remain open. |
 | EM | EM44 and EM22 are integrated, including the full interpreter, native destinations, mixed Cowgol/C calls and destination-specific file/console behaviour. Browser pages/workers, Node and MS-DOS execution are qualified. |
 | Browser and retro | Browser source-to-COM works for CP/M. STC89C52RC has native ACK EM22 and browser compiler routes. The BBC Tube self-host disk executes on the owned hosts. |
 | Dependencies | Normal paths select qualified permissive providers. `defaultPayloadPolicySatisfied` remains **false**; optional GPL references stay explicit. |
 
 Receipts: [Windows SDK](reports/windows-sdk-20261205/README.md) ·
+[Windows PE/runtime](reports/windows-pe-20261205/README.md) ·
 [Windows fixed points](reports/windows-cgen-fixed-points-20261205/README.md) ·
 [desktop SDK 0.1.0](reports/desktop-sdk-20261204/release-0.1.0/README.md) ·
 [EM browser](reports/em-browser-20261204/README.md) ·
@@ -32,15 +33,14 @@ Receipts: [Windows SDK](reports/windows-sdk-20261205/README.md) ·
 
 ## Now (do in this order)
 
-1. **WIN-X64-INV** — inventory the Windows x64 linked runtime and toolchain.
-2. **WIN-X64-REPRO** — prove repeated Windows builds produce comparable PEs.
-3. **WIN-X64-RELEASE** — publish and verify a versioned Windows x64 SDK.
-4. **EM-RUN-1** — ship a versioned full-EM runner with a stable session contract.
-5. **EM-DEBUG** — add source maps, stepping and workspace inspection.
-6. **B05-BROWSER** — finish browser-only STC89 Intel HEX through the ACK external-EM path.
-7. **B05-HW** — qualify the STC89 route on a physical board.
-8. **L01-BROWSER** — package ca65/ld65 for browser BBC final assembly.
-9. **P02** — adopt the shared CP/M package in the real Brickwright consumer.
+1. **WIN-X64-RUNTIME** — qualify the native LINK inventory, establish its coverage and review redistribution for the selected inputs.
+2. **WIN-X64-RELEASE** — publish and verify a versioned Windows x64 SDK.
+3. **EM-RUN-1** — ship a versioned full-EM runner with a stable session contract.
+4. **EM-DEBUG** — add source maps, stepping and workspace inspection.
+5. **B05-BROWSER** — finish browser-only STC89 Intel HEX through the ACK external-EM path.
+6. **B05-HW** — qualify the STC89 route on a physical board.
+7. **L01-BROWSER** — package ca65/ld65 for browser BBC final assembly.
+8. **P02** — adopt the shared CP/M package in the real Brickwright consumer.
 
 ## Rules
 
@@ -62,8 +62,7 @@ Receipts: [Windows SDK](reports/windows-sdk-20261205/README.md) ·
 
 | ID | Scope | Done when |
 | --- | --- | --- |
-| **WIN-X64-INV** | Inventory the Windows x64 SDK's linked runtime, C toolchain and installed-tool dependencies; map each payload to a licence/source disposition. | D03/SC05 manifest is committed; every default payload and transitive runtime has a disposition; optional/reference tools are explicit. |
-| **WIN-X64-REPRO** | Rebuild the four Windows x64 stages from clean checkouts and compare repeated PEs and emitted C. | PEs and compiler C compare byte-for-byte, or every difference is explained and bounded; comparison receipt is committed. |
+| **WIN-X64-RUNTIME** | Review redistribution of the selected Microsoft runtime/archive inputs and finalize the Windows x64 dependency manifest. | Linker-selected archives and members are listed with hashes; each has an accepted redistribution/source disposition or a documented replacement/exclusion; notices are updated. |
 | **WIN-X64-RELEASE** | Publish the qualified Windows x64 ZIP as an immutable versioned SDK. | Tagged assets and hashes exist; a fresh download extracts, relocates and builds/runs the sample with the packaged tools; cross-host C equality and failure controls pass. |
 | **WIN-ARM64** | Add a native Windows ARM64 compiler/package/execution route. | All four stages build on ARM64; sample, relocation, Unicode arguments and binary I/O pass on native hardware; receipt records the toolchain and PE ABI. |
 | **DSK-CLOSURE** | Close the installed host-tool/SDK transitive runtime and notice inventory for all desktop hosts. | Package contents, linked libraries and notices match the reviewed inventory; default-policy status is recorded without asserting blanket clearance. |
