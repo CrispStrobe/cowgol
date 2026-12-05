@@ -59,3 +59,9 @@ The [first library-audit run](https://github.com/CrispStrobe/cowgol/actions/runs
 stopped before compiler regeneration. The linker fixture compared Windows'
 short temporary path with its long spelling. [The test correction](https://github.com/CrispStrobe/cowgol/commit/de7842426fdf5d64cf7da664509bbedc1a581eac)
 compares the two paths by file identity.
+
+A fresh [source regeneration](linux-fixed-points-de784242.json) and
+[Linux SDK run](linux-sdk-de784242.json) both passed at the corrected
+`de784242` checkout, tree `eb92485e`. The 51 executions and ten controls
+passed, and two independent SDK builds produced identical 753,556-byte ZIPs,
+SHA-256 `4336ea28d4b20524db0854a4d3e14386f99dbbf23f416b28b0136d490264d8ee`.
