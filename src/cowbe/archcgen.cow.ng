@@ -107,6 +107,8 @@ regdata param;
 // --- Core things ----------------------------------------------------------
 
 gen STARTFILE();
+gen LINE();
+
 gen ENDFILE();
 
 gen LABEL():b

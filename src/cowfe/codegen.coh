@@ -47,6 +47,31 @@ sub ReallyGenerate(rootnode: [Node]) is
 end sub;
 
 var old_op: uint8 := 0;
+# Code midcodes, as opposed to labels, line markers, subroutine and file
+# boundaries and data initialisers: a pending line is emitted before one.
+sub StartsLineCode(op: uint8): (result: uint8) is
+	result := 1;
+	case op is
+		when MIDCODE_LABEL: result := 0;
+		when MIDCODE_LINE: result := 0;
+		when MIDCODE_STARTSUB: result := 0;
+		when MIDCODE_ENDSUB: result := 0;
+		when MIDCODE_STARTFILE: result := 0;
+		when MIDCODE_ENDFILE: result := 0;
+		when MIDCODE_STARTINIT: result := 0;
+		when MIDCODE_INIT0: result := 0;
+		when MIDCODE_INIT1: result := 0;
+		when MIDCODE_INIT2: result := 0;
+		when MIDCODE_INIT4: result := 0;
+		when MIDCODE_INIT8: result := 0;
+		when MIDCODE_INITSTRING: result := 0;
+		when MIDCODE_INITADDRESS: result := 0;
+		when MIDCODE_INITSUBREF: result := 0;
+		when MIDCODE_ENDINIT: result := 0;
+		when MIDCODE_END: result := 0;
+	end case;
+end sub;
+
 sub Generate(statement: [Node]) is
 	var op := statement.op;
 	if (old_op == MIDCODE_JUMP) or (old_op == MIDCODE_RETURN) then
@@ -54,6 +79,19 @@ sub Generate(statement: [Node]) is
 			Discard(statement);
 			return;
 		end if;
+	end if;
+
+	# A statement's line (cowfe -g) goes before its first code, after any
+	# labels, so a loop that jumps back to its head runs the line again.
+	if op == MIDCODE_STARTSUB then
+		last_line := 0;
+	end if;
+	if (pending_line != 0) and (StartsLineCode(op) != 0) then
+		if pending_line != last_line then
+			last_line := pending_line;
+			ReallyGenerate(MidLine(pending_line));
+		end if;
+		pending_line := 0;
 	end if;
 
 	if (op == MIDCODE_ASMSTART) and (old_op != MIDCODE_ASMEND) then

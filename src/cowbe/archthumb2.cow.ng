@@ -212,6 +212,8 @@ regdata r6 compatible r32;
 // --- Core things ----------------------------------------------------------
 
 gen STARTFILE();
+gen LINE();
+
 gen ENDFILE();
 
 gen LABEL():b uses all

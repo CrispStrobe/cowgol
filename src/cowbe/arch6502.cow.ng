@@ -599,6 +599,8 @@ $endif
 
 gen STARTFILE();
 
+gen LINE();
+
 gen ENDFILE();
 
 gen LABEL():b uses all
