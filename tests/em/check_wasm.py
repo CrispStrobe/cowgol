@@ -144,10 +144,10 @@ def verify_matrix(model, plan, results, work, runner_manifest=None):
             elif (cell.get("executed") is not True or
                   cell.get("stdoutSha256") != hashlib.sha256(stdout.encode("latin1")).hexdigest()):
                 raise ValueError(f"{name}:{key}: missing execution or incorrect stdout digest")
-            elif key.removesuffix("-O") == model:
+            elif runner_manifest is not None and key.removesuffix("-O") == model:
                 if cell.get("runnerModel") != model:
                     raise ValueError(f"{name}:{key}: full EM runner reported a different model")
-                if runner_manifest is not None and cell.get("runnerManifestSha256") != runner_manifest:
+                if cell.get("runnerManifestSha256") != runner_manifest:
                     raise ValueError(f"{name}:{key}: full EM runner manifest differs from the selected package")
     if pending:
         raise ValueError(f"missing programs: {sorted(pending)}")
@@ -242,13 +242,17 @@ def main():
         if args.model == "em44" or not all((args.dosbox, args.ack, args.ack_source)):
             parser.error("DOS execution requires EM22 and --dosbox, --ack and --ack-source together")
     report = {"live": [], "skipped": []}
-    from check_browser import verified_runner
+    from wasm_packages import package_identity, verified_runner
     try:
         runner = verified_runner(args.runner_package, args.runner_revision)
+        if runner is not None:
+            report["packages"] = {
+                "cowgol": package_identity(args.cowgol_package, "cowgol"),
+                "ack": package_identity(args.ack_package, "ack"),
+                "runner": runner,
+            }
     except (OSError, ValueError, TypeError, KeyError) as error:
         parser.error(str(error))
-    if runner is not None:
-        report["packages"] = {"runner": runner}
     failures = []
     with tempfile.TemporaryDirectory(prefix="cowgol-em-wasm-check-") as temporary:
         models = sorted(TARGETS) if args.model == "all" else [args.model]

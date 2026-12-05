@@ -93,9 +93,9 @@ for (const program of plan.programs) {
       const run = await (target === 'cpm' ? cpmRunner : emRunner).run({ artifact });
       if (target !== 'cpm') {
         if (run.model !== program.model) throw new Error(`expected ${program.model} from full EM runner, got ${run.model}`);
-        detail.runnerModel = run.model;
         if (plan.runnerPackage) {
           checkRunnerResult(run, program.model, plan.runnerIdentity);
+          detail.runnerModel = run.model;
           detail.runnerManifestSha256 = run.manifestSha256;
         }
       }

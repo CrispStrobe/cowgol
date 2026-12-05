@@ -44,8 +44,7 @@ class WasmMatrix(unittest.TestCase):
             if target["expected"] is None:
                 cell["built"] = True
             else:
-                cell.update(executed=True, runnerModel="em44",
-                            stdoutSha256=hashlib.sha256(target["expected"].encode("latin1")).hexdigest())
+                cell.update(executed=True, stdoutSha256=hashlib.sha256(target["expected"].encode("latin1")).hexdigest())
             row["results"][key] = cell
         return row
 
@@ -92,7 +91,7 @@ class WasmMatrix(unittest.TestCase):
         row = self.receipt()
         digest = "a" * 64
         for key in ("em44", "em44-O"):
-            row["results"][key]["runnerManifestSha256"] = digest
+            row["results"][key].update(runnerModel="em44", runnerManifestSha256=digest)
         CHECK.verify_matrix("em44", self.plan, [row], self.work, digest)
         for key in ("em44", "em44-O"):
             for field, value in (("runnerManifestSha256", None), ("runnerManifestSha256", "f" * 64),
@@ -109,8 +108,9 @@ class WasmMatrix(unittest.TestCase):
             with self.subTest(option=option):
                 run = subprocess.run(command + option, capture_output=True, text=True)
                 self.assertEqual(run.returncode, 2)
-                self.assertIn("--runner-package", run.stderr)
-                self.assertIn("--runner-revision", run.stderr)
+                error = run.stderr.split("error:")[-1]
+                self.assertIn("--runner-package", error)
+                self.assertIn("--runner-revision", error)
 
     def test_compile_and_target_failures_stay_failed(self):
         row = {"name": "edges", "model": "em44", "results": {"compile": {"pass": False, "detail": "frontend"}}}
