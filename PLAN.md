@@ -5,18 +5,20 @@
 Intake found 214 remote branches, with `main` and `master` at
 `b84c89c2` and no open pull requests. [#106](https://github.com/CrispStrobe/cowgol/pull/106)
 merged regeneration from the Cowgol sources and [#107](https://github.com/CrispStrobe/cowgol/pull/107)
-preserved the native Windows results. Build the SDK from that second compiler
-generation in the same invocation so each shipped executable can be traced
-to the stage that passed the fixed-point checks.
+preserved the native Windows results. [#108](https://github.com/CrispStrobe/cowgol/pull/108)
+implemented the package and [#109](https://github.com/CrispStrobe/cowgol/pull/109)
+records the native Windows execution and the Linux comparison.
 
-Acceptance requires a clean native AMD64 Windows build, an archive containing
-the four rebuilt PE executables, runtime, driver and licence, and a manifest
-that binds them to the producer checkout. After extraction, use the packaged
-driver to compile and execute a sample. Move the SDK to a different Unicode
-path, repeat compilation, emit C without a final compiler, and check recovery
-after a failed build. Retain the archive and consumer receipt together.
-Versioned Windows publication, repeatable PE bytes and ARM64 each have
-separate acceptance work.
+The [qualified 393,081-byte Windows x64 ZIP](reports/windows-sdk-20261205/cowgol-sdk-windows-x86_64.zip)
+ships the four executables from the second compiler generation. The
+packaged driver built and ran hello after extraction and again after moving
+the directory. Emitted C, failed-build recovery, Unicode arguments and binary
+file I/O also passed. Both generations produced the same compiler C on Windows
+and Linux. See the [receipts and download hashes](reports/windows-sdk-20261205/README.md).
+
+The next Windows delivery tasks are to inventory the linked runtime, compare
+PEs from repeated builds, and qualify a versioned public download. Windows
+ARM64 needs its own compiler, package and execution on native hardware.
 
 ## Windows x64 original-source compiler regeneration — 5 December 2026
 
@@ -33,10 +35,8 @@ for `cowfe`, `cowbe`, `cowlink` and `cowwrap`. The final stages built and
 ran the hello sample. The [receipts and cross-host comparison](reports/windows-cgen-fixed-points-20261205/README.md)
 identify the clean checkout, toolchain and source hashes.
 
-The next Windows SDK task is to package the rebuilt stages and runtime,
-extract and relocate the archive, and use the packaged driver to compile
-and run a sample. Windows PE reproducibility and native ARM64 qualification
-also remain open.
+The [subsequent Windows SDK qualification](reports/windows-sdk-20261205/README.md)
+packaged the rebuilt stages and runtime and ran the sample after relocation.
 
 ## Windows x64 Cgen compiler stages
 

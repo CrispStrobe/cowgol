@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "scope": "Windows x64 extracted and relocated Cgen SDK",
+  "status": "passed",
+  "host": {
+    "system": "Windows",
+    "machine": "AMD64",
+    "version": "10.0.20348"
+  },
+  "compiler": {
+    "path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\Llvm\\x64\\bin\\clang.exe",
+    "sha256": "c5d3d309c036d1666d50500e87be514dc9916adc427e7aec267c95178bec14ff",
+    "version": "clang version 19.1.5",
+    "target": "x86_64-pc-windows-msvc"
+  },
+  "archive": {
+    "sha256": "2f6c8635e7663ba158e2498057bec612cf13703d99b44b4e706c52b4ec271f6d",
+    "bytes": 393081
+  },
+  "source": {
+    "commit": "230a2e4219dca28bc03c73fd63a5f15948d99baf",
+    "dirty": false,
+    "tree": "6ef79939238850a421b7d4ee938242da547602d8"
+  },
+  "payloadFiles": 22,
+  "stageSha256": {
+    "cowfe": "58ae40786e7cd1dba840c6410be5361a171ccdd8d35671d60fcfd8c1578d2311",
+    "cowbe": "6fccd597cfee55b688e8cacf30d8cf6ba8d2f2a3f2be4ae4b8b2a1f22cd8c6bb",
+    "cowlink": "76c68e8c9a758aa2cf935e91e8d44c681efbfeb9de5ae9f762ba0e849dc61ecf",
+    "cowwrap": "3bcff7f97ec01e828b6bda81d63d5ac78b7a485dc5b91f00c6bf8751744e09a9"
+  },
+  "fixedPoints": {
+    "receiptSha256": "de3c9de0f2ddef4cd3c97f3dbdd4a580f85123936604ce77a8c5057db5c6d5d2",
+    "generation": 2,
+    "stageSha256": {
+      "cowfe": "58ae40786e7cd1dba840c6410be5361a171ccdd8d35671d60fcfd8c1578d2311",
+      "cowbe": "6fccd597cfee55b688e8cacf30d8cf6ba8d2f2a3f2be4ae4b8b2a1f22cd8c6bb",
+      "cowlink": "76c68e8c9a758aa2cf935e91e8d44c681efbfeb9de5ae9f762ba0e849dc61ecf",
+      "cowwrap": "3bcff7f97ec01e828b6bda81d63d5ac78b7a485dc5b91f00c6bf8751744e09a9"
+    }
+  },
+  "extracted": {
+    "sha256": "ea392f8f438a10e351ccf8849f171c9d9924e8ba137408248e7201f88b8c17d2",
+    "stdout": "Hello, world!\n",
+    "stderr": "",
+    "exitCode": 0
+  },
+  "relocated": {
+    "sha256": "3177b3b8646d04cd11aadc08aefe4bc92a8c6bab2af50137720684be0746ddb1",
+    "stdout": "Hello, world!\n",
+    "stderr": "",
+    "exitCode": 0
+  },
+  "sampleImagesIdentical": false,
+  "standaloneC": {
+    "sourceSha256": "986c7d043849d3c977cc7f18f42baf737f513582ef9dda70b8fac90cafbf3489",
+    "execution": {
+      "sha256": "3177b3b8646d04cd11aadc08aefe4bc92a8c6bab2af50137720684be0746ddb1",
+      "stdout": "Hello, world!\n",
+      "stderr": "",
+      "exitCode": 0
+    }
+  },
+  "recovery": {
+    "failureExitCode": 1,
+    "preservedSha256": "3177b3b8646d04cd11aadc08aefe4bc92a8c6bab2af50137720684be0746ddb1",
+    "recoveredImageSha256": "d0f8ecc76b4d16bf21d0261f871d21fa33236075116d488a4c0caeb4a0a8d0db",
+    "execution": {
+      "runs": 2,
+      "stdoutSha256": "7e3dfe775553bcfdcbfbf053982680eb7562702f1a9cc7c69bcd8657a6ba3682",
+      "fileSha256": "db9d748ee30704c4af16e1cf5e275b86a729cb29e9f38458a8803bfa7dbff4ed"
+    }
+  }
+}
