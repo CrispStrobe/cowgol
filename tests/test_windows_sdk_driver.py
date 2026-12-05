@@ -1,6 +1,7 @@
 """Controls for Windows compiler selection, packaged stages and subprocess cleanup."""
 import importlib.util
 import os
+import runpy
 from pathlib import Path
 import struct
 import subprocess
@@ -91,6 +92,10 @@ class WindowsDriverTests(unittest.TestCase):
             if name == "cowlink.exe":
                 Path(words[2]).write_bytes(b'#include "cowgol.h"\n/*end*/\n')
             if name == Path(sys.executable).name:
+                flags = runpy.run_path(str(ROOT / "scripts/cgen_pe.py"))["WINDOWS_PE_FLAGS"]
+                self.assertEqual(SDK.WINDOWS_PE_FLAGS, flags)
+                for flag in flags:
+                    self.assertIn(flag, words)
                 self.assertEqual(Path(words[-1]).name, "program.exe")
                 Path(words[-1]).write_bytes(b"not an executable")
             return b""

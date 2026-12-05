@@ -38,10 +38,15 @@ class FixedPointTests(unittest.TestCase):
                 struct.pack_into("<H", header, 0x84, machine)
                 struct.pack_into("<HHH", header, 0x94, 0xf0, characteristics, magic)
                 image.write_bytes(header)
-                with mock.patch.object(driver, "run"):
+                with mock.patch.object(driver, "run") as run:
                     if accepted:
                         self.assertEqual(driver.compile_c("clang", "stage.c", image, native_windows=True),
                                          hashlib.sha256(header).hexdigest())
+                        for flag in driver.WINDOWS_PE_FLAGS:
+                            self.assertIn(flag, run.call_args.args[0])
+                        driver.compile_c("clang", "stage.c", image, native_windows=False)
+                        for flag in driver.WINDOWS_PE_FLAGS:
+                            self.assertNotIn(flag, run.call_args.args[0])
                     else:
                         with self.assertRaisesRegex(ValueError, "AMD64 PE32"):
                             driver.compile_c("clang", "stage.c", image, native_windows=True)
