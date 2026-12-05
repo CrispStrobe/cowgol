@@ -1173,6 +1173,8 @@ regdata param stacked;
 // --- Core things ----------------------------------------------------------
 
 gen STARTFILE();
+gen LINE();
+
 gen ENDFILE();
 
 gen LABEL():b uses all

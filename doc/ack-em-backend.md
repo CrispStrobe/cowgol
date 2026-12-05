@@ -91,6 +91,28 @@ error is sticky: another flush does not erase it. A new open operation
 initializes a fresh FCB state. The existing read-only error/close behavior
 is unchanged; this contract concerns pending buffered writes.
 
+## Source line information
+
+`build-em.py -g` (cowfe `-g`) puts an EM `lin` before the first code of each
+statement line of the main source file, for EM44 and EM22 alike. Included
+files, the runtime among them, get none, because Cowgol emits no file
+marker. A line without code, such as a `sub` header or `end loop`, has no
+`lin`. A loop's `lin` follows its head label, so every iteration runs the
+line again. ACK's full EM interpreter stops on these lines with `em_int
+-B<line>` breakpoints and `-Si`/`-So`/`-Su` steps (CrispStrobe/ack
+`doc/EXTERNAL-EM.md`, "Source line stops"). The stop reports no file name
+(`<unknown>`), so a debugger maps every stop to the main file.
+
+```sh
+python3 scripts/build-em.py --model em22 -g --ack ACK/bin/ack -o prog.em prog.cow
+ACK/lib/ack/em_int -B10 prog.em    # stops when line 10 first runs
+```
+
+Without `-g` the emitted EM is unchanged. Other backends ignore the `LINE`
+midcode. `tests/em/check.py` checks the emitted lines for each model. With
+`--ack`, it also steps a program through `em_int`, and records the check
+as skipped when that interpreter has no line stops.
+
 ## Calling C and being called from C
 
 Cowgol's own `@extern` links Cowgol modules to each other; foreign code uses
