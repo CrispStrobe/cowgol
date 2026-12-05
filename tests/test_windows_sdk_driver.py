@@ -60,7 +60,7 @@ class WindowsDriverTests(unittest.TestCase):
         with mock.patch.object(SDK, "run", side_effect=execute), mock.patch.object(SDK, "verify_package"):
             SDK.compile_source(self.package, self.manifest, self.source, self.output, emit="c")
         self.assertEqual([Path(cmd[0]).name for cmd in calls], ["cowfe.exe", "cowbe.exe", "cowlink.exe"])
-        self.assertEqual(calls[0][-3], "-I" + self.source.parent.as_posix() + "/")
+        self.assertEqual(calls[0][-3], "-I" + self.source.parent.resolve().as_posix() + "/")
         self.assertTrue(self.output.read_bytes().endswith(b"fixture\n/*end*/\n"))
 
     def test_pe_format_inspection_rejects_invalid_images_even_with_exe_suffix(self):
