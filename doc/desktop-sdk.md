@@ -41,6 +41,41 @@ The output is staged and replaced only after the complete package verifies.
 Dirty sources, changed providers, failed fixed points and destination aliases
 are errors; an existing package remains intact.
 
+## Windows x64 SDK
+
+The Windows build uses native x64 Python 3.10 or later, MSVC-targeting LLVM
+Clang, the x64 Visual C++ build tools and the Windows SDK. Building the
+compiler itself also requires Git, Lua 5.4 and a clean checkout with LF line
+endings. Start an x64 Visual Studio developer shell and run from the checkout
+using fresh output paths outside it.
+
+```powershell
+$zip = Join-Path $env:TEMP 'cowgol-sdk-windows-x86_64.zip'
+$points = Join-Path $env:TEMP 'windows-fixed-points.json'
+python scripts/qualify_cgen_fixed_points.py --cc clang --lua lua --output $points --sdk-output $zip
+python tests/qualify_windows_sdk.py --archive $zip --fixed-points $points --source-commit (git rev-parse HEAD) --output "$env:TEMP/windows-sdk-consumer.json"
+```
+
+The producer packages the final four AMD64 executables from a two-generation
+source rebuild. The consumer checks the ZIP and each stage against the
+producer receipt, then compiles and executes the sample before and
+after moving the extracted directory. It also rebuilds emitted C with Clang and exercises failure recovery,
+Unicode arguments and binary file I/O. The [Windows workflow](../.github/workflows/windows-cgen.yml)
+uploads the ZIP and both receipts as `windows-x64-cgen-sdk` after these
+checks pass. This CI artifact has a separate lifecycle from SDK release 0.1.0.
+
+To use the ZIP, extract it to a directory of your choice. From the extracted
+root, run the following in the developer shell. Compilation needs only the
+archive and the consumer prerequisites. The Python driver can emit C without
+the native C toolchain.
+
+```powershell
+python bin/cowgol --verify
+python bin/cowgol examples/helloworld.cow --cc clang -o ../hello.exe
+& ../hello.exe
+python bin/cowgol examples/helloworld.cow --emit c -o ../hello.c
+```
+
 ## Use the extracted SDK
 
 The package can be moved to another directory. It does not need the Cowgol
@@ -104,7 +139,7 @@ not every SDK byte. Installed tool transitive dependencies and broader SDK
 attribution remain open, and `defaultPayloadPolicySatisfied` remains false.
 
 The package implements the host Cgen profile. Firmware/retro cross compilers,
-Wasm compiler packages, full-EM runners, Windows native executables and
+Wasm compiler packages, full-EM runners and
 physical-device support have their own contracts and are not added by this
 archive.
 

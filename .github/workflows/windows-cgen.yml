@@ -118,6 +118,12 @@ jobs:
           path: ${{ runner.temp }}/windows-fixed-points.json
           if-no-files-found: warn
       - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: windows-x64-sdk-consumer-diagnostic
+          path: ${{ runner.temp }}/windows-sdk-consumer.json
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() && steps.rebuild.outputs.sdk_checked == 'true' }}
         with:
           name: windows-x64-cgen-sdk
