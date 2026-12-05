@@ -1,5 +1,23 @@
 # Cowgol development plan
 
+## Windows x64 SDK packaging and relocation — 5 December 2026
+
+Intake found 214 remote branches, with `main` and `master` at
+`b84c89c2` and no open pull requests. [#106](https://github.com/CrispStrobe/cowgol/pull/106)
+merged regeneration from the Cowgol sources and [#107](https://github.com/CrispStrobe/cowgol/pull/107)
+preserved the native Windows results. Build the SDK from that second compiler
+generation in the same invocation so each shipped executable can be traced
+to the stage that passed the fixed-point checks.
+
+Acceptance requires a clean native AMD64 Windows build, an archive containing
+the four rebuilt PE executables, runtime, driver and licence, and a manifest
+that binds them to the producer checkout. After extraction, use the packaged
+driver to compile and execute a sample. Move the SDK to a different Unicode
+path, repeat compilation, emit C without a final compiler, and check recovery
+after a failed build. Retain the archive and consumer receipt together.
+Versioned Windows publication, repeatable PE bytes and ARM64 each have
+separate acceptance work.
+
 ## Windows x64 original-source compiler regeneration — 5 December 2026
 
 Intake started at `186bede3` with identical `main` and `master`, 212
