@@ -160,3 +160,27 @@ On the same merge, the rebuilt EM stages passed [11 EM22](link-audit/em22-static
 and [nine EM44](link-audit/em44-static-eee7773d.json) static checks. Both models
 emitted source-line instructions with `-g` and omitted them with debugging
 disabled. These two receipts measure emitted code.
+
+### Native EM source stepping
+
+The combined Cowgol tree also ran through both native EM models in the
+normal `tests/em/check.py` entry point. The compiler, target libraries and
+startup came from ACK SDK `734ac299`. The interpreter was built separately
+with GCC 14.2.0 from [ACK #174 at 3f39c8cc](https://github.com/CrispStrobe/ack/commit/3f39c8cc430ca724e8e3009706353f727b6a9077)
+using the `+em-interpreter` target. An isolated SDK copy selected the new
+512,272-byte `em_int`, SHA-256
+`128d23529bca65c25330a8c174c4645a5db6086f77eb7297e1cde514fc2369b1`.
+The original SDK interpreter ran the fixtures and skipped source stepping.
+
+| Model | Static checks | Executable checks and scope | Trace |
+| --- | ---: | --- | --- |
+| EM22 | 11 | [50 programs, step-into and callee-frame assertions](combined-em/em22-report.json) | [17 stops and control events](combined-em/em22-trace.json) |
+| EM44 | 9 | [50 programs, step-into and callee-frame assertions](combined-em/em44-report.json) | [17 stops and control events](combined-em/em44-trace.json) |
+
+Both traces reached lines 7, 8, 9, then repeated 10, 4, 11, 9 three times,
+and reached 13 and 14. The line-4 breakpoint fired at events 5 and 9.
+Stepping over the call on line 10 and stepping out of line 4 both reached
+line 11 in the caller. Continuing to completion printed `14` and exited
+zero. The report for each model skips the interop fixture for the other
+ABI. These are native interpreter results with a separately pinned
+interpreter.

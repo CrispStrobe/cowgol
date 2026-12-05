@@ -1,0 +1,582 @@
+{
+ "model": "em22",
+ "static": [
+  {
+   "name": "byte-add-wraps-in-a-word",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "int32-is-a-two-word-value",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "pointers-are-one-word",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "signed-division-uses-wrapping-helpers",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "negation-avoids-trapping-ngi",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "signed-byte-compare-sign-extends",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "int32-compare-uses-cmi",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "narrowing-cannot-overflow",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "frames-hold-only-used-case-slots",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "lines-emitted",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "no-lines-without-g",
+   "pass": true,
+   "detail": ""
+  }
+ ],
+ "live": [
+  {
+   "name": "addsub-16bit",
+   "results": {
+    "em22": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "2deed3bc45b00f5466c56945de76fb2f86e88bad9871e2649b095f82bdf5de3b"
+  },
+  {
+   "name": "addsub-32bit",
+   "results": {
+    "em22": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "c8e0621d2d9090f31dd32e7b8d73d400f651bd2d0318eab978cd4419dec0bc08"
+  },
+  {
+   "name": "addsub-8bit",
+   "results": {
+    "em22": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "e692a141d7186ff92a4cf9a49229f74924e3c6e1e7d560d27488f37115a744b1"
+  },
+  {
+   "name": "atoi",
+   "results": {
+    "em22": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "256ddfdf9a8424e202699a4ed0c008ffd7f0ee4f8db1462174f1ab81f34bbe17"
+  },
+  {
+   "name": "arrayinitialisers",
+   "results": {
+    "em22": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "946868ef491fa7c4e4d6c60b1e0f282386ae3e440f38e8554f0b9da5de92d2f0"
+  },
+  {
+   "name": "case",
+   "results": {
+    "em22": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "e1af7459b555947e0678181e75a9d3702613c19a675aa7f4b83d53e4dae11764"
+  },
+  {
+   "name": "case-boundaries",
+   "results": {
+    "em22": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "b757824d4d381fdc9e604bff24a50113eb14879c86104ebb4b2680df30104c19"
+  },
+  {
+   "name": "casts",
+   "results": {
+    "em22": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "815da83f471146e7005ab4958bb3a668b16d3a8fbf146209eeb1de69b9aebfad"
+  },
+  {
+   "name": "conditionals",
+   "results": {
+    "em22": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "b602b4b2b7379753e38024097bf36ee3329c33d172c8e8f4b7822c3cd6f4df11"
+  },
+  {
+   "name": "divrem-16bit-s",
+   "results": {
+    "em22": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "43391992350c2c912a432da1304e0f6d9a43ad58ee6fbcd46e80c3bf3609e0d5"
+  },
+  {
+   "name": "divrem-16bit-u",
+   "results": {
+    "em22": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "f3e272545624712a9117f3185d765f747a9627644125c67995709f2c9f80f9b2"
+  },
+  {
+   "name": "divrem-32bit-s",
+   "results": {
+    "em22": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "1acf5766367a1777dd0986edf9ca3c8260ded75116a3b72924f7b6e5e3b01519"
+  },
+  {
+   "name": "divrem-32bit-u",
+   "results": {
+    "em22": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "90e868d80c5953e5bceb44c3d08da9c96fcd86fc5dee96301d7ebc4ea90cd1f0"
+  },
+  {
+   "name": "divrem-8bit-s",
+   "results": {
+    "em22": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "c9baf7331c069debc1307c333028eec9ade3fbae4c5148fe83f1fe5b6ee8cbee"
+  },
+  {
+   "name": "divrem-8bit-u",
+   "results": {
+    "em22": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "fe0be511fd75fbb88ed9d5e09d6d8566690005dacdc749d8703443840c1f76d1"
+  },
+  {
+   "name": "fileio",
+   "results": {
+    "em22": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "8424c6513d8a8c90f006707c6a05a764c533592e03aa1e3d16843bec4e3cde70"
+  },
+  {
+   "name": "folding",
+   "results": {
+    "em22": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "5e22c364f1f3065d50e899ada5218b632fa1e96c3c8909bf6ac5f7a7b6b72753"
+  },
+  {
+   "name": "forwards",
+   "results": {
+    "em22": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "e9dc3cecc5cdcf3451365c25492f91c632f2489342e8033ba1c36e5e01eb1fb6"
+  },
+  {
+   "name": "inputparams",
+   "results": {
+    "em22": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "eec5e196da02d9851ee9854719b636f9f092629490ef25f005e1a74bb0c251ec"
+  },
+  {
+   "name": "interfaces",
+   "results": {
+    "em22": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "cbeacc676f5314dc253623ce5e5b291687bd9d59a7df27441cd42d035ccf606e"
+  },
+  {
+   "name": "itoa",
+   "results": {
+    "em22": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "56bca20e15c6665e76b418f7761cc9ce345c93026affd136bfc43c344d698962"
+  },
+  {
+   "name": "logic-16bit",
+   "results": {
+    "em22": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "1fc5e294741d9a034cb6fa9fb3946cdfea8aa85b818c68ee4480e465b9d18d81"
+  },
+  {
+   "name": "logic-32bit",
+   "results": {
+    "em22": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "f0df4fe6735e595f889e6e904ab8c6d0f6f612b8215e86bfa161c1e64cd5fa8f"
+  },
+  {
+   "name": "logic-8bit",
+   "results": {
+    "em22": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "f970076d05574fecf55d97303d0d174f5efe4e398c2182f08ec4266e1ef6373b"
+  },
+  {
+   "name": "loops",
+   "results": {
+    "em22": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "398dd63de858c8cfdd3e5911ce5312b40b47ff1af0d1154e08212d6ab236814c"
+  },
+  {
+   "name": "lvalues",
+   "results": {
+    "em22": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "9eca179f92e9fdea25e1ca4c43f46cd909512e2bcb69b575c6c3472bd3bf7286"
+  },
+  {
+   "name": "malloc",
+   "results": {
+    "em22": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "ef82154d86d2dc44fc0fe85ea21de6bbde6f9bf8b029c35adc49c724de8bacc4"
+  },
+  {
+   "name": "mul-16bit-s",
+   "results": {
+    "em22": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "9b6e27cab2098e58e87b5ab60d8a35b8ab3c90a4835cd12df2cbbeee3ba7f497"
+  },
+  {
+   "name": "mul-16bit-u",
+   "results": {
+    "em22": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "3cc40c55a8ec4d5475f0ab40fda2fda9226b22186c0fb489982709e84ae05f5b"
+  },
+  {
+   "name": "mul-32bit-s",
+   "results": {
+    "em22": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "d03045341299b10c101def5ba3f5aaadcf802be4d7b86baa6aaea673ef3bf924"
+  },
+  {
+   "name": "mul-32bit-u",
+   "results": {
+    "em22": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "6a88f2829e5dd2e84e5997c6ce6da987db2fef181b64293d7ea83c96fad38277"
+  },
+  {
+   "name": "mul-8bit-s",
+   "results": {
+    "em22": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "7c028e948e3381957ba50f98a53e7b11960af73eca69a61ac1c14dd015c28db0"
+  },
+  {
+   "name": "mul-8bit-u",
+   "results": {
+    "em22": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "bbdecb0c873555a3f2546f76ecd59f34ba8c38ba733f5609f39ac9f0f65f7cb5"
+  },
+  {
+   "name": "nested-calls",
+   "results": {
+    "em22": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "7cf6c2d38c2c734ae1ccb441599e08dfdd9bd9fa41e41255b81e5a19b3eabb0f"
+  },
+  {
+   "name": "null",
+   "results": {
+    "em22": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "dd0166eded18ff1b01a5447f8eaf07288e3a93b517726a10722aae064264396f"
+  },
+  {
+   "name": "outputparams",
+   "results": {
+    "em22": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "1bf92648c254802e8ec376aecf326d7454e250bedf71fbfc3eeeb13127b540a2"
+  },
+  {
+   "name": "pointers",
+   "results": {
+    "em22": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "938619b8631bce72a645f2884a8a4951e0a254817d8f1b2ad87fb3749b197e16"
+  },
+  {
+   "name": "rangetypes",
+   "results": {
+    "em22": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "2baa355773ce12b417a1815c214c63c98a7cb39bd3a591c5c0d2ad1ccb4048f1"
+  },
+  {
+   "name": "recordinitialisers",
+   "results": {
+    "em22": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "cfbefc47927f554fd454cce8ff4e43b2862d9c3e44a22e02aec960e6efc6c0c9"
+  },
+  {
+   "name": "records",
+   "results": {
+    "em22": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "b3a108c2e88c4b32c850033463ccdbcb03f4a2da87cb6bd10597497c531ab85d"
+  },
+  {
+   "name": "regalloc",
+   "results": {
+    "em22": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "d09e988e6fdf0a9cb0219a3708e429d3f0376b84f91df34b65ca99c2851b796a"
+  },
+  {
+   "name": "regcache",
+   "results": {
+    "em22": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "3f04f9fa2f17c62194bee124bb06407080dd71cdad1fe7a2e9a633d0be70e538"
+  },
+  {
+   "name": "shifts-16bit",
+   "results": {
+    "em22": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "4dffe24f4c0269062ad91fe9b47924d691c43eba132513ce4dabcd9cd33ce46d"
+  },
+  {
+   "name": "shifts-32bit",
+   "results": {
+    "em22": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "f4bdf26824bcba0301c29406e003d2190fd8709d2234f7dbe05b228c86852a53"
+  },
+  {
+   "name": "shifts-8bit",
+   "results": {
+    "em22": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "403054a345e4cbbbf38caa37acbb18d7c564c2f031c4dddcb1ae48ce9ce903d6"
+  },
+  {
+   "name": "unions",
+   "results": {
+    "em22": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "bb3ae00c3addb1cfba1a022b402dc7730eb4951d8f15d241c67823c1974809db"
+  },
+  {
+   "name": "edges",
+   "results": {
+    "em22": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "944472b30d44b2971361bb4f14eb046e417676d05837182b97f145e0740c4709"
+  },
+  {
+   "name": "files",
+   "results": {
+    "em22": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "300b15efd702b7e8e29957f8c044a878fd6967731b2748e48e11b1c2bf3b9c0f"
+  },
+  {
+   "name": "interop22",
+   "results": {
+    "em22": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "7efb350a6143fddf0d5097263342bc55b0d3b436c9a1573fc5fb6d4448efd0af"
+  },
+  {
+   "name": "ops",
+   "results": {
+    "em22": {
+     "pass": true,
+     "detail": ""
+    }
+   },
+   "emSha256": "ef138697ab0b9a002a84691015a9956215fa5c2ebc92eff16d850a294aed4648"
+  },
+  {
+   "name": "line-stops",
+   "results": {
+    "step-into": {
+     "pass": true,
+     "detail": ""
+    },
+    "callee-frame": {
+     "pass": true,
+     "detail": ""
+    }
+   }
+  }
+ ],
+ "skipped": [
+  {
+   "name": "interop",
+   "model": "em44"
+  }
+ ],
+ "failures": []
+}
