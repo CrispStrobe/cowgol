@@ -65,6 +65,18 @@ class LinkMapTests(unittest.TestCase):
             r"C:\MS VC\libucrt.lib": {"static.obj": []},
         })
 
+    def test_linker_synthesized_map_origins(self):
+        # The native crc64.map contains both generated origins before its exports table.
+        text = "\n".join([HEADER, symbol("libucrt:a.obj"), symbol("f i * CIL library *:* CIL module *"),
+                          " entry point at 0001:00000010", " Static symbols",
+                          symbol("* LINKER GENERATED MANIFEST RES *"),
+                          " Exports", " ordinal    name", " 1    _register_addon_"])
+        self.assertEqual(mapped_member_symbols(TRACE, text), {r"C:\MS VC\libucrt.lib": {"a.obj": ["_my_symbol"]}})
+        for origin in ("* CIL library *:ordinary.obj", "* CIL library *:* CIL module X *",
+                       "* linker generated manifest res * trailing", "* linker generated resource *"):
+            with self.subTest(origin=origin), self.assertRaises(ValueError):
+                mapped_member_symbols(TRACE, "\n".join([HEADER, symbol("libucrt:a.obj"), symbol(origin)]))
+
     def test_ambiguous_unqualified_but_exact_full_path_allowed(self):
         trace = TRACE + "\n" + r"searching D:\second\LIBUCRT.LIB:"
         with self.assertRaisesRegex(ValueError, "cannot resolve"):

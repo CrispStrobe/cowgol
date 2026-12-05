@@ -48,6 +48,8 @@ def mapped_member_symbols(trace, map_text):
             raise ValueError(f"unrecognized LINK map symbol row: {line!r}")
         symbol, origin = row.groups()
         origin = origin.strip()
+        if origin.lower() in ("* cil library *:* cil module *", "* linker generated manifest res *"):
+            continue
         # A drive-qualified standalone object also contains a colon.
         drive = re.match(r'^"?[a-z]:[\\/]', origin, re.I)
         separator = origin.find(":", drive.end() if drive else 0)

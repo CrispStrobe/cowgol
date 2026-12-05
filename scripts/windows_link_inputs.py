@@ -127,7 +127,7 @@ def link_archive_inventory(trace, map_bytes):
     except NoLoadedMembers:
         symbols = mapped_member_symbols(trace, _decode_output(map_bytes))
         coverage = ("Archive members contributing public or static symbols in Microsoft LINK /MAP; "
-                    "members without mapped symbols are outside this inventory")
+                    "members without mapped symbols and linker-generated CIL or manifest origins are outside this inventory")
         return coverage, [archive_member_evidence(path, "mappedMembers", list(members), members)
                           for path, members in symbols.items()]
     coverage = "Unique member names reported as Loaded by Microsoft LINK /VERBOSE"
