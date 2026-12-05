@@ -52,7 +52,7 @@ SDK recovery probe produced the same binary I/O application.
 
 [Independent archive verification](initial-windows/artifact-verification.json)
 matched all three original GitHub artifact digests and all 22 SDK payload
-files. The SDK from this first implementation was 394,535 bytes and had
+files. The [Windows x64 SDK from this first implementation](initial-windows/cowgol-sdk-windows-x86_64.zip) was 394,535 bytes and had
 SHA-256 `4f4a4b81736ff08baa73e925e37c97e2b274dcac4d18be665b5a62d335cb912d`.
 
 The [first library-audit run](https://github.com/CrispStrobe/cowgol/actions/runs/47493670461/job/145591827017)
