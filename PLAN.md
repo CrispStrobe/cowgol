@@ -35,10 +35,8 @@ for `cowfe`, `cowbe`, `cowlink` and `cowwrap`. The final stages built and
 ran the hello sample. The [receipts and cross-host comparison](reports/windows-cgen-fixed-points-20261205/README.md)
 identify the clean checkout, toolchain and source hashes.
 
-The next Windows SDK task is to package the rebuilt stages and runtime,
-extract and relocate the archive, and use the packaged driver to compile
-and run a sample. Windows PE reproducibility and native ARM64 qualification
-also remain open.
+The [subsequent Windows SDK qualification](reports/windows-sdk-20261205/README.md)
+packaged the rebuilt stages and runtime and ran the sample after relocation.
 
 ## Windows x64 Cgen compiler stages
 
