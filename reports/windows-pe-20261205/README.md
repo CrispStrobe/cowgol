@@ -24,3 +24,8 @@ identifies the checkout and toolchain.
 A [fresh public SDK 0.1.0 download](linux-0.1.0-download.json) reproduced
 the published Linux x86-64 archive and sample executable digests. The sample
 was built and run from the relocated SDK.
+
+The [source rehearsal at 7d6f6c03](linux-fixed-points-final.json) used the
+complete linker-inventory implementation. It again reproduced the ten header
+hashes, both runtime objects and both generations of all four compiler C files
+from the archived Windows result, then compiled and ran hello.
