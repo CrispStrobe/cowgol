@@ -28,13 +28,8 @@
 #endif
 
 #ifdef __WIN32__
-#ifdef __cplusplus
-extern "C" {
-#endif
-extern int access(const char *path, int mode);
-#ifdef __cplusplus
-}
-#endif
+#include <io.h>
+#define access _access
 #else
 #include <unistd.h>
 #endif

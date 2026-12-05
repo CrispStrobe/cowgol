@@ -703,11 +703,11 @@ int main(int argc, const char* argv[])
 	if (!infp)
 		fatal("cannot open input file '%s': %s", infilename, strerror(errno));
 
-	outfp = fopen(argv[2], "w");
+	outfp = fopen(argv[2], "wb");
 	if (!outfp)
 		fatal("cannot open output C file '%s': %s", argv[2], strerror(errno));
 
-	outhfp = fopen(argv[3], "w");
+	outhfp = fopen(argv[3], "wb");
 	if (!outhfp)
 		fatal("cannot open output H file '%s': %s", argv[3], strerror(errno));
 
@@ -729,7 +729,7 @@ int main(int argc, const char* argv[])
 	fprintf(outhfp, "const INSTRUCTION_TEMPLATE_DEPTH := %d;\n", maxdepth);
 	fprintf(outhfp, "const INSTRUCTION_TEMPLATE_COUNT := %d;\n", rulescount);
 	fprintf(outhfp, "const REGISTER_COUNT := %d;\n", registercount);
-	fprintf(outhfp, "const ALL_REGS := 0x%x;\n", ((uint64_t)1<<registercount) - 1);
+	fprintf(outhfp, "const ALL_REGS := 0x%x;\n", (unsigned)(((uint64_t)1<<registercount) - 1));
 	fprintf(outhfp, "const OPERAND_REGS := 0x%x;\n", operandregs);
 	if (registercount == 32)
 		fprintf(outhfp, "typedef RegId is uint32;\n");
