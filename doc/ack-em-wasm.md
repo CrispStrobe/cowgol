@@ -35,6 +35,47 @@ Serve the extracted Cowgol and ACK packages under sibling `cowgol/` and
 `.wasm` as `application/wasm`. The default loaders resolve every compiler
 stage, runtime and interpreter relative to its own package URL.
 
+## Select the standalone full EM interpreter
+
+A browser or Node application can link with one ACK SDK and execute the
+resulting image with another ACK release's standalone interpreter. Extract
+the full EM runner ZIP into a sibling `runner/` directory and change the
+runner import in the example above. The compiler continues to load from
+`ack/`. The runner loads its own worker, JavaScript glue and Wasm from
+`runner/`.
+
+```js
+import { createEmRunner } from './runner/em.mjs';
+```
+
+The qualified runner reads version 3 load images for EM22 (two-byte words
+and pointers) and EM44 (four-byte words and pointers). A runner handles
+one active request. To stop it, pass an `AbortController`'s signal as
+`runner.run({ artifact }, { signal })` and call `controller.abort()`.
+The active request rejects with `ABORTED`; a subsequent call on the same
+runner starts a fresh guest. Call `runner.dispose()` when finished.
+
+Both qualification commands accept the extracted directory and its clean
+40-character source revision. Verify the downloaded ZIP's SHA-256 before
+extracting it. The commands check every extracted file against its manifest.
+For each successful standalone EM program they compare the worker's source,
+manifest, JavaScript and Wasm identities with the selected package. The Node
+corpus reads its CP/M runner from the ACK compiler SDK.
+
+```sh
+python3 tests/em/check_browser.py --browser chromium \
+    --cowgol-package "$COWGOL_PACKAGE" --ack-package "$ACK_PACKAGE" \
+    --runner-package "$RUNNER_PACKAGE" --runner-revision "$RUNNER_REVISION" \
+    --output em-standalone-chromium.json
+python3 tests/em/check_wasm.py --only edges --only files \
+    --cowgol-package "$COWGOL_PACKAGE" --ack-package "$ACK_PACKAGE" \
+    --runner-package "$RUNNER_PACKAGE" --runner-revision "$RUNNER_REVISION" \
+    --output em-standalone-node.json
+```
+
+See the [package pins and execution results](../reports/em-standalone-runner-20261205/README.md)
+for the qualified archives and the strict optimizer check.
+
 ## Building
 
 ```sh
