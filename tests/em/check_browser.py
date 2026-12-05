@@ -68,6 +68,16 @@ def check_refusal(refusal, limit, counted=False):
         raise ValueError(f"expected a full EM instruction-limit refusal at {limit}")
 
 
+def check_source_lines(receipt, model, realm):
+    line_modules = receipt["sourceLines"]
+    for mode, expected in (("default", []), ("enabled", [4, 7, 8, 9, 10, 11, 13, 14])):
+        module = line_modules[mode]
+        if module["lines"] != expected or not re.fullmatch("[0-9a-f]{64}", module["emSha256"]):
+            raise ValueError(f"{realm}/{model}: unexpected {mode} source lines or module digest: {module}")
+    if line_modules["default"]["emSha256"] == line_modules["enabled"]["emSha256"]:
+        raise ValueError(f"{realm}/{model}: source-line option produced identical modules")
+
+
 def check_receipt(receipt, model, realm, stdout, counted=False, require_optimizer=False):
     stdout_sha256 = hashlib.sha256(stdout.encode()).hexdigest()
     if (receipt["realm"] != realm or receipt["model"] != model or receipt["refusedStage"] != "cowfe-" + model
@@ -102,16 +112,6 @@ def check_receipt(receipt, model, realm, stdout, counted=False, require_optimize
         check_refusal(run["belowMinimum"], limit - 1, counted)
 
 
-def check_source_lines(receipt, model, realm):
-    line_modules = receipt["sourceLines"]
-    for mode, expected in (("default", []), ("enabled", [4, 7, 8, 9, 10, 11, 13, 14])):
-        module = line_modules[mode]
-        if module["lines"] != expected or not re.fullmatch("[0-9a-f]{64}", module["emSha256"]):
-            raise ValueError(f"{realm}/{model}: unexpected {mode} source lines or module digest: {module}")
-    if line_modules["default"]["emSha256"] == line_modules["enabled"]["emSha256"]:
-        raise ValueError(f"{realm}/{model}: source-line option produced identical modules")
-
-
 async def qualify(args, url):
     from playwright.async_api import async_playwright
 
@@ -141,10 +141,10 @@ async def qualify(args, url):
                         "async input => (await import('/browser-chain.mjs')).runInContext(input)", case), 120)
                     check_receipt(receipt, model, name, fixture["stdout"], args.require_counted_stops,
                                   args.require_optimizer_stages)
-                    if args.require_source_lines:
-                        check_source_lines(receipt, model, name)
                     if model == "em22" and args.stc89_reference and receipt.get("stc89EmSha256") != native_sha256:
                         raise ValueError(f"{name}: STC89 catalog EM differs from the native compiler")
+                    if args.require_source_lines:
+                        check_source_lines(receipt, model, name)
                     del receipt["realm"]  # Validated above. Compare the portable fields below.
                     receipts.append(receipt)
                 runs[name] = receipts
