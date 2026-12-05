@@ -35,3 +35,17 @@ The [clean Linux desktop SDK qualification](linux-sdk-consumer.json) at
 `bf825447e789a4c477d7910a65cff58becfac51c41fdeb3a46c38c61df4b68e7`.
 With the producer directory hidden, it passed the 46 existing regression
 programs, five sample and relocation executions, and ten failure controls.
+
+## First native PE comparison
+
+[Windows Server 2022 job 145591267919](https://github.com/CrispStrobe/cowgol/actions/runs/47493485990/job/145591267919)
+tested checkout `e21097e2` on the same tree as implementation `38cef8dd`.
+The [seed and both generations](initial-windows/windows-fixed-points.json)
+produced byte-identical PEs for all four stages. The [SDK consumer](initial-windows/windows-sdk-consumer.json)
+built and ran hello before and after relocation, then compiled its emitted C
+independently. All three applications had SHA-256
+`a3151586f707a539d53dbcd1bdb378f277648f27594d168698d2deef0d20556f`,
+which also matched the source-build sample. Each stage and consumer program
+imported KERNEL32.dll with an empty delay-load table. The
+[checkout runtime test](initial-windows/windows-cgen-x64.json) and the
+SDK recovery probe produced the same binary I/O application.
