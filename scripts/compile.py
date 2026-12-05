@@ -12,6 +12,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import runpy
 import shlex
 import shutil
@@ -25,6 +26,8 @@ ROOT = Path(__file__).resolve().parents[1]
 # Read the helper source directly instead of sharing an import/.pyc cache.
 command_file_inputs = runpy.run_path(str(ROOT / "scripts/provider_identity.py"))["command_file_inputs"]
 C_FLAGS = ["-std=gnu99", "-O2", "-fno-strict-aliasing", "-fwrapv"]
+# This driver is also shipped in the small standalone CP/M source archive.
+WINDOWS_PE_FLAGS = ("-mno-incremental-linker-compatible", "-Wl,/Brepro")
 TOOLS = ("cowfe", "cowbe", "cowlink")
 HOST_EXE_SUFFIX = ".exe" if os.name == "nt" else ""
 AVR_PROFILES = {
@@ -142,11 +145,24 @@ def run(command, verbose=False):
         raise RuntimeError(f"{Path(command[0]).name} exited with status {result.returncode}")
 
 
+def native_c_flags(compiler, extra=()):
+    # Explicit providers can also target MinGW, firmware, or a different OS.
+    # Probe only the Windows Clang driver and honor target options from the caller.
+    if (sys.platform == "win32" and
+            re.fullmatch(r"clang(?:-[0-9]+)?(?:\.exe)?", Path(compiler[0]).name, re.IGNORECASE)):
+        target = subprocess.run([*compiler, *extra, "-dumpmachine"], capture_output=True)
+        if target.returncode == 0 and re.fullmatch(rb"x86_64-[^-\s]+-windows-msvc[0-9.]*",
+                                                   target.stdout.strip()):
+            return [*C_FLAGS, *WINDOWS_PE_FLAGS]
+    return C_FLAGS
+
+
 def build_bootstrap(build_dir, compiler, verbose=False):
     directory = build_dir / "bootstrap"
     directory.mkdir(parents=True, exist_ok=True)
     binaries = {}
     provider_inputs = json.dumps(command_file_inputs("bootstrap-cc", compiler), sort_keys=True).encode()
+    flags = native_c_flags(compiler)
     for tool in TOOLS:
         source = ROOT / "bootstrap" / f"{tool}-cgen.bootstrap.c"
         binary = directory / (tool + HOST_EXE_SUFFIX)
@@ -165,14 +181,14 @@ def build_bootstrap(build_dir, compiler, verbose=False):
             if described.returncode:
                 raise RuntimeError(described.stderr.decode(errors="replace").strip())
             digest.update(described.stdout)
-        digest.update(json.dumps(compiler + C_FLAGS).encode())
+        digest.update(json.dumps(compiler + flags).encode())
         signature = digest.hexdigest()
         if not binary.is_file() or not stamp.is_file() or stamp.read_text() != signature:
             # Publish a complete executable atomically. Concurrent build requests
             # may do duplicate work but cannot execute a half-written compiler.
             with tempfile.TemporaryDirectory(prefix=f"{tool}-", dir=directory) as temporary:
                 candidate = Path(temporary) / binary.name
-                run(compiler + C_FLAGS + ["-I", str(ROOT / "rt/cgen"),
+                run(compiler + flags + ["-I", str(ROOT / "rt/cgen"),
                     str(source), "-o", str(candidate)], verbose)
                 candidate.replace(binary)
                 marker = Path(temporary) / "stamp"
@@ -312,7 +328,8 @@ def main(argv=None):
                     raise ValueError("--cc must name a C compiler")
                 suffix = "" if args.profile in AVR_PROFILES else HOST_EXE_SUFFIX
                 binary = temporary / ("program" + suffix)
-                run(compiler + C_FLAGS + args.cflag + ["-I", str(ROOT / "rt/cgen"), str(source)]
+                flags = C_FLAGS if args.profile in AVR_PROFILES else native_c_flags(compiler, args.cflag)
+                run(compiler + flags + args.cflag + ["-I", str(ROOT / "rt/cgen"), str(source)]
                     + [str(path.resolve()) for path in args.host_source] + ["-o", str(binary)], args.verbose)
                 binary.replace(output)
         return 0

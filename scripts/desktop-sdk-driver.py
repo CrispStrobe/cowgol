@@ -37,6 +37,8 @@ COMMON_RUNTIME = ("brickwright-console.coh", "common-file.coh", "common.coh",
 CGEN_RUNTIME = ("argv.coh", "brickwright.coh", "cowgol.coh", "file.coh",
                 "malloc.coh", "cowgol.h")
 C_FLAGS = ("-std=gnu99", "-O2", "-fno-strict-aliasing", "-fwrapv")
+# bin/cowgol is a standalone installed script. Keep these in sync with the producer.
+WINDOWS_PE_FLAGS = ("-mno-incremental-linker-compatible", "-Wl,/Brepro")
 
 
 class SDKError(ValueError):
@@ -697,6 +699,7 @@ def compile_source(root, manifest, source, destination, *, emit="native", includ
             if not re.search(rb"^clang version ", version, re.MULTILINE) or not re.search(
                     rb"^Target:\s+x86_64-[^-\s]+-windows-msvc[0-9.]*\s*$", version, re.MULTILINE):
                 raise SDKError("Windows SDK requires Clang targeting x86_64 Windows MSVC")
+            selected.extend(WINDOWS_PE_FLAGS)
     destination.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".cowgol-sdk-", dir=destination.parent) as directory:
         work = Path(directory)

@@ -13,7 +13,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from cgen_pe import pe_x64
+from cgen_pe import WINDOWS_PE_FLAGS, pe_x64
 
 STAGES = ("cowfe", "cowbe", "cowlink")
 ARGUMENT = 'Musik 𝄞 東京 "quoted" tail\\'
@@ -135,7 +135,7 @@ def compile_after_relocation(directory, compiler):
     run([directory / "cowfe.exe", f"-I{include.as_posix()}/", source, cob], directory)
     run([directory / "cowbe.exe", cob, coo], directory)
     run([directory / "cowlink.exe", "-o", generated, coo], directory)
-    run([compiler, "-std=gnu99", "-O2", "-fno-strict-aliasing", "-fwrapv",
+    run([compiler, "-std=gnu99", "-O2", "-fno-strict-aliasing", "-fwrapv", *WINDOWS_PE_FLAGS,
          "-I", include, generated, "-o", executable], directory)
     result = run([executable], directory)
     if result.stdout != b"relocated" or result.stderr:
@@ -173,11 +173,15 @@ def qualify(work):
     if b"not-a-real-header" not in failure.stderr or pe_x64(application) != images["application"]:
         raise ValueError("missing-include failure did not preserve output or its diagnostic")
     source.write_bytes(PROGRAM.encode())
+    # Require a fresh image after verifying preservation on the failed build.
+    application.unlink()
     run(driver, producer)
     images["recoveredApplication"] = pe_x64(application)
+    if images["recoveredApplication"] != images["application"]:
+        raise ValueError("recompiling the same source produced a different application PE")
 
     wrapper = producer / "cowwrap.exe"
-    run([compiler, "-std=gnu99", "-O2", "-fno-strict-aliasing", "-fwrapv",
+    run([compiler, "-std=gnu99", "-O2", "-fno-strict-aliasing", "-fwrapv", *WINDOWS_PE_FLAGS,
          "-I", ROOT / "rt/cgen", ROOT / "bootstrap/cowwrap.bootstrap.c", "-o", wrapper], producer)
     images["cowwrap"] = pe_x64(wrapper)
 
