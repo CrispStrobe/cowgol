@@ -59,17 +59,25 @@ def independent_members(root, archive):
     return members, imports
 
 
-def replay_link_records(root, reads, map_text):
+def replay_link_records(root, reads, verbose, map_text):
     # LINK records contain Windows paths. On POSIX, hard-link the real archives
     # under those literal filenames so the production reader opens the same bytes.
     paths = {name: str(root / name) if os.name == "nt" else "X:\\fixture\\" + name
              for name in reads}
-    searches = "\n".join(f"Searching {path}:" for path in paths.values())
-    # Model a LINK trace that reports the import member but lists only a search
-    # for ordinary.lib. The two members are independently checked below.
-    partial = "\n".join(f"Searching {path}:" +
-                        ("\nLoaded import.lib(repeated.dll)" if name == "import.lib" else "")
-                        for name, path in paths.items())
+    def trace(loaded):
+        lines = []
+        for name, path in paths.items():
+            lines.append(f"Searching {path}:")
+            lines.extend(loaded.get(name, []))
+        return "\n".join(lines)
+
+    # Translate the ordinary member that LLD explicitly reports loading. A
+    # separate controlled trace exercises the repeated import-member name.
+    ordinary = re.findall(r"^lld-link: (Loaded ordinary\.lib\(.+\)) for included$", verbose, re.M)
+    equal("LLD loaded ordinary member", ordinary, [f"Loaded ordinary.lib({SELECTED})"])
+    searches = trace({})
+    ordinary_trace = trace({"ordinary.lib": ordinary})
+    import_trace = trace({"import.lib": ["Loaded import.lib(repeated.dll)"]})
     header, = (line for line in map_text.splitlines() if "Publics by Value" in line)
     direct = [line for line in map_text.splitlines() if line.rstrip().endswith("entry.obj")]
     equal("direct object present in map", bool(direct), True)
@@ -86,13 +94,18 @@ def replay_link_records(root, reads, map_text):
             for name, path in paths.items():
                 os.link(name, path)
         mapped = replay(searches, map_text)
-        mixed = replay(partial, map_text)
-        loaded = replay(partial, direct_map)
+        with_ordinary = replay(ordinary_trace, map_text)
+        with_import = replay(import_trace, map_text)
+        loaded = replay(import_trace, direct_map)
     finally:
         os.chdir(previous)
 
     equal("archives in map", set(mapped), {"ordinary.lib", "import.lib"})
-    equal("mixed inventory", mixed, {
+    equal("LLD ordinary load plus mapped import", with_ordinary, {
+        "ordinary.lib": {**mapped["ordinary.lib"], "loadedMembers": [SELECTED]},
+        "import.lib": mapped["import.lib"],
+    })
+    equal("explicit import plus mapped ordinary member", with_import, {
         "ordinary.lib": mapped["ordinary.lib"],
         "import.lib": {**mapped["import.lib"], "loadedMembers": ["repeated.dll"]},
     })
@@ -131,7 +144,7 @@ __declspec(dllexport) int f_other(void) { return 19; }
     reads = re.findall(r"^lld-link: Reading (\S+\.lib)$", verbose, re.M | re.I)
     equal("LLD archive reads", set(reads), {"import.lib", "ordinary.lib"})
     map_text = (root / "fixture.map").read_text(encoding="ascii")
-    trace, evidence_by_archive = replay_link_records(root, reads, map_text)
+    trace, evidence_by_archive = replay_link_records(root, reads, verbose, map_text)
     mapped = mapped_member_symbols(trace, map_text)
     by_archive = {PureWindowsPath(path).name: members for path, members in mapped.items()}
     equal("mapped public symbols", by_archive, {"ordinary.lib": {SELECTED: ["included"]},
@@ -163,7 +176,7 @@ __declspec(dllexport) int f_other(void) { return 19; }
     equal("unused import", bool(re.search(r"\bf_other\b", image)), False)
     print(f"AMD64 PE, {len(original)} bytes, SHA-256 {hashlib.sha256(original).hexdigest()}")
     print("Both links matched. One ordinary member was selected. Five import-library members share a name.")
-    print("Map-only, explicit-only and mixed records passed through the installed-archive inventory.")
+    print("Map-only, explicit-only and two mixed traces passed through the installed-archive inventory.")
     print("The mapped __imp_f_selected resolves to the f_selected object identified by GNU ar and objdump.")
 
 
