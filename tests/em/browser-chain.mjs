@@ -1,7 +1,7 @@
 // Exercise the published modules using their default browser asset loaders.
 import { compileCowgolEm, CowgolCompileError } from '/cowgol/cowgol-em.mjs';
 import { createCompiler } from '/ack/ack.mjs';
-import { createEmRunner } from '/ack/em.mjs';
+import { checkRunnerResult } from './runner-identity.mjs';
 
 async function sha256(bytes) {
   const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
@@ -62,7 +62,35 @@ async function finiteBoundary(runner, artifact, model, stdout, counted) {
   return low;
 }
 
-async function qualify({ model, source, files, stdout, loopSource, counted, requireOptimizer, stc89Source }) {
+async function expectRunnerError(promise, code) {
+  try {
+    await promise;
+  } catch (error) {
+    if (error.code === code) return code;
+    throw error;
+  }
+  throw new Error('expected runner error ' + code);
+}
+
+async function checkSession(runner, artifact, loopImage) {
+  const wrongVersion = Uint8Array.from(artifact);
+  new DataView(wrongVersion.buffer).setUint16(6, 0, true);
+  const invalid = await expectRunnerError(runner.run({ artifact: wrongVersion }), 'UNSUPPORTED_IMAGE_VERSION');
+  const controller = new AbortController();
+  // Cancel only after the interpreter reports that the endless guest has started.
+  const active = expectRunnerError(runner.run({ artifact: loopImage }, {
+    signal: controller.signal,
+    onProgress: event => {
+      if (event.stage === 'em_int' && event.event === 'start') controller.abort();
+    },
+  }), 'ABORTED');
+  const [busy, aborted] = await Promise.all([
+    expectRunnerError(runner.run({ artifact }), 'BUSY'), active,
+  ]);
+  return [invalid, busy, aborted];
+}
+
+async function qualify({ model, source, files, stdout, loopSource, counted, requireOptimizer, stc89Source, runnerIdentity }) {
   let refusedStage;
   try {
     await compileCowgolEm('include "absent-browser-header.coh";', { model });
@@ -77,6 +105,7 @@ async function qualify({ model, source, files, stdout, loopSource, counted, requ
     model, filename: 'tests/em/edges.test.cow', files, includePaths: ['.'],
   });
   const loop = await compileCowgolEm(loopSource, { model });
+  const { createEmRunner } = await import(runnerIdentity ? '/runner/em.mjs' : '/ack/em.mjs');
   const compiler = createCompiler();
   const runner = createEmRunner({ timeoutMs: 15000 });
   const counts = new Map();
@@ -85,6 +114,7 @@ async function qualify({ model, source, files, stdout, loopSource, counted, requ
   });
   const executions = [];
   const optimizer = {};
+  const sessionControls = [];
   const stages = result => result.stages.filter(stage => stage.program.endsWith('/em_opt')).length;
   try {
     if (requireOptimizer) {
@@ -105,8 +135,10 @@ async function qualify({ model, source, files, stdout, loopSource, counted, requ
           throw new Error('wrong optimizer stage trace or finite image');
         }
       }
-      const baseline = verifyFinite(await runner.run({ artifact }), model, stdout);
       const loopImage = (await link(loop.em, optimize)).artifact;
+      if (runnerIdentity && optimize === 0) sessionControls.push(...await checkSession(runner, artifact, loopImage));
+      const baseline = verifyFinite(await runner.run({ artifact }), model, stdout);
+      if (runnerIdentity) checkRunnerResult(baseline, model, runnerIdentity);
       const { refusal: loopLimit } = await probe(runner, loopImage, 10000, counted);
       if (loopLimit?.stdout !== 'started\n') throw new Error('loop did not print and reach its instruction limit');
 
@@ -119,6 +151,7 @@ async function qualify({ model, source, files, stdout, loopSource, counted, requ
       const { result: recovery } = await probe(runner, artifact, limit, counted);
       if (!recovery) throw new Error('finite program exceeded the search ceiling');
       verifyFinite(recovery, model, stdout);
+      if (runnerIdentity) checkRunnerResult(recovery, model, runnerIdentity);
       executions.push({ optimize, ...stageRecord, imageSha256, stdoutSha256: await sha256(baseline.stdout),
         exitCode: baseline.exitCode, loopImageSha256: await sha256(loopImage), loopLimit, belowMinimum,
         recovery: { limit, exitCode: recovery.exitCode, stdoutSha256: await sha256(recovery.stdout) } });
@@ -127,13 +160,14 @@ async function qualify({ model, source, files, stdout, loopSource, counted, requ
     compiler.dispose();
     runner.dispose();
   }
+  if (runnerIdentity) sessionControls.push(await expectRunnerError(runner.run({}), 'DISPOSED'));
   const realm = typeof document === 'undefined' ? 'worker' : 'page';
   const board = {};
   if (stc89Source !== undefined && model === 'em22') {
     const catalog = await compileCowgolEm(stc89Source, { model, target: 'stc89', filename: 'stc89c52rc.cow' });
     board.stc89EmSha256 = await sha256(catalog.em);
   }
-  return { realm, model, refusedStage, ...board, ...optimizer, emSha256: await sha256(em), loopEmSha256: await sha256(loop.em), executions };
+  return { realm, model, refusedStage, ...(runnerIdentity ? { sessionControls } : {}), ...board, ...optimizer, emSha256: await sha256(em), loopEmSha256: await sha256(loop.em), executions };
 }
 
 export async function runInContext({ worker, fixture }) {

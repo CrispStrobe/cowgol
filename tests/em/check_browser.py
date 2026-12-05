@@ -46,11 +46,40 @@ def package_identity(directory, name):
             raise ValueError(f"{name}: package member differs from manifest: {member}")
     if members:
         raise ValueError(f"{name}: unlisted files: {sorted(members)}")
-    if name == "ack":
+    if name in ("ack", "runner"):
         source, dirty = data["source"]["revision"], data["source"]["dirty"]
     else:
         source, dirty = data["sourceCommit"], data["sourceDirty"]
-    return {"sourceCommit": source, "sourceDirty": dirty, "manifestSha256": hashlib.sha256(manifest).hexdigest()}
+    identity = {"sourceCommit": source, "sourceDirty": dirty, "manifestSha256": hashlib.sha256(manifest).hexdigest()}
+    if name == "runner":
+        profile = data.get("runner", {})
+        versions = (data.get("schemaVersion"), profile.get("apiVersion"), profile.get("profileVersion"),
+                    profile.get("runtimeVersion"), profile.get("imageVersion"))
+        if (data.get("kind") != "ack-full-em-runner-wasm" or any(type(v) is not int for v in versions)
+                or versions != (1, 1, 1, 1, 3) or sorted(profile.get("models", [])) != ["em22", "em44"]
+                or profile.get("entrypoint") != "em.mjs" or profile.get("factory") != "createEmRunner"
+                or profile.get("instructionBudget") != {"option": "instructionLimit", "error": "INSTRUCTION_LIMIT"}):
+            raise ValueError("runner: expected the standalone full-EM v1 profile for EM22 and EM44 images v3")
+        stages = data.get("stages", {})
+        if stages.keys() != {"/ack/lib/ack/em_int"}:
+            raise ValueError("runner: expected a single full EM interpreter stage")
+        files = {entry["path"]: entry["sha256"] for entry in data["files"]}
+        stage = stages["/ack/lib/ack/em_int"]
+        if any(path not in files for path in ("em.mjs", stage.get("module"), stage.get("wasm"))):
+            raise ValueError("runner: entry point or interpreter stage missing from manifest")
+        identity.update(moduleSha256=files[stage["module"]], wasmSha256=files[stage["wasm"]])
+    return identity
+
+
+def verified_runner(directory, revision):
+    if directory is None and revision is None:
+        return None
+    if directory is None or not revision or not re.fullmatch("[0-9a-f]{40}", revision):
+        raise ValueError("supply both --runner-package and a full --runner-revision")
+    identity = package_identity(directory, "runner")
+    if identity["sourceCommit"] != revision or identity["sourceDirty"] is not False:
+        raise ValueError(f"runner: expected a clean package built from {revision}")
+    return identity
 
 
 def check_refusal(refusal, limit, counted=False):
@@ -102,12 +131,13 @@ def check_receipt(receipt, model, realm, stdout, counted=False, require_optimize
         check_refusal(run["belowMinimum"], limit - 1, counted)
 
 
-async def qualify(args, url):
+async def qualify(args, url, runner_identity):
     from playwright.async_api import async_playwright
 
     fixture = {"source": (HERE / "edges.test.cow").read_text(), "stdout": (HERE / "edges.good").read_text(),
                "files": {"tests/_framework.coh": (HERE.parent / "_framework.coh").read_text()}}
-    fixture.update(counted=args.require_counted_stops, requireOptimizer=args.require_optimizer_stages)
+    fixture.update(counted=args.require_counted_stops, requireOptimizer=args.require_optimizer_stages,
+                   runnerIdentity=runner_identity)
     fixture["loopSource"] = (HERE / "instruction-limit.cow").read_text()
     if args.stc89_reference:
         catalog = HERE.parents[1] / "examples/brickwright/stc89c52rc.cow"
@@ -129,6 +159,9 @@ async def qualify(args, url):
                         "async input => (await import('/browser-chain.mjs')).runInContext(input)", case), 120)
                     check_receipt(receipt, model, name, fixture["stdout"], args.require_counted_stops,
                                   args.require_optimizer_stages)
+                    if runner_identity and receipt.get("sessionControls") != [
+                            "UNSUPPORTED_IMAGE_VERSION", "BUSY", "ABORTED", "DISPOSED"]:
+                        raise ValueError(f"{name}/{model}: missing standalone session checks")
                     if model == "em22" and args.stc89_reference and receipt.get("stc89EmSha256") != native_sha256:
                         raise ValueError(f"{name}: STC89 catalog EM differs from the native compiler")
                     del receipt["realm"]  # Validated above. Compare the portable fields below.
@@ -146,6 +179,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cowgol-package", type=Path, required=True)
     parser.add_argument("--ack-package", type=Path, required=True)
+    parser.add_argument("--runner-package", type=Path, help="extracted standalone ACK full-EM Wasm runner")
+    parser.add_argument("--runner-revision", help="expected clean source commit for --runner-package")
     parser.add_argument("--cowgol-revision", help="require a clean package built from this commit")
     parser.add_argument("--ack-revision", help="require a clean package built from this commit")
     parser.add_argument("--require-optimizer-stages", action="store_true",
@@ -160,6 +195,13 @@ def main():
     args = parser.parse_args()
     packages = {"cowgol": args.cowgol_package.resolve(), "ack": args.ack_package.resolve()}
     identities = {name: package_identity(path, name) for name, path in packages.items()}
+    try:
+        runner_identity = verified_runner(args.runner_package, args.runner_revision)
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        parser.error(str(error))
+    if runner_identity:
+        packages["runner"] = args.runner_package.resolve()
+        identities["runner"] = runner_identity
     for name, expected in (("cowgol", args.cowgol_revision), ("ack", args.ack_revision)):
         if expected and (identities[name]["sourceCommit"] != expected or identities[name]["sourceDirty"] is not False):
             parser.error(f"{name}: expected a clean package built from {expected}")
@@ -167,14 +209,15 @@ def main():
         root = Path(temporary)
         for name, path in packages.items():
             (root / name).symlink_to(path, target_is_directory=True)
-        (root / "browser-chain.mjs").symlink_to(HERE / "browser-chain.mjs")
+        for module in ("browser-chain.mjs", "runner-identity.mjs"):
+            (root / module).symlink_to(HERE / module)
         (root / "index.html").write_text("<!doctype html><title>Cowgol EM browser qualification</title>")
         server = ThreadingHTTPServer(("127.0.0.1", 0), partial(PackageHandler, directory=temporary))
         with server:
             thread = threading.Thread(target=server.serve_forever, daemon=True)
             thread.start()
             try:
-                result = asyncio.run(qualify(args, f"http://127.0.0.1:{server.server_port}/"))
+                result = asyncio.run(qualify(args, f"http://127.0.0.1:{server.server_port}/", runner_identity))
             finally:
                 server.shutdown()
                 thread.join()
