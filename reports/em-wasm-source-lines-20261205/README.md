@@ -17,6 +17,16 @@ The runtime include contributed no line markers. All 15 host-contract
 tests passed, as did 9 native EM44 and 11 native EM22 static checks.
 [Tool versions and module hashes](native-parity.json)
 
+## Browser pages and module workers
+
+The final browser harness at `5d613092e6a4fa525078370a5548b178659a4d4e`
+ran against the packaged compiler above. Chromium 151.0.7922.34, Firefox
+153.0 and WebKit 26.5 produced the same four readable-module hashes as the
+native compiler. Each engine exercised each model in both a page and a
+dedicated module worker. In those six contexts, all 24 marked-program runs
+(two models and two optimization requests) wrote `14\n`, had empty stderr
+and exited zero. [Browser versions, module and image hashes](browsers.json)
+
 ## Interpreter observations
 
 The ACK browser compiler at `5c3397562c445045bc0b906ef22dd87c2696dc59`
@@ -48,6 +58,17 @@ on the callee breakpoints and the step out to the caller. In a separate
 count, next PC, filename, guest stream and final status.
 [Image hashes, stages and source traces](optimized-line-stops.json)
 
+## Archived compiler replay
+
+The browser harness checks markers when invoked with `--require-source-lines`.
+The [standalone runner qualification from PR #118](https://github.com/CrispStrobe/cowgol/blob/82f30b24fe0d4f21139623438467ff72a5b1d981/reports/em-standalone-runner-20261205/README.md)
+uses Cowgol `981f4fdf669b0d450cce0c3df240756d9cad21a7`, which predates this
+option. In the clean combined tree of #118 and this change, its original
+Chromium replay command reproduced the archived 14,945-byte receipt byte
+for byte, including page and worker results for EM22 and EM44. Repeating
+the command with the new flag failed on the missing EM44 markers.
+[Original Chromium receipt](https://github.com/CrispStrobe/cowgol/blob/82f30b24fe0d4f21139623438467ff72a5b1d981/reports/em-standalone-runner-20261205/chromium.json)
+
 ## Reproduction
 
 Build the portable compiler package using the [package guide](../../doc/ack-em-wasm.md#building).
@@ -58,6 +79,16 @@ node --test tests/em/test_wasm_host.mjs
 node tests/em/compare-source-lines.mjs dist/em-wasm-tools
 python3 tests/em/check.py --model em22 --output .obj/source-lines-native-em22
 python3 tests/em/check.py --model em44 --output .obj/source-lines-native-em44
+```
+
+For the three browser engines, use the pinned ACK package from the
+[ACK EM workflow](../../.github/workflows/ack-em.yml). With the Cowgol
+and ACK packages extracted, run the following command for each engine.
+
+```sh
+python3 tests/em/check_browser.py --browser chromium --require-source-lines \
+  --cowgol-package dist/em-wasm-tools --ack-package "$ACK_PACKAGE" \
+  --output .obj/source-lines-chromium.json
 ```
 
 For a breakpoint on the first call, encode the marked module with ACK's
