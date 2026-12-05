@@ -23,3 +23,13 @@ On Linux the verifier checked both the Linux and macOS package inventories
 and executable formats. The updated driver also used the extracted Linux
 x86-64 compiler stages to emit standalone C. Clang compiled that C and the
 result printed exactly `Hello, world!\n` with empty stderr and exit zero.
+
+## Native Linux x86-64 regression
+
+The [Linux SDK consumer receipt](linux-sdk-consumer.json) records two
+builds from the same clean implementation commit and tree. Both archives
+were 753,047 bytes and had SHA-256
+`2584136397579b86d8501530c6992ec00a50cabd0181ae3378e24c52d4ab0fc6`.
+With the producer directory hidden, the SDK passed its 46 native regression
+programs, five additional sample and relocation executions, and all ten
+driver controls. The receipt preserves the results of 116 commands.
