@@ -47,6 +47,47 @@ glue, Wasm and eleven lines of output were byte-identical. The worker returned
 a different manifest and source revision for each. Checking the bundled
 result against the independently selected runner rejected it.
 
+## Node corpus
+
+Node 24.22.3 and Python 3.12.16 qualified 49 Cowgol programs per model at
+both optimization levels with the reduced ACK compiler. All 586 program,
+target and optimization combinations passed. Each standalone full EM run
+compared guest stdout to the checked-in expectation and verified the worker
+identity. The CP/M executions used the ACK compiler SDK’s CP/M runner.
+
+| Destination | Executions | Additional images built and format-checked |
+| --- | ---: | ---: |
+| EM22 standalone | 98 | 0 |
+| EM44 standalone | 98 | 0 |
+| CP/M | 98 | 0 |
+| Linux i386 | 0 | 98 |
+| MS-DOS | 0 | 98 |
+| PC86 | 0 | 96 |
+
+The existing PC86 filesystem exclusion accounts for the two absent image
+builds. The reduced compiler’s scope excludes mixed Cowgol/C inputs.
+The [EM22 report](node-em22.json.gz) and [EM44 report](node-em44.json.gz)
+include per-case image digests, guest output digests and exclusions.
+To replay, run the Node command in the [browser guide](../../doc/ack-em-wasm.md#select-the-standalone-full-em-interpreter)
+with the reduced compiler, omit the two `--only` arguments, and select
+`--model em22` or `--model em44`.
+
+Using the general compiler pinned in CI, the arithmetic and filesystem
+fixtures passed 22 combinations with each runner selection. Both paths
+produced identical readable EM, all 22 linked images and the stdout of all
+12 executions. The reports retain both the [bundled](node-legacy-fallback.json.gz)
+and [standalone](node-legacy-standalone.json.gz) runs.
+
+The [mixed Cowgol/C run](node-mixed.json.gz) used the same standalone runner
+with the separately pinned mixed-input compiler. Both `interop` and `interop22`
+called across the language boundary at both requested optimization settings.
+This compiler emitted identical images for those requests on each model. The
+four EM executions returned the expected output. The two CP/M runs and six external
+image checks also passed. Both fixtures rejected the missing C translation
+unit. The general CI compiler rejects mixed entry points, so use the mixed
+compiler in the table for this replay. Pass `--with-c-modules --only interop
+--only interop22` to `check_wasm.py` in place of `--only edges --only files`.
+
 ## Replay
 
 | Input | Source revision | Download | Archive SHA-256 |
@@ -54,6 +95,7 @@ result against the independently selected runner rejected it.
 | Cowgol Wasm compiler | `981f4fdf669b0d450cce0c3df240756d9cad21a7` | [Retained Cowgol tools ZIP](cowgol-em-wasm-tools.zip) | `2a83e010d9650961d8c6829bf69a994c718ad45ae26fbe37137e3c17214d91a2` |
 | ACK compiler with distinct optimization levels | `e39af78ebfc9d8e47c88824fe036ff2afb4d8749` | [Reduced external-EM ZIP](https://github.com/CrispStrobe/ack/blob/9dd7c7166d8e039022fcda7c0965c6bf575dd21d/doc/audit/2026-12-04/combined-external-em/ack-external-em-wasm.zip) | `77eb5226db9990bef9ec6c513916a6f3a290384880d0401d84797e9f968cfe9d` |
 | General ACK compiler used in CI | `5c3397562c445045bc0b906ef22dd87c2696dc59` | [Release ZIP](https://github.com/CrispStrobe/ack/releases/download/brickwright-wasm-5c3397562c445045bc0b906ef22dd87c2696dc59/ack-wasm.zip) | `d771df54b729323ff66ff60f0c8a6478c58b7c3dfe46df85f41c8a82e53b6306` |
+| Mixed Cowgol/C compiler | `0845a65928d171aa2c0480eec968028fe7c8a7da` | [Mixed-capable release ZIP](https://github.com/CrispStrobe/ack/releases/download/brickwright-wasm-0845a65928d171aa2c0480eec968028fe7c8a7da/ack-wasm.zip) | `18ff9b1c97aa0cd1278da714e0f469fa2bfe03d81962a1fdab938ef4eba70726` |
 | ACK Wasm runner | `85c8e4140dec6c7f978236703427a6a7e2772f50` | [Standalone ZIP](https://github.com/CrispStrobe/ack/blob/85ff56357d4283d1d6e68e2af95bdc4266e1463e/doc/audit/2026-12-04/standalone-em-runner/combined-85c8e414/ack-em-runner-wasm.zip) | `82d939cc1f4f5a78098ca410d216da3d3efaf8a382ed8161058587a97baa39b0` |
 | ACK Linux x86-64 runner | `85c8e4140dec6c7f978236703427a6a7e2772f50` | [Standalone tarball](https://github.com/CrispStrobe/ack/blob/85ff56357d4283d1d6e68e2af95bdc4266e1463e/doc/audit/2026-12-04/standalone-em-runner/combined-85c8e414/ack-em-runner-85c8e4140dec6c7f978236703427a6a7e2772f50-linux-x86_64.tar.gz) | `3d16734433f0489094d859e6466192d1c37e32c3ba0124d69686fc51580e4440` |
 
