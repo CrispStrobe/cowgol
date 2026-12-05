@@ -75,6 +75,13 @@ def check_receipt(receipt, model, realm, stdout, counted=False, require_optimize
             or not re.fullmatch("[0-9a-f]{64}", receipt["loopEmSha256"])
             or receipt["emSha256"] == receipt["loopEmSha256"]):
         raise ValueError(f"{realm}/{model}: wrong execution context, model, refusal or EM digest")
+    line_modules = receipt["sourceLines"]
+    for mode, expected in (("default", []), ("enabled", [4, 7, 8, 9, 10, 11, 13, 14])):
+        module = line_modules[mode]
+        if module["lines"] != expected or not re.fullmatch("[0-9a-f]{64}", module["emSha256"]):
+            raise ValueError(f"{realm}/{model}: unexpected {mode} source lines or module digest: {module}")
+    if line_modules["default"]["emSha256"] == line_modules["enabled"]["emSha256"]:
+        raise ValueError(f"{realm}/{model}: source-line option produced identical modules")
     executions = receipt["executions"]
     if [run["optimize"] for run in executions] != [0, 1]:
         raise ValueError(f"{realm}/{model}: expected one -O0 and one -O1 execution")
@@ -109,6 +116,7 @@ async def qualify(args, url):
                "files": {"tests/_framework.coh": (HERE.parent / "_framework.coh").read_text()}}
     fixture.update(counted=args.require_counted_stops, requireOptimizer=args.require_optimizer_stages)
     fixture["loopSource"] = (HERE / "instruction-limit.cow").read_text()
+    fixture["lineSource"] = (HERE / "source-lines.cow").read_text()
     if args.stc89_reference:
         catalog = HERE.parents[1] / "examples/brickwright/stc89c52rc.cow"
         fixture["stc89Source"] = catalog.read_text()
