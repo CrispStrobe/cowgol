@@ -38,6 +38,24 @@ GNU `objdump -p` reported the import of `f_selected` and no import of
 records how it translates LLD's archive-read diagnostics to Microsoft-style
 search paths.
 
+## Cowgol compiler and SDK compatibility
+
+On the clean final implementation at `1f6d3f7f`, the
+[Linux x86-64 fixed-point rehearsal](linux-fixed-points-1f6d3f7f.json) with
+Clang 19.1.7 and Lua 5.4.8 reproduced all ten headers, the seed and both
+source generations of all four Cgen stages, both runtime objects and the
+hello output from the retained `eee7773d` run. Hello printed
+`Hello, world!` and exited zero.
+
+The [Linux SDK consumer receipt](linux-sdk-1f6d3f7f.json) records two
+identical 757,546-byte ZIPs with SHA-256
+`230186253a657f69b3691f2286d369c18fbd4a9757ea7b6fb7cd7585e2ec3993`.
+It passed 51 executions and ten failure controls with the producer hidden.
+The Windows SDK unit suite passed 42 checks on Linux and skipped three
+Windows process-job tests. All nine fixed-point and Windows driver unit
+checks passed. The four-stage Microsoft LINK replay, the installed input
+review and the versioned Windows release remain open.
+
 ## Microsoft SDK archives
 
 On Linux x86-64, the Cowgol archive reader indexed all ordinary members and
