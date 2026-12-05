@@ -96,7 +96,7 @@ def archive_member_evidence(path, member_key, observations, public_symbols=None)
         by_leaf.setdefault(name.name.casefold(), []).append(entry)
 
     candidates = {}
-    for observation in observations:
+    for observation in dict.fromkeys([*observations, *(public_symbols or {})]):
         name = PureWindowsPath(observation)
         # A bare display name can represent entries stored with different directory
         # prefixes. A qualified observation must match the full stored path.
@@ -108,7 +108,9 @@ def archive_member_evidence(path, member_key, observations, public_symbols=None)
     result = {"path": str(path), "sha256": hashlib.sha256(data).hexdigest(),
               member_key: observations, "memberCandidates": candidates}
     if public_symbols:
-        ambiguous = [name for name in observations if len(candidates[name]) > 1 and public_symbols[name]]
+        if member_key == "loadedMembers":
+            result["mappedMembers"] = list(public_symbols)
+        ambiguous = [name for name, symbols in public_symbols.items() if symbols and len(candidates[name]) > 1]
         if ambiguous:
             symbol_index = coff_archive_symbols(data)
             indexed = {}
@@ -120,19 +122,36 @@ def archive_member_evidence(path, member_key, observations, public_symbols=None)
     return result
 
 
+MIXED_COVERAGE = ("Member names reported as Loaded by Microsoft LINK /VERBOSE and archive members "
+                  "contributing public or static symbols in /MAP; members visible in neither source "
+                  "are outside this inventory")
+
+
 def link_archive_inventory(trace, map_bytes):
-    """Replay evidence from one LINK invocation against the installed archives."""
+    """Replay both evidence sources from one link against the installed archives."""
     try:
-        selected = loaded_members(trace)
+        loaded = loaded_members(trace)
     except NoLoadedMembers:
-        symbols = mapped_member_symbols(trace, _decode_output(map_bytes))
+        loaded = {}
+    mapped = mapped_member_symbols(trace, _decode_output(map_bytes), allow_empty=bool(loaded))
+    if loaded and mapped:
+        coverage = MIXED_COVERAGE
+    elif loaded:
+        coverage = "Unique member names reported as Loaded by Microsoft LINK /VERBOSE"
+    else:
         coverage = ("Archive members contributing public or static symbols in Microsoft LINK /MAP; "
                     "members without mapped symbols and linker-generated CIL or manifest origins are outside this inventory")
-        return coverage, [archive_member_evidence(path, "mappedMembers", list(members), members)
-                          for path, members in symbols.items()]
-    coverage = "Unique member names reported as Loaded by Microsoft LINK /VERBOSE"
-    return coverage, [archive_member_evidence(path, "loadedMembers", members)
-                      for path, members in selected.items()]
+
+    # The same installed archive can be spelled with different case in repeated
+    # searches. Preserve each source's member spellings and read the archive once.
+    remaining = {PureWindowsPath(path): members for path, members in mapped.items()}
+    libraries = []
+    for path, members in loaded.items():
+        symbols = remaining.pop(PureWindowsPath(path), None)
+        libraries.append(archive_member_evidence(path, "loadedMembers", members, symbols))
+    for path, symbols in remaining.items():
+        libraries.append(archive_member_evidence(str(path), "mappedMembers", list(symbols), symbols))
+    return coverage, sorted(libraries, key=lambda row: PureWindowsPath(row["path"]))
 
 
 def audit_stage_link(compiler, flags, source, expected_exe, cwd):
