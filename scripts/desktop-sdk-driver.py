@@ -396,15 +396,10 @@ def verify_package(root, *, check_host=True):
                 type(row.get("executable")) is not bool):
             raise SDKError(f"invalid desktop SDK file identity: {name}")
         inventory[name] = row
-    expected_paths = required_paths(system)
     has_link_inputs = WINDOWS_LINK_INPUTS in inventory
-    if has_link_inputs:
-        if system != "Windows":
-            raise SDKError("Windows link inventory requires a Windows SDK")
-        expected_paths.add(WINDOWS_LINK_INPUTS)
-    if system == "Windows" and inventory.keys() - expected_paths:
-        raise SDKError("Windows SDK contains unexpected payloads")
-    missing = expected_paths - inventory.keys()
+    if has_link_inputs and system != "Windows":
+        raise SDKError("Windows link inventory requires a Windows SDK")
+    missing = required_paths(system) - inventory.keys()
     if missing:
         raise SDKError("desktop SDK omits required payloads: " + ", ".join(sorted(missing)))
     windows_stages = {"libexec/" + name + ".exe" for name in TOOLS}

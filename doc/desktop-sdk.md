@@ -56,8 +56,9 @@ using fresh output paths outside it.
 ```powershell
 $zip = Join-Path $env:TEMP 'cowgol-sdk-windows-x86_64.zip'
 $points = Join-Path $env:TEMP 'windows-fixed-points.json'
+$env:COWGOL_LINK_DIAGNOSTICS = Join-Path $env:TEMP ("cowgol-link-" + [guid]::NewGuid())
 python scripts/qualify_cgen_fixed_points.py --audit-link-inputs --cc clang --lua lua --output $points --sdk-output $zip
-python tests/qualify_windows_sdk.py --audit-link-inputs --require-reproducible --archive $zip --fixed-points $points --source-commit (git rev-parse HEAD) --output "$env:TEMP/windows-sdk-consumer.json"
+python tests/qualify_windows_sdk.py --replay-link-diagnostics $env:COWGOL_LINK_DIAGNOSTICS --require-reproducible --archive $zip --fixed-points $points --source-commit (git rev-parse HEAD) --output "$env:TEMP/windows-sdk-consumer.json"
 ```
 
 The producer packages the final four AMD64 executables from a two-generation
@@ -74,17 +75,27 @@ With `--audit-link-inputs`, the producer repeats each final compiler link with
 Microsoft LINK library tracing enabled. The consumer does the same for the
 sample and the recovery probe. Each trace must reproduce its original PE
 before the receipt attributes any inputs to it. The records identify the
-linker and each observed archive by path and SHA-256. A `loadedMembers`
-list identifies the member names in LINK's explicit load records. When LINK
-reports only search paths, `mappedMembers` identifies the members that supplied
-public or static symbols in that same link's map. Each map archive must resolve
-to one searched path. Members without mapped symbols remain outside map
-coverage. The receipt names the evidence used and hashes the trace and map.
-When the consumer requests the audit, it also verifies that a producer record
-identifies the same packaged executable for each of the four stages. It records
-which observation each stage supplied. Earlier receipts can still be used for
-the PE reproducibility check.
-The `windows-x64-link-diagnostics` artifact retains both for inspection.
+linker and each observed archive by path and SHA-256. `loadedMembers` names
+explicit loads. `mappedMembers` names archive members that contributed public
+or static symbols to the map. An archive can have both. Each record preserves
+the observation, matching physical archive members and any symbol offsets
+available to distinguish repeated names. Members visible in neither source
+remain outside the inventory.
+
+An audited ZIP carries `WINDOWS-LINK-INPUTS.json` at its root. Its `stages`
+object holds the four final compiler records. After relocation,
+`python bin/cowgol --verify` checks the file against the manifest and binds
+the records to the packaged source and PE hashes. This works offline without
+the producer's installed archives. The sample and recovery program are built
+by the consumer and have their own link records in its receipt.
+
+During native qualification, the consumer compares the complete packaged
+records with the producer receipt and writes the file's SHA-256 to
+`fixedPoints.packagedLinkInputsSha256`. The replay command above also
+reconstructs the archive evidence from the saved LINK logs, maps and installed
+libraries. CI retains the logs and maps in `windows-x64-link-diagnostics`.
+Earlier preview ZIPs support ordinary verification and PE reproducibility
+checks. Audited qualification requires the embedded file.
 
 The [Windows workflow](../.github/workflows/windows-cgen.yml)
 uploads the ZIP and both receipts as `windows-x64-cgen-sdk` after these

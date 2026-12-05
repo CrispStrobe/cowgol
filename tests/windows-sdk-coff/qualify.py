@@ -4,12 +4,16 @@ import hashlib
 import os
 from pathlib import Path, PureWindowsPath
 import re
+import runpy
 import subprocess
 import sys
 import tempfile
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
-from windows_link_inputs import link_archive_inventory
+ROOT = Path(__file__).resolve().parents[2]
+sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "tests")]
+from qualify_windows_sdk import extract_sdk, verify_packaged_link_inputs
+from test_windows_sdk_package import WindowsSdkPackageTests
+from windows_link_inputs import MIXED_COVERAGE, link_archive_inventory
 from windows_link_map import mapped_member_symbols
 
 
@@ -116,7 +120,39 @@ def replay_link_records(root, reads, verbose, map_text):
         "path": imported["path"], "sha256": imported["sha256"],
         "loadedMembers": ["repeated.dll"], "memberCandidates": imported["memberCandidates"],
     }})
-    return searches, mapped
+    return ordinary_trace, with_ordinary
+
+
+def qualify_packaged_inventory(root, trace, archives):
+    # Use the actual LLD-linked fixture PE in all four package slots. The
+    # Microsoft LINK identity stands in for metadata from a Windows runner.
+    binary = root / "fixture.exe"
+    digest = hashlib.sha256(binary.read_bytes()).hexdigest()
+    audit = {"executableSha256": digest, "coverage": MIXED_COVERAGE,
+             "linker": {"path": r"X:\fixture\link.exe", "version": "Microsoft (R) Incremental Linker Version 0.0",
+                        "sha256": hashlib.sha256(b"controlled Microsoft LINK metadata").hexdigest()},
+             "traceSha256": hashlib.sha256(trace.encode("utf-8")).hexdigest(),
+             "mapSha256": hashlib.sha256((root / "fixture.map").read_bytes()).hexdigest(),
+             "libraries": list(archives.values())}
+    fixture = WindowsSdkPackageTests()
+    try:
+        fixture.setUp()
+        stages = fixture.receipt["generations"][1]["stages"]
+        for name, row in stages.items():
+            fixture.stages[name] = binary
+            row.update(executableSha256=digest, linkInputs=audit)
+        fixture.package(require_link_inputs=True)
+        extracted = fixture.work / "extracted"
+        extract_sdk(fixture.archive, extracted)
+        moved = extracted.rename(fixture.work / "relocated Ω")
+        driver = runpy.run_path(str(moved / "bin/cowgol"))
+        manifest = driver["verify_package"](moved, check_host=False)
+        path = moved / driver["WINDOWS_LINK_INPUTS"]
+        recorded, = (row for row in manifest["files"] if row["path"] == path.name)
+        equal("packaged audit matches producer", verify_packaged_link_inputs(path, fixture.receipt["source"], stages),
+              recorded["sha256"])
+    finally:
+        fixture.doCleanups()
 
 
 def qualify(root):
@@ -174,10 +210,12 @@ __declspec(dllexport) int f_other(void) { return 19; }
     equal("imported DLLs", re.findall(r"DLL Name:\s+(\S+)", image), ["repeated.dll"])
     equal("selected import", bool(re.search(r"\bf_selected\b", image)), True)
     equal("unused import", bool(re.search(r"\bf_other\b", image)), False)
+    qualify_packaged_inventory(root, trace, evidence_by_archive)
     print(f"AMD64 PE, {len(original)} bytes, SHA-256 {hashlib.sha256(original).hexdigest()}")
     print("Both links matched. One ordinary member was selected. Five import-library members share a name.")
     print("Map-only, explicit-only and two mixed traces passed through the installed-archive inventory.")
     print("The mapped __imp_f_selected resolves to the f_selected object identified by GNU ar and objdump.")
+    print("The relocated fixture SDK preserved the full archive inventory for all four package slots.")
 
 
 if __name__ == "__main__":
