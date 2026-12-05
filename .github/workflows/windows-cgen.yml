@@ -102,7 +102,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $source = git rev-parse HEAD
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python tests/qualify_windows_sdk.py --archive "$sdk" --fixed-points "$points" --source-commit "$source" --output "$env:RUNNER_TEMP/windows-sdk-consumer.json"
+          python tests/qualify_windows_sdk.py --require-reproducible --archive "$sdk" --fixed-points "$points" --source-commit "$source" --output "$env:RUNNER_TEMP/windows-sdk-consumer.json"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           'sdk_checked=true' >> $env:GITHUB_OUTPUT
       - uses: actions/upload-artifact@v4

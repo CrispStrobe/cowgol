@@ -24,6 +24,15 @@ class WindowsConsumerTests(unittest.TestCase):
             path = Path(temporary) / "fixed-points.json"
             path.write_text(json.dumps(receipt))
             self.assertEqual(compare_fixed_points(path, source, stages, archive)["stageSha256"], stages)
+            repeated = copy.deepcopy(receipt)
+            repeated["seed"] = rows
+            repeated["generations"][0]["stages"] = copy.deepcopy(rows)
+            path.write_text(json.dumps(repeated))
+            compare_fixed_points(path, source, stages, archive, require_reproducible=True)
+            repeated["generations"][0]["stages"]["cowbe"]["executableSha256"] = "f" * 64
+            path.write_text(json.dumps(repeated))
+            with self.assertRaisesRegex(ValueError, "first generation"):
+                compare_fixed_points(path, source, stages, archive, require_reproducible=True)
             for keys, changed in [(("source", "commit"), "f" * 40), (("status",), "failed"),
                                   (("mode",), "rehearsal"), (("sdk", "size"), 999),
                                   (("sdk", "sha256"), "d" * 64),
