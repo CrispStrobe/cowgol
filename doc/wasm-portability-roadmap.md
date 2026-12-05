@@ -7,10 +7,10 @@ The approved next milestone is
 It extends the existing task IDs with Cgen desktop qualification/distribution,
 versioned full-EM native/Wasm runner and debugger contracts, complete browser
 Cowgol EM compilation and durable source-bound releases. The
-[current PLAN checkpoint](../PLAN.md#next-milestone-integrated-em44-and-desktop-delivery--3-december-2026)
-records integrated #63/#64/#58/#65 and aligned main/master, the separate EM22
-proposal and the Cgen buffered-close follow-up. Implementations and
-earlier receipts keep their own qualification boundaries.
+[current PLAN snapshot](../PLAN.md#snapshot) records current state and task
+order; dated #63/#64/#58/#65 and branch/PR history is retained in
+[HISTORY](../HISTORY.md). Implementations and earlier receipts keep their own
+qualification boundaries.
 
 | Existing task | Next milestone responsibility |
 | --- | --- |
@@ -84,9 +84,9 @@ This is the executable handoff behind [PLAN.md](../PLAN.md), created
 30 November 2026. All task cards below are OPEN unless their own status is
 explicitly changed with implementation and qualification evidence. A task's
 presence here does not claim that its feature works. Existing completed
-W1-W4 CP/M work remains recorded in PLAN.md.
+W1-W4 CP/M work remains recorded in HISTORY.md.
 
-The [30 November execution checkpoint](../PLAN.md#execution-checkpoint-30-november-2026)
+The [30 November execution checkpoint](../HISTORY.md#execution-checkpoint-30-november-2026)
 tracks the scoped P01/P03/A01/P04/D02/D01/C01/D03 review branches and their precise
 remaining gates. Their implementations are in progress; the task cards
 below retain the complete acceptance contracts. See the

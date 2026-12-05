@@ -30,7 +30,7 @@ zmac distribution/provenance and SDK attribution tasks.
 
 ## What this fork actually requires
 
-[A02/A03](../PLAN.md#a03-production-adoption-continuation-1-december-2026)
+[A02/A03](../HISTORY.md#a03-production-adoption-continuation-1-december-2026)
 already adopted `cowasm8080` and `cowasmz80` in the maintained native build,
 CLI and reusable CP/M WASM compiler, with the owned Z80 route also building
 the reference BIOS. zmac remains an explicit compatibility/reference choice

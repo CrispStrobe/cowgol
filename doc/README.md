@@ -44,7 +44,8 @@ The `brickwright/` make namespace and many guide filenames retain their historic
 ## Compatibility and qualification
 
 - [Qualification and regression workflow](qualification.md): what a passing check establishes, local execution commands, CI selection, corpus-driven fixes and artifact verification.
-- [Development plan](../PLAN.md): prioritized task index and completed portable-compiler foundation.
+- [Development plan](../PLAN.md): current state, execution order and scoped open tasks.
+- [Development history](../HISTORY.md): completed work, dated qualifications and superseded plans.
 - The [EM44](ack-em-backend.md) and [EM22](ack-em22-backend.md) guides cover the interpreter, native destinations, mixed Cowgol/C calls and destination-specific I/O.
 - The [shared toolchain roadmap](ack-em-roadmap.md) covers portable EM22/EM44 toolchains, exact 64-bit values, wider machine models and native64 outputs.
 - The [EM and desktop delivery milestones](ack-em-roadmap.md#integrated-em44-and-desktop-delivery) cover Cgen desktop SDKs, browser EM production and versioned releases. Linux RV64, FreeBSD and RP2350 remain use-case-gated follow-ons.
