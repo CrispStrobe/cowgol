@@ -199,21 +199,7 @@ def static_checks(bindir, work, report, model="em44"):
 # cowfe -g: one EM lin per statement line of the main source file. A line
 # without code (sub headers, `end loop`) has none; a loop head runs its line
 # again because the lin follows the loop label.
-LINES_PROGRAM = """include "cowgol.coh";
-
-sub square(n: uint16): (r: uint16) is
-    r := n * n;
-end sub;
-
-var i: uint16 := 1;
-var total: uint16 := 0;
-while i <= 3 loop
-    total := total + square(i);
-    i := i + 1;
-end loop;
-print_i16(total);
-print_nl();
-"""
+LINES_PROGRAM = (HERE / "source-lines.cow").read_text()
 LINES_STATIC = [4, 7, 8, 9, 10, 11, 13, 14]
 LINES_TRACE = [7, 8, 9] + [10, 4, 11, 9] * 3 + [13, 14]
 LINE_STOP = re.compile(r"line stop: event (\d+), instructions \d+, line (\d+), frame (\d+)")
