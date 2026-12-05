@@ -11,7 +11,7 @@ for m, t in pairs(midcodes) do
 	bynumber[t.id] = m
 end
 
-local hfp = io.open(outfilename, "w")
+local hfp = io.open(outfilename, "wb")
 
 hfp:write("static const char* terminals[] = {\n")
 hfp:write('\t"",\n')
