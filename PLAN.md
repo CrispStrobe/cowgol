@@ -34,7 +34,7 @@ Receipts: [Windows SDK](reports/windows-sdk-20261205/README.md) ·
 
 ## Now (do in this order)
 
-1. **WIN-X64-RUNTIME** — qualify the native LINK inventory, establish its coverage and review redistribution for the selected inputs.
+1. **WIN-X64-RUNTIME** — replay the four packaged stages on Windows x64, review unmatched or ambiguous [archive members](reports/windows-pe-20261205/link-audit/coff-archive-members.md), then record redistribution decisions for the selected inputs.
 2. **WIN-X64-RELEASE** — publish and verify a versioned Windows x64 SDK.
 3. **EM-RUN-1** — ship a versioned full-EM runner with a stable session contract.
 4. **EM-DEBUG** — add source maps, stepping and workspace inspection.

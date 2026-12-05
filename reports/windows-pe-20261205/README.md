@@ -82,6 +82,13 @@ receipt fields. A searched archive alone supplies no evidence of a contribution.
 Map evidence covers members with public or static symbols. Remaining member
 coverage and runtime redistribution are tracked in `WIN-X64-RUNTIME`.
 
+The [archive-member qualification](link-audit/coff-archive-members.md) records
+individual member offsets, sizes and hashes. It includes a cross-linked AMD64
+fixture, a survey of five Microsoft SDK and CRT libraries, and independent
+extractions from the SDK import library. The
+native SDK consumer replays the saved LINK log and map against the installed
+libraries for all four packaged stages.
+
 At [implementation ac01e0cd](https://github.com/CrispStrobe/cowgol/commit/ac01e0cd2957b03b828d8b463eddd05647bdee0e),
 the [clean Linux compiler rehearsal](link-audit/linux-fixed-points-ac01e0cd.json)
 matched the retained Windows run for all ten generated headers, both runtime
