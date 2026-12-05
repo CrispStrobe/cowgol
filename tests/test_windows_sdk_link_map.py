@@ -4,7 +4,7 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from windows_link_map import mapped_members
+from windows_link_map import mapped_members, mapped_member_symbols
 
 
 HEADER = " Address         Publics by Value              Rva+Base               Lib:Object"
@@ -44,6 +44,25 @@ class LinkMapTests(unittest.TestCase):
         self.assertEqual(mapped_members(trace, text), {
             r"C:\x64\member lib.lib": ["archive member.obj"],
             r"C:\sdk\import library.lib": ["system.dll"],
+        })
+        self.assertEqual(mapped_member_symbols(trace, text), {
+            r"C:\x64\member lib.lib": {"archive member.obj": ["included"]},
+            r"C:\sdk\import library.lib": {"system.dll": ["__imp_imported"]},
+        })
+
+    def test_only_public_symbol_names_can_disambiguate_members(self):
+        def row(name, origin):
+            return symbol(origin).replace("_my_symbol", name)
+
+        text = "\n".join([HEADER, row("__imp_Foo", "kernel32:KERNEL32.dll"),
+                          row("__imp_foo", "f i KERNEL32:kernel32.DLL"),
+                          row("__imp_Foo", "kernel32:KERNEL32.dll"),
+                          " entry point at 0001:00000010", " Static symbols",
+                          row("__imp_ignored", "kernel32:KERNEL32.dll"),
+                          row("_private", "libucrt:static.obj")])
+        self.assertEqual(mapped_member_symbols(TRACE, text), {
+            r"C:\SDK (x86)\um\x64\kernel32.lib": {"KERNEL32.dll": ["__imp_Foo", "__imp_foo"]},
+            r"C:\MS VC\libucrt.lib": {"static.obj": []},
         })
 
     def test_ambiguous_unqualified_but_exact_full_path_allowed(self):

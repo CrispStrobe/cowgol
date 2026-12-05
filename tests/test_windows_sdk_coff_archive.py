@@ -2,11 +2,12 @@
 
 import hashlib
 import sys
+import struct
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from windows_coff_archive import coff_archive_members
+from windows_coff_archive import coff_archive_members, coff_archive_symbols
 
 
 MAGIC = b"!<arch>\n"
@@ -48,6 +49,40 @@ class CoffArchiveTests(unittest.TestCase):
         self.assertEqual(coff_archive_members(MAGIC), [])
         data = MAGIC + record(b"//", b"") + record(b"/<ECSYMBOLS>/", b"hybrid symbols")
         self.assertEqual(coff_archive_members(data + record(b"/<HYBRIDMAP>/", b"hybrid map")), [])
+
+    def test_first_linker_directory_binds_exact_symbols_to_ordinary_offsets(self):
+        names = b"f\0__imp_f\0f\0f\0\x7fX\0x\0"
+        def index(offsets):
+            return record(b"/", struct.pack(">7I", 6, *offsets) + names)
+        second_directory = record(b"/", b"little-endian index deliberately opaque")
+        first_offset = len(MAGIC + index([0] * 6) + second_directory)
+        first = record(b"system.dll/", b"short import")
+        second_offset = first_offset + len(first)
+        data = MAGIC + index([first_offset, first_offset, second_offset, first_offset,
+                              first_offset, second_offset]) + second_directory
+        data += first + record(b"system.dll/", b"another import")
+        self.assertEqual(coff_archive_symbols(data), {
+            "f": [first_offset, second_offset], "__imp_f": [first_offset],
+            "\x7fX": [first_offset], "x": [second_offset]})
+
+    def test_absent_and_gnu64_directory_give_no_symbol_evidence(self):
+        for metadata in (b"", record(b"/SYM64/", b"gnu64"), record(b"//", b"") + record(b"/", b"later")):
+            self.assertEqual(coff_archive_symbols(MAGIC + metadata + record(b"one.obj/", b"x")), {})
+
+    def test_symbol_count_names_padding_and_real_member_offsets(self):
+        def archive(index):
+            return MAGIC + record(b"/", index) + record(b"x.obj/", b"x")
+        # GNU ar can include a NUL alignment byte inside its symbol-directory size.
+        pos = 8 + len(record(b"/", b"a" * 12))
+        self.assertEqual(coff_archive_symbols(archive(struct.pack(">2I", 1, pos) + b"ab\0\0")),
+                         {"ab": [pos]})
+        for index in (b"", b"\xff" * 4, struct.pack(">2I", 1, 8) + b"metadata\0",
+                      struct.pack(">2I", 1, pos + 1) + b"ab\0\0",
+                      struct.pack(">2I", 1, pos) + b"four",
+                      struct.pack(">2I", 1, pos) + b"\0ab\0",
+                      struct.pack(">2I", 1, pos) + b"X\0X\0"):
+            with self.subTest(index=index), self.assertRaises(ValueError):
+                coff_archive_symbols(archive(index))
 
     def test_malformed_or_external_members_rejected(self):
         valid = record(b"one.obj/", b"x")
