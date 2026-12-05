@@ -8,6 +8,10 @@ typedef string is [uint8];
 
 var inputfile: string := (0 as string);
 var outputfile: string := (0 as string);
+# -g: emit LINE midcodes for the statements of the main input file.
+var emit_lines: uint8 := 0;
+var pending_line: uint16 := 0;
+var last_line: uint16 := 0;
 
 typedef RegId is uint8; # FIXME
 typedef Word is uint8;
@@ -36,7 +40,7 @@ sub PrintFreeMemory() is
 end sub;
 
 sub SyntaxError() is
-	print("syntax error: cowfe [-Ipath] <infile> <outfile>\n");
+	print("syntax error: cowfe [-g] [-Ipath] <infile> <outfile>\n");
 	ExitWithError();
 end sub;
 
@@ -54,6 +58,8 @@ sub ParseArguments() is
 			if [arg] == 'I' then
 				arg := arg + 1;
 				LexerAddIncludePath(arg);
+			elseif ([arg] == 'g') and ([arg+1] == 0) then
+				emit_lines := 1;
 			else
 				SyntaxError();
 			end if;

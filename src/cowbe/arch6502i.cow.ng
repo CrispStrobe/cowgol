@@ -218,6 +218,8 @@ regdata param stacked;
 // --- Core stuff -----------------------------------------------------------
 
 gen STARTFILE();
+gen LINE();
+
 gen ENDFILE();
 
 gen LABEL():b

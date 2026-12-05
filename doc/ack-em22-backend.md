@@ -19,6 +19,9 @@ python3 scripts/build-em.py --model em22 --target pc86 --ack ACK/bin/ack -O -o h
 python3 scripts/build-em.py --model em22 --target msdos86 --ack ACK/bin/ack -O -o hello.com hello.cow
 ```
 
+Add `-g` for [source line information](ack-em-backend.md#source-line-information)
+that ACK's `em_int` can stop on.
+
 `ACK` is a staging tree of the CrispStrobe ACK fork with the `em22`, `cpm`,
 `pc86` and `msdos86` platforms. Like EM44, the Cowgol stages are built only for the host (`ncgen`)
 toolchain.

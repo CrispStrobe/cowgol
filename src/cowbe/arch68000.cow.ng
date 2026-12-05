@@ -277,6 +277,8 @@ regdata a5 compatible any;
 // --- Core things ----------------------------------------------------------
 
 gen STARTFILE();
+gen LINE();
+
 gen ENDFILE();
 
 gen LABEL():b uses all

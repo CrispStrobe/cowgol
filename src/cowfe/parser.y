@@ -54,7 +54,18 @@
 program ::= statements.
 
 statements ::= /* empty */.
-statements ::= statements statement.
+statements ::= statements stmtstart statement.
+
+/* Reduced with a statement's first token as the lookahead, so the lexer's
+ * line is the statement's own line. Generate() emits it before the
+ * statement's first code (a line without code emits nothing). Only the main
+ * input file's lines are recorded: included code carries no file marker. */
+stmtstart ::= .
+{
+	if (emit_lines != 0) and (current_file != nil) and (current_file.next == nil) then
+		pending_line := current_file.lineno;
+	end if;
+}
 
 /* --- Top-level statements ---------------------------------------------- */
 

@@ -191,6 +191,11 @@ regdata param;
 // --- Core things ----------------------------------------------------------
 
 gen STARTFILE();
+gen LINE():l
+{
+	InsN("lin", $l.line as int32);
+}
+
 gen ENDFILE();
 
 gen LABEL():b

@@ -196,6 +196,86 @@ def static_checks(bindir, work, report, model="em44"):
     return failures
 
 
+# cowfe -g: one EM lin per statement line of the main source file. A line
+# without code (sub headers, `end loop`) has none; a loop head runs its line
+# again because the lin follows the loop label.
+LINES_PROGRAM = """include "cowgol.coh";
+
+sub square(n: uint16): (r: uint16) is
+    r := n * n;
+end sub;
+
+var i: uint16 := 1;
+var total: uint16 := 0;
+while i <= 3 loop
+    total := total + square(i);
+    i := i + 1;
+end loop;
+print_i16(total);
+print_nl();
+"""
+LINES_STATIC = [4, 7, 8, 9, 10, 11, 13, 14]
+LINES_TRACE = [7, 8, 9] + [10, 4, 11, 9] * 3 + [13, 14]
+LINE_STOP = re.compile(r"line stop: event (\d+), instructions \d+, line (\d+), frame (\d+)")
+
+
+def line_static_checks(bindir, work, report, model):
+    """-g emits the source file's statement lines, and only with -g."""
+    failures = []
+    program = work / "lines.cow"
+    program.write_text(LINES_PROGRAM)
+    for lines in (True, False):
+        name = "lines-emitted" if lines else "no-lines-without-g"
+        module = work / ("lines-%d.e" % lines)
+        try:
+            build_em.compile_em(program, module, bindir, work=work, model=model, lines=lines)
+            emitted = [int(line.split()[1]) for line in module.read_text().splitlines()
+                       if line.split()[:1] == ["lin"]]
+            ok = emitted == (LINES_STATIC if lines else [])
+            detail = "" if ok else "lin %s" % emitted
+        except build_em.BuildError as error:
+            ok, detail = False, str(error)[-500:]
+        report["static"].append({"name": name, "pass": ok, "detail": detail})
+        if not ok:
+            failures.append("static:" + name)
+    return failures
+
+
+def line_live_checks(args, work, report):
+    """Stepping into from every event on ACK's em_int reproduces the line trace."""
+    interpreter = build_em.interpreter_for(args.ack)
+    program = work / "lines.cow"
+    program.write_text(LINES_PROGRAM)
+    module, image = work / "lines-live.e", work / "lines.em"
+    entry = {"name": "line-stops", "results": {}}
+    try:
+        build_em.compile_em(program, module, args.bindir, work=work, model=args.model, lines=True)
+        build_em.ack_build(args.ack, module, image, MODEL_CHECKS[args.model][1])
+    except build_em.BuildError as error:
+        entry["results"]["compile"] = {"pass": False, "detail": str(error)[-800:]}
+        report["live"].append(entry)
+        return ["line-stops:compile"]
+    trace, frames = [], []
+    for skip in range(len(LINES_TRACE) + 1):
+        result = subprocess.run([str(interpreter), "-E%d" % skip, "-Si", str(image)], cwd=work,
+                                capture_output=True, timeout=60, stdin=subprocess.DEVNULL)
+        if skip == 0 and result.returncode == 1 and b"bad option" in result.stderr:
+            report["skipped"].append({"name": "line-stops", "reason": "em_int has no line stops (-E/-S)"})
+            return []
+        stop = LINE_STOP.search(result.stderr.decode(errors="replace"))
+        if not stop:
+            break
+        trace.append(int(stop.group(2)))
+        frames.append(int(stop.group(3)))
+    ok = trace == LINES_TRACE and result.returncode == 0 and result.stdout.strip() == b"14"
+    entry["results"]["step-into"] = {"pass": ok, "detail": "" if ok else "trace %s" % trace}
+    callee = {frame for line, frame in zip(trace, frames) if line == 4}
+    deeper = len(callee) == 1 and frames and min(callee) < frames[0]
+    entry["results"]["callee-frame"] = {"pass": bool(deeper), "detail": "" if deeper else str(frames)}
+    report["live"].append(entry)
+    return ["line-stops:" + key for key, value in entry["results"].items() if not value["pass"]]
+
+
 def prepare_dos86(ack_source, ack, dosbox, directory, dependency_receipt=None):
     """Load the selected ACK harness and build its guest-status launcher once."""
     spec = importlib.util.spec_from_file_location(
@@ -313,8 +393,10 @@ def main():
     with tempfile.TemporaryDirectory(dir=args.output) as work:
         work = Path(work)
         failures = static_checks(args.bindir, work, report, args.model)
+        failures += line_static_checks(args.bindir, work, report, args.model)
         if args.ack:
             failures += live_checks(args, work, report)
+            failures += line_live_checks(args, work, report)
     report["failures"] = failures
     (args.output / "report.json").write_text(json.dumps(report, indent=1) + "\n")
     for item in report["static"]:
