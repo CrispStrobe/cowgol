@@ -2,6 +2,7 @@
 import hashlib
 from pathlib import Path
 import struct
+import subprocess
 import tempfile
 import unittest
 from unittest import mock
@@ -13,6 +14,25 @@ from test_windows_sdk_coff_archive import MAGIC, record
 
 
 class LinkInputTests(unittest.TestCase):
+    def test_native_link_help_usage_status_preserves_real_failures(self):
+        help_text = (b"Microsoft (R) Incremental Linker Version 14.44.35207.0\r\n"
+                     b"usage: LINK [options] [files]\r\n"
+                     b"      /VERBOSE[:LIB]\r\n")
+        for status in (0, 1, 1100):
+            with self.subTest(status=status), mock.patch.object(
+                    audit.subprocess, "run",
+                    return_value=subprocess.CompletedProcess(["link.exe", "/?"], status, help_text)):
+                self.assertEqual(audit._tool_output(["link.exe", "/?"], "."), help_text.decode())
+
+        failure = b"LINK : fatal error LNK1100\r\n"
+        for args, output in ((["/?"], failure), (["cowfe.obj"], help_text)):
+            command = ["link.exe", *args]
+            with self.subTest(command=command), mock.patch.object(
+                    audit.subprocess, "run",
+                    return_value=subprocess.CompletedProcess(command, 1100, output)):
+                with self.assertRaisesRegex(ValueError, "exited 1100"):
+                    audit._tool_output(command, ".")
+
     def test_member_paths_from_the_active_search_exclude_unused_libraries(self):
         trace = r"""
 Searching libraries
