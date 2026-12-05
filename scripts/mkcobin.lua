@@ -7,7 +7,7 @@ local outfilename = args[3]
 local midcodes = loadmidcodes(infilename)
 local bynumber = midcodesbyid(midcodes)
 
-local hfp = io.open(outfilename, "w")
+local hfp = io.open(outfilename, "wb")
 
 local function title(s)
 	return s:sub(1, 1):upper()..s:sub(2):lower()

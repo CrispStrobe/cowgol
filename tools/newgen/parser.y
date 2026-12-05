@@ -83,7 +83,7 @@ regdata(R) ::= regdata(R1) STACKED.
 
 rules ::= rules WORDSIZE ID(ID) SEMICOLON.
 {
-    machine_word = strdup(ID.u.string);
+    machine_word = ID.u.string;
 }
 
 /* --- Gen rules --------------------------------------------------------- */

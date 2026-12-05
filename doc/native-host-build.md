@@ -54,7 +54,7 @@ SC/EM/W64 IDs. No published native desktop release matrix is claimed here.
 | Linux AArch64 | Native `linux-native-arm64` passed on `ubuntu-24.04-arm` for frozen tree `1f106144`; the downloaded source/provider-bound artifact passes independent audit. | No dedicated Cowgol EM host cohort recorded here. | Native AArch64 execution is established; portable-host packages retain their own gates. | Qualify an extracted/relocated SDK, then publish versioned AArch64 binaries. |
 | macOS Intel x64 | Explicit `CC=cc`/`HOSTCC=cc` compatibility builds run compiler/bootstrap and generated native C tests. | No dedicated Cowgol EM host cohort recorded here. | Node on `macos-15-intel` is exercised. | Preserve existing execution; qualify extracted/relocated SDK and application distributions with the selected SDK/runtime. |
 | macOS ARM64 / Apple Silicon | Dedicated native Apple Clang Cgen cohort checks actual host, four fixed points, all native fixtures and Mach-O/runtime; qualification requires its actual receipt. | Planned EM host qualification. | No Apple Silicon/Safari device qualification inferred from Linux WebKit or Intel Node. | Complete the native ARM64 and extracted/relocated SDK gates, then versioned publication. |
-| Windows x64 | Clang 19.1.5 built and ran four AMD64 PE32+ stages on Windows 10.0.20348 at `a9a11bc8`, including compilation after relocation. [Native receipt](https://github.com/CrispStrobe/cowgol/blob/ac0478ba5299c377caabf6fc5a51f8b047453197/reports/windows-x64-cgen-20261204/windows-cgen-x64.json) | Planned EM host qualification. | Node on `windows-latest` is exercised for existing Wasm packages. | Qualify the combined STC89 source on Windows, then original-source regeneration and a downloadable Windows SDK. Native ARM64 has a separate gate. [STC89 rehearsal](https://github.com/CrispStrobe/cowgol/blob/1dab2037d732960a1f9bb6fdc62e3cea5814ac51/reports/windows-x64-cgen-20261204/stc89-rehearsal.md) |
+| Windows x64 | Clang 19.1.5 built and ran four AMD64 PE32+ stages on Windows 10.0.20348 at `a9a11bc8`, including compilation after relocation. [Native receipt](https://github.com/CrispStrobe/cowgol/blob/ac0478ba5299c377caabf6fc5a51f8b047453197/reports/windows-x64-cgen-20261204/windows-cgen-x64.json) | Planned EM host qualification. | Node on `windows-latest` is exercised for existing Wasm packages. | The combined STC89/BBC checkout passed the [native Windows gate](https://github.com/CrispStrobe/cowgol/actions/runs/47439838068/job/145414365656). Both [original-source generations](../reports/windows-cgen-fixed-points-20261205/README.md) reproduced the committed compiler C. The next delivery gate is an extracted Windows SDK. Native ARM64 has a separate gate. |
 | Windows ARM64 | Separate native provider/ABI/runtime work; x64 or emulated tests do not establish native support. | Planned host qualification. | No ARM64 result inferred from the current Windows runner. | Follow Windows x64 with an actual ARM64 package and native execution cohort. |
 
 Source contracts: [host compiler](../scripts/host-cc.py),
@@ -281,6 +281,23 @@ python tests/qualify_windows_cgen.py --output windows-x64.json
 The check inspects the PE headers, exercises the compiler and file-error
 paths, removes the original build directory, and compiles and runs a second
 program with the relocated stages. The receipt identifies the actual Windows
-host, compiler and executables. Original-source compiler regeneration on
-Windows, a packaged Windows SDK and native ARM64 execution belong to the
-[desktop roadmap](ack-em-roadmap.md#independent-delivery-milestones).
+host, compiler and executables.
+
+To reproduce the compiler from its original sources, use a clean checkout
+with LF line endings, Python 3.10 or later and Lua 5.4 on PATH. On an existing
+Windows machine, a fresh clone can select the required line endings with
+`git clone -c core.autocrlf=false`. From the x64 developer shell, choose a
+fresh filename for the result.
+
+```powershell
+python scripts/qualify_cgen_fixed_points.py --cc clang --lua lua --output "$env:TEMP/cowgol-fixed-points-01.json"
+```
+
+The command rebuilds the parser, midcode and instruction-selection headers,
+compiles four seed executables, then builds two successive generations from
+Cowgol. It compares the eight generated C files with the exact committed
+bootstrap bytes and uses the final tools to build and run the hello sample.
+The JSON records the host, source tree, toolchain, hashes and sample output.
+On Linux, the same command with `--rehearse` exercises the pipeline locally.
+See the [Windows results](../reports/windows-cgen-fixed-points-20261205/README.md)
+and the [desktop roadmap](ack-em-roadmap.md#independent-delivery-milestones).
