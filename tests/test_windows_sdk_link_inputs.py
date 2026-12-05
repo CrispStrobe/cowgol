@@ -92,7 +92,7 @@ Finished searching libraries
             stage.write_bytes(b"qualified")
             def relink(command, cwd):
                 self.assertEqual(cwd, root)
-                self.assertIn("/VERBOSE:LIB", command)
+                self.assertIn("/VERBOSE", command)
                 Path(command[command.index("-o") + 1]).write_bytes(b"different")
                 return ""
 

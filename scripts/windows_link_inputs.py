@@ -9,7 +9,7 @@ import tempfile
 
 
 def loaded_members(trace):
-    """Pair each /VERBOSE:LIB Loaded record with its full archive search path."""
+    """Pair each Loaded record with its full archive search path."""
     current = None
     selected = {}
     for line in trace.splitlines():
@@ -83,7 +83,7 @@ def audit_stage_link(compiler, flags, source, expected_exe, cwd):
     with tempfile.TemporaryDirectory(prefix="cowgol-link-audit-") as temporary:
         audited = Path(temporary) / expected_exe.name
         trace = _tool_output([compiler, *flags, "-fuse-ld=link", "-v", source, "-o", audited,
-                              "-Xlinker", "/VERBOSE:LIB"], cwd)
+                              "-Xlinker", "/VERBOSE"], cwd)
         if audited.read_bytes() != expected_exe.read_bytes():
             raise ValueError(f"audited link differs from {expected_exe.name}")
         digest = _digest(audited)
@@ -105,5 +105,5 @@ def audit_stage_link(compiler, flags, source, expected_exe, cwd):
                  for path, members in selected.items()]
     return {"executableSha256": digest, "linker": {"path": str(linker), "version": version[0],
                                                   "sha256": _digest(linker)},
-            "coverage": "Unique member names reported as Loaded by Microsoft LINK /VERBOSE:LIB",
+            "coverage": "Unique member names reported as Loaded by Microsoft LINK /VERBOSE",
             "libraries": libraries}
