@@ -38,7 +38,7 @@ stage, runtime and interpreter relative to its own package URL.
 ## Select the standalone full EM interpreter
 
 A browser or Node application can link with one ACK SDK and execute the
-resulting image with another ACK release's standalone interpreter. Extract
+resulting image with a separately packaged ACK interpreter. Extract
 the full EM runner ZIP into a sibling `runner/` directory and change the
 runner import in the example above. The compiler continues to load from
 `ack/`. The runner loads its own worker, JavaScript glue and Wasm from
@@ -52,7 +52,7 @@ The qualified runner reads version 3 load images for EM22 (two-byte words
 and pointers) and EM44 (four-byte words and pointers). A runner handles
 one active request. To stop it, pass an `AbortController`'s signal as
 `runner.run({ artifact }, { signal })` and call `controller.abort()`.
-The active request rejects with `ABORTED`; a subsequent call on the same
+The active request rejects with `ABORTED`. A subsequent call on the same
 runner starts a fresh guest. Call `runner.dispose()` when finished.
 
 Both qualification commands accept the extracted directory and its clean

@@ -41,11 +41,17 @@ qualification](../em-counted-budget-20261204/README.md).
 [Chromium](chromium.json) · [Firefox](firefox.json) · [WebKit](webkit.json) ·
 [Native Linux](linux-x86_64.json) · [Chromium with the general compiler pinned in CI](ci-compiler-chromium.json)
 
+The [package-selection control](package-selection.json) ran the same EM44
+image with the standalone and compiler-bundled interpreters. Their JavaScript
+glue, Wasm and eleven lines of output were byte-identical. The worker returned
+a different manifest and source revision for each. Checking the bundled
+result against the independently selected runner rejected it.
+
 ## Replay
 
 | Input | Source revision | Download | Archive SHA-256 |
 | --- | --- | --- | --- |
-| Cowgol Wasm compiler | `981f4fdf669b0d450cce0c3df240756d9cad21a7` | [Cowgol tools artifact](https://api.github.com/repos/CrispStrobe/cowgol/actions/artifacts/15848944149/zip) | `2a83e010d9650961d8c6829bf69a994c718ad45ae26fbe37137e3c17214d91a2` |
+| Cowgol Wasm compiler | `981f4fdf669b0d450cce0c3df240756d9cad21a7` | [Retained Cowgol tools ZIP](cowgol-em-wasm-tools.zip) | `2a83e010d9650961d8c6829bf69a994c718ad45ae26fbe37137e3c17214d91a2` |
 | ACK compiler with distinct optimization levels | `e39af78ebfc9d8e47c88824fe036ff2afb4d8749` | [Reduced external-EM ZIP](https://github.com/CrispStrobe/ack/blob/9dd7c7166d8e039022fcda7c0965c6bf575dd21d/doc/audit/2026-12-04/combined-external-em/ack-external-em-wasm.zip) | `77eb5226db9990bef9ec6c513916a6f3a290384880d0401d84797e9f968cfe9d` |
 | General ACK compiler used in CI | `5c3397562c445045bc0b906ef22dd87c2696dc59` | [Release ZIP](https://github.com/CrispStrobe/ack/releases/download/brickwright-wasm-5c3397562c445045bc0b906ef22dd87c2696dc59/ack-wasm.zip) | `d771df54b729323ff66ff60f0c8a6478c58b7c3dfe46df85f41c8a82e53b6306` |
 | ACK Wasm runner | `85c8e4140dec6c7f978236703427a6a7e2772f50` | [Standalone ZIP](https://github.com/CrispStrobe/ack/blob/85ff56357d4283d1d6e68e2af95bdc4266e1463e/doc/audit/2026-12-04/standalone-em-runner/combined-85c8e414/ack-em-runner-wasm.zip) | `82d939cc1f4f5a78098ca410d216da3d3efaf8a382ed8161058587a97baa39b0` |

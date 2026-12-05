@@ -1,0 +1,29 @@
+{
+  "imageSha256": "820d133d5c57880ca29a788d7feebf9b1e04cc5ca5981b60d0835f6dc6e67754",
+  "runs": [
+    {
+      "package": "runner",
+      "manifestSha256": "806563fcfa8359696d5a7d37d444d7a330401b23d11c4f52add8d16530dbed60",
+      "source": "85c8e4140dec6c7f978236703427a6a7e2772f50",
+      "interpreter": {
+        "moduleSha256": "4f77f28cf7c9c45387ea2fdbd0c7202cb2482182fb907b76bed4ffde122299cd",
+        "wasmSha256": "0276f4402a0ea45c859d2a87f31d2ae9fd364aa3edba29eddf63b0244dc645ab"
+      },
+      "exitCode": 0,
+      "stdoutSha256": "2e173fd709a1c0978d5490db08d089c5b36ba50f51f84f93480a6359aefc5b2e",
+      "acceptedAsStandalone": true
+    },
+    {
+      "package": "ack-reduced",
+      "manifestSha256": "dfda7e47e3a7575a41996d5cb907b087333fd8858287f27f8b422e8250af9c02",
+      "source": "e39af78ebfc9d8e47c88824fe036ff2afb4d8749",
+      "interpreter": {
+        "moduleSha256": "4f77f28cf7c9c45387ea2fdbd0c7202cb2482182fb907b76bed4ffde122299cd",
+        "wasmSha256": "0276f4402a0ea45c859d2a87f31d2ae9fd364aa3edba29eddf63b0244dc645ab"
+      },
+      "exitCode": 0,
+      "stdoutSha256": "2e173fd709a1c0978d5490db08d089c5b36ba50f51f84f93480a6359aefc5b2e",
+      "acceptedAsStandalone": false
+    }
+  ]
+}
