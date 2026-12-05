@@ -99,3 +99,22 @@ An independent Clang/LLD 19.1.7 PE link on Linux produced byte-identical
 observations. The map rows are retained in
 [the parser regression](../../tests/test_windows_sdk_link_map.py).
 The Microsoft LINK qualification runs on Windows Server 2022.
+
+### Packaged-stage receipt check
+
+At [b85c64ca](https://github.com/CrispStrobe/cowgol/commit/b85c64cad087b815c4f62f8dabd5a0b058ab149b),
+the consumer requires producer link evidence for each packaged stage when the
+audit is requested. Replaying the archived 394,535-byte Windows SDK passed the
+PE reproducibility check. The strict audit rejected its missing cowfe link
+record. On Linux, 38 focused tests passed and three Windows process tests
+were skipped.
+
+The [clean fixed-point run](link-audit/linux-fixed-points-b85c64ca.json)
+matched all ten headers, both runtime objects, the eight generated compiler C
+outputs and the sample C from the retained native Windows build. It ran
+`Hello, world!` with exit status zero. The
+[complete Linux SDK run](link-audit/linux-sdk-b85c64ca.json) passed all 51
+executions and ten failure controls. Both builds produced a 753,488-byte ZIP
+with SHA-256 `acefa11d46d3dccb004595b646148273b64e1d3e3c9dffefb3663dfd35f452e2`.
+The [native Windows workflow for this source](https://github.com/CrispStrobe/cowgol/actions/runs/47535570909)
+qualifies the Microsoft toolchain and the two consumer links separately.
