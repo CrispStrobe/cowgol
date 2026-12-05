@@ -19,3 +19,7 @@ reports/bbc-ca65-20261204/download/bbc-disk.json -text
 
 # Preserve native Windows and Linux qualification receipts as downloaded.
 reports/windows-cgen-fixed-points-20261205/*.json -text
+
+# Preserve the exact Windows SDK qualification downloads and receipts.
+reports/windows-sdk-20261205/*.json -text
+reports/windows-sdk-20261205/*.zip binary
