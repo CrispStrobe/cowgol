@@ -53,7 +53,8 @@ Finished searching libraries
             linker = root / "link.exe"
             linker.touch()
             with mock.patch.object(audit.shutil, "which", return_value=str(linker)) as locate:
-                self.assertEqual(audit._invoked_linker(' "C:\\VS Tools\\link.exe" -out:stage.exe'), linker)
+                actual = audit._invoked_linker(' "C:\\VS Tools\\link.exe" -out:stage.exe')
+                self.assertTrue(actual.samefile(linker))
             locate.assert_called_once_with(r"C:\VS Tools\link.exe")
 
     def test_identical_output_binds_library_and_linker_files(self):
