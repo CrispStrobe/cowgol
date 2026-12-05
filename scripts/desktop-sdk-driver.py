@@ -14,6 +14,7 @@ import os
 from pathlib import Path, PurePosixPath
 import platform
 import re
+import runpy
 import selectors
 import shlex
 import shutil
@@ -77,9 +78,15 @@ def file_record(path):
             "executable": bool(path.stat().st_mode & 0o111)}
 
 
+def stage_filename(name, system):
+    return name + ".exe" if system == "Windows" else name
+
+
 def required_paths(system):
     result = {"bin/cowgol", "COPYING", "examples/helloworld.cow", "BUILD.json", "README.txt"}
-    result.update("libexec/" + name for name in TOOLS)
+    result.update("libexec/" + stage_filename(name, system) for name in TOOLS)
+    if system == "Windows":
+        result.add("libexec/cgen_pe.py")
     result.update("rt/" + name for name in COMMON_RUNTIME)
     result.update("rt/cgen/" + name for name in CGEN_RUNTIME)
     if system == "Linux":
@@ -91,10 +98,21 @@ def required_paths(system):
 def verify_native(path, system, arch):
     """Boundedly inspect a native executable; this does not execute it."""
     path = regular_file(path)
+    arch = architecture(arch)
+    if system == "Windows":
+        if arch != "x86_64":
+            raise SDKError("the Windows SDK requires AMD64 PE32+ executables")
+        # Load the verifier shipped alongside this driver, including when a
+        # source-tree caller inspects a different SDK. Avoid writing bytecode.
+        driver = Path(__file__).resolve()
+        helper = (driver.parents[1] / "libexec/cgen_pe.py" if driver.name == "cowgol"
+                  else driver.with_name("cgen_pe.py"))
+        checker = runpy.run_path(str(helper))
+        checker["pe_x64"](path)
+        return
     if not path.stat().st_mode & 0o111:
         raise SDKError(f"native program is not executable: {path}")
     data = path.read_bytes()
-    arch = architecture(arch)
     if system == "Linux":
         if (len(data) < 64 or data[:7] != b"\x7fELF\x02\x01\x01" or
                 struct.unpack_from("<HHI", data, 16) != (2, {"x86_64": 62, "aarch64": 183}[arch], 1)):
@@ -199,11 +217,25 @@ def verify_native(path, system, arch):
         raise SDKError(f"unsupported desktop system: {system}")
 
 
+def require_native_windows_x64():
+    import ctypes
+    from ctypes import wintypes
+
+    process, native = wintypes.USHORT(), wintypes.USHORT()
+    if not ctypes.windll.kernel32.IsWow64Process2(
+            wintypes.HANDLE(-1), ctypes.byref(process), ctypes.byref(native)):
+        raise ctypes.WinError()
+    if process.value != 0 or native.value != 0x8664:
+        raise SDKError("the Windows SDK requires native x64 Python on a Windows x64 host")
+
+
 def copied_sources(system):
     paths = {"bin/cowgol": "scripts/desktop-sdk-driver.py", "COPYING": "COPYING",
              "examples/helloworld.cow": "examples/helloworld.cow"}
     paths.update(("rt/" + name, "rt/" + name) for name in COMMON_RUNTIME)
     paths.update(("rt/cgen/" + name, "rt/cgen/" + name) for name in CGEN_RUNTIME)
+    if system == "Windows":
+        paths["libexec/cgen_pe.py"] = "scripts/cgen_pe.py"
     if system == "Linux":
         paths["libexec/host-cc.py"] = "scripts/host-cc.py"
         paths.update(("licenses/" + name, "rt/cgen-host/" + name)
@@ -212,7 +244,7 @@ def copied_sources(system):
 
 
 def verify_build_record(root, manifest, inventory):
-    build = json.loads(regular_file(root / "BUILD.json", limit=MAX_MANIFEST_BYTES).read_text(),
+    build = json.loads(regular_file(root / "BUILD.json", limit=MAX_MANIFEST_BYTES).read_text(encoding="utf-8"),
                        object_pairs_hook=no_duplicate_members)
     if (not isinstance(build, dict) or type(build.get("schemaVersion")) is not int or build["schemaVersion"] != 1 or
             build.get("source") != manifest["source"] or build.get("provider") != manifest["provider"]):
@@ -254,12 +286,16 @@ def verify_build_record(root, manifest, inventory):
         if (point.get("ncgenEqualsNncgenEqualsBootstrap") is not True or name not in sources or
                 point.get("sha256") != sources[name]["sha256"]):
             raise SDKError("desktop SDK bootstrap record disagrees with its source inventory")
+        if manifest["host"]["system"] == "Windows":
+            image = inventory["libexec/" + stage + ".exe"]
+            if point.get("executableSha256") != image["sha256"]:
+                raise SDKError(f"packaged {stage} differs from its final Windows generation")
 
 
 def verify_package(root, *, check_host=True):
     root = Path(root).resolve(strict=True)
     manifest_path = regular_file(root / "manifest.json", limit=MAX_MANIFEST_BYTES)
-    manifest = json.loads(manifest_path.read_text(), object_pairs_hook=no_duplicate_members)
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"), object_pairs_hook=no_duplicate_members)
     if (not isinstance(manifest, dict) or type(manifest.get("schemaVersion")) is not int or
             manifest["schemaVersion"] != 1 or manifest.get("product") != PRODUCT):
         raise SDKError("unsupported desktop SDK manifest")
@@ -269,13 +305,18 @@ def verify_package(root, *, check_host=True):
                 for key in ("commit", "tree"))):
         raise SDKError("desktop SDK requires a clean source commit and tree identity")
     host = manifest.get("host")
-    if not isinstance(host, dict) or host.get("system") not in ("Linux", "Darwin") or not isinstance(host.get("architecture"), str):
+    if not isinstance(host, dict) or host.get("system") not in ("Linux", "Darwin", "Windows") or not isinstance(host.get("architecture"), str):
         raise SDKError("desktop SDK has an unsupported host identity")
     system, arch = host["system"], architecture(host["architecture"])
+    if system == "Windows" and arch != "x86_64":
+        raise SDKError("the Windows SDK requires x86_64")
     if check_host and (platform.system() != system or architecture(platform.machine()) != arch):
         raise SDKError(f"desktop SDK host mismatch: requires {system}/{arch}, observed {platform.system()}/{platform.machine()}")
+    if check_host and system == "Windows":
+        require_native_windows_x64()
     provider = manifest.get("provider")
-    expected_profile = {"Linux": "clang-lld-static-musl", "Darwin": "apple-clang"}[system]
+    expected_profile = {"Linux": "clang-lld-static-musl", "Darwin": "apple-clang",
+                        "Windows": "windows-clang-msvc"}[system]
     if (not isinstance(provider, dict) or provider.get("profile") != expected_profile or
             "architecture" in provider and architecture(provider["architecture"]) != arch):
         raise SDKError("desktop SDK provider profile does not match its host")
@@ -300,6 +341,7 @@ def verify_package(root, *, check_host=True):
     missing = required_paths(system) - inventory.keys()
     if missing:
         raise SDKError("desktop SDK omits required payloads: " + ", ".join(sorted(missing)))
+    windows_stages = {"libexec/" + name + ".exe" for name in TOOLS}
     actual = set()
     for directory, directories, filenames in os.walk(root, followlinks=False):
         for name in directories:
@@ -314,7 +356,12 @@ def verify_package(root, *, check_host=True):
             if relative not in inventory:
                 raise SDKError(f"desktop SDK contains an unlisted file: {relative}")
             expected = {key: inventory[relative][key] for key in ("size", "sha256", "executable")}
-            if file_record(path) != expected:
+            record = file_record(path)
+            if system == "Windows":
+                # ZIP executable roles survive ordinary Windows extraction even
+                # though NTFS does not expose POSIX executable permission bits.
+                record["executable"] = relative == "bin/cowgol" or relative in windows_stages
+            if record != expected:
                 raise SDKError(f"desktop SDK payload identity differs: {relative}")
     if actual != inventory.keys():
         raise SDKError("desktop SDK inventory refers to absent files")
@@ -322,7 +369,7 @@ def verify_package(root, *, check_host=True):
     if not inventory["bin/cowgol"]["executable"]:
         raise SDKError("desktop SDK entrypoint is not executable")
     for name in TOOLS:
-        verify_native(root / "libexec" / name, system, arch)
+        verify_native(root / "libexec" / stage_filename(name, system), system, arch)
     return manifest
 
 
@@ -368,6 +415,10 @@ def process_environment():
                  "CC_PRINT_OPTIONS_FILE", "CC_PRINT_HEADERS_FILE", "CC_PRINT_PROC_STAT_FILE",
                  "SDKROOT", "MACOSX_DEPLOYMENT_TARGET"):
         environment.pop(name, None)
+    if os.name == "nt":
+        # Keep INCLUDE, LIB and PATH from the selected VS development shell.
+        for name in ("CL", "_CL_", "LINK", "_LINK_"):
+            environment.pop(name, None)
     return environment
 
 
@@ -530,6 +581,8 @@ def compile_source(root, manifest, source, destination, *, emit="native", includ
             inputs.append(named_input(selected[0]))
         elif system == "Linux":
             selected = [sys.executable, str(root / "libexec/host-cc.py")]
+        elif system == "Windows":
+            raise SDKError("Windows SDK native output requires explicit --cc clang")
         else:
             raise SDKError("Apple SDK native output requires explicit --cc /usr/bin/clang")
         check_destination(destination, root, inputs + protected)
@@ -543,6 +596,12 @@ def compile_source(root, manifest, source, destination, *, emit="native", includ
             protected.append(Path(live_sdk["path"]))
             check_destination(destination, root, inputs + protected)
             selected += ["-isysroot", live_sdk["path"]]
+        elif system == "Windows":
+            selected += ["--no-default-config"]
+            version = run(selected + ["--version"], cwd=source.parent)
+            if not re.search(rb"^clang version ", version, re.MULTILINE) or not re.search(
+                    rb"^Target:\s+x86_64-[^-\s]+-windows-msvc[0-9.]*\s*$", version, re.MULTILINE):
+                raise SDKError("Windows SDK requires Clang targeting x86_64 Windows MSVC")
     destination.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".cowgol-sdk-", dir=destination.parent) as directory:
         work = Path(directory)
@@ -555,14 +614,15 @@ def compile_source(root, manifest, source, destination, *, emit="native", includ
             raise SDKError("include paths must name existing directories")
         if any(any(ord(character) < 32 or ord(character) == 127 for character in str(path)) for path in paths):
             raise SDKError("include paths must not contain control characters")
-        flags = ["-I" + str(path) + "/" for path in reversed(list(dict.fromkeys(paths)))]
+        flags = ["-I" + path.as_posix() + "/" for path in reversed(list(dict.fromkeys(paths)))]
         cob, coo, generated = (work / ("program." + suffix) for suffix in ("cob", "coo", "c"))
-        stdout = run([root / "libexec/cowfe", *flags, source, cob], cwd=work)
+        stages = {name: root / "libexec" / stage_filename(name, system) for name in TOOLS}
+        stdout = run([stages["cowfe"], *flags, source, cob], cwd=work)
         inputs.extend(parse_frontend_inputs(stdout, source, work))
         check_destination(destination, root, inputs + protected)
         identities = {path: hashlib.sha256(path.read_bytes()).hexdigest() for path in inputs}
-        run([root / "libexec/cowbe", cob, coo], cwd=work)
-        run([root / "libexec/cowlink", "-o", generated, coo], cwd=work)
+        run([stages["cowbe"], cob, coo], cwd=work)
+        run([stages["cowlink"], "-o", generated, coo], cwd=work)
         content = regular_file(generated).read_bytes()
         marker = b'#include "cowgol.h"\n'
         if not content.startswith(marker):
@@ -575,7 +635,7 @@ def compile_source(root, manifest, source, destination, *, emit="native", includ
             candidate = generated
             candidate.chmod(0o644)
         else:
-            candidate = work / "program"
+            candidate = work / stage_filename("program", system)
             run([*selected, *C_FLAGS, generated, "-o", candidate], cwd=work)
             verify_native(candidate, system, arch)
         for path, digest in identities.items():
@@ -599,7 +659,7 @@ def main(argv=None):
     parser.add_argument("-o", "--output", type=Path)
     parser.add_argument("--emit", choices=("c", "native"), default="native")
     parser.add_argument("-I", "--include", action="append", type=Path, default=[])
-    parser.add_argument("--cc", help="explicit compiler executable (required for Apple native output)")
+    parser.add_argument("--cc", help="explicit compiler executable (required for Windows and Apple native output)")
     select = parser.add_mutually_exclusive_group()
     select.add_argument("--verify", action="store_true", help="verify every packaged file and native host")
     select.add_argument("--describe", action="store_true", help="print the validated SDK manifest")
