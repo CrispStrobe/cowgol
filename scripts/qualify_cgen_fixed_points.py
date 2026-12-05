@@ -14,6 +14,7 @@ import tempfile
 
 from cgen_pe import pe_x64
 from cgen_source_headers import generate_headers
+from package_windows_sdk import package
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -168,16 +169,28 @@ def qualify(args, work, receipt):
         receipt["verifiedImageFormat"] = "AMD64 PE32+ executable"
     if checkout() != source:
         raise ValueError("source checkout changed during qualification")
+    if args.sdk_output is not None:
+        receipt["sdk"] = package(ROOT, previous, receipt, args.sdk_output, checkout)
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True, help="fresh path for the success or failure JSON receipt (use a new path for every run)")
+    parser.add_argument("--sdk-output", type=Path, help="write a new SDK ZIP from the qualified Windows x64 stages")
     parser.add_argument("--cc", default="clang", help="native Clang executable")
     parser.add_argument("--lua", default="lua", help="Lua executable for source generators")
     parser.add_argument("--rehearse", action="store_true",
                         help="test the same generation pipeline without claiming native Windows x64 qualification")
     args = parser.parse_args(argv)
+    if args.sdk_output is not None:
+        if args.rehearse:
+            parser.error("--sdk-output requires native Windows x64 qualification")
+        if args.sdk_output.resolve() == args.output.resolve():
+            parser.error("SDK and receipt destinations must differ")
+        if args.sdk_output.resolve().is_relative_to(ROOT):
+            parser.error("stage the SDK outside the checkout so its source stays clean")
+        if os.path.lexists(args.sdk_output) or not args.sdk_output.parent.is_dir():
+            parser.error("--sdk-output requires a fresh path in an existing directory")
     if os.path.lexists(args.output):
         print(f"receipt path already exists: {args.output}", file=sys.stderr)
         return 1
