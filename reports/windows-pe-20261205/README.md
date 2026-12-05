@@ -1,0 +1,26 @@
+# Windows x64 image reproducibility and library provenance
+
+[PR #110](https://github.com/CrispStrobe/cowgol/pull/110) continues the
+[relocatable SDK qualification](../windows-sdk-20261205/README.md).
+
+## Comparison with the earlier SDK
+
+The [archived SDK inspection](previous-sdk-imports.json) binds the executable
+hashes to the original Windows ZIP and native producer. All four stages
+import KERNEL32.dll and have an empty delay-load directory. The Python
+reader and GNU objdump 2.44 agreed on the DLL names and directory state.
+The old producer recorded different PE hashes for the two builds of its
+sample.
+
+## Linux compatibility
+
+At [implementation 38cef8dd](https://github.com/CrispStrobe/cowgol/commit/38cef8dda3b2f723971770459bd736394efd6ecd),
+Clang 19.1.7 and Lua 5.4.8 regenerated the headers, both runtime objects
+and both generations of all four compiler C files. Their hashes matched
+the previous Windows qualification. The final generation built and ran
+the hello sample with the expected output. The [Linux receipt](linux-fixed-points.json)
+identifies the checkout and toolchain.
+
+A [fresh public SDK 0.1.0 download](linux-0.1.0-download.json) reproduced
+the published Linux x86-64 archive and sample executable digests. The sample
+was built and run from the relocated SDK.
