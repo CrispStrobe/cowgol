@@ -8,20 +8,17 @@ includes the Windows work from #104 and the STC89 and BBC changes.
 [PR #105](https://github.com/CrispStrobe/cowgol/pull/105) records the four
 verified downloads of the published Linux and macOS SDK.
 
-The next SC04 task is to regenerate the compiler from the original Cowgol
-sources on native Windows x64. Acceptance requires the following evidence.
+The native Windows x64 SC04 source-regeneration gate passed. On Server 2022,
+Clang 19.1.5 built the four seed stages. The source generators rebuilt all
+eight headers. Two successive generations then emitted the exact committed C
+for `cowfe`, `cowbe`, `cowlink` and `cowwrap`. The final stages built and
+ran the hello sample. The [receipts and cross-host comparison](reports/windows-cgen-fixed-points-20261205/README.md)
+identify the clean checkout, toolchain and source hashes.
 
-1. Build the parser, instruction-selection and midcode headers from their
-   maintained source inputs on the Windows host.
-2. Compile the four Cgen bootstraps with MSVC-target Clang, use those stages
-   to build a first generation from Cowgol, then use the first generation to
-   build a second one. Compare both generated C files for each stage with
-   the corresponding checked-in bootstrap, byte for byte.
-3. Use the final stages to build and run a sample. Record the checkout,
-   host, tool versions and observed stage/output hashes in the Windows job.
-
-The subsequent Windows SDK milestone adds extraction, relocation and
-compilation using the packaged tools. Native ARM64 requires its own runner.
+The next Windows SDK task is to package the rebuilt stages and runtime,
+extract and relocate the archive, and use the packaged driver to compile
+and run a sample. Windows PE reproducibility and native ARM64 qualification
+also remain open.
 
 ## Windows x64 Cgen compiler stages
 
