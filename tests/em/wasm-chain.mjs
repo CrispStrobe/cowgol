@@ -4,9 +4,11 @@
 //
 //   node tests/em/wasm-chain.mjs PLAN.json RESULTS.json
 //
-// The plan names both packages, the output directory and every program:
+// The plan names the Cowgol and ACK compiler packages, an optional standalone
+// full EM runner, the output directory and every program:
 // {name, model, filename, source, files, targets: [{target, optimize, expected}]}.
 // expected is latin1 text; null means build only.
+import { checkRunnerResult } from './runner-identity.mjs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
@@ -19,10 +21,11 @@ const cowgolURL = pathToFileURL(resolve(plan.cowgolPackage) + '/');
 const ackURL = pathToFileURL(resolve(plan.ackPackage) + '/');
 const { compileCowgolEm, cowgolEmModels } = await import(new URL('cowgol-em.mjs', cowgolURL));
 const { createCompiler } = await import(new URL('ack.mjs', ackURL));
-const { createEmRunner } = await import(new URL('em.mjs', ackURL));
+const runnerURL = plan.runnerPackage ? pathToFileURL(resolve(plan.runnerPackage) + '/') : ackURL;
+const { createEmRunner } = await import(new URL('em.mjs', runnerURL));
 const { createCpmRunner } = await import(new URL('cpm.mjs', ackURL));
 const runtime = JSON.parse(await readFile(new URL('runtime.json', cowgolURL), 'utf8'));
-const emRunner = createEmRunner({ baseURL: ackURL, timeoutMs: 60000 });
+const emRunner = createEmRunner({ baseURL: runnerURL, timeoutMs: 60000 });
 const cpmRunner = createCpmRunner({ baseURL: ackURL, timeoutMs: 60000 });
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const latin1 = bytes => Buffer.from(bytes).toString('latin1');
@@ -88,6 +91,14 @@ for (const program of plan.programs) {
         continue;
       }
       const run = await (target === 'cpm' ? cpmRunner : emRunner).run({ artifact });
+      if (target !== 'cpm') {
+        if (run.model !== program.model) throw new Error(`expected ${program.model} from full EM runner, got ${run.model}`);
+        detail.runnerModel = run.model;
+        if (plan.runnerPackage) {
+          checkRunnerResult(run, program.model, plan.runnerIdentity);
+          detail.runnerManifestSha256 = run.manifestSha256;
+        }
+      }
       const stdout = latin1(run.stdout);
       // ACK's CP/M has no exit status; the interpreter's must be zero.
       const ok = stdout === expected && (target === 'cpm' || run.exitCode === 0);

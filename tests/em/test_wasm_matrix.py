@@ -44,7 +44,8 @@ class WasmMatrix(unittest.TestCase):
             if target["expected"] is None:
                 cell["built"] = True
             else:
-                cell.update(executed=True, stdoutSha256=hashlib.sha256(target["expected"].encode("latin1")).hexdigest())
+                cell.update(executed=True, runnerModel="em44",
+                            stdoutSha256=hashlib.sha256(target["expected"].encode("latin1")).hexdigest())
             row["results"][key] = cell
         return row
 
@@ -86,6 +87,30 @@ class WasmMatrix(unittest.TestCase):
         del row["results"]["em44-O"]
         with self.assertRaisesRegex(ValueError, "missing.*em44-O"):
             CHECK.verify_matrix("em44", self.plan, [row], self.work)
+
+    def test_execution_binds_both_full_em_results_to_the_standalone_runner(self):
+        row = self.receipt()
+        digest = "a" * 64
+        for key in ("em44", "em44-O"):
+            row["results"][key]["runnerManifestSha256"] = digest
+        CHECK.verify_matrix("em44", self.plan, [row], self.work, digest)
+        for key in ("em44", "em44-O"):
+            for field, value in (("runnerManifestSha256", None), ("runnerManifestSha256", "f" * 64),
+                                 ("runnerModel", "em22")):
+                changed = copy.deepcopy(row)
+                changed["results"][key][field] = value
+                with self.subTest(key=key, field=field), self.assertRaisesRegex(ValueError, "full EM runner"):
+                    CHECK.verify_matrix("em44", self.plan, [changed], self.work, digest)
+
+    def test_runner_package_and_source_pin_must_be_paired(self):
+        command = [sys.executable, str(SCRIPT), "--cowgol-package", ".", "--ack-package", ".",
+                   "--only", "edges", "--node", str(self.work / "absent-node")]
+        for option in (["--runner-package", "."], ["--runner-revision", "a" * 40]):
+            with self.subTest(option=option):
+                run = subprocess.run(command + option, capture_output=True, text=True)
+                self.assertEqual(run.returncode, 2)
+                self.assertIn("--runner-package", run.stderr)
+                self.assertIn("--runner-revision", run.stderr)
 
     def test_compile_and_target_failures_stay_failed(self):
         row = {"name": "edges", "model": "em44", "results": {"compile": {"pass": False, "detail": "frontend"}}}
