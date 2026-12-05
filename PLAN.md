@@ -18,7 +18,7 @@ Latest verified integration: `master` `ae019e89` (PR #109). Read live `main` and
 | --- | --- |
 | Compiler and native targets | Cgen bootstraps reach byte-identical fixed points on Linux, macOS and Windows x64. The normal native aggregate and the portability matrix remain green. |
 | Desktop SDK | 0.1.0 is published for Linux x86-64, Linux AArch64, Intel macOS and Apple Silicon. Fresh public downloads extract, relocate, build and run the sample on all four hosts. |
-| Windows | Windows x64 reproduces the four compiler PEs across the seed and both source generations. Repeated sample builds and the 394,535-byte relocatable SDK match byte-for-byte; stages and applications import only KERNEL32.dll with no delay-load entries. Versioned release, runtime redistribution review and Windows ARM64 remain open. |
+| Windows | Windows x64 reproduces the four compiler PEs across the seed and both source generations. Four sample builds produced identical PEs, and all 22 files in the archived 394,535-byte SDK matched its manifest; stages and applications import only KERNEL32.dll with no delay-load entries. Versioned release, runtime redistribution review and Windows ARM64 remain open. |
 | EM | EM44 and EM22 are integrated, including the full interpreter, native destinations, mixed Cowgol/C calls and destination-specific file/console behaviour. Browser pages/workers, Node and MS-DOS execution are qualified. |
 | Browser and retro | Browser source-to-COM works for CP/M. STC89C52RC has native ACK EM22 and browser compiler routes. The BBC Tube self-host disk executes on the owned hosts. |
 | Dependencies | Normal paths select qualified permissive providers. `defaultPayloadPolicySatisfied` remains **false**; optional GPL references stay explicit. |
@@ -33,7 +33,7 @@ Receipts: [Windows SDK](reports/windows-sdk-20261205/README.md) ·
 
 ## Now (do in this order)
 
-1. **WIN-X64-RUNTIME** — review redistribution of the selected Windows runtime inputs.
+1. **WIN-X64-RUNTIME** — qualify the native LINK inventory, establish its coverage and review redistribution for the selected inputs.
 2. **WIN-X64-RELEASE** — publish and verify a versioned Windows x64 SDK.
 3. **EM-RUN-1** — ship a versioned full-EM runner with a stable session contract.
 4. **EM-DEBUG** — add source maps, stepping and workspace inspection.

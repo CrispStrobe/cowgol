@@ -7,6 +7,12 @@ import shutil
 import subprocess
 import tempfile
 
+from windows_link_map import mapped_members
+
+
+class NoLoadedMembers(ValueError):
+    """LINK listed search paths without reporting any Loaded records."""
+
 
 def loaded_members(trace):
     """Pair each Loaded record with its full archive search path."""
@@ -18,6 +24,8 @@ def loaded_members(trace):
             current = None
             if line.endswith(":"):
                 current = PureWindowsPath(line[len("Searching "):-1].strip('"'))
+        elif line == "Finished searching libraries":
+            current = None
         elif line.startswith("Loaded "):
             member = re.fullmatch(r"Loaded (.+\.lib)\((.+)\)", line, re.IGNORECASE)
             if not member or current is None or not current.is_absolute():
@@ -28,7 +36,7 @@ def loaded_members(trace):
                 raise ValueError(f"{line!r} does not match the searched archive {current}")
             selected.setdefault(current, set()).add(member[2])
     if not selected:
-        raise ValueError("link.exe reported no loaded archive members")
+        raise NoLoadedMembers("link.exe reported no loaded archive members")
     return {str(path): sorted(members) for path, members in sorted(selected.items())}
 
 
@@ -48,15 +56,19 @@ def _invoked_linker(trace):
     return Path(executable).resolve(strict=True)
 
 
+def _decode_output(data):
+    try:
+        return data.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        # Native LINK can write diagnostics and maps in the Windows ANSI code page.
+        return data.decode("mbcs")
+
+
 def _tool_output(command, cwd):
     env = {**os.environ, "VSLANG": "1033"}
     result = subprocess.run(command, cwd=cwd, env=env, stdout=subprocess.PIPE,
                             stderr=subprocess.STDOUT, timeout=240)
-    try:
-        trace = result.stdout.decode("utf-8-sig")
-    except UnicodeDecodeError:
-        # MSVC command-line diagnostics use the system code page.
-        trace = result.stdout.decode("mbcs")
+    trace = _decode_output(result.stdout)
     # Some versions return a usage status after printing successful help.
     help_shown = (result.returncode == 1 and command[1:] == ["/?"] and
                   "Microsoft (R) Incremental Linker Version " in trace and "/VERBOSE" in trace.upper())
@@ -82,14 +94,31 @@ def audit_stage_link(compiler, flags, source, expected_exe, cwd):
     expected_exe = Path(expected_exe).resolve(strict=True)
     with tempfile.TemporaryDirectory(prefix="cowgol-link-audit-") as temporary:
         audited = Path(temporary) / expected_exe.name
+        map_path = audited.with_suffix(".map")
         trace = _tool_output([compiler, *flags, "-fuse-ld=link", "-v", source, "-o", audited,
-                              "-Xlinker", "/VERBOSE"], cwd)
+                              "-Xlinker", "/VERBOSE", "-Xlinker", f"/MAP:{map_path}"], cwd)
+        map_bytes = map_path.read_bytes()
+        trace_bytes = trace.encode("utf-8")
+        if trace_root := os.environ.get("COWGOL_LINK_DIAGNOSTICS"):
+            root = Path(trace_root)
+            root.mkdir(parents=True, exist_ok=True)
+            saved = Path(tempfile.mkdtemp(dir=root, prefix=expected_exe.stem + "-"))
+            (saved / "link.log").write_bytes(trace_bytes)
+            (saved / "link.map").write_bytes(map_bytes)
         if audited.read_bytes() != expected_exe.read_bytes():
             raise ValueError(f"audited link differs from {expected_exe.name}")
         digest = _digest(audited)
     try:
         linker = _invoked_linker(trace)
-        selected = loaded_members(trace)
+        try:
+            selected = loaded_members(trace)
+            member_key = "loadedMembers"
+            coverage = "Unique member names reported as Loaded by Microsoft LINK /VERBOSE"
+        except NoLoadedMembers:
+            selected = mapped_members(trace, _decode_output(map_bytes))
+            member_key = "mappedMembers"
+            coverage = ("Archive members contributing public or static symbols in Microsoft LINK /MAP; "
+                        "members without mapped symbols are outside this inventory")
     except ValueError as error:
         lines = [line.strip() for line in trace.splitlines() if line.strip()]
         relevant = [line for line in lines if any(word in line.lower() for word in
@@ -101,9 +130,11 @@ def audit_stage_link(compiler, flags, source, expected_exe, cwd):
                         re.MULTILINE | re.IGNORECASE)
     if not version:
         raise ValueError(f"could not identify Microsoft LINK at {linker}")
-    libraries = [{"path": path, "sha256": _digest(Path(path)), "loadedMembers": members}
+    libraries = [{"path": path, "sha256": _digest(Path(path)), member_key: members}
                  for path, members in selected.items()]
     return {"executableSha256": digest, "linker": {"path": str(linker), "version": version[0],
                                                   "sha256": _digest(linker)},
-            "coverage": "Unique member names reported as Loaded by Microsoft LINK /VERBOSE",
+            "coverage": coverage,
+            "traceSha256": hashlib.sha256(trace_bytes).hexdigest(),
+            "mapSha256": hashlib.sha256(map_bytes).hexdigest(),
             "libraries": libraries}

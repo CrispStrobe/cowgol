@@ -74,8 +74,15 @@ With `--audit-link-inputs`, the producer repeats each final compiler link with
 Microsoft LINK library tracing enabled. The consumer does the same for the
 sample and the recovery probe. Each trace must reproduce its original PE
 before the receipt attributes any inputs to it. The records identify the
-linker and each selected archive by path and SHA-256, and list the member
-names LINK reported loading. The [Windows workflow](../.github/workflows/windows-cgen.yml)
+linker and each observed archive by path and SHA-256. A `loadedMembers`
+list identifies the member names in LINK's explicit load records. When LINK
+reports only search paths, `mappedMembers` identifies the members that supplied
+public or static symbols in that same link's map. Each map archive must resolve
+to one searched path. Members without mapped symbols remain outside map
+coverage. The receipt names the evidence used and hashes the trace and map.
+The `windows-x64-link-diagnostics` artifact retains both for inspection.
+
+The [Windows workflow](../.github/workflows/windows-cgen.yml)
 uploads the ZIP and both receipts as `windows-x64-cgen-sdk` after these
 checks pass. This CI artifact has a separate lifecycle from SDK release 0.1.0.
 

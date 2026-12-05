@@ -69,6 +69,7 @@ Finished searching libraries
                 if command[0] == linker:
                     self.assertEqual(command[1:], ["/?"])
                     return "Microsoft (R) Incremental Linker Version 14.44.35223.0\n"
+                Path(command[-1].removeprefix("/MAP:")).write_bytes(b"map file")
                 Path(command[command.index("-o") + 1]).write_bytes(stage.read_bytes())
                 return "trace from the audited process"
 
@@ -85,6 +86,42 @@ Finished searching libraries
                 "loadedMembers": ["exe_main.obj"],
             }])
 
+    def test_map_fallback_binds_contributing_symbols_and_saves_trace(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            stage, linker, archive = (root / name for name in ("cowfe.exe", "link.exe", "libcmt.lib"))
+            for path in (stage, linker, archive):
+                path.write_bytes(path.name.encode())
+            trace = "Searching C:\\CRT\\libcmt.lib:\nFinished searching libraries"
+            map_bytes = (b" Address Publics by Value Rva+Base Lib:Object\r\n"
+                         b" 0001:00000010 _main 0000000140001010 f libcmt:exe_main.obj\r\n")
+
+            def run(command, cwd):
+                if command[0] == linker:
+                    return "Microsoft (R) Incremental Linker Version 14.44.35223.0\n"
+                Path(command[command.index("-o") + 1]).write_bytes(stage.read_bytes())
+                Path(command[-1].removeprefix("/MAP:")).write_bytes(map_bytes)
+                return trace
+
+            with mock.patch.object(audit, "_tool_output", side_effect=run), mock.patch.object(
+                    audit, "_invoked_linker", return_value=linker), mock.patch.object(
+                    audit, "_digest", return_value="fixture"), mock.patch.dict(
+                    audit.os.environ, {"COWGOL_LINK_DIAGNOSTICS": str(root / "diagnostics")}):
+                result = audit.audit_stage_link("clang", [], root / "cowfe.c", stage, root)
+                # A malformed Loaded record must not fall back to valid map data.
+                trace += "\nLoaded unknown.lib(foo.obj)"
+                with self.assertRaisesRegex(ValueError, "cannot identify"):
+                    audit.audit_stage_link("clang", [], root / "cowfe.c", stage, root)
+            self.assertEqual(result["libraries"], [{
+                "path": r"C:\CRT\libcmt.lib", "sha256": "fixture", "mappedMembers": ["exe_main.obj"],
+            }])
+            self.assertIn("without mapped symbols", result["coverage"])
+            logs = list((root / "diagnostics").glob("*/link.log"))
+            self.assertEqual(len(logs), 2)
+            self.assertIn(result["traceSha256"], {hashlib.sha256(log.read_bytes()).hexdigest() for log in logs})
+            self.assertEqual(result["mapSha256"], hashlib.sha256(map_bytes).hexdigest())
+            self.assertTrue(all(log.with_suffix(".map").read_bytes() == map_bytes for log in logs))
+
     def test_different_audit_output_cannot_be_attributed_to_original_stage(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -93,6 +130,7 @@ Finished searching libraries
             def relink(command, cwd):
                 self.assertEqual(cwd, root)
                 self.assertIn("/VERBOSE", command)
+                Path(command[-1].removeprefix("/MAP:")).write_bytes(b"map file")
                 Path(command[command.index("-o") + 1]).write_bytes(b"different")
                 return ""
 

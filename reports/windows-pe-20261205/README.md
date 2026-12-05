@@ -65,3 +65,16 @@ A fresh [source regeneration](linux-fixed-points-de784242.json) and
 `de784242` checkout, tree `eb92485e`. The 51 executions and ten controls
 passed, and two independent SDK builds produced identical 753,556-byte ZIPs,
 SHA-256 `4336ea28d4b20524db0854a4d3e14386f99dbbf23f416b28b0136d490264d8ee`.
+
+## Native library inventory
+
+The [Windows job on the path correction](https://github.com/CrispStrobe/cowgol/actions/runs/47497030898/job/145602330789)
+passed the driver and SDK unit tests. During the second source generation, the
+cowfe audit reproduced its executable bytes, but LINK listed archive search
+paths without any loaded-member records. That run stopped before SDK packaging.
+
+The follow-up uses full LINK diagnostics and a map from the same audited
+invocation. Explicit load records and map symbol contributions have separate
+receipt fields. A searched archive alone supplies no evidence of a contribution.
+Map evidence covers members with public or static symbols. Remaining member
+coverage and runtime redistribution are tracked in `WIN-X64-RUNTIME`.
