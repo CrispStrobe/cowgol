@@ -3,7 +3,6 @@ import importlib.util
 import os
 from pathlib import Path
 import struct
-import subprocess
 import sys
 import tempfile
 import unittest
@@ -78,6 +77,26 @@ class WindowsDriverTests(unittest.TestCase):
                 else:
                     with self.assertRaisesRegex(ValueError, "AMD64 PE32"):
                         SDK.verify_native(image, "Windows", "x86_64")
+
+    def test_invalid_linker_image_preserves_previous_output(self):
+        def execute(command, *, cwd):
+            words = list(map(str, command))
+            if "--version" in words:
+                return b"clang version 19.1.5\r\nTarget: x86_64-pc-windows-msvc19.42.34433\r\n"
+            name = Path(words[0]).name
+            if name == "cowfe.exe":
+                return ("> " + str(self.source) + "\n").encode()
+            if name == "cowlink.exe":
+                Path(words[2]).write_bytes(b'#include "cowgol.h"\n/*end*/\n')
+            if name == Path(sys.executable).name:
+                self.assertEqual(Path(words[-1]).name, "program.exe")
+                Path(words[-1]).write_bytes(b"not an executable")
+            return b""
+
+        with mock.patch.object(SDK, "run", side_effect=execute), self.assertRaisesRegex(ValueError, "DOS header"):
+            SDK.compile_source(self.package, self.manifest, self.source, self.output, cc=sys.executable)
+        self.assertEqual(self.output.read_bytes(), b"existing result")
+        self.assertEqual(list(self.directory.glob(".cowgol-sdk-*")), [])
 
     @unittest.skipUnless(os.name == "nt", "requires Windows process jobs")
     def test_windows_runner_limits_output_and_preserves_utf8(self):
