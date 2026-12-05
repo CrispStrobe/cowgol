@@ -20,7 +20,7 @@ def _searched_archives(trace):
     return aliases
 
 
-def mapped_member_symbols(trace, map_text):
+def mapped_member_symbols(trace, map_text, *, allow_empty=False):
     """List each mapped member's public symbols. Static-only members have an empty list."""
     aliases = _searched_archives(trace)
     contributors = {}
@@ -70,7 +70,9 @@ def mapped_member_symbols(trace, map_text):
         _, public_symbols = members.setdefault(member.casefold(), (member, set()))
         if section == "public":
             public_symbols.add(symbol)
-    if not contributors:
+    if not saw_header:
+        raise ValueError("LINK map contains no archive member contributions: missing public-symbol table")
+    if not contributors and not allow_empty:
         raise ValueError("LINK map contains no archive member contributions")
     return {str(path): {name: sorted(symbols) for _, (name, symbols) in sorted(members.items())}
             for path, members in sorted(contributors.items())}
