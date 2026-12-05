@@ -65,6 +65,14 @@ class WindowsConsumerTests(unittest.TestCase):
                 "traceSha256": "f" * 64, "mapSha256": "d" * 64,
                 "libraries": [{"path": r"C:\VC Tools\libcmt.lib", "sha256": "b" * 64, kind: ["exe_main.obj"]}],
             }
+        # LINK can report both kinds for the same archive or for different archives.
+        together = second["cowfe"]["linkInputs"]
+        together["coverage"] = "Loaded and mapped member names"
+        together["libraries"][0]["mappedMembers"] = ["main.obj"]
+        separate = second["cowlink"]["linkInputs"]
+        separate["coverage"] = together["coverage"]
+        separate["libraries"].append({"path": r"C:\SDK\ucrt.lib", "sha256": "8" * 64,
+                                      "mappedMembers": ["string.obj"]})
         receipt = {"mode": "windows-x64", "status": "passed", "source": source,
                    "verifiedImageFormat": "AMD64 PE32+ executable", "seed": hashes,
                    "generations": [{"number": 1, "stages": hashes}, {"number": 2, "stages": second}],
@@ -80,6 +88,9 @@ class WindowsConsumerTests(unittest.TestCase):
             self.assertEqual(evidence["cowbe"], {"linkerSha256": "a" * 64, "libraryCount": 1,
                                                 "memberEvidence": "mappedMembers"})
             self.assertEqual(evidence["cowwrap"]["memberEvidence"], "loadedMembers")
+            for name, count in (("cowfe", 1), ("cowlink", 2)):
+                self.assertEqual(evidence[name], {"linkerSha256": "a" * 64, "libraryCount": count,
+                                                 "memberEvidence": "loadedMembers+mappedMembers"})
             with patch("qualify_windows_sdk.replay_link_diagnostics") as replay:
                 result = compare_fixed_points(path, source, stages, archive,
                                               require_reproducible=True, replay_directory=path.parent)
@@ -91,7 +102,9 @@ class WindowsConsumerTests(unittest.TestCase):
                 (("linker", "version"), "unknown"), (("coverage",), ""), (("libraries",), []),
                 (("libraries", 0, "path"), "libcmt.lib"), (("libraries", 0, "sha256"), "missing"),
                 (("libraries", 0, "mappedMembers"), []), (("libraries", 0, "mappedMembers"), [" "]),
-                (("libraries", 0, "loadedMembers"), ["ambiguous.obj"]),
+                (("libraries", 0, "loadedMembers"), []), (("libraries", 0, "loadedMembers"), "one.obj"),
+                (("libraries", 0, "loadedMembers"), [None]),
+                (("libraries", 0), {"path": r"C:\SDK\no-observations.lib", "sha256": "b" * 64}),
             ]:
                 with self.subTest(keys=keys, value=value):
                     changed = copy.deepcopy(receipt)
@@ -114,17 +127,26 @@ class WindowsConsumerTests(unittest.TestCase):
 
     def test_replay_pairs_diagnostics_and_rechecks_installed_archive(self):
         archive_path = r"C:\SDK\runtime.lib"
-        member = b"one.obj/".ljust(16) + b" " * 32 + b"1         `\nA\n"
-        archive = b"!<arch>\n" + member
+        def member(name, payload):
+            return name.ljust(16) + b" " * 32 + b"1         `\n" + payload + b"\n"
+
+        first_member = member(b"one.obj/", b"A")
+        archive = b"!<arch>\n" + first_member + member(b"two.obj/", b"B")
         trace = f"Searching {archive_path}:\nLoaded runtime.lib(one.obj)\n".encode()
-        map_bytes = b"example\r\n"
-        member_id = {"name": "one.obj", "headerOffset": 8, "size": 1,
-                     "sha256": hashlib.sha256(b"A").hexdigest()}
+        map_bytes = (b"Address Publics by Value Rva+Base Lib:Object\r\n"
+                     b"0001:00000000 main 0000000140001000 f runtime:two.obj\r\n")
+        first_id = {"name": "one.obj", "headerOffset": 8, "size": 1,
+                    "sha256": hashlib.sha256(b"A").hexdigest()}
+        second_id = {"name": "two.obj", "headerOffset": 8 + len(first_member), "size": 1,
+                     "sha256": hashlib.sha256(b"B").hexdigest()}
         receipt = {
             "traceSha256": hashlib.sha256(trace).hexdigest(), "mapSha256": hashlib.sha256(map_bytes).hexdigest(),
-            "coverage": "Unique member names reported as Loaded by Microsoft LINK /VERBOSE",
+            "coverage": ("Member names reported as Loaded by Microsoft LINK /VERBOSE and archive members "
+                         "contributing public or static symbols in /MAP; members visible in neither source "
+                         "are outside this inventory"),
             "libraries": [{"path": archive_path, "sha256": hashlib.sha256(archive).hexdigest(),
-                           "loadedMembers": ["one.obj"], "memberCandidates": {"one.obj": [member_id]}}],
+                           "loadedMembers": ["one.obj"], "mappedMembers": ["two.obj"],
+                           "memberCandidates": {"one.obj": [first_id], "two.obj": [second_id]}}],
         }
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
@@ -154,6 +176,17 @@ class WindowsConsumerTests(unittest.TestCase):
                         changed["libraries"][0]["memberCandidates"]["one.obj"][0]["size"] = changed_size
                         with self.assertRaisesRegex(ValueError, "inventory differs"):
                             replay_link_diagnostics("cowfe", changed, root)
+                for kind in ("loadedMembers", "mappedMembers"):
+                    with self.subTest(omitted=kind):
+                        changed = copy.deepcopy(receipt)
+                        del changed["libraries"][0][kind]
+                        with self.assertRaisesRegex(ValueError, "inventory differs"):
+                            replay_link_diagnostics("cowfe", changed, root)
+                changed = copy.deepcopy(receipt)
+                row = changed["libraries"][0]
+                row["loadedMembers"], row["mappedMembers"] = row["mappedMembers"], row["loadedMembers"]
+                with self.assertRaisesRegex(ValueError, "inventory differs"):
+                    replay_link_diagnostics("cowfe", changed, root)
                 changed = copy.deepcopy(receipt)
                 changed["libraries"][0]["loadedMembers"].append("phantom.obj")
                 with self.assertRaisesRegex(ValueError, "inventory differs"):
