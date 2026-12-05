@@ -12,6 +12,7 @@ import subprocess
 import sys
 import tempfile
 
+from cgen_pe import pe_x64
 from cgen_source_headers import generate_headers
 
 
@@ -63,8 +64,9 @@ def require_tool(name):
     return str(Path(tool).resolve())
 
 
-def compile_c(compiler, source, output):
+def compile_c(compiler, source, output, *, native_windows):
     run([compiler, *C_FLAGS, "-I", "rt/cgen", source, "-o", output])
+    return pe_x64(output) if native_windows else digest(output)
 
 
 def compile_cowgol(stages, source, directory, name, headers, runtime):
@@ -85,7 +87,8 @@ def qualify(args, work, receipt):
     receipt.update(source=source,
                    host={"system": platform.system(), "machine": platform.machine(),
                          "version": platform.version(), "python": platform.python_version()})
-    if not args.rehearse:
+    native_windows = not args.rehearse
+    if native_windows:
         require_native_win64()
         if source["dirty"]:
             raise ValueError("native qualification requires a clean source checkout")
@@ -95,7 +98,7 @@ def qualify(args, work, receipt):
     target = run([cc, "-dumpmachine"]).stdout.decode().strip()
     if "clang" not in version.lower():
         raise ValueError(f"expected Clang; found {version}")
-    if not args.rehearse and not (target.startswith("x86_64-") and "windows-msvc" in target):
+    if native_windows and not (target.startswith("x86_64-") and "windows-msvc" in target):
         raise ValueError(f"expected x86_64 Windows MSVC Clang; found {target}")
     lua_version = run([lua, "-v"])
     receipt["clang"] = {"path": cc, "sha256": digest(Path(cc)), "version": version,
@@ -123,9 +126,9 @@ def qualify(args, work, receipt):
             raise ValueError(f"bootstrap/{filename} differs from its Git bytes; use an LF checkout")
         bootstraps[name] = canonical
         previous[name] = executable(name, seed)
-        compile_c(cc, bootstrap, previous[name])
+        image_hash = compile_c(cc, bootstrap, previous[name], native_windows=native_windows)
         seed_images[name] = {"bootstrapSha256": hashlib.sha256(canonical).hexdigest(),
-                             "executableSha256": digest(previous[name])}
+                             "executableSha256": image_hash}
 
     generations = []
     receipt["generations"] = generations
@@ -145,8 +148,7 @@ def qualify(args, work, receipt):
                 raise ValueError(f"generation {number} {name} produced {row['generatedCSha256']}; "
                                  f"expected {seed_images[name]['bootstrapSha256']}")
             current[name] = executable(name, directory)
-            compile_c(cc, generated, current[name])
-            row["executableSha256"] = digest(current[name])
+            row["executableSha256"] = compile_c(cc, generated, current[name], native_windows=native_windows)
         previous = current
 
     sample = work / "sample"
@@ -155,25 +157,33 @@ def qualify(args, work, receipt):
     run([previous["cowwrap"], "rt/cgen/cowgol.cos", runtime])
     generated = compile_cowgol(previous, "examples/helloworld.cow", sample, "hello", headers, runtime)
     program = executable("hello", sample)
-    compile_c(cc, generated, program)
+    sample_hash = compile_c(cc, generated, program, native_windows=native_windows)
     output = run([program])
     if output.stdout != b"Hello, world!\n" or output.stderr:
         raise ValueError(f"unexpected sample output: {output.stdout!r}, stderr: {output.stderr!r}")
     receipt["sample"] = {"source": "examples/helloworld.cow", "generatedCSha256": digest(generated),
-                         "executableSha256": digest(program), "stdout": output.stdout.decode(),
+                         "executableSha256": sample_hash, "stdout": output.stdout.decode(),
                          "stderr": "", "exitCode": output.returncode}
+    if native_windows:
+        receipt["verifiedImageFormat"] = "AMD64 PE32+ executable"
     if checkout() != source:
         raise ValueError("source checkout changed during qualification")
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, required=True, help="JSON receipt")
+    parser.add_argument("--output", type=Path, required=True, help="fresh path for the success or failure JSON receipt (use a new path for every run)")
     parser.add_argument("--cc", default="clang", help="native Clang executable")
     parser.add_argument("--lua", default="lua", help="Lua executable for source generators")
     parser.add_argument("--rehearse", action="store_true",
                         help="test the same generation pipeline without claiming native Windows x64 qualification")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
+    if os.path.lexists(args.output):
+        print(f"receipt path already exists: {args.output}", file=sys.stderr)
+        return 1
+    if not args.output.parent.is_dir():
+        print(f"receipt directory does not exist: {args.output.parent}", file=sys.stderr)
+        return 1
     receipt = {"schemaVersion": 1, "mode": "rehearsal" if args.rehearse else "windows-x64",
                "status": "failed"}
     try:
@@ -183,7 +193,18 @@ def main():
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
         receipt["error"] = str(error)
         print(error, file=sys.stderr)
-    args.output.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+    payload = (json.dumps(receipt, indent=2) + "\n").encode("utf-8")
+    try:
+        # Exclusive creation also protects a receipt published by another run
+        # after the initial check. Delay it until after the checkout checks.
+        with args.output.open("xb") as output:
+            output.write(payload)
+    except FileExistsError:
+        print(f"receipt path already exists: {args.output}", file=sys.stderr)
+        return 1
+    except OSError as error:
+        print(f"could not save receipt {args.output}: {error}", file=sys.stderr)
+        return 1
     return 0 if receipt["status"] == "passed" else 1
 
 

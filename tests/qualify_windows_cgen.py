@@ -7,12 +7,14 @@ import os
 from pathlib import Path
 import platform
 import shutil
-import struct
 import subprocess
 import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from cgen_pe import pe_x64
+
 STAGES = ("cowfe", "cowbe", "cowlink")
 ARGUMENT = 'Musik 𝄞 東京 "quoted" tail\\'
 STREAM_BYTES = bytes([13, 10, 26, 0, 255, 128])
@@ -88,18 +90,6 @@ def run(command, directory, *, success=True, input_bytes=None):
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
-
-
-def pe_x64(path):
-    data = path.read_bytes()
-    if data[:2] != b"MZ" or len(data) < 64:
-        raise ValueError(f"missing DOS header: {path}")
-    offset, = struct.unpack_from("<I", data, 60)
-    if (data[offset:offset + 4] != b"PE\0\0"
-            or data[offset + 4:offset + 6] != b"\x64\x86"
-            or data[offset + 24:offset + 26] != b"\x0b\x02"):
-        raise ValueError(f"expected an AMD64 PE32+ image: {path}")
-    return digest(data)
 
 
 def exercise_application(application, directory):

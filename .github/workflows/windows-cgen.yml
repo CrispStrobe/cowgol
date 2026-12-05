@@ -15,6 +15,7 @@ on:
       - 'src/midcodes.coh.tab'
       - 'tools/newgen/**'
       - 'third_party/lemon/**'
+      - 'scripts/cgen_pe.py'
       - 'scripts/cgen_source_headers.py'
       - 'scripts/qualify_cgen_fixed_points.py'
       - 'scripts/preprocess-newgen.py'
@@ -25,6 +26,7 @@ on:
       - 'examples/helloworld.cow'
       - 'scripts/compile.py'
       - 'scripts/provider_identity.py'
+      - 'tests/test_cgen_fixed_points.py'
       - 'tests/qualify_windows_cgen.py'
       - 'tests/test_windows_cgen_driver.py'
   push:
@@ -60,17 +62,10 @@ jobs:
           architecture: x64
       - name: Check bootstrap cache and driver behavior
         run: python tests/test_windows_cgen_driver.py -v
-      - name: Fetch the pinned Lua sources for the generators
-        shell: pwsh
-        run: |
-          $archive = Join-Path $env:RUNNER_TEMP 'lua-5.4.8.tar.gz'
-          Invoke-WebRequest 'https://www.lua.org/ftp/lua-5.4.8.tar.gz' -OutFile $archive
-          if ((Get-FileHash $archive -Algorithm SHA256).Hash -ne '4f18ddae154e793e46eeab727c59ef1c0c0c2b744e7b94219710d76f530629ae') {
-            throw 'Lua 5.4.8 source checksum mismatch'
-          }
-          tar -xzf $archive -C $env:RUNNER_TEMP
-          exit $LASTEXITCODE
+      - name: Check native image and receipt handling
+        run: python tests/test_cgen_fixed_points.py -v
       - name: Run the bootstrap and regenerate both compiler generations on Windows x64
+        id: rebuild
         shell: pwsh
         env:
           PYTHONUTF8: '1'
@@ -82,6 +77,14 @@ jobs:
           Enter-VsDevShell -VsInstallPath $vs -SkipAutomaticLocation -DevCmdArguments '-arch=x64 -host_arch=x64'
           python tests/qualify_windows_cgen.py --output "$env:RUNNER_TEMP/windows-cgen-x64.json"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          'runtime_checked=true' >> $env:GITHUB_OUTPUT
+          $archive = Join-Path $env:RUNNER_TEMP 'lua-5.4.8.tar.gz'
+          Invoke-WebRequest 'https://www.lua.org/ftp/lua-5.4.8.tar.gz' -OutFile $archive
+          if ((Get-FileHash $archive -Algorithm SHA256).Hash -ne '4f18ddae154e793e46eeab727c59ef1c0c0c2b744e7b94219710d76f530629ae') {
+            throw 'Lua 5.4.8 source checksum mismatch'
+          }
+          tar -xzf $archive -C $env:RUNNER_TEMP
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $lua = Join-Path $env:RUNNER_TEMP 'cowgol-lua.exe'
           $sources = (Get-ChildItem "$env:RUNNER_TEMP/lua-5.4.8/src/*.c" | Where-Object Name -ne 'luac.c').FullName
           clang -std=gnu99 -O2 @sources -o $lua
@@ -89,6 +92,7 @@ jobs:
           python scripts/qualify_cgen_fixed_points.py --lua "$lua" --output "$env:RUNNER_TEMP/windows-fixed-points.json"
           exit $LASTEXITCODE
       - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() && steps.rebuild.outputs.runtime_checked == 'true' }}
         with:
           name: windows-x64-cgen-runtime
           path: ${{ runner.temp }}/windows-cgen-x64.json
