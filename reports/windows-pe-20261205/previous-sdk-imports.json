@@ -1,0 +1,41 @@
+{
+  "producer": {
+    "commit": "230a2e4219dca28bc03c73fd63a5f15948d99baf",
+    "dirty": false,
+    "tree": "6ef79939238850a421b7d4ee938242da547602d8"
+  },
+  "sdkSha256": "2f6c8635e7663ba158e2498057bec612cf13703d99b44b4e706c52b4ec271f6d",
+  "outerSha256": "5b9c23e54483f28d1e139d95392174caa996681a5d0312dc397e4d8dcdfdcdd4",
+  "readerCommit": "7d6f6c0366ff4f6945405e4b72277374f0366c18",
+  "independentReader": "GNU objdump (GNU Binutils for Debian) 2.44",
+  "stages": {
+    "cowfe": {
+      "sha256": "58ae40786e7cd1dba840c6410be5361a171ccdd8d35671d60fcfd8c1578d2311",
+      "imports": [
+        "kernel32.dll"
+      ],
+      "delayImports": []
+    },
+    "cowbe": {
+      "sha256": "6fccd597cfee55b688e8cacf30d8cf6ba8d2f2a3f2be4ae4b8b2a1f22cd8c6bb",
+      "imports": [
+        "kernel32.dll"
+      ],
+      "delayImports": []
+    },
+    "cowlink": {
+      "sha256": "76c68e8c9a758aa2cf935e91e8d44c681efbfeb9de5ae9f762ba0e849dc61ecf",
+      "imports": [
+        "kernel32.dll"
+      ],
+      "delayImports": []
+    },
+    "cowwrap": {
+      "sha256": "3bcff7f97ec01e828b6bda81d63d5ac78b7a485dc5b91f00c6bf8751744e09a9",
+      "imports": [
+        "kernel32.dll"
+      ],
+      "delayImports": []
+    }
+  }
+}

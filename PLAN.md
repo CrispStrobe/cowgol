@@ -9,6 +9,20 @@ those branches contained all six topic heads dated 5 December among 216
 remote heads. The two builds of the packaged sample in the archived run had
 different SHA-256 digests.
 
+The [first native Windows run](reports/windows-pe-20261205/README.md#first-native-pe-comparison)
+reproduced each compiler executable across the seed and both generations.
+Four independent builds of the sample produced the same PE. The
+[verified SDK ZIP](reports/windows-pe-20261205/initial-windows/cowgol-sdk-windows-x86_64.zip)
+and [artifact checks](reports/windows-pe-20261205/initial-windows/artifact-verification.json)
+are retained with their producer. All inspected stages and applications
+imported only KERNEL32.dll, with an empty delay-load directory.
+
+[PR #110](https://github.com/CrispStrobe/cowgol/pull/110) now targets
+`master` after #108 and #109 merged. The proposed merge has the same tree
+as the qualification head, `eb92485e`. The [Linux SDK replay](reports/windows-pe-20261205/linux-sdk-de784242.json)
+passed all 51 executions and ten failure controls on that tree. The native
+selected-archive audit has its own [Windows job](https://github.com/CrispStrobe/cowgol/actions/runs/47497030898/job/145602330789).
+
 | Task | Acceptance |
 | --- | --- |
 | Repeatable Windows x64 PE output | Build the four stages from separate generations with the same native toolchain. Compare the complete PE bytes for each stage and compare the packaged sample before and after moving the SDK. Execute the resulting programs on the native x64 runner. |
@@ -34,9 +48,9 @@ the directory. Emitted C, failed-build recovery, Unicode arguments and binary
 file I/O also passed. Both generations produced the same compiler C on Windows
 and Linux. See the [receipts and download hashes](reports/windows-sdk-20261205/README.md).
 
-The next Windows delivery tasks are to inventory the linked runtime, compare
-PEs from repeated builds, and qualify a versioned public download. Windows
-ARM64 needs its own compiler, package and execution on native hardware.
+The [subsequent PE comparison and runtime inventory](#windows-x64-executable-reproducibility-and-direct-runtime-imports)
+continues from this archive. A versioned public download and native Windows
+ARM64 each require their own qualification.
 
 ## Windows x64 original-source compiler regeneration — 5 December 2026
 

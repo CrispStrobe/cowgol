@@ -23,3 +23,7 @@ reports/windows-cgen-fixed-points-20261205/*.json -text
 # Preserve the exact Windows SDK qualification downloads and receipts.
 reports/windows-sdk-20261205/*.json -text
 reports/windows-sdk-20261205/*.zip binary
+
+# Retain the original Windows PE and linker audit receipts across checkouts.
+reports/windows-pe-20261205/**/*.json -text
+reports/windows-pe-20261205/**/*.zip binary

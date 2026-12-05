@@ -1,0 +1,67 @@
+# Windows x64 image reproducibility and library provenance
+
+[PR #110](https://github.com/CrispStrobe/cowgol/pull/110) continues the
+[relocatable SDK qualification](../windows-sdk-20261205/README.md).
+
+## Comparison with the earlier SDK
+
+The [archived SDK inspection](previous-sdk-imports.json) binds the executable
+hashes to the original Windows ZIP and native producer. All four stages
+import KERNEL32.dll and have an empty delay-load directory. The Python
+reader and GNU objdump 2.44 agreed on the DLL names and directory state.
+The old producer recorded different PE hashes for the two builds of its
+sample.
+
+## Linux compatibility
+
+At [implementation 38cef8dd](https://github.com/CrispStrobe/cowgol/commit/38cef8dda3b2f723971770459bd736394efd6ecd),
+Clang 19.1.7 and Lua 5.4.8 regenerated the headers, both runtime objects
+and both generations of all four compiler C files. Their hashes matched
+the previous Windows qualification. The final generation built and ran
+the hello sample with the expected output. The [Linux receipt](linux-fixed-points.json)
+identifies the checkout and toolchain.
+
+A [fresh public SDK 0.1.0 download](linux-0.1.0-download.json) reproduced
+the published Linux x86-64 archive and sample executable digests. The sample
+was built and run from the relocated SDK.
+
+The [source rehearsal at 7d6f6c03](linux-fixed-points-final.json) used the
+complete linker-inventory implementation. It again reproduced the ten header
+hashes, both runtime objects and both generations of all four compiler C files
+from the archived Windows result, then compiled and ran hello.
+
+The [clean Linux desktop SDK qualification](linux-sdk-consumer.json) at
+`7d6f6c03` built two identical 753,357-byte ZIPs, SHA-256
+`bf825447e789a4c477d7910a65cff58becfac51c41fdeb3a46c38c61df4b68e7`.
+With the producer directory hidden, it passed the 46 existing regression
+programs, five sample and relocation executions, and ten failure controls.
+
+## First native PE comparison
+
+[Windows Server 2022 job 145591267919](https://github.com/CrispStrobe/cowgol/actions/runs/47493485990/job/145591267919)
+tested checkout `e21097e2` on the same tree as implementation `38cef8dd`.
+The [seed and both generations](initial-windows/windows-fixed-points.json)
+produced byte-identical PEs for all four stages. The [SDK consumer](initial-windows/windows-sdk-consumer.json)
+built and ran hello before and after relocation, then compiled its emitted C
+independently. All three applications had SHA-256
+`a3151586f707a539d53dbcd1bdb378f277648f27594d168698d2deef0d20556f`,
+which also matched the source-build sample. Each stage and consumer program
+imported KERNEL32.dll with an empty delay-load table. The
+[checkout runtime test](initial-windows/windows-cgen-x64.json) and the
+SDK recovery probe produced the same binary I/O application.
+
+[Independent archive verification](initial-windows/artifact-verification.json)
+matched all three original GitHub artifact digests and all 22 SDK payload
+files. The [Windows x64 SDK from this first implementation](initial-windows/cowgol-sdk-windows-x86_64.zip) was 394,535 bytes and had
+SHA-256 `4f4a4b81736ff08baa73e925e37c97e2b274dcac4d18be665b5a62d335cb912d`.
+
+The [first library-audit run](https://github.com/CrispStrobe/cowgol/actions/runs/47493670461/job/145591827017)
+stopped before compiler regeneration. The linker fixture compared Windows'
+short temporary path with its long spelling. [The test correction](https://github.com/CrispStrobe/cowgol/commit/de7842426fdf5d64cf7da664509bbedc1a581eac)
+compares the two paths by file identity.
+
+A fresh [source regeneration](linux-fixed-points-de784242.json) and
+[Linux SDK run](linux-sdk-de784242.json) both passed at the corrected
+`de784242` checkout, tree `eb92485e`. The 51 executions and ten controls
+passed, and two independent SDK builds produced identical 753,556-byte ZIPs,
+SHA-256 `4336ea28d4b20524db0854a4d3e14386f99dbbf23f416b28b0136d490264d8ee`.
