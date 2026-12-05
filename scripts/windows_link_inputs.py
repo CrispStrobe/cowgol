@@ -7,7 +7,8 @@ import shutil
 import subprocess
 import tempfile
 
-from windows_link_map import mapped_members
+from windows_coff_archive import coff_archive_members, coff_archive_symbols
+from windows_link_map import mapped_member_symbols
 
 
 class NoLoadedMembers(ValueError):
@@ -85,6 +86,55 @@ def _digest(path):
     return digest.hexdigest()
 
 
+def archive_member_evidence(path, member_key, observations, public_symbols=None):
+    """Bind LINK display names to candidate offsets and bytes in the same hashed archive."""
+    data = Path(path).read_bytes()
+    by_path, by_leaf = {}, {}
+    for entry in coff_archive_members(data):
+        name = PureWindowsPath(entry["name"])
+        by_path.setdefault(name, []).append(entry)
+        by_leaf.setdefault(name.name.casefold(), []).append(entry)
+
+    candidates = {}
+    for observation in observations:
+        name = PureWindowsPath(observation)
+        # A bare display name can represent entries stored with different directory
+        # prefixes. A qualified observation must match the full stored path.
+        if name == PureWindowsPath(name.name):
+            entries = by_leaf.get(name.name.casefold(), [])
+        else:
+            entries = by_path.get(name, [])
+        candidates[observation] = entries
+    result = {"path": str(path), "sha256": hashlib.sha256(data).hexdigest(),
+              member_key: observations, "memberCandidates": candidates}
+    if public_symbols:
+        ambiguous = [name for name in observations if len(candidates[name]) > 1 and public_symbols[name]]
+        if ambiguous:
+            symbol_index = coff_archive_symbols(data)
+            indexed = {}
+            for name in ambiguous:
+                offsets = {entry["headerOffset"] for entry in candidates[name]}
+                indexed[name] = {symbol: sorted(offsets.intersection(symbol_index.get(symbol, ())))
+                                 for symbol in public_symbols[name]}
+            result["mappedPublicSymbolOffsets"] = indexed
+    return result
+
+
+def link_archive_inventory(trace, map_bytes):
+    """Replay evidence from one LINK invocation against the installed archives."""
+    try:
+        selected = loaded_members(trace)
+    except NoLoadedMembers:
+        symbols = mapped_member_symbols(trace, _decode_output(map_bytes))
+        coverage = ("Archive members contributing public or static symbols in Microsoft LINK /MAP; "
+                    "members without mapped symbols are outside this inventory")
+        return coverage, [archive_member_evidence(path, "mappedMembers", list(members), members)
+                          for path, members in symbols.items()]
+    coverage = "Unique member names reported as Loaded by Microsoft LINK /VERBOSE"
+    return coverage, [archive_member_evidence(path, "loadedMembers", members)
+                      for path, members in selected.items()]
+
+
 def audit_stage_link(compiler, flags, source, expected_exe, cwd):
     """Repeat a stage link with diagnostics and bind its inventory to identical bytes.
 
@@ -110,15 +160,7 @@ def audit_stage_link(compiler, flags, source, expected_exe, cwd):
         digest = _digest(audited)
     try:
         linker = _invoked_linker(trace)
-        try:
-            selected = loaded_members(trace)
-            member_key = "loadedMembers"
-            coverage = "Unique member names reported as Loaded by Microsoft LINK /VERBOSE"
-        except NoLoadedMembers:
-            selected = mapped_members(trace, _decode_output(map_bytes))
-            member_key = "mappedMembers"
-            coverage = ("Archive members contributing public or static symbols in Microsoft LINK /MAP; "
-                        "members without mapped symbols are outside this inventory")
+        coverage, libraries = link_archive_inventory(trace, map_bytes)
     except ValueError as error:
         lines = [line.strip() for line in trace.splitlines() if line.strip()]
         relevant = [line for line in lines if any(word in line.lower() for word in
@@ -130,8 +172,6 @@ def audit_stage_link(compiler, flags, source, expected_exe, cwd):
                         re.MULTILINE | re.IGNORECASE)
     if not version:
         raise ValueError(f"could not identify Microsoft LINK at {linker}")
-    libraries = [{"path": path, "sha256": _digest(Path(path)), member_key: members}
-                 for path, members in selected.items()]
     return {"executableSha256": digest, "linker": {"path": str(linker), "version": version[0],
                                                   "sha256": _digest(linker)},
             "coverage": coverage,

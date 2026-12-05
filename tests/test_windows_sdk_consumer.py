@@ -1,13 +1,15 @@
 """Check the Windows SDK consumer's artifact boundaries on any host."""
 import copy
+import hashlib
 import json
 from pathlib import Path
 import stat
 import tempfile
 import unittest
+from unittest.mock import patch
 import zipfile
 
-from qualify_windows_sdk import DRIVER, STAGES, compare_fixed_points, extract_sdk
+from qualify_windows_sdk import DRIVER, STAGES, compare_fixed_points, extract_sdk, main, replay_link_diagnostics
 
 
 class WindowsConsumerTests(unittest.TestCase):
@@ -78,6 +80,11 @@ class WindowsConsumerTests(unittest.TestCase):
             self.assertEqual(evidence["cowbe"], {"linkerSha256": "a" * 64, "libraryCount": 1,
                                                 "memberEvidence": "mappedMembers"})
             self.assertEqual(evidence["cowwrap"]["memberEvidence"], "loadedMembers")
+            with patch("qualify_windows_sdk.replay_link_diagnostics") as replay:
+                result = compare_fixed_points(path, source, stages, archive,
+                                              require_reproducible=True, replay_directory=path.parent)
+                self.assertEqual({call.args[0] for call in replay.call_args_list}, set(STAGES))
+                self.assertTrue(all(row["replayedLinkDiagnostics"] for row in result["stageLinkInputs"].values()))
             for keys, value in [
                 (("executableSha256",), stages["cowfe"]), (("traceSha256",), None),
                 (("mapSha256",), "short"), (("linker", "sha256"), ""), (("linker", "path"), "link.exe"),
@@ -104,6 +111,73 @@ class WindowsConsumerTests(unittest.TestCase):
                         compare()
                     self.assertNotIn("stageLinkInputs", compare_fixed_points(
                         path, source, stages, archive, require_reproducible=True))
+
+    def test_replay_pairs_diagnostics_and_rechecks_installed_archive(self):
+        archive_path = r"C:\SDK\runtime.lib"
+        member = b"one.obj/".ljust(16) + b" " * 32 + b"1         `\nA\n"
+        archive = b"!<arch>\n" + member
+        trace = f"Searching {archive_path}:\nLoaded runtime.lib(one.obj)\n".encode()
+        map_bytes = b"example\r\n"
+        member_id = {"name": "one.obj", "headerOffset": 8, "size": 1,
+                     "sha256": hashlib.sha256(b"A").hexdigest()}
+        receipt = {
+            "traceSha256": hashlib.sha256(trace).hexdigest(), "mapSha256": hashlib.sha256(map_bytes).hexdigest(),
+            "coverage": "Unique member names reported as Loaded by Microsoft LINK /VERBOSE",
+            "libraries": [{"path": archive_path, "sha256": hashlib.sha256(archive).hexdigest(),
+                           "loadedMembers": ["one.obj"], "memberCandidates": {"one.obj": [member_id]}}],
+        }
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            installed = root / "runtime.lib"
+            installed.write_bytes(archive)
+            first, second = root / "cowfe-first", root / "cowfe-second"
+            first.mkdir()
+            second.mkdir()
+            # Files with matching hashes in different directories must never be paired.
+            (first / "link.log").write_bytes(trace)
+            (second / "link.log").write_bytes(b"unrelated")
+            (second / "link.map").write_bytes(map_bytes)
+            with self.assertRaisesRegex(ValueError, "no matching"):
+                replay_link_diagnostics("cowfe", receipt, root)
+            (first / "link.map").write_bytes(b"changed map")
+            with self.assertRaisesRegex(ValueError, "no matching"):
+                replay_link_diagnostics("cowfe", receipt, root)
+            (first / "link.map").write_bytes(map_bytes)
+            # Only the Windows path lookup is redirected on this host.
+            with patch("windows_link_inputs.Path", side_effect={archive_path: installed}.__getitem__):
+                replay_link_diagnostics("cowfe", receipt, root)
+                with self.assertRaisesRegex(ValueError, "cowbe: no matching"):
+                    replay_link_diagnostics("cowbe", receipt, root)
+                for changed_size in (True, 1.0):
+                    with self.subTest(size=changed_size):
+                        changed = copy.deepcopy(receipt)
+                        changed["libraries"][0]["memberCandidates"]["one.obj"][0]["size"] = changed_size
+                        with self.assertRaisesRegex(ValueError, "inventory differs"):
+                            replay_link_diagnostics("cowfe", changed, root)
+                changed = copy.deepcopy(receipt)
+                changed["libraries"][0]["loadedMembers"].append("phantom.obj")
+                with self.assertRaisesRegex(ValueError, "inventory differs"):
+                    replay_link_diagnostics("cowfe", changed, root)
+                with self.assertRaisesRegex(ValueError, "inventory differs"):
+                    replay_link_diagnostics("cowfe", {**receipt, "coverage": "broader coverage"}, root)
+                installed.write_bytes(archive.replace(b"\nA\n", b"\nB\n"))
+                with self.assertRaisesRegex(ValueError, "inventory differs"):
+                    replay_link_diagnostics("cowfe", receipt, root)
+                installed.write_bytes(archive)
+                replay_link_diagnostics("cowfe", receipt, root)
+            (second / "link.log").write_bytes(trace)
+            with self.assertRaisesRegex(ValueError, "duplicate matching"):
+                replay_link_diagnostics("cowfe", receipt, root)
+
+    def test_replay_option_also_requests_consumer_link_audits(self):
+        with tempfile.TemporaryDirectory() as temporary, patch("qualify_windows_sdk.qualify") as qualifier:
+            root = Path(temporary)
+            code = main(["--archive", "sdk.zip", "--fixed-points", "points.json", "--require-reproducible",
+                         "--replay-link-diagnostics", str(root), "--output", str(root / "consumer.json")])
+            self.assertEqual(code, 0)
+            args = qualifier.call_args.args[0]
+            self.assertTrue(args.audit_link_inputs)
+            self.assertEqual(args.replay_link_diagnostics, root)
 
     def test_extract_exact_windows_members_before_writing_files(self):
         names = DRIVER["required_paths"]("Windows") | {"manifest.json"}

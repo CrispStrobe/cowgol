@@ -19,6 +19,7 @@ on:
       - 'scripts/desktop-sdk-driver.py'
       - 'scripts/package_windows_sdk.py'
       - 'scripts/cgen_pe.py'
+      - 'scripts/windows_coff_archive.py'
       - 'scripts/windows_link_inputs.py'
       - 'scripts/windows_link_map.py'
       - 'scripts/cgen_source_headers.py'
@@ -105,7 +106,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $source = git rev-parse HEAD
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python tests/qualify_windows_sdk.py --audit-link-inputs --require-reproducible --archive "$sdk" --fixed-points "$points" --source-commit "$source" --output "$env:RUNNER_TEMP/windows-sdk-consumer.json"
+          python tests/qualify_windows_sdk.py --replay-link-diagnostics "$env:COWGOL_LINK_DIAGNOSTICS" --require-reproducible --archive "$sdk" --fixed-points "$points" --source-commit "$source" --output "$env:RUNNER_TEMP/windows-sdk-consumer.json"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           'sdk_checked=true' >> $env:GITHUB_OUTPUT
       - uses: actions/upload-artifact@v4
