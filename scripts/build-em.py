@@ -202,7 +202,8 @@ def validate_module(path, model="em44", target=None):
             raise BuildError("cowlink did not produce the STC89 memory profile")
 
 
-def compile_em(source, output, bindir, includes=(), work=None, dependencies=None, model="em44", target=None):
+def compile_em(source, output, bindir, includes=(), work=None, dependencies=None, model="em44", target=None,
+               lines=False):
     """Compile one Cowgol program (plus the EM runtime) to readable EM."""
     arch, runtime = MODELS[model][:2]
     source = input_file(source)
@@ -237,7 +238,9 @@ def compile_em(source, output, bindir, includes=(), work=None, dependencies=None
             if source not in opened:
                 raise BuildError("Cowgol frontend did not report its opened source files")
 
-        run([tool(bindir, "cowfe-for-" + arch)] + flags + [source, cob], stdout_observer=observe_inputs)
+        # -g: one EM lin per statement line of the source file (em_int line stops).
+        run([tool(bindir, "cowfe-for-" + arch)] + (["-g"] if lines else []) + flags + [source, cob],
+            stdout_observer=observe_inputs)
         if model == "em22" and runtime / "cowgol.coh" in opened:
             heap_dir = STC89_RUNTIME if target == "stc89" else runtime
             if heap_dir / "em22-heap.coh" not in opened:
@@ -347,6 +350,8 @@ def main(argv=None):
     parser.add_argument("--model", choices=sorted(MODELS), default="em44")
     parser.add_argument("--target", help="ACK destination (default: the model itself)")
     parser.add_argument("-O", dest="optimize", action="store_true")
+    parser.add_argument("-g", dest="lines", action="store_true",
+                        help="emit EM line information (lin) for the source file's statements")
     parser.add_argument("-I", dest="includes", action="append", default=[])
     parser.add_argument("--link", type=Path, action="append", default=[],
                         help="additional C/EM source or compiled ACK input linked into the program")
@@ -368,12 +373,13 @@ def main(argv=None):
         for index, output in enumerate(outputs):
             check_destination(output, inputs + outputs[:index] + outputs[index + 1:])
         if not args.ack:
-            compile_em(args.source, args.output, args.bindir, args.includes, model=args.model, target=target)
+            compile_em(args.source, args.output, args.bindir, args.includes, model=args.model, target=target,
+                       lines=args.lines)
             return 0
         with tempfile.TemporaryDirectory() as scratch:
             module = Path(scratch) / "program.e"
             compile_em(args.source, module, args.bindir, args.includes, dependencies=inputs,
-                       model=args.model, target=target)
+                       model=args.model, target=target, lines=args.lines)
             for index, output in enumerate(outputs):
                 check_destination(output, inputs + outputs[:index] + outputs[index + 1:])
             image = Path(scratch) / "image"

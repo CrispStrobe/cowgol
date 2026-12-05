@@ -450,6 +450,8 @@ regclass op := imm|mem|xind;
 // --- Core things ----------------------------------------------------------
 
 gen STARTFILE();
+gen LINE();
+
 gen ENDFILE();
 
 gen LABEL():b uses all
