@@ -1,5 +1,28 @@
 # Cowgol development plan
 
+## Windows x64 original-source compiler regeneration — 5 December 2026
+
+Intake started at `186bede3` with identical `main` and `master`, 212
+remote branches and no open pull requests. [PR #100](https://github.com/CrispStrobe/cowgol/pull/100)
+includes the Windows work from #104 and the STC89 and BBC changes.
+[PR #105](https://github.com/CrispStrobe/cowgol/pull/105) records the four
+verified downloads of the published Linux and macOS SDK.
+
+The next SC04 task is to regenerate the compiler from the original Cowgol
+sources on native Windows x64. Acceptance requires the following evidence.
+
+1. Build the parser, instruction-selection and midcode headers from their
+   maintained source inputs on the Windows host.
+2. Compile the four Cgen bootstraps with MSVC-target Clang, use those stages
+   to build a first generation from Cowgol, then use the first generation to
+   build a second one. Compare both generated C files for each stage with
+   the corresponding checked-in bootstrap, byte for byte.
+3. Use the final stages to build and run a sample. Record the checkout,
+   host, tool versions and observed stage/output hashes in the Windows job.
+
+The subsequent Windows SDK milestone adds extraction, relocation and
+compilation using the packaged tools. Native ARM64 requires its own runner.
+
 ## Windows x64 Cgen compiler stages
 
 On Windows 10.0.20348 x64, Clang 19.1.5 built all four checked-in
@@ -10,10 +33,10 @@ program compiled and ran after the stages were relocated.
 [PR #104](https://github.com/CrispStrobe/cowgol/pull/104) · [Original Windows receipt](https://github.com/CrispStrobe/cowgol/blob/ac0478ba5299c377caabf6fc5a51f8b047453197/reports/windows-x64-cgen-20261204/windows-cgen-x64.json)
 
 The Linux rehearsal with STC89 PR #100 reproduced all four compiler fixed
-points and all eight board firmware and UART results. Native Windows
-execution of the combined source has its own gate. A downloadable Windows
-SDK, original-source regeneration on Windows and native ARM64 qualification
-remain open. [Combined-source report](https://github.com/CrispStrobe/cowgol/blob/1dab2037d732960a1f9bb6fdc62e3cea5814ac51/reports/windows-x64-cgen-20261204/stc89-rehearsal.md)
+points and all eight board firmware and UART results. The combined-source
+Windows job also passed at `9c17f287`, including compilation after relocation
+and binary I/O. The two application builds in that job had different PE
+digests. [Combined Windows receipt](https://github.com/CrispStrobe/cowgol/blob/b946df6c67cc287334e43e263ec8d42a03c113ba/reports/windows-x64-cgen-20261204/README.md#combined-windows-stc89-and-bbc-checkout)
 
 ## Browser compiler for the STC89C52RC — 4 December 2026
 
