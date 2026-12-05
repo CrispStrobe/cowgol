@@ -34,10 +34,10 @@ Complete browser delivery, released desktop packages, wider models and
 native64 adoption remain open.
 
 The approved delivery extension below turns those increments into a usable
-desktop and browser toolchain. [PLAN](../PLAN.md#next-milestone-integrated-em44-and-desktop-delivery--3-december-2026)
-records dated branch/PR state and links the current continuation above its
-retained historical snapshots. Publication safety #63, evidence #64/#58 and
-EM44 file-write handling #65 remain part of the integrated baseline.
+desktop and browser toolchain. [PLAN](../PLAN.md#snapshot) records current
+state and task order; dated branch/PR history is retained in
+[HISTORY](../HISTORY.md). Publication safety #63, evidence #64/#58 and EM44
+file-write handling #65 remain part of the integrated baseline.
 Cowgol's [portable EM compiler](ack-em-wasm.md) feeds both EM44 and EM22
 into ACK's Wasm linker and full interpreter. The [browser qualification](../reports/em-browser-20261204/README.md)
 records the extracted packages and executions in three browser engines.
@@ -116,7 +116,7 @@ reviewer and records the applicable supplier and consumer revisions.
 **Owners: Cowgol build/runtime maintainers; IDs EM02/EM06, SC03/SC04/SC07.**
 
 - [x] Integrate the combined histories and publication repair through #63,
-      followed by evidence #64/#58. [PLAN](../PLAN.md#observed-source-and-integration-boundaries)
+      followed by evidence #64/#58. [HISTORY](../HISTORY.md#observed-source-and-integration-boundaries)
       preserves the full merge identities and earlier intake snapshot.
 - [x] Integrate #65's qualified file-runtime tree and align default `master`
       with `main` at `628df0a6`. Preserve the original producer, artifacts and
