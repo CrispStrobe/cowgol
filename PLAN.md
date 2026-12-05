@@ -11,8 +11,8 @@ next work and scoped open tasks.
 
 ## Snapshot
 
-Latest verified integration: `master` `ae019e89` (PR #109). Read live `main` and
-`master` before branching; keep them aligned.
+Latest verified integration: `master` `eee7773d` (PRs #111 and #112). Read live
+`main` and `master` before branching; keep them aligned.
 
 | Area | State |
 | --- | --- |
