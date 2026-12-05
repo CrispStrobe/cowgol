@@ -43,6 +43,10 @@ are errors; an existing package remains intact.
 
 ## Windows x64 SDK
 
+[Download the verified Windows x64 SDK ZIP](../reports/windows-sdk-20261205/cowgol-sdk-windows-x86_64.zip).
+The [original Windows and Linux results](../reports/windows-sdk-20261205/README.md)
+give the SHA-256 and identify the exact compiler generations in the download.
+
 The Windows build uses native x64 Python 3.10 or later, MSVC-targeting LLVM
 Clang, the x64 Visual C++ build tools and the Windows SDK. Building the
 compiler itself also requires Git, Lua 5.4 and a clean checkout with LF line
