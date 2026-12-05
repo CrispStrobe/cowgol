@@ -11,7 +11,7 @@ import argparse
 import hashlib
 import json
 import os
-from pathlib import Path, PurePosixPath
+from pathlib import Path, PurePosixPath, PureWindowsPath
 import platform
 import re
 import runpy
@@ -27,6 +27,7 @@ import tempfile
 import time
 
 PRODUCT = "cowgol-desktop-cgen-sdk"
+WINDOWS_LINK_INPUTS = "WINDOWS-LINK-INPUTS.json"
 MAX_FILE_BYTES = 64 * 1024 * 1024
 MAX_MANIFEST_BYTES = 4 * 1024 * 1024
 MAX_PROCESS_OUTPUT = 8 * 1024 * 1024
@@ -294,6 +295,61 @@ def verify_build_record(root, manifest, inventory):
                 raise SDKError(f"packaged {stage} differs from its final Windows generation")
 
 
+def stage_link_evidence(stage, image_hash, inputs):
+    """Check the recorded LINK identities without requiring the producer's SDK to be installed."""
+    def valid_sha256(value):
+        return isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value) is not None
+
+    if not isinstance(inputs, dict) or inputs.get("executableSha256") != image_hash:
+        raise SDKError(f"{stage}: missing link audit or audited PE differs from the packaged stage")
+    linker = inputs.get("linker")
+    if not isinstance(linker, dict) or not isinstance(linker.get("path"), str):
+        raise SDKError(f"{stage}: missing Microsoft LINK identity")
+    path = PureWindowsPath(linker["path"])
+    version = linker.get("version")
+    if (not path.is_absolute() or path.name.lower() != "link.exe" or not isinstance(version, str)
+            or not re.fullmatch(r"Microsoft \(R\) Incremental Linker Version \d+(?:\.\d+)+", version, re.I)
+            or not valid_sha256(linker.get("sha256"))):
+        raise SDKError(f"{stage}: invalid Microsoft LINK identity")
+    if not all(valid_sha256(inputs.get(key)) for key in ("traceSha256", "mapSha256")):
+        raise SDKError(f"{stage}: missing link trace or map digest")
+    if not isinstance(inputs.get("coverage"), str) or not inputs["coverage"].strip():
+        raise SDKError(f"{stage}: missing member coverage")
+    archives = inputs.get("libraries")
+    if not isinstance(archives, list) or not archives:
+        raise SDKError(f"{stage}: missing audited libraries")
+    paths = set()
+    observations = set()
+    for archive in archives:
+        if not isinstance(archive, dict) or not isinstance(archive.get("path"), str):
+            raise SDKError(f"{stage}: invalid audited library")
+        path = PureWindowsPath(archive["path"])
+        kinds = archive.keys() & {"loadedMembers", "mappedMembers"}
+        if (not path.is_absolute() or path.suffix.lower() not in (".lib", ".a") or path in paths
+                or not valid_sha256(archive.get("sha256")) or not kinds):
+            raise SDKError(f"{stage}: invalid audited library identity or observation kind")
+        paths.add(path)
+        for kind in kinds:
+            members = archive[kind]
+            if (not isinstance(members, list) or not members
+                    or not all(isinstance(member, str) and member.strip() for member in members)):
+                raise SDKError(f"{stage}: empty or invalid {kind} for {path}")
+        observations.update(kinds)
+    return {"linkerSha256": linker["sha256"], "libraryCount": len(paths),
+            "memberEvidence": "+".join(sorted(observations))}
+
+
+def verify_windows_link_inputs(root, source, inventory):
+    link_inputs = json.loads((root / WINDOWS_LINK_INPUTS).read_bytes(), object_pairs_hook=no_duplicate_members)
+    if (not isinstance(link_inputs, dict) or link_inputs.keys() != {"schemaVersion", "source", "stages"}
+            or type(link_inputs["schemaVersion"]) is not int or link_inputs["schemaVersion"] != 1
+            or link_inputs["source"] != source or link_inputs["source"].get("dirty") is not False
+            or not isinstance(link_inputs["stages"], dict) or link_inputs["stages"].keys() != set(TOOLS)):
+        raise SDKError("Windows SDK link inventory requires the packaged source and all four stages")
+    for stage, inputs in link_inputs["stages"].items():
+        stage_link_evidence(stage, inventory[f"libexec/{stage}.exe"]["sha256"], inputs)
+
+
 def verify_package(root, *, check_host=True):
     root = Path(root).resolve(strict=True)
     manifest_path = regular_file(root / "manifest.json", limit=MAX_MANIFEST_BYTES)
@@ -340,7 +396,15 @@ def verify_package(root, *, check_host=True):
                 type(row.get("executable")) is not bool):
             raise SDKError(f"invalid desktop SDK file identity: {name}")
         inventory[name] = row
-    missing = required_paths(system) - inventory.keys()
+    expected_paths = required_paths(system)
+    has_link_inputs = WINDOWS_LINK_INPUTS in inventory
+    if has_link_inputs:
+        if system != "Windows":
+            raise SDKError("Windows link inventory requires a Windows SDK")
+        expected_paths.add(WINDOWS_LINK_INPUTS)
+    if system == "Windows" and inventory.keys() - expected_paths:
+        raise SDKError("Windows SDK contains unexpected payloads")
+    missing = expected_paths - inventory.keys()
     if missing:
         raise SDKError("desktop SDK omits required payloads: " + ", ".join(sorted(missing)))
     windows_stages = {"libexec/" + name + ".exe" for name in TOOLS}
@@ -368,6 +432,8 @@ def verify_package(root, *, check_host=True):
     if actual != inventory.keys():
         raise SDKError("desktop SDK inventory refers to absent files")
     verify_build_record(root, manifest, inventory)
+    if has_link_inputs:
+        verify_windows_link_inputs(root, source, inventory)
     if not inventory["bin/cowgol"]["executable"]:
         raise SDKError("desktop SDK entrypoint is not executable")
     for name in TOOLS:

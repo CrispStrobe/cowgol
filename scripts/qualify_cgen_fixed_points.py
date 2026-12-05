@@ -233,7 +233,7 @@ def main(argv=None):
                 stages = qualify(args, Path(temporary), receipt)
                 if args.sdk_output is not None:
                     archive, receipt["sdk"] = staging.enter_context(
-                        staged_package(ROOT, stages, receipt, args.sdk_output, checkout))
+                        staged_package(ROOT, stages, receipt, args.sdk_output, checkout, args.audit_link_inputs))
             receipt["status"] = "passed"
         except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
             record_failure(receipt, error)

@@ -44,7 +44,7 @@ def json_bytes(value):
     return (json.dumps(value, indent=2, sort_keys=True) + "\n").encode("utf-8")
 
 
-def stage_sdk(repo, stages, receipt, root):
+def stage_sdk(repo, stages, receipt, root, require_link_inputs=False):
     driver = runpy.run_path(str(repo / "scripts/desktop-sdk-driver.py"))
     provider = {"profile": "windows-clang-msvc", "architecture": "x86_64",
                 "clang": receipt["clang"]}
@@ -54,6 +54,7 @@ def stage_sdk(repo, stages, receipt, root):
     first, second = receipt["generations"]
     if (first["number"], second["number"]) != (1, 2):
         raise ValueError("expected both ordered Cgen fixed-point generations")
+    link_inputs = {}
     for name in driver["TOOLS"]:
         original = "bootstrap/" + name + (".bootstrap.c" if name == "cowwrap" else "-cgen.bootstrap.c")
         bootstrap = sources[original]["sha256"]
@@ -67,6 +68,8 @@ def stage_sdk(repo, stages, receipt, root):
         shutil.copyfile(stages[name], destination)
         if hashlib.sha256(destination.read_bytes()).hexdigest() != row["executableSha256"]:
             raise ValueError(f"staged executable differs from the second generation: {name}")
+        if "linkInputs" in row:
+            link_inputs[name] = row["linkInputs"]
         points.append({"stage": name, "sha256": bootstrap, "ncgenEqualsNncgenEqualsBootstrap": True,
                        "executableSha256": row["executableSha256"]})
         executables.add(relative)
@@ -76,6 +79,16 @@ def stage_sdk(repo, stages, receipt, root):
         target.parent.mkdir(exist_ok=True, parents=True)
         shutil.copyfile(repo / original, target)
     source = receipt["source"]
+    audit_note = ""
+    if link_inputs or require_link_inputs:
+        if set(link_inputs) != set(driver["TOOLS"]):
+            raise ValueError("packaging link evidence requires all four final compiler audits")
+        filename = driver["WINDOWS_LINK_INPUTS"]
+        (root / filename).write_bytes(json_bytes({
+            "schemaVersion": 1, "source": source, "stages": link_inputs,
+        }))
+        audit_note = (f"{filename} records the observed link inputs for each packaged compiler.\n"
+                      "Runtime redistribution review is open.\n")
     build = {"schemaVersion": 1, "source": source, "sourceFiles": list(sources.values()),
              "provider": provider, "bootstrapFixedPoints": points,
              "hostToolchain": {"host": receipt["host"], "lua": receipt["lua"],
@@ -94,6 +107,7 @@ def stage_sdk(repo, stages, receipt, root):
         "  python bin/cowgol examples/helloworld.cow --emit c -o ../hello.c\n\n"
         "BUILD.json records the compiler source and build tools. manifest.json\n"
         "lists the files and their hashes. The Cowgol licence is in COPYING.\n"
+        + audit_note
     ).encode("utf-8"))
 
     files = []
@@ -118,13 +132,13 @@ def stage_sdk(repo, stages, receipt, root):
 
 
 @contextmanager
-def staged_package(repo, stages, receipt, output, checkout):
+def staged_package(repo, stages, receipt, output, checkout, require_link_inputs=False):
     """Keep the verified archive on its destination volume until publication."""
     with tempfile.TemporaryDirectory(prefix=".cowgol-sdk-", dir=output.parent) as temporary:
         temp = Path(temporary)
         root = temp / "sdk"
         root.mkdir()
-        executables = stage_sdk(repo, stages, receipt, root)
+        executables = stage_sdk(repo, stages, receipt, root, require_link_inputs)
         archive = temp / "sdk.zip"
         with zipfile.ZipFile(archive, "w") as stream:
             for path in sorted(root.rglob("*")):
