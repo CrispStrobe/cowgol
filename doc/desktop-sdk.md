@@ -57,14 +57,18 @@ using fresh output paths outside it.
 $zip = Join-Path $env:TEMP 'cowgol-sdk-windows-x86_64.zip'
 $points = Join-Path $env:TEMP 'windows-fixed-points.json'
 python scripts/qualify_cgen_fixed_points.py --cc clang --lua lua --output $points --sdk-output $zip
-python tests/qualify_windows_sdk.py --archive $zip --fixed-points $points --source-commit (git rev-parse HEAD) --output "$env:TEMP/windows-sdk-consumer.json"
+python tests/qualify_windows_sdk.py --require-reproducible --archive $zip --fixed-points $points --source-commit (git rev-parse HEAD) --output "$env:TEMP/windows-sdk-consumer.json"
 ```
 
 The producer packages the final four AMD64 executables from a two-generation
 source rebuild. The consumer checks the ZIP and each stage against the
-producer receipt, then compiles and executes the sample before and
-after moving the extracted directory. It also rebuilds emitted C with Clang and exercises failure recovery,
-Unicode arguments and binary file I/O. The [Windows workflow](../.github/workflows/windows-cgen.yml)
+producer receipt. With `--require-reproducible`, the seed and both rebuilt
+generations must agree on the complete PE bytes of each compiler executable.
+The consumer builds and runs the sample, moves the SDK, and rebuilds after
+the linker clock has advanced. It also compiles the emitted C independently.
+All three sample executables must match byte for byte. The receipt records
+the ordinary and delay-loaded DLLs for each stage and application, including
+the recovery probe exercising Unicode arguments and binary file I/O. The [Windows workflow](../.github/workflows/windows-cgen.yml)
 uploads the ZIP and both receipts as `windows-x64-cgen-sdk` after these
 checks pass. This CI artifact has a separate lifecycle from SDK release 0.1.0.
 
