@@ -1,0 +1,120 @@
+"""Test archive mechanics with synthetic PE headers; native execution belongs to CI."""
+from contextlib import redirect_stderr
+import io
+import json
+from pathlib import Path
+import runpy
+import shutil
+import struct
+import subprocess
+import sys
+import tempfile
+import unittest
+import zipfile
+
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import package_windows_sdk as producer
+import qualify_cgen_fixed_points as qualifier
+
+
+class WindowsSdkPackageTests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.work = Path(temporary.name)
+        self.repo = self.work / "producer"
+        self.repo.mkdir()
+        driver = runpy.run_path(str(ROOT / "scripts/desktop-sdk-driver.py"))
+        for name in driver["copied_sources"]("Windows").values():
+            target = self.repo / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT / name, target)
+        self.tools = driver["TOOLS"]
+        self.stages = {}
+        self.receipt = {"seed": {}, "generations": [{"number": n, "stages": {}} for n in (1, 2)],
+                        "host": {"system": "fixture"}, "headers": {}}
+        tool = {"path": sys.executable, "sha256": qualifier.digest(Path(sys.executable))}
+        self.receipt.update(clang=tool.copy(), lua=tool.copy())
+        (self.repo / "bootstrap").mkdir()
+        for name in self.tools:
+            original = name + (".bootstrap.c" if name == "cowwrap" else "-cgen.bootstrap.c")
+            source = self.repo / "bootstrap" / original
+            source.write_bytes(name.encode())
+            source_hash = qualifier.digest(source)
+            self.receipt["seed"][name] = {"bootstrapSha256": source_hash}
+            image = bytearray(512)
+            image[:2] = b"MZ"
+            struct.pack_into("<I", image, 60, 0x80)
+            image[0x80:0x84] = b"PE\0\0"
+            struct.pack_into("<H", image, 0x84, 0x8664)
+            struct.pack_into("<HHH", image, 0x94, 0xf0, 0x22, 0x20b)
+            image[400:400+len(name)] = name.encode()
+            path = self.work / (name + ".exe")
+            path.write_bytes(image)
+            self.stages[name] = path
+            for generation in self.receipt["generations"]:
+                generation["stages"][name] = {"generatedCSha256": source_hash,
+                                              "executableSha256": qualifier.digest(path)}
+        def git(*args):
+            return subprocess.run(["git", *args], cwd=self.repo, check=True, capture_output=True).stdout
+        git("init", "-q")
+        git("config", "core.autocrlf", "false")
+        git("add", "-f", ".")
+        tree = git("write-tree").decode().strip()
+        # No real commit or build claim is needed to exercise the archive writer.
+        self.receipt["source"] = {"tree": tree, "commit": "1" * 40, "dirty": False}
+        self.archive = self.work / "package.zip"
+
+    def package(self, checkout=None):
+        return producer.package(self.repo, self.stages, self.receipt, self.archive,
+                                checkout or (lambda: self.receipt["source"]))
+
+    def test_archive_round_trip_keeps_verified_final_images_and_source(self):
+        result = self.package()
+        self.assertEqual(result["sha256"], qualifier.digest(self.archive))
+        extracted = self.work / "déplacé 東京"
+        with zipfile.ZipFile(self.archive) as archive:
+            self.assertIsNone(archive.testzip())
+            self.assertEqual(len(archive.namelist()), len(set(archive.namelist())))
+            archive.extractall(extracted)
+        driver = runpy.run_path(str(extracted / "bin/cowgol"))
+        manifest = driver["verify_package"](extracted, check_host=False)
+        build = json.loads((extracted / "BUILD.json").read_bytes())
+        self.assertEqual(build["source"], self.receipt["source"])
+        self.assertEqual(manifest["provider"]["profile"], "windows-clang-msvc")
+        self.assertEqual({row["stage"]: row["executableSha256"] for row in build["bootstrapFixedPoints"]},
+                         {name: qualifier.digest(path) for name, path in self.stages.items()})
+        for name, path in self.stages.items():
+            self.assertEqual((extracted / "libexec" / (name + ".exe")).read_bytes(), path.read_bytes())
+
+    def test_rejects_image_substituted_after_qualification(self):
+        shutil.copyfile(self.stages["cowfe"], self.stages["cowbe"])
+        with self.assertRaisesRegex(ValueError, "differs from the second generation"):
+            self.package()
+        self.assertFalse(self.archive.exists())
+
+    def test_rejects_uncommitted_packaged_source(self):
+        (self.repo / "rt/cgen/cowgol.h").write_bytes(b"different source")
+        with self.assertRaisesRegex(ValueError, "differs from committed bytes"):
+            self.package()
+        self.assertFalse(self.archive.exists())
+
+    def test_preserves_competing_archive(self):
+        def during_packaging():
+            self.archive.write_bytes(b"other qualification")
+            return self.receipt["source"]
+        with self.assertRaises(FileExistsError):
+            self.package(during_packaging)
+        self.assertEqual(self.archive.read_bytes(), b"other qualification")
+
+    def test_rehearsal_cannot_publish_windows_sdk(self):
+        with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            qualifier.main(["--rehearse", "--sdk-output", str(self.archive),
+                            "--output", str(self.work / "receipt.json")])
+        self.assertFalse(self.archive.exists())
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -422,8 +422,83 @@ def process_environment():
     return environment
 
 
+def report_process(command, code, stdout, stderr):
+    if stderr:
+        sys.stderr.buffer.write(stderr)
+    if code:
+        if stdout:
+            sys.stderr.buffer.write(stdout)
+        raise SDKError(f"{Path(str(command[0])).name} exited with status {code}")
+    return bytes(stdout)
+
+
+def windows_run(command, cwd, timeout):
+    """Place the compiler and its children in one terminable Windows job."""
+    import ctypes
+    from ctypes import wintypes
+
+    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+    kernel.CreateJobObjectW.argtypes = (ctypes.c_void_p, wintypes.LPCWSTR)
+    kernel.CreateJobObjectW.restype = wintypes.HANDLE
+    kernel.AssignProcessToJobObject.argtypes = (wintypes.HANDLE, wintypes.HANDLE)
+    kernel.TerminateJobObject.argtypes = (wintypes.HANDLE, wintypes.UINT)
+    kernel.CloseHandle.argtypes = (wintypes.HANDLE,)
+    job = kernel.CreateJobObjectW(None, None)
+    if not job:
+        raise ctypes.WinError(ctypes.get_last_error())
+
+    # A child can otherwise start its linker before the parent assigns it to
+    # the job. The isolated Python launcher waits for assignment on stdin.
+    gate = ("import subprocess, sys; "
+            "sys.exit(subprocess.call(sys.argv[1:], stdin=subprocess.DEVNULL) "
+            "if sys.stdin.buffer.read(1) == b'x' else 1)")
+    launcher = [sys.executable, "-I", "-S", "-c", gate, *map(str, command)]
+    deadline = time.monotonic() + timeout
+    try:
+        # Regular temporary files also work for children inheriting stdout or
+        # stderr after a compiler exits. Do not depend on pipe EOF for cleanup.
+        with tempfile.TemporaryFile() as stdout, tempfile.TemporaryFile() as stderr:
+            process = subprocess.Popen(launcher, cwd=cwd, env=process_environment(),
+                                       stdin=subprocess.PIPE, stdout=stdout, stderr=stderr)
+            try:
+                if not kernel.AssignProcessToJobObject(job, int(process._handle)):
+                    raise ctypes.WinError(ctypes.get_last_error())
+                process.stdin.write(b"x")
+                process.stdin.close()
+                while True:
+                    if os.fstat(stdout.fileno()).st_size + os.fstat(stderr.fileno()).st_size > MAX_PROCESS_OUTPUT:
+                        raise SDKError("compiler diagnostics exceeded the output limit")
+                    remaining = deadline - time.monotonic()
+                    if remaining <= 0:
+                        raise SDKError(f"compiler process exceeded {timeout:g} seconds")
+                    try:
+                        code = process.wait(timeout=min(remaining, 0.05))
+                        break
+                    except subprocess.TimeoutExpired:
+                        pass
+            finally:
+                try:
+                    if not kernel.TerminateJobObject(job, 1):
+                        raise ctypes.WinError(ctypes.get_last_error())
+                finally:
+                    process.kill()  # Also handles a launcher whose assignment failed.
+                    process.stdin.close()
+                    process.wait(timeout=5)
+            stdout.seek(0)
+            stderr.seek(0)
+            out = stdout.read(MAX_PROCESS_OUTPUT + 1)
+            err = stderr.read(max(0, MAX_PROCESS_OUTPUT + 1 - len(out)))
+            if len(out) + len(err) > MAX_PROCESS_OUTPUT:
+                raise SDKError("compiler diagnostics exceeded the output limit")
+            return report_process(command, code, out, err)
+    finally:
+        kernel.CloseHandle(job)
+
+
 def run(command, *, cwd, timeout=PROCESS_TIMEOUT):
     """Capture complete bounded diagnostics and reap this invocation's group."""
+    if os.name == "nt":
+        return windows_run(command, cwd, timeout)
     process = subprocess.Popen([str(word) for word in command], cwd=cwd,
                           stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
                           stderr=subprocess.PIPE, start_new_session=True,
@@ -450,13 +525,7 @@ def run(command, *, cwd, timeout=PROCESS_TIMEOUT):
             if remaining <= 0:
                 raise SDKError(f"compiler process exceeded {timeout:g} seconds")
             code = process.wait(timeout=remaining)
-        if buffers["stderr"]:
-            sys.stderr.buffer.write(buffers["stderr"])
-        if code:
-            if buffers["stdout"]:
-                sys.stderr.buffer.write(buffers["stdout"])
-            raise SDKError(f"{Path(str(command[0])).name} exited with status {code}")
-        return bytes(buffers["stdout"])
+        return report_process(command, code, buffers["stdout"], buffers["stderr"])
     finally:
         # Kill descendants too, including a provider that exited while a
         # child retained one of its pipes. Each invocation has its own group.
