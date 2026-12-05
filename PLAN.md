@@ -25,6 +25,7 @@ Latest verified integration: `master` `eee7773d` (PRs #111 and #112). Read live
 
 Receipts: [Windows SDK](reports/windows-sdk-20261205/README.md) ·
 [Windows PE/runtime](reports/windows-pe-20261205/README.md) ·
+[combined Linux compiler and SDK](reports/windows-pe-20261205/README.md#combined-windows-audit-and-em-source-line-changes) ·
 [Windows fixed points](reports/windows-cgen-fixed-points-20261205/README.md) ·
 [desktop SDK 0.1.0](reports/desktop-sdk-20261204/release-0.1.0/README.md) ·
 [EM browser](reports/em-browser-20261204/README.md) ·

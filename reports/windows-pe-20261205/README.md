@@ -138,3 +138,25 @@ for a particular executable requires its successful byte-identical link and
 member evidence. With map-only evidence, members without mapped symbols
 remain unresolved. The archived manifest records `defaultPayloadPolicySatisfied`
 as false.
+
+### Combined Windows audit and EM source-line changes
+
+[Merge eee7773d](https://github.com/CrispStrobe/cowgol/commit/eee7773d5601e8db0ab62ddcd6e46ea49806c267)
+includes the link audit from #111 and the EM source-line change from #112.
+The latter regenerated the cowfe and cowbe bootstrap C files. On this
+combined tree, the [clean Linux compiler run](link-audit/linux-fixed-points-eee7773d.json)
+regenerated all four stages twice, byte-for-byte against this merge's own
+committed C. Both runtime objects matched, and the final compiler built and
+ran the hello sample successfully.
+
+The [combined Linux SDK run](link-audit/linux-sdk-eee7773d.json) passed all
+46 regression programs, five sample and relocation executions, and ten
+failure controls. Both ZIPs were 756,978 bytes, SHA-256
+`6d1b23f00992b3e25a3a5f7b9dd0a1d1a431b8c00e5feea1d74818ff23847ac1`.
+The [Windows Server 2022 job for this exact merge](https://github.com/CrispStrobe/cowgol/actions/runs/47536782441/job/145725881272)
+supplies the native qualification when it completes successfully.
+
+On the same merge, the rebuilt EM stages passed [11 EM22](link-audit/em22-static-eee7773d.json)
+and [nine EM44](link-audit/em44-static-eee7773d.json) static checks. Both models
+emitted source-line instructions with `-g` and omitted them with debugging
+disabled. These two receipts measure emitted code.

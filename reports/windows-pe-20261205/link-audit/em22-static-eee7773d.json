@@ -1,0 +1,63 @@
+{
+ "model": "em22",
+ "static": [
+  {
+   "name": "byte-add-wraps-in-a-word",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "int32-is-a-two-word-value",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "pointers-are-one-word",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "signed-division-uses-wrapping-helpers",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "negation-avoids-trapping-ngi",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "signed-byte-compare-sign-extends",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "int32-compare-uses-cmi",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "narrowing-cannot-overflow",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "frames-hold-only-used-case-slots",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "lines-emitted",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "no-lines-without-g",
+   "pass": true,
+   "detail": ""
+  }
+ ],
+ "live": [],
+ "skipped": [],
+ "failures": []
+}
