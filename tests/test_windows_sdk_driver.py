@@ -3,8 +3,10 @@ import importlib.util
 import os
 from pathlib import Path
 import struct
+import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from unittest import mock
 
@@ -130,6 +132,46 @@ class WindowsDriverTests(unittest.TestCase):
                 kernel.CloseHandle(handle)
         else:
             self.assertEqual(ctypes.get_last_error(), 87)  # PID already gone.
+
+    @unittest.skipUnless(os.name == "nt", "requires Windows process jobs")
+    def test_killing_driver_stops_live_compiler_and_linker(self):
+        import _winapi
+        ready = self.directory / "running.pids"
+        linker = ("import os, pathlib, sys, time; "
+                  "p = pathlib.Path(sys.argv[1]); tmp = p.with_suffix('.tmp'); "
+                  "tmp.write_text(f'{os.getppid()} {os.getpid()}'); tmp.replace(p); time.sleep(60)")
+        compiler = ("import subprocess, sys; "
+                    "sys.exit(subprocess.call([sys.executable, '-c', sys.argv[1], sys.argv[2]]))")
+        owner = ("import pathlib, runpy, sys; "
+                 "run = runpy.run_path(sys.argv[1])['run']; "
+                 "run([sys.executable, '-c', *sys.argv[2:]], cwd=pathlib.Path.cwd())")
+        command = [sys.executable, "-c", owner, SDK.__file__, compiler, linker, str(ready)]
+        driver = subprocess.Popen(command, cwd=self.directory)
+        handles = []
+        try:
+            deadline = time.monotonic() + 15
+            while not ready.exists():
+                self.assertIsNone(driver.poll(), "driver exited before launching both children")
+                self.assertLess(time.monotonic(), deadline, "compiler and linker did not start")
+                time.sleep(0.05)
+            for pid in ready.read_text().split():
+                # Retain live process handles so PID reuse cannot affect the check.
+                handles.append(_winapi.OpenProcess(0x00100001, False, int(pid)))  # SYNCHRONIZE | TERMINATE
+            self.assertEqual(len(handles), 2)
+            driver.kill()
+            driver.wait(timeout=5)
+            for handle in handles:
+                self.assertEqual(_winapi.WaitForSingleObject(handle, 5000), _winapi.WAIT_OBJECT_0)
+        finally:
+            driver.kill()
+            driver.wait(timeout=5)
+            for handle in handles:
+                try:
+                    if _winapi.WaitForSingleObject(handle, 0) == _winapi.WAIT_TIMEOUT:
+                        _winapi.TerminateProcess(handle, 1)
+                        _winapi.WaitForSingleObject(handle, 5000)
+                finally:
+                    _winapi.CloseHandle(handle)
 
 
 if __name__ == "__main__":

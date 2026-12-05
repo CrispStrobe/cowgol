@@ -2,6 +2,7 @@
 
 SPDX-License-Identifier: BSD-2-Clause
 """
+from contextlib import contextmanager
 import hashlib
 import json
 import os
@@ -116,8 +117,9 @@ def stage_sdk(repo, stages, receipt, root):
     return executables
 
 
-def package(repo, stages, receipt, output, checkout):
-    """Publish a verified archive without overwriting an existing result."""
+@contextmanager
+def staged_package(repo, stages, receipt, output, checkout):
+    """Keep the verified archive on its destination volume until publication."""
     with tempfile.TemporaryDirectory(prefix=".cowgol-sdk-", dir=output.parent) as temporary:
         temp = Path(temporary)
         root = temp / "sdk"
@@ -140,10 +142,13 @@ def package(repo, stages, receipt, output, checkout):
                 raise ValueError(f"build tool changed before SDK publication: {tool['path']}")
         result = {"name": output.name, "size": archive.stat().st_size,
                   "sha256": hashlib.sha256(archive.read_bytes()).hexdigest()}
-        # Windows rename refuses an occupied destination atomically. link()
-        # supplies the same create-only guarantee on POSIX in package tests.
-        if os.name == "nt":
-            archive.rename(output)
-        else:
-            os.link(archive, output)
-        return result
+        yield archive, result
+
+
+def publish_archive(archive, output):
+    # Windows rename refuses an occupied destination atomically. link()
+    # supplies the same create-only guarantee on POSIX in package tests.
+    if os.name == "nt":
+        archive.rename(output)
+    else:
+        os.link(archive, output)

@@ -432,6 +432,31 @@ def report_process(command, code, stdout, stderr):
     return bytes(stdout)
 
 
+def set_windows_job_kill_on_close(kernel, job):
+    import ctypes
+    from ctypes import wintypes
+
+    class BasicLimits(ctypes.Structure):
+        _fields_ = [("PerProcessUserTimeLimit", ctypes.c_int64), ("PerJobUserTimeLimit", ctypes.c_int64),
+                    ("LimitFlags", wintypes.DWORD), ("MinimumWorkingSetSize", ctypes.c_size_t),
+                    ("MaximumWorkingSetSize", ctypes.c_size_t), ("ActiveProcessLimit", wintypes.DWORD),
+                    ("Affinity", ctypes.c_size_t), ("PriorityClass", wintypes.DWORD),
+                    ("SchedulingClass", wintypes.DWORD)]
+
+    class ExtendedLimits(ctypes.Structure):
+        _fields_ = [("BasicLimitInformation", BasicLimits), ("IoInfo", ctypes.c_uint64 * 6),
+                    ("ProcessMemoryLimit", ctypes.c_size_t), ("JobMemoryLimit", ctypes.c_size_t),
+                    ("PeakProcessMemoryUsed", ctypes.c_size_t), ("PeakJobMemoryUsed", ctypes.c_size_t)]
+
+    # Win32 requires the extended structure for JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE.
+    # Only the SDK driver holds a handle to this unnamed, non-inheritable job.
+    limits = ExtendedLimits()
+    limits.BasicLimitInformation.LimitFlags = 0x2000
+    kernel.SetInformationJobObject.argtypes = (wintypes.HANDLE, ctypes.c_int, ctypes.c_void_p, wintypes.DWORD)
+    if not kernel.SetInformationJobObject(job, 9, ctypes.byref(limits), ctypes.sizeof(limits)):
+        raise ctypes.WinError(ctypes.get_last_error())
+
+
 def windows_run(command, cwd, timeout):
     """Place the compiler and its children in one terminable Windows job."""
     import ctypes
@@ -455,6 +480,7 @@ def windows_run(command, cwd, timeout):
     launcher = [sys.executable, "-I", "-S", "-c", gate, *map(str, command)]
     deadline = time.monotonic() + timeout
     try:
+        set_windows_job_kill_on_close(kernel, job)
         # Regular temporary files also work for children inheriting stdout or
         # stderr after a compiler exits. Do not depend on pipe EOF for cleanup.
         with tempfile.TemporaryFile() as stdout, tempfile.TemporaryFile() as stderr:

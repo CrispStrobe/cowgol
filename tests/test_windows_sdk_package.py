@@ -1,5 +1,5 @@
 """Test archive mechanics with synthetic PE headers; native execution belongs to CI."""
-from contextlib import redirect_stderr
+from contextlib import contextmanager, redirect_stderr
 import io
 import json
 from pathlib import Path
@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 import zipfile
 
 
@@ -68,8 +69,10 @@ class WindowsSdkPackageTests(unittest.TestCase):
         self.archive = self.work / "package.zip"
 
     def package(self, checkout=None):
-        return producer.package(self.repo, self.stages, self.receipt, self.archive,
-                                checkout or (lambda: self.receipt["source"]))
+        with producer.staged_package(self.repo, self.stages, self.receipt, self.archive,
+                                     checkout or (lambda: self.receipt["source"])) as (archive, result):
+            producer.publish_archive(archive, self.archive)
+            return result
 
     def test_archive_round_trip_keeps_verified_final_images_and_source(self):
         result = self.package()
@@ -108,6 +111,48 @@ class WindowsSdkPackageTests(unittest.TestCase):
         with self.assertRaises(FileExistsError):
             self.package(during_packaging)
         self.assertEqual(self.archive.read_bytes(), b"other qualification")
+
+    def test_paired_outputs_preserve_competing_files(self):
+        receipt = self.work / "qualification.json"
+        for collision in (None, receipt, self.archive):
+            with self.subTest(collision=collision):
+                @contextmanager
+                def ready(*args):
+                    with tempfile.TemporaryDirectory(dir=self.work) as directory:
+                        candidate = Path(directory) / "verified.zip"
+                        candidate.write_bytes(b"verified archive")
+                        if collision is not None:
+                            collision.write_bytes(b"other result")
+                        yield candidate, {"name": self.archive.name}
+
+                def publish(candidate, destination):
+                    # A reader while the ZIP is still private cannot see a pass.
+                    self.assertEqual(json.loads(receipt.read_bytes())["status"], "publishing")
+                    producer.publish_archive(candidate, destination)
+
+                with (mock.patch.object(qualifier, "qualify"),
+                      mock.patch.object(qualifier, "staged_package", ready),
+                      mock.patch.object(qualifier, "publish_archive", publish),
+                      redirect_stderr(io.StringIO())):
+                    status = qualifier.main(["--output", str(receipt), "--sdk-output", str(self.archive)])
+                if collision is None:
+                    self.assertEqual(status, 0)
+                    passed = json.loads(receipt.read_bytes())
+                    self.assertEqual(passed["status"], "passed")
+                    self.assertEqual(passed["sdk"]["name"], self.archive.name)
+                    self.assertEqual(self.archive.read_bytes(), b"verified archive")
+                else:
+                    self.assertEqual(status, 1)
+                    self.assertEqual(collision.read_bytes(), b"other result")
+                    if collision == receipt:
+                        self.assertFalse(self.archive.exists())
+                    else:
+                        failed = json.loads(receipt.read_bytes())
+                        self.assertEqual(failed["status"], "failed")
+                        self.assertIn("could not publish SDK archive", failed["error"])
+                        self.assertNotIn("sdk", failed)
+                receipt.unlink()
+                self.archive.unlink(missing_ok=True)
 
     def test_rehearsal_cannot_publish_windows_sdk(self):
         with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
