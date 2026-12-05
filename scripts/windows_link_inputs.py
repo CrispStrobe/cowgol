@@ -71,7 +71,7 @@ def _tool_output(command, cwd):
                             stderr=subprocess.STDOUT, timeout=240)
     trace = _decode_output(result.stdout)
     # Some versions return a usage status after printing successful help.
-    help_shown = (result.returncode == 1 and command[1:] == ["/?"] and
+    help_shown = (result.returncode in (1, 1100) and command[1:] == ["/?"] and
                   "Microsoft (R) Incremental Linker Version " in trace and "/VERBOSE" in trace.upper())
     if result.returncode and not help_shown:
         raise ValueError(f"{command[0]} exited {result.returncode}\n{trace[-3000:]}")
