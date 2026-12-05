@@ -137,6 +137,10 @@ test('rejects unknown models, traversal and malformed options', async () => {
     await assert.rejects(compile({ filename }), TypeError, filename);
   }
   await assert.rejects(compile({ files: { '../escape.coh': '' } }), TypeError);
+  for (const sourceLines of [null, 0, 1, 'false', 'true']) {
+    await assert.rejects(compile({ sourceLines }), { name: 'TypeError', message: 'sourceLines must be a boolean' });
+    assert.deepEqual(calls, []);
+  }
   await assert.rejects(compile({ includePaths: 'lib' }), /includePaths/);
   await assert.rejects(compile({ files: { 'a.coh': 7 } }), /file contents/);
   await assert.rejects(compile({ loadWasm: 'no' }), /loadWasm/);

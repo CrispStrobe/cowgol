@@ -246,6 +246,8 @@ jobs:
         run: |
           source .obj/emsdk/emsdk_env.sh
           python3 scripts/build-em-wasm-tools.py --jobs "$(nproc)" -o dist/em-wasm-tools
+      - name: Compare source-line output with the native EM44 and EM22 compilers
+        run: node tests/em/compare-source-lines.mjs dist/em-wasm-tools
       - name: Compare the STC89 catalog module from the packaged Wasm and native stages
         run: |
           python3 scripts/build-em.py --model em22 --target stc89 -o "$RUNNER_TEMP/stc89-native.e" examples/brickwright/stc89c52rc.cow
