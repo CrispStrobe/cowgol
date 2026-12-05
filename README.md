@@ -27,7 +27,7 @@ your own source or export C.
 | I want to | Read |
 | --- | --- |
 | Run a program on my desktop or export C | [Host and portable C workflows](doc/compilation-workflows.md#quick-start) |
-| Use the native compiler from an extracted SDK | [Download SDK 0.1.0 for Linux or macOS](https://github.com/CrispStrobe/cowgol/releases/tag/cowgol-sdk-v0.1.0) · [Use the SDK](doc/desktop-sdk.md#use-the-extracted-sdk) |
+| Use the native compiler from an extracted SDK | [Download SDK 0.1.0 for Linux or macOS](https://github.com/CrispStrobe/cowgol/releases/tag/cowgol-sdk-v0.1.0) · [Build and use the Windows x64 SDK](doc/desktop-sdk.md#windows-x64-sdk) · [Use the SDK](doc/desktop-sdk.md#use-the-extracted-sdk) |
 | Build a native machine program or microcontroller firmware | [Machine and board workflows](doc/compilation-workflows.md#programming-hardware-and-machines) |
 | Generate EM for ACK to link | [EM22 backend](doc/ack-em22-backend.md) and [EM44 backend](doc/ack-em-backend.md) |
 | Compile a Cowgol application to WebAssembly | [WebAssembly application workflows](doc/compilation-workflows.md#webassembly-applications) |

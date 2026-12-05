@@ -14,6 +14,7 @@ import os
 from pathlib import Path, PurePosixPath
 import platform
 import re
+import runpy
 import selectors
 import shlex
 import shutil
@@ -77,9 +78,15 @@ def file_record(path):
             "executable": bool(path.stat().st_mode & 0o111)}
 
 
+def stage_filename(name, system):
+    return name + ".exe" if system == "Windows" else name
+
+
 def required_paths(system):
     result = {"bin/cowgol", "COPYING", "examples/helloworld.cow", "BUILD.json", "README.txt"}
-    result.update("libexec/" + name for name in TOOLS)
+    result.update("libexec/" + stage_filename(name, system) for name in TOOLS)
+    if system == "Windows":
+        result.add("libexec/cgen_pe.py")
     result.update("rt/" + name for name in COMMON_RUNTIME)
     result.update("rt/cgen/" + name for name in CGEN_RUNTIME)
     if system == "Linux":
@@ -91,10 +98,21 @@ def required_paths(system):
 def verify_native(path, system, arch):
     """Boundedly inspect a native executable; this does not execute it."""
     path = regular_file(path)
+    arch = architecture(arch)
+    if system == "Windows":
+        if arch != "x86_64":
+            raise SDKError("the Windows SDK requires AMD64 PE32+ executables")
+        # Load the verifier shipped alongside this driver, including when a
+        # source-tree caller inspects a different SDK. Avoid writing bytecode.
+        driver = Path(__file__).resolve()
+        helper = (driver.parents[1] / "libexec/cgen_pe.py" if driver.name == "cowgol"
+                  else driver.with_name("cgen_pe.py"))
+        checker = runpy.run_path(str(helper))
+        checker["pe_x64"](path)
+        return
     if not path.stat().st_mode & 0o111:
         raise SDKError(f"native program is not executable: {path}")
     data = path.read_bytes()
-    arch = architecture(arch)
     if system == "Linux":
         if (len(data) < 64 or data[:7] != b"\x7fELF\x02\x01\x01" or
                 struct.unpack_from("<HHI", data, 16) != (2, {"x86_64": 62, "aarch64": 183}[arch], 1)):
@@ -199,11 +217,25 @@ def verify_native(path, system, arch):
         raise SDKError(f"unsupported desktop system: {system}")
 
 
+def require_native_windows_x64():
+    import ctypes
+    from ctypes import wintypes
+
+    process, native = wintypes.USHORT(), wintypes.USHORT()
+    if not ctypes.windll.kernel32.IsWow64Process2(
+            wintypes.HANDLE(-1), ctypes.byref(process), ctypes.byref(native)):
+        raise ctypes.WinError()
+    if process.value != 0 or native.value != 0x8664:
+        raise SDKError("the Windows SDK requires native x64 Python on a Windows x64 host")
+
+
 def copied_sources(system):
     paths = {"bin/cowgol": "scripts/desktop-sdk-driver.py", "COPYING": "COPYING",
              "examples/helloworld.cow": "examples/helloworld.cow"}
     paths.update(("rt/" + name, "rt/" + name) for name in COMMON_RUNTIME)
     paths.update(("rt/cgen/" + name, "rt/cgen/" + name) for name in CGEN_RUNTIME)
+    if system == "Windows":
+        paths["libexec/cgen_pe.py"] = "scripts/cgen_pe.py"
     if system == "Linux":
         paths["libexec/host-cc.py"] = "scripts/host-cc.py"
         paths.update(("licenses/" + name, "rt/cgen-host/" + name)
@@ -212,7 +244,7 @@ def copied_sources(system):
 
 
 def verify_build_record(root, manifest, inventory):
-    build = json.loads(regular_file(root / "BUILD.json", limit=MAX_MANIFEST_BYTES).read_text(),
+    build = json.loads(regular_file(root / "BUILD.json", limit=MAX_MANIFEST_BYTES).read_text(encoding="utf-8"),
                        object_pairs_hook=no_duplicate_members)
     if (not isinstance(build, dict) or type(build.get("schemaVersion")) is not int or build["schemaVersion"] != 1 or
             build.get("source") != manifest["source"] or build.get("provider") != manifest["provider"]):
@@ -254,12 +286,16 @@ def verify_build_record(root, manifest, inventory):
         if (point.get("ncgenEqualsNncgenEqualsBootstrap") is not True or name not in sources or
                 point.get("sha256") != sources[name]["sha256"]):
             raise SDKError("desktop SDK bootstrap record disagrees with its source inventory")
+        if manifest["host"]["system"] == "Windows":
+            image = inventory["libexec/" + stage + ".exe"]
+            if point.get("executableSha256") != image["sha256"]:
+                raise SDKError(f"packaged {stage} differs from its final Windows generation")
 
 
 def verify_package(root, *, check_host=True):
     root = Path(root).resolve(strict=True)
     manifest_path = regular_file(root / "manifest.json", limit=MAX_MANIFEST_BYTES)
-    manifest = json.loads(manifest_path.read_text(), object_pairs_hook=no_duplicate_members)
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"), object_pairs_hook=no_duplicate_members)
     if (not isinstance(manifest, dict) or type(manifest.get("schemaVersion")) is not int or
             manifest["schemaVersion"] != 1 or manifest.get("product") != PRODUCT):
         raise SDKError("unsupported desktop SDK manifest")
@@ -269,13 +305,18 @@ def verify_package(root, *, check_host=True):
                 for key in ("commit", "tree"))):
         raise SDKError("desktop SDK requires a clean source commit and tree identity")
     host = manifest.get("host")
-    if not isinstance(host, dict) or host.get("system") not in ("Linux", "Darwin") or not isinstance(host.get("architecture"), str):
+    if not isinstance(host, dict) or host.get("system") not in ("Linux", "Darwin", "Windows") or not isinstance(host.get("architecture"), str):
         raise SDKError("desktop SDK has an unsupported host identity")
     system, arch = host["system"], architecture(host["architecture"])
+    if system == "Windows" and arch != "x86_64":
+        raise SDKError("the Windows SDK requires x86_64")
     if check_host and (platform.system() != system or architecture(platform.machine()) != arch):
         raise SDKError(f"desktop SDK host mismatch: requires {system}/{arch}, observed {platform.system()}/{platform.machine()}")
+    if check_host and system == "Windows":
+        require_native_windows_x64()
     provider = manifest.get("provider")
-    expected_profile = {"Linux": "clang-lld-static-musl", "Darwin": "apple-clang"}[system]
+    expected_profile = {"Linux": "clang-lld-static-musl", "Darwin": "apple-clang",
+                        "Windows": "windows-clang-msvc"}[system]
     if (not isinstance(provider, dict) or provider.get("profile") != expected_profile or
             "architecture" in provider and architecture(provider["architecture"]) != arch):
         raise SDKError("desktop SDK provider profile does not match its host")
@@ -300,6 +341,7 @@ def verify_package(root, *, check_host=True):
     missing = required_paths(system) - inventory.keys()
     if missing:
         raise SDKError("desktop SDK omits required payloads: " + ", ".join(sorted(missing)))
+    windows_stages = {"libexec/" + name + ".exe" for name in TOOLS}
     actual = set()
     for directory, directories, filenames in os.walk(root, followlinks=False):
         for name in directories:
@@ -314,7 +356,12 @@ def verify_package(root, *, check_host=True):
             if relative not in inventory:
                 raise SDKError(f"desktop SDK contains an unlisted file: {relative}")
             expected = {key: inventory[relative][key] for key in ("size", "sha256", "executable")}
-            if file_record(path) != expected:
+            record = file_record(path)
+            if system == "Windows":
+                # ZIP executable roles survive ordinary Windows extraction even
+                # though NTFS does not expose POSIX executable permission bits.
+                record["executable"] = relative == "bin/cowgol" or relative in windows_stages
+            if record != expected:
                 raise SDKError(f"desktop SDK payload identity differs: {relative}")
     if actual != inventory.keys():
         raise SDKError("desktop SDK inventory refers to absent files")
@@ -322,7 +369,7 @@ def verify_package(root, *, check_host=True):
     if not inventory["bin/cowgol"]["executable"]:
         raise SDKError("desktop SDK entrypoint is not executable")
     for name in TOOLS:
-        verify_native(root / "libexec" / name, system, arch)
+        verify_native(root / "libexec" / stage_filename(name, system), system, arch)
     return manifest
 
 
@@ -368,11 +415,116 @@ def process_environment():
                  "CC_PRINT_OPTIONS_FILE", "CC_PRINT_HEADERS_FILE", "CC_PRINT_PROC_STAT_FILE",
                  "SDKROOT", "MACOSX_DEPLOYMENT_TARGET"):
         environment.pop(name, None)
+    if os.name == "nt":
+        # Keep INCLUDE, LIB and PATH from the selected VS development shell.
+        for name in ("CL", "_CL_", "LINK", "_LINK_"):
+            environment.pop(name, None)
     return environment
+
+
+def report_process(command, code, stdout, stderr):
+    if stderr:
+        sys.stderr.buffer.write(stderr)
+    if code:
+        if stdout:
+            sys.stderr.buffer.write(stdout)
+        raise SDKError(f"{Path(str(command[0])).name} exited with status {code}")
+    return bytes(stdout)
+
+
+def set_windows_job_kill_on_close(kernel, job):
+    import ctypes
+    from ctypes import wintypes
+
+    class BasicLimits(ctypes.Structure):
+        _fields_ = [("PerProcessUserTimeLimit", ctypes.c_int64), ("PerJobUserTimeLimit", ctypes.c_int64),
+                    ("LimitFlags", wintypes.DWORD), ("MinimumWorkingSetSize", ctypes.c_size_t),
+                    ("MaximumWorkingSetSize", ctypes.c_size_t), ("ActiveProcessLimit", wintypes.DWORD),
+                    ("Affinity", ctypes.c_size_t), ("PriorityClass", wintypes.DWORD),
+                    ("SchedulingClass", wintypes.DWORD)]
+
+    class ExtendedLimits(ctypes.Structure):
+        _fields_ = [("BasicLimitInformation", BasicLimits), ("IoInfo", ctypes.c_uint64 * 6),
+                    ("ProcessMemoryLimit", ctypes.c_size_t), ("JobMemoryLimit", ctypes.c_size_t),
+                    ("PeakProcessMemoryUsed", ctypes.c_size_t), ("PeakJobMemoryUsed", ctypes.c_size_t)]
+
+    # Win32 requires the extended structure for JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE.
+    # Only the SDK driver holds a handle to this unnamed, non-inheritable job.
+    limits = ExtendedLimits()
+    limits.BasicLimitInformation.LimitFlags = 0x2000
+    kernel.SetInformationJobObject.argtypes = (wintypes.HANDLE, ctypes.c_int, ctypes.c_void_p, wintypes.DWORD)
+    if not kernel.SetInformationJobObject(job, 9, ctypes.byref(limits), ctypes.sizeof(limits)):
+        raise ctypes.WinError(ctypes.get_last_error())
+
+
+def windows_run(command, cwd, timeout):
+    """Place the compiler and its children in one terminable Windows job."""
+    import ctypes
+    from ctypes import wintypes
+
+    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+    kernel.CreateJobObjectW.argtypes = (ctypes.c_void_p, wintypes.LPCWSTR)
+    kernel.CreateJobObjectW.restype = wintypes.HANDLE
+    kernel.AssignProcessToJobObject.argtypes = (wintypes.HANDLE, wintypes.HANDLE)
+    kernel.TerminateJobObject.argtypes = (wintypes.HANDLE, wintypes.UINT)
+    kernel.CloseHandle.argtypes = (wintypes.HANDLE,)
+    job = kernel.CreateJobObjectW(None, None)
+    if not job:
+        raise ctypes.WinError(ctypes.get_last_error())
+
+    # A child can otherwise start its linker before the parent assigns it to
+    # the job. The isolated Python launcher waits for assignment on stdin.
+    gate = ("import subprocess, sys; "
+            "sys.exit(subprocess.call(sys.argv[1:], stdin=subprocess.DEVNULL) "
+            "if sys.stdin.buffer.read(1) == b'x' else 1)")
+    launcher = [sys.executable, "-I", "-S", "-c", gate, *map(str, command)]
+    deadline = time.monotonic() + timeout
+    try:
+        set_windows_job_kill_on_close(kernel, job)
+        # Regular temporary files also work for children inheriting stdout or
+        # stderr after a compiler exits. Do not depend on pipe EOF for cleanup.
+        with tempfile.TemporaryFile() as stdout, tempfile.TemporaryFile() as stderr:
+            process = subprocess.Popen(launcher, cwd=cwd, env=process_environment(),
+                                       stdin=subprocess.PIPE, stdout=stdout, stderr=stderr)
+            try:
+                if not kernel.AssignProcessToJobObject(job, int(process._handle)):
+                    raise ctypes.WinError(ctypes.get_last_error())
+                process.stdin.write(b"x")
+                process.stdin.close()
+                while True:
+                    if os.fstat(stdout.fileno()).st_size + os.fstat(stderr.fileno()).st_size > MAX_PROCESS_OUTPUT:
+                        raise SDKError("compiler diagnostics exceeded the output limit")
+                    remaining = deadline - time.monotonic()
+                    if remaining <= 0:
+                        raise SDKError(f"compiler process exceeded {timeout:g} seconds")
+                    try:
+                        code = process.wait(timeout=min(remaining, 0.05))
+                        break
+                    except subprocess.TimeoutExpired:
+                        pass
+            finally:
+                try:
+                    if not kernel.TerminateJobObject(job, 1):
+                        raise ctypes.WinError(ctypes.get_last_error())
+                finally:
+                    process.kill()  # Also handles a launcher whose assignment failed.
+                    process.stdin.close()
+                    process.wait(timeout=5)
+            stdout.seek(0)
+            stderr.seek(0)
+            out = stdout.read(MAX_PROCESS_OUTPUT + 1)
+            err = stderr.read(max(0, MAX_PROCESS_OUTPUT + 1 - len(out)))
+            if len(out) + len(err) > MAX_PROCESS_OUTPUT:
+                raise SDKError("compiler diagnostics exceeded the output limit")
+            return report_process(command, code, out, err)
+    finally:
+        kernel.CloseHandle(job)
 
 
 def run(command, *, cwd, timeout=PROCESS_TIMEOUT):
     """Capture complete bounded diagnostics and reap this invocation's group."""
+    if os.name == "nt":
+        return windows_run(command, cwd, timeout)
     process = subprocess.Popen([str(word) for word in command], cwd=cwd,
                           stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
                           stderr=subprocess.PIPE, start_new_session=True,
@@ -399,13 +551,7 @@ def run(command, *, cwd, timeout=PROCESS_TIMEOUT):
             if remaining <= 0:
                 raise SDKError(f"compiler process exceeded {timeout:g} seconds")
             code = process.wait(timeout=remaining)
-        if buffers["stderr"]:
-            sys.stderr.buffer.write(buffers["stderr"])
-        if code:
-            if buffers["stdout"]:
-                sys.stderr.buffer.write(buffers["stdout"])
-            raise SDKError(f"{Path(str(command[0])).name} exited with status {code}")
-        return bytes(buffers["stdout"])
+        return report_process(command, code, buffers["stdout"], buffers["stderr"])
     finally:
         # Kill descendants too, including a provider that exited while a
         # child retained one of its pipes. Each invocation has its own group.
@@ -530,6 +676,8 @@ def compile_source(root, manifest, source, destination, *, emit="native", includ
             inputs.append(named_input(selected[0]))
         elif system == "Linux":
             selected = [sys.executable, str(root / "libexec/host-cc.py")]
+        elif system == "Windows":
+            raise SDKError("Windows SDK native output requires explicit --cc clang")
         else:
             raise SDKError("Apple SDK native output requires explicit --cc /usr/bin/clang")
         check_destination(destination, root, inputs + protected)
@@ -543,6 +691,12 @@ def compile_source(root, manifest, source, destination, *, emit="native", includ
             protected.append(Path(live_sdk["path"]))
             check_destination(destination, root, inputs + protected)
             selected += ["-isysroot", live_sdk["path"]]
+        elif system == "Windows":
+            selected += ["--no-default-config"]
+            version = run(selected + ["--version"], cwd=source.parent)
+            if not re.search(rb"^clang version ", version, re.MULTILINE) or not re.search(
+                    rb"^Target:\s+x86_64-[^-\s]+-windows-msvc[0-9.]*\s*$", version, re.MULTILINE):
+                raise SDKError("Windows SDK requires Clang targeting x86_64 Windows MSVC")
     destination.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".cowgol-sdk-", dir=destination.parent) as directory:
         work = Path(directory)
@@ -555,14 +709,15 @@ def compile_source(root, manifest, source, destination, *, emit="native", includ
             raise SDKError("include paths must name existing directories")
         if any(any(ord(character) < 32 or ord(character) == 127 for character in str(path)) for path in paths):
             raise SDKError("include paths must not contain control characters")
-        flags = ["-I" + str(path) + "/" for path in reversed(list(dict.fromkeys(paths)))]
+        flags = ["-I" + path.as_posix() + "/" for path in reversed(list(dict.fromkeys(paths)))]
         cob, coo, generated = (work / ("program." + suffix) for suffix in ("cob", "coo", "c"))
-        stdout = run([root / "libexec/cowfe", *flags, source, cob], cwd=work)
+        stages = {name: root / "libexec" / stage_filename(name, system) for name in TOOLS}
+        stdout = run([stages["cowfe"], *flags, source, cob], cwd=work)
         inputs.extend(parse_frontend_inputs(stdout, source, work))
         check_destination(destination, root, inputs + protected)
         identities = {path: hashlib.sha256(path.read_bytes()).hexdigest() for path in inputs}
-        run([root / "libexec/cowbe", cob, coo], cwd=work)
-        run([root / "libexec/cowlink", "-o", generated, coo], cwd=work)
+        run([stages["cowbe"], cob, coo], cwd=work)
+        run([stages["cowlink"], "-o", generated, coo], cwd=work)
         content = regular_file(generated).read_bytes()
         marker = b'#include "cowgol.h"\n'
         if not content.startswith(marker):
@@ -575,7 +730,7 @@ def compile_source(root, manifest, source, destination, *, emit="native", includ
             candidate = generated
             candidate.chmod(0o644)
         else:
-            candidate = work / "program"
+            candidate = work / stage_filename("program", system)
             run([*selected, *C_FLAGS, generated, "-o", candidate], cwd=work)
             verify_native(candidate, system, arch)
         for path, digest in identities.items():
@@ -599,7 +754,7 @@ def main(argv=None):
     parser.add_argument("-o", "--output", type=Path)
     parser.add_argument("--emit", choices=("c", "native"), default="native")
     parser.add_argument("-I", "--include", action="append", type=Path, default=[])
-    parser.add_argument("--cc", help="explicit compiler executable (required for Apple native output)")
+    parser.add_argument("--cc", help="explicit compiler executable (required for Windows and Apple native output)")
     select = parser.add_mutually_exclusive_group()
     select.add_argument("--verify", action="store_true", help="verify every packaged file and native host")
     select.add_argument("--describe", action="store_true", help="print the validated SDK manifest")

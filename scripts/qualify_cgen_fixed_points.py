@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Rebuild all four Cgen bootstraps twice from Cowgol on native Windows x64."""
 import argparse
+from contextlib import ExitStack
 import ctypes
 import hashlib
 import json
@@ -14,6 +15,7 @@ import tempfile
 
 from cgen_pe import pe_x64
 from cgen_source_headers import generate_headers
+from package_windows_sdk import publish_archive, staged_package
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -168,16 +170,40 @@ def qualify(args, work, receipt):
         receipt["verifiedImageFormat"] = "AMD64 PE32+ executable"
     if checkout() != source:
         raise ValueError("source checkout changed during qualification")
+    return previous
+
+
+def write_receipt(stream, receipt):
+    stream.seek(0)
+    stream.write((json.dumps(receipt, indent=2) + "\n").encode("utf-8"))
+    stream.truncate()
+    stream.flush()
+
+
+def record_failure(receipt, error):
+    receipt.pop("sdk", None)
+    receipt.update(status="failed", error=str(error))
+    print(error, file=sys.stderr)
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True, help="fresh path for the success or failure JSON receipt (use a new path for every run)")
+    parser.add_argument("--sdk-output", type=Path, help="write a new SDK ZIP from the qualified Windows x64 stages")
     parser.add_argument("--cc", default="clang", help="native Clang executable")
     parser.add_argument("--lua", default="lua", help="Lua executable for source generators")
     parser.add_argument("--rehearse", action="store_true",
                         help="test the same generation pipeline without claiming native Windows x64 qualification")
     args = parser.parse_args(argv)
+    if args.sdk_output is not None:
+        if args.rehearse:
+            parser.error("--sdk-output requires native Windows x64 qualification")
+        if args.sdk_output.resolve() == args.output.resolve():
+            parser.error("SDK and receipt destinations must differ")
+        if args.sdk_output.resolve().is_relative_to(ROOT):
+            parser.error("stage the SDK outside the checkout so its source stays clean")
+        if os.path.lexists(args.sdk_output) or not args.sdk_output.parent.is_dir():
+            parser.error("--sdk-output requires a fresh path in an existing directory")
     if os.path.lexists(args.output):
         print(f"receipt path already exists: {args.output}", file=sys.stderr)
         return 1
@@ -186,25 +212,36 @@ def main(argv=None):
         return 1
     receipt = {"schemaVersion": 1, "mode": "rehearsal" if args.rehearse else "windows-x64",
                "status": "failed"}
-    try:
-        with tempfile.TemporaryDirectory(prefix="cowgol-fixed-point-") as temporary:
-            qualify(args, Path(temporary), receipt)
-        receipt["status"] = "passed"
-    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
-        receipt["error"] = str(error)
-        print(error, file=sys.stderr)
-    payload = (json.dumps(receipt, indent=2) + "\n").encode("utf-8")
-    try:
-        # Exclusive creation also protects a receipt published by another run
-        # after the initial check. Delay it until after the checkout checks.
-        with args.output.open("xb") as output:
-            output.write(payload)
-    except FileExistsError:
-        print(f"receipt path already exists: {args.output}", file=sys.stderr)
-        return 1
-    except OSError as error:
-        print(f"could not save receipt {args.output}: {error}", file=sys.stderr)
-        return 1
+    with ExitStack() as staging:
+        archive = None
+        try:
+            with tempfile.TemporaryDirectory(prefix="cowgol-fixed-point-") as temporary:
+                stages = qualify(args, Path(temporary), receipt)
+                if args.sdk_output is not None:
+                    archive, receipt["sdk"] = staging.enter_context(
+                        staged_package(ROOT, stages, receipt, args.sdk_output, checkout))
+            receipt["status"] = "passed"
+        except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
+            record_failure(receipt, error)
+        try:
+            # Reserve and write this run's receipt before exposing its ZIP.
+            # A competing receipt leaves the verified archive private.
+            with args.output.open("xb") as stream:
+                if receipt["status"] == "passed" and archive is not None:
+                    # Readers (and interrupted runs) must only see a passing
+                    # receipt once the verified ZIP has its final name.
+                    write_receipt(stream, {**receipt, "status": "publishing"})
+                    try:
+                        publish_archive(archive, args.sdk_output)
+                    except OSError as error:
+                        record_failure(receipt, f"could not publish SDK archive {args.sdk_output}: {error}")
+                write_receipt(stream, receipt)
+        except FileExistsError:
+            print(f"receipt path already exists: {args.output}", file=sys.stderr)
+            return 1
+        except OSError as error:
+            print(f"could not save receipt {args.output}: {error}", file=sys.stderr)
+            return 1
     return 0 if receipt["status"] == "passed" else 1
 
 
