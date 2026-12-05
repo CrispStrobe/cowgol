@@ -49,3 +49,13 @@ which also matched the source-build sample. Each stage and consumer program
 imported KERNEL32.dll with an empty delay-load table. The
 [checkout runtime test](initial-windows/windows-cgen-x64.json) and the
 SDK recovery probe produced the same binary I/O application.
+
+[Independent archive verification](initial-windows/artifact-verification.json)
+matched all three original GitHub artifact digests and all 22 SDK payload
+files. The SDK from this first implementation was 394,535 bytes and had
+SHA-256 `4f4a4b81736ff08baa73e925e37c97e2b274dcac4d18be665b5a62d335cb912d`.
+
+The [first library-audit run](https://github.com/CrispStrobe/cowgol/actions/runs/47493670461/job/145591827017)
+stopped before compiler regeneration. The linker fixture compared Windows'
+short temporary path with its long spelling. [The test correction](https://github.com/CrispStrobe/cowgol/commit/de7842426fdf5d64cf7da664509bbedc1a581eac)
+compares the two paths by file identity.

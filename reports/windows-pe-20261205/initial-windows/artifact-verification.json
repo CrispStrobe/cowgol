@@ -1,0 +1,122 @@
+{
+  "runUrl": "https://github.com/CrispStrobe/cowgol/actions/runs/47493485990",
+  "jobId": 145591267919,
+  "result": "success",
+  "head": "38cef8dda3b2f723971770459bd736394efd6ecd",
+  "producer": {
+    "commit": "e21097e2348ac005bbfab0f0b0b2abffc6f642d2",
+    "tree": "c071e4d53e867cc15ed867943150844b1d51c52a",
+    "dirty": false
+  },
+  "host": {
+    "system": "Windows",
+    "machine": "AMD64",
+    "version": "10.0.20348",
+    "python": "3.12.10"
+  },
+  "compiler": {
+    "path": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\Llvm\\x64\\bin\\clang.exe",
+    "sha256": "c5d3d309c036d1666d50500e87be514dc9916adc427e7aec267c95178bec14ff",
+    "version": "clang version 19.1.5",
+    "target": "x86_64-pc-windows-msvc",
+    "flags": [
+      "-std=gnu99",
+      "-O2",
+      "-fno-strict-aliasing",
+      "-fwrapv",
+      "-mno-incremental-linker-compatible",
+      "-Wl,/Brepro"
+    ]
+  },
+  "artifacts": [
+    {
+      "id": 15922732842,
+      "name": "windows-x64-cgen-runtime",
+      "size": 806,
+      "sha256": "3bd8ec30a6c1bb355209309e0eb61869202a5b36461fafbb559860a196e17e96",
+      "members": {
+        "windows-cgen-x64.json": "8f38aa273995a7048c593d9c3095234e50501ec0f10f1c74bfea16cd18f4a22b"
+      }
+    },
+    {
+      "id": 15922722992,
+      "name": "windows-x64-cgen-fixed-points",
+      "size": 2052,
+      "sha256": "3d31cb0c2bd0c518bdb34428feb18e3e47d976e4ba5e087a84abdd0c47d24b97",
+      "members": {
+        "windows-fixed-points.json": "3e94b9b00548c9191301e79572db2ae7643547898a562b42849b4e6f52928c70"
+      }
+    },
+    {
+      "id": 15922553247,
+      "name": "windows-x64-cgen-sdk",
+      "size": 396679,
+      "sha256": "3b744d7d0b5282e9e7a0ec6dd7280a810bfae4a211cf73fc5813c6413b48a4c1",
+      "members": {
+        "cowgol-sdk-windows-x86_64.zip": "4f4a4b81736ff08baa73e925e37c97e2b274dcac4d18be665b5a62d335cb912d",
+        "windows-fixed-points.json": "3e94b9b00548c9191301e79572db2ae7643547898a562b42849b4e6f52928c70",
+        "windows-sdk-consumer.json": "7a41ee9812fd519185dbf0c98244fbdd925099b321bdbc362b9264adbc304cc4"
+      }
+    }
+  ],
+  "sdk": {
+    "name": "cowgol-sdk-windows-x86_64.zip",
+    "size": 394535,
+    "sha256": "4f4a4b81736ff08baa73e925e37c97e2b274dcac4d18be665b5a62d335cb912d"
+  },
+  "sdkPayloadFilesVerified": 22,
+  "compilerImages": {
+    "cowfe": {
+      "size": 235520,
+      "sha256": "6c240c31eeac066067a4ab52e467c3a2b64a1f80d57e6c95d9f3b307fbe05b26"
+    },
+    "cowbe": {
+      "size": 196096,
+      "sha256": "0b0f0279fea3d40c51530798827a611c89bc91c5bb53623551ce801ae13d2a36"
+    },
+    "cowlink": {
+      "size": 134144,
+      "sha256": "095bbdc6667350761a277b0f9a9cb5fcaa2d02017034c41d719f055da5da55f2"
+    },
+    "cowwrap": {
+      "size": 124416,
+      "sha256": "6c84824e31b3bf473fc98613d895be759967c45ac2b56b3ebe6f7abf24c4b0a6"
+    }
+  },
+  "seedAndTwoGenerationsMatch": true,
+  "imports": {
+    "everyShippedStage": [
+      "kernel32.dll"
+    ],
+    "delayImports": [],
+    "checkedWith": "GNU objdump -p and native qualification receipt"
+  },
+  "hello": {
+    "sha256": "a3151586f707a539d53dbcd1bdb378f277648f27594d168698d2deef0d20556f",
+    "imports": [
+      "kernel32.dll"
+    ],
+    "delayImports": [],
+    "stdout": "Hello, world!\n",
+    "stderr": "",
+    "exitCode": 0
+  },
+  "standaloneAndRelocatedMatch": true,
+  "recovery": {
+    "failureExitCode": 1,
+    "preservedSha256": "a3151586f707a539d53dbcd1bdb378f277648f27594d168698d2deef0d20556f",
+    "recoveredImageSha256": "89d735d0ecc088a0b35820276222a71c0eaeb7654ea981137d048a996b4d2dcb",
+    "image": {
+      "sha256": "89d735d0ecc088a0b35820276222a71c0eaeb7654ea981137d048a996b4d2dcb",
+      "imports": [
+        "kernel32.dll"
+      ],
+      "delayImports": []
+    },
+    "execution": {
+      "runs": 2,
+      "stdoutSha256": "7e3dfe775553bcfdcbfbf053982680eb7562702f1a9cc7c69bcd8657a6ba3682",
+      "fileSha256": "db9d748ee30704c4af16e1cf5e275b86a729cb29e9f38458a8803bfa7dbff4ed"
+    }
+  }
+}
