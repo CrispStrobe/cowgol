@@ -80,6 +80,10 @@ reports only search paths, `mappedMembers` identifies the members that supplied
 public or static symbols in that same link's map. Each map archive must resolve
 to one searched path. Members without mapped symbols remain outside map
 coverage. The receipt names the evidence used and hashes the trace and map.
+When the consumer requests the audit, it also verifies that a producer record
+identifies the same packaged executable for each of the four stages. It records
+which observation each stage supplied. Earlier receipts can still be used for
+the PE reproducibility check.
 The `windows-x64-link-diagnostics` artifact retains both for inspection.
 
 The [Windows workflow](../.github/workflows/windows-cgen.yml)

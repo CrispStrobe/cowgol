@@ -3,8 +3,9 @@
 import argparse
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import platform
+import re
 import runpy
 import stat
 import subprocess
@@ -44,7 +45,53 @@ def extract_sdk(archive, destination):
             target.write_bytes(stream.read(entry))
 
 
-def compare_fixed_points(path, source, stages, archive, *, require_reproducible=False):
+def valid_sha256(value):
+    return isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value) is not None
+
+
+def stage_link_evidence(stage, image_hash, inputs):
+    """Bind the producer's observed archive members to this packaged PE."""
+    if not isinstance(inputs, dict) or inputs.get("executableSha256") != image_hash:
+        raise ValueError(f"{stage}: missing link audit or audited PE differs from the packaged stage")
+    linker = inputs.get("linker")
+    if not isinstance(linker, dict):
+        raise ValueError(f"{stage}: missing Microsoft LINK identity")
+    linker_path = PureWindowsPath(linker.get("path") or "")
+    version = linker.get("version")
+    if (not linker_path.is_absolute() or linker_path.name.lower() != "link.exe"
+            or not isinstance(version, str)
+            or not re.fullmatch(r"Microsoft \(R\) Incremental Linker Version \d+(?:\.\d+)+", version, re.I)
+            or not valid_sha256(linker.get("sha256"))):
+        raise ValueError(f"{stage}: invalid Microsoft LINK identity")
+    if not all(valid_sha256(inputs.get(key)) for key in ("traceSha256", "mapSha256")):
+        raise ValueError(f"{stage}: missing link trace or map digest")
+    archives = inputs.get("libraries")
+    if not isinstance(archives, list) or not archives:
+        raise ValueError(f"{stage}: missing audited libraries")
+    observations = set()
+    paths = set()
+    for archive in archives:
+        if not isinstance(archive, dict):
+            raise ValueError(f"{stage}: invalid audited library")
+        path = PureWindowsPath(archive.get("path") or "")
+        keys = archive.keys() & {"loadedMembers", "mappedMembers"}
+        if (not path.is_absolute() or path.suffix.lower() not in (".lib", ".a") or path in paths
+                or not valid_sha256(archive.get("sha256")) or len(keys) != 1):
+            raise ValueError(f"{stage}: invalid audited library identity or observation kind")
+        paths.add(path)
+        kind, = keys
+        members = archive[kind]
+        if not isinstance(members, list) or not members or not all(isinstance(m, str) and m.strip() for m in members):
+            raise ValueError(f"{stage}: empty or invalid {kind} for {path}")
+        observations.add(kind)
+    coverage = inputs.get("coverage")
+    if len(observations) != 1 or not isinstance(coverage, str) or not coverage.strip():
+        raise ValueError(f"{stage}: missing or inconsistent member coverage")
+    kind, = observations
+    return {"linkerSha256": linker["sha256"], "libraryCount": len(paths), "memberEvidence": kind}
+
+
+def compare_fixed_points(path, source, stages, archive, *, require_reproducible=False, audit_link_inputs=False):
     receipt = json.loads(path.read_bytes())
     if (receipt.get("mode") != "windows-x64" or receipt.get("status") != "passed"
             or receipt.get("verifiedImageFormat") != "AMD64 PE32+ executable"
@@ -63,7 +110,12 @@ def compare_fixed_points(path, source, stages, archive, *, require_reproducible=
         for label, records in (("seed", receipt["seed"]), ("first generation", generations[0]["stages"])):
             if {name: row["executableSha256"] for name, row in records.items()} != stages:
                 raise ValueError(f"packaged executables differ from the {label}")
-    return {"receiptSha256": digest(path), "generation": 2, "stageSha256": observed}
+    result = {"receiptSha256": digest(path), "generation": 2, "stageSha256": observed}
+    if audit_link_inputs:
+        result["stageLinkInputs"] = {
+            name: stage_link_evidence(name, stages[name], row.get("linkInputs"))
+            for name, row in generations[1]["stages"].items()}
+    return result
 
 
 def hello_run(binary, cwd):
@@ -111,7 +163,8 @@ def qualify(args, work, record):
     record["stageSha256"] = stages
     if args.fixed_points:
         record["fixedPoints"] = compare_fixed_points(
-            args.fixed_points, source, stages, record["archive"], require_reproducible=args.require_reproducible)
+            args.fixed_points, source, stages, record["archive"], require_reproducible=args.require_reproducible,
+            audit_link_inputs=args.audit_link_inputs)
 
     project = work / "programme séparé 東京"
     project.mkdir()
@@ -188,7 +241,7 @@ def main(argv=None):
     parser.add_argument("--require-reproducible", action="store_true",
                         help="require identical native stages and sample executables across independent builds")
     parser.add_argument("--audit-link-inputs", action="store_true",
-                        help="record the selected Microsoft linker libraries and members for the consumer programs")
+                        help="require producer link evidence for each packaged stage and audit both consumer programs")
     args = parser.parse_args(argv)
     if args.audit_link_inputs and not args.require_reproducible:
         parser.error("--audit-link-inputs requires --require-reproducible")

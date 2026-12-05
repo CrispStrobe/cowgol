@@ -47,6 +47,64 @@ class WindowsConsumerTests(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         compare_fixed_points(path, source, stages, archive)
 
+    def test_requested_link_audit_binds_each_packaged_stage(self):
+        source = {"commit": "a" * 40, "tree": "b" * 40, "dirty": False}
+        stages = {stage: str(index) * 64 for index, stage in enumerate(STAGES)}
+        archive = {"sha256": "c" * 64, "bytes": 20}
+        hashes = {name: {"executableSha256": sha} for name, sha in stages.items()}
+        second = copy.deepcopy(hashes)
+        for name, row in second.items():
+            kind = "mappedMembers" if name == "cowbe" else "loadedMembers"
+            row["linkInputs"] = {
+                "executableSha256": stages[name],
+                "linker": {"path": r"C:\VC Tools\link.exe", "sha256": "a" * 64,
+                           "version": "Microsoft (R) Incremental Linker Version 14.44.35223.0"},
+                "coverage": "Members with mapped symbols" if kind == "mappedMembers" else "Loaded member names",
+                "traceSha256": "f" * 64, "mapSha256": "d" * 64,
+                "libraries": [{"path": r"C:\VC Tools\libcmt.lib", "sha256": "b" * 64, kind: ["exe_main.obj"]}],
+            }
+        receipt = {"mode": "windows-x64", "status": "passed", "source": source,
+                   "verifiedImageFormat": "AMD64 PE32+ executable", "seed": hashes,
+                   "generations": [{"number": 1, "stages": hashes}, {"number": 2, "stages": second}],
+                   "sdk": {"sha256": archive["sha256"], "size": archive["bytes"]}}
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "producer.json"
+            path.write_text(json.dumps(receipt))
+            def compare():
+                return compare_fixed_points(path, source, stages, archive,
+                                            require_reproducible=True, audit_link_inputs=True)
+            evidence = compare()["stageLinkInputs"]
+            self.assertEqual(set(evidence), set(STAGES))
+            self.assertEqual(evidence["cowbe"], {"linkerSha256": "a" * 64, "libraryCount": 1,
+                                                "memberEvidence": "mappedMembers"})
+            self.assertEqual(evidence["cowwrap"]["memberEvidence"], "loadedMembers")
+            for keys, value in [
+                (("executableSha256",), stages["cowfe"]), (("traceSha256",), None),
+                (("mapSha256",), "short"), (("linker", "sha256"), ""), (("linker", "path"), "link.exe"),
+                (("linker", "version"), "unknown"), (("coverage",), ""), (("libraries",), []),
+                (("libraries", 0, "path"), "libcmt.lib"), (("libraries", 0, "sha256"), "missing"),
+                (("libraries", 0, "mappedMembers"), []), (("libraries", 0, "mappedMembers"), [" "]),
+                (("libraries", 0, "loadedMembers"), ["ambiguous.obj"]),
+            ]:
+                with self.subTest(keys=keys, value=value):
+                    changed = copy.deepcopy(receipt)
+                    field = changed["generations"][1]["stages"]["cowbe"]["linkInputs"]
+                    for key in keys[:-1]:
+                        field = field[key]
+                    field[keys[-1]] = value
+                    path.write_text(json.dumps(changed))
+                    with self.assertRaisesRegex(ValueError, "cowbe"):
+                        compare()
+            for name in STAGES:
+                with self.subTest(missing=name):
+                    older = copy.deepcopy(receipt)
+                    del older["generations"][1]["stages"][name]["linkInputs"]
+                    path.write_text(json.dumps(older))
+                    with self.assertRaisesRegex(ValueError, name):
+                        compare()
+                    self.assertNotIn("stageLinkInputs", compare_fixed_points(
+                        path, source, stages, archive, require_reproducible=True))
+
     def test_extract_exact_windows_members_before_writing_files(self):
         names = DRIVER["required_paths"]("Windows") | {"manifest.json"}
         with tempfile.TemporaryDirectory() as temporary:

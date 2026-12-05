@@ -71,10 +71,31 @@ SHA-256 `4336ea28d4b20524db0854a4d3e14386f99dbbf23f416b28b0136d490264d8ee`.
 The [Windows job on the path correction](https://github.com/CrispStrobe/cowgol/actions/runs/47497030898/job/145602330789)
 passed the driver and SDK unit tests. During the second source generation, the
 cowfe audit reproduced its executable bytes, but LINK listed archive search
-paths without any loaded-member records. That run stopped before SDK packaging.
+paths without any loaded-member records. The [original failed receipt](link-audit/native-search-only-failure.json) identifies
+the tested tree and the searched paths. The fixed-points artifact ZIP matched
+GitHub's SHA-256 `99c210352a890607176f45a5b451035ba7b95abd2c809b6ada1380ff034cd227`.
+That run stopped before SDK packaging.
 
 The follow-up uses full LINK diagnostics and a map from the same audited
 invocation. Explicit load records and map symbol contributions have separate
 receipt fields. A searched archive alone supplies no evidence of a contribution.
 Map evidence covers members with public or static symbols. Remaining member
 coverage and runtime redistribution are tracked in `WIN-X64-RUNTIME`.
+
+At [implementation ac01e0cd](https://github.com/CrispStrobe/cowgol/commit/ac01e0cd2957b03b828d8b463eddd05647bdee0e),
+the [clean Linux compiler rehearsal](link-audit/linux-fixed-points-ac01e0cd.json)
+matched the retained Windows run for all ten generated headers, both runtime
+objects, both generations of four compiler C files and the sample's C source.
+The final compiler built and ran the hello program. The
+[Linux SDK qualification](link-audit/linux-sdk-ac01e0cd.json) passed 51
+executions and ten failure controls with the producer hidden. Its two ZIPs
+were 753,519 bytes each, SHA-256
+`d85f0adafd1f27b3fecb2afb2a776d621b0166a6ba3420e8c32a54a8eb4c2cd2`.
+
+An independent Clang/LLD 19.1.7 PE link on Linux produced byte-identical
+2,560-byte images with and without a Microsoft-format map. The parser identified
+`archive member.obj` and the import member `system.dll`; the standalone
+`app.obj` and unused archive member `unused.obj` contributed no archive
+observations. The map rows are retained in
+[the parser regression](../../tests/test_windows_sdk_link_map.py).
+The Microsoft LINK qualification runs on Windows Server 2022.
