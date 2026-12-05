@@ -29,3 +29,9 @@ The [source rehearsal at 7d6f6c03](linux-fixed-points-final.json) used the
 complete linker-inventory implementation. It again reproduced the ten header
 hashes, both runtime objects and both generations of all four compiler C files
 from the archived Windows result, then compiled and ran hello.
+
+The [clean Linux desktop SDK qualification](linux-sdk-consumer.json) at
+`7d6f6c03` built two identical 753,357-byte ZIPs, SHA-256
+`bf825447e789a4c477d7910a65cff58becfac51c41fdeb3a46c38c61df4b68e7`.
+With the producer directory hidden, it passed the 46 existing regression
+programs, five sample and relocation executions, and ten failure controls.
