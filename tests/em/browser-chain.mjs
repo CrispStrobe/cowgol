@@ -137,6 +137,7 @@ async function qualify({ model, source, files, stdout, loopSource, counted, requ
 }
 
 async function qualifyWithSourceLines(fixture) {
+  if (fixture.lineSource === undefined) return qualify(fixture);
   const options = { model: fixture.model, filename: 'source-lines.cow' };
   const sourceLines = {};
   for (const [mode, flags] of [['default', {}], ['enabled', { sourceLines: true }]]) {

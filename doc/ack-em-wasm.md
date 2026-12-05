@@ -85,7 +85,10 @@ marks executable statements in the main source. The line number refers to the
 source string passed to that call. Includes have no markers and the emitted
 module carries no filename. Preserve the matching source revision with the
 debug build. The [native EM guide](ack-em-backend.md#source-line-information)
-describes loop heads and the interpreter's line-stop interface.
+describes loop heads and the interpreter's line-stop interface. The current
+CI job passes `--require-source-lines` to `tests/em/check_browser.py` to
+check both plain and marked output. Omit that flag when replaying a package
+built before this compiler option was added.
 
 `cowgolEmModels` lists the ACK destinations of each model: `em44` and
 `linux386` for EM44; `em22`, `cpm`, `pc86` and `msdos86` for EM22.

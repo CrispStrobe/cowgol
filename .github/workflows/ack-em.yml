@@ -346,7 +346,7 @@ jobs:
           python tests/em/check_browser.py --browser ${{ matrix.browser }}
           --cowgol-package dist/em-wasm-tools --ack-package "$RUNNER_TEMP/ack-wasm"
           --cowgol-revision "$GITHUB_SHA" --ack-revision "$ACK_WASM_REVISION"
-          --stc89-reference .obj/stc89-reference/stc89-native.e
+          --require-source-lines --stc89-reference .obj/stc89-reference/stc89-native.e
           --output .obj/em-browser-${{ matrix.browser }}.json
       - uses: actions/upload-artifact@v4
         with:

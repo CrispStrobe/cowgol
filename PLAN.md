@@ -80,6 +80,11 @@ Receipts: [Windows SDK](reports/windows-sdk-20261205/README.md) ·
 | **EM-ACK-INV** | Inventory selected ACK stages, startup, libraries, build tools and runner per payload. | Each payload has a source/licence disposition; GPL/copyleft legacy paths remain explicit and optional; installed-tool boundaries stay visible. |
 | **EM-ADOPT** | Promote the exact supplier package into Brickwright or another real consumer. | End-to-end execution, lifecycle/failure controls and offline extraction pass at the consumer's combined tree; the consumer records the immutable package pin. |
 
+The [portable line-marker qualification](reports/em-wasm-source-lines-20261205/README.md)
+covers main-file breakpoints and replay for EM22 and EM44. Next, bind the
+source revision and filename to the linked image in the active debugger
+session, and test refusal of a stale source or image before exposing a stop.
+
 ## Track C — Firmware and retro
 
 | ID | Scope | Done when |

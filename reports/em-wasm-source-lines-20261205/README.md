@@ -43,7 +43,9 @@ zero optimizer invocations at level 0 and one at level 1. The marked EM22
 image shrank from 783 to 697 bytes and the marked EM44 image from 1,317
 to 1,249. Both preserved the same 17 dynamic line events at both levels.
 The unmarked images had zero events. Native and Node/Wasm replay agreed
-on both callee breakpoints and the step into the caller after the return.
+on the callee breakpoints and the step out to the caller. In a separate
+76-request replay they matched on every executed line, frame, instruction
+count, next PC, filename, guest stream and final status.
 [Image hashes, stages and source traces](optimized-line-stops.json)
 
 ## Reproduction
