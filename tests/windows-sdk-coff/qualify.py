@@ -9,7 +9,7 @@ import sys
 import tempfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
-from windows_link_inputs import archive_member_evidence
+from windows_link_inputs import link_archive_inventory
 from windows_link_map import mapped_member_symbols
 
 
@@ -59,6 +59,66 @@ def independent_members(root, archive):
     return members, imports
 
 
+def replay_link_records(root, reads, verbose, map_text):
+    # LINK records contain Windows paths. On POSIX, hard-link the real archives
+    # under those literal filenames so the production reader opens the same bytes.
+    paths = {name: str(root / name) if os.name == "nt" else "X:\\fixture\\" + name
+             for name in reads}
+    def trace(loaded):
+        lines = []
+        for name, path in paths.items():
+            lines.append(f"Searching {path}:")
+            lines.extend(loaded.get(name, []))
+        return "\n".join(lines)
+
+    # Translate the ordinary member that LLD explicitly reports loading. A
+    # separate controlled trace exercises the repeated import-member name.
+    ordinary = re.findall(r"^lld-link: (Loaded ordinary\.lib\(.+\)) for included$", verbose, re.M)
+    equal("LLD loaded ordinary member", ordinary, [f"Loaded ordinary.lib({SELECTED})"])
+    searches = trace({})
+    ordinary_trace = trace({"ordinary.lib": ordinary})
+    import_trace = trace({"import.lib": ["Loaded import.lib(repeated.dll)"]})
+    header, = (line for line in map_text.splitlines() if "Publics by Value" in line)
+    direct = [line for line in map_text.splitlines() if line.rstrip().endswith("entry.obj")]
+    equal("direct object present in map", bool(direct), True)
+    direct_map = "\n".join([header, *direct])
+
+    def replay(trace, map_rows):
+        _, rows = link_archive_inventory(trace, map_rows.encode("ascii"))
+        return {PureWindowsPath(row["path"]).name: row for row in rows}
+
+    previous = Path.cwd()
+    try:
+        os.chdir(root)
+        if os.name != "nt":
+            for name, path in paths.items():
+                os.link(name, path)
+        mapped = replay(searches, map_text)
+        with_ordinary = replay(ordinary_trace, map_text)
+        with_import = replay(import_trace, map_text)
+        loaded = replay(import_trace, direct_map)
+    finally:
+        os.chdir(previous)
+
+    equal("archives in map", set(mapped), {"ordinary.lib", "import.lib"})
+    equal("LLD ordinary load plus mapped import", with_ordinary, {
+        "ordinary.lib": {**mapped["ordinary.lib"], "loadedMembers": [SELECTED]},
+        "import.lib": mapped["import.lib"],
+    })
+    equal("explicit import plus mapped ordinary member", with_import, {
+        "ordinary.lib": mapped["ordinary.lib"],
+        "import.lib": {**mapped["import.lib"], "loadedMembers": ["repeated.dll"]},
+    })
+    # Only the explicit record survives the control map. The duplicate import
+    # names still identify five candidates, without a mapped symbol to narrow them.
+    imported = mapped["import.lib"]
+    equal("explicit-only inventory", loaded, {"import.lib": {
+        "path": imported["path"], "sha256": imported["sha256"],
+        "loadedMembers": ["repeated.dll"], "memberCandidates": imported["memberCandidates"],
+    }})
+    return searches, mapped
+
+
 def qualify(root):
     compile_object(root, "entry", """int included(void);
 __declspec(dllimport) int f_selected(void);
@@ -83,14 +143,16 @@ __declspec(dllexport) int f_other(void) { return 19; }
     # Translate its observed library reads to the Windows paths consumed by the parser.
     reads = re.findall(r"^lld-link: Reading (\S+\.lib)$", verbose, re.M | re.I)
     equal("LLD archive reads", set(reads), {"import.lib", "ordinary.lib"})
-    trace = "\n".join("Searching X:\\fixture\\" + name + ":" for name in reads)
-    mapped = mapped_member_symbols(trace, (root / "fixture.map").read_text(encoding="ascii"))
+    map_text = (root / "fixture.map").read_text(encoding="ascii")
+    trace, evidence_by_archive = replay_link_records(root, reads, verbose, map_text)
+    mapped = mapped_member_symbols(trace, map_text)
     by_archive = {PureWindowsPath(path).name: members for path, members in mapped.items()}
     equal("mapped public symbols", by_archive, {"ordinary.lib": {SELECTED: ["included"]},
                                                 "import.lib": {"repeated.dll": ["__imp_f_selected"]}})
 
     for archive, observed in by_archive.items():
-        evidence = archive_member_evidence(root / archive, "mappedMembers", list(observed), observed)
+        evidence = evidence_by_archive[archive]
+        equal("mapped member names", evidence["mappedMembers"], list(observed))
         physical, imports = independent_members(root, archive)
         equal("archive SHA-256", evidence["sha256"], hashlib.sha256((root / archive).read_bytes()).hexdigest())
         if archive == "ordinary.lib":
@@ -114,6 +176,7 @@ __declspec(dllexport) int f_other(void) { return 19; }
     equal("unused import", bool(re.search(r"\bf_other\b", image)), False)
     print(f"AMD64 PE, {len(original)} bytes, SHA-256 {hashlib.sha256(original).hexdigest()}")
     print("Both links matched. One ordinary member was selected. Five import-library members share a name.")
+    print("Map-only, explicit-only and two mixed traces passed through the installed-archive inventory.")
     print("The mapped __imp_f_selected resolves to the f_selected object identified by GNU ar and objdump.")
 
 

@@ -92,7 +92,9 @@ Finished searching libraries
                 if command[0] == linker:
                     self.assertEqual(command[1:], ["/?"])
                     return "Microsoft (R) Incremental Linker Version 14.44.35223.0\n"
-                Path(command[-1].removeprefix("/MAP:")).write_bytes(b"map file")
+                Path(command[-1].removeprefix("/MAP:")).write_bytes(
+                    b" Address Publics by Value Rva+Base Lib:Object\n"
+                    b" 0001:00000010 main 0000000140001010 f cowfe.obj\n")
                 Path(command[command.index("-o") + 1]).write_bytes(stage.read_bytes())
                 return "trace from the audited process"
 
@@ -111,7 +113,7 @@ Finished searching libraries
                     "size": 12, "sha256": hashlib.sha256(b"object bytes").hexdigest()}]},
             }])
 
-    def test_map_fallback_binds_contributing_symbols_and_saves_trace(self):
+    def test_map_only_link_binds_contributing_symbols_and_saves_trace(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             stage, linker, archive = (root / name for name in ("cowfe.exe", "link.exe", "libcmt.lib"))
@@ -156,6 +158,36 @@ Finished searching libraries
             self.assertIn(result["traceSha256"], {hashlib.sha256(log.read_bytes()).hexdigest() for log in logs})
             self.assertEqual(result["mapSha256"], hashlib.sha256(map_bytes).hexdigest())
             self.assertTrue(all(log.with_suffix(".map").read_bytes() == map_bytes for log in logs))
+
+    def test_repeated_search_with_different_case_reads_one_archive(self):
+        path = r"C:\SDK\crt.lib"
+        trace = "\n".join([f"Searching {path}:",
+                           r"Searching c:\sdk\CRT.LIB:", "Loaded CRT.LIB(ONE.OBJ)"])
+        map_bytes = (b" Address Publics by Value Rva+Base Lib:Object\n"
+                     b" 0001:00000010 main 0000000140001010 f crt:one.obj\n"
+                     b" Static symbols\n"
+                     b" 0001:00000020 local 0000000140001020 crt:two.obj\n")
+        with tempfile.TemporaryDirectory() as directory:
+            archive = Path(directory) / "crt.lib"
+            archive.write_bytes(MAGIC + record(b"one.obj/", b"A") + record(b"two.obj/", b"B"))
+            with mock.patch.object(audit, "Path", return_value=archive) as locate:
+                coverage, (library,) = audit.link_archive_inventory(trace, map_bytes)
+            locate.assert_called_once()
+        self.assertEqual(coverage, audit.MIXED_COVERAGE)
+        self.assertEqual(library["loadedMembers"], ["ONE.OBJ"])
+        self.assertEqual(library["mappedMembers"], ["one.obj", "two.obj"])
+        candidates = library["memberCandidates"]
+        self.assertEqual(candidates["ONE.OBJ"], candidates["one.obj"])
+        self.assertEqual(candidates["one.obj"][0]["sha256"], hashlib.sha256(b"A").hexdigest())
+        self.assertEqual(candidates["two.obj"][0]["sha256"], hashlib.sha256(b"B").hexdigest())
+
+    def test_explicit_load_does_not_mask_invalid_map(self):
+        trace = "Searching C:\\SDK\\crt.lib:\nLoaded crt.lib(one.obj)"
+        header = b" Address Publics by Value Rva+Base Lib:Object\n"
+        for map_bytes in (b"", b"unrelated output", header + b"malformed symbol row",
+                          header + b" 0001:00000010 main 0000000140001010 f unknown:one.obj"):
+            with self.subTest(map_bytes=map_bytes), self.assertRaises(ValueError):
+                audit.link_archive_inventory(trace, map_bytes)
 
     def test_qualified_names_bare_aliases_and_unknown_names(self):
         names = b"src/one.obj\x00other/one.obj\x00"

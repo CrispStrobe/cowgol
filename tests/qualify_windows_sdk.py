@@ -103,18 +103,19 @@ def stage_link_evidence(stage, image_hash, inputs, *, replay_directory=None):
         path = PureWindowsPath(archive.get("path") or "")
         keys = archive.keys() & {"loadedMembers", "mappedMembers"}
         if (not path.is_absolute() or path.suffix.lower() not in (".lib", ".a") or path in paths
-                or not valid_sha256(archive.get("sha256")) or len(keys) != 1):
+                or not valid_sha256(archive.get("sha256")) or not keys):
             raise ValueError(f"{stage}: invalid audited library identity or observation kind")
         paths.add(path)
-        kind, = keys
-        members = archive[kind]
-        if not isinstance(members, list) or not members or not all(isinstance(m, str) and m.strip() for m in members):
-            raise ValueError(f"{stage}: empty or invalid {kind} for {path}")
-        observations.add(kind)
+        for kind in keys:
+            members = archive[kind]
+            if (not isinstance(members, list) or not members
+                    or not all(isinstance(m, str) and m.strip() for m in members)):
+                raise ValueError(f"{stage}: empty or invalid {kind} for {path}")
+        observations.update(keys)
     coverage = inputs.get("coverage")
-    if len(observations) != 1 or not isinstance(coverage, str) or not coverage.strip():
-        raise ValueError(f"{stage}: missing or inconsistent member coverage")
-    kind, = observations
+    if not isinstance(coverage, str) or not coverage.strip():
+        raise ValueError(f"{stage}: missing member coverage")
+    kind = "+".join(sorted(observations))
     result = {"linkerSha256": linker["sha256"], "libraryCount": len(paths), "memberEvidence": kind}
     if replay_directory is not None:
         replay_link_diagnostics(stage, inputs, replay_directory)

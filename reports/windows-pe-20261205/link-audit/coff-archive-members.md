@@ -8,16 +8,54 @@ same bytes. Each observed name has a list of matching member header offsets,
 sizes and payload SHA-256s. A bare name can match several directory-qualified
 entries. An unmatched name has an empty list.
 
-Explicit `Loaded` records give member names. When LINK emits only library
-searches, the audit uses public and static contributions from its map.
-For duplicate names on this path, `mappedPublicSymbolOffsets` retains every
-matching offset in the first 32-bit COFF/GNU linker directory for each public
-symbol. An empty list records a symbol with no matching indexed candidate.
-The map-based inventory covers public and static contributors. Static rows
-supply no public-symbol lookup. Members without mapped symbols and origins
-synthesized by the linker are outside that inventory. The SDK consumer replays the exact log/map pair for
-each compiler stage against the producer's installed archives, and rejects
-changed records, changed archives and missing or duplicate matching pairs.
+Each library can carry `loadedMembers` from the explicit LINK trace and
+`mappedMembers` from the public and static contributions in its map. The
+consumer replays both records against the installed archive for each compiler
+stage. For duplicate names, `mappedPublicSymbolOffsets` records the matching
+offsets in the first COFF linker directory for each mapped public symbol.
+A static-only row supplies a member name. An explicit load can identify a
+member without a mapped symbol. Members absent from both sources remain
+outside the inventory.
+
+## Mixed trace and map replay
+
+On the clean [implementation and CI change at cb929995](https://github.com/CrispStrobe/cowgol/commit/cb929995fde18941fe0ad584b7bf25ab39139041),
+the [AMD64 fixture](../../../tests/windows-sdk-coff/qualify.py) compiled and
+linked on Linux x86-64 with LLVM 19.0.0git (`4d8e42ea6a89`) and GNU
+binutils 2.44. Both links produced the 2,048-byte PE reported below. GNU
+`ar` identified the archive bytes and GNU `objdump -p` identified the
+function imported by the executable.
+
+| Diagnostics replayed | Observed result |
+| --- | --- |
+| LLD's ordinary-member load, translated to LINK syntax, plus the original map | The trace and map both identify the ordinary member. Only the map identifies the import. |
+| Controlled explicit import load plus the original map | The ordinary member survives. The public symbol narrows five same-named import candidates to one physical offset. |
+| Archive searches plus the original map | Both contributors are attributed to the map. |
+| Controlled explicit import load plus the standalone object rows | Five import candidates remain. The inventory records the load and preserves their ambiguity. |
+
+With the same fixture and the [previous scripts from PR #113](https://github.com/CrispStrobe/cowgol/commit/5db277fb2ea396e812998e783947c02473998954),
+the ordinary-member load hid the map's import. The mixed-replay assertion
+failed. On the updated tree, all four replays passed.
+
+Python 3.12.16 ran 44 Windows SDK tests, four fixed-point tests and five
+Cgen driver tests successfully on Linux. Three further SDK tests require
+Windows process jobs. SDK replay rejected a missing source, swapped evidence
+labels with the same union of names, and changed archive bytes. Restoring the
+archive allowed replay to succeed.
+
+Reproduce on Linux with the Clang, LLVM and GNU tools listed below.
+
+```sh
+python -m unittest discover -s tests -p 'test_windows_sdk*.py' -v
+python tests/test_cgen_fixed_points.py -v
+python tests/test_windows_cgen_driver.py -v
+python tests/windows-sdk-coff/qualify.py
+```
+
+[PR #114](https://github.com/CrispStrobe/cowgol/pull/114) requests the
+native Windows job for the four packaged compilers. Its matching log/map
+pairs, installed libraries and byte-identical PEs are the inputs for the
+remaining runtime review.
 
 ## A linked AMD64 executable
 
