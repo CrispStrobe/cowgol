@@ -68,9 +68,10 @@ class WindowsSdkPackageTests(unittest.TestCase):
         self.receipt["source"] = {"tree": tree, "commit": "1" * 40, "dirty": False}
         self.archive = self.work / "package.zip"
 
-    def package(self, checkout=None):
+    def package(self, checkout=None, *, require_link_inputs=False):
         with producer.staged_package(self.repo, self.stages, self.receipt, self.archive,
-                                     checkout or (lambda: self.receipt["source"])) as (archive, result):
+                                     checkout or (lambda: self.receipt["source"]),
+                                     require_link_inputs) as (archive, result):
             producer.publish_archive(archive, self.archive)
             return result
 
@@ -97,6 +98,38 @@ class WindowsSdkPackageTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "differs from the second generation"):
             self.package()
         self.assertFalse(self.archive.exists())
+
+    def test_audited_package_requires_all_four_records_and_recovers(self):
+        second = self.receipt["generations"][1]["stages"]
+        with self.assertRaisesRegex(ValueError, "all four final compiler audits"):
+            self.package(require_link_inputs=True)
+        self.assertFalse(self.archive.exists())
+        for name, row in second.items():
+            row["linkInputs"] = {
+                "executableSha256": row["executableSha256"],
+                "linker": {"path": r"C:\VS\link.exe", "sha256": "a" * 64,
+                           "version": "Microsoft (R) Incremental Linker Version 14.44.35223.0"},
+                "traceSha256": "b" * 64, "mapSha256": "c" * 64, "coverage": "Explicit loads",
+                "libraries": [{"path": r"C:\VS\libcmt.lib", "sha256": "d" * 64,
+                               "loadedMembers": [name + ".obj"]}],
+            }
+        audit = second["cowwrap"].pop("linkInputs")
+        with self.assertRaisesRegex(ValueError, "all four final compiler audits"):
+            self.package()
+        self.assertFalse(self.archive.exists())
+        second["cowwrap"]["linkInputs"] = {**audit, "executableSha256": second["cowfe"]["executableSha256"]}
+        with self.assertRaisesRegex(ValueError, "cowwrap:.*differs from the packaged stage"):
+            self.package(require_link_inputs=True)
+        self.assertFalse(self.archive.exists())
+        second["cowwrap"]["linkInputs"] = audit
+        result = self.package(require_link_inputs=True)
+        with zipfile.ZipFile(self.archive) as archive:
+            content = json.loads(archive.read("WINDOWS-LINK-INPUTS.json"))
+            self.assertEqual(content, {"schemaVersion": 1, "source": self.receipt["source"],
+                                       "stages": {k: v["linkInputs"] for k, v in second.items()}})
+            self.assertIs(json.loads(archive.read("manifest.json"))["defaultPayloadPolicySatisfied"], False)
+        self.archive = self.work / "rebuilt.zip"
+        self.assertEqual(result["sha256"], self.package(require_link_inputs=True)["sha256"])
 
     def test_rejects_uncommitted_packaged_source(self):
         (self.repo / "rt/cgen/cowgol.h").write_bytes(b"different source")

@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "mode": "rehearsal",
+  "status": "passed",
+  "source": {
+    "commit": "919dfbb20cb19fdcc5e1fdc3992ad23f441c9562",
+    "tree": "79a5884a6ac5a005c9de267bbc4bf170fdcabdf7",
+    "dirty": false
+  },
+  "host": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "version": "#1 SMP Fri Nov 20 00:21:14 UTC 2026",
+    "python": "3.12.16"
+  },
+  "clang": {
+    "path": "/workspace/scratch/d89e53f02a79/deps/prefix/usr/lib/llvm-19/bin/clang",
+    "sha256": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a",
+    "version": "Debian clang version 19.1.7 (3+b1)",
+    "target": "x86_64-pc-linux-gnu",
+    "flags": [
+      "-std=gnu99",
+      "-O2",
+      "-fno-strict-aliasing",
+      "-fwrapv"
+    ]
+  },
+  "lua": {
+    "path": "/workspace/scratch/d89e53f02a79/deps/prefix/usr/bin/lua5.4",
+    "sha256": "f895ac4a6d717f76e709a88e6c9b5b49272f0d07436edd235569afd9ed791307",
+    "version": "Lua 5.4.7  Copyright (C) 1994-2024 Lua.org, PUC-Rio"
+  },
+  "headers": {
+    "arch.coh": "90bb2edd88049f3be6fb7bcda182203ae3e2e617fae7080d2ed4a6dd26a4c3a0",
+    "archlink.coh": "ce0fe4f44dbb74227fb224e93ba8f3dc13f7dce5dc912698a377822e42c7e34c",
+    "cobin.coh": "d16db1914a4e2bff121b4d6b54b48947f98aa85655e01c9b1ae5261e0507b25a",
+    "cobout.coh": "58a3eded3b063cf4b17f8b31f3ce34c9c857eccf2e9e136fd1efceff1975eda1",
+    "inssel.coh": "94adcff64710f0e6675b29d3b23006ebecfd18f6e951336ba8b3bda57f655d6f",
+    "inssel.decl.coh": "4c0b7249b1adecef17afe9c22719bc72df5168fe0cc47acb9a601610b004aa10",
+    "midcodesbe.coh": "c65d3017b1a758ca8a4a946c04655b21c71d83a00e1a6e9571c69edb49d2f3ce",
+    "midcodesfe.coh": "4e6599cda2cbd8c2e570b6d64060b998ada27e04859d509a4bcc2063f6ee887f",
+    "parser.coh": "6d69451709d7b0df2c3954047d869dfc2c187803f60dec12e97e2c9c81e82c65",
+    "parser.tokens.coh": "e43c33ea7f111bd3a7acd100dfa8d4a972ff22f816ec17457b76d2d937418e75"
+  },
+  "seed": {
+    "cowfe": {
+      "bootstrapSha256": "d03be6e2a43de5c55330ebd5ebb49d75120f1322276bfd0fa0be79db8f3e15a9",
+      "executableSha256": "faa74897f5fd87716bf136fe5fccac36b43b57d9d9823ead649ac893c975f00b"
+    },
+    "cowbe": {
+      "bootstrapSha256": "532c42c05c6674e2c814f6fd9bbf8ab7390b539eb859e1dd307373a50cb087ef",
+      "executableSha256": "7b4813c0f88ce4b50d4171c6880216bd64766a6f588ba26c36725e823144a517"
+    },
+    "cowlink": {
+      "bootstrapSha256": "03bd36f28c20039ce455188cc0f84f56562d1a8a498f91296b08e3531107f503",
+      "executableSha256": "77fe27d871dd2c7cfade190aa17a768c704c6b12825842ac21441682a5a17b4d"
+    },
+    "cowwrap": {
+      "bootstrapSha256": "99de0fb6eee65d1dd923a825e15e8da105ac7aabf6f9a69d13f7e36505fa6d37",
+      "executableSha256": "de7d4e46f5c5944f2bac4a2f0878b99f7e039280642d25dbeae3acb966795a69"
+    }
+  },
+  "generations": [
+    {
+      "number": 1,
+      "runtimeObjectSha256": "3d87203e3aeb1dd0d6239be4aac634a573e12026d4f99ce30a296e64eabbf59a",
+      "stages": {
+        "cowfe": {
+          "generatedCSha256": "d03be6e2a43de5c55330ebd5ebb49d75120f1322276bfd0fa0be79db8f3e15a9",
+          "executableSha256": "e931260c2a62af0d020d6d94a64cfe10ccf7f2a62aaf3cbb8b755ddc94966e8d"
+        },
+        "cowbe": {
+          "generatedCSha256": "532c42c05c6674e2c814f6fd9bbf8ab7390b539eb859e1dd307373a50cb087ef",
+          "executableSha256": "ac78f6794e820572eab7919b26614053968c1ebce033766350002855caa34c7a"
+        },
+        "cowlink": {
+          "generatedCSha256": "03bd36f28c20039ce455188cc0f84f56562d1a8a498f91296b08e3531107f503",
+          "executableSha256": "5e4f53d46e6c1b279c8ed6bf710ed63a3437d16afb2601071a9704b13049d297"
+        },
+        "cowwrap": {
+          "generatedCSha256": "99de0fb6eee65d1dd923a825e15e8da105ac7aabf6f9a69d13f7e36505fa6d37",
+          "executableSha256": "c1f3194865f7de44c8932ff8f9b6d76aabcd9de779297e7e1263bbd70ae106b3"
+        }
+      }
+    },
+    {
+      "number": 2,
+      "runtimeObjectSha256": "3d87203e3aeb1dd0d6239be4aac634a573e12026d4f99ce30a296e64eabbf59a",
+      "stages": {
+        "cowfe": {
+          "generatedCSha256": "d03be6e2a43de5c55330ebd5ebb49d75120f1322276bfd0fa0be79db8f3e15a9",
+          "executableSha256": "e931260c2a62af0d020d6d94a64cfe10ccf7f2a62aaf3cbb8b755ddc94966e8d"
+        },
+        "cowbe": {
+          "generatedCSha256": "532c42c05c6674e2c814f6fd9bbf8ab7390b539eb859e1dd307373a50cb087ef",
+          "executableSha256": "ac78f6794e820572eab7919b26614053968c1ebce033766350002855caa34c7a"
+        },
+        "cowlink": {
+          "generatedCSha256": "03bd36f28c20039ce455188cc0f84f56562d1a8a498f91296b08e3531107f503",
+          "executableSha256": "5e4f53d46e6c1b279c8ed6bf710ed63a3437d16afb2601071a9704b13049d297"
+        },
+        "cowwrap": {
+          "generatedCSha256": "99de0fb6eee65d1dd923a825e15e8da105ac7aabf6f9a69d13f7e36505fa6d37",
+          "executableSha256": "c1f3194865f7de44c8932ff8f9b6d76aabcd9de779297e7e1263bbd70ae106b3"
+        }
+      }
+    }
+  ],
+  "sample": {
+    "source": "examples/helloworld.cow",
+    "generatedCSha256": "277993b3299d3acdca41317cd5c5c33e6f30806a8c6e07b3b82f774a4b2c0c40",
+    "executableSha256": "52188452361a70a613022ba356c693c5f06a20cd2b2298bb0dff4713695505b7",
+    "stdout": "Hello, world!\n",
+    "stderr": "",
+    "exitCode": 0
+  }
+}

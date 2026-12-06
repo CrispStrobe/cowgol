@@ -212,6 +212,52 @@ class WindowsConsumerTests(unittest.TestCase):
             self.assertTrue(args.audit_link_inputs)
             self.assertEqual(args.replay_link_diagnostics, root)
 
+    def test_packaged_inventory_matches_exact_producer_stage_records(self):
+        source = {"commit": "a" * 40, "tree": "b" * 40, "dirty": False}
+        image_hashes = {stage: str(i) * 64 for i, stage in enumerate(STAGES)}
+        stages = {name: {"executableSha256": image_hash, "linkInputs": {
+            "executableSha256": image_hash, "linker": {"path": r"C:\VC\link.exe",
+                "version": "Microsoft (R) Incremental Linker Version 14.44.0", "sha256": "c" * 64},
+            "coverage": "Loaded library members", "traceSha256": "d" * 64, "mapSha256": "e" * 64,
+            "libraries": [{"path": r"C:\VC\crt.lib", "sha256": "f" * 64, "loadedMembers": ["main.obj"]}],
+        }} for name, image_hash in image_hashes.items()}
+        archive = {"sha256": "0" * 64, "bytes": 1}
+        producer = {"mode": "windows-x64", "status": "passed", "source": source,
+                    "verifiedImageFormat": "AMD64 PE32+ executable",
+                    "generations": [{"number": 1}, {"number": 2, "stages": stages}],
+                    "sdk": {"sha256": archive["sha256"], "size": archive["bytes"]}}
+        inventory = {"schemaVersion": 1, "source": source,
+                     "stages": {name: row["linkInputs"] for name, row in stages.items()}}
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            path = root / "producer.json"
+            path.write_text(json.dumps(producer))
+            packaged = root / DRIVER["WINDOWS_LINK_INPUTS"]
+            def compare():
+                return compare_fixed_points(path, source, image_hashes, archive, audit_link_inputs=True,
+                                            packaged_link_inputs=packaged)
+            with self.assertRaisesRegex(ValueError, "missing WINDOWS-LINK-INPUTS.json"):
+                compare()
+            for key, value in [(("schemaVersion",), True), (("schemaVersion",), 1.0),
+                               (("source", "dirty"), 0), (("stages", "cowfe", "traceSha256"), "8" * 64),
+                               (("stages", "cowbe", "libraries", 0, "loadedMembers"), ["other.obj"])]:
+                with self.subTest(key=key, value=value):
+                    changed = copy.deepcopy(inventory)
+                    field = changed
+                    for part in key[:-1]:
+                        field = field[part]
+                    field[key[-1]] = value
+                    packaged.write_text(json.dumps(changed))
+                    with self.assertRaisesRegex(ValueError, "differs from the second-generation"):
+                        compare()
+            del_stage = copy.deepcopy(inventory)
+            del del_stage["stages"]["cowwrap"]
+            packaged.write_text(json.dumps(del_stage))
+            with self.assertRaisesRegex(ValueError, "differs from the second-generation"):
+                compare()
+            packaged.write_bytes(json.dumps(inventory, indent=2, sort_keys=True).encode())
+            self.assertEqual(compare()["packagedLinkInputsSha256"], hashlib.sha256(packaged.read_bytes()).hexdigest())
+
     def test_extract_exact_windows_members_before_writing_files(self):
         names = DRIVER["required_paths"]("Windows") | {"manifest.json"}
         with tempfile.TemporaryDirectory() as temporary:
@@ -224,6 +270,12 @@ class WindowsConsumerTests(unittest.TestCase):
                     stream.writestr(info, name.encode())
             extract_sdk(archive, root / "first")
             self.assertEqual((root / "first/bin/cowgol").read_bytes(), b"bin/cowgol")
+            with zipfile.ZipFile(archive, "a") as stream:
+                extra = zipfile.ZipInfo(DRIVER["WINDOWS_LINK_INPUTS"])
+                extra.external_attr = (stat.S_IFREG | 0o644) << 16
+                stream.writestr(extra, b"{}")
+            extract_sdk(archive, root / "audited")
+            self.assertEqual((root / "audited" / extra.filename).read_bytes(), b"{}")
             with zipfile.ZipFile(archive, "a") as stream:
                 stream.writestr("Bin/cowgol", b"duplicate on Windows")
             with self.assertRaisesRegex(ValueError, "membership"):

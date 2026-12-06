@@ -1,4 +1,5 @@
 """Controls for Windows compiler selection, packaged stages and subprocess cleanup."""
+import copy
 import importlib.util
 import os
 import runpy
@@ -80,6 +81,37 @@ class WindowsDriverTests(unittest.TestCase):
                 else:
                     with self.assertRaisesRegex(ValueError, "AMD64 PE32"):
                         SDK.verify_native(image, "Windows", "x86_64")
+
+    def test_link_evidence_validates_both_observation_kinds_for_the_packaged_pe(self):
+        digest = "a" * 64
+        inputs = {
+            "executableSha256": digest, "traceSha256": "b" * 64, "mapSha256": "c" * 64,
+            "linker": {"path": r"C:\VC Tools\link.exe", "sha256": "d" * 64,
+                       "version": "Microsoft (R) Incremental Linker Version 14.44.35223.0"},
+            "coverage": "Explicit loads and mapped contributions",
+            "libraries": [{"path": r"C:\SDK\lib.lib", "sha256": "e" * 64,
+                           "loadedMembers": ["first.obj"], "mappedMembers": ["second.obj"],
+                           "memberCandidates": {"first.obj": [], "second.obj": []}}],
+        }
+        self.assertEqual(SDK.stage_link_evidence("cowfe", digest, inputs),
+                         {"linkerSha256": "d" * 64, "libraryCount": 1,
+                          "memberEvidence": "loadedMembers+mappedMembers"})
+        for keys, value in [
+            (("executableSha256",), "f" * 64), (("traceSha256",), "short"), (("mapSha256",), None),
+            (("linker", "path"), r"C:\VC\lld-link.exe"), (("linker", "version"), "other linker"),
+            (("linker", "sha256"), False), (("coverage",), " "), (("libraries",), []),
+            (("libraries", 0, "path"), "relative.lib"), (("libraries", 0, "sha256"), "x" * 64),
+            (("libraries", 0, "loadedMembers"), []), (("libraries", 0, "mappedMembers"), [" "]),
+            (("libraries",), inputs["libraries"] * 2),
+        ]:
+            with self.subTest(keys=keys, value=value):
+                invalid = copy.deepcopy(inputs)
+                field = invalid
+                for key in keys[:-1]:
+                    field = field[key]
+                field[keys[-1]] = value
+                with self.assertRaisesRegex(SDK.SDKError, "cowfe"):
+                    SDK.stage_link_evidence("cowfe", digest, invalid)
 
     def test_invalid_linker_image_preserves_previous_output(self):
         def execute(command, *, cwd):
