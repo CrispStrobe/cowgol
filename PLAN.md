@@ -35,6 +35,8 @@ Receipts: [Windows SDK](reports/windows-sdk-20261205/README.md) ·
 ## Now (do in this order)
 
 1. **WIN-X64-RUNTIME** — qualify the inventory inside the Windows SDK ZIP against the four native compiler links. Review unmatched or ambiguous members and record redistribution decisions for the selected inputs. [Build and replay commands](doc/desktop-sdk.md#windows-x64-sdk)
+   Produce the offline archive-hash review queue from the verified SDK inventory;
+   resolve unmatched/ambiguous evidence and record vendor/source dispositions before release.
 2. **WIN-X64-RELEASE** — publish and verify a versioned Windows x64 SDK.
 3. **EM-RUN-1** — ship a versioned full-EM runner with a stable session contract.
 4. **EM-DEBUG** — add source maps, stepping and workspace inspection.

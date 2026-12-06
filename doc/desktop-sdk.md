@@ -97,6 +97,23 @@ libraries. CI retains the logs and maps in `windows-x64-link-diagnostics`.
 Earlier preview ZIPs support ordinary verification and PE reproducibility
 checks. Audited qualification requires the embedded file.
 
+For the remaining redistribution review, run the source checkout's offline
+review helper on the already verified SDK inventory:
+
+```powershell
+python scripts/windows_runtime_review.py "$sdkRoot/WINDOWS-LINK-INPUTS.json"
+```
+
+Here `$sdkRoot` is the extracted SDK directory. The helper groups identical
+archive hashes across compiler stages and paths, retains each physical
+candidate and separates name matches from individual public-symbol matches.
+Unmatched or ambiguous observations remain visible, including symbols
+matching different offsets in the same import library. The output is a
+review queue, not proof of actual selected members, complete LINK coverage,
+or redistribution permission. Every archive starts as `review-required`;
+native diagnostic replay and an explicit vendor/source disposition remain
+necessary. The helper needs no installed archives or network access.
+
 The [Windows workflow](../.github/workflows/windows-cgen.yml)
 uploads the ZIP and both receipts as `windows-x64-cgen-sdk` after these
 checks pass. This CI artifact has a separate lifecycle from SDK release 0.1.0.
