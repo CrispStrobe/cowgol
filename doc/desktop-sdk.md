@@ -107,12 +107,21 @@ python scripts/windows_runtime_review.py "$sdkRoot/WINDOWS-LINK-INPUTS.json"
 Here `$sdkRoot` is the extracted SDK directory. The helper groups identical
 archive hashes across compiler stages and paths, retains each physical
 candidate and separates name matches from individual public-symbol matches.
-Unmatched or ambiguous observations remain visible, including symbols
-matching different offsets in the same import library. The output is a
-review queue, not proof of actual selected members, complete LINK coverage,
-or redistribution permission. Every archive starts as `review-required`;
-native diagnostic replay and an explicit vendor/source disposition remain
-necessary. The helper needs no installed archives or network access.
+A stage with `loadSymbolEvidenceVersion: 1` also reports the exact `Found`
+symbols that immediately precede explicit loads of duplicate-name members.
+Each `foundSymbols` row lists the candidate offsets for that symbol. A
+`traceSpelling` on a mapped symbol records a matching DEL-prefixed trace
+name when LINK prints the prefix as `\177`. If both spellings occur in the
+COFF index, the review preserves the candidate offsets from both lookups.
+A member loaded while resolving a reference can have sections discarded
+during the link. Unmatched observations and remaining ambiguity are retained.
+
+The review helper runs offline from the verified inventory. Replaying an
+archived SDK on another host also requires the original LINK diagnostics
+and the exact archive bytes. The [archived SDK replay and native input
+identities](../reports/windows-load-symbols-20261206/README.md#reproduction)
+give a complete example. Legacy inventories replay with their original
+evidence rules. Each archive starts with a `review-required` disposition.
 
 Create an initially empty disposition ledger from the same inventory bytes,
 then reconcile the completed ledger without overwriting the original input:
