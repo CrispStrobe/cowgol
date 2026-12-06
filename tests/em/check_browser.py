@@ -68,6 +68,16 @@ def check_refusal(refusal, limit, counted=False):
         raise ValueError(f"expected a full EM instruction-limit refusal at {limit}")
 
 
+def check_source_lines(receipt, model, realm):
+    line_modules = receipt["sourceLines"]
+    for mode, expected in (("default", []), ("enabled", [4, 7, 8, 9, 10, 11, 13, 14])):
+        module = line_modules[mode]
+        if module["lines"] != expected or not re.fullmatch("[0-9a-f]{64}", module["emSha256"]):
+            raise ValueError(f"{realm}/{model}: unexpected {mode} source lines or module digest: {module}")
+    if line_modules["default"]["emSha256"] == line_modules["enabled"]["emSha256"]:
+        raise ValueError(f"{realm}/{model}: source-line option produced identical modules")
+
+
 def check_receipt(receipt, model, realm, stdout, counted=False, require_optimizer=False):
     stdout_sha256 = hashlib.sha256(stdout.encode()).hexdigest()
     if (receipt["realm"] != realm or receipt["model"] != model or receipt["refusedStage"] != "cowfe-" + model
@@ -109,6 +119,8 @@ async def qualify(args, url):
                "files": {"tests/_framework.coh": (HERE.parent / "_framework.coh").read_text()}}
     fixture.update(counted=args.require_counted_stops, requireOptimizer=args.require_optimizer_stages)
     fixture["loopSource"] = (HERE / "instruction-limit.cow").read_text()
+    if args.require_source_lines:
+        fixture["lineSource"] = (HERE / "source-lines.cow").read_text()
     if args.stc89_reference:
         catalog = HERE.parents[1] / "examples/brickwright/stc89c52rc.cow"
         fixture["stc89Source"] = catalog.read_text()
@@ -131,6 +143,8 @@ async def qualify(args, url):
                                   args.require_optimizer_stages)
                     if model == "em22" and args.stc89_reference and receipt.get("stc89EmSha256") != native_sha256:
                         raise ValueError(f"{name}: STC89 catalog EM differs from the native compiler")
+                    if args.require_source_lines:
+                        check_source_lines(receipt, model, name)
                     del receipt["realm"]  # Validated above. Compare the portable fields below.
                     receipts.append(receipt)
                 runs[name] = receipts
@@ -152,6 +166,8 @@ def main():
                         help="require genuine omitted/explicit O0 and positive O1 stage traces")
     parser.add_argument("--require-counted-stops", action="store_true",
                         help="require instruction counts, in-range next PCs and exact guest diagnostics")
+    parser.add_argument("--require-source-lines", action="store_true",
+                        help="check the portable compiler's opt-in source markers in the page and worker")
     parser.add_argument("--stc89-reference", type=Path,
                         help="compare the Wasm STC89 catalog module with this native build-em.py output")
     parser.add_argument("--browser", choices=("chromium", "firefox", "webkit"), required=True)

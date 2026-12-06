@@ -1,0 +1,14 @@
+include "cowgol.coh";
+
+sub square(n: uint16): (r: uint16) is
+    r := n * n;
+end sub;
+
+var i: uint16 := 1;
+var total: uint16 := 0;
+while i <= 3 loop
+    total := total + square(i);
+    i := i + 1;
+end loop;
+print_i16(total);
+print_nl();
