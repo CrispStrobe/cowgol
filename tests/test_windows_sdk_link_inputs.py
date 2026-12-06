@@ -98,12 +98,13 @@ Finished searching libraries
                 Path(command[command.index("-o") + 1]).write_bytes(stage.read_bytes())
                 return "trace from the audited process"
 
-            libraries = {str(archive): ["exe_main.obj"]}
+            libraries = {str(archive): {"exe_main.obj": []}}
             with mock.patch.object(audit, "_tool_output", side_effect=run), mock.patch.object(
                     audit, "_invoked_linker", return_value=linker), mock.patch.object(
-                    audit, "loaded_members", return_value=libraries) as parse:
+                    audit, "loaded_member_symbols", return_value=libraries) as parse:
                 result = audit.audit_stage_link("clang", ["-O2"], root / "cowfe.c", stage, root)
             parse.assert_called_once_with("trace from the audited process")
+            self.assertEqual(result["loadSymbolEvidenceVersion"], 1)
             self.assertEqual(result["executableSha256"], hashlib.sha256(b"qualified").hexdigest())
             self.assertEqual(result["linker"]["sha256"], hashlib.sha256(b"linker").hexdigest())
             self.assertEqual(result["libraries"], [{
@@ -133,9 +134,9 @@ Finished searching libraries
             blob = MAGIC + record(b"exe_main.obj/", b"mapped")
             read_evidence = audit.archive_member_evidence
 
-            def local_library(path, kind, members, public_symbols):
+            def local_library(path, kind, members, public_symbols, **kwargs):
                 archive.write_bytes(blob)
-                return {**read_evidence(archive, kind, members, public_symbols), "path": path}
+                return {**read_evidence(archive, kind, members, public_symbols, **kwargs), "path": path}
 
             with mock.patch.object(audit, "_tool_output", side_effect=run), mock.patch.object(
                     audit, "_invoked_linker", return_value=linker), mock.patch.object(

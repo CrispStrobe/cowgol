@@ -37,7 +37,42 @@ def name(value):
         ord(char) < 32 or ord(char) == 127 for char in value)
 
 
-def observations(row):
+def symbol_rows(by_symbol, offsets, kind):
+    rows = []
+    for symbol, hits in sorted(by_symbol.items()):
+        # LINK can report a DEL byte in a decorated import name. Retain it.
+        require(isinstance(symbol, str) and symbol != "" and isinstance(hits, list)
+                and all(type(hit) is int and hit in offsets for hit in hits)
+                and len(set(hits)) == len(hits), f"invalid {kind} symbol offsets")
+        rows.append({"symbol": symbol, "offsets": sorted(hits), "match": match(len(hits))})
+    return rows
+
+
+def apply_trace_aliases(members, aliases):
+    # The map and load trace can use different case for the same Windows name.
+    found = {}
+    for member in members:
+        spelling = PureWindowsPath(member["member"])
+        for evidence in member["foundSymbols"]:
+            found.setdefault((spelling, evidence["symbol"]), set()).update(evidence["offsets"])
+    for member in members:
+        name = member["member"]
+        if name not in aliases:
+            continue
+        mapped = {s["symbol"]: s for s in member["mappedSymbols"]}
+        spellings = aliases[name]
+        require(isinstance(spellings, dict) and spellings and spellings.keys() <= mapped.keys(),
+                "alias must identify a mapped symbol")
+        for raw, trace in spellings.items():
+            require(raw.startswith(r"\177") and trace == "\x7f" + raw[4:], "invalid LINK map trace spelling")
+            hits = set(mapped[raw]["offsets"])
+            key = PureWindowsPath(name)
+            require(hits and hits == found.get((key, trace)) and not found.get((key, raw)),
+                    "map alias needs matching load symbol offsets without a literal collision")
+            mapped[raw]["traceSpelling"] = trace
+
+
+def observations(row, load_symbols=False):
     """Retain every observation, including unresolved and ambiguous names."""
     observed = {}
     for kind in ("loadedMembers", "mappedMembers"):
@@ -56,6 +91,14 @@ def observations(row):
     symbols = row.get("mappedPublicSymbolOffsets", {})
     require(isinstance(symbols, dict) and symbols.keys() <= set(row.get("mappedMembers", [])),
             "symbol evidence must refer to mapped members")
+    found = row.get("loadedSymbolOffsets", {})
+    aliases = row.get("mapSymbolTraceAliases", {})
+    require(load_symbols or not ({"loadedSymbolOffsets", "mapSymbolTraceAliases"} & row.keys()),
+            "load symbol fields require a versioned stage")
+    require(isinstance(found, dict) and found.keys() <= set(row.get("loadedMembers", [])),
+            "load symbol evidence must refer to explicitly loaded members")
+    require(isinstance(aliases, dict) and aliases.keys() <= symbols.keys(),
+            "map aliases must refer to mapped symbol evidence")
     physical = {}
     result = []
     for member, kinds in sorted(observed.items()):
@@ -81,17 +124,17 @@ def observations(row):
         mapped = symbols.get(member, {})
         require(isinstance(mapped, dict) and (member not in symbols or len(offsets) > 1 and mapped),
                 "invalid mapped symbol evidence")
-        symbol_rows = []
-        for symbol, hits in sorted(mapped.items()):
-            # COFF permits DEL-prefixed import symbols; do not strip them.
-            require(isinstance(symbol, str) and symbol != "" and isinstance(hits, list)
-                    and all(type(hit) is int and hit in offsets for hit in hits)
-                    and len(set(hits)) == len(hits), "invalid mapped symbol offsets")
-            symbol_rows.append({"symbol": symbol, "offsets": sorted(hits),
-                                "match": match(len(hits))})
-        result.append({"member": member, "observations": kinds,
-                       "candidateOffsets": sorted(offsets), "nameMatch": match(len(offsets)),
-                       "mappedSymbols": symbol_rows})
+        record = {"member": member, "observations": kinds,
+                  "candidateOffsets": sorted(offsets), "nameMatch": match(len(offsets)),
+                  "mappedSymbols": symbol_rows(mapped, offsets, "mapped")}
+        if load_symbols:
+            by_symbol = found.get(member, {})
+            require(isinstance(by_symbol, dict) and (member not in found or len(offsets) > 1 and by_symbol),
+                    "invalid loaded symbol evidence")
+            record["foundSymbols"] = symbol_rows(by_symbol, offsets, "loaded")
+        result.append(record)
+    if aliases:
+        apply_trace_aliases(result, aliases)
     return result, [physical[key] for key in sorted(physical)]
 
 
@@ -123,6 +166,11 @@ def review(inventory):
         require(isinstance(rows, list) and rows, f"{stage}: missing archives")
         stage_rows[stage] = {key: record[key] for key in
                              ("executableSha256", "traceSha256", "mapSha256", "coverage", "linker")}
+        load_symbols = "loadSymbolEvidenceVersion" in record
+        if load_symbols:
+            version = record["loadSymbolEvidenceVersion"]
+            require(type(version) is int and version == 1, f"{stage}: unsupported load symbol evidence version")
+            stage_rows[stage]["loadSymbolEvidenceVersion"] = version
         seen = set()
         for row in rows:
             require(isinstance(row, dict) and name(row.get("path")) and digest(row.get("sha256")),
@@ -131,7 +179,7 @@ def review(inventory):
             require(path.is_absolute() and path.suffix.casefold() in (".lib", ".a") and path not in seen,
                     f"{stage}: invalid or duplicate archive path")
             seen.add(path)
-            members, physical = observations(row)
+            members, physical = observations(row, load_symbols)
             # Same bytes at different paths share a review item; different
             # hashes at the same path remain distinct items.
             item = archives.setdefault(row["sha256"], {"sha256": row["sha256"], "paths": set(),

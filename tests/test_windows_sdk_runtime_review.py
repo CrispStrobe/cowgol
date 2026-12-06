@@ -68,6 +68,94 @@ class RuntimeReviewTests(unittest.TestCase):
         self.assertEqual(symbols["__imp_missing"]["match"], "unmatched")
         self.assertEqual(symbols["__imp_both"]["match"], "ambiguous")
 
+    def test_found_and_mapped_symbols_retain_separate_spellings_and_observations(self):
+        value = inventory()
+        stage = value["stages"]["cowfe"]
+        stage["loadSymbolEvidenceVersion"] = 1
+        row = stage["libraries"][0]
+        loaded, mapped = "kernel32.dll", "KERNEL32.DLL"
+        row["mappedMembers"] = [mapped]
+        row["memberCandidates"][mapped] = copy.deepcopy(row["memberCandidates"][loaded])
+        raw, trace = r"\177NULL_THUNK", "\x7fNULL_THUNK"
+        row["mappedPublicSymbolOffsets"] = {mapped: {raw: [300]}}
+        row["loadedSymbolOffsets"] = {loaded: {trace: [300], "missing": [], "many": [300, 200]}}
+        row["mapSymbolTraceAliases"] = {mapped: {raw: trace}}
+
+        result = REVIEW.review(value)
+        self.assertEqual(result["stages"]["cowfe"]["loadSymbolEvidenceVersion"], 1)
+        self.assertNotIn("loadSymbolEvidenceVersion", result["stages"]["cowbe"])
+        stages = {s["stage"]: s for s in result["archives"][0]["stageObservations"]}
+        self.assertTrue(all("foundSymbols" not in m for m in stages["cowbe"]["members"]))
+        members = {m["member"]: m for m in stages["cowfe"]["members"]}
+        self.assertEqual(members[loaded]["foundSymbols"], [
+            {"symbol": "many", "offsets": [200, 300], "match": "ambiguous"},
+            {"symbol": "missing", "offsets": [], "match": "unmatched"},
+            {"symbol": trace, "offsets": [300], "match": "unique"},
+        ])
+        self.assertEqual(members[mapped]["mappedSymbols"], [
+            {"symbol": raw, "offsets": [300], "match": "unique", "traceSpelling": trace}])
+        self.assertEqual(members[mapped]["foundSymbols"], [])
+        self.assertEqual(members[loaded]["mappedSymbols"], [])
+        self.assertEqual(members[loaded]["nameMatch"], "ambiguous")
+
+    def test_literal_collision_keeps_combined_offsets_without_alias(self):
+        value = inventory()
+        stage = value["stages"]["cowfe"]
+        stage["loadSymbolEvidenceVersion"] = 1
+        row = stage["libraries"][0]
+        raw, trace = r"\177NULL", "\x7fNULL"
+        row["loadedSymbolOffsets"] = {"kernel32.dll": {raw: [200], trace: [300]}}
+        row["mappedPublicSymbolOffsets"] = {"kernel32.dll": {raw: [200, 300]}}
+        result = REVIEW.review(value)
+        entries = next(s for s in result["archives"][0]["stageObservations"] if s["stage"] == "cowfe")
+        mapped = next(m for m in entries["members"] if m["member"] == "kernel32.dll")["mappedSymbols"]
+        self.assertEqual(mapped, [{"symbol": raw, "offsets": [200, 300], "match": "ambiguous"}])
+        row["mapSymbolTraceAliases"] = {"kernel32.dll": {raw: trace}}
+        with self.assertRaises(ValueError):
+            REVIEW.review(value)
+        row["mappedPublicSymbolOffsets"]["kernel32.dll"][raw] = [300]
+        with self.assertRaises(ValueError):
+            REVIEW.review(value)
+
+    def test_reject_unversioned_evidence_and_unsupported_versions(self):
+        for field in ("loadedSymbolOffsets", "mapSymbolTraceAliases"):
+            value = inventory()
+            value["stages"]["cowfe"]["libraries"][0][field] = {}
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                REVIEW.review(value)
+        for version in (None, True, 0, 2, "1"):
+            value = inventory()
+            value["stages"]["cowfe"]["loadSymbolEvidenceVersion"] = version
+            with self.subTest(version=version), self.assertRaises(ValueError):
+                REVIEW.review(value)
+
+    def test_reject_invalid_found_offsets_and_unbacked_aliases(self):
+        raw, trace = r"\177NULL", "\x7fNULL"
+        cases = [
+            ("loadedSymbolOffsets", {"other.dll": {trace: [200]}}),
+            ("loadedSymbolOffsets", {"one.obj": {trace: [100]}}),
+            ("loadedSymbolOffsets", {"kernel32.dll": {trace: [400]}}),
+            ("loadedSymbolOffsets", {"kernel32.dll": {trace: [200, 200]}}),
+            ("loadedSymbolOffsets", {"kernel32.dll": {trace: [True]}}),
+            ("loadedSymbolOffsets", {"kernel32.dll": {trace: [300]}}),
+            ("loadedSymbolOffsets", {"kernel32.dll": {trace: []}}),
+            ("loadedSymbolOffsets", {}),
+            ("mapSymbolTraceAliases", {"one.obj": {raw: trace}}),
+            ("mapSymbolTraceAliases", {"kernel32.dll": {"not-in-map": trace}}),
+            ("mapSymbolTraceAliases", {"kernel32.dll": {raw: "\x7fNull"}}),
+        ]
+        for key, replacement in cases:
+            value = inventory()
+            stage = value["stages"]["cowfe"]
+            stage["loadSymbolEvidenceVersion"] = 1
+            row = stage["libraries"][0]
+            row["mappedPublicSymbolOffsets"] = {"kernel32.dll": {raw: [200]}}
+            row["loadedSymbolOffsets"] = {"kernel32.dll": {trace: [200]}}
+            row["mapSymbolTraceAliases"] = {"kernel32.dll": {raw: trace}}
+            row[key] = replacement
+            with self.subTest(key=key, replacement=replacement), self.assertRaises(ValueError):
+                REVIEW.review(value)
+
     def test_different_archive_hashes_at_same_path_are_separate(self):
         value = inventory()
         value["stages"]["cowfe"]["libraries"][0]["sha256"] = "9" * 64
