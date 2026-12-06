@@ -1,0 +1,59 @@
+{
+  "cowgolCommit": "9cfb43f2c759cffa1e191e68f778730c00dd88a5",
+  "cowgolManifestSha256": "44536489549e4dc47ec29a109910ce9f06a97b8dcfebe8a0679bd156db112536",
+  "host": "Debian 13 x86_64",
+  "nativeCompiler": "Clang 19.1.7",
+  "portableCompiler": "Emscripten 3.1.64",
+  "node": "24.22.3",
+  "python": "3.12.16",
+  "fixture": "tests/em/source-lines.cow",
+  "fixtureSha256": "1a7564d54e3df53d49838d7e89d0f23ef675c2ec4982e8b36cf7ad3bcad520b5",
+  "byteIdenticalModules": [
+    {
+      "model": "em44",
+      "sourceLines": true,
+      "lines": [
+        4,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14
+      ],
+      "bytes": 2913,
+      "sha256": "971f9889434d3565f92acba5eec80bdd323787cb24852fcc15ccd39ae0560487"
+    },
+    {
+      "model": "em44",
+      "sourceLines": false,
+      "lines": [],
+      "bytes": 2853,
+      "sha256": "0257ec72e6bac1071196efbd51272014532ca0ac2b4ba41c045882e25f7ae8fc"
+    },
+    {
+      "model": "em22",
+      "sourceLines": true,
+      "lines": [
+        4,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14
+      ],
+      "bytes": 3171,
+      "sha256": "9a4ccd3dac7e201e2f9f8462a30d0c75e101dc177a24f0fa0690db3d8aed7cad"
+    },
+    {
+      "model": "em22",
+      "sourceLines": false,
+      "lines": [],
+      "bytes": 3111,
+      "sha256": "70cbb6a36e87b6161bc2b6b408518cd5b32d1929b722007cc2ceddbffe815a18"
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "source": "9cfb43f2c759cffa1e191e68f778730c00dd88a5",
+  "fixtureSha256": "1a7564d54e3df53d49838d7e89d0f23ef675c2ec4982e8b36cf7ad3bcad520b5",
+  "browsers": {
+    "chromium": {
+      "version": "151.0.7922.34",
+      "realms": [
+        "page",
+        "worker"
+      ],
+      "matrixReceiptSha256": "82d7fbf6d747c0a915adc55c0c6d2caadd910586ebdcb31534034939e9ebac24",
+      "markedReceiptSha256": "0da979627294ad6b0d7a73ce887dbab2a53bd0f8fde97b9a15c31fdfd5b5a516"
+    },
+    "firefox": {
+      "version": "153.0",
+      "realms": [
+        "page",
+        "worker"
+      ],
+      "matrixReceiptSha256": "5dcc8d48e1eabc0b790e82626e6c748db6c36b88a6dae308f0c7cdc7f66dbffb",
+      "markedReceiptSha256": "ea11a55ccbb8ea86db607b53da3c4964b921329366554c89d72f0192ebbb9587"
+    },
+    "webkit": {
+      "version": "26.5",
+      "realms": [
+        "page",
+        "worker"
+      ],
+      "matrixReceiptSha256": "6f0cc842e91ecddaba264dec3ee1c3383d573e0c5a14e0ec060db97b85088b64",
+      "markedReceiptSha256": "b5109bf9fdf55353bc47e12790e5f0a2c76304ab932aad67de1b1c7549bac1ae"
+    }
+  },
+  "models": {
+    "em44": {
+      "default": {
+        "lines": [],
+        "emSha256": "0257ec72e6bac1071196efbd51272014532ca0ac2b4ba41c045882e25f7ae8fc"
+      },
+      "enabled": {
+        "lines": [
+          4,
+          7,
+          8,
+          9,
+          10,
+          11,
+          13,
+          14
+        ],
+        "emSha256": "971f9889434d3565f92acba5eec80bdd323787cb24852fcc15ccd39ae0560487"
+      },
+      "markedGuest": [
+        {
+          "optimize": 0,
+          "imageSha256": "a9875d78b74b57c7cb2817d9bff1768f8c8ddf600310caa3d87e86b16e9bc6ae",
+          "stdout": "14\n",
+          "stderrBytes": 0,
+          "exitCode": 0
+        },
+        {
+          "optimize": 1,
+          "imageSha256": "a9875d78b74b57c7cb2817d9bff1768f8c8ddf600310caa3d87e86b16e9bc6ae",
+          "stdout": "14\n",
+          "stderrBytes": 0,
+          "exitCode": 0
+        }
+      ]
+    },
+    "em22": {
+      "default": {
+        "lines": [],
+        "emSha256": "70cbb6a36e87b6161bc2b6b408518cd5b32d1929b722007cc2ceddbffe815a18"
+      },
+      "enabled": {
+        "lines": [
+          4,
+          7,
+          8,
+          9,
+          10,
+          11,
+          13,
+          14
+        ],
+        "emSha256": "9a4ccd3dac7e201e2f9f8462a30d0c75e101dc177a24f0fa0690db3d8aed7cad"
+      },
+      "markedGuest": [
+        {
+          "optimize": 0,
+          "imageSha256": "8bad44c8dcbac09297350fb0b417ccfc854726884cd35186ac87a3b142f74702",
+          "stdout": "14\n",
+          "stderrBytes": 0,
+          "exitCode": 0
+        },
+        {
+          "optimize": 1,
+          "imageSha256": "8bad44c8dcbac09297350fb0b417ccfc854726884cd35186ac87a3b142f74702",
+          "stdout": "14\n",
+          "stderrBytes": 0,
+          "exitCode": 0
+        }
+      ]
+    }
+  },
+  "packages": {
+    "cowgol": {
+      "sourceCommit": "9cfb43f2c759cffa1e191e68f778730c00dd88a5",
+      "sourceDirty": false,
+      "manifestSha256": "44536489549e4dc47ec29a109910ce9f06a97b8dcfebe8a0679bd156db112536"
+    },
+    "ack": {
+      "sourceCommit": "5c3397562c445045bc0b906ef22dd87c2696dc59",
+      "sourceDirty": false,
+      "manifestSha256": "00780bc147858c5daba17ef872b72e961c51e6428c612525dc4d69821341ff76"
+    }
+  },
+  "harness": {
+    "commit": "5d613092e6a4fa525078370a5548b178659a4d4e",
+    "requiredOption": "--require-source-lines",
+    "checkBrowserPySha256": "80b6567761fa27d1843b03d60ada9acb1e458809efe7bfee956874b019d7a03b",
+    "browserChainMjsSha256": "409d917ce570bf22c8d5ff0462a419497d7edbc4a0403dda42edbbc613d1013d"
+  },
+  "stc89NativeEmSha256": "32e7b84057d79b12b7549f07fb667378cab2f23a21f4ed2caa45e2b99a1f7b52"
+}

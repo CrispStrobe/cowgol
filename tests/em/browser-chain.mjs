@@ -136,8 +136,23 @@ async function qualify({ model, source, files, stdout, loopSource, counted, requ
   return { realm, model, refusedStage, ...board, ...optimizer, emSha256: await sha256(em), loopEmSha256: await sha256(loop.em), executions };
 }
 
+async function qualifyWithSourceLines(fixture) {
+  if (fixture.lineSource === undefined) return qualify(fixture);
+  const options = { model: fixture.model, filename: 'source-lines.cow' };
+  const sourceLines = {};
+  for (const [mode, flags] of [['default', {}], ['enabled', { sourceLines: true }]]) {
+    const { em } = await compileCowgolEm(fixture.lineSource, { ...options, ...flags });
+    const lines = decoder.decode(em).split('\n')
+      .map(line => line.trim().split(/\s+/))
+      .filter(([opcode]) => opcode === 'lin')
+      .map(operands => Number(operands[1]));
+    sourceLines[mode] = { lines, emSha256: await sha256(em) };
+  }
+  return { ...await qualify(fixture), sourceLines };
+}
+
 export async function runInContext({ worker, fixture }) {
-  if (!worker) return qualify(fixture);
+  if (!worker) return qualifyWithSourceLines(fixture);
   const child = new Worker(import.meta.url, { type: 'module' });
   try {
     return await new Promise((resolve, reject) => {
@@ -153,7 +168,7 @@ export async function runInContext({ worker, fixture }) {
 if (typeof document === 'undefined') {
   self.onmessage = async ({ data }) => {
     try {
-      self.postMessage({ receipt: await qualify(data) });
+      self.postMessage({ receipt: await qualifyWithSourceLines(data) });
     } catch (error) {
       self.postMessage({ error: String(error) + '\n' + (error.stack || '') });
     }

@@ -1,0 +1,481 @@
+{
+  "fixture": "source-lines.cow",
+  "fixtureSha256": "1a7564d54e3df53d49838d7e89d0f23ef675c2ec4982e8b36cf7ad3bcad520b5",
+  "ackCompilerManifestSha256": "dfda7e47e3a7575a41996d5cb907b087333fd8858287f27f8b422e8250af9c02",
+  "cases": [
+    {
+      "model": "em22",
+      "sourceLines": true,
+      "optimize": 0,
+      "optimizerStages": 0,
+      "stages": [
+        "/ack/lib/ack/em_encode",
+        "/ack/lib/ack/em_ass"
+      ],
+      "lines": [
+        4,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14
+      ],
+      "file": "em22-O0-true.em",
+      "moduleSha256": "9a4ccd3dac7e201e2f9f8462a30d0c75e101dc177a24f0fa0690db3d8aed7cad",
+      "imageSha256": "611a023cf3010300b73d15155adb2e467c955cc9054be24844762ab4a5a128b8",
+      "stops": [
+        {
+          "label": "callee breakpoint",
+          "events": 5,
+          "instructionsExecuted": 39,
+          "line": 4,
+          "frame": 65466,
+          "nextPC": 348,
+          "file": "<unknown>",
+          "stdout": ""
+        },
+        {
+          "label": "next callee breakpoint",
+          "events": 9,
+          "instructionsExecuted": 81,
+          "line": 4,
+          "frame": 65466,
+          "nextPC": 348,
+          "file": "<unknown>",
+          "stdout": ""
+        },
+        {
+          "label": "step out",
+          "events": 10,
+          "instructionsExecuted": 101,
+          "line": 11,
+          "frame": 65480,
+          "nextPC": 434,
+          "file": "<unknown>",
+          "stdout": ""
+        },
+        {
+          "label": "finish after last repeated breakpoint",
+          "stdout": "14\n",
+          "exitCode": 0
+        }
+      ],
+      "imageBytes": 783,
+      "nativeStepIntoLines": [
+        7,
+        8,
+        9,
+        10,
+        4,
+        11,
+        9,
+        10,
+        4,
+        11,
+        9,
+        10,
+        4,
+        11,
+        9,
+        13,
+        14
+      ],
+      "completion": {
+        "stdout": "14\n",
+        "exitCode": 0
+      }
+    },
+    {
+      "model": "em22",
+      "sourceLines": true,
+      "optimize": 1,
+      "optimizerStages": 1,
+      "stages": [
+        "/ack/lib/ack/em_encode",
+        "/ack/lib/ack/em_opt",
+        "/ack/lib/ack/em_ass"
+      ],
+      "lines": [
+        4,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14
+      ],
+      "file": "em22-O1-true.em",
+      "moduleSha256": "9a4ccd3dac7e201e2f9f8462a30d0c75e101dc177a24f0fa0690db3d8aed7cad",
+      "imageSha256": "8bad44c8dcbac09297350fb0b417ccfc854726884cd35186ac87a3b142f74702",
+      "stops": [
+        {
+          "label": "callee breakpoint",
+          "events": 5,
+          "instructionsExecuted": 31,
+          "line": 4,
+          "frame": 65466,
+          "nextPC": 293,
+          "file": "<unknown>",
+          "stdout": ""
+        },
+        {
+          "label": "next callee breakpoint",
+          "events": 9,
+          "instructionsExecuted": 59,
+          "line": 4,
+          "frame": 65466,
+          "nextPC": 293,
+          "file": "<unknown>",
+          "stdout": ""
+        },
+        {
+          "label": "step out",
+          "events": 10,
+          "instructionsExecuted": 71,
+          "line": 11,
+          "frame": 65480,
+          "nextPC": 357,
+          "file": "<unknown>",
+          "stdout": ""
+        },
+        {
+          "label": "finish after last repeated breakpoint",
+          "stdout": "14\n",
+          "exitCode": 0
+        }
+      ],
+      "imageBytes": 697,
+      "nativeStepIntoLines": [
+        7,
+        8,
+        9,
+        10,
+        4,
+        11,
+        9,
+        10,
+        4,
+        11,
+        9,
+        10,
+        4,
+        11,
+        9,
+        13,
+        14
+      ],
+      "completion": {
+        "stdout": "14\n",
+        "exitCode": 0
+      }
+    },
+    {
+      "model": "em22",
+      "sourceLines": false,
+      "optimize": 0,
+      "optimizerStages": 0,
+      "stages": [
+        "/ack/lib/ack/em_encode",
+        "/ack/lib/ack/em_ass"
+      ],
+      "lines": [],
+      "file": "em22-O0-false.em",
+      "moduleSha256": "70cbb6a36e87b6161bc2b6b408518cd5b32d1929b722007cc2ceddbffe815a18",
+      "imageSha256": "d93656f77ef927e01d4de80decb43f13a23a46b3214183d9af66a603b48f6586",
+      "stops": [
+        {
+          "label": "breakpoint with source lines disabled",
+          "stdout": "14\n",
+          "exitCode": 0
+        }
+      ],
+      "imageBytes": 767,
+      "nativeStepIntoLines": [],
+      "completion": {
+        "stdout": "14\n",
+        "exitCode": 0
+      }
+    },
+    {
+      "model": "em22",
+      "sourceLines": false,
+      "optimize": 1,
+      "optimizerStages": 1,
+      "stages": [
+        "/ack/lib/ack/em_encode",
+        "/ack/lib/ack/em_opt",
+        "/ack/lib/ack/em_ass"
+      ],
+      "lines": [],
+      "file": "em22-O1-false.em",
+      "moduleSha256": "70cbb6a36e87b6161bc2b6b408518cd5b32d1929b722007cc2ceddbffe815a18",
+      "imageSha256": "0491ca5d4241f401ce99162225426448e855c909545d88403326708be943580f",
+      "stops": [
+        {
+          "label": "breakpoint with source lines disabled",
+          "stdout": "14\n",
+          "exitCode": 0
+        }
+      ],
+      "imageBytes": 683,
+      "nativeStepIntoLines": [],
+      "completion": {
+        "stdout": "14\n",
+        "exitCode": 0
+      }
+    },
+    {
+      "model": "em44",
+      "sourceLines": true,
+      "optimize": 0,
+      "optimizerStages": 0,
+      "stages": [
+        "/ack/lib/ack/em_encode",
+        "/ack/lib/ack/em_ass"
+      ],
+      "lines": [
+        4,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14
+      ],
+      "file": "em44-O0-true.em",
+      "moduleSha256": "971f9889434d3565f92acba5eec80bdd323787cb24852fcc15ccd39ae0560487",
+      "imageSha256": "b8e05cc1a52aa3b6fcd54c383a413ecb7372045a0c5741c5024ed13f851a920b",
+      "stops": [
+        {
+          "label": "callee breakpoint",
+          "events": 5,
+          "instructionsExecuted": 39,
+          "line": 4,
+          "frame": 2147483460,
+          "nextPC": 327,
+          "file": "<unknown>",
+          "stdout": ""
+        },
+        {
+          "label": "next callee breakpoint",
+          "events": 9,
+          "instructionsExecuted": 87,
+          "line": 4,
+          "frame": 2147483460,
+          "nextPC": 327,
+          "file": "<unknown>",
+          "stdout": ""
+        },
+        {
+          "label": "step out",
+          "events": 10,
+          "instructionsExecuted": 111,
+          "line": 11,
+          "frame": 2147483548,
+          "nextPC": 448,
+          "file": "<unknown>",
+          "stdout": ""
+        },
+        {
+          "label": "finish after last repeated breakpoint",
+          "stdout": "14\n",
+          "exitCode": 0
+        }
+      ],
+      "imageBytes": 1317,
+      "nativeStepIntoLines": [
+        7,
+        8,
+        9,
+        10,
+        4,
+        11,
+        9,
+        10,
+        4,
+        11,
+        9,
+        10,
+        4,
+        11,
+        9,
+        13,
+        14
+      ],
+      "completion": {
+        "stdout": "14\n",
+        "exitCode": 0
+      }
+    },
+    {
+      "model": "em44",
+      "sourceLines": true,
+      "optimize": 1,
+      "optimizerStages": 1,
+      "stages": [
+        "/ack/lib/ack/em_encode",
+        "/ack/lib/ack/em_opt",
+        "/ack/lib/ack/em_ass"
+      ],
+      "lines": [
+        4,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14
+      ],
+      "file": "em44-O1-true.em",
+      "moduleSha256": "971f9889434d3565f92acba5eec80bdd323787cb24852fcc15ccd39ae0560487",
+      "imageSha256": "a9875d78b74b57c7cb2817d9bff1768f8c8ddf600310caa3d87e86b16e9bc6ae",
+      "stops": [
+        {
+          "label": "callee breakpoint",
+          "events": 5,
+          "instructionsExecuted": 37,
+          "line": 4,
+          "frame": 2147483460,
+          "nextPC": 265,
+          "file": "<unknown>",
+          "stdout": ""
+        },
+        {
+          "label": "next callee breakpoint",
+          "events": 9,
+          "instructionsExecuted": 84,
+          "line": 4,
+          "frame": 2147483460,
+          "nextPC": 265,
+          "file": "<unknown>",
+          "stdout": ""
+        },
+        {
+          "label": "step out",
+          "events": 10,
+          "instructionsExecuted": 108,
+          "line": 11,
+          "frame": 2147483548,
+          "nextPC": 380,
+          "file": "<unknown>",
+          "stdout": ""
+        },
+        {
+          "label": "finish after last repeated breakpoint",
+          "stdout": "14\n",
+          "exitCode": 0
+        }
+      ],
+      "imageBytes": 1249,
+      "nativeStepIntoLines": [
+        7,
+        8,
+        9,
+        10,
+        4,
+        11,
+        9,
+        10,
+        4,
+        11,
+        9,
+        10,
+        4,
+        11,
+        9,
+        13,
+        14
+      ],
+      "completion": {
+        "stdout": "14\n",
+        "exitCode": 0
+      }
+    },
+    {
+      "model": "em44",
+      "sourceLines": false,
+      "optimize": 0,
+      "optimizerStages": 0,
+      "stages": [
+        "/ack/lib/ack/em_encode",
+        "/ack/lib/ack/em_ass"
+      ],
+      "lines": [],
+      "file": "em44-O0-false.em",
+      "moduleSha256": "0257ec72e6bac1071196efbd51272014532ca0ac2b4ba41c045882e25f7ae8fc",
+      "imageSha256": "4ae2680c7e4d02a26e37b1a86b519bd3e9f30813d2650ae865e0e6459276cadc",
+      "stops": [
+        {
+          "label": "breakpoint with source lines disabled",
+          "stdout": "14\n",
+          "exitCode": 0
+        }
+      ],
+      "imageBytes": 1301,
+      "nativeStepIntoLines": [],
+      "completion": {
+        "stdout": "14\n",
+        "exitCode": 0
+      }
+    },
+    {
+      "model": "em44",
+      "sourceLines": false,
+      "optimize": 1,
+      "optimizerStages": 1,
+      "stages": [
+        "/ack/lib/ack/em_encode",
+        "/ack/lib/ack/em_opt",
+        "/ack/lib/ack/em_ass"
+      ],
+      "lines": [],
+      "file": "em44-O1-false.em",
+      "moduleSha256": "0257ec72e6bac1071196efbd51272014532ca0ac2b4ba41c045882e25f7ae8fc",
+      "imageSha256": "cbc129ac16319a98f946f4beb44b2297f8a0371ada91934942c9590fbf43ffb1",
+      "stops": [
+        {
+          "label": "breakpoint with source lines disabled",
+          "stdout": "14\n",
+          "exitCode": 0
+        }
+      ],
+      "imageBytes": 1237,
+      "nativeStepIntoLines": [],
+      "completion": {
+        "stdout": "14\n",
+        "exitCode": 0
+      }
+    }
+  ],
+  "cowgol": {
+    "sourceRepository": "https://github.com/CrispStrobe/cowgol",
+    "sourceCommit": "9cfb43f2c759cffa1e191e68f778730c00dd88a5",
+    "sourceDirty": false
+  },
+  "cowgolManifestSha256": "44536489549e4dc47ec29a109910ce9f06a97b8dcfebe8a0679bd156db112536",
+  "ackCompilerSource": {
+    "changedPaths": [],
+    "dirty": false,
+    "repository": "https://github.com/CrispStrobe/ack",
+    "revision": "e39af78ebfc9d8e47c88824fe036ff2afb4d8749",
+    "sourceFileCount": 9787,
+    "sourceTreeSha256": "186d392a87050e08b00ce702038df793e644cbda163600310cf8b24cf2a4e18e"
+  },
+  "node": "v24.22.3",
+  "ackRunnerSource": {
+    "changedPaths": [],
+    "dirty": false,
+    "repository": "https://github.com/CrispStrobe/ack",
+    "revision": "366bc16c4472c4d3ace4157cd4f17b7e3fbccb66",
+    "sourceFileCount": 9881,
+    "sourceTreeSha256": "0eddb55c481b108ffbae4556a96244f4eed16f117b2bc4c07abffa76a3aa8711"
+  },
+  "nativeRunnerSha256": "ae61442a66216af129ffb47b565c38dff0935e9d3a43167e770ecd59a9b54203",
+  "wasmRunnerSha256": "f0367fa80832cd9259e8b166642ed695a34bc5e90bcf3e7f0a07b61497b973c8",
+  "ackCompilerArchiveSha256": "77eb5226db9990bef9ec6c513916a6f3a290384880d0401d84797e9f968cfe9d"
+}

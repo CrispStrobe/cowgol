@@ -199,21 +199,7 @@ def static_checks(bindir, work, report, model="em44"):
 # cowfe -g: one EM lin per statement line of the main source file. A line
 # without code (sub headers, `end loop`) has none; a loop head runs its line
 # again because the lin follows the loop label.
-LINES_PROGRAM = """include "cowgol.coh";
-
-sub square(n: uint16): (r: uint16) is
-    r := n * n;
-end sub;
-
-var i: uint16 := 1;
-var total: uint16 := 0;
-while i <= 3 loop
-    total := total + square(i);
-    i := i + 1;
-end loop;
-print_i16(total);
-print_nl();
-"""
+LINES_PROGRAM = HERE / "source-lines.cow"
 LINES_STATIC = [4, 7, 8, 9, 10, 11, 13, 14]
 LINES_TRACE = [7, 8, 9] + [10, 4, 11, 9] * 3 + [13, 14]
 LINE_STOP = re.compile(r"line stop: event (\d+), instructions \d+, line (\d+), frame (\d+)")
@@ -222,13 +208,11 @@ LINE_STOP = re.compile(r"line stop: event (\d+), instructions \d+, line (\d+), f
 def line_static_checks(bindir, work, report, model):
     """-g emits the source file's statement lines, and only with -g."""
     failures = []
-    program = work / "lines.cow"
-    program.write_text(LINES_PROGRAM)
     for lines in (True, False):
         name = "lines-emitted" if lines else "no-lines-without-g"
         module = work / ("lines-%d.e" % lines)
         try:
-            build_em.compile_em(program, module, bindir, work=work, model=model, lines=lines)
+            build_em.compile_em(LINES_PROGRAM, module, bindir, work=work, model=model, lines=lines)
             emitted = [int(line.split()[1]) for line in module.read_text().splitlines()
                        if line.split()[:1] == ["lin"]]
             ok = emitted == (LINES_STATIC if lines else [])
@@ -244,12 +228,10 @@ def line_static_checks(bindir, work, report, model):
 def line_live_checks(args, work, report):
     """Stepping into from every event on ACK's em_int reproduces the line trace."""
     interpreter = build_em.interpreter_for(args.ack)
-    program = work / "lines.cow"
-    program.write_text(LINES_PROGRAM)
     module, image = work / "lines-live.e", work / "lines.em"
     entry = {"name": "line-stops", "results": {}}
     try:
-        build_em.compile_em(program, module, args.bindir, work=work, model=args.model, lines=True)
+        build_em.compile_em(LINES_PROGRAM, module, args.bindir, work=work, model=args.model, lines=True)
         build_em.ack_build(args.ack, module, image, MODEL_CHECKS[args.model][1])
     except build_em.BuildError as error:
         entry["results"]["compile"] = {"pass": False, "detail": str(error)[-800:]}

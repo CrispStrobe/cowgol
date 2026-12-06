@@ -65,6 +65,7 @@ includeOrder}`; `em` is a `Uint8Array`. Options:
 
 * `model`: `em44` (default) or `em22`.
 * `target` selects the destination. It defaults to the model. Set `model: 'em22', target: 'stc89'` for the STC89C52RC memory layout.
+* `sourceLines` is a boolean. Set it to `true` for the same EM `lin` markers as native `build-em.py -g`. It defaults to `false`.
 * `filename`: the source's relative project path (default `program.cow`).
 * `files`: further sources and headers, keyed by relative project path.
 * `includePaths`: relative project directories (`.` is the root).
@@ -78,6 +79,16 @@ host checks the supplied runtime directory and header against the selected
 compiler model before starting any stage. It independently verifies that the
 emitted module begins with the model's `mes 2,W,P` header. A stage failure
 raises `CowgolCompileError` with the stage, status and diagnostics.
+
+For example, `compileCowgolEm(source, { model: 'em22', sourceLines: true })`
+marks executable statements in the main source. The line number refers to the
+source string passed to that call. Includes have no markers and the emitted
+module carries no filename. Preserve the matching source revision with the
+debug build. The [native EM guide](ack-em-backend.md#source-line-information)
+describes loop heads and the interpreter's line-stop interface. The current
+CI job passes `--require-source-lines` to `tests/em/check_browser.py` to
+check both plain and marked output. Omit that flag when replaying a package
+built before this compiler option was added.
 
 `cowgolEmModels` lists the ACK destinations of each model: `em44` and
 `linux386` for EM44; `em22`, `cpm`, `pc86` and `msdos86` for EM22.
