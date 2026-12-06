@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Extract and relocate the Windows x64 Cgen SDK and run its packaged driver."""
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path, PureWindowsPath
@@ -19,7 +20,7 @@ from qualify_windows_cgen import PROGRAM, exercise_application, run
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from cgen_pe import WINDOWS_PE_FLAGS, pe_imports
-from windows_link_inputs import audit_stage_link
+from windows_link_inputs import audit_stage_link, link_archive_inventory
 from qualify_cgen_fixed_points import C_FLAGS, STAGES, digest, require_native_win64, require_tool
 
 DRIVER = runpy.run_path(str(ROOT / "scripts/desktop-sdk-driver.py"))
@@ -49,7 +50,33 @@ def valid_sha256(value):
     return isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value) is not None
 
 
-def stage_link_evidence(stage, image_hash, inputs):
+def replay_link_diagnostics(stage, inputs, directory):
+    """Rebuild the producer inventory from its exact saved LINK log/map pair."""
+    match = None
+    for log in directory.glob(f"{stage}-*/link.log"):
+        map_file = log.with_name("link.map")
+        if not map_file.is_file():
+            continue
+        trace = log.read_bytes()
+        if hashlib.sha256(trace).hexdigest() != inputs["traceSha256"]:
+            continue
+        map_bytes = map_file.read_bytes()
+        if hashlib.sha256(map_bytes).hexdigest() != inputs["mapSha256"]:
+            continue
+        if match is not None:
+            raise ValueError(f"{stage}: duplicate matching LINK diagnostics pairs")
+        match = (trace, map_bytes)
+    if match is None:
+        raise ValueError(f"{stage}: no matching LINK diagnostics pair")
+    trace, map_bytes = match
+    coverage, libraries = link_archive_inventory(trace.decode("utf-8"), map_bytes)
+    # JSON comparison distinguishes integer offsets/sizes from booleans or floats.
+    if (coverage != inputs["coverage"] or
+            json.dumps(libraries, sort_keys=True) != json.dumps(inputs["libraries"], sort_keys=True)):
+        raise ValueError(f"{stage}: replayed LINK inventory differs from the producer receipt")
+
+
+def stage_link_evidence(stage, image_hash, inputs, *, replay_directory=None):
     """Bind the producer's observed archive members to this packaged PE."""
     if not isinstance(inputs, dict) or inputs.get("executableSha256") != image_hash:
         raise ValueError(f"{stage}: missing link audit or audited PE differs from the packaged stage")
@@ -88,10 +115,15 @@ def stage_link_evidence(stage, image_hash, inputs):
     if len(observations) != 1 or not isinstance(coverage, str) or not coverage.strip():
         raise ValueError(f"{stage}: missing or inconsistent member coverage")
     kind, = observations
-    return {"linkerSha256": linker["sha256"], "libraryCount": len(paths), "memberEvidence": kind}
+    result = {"linkerSha256": linker["sha256"], "libraryCount": len(paths), "memberEvidence": kind}
+    if replay_directory is not None:
+        replay_link_diagnostics(stage, inputs, replay_directory)
+        result["replayedLinkDiagnostics"] = True
+    return result
 
 
-def compare_fixed_points(path, source, stages, archive, *, require_reproducible=False, audit_link_inputs=False):
+def compare_fixed_points(path, source, stages, archive, *, require_reproducible=False,
+                         audit_link_inputs=False, replay_directory=None):
     receipt = json.loads(path.read_bytes())
     if (receipt.get("mode") != "windows-x64" or receipt.get("status") != "passed"
             or receipt.get("verifiedImageFormat") != "AMD64 PE32+ executable"
@@ -111,9 +143,10 @@ def compare_fixed_points(path, source, stages, archive, *, require_reproducible=
             if {name: row["executableSha256"] for name, row in records.items()} != stages:
                 raise ValueError(f"packaged executables differ from the {label}")
     result = {"receiptSha256": digest(path), "generation": 2, "stageSha256": observed}
-    if audit_link_inputs:
+    if audit_link_inputs or replay_directory is not None:
         result["stageLinkInputs"] = {
-            name: stage_link_evidence(name, stages[name], row.get("linkInputs"))
+            name: stage_link_evidence(name, stages[name], row.get("linkInputs"),
+                                      replay_directory=replay_directory)
             for name, row in generations[1]["stages"].items()}
     return result
 
@@ -164,7 +197,7 @@ def qualify(args, work, record):
     if args.fixed_points:
         record["fixedPoints"] = compare_fixed_points(
             args.fixed_points, source, stages, record["archive"], require_reproducible=args.require_reproducible,
-            audit_link_inputs=args.audit_link_inputs)
+            audit_link_inputs=args.audit_link_inputs, replay_directory=args.replay_link_diagnostics)
 
     project = work / "programme séparé 東京"
     project.mkdir()
@@ -242,7 +275,11 @@ def main(argv=None):
                         help="require identical native stages and sample executables across independent builds")
     parser.add_argument("--audit-link-inputs", action="store_true",
                         help="require producer link evidence for each packaged stage and audit both consumer programs")
+    parser.add_argument("--replay-link-diagnostics", type=Path, metavar="DIR",
+                        help="audit link inputs and replay producer inventories from the saved LINK logs and maps")
     args = parser.parse_args(argv)
+    if args.replay_link_diagnostics is not None:
+        args.audit_link_inputs = True
     if args.audit_link_inputs and not args.require_reproducible:
         parser.error("--audit-link-inputs requires --require-reproducible")
     if args.require_reproducible and not args.fixed_points:
