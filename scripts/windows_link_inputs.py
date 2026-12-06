@@ -7,7 +7,8 @@ import shutil
 import subprocess
 import tempfile
 
-from windows_link_map import mapped_members
+from windows_coff_archive import coff_archive_members, coff_archive_symbols
+from windows_link_map import mapped_member_symbols
 
 
 class NoLoadedMembers(ValueError):
@@ -70,7 +71,7 @@ def _tool_output(command, cwd):
                             stderr=subprocess.STDOUT, timeout=240)
     trace = _decode_output(result.stdout)
     # Some versions return a usage status after printing successful help.
-    help_shown = (result.returncode == 1 and command[1:] == ["/?"] and
+    help_shown = (result.returncode in (1, 1100) and command[1:] == ["/?"] and
                   "Microsoft (R) Incremental Linker Version " in trace and "/VERBOSE" in trace.upper())
     if result.returncode and not help_shown:
         raise ValueError(f"{command[0]} exited {result.returncode}\n{trace[-3000:]}")
@@ -83,6 +84,74 @@ def _digest(path):
         for block in iter(lambda: file.read(1024 * 1024), b""):
             digest.update(block)
     return digest.hexdigest()
+
+
+def archive_member_evidence(path, member_key, observations, public_symbols=None):
+    """Bind LINK display names to candidate offsets and bytes in the same hashed archive."""
+    data = Path(path).read_bytes()
+    by_path, by_leaf = {}, {}
+    for entry in coff_archive_members(data):
+        name = PureWindowsPath(entry["name"])
+        by_path.setdefault(name, []).append(entry)
+        by_leaf.setdefault(name.name.casefold(), []).append(entry)
+
+    candidates = {}
+    for observation in dict.fromkeys([*observations, *(public_symbols or {})]):
+        name = PureWindowsPath(observation)
+        # A bare display name can represent entries stored with different directory
+        # prefixes. A qualified observation must match the full stored path.
+        if name == PureWindowsPath(name.name):
+            entries = by_leaf.get(name.name.casefold(), [])
+        else:
+            entries = by_path.get(name, [])
+        candidates[observation] = entries
+    result = {"path": str(path), "sha256": hashlib.sha256(data).hexdigest(),
+              member_key: observations, "memberCandidates": candidates}
+    if public_symbols:
+        if member_key == "loadedMembers":
+            result["mappedMembers"] = list(public_symbols)
+        ambiguous = [name for name, symbols in public_symbols.items() if symbols and len(candidates[name]) > 1]
+        if ambiguous:
+            symbol_index = coff_archive_symbols(data)
+            indexed = {}
+            for name in ambiguous:
+                offsets = {entry["headerOffset"] for entry in candidates[name]}
+                indexed[name] = {symbol: sorted(offsets.intersection(symbol_index.get(symbol, ())))
+                                 for symbol in public_symbols[name]}
+            result["mappedPublicSymbolOffsets"] = indexed
+    return result
+
+
+MIXED_COVERAGE = ("Member names reported as Loaded by Microsoft LINK /VERBOSE and archive members "
+                  "contributing public or static symbols in /MAP; members visible in neither source "
+                  "are outside this inventory")
+
+
+def link_archive_inventory(trace, map_bytes):
+    """Replay both evidence sources from one link against the installed archives."""
+    try:
+        loaded = loaded_members(trace)
+    except NoLoadedMembers:
+        loaded = {}
+    mapped = mapped_member_symbols(trace, _decode_output(map_bytes), allow_empty=bool(loaded))
+    if loaded and mapped:
+        coverage = MIXED_COVERAGE
+    elif loaded:
+        coverage = "Unique member names reported as Loaded by Microsoft LINK /VERBOSE"
+    else:
+        coverage = ("Archive members contributing public or static symbols in Microsoft LINK /MAP; "
+                    "members without mapped symbols and linker-generated CIL or manifest origins are outside this inventory")
+
+    # The same installed archive can be spelled with different case in repeated
+    # searches. Preserve each source's member spellings and read the archive once.
+    remaining = {PureWindowsPath(path): members for path, members in mapped.items()}
+    libraries = []
+    for path, members in loaded.items():
+        symbols = remaining.pop(PureWindowsPath(path), None)
+        libraries.append(archive_member_evidence(path, "loadedMembers", members, symbols))
+    for path, symbols in remaining.items():
+        libraries.append(archive_member_evidence(str(path), "mappedMembers", list(symbols), symbols))
+    return coverage, sorted(libraries, key=lambda row: PureWindowsPath(row["path"]))
 
 
 def audit_stage_link(compiler, flags, source, expected_exe, cwd):
@@ -110,15 +179,7 @@ def audit_stage_link(compiler, flags, source, expected_exe, cwd):
         digest = _digest(audited)
     try:
         linker = _invoked_linker(trace)
-        try:
-            selected = loaded_members(trace)
-            member_key = "loadedMembers"
-            coverage = "Unique member names reported as Loaded by Microsoft LINK /VERBOSE"
-        except NoLoadedMembers:
-            selected = mapped_members(trace, _decode_output(map_bytes))
-            member_key = "mappedMembers"
-            coverage = ("Archive members contributing public or static symbols in Microsoft LINK /MAP; "
-                        "members without mapped symbols are outside this inventory")
+        coverage, libraries = link_archive_inventory(trace, map_bytes)
     except ValueError as error:
         lines = [line.strip() for line in trace.splitlines() if line.strip()]
         relevant = [line for line in lines if any(word in line.lower() for word in
@@ -130,8 +191,6 @@ def audit_stage_link(compiler, flags, source, expected_exe, cwd):
                         re.MULTILINE | re.IGNORECASE)
     if not version:
         raise ValueError(f"could not identify Microsoft LINK at {linker}")
-    libraries = [{"path": path, "sha256": _digest(Path(path)), member_key: members}
-                 for path, members in selected.items()]
     return {"executableSha256": digest, "linker": {"path": str(linker), "version": version[0],
                                                   "sha256": _digest(linker)},
             "coverage": coverage,

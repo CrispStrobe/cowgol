@@ -1,0 +1,53 @@
+{
+ "model": "em44",
+ "static": [
+  {
+   "name": "narrow-add-wraps",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "word-signed-division-uses-wrapping-helper",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "negation-avoids-trapping-ngi",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "signed-byte-compare-sign-extends",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "workspace-call-has-no-em-arguments",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "strings-are-read-only-data",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "case-selector-uses-a-local",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "lines-emitted",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "no-lines-without-g",
+   "pass": true,
+   "detail": ""
+  }
+ ],
+ "live": [],
+ "skipped": [],
+ "failures": []
+}

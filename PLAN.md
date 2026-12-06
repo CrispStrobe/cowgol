@@ -25,6 +25,7 @@ Latest verified integration: `master` `eee7773d` (PRs #111 and #112). Read live
 
 Receipts: [Windows SDK](reports/windows-sdk-20261205/README.md) ·
 [Windows PE/runtime](reports/windows-pe-20261205/README.md) ·
+[combined Linux compiler and SDK](reports/windows-pe-20261205/README.md#combined-windows-audit-and-em-source-line-changes) ·
 [Windows fixed points](reports/windows-cgen-fixed-points-20261205/README.md) ·
 [desktop SDK 0.1.0](reports/desktop-sdk-20261204/release-0.1.0/README.md) ·
 [EM browser](reports/em-browser-20261204/README.md) ·
@@ -33,7 +34,12 @@ Receipts: [Windows SDK](reports/windows-sdk-20261205/README.md) ·
 
 ## Now (do in this order)
 
-1. **WIN-X64-RUNTIME** — qualify the native LINK inventory, establish its coverage and review redistribution for the selected inputs.
+1. **WIN-X64-RUNTIME** — qualify the inventory inside the Windows SDK ZIP against the four native compiler links. Review unmatched or ambiguous members and record redistribution decisions for the selected inputs. [Build and replay commands](doc/desktop-sdk.md#windows-x64-sdk)
+   Produce the offline archive-hash review queue from the verified SDK inventory;
+   resolve unmatched/ambiguous evidence and record vendor/source dispositions before release.
+   Bind the human disposition ledger to the exact SDK inventory SHA-256; preserve
+   review evidence and notices, and rerun native diagnostic replay. Ledger reconciliation
+   is not redistribution or release authorization.
 2. **WIN-X64-RELEASE** — publish and verify a versioned Windows x64 SDK.
 3. **EM-RUN-1** — ship a versioned full-EM runner with a stable session contract.
 4. **EM-DEBUG** — add source maps, stepping and workspace inspection.
@@ -79,6 +85,11 @@ Receipts: [Windows SDK](reports/windows-sdk-20261205/README.md) ·
 | **EM-EMVM** | Keep the compact integer-only EMVM a separate measured profile. | Names, images, admitted operations, limits and runtime are distinct; a constrained-runtime use case is measured; full-EM results are not used as proof. |
 | **EM-ACK-INV** | Inventory selected ACK stages, startup, libraries, build tools and runner per payload. | Each payload has a source/licence disposition; GPL/copyleft legacy paths remain explicit and optional; installed-tool boundaries stay visible. |
 | **EM-ADOPT** | Promote the exact supplier package into Brickwright or another real consumer. | End-to-end execution, lifecycle/failure controls and offline extraction pass at the consumer's combined tree; the consumer records the immutable package pin. |
+
+The [portable line-marker qualification](reports/em-wasm-source-lines-20261205/README.md)
+covers main-file breakpoints and replay for EM22 and EM44. Next, bind the
+source revision and filename to the linked image in the active debugger
+session, and test refusal of a stale source or image before exposing a stop.
 
 ## Track C — Firmware and retro
 

@@ -102,6 +102,8 @@ export const cowgolEmModels = Object.freeze({
  * model: 'em44' (default) or 'em22'.
  * target: optional model-compatible destination. 'stc89' selects the EM22
  * board linker and its headers and returns a readable module for native ACK.
+ * sourceLines: when true, pass -g to cowfe to mark main-source statement lines.
+ *   Defaults to false. Included files have no line markers.
  * filename: relative source path, default program.cow.
  * files: further source/include files, keyed by relative project path.
  * includePaths: relative project directories searched after the source
@@ -123,6 +125,8 @@ export async function compileCowgolEm(source, options = {}) {
   if (!stc89 && !cowgolEmModels[model].ackTargets.includes(target)) {
     throw new TypeError('unsupported Cowgol EM target for ' + model + ': ' + String(target));
   }
+  const { sourceLines = false } = options;
+  if (typeof sourceLines !== 'boolean') throw new TypeError('sourceLines must be a boolean');
   const includes = options.includePaths ?? [];
   if (!Array.isArray(includes)) throw new TypeError('includePaths must be an array');
   const loadWasm = options.loadWasm;
@@ -200,7 +204,9 @@ export async function compileCowgolEm(source, options = {}) {
   if (stc89) directories.push(STC89_DIRECTORY + '/');
   // cowfe also searches its current directory; bind it to the source
   // directory so an undeclared project-root file cannot shadow the runtime.
-  const cob = await tool('cowfe', [...directories.map(path => '-I' + path), filename, '/out/program.cob'],
+  const frontendArgs = directories.map(path => '-I' + path);
+  if (sourceLines) frontendArgs.unshift('-g');
+  const cob = await tool('cowfe', [...frontendArgs, filename, '/out/program.cob'],
     [...project, [filename, source]], '/out/program.cob', sourceDirectory.slice(0, -1));
   const coo = await tool('cowbe', ['/out/program.cob', '/out/program.coo'],
     [['/out/program.cob', cob]], '/out/program.coo');

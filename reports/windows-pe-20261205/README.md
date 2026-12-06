@@ -3,6 +3,9 @@
 [PR #110](https://github.com/CrispStrobe/cowgol/pull/110) continues the
 [relocatable SDK qualification](../windows-sdk-20261205/README.md).
 
+For the inventory carried in an audited SDK ZIP, see the
+[packaging and compatibility results](link-audit/packaged-inventory.md).
+
 ## Comparison with the earlier SDK
 
 The [archived SDK inspection](previous-sdk-imports.json) binds the executable
@@ -82,6 +85,13 @@ receipt fields. A searched archive alone supplies no evidence of a contribution.
 Map evidence covers members with public or static symbols. Remaining member
 coverage and runtime redistribution are tracked in `WIN-X64-RUNTIME`.
 
+The [archive-member qualification](link-audit/coff-archive-members.md) records
+individual member offsets, sizes and hashes. It includes a cross-linked AMD64
+fixture, a survey of five Microsoft SDK and CRT libraries, and independent
+extractions from the SDK import library. The
+native SDK consumer replays the saved LINK log and map against the installed
+libraries for all four packaged stages.
+
 At [implementation ac01e0cd](https://github.com/CrispStrobe/cowgol/commit/ac01e0cd2957b03b828d8b463eddd05647bdee0e),
 the [clean Linux compiler rehearsal](link-audit/linux-fixed-points-ac01e0cd.json)
 matched the retained Windows run for all ten generated headers, both runtime
@@ -99,3 +109,88 @@ An independent Clang/LLD 19.1.7 PE link on Linux produced byte-identical
 observations. The map rows are retained in
 [the parser regression](../../tests/test_windows_sdk_link_map.py).
 The Microsoft LINK qualification runs on Windows Server 2022.
+
+### Packaged-stage receipt check
+
+At [b85c64ca](https://github.com/CrispStrobe/cowgol/commit/b85c64cad087b815c4f62f8dabd5a0b058ab149b),
+the consumer requires producer link evidence for each packaged stage when the
+audit is requested. Replaying the archived 394,535-byte Windows SDK passed the
+PE reproducibility check. The strict audit rejected its missing cowfe link
+record. On Linux, 38 focused tests passed and three Windows process tests
+were skipped.
+
+The [clean fixed-point run](link-audit/linux-fixed-points-b85c64ca.json)
+matched all ten headers, both runtime objects, the eight generated compiler C
+outputs and the sample C from the retained native Windows build. It ran
+`Hello, world!` with exit status zero. The
+[complete Linux SDK run](link-audit/linux-sdk-b85c64ca.json) passed all 51
+executions and ten failure controls. Both builds produced a 753,488-byte ZIP
+with SHA-256 `acefa11d46d3dccb004595b646148273b64e1d3e3c9dffefb3663dfd35f452e2`.
+The [native Windows workflow for this source](https://github.com/CrispStrobe/cowgol/actions/runs/47535570909)
+qualifies the Microsoft toolchain and the two consumer links separately.
+
+### Runtime inputs and redistribution review
+
+The archived 394,535-byte SDK contains four compiler executables and zero
+standalone LIB or DLL files. All four executables import KERNEL32.dll.
+Microsoft's static runtime can contribute object code inside the PE without
+appearing in its DLL table. Review each observed archive against its installed
+product and path. The two sample applications are consumer outputs and have
+their own link records.
+
+| Origin of a reported archive | Review evidence |
+| --- | --- |
+| Windows Kits, public SDK version, `Lib/<version>/um/x64` or `Lib/<version>/ucrt/x64` | Microsoft's [Windows SDK REDIST list](https://learn.microsoft.com/en-us/legal/windows-sdk/redist#static-lib-files) identifies these directories for unmodified libraries linked into a program under the applicable SDK terms. Record the SDK version and the path and hash observed for that PE. |
+| Visual Studio, `VC/Tools/MSVC/<version>/lib/x64` | Microsoft's [CRT library tables](https://learn.microsoft.com/en-us/cpp/c-runtime-library/crt-library-features?view=msvc-170) identify the roles of the native startup and VCRuntime archives. Record the toolset version and match the actual contribution to the applicable [Visual Studio 2022 terms](https://visualstudio.microsoft.com/license-terms/vs2022-ga-proenterprise/) and [redistribution list](https://learn.microsoft.com/en-us/visualstudio/releases/2022/redistribution#visual-c-runtime-files). The runtime-files section lists the separate `VC/Redist` tree. The installed toolset archive disposition remains open. |
+
+The failed cowfe trace records search paths in both products. A disposition
+for a particular executable requires its successful byte-identical link and
+member evidence. With map-only evidence, members without mapped symbols
+remain unresolved. The archived manifest records `defaultPayloadPolicySatisfied`
+as false.
+
+### Combined Windows audit and EM source-line changes
+
+[Merge eee7773d](https://github.com/CrispStrobe/cowgol/commit/eee7773d5601e8db0ab62ddcd6e46ea49806c267)
+includes the link audit from #111 and the EM source-line change from #112.
+The latter regenerated the cowfe and cowbe bootstrap C files. On this
+combined tree, the [clean Linux compiler run](link-audit/linux-fixed-points-eee7773d.json)
+regenerated all four stages twice, byte-for-byte against this merge's own
+committed C. Both runtime objects matched, and the final compiler built and
+ran the hello sample successfully.
+
+The [combined Linux SDK run](link-audit/linux-sdk-eee7773d.json) passed all
+46 regression programs, five sample and relocation executions, and ten
+failure controls. Both ZIPs were 756,978 bytes, SHA-256
+`6d1b23f00992b3e25a3a5f7b9dd0a1d1a431b8c00e5feea1d74818ff23847ac1`.
+The [Windows Server 2022 job for this exact merge](https://github.com/CrispStrobe/cowgol/actions/runs/47536782441/job/145725881272)
+supplies the native qualification when it completes successfully.
+
+On the same merge, the rebuilt EM stages passed [11 EM22](link-audit/em22-static-eee7773d.json)
+and [nine EM44](link-audit/em44-static-eee7773d.json) static checks. Both models
+emitted source-line instructions with `-g` and omitted them with debugging
+disabled. These two receipts measure emitted code.
+
+### Native EM source stepping
+
+The combined Cowgol tree also ran through both native EM models in the
+normal `tests/em/check.py` entry point. The compiler, target libraries and
+startup came from ACK SDK `734ac299`. The interpreter was built separately
+with GCC 14.2.0 from [ACK #174 at 3f39c8cc](https://github.com/CrispStrobe/ack/commit/3f39c8cc430ca724e8e3009706353f727b6a9077)
+using the `+em-interpreter` target. An isolated SDK copy selected the new
+512,272-byte `em_int`, SHA-256
+`128d23529bca65c25330a8c174c4645a5db6086f77eb7297e1cde514fc2369b1`.
+The original SDK interpreter ran the fixtures and skipped source stepping.
+
+| Model | Static checks | Executable checks and scope | Trace |
+| --- | ---: | --- | --- |
+| EM22 | 11 | [50 programs, step-into and callee-frame assertions](combined-em/em22-report.json) | [17 stops and control events](combined-em/em22-trace.json) |
+| EM44 | 9 | [50 programs, step-into and callee-frame assertions](combined-em/em44-report.json) | [17 stops and control events](combined-em/em44-trace.json) |
+
+Both traces reached lines 7, 8, 9, then repeated 10, 4, 11, 9 three times,
+and reached 13 and 14. The line-4 breakpoint fired at events 5 and 9.
+Stepping over the call on line 10 and stepping out of line 4 both reached
+line 11 in the caller. Continuing to completion printed `14` and exited
+zero. The report for each model skips the interop fixture for the other
+ABI. These are native interpreter results with a separately pinned
+interpreter.

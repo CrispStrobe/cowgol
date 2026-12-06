@@ -113,6 +113,10 @@ midcode. `tests/em/check.py` checks the emitted lines for each model. With
 `--ack`, it also steps a program through `em_int`, and records the check
 as skipped when that interpreter has no line stops.
 
+[Native EM22 and EM44 debugger traces](../reports/windows-pe-20261205/README.md#native-em-source-stepping)
+record the line breakpoints, step-into, step-over and step-out results for
+the Cowgol merge `eee7773d`, including the two ACK component revisions used.
+
 ## Calling C and being called from C
 
 Cowgol's own `@extern` links Cowgol modules to each other; foreign code uses

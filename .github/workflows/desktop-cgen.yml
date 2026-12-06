@@ -76,7 +76,10 @@ jobs:
       - name: Install the declared native provider and owned build prerequisites
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang lld llvm libclang-rt-dev musl-dev ninja-build lua5.4
+          sudo apt-get install -y clang lld llvm binutils libclang-rt-dev musl-dev ninja-build lua5.4
+      - name: Check Windows archive selection against GNU ar and objdump
+        if: matrix.architecture == 'x86_64'
+        run: PATH="$(llvm-config --bindir):$PATH" python3 tests/windows-sdk-coff/qualify.py
       - name: Check package publication and consumer refusal boundaries
         run: |
           python3 tests/test_desktop_sdk_package.py -v

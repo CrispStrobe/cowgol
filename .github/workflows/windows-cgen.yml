@@ -19,8 +19,11 @@ on:
       - 'scripts/desktop-sdk-driver.py'
       - 'scripts/package_windows_sdk.py'
       - 'scripts/cgen_pe.py'
+      - 'scripts/windows_coff_archive.py'
       - 'scripts/windows_link_inputs.py'
       - 'scripts/windows_link_map.py'
+      - 'scripts/windows_runtime_review.py'
+      - 'scripts/windows_runtime_disposition.py'
       - 'scripts/cgen_source_headers.py'
       - 'scripts/qualify_cgen_fixed_points.py'
       - 'scripts/preprocess-newgen.py'
@@ -105,9 +108,32 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $source = git rev-parse HEAD
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python tests/qualify_windows_sdk.py --audit-link-inputs --require-reproducible --archive "$sdk" --fixed-points "$points" --source-commit "$source" --output "$env:RUNNER_TEMP/windows-sdk-consumer.json"
+          python tests/qualify_windows_sdk.py --replay-link-diagnostics "$env:COWGOL_LINK_DIAGNOSTICS" --require-reproducible --archive "$sdk" --fixed-points "$points" --source-commit "$source" --output "$env:RUNNER_TEMP/windows-sdk-consumer.json"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           'sdk_checked=true' >> $env:GITHUB_OUTPUT
+      - name: Generate the review queue from the qualified SDK
+        shell: pwsh
+        env:
+          PYTHONUTF8: '1'
+        run: |
+          $root = Join-Path $env:RUNNER_TEMP ("cowgol-review-" + [guid]::NewGuid())
+          Expand-Archive -LiteralPath "$env:RUNNER_TEMP/cowgol-sdk-windows-x86_64.zip" -DestinationPath $root
+          python "$root/bin/cowgol" --verify
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python scripts/windows_runtime_review.py "$root/WINDOWS-LINK-INPUTS.json" > "$env:RUNNER_TEMP/windows-runtime-review.json"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python scripts/windows_runtime_disposition.py "$root/WINDOWS-LINK-INPUTS.json" > "$env:RUNNER_TEMP/windows-runtime-ledger.json"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python scripts/windows_runtime_disposition.py "$root/WINDOWS-LINK-INPUTS.json" --ledger "$env:RUNNER_TEMP/windows-runtime-ledger.json" > "$env:RUNNER_TEMP/windows-runtime-dispositions.json"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-x64-runtime-review
+          path: |
+            ${{ runner.temp }}/windows-runtime-review.json
+            ${{ runner.temp }}/windows-runtime-ledger.json
+            ${{ runner.temp }}/windows-runtime-dispositions.json
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() && steps.rebuild.outputs.runtime_checked == 'true' }}
         with:

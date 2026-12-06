@@ -5,7 +5,7 @@ import re
 
 _HEADER = re.compile(r"Address\s+Publics by Value\s+Rva\s*\+\s*Base\s+Lib:Object", re.I)
 _ADDRESS = re.compile(r"^[0-9a-f]{4}:[0-9a-f]{8,16}\s+", re.I)
-_SYMBOL = re.compile(r"\S.*?\s+(?:[0-9a-f]{8}|[0-9a-f]{16})\s+(?:[fi]\s+){0,2}(.+)", re.I)
+_SYMBOL = re.compile(r"(\S.*?)\s+(?:[0-9a-f]{8}|[0-9a-f]{16})\s+(?:[fi]\s+){0,2}(.+)", re.I)
 
 
 def _searched_archives(trace):
@@ -20,32 +20,36 @@ def _searched_archives(trace):
     return aliases
 
 
-def mapped_members(trace, map_text):
-    """List member names contributing mapped symbols, keyed by actual searched archive."""
+def mapped_member_symbols(trace, map_text, *, allow_empty=False):
+    """List each mapped member's public symbols. Static-only members have an empty list."""
     aliases = _searched_archives(trace)
     contributors = {}
-    in_symbols = False
+    section = None
     saw_header = False
     for line in map_text.splitlines():
         line = line.strip()
         if _HEADER.fullmatch(line):
-            saw_header = in_symbols = True
+            saw_header = True
+            section = "public"
             continue
         if line.lower() == "static symbols" and saw_header:
-            in_symbols = True
+            section = "static"
             continue
-        if not in_symbols or not line:
+        if section is None or not line:
             continue
         address = _ADDRESS.match(line)
         if not address:
             if line.lower().startswith(("entry point at ", "line numbers for ", "exports", "fixups:")):
-                in_symbols = False
+                section = None
                 continue
             raise ValueError(f"unrecognized LINK map symbol row: {line!r}")
         row = _SYMBOL.fullmatch(line[address.end():])
         if not row:
             raise ValueError(f"unrecognized LINK map symbol row: {line!r}")
-        origin = row[1].strip()
+        symbol, origin = row.groups()
+        origin = origin.strip()
+        if origin.lower() in ("* cil library *:* cil module *", "* linker generated manifest res *"):
+            continue
         # A drive-qualified standalone object also contains a colon.
         drive = re.match(r'^"?[a-z]:[\\/]', origin, re.I)
         separator = origin.find(":", drive.end() if drive else 0)
@@ -62,8 +66,18 @@ def mapped_members(trace, map_text):
                 ":" in member[len(member_path.drive):]):
             raise ValueError(f"cannot resolve LINK map contributor: {origin!r}")
         path, = matches
-        contributors.setdefault(path, {}).setdefault(member.casefold(), member)
-    if not contributors:
+        members = contributors.setdefault(path, {})
+        _, public_symbols = members.setdefault(member.casefold(), (member, set()))
+        if section == "public":
+            public_symbols.add(symbol)
+    if not saw_header:
+        raise ValueError("LINK map contains no archive member contributions: missing public-symbol table")
+    if not contributors and not allow_empty:
         raise ValueError("LINK map contains no archive member contributions")
-    return {str(path): sorted(names.values(), key=str.casefold)
-            for path, names in sorted(contributors.items())}
+    return {str(path): {name: sorted(symbols) for _, (name, symbols) in sorted(members.items())}
+            for path, members in sorted(contributors.items())}
+
+
+def mapped_members(trace, map_text):
+    """List member names contributing mapped symbols, keyed by actual searched archive."""
+    return {path: list(members) for path, members in mapped_member_symbols(trace, map_text).items()}

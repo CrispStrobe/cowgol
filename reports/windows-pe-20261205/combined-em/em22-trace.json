@@ -1,0 +1,284 @@
+{
+  "cowgol": {
+    "commit": "eee7773d5601e8db0ab62ddcd6e46ea49806c267",
+    "tree": "2df20ca375e1590a8e8143430009b7e04d93486a"
+  },
+  "model": "em22",
+  "ackCompiler": {
+    "commit": "734ac2999c30323dda7d699130ee4fa4abbd3ff5",
+    "tree": "88aae31000a812edcfefeb5b1515f713db47c380",
+    "sha256": "b6c8ad1de41ffec86862b3cc6329132e3c18492b9338978deda7fcd2b9dd1dce"
+  },
+  "emInterpreter": {
+    "commit": "3f39c8cc430ca724e8e3009706353f727b6a9077",
+    "tree": "4aa2dda16f1a96d7b5832c6e3857e0d0194c1314",
+    "sha256": "128d23529bca65c25330a8c174c4645a5db6086f77eb7297e1cde514fc2369b1"
+  },
+  "programSha256": "1a7564d54e3df53d49838d7e89d0f23ef675c2ec4982e8b36cf7ad3bcad520b5",
+  "readableEmSha256": "9a4ccd3dac7e201e2f9f8462a30d0c75e101dc177a24f0fa0690db3d8aed7cad",
+  "imageSha256": "611a023cf3010300b73d15155adb2e467c955cc9054be24844762ab4a5a128b8",
+  "stepInto": [
+    {
+      "arguments": [
+        "-E0",
+        "-Si"
+      ],
+      "exit": -24,
+      "stdout": "",
+      "stderr": "/tmp/cg69-ack174-overlay/lib/ack/em_int: line stop: event 1, instructions 17, line 7, frame 65480, next EM PC 375, file <unknown>\n",
+      "event": 1,
+      "line": 7,
+      "frame": 65480
+    },
+    {
+      "arguments": [
+        "-E1",
+        "-Si"
+      ],
+      "exit": -24,
+      "stdout": "",
+      "stderr": "/tmp/cg69-ack174-overlay/lib/ack/em_int: line stop: event 2, instructions 21, line 8, frame 65480, next EM PC 381, file <unknown>\n",
+      "event": 2,
+      "line": 8,
+      "frame": 65480
+    },
+    {
+      "arguments": [
+        "-E2",
+        "-Si"
+      ],
+      "exit": -24,
+      "stdout": "",
+      "stderr": "/tmp/cg69-ack174-overlay/lib/ack/em_int: line stop: event 3, instructions 25, line 9, frame 65480, next EM PC 387, file <unknown>\n",
+      "event": 3,
+      "line": 9,
+      "frame": 65480
+    },
+    {
+      "arguments": [
+        "-E3",
+        "-Si"
+      ],
+      "exit": -24,
+      "stdout": "",
+      "stderr": "/tmp/cg69-ack174-overlay/lib/ack/em_int: line stop: event 4, instructions 32, line 10, frame 65480, next EM PC 401, file <unknown>\n",
+      "event": 4,
+      "line": 10,
+      "frame": 65480
+    },
+    {
+      "arguments": [
+        "-E4",
+        "-Si"
+      ],
+      "exit": -24,
+      "stdout": "",
+      "stderr": "/tmp/cg69-ack174-overlay/lib/ack/em_int: line stop: event 5, instructions 39, line 4, frame 65466, next EM PC 348, file <unknown>\n",
+      "event": 5,
+      "line": 4,
+      "frame": 65466
+    },
+    {
+      "arguments": [
+        "-E5",
+        "-Si"
+      ],
+      "exit": -24,
+      "stdout": "",
+      "stderr": "/tmp/cg69-ack174-overlay/lib/ack/em_int: line stop: event 6, instructions 59, line 11, frame 65480, next EM PC 434, file <unknown>\n",
+      "event": 6,
+      "line": 11,
+      "frame": 65480
+    },
+    {
+      "arguments": [
+        "-E6",
+        "-Si"
+      ],
+      "exit": -24,
+      "stdout": "",
+      "stderr": "/tmp/cg69-ack174-overlay/lib/ack/em_int: line stop: event 7, instructions 67, line 9, frame 65480, next EM PC 387, file <unknown>\n",
+      "event": 7,
+      "line": 9,
+      "frame": 65480
+    },
+    {
+      "arguments": [
+        "-E7",
+        "-Si"
+      ],
+      "exit": -24,
+      "stdout": "",
+      "stderr": "/tmp/cg69-ack174-overlay/lib/ack/em_int: line stop: event 8, instructions 74, line 10, frame 65480, next EM PC 401, file <unknown>\n",
+      "event": 8,
+      "line": 10,
+      "frame": 65480
+    },
+    {
+      "arguments": [
+        "-E8",
+        "-Si"
+      ],
+      "exit": -24,
+      "stdout": "",
+      "stderr": "/tmp/cg69-ack174-overlay/lib/ack/em_int: line stop: event 9, instructions 81, line 4, frame 65466, next EM PC 348, file <unknown>\n",
+      "event": 9,
+      "line": 4,
+      "frame": 65466
+    },
+    {
+      "arguments": [
+        "-E9",
+        "-Si"
+      ],
+      "exit": -24,
+      "stdout": "",
+      "stderr": "/tmp/cg69-ack174-overlay/lib/ack/em_int: line stop: event 10, instructions 101, line 11, frame 65480, next EM PC 434, file <unknown>\n",
+      "event": 10,
+      "line": 11,
+      "frame": 65480
+    },
+    {
+      "arguments": [
+        "-E10",
+        "-Si"
+      ],
+      "exit": -24,
+      "stdout": "",
+      "stderr": "/tmp/cg69-ack174-overlay/lib/ack/em_int: line stop: event 11, instructions 109, line 9, frame 65480, next EM PC 387, file <unknown>\n",
+      "event": 11,
+      "line": 9,
+      "frame": 65480
+    },
+    {
+      "arguments": [
+        "-E11",
+        "-Si"
+      ],
+      "exit": -24,
+      "stdout": "",
+      "stderr": "/tmp/cg69-ack174-overlay/lib/ack/em_int: line stop: event 12, instructions 116, line 10, frame 65480, next EM PC 401, file <unknown>\n",
+      "event": 12,
+      "line": 10,
+      "frame": 65480
+    },
+    {
+      "arguments": [
+        "-E12",
+        "-Si"
+      ],
+      "exit": -24,
+      "stdout": "",
+      "stderr": "/tmp/cg69-ack174-overlay/lib/ack/em_int: line stop: event 13, instructions 123, line 4, frame 65466, next EM PC 348, file <unknown>\n",
+      "event": 13,
+      "line": 4,
+      "frame": 65466
+    },
+    {
+      "arguments": [
+        "-E13",
+        "-Si"
+      ],
+      "exit": -24,
+      "stdout": "",
+      "stderr": "/tmp/cg69-ack174-overlay/lib/ack/em_int: line stop: event 14, instructions 143, line 11, frame 65480, next EM PC 434, file <unknown>\n",
+      "event": 14,
+      "line": 11,
+      "frame": 65480
+    },
+    {
+      "arguments": [
+        "-E14",
+        "-Si"
+      ],
+      "exit": -24,
+      "stdout": "",
+      "stderr": "/tmp/cg69-ack174-overlay/lib/ack/em_int: line stop: event 15, instructions 151, line 9, frame 65480, next EM PC 387, file <unknown>\n",
+      "event": 15,
+      "line": 9,
+      "frame": 65480
+    },
+    {
+      "arguments": [
+        "-E15",
+        "-Si"
+      ],
+      "exit": -24,
+      "stdout": "",
+      "stderr": "/tmp/cg69-ack174-overlay/lib/ack/em_int: line stop: event 16, instructions 157, line 13, frame 65480, next EM PC 449, file <unknown>\n",
+      "event": 16,
+      "line": 13,
+      "frame": 65480
+    },
+    {
+      "arguments": [
+        "-E16",
+        "-Si"
+      ],
+      "exit": -24,
+      "stdout": "14",
+      "stderr": "/tmp/cg69-ack174-overlay/lib/ack/em_int: line stop: event 17, instructions 460, line 14, frame 65480, next EM PC 463, file <unknown>\n",
+      "event": 17,
+      "line": 14,
+      "frame": 65480
+    }
+  ],
+  "controls": {
+    "breakFirst": {
+      "arguments": [
+        "-B4"
+      ],
+      "exit": -24,
+      "stdout": "",
+      "stderr": "/tmp/cg69-ack174-overlay/lib/ack/em_int: line stop: event 5, instructions 39, line 4, frame 65466, next EM PC 348, file <unknown>\n",
+      "event": 5,
+      "line": 4,
+      "frame": 65466
+    },
+    "breakNext": {
+      "arguments": [
+        "-E5",
+        "-B4"
+      ],
+      "exit": -24,
+      "stdout": "",
+      "stderr": "/tmp/cg69-ack174-overlay/lib/ack/em_int: line stop: event 9, instructions 81, line 4, frame 65466, next EM PC 348, file <unknown>\n",
+      "event": 9,
+      "line": 4,
+      "frame": 65466
+    },
+    "stepOverCall": {
+      "arguments": [
+        "-E4",
+        "-So65480"
+      ],
+      "exit": -24,
+      "stdout": "",
+      "stderr": "/tmp/cg69-ack174-overlay/lib/ack/em_int: line stop: event 6, instructions 59, line 11, frame 65480, next EM PC 434, file <unknown>\n",
+      "event": 6,
+      "line": 11,
+      "frame": 65480
+    },
+    "stepOutOfCallee": {
+      "arguments": [
+        "-E5",
+        "-Su65466"
+      ],
+      "exit": -24,
+      "stdout": "",
+      "stderr": "/tmp/cg69-ack174-overlay/lib/ack/em_int: line stop: event 6, instructions 59, line 11, frame 65480, next EM PC 434, file <unknown>\n",
+      "event": 6,
+      "line": 11,
+      "frame": 65480
+    }
+  },
+  "complete": {
+    "arguments": [
+      "-E17",
+      "-Si"
+    ],
+    "exit": 0,
+    "stdout": "14\n",
+    "stderr": ""
+  }
+}
