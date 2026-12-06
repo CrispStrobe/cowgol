@@ -15,9 +15,10 @@ class NoLoadedMembers(ValueError):
     """LINK listed search paths without reporting any Loaded records."""
 
 
-def loaded_members(trace):
-    """Pair each Loaded record with its full archive search path."""
+def loaded_member_symbols(trace):
+    """Pair explicit loads with their archive and any immediately preceding Found symbol."""
     current = None
+    pending_symbol = None
     selected = {}
     for line in trace.splitlines():
         line = line.strip()
@@ -27,6 +28,12 @@ def loaded_members(trace):
                 current = PureWindowsPath(line[len("Searching "):-1].strip('"'))
         elif line == "Finished searching libraries":
             current = None
+        elif current is not None and line.startswith("Found "):
+            pending_symbol = line[len("Found "):]
+            continue
+        elif pending_symbol is not None and line.startswith("Referenced in "):
+            # LINK can list zero, one or several callers before the load.
+            continue
         elif line.startswith("Loaded "):
             member = re.fullmatch(r"Loaded (.+\.lib)\((.+)\)", line, re.IGNORECASE)
             if not member or current is None or not current.is_absolute():
@@ -35,10 +42,21 @@ def loaded_members(trace):
             if (library.name.lower() != current.name.lower() or
                     (library != PureWindowsPath(library.name) and library != current)):
                 raise ValueError(f"{line!r} does not match the searched archive {current}")
-            selected.setdefault(current, set()).add(member[2])
+            symbols = selected.setdefault(current, {}).setdefault(member[2], set())
+            if pending_symbol is not None:
+                symbols.add(pending_symbol)
+        # A load consumes the Found record. A different search, diagnostic or
+        # blank line ends it, even if the next load uses the same archive.
+        pending_symbol = None
     if not selected:
         raise NoLoadedMembers("link.exe reported no loaded archive members")
-    return {str(path): sorted(members) for path, members in sorted(selected.items())}
+    return {str(path): {name: sorted(symbols) for name, symbols in sorted(members.items())}
+            for path, members in sorted(selected.items())}
+
+
+def loaded_members(trace):
+    """Pair each Loaded record with its full archive search path."""
+    return {path: list(members) for path, members in loaded_member_symbols(trace).items()}
 
 
 def _invoked_linker(trace):
