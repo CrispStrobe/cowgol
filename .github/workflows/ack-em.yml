@@ -342,13 +342,12 @@ jobs:
           path: .obj/stc89-reference
       - *fetch-ack-wasm
       - name: Fetch the separately pinned full EM runner
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           archive="$RUNNER_TEMP/ack-em-runner-wasm.zip"
           member="doc/audit/2026-12-04/standalone-em-runner/combined-85c8e414/ack-em-runner-wasm.zip"
-          gh api -H 'Accept: application/vnd.github.raw+json' \
-            "repos/$ACK_REPOSITORY/contents/$member?ref=$ACK_RUNNER_EVIDENCE" > "$archive"
+          curl --fail --location --silent --show-error --retry 3 \
+            "https://raw.githubusercontent.com/$ACK_REPOSITORY/$ACK_RUNNER_EVIDENCE/$member" \
+            --output "$archive"
           echo "$ACK_RUNNER_SHA256  $archive" | sha256sum --check
           unzip -q "$archive" -d "$RUNNER_TEMP/ack-em-runner"
       - uses: actions/setup-node@v4
