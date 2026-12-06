@@ -10,6 +10,9 @@ byte. pc86 images run on --pc86-runner, linux386 executables on
 --linux386-runner; without a runner their images are only built and checked.
 With --dosbox the emitted msdos86 images also execute in ACK's DOS harness.
 
+A separately versioned full EM interpreter can be selected with --runner-package
+and --runner-revision. CP/M execution still uses the compiler SDK.
+
 Programs linked with a C module (interop, interop22) need ACK's C compiler
 beside the EM. Enable --with-c-modules with a supplier supporting mixed EM/C entrypoints.
 """
@@ -100,7 +103,7 @@ def verify_file(path, reported, digest):
         raise ValueError(f"SHA-256 mismatch for {path.name}")
 
 
-def verify_matrix(model, plan, results, work):
+def verify_matrix(model, plan, results, work, runner_manifest=None):
     """Check the Node report against the Python plan before accepting results."""
     pending = {entry["name"]: entry for entry, _ in plan}
     if not pending or not isinstance(results, list):
@@ -141,6 +144,11 @@ def verify_matrix(model, plan, results, work):
             elif (cell.get("executed") is not True or
                   cell.get("stdoutSha256") != hashlib.sha256(stdout.encode("latin1")).hexdigest()):
                 raise ValueError(f"{name}:{key}: missing execution or incorrect stdout digest")
+            elif runner_manifest is not None and key.removesuffix("-O") == model:
+                if cell.get("runnerModel") != model:
+                    raise ValueError(f"{name}:{key}: full EM runner reported a different model")
+                if cell.get("runnerManifestSha256") != runner_manifest:
+                    raise ValueError(f"{name}:{key}: full EM runner manifest differs from the selected package")
     if pending:
         raise ValueError(f"missing programs: {sorted(pending)}")
 
@@ -214,6 +222,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--cowgol-package", type=Path, required=True, help="scripts/build-em-wasm-tools.py output")
     parser.add_argument("--ack-package", type=Path, required=True, help="ACK's extracted WASM package")
+    parser.add_argument("--runner-package", type=Path, help="extracted standalone ACK full EM runner")
+    parser.add_argument("--runner-revision", help="require the standalone runner from this clean source commit")
     parser.add_argument("--with-c-modules", action="store_true",
                         help="include named C translation units with a mixed-ingress ACK supplier")
     parser.add_argument("--model", choices=sorted(TARGETS) + ["all"], default="all")
@@ -232,6 +242,17 @@ def main():
         if args.model == "em44" or not all((args.dosbox, args.ack, args.ack_source)):
             parser.error("DOS execution requires EM22 and --dosbox, --ack and --ack-source together")
     report = {"live": [], "skipped": []}
+    from wasm_packages import package_identity, verified_runner
+    try:
+        runner = verified_runner(args.runner_package, args.runner_revision)
+        if runner is not None:
+            report["packages"] = {
+                "cowgol": package_identity(args.cowgol_package, "cowgol"),
+                "ack": package_identity(args.ack_package, "ack"),
+                "runner": runner,
+            }
+    except (OSError, ValueError, TypeError, KeyError) as error:
+        parser.error(str(error))
     failures = []
     with tempfile.TemporaryDirectory(prefix="cowgol-em-wasm-check-") as temporary:
         models = sorted(TARGETS) if args.model == "all" else [args.model]
@@ -261,6 +282,9 @@ def main():
                     "sourceRevision": dos_runner["sourceRevision"], "emulatorSha256": dos_runner["sha256"],
                     "inputs": {k: v["sha256"] for k, v in dos_runner["immutableFiles"].items()},
                 }
+            if runner is not None:
+                plan["runnerPackage"] = str(args.runner_package.resolve())
+                plan["runnerIdentity"] = runner
             plan["programs"] = [entry for entry, _ in entries]
             (work / "plan.json").write_text(json.dumps(plan))
             node = subprocess.run([args.node, str(HERE / "wasm-chain.mjs"), str(work / "plan.json"),
@@ -271,7 +295,7 @@ def main():
                 continue
             try:
                 results = json.loads((work / "results.json").read_text())
-                verify_matrix(model, entries, results, work)
+                verify_matrix(model, entries, results, work, runner["manifestSha256"] if runner else None)
             except (OSError, ValueError) as error:
                 failures.append(f"{model}: incomplete or invalid WASM results: {error}")
                 continue

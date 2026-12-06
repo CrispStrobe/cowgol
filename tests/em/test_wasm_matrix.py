@@ -87,6 +87,31 @@ class WasmMatrix(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "missing.*em44-O"):
             CHECK.verify_matrix("em44", self.plan, [row], self.work)
 
+    def test_execution_binds_both_full_em_results_to_the_standalone_runner(self):
+        row = self.receipt()
+        digest = "a" * 64
+        for key in ("em44", "em44-O"):
+            row["results"][key].update(runnerModel="em44", runnerManifestSha256=digest)
+        CHECK.verify_matrix("em44", self.plan, [row], self.work, digest)
+        for key in ("em44", "em44-O"):
+            for field, value in (("runnerManifestSha256", None), ("runnerManifestSha256", "f" * 64),
+                                 ("runnerModel", "em22")):
+                changed = copy.deepcopy(row)
+                changed["results"][key][field] = value
+                with self.subTest(key=key, field=field), self.assertRaisesRegex(ValueError, "full EM runner"):
+                    CHECK.verify_matrix("em44", self.plan, [changed], self.work, digest)
+
+    def test_runner_package_and_source_pin_must_be_paired(self):
+        command = [sys.executable, str(SCRIPT), "--cowgol-package", ".", "--ack-package", ".",
+                   "--only", "edges", "--node", str(self.work / "absent-node")]
+        for option in (["--runner-package", "."], ["--runner-revision", "a" * 40]):
+            with self.subTest(option=option):
+                run = subprocess.run(command + option, capture_output=True, text=True)
+                self.assertEqual(run.returncode, 2)
+                error = run.stderr.split("error:")[-1]
+                self.assertIn("--runner-package", error)
+                self.assertIn("--runner-revision", error)
+
     def test_compile_and_target_failures_stay_failed(self):
         row = {"name": "edges", "model": "em44", "results": {"compile": {"pass": False, "detail": "frontend"}}}
         CHECK.verify_matrix("em44", self.plan, [row], self.work)

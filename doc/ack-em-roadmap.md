@@ -229,6 +229,9 @@ EM image/profile/runtime contract and a stable session interface.
       record](../reports/em-browser-20261204/instruction-limit/README.md)
       covers partial output, exact stopping boundaries at both optimization
       levels and fresh execution on the same runner.
+- [x] Select the standalone ACK Wasm interpreter independently of the compiler in
+      the Cowgol Node and browser qualifications. See the [package pins, session controls
+      and Linux reference](../reports/em-standalone-runner-20261205/README.md).
 - [ ] Add resumable interpreter hooks for yielding, pausing and stepping.
       Preserve guest results across instrumented and uninstrumented runs.
 - [ ] Preserve a full-interpreter reference mode with explicit diagnostics,

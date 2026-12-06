@@ -72,7 +72,7 @@ Receipts: [Windows SDK](reports/windows-sdk-20261205/README.md) ·
 
 | ID | Scope | Done when |
 | --- | --- | --- |
-| **EM-RUN-1** | Versioned native/Wasm full-EM runner package and stable session contract. | Contract covers load/validate/start, byte stdin/stdout/stderr, arguments/files, exit/trap diagnostics, limits, cancellation, restart and dispose; shipped assets execute a sample and pass failure controls on each declared host. |
+| **EM-RUN-1** | Versioned native/Wasm full-EM runner package and stable session contract. Cowgol’s independent [standalone runner qualification](reports/em-standalone-runner-20261205/README.md) covers the source-addressed pilot. | Contract covers load/validate/start, byte stdin/stdout/stderr, arguments/files, exit/trap diagnostics, limits, cancellation, restart and dispose; shipped assets execute a sample and pass failure controls on each declared host. |
 | **EM-RUN-2** | Resumable interpreter hooks for yielding, pausing and stepping. | Instrumented and uninstrumented runs preserve guest results; stopping/restart boundaries pass at both optimization levels. |
 | **EM-DEBUG** | SC06 source debugger: mappings, breakpoints, pause/continue, step-in/over/out and typed workspace inspection. | Maps are bound to the active session; stale and out-of-lifetime values are rejected; native and browser UI adapters have their own tests. |
 | **EM-REF** | Full-interpreter reference mode with diagnostics and benchmarks. | Trap/instruction coverage and native-vs-interpreter/optimized-vs-unoptimized comparisons pass; startup, steady execution, memory and package size are measured. |

@@ -318,7 +318,11 @@ jobs:
     name: Full EM in page and worker / ${{ matrix.browser }}
     needs: em44
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 20
+    env:
+      ACK_RUNNER_EVIDENCE: 85ff56357d4283d1d6e68e2af95bdc4266e1463e
+      ACK_RUNNER_REVISION: 85c8e4140dec6c7f978236703427a6a7e2772f50
+      ACK_RUNNER_SHA256: 82d939cc1f4f5a78098ca410d216da3d3efaf8a382ed8161058587a97baa39b0
     strategy:
       fail-fast: false
       matrix:
@@ -337,6 +341,26 @@ jobs:
           name: stc89-native-em
           path: .obj/stc89-reference
       - *fetch-ack-wasm
+      - name: Fetch the separately pinned full EM runner
+        run: |
+          archive="$RUNNER_TEMP/ack-em-runner-wasm.zip"
+          member="doc/audit/2026-12-04/standalone-em-runner/combined-85c8e414/ack-em-runner-wasm.zip"
+          curl --fail --location --silent --show-error --retry 3 \
+            "https://raw.githubusercontent.com/$ACK_REPOSITORY/$ACK_RUNNER_EVIDENCE/$member" \
+            --output "$archive"
+          echo "$ACK_RUNNER_SHA256  $archive" | sha256sum --check
+          unzip -q "$archive" -d "$RUNNER_TEMP/ack-em-runner"
+      - uses: actions/setup-node@v4
+        if: matrix.browser == 'chromium'
+        with:
+          node-version: '22'
+      - name: Run the edges fixture with the standalone EM interpreter in Node
+        if: matrix.browser == 'chromium'
+        run: >-
+          python tests/em/check_wasm.py --only edges
+          --cowgol-package dist/em-wasm-tools --ack-package "$RUNNER_TEMP/ack-wasm"
+          --runner-package "$RUNNER_TEMP/ack-em-runner" --runner-revision "$ACK_RUNNER_REVISION"
+          --output .obj/em-node-standalone.json
       - name: Install the browser
         run: |
           python -m pip install playwright==1.62.0
@@ -348,8 +372,23 @@ jobs:
           --cowgol-revision "$GITHUB_SHA" --ack-revision "$ACK_WASM_REVISION"
           --require-source-lines --stc89-reference .obj/stc89-reference/stc89-native.e
           --output .obj/em-browser-${{ matrix.browser }}.json
+      - name: Qualify the standalone EM interpreter in the page and module worker
+        run: >-
+          python tests/em/check_browser.py --browser ${{ matrix.browser }}
+          --cowgol-package dist/em-wasm-tools --ack-package "$RUNNER_TEMP/ack-wasm"
+          --cowgol-revision "$GITHUB_SHA" --ack-revision "$ACK_WASM_REVISION"
+          --runner-package "$RUNNER_TEMP/ack-em-runner" --runner-revision "$ACK_RUNNER_REVISION"
+          --require-counted-stops --output .obj/em-browser-${{ matrix.browser }}-standalone.json
       - uses: actions/upload-artifact@v4
         with:
           name: em-browser-${{ matrix.browser }}
-          path: .obj/em-browser-${{ matrix.browser }}.json
+          path: |
+            .obj/em-browser-${{ matrix.browser }}.json
+            .obj/em-browser-${{ matrix.browser }}-standalone.json
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: matrix.browser == 'chromium'
+        with:
+          name: em-node-standalone
+          path: .obj/em-node-standalone.json
           if-no-files-found: error
