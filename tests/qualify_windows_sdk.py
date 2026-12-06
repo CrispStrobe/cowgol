@@ -57,8 +57,8 @@ def verify_packaged_link_inputs(path, source, stage_records):
     return hashlib.sha256(content).hexdigest()
 
 
-def replay_link_diagnostics(stage, inputs, directory):
-    """Rebuild the producer inventory from its exact saved LINK log/map pair."""
+def matching_link_diagnostics(stage, inputs, directory):
+    """Locate the single saved LINK log/map pair with the producer's byte identities."""
     match = None
     for log in directory.glob(f"{stage}-*/link.log"):
         map_file = log.with_name("link.map")
@@ -75,12 +75,21 @@ def replay_link_diagnostics(stage, inputs, directory):
         match = (trace, map_bytes)
     if match is None:
         raise ValueError(f"{stage}: no matching LINK diagnostics pair")
-    trace, map_bytes = match
-    coverage, libraries = link_archive_inventory(trace.decode("utf-8"), map_bytes)
+    return match
+
+
+def replay_link_diagnostics(stage, inputs, directory, *, archive_dir=None):
+    """Rebuild this generation of the audit from its saved diagnostics and archives."""
+    trace, map_bytes = matching_link_diagnostics(stage, inputs, directory)
+    found_version = DRIVER["load_symbol_evidence_version"](stage, inputs)
+    coverage, libraries = link_archive_inventory(trace.decode("utf-8"), map_bytes,
+                                                include_load_symbols=found_version == 1,
+                                                archive_dir=archive_dir)
     # JSON comparison distinguishes integer offsets/sizes from booleans or floats.
     if (coverage != inputs["coverage"] or
             json.dumps(libraries, sort_keys=True) != json.dumps(inputs["libraries"], sort_keys=True)):
         raise ValueError(f"{stage}: replayed LINK inventory differs from the producer receipt")
+    return trace, map_bytes
 
 
 def stage_link_evidence(stage, image_hash, inputs, *, replay_directory=None):

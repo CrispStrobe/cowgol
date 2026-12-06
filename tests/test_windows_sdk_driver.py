@@ -96,6 +96,14 @@ class WindowsDriverTests(unittest.TestCase):
         self.assertEqual(SDK.stage_link_evidence("cowfe", digest, inputs),
                          {"linkerSha256": "d" * 64, "libraryCount": 1,
                           "memberEvidence": "loadedMembers+mappedMembers"})
+        for unsupported in (None, True, 1.0, 0, 2):
+            with self.subTest(version=unsupported), self.assertRaisesRegex(SDK.SDKError, "version"):
+                SDK.stage_link_evidence("cowfe", digest, {**inputs, "loadSymbolEvidenceVersion": unsupported})
+        versioned_library = {**inputs["libraries"][0], "loadedSymbolOffsets": {}}
+        with self.assertRaisesRegex(SDK.SDKError, "missing its version"):
+            SDK.stage_link_evidence("cowfe", digest, {**inputs, "libraries": [versioned_library]})
+        SDK.stage_link_evidence("cowfe", digest, {**inputs, "loadSymbolEvidenceVersion": 1})
+
         for keys, value in [
             (("executableSha256",), "f" * 64), (("traceSha256",), "short"), (("mapSha256",), None),
             (("linker", "path"), r"C:\VC\lld-link.exe"), (("linker", "version"), "other linker"),

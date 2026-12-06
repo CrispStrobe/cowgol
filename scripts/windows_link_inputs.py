@@ -15,9 +15,10 @@ class NoLoadedMembers(ValueError):
     """LINK listed search paths without reporting any Loaded records."""
 
 
-def loaded_members(trace):
-    """Pair each Loaded record with its full archive search path."""
+def loaded_member_symbols(trace):
+    """Pair explicit loads with their archive and any immediately preceding Found symbol."""
     current = None
+    pending_symbol = None
     selected = {}
     for line in trace.splitlines():
         line = line.strip()
@@ -27,6 +28,12 @@ def loaded_members(trace):
                 current = PureWindowsPath(line[len("Searching "):-1].strip('"'))
         elif line == "Finished searching libraries":
             current = None
+        elif current is not None and line.startswith("Found "):
+            pending_symbol = line[len("Found "):]
+            continue
+        elif pending_symbol is not None and line.startswith("Referenced in "):
+            # LINK can list zero, one or several callers before the load.
+            continue
         elif line.startswith("Loaded "):
             member = re.fullmatch(r"Loaded (.+\.lib)\((.+)\)", line, re.IGNORECASE)
             if not member or current is None or not current.is_absolute():
@@ -35,10 +42,21 @@ def loaded_members(trace):
             if (library.name.lower() != current.name.lower() or
                     (library != PureWindowsPath(library.name) and library != current)):
                 raise ValueError(f"{line!r} does not match the searched archive {current}")
-            selected.setdefault(current, set()).add(member[2])
+            symbols = selected.setdefault(current, {}).setdefault(member[2], set())
+            if pending_symbol is not None:
+                symbols.add(pending_symbol)
+        # A load consumes the Found record. A different search, diagnostic or
+        # blank line ends it, even if the next load uses the same archive.
+        pending_symbol = None
     if not selected:
         raise NoLoadedMembers("link.exe reported no loaded archive members")
-    return {str(path): sorted(members) for path, members in sorted(selected.items())}
+    return {str(path): {name: sorted(symbols) for name, symbols in sorted(members.items())}
+            for path, members in sorted(selected.items())}
+
+
+def loaded_members(trace):
+    """Pair each Loaded record with its full archive search path."""
+    return {path: list(members) for path, members in loaded_member_symbols(trace).items()}
 
 
 def _invoked_linker(trace):
@@ -86,9 +104,42 @@ def _digest(path):
     return digest.hexdigest()
 
 
-def archive_member_evidence(path, member_key, observations, public_symbols=None):
+def _symbol_offsets(symbols_by_member, ambiguous, index):
+    return {member: {symbol: sorted(ambiguous[member].intersection(index.get(symbol, ())))
+                     for symbol in symbols}
+            for member, symbols in symbols_by_member.items() if member in ambiguous and symbols}
+
+
+def _corroborate_map_escapes(mapped, loaded):
+    """Match LINK's printed DEL prefix only with the same member's actual Found symbol."""
+    trace_by_member = {}
+    for member, symbols in loaded.items():
+        trace_by_member.setdefault(PureWindowsPath(member), {}).update(symbols)
+    aliases = {}
+    for member, symbols in mapped.items():
+        found = trace_by_member.get(PureWindowsPath(member), {})
+        for raw, literal_hits in symbols.items():
+            if not raw.startswith(r"\177"):
+                continue
+            decoded = "\x7f" + raw[4:]
+            decoded_hits = found.get(decoded)
+            if not decoded_hits:
+                continue
+            if literal_hits:
+                # Both COFF spellings exist for this member name. Keep all
+                # possible offsets without assigning LINK's spelling to either.
+                symbols[raw] = sorted(set(literal_hits).union(decoded_hits))
+            else:
+                symbols[raw] = decoded_hits
+                aliases.setdefault(member, {})[raw] = decoded
+    return aliases
+
+
+def archive_member_evidence(path, member_key, observations, public_symbols=None, *,
+                            found_symbols=None, archive_dir=None):
     """Bind LINK display names to candidate offsets and bytes in the same hashed archive."""
-    data = Path(path).read_bytes()
+    archive = Path(path) if archive_dir is None else Path(archive_dir) / PureWindowsPath(path).name
+    data = archive.read_bytes()
     by_path, by_leaf = {}, {}
     for entry in coff_archive_members(data):
         name = PureWindowsPath(entry["name"])
@@ -107,18 +158,24 @@ def archive_member_evidence(path, member_key, observations, public_symbols=None)
         candidates[observation] = entries
     result = {"path": str(path), "sha256": hashlib.sha256(data).hexdigest(),
               member_key: observations, "memberCandidates": candidates}
-    if public_symbols:
-        if member_key == "loadedMembers":
-            result["mappedMembers"] = list(public_symbols)
-        ambiguous = [name for name, symbols in public_symbols.items() if symbols and len(candidates[name]) > 1]
-        if ambiguous:
-            symbol_index = coff_archive_symbols(data)
-            indexed = {}
-            for name in ambiguous:
-                offsets = {entry["headerOffset"] for entry in candidates[name]}
-                indexed[name] = {symbol: sorted(offsets.intersection(symbol_index.get(symbol, ())))
-                                 for symbol in public_symbols[name]}
-            result["mappedPublicSymbolOffsets"] = indexed
+    public_symbols = public_symbols or {}
+    found_symbols = found_symbols or {}
+    if public_symbols and member_key == "loadedMembers":
+        result["mappedMembers"] = list(public_symbols)
+    ambiguous = {name: {entry["headerOffset"] for entry in entries}
+                 for name, entries in candidates.items() if len(entries) > 1
+                 and (public_symbols.get(name) or found_symbols.get(name))}
+    if ambiguous:
+        index = coff_archive_symbols(data)
+        loaded = _symbol_offsets(found_symbols, ambiguous, index)
+        mapped = _symbol_offsets(public_symbols, ambiguous, index)
+        if loaded:
+            result["loadedSymbolOffsets"] = loaded
+        if mapped:
+            result["mappedPublicSymbolOffsets"] = mapped
+        aliases = _corroborate_map_escapes(mapped, loaded)
+        if aliases:
+            result["mapSymbolTraceAliases"] = aliases
     return result
 
 
@@ -127,10 +184,10 @@ MIXED_COVERAGE = ("Member names reported as Loaded by Microsoft LINK /VERBOSE an
                   "are outside this inventory")
 
 
-def link_archive_inventory(trace, map_bytes):
-    """Replay both evidence sources from one link against the installed archives."""
+def link_archive_inventory(trace, map_bytes, *, include_load_symbols=False, archive_dir=None):
+    """Replay LINK evidence against installed archives or relocated copies by basename."""
     try:
-        loaded = loaded_members(trace)
+        loaded = loaded_member_symbols(trace)
     except NoLoadedMembers:
         loaded = {}
     mapped = mapped_member_symbols(trace, _decode_output(map_bytes), allow_empty=bool(loaded))
@@ -146,11 +203,13 @@ def link_archive_inventory(trace, map_bytes):
     # searches. Preserve each source's member spellings and read the archive once.
     remaining = {PureWindowsPath(path): members for path, members in mapped.items()}
     libraries = []
-    for path, members in loaded.items():
+    for path, found in loaded.items():
         symbols = remaining.pop(PureWindowsPath(path), None)
-        libraries.append(archive_member_evidence(path, "loadedMembers", members, symbols))
+        libraries.append(archive_member_evidence(path, "loadedMembers", list(found), symbols,
+                         found_symbols=found if include_load_symbols else None, archive_dir=archive_dir))
     for path, symbols in remaining.items():
-        libraries.append(archive_member_evidence(str(path), "mappedMembers", list(symbols), symbols))
+        libraries.append(archive_member_evidence(str(path), "mappedMembers", list(symbols), symbols,
+                                                 archive_dir=archive_dir))
     return coverage, sorted(libraries, key=lambda row: PureWindowsPath(row["path"]))
 
 
@@ -179,7 +238,7 @@ def audit_stage_link(compiler, flags, source, expected_exe, cwd):
         digest = _digest(audited)
     try:
         linker = _invoked_linker(trace)
-        coverage, libraries = link_archive_inventory(trace, map_bytes)
+        coverage, libraries = link_archive_inventory(trace, map_bytes, include_load_symbols=True)
     except ValueError as error:
         lines = [line.strip() for line in trace.splitlines() if line.strip()]
         relevant = [line for line in lines if any(word in line.lower() for word in
@@ -193,7 +252,7 @@ def audit_stage_link(compiler, flags, source, expected_exe, cwd):
         raise ValueError(f"could not identify Microsoft LINK at {linker}")
     return {"executableSha256": digest, "linker": {"path": str(linker), "version": version[0],
                                                   "sha256": _digest(linker)},
-            "coverage": coverage,
+            "coverage": coverage, "loadSymbolEvidenceVersion": 1,
             "traceSha256": hashlib.sha256(trace_bytes).hexdigest(),
             "mapSha256": hashlib.sha256(map_bytes).hexdigest(),
             "libraries": libraries}

@@ -295,6 +295,15 @@ def verify_build_record(root, manifest, inventory):
                 raise SDKError(f"packaged {stage} differs from its final Windows generation")
 
 
+def load_symbol_evidence_version(stage, inputs):
+    if "loadSymbolEvidenceVersion" not in inputs:
+        return None
+    version = inputs["loadSymbolEvidenceVersion"]
+    if type(version) is not int or version != 1:
+        raise SDKError(f"{stage}: unsupported load symbol evidence version")
+    return version
+
+
 def stage_link_evidence(stage, image_hash, inputs):
     """Check the recorded LINK identities without requiring the producer's SDK to be installed."""
     def valid_sha256(value):
@@ -302,6 +311,7 @@ def stage_link_evidence(stage, image_hash, inputs):
 
     if not isinstance(inputs, dict) or inputs.get("executableSha256") != image_hash:
         raise SDKError(f"{stage}: missing link audit or audited PE differs from the packaged stage")
+    evidence_version = load_symbol_evidence_version(stage, inputs)
     linker = inputs.get("linker")
     if not isinstance(linker, dict) or not isinstance(linker.get("path"), str):
         raise SDKError(f"{stage}: missing Microsoft LINK identity")
@@ -328,6 +338,8 @@ def stage_link_evidence(stage, image_hash, inputs):
         if (not path.is_absolute() or path.suffix.lower() not in (".lib", ".a") or path in paths
                 or not valid_sha256(archive.get("sha256")) or not kinds):
             raise SDKError(f"{stage}: invalid audited library identity or observation kind")
+        if evidence_version is None and archive.keys() & {"loadedSymbolOffsets", "mapSymbolTraceAliases"}:
+            raise SDKError(f"{stage}: load symbol evidence is missing its version")
         paths.add(path)
         for kind in kinds:
             members = archive[kind]
