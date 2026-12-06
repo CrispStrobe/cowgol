@@ -114,6 +114,33 @@ or redistribution permission. Every archive starts as `review-required`;
 native diagnostic replay and an explicit vendor/source disposition remain
 necessary. The helper needs no installed archives or network access.
 
+Create an initially empty disposition ledger from the same inventory bytes,
+then reconcile the completed ledger without overwriting the original input:
+
+```powershell
+python scripts/windows_runtime_disposition.py "$sdkRoot/WINDOWS-LINK-INPUTS.json" > runtime-ledger.json
+python scripts/windows_runtime_disposition.py "$sdkRoot/WINDOWS-LINK-INPUTS.json" --ledger runtime-ledger.json > runtime-dispositions.json
+```
+
+The ledger is keyed by archive SHA-256, with a SHA-256 of the **exact input
+inventory bytes** (including formatting). Each null decision remains
+`review-required`. A human reviewer may replace it with a record containing
+`status` (one of `permitted-as-linked`, `replacement-required`, `unresolved`),
+`reviewer`, `scope`, `basis`, `noticeAction` and a nonempty `evidence` array
+of objects with `reference` and `sha256`. Evidence hashes identify the
+documents reviewed; this helper does not retrieve or authenticate them.
+Preserve those documents separately and verify their hashes during review.
+An unchanged archive hash alone does not permit carrying a decision into a
+different inventory. Reassess the scope when making a new ledger.
+
+The reconciliation preserves the original ambiguity and coverage caveats.
+Even if every observed archive has a recorded permitted disposition,
+`redistributionApproved` and `releaseAuthorized` remain false. Native
+diagnostic replay, unresolved coverage, vendor terms, notices and independent
+release authorization are separate gates. CI uploads the blank ledger and
+its reconciliation alongside the original review queue, never a fabricated
+permission record.
+
 The [Windows workflow](../.github/workflows/windows-cgen.yml)
 uploads the ZIP and both receipts as `windows-x64-cgen-sdk` after these
 checks pass. This CI artifact has a separate lifecycle from SDK release 0.1.0.

@@ -23,6 +23,7 @@ on:
       - 'scripts/windows_link_inputs.py'
       - 'scripts/windows_link_map.py'
       - 'scripts/windows_runtime_review.py'
+      - 'scripts/windows_runtime_disposition.py'
       - 'scripts/cgen_source_headers.py'
       - 'scripts/qualify_cgen_fixed_points.py'
       - 'scripts/preprocess-newgen.py'
@@ -121,10 +122,17 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python scripts/windows_runtime_review.py "$root/WINDOWS-LINK-INPUTS.json" > "$env:RUNNER_TEMP/windows-runtime-review.json"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python scripts/windows_runtime_disposition.py "$root/WINDOWS-LINK-INPUTS.json" > "$env:RUNNER_TEMP/windows-runtime-ledger.json"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python scripts/windows_runtime_disposition.py "$root/WINDOWS-LINK-INPUTS.json" --ledger "$env:RUNNER_TEMP/windows-runtime-ledger.json" > "$env:RUNNER_TEMP/windows-runtime-dispositions.json"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - uses: actions/upload-artifact@v4
         with:
           name: windows-x64-runtime-review
-          path: ${{ runner.temp }}/windows-runtime-review.json
+          path: |
+            ${{ runner.temp }}/windows-runtime-review.json
+            ${{ runner.temp }}/windows-runtime-ledger.json
+            ${{ runner.temp }}/windows-runtime-dispositions.json
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() && steps.rebuild.outputs.runtime_checked == 'true' }}
