@@ -83,6 +83,18 @@ env:
   ACK_WASM_SHA256: 98e15ddecf3820af24e210e6dbf1a55de9da50a1a38a9b064ef29b140b59098e
 
 jobs:
+  debugger-contract:
+    name: EM source debugger contracts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check source identity, replay ownership and lifecycle
+        run: node --test tests/em/test_wasm_host.mjs tests/em/test_debug_session.mjs
+
   stc89:
     if: ${{ github.event_name != 'pull_request' || ((contains(github.event.pull_request.labels.*.name, 'ci:full') || contains(github.event.pull_request.labels.*.name, 'ci:ack')) && (github.event.action != 'labeled' || github.event.label.name == 'ci:full' || github.event.label.name == 'ci:ack')) }}
     runs-on: ubuntu-24.04
@@ -243,7 +255,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
       - name: Check the EM WASM compiler host
-        run: node --test tests/em/test_wasm_host.mjs
+        run: node --test tests/em/test_wasm_host.mjs tests/em/test_debug_session.mjs
       - name: Build the EM WASM compiler package
         shell: bash
         run: |
@@ -251,6 +263,12 @@ jobs:
           python3 scripts/build-em-wasm-tools.py --jobs "$(nproc)" -o dist/em-wasm-tools
       - name: Compare source-line output with the native EM44 and EM22 compilers
         run: node tests/em/compare-source-lines.mjs dist/em-wasm-tools
+      - name: Qualify source-bound replay debugging with the fresh compiler package
+        run: >-
+          node tests/em/check-debug-session.mjs
+          --cowgol-package dist/em-wasm-tools --ack-package "$RUNNER_TEMP/ack-wasm"
+          --cowgol-revision "$GITHUB_SHA" --ack-revision "$ACK_WASM_REVISION"
+          --output .obj/em-source-debugger-node.json
       - name: Compare the STC89 catalog module from the packaged Wasm and native stages
         run: |
           python3 scripts/build-em.py --model em22 --target stc89 -o "$RUNNER_TEMP/stc89-native.e" examples/brickwright/stc89c52rc.cow
@@ -317,6 +335,7 @@ jobs:
             .obj/em22-check/report.json
             .obj/em-wasm-check.json
             .obj/em-mixed-check.json
+            .obj/em-source-debugger-node.json
           if-no-files-found: warn
 
   browser:
@@ -378,6 +397,14 @@ jobs:
           --cowgol-revision "$GITHUB_SHA" --ack-revision "$ACK_WASM_REVISION"
           --runner-package "$RUNNER_TEMP/ack-em-runner" --runner-revision "$ACK_RUNNER_REVISION"
           --output .obj/em-node-standalone.json
+      - name: Qualify source-bound replay debugging with the standalone interpreter
+        if: matrix.browser == 'chromium'
+        run: >-
+          node tests/em/check-debug-session.mjs
+          --cowgol-package dist/em-wasm-tools --ack-package "$RUNNER_TEMP/ack-wasm"
+          --cowgol-revision "$GITHUB_SHA" --ack-revision "$ACK_WASM_REVISION"
+          --runner-package "$RUNNER_TEMP/ack-em-runner" --runner-revision "$ACK_RUNNER_REVISION"
+          --output .obj/em-source-debugger-standalone-node.json
       - name: Install the browser
         run: |
           python -m pip install playwright==1.62.0
@@ -387,7 +414,7 @@ jobs:
           python tests/em/check_browser.py --browser ${{ matrix.browser }}
           --cowgol-package dist/em-wasm-tools --ack-package "$RUNNER_TEMP/ack-wasm"
           --cowgol-revision "$GITHUB_SHA" --ack-revision "$ACK_WASM_REVISION"
-          --require-source-lines --require-counted-stops --require-optimizer-stages
+          --require-source-lines --require-source-debugger --require-counted-stops --require-optimizer-stages
           --stc89-reference .obj/stc89-reference/stc89-native.e
           --output .obj/em-browser-${{ matrix.browser }}.json
       - name: Qualify the standalone EM interpreter in the page and module worker
@@ -396,7 +423,7 @@ jobs:
           --cowgol-package dist/em-wasm-tools --ack-package "$RUNNER_TEMP/ack-wasm"
           --cowgol-revision "$GITHUB_SHA" --ack-revision "$ACK_WASM_REVISION"
           --runner-package "$RUNNER_TEMP/ack-em-runner" --runner-revision "$ACK_RUNNER_REVISION"
-          --require-counted-stops --require-optimizer-stages
+          --require-source-debugger --require-counted-stops --require-optimizer-stages
           --output .obj/em-browser-${{ matrix.browser }}-standalone.json
       - uses: actions/upload-artifact@v4
         with:
@@ -409,5 +436,7 @@ jobs:
         if: matrix.browser == 'chromium'
         with:
           name: em-node-standalone
-          path: .obj/em-node-standalone.json
+          path: |
+            .obj/em-node-standalone.json
+            .obj/em-source-debugger-standalone-node.json
           if-no-files-found: error

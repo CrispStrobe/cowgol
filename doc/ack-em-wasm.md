@@ -82,6 +82,16 @@ package identity, not a separately released runner product. The earlier
 [source-addressed archives and replay results](../reports/em-standalone-runner-20261205/README.md)
 remain available for historical reproduction.
 
+## Source-bound breakpoints and replay stepping
+
+The package's `cowgol-em-debug.mjs` composes original Cowgol source, the selected
+ACK compiler and its full EM interpreter into one source-bound debugging session.
+It supports main-file breakpoints and step into/over/out for EM22 and EM44.
+Each operation verifies the source, filename and active image/session binding;
+restart and cancellation invalidate older bindings. Execution replays original
+inputs, so output streams and files are complete snapshots. See the
+[source debugger guide](em-source-debugger.md) for the API, lifecycle and limits.
+
 ## Building
 
 ```sh
@@ -101,6 +111,7 @@ compiles each stage's generated C with `emcc`, and wraps each model's
 | `cowfe-em22`, `cowbe-em22`, `cowlink-em22` (`.mjs`, `.wasm`) | EM22 stages |
 | `cowlink-stc89.mjs`, `cowlink-stc89.wasm` | STC89C52RC linker, loaded when the board is selected |
 | `cowgol-em.mjs` | host, from `rt/em-wasm/compiler-host.mjs` |
+| `cowgol-em-debug.mjs` | source/image-bound full-EM replay debugger, from `rt/em-wasm/debug-session.mjs` |
 | `runtime.json` | `rt/*.coh`, model and STC89 headers, and a wrapped `cowgol.coo` object per model |
 | `manifest.json` | source commit, compiler version and the size and SHA-256 of every file |
 | `COPYING`, `COPYING.emscripten`, `COPYING.musl`, `COPYING.compiler-rt` | licences |
@@ -197,7 +208,9 @@ and `exitCode === 152`. A wall-clock deadline rejects with `TIMEOUT`.
 A normal guest exit returns a result. The caller can reuse a live runner
 after exhaustion, and each run starts the supplied image in a fresh worker.
 The budget counts EM instructions across runtime and application code.
-Source-level stepping still requires resumable interpreter hooks and source maps.
+The [source debugger adapter](em-source-debugger.md) supplies main-file source
+binding and replay-based stepping. Resumable execution and typed workspace
+inspection remain separate work.
 
 ## Qualification
 
