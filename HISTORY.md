@@ -12,6 +12,15 @@ Clang/LLD package. Original Cowgol source and project includes produce a
 validated WASI console command entirely in a worker. The package now includes
 the composition API, owned-worker lifecycle and explicit supplier pin.
 
+[PR #122](https://github.com/CrispStrobe/cowgol/pull/122) integrated at
+`d84807e58510edc3942f9ed76365ed1fcec9d497` with the exact tested tree
+`4130c4412e92e17df1b9db18244c9ec0470887d1`. All 12 executed integration jobs
+passed before merge. The six-host/engine portable matrix passed 336 builds and
+executions; the separate native-source bridge passed 26. Node arithmetic
+qualification checked 7,008 rows per surface, while browser page/worker tests
+verified zero requests after preloading. The later evidence-only follow-up
+retains original producer commits, receipts and compiler/reference archives.
+
 Requests snapshot bounded editor inputs, preserve the console C flags and
 fixed memory contract, and return source/C/application identities. Cancellation,
 deadlines, supersession and disposal terminate the worker and suppress stale

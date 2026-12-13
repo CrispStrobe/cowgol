@@ -829,10 +829,13 @@ Wasm-hosted Clang/LLD, sysroot and WASI console C-to-Wasm bridge. The
 composes the Wasm Cowgol frontend, backend and linker with that bridge entirely
 in an owned worker. The packaged API snapshots bounded project requests and
 supports cancellation, deadlines and disposal. Its separate command-line
-driver generates C with the native Cowgol bootstrap. C02 remains open for typed
-host callbacks, versioned combined distribution and real-consumer adoption;
-the receipt records each actually qualified host and browser. Native emcc
-remains a separate route.
+driver generates C with the native Cowgol bootstrap. The pilot integrated in
+[PR #122](https://github.com/CrispStrobe/cowgol/pull/122) after the fresh-package
+Node 22 Linux/Windows/Intel macOS and Chromium/Firefox/WebKit page/worker matrix
+passed. Original source-bound receipts and compiler/reference archives are
+retained in the report. C02 remains open for typed host callbacks, versioned
+combined distribution and real-consumer adoption; Safari/mobile and ARM64
+qualification are separate. Native emcc remains a separate route.
 
 DoD:
 
