@@ -56,8 +56,9 @@ SDK_NOTICES = {
     "COPYING.compiler-rt": "system/lib/compiler-rt/LICENSE.TXT",
 }
 FILES = tuple(sorted({f"{tool}.{extension}" for tool in TOOLS for extension in ("mjs", "wasm")}
-                     | {"cowgol-em.mjs", "runtime.json", "COPYING", *SDK_NOTICES})) + ("manifest.json",)
+                     | {"cowgol-em.mjs", "cowgol-em-debug.mjs", "runtime.json", "COPYING", *SDK_NOTICES})) + ("manifest.json",)
 HOST = "rt/em-wasm/compiler-host.mjs"
+DEBUG_HOST = "rt/em-wasm/debug-session.mjs"
 
 
 def arguments(argv=None):
@@ -197,6 +198,7 @@ def main(argv=None):
                 wrapped.unlink()
             (work / "runtime.json").write_text(json.dumps(runtime_bundle(objects), indent=2) + "\n")
             shutil.copy2(ROOT / HOST, work / "cowgol-em.mjs")
+            shutil.copy2(ROOT / DEBUG_HOST, work / "cowgol-em-debug.mjs")
             shutil.copy2(ROOT / "COPYING", work / "COPYING")
             for name, relative in SDK_NOTICES.items():
                 shutil.copy2(sdk / relative, work / name)
@@ -204,6 +206,8 @@ def main(argv=None):
             manifest = {
                 "schemaVersion": 1, "target": "cowgol-em-wasm-tools", "models": list(MODELS),
                 "output": "readable ACK EM for the selected target",
+                "sourceDebugger": {"module": "cowgol-em-debug.mjs", "mode": "deterministic-replay",
+                                   "locations": "main-file-statements", "models": ["em22", "em44"]},
                 "readableEmProfiles": {"stc89": {"model": "em22", "linker": "cowlink-stc89",
                                                    "includeDirectory": "/cowgol/" + STC89_RUNTIME}},
                 "ackInvocation": {"language": "em", "runtime": "c",

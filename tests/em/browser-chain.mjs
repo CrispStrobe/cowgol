@@ -182,7 +182,21 @@ async function qualifyWithSourceLines(fixture) {
       .map(operands => Number(operands[1]));
     sourceLines[mode] = { lines, emSha256: await sha256(em) };
   }
-  return { ...await qualify(fixture), sourceLines };
+  const receipt = { ...await qualify(fixture), sourceLines };
+  if (fixture.requireSourceDebugger) {
+    const { createCowgolEmDebugSession } = await import('/cowgol/cowgol-em-debug.mjs');
+    const { qualifyDebugSession } = await import('./debug-session-chain.mjs');
+    const { createEmRunner } = await import(fixture.runnerIdentity ? '/runner/em.mjs' : '/ack/em.mjs');
+    receipt.sourceDebugger = [];
+    for (const optimize of [0, 1]) {
+      receipt.sourceDebugger.push(await qualifyDebugSession({
+        createCowgolEmDebugSession, cowgol: { compileCowgolEm }, createCompiler,
+        createRunner: createEmRunner, source: fixture.lineSource, model: fixture.model,
+        optimize, runnerIdentity: fixture.debugRunnerIdentity,
+      }));
+    }
+  }
+  return receipt;
 }
 
 export async function runInContext({ worker, fixture }) {
