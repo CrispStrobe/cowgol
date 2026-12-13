@@ -823,11 +823,16 @@ Dependencies: C01 profile interface, D03 and P04 execution contract.
 
 Read ../scripts/compile-wasm.py, ../rt/cgen/brickwright-wasm.h,
 ../rt/cgen-wasm/ and ../tests/brickwright-wasm/.
-The [CrispLLVM integration](toolchain-integration.md) now supplies a pinned
-Wasm-hosted Clang/LLD, sysroot and WASI console C-to-Wasm bridge. Its command-line
-driver generates C with the native Cowgol bootstrap. C02 remains open until the
-Wasm Cowgol frontend is composed with this bridge entirely in a worker and the
-declared browser/consumer matrix passes. Native emcc remains a separate route.
+The [CrispLLVM integration](toolchain-integration.md) supplies a pinned
+Wasm-hosted Clang/LLD, sysroot and WASI console C-to-Wasm bridge. The
+[13 December WASI-command pilot](../reports/crispllvm-browser-20261213/README.md)
+composes the Wasm Cowgol frontend, backend and linker with that bridge entirely
+in an owned worker. The packaged API snapshots bounded project requests and
+supports cancellation, deadlines and disposal. Its separate command-line
+driver generates C with the native Cowgol bootstrap. C02 remains open for typed
+host callbacks, versioned combined distribution and real-consumer adoption;
+the receipt records each actually qualified host and browser. Native emcc
+remains a separate route.
 
 DoD:
 

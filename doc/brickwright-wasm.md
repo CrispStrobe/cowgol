@@ -345,8 +345,9 @@ python3 scripts/build-wasm-tools.py -o dist/brickwright/wasm-tools
 ```
 
 The output contains `cowfe.mjs/.wasm`, `cowbe.mjs/.wasm`,
-`cowlink.mjs/.wasm`, the `cowgol.mjs` host adapter, `runtime.json`, and
-the runtime license. Each tool has a fixed 64 MiB linear-memory limit and a
+`cowlink.mjs/.wasm`, the `cowgol.mjs` host adapter, `runtime.json`, the
+CrispLLVM source/worker composition modules and supplier pin, and the runtime
+license. Each Cowgol tool has a fixed 64 MiB linear-memory limit and a
 1 MiB stack by default; the build driver accepts explicit memory/stack limits.
 
 Browser usage with the adjacent assets served from the same directory:
@@ -373,9 +374,13 @@ asset manager provide already loaded runtime JSON and binary bytes instead
 of browser fetches. Compilation failures are `CowgolCompileError` objects
 containing `stage`, `status`, and `diagnostics`.
 
-These tools **produce C**. Converting their output to an application WASM
-module still requires Emscripten, or the existing Brickwright compiler
-service. They do not embed a complete C compiler.
+The `compileCowgol` and `compileCowgolProfile` APIs produce C. For a complete
+WASI console application, the packaged `compileCowgolWasi` composition runs
+these stages followed by a separately verified CrispLLVM Clang/LLD package.
+It compiles original Cowgol entirely in a worker and includes cancellation,
+deadlines and fresh recovery. See the [CrispLLVM source/worker guide](toolchain-integration.md#compile-original-cowgol-entirely-in-a-worker)
+for the loader contract, supported console profile and request limits.
+The typed Brickwright application-host ABI remains a separate C02 increment.
 
 The `compiler-tools` CI job builds and uploads
 `dist/brickwright/wasm-tools/` as `cowgol-wasm-compiler-tools`.

@@ -8,12 +8,24 @@ on:
       - 'bootstrap/*-cgen.bootstrap.c'
       - 'rt/*.coh'
       - 'rt/cgen/**'
-      - 'rt/cgen-wasm/crispllvm.mjs'
+      - 'rt/cgen-wasm/compiler-host.mjs'
+      - 'rt/cgen-wasm/crispllvm*.mjs'
       - 'scripts/compile.py'
       - 'scripts/provider_identity.py'
       - 'scripts/host-cc.py'
       - 'scripts/compile-crispllvm.mjs'
       - 'scripts/crispllvm-package.json'
+      - 'scripts/build-wasm-tools.py'
+      - 'scripts/wasm_sdk.py'
+      - 'scripts/build-brickwright.py'
+      - 'scripts/verify-brickwright-artifacts.py'
+      - 'scripts/repository_metadata.py'
+      - 'requirements-build.txt'
+      - '.github/actions/build-metadata/**'
+      - 'rt/cpm-wasm/sdk-notice-policy.json'
+      - 'rt/cgen-wasm/sdk-link-sources.json'
+      - 'doc/dependency-notices/emscripten-3.1.64/**'
+      - 'doc/brickwright-targets.json'
       - 'tests/crispllvm/**'
       - 'tests/test_cgen_division.py'
   pull_request:
@@ -22,12 +34,24 @@ on:
       - 'bootstrap/*-cgen.bootstrap.c'
       - 'rt/*.coh'
       - 'rt/cgen/**'
-      - 'rt/cgen-wasm/crispllvm.mjs'
+      - 'rt/cgen-wasm/compiler-host.mjs'
+      - 'rt/cgen-wasm/crispllvm*.mjs'
       - 'scripts/compile.py'
       - 'scripts/provider_identity.py'
       - 'scripts/host-cc.py'
       - 'scripts/compile-crispllvm.mjs'
       - 'scripts/crispllvm-package.json'
+      - 'scripts/build-wasm-tools.py'
+      - 'scripts/wasm_sdk.py'
+      - 'scripts/build-brickwright.py'
+      - 'scripts/verify-brickwright-artifacts.py'
+      - 'scripts/repository_metadata.py'
+      - 'requirements-build.txt'
+      - '.github/actions/build-metadata/**'
+      - 'rt/cpm-wasm/sdk-notice-policy.json'
+      - 'rt/cgen-wasm/sdk-link-sources.json'
+      - 'doc/dependency-notices/emscripten-3.1.64/**'
+      - 'doc/brickwright-targets.json'
       - 'tests/crispllvm/**'
       - 'tests/test_cgen_division.py'
   workflow_dispatch:
@@ -41,9 +65,9 @@ concurrency:
 
 jobs:
   wasi:
-    name: Cowgol through published CrispLLVM
+    name: Fresh Cowgol Wasm and published CrispLLVM
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -52,6 +76,21 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - uses: ./.github/actions/build-metadata
+      - uses: actions/checkout@v4
+        with:
+          repository: emscripten-core/emsdk
+          ref: 0b3bcbc3b005cbb811d48e497eabcc6846d43001 # 3.1.64
+          path: .obj/emsdk
+      - name: Build and verify the current portable Cowgol compiler
+        shell: bash
+        run: |
+          .obj/emsdk/emsdk install 3.1.64
+          .obj/emsdk/emsdk activate 3.1.64
+          source .obj/emsdk/emsdk_env.sh
+          make brickwright/wasm-tools
+          python3 scripts/verify-brickwright-artifacts.py dist/brickwright/wasm-tools \
+            --target wasm-tools --require-clean-source --source-commit "$GITHUB_SHA"
       - name: Fetch and verify the pinned compiler package
         env:
           GH_TOKEN: ${{ github.token }}
@@ -82,14 +121,138 @@ jobs:
           if hashlib.sha256((package / 'manifest.json').read_bytes()).hexdigest() != pin['manifestSha256']:
               raise SystemExit('CrispLLVM manifest does not match the SHA-256 pin')
           PY
+      - name: Check Wasm command contracts and worker termination races
+        run: |
+          node --test tests/crispllvm/test-wasi-contract.mjs tests/crispllvm/test-portable-worker.mjs tests/crispllvm/test-portable-reference.mjs
       - name: Compile real Cowgol, execute WASI and check failure recovery
         run: >-
           node tests/crispllvm/qualify.mjs
           --package "$RUNNER_TEMP/crispllvm" --bootstrap-cc cc
           --output .obj/crispllvm/qualification.json
+      - name: Compile original sources through Wasm in Node and its worker
+        run: >-
+          node tests/crispllvm/qualify-portable.mjs
+          --cowgol dist/brickwright/wasm-tools --package "$RUNNER_TEMP/crispllvm"
+          --bootstrap-cc cc --source-commit "$GITHUB_SHA"
+          --output .obj/crispllvm/portable-node.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: cowgol-crispllvm-wasi
           path: .obj/crispllvm/qualification.json
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cowgol-crispllvm-portable-node
+          path: .obj/crispllvm/portable-node.json
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cowgol-crispllvm-portable-reference
+          path: .obj/crispllvm/portable-reference.json
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cowgol-crispllvm-portable-tools
+          path: dist/brickwright/wasm-tools/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cowgol-crispllvm-supplier
+          path: ${{ runner.temp }}/crispllvm/
+          if-no-files-found: error
+
+  node:
+    name: Cowgol source to WASI / Node 22 / ${{ matrix.os }}
+    needs: wasi
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: ./.github/actions/build-metadata
+      - uses: actions/download-artifact@v4
+        with:
+          name: cowgol-crispllvm-portable-tools
+          path: dist/brickwright/wasm-tools
+      - uses: actions/download-artifact@v4
+        with:
+          name: cowgol-crispllvm-supplier
+          path: .obj/crispllvm-package
+      - uses: actions/download-artifact@v4
+        with:
+          name: cowgol-crispllvm-portable-reference
+          path: .obj/crispllvm
+      - name: Execute the same compiler package and independent reference
+        shell: bash
+        run: |
+          python scripts/verify-brickwright-artifacts.py dist/brickwright/wasm-tools \
+            --target wasm-tools --require-clean-source --source-commit "$GITHUB_SHA"
+          node tests/crispllvm/qualify-portable.mjs \
+            --cowgol dist/brickwright/wasm-tools --package .obj/crispllvm-package \
+            --reference .obj/crispllvm/portable-reference.json --source-commit "$GITHUB_SHA" \
+            --output .obj/crispllvm/portable-${{ matrix.os }}.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cowgol-crispllvm-node-${{ matrix.os }}
+          path: .obj/crispllvm/portable-${{ matrix.os }}.json
+          if-no-files-found: error
+
+  browser:
+    name: Cowgol source to WASI / ${{ matrix.browser }}
+    needs: wasi
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: ./.github/actions/build-metadata
+      - uses: actions/download-artifact@v4
+        with:
+          name: cowgol-crispllvm-portable-tools
+          path: dist/brickwright/wasm-tools
+      - uses: actions/download-artifact@v4
+        with:
+          name: cowgol-crispllvm-supplier
+          path: .obj/crispllvm-package
+      - uses: actions/download-artifact@v4
+        with:
+          name: cowgol-crispllvm-portable-reference
+          path: .obj/crispllvm
+      - name: Install the pinned browser toolchain
+        run: |
+          python3 -m pip install playwright==1.62.0
+          python3 -m playwright install --with-deps ${{ matrix.browser }}
+      - name: Compile and execute in the page and owned worker
+        run: |
+          python3 scripts/verify-brickwright-artifacts.py dist/brickwright/wasm-tools \
+            --target wasm-tools --require-clean-source --source-commit "$GITHUB_SHA"
+          python3 tests/crispllvm/qualify-portable-browser.py \
+            --cowgol dist/brickwright/wasm-tools --package .obj/crispllvm-package \
+            --reference .obj/crispllvm/portable-reference.json \
+            --source-commit "$GITHUB_SHA" \
+            --browser ${{ matrix.browser }} --output .obj/crispllvm/${{ matrix.browser }}.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cowgol-crispllvm-${{ matrix.browser }}
+          path: .obj/crispllvm/${{ matrix.browser }}.json
           if-no-files-found: error
