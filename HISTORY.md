@@ -4,6 +4,27 @@ Archived record of completed work, dated qualifications and superseded plans. It
 
 ---
 
+## ACK supplier refresh and CrispLLVM WASI console — 13 December 2026
+
+The [integration receipt](reports/toolchain-integration-20261213/README.md)
+records current native ACK compatibility across all six existing destinations,
+the STC89 model tests, and requalification of the published ACK Wasm packages.
+The ordinary browser lane selects the reduced external-EM SDK; mixed Cowgol/C
+uses the full package from the same release. The standalone interpreter is
+derived reproducibly from that SDK. Node qualification now verifies compiler
+inventories and exact source pins before executing package JavaScript.
+
+A new [CrispLLVM driver](doc/toolchain-integration.md) compiles Cowgol's
+embedded-console C through the pinned published Wasm Clang/LLD package.
+It preserves Cgen's required C flags, validates the bounded WASI module,
+protects source/provider inputs and existing outputs, and refuses stale
+same-directory package replacements. The execution gate includes the existing
+independent 8/16/32/64-bit arithmetic oracle, console/EOF, allocation, exit,
+native-C comparisons and failure/recovery controls. C02's complete browser
+source chain, typed hosts and board-specific adoption remain open.
+
+---
+
 ## Windows x64 PE reproducibility and runtime imports — 5 December 2026
 
 [PR #111](https://github.com/CrispStrobe/cowgol/pull/111) (including folded #110)

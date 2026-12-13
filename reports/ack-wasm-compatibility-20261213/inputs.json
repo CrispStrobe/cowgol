@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "observedDate": "2026-12-13",
+  "cowgolCurrentSource": "c69bbcdffc776fb4924b1376be0db63954630ae0",
+  "nodeVersion": "v24.24.0",
+  "pythonVersion": "3.12.16",
+  "compilerPackages": {
+    "cowgol": {
+      "identity": {
+        "sourceCommit": "981f4fdf669b0d450cce0c3df240756d9cad21a7",
+        "sourceDirty": false,
+        "manifestSha256": "7d74ab06e59920a28453fd176b52b2c2eee65765955a89a0183c9ca56907662f"
+      },
+      "archiveSha256": "2a83e010d9650961d8c6829bf69a994c718ad45ae26fbe37137e3c17214d91a2",
+      "sourceArchive": "reports/em-standalone-runner-20261205/cowgol-em-wasm-tools.zip"
+    },
+    "reduced": {
+      "identity": {
+        "sourceCommit": "77307c1b76adce6d862971824382d7783385637c",
+        "sourceDirty": false,
+        "manifestSha256": "38f1c15b4f9db22b3f491973ac388d31281f0f8241fde7ea89575735abce001c"
+      },
+      "archiveSha256": "98e15ddecf3820af24e210e6dbf1a55de9da50a1a38a9b064ef29b140b59098e",
+      "downloadURL": "https://github.com/CrispStrobe/ack/releases/download/brickwright-wasm-77307c1b76adce6d862971824382d7783385637c/ack-external-em-wasm.zip"
+    },
+    "full": {
+      "identity": {
+        "sourceCommit": "77307c1b76adce6d862971824382d7783385637c",
+        "sourceDirty": false,
+        "manifestSha256": "7ee97455ce2a8f787a20a1d1ad998832210291f0a59cdc3cdeada9843d775723"
+      },
+      "archiveSha256": "5d425e9e813de3607580bc5e91dfe5a0e26bf687617ce7dbce723176659ca4a4",
+      "downloadURL": "https://github.com/CrispStrobe/ack/releases/download/brickwright-wasm-77307c1b76adce6d862971824382d7783385637c/ack-wasm.zip"
+    },
+    "runner": {
+      "identity": {
+        "sourceCommit": "77307c1b76adce6d862971824382d7783385637c",
+        "sourceDirty": false,
+        "manifestSha256": "8c77722fd4fd7533f2f0898a5b4b32f5cf6328517ab20ed7ca858fc6e0ef450a",
+        "moduleSha256": "1f46c8712cfa6cfa8060d0e7bae67e105b65600e6d57a46b4c6758f43f72a3e1",
+        "wasmSha256": "c4274f1536e09071e397730cdd740ea7f87c911f9a7bcdcaea467ba0da5c0d87"
+      },
+      "archiveSha256": "6c08a64d9ea492ce6c7290d1e1fa6bad37cda9d7bc19b69f0f8a847f5bb3bb08",
+      "derivedFrom": "ack-external-em-wasm.zip",
+      "packagerRevision": "77307c1b76adce6d862971824382d7783385637c",
+      "packagerPath": "scripts/package-wasm-em-runner.py",
+      "packagerSha256": "1ad922a4baeec9fad8a79fbbf137360b05d4fa9c4caee54617bb3f7d86159b6a",
+      "publicAdapterSha256": "9a02c896b4c86388d2284f0f3443851ad559e36e900d7bf8b49bcdeff7104646"
+    }
+  },
+  "nativeCowgolBinaries": {
+    "cowfe-for-em22-with-ncgen": "2b60197a8c1e1d0d16d5cc8104997de6b4237bc282b7f8048efa096e1678043b",
+    "cowfe-for-em-with-ncgen": "1aae171350c4fb08f325c7b90dcab7cdc978252e116dd0378c1f96f2ee16d0ff",
+    "cowlink-for-em22-with-ncgen": "a009fcc460830d08a9770989de3a0b914aae572895242c6adbdbccad7eff3207",
+    "cowlink-for-em-with-ncgen": "016eaef1a7ae287ce2d282617c0db1c93704474bb1b57915763821cf0e102c2a",
+    "cowbe-for-em22-with-ncgen": "1b20f6582b46844a06c2923644b3d6cd7ded5982d793794b16c470d83c087757",
+    "cowbe-for-em-with-ncgen": "d63f3c5e6638c5afe00a0ace33d71291e27b6f09761d8a3ed8caf41c6deefce2"
+  },
+  "corpusReportSha256": "817cd19322f49029d990b0b3604eb670e1a5284e3d1cb481839f099fca8ed23d"
+}

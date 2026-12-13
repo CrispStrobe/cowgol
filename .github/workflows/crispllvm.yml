@@ -1,0 +1,95 @@
+name: CrispLLVM WASI integration
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - '.github/workflows/crispllvm.yml'
+      - 'bootstrap/*-cgen.bootstrap.c'
+      - 'rt/*.coh'
+      - 'rt/cgen/**'
+      - 'rt/cgen-wasm/crispllvm.mjs'
+      - 'scripts/compile.py'
+      - 'scripts/provider_identity.py'
+      - 'scripts/host-cc.py'
+      - 'scripts/compile-crispllvm.mjs'
+      - 'scripts/crispllvm-package.json'
+      - 'tests/crispllvm/**'
+      - 'tests/test_cgen_division.py'
+  pull_request:
+    paths:
+      - '.github/workflows/crispllvm.yml'
+      - 'bootstrap/*-cgen.bootstrap.c'
+      - 'rt/*.coh'
+      - 'rt/cgen/**'
+      - 'rt/cgen-wasm/crispllvm.mjs'
+      - 'scripts/compile.py'
+      - 'scripts/provider_identity.py'
+      - 'scripts/host-cc.py'
+      - 'scripts/compile-crispllvm.mjs'
+      - 'scripts/crispllvm-package.json'
+      - 'tests/crispllvm/**'
+      - 'tests/test_cgen_division.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  wasi:
+    name: Cowgol through published CrispLLVM
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch and verify the pinned compiler package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          import tarfile
+          from urllib.parse import urlparse
+
+          pin = json.loads(Path('scripts/crispllvm-package.json').read_text())
+          download = Path(os.environ['RUNNER_TEMP']) / 'crispllvm-download'
+          package = Path(os.environ['RUNNER_TEMP']) / 'crispllvm'
+          download.mkdir()
+          package.mkdir()
+          archive_name = Path(urlparse(pin['archiveUrl']).path).name
+          subprocess.run(['gh', 'release', 'download', 'v' + pin['version'],
+                          '--repo', 'CrispStrobe/CrispLLVM', '--pattern', archive_name,
+                          '--dir', str(download)], check=True)
+          archive = download / archive_name
+          if hashlib.sha256(archive.read_bytes()).hexdigest() != pin['archiveSha256']:
+              raise SystemExit('CrispLLVM archive does not match the SHA-256 pin')
+          with tarfile.open(archive, 'r:gz') as payload:
+              payload.extractall(package, filter='data')
+          if hashlib.sha256((package / 'manifest.json').read_bytes()).hexdigest() != pin['manifestSha256']:
+              raise SystemExit('CrispLLVM manifest does not match the SHA-256 pin')
+          PY
+      - name: Compile real Cowgol, execute WASI and check failure recovery
+        run: >-
+          node tests/crispllvm/qualify.mjs
+          --package "$RUNNER_TEMP/crispllvm" --bootstrap-cc cc
+          --output .obj/crispllvm/qualification.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cowgol-crispllvm-wasi
+          path: .obj/crispllvm/qualification.json
+          if-no-files-found: error

@@ -75,11 +75,12 @@ concurrency:
 
 env:
   ACK_REPOSITORY: CrispStrobe/ack
-  ACK_REVISION: 566b073d5025aff825ed30fa6d0ed08dcf3e4bff
-  # ACK's published WASM package for the browser path. The first release
-  # with MS-DOS EM22 output is later than ACK_REVISION.
-  ACK_WASM_REVISION: 5c3397562c445045bc0b906ef22dd87c2696dc59
-  ACK_WASM_SHA256: d771df54b729323ff66ff60f0c8a6478c58b7c3dfe46df85f41c8a82e53b6306
+  ACK_REVISION: 8c6877fa9f18d45a00254d51efcd2d051f195ddc
+  # Published external-EM package: compiler stages, six destinations and runners.
+  # The separately qualified mixed-language lane below also needs the C frontend.
+  ACK_WASM_REVISION: 77307c1b76adce6d862971824382d7783385637c
+  ACK_WASM_ASSET: ack-external-em-wasm.zip
+  ACK_WASM_SHA256: 98e15ddecf3820af24e210e6dbf1a55de9da50a1a38a9b064ef29b140b59098e
 
 jobs:
   stc89:
@@ -87,7 +88,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
-      ACK_STC89_REVISION: 6a41c1831e5ef7e131631cef1f0bfed50eb09b43
+      ACK_STC89_REVISION: 8c6877fa9f18d45a00254d51efcd2d051f195ddc
       STC_EMULATOR_REVISION: df59238dbd557083b1270a1f8d615099431b722a
     steps:
       - uses: actions/checkout@v4
@@ -113,6 +114,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y clang lld llvm libclang-rt-dev musl-dev ninja-build lua5.4 lua5.3 nasm bison flex libconfig-dev pkg-config
+          python3 -m pip install libconf==2.0.1
       - name: Build the STC89 platform and its model runner
         shell: bash
         run: |
@@ -152,6 +154,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y clang lld llvm libclang-rt-dev musl-dev ninja-build lua5.4 nasm \
             bison flex lua5.3 libconfig-dev pkg-config qemu-user
+          python3 -m pip install libconf==2.0.1
       - name: Restore the pinned ACK toolchain
         id: ack-cache
         uses: actions/cache@v4
@@ -234,9 +237,9 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/ack-wasm-download" "$RUNNER_TEMP/ack-wasm"
           gh release download "brickwright-wasm-$ACK_WASM_REVISION" --repo "$ACK_REPOSITORY" \
-            --pattern ack-wasm.zip --dir "$RUNNER_TEMP/ack-wasm-download"
-          echo "$ACK_WASM_SHA256  $RUNNER_TEMP/ack-wasm-download/ack-wasm.zip" | sha256sum -c -
-          unzip -q "$RUNNER_TEMP/ack-wasm-download/ack-wasm.zip" -d "$RUNNER_TEMP/ack-wasm"
+            --pattern "$ACK_WASM_ASSET" --dir "$RUNNER_TEMP/ack-wasm-download"
+          echo "$ACK_WASM_SHA256  $RUNNER_TEMP/ack-wasm-download/$ACK_WASM_ASSET" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/ack-wasm-download/$ACK_WASM_ASSET" -d "$RUNNER_TEMP/ack-wasm"
         env:
           GH_TOKEN: ${{ github.token }}
       - name: Check the EM WASM compiler host
@@ -264,6 +267,7 @@ jobs:
           source "$RUNNER_TEMP/dos-deps/env.sh"
           python3 tests/em/check_wasm.py --cowgol-package dist/em-wasm-tools \
             --ack-package "$RUNNER_TEMP/ack-wasm" --native-bindir bin \
+            --cowgol-revision "$GITHUB_SHA" --ack-revision "$ACK_WASM_REVISION" \
             --pc86-runner "$RUNNER_TEMP/ack/.obj/plat/pc86/emu/+emu/emu" \
             --linux386-runner "$(command -v qemu-i386)" --output .obj/em-wasm-check.json \
             --dosbox "$ACK_DOSBOX" --ack "$RUNNER_TEMP/ack/.obj/staging/bin/ack" \
@@ -271,8 +275,8 @@ jobs:
       - name: Link and execute the Cowgol/C callback fixtures with the mixed-capable supplier
         env:
           GH_TOKEN: ${{ github.token }}
-          MIXED_REVISION: 0845a65928d171aa2c0480eec968028fe7c8a7da
-          MIXED_SHA256: 18ff9b1c97aa0cd1278da714e0f469fa2bfe03d81962a1fdab938ef4eba70726
+          MIXED_REVISION: 77307c1b76adce6d862971824382d7783385637c
+          MIXED_SHA256: 5d425e9e813de3607580bc5e91dfe5a0e26bf687617ce7dbce723176659ca4a4
         run: |
           directory="$RUNNER_TEMP/ack-mixed-wasm"
           mkdir -p "$directory/package"
@@ -283,6 +287,7 @@ jobs:
           source "$RUNNER_TEMP/dos-deps/env.sh"
           python3 tests/em/check_wasm.py --cowgol-package dist/em-wasm-tools \
             --ack-package "$directory/package" --with-c-modules --only interop --only interop22 \
+            --cowgol-revision "$GITHUB_SHA" --ack-revision "$MIXED_REVISION" \
             --native-bindir bin --pc86-runner "$RUNNER_TEMP/ack/.obj/plat/pc86/emu/+emu/emu" \
             --linux386-runner "$(command -v qemu-i386)" --dosbox "$ACK_DOSBOX" \
             --ack "$RUNNER_TEMP/ack/.obj/staging/bin/ack" --ack-source "$RUNNER_TEMP/ack-src" \
@@ -320,9 +325,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
-      ACK_RUNNER_EVIDENCE: 85ff56357d4283d1d6e68e2af95bdc4266e1463e
-      ACK_RUNNER_REVISION: 85c8e4140dec6c7f978236703427a6a7e2772f50
-      ACK_RUNNER_SHA256: 82d939cc1f4f5a78098ca410d216da3d3efaf8a382ed8161058587a97baa39b0
+      # Derived from the pinned published external-EM SDK; still a separate
+      # runner package and identity, not a separately released runner asset.
+      ACK_RUNNER_REVISION: 77307c1b76adce6d862971824382d7783385637c
+      ACK_RUNNER_SHA256: 6c08a64d9ea492ce6c7290d1e1fa6bad37cda9d7bc19b69f0f8a847f5bb3bb08
     strategy:
       fail-fast: false
       matrix:
@@ -341,13 +347,23 @@ jobs:
           name: stc89-native-em
           path: .obj/stc89-reference
       - *fetch-ack-wasm
-      - name: Fetch the separately pinned full EM runner
+      - name: Check out the matching standalone runner packager
+        uses: actions/checkout@v4
+        with:
+          repository: CrispStrobe/ack
+          ref: ${{ env.ACK_RUNNER_REVISION }}
+          path: .obj/ack-runner-source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/package-wasm-em-runner.py
+            /wasm/em.mjs
+      - name: Derive and verify the standalone full EM runner
         run: |
           archive="$RUNNER_TEMP/ack-em-runner-wasm.zip"
-          member="doc/audit/2026-12-04/standalone-em-runner/combined-85c8e414/ack-em-runner-wasm.zip"
-          curl --fail --location --silent --show-error --retry 3 \
-            "https://raw.githubusercontent.com/$ACK_REPOSITORY/$ACK_RUNNER_EVIDENCE/$member" \
-            --output "$archive"
+          python3 .obj/ack-runner-source/scripts/package-wasm-em-runner.py \
+            --package "$RUNNER_TEMP/ack-wasm-download/$ACK_WASM_ASSET" \
+            --package-sha256 "$ACK_WASM_SHA256" --output "$archive"
           echo "$ACK_RUNNER_SHA256  $archive" | sha256sum --check
           unzip -q "$archive" -d "$RUNNER_TEMP/ack-em-runner"
       - uses: actions/setup-node@v4
@@ -359,6 +375,7 @@ jobs:
         run: >-
           python tests/em/check_wasm.py --only edges
           --cowgol-package dist/em-wasm-tools --ack-package "$RUNNER_TEMP/ack-wasm"
+          --cowgol-revision "$GITHUB_SHA" --ack-revision "$ACK_WASM_REVISION"
           --runner-package "$RUNNER_TEMP/ack-em-runner" --runner-revision "$ACK_RUNNER_REVISION"
           --output .obj/em-node-standalone.json
       - name: Install the browser
@@ -370,7 +387,8 @@ jobs:
           python tests/em/check_browser.py --browser ${{ matrix.browser }}
           --cowgol-package dist/em-wasm-tools --ack-package "$RUNNER_TEMP/ack-wasm"
           --cowgol-revision "$GITHUB_SHA" --ack-revision "$ACK_WASM_REVISION"
-          --require-source-lines --stc89-reference .obj/stc89-reference/stc89-native.e
+          --require-source-lines --require-counted-stops --require-optimizer-stages
+          --stc89-reference .obj/stc89-reference/stc89-native.e
           --output .obj/em-browser-${{ matrix.browser }}.json
       - name: Qualify the standalone EM interpreter in the page and module worker
         run: >-
@@ -378,7 +396,8 @@ jobs:
           --cowgol-package dist/em-wasm-tools --ack-package "$RUNNER_TEMP/ack-wasm"
           --cowgol-revision "$GITHUB_SHA" --ack-revision "$ACK_WASM_REVISION"
           --runner-package "$RUNNER_TEMP/ack-em-runner" --runner-revision "$ACK_RUNNER_REVISION"
-          --require-counted-stops --output .obj/em-browser-${{ matrix.browser }}-standalone.json
+          --require-counted-stops --require-optimizer-stages
+          --output .obj/em-browser-${{ matrix.browser }}-standalone.json
       - uses: actions/upload-artifact@v4
         with:
           name: em-browser-${{ matrix.browser }}

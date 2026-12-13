@@ -27,6 +27,25 @@ class WasmMatrix(unittest.TestCase):
         self.args = argparse.Namespace(cowgol_package=self.work, ack_package=self.work, only=["edges"],
                                        with_c_modules=False, native_bindir=None, pc86_runner=None, linux386_runner=None)
         self.plan = CHECK.make_plan(self.args, "em44", self.work)[0]["programs"]
+        self.revisions = {"cowgol": "a" * 40, "ack": "b" * 40}
+        self.packages = {}
+        for name, revision in self.revisions.items():
+            package = self.work / name
+            package.mkdir()
+            payload = name.encode()
+            (package / "member").write_bytes(payload)
+            manifest = {"files": [{"path": "member", "sha256": hashlib.sha256(payload).hexdigest(),
+                                   "size" if name == "cowgol" else "bytes": len(payload)}]}
+            if name == "cowgol":
+                manifest.update(sourceCommit=revision, sourceDirty=False)
+            else:
+                manifest["source"] = {"revision": revision, "dirty": False}
+            (package / "manifest.json").write_text(json.dumps(manifest))
+            self.packages[name] = package
+
+    def package_options(self):
+        return ["--cowgol-package", str(self.packages["cowgol"]),
+                "--ack-package", str(self.packages["ack"])]
 
     def file(self, name):
         path = self.work / name
@@ -102,7 +121,7 @@ class WasmMatrix(unittest.TestCase):
                     CHECK.verify_matrix("em44", self.plan, [changed], self.work, digest)
 
     def test_runner_package_and_source_pin_must_be_paired(self):
-        command = [sys.executable, str(SCRIPT), "--cowgol-package", ".", "--ack-package", ".",
+        command = [sys.executable, str(SCRIPT), *self.package_options(),
                    "--only", "edges", "--node", str(self.work / "absent-node")]
         for option in (["--runner-package", "."], ["--runner-revision", "a" * 40]):
             with self.subTest(option=option):
@@ -111,6 +130,33 @@ class WasmMatrix(unittest.TestCase):
                 error = run.stderr.split("error:")[-1]
                 self.assertIn("--runner-package", error)
                 self.assertIn("--runner-revision", error)
+
+    def test_compiler_identity_checks_without_a_standalone_runner(self):
+        revisions, packages = self.revisions, self.packages
+        command = [sys.executable, str(SCRIPT), "--cowgol-package", str(packages["cowgol"]),
+                   "--ack-package", str(packages["ack"]), "--node", str(self.work / "absent-node"),
+                   "--only", "intentionally-absent-fixture"]
+        for name, package in packages.items():
+            with self.subTest(package=name):
+                member = package / "member"
+                payload = member.read_bytes()
+                member.write_bytes(b"corrupt")
+                result = subprocess.run(command, capture_output=True, text=True)
+                self.assertEqual(result.returncode, 2)
+                self.assertIn(f"{name}: package member differs", result.stderr)
+                member.write_bytes(payload)
+                result = subprocess.run(command + [f"--{name}-revision", "c" * 40],
+                                        capture_output=True, text=True)
+                self.assertEqual(result.returncode, 2)
+                self.assertIn(f"{name}: expected a clean package", result.stderr)
+        # Restoring bytes and using both correct pins reaches fixture selection;
+        # package refusal must not poison the next fresh invocation.
+        result = subprocess.run(command + ["--cowgol-revision", revisions["cowgol"],
+                                           "--ack-revision", revisions["ack"]],
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("no runnable case", result.stderr)
+        self.assertNotIn("absent-node", result.stderr)
 
     def test_compile_and_target_failures_stay_failed(self):
         row = {"name": "edges", "model": "em44", "results": {"compile": {"pass": False, "detail": "frontend"}}}
@@ -186,7 +232,7 @@ class WasmMatrix(unittest.TestCase):
 
     def test_dos_options_and_unavailable_harness_fail_before_node(self):
         report = self.work / "report.json"
-        command = [sys.executable, str(SCRIPT), "--cowgol-package", ".", "--ack-package", ".",
+        command = [sys.executable, str(SCRIPT), *self.package_options(),
                    "--only", "edges", "--node", str(self.work / "absent-node"), "--output", str(report)]
         complete = ["--dosbox", "dosbox", "--ack", "ack", "--ack-source", str(self.work)]
         for options in (["--dosbox", "dosbox"], ["--dos-dependency-receipt", "unused"],
@@ -206,15 +252,17 @@ class WasmMatrix(unittest.TestCase):
         runner.write_text("#!" + sys.executable + "\nimport pathlib, sys\npathlib.Path(sys.argv[-1]).write_text('[]')\n")
         runner.chmod(0o755)
         report = self.work / "report.json"
-        command = [sys.executable, str(SCRIPT), "--cowgol-package", str(self.work), "--ack-package", str(self.work),
+        command = [sys.executable, str(SCRIPT), *self.package_options(),
                    "--node", str(runner), "--model", "em44", "--only", "edges", "--output", str(report)]
         result = subprocess.run(command, capture_output=True, text=True)
         self.assertEqual(result.returncode, 1, result.stderr)
-        self.assertIn("missing programs", json.loads(report.read_text())["failures"][0])
+        saved = json.loads(report.read_text())
+        self.assertIn("missing programs", saved["failures"][0])
+        self.assertEqual({name: row["sourceCommit"] for name, row in saved["packages"].items()}, self.revisions)
 
     def test_unknown_and_unrunnable_explicit_selections_fail_before_node(self):
         for names in (["typo"], ["edges", "typo"], ["interop"], ["interop22"]):
-            command = [sys.executable, str(SCRIPT), "--cowgol-package", ".", "--ack-package", ".", "--model", "em44",
+            command = [sys.executable, str(SCRIPT), *self.package_options(), "--model", "em44",
                        "--node", str(self.work / "missing")]
             for name in names:
                 command.extend(["--only", name])

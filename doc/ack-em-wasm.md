@@ -73,8 +73,14 @@ python3 tests/em/check_wasm.py --only edges --only files \
     --output em-standalone-node.json
 ```
 
-See the [package pins and execution results](../reports/em-standalone-runner-20261205/README.md)
-for the qualified archives and the strict optimizer check.
+The [current integration receipt](../reports/toolchain-integration-20261213/README.md)
+and [ACK Wasm audit](../reports/ack-wasm-compatibility-20261213/README.md) record
+current supplier pins and their qualification scope. The workflow derives the
+standalone runner from the hash-checked published reduced SDK using ACK's
+matching packager, then verifies the runner ZIP's hash. This is a separate
+package identity, not a separately released runner product. The earlier
+[source-addressed archives and replay results](../reports/em-standalone-runner-20261205/README.md)
+remain available for historical reproduction.
 
 ## Building
 
@@ -196,8 +202,11 @@ Source-level stepping still requires resumable interpreter hooks and source maps
 ## Qualification
 
 The Node corpus and the real-browser fixture use the same public package APIs.
-`tests/em/check_wasm.py` compiles each eligible program for EM44 and EM22,
-requests both ACK optimization levels for every eligible destination, and
+`tests/em/check_wasm.py` verifies both compiler-package inventories before
+importing their JavaScript and records their source and manifest identities,
+including when using the bundled interpreter. Pass `--cowgol-revision` and
+`--ack-revision` to require clean packages from exact commits. It compiles
+each eligible program for EM44 and EM22, requests both ACK optimization levels for every eligible destination, and
 checks the returned program, model, destination, mode and file hashes against
 its plan. With `--native-bindir` it compares readable EM with the native
 compiler byte for byte. The ACK Wasm interpreter runs EM44 and EM22, its
@@ -246,15 +255,19 @@ WebKit using the artifact from the producer job and checks both source revisions
 python3 -m pip install playwright==1.62.0
 python3 -m playwright install chromium
 python3 tests/em/check_browser.py --browser chromium --cowgol-package dist/em-wasm-tools \
-    --ack-package ACK_WASM --output em-browser-chromium.json
+    --ack-package ACK_WASM --require-source-lines \
+    --require-counted-stops --require-optimizer-stages --output em-browser-chromium.json
 ```
 
-`ACK_WASM` is the extracted `ack-wasm.zip` from the release selected by
-`ACK_WASM_REVISION` and `ACK_WASM_SHA256` in the ACK EM workflow. The
-[qualification record](../reports/em-browser-20261204/README.md) includes the
-exact Cowgol package, ACK release, three browser receipts and per-model corpus
-results. The versioned product release and downstream Brickwright adoption
-remain open.
+`ACK_WASM` is the extracted `ack-external-em-wasm.zip` selected by
+`ACK_WASM_ASSET`, `ACK_WASM_REVISION` and `ACK_WASM_SHA256` in the
+[ACK EM workflow](../.github/workflows/ack-em.yml). The command above assumes a
+fresh Cowgol compiler package with source-line support and the current ACK
+optimizer/counting contracts. The [current integration receipt](../reports/toolchain-integration-20261213/README.md)
+records the exact pins and gates. The earlier
+[qualification record](../reports/em-browser-20261204/README.md) retains its
+historical package identities and three-browser corpus results. The versioned
+Cowgol browser product release and downstream Brickwright adoption remain open.
 
 ### Qualification of optimizer stages and counted stops
 
@@ -276,11 +289,15 @@ ACK review build. Pass `--require-optimizer-stages --require-counted-stops` to
 
 ### EM05 mixed C and Cowgol execution
 
-The interoperable path uses ACK's general Wasm release at
-`0845a65928d171aa2c0480eec968028fe7c8a7da`, which accepts named C and
-external EM entry points in one request. The reduced external-EM package
-has a different capability contract. Its six-destination qualification uses
-Cowgol-generated EM and the target runtime.
+The current interoperable path uses the full `ack-wasm.zip` from ACK source
+`77307c1b76adce6d862971824382d7783385637c`, pinned independently in the
+workflow's mixed-language lane. It accepts named C and external EM entry points
+in one request. The reduced external-EM package omits the C frontend; its
+six-destination qualification uses Cowgol-generated EM and the target runtime.
+The [current mixed-language receipt](../reports/ack-wasm-compatibility-20261213/mixed-six-targets.json)
+records all six destinations, while the
+[earlier standalone-runner report](../reports/em-standalone-runner-20261205/README.md)
+retains the historical `0845a659` supplier pin for reproduction.
 
 The scoped acceptance work runs the repository's existing `interop` and
 `interop22` fixtures with their actual C translation units. Check calls from
