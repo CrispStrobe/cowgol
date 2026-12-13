@@ -21,6 +21,7 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -222,6 +223,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--cowgol-package", type=Path, required=True, help="scripts/build-em-wasm-tools.py output")
     parser.add_argument("--ack-package", type=Path, required=True, help="ACK's extracted WASM package")
+    parser.add_argument("--cowgol-revision", help="require a clean compiler package from this full commit")
+    parser.add_argument("--ack-revision", help="require a clean ACK package from this full commit")
     parser.add_argument("--runner-package", type=Path, help="extracted standalone ACK full EM runner")
     parser.add_argument("--runner-revision", help="require the standalone runner from this clean source commit")
     parser.add_argument("--with-c-modules", action="store_true",
@@ -245,12 +248,20 @@ def main():
     from wasm_packages import package_identity, verified_runner
     try:
         runner = verified_runner(args.runner_package, args.runner_revision)
+        # Compiler identities matter equally when using the bundled interpreter.
+        # Verify every input package before executing its JavaScript and keep its
+        # source and manifest digest in every qualification report.
+        report["packages"] = {
+            "cowgol": package_identity(args.cowgol_package, "cowgol"),
+            "ack": package_identity(args.ack_package, "ack"),
+        }
+        for name, revision in (("cowgol", args.cowgol_revision), ("ack", args.ack_revision)):
+            identity = report["packages"][name]
+            if revision and (not re.fullmatch(r"[0-9a-f]{40}", revision)
+                             or identity["sourceCommit"] != revision or identity["sourceDirty"] is not False):
+                raise ValueError(f"{name}: expected a clean package built from {revision}")
         if runner is not None:
-            report["packages"] = {
-                "cowgol": package_identity(args.cowgol_package, "cowgol"),
-                "ack": package_identity(args.ack_package, "ack"),
-                "runner": runner,
-            }
+            report["packages"]["runner"] = runner
     except (OSError, ValueError, TypeError, KeyError) as error:
         parser.error(str(error))
     failures = []

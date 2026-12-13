@@ -1,6 +1,6 @@
 # Cowgol development plan
 
-Updated 6 December 2026. This is the short execution index: current state, ordered
+Updated 13 December 2026. This is the short execution index: current state, ordered
 next work and scoped open tasks.
 
 - Completed work and dated receipts: [HISTORY.md](HISTORY.md).
@@ -11,8 +11,12 @@ next work and scoped open tasks.
 
 ## Snapshot
 
-Latest verified integration: `master` `eee7773d` (PRs #111 and #112). Read live
-`main` and `master` before branching; keep them aligned.
+The supplier-integration continuation starts from `master` `c69bbcdf`
+(through PR #118), including the later Windows inventory and EM runner work.
+The [ACK/CrispLLVM guide](doc/toolchain-integration.md) and
+[dated receipt](reports/toolchain-integration-20261213/README.md) record supplier
+pins, exact checks and remaining exclusions. Read live `main` and `master`
+before branching; keep them aligned when integrating.
 
 | Area | State |
 | --- | --- |
@@ -20,6 +24,7 @@ Latest verified integration: `master` `eee7773d` (PRs #111 and #112). Read live
 | Desktop SDK | 0.1.0 is published for Linux x86-64, Linux AArch64, Intel macOS and Apple Silicon. Fresh public downloads extract, relocate, build and run the sample on all four hosts. |
 | Windows | Windows x64 reproduces the four compiler PEs across the seed and both source generations. Four sample builds produced identical PEs, and all 22 files in the archived 394,535-byte SDK matched its manifest; stages and applications import only KERNEL32.dll with no delay-load entries. Versioned release, runtime redistribution review and Windows ARM64 remain open. |
 | EM | EM44 and EM22 are integrated, including the full interpreter, native destinations, mixed Cowgol/C calls and destination-specific file/console behaviour. Browser pages/workers, Node and MS-DOS execution are qualified. |
+| CrispLLVM | A hash-pinned 0.6.0 package compiles Cowgol's generated embedded-console C to bounded WASI. The driver preserves required C flags and previous outputs on failure. Browser-only source compilation, typed hosts and firmware adoption remain separate. |
 | Browser and retro | Browser source-to-COM works for CP/M. STC89C52RC has native ACK EM22 and browser compiler routes. The BBC Tube self-host disk executes on the owned hosts. |
 | Dependencies | Normal paths select qualified permissive providers. `defaultPayloadPolicySatisfied` remains **false**; optional GPL references stay explicit. |
 
@@ -109,7 +114,7 @@ session, and test refusal of a stale source or image before exposing a stop.
 | **A04d** | Qualify an explicit alternative portable/WASM assembler provider. | A worker-hosted package passes the same contracts and D02/D03 distribution gates; no default dependency changes before acceptance. |
 | **X01** | Produce DOS MZ images with owned/permissive assembly and linking. | Real Cowgol programs produce valid MZ without djlink; relocation, segments, stack, BSS and bounds are independently checked; behaviour matches the NASM/djlink reference on fixtures. |
 | **X02** | Package complete browser DOS compilation and execution. | Frontend, 8086 backend, linker and image stage run in a worker; MZ loads with correct PSP/relocations/console/files/exit; cancellation and fresh recovery pass; 80186/80286 sub-gates are reported separately. |
-| **C02** | Complete browser source-to-application-WASM compilation. | WASI-command pilot then typed-host increment compile original Cowgol to real application Wasm entirely in a worker; module structure, imports, memory, callbacks and execution pass; no native subprocess in the advertised route. |
+| **C02** | Complete browser source-to-application-WASM compilation. The pinned CrispLLVM C-to-Wasm console stage and native-source driver are implemented; compose the Wasm Cowgol source stages next. | WASI-command pilot then typed-host increment compile original Cowgol to real application Wasm entirely in a worker; module structure, imports, memory, callbacks and execution pass; no native subprocess in the advertised route. |
 | **B01** | Package the browser Eater W65C02 ROM build with a qualified ca65/ld65 route. | Worker produces validated ROM images with vectors, RAM/workspace and write protection; boots on the W65C02 machine; Wasm link closure and notices are audited. |
 | **B02-U/N/M/168** | Package AVR builds one MCU/profile at a time: Uno first, then Nano, Mega and ATmega168P. | Each row produces validated worker-built ELF/HEX with correct startup, flash/SRAM/stack and ABI; independent I/O/arithmetic/allocation execution passes; later rows stay open until taken. |
 | **B03** | Package freestanding RV32IMAC compilation. | Worker produces exact-ISA ELF/raw images; entry, loadable regions, stack/arena and overflow validate; ECALL console/exit, EOF, arithmetic and allocator cases pass; unsupported GPIO/delay/canvas calls stay rejected. |

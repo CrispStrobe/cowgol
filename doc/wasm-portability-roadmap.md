@@ -823,9 +823,11 @@ Dependencies: C01 profile interface, D03 and P04 execution contract.
 
 Read ../scripts/compile-wasm.py, ../rt/cgen/brickwright-wasm.h,
 ../rt/cgen-wasm/ and ../tests/brickwright-wasm/.
-The missing stage is a browser-hosted C compiler/linker plus its sysroot and
-runtime libraries. Evaluate a pinned permissively distributable toolchain;
-do not assume that native emcc is already browser-hosted.
+The [CrispLLVM integration](toolchain-integration.md) now supplies a pinned
+Wasm-hosted Clang/LLD, sysroot and WASI console C-to-Wasm bridge. Its command-line
+driver generates C with the native Cowgol bootstrap. C02 remains open until the
+Wasm Cowgol frontend is composed with this bridge entirely in a worker and the
+declared browser/consumer matrix passes. Native emcc remains a separate route.
 
 DoD:
 

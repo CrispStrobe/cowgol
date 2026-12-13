@@ -249,7 +249,20 @@ after a production build error.
 
 ## WebAssembly applications
 
-The application compiler runs the Cowgol C backend and Emscripten, producing standalone WASM command modules. These are compiled programs, not an interpreter running Cowgol source.
+The application compilers run the Cowgol C backend followed by a C-to-Wasm
+toolchain, producing standalone WASM command modules. The established
+Emscripten driver supports both the console and typed application-host
+profiles. The [CrispLLVM driver](toolchain-integration.md) uses the published
+Wasm-hosted Clang/LLD package for the embedded-console profile:
+
+```sh
+node scripts/compile-crispllvm.mjs examples/helloworld.cow \
+  --package /path/to/crispllvm --bootstrap-cc cc -o .obj/hello.wasm
+```
+
+This command runs Cowgol's native bootstrap to generate C. The final C compiler
+and linker run as Wasm modules; composing the complete chain in a browser is
+tracked separately in C02.
 
 With the pinned Emscripten 3.1.64 SDK installed:
 

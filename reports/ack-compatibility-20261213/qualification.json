@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-13",
+  "status": "passed",
+  "cowgol": {
+    "sourceCommit": "c69bbcdffc776fb4924b1376be0db63954630ae0",
+    "hostCompiler": "cc (Debian 14.2.0-19) 14.2.0",
+    "compilerStages": {
+      "cowbe-for-em-with-ncgen": "d63f3c5e6638c5afe00a0ace33d71291e27b6f09761d8a3ed8caf41c6deefce2",
+      "cowbe-for-em22-with-ncgen": "1b20f6582b46844a06c2923644b3d6cd7ded5982d793794b16c470d83c087757",
+      "cowfe-for-em-with-ncgen": "1aae171350c4fb08f325c7b90dcab7cdc978252e116dd0378c1f96f2ee16d0ff",
+      "cowfe-for-em22-with-ncgen": "2b60197a8c1e1d0d16d5cc8104997de6b4237bc282b7f8048efa096e1678043b",
+      "cowlink-for-em-with-ncgen": "016eaef1a7ae287ce2d282617c0db1c93704474bb1b57915763821cf0e102c2a",
+      "cowlink-for-em22-with-ncgen": "a009fcc460830d08a9770989de3a0b914aae572895242c6adbdbccad7eff3207",
+      "cowlink-for-stc89-with-ncgen": "4916c85544f628284c79052c0863c54368528510aea59e384cf90ea912d855a0",
+      "cowwrap-with-ncgen": "e99da65f7a0eeccfc1e646899a6ded6980dc5b4ec86844eab811c3c71a51a66c"
+    }
+  },
+  "ack": {
+    "selectedSourceCommit": "8c6877fa9f18d45a00254d51efcd2d051f195ddc",
+    "producerSourceCommit": "b03cb7a62233f66547a5094c0ec717cc0915eabc",
+    "producerWorkflowRun": 49108492663,
+    "producerWorkflowUrl": "https://github.com/CrispStrobe/ack/actions/runs/49108492663",
+    "artifactId": 16675505780,
+    "archive": {
+      "filename": "ack-b03cb7a62233f66547a5094c0ec717cc0915eabc-linux-x86_64.tar.gz",
+      "bytes": 24343837,
+      "sha256": "984c391dffb79fe6641d06b020b3e6f81e30d450d7d1204020f0094fea1131c6"
+    },
+    "allNativeToolDigestsMatch": true,
+    "nativeToolCount": 104,
+    "sourceDifference": {
+      "compilerBuildRuntimeCodeIdentical": true,
+      "changedPaths": [
+        "HISTORY.md",
+        "PLAN.md",
+        "doc/EM64-SIGNED-REMAINDER.md",
+        "doc/HOST-PORTABILITY-PLAN.md",
+        "doc/HOST-WIDTHS.md",
+        "doc/SHARED-TOOLCHAIN-ROADMAP.md",
+        "doc/audit/2026-12-13/a65lod-release-sdk-a10a6085-reports.json.gz",
+        "doc/audit/2026-12-13/a65lod-release-sdk-a10a6085.json",
+        "doc/audit/2026-12-13/aelflod-five-hosts-reports.json.gz",
+        "doc/audit/2026-12-13/aelflod-five-hosts.json",
+        "doc/audit/2026-12-13/aelflod-installed-sdk-reports.json.gz",
+        "doc/audit/2026-12-13/aelflod-installed-sdk.json",
+        "doc/audit/2026-12-13/aslod-release-sdk-a10a6085.json",
+        "doc/audit/2026-12-13/em64-rmi-integration.json",
+        "doc/audit/2026-12-13/em64-rmi-native-and-hosted-steps.json",
+        "doc/audit/2026-12-13/em64-rmi-native-and-hosted-steps.tar.xz",
+        "doc/audit/2026-12-13/em64-rmi-wasm-followup-pending.json",
+        "doc/audit/2026-12-13/em64-rmi-wasm-followup-pending.tar.xz",
+        "doc/audit/2026-12-13/release-linux-sdk-a10a6085-reports.json.gz",
+        "doc/audit/2026-12-13/release-linux-sdk-a10a6085.json",
+        "doc/audit/2026-12-13/release-rehearsal-a10a6085-checkpoint-reports.json.gz",
+        "doc/audit/2026-12-13/release-rehearsal-a10a6085-checkpoint.json",
+        "doc/audit/2026-12-13/verify-release-checkpoint-a10a6085.py",
+        "doc/audit/2026-12-13/verify-release-linux-sdk-a10a6085.py"
+      ]
+    }
+  },
+  "runners": {
+    "cpM": {
+      "sourceCommit": "8c6877fa9f18d45a00254d51efcd2d051f195ddc",
+      "sha256": "d4fa7c586cb4876e4d08d2a7dcb7a8163da943b06854a97956eaeb5239b6c154"
+    },
+    "pc86": {
+      "sourceCommit": "8c6877fa9f18d45a00254d51efcd2d051f195ddc",
+      "sha256": "976d0ad9543fc0446bbab2ca1988e0be3165b1978733dae69cb802536f7b125a"
+    },
+    "linux386": {
+      "version": "qemu-i386 version 7.2.22 (Debian 1:7.2+dfsg-7+deb12u18+b3)"
+    },
+    "stc89": {
+      "ackHarnessCommit": "8c6877fa9f18d45a00254d51efcd2d051f195ddc",
+      "modelCommit": "df59238dbd557083b1270a1f8d615099431b722a",
+      "sha256": "846754c9900cee4932418b28605098605928f6be801f429f14e9cb06c3b2644e"
+    },
+    "msdos86": {
+      "manifestSha256": "8a5c0a31ea5d27b7d195714757c5e0479f2541390b0de22c7f7e032acaa9e151",
+      "dosboxSha256": "bbd53de9caa572c3712b5578476e26b20f4003a171e068f965aede2c456f9d9c"
+    }
+  },
+  "matrix": {
+    "em44": {
+      "staticChecks": 9,
+      "programExecutions": 150,
+      "debuggerAssertions": 2,
+      "results": {
+        "em44": 50,
+        "linux386": 50,
+        "linux386-O": 50,
+        "step-into": 1,
+        "callee-frame": 1
+      },
+      "failures": [],
+      "skipped": [
+        {
+          "name": "interop22",
+          "model": "em22"
+        }
+      ],
+      "report": "em44-report.json.gz"
+    },
+    "em22": {
+      "staticChecks": 11,
+      "programExecutions": 348,
+      "debuggerAssertions": 2,
+      "results": {
+        "em22": 50,
+        "cpm": 50,
+        "cpm-O": 50,
+        "pc86": 49,
+        "pc86-O": 49,
+        "msdos86": 50,
+        "msdos86-O": 50,
+        "step-into": 1,
+        "callee-frame": 1
+      },
+      "failures": [],
+      "skipped": [
+        {
+          "name": "interop",
+          "model": "em44"
+        },
+        {
+          "name": "files",
+          "target": "pc86"
+        }
+      ],
+      "report": "em22-report.json.gz"
+    }
+  },
+  "unitTests": {
+    "passed": 99,
+    "skipped": 0,
+    "failures": 0,
+    "log": "unit-tests.log.gz",
+    "included": "real file faults and recovery, publication, native STC89 UART/GPIO/timer/memory and failure controls"
+  },
+  "payloadSha256": {
+    "em44-report.json.gz": "6be768abd47544b6274b79fa9480552487709a975a5c23ed79f0a084ba578acb",
+    "em22-report.json.gz": "337a255b2c49e6868684cf60217a57fd4bf053f9a5e221ae15312b2d1305d9b8",
+    "unit-tests.log.gz": "0a31f5bc3899596a7bc76a7bd1043ba04fdd807738425cdb41d2e41373c98c64"
+  },
+  "limits": [
+    "Cowgol EM supports 8/16/32-bit values; no EM24 or 64-bit Cowgol values.",
+    "The pc86 destination deliberately excludes the file fixture because its boot runtime has no files.",
+    "Native board results execute the STC89 model, not physical hardware.",
+    "This receipt covers native producer paths. Wasm compiler, browser and release package qualification is separate."
+  ]
+}

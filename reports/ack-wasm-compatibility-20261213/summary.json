@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "scope": "Local supplier compatibility audit using the explicitly archived Cowgol Wasm compiler; current-source browser gate remains separate.",
+  "targetCells": 586,
+  "targetCellsPassed": 586,
+  "executedInInitialCorpus": 488,
+  "executedDosFromSameHashedImages": 98,
+  "nativeEmComparisons": 98,
+  "nativeEmEqual": 96,
+  "nativeEmDifferent": [
+    "em22:malloc",
+    "em44:malloc"
+  ],
+  "differenceCause": "Archived runtime/malloc.coh predates overflow and empty free-list fixes in current source.",
+  "mixedCellsExecuted": 12,
+  "mixedNativeEmEqual": 2,
+  "browser": "Chromium 158.0.8127.0",
+  "browserContexts": [
+    "page",
+    "module-worker"
+  ],
+  "browserModels": [
+    "em22",
+    "em44"
+  ],
+  "optimizationLevels": [
+    0,
+    1
+  ],
+  "localExclusions": [
+    "Current Cowgol Wasm compiler rebuild",
+    "Source-lines flag (not supported by the archived compiler)",
+    "Firefox",
+    "WebKit",
+    "Physical hardware"
+  ],
+  "requiredHostedGates": [
+    "Fresh Cowgol Wasm/current-native EM equality for all cases",
+    "Six-destination execution",
+    "Source line markers",
+    "Chromium, Firefox and WebKit pages and module workers"
+  ]
+}
