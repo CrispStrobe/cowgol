@@ -1,0 +1,868 @@
+{
+  "schemaVersion": 1,
+  "node": "v22.23.5",
+  "platform": "linux",
+  "arch": "x64",
+  "sourceCommit": "5d5535620e4ed59beff16c27e513c45431ab290f",
+  "packages": {
+    "cowgol": {
+      "sourceCommit": "5d5535620e4ed59beff16c27e513c45431ab290f",
+      "sourceDirty": false,
+      "manifestSha256": "486540e63580c0bc6bafcc4c59ed9bdaa5204df4cc40a52fdc3d90d8a6fa1bb4"
+    },
+    "ack": {
+      "sourceCommit": "77307c1b76adce6d862971824382d7783385637c",
+      "sourceDirty": false,
+      "manifestSha256": "38f1c15b4f9db22b3f491973ac388d31281f0f8241fde7ea89575735abce001c"
+    }
+  },
+  "sources": {
+    "rt/em-wasm/debug-session.mjs": "2b98d0417e91485acb392c0eb13675c3b81ae196906d8fa906dc6ec8bd04a9fd",
+    "rt/em-wasm/compiler-host.mjs": "4923d0bda097a8f46d236e54e623955446dee270603b0511e6642b3b1ccabd4a",
+    "scripts/build-em-wasm-tools.py": "c352232b8c07df515318b84e98172197a17db2ab28ccd7ba5886e4e8c5953622",
+    "tests/em/debug-session-chain.mjs": "2400b1ca1a5a86870ba3bd12ee8cd6f6ae50949cf4b365d0e8a092779ba77b78",
+    "tests/em/check-debug-session.mjs": "a64c33784159f42f0ef7965fe3f24405e505625cec19a0ca475481a23532755d",
+    "tests/em/runner-identity.mjs": "fe120a919d1f4b2a1e36cf3202249f8954607c93b15cbd61798a08cc4609fa8e",
+    "tests/em/wasm_packages.py": "62c700caaac454f48494c6251010bfdd501ab1beed98150f8ca0cb5b7f612bbd",
+    "tests/em/source-lines.cow": "1a7564d54e3df53d49838d7e89d0f23ef675c2ec4982e8b36cf7ad3bcad520b5"
+  },
+  "runs": [
+    {
+      "model": "em44",
+      "optimize": 0,
+      "filename": "source-lines.cow",
+      "sourceSha256": "1a7564d54e3df53d49838d7e89d0f23ef675c2ec4982e8b36cf7ad3bcad520b5",
+      "emSha256": "971f9889434d3565f92acba5eec80bdd323787cb24852fcc15ccd39ae0560487",
+      "imageSha256": "b8e05cc1a52aa3b6fcd54c383a413ecb7372045a0c5741c5024ed13f851a920b",
+      "statementLines": [
+        4,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14
+      ],
+      "optimizerStages": 0,
+      "trace": [
+        {
+          "line": 7,
+          "events": 1,
+          "frame": 2147483548,
+          "instructionsExecuted": 17,
+          "nextPC": 368
+        },
+        {
+          "line": 8,
+          "events": 2,
+          "frame": 2147483548,
+          "instructionsExecuted": 21,
+          "nextPC": 375
+        },
+        {
+          "line": 9,
+          "events": 3,
+          "frame": 2147483548,
+          "instructionsExecuted": 25,
+          "nextPC": 383
+        },
+        {
+          "line": 10,
+          "events": 4,
+          "frame": 2147483548,
+          "instructionsExecuted": 32,
+          "nextPC": 398
+        },
+        {
+          "line": 4,
+          "events": 5,
+          "frame": 2147483460,
+          "instructionsExecuted": 39,
+          "nextPC": 327
+        },
+        {
+          "line": 11,
+          "events": 6,
+          "frame": 2147483548,
+          "instructionsExecuted": 63,
+          "nextPC": 448
+        },
+        {
+          "line": 9,
+          "events": 7,
+          "frame": 2147483548,
+          "instructionsExecuted": 73,
+          "nextPC": 383
+        },
+        {
+          "line": 10,
+          "events": 8,
+          "frame": 2147483548,
+          "instructionsExecuted": 80,
+          "nextPC": 398
+        },
+        {
+          "line": 4,
+          "events": 9,
+          "frame": 2147483460,
+          "instructionsExecuted": 87,
+          "nextPC": 327
+        },
+        {
+          "line": 11,
+          "events": 10,
+          "frame": 2147483548,
+          "instructionsExecuted": 111,
+          "nextPC": 448
+        },
+        {
+          "line": 9,
+          "events": 11,
+          "frame": 2147483548,
+          "instructionsExecuted": 121,
+          "nextPC": 383
+        },
+        {
+          "line": 10,
+          "events": 12,
+          "frame": 2147483548,
+          "instructionsExecuted": 128,
+          "nextPC": 398
+        },
+        {
+          "line": 4,
+          "events": 13,
+          "frame": 2147483460,
+          "instructionsExecuted": 135,
+          "nextPC": 327
+        },
+        {
+          "line": 11,
+          "events": 14,
+          "frame": 2147483548,
+          "instructionsExecuted": 159,
+          "nextPC": 448
+        },
+        {
+          "line": 9,
+          "events": 15,
+          "frame": 2147483548,
+          "instructionsExecuted": 169,
+          "nextPC": 383
+        },
+        {
+          "line": 13,
+          "events": 16,
+          "frame": 2147483548,
+          "instructionsExecuted": 175,
+          "nextPC": 472
+        },
+        {
+          "line": 14,
+          "events": 17,
+          "frame": 2147483548,
+          "instructionsExecuted": 455,
+          "nextPC": 489
+        }
+      ],
+      "firstBreakpoint": {
+        "line": 4,
+        "events": 5,
+        "frame": 2147483460,
+        "instructionsExecuted": 39,
+        "nextPC": 327
+      },
+      "repeatedBreakpoint": {
+        "line": 4,
+        "events": 9,
+        "frame": 2147483460,
+        "instructionsExecuted": 87,
+        "nextPC": 327
+      },
+      "steppedOut": {
+        "line": 11,
+        "events": 10,
+        "frame": 2147483548,
+        "instructionsExecuted": 111,
+        "nextPC": 448
+      },
+      "beforeCall": {
+        "line": 10,
+        "events": 4,
+        "frame": 2147483548,
+        "instructionsExecuted": 32,
+        "nextPC": 398
+      },
+      "steppedOver": {
+        "line": 11,
+        "events": 6,
+        "frame": 2147483548,
+        "instructionsExecuted": 63,
+        "nextPC": 448
+      },
+      "recovered": {
+        "line": 7,
+        "events": 1,
+        "frame": 2147483548,
+        "instructionsExecuted": 17,
+        "nextPC": 368
+      },
+      "controls": [
+        "STALE_SOURCE",
+        "STALE_SOURCE",
+        "STALE_BINDING",
+        "STALE_BINDING",
+        "INVALID_STATE",
+        "INVALID_REQUEST",
+        "STALE_SOURCE",
+        "INVALID_STATE",
+        "STALE_BINDING",
+        "BUSY",
+        "ABORTED",
+        "DISPOSED"
+      ],
+      "attemptedReplays": 27,
+      "completedReplays": 26,
+      "stdoutSha256": "9a92adbc0cee38ef658c71ce1b1bf8c65668f166bfb213644c895ccb1ad07a25",
+      "exitCode": 0,
+      "originalInputSha256": "6d6f7836f1e146dc0204afb5133dae52fdc05603d8ac2dc793b481b0e0829fd1",
+      "originalFileSha256": "f1e184ab152044af018430242dd43c942d5c5dc0a8013a7a3d94a2c64105a94d",
+      "runnerIdentity": {
+        "sourceCommit": "77307c1b76adce6d862971824382d7783385637c",
+        "sourceDirty": false,
+        "manifestSha256": "38f1c15b4f9db22b3f491973ac388d31281f0f8241fde7ea89575735abce001c",
+        "moduleSha256": "1f46c8712cfa6cfa8060d0e7bae67e105b65600e6d57a46b4c6758f43f72a3e1",
+        "wasmSha256": "c4274f1536e09071e397730cdd740ea7f87c911f9a7bcdcaea467ba0da5c0d87"
+      }
+    },
+    {
+      "model": "em44",
+      "optimize": 1,
+      "filename": "source-lines.cow",
+      "sourceSha256": "1a7564d54e3df53d49838d7e89d0f23ef675c2ec4982e8b36cf7ad3bcad520b5",
+      "emSha256": "971f9889434d3565f92acba5eec80bdd323787cb24852fcc15ccd39ae0560487",
+      "imageSha256": "a9875d78b74b57c7cb2817d9bff1768f8c8ddf600310caa3d87e86b16e9bc6ae",
+      "statementLines": [
+        4,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14
+      ],
+      "optimizerStages": 1,
+      "trace": [
+        {
+          "line": 7,
+          "events": 1,
+          "frame": 2147483548,
+          "instructionsExecuted": 16,
+          "nextPC": 304
+        },
+        {
+          "line": 8,
+          "events": 2,
+          "frame": 2147483548,
+          "instructionsExecuted": 20,
+          "nextPC": 310
+        },
+        {
+          "line": 9,
+          "events": 3,
+          "frame": 2147483548,
+          "instructionsExecuted": 24,
+          "nextPC": 318
+        },
+        {
+          "line": 10,
+          "events": 4,
+          "frame": 2147483548,
+          "instructionsExecuted": 30,
+          "nextPC": 330
+        },
+        {
+          "line": 4,
+          "events": 5,
+          "frame": 2147483460,
+          "instructionsExecuted": 37,
+          "nextPC": 265
+        },
+        {
+          "line": 11,
+          "events": 6,
+          "frame": 2147483548,
+          "instructionsExecuted": 61,
+          "nextPC": 380
+        },
+        {
+          "line": 9,
+          "events": 7,
+          "frame": 2147483548,
+          "instructionsExecuted": 71,
+          "nextPC": 318
+        },
+        {
+          "line": 10,
+          "events": 8,
+          "frame": 2147483548,
+          "instructionsExecuted": 77,
+          "nextPC": 330
+        },
+        {
+          "line": 4,
+          "events": 9,
+          "frame": 2147483460,
+          "instructionsExecuted": 84,
+          "nextPC": 265
+        },
+        {
+          "line": 11,
+          "events": 10,
+          "frame": 2147483548,
+          "instructionsExecuted": 108,
+          "nextPC": 380
+        },
+        {
+          "line": 9,
+          "events": 11,
+          "frame": 2147483548,
+          "instructionsExecuted": 118,
+          "nextPC": 318
+        },
+        {
+          "line": 10,
+          "events": 12,
+          "frame": 2147483548,
+          "instructionsExecuted": 124,
+          "nextPC": 330
+        },
+        {
+          "line": 4,
+          "events": 13,
+          "frame": 2147483460,
+          "instructionsExecuted": 131,
+          "nextPC": 265
+        },
+        {
+          "line": 11,
+          "events": 14,
+          "frame": 2147483548,
+          "instructionsExecuted": 155,
+          "nextPC": 380
+        },
+        {
+          "line": 9,
+          "events": 15,
+          "frame": 2147483548,
+          "instructionsExecuted": 165,
+          "nextPC": 318
+        },
+        {
+          "line": 13,
+          "events": 16,
+          "frame": 2147483548,
+          "instructionsExecuted": 171,
+          "nextPC": 404
+        },
+        {
+          "line": 14,
+          "events": 17,
+          "frame": 2147483548,
+          "instructionsExecuted": 383,
+          "nextPC": 421
+        }
+      ],
+      "firstBreakpoint": {
+        "line": 4,
+        "events": 5,
+        "frame": 2147483460,
+        "instructionsExecuted": 37,
+        "nextPC": 265
+      },
+      "repeatedBreakpoint": {
+        "line": 4,
+        "events": 9,
+        "frame": 2147483460,
+        "instructionsExecuted": 84,
+        "nextPC": 265
+      },
+      "steppedOut": {
+        "line": 11,
+        "events": 10,
+        "frame": 2147483548,
+        "instructionsExecuted": 108,
+        "nextPC": 380
+      },
+      "beforeCall": {
+        "line": 10,
+        "events": 4,
+        "frame": 2147483548,
+        "instructionsExecuted": 30,
+        "nextPC": 330
+      },
+      "steppedOver": {
+        "line": 11,
+        "events": 6,
+        "frame": 2147483548,
+        "instructionsExecuted": 61,
+        "nextPC": 380
+      },
+      "recovered": {
+        "line": 7,
+        "events": 1,
+        "frame": 2147483548,
+        "instructionsExecuted": 16,
+        "nextPC": 304
+      },
+      "controls": [
+        "STALE_SOURCE",
+        "STALE_SOURCE",
+        "STALE_BINDING",
+        "STALE_BINDING",
+        "INVALID_STATE",
+        "INVALID_REQUEST",
+        "STALE_SOURCE",
+        "INVALID_STATE",
+        "STALE_BINDING",
+        "BUSY",
+        "ABORTED",
+        "DISPOSED"
+      ],
+      "attemptedReplays": 27,
+      "completedReplays": 26,
+      "stdoutSha256": "9a92adbc0cee38ef658c71ce1b1bf8c65668f166bfb213644c895ccb1ad07a25",
+      "exitCode": 0,
+      "originalInputSha256": "6d6f7836f1e146dc0204afb5133dae52fdc05603d8ac2dc793b481b0e0829fd1",
+      "originalFileSha256": "f1e184ab152044af018430242dd43c942d5c5dc0a8013a7a3d94a2c64105a94d",
+      "runnerIdentity": {
+        "sourceCommit": "77307c1b76adce6d862971824382d7783385637c",
+        "sourceDirty": false,
+        "manifestSha256": "38f1c15b4f9db22b3f491973ac388d31281f0f8241fde7ea89575735abce001c",
+        "moduleSha256": "1f46c8712cfa6cfa8060d0e7bae67e105b65600e6d57a46b4c6758f43f72a3e1",
+        "wasmSha256": "c4274f1536e09071e397730cdd740ea7f87c911f9a7bcdcaea467ba0da5c0d87"
+      }
+    },
+    {
+      "model": "em22",
+      "optimize": 0,
+      "filename": "source-lines.cow",
+      "sourceSha256": "1a7564d54e3df53d49838d7e89d0f23ef675c2ec4982e8b36cf7ad3bcad520b5",
+      "emSha256": "9a4ccd3dac7e201e2f9f8462a30d0c75e101dc177a24f0fa0690db3d8aed7cad",
+      "imageSha256": "611a023cf3010300b73d15155adb2e467c955cc9054be24844762ab4a5a128b8",
+      "statementLines": [
+        4,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14
+      ],
+      "optimizerStages": 0,
+      "trace": [
+        {
+          "line": 7,
+          "events": 1,
+          "frame": 65480,
+          "instructionsExecuted": 17,
+          "nextPC": 375
+        },
+        {
+          "line": 8,
+          "events": 2,
+          "frame": 65480,
+          "instructionsExecuted": 21,
+          "nextPC": 381
+        },
+        {
+          "line": 9,
+          "events": 3,
+          "frame": 65480,
+          "instructionsExecuted": 25,
+          "nextPC": 387
+        },
+        {
+          "line": 10,
+          "events": 4,
+          "frame": 65480,
+          "instructionsExecuted": 32,
+          "nextPC": 401
+        },
+        {
+          "line": 4,
+          "events": 5,
+          "frame": 65466,
+          "instructionsExecuted": 39,
+          "nextPC": 348
+        },
+        {
+          "line": 11,
+          "events": 6,
+          "frame": 65480,
+          "instructionsExecuted": 59,
+          "nextPC": 434
+        },
+        {
+          "line": 9,
+          "events": 7,
+          "frame": 65480,
+          "instructionsExecuted": 67,
+          "nextPC": 387
+        },
+        {
+          "line": 10,
+          "events": 8,
+          "frame": 65480,
+          "instructionsExecuted": 74,
+          "nextPC": 401
+        },
+        {
+          "line": 4,
+          "events": 9,
+          "frame": 65466,
+          "instructionsExecuted": 81,
+          "nextPC": 348
+        },
+        {
+          "line": 11,
+          "events": 10,
+          "frame": 65480,
+          "instructionsExecuted": 101,
+          "nextPC": 434
+        },
+        {
+          "line": 9,
+          "events": 11,
+          "frame": 65480,
+          "instructionsExecuted": 109,
+          "nextPC": 387
+        },
+        {
+          "line": 10,
+          "events": 12,
+          "frame": 65480,
+          "instructionsExecuted": 116,
+          "nextPC": 401
+        },
+        {
+          "line": 4,
+          "events": 13,
+          "frame": 65466,
+          "instructionsExecuted": 123,
+          "nextPC": 348
+        },
+        {
+          "line": 11,
+          "events": 14,
+          "frame": 65480,
+          "instructionsExecuted": 143,
+          "nextPC": 434
+        },
+        {
+          "line": 9,
+          "events": 15,
+          "frame": 65480,
+          "instructionsExecuted": 151,
+          "nextPC": 387
+        },
+        {
+          "line": 13,
+          "events": 16,
+          "frame": 65480,
+          "instructionsExecuted": 157,
+          "nextPC": 449
+        },
+        {
+          "line": 14,
+          "events": 17,
+          "frame": 65480,
+          "instructionsExecuted": 460,
+          "nextPC": 463
+        }
+      ],
+      "firstBreakpoint": {
+        "line": 4,
+        "events": 5,
+        "frame": 65466,
+        "instructionsExecuted": 39,
+        "nextPC": 348
+      },
+      "repeatedBreakpoint": {
+        "line": 4,
+        "events": 9,
+        "frame": 65466,
+        "instructionsExecuted": 81,
+        "nextPC": 348
+      },
+      "steppedOut": {
+        "line": 11,
+        "events": 10,
+        "frame": 65480,
+        "instructionsExecuted": 101,
+        "nextPC": 434
+      },
+      "beforeCall": {
+        "line": 10,
+        "events": 4,
+        "frame": 65480,
+        "instructionsExecuted": 32,
+        "nextPC": 401
+      },
+      "steppedOver": {
+        "line": 11,
+        "events": 6,
+        "frame": 65480,
+        "instructionsExecuted": 59,
+        "nextPC": 434
+      },
+      "recovered": {
+        "line": 7,
+        "events": 1,
+        "frame": 65480,
+        "instructionsExecuted": 17,
+        "nextPC": 375
+      },
+      "controls": [
+        "STALE_SOURCE",
+        "STALE_SOURCE",
+        "STALE_BINDING",
+        "STALE_BINDING",
+        "INVALID_STATE",
+        "INVALID_REQUEST",
+        "STALE_SOURCE",
+        "INVALID_STATE",
+        "STALE_BINDING",
+        "BUSY",
+        "ABORTED",
+        "DISPOSED"
+      ],
+      "attemptedReplays": 27,
+      "completedReplays": 26,
+      "stdoutSha256": "9a92adbc0cee38ef658c71ce1b1bf8c65668f166bfb213644c895ccb1ad07a25",
+      "exitCode": 0,
+      "originalInputSha256": "6d6f7836f1e146dc0204afb5133dae52fdc05603d8ac2dc793b481b0e0829fd1",
+      "originalFileSha256": "f1e184ab152044af018430242dd43c942d5c5dc0a8013a7a3d94a2c64105a94d",
+      "runnerIdentity": {
+        "sourceCommit": "77307c1b76adce6d862971824382d7783385637c",
+        "sourceDirty": false,
+        "manifestSha256": "38f1c15b4f9db22b3f491973ac388d31281f0f8241fde7ea89575735abce001c",
+        "moduleSha256": "1f46c8712cfa6cfa8060d0e7bae67e105b65600e6d57a46b4c6758f43f72a3e1",
+        "wasmSha256": "c4274f1536e09071e397730cdd740ea7f87c911f9a7bcdcaea467ba0da5c0d87"
+      }
+    },
+    {
+      "model": "em22",
+      "optimize": 1,
+      "filename": "source-lines.cow",
+      "sourceSha256": "1a7564d54e3df53d49838d7e89d0f23ef675c2ec4982e8b36cf7ad3bcad520b5",
+      "emSha256": "9a4ccd3dac7e201e2f9f8462a30d0c75e101dc177a24f0fa0690db3d8aed7cad",
+      "imageSha256": "8bad44c8dcbac09297350fb0b417ccfc854726884cd35186ac87a3b142f74702",
+      "statementLines": [
+        4,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14
+      ],
+      "optimizerStages": 1,
+      "trace": [
+        {
+          "line": 7,
+          "events": 1,
+          "frame": 65480,
+          "instructionsExecuted": 16,
+          "nextPC": 314
+        },
+        {
+          "line": 8,
+          "events": 2,
+          "frame": 65480,
+          "instructionsExecuted": 19,
+          "nextPC": 318
+        },
+        {
+          "line": 9,
+          "events": 3,
+          "frame": 65480,
+          "instructionsExecuted": 21,
+          "nextPC": 322
+        },
+        {
+          "line": 10,
+          "events": 4,
+          "frame": 65480,
+          "instructionsExecuted": 26,
+          "nextPC": 332
+        },
+        {
+          "line": 4,
+          "events": 5,
+          "frame": 65466,
+          "instructionsExecuted": 31,
+          "nextPC": 293
+        },
+        {
+          "line": 11,
+          "events": 6,
+          "frame": 65480,
+          "instructionsExecuted": 43,
+          "nextPC": 357
+        },
+        {
+          "line": 9,
+          "events": 7,
+          "frame": 65480,
+          "instructionsExecuted": 49,
+          "nextPC": 322
+        },
+        {
+          "line": 10,
+          "events": 8,
+          "frame": 65480,
+          "instructionsExecuted": 54,
+          "nextPC": 332
+        },
+        {
+          "line": 4,
+          "events": 9,
+          "frame": 65466,
+          "instructionsExecuted": 59,
+          "nextPC": 293
+        },
+        {
+          "line": 11,
+          "events": 10,
+          "frame": 65480,
+          "instructionsExecuted": 71,
+          "nextPC": 357
+        },
+        {
+          "line": 9,
+          "events": 11,
+          "frame": 65480,
+          "instructionsExecuted": 77,
+          "nextPC": 322
+        },
+        {
+          "line": 10,
+          "events": 12,
+          "frame": 65480,
+          "instructionsExecuted": 82,
+          "nextPC": 332
+        },
+        {
+          "line": 4,
+          "events": 13,
+          "frame": 65466,
+          "instructionsExecuted": 87,
+          "nextPC": 293
+        },
+        {
+          "line": 11,
+          "events": 14,
+          "frame": 65480,
+          "instructionsExecuted": 99,
+          "nextPC": 357
+        },
+        {
+          "line": 9,
+          "events": 15,
+          "frame": 65480,
+          "instructionsExecuted": 105,
+          "nextPC": 322
+        },
+        {
+          "line": 13,
+          "events": 16,
+          "frame": 65480,
+          "instructionsExecuted": 110,
+          "nextPC": 370
+        },
+        {
+          "line": 14,
+          "events": 17,
+          "frame": 65480,
+          "instructionsExecuted": 348,
+          "nextPC": 382
+        }
+      ],
+      "firstBreakpoint": {
+        "line": 4,
+        "events": 5,
+        "frame": 65466,
+        "instructionsExecuted": 31,
+        "nextPC": 293
+      },
+      "repeatedBreakpoint": {
+        "line": 4,
+        "events": 9,
+        "frame": 65466,
+        "instructionsExecuted": 59,
+        "nextPC": 293
+      },
+      "steppedOut": {
+        "line": 11,
+        "events": 10,
+        "frame": 65480,
+        "instructionsExecuted": 71,
+        "nextPC": 357
+      },
+      "beforeCall": {
+        "line": 10,
+        "events": 4,
+        "frame": 65480,
+        "instructionsExecuted": 26,
+        "nextPC": 332
+      },
+      "steppedOver": {
+        "line": 11,
+        "events": 6,
+        "frame": 65480,
+        "instructionsExecuted": 43,
+        "nextPC": 357
+      },
+      "recovered": {
+        "line": 7,
+        "events": 1,
+        "frame": 65480,
+        "instructionsExecuted": 16,
+        "nextPC": 314
+      },
+      "controls": [
+        "STALE_SOURCE",
+        "STALE_SOURCE",
+        "STALE_BINDING",
+        "STALE_BINDING",
+        "INVALID_STATE",
+        "INVALID_REQUEST",
+        "STALE_SOURCE",
+        "INVALID_STATE",
+        "STALE_BINDING",
+        "BUSY",
+        "ABORTED",
+        "DISPOSED"
+      ],
+      "attemptedReplays": 27,
+      "completedReplays": 26,
+      "stdoutSha256": "9a92adbc0cee38ef658c71ce1b1bf8c65668f166bfb213644c895ccb1ad07a25",
+      "exitCode": 0,
+      "originalInputSha256": "6d6f7836f1e146dc0204afb5133dae52fdc05603d8ac2dc793b481b0e0829fd1",
+      "originalFileSha256": "f1e184ab152044af018430242dd43c942d5c5dc0a8013a7a3d94a2c64105a94d",
+      "runnerIdentity": {
+        "sourceCommit": "77307c1b76adce6d862971824382d7783385637c",
+        "sourceDirty": false,
+        "manifestSha256": "38f1c15b4f9db22b3f491973ac388d31281f0f8241fde7ea89575735abce001c",
+        "moduleSha256": "1f46c8712cfa6cfa8060d0e7bae67e105b65600e6d57a46b4c6758f43f72a3e1",
+        "wasmSha256": "c4274f1536e09071e397730cdd740ea7f87c911f9a7bcdcaea467ba0da5c0d87"
+      }
+    }
+  ],
+  "failures": []
+}

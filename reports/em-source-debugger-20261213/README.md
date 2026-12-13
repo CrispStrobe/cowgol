@@ -5,13 +5,14 @@ compiles original Cowgol, links that exact readable EM with ACK and binds the
 resulting image to its main source, filename and debugger session. It provides
 main-file breakpoints and replay-based step into, over and out.
 
-This directory preserves **local development evidence** for implementation
-`ddb6e2993643f5f97b02d7a63db6831d92f73e0e`, tree
-`2cbf9591626d4e2206cc5c37bb0df8339f080e78`. It does not record a completed
-fresh-package or browser qualification. The requested
-[hosted ACK matrix](https://github.com/CrispStrobe/cowgol/actions/runs/49136308868)
-was still queued when this checkpoint was prepared. Integration remains gated
-on that matrix and the ordinary C/C++ and C bridge checks.
+This checkpoint preserves **local development evidence and hosted Node
+qualification** for implementation `ddb6e2993643f5f97b02d7a63db6831d92f73e0e`,
+tree `2cbf9591626d4e2206cc5c37bb0df8339f080e78`. The fresh compiler package,
+Node debugger, native EM/STC89, ordinary C/C++ and C bridge gates have passed.
+The three page/worker engines in the
+[hosted ACK matrix](https://github.com/CrispStrobe/cowgol/actions/runs/49136307842)
+remain queued at this checkpoint. Integration remains gated on that browser
+matrix. No browser pass is claimed here.
 
 ## Partial hosted qualification
 
@@ -20,8 +21,22 @@ passed all 39 tests on Node 22.23.5, with zero failures and skips. GitHub tested
 checkout `5d5535620e4ed59beff16c27e513c45431ab290f`; its tree is exactly the
 implementation tree above. The [receipt](hosted-contracts.json) and
 [original test-step log](hosted-contracts.log) preserve this narrow result.
-This job does not build the compiler package or execute the real EM/browser
-matrix, which remains pending.
+The later [fresh-package job](https://github.com/CrispStrobe/cowgol/actions/runs/49136307842/job/151150759005)
+also passed. Its [original Node receipt](hosted/ack-em-reports/em-source-debugger-node.json)
+records all four model/optimization cases: 104 successful replay requests,
+48 controls and four cancellations at actual interpreter entry. Each case has
+23 source stops and three normal completions; the 104 replies are not 104
+whole-program completions. All eight recorded source hashes match the tested
+implementation, and all 21 fresh package payloads match the
+[compiler manifest](hosted/cowgol-compiler-manifest.json). The original clean
+producer remains `5d5535620e4ed59beff16c27e513c45431ab290f`.
+
+The original [compiler ZIP](hosted/cowgol-em-wasm-tools.zip) and
+[EM report ZIP](hosted/ack-em-reports.zip) are retained unchanged. Their SHA-256
+digests are `280c702b249cd9ecda5d9ceb5c33598fb8ac8536733cf1ff17311eb6cdcfad56`
+and `b27b825c4986903355212f8bc0b0f6fbca8ca1f01cce8613f76cf3b4f3acc7e6`;
+both match the GitHub artifact API. Browser and standalone-runner results are
+still pending and are excluded from this checkpoint's passing results.
 
 ## Observed local results
 
@@ -85,9 +100,9 @@ before any package JavaScript was imported.
 
 No local browser executed. The installed browser executable was missing, and
 downloading the pinned Playwright Chromium failed with HTTP 403 and connection
-resets. The hosted gate must build a fresh Cowgol package and qualify Node 22,
+resets. Hosted CI has now built and qualified the fresh package on Node 22.
 Chromium, Firefox and Playwright WebKit in pages and module workers, including
-the separately packaged interpreter.
+the separately packaged interpreter, remain the pending acceptance gate.
 
 ## Reproduction and remaining work
 
