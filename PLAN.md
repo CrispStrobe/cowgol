@@ -11,9 +11,12 @@ next work and scoped open tasks.
 
 ## Snapshot
 
-The browser-source continuation starts with aligned `main` and `master` at
-`34ea3199` (through PR #121), including the current ACK supplier qualification
-and the native-source CrispLLVM WASI route.
+The browser-source WASI pilot is integrated through
+[PR #122](https://github.com/CrispStrobe/cowgol/pull/122) at `d84807e5`, on the
+exact qualified implementation tree. Node 22 on Linux, Windows and Intel macOS
+and Chromium/Firefox/WebKit pages and workers passed the fresh-package matrix.
+The [original receipts](reports/crispllvm-browser-20261213/README.md) preserve
+those source identities and the remaining C02 scope.
 The [ACK/CrispLLVM guide](doc/toolchain-integration.md) and
 [dated receipt](reports/toolchain-integration-20261213/README.md) record supplier
 pins, exact checks and remaining exclusions. Read live `main` and `master`

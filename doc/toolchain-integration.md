@@ -179,10 +179,14 @@ zero-result `_start` and refuses automatic start sections so guest code cannot
 execute during instantiation.
 
 The [source-bound qualification](../reports/crispllvm-browser-20261213/README.md)
-describes the WASI-command pilot and its host/browser matrix. Typed-host
-callbacks, a versioned combined compiler distribution and adoption in the real
-Brickwright consumer remain open C02 work. The native CLI above remains a
-convenient independent route.
+records the integrated WASI-command pilot: Node 22 on Linux x64, Windows x64
+and Intel macOS, plus Chromium, Firefox and Playwright WebKit pages/workers.
+The browser fixtures passed with network requests denied after preload; the
+full arithmetic oracle corpus runs in Node/native. Playwright WebKit on Linux
+is not Safari or mobile-device qualification. Typed-host callbacks, a versioned
+combined compiler distribution and adoption in the real Brickwright consumer
+remain open C02 work. The native CLI above remains a convenient independent
+route.
 
 ## Reproduce the qualification
 

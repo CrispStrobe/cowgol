@@ -1,0 +1,4991 @@
+{
+  "schema": "cowgol-crispllvm-browser-qualification/1",
+  "pass": true,
+  "browser": "firefox",
+  "sourceCommit": "d20df150150b856db480c08445b4f6d33b324ce7",
+  "cowgolSourceCommit": "d20df150150b856db480c08445b4f6d33b324ce7",
+  "cowgolManifestSha256": "308c8890b178f74cee9dc08ad4a9f4cfafad49a98b81fb24ccb3d4123a8c68be",
+  "crispllvmManifestSha256": "1f177f6fc6a17a175308e976eaf1784f8906a3076bf5bc171ed5bb60437a5383",
+  "referenceSha256": "e6269a8c7f634165c198a49cb0b49cc3324f8e9bb42dd173ace8ed4fd9d325d4",
+  "developmentRuntime": false,
+  "browserArgs": [],
+  "sources": {
+    "tests/crispllvm/qualify-portable-browser.py": "1d4282bc92785e336c239ff17e9f8e772a136ae6a8b8973d2ba00e8a0d4b4282",
+    "tests/crispllvm/portable-browser-loader.mjs": "da953c73d1ed4446ff93359ffbf9904584971eee52659dd766d1b8221157f657",
+    "tests/crispllvm/portable-browser-worker.mjs": "99ca4a8cc7fde49fc0429724a039fdb703c0d38c5957502d7c20178b8a47c74a",
+    "tests/crispllvm/portable-scenarios.mjs": "8fcc74e6bf50f7ec7225894161ba3136d4fc8ce57347fe79a33b05442047f484",
+    "tests/crispllvm/portable-reference.mjs": "66138d53a791b6e5c49c591b0668e55712767dd433dc1af243a57a301d60b872",
+    "tests/crispllvm/fixtures.mjs": "572233c08fbed8a6e09cabf8a2d407139ea16c22125a3880cc6ef74bbd76991d",
+    "tests/crispllvm/arithmetic-fixtures.py": "2251455b52a18fa54f1eaea75d532ff2e31dd3eb910524bf3c4dced505b792df",
+    "tests/test_cgen_division.py": "c2826edcf63208ba42e4de9a0d8028992e8798061433814f969b506c93aef13d"
+  },
+  "offlineCompilationAndExecution": {
+    "page": {
+      "requests": 0,
+      "windows": 1,
+      "urls": []
+    },
+    "worker": {
+      "requests": 0,
+      "windows": 1,
+      "urls": []
+    }
+  },
+  "offlineScope": "browser-context request denial after each bulk page/worker preload; lifecycle loads remain online",
+  "version": "153.0",
+  "page": {
+    "results": [
+      {
+        "name": "hello",
+        "opt": "-O0",
+        "pass": true,
+        "sourceSha256": "8358b6d43ed662f1d1f8313ead50a183d39c17460f74c9c605ab91f1b3ef5007",
+        "cSha256": "5b5e9b30b173a4c79e5cd760ae3952e2086c6244ec3a60c8914c53e644f4d675",
+        "artifactSha256": "80e6923b4fd0bec8838e4e038bead83ca491782f9878e7e8d91021d9649cdb9c",
+        "artifactBytes": 5019,
+        "stdoutSha256": "bdf4842e0ccdccbe642a2634028b0ae5caaed1ad552a3df78ffd06ac8d646f2e",
+        "stdoutBytes": 15,
+        "exitCode": 0,
+        "vectorCount": 0,
+        "nativeCCompared": true,
+        "nativeReferenceExecuted": true,
+        "commands": {
+          "compile": [
+            "clang",
+            "--target=wasm32-wasip1",
+            "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+            "-mllvm",
+            "-wasm-enable-sjlj",
+            "-mexception-handling",
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv",
+            "-resource-dir",
+            "/resource",
+            "-fno-color-diagnostics",
+            "-O0",
+            "-c",
+            "program.c",
+            "-o",
+            "program.o"
+          ],
+          "link": [
+            "wasm-ld",
+            "-m",
+            "wasm32",
+            "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+            "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+            "program.o",
+            "-lsetjmp",
+            "-lc",
+            "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+            "--initial-memory=16777216",
+            "--max-memory=16777216",
+            "-z",
+            "stack-size=65536",
+            "-o",
+            "program.wasm"
+          ]
+        },
+        "contract": {
+          "profile": "embedded-console",
+          "model": "cgen64-le",
+          "target": "wasm32-wasi-console",
+          "cFlags": [
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv"
+          ],
+          "opt": "-O0",
+          "memoryBytes": 16777216,
+          "stackBytes": 65536,
+          "filesystem": false,
+          "arguments": false,
+          "boardCallbacks": false
+        },
+        "sourceContract": {
+          "schemaVersion": 1,
+          "profile": "embedded-console",
+          "artifact": "standalone-c",
+          "model": {
+            "name": "cgen64-le",
+            "pointerBits": 64,
+            "integerBits": [
+              8,
+              16,
+              32,
+              64
+            ],
+            "endianness": "little"
+          },
+          "configuration": {
+            "model": "cgen64-le",
+            "ramSize": 65536,
+            "noMain": false,
+            "noPosix": true,
+            "noArgs": true,
+            "withBrickwright": true
+          },
+          "runtime": {
+            "entry": "main(void)",
+            "arguments": "empty",
+            "files": "unavailable",
+            "allocator": "C calloc/free; ramSize bounds the LOMEM/HIMEM arena, not the C heap",
+            "callbacks": "console-provided-other-used-callbacks-host"
+          },
+          "nextStage": "compile-and-link-with-a-compatible-C-toolchain"
+        }
+      },
+      {
+        "name": "hello",
+        "opt": "-O2",
+        "pass": true,
+        "sourceSha256": "8358b6d43ed662f1d1f8313ead50a183d39c17460f74c9c605ab91f1b3ef5007",
+        "cSha256": "5b5e9b30b173a4c79e5cd760ae3952e2086c6244ec3a60c8914c53e644f4d675",
+        "artifactSha256": "c50d98628409bc08fd9801e2f2620bf5e789c4de762527c091883f95ef7d3a89",
+        "artifactBytes": 4459,
+        "stdoutSha256": "bdf4842e0ccdccbe642a2634028b0ae5caaed1ad552a3df78ffd06ac8d646f2e",
+        "stdoutBytes": 15,
+        "exitCode": 0,
+        "vectorCount": 0,
+        "nativeCCompared": true,
+        "nativeReferenceExecuted": true,
+        "commands": {
+          "compile": [
+            "clang",
+            "--target=wasm32-wasip1",
+            "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+            "-mllvm",
+            "-wasm-enable-sjlj",
+            "-mexception-handling",
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv",
+            "-resource-dir",
+            "/resource",
+            "-fno-color-diagnostics",
+            "-O2",
+            "-c",
+            "program.c",
+            "-o",
+            "program.o"
+          ],
+          "link": [
+            "wasm-ld",
+            "-m",
+            "wasm32",
+            "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+            "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+            "program.o",
+            "-lsetjmp",
+            "-lc",
+            "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+            "--initial-memory=16777216",
+            "--max-memory=16777216",
+            "-z",
+            "stack-size=65536",
+            "-o",
+            "program.wasm"
+          ]
+        },
+        "contract": {
+          "profile": "embedded-console",
+          "model": "cgen64-le",
+          "target": "wasm32-wasi-console",
+          "cFlags": [
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv"
+          ],
+          "opt": "-O2",
+          "memoryBytes": 16777216,
+          "stackBytes": 65536,
+          "filesystem": false,
+          "arguments": false,
+          "boardCallbacks": false
+        },
+        "sourceContract": {
+          "schemaVersion": 1,
+          "profile": "embedded-console",
+          "artifact": "standalone-c",
+          "model": {
+            "name": "cgen64-le",
+            "pointerBits": 64,
+            "integerBits": [
+              8,
+              16,
+              32,
+              64
+            ],
+            "endianness": "little"
+          },
+          "configuration": {
+            "model": "cgen64-le",
+            "ramSize": 65536,
+            "noMain": false,
+            "noPosix": true,
+            "noArgs": true,
+            "withBrickwright": true
+          },
+          "runtime": {
+            "entry": "main(void)",
+            "arguments": "empty",
+            "files": "unavailable",
+            "allocator": "C calloc/free; ramSize bounds the LOMEM/HIMEM arena, not the C heap",
+            "callbacks": "console-provided-other-used-callbacks-host"
+          },
+          "nextStage": "compile-and-link-with-a-compatible-C-toolchain"
+        }
+      },
+      {
+        "name": "pointers-and-widths",
+        "opt": "-O0",
+        "pass": true,
+        "sourceSha256": "bd8f9836a352de0cc44fa7a804c7e62512de7cae8c99b27c6dda49d10f33f0a4",
+        "cSha256": "811d22147b80a4d0d39b98849ca527a7eef37033a1acbee3417ee07b49f44ff1",
+        "artifactSha256": "0997f24059b9f703be1935904678a2831da6916d38065e6baf5cf96b59ee9094",
+        "artifactBytes": 9789,
+        "stdoutSha256": "9e9338e6bb1049f7058219e544c80541a433d8b9ab2b98078ae8dc54f2fa0ee4",
+        "stdoutBytes": 16,
+        "exitCode": 0,
+        "vectorCount": 0,
+        "nativeCCompared": true,
+        "nativeReferenceExecuted": true,
+        "commands": {
+          "compile": [
+            "clang",
+            "--target=wasm32-wasip1",
+            "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+            "-mllvm",
+            "-wasm-enable-sjlj",
+            "-mexception-handling",
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv",
+            "-resource-dir",
+            "/resource",
+            "-fno-color-diagnostics",
+            "-O0",
+            "-c",
+            "program.c",
+            "-o",
+            "program.o"
+          ],
+          "link": [
+            "wasm-ld",
+            "-m",
+            "wasm32",
+            "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+            "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+            "program.o",
+            "-lsetjmp",
+            "-lc",
+            "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+            "--initial-memory=16777216",
+            "--max-memory=16777216",
+            "-z",
+            "stack-size=65536",
+            "-o",
+            "program.wasm"
+          ]
+        },
+        "contract": {
+          "profile": "embedded-console",
+          "model": "cgen64-le",
+          "target": "wasm32-wasi-console",
+          "cFlags": [
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv"
+          ],
+          "opt": "-O0",
+          "memoryBytes": 16777216,
+          "stackBytes": 65536,
+          "filesystem": false,
+          "arguments": false,
+          "boardCallbacks": false
+        },
+        "sourceContract": {
+          "schemaVersion": 1,
+          "profile": "embedded-console",
+          "artifact": "standalone-c",
+          "model": {
+            "name": "cgen64-le",
+            "pointerBits": 64,
+            "integerBits": [
+              8,
+              16,
+              32,
+              64
+            ],
+            "endianness": "little"
+          },
+          "configuration": {
+            "model": "cgen64-le",
+            "ramSize": 65536,
+            "noMain": false,
+            "noPosix": true,
+            "noArgs": true,
+            "withBrickwright": true
+          },
+          "runtime": {
+            "entry": "main(void)",
+            "arguments": "empty",
+            "files": "unavailable",
+            "allocator": "C calloc/free; ramSize bounds the LOMEM/HIMEM arena, not the C heap",
+            "callbacks": "console-provided-other-used-callbacks-host"
+          },
+          "nextStage": "compile-and-link-with-a-compatible-C-toolchain"
+        }
+      },
+      {
+        "name": "pointers-and-widths",
+        "opt": "-O2",
+        "pass": true,
+        "sourceSha256": "bd8f9836a352de0cc44fa7a804c7e62512de7cae8c99b27c6dda49d10f33f0a4",
+        "cSha256": "811d22147b80a4d0d39b98849ca527a7eef37033a1acbee3417ee07b49f44ff1",
+        "artifactSha256": "f2ada226c0d0de191ba6f997ec0ae6e6bf7b818a2167e3990eefde9321ddf4b2",
+        "artifactBytes": 5920,
+        "stdoutSha256": "9e9338e6bb1049f7058219e544c80541a433d8b9ab2b98078ae8dc54f2fa0ee4",
+        "stdoutBytes": 16,
+        "exitCode": 0,
+        "vectorCount": 0,
+        "nativeCCompared": true,
+        "nativeReferenceExecuted": true,
+        "commands": {
+          "compile": [
+            "clang",
+            "--target=wasm32-wasip1",
+            "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+            "-mllvm",
+            "-wasm-enable-sjlj",
+            "-mexception-handling",
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv",
+            "-resource-dir",
+            "/resource",
+            "-fno-color-diagnostics",
+            "-O2",
+            "-c",
+            "program.c",
+            "-o",
+            "program.o"
+          ],
+          "link": [
+            "wasm-ld",
+            "-m",
+            "wasm32",
+            "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+            "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+            "program.o",
+            "-lsetjmp",
+            "-lc",
+            "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+            "--initial-memory=16777216",
+            "--max-memory=16777216",
+            "-z",
+            "stack-size=65536",
+            "-o",
+            "program.wasm"
+          ]
+        },
+        "contract": {
+          "profile": "embedded-console",
+          "model": "cgen64-le",
+          "target": "wasm32-wasi-console",
+          "cFlags": [
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv"
+          ],
+          "opt": "-O2",
+          "memoryBytes": 16777216,
+          "stackBytes": 65536,
+          "filesystem": false,
+          "arguments": false,
+          "boardCallbacks": false
+        },
+        "sourceContract": {
+          "schemaVersion": 1,
+          "profile": "embedded-console",
+          "artifact": "standalone-c",
+          "model": {
+            "name": "cgen64-le",
+            "pointerBits": 64,
+            "integerBits": [
+              8,
+              16,
+              32,
+              64
+            ],
+            "endianness": "little"
+          },
+          "configuration": {
+            "model": "cgen64-le",
+            "ramSize": 65536,
+            "noMain": false,
+            "noPosix": true,
+            "noArgs": true,
+            "withBrickwright": true
+          },
+          "runtime": {
+            "entry": "main(void)",
+            "arguments": "empty",
+            "files": "unavailable",
+            "allocator": "C calloc/free; ramSize bounds the LOMEM/HIMEM arena, not the C heap",
+            "callbacks": "console-provided-other-used-callbacks-host"
+          },
+          "nextStage": "compile-and-link-with-a-compatible-C-toolchain"
+        }
+      },
+      {
+        "name": "signed-console",
+        "opt": "-O0",
+        "pass": true,
+        "sourceSha256": "c2aafb9bb03293d8166a26c88b70588e3521b92526798f4f505124477c67cfdb",
+        "cSha256": "7c3427eb862d14bf9f06a294db102dc18910ebbff289f7908d226e5c6def899b",
+        "artifactSha256": "faaad22092eb9315aa5d95dea4b6560fe4c78a994abcbf74f40145c5ee746fbc",
+        "artifactBytes": 6063,
+        "stdoutSha256": "7e84e6967819fdc112a983553999ae3cc8c6e5f517641cc2061874471ca7a309",
+        "stdoutBytes": 39,
+        "exitCode": 0,
+        "vectorCount": 0,
+        "nativeCCompared": true,
+        "nativeReferenceExecuted": true,
+        "commands": {
+          "compile": [
+            "clang",
+            "--target=wasm32-wasip1",
+            "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+            "-mllvm",
+            "-wasm-enable-sjlj",
+            "-mexception-handling",
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv",
+            "-resource-dir",
+            "/resource",
+            "-fno-color-diagnostics",
+            "-O0",
+            "-c",
+            "program.c",
+            "-o",
+            "program.o"
+          ],
+          "link": [
+            "wasm-ld",
+            "-m",
+            "wasm32",
+            "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+            "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+            "program.o",
+            "-lsetjmp",
+            "-lc",
+            "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+            "--initial-memory=16777216",
+            "--max-memory=16777216",
+            "-z",
+            "stack-size=65536",
+            "-o",
+            "program.wasm"
+          ]
+        },
+        "contract": {
+          "profile": "embedded-console",
+          "model": "cgen64-le",
+          "target": "wasm32-wasi-console",
+          "cFlags": [
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv"
+          ],
+          "opt": "-O0",
+          "memoryBytes": 16777216,
+          "stackBytes": 65536,
+          "filesystem": false,
+          "arguments": false,
+          "boardCallbacks": false
+        },
+        "sourceContract": {
+          "schemaVersion": 1,
+          "profile": "embedded-console",
+          "artifact": "standalone-c",
+          "model": {
+            "name": "cgen64-le",
+            "pointerBits": 64,
+            "integerBits": [
+              8,
+              16,
+              32,
+              64
+            ],
+            "endianness": "little"
+          },
+          "configuration": {
+            "model": "cgen64-le",
+            "ramSize": 65536,
+            "noMain": false,
+            "noPosix": true,
+            "noArgs": true,
+            "withBrickwright": true
+          },
+          "runtime": {
+            "entry": "main(void)",
+            "arguments": "empty",
+            "files": "unavailable",
+            "allocator": "C calloc/free; ramSize bounds the LOMEM/HIMEM arena, not the C heap",
+            "callbacks": "console-provided-other-used-callbacks-host"
+          },
+          "nextStage": "compile-and-link-with-a-compatible-C-toolchain"
+        }
+      },
+      {
+        "name": "signed-console",
+        "opt": "-O2",
+        "pass": true,
+        "sourceSha256": "c2aafb9bb03293d8166a26c88b70588e3521b92526798f4f505124477c67cfdb",
+        "cSha256": "7c3427eb862d14bf9f06a294db102dc18910ebbff289f7908d226e5c6def899b",
+        "artifactSha256": "8c28e145bf10f3445de111475a93da8c37e89b6e903357444f9f860d8150b3e9",
+        "artifactBytes": 5020,
+        "stdoutSha256": "7e84e6967819fdc112a983553999ae3cc8c6e5f517641cc2061874471ca7a309",
+        "stdoutBytes": 39,
+        "exitCode": 0,
+        "vectorCount": 0,
+        "nativeCCompared": true,
+        "nativeReferenceExecuted": true,
+        "commands": {
+          "compile": [
+            "clang",
+            "--target=wasm32-wasip1",
+            "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+            "-mllvm",
+            "-wasm-enable-sjlj",
+            "-mexception-handling",
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv",
+            "-resource-dir",
+            "/resource",
+            "-fno-color-diagnostics",
+            "-O2",
+            "-c",
+            "program.c",
+            "-o",
+            "program.o"
+          ],
+          "link": [
+            "wasm-ld",
+            "-m",
+            "wasm32",
+            "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+            "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+            "program.o",
+            "-lsetjmp",
+            "-lc",
+            "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+            "--initial-memory=16777216",
+            "--max-memory=16777216",
+            "-z",
+            "stack-size=65536",
+            "-o",
+            "program.wasm"
+          ]
+        },
+        "contract": {
+          "profile": "embedded-console",
+          "model": "cgen64-le",
+          "target": "wasm32-wasi-console",
+          "cFlags": [
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv"
+          ],
+          "opt": "-O2",
+          "memoryBytes": 16777216,
+          "stackBytes": 65536,
+          "filesystem": false,
+          "arguments": false,
+          "boardCallbacks": false
+        },
+        "sourceContract": {
+          "schemaVersion": 1,
+          "profile": "embedded-console",
+          "artifact": "standalone-c",
+          "model": {
+            "name": "cgen64-le",
+            "pointerBits": 64,
+            "integerBits": [
+              8,
+              16,
+              32,
+              64
+            ],
+            "endianness": "little"
+          },
+          "configuration": {
+            "model": "cgen64-le",
+            "ramSize": 65536,
+            "noMain": false,
+            "noPosix": true,
+            "noArgs": true,
+            "withBrickwright": true
+          },
+          "runtime": {
+            "entry": "main(void)",
+            "arguments": "empty",
+            "files": "unavailable",
+            "allocator": "C calloc/free; ramSize bounds the LOMEM/HIMEM arena, not the C heap",
+            "callbacks": "console-provided-other-used-callbacks-host"
+          },
+          "nextStage": "compile-and-link-with-a-compatible-C-toolchain"
+        }
+      },
+      {
+        "name": "input-bytes-eof",
+        "opt": "-O0",
+        "pass": true,
+        "sourceSha256": "7a90a5dfaaa45e5425c072ac9b0c6600e145e73bd900d9753fcfd34484609e5e",
+        "cSha256": "49eed447f6bda31f2ea827001b61c58333e472b54c13cc8c1d9c63db94eeba93",
+        "artifactSha256": "b21823fb003e3f4b1e45f06c7f3d3dcda4f58a2b8badc709066c97ce0d51e915",
+        "artifactBytes": 7113,
+        "stdoutSha256": "56961cd2a5118a6c4b443912f1091dcbc7dccf31dd41cff11e3e78d70b5e7359",
+        "stdoutBytes": 18,
+        "exitCode": 0,
+        "vectorCount": 0,
+        "nativeCCompared": true,
+        "nativeReferenceExecuted": true,
+        "commands": {
+          "compile": [
+            "clang",
+            "--target=wasm32-wasip1",
+            "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+            "-mllvm",
+            "-wasm-enable-sjlj",
+            "-mexception-handling",
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv",
+            "-resource-dir",
+            "/resource",
+            "-fno-color-diagnostics",
+            "-O0",
+            "-c",
+            "program.c",
+            "-o",
+            "program.o"
+          ],
+          "link": [
+            "wasm-ld",
+            "-m",
+            "wasm32",
+            "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+            "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+            "program.o",
+            "-lsetjmp",
+            "-lc",
+            "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+            "--initial-memory=16777216",
+            "--max-memory=16777216",
+            "-z",
+            "stack-size=65536",
+            "-o",
+            "program.wasm"
+          ]
+        },
+        "contract": {
+          "profile": "embedded-console",
+          "model": "cgen64-le",
+          "target": "wasm32-wasi-console",
+          "cFlags": [
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv"
+          ],
+          "opt": "-O0",
+          "memoryBytes": 16777216,
+          "stackBytes": 65536,
+          "filesystem": false,
+          "arguments": false,
+          "boardCallbacks": false
+        },
+        "sourceContract": {
+          "schemaVersion": 1,
+          "profile": "embedded-console",
+          "artifact": "standalone-c",
+          "model": {
+            "name": "cgen64-le",
+            "pointerBits": 64,
+            "integerBits": [
+              8,
+              16,
+              32,
+              64
+            ],
+            "endianness": "little"
+          },
+          "configuration": {
+            "model": "cgen64-le",
+            "ramSize": 65536,
+            "noMain": false,
+            "noPosix": true,
+            "noArgs": true,
+            "withBrickwright": true
+          },
+          "runtime": {
+            "entry": "main(void)",
+            "arguments": "empty",
+            "files": "unavailable",
+            "allocator": "C calloc/free; ramSize bounds the LOMEM/HIMEM arena, not the C heap",
+            "callbacks": "console-provided-other-used-callbacks-host"
+          },
+          "nextStage": "compile-and-link-with-a-compatible-C-toolchain"
+        }
+      },
+      {
+        "name": "input-bytes-eof",
+        "opt": "-O2",
+        "pass": true,
+        "sourceSha256": "7a90a5dfaaa45e5425c072ac9b0c6600e145e73bd900d9753fcfd34484609e5e",
+        "cSha256": "49eed447f6bda31f2ea827001b61c58333e472b54c13cc8c1d9c63db94eeba93",
+        "artifactSha256": "916294384d3784ece390ccecdefe8760b5d7856445012f521a0f59d6ef3ac7bb",
+        "artifactBytes": 5686,
+        "stdoutSha256": "56961cd2a5118a6c4b443912f1091dcbc7dccf31dd41cff11e3e78d70b5e7359",
+        "stdoutBytes": 18,
+        "exitCode": 0,
+        "vectorCount": 0,
+        "nativeCCompared": true,
+        "nativeReferenceExecuted": true,
+        "commands": {
+          "compile": [
+            "clang",
+            "--target=wasm32-wasip1",
+            "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+            "-mllvm",
+            "-wasm-enable-sjlj",
+            "-mexception-handling",
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv",
+            "-resource-dir",
+            "/resource",
+            "-fno-color-diagnostics",
+            "-O2",
+            "-c",
+            "program.c",
+            "-o",
+            "program.o"
+          ],
+          "link": [
+            "wasm-ld",
+            "-m",
+            "wasm32",
+            "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+            "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+            "program.o",
+            "-lsetjmp",
+            "-lc",
+            "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+            "--initial-memory=16777216",
+            "--max-memory=16777216",
+            "-z",
+            "stack-size=65536",
+            "-o",
+            "program.wasm"
+          ]
+        },
+        "contract": {
+          "profile": "embedded-console",
+          "model": "cgen64-le",
+          "target": "wasm32-wasi-console",
+          "cFlags": [
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv"
+          ],
+          "opt": "-O2",
+          "memoryBytes": 16777216,
+          "stackBytes": 65536,
+          "filesystem": false,
+          "arguments": false,
+          "boardCallbacks": false
+        },
+        "sourceContract": {
+          "schemaVersion": 1,
+          "profile": "embedded-console",
+          "artifact": "standalone-c",
+          "model": {
+            "name": "cgen64-le",
+            "pointerBits": 64,
+            "integerBits": [
+              8,
+              16,
+              32,
+              64
+            ],
+            "endianness": "little"
+          },
+          "configuration": {
+            "model": "cgen64-le",
+            "ramSize": 65536,
+            "noMain": false,
+            "noPosix": true,
+            "noArgs": true,
+            "withBrickwright": true
+          },
+          "runtime": {
+            "entry": "main(void)",
+            "arguments": "empty",
+            "files": "unavailable",
+            "allocator": "C calloc/free; ramSize bounds the LOMEM/HIMEM arena, not the C heap",
+            "callbacks": "console-provided-other-used-callbacks-host"
+          },
+          "nextStage": "compile-and-link-with-a-compatible-C-toolchain"
+        }
+      },
+      {
+        "name": "empty-input-eof",
+        "opt": "-O0",
+        "pass": true,
+        "sourceSha256": "5fa93a4bf7f39f545147f287dba755f986865e465abc2a62b08a7adfb4619bf1",
+        "cSha256": "1ec505bceafec673b8eefa99a4cdca4f1e2604fd174ae9cf9251f2c257182252",
+        "artifactSha256": "5b0ea0d5a677f7181bea4b33890a88856baa063f0c5dfa6fe80b562155459cb7",
+        "artifactBytes": 6934,
+        "stdoutSha256": "a494305eb971fa6679f92b40576974f33f18db4d601784bd0f6bc1756e4930a1",
+        "stdoutBytes": 5,
+        "exitCode": 0,
+        "vectorCount": 0,
+        "nativeCCompared": true,
+        "nativeReferenceExecuted": true,
+        "commands": {
+          "compile": [
+            "clang",
+            "--target=wasm32-wasip1",
+            "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+            "-mllvm",
+            "-wasm-enable-sjlj",
+            "-mexception-handling",
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv",
+            "-resource-dir",
+            "/resource",
+            "-fno-color-diagnostics",
+            "-O0",
+            "-c",
+            "program.c",
+            "-o",
+            "program.o"
+          ],
+          "link": [
+            "wasm-ld",
+            "-m",
+            "wasm32",
+            "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+            "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+            "program.o",
+            "-lsetjmp",
+            "-lc",
+            "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+            "--initial-memory=16777216",
+            "--max-memory=16777216",
+            "-z",
+            "stack-size=65536",
+            "-o",
+            "program.wasm"
+          ]
+        },
+        "contract": {
+          "profile": "embedded-console",
+          "model": "cgen64-le",
+          "target": "wasm32-wasi-console",
+          "cFlags": [
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv"
+          ],
+          "opt": "-O0",
+          "memoryBytes": 16777216,
+          "stackBytes": 65536,
+          "filesystem": false,
+          "arguments": false,
+          "boardCallbacks": false
+        },
+        "sourceContract": {
+          "schemaVersion": 1,
+          "profile": "embedded-console",
+          "artifact": "standalone-c",
+          "model": {
+            "name": "cgen64-le",
+            "pointerBits": 64,
+            "integerBits": [
+              8,
+              16,
+              32,
+              64
+            ],
+            "endianness": "little"
+          },
+          "configuration": {
+            "model": "cgen64-le",
+            "ramSize": 65536,
+            "noMain": false,
+            "noPosix": true,
+            "noArgs": true,
+            "withBrickwright": true
+          },
+          "runtime": {
+            "entry": "main(void)",
+            "arguments": "empty",
+            "files": "unavailable",
+            "allocator": "C calloc/free; ramSize bounds the LOMEM/HIMEM arena, not the C heap",
+            "callbacks": "console-provided-other-used-callbacks-host"
+          },
+          "nextStage": "compile-and-link-with-a-compatible-C-toolchain"
+        }
+      },
+      {
+        "name": "empty-input-eof",
+        "opt": "-O2",
+        "pass": true,
+        "sourceSha256": "5fa93a4bf7f39f545147f287dba755f986865e465abc2a62b08a7adfb4619bf1",
+        "cSha256": "1ec505bceafec673b8eefa99a4cdca4f1e2604fd174ae9cf9251f2c257182252",
+        "artifactSha256": "1f613ef155b8cc1befeb09f8d1dfa2f0d6146c3a94f1158bb714985344460beb",
+        "artifactBytes": 5743,
+        "stdoutSha256": "a494305eb971fa6679f92b40576974f33f18db4d601784bd0f6bc1756e4930a1",
+        "stdoutBytes": 5,
+        "exitCode": 0,
+        "vectorCount": 0,
+        "nativeCCompared": true,
+        "nativeReferenceExecuted": true,
+        "commands": {
+          "compile": [
+            "clang",
+            "--target=wasm32-wasip1",
+            "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+            "-mllvm",
+            "-wasm-enable-sjlj",
+            "-mexception-handling",
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv",
+            "-resource-dir",
+            "/resource",
+            "-fno-color-diagnostics",
+            "-O2",
+            "-c",
+            "program.c",
+            "-o",
+            "program.o"
+          ],
+          "link": [
+            "wasm-ld",
+            "-m",
+            "wasm32",
+            "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+            "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+            "program.o",
+            "-lsetjmp",
+            "-lc",
+            "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+            "--initial-memory=16777216",
+            "--max-memory=16777216",
+            "-z",
+            "stack-size=65536",
+            "-o",
+            "program.wasm"
+          ]
+        },
+        "contract": {
+          "profile": "embedded-console",
+          "model": "cgen64-le",
+          "target": "wasm32-wasi-console",
+          "cFlags": [
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv"
+          ],
+          "opt": "-O2",
+          "memoryBytes": 16777216,
+          "stackBytes": 65536,
+          "filesystem": false,
+          "arguments": false,
+          "boardCallbacks": false
+        },
+        "sourceContract": {
+          "schemaVersion": 1,
+          "profile": "embedded-console",
+          "artifact": "standalone-c",
+          "model": {
+            "name": "cgen64-le",
+            "pointerBits": 64,
+            "integerBits": [
+              8,
+              16,
+              32,
+              64
+            ],
+            "endianness": "little"
+          },
+          "configuration": {
+            "model": "cgen64-le",
+            "ramSize": 65536,
+            "noMain": false,
+            "noPosix": true,
+            "noArgs": true,
+            "withBrickwright": true
+          },
+          "runtime": {
+            "entry": "main(void)",
+            "arguments": "empty",
+            "files": "unavailable",
+            "allocator": "C calloc/free; ramSize bounds the LOMEM/HIMEM arena, not the C heap",
+            "callbacks": "console-provided-other-used-callbacks-host"
+          },
+          "nextStage": "compile-and-link-with-a-compatible-C-toolchain"
+        }
+      },
+      {
+        "name": "byte-output",
+        "opt": "-O0",
+        "pass": true,
+        "sourceSha256": "a0b12af80f2486390483a326d110f31ab6978b125e6ac2ba9bfa2b902c188063",
+        "cSha256": "49fbc5b50664e151d272a88d1386c160d3bf3c0c3c5f4be0d539173528a1f489",
+        "artifactSha256": "fec88710b0962b8abedc3512a346806411f0cb47ce4368066b89f0f2bc8bee52",
+        "artifactBytes": 4859,
+        "stdoutSha256": "86c4664401a31696fce9f0ca20294f03cf9ce41664c19b5265cb23157ea02468",
+        "stdoutBytes": 4,
+        "exitCode": 0,
+        "vectorCount": 0,
+        "nativeCCompared": true,
+        "nativeReferenceExecuted": true,
+        "commands": {
+          "compile": [
+            "clang",
+            "--target=wasm32-wasip1",
+            "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+            "-mllvm",
+            "-wasm-enable-sjlj",
+            "-mexception-handling",
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv",
+            "-resource-dir",
+            "/resource",
+            "-fno-color-diagnostics",
+            "-O0",
+            "-c",
+            "program.c",
+            "-o",
+            "program.o"
+          ],
+          "link": [
+            "wasm-ld",
+            "-m",
+            "wasm32",
+            "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+            "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+            "program.o",
+            "-lsetjmp",
+            "-lc",
+            "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+            "--initial-memory=16777216",
+            "--max-memory=16777216",
+            "-z",
+            "stack-size=65536",
+            "-o",
+            "program.wasm"
+          ]
+        },
+        "contract": {
+          "profile": "embedded-console",
+          "model": "cgen64-le",
+          "target": "wasm32-wasi-console",
+          "cFlags": [
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv"
+          ],
+          "opt": "-O0",
+          "memoryBytes": 16777216,
+          "stackBytes": 65536,
+          "filesystem": false,
+          "arguments": false,
+          "boardCallbacks": false
+        },
+        "sourceContract": {
+          "schemaVersion": 1,
+          "profile": "embedded-console",
+          "artifact": "standalone-c",
+          "model": {
+            "name": "cgen64-le",
+            "pointerBits": 64,
+            "integerBits": [
+              8,
+              16,
+              32,
+              64
+            ],
+            "endianness": "little"
+          },
+          "configuration": {
+            "model": "cgen64-le",
+            "ramSize": 65536,
+            "noMain": false,
+            "noPosix": true,
+            "noArgs": true,
+            "withBrickwright": true
+          },
+          "runtime": {
+            "entry": "main(void)",
+            "arguments": "empty",
+            "files": "unavailable",
+            "allocator": "C calloc/free; ramSize bounds the LOMEM/HIMEM arena, not the C heap",
+            "callbacks": "console-provided-other-used-callbacks-host"
+          },
+          "nextStage": "compile-and-link-with-a-compatible-C-toolchain"
+        }
+      },
+      {
+        "name": "byte-output",
+        "opt": "-O2",
+        "pass": true,
+        "sourceSha256": "a0b12af80f2486390483a326d110f31ab6978b125e6ac2ba9bfa2b902c188063",
+        "cSha256": "49fbc5b50664e151d272a88d1386c160d3bf3c0c3c5f4be0d539173528a1f489",
+        "artifactSha256": "7ef653df99924f110c195c2239274e4036d432430e98783389d981f3fadf4a9a",
+        "artifactBytes": 4426,
+        "stdoutSha256": "86c4664401a31696fce9f0ca20294f03cf9ce41664c19b5265cb23157ea02468",
+        "stdoutBytes": 4,
+        "exitCode": 0,
+        "vectorCount": 0,
+        "nativeCCompared": true,
+        "nativeReferenceExecuted": true,
+        "commands": {
+          "compile": [
+            "clang",
+            "--target=wasm32-wasip1",
+            "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+            "-mllvm",
+            "-wasm-enable-sjlj",
+            "-mexception-handling",
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv",
+            "-resource-dir",
+            "/resource",
+            "-fno-color-diagnostics",
+            "-O2",
+            "-c",
+            "program.c",
+            "-o",
+            "program.o"
+          ],
+          "link": [
+            "wasm-ld",
+            "-m",
+            "wasm32",
+            "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+            "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+            "program.o",
+            "-lsetjmp",
+            "-lc",
+            "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+            "--initial-memory=16777216",
+            "--max-memory=16777216",
+            "-z",
+            "stack-size=65536",
+            "-o",
+            "program.wasm"
+          ]
+        },
+        "contract": {
+          "profile": "embedded-console",
+          "model": "cgen64-le",
+          "target": "wasm32-wasi-console",
+          "cFlags": [
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv"
+          ],
+          "opt": "-O2",
+          "memoryBytes": 16777216,
+          "stackBytes": 65536,
+          "filesystem": false,
+          "arguments": false,
+          "boardCallbacks": false
+        },
+        "sourceContract": {
+          "schemaVersion": 1,
+          "profile": "embedded-console",
+          "artifact": "standalone-c",
+          "model": {
+            "name": "cgen64-le",
+            "pointerBits": 64,
+            "integerBits": [
+              8,
+              16,
+              32,
+              64
+            ],
+            "endianness": "little"
+          },
+          "configuration": {
+            "model": "cgen64-le",
+            "ramSize": 65536,
+            "noMain": false,
+            "noPosix": true,
+            "noArgs": true,
+            "withBrickwright": true
+          },
+          "runtime": {
+            "entry": "main(void)",
+            "arguments": "empty",
+            "files": "unavailable",
+            "allocator": "C calloc/free; ramSize bounds the LOMEM/HIMEM arena, not the C heap",
+            "callbacks": "console-provided-other-used-callbacks-host"
+          },
+          "nextStage": "compile-and-link-with-a-compatible-C-toolchain"
+        }
+      },
+      {
+        "name": "allocation",
+        "opt": "-O0",
+        "pass": true,
+        "sourceSha256": "308a3b63d074610727ffea8ccb98d6ab1fb4162db0968cca701e622f8eb50b65",
+        "cSha256": "f89de9837bff11c39b82297761a4e136e22b695d565804472718d4062cfae3a3",
+        "artifactSha256": "2420bcb1d5242057d6975625014af5bd03599a048565145a5ba51121099b09ee",
+        "artifactBytes": 18387,
+        "stdoutSha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+        "stdoutBytes": 3,
+        "exitCode": 0,
+        "vectorCount": 0,
+        "nativeCCompared": true,
+        "nativeReferenceExecuted": true,
+        "commands": {
+          "compile": [
+            "clang",
+            "--target=wasm32-wasip1",
+            "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+            "-mllvm",
+            "-wasm-enable-sjlj",
+            "-mexception-handling",
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv",
+            "-resource-dir",
+            "/resource",
+            "-fno-color-diagnostics",
+            "-O0",
+            "-c",
+            "program.c",
+            "-o",
+            "program.o"
+          ],
+          "link": [
+            "wasm-ld",
+            "-m",
+            "wasm32",
+            "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+            "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+            "program.o",
+            "-lsetjmp",
+            "-lc",
+            "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+            "--initial-memory=16777216",
+            "--max-memory=16777216",
+            "-z",
+            "stack-size=65536",
+            "-o",
+            "program.wasm"
+          ]
+        },
+        "contract": {
+          "profile": "embedded-console",
+          "model": "cgen64-le",
+          "target": "wasm32-wasi-console",
+          "cFlags": [
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv"
+          ],
+          "opt": "-O0",
+          "memoryBytes": 16777216,
+          "stackBytes": 65536,
+          "filesystem": false,
+          "arguments": false,
+          "boardCallbacks": false
+        },
+        "sourceContract": {
+          "schemaVersion": 1,
+          "profile": "embedded-console",
+          "artifact": "standalone-c",
+          "model": {
+            "name": "cgen64-le",
+            "pointerBits": 64,
+            "integerBits": [
+              8,
+              16,
+              32,
+              64
+            ],
+            "endianness": "little"
+          },
+          "configuration": {
+            "model": "cgen64-le",
+            "ramSize": 65536,
+            "noMain": false,
+            "noPosix": true,
+            "noArgs": true,
+            "withBrickwright": true
+          },
+          "runtime": {
+            "entry": "main(void)",
+            "arguments": "empty",
+            "files": "unavailable",
+            "allocator": "C calloc/free; ramSize bounds the LOMEM/HIMEM arena, not the C heap",
+            "callbacks": "console-provided-other-used-callbacks-host"
+          },
+          "nextStage": "compile-and-link-with-a-compatible-C-toolchain"
+        }
+      },
+      {
+        "name": "allocation",
+        "opt": "-O2",
+        "pass": true,
+        "sourceSha256": "308a3b63d074610727ffea8ccb98d6ab1fb4162db0968cca701e622f8eb50b65",
+        "cSha256": "f89de9837bff11c39b82297761a4e136e22b695d565804472718d4062cfae3a3",
+        "artifactSha256": "47d336df13c0aabc0c4218ed55b8367d7f2cdfecde3292cdc4030977cac71861",
+        "artifactBytes": 15338,
+        "stdoutSha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+        "stdoutBytes": 3,
+        "exitCode": 0,
+        "vectorCount": 0,
+        "nativeCCompared": true,
+        "nativeReferenceExecuted": true,
+        "commands": {
+          "compile": [
+            "clang",
+            "--target=wasm32-wasip1",
+            "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+            "-mllvm",
+            "-wasm-enable-sjlj",
+            "-mexception-handling",
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv",
+            "-resource-dir",
+            "/resource",
+            "-fno-color-diagnostics",
+            "-O2",
+            "-c",
+            "program.c",
+            "-o",
+            "program.o"
+          ],
+          "link": [
+            "wasm-ld",
+            "-m",
+            "wasm32",
+            "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+            "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+            "program.o",
+            "-lsetjmp",
+            "-lc",
+            "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+            "--initial-memory=16777216",
+            "--max-memory=16777216",
+            "-z",
+            "stack-size=65536",
+            "-o",
+            "program.wasm"
+          ]
+        },
+        "contract": {
+          "profile": "embedded-console",
+          "model": "cgen64-le",
+          "target": "wasm32-wasi-console",
+          "cFlags": [
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv"
+          ],
+          "opt": "-O2",
+          "memoryBytes": 16777216,
+          "stackBytes": 65536,
+          "filesystem": false,
+          "arguments": false,
+          "boardCallbacks": false
+        },
+        "sourceContract": {
+          "schemaVersion": 1,
+          "profile": "embedded-console",
+          "artifact": "standalone-c",
+          "model": {
+            "name": "cgen64-le",
+            "pointerBits": 64,
+            "integerBits": [
+              8,
+              16,
+              32,
+              64
+            ],
+            "endianness": "little"
+          },
+          "configuration": {
+            "model": "cgen64-le",
+            "ramSize": 65536,
+            "noMain": false,
+            "noPosix": true,
+            "noArgs": true,
+            "withBrickwright": true
+          },
+          "runtime": {
+            "entry": "main(void)",
+            "arguments": "empty",
+            "files": "unavailable",
+            "allocator": "C calloc/free; ramSize bounds the LOMEM/HIMEM arena, not the C heap",
+            "callbacks": "console-provided-other-used-callbacks-host"
+          },
+          "nextStage": "compile-and-link-with-a-compatible-C-toolchain"
+        }
+      },
+      {
+        "name": "error-exit",
+        "opt": "-O0",
+        "pass": true,
+        "sourceSha256": "2c6f890ef55abe7388c92a534009dcb53bccc3400689b0114bbbc221e30c4574",
+        "cSha256": "ab8f0e45c62fb6380078b8fddd63fd718c366e6fabd75288e0e7a54ebb1f977c",
+        "artifactSha256": "687d799ce8f8cf60c96d4684ebe9eab29f5b8194da33a00b9fd3143867026a9b",
+        "artifactBytes": 5200,
+        "stdoutSha256": "0348d7c87547cf5b9564e1b74bdb63091f12c55f40a557e653f43497ac8e6455",
+        "stdoutBytes": 12,
+        "exitCode": 1,
+        "vectorCount": 0,
+        "nativeCCompared": true,
+        "nativeReferenceExecuted": true,
+        "commands": {
+          "compile": [
+            "clang",
+            "--target=wasm32-wasip1",
+            "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+            "-mllvm",
+            "-wasm-enable-sjlj",
+            "-mexception-handling",
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv",
+            "-resource-dir",
+            "/resource",
+            "-fno-color-diagnostics",
+            "-O0",
+            "-c",
+            "program.c",
+            "-o",
+            "program.o"
+          ],
+          "link": [
+            "wasm-ld",
+            "-m",
+            "wasm32",
+            "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+            "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+            "program.o",
+            "-lsetjmp",
+            "-lc",
+            "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+            "--initial-memory=16777216",
+            "--max-memory=16777216",
+            "-z",
+            "stack-size=65536",
+            "-o",
+            "program.wasm"
+          ]
+        },
+        "contract": {
+          "profile": "embedded-console",
+          "model": "cgen64-le",
+          "target": "wasm32-wasi-console",
+          "cFlags": [
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv"
+          ],
+          "opt": "-O0",
+          "memoryBytes": 16777216,
+          "stackBytes": 65536,
+          "filesystem": false,
+          "arguments": false,
+          "boardCallbacks": false
+        },
+        "sourceContract": {
+          "schemaVersion": 1,
+          "profile": "embedded-console",
+          "artifact": "standalone-c",
+          "model": {
+            "name": "cgen64-le",
+            "pointerBits": 64,
+            "integerBits": [
+              8,
+              16,
+              32,
+              64
+            ],
+            "endianness": "little"
+          },
+          "configuration": {
+            "model": "cgen64-le",
+            "ramSize": 65536,
+            "noMain": false,
+            "noPosix": true,
+            "noArgs": true,
+            "withBrickwright": true
+          },
+          "runtime": {
+            "entry": "main(void)",
+            "arguments": "empty",
+            "files": "unavailable",
+            "allocator": "C calloc/free; ramSize bounds the LOMEM/HIMEM arena, not the C heap",
+            "callbacks": "console-provided-other-used-callbacks-host"
+          },
+          "nextStage": "compile-and-link-with-a-compatible-C-toolchain"
+        }
+      },
+      {
+        "name": "error-exit",
+        "opt": "-O2",
+        "pass": true,
+        "sourceSha256": "2c6f890ef55abe7388c92a534009dcb53bccc3400689b0114bbbc221e30c4574",
+        "cSha256": "ab8f0e45c62fb6380078b8fddd63fd718c366e6fabd75288e0e7a54ebb1f977c",
+        "artifactSha256": "33d66021b52ba3f8890e23ba2212f21bf0c4a9209c4c397f5145dd6cf19ea0af",
+        "artifactBytes": 4514,
+        "stdoutSha256": "0348d7c87547cf5b9564e1b74bdb63091f12c55f40a557e653f43497ac8e6455",
+        "stdoutBytes": 12,
+        "exitCode": 1,
+        "vectorCount": 0,
+        "nativeCCompared": true,
+        "nativeReferenceExecuted": true,
+        "commands": {
+          "compile": [
+            "clang",
+            "--target=wasm32-wasip1",
+            "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+            "-mllvm",
+            "-wasm-enable-sjlj",
+            "-mexception-handling",
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv",
+            "-resource-dir",
+            "/resource",
+            "-fno-color-diagnostics",
+            "-O2",
+            "-c",
+            "program.c",
+            "-o",
+            "program.o"
+          ],
+          "link": [
+            "wasm-ld",
+            "-m",
+            "wasm32",
+            "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+            "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+            "program.o",
+            "-lsetjmp",
+            "-lc",
+            "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+            "--initial-memory=16777216",
+            "--max-memory=16777216",
+            "-z",
+            "stack-size=65536",
+            "-o",
+            "program.wasm"
+          ]
+        },
+        "contract": {
+          "profile": "embedded-console",
+          "model": "cgen64-le",
+          "target": "wasm32-wasi-console",
+          "cFlags": [
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv"
+          ],
+          "opt": "-O2",
+          "memoryBytes": 16777216,
+          "stackBytes": 65536,
+          "filesystem": false,
+          "arguments": false,
+          "boardCallbacks": false
+        },
+        "sourceContract": {
+          "schemaVersion": 1,
+          "profile": "embedded-console",
+          "artifact": "standalone-c",
+          "model": {
+            "name": "cgen64-le",
+            "pointerBits": 64,
+            "integerBits": [
+              8,
+              16,
+              32,
+              64
+            ],
+            "endianness": "little"
+          },
+          "configuration": {
+            "model": "cgen64-le",
+            "ramSize": 65536,
+            "noMain": false,
+            "noPosix": true,
+            "noArgs": true,
+            "withBrickwright": true
+          },
+          "runtime": {
+            "entry": "main(void)",
+            "arguments": "empty",
+            "files": "unavailable",
+            "allocator": "C calloc/free; ramSize bounds the LOMEM/HIMEM arena, not the C heap",
+            "callbacks": "console-provided-other-used-callbacks-host"
+          },
+          "nextStage": "compile-and-link-with-a-compatible-C-toolchain"
+        }
+      },
+      {
+        "name": "bounded-heap",
+        "opt": "-O0",
+        "pass": true,
+        "sourceSha256": "07280663f802ad4e0742501f54c8a72cf5e1e84e6fb1ddabd7b1560ba66a747f",
+        "cSha256": "f65e004f2833ca55024581b83121d45df105cdf3ecb0535721bfc5c1699a8da4",
+        "artifactSha256": "d6bd0ed26f2e9dd0a16521e9646ef42fb50cf6ebc64f7f3b49dbe2b0848f0a04",
+        "artifactBytes": 13394,
+        "stdoutSha256": "922c414eab55ae30bad0969c8d418696a9157586f79784b467c5fc237e658c55",
+        "stdoutBytes": 19,
+        "exitCode": 0,
+        "vectorCount": 0,
+        "nativeCCompared": true,
+        "nativeReferenceExecuted": false,
+        "commands": {
+          "compile": [
+            "clang",
+            "--target=wasm32-wasip1",
+            "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+            "-mllvm",
+            "-wasm-enable-sjlj",
+            "-mexception-handling",
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv",
+            "-resource-dir",
+            "/resource",
+            "-fno-color-diagnostics",
+            "-O0",
+            "-c",
+            "program.c",
+            "-o",
+            "program.o"
+          ],
+          "link": [
+            "wasm-ld",
+            "-m",
+            "wasm32",
+            "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+            "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+            "program.o",
+            "-lsetjmp",
+            "-lc",
+            "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+            "--initial-memory=16777216",
+            "--max-memory=16777216",
+            "-z",
+            "stack-size=65536",
+            "-o",
+            "program.wasm"
+          ]
+        },
+        "contract": {
+          "profile": "embedded-console",
+          "model": "cgen64-le",
+          "target": "wasm32-wasi-console",
+          "cFlags": [
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv"
+          ],
+          "opt": "-O0",
+          "memoryBytes": 16777216,
+          "stackBytes": 65536,
+          "filesystem": false,
+          "arguments": false,
+          "boardCallbacks": false
+        },
+        "sourceContract": {
+          "schemaVersion": 1,
+          "profile": "embedded-console",
+          "artifact": "standalone-c",
+          "model": {
+            "name": "cgen64-le",
+            "pointerBits": 64,
+            "integerBits": [
+              8,
+              16,
+              32,
+              64
+            ],
+            "endianness": "little"
+          },
+          "configuration": {
+            "model": "cgen64-le",
+            "ramSize": 65536,
+            "noMain": false,
+            "noPosix": true,
+            "noArgs": true,
+            "withBrickwright": true
+          },
+          "runtime": {
+            "entry": "main(void)",
+            "arguments": "empty",
+            "files": "unavailable",
+            "allocator": "C calloc/free; ramSize bounds the LOMEM/HIMEM arena, not the C heap",
+            "callbacks": "console-provided-other-used-callbacks-host"
+          },
+          "nextStage": "compile-and-link-with-a-compatible-C-toolchain"
+        }
+      },
+      {
+        "name": "bounded-heap",
+        "opt": "-O2",
+        "pass": true,
+        "sourceSha256": "07280663f802ad4e0742501f54c8a72cf5e1e84e6fb1ddabd7b1560ba66a747f",
+        "cSha256": "f65e004f2833ca55024581b83121d45df105cdf3ecb0535721bfc5c1699a8da4",
+        "artifactSha256": "423f3057aabcb91652d40c5af34371bf3cb81c333b5b08de9e0ec4994eb80283",
+        "artifactBytes": 12839,
+        "stdoutSha256": "922c414eab55ae30bad0969c8d418696a9157586f79784b467c5fc237e658c55",
+        "stdoutBytes": 19,
+        "exitCode": 0,
+        "vectorCount": 0,
+        "nativeCCompared": true,
+        "nativeReferenceExecuted": false,
+        "commands": {
+          "compile": [
+            "clang",
+            "--target=wasm32-wasip1",
+            "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+            "-mllvm",
+            "-wasm-enable-sjlj",
+            "-mexception-handling",
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv",
+            "-resource-dir",
+            "/resource",
+            "-fno-color-diagnostics",
+            "-O2",
+            "-c",
+            "program.c",
+            "-o",
+            "program.o"
+          ],
+          "link": [
+            "wasm-ld",
+            "-m",
+            "wasm32",
+            "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+            "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+            "program.o",
+            "-lsetjmp",
+            "-lc",
+            "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+            "--initial-memory=16777216",
+            "--max-memory=16777216",
+            "-z",
+            "stack-size=65536",
+            "-o",
+            "program.wasm"
+          ]
+        },
+        "contract": {
+          "profile": "embedded-console",
+          "model": "cgen64-le",
+          "target": "wasm32-wasi-console",
+          "cFlags": [
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv"
+          ],
+          "opt": "-O2",
+          "memoryBytes": 16777216,
+          "stackBytes": 65536,
+          "filesystem": false,
+          "arguments": false,
+          "boardCallbacks": false
+        },
+        "sourceContract": {
+          "schemaVersion": 1,
+          "profile": "embedded-console",
+          "artifact": "standalone-c",
+          "model": {
+            "name": "cgen64-le",
+            "pointerBits": 64,
+            "integerBits": [
+              8,
+              16,
+              32,
+              64
+            ],
+            "endianness": "little"
+          },
+          "configuration": {
+            "model": "cgen64-le",
+            "ramSize": 65536,
+            "noMain": false,
+            "noPosix": true,
+            "noArgs": true,
+            "withBrickwright": true
+          },
+          "runtime": {
+            "entry": "main(void)",
+            "arguments": "empty",
+            "files": "unavailable",
+            "allocator": "C calloc/free; ramSize bounds the LOMEM/HIMEM arena, not the C heap",
+            "callbacks": "console-provided-other-used-callbacks-host"
+          },
+          "nextStage": "compile-and-link-with-a-compatible-C-toolchain"
+        }
+      },
+      {
+        "name": "source-local-include",
+        "opt": "-O0",
+        "pass": true,
+        "sourceSha256": "34cad1e9b380e783886e768030fa089c3250c00b7c49b30a958b05e4cceb3a73",
+        "cSha256": "deed35413d6a9635a4367c960a7d509f17083809189e96c48bf5ce2814b4dd09",
+        "artifactSha256": "a60fb033b1733405849bf88c060b3890a244c0f4d54b10d38b98164c5486eb57",
+        "artifactBytes": 7267,
+        "stdoutSha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+        "stdoutBytes": 3,
+        "exitCode": 0,
+        "vectorCount": 0,
+        "nativeCCompared": true,
+        "nativeReferenceExecuted": true,
+        "commands": {
+          "compile": [
+            "clang",
+            "--target=wasm32-wasip1",
+            "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+            "-mllvm",
+            "-wasm-enable-sjlj",
+            "-mexception-handling",
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv",
+            "-resource-dir",
+            "/resource",
+            "-fno-color-diagnostics",
+            "-O0",
+            "-c",
+            "program.c",
+            "-o",
+            "program.o"
+          ],
+          "link": [
+            "wasm-ld",
+            "-m",
+            "wasm32",
+            "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+            "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+            "program.o",
+            "-lsetjmp",
+            "-lc",
+            "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+            "--initial-memory=16777216",
+            "--max-memory=16777216",
+            "-z",
+            "stack-size=65536",
+            "-o",
+            "program.wasm"
+          ]
+        },
+        "contract": {
+          "profile": "embedded-console",
+          "model": "cgen64-le",
+          "target": "wasm32-wasi-console",
+          "cFlags": [
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv"
+          ],
+          "opt": "-O0",
+          "memoryBytes": 16777216,
+          "stackBytes": 65536,
+          "filesystem": false,
+          "arguments": false,
+          "boardCallbacks": false
+        },
+        "sourceContract": {
+          "schemaVersion": 1,
+          "profile": "embedded-console",
+          "artifact": "standalone-c",
+          "model": {
+            "name": "cgen64-le",
+            "pointerBits": 64,
+            "integerBits": [
+              8,
+              16,
+              32,
+              64
+            ],
+            "endianness": "little"
+          },
+          "configuration": {
+            "model": "cgen64-le",
+            "ramSize": 65536,
+            "noMain": false,
+            "noPosix": true,
+            "noArgs": true,
+            "withBrickwright": true
+          },
+          "runtime": {
+            "entry": "main(void)",
+            "arguments": "empty",
+            "files": "unavailable",
+            "allocator": "C calloc/free; ramSize bounds the LOMEM/HIMEM arena, not the C heap",
+            "callbacks": "console-provided-other-used-callbacks-host"
+          },
+          "nextStage": "compile-and-link-with-a-compatible-C-toolchain"
+        }
+      },
+      {
+        "name": "source-local-include",
+        "opt": "-O2",
+        "pass": true,
+        "sourceSha256": "34cad1e9b380e783886e768030fa089c3250c00b7c49b30a958b05e4cceb3a73",
+        "cSha256": "deed35413d6a9635a4367c960a7d509f17083809189e96c48bf5ce2814b4dd09",
+        "artifactSha256": "de2b6cbee1c65c426027e5994502407ae0f3244a8cb15357a7a5e078b548342a",
+        "artifactBytes": 4933,
+        "stdoutSha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+        "stdoutBytes": 3,
+        "exitCode": 0,
+        "vectorCount": 0,
+        "nativeCCompared": true,
+        "nativeReferenceExecuted": true,
+        "commands": {
+          "compile": [
+            "clang",
+            "--target=wasm32-wasip1",
+            "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+            "-mllvm",
+            "-wasm-enable-sjlj",
+            "-mexception-handling",
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv",
+            "-resource-dir",
+            "/resource",
+            "-fno-color-diagnostics",
+            "-O2",
+            "-c",
+            "program.c",
+            "-o",
+            "program.o"
+          ],
+          "link": [
+            "wasm-ld",
+            "-m",
+            "wasm32",
+            "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+            "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+            "program.o",
+            "-lsetjmp",
+            "-lc",
+            "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+            "--initial-memory=16777216",
+            "--max-memory=16777216",
+            "-z",
+            "stack-size=65536",
+            "-o",
+            "program.wasm"
+          ]
+        },
+        "contract": {
+          "profile": "embedded-console",
+          "model": "cgen64-le",
+          "target": "wasm32-wasi-console",
+          "cFlags": [
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv"
+          ],
+          "opt": "-O2",
+          "memoryBytes": 16777216,
+          "stackBytes": 65536,
+          "filesystem": false,
+          "arguments": false,
+          "boardCallbacks": false
+        },
+        "sourceContract": {
+          "schemaVersion": 1,
+          "profile": "embedded-console",
+          "artifact": "standalone-c",
+          "model": {
+            "name": "cgen64-le",
+            "pointerBits": 64,
+            "integerBits": [
+              8,
+              16,
+              32,
+              64
+            ],
+            "endianness": "little"
+          },
+          "configuration": {
+            "model": "cgen64-le",
+            "ramSize": 65536,
+            "noMain": false,
+            "noPosix": true,
+            "noArgs": true,
+            "withBrickwright": true
+          },
+          "runtime": {
+            "entry": "main(void)",
+            "arguments": "empty",
+            "files": "unavailable",
+            "allocator": "C calloc/free; ramSize bounds the LOMEM/HIMEM arena, not the C heap",
+            "callbacks": "console-provided-other-used-callbacks-host"
+          },
+          "nextStage": "compile-and-link-with-a-compatible-C-toolchain"
+        }
+      },
+      {
+        "name": "ordered-includes",
+        "opt": "-O0",
+        "pass": true,
+        "sourceSha256": "837a3015ed74b37d79b4f70cc5865ad32edeeab58578d6c363e5a5f119ffbb92",
+        "cSha256": "deed35413d6a9635a4367c960a7d509f17083809189e96c48bf5ce2814b4dd09",
+        "artifactSha256": "a60fb033b1733405849bf88c060b3890a244c0f4d54b10d38b98164c5486eb57",
+        "artifactBytes": 7267,
+        "stdoutSha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+        "stdoutBytes": 3,
+        "exitCode": 0,
+        "vectorCount": 0,
+        "nativeCCompared": true,
+        "nativeReferenceExecuted": true,
+        "commands": {
+          "compile": [
+            "clang",
+            "--target=wasm32-wasip1",
+            "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+            "-mllvm",
+            "-wasm-enable-sjlj",
+            "-mexception-handling",
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv",
+            "-resource-dir",
+            "/resource",
+            "-fno-color-diagnostics",
+            "-O0",
+            "-c",
+            "program.c",
+            "-o",
+            "program.o"
+          ],
+          "link": [
+            "wasm-ld",
+            "-m",
+            "wasm32",
+            "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+            "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+            "program.o",
+            "-lsetjmp",
+            "-lc",
+            "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+            "--initial-memory=16777216",
+            "--max-memory=16777216",
+            "-z",
+            "stack-size=65536",
+            "-o",
+            "program.wasm"
+          ]
+        },
+        "contract": {
+          "profile": "embedded-console",
+          "model": "cgen64-le",
+          "target": "wasm32-wasi-console",
+          "cFlags": [
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv"
+          ],
+          "opt": "-O0",
+          "memoryBytes": 16777216,
+          "stackBytes": 65536,
+          "filesystem": false,
+          "arguments": false,
+          "boardCallbacks": false
+        },
+        "sourceContract": {
+          "schemaVersion": 1,
+          "profile": "embedded-console",
+          "artifact": "standalone-c",
+          "model": {
+            "name": "cgen64-le",
+            "pointerBits": 64,
+            "integerBits": [
+              8,
+              16,
+              32,
+              64
+            ],
+            "endianness": "little"
+          },
+          "configuration": {
+            "model": "cgen64-le",
+            "ramSize": 65536,
+            "noMain": false,
+            "noPosix": true,
+            "noArgs": true,
+            "withBrickwright": true
+          },
+          "runtime": {
+            "entry": "main(void)",
+            "arguments": "empty",
+            "files": "unavailable",
+            "allocator": "C calloc/free; ramSize bounds the LOMEM/HIMEM arena, not the C heap",
+            "callbacks": "console-provided-other-used-callbacks-host"
+          },
+          "nextStage": "compile-and-link-with-a-compatible-C-toolchain"
+        }
+      },
+      {
+        "name": "ordered-includes",
+        "opt": "-O2",
+        "pass": true,
+        "sourceSha256": "837a3015ed74b37d79b4f70cc5865ad32edeeab58578d6c363e5a5f119ffbb92",
+        "cSha256": "deed35413d6a9635a4367c960a7d509f17083809189e96c48bf5ce2814b4dd09",
+        "artifactSha256": "de2b6cbee1c65c426027e5994502407ae0f3244a8cb15357a7a5e078b548342a",
+        "artifactBytes": 4933,
+        "stdoutSha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+        "stdoutBytes": 3,
+        "exitCode": 0,
+        "vectorCount": 0,
+        "nativeCCompared": true,
+        "nativeReferenceExecuted": true,
+        "commands": {
+          "compile": [
+            "clang",
+            "--target=wasm32-wasip1",
+            "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+            "-mllvm",
+            "-wasm-enable-sjlj",
+            "-mexception-handling",
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv",
+            "-resource-dir",
+            "/resource",
+            "-fno-color-diagnostics",
+            "-O2",
+            "-c",
+            "program.c",
+            "-o",
+            "program.o"
+          ],
+          "link": [
+            "wasm-ld",
+            "-m",
+            "wasm32",
+            "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+            "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+            "program.o",
+            "-lsetjmp",
+            "-lc",
+            "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+            "--initial-memory=16777216",
+            "--max-memory=16777216",
+            "-z",
+            "stack-size=65536",
+            "-o",
+            "program.wasm"
+          ]
+        },
+        "contract": {
+          "profile": "embedded-console",
+          "model": "cgen64-le",
+          "target": "wasm32-wasi-console",
+          "cFlags": [
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv"
+          ],
+          "opt": "-O2",
+          "memoryBytes": 16777216,
+          "stackBytes": 65536,
+          "filesystem": false,
+          "arguments": false,
+          "boardCallbacks": false
+        },
+        "sourceContract": {
+          "schemaVersion": 1,
+          "profile": "embedded-console",
+          "artifact": "standalone-c",
+          "model": {
+            "name": "cgen64-le",
+            "pointerBits": 64,
+            "integerBits": [
+              8,
+              16,
+              32,
+              64
+            ],
+            "endianness": "little"
+          },
+          "configuration": {
+            "model": "cgen64-le",
+            "ramSize": 65536,
+            "noMain": false,
+            "noPosix": true,
+            "noArgs": true,
+            "withBrickwright": true
+          },
+          "runtime": {
+            "entry": "main(void)",
+            "arguments": "empty",
+            "files": "unavailable",
+            "allocator": "C calloc/free; ramSize bounds the LOMEM/HIMEM arena, not the C heap",
+            "callbacks": "console-provided-other-used-callbacks-host"
+          },
+          "nextStage": "compile-and-link-with-a-compatible-C-toolchain"
+        }
+      },
+      {
+        "name": "explicit-arena",
+        "opt": "-O0",
+        "pass": true,
+        "sourceSha256": "1c7e6aa805a8d0371d2f3b67d7ba7df93d70256f58d700995db98ab14e9ac732",
+        "cSha256": "4dca42fc77fd7f87bd038805cb690ead4f47ae156b7dd895e5586b17dfa78a43",
+        "artifactSha256": "4207406c6be0d6efbc53f81ddd408239a06282fff7cbc4d67020a71f5f506721",
+        "artifactBytes": 5065,
+        "stdoutSha256": "13b3bb724856580bc1a38b5fad9b1f6ff13b6bfa0b3b4de80af9659cb33d862b",
+        "stdoutBytes": 10,
+        "exitCode": 0,
+        "vectorCount": 0,
+        "nativeCCompared": true,
+        "nativeReferenceExecuted": true,
+        "commands": {
+          "compile": [
+            "clang",
+            "--target=wasm32-wasip1",
+            "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+            "-mllvm",
+            "-wasm-enable-sjlj",
+            "-mexception-handling",
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv",
+            "-resource-dir",
+            "/resource",
+            "-fno-color-diagnostics",
+            "-O0",
+            "-c",
+            "program.c",
+            "-o",
+            "program.o"
+          ],
+          "link": [
+            "wasm-ld",
+            "-m",
+            "wasm32",
+            "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+            "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+            "program.o",
+            "-lsetjmp",
+            "-lc",
+            "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+            "--initial-memory=16777216",
+            "--max-memory=16777216",
+            "-z",
+            "stack-size=65536",
+            "-o",
+            "program.wasm"
+          ]
+        },
+        "contract": {
+          "profile": "embedded-console",
+          "model": "cgen64-le",
+          "target": "wasm32-wasi-console",
+          "cFlags": [
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv"
+          ],
+          "opt": "-O0",
+          "memoryBytes": 16777216,
+          "stackBytes": 65536,
+          "filesystem": false,
+          "arguments": false,
+          "boardCallbacks": false
+        },
+        "sourceContract": {
+          "schemaVersion": 1,
+          "profile": "embedded-console",
+          "artifact": "standalone-c",
+          "model": {
+            "name": "cgen64-le",
+            "pointerBits": 64,
+            "integerBits": [
+              8,
+              16,
+              32,
+              64
+            ],
+            "endianness": "little"
+          },
+          "configuration": {
+            "model": "cgen64-le",
+            "ramSize": 256,
+            "noMain": false,
+            "noPosix": true,
+            "noArgs": true,
+            "withBrickwright": true
+          },
+          "runtime": {
+            "entry": "main(void)",
+            "arguments": "empty",
+            "files": "unavailable",
+            "allocator": "C calloc/free; ramSize bounds the LOMEM/HIMEM arena, not the C heap",
+            "callbacks": "console-provided-other-used-callbacks-host"
+          },
+          "nextStage": "compile-and-link-with-a-compatible-C-toolchain"
+        }
+      },
+      {
+        "name": "explicit-arena",
+        "opt": "-O2",
+        "pass": true,
+        "sourceSha256": "1c7e6aa805a8d0371d2f3b67d7ba7df93d70256f58d700995db98ab14e9ac732",
+        "cSha256": "4dca42fc77fd7f87bd038805cb690ead4f47ae156b7dd895e5586b17dfa78a43",
+        "artifactSha256": "20df9dced04fd0565945701dc8bd5a19332ca42e6bf76c32ab250b471a253974",
+        "artifactBytes": 4509,
+        "stdoutSha256": "13b3bb724856580bc1a38b5fad9b1f6ff13b6bfa0b3b4de80af9659cb33d862b",
+        "stdoutBytes": 10,
+        "exitCode": 0,
+        "vectorCount": 0,
+        "nativeCCompared": true,
+        "nativeReferenceExecuted": true,
+        "commands": {
+          "compile": [
+            "clang",
+            "--target=wasm32-wasip1",
+            "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+            "-mllvm",
+            "-wasm-enable-sjlj",
+            "-mexception-handling",
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv",
+            "-resource-dir",
+            "/resource",
+            "-fno-color-diagnostics",
+            "-O2",
+            "-c",
+            "program.c",
+            "-o",
+            "program.o"
+          ],
+          "link": [
+            "wasm-ld",
+            "-m",
+            "wasm32",
+            "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+            "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+            "program.o",
+            "-lsetjmp",
+            "-lc",
+            "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+            "--initial-memory=16777216",
+            "--max-memory=16777216",
+            "-z",
+            "stack-size=65536",
+            "-o",
+            "program.wasm"
+          ]
+        },
+        "contract": {
+          "profile": "embedded-console",
+          "model": "cgen64-le",
+          "target": "wasm32-wasi-console",
+          "cFlags": [
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv"
+          ],
+          "opt": "-O2",
+          "memoryBytes": 16777216,
+          "stackBytes": 65536,
+          "filesystem": false,
+          "arguments": false,
+          "boardCallbacks": false
+        },
+        "sourceContract": {
+          "schemaVersion": 1,
+          "profile": "embedded-console",
+          "artifact": "standalone-c",
+          "model": {
+            "name": "cgen64-le",
+            "pointerBits": 64,
+            "integerBits": [
+              8,
+              16,
+              32,
+              64
+            ],
+            "endianness": "little"
+          },
+          "configuration": {
+            "model": "cgen64-le",
+            "ramSize": 256,
+            "noMain": false,
+            "noPosix": true,
+            "noArgs": true,
+            "withBrickwright": true
+          },
+          "runtime": {
+            "entry": "main(void)",
+            "arguments": "empty",
+            "files": "unavailable",
+            "allocator": "C calloc/free; ramSize bounds the LOMEM/HIMEM arena, not the C heap",
+            "callbacks": "console-provided-other-used-callbacks-host"
+          },
+          "nextStage": "compile-and-link-with-a-compatible-C-toolchain"
+        }
+      }
+    ],
+    "controls": [
+      {
+        "name": "Cowgol syntax failure",
+        "pass": true
+      },
+      {
+        "name": "missing transitive include",
+        "pass": true
+      },
+      {
+        "name": "C compilation failure",
+        "pass": true
+      },
+      {
+        "name": "unavailable board callback",
+        "pass": true
+      },
+      {
+        "name": "unsupported profiles, configurations and project paths refused",
+        "pass": true
+      },
+      {
+        "name": "binary include, filename and configuration snapshot",
+        "pass": true
+      },
+      {
+        "name": "fresh recovery and concurrent compilation isolation",
+        "pass": true
+      }
+    ],
+    "arithmeticRows": 0
+  },
+  "worker": {
+    "results": [
+      {
+        "name": "hello",
+        "opt": "-O0",
+        "pass": true,
+        "sourceSha256": "8358b6d43ed662f1d1f8313ead50a183d39c17460f74c9c605ab91f1b3ef5007",
+        "cSha256": "5b5e9b30b173a4c79e5cd760ae3952e2086c6244ec3a60c8914c53e644f4d675",
+        "artifactSha256": "80e6923b4fd0bec8838e4e038bead83ca491782f9878e7e8d91021d9649cdb9c",
+        "artifactBytes": 5019,
+        "stdoutSha256": "bdf4842e0ccdccbe642a2634028b0ae5caaed1ad552a3df78ffd06ac8d646f2e",
+        "stdoutBytes": 15,
+        "exitCode": 0,
+        "vectorCount": 0,
+        "nativeCCompared": true,
+        "nativeReferenceExecuted": true,
+        "commands": {
+          "compile": [
+            "clang",
+            "--target=wasm32-wasip1",
+            "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+            "-mllvm",
+            "-wasm-enable-sjlj",
+            "-mexception-handling",
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv",
+            "-resource-dir",
+            "/resource",
+            "-fno-color-diagnostics",
+            "-O0",
+            "-c",
+            "program.c",
+            "-o",
+            "program.o"
+          ],
+          "link": [
+            "wasm-ld",
+            "-m",
+            "wasm32",
+            "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+            "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+            "program.o",
+            "-lsetjmp",
+            "-lc",
+            "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+            "--initial-memory=16777216",
+            "--max-memory=16777216",
+            "-z",
+            "stack-size=65536",
+            "-o",
+            "program.wasm"
+          ]
+        },
+        "contract": {
+          "profile": "embedded-console",
+          "model": "cgen64-le",
+          "target": "wasm32-wasi-console",
+          "cFlags": [
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv"
+          ],
+          "opt": "-O0",
+          "memoryBytes": 16777216,
+          "stackBytes": 65536,
+          "filesystem": false,
+          "arguments": false,
+          "boardCallbacks": false
+        },
+        "sourceContract": {
+          "schemaVersion": 1,
+          "profile": "embedded-console",
+          "artifact": "standalone-c",
+          "model": {
+            "name": "cgen64-le",
+            "pointerBits": 64,
+            "integerBits": [
+              8,
+              16,
+              32,
+              64
+            ],
+            "endianness": "little"
+          },
+          "configuration": {
+            "model": "cgen64-le",
+            "ramSize": 65536,
+            "noMain": false,
+            "noPosix": true,
+            "noArgs": true,
+            "withBrickwright": true
+          },
+          "runtime": {
+            "entry": "main(void)",
+            "arguments": "empty",
+            "files": "unavailable",
+            "allocator": "C calloc/free; ramSize bounds the LOMEM/HIMEM arena, not the C heap",
+            "callbacks": "console-provided-other-used-callbacks-host"
+          },
+          "nextStage": "compile-and-link-with-a-compatible-C-toolchain"
+        }
+      },
+      {
+        "name": "hello",
+        "opt": "-O2",
+        "pass": true,
+        "sourceSha256": "8358b6d43ed662f1d1f8313ead50a183d39c17460f74c9c605ab91f1b3ef5007",
+        "cSha256": "5b5e9b30b173a4c79e5cd760ae3952e2086c6244ec3a60c8914c53e644f4d675",
+        "artifactSha256": "c50d98628409bc08fd9801e2f2620bf5e789c4de762527c091883f95ef7d3a89",
+        "artifactBytes": 4459,
+        "stdoutSha256": "bdf4842e0ccdccbe642a2634028b0ae5caaed1ad552a3df78ffd06ac8d646f2e",
+        "stdoutBytes": 15,
+        "exitCode": 0,
+        "vectorCount": 0,
+        "nativeCCompared": true,
+        "nativeReferenceExecuted": true,
+        "commands": {
+          "compile": [
+            "clang",
+            "--target=wasm32-wasip1",
+            "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+            "-mllvm",
+            "-wasm-enable-sjlj",
+            "-mexception-handling",
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv",
+            "-resource-dir",
+            "/resource",
+            "-fno-color-diagnostics",
+            "-O2",
+            "-c",
+            "program.c",
+            "-o",
+            "program.o"
+          ],
+          "link": [
+            "wasm-ld",
+            "-m",
+            "wasm32",
+            "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+            "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+            "program.o",
+            "-lsetjmp",
+            "-lc",
+            "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+            "--initial-memory=16777216",
+            "--max-memory=16777216",
+            "-z",
+            "stack-size=65536",
+            "-o",
+            "program.wasm"
+          ]
+        },
+        "contract": {
+          "profile": "embedded-console",
+          "model": "cgen64-le",
+          "target": "wasm32-wasi-console",
+          "cFlags": [
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv"
+          ],
+          "opt": "-O2",
+          "memoryBytes": 16777216,
+          "stackBytes": 65536,
+          "filesystem": false,
+          "arguments": false,
+          "boardCallbacks": false
+        },
+        "sourceContract": {
+          "schemaVersion": 1,
+          "profile": "embedded-console",
+          "artifact": "standalone-c",
+          "model": {
+            "name": "cgen64-le",
+            "pointerBits": 64,
+            "integerBits": [
+              8,
+              16,
+              32,
+              64
+            ],
+            "endianness": "little"
+          },
+          "configuration": {
+            "model": "cgen64-le",
+            "ramSize": 65536,
+            "noMain": false,
+            "noPosix": true,
+            "noArgs": true,
+            "withBrickwright": true
+          },
+          "runtime": {
+            "entry": "main(void)",
+            "arguments": "empty",
+            "files": "unavailable",
+            "allocator": "C calloc/free; ramSize bounds the LOMEM/HIMEM arena, not the C heap",
+            "callbacks": "console-provided-other-used-callbacks-host"
+          },
+          "nextStage": "compile-and-link-with-a-compatible-C-toolchain"
+        }
+      },
+      {
+        "name": "pointers-and-widths",
+        "opt": "-O0",
+        "pass": true,
+        "sourceSha256": "bd8f9836a352de0cc44fa7a804c7e62512de7cae8c99b27c6dda49d10f33f0a4",
+        "cSha256": "811d22147b80a4d0d39b98849ca527a7eef37033a1acbee3417ee07b49f44ff1",
+        "artifactSha256": "0997f24059b9f703be1935904678a2831da6916d38065e6baf5cf96b59ee9094",
+        "artifactBytes": 9789,
+        "stdoutSha256": "9e9338e6bb1049f7058219e544c80541a433d8b9ab2b98078ae8dc54f2fa0ee4",
+        "stdoutBytes": 16,
+        "exitCode": 0,
+        "vectorCount": 0,
+        "nativeCCompared": true,
+        "nativeReferenceExecuted": true,
+        "commands": {
+          "compile": [
+            "clang",
+            "--target=wasm32-wasip1",
+            "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+            "-mllvm",
+            "-wasm-enable-sjlj",
+            "-mexception-handling",
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv",
+            "-resource-dir",
+            "/resource",
+            "-fno-color-diagnostics",
+            "-O0",
+            "-c",
+            "program.c",
+            "-o",
+            "program.o"
+          ],
+          "link": [
+            "wasm-ld",
+            "-m",
+            "wasm32",
+            "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+            "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+            "program.o",
+            "-lsetjmp",
+            "-lc",
+            "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+            "--initial-memory=16777216",
+            "--max-memory=16777216",
+            "-z",
+            "stack-size=65536",
+            "-o",
+            "program.wasm"
+          ]
+        },
+        "contract": {
+          "profile": "embedded-console",
+          "model": "cgen64-le",
+          "target": "wasm32-wasi-console",
+          "cFlags": [
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv"
+          ],
+          "opt": "-O0",
+          "memoryBytes": 16777216,
+          "stackBytes": 65536,
+          "filesystem": false,
+          "arguments": false,
+          "boardCallbacks": false
+        },
+        "sourceContract": {
+          "schemaVersion": 1,
+          "profile": "embedded-console",
+          "artifact": "standalone-c",
+          "model": {
+            "name": "cgen64-le",
+            "pointerBits": 64,
+            "integerBits": [
+              8,
+              16,
+              32,
+              64
+            ],
+            "endianness": "little"
+          },
+          "configuration": {
+            "model": "cgen64-le",
+            "ramSize": 65536,
+            "noMain": false,
+            "noPosix": true,
+            "noArgs": true,
+            "withBrickwright": true
+          },
+          "runtime": {
+            "entry": "main(void)",
+            "arguments": "empty",
+            "files": "unavailable",
+            "allocator": "C calloc/free; ramSize bounds the LOMEM/HIMEM arena, not the C heap",
+            "callbacks": "console-provided-other-used-callbacks-host"
+          },
+          "nextStage": "compile-and-link-with-a-compatible-C-toolchain"
+        }
+      },
+      {
+        "name": "pointers-and-widths",
+        "opt": "-O2",
+        "pass": true,
+        "sourceSha256": "bd8f9836a352de0cc44fa7a804c7e62512de7cae8c99b27c6dda49d10f33f0a4",
+        "cSha256": "811d22147b80a4d0d39b98849ca527a7eef37033a1acbee3417ee07b49f44ff1",
+        "artifactSha256": "f2ada226c0d0de191ba6f997ec0ae6e6bf7b818a2167e3990eefde9321ddf4b2",
+        "artifactBytes": 5920,
+        "stdoutSha256": "9e9338e6bb1049f7058219e544c80541a433d8b9ab2b98078ae8dc54f2fa0ee4",
+        "stdoutBytes": 16,
+        "exitCode": 0,
+        "vectorCount": 0,
+        "nativeCCompared": true,
+        "nativeReferenceExecuted": true,
+        "commands": {
+          "compile": [
+            "clang",
+            "--target=wasm32-wasip1",
+            "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+            "-mllvm",
+            "-wasm-enable-sjlj",
+            "-mexception-handling",
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv",
+            "-resource-dir",
+            "/resource",
+            "-fno-color-diagnostics",
+            "-O2",
+            "-c",
+            "program.c",
+            "-o",
+            "program.o"
+          ],
+          "link": [
+            "wasm-ld",
+            "-m",
+            "wasm32",
+            "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+            "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+            "program.o",
+            "-lsetjmp",
+            "-lc",
+            "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+            "--initial-memory=16777216",
+            "--max-memory=16777216",
+            "-z",
+            "stack-size=65536",
+            "-o",
+            "program.wasm"
+          ]
+        },
+        "contract": {
+          "profile": "embedded-console",
+          "model": "cgen64-le",
+          "target": "wasm32-wasi-console",
+          "cFlags": [
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv"
+          ],
+          "opt": "-O2",
+          "memoryBytes": 16777216,
+          "stackBytes": 65536,
+          "filesystem": false,
+          "arguments": false,
+          "boardCallbacks": false
+        },
+        "sourceContract": {
+          "schemaVersion": 1,
+          "profile": "embedded-console",
+          "artifact": "standalone-c",
+          "model": {
+            "name": "cgen64-le",
+            "pointerBits": 64,
+            "integerBits": [
+              8,
+              16,
+              32,
+              64
+            ],
+            "endianness": "little"
+          },
+          "configuration": {
+            "model": "cgen64-le",
+            "ramSize": 65536,
+            "noMain": false,
+            "noPosix": true,
+            "noArgs": true,
+            "withBrickwright": true
+          },
+          "runtime": {
+            "entry": "main(void)",
+            "arguments": "empty",
+            "files": "unavailable",
+            "allocator": "C calloc/free; ramSize bounds the LOMEM/HIMEM arena, not the C heap",
+            "callbacks": "console-provided-other-used-callbacks-host"
+          },
+          "nextStage": "compile-and-link-with-a-compatible-C-toolchain"
+        }
+      },
+      {
+        "name": "signed-console",
+        "opt": "-O0",
+        "pass": true,
+        "sourceSha256": "c2aafb9bb03293d8166a26c88b70588e3521b92526798f4f505124477c67cfdb",
+        "cSha256": "7c3427eb862d14bf9f06a294db102dc18910ebbff289f7908d226e5c6def899b",
+        "artifactSha256": "faaad22092eb9315aa5d95dea4b6560fe4c78a994abcbf74f40145c5ee746fbc",
+        "artifactBytes": 6063,
+        "stdoutSha256": "7e84e6967819fdc112a983553999ae3cc8c6e5f517641cc2061874471ca7a309",
+        "stdoutBytes": 39,
+        "exitCode": 0,
+        "vectorCount": 0,
+        "nativeCCompared": true,
+        "nativeReferenceExecuted": true,
+        "commands": {
+          "compile": [
+            "clang",
+            "--target=wasm32-wasip1",
+            "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+            "-mllvm",
+            "-wasm-enable-sjlj",
+            "-mexception-handling",
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv",
+            "-resource-dir",
+            "/resource",
+            "-fno-color-diagnostics",
+            "-O0",
+            "-c",
+            "program.c",
+            "-o",
+            "program.o"
+          ],
+          "link": [
+            "wasm-ld",
+            "-m",
+            "wasm32",
+            "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+            "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+            "program.o",
+            "-lsetjmp",
+            "-lc",
+            "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+            "--initial-memory=16777216",
+            "--max-memory=16777216",
+            "-z",
+            "stack-size=65536",
+            "-o",
+            "program.wasm"
+          ]
+        },
+        "contract": {
+          "profile": "embedded-console",
+          "model": "cgen64-le",
+          "target": "wasm32-wasi-console",
+          "cFlags": [
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv"
+          ],
+          "opt": "-O0",
+          "memoryBytes": 16777216,
+          "stackBytes": 65536,
+          "filesystem": false,
+          "arguments": false,
+          "boardCallbacks": false
+        },
+        "sourceContract": {
+          "schemaVersion": 1,
+          "profile": "embedded-console",
+          "artifact": "standalone-c",
+          "model": {
+            "name": "cgen64-le",
+            "pointerBits": 64,
+            "integerBits": [
+              8,
+              16,
+              32,
+              64
+            ],
+            "endianness": "little"
+          },
+          "configuration": {
+            "model": "cgen64-le",
+            "ramSize": 65536,
+            "noMain": false,
+            "noPosix": true,
+            "noArgs": true,
+            "withBrickwright": true
+          },
+          "runtime": {
+            "entry": "main(void)",
+            "arguments": "empty",
+            "files": "unavailable",
+            "allocator": "C calloc/free; ramSize bounds the LOMEM/HIMEM arena, not the C heap",
+            "callbacks": "console-provided-other-used-callbacks-host"
+          },
+          "nextStage": "compile-and-link-with-a-compatible-C-toolchain"
+        }
+      },
+      {
+        "name": "signed-console",
+        "opt": "-O2",
+        "pass": true,
+        "sourceSha256": "c2aafb9bb03293d8166a26c88b70588e3521b92526798f4f505124477c67cfdb",
+        "cSha256": "7c3427eb862d14bf9f06a294db102dc18910ebbff289f7908d226e5c6def899b",
+        "artifactSha256": "8c28e145bf10f3445de111475a93da8c37e89b6e903357444f9f860d8150b3e9",
+        "artifactBytes": 5020,
+        "stdoutSha256": "7e84e6967819fdc112a983553999ae3cc8c6e5f517641cc2061874471ca7a309",
+        "stdoutBytes": 39,
+        "exitCode": 0,
+        "vectorCount": 0,
+        "nativeCCompared": true,
+        "nativeReferenceExecuted": true,
+        "commands": {
+          "compile": [
+            "clang",
+            "--target=wasm32-wasip1",
+            "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+            "-mllvm",
+            "-wasm-enable-sjlj",
+            "-mexception-handling",
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv",
+            "-resource-dir",
+            "/resource",
+            "-fno-color-diagnostics",
+            "-O2",
+            "-c",
+            "program.c",
+            "-o",
+            "program.o"
+          ],
+          "link": [
+            "wasm-ld",
+            "-m",
+            "wasm32",
+            "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+            "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+            "program.o",
+            "-lsetjmp",
+            "-lc",
+            "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+            "--initial-memory=16777216",
+            "--max-memory=16777216",
+            "-z",
+            "stack-size=65536",
+            "-o",
+            "program.wasm"
+          ]
+        },
+        "contract": {
+          "profile": "embedded-console",
+          "model": "cgen64-le",
+          "target": "wasm32-wasi-console",
+          "cFlags": [
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv"
+          ],
+          "opt": "-O2",
+          "memoryBytes": 16777216,
+          "stackBytes": 65536,
+          "filesystem": false,
+          "arguments": false,
+          "boardCallbacks": false
+        },
+        "sourceContract": {
+          "schemaVersion": 1,
+          "profile": "embedded-console",
+          "artifact": "standalone-c",
+          "model": {
+            "name": "cgen64-le",
+            "pointerBits": 64,
+            "integerBits": [
+              8,
+              16,
+              32,
+              64
+            ],
+            "endianness": "little"
+          },
+          "configuration": {
+            "model": "cgen64-le",
+            "ramSize": 65536,
+            "noMain": false,
+            "noPosix": true,
+            "noArgs": true,
+            "withBrickwright": true
+          },
+          "runtime": {
+            "entry": "main(void)",
+            "arguments": "empty",
+            "files": "unavailable",
+            "allocator": "C calloc/free; ramSize bounds the LOMEM/HIMEM arena, not the C heap",
+            "callbacks": "console-provided-other-used-callbacks-host"
+          },
+          "nextStage": "compile-and-link-with-a-compatible-C-toolchain"
+        }
+      },
+      {
+        "name": "input-bytes-eof",
+        "opt": "-O0",
+        "pass": true,
+        "sourceSha256": "7a90a5dfaaa45e5425c072ac9b0c6600e145e73bd900d9753fcfd34484609e5e",
+        "cSha256": "49eed447f6bda31f2ea827001b61c58333e472b54c13cc8c1d9c63db94eeba93",
+        "artifactSha256": "b21823fb003e3f4b1e45f06c7f3d3dcda4f58a2b8badc709066c97ce0d51e915",
+        "artifactBytes": 7113,
+        "stdoutSha256": "56961cd2a5118a6c4b443912f1091dcbc7dccf31dd41cff11e3e78d70b5e7359",
+        "stdoutBytes": 18,
+        "exitCode": 0,
+        "vectorCount": 0,
+        "nativeCCompared": true,
+        "nativeReferenceExecuted": true,
+        "commands": {
+          "compile": [
+            "clang",
+            "--target=wasm32-wasip1",
+            "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+            "-mllvm",
+            "-wasm-enable-sjlj",
+            "-mexception-handling",
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv",
+            "-resource-dir",
+            "/resource",
+            "-fno-color-diagnostics",
+            "-O0",
+            "-c",
+            "program.c",
+            "-o",
+            "program.o"
+          ],
+          "link": [
+            "wasm-ld",
+            "-m",
+            "wasm32",
+            "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+            "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+            "program.o",
+            "-lsetjmp",
+            "-lc",
+            "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+            "--initial-memory=16777216",
+            "--max-memory=16777216",
+            "-z",
+            "stack-size=65536",
+            "-o",
+            "program.wasm"
+          ]
+        },
+        "contract": {
+          "profile": "embedded-console",
+          "model": "cgen64-le",
+          "target": "wasm32-wasi-console",
+          "cFlags": [
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv"
+          ],
+          "opt": "-O0",
+          "memoryBytes": 16777216,
+          "stackBytes": 65536,
+          "filesystem": false,
+          "arguments": false,
+          "boardCallbacks": false
+        },
+        "sourceContract": {
+          "schemaVersion": 1,
+          "profile": "embedded-console",
+          "artifact": "standalone-c",
+          "model": {
+            "name": "cgen64-le",
+            "pointerBits": 64,
+            "integerBits": [
+              8,
+              16,
+              32,
+              64
+            ],
+            "endianness": "little"
+          },
+          "configuration": {
+            "model": "cgen64-le",
+            "ramSize": 65536,
+            "noMain": false,
+            "noPosix": true,
+            "noArgs": true,
+            "withBrickwright": true
+          },
+          "runtime": {
+            "entry": "main(void)",
+            "arguments": "empty",
+            "files": "unavailable",
+            "allocator": "C calloc/free; ramSize bounds the LOMEM/HIMEM arena, not the C heap",
+            "callbacks": "console-provided-other-used-callbacks-host"
+          },
+          "nextStage": "compile-and-link-with-a-compatible-C-toolchain"
+        }
+      },
+      {
+        "name": "input-bytes-eof",
+        "opt": "-O2",
+        "pass": true,
+        "sourceSha256": "7a90a5dfaaa45e5425c072ac9b0c6600e145e73bd900d9753fcfd34484609e5e",
+        "cSha256": "49eed447f6bda31f2ea827001b61c58333e472b54c13cc8c1d9c63db94eeba93",
+        "artifactSha256": "916294384d3784ece390ccecdefe8760b5d7856445012f521a0f59d6ef3ac7bb",
+        "artifactBytes": 5686,
+        "stdoutSha256": "56961cd2a5118a6c4b443912f1091dcbc7dccf31dd41cff11e3e78d70b5e7359",
+        "stdoutBytes": 18,
+        "exitCode": 0,
+        "vectorCount": 0,
+        "nativeCCompared": true,
+        "nativeReferenceExecuted": true,
+        "commands": {
+          "compile": [
+            "clang",
+            "--target=wasm32-wasip1",
+            "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+            "-mllvm",
+            "-wasm-enable-sjlj",
+            "-mexception-handling",
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv",
+            "-resource-dir",
+            "/resource",
+            "-fno-color-diagnostics",
+            "-O2",
+            "-c",
+            "program.c",
+            "-o",
+            "program.o"
+          ],
+          "link": [
+            "wasm-ld",
+            "-m",
+            "wasm32",
+            "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+            "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+            "program.o",
+            "-lsetjmp",
+            "-lc",
+            "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+            "--initial-memory=16777216",
+            "--max-memory=16777216",
+            "-z",
+            "stack-size=65536",
+            "-o",
+            "program.wasm"
+          ]
+        },
+        "contract": {
+          "profile": "embedded-console",
+          "model": "cgen64-le",
+          "target": "wasm32-wasi-console",
+          "cFlags": [
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv"
+          ],
+          "opt": "-O2",
+          "memoryBytes": 16777216,
+          "stackBytes": 65536,
+          "filesystem": false,
+          "arguments": false,
+          "boardCallbacks": false
+        },
+        "sourceContract": {
+          "schemaVersion": 1,
+          "profile": "embedded-console",
+          "artifact": "standalone-c",
+          "model": {
+            "name": "cgen64-le",
+            "pointerBits": 64,
+            "integerBits": [
+              8,
+              16,
+              32,
+              64
+            ],
+            "endianness": "little"
+          },
+          "configuration": {
+            "model": "cgen64-le",
+            "ramSize": 65536,
+            "noMain": false,
+            "noPosix": true,
+            "noArgs": true,
+            "withBrickwright": true
+          },
+          "runtime": {
+            "entry": "main(void)",
+            "arguments": "empty",
+            "files": "unavailable",
+            "allocator": "C calloc/free; ramSize bounds the LOMEM/HIMEM arena, not the C heap",
+            "callbacks": "console-provided-other-used-callbacks-host"
+          },
+          "nextStage": "compile-and-link-with-a-compatible-C-toolchain"
+        }
+      },
+      {
+        "name": "empty-input-eof",
+        "opt": "-O0",
+        "pass": true,
+        "sourceSha256": "5fa93a4bf7f39f545147f287dba755f986865e465abc2a62b08a7adfb4619bf1",
+        "cSha256": "1ec505bceafec673b8eefa99a4cdca4f1e2604fd174ae9cf9251f2c257182252",
+        "artifactSha256": "5b0ea0d5a677f7181bea4b33890a88856baa063f0c5dfa6fe80b562155459cb7",
+        "artifactBytes": 6934,
+        "stdoutSha256": "a494305eb971fa6679f92b40576974f33f18db4d601784bd0f6bc1756e4930a1",
+        "stdoutBytes": 5,
+        "exitCode": 0,
+        "vectorCount": 0,
+        "nativeCCompared": true,
+        "nativeReferenceExecuted": true,
+        "commands": {
+          "compile": [
+            "clang",
+            "--target=wasm32-wasip1",
+            "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+            "-mllvm",
+            "-wasm-enable-sjlj",
+            "-mexception-handling",
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv",
+            "-resource-dir",
+            "/resource",
+            "-fno-color-diagnostics",
+            "-O0",
+            "-c",
+            "program.c",
+            "-o",
+            "program.o"
+          ],
+          "link": [
+            "wasm-ld",
+            "-m",
+            "wasm32",
+            "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+            "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+            "program.o",
+            "-lsetjmp",
+            "-lc",
+            "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+            "--initial-memory=16777216",
+            "--max-memory=16777216",
+            "-z",
+            "stack-size=65536",
+            "-o",
+            "program.wasm"
+          ]
+        },
+        "contract": {
+          "profile": "embedded-console",
+          "model": "cgen64-le",
+          "target": "wasm32-wasi-console",
+          "cFlags": [
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv"
+          ],
+          "opt": "-O0",
+          "memoryBytes": 16777216,
+          "stackBytes": 65536,
+          "filesystem": false,
+          "arguments": false,
+          "boardCallbacks": false
+        },
+        "sourceContract": {
+          "schemaVersion": 1,
+          "profile": "embedded-console",
+          "artifact": "standalone-c",
+          "model": {
+            "name": "cgen64-le",
+            "pointerBits": 64,
+            "integerBits": [
+              8,
+              16,
+              32,
+              64
+            ],
+            "endianness": "little"
+          },
+          "configuration": {
+            "model": "cgen64-le",
+            "ramSize": 65536,
+            "noMain": false,
+            "noPosix": true,
+            "noArgs": true,
+            "withBrickwright": true
+          },
+          "runtime": {
+            "entry": "main(void)",
+            "arguments": "empty",
+            "files": "unavailable",
+            "allocator": "C calloc/free; ramSize bounds the LOMEM/HIMEM arena, not the C heap",
+            "callbacks": "console-provided-other-used-callbacks-host"
+          },
+          "nextStage": "compile-and-link-with-a-compatible-C-toolchain"
+        }
+      },
+      {
+        "name": "empty-input-eof",
+        "opt": "-O2",
+        "pass": true,
+        "sourceSha256": "5fa93a4bf7f39f545147f287dba755f986865e465abc2a62b08a7adfb4619bf1",
+        "cSha256": "1ec505bceafec673b8eefa99a4cdca4f1e2604fd174ae9cf9251f2c257182252",
+        "artifactSha256": "1f613ef155b8cc1befeb09f8d1dfa2f0d6146c3a94f1158bb714985344460beb",
+        "artifactBytes": 5743,
+        "stdoutSha256": "a494305eb971fa6679f92b40576974f33f18db4d601784bd0f6bc1756e4930a1",
+        "stdoutBytes": 5,
+        "exitCode": 0,
+        "vectorCount": 0,
+        "nativeCCompared": true,
+        "nativeReferenceExecuted": true,
+        "commands": {
+          "compile": [
+            "clang",
+            "--target=wasm32-wasip1",
+            "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+            "-mllvm",
+            "-wasm-enable-sjlj",
+            "-mexception-handling",
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv",
+            "-resource-dir",
+            "/resource",
+            "-fno-color-diagnostics",
+            "-O2",
+            "-c",
+            "program.c",
+            "-o",
+            "program.o"
+          ],
+          "link": [
+            "wasm-ld",
+            "-m",
+            "wasm32",
+            "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+            "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+            "program.o",
+            "-lsetjmp",
+            "-lc",
+            "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+            "--initial-memory=16777216",
+            "--max-memory=16777216",
+            "-z",
+            "stack-size=65536",
+            "-o",
+            "program.wasm"
+          ]
+        },
+        "contract": {
+          "profile": "embedded-console",
+          "model": "cgen64-le",
+          "target": "wasm32-wasi-console",
+          "cFlags": [
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv"
+          ],
+          "opt": "-O2",
+          "memoryBytes": 16777216,
+          "stackBytes": 65536,
+          "filesystem": false,
+          "arguments": false,
+          "boardCallbacks": false
+        },
+        "sourceContract": {
+          "schemaVersion": 1,
+          "profile": "embedded-console",
+          "artifact": "standalone-c",
+          "model": {
+            "name": "cgen64-le",
+            "pointerBits": 64,
+            "integerBits": [
+              8,
+              16,
+              32,
+              64
+            ],
+            "endianness": "little"
+          },
+          "configuration": {
+            "model": "cgen64-le",
+            "ramSize": 65536,
+            "noMain": false,
+            "noPosix": true,
+            "noArgs": true,
+            "withBrickwright": true
+          },
+          "runtime": {
+            "entry": "main(void)",
+            "arguments": "empty",
+            "files": "unavailable",
+            "allocator": "C calloc/free; ramSize bounds the LOMEM/HIMEM arena, not the C heap",
+            "callbacks": "console-provided-other-used-callbacks-host"
+          },
+          "nextStage": "compile-and-link-with-a-compatible-C-toolchain"
+        }
+      },
+      {
+        "name": "byte-output",
+        "opt": "-O0",
+        "pass": true,
+        "sourceSha256": "a0b12af80f2486390483a326d110f31ab6978b125e6ac2ba9bfa2b902c188063",
+        "cSha256": "49fbc5b50664e151d272a88d1386c160d3bf3c0c3c5f4be0d539173528a1f489",
+        "artifactSha256": "fec88710b0962b8abedc3512a346806411f0cb47ce4368066b89f0f2bc8bee52",
+        "artifactBytes": 4859,
+        "stdoutSha256": "86c4664401a31696fce9f0ca20294f03cf9ce41664c19b5265cb23157ea02468",
+        "stdoutBytes": 4,
+        "exitCode": 0,
+        "vectorCount": 0,
+        "nativeCCompared": true,
+        "nativeReferenceExecuted": true,
+        "commands": {
+          "compile": [
+            "clang",
+            "--target=wasm32-wasip1",
+            "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+            "-mllvm",
+            "-wasm-enable-sjlj",
+            "-mexception-handling",
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv",
+            "-resource-dir",
+            "/resource",
+            "-fno-color-diagnostics",
+            "-O0",
+            "-c",
+            "program.c",
+            "-o",
+            "program.o"
+          ],
+          "link": [
+            "wasm-ld",
+            "-m",
+            "wasm32",
+            "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+            "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+            "program.o",
+            "-lsetjmp",
+            "-lc",
+            "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+            "--initial-memory=16777216",
+            "--max-memory=16777216",
+            "-z",
+            "stack-size=65536",
+            "-o",
+            "program.wasm"
+          ]
+        },
+        "contract": {
+          "profile": "embedded-console",
+          "model": "cgen64-le",
+          "target": "wasm32-wasi-console",
+          "cFlags": [
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv"
+          ],
+          "opt": "-O0",
+          "memoryBytes": 16777216,
+          "stackBytes": 65536,
+          "filesystem": false,
+          "arguments": false,
+          "boardCallbacks": false
+        },
+        "sourceContract": {
+          "schemaVersion": 1,
+          "profile": "embedded-console",
+          "artifact": "standalone-c",
+          "model": {
+            "name": "cgen64-le",
+            "pointerBits": 64,
+            "integerBits": [
+              8,
+              16,
+              32,
+              64
+            ],
+            "endianness": "little"
+          },
+          "configuration": {
+            "model": "cgen64-le",
+            "ramSize": 65536,
+            "noMain": false,
+            "noPosix": true,
+            "noArgs": true,
+            "withBrickwright": true
+          },
+          "runtime": {
+            "entry": "main(void)",
+            "arguments": "empty",
+            "files": "unavailable",
+            "allocator": "C calloc/free; ramSize bounds the LOMEM/HIMEM arena, not the C heap",
+            "callbacks": "console-provided-other-used-callbacks-host"
+          },
+          "nextStage": "compile-and-link-with-a-compatible-C-toolchain"
+        }
+      },
+      {
+        "name": "byte-output",
+        "opt": "-O2",
+        "pass": true,
+        "sourceSha256": "a0b12af80f2486390483a326d110f31ab6978b125e6ac2ba9bfa2b902c188063",
+        "cSha256": "49fbc5b50664e151d272a88d1386c160d3bf3c0c3c5f4be0d539173528a1f489",
+        "artifactSha256": "7ef653df99924f110c195c2239274e4036d432430e98783389d981f3fadf4a9a",
+        "artifactBytes": 4426,
+        "stdoutSha256": "86c4664401a31696fce9f0ca20294f03cf9ce41664c19b5265cb23157ea02468",
+        "stdoutBytes": 4,
+        "exitCode": 0,
+        "vectorCount": 0,
+        "nativeCCompared": true,
+        "nativeReferenceExecuted": true,
+        "commands": {
+          "compile": [
+            "clang",
+            "--target=wasm32-wasip1",
+            "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+            "-mllvm",
+            "-wasm-enable-sjlj",
+            "-mexception-handling",
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv",
+            "-resource-dir",
+            "/resource",
+            "-fno-color-diagnostics",
+            "-O2",
+            "-c",
+            "program.c",
+            "-o",
+            "program.o"
+          ],
+          "link": [
+            "wasm-ld",
+            "-m",
+            "wasm32",
+            "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+            "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+            "program.o",
+            "-lsetjmp",
+            "-lc",
+            "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+            "--initial-memory=16777216",
+            "--max-memory=16777216",
+            "-z",
+            "stack-size=65536",
+            "-o",
+            "program.wasm"
+          ]
+        },
+        "contract": {
+          "profile": "embedded-console",
+          "model": "cgen64-le",
+          "target": "wasm32-wasi-console",
+          "cFlags": [
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv"
+          ],
+          "opt": "-O2",
+          "memoryBytes": 16777216,
+          "stackBytes": 65536,
+          "filesystem": false,
+          "arguments": false,
+          "boardCallbacks": false
+        },
+        "sourceContract": {
+          "schemaVersion": 1,
+          "profile": "embedded-console",
+          "artifact": "standalone-c",
+          "model": {
+            "name": "cgen64-le",
+            "pointerBits": 64,
+            "integerBits": [
+              8,
+              16,
+              32,
+              64
+            ],
+            "endianness": "little"
+          },
+          "configuration": {
+            "model": "cgen64-le",
+            "ramSize": 65536,
+            "noMain": false,
+            "noPosix": true,
+            "noArgs": true,
+            "withBrickwright": true
+          },
+          "runtime": {
+            "entry": "main(void)",
+            "arguments": "empty",
+            "files": "unavailable",
+            "allocator": "C calloc/free; ramSize bounds the LOMEM/HIMEM arena, not the C heap",
+            "callbacks": "console-provided-other-used-callbacks-host"
+          },
+          "nextStage": "compile-and-link-with-a-compatible-C-toolchain"
+        }
+      },
+      {
+        "name": "allocation",
+        "opt": "-O0",
+        "pass": true,
+        "sourceSha256": "308a3b63d074610727ffea8ccb98d6ab1fb4162db0968cca701e622f8eb50b65",
+        "cSha256": "f89de9837bff11c39b82297761a4e136e22b695d565804472718d4062cfae3a3",
+        "artifactSha256": "2420bcb1d5242057d6975625014af5bd03599a048565145a5ba51121099b09ee",
+        "artifactBytes": 18387,
+        "stdoutSha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+        "stdoutBytes": 3,
+        "exitCode": 0,
+        "vectorCount": 0,
+        "nativeCCompared": true,
+        "nativeReferenceExecuted": true,
+        "commands": {
+          "compile": [
+            "clang",
+            "--target=wasm32-wasip1",
+            "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+            "-mllvm",
+            "-wasm-enable-sjlj",
+            "-mexception-handling",
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv",
+            "-resource-dir",
+            "/resource",
+            "-fno-color-diagnostics",
+            "-O0",
+            "-c",
+            "program.c",
+            "-o",
+            "program.o"
+          ],
+          "link": [
+            "wasm-ld",
+            "-m",
+            "wasm32",
+            "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+            "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+            "program.o",
+            "-lsetjmp",
+            "-lc",
+            "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+            "--initial-memory=16777216",
+            "--max-memory=16777216",
+            "-z",
+            "stack-size=65536",
+            "-o",
+            "program.wasm"
+          ]
+        },
+        "contract": {
+          "profile": "embedded-console",
+          "model": "cgen64-le",
+          "target": "wasm32-wasi-console",
+          "cFlags": [
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv"
+          ],
+          "opt": "-O0",
+          "memoryBytes": 16777216,
+          "stackBytes": 65536,
+          "filesystem": false,
+          "arguments": false,
+          "boardCallbacks": false
+        },
+        "sourceContract": {
+          "schemaVersion": 1,
+          "profile": "embedded-console",
+          "artifact": "standalone-c",
+          "model": {
+            "name": "cgen64-le",
+            "pointerBits": 64,
+            "integerBits": [
+              8,
+              16,
+              32,
+              64
+            ],
+            "endianness": "little"
+          },
+          "configuration": {
+            "model": "cgen64-le",
+            "ramSize": 65536,
+            "noMain": false,
+            "noPosix": true,
+            "noArgs": true,
+            "withBrickwright": true
+          },
+          "runtime": {
+            "entry": "main(void)",
+            "arguments": "empty",
+            "files": "unavailable",
+            "allocator": "C calloc/free; ramSize bounds the LOMEM/HIMEM arena, not the C heap",
+            "callbacks": "console-provided-other-used-callbacks-host"
+          },
+          "nextStage": "compile-and-link-with-a-compatible-C-toolchain"
+        }
+      },
+      {
+        "name": "allocation",
+        "opt": "-O2",
+        "pass": true,
+        "sourceSha256": "308a3b63d074610727ffea8ccb98d6ab1fb4162db0968cca701e622f8eb50b65",
+        "cSha256": "f89de9837bff11c39b82297761a4e136e22b695d565804472718d4062cfae3a3",
+        "artifactSha256": "47d336df13c0aabc0c4218ed55b8367d7f2cdfecde3292cdc4030977cac71861",
+        "artifactBytes": 15338,
+        "stdoutSha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+        "stdoutBytes": 3,
+        "exitCode": 0,
+        "vectorCount": 0,
+        "nativeCCompared": true,
+        "nativeReferenceExecuted": true,
+        "commands": {
+          "compile": [
+            "clang",
+            "--target=wasm32-wasip1",
+            "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+            "-mllvm",
+            "-wasm-enable-sjlj",
+            "-mexception-handling",
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv",
+            "-resource-dir",
+            "/resource",
+            "-fno-color-diagnostics",
+            "-O2",
+            "-c",
+            "program.c",
+            "-o",
+            "program.o"
+          ],
+          "link": [
+            "wasm-ld",
+            "-m",
+            "wasm32",
+            "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+            "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+            "program.o",
+            "-lsetjmp",
+            "-lc",
+            "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+            "--initial-memory=16777216",
+            "--max-memory=16777216",
+            "-z",
+            "stack-size=65536",
+            "-o",
+            "program.wasm"
+          ]
+        },
+        "contract": {
+          "profile": "embedded-console",
+          "model": "cgen64-le",
+          "target": "wasm32-wasi-console",
+          "cFlags": [
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv"
+          ],
+          "opt": "-O2",
+          "memoryBytes": 16777216,
+          "stackBytes": 65536,
+          "filesystem": false,
+          "arguments": false,
+          "boardCallbacks": false
+        },
+        "sourceContract": {
+          "schemaVersion": 1,
+          "profile": "embedded-console",
+          "artifact": "standalone-c",
+          "model": {
+            "name": "cgen64-le",
+            "pointerBits": 64,
+            "integerBits": [
+              8,
+              16,
+              32,
+              64
+            ],
+            "endianness": "little"
+          },
+          "configuration": {
+            "model": "cgen64-le",
+            "ramSize": 65536,
+            "noMain": false,
+            "noPosix": true,
+            "noArgs": true,
+            "withBrickwright": true
+          },
+          "runtime": {
+            "entry": "main(void)",
+            "arguments": "empty",
+            "files": "unavailable",
+            "allocator": "C calloc/free; ramSize bounds the LOMEM/HIMEM arena, not the C heap",
+            "callbacks": "console-provided-other-used-callbacks-host"
+          },
+          "nextStage": "compile-and-link-with-a-compatible-C-toolchain"
+        }
+      },
+      {
+        "name": "error-exit",
+        "opt": "-O0",
+        "pass": true,
+        "sourceSha256": "2c6f890ef55abe7388c92a534009dcb53bccc3400689b0114bbbc221e30c4574",
+        "cSha256": "ab8f0e45c62fb6380078b8fddd63fd718c366e6fabd75288e0e7a54ebb1f977c",
+        "artifactSha256": "687d799ce8f8cf60c96d4684ebe9eab29f5b8194da33a00b9fd3143867026a9b",
+        "artifactBytes": 5200,
+        "stdoutSha256": "0348d7c87547cf5b9564e1b74bdb63091f12c55f40a557e653f43497ac8e6455",
+        "stdoutBytes": 12,
+        "exitCode": 1,
+        "vectorCount": 0,
+        "nativeCCompared": true,
+        "nativeReferenceExecuted": true,
+        "commands": {
+          "compile": [
+            "clang",
+            "--target=wasm32-wasip1",
+            "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+            "-mllvm",
+            "-wasm-enable-sjlj",
+            "-mexception-handling",
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv",
+            "-resource-dir",
+            "/resource",
+            "-fno-color-diagnostics",
+            "-O0",
+            "-c",
+            "program.c",
+            "-o",
+            "program.o"
+          ],
+          "link": [
+            "wasm-ld",
+            "-m",
+            "wasm32",
+            "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+            "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+            "program.o",
+            "-lsetjmp",
+            "-lc",
+            "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+            "--initial-memory=16777216",
+            "--max-memory=16777216",
+            "-z",
+            "stack-size=65536",
+            "-o",
+            "program.wasm"
+          ]
+        },
+        "contract": {
+          "profile": "embedded-console",
+          "model": "cgen64-le",
+          "target": "wasm32-wasi-console",
+          "cFlags": [
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv"
+          ],
+          "opt": "-O0",
+          "memoryBytes": 16777216,
+          "stackBytes": 65536,
+          "filesystem": false,
+          "arguments": false,
+          "boardCallbacks": false
+        },
+        "sourceContract": {
+          "schemaVersion": 1,
+          "profile": "embedded-console",
+          "artifact": "standalone-c",
+          "model": {
+            "name": "cgen64-le",
+            "pointerBits": 64,
+            "integerBits": [
+              8,
+              16,
+              32,
+              64
+            ],
+            "endianness": "little"
+          },
+          "configuration": {
+            "model": "cgen64-le",
+            "ramSize": 65536,
+            "noMain": false,
+            "noPosix": true,
+            "noArgs": true,
+            "withBrickwright": true
+          },
+          "runtime": {
+            "entry": "main(void)",
+            "arguments": "empty",
+            "files": "unavailable",
+            "allocator": "C calloc/free; ramSize bounds the LOMEM/HIMEM arena, not the C heap",
+            "callbacks": "console-provided-other-used-callbacks-host"
+          },
+          "nextStage": "compile-and-link-with-a-compatible-C-toolchain"
+        }
+      },
+      {
+        "name": "error-exit",
+        "opt": "-O2",
+        "pass": true,
+        "sourceSha256": "2c6f890ef55abe7388c92a534009dcb53bccc3400689b0114bbbc221e30c4574",
+        "cSha256": "ab8f0e45c62fb6380078b8fddd63fd718c366e6fabd75288e0e7a54ebb1f977c",
+        "artifactSha256": "33d66021b52ba3f8890e23ba2212f21bf0c4a9209c4c397f5145dd6cf19ea0af",
+        "artifactBytes": 4514,
+        "stdoutSha256": "0348d7c87547cf5b9564e1b74bdb63091f12c55f40a557e653f43497ac8e6455",
+        "stdoutBytes": 12,
+        "exitCode": 1,
+        "vectorCount": 0,
+        "nativeCCompared": true,
+        "nativeReferenceExecuted": true,
+        "commands": {
+          "compile": [
+            "clang",
+            "--target=wasm32-wasip1",
+            "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+            "-mllvm",
+            "-wasm-enable-sjlj",
+            "-mexception-handling",
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv",
+            "-resource-dir",
+            "/resource",
+            "-fno-color-diagnostics",
+            "-O2",
+            "-c",
+            "program.c",
+            "-o",
+            "program.o"
+          ],
+          "link": [
+            "wasm-ld",
+            "-m",
+            "wasm32",
+            "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+            "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+            "program.o",
+            "-lsetjmp",
+            "-lc",
+            "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+            "--initial-memory=16777216",
+            "--max-memory=16777216",
+            "-z",
+            "stack-size=65536",
+            "-o",
+            "program.wasm"
+          ]
+        },
+        "contract": {
+          "profile": "embedded-console",
+          "model": "cgen64-le",
+          "target": "wasm32-wasi-console",
+          "cFlags": [
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv"
+          ],
+          "opt": "-O2",
+          "memoryBytes": 16777216,
+          "stackBytes": 65536,
+          "filesystem": false,
+          "arguments": false,
+          "boardCallbacks": false
+        },
+        "sourceContract": {
+          "schemaVersion": 1,
+          "profile": "embedded-console",
+          "artifact": "standalone-c",
+          "model": {
+            "name": "cgen64-le",
+            "pointerBits": 64,
+            "integerBits": [
+              8,
+              16,
+              32,
+              64
+            ],
+            "endianness": "little"
+          },
+          "configuration": {
+            "model": "cgen64-le",
+            "ramSize": 65536,
+            "noMain": false,
+            "noPosix": true,
+            "noArgs": true,
+            "withBrickwright": true
+          },
+          "runtime": {
+            "entry": "main(void)",
+            "arguments": "empty",
+            "files": "unavailable",
+            "allocator": "C calloc/free; ramSize bounds the LOMEM/HIMEM arena, not the C heap",
+            "callbacks": "console-provided-other-used-callbacks-host"
+          },
+          "nextStage": "compile-and-link-with-a-compatible-C-toolchain"
+        }
+      },
+      {
+        "name": "bounded-heap",
+        "opt": "-O0",
+        "pass": true,
+        "sourceSha256": "07280663f802ad4e0742501f54c8a72cf5e1e84e6fb1ddabd7b1560ba66a747f",
+        "cSha256": "f65e004f2833ca55024581b83121d45df105cdf3ecb0535721bfc5c1699a8da4",
+        "artifactSha256": "d6bd0ed26f2e9dd0a16521e9646ef42fb50cf6ebc64f7f3b49dbe2b0848f0a04",
+        "artifactBytes": 13394,
+        "stdoutSha256": "922c414eab55ae30bad0969c8d418696a9157586f79784b467c5fc237e658c55",
+        "stdoutBytes": 19,
+        "exitCode": 0,
+        "vectorCount": 0,
+        "nativeCCompared": true,
+        "nativeReferenceExecuted": false,
+        "commands": {
+          "compile": [
+            "clang",
+            "--target=wasm32-wasip1",
+            "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+            "-mllvm",
+            "-wasm-enable-sjlj",
+            "-mexception-handling",
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv",
+            "-resource-dir",
+            "/resource",
+            "-fno-color-diagnostics",
+            "-O0",
+            "-c",
+            "program.c",
+            "-o",
+            "program.o"
+          ],
+          "link": [
+            "wasm-ld",
+            "-m",
+            "wasm32",
+            "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+            "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+            "program.o",
+            "-lsetjmp",
+            "-lc",
+            "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+            "--initial-memory=16777216",
+            "--max-memory=16777216",
+            "-z",
+            "stack-size=65536",
+            "-o",
+            "program.wasm"
+          ]
+        },
+        "contract": {
+          "profile": "embedded-console",
+          "model": "cgen64-le",
+          "target": "wasm32-wasi-console",
+          "cFlags": [
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv"
+          ],
+          "opt": "-O0",
+          "memoryBytes": 16777216,
+          "stackBytes": 65536,
+          "filesystem": false,
+          "arguments": false,
+          "boardCallbacks": false
+        },
+        "sourceContract": {
+          "schemaVersion": 1,
+          "profile": "embedded-console",
+          "artifact": "standalone-c",
+          "model": {
+            "name": "cgen64-le",
+            "pointerBits": 64,
+            "integerBits": [
+              8,
+              16,
+              32,
+              64
+            ],
+            "endianness": "little"
+          },
+          "configuration": {
+            "model": "cgen64-le",
+            "ramSize": 65536,
+            "noMain": false,
+            "noPosix": true,
+            "noArgs": true,
+            "withBrickwright": true
+          },
+          "runtime": {
+            "entry": "main(void)",
+            "arguments": "empty",
+            "files": "unavailable",
+            "allocator": "C calloc/free; ramSize bounds the LOMEM/HIMEM arena, not the C heap",
+            "callbacks": "console-provided-other-used-callbacks-host"
+          },
+          "nextStage": "compile-and-link-with-a-compatible-C-toolchain"
+        }
+      },
+      {
+        "name": "bounded-heap",
+        "opt": "-O2",
+        "pass": true,
+        "sourceSha256": "07280663f802ad4e0742501f54c8a72cf5e1e84e6fb1ddabd7b1560ba66a747f",
+        "cSha256": "f65e004f2833ca55024581b83121d45df105cdf3ecb0535721bfc5c1699a8da4",
+        "artifactSha256": "423f3057aabcb91652d40c5af34371bf3cb81c333b5b08de9e0ec4994eb80283",
+        "artifactBytes": 12839,
+        "stdoutSha256": "922c414eab55ae30bad0969c8d418696a9157586f79784b467c5fc237e658c55",
+        "stdoutBytes": 19,
+        "exitCode": 0,
+        "vectorCount": 0,
+        "nativeCCompared": true,
+        "nativeReferenceExecuted": false,
+        "commands": {
+          "compile": [
+            "clang",
+            "--target=wasm32-wasip1",
+            "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+            "-mllvm",
+            "-wasm-enable-sjlj",
+            "-mexception-handling",
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv",
+            "-resource-dir",
+            "/resource",
+            "-fno-color-diagnostics",
+            "-O2",
+            "-c",
+            "program.c",
+            "-o",
+            "program.o"
+          ],
+          "link": [
+            "wasm-ld",
+            "-m",
+            "wasm32",
+            "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+            "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+            "program.o",
+            "-lsetjmp",
+            "-lc",
+            "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+            "--initial-memory=16777216",
+            "--max-memory=16777216",
+            "-z",
+            "stack-size=65536",
+            "-o",
+            "program.wasm"
+          ]
+        },
+        "contract": {
+          "profile": "embedded-console",
+          "model": "cgen64-le",
+          "target": "wasm32-wasi-console",
+          "cFlags": [
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv"
+          ],
+          "opt": "-O2",
+          "memoryBytes": 16777216,
+          "stackBytes": 65536,
+          "filesystem": false,
+          "arguments": false,
+          "boardCallbacks": false
+        },
+        "sourceContract": {
+          "schemaVersion": 1,
+          "profile": "embedded-console",
+          "artifact": "standalone-c",
+          "model": {
+            "name": "cgen64-le",
+            "pointerBits": 64,
+            "integerBits": [
+              8,
+              16,
+              32,
+              64
+            ],
+            "endianness": "little"
+          },
+          "configuration": {
+            "model": "cgen64-le",
+            "ramSize": 65536,
+            "noMain": false,
+            "noPosix": true,
+            "noArgs": true,
+            "withBrickwright": true
+          },
+          "runtime": {
+            "entry": "main(void)",
+            "arguments": "empty",
+            "files": "unavailable",
+            "allocator": "C calloc/free; ramSize bounds the LOMEM/HIMEM arena, not the C heap",
+            "callbacks": "console-provided-other-used-callbacks-host"
+          },
+          "nextStage": "compile-and-link-with-a-compatible-C-toolchain"
+        }
+      },
+      {
+        "name": "source-local-include",
+        "opt": "-O0",
+        "pass": true,
+        "sourceSha256": "34cad1e9b380e783886e768030fa089c3250c00b7c49b30a958b05e4cceb3a73",
+        "cSha256": "deed35413d6a9635a4367c960a7d509f17083809189e96c48bf5ce2814b4dd09",
+        "artifactSha256": "a60fb033b1733405849bf88c060b3890a244c0f4d54b10d38b98164c5486eb57",
+        "artifactBytes": 7267,
+        "stdoutSha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+        "stdoutBytes": 3,
+        "exitCode": 0,
+        "vectorCount": 0,
+        "nativeCCompared": true,
+        "nativeReferenceExecuted": true,
+        "commands": {
+          "compile": [
+            "clang",
+            "--target=wasm32-wasip1",
+            "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+            "-mllvm",
+            "-wasm-enable-sjlj",
+            "-mexception-handling",
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv",
+            "-resource-dir",
+            "/resource",
+            "-fno-color-diagnostics",
+            "-O0",
+            "-c",
+            "program.c",
+            "-o",
+            "program.o"
+          ],
+          "link": [
+            "wasm-ld",
+            "-m",
+            "wasm32",
+            "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+            "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+            "program.o",
+            "-lsetjmp",
+            "-lc",
+            "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+            "--initial-memory=16777216",
+            "--max-memory=16777216",
+            "-z",
+            "stack-size=65536",
+            "-o",
+            "program.wasm"
+          ]
+        },
+        "contract": {
+          "profile": "embedded-console",
+          "model": "cgen64-le",
+          "target": "wasm32-wasi-console",
+          "cFlags": [
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv"
+          ],
+          "opt": "-O0",
+          "memoryBytes": 16777216,
+          "stackBytes": 65536,
+          "filesystem": false,
+          "arguments": false,
+          "boardCallbacks": false
+        },
+        "sourceContract": {
+          "schemaVersion": 1,
+          "profile": "embedded-console",
+          "artifact": "standalone-c",
+          "model": {
+            "name": "cgen64-le",
+            "pointerBits": 64,
+            "integerBits": [
+              8,
+              16,
+              32,
+              64
+            ],
+            "endianness": "little"
+          },
+          "configuration": {
+            "model": "cgen64-le",
+            "ramSize": 65536,
+            "noMain": false,
+            "noPosix": true,
+            "noArgs": true,
+            "withBrickwright": true
+          },
+          "runtime": {
+            "entry": "main(void)",
+            "arguments": "empty",
+            "files": "unavailable",
+            "allocator": "C calloc/free; ramSize bounds the LOMEM/HIMEM arena, not the C heap",
+            "callbacks": "console-provided-other-used-callbacks-host"
+          },
+          "nextStage": "compile-and-link-with-a-compatible-C-toolchain"
+        }
+      },
+      {
+        "name": "source-local-include",
+        "opt": "-O2",
+        "pass": true,
+        "sourceSha256": "34cad1e9b380e783886e768030fa089c3250c00b7c49b30a958b05e4cceb3a73",
+        "cSha256": "deed35413d6a9635a4367c960a7d509f17083809189e96c48bf5ce2814b4dd09",
+        "artifactSha256": "de2b6cbee1c65c426027e5994502407ae0f3244a8cb15357a7a5e078b548342a",
+        "artifactBytes": 4933,
+        "stdoutSha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+        "stdoutBytes": 3,
+        "exitCode": 0,
+        "vectorCount": 0,
+        "nativeCCompared": true,
+        "nativeReferenceExecuted": true,
+        "commands": {
+          "compile": [
+            "clang",
+            "--target=wasm32-wasip1",
+            "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+            "-mllvm",
+            "-wasm-enable-sjlj",
+            "-mexception-handling",
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv",
+            "-resource-dir",
+            "/resource",
+            "-fno-color-diagnostics",
+            "-O2",
+            "-c",
+            "program.c",
+            "-o",
+            "program.o"
+          ],
+          "link": [
+            "wasm-ld",
+            "-m",
+            "wasm32",
+            "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+            "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+            "program.o",
+            "-lsetjmp",
+            "-lc",
+            "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+            "--initial-memory=16777216",
+            "--max-memory=16777216",
+            "-z",
+            "stack-size=65536",
+            "-o",
+            "program.wasm"
+          ]
+        },
+        "contract": {
+          "profile": "embedded-console",
+          "model": "cgen64-le",
+          "target": "wasm32-wasi-console",
+          "cFlags": [
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv"
+          ],
+          "opt": "-O2",
+          "memoryBytes": 16777216,
+          "stackBytes": 65536,
+          "filesystem": false,
+          "arguments": false,
+          "boardCallbacks": false
+        },
+        "sourceContract": {
+          "schemaVersion": 1,
+          "profile": "embedded-console",
+          "artifact": "standalone-c",
+          "model": {
+            "name": "cgen64-le",
+            "pointerBits": 64,
+            "integerBits": [
+              8,
+              16,
+              32,
+              64
+            ],
+            "endianness": "little"
+          },
+          "configuration": {
+            "model": "cgen64-le",
+            "ramSize": 65536,
+            "noMain": false,
+            "noPosix": true,
+            "noArgs": true,
+            "withBrickwright": true
+          },
+          "runtime": {
+            "entry": "main(void)",
+            "arguments": "empty",
+            "files": "unavailable",
+            "allocator": "C calloc/free; ramSize bounds the LOMEM/HIMEM arena, not the C heap",
+            "callbacks": "console-provided-other-used-callbacks-host"
+          },
+          "nextStage": "compile-and-link-with-a-compatible-C-toolchain"
+        }
+      },
+      {
+        "name": "ordered-includes",
+        "opt": "-O0",
+        "pass": true,
+        "sourceSha256": "837a3015ed74b37d79b4f70cc5865ad32edeeab58578d6c363e5a5f119ffbb92",
+        "cSha256": "deed35413d6a9635a4367c960a7d509f17083809189e96c48bf5ce2814b4dd09",
+        "artifactSha256": "a60fb033b1733405849bf88c060b3890a244c0f4d54b10d38b98164c5486eb57",
+        "artifactBytes": 7267,
+        "stdoutSha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+        "stdoutBytes": 3,
+        "exitCode": 0,
+        "vectorCount": 0,
+        "nativeCCompared": true,
+        "nativeReferenceExecuted": true,
+        "commands": {
+          "compile": [
+            "clang",
+            "--target=wasm32-wasip1",
+            "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+            "-mllvm",
+            "-wasm-enable-sjlj",
+            "-mexception-handling",
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv",
+            "-resource-dir",
+            "/resource",
+            "-fno-color-diagnostics",
+            "-O0",
+            "-c",
+            "program.c",
+            "-o",
+            "program.o"
+          ],
+          "link": [
+            "wasm-ld",
+            "-m",
+            "wasm32",
+            "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+            "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+            "program.o",
+            "-lsetjmp",
+            "-lc",
+            "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+            "--initial-memory=16777216",
+            "--max-memory=16777216",
+            "-z",
+            "stack-size=65536",
+            "-o",
+            "program.wasm"
+          ]
+        },
+        "contract": {
+          "profile": "embedded-console",
+          "model": "cgen64-le",
+          "target": "wasm32-wasi-console",
+          "cFlags": [
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv"
+          ],
+          "opt": "-O0",
+          "memoryBytes": 16777216,
+          "stackBytes": 65536,
+          "filesystem": false,
+          "arguments": false,
+          "boardCallbacks": false
+        },
+        "sourceContract": {
+          "schemaVersion": 1,
+          "profile": "embedded-console",
+          "artifact": "standalone-c",
+          "model": {
+            "name": "cgen64-le",
+            "pointerBits": 64,
+            "integerBits": [
+              8,
+              16,
+              32,
+              64
+            ],
+            "endianness": "little"
+          },
+          "configuration": {
+            "model": "cgen64-le",
+            "ramSize": 65536,
+            "noMain": false,
+            "noPosix": true,
+            "noArgs": true,
+            "withBrickwright": true
+          },
+          "runtime": {
+            "entry": "main(void)",
+            "arguments": "empty",
+            "files": "unavailable",
+            "allocator": "C calloc/free; ramSize bounds the LOMEM/HIMEM arena, not the C heap",
+            "callbacks": "console-provided-other-used-callbacks-host"
+          },
+          "nextStage": "compile-and-link-with-a-compatible-C-toolchain"
+        }
+      },
+      {
+        "name": "ordered-includes",
+        "opt": "-O2",
+        "pass": true,
+        "sourceSha256": "837a3015ed74b37d79b4f70cc5865ad32edeeab58578d6c363e5a5f119ffbb92",
+        "cSha256": "deed35413d6a9635a4367c960a7d509f17083809189e96c48bf5ce2814b4dd09",
+        "artifactSha256": "de2b6cbee1c65c426027e5994502407ae0f3244a8cb15357a7a5e078b548342a",
+        "artifactBytes": 4933,
+        "stdoutSha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+        "stdoutBytes": 3,
+        "exitCode": 0,
+        "vectorCount": 0,
+        "nativeCCompared": true,
+        "nativeReferenceExecuted": true,
+        "commands": {
+          "compile": [
+            "clang",
+            "--target=wasm32-wasip1",
+            "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+            "-mllvm",
+            "-wasm-enable-sjlj",
+            "-mexception-handling",
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv",
+            "-resource-dir",
+            "/resource",
+            "-fno-color-diagnostics",
+            "-O2",
+            "-c",
+            "program.c",
+            "-o",
+            "program.o"
+          ],
+          "link": [
+            "wasm-ld",
+            "-m",
+            "wasm32",
+            "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+            "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+            "program.o",
+            "-lsetjmp",
+            "-lc",
+            "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+            "--initial-memory=16777216",
+            "--max-memory=16777216",
+            "-z",
+            "stack-size=65536",
+            "-o",
+            "program.wasm"
+          ]
+        },
+        "contract": {
+          "profile": "embedded-console",
+          "model": "cgen64-le",
+          "target": "wasm32-wasi-console",
+          "cFlags": [
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv"
+          ],
+          "opt": "-O2",
+          "memoryBytes": 16777216,
+          "stackBytes": 65536,
+          "filesystem": false,
+          "arguments": false,
+          "boardCallbacks": false
+        },
+        "sourceContract": {
+          "schemaVersion": 1,
+          "profile": "embedded-console",
+          "artifact": "standalone-c",
+          "model": {
+            "name": "cgen64-le",
+            "pointerBits": 64,
+            "integerBits": [
+              8,
+              16,
+              32,
+              64
+            ],
+            "endianness": "little"
+          },
+          "configuration": {
+            "model": "cgen64-le",
+            "ramSize": 65536,
+            "noMain": false,
+            "noPosix": true,
+            "noArgs": true,
+            "withBrickwright": true
+          },
+          "runtime": {
+            "entry": "main(void)",
+            "arguments": "empty",
+            "files": "unavailable",
+            "allocator": "C calloc/free; ramSize bounds the LOMEM/HIMEM arena, not the C heap",
+            "callbacks": "console-provided-other-used-callbacks-host"
+          },
+          "nextStage": "compile-and-link-with-a-compatible-C-toolchain"
+        }
+      },
+      {
+        "name": "explicit-arena",
+        "opt": "-O0",
+        "pass": true,
+        "sourceSha256": "1c7e6aa805a8d0371d2f3b67d7ba7df93d70256f58d700995db98ab14e9ac732",
+        "cSha256": "4dca42fc77fd7f87bd038805cb690ead4f47ae156b7dd895e5586b17dfa78a43",
+        "artifactSha256": "4207406c6be0d6efbc53f81ddd408239a06282fff7cbc4d67020a71f5f506721",
+        "artifactBytes": 5065,
+        "stdoutSha256": "13b3bb724856580bc1a38b5fad9b1f6ff13b6bfa0b3b4de80af9659cb33d862b",
+        "stdoutBytes": 10,
+        "exitCode": 0,
+        "vectorCount": 0,
+        "nativeCCompared": true,
+        "nativeReferenceExecuted": true,
+        "commands": {
+          "compile": [
+            "clang",
+            "--target=wasm32-wasip1",
+            "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+            "-mllvm",
+            "-wasm-enable-sjlj",
+            "-mexception-handling",
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv",
+            "-resource-dir",
+            "/resource",
+            "-fno-color-diagnostics",
+            "-O0",
+            "-c",
+            "program.c",
+            "-o",
+            "program.o"
+          ],
+          "link": [
+            "wasm-ld",
+            "-m",
+            "wasm32",
+            "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+            "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+            "program.o",
+            "-lsetjmp",
+            "-lc",
+            "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+            "--initial-memory=16777216",
+            "--max-memory=16777216",
+            "-z",
+            "stack-size=65536",
+            "-o",
+            "program.wasm"
+          ]
+        },
+        "contract": {
+          "profile": "embedded-console",
+          "model": "cgen64-le",
+          "target": "wasm32-wasi-console",
+          "cFlags": [
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv"
+          ],
+          "opt": "-O0",
+          "memoryBytes": 16777216,
+          "stackBytes": 65536,
+          "filesystem": false,
+          "arguments": false,
+          "boardCallbacks": false
+        },
+        "sourceContract": {
+          "schemaVersion": 1,
+          "profile": "embedded-console",
+          "artifact": "standalone-c",
+          "model": {
+            "name": "cgen64-le",
+            "pointerBits": 64,
+            "integerBits": [
+              8,
+              16,
+              32,
+              64
+            ],
+            "endianness": "little"
+          },
+          "configuration": {
+            "model": "cgen64-le",
+            "ramSize": 256,
+            "noMain": false,
+            "noPosix": true,
+            "noArgs": true,
+            "withBrickwright": true
+          },
+          "runtime": {
+            "entry": "main(void)",
+            "arguments": "empty",
+            "files": "unavailable",
+            "allocator": "C calloc/free; ramSize bounds the LOMEM/HIMEM arena, not the C heap",
+            "callbacks": "console-provided-other-used-callbacks-host"
+          },
+          "nextStage": "compile-and-link-with-a-compatible-C-toolchain"
+        }
+      },
+      {
+        "name": "explicit-arena",
+        "opt": "-O2",
+        "pass": true,
+        "sourceSha256": "1c7e6aa805a8d0371d2f3b67d7ba7df93d70256f58d700995db98ab14e9ac732",
+        "cSha256": "4dca42fc77fd7f87bd038805cb690ead4f47ae156b7dd895e5586b17dfa78a43",
+        "artifactSha256": "20df9dced04fd0565945701dc8bd5a19332ca42e6bf76c32ab250b471a253974",
+        "artifactBytes": 4509,
+        "stdoutSha256": "13b3bb724856580bc1a38b5fad9b1f6ff13b6bfa0b3b4de80af9659cb33d862b",
+        "stdoutBytes": 10,
+        "exitCode": 0,
+        "vectorCount": 0,
+        "nativeCCompared": true,
+        "nativeReferenceExecuted": true,
+        "commands": {
+          "compile": [
+            "clang",
+            "--target=wasm32-wasip1",
+            "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+            "-mllvm",
+            "-wasm-enable-sjlj",
+            "-mexception-handling",
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv",
+            "-resource-dir",
+            "/resource",
+            "-fno-color-diagnostics",
+            "-O2",
+            "-c",
+            "program.c",
+            "-o",
+            "program.o"
+          ],
+          "link": [
+            "wasm-ld",
+            "-m",
+            "wasm32",
+            "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+            "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+            "program.o",
+            "-lsetjmp",
+            "-lc",
+            "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+            "--initial-memory=16777216",
+            "--max-memory=16777216",
+            "-z",
+            "stack-size=65536",
+            "-o",
+            "program.wasm"
+          ]
+        },
+        "contract": {
+          "profile": "embedded-console",
+          "model": "cgen64-le",
+          "target": "wasm32-wasi-console",
+          "cFlags": [
+            "-std=gnu99",
+            "-fno-strict-aliasing",
+            "-fwrapv"
+          ],
+          "opt": "-O2",
+          "memoryBytes": 16777216,
+          "stackBytes": 65536,
+          "filesystem": false,
+          "arguments": false,
+          "boardCallbacks": false
+        },
+        "sourceContract": {
+          "schemaVersion": 1,
+          "profile": "embedded-console",
+          "artifact": "standalone-c",
+          "model": {
+            "name": "cgen64-le",
+            "pointerBits": 64,
+            "integerBits": [
+              8,
+              16,
+              32,
+              64
+            ],
+            "endianness": "little"
+          },
+          "configuration": {
+            "model": "cgen64-le",
+            "ramSize": 256,
+            "noMain": false,
+            "noPosix": true,
+            "noArgs": true,
+            "withBrickwright": true
+          },
+          "runtime": {
+            "entry": "main(void)",
+            "arguments": "empty",
+            "files": "unavailable",
+            "allocator": "C calloc/free; ramSize bounds the LOMEM/HIMEM arena, not the C heap",
+            "callbacks": "console-provided-other-used-callbacks-host"
+          },
+          "nextStage": "compile-and-link-with-a-compatible-C-toolchain"
+        }
+      }
+    ],
+    "controls": [
+      {
+        "name": "Cowgol syntax failure",
+        "pass": true
+      },
+      {
+        "name": "missing transitive include",
+        "pass": true
+      },
+      {
+        "name": "C compilation failure",
+        "pass": true
+      },
+      {
+        "name": "unavailable board callback",
+        "pass": true
+      },
+      {
+        "name": "unsupported profiles, configurations and project paths refused",
+        "pass": true
+      },
+      {
+        "name": "binary include, filename and configuration snapshot",
+        "pass": true
+      },
+      {
+        "name": "fresh recovery and concurrent compilation isolation",
+        "pass": true
+      }
+    ],
+    "arithmeticRows": 0
+  },
+  "lifecycle": [
+    {
+      "name": "cancel initialized compiler",
+      "pass": true
+    },
+    {
+      "name": "compiler deadline",
+      "pass": true
+    },
+    {
+      "name": "superseded request",
+      "pass": true
+    },
+    {
+      "name": "worker recovery after cancellation, deadline and supersession",
+      "pass": true,
+      "artifactSha256": "c50d98628409bc08fd9801e2f2620bf5e789c4de762527c091883f95ef7d3a89"
+    },
+    {
+      "name": "worker snapshots editable inputs",
+      "pass": true,
+      "cSha256": "deed35413d6a9635a4367c960a7d509f17083809189e96c48bf5ce2814b4dd09"
+    },
+    {
+      "name": "dispose active compiler",
+      "pass": true
+    },
+    {
+      "name": "disposed compiler rejects reuse",
+      "pass": true
+    },
+    {
+      "name": "fresh compiler after dispose",
+      "pass": true,
+      "artifactSha256": "c50d98628409bc08fd9801e2f2620bf5e789c4de762527c091883f95ef7d3a89"
+    }
+  ]
+}

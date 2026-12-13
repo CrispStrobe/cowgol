@@ -1,0 +1,375 @@
+{
+  "modules": {
+    "cowbe.wasm": {
+      "archives": {
+        "libc.a": {
+          "members": [
+            "__errno_location.o",
+            "__lockfile.o",
+            "__overflow.o",
+            "__stdio_exit.o",
+            "__stdio_write.o",
+            "__towrite.o",
+            "close.o",
+            "emscripten_get_heap_size.o",
+            "emscripten_memcpy.o",
+            "emscripten_memset.o",
+            "getpid.o",
+            "libc.o",
+            "library_pthread_stub.o",
+            "ofl.o",
+            "open.o",
+            "pread.o",
+            "pthread_self_stub.o",
+            "putchar.o",
+            "pwrite.o",
+            "sbrk.o",
+            "stdout.o",
+            "syscall_ret.o",
+            "wasi-helpers.o"
+          ],
+          "sha256": "e8f7a0546619b99a74f8e896da71c1b1f779963910191bb2e14dd0d6c01ba608"
+        },
+        "libcompiler_rt.a": {
+          "members": [
+            "emscripten_tempret.o",
+            "stack_ops.o"
+          ],
+          "sha256": "b459944e2260601fcf6036a3a51a23f987775668247534d413f5056261279c6e"
+        },
+        "libdlmalloc.a": {
+          "members": [
+            "dlmalloc.o"
+          ],
+          "sha256": "4c9f607f93b5cc724f650c52b108c47711ae259ac577a331d9e2f10030218320"
+        },
+        "libstubs.a": {
+          "members": [
+            "emscripten_syscall_stubs.o"
+          ],
+          "sha256": "f4e9d49bdf0240d332323598bf6368748bc8b133b5d7b78b1f63754623ab5561"
+        }
+      },
+      "objects": {},
+      "wasmSha256": "1ceaa0b2c197f3c853ed31e229c3ad34c4cfc28de09020cceabc62415a1a0ac3"
+    },
+    "cowfe.wasm": {
+      "archives": {
+        "libc.a": {
+          "members": [
+            "__errno_location.o",
+            "__lockfile.o",
+            "__overflow.o",
+            "__stdio_exit.o",
+            "__stdio_write.o",
+            "__towrite.o",
+            "close.o",
+            "emscripten_get_heap_size.o",
+            "emscripten_memcpy.o",
+            "emscripten_memset.o",
+            "getpid.o",
+            "libc.o",
+            "library_pthread_stub.o",
+            "ofl.o",
+            "open.o",
+            "pread.o",
+            "pthread_self_stub.o",
+            "putchar.o",
+            "pwrite.o",
+            "sbrk.o",
+            "stdout.o",
+            "syscall_ret.o",
+            "wasi-helpers.o"
+          ],
+          "sha256": "e8f7a0546619b99a74f8e896da71c1b1f779963910191bb2e14dd0d6c01ba608"
+        },
+        "libcompiler_rt.a": {
+          "members": [
+            "emscripten_tempret.o",
+            "stack_ops.o"
+          ],
+          "sha256": "b459944e2260601fcf6036a3a51a23f987775668247534d413f5056261279c6e"
+        },
+        "libdlmalloc.a": {
+          "members": [
+            "dlmalloc.o"
+          ],
+          "sha256": "4c9f607f93b5cc724f650c52b108c47711ae259ac577a331d9e2f10030218320"
+        },
+        "libstubs.a": {
+          "members": [
+            "emscripten_syscall_stubs.o"
+          ],
+          "sha256": "f4e9d49bdf0240d332323598bf6368748bc8b133b5d7b78b1f63754623ab5561"
+        }
+      },
+      "objects": {},
+      "wasmSha256": "e156f149a2803db09cdf614cfc65d07ec4d586af4fc623b1a1e3d195f1b7a1ae"
+    },
+    "cowlink.wasm": {
+      "archives": {
+        "libc.a": {
+          "members": [
+            "__errno_location.o",
+            "__lockfile.o",
+            "__overflow.o",
+            "__stdio_exit.o",
+            "__stdio_write.o",
+            "__towrite.o",
+            "close.o",
+            "emscripten_get_heap_size.o",
+            "emscripten_memcpy.o",
+            "emscripten_memset.o",
+            "getpid.o",
+            "libc.o",
+            "library_pthread_stub.o",
+            "ofl.o",
+            "open.o",
+            "pread.o",
+            "pthread_self_stub.o",
+            "putchar.o",
+            "pwrite.o",
+            "sbrk.o",
+            "stdout.o",
+            "syscall_ret.o",
+            "wasi-helpers.o"
+          ],
+          "sha256": "e8f7a0546619b99a74f8e896da71c1b1f779963910191bb2e14dd0d6c01ba608"
+        },
+        "libcompiler_rt.a": {
+          "members": [
+            "emscripten_tempret.o",
+            "stack_ops.o"
+          ],
+          "sha256": "b459944e2260601fcf6036a3a51a23f987775668247534d413f5056261279c6e"
+        },
+        "libdlmalloc.a": {
+          "members": [
+            "dlmalloc.o"
+          ],
+          "sha256": "4c9f607f93b5cc724f650c52b108c47711ae259ac577a331d9e2f10030218320"
+        },
+        "libstubs.a": {
+          "members": [
+            "emscripten_syscall_stubs.o"
+          ],
+          "sha256": "f4e9d49bdf0240d332323598bf6368748bc8b133b5d7b78b1f63754623ab5561"
+        }
+      },
+      "objects": {},
+      "wasmSha256": "f662c25cc1a4191c9b8a4f92c83e3ff4921333eb6b88a0015c00c70e0fd9c7f2"
+    }
+  },
+  "schemaVersion": 1,
+  "sdkSourceCommit": "a1fe3902bf73a3802eae0357d273d0e37ea79898",
+  "sources": {
+    "libc.a/__errno_location.o": {
+      "notices": [
+        "COPYING.emscripten",
+        "COPYING.musl"
+      ],
+      "sha256": "3d74302237c94f5d82d8dd4e628dea74e6f1e8e62f5fa19e66cc5eebc62156b1",
+      "source": "system/lib/libc/musl/src/errno/__errno_location.c"
+    },
+    "libc.a/__lockfile.o": {
+      "notices": [
+        "COPYING.emscripten",
+        "COPYING.musl"
+      ],
+      "sha256": "c7dde436ebc0d1b486ffebff1937a3d406012b7bdd44ed6d84cda99e622ed1d7",
+      "source": "system/lib/libc/musl/src/stdio/__lockfile.c"
+    },
+    "libc.a/__overflow.o": {
+      "notices": [
+        "COPYING.emscripten",
+        "COPYING.musl"
+      ],
+      "sha256": "1d4606389714e1ccd180cd411cac9d766e087e4efc9ded513c92050969366491",
+      "source": "system/lib/libc/musl/src/stdio/__overflow.c"
+    },
+    "libc.a/__stdio_exit.o": {
+      "notices": [
+        "COPYING.emscripten",
+        "COPYING.musl"
+      ],
+      "sha256": "9862e7c37e38efca52e0174401c717afc49c327fcd6954e8a0d241252ff4ee56",
+      "source": "system/lib/libc/musl/src/stdio/__stdio_exit.c"
+    },
+    "libc.a/__stdio_write.o": {
+      "notices": [
+        "COPYING.emscripten",
+        "COPYING.musl"
+      ],
+      "sha256": "42ef77431b5fbf7e03678569bd809c0e77b385f352c4dbca6bfcb1e1dd21bfe4",
+      "source": "system/lib/libc/musl/src/stdio/__stdio_write.c"
+    },
+    "libc.a/__towrite.o": {
+      "notices": [
+        "COPYING.emscripten",
+        "COPYING.musl"
+      ],
+      "sha256": "b9cb9369502a6d10165bc4b959b4be6a11cfcd43af62d2132d521f860c9bfa4f",
+      "source": "system/lib/libc/musl/src/stdio/__towrite.c"
+    },
+    "libc.a/close.o": {
+      "notices": [
+        "COPYING.emscripten",
+        "COPYING.musl"
+      ],
+      "sha256": "eae03637eb9b430bdc49f2da58d7dd8aba5401ef8a3f622e27a3b936a3661722",
+      "source": "system/lib/libc/musl/src/unistd/close.c"
+    },
+    "libc.a/emscripten_get_heap_size.o": {
+      "notices": [
+        "COPYING.emscripten"
+      ],
+      "sha256": "f642e9c8e89121b3c379535996cb78d8a7fa0626ef8351d7b00c1824dcdb1dbe",
+      "source": "system/lib/libc/emscripten_get_heap_size.c"
+    },
+    "libc.a/emscripten_memcpy.o": {
+      "notices": [
+        "COPYING.emscripten"
+      ],
+      "sha256": "65a2d1d3fe5056382f15e082b99ddfb84f5a2a04c86abd8768bb9b8ab2636356",
+      "source": "system/lib/libc/emscripten_memcpy.c"
+    },
+    "libc.a/emscripten_memset.o": {
+      "notices": [
+        "COPYING.emscripten"
+      ],
+      "sha256": "ebb7c808f9a8752b69fe5f554fba2159b78f7265ac12720581c2bc3cbb1c20a3",
+      "source": "system/lib/libc/emscripten_memset.c"
+    },
+    "libc.a/getpid.o": {
+      "notices": [
+        "COPYING.emscripten",
+        "COPYING.musl"
+      ],
+      "sha256": "17b3add7a6d6f26d1a97b627bbeb2078a9c863d57a74d0fed2405174f3ba3b3d",
+      "source": "system/lib/libc/musl/src/unistd/getpid.c"
+    },
+    "libc.a/libc.o": {
+      "notices": [
+        "COPYING.emscripten",
+        "COPYING.musl"
+      ],
+      "sha256": "bae9969eb415ba23bdae8ae7f80e346f6a2c1e5c9d17dc373fd3bba04bc03fa5",
+      "source": "system/lib/libc/musl/src/internal/libc.c"
+    },
+    "libc.a/library_pthread_stub.o": {
+      "notices": [
+        "COPYING.emscripten"
+      ],
+      "sha256": "2c2bdd6f4a58423613abac5e4bd2b70d057bdacc9f75ae53d0fbfd71bba0ad0f",
+      "source": "system/lib/pthread/library_pthread_stub.c"
+    },
+    "libc.a/ofl.o": {
+      "notices": [
+        "COPYING.emscripten",
+        "COPYING.musl"
+      ],
+      "sha256": "0cc470e24f70349bc897db361266a6f0b59f64d29e1ccba5ff770e603242deb3",
+      "source": "system/lib/libc/musl/src/stdio/ofl.c"
+    },
+    "libc.a/open.o": {
+      "notices": [
+        "COPYING.emscripten",
+        "COPYING.musl"
+      ],
+      "sha256": "1b3681a3291acd898890b09a94c0fa079be8514100049219f3eacf0edcab5f24",
+      "source": "system/lib/libc/musl/src/fcntl/open.c"
+    },
+    "libc.a/pread.o": {
+      "notices": [
+        "COPYING.emscripten",
+        "COPYING.musl"
+      ],
+      "sha256": "af16225874da70e46b0cabd504ebb6ca06d11c6d43a7e164c5a93b2943a45af9",
+      "source": "system/lib/libc/musl/src/unistd/pread.c"
+    },
+    "libc.a/pthread_self_stub.o": {
+      "notices": [
+        "COPYING.emscripten"
+      ],
+      "sha256": "0771b70d06e15e63cbcdb470b1c9e78e1156fc2fae919a0bf7c870649b0c0519",
+      "source": "system/lib/pthread/pthread_self_stub.c"
+    },
+    "libc.a/putchar.o": {
+      "notices": [
+        "COPYING.emscripten",
+        "COPYING.musl"
+      ],
+      "sha256": "a16f500be6e2487f25d11ba633e077ce037fe1b503db43ccc5f53b957a717032",
+      "source": "system/lib/libc/musl/src/stdio/putchar.c"
+    },
+    "libc.a/pwrite.o": {
+      "notices": [
+        "COPYING.emscripten",
+        "COPYING.musl"
+      ],
+      "sha256": "ba33ea1333d9feefd2da826333733e68612d0e989a92a17432f0d6973fa39ace",
+      "source": "system/lib/libc/musl/src/unistd/pwrite.c"
+    },
+    "libc.a/sbrk.o": {
+      "notices": [
+        "COPYING.emscripten"
+      ],
+      "sha256": "8bb5f814fde633787f6d649fde1bbf3ccebe748470efa8db6171d57e5d322e73",
+      "source": "system/lib/libc/sbrk.c"
+    },
+    "libc.a/stdout.o": {
+      "notices": [
+        "COPYING.emscripten",
+        "COPYING.musl"
+      ],
+      "sha256": "66452680f8fa8cac1ad8899aeda0b1eb1fab0756ccef9528b9ef717346674661",
+      "source": "system/lib/libc/musl/src/stdio/stdout.c"
+    },
+    "libc.a/syscall_ret.o": {
+      "notices": [
+        "COPYING.emscripten",
+        "COPYING.musl"
+      ],
+      "sha256": "d7d4192a8265f4d5ade02b9666b9cb4e164a734c49fec3f5eca965e91404dd98",
+      "source": "system/lib/libc/musl/src/internal/syscall_ret.c"
+    },
+    "libc.a/wasi-helpers.o": {
+      "notices": [
+        "COPYING.emscripten"
+      ],
+      "sha256": "e1df7696822ed368654a50367015cb7381f590705e259a286115c411ffd0fa22",
+      "source": "system/lib/libc/wasi-helpers.c"
+    },
+    "libcompiler_rt.a/emscripten_tempret.o": {
+      "notices": [
+        "COPYING.emscripten",
+        "COPYING.compiler-rt"
+      ],
+      "sha256": "4e24aadf1832b97bbf0b3e31ec684ed5dee2abc7469bf4fa8334482fc35eeebf",
+      "source": "system/lib/compiler-rt/emscripten_tempret.s"
+    },
+    "libcompiler_rt.a/stack_ops.o": {
+      "notices": [
+        "COPYING.emscripten",
+        "COPYING.compiler-rt"
+      ],
+      "sha256": "f99c53c18be77b978f2255c5ef9c1c31798fe17dea87ca87f34ae39a2f237045",
+      "source": "system/lib/compiler-rt/stack_ops.S"
+    },
+    "libdlmalloc.a/dlmalloc.o": {
+      "notices": [
+        "COPYING.emscripten",
+        "NOTICE.dlmalloc"
+      ],
+      "sha256": "de077adcccfc9fe18d91a4dc4d7bcc501156a9d28e982635c95931c763be7c96",
+      "source": "system/lib/dlmalloc.c"
+    },
+    "libstubs.a/emscripten_syscall_stubs.o": {
+      "notices": [
+        "COPYING.emscripten"
+      ],
+      "sha256": "43dc1cea9339f6c281408a26bf04b4559a169729c46d13e8e67ba003ef201b64",
+      "source": "system/lib/libc/emscripten_syscall_stubs.c"
+    }
+  }
+}

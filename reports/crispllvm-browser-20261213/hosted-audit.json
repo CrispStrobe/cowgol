@@ -1,0 +1,405 @@
+{
+  "schema": "cowgol-crispllvm-hosted-audit/1",
+  "repository": "CrispStrobe/cowgol",
+  "pr": 122,
+  "qualifiedHead": "8fef324fe15f11cfb0cd15e5b6b09bb026c685d4",
+  "producerCommit": "d20df150150b856db480c08445b4f6d33b324ce7",
+  "qualifiedTree": "4130c4412e92e17df1b9db18244c9ec0470887d1",
+  "relationship": "The PR head and hosted synthetic merge have exactly the same tree. Original receipts and compiler artifacts retain the hosted producer commit. This later evidence-only commit does not change compiler, runtime, harness or workflow inputs.",
+  "executedJobsPassed": 12,
+  "workflows": [
+    {
+      "id": 49129686710,
+      "name": "CrispLLVM WASI integration",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/49129686710",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 151129609277,
+          "name": "Fresh Cowgol Wasm and published CrispLLVM",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 151135203200,
+          "name": "Cowgol source to WASI / Node 22 / macos-15-intel",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 151135203209,
+          "name": "Cowgol source to WASI / Node 22 / windows-latest",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 151135203238,
+          "name": "Cowgol source to WASI / webkit",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 151135203256,
+          "name": "Cowgol source to WASI / firefox",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 151135203280,
+          "name": "Cowgol source to WASI / chromium",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 49129953598,
+      "name": "Brickwright C bridge",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/49129953598",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 151130473932,
+          "name": "cgen-host",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 151130475234,
+          "name": "avr-profiles",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 151130526822,
+          "name": "eater6502-rom",
+          "status": "completed",
+          "conclusion": "skipped"
+        }
+      ]
+    },
+    {
+      "id": 49129953623,
+      "name": "C/C++ CI",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/49129953623",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 151130472703,
+          "name": "bbc-ca65-applications (make)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 151130473053,
+          "name": "build-linux",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 151130473076,
+          "name": "bbc-ca65-applications (direct)",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 49129686923,
+      "name": "Cowgol isolated core and bootstrap",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/49129686923",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 151129609632,
+          "name": "isolated-core",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 151129609800,
+          "name": "selected-targets",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "summaries": [
+    {
+      "surface": "native CLI",
+      "executions": 26,
+      "arithmeticRows": 7008,
+      "controls": 26
+    },
+    {
+      "surface": "linux",
+      "host": {
+        "node": "v22.23.5",
+        "os": "linux",
+        "architecture": "x64",
+        "execArgv": []
+      },
+      "mainExecutions": 32,
+      "workerExecutions": 32,
+      "arithmeticRowsPerSurface": 7008,
+      "controls": 22
+    },
+    {
+      "surface": "win32",
+      "host": {
+        "node": "v22.23.5",
+        "os": "win32",
+        "architecture": "x64",
+        "execArgv": []
+      },
+      "mainExecutions": 32,
+      "workerExecutions": 32,
+      "arithmeticRowsPerSurface": 7008,
+      "controls": 22
+    },
+    {
+      "surface": "darwin",
+      "host": {
+        "node": "v22.23.5",
+        "os": "darwin",
+        "architecture": "x64",
+        "execArgv": []
+      },
+      "mainExecutions": 32,
+      "workerExecutions": 32,
+      "arithmeticRowsPerSurface": 7008,
+      "controls": 22
+    },
+    {
+      "surface": "chromium",
+      "version": "151.0.7922.34",
+      "pageExecutions": 24,
+      "workerExecutions": 24,
+      "controls": 22,
+      "requestsPerOfflineSurface": 0
+    },
+    {
+      "surface": "firefox",
+      "version": "153.0",
+      "pageExecutions": 24,
+      "workerExecutions": 24,
+      "controls": 22,
+      "requestsPerOfflineSurface": 0
+    },
+    {
+      "surface": "webkit",
+      "version": "26.5",
+      "pageExecutions": 24,
+      "workerExecutions": 24,
+      "controls": 22,
+      "requestsPerOfflineSurface": 0
+    }
+  ],
+  "supplierPin": {
+    "schema": "cowgol-crispllvm-pin/1",
+    "version": "0.6.0",
+    "adapter": "0.8.0",
+    "sourceCommit": "a20c9ed0c9c9f893c6511cc543c2ba888ac7b634",
+    "manifestSha256": "1f177f6fc6a17a175308e976eaf1784f8906a3076bf5bc171ed5bb60437a5383",
+    "archiveUrl": "https://github.com/CrispStrobe/CrispLLVM/releases/download/v0.6.0/crispllvm-wasm-minimal-0.6.0.tar.gz",
+    "archiveSha256": "3bdd0e4f8da836e354171ad95108c56ea6f8d2dbfbe1835f76d9184ded1594d9"
+  },
+  "compilerManifestSha256": "308c8890b178f74cee9dc08ad4a9f4cfafad49a98b81fb24ccb3d4123a8c68be",
+  "referenceSha256": "e6269a8c7f634165c198a49cb0b49cc3324f8e9bb42dd173ace8ed4fd9d325d4",
+  "allManifestPayloadsVerified": 18,
+  "archiveDownloadsVerified": 9,
+  "nodeResultArraysEqualAcrossHosts": true,
+  "browserResultArraysEqualAcrossEngines": true,
+  "browserResultArraysEqualToNodeSemanticSubset": true,
+  "artifacts": [
+    {
+      "id": 16683860413,
+      "name": "cowgol-crispllvm-supplier",
+      "size_in_bytes": 36380594,
+      "digest": "sha256:6cec7b2a5927845f810e6b220851a52dc7c06efe9c3886ae271517105cf6c80a",
+      "created_at": "2026-12-13T16:02:03Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/49129686710/artifacts/16683860413",
+      "downloadVerified": false,
+      "scope": "Supplier validated in hosted producer and package loaders; original published archive and manifest pins retained below. This transferred archive was not separately downloaded for this audit."
+    },
+    {
+      "id": 16683765354,
+      "name": "cowgol-crispllvm-portable-reference",
+      "size_in_bytes": 26434,
+      "digest": "sha256:ac1bf8d4c0f5d9e929633b60a84e872ba31efc9806fb1f275c9e453086fa54be",
+      "created_at": "2026-12-13T16:01:56Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/49129686710/artifacts/16683765354",
+      "downloadVerified": true
+    },
+    {
+      "id": 16683705600,
+      "name": "cowgol-crispllvm-wasi",
+      "size_in_bytes": 6254,
+      "digest": "sha256:2e5fa7e20a529f71e53f2344cd46be0811340227442db2257915a9ffe548e870",
+      "created_at": "2026-12-13T16:01:54Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/49129686710/artifacts/16683705600",
+      "downloadVerified": true
+    },
+    {
+      "id": 16683686158,
+      "name": "cowgol-crispllvm-node-macos-15-intel",
+      "size_in_bytes": 12058,
+      "digest": "sha256:9d71a8cd37d322ed5641f5f375bb7436825b3ddd7cadd1180994419102201c44",
+      "created_at": "2026-12-13T16:05:30Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/49129686710/artifacts/16683686158",
+      "downloadVerified": true
+    },
+    {
+      "id": 16683651439,
+      "name": "cowgol-crispllvm-firefox",
+      "size_in_bytes": 9469,
+      "digest": "sha256:22115ca771dfe6f43dfa58ace66a94992619809158405510f41a7d3a30b82bd0",
+      "created_at": "2026-12-13T16:04:53Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/49129686710/artifacts/16683651439",
+      "downloadVerified": true
+    },
+    {
+      "id": 16683572618,
+      "name": "cowgol-crispllvm-chromium",
+      "size_in_bytes": 9479,
+      "digest": "sha256:20c0f46c39ea41a2aaded89e73fb4e2d2fe9f03d163f2e5d67f7debc05a7c3ae",
+      "created_at": "2026-12-13T16:05:52Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/49129686710/artifacts/16683572618",
+      "downloadVerified": true
+    },
+    {
+      "id": 16683551341,
+      "name": "cowgol-crispllvm-portable-node",
+      "size_in_bytes": 12042,
+      "digest": "sha256:1ac952e8c347621e64b09d9857bc98ba3837374d325a227e6960eb7cd29750c0",
+      "created_at": "2026-12-13T16:01:55Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/49129686710/artifacts/16683551341",
+      "downloadVerified": true
+    },
+    {
+      "id": 16683203692,
+      "name": "cowgol-crispllvm-webkit",
+      "size_in_bytes": 9467,
+      "digest": "sha256:5e5363ee770bf281f1595b9930247d61d4b78d4aa1c7ae95b9b9ce94b8963b1e",
+      "created_at": "2026-12-13T16:03:52Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/49129686710/artifacts/16683203692",
+      "downloadVerified": true
+    },
+    {
+      "id": 16683144094,
+      "name": "cowgol-crispllvm-node-windows-latest",
+      "size_in_bytes": 12059,
+      "digest": "sha256:59d1a682e9cbc1a7b679df59ff856b96bc3852bde55df3851f1b19a042827895",
+      "created_at": "2026-12-13T16:04:32Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/49129686710/artifacts/16683144094",
+      "downloadVerified": true
+    },
+    {
+      "id": 16682794944,
+      "name": "cowgol-crispllvm-portable-tools",
+      "size_in_bytes": 154316,
+      "digest": "sha256:19c953b3cd72c2501168f27dab48c6b8da56c2be8ff3913698a4fae090acddda",
+      "created_at": "2026-12-13T16:01:58Z",
+      "url": "https://github.com/CrispStrobe/cowgol/actions/runs/49129686710/artifacts/16682794944",
+      "downloadVerified": true
+    }
+  ],
+  "preservedFiles": [
+    {
+      "path": "native-hosted.json",
+      "sha256": "df315ce7c760688913b1b257038690a3251bf0a82d71e3e6fdc755f847a8d531",
+      "bytes": 74209,
+      "artifact": "cowgol-crispllvm-wasi",
+      "originalMember": "qualification.json"
+    },
+    {
+      "path": "node-linux-hosted.json",
+      "sha256": "5ca2ba3b6f16d68c17d023cc1982b1f8243114e04df93d68e56e85df14d61060",
+      "bytes": 211008,
+      "artifact": "cowgol-crispllvm-portable-node",
+      "originalMember": "portable-node.json"
+    },
+    {
+      "path": "node-windows-hosted.json",
+      "sha256": "8b10a12175c4067f2fa8892028868b5e43dc082580c3e7507e2f336ac8219872",
+      "bytes": 211007,
+      "artifact": "cowgol-crispllvm-node-windows-latest",
+      "originalMember": "portable-windows-latest.json"
+    },
+    {
+      "path": "node-macos-hosted.json",
+      "sha256": "c123924f5e67a04e26e6994813c4ca14d54584a6657c9992e3c6a08f30accadd",
+      "bytes": 211008,
+      "artifact": "cowgol-crispllvm-node-macos-15-intel",
+      "originalMember": "portable-macos-15-intel.json"
+    },
+    {
+      "path": "chromium-hosted.json",
+      "sha256": "00d4e99b2b44396357179bafdabf8d0ec0776cd1fdd105f81f49ccc72dba2051",
+      "bytes": 159171,
+      "artifact": "cowgol-crispllvm-chromium",
+      "originalMember": "chromium.json"
+    },
+    {
+      "path": "firefox-hosted.json",
+      "sha256": "80f6a6bc40e21e306b2efbf7ef2b6a5be8061301b08573154f158b3066568743",
+      "bytes": 159162,
+      "artifact": "cowgol-crispllvm-firefox",
+      "originalMember": "firefox.json"
+    },
+    {
+      "path": "webkit-hosted.json",
+      "sha256": "7e0cd05182c35e4a0380775fed5335e625ef8f3e156a9beb76e29ec4ffa0a000",
+      "bytes": 159160,
+      "artifact": "cowgol-crispllvm-webkit",
+      "originalMember": "webkit.json"
+    },
+    {
+      "path": "cowgol-wasm-tools.zip",
+      "sha256": "19c953b3cd72c2501168f27dab48c6b8da56c2be8ff3913698a4fae090acddda",
+      "bytes": 154316,
+      "artifact": "cowgol-crispllvm-portable-tools",
+      "originalArchive": true
+    },
+    {
+      "path": "portable-reference.zip",
+      "sha256": "ac1bf8d4c0f5d9e929633b60a84e872ba31efc9806fb1f275c9e453086fa54be",
+      "bytes": 26434,
+      "artifact": "cowgol-crispllvm-portable-reference",
+      "originalArchive": true
+    },
+    {
+      "path": "cowgol-compiler-manifest.json",
+      "sha256": "308c8890b178f74cee9dc08ad4a9f4cfafad49a98b81fb24ccb3d4123a8c68be",
+      "bytes": 2956,
+      "artifact": "cowgol-crispllvm-portable-tools",
+      "originalMember": "manifest.json"
+    },
+    {
+      "path": "cowgol-wasm-link-inputs.json",
+      "sha256": "d7a64b4182280f9a588b5f46d2a171296ed391b350f9f01fa73f1f73da5b2d29",
+      "bytes": 11738,
+      "artifact": "cowgol-crispllvm-portable-tools",
+      "originalMember": "wasm-link-inputs.json"
+    }
+  ],
+  "scope": [
+    "Node 22 Linux x64, Windows x64, Intel macOS; main and worker",
+    "Playwright Chromium, Firefox and WebKit on Linux; page and worker",
+    "Browser requests denied only after bulk preload; lifecycle loading remains online",
+    "Browser semantic fixtures include widths/arithmetic; full 7008-row arithmetic oracle corpus is qualified in Node/native",
+    "Playwright WebKit is not a Safari/macOS/mobile device qualification",
+    "Typed host callbacks, immutable versioned combined distribution and real consumer adoption remain open"
+  ],
+  "integrationCommit": "d84807e58510edc3942f9ed76365ed1fcec9d497",
+  "integrationTree": "4130c4412e92e17df1b9db18244c9ec0470887d1",
+  "evidenceOnlyChangedDocumentation": [
+    "PLAN.md",
+    "HISTORY.md",
+    "doc/toolchain-integration.md",
+    "doc/wasm-portability-roadmap.md",
+    "reports/crispllvm-browser-20261213/README.md"
+  ],
+  "evidenceOnlyRelationship": "The evidence follow-up adds the listed original receipts, ZIPs, final local receipt and this audit under reports/crispllvm-browser-20261213, and updates only the five Markdown files listed. All other tracked content and modes are unchanged from the qualified integration tree."
+}

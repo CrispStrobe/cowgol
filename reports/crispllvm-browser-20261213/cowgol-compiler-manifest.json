@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "target": "wasm-tools",
+  "buildPath": "brickwright/wasm-tools",
+  "source": "bootstrap/cowfe-cgen.bootstrap.c",
+  "profile": "cgen-compiler",
+  "sourceCommit": "d20df150150b856db480c08445b4f6d33b324ce7",
+  "sourceDirty": false,
+  "files": [
+    {
+      "path": "cowfe.mjs",
+      "size": 60806,
+      "sha256": "804c60e78e28350963bce666b7e065db01089d3d99f5f58441745e71df01dc06"
+    },
+    {
+      "path": "cowfe.wasm",
+      "size": 131117,
+      "sha256": "e156f149a2803db09cdf614cfc65d07ec4d586af4fc623b1a1e3d195f1b7a1ae"
+    },
+    {
+      "path": "cowbe.mjs",
+      "size": 60806,
+      "sha256": "dde3e633dd518fd1d8632709c23e29ee76bcfacb344c211583cc608c3631d115"
+    },
+    {
+      "path": "cowbe.wasm",
+      "size": 98130,
+      "sha256": "1ceaa0b2c197f3c853ed31e229c3ad34c4cfc28de09020cceabc62415a1a0ac3"
+    },
+    {
+      "path": "cowlink.mjs",
+      "size": 60810,
+      "sha256": "f82155cadd05c0f3cc4d21783b1cf138e20ce97bbafa18ab8918696480a32fc1"
+    },
+    {
+      "path": "cowlink.wasm",
+      "size": 32743,
+      "sha256": "f662c25cc1a4191c9b8a4f92c83e3ff4921333eb6b88a0015c00c70e0fd9c7f2"
+    },
+    {
+      "path": "cowgol.mjs",
+      "size": 11954,
+      "sha256": "a5de1da6ea76c069b8eb716c8caa58c4ee8a2d0000eb39f4265ec8205933fdc4"
+    },
+    {
+      "path": "crispllvm.mjs",
+      "size": 7879,
+      "sha256": "8d0c2e51a0bf84178381da216790993b77b1896ebfdac7ade2e3f6d855a995ee"
+    },
+    {
+      "path": "crispllvm-compiler.mjs",
+      "size": 10163,
+      "sha256": "27d333c5174a254ea4ae17b97dd6f435764d6752ad91d838ae112b8c424f612e"
+    },
+    {
+      "path": "crispllvm-compiler-worker.mjs",
+      "size": 8708,
+      "sha256": "ad710db0e6974d860412850427034b0210b94eda1de5916b93084af08efbe64f"
+    },
+    {
+      "path": "crispllvm-package.json",
+      "size": 443,
+      "sha256": "5dc4104737573f0a2bf8f613faa1e2e292d7b5142f76524b602e4624da54f11e"
+    },
+    {
+      "path": "runtime.json",
+      "size": 38116,
+      "sha256": "0bd014843033447b9e9c922b7dbca6f5852c3ff1e53c2277d6256e57148f477c"
+    },
+    {
+      "path": "COPYING",
+      "size": 1301,
+      "sha256": "d078e4ca270267d3e9354fdcf86ab72bc87ec5fb6aa8206754e31a557833c8b4"
+    },
+    {
+      "path": "COPYING.emscripten",
+      "size": 5093,
+      "sha256": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86"
+    },
+    {
+      "path": "COPYING.musl",
+      "size": 6204,
+      "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af"
+    },
+    {
+      "path": "COPYING.compiler-rt",
+      "size": 16708,
+      "sha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d"
+    },
+    {
+      "path": "wasm-link-inputs.json",
+      "size": 11738,
+      "sha256": "d7a64b4182280f9a588b5f46d2a171296ed391b350f9f01fa73f1f73da5b2d29"
+    },
+    {
+      "path": "NOTICE.dlmalloc",
+      "size": 466,
+      "sha256": "9c8230f5eb29081a841e7bf689b3eadaf941e4e67dc0a3b269d256021394e1d2"
+    }
+  ]
+}
