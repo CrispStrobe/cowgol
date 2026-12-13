@@ -38,17 +38,25 @@ export function validateCowgolWasi(bytes) {
     done() { return this.offset === this.data.length; }
   }
   const reader = new Reader(bytes); reader.take(8);
-  const imports = [], memories = [], exports = new Map();
+  const imports = [], memories = [], exports = new Map(), types = [], functionTypes = [];
   while (!reader.done()) {
     const id = reader.take(1)[0], section = new Reader(reader.take(reader.u32()));
-    if (id === 2) {
+    if (id === 1) {
+      for (let count = section.u32(); count; count--) {
+        if (section.take(1)[0] !== 0x60) throw new Error('WebAssembly console requires function types');
+        const parameters = section.take(section.u32()), results = section.take(section.u32());
+        types.push({parameters: parameters.length, results: results.length});
+      }
+    } else if (id === 2) {
       for (let count = section.u32(); count; count--) {
         const module = section.string(), name = section.string(), kind = section.take(1)[0];
         if (module !== 'wasi_snapshot_preview1' || kind !== 0 || !WASI_IMPORTS.has(name)) {
           throw new Error(`unsupported WebAssembly import: ${module}.${name}`);
         }
-        section.u32(); imports.push({module, name});
+        functionTypes.push(section.u32()); imports.push({module, name});
       }
+    } else if (id === 3) {
+      for (let count = section.u32(); count; count--) functionTypes.push(section.u32());
     } else if (id === 5) {
       for (let count = section.u32(); count; count--) {
         if (section.u32() !== 1) throw new Error('WebAssembly memory needs explicit 32-bit min/max bounds');
@@ -56,6 +64,10 @@ export function validateCowgolWasi(bytes) {
       }
     } else if (id === 7) {
       for (let count = section.u32(); count; count--) exports.set(section.string(), [section.take(1)[0], section.u32()]);
+    } else if (id === 8) {
+      // The console binds memory and exit handling after instantiation.
+      // An automatic start could call its imports before either is ready.
+      throw new Error('WebAssembly console must run through _start, without an automatic start section');
     } else continue;
     if (!section.done()) throw new Error('trailing bytes in WebAssembly section');
   }
@@ -65,6 +77,10 @@ export function validateCowgolWasi(bytes) {
   }
   if (exports.get('memory')?.[0] !== 2 || exports.get('memory')?.[1] !== 0 || exports.get('_start')?.[0] !== 0) {
     throw new Error('WebAssembly command must export memory and _start');
+  }
+  const startType = types[functionTypes[exports.get('_start')[1]]];
+  if (!startType || startType.parameters !== 0 || startType.results !== 0) {
+    throw new Error('WebAssembly command _start must take no arguments and return no results');
   }
   return {imports, memoryPages: pages};
 }

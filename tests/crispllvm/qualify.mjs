@@ -3,7 +3,7 @@
 // This qualifies the Node bridge; it does not claim the Cowgol frontend was
 // browser-hosted or that all board/POSIX runtime profiles are interoperable.
 import assert from 'node:assert/strict';
-import {readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync, linkSync, symlinkSync, existsSync} from 'node:fs';
+import {readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync, linkSync, symlinkSync, existsSync, statSync} from 'node:fs';
 import {resolve, join, dirname} from 'node:path';
 import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
@@ -25,7 +25,7 @@ mkdirSync(artifactDir, {recursive: true});
 const work = mkdtempSync(join(tmpdir(), 'cowgol crispllvm qualification '));
 const buildDir = join(work, 'bootstrap');
 const report = {schema: 'cowgol-crispllvm-qualification/1', pass: false,
-  host: {node: process.version, os: process.platform, architecture: process.arch},
+  host: {node: process.version, os: process.platform, architecture: process.arch, execArgv: process.execArgv},
   scope: 'native Cowgol bootstrap to packaged Wasm Clang/LLD and WASI console under Node',
   exclusions: ['browser Cowgol frontend', 'POSIX files', 'GPIO/graphics callbacks', 'board firmware', 'native executable targets'],
   results: [], controls: []};
@@ -189,10 +189,50 @@ try {
     await assert.rejects(compileCowgolFile({...options, output: destination}), /compiler\/package inputs/);
     assert.equal(existsSync(destination), false); control(`${name} symlinked destination refused`);
   }
+  const cacheSourceBuild = join(work, 'source cache'), cacheSource = join(cacheSourceBuild, 'bootstrap', 'cowfe');
+  mkdirSync(dirname(cacheSource), {recursive: true}); writeFileSync(cacheSource, fixtures[0].source);
+  await assert.rejects(compileCowgolFile({...options, source: cacheSource, buildDirectory: cacheSourceBuild}), /overwrite an input/);
+  assert.equal(readFileSync(cacheSource, 'utf8'), fixtures[0].source);
+  const cacheSourceAlias = join(work, 'source cache alias.cow'); symlinkSync(cacheSource, cacheSourceAlias);
+  await assert.rejects(compileCowgolFile({...options, source: cacheSourceAlias, buildDirectory: cacheSourceBuild}), /overwrite an input/);
+  assert.equal(readFileSync(cacheSource, 'utf8'), fixtures[0].source); control('bootstrap cache cannot replace source or its symlink');
+  const cacheIncludeBuild = join(work, 'include-cache'), cacheInclude = join(cacheIncludeBuild, 'bootstrap', 'cowfe.sha256');
+  mkdirSync(dirname(cacheInclude), {recursive: true});
+  const includeSource = 'const answer := 42;'; writeFileSync(cacheInclude, includeSource);
+  writeFileSync(wrapper, 'include "include-cache/bootstrap/cowfe.sha256";');
+  writeFileSync(source, 'include "cowgol.coh"; include "wrapper.coh"; print_i8(answer);');
+  const preservedSource = readFileSync(source), preservedWrapper = readFileSync(wrapper);
+  await assert.rejects(compileCowgolFile({...options, buildDirectory: cacheIncludeBuild}), /overwrite an input/);
+  assert.equal(readFileSync(cacheInclude, 'utf8'), includeSource);
+  assert.deepEqual(readFileSync(source), preservedSource); assert.deepEqual(readFileSync(wrapper), preservedWrapper);
+  assert.equal(existsSync(join(cacheIncludeBuild, 'bootstrap', 'cowfe')), false);
+  assert.deepEqual(readFileSync(output), sentinel); control('transitive include survives bootstrap cache collision before publication');
+  const cacheProviderBuild = join(work, 'provider-cache'), cacheProvider = join(cacheProviderBuild, 'bootstrap', 'cowfe');
+  mkdirSync(dirname(cacheProvider), {recursive: true}); writeFileSync(cacheProvider, 'provider must not be overwritten');
+  await assert.rejects(compileCowgolFile({...options, buildDirectory: cacheProviderBuild,
+    bootstrapCC: `${values['bootstrap-cc']} "${cacheProvider}"`}), /overwrite an input/);
+  assert.equal(readFileSync(cacheProvider, 'utf8'), 'provider must not be overwritten');
+  control('bootstrap cache cannot replace compiler provider input');
+  const cachePackageBuild = join(work, 'package-cache'), cachePackage = join(cachePackageBuild, 'bootstrap', 'cowfe');
+  mkdirSync(dirname(cachePackage), {recursive: true}); symlinkSync(join(pack.directory, 'manifest.json'), cachePackage);
+  await assert.rejects(compileCowgolFile({...options, buildDirectory: cachePackageBuild}), /compiler\/package inputs/);
+  assert.equal(sha256(readFileSync(join(pack.directory, 'manifest.json'))), pack.manifestSha256);
+  control('bootstrap cache symlink into package refused');
+  const cacheAliasesBuild = join(work, 'aliased-cache'), firstCache = join(cacheAliasesBuild, 'bootstrap', 'cowfe');
+  mkdirSync(dirname(firstCache), {recursive: true}); writeFileSync(firstCache, 'keep distinct cache entries');
+  linkSync(firstCache, firstCache + '.sha256');
+  await assert.rejects(compileCowgolFile({...options, buildDirectory: cacheAliasesBuild}), /overwrite an input/);
+  assert.equal(readFileSync(firstCache, 'utf8'), 'keep distinct cache entries');
+  control('bootstrap cache entries cannot alias each other');
   writeFileSync(source, fixtures[0].source);
+  const cacheFiles = ['cowfe', 'cowbe', 'cowlink'].flatMap(name => [name, name + '.sha256']).map(name => join(buildDir, 'bootstrap', name));
+  const cacheHashes = cacheFiles.map(path => sha256(readFileSync(path)));
   const cliReceipt = await compileCowgolFile(options);
   assert.equal(cliReceipt.artifactSha256, sha256(helloArtifact));
   assert.deepEqual(readFileSync(output), Buffer.from(helloArtifact)); control('successful publication after failures');
+  assert.deepEqual(cacheFiles.map(path => sha256(readFileSync(path))), cacheHashes);
+  for (const path of cacheFiles.filter(path => !path.endsWith('.sha256'))) assert.notEqual(statSync(path).mode & 0o111, 0);
+  control('successful bootstrap cache reuse preserves compiler bytes and executable modes');
   report.arithmeticRows = report.results.reduce((n, r) => n + r.vectorCount, 0);
   report.pass = true;
 } catch (error) {

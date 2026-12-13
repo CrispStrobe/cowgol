@@ -4,6 +4,30 @@ Archived record of completed work, dated qualifications and superseded plans. It
 
 ---
 
+## Browser-only Cowgol to CrispLLVM WASI — 13 December 2026
+
+The [C02 WASI-command pilot](reports/crispllvm-browser-20261213/README.md)
+connects Cowgol's three Wasm Cgen stages to the pinned published CrispLLVM
+Clang/LLD package. Original Cowgol source and project includes produce a
+validated WASI console command entirely in a worker. The package now includes
+the composition API, owned-worker lifecycle and explicit supplier pin.
+
+Requests snapshot bounded editor inputs, preserve the console C flags and
+fixed memory contract, and return source/C/application identities. Cancellation,
+deadlines, supersession and disposal terminate the worker and suppress stale
+results, including while Node termination is pending. The qualification matrix
+uses the same fresh compiler payload on Linux, Windows, macOS and three browser
+engines, with native C comparisons and preloaded page/worker execution.
+
+Review also repaired a native CLI bootstrap-cache collision that could replace
+the source or an included file before compilation. Cache writes now wait until
+actual transitive inputs and the completed application have been checked. The
+WASI validator requires the command entry signature and excludes automatic
+start sections. Typed host callbacks, versioned combined distribution and real
+consumer adoption remain separate C02 increments.
+
+---
+
 ## ACK supplier refresh and CrispLLVM WASI console — 13 December 2026
 
 The [integration receipt](reports/toolchain-integration-20261213/README.md)

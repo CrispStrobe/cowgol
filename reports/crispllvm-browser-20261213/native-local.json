@@ -1,0 +1,2640 @@
+{
+  "schema": "cowgol-crispllvm-qualification/1",
+  "pass": true,
+  "host": {
+    "node": "v24.24.0",
+    "os": "linux",
+    "architecture": "x64",
+    "execArgv": [
+      "--max-old-space-size=192",
+      "--expose-gc",
+      "--liftoff-only",
+      "--wasm-lazy-compilation"
+    ]
+  },
+  "scope": "native Cowgol bootstrap to packaged Wasm Clang/LLD and WASI console under Node",
+  "exclusions": [
+    "browser Cowgol frontend",
+    "POSIX files",
+    "GPIO/graphics callbacks",
+    "board firmware",
+    "native executable targets"
+  ],
+  "results": [
+    {
+      "name": "hello",
+      "opt": "-O0",
+      "pass": true,
+      "vectorCount": 0,
+      "nativeCompared": true,
+      "sourceSha256": "8358b6d43ed662f1d1f8313ead50a183d39c17460f74c9c605ab91f1b3ef5007",
+      "cSha256": "5b5e9b30b173a4c79e5cd760ae3952e2086c6244ec3a60c8914c53e644f4d675",
+      "artifactSha256": "80e6923b4fd0bec8838e4e038bead83ca491782f9878e7e8d91021d9649cdb9c",
+      "artifactBytes": 5019,
+      "imports": [
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "clock_time_get"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_close"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_fdstat_get"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_seek"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_write"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "proc_exit"
+        }
+      ],
+      "stdoutSha256": "bdf4842e0ccdccbe642a2634028b0ae5caaed1ad552a3df78ffd06ac8d646f2e",
+      "stdoutBytes": 15,
+      "exitCode": 0,
+      "contract": {
+        "profile": "embedded-console",
+        "model": "cgen64-le",
+        "target": "wasm32-wasi-console",
+        "cFlags": [
+          "-std=gnu99",
+          "-fno-strict-aliasing",
+          "-fwrapv"
+        ],
+        "opt": "-O0",
+        "memoryBytes": 16777216,
+        "stackBytes": 65536,
+        "filesystem": false,
+        "arguments": false,
+        "boardCallbacks": false
+      },
+      "commands": {
+        "compile": [
+          "clang",
+          "--target=wasm32-wasip1",
+          "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+          "-mllvm",
+          "-wasm-enable-sjlj",
+          "-mexception-handling",
+          "-std=gnu99",
+          "-fno-strict-aliasing",
+          "-fwrapv",
+          "-resource-dir",
+          "/resource",
+          "-fno-color-diagnostics",
+          "-O0",
+          "-c",
+          "program.c",
+          "-o",
+          "program.o"
+        ],
+        "link": [
+          "wasm-ld",
+          "-m",
+          "wasm32",
+          "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+          "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+          "program.o",
+          "-lsetjmp",
+          "-lc",
+          "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+          "--initial-memory=16777216",
+          "--max-memory=16777216",
+          "-z",
+          "stack-size=65536",
+          "-o",
+          "program.wasm"
+        ]
+      }
+    },
+    {
+      "name": "hello",
+      "opt": "-O2",
+      "pass": true,
+      "vectorCount": 0,
+      "nativeCompared": true,
+      "sourceSha256": "8358b6d43ed662f1d1f8313ead50a183d39c17460f74c9c605ab91f1b3ef5007",
+      "cSha256": "5b5e9b30b173a4c79e5cd760ae3952e2086c6244ec3a60c8914c53e644f4d675",
+      "artifactSha256": "c50d98628409bc08fd9801e2f2620bf5e789c4de762527c091883f95ef7d3a89",
+      "artifactBytes": 4459,
+      "imports": [
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "clock_time_get"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_close"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_fdstat_get"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_seek"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_write"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "proc_exit"
+        }
+      ],
+      "stdoutSha256": "bdf4842e0ccdccbe642a2634028b0ae5caaed1ad552a3df78ffd06ac8d646f2e",
+      "stdoutBytes": 15,
+      "exitCode": 0,
+      "contract": {
+        "profile": "embedded-console",
+        "model": "cgen64-le",
+        "target": "wasm32-wasi-console",
+        "cFlags": [
+          "-std=gnu99",
+          "-fno-strict-aliasing",
+          "-fwrapv"
+        ],
+        "opt": "-O2",
+        "memoryBytes": 16777216,
+        "stackBytes": 65536,
+        "filesystem": false,
+        "arguments": false,
+        "boardCallbacks": false
+      },
+      "commands": {
+        "compile": [
+          "clang",
+          "--target=wasm32-wasip1",
+          "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+          "-mllvm",
+          "-wasm-enable-sjlj",
+          "-mexception-handling",
+          "-std=gnu99",
+          "-fno-strict-aliasing",
+          "-fwrapv",
+          "-resource-dir",
+          "/resource",
+          "-fno-color-diagnostics",
+          "-O2",
+          "-c",
+          "program.c",
+          "-o",
+          "program.o"
+        ],
+        "link": [
+          "wasm-ld",
+          "-m",
+          "wasm32",
+          "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+          "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+          "program.o",
+          "-lsetjmp",
+          "-lc",
+          "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+          "--initial-memory=16777216",
+          "--max-memory=16777216",
+          "-z",
+          "stack-size=65536",
+          "-o",
+          "program.wasm"
+        ]
+      }
+    },
+    {
+      "name": "pointers-and-widths",
+      "opt": "-O0",
+      "pass": true,
+      "vectorCount": 0,
+      "nativeCompared": true,
+      "sourceSha256": "bd8f9836a352de0cc44fa7a804c7e62512de7cae8c99b27c6dda49d10f33f0a4",
+      "cSha256": "811d22147b80a4d0d39b98849ca527a7eef37033a1acbee3417ee07b49f44ff1",
+      "artifactSha256": "0997f24059b9f703be1935904678a2831da6916d38065e6baf5cf96b59ee9094",
+      "artifactBytes": 9789,
+      "imports": [
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "clock_time_get"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_close"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_fdstat_get"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_seek"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_write"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "proc_exit"
+        }
+      ],
+      "stdoutSha256": "9e9338e6bb1049f7058219e544c80541a433d8b9ab2b98078ae8dc54f2fa0ee4",
+      "stdoutBytes": 16,
+      "exitCode": 0,
+      "contract": {
+        "profile": "embedded-console",
+        "model": "cgen64-le",
+        "target": "wasm32-wasi-console",
+        "cFlags": [
+          "-std=gnu99",
+          "-fno-strict-aliasing",
+          "-fwrapv"
+        ],
+        "opt": "-O0",
+        "memoryBytes": 16777216,
+        "stackBytes": 65536,
+        "filesystem": false,
+        "arguments": false,
+        "boardCallbacks": false
+      },
+      "commands": {
+        "compile": [
+          "clang",
+          "--target=wasm32-wasip1",
+          "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+          "-mllvm",
+          "-wasm-enable-sjlj",
+          "-mexception-handling",
+          "-std=gnu99",
+          "-fno-strict-aliasing",
+          "-fwrapv",
+          "-resource-dir",
+          "/resource",
+          "-fno-color-diagnostics",
+          "-O0",
+          "-c",
+          "program.c",
+          "-o",
+          "program.o"
+        ],
+        "link": [
+          "wasm-ld",
+          "-m",
+          "wasm32",
+          "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+          "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+          "program.o",
+          "-lsetjmp",
+          "-lc",
+          "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+          "--initial-memory=16777216",
+          "--max-memory=16777216",
+          "-z",
+          "stack-size=65536",
+          "-o",
+          "program.wasm"
+        ]
+      }
+    },
+    {
+      "name": "pointers-and-widths",
+      "opt": "-O2",
+      "pass": true,
+      "vectorCount": 0,
+      "nativeCompared": true,
+      "sourceSha256": "bd8f9836a352de0cc44fa7a804c7e62512de7cae8c99b27c6dda49d10f33f0a4",
+      "cSha256": "811d22147b80a4d0d39b98849ca527a7eef37033a1acbee3417ee07b49f44ff1",
+      "artifactSha256": "f2ada226c0d0de191ba6f997ec0ae6e6bf7b818a2167e3990eefde9321ddf4b2",
+      "artifactBytes": 5920,
+      "imports": [
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "clock_time_get"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_close"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_fdstat_get"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_seek"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_write"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "proc_exit"
+        }
+      ],
+      "stdoutSha256": "9e9338e6bb1049f7058219e544c80541a433d8b9ab2b98078ae8dc54f2fa0ee4",
+      "stdoutBytes": 16,
+      "exitCode": 0,
+      "contract": {
+        "profile": "embedded-console",
+        "model": "cgen64-le",
+        "target": "wasm32-wasi-console",
+        "cFlags": [
+          "-std=gnu99",
+          "-fno-strict-aliasing",
+          "-fwrapv"
+        ],
+        "opt": "-O2",
+        "memoryBytes": 16777216,
+        "stackBytes": 65536,
+        "filesystem": false,
+        "arguments": false,
+        "boardCallbacks": false
+      },
+      "commands": {
+        "compile": [
+          "clang",
+          "--target=wasm32-wasip1",
+          "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+          "-mllvm",
+          "-wasm-enable-sjlj",
+          "-mexception-handling",
+          "-std=gnu99",
+          "-fno-strict-aliasing",
+          "-fwrapv",
+          "-resource-dir",
+          "/resource",
+          "-fno-color-diagnostics",
+          "-O2",
+          "-c",
+          "program.c",
+          "-o",
+          "program.o"
+        ],
+        "link": [
+          "wasm-ld",
+          "-m",
+          "wasm32",
+          "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+          "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+          "program.o",
+          "-lsetjmp",
+          "-lc",
+          "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+          "--initial-memory=16777216",
+          "--max-memory=16777216",
+          "-z",
+          "stack-size=65536",
+          "-o",
+          "program.wasm"
+        ]
+      }
+    },
+    {
+      "name": "signed-console",
+      "opt": "-O0",
+      "pass": true,
+      "vectorCount": 0,
+      "nativeCompared": true,
+      "sourceSha256": "c2aafb9bb03293d8166a26c88b70588e3521b92526798f4f505124477c67cfdb",
+      "cSha256": "7c3427eb862d14bf9f06a294db102dc18910ebbff289f7908d226e5c6def899b",
+      "artifactSha256": "faaad22092eb9315aa5d95dea4b6560fe4c78a994abcbf74f40145c5ee746fbc",
+      "artifactBytes": 6063,
+      "imports": [
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "clock_time_get"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_close"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_fdstat_get"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_seek"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_write"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "proc_exit"
+        }
+      ],
+      "stdoutSha256": "7e84e6967819fdc112a983553999ae3cc8c6e5f517641cc2061874471ca7a309",
+      "stdoutBytes": 39,
+      "exitCode": 0,
+      "contract": {
+        "profile": "embedded-console",
+        "model": "cgen64-le",
+        "target": "wasm32-wasi-console",
+        "cFlags": [
+          "-std=gnu99",
+          "-fno-strict-aliasing",
+          "-fwrapv"
+        ],
+        "opt": "-O0",
+        "memoryBytes": 16777216,
+        "stackBytes": 65536,
+        "filesystem": false,
+        "arguments": false,
+        "boardCallbacks": false
+      },
+      "commands": {
+        "compile": [
+          "clang",
+          "--target=wasm32-wasip1",
+          "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+          "-mllvm",
+          "-wasm-enable-sjlj",
+          "-mexception-handling",
+          "-std=gnu99",
+          "-fno-strict-aliasing",
+          "-fwrapv",
+          "-resource-dir",
+          "/resource",
+          "-fno-color-diagnostics",
+          "-O0",
+          "-c",
+          "program.c",
+          "-o",
+          "program.o"
+        ],
+        "link": [
+          "wasm-ld",
+          "-m",
+          "wasm32",
+          "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+          "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+          "program.o",
+          "-lsetjmp",
+          "-lc",
+          "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+          "--initial-memory=16777216",
+          "--max-memory=16777216",
+          "-z",
+          "stack-size=65536",
+          "-o",
+          "program.wasm"
+        ]
+      }
+    },
+    {
+      "name": "signed-console",
+      "opt": "-O2",
+      "pass": true,
+      "vectorCount": 0,
+      "nativeCompared": true,
+      "sourceSha256": "c2aafb9bb03293d8166a26c88b70588e3521b92526798f4f505124477c67cfdb",
+      "cSha256": "7c3427eb862d14bf9f06a294db102dc18910ebbff289f7908d226e5c6def899b",
+      "artifactSha256": "8c28e145bf10f3445de111475a93da8c37e89b6e903357444f9f860d8150b3e9",
+      "artifactBytes": 5020,
+      "imports": [
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "clock_time_get"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_close"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_fdstat_get"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_seek"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_write"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "proc_exit"
+        }
+      ],
+      "stdoutSha256": "7e84e6967819fdc112a983553999ae3cc8c6e5f517641cc2061874471ca7a309",
+      "stdoutBytes": 39,
+      "exitCode": 0,
+      "contract": {
+        "profile": "embedded-console",
+        "model": "cgen64-le",
+        "target": "wasm32-wasi-console",
+        "cFlags": [
+          "-std=gnu99",
+          "-fno-strict-aliasing",
+          "-fwrapv"
+        ],
+        "opt": "-O2",
+        "memoryBytes": 16777216,
+        "stackBytes": 65536,
+        "filesystem": false,
+        "arguments": false,
+        "boardCallbacks": false
+      },
+      "commands": {
+        "compile": [
+          "clang",
+          "--target=wasm32-wasip1",
+          "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+          "-mllvm",
+          "-wasm-enable-sjlj",
+          "-mexception-handling",
+          "-std=gnu99",
+          "-fno-strict-aliasing",
+          "-fwrapv",
+          "-resource-dir",
+          "/resource",
+          "-fno-color-diagnostics",
+          "-O2",
+          "-c",
+          "program.c",
+          "-o",
+          "program.o"
+        ],
+        "link": [
+          "wasm-ld",
+          "-m",
+          "wasm32",
+          "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+          "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+          "program.o",
+          "-lsetjmp",
+          "-lc",
+          "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+          "--initial-memory=16777216",
+          "--max-memory=16777216",
+          "-z",
+          "stack-size=65536",
+          "-o",
+          "program.wasm"
+        ]
+      }
+    },
+    {
+      "name": "input-bytes-eof",
+      "opt": "-O0",
+      "pass": true,
+      "vectorCount": 0,
+      "nativeCompared": true,
+      "sourceSha256": "7a90a5dfaaa45e5425c072ac9b0c6600e145e73bd900d9753fcfd34484609e5e",
+      "cSha256": "49eed447f6bda31f2ea827001b61c58333e472b54c13cc8c1d9c63db94eeba93",
+      "artifactSha256": "b21823fb003e3f4b1e45f06c7f3d3dcda4f58a2b8badc709066c97ce0d51e915",
+      "artifactBytes": 7113,
+      "imports": [
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "clock_time_get"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_close"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_fdstat_get"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_read"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_seek"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_write"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "proc_exit"
+        }
+      ],
+      "stdoutSha256": "56961cd2a5118a6c4b443912f1091dcbc7dccf31dd41cff11e3e78d70b5e7359",
+      "stdoutBytes": 18,
+      "exitCode": 0,
+      "contract": {
+        "profile": "embedded-console",
+        "model": "cgen64-le",
+        "target": "wasm32-wasi-console",
+        "cFlags": [
+          "-std=gnu99",
+          "-fno-strict-aliasing",
+          "-fwrapv"
+        ],
+        "opt": "-O0",
+        "memoryBytes": 16777216,
+        "stackBytes": 65536,
+        "filesystem": false,
+        "arguments": false,
+        "boardCallbacks": false
+      },
+      "commands": {
+        "compile": [
+          "clang",
+          "--target=wasm32-wasip1",
+          "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+          "-mllvm",
+          "-wasm-enable-sjlj",
+          "-mexception-handling",
+          "-std=gnu99",
+          "-fno-strict-aliasing",
+          "-fwrapv",
+          "-resource-dir",
+          "/resource",
+          "-fno-color-diagnostics",
+          "-O0",
+          "-c",
+          "program.c",
+          "-o",
+          "program.o"
+        ],
+        "link": [
+          "wasm-ld",
+          "-m",
+          "wasm32",
+          "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+          "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+          "program.o",
+          "-lsetjmp",
+          "-lc",
+          "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+          "--initial-memory=16777216",
+          "--max-memory=16777216",
+          "-z",
+          "stack-size=65536",
+          "-o",
+          "program.wasm"
+        ]
+      }
+    },
+    {
+      "name": "input-bytes-eof",
+      "opt": "-O2",
+      "pass": true,
+      "vectorCount": 0,
+      "nativeCompared": true,
+      "sourceSha256": "7a90a5dfaaa45e5425c072ac9b0c6600e145e73bd900d9753fcfd34484609e5e",
+      "cSha256": "49eed447f6bda31f2ea827001b61c58333e472b54c13cc8c1d9c63db94eeba93",
+      "artifactSha256": "916294384d3784ece390ccecdefe8760b5d7856445012f521a0f59d6ef3ac7bb",
+      "artifactBytes": 5686,
+      "imports": [
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "clock_time_get"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_close"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_fdstat_get"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_read"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_seek"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_write"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "proc_exit"
+        }
+      ],
+      "stdoutSha256": "56961cd2a5118a6c4b443912f1091dcbc7dccf31dd41cff11e3e78d70b5e7359",
+      "stdoutBytes": 18,
+      "exitCode": 0,
+      "contract": {
+        "profile": "embedded-console",
+        "model": "cgen64-le",
+        "target": "wasm32-wasi-console",
+        "cFlags": [
+          "-std=gnu99",
+          "-fno-strict-aliasing",
+          "-fwrapv"
+        ],
+        "opt": "-O2",
+        "memoryBytes": 16777216,
+        "stackBytes": 65536,
+        "filesystem": false,
+        "arguments": false,
+        "boardCallbacks": false
+      },
+      "commands": {
+        "compile": [
+          "clang",
+          "--target=wasm32-wasip1",
+          "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+          "-mllvm",
+          "-wasm-enable-sjlj",
+          "-mexception-handling",
+          "-std=gnu99",
+          "-fno-strict-aliasing",
+          "-fwrapv",
+          "-resource-dir",
+          "/resource",
+          "-fno-color-diagnostics",
+          "-O2",
+          "-c",
+          "program.c",
+          "-o",
+          "program.o"
+        ],
+        "link": [
+          "wasm-ld",
+          "-m",
+          "wasm32",
+          "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+          "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+          "program.o",
+          "-lsetjmp",
+          "-lc",
+          "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+          "--initial-memory=16777216",
+          "--max-memory=16777216",
+          "-z",
+          "stack-size=65536",
+          "-o",
+          "program.wasm"
+        ]
+      }
+    },
+    {
+      "name": "empty-input-eof",
+      "opt": "-O0",
+      "pass": true,
+      "vectorCount": 0,
+      "nativeCompared": true,
+      "sourceSha256": "5fa93a4bf7f39f545147f287dba755f986865e465abc2a62b08a7adfb4619bf1",
+      "cSha256": "1ec505bceafec673b8eefa99a4cdca4f1e2604fd174ae9cf9251f2c257182252",
+      "artifactSha256": "5b0ea0d5a677f7181bea4b33890a88856baa063f0c5dfa6fe80b562155459cb7",
+      "artifactBytes": 6934,
+      "imports": [
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "clock_time_get"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_close"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_fdstat_get"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_read"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_seek"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_write"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "proc_exit"
+        }
+      ],
+      "stdoutSha256": "a494305eb971fa6679f92b40576974f33f18db4d601784bd0f6bc1756e4930a1",
+      "stdoutBytes": 5,
+      "exitCode": 0,
+      "contract": {
+        "profile": "embedded-console",
+        "model": "cgen64-le",
+        "target": "wasm32-wasi-console",
+        "cFlags": [
+          "-std=gnu99",
+          "-fno-strict-aliasing",
+          "-fwrapv"
+        ],
+        "opt": "-O0",
+        "memoryBytes": 16777216,
+        "stackBytes": 65536,
+        "filesystem": false,
+        "arguments": false,
+        "boardCallbacks": false
+      },
+      "commands": {
+        "compile": [
+          "clang",
+          "--target=wasm32-wasip1",
+          "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+          "-mllvm",
+          "-wasm-enable-sjlj",
+          "-mexception-handling",
+          "-std=gnu99",
+          "-fno-strict-aliasing",
+          "-fwrapv",
+          "-resource-dir",
+          "/resource",
+          "-fno-color-diagnostics",
+          "-O0",
+          "-c",
+          "program.c",
+          "-o",
+          "program.o"
+        ],
+        "link": [
+          "wasm-ld",
+          "-m",
+          "wasm32",
+          "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+          "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+          "program.o",
+          "-lsetjmp",
+          "-lc",
+          "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+          "--initial-memory=16777216",
+          "--max-memory=16777216",
+          "-z",
+          "stack-size=65536",
+          "-o",
+          "program.wasm"
+        ]
+      }
+    },
+    {
+      "name": "empty-input-eof",
+      "opt": "-O2",
+      "pass": true,
+      "vectorCount": 0,
+      "nativeCompared": true,
+      "sourceSha256": "5fa93a4bf7f39f545147f287dba755f986865e465abc2a62b08a7adfb4619bf1",
+      "cSha256": "1ec505bceafec673b8eefa99a4cdca4f1e2604fd174ae9cf9251f2c257182252",
+      "artifactSha256": "1f613ef155b8cc1befeb09f8d1dfa2f0d6146c3a94f1158bb714985344460beb",
+      "artifactBytes": 5743,
+      "imports": [
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "clock_time_get"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_close"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_fdstat_get"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_read"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_seek"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_write"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "proc_exit"
+        }
+      ],
+      "stdoutSha256": "a494305eb971fa6679f92b40576974f33f18db4d601784bd0f6bc1756e4930a1",
+      "stdoutBytes": 5,
+      "exitCode": 0,
+      "contract": {
+        "profile": "embedded-console",
+        "model": "cgen64-le",
+        "target": "wasm32-wasi-console",
+        "cFlags": [
+          "-std=gnu99",
+          "-fno-strict-aliasing",
+          "-fwrapv"
+        ],
+        "opt": "-O2",
+        "memoryBytes": 16777216,
+        "stackBytes": 65536,
+        "filesystem": false,
+        "arguments": false,
+        "boardCallbacks": false
+      },
+      "commands": {
+        "compile": [
+          "clang",
+          "--target=wasm32-wasip1",
+          "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+          "-mllvm",
+          "-wasm-enable-sjlj",
+          "-mexception-handling",
+          "-std=gnu99",
+          "-fno-strict-aliasing",
+          "-fwrapv",
+          "-resource-dir",
+          "/resource",
+          "-fno-color-diagnostics",
+          "-O2",
+          "-c",
+          "program.c",
+          "-o",
+          "program.o"
+        ],
+        "link": [
+          "wasm-ld",
+          "-m",
+          "wasm32",
+          "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+          "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+          "program.o",
+          "-lsetjmp",
+          "-lc",
+          "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+          "--initial-memory=16777216",
+          "--max-memory=16777216",
+          "-z",
+          "stack-size=65536",
+          "-o",
+          "program.wasm"
+        ]
+      }
+    },
+    {
+      "name": "byte-output",
+      "opt": "-O0",
+      "pass": true,
+      "vectorCount": 0,
+      "nativeCompared": true,
+      "sourceSha256": "a0b12af80f2486390483a326d110f31ab6978b125e6ac2ba9bfa2b902c188063",
+      "cSha256": "49fbc5b50664e151d272a88d1386c160d3bf3c0c3c5f4be0d539173528a1f489",
+      "artifactSha256": "fec88710b0962b8abedc3512a346806411f0cb47ce4368066b89f0f2bc8bee52",
+      "artifactBytes": 4859,
+      "imports": [
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "clock_time_get"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_close"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_fdstat_get"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_seek"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_write"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "proc_exit"
+        }
+      ],
+      "stdoutSha256": "86c4664401a31696fce9f0ca20294f03cf9ce41664c19b5265cb23157ea02468",
+      "stdoutBytes": 4,
+      "exitCode": 0,
+      "contract": {
+        "profile": "embedded-console",
+        "model": "cgen64-le",
+        "target": "wasm32-wasi-console",
+        "cFlags": [
+          "-std=gnu99",
+          "-fno-strict-aliasing",
+          "-fwrapv"
+        ],
+        "opt": "-O0",
+        "memoryBytes": 16777216,
+        "stackBytes": 65536,
+        "filesystem": false,
+        "arguments": false,
+        "boardCallbacks": false
+      },
+      "commands": {
+        "compile": [
+          "clang",
+          "--target=wasm32-wasip1",
+          "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+          "-mllvm",
+          "-wasm-enable-sjlj",
+          "-mexception-handling",
+          "-std=gnu99",
+          "-fno-strict-aliasing",
+          "-fwrapv",
+          "-resource-dir",
+          "/resource",
+          "-fno-color-diagnostics",
+          "-O0",
+          "-c",
+          "program.c",
+          "-o",
+          "program.o"
+        ],
+        "link": [
+          "wasm-ld",
+          "-m",
+          "wasm32",
+          "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+          "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+          "program.o",
+          "-lsetjmp",
+          "-lc",
+          "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+          "--initial-memory=16777216",
+          "--max-memory=16777216",
+          "-z",
+          "stack-size=65536",
+          "-o",
+          "program.wasm"
+        ]
+      }
+    },
+    {
+      "name": "byte-output",
+      "opt": "-O2",
+      "pass": true,
+      "vectorCount": 0,
+      "nativeCompared": true,
+      "sourceSha256": "a0b12af80f2486390483a326d110f31ab6978b125e6ac2ba9bfa2b902c188063",
+      "cSha256": "49fbc5b50664e151d272a88d1386c160d3bf3c0c3c5f4be0d539173528a1f489",
+      "artifactSha256": "7ef653df99924f110c195c2239274e4036d432430e98783389d981f3fadf4a9a",
+      "artifactBytes": 4426,
+      "imports": [
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "clock_time_get"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_close"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_fdstat_get"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_seek"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_write"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "proc_exit"
+        }
+      ],
+      "stdoutSha256": "86c4664401a31696fce9f0ca20294f03cf9ce41664c19b5265cb23157ea02468",
+      "stdoutBytes": 4,
+      "exitCode": 0,
+      "contract": {
+        "profile": "embedded-console",
+        "model": "cgen64-le",
+        "target": "wasm32-wasi-console",
+        "cFlags": [
+          "-std=gnu99",
+          "-fno-strict-aliasing",
+          "-fwrapv"
+        ],
+        "opt": "-O2",
+        "memoryBytes": 16777216,
+        "stackBytes": 65536,
+        "filesystem": false,
+        "arguments": false,
+        "boardCallbacks": false
+      },
+      "commands": {
+        "compile": [
+          "clang",
+          "--target=wasm32-wasip1",
+          "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+          "-mllvm",
+          "-wasm-enable-sjlj",
+          "-mexception-handling",
+          "-std=gnu99",
+          "-fno-strict-aliasing",
+          "-fwrapv",
+          "-resource-dir",
+          "/resource",
+          "-fno-color-diagnostics",
+          "-O2",
+          "-c",
+          "program.c",
+          "-o",
+          "program.o"
+        ],
+        "link": [
+          "wasm-ld",
+          "-m",
+          "wasm32",
+          "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+          "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+          "program.o",
+          "-lsetjmp",
+          "-lc",
+          "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+          "--initial-memory=16777216",
+          "--max-memory=16777216",
+          "-z",
+          "stack-size=65536",
+          "-o",
+          "program.wasm"
+        ]
+      }
+    },
+    {
+      "name": "allocation",
+      "opt": "-O0",
+      "pass": true,
+      "vectorCount": 0,
+      "nativeCompared": true,
+      "sourceSha256": "308a3b63d074610727ffea8ccb98d6ab1fb4162db0968cca701e622f8eb50b65",
+      "cSha256": "f89de9837bff11c39b82297761a4e136e22b695d565804472718d4062cfae3a3",
+      "artifactSha256": "2420bcb1d5242057d6975625014af5bd03599a048565145a5ba51121099b09ee",
+      "artifactBytes": 18387,
+      "imports": [
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "clock_time_get"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_close"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_fdstat_get"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_seek"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_write"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "proc_exit"
+        }
+      ],
+      "stdoutSha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+      "stdoutBytes": 3,
+      "exitCode": 0,
+      "contract": {
+        "profile": "embedded-console",
+        "model": "cgen64-le",
+        "target": "wasm32-wasi-console",
+        "cFlags": [
+          "-std=gnu99",
+          "-fno-strict-aliasing",
+          "-fwrapv"
+        ],
+        "opt": "-O0",
+        "memoryBytes": 16777216,
+        "stackBytes": 65536,
+        "filesystem": false,
+        "arguments": false,
+        "boardCallbacks": false
+      },
+      "commands": {
+        "compile": [
+          "clang",
+          "--target=wasm32-wasip1",
+          "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+          "-mllvm",
+          "-wasm-enable-sjlj",
+          "-mexception-handling",
+          "-std=gnu99",
+          "-fno-strict-aliasing",
+          "-fwrapv",
+          "-resource-dir",
+          "/resource",
+          "-fno-color-diagnostics",
+          "-O0",
+          "-c",
+          "program.c",
+          "-o",
+          "program.o"
+        ],
+        "link": [
+          "wasm-ld",
+          "-m",
+          "wasm32",
+          "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+          "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+          "program.o",
+          "-lsetjmp",
+          "-lc",
+          "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+          "--initial-memory=16777216",
+          "--max-memory=16777216",
+          "-z",
+          "stack-size=65536",
+          "-o",
+          "program.wasm"
+        ]
+      }
+    },
+    {
+      "name": "allocation",
+      "opt": "-O2",
+      "pass": true,
+      "vectorCount": 0,
+      "nativeCompared": true,
+      "sourceSha256": "308a3b63d074610727ffea8ccb98d6ab1fb4162db0968cca701e622f8eb50b65",
+      "cSha256": "f89de9837bff11c39b82297761a4e136e22b695d565804472718d4062cfae3a3",
+      "artifactSha256": "47d336df13c0aabc0c4218ed55b8367d7f2cdfecde3292cdc4030977cac71861",
+      "artifactBytes": 15338,
+      "imports": [
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "clock_time_get"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_close"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_fdstat_get"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_seek"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_write"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "proc_exit"
+        }
+      ],
+      "stdoutSha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+      "stdoutBytes": 3,
+      "exitCode": 0,
+      "contract": {
+        "profile": "embedded-console",
+        "model": "cgen64-le",
+        "target": "wasm32-wasi-console",
+        "cFlags": [
+          "-std=gnu99",
+          "-fno-strict-aliasing",
+          "-fwrapv"
+        ],
+        "opt": "-O2",
+        "memoryBytes": 16777216,
+        "stackBytes": 65536,
+        "filesystem": false,
+        "arguments": false,
+        "boardCallbacks": false
+      },
+      "commands": {
+        "compile": [
+          "clang",
+          "--target=wasm32-wasip1",
+          "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+          "-mllvm",
+          "-wasm-enable-sjlj",
+          "-mexception-handling",
+          "-std=gnu99",
+          "-fno-strict-aliasing",
+          "-fwrapv",
+          "-resource-dir",
+          "/resource",
+          "-fno-color-diagnostics",
+          "-O2",
+          "-c",
+          "program.c",
+          "-o",
+          "program.o"
+        ],
+        "link": [
+          "wasm-ld",
+          "-m",
+          "wasm32",
+          "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+          "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+          "program.o",
+          "-lsetjmp",
+          "-lc",
+          "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+          "--initial-memory=16777216",
+          "--max-memory=16777216",
+          "-z",
+          "stack-size=65536",
+          "-o",
+          "program.wasm"
+        ]
+      }
+    },
+    {
+      "name": "error-exit",
+      "opt": "-O0",
+      "pass": true,
+      "vectorCount": 0,
+      "nativeCompared": true,
+      "sourceSha256": "2c6f890ef55abe7388c92a534009dcb53bccc3400689b0114bbbc221e30c4574",
+      "cSha256": "ab8f0e45c62fb6380078b8fddd63fd718c366e6fabd75288e0e7a54ebb1f977c",
+      "artifactSha256": "687d799ce8f8cf60c96d4684ebe9eab29f5b8194da33a00b9fd3143867026a9b",
+      "artifactBytes": 5200,
+      "imports": [
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "clock_time_get"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_close"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_fdstat_get"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_seek"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_write"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "proc_exit"
+        }
+      ],
+      "stdoutSha256": "0348d7c87547cf5b9564e1b74bdb63091f12c55f40a557e653f43497ac8e6455",
+      "stdoutBytes": 12,
+      "exitCode": 1,
+      "contract": {
+        "profile": "embedded-console",
+        "model": "cgen64-le",
+        "target": "wasm32-wasi-console",
+        "cFlags": [
+          "-std=gnu99",
+          "-fno-strict-aliasing",
+          "-fwrapv"
+        ],
+        "opt": "-O0",
+        "memoryBytes": 16777216,
+        "stackBytes": 65536,
+        "filesystem": false,
+        "arguments": false,
+        "boardCallbacks": false
+      },
+      "commands": {
+        "compile": [
+          "clang",
+          "--target=wasm32-wasip1",
+          "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+          "-mllvm",
+          "-wasm-enable-sjlj",
+          "-mexception-handling",
+          "-std=gnu99",
+          "-fno-strict-aliasing",
+          "-fwrapv",
+          "-resource-dir",
+          "/resource",
+          "-fno-color-diagnostics",
+          "-O0",
+          "-c",
+          "program.c",
+          "-o",
+          "program.o"
+        ],
+        "link": [
+          "wasm-ld",
+          "-m",
+          "wasm32",
+          "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+          "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+          "program.o",
+          "-lsetjmp",
+          "-lc",
+          "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+          "--initial-memory=16777216",
+          "--max-memory=16777216",
+          "-z",
+          "stack-size=65536",
+          "-o",
+          "program.wasm"
+        ]
+      }
+    },
+    {
+      "name": "error-exit",
+      "opt": "-O2",
+      "pass": true,
+      "vectorCount": 0,
+      "nativeCompared": true,
+      "sourceSha256": "2c6f890ef55abe7388c92a534009dcb53bccc3400689b0114bbbc221e30c4574",
+      "cSha256": "ab8f0e45c62fb6380078b8fddd63fd718c366e6fabd75288e0e7a54ebb1f977c",
+      "artifactSha256": "33d66021b52ba3f8890e23ba2212f21bf0c4a9209c4c397f5145dd6cf19ea0af",
+      "artifactBytes": 4514,
+      "imports": [
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "clock_time_get"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_close"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_fdstat_get"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_seek"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_write"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "proc_exit"
+        }
+      ],
+      "stdoutSha256": "0348d7c87547cf5b9564e1b74bdb63091f12c55f40a557e653f43497ac8e6455",
+      "stdoutBytes": 12,
+      "exitCode": 1,
+      "contract": {
+        "profile": "embedded-console",
+        "model": "cgen64-le",
+        "target": "wasm32-wasi-console",
+        "cFlags": [
+          "-std=gnu99",
+          "-fno-strict-aliasing",
+          "-fwrapv"
+        ],
+        "opt": "-O2",
+        "memoryBytes": 16777216,
+        "stackBytes": 65536,
+        "filesystem": false,
+        "arguments": false,
+        "boardCallbacks": false
+      },
+      "commands": {
+        "compile": [
+          "clang",
+          "--target=wasm32-wasip1",
+          "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+          "-mllvm",
+          "-wasm-enable-sjlj",
+          "-mexception-handling",
+          "-std=gnu99",
+          "-fno-strict-aliasing",
+          "-fwrapv",
+          "-resource-dir",
+          "/resource",
+          "-fno-color-diagnostics",
+          "-O2",
+          "-c",
+          "program.c",
+          "-o",
+          "program.o"
+        ],
+        "link": [
+          "wasm-ld",
+          "-m",
+          "wasm32",
+          "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+          "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+          "program.o",
+          "-lsetjmp",
+          "-lc",
+          "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+          "--initial-memory=16777216",
+          "--max-memory=16777216",
+          "-z",
+          "stack-size=65536",
+          "-o",
+          "program.wasm"
+        ]
+      }
+    },
+    {
+      "name": "bounded-heap",
+      "opt": "-O0",
+      "pass": true,
+      "vectorCount": 0,
+      "nativeCompared": false,
+      "sourceSha256": "07280663f802ad4e0742501f54c8a72cf5e1e84e6fb1ddabd7b1560ba66a747f",
+      "cSha256": "f65e004f2833ca55024581b83121d45df105cdf3ecb0535721bfc5c1699a8da4",
+      "artifactSha256": "d6bd0ed26f2e9dd0a16521e9646ef42fb50cf6ebc64f7f3b49dbe2b0848f0a04",
+      "artifactBytes": 13394,
+      "imports": [
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "clock_time_get"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_close"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_fdstat_get"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_seek"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_write"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "proc_exit"
+        }
+      ],
+      "stdoutSha256": "922c414eab55ae30bad0969c8d418696a9157586f79784b467c5fc237e658c55",
+      "stdoutBytes": 19,
+      "exitCode": 0,
+      "contract": {
+        "profile": "embedded-console",
+        "model": "cgen64-le",
+        "target": "wasm32-wasi-console",
+        "cFlags": [
+          "-std=gnu99",
+          "-fno-strict-aliasing",
+          "-fwrapv"
+        ],
+        "opt": "-O0",
+        "memoryBytes": 16777216,
+        "stackBytes": 65536,
+        "filesystem": false,
+        "arguments": false,
+        "boardCallbacks": false
+      },
+      "commands": {
+        "compile": [
+          "clang",
+          "--target=wasm32-wasip1",
+          "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+          "-mllvm",
+          "-wasm-enable-sjlj",
+          "-mexception-handling",
+          "-std=gnu99",
+          "-fno-strict-aliasing",
+          "-fwrapv",
+          "-resource-dir",
+          "/resource",
+          "-fno-color-diagnostics",
+          "-O0",
+          "-c",
+          "program.c",
+          "-o",
+          "program.o"
+        ],
+        "link": [
+          "wasm-ld",
+          "-m",
+          "wasm32",
+          "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+          "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+          "program.o",
+          "-lsetjmp",
+          "-lc",
+          "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+          "--initial-memory=16777216",
+          "--max-memory=16777216",
+          "-z",
+          "stack-size=65536",
+          "-o",
+          "program.wasm"
+        ]
+      }
+    },
+    {
+      "name": "bounded-heap",
+      "opt": "-O2",
+      "pass": true,
+      "vectorCount": 0,
+      "nativeCompared": false,
+      "sourceSha256": "07280663f802ad4e0742501f54c8a72cf5e1e84e6fb1ddabd7b1560ba66a747f",
+      "cSha256": "f65e004f2833ca55024581b83121d45df105cdf3ecb0535721bfc5c1699a8da4",
+      "artifactSha256": "423f3057aabcb91652d40c5af34371bf3cb81c333b5b08de9e0ec4994eb80283",
+      "artifactBytes": 12839,
+      "imports": [
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "clock_time_get"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_close"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_fdstat_get"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_seek"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_write"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "proc_exit"
+        }
+      ],
+      "stdoutSha256": "922c414eab55ae30bad0969c8d418696a9157586f79784b467c5fc237e658c55",
+      "stdoutBytes": 19,
+      "exitCode": 0,
+      "contract": {
+        "profile": "embedded-console",
+        "model": "cgen64-le",
+        "target": "wasm32-wasi-console",
+        "cFlags": [
+          "-std=gnu99",
+          "-fno-strict-aliasing",
+          "-fwrapv"
+        ],
+        "opt": "-O2",
+        "memoryBytes": 16777216,
+        "stackBytes": 65536,
+        "filesystem": false,
+        "arguments": false,
+        "boardCallbacks": false
+      },
+      "commands": {
+        "compile": [
+          "clang",
+          "--target=wasm32-wasip1",
+          "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+          "-mllvm",
+          "-wasm-enable-sjlj",
+          "-mexception-handling",
+          "-std=gnu99",
+          "-fno-strict-aliasing",
+          "-fwrapv",
+          "-resource-dir",
+          "/resource",
+          "-fno-color-diagnostics",
+          "-O2",
+          "-c",
+          "program.c",
+          "-o",
+          "program.o"
+        ],
+        "link": [
+          "wasm-ld",
+          "-m",
+          "wasm32",
+          "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+          "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+          "program.o",
+          "-lsetjmp",
+          "-lc",
+          "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+          "--initial-memory=16777216",
+          "--max-memory=16777216",
+          "-z",
+          "stack-size=65536",
+          "-o",
+          "program.wasm"
+        ]
+      }
+    },
+    {
+      "name": "division-8",
+      "opt": "-O0",
+      "pass": true,
+      "vectorCount": 3072,
+      "nativeCompared": true,
+      "sourceSha256": "f6641b2c881e98d09f0d6e886edd8a781a0292888cea0ea94866dbe88027a2e1",
+      "cSha256": "c2db1efa7b1685544dacc21a69120ff957830e559f188c6732760291a562774a",
+      "artifactSha256": "61754cca52d5bd43be064602e666048a98198ab55e6f0a90ea9c08c5d2a0c56f",
+      "artifactBytes": 8037,
+      "imports": [
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "clock_time_get"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_close"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_fdstat_get"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_seek"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_write"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "proc_exit"
+        }
+      ],
+      "stdoutSha256": "d33fefec99f9c86c7608ae41f94d5e7264fbd9d7aa5383addfe25173e7ba4814",
+      "stdoutBytes": 18432,
+      "exitCode": 0,
+      "contract": {
+        "profile": "embedded-console",
+        "model": "cgen64-le",
+        "target": "wasm32-wasi-console",
+        "cFlags": [
+          "-std=gnu99",
+          "-fno-strict-aliasing",
+          "-fwrapv"
+        ],
+        "opt": "-O0",
+        "memoryBytes": 16777216,
+        "stackBytes": 65536,
+        "filesystem": false,
+        "arguments": false,
+        "boardCallbacks": false
+      },
+      "commands": {
+        "compile": [
+          "clang",
+          "--target=wasm32-wasip1",
+          "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+          "-mllvm",
+          "-wasm-enable-sjlj",
+          "-mexception-handling",
+          "-std=gnu99",
+          "-fno-strict-aliasing",
+          "-fwrapv",
+          "-resource-dir",
+          "/resource",
+          "-fno-color-diagnostics",
+          "-O0",
+          "-c",
+          "program.c",
+          "-o",
+          "program.o"
+        ],
+        "link": [
+          "wasm-ld",
+          "-m",
+          "wasm32",
+          "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+          "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+          "program.o",
+          "-lsetjmp",
+          "-lc",
+          "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+          "--initial-memory=16777216",
+          "--max-memory=16777216",
+          "-z",
+          "stack-size=65536",
+          "-o",
+          "program.wasm"
+        ]
+      }
+    },
+    {
+      "name": "division-8",
+      "opt": "-O2",
+      "pass": true,
+      "vectorCount": 3072,
+      "nativeCompared": true,
+      "sourceSha256": "f6641b2c881e98d09f0d6e886edd8a781a0292888cea0ea94866dbe88027a2e1",
+      "cSha256": "c2db1efa7b1685544dacc21a69120ff957830e559f188c6732760291a562774a",
+      "artifactSha256": "7b884390a133bc5ee98a86031dc2447b17ed16b0fac0905ce16e24f699cc1011",
+      "artifactBytes": 5420,
+      "imports": [
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "clock_time_get"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_close"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_fdstat_get"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_seek"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_write"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "proc_exit"
+        }
+      ],
+      "stdoutSha256": "d33fefec99f9c86c7608ae41f94d5e7264fbd9d7aa5383addfe25173e7ba4814",
+      "stdoutBytes": 18432,
+      "exitCode": 0,
+      "contract": {
+        "profile": "embedded-console",
+        "model": "cgen64-le",
+        "target": "wasm32-wasi-console",
+        "cFlags": [
+          "-std=gnu99",
+          "-fno-strict-aliasing",
+          "-fwrapv"
+        ],
+        "opt": "-O2",
+        "memoryBytes": 16777216,
+        "stackBytes": 65536,
+        "filesystem": false,
+        "arguments": false,
+        "boardCallbacks": false
+      },
+      "commands": {
+        "compile": [
+          "clang",
+          "--target=wasm32-wasip1",
+          "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+          "-mllvm",
+          "-wasm-enable-sjlj",
+          "-mexception-handling",
+          "-std=gnu99",
+          "-fno-strict-aliasing",
+          "-fwrapv",
+          "-resource-dir",
+          "/resource",
+          "-fno-color-diagnostics",
+          "-O2",
+          "-c",
+          "program.c",
+          "-o",
+          "program.o"
+        ],
+        "link": [
+          "wasm-ld",
+          "-m",
+          "wasm32",
+          "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+          "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+          "program.o",
+          "-lsetjmp",
+          "-lc",
+          "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+          "--initial-memory=16777216",
+          "--max-memory=16777216",
+          "-z",
+          "stack-size=65536",
+          "-o",
+          "program.wasm"
+        ]
+      }
+    },
+    {
+      "name": "division-16",
+      "opt": "-O0",
+      "pass": true,
+      "vectorCount": 144,
+      "nativeCompared": true,
+      "sourceSha256": "39350c606e7634a06294318906cbe055a1350a89cf06560d03651c091815ca4b",
+      "cSha256": "e3e65651804795f748a27831b87702730adb8bc45de79188d20d13574d18ea76",
+      "artifactSha256": "676a5d2e696515cdaeb78fc63d362e777fe4ff379535175ccb16d4fc0558fd6f",
+      "artifactBytes": 9050,
+      "imports": [
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "clock_time_get"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_close"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_fdstat_get"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_seek"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_write"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "proc_exit"
+        }
+      ],
+      "stdoutSha256": "9acbac6983eecd24f65b30f3650804ddef22d8e94407ed4c31ae5892b5a8f8f0",
+      "stdoutBytes": 1440,
+      "exitCode": 0,
+      "contract": {
+        "profile": "embedded-console",
+        "model": "cgen64-le",
+        "target": "wasm32-wasi-console",
+        "cFlags": [
+          "-std=gnu99",
+          "-fno-strict-aliasing",
+          "-fwrapv"
+        ],
+        "opt": "-O0",
+        "memoryBytes": 16777216,
+        "stackBytes": 65536,
+        "filesystem": false,
+        "arguments": false,
+        "boardCallbacks": false
+      },
+      "commands": {
+        "compile": [
+          "clang",
+          "--target=wasm32-wasip1",
+          "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+          "-mllvm",
+          "-wasm-enable-sjlj",
+          "-mexception-handling",
+          "-std=gnu99",
+          "-fno-strict-aliasing",
+          "-fwrapv",
+          "-resource-dir",
+          "/resource",
+          "-fno-color-diagnostics",
+          "-O0",
+          "-c",
+          "program.c",
+          "-o",
+          "program.o"
+        ],
+        "link": [
+          "wasm-ld",
+          "-m",
+          "wasm32",
+          "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+          "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+          "program.o",
+          "-lsetjmp",
+          "-lc",
+          "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+          "--initial-memory=16777216",
+          "--max-memory=16777216",
+          "-z",
+          "stack-size=65536",
+          "-o",
+          "program.wasm"
+        ]
+      }
+    },
+    {
+      "name": "division-16",
+      "opt": "-O2",
+      "pass": true,
+      "vectorCount": 144,
+      "nativeCompared": true,
+      "sourceSha256": "39350c606e7634a06294318906cbe055a1350a89cf06560d03651c091815ca4b",
+      "cSha256": "e3e65651804795f748a27831b87702730adb8bc45de79188d20d13574d18ea76",
+      "artifactSha256": "a5baf2e38c152d3fd1b1bc02cdf4526100ce37551be4e22e382bcf04e14ab56c",
+      "artifactBytes": 6475,
+      "imports": [
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "clock_time_get"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_close"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_fdstat_get"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_seek"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_write"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "proc_exit"
+        }
+      ],
+      "stdoutSha256": "9acbac6983eecd24f65b30f3650804ddef22d8e94407ed4c31ae5892b5a8f8f0",
+      "stdoutBytes": 1440,
+      "exitCode": 0,
+      "contract": {
+        "profile": "embedded-console",
+        "model": "cgen64-le",
+        "target": "wasm32-wasi-console",
+        "cFlags": [
+          "-std=gnu99",
+          "-fno-strict-aliasing",
+          "-fwrapv"
+        ],
+        "opt": "-O2",
+        "memoryBytes": 16777216,
+        "stackBytes": 65536,
+        "filesystem": false,
+        "arguments": false,
+        "boardCallbacks": false
+      },
+      "commands": {
+        "compile": [
+          "clang",
+          "--target=wasm32-wasip1",
+          "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+          "-mllvm",
+          "-wasm-enable-sjlj",
+          "-mexception-handling",
+          "-std=gnu99",
+          "-fno-strict-aliasing",
+          "-fwrapv",
+          "-resource-dir",
+          "/resource",
+          "-fno-color-diagnostics",
+          "-O2",
+          "-c",
+          "program.c",
+          "-o",
+          "program.o"
+        ],
+        "link": [
+          "wasm-ld",
+          "-m",
+          "wasm32",
+          "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+          "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+          "program.o",
+          "-lsetjmp",
+          "-lc",
+          "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+          "--initial-memory=16777216",
+          "--max-memory=16777216",
+          "-z",
+          "stack-size=65536",
+          "-o",
+          "program.wasm"
+        ]
+      }
+    },
+    {
+      "name": "division-32",
+      "opt": "-O0",
+      "pass": true,
+      "vectorCount": 144,
+      "nativeCompared": true,
+      "sourceSha256": "cd91e5c05ae5667c280df5c5f20cc7dd98bf00307d82e51e01ae38e915b31a8a",
+      "cSha256": "1b2acc57207864880500b7c0efef4928c1aec183d615bb206affe24381b85d84",
+      "artifactSha256": "7c0f3e5a5e0bf8d1ab6528fb8f68470c2e01f63786f9d2b14295f38a99bd7f6f",
+      "artifactBytes": 9248,
+      "imports": [
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "clock_time_get"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_close"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_fdstat_get"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_seek"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_write"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "proc_exit"
+        }
+      ],
+      "stdoutSha256": "0d49901adf6d88ff91c794257ae16cce19138336d65d50f6a97a244ead126a39",
+      "stdoutBytes": 2592,
+      "exitCode": 0,
+      "contract": {
+        "profile": "embedded-console",
+        "model": "cgen64-le",
+        "target": "wasm32-wasi-console",
+        "cFlags": [
+          "-std=gnu99",
+          "-fno-strict-aliasing",
+          "-fwrapv"
+        ],
+        "opt": "-O0",
+        "memoryBytes": 16777216,
+        "stackBytes": 65536,
+        "filesystem": false,
+        "arguments": false,
+        "boardCallbacks": false
+      },
+      "commands": {
+        "compile": [
+          "clang",
+          "--target=wasm32-wasip1",
+          "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+          "-mllvm",
+          "-wasm-enable-sjlj",
+          "-mexception-handling",
+          "-std=gnu99",
+          "-fno-strict-aliasing",
+          "-fwrapv",
+          "-resource-dir",
+          "/resource",
+          "-fno-color-diagnostics",
+          "-O0",
+          "-c",
+          "program.c",
+          "-o",
+          "program.o"
+        ],
+        "link": [
+          "wasm-ld",
+          "-m",
+          "wasm32",
+          "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+          "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+          "program.o",
+          "-lsetjmp",
+          "-lc",
+          "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+          "--initial-memory=16777216",
+          "--max-memory=16777216",
+          "-z",
+          "stack-size=65536",
+          "-o",
+          "program.wasm"
+        ]
+      }
+    },
+    {
+      "name": "division-32",
+      "opt": "-O2",
+      "pass": true,
+      "vectorCount": 144,
+      "nativeCompared": true,
+      "sourceSha256": "cd91e5c05ae5667c280df5c5f20cc7dd98bf00307d82e51e01ae38e915b31a8a",
+      "cSha256": "1b2acc57207864880500b7c0efef4928c1aec183d615bb206affe24381b85d84",
+      "artifactSha256": "059e2b77145ec9a8a8192268a783bf7aade2c7cd2080294513568487ff6a6585",
+      "artifactBytes": 6752,
+      "imports": [
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "clock_time_get"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_close"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_fdstat_get"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_seek"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_write"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "proc_exit"
+        }
+      ],
+      "stdoutSha256": "0d49901adf6d88ff91c794257ae16cce19138336d65d50f6a97a244ead126a39",
+      "stdoutBytes": 2592,
+      "exitCode": 0,
+      "contract": {
+        "profile": "embedded-console",
+        "model": "cgen64-le",
+        "target": "wasm32-wasi-console",
+        "cFlags": [
+          "-std=gnu99",
+          "-fno-strict-aliasing",
+          "-fwrapv"
+        ],
+        "opt": "-O2",
+        "memoryBytes": 16777216,
+        "stackBytes": 65536,
+        "filesystem": false,
+        "arguments": false,
+        "boardCallbacks": false
+      },
+      "commands": {
+        "compile": [
+          "clang",
+          "--target=wasm32-wasip1",
+          "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+          "-mllvm",
+          "-wasm-enable-sjlj",
+          "-mexception-handling",
+          "-std=gnu99",
+          "-fno-strict-aliasing",
+          "-fwrapv",
+          "-resource-dir",
+          "/resource",
+          "-fno-color-diagnostics",
+          "-O2",
+          "-c",
+          "program.c",
+          "-o",
+          "program.o"
+        ],
+        "link": [
+          "wasm-ld",
+          "-m",
+          "wasm32",
+          "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+          "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+          "program.o",
+          "-lsetjmp",
+          "-lc",
+          "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+          "--initial-memory=16777216",
+          "--max-memory=16777216",
+          "-z",
+          "stack-size=65536",
+          "-o",
+          "program.wasm"
+        ]
+      }
+    },
+    {
+      "name": "division-64",
+      "opt": "-O0",
+      "pass": true,
+      "vectorCount": 144,
+      "nativeCompared": true,
+      "sourceSha256": "9508c0dc7381969fad38a16f0e4108ec1412af22a1bb4e00a513110d13bcc3fb",
+      "cSha256": "c1c85771b7f35651d0a9c56c7e0fae6b285279b8479d90b02415e8cbd2efab49",
+      "artifactSha256": "4041235692ef64b97b5fb9934d1c4e3a8a95dea964ff3f78bd333edcabf7883b",
+      "artifactBytes": 9571,
+      "imports": [
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "clock_time_get"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_close"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_fdstat_get"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_seek"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_write"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "proc_exit"
+        }
+      ],
+      "stdoutSha256": "b51d6d87103253e7200744c7f6ccb8bf6ac517130793bb1c09e0d6fb494d3326",
+      "stdoutBytes": 4896,
+      "exitCode": 0,
+      "contract": {
+        "profile": "embedded-console",
+        "model": "cgen64-le",
+        "target": "wasm32-wasi-console",
+        "cFlags": [
+          "-std=gnu99",
+          "-fno-strict-aliasing",
+          "-fwrapv"
+        ],
+        "opt": "-O0",
+        "memoryBytes": 16777216,
+        "stackBytes": 65536,
+        "filesystem": false,
+        "arguments": false,
+        "boardCallbacks": false
+      },
+      "commands": {
+        "compile": [
+          "clang",
+          "--target=wasm32-wasip1",
+          "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+          "-mllvm",
+          "-wasm-enable-sjlj",
+          "-mexception-handling",
+          "-std=gnu99",
+          "-fno-strict-aliasing",
+          "-fwrapv",
+          "-resource-dir",
+          "/resource",
+          "-fno-color-diagnostics",
+          "-O0",
+          "-c",
+          "program.c",
+          "-o",
+          "program.o"
+        ],
+        "link": [
+          "wasm-ld",
+          "-m",
+          "wasm32",
+          "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+          "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+          "program.o",
+          "-lsetjmp",
+          "-lc",
+          "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+          "--initial-memory=16777216",
+          "--max-memory=16777216",
+          "-z",
+          "stack-size=65536",
+          "-o",
+          "program.wasm"
+        ]
+      }
+    },
+    {
+      "name": "division-64",
+      "opt": "-O2",
+      "pass": true,
+      "vectorCount": 144,
+      "nativeCompared": true,
+      "sourceSha256": "9508c0dc7381969fad38a16f0e4108ec1412af22a1bb4e00a513110d13bcc3fb",
+      "cSha256": "c1c85771b7f35651d0a9c56c7e0fae6b285279b8479d90b02415e8cbd2efab49",
+      "artifactSha256": "95dce2a1f025a32854623b9abf2666df9c7d8017c3fdfa475f7ad4b5ea41e505",
+      "artifactBytes": 6682,
+      "imports": [
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "clock_time_get"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_close"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_fdstat_get"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_seek"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "fd_write"
+        },
+        {
+          "module": "wasi_snapshot_preview1",
+          "name": "proc_exit"
+        }
+      ],
+      "stdoutSha256": "b51d6d87103253e7200744c7f6ccb8bf6ac517130793bb1c09e0d6fb494d3326",
+      "stdoutBytes": 4896,
+      "exitCode": 0,
+      "contract": {
+        "profile": "embedded-console",
+        "model": "cgen64-le",
+        "target": "wasm32-wasi-console",
+        "cFlags": [
+          "-std=gnu99",
+          "-fno-strict-aliasing",
+          "-fwrapv"
+        ],
+        "opt": "-O2",
+        "memoryBytes": 16777216,
+        "stackBytes": 65536,
+        "filesystem": false,
+        "arguments": false,
+        "boardCallbacks": false
+      },
+      "commands": {
+        "compile": [
+          "clang",
+          "--target=wasm32-wasip1",
+          "--sysroot=/runtime/wasm32-wasi-console/sysroot",
+          "-mllvm",
+          "-wasm-enable-sjlj",
+          "-mexception-handling",
+          "-std=gnu99",
+          "-fno-strict-aliasing",
+          "-fwrapv",
+          "-resource-dir",
+          "/resource",
+          "-fno-color-diagnostics",
+          "-O2",
+          "-c",
+          "program.c",
+          "-o",
+          "program.o"
+        ],
+        "link": [
+          "wasm-ld",
+          "-m",
+          "wasm32",
+          "-L/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1",
+          "/runtime/wasm32-wasi-console/sysroot/lib/wasm32-wasip1/crt1-command.o",
+          "program.o",
+          "-lsetjmp",
+          "-lc",
+          "/runtime/wasm32-wasi-console/lib/libclang_rt.builtins-wasm32.a",
+          "--initial-memory=16777216",
+          "--max-memory=16777216",
+          "-z",
+          "stack-size=65536",
+          "-o",
+          "program.wasm"
+        ]
+      }
+    }
+  ],
+  "controls": [
+    {
+      "name": "located C compile failure without artifact",
+      "pass": true
+    },
+    {
+      "name": "missing callback link failure without artifact",
+      "pass": true
+    },
+    {
+      "name": "foreign host import refused",
+      "pass": true
+    },
+    {
+      "name": "unbounded supplier default memory refused",
+      "pass": true
+    },
+    {
+      "name": "fresh recovery preserves exact successful artifact",
+      "pass": true
+    },
+    {
+      "name": "wrong manifest pin refused",
+      "pass": true
+    },
+    {
+      "name": "modified adapter refused before import",
+      "pass": true
+    },
+    {
+      "name": "same pin reusable; changed package pin through symlink refused",
+      "pass": true
+    },
+    {
+      "name": "frontend syntax failure preserves output",
+      "pass": true
+    },
+    {
+      "name": "unsupported GPIO callback preserves output",
+      "pass": true
+    },
+    {
+      "name": "unsupported file runtime preserves output",
+      "pass": true
+    },
+    {
+      "name": "source overwrite refused",
+      "pass": true
+    },
+    {
+      "name": "source hardlink overwrite refused",
+      "pass": true
+    },
+    {
+      "name": "transitive include overwrite refused",
+      "pass": true
+    },
+    {
+      "name": "transitive include hardlink overwrite refused",
+      "pass": true
+    },
+    {
+      "name": "runtime header hardlink overwrite refused",
+      "pass": true
+    },
+    {
+      "name": "loaded package manifest overwrite refused",
+      "pass": true
+    },
+    {
+      "name": "package symlinked destination refused",
+      "pass": true
+    },
+    {
+      "name": "bootstrap cache symlinked destination refused",
+      "pass": true
+    },
+    {
+      "name": "bootstrap cache cannot replace source or its symlink",
+      "pass": true
+    },
+    {
+      "name": "transitive include survives bootstrap cache collision before publication",
+      "pass": true
+    },
+    {
+      "name": "bootstrap cache cannot replace compiler provider input",
+      "pass": true
+    },
+    {
+      "name": "bootstrap cache symlink into package refused",
+      "pass": true
+    },
+    {
+      "name": "bootstrap cache entries cannot alias each other",
+      "pass": true
+    },
+    {
+      "name": "successful publication after failures",
+      "pass": true
+    },
+    {
+      "name": "successful bootstrap cache reuse preserves compiler bytes and executable modes",
+      "pass": true
+    }
+  ],
+  "sourceCommit": "34ea31999d38d7817715491d8b9332bbc24b77bf",
+  "dirtyFiles": [
+    "M .github/workflows/crispllvm.yml",
+    " M HISTORY.md",
+    " M PLAN.md",
+    " M doc/brickwright-targets.json",
+    " M doc/brickwright-wasm.md",
+    " M doc/toolchain-integration.md",
+    " M doc/wasm-portability-roadmap.md",
+    " M rt/cgen-wasm/crispllvm.mjs",
+    " M scripts/build-wasm-tools.py",
+    " M scripts/compile-crispllvm.mjs",
+    " M tests/crispllvm/qualify.mjs",
+    "?? reports/crispllvm-browser-20261213/",
+    "?? rt/cgen-wasm/crispllvm-compiler-worker.mjs",
+    "?? rt/cgen-wasm/crispllvm-compiler.mjs",
+    "?? tests/crispllvm/portable-browser-loader.mjs",
+    "?? tests/crispllvm/portable-browser-worker.mjs",
+    "?? tests/crispllvm/portable-node-loader.mjs",
+    "?? tests/crispllvm/portable-node-worker.mjs",
+    "?? tests/crispllvm/portable-scenarios.mjs",
+    "?? tests/crispllvm/qualify-portable-browser.py",
+    "?? tests/crispllvm/qualify-portable.mjs",
+    "?? tests/crispllvm/test-portable-worker.mjs",
+    "?? tests/crispllvm/test-wasi-contract.mjs"
+  ],
+  "nativeCompiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "bootstrapCompiler": "cc",
+  "sources": {
+    "scripts/compile-crispllvm.mjs": "1aef7a33eae7517dedb21ec2a1eb2599ca0afbb155c2735ac141bfed2836b96f",
+    "rt/cgen-wasm/crispllvm.mjs": "8d0c2e51a0bf84178381da216790993b77b1896ebfdac7ade2e3f6d855a995ee",
+    "scripts/crispllvm-package.json": "5dc4104737573f0a2bf8f613faa1e2e292d7b5142f76524b602e4624da54f11e",
+    "tests/crispllvm/qualify.mjs": "80295e1a5ebb23ad38bbdb48e1ffaeefa1f04639cf497cb13291820dd6382379",
+    "tests/crispllvm/fixtures.mjs": "572233c08fbed8a6e09cabf8a2d407139ea16c22125a3880cc6ef74bbd76991d",
+    "tests/crispllvm/arithmetic-fixtures.py": "2251455b52a18fa54f1eaea75d532ff2e31dd3eb910524bf3c4dced505b792df",
+    "tests/test_cgen_division.py": "c2826edcf63208ba42e4de9a0d8028992e8798061433814f969b506c93aef13d",
+    "scripts/compile.py": "a1901ab76db64530db6d7db909135451a343dab069bc7daf0d151f9ca31f3d2d",
+    "bootstrap/cowfe-cgen.bootstrap.c": "d03be6e2a43de5c55330ebd5ebb49d75120f1322276bfd0fa0be79db8f3e15a9",
+    "bootstrap/cowbe-cgen.bootstrap.c": "532c42c05c6674e2c814f6fd9bbf8ab7390b539eb859e1dd307373a50cb087ef",
+    "bootstrap/cowlink-cgen.bootstrap.c": "03bd36f28c20039ce455188cc0f84f56562d1a8a498f91296b08e3531107f503",
+    "rt/cgen/cowgol.h": "08f438e8a384fa36cfca29e639c1312de895accb6d7313f007cb07b264f5c143",
+    "rt/cgen/brickwright-console.h": "1f4bab5ea244564ef0f9b57cd74c4e2002e643b2051dc55a5fd0241e37040593"
+  },
+  "package": {
+    "version": "0.6.0",
+    "adapter": "0.8.0",
+    "manifestSha256": "1f177f6fc6a17a175308e976eaf1784f8906a3076bf5bc171ed5bb60437a5383"
+  },
+  "arithmeticRows": 7008
+}

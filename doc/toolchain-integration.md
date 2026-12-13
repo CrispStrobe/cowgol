@@ -13,7 +13,7 @@ Cowgol runtime or application ABI.
 | ACK EM44 | Readable EM with 32-bit words and pointers | ACK full EM interpreter or Linux i386 executable | Integer operations through 32 bits, console, files, arguments, mixed Cowgol/C modules and source-line diagnostics |
 | ACK EM22 | Readable EM with 16-bit words and pointers | ACK full EM interpreter, CP/M 8080, pc86 or MS-DOS 8086 executable | Integer operations through 32 bits; destination-specific console, file and argument contracts |
 | ACK STC89 | EM22 and the board runtime | ACK Intel HEX, executed on the pinned STC89 model | UART, GPIO, Timer 0, arithmetic and bounded allocation; physical hardware remains a separate gate |
-| CrispLLVM WASI console | Standalone C from the Cgen bootstrap | Published Wasm-hosted Clang and LLD; WASI Preview 1 execution | Console input/output, EOF, exit, fixed-width arithmetic and the bounded Cowgol arena |
+| CrispLLVM WASI console | Standalone C from native or Wasm Cgen stages | Published Wasm-hosted Clang and LLD; WASI Preview 1 execution | Console input/output, EOF, exit, fixed-width arithmetic and the bounded Cowgol arena; original-source compilation can run entirely in a worker |
 
 The ACK guides describe [EM44](ack-em-backend.md),
 [EM22](ack-em22-backend.md) and the [browser packages](ack-em-wasm.md).
@@ -71,9 +71,12 @@ these C options.
 
 The output is checked for its required exports, fixed memory and permitted
 WASI function imports before publication. A frontend, package, compiler,
-linker or output-validation failure preserves an existing application. Source
-and output aliases are rejected. A later successful request can reuse the
-loaded toolchain after a failed compilation.
+linker or output-validation failure preserves an existing application. Source,
+include, provider and output aliases are rejected, including collisions with
+bootstrap-cache destinations. The native driver stages its bootstrap cache
+privately until the frontend has reported all included files and the final
+module has passed validation. A later successful request can reuse the loaded
+toolchain and the successful bootstrap cache after a failed compilation.
 
 The console profile has no filesystem, application arguments, GPIO, canvas or
 other board callbacks. Use Cowgol's established target-specific drivers for
@@ -89,25 +92,132 @@ artifact and the build contract. It has no Node filesystem or subprocess
 dependency. A browser caller should run compilation in an owned worker and
 implement cancellation by terminating that worker.
 
-The command above generates C using a native Cowgol bootstrap. The portable
-C-to-Wasm module alone does not close the browser-only Cowgol-source-to-Wasm
-milestone: C02 still needs the Wasm Cowgol frontend composed with this stage,
-page/worker lifecycle tests in all declared browser engines and adoption in a
-real consumer. Typed host callbacks remain a separate increment.
+## Compile original Cowgol entirely in a worker
+
+The `wasm-tools` package includes `crispllvm-compiler.mjs`,
+`crispllvm-compiler-worker.mjs`, the C-to-Wasm bridge and
+`crispllvm-package.json`. It keeps the three Wasm Cowgol stages and their
+runtime in the same package; the much larger CrispLLVM compiler package is a
+separate, explicitly selected dependency. Build Cowgol's package with the
+pinned Emscripten SDK using `make brickwright/wasm-tools`, or use the verified
+compiler artifact from the [CrispLLVM workflow](../.github/workflows/crispllvm.yml).
+
+Once an asset loader has verified and loaded both compiler packages, the core
+call is:
+
+```js
+import {compileCowgolWasi} from './wasm-tools/crispllvm-compiler.mjs';
+
+const result = await compileCowgolWasi(cowgol, adapter, toolchain,
+  'include "cowgol.coh"; print("Hello from Cowgol!\\n");', {
+    filename: 'src/main.cow',
+    files: {'src/answer.coh': 'const answer := 42;'},
+    opt: '-O2',
+  });
+if (!result.ok) throw new Error(result.diagnostics.map(d => d.message).join('\n'));
+// result.artifact contains the validated WASI command bytes.
+```
+
+Here `cowgol` is the Wasm package's `cowgol.mjs` namespace, `adapter` is the
+verified CrispLLVM adapter and `toolchain` is its loaded compiler. The function
+runs Cowgol's frontend, code generator and linker, then Clang and LLD. All
+five stages execute in WebAssembly. It does not start a native subprocess or
+call a compilation server. Optional `runtime` and `loadWasm` providers let an
+asset manager supply the already verified Cowgol runtime and Wasm bytes.
+
+Use the owned-worker helper for interactive compilation. The application
+provides a dedicated module worker and a package loader inside it:
+
+```js
+// Application thread.
+import {createCowgolWasiCompiler} from './wasm-tools/crispllvm-compiler-worker.mjs';
+const compiler = createCowgolWasiCompiler({
+  createWorker: () => new Worker('./compile-worker.mjs', {type: 'module'}),
+  timeoutMs: 180000,
+});
+const result = await compiler.compile(source, {
+  filename: 'main.cow', files, opt: '-O2', signal: abortController.signal,
+});
+// compiler.cancel() stops the active request. compiler.dispose() ends use.
+```
+
+```js
+// compile-worker.mjs: loadVerifiedCompilers is the application's asset loader.
+import {createCowgolWasiCompileHandler} from './wasm-tools/crispllvm-compiler-worker.mjs';
+import {loadVerifiedCompilers} from './verified-compiler-assets.mjs';
+const handle = createCowgolWasiCompileHandler({
+  postMessage: value => self.postMessage(value),
+  loadCompiler: context => loadVerifiedCompilers(context),
+});
+self.onmessage = ({data}) => handle(data);
+```
+
+The loader returns `{cowgol, adapter, toolchain, runtime?, loadWasm?}` after
+checking the requested package identities. Loaders and runtime overrides stay
+inside the worker. The helper also accepts a Node `worker_threads.Worker` with
+the corresponding message transport. It creates a fresh worker for every
+request, including package loading. A new compilation cancels the previous
+one; cancellation and timeout terminate the worker, and disposal rejects
+future requests. A result is delivered only after worker termination has
+completed, so replacement or cancellation during Node shutdown cannot publish
+an obsolete result.
+
+The source API snapshots mutable project files and include configuration before
+its first asynchronous stage. It admits only `embedded-console`, `-O0`/`-O2`
+and the optional `configuration.ramSize`; typed callbacks and alternate
+profiles need separate qualification. The default arena remains 64 KiB.
+Request limits are 64 files including the main source, 1 MiB per file, 4 MiB
+combined source bytes and 64 include paths. String limits count UTF-8 bytes.
+Requests are checked before copying binary editor buffers or starting a worker.
+
+Successful results include the original source and generated-C hashes, generated
+C, include order, selected contracts, diagnostics and validated application
+bytes. Ordinary compiler failures return `ok: false`, their failing stage and
+`artifact: null`. Worker setup/transport errors, cancellation and timeout reject
+the request promise. The Wasm command validator requires a zero-argument,
+zero-result `_start` and refuses automatic start sections so guest code cannot
+execute during instantiation.
+
+The [source-bound qualification](../reports/crispllvm-browser-20261213/README.md)
+describes the WASI-command pilot and its host/browser matrix. Typed-host
+callbacks, a versioned combined compiler distribution and adoption in the real
+Brickwright consumer remain open C02 work. The native CLI above remains a
+convenient independent route.
 
 ## Reproduce the qualification
 
 ```sh
 node tests/crispllvm/qualify.mjs --package /path/to/crispllvm \
   --bootstrap-cc cc --output .obj/crispllvm/qualification.json
+
+node tests/crispllvm/qualify-portable.mjs \
+  --cowgol dist/brickwright/wasm-tools --package /path/to/crispllvm \
+  --bootstrap-cc cc --output .obj/crispllvm/portable-node.json
+
+python3 tests/crispllvm/qualify-portable-browser.py \
+  --cowgol dist/brickwright/wasm-tools --package /path/to/crispllvm \
+  --reference .obj/crispllvm/portable-reference.json \
+  --browser chromium --output .obj/crispllvm/chromium.json
 ```
 
 This gate uses actual Cowgol programs and the pinned published compiler.
 It compares arithmetic with an independent integer oracle and checks console,
 allocation, failure preservation, rejected package/input/module contracts and
-fresh recovery. The [CrispLLVM workflow](../.github/workflows/crispllvm.yml)
-runs it automatically for changes affecting this route and retains its JSON
-receipt. The [ACK workflow](../.github/workflows/ack-em.yml) separately checks
+fresh recovery. The portable gate also compares Wasm-generated C byte for byte
+with the native frontend, and runs unchanged sources through all five Wasm
+stages in Node and its worker. Browser runs use the native results only as
+assertion data. Their page and worker executions preload the compiler packages,
+then deny and count all browser-context requests while compiling and running
+programs. A request-free window is required for each context; lifecycle package
+loads are tested separately. The complete reference inventory is validated
+before use, including the current arithmetic oracle and native execution rows. Replace
+`chromium` with `firefox` or `webkit` to repeat the browser gate.
+
+The [CrispLLVM workflow](../.github/workflows/crispllvm.yml) builds a fresh
+Cowgol package, runs the native reference and portable Node gate, and reuses
+that exact package and reference on Windows, macOS and all three browser
+engines. It retains each source-bound JSON receipt. The
+[ACK workflow](../.github/workflows/ack-em.yml) separately checks
 native destinations, mixed-language linking, source lines and the browser
 page/worker matrix.
 
