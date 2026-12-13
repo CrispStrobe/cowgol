@@ -2,8 +2,9 @@
 """Build browser/worker/Node Cowgol compiler tools with an in-memory filesystem.
 
 The three checked-in cgen bootstrap programs become modular ES modules with
-paired .wasm files. They compile Cowgol to C in WebAssembly; a C toolchain is
-still required to turn that generated C into an executable.
+paired .wasm files. They compile Cowgol to C in WebAssembly. The optional
+CrispLLVM composition modules use a separately verified compiler package to
+finish a WASI console application in the same worker.
 """
 
 import argparse
@@ -22,8 +23,14 @@ SDK_SPEC = importlib.util.spec_from_file_location("wasm_sdk", ROOT / "scripts/wa
 SDK = importlib.util.module_from_spec(SDK_SPEC)
 SDK_SPEC.loader.exec_module(SDK)
 TOOLS = ("cowfe", "cowbe", "cowlink")
+HOST_MODULES = {
+    "cowgol.mjs": "compiler-host.mjs",
+    "crispllvm.mjs": "crispllvm.mjs",
+    "crispllvm-compiler.mjs": "crispllvm-compiler.mjs",
+    "crispllvm-compiler-worker.mjs": "crispllvm-compiler-worker.mjs",
+}
 FILES = tuple(f"{tool}.{extension}" for tool in TOOLS for extension in ("mjs", "wasm")) + (
-    "runtime.json", "cowgol.mjs", "COPYING", SDK.INVENTORY, SDK.ALLOCATOR_NOTICE, *SDK.NOTICES)
+    "runtime.json", *HOST_MODULES, "crispllvm-package.json", "COPYING", SDK.INVENTORY, SDK.ALLOCATOR_NOTICE, *SDK.NOTICES)
 SPEC = importlib.util.spec_from_file_location("cowgol_compile", ROOT / "scripts/compile.py")
 CGEN = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(CGEN)
@@ -96,7 +103,9 @@ def main(argv=None):
                 modules[tool + ".wasm"] = SDK.link_inputs(result.stdout, work / (tool + ".wasm"))
             SDK.write_inventory(work / SDK.INVENTORY, modules)
             (work / "runtime.json").write_text(json.dumps(runtime_bundle(), indent=2) + "\n")
-            (work / "cowgol.mjs").write_bytes((ROOT / "rt/cgen-wasm/compiler-host.mjs").read_bytes())
+            for name, source in HOST_MODULES.items():
+                (work / name).write_bytes((ROOT / "rt/cgen-wasm" / source).read_bytes())
+            (work / "crispllvm-package.json").write_bytes((ROOT / "scripts/crispllvm-package.json").read_bytes())
             (work / "COPYING").write_bytes((ROOT / "COPYING").read_bytes())
             # Finish every compilation before replacing any published artifact.
             CGEN.publish_outputs((work / name, output / name) for name in FILES)

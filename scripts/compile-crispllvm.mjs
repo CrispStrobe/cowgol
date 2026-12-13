@@ -2,7 +2,7 @@
 // Native Cowgol bootstrap -> standalone C -> hash-pinned Wasm-hosted Clang/LLD.
 // Only the embedded-console runtime is selected. This is not a browser Cowgol
 // frontend, a firmware compiler, or the POSIX/Brickwright application-host ABI.
-import {readFileSync, writeFileSync, existsSync, mkdirSync, mkdtempSync, rmSync, renameSync, realpathSync, statSync, readdirSync} from 'node:fs';
+import {readFileSync, writeFileSync, copyFileSync, chmodSync, existsSync, mkdirSync, mkdtempSync, rmSync, renameSync, realpathSync, statSync, readdirSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {resolve, join, dirname, basename, relative, isAbsolute, sep} from 'node:path';
@@ -81,6 +81,35 @@ function guardOutput(output, inputs, directories) {
     if (sameFile(output, path)) throw new Error(`output must not overwrite an input alias: ${path}`);
   }
 }
+function bootstrapCache(directory) {
+  const suffix = process.platform === 'win32' ? '.exe' : '';
+  return ['cowfe', 'cowbe', 'cowlink'].flatMap(tool => [tool + suffix, tool + suffix + '.sha256'])
+    .map(name => join(directory, 'bootstrap', name));
+}
+function guardCache(paths, inputs, directories) {
+  for (const [index, path] of paths.entries()) {
+    guardOutput(path, [...inputs, ...paths.slice(0, index)], directories);
+    if (existsSync(path) && !statSync(path).isFile()) throw new Error('bootstrap cache entry must be a regular file');
+  }
+}
+function copyCacheFile(source, destination) {
+  copyFileSync(source, destination);
+  // Cached compilers must remain executable on the next invocation. Cache
+  // freshness is content-based in compile.py; modification times are unused.
+  chmodSync(destination, statSync(source).mode & 0o777);
+}
+function publishCache(staged, destinations) {
+  const directory = dirname(destinations[0]);
+  mkdirSync(directory, {recursive: true});
+  const work = mkdtempSync(join(directory, '.cowgol-publish-'));
+  try {
+    const pending = staged.map((source, index) => {
+      const path = join(work, basename(destinations[index]));
+      copyCacheFile(source, path); return path;
+    });
+    for (const [index, path] of pending.entries()) renameSync(path, destinations[index]);
+  } finally { rmSync(work, {recursive: true, force: true}); }
+}
 function providerFiles(python, bootstrapCC) {
   const code = `import json, os, runpy, sys
 c = runpy.run_path(sys.argv[1])
@@ -104,19 +133,29 @@ export async function compileCowgolFile({source, output, packageDirectory, manif
   const sourceBytes = readFileSync(source);
   const packagePath = loadedPackage?.directory || packageDirectory;
   if (!packagePath) throw new Error('CrispLLVM package directory/provenance is required');
-  const protectedDirectories = ['bootstrap', 'rt', 'scripts', 'src', 'tools', 'build', 'tests'].map(path => join(ROOT, path));
-  protectedDirectories.push(resolve(buildDirectory), resolve(packagePath));
+  const compilerDirectories = ['bootstrap', 'rt', 'scripts', 'src', 'tools', 'build', 'tests'].map(path => join(ROOT, path));
+  compilerDirectories.push(resolve(packagePath));
+  const protectedDirectories = [...compilerDirectories, resolve(buildDirectory)];
   const protectedInputs = [source, process.execPath, ...providerFiles(python, bootstrapCC),
     ...['COPYING', 'build.py', 'config.py', 'native_targets.py'].map(path => join(ROOT, path)),
     ...(loadedPackage?.inputFiles || [])];
+  const cachePaths = bootstrapCache(resolve(buildDirectory));
   guardOutput(output, protectedInputs, protectedDirectories);
+  guardCache(cachePaths, [...protectedInputs, output], compilerDirectories);
   if (existsSync(output) && !statSync(output).isFile()) throw new Error('output must be a regular file');
   mkdirSync(dirname(output), {recursive: true});
   const work = mkdtempSync(join(dirname(output), '.cowgol-crispllvm-'));
   try {
+    // The persistent cache can overlap a not-yet-discovered include. Compile
+    // in a private copy until cowfe has reported every opened source file.
+    const stagedBuild = join(work, 'cache'), stagedCache = bootstrapCache(stagedBuild);
+    mkdirSync(dirname(stagedCache[0]), {recursive: true});
+    for (const [index, path] of cachePaths.entries()) {
+      if (existsSync(path)) copyCacheFile(path, stagedCache[index]);
+    }
     const cFile = join(work, 'program.c');
     const command = [join(ROOT, 'scripts/compile.py'), source, '--emit', 'c', '--profile', 'embedded-console',
-      '--build-dir', resolve(buildDirectory), '--verbose', '-o', cFile];
+      '--build-dir', stagedBuild, '--verbose', '-o', cFile];
     if (bootstrapCC) command.push('--bootstrap-cc', bootstrapCC);
     for (const path of include) command.push('-I', resolve(path));
     const generated = spawnSync(python, command, {encoding: 'utf8', timeout: 180_000, maxBuffer: 8 * 1024 * 1024});
@@ -129,14 +168,17 @@ export async function compileCowgolFile({source, output, packageDirectory, manif
     if (!opened.some(path => sameFile(path, source))) throw new Error('Cowgol frontend did not report its opened source files');
     protectedInputs.push(...opened);
     guardOutput(output, protectedInputs, protectedDirectories);
+    guardCache(cachePaths, [...protectedInputs, output], compilerDirectories);
     if (!sourceBytes.equals(readFileSync(source))) throw new Error('Cowgol source changed during compilation');
     const c = readFileSync(cFile, 'utf8');
     const pack = loadedPackage ?? await openCrispLLVMPackage(packageDirectory, manifestSha256);
     const result = await buildCowgolWasiC(pack.adapter, pack.toolchain, c, {opt});
     if (!result.ok) throw new Error(`CrispLLVM ${result.stage} failed: ${result.log || result.diagnostics.map(d => d.message).join('\n')}`);
     guardOutput(output, [...protectedInputs, ...pack.inputFiles], protectedDirectories);
+    guardCache(cachePaths, [...protectedInputs, ...pack.inputFiles, output], compilerDirectories);
     const staged = join(work, 'program.wasm');
     writeFileSync(staged, result.artifact);
+    publishCache(stagedCache, cachePaths);
     renameSync(staged, output);
     return {schema: 'cowgol-crispllvm-build/1', sourceSha256: sha256(sourceBytes), cSha256: sha256(c),
       artifactSha256: result.sha256, artifactBytes: result.artifact.length,
